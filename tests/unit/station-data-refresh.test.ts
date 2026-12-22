@@ -13,6 +13,7 @@ import {
   mergeInterchangeChanges,
   PLAN_FILE,
   STATION_DATA_CATALOG,
+  STATION_DATA_FALLBACK_WRITES,
   STATION_DATA_MAX_WRITES,
   type StationDataStore,
 } from "../../scripts/lib/station-data-refresh";
@@ -115,11 +116,11 @@ describe("createStationDataRefresher", () => {
   });
   afterEach(() => rmSync(root, { recursive: true, force: true }));
 
-  const commit = (feedHash: string) => {
+  const commit = (feedHash: string, lastServiceDate = "20261219") => {
     mkdirSync(join(root, "src/generated"), { recursive: true });
     writeFileSync(
       join(root, STATION_DATA_CATALOG),
-      JSON.stringify({ agencies: { "feed-applied": { feedHash, lastServiceDate: "20261219" } } }),
+      JSON.stringify({ agencies: { "feed-applied": { feedHash, lastServiceDate } } }),
     );
   };
   type Options = Partial<Parameters<typeof createStationDataRefresher>[0]>;
@@ -146,10 +147,11 @@ describe("createStationDataRefresher", () => {
     now: string,
     store: Partial<StationDataStore> = {},
     refresher = refresherFor(store),
+    target = provider,
   ) => {
     const archives = [Buffer.from(archive)];
     return refresher.prepare({
-      provider,
+      provider: target,
       config,
       archives,
       topology: await projectGtfsTopology(archives, config),
@@ -214,7 +216,7 @@ describe("createStationDataRefresher", () => {
   });
 
   it("defers a feed in effect that does not fit the run's remaining D1 writes", async () => {
-    commit("applied");
+    commit("applied", "20270131");
     const refresher = refresherFor({ estimateWrites: () => 600 }, { maxWrites: 1_000 });
 
     expect((await prepare("2026-12-21T12:00:00Z", {}, refresher)).status).toBe("apply");
@@ -229,14 +231,157 @@ describe("createStationDataRefresher", () => {
 
     await expect(
       prepare("2026-12-21T12:00:00Z", { estimateWrites: () => STATION_DATA_MAX_WRITES + 1 }),
-    ).rejects.toThrow(/nightly ceiling.*--agency=feed-applied --db=remote/);
+    ).rejects.toThrow(/per-run ceiling.*--agency=feed-applied --db=remote/);
   });
 
-  it("spreads first regenerations over several runs", async () => {
-    const refresher = refresherFor({}, { maxFirstRuns: 1 });
+  const catalogEntry = () =>
+    JSON.parse(readFileSync(join(root, STATION_DATA_CATALOG), "utf8")).agencies["feed-applied"];
+  const sourceHash = () => hashGtfsArchives([archive], config);
 
-    expect((await prepare("2026-12-21T12:00:00Z", {}, refresher)).status).toBe("apply");
-    expect((await prepare("2026-12-21T12:00:00Z", {}, refresher)).status).toBe("deferred");
+  it("spreads first regenerations of feeds D1 already holds over several runs", async () => {
+    const applied = await sourceHash();
+    const store = { readMeta: async () => ({ feedHash: applied, tableHashes: {} }) };
+    const refresher = refresherFor(store, { maxFirstRuns: 1 });
+
+    expect((await prepare("2026-12-21T12:00:00Z", store, refresher)).status).toBe("apply");
+    expect((await prepare("2026-12-21T12:00:00Z", store, refresher)).status).toBe("current");
+  });
+
+  it("records a deferred feed for the next run, then raises it when that run defers it too", async () => {
+    commit("applied", "20270131");
+    const run = () => refresherFor({ estimateWrites: () => 600 }, { maxWrites: 100 });
+
+    const first = run();
+    expect(await prepare("2026-12-21T12:00:00Z", {}, first)).toMatchObject({
+      status: "deferred",
+      lastServiceDate: "20270131",
+    });
+    expect(catalogEntry().waiting).toEqual({
+      feedHash: await sourceHash(),
+      since: "2026-12-21",
+      runs: 1,
+    });
+    // A morning run selects it before anything else.
+    expect(first.due?.(provider, Date.parse("2026-12-22T08:00:00Z"))).toBe(true);
+
+    await expect(prepare("2026-12-22T08:00:00Z", {}, run())).rejects.toThrow(
+      /deferred 2 runs since 2026-12-21/,
+    );
+  });
+
+  it("raises a deferral at once when the committed calendar ends within days", async () => {
+    commit("applied", "20261222");
+
+    await expect(
+      prepare(
+        "2026-12-21T12:00:00Z",
+        {},
+        refresherFor({ estimateWrites: () => 600 }, { maxWrites: 100 }),
+      ),
+    ).rejects.toThrow(/committed calendar ends 2026-12-22/);
+  });
+
+  it.each([
+    ["what the account's last 24 hours leave", async () => 66_000, "remaining 4000"],
+    [
+      "a cautious amount when that cannot be read",
+      async () => {
+        throw new Error("wrangler unavailable");
+      },
+      `remaining ${STATION_DATA_FALLBACK_WRITES}`,
+    ],
+  ])("admits %s", async (_case, dailyWrites, remaining) => {
+    commit("applied", "20270131");
+    const refresher = refresherFor({ estimateWrites: () => 12_000 }, { dailyWrites });
+
+    expect(await prepare("2026-12-21T12:00:00Z", {}, refresher)).toMatchObject({
+      status: "deferred",
+      reason: expect.stringContaining(remaining),
+    });
+  });
+
+  it("keeps room tonight for a pending feed a morning run applies today", async () => {
+    mkdirSync(join(root, "src/generated"), { recursive: true });
+    writeFileSync(
+      join(root, STATION_DATA_CATALOG),
+      JSON.stringify({
+        agencies: {
+          "feed-applied": { feedHash: "applied", lastServiceDate: "20270131" },
+          later: { pending: { feedHash: "x", effective: "20261221", estimatedWrites: 9_000 } },
+        },
+      }),
+    );
+    const refresher = refresherFor(
+      { estimateWrites: () => 2_000 },
+      { dailyWrites: async () => 60_000, reservePending: true },
+    );
+
+    expect(await prepare("2026-12-21T04:00:00Z", {}, refresher)).toMatchObject({
+      status: "deferred",
+      reason: expect.stringContaining("remaining 1000"),
+    });
+  });
+
+  it("records the D1 write a pending feed will need", async () => {
+    commit("applied");
+    await prepare("2026-12-20T07:30:00Z", { estimateWrites: () => 3_210 });
+
+    expect(catalogEntry().pending).toMatchObject({ effective: START, estimatedWrites: 3_210 });
+  });
+
+  it.each([
+    ["once a failed read is retried", 1, "readFeedHashes"],
+    ["agency by agency when the retry fails too", 2, "readMeta"],
+  ])("reads applied feed hashes %s", async (_case, failures, used) => {
+    commit("applied");
+    let calls = 0;
+    const readFeedHashes = vi.fn(async () => {
+      if (calls++ < failures) throw new RemoteCommandError({ message: "raw", reason: "busy" });
+      return new Map([["feed-applied", "applied"]]);
+    });
+    const readMeta = vi.fn(async () => ({ feedHash: "applied", tableHashes: {} }));
+    const refresher = refresherFor({ readFeedHashes, readMeta });
+
+    await prepare("2026-12-21T12:00:00Z", { readFeedHashes, readMeta }, refresher);
+    await prepare("2026-12-21T12:00:00Z", { readFeedHashes, readMeta }, refresher);
+
+    expect(readFeedHashes).toHaveBeenCalledTimes(Math.min(failures + 1, 2));
+    // planSeedWrite reads the stored meta once per agency either way.
+    expect(readMeta.mock.calls.length).toBe(used === "readMeta" ? 4 : 2);
+  });
+
+  it("holds back an agency whose manifest indexes need a manual seed when its feed changes", async () => {
+    commit("applied");
+    const indexed = makeTestProvider({
+      id: "feed-applied",
+      timezone: "America/Toronto",
+      staticTopology: {
+        source: "nextbus",
+        agencySlug: "feed-applied",
+        feeds: [
+          {
+            name: "Feed",
+            url: "https://example.test/feed.zip",
+            cacheFileName: "feed.zip",
+            passio: { userId: "1", timeZone: "America/Toronto" },
+          },
+        ],
+      },
+    });
+
+    await expect(prepare("2026-12-21T12:00:00Z", {}, undefined, indexed)).rejects.toThrow(
+      /manual seed.*--agency=feed-applied --db=remote/,
+    );
+  });
+
+  it("dates the first unreadable feed and clears it once the feed reads again", async () => {
+    commit("applied");
+    const refresher = refresherFor();
+
+    expect(refresher.feedFailed?.("feed-applied", Date.parse("2026-12-01T04:00:00Z"))).toBe(0);
+    expect(refresher.feedFailed?.("feed-applied", Date.parse("2026-12-22T04:00:00Z"))).toBe(21);
+    refresher.feedRead?.("feed-applied");
+    expect(catalogEntry()).toEqual({ feedHash: "applied", lastServiceDate: "20261219" });
   });
 });
 

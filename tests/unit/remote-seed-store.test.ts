@@ -2,7 +2,9 @@ import { expect, it, vi } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import {
   createRemoteSeedSyncStore,
+  estimateSeedWrites,
   formatWranglerFailure,
+  readD1RowsWritten24h,
   renderSeedStatement,
   wranglerFailure,
 } from "../../scripts/lib/remote-seed-store";
@@ -325,4 +327,44 @@ it("caps the reason without cutting a secret in half", () => {
 
   expect(reason).toHaveLength(300);
   expect(reason).not.toContain("a1a1");
+});
+
+it("counts a write per row, per primary key and per declared index of the table it touches", () => {
+  const schema = [
+    "CREATE TABLE IF NOT EXISTS stops (agency_id TEXT, stop_id TEXT, PRIMARY KEY (agency_id, stop_id))",
+    "CREATE INDEX IF NOT EXISTS stops_by_name ON stops (agency_id, name)",
+    "CREATE TABLE IF NOT EXISTS notes (body TEXT)",
+  ];
+  const statement = (sql: string) => ({ sql, values: [] });
+
+  expect(
+    estimateSeedWrites(
+      [
+        statement("INSERT INTO stops VALUES (?, ?)"),
+        statement("DELETE FROM stops WHERE agency_id = ?"),
+        statement("INSERT INTO notes VALUES (?)"),
+        statement("SELECT 1"),
+      ],
+      schema,
+    ),
+  ).toBe(3 + 3 + 1 + 1);
+});
+
+it("sums the last 24 hours of D1 row writes across every database", async () => {
+  const written: Record<string, number> = { transit: 60_000, push: 4_000 };
+  const run = vi.fn(async (args: readonly string[]) =>
+    args[3] === "list"
+      ? JSON.stringify(Object.keys(written).map((name) => ({ name })))
+      : JSON.stringify({ rows_written_24h: written[args[4]] }),
+  );
+
+  expect(await readD1RowsWritten24h(run)).toBe(64_000);
+  expect(run).toHaveBeenCalledTimes(3);
+});
+
+it("refuses to guess D1 usage when a database reports none", async () => {
+  const run = async (args: readonly string[]) =>
+    args[3] === "list" ? JSON.stringify([{ name: "transit" }]) : JSON.stringify({});
+
+  await expect(readD1RowsWritten24h(run)).rejects.toThrow(/rows_written_24h/);
 });

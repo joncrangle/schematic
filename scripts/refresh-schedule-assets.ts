@@ -58,10 +58,11 @@ import {
 } from "./lib/gtfs-seeder-core";
 import { verifyScheduleAgency } from "./lib/schedule-asset-check";
 import { publishCompiledSchedules, pruneObsoleteSchedules } from "./lib/schedule-publication";
-import { createRemoteSeedSyncStore } from "./lib/remote-seed-store";
+import { createRemoteSeedSyncStore, readD1RowsWritten24h } from "./lib/remote-seed-store";
 import {
   appliesStationDataOnRefresh,
   createStationDataRefresher,
+  STATION_DATA_FEED_FAILURE_DAYS,
   type StationDataDecision,
   type StationDataRefresher,
 } from "./lib/station-data-refresh";
@@ -69,6 +70,8 @@ import { TRANSIT_BINDING_NAME } from "~/infrastructure/storage/RuntimeBindings";
 import { RemoteCommandError } from "~/infrastructure/storage/surfaceStore/remoteCommandError";
 
 const DOWNLOAD_CONCURRENCY = 4;
+/** Leaves publishing and the D1 write their time inside the job's 120 minutes. */
+const RUN_DEADLINE_MS = 75 * 60_000;
 const DOWNLOAD_TIMEOUT_MS = 5 * 60_000;
 export const HELD_BACK_EXIT = 3;
 const ASSET_KINDS = [
@@ -110,8 +113,10 @@ export interface RefreshScheduleAssetsOptions {
   readonly fetchArchives?: typeof fetchAllAgencyArchives;
   /** Gates and regenerates station data; without one, agencies that need it are skipped. */
   readonly stationData?: StationDataRefresher;
-  /** Refreshes only agencies whose pending feed the station data refresher finds due. */
+  /** Refreshes only agencies whose pending or deferred feed the station data refresher finds due. */
   readonly stationDataOnly?: boolean;
+  /** Epoch ms after which no further agency starts, so publishing keeps its time. */
+  readonly deadline?: number;
 }
 
 // A Wrangler failure's message holds raw command output; only its reason is redacted.
@@ -216,6 +221,13 @@ export async function refreshScheduleAssets(
   const heldBack = new Map<string, { why: string; publisher: boolean }>();
   const holdBack = (id: string, why: string, publisher = false) =>
     heldBack.set(id, { why, publisher });
+  // Tolerated only for a while: a feed with no calendar would otherwise warn forever.
+  const holdBackPublisher = (provider: AgencyProvider, why: string) => {
+    const { id } = provider.manifest;
+    const days = owned(provider) ? (options.stationData?.feedFailed?.(id, now) ?? 0) : 0;
+    if (days < STATION_DATA_FEED_FAILURE_DAYS) return holdBack(id, why, true);
+    holdBack(id, `${why}; unreadable for ${days} days`);
+  };
   // The checks deploy:check runs, so one agency's failure cannot stop the others.
   const verifyAgency = (id: string) => {
     const identity = identities.readCatalog().agencies[id];
@@ -224,11 +236,36 @@ export async function refreshScheduleAssets(
       verifyScheduleAgency(publicDir, id, readSchedules().agencies[id], identity);
   };
 
-  // Downloads overlap; projection holds a whole feed in memory, so it takes turns.
-  let turn: Promise<unknown> = Promise.resolve();
-  const refresh = async (provider: AgencyProvider) => {
+  // Deferred and due feeds go first so the D1 budget reaches them; the rest
+  // rotate daily so a run that hits its deadline does not always miss the same ones.
+  const due = (provider: AgencyProvider) =>
+    owned(provider) && (options.stationData?.due?.(provider, now) ?? false);
+  const rest = selected.filter((provider) => !due(provider));
+  const offset = rest.length ? (Math.floor(now / 86_400_000) * 37) % rest.length : 0;
+  const ordered = [...selected.filter(due), ...rest.slice(offset), ...rest.slice(0, offset)];
+  // Downloads overlap; projection holds a whole feed in memory, so agencies take
+  // turns in queue order, which is also the order they are admitted to D1.
+  const turns = ordered.map(() => {
+    let resolve!: () => void;
+    const promise = new Promise<void>((done) => (resolve = done));
+    return { promise, resolve };
+  });
+  const refresh = async (provider: AgencyProvider, index: number) => {
+    const previous = index ? turns[index - 1]!.promise : Promise.resolve();
+    try {
+      await refreshAgency(provider, previous);
+    } finally {
+      await previous;
+      turns[index]!.resolve();
+    }
+  };
+  const refreshAgency = async (provider: AgencyProvider, previous: Promise<void>) => {
     const config = deriveAgencySeedConfig(provider);
     const needs = alertIdentityNeeds(provider);
+    const late = () => options.deadline !== undefined && Date.now() > options.deadline;
+    const pastDeadline = () =>
+      holdBack(config.id, "the run reached its deadline before this agency; the next run retries");
+    if (late()) return pastDeadline();
     let buffers: readonly Buffer[];
     try {
       const archives = await withTimeout((options.fetchArchives ?? fetchAllAgencyArchives)(config));
@@ -238,10 +275,11 @@ export async function refreshScheduleAssets(
         throw new Error("incomplete feed set");
     } catch (error) {
       // Everything up to here is reading the publisher's feed.
-      holdBack(config.id, reason(error), true);
+      holdBackPublisher(provider, reason(error));
       return;
     }
     const publish = async () => {
+      if (late()) return pastDeadline();
       let parsed;
       try {
         const sourceHash = await hashGtfsArchives(buffers, config);
@@ -267,9 +305,12 @@ export async function refreshScheduleAssets(
         const last = schedules ? undefined : await lastServiceDate(buffers, config);
         parsed = { sourceHash, topology, schedules, last };
       } catch (error) {
-        holdBack(config.id, `unusable feed: ${reason(error)}`, !!findFeedSourceError(error));
+        const why = `unusable feed: ${reason(error)}`;
+        if (findFeedSourceError(error)) holdBackPublisher(provider, why);
+        else holdBack(config.id, why);
         return;
       }
+      if (owned(provider)) options.stationData?.feedRead?.(config.id);
       let station: StationDataDecision | undefined;
       if (options.stationData?.owns(provider) && parsed.topology) {
         try {
@@ -293,6 +334,7 @@ export async function refreshScheduleAssets(
         }
         if (station.status === "deferred") {
           deferred.set(config.id, station.reason);
+          if (station.lastServiceDate) lastDates.set(config.id, station.lastServiceDate);
           return;
         }
       }
@@ -334,12 +376,14 @@ export async function refreshScheduleAssets(
         holdBack(config.id, reason(error));
       }
     };
-    await (turn = turn.then(publish));
+    await previous;
+    await publish();
   };
-  const queue = [...selected];
+  let next = 0;
   await Promise.all(
     Array.from({ length: DOWNLOAD_CONCURRENCY }, async () => {
-      for (let next = queue.shift(); next; next = queue.shift()) await refresh(next);
+      for (let index = next++; index < ordered.length; index = next++)
+        await refresh(ordered[index]!, index);
     }),
   );
 
@@ -362,7 +406,10 @@ export async function refreshScheduleAssets(
       changed.push("alert identities");
     if (stationChanged.has(agencyId)) changed.push("station data");
     if (!changed.length && !selected.some((p) => p.manifest.id === agencyId)) return [];
-    const last = after.schedules.agencies[agencyId]?.serviceDates.to ?? lastDates.get(agencyId);
+    const last =
+      after.schedules.agencies[agencyId]?.serviceDates.to ??
+      lastDates.get(agencyId) ??
+      options.stationData?.lastServiceDate?.(agencyId);
     const expiry = serviceExpiry(last, now);
     const held = heldBack.get(agencyId);
     return [
@@ -485,12 +532,16 @@ async function main(args: readonly string[]): Promise<number> {
       providers: allProviders(),
       agencyIds,
       stationDataOnly,
+      deadline: Date.now() + RUN_DEADLINE_MS,
       ...(configPath && workDir
         ? {
             stationData: createStationDataRefresher({
               root,
               workDir,
               maxWrites,
+              dailyWrites: () => readD1RowsWritten24h(),
+              // The nightly run leaves room for pending feeds a morning run applies today.
+              reservePending: !stationDataOnly,
               store: () =>
                 createRemoteSeedSyncStore({
                   bindingName: TRANSIT_BINDING_NAME,

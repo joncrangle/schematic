@@ -65,7 +65,7 @@ const applied: StationDataRefresher = {
 const refresh = (
   archives: Record<string, Uint8Array>,
   stationData: StationDataRefresher = applied,
-  options: { stationDataOnly?: boolean } = {},
+  options: { stationDataOnly?: boolean; deadline?: number } = {},
 ) =>
   refreshScheduleAssets({
     root,
@@ -271,6 +271,50 @@ describe("station data", () => {
 
     expect(result.agencies.map((a) => a.agencyId)).toEqual(["timetabled"]);
     expect(prepare).toHaveBeenCalledOnce();
+  });
+
+  it("prepares agencies waiting on D1 writes before the rest of the queue", async () => {
+    const order: string[] = [];
+
+    await refresh(both("20261220"), {
+      owns: () => true,
+      due: (candidate) => candidate.manifest.id === "identified",
+      prepare: async ({ config }) => {
+        order.push(config.id);
+        return { status: "current" };
+      },
+    });
+
+    expect(order).toEqual(["identified", "timetabled"]);
+  });
+
+  it("fails once an owned feed has been unreadable for three weeks, even without service dates", async () => {
+    await refresh(both("20270630"));
+
+    const result = await refresh(
+      { identified: feed("20270630") },
+      { ...applied, feedFailed: () => 21, feedRead: vi.fn() },
+    );
+
+    expect(result.agencies.find((a) => a.agencyId === "timetabled")?.heldBack).toContain(
+      "unreadable for 21 days",
+    );
+    expect(refreshExitCode(result)).toBe(HELD_BACK_EXIT);
+  });
+
+  it("holds back, loudly, the agencies a run past its deadline did not reach", async () => {
+    await refresh(both("20261220"));
+    const before = committed("timetabled");
+
+    const result = await refresh(
+      { timetabled: changedFeed(), identified: changedFeed() },
+      applied,
+      { deadline: 0 },
+    );
+
+    expect(committed("timetabled")).toEqual(before);
+    expect(result.agencies.every((a) => a.heldBack?.includes("deadline"))).toBe(true);
+    expect(refreshExitCode(result)).toBe(HELD_BACK_EXIT);
   });
 
   it("reports a failed D1 read by its redacted reason only", async () => {

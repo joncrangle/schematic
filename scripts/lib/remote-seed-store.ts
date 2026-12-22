@@ -130,6 +130,30 @@ export function renderSeedStatement(statement: SeedStatement): string {
   return sql + ";";
 }
 
+/**
+ * Rows every D1 database in the account wrote in the last 24 hours, which is
+ * what the daily write allowance counts. Needs the same D1 token as seeding.
+ */
+export async function readD1RowsWritten24h(
+  run: RemoteSeedCommandRunner = runWrangler,
+): Promise<number> {
+  const databases = JSON.parse(await run(["bunx", "wrangler", "d1", "list", "--json"])) as {
+    name?: unknown;
+  }[];
+  if (!Array.isArray(databases) || !databases.length) throw new Error("No D1 databases listed");
+  let total = 0;
+  for (const { name } of databases) {
+    if (typeof name !== "string") throw new Error("Unreadable D1 database list");
+    const info = JSON.parse(await run(["bunx", "wrangler", "d1", "info", name, "--json"])) as {
+      rows_written_24h?: unknown;
+    };
+    if (typeof info.rows_written_24h !== "number" || !Number.isFinite(info.rows_written_24h))
+      throw new Error("D1 info reported no rows_written_24h");
+    total += info.rows_written_24h;
+  }
+  return total;
+}
+
 /** D1 bills a write per row and per index entry the statement touches. */
 export function estimateSeedWrites(
   statements: readonly SeedStatement[],
