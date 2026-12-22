@@ -1,0 +1,824 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1080,
+  "lines": [
+    {
+      "id": "201",
+      "name": "Arundel Mills - Lake Shore",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 400,
+          "y": 360
+        },
+        {
+          "x": 880,
+          "y": 360
+        },
+        {
+          "x": 1200,
+          "y": 360
+        },
+        {
+          "x": 1240,
+          "y": 360
+        },
+        {
+          "x": 1360,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "202",
+      "name": "Arundel Mills - Odenton",
+      "color": "#009966",
+      "points": [
+        {
+          "x": 400,
+          "y": 360
+        },
+        {
+          "x": 400,
+          "y": 560
+        },
+        {
+          "x": 520,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "203",
+      "name": "Glen Burnie - Parole",
+      "color": "#D4AF37",
+      "points": [
+        {
+          "x": 880,
+          "y": 360
+        },
+        {
+          "x": 960,
+          "y": 440
+        },
+        {
+          "x": 960,
+          "y": 520
+        },
+        {
+          "x": 1040,
+          "y": 600
+        },
+        {
+          "x": 1120,
+          "y": 680
+        },
+        {
+          "x": 1120,
+          "y": 720
+        },
+        {
+          "x": 1120,
+          "y": 760
+        },
+        {
+          "x": 1040,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "204",
+      "name": "Brooklyn Park",
+      "color": "#33CCFF",
+      "points": [
+        {
+          "x": 880,
+          "y": 360
+        },
+        {
+          "x": 880,
+          "y": 260
+        },
+        {
+          "x": 880,
+          "y": 240
+        },
+        {
+          "x": 960,
+          "y": 160
+        },
+        {
+          "x": 1040,
+          "y": 240
+        },
+        {
+          "x": 920,
+          "y": 360
+        },
+        {
+          "x": 880,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "205",
+      "name": "Odenton - Parole",
+      "color": "#92C83E",
+      "points": [
+        {
+          "x": 520,
+          "y": 680
+        },
+        {
+          "x": 520,
+          "y": 760
+        },
+        {
+          "x": 600,
+          "y": 840
+        },
+        {
+          "x": 760,
+          "y": 840
+        },
+        {
+          "x": 1040,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "207",
+      "name": "Parole",
+      "color": "#FFE100",
+      "points": [
+        {
+          "x": 1040,
+          "y": 840
+        },
+        {
+          "x": 1120,
+          "y": 840
+        },
+        {
+          "x": 1120,
+          "y": 920
+        },
+        {
+          "x": 1040,
+          "y": 920
+        },
+        {
+          "x": 1040,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "209",
+      "name": "Fort Meade",
+      "color": "#1F77B4",
+      "points": [
+        {
+          "x": 520,
+          "y": 680
+        },
+        {
+          "x": 400,
+          "y": 560
+        },
+        {
+          "x": 320,
+          "y": 560
+        },
+        {
+          "x": 320,
+          "y": 600
+        },
+        {
+          "x": 400,
+          "y": 680
+        },
+        {
+          "x": 520,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "BWI",
+      "name": "BWI Express",
+      "color": "#8391A1",
+      "points": [
+        {
+          "x": 720,
+          "y": 200
+        },
+        {
+          "x": 880,
+          "y": 360
+        },
+        {
+          "x": 880,
+          "y": 600
+        },
+        {
+          "x": 880,
+          "y": 760
+        },
+        {
+          "x": 960,
+          "y": 840
+        },
+        {
+          "x": 1040,
+          "y": 840
+        },
+        {
+          "x": 1040,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "NWC",
+      "name": "New Carrollton Express",
+      "color": "#9966CC",
+      "points": [
+        {
+          "x": 280,
+          "y": 920
+        },
+        {
+          "x": 720,
+          "y": 920
+        },
+        {
+          "x": 1040,
+          "y": 920
+        },
+        {
+          "x": 1040,
+          "y": 840
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "arundel-mills",
+      "name": "Arundel Mills Mall",
+      "x": 400,
+      "y": 360,
+      "lines": ["201", "202"],
+      "label": {
+        "x": 400,
+        "y": 328,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "glen-burnie",
+      "name": "Glen Burnie Light Rail",
+      "x": 880,
+      "y": 360,
+      "lines": ["201", "203", "204", "BWI"],
+      "label": {
+        "x": 856,
+        "y": 396,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lakeshore-plaza",
+      "name": "Lakeshore Plaza",
+      "x": 1360,
+      "y": 480,
+      "lines": ["201"],
+      "label": {
+        "x": 1360,
+        "y": 516,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "marley-middle",
+      "name": "Marley Middle School",
+      "x": 1200,
+      "y": 360,
+      "lines": ["201"],
+      "label": {
+        "x": 1200,
+        "y": 328,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ferndale",
+      "name": "Ferndale",
+      "x": 880,
+      "y": 260,
+      "lines": ["204"],
+      "label": {
+        "x": 904,
+        "y": 262,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "arundel-village",
+      "name": "Arundel Village Plaza",
+      "x": 960,
+      "y": 160,
+      "lines": ["204"],
+      "label": {
+        "x": 960,
+        "y": 128,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bwi-airport",
+      "name": "BWI Airport",
+      "x": 720,
+      "y": 200,
+      "lines": ["BWI"],
+      "label": {
+        "x": 694,
+        "y": 200,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "millersville",
+      "name": "Millersville Park & Ride",
+      "x": 880,
+      "y": 600,
+      "lines": ["BWI"],
+      "label": {
+        "x": 854,
+        "y": 600,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "harundale",
+      "name": "Harundale Plaza",
+      "x": 960,
+      "y": 440,
+      "lines": ["203"],
+      "label": {
+        "x": 986,
+        "y": 436,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "severna-park",
+      "name": "Severna Park",
+      "x": 1040,
+      "y": 600,
+      "lines": ["203"],
+      "label": {
+        "x": 1066,
+        "y": 600,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "aacc",
+      "name": "Anne Arundel Community College",
+      "x": 1120,
+      "y": 720,
+      "lines": ["203"],
+      "label": {
+        "x": 1146,
+        "y": 720,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "westfield-mall",
+      "name": "Westfield Annapolis Mall",
+      "x": 1040,
+      "y": 840,
+      "lines": ["203", "205", "207", "BWI", "NWC"],
+      "label": {
+        "x": 1014,
+        "y": 872,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "truman-pr",
+      "name": "Truman Park & Ride",
+      "x": 1040,
+      "y": 920,
+      "lines": ["207", "BWI", "NWC"],
+      "label": {
+        "x": 1040,
+        "y": 958,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "odenton-marc",
+      "name": "Odenton MARC",
+      "x": 520,
+      "y": 680,
+      "lines": ["202", "205", "209"],
+      "label": {
+        "x": 546,
+        "y": 668,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fort-meade",
+      "name": "Fort Meade",
+      "x": 320,
+      "y": 560,
+      "lines": ["209"],
+      "label": {
+        "x": 320,
+        "y": 528,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "waugh-chapel",
+      "name": "Waugh Chapel",
+      "x": 520,
+      "y": 760,
+      "lines": ["205"],
+      "label": {
+        "x": 546,
+        "y": 760,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "crofton",
+      "name": "Crofton",
+      "x": 760,
+      "y": 840,
+      "lines": ["205"],
+      "label": {
+        "x": 760,
+        "y": 808,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "davidsonville",
+      "name": "Davidsonville Park & Ride",
+      "x": 720,
+      "y": 920,
+      "lines": ["NWC"],
+      "label": {
+        "x": 720,
+        "y": 958,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "new-carrollton",
+      "name": "New Carrollton Metro",
+      "x": 280,
+      "y": 920,
+      "lines": ["NWC"],
+      "label": {
+        "x": 280,
+        "y": 958,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "201": ["arundel-mills", "glen-burnie", "marley-middle", "lakeshore-plaza"],
+    "202": ["arundel-mills", "odenton-marc"],
+    "203": ["glen-burnie", "harundale", "severna-park", "aacc", "westfield-mall"],
+    "204": ["glen-burnie", "ferndale", "arundel-village"],
+    "205": ["odenton-marc", "waugh-chapel", "crofton", "westfield-mall"],
+    "207": ["westfield-mall", "truman-pr"],
+    "209": ["odenton-marc", "fort-meade"],
+    "BWI": ["bwi-airport", "glen-burnie", "millersville", "westfield-mall", "truman-pr"],
+    "NWC": ["new-carrollton", "davidsonville", "truman-pr", "westfield-mall"]
+  },
+  "stationAliases": {
+    "id:136242": "arundel-mills",
+    "id:136255": "glen-burnie",
+    "id:174988": "lakeshore-plaza",
+    "id:136274": "marley-middle",
+    "id:136383": "ferndale",
+    "id:136361": "arundel-village",
+    "id:203211": "bwi-airport",
+    "id:203210": "bwi-airport",
+    "id:203212": "millersville",
+    "id:136500": "harundale",
+    "id:136495": "severna-park",
+    "id:136492": "aacc",
+    "id:136493": "aacc",
+    "id:136436": "westfield-mall",
+    "id:136521": "truman-pr",
+    "id:136384": "odenton-marc",
+    "id:136312": "odenton-marc",
+    "id:136434": "fort-meade",
+    "id:186698": "waugh-chapel",
+    "id:187119": "crofton",
+    "id:222514": "davidsonville",
+    "id:222515": "new-carrollton"
+  },
+  "badges": [
+    {
+      "line": "201",
+      "num": "201",
+      "x": 560,
+      "y": 330,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "202",
+      "num": "202",
+      "x": 432,
+      "y": 450,
+      "color": "#009966",
+      "textColor": "#000000"
+    },
+    {
+      "line": "203",
+      "num": "203",
+      "x": 1010,
+      "y": 515,
+      "color": "#D4AF37",
+      "textColor": "#000000"
+    },
+    {
+      "line": "204",
+      "num": "204",
+      "x": 1070,
+      "y": 205,
+      "color": "#33CCFF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "205",
+      "num": "205",
+      "x": 870,
+      "y": 810,
+      "color": "#92C83E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "207",
+      "num": "207",
+      "x": 1150,
+      "y": 880,
+      "color": "#FFE100",
+      "textColor": "#000000"
+    },
+    {
+      "line": "209",
+      "num": "209",
+      "x": 290,
+      "y": 640,
+      "color": "#1F77B4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "BWI",
+      "num": "BWI",
+      "x": 840,
+      "y": 460,
+      "color": "#8391A1",
+      "textColor": "#000000"
+    },
+    {
+      "line": "NWC",
+      "num": "NWC",
+      "x": 480,
+      "y": 890,
+      "color": "#9966CC",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 80,
+      "maxX": 1440,
+      "minY": 80,
+      "maxY": 1060
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -76.871,
+    "refLonEast": -76.515,
+    "refXWest": 280,
+    "refXEast": 1360,
+    "refLatNorth": 39.232,
+    "refLatSouth": 38.948,
+    "refYNorth": 100,
+    "refYSouth": 960
+  },
+  "stationIndex": [
+    {
+      "id": "aacc",
+      "schematicId": "aacc",
+      "name": "Anne Arundel Community College",
+      "lat": 39.048643218,
+      "lon": -76.517656989,
+      "lines": ["203"],
+      "platformIds": ["136492", "136493"],
+      "departureRouteIds": ["7737"]
+    },
+    {
+      "id": "136242",
+      "schematicId": "arundel-mills",
+      "name": "Arundel Mills Mall",
+      "lat": 39.1539185,
+      "lon": -76.7245048,
+      "lines": ["201", "202"],
+      "platformIds": ["136242"],
+      "departureRouteIds": ["4745", "4746"]
+    },
+    {
+      "id": "136361",
+      "schematicId": "arundel-village",
+      "name": "Arundel Village Plaza",
+      "lat": 39.220817528,
+      "lon": -76.613811007,
+      "lines": ["204"],
+      "platformIds": ["136361"],
+      "departureRouteIds": ["4747"]
+    },
+    {
+      "id": "bwi-airport",
+      "schematicId": "bwi-airport",
+      "name": "BWI Airport",
+      "lat": 39.181153542,
+      "lon": -76.671751585,
+      "lines": ["BWI"],
+      "platformIds": ["203210", "203211"],
+      "departureRouteIds": ["8248"]
+    },
+    {
+      "id": "187119",
+      "schematicId": "crofton",
+      "name": "Crofton",
+      "lat": 39.0134451,
+      "lon": -76.6807218,
+      "lines": ["205"],
+      "platformIds": ["187119"],
+      "departureRouteIds": ["7341"]
+    },
+    {
+      "id": "222514",
+      "schematicId": "davidsonville",
+      "name": "Davidsonville Park & Ride",
+      "lat": 38.959479325,
+      "lon": -76.651661413,
+      "lines": ["NWC"],
+      "platformIds": ["222514"],
+      "departureRouteIds": ["7738"]
+    },
+    {
+      "id": "136383",
+      "schematicId": "ferndale",
+      "name": "Ferndale",
+      "lat": 39.18330913,
+      "lon": -76.63995403,
+      "lines": ["204"],
+      "platformIds": ["136383"],
+      "departureRouteIds": ["4747"]
+    },
+    {
+      "id": "136434",
+      "schematicId": "fort-meade",
+      "name": "Fort Meade",
+      "lat": 39.09808971,
+      "lon": -76.72941145,
+      "lines": ["209"],
+      "platformIds": ["136434"],
+      "departureRouteIds": ["7741"]
+    },
+    {
+      "id": "136255",
+      "schematicId": "glen-burnie",
+      "name": "Glen Burnie Light Rail",
+      "lat": 39.17200057,
+      "lon": -76.63325527,
+      "lines": ["201", "203", "204", "BWI"],
+      "platformIds": ["136255"],
+      "departureRouteIds": ["4745", "4747", "7737", "8248"]
+    },
+    {
+      "id": "136500",
+      "schematicId": "harundale",
+      "name": "Harundale Plaza",
+      "lat": 39.151846983,
+      "lon": -76.612722625,
+      "lines": ["203"],
+      "platformIds": ["136500"],
+      "departureRouteIds": ["7737"]
+    },
+    {
+      "id": "174988",
+      "schematicId": "lakeshore-plaza",
+      "name": "Lakeshore Plaza",
+      "lat": 39.12072417,
+      "lon": -76.514936741,
+      "lines": ["201"],
+      "platformIds": ["174988"],
+      "departureRouteIds": ["4745"]
+    },
+    {
+      "id": "136274",
+      "schematicId": "marley-middle",
+      "name": "Marley Middle School",
+      "lat": 39.151734995,
+      "lon": -76.595258384,
+      "lines": ["201"],
+      "platformIds": ["136274"],
+      "departureRouteIds": ["4745"]
+    },
+    {
+      "id": "203212",
+      "schematicId": "millersville",
+      "name": "Millersville Park & Ride",
+      "lat": 39.096180688,
+      "lon": -76.625638467,
+      "lines": ["BWI"],
+      "platformIds": ["203212"],
+      "departureRouteIds": ["8248"]
+    },
+    {
+      "id": "222515",
+      "schematicId": "new-carrollton",
+      "name": "New Carrollton Metro",
+      "lat": 38.948047372,
+      "lon": -76.870592102,
+      "lines": ["NWC"],
+      "platformIds": ["222515"],
+      "departureRouteIds": ["7738"]
+    },
+    {
+      "id": "odenton-marc",
+      "schematicId": "odenton-marc",
+      "name": "Odenton MARC",
+      "lat": 39.08772004,
+      "lon": -76.70705066,
+      "lines": ["202", "205", "209"],
+      "platformIds": ["136312", "136384"],
+      "departureRouteIds": ["4746", "7341", "7741"]
+    },
+    {
+      "id": "136495",
+      "schematicId": "severna-park",
+      "name": "Severna Park",
+      "lat": 39.07673,
+      "lon": -76.54488,
+      "lines": ["203"],
+      "platformIds": ["136495"],
+      "departureRouteIds": ["7737"]
+    },
+    {
+      "id": "136521",
+      "schematicId": "truman-pr",
+      "name": "Truman Park & Ride",
+      "lat": 38.97907364,
+      "lon": -76.55482233,
+      "lines": ["207", "BWI", "NWC"],
+      "platformIds": ["136521"],
+      "departureRouteIds": ["7738", "7739", "8248"]
+    },
+    {
+      "id": "186698",
+      "schematicId": "waugh-chapel",
+      "name": "Waugh Chapel",
+      "lat": 39.0379422,
+      "lon": -76.6804317,
+      "lines": ["205"],
+      "platformIds": ["186698"],
+      "departureRouteIds": ["7341"]
+    },
+    {
+      "id": "136436",
+      "schematicId": "westfield-mall",
+      "name": "Westfield Annapolis Mall",
+      "lat": 38.98827,
+      "lon": -76.54394,
+      "lines": ["203", "205", "207", "BWI", "NWC"],
+      "platformIds": ["136436"],
+      "departureRouteIds": ["7341", "7737", "7738", "7739", "8248"]
+    }
+  ]
+}
