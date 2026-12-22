@@ -83,6 +83,21 @@
       },
       "tripBuckets": 1
     },
+    "bee-line": {
+      "sourceHash": "538793b77c4f53df0615b1d127f05549364901d744399d4482612c087905e217",
+      "generation": "9d852add8445f0bfa48ad1fd0eaec890190695b04af96d81bd81cf6819dfebf3",
+      "trips": {
+        "0": {
+          "hash": "9226e952bcba3af1bf84179c716b073443b3a722e8655eb01b9977524981fae6",
+          "bytes": 54749
+        },
+        "1": {
+          "hash": "0907d43241939e85faf03224c42ba673e423c0bcc562cc79857ae83303a52dde",
+          "bytes": 57224
+        }
+      },
+      "tripBuckets": 2
+    },
     "beloit-transit": {
       "sourceHash": "2c26ff3e01e6128894685967a0404bf5548431e243c0bb68f989df634ce928ca",
       "generation": "fbcdb2088a95a912bb9aae3aa72816ba527985f86d9f72748198f39b52e7df04",
