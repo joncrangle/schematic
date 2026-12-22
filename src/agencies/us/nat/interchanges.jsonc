@@ -3042,6 +3042,23 @@
     ]
   },
   {
+    "id": "flixbus-us-sunline-transit-indio",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Indio Bus Station",
+        "feedStopIds": [
+          "428a7e06-8aea-4d00-9de0-f95d18c97702"
+        ]
+      },
+      {
+        "agencyId": "sunline-transit",
+        "stationName": "Indio",
+        "stationId": "indio"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-torrance-transit-downtownlongbeach",
     "endpoints": [
       {
