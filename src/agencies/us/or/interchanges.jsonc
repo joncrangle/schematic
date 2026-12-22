@@ -4,6 +4,40 @@
 
 [
   {
+    "id": "amtrak-cherriots-salem",
+    "endpoints": [
+      {
+        "agencyId": "cherriots",
+        "stationName": "Salem Amtrak",
+        "stationId": "salem-amtrak",
+        "feedStopIds": [
+          "1550",
+          "1573",
+          "1681",
+          "662"
+        ]
+      },
+      {
+        "agencyId": "amtrak",
+        "stationName": "Salem",
+        "stationId": "salem",
+        "feedStopIds": [
+          "SLM"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "amtrak": {
+        "dx": 74.75,
+        "dy": 0
+      },
+      "cherriots": {
+        "dx": 61.2,
+        "dy": 28
+      }
+    }
+  },
+  {
     "id": "benton-area-transit-corvallis-transit-9thstbuchananave",
     "endpoints": [
       {
@@ -309,6 +343,170 @@
         ]
       }
     ]
+  },
+  {
+    "id": "cherriots-wilsonville-smart-downtownsalem",
+    "endpoints": [
+      {
+        "agencyId": "cherriots",
+        "stationName": "Downtown Salem Transit Center",
+        "stationId": "downtown-salem-transit-center",
+        "feedStopIds": [
+          "1064",
+          "1231",
+          "1257",
+          "1263",
+          "1826",
+          "1827",
+          "1829",
+          "1830",
+          "1832",
+          "1833",
+          "1834",
+          "1836",
+          "1837",
+          "1838",
+          "1839",
+          "1840",
+          "1841",
+          "1842",
+          "1843",
+          "1845",
+          "1846",
+          "1847",
+          "519",
+          "520",
+          "933"
+        ]
+      },
+      {
+        "agencyId": "wilsonville-smart",
+        "stationName": "Salem Downtown",
+        "stationId": "salem-downtown"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Salem (Chemeketa & Liberty)",
+        "feedStopIds": [
+          "f6efd76d-14a3-4db6-85aa-446716adf2c8"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "cherriots": {
+        "dx": -63.35,
+        "dy": 28
+      },
+      "wilsonville-smart": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "cherriots-wilsonville-smart-wilsonvilletransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "cherriots",
+        "stationName": "Wilsonville Transit Center",
+        "stationId": "wilsonville-transit-center",
+        "feedStopIds": [
+          "1305",
+          "1928"
+        ]
+      },
+      {
+        "agencyId": "wilsonville-smart",
+        "stationName": "Wilsonville Transit Center",
+        "stationId": "wilsonville-transit-center",
+        "feedStopIds": [
+          "11743149",
+          "11747313",
+          "11747503",
+          "12521201",
+          "6601475",
+          "6602964",
+          "6603341",
+          "6606598",
+          "6616496",
+          "6617306",
+          "6617314",
+          "6617361",
+          "6617381",
+          "6617762",
+          "6617841"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "wilsonville-smart": {
+        "dx": 78.75,
+        "dy": -28
+      },
+      "cherriots": {
+        "dx": -57.35,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "cherriots-wilsonville-smart-woodburntransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "cherriots",
+        "stationName": "Woodburn Transit Center",
+        "stationId": "woodburn-transit-center"
+      },
+      {
+        "agencyId": "wilsonville-smart",
+        "stationName": "Woodburn Transit Center",
+        "stationId": "woodburn-transit-center"
+      }
+    ],
+    "badgeOffsets": {
+      "wilsonville-smart": {
+        "dx": 72.75,
+        "dy": 28
+      },
+      "cherriots": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "cherriots-yamhill-county-transit-westsalemtransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "cherriots",
+        "stationName": "West Salem Transit Center",
+        "stationId": "west-salem-transit-center",
+        "feedStopIds": [
+          "1623",
+          "1820",
+          "1859",
+          "1860",
+          "1861",
+          "1862",
+          "366"
+        ]
+      },
+      {
+        "agencyId": "yamhill-county-transit",
+        "stationName": "Salem Glen Creek Transit Center",
+        "stationId": "salem-glen-creek-transit-center"
+      }
+    ],
+    "badgeOffsets": {
+      "cherriots": {
+        "dx": 0,
+        "dy": 28
+      },
+      "yamhill-county-transit": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
   },
   {
     "id": "corvallis-transit-philomath-connection-15thstwesternblvd-760f14c8a42f",

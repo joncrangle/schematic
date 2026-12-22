@@ -1,0 +1,398 @@
+{
+  "id": "cherriots",
+  "name": "Cherriots",
+  "serviceArea": "Salem and Keizer, Oregon, with regional routes in Marion and Polk counties",
+  "brandColor": "#0080BB",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "or"
+  },
+  "bounds": [
+    {
+      "minLat": 44.933,
+      "maxLat": 44.956,
+      "minLon": -123.0369,
+      "maxLon": -123.029
+    },
+    {
+      "minLat": 44.933,
+      "maxLat": 44.956,
+      "minLon": -123.029,
+      "maxLon": -122.99
+    },
+    {
+      "minLat": 44.93,
+      "maxLat": 44.975,
+      "minLon": -123.1,
+      "maxLon": -123.041
+    },
+    {
+      "minLat": 44.855,
+      "maxLat": 44.932261,
+      "minLon": -123.075,
+      "maxLon": -122.95
+    },
+    {
+      "minLat": 44.932401,
+      "maxLat": 44.942048,
+      "minLon": -123.075,
+      "maxLon": -122.95
+    },
+    {
+      "minLat": 44.942188,
+      "maxLat": 45.03,
+      "minLon": -123.075,
+      "maxLon": -122.95
+    },
+    {
+      "minLat": 44.942048,
+      "maxLat": 44.942188,
+      "minLon": -123.075,
+      "maxLon": -123.037135
+    },
+    {
+      "minLat": 44.942048,
+      "maxLat": 44.942188,
+      "minLon": -123.036995,
+      "maxLon": -122.95
+    },
+    {
+      "minLat": 44.932261,
+      "maxLat": 44.932401,
+      "minLon": -123.075,
+      "maxLon": -123.028401
+    },
+    {
+      "minLat": 44.932261,
+      "maxLat": 44.932401,
+      "minLon": -123.028261,
+      "maxLon": -122.95
+    },
+    {
+      "minLat": 44.841224,
+      "maxLat": 44.864219,
+      "minLon": -123.243031,
+      "maxLon": -123.180127
+    },
+    {
+      "minLat": 44.914877,
+      "maxLat": 44.93541,
+      "minLon": -123.32152,
+      "maxLon": -123.295988
+    },
+    {
+      "minLat": 44.751626,
+      "maxLat": 44.759626,
+      "minLon": -122.420812,
+      "maxLon": -122.412812
+    },
+    {
+      "minLat": 44.787957,
+      "maxLat": 44.796076,
+      "minLon": -122.622863,
+      "maxLon": -122.614823
+    },
+    {
+      "minLat": 45.043378,
+      "maxLat": 45.05172,
+      "minLon": -122.958637,
+      "maxLon": -122.950574
+    },
+    {
+      "minLat": 44.745211,
+      "maxLat": 44.759246,
+      "minLon": -122.481725,
+      "maxLon": -122.469098
+    },
+    {
+      "minLat": 45.147246,
+      "maxLat": 45.15542,
+      "minLon": -122.838956,
+      "maxLon": -122.828727
+    },
+    {
+      "minLat": 44.769456,
+      "maxLat": 44.777706,
+      "minLon": -122.615055,
+      "maxLon": -122.606847
+    },
+    {
+      "minLat": 45.10344,
+      "maxLat": 45.11144,
+      "minLon": -122.903369,
+      "maxLon": -122.895369
+    },
+    {
+      "minLat": 45.147603,
+      "maxLat": 45.160576,
+      "minLon": -122.883321,
+      "maxLon": -122.873044
+    },
+    {
+      "minLat": 44.796709,
+      "maxLat": 44.811821,
+      "minLon": -122.798404,
+      "maxLon": -122.787321
+    },
+    {
+      "minLat": 44.999204,
+      "maxLat": 45.016927,
+      "minLon": -122.794337,
+      "maxLon": -122.77751
+    },
+    {
+      "minLat": 45.138389,
+      "maxLat": 45.146389,
+      "minLon": -122.861903,
+      "maxLon": -122.853903
+    },
+    {
+      "minLat": 44.82695,
+      "maxLat": 44.83495,
+      "minLon": -122.79967,
+      "maxLon": -122.79167
+    },
+    {
+      "minLat": 45.063492,
+      "maxLat": 45.071492,
+      "minLon": -122.801739,
+      "maxLon": -122.793739
+    },
+    {
+      "minLat": 44.836687,
+      "maxLat": 44.84491,
+      "minLon": -122.874477,
+      "maxLon": -122.864659
+    },
+    {
+      "minLat": 44.826502,
+      "maxLat": 44.834502,
+      "minLon": -122.82534,
+      "maxLon": -122.81734
+    },
+    {
+      "minLat": 44.83914,
+      "maxLat": 44.84714,
+      "minLon": -122.955977,
+      "maxLon": -122.947977
+    },
+    {
+      "minLat": 45.25,
+      "maxLat": 45.36,
+      "minLon": -122.86,
+      "maxLon": -122.7
+    },
+    {
+      "minLat": 44.995,
+      "maxLat": 45.01,
+      "minLon": -123.048,
+      "maxLon": -123.04
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Downtown Salem Transit Center",
+      "lat": 44.941193,
+      "lon": -123.035013
+    },
+    {
+      "name": "Keizer Transit Center",
+      "lat": 45.007007,
+      "lon": -123.00264
+    },
+    {
+      "name": "West Salem Transit Center",
+      "lat": 44.951102,
+      "lon": -123.048501
+    }
+  ],
+  "routeShortNames": {
+    "1": "1X",
+    "2": "2",
+    "3": "3",
+    "4": "4",
+    "5": "5",
+    "6": "6",
+    "7": "7",
+    "8": "8",
+    "9": "9",
+    "10": "10X",
+    "11": "11",
+    "12": "12",
+    "13": "13",
+    "14": "14",
+    "16": "16",
+    "17": "17",
+    "18": "18",
+    "19": "19",
+    "20": "20X",
+    "21": "21",
+    "22": "22",
+    "23": "23",
+    "26": "26",
+    "27": "27",
+    "30": "30X",
+    "40": "40X",
+    "45": "45",
+    "50": "50X",
+    "80": "80X",
+    "99": "MI"
+  },
+  "popularSurfaceRoutes": ["11", "17", "5", "21", "19", "2", "1"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Salem Area Mass Transit District (Cherriots) and Avail Technologies",
+    "url": "https://www.cherriots.org/datalicense/",
+    "license": "Route, schedule and stop data are reproduced with permission of Salem-Keizer Transit, which makes no warranties about the data.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Cherriots GTFS",
+        "url": "https://cherriots.rideralerts.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "cherriots.zip"
+      }
+    ],
+    "defaultColor": "#0080BB",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://cherriots.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "tripDirectionSource": "static"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://cherriots.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "stopSequenceZero": "published",
+        "tripDirectionSource": "static"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://cherriots.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=Alert",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial"
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.cherriots.org/alerts/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".alerts--alert"
+      },
+      "pollIntervalSeconds": 600,
+      "requestTimeoutMs": 8000
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "5", "8", "11", "17", "19", "21", "80"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['’]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "standingNotices": [
+      "All departure times are estimates; please arrive 5 minutes early to your stop to ensure you don't miss the bus."
+    ]
+  }
+}
