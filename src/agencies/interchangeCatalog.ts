@@ -22,6 +22,9 @@ import arkansas from "./us/ar/interchanges.jsonc";
 import colorado from "./us/co/interchanges.jsonc";
 import minnesota from "./us/mn/interchanges.jsonc";
 import northCarolina from "./us/nc/interchanges.jsonc";
+import georgia from "./us/ga/interchanges.jsonc";
+import northDakota from "./us/nd/interchanges.jsonc";
+import texas from "./us/tx/interchanges.jsonc";
 
 /** Explicit generated artifacts only. Regions without hubs need no entry. */
 export const interchangeCatalog: readonly {
@@ -51,4 +54,7 @@ export const interchangeCatalog: readonly {
   { regionPath: "us/co", hubs: colorado },
   { regionPath: "us/mn", hubs: minnesota },
   { regionPath: "us/nc", hubs: northCarolina },
+  { regionPath: "us/ga", hubs: georgia },
+  { regionPath: "us/nd", hubs: northDakota },
+  { regionPath: "us/tx", hubs: texas },
 ];

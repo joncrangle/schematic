@@ -1117,7 +1117,8 @@
     },
     {
       "agencyId": "flixbus-us",
-      "stationName": "Fayetteville Bus Station"
+      "stationName": "Fayetteville Bus Station",
+      "feedStopIds": ["6174b205-59eb-4710-ba13-982ef4e76dc4"]
     },
     {
       "agencyId": "flixbus-us",

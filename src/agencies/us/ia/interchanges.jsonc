@@ -70,5 +70,22 @@
         ]
       }
     ]
+  },
+  {
+    "id": "cyride-flixbus-us-welchknapp",
+    "endpoints": [
+      {
+        "agencyId": "cyride",
+        "stationName": "Welch & Knapp",
+        "stationId": "welch-knapp"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Ames Intermodel Facility",
+        "feedStopIds": [
+          "92a4fcc1-d6a2-4e07-842c-5264ef740878"
+        ]
+      }
+    ]
   }
 ]

@@ -387,6 +387,13 @@
         "agencyId": "benton-area-transit",
         "stationName": "Corvallis Transit Center",
         "stationId": "corvallis-downtown-transit-center"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Corvallis (DTC)",
+        "feedStopIds": [
+          "9092389a-0e5f-4471-baad-a894769019cd"
+        ]
       }
     ],
     "badgeOffsets": {
