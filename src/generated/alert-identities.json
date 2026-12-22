@@ -356,6 +356,17 @@
       },
       "tripBuckets": 1
     },
+    "cascades-east-transit": {
+      "sourceHash": "0b9bd31b25407afbb0447467cf90cb40bfd4524765c5d72db70b3c78b91abbda",
+      "generation": "4bc2c432e2df3199d8e0b4026c9a4ace1e1c30479d3488b2d0f3b3bf5b910a21",
+      "trips": {
+        "0": {
+          "hash": "1d2b66b5a257e4321bb61e439f7f168f0018f8760296f497f09af12e89eec223",
+          "bytes": 4859
+        }
+      },
+      "tripBuckets": 1
+    },
     "cata": {
       "sourceHash": "a425b663f8b3fb3a6b8497ba151a79b96407e29b35e7f524629ee387f807c775",
       "generation": "d5d71932387e56c737b0ec8696393a6c7f1fd1362f9f9434f62316b503e50b03",
