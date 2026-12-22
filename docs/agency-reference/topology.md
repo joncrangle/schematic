@@ -84,8 +84,9 @@ repository, so never copy GTFS parent or platform IDs into them.
 
 Agencies serving only rail or streetcar stations retain undrawn served stations
 in the generated geographic index, with their own feed platform IDs and boarding
-routes. These entries resolve departure destinations and advisory station names
-but have no `schematicId`, so they do not become map navigation targets.
+routes. A stop served only by the agency's buses is left out. These entries
+resolve departure destinations and advisory station names but have no
+`schematicId`, so they do not become map navigation targets.
 
 When drawing from a PDF, review every ID by hand, especially punctuation,
 directional suffixes, parentheses, ampersands, and duplicate names.

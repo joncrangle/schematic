@@ -1087,6 +1087,14 @@ export async function compileStaticStationIndex(
     // Keep undrawn stations geographic, without inventing map navigation targets.
     const drawnPlatforms = new Set(generatedStations.flatMap((station) => station.platformIds));
     const drawnLineIds = new Set(schematic.lines.map((line) => line.id));
+    const busRouteIds = new Set(
+      (options.topology.routes ?? [])
+        .filter((route) => {
+          const type = Number(route.route_type);
+          return type === 3 || (type >= 700 && type < 800);
+        })
+        .map((route) => String(route.id)),
+    );
     const children = new Map<string, GtfsStopRow[]>();
     for (const row of selectedRows) {
       if (!row.parentStation || row.locationType !== 0) continue;
@@ -1102,6 +1110,8 @@ export async function compileStaticStationIndex(
         .sort();
       if (platformIds.length === 0 || platformIds.some((id) => drawnPlatforms.has(id))) continue;
       const routes = [...new Set(platformIds.flatMap((id) => routesByStop.get(id) ?? []))].sort();
+      // Rail agencies can also run buses, whose stops are not stations.
+      if (routes.every((id) => busRouteIds.has(id))) continue;
       generatedStations.push({
         id: row.stopId,
         name: row.stopName,
