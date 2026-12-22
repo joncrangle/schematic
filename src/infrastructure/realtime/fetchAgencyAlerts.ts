@@ -60,7 +60,7 @@ export interface FetchAgencyAlertsOptions {
   readonly now: () => number;
   readonly timeZone: string;
   readonly manifest?: Pick<AgencyManifest, "alertInterpretation"> &
-    Partial<Pick<AgencyManifest, "locale">>;
+    Partial<Pick<AgencyManifest, "locale" | "name" | "shortName" | "modes">>;
   /** Rider locale is validated at this public Core boundary. */
   readonly locale?: unknown;
   readonly stationIndex?: readonly SchematicStationIndexEntry[];
