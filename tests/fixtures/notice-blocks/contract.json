@@ -287,6 +287,77 @@
           "description": "Expires\n3/14/2027\nDescription\nAlso none on March 12.\n[Details](https://example.test/notices)"
         }
       ]
+    },
+    {
+      "name": "reads the direct children of a list whose items carry no class, and skips a text that says there is no notice",
+      "noticeBlocks": {
+        "block": ".Board > li",
+        "title": ".head",
+        "emptyTexts": ["No Changes There are no changes."]
+      },
+      "html": "<!doctype html><html><head><title>Board</title></head><body><main><ul class=\"Board\"><li><button class=\"head\">Pier closure</button><div><p>Trains skip the pier.<ul><li>Use Elm.</li></ul></p></div></li><li><button class=\"head\">No Changes</button><div><p>There are no changes.</p></div></li></ul></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#pier-closure",
+          "title": "Pier closure",
+          "description": "Trains skip the pier.\nUse Elm.\n[Details](https://example.test/notices)"
+        }
+      ]
+    },
+    {
+      "name": "keeps a notice that says more than the empty text",
+      "noticeBlocks": {
+        "block": ".Board > li",
+        "title": ".head",
+        "emptyTexts": ["No Changes There are no changes."]
+      },
+      "html": "<!doctype html><html><head><title>Board</title></head><body><main><ul class=\"Board\"><li><button class=\"head\">No Changes</button><div><p>There are no changes. The pier is closed.</p></div></li></ul></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#no-changes",
+          "title": "No Changes",
+          "description": "There are no changes. The pier is closed.\n[Details](https://example.test/notices)"
+        }
+      ]
+    },
+    {
+      "name": "reads the wording from the body instead of its excerpt, and from the whole block without one",
+      "noticeBlocks": {
+        "block": "[data-alert]",
+        "title": "[data-alert-title]",
+        "body": "[data-alert-body]"
+      },
+      "html": "<!doctype html><html><head><title>Board</title></head><body><main><details data-alert><summary><h3><span data-alert-title>Late trains</span> <span>Posted Mar 1</span></h3><span>Trains run…</span></summary><div data-alert-body><p>Trains run late.</p></div></details><details data-alert><h3><span data-alert-title>Bus</span></h3><p>Buses replace trains.</p></details></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#late-trains",
+          "title": "Late trains",
+          "description": "Trains run late.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#bus",
+          "title": "Bus",
+          "description": "Buses replace trains.\n[Details](https://example.test/notices)"
+        }
+      ]
+    },
+    {
+      "name": "reads a page that only says there is no notice as a partial read without notices",
+      "noticeBlocks": {
+        "block": ".card",
+        "emptyTexts": ["There are no current alerts."]
+      },
+      "html": "<!doctype html><html><head><title>Board</title></head><body><main><div class=\"none\"><h3>There are no  current alerts.</h3></div></main></body></html>",
+      "notices": []
+    },
+    {
+      "name": "fails a page without blocks whose text is not the empty text",
+      "noticeBlocks": {
+        "block": ".card",
+        "emptyTexts": ["There are no current alerts."]
+      },
+      "html": "<!doctype html><html><head><title>Board</title></head><body><main><div class=\"none\"><h3>There are no current alerts for Elm.</h3></div></main></body></html>",
+      "error": true
     }
   ]
 }

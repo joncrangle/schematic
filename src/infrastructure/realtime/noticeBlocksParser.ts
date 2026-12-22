@@ -8,12 +8,14 @@ type Node = DefaultTreeAdapterTypes.Node;
 type Element = DefaultTreeAdapterTypes.Element;
 type Parent = DefaultTreeAdapterTypes.ParentNode;
 
-/** A class, or an attribute prefix for markup whose classes are generated. */
-export const BLOCK_SELECTOR = /^(?:\.([\w-]+)|\[([a-z-]+)\^="([^"\\]+)"\])$/;
+/** A class or attribute, optionally narrowed to its direct children of one tag. */
+const BLOCK_SELECTOR = /^(?:\.([\w-]+)|\[([a-z-]+)(?:\^="([^"\\]+)")?\])(?: > ([a-z][a-z0-9]*))?$/;
 
 export interface NoticeBlocks {
   readonly block: string;
   readonly title?: string;
+  readonly body?: string;
+  readonly emptyTexts?: readonly string[];
   readonly routes?: string;
   readonly fragment?: true;
   readonly archiveAfterMinutes?: number;
@@ -53,10 +55,14 @@ const attr = (node: Element, name: string) =>
 function matcher(selector: string): (element: Element) => boolean {
   const match = BLOCK_SELECTOR.exec(selector);
   if (!match) throw new Error("Unsupported notice block selector");
-  const [, name, attribute, prefix] = match;
-  return name === undefined
-    ? (element) => attr(element, attribute!).startsWith(prefix!)
-    : (element) => attr(element, "class").split(CLASS_SPACE).includes(name);
+  const [, name, attribute, prefix = "", child] = match;
+  const isNamed = (element: Element) =>
+    name === undefined
+      ? element.attrs.some((entry) => entry.name === attribute && entry.value.startsWith(prefix))
+      : attr(element, "class").split(CLASS_SPACE).includes(name);
+  if (child === undefined) return isNamed;
+  return ({ tagName, parentNode }) =>
+    tagName === child && !!parentNode && "tagName" in parentNode && isNamed(parentNode);
 }
 const plain = (node: Element) => plainText(node).replace(/\s+/gu, " ").trim();
 function dropInert(node: Parent): void {
@@ -214,6 +220,8 @@ export function decodeNoticeBlocks(
   dropInert(document);
   const isBlock = matcher(blocks.block);
   const isTitle = blocks.title === undefined ? undefined : matcher(blocks.title);
+  const isBody = blocks.body === undefined ? undefined : matcher(blocks.body);
+  const saysEmpty = (element: Element) => blocks.emptyTexts?.includes(plain(element)) === true;
   const isRoute = blocks.routes === undefined ? undefined : matcher(blocks.routes);
   const matched = new Set(find(document, isBlock));
   const nested = new Set([...matched].flatMap((block) => find(block, isBlock).slice(1)));
@@ -223,6 +231,7 @@ export function decodeNoticeBlocks(
   for (const block of [...matched].filter((entry) => !nested.has(entry)).reverse()) {
     const lines = plainText(block).split("\n").filter(Boolean);
     if (!lines.length && !find(block, (node) => MEDIA.has(node.tagName)).length) continue;
+    if (saysEmpty(block)) continue;
     const heading = find(block, isTitle ?? ((node) => /^h[1-6]$/.test(node.tagName)))
       .map(plain)
       .find(Boolean);
@@ -241,6 +250,9 @@ export function decodeNoticeBlocks(
       const label = plain(anchor).replace(/[[\]]/g, "");
       return link ? [`[${label === title || !label ? "Details" : label}](${link})`] : [];
     });
+    const bodyLines = isBody
+      ? find(block, isBody).flatMap((entry) => plainText(entry).split("\n").filter(Boolean))
+      : [];
     const times = period(lines, timeZone, now);
     const [from, until] = stated ? [Number(stated[1]) * 1000, Number(stated[2]) * 1000] : [0, 0];
     if (until > from && times.startsAt === 0 && times.endsAt === undefined) {
@@ -264,7 +276,7 @@ export function decodeNoticeBlocks(
       id,
       title,
       description: [
-        ...lines.filter((line) => line !== title),
+        ...(bodyLines.length ? bodyLines : lines).filter((line) => line !== title),
         ...(links.length ? new Set(links) : [`[Details](${source})`]),
       ].join("\n"),
       effect: "UNKNOWN_EFFECT",
@@ -277,7 +289,8 @@ export function decodeNoticeBlocks(
       updatedAt: now,
     });
   }
-  if (!alerts.size) throw new Error("No notice blocks; recovery is unconfirmed");
+  if (!alerts.size && !find(document, saysEmpty).length)
+    throw new Error("No notice blocks; recovery is unconfirmed");
   return {
     header: { version: CATEGORY, timestamp: now },
     tripUpdates: [],

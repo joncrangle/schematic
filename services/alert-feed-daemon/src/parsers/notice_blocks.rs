@@ -20,7 +20,10 @@ const CATEGORY: &str = "notice-blocks";
 const TITLE_LIMIT: usize = 120;
 
 static SELECTOR: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r#"^(?:\.([A-Za-z0-9_-]+)|\[([a-z-]+)\^="([^"\\]+)"\])$"#).unwrap()
+    Regex::new(
+        r#"^(?:\.([A-Za-z0-9_-]+)|\[([a-z-]+)(?:\^="([^"\\]+)")?\])(?: > ([a-z][a-z0-9]*))?$"#,
+    )
+    .unwrap()
 });
 static PUBLISHED: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)^Published:?\s+(.+)$").unwrap());
@@ -71,6 +74,9 @@ static MORE: LazyLock<Regex> =
 pub struct NoticeBlocks {
     pub block: String,
     pub title: Option<String>,
+    pub body: Option<String>,
+    #[serde(default)]
+    pub empty_texts: Vec<String>,
     pub routes: Option<String>,
     #[serde(default)]
     pub fragment: bool,
@@ -80,10 +86,16 @@ pub struct NoticeBlocks {
 impl NoticeBlocks {
     /// Rejects selectors the TypeScript manifest schema would reject.
     pub fn is_valid(&self) -> bool {
-        [Some(&self.block), self.title.as_ref(), self.routes.as_ref()]
-            .into_iter()
-            .flatten()
-            .all(|selector| SELECTOR.is_match(selector))
+        [
+            Some(&self.block),
+            self.title.as_ref(),
+            self.body.as_ref(),
+            self.routes.as_ref(),
+        ]
+        .into_iter()
+        .flatten()
+        .all(|selector| SELECTOR.is_match(selector))
+            && self.empty_texts.iter().all(|text| !text.trim().is_empty())
     }
 }
 
@@ -98,7 +110,7 @@ fn matching<'a>(root: ElementRef<'a>, selector: &str) -> Vec<ElementRef<'a>> {
     let Some(parts) = SELECTOR.captures(selector) else {
         return Vec::new();
     };
-    find(root, |element| match (parts.get(1), parts.get(2)) {
+    let is_named = |element: ElementRef<'a>| match (parts.get(1), parts.get(2)) {
         (Some(name), _) => element
             .value()
             .attr("class")
@@ -108,8 +120,18 @@ fn matching<'a>(root: ElementRef<'a>, selector: &str) -> Vec<ElementRef<'a>> {
         (None, Some(attribute)) => element
             .value()
             .attr(attribute.as_str())
-            .is_some_and(|value| value.starts_with(&parts[3])),
+            .is_some_and(|value| value.starts_with(parts.get(3).map_or("", |m| m.as_str()))),
         _ => false,
+    };
+    find(root, |element| match parts.get(4) {
+        None => is_named(element),
+        Some(tag) => {
+            element.value().name() == tag.as_str()
+                && element
+                    .parent()
+                    .and_then(ElementRef::wrap)
+                    .is_some_and(is_named)
+        }
     })
 }
 
@@ -366,6 +388,9 @@ pub fn decode(
         .flat_map(|block| matching(*block, &blocks.block).into_iter().skip(1))
         .map(|block| block.id())
         .collect();
+    let says_empty = |element: ElementRef<'_>| {
+        !blocks.empty_texts.is_empty() && blocks.empty_texts.contains(&plain(element))
+    };
     let stated = blocks
         .fragment
         .then(|| FRAGMENT_PERIOD.captures(html))
@@ -391,7 +416,7 @@ pub fn decode(
             )
         })
         .is_empty();
-        if lines.is_empty() && !has_media {
+        if (lines.is_empty() && !has_media) || says_empty(block) {
             continue;
         }
         let headings = match &blocks.title {
@@ -427,11 +452,26 @@ pub fn decode(
                 }
             })
             .collect();
-        let mut description: Vec<String> = lines
+        let body: Vec<String> = blocks
+            .body
             .iter()
-            .filter(|line| **line != title)
-            .map(|line| (*line).to_owned())
+            .flat_map(|selector| matching(block, selector))
+            .map(|entry| strip_html(&entry.html()))
             .collect();
+        let body_lines: Vec<&str> = body
+            .iter()
+            .flat_map(|text| text.split('\n'))
+            .filter(|line| !line.is_empty())
+            .collect();
+        let mut description: Vec<String> = if body_lines.is_empty() {
+            &lines
+        } else {
+            &body_lines
+        }
+        .iter()
+        .filter(|line| **line != title)
+        .map(|line| (*line).to_owned())
+        .collect();
         let mut links: Vec<String> = Vec::new();
         for anchor in find(block, |element| element.value().name() == "a") {
             let is_route = labels.iter().any(|label| label.id() == anchor.id());
@@ -494,7 +534,7 @@ pub fn decode(
         }
         alerts.push(alert);
     }
-    if alerts.is_empty() {
+    if alerts.is_empty() && find(document.root_element(), says_empty).is_empty() {
         return Err(invalid("No notice blocks; recovery is unconfirmed"));
     }
     alerts.reverse();
