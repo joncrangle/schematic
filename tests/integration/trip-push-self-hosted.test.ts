@@ -260,7 +260,10 @@ describe("trips-only sends on a self-hosted scheduler", () => {
   it("send nothing further once the scheduler stops", async () => {
     const f = await selfHosted(1);
     f.hold();
-    const run = f.tick(0, [notice("first", "trip"), notice("second", "trip", "2")]);
+    // Stopping interrupts a check that is still running, which rejects its tick.
+    const run = Promise.allSettled([
+      f.tick(0, [notice("first", "trip"), notice("second", "trip", "2")]),
+    ]);
     await vi.waitFor(() => expect(f.unanswered).toHaveLength(1));
 
     await stopSelfHostedScheduler();
