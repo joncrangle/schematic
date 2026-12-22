@@ -391,6 +391,30 @@
     }
   },
   {
+    "id": "amtrak-emta-erieamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Erie Amtrak Station",
+        "feedStopIds": [
+          "ERI"
+        ]
+      },
+      {
+        "agencyId": "emta",
+        "stationName": "14th and State Southbound",
+        "feedStopIds": [
+          "34",
+          "6105",
+          "905",
+          "906",
+          "919",
+          "921"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-exo-rtl-via-saintlambert",
     "endpoints": [
       {
