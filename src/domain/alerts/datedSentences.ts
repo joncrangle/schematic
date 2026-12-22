@@ -290,6 +290,8 @@ export function dayPeriod(alert: GenericAlert, day: number, timeZone: string) {
 
 export const partId = (id: string, day: number) =>
   `${id}#date-${new Date(day).toISOString().slice(0, 10)}`;
+/** Whether an alert is one day of a notice, as other alerts also list the copies they merged. */
+export const isPartId = (id: string) => /#date-\d{4}-\d{2}-\d{2}$/u.test(id);
 
 function readableParts(alert: GenericAlert, timeZone: string): readonly DatedPart[] | undefined {
   const effect = alertEffectName(alert.effect);

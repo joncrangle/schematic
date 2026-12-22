@@ -15,6 +15,7 @@ import {
   type UiLocale,
 } from "~/domain/locale";
 import { formatLocaleMessage, getLocaleMessages } from "~/domain/localeMessages";
+import { isPartId } from "~/domain/alerts/datedSentences";
 import { alertNamedRoutes, alertRunLines } from "~/domain/alerts/runLines";
 import { STATION_SPAN_CONNECTORS } from "~/domain/alerts/rules";
 import {
@@ -1880,6 +1881,7 @@ export function createLiveAlertEvaluatorService(
               severeAlerts.find(
                 (other) =>
                   other.id !== alert.id &&
+                  isPartId(other.id) &&
                   other.copyIds?.includes(alert.id) === true &&
                   matchRider(other, sub).matches,
               );
