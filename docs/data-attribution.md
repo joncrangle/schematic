@@ -195,6 +195,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | Tri-Rail | [South Florida Regional Transportation Authority (Tri-Rail)](<https://www.tri-rail.com/>) | Schedule and realtime data: South Florida Regional Transportation Authority (Tri-Rail). No explicit data licence was found. |
 | TTC | [City of Toronto Open Data](<https://open.toronto.ca/dataset/ttc-routes-and-schedules/>) | OGL-Toronto |
 | UCLA BruinBus | [UCLA BruinBus (UCLA Transportation), data via TripShot](<https://transportation.ucla.edu/getting-around-campus/bruinbus>) | No licence or reuse terms were found for these keyless feeds. |
+| Vermont Translines | [Vermont Translines; Trillium Solutions, Inc.; Swiftly](<https://vttranslines.com/>) | No explicit terms were found for the Vermont Translines GTFS feed. The static feed is produced by Trillium and live estimates are provided by Swiftly. Attribution is best effort. |
 | VIA Rail | [VIA Rail Canada](<https://www.viarail.ca/en/developer-resources>) | Open Government Licence – Canada 2.0, static GTFS. Realtime tracking has no published data licence. |
 | BC Transit Victoria | [BC Transit Victoria](<https://www.bctransit.com/victoria/>) | BC Transit Open Data Terms of Use |
 | Virginia Railway Express | [Virginia Railway Express](<https://www.vre.org>) | Schedule and realtime data: Virginia Railway Express. No explicit data licence was found. |

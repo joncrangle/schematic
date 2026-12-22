@@ -295,6 +295,7 @@ export const en = {
   "North Dakota": "North Dakota",
   Tennessee: "Tennessee",
   Virginia: "Virginia",
+  Vermont: "Vermont",
   California: "California",
   Colorado: "Colorado",
   Arkansas: "Arkansas",

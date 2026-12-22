@@ -1,0 +1,403 @@
+{
+  "viewBoxWidth": 1100,
+  "viewBoxHeight": 1450,
+  "lines": [
+    {
+      "id": "1420",
+      "name": "Route 7",
+      "color": "#DAA520",
+      "points": [
+        {
+          "x": 600,
+          "y": 150
+        },
+        {
+          "x": 600,
+          "y": 700
+        },
+        {
+          "x": 660,
+          "y": 760
+        },
+        {
+          "x": 660,
+          "y": 960
+        },
+        {
+          "x": 400,
+          "y": 1220
+        },
+        {
+          "x": 400,
+          "y": 1240
+        },
+        {
+          "x": 220,
+          "y": 1240
+        },
+        {
+          "x": 180,
+          "y": 1200
+        },
+        {
+          "x": 180,
+          "y": 1130
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "colchester-park-and-ride",
+      "name": "Colchester Park & Ride",
+      "x": 600,
+      "y": 150,
+      "lines": ["1420"],
+      "label": {
+        "x": 630,
+        "y": 155,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "burlington-downtown",
+      "name": "Burlington Downtown Transit Center",
+      "x": 600,
+      "y": 260,
+      "lines": ["1420"],
+      "label": {
+        "x": 630,
+        "y": 265,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "burlington-airport",
+      "name": "Burlington International Airport",
+      "x": 600,
+      "y": 370,
+      "lines": ["1420"],
+      "label": {
+        "x": 630,
+        "y": 375,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ferrisburgh-park-and-ride",
+      "name": "Ferrisburgh Park & Ride",
+      "x": 600,
+      "y": 480,
+      "lines": ["1420"],
+      "label": {
+        "x": 630,
+        "y": 485,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "middlebury",
+      "name": "Middlebury",
+      "x": 600,
+      "y": 590,
+      "lines": ["1420"],
+      "label": {
+        "x": 630,
+        "y": 595,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "brandon",
+      "name": "Brandon",
+      "x": 600,
+      "y": 700,
+      "lines": ["1420"],
+      "label": {
+        "x": 630,
+        "y": 705,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rutland",
+      "name": "Rutland Transit Center",
+      "x": 660,
+      "y": 810,
+      "lines": ["1420"],
+      "label": {
+        "x": 690,
+        "y": 815,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wallingford",
+      "name": "Wallingford",
+      "x": 660,
+      "y": 920,
+      "lines": ["1420"],
+      "label": {
+        "x": 690,
+        "y": 925,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "manchester",
+      "name": "Manchester",
+      "x": 590,
+      "y": 1030,
+      "lines": ["1420"],
+      "label": {
+        "x": 620,
+        "y": 1035,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bennington",
+      "name": "Bennington",
+      "x": 490,
+      "y": 1130,
+      "lines": ["1420"],
+      "label": {
+        "x": 520,
+        "y": 1135,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "albany-rensselaer",
+      "name": "Albany-Rensselaer Station",
+      "x": 400,
+      "y": 1240,
+      "lines": ["1420"],
+      "label": {
+        "x": 430,
+        "y": 1245,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "albany-bus-terminal",
+      "name": "Albany Greyhound Terminal",
+      "x": 290,
+      "y": 1240,
+      "lines": ["1420"],
+      "label": {
+        "x": 290,
+        "y": 1276,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "albany-airport",
+      "name": "Albany International Airport",
+      "x": 180,
+      "y": 1130,
+      "lines": ["1420"],
+      "label": {
+        "x": 180,
+        "y": 1102,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1420": [
+      "colchester-park-and-ride",
+      "burlington-downtown",
+      "burlington-airport",
+      "ferrisburgh-park-and-ride",
+      "middlebury",
+      "brandon",
+      "rutland",
+      "wallingford",
+      "manchester",
+      "bennington",
+      "albany-rensselaer",
+      "albany-bus-terminal",
+      "albany-airport"
+    ]
+  },
+  "stationAliases": {
+    "id:771175": "colchester-park-and-ride",
+    "id:2388574": "burlington-downtown",
+    "id:771177": "burlington-airport",
+    "id:2388575": "ferrisburgh-park-and-ride",
+    "id:771197": "middlebury",
+    "id:771179": "brandon",
+    "id:771180": "rutland",
+    "id:771181": "wallingford",
+    "id:2388580": "manchester",
+    "id:771183": "bennington",
+    "id:2388579": "albany-rensselaer",
+    "id:771185": "albany-bus-terminal",
+    "id:771184": "albany-airport"
+  },
+  "badges": [
+    {
+      "line": "1420",
+      "num": "7",
+      "x": 565,
+      "y": 425,
+      "color": "#DAA520",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 980,
+      "minY": 80,
+      "maxY": 1420
+    },
+    "minZoom": 0.4,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -73.8092,
+    "refLonEast": -72.9767,
+    "refXWest": 180,
+    "refXEast": 660,
+    "refLatNorth": 44.595,
+    "refLatSouth": 42.6409,
+    "refYNorth": 150,
+    "refYSouth": 1240
+  },
+  "stationIndex": [
+    {
+      "id": "771185",
+      "schematicId": "albany-bus-terminal",
+      "name": "Albany Greyhound Terminal",
+      "lat": 42.646193462546215,
+      "lon": -73.7516669098564,
+      "lines": ["1420"],
+      "platformIds": ["771185"],
+      "departureRouteIds": ["1420"]
+    },
+    {
+      "id": "771184",
+      "schematicId": "albany-airport",
+      "name": "Albany International Airport",
+      "lat": 42.7444647,
+      "lon": -73.8091885,
+      "lines": ["1420"],
+      "platformIds": ["771184"],
+      "departureRouteIds": ["1420"]
+    },
+    {
+      "id": "2388579",
+      "schematicId": "albany-rensselaer",
+      "name": "Albany-Rensselaer Station",
+      "lat": 42.64086949674723,
+      "lon": -73.74133044533346,
+      "lines": ["1420"],
+      "platformIds": ["2388579"],
+      "departureRouteIds": ["1420"]
+    },
+    {
+      "id": "771183",
+      "schematicId": "bennington",
+      "name": "Bennington",
+      "lat": 42.8787128,
+      "lon": -73.1932374,
+      "lines": ["1420"],
+      "platformIds": ["771183"],
+      "departureRouteIds": ["1420"]
+    },
+    {
+      "id": "771179",
+      "schematicId": "brandon",
+      "name": "Brandon",
+      "lat": 43.79829925096416,
+      "lon": -73.08705615140734,
+      "lines": ["1420"],
+      "platformIds": ["771179"],
+      "departureRouteIds": ["1420"]
+    },
+    {
+      "id": "2388574",
+      "schematicId": "burlington-downtown",
+      "name": "Burlington Downtown Transit Center",
+      "lat": 44.48034,
+      "lon": -73.213797,
+      "lines": ["1420"],
+      "platformIds": ["2388574"],
+      "departureRouteIds": ["1420"]
+    },
+    {
+      "id": "771177",
+      "schematicId": "burlington-airport",
+      "name": "Burlington International Airport",
+      "lat": 44.4699248,
+      "lon": -73.1554812,
+      "lines": ["1420"],
+      "platformIds": ["771177"],
+      "departureRouteIds": ["1420"]
+    },
+    {
+      "id": "771175",
+      "schematicId": "colchester-park-and-ride",
+      "name": "Colchester Park & Ride",
+      "lat": 44.59499685,
+      "lon": -73.16537405,
+      "lines": ["1420"],
+      "platformIds": ["771175"],
+      "departureRouteIds": ["1420"]
+    },
+    {
+      "id": "2388575",
+      "schematicId": "ferrisburgh-park-and-ride",
+      "name": "Ferrisburgh Park & Ride",
+      "lat": 44.18206,
+      "lon": -73.247478,
+      "lines": ["1420"],
+      "platformIds": ["2388575"],
+      "departureRouteIds": ["1420"]
+    },
+    {
+      "id": "2388580",
+      "schematicId": "manchester",
+      "name": "Manchester",
+      "lat": 43.177743,
+      "lon": -73.058309,
+      "lines": ["1420"],
+      "platformIds": ["2388580"],
+      "departureRouteIds": ["1420"]
+    },
+    {
+      "id": "771197",
+      "schematicId": "middlebury",
+      "name": "Middlebury",
+      "lat": 44.0101441,
+      "lon": -73.1744787,
+      "lines": ["1420"],
+      "platformIds": ["771197"],
+      "departureRouteIds": ["1420"]
+    },
+    {
+      "id": "771180",
+      "schematicId": "rutland",
+      "name": "Rutland Transit Center",
+      "lat": 43.6078807,
+      "lon": -72.97945237,
+      "lines": ["1420"],
+      "platformIds": ["771180"],
+      "departureRouteIds": ["1420"]
+    },
+    {
+      "id": "771181",
+      "schematicId": "wallingford",
+      "name": "Wallingford",
+      "lat": 43.476453839655335,
+      "lon": -72.9766840982729,
+      "lines": ["1420"],
+      "platformIds": ["771181"],
+      "departureRouteIds": ["1420"]
+    }
+  ]
+}

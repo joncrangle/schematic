@@ -1,0 +1,165 @@
+{
+  "id": "vermont-translines",
+  "name": "Vermont Translines",
+  "shortName": "Translines",
+  "serviceArea": "Colchester, Vermont to Albany, New York",
+  "brandColor": "#DAA520",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "national",
+  "jurisdiction": {
+    "country": "us",
+    "region": "vt"
+  },
+  "bounds": [
+    {
+      "minLat": 44.590997,
+      "maxLat": 44.598997,
+      "minLon": -73.171374,
+      "maxLon": -73.159374
+    },
+    {
+      "minLat": 44.46034,
+      "maxLat": 44.50034,
+      "minLon": -73.238797,
+      "maxLon": -73.188797
+    },
+    {
+      "minLat": 44.465925,
+      "maxLat": 44.473925,
+      "minLon": -73.161481,
+      "maxLon": -73.149481
+    },
+    {
+      "minLat": 44.17806,
+      "maxLat": 44.18606,
+      "minLon": -73.253478,
+      "maxLon": -73.241478
+    },
+    {
+      "minLat": 44.006144,
+      "maxLat": 44.014144,
+      "minLon": -73.180479,
+      "maxLon": -73.168479
+    },
+    {
+      "minLat": 43.794299,
+      "maxLat": 43.802299,
+      "minLon": -73.093056,
+      "maxLon": -73.081056
+    },
+    {
+      "minLat": 43.587881,
+      "maxLat": 43.627881,
+      "minLon": -73.004452,
+      "maxLon": -72.954452
+    },
+    {
+      "minLat": 43.472454,
+      "maxLat": 43.480454,
+      "minLon": -72.982684,
+      "maxLon": -72.970684
+    },
+    {
+      "minLat": 43.173743,
+      "maxLat": 43.181743,
+      "minLon": -73.064309,
+      "maxLon": -73.052309
+    },
+    {
+      "minLat": 42.874713,
+      "maxLat": 42.882713,
+      "minLon": -73.199237,
+      "maxLon": -73.187237
+    },
+    {
+      "minLat": 42.62087,
+      "maxLat": 42.66087,
+      "minLon": -73.76633,
+      "maxLon": -73.71633
+    },
+    {
+      "minLat": 42.626193,
+      "maxLat": 42.666193,
+      "minLon": -73.776667,
+      "maxLon": -73.726667
+    },
+    {
+      "minLat": 42.740465,
+      "maxLat": 42.748465,
+      "minLon": -73.815189,
+      "maxLon": -73.803189
+    }
+  ],
+  "focus": {
+    "lat": 44.48034,
+    "lon": -73.213797
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Vermont Translines; Trillium Solutions, Inc.; Swiftly",
+    "url": "https://vttranslines.com/",
+    "license": "No explicit terms were found for the Vermont Translines GTFS feed. The static feed is produced by Trillium and live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "Burlington Downtown Transit Center",
+      "lat": 44.48034,
+      "lon": -73.213797
+    },
+    {
+      "name": "Rutland Transit Center",
+      "lat": 43.6078807,
+      "lon": -72.979452
+    },
+    {
+      "name": "Manchester",
+      "lat": 43.177743,
+      "lon": -73.058309
+    },
+    {
+      "name": "Bennington",
+      "lat": 42.8787128,
+      "lon": -73.1932374
+    },
+    {
+      "name": "Albany-Rensselaer Station",
+      "lat": 42.64087,
+      "lon": -73.74133
+    }
+  ],
+  "popularSurfaceRoutes": ["1420"],
+  "routeShortNames": {
+    "1420": "7"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Vermont Translines GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/vttranslines-vt-us/vttranslines-vt-us.zip",
+        "cacheFileName": "vermont-translines.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/vermont-translines",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  }
+}
