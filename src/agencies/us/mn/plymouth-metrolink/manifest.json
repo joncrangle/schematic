@@ -1,0 +1,121 @@
+{
+  "id": "plymouth-metrolink",
+  "name": "Plymouth Metrolink",
+  "shortName": "Plymouth",
+  "serviceArea": "Plymouth, Minneapolis and the University of Minnesota",
+  "brandColor": "#0B5CAB",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "mn"
+  },
+  "bounds": [
+    {
+      "minLat": 44.973,
+      "maxLat": 45.068,
+      "minLon": -93.508,
+      "maxLon": -93.401
+    },
+    {
+      "minLat": 44.9705,
+      "maxLat": 44.9781,
+      "minLon": -93.2825,
+      "maxLon": -93.2565
+    },
+    {
+      "minLat": 44.9781,
+      "maxLat": 44.9825,
+      "minLon": -93.2705,
+      "maxLon": -93.25
+    },
+    {
+      "minLat": 44.9705,
+      "maxLat": 44.9755,
+      "minLon": -93.2465,
+      "maxLon": -93.2255
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Station 73 Park & Ride",
+      "lat": 44.987113,
+      "lon": -93.418549
+    },
+    {
+      "name": "NW Greenway Pavilion Park & Ride",
+      "lat": 45.049312,
+      "lon": -93.505866
+    }
+  ],
+  "popularSurfaceRoutes": ["774", "747", "776", "777"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Metro Transit / Metropolitan Council (Plymouth Metrolink service data)",
+    "url": "https://www.metrotransit.org/data",
+    "license": "No explicit data reuse licence or terms were confirmed for these public feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "sourceAgencyIds": ["5"],
+    "feeds": [
+      {
+        "name": "Metro Transit regional GTFS, Plymouth Metrolink operator",
+        "url": "https://svc.metrotransit.org/mtgtfs/gtfs.zip",
+        "cacheFileName": "metro-transit-regional-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0B5CAB",
+    "defaultTextColor": "#FFFFFF",
+    "ignoreFeedRouteColors": true
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://svc.metrotransit.org/mtgtfs/vehiclepositions.pb",
+        "format": "protobuf",
+        "accept": "*/*",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://svc.metrotransit.org/mtgtfs/tripupdates.pb",
+        "format": "protobuf",
+        "accept": "*/*",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://svc.metrotransit.org/mtgtfs/alerts.pb",
+      "language": "en",
+      "accept": "*/*",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["747", "774", "776", "777", "790", "795"],
+    "rules": [
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

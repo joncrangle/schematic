@@ -10,6 +10,8 @@ import bataManifestRaw from "./us/mi/bata/manifest.json";
 import bataSchematicRaw from "./us/mi/bata/schematic.json";
 import cataManifestRaw from "./us/mi/cata/manifest.json";
 import cataSchematicRaw from "./us/mi/cata/schematic.json";
+import plymouthMetrolinkManifestRaw from "./us/mn/plymouth-metrolink/manifest.json";
+import plymouthMetrolinkSchematicRaw from "./us/mn/plymouth-metrolink/schematic.json";
 import southwestTransitManifestRaw from "./us/mn/southwest-transit/manifest.json";
 import southwestTransitSchematicRaw from "./us/mn/southwest-transit/schematic.json";
 import pathManifestRaw from "./us/nj/path/manifest.json";
@@ -616,6 +618,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(harrisonburgTransitManifestRaw, harrisonburgTransitSchematicRaw),
   lazyDefinition(mmvtaManifestRaw, mmvtaSchematicRaw),
   lazyDefinition(southwestTransitManifestRaw, southwestTransitSchematicRaw),
+  lazyDefinition(plymouthMetrolinkManifestRaw, plymouthMetrolinkSchematicRaw),
   lazyDefinition(triRailManifestRaw, triRailSchematicRaw),
   lazyDefinition(palmTranManifestRaw, palmTranSchematicRaw),
   lazyDefinition(cobblincManifestRaw, cobblincSchematicRaw),

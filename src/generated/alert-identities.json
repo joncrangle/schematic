@@ -1580,6 +1580,21 @@
       },
       "tripBuckets": 1
     },
+    "plymouth-metrolink": {
+      "sourceHash": "aa5f4284620c3eb30c906c6f36f6ffb1f8daff41ab8abec8d8c77dd31c948ef7",
+      "generation": "62f20f1d7873ba0d5e8752482b831472e75bf05855140a0fb7f1b97aef4fba2b",
+      "scope": {
+        "hash": "687e96cb9606d5ff56c5d2e5d6dec1cc179e3fc6aa00c3d13652be18af6ceabd",
+        "bytes": 7403
+      },
+      "trips": {
+        "0": {
+          "hash": "90d518bb8a5f9f42f9aef4968db849ecc73bafff40d2c2ce9c41df563a63eee4",
+          "bytes": 1082
+        }
+      },
+      "tripBuckets": 1
+    },
     "port-alberni": {
       "sourceHash": "f3b535ef736ea6f29e905d95b0e97117acf71af47e5cb0067dbac2cb405fd0b2",
       "generation": "33d7b5609fa1f1a35d85267204aef06c35800fa1562fabe275ced6159f596ff5",

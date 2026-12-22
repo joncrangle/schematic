@@ -1,0 +1,52 @@
+{
+  "hubs": [
+    {
+      "id": "plymouth-metrolink-southwest-transit-marquette2nd",
+      "endpoints": [
+        {
+          "agencyId": "plymouth-metrolink",
+          "stationName": "2nd Ave S & 7th St - Stop Group F",
+          "feedStopIds": ["53313"]
+        },
+        {
+          "agencyId": "southwest-transit",
+          "stationId": "marquette-2nd",
+          "stationName": "Marquette & 2nd Aves"
+        }
+      ]
+    },
+    {
+      "id": "plymouth-metrolink-southwest-transit-coffmanunion",
+      "endpoints": [
+        {
+          "agencyId": "plymouth-metrolink",
+          "stationId": "coffman-union",
+          "stationName": "Coffman Union"
+        },
+        {
+          "agencyId": "southwest-transit",
+          "stationId": "coffman-union",
+          "stationName": "Coffman Union"
+        }
+      ],
+      "badgeOffsets": {
+        "plymouth-metrolink": {
+          "dx": 0,
+          "dy": 36
+        },
+        "southwest-transit": {
+          "dx": 0,
+          "dy": -36
+        }
+      }
+    }
+  ],
+  "isolated": [
+    {
+      "agencyId": "southwest-transit",
+      "stationId": "marquette-2nd",
+      "stationName": "Marquette & 2nd Aves"
+    }
+  ],
+  "exclusions": []
+}
