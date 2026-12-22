@@ -1,5 +1,6 @@
 {
   "boardingIdentityAgencyIds": [
+    "grtc",
     "cata",
     "champaign-urbana-mtd",
     "fairfax-connector",
@@ -130,6 +131,26 @@
           "agencyId": "winston-salem-transit",
           "stationId": "transit-center",
           "stationName": "Transit Center"
+        }
+      ]
+    },
+    {
+      "id": "amtrak-flixbus-us-grtc-richmondmainstreet",
+      "endpoints": [
+        {
+          "agencyId": "amtrak",
+          "stationName": "Richmond Main Street Amtrak Station",
+          "feedStopIds": ["RVM"]
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Richmond",
+          "stationId": "richmond"
+        },
+        {
+          "agencyId": "grtc",
+          "stationId": "main-street-station",
+          "stationName": "Main Street Station"
         }
       ]
     },

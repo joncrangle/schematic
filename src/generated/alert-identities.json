@@ -857,6 +857,17 @@
       },
       "tripBuckets": 4
     },
+    "grtc": {
+      "sourceHash": "758cd08dbe8baee6cab23419f4595654e799a654e7089a5e4073cb4646b8a596",
+      "generation": "ba4bd332c434e57828f27c2949b09182d1d95a9ef0603ae983851bd54dbcd93b",
+      "trips": {
+        "0": {
+          "hash": "bb98eda1e6fffc09febc5ea007d479ed9c58496d9b2364c3840b9dc701fbda81",
+          "bytes": 41285
+        }
+      },
+      "tripBuckets": 1
+    },
     "guelph": {
       "sourceHash": "f0b1fd6627646e06759ee218c996f12c46ffbf40b1ffe59b50ff5ed361cdffe3",
       "generation": "839422bb33a427e327b7f297f8a1455ff4724f491a534c81837078cf2fce9823",
