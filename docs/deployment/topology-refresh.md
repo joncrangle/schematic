@@ -205,15 +205,36 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    seed can repair it. Without D1 access the script skips these agencies rather
    than publish their alert identities ungated.
 
-   Each run admits D1 writes, counted per row and index entry, up to a budget:
-   40,000 at night and 10,000 for each morning run below, so one UTC day's
-   scheduled runs write at most 60,000 of D1's 100,000 daily allowance. A feed
-   that does not fit is listed as deferred, keeps its committed assets, and is
-   admitted by a later run. A write above 40,000 is held back as an error; run
-   it by hand with `bun scripts/seed.ts --agency=AGENCY_ID --db=remote` once
-   the feed has taken effect. An agency's first regeneration is limited to 25
-   agencies per run, so adoption spreads over several nights. A manual dispatch
-   spends another run's budget from the same daily allowance.
+   D1 allows an account 100,000 row writes a day across every database. Each
+   run reads `rows_written_24h` for every database with `wrangler d1 info` and
+   admits writes, counted per row and index entry, only while the last 24
+   hours stay under 80,000 less a 10,000 reserve for notifications and other
+   traffic. Manual seeds, manual dispatches and notification writes count
+   against the same window, so a large manual seed leaves less for the next
+   runs. The nightly run also keeps room for pending feeds a morning run
+   applies that UTC day. If the usage cannot be read, a run admits at most
+   10,000. One run admits at most 40,000; a single write above that is held
+   back as an error, to run by hand with
+   `bun scripts/seed.ts --agency=AGENCY_ID --db=remote` once the feed has
+   taken effect.
+
+   A feed in effect that does not fit is listed as deferred, keeps its
+   committed assets, and is recorded as waiting in
+   `src/generated/station-data.json`. Waiting agencies, and pending feeds that
+   have taken effect, are prepared before every other agency, and the morning
+   runs select them. A feed deferred by a second run, or one whose committed
+   calendar ends within three days, is held back as an error. An agency's
+   first regeneration of a feed D1 already holds is limited to 25 agencies per
+   run.
+
+   Agencies whose seed writes indexes into their manifest (station boards,
+   timetable and train-map vendors, Passio and Samsara stations) are held back
+   as an error when their feed changes, since only a manual seed regenerates
+   those indexes. A feed that cannot be read for 21 days in a row is held back
+   as an error even when its calendar has not ended, or has no service dates.
+   The step stops admitting agencies 75 minutes after it starts and holds back
+   the rest as errors, so it ends inside the job's 120-minute timeout; the next
+   run starts with them.
 2. `scripts/publish-schedule-refresh.ts` stops if nothing changed. It refuses
    changes outside the generated asset directories, those agencies'
    `schematic.json`, and regional `interchanges.jsonc` files, and a
@@ -224,20 +245,26 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
 3. It commits and pushes to `main` on GitHub, then Forgejo, without forcing.
    Both must still be at the checked-out commit.
 4. It runs `bun run deploy` only when the live deployment records that commit's
-   parent. Otherwise `main` holds code nobody deployed, and it only warns.
+   parent. Otherwise `main` holds code nobody deployed, and the step fails
+   after pushing. It also fails when nothing changed but production does not
+   run `HEAD`.
 5. After a successful publish, `scripts/apply-station-data.ts` writes the
    regenerated agencies' rows to D1 once their files match `HEAD` and the
    publish step has confirmed production runs `HEAD`, so D1 never leads the
-   Worker bundle. It retries a failed Wrangler command twice and refuses a
+   Worker bundle, and fails while production does not run `HEAD`. It retries a
+   failed Wrangler command twice and refuses a
    write larger than the one its run admitted. A failed write is retried by
    the next nightly run, which finds D1 still on the older feed hash.
 
-`.forgejo/workflows/station-data-refresh.yml` repeats this job at 08:00 and
-11:00 UTC, in the same concurrency group, for agencies whose recorded pending
-feed has taken effect, so a feed reaches riders near the start of its first
-service day across the Americas rather than that evening. Most mornings no
-feed is due, and it downloads nothing and changes nothing. It needs the same
-variable and secrets as the `assets` job.
+`.forgejo/workflows/station-data-refresh.yml` repeats this job hourly from
+07:00 to 11:00 UTC, in the same concurrency group, for agencies that are
+waiting or whose recorded pending feed has taken effect, so a feed reaches
+riders near the start of its first service day across the Americas rather than
+that evening. Each run spends what the account's last 24 hours allow. Most
+mornings nothing is due, and it downloads nothing and changes nothing. It needs
+the same variable and secrets as the `assets` job. Both workflows rely on the
+runner honouring `concurrency:`, so two runs never plan against the same D1
+state; check that your Forgejo runner version supports it.
 
 A manual `--db=remote` seed bypasses the date gate. If it loads a feed early,
 the next run finds D1 on that feed, regenerates the station data, and
@@ -347,7 +374,7 @@ A publisher failure is an HTTP error, timeout, DNS, TLS, or connection failure, 
 
 The remote CLI exits nonzero for invalid input, a cycle-level failure, any agency in `failedAgencyIds`, or a run in which every attempted feed failed, which points at the runner. `needs-seed` is a warning, not a failure exit. Automatic retry is at the agency's next weekly opportunity, not the next daily cycle.
 
-Each successful refresh stamps `topology_meta.last_sync`, including one that found nothing to change. That stamp is the only write of an unchanged refresh. Request reads remain write-free. Existing warm topology caches can serve older data for up to ten minutes after a write.
+Each successful run of this CLI stamps `topology_meta.last_sync`, including one that found nothing to change. The Forgejo asset job does not: it writes D1 only when a feed changed, so with that job alone `last_sync` dates the last feed change rather than the last check. That stamp is the only write of an unchanged refresh. Request reads remain write-free. Existing warm topology caches can serve older data for up to ten minutes after a write.
 
 Manual seeding is the authority for initial population, emergency changes, and destination repair. Verification ignores stored destination hash metadata and compares actual rows, even when that metadata contains invalid JSON. It still writes only differences. Use `bun scripts/seed.ts --agency=AGENCY_ID --db=sqlite` for self-hosting or `--db=remote` for configured remote D1.
 

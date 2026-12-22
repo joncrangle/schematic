@@ -88,12 +88,16 @@ the station data realtime trip IDs are matched against could disagree for up to
 a week. The Forgejo asset job therefore applies every agency's new feed, `seed`
 or NextBus topology alike, once its first service day has begun in the agency's
 time zone, since realtime trip IDs switch then. Until then it keeps the
-committed alert identities and records the pending feed, and morning runs at
-08:00 and 11:00 UTC apply it near 03:00 local time. It regenerates the
+committed alert identities and records the pending feed, and hourly morning
+runs from 07:00 to 11:00 UTC apply it near 03:00 local time. It regenerates the
 `stationIndex`, commits only the interchange changes the feed causes, publishes
 the matching alert identities, and writes D1 once production runs that commit.
-Each run admits D1 writes up to a budget and defers the rest, so a day's runs
-stay well inside D1's daily write allowance.
+Each run reads the account's D1 writes over the last 24 hours and admits
+writes only while they stay under 80,000 of the 100,000 daily allowance, less a
+reserve for notifications. A feed that does not fit is recorded as waiting and
+goes first in the next run; a second deferral, or a committed calendar about to
+end, fails the job. Agencies whose seed writes manifest indexes are held back
+for a manual seed when their feed changes.
 
 Deployments that run the weekly refresh without the asset job keep the manual
 path. Moved-stop warnings print the old and new coordinates and these commands:
@@ -110,7 +114,8 @@ Review, commit, and deploy the generated artifacts.
 - Self-hosted and Cloudflare deployments share the read kernel, warm cache,
   writer, and seed path. They differ only in what schedules the weekly refresh.
 - With the asset job, topology changes reach riders on the feed's first service
-  day, or a night or two later when a run's D1 budget is spent. With the weekly
+  day. When D1's daily allowance is spent they wait for the next run, which
+  fails the job if it cannot apply them either. With the weekly
   refresh alone, they reach riders within a week. A manual seed applies them
   immediately. Either way, warm caches add up to ten minutes.
 - Unchanged topology costs no database writes.

@@ -33,6 +33,8 @@ this check.
 The nightly asset job applies a new feed's static assets, station data and D1
 rows together once the feed takes effect; see
 [generated schedule assets](../deployment/topology-refresh.md#generated-schedule-assets).
+It holds back, as an error, an agency whose seed writes indexes into its
+manifest, which needs a manual seed instead.
 Without that job, run a manual SQLite seed and deploy after GTFS identity
 changes, because the weekly database refresh does not update deployed static
 assets. A newly introduced trip stays unresolved in alerts until deployment, while
@@ -228,8 +230,9 @@ hashes, so they can repair corruption.
   Startup never refreshes everything or catches up missed runs.
 - Refresh never populates an empty store. It logs `needs-seed` and stops. Use
   the seed command for the first population, urgent updates, and repairs. An
-  unchanged check still advances `topology_meta.last_sync`, which dates the last
-  successful refresh.
+  unchanged check by either driver still advances `topology_meta.last_sync`,
+  which dates the last successful refresh. The Forgejo asset job writes D1 only
+  when a feed changes, so with it alone `last_sync` dates the last change.
 - Until the first seed lands, an agency's route catalogue answers 503, its
   nearby and saved boards fail as unavailable, and station cards without
   departures report stale, instead of serving a fresh empty list. A seeded
