@@ -545,7 +545,8 @@ so link lists and booking steps don't become notices.
   body, fails the read, so declare `coverage: "partial"`: unnamed headings are
   never read. A page with no `<main>` element is read from its `body`, and needs
   its closing `</html>` tag. Site builders such as Wix put each heading in its
-  own element, apart from its body. `noticeSectionWrappers: true` reads a
+  own element, apart from its body. Zero-width characters in the heading or the declared
+  name are ignored. `noticeSectionWrappers: true` reads a
   declared heading that is alone in its wrapper from after that wrapper instead.
 - **Date-led boards.** Date paragraphs followed by `h4` headings, as on Ontario
   Northland's Service updates board, also work. The stated date is the start;
@@ -947,6 +948,53 @@ The page fails without one drawer, without the home banner or its closing tag,
 when an alert sits outside the drawer's list, or when the count in the drawer
 heading differs from the listed alerts. The daemon uses the same parser name and
 accepts `routeNames`.
+
+### `notice-blocks`
+
+Reads any page that repeats its notices in one kind of block, such as cards, slides,
+rows or a banner, from selectors the manifest declares:
+
+```json
+{
+  "type": "web",
+  "parser": "notice-blocks",
+  "url": "https://operator.example/service-notices/",
+  "coverage": "partial",
+  "partialOnFailure": true,
+  "retireWhileFailed": true,
+  "noticeBlocks": { "block": ".post-card" }
+}
+```
+
+Prefer it to a new parser for one operator's markup. A selector is one `.class` or one
+`[attribute^="prefix"]`, for markup whose classes are generated.
+
+- **`block`** holds one whole notice. Every block becomes a notice, whatever its wording,
+  so a slide about hiring shows as one too. Rate unrelated blocks as information.
+- **`title`** defaults to the block's first heading, then its first line, cut at 120
+  characters with the full line kept in the description.
+- **`routes`** holds published route labels, one per link when it has links. The whole
+  label, or its part before a colon, must be a name in `routeNames`. One unknown label
+  makes the notice systemwide. Declare it only where the operator's tags are
+  complete: Humboldt's news tags name fewer routes than the text does, so its notices stay
+  systemwide.
+- **`fragment: true`** reads a bare HTML fragment, such as a Drupal `site_alert`
+  response. Its leading `<!-- start | served | end -->` comment, in Unix seconds, sets the
+  period.
+- **`archiveAfterMinutes`** moves a notice published longer ago to the category
+  `notice-blocks-archive`. Use it for a news list with no end dates: old posts stay listed,
+  and rules can rate them as information without hiding one that still applies.
+
+Dates come only from a line that is wholly a caption: `Effective 12/25/2026`,
+`Published: Nov 24, 2026`, or `Starts Aug. 9, 2026 at 11:00 am EDT · Ends …`, in the
+agency time zone. A repeated, reversed or unreadable caption leaves the notice open. Every
+notice sets `stopScoped: false`, carries `UNKNOWN_EFFECT` and has the category
+`notice-blocks`, so rate that category with rules.
+
+Every read is partial, and the manifest must declare `coverage: "partial"`, so these
+notices are displayed but never pushed and never clear. A page without a readable block, or
+one without its closing tag, fails. The daemon uses the same parser name, takes the same
+`noticeBlocks` and `routeNames`, and requires `timeZone`.
 
 ## Keyed service notice boards
 

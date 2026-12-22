@@ -107,7 +107,8 @@ function findElement(node: HtmlNode, tagName: string): HtmlElement | undefined {
   return undefined;
 }
 
-function plainText(node: HtmlNode): string {
+/** The text `stripHtml` recovers, read from a parsed node without another parse. */
+export function plainText(node: HtmlNode): string {
   const parts: string[] = [];
   appendText(node, parts);
   return parts

@@ -260,6 +260,31 @@ describe("agency contract schemas", () => {
     ).toThrow();
   });
 
+  const noticeBlocksPage = {
+    type: "web" as const,
+    parser: "notice-blocks" as const,
+    url: "https://sample.test/notices",
+    coverage: "partial" as const,
+    noticeBlocks: { block: '[aria-label^="Row for"]', routes: ".routes" },
+    routeNames: { "4": ["Route 4"] },
+  };
+
+  it("keeps a notice block source's selectors through decoding", () => {
+    expect(Schema.decodeUnknownSync(AlertSourceSchema)(noticeBlocksPage)).toEqual(noticeBlocksPage);
+  });
+
+  it.each([
+    { option: "no selectors", change: { noticeBlocks: undefined } },
+    { option: "complete coverage", change: { coverage: undefined } },
+    { option: "route labels it cannot map", change: { routeNames: undefined } },
+    { option: "a compound selector", change: { noticeBlocks: { block: "div .card" } } },
+    { option: "selectors for another parser", change: { parser: "heading-service-notices" } },
+  ])("rejects a notice block source declaring $option", ({ change }) => {
+    expect(() =>
+      Schema.decodeUnknownSync(AlertSourceSchema)({ ...noticeBlocksPage, ...change }),
+    ).toThrow();
+  });
+
   describe("an authoritative alert source", () => {
     const board = {
       type: "json" as const,

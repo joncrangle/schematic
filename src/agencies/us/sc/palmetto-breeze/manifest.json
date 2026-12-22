@@ -534,6 +534,21 @@
       "emptyIsStale": true,
       "coverage": "partial",
       "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.palmettobreezetransit.com/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".wixui-collapsible-text__text"
+      },
+      "requestTimeoutMs": 8000,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 600
     }
   ],
   "alertInterpretation": {
@@ -549,6 +564,55 @@
       "6393": "512"
     },
     "rules": [
+      {
+        "priority": 620,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\bno (bus |train |transit )?service\\b",
+            "\\b(service|services|transit|buses|trains|routes?)\\b[^.]{0,40}\\b(is|are|be|been|remain|remains) (currently |temporarily )?(closed|suspended|cancell?ed|not (running|operating))\\b",
+            "\\b(service|services|buses|trains|routes?)\\b[^.]{0,40}\\b(will not|won['’]t) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closing|closures?|relocat\\w*|delay(s|ed)?|disrupt\\w*)\\b",
+            "\\breduced (holiday )?(schedule|service)\\b",
+            "\\b(weekend|saturday|sunday|holiday|modified) (service|schedule)\\b",
+            "\\bno longer (serv\\w+|run|runs|stop|stops)\\b",
+            "\\bservices? (will )?ends?\\b",
+            "\\bstops?\\b[^.]{0,60}\\b(moving|moved|(not|be) (be )?serv\\w+)\\b",
+            "\\b(service|schedule|route|stop) (changes?|modifications?|updates?)\\b",
+            "\\binclement weather\\b",
+            "\\bpilot modifications\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 605,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
       {
         "priority": 200,
         "raisesOnly": true,
@@ -572,8 +636,8 @@
             "will not operate",
             "won't run",
             "won't operate",
-            "won\u2019t run",
-            "won\u2019t operate"
+            "won’t run",
+            "won’t operate"
           ]
         },
         "result": {

@@ -12,16 +12,66 @@
     "region": "or"
   },
   "bounds": [
-    { "minLat": 45.18, "maxLat": 45.245, "minLon": -123.255, "maxLon": -123.15 },
-    { "minLat": 45.205, "maxLat": 45.255, "minLon": -123.125, "maxLon": -123.065 },
-    { "minLat": 45.105, "maxLat": 45.165, "minLon": -123.22, "maxLon": -123.185 },
-    { "minLat": 44.944, "maxLat": 45.03, "minLon": -123.1, "maxLon": -123.041 },
-    { "minLat": 45.045, "maxLat": 45.11, "minLon": -123.63, "maxLon": -123.37 },
-    { "minLat": 45.28, "maxLat": 45.355, "minLon": -123.2, "maxLon": -123.165 },
-    { "minLat": 45.365, "maxLat": 45.445, "minLon": -123.165, "maxLon": -123.13 },
-    { "minLat": 45.51, "maxLat": 45.53, "minLon": -123.105, "maxLon": -122.975 },
-    { "minLat": 45.265, "maxLat": 45.32, "minLon": -123.025, "maxLon": -122.92 },
-    { "minLat": 45.345, "maxLat": 45.44, "minLon": -122.88, "maxLon": -122.76 }
+    {
+      "minLat": 45.18,
+      "maxLat": 45.245,
+      "minLon": -123.255,
+      "maxLon": -123.15
+    },
+    {
+      "minLat": 45.205,
+      "maxLat": 45.255,
+      "minLon": -123.125,
+      "maxLon": -123.065
+    },
+    {
+      "minLat": 45.105,
+      "maxLat": 45.165,
+      "minLon": -123.22,
+      "maxLon": -123.185
+    },
+    {
+      "minLat": 44.944,
+      "maxLat": 45.03,
+      "minLon": -123.1,
+      "maxLon": -123.041
+    },
+    {
+      "minLat": 45.045,
+      "maxLat": 45.11,
+      "minLon": -123.63,
+      "maxLon": -123.37
+    },
+    {
+      "minLat": 45.28,
+      "maxLat": 45.355,
+      "minLon": -123.2,
+      "maxLon": -123.165
+    },
+    {
+      "minLat": 45.365,
+      "maxLat": 45.445,
+      "minLon": -123.165,
+      "maxLon": -123.13
+    },
+    {
+      "minLat": 45.51,
+      "maxLat": 45.53,
+      "minLon": -123.105,
+      "maxLon": -122.975
+    },
+    {
+      "minLat": 45.265,
+      "maxLat": 45.32,
+      "minLon": -123.025,
+      "maxLon": -122.92
+    },
+    {
+      "minLat": 45.345,
+      "maxLat": 45.44,
+      "minLon": -122.88,
+      "maxLon": -122.76
+    }
   ],
   "cityPresets": [
     {
@@ -98,11 +148,75 @@
       "language": "en",
       "cloudflareMaxCrawlPages": 1,
       "pollIntervalSeconds": 300
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://ycbus.org/service-notices/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".post-card"
+      },
+      "requestTimeoutMs": 8000,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 600
     }
   ],
   "alertInterpretation": {
     "lineIds": ["1", "2", "3", "4", "11", "22", "33", "44"],
     "rules": [
+      {
+        "priority": 620,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\bno (bus |train |transit )?service\\b",
+            "\\b(service|services|transit|buses|trains|routes?)\\b[^.]{0,40}\\b(is|are|be|been|remain|remains) (currently |temporarily )?(closed|suspended|cancell?ed|not (running|operating))\\b",
+            "\\b(service|services|buses|trains|routes?)\\b[^.]{0,40}\\b(will not|won['’]t) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closing|closures?|relocat\\w*|delay(s|ed)?|disrupt\\w*)\\b",
+            "\\breduced (holiday )?(schedule|service)\\b",
+            "\\b(weekend|saturday|sunday|holiday|modified) (service|schedule)\\b",
+            "\\bno longer (serv\\w+|run|runs|stop|stops)\\b",
+            "\\bservices? (will )?ends?\\b",
+            "\\bstops?\\b[^.]{0,60}\\b(moving|moved|(not|be) (be )?serv\\w+)\\b",
+            "\\b(service|schedule|route|stop) (changes?|modifications?|updates?)\\b",
+            "\\binclement weather\\b",
+            "\\bpilot modifications\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 605,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
       {
         "priority": 500,
         "match": {
@@ -110,27 +224,51 @@
           "sourceValue": "Service calendar",
           "excludeEffects": ["DETOUR"]
         },
-        "result": { "kind": "suspension", "severity": "severe" }
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
       },
       {
         "priority": 250,
-        "match": { "effects": ["NO_SERVICE"] },
-        "result": { "kind": "suspension", "severity": "severe" }
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
       },
       {
         "priority": 100,
-        "match": { "effects": ["DETOUR"] },
-        "result": { "kind": "delay", "severity": "degraded", "serviceChange": "detour" }
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
       },
       {
         "priority": 50,
-        "match": { "effects": ["REDUCED_SERVICE", "SIGNIFICANT_DELAYS", "MODIFIED_SERVICE"] },
-        "result": { "kind": "delay", "severity": "degraded" }
+        "match": {
+          "effects": ["REDUCED_SERVICE", "SIGNIFICANT_DELAYS", "MODIFIED_SERVICE"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
       },
       {
         "priority": 10,
-        "match": { "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"] },
-        "result": { "kind": "delay", "severity": "degraded" }
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
       }
     ]
   }

@@ -143,6 +143,10 @@ export function decodeHeadingServiceNotices(
 const PROTECTED_ADDRESS =
   /<a\b[^>]*href="[^"]*\/cdn-cgi\/l\/email-protection[^"]*"[^>]*>[\s\S]*?<\/a>/giu;
 
+/** Rich-text editors leave zero-width characters in headings, which no operator can see. */
+const INVISIBLE = /[\u00AD\u200B-\u200F\u2060\uFEFF]/gu;
+const visible = (text: string) => text.replace(INVISIBLE, "").replace(/\s+/gu, " ").trim();
+
 /** Declared sections of a page that is otherwise navigation and standing policy.
  * A section ends at the next heading of its level or at the end of its container.
  * With `wrappers`, a heading alone in its wrapper is read from after that wrapper instead.
@@ -178,15 +182,14 @@ function decodeNoticeSections(
     if ("childNodes" in node) node.childNodes.forEach(walk);
   };
   walk(parse(html.replace(PROTECTED_ADDRESS, '<a href="#">email address</a>')));
+  const names = noticeSections.map((name) => visible(name).toLowerCase());
   const sections = new Map<string, Set<string>>();
   for (const heading of headings) {
-    const title = stripHtml(serializeOuter(heading)).replace(/\s+/gu, " ").trim();
+    const title = visible(stripHtml(serializeOuter(heading)));
     const lower = title.toLowerCase();
     if (
-      !noticeSections.some(
-        (name) =>
-          lower.startsWith(name.toLowerCase()) &&
-          /^\s*(?:[-–—:]|$)/u.test(lower.slice(name.length)),
+      !names.some(
+        (name) => lower.startsWith(name) && /^\s*(?:[-–—:]|$)/u.test(lower.slice(name.length)),
       )
     )
       continue;

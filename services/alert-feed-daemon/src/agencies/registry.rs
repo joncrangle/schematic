@@ -65,6 +65,8 @@ struct FeedFile {
     #[serde(default)]
     notice_section_wrappers: PresentJsonValue,
     #[serde(default)]
+    notice_blocks: PresentJsonValue,
+    #[serde(default)]
     time_zone: PresentJsonValue,
     #[serde(default = "enabled_by_default")]
     enabled: bool,
@@ -151,6 +153,7 @@ enum ParserKind {
     CurrentAdvisoryAccordion,
     ElementorAccordionNotices,
     RiderAlertDrawer,
+    NoticeBlocks,
     RouteAccordionAlerts,
     OpencitiesNotices,
     DrupalAlertList,
@@ -261,6 +264,11 @@ pub enum ConfiguredParser {
     },
     CurrentAdvisoryAccordion,
     ElementorAccordionNotices,
+    NoticeBlocks {
+        time_zone: Zone,
+        blocks: crate::parsers::notice_blocks::NoticeBlocks,
+        route_names: std::collections::BTreeMap<String, Vec<String>>,
+    },
     RiderAlertDrawer {
         route_names: std::collections::BTreeMap<String, Vec<String>>,
     },
@@ -387,6 +395,9 @@ pub fn parse_registry_config_with_secrets(
         {
             return Err("noticeSectionWrappers must be true, beside noticeSections".into());
         }
+        if feed.notice_blocks.0.is_some() != matches!(feed.parser, ParserKind::NoticeBlocks) {
+            return Err("noticeBlocks is required by, and only for, notice-blocks".into());
+        }
         if feed.route_names.0.is_some()
             && !matches!(
                 feed.parser,
@@ -403,10 +414,11 @@ pub fn parse_registry_config_with_secrets(
                     | ParserKind::RouteFooterAlertCards
                     | ParserKind::DatedAlertParagraphs
                     | ParserKind::RiderAlertDrawer
+                    | ParserKind::NoticeBlocks
             )
         {
             return Err(
-                "routeNames is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, route-station-advisories, calendar-posting-advisories, connexionz-service-calendar, route-alert-cards, route-footer-alert-cards, dated-alert-paragraphs, and rider-alert-drawer"
+                "routeNames is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, route-station-advisories, calendar-posting-advisories, connexionz-service-calendar, route-alert-cards, route-footer-alert-cards, dated-alert-paragraphs, rider-alert-drawer, and notice-blocks"
                     .into(),
             );
         }
@@ -531,6 +543,7 @@ pub fn parse_registry_config_with_secrets(
             | ParserKind::CurrentAdvisoryAccordion
             | ParserKind::ElementorAccordionNotices
             | ParserKind::RiderAlertDrawer
+            | ParserKind::NoticeBlocks
             | ParserKind::RouteAccordionAlerts
             | ParserKind::OpencitiesNotices
             | ParserKind::DrupalAlertList
@@ -570,6 +583,7 @@ pub fn parse_registry_config_with_secrets(
                                     | ParserKind::DisruptionDetailsTable
                                     | ParserKind::CalendarPostingAdvisories
                                     | ParserKind::ConnexionzServiceCalendar
+                                    | ParserKind::NoticeBlocks
                             ))
                     {
                         return Err(format!(
@@ -714,7 +728,8 @@ pub fn parse_registry_config_with_secrets(
                         | ParserKind::RouteAlertCards
                         | ParserKind::RouteFooterAlertCards
                         | ParserKind::DatedAlertParagraphs
-                        | ParserKind::RiderAlertDrawer => {
+                        | ParserKind::RiderAlertDrawer
+                        | ParserKind::NoticeBlocks => {
                             let route_names: std::collections::BTreeMap<String, Vec<String>> =
                                 match feed.route_names.0.as_ref() {
                                     Some(value) => serde_json::from_value(value.clone())
@@ -739,6 +754,35 @@ pub fn parse_registry_config_with_secrets(
                                 }
                                 ParserKind::DatedAlertParagraphs => {
                                     ConfiguredParser::DatedAlertParagraphs { route_names }
+                                }
+                                ParserKind::NoticeBlocks => {
+                                    let zone = decode_required_option::<String>(
+                                        feed.time_zone.0.as_ref(),
+                                        "timeZone",
+                                        &feed.id,
+                                    )?;
+                                    let blocks =
+                                        decode_required_option::<
+                                            crate::parsers::notice_blocks::NoticeBlocks,
+                                        >(
+                                            feed.notice_blocks.0.as_ref(), "noticeBlocks", &feed.id
+                                        )?;
+                                    if !blocks.is_valid() {
+                                        return Err(
+                                            "noticeBlocks holds an unsupported selector".into()
+                                        );
+                                    }
+                                    if blocks.routes.is_some() && route_names.is_empty() {
+                                        return Err(
+                                            "noticeBlocks routes requires routeNames".into()
+                                        );
+                                    }
+                                    ConfiguredParser::NoticeBlocks {
+                                        time_zone: Zone::from_str(&zone)
+                                            .map_err(|_| "invalid timeZone")?,
+                                        blocks,
+                                        route_names,
+                                    }
                                 }
                                 ParserKind::RiderAlertDrawer => {
                                     ConfiguredParser::RiderAlertDrawer { route_names }
@@ -1414,6 +1458,32 @@ mod tests {
         ));
         let invalid = valid.replace("2026-11-30", "2026-02-30");
         assert!(parse_registry_config(&invalid, None, None).is_err());
+    }
+
+    #[test]
+    fn notice_blocks_requires_its_selectors_and_time_zone() {
+        let valid = r#"{"feeds":[{"id":"sample","parser":"notice-blocks","upstreamUrl":"https://example.test/board","timeZone":"America/New_York","noticeBlocks":{"block":".card","routes":".routes"},"routeNames":{"4":["Route 4"]}}]}"#;
+        let registry = parse_registry_config(valid, None, None).expect("declared blocks");
+        assert!(matches!(
+            &registry.feeds[0].parser,
+            ConfiguredParser::NoticeBlocks { blocks, .. } if blocks.block == ".card"
+        ));
+        for (from, to) in [
+            (
+                r#","noticeBlocks":{"block":".card","routes":".routes"}"#,
+                "",
+            ),
+            (r#""timeZone":"America/New_York","#, ""),
+            (r#","routeNames":{"4":["Route 4"]}"#, ""),
+            (r#"".card""#, r#""div .card""#),
+            ("notice-blocks", "elementor-accordion-notices"),
+        ] {
+            let invalid = valid.replace(from, to);
+            assert!(
+                parse_registry_config(&invalid, None, None).is_err(),
+                "{invalid}"
+            );
+        }
     }
 
     #[test]

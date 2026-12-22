@@ -2256,6 +2256,12 @@
       ]
     },
     {
+      "name": "matches a declared section whose heading and name hold invisible characters",
+      "noticeSections": ["Rider\u200b Alerts"],
+      "html": "<main><div><h3>\ufeffRider Al\u00aderts\u200b<strong>\u200b\u2060</strong></h3><p>No trains on Friday.</p></div></main>",
+      "notices": [{ "title": "Rider Alerts", "description": "No trains on Friday." }]
+    },
+    {
       "name": "fails declared sections on a page with no main element cut off before it closes",
       "noticeSections": ["Service Alerts"],
       "html": "<!doctype html><html><body><div><h1>Service Alerts</h1><p>Route 4 is",
