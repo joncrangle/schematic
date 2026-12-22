@@ -1,0 +1,1281 @@
+{
+  "viewBoxWidth": 1520,
+  "viewBoxHeight": 1860,
+  "lines": [
+    {
+      "id": "301",
+      "name": "301 South Laurel",
+      "color": "#3D6FB4",
+      "points": [
+        {
+          "x": 605,
+          "y": 1350
+        },
+        {
+          "x": 550,
+          "y": 1406
+        },
+        {
+          "x": 550,
+          "y": 1444
+        },
+        {
+          "x": 660,
+          "y": 1554
+        },
+        {
+          "x": 660,
+          "y": 1714
+        }
+      ]
+    },
+    {
+      "id": "302",
+      "name": "302 Greenbelt Metro Station",
+      "color": "#D6308C",
+      "points": [
+        {
+          "x": 605,
+          "y": 1350
+        },
+        {
+          "x": 484,
+          "y": 1350
+        },
+        {
+          "x": 440,
+          "y": 1394
+        },
+        {
+          "x": 440,
+          "y": 1499
+        },
+        {
+          "x": 572,
+          "y": 1631
+        },
+        {
+          "x": 308,
+          "y": 1631
+        },
+        {
+          "x": 253,
+          "y": 1686
+        },
+        {
+          "x": 253,
+          "y": 1785
+        }
+      ]
+    },
+    {
+      "id": "401",
+      "name": "401 Harper's Choice / Clary's Forest",
+      "color": "#4C7A24",
+      "points": [
+        {
+          "x": 396,
+          "y": 476
+        },
+        {
+          "x": 330,
+          "y": 476
+        },
+        {
+          "x": 253,
+          "y": 399
+        },
+        {
+          "x": 176,
+          "y": 399
+        },
+        {
+          "x": 176,
+          "y": 504
+        },
+        {
+          "x": 132,
+          "y": 548
+        },
+        {
+          "x": 66,
+          "y": 548
+        }
+      ]
+    },
+    {
+      "id": "403",
+      "name": "403 Executive Park Drive",
+      "color": "#C09864",
+      "points": [
+        {
+          "x": 396,
+          "y": 476
+        },
+        {
+          "x": 396,
+          "y": 443
+        },
+        {
+          "x": 528,
+          "y": 311
+        },
+        {
+          "x": 660,
+          "y": 311
+        },
+        {
+          "x": 770,
+          "y": 421
+        },
+        {
+          "x": 770,
+          "y": 476
+        }
+      ]
+    },
+    {
+      "id": "404",
+      "name": "404 Hickory Ridge",
+      "color": "#F7941E",
+      "points": [
+        {
+          "x": 396,
+          "y": 476
+        },
+        {
+          "x": 369,
+          "y": 504
+        },
+        {
+          "x": 176,
+          "y": 504
+        },
+        {
+          "x": 176,
+          "y": 614
+        }
+      ]
+    },
+    {
+      "id": "405",
+      "name": "405 Ellicott City",
+      "color": "#FFC20E",
+      "points": [
+        {
+          "x": 880,
+          "y": 234
+        },
+        {
+          "x": 814,
+          "y": 168
+        },
+        {
+          "x": 253,
+          "y": 168
+        }
+      ]
+    },
+    {
+      "id": "407",
+      "name": "407 Owen Brown / Kings Contrivance",
+      "color": "#7A4A1E",
+      "points": [
+        {
+          "x": 396,
+          "y": 476
+        },
+        {
+          "x": 506,
+          "y": 586
+        },
+        {
+          "x": 506,
+          "y": 850
+        },
+        {
+          "x": 550,
+          "y": 894
+        },
+        {
+          "x": 726,
+          "y": 894
+        },
+        {
+          "x": 726,
+          "y": 1004
+        },
+        {
+          "x": 638,
+          "y": 1092
+        },
+        {
+          "x": 495,
+          "y": 1092
+        },
+        {
+          "x": 374,
+          "y": 971
+        }
+      ]
+    },
+    {
+      "id": "408",
+      "name": "408 Lark Brown / Waterloo",
+      "color": "#B08D4C",
+      "points": [
+        {
+          "x": 396,
+          "y": 476
+        },
+        {
+          "x": 462,
+          "y": 542
+        },
+        {
+          "x": 770,
+          "y": 542
+        },
+        {
+          "x": 814,
+          "y": 586
+        },
+        {
+          "x": 814,
+          "y": 806
+        },
+        {
+          "x": 726,
+          "y": 894
+        },
+        {
+          "x": 770,
+          "y": 938
+        },
+        {
+          "x": 869,
+          "y": 938
+        },
+        {
+          "x": 946,
+          "y": 861
+        }
+      ]
+    },
+    {
+      "id": "409",
+      "name": "409 Elkridge Corners",
+      "color": "#57509E",
+      "points": [
+        {
+          "x": 605,
+          "y": 1350
+        },
+        {
+          "x": 682,
+          "y": 1274
+        },
+        {
+          "x": 842,
+          "y": 1274
+        },
+        {
+          "x": 946,
+          "y": 1169
+        },
+        {
+          "x": 946,
+          "y": 1092
+        },
+        {
+          "x": 1001,
+          "y": 1037
+        },
+        {
+          "x": 1375,
+          "y": 663
+        }
+      ]
+    },
+    {
+      "id": "501",
+      "name": "501 Columbia / Arundel Mills",
+      "color": "#A7B4BC",
+      "points": [
+        {
+          "x": 396,
+          "y": 476
+        },
+        {
+          "x": 462,
+          "y": 476
+        },
+        {
+          "x": 726,
+          "y": 740
+        },
+        {
+          "x": 726,
+          "y": 894
+        },
+        {
+          "x": 869,
+          "y": 1037
+        },
+        {
+          "x": 1331,
+          "y": 1037
+        },
+        {
+          "x": 1408,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "502",
+      "name": "502 Laurel / Arundel Mills",
+      "color": "#FFE600",
+      "points": [
+        {
+          "x": 605,
+          "y": 1350
+        },
+        {
+          "x": 1018,
+          "y": 1350
+        },
+        {
+          "x": 1408,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "503",
+      "name": "503 Laurel / Columbia",
+      "color": "#C4161C",
+      "points": [
+        {
+          "x": 396,
+          "y": 476
+        },
+        {
+          "x": 396,
+          "y": 542
+        },
+        {
+          "x": 550,
+          "y": 696
+        },
+        {
+          "x": 550,
+          "y": 982
+        },
+        {
+          "x": 726,
+          "y": 1158
+        },
+        {
+          "x": 726,
+          "y": 1230
+        },
+        {
+          "x": 605,
+          "y": 1350
+        }
+      ]
+    },
+    {
+      "id": "505",
+      "name": "505 Columbia / Catonsville",
+      "color": "#E2568F",
+      "points": [
+        {
+          "x": 396,
+          "y": 476
+        },
+        {
+          "x": 704,
+          "y": 168
+        },
+        {
+          "x": 1276,
+          "y": 168
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "mall",
+      "name": "Mall in Columbia",
+      "x": 396,
+      "y": 476,
+      "lines": ["401", "403", "404", "407", "408", "501", "503", "505"],
+      "label": {
+        "x": 372,
+        "y": 527,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wilde",
+      "name": "Wilde Lake",
+      "x": 286,
+      "y": 432,
+      "lines": ["401"],
+      "label": {
+        "x": 266,
+        "y": 447,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "harper",
+      "name": "Harper's Choice",
+      "x": 176,
+      "y": 399,
+      "lines": ["401"],
+      "label": {
+        "x": 150,
+        "y": 399,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hch",
+      "name": "Howard County Hospital",
+      "x": 176,
+      "y": 504,
+      "lines": ["401", "404"],
+      "label": {
+        "x": 150,
+        "y": 506,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "clary",
+      "name": "Clary's Forest",
+      "x": 66,
+      "y": 548,
+      "lines": ["401"],
+      "label": {
+        "x": 66,
+        "y": 582,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hrvc",
+      "name": "Hickory Ridge",
+      "x": 176,
+      "y": 614,
+      "lines": ["404"],
+      "label": {
+        "x": 202,
+        "y": 616,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "dorsey",
+      "name": "Dorsey's Search",
+      "x": 638,
+      "y": 311,
+      "lines": ["403"],
+      "label": {
+        "x": 662,
+        "y": 285,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "col100",
+      "name": "Columbia 100 Pkwy",
+      "x": 770,
+      "y": 476,
+      "lines": ["403"],
+      "label": {
+        "x": 796,
+        "y": 478,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pine",
+      "name": "Pine Orchard Lane",
+      "x": 253,
+      "y": 168,
+      "lines": ["405"],
+      "label": {
+        "x": 253,
+        "y": 203,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-ec",
+      "name": "Walmart Ellicott City",
+      "x": 759,
+      "y": 168,
+      "lines": ["405", "505"],
+      "label": {
+        "x": 759,
+        "y": 133,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "old-ec",
+      "name": "Old Ellicott City",
+      "x": 880,
+      "y": 234,
+      "lines": ["405"],
+      "label": {
+        "x": 906,
+        "y": 236,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "catonsville",
+      "name": "Walmart Catonsville",
+      "x": 1276,
+      "y": 168,
+      "lines": ["505"],
+      "label": {
+        "x": 1276,
+        "y": 203,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "oakland-mills",
+      "name": "Oakland Mills",
+      "x": 506,
+      "y": 740,
+      "lines": ["407"],
+      "label": {
+        "x": 480,
+        "y": 742,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "owen-brown",
+      "name": "Owen Brown",
+      "x": 550,
+      "y": 894,
+      "lines": ["407", "503"],
+      "label": {
+        "x": 528,
+        "y": 927,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "snowden",
+      "name": "Snowden Square",
+      "x": 726,
+      "y": 894,
+      "lines": ["407", "408", "501"],
+      "label": {
+        "x": 702,
+        "y": 863,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kings",
+      "name": "Kings Contrivance",
+      "x": 374,
+      "y": 971,
+      "lines": ["407"],
+      "label": {
+        "x": 348,
+        "y": 971,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "high-tor",
+      "name": "High Tor Hill",
+      "x": 770,
+      "y": 542,
+      "lines": ["408"],
+      "label": {
+        "x": 796,
+        "y": 522,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "waterloo",
+      "name": "Waterloo Park",
+      "x": 946,
+      "y": 861,
+      "lines": ["408"],
+      "label": {
+        "x": 946,
+        "y": 830,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "perkins",
+      "name": "Perkins Hospital",
+      "x": 946,
+      "y": 1169,
+      "lines": ["409"],
+      "label": {
+        "x": 972,
+        "y": 1176,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "food-center",
+      "name": "Maryland Food Center",
+      "x": 1001,
+      "y": 1037,
+      "lines": ["409", "501"],
+      "label": {
+        "x": 1023,
+        "y": 1068,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "elkridge",
+      "name": "Elkridge Corners",
+      "x": 1375,
+      "y": 663,
+      "lines": ["409"],
+      "label": {
+        "x": 1375,
+        "y": 630,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "arundel",
+      "name": "Arundel Mills Mall",
+      "x": 1408,
+      "y": 960,
+      "lines": ["501", "502"],
+      "label": {
+        "x": 1408,
+        "y": 925,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "savage",
+      "name": "Savage",
+      "x": 726,
+      "y": 1208,
+      "lines": ["503"],
+      "label": {
+        "x": 700,
+        "y": 1208,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "russett",
+      "name": "Russett Green Walmart",
+      "x": 946,
+      "y": 1350,
+      "lines": ["502"],
+      "label": {
+        "x": 946,
+        "y": 1387,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tcl",
+      "name": "Towne Centre Laurel",
+      "x": 605,
+      "y": 1350,
+      "lines": ["301", "302", "409", "502", "503"],
+      "label": {
+        "x": 574,
+        "y": 1299,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lmc",
+      "name": "Laurel Medical Center",
+      "x": 484,
+      "y": 1350,
+      "lines": ["302"],
+      "label": {
+        "x": 409,
+        "y": 1365,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fda",
+      "name": "FDA Muirkirk",
+      "x": 572,
+      "y": 1631,
+      "lines": ["302"],
+      "label": {
+        "x": 572,
+        "y": 1666,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "marc",
+      "name": "Muirkirk MARC",
+      "x": 374,
+      "y": 1631,
+      "lines": ["302"],
+      "label": {
+        "x": 374,
+        "y": 1598,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "greenbelt",
+      "name": "Greenbelt Metro",
+      "x": 253,
+      "y": 1785,
+      "lines": ["302"],
+      "label": {
+        "x": 279,
+        "y": 1787,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "south-laurel",
+      "name": "South Laurel",
+      "x": 660,
+      "y": 1714,
+      "lines": ["301"],
+      "label": {
+        "x": 686,
+        "y": 1716,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "301": ["tcl", "south-laurel"],
+    "302": ["tcl", "lmc", "fda", "marc", "greenbelt"],
+    "401": ["mall", "wilde", "harper", "hch", "clary"],
+    "403": ["mall", "dorsey", "col100"],
+    "404": ["mall", "hch", "hrvc"],
+    "405": ["old-ec", "walmart-ec", "pine"],
+    "407": ["mall", "oakland-mills", "owen-brown", "snowden", "kings"],
+    "408": ["mall", "high-tor", "snowden", "waterloo"],
+    "409": ["tcl", "perkins", "food-center", "elkridge"],
+    "501": ["mall", "snowden", "food-center", "arundel"],
+    "502": ["tcl", "russett", "arundel"],
+    "503": ["mall", "owen-brown", "savage", "tcl"],
+    "505": ["mall", "walmart-ec", "catonsville"]
+  },
+  "stationAliases": {
+    "id:2561195": "mall",
+    "id:2561161": "wilde",
+    "id:2561193": "wilde",
+    "id:2561189": "harper",
+    "id:2561190": "harper",
+    "id:2561169": "hch",
+    "id:2561170": "hch",
+    "id:2561184": "hch",
+    "id:2561185": "hch",
+    "id:2561177": "clary",
+    "id:2561064": "hrvc",
+    "id:2561081": "hrvc",
+    "id:2579573": "hrvc",
+    "id:2561118": "dorsey",
+    "id:2561123": "dorsey",
+    "id:2561116": "col100",
+    "id:2561117": "col100",
+    "id:4212240": "pine",
+    "id:2561047": "walmart-ec",
+    "id:4212246": "old-ec",
+    "id:4211590": "catonsville",
+    "id:2560977": "oakland-mills",
+    "id:2560962": "owen-brown",
+    "id:2560995": "snowden",
+    "id:2561011": "snowden",
+    "id:2560996": "snowden",
+    "id:2561010": "snowden",
+    "id:2560938": "kings",
+    "id:2561327": "high-tor",
+    "id:2561326": "high-tor",
+    "id:2561306": "high-tor",
+    "id:2561311": "waterloo",
+    "id:2560860": "perkins",
+    "id:2560902": "perkins",
+    "id:2560891": "food-center",
+    "id:2560892": "food-center",
+    "id:2560879": "elkridge",
+    "id:2560880": "elkridge",
+    "id:2560816": "arundel",
+    "id:2560716": "savage",
+    "id:2560750": "savage",
+    "id:2560787": "russett",
+    "id:2561389": "tcl",
+    "id:2561355": "lmc",
+    "id:2561382": "lmc",
+    "id:2561275": "fda",
+    "id:4160649": "marc",
+    "id:2561250": "greenbelt",
+    "id:2561249": "greenbelt",
+    "id:2561251": "greenbelt",
+    "id:2561371": "south-laurel"
+  },
+  "badges": [
+    {
+      "line": "301",
+      "num": "301",
+      "x": 695,
+      "y": 1598,
+      "color": "#3D6FB4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "302",
+      "num": "302",
+      "x": 405,
+      "y": 1455,
+      "color": "#D6308C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "401",
+      "num": "401",
+      "x": 141,
+      "y": 452,
+      "color": "#4C7A24",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "403",
+      "num": "403",
+      "x": 455,
+      "y": 335,
+      "color": "#C09864",
+      "textColor": "#000000"
+    },
+    {
+      "line": "404",
+      "num": "404",
+      "x": 141,
+      "y": 570,
+      "color": "#F7941E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "405",
+      "num": "405",
+      "x": 484,
+      "y": 133,
+      "color": "#FFC20E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "407",
+      "num": "407",
+      "x": 566,
+      "y": 1127,
+      "color": "#7A4A1E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "408",
+      "num": "408",
+      "x": 849,
+      "y": 696,
+      "color": "#B08D4C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "409",
+      "num": "409",
+      "x": 1175,
+      "y": 815,
+      "color": "#57509E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "501",
+      "num": "501",
+      "x": 1166,
+      "y": 1072,
+      "color": "#A7B4BC",
+      "textColor": "#000000"
+    },
+    {
+      "line": "502",
+      "num": "502",
+      "x": 1245,
+      "y": 1182,
+      "color": "#FFE600",
+      "textColor": "#000000"
+    },
+    {
+      "line": "503",
+      "num": "503",
+      "x": 570,
+      "y": 1052,
+      "color": "#C4161C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "505",
+      "num": "505",
+      "x": 990,
+      "y": 133,
+      "color": "#E2568F",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1520,
+      "minY": 0,
+      "maxY": 1840
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -76.92,
+    "refLonEast": -76.72,
+    "refXWest": 130,
+    "refXEast": 1420,
+    "refLatNorth": 39.29,
+    "refLatSouth": 39.01,
+    "refYNorth": 160,
+    "refYSouth": 1780
+  },
+  "stationIndex": [
+    {
+      "id": "2560816",
+      "schematicId": "arundel",
+      "name": "Arundel Mills Mall",
+      "lat": 39.153946,
+      "lon": -76.724395,
+      "lines": ["501", "502"],
+      "platformIds": ["2560816"],
+      "departureRouteIds": ["501", "502"]
+    },
+    {
+      "id": "2561177",
+      "schematicId": "clary",
+      "name": "Clary's Forest",
+      "lat": 39.209566,
+      "lon": -76.8938,
+      "lines": ["401"],
+      "platformIds": ["2561177"],
+      "departureRouteIds": ["401"]
+    },
+    {
+      "id": "col100",
+      "schematicId": "col100",
+      "name": "Columbia 100 Pkwy",
+      "lat": 39.233853,
+      "lon": -76.816082,
+      "lines": ["403"],
+      "platformIds": ["2561116", "2561117"],
+      "departureRouteIds": ["403"]
+    },
+    {
+      "id": "dorsey",
+      "schematicId": "dorsey",
+      "name": "Dorsey's Search",
+      "lat": 39.243916,
+      "lon": -76.841585,
+      "lines": ["403"],
+      "platformIds": ["2561118", "2561123"],
+      "departureRouteIds": ["403"]
+    },
+    {
+      "id": "elkridge",
+      "schematicId": "elkridge",
+      "name": "Elkridge Corners",
+      "lat": 39.206682,
+      "lon": -76.727883,
+      "lines": ["409"],
+      "platformIds": ["2560879", "2560880"],
+      "departureRouteIds": ["409"]
+    },
+    {
+      "id": "2561275",
+      "schematicId": "fda",
+      "name": "FDA Muirkirk",
+      "lat": 39.055528,
+      "lon": -76.861097,
+      "lines": ["302"],
+      "platformIds": ["2561275"],
+      "departureRouteIds": ["302"]
+    },
+    {
+      "id": "greenbelt",
+      "schematicId": "greenbelt",
+      "name": "Greenbelt Metro",
+      "lat": 39.011288,
+      "lon": -76.904327,
+      "lines": ["302"],
+      "platformIds": ["2561249", "2561250", "2561251"],
+      "departureRouteIds": ["302"]
+    },
+    {
+      "id": "harper",
+      "schematicId": "harper",
+      "name": "Harper's Choice",
+      "lat": 39.222403,
+      "lon": -76.889814,
+      "lines": ["401"],
+      "platformIds": ["2561189", "2561190"],
+      "departureRouteIds": ["401"]
+    },
+    {
+      "id": "hrvc",
+      "schematicId": "hrvc",
+      "name": "Hickory Ridge",
+      "lat": 39.195276,
+      "lon": -76.883945,
+      "lines": ["404"],
+      "platformIds": ["2561064", "2561081", "2579573"],
+      "departureRouteIds": ["404"]
+    },
+    {
+      "id": "high-tor",
+      "schematicId": "high-tor",
+      "name": "High Tor Hill",
+      "lat": 39.22415,
+      "lon": -76.817725,
+      "lines": ["408"],
+      "platformIds": ["2561306", "2561326", "2561327"],
+      "departureRouteIds": ["408"]
+    },
+    {
+      "id": "hch",
+      "schematicId": "hch",
+      "name": "Howard County Hospital",
+      "lat": 39.213719,
+      "lon": -76.885044,
+      "lines": ["401", "404"],
+      "platformIds": ["2561169", "2561170", "2561184", "2561185"],
+      "departureRouteIds": ["401", "404"]
+    },
+    {
+      "id": "2560938",
+      "schematicId": "kings",
+      "name": "Kings Contrivance",
+      "lat": 39.169048,
+      "lon": -76.865353,
+      "lines": ["407"],
+      "platformIds": ["2560938"],
+      "departureRouteIds": ["407"]
+    },
+    {
+      "id": "lmc",
+      "schematicId": "lmc",
+      "name": "Laurel Medical Center",
+      "lat": 39.086041,
+      "lon": -76.87976,
+      "lines": ["302"],
+      "platformIds": ["2561355", "2561382"],
+      "departureRouteIds": ["302"]
+    },
+    {
+      "id": "2561195",
+      "schematicId": "mall",
+      "name": "Mall in Columbia",
+      "lat": 39.214555,
+      "lon": -76.863866,
+      "lines": ["401", "403", "404", "407", "408", "501", "503", "505"],
+      "platformIds": ["2561195"],
+      "departureRouteIds": ["401", "402", "403", "404", "407", "408", "501", "503", "505"]
+    },
+    {
+      "id": "food-center",
+      "schematicId": "food-center",
+      "name": "Maryland Food Center",
+      "lat": 39.168041,
+      "lon": -76.784764,
+      "lines": ["409", "501"],
+      "platformIds": ["2560891", "2560892"],
+      "departureRouteIds": ["409", "501"]
+    },
+    {
+      "id": "4160649",
+      "schematicId": "marc",
+      "name": "Muirkirk MARC",
+      "lat": 39.06171,
+      "lon": -76.88241,
+      "lines": ["302"],
+      "platformIds": ["4160649"],
+      "departureRouteIds": ["302"]
+    },
+    {
+      "id": "2560977",
+      "schematicId": "oakland-mills",
+      "name": "Oakland Mills",
+      "lat": 39.209894,
+      "lon": -76.846594,
+      "lines": ["407"],
+      "platformIds": ["2560977"],
+      "departureRouteIds": ["407"]
+    },
+    {
+      "id": "4212246",
+      "schematicId": "old-ec",
+      "name": "Old Ellicott City",
+      "lat": 39.26959935229846,
+      "lon": -76.80076836355269,
+      "lines": ["405"],
+      "platformIds": ["4212246"],
+      "departureRouteIds": ["405", "OEC"]
+    },
+    {
+      "id": "2560962",
+      "schematicId": "owen-brown",
+      "name": "Owen Brown",
+      "lat": 39.186579,
+      "lon": -76.842531,
+      "lines": ["407", "503"],
+      "platformIds": ["2560962"],
+      "departureRouteIds": ["407", "503"]
+    },
+    {
+      "id": "perkins",
+      "schematicId": "perkins",
+      "name": "Perkins Hospital",
+      "lat": 39.140315,
+      "lon": -76.793344,
+      "lines": ["409"],
+      "platformIds": ["2560860", "2560902"],
+      "departureRouteIds": ["409"]
+    },
+    {
+      "id": "4212240",
+      "schematicId": "pine",
+      "name": "Pine Orchard Lane",
+      "lat": 39.283353878,
+      "lon": -76.863671718,
+      "lines": ["405"],
+      "platformIds": ["4212240"],
+      "departureRouteIds": ["405"]
+    },
+    {
+      "id": "2560787",
+      "schematicId": "russett",
+      "name": "Russett Green Walmart",
+      "lat": 39.100986,
+      "lon": -76.802691,
+      "lines": ["502"],
+      "platformIds": ["2560787"],
+      "departureRouteIds": ["502"]
+    },
+    {
+      "id": "savage",
+      "schematicId": "savage",
+      "name": "Savage",
+      "lat": 39.138237,
+      "lon": -76.824051,
+      "lines": ["503"],
+      "platformIds": ["2560716", "2560750"],
+      "departureRouteIds": ["503"]
+    },
+    {
+      "id": "snowden",
+      "schematicId": "snowden",
+      "name": "Snowden Square",
+      "lat": 39.182622,
+      "lon": -76.817636,
+      "lines": ["407", "408", "501"],
+      "platformIds": ["2560995", "2560996", "2561010", "2561011"],
+      "departureRouteIds": ["407", "408", "501"]
+    },
+    {
+      "id": "2561371",
+      "schematicId": "south-laurel",
+      "name": "South Laurel",
+      "lat": 39.046229,
+      "lon": -76.837696,
+      "lines": ["301"],
+      "platformIds": ["2561371"],
+      "departureRouteIds": ["301"]
+    },
+    {
+      "id": "2561389",
+      "schematicId": "tcl",
+      "name": "Towne Centre Laurel",
+      "lat": 39.094751,
+      "lon": -76.859126,
+      "lines": ["301", "302", "409", "502", "503"],
+      "platformIds": ["2561389"],
+      "departureRouteIds": ["301", "302", "409", "502", "503"]
+    },
+    {
+      "id": "4211590",
+      "schematicId": "catonsville",
+      "name": "Walmart Catonsville",
+      "lat": 39.2827215523129,
+      "lon": -76.7534855202286,
+      "lines": ["505"],
+      "platformIds": ["4211590"],
+      "departureRouteIds": ["505"]
+    },
+    {
+      "id": "2561047",
+      "schematicId": "walmart-ec",
+      "name": "Walmart Ellicott City",
+      "lat": 39.282252210216,
+      "lon": -76.8215566514191,
+      "lines": ["405", "505"],
+      "platformIds": ["2561047"],
+      "departureRouteIds": ["405", "505"]
+    },
+    {
+      "id": "2561311",
+      "schematicId": "waterloo",
+      "name": "Waterloo Park",
+      "lat": 39.182759,
+      "lon": -76.786661,
+      "lines": ["408"],
+      "platformIds": ["2561311"],
+      "departureRouteIds": ["408"]
+    },
+    {
+      "id": "wilde",
+      "schematicId": "wilde",
+      "name": "Wilde Lake",
+      "lat": 39.219898,
+      "lon": -76.875821,
+      "lines": ["401"],
+      "platformIds": ["2561161", "2561193"],
+      "departureRouteIds": ["401"]
+    }
+  ]
+}
