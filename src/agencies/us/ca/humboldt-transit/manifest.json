@@ -1,0 +1,134 @@
+{
+  "id": "humboldt-transit",
+  "name": "Humboldt Transit Authority",
+  "shortName": "HTA",
+  "serviceArea": "Eureka, Arcata and Humboldt County, California",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "bounds": [
+    {
+      "minLat": 40.57,
+      "maxLat": 41.07,
+      "minLon": -124.23,
+      "maxLon": -124.03
+    },
+    {
+      "minLat": 40.84,
+      "maxLat": 40.95,
+      "minLon": -124.03,
+      "maxLon": -123.6
+    },
+    {
+      "minLat": 40.05,
+      "maxLat": 40.57,
+      "minLon": -124.2,
+      "maxLon": -123.7
+    },
+    {
+      "minLat": 39.86,
+      "maxLat": 39.89,
+      "minLon": -123.74,
+      "maxLon": -123.71
+    },
+    {
+      "minLat": 39.67,
+      "maxLat": 39.7,
+      "minLon": -123.5,
+      "maxLon": -123.47
+    },
+    {
+      "minLat": 39.39,
+      "maxLat": 39.43,
+      "minLon": -123.37,
+      "maxLon": -123.33
+    },
+    {
+      "minLat": 39.14,
+      "maxLat": 39.17,
+      "minLon": -123.22,
+      "maxLon": -123.19
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Humboldt Transit Authority; Swiftly",
+    "url": "https://hta.org/",
+    "license": "No explicit reuse terms were found for the Humboldt Transit Authority GTFS feed. Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Eureka (4th St & I St)",
+      "lat": 40.8033,
+      "lon": -124.1627
+    },
+    {
+      "name": "Arcata Transit Center",
+      "lat": 40.8686,
+      "lon": -124.084
+    },
+    {
+      "name": "Bayshore Mall",
+      "lat": 40.7804,
+      "lon": -124.1888
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "RTS",
+    "A Gold",
+    "A Red",
+    "E Gold",
+    "E Grn",
+    "E Prpl",
+    "E Red",
+    "SHI",
+    "NSE101",
+    "NSE299"
+  ],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Humboldt Transit Authority GTFS",
+        "url": "https://hta.optibus.co/public_api/v1/feeds/gtfs",
+        "cacheFileName": "humboldt-transit.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/redwood",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "http://gtfs-realtime.trilliumtransit.com/gtfs-realtime/feed/humboldtcounty-ca-us/service_alerts.proto",
+      "format": "protobuf",
+      "coverage": "partial",
+      "language": "en"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["NSE299", "A Gold", "E Red", "NSE101", "SHI", "RTS"]
+  }
+}
