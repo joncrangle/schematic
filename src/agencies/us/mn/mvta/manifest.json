@@ -1,0 +1,274 @@
+{
+  "id": "mvta",
+  "name": "Minnesota Valley Transit Authority",
+  "shortName": "MVTA",
+  "serviceArea": "Dakota and Scott counties, Minneapolis and St. Paul, Minnesota",
+  "brandColor": "#01543D",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "mn"
+  },
+  "bounds": [
+    {
+      "minLat": 44.7119,
+      "maxLat": 44.7161,
+      "minLon": -93.4279,
+      "maxLon": -93.423
+    },
+    {
+      "minLat": 44.686,
+      "maxLat": 44.722,
+      "minLon": -93.2191,
+      "maxLon": -93.1767
+    },
+    {
+      "minLat": 44.7187,
+      "maxLat": 44.762,
+      "minLon": -93.4743,
+      "maxLon": -93.076
+    },
+    {
+      "minLat": 44.7643,
+      "maxLat": 44.8019,
+      "minLon": -93.5567,
+      "maxLon": -93.4062
+    },
+    {
+      "minLat": 44.758,
+      "maxLat": 44.8006,
+      "minLon": -93.3441,
+      "maxLon": -93.1922
+    },
+    {
+      "minLat": 44.7981,
+      "maxLat": 44.8029,
+      "minLon": -93.5166,
+      "maxLon": -93.5074
+    },
+    {
+      "minLat": 44.7999,
+      "maxLat": 44.8419,
+      "minLon": -93.2928,
+      "maxLon": -93.0525
+    },
+    {
+      "minLat": 44.84,
+      "maxLat": 44.8535,
+      "minLon": -93.161,
+      "maxLon": -93.106
+    },
+    {
+      "minLat": 44.872,
+      "maxLat": 44.8744,
+      "minLon": -93.1692,
+      "maxLon": -93.165
+    },
+    {
+      "minLat": 44.8534,
+      "maxLat": 44.866,
+      "minLon": -93.1694,
+      "maxLon": -93.1099
+    },
+    {
+      "minLat": 44.8999,
+      "maxLat": 44.904,
+      "minLon": -93.2065,
+      "maxLon": -93.2024
+    },
+    {
+      "minLat": 44.9183,
+      "maxLat": 44.9224,
+      "minLon": -93.222,
+      "maxLon": -93.2179
+    },
+    {
+      "minLat": 44.9369,
+      "maxLat": 44.9511,
+      "minLon": -93.1053,
+      "maxLon": -93.0782
+    },
+    {
+      "minLat": 44.9684,
+      "maxLat": 44.9705,
+      "minLon": -93.2747,
+      "maxLon": -93.2706
+    },
+    {
+      "minLat": 44.9755,
+      "maxLat": 44.9781,
+      "minLon": -93.231,
+      "maxLon": -93.2247
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Burnsville Transit Station",
+      "lat": 44.778985,
+      "lon": -93.275815
+    },
+    {
+      "name": "Apple Valley Transit Station",
+      "lat": 44.725468,
+      "lon": -93.217577
+    }
+  ],
+  "popularSurfaceRoutes": ["495", "444", "440", "446", "436", "445", "442", "425"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Minnesota Valley Transit Authority (MVTA)",
+    "url": "https://www.mvta.com/",
+    "license": "No licence or terms of use were found for the static GTFS, real-time feeds or InfoPoint messages that MVTA publishes. Attributed on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "MVTA GTFS",
+        "url": "https://srv.mvta.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "mvta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#01543D",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gtfs-rt.myavail.cloud/GtfsProtoBuf?FeedLabel=MVTA&FeedType=VehiclePositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gtfs-rt.myavail.cloud/GtfsProtoBuf?FeedLabel=MVTA&FeedType=TripUpdates",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://srv.mvta.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": [
+      "420",
+      "425",
+      "429",
+      "436",
+      "440",
+      "442",
+      "444",
+      "445",
+      "446",
+      "447",
+      "460",
+      "465",
+      "470",
+      "475",
+      "477",
+      "480",
+      "490",
+      "495",
+      "497",
+      "499"
+    ],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "(?<!\\bfollowing \\d{3} trips are (currently )?)\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['’]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

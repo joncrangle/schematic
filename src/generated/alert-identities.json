@@ -1932,6 +1932,14 @@
       },
       "tripBuckets": 1
     },
+    "mvta": {
+      "sourceHash": "31aee52fc1b1d48ccae75391d80fe4a8c047d5d724b8c5ad81a151ff279b1271",
+      "generation": "880546c5262903398994d3673d07036800843cfbb4f06a1a742afcd20e1afc79",
+      "scope": {
+        "hash": "10fb6b681a2e2234648bde286f67d4d76898e0f2626fa4a153adc61f3e53da54",
+        "bytes": 11297
+      }
+    },
     "nanaimo": {
       "sourceHash": "eb550478526142e0f88cb0d5af4dde2d4b614484c6f2d972def222349a183180",
       "generation": "a169fbd426aa339e48c3449f6925fef663353d6105ecef06a5ab0156a35e72f5",

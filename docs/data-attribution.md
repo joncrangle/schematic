@@ -153,6 +153,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | MTA New York City Bus | [Metropolitan Transportation Authority](<https://www.mta.info/developers>) | MTA Developer Data Terms and Conditions |
 | MTA Flint | [Mass Transportation Authority (MTA Flint) and Connexionz](<https://www.mtaflint.org/>) | Published by the Mass Transportation Authority under its GTFS Terms of Use (https://www.mtaflint.org/terms-of-use/) and delivered through Connexionz. |
 | MTA Subway &amp; Staten Island Railway | [Metropolitan Transportation Authority](<https://www.mta.info/developers>) | MTA Developer Data Terms and Conditions |
+| Minnesota Valley Transit Authority | [Minnesota Valley Transit Authority (MVTA)](<https://www.mvta.com/>) | No licence or terms of use were found for the static GTFS, real-time feeds or InfoPoint messages that MVTA publishes. Attributed on a best-effort basis. |
 | BC Transit Nanaimo | [BC Transit Nanaimo](<https://www.bctransit.com/nanaimo/>) | BC Transit Open Data Terms of Use |
 | North Bay Transit | [North Bay Transit / City of North Bay](<https://northbay.ca/services-payments/north-bay-transit/>) | No explicit data licence terms were found for the North Bay Transit GTFS and GTFS Realtime feeds. Attribution is best effort. |
 | BC Transit North Okanagan | [BC Transit North Okanagan](<https://www.bctransit.com/vernon/>) | BC Transit Open Data Terms of Use |
