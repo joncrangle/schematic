@@ -1292,7 +1292,8 @@ These run after decoding, for direct and daemon sources alike:
   the day after the last one, a courtesy, or that customer service or
   administrative offices close. Christmas Eve, Christmas Day, New Year's Eve and
   New Year's Day need no date when they are at most 45 days after the notice
-  started. A bare "Christmas" or "New Year" still does. A Spanish copy must give the
+  started. A bare "Christmas" or "New Year" still does. A numeric date is
+  read only as month/day/year beside one of those four names that it matches. A Spanish copy must give the
   same dates as the English losses, and a repeated sentence counts once. A
   range, an unlisted holiday name, a wrong weekday or holiday date, two
   different sentences for one date, other wording, or a title that says more

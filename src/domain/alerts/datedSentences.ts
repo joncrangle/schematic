@@ -51,8 +51,11 @@ const SAME_SEASON = 180 * DAY;
 function compile() {
   const date = (n: number) =>
     String.raw`(?:(?<weekday${n}>${WEEKDAY}),? )?(?<month${n}>${MONTH}) (?<day${n}>\d{1,2})(?:st|nd|rd|th)?(?:,? (?<year${n}>\d{4}))?`;
+  // A matching holiday beside a numeric date shows which number is the month.
+  const numeric = (n: number) =>
+    String.raw`(?<numericHoliday${n}>${FIXED_HOLIDAY})(?:,? | ?\( ?)(?<numericMonth${n}>\d{1,2})/(?<numericDay${n}>\d{1,2})/(?<numericYear${n}>\d{4}|\d{2})(?: ?\))?`;
   const day = (n: number) =>
-    String.raw`(?:(?:(?<holiday${n}>${HOLIDAY})(?:,? | ?\( ?))?${date(n)}(?: ?\))?|(?<named${n}>${FIXED_HOLIDAY}))`;
+    String.raw`(?:(?:(?<holiday${n}>${HOLIDAY})(?:,? | ?\( ?))?${date(n)}(?: ?\))?|${numeric(n)}|(?<named${n}>${FIXED_HOLIDAY}))`;
   const when = String.raw`(?:on )?${day(1)}(?:,? (?:and|&) (?:on )?${day(2)})?`;
   const why = String.raw`(?:,? (?:for|in observance of|in recognition of|in honou?r of) (?:the )?${HOLIDAY}(?: holiday)?)?`;
   // A word that bounds or widens a date in the subject leaves the sentence unread.
@@ -148,6 +151,15 @@ function nextHoliday(name: string, reference: number): number | undefined {
 function readDay(groups: Groups, n: number, notice: Publication): number | undefined {
   const named = groups[`named${n}`];
   if (named) return nextHoliday(named, notice.since) ?? nextHoliday(named, notice.updated);
+  const numericHoliday = groups[`numericHoliday${n}`];
+  if (numericHoliday) {
+    const [month, date] = fixedHoliday(numericHoliday)!;
+    const year = Number(groups[`numericYear${n}`]);
+    return month === Number(groups[`numericMonth${n}`]) - 1 &&
+      date === Number(groups[`numericDay${n}`])
+      ? Date.UTC(year < 100 ? 2000 + year : year, month, date)
+      : undefined;
+  }
   const [month, date, year] = [groups[`month${n}`]!, groups[`day${n}`], groups[`year${n}`]];
   const calendar = readableDate(() =>
     calendarCaption(
@@ -198,7 +210,8 @@ function readSentence(text: string, notice: Publication): DatedSentence | "harml
       if (first === undefined) return undefined;
       // A holiday on a weekend may be observed on another day.
       if (groups.observed && [0, 6].includes(new Date(first).getUTCDay())) return undefined;
-      if (!groups.named2 && !groups.month2) return { kind, text, days: [first] };
+      if (!groups.named2 && !groups.month2 && !groups.numericHoliday2)
+        return { kind, text, days: [first] };
       const second = readDay(groups, 2, notice);
       return second !== undefined && second > first
         ? { kind, text, days: [first, second] }
