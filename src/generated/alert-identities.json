@@ -1213,6 +1213,17 @@
       },
       "tripBuckets": 1
     },
+    "link-transit-wenatchee": {
+      "sourceHash": "9fd83af811effc36437603d9587153ad8e8c60cf60752f9d02e4136a96c5f681",
+      "generation": "a6d09835aac7ba8da262b7a37ff7fd7187f44e4aa496581147c83d73db1848a6",
+      "trips": {
+        "0": {
+          "hash": "8039688f0888c3455328f3f57607ab669e6ba601a124ae0a70faa63dc0f4b838",
+          "bytes": 48602
+        }
+      },
+      "tripBuckets": 1
+    },
     "linn-shuttle": {
       "sourceHash": "b9d51379063a1d5a55f99974fd8b4978435bf6bb934085deef10673f17f9e793",
       "generation": "e052c1a6f47ef376e6920a418bd66e0ee9efc3011744b05c5eaa5ed801afe6b3",

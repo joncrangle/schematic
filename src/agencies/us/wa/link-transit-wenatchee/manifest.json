@@ -1,0 +1,386 @@
+{
+  "id": "link-transit-wenatchee",
+  "name": "Link Transit",
+  "shortName": "Link",
+  "serviceArea": "Wenatchee, Leavenworth and Chelan, Washington",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wa"
+  },
+  "bounds": [
+    {
+      "minLat": 47.290592,
+      "maxLat": 47.292592,
+      "minLon": -120.399979,
+      "maxLon": -120.397979
+    },
+    {
+      "minLat": 47.361503,
+      "maxLat": 47.385243,
+      "minLon": -120.2407,
+      "maxLon": -120.183776
+    },
+    {
+      "minLat": 47.370758,
+      "maxLat": 47.378808,
+      "minLon": -120.168587,
+      "maxLon": -120.138671
+    },
+    {
+      "minLat": 47.377563,
+      "maxLat": 47.400815,
+      "minLon": -120.298684,
+      "maxLon": -120.244892
+    },
+    {
+      "minLat": 47.396725,
+      "maxLat": 47.400719,
+      "minLon": -120.309304,
+      "maxLon": -120.300566
+    },
+    {
+      "minLat": 47.399131,
+      "maxLat": 47.450261,
+      "minLon": -120.300858,
+      "maxLon": -120.23918
+    },
+    {
+      "minLat": 47.399913,
+      "maxLat": 47.418217,
+      "minLon": -120.307259,
+      "maxLon": -120.299034
+    },
+    {
+      "minLat": 47.402593,
+      "maxLat": 47.454165,
+      "minLon": -120.346423,
+      "maxLon": -120.307516
+    },
+    {
+      "minLat": 47.403951,
+      "maxLat": 47.40609,
+      "minLon": -120.211688,
+      "maxLon": -120.206764
+    },
+    {
+      "minLat": 47.434032,
+      "maxLat": 47.458493,
+      "minLon": -120.303887,
+      "maxLon": -120.299568
+    },
+    {
+      "minLat": 47.459346,
+      "maxLat": 47.485364,
+      "minLon": -120.358567,
+      "maxLon": -120.299255
+    },
+    {
+      "minLat": 47.459682,
+      "maxLat": 47.50219,
+      "minLon": -120.299309,
+      "maxLon": -120.296165
+    },
+    {
+      "minLat": 47.475131,
+      "maxLat": 47.488206,
+      "minLon": -120.412316,
+      "maxLon": -120.362678
+    },
+    {
+      "minLat": 47.51585,
+      "maxLat": 47.520157,
+      "minLon": -120.477204,
+      "maxLon": -120.468849
+    },
+    {
+      "minLat": 47.515949,
+      "maxLat": 47.519864,
+      "minLon": -120.497384,
+      "maxLon": -120.481918
+    },
+    {
+      "minLat": 47.519443,
+      "maxLat": 47.524357,
+      "minLon": -120.474389,
+      "maxLon": -120.454536
+    },
+    {
+      "minLat": 47.520931,
+      "maxLat": 47.529415,
+      "minLon": -120.497933,
+      "maxLon": -120.485595
+    },
+    {
+      "minLat": 47.527519,
+      "maxLat": 47.565075,
+      "minLon": -120.285775,
+      "maxLon": -120.265434
+    },
+    {
+      "minLat": 47.53841,
+      "maxLat": 47.559273,
+      "minLon": -120.593842,
+      "maxLon": -120.560096
+    },
+    {
+      "minLat": 47.565677,
+      "maxLat": 47.572491,
+      "minLon": -120.608864,
+      "maxLon": -120.602424
+    },
+    {
+      "minLat": 47.584165,
+      "maxLat": 47.597579,
+      "minLon": -120.659106,
+      "maxLon": -120.621351
+    },
+    {
+      "minLat": 47.587947,
+      "maxLat": 47.596442,
+      "minLon": -120.67511,
+      "maxLon": -120.661541
+    },
+    {
+      "minLat": 47.597564,
+      "maxLat": 47.599824,
+      "minLon": -120.657532,
+      "maxLon": -120.655471
+    },
+    {
+      "minLat": 47.624729,
+      "maxLat": 47.626729,
+      "minLon": -120.228325,
+      "maxLon": -120.226325
+    },
+    {
+      "minLat": 47.639297,
+      "maxLat": 47.695302,
+      "minLon": -120.232377,
+      "maxLon": -120.206138
+    },
+    {
+      "minLat": 47.644638,
+      "maxLat": 47.64832,
+      "minLon": -120.075257,
+      "maxLon": -120.065078
+    },
+    {
+      "minLat": 47.749118,
+      "maxLat": 47.751118,
+      "minLon": -120.181153,
+      "maxLon": -120.179153
+    },
+    {
+      "minLat": 47.749351,
+      "maxLat": 47.751351,
+      "minLon": -120.180276,
+      "maxLon": -120.178276
+    },
+    {
+      "minLat": 47.762944,
+      "maxLat": 47.772664,
+      "minLon": -120.18081,
+      "maxLon": -120.148026
+    },
+    {
+      "minLat": 47.813125,
+      "maxLat": 47.815175,
+      "minLon": -119.981675,
+      "maxLon": -119.979453
+    },
+    {
+      "minLat": 47.833553,
+      "maxLat": 47.840664,
+      "minLon": -119.992829,
+      "maxLon": -119.987495
+    },
+    {
+      "minLat": 47.833574,
+      "maxLat": 47.857079,
+      "minLon": -120.059601,
+      "maxLon": -120.000221
+    },
+    {
+      "minLat": 47.836814,
+      "maxLat": 47.878441,
+      "minLon": -120.118256,
+      "maxLon": -120.066848
+    },
+    {
+      "minLat": 47.877933,
+      "maxLat": 47.88036,
+      "minLon": -120.122155,
+      "maxLon": -120.119689
+    },
+    {
+      "minLat": 47.880001,
+      "maxLat": 47.886025,
+      "minLon": -120.161683,
+      "maxLon": -120.128204
+    }
+  ],
+  "focus": {
+    "lat": 47.4206,
+    "lon": -120.3075
+  },
+  "cityPresets": [
+    {
+      "name": "Columbia Station",
+      "lat": 47.420551,
+      "lon": -120.307526
+    },
+    {
+      "name": "Willkommen Park-and-Ride",
+      "lat": 47.597565,
+      "lon": -120.644646
+    },
+    {
+      "name": "Manson Bay Park",
+      "lat": 47.884792,
+      "lon": -120.160683
+    }
+  ],
+  "popularSurfaceRoutes": ["2", "5", "6", "8", "12", "18", "21", "22"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Link Transit (Chelan-Douglas PTBA)",
+    "url": "https://www.linktransit.com/",
+    "license": "Schedule, live and advisory data published by Link Transit. No explicit open-data licence or reuse terms were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Link Transit GTFS",
+        "url": "https://link.rideralerts.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "link-transit-wenatchee-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0064B0",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://link.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://link.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://link.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=Alert",
+      "format": "protobuf",
+      "coverage": "partial",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.linktransit.com/service-alerts/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".accordion_bk",
+        "routes": ".rt_afct-count"
+      },
+      "routeNames": {
+        "2": ["2"],
+        "3": ["3"],
+        "4": ["4"],
+        "5": ["5"],
+        "6": ["6"],
+        "7": ["7"],
+        "8": ["8"],
+        "9": ["9"],
+        "12": ["12"],
+        "15": ["15"],
+        "18": ["18"],
+        "19": ["19"],
+        "20": ["20"],
+        "21": ["21"],
+        "22": ["22"],
+        "23": ["23"],
+        "24": ["24"],
+        "25": ["25"],
+        "28": ["28"],
+        "32": ["32"],
+        "40": ["40"],
+        "122": ["122"]
+      },
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 600
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["6", "20", "21", "22", "23", "24", "25", "28"],
+    "routeLineMap": {
+      "32": "22",
+      "122": "22"
+    },
+    "rules": [
+      {
+        "priority": 600,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": [
+            "DETOUR",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "MODIFIED_SERVICE",
+            "STOP_MOVED",
+            "OTHER_EFFECT",
+            "UNKNOWN_EFFECT"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

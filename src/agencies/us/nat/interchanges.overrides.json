@@ -14,7 +14,8 @@
     "winston-salem-transit",
     "godurham",
     "goraleigh",
-    "kalamazoo-metro"
+    "kalamazoo-metro",
+    "link-transit-wenatchee"
   ],
   "hubs": [
     {
@@ -692,6 +693,37 @@
           "agencyId": "st-express",
           "stationName": "SeaTac Airport Terminal",
           "feedStopIds": ["pierce:1776"]
+        }
+      ]
+    },
+    {
+      "id": "amtrak-flixbus-us-link-wenatchee-columbia-station",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationName": "Wenatchee Amtrak", "feedStopIds": ["WEN"] },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Wenatchee Columbia Station",
+          "feedStopIds": ["63aedda5-7119-4833-b549-c2a0632ebc31"]
+        },
+        {
+          "agencyId": "link-transit-wenatchee",
+          "stationId": "columbia-station",
+          "stationName": "Columbia Station"
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-link-wenatchee-willkommen",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Leavenworth Wilkommen Park & Ride",
+          "feedStopIds": ["9d7f95d1-a2db-44e7-851b-221cabcaf8aa"]
+        },
+        {
+          "agencyId": "link-transit-wenatchee",
+          "stationId": "willkommen",
+          "stationName": "Willkommen Park-and-Ride"
         }
       ]
     }
