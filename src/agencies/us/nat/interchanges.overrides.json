@@ -726,6 +726,21 @@
           "stationName": "Willkommen Park-and-Ride"
         }
       ]
+    },
+    {
+      "id": "flixbus-us-sunline-transit-indio",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Indio Bus Station",
+          "feedStopIds": ["428a7e06-8aea-4d00-9de0-f95d18c97702"]
+        },
+        {
+          "agencyId": "sunline-transit",
+          "stationId": "indio",
+          "stationName": "Indio"
+        }
+      ]
     }
   ],
   "exclusions": [

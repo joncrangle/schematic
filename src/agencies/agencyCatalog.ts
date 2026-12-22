@@ -488,6 +488,8 @@ import montereySalinasManifestRaw from "./us/ca/monterey-salinas-transit/manifes
 import montereySalinasSchematicRaw from "./us/ca/monterey-salinas-transit/schematic.json";
 import santaRosaCityBusManifestRaw from "./us/ca/santa-rosa-citybus/manifest.json";
 import santaRosaCityBusSchematicRaw from "./us/ca/santa-rosa-citybus/schematic.json";
+import sunLineManifestRaw from "./us/ca/sunline-transit/manifest.json";
+import sunLineSchematicRaw from "./us/ca/sunline-transit/schematic.json";
 import kitsapTransitManifestRaw from "./us/wa/kitsap-transit/manifest.json";
 import kitsapTransitSchematicRaw from "./us/wa/kitsap-transit/schematic.json";
 import linkWenatcheeManifestRaw from "./us/wa/link-transit-wenatchee/manifest.json";
@@ -772,6 +774,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(santaRosaCityBusManifestRaw, santaRosaCityBusSchematicRaw),
   lazyDefinition(kitsapTransitManifestRaw, kitsapTransitSchematicRaw),
   lazyDefinition(linkWenatcheeManifestRaw, linkWenatcheeSchematicRaw),
+  lazyDefinition(sunLineManifestRaw, sunLineSchematicRaw),
   lazyDefinition(vermontTranslinesManifestRaw, vermontTranslinesSchematicRaw),
   lazyDefinition(sonomaCountyTransitManifestRaw, sonomaCountyTransitSchematicRaw),
   lazyDefinition(athensClarkeCountyTransitManifestRaw, athensClarkeCountyTransitSchematicRaw),
