@@ -1,0 +1,813 @@
+{
+  "viewBoxWidth": 1800,
+  "viewBoxHeight": 1560,
+  "lines": [
+    {
+      "id": "4386",
+      "name": "Redmond - Madras",
+      "color": "#72BE44",
+      "points": [
+        {
+          "x": 900,
+          "y": 420
+        },
+        {
+          "x": 900,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "4389",
+      "name": "Redmond - Prineville",
+      "color": "#EF3D3A",
+      "points": [
+        {
+          "x": 900,
+          "y": 420
+        },
+        {
+          "x": 1420,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "4391",
+      "name": "Sisters - Bend",
+      "color": "#ED2690",
+      "points": [
+        {
+          "x": 900,
+          "y": 900
+        },
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 400,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "4387",
+      "name": "Redmond - Bend",
+      "color": "#4268AF",
+      "points": [
+        {
+          "x": 900,
+          "y": 900
+        },
+        {
+          "x": 900,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "4392",
+      "name": "La Pine - Bend",
+      "color": "#F89839",
+      "points": [
+        {
+          "x": 900,
+          "y": 900
+        },
+        {
+          "x": 900,
+          "y": 1440
+        }
+      ]
+    },
+    {
+      "id": "4384",
+      "name": "South 3rd Street",
+      "color": "#CC3333",
+      "points": [
+        {
+          "x": 900,
+          "y": 900
+        },
+        {
+          "x": 820,
+          "y": 980
+        },
+        {
+          "x": 820,
+          "y": 1040
+        },
+        {
+          "x": 900,
+          "y": 1120
+        },
+        {
+          "x": 900,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "4393",
+      "name": "Newport",
+      "color": "#175EA1",
+      "points": [
+        {
+          "x": 900,
+          "y": 900
+        },
+        {
+          "x": 520,
+          "y": 900
+        },
+        {
+          "x": 520,
+          "y": 800
+        },
+        {
+          "x": 680,
+          "y": 800
+        },
+        {
+          "x": 780,
+          "y": 900
+        },
+        {
+          "x": 900,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "4394",
+      "name": "North 3rd Street",
+      "color": "#583E90",
+      "points": [
+        {
+          "x": 900,
+          "y": 900
+        },
+        {
+          "x": 1000,
+          "y": 800
+        },
+        {
+          "x": 1000,
+          "y": 740
+        },
+        {
+          "x": 900,
+          "y": 640
+        },
+        {
+          "x": 900,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "4397",
+      "name": "Greenwood",
+      "color": "#006838",
+      "points": [
+        {
+          "x": 900,
+          "y": 900
+        },
+        {
+          "x": 1360,
+          "y": 900
+        },
+        {
+          "x": 1360,
+          "y": 760
+        },
+        {
+          "x": 1180,
+          "y": 760
+        },
+        {
+          "x": 1180,
+          "y": 900
+        },
+        {
+          "x": 900,
+          "y": 900
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "hawthorne",
+      "name": "Hawthorne Station",
+      "x": 900,
+      "y": 900,
+      "lines": ["4384", "4393", "4394", "4397", "4387", "4391", "4392"],
+      "terminal": true,
+      "label": {
+        "x": 924,
+        "y": 950,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "madras",
+      "name": "Madras",
+      "x": 900,
+      "y": 120,
+      "lines": ["4386"],
+      "terminal": true,
+      "label": {
+        "x": 928,
+        "y": 124,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "metolius",
+      "name": "Metolius",
+      "x": 900,
+      "y": 220,
+      "lines": ["4386"],
+      "label": {
+        "x": 928,
+        "y": 224,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "culver",
+      "name": "Culver",
+      "x": 900,
+      "y": 320,
+      "lines": ["4386"],
+      "label": {
+        "x": 928,
+        "y": 324,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "redmond",
+      "name": "Redmond Transit Center",
+      "x": 900,
+      "y": 420,
+      "lines": ["4386", "4387", "4389"],
+      "terminal": true,
+      "label": {
+        "x": 868,
+        "y": 402,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "prineville-library",
+      "name": "Prineville Library",
+      "x": 1260,
+      "y": 420,
+      "lines": ["4389"],
+      "label": {
+        "x": 1260,
+        "y": 388,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "prineville",
+      "name": "Stryker Park",
+      "x": 1420,
+      "y": 420,
+      "lines": ["4389"],
+      "terminal": true,
+      "label": {
+        "x": 1420,
+        "y": 464,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "robal-lane",
+      "name": "Robal Lane",
+      "x": 900,
+      "y": 640,
+      "lines": ["4387", "4394"],
+      "label": {
+        "x": 872,
+        "y": 644,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "river-promenade",
+      "name": "Bend River Promenade",
+      "x": 1000,
+      "y": 780,
+      "lines": ["4394"],
+      "label": {
+        "x": 1028,
+        "y": 784,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sisters",
+      "name": "Sisters",
+      "x": 400,
+      "y": 700,
+      "lines": ["4391"],
+      "terminal": true,
+      "label": {
+        "x": 400,
+        "y": 668,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cocc",
+      "name": "COCC",
+      "x": 600,
+      "y": 800,
+      "lines": ["4393"],
+      "label": {
+        "x": 600,
+        "y": 768,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "newport",
+      "name": "Newport & 11th",
+      "x": 700,
+      "y": 900,
+      "lines": ["4393"],
+      "label": {
+        "x": 700,
+        "y": 944,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "reed-market",
+      "name": "3rd & Reed Market",
+      "x": 820,
+      "y": 1010,
+      "lines": ["4384"],
+      "label": {
+        "x": 792,
+        "y": 1014,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "south-third",
+      "name": "South 3rd & Walmart",
+      "x": 900,
+      "y": 1120,
+      "lines": ["4384", "4392"],
+      "label": {
+        "x": 928,
+        "y": 1124,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "riverwoods",
+      "name": "Riverwoods Country Store",
+      "x": 900,
+      "y": 1220,
+      "lines": ["4392"],
+      "label": {
+        "x": 928,
+        "y": 1224,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wickiup",
+      "name": "Wickiup Junction",
+      "x": 900,
+      "y": 1330,
+      "lines": ["4392"],
+      "label": {
+        "x": 928,
+        "y": 1334,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "la-pine",
+      "name": "La Pine",
+      "x": 900,
+      "y": 1440,
+      "lines": ["4392"],
+      "terminal": true,
+      "label": {
+        "x": 928,
+        "y": 1444,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "greenwood-12th",
+      "name": "Greenwood & 12th",
+      "x": 1060,
+      "y": 900,
+      "lines": ["4397"],
+      "label": {
+        "x": 1060,
+        "y": 868,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "greenwood-27th",
+      "name": "27th Street",
+      "x": 1360,
+      "y": 830,
+      "lines": ["4397"],
+      "label": {
+        "x": 1388,
+        "y": 834,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "st-charles",
+      "name": "St. Charles",
+      "x": 1270,
+      "y": 760,
+      "lines": ["4397"],
+      "label": {
+        "x": 1270,
+        "y": 728,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "4386": ["redmond", "culver", "metolius", "madras"],
+    "4389": ["redmond", "prineville-library", "prineville"],
+    "4391": ["hawthorne", "sisters"],
+    "4387": ["hawthorne", "robal-lane", "redmond"],
+    "4392": ["hawthorne", "south-third", "riverwoods", "wickiup", "la-pine"],
+    "4384": ["hawthorne", "reed-market", "south-third"],
+    "4393": ["hawthorne", "newport", "cocc"],
+    "4394": ["hawthorne", "river-promenade", "robal-lane"],
+    "4397": ["hawthorne", "greenwood-12th", "greenwood-27th", "st-charles"]
+  },
+  "stationAliases": {
+    "id:130190": "hawthorne",
+    "id:194034": "hawthorne",
+    "id:130194": "hawthorne",
+    "id:130191": "hawthorne",
+    "id:130192": "hawthorne",
+    "id:141955": "hawthorne",
+    "id:130193": "hawthorne",
+    "id:130257": "madras",
+    "id:130005": "metolius",
+    "id:130182": "culver",
+    "id:130012": "redmond",
+    "id:130185": "prineville-library",
+    "id:130186": "prineville-library",
+    "id:130011": "prineville",
+    "id:130183": "robal-lane",
+    "id:153548": "robal-lane",
+    "id:130184": "robal-lane",
+    "id:130100": "river-promenade",
+    "id:198248": "sisters",
+    "id:130009": "sisters",
+    "id:130187": "sisters",
+    "id:130188": "sisters",
+    "id:130046": "cocc",
+    "id:130047": "cocc",
+    "id:130054": "newport",
+    "id:130055": "newport",
+    "id:130150": "reed-market",
+    "id:130141": "reed-market",
+    "id:130145": "south-third",
+    "id:130269": "south-third",
+    "id:130199": "riverwoods",
+    "id:130008": "wickiup",
+    "id:130189": "la-pine",
+    "id:130245": "greenwood-12th",
+    "id:130232": "greenwood-12th",
+    "id:130077": "greenwood-27th",
+    "id:130213": "greenwood-27th",
+    "id:130214": "greenwood-27th",
+    "id:130070": "st-charles",
+    "id:130211": "st-charles"
+  },
+  "badges": [
+    {
+      "line": "4386",
+      "num": "22",
+      "x": 868,
+      "y": 170,
+      "color": "#72BE44",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4389",
+      "num": "26",
+      "x": 1340,
+      "y": 452,
+      "color": "#EF3D3A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4391",
+      "num": "29",
+      "x": 500,
+      "y": 668,
+      "color": "#ED2690",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4387",
+      "num": "24",
+      "x": 868,
+      "y": 540,
+      "color": "#4268AF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4392",
+      "num": "30",
+      "x": 868,
+      "y": 1270,
+      "color": "#F89839",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4384",
+      "num": "1",
+      "x": 814,
+      "y": 1090,
+      "color": "#CC3333",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4393",
+      "num": "3",
+      "x": 552,
+      "y": 940,
+      "color": "#175EA1",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4394",
+      "num": "4",
+      "x": 1034,
+      "y": 736,
+      "color": "#583E90",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4397",
+      "num": "7",
+      "x": 1150,
+      "y": 868,
+      "color": "#006838",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 250,
+      "maxX": 1600,
+      "minY": 60,
+      "maxY": 1500
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -121.558,
+    "refLonEast": -120.844,
+    "refXWest": 400,
+    "refXEast": 1420,
+    "refLatNorth": 44.632,
+    "refLatSouth": 43.67,
+    "refYNorth": 120,
+    "refYSouth": 1440
+  },
+  "stationIndex": [
+    {
+      "id": "greenwood-27th",
+      "schematicId": "greenwood-27th",
+      "name": "27th Street",
+      "lat": 44.058231,
+      "lon": -121.263603,
+      "lines": ["4397"],
+      "platformIds": ["130077", "130213", "130214"],
+      "departureRouteIds": ["4397", "4957"]
+    },
+    {
+      "id": "reed-market",
+      "schematicId": "reed-market",
+      "name": "3rd & Reed Market",
+      "lat": 44.037899,
+      "lon": -121.304382,
+      "lines": ["4384"],
+      "platformIds": ["130141", "130150"],
+      "departureRouteIds": ["4384", "5814"]
+    },
+    {
+      "id": "130100",
+      "schematicId": "river-promenade",
+      "name": "Bend River Promenade",
+      "lat": 44.082672,
+      "lon": -121.305313,
+      "lines": ["4394"],
+      "platformIds": ["130100"],
+      "departureRouteIds": ["4394"]
+    },
+    {
+      "id": "cocc",
+      "schematicId": "cocc",
+      "name": "COCC",
+      "lat": 44.07243,
+      "lon": -121.348526,
+      "lines": ["4393"],
+      "platformIds": ["130046", "130047"],
+      "departureRouteIds": ["4393"]
+    },
+    {
+      "id": "130182",
+      "schematicId": "culver",
+      "name": "Culver",
+      "lat": 44.52351,
+      "lon": -121.21045,
+      "lines": ["4386"],
+      "platformIds": ["130182"],
+      "departureRouteIds": ["4386"]
+    },
+    {
+      "id": "greenwood-12th",
+      "schematicId": "greenwood-12th",
+      "name": "Greenwood & 12th",
+      "lat": 44.059704,
+      "lon": -121.289096,
+      "lines": ["4397"],
+      "platformIds": ["130232", "130245"],
+      "departureRouteIds": ["4396", "4397"]
+    },
+    {
+      "id": "141951",
+      "schematicId": "hawthorne",
+      "name": "Hawthorne Station",
+      "lat": 44.058319638,
+      "lon": -121.301381973,
+      "lines": ["4384", "4387", "4391", "4392", "4393", "4394", "4397"],
+      "platformIds": ["130190", "130191", "130192", "130193", "130194", "141955", "194034"],
+      "departureRouteIds": [
+        "4384",
+        "4385",
+        "4387",
+        "4391",
+        "4392",
+        "4393",
+        "4394",
+        "4396",
+        "4397",
+        "4398",
+        "4543",
+        "4957",
+        "5814",
+        "8060"
+      ]
+    },
+    {
+      "id": "130189",
+      "schematicId": "la-pine",
+      "name": "La Pine",
+      "lat": 43.670347946,
+      "lon": -121.505074285,
+      "lines": ["4392"],
+      "platformIds": ["130189"],
+      "departureRouteIds": ["4392"]
+    },
+    {
+      "id": "130257",
+      "schematicId": "madras",
+      "name": "Madras",
+      "lat": 44.632023995,
+      "lon": -121.131960477,
+      "lines": ["4386"],
+      "platformIds": ["130257"],
+      "departureRouteIds": ["4386", "4399", "9159"]
+    },
+    {
+      "id": "130005",
+      "schematicId": "metolius",
+      "name": "Metolius",
+      "lat": 44.5868,
+      "lon": -121.177416,
+      "lines": ["4386"],
+      "platformIds": ["130005"],
+      "departureRouteIds": ["4386"]
+    },
+    {
+      "id": "newport",
+      "schematicId": "newport",
+      "name": "Newport & 11th",
+      "lat": 44.062470733,
+      "lon": -121.327031834,
+      "lines": ["4393"],
+      "platformIds": ["130054", "130055"],
+      "departureRouteIds": ["4393"]
+    },
+    {
+      "id": "prineville-library",
+      "schematicId": "prineville-library",
+      "name": "Prineville Library",
+      "lat": 44.30195,
+      "lon": -120.85752,
+      "lines": ["4389"],
+      "platformIds": ["130185", "130186"],
+      "departureRouteIds": ["4389"]
+    },
+    {
+      "id": "130012",
+      "schematicId": "redmond",
+      "name": "Redmond Transit Center",
+      "lat": 44.266517,
+      "lon": -121.176721,
+      "lines": ["4386", "4387", "4389"],
+      "platformIds": ["130012"],
+      "departureRouteIds": ["4386", "4387", "4389", "4390"]
+    },
+    {
+      "id": "130199",
+      "schematicId": "riverwoods",
+      "name": "Riverwoods Country Store",
+      "lat": 43.992159115,
+      "lon": -121.336983834,
+      "lines": ["4392"],
+      "platformIds": ["130199"],
+      "departureRouteIds": ["4392"]
+    },
+    {
+      "id": "robal-lane",
+      "schematicId": "robal-lane",
+      "name": "Robal Lane",
+      "lat": 44.10258,
+      "lon": -121.29948,
+      "lines": ["4387", "4394"],
+      "platformIds": ["130183", "130184", "153548"],
+      "departureRouteIds": ["4387", "4394"]
+    },
+    {
+      "id": "sisters",
+      "schematicId": "sisters",
+      "name": "Sisters",
+      "lat": 44.297434406,
+      "lon": -121.56244396,
+      "lines": ["4391"],
+      "platformIds": ["130009", "130187", "130188", "198248"],
+      "departureRouteIds": ["4390", "4391"]
+    },
+    {
+      "id": "south-third",
+      "schematicId": "south-third",
+      "name": "South 3rd & Walmart",
+      "lat": 44.022976,
+      "lon": -121.315636,
+      "lines": ["4384", "4392"],
+      "platformIds": ["130145", "130269"],
+      "departureRouteIds": ["4384", "4392"]
+    },
+    {
+      "id": "st-charles",
+      "schematicId": "st-charles",
+      "name": "St. Charles",
+      "lat": 44.065834,
+      "lon": -121.269646,
+      "lines": ["4397"],
+      "platformIds": ["130070", "130211"],
+      "departureRouteIds": ["4397", "4957"]
+    },
+    {
+      "id": "130011",
+      "schematicId": "prineville",
+      "name": "Stryker Park",
+      "lat": 44.303895,
+      "lon": -120.843535,
+      "lines": ["4389"],
+      "platformIds": ["130011"],
+      "departureRouteIds": ["4389"]
+    },
+    {
+      "id": "130008",
+      "schematicId": "wickiup",
+      "name": "Wickiup Junction",
+      "lat": 43.703314,
+      "lon": -121.477544,
+      "lines": ["4392"],
+      "platformIds": ["130008"],
+      "departureRouteIds": ["4392"]
+    }
+  ]
+}

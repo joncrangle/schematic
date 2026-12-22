@@ -352,6 +352,57 @@
     ]
   },
   {
+    "id": "cascades-east-transit-flixbus-us-hawthorne",
+    "endpoints": [
+      {
+        "agencyId": "cascades-east-transit",
+        "stationName": "Hawthorne Station",
+        "stationId": "hawthorne"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Bend Bus Station",
+        "feedStopIds": [
+          "016d0395-33ef-46c3-a2be-f3f8349f8a6e"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cascades-east-transit-flixbus-us-redmondtransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "cascades-east-transit",
+        "stationName": "Redmond Transit Center",
+        "stationId": "redmond"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Redmond Transit Center",
+        "feedStopIds": [
+          "e8f7848e-10db-4868-9c46-6066469eef0e"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cascades-east-transit-flixbus-us-sisters",
+    "endpoints": [
+      {
+        "agencyId": "cascades-east-transit",
+        "stationName": "Sisters",
+        "stationId": "sisters"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Sisters (Gateway Park & Mobility Hub)",
+        "feedStopIds": [
+          "7114d5b2-9ada-4e8c-a667-e448042928bf"
+        ]
+      }
+    ]
+  },
+  {
     "id": "cherriots-wilsonville-smart-downtownsalem",
     "endpoints": [
       {
