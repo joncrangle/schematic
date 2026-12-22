@@ -1,0 +1,238 @@
+{
+  "id": "high-point-transit",
+  "name": "High Point Transit System",
+  "shortName": "HPTS",
+  "serviceArea": "High Point and Jamestown, North Carolina",
+  "brandColor": "#004DA8",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nc"
+  },
+  "bounds": [
+    {
+      "minLat": 35.914,
+      "maxLat": 36.004,
+      "minLon": -80.047,
+      "maxLon": -79.915
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Broad Ave Terminal",
+      "lat": 35.957358,
+      "lon": -80.006989
+    },
+    {
+      "name": "GTCC Jamestown Campus",
+      "lat": 35.99744,
+      "lon": -79.91895
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "High Point Transit System real-time data via trackmyhpts.com (GMV Syncromatics)",
+    "url": "https://www.highpointnc.gov/471/Transit",
+    "license": "Published by High Point Transit System through GMV Syncromatics without a key or terms gate. No explicit open-data licence or reuse terms were found. Schedules and maps: City of High Point.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["6607", "6610", "6615", "6634", "6630", "6633"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "High Point Transit System GTFS",
+        "url": "https://trackmyhpts.com/gtfs",
+        "cacheFileName": "high-point-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#004DA8",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://trackmyhpts.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://trackmyhpts.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://trackmyhpts.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.highpointnc.gov/2372/Status-and-Alerts",
+      "coverage": "partial",
+      "language": "en",
+      "noticeBlocks": {
+        "block": "[id^=\"tableWidgetc20c5d3b\"]",
+        "title": "[id^=\"tc20c5d3b-c2b2-4b6a-a4a6-831a045a8c88c2\"]"
+      },
+      "requestTimeoutMs": 8000,
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["10", "11", "13", "25", "14", "19", "20", "17"],
+    "routeLineMap": {
+      "6607": "10",
+      "6610": "11",
+      "6615": "13",
+      "6617": "14",
+      "6628": "17",
+      "6630": "19",
+      "6633": "20",
+      "6634": "25"
+    },
+    "rules": [
+      {
+        "priority": 195,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:system[- ]?wide|service|transit|hpts|buses|christmas|thanksgiving|new year|holiday|memorial day|independence day|labor day)\\b.*\\bclosed\\b",
+            "\\bclosed\\b.*\\b(?:christmas|thanksgiving|new year|holiday|memorial day|independence day|labor day)\\b"
+          ]
+        },
+        "result": { "kind": "suspension", "severity": "severe" }
+      },
+      {
+        "priority": 58,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": ["\\bclos(?:ed|ures?|ing)\\b"]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won\u2019t run",
+            "won\u2019t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  },
+  "routeShortNames": {
+    "6607": "10",
+    "6610": "11",
+    "6612": "12",
+    "6615": "13",
+    "6617": "14",
+    "6620": "15",
+    "6621": "16",
+    "6628": "17",
+    "6629": "18",
+    "6630": "19",
+    "6633": "20",
+    "6634": "25"
+  }
+}

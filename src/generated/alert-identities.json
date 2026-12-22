@@ -1084,6 +1084,17 @@
       },
       "tripBuckets": 1
     },
+    "high-point-transit": {
+      "sourceHash": "563810ba94312780b79775967495aaf2b7ee105bd5bb710c7fc1990c0639e546",
+      "generation": "976662e3aabe2a50afcedd83577328d8f46142a7aad1e123842b478458a85941",
+      "trips": {
+        "0": {
+          "hash": "2494089847f93b3a98f353022364628f1e383cb8f45bd93b01b306b8b6f29d73",
+          "bytes": 4861
+        }
+      },
+      "tripBuckets": 1
+    },
     "hrt": {
       "sourceHash": "429924c2584cbbc1e0b5690ec72ee302bff9c3bdcf3a19935a491d9a26768c9a",
       "generation": "5059566ce8793e994012519bd64ef8c783a771392086e000ab67722b6b78b48f",

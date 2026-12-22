@@ -1,0 +1,623 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "10",
+      "name": "10 N Main Street",
+      "color": "#268700",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 480
+        },
+        {
+          "x": 480,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "11 S Main Street",
+      "color": "#FF6400",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 640
+        },
+        {
+          "x": 900,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "13 Montlieu Avenue",
+      "color": "#004DA8",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 760,
+          "y": 500
+        },
+        {
+          "x": 760,
+          "y": 340
+        },
+        {
+          "x": 900,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "name": "25 GTCC / Jamestown",
+      "color": "#7A009E",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 760,
+          "y": 500
+        },
+        {
+          "x": 760,
+          "y": 340
+        },
+        {
+          "x": 1060,
+          "y": 340
+        },
+        {
+          "x": 1160,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "14 Westchester Drive",
+      "color": "#A8A800",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 520,
+          "y": 560
+        },
+        {
+          "x": 520,
+          "y": 740
+        },
+        {
+          "x": 440,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "name": "19 English Road",
+      "color": "#E6E600",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 600,
+          "y": 660
+        },
+        {
+          "x": 600,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "20 Kearns Avenue",
+      "color": "#E60000",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "name": "17 Washington Drive",
+      "color": "#A900E6",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 880,
+          "y": 560
+        },
+        {
+          "x": 940,
+          "y": 500
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "broad-ave-terminal",
+      "name": "Broad Avenue Terminal",
+      "x": 700,
+      "y": 560,
+      "lines": ["10", "11", "13", "25", "14", "19", "20", "17"],
+      "terminal": true,
+      "label": {
+        "x": 672,
+        "y": 534,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "main-eastchester",
+      "name": "Main St & Eastchester Ave",
+      "x": 620,
+      "y": 400,
+      "lines": ["10"],
+      "label": {
+        "x": 592,
+        "y": 412,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "university-main",
+      "name": "N University Pkwy & N Main St",
+      "x": 480,
+      "y": 260,
+      "lines": ["10"],
+      "terminal": true,
+      "label": {
+        "x": 452,
+        "y": 254,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "centennial-lexington",
+      "name": "Centennial St & Lexington Ave",
+      "x": 760,
+      "y": 400,
+      "lines": ["13", "25"],
+      "label": {
+        "x": 788,
+        "y": 404,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lexington-montlieu",
+      "name": "Lexington Ave & Montlieu Ave",
+      "x": 900,
+      "y": 340,
+      "lines": ["13", "25"],
+      "terminal": true,
+      "label": {
+        "x": 900,
+        "y": 378,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "jamestown-city-hall",
+      "name": "Jamestown City Hall",
+      "x": 1060,
+      "y": 340,
+      "lines": ["25"],
+      "label": {
+        "x": 1076,
+        "y": 372,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gtcc-jamestown",
+      "name": "GTCC Jamestown Campus",
+      "x": 1160,
+      "y": 240,
+      "lines": ["25"],
+      "terminal": true,
+      "label": {
+        "x": 1188,
+        "y": 236,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-kearns",
+      "name": "Main St & Kearns Ave",
+      "x": 760,
+      "y": 700,
+      "lines": ["11"],
+      "label": {
+        "x": 788,
+        "y": 696,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "baker-s-main",
+      "name": "Baker Dr & S Main St",
+      "x": 900,
+      "y": 840,
+      "lines": ["11"],
+      "terminal": true,
+      "label": {
+        "x": 928,
+        "y": 844,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "westchester-chestnut",
+      "name": "Chestnut Dr & Westchester Dr",
+      "x": 520,
+      "y": 560,
+      "lines": ["14"],
+      "label": {
+        "x": 492,
+        "y": 550,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "annmore-south",
+      "name": "Annmore Ct & South Rd",
+      "x": 440,
+      "y": 820,
+      "lines": ["14"],
+      "terminal": true,
+      "label": {
+        "x": 412,
+        "y": 824,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "south-carsten",
+      "name": "South Rd & Carsten St",
+      "x": 600,
+      "y": 880,
+      "lines": ["19"],
+      "terminal": true,
+      "label": {
+        "x": 600,
+        "y": 920,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "davis-university",
+      "name": "Davis Ave & University Pkwy",
+      "x": 940,
+      "y": 500,
+      "lines": ["17"],
+      "terminal": true,
+      "label": {
+        "x": 968,
+        "y": 504,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "marsh-furniture",
+      "name": "Marsh Furniture",
+      "x": 700,
+      "y": 780,
+      "lines": ["20"],
+      "terminal": true,
+      "label": {
+        "x": 700,
+        "y": 820,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "10": ["broad-ave-terminal", "main-eastchester", "university-main"],
+    "11": ["broad-ave-terminal", "main-kearns", "baker-s-main"],
+    "13": ["broad-ave-terminal", "centennial-lexington", "lexington-montlieu"],
+    "25": [
+      "broad-ave-terminal",
+      "centennial-lexington",
+      "lexington-montlieu",
+      "jamestown-city-hall",
+      "gtcc-jamestown"
+    ],
+    "14": ["broad-ave-terminal", "westchester-chestnut", "annmore-south"],
+    "19": ["broad-ave-terminal", "south-carsten"],
+    "20": ["broad-ave-terminal", "marsh-furniture"],
+    "17": ["broad-ave-terminal", "davis-university"]
+  },
+  "stationAliases": {
+    "id:10261913": "broad-ave-terminal",
+    "id:10261475": "main-eastchester",
+    "id:10261499": "university-main",
+    "id:10290311": "centennial-lexington",
+    "id:10290327": "lexington-montlieu",
+    "id:10302497": "jamestown-city-hall",
+    "id:10302481": "gtcc-jamestown",
+    "id:10262170": "main-kearns",
+    "id:10262200": "baker-s-main",
+    "id:10290497": "westchester-chestnut",
+    "id:10290498": "westchester-chestnut",
+    "id:10290509": "annmore-south",
+    "id:10302016": "south-carsten",
+    "id:10301512": "davis-university",
+    "id:10302164": "marsh-furniture"
+  },
+  "badges": [
+    {
+      "line": "10",
+      "num": "10",
+      "x": 594,
+      "y": 320,
+      "color": "#268700",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 870,
+      "y": 776,
+      "color": "#FF6400",
+      "textColor": "#000000"
+    },
+    {
+      "line": "13",
+      "num": "13",
+      "x": 726,
+      "y": 450,
+      "color": "#004DA8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "25",
+      "num": "25",
+      "x": 990,
+      "y": 306,
+      "color": "#7A009E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 486,
+      "y": 660,
+      "color": "#A8A800",
+      "textColor": "#000000"
+    },
+    {
+      "line": "19",
+      "num": "19",
+      "x": 566,
+      "y": 790,
+      "color": "#E6E600",
+      "textColor": "#000000"
+    },
+    {
+      "line": "20",
+      "num": "20",
+      "x": 734,
+      "y": 746,
+      "color": "#E60000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "17",
+      "num": "17",
+      "x": 850,
+      "y": 592,
+      "color": "#A900E6",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 260,
+      "maxX": 1340,
+      "minY": 180,
+      "maxY": 960
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -80.041,
+    "refLonEast": -79.919,
+    "refXWest": 440,
+    "refXEast": 1160,
+    "refLatNorth": 35.997,
+    "refLatSouth": 35.917,
+    "refYNorth": 240,
+    "refYSouth": 880
+  },
+  "stationIndex": [
+    {
+      "id": "10290509",
+      "schematicId": "annmore-south",
+      "name": "Annmore Ct & South Rd",
+      "lat": 35.934031,
+      "lon": -80.039072,
+      "lines": ["14"],
+      "platformIds": ["10290509"],
+      "departureRouteIds": ["6617"]
+    },
+    {
+      "id": "10262200",
+      "schematicId": "baker-s-main",
+      "name": "Baker Dr & S Main St",
+      "lat": 35.91684,
+      "lon": -79.973975,
+      "lines": ["11"],
+      "platformIds": ["10262200"],
+      "departureRouteIds": ["6610"]
+    },
+    {
+      "id": "10261913",
+      "schematicId": "broad-ave-terminal",
+      "name": "Broad Avenue Terminal",
+      "lat": 35.957358,
+      "lon": -80.006989,
+      "lines": ["10", "11", "13", "14", "17", "19", "20", "25"],
+      "platformIds": ["10261913"],
+      "departureRouteIds": [
+        "6607",
+        "6610",
+        "6612",
+        "6615",
+        "6617",
+        "6620",
+        "6621",
+        "6628",
+        "6629",
+        "6630",
+        "6633",
+        "6634"
+      ]
+    },
+    {
+      "id": "10290311",
+      "schematicId": "centennial-lexington",
+      "name": "Centennial St & Lexington Ave",
+      "lat": 35.977214,
+      "lon": -80.001521,
+      "lines": ["13", "25"],
+      "platformIds": ["10290311"],
+      "departureRouteIds": ["6615", "6620", "6634"]
+    },
+    {
+      "id": "westchester-chestnut",
+      "schematicId": "westchester-chestnut",
+      "name": "Chestnut Dr & Westchester Dr",
+      "lat": 35.955475,
+      "lon": -80.031573,
+      "lines": ["14"],
+      "platformIds": ["10290497", "10290498"],
+      "departureRouteIds": ["6617"]
+    },
+    {
+      "id": "10302481",
+      "schematicId": "gtcc-jamestown",
+      "name": "GTCC Jamestown Campus",
+      "lat": 35.99744,
+      "lon": -79.91895,
+      "lines": ["25"],
+      "platformIds": ["10302481"],
+      "departureRouteIds": ["6634"]
+    },
+    {
+      "id": "10302497",
+      "schematicId": "jamestown-city-hall",
+      "name": "Jamestown City Hall",
+      "lat": 35.996646,
+      "lon": -79.93503,
+      "lines": ["25"],
+      "platformIds": ["10302497"],
+      "departureRouteIds": ["6634"]
+    },
+    {
+      "id": "10290327",
+      "schematicId": "lexington-montlieu",
+      "name": "Lexington Ave & Montlieu Ave",
+      "lat": 35.980341,
+      "lon": -79.980391,
+      "lines": ["13", "25"],
+      "platformIds": ["10290327"],
+      "departureRouteIds": ["6615", "6634"]
+    },
+    {
+      "id": "10261475",
+      "schematicId": "main-eastchester",
+      "name": "Main St & Eastchester Ave",
+      "lat": 35.982909,
+      "lon": -80.022981,
+      "lines": ["10"],
+      "platformIds": ["10261475"],
+      "departureRouteIds": ["6607"]
+    },
+    {
+      "id": "10262170",
+      "schematicId": "main-kearns",
+      "name": "Main St & Kearns Ave",
+      "lat": 35.942431,
+      "lon": -80.001052,
+      "lines": ["11"],
+      "platformIds": ["10262170"],
+      "departureRouteIds": ["6610"]
+    },
+    {
+      "id": "10302164",
+      "schematicId": "marsh-furniture",
+      "name": "Marsh Furniture",
+      "lat": 35.94373,
+      "lon": -80.0002,
+      "lines": ["20"],
+      "platformIds": ["10302164"],
+      "departureRouteIds": ["6633"]
+    },
+    {
+      "id": "10261499",
+      "schematicId": "university-main",
+      "name": "N University Pkwy & N Main St",
+      "lat": 35.993555,
+      "lon": -80.028263,
+      "lines": ["10"],
+      "platformIds": ["10261499"],
+      "departureRouteIds": ["6607"]
+    },
+    {
+      "id": "10302016",
+      "schematicId": "south-carsten",
+      "name": "South Rd & Carsten St",
+      "lat": 35.931335,
+      "lon": -80.040985,
+      "lines": ["19"],
+      "platformIds": ["10302016"],
+      "departureRouteIds": ["6617", "6630"]
+    },
+    {
+      "id": "10301512",
+      "schematicId": "davis-university",
+      "name": "Davis Ave & University Pkwy",
+      "lat": 35.96736,
+      "lon": -79.989803,
+      "lines": ["17"],
+      "platformIds": ["10301512"],
+      "departureRouteIds": ["6628"]
+    }
+  ]
+}

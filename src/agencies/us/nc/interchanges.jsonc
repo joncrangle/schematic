@@ -21,5 +21,30 @@
         ]
       }
     ]
+  },
+  {
+    "id": "greensboro-transit-high-point-transit-gtccjamestown",
+    "endpoints": [
+      {
+        "agencyId": "greensboro-transit",
+        "stationName": "GTCC Jamestown",
+        "stationId": "gtcc-jamestown"
+      },
+      {
+        "agencyId": "high-point-transit",
+        "stationName": "GTCC Jamestown Campus",
+        "stationId": "gtcc-jamestown"
+      }
+    ],
+    "badgeOffsets": {
+      "greensboro-transit": {
+        "dx": -53.5,
+        "dy": 0
+      },
+      "high-point-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   }
 ]
