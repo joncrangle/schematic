@@ -85,13 +85,13 @@
     "additionalRouteTypes": [700],
     "feeds": [
       {
-        "name": "RTL jusqu’au 1 novembre 2026",
-        "url": "https://prod-rtl.xperience-sites.com/getContentAsset/e47f4eb0-747e-4b74-9101-476e19e349d9/5732c981-2af4-4485-ba0a-126fe885e64d/20261009.zip?language=fr",
+        "name": "RTL jusqu’au 3 janvier 2027",
+        "url": "https://gtfs.rtl-longueuil.qc.ca/archive/2026/RTL_202610291532.zip",
         "cacheFileName": "rtl-current.zip"
       },
       {
-        "name": "RTL à partir du 2 novembre 2026",
-        "url": "https://prod-rtl.xperience-sites.com/getContentAsset/ec009cc5-3e2a-41aa-b6ff-47c8bf41eabc/5732c981-2af4-4485-ba0a-126fe885e64d/20261102.zip?language=fr",
+        "name": "RTL à partir du 4 janvier 2027",
+        "url": "https://gtfs.rtl-longueuil.qc.ca/archive/2027/RTL_202611021138.zip",
         "cacheFileName": "rtl-next.zip"
       }
     ]
