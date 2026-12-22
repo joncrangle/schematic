@@ -2749,6 +2749,17 @@
       },
       "tripBuckets": 1
     },
+    "suffolk-county-transit": {
+      "sourceHash": "c6df72e45371b07751b3a575fdb3d0b09a3b25c64354739708236ef5a7341415",
+      "generation": "682a28f764432f0979d7e979f51626173837b114c2f19c3dfc8a6576b16f2b38",
+      "trips": {
+        "0": {
+          "hash": "813dd27a037636b6d3be918b36b4d4714948892f827737200e6b1de4d7efa492",
+          "bytes": 24663
+        }
+      },
+      "tripBuckets": 1
+    },
     "sunline-transit": {
       "sourceHash": "57027553c1119cf67556412f6e7499f2016025f596ccc999b01b5236b52a728b",
       "generation": "f2c52f2acb7f0b2a7073b0a4074d54d8a25f77450ea666d7edb487582c055b11",

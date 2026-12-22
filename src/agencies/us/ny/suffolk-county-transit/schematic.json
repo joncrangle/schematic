@@ -1,0 +1,1274 @@
+{
+  "viewBoxWidth": 2240,
+  "viewBoxHeight": 1040,
+  "lines": [
+    {
+      "id": "1",
+      "name": "1 Amityville Railroad to Halesite",
+      "color": "#C62828",
+      "points": [
+        {
+          "x": 200,
+          "y": 160
+        },
+        {
+          "x": 200,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "2 Amityville Railroad to Patchogue Railroad",
+      "color": "#1565C0",
+      "points": [
+        {
+          "x": 200,
+          "y": 900
+        },
+        {
+          "x": 980,
+          "y": 900
+        },
+        {
+          "x": 1060,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "5 Babylon Railroad to Smith Haven Mall",
+      "color": "#2E7D32",
+      "points": [
+        {
+          "x": 400,
+          "y": 900
+        },
+        {
+          "x": 400,
+          "y": 740
+        },
+        {
+          "x": 480,
+          "y": 660
+        },
+        {
+          "x": 577,
+          "y": 660
+        },
+        {
+          "x": 577,
+          "y": 420
+        },
+        {
+          "x": 637,
+          "y": 360
+        },
+        {
+          "x": 860,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "6 Walt Whitman Shops to Patchogue Railroad",
+      "color": "#6A1B9A",
+      "points": [
+        {
+          "x": 1060,
+          "y": 820
+        },
+        {
+          "x": 1000,
+          "y": 760
+        },
+        {
+          "x": 780,
+          "y": 760
+        },
+        {
+          "x": 580,
+          "y": 560
+        },
+        {
+          "x": 460,
+          "y": 440
+        },
+        {
+          "x": 200,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "51",
+      "name": "51 Patchogue Railroad to Port Jefferson Station",
+      "color": "#EF6C00",
+      "points": [
+        {
+          "x": 1060,
+          "y": 820
+        },
+        {
+          "x": 900,
+          "y": 660
+        },
+        {
+          "x": 900,
+          "y": 400
+        },
+        {
+          "x": 860,
+          "y": 360
+        },
+        {
+          "x": 860,
+          "y": 140
+        },
+        {
+          "x": 1180,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "58",
+      "name": "58 Brentwood Railroad to Riverhead Railroad",
+      "color": "#00838F",
+      "points": [
+        {
+          "x": 583,
+          "y": 660
+        },
+        {
+          "x": 583,
+          "y": 557
+        },
+        {
+          "x": 780,
+          "y": 360
+        },
+        {
+          "x": 1420,
+          "y": 360
+        },
+        {
+          "x": 1620,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "66",
+      "name": "66 Patchogue Railroad to Riverhead Railroad",
+      "color": "#AD1457",
+      "points": [
+        {
+          "x": 1060,
+          "y": 820
+        },
+        {
+          "x": 1540,
+          "y": 820
+        },
+        {
+          "x": 1620,
+          "y": 740
+        },
+        {
+          "x": 1620,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "92",
+      "name": "92 East Hampton Railroad to Orient Point Ferry Dock",
+      "color": "#6D4C41",
+      "points": [
+        {
+          "x": 2100,
+          "y": 740
+        },
+        {
+          "x": 1720,
+          "y": 740
+        },
+        {
+          "x": 1620,
+          "y": 640
+        },
+        {
+          "x": 1620,
+          "y": 560
+        },
+        {
+          "x": 2000,
+          "y": 180
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "halesite",
+      "name": "Halesite Fire Department",
+      "x": 200,
+      "y": 160,
+      "lines": ["1"],
+      "label": {
+        "x": 174,
+        "y": 165,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "huntington-lirr",
+      "name": "Huntington LIRR",
+      "x": 200,
+      "y": 300,
+      "lines": ["1"],
+      "label": {
+        "x": 174,
+        "y": 305,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walt-whitman",
+      "name": "Walt Whitman Shops",
+      "x": 200,
+      "y": 440,
+      "lines": ["1", "6"],
+      "label": {
+        "x": 174,
+        "y": 445,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "farmingdale-state",
+      "name": "Farmingdale State College",
+      "x": 200,
+      "y": 660,
+      "lines": ["1"],
+      "label": {
+        "x": 174,
+        "y": 665,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "amityville",
+      "name": "Amityville LIRR",
+      "x": 200,
+      "y": 900,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 200,
+        "y": 936,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "babylon",
+      "name": "Babylon LIRR",
+      "x": 400,
+      "y": 900,
+      "lines": ["2", "5"],
+      "label": {
+        "x": 400,
+        "y": 936,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "good-samaritan",
+      "name": "Good Samaritan Hospital",
+      "x": 540,
+      "y": 900,
+      "lines": ["2"],
+      "label": {
+        "x": 540,
+        "y": 870,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bay-shore",
+      "name": "Bay Shore LIRR",
+      "x": 680,
+      "y": 900,
+      "lines": ["2"],
+      "label": {
+        "x": 680,
+        "y": 936,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "oakdale",
+      "name": "Oakdale LIRR",
+      "x": 860,
+      "y": 900,
+      "lines": ["2"],
+      "label": {
+        "x": 860,
+        "y": 936,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "patchogue",
+      "name": "Patchogue LIRR",
+      "x": 1060,
+      "y": 820,
+      "lines": ["2", "6", "51", "66"],
+      "label": {
+        "x": 1076,
+        "y": 856,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "deer-park",
+      "name": "Deer Park LIRR",
+      "x": 400,
+      "y": 740,
+      "lines": ["5"],
+      "label": {
+        "x": 374,
+        "y": 745,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "brentwood",
+      "name": "Brentwood LIRR",
+      "x": 580,
+      "y": 660,
+      "lines": ["5", "58"],
+      "label": {
+        "x": 570,
+        "y": 696,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hauppauge",
+      "name": "NY State Office Building",
+      "x": 580,
+      "y": 560,
+      "lines": ["5", "6", "58"],
+      "label": {
+        "x": 554,
+        "y": 565,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "commack",
+      "name": "Commack, Jericho Tpk",
+      "x": 360,
+      "y": 440,
+      "lines": ["6"],
+      "label": {
+        "x": 360,
+        "y": 410,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "smithtown",
+      "name": "Smithtown, W Main St",
+      "x": 660,
+      "y": 360,
+      "lines": ["5"],
+      "label": {
+        "x": 660,
+        "y": 330,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "smith-haven",
+      "name": "Smith Haven Mall",
+      "x": 860,
+      "y": 360,
+      "lines": ["5", "51", "58"],
+      "label": {
+        "x": 884,
+        "y": 330,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "central-islip",
+      "name": "Central Islip LIRR",
+      "x": 780,
+      "y": 760,
+      "lines": ["6"],
+      "label": {
+        "x": 780,
+        "y": 730,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "macarthur",
+      "name": "MacArthur Airport",
+      "x": 910,
+      "y": 760,
+      "lines": ["6"],
+      "label": {
+        "x": 910,
+        "y": 730,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ronkonkoma",
+      "name": "Ronkonkoma LIRR",
+      "x": 900,
+      "y": 660,
+      "lines": ["51"],
+      "label": {
+        "x": 926,
+        "y": 665,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sbu-hospital",
+      "name": "Stony Brook University Hospital",
+      "x": 860,
+      "y": 240,
+      "lines": ["51"],
+      "label": {
+        "x": 834,
+        "y": 245,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "stony-brook",
+      "name": "Stony Brook LIRR",
+      "x": 860,
+      "y": 140,
+      "lines": ["51"],
+      "label": {
+        "x": 860,
+        "y": 110,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "port-jefferson",
+      "name": "Port Jefferson LIRR",
+      "x": 1020,
+      "y": 140,
+      "lines": ["51"],
+      "label": {
+        "x": 1020,
+        "y": 110,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "port-jefferson-station",
+      "name": "Port Jefferson Station, Route 112",
+      "x": 1180,
+      "y": 140,
+      "lines": ["51"],
+      "label": {
+        "x": 1180,
+        "y": 176,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "coram",
+      "name": "Coram Plaza",
+      "x": 1100,
+      "y": 360,
+      "lines": ["58"],
+      "label": {
+        "x": 1100,
+        "y": 330,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wading-river-road",
+      "name": "Middle Country Rd & Wading River Manor Rd",
+      "x": 1340,
+      "y": 360,
+      "lines": ["58"],
+      "label": {
+        "x": 1340,
+        "y": 330,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mastic",
+      "name": "Mastic",
+      "x": 1240,
+      "y": 820,
+      "lines": ["66"],
+      "label": {
+        "x": 1240,
+        "y": 856,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "center-moriches",
+      "name": "Center Moriches",
+      "x": 1400,
+      "y": 820,
+      "lines": ["66"],
+      "label": {
+        "x": 1400,
+        "y": 856,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "suffolk-college-riverhead",
+      "name": "SCCC Riverhead Campus",
+      "x": 1620,
+      "y": 740,
+      "lines": ["66"],
+      "label": {
+        "x": 1594,
+        "y": 740,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "county-center",
+      "name": "Riverhead County Center",
+      "x": 1620,
+      "y": 640,
+      "lines": ["66", "92"],
+      "label": {
+        "x": 1594,
+        "y": 645,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "riverhead",
+      "name": "Riverhead LIRR",
+      "x": 1620,
+      "y": 560,
+      "lines": ["58", "66", "92"],
+      "label": {
+        "x": 1594,
+        "y": 565,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hampton-bays",
+      "name": "Hampton Bays",
+      "x": 1720,
+      "y": 740,
+      "lines": ["92"],
+      "label": {
+        "x": 1720,
+        "y": 776,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "southampton",
+      "name": "Southampton Town Hall",
+      "x": 1860,
+      "y": 740,
+      "lines": ["92"],
+      "label": {
+        "x": 1860,
+        "y": 710,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bridgehampton",
+      "name": "Bridgehampton Commons",
+      "x": 1980,
+      "y": 740,
+      "lines": ["92"],
+      "label": {
+        "x": 1980,
+        "y": 776,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "east-hampton",
+      "name": "East Hampton LIRR",
+      "x": 2100,
+      "y": 740,
+      "lines": ["92"],
+      "label": {
+        "x": 2100,
+        "y": 710,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mattituck",
+      "name": "Mattituck, Love Lane",
+      "x": 1740,
+      "y": 440,
+      "lines": ["92"],
+      "label": {
+        "x": 1766,
+        "y": 445,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "greenport",
+      "name": "Greenport",
+      "x": 1880,
+      "y": 300,
+      "lines": ["92"],
+      "label": {
+        "x": 1906,
+        "y": 305,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "orient-point",
+      "name": "Orient Point Ferry",
+      "x": 2000,
+      "y": 180,
+      "lines": ["92"],
+      "label": {
+        "x": 2026,
+        "y": 185,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["halesite", "huntington-lirr", "walt-whitman", "farmingdale-state", "amityville"],
+    "2": ["amityville", "babylon", "good-samaritan", "bay-shore", "oakdale", "patchogue"],
+    "5": ["babylon", "deer-park", "brentwood", "hauppauge", "smithtown", "smith-haven"],
+    "6": ["patchogue", "macarthur", "central-islip", "hauppauge", "commack", "walt-whitman"],
+    "51": [
+      "patchogue",
+      "ronkonkoma",
+      "smith-haven",
+      "sbu-hospital",
+      "stony-brook",
+      "port-jefferson",
+      "port-jefferson-station"
+    ],
+    "58": ["brentwood", "hauppauge", "smith-haven", "coram", "wading-river-road", "riverhead"],
+    "66": [
+      "patchogue",
+      "mastic",
+      "center-moriches",
+      "suffolk-college-riverhead",
+      "county-center",
+      "riverhead"
+    ],
+    "92": [
+      "east-hampton",
+      "bridgehampton",
+      "southampton",
+      "hampton-bays",
+      "county-center",
+      "riverhead",
+      "mattituck",
+      "greenport",
+      "orient-point"
+    ]
+  },
+  "stationAliases": {
+    "Halesite Fire Department": "halesite",
+    "Huntington LIRR": "huntington-lirr",
+    "Walt Whitman Shops (6)": "walt-whitman",
+    "Walt Whitman Shops (3)": "walt-whitman",
+    "Walt Whitman Shops (1)": "walt-whitman",
+    "Farmingdale State College": "farmingdale-state",
+    "Amityville LIRR (4)": "amityville",
+    "Amityville LIRR (10)": "amityville",
+    "Amityville LIRR (1)": "amityville",
+    "Amityville LIRR (2)": "amityville",
+    "Babylon LIRR (10)": "babylon",
+    "Babylon LIRR (5)": "babylon",
+    "Babylon LIRR (3)": "babylon",
+    "Babylon LIRR (15)": "babylon",
+    "Babylon LIRR (2)": "babylon",
+    "Good Samaritan Hospital": "good-samaritan",
+    "Bay Shore LIRR (12)": "bay-shore",
+    "Bay Shore LIRR (7)": "bay-shore",
+    "Bay Shore LIRR (2)": "bay-shore",
+    "Bay Shore LIRR (2WB)": "bay-shore",
+    "Bay Shore LIRR (11)": "bay-shore",
+    "Oakdale LIRR": "oakdale",
+    "Patchogue LIRR (6)": "patchogue",
+    "Patchogue LIRR (53)": "patchogue",
+    "Patchogue LIRR (55)": "patchogue",
+    "Patchogue LIRR (51)": "patchogue",
+    "Patchogue LIRR (2)": "patchogue",
+    "Patchogue LIRR (66)": "patchogue",
+    "Deer Park LIRR": "deer-park",
+    "Brentwood LIRR (5S)": "brentwood",
+    "Brentwood LIRR (7NB)": "brentwood",
+    "Brentwood LIRR (7SB)": "brentwood",
+    "Brentwood LIRR (5N)": "brentwood",
+    "Brentwood LIRR (4W)": "brentwood",
+    "Brentwood LIRR (4E)": "brentwood",
+    "Brentwood LIRR (58)": "brentwood",
+    "Brentwood LIRR (11NB)": "brentwood",
+    "Brentwood LIRR (11SB)": "brentwood",
+    "NY State Office Building": "hauppauge",
+    "Jericho Tpk/Larkfield Rd": "commack",
+    "W Main St/Edgewood Ave": "smithtown",
+    "W Main St/Arthur Dr": "smithtown",
+    "Smith Haven Mall (4, 5)": "smith-haven",
+    "Smith Haven Mall (58EB, 62)": "smith-haven",
+    "Smith Haven Mall (51NB)": "smith-haven",
+    "Smith Haven Mall (58WB)": "smith-haven",
+    "Smith Haven Mall (51SB)": "smith-haven",
+    "Central Islip LIRR (6EB)": "central-islip",
+    "Central Islip LIRR (4E)": "central-islip",
+    "Central Islip LIRR (4W)": "central-islip",
+    "Central Islip LIRR (6WB)": "central-islip",
+    "Central Islip LIRR (17SB)": "central-islip",
+    "Central Islip LIRR (52A/B)": "central-islip",
+    "Central Islip LIRR (17NB)": "central-islip",
+    "LI MacArthur Airport": "macarthur",
+    "Ronkonkoma LIRR": "ronkonkoma",
+    "SUNY Stony Brook University Hospital": "sbu-hospital",
+    "Stony Brook LIRR": "stony-brook",
+    "Port Jefferson LIRR": "port-jefferson",
+    "NYS 112/Cherub Ln": "port-jefferson-station",
+    "NYS 112/Crescent Dr": "port-jefferson-station",
+    "Coram Plaza (52A)": "coram",
+    "Coram Plaza (55, 58)": "coram",
+    "Middle Country Rd/Wading River Manor Rd": "wading-river-road",
+    "Mastic Rd/Wavecrest Dr": "mastic",
+    "Montauk Hwy/Union Ave": "center-moriches",
+    "SCCC - Riverhead Campus": "suffolk-college-riverhead",
+    "Riverhead County Center": "county-center",
+    "Riverhead LIRR (62)": "riverhead",
+    "Riverhead LIRR (58)": "riverhead",
+    "Riverhead LIRR (66)": "riverhead",
+    "Riverhead LIRR (66EB)": "riverhead",
+    "Riverhead LIRR (80)": "riverhead",
+    "Riverhead LIRR (92NB)": "riverhead",
+    "Riverhead LIRR (92SB)": "riverhead",
+    "Montauk Hwy/Squiretown Rd": "hampton-bays",
+    "Southampton Town Hall": "southampton",
+    "Bridgehampton Commons": "bridgehampton",
+    "East Hampton LIRR": "east-hampton",
+    "NYS 25/Love Ln": "mattituck",
+    "1st St/Adams St": "greenport",
+    "Orient Point Ferry Dock": "orient-point"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 232,
+      "y": 560,
+      "color": "#C62828",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 330,
+      "y": 868,
+      "color": "#1565C0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 368,
+      "y": 810,
+      "color": "#2E7D32",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 280,
+      "y": 408,
+      "color": "#6A1B9A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "51",
+      "num": "51",
+      "x": 892,
+      "y": 560,
+      "color": "#EF6C00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "58",
+      "num": "58",
+      "x": 990,
+      "y": 392,
+      "color": "#00838F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "66",
+      "num": "66",
+      "x": 1140,
+      "y": 790,
+      "color": "#AD1457",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "92",
+      "num": "92",
+      "x": 1850,
+      "y": 300,
+      "color": "#6D4C41",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 2200,
+      "minY": 60,
+      "maxY": 980
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -73.421,
+    "refLonEast": -72.194,
+    "refXWest": 200,
+    "refXEast": 2100,
+    "refLatNorth": 41.155,
+    "refLatSouth": 40.68,
+    "refYNorth": 180,
+    "refYSouth": 900
+  },
+  "stationIndex": [
+    {
+      "id": "amityville",
+      "schematicId": "amityville",
+      "name": "Amityville LIRR",
+      "lat": 40.680173,
+      "lon": -73.420584,
+      "lines": ["1", "2"],
+      "platformIds": ["11260046", "11449172", "11449179", "11449180"],
+      "departureRouteIds": ["6859", "6861", "6862", "6869"]
+    },
+    {
+      "id": "babylon",
+      "schematicId": "babylon",
+      "name": "Babylon LIRR",
+      "lat": 40.70037,
+      "lon": -73.324789,
+      "lines": ["2", "5"],
+      "platformIds": ["11260022", "11260279", "11260362", "11284311", "11435289"],
+      "departureRouteIds": ["6861", "6865", "6866", "6869"]
+    },
+    {
+      "id": "bay-shore",
+      "schematicId": "bay-shore",
+      "name": "Bay Shore LIRR",
+      "lat": 40.724331,
+      "lon": -73.252364,
+      "lines": ["2"],
+      "platformIds": ["11260323", "11260355", "11283563", "11284603", "11284613"],
+      "departureRouteIds": ["6860", "6864", "6869", "6880"]
+    },
+    {
+      "id": "brentwood",
+      "schematicId": "brentwood",
+      "name": "Brentwood LIRR",
+      "lat": 40.780747,
+      "lon": -73.24454,
+      "lines": ["5", "58"],
+      "platformIds": [
+        "11259668",
+        "11260083",
+        "11260150",
+        "11260197",
+        "11260372",
+        "11260422",
+        "11284322",
+        "11284511",
+        "11284776"
+      ],
+      "departureRouteIds": ["6862", "6864", "6866", "6870", "6880"]
+    },
+    {
+      "id": "bridgehampton",
+      "schematicId": "bridgehampton",
+      "name": "Bridgehampton Commons",
+      "lat": 40.932476,
+      "lon": -72.316149,
+      "lines": ["92"],
+      "platformIds": ["11333091", "11335465"],
+      "departureRouteIds": ["6892"]
+    },
+    {
+      "id": "11283793",
+      "schematicId": "center-moriches",
+      "name": "Center Moriches",
+      "lat": 40.800256,
+      "lon": -72.792975,
+      "lines": ["66"],
+      "platformIds": ["11283793"],
+      "departureRouteIds": ["6877"]
+    },
+    {
+      "id": "central-islip",
+      "schematicId": "central-islip",
+      "name": "Central Islip LIRR",
+      "lat": 40.791568,
+      "lon": -73.196699,
+      "lines": ["6"],
+      "platformIds": [
+        "11260051",
+        "11260163",
+        "11260262",
+        "11260304",
+        "11283667",
+        "11284290",
+        "11284733"
+      ],
+      "departureRouteIds": ["6862", "6863", "6874", "6876", "6878"]
+    },
+    {
+      "id": "commack",
+      "schematicId": "commack",
+      "name": "Commack, Jericho Tpk",
+      "lat": 40.840478,
+      "lon": -73.314353,
+      "lines": ["6"],
+      "platformIds": ["11260199", "11260368"],
+      "departureRouteIds": ["6863"]
+    },
+    {
+      "id": "coram",
+      "schematicId": "coram",
+      "name": "Coram Plaza",
+      "lat": 40.86777,
+      "lon": -72.998492,
+      "lines": ["58"],
+      "platformIds": ["11283606", "11283748"],
+      "departureRouteIds": ["6870", "6872", "6878"]
+    },
+    {
+      "id": "deer-park",
+      "schematicId": "deer-park",
+      "name": "Deer Park LIRR",
+      "lat": 40.769313,
+      "lon": -73.293276,
+      "lines": ["5"],
+      "platformIds": ["11259704", "11260387", "11607325"],
+      "departureRouteIds": ["6862", "6866"]
+    },
+    {
+      "id": "11335397",
+      "schematicId": "east-hampton",
+      "name": "East Hampton LIRR",
+      "lat": 40.964834,
+      "lon": -72.194203,
+      "lines": ["92"],
+      "platformIds": ["11335397"],
+      "departureRouteIds": ["6892"]
+    },
+    {
+      "id": "11420832",
+      "schematicId": "farmingdale-state",
+      "name": "Farmingdale State College",
+      "lat": 40.75594,
+      "lon": -73.42756,
+      "lines": ["1"],
+      "platformIds": ["11420832"],
+      "departureRouteIds": ["6859", "6860"]
+    },
+    {
+      "id": "good-samaritan",
+      "schematicId": "good-samaritan",
+      "name": "Good Samaritan Hospital",
+      "lat": 40.695853,
+      "lon": -73.295414,
+      "lines": ["2"],
+      "platformIds": ["11284097", "11284181"],
+      "departureRouteIds": ["6869"]
+    },
+    {
+      "id": "11333156",
+      "schematicId": "greenport",
+      "name": "Greenport",
+      "lat": 41.102919,
+      "lon": -72.360536,
+      "lines": ["92"],
+      "platformIds": ["11333156"],
+      "departureRouteIds": ["6892"]
+    },
+    {
+      "id": "11260167",
+      "schematicId": "halesite",
+      "name": "Halesite Fire Department",
+      "lat": 40.888839,
+      "lon": -73.416,
+      "lines": ["1"],
+      "platformIds": ["11260167"],
+      "departureRouteIds": ["6859"]
+    },
+    {
+      "id": "11333117",
+      "schematicId": "hampton-bays",
+      "name": "Hampton Bays",
+      "lat": 40.878552,
+      "lon": -72.522394,
+      "lines": ["92"],
+      "platformIds": ["11333117"],
+      "departureRouteIds": ["6892"]
+    },
+    {
+      "id": "huntington-lirr",
+      "schematicId": "huntington-lirr",
+      "name": "Huntington LIRR",
+      "lat": 40.85343,
+      "lon": -73.4119,
+      "lines": ["1"],
+      "platformIds": ["11259869", "11420858"],
+      "departureRouteIds": ["6859"]
+    },
+    {
+      "id": "11260117",
+      "schematicId": "macarthur",
+      "name": "MacArthur Airport",
+      "lat": 40.788905,
+      "lon": -73.095106,
+      "lines": ["6"],
+      "platformIds": ["11260117"],
+      "departureRouteIds": ["6863"]
+    },
+    {
+      "id": "11283558",
+      "schematicId": "mastic",
+      "name": "Mastic",
+      "lat": 40.781947,
+      "lon": -72.847303,
+      "lines": ["66"],
+      "platformIds": ["11283558"],
+      "departureRouteIds": ["6877"]
+    },
+    {
+      "id": "mattituck",
+      "schematicId": "mattituck",
+      "name": "Mattituck, Love Lane",
+      "lat": 40.991667,
+      "lon": -72.533167,
+      "lines": ["92"],
+      "platformIds": ["11333144", "11335416"],
+      "departureRouteIds": ["6892"]
+    },
+    {
+      "id": "wading-river-road",
+      "schematicId": "wading-river-road",
+      "name": "Middle Country Rd & Wading River Manor Rd",
+      "lat": 40.914174,
+      "lon": -72.835184,
+      "lines": ["58"],
+      "platformIds": ["11284418", "11284754"],
+      "departureRouteIds": ["6870"]
+    },
+    {
+      "id": "hauppauge",
+      "schematicId": "hauppauge",
+      "name": "NY State Office Building",
+      "lat": 40.821094,
+      "lon": -73.220025,
+      "lines": ["5", "58", "6"],
+      "platformIds": ["11260208", "11284345"],
+      "departureRouteIds": ["6863", "6866", "6870", "6871", "6874", "6880"]
+    },
+    {
+      "id": "oakdale",
+      "schematicId": "oakdale",
+      "name": "Oakdale LIRR",
+      "lat": 40.742397,
+      "lon": -73.132229,
+      "lines": ["2"],
+      "platformIds": ["11283923", "11284340"],
+      "departureRouteIds": ["6869"]
+    },
+    {
+      "id": "11333112",
+      "schematicId": "orient-point",
+      "name": "Orient Point Ferry",
+      "lat": 41.155227,
+      "lon": -72.241402,
+      "lines": ["92"],
+      "platformIds": ["11333112"],
+      "departureRouteIds": ["6892"]
+    },
+    {
+      "id": "patchogue",
+      "schematicId": "patchogue",
+      "name": "Patchogue LIRR",
+      "lat": 40.761605,
+      "lon": -73.015017,
+      "lines": ["2", "51", "6", "66"],
+      "platformIds": ["11260413", "11284261", "11284334", "11284341", "11284535", "11284705"],
+      "departureRouteIds": ["6863", "6868", "6869", "6872", "6877", "6896"]
+    },
+    {
+      "id": "port-jefferson",
+      "schematicId": "port-jefferson",
+      "name": "Port Jefferson LIRR",
+      "lat": 40.934566,
+      "lon": -73.054534,
+      "lines": ["51"],
+      "platformIds": ["11284140", "11284410"],
+      "departureRouteIds": ["6868", "6871"]
+    },
+    {
+      "id": "port-jefferson-station",
+      "schematicId": "port-jefferson-station",
+      "name": "Port Jefferson Station, Route 112",
+      "lat": 40.930649,
+      "lon": -73.05246,
+      "lines": ["51"],
+      "platformIds": ["11284739", "11284773"],
+      "departureRouteIds": ["6868", "6871", "6872", "6896"]
+    },
+    {
+      "id": "county-center",
+      "schematicId": "county-center",
+      "name": "Riverhead County Center",
+      "lat": 40.912785,
+      "lon": -72.667191,
+      "lines": ["66", "92"],
+      "platformIds": ["11283788", "11283878", "11333131"],
+      "departureRouteIds": ["6877", "6892"]
+    },
+    {
+      "id": "riverhead",
+      "schematicId": "riverhead",
+      "name": "Riverhead LIRR",
+      "lat": 40.919427,
+      "lon": -72.668228,
+      "lines": ["58", "66", "92"],
+      "platformIds": [
+        "11283883",
+        "11284235",
+        "11284615",
+        "11284791",
+        "11322514",
+        "11333132",
+        "11335428"
+      ],
+      "departureRouteIds": ["6870", "6871", "6877", "6887", "6892", "7184"]
+    },
+    {
+      "id": "11284107",
+      "schematicId": "ronkonkoma",
+      "name": "Ronkonkoma LIRR",
+      "lat": 40.808083,
+      "lon": -73.107133,
+      "lines": ["51"],
+      "platformIds": ["11284107"],
+      "departureRouteIds": ["6868", "6876", "6878", "7184"]
+    },
+    {
+      "id": "11283799",
+      "schematicId": "suffolk-college-riverhead",
+      "name": "SCCC Riverhead Campus",
+      "lat": 40.877412,
+      "lon": -72.699342,
+      "lines": ["66"],
+      "platformIds": ["11283799"],
+      "departureRouteIds": ["6877"]
+    },
+    {
+      "id": "smith-haven",
+      "schematicId": "smith-haven",
+      "name": "Smith Haven Mall",
+      "lat": 40.864899,
+      "lon": -73.132928,
+      "lines": ["5", "51", "58"],
+      "platformIds": ["11259895", "11283622", "11284082", "11284280", "11441930"],
+      "departureRouteIds": ["6862", "6866", "6868", "6870", "6871"]
+    },
+    {
+      "id": "smithtown",
+      "schematicId": "smithtown",
+      "name": "Smithtown, W Main St",
+      "lat": 40.856851,
+      "lon": -73.204397,
+      "lines": ["5"],
+      "platformIds": ["11260269", "11260395", "11284475"],
+      "departureRouteIds": ["6866", "6875"]
+    },
+    {
+      "id": "southampton",
+      "schematicId": "southampton",
+      "name": "Southampton Town Hall",
+      "lat": 40.88778,
+      "lon": -72.386604,
+      "lines": ["92"],
+      "platformIds": ["11333099", "11335457"],
+      "departureRouteIds": ["6892"]
+    },
+    {
+      "id": "stony-brook",
+      "schematicId": "stony-brook",
+      "name": "Stony Brook LIRR",
+      "lat": 40.921196,
+      "lon": -73.127313,
+      "lines": ["51"],
+      "platformIds": ["11283786", "11283946"],
+      "departureRouteIds": ["6868"]
+    },
+    {
+      "id": "sbu-hospital",
+      "schematicId": "sbu-hospital",
+      "name": "Stony Brook University Hospital",
+      "lat": 40.908388,
+      "lon": -73.111635,
+      "lines": ["51"],
+      "platformIds": ["11284309", "11284321"],
+      "departureRouteIds": ["6868"]
+    },
+    {
+      "id": "walt-whitman",
+      "schematicId": "walt-whitman",
+      "name": "Walt Whitman Shops",
+      "lat": 40.819339,
+      "lon": -73.409852,
+      "lines": ["1", "6"],
+      "platformIds": ["11259718", "11293654", "11420849"],
+      "departureRouteIds": ["6859", "6863", "6865"]
+    }
+  ]
+}
