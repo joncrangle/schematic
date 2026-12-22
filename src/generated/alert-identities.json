@@ -1280,6 +1280,17 @@
       },
       "tripBuckets": 1
     },
+    "kauai-bus": {
+      "sourceHash": "ea6819096d2b82fe8b228fed09a017500ede6572e1abfa9905ee1c45034f18c8",
+      "generation": "32a27511e6dad640d0396c6c39283dc6af1067c709f53bdd8227c16a52884fad",
+      "trips": {
+        "0": {
+          "hash": "7198035bf15a6db710253e58de8097cbfc6bf9622a2e6848a0bee64c96b9a4d2",
+          "bytes": 2971
+        }
+      },
+      "tripBuckets": 1
+    },
     "kelowna": {
       "sourceHash": "55a38f7b2d14c12459c7bb44b8022ae50e84607b46db537a8618a07471fe97d3",
       "generation": "cba8dfa0de9bfe4a6e9805433bf33edba96e89010cb4a12ea6b1846a07de4df6",
