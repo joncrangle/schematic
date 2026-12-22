@@ -2490,6 +2490,23 @@
     ]
   },
   {
+    "id": "flixbus-us-shore-transit-umes",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Princess Anne (UMES)",
+        "feedStopIds": [
+          "1f9df7b8-01b3-4992-962b-2fa1e8c9205e"
+        ]
+      },
+      {
+        "agencyId": "shore-transit",
+        "stationName": "UMES",
+        "stationId": "umes"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-south-bend-transpo-southstreet",
     "endpoints": [
       {

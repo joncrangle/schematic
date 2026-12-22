@@ -1,0 +1,144 @@
+{
+  "id": "shore-transit",
+  "name": "Shore Transit",
+  "shortName": "Shore Transit",
+  "serviceArea": "Maryland's Lower Eastern Shore",
+  "brandColor": "#008080",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "md"
+  },
+  "bounds": [
+    {
+      "minLat": 37.97,
+      "maxLat": 38.47,
+      "minLon": -75.865,
+      "maxLon": -75.08
+    }
+  ],
+  "focus": {
+    "lat": 38.37645,
+    "lon": -75.507098
+  },
+  "cityPresets": [
+    {
+      "name": "Salisbury Bus Terminal",
+      "lat": 38.37645,
+      "lon": -75.507098
+    },
+    {
+      "name": "Princess Anne Transfer Point",
+      "lat": 38.21543,
+      "lon": -75.69849
+    },
+    {
+      "name": "Ocean City Transfer Point",
+      "lat": 38.327364,
+      "lon": -75.088853
+    }
+  ],
+  "popularSurfaceRoutes": ["432", "452", "253", "116", "108", "706N", "706S"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Shore Transit (Tri-County Council for the Lower Eastern Shore of Maryland)",
+    "url": "https://shoretransit.org/terms-of-use/",
+    "license": "Used under Shore Transit's website terms of use.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Shore Transit GTFS",
+        "url": "https://myride.shoretransit.org/gtfs/google_transit.zip",
+        "cacheFileName": "shore-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#008080",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://myride.shoretransit.org/gtfs/GTFS_VehiclePositions.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://myride.shoretransit.org/gtfs/GTFS_TripUpdates.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "stopSequenceZero": "published"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "url": "https://myride.shoretransit.org/News/GetAllNews",
+      "parser": "generic-alert-feed",
+      "language": "en"
+    },
+    {
+      "type": "gtfs-rt",
+      "url": "https://myride.shoretransit.org/gtfs/GTFS_ServiceAlerts.pb",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["108", "116", "253", "432", "452", "706N", "706S"],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?|runs?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus )?service\\b",
+            "\\bout of service\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|reduced (holiday )?(schedule|service)|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
