@@ -1,0 +1,265 @@
+{
+  "id": "soltrans",
+  "name": "SolTrans",
+  "serviceArea": "Vallejo and Benicia, California",
+  "shortName": "SolTrans",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 38.072,
+      "maxLat": 38.16,
+      "minLon": -122.275,
+      "maxLon": -122.195
+    },
+    {
+      "minLat": 38.046,
+      "maxLat": 38.074,
+      "minLon": -122.188,
+      "maxLon": -122.122
+    },
+    {
+      "minLat": 38.215,
+      "maxLat": 38.265,
+      "minLon": -122.14,
+      "maxLon": -122.02
+    },
+    {
+      "minLat": 38.348,
+      "maxLat": 38.368,
+      "minLon": -121.975,
+      "maxLon": -121.955
+    },
+    {
+      "minLat": 38.446,
+      "maxLat": 38.466,
+      "minLon": -121.852,
+      "maxLon": -121.832
+    },
+    {
+      "minLat": 37.96,
+      "maxLat": 38.045,
+      "minLon": -122.06,
+      "maxLon": -121.99
+    },
+    {
+      "minLat": 37.89,
+      "maxLat": 37.96,
+      "minLon": -122.36,
+      "maxLon": -122.28
+    },
+    {
+      "minLat": 37.74,
+      "maxLat": 37.86,
+      "minLon": -122.47,
+      "maxLon": -122.35
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "SolTrans and Connexionz Ltd",
+    "url": "https://www.soltrans.org/resources/developer-resources",
+    "license": "Data provided by SolTrans and published by Connexionz Ltd under the terms on the SolTrans developer resources page, which retain title. No separate open-data licence was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "SolTrans GTFS",
+        "url": "https://soltrans.connexionz.net/rtt/public/resource/gtfs.zip",
+        "cacheFileName": "soltrans-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#004D91",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://soltrans.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/vehicleposition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://soltrans.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "scheduleOnlyPredictions": "drop",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "popularSurfaceRoutes": ["1A", "1B", "3", "4", "6", "7A", "7B", "60"],
+  "cityPresets": [
+    {
+      "name": "Vallejo Transit Center",
+      "lat": 38.100219,
+      "lon": -122.25919
+    },
+    {
+      "name": "Curtola Park & Ride",
+      "lat": 38.09329,
+      "lon": -122.237619
+    },
+    {
+      "name": "Sereno Transit Center",
+      "lat": 38.128112,
+      "lon": -122.253436
+    },
+    {
+      "name": "Fairfield Transportation Center",
+      "lat": 38.249204,
+      "lon": -122.068298
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1A", "3", "7A", "40", "60", "70", "82"],
+    "routeLineMap": {
+      "1B": "1A",
+      "7B": "7A"
+    },
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus )?service (today|until further notice)\\b",
+            "\\broutes? [0-9]+[ABab]?\\b[^.]{0,60}\\b(is|are|has been|have been|will be) (currently |temporarily )?(suspended|cancell?ed|not (running|operating|in service))\\b",
+            "\\b(will not (be )?(run|running|operate|operating)|not (running|operating)) (today|tonight|until further notice)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 510,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "textPatterns": [
+            "\\bservice amendment for [0-9/ -]+: (saturday|sunday|holiday|weekend)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "excludeEffects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 450,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|bypass(es|ed|ing)?|(stop|road) closures?)\\b",
+            "\\b(will not|won['\u2019]t|unable to|cannot) (be able to )?(serve|service|stop)\\b",
+            "\\bstops?\\b[^.]{0,60}\\b(closed|relocated|moved)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 440,
+        "match": {
+          "textPatterns": ["\\bdelay(s|ed)?\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "effects": ["REDUCED_SERVICE", "SIGNIFICANT_DELAYS", "MODIFIED_SERVICE"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://soltrans.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/alert",
+      "format": "protobuf",
+      "coverage": "partial"
+    },
+    {
+      "type": "web",
+      "url": "https://soltrans.connexionz.net/rtt/public/ServiceCalendar.aspx",
+      "parser": "connexionz-service-calendar",
+      "routeNames": {
+        "1A": ["West Clockwise"],
+        "1B": ["West Counterclockwise"],
+        "3": ["South Vallejo"],
+        "4": ["Tuolumne"],
+        "6": ["Tennessee"],
+        "7A": ["Clockwise"],
+        "7B": ["Counterclockwise"],
+        "40": ["Solano Concord"],
+        "60": ["Solano El Cerrito del Norte"],
+        "70": ["Benicia Concord"],
+        "82": ["SF Express"],
+        "90": ["Solano El Cerrito del Norte Express"]
+      },
+      "cloudflareMaxCrawlPages": 1,
+      "coverage": "partial"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 
 [
   {
-    "id": "bart-flixbus-us-elcerritodelnorte",
+    "id": "bart-flixbus-us-soltrans-elcerritodelnorte",
     "endpoints": [
       {
         "agencyId": "bart",
@@ -17,8 +17,23 @@
         "feedStopIds": [
           "9b6af791-3ecb-11ea-8017-02437075395e"
         ]
+      },
+      {
+        "agencyId": "soltrans",
+        "stationName": "El Cerrito del Norte",
+        "stationId": "el-cerrito-del-norte"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "bart": {
+        "dx": -70.9,
+        "dy": 28
+      },
+      "soltrans": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
   },
   {
     "id": "bart-flixbus-us-westoakland",
@@ -256,6 +271,48 @@
         "dy": 0
       }
     }
+  },
+  {
+    "id": "bart-soltrans-concord",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "Concord",
+        "stationId": "concord"
+      },
+      {
+        "agencyId": "soltrans",
+        "stationName": "Concord Station",
+        "stationId": "concord"
+      }
+    ],
+    "badgeOffsets": {
+      "soltrans": {
+        "dx": 0,
+        "dy": 36
+      },
+      "bart": {
+        "dx": -68.9,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "bart-soltrans-northconcordmartinez",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "North Concord / Martinez",
+        "stationId": "north-concord-martinez"
+      },
+      {
+        "agencyId": "soltrans",
+        "stationName": "North Concord Station",
+        "feedStopIds": [
+          "578"
+        ]
+      }
+    ]
   },
   {
     "id": "bart-stanislaus-regional-transit-dublinpleasanton",
