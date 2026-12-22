@@ -1,0 +1,236 @@
+{
+  "id": "wilsonville-smart",
+  "name": "Wilsonville SMART",
+  "shortName": "SMART",
+  "serviceArea": "Wilsonville, Oregon, with routes to Salem, Tualatin, Canby, Woodburn and Clackamas",
+  "brandColor": "#002F60",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "or"
+  },
+  "bounds": [
+    {
+      "minLat": 45.27,
+      "maxLat": 45.345,
+      "minLon": -122.825,
+      "maxLon": -122.72
+    },
+    {
+      "minLat": 45.345,
+      "maxLat": 45.352,
+      "minLon": -122.78,
+      "maxLon": -122.768
+    },
+    {
+      "minLat": 45.355,
+      "maxLat": 45.4,
+      "minLon": -122.758,
+      "maxLon": -122.735
+    },
+    {
+      "minLat": 45.368,
+      "maxLat": 45.38,
+      "minLon": -122.72,
+      "maxLon": -122.7
+    },
+    {
+      "minLat": 45.34,
+      "maxLat": 45.352,
+      "minLon": -122.66,
+      "maxLon": -122.64
+    },
+    {
+      "minLat": 45.3675,
+      "maxLat": 45.375,
+      "minLon": -122.61,
+      "maxLon": -122.595
+    },
+    {
+      "minLat": 45.43,
+      "maxLat": 45.445,
+      "minLon": -122.58,
+      "maxLon": -122.56
+    },
+    {
+      "minLat": 45.253,
+      "maxLat": 45.272,
+      "minLon": -122.775,
+      "maxLon": -122.755
+    },
+    {
+      "minLat": 45.255,
+      "maxLat": 45.272,
+      "minLon": -122.71,
+      "maxLon": -122.685
+    },
+    {
+      "minLat": 45.135,
+      "maxLat": 45.158,
+      "minLon": -122.905,
+      "maxLon": -122.87
+    },
+    {
+      "minLat": 44.935,
+      "maxLat": 44.955,
+      "minLon": -123.036,
+      "maxLon": -122.99
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Wilsonville Transit Center",
+      "lat": 45.3103,
+      "lon": -122.776
+    },
+    {
+      "name": "Wilsonville Town Center",
+      "lat": 45.303,
+      "lon": -122.765
+    },
+    {
+      "name": "Canby Transit Center",
+      "lat": 45.263,
+      "lon": -122.692
+    }
+  ],
+  "popularSurfaceRoutes": ["5312", "5313", "5316", "6602", "5317", "7007"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Wilsonville South Metro Area Regional Transit (SMART) and GMV Syncromatics",
+    "url": "https://www.ridesmart.com/",
+    "license": "Schedule and live data published for SMART through GMV Syncromatics. No separate open-data licence was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Wilsonville SMART GTFS",
+        "url": "https://mysmartbus.com/gtfs",
+        "cacheFileName": "wilsonville-smart.zip"
+      }
+    ],
+    "defaultColor": "#002F60",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://mysmartbus.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "tripDirectionSource": "static"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://mysmartbus.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15,
+        "stopSequenceZero": "published",
+        "tripDirectionSource": "static"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://mysmartbus.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["5316", "5312", "5317", "5313", "5319", "6602", "7007", "6937"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['’]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

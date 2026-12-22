@@ -3086,6 +3086,17 @@
       },
       "tripBuckets": 1
     },
+    "wilsonville-smart": {
+      "sourceHash": "3b79e5363a0954935b1e4aaae47d746fdf3a33bc43a10d914f8b712032f0e4b9",
+      "generation": "c6823af1d79d201479278da589f2c5062bab5ffb13ffbe86f3195b2bca05ab25",
+      "trips": {
+        "0": {
+          "hash": "38491fc0abd07f32cf4f3dd2ee4365d3c5b74c90c1535b82763539456b1570d1",
+          "bytes": 3622
+        }
+      },
+      "tripBuckets": 1
+    },
     "winston-salem-transit": {
       "sourceHash": "80dc7cb44a09e9d96256c2f767edbb4f43126980bab10a19e98ce2fffd1193b5",
       "generation": "26a20b57e6ebcfcbd78ab718d6727017e6dac4dbfdacdb3db9c7a051d9b64637",
