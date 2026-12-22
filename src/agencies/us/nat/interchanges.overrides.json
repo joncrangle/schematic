@@ -935,6 +935,7 @@
     }
   ],
   "isolated": [
+    { "agencyId": "amtrak", "stationName": "La Crosse" },
     {
       "agencyId": "monterey-salinas-transit",
       "stationId": "salinas-transit-center",
