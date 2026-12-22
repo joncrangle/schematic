@@ -475,6 +475,17 @@
   ],
   "exclusions": [
     {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Ferrisburgh"
+      },
+      "right": {
+        "agencyId": "vermont-translines",
+        "stationName": "Ferrisburgh Park & Ride",
+        "stationId": "ferrisburgh-park-and-ride"
+      }
+    },
+    {
       "left": { "agencyId": "amtrak", "stationName": "Norfolk" },
       "right": { "agencyId": "hrt", "stationName": "Harbor Park", "stationId": "harbor-park" }
     },
