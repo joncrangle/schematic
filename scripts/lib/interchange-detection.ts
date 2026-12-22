@@ -126,12 +126,14 @@ export function stationsFromSeededTables(
       const nearby = (station: CanonicalStationIdentity) =>
         station.lat === undefined ||
         station.lon === undefined ||
-        calculateHaversineMeters(
-          group.lat / group.count,
-          group.lon / group.count,
-          station.lat,
-          station.lon,
-        ) <= 350;
+        // Latitude alone rejects nearly every station on the continent, and costs far less.
+        (Math.abs(group.lat / group.count - station.lat) <= 350 / 110_000 &&
+          calculateHaversineMeters(
+            group.lat / group.count,
+            group.lon / group.count,
+            station.lat,
+            station.lon,
+          ) <= 350);
       const indexedMatches = canonicalStations.filter((station) =>
         station.platformIds?.some((stopId) => group.stopIds.includes(stopId)),
       );
@@ -248,14 +250,18 @@ export function discoverInterchanges(
   const anchors = stations.filter((station) => !station.roadside);
   const distance = (first: InterchangeStation, second: InterchangeStation) =>
     calculateHaversineMeters(first.lat, first.lon, second.lat, second.lon);
-  // Latitude alone rejects most pairs, so it runs before the costlier exclusion and distance checks.
+  // Degrees alone reject most pairs, so they run before the costlier exclusion and distance checks.
   const maxLatitudeDelta = maxDistanceMeters / 110_000;
+  const maxLongitudeDelta = ({ lat }: InterchangeStation) =>
+    maxLatitudeDelta / Math.cos(((Math.abs(lat) + maxLatitudeDelta) * Math.PI) / 180);
   for (let i = 0; i < anchors.length; i += 1) {
     const first = anchors[i]!;
+    const longitudeDelta = maxLongitudeDelta(first);
     for (let j = i + 1; j < anchors.length; j += 1) {
       const second = anchors[j]!;
       if (first.agencyId === second.agencyId) continue;
       if (Math.abs(first.lat - second.lat) > maxLatitudeDelta) continue;
+      if (Math.abs(first.lon - second.lon) > longitudeDelta) continue;
       if (isStationPairExcluded(first, second)) continue;
       if (distance(first, second) <= maxDistanceMeters) edges.push({ first, second });
     }
@@ -265,9 +271,11 @@ export function discoverInterchanges(
   for (const stop of stations.filter((station) => station.roadside)) {
     let closest: InterchangeStation | undefined;
     let nearest = maxDistanceMeters;
+    const longitudeDelta = maxLongitudeDelta(stop);
     for (const anchor of anchors) {
       if (stop.agencyId === anchor.agencyId) continue;
       if (Math.abs(stop.lat - anchor.lat) > maxLatitudeDelta) continue;
+      if (Math.abs(stop.lon - anchor.lon) > longitudeDelta) continue;
       if (isStationPairExcluded(stop, anchor)) continue;
       const meters = distance(stop, anchor);
       if (meters < nearest) {
@@ -1102,6 +1110,15 @@ function canonicalStationMatches(
  * a canonical station name.
  */
 function ingestionStationKeys(name: string): readonly string[] {
+  let keys = stationKeysByName.get(name);
+  if (!keys) stationKeysByName.set(name, (keys = compileStationKeys(name)));
+  return keys;
+}
+
+/** A compile asks for the same few thousand names millions of times. */
+const stationKeysByName = new Map<string, readonly string[]>();
+
+function compileStationKeys(name: string): readonly string[] {
   const normalized = name
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
