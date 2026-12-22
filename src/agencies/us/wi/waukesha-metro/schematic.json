@@ -1,0 +1,747 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Route 1 Waukesha/Froedtert",
+      "color": "#FEC830",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 500
+        },
+        {
+          "x": 1240,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Route 3 Moreland",
+      "color": "#00FF00",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 450
+        },
+        {
+          "x": 750,
+          "y": 300
+        },
+        {
+          "x": 900,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Route 4 Grand",
+      "color": "#00FF99",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 950
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Route 5 Prairie",
+      "color": "#059EEE",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 700
+        },
+        {
+          "x": 500,
+          "y": 800
+        },
+        {
+          "x": 250,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Route 6 St. Paul",
+      "color": "#CC3266",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 540,
+          "y": 660
+        },
+        {
+          "x": 180,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Route 8 Summit",
+      "color": "#F9953D",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 520,
+          "y": 600
+        },
+        {
+          "x": 440,
+          "y": 520
+        },
+        {
+          "x": 180,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Route 9 Northview",
+      "color": "#944D91",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 520,
+          "y": 520
+        },
+        {
+          "x": 520,
+          "y": 300
+        },
+        {
+          "x": 420,
+          "y": 200
+        },
+        {
+          "x": 420,
+          "y": 110
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "Route 15 Racine Avenue",
+      "color": "#ED0089",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 880,
+          "y": 880
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Waukesha Metro Transit Center",
+      "x": 600,
+      "y": 600,
+      "lines": ["1", "3", "4", "5", "6", "8", "9", "15"],
+      "label": {
+        "x": 650,
+        "y": 630,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "goerkes-corners",
+      "name": "Goerkes Corners",
+      "x": 850,
+      "y": 500,
+      "lines": ["1"],
+      "label": {
+        "x": 850,
+        "y": 540,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "brookfield-fashion-center",
+      "name": "Brookfield Fashion Center",
+      "x": 1020,
+      "y": 500,
+      "lines": ["1"],
+      "label": {
+        "x": 1020,
+        "y": 465,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "froedtert",
+      "name": "Froedtert / Doyne Ave",
+      "x": 1240,
+      "y": 500,
+      "lines": ["1"],
+      "label": {
+        "x": 1240,
+        "y": 540,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "moreland-jefferson",
+      "name": "Moreland & Jefferson",
+      "x": 660,
+      "y": 390,
+      "lines": ["3"],
+      "label": {
+        "x": 685,
+        "y": 400,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "springdale-target",
+      "name": "Target Springdale",
+      "x": 900,
+      "y": 300,
+      "lines": ["3"],
+      "label": {
+        "x": 900,
+        "y": 265,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "carroll-university",
+      "name": "Carroll University",
+      "x": 600,
+      "y": 760,
+      "lines": ["4"],
+      "label": {
+        "x": 625,
+        "y": 760,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 600,
+      "y": 950,
+      "lines": ["4"],
+      "label": {
+        "x": 600,
+        "y": 990,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "prairie-college",
+      "name": "Prairie & College",
+      "x": 500,
+      "y": 800,
+      "lines": ["5"],
+      "label": {
+        "x": 500,
+        "y": 840,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "shoppes-fox-river",
+      "name": "Shoppes at Fox River",
+      "x": 250,
+      "y": 800,
+      "lines": ["5"],
+      "label": {
+        "x": 250,
+        "y": 840,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "st-paul-moreland",
+      "name": "St Paul & Moreland",
+      "x": 380,
+      "y": 660,
+      "lines": ["6"],
+      "label": {
+        "x": 380,
+        "y": 700,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fox-run",
+      "name": "Kohls at Fox Run",
+      "x": 180,
+      "y": 660,
+      "lines": ["6"],
+      "label": {
+        "x": 180,
+        "y": 700,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "summit-moreland",
+      "name": "Summit & Moreland",
+      "x": 340,
+      "y": 520,
+      "lines": ["8"],
+      "label": {
+        "x": 340,
+        "y": 485,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "north-high-school",
+      "name": "Waukesha North High School",
+      "x": 180,
+      "y": 520,
+      "lines": ["8"],
+      "label": {
+        "x": 180,
+        "y": 485,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "moreland-medical",
+      "name": "Moreland Medical Center",
+      "x": 520,
+      "y": 400,
+      "lines": ["9"],
+      "label": {
+        "x": 495,
+        "y": 400,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "university-welsh",
+      "name": "University & Welsh",
+      "x": 420,
+      "y": 200,
+      "lines": ["9"],
+      "label": {
+        "x": 395,
+        "y": 210,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "wctc",
+      "name": "Waukesha County Technical College",
+      "x": 420,
+      "y": 110,
+      "lines": ["9"],
+      "label": {
+        "x": 420,
+        "y": 75,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cheviot-chase",
+      "name": "Racine & Cheviot Chase",
+      "x": 730,
+      "y": 730,
+      "lines": ["15"],
+      "label": {
+        "x": 755,
+        "y": 725,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "meijer",
+      "name": "Meijer",
+      "x": 880,
+      "y": 880,
+      "lines": ["15"],
+      "label": {
+        "x": 905,
+        "y": 890,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["transit-center", "goerkes-corners", "brookfield-fashion-center", "froedtert"],
+    "3": ["transit-center", "moreland-jefferson", "springdale-target"],
+    "4": ["transit-center", "carroll-university", "walmart"],
+    "5": ["transit-center", "prairie-college", "shoppes-fox-river"],
+    "6": ["transit-center", "st-paul-moreland", "fox-run"],
+    "8": ["transit-center", "summit-moreland", "north-high-school"],
+    "9": ["transit-center", "moreland-medical", "university-welsh", "wctc"],
+    "15": ["transit-center", "cheviot-chase", "meijer"]
+  },
+  "stationAliases": {
+    "id:6754387": "transit-center",
+    "id:6757473": "transit-center",
+    "id:6758355": "transit-center",
+    "id:6758593": "transit-center",
+    "id:6759203": "transit-center",
+    "id:6760391": "transit-center",
+    "id:6763165": "transit-center",
+    "id:6795439": "transit-center",
+    "id:6754407": "goerkes-corners",
+    "id:6755949": "brookfield-fashion-center",
+    "id:8645037": "froedtert",
+    "id:6754822": "moreland-jefferson",
+    "id:6755975": "moreland-jefferson",
+    "id:6755220": "springdale-target",
+    "id:6758802": "carroll-university",
+    "id:6758590": "carroll-university",
+    "id:6758573": "walmart",
+    "id:6759790": "prairie-college",
+    "id:6759192": "prairie-college",
+    "id:6759191": "prairie-college",
+    "id:6759788": "prairie-college",
+    "id:6759173": "shoppes-fox-river",
+    "id:8828468": "st-paul-moreland",
+    "id:8828320": "st-paul-moreland",
+    "id:6760899": "fox-run",
+    "id:6762560": "summit-moreland",
+    "id:6762216": "north-high-school",
+    "id:6763175": "moreland-medical",
+    "id:6765042": "moreland-medical",
+    "id:6763191": "university-welsh",
+    "id:6765026": "university-welsh",
+    "id:6763196": "wctc",
+    "id:6768473": "cheviot-chase",
+    "id:6767720": "cheviot-chase",
+    "id:6767965": "meijer"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 1125,
+      "y": 468,
+      "color": "#FEC830",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 800,
+      "y": 268,
+      "color": "#00FF00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 632,
+      "y": 870,
+      "color": "#00FF99",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 375,
+      "y": 832,
+      "color": "#059EEE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 280,
+      "y": 628,
+      "color": "#CC3266",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 260,
+      "y": 552,
+      "color": "#F9953D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 552,
+      "y": 330,
+      "color": "#944D91",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "15",
+      "num": "15",
+      "x": 800,
+      "y": 848,
+      "color": "#ED0089",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1320,
+      "minY": 0,
+      "maxY": 1070
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -88.2647,
+    "refLonEast": -88.0211,
+    "refXWest": 300,
+    "refXEast": 1240,
+    "refLatNorth": 43.0713,
+    "refLatSouth": 42.9801,
+    "refYNorth": 110,
+    "refYSouth": 950
+  },
+  "stationIndex": [
+    {
+      "id": "6755949",
+      "schematicId": "brookfield-fashion-center",
+      "name": "Brookfield Fashion Center",
+      "lat": 43.037472,
+      "lon": -88.122886,
+      "lines": ["1"],
+      "platformIds": ["6755949"],
+      "departureRouteIds": ["5404"]
+    },
+    {
+      "id": "carroll-university",
+      "schematicId": "carroll-university",
+      "name": "Carroll University",
+      "lat": 43.003912,
+      "lon": -88.226715,
+      "lines": ["4"],
+      "platformIds": ["6758590", "6758802"],
+      "departureRouteIds": ["5410"]
+    },
+    {
+      "id": "8645037",
+      "schematicId": "froedtert",
+      "name": "Froedtert / Doyne Ave",
+      "lat": 43.039997,
+      "lon": -88.021105,
+      "lines": ["1"],
+      "platformIds": ["8645037"],
+      "departureRouteIds": ["5404"]
+    },
+    {
+      "id": "6754407",
+      "schematicId": "goerkes-corners",
+      "name": "Goerkes Corners",
+      "lat": 43.034426,
+      "lon": -88.167765,
+      "lines": ["1"],
+      "platformIds": ["6754407"],
+      "departureRouteIds": ["5404"]
+    },
+    {
+      "id": "6760899",
+      "schematicId": "fox-run",
+      "name": "Kohls at Fox Run",
+      "lat": 42.99214,
+      "lon": -88.265632,
+      "lines": ["6"],
+      "platformIds": ["6760899"],
+      "departureRouteIds": ["5402"]
+    },
+    {
+      "id": "6767965",
+      "schematicId": "meijer",
+      "name": "Meijer",
+      "lat": 42.987653,
+      "lon": -88.218655,
+      "lines": ["15"],
+      "platformIds": ["6767965"],
+      "departureRouteIds": ["5401"]
+    },
+    {
+      "id": "moreland-jefferson",
+      "schematicId": "moreland-jefferson",
+      "name": "Moreland & Jefferson",
+      "lat": 43.022473,
+      "lon": -88.216372,
+      "lines": ["3"],
+      "platformIds": ["6754822", "6755975"],
+      "departureRouteIds": ["5403"]
+    },
+    {
+      "id": "moreland-medical",
+      "schematicId": "moreland-medical",
+      "name": "Moreland Medical Center",
+      "lat": 43.025054,
+      "lon": -88.238107,
+      "lines": ["9"],
+      "platformIds": ["6763175", "6765042"],
+      "departureRouteIds": ["5408"]
+    },
+    {
+      "id": "prairie-college",
+      "schematicId": "prairie-college",
+      "name": "Prairie & College",
+      "lat": 42.9985,
+      "lon": -88.243105,
+      "lines": ["5"],
+      "platformIds": ["6759191", "6759192", "6759788", "6759790"],
+      "departureRouteIds": ["5414"]
+    },
+    {
+      "id": "cheviot-chase",
+      "schematicId": "cheviot-chase",
+      "name": "Racine & Cheviot Chase",
+      "lat": 42.997165,
+      "lon": -88.20575,
+      "lines": ["15"],
+      "platformIds": ["6767720", "6768473"],
+      "departureRouteIds": ["5401"]
+    },
+    {
+      "id": "6759173",
+      "schematicId": "shoppes-fox-river",
+      "name": "Shoppes at Fox River",
+      "lat": 42.989956,
+      "lon": -88.257226,
+      "lines": ["5"],
+      "platformIds": ["6759173"],
+      "departureRouteIds": ["5414"]
+    },
+    {
+      "id": "st-paul-moreland",
+      "schematicId": "st-paul-moreland",
+      "name": "St Paul & Moreland",
+      "lat": 43.004933,
+      "lon": -88.250573,
+      "lines": ["6"],
+      "platformIds": ["8828320", "8828468"],
+      "departureRouteIds": ["5402"]
+    },
+    {
+      "id": "6762560",
+      "schematicId": "summit-moreland",
+      "name": "Summit & Moreland",
+      "lat": 43.021487,
+      "lon": -88.250618,
+      "lines": ["8"],
+      "platformIds": ["6762560"],
+      "departureRouteIds": ["5400"]
+    },
+    {
+      "id": "6755220",
+      "schematicId": "springdale-target",
+      "name": "Target Springdale",
+      "lat": 43.034463,
+      "lon": -88.17757,
+      "lines": ["3"],
+      "platformIds": ["6755220"],
+      "departureRouteIds": ["5403"]
+    },
+    {
+      "id": "university-welsh",
+      "schematicId": "university-welsh",
+      "name": "University & Welsh",
+      "lat": 43.044738,
+      "lon": -88.272962,
+      "lines": ["9"],
+      "platformIds": ["6763191", "6765026"],
+      "departureRouteIds": ["5408"]
+    },
+    {
+      "id": "6758573",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 42.980146,
+      "lon": -88.236524,
+      "lines": ["4"],
+      "platformIds": ["6758573"],
+      "departureRouteIds": ["5410"]
+    },
+    {
+      "id": "6763196",
+      "schematicId": "wctc",
+      "name": "Waukesha County Technical College",
+      "lat": 43.071293,
+      "lon": -88.254779,
+      "lines": ["9"],
+      "platformIds": ["6763196"],
+      "departureRouteIds": ["5408"]
+    },
+    {
+      "id": "transit-center",
+      "schematicId": "transit-center",
+      "name": "Waukesha Metro Transit Center",
+      "lat": 43.014018,
+      "lon": -88.233264,
+      "lines": ["1", "15", "3", "4", "5", "6", "8", "9"],
+      "platformIds": [
+        "6754387",
+        "6757473",
+        "6758355",
+        "6758593",
+        "6759203",
+        "6760391",
+        "6763165",
+        "6795439"
+      ],
+      "departureRouteIds": ["5400", "5401", "5402", "5403", "5404", "5408", "5410", "5414"]
+    },
+    {
+      "id": "6762216",
+      "schematicId": "north-high-school",
+      "name": "Waukesha North High School",
+      "lat": 43.016698,
+      "lon": -88.264282,
+      "lines": ["8"],
+      "platformIds": ["6762216"],
+      "departureRouteIds": ["5400"]
+    }
+  ]
+}
