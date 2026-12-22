@@ -1,5 +1,6 @@
 import * as Schema from "effect/Schema";
 import type { StaticGtfsFeed } from "~/agencies/types";
+import { processArchiveCsv, readGtfsArchive } from "./archive";
 import { writeStoredArchive } from "./archiveWriter";
 import { readVendorDocument } from "../realtime/vendorDocument";
 
@@ -130,4 +131,24 @@ export async function buildPassioArchive(options: {
       ...data.shapes,
     ]),
   });
+}
+
+/** Reads the realtime feed's pattern maps back from the archive, so both describe one topology. */
+export async function passioPatternIndex(bytes: Uint8Array): Promise<{
+  readonly routeMap: Record<string, string>;
+  readonly stopRoutes: Record<string, string[]>;
+}> {
+  const archive = readGtfsArchive(bytes);
+  const routeMap: Record<string, string> = {},
+    stopRoutes: Record<string, string[]> = {};
+  await processArchiveCsv(archive, "routes.txt", ["route_id", "route_short_name"], (get) => {
+    routeMap[get("route_id")] = get("route_short_name");
+  });
+  // The archive names each trip after its pattern.
+  await processArchiveCsv(archive, "stop_times.txt", ["trip_id", "stop_id"], (get) => {
+    const patterns = (stopRoutes[get("stop_id")] ??= []);
+    if (!patterns.includes(get("trip_id"))) patterns.push(get("trip_id"));
+  });
+  if (!Object.keys(routeMap).length) throw new Error("Empty Passio topology");
+  return { routeMap, stopRoutes };
 }

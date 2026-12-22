@@ -33,8 +33,8 @@ this check.
 The nightly asset job applies a new feed's static assets, station data and D1
 rows together once the feed takes effect; see
 [generated schedule assets](../deployment/topology-refresh.md#generated-schedule-assets).
-It holds back, as an error, an agency whose seed writes indexes into its
-manifest, which needs a manual seed instead.
+It also rebuilds the indexes some agencies keep in their manifest, and holds
+back, as an error, one that would lose more than a third of its entries.
 Without that job, run a manual SQLite seed and deploy after GTFS identity
 changes, because the weekly database refresh does not update deployed static
 assets. A newly introduced trip stays unresolved in alerts until deployment, while

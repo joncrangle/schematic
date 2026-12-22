@@ -15,6 +15,7 @@ import { join, resolve } from "node:path";
 import { allProviders } from "~/agencies";
 import { agencyStoragePath } from "~/domain/agencyStoragePath";
 import { parseWranglerConfig } from "./check-deploy-readiness";
+import { writesManifestIndexes } from "./lib/manifest-indexes";
 import { appliesStationDataOnRefresh, STATION_DATA_CATALOG } from "./lib/station-data-refresh";
 
 export const COMMIT_SUBJECT = "chore(schedules): refresh generated schedule assets";
@@ -28,11 +29,15 @@ const GENERATED_PATHS = [
   "public/generated/alert-identities/",
 ];
 
-/** Station data the job regenerates for agencies the weekly topology refresh skips. */
+/** Agency files the job regenerates: every station index, and manifests holding seed-written indexes. */
 export function stationDataPaths(providers = allProviders()): string[] {
-  return providers
-    .filter(appliesStationDataOnRefresh)
-    .map((provider) => `src/agencies/${agencyStoragePath(provider.manifest)}/schematic.json`);
+  return providers.filter(appliesStationDataOnRefresh).flatMap((provider) => {
+    const directory = `src/agencies/${agencyStoragePath(provider.manifest)}`;
+    return [
+      `${directory}/schematic.json`,
+      ...(writesManifestIndexes(provider) ? [`${directory}/manifest.json`] : []),
+    ];
+  });
 }
 
 const isInterchangeArtifact = (path: string) =>

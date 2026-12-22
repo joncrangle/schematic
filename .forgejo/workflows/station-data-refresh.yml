@@ -75,12 +75,14 @@ jobs:
           # daily cap, and stops admitting agencies after 35 of the job's 60 minutes.
           status=0
           # Workers Paid includes 50 million D1 writes a month; a million a day can't
-          # exceed it. Drop both D1 flags on Workers Free.
+          # exceed it. The budget fits the largest agency's feed with every row renumbered.
+          # Drop both D1 flags on Workers Free.
           bun scripts/refresh-schedule-assets.ts \
             --d1-config="$config_dir/wrangler.json" \
             --station-data="$station_data" \
             --station-data-only \
-            --d1-budget=200000 \
+            --seed-missing \
+            --d1-budget=400000 \
             --d1-daily-cap=1000000 \
             --deadline-minutes=35 || status=$?
           if [ "$status" -eq 3 ]; then

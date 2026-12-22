@@ -543,6 +543,48 @@ describe("station timetable archive", () => {
     expect(directions).toEqual({ L1: { "North Town": 0, "South Port": 1 } });
   });
 
+  it("numbers a line's directions alike whichever way its longest ride runs that week", async () => {
+    const call = (stop: string, minute: number) => ({
+      stop,
+      city: "Lakeside, ON",
+      departure: { scheduled: at(minute) },
+    });
+    const directionsFor = async (out: string[], back: string[]) => {
+      const rides = [
+        ride(
+          "out",
+          out.map((stop, index) => call(stop, index * 60)),
+        ),
+        ride(
+          "back",
+          back.map((stop, index) => call(stop, index * 60)),
+          {
+            direction: "South Port",
+          },
+        ),
+      ];
+      const bytes = await buildStationTimetableArchive({
+        feed: {
+          url: URL_TEMPLATE,
+          stationTimetables: {
+            stations: ["hub-a"],
+            cityRegions: ["ON"],
+            timeZone: "America/Toronto",
+          },
+        },
+        fetch: vi.fn(async () => Response.json({ rides })) as typeof fetch,
+        now,
+      });
+      const window = { lookbackHours: 12, lookaheadHours: 12 };
+      return (await stationTimetableIndex(bytes, window)).directions;
+    };
+
+    const longerOut = await directionsFor(["a", "b", "c"], ["c", "a"]);
+
+    expect(longerOut).toEqual({ L1: { "North Town": 0, "South Port": 1 } });
+    expect(await directionsFor(["a", "c"], ["c", "b", "a"])).toEqual(longerOut);
+  });
+
   it.each([
     ["one shared stop when the window spans the run", 23, ["middle"]],
     ["a second stop when the run outlasts the window", 4, ["middle", "early"]],

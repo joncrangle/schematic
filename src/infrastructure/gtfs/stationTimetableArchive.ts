@@ -98,9 +98,11 @@ function directionsOf(patterns: readonly Pattern[]): StationDirections {
     byRoute.set(pattern.routeId, [...(byRoute.get(pattern.routeId) ?? []), pattern]);
   const directions: StationDirections = {};
   for (const [routeId, routePatterns] of [...byRoute].sort(([a], [b]) => a.localeCompare(b))) {
-    const reference = [...routePatterns].sort(
+    const longest = [...routePatterns].sort(
       (a, b) => b.route.length - a.route.length || a.route.join().localeCompare(b.route.join()),
     )[0]!.route;
+    // The longest pattern can run either way from one week to the next, so read it one way always.
+    const reference = longest[0]! > longest.at(-1)! ? [...longest].reverse() : longest;
     const votes = new Map<string, number>();
     for (const pattern of routePatterns) {
       const positions = pattern.route.map((stop) => reference.indexOf(stop)).filter((i) => i >= 0);
@@ -110,7 +112,7 @@ function directionsOf(patterns: readonly Pattern[]): StationDirections {
     directions[routeId] = Object.fromEntries(
       [...votes]
         .sort(([a], [b]) => a.localeCompare(b))
-        .map(([label, vote]) => [label, vote >= 0 ? 0 : 1]),
+        .map(([label, vote]) => [label, votes.size === 1 || vote >= 0 ? 0 : 1]),
     );
   }
   return directions;

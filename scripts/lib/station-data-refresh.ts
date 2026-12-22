@@ -1,6 +1,7 @@
 /**
  * Station data for every agency with a static feed: the compiled stationIndex,
- * its regional interchange endpoints, and its D1 rows, kept on one feed together.
+ * any seed-written manifest indexes, its regional interchange endpoints, and its
+ * D1 rows, kept on one feed together.
  * A new feed is applied only once its service has started in the agency's time
  * zone, because realtime trip IDs and alert identities switch on that date.
  * Each run admits D1 writes up to its budget and defers the rest to a later run.
@@ -17,6 +18,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import * as Schema from "effect/Schema";
 import type { AgencyProvider, Schematic } from "~/agencies/types";
 import { SchematicSchema } from "~/agencies/types";
+import { createAgencyProvider } from "~/agencies/createAgencyProvider";
 import {
   InterchangeDatasetSchema,
   type InterchangeDataset,
@@ -35,6 +37,7 @@ import {
   type SeedStatement,
   type SeedSyncStore,
 } from "~/infrastructure/storage/surfaceStore/seedSync";
+import { checkAgencyProvider } from "../check-agency";
 import {
   compileRegionalInterchanges,
   compileStaticStationIndex,
@@ -50,6 +53,11 @@ import {
   type AgencySeedConfig,
   type SeedTableRows,
 } from "./gtfs-seeder-core";
+import {
+  assertNotCollapsed,
+  compileManifestIndexes,
+  writesManifestIndexes,
+} from "./manifest-indexes";
 
 /** True for agencies whose station data and D1 rows follow their static feed nightly. */
 export function appliesStationDataOnRefresh(provider: AgencyProvider): boolean {
@@ -90,6 +98,8 @@ export interface StationDataRefresher {
   readonly due?: (provider: AgencyProvider, now: number) => "pending" | "waiting" | false;
   /** Reads the day's D1 usage once and logs it, so every run shows whether the read works. */
   readonly start?: () => Promise<void>;
+  /** The day (YYYY-MM-DD) a feed read on a cadence is next due, or undefined to read it now. */
+  readonly nextRead?: (provider: AgencyProvider, now: number) => Promise<string | undefined>;
   /** Queues an agency a run could not reach, so the next run, morning ones included, takes it. */
   readonly notReached?: (agencyId: string, now: number) => void;
   /** YYYYMMDD end of the committed feed, for the expiry warning of an agency held back. */
@@ -142,6 +152,8 @@ export interface StationDataCatalogEntry {
   readonly waiting?: { readonly feedHash: string; readonly since: string; readonly runs: number };
   /** First run (YYYY-MM-DD) the publisher's feed could not be read, since it last could. */
   readonly failingSince?: string;
+  /** Day (YYYY-MM-DD) an archive read on a cadence was last applied. */
+  readonly readOn?: string;
 }
 
 export function readStationDataCatalog(
@@ -205,29 +217,20 @@ export const STATION_DATA_FEED_FAILURE_DAYS = 21;
 /** A waiting feed is raised at once when the committed calendar ends this soon. */
 export const CALENDAR_ENDING_DAYS = 3;
 
-/** Seed-written manifest indexes; their vendor lookups move only with a manual seed. */
-const MANIFEST_INDEX_FEEDS = new Set<string>([
-  "samsara_boards",
-  "cityway",
-  "cadavl_swiv",
-  "passio",
-  "zenbus",
-  "tsimobile",
-  "train_map",
-  "station_timetables",
-  "ferry_sailing_boards",
-]);
+/**
+ * Days between reads of an archive built from station boards. Boards list a
+ * week, so each read overlaps the next and leaves nights to retry a failed one.
+ */
+export const BOARD_READ_DAYS = 4;
 
-/** True when a seed writes indexes from this agency's feed into its manifest. */
-export function writesManifestIndexes(provider: AgencyProvider): boolean {
-  return (
-    (provider.realtime?.feeds ?? []).some(
-      (feed) =>
-        MANIFEST_INDEX_FEEDS.has(feed.kind) || (feed.kind === "tmix_anyride" && !!feed.stopAreaMap),
-    ) ||
-    (provider.staticTopology.feeds ?? []).some((feed) => !!feed.samsaraStations || !!feed.passio)
+const readsStationBoards = (provider: AgencyProvider) =>
+  (provider.staticTopology.feeds ?? []).some((feed) => feed.stationTimetables);
+
+/** Archives built here from vendor documents, whose bytes can change without their network. */
+const buildsArchive = (provider: AgencyProvider) =>
+  (provider.staticTopology.feeds ?? []).some(
+    (feed) => feed.stationTimetables || feed.zenbus || feed.passio || feed.samsaraStations,
   );
-}
 
 const DAY_MS = 86_400_000;
 const isoDay = (now: number) => new Date(now).toISOString().slice(0, 10);
@@ -344,6 +347,20 @@ export function mergeInterchangeChanges(
 function mentionsAgency(region: InterchangeRegion, agencyId: string) {
   return interchangeAgencyIds(region.previous, region.overrides).includes(agencyId);
 }
+
+/** A station whose platforms all left the feed stays listed, so only served ones count. */
+const servedStations = (schematic: string) =>
+  schematic
+    ? ((JSON.parse(schematic) as Schematic).stationIndex ?? []).filter(
+        (station) => station.platformIds.length > 0,
+      ).length
+    : 0;
+
+/** Feed metadata and the hash stamps say nothing about the network. */
+const changesNetwork = (statement: SeedStatement) =>
+  !/^(?:INSERT INTO|DELETE FROM) (?:feed_metadata|seed_topology_meta|topology_meta) /.test(
+    statement.sql,
+  );
 
 const hasStationTables = (tables: readonly SeedTableRows[]) =>
   ["stops", "routes"].every((name) =>
@@ -507,6 +524,10 @@ export function createStationDataRefresher(options: {
   /** Rows the account's D1 databases have written this UTC day. */
   readonly dailyWrites?: () => Promise<number>;
   readonly maxFirstRuns?: number;
+  /** Seeds registered agencies D1 has never stored, within the same write limits. */
+  readonly seedMissing?: boolean;
+  /** Reads the vendor rosters some manifest indexes join to the feed. */
+  readonly fetch?: typeof fetch;
   /** Writes the SQLite projection D1 will receive and returns its rows. */
   readonly project?: (
     config: AgencySeedConfig,
@@ -528,6 +549,7 @@ export function createStationDataRefresher(options: {
   let budget: Promise<number> | undefined;
   const peerTables = new Map<string, readonly SeedTableRows[] | null>();
 
+  /** D1's feed hash: undefined when unrecorded, null when the agency was never stored. */
   const appliedHash = async (store: StationDataStore, agencyId: string) => {
     if (appliedHashes === undefined)
       appliedHashes = store.readFeedHashes
@@ -545,9 +567,10 @@ export function createStationDataRefresher(options: {
     const hash = appliedHashes
       ? appliedHashes.get(agencyId)
       : (await store.readMeta(agencyId))?.feedHash;
-    if (hash === undefined && !(await store.hasTopology(agencyId)))
+    if (hash !== undefined || (await store.hasTopology(agencyId))) return hash;
+    if (!options.seedMissing)
       throw new Error("no stored topology; seed this agency manually first");
-    return hash;
+    return null;
   };
 
   /**
@@ -628,6 +651,16 @@ export function createStationDataRefresher(options: {
 
   return {
     owns: appliesStationDataOnRefresh,
+    nextRead: async (provider, now) => {
+      const entry = catalog()[provider.manifest.id];
+      if (!readsStationBoards(provider) || !entry?.readOn || entry.waiting || entry.failingSince)
+        return undefined;
+      const next = isoDay(Date.parse(entry.readOn) + BOARD_READ_DAYS * DAY_MS);
+      if (isoDay(now) >= next) return undefined;
+      // A failed D1 write is repaired by the next night's read, not the next due one.
+      const applied = await appliedHash(options.store(), provider.manifest.id).catch(() => null);
+      return applied === entry.feedHash ? next : undefined;
+    },
     start: async () => void (await runLimit()),
     due: (provider, now) => {
       const entry = catalog()[provider.manifest.id];
@@ -664,10 +697,54 @@ export function createStationDataRefresher(options: {
       const applied = await appliedHash(store, config.id);
       const committed = catalog()[config.id];
       const { pending, waiting, ...settled } = committed ?? {};
+      const agencyDir = resolve(options.root, "src/agencies", config.scopePath);
+      const schematicPath = join(agencyDir, "schematic.json");
+      const manifestPath = join(agencyDir, "manifest.json");
+      const read = (path: string) => (existsSync(path) ? readFileSync(path, "utf8") : "");
+      /** The manifest with its indexes on this feed, or undefined when it already is. */
+      const compileManifest = async () => {
+        if (!writesManifestIndexes(provider)) return undefined;
+        const source = readFileSync(manifestPath, "utf8");
+        const compiled = await compileManifestIndexes({
+          provider,
+          config,
+          archives,
+          source,
+          ...(options.fetch ? { fetch: options.fetch } : {}),
+        });
+        for (const { name, ...size } of compiled.sizes)
+          assertNotCollapsed({ name: `manifest index ${name}`, ...size });
+        return compiled.source === source ? undefined : compiled.source;
+      };
+      /** The checks agency:check runs, on the files as regenerated. */
+      const validate = () => {
+        if (!existsSync(manifestPath)) return;
+        const schematic = read(schematicPath);
+        const { issues } = checkAgencyProvider(
+          createAgencyProvider({
+            manifest: JSON.parse(read(manifestPath)),
+            ...(schematic ? { schematic: JSON.parse(schematic) } : {}),
+          }),
+        );
+        if (issues.length)
+          throw new Error(issues.map(({ check, detail }) => `${check}: ${detail}`).join("; "));
+      };
       if (applied === sourceHash && committed?.feedHash === sourceHash) {
         // The publisher went back to the applied feed.
         if (pending || waiting) record(config.id, settled);
-        return { status: "current" };
+        // A vendor roster can change while the static feed does not.
+        const manifest = await compileManifest();
+        if (manifest === undefined) return { status: "current" };
+        return {
+          status: "apply",
+          files: [manifestPath],
+          apply: async () => {
+            writeFileSync(manifestPath, manifest);
+            validate();
+            return true;
+          },
+          record: () => {},
+        };
       }
       mkdirSync(options.workDir, { recursive: true });
       const sqlitePath = join(options.workDir, `${config.id}.db`);
@@ -693,7 +770,12 @@ export function createStationDataRefresher(options: {
 
       // A feed without service dates, such as one built from a vendor API, is always in effect.
       const window = await serviceWindow(archives, config);
-      if (window && window.from > currentServiceDay(now, provider.manifest.timezone)) {
+      // With nothing stored there is no feed in use to wait beside.
+      if (
+        applied !== null &&
+        window &&
+        window.from > currentServiceDay(now, provider.manifest.timezone)
+      ) {
         // The feed main holds can no longer be downloaded, so a lagging D1 needs a person.
         if (committed?.feedHash && applied !== committed.feedHash)
           throw new Error(
@@ -714,10 +796,6 @@ export function createStationDataRefresher(options: {
           ...(committed?.lastServiceDate ? { lastServiceDate: committed.lastServiceDate } : {}),
         };
       }
-      if (applied !== sourceHash && writesManifestIndexes(provider))
-        throw new Error(
-          `the feed changed, and this agency's manifest indexes follow it only through a manual seed; run bun scripts/seed.ts --agency=${config.id} --db=remote and commit the result`,
-        );
       // D1 already holds this feed; only the committed station data catches up.
       if (!committed?.feedHash && applied === sourceHash && firstRuns >= maxFirstRuns) {
         log.log(
@@ -726,7 +804,19 @@ export function createStationDataRefresher(options: {
         return { status: "current" };
       }
 
+      const manifest = await compileManifest();
       const { tables, statements, estimatedWrites } = await plan();
+      // Boards list other departures every hour; only a changed network is worth a deploy.
+      if (
+        buildsArchive(provider) &&
+        committed?.feedHash === applied &&
+        manifest === undefined &&
+        !statements.some((statement) => changesNetwork(statement))
+      ) {
+        removeProjection(sqlitePath);
+        if (waiting) record(config.id, settled);
+        return { status: "current" };
+      }
       const largestWrite = Math.max(STATION_DATA_MAX_WRITES, options.maxWrites ?? 0);
       if (estimatedWrites > largestWrite)
         throw new Error(
@@ -762,33 +852,38 @@ export function createStationDataRefresher(options: {
 
       const configs = getAllAgencySeedConfigs();
       const regions = readInterchangeRegions(configs, options.root);
-      const schematicPath = resolve(
-        options.root,
-        "src/agencies",
-        config.scopePath,
-        "schematic.json",
-      );
       // A hub can move between any two regions, so each artifact may change.
       const files = [
         join(options.root, STATION_DATA_CATALOG),
         ...(provider.schematic ? [schematicPath] : []),
+        ...(manifest === undefined ? [] : [manifestPath]),
         ...regions.map((region) => region.artifactPath),
       ];
       return {
         status: "apply",
         files,
         apply: async () => {
-          const read = (path: string) => (existsSync(path) ? readFileSync(path, "utf8") : "");
           const before = files.map(read);
           const schematicBefore = read(schematicPath);
           record(config.id, {
-            ...(settled.failingSince ? { failingSince: settled.failingSince } : {}),
             feedHash: sourceHash,
             ...(window ? { lastServiceDate: window.to } : {}),
+            ...(readsStationBoards(provider) ? { readOn: isoDay(now) } : {}),
           });
+          if (manifest !== undefined) writeFileSync(manifestPath, manifest);
           await compileStaticStationIndex(config, archives, { topology, schematicPath });
+          assertNotCollapsed({
+            name: "stations with platforms",
+            before: servedStations(schematicBefore),
+            after: servedStations(read(schematicPath)),
+          });
           // Unchanged stations compile the same hubs, so no endpoint can move.
-          if (touchesStationTables(statements) || read(schematicPath) !== schematicBefore)
+          // An agency D1 never stored has no earlier stations to compare; its
+          // interchanges are the ones committed with its registration.
+          if (
+            applied !== null &&
+            (touchesStationTables(statements) || read(schematicPath) !== schematicBefore)
+          )
             await updateAgencyInterchanges({
               agencyId: config.id,
               homeRegion: dirname(config.scopePath),
@@ -805,6 +900,7 @@ export function createStationDataRefresher(options: {
                 : {}),
               log,
             });
+          validate();
           return files.some((file, index) => read(file) !== before[index]);
         },
         record: () => {

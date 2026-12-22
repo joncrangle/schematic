@@ -1,8 +1,9 @@
 #!/usr/bin/env bun
-import { buildZenbusIndex, buildZenbusStopCodeMap } from "../src/infrastructure/gtfs/zenbusArchive";
 import { findHiddenLoopOrigins } from "./lib/agency-warnings";
 import { pruneObsoleteSchedules, publishSchedules } from "./lib/schedule-publication";
 import { alertIdentityNeeds, generateAgencyAlertIdentities } from "./generate-alert-identities";
+import { formatJsonLikeFormatter } from "./lib/json-format";
+import { compileManifestIndexes, writesManifestIndexes } from "./lib/manifest-indexes";
 import { minAlertTripBuckets } from "./lib/alert-identity-artifacts";
 import { readSeedFeedHash } from "./lib/gtfs-seeder-core";
 /**
@@ -71,15 +72,8 @@ import type {
   InterchangeLayoutReport,
 } from "./lib/interchange-placement";
 import { allProviders } from "~/agencies/registry";
-import { buildTmixStopAreaIndex } from "~/infrastructure/gtfs/tmixStopAreaIndex";
-import { buildTsimobileGtfsIndex } from "~/infrastructure/gtfs/tsimobileIndex";
-import { buildTrainMapGtfsIndex } from "~/infrastructure/gtfs/trainMapIndex";
 import { gtfsRouteSelection } from "~/infrastructure/gtfs/routeScope";
-import { stationTimetableIndex } from "~/infrastructure/gtfs/stationTimetableArchive";
-import {
-  buildFerrySailingLegIndex,
-  terminalDisplayName,
-} from "~/infrastructure/gtfs/ferrySailingLegIndex";
+import { terminalDisplayName } from "~/infrastructure/gtfs/ferrySailingLegIndex";
 import { projectGtfsTopology, type GtfsTopology } from "~/infrastructure/gtfs/staticTopology";
 import {
   MAX_REFRESH_ASSET_READS,
@@ -333,7 +327,11 @@ export async function runSeeder(options: {
   // previously seeded database on disk, so the artifact still compiles from real
   // data instead of freezing because one operator had a bad afternoon.
   if (!databaseOnly)
-    (compileInterchangesStep ?? compileStaticInterchanges)(seededDbPaths, agencies, seededAgencyIds);
+    (compileInterchangesStep ?? compileStaticInterchanges)(
+      seededDbPaths,
+      agencies,
+      seededAgencyIds,
+    );
 
   const result: SeedRunResult = {
     requestedAgencyIds: [...agencies],
@@ -367,22 +365,7 @@ export async function runSeeder(options: {
   return result;
 }
 
-/** Writes a seed-generated feed index back into the manifest, touching the file only on change. */
-function rewriteManifestFeed(
-  path: string,
-  kind: string,
-  update: (feed: Record<string, unknown>) => Record<string, unknown>,
-): void {
-  const source = readFileSync(path, "utf8");
-  const raw = JSON.parse(source);
-  raw.realtime.feeds = raw.realtime.feeds.map((feed: Record<string, unknown>) =>
-    feed.kind === kind ? update(feed) : feed,
-  );
-  const updated = JSON.stringify(raw, null, 2) + "\n";
-  if (updated !== source) writeFileSync(path, updated);
-}
-
-/** Rebuilds one agency's station index, then writes the targets the run selected. */
+/** Rebuilds one agency's manifest and station indexes, then writes the targets the run selected. */
 async function seedAgencyTargets(
   config: AgencySeedConfig,
   zipBuffers: readonly Buffer[],
@@ -390,72 +373,16 @@ async function seedAgencyTargets(
 ): Promise<string | undefined> {
   const provider = allProviders().find((candidate) => candidate.manifest.id === config.id);
   const topology = await projectGtfsTopology(zipBuffers, config);
-  const manifestPath = resolve(process.cwd(), "src/agencies", config.scopePath, "manifest.json");
-  const samsara = provider?.staticTopology.feeds?.find((feed) => feed.samsaraStations);
-  if (samsara) {
-    const { fetchSamsaraStations } = await import("../src/infrastructure/gtfs/samsaraStationsArchive");
-    const { stations } = await fetchSamsaraStations(samsara.url, fetch, samsara.samsaraStations?.coordinateOverrides, samsara.samsaraStations?.routeAliases);
-    rewriteManifestFeed(manifestPath, "samsara_boards", (feed) => ({ ...feed, stations }));
-  }
-  const cityway = provider?.realtime?.feeds.find((feed) => feed.kind === "cityway");
-  if (cityway) {
-    const { buildCitywayIndex } = await import("../src/infrastructure/gtfs/citywayIndex");
-    const stopMap = await buildCitywayIndex(cityway, zipBuffers, fetch);
-    rewriteManifestFeed(manifestPath, "cityway", (feed) => ({ ...feed, stopMap }));
-  }
-  const swiv = provider?.realtime?.feeds.find((feed) => feed.kind === "cadavl_swiv");
-  if (swiv) {
-    const { buildSwivIndex } = await import("../src/infrastructure/gtfs/swivIndex");
-    const { stopMap, lineMap } = await buildSwivIndex(swiv, zipBuffers, fetch);
-    rewriteManifestFeed(manifestPath, "cadavl_swiv", (feed) => ({ ...feed, stopMap, lineMap }));
-  }
-  const passio = provider?.staticTopology.feeds?.find((feed) => feed.passio);
-  if (passio?.passio) {
-    const { fetchPassioTopology } = await import("../src/infrastructure/gtfs/passioArchive");
-    const { routeMap, stopRoutes } = await fetchPassioTopology(
-      { ...passio, passio: passio.passio },
-      fetch,
-    );
-    rewriteManifestFeed(manifestPath, "passio", (feed) => ({ ...feed, routeMap, stopRoutes }));
-  }
-  if (provider?.realtime?.feeds.some((feed) => feed.kind === "zenbus")) {
-    const gtfsIndex = await buildZenbusIndex(zipBuffers);
-    rewriteManifestFeed(manifestPath, "zenbus", (feed) => ({ ...feed, gtfsIndex }));
-    const raw = JSON.parse(readFileSync(manifestPath, "utf8"));
-    const stopCodeMap = await buildZenbusStopCodeMap(zipBuffers);
-    raw.alerts = raw.alerts?.map((source: Record<string, unknown>) =>
-      source.type === "zenbus-messages" ? { ...source, stopCodeMap } : source,
-    );
-    writeFileSync(manifestPath, JSON.stringify(raw, null, 2) + "\n");
-  }
-  if (provider?.realtime?.feeds.some((feed) => feed.kind === "tsimobile")) {
-    const gtfsIndex = await buildTsimobileGtfsIndex(zipBuffers);
-    rewriteManifestFeed(manifestPath, "tsimobile", (feed) => ({ ...feed, gtfsIndex }));
-  }
-  if (provider?.realtime?.feeds.some((feed) => feed.kind === "train_map")) {
-    const gtfsIndex = await buildTrainMapGtfsIndex(zipBuffers, config);
-    rewriteManifestFeed(manifestPath, "train_map", (feed) => ({ ...feed, gtfsIndex }));
-  }
-  const boardFeed = provider?.realtime?.feeds.find((feed) => feed.kind === "station_timetables");
-  if (boardFeed?.kind === "station_timetables") {
-    // The board feed is the sole static source, so its archive is the only one.
-    const index = await stationTimetableIndex(zipBuffers[0]!, boardFeed);
-    rewriteManifestFeed(manifestPath, "station_timetables", (feed) => ({ ...feed, ...index }));
-  }
-  const ferryFeed = provider?.realtime?.feeds.find((feed) => feed.kind === "ferry_sailing_boards");
-  if (ferryFeed?.kind === "ferry_sailing_boards") {
-    const index = await buildFerrySailingLegIndex(zipBuffers, ferryFeed.terminals);
-    rewriteManifestFeed(manifestPath, "ferry_sailing_boards", (feed) => ({ ...feed, ...index }));
-  }
-  if (provider?.realtime?.feeds.some((feed) => feed.kind === "tmix_anyride" && feed.stopAreaMap)) {
+  if (provider && writesManifestIndexes(provider)) {
     const path = resolve(process.cwd(), "src/agencies", config.scopePath, "manifest.json");
-    const raw = JSON.parse(readFileSync(path, "utf8"));
-    for (const [index, feed] of provider.realtime.feeds.entries()) {
-      if (feed.kind === "tmix_anyride" && feed.stopAreaMap)
-        raw.realtime.feeds[index].stopAreaMap = await buildTmixStopAreaIndex(zipBuffers, feed);
-    }
-    const updated = JSON.stringify(raw, null, 2) + "\n";
-    if (updated !== readFileSync(path, "utf8")) writeFileSync(path, updated);
+    const committed = readFileSync(path, "utf8");
+    const { source } = await compileManifestIndexes({
+      provider,
+      config,
+      archives: zipBuffers,
+      source: committed,
+    });
+    if (source !== committed) writeFileSync(path, source);
   }
   await compileStaticStationIndex(config, zipBuffers, { topology });
   const hiddenLoops = provider
@@ -661,7 +588,10 @@ export function compileRegionalInterchanges(input: {
   );
   const allRegionalStations = [...canonicalStationsByAgency.values()].flat();
   const canonicalAliasesByAgency = new Map(
-    providers.map((provider) => [provider.manifest.id, schematicOf(provider)?.stationAliases ?? {}]),
+    providers.map((provider) => [
+      provider.manifest.id,
+      schematicOf(provider)?.stationAliases ?? {},
+    ]),
   );
   const stations = interchangeConfigs.flatMap((config) => {
     return stationsFromSeededTables(
@@ -685,12 +615,15 @@ export function compileRegionalInterchanges(input: {
       ...new Set(regions.flatMap((region) => region.overrides.boardingIdentityAgencyIds ?? [])),
     ],
     // Keep cross-border exclusions when both sides have station data.
-    exclusions: regions.flatMap((region) => region.overrides.exclusions).filter(
-      ({ left, right }) => tablesByAgency.has(left.agencyId) && tablesByAgency.has(right.agencyId),
-    ),
-    isolated: regions.flatMap((region) => region.overrides.isolated ?? []).filter(
-      (endpoint) => tablesByAgency.has(endpoint.agencyId),
-    ),
+    exclusions: regions
+      .flatMap((region) => region.overrides.exclusions)
+      .filter(
+        ({ left, right }) =>
+          tablesByAgency.has(left.agencyId) && tablesByAgency.has(right.agencyId),
+      ),
+    isolated: regions
+      .flatMap((region) => region.overrides.isolated ?? [])
+      .filter((endpoint) => tablesByAgency.has(endpoint.agencyId)),
   };
   let placementReport: InterchangeLayoutReport = {
     changes: [],
@@ -781,47 +714,6 @@ function compileStaticInterchanges(
   console.log(
     `[seed:interchanges] Placement: ${placementReport.changes.length} changed rows; ${placementReport.conflicts.length} unresolved conflicts; ${placementReport.walkingFallbacks.length} walking fallbacks. Review ${reportPath}`,
   );
-}
-
-const FORMAT_WIDTH = 100;
-
-/**
- * JSON laid out as the repository formatter prints it: objects expanded, scalar
- * arrays on one line when they fit. The nightly runner cannot run the formatter.
- */
-function formatJsonLikeFormatter(
-  value: unknown,
-  indent = "",
-  lead = indent.length,
-  trailing = 0,
-): string {
-  if (Array.isArray(value)) {
-    if (value.length === 0) return "[]";
-    if (value.every((item) => item === null || typeof item !== "object")) {
-      const line = `[${value.map((item) => JSON.stringify(item)).join(", ")}]`;
-      if (lead + line.length + trailing <= FORMAT_WIDTH) return line;
-    }
-    const inner = `${indent}  `;
-    const items = value.map(
-      (item, index) =>
-        inner + formatJsonLikeFormatter(item, inner, inner.length, index < value.length - 1 ? 1 : 0),
-    );
-    return `[\n${items.join(",\n")}\n${indent}]`;
-  }
-  if (value !== null && typeof value === "object") {
-    const entries = Object.entries(value).filter(([, item]) => item !== undefined);
-    if (entries.length === 0) return "{}";
-    const inner = `${indent}  `;
-    const lines = entries.map(([key, item], index) => {
-      const prefix = `${inner}${JSON.stringify(key)}: `;
-      return (
-        prefix +
-        formatJsonLikeFormatter(item, inner, prefix.length, index < entries.length - 1 ? 1 : 0)
-      );
-    });
-    return `{\n${lines.join(",\n")}\n${indent}}`;
-  }
-  return JSON.stringify(value);
 }
 
 /** Replaces one root-level JSON array while preserving the schematic's layout. */
@@ -1222,7 +1114,9 @@ export async function runSeedCli() {
   let agencies = parsed.agencies;
   let dbTarget = parsed.dbTarget ?? (parsed.databaseOnly ? "sqlite" : undefined);
   if (parsed.databaseOnly && agencies.length === 0 && !process.stdin.isTTY)
-    throw new Error("Select at least one agency using --agency or --scope for database-only initialization.");
+    throw new Error(
+      "Select at least one agency using --agency or --scope for database-only initialization.",
+    );
   const seedable = getAllAgencySeedConfigs();
 
   // Interactive Mini-TUI prompts if flags weren't specified and running in a TTY
