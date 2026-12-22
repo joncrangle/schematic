@@ -533,14 +533,18 @@ const authoritativeIssue = (source: {
     ? { path: ["authoritative"], issue: "excludes partial coverage" }
     : undefined;
 
-/** Where `notice-blocks` finds each notice on a page, as `.class` or `[attribute^="prefix"]`. */
+/** Where `notice-blocks` finds each notice: `.class`, `[attribute]` or `[attribute^="prefix"]`, then an optional ` > tag`. */
 const BlockSelectorSchema = Schema.String.check(
-  Schema.isPattern(/^(?:\.[\w-]+|\[[a-z-]+\^="[^"\\]+"\])$/),
+  Schema.isPattern(/^(?:\.[\w-]+|\[[a-z-]+(?:\^="[^"\\]+")?\])(?: > [a-z][a-z0-9]*)?$/),
 );
 const NoticeBlocksSchema = Schema.Struct({
   block: BlockSelectorSchema,
   /** Defaults to the block's first heading, then its first line. */
   title: Schema.optional(BlockSelectorSchema),
+  /** The notice's wording, for a block that also repeats it as an excerpt. */
+  body: Schema.optional(BlockSelectorSchema),
+  /** Whole texts that say there is no notice, so they are never listed as one. */
+  emptyTexts: Schema.optional(NonEmptyStringArraySchema),
   /** Published route labels, resolved through `routeNames`. */
   routes: Schema.optional(BlockSelectorSchema),
   /** The response is a bare fragment, led by a `start | served | end` comment. */
@@ -752,6 +756,11 @@ export const AlertSourceSchema = Schema.Union([
      */
     noticeSectionWrappers: Schema.optional(Schema.Literal(true)),
     noticeBlocks: Schema.optional(NoticeBlocksSchema),
+    /**
+     * The only routes this publisher runs. Its notices cover exactly these, whatever they
+     * say, and push although no source covers the agency's other routes.
+     */
+    publisherRouteIds: Schema.optional(NonEmptyStringArraySchema),
     /** Bounded override for complete boards that fit the agency's Workers subrequest budget. */
     cloudflareMaxCrawlPages: Schema.optional(
       Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 10 })),
@@ -785,6 +794,8 @@ export const AlertSourceSchema = Schema.Union([
         return { path: ["noticeSections"], issue: "requires heading-service-notices" };
       if (source.noticeSectionWrappers && !source.noticeSections)
         return { path: ["noticeSectionWrappers"], issue: "requires noticeSections" };
+      if (source.publisherRouteIds !== undefined && source.coverage !== "partial")
+        return { path: ["publisherRouteIds"], issue: "requires partial coverage" };
       if ((source.noticeBlocks !== undefined) !== (source.parser === "notice-blocks"))
         return { path: ["noticeBlocks"], issue: "is required by, and only for, notice-blocks" };
       if (source.parser === "notice-blocks" && source.coverage !== "partial")
@@ -2538,6 +2549,8 @@ export const GenericAlertSchema = Schema.Struct({
   updatedAt: NonNegativeFiniteNumberSchema,
   /** Set while every copy comes from a source declaring partial coverage; Core owns it. */
   partialSourceOnly: Schema.optional(Schema.Literal(true)),
+  /** The publisher runs only `routeIds`, so wording never adds a route; Core owns it. */
+  routesFixed: Schema.optional(Schema.Literal(true)),
   /** IDs of the notices merged into this one, which are therefore still published; Core owns it. */
   mergedAlertIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
   /** Published IDs of the per-stop copies this notice's own stable ID stands for; Core owns it. */
@@ -2680,6 +2693,8 @@ const AgencyAlertFieldsSchema = Schema.Struct({
   updatedAt: NonNegativeFiniteNumberSchema,
   /** Every copy comes from a partial-coverage source, so a partial read only displays it. */
   partialSourceOnly: Schema.optional(Schema.Literal(true)),
+  /** The publisher runs only the listed routes, so a number in the text names no other. */
+  routesFixed: Schema.optional(Schema.Literal(true)),
   /** Source IDs merged into this alert; surfaces drop them. */
   mergedAlertIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
   /** A trips-only alert with a trip on no known route; the snapshot wire drops it. */

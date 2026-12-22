@@ -335,9 +335,9 @@ export function fetchAgencyAlerts(
     const canPush = results.some(
       (result) =>
         result.status === "fulfilled" &&
-        result.source.coverage !== "partial" &&
-        !holdsNothing(result) &&
-        !(isPartialOnly(result) && result.value.alerts.length === 0),
+        (result.source.coverage !== "partial"
+          ? !holdsNothing(result) && !(isPartialOnly(result) && result.value.alerts.length === 0)
+          : publisherRouteIds(result.source) !== undefined && result.value.alerts.length > 0),
     );
     const emptyGaps = canPush ? unread.filter(holdsNothing) : [];
     // A partly read source holds no push back, so what it did read still pushes.
@@ -415,13 +415,35 @@ export function fetchAgencyAlerts(
 
 /** The manifest alone decides this, whatever the upstream document claims. */
 function markSourceCoverage(feed: DecodedFeed, source: AlertSource, now: number): DecodedFeed {
-  const partialSourceOnly = source.coverage === "partial" ? true : undefined;
+  const routeIds = publisherRouteIds(source);
+  const partialSourceOnly = source.coverage === "partial" && !routeIds ? true : undefined;
   return {
     ...feed,
     alerts: advisoryBoardNotices(feed.alerts, source, now).map((alert) => ({
-      ...alert,
+      ...(routeIds ? asPublisherNotice(alert, routeIds) : alert),
       partialSourceOnly,
+      routesFixed: routeIds ? true : undefined,
     })),
+  };
+}
+
+const publisherRouteIds = (source: AlertSource) =>
+  source.type === "web" ? source.publisherRouteIds : undefined;
+
+/** The publisher runs these routes and no others, so nothing it says widens or narrows them. */
+function asPublisherNotice(alert: GenericAlert, routeIds: readonly string[]): GenericAlert {
+  return {
+    ...alert,
+    routeIds,
+    agencyWide: undefined,
+    lineId: undefined,
+    fromStationId: undefined,
+    toStationId: undefined,
+    affectedStations: undefined,
+    targets: undefined,
+    tripIds: undefined,
+    tripScoped: undefined,
+    stopScoped: false,
   };
 }
 

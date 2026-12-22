@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Effect } from "effect";
+import { matchAlertsForSubscribedRoute } from "~/domain/surface/surfaceAlerts";
 import { fetchAgencyAlerts, AlertFetchError } from "~/infrastructure/realtime/fetchAgencyAlerts";
 import { isAlertSourceActive } from "~/infrastructure/realtime/alertSourceActivity";
 import { createFakeConditionalCache } from "../helpers/fake-conditional-cache";
@@ -439,9 +440,7 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
           sources: [{ type: "gtfs-rt", url: "https://sample.test/detour" }],
           getSourceAgencyScope: () =>
             Effect.succeed({ routeIds: new Set(["A"]), stopIds: new Set(staticStops) }),
-          fetch: vi.fn<typeof globalThis.fetch>(
-            async () => new Response(new Uint8Array(bytes)),
-          ),
+          fetch: vi.fn<typeof globalThis.fetch>(async () => new Response(new Uint8Array(bytes))),
           now: () => NOW,
           timeZone: "UTC",
           hostingTarget: "cloudflare",
@@ -1686,6 +1685,77 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
     expect(snapshot.partialCoverage).toBeUndefined();
     expect(snapshot.alerts).toEqual([expect.objectContaining({ severity: "severe" })]);
     expect(snapshot.alerts[0]?.partialSourceOnly).toBeUndefined();
+  });
+
+  describe("a publisher that runs only some routes", () => {
+    const publisher = (path: string, routeIds: [string, ...string[]]): AlertSource => ({
+      type: "web",
+      parser: "notice-blocks",
+      url: `https://sample.test/${path}`,
+      coverage: "partial",
+      partialOnFailure: true,
+      retireWhileFailed: true,
+      publisherRouteIds: routeIds,
+      noticeBlocks: { block: ".card", emptyTexts: ["No alerts."] },
+    });
+    const page = (body: string) => new Response(`<html><body>${body}</body></html>`);
+    const sources = [publisher("coast", ["C"]), publisher("valley", ["V", "W"])];
+
+    it("scopes every notice to that publisher's routes and lets it push", async () => {
+      const snapshot = await readBoard(sources, (url) =>
+        page(
+          url.endsWith("/coast")
+            ? `<div class="card"><h2>No service at Elm station on Route V</h2></div>`
+            : `<div class="card"><h2>All routes suspended system-wide</h2></div>`,
+        ),
+      );
+
+      expect(snapshot).toMatchObject({
+        freshness: "stale",
+        partialRead: true,
+        partialCoverage: true,
+        alerts: [
+          { affectedRouteIds: ["C"], scope: "route" },
+          { affectedRouteIds: ["V", "W"], scope: "route" },
+        ],
+      });
+      expect(snapshot.alerts.map((alert) => alert.partialSourceOnly)).toEqual([
+        undefined,
+        undefined,
+      ]);
+    });
+
+    it("never reaches a subscriber of a route the publisher does not run", async () => {
+      const snapshot = await readBoard([publisher("coast", ["C"])], () =>
+        page(`<div class="card"><h2>Trains run 60 minutes late</h2></div>`),
+      );
+
+      const reached = (route: string) =>
+        matchAlertsForSubscribedRoute(route, snapshot.alerts).map((alert) => alert.title);
+      expect(reached("60")).toEqual([]);
+      expect(reached("C")).toEqual(["Trains run 60 minutes late"]);
+    });
+
+    it.each([
+      { state: "fails", coast: () => new Response(null, { status: 403 }) },
+      { state: "says it has none", coast: () => page("<p>No alerts.</p>") },
+    ])("keeps the other publisher's notices when one $state", async ({ coast }) => {
+      const snapshot = await readBoard(sources, (url) =>
+        url.endsWith("/coast") ? coast() : page(`<div class="card"><h2>Late trains</h2></div>`),
+      );
+
+      expect(snapshot).toMatchObject({
+        freshness: "stale",
+        partialRead: true,
+        alerts: [{ title: "Late trains", affectedRouteIds: ["V", "W"] }],
+      });
+    });
+
+    it("never reads as clear when no publisher lists a notice", async () => {
+      const snapshot = await readBoard(sources, () => page("<p>No alerts.</p>"));
+
+      expect(snapshot).toMatchObject({ freshness: "stale", alerts: [] });
+    });
   });
 
   it("requests a failing supplementary page once on a self-hosted runtime", async () => {

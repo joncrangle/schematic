@@ -265,9 +265,24 @@ describe("agency contract schemas", () => {
     parser: "notice-blocks" as const,
     url: "https://sample.test/notices",
     coverage: "partial" as const,
-    noticeBlocks: { block: '[aria-label^="Row for"]', routes: ".routes" },
+    noticeBlocks: {
+      block: '[aria-label^="Row for"]',
+      routes: ".routes",
+      body: "[data-body] > p",
+      emptyTexts: ["No notices."],
+    },
     routeNames: { "4": ["Route 4"] },
+    publisherRouteIds: ["4"],
   };
+
+  it("rejects fixed publisher routes on a source that claims complete coverage", () => {
+    const { noticeBlocks: _blocks, routeNames: _names, ...page } = noticeBlocksPage;
+    const source = { ...page, parser: "drupal-alert-list" as const };
+    expect(() => Schema.decodeUnknownSync(AlertSourceSchema)(source)).not.toThrow();
+    expect(() =>
+      Schema.decodeUnknownSync(AlertSourceSchema)({ ...source, coverage: undefined }),
+    ).toThrow();
+  });
 
   it("keeps a notice block source's selectors through decoding", () => {
     expect(Schema.decodeUnknownSync(AlertSourceSchema)(noticeBlocksPage)).toEqual(noticeBlocksPage);

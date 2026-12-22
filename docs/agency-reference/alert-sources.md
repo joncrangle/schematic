@@ -46,11 +46,25 @@ until it reads again. A `web` source with this option is requested once per
 read.
 
 A long failure would then keep suppressing a repeated headline. A `web` source
-that never carries a push itself can also declare `retireWhileFailed: true`:
+that never carries a push itself, or that declares
+[`publisherRouteIds`](#publishers-of-some-routes), can also declare `retireWhileFailed: true`:
 while it is failed, a notice that leaves the other sources retires silently after
 an hour's absence, and a repeat pushes again. No all-clear is sent. It requires
 `partialOnFailure`, and so `coverage: "partial"`: an agency that can read
 complete would lose all-clears to so short a window.
+
+#### Publishers of some routes
+
+Declare `publisherRouteIds`, such as `["78"]`, on a `web` source whose publisher
+runs only those routes, such as a state partner of a national railway. Every
+notice then covers exactly those routes. Its wording and published selectors
+neither widen nor narrow it, and a number in the text never reaches a rider of
+another route. It requires `coverage: "partial"`, because the agency's other
+routes stay unread, but unlike other partial sources its notices push, so rate
+them with rules that would suit a push. Declare `partialOnFailure` too, so one
+failed site never holds the others' pushes, and `retireWhileFailed`, so a long
+failure never suppresses a repeated notice. A notice from the failed site itself
+can then push again when it returns. Amtrak reads its partners' sites this way.
 
 A parser can also mark one response partial, when it could not read all the
 source publishes. Unlike declared partial coverage, what it did read still
@@ -966,13 +980,19 @@ rows or a banner, from selectors the manifest declares:
 }
 ```
 
-Prefer it to a new parser for one operator's markup. A selector is one `.class` or one
-`[attribute^="prefix"]`, for markup whose classes are generated.
+Prefer it to a new parser for one operator's markup. A selector is one `.class`, one
+`[attribute]`, or one `[attribute^="prefix"]` for markup whose classes are generated. Add
+` > tag`, as in `.Accordion > li`, to select that element's direct children instead.
 
 - **`block`** holds one whole notice. Every block becomes a notice, whatever its wording,
   so a slide about hiring shows as one too. Rate unrelated blocks as information.
 - **`title`** defaults to the block's first heading, then its first line, cut at 120
   characters with the full line kept in the description.
+- **`body`** holds the wording, for a block that also repeats it as an excerpt. A block
+  without one is read whole.
+- **`emptyTexts`** lists whole texts that say there is no notice, such as
+  `["There are no current alerts at this time."]`. A block saying only that is not listed,
+  and a page with no other notice reads as partial with none instead of failing.
 - **`routes`** holds published route labels, one per link when it has links. The whole
   label, or its part before a colon, must be a name in `routeNames`. One unknown label
   makes the notice systemwide. Declare it only where the operator's tags are
@@ -993,7 +1013,8 @@ its wording names any other time. Every notice sets `stopScoped: false`, carries
 `notice-blocks`, so rate that category with rules.
 
 Every read is partial, and the manifest must declare `coverage: "partial"`, so these
-notices are displayed but never pushed and never clear. A page without a readable block, or
+notices never clear, and are displayed but never pushed unless the source declares
+[`publisherRouteIds`](#publishers-of-some-routes). A page without a readable block, or
 one without its closing tag, fails. The daemon uses the same parser name, takes the same
 `noticeBlocks` and `routeNames`, and requires `timeZone`.
 

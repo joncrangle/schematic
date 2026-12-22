@@ -193,6 +193,13 @@ describe("raisesOnly alert rules", () => {
     expect(toWireSnapshot(interpret([stopNotice])).alerts[0]).not.toHaveProperty("raisedFrom");
   });
 
+  it("keeps a publisher's fixed routes off the snapshot wire", () => {
+    const snapshot = interpret([{ ...suspension, routesFixed: true }]);
+
+    expect(snapshot.alerts[0]?.routesFixed).toBe(true);
+    expect(toWireSnapshot(snapshot).alerts[0]).not.toHaveProperty("routesFixed");
+  });
+
   const raisedCopy = copy("DETOUR", "One stop is out of service.");
   const plainCopy = copy("DETOUR", "Buses detour on Elm Street.");
   const statedCopy = copy("NO_SERVICE", "Route 50 is suspended.");

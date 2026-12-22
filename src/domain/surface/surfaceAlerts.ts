@@ -388,7 +388,7 @@ function matchRouteAlerts(
         matching.push(alert);
         continue;
       }
-      if (!rescueAttributionMiss) {
+      if (!rescueAttributionMiss || alert.routesFixed) {
         continue;
       }
     }

@@ -1286,6 +1286,7 @@ function toAgencyAlert(
     impactPeriods: timedAlert.impactPeriods,
     updatedAt: normalizedAlert.updatedAt,
     partialSourceOnly: normalizedAlert.partialSourceOnly,
+    routesFixed: normalizedAlert.routesFixed,
     mergedAlertIds: normalizedAlert.mergedAlertIds,
     ...(normalizedAlert.copyIds && { copyIds: normalizedAlert.copyIds }),
     unresolvedTrips: scope === "trip" ? normalizedAlert.unresolvedTrips : undefined,
@@ -1957,6 +1958,7 @@ function reconcileUntimedNotices(
       untargetedCopies: mergedUntargetedCopies(precise, notice, options),
       sourceCopies: mergedSourceCopies(precise, notice),
       partialSourceOnly: mergedPartialSourceOnly(precise, notice),
+      routesFixed: precise.routesFixed && notice.routesFixed,
       mergedAlertIds: mergedAlertIds(precise, notice),
       copyIds: mergedCopyIds(precise, notice),
       title: notice.title,
@@ -2199,6 +2201,7 @@ function mergeDecodedAlerts(
     impactPeriods: impactPeriods.length > 0 ? impactPeriods : undefined,
     updatedAt: Math.max(first.updatedAt, second.updatedAt),
     partialSourceOnly: mergedPartialSourceOnly(first, second),
+    routesFixed: first.routesFixed && second.routesFixed,
     mergedAlertIds: mergedAlertIds(first, second),
     copyIds: mergedCopyIds(first, second),
   };

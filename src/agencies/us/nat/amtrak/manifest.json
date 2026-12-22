@@ -3135,7 +3135,7 @@
   "attribution": {
     "name": "Amtrak",
     "url": "https://www.amtrak.com",
-    "license": "No published data licence. Static GTFS from Amtrak; live train positions and predictions from Amtrak Track a Train (https://www.amtrak.com/track-your-train.html). Use is subject to the amtrak.com Terms of Use. Anyone hosting an instance is responsible for complying with them."
+    "license": "No published data licence. Static GTFS from Amtrak; live train positions and predictions from Amtrak Track a Train (https://www.amtrak.com/track-your-train.html). Use is subject to the amtrak.com Terms of Use. Anyone hosting an instance is responsible for complying with them. Route alerts come from the state partners that sponsor each service: Pacific Surfliner (LOSSAN Rail Corridor Agency, https://www.pacificsurfliner.com/legal/disclaimer/, free for non-commercial use), Capitol Corridor (CCJPA, https://www.capitolcorridor.org/alerts/), Amtrak Downeaster (NNEPRA, https://amtrakdowneaster.com/service-alerts/) and Amtrak Cascades (WSDOT and ODOT, https://amtrakcascades.com/). No explicit reuse terms were found for the last three."
   },
   "status": "experimental",
   "cityPresets": [
@@ -3188,6 +3188,68 @@
       "SL",
       "PS"
     ],
+    "rules": [
+      {
+        "priority": 630,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "titleIncludes": ["checked baggage service"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 620,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\bno (?:[\\w-]+ ){0,3}(?:train|rail|passenger) (?:or [\\w ]{0,30})?service\\b",
+            "\\bno (?:service|trains?)\\b",
+            "\\b(?:service|trains?|departures?)\\b[^.]{0,60}\\b(?:suspended|cancell?ed|halted|stopped|annulled|not (?:be )?(?:run|running|operate|operating))\\b",
+            "\\b(?:suspension|suspending|cancell?ing|cancellations?)\\b",
+            "\\bbus(?:es)?\\b[^.]{0,40}\\breplac\\w+|\\breplac\\w+[^.]{0,40}\\bbus(?:es)?\\b",
+            "\\b(?:replacement|substitute|chartered) (?:bus|buses|motor ?coach)|\\bbus (?:bridge|substitution|service between)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(?:delay\\w*|late|disrupt\\w*|detour\\w*|closed|closing|closures?|construction|track ?work|maintenance|relocat\\w*|skip\\w*|bypass\\w*|terminate\\w*)\\b",
+            "\\bnot (?:be )?(?:serv\\w+|stop\\w*)\\b",
+            "\\b(?:weekend|holiday|modified|reduced|limited)[\\w/ ]{0,20}(?:service|schedule)\\b",
+            "\\b(?:service|schedule) (?:changes?|modifications?|alerts?)\\b",
+            "\\bboarding locations?\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 605,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ],
     "routeLineMap": {
       "51": "SC",
       "60": "CA",
@@ -3210,60 +3272,72 @@
   "alerts": [
     {
       "type": "web",
-      "url": "https://www.amtrak.com/alert",
-      "parser": "route-station-advisories",
+      "parser": "notice-blocks",
+      "url": "https://www.pacificsurfliner.com/plan-your-trip/alerts/travel-advisories/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
       "language": "en",
-      "routeNames": {
-        "51": ["Southwest Chief"],
-        "54": ["Hiawatha Service"],
-        "55": ["Pere Marquette"],
-        "56": ["Illini"],
-        "58": ["Cardinal"],
-        "60": ["Amtrak Cascades", "Cascades"],
-        "61": ["Downeaster"],
-        "63": ["Saluki"],
-        "64": ["Pennsylvanian"],
-        "68": ["Maple Leaf"],
-        "69": ["Palmetto"],
-        "72": ["Carl Sandburg"],
-        "75": ["Empire Builder"],
-        "77": ["Auto Train"],
-        "78": ["Pacific Surfliner"],
-        "79": ["Piedmont"],
-        "80": ["Wolverine"],
-        "81": ["Lake Shore Limited"],
-        "84": ["Capitol Corridor"],
-        "85": ["Carolinian"],
-        "86": ["Heartland Flyer"],
-        "87": ["Texas Eagle"],
-        "88": ["Northeast Regional"],
-        "90": ["Vermonter"],
-        "94": ["Keystone Service"],
-        "95": ["Adirondack"],
-        "96": ["California Zephyr"],
-        "36921": ["Empire Service"],
-        "36923": ["Crescent"],
-        "36924": ["Coast Starlight"],
-        "36926": [
-          "Lincoln Service Missouri River Runner",
-          "Lincoln Service",
-          "Missouri River Runner"
-        ],
-        "36930": ["Sunset Limited"],
-        "36948": ["Missouri River Runner"],
-        "36949": ["Ethan Allen Express"],
-        "40751": ["Acela"],
-        "41042": ["Amtrak Hartford Line", "Hartford Line"],
-        "41044": ["Valley Flyer"],
-        "42946": ["City of New Orleans"],
-        "42947": ["Silver Meteor"],
-        "42951": ["Lincoln Service"],
-        "42956": ["Blue Water"],
-        "42957": ["Illinois Zephyr"],
-        "42991": ["Borealis"],
-        "42994": ["Floridian"],
-        "42996": ["Amtrak Mardi Gras Service", "Mardi Gras Service"]
-      }
+      "publisherRouteIds": ["78"],
+      "noticeBlocks": {
+        "block": ".Accordion > li",
+        "title": ".Accordion-header",
+        "emptyTexts": ["No Current Changes There are no scheduled bus changes."]
+      },
+      "requestTimeoutMs": 8000,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 300
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.capitolcorridor.org/alerts/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "publisherRouteIds": ["84"],
+      "noticeBlocks": {
+        "block": "[data-alert]",
+        "title": "[data-alert-title]",
+        "body": "[data-alert-body]"
+      },
+      "requestTimeoutMs": 8000,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 300
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://amtrakdowneaster.com/service-alerts/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "publisherRouteIds": ["61"],
+      "noticeBlocks": {
+        "block": ".service-alert-wrapper",
+        "emptyTexts": ["There are no current alerts at this time."]
+      },
+      "requestTimeoutMs": 8000,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 300
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://amtrakcascades.com/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "publisherRouteIds": ["60"],
+      "noticeBlocks": {
+        "block": ".wp-block-group"
+      },
+      "requestTimeoutMs": 8000,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 300
     }
   ],
   "staticTopology": {
