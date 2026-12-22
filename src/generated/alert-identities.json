@@ -2561,6 +2561,17 @@
       },
       "tripBuckets": 1
     },
+    "sunline-transit": {
+      "sourceHash": "57027553c1119cf67556412f6e7499f2016025f596ccc999b01b5236b52a728b",
+      "generation": "f2c52f2acb7f0b2a7073b0a4074d54d8a25f77450ea666d7edb487582c055b11",
+      "trips": {
+        "0": {
+          "hash": "6be935aa23c4e300f4fc1c02424d60eccc824effd729fa17faaf974c35833111",
+          "bytes": 36653
+        }
+      },
+      "tripBuckets": 1
+    },
     "sunshine-coast": {
       "sourceHash": "fabe1cc9e3fa1eca850a631eb22c527347bdd08639b98a3571009757d598b766",
       "generation": "3bb21894e609f43a73f8e397aea21b536a81377ac0bd3e817a1bfc7058aea711",
