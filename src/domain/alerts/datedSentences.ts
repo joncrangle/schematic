@@ -26,7 +26,7 @@ const FIXED_HOLIDAYS: Readonly<Record<string, readonly [month: number, day: numb
   navidad: [11, 25],
   "ano nuevo": [0, 1],
 };
-const FIXED_HOLIDAY = String.raw`(?:christmas|new year'?s) (?:eve|day)`;
+export const FIXED_HOLIDAY = String.raw`(?:christmas|new year'?s) (?:eve|day)`;
 export const HOLIDAY = String.raw`(?:${FIXED_HOLIDAY}|christmas|new year'?s|thanksgiving(?: day)?|independence day|memorial day|labou?r day|martin luther king(?: jr)? day|mlk day|presidents'? day|juneteenth|veterans day|easter(?: sunday| monday)?|good friday|boxing day|canada day|victoria day)`;
 export const WEEKDAY = String.raw`(?:mon(?:day)?|tue(?:s(?:day)?)?|wed(?:nesday)?|thu(?:rs?(?:day)?)?|fri(?:day)?|sat(?:urday)?|sun(?:day)?)`;
 export const MONTH = String.raw`(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)`;
@@ -70,6 +70,18 @@ function compile() {
     new RegExp(`^${when}, (?<core>${core})${why}$`, "iu"),
     new RegExp(`^(?<core>${core}),? ${when}${why}$`, "iu"),
   ];
+  // Wider wording, where the words that name what stops are checked against the agency.
+  const eitherDay = (joins: string) =>
+    String.raw`(?:on )?${day(1)}(?:,? (?:${joins}) (?:on )?${day(2)})?`;
+  const reason = String.raw`(?:,? (?:for|to observe|in observance of|in recognition of|in honou?r of) (?:the )?(?:${HOLIDAY}|new year)(?: holiday)?|,? so (?:that )?(?:our|its|all) employees (?:(?!(?:except|but|unless|until|only)\b)[\p{L}'-]+ ?)+)?`;
+  const closure = (core: string, joins: string) => [
+    new RegExp(`^${eitherDay(joins)},? (?<core>${core})${reason}$`, "iu"),
+    new RegExp(`^(?<core>${core}),? ${eitherDay(joins)}${reason}$`, "iu"),
+  ];
+  // Long enough for an agency named together with another.
+  const named = subject.replace("{1,6}", "{1,8}");
+  const lostService = String.raw`(?:(?:there (?:will be|is) )?no (?:[\p{L}&'-]+ ){0,4}service|${named}will not (?:be )?(?:operate|run|operating|running))`;
+  const closedAgency = String.raw`(?:we(?: are|'re| will be) (?:only )?closed(?: only)?|${named}will be closed)`;
   const spanishDay = (n: number) =>
     String.raw`(?:el )?(?:(?:dia de )?(?<holiday${n}>navidad|ano nuevo)(?:,? | ?\( ?))?(?:(?<weekday${n}>${SPANISH_WEEKDAYS.join("|")}),? )?(?<day${n}>\d{1,2}) de (?<month${n}>${Object.keys(SPANISH_MONTHS).join("|")})(?: del? (?<year${n}>\d{4}))?(?: ?\))?`;
   const office = String.raw`(?:customer (?:service|care)|administrati(?:ve|on)|business) (?:cent(?:er|re)s?|offices?|counters?)`;
@@ -83,7 +95,19 @@ function compile() {
     ],
     change: sentence(change),
     /** Never splits a notice, as only an added part reads it. */
-    closed: sentence(String.raw`we(?: are|'re| will be) (?:only )?closed(?: only)?`),
+    closed: [
+      ...closure(lostService, "and|&|or"),
+      ...closure(closedAgency, "and|&"),
+      // The observed holiday shows which number is the month.
+      new RegExp(
+        String.raw`^(?<core>${closedAgency}) to observe (?<numericHoliday1>christmas|new year'?s)(?: day)?,? (?:on )?(?<numericMonth1>\d{1,2})/(?<numericDay1>\d{1,2})/(?<numericYear1>\d{4}|\d{2})$`,
+        "iu",
+      ),
+      new RegExp(
+        String.raw`^(?<core>we will be (?:running|operating)) [^.,;]+ on ${FIXED_HOLIDAY} and closed (?:on )?${day(1)}$`,
+        "iu",
+      ),
+    ],
     resume: [
       new RegExp(
         String.raw`^(?:(?:regular|normal|full) )?(?:bus )?service (?:will )?resumes? ${when}$`,
@@ -164,13 +188,24 @@ function fitsWeekday(named: string | undefined, day: number): boolean {
   return !weekday || weekday.startsWith(WEEKDAYS[index]!) || weekday === SPANISH_WEEKDAYS[index];
 }
 
+/** The first of two named holidays once it has passed, so the second is still read on its day. */
+function holidayJustBefore(groups: Groups, notice: Publication): number | undefined {
+  const [name, second] = [groups.named1, groups.named2 && readDay(groups, 2, notice)];
+  if (!name || !second) return undefined;
+  const [month, date] = fixedHoliday(name)!;
+  const year = new Date(second).getUTCFullYear();
+  return [year, year - 1]
+    .map((candidate) => Date.UTC(candidate, month, date))
+    .find((day) => day < second && second - day <= 7 * DAY);
+}
+
 /** A day the sentence names, undefined when its date, weekday and holiday don't agree. */
 function readDay(groups: Groups, n: number, notice: Publication): number | undefined {
   const named = groups[`named${n}`];
   if (named) return nextHoliday(named, notice.since) ?? nextHoliday(named, notice.updated);
   const numericHoliday = groups[`numericHoliday${n}`];
   if (numericHoliday) {
-    const [month, date] = fixedHoliday(numericHoliday)!;
+    const [month, date] = fixedHoliday(numericHoliday) ?? fixedHoliday(`${numericHoliday} day`)!;
     const year = Number(groups[`numericYear${n}`]);
     const day = Date.UTC(year < 100 ? 2000 + year : year, month, date);
     return month === Number(groups[`numericMonth${n}`]) - 1 &&
@@ -226,7 +261,9 @@ export function readSentence(
         kind === "spanishLoss" ? unaccented(bare) : bare,
       )?.groups;
       if (!groups) continue;
-      const first = readDay(groups, 1, notice);
+      const first =
+        readDay(groups, 1, notice) ??
+        (kind === "closed" ? holidayJustBefore(groups, notice) : undefined);
       if (first === undefined) return undefined;
       // A holiday on a weekend may be observed on another day.
       if (groups.observed && [0, 6].includes(new Date(first).getUTCDay())) return undefined;
