@@ -1,0 +1,125 @@
+{
+  "id": "green-bay-metro",
+  "name": "Green Bay Metro",
+  "serviceArea": "Green Bay, Wisconsin",
+  "brandColor": "#00573F",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wi"
+  },
+  "bounds": [
+    {
+      "minLat": 44.443,
+      "maxLat": 44.546,
+      "minLon": -88.13,
+      "maxLon": -87.92
+    }
+  ],
+  "focus": {
+    "lat": 44.51727,
+    "lon": -88.002777
+  },
+  "cityPresets": [
+    {
+      "name": "Transit Center",
+      "lat": 44.517,
+      "lon": -88.0027
+    },
+    {
+      "name": "Bay Park Transfer Point",
+      "lat": 44.485,
+      "lon": -88.068
+    },
+    {
+      "name": "UWGB Library",
+      "lat": 44.531,
+      "lon": -87.925
+    }
+  ],
+  "popularSurfaceRoutes": ["2", "10", "3", "11", "6", "1"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Green Bay Metro Transit",
+    "url": "https://www.greenbaywi.gov/231/Metro-Transit",
+    "license": "Published by Green Bay Metro through its Cadavl GTFS and GTFS-RT hosts. No explicit open-data licence or terms of use were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Green Bay Metro GTFS",
+        "url": "https://gtfs.gbm.cadavl.com/GBM/GTFS/GTFS_GBM.zip",
+        "cacheFileName": "green-bay-metro-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00573F",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gtfsrt.gbm.cadavl.com/ProfilGtfsRt2_0RSProducer-GBM/VehiclePosition.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gtfsrt.gbm.cadavl.com/ProfilGtfsRt2_0RSProducer-GBM/TripUpdate.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gtfsrt.gbm.cadavl.com/ProfilGtfsRt2_0RSProducer-GBM/Alert.pb",
+      "format": "protobuf",
+      "placeholderHeaders": ["Message"],
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.greenbaywi.gov/AlertCenter.aspx?CID=Detours-Alerts-10",
+      "noticeBlocks": {
+        "block": ".alert"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"],
+    "rules": [
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

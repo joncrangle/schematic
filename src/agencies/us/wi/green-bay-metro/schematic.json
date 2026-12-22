@@ -1,0 +1,942 @@
+{
+  "viewBoxWidth": 1600,
+  "viewBoxHeight": 1000,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Pink Line",
+      "color": "#FF33DD",
+      "points": [
+        {
+          "x": 880,
+          "y": 480
+        },
+        {
+          "x": 960,
+          "y": 560
+        },
+        {
+          "x": 960,
+          "y": 700
+        },
+        {
+          "x": 960,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Orange Line",
+      "color": "#FF8000",
+      "points": [
+        {
+          "x": 880,
+          "y": 480
+        },
+        {
+          "x": 1080,
+          "y": 480
+        },
+        {
+          "x": 1200,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Silver Line",
+      "color": "#999999",
+      "points": [
+        {
+          "x": 880,
+          "y": 480
+        },
+        {
+          "x": 880,
+          "y": 320
+        },
+        {
+          "x": 720,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Blue Line",
+      "color": "#0000FF",
+      "points": [
+        {
+          "x": 880,
+          "y": 480
+        },
+        {
+          "x": 720,
+          "y": 480
+        },
+        {
+          "x": 560,
+          "y": 320
+        },
+        {
+          "x": 400,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Yellow Line",
+      "color": "#F8FF2B",
+      "points": [
+        {
+          "x": 880,
+          "y": 480
+        },
+        {
+          "x": 960,
+          "y": 560
+        },
+        {
+          "x": 960,
+          "y": 700
+        },
+        {
+          "x": 960,
+          "y": 720
+        },
+        {
+          "x": 1080,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Red Line",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 880,
+          "y": 480
+        },
+        {
+          "x": 720,
+          "y": 480
+        },
+        {
+          "x": 520,
+          "y": 480
+        },
+        {
+          "x": 360,
+          "y": 480
+        },
+        {
+          "x": 200,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Lime Line",
+      "color": "#00FF40",
+      "points": [
+        {
+          "x": 880,
+          "y": 480
+        },
+        {
+          "x": 960,
+          "y": 480
+        },
+        {
+          "x": 1040,
+          "y": 400
+        },
+        {
+          "x": 1080,
+          "y": 400
+        },
+        {
+          "x": 1260,
+          "y": 400
+        },
+        {
+          "x": 1440,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Green Line",
+      "color": "#008000",
+      "points": [
+        {
+          "x": 880,
+          "y": 480
+        },
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 480,
+          "y": 560
+        },
+        {
+          "x": 360,
+          "y": 680
+        },
+        {
+          "x": 360,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Gold Line",
+      "color": "#EECD11",
+      "points": [
+        {
+          "x": 880,
+          "y": 480
+        },
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 680,
+          "y": 680
+        },
+        {
+          "x": 600,
+          "y": 760
+        },
+        {
+          "x": 360,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Plum Line",
+      "color": "#A319FF",
+      "points": [
+        {
+          "x": 880,
+          "y": 480
+        },
+        {
+          "x": 960,
+          "y": 560
+        },
+        {
+          "x": 1080,
+          "y": 680
+        },
+        {
+          "x": 1200,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Sky Line",
+      "color": "#00FFFF",
+      "points": [
+        {
+          "x": 880,
+          "y": 480
+        },
+        {
+          "x": 880,
+          "y": 720
+        },
+        {
+          "x": 880,
+          "y": 760
+        },
+        {
+          "x": 800,
+          "y": 840
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Transit Center",
+      "x": 880,
+      "y": 480,
+      "lines": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"],
+      "label": {
+        "x": 854,
+        "y": 448,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "nwtc",
+      "name": "NWTC",
+      "x": 200,
+      "y": 480,
+      "lines": ["6"],
+      "label": {
+        "x": 200,
+        "y": 516,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-west",
+      "name": "Walmart West Side",
+      "x": 360,
+      "y": 480,
+      "lines": ["6"],
+      "label": {
+        "x": 360,
+        "y": 516,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mason-ridge",
+      "name": "Mason & Ridge",
+      "x": 520,
+      "y": 480,
+      "lines": ["6"],
+      "label": {
+        "x": 520,
+        "y": 516,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "jefferson-crooks",
+      "name": "Jefferson & Crooks",
+      "x": 720,
+      "y": 480,
+      "lines": ["4", "6"],
+      "label": {
+        "x": 720,
+        "y": 516,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "taylor-dousman",
+      "name": "Taylor & Dousman",
+      "x": 400,
+      "y": 320,
+      "lines": ["4"],
+      "label": {
+        "x": 374,
+        "y": 320,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "locust-thomas",
+      "name": "Locust & Thomas",
+      "x": 720,
+      "y": 160,
+      "lines": ["3"],
+      "label": {
+        "x": 694,
+        "y": 160,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "uwgb",
+      "name": "UWGB Library",
+      "x": 1440,
+      "y": 400,
+      "lines": ["7"],
+      "label": {
+        "x": 1440,
+        "y": 436,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "university-elizabeth",
+      "name": "University & Elizabeth",
+      "x": 1080,
+      "y": 400,
+      "lines": ["7"],
+      "label": {
+        "x": 1080,
+        "y": 368,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "humboldt-mt-mary",
+      "name": "Humboldt & Mt Mary",
+      "x": 1260,
+      "y": 400,
+      "lines": ["7"],
+      "label": {
+        "x": 1260,
+        "y": 436,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "danz-basten",
+      "name": "Danz & Basten",
+      "x": 1200,
+      "y": 600,
+      "lines": ["2"],
+      "label": {
+        "x": 1226,
+        "y": 600,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "main-lime-kiln",
+      "name": "Main & Lime Kiln",
+      "x": 1080,
+      "y": 680,
+      "lines": ["10"],
+      "label": {
+        "x": 1106,
+        "y": 680,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-transfer-point",
+      "name": "Walmart Transfer Point C",
+      "x": 1200,
+      "y": 800,
+      "lines": ["10"],
+      "label": {
+        "x": 1226,
+        "y": 800,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mason-hartung",
+      "name": "Mason & Hartung",
+      "x": 960,
+      "y": 700,
+      "lines": ["1", "5"],
+      "label": {
+        "x": 986,
+        "y": 704,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kingston-princeton",
+      "name": "Kingston & Princeton",
+      "x": 960,
+      "y": 840,
+      "lines": ["1"],
+      "label": {
+        "x": 960,
+        "y": 876,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lime-kiln-debra",
+      "name": "Lime Kiln & Debra",
+      "x": 1080,
+      "y": 840,
+      "lines": ["5"],
+      "label": {
+        "x": 1106,
+        "y": 852,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "webster-hastings",
+      "name": "Webster & Hastings",
+      "x": 880,
+      "y": 720,
+      "lines": ["11"],
+      "label": {
+        "x": 854,
+        "y": 720,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "libal-st-joseph",
+      "name": "Libal & St Joseph",
+      "x": 800,
+      "y": 840,
+      "lines": ["11"],
+      "label": {
+        "x": 774,
+        "y": 850,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ninth-ridge",
+      "name": "9th & Ridge",
+      "x": 480,
+      "y": 560,
+      "lines": ["8"],
+      "label": {
+        "x": 480,
+        "y": 528,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lombardi",
+      "name": "Lombardi Ave",
+      "x": 680,
+      "y": 680,
+      "lines": ["9"],
+      "label": {
+        "x": 706,
+        "y": 692,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bay-park",
+      "name": "Bay Park Transfer Point A",
+      "x": 360,
+      "y": 760,
+      "lines": ["8", "9"],
+      "label": {
+        "x": 360,
+        "y": 796,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["transit-center", "mason-hartung", "kingston-princeton"],
+    "2": ["transit-center", "danz-basten"],
+    "3": ["transit-center", "locust-thomas"],
+    "4": ["transit-center", "jefferson-crooks", "taylor-dousman"],
+    "5": ["transit-center", "mason-hartung", "lime-kiln-debra"],
+    "6": ["transit-center", "jefferson-crooks", "mason-ridge", "walmart-west", "nwtc"],
+    "7": ["transit-center", "university-elizabeth", "humboldt-mt-mary", "uwgb"],
+    "8": ["transit-center", "ninth-ridge", "bay-park"],
+    "9": ["transit-center", "lombardi", "bay-park"],
+    "10": ["transit-center", "main-lime-kiln", "walmart-transfer-point"],
+    "11": ["transit-center", "webster-hastings", "libal-st-joseph"]
+  },
+  "stationAliases": {
+    "id:1:1438": "transit-center",
+    "id:1:2084": "transit-center",
+    "id:1:2090": "transit-center",
+    "id:1:2400": "transit-center",
+    "id:1:2401": "transit-center",
+    "id:1:2402": "transit-center",
+    "id:1:2403": "transit-center",
+    "id:1:2404": "transit-center",
+    "id:1:2405": "transit-center",
+    "id:1:2406": "transit-center",
+    "id:1:2407": "transit-center",
+    "id:1:2408": "transit-center",
+    "id:1:2244": "nwtc",
+    "id:1:670": "walmart-west",
+    "id:1:450": "mason-ridge",
+    "id:1:462": "mason-ridge",
+    "id:1:542": "jefferson-crooks",
+    "id:1:223": "taylor-dousman",
+    "id:1:2165": "locust-thomas",
+    "id:1:2645": "uwgb",
+    "id:1:1197": "university-elizabeth",
+    "id:1:1397": "university-elizabeth",
+    "id:1:768": "humboldt-mt-mary",
+    "id:1:1205": "danz-basten",
+    "id:1:1239": "main-lime-kiln",
+    "id:1:85": "main-lime-kiln",
+    "id:1:2469": "walmart-transfer-point",
+    "id:1:26": "mason-hartung",
+    "id:1:53": "mason-hartung",
+    "id:1:1985": "kingston-princeton",
+    "id:1:2422": "lime-kiln-debra",
+    "id:1:1821": "webster-hastings",
+    "id:1:345": "webster-hastings",
+    "id:1:261": "libal-st-joseph",
+    "id:1:1812": "ninth-ridge",
+    "id:1:876": "ninth-ridge",
+    "id:1:1804": "lombardi",
+    "id:1:1959": "bay-park"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 992,
+      "y": 770,
+      "color": "#FF33DD",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 1170,
+      "y": 530,
+      "color": "#FF8000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 850,
+      "y": 370,
+      "color": "#999999",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 480,
+      "y": 290,
+      "color": "#0000FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 1045,
+      "y": 770,
+      "color": "#F8FF2B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 280,
+      "y": 450,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 1350,
+      "y": 370,
+      "color": "#00FF40",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 390,
+      "y": 610,
+      "color": "#008000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 490,
+      "y": 790,
+      "color": "#EECD11",
+      "textColor": "#000000"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 1170,
+      "y": 740,
+      "color": "#A319FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 915,
+      "y": 800,
+      "color": "#00FFFF",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 100,
+      "maxX": 1500,
+      "minY": 80,
+      "maxY": 960
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -88.102,
+    "refLonEast": -87.925,
+    "refXWest": 200,
+    "refXEast": 1440,
+    "refLatNorth": 44.54,
+    "refLatSouth": 44.477,
+    "refYNorth": 160,
+    "refYSouth": 840
+  },
+  "stationIndex": [
+    {
+      "id": "ninth-ridge",
+      "schematicId": "ninth-ridge",
+      "name": "9th & Ridge",
+      "lat": 44.5122167,
+      "lon": -88.058083,
+      "lines": ["8"],
+      "platformIds": ["0:1812", "0:876"],
+      "departureRouteIds": ["75", "8"]
+    },
+    {
+      "id": "1:1959",
+      "schematicId": "bay-park",
+      "name": "Bay Park Transfer Point A",
+      "lat": 44.4851696,
+      "lon": -88.0677988,
+      "lines": ["8", "9"],
+      "platformIds": ["0:1959"],
+      "departureRouteIds": ["8", "9"]
+    },
+    {
+      "id": "1:1205",
+      "schematicId": "danz-basten",
+      "name": "Danz & Basten",
+      "lat": 44.5094516,
+      "lon": -87.9676493,
+      "lines": ["2"],
+      "platformIds": ["0:1205"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "1:768",
+      "schematicId": "humboldt-mt-mary",
+      "name": "Humboldt & Mt Mary",
+      "lat": 44.5115276,
+      "lon": -87.9362983,
+      "lines": ["7"],
+      "platformIds": ["0:768"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "1:542",
+      "schematicId": "jefferson-crooks",
+      "name": "Jefferson & Crooks",
+      "lat": 44.5098556,
+      "lon": -88.0158306,
+      "lines": ["4", "6"],
+      "platformIds": ["0:542"],
+      "departureRouteIds": ["4", "6"]
+    },
+    {
+      "id": "1:1985",
+      "schematicId": "kingston-princeton",
+      "name": "Kingston & Princeton",
+      "lat": 44.4809225,
+      "lon": -87.9982005,
+      "lines": ["1"],
+      "platformIds": ["0:1985"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "1:261",
+      "schematicId": "libal-st-joseph",
+      "name": "Libal & St Joseph",
+      "lat": 44.4823655,
+      "lon": -88.0128907,
+      "lines": ["11"],
+      "platformIds": ["0:261"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "lime-kiln-debra",
+      "schematicId": "lime-kiln-debra",
+      "name": "Lime Kiln & Debra",
+      "lat": 44.4849093,
+      "lon": -87.9791752,
+      "lines": ["5"],
+      "platformIds": ["0:1273", "0:2422"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "1:2165",
+      "schematicId": "locust-thomas",
+      "name": "Locust & Thomas",
+      "lat": 44.540256,
+      "lon": -88.0429133,
+      "lines": ["3"],
+      "platformIds": ["0:2165"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "1:1804",
+      "schematicId": "lombardi",
+      "name": "Lombardi Ave",
+      "lat": 44.4990455,
+      "lon": -88.0490383,
+      "lines": ["9"],
+      "platformIds": ["0:1804"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "main-lime-kiln",
+      "schematicId": "main-lime-kiln",
+      "name": "Main & Lime Kiln",
+      "lat": 44.4940835,
+      "lon": -87.9775314,
+      "lines": ["10"],
+      "platformIds": ["0:1239", "0:85"],
+      "departureRouteIds": ["10", "71"]
+    },
+    {
+      "id": "mason-hartung",
+      "schematicId": "mason-hartung",
+      "name": "Mason & Hartung",
+      "lat": 44.4986005,
+      "lon": -87.993982,
+      "lines": ["1", "5"],
+      "platformIds": ["0:26", "0:53"],
+      "departureRouteIds": ["1", "5", "71"]
+    },
+    {
+      "id": "mason-ridge",
+      "schematicId": "mason-ridge",
+      "name": "Mason & Ridge",
+      "lat": 44.5200504,
+      "lon": -88.053404,
+      "lines": ["6"],
+      "platformIds": ["0:450", "0:462"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "1:2244",
+      "schematicId": "nwtc",
+      "name": "NWTC",
+      "lat": 44.5273069,
+      "lon": -88.1018293,
+      "lines": ["6"],
+      "platformIds": ["0:2244"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "1:223",
+      "schematicId": "taylor-dousman",
+      "name": "Taylor & Dousman",
+      "lat": 44.5367896,
+      "lon": -88.0720407,
+      "lines": ["4"],
+      "platformIds": ["0:223"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "transit-center",
+      "schematicId": "transit-center",
+      "name": "Transit Center",
+      "lat": 44.51745,
+      "lon": -88.0035874,
+      "lines": ["1", "10", "11", "2", "3", "4", "5", "6", "7", "8", "9"],
+      "platformIds": [
+        "0:1438",
+        "0:2084",
+        "0:2090",
+        "0:2400",
+        "0:2401",
+        "0:2402",
+        "0:2403",
+        "0:2404",
+        "0:2405",
+        "0:2406",
+        "0:2407",
+        "0:2408"
+      ],
+      "departureRouteIds": [
+        "1",
+        "10",
+        "11",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "71",
+        "75",
+        "78",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "id": "university-elizabeth",
+      "schematicId": "university-elizabeth",
+      "name": "University & Elizabeth",
+      "lat": 44.5120186,
+      "lon": -87.9841132,
+      "lines": ["7"],
+      "platformIds": ["0:1197", "0:1397"],
+      "departureRouteIds": ["2", "7"]
+    },
+    {
+      "id": "uwgb",
+      "schematicId": "uwgb",
+      "name": "UWGB Library",
+      "lat": 44.5309258,
+      "lon": -87.9247543,
+      "lines": ["7"],
+      "platformIds": ["0:2645", "0:780"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "1:2469",
+      "schematicId": "walmart-transfer-point",
+      "name": "Walmart Transfer Point C",
+      "lat": 44.4771544,
+      "lon": -87.971736,
+      "lines": ["10"],
+      "platformIds": ["0:2469"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "1:670",
+      "schematicId": "walmart-west",
+      "name": "Walmart West Side",
+      "lat": 44.5249741,
+      "lon": -88.0916246,
+      "lines": ["6"],
+      "platformIds": ["0:670"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "webster-hastings",
+      "schematicId": "webster-hastings",
+      "name": "Webster & Hastings",
+      "lat": 44.530207,
+      "lon": -88.0731579,
+      "lines": ["11"],
+      "platformIds": ["0:1821", "0:345"],
+      "departureRouteIds": ["11", "78"]
+    }
+  ]
+}

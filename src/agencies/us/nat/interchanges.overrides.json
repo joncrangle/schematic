@@ -916,6 +916,21 @@
           "stationName": "Indio"
         }
       ]
+    },
+    {
+      "id": "flixbus-us-valley-metro-roanoke-roanoke",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Roanoke Bus Stop",
+          "feedStopIds": ["7c194093-3b58-4d4b-a65b-13691cd30bb9"]
+        },
+        {
+          "agencyId": "valley-metro-roanoke",
+          "stationId": "third-street-station",
+          "stationName": "3rd Street Station"
+        }
+      ]
     }
   ],
   "exclusions": [

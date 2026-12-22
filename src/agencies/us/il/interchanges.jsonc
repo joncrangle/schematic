@@ -19,5 +19,101 @@
         ]
       }
     ]
+  },
+  {
+    "id": "madison-county-transit-metro-stl-8thpine",
+    "endpoints": [
+      {
+        "agencyId": "madison-county-transit",
+        "stationName": "8th St & Pine St SW",
+        "feedStopIds": [
+          "9953893",
+          "9953894",
+          "9953895",
+          "9953896",
+          "9955604",
+          "9955605",
+          "9955606",
+          "9955607"
+        ]
+      },
+      {
+        "agencyId": "metro-stl",
+        "stationName": "8th & Pine",
+        "stationId": "8th-pine"
+      }
+    ]
+  },
+  {
+    "id": "madison-county-transit-metro-stl-collinsville",
+    "endpoints": [
+      {
+        "agencyId": "madison-county-transit",
+        "stationName": "Collinsville Station",
+        "stationId": "collinsville"
+      },
+      {
+        "agencyId": "metro-stl",
+        "stationName": "MADISON COUNTY TRANSIT CTR",
+        "feedStopIds": [
+          "13932"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "madison-county-transit-metro-stl-conventioncenter",
+    "endpoints": [
+      {
+        "agencyId": "madison-county-transit",
+        "stationName": "Washington Ave & 6th St SW",
+        "feedStopIds": [
+          "9953897",
+          "9955600",
+          "9955601",
+          "9955602",
+          "9955603"
+        ]
+      },
+      {
+        "agencyId": "metro-stl",
+        "stationName": "Convention Center",
+        "stationId": "convention-center"
+      }
+    ]
+  },
+  {
+    "id": "madison-county-transit-metro-stl-emersonparkmetrolink",
+    "endpoints": [
+      {
+        "agencyId": "madison-county-transit",
+        "stationName": "Emerson Park MetroLink",
+        "stationId": "emerson-park",
+        "feedStopIds": [
+          "9952960",
+          "9954352",
+          "9985391"
+        ]
+      },
+      {
+        "agencyId": "metro-stl",
+        "stationName": "Emerson Park",
+        "stationId": "emerson-park",
+        "feedStopIds": [
+          "10599",
+          "12702"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "metro-stl": {
+        "dx": 0,
+        "dy": -36
+      },
+      "madison-county-transit": {
+        "dx": 0,
+        "dy": -36
+      }
+    }
   }
 ]

@@ -1004,6 +1004,29 @@
       },
       "tripBuckets": 2
     },
+    "green-bay-metro": {
+      "sourceHash": "3cd98521f5b29bd7214819ce41ddd0aa7f1348de22810ad7675b60a99160659c",
+      "generation": "e5a4693ecd0c86ca20d5dd922f47a329d2080b141ea670bea05b4977357537e7",
+      "trips": {
+        "0": {
+          "hash": "4e27146da9358e16d23ff000c2b6bf37d8daf12c3f51e2818d2d1b72d6e43712",
+          "bytes": 49647
+        },
+        "1": {
+          "hash": "719c8806e874df0cf9f8ccdfe2251a823846f7e5232eb066e29cd38089f68501",
+          "bytes": 49804
+        },
+        "2": {
+          "hash": "9d93f37cf1c64993409e1bd947a3a6242f46c696b4e31fe2d66c9785d01346c6",
+          "bytes": 49806
+        },
+        "3": {
+          "hash": "820019b64f8ccc58de8c122c149a162061c5825ef16b6ea3505fecc4dde21299",
+          "bytes": 49446
+        }
+      },
+      "tripBuckets": 4
+    },
     "greensboro-transit": {
       "sourceHash": "5fd3ba3b44cec26c516bb65d5d3c312101d8ea6d8ecc35e289b2ac397468e8cc",
       "generation": "b5e1a7b9ad59ec045cda59d3c294a3abd112727339e21db98a44c503df007527",
@@ -1713,18 +1736,11 @@
     },
     "montebello-bus-lines": {
       "sourceHash": "f10f3f5ff954f459a75eadc94d9d88ac370c7813958f5af02ed0c269c389e3fb",
-      "generation": "c6091ecd64250145851415c2de11027d8e3446e25c12a7111cee0adb31104018",
+      "generation": "109e0b1a1994173c123819c16d1be1b09448592eaa8012870946702f65efdd90",
       "scope": {
         "hash": "f589642c3efd09a012fccd0352528edb9a4f78338c53a56e7e299606838a7fcd",
         "bytes": 13765
-      },
-      "trips": {
-        "0": {
-          "hash": "60a8fb24f6d8993c8a6f979e44d592aa4ae5297768d867bd237a0ea887f37d5f",
-          "bytes": 13176
-        }
-      },
-      "tripBuckets": 1
+      }
     },
     "monterey-salinas-transit": {
       "sourceHash": "e9ad71aa1948255ea9dd6bc4d4d0eec9a7037edb704d2bd039abb85966c8d6d5",
@@ -3312,6 +3328,17 @@
         "0": {
           "hash": "b21a1e7414ae5a23a247e41538da83337df902af41443bc71198b8ab4fcc3dd6",
           "bytes": 7724
+        }
+      },
+      "tripBuckets": 1
+    },
+    "valley-metro-roanoke": {
+      "sourceHash": "80c97243184923822630f04445f4ed38dcfd603fa0fb54761913192c9ff17574",
+      "generation": "679e096996919d3d0417790dcb3b0bb1bef523da39dd865adb59239945417b2d",
+      "trips": {
+        "0": {
+          "hash": "fbd2913dd2e77b117f2210116afd7803c378af7bf51612888c290d8143084f2a",
+          "bytes": 5560
         }
       },
       "tripBuckets": 1

@@ -64,6 +64,8 @@ import tcatManifestRaw from "./us/ny/tcat/manifest.json";
 import tcatSchematicRaw from "./us/ny/tcat/schematic.json";
 import indygoManifestRaw from "./us/in/indygo/manifest.json";
 import indygoSchematicRaw from "./us/in/indygo/schematic.json";
+import valleyMetroRoanokeManifestRaw from "./us/va/valley-metro-roanoke/manifest.json";
+import valleyMetroRoanokeSchematicRaw from "./us/va/valley-metro-roanoke/schematic.json";
 import palmettoBreezeManifestRaw from "./us/sc/palmetto-breeze/manifest.json";
 import palmettoBreezeSchematicRaw from "./us/sc/palmetto-breeze/schematic.json";
 import cartaManifestRaw from "./us/sc/carta/manifest.json";
@@ -544,6 +546,8 @@ import citylinkEdmondManifestRaw from "./us/ok/citylink-edmond/manifest.json";
 import citylinkEdmondSchematicRaw from "./us/ok/citylink-edmond/schematic.json";
 import harfordTransitLinkManifestRaw from "./us/md/harford-transit-link/manifest.json";
 import harfordTransitLinkSchematicRaw from "./us/md/harford-transit-link/schematic.json";
+import greenBayMetroManifestRaw from "./us/wi/green-bay-metro/manifest.json";
+import greenBayMetroSchematicRaw from "./us/wi/green-bay-metro/schematic.json";
 import williamsburgWataManifestRaw from "./us/va/williamsburg-wata/manifest.json";
 import williamsburgWataSchematicRaw from "./us/va/williamsburg-wata/schematic.json";
 import anneArundelTransitManifestRaw from "./us/md/anne-arundel-transit/manifest.json";
@@ -866,6 +870,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(rockRegionMetroManifestRaw, rockRegionMetroSchematicRaw),
   lazyDefinition(citylinkEdmondManifestRaw, citylinkEdmondSchematicRaw),
   lazyDefinition(harfordTransitLinkManifestRaw, harfordTransitLinkSchematicRaw),
+  lazyDefinition(greenBayMetroManifestRaw, greenBayMetroSchematicRaw),
   lazyDefinition(williamsburgWataManifestRaw, williamsburgWataSchematicRaw),
   lazyDefinition(anneArundelTransitManifestRaw, anneArundelTransitSchematicRaw),
   lazyDefinition(shoreTransitManifestRaw, shoreTransitSchematicRaw),
@@ -907,4 +912,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(kauaiBusManifestRaw, kauaiBusSchematicRaw),
   lazyDefinition(tcatManifestRaw, tcatSchematicRaw),
   lazyDefinition(indygoManifestRaw, indygoSchematicRaw),
+  lazyDefinition(valleyMetroRoanokeManifestRaw, valleyMetroRoanokeSchematicRaw),
 ];
