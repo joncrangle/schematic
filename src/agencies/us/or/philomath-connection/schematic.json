@@ -158,8 +158,8 @@
       "id": "-314",
       "schematicId": "downtown-transit-center",
       "name": "Downtown Transit Center",
-      "lat": 44.564985,
-      "lon": -123.264056,
+      "lat": 44.564963,
+      "lon": -123.264116,
       "lines": ["PC"],
       "platformIds": ["314", "418"],
       "departureRouteIds": ["PC"]

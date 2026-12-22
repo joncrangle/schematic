@@ -964,12 +964,12 @@
       "tripBuckets": 1
     },
     "iowa-city-transit": {
-      "sourceHash": "d02c40625242d289c2e481cdd3f328308c6c88eb6261f2a4dd7ed3b604fce597",
-      "generation": "0ac6dc984e2cb66e87cb1f7f3afced6f75e84736ab08eebed553f968eb6899d6",
+      "sourceHash": "9d874b42434b7524c834215df9b3b76eb1cc8b20e5d386aa5cc5b36547bf4c13",
+      "generation": "4d949c43bbfc41fc305d46d86c60a720a0c7b674ba7b12275e011ab9209d1195",
       "trips": {
         "0": {
-          "hash": "2d387991d476da971c9b8177266f0f0801e6c289c2b32469723a3a6bb8d1d8a0",
-          "bytes": 25394
+          "hash": "799f51b51fbf3e03c67ad03caa5e2c69b55e7316d2d170b4ba2f991f59cb0b8c",
+          "bytes": 20462
         }
       },
       "tripBuckets": 1
