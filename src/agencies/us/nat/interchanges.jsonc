@@ -2991,6 +2991,23 @@
     }
   },
   {
+    "id": "amtrak-soltrans-suisunfairfield",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Suisun-Fairfield",
+        "feedStopIds": [
+          "SUI"
+        ]
+      },
+      {
+        "agencyId": "soltrans",
+        "stationName": "Suisun-Fairfield Amtrak",
+        "stationId": "suisun-fairfield"
+      }
+    ]
+  },
+  {
     "id": "amtrak-south-bend-transpo-elkhartamtrak",
     "endpoints": [
       {

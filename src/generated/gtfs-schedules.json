@@ -3458,6 +3458,57 @@
         ]
       }
     },
+    "soltrans": {
+      "sourceHash": "07d936a6c0ed1f9bb16958a2a43f3c4c9bbfb91cd011aac3ae81e93a1d56c5fe",
+      "serviceDates": {
+        "from": "20260901",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "1fe3a4f243d84677fdcfd5c5964ce79f8d1d7cb8e3a972b8ef0f5cb90b5eefe2",
+          "bytes": 49784
+        }
+      ],
+      "routes": {
+        "3": [
+          0
+        ],
+        "4": [
+          0
+        ],
+        "6": [
+          0
+        ],
+        "40": [
+          0
+        ],
+        "60": [
+          0
+        ],
+        "70": [
+          0
+        ],
+        "82": [
+          0
+        ],
+        "90": [
+          0
+        ],
+        "1A": [
+          0
+        ],
+        "1B": [
+          0
+        ],
+        "7A": [
+          0
+        ],
+        "7B": [
+          0
+        ]
+      }
+    },
     "stanislaus-regional-transit": {
       "sourceHash": "d937999782f1a49457ecf0928747f865285f8b858f91b98592c7bee2e107af08",
       "serviceDates": {
