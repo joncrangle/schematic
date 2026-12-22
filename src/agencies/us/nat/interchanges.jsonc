@@ -2453,6 +2453,23 @@
     ]
   },
   {
+    "id": "chapel-hill-transit-flixbus-us-eubanks-park-and-ride",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Chapel Hill, NC",
+        "feedStopIds": [
+          "461b90c4-47ed-4e2a-ba4f-f403a79fb5af"
+        ]
+      },
+      {
+        "agencyId": "chapel-hill-transit",
+        "stationName": "Eubanks Park & Ride",
+        "stationId": "eubanks-park-and-ride"
+      }
+    ]
+  },
+  {
     "id": "fairfax-connector-flixbus-us-springfield",
     "endpoints": [
       {
