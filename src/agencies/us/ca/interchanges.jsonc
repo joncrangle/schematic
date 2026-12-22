@@ -275,6 +275,58 @@
     ]
   },
   {
+    "id": "calabasas-transit-ladot-agouraroadmetro",
+    "endpoints": [
+      {
+        "agencyId": "calabasas-transit",
+        "stationName": "Agoura Road Metro",
+        "stationId": "metro"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Las Virgenes Rd & 101 Fwy (Westbound)",
+        "feedStopIds": [
+          "414175",
+          "423995"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "calabasas-transit-ladot-cityhall",
+    "endpoints": [
+      {
+        "agencyId": "calabasas-transit",
+        "stationName": "City Hall",
+        "stationId": "city-hall"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Parkway Calabasas & Calabasas Rd (Westbound)",
+        "feedStopIds": [
+          "423994"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "calabasas-transit-ladot-parkvillegrapearbor",
+    "endpoints": [
+      {
+        "agencyId": "calabasas-transit",
+        "stationName": "Parkville & Grape Arbor",
+        "stationId": "parkville"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "101 Fwy & Lost Hills Rd (Westbound)",
+        "feedStopIds": [
+          "485274"
+        ]
+      }
+    ]
+  },
+  {
     "id": "caltrain-monterey-salinas-transit-gilroy",
     "endpoints": [
       {
@@ -630,7 +682,148 @@
     ]
   },
   {
-    "id": "culver-citybus-torrance-transit-laxmetrotransitcenter",
+    "id": "culver-citybus-ladot-centurycity",
+    "endpoints": [
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Century City",
+        "stationId": "century-city"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Century Park W and Constellation Blvd",
+        "feedStopIds": [
+          "3759622"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "culver-citybus-ladot-culvercity-10b57007d709",
+    "endpoints": [
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Culver City Station",
+        "stationId": "culver-city-station"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Washington Blvd & National Blvd (Southbound)",
+        "feedStopIds": [
+          "486072",
+          "486080"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "culver-citybus-ladot-culvercity-d9767656d996",
+    "endpoints": [
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Culver City Station",
+        "stationId": "culver-city-station"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Washington Blvd & Higuera St (Northbound)",
+        "feedStopIds": [
+          "486071",
+          "486081"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "culver-citybus-ladot-culversepulveda",
+    "endpoints": [
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Culver & Sepulveda",
+        "stationId": "culver-sepulveda"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Culver Blvd & Sepulveda Blvd (Northbound)",
+        "feedStopIds": [
+          "486063",
+          "486088"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "culver-citybus-ladot-downtownculvercity-0ba43adc49d8",
+    "endpoints": [
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Downtown Culver City",
+        "stationId": "downtown-culver-city"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Culver Blvd & Washington Blvd (Eastbound)",
+        "feedStopIds": [
+          "3482845"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "culver-citybus-ladot-downtownculvercity-c6d6fa408094",
+    "endpoints": [
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Downtown Culver City",
+        "stationId": "downtown-culver-city"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Culver Blvd & Lafayette Pl (Northbound)",
+        "feedStopIds": [
+          "486070"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "culver-citybus-ladot-fairfaxwashington",
+    "endpoints": [
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Fairfax & Washington",
+        "stationId": "fairfax-washington"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Washington Blvd & Fairfax Ave (Westbound)",
+        "feedStopIds": [
+          "424393",
+          "424401"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "culver-citybus-ladot-jeffersoneaway",
+    "endpoints": [
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Jefferson & E.A. Way",
+        "stationId": "jefferson-ea-way"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Playa Vista Dr & Jefferson Blvd (Southbound)",
+        "feedStopIds": [
+          "4595764",
+          "4680486"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "culver-citybus-ladot-torrance-transit-laxmetrotransitcenter",
     "endpoints": [
       {
         "agencyId": "culver-citybus",
@@ -641,6 +834,14 @@
           "735",
           "736",
           "737"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Aviation Blvd and W Arbor Vitae St (Southbound)",
+        "feedStopIds": [
+          "11746700",
+          "11746702"
         ]
       },
       {
@@ -659,6 +860,52 @@
         "dy": 0
       }
     }
+  },
+  {
+    "id": "culver-citybus-ladot-ucla-bruinbus-westwoodkinross",
+    "endpoints": [
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Westwood Blvd/Weyburn Ave",
+        "feedStopIds": [
+          "613",
+          "617",
+          "711",
+          "713"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Westwood Blvd & Weyburn Ave (Northbound)",
+        "feedStopIds": [
+          "485182",
+          "485201"
+        ]
+      },
+      {
+        "agencyId": "ucla-bruinbus",
+        "stationName": "Westwood/Kinross",
+        "stationId": "westwood-kinross"
+      }
+    ]
+  },
+  {
+    "id": "culver-citybus-ladot-westwoodpico",
+    "endpoints": [
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "Westwood & Pico",
+        "stationId": "westwood-pico"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Overland Ave & Pico Blvd (Southbound)",
+        "feedStopIds": [
+          "432144",
+          "432151"
+        ]
+      }
+    ]
   },
   {
     "id": "culver-citybus-ucla-bruinbus-gateway-plaza",
@@ -720,6 +967,684 @@
         "feedStopIds": [
           "daa4c43f-1db5-4dab-bd2b-57ed621766f6"
         ]
+      }
+    ]
+  },
+  {
+    "id": "ladot-torrance-transit-centrallibrary-19916a8ebd9e",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Central Library",
+        "stationId": "central-library"
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Grand Av at 5th St",
+        "feedStopIds": [
+          "878"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ladot-torrance-transit-centrallibrary-a6710c46b2ad",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Central Library",
+        "stationId": "central-library"
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "6th St at Flower St",
+        "feedStopIds": [
+          "876"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ladot-torrance-transit-centrallibrary-a7306decb91a",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Central Library",
+        "stationId": "central-library"
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Olive St at 5th St",
+        "feedStopIds": [
+          "381"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ladot-torrance-transit-cityhall-247d8cfc454d",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "City Hall",
+        "stationId": "civic-center"
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Spring St at 1st St",
+        "feedStopIds": [
+          "384"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ladot-torrance-transit-cityhall-2988840e7fc9",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "City Hall",
+        "stationId": "civic-center"
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Spring St at 1st St",
+        "feedStopIds": [
+          "390"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ladot-torrance-transit-cryptocomarena-8ce1a123eec9",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Crypto.com Arena",
+        "stationId": "pico-crypto"
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Flower St at Olympic Bl",
+        "feedStopIds": [
+          "379",
+          "395"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ladot-torrance-transit-cryptocomarena-96a640243d2a",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Crypto.com Arena",
+        "stationId": "pico-crypto"
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Figueroa St at Pico Bl",
+        "feedStopIds": [
+          "378",
+          "872"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ladot-torrance-transit-grandave23rdst",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Grand Ave & 23rd St",
+        "stationId": "grand-23rd"
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Flower St at 23rd St",
+        "feedStopIds": [
+          "875"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ladot-torrance-transit-uscexpositionpark",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "USC Exposition Park",
+        "stationId": "usc"
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Harbor Transitway at 37th St/USC",
+        "feedStopIds": [
+          "374",
+          "400"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ladot-pasadena-transit-highlandpark",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Ave. 57 & Marmion Wy. (Eastbound)",
+        "feedStopIds": [
+          "303139",
+          "303140",
+          "303141",
+          "303262",
+          "303263",
+          "303264",
+          "303265"
+        ]
+      },
+      {
+        "agencyId": "pasadena-transit",
+        "stationName": "Highland Park",
+        "stationId": "highland-park"
+      }
+    ]
+  },
+  {
+    "id": "ladot-pasadena-transit-lakecolorado-2b963a48859f",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Lake Ave & Colorado Blvd (Northbound)",
+        "feedStopIds": [
+          "485137"
+        ]
+      },
+      {
+        "agencyId": "pasadena-transit",
+        "stationName": "Lake & Colorado",
+        "stationId": "lake-colorado"
+      }
+    ]
+  },
+  {
+    "id": "ladot-pasadena-transit-lakecolorado-567b7e8f23cb",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Lake Ave & Colorado Blvd (Southbound)",
+        "feedStopIds": [
+          "485136",
+          "485140",
+          "485141",
+          "511196"
+        ]
+      },
+      {
+        "agencyId": "pasadena-transit",
+        "stationName": "Lake & Colorado",
+        "stationId": "lake-colorado"
+      }
+    ]
+  },
+  {
+    "id": "ladot-pasadena-transit-memorialpark",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Walnut St & Raymond Ave (Westbound)",
+        "feedStopIds": [
+          "485133",
+          "485144"
+        ]
+      },
+      {
+        "agencyId": "pasadena-transit",
+        "stationName": "Memorial Park Station",
+        "stationId": "memorial-park"
+      }
+    ]
+  },
+  {
+    "id": "ladot-pasadena-transit-villalake",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Lake Metro Station (Departing)",
+        "feedStopIds": [
+          "414305",
+          "424008"
+        ]
+      },
+      {
+        "agencyId": "pasadena-transit",
+        "stationName": "Villa & Lake",
+        "stationId": "villa-lake"
+      }
+    ]
+  },
+  {
+    "id": "ladot-pasadena-transit-yorkavenue64-4c84b1850246",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Figueroa & York Blvd (Eastbound)",
+        "feedStopIds": [
+          "303145",
+          "303259"
+        ]
+      },
+      {
+        "agencyId": "pasadena-transit",
+        "stationName": "York & Avenue 64",
+        "stationId": "york-avenue-64"
+      }
+    ]
+  },
+  {
+    "id": "ladot-pasadena-transit-yorkavenue64-dc1876518838",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Ave. 64 & York Blvd. (Westbound)",
+        "feedStopIds": [
+          "1522068",
+          "303150",
+          "303151",
+          "303152",
+          "303252",
+          "303254",
+          "303255"
+        ]
+      },
+      {
+        "agencyId": "pasadena-transit",
+        "stationName": "York & Avenue 64",
+        "stationId": "york-avenue-64"
+      }
+    ]
+  },
+  {
+    "id": "ladot-torrance-transit-aviationimperial-29bf79e79c1c",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Imperial Hwy & Aviation Blvd Park and Ride (Eastbound)",
+        "feedStopIds": [
+          "426249",
+          "4667726"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Aviation/Imperial Station",
+        "stationId": "aviation-imperial"
+      }
+    ]
+  },
+  {
+    "id": "ladot-torrance-transit-aviationimperial-452d8d4f0d60",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Aviation/LAX Station",
+        "feedStopIds": [
+          "3781268",
+          "4668085"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Aviation/Imperial Station",
+        "stationId": "aviation-imperial"
+      }
+    ]
+  },
+  {
+    "id": "ladot-torrance-transit-aviationimperial-726b7193bab4",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Imperial Hwy & Aviation Blvd Park and Ride (Westbound)",
+        "feedStopIds": [
+          "426254"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Aviation/Imperial Station",
+        "stationId": "aviation-imperial"
+      }
+    ]
+  },
+  {
+    "id": "ladot-torrance-transit-chinatown",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Chinatown",
+        "stationId": "chinatown",
+        "feedStopIds": [
+          "305756",
+          "305757",
+          "305759",
+          "4896806",
+          "4896811",
+          "4896813",
+          "4896829"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Main & Alpine",
+        "stationId": "main-alpine"
+      }
+    ],
+    "badgeOffsets": {
+      "ladot": {
+        "dx": 0,
+        "dy": -28
+      },
+      "torrance-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "ladot-torrance-transit-flower7thst-18a90aac0718",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Flower St & 7th St (Westbound)",
+        "feedStopIds": [
+          "424005",
+          "424400",
+          "426258",
+          "427735",
+          "427738",
+          "4668079",
+          "468994",
+          "468995",
+          "469005",
+          "485259",
+          "486203",
+          "4896694",
+          "4896830",
+          "4896854",
+          "6723392",
+          "6723469"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Flower & 7th St",
+        "stationId": "flower-7th"
+      }
+    ]
+  },
+  {
+    "id": "ladot-torrance-transit-flower7thst-e498b4cacce4",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Figueroa St & 7th St",
+        "feedStopIds": [
+          "422300",
+          "424395",
+          "433871",
+          "4667732",
+          "468996",
+          "485264",
+          "485265",
+          "486194",
+          "4896692",
+          "4896846",
+          "4896894",
+          "6723393",
+          "6723468"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Flower & 7th St",
+        "stationId": "flower-7th"
+      }
+    ]
+  },
+  {
+    "id": "ladot-torrance-transit-grandave1stst",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Grand Ave & 1st St",
+        "stationId": "music-center"
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "1st St at Hill St",
+        "feedStopIds": [
+          "382",
+          "383",
+          "391"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ladot-torrance-transit-harborfreeway",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Harbor/Century Transitway Station (Northbound)",
+        "feedStopIds": [
+          "433064",
+          "433065"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Harbor Freeway Station",
+        "stationId": "harbor-freeway"
+      }
+    ]
+  },
+  {
+    "id": "ladot-torrance-transit-pchavalon-3a0fd5a2bd2f",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Pacific Coast Hwy & Avalon Blvd (Eastbound)",
+        "feedStopIds": [
+          "355059",
+          "355068",
+          "355196",
+          "355201"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "PCH & Avalon",
+        "stationId": "pch-avalon"
+      }
+    ]
+  },
+  {
+    "id": "ladot-torrance-transit-pchavalon-f087c8764694",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Avalon Blvd & M St (Northbound)",
+        "feedStopIds": [
+          "355183"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "PCH & Avalon",
+        "stationId": "pch-avalon"
+      }
+    ]
+  },
+  {
+    "id": "ladot-torrance-transit-pchcrenshaw-e3a14e1c7f97",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Pacific Coast Hwy & Crenshaw Blvd (Eastbound)",
+        "feedStopIds": [
+          "486147"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "PCH & Crenshaw",
+        "stationId": "pch-crenshaw"
+      }
+    ]
+  },
+  {
+    "id": "ladot-torrance-transit-pchcrenshaw-e4944325e056",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Pacific Coast Hwy & Crenshaw Blvd (Westbound)",
+        "feedStopIds": [
+          "486172"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "PCH & Crenshaw",
+        "stationId": "pch-crenshaw"
+      }
+    ]
+  },
+  {
+    "id": "ladot-torrance-transit-pchhawthorne-6c9c1ba029aa",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Pacific Coast Hwy & Madison St (Eastbound)",
+        "feedStopIds": [
+          "486145",
+          "486174"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "PCH & Hawthorne",
+        "stationId": "pch-hawthorne"
+      }
+    ]
+  },
+  {
+    "id": "ladot-torrance-transit-pchhawthorne-f2843bd104c3",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Hawthorne Blvd & Pacific Coast Hwy (Southbound)",
+        "feedStopIds": [
+          "433061",
+          "433068"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "PCH & Hawthorne",
+        "stationId": "pch-hawthorne"
+      }
+    ]
+  },
+  {
+    "id": "ladot-torrance-transit-redondobeachpier",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Catalina Ave & Garnet St (Southbound)",
+        "feedStopIds": [
+          "486124"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Redondo Beach Pier",
+        "stationId": "redondo-pier"
+      }
+    ]
+  },
+  {
+    "id": "ladot-torrance-transit-torrancebroadway",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Catalina Ave & Torrance Blvd (Northbound)",
+        "feedStopIds": [
+          "469211",
+          "469212",
+          "486125"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Torrance & Broadway",
+        "stationId": "torrance-broadway"
+      }
+    ]
+  },
+  {
+    "id": "ladot-west-hollywood-cityline-cedarssinai",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Gracie Allen & George Burns (Eastbound)",
+        "feedStopIds": [
+          "295975",
+          "298860"
+        ]
+      },
+      {
+        "agencyId": "west-hollywood-cityline",
+        "stationName": "Cedars-Sinai",
+        "stationId": "cedars-sinai"
+      }
+    ]
+  },
+  {
+    "id": "ladot-west-hollywood-cityline-hollywoodhighland",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Highland & Hollywood Blvd.",
+        "feedStopIds": [
+          "303330",
+          "304779",
+          "304789",
+          "304799"
+        ]
+      },
+      {
+        "agencyId": "west-hollywood-cityline",
+        "stationName": "Hollywood/Highland",
+        "stationId": "hollywood-highland"
+      }
+    ]
+  },
+  {
+    "id": "ladot-west-hollywood-cityline-sanvicentebeverly",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Beverly Blvd & San Vicente (Eastbound)",
+        "feedStopIds": [
+          "298861",
+          "298862",
+          "298908"
+        ]
+      },
+      {
+        "agencyId": "west-hollywood-cityline",
+        "stationName": "San Vicente/Beverly",
+        "stationId": "san-vicente-beverly"
       }
     ]
   },

@@ -1232,6 +1232,21 @@
       },
       "tripBuckets": 1
     },
+    "ladot": {
+      "sourceHash": "e4493d38c0be2ee0fce3fa317098112594c7cae361f70306606c60b0d7d5d1ec",
+      "generation": "e365420389882ded92f016ca70684f864c5138ac00009eb9c0704bf8358bfeb5",
+      "trips": {
+        "0": {
+          "hash": "7dd3eed74f2e84a6eddb95d370487b75eb57b74ed8774446a3bd0ee893c18a44",
+          "bytes": 53753
+        },
+        "1": {
+          "hash": "0c631b15e9f495789da5930095802433fbf5902c030b753d5ccd193dbdff4520",
+          "bytes": 55914
+        }
+      },
+      "tripBuckets": 2
+    },
     "lafayette-transit": {
       "sourceHash": "54ee78fb845f9cfc6530c37e4b5ddc99c325b9c8be0ed0020ae0e66be1a958ff",
       "generation": "10fd02ed14cf907028468fc0bdacb32e5df3bf65565bb6836b512674b9f1c1a8",
