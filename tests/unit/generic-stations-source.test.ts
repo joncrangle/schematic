@@ -258,6 +258,52 @@ it("keeps inverted north-south IDs aligned with fallback labels in station depar
   ]);
 });
 
+it("keeps the last trains, marked stale, when a feed that must list trips turns up empty", async () => {
+  vi.useFakeTimers();
+  try {
+    const now = 1_700_000_000_000;
+    vi.setSystemTime(now);
+    const good = buildTripFeedBytes();
+    let body = good;
+    const source = createGenericStationsSource({
+      agencyId: "flapping-agency",
+      stations: [unionStation],
+      feeds: [
+        {
+          kind: "station_trip_updates",
+          url: "https://example.test/flapping",
+          format: "protobuf",
+          emptyTripUpdates: "error",
+        },
+      ],
+      fetch: vi.fn(async () => new Response(new Uint8Array(body))) as typeof fetch,
+      now: Date.now,
+      routeType: "subway",
+    });
+    const read = async () => {
+      const result = Effect.runPromise(source.fetchByIds({ stationIds: [unionStation.id] }));
+      await vi.advanceTimersByTimeAsync(1_000);
+      return (await result)[0]!;
+    };
+
+    const before = await read();
+    expect(before.arrivalsStale).toBeUndefined();
+    expect(before.arrivals).toHaveLength(1);
+
+    body = encodeFeedHeader(1_700_000_000);
+    await vi.advanceTimersByTimeAsync(STATION_FEED_CACHE_TTL_MS);
+    const during = await read();
+    expect(during.arrivals).toEqual(before.arrivals);
+    expect(during.arrivalsStale).toBe(true);
+
+    body = good;
+    await vi.advanceTimersByTimeAsync(STATION_FEED_FAILURE_TTL_MS);
+    expect((await read()).arrivalsStale).toBeUndefined();
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
 it("never turns a bare direction index into a compass word on a station board", async () => {
   const now = 1_700_000_000_000;
   const station = { ...unionStation, id: "LOOP", lines: ["7"], platformIds: ["loop-bay"] };
