@@ -70,6 +70,41 @@
       ]
     },
     {
+      "id": "flixbus-us-lanta-lvia",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Lehigh Valley International Airport",
+          "feedStopIds": ["419bac14-8fb3-4b21-8617-a429057b8994"]
+        },
+        {
+          "agencyId": "lanta",
+          "stationName": "LVIA - Airport Transit Center",
+          "feedStopIds": ["1006"]
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-lanta-williampenn",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "William Penn Park and Ride (Easton/Bethlehem)",
+          "feedStopIds": ["345e30de-3ba8-4c74-b15f-3a2d55fad9e0"]
+        },
+        {
+          "agencyId": "lanta",
+          "stationName": "William Penn P&R EB",
+          "feedStopIds": ["1456"]
+        },
+        {
+          "agencyId": "lanta",
+          "stationName": "William Penn P&R WB",
+          "feedStopIds": ["1493"]
+        }
+      ]
+    },
+    {
       "id": "camtran-flixbus-us-ebensburg",
       "endpoints": [
         {
