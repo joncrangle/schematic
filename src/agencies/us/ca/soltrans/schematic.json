@@ -1,0 +1,698 @@
+{
+  "viewBoxWidth": 1650,
+  "viewBoxHeight": 1320,
+  "lines": [
+    {
+      "id": "1A",
+      "name": "West Clockwise",
+      "color": "#592E91",
+      "points": [
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 440,
+          "y": 800
+        },
+        {
+          "x": 440,
+          "y": 460
+        },
+        {
+          "x": 540,
+          "y": 460
+        },
+        {
+          "x": 540,
+          "y": 740
+        },
+        {
+          "x": 600,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "South Vallejo",
+      "color": "#50A140",
+      "points": [
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 780,
+          "y": 800
+        },
+        {
+          "x": 860,
+          "y": 720
+        },
+        {
+          "x": 860,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "7A",
+      "name": "Clockwise",
+      "color": "#004D91",
+      "points": [
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 780,
+          "y": 620
+        },
+        {
+          "x": 860,
+          "y": 700
+        },
+        {
+          "x": 640,
+          "y": 700
+        },
+        {
+          "x": 600,
+          "y": 740
+        },
+        {
+          "x": 600,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "70",
+      "name": "Benicia Concord",
+      "color": "#FDB415",
+      "points": [
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 700,
+          "y": 900
+        },
+        {
+          "x": 960,
+          "y": 900
+        },
+        {
+          "x": 1100,
+          "y": 1040
+        }
+      ]
+    },
+    {
+      "id": "82",
+      "name": "SF Express",
+      "color": "#F47B20",
+      "points": [
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 700,
+          "y": 900
+        },
+        {
+          "x": 600,
+          "y": 1000
+        },
+        {
+          "x": 480,
+          "y": 1120
+        },
+        {
+          "x": 480,
+          "y": 1220
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "name": "Solano Concord",
+      "color": "#00857C",
+      "points": [
+        {
+          "x": 1390,
+          "y": 110
+        },
+        {
+          "x": 1130,
+          "y": 370
+        },
+        {
+          "x": 900,
+          "y": 370
+        },
+        {
+          "x": 1040,
+          "y": 510
+        },
+        {
+          "x": 1040,
+          "y": 940
+        },
+        {
+          "x": 1100,
+          "y": 1000
+        },
+        {
+          "x": 1100,
+          "y": 1040
+        }
+      ]
+    },
+    {
+      "id": "60",
+      "name": "Solano El Cerrito del Norte",
+      "color": "#D63029",
+      "points": [
+        {
+          "x": 700,
+          "y": 1120
+        },
+        {
+          "x": 700,
+          "y": 900
+        },
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 600,
+          "y": 470
+        },
+        {
+          "x": 700,
+          "y": 370
+        },
+        {
+          "x": 1290,
+          "y": 370
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "vallejo-transit-center",
+      "name": "Vallejo Transit Center",
+      "x": 600,
+      "y": 800,
+      "lines": ["1A", "3", "7A", "70", "82", "60"],
+      "label": {
+        "x": 575,
+        "y": 850,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "curtola",
+      "name": "Curtola Park & Ride",
+      "x": 700,
+      "y": 900,
+      "lines": ["70", "82", "60"],
+      "label": {
+        "x": 725,
+        "y": 940,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sereno-transit-center",
+      "name": "Sereno Transit Center",
+      "x": 600,
+      "y": 620,
+      "lines": ["7A", "60"],
+      "label": {
+        "x": 575,
+        "y": 580,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "gateway-plaza",
+      "name": "Gateway Plaza",
+      "x": 780,
+      "y": 620,
+      "lines": ["7A"],
+      "label": {
+        "x": 780,
+        "y": 585,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "springs-heartwood",
+      "name": "Springs & Heartwood",
+      "x": 860,
+      "y": 700,
+      "lines": ["7A", "3"],
+      "label": {
+        "x": 885,
+        "y": 700,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mini-sonoma",
+      "name": "Mini Dr & Sonoma Blvd",
+      "x": 490,
+      "y": 460,
+      "lines": ["1A"],
+      "label": {
+        "x": 490,
+        "y": 425,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "el-cerrito-del-norte",
+      "name": "El Cerrito del Norte",
+      "x": 700,
+      "y": 1120,
+      "lines": ["60"],
+      "label": {
+        "x": 725,
+        "y": 1120,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sf-ferry-building",
+      "name": "SF Ferry Building",
+      "x": 480,
+      "y": 1220,
+      "lines": ["82"],
+      "label": {
+        "x": 480,
+        "y": 1262,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "concord",
+      "name": "Concord Station",
+      "x": 1100,
+      "y": 1040,
+      "lines": ["70", "40"],
+      "label": {
+        "x": 1125,
+        "y": 1045,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "benicia-city-park",
+      "name": "Benicia City Park",
+      "x": 860,
+      "y": 900,
+      "lines": ["70"],
+      "label": {
+        "x": 880,
+        "y": 868,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "benicia-park-ride",
+      "name": "Benicia Park & Ride",
+      "x": 1040,
+      "y": 720,
+      "lines": ["40"],
+      "label": {
+        "x": 1065,
+        "y": 720,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "scc-fairfield",
+      "name": "SCC Fairfield",
+      "x": 900,
+      "y": 370,
+      "lines": ["40", "60"],
+      "label": {
+        "x": 900,
+        "y": 335,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fairfield-transportation-center",
+      "name": "Fairfield Transportation Center",
+      "x": 1130,
+      "y": 370,
+      "lines": ["40", "60"],
+      "label": {
+        "x": 1130,
+        "y": 420,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "suisun-fairfield",
+      "name": "Suisun-Fairfield Amtrak",
+      "x": 1290,
+      "y": 370,
+      "lines": ["60"],
+      "label": {
+        "x": 1315,
+        "y": 370,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "vacaville-transportation-center",
+      "name": "Vacaville Transportation Center",
+      "x": 1270,
+      "y": 230,
+      "lines": ["40"],
+      "label": {
+        "x": 1245,
+        "y": 225,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dixon-park-ride",
+      "name": "Dixon Park & Ride",
+      "x": 1390,
+      "y": 110,
+      "lines": ["40"],
+      "label": {
+        "x": 1365,
+        "y": 105,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1A": ["vallejo-transit-center", "mini-sonoma"],
+    "3": ["vallejo-transit-center", "springs-heartwood"],
+    "7A": ["vallejo-transit-center", "sereno-transit-center", "gateway-plaza", "springs-heartwood"],
+    "70": ["vallejo-transit-center", "curtola", "benicia-city-park", "concord"],
+    "82": ["vallejo-transit-center", "curtola", "sf-ferry-building"],
+    "40": [
+      "dixon-park-ride",
+      "vacaville-transportation-center",
+      "fairfield-transportation-center",
+      "scc-fairfield",
+      "benicia-park-ride",
+      "concord"
+    ],
+    "60": [
+      "el-cerrito-del-norte",
+      "curtola",
+      "vallejo-transit-center",
+      "sereno-transit-center",
+      "scc-fairfield",
+      "fairfield-transportation-center",
+      "suisun-fairfield"
+    ]
+  },
+  "stationAliases": {
+    "id:477": "vallejo-transit-center",
+    "id:146": "curtola",
+    "id:502": "sereno-transit-center",
+    "id:268": "gateway-plaza",
+    "id:269": "gateway-plaza",
+    "id:350": "springs-heartwood",
+    "id:500": "mini-sonoma",
+    "DELN": "el-cerrito-del-norte",
+    "id:579": "sf-ferry-building",
+    "id:685": "concord",
+    "id:246": "benicia-city-park",
+    "id:247": "benicia-city-park",
+    "id:562": "benicia-park-ride",
+    "id:563": "benicia-park-ride",
+    "id:74": "scc-fairfield",
+    "id:462": "scc-fairfield",
+    "id:495": "fairfield-transportation-center",
+    "id:496": "suisun-fairfield",
+    "id:571": "vacaville-transportation-center",
+    "id:569": "dixon-park-ride"
+  },
+  "badges": [
+    {
+      "line": "1A",
+      "num": "1A",
+      "x": 405,
+      "y": 620,
+      "color": "#592E91",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 720,
+      "y": 832,
+      "color": "#50A140",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7A",
+      "num": "7A",
+      "x": 690,
+      "y": 588,
+      "color": "#004D91",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "70",
+      "num": "70",
+      "x": 920,
+      "y": 933,
+      "color": "#FDB415",
+      "textColor": "#000000"
+    },
+    {
+      "line": "82",
+      "num": "82",
+      "x": 445,
+      "y": 1170,
+      "color": "#F47B20",
+      "textColor": "#000000"
+    },
+    {
+      "line": "40",
+      "num": "40",
+      "x": 1075,
+      "y": 840,
+      "color": "#00857C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "60",
+      "num": "60",
+      "x": 735,
+      "y": 1030,
+      "color": "#D63029",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 250,
+      "maxX": 1560,
+      "minY": 50,
+      "maxY": 1300
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.258,
+    "refLonEast": -122.042,
+    "refXWest": 600,
+    "refXEast": 1290,
+    "refLatNorth": 38.358,
+    "refLatSouth": 37.975,
+    "refYNorth": 230,
+    "refYSouth": 1040
+  },
+  "stationIndex": [
+    {
+      "id": "benicia-city-park",
+      "schematicId": "benicia-city-park",
+      "name": "Benicia City Park",
+      "lat": 38.05406,
+      "lon": -122.155877,
+      "lines": ["70"],
+      "platformIds": ["246", "247"],
+      "departureRouteIds": ["70"]
+    },
+    {
+      "id": "benicia-park-ride",
+      "schematicId": "benicia-park-ride",
+      "name": "Benicia Park & Ride",
+      "lat": 38.068452,
+      "lon": -122.12882,
+      "lines": ["40"],
+      "platformIds": ["562", "563"],
+      "departureRouteIds": ["40"]
+    },
+    {
+      "id": "685",
+      "schematicId": "concord",
+      "name": "Concord Station",
+      "lat": 37.974766,
+      "lon": -122.02904,
+      "lines": ["40", "70"],
+      "platformIds": ["685"],
+      "departureRouteIds": ["40", "70"]
+    },
+    {
+      "id": "146",
+      "schematicId": "curtola",
+      "name": "Curtola Park & Ride",
+      "lat": 38.09329,
+      "lon": -122.237619,
+      "lines": ["60", "70", "82"],
+      "platformIds": ["146"],
+      "departureRouteIds": ["60", "70", "82"]
+    },
+    {
+      "id": "569",
+      "schematicId": "dixon-park-ride",
+      "name": "Dixon Park & Ride",
+      "lat": 38.45553,
+      "lon": -121.842107,
+      "lines": ["40"],
+      "platformIds": ["569"],
+      "departureRouteIds": ["40"]
+    },
+    {
+      "id": "-480",
+      "schematicId": "el-cerrito-del-norte",
+      "name": "El Cerrito del Norte",
+      "lat": 37.924746,
+      "lon": -122.316911,
+      "lines": ["60"],
+      "platformIds": ["480", "581"],
+      "departureRouteIds": ["60", "90"]
+    },
+    {
+      "id": "495",
+      "schematicId": "fairfield-transportation-center",
+      "name": "Fairfield Transportation Center",
+      "lat": 38.249204,
+      "lon": -122.068298,
+      "lines": ["40", "60"],
+      "platformIds": ["495"],
+      "departureRouteIds": ["40", "60", "82", "90"]
+    },
+    {
+      "id": "gateway-plaza",
+      "schematicId": "gateway-plaza",
+      "name": "Gateway Plaza",
+      "lat": 38.133977,
+      "lon": -122.217908,
+      "lines": ["7A"],
+      "platformIds": ["268", "269"],
+      "departureRouteIds": ["7A"]
+    },
+    {
+      "id": "500",
+      "schematicId": "mini-sonoma",
+      "name": "Mini Dr & Sonoma Blvd",
+      "lat": 38.15398,
+      "lon": -122.252052,
+      "lines": ["1A"],
+      "platformIds": ["500"],
+      "departureRouteIds": ["1A"]
+    },
+    {
+      "id": "scc-fairfield",
+      "schematicId": "scc-fairfield",
+      "name": "SCC Fairfield",
+      "lat": 38.229497,
+      "lon": -122.129055,
+      "lines": ["40", "60"],
+      "platformIds": ["462", "74"],
+      "departureRouteIds": ["40", "60"]
+    },
+    {
+      "id": "-325",
+      "schematicId": "sereno-transit-center",
+      "name": "Sereno Transit Center",
+      "lat": 38.127953,
+      "lon": -122.253424,
+      "lines": ["60", "7A"],
+      "platformIds": ["325", "502"],
+      "departureRouteIds": ["4", "7A", "7B"]
+    },
+    {
+      "id": "579",
+      "schematicId": "sf-ferry-building",
+      "name": "SF Ferry Building",
+      "lat": 37.796127,
+      "lon": -122.395237,
+      "lines": ["82"],
+      "platformIds": ["579"],
+      "departureRouteIds": ["82"]
+    },
+    {
+      "id": "350",
+      "schematicId": "springs-heartwood",
+      "name": "Springs & Heartwood",
+      "lat": 38.106038,
+      "lon": -122.211107,
+      "lines": ["3", "7A"],
+      "platformIds": ["350"],
+      "departureRouteIds": ["3", "7A"]
+    },
+    {
+      "id": "496",
+      "schematicId": "suisun-fairfield",
+      "name": "Suisun-Fairfield Amtrak",
+      "lat": 38.242765,
+      "lon": -122.041606,
+      "lines": ["60"],
+      "platformIds": ["496"],
+      "departureRouteIds": ["60", "90"]
+    },
+    {
+      "id": "571",
+      "schematicId": "vacaville-transportation-center",
+      "name": "Vacaville Transportation Center",
+      "lat": 38.358265,
+      "lon": -121.964686,
+      "lines": ["40"],
+      "platformIds": ["571"],
+      "departureRouteIds": ["40"]
+    },
+    {
+      "id": "477",
+      "schematicId": "vallejo-transit-center",
+      "name": "Vallejo Transit Center",
+      "lat": 38.100219,
+      "lon": -122.25919,
+      "lines": ["1A", "3", "60", "70", "7A", "82"],
+      "platformIds": ["477"],
+      "departureRouteIds": ["1A", "1B", "3", "4", "6", "60", "70", "7A", "7B", "82"]
+    }
+  ]
+}

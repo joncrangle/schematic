@@ -2476,6 +2476,17 @@
       },
       "tripBuckets": 1
     },
+    "soltrans": {
+      "sourceHash": "07d936a6c0ed1f9bb16958a2a43f3c4c9bbfb91cd011aac3ae81e93a1d56c5fe",
+      "generation": "b193830570006a19ede6a234c5bf69cd5c17ed90d6ff0a9fad0709347ff7811d",
+      "trips": {
+        "0": {
+          "hash": "7c8be4d878cd07ac6daa841036dea6c98b0d66fb21cd8aaeafdf33a9807ea54d",
+          "bytes": 12191
+        }
+      },
+      "tripBuckets": 1
+    },
     "sonoma-county-transit": {
       "sourceHash": "f188e9bf6c011f033e44e01f3ca1227c7661ef6b866898fe54a9f7d0bbcf6e54",
       "generation": "0ea28092186137a12ffc6f2f53f143e4850cd06b62e19489e79e04b80c077318",
