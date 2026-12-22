@@ -105,6 +105,22 @@ fn holds_only(parent: ElementRef<'_>, child: ElementRef<'_>) -> bool {
     })
 }
 
+/// Rich-text editors leave zero-width characters in headings, which no operator can see.
+fn visible(text: &str) -> String {
+    text.replace(
+        |c: char| {
+            matches!(
+                c,
+                '\u{AD}' | '\u{200B}'..='\u{200F}' | '\u{2060}' | '\u{FEFF}'
+            )
+        },
+        "",
+    )
+    .split_whitespace()
+    .collect::<Vec<_>>()
+    .join(" ")
+}
+
 /// Declared sections of a page that is otherwise navigation and standing policy.
 /// A section ends at the next heading of its level or at the end of its container.
 /// With `wrappers`, a heading alone in its wrapper is read from after that wrapper instead.
@@ -135,6 +151,10 @@ fn decode_notice_sections(
         })
         .filter(|_| closing.is_match(html))
         .ok_or_else(|| io::Error::other("Missing main service content"))?;
+    let names: Vec<String> = notice_sections
+        .iter()
+        .map(|name| visible(name).to_lowercase())
+        .collect();
     let mut sections: Vec<(String, Vec<String>)> = Vec::new();
     for heading in main.select(&Selector::parse("h1, h2, h3, h4, h5, h6").unwrap()) {
         if heading
@@ -147,18 +167,13 @@ fn decode_notice_sections(
         {
             continue;
         }
-        let title = strip_html(&heading.html())
-            .split_whitespace()
-            .collect::<Vec<_>>()
-            .join(" ");
+        let title = visible(&strip_html(&heading.html()));
         let lower = title.to_lowercase();
-        if !notice_sections.iter().any(|name| {
-            lower
-                .strip_prefix(&name.to_lowercase())
-                .is_some_and(|rest| {
-                    let rest = rest.trim_start();
-                    rest.is_empty() || rest.starts_with(['-', '–', '—', ':'])
-                })
+        if !names.iter().any(|name| {
+            lower.strip_prefix(name.as_str()).is_some_and(|rest| {
+                let rest = rest.trim_start();
+                rest.is_empty() || rest.starts_with(['-', '–', '—', ':'])
+            })
         }) {
             continue;
         }
