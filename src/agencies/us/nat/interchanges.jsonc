@@ -508,6 +508,84 @@
     ]
   },
   {
+    "id": "amtrak-flixbus-us-foothill-transit-ladot-torrance-transit-losangeles",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Los Angeles",
+        "stationId": "los-angeles"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Los Angeles",
+        "stationId": "los-angeles",
+        "feedStopIds": [
+          "6359b5af-2192-4c30-a392-918630eb2a32",
+          "acb94a08-0b28-4d03-8730-c8279b512da1"
+        ]
+      },
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Arcadia St and Los Angeles St W",
+        "feedStopIds": [
+          "549-a1",
+          "549-a2",
+          "618-a1",
+          "618-a2"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Union Station",
+        "stationId": "union-station",
+        "feedStopIds": [
+          "305802",
+          "432147",
+          "4694346",
+          "4744526",
+          "4896803",
+          "4896816",
+          "6715746",
+          "6715747",
+          "8801267"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Union Station",
+        "stationId": "union-station",
+        "feedStopIds": [
+          "386",
+          "388",
+          "389",
+          "886"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "amtrak": {
+        "dx": 106,
+        "dy": -68,
+        "layout": "vertical"
+      },
+      "flixbus-us": {
+        "dx": -106,
+        "dy": -68,
+        "layout": "vertical"
+      },
+      "ladot": {
+        "dx": 102,
+        "dy": -56,
+        "layout": "vertical"
+      },
+      "torrance-transit": {
+        "dx": -65,
+        "dy": -48,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
     "id": "amtrak-flixbus-us-framinghamamtrak",
     "endpoints": [
       {
@@ -791,73 +869,6 @@
       "kalamazoo-metro": {
         "dx": 0,
         "dy": -44
-      }
-    }
-  },
-  {
-    "id": "amtrak-flixbus-us-ladot-torrance-transit-losangeles",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Los Angeles",
-        "stationId": "los-angeles"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Los Angeles",
-        "stationId": "los-angeles",
-        "feedStopIds": [
-          "6359b5af-2192-4c30-a392-918630eb2a32",
-          "acb94a08-0b28-4d03-8730-c8279b512da1"
-        ]
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Union Station",
-        "stationId": "union-station",
-        "feedStopIds": [
-          "432147",
-          "4694346",
-          "4744526",
-          "6715746",
-          "6715747",
-          "6715748",
-          "6716017",
-          "6716018"
-        ]
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "Union Station",
-        "stationId": "union-station",
-        "feedStopIds": [
-          "386",
-          "388",
-          "389",
-          "886"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "amtrak": {
-        "dx": 106,
-        "dy": -68,
-        "layout": "vertical"
-      },
-      "flixbus-us": {
-        "dx": -106,
-        "dy": -68,
-        "layout": "vertical"
-      },
-      "ladot": {
-        "dx": 102,
-        "dy": -56,
-        "layout": "vertical"
-      },
-      "torrance-transit": {
-        "dx": -65,
-        "dy": -48,
-        "layout": "vertical"
       }
     }
   },
@@ -1577,6 +1588,33 @@
         "stationName": "Worcester Union Station",
         "feedStopIds": [
           "f0220601-d819-4965-bc21-68d2b0141312"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-foothill-transit-pomonaamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Pomona Amtrak",
+        "feedStopIds": [
+          "POS"
+        ]
+      },
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Pomona Transit Center",
+        "stationId": "pomona-transit-center",
+        "feedStopIds": [
+          "1416-a1",
+          "1416-a2",
+          "1463-a1",
+          "1463-a2",
+          "1717-a1",
+          "1718-a1",
+          "2158-a1",
+          "2158-a2"
         ]
       }
     ]
@@ -2631,6 +2669,23 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "flixbus-us-foothill-transit-montclairtransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Montclair Transcenter",
+        "feedStopIds": [
+          "6b75f1e3-b52e-46a5-9ad0-7aedbaf685cd"
+        ]
+      },
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Montclair Transit Center",
+        "stationId": "montclair"
+      }
+    ]
   },
   {
     "id": "flixbus-us-fresno-area-express-fresno",

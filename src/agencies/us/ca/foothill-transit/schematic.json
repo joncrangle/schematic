@@ -1,0 +1,880 @@
+{
+  "viewBoxWidth": 1760,
+  "viewBoxHeight": 1040,
+  "lines": [
+    {
+      "id": "707",
+      "name": "Silver Streak",
+      "color": "#ACACAC",
+      "points": [
+        {
+          "x": 100,
+          "y": 780
+        },
+        {
+          "x": 100,
+          "y": 620
+        },
+        {
+          "x": 800,
+          "y": 620
+        },
+        {
+          "x": 900,
+          "y": 720
+        },
+        {
+          "x": 1240,
+          "y": 720
+        },
+        {
+          "x": 1400,
+          "y": 720
+        },
+        {
+          "x": 1600,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "187",
+      "name": "187",
+      "color": "#0DB129",
+      "points": [
+        {
+          "x": 220,
+          "y": 200
+        },
+        {
+          "x": 700,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "188",
+      "name": "188",
+      "color": "#630DB1",
+      "points": [
+        {
+          "x": 700,
+          "y": 200
+        },
+        {
+          "x": 1180,
+          "y": 200
+        },
+        {
+          "x": 1280,
+          "y": 200
+        },
+        {
+          "x": 1440,
+          "y": 360
+        },
+        {
+          "x": 1600,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "190",
+      "name": "190",
+      "color": "#B10D0D",
+      "points": [
+        {
+          "x": 1140,
+          "y": 800
+        },
+        {
+          "x": 1040,
+          "y": 800
+        },
+        {
+          "x": 980,
+          "y": 740
+        },
+        {
+          "x": 980,
+          "y": 520
+        },
+        {
+          "x": 920,
+          "y": 460
+        },
+        {
+          "x": 580,
+          "y": 460
+        },
+        {
+          "x": 420,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "280",
+      "name": "280",
+      "color": "#C567C4",
+      "points": [
+        {
+          "x": 700,
+          "y": 200
+        },
+        {
+          "x": 700,
+          "y": 940
+        }
+      ]
+    },
+    {
+      "id": "291",
+      "name": "291",
+      "color": "#00A5CE",
+      "points": [
+        {
+          "x": 1180,
+          "y": 200
+        },
+        {
+          "x": 1240,
+          "y": 260
+        },
+        {
+          "x": 1240,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "486",
+      "name": "486",
+      "color": "#0074A0",
+      "points": [
+        {
+          "x": 1240,
+          "y": 720
+        },
+        {
+          "x": 1160,
+          "y": 800
+        },
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 420,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "488",
+      "name": "488",
+      "color": "#71D0F3",
+      "points": [
+        {
+          "x": 880,
+          "y": 300
+        },
+        {
+          "x": 880,
+          "y": 540
+        },
+        {
+          "x": 800,
+          "y": 620
+        },
+        {
+          "x": 720,
+          "y": 700
+        },
+        {
+          "x": 500,
+          "y": 700
+        },
+        {
+          "x": 420,
+          "y": 620
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown-la",
+      "name": "Grand Ave & 9th St",
+      "x": 100,
+      "y": 780,
+      "lines": ["707"],
+      "label": {
+        "x": 100,
+        "y": 815,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "union-station",
+      "name": "Union Station",
+      "x": 100,
+      "y": 620,
+      "lines": ["707"],
+      "label": {
+        "x": 100,
+        "y": 584,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "el-monte",
+      "name": "El Monte Station",
+      "x": 420,
+      "y": 620,
+      "lines": ["707", "190", "486", "488"],
+      "label": {
+        "x": 385,
+        "y": 660,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "west-covina",
+      "name": "Vincent Ave & Plaza Dr",
+      "x": 800,
+      "y": 620,
+      "lines": ["707", "488"],
+      "label": {
+        "x": 835,
+        "y": 588,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pomona-transit-center",
+      "name": "Pomona Transit Center",
+      "x": 1240,
+      "y": 720,
+      "lines": ["707", "291", "486"],
+      "label": {
+        "x": 1270,
+        "y": 752,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "montclair",
+      "name": "Montclair Transit Center",
+      "x": 1600,
+      "y": 520,
+      "lines": ["707", "188"],
+      "label": {
+        "x": 1612,
+        "y": 562,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "claremont",
+      "name": "Claremont Transit Center",
+      "x": 1440,
+      "y": 360,
+      "lines": ["188"],
+      "label": {
+        "x": 1472,
+        "y": 348,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pasadena",
+      "name": "Raymond Ave & Walnut St",
+      "x": 220,
+      "y": 200,
+      "lines": ["187"],
+      "label": {
+        "x": 220,
+        "y": 164,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "arcadia",
+      "name": "Huntington Dr & First Ave",
+      "x": 420,
+      "y": 200,
+      "lines": ["187"],
+      "label": {
+        "x": 420,
+        "y": 236,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "duarte",
+      "name": "Mountain Vista Plaza",
+      "x": 560,
+      "y": 200,
+      "lines": ["187"],
+      "label": {
+        "x": 560,
+        "y": 164,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "azusa",
+      "name": "Azusa Intermodal Center",
+      "x": 700,
+      "y": 200,
+      "lines": ["187", "188", "280"],
+      "label": {
+        "x": 700,
+        "y": 164,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "glendora",
+      "name": "Route 66 & Glendora Ave",
+      "x": 880,
+      "y": 200,
+      "lines": ["188"],
+      "label": {
+        "x": 900,
+        "y": 236,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "la-verne",
+      "name": "Foothill Blvd & D St",
+      "x": 1180,
+      "y": 200,
+      "lines": ["188", "291"],
+      "label": {
+        "x": 1180,
+        "y": 164,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pomona-station",
+      "name": "Pomona Station",
+      "x": 1240,
+      "y": 420,
+      "lines": ["291"],
+      "label": {
+        "x": 1270,
+        "y": 420,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pomona-ranch",
+      "name": "Pomona Ranch Plaza",
+      "x": 1240,
+      "y": 880,
+      "lines": ["291"],
+      "label": {
+        "x": 1270,
+        "y": 880,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "citrus-college",
+      "name": "Citrus College",
+      "x": 880,
+      "y": 300,
+      "lines": ["488"],
+      "label": {
+        "x": 910,
+        "y": 300,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "covina",
+      "name": "Citrus Ave & Badillo St",
+      "x": 920,
+      "y": 460,
+      "lines": ["190"],
+      "label": {
+        "x": 864,
+        "y": 428,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "baldwin-park",
+      "name": "Ramona & Baldwin Park Blvd",
+      "x": 600,
+      "y": 460,
+      "lines": ["190"],
+      "label": {
+        "x": 600,
+        "y": 428,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "azusa-arrow",
+      "name": "Azusa Ave & Arrow Hwy",
+      "x": 700,
+      "y": 340,
+      "lines": ["280"],
+      "label": {
+        "x": 670,
+        "y": 340,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "la-puente",
+      "name": "Amar Rd & Hacienda Blvd",
+      "x": 640,
+      "y": 800,
+      "lines": ["486"],
+      "label": {
+        "x": 684,
+        "y": 836,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "puente-hills",
+      "name": "Puente Hills Mall",
+      "x": 700,
+      "y": 940,
+      "lines": ["280"],
+      "label": {
+        "x": 730,
+        "y": 940,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mt-sac",
+      "name": "Mt. SAC Transit Center",
+      "x": 1040,
+      "y": 800,
+      "lines": ["190", "486"],
+      "label": {
+        "x": 1040,
+        "y": 836,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cal-poly",
+      "name": "Temple Ave & Campus Dr",
+      "x": 1140,
+      "y": 800,
+      "lines": ["190", "486"],
+      "label": {
+        "x": 1088,
+        "y": 766,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "707": [
+      "downtown-la",
+      "union-station",
+      "el-monte",
+      "west-covina",
+      "pomona-transit-center",
+      "montclair"
+    ],
+    "187": ["pasadena", "arcadia", "duarte", "azusa"],
+    "188": ["azusa", "glendora", "la-verne", "claremont", "montclair"],
+    "190": ["cal-poly", "mt-sac", "covina", "baldwin-park", "el-monte"],
+    "280": ["azusa", "azusa-arrow", "puente-hills"],
+    "291": ["la-verne", "pomona-station", "pomona-transit-center", "pomona-ranch"],
+    "486": ["pomona-transit-center", "cal-poly", "mt-sac", "la-puente", "el-monte"],
+    "488": ["citrus-college", "west-covina", "el-monte"]
+  },
+  "stationAliases": {
+    "id:1602-a2": "downtown-la",
+    "id:2591-a1": "union-station",
+    "id:2818-a1": "union-station",
+    "id:2591-a2": "union-station",
+    "id:2818-a2": "union-station",
+    "id:1171-a1": "el-monte",
+    "id:1172-a1": "el-monte",
+    "id:1171-a2": "el-monte",
+    "id:1172-a2": "el-monte",
+    "id:2646-a1": "west-covina",
+    "id:2647-a1": "west-covina",
+    "id:2646-a2": "west-covina",
+    "id:2647-a2": "west-covina",
+    "id:2158-a1": "pomona-transit-center",
+    "id:2158-a2": "pomona-transit-center",
+    "id:2028-a1": "montclair",
+    "id:2028-a2": "montclair",
+    "id:981-a1": "claremont",
+    "id:981-a2": "claremont",
+    "id:2238-a2": "pasadena",
+    "id:2240-a2": "pasadena",
+    "id:1753-a2": "arcadia",
+    "id:1754-a2": "arcadia",
+    "id:1800-a2": "duarte",
+    "id:1801-a2": "duarte",
+    "id:177-a2": "azusa",
+    "id:2272-a2": "glendora",
+    "id:2273-a2": "glendora",
+    "id:1163-a1": "la-verne",
+    "id:1225-a2": "la-verne",
+    "id:3714-a1": "pomona-station",
+    "id:2852-a1": "pomona-ranch",
+    "id:2857-a1": "pomona-ranch",
+    "id:1239-a1": "citrus-college",
+    "id:1239-a2": "citrus-college",
+    "id:3244-a2": "covina",
+    "id:3300-a2": "covina",
+    "id:2212-a2": "baldwin-park",
+    "id:3266-a2": "baldwin-park",
+    "id:741-a2": "azusa-arrow",
+    "id:579-a1": "la-puente",
+    "id:2199-a1": "puente-hills",
+    "id:2199-a2": "puente-hills",
+    "id:3709-a1": "mt-sac",
+    "id:3709-a2": "mt-sac",
+    "id:2563-a1": "cal-poly",
+    "id:2563-a2": "cal-poly",
+    "id:ps1-a1": "azusa",
+    "id:ps1-a2": "azusa",
+    "id:ps3-a1": "el-monte",
+    "id:ps3-a2": "el-monte"
+  },
+  "badges": [
+    {
+      "line": "707",
+      "num": "707",
+      "x": 260,
+      "y": 588,
+      "color": "#ACACAC",
+      "textColor": "#000000"
+    },
+    {
+      "line": "187",
+      "num": "187",
+      "x": 320,
+      "y": 232,
+      "color": "#0DB129",
+      "textColor": "#000000"
+    },
+    {
+      "line": "188",
+      "num": "188",
+      "x": 1020,
+      "y": 168,
+      "color": "#630DB1",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "190",
+      "num": "190",
+      "x": 780,
+      "y": 492,
+      "color": "#B10D0D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "280",
+      "num": "280",
+      "x": 668,
+      "y": 520,
+      "color": "#C567C4",
+      "textColor": "#000000"
+    },
+    {
+      "line": "291",
+      "num": "291",
+      "x": 1208,
+      "y": 560,
+      "color": "#00A5CE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "486",
+      "num": "486",
+      "x": 880,
+      "y": 832,
+      "color": "#0074A0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "488",
+      "num": "488",
+      "x": 848,
+      "y": 400,
+      "color": "#71D0F3",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1760,
+      "minY": 100,
+      "maxY": 1000
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -118.233,
+    "refLonEast": -117.695,
+    "refXWest": 100,
+    "refXEast": 1600,
+    "refLatNorth": 34.136,
+    "refLatSouth": 33.994,
+    "refYNorth": 200,
+    "refYSouth": 940
+  },
+  "stationIndex": [
+    {
+      "id": "579-a1",
+      "schematicId": "la-puente",
+      "name": "Amar Rd & Hacienda Blvd",
+      "lat": 34.03703,
+      "lon": -117.949683,
+      "lines": ["486"],
+      "platformIds": ["579-a1"],
+      "departureRouteIds": ["486"]
+    },
+    {
+      "id": "741-a2",
+      "schematicId": "azusa-arrow",
+      "name": "Azusa Ave & Arrow Hwy",
+      "lat": 34.106416,
+      "lon": -117.907832,
+      "lines": ["280"],
+      "platformIds": ["741-a2"],
+      "departureRouteIds": ["280"]
+    },
+    {
+      "id": "azusa",
+      "schematicId": "azusa",
+      "name": "Azusa Intermodal Center",
+      "lat": 34.135445,
+      "lon": -117.906927,
+      "lines": ["187", "188", "280"],
+      "platformIds": ["177-a2"],
+      "departureRouteIds": ["187", "188", "280"]
+    },
+    {
+      "id": "covina",
+      "schematicId": "covina",
+      "name": "Citrus Ave & Badillo St",
+      "lat": 34.086242,
+      "lon": -117.902811,
+      "lines": ["190"],
+      "platformIds": ["3244-a2", "3300-a2"],
+      "departureRouteIds": ["190"]
+    },
+    {
+      "id": "citrus-college",
+      "schematicId": "citrus-college",
+      "name": "Citrus College",
+      "lat": 34.135969,
+      "lon": -117.885229,
+      "lines": ["488"],
+      "platformIds": ["1239-a1", "1239-a2"],
+      "departureRouteIds": ["281", "284", "488"]
+    },
+    {
+      "id": "claremont",
+      "schematicId": "claremont",
+      "name": "Claremont Transit Center",
+      "lat": 34.09453,
+      "lon": -117.712437,
+      "lines": ["188"],
+      "platformIds": ["981-a1", "981-a2"],
+      "departureRouteIds": ["188", "197", "292", "480", "492"]
+    },
+    {
+      "id": "el-monte",
+      "schematicId": "el-monte",
+      "name": "El Monte Station",
+      "lat": 34.072155,
+      "lon": -118.0442,
+      "lines": ["190", "486", "488", "707"],
+      "platformIds": ["1171-a1", "1171-a2", "1172-a1", "1172-a2"],
+      "departureRouteIds": ["178", "190", "194", "269", "270", "282", "486", "488", "492", "707"]
+    },
+    {
+      "id": "la-verne",
+      "schematicId": "la-verne",
+      "name": "Foothill Blvd & D St",
+      "lat": 34.111226,
+      "lon": -117.764545,
+      "lines": ["188", "291"],
+      "platformIds": ["1163-a1", "1225-a2"],
+      "departureRouteIds": ["188", "291"]
+    },
+    {
+      "id": "1602-a2",
+      "schematicId": "downtown-la",
+      "name": "Grand Ave & 9th St",
+      "lat": 34.044045,
+      "lon": -118.259718,
+      "lines": ["707"],
+      "platformIds": ["1602-a2"],
+      "departureRouteIds": ["707"]
+    },
+    {
+      "id": "arcadia",
+      "schematicId": "arcadia",
+      "name": "Huntington Dr & First Ave",
+      "lat": 34.140033,
+      "lon": -118.028285,
+      "lines": ["187"],
+      "platformIds": ["1753-a2", "1754-a2"],
+      "departureRouteIds": ["187"]
+    },
+    {
+      "id": "montclair",
+      "schematicId": "montclair",
+      "name": "Montclair Transit Center",
+      "lat": 34.094501,
+      "lon": -117.694932,
+      "lines": ["188", "707"],
+      "platformIds": ["2028-a1", "2028-a2"],
+      "departureRouteIds": ["188", "197", "480", "492", "699", "707"]
+    },
+    {
+      "id": "duarte",
+      "schematicId": "duarte",
+      "name": "Mountain Vista Plaza",
+      "lat": 34.139435,
+      "lon": -117.982973,
+      "lines": ["187"],
+      "platformIds": ["1800-a2", "1801-a2"],
+      "departureRouteIds": ["187", "272"]
+    },
+    {
+      "id": "mt-sac",
+      "schematicId": "mt-sac",
+      "name": "Mt. SAC Transit Center",
+      "lat": 34.046979,
+      "lon": -117.841599,
+      "lines": ["190", "486"],
+      "platformIds": ["3709-a1", "3709-a2"],
+      "departureRouteIds": ["190", "194", "289", "295", "480", "486"]
+    },
+    {
+      "id": "pomona-ranch",
+      "schematicId": "pomona-ranch",
+      "name": "Pomona Ranch Plaza",
+      "lat": 34.029365,
+      "lon": -117.760568,
+      "lines": ["291"],
+      "platformIds": ["2852-a1", "2857-a1"],
+      "departureRouteIds": ["195", "291"]
+    },
+    {
+      "id": "3714-a1",
+      "schematicId": "pomona-station",
+      "name": "Pomona Station",
+      "lat": 34.093416,
+      "lon": -117.749649,
+      "lines": ["291"],
+      "platformIds": ["3714-a1"],
+      "departureRouteIds": ["291"]
+    },
+    {
+      "id": "pomona-transit-center",
+      "schematicId": "pomona-transit-center",
+      "name": "Pomona Transit Center",
+      "lat": 34.059396,
+      "lon": -117.75141,
+      "lines": ["291", "486", "707"],
+      "platformIds": ["2158-a1", "2158-a2"],
+      "departureRouteIds": ["195", "197", "286", "291", "292", "480", "482", "486", "707"]
+    },
+    {
+      "id": "puente-hills",
+      "schematicId": "puente-hills",
+      "name": "Puente Hills Mall",
+      "lat": 33.994089,
+      "lon": -117.928794,
+      "lines": ["280"],
+      "platformIds": ["2199-a1", "2199-a2"],
+      "departureRouteIds": ["178", "185", "280", "281", "282", "285", "289", "482", "493"]
+    },
+    {
+      "id": "baldwin-park",
+      "schematicId": "baldwin-park",
+      "name": "Ramona & Baldwin Park Blvd",
+      "lat": 34.085528,
+      "lon": -117.964397,
+      "lines": ["190"],
+      "platformIds": ["2212-a2", "3266-a2"],
+      "departureRouteIds": ["178", "190"]
+    },
+    {
+      "id": "pasadena",
+      "schematicId": "pasadena",
+      "name": "Raymond Ave & Walnut St",
+      "lat": 34.14672,
+      "lon": -118.148851,
+      "lines": ["187"],
+      "platformIds": ["2238-a2", "2240-a2"],
+      "departureRouteIds": ["187"]
+    },
+    {
+      "id": "glendora",
+      "schematicId": "glendora",
+      "name": "Route 66 & Glendora Ave",
+      "lat": 34.128653,
+      "lon": -117.863928,
+      "lines": ["188"],
+      "platformIds": ["2272-a2", "2273-a2"],
+      "departureRouteIds": ["188", "284"]
+    },
+    {
+      "id": "cal-poly",
+      "schematicId": "cal-poly",
+      "name": "Temple Ave & Campus Dr",
+      "lat": 34.050392,
+      "lon": -117.816971,
+      "lines": ["190", "486"],
+      "platformIds": ["2563-a1", "2563-a2"],
+      "departureRouteIds": ["190", "194", "289", "295", "480", "486"]
+    },
+    {
+      "id": "union-station",
+      "schematicId": "union-station",
+      "name": "Union Station",
+      "lat": 34.054052,
+      "lon": -118.232893,
+      "lines": ["707"],
+      "platformIds": ["2591-a1", "2591-a2", "2818-a1", "2818-a2"],
+      "departureRouteIds": ["490", "493", "495", "498", "499", "699", "707"]
+    },
+    {
+      "id": "west-covina",
+      "schematicId": "west-covina",
+      "name": "Vincent Ave & Plaza Dr",
+      "lat": 34.069305,
+      "lon": -117.926698,
+      "lines": ["488", "707"],
+      "platformIds": ["2646-a1", "2646-a2", "2647-a1", "2647-a2"],
+      "departureRouteIds": ["480", "488", "707"]
+    }
+  ]
+}
