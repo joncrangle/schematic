@@ -712,7 +712,7 @@
       "lon": -79.8658,
       "lines": ["7"],
       "platformIds": ["MI2176"],
-      "departureRouteIds": ["50", "53", "55", "7", "8"]
+      "departureRouteIds": ["32", "50", "53", "55", "7", "8"]
     },
     {
       "id": "MI2167",
@@ -722,7 +722,7 @@
       "lon": -79.86482,
       "lines": ["2", "21", "3"],
       "platformIds": ["MI2167"],
-      "departureRouteIds": ["1", "2", "21", "3", "31", "4", "5", "8", "9A", "9B"],
+      "departureRouteIds": ["1", "2", "21", "3", "31", "32", "4", "5", "8", "9A", "9B"],
       "departureStopIds": ["MI2306"]
     },
     {
@@ -793,7 +793,7 @@
       "lon": -79.87754,
       "lines": ["3"],
       "platformIds": ["MI2482"],
-      "departureRouteIds": ["3"]
+      "departureRouteIds": ["3", "32"]
     },
     {
       "id": "MI2038",
@@ -803,7 +803,7 @@
       "lon": -79.87118,
       "lines": ["2"],
       "platformIds": ["MI2038"],
-      "departureRouteIds": ["2", "50", "55", "7"]
+      "departureRouteIds": ["2", "32", "50", "55", "7"]
     },
     {
       "id": "milton-go",

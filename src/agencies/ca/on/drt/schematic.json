@@ -820,7 +820,7 @@
       "lat": 43.8576991,
       "lon": -79.0409645,
       "lines": ["900"],
-      "platformIds": ["2236"],
+      "platformIds": ["2236_merged_94446", "2236_merged_94459"],
       "departureRouteIds": ["900", "920", "N1"],
       "directionTermini": {
         "eastbound": "Ritson at Richmond",

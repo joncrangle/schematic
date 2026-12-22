@@ -492,8 +492,8 @@
       "lat": 46.54041,
       "lon": -84.31616,
       "lines": ["1", "3", "8"],
-      "platformIds": ["099", "667"],
-      "departureRouteIds": ["1", "3", "8"]
+      "platformIds": ["099", "667", "830"],
+      "departureRouteIds": ["1", "2", "3", "8"]
     }
   ]
 }

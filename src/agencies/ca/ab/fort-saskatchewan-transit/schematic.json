@@ -250,8 +250,7 @@
       "lat": 53.542929,
       "lon": -113.307639,
       "lines": ["F600"],
-      "platformIds": ["S8209"],
-      "departureRouteIds": ["F600"]
+      "platformIds": []
     },
     {
       "id": "F6000",
@@ -261,7 +260,7 @@
       "lon": -113.237788,
       "lines": ["F600", "F610", "F611"],
       "platformIds": ["F6000"],
-      "departureRouteIds": ["F600", "F610", "F611"]
+      "departureRouteIds": ["F610", "F611"]
     },
     {
       "id": "F3011",

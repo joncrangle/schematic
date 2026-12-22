@@ -658,7 +658,7 @@
       "lon": -76.45767,
       "lines": ["601"],
       "platformIds": ["09096", "09171", "09172", "09174"],
-      "departureRouteIds": ["12", "60", "601", "602"]
+      "departureRouteIds": ["12", "601", "602"]
     },
     {
       "id": "downtown",
@@ -712,7 +712,7 @@
       "lon": -76.50343,
       "lines": ["701"],
       "platformIds": ["00831", "09215", "S09227"],
-      "departureRouteIds": ["60", "7", "701", "702"]
+      "departureRouteIds": ["7", "701", "702"]
     },
     {
       "id": "kingston-centre",
@@ -792,7 +792,7 @@
       "lon": -76.46556,
       "lines": ["601"],
       "platformIds": ["S00126", "S00127"],
-      "departureRouteIds": ["12", "60", "601", "602"]
+      "departureRouteIds": ["12", "601", "602"]
     },
     {
       "id": "st-lawrence-college",
