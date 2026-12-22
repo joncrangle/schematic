@@ -3,6 +3,7 @@ import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder
 import {
   type DatedPart,
   dayPeriod,
+  FIXED_HOLIDAY,
   HOLIDAY,
   isHolidayLabel,
   key,
@@ -21,6 +22,7 @@ import {
   WEEKDAYS,
 } from "./datedSentences";
 import { periodsForAlert } from "./periods";
+import { DAY } from "./publishedImpactPeriod";
 
 type Agency = Partial<Pick<AgencyManifest, "name" | "shortName" | "modes">>;
 
@@ -41,7 +43,30 @@ function compile() {
     officeClause:
       /^(?:(?:all|our|the) )?(?:offices?|csc|customer service(?: cent(?:er|re)s?)?)(?: ?(?:&|and) ?(?:offices?|csc|customer service(?: cent(?:er|re)s?)?))*(?: (?:are|will be))? closed$/iu,
     lossClause: /^(?:all )?(?:buses|bus service|service) (?:do|does|will) not (?:run|operate)$/iu,
-    noService: /^(?:there (?:will be|is) )?no (?:(?:bus|public|transit) ){0,2}service$/iu,
+    noService: /^(?:there (?:will be|is) )?no (?<what>(?:[\p{L}&'-]+ )*)service$/iu,
+    anyService: /^(?:(?:bus|public|transit) ){0,2}$/iu,
+    closedAgency: /^(?<subject>.+) will be closed$/iu,
+    /** One heading over several days, each with its weekday, date and holiday. */
+    dayList: new RegExp(
+      String.raw`(?<subject>(?:[\p{L}&'-]+ ){1,5})will be closed(?: and no services? will (?:operate|run))? on the following days?: (?<days>(?:${WEEKDAY}, ${MONTH} \d{1,2}(?:, \d{4})? ?[-\u2013\u2014] ?${FIXED_HOLIDAY}(?:[ ,;]+|$))+)`,
+      "giu",
+    ),
+    listedDay: new RegExp(
+      String.raw`(?<date>${WEEKDAY}, ${MONTH} \d{1,2}(?:, \d{4})?) ?[-\u2013\u2014] ?(?<holiday>${FIXED_HOLIDAY})`,
+      "giu",
+    ),
+    /** Page furniture and pointers that state nothing about service. */
+    pointer:
+      /^(?:close (?:banner|alert|notice|message)|if you have any questions,? please (?:contact|call) [\p{L} ]+(?: at)?|please (?:find|see|view) the (?:[\p{L}]+ )?schedules? below)$/iu,
+    /** Two eves named in short, with both dates beside them. */
+    twoEves:
+      /\bchristmas (?:and|&) (?=new year'?s eve ?\( ?december 24(?:th)?,? (?:and|&) (?:december )?31(?:st)? ?\))/giu,
+    /** The kind of schedule a dated sentence runs, not another day. */
+    schedule: new RegExp(
+      String.raw`\b(?:weekday|weekend|${WEEKDAY}) (?:level )?(?:service|schedules?)\b`,
+      "giu",
+    ),
+    lateRun: /\buntil (?<hour>[1-6])(?::(?<minute>[0-5]\d))? ?a(?:m\b|\.m\.)/iu,
     subject: /^(?<subject>.+) will not (?:be )?(?:operate|run|operating|running)$/iu,
     everything:
       /^(?:we|(?:the )?buses|(?:all )?(?:bus|transit) services?|all (?:(?:bus|transit) )?(?:routes|services?|buses))$/iu,
@@ -51,6 +76,7 @@ function compile() {
         String.raw`https?://\S+|\b(?:[\w-]+\.)+(?:com|org|net|gov|us)\b\S*`,
         String.raw`(?:\+?1[ .-]?)?\(?\b\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b`,
         String.raw`\b\d{1,2}(?::\d{2})? ?[ap](?:m\b|\.m\.)|\b\d{1,2}:\d{2}\b`,
+        String.raw`\bholiday service changes?\b`,
         String.raw`\b(?:merry christmas|happy (?:holidays?|thanksgiving|new year(?:'?s)?))\b(?! (?:eve|day))`,
       ].join("|"),
       "giu",
@@ -82,29 +108,48 @@ function compile() {
 }
 let compiled: ReturnType<typeof compile> | undefined;
 
+/** The letters an agency goes by, undefined for a single word. */
+function initials(name: string): string | undefined {
+  const words = key(name).replace(/^the /u, "").split(" ");
+  return words.length > 1 ? words.map((word) => word[0]).join("") : undefined;
+}
 const normalizedName = (name: string) => key(name).replace(/^the | (?:authority|district)$/gu, "");
+
+/** True when the words name the agency, or the agency along with another. */
+function namesAgency(words: string, { name, shortName }: Agency): boolean {
+  return plain(words)
+    .split(/ and (?:the )?/iu)
+    .some((named) =>
+      [name, shortName].some(
+        (own) =>
+          own &&
+          (normalizedName(own) === normalizedName(named) ||
+            initials(own) === key(named) ||
+            initials(named) === key(own)),
+      ),
+    );
+}
 
 /** True only for wording that covers everything the agency runs. */
 function isWholeService(core: string | undefined, agency: Agency): boolean {
   if (!core) return false;
   // Other modes may still run while buses don't.
   if (agency.modes?.some((mode) => mode !== "bus") && /\bbus(?:es)?\b/iu.test(core)) return false;
-  const { noService, subject, everything } = compiled!;
-  if (noService.test(core)) return true;
+  const { noService, anyService, closedAgency, subject, everything } = compiled!;
+  if (/^we\b/iu.test(core)) return true;
+  const what = noService.exec(core)?.groups?.what;
+  if (what !== undefined) return anyService.test(what) || namesAgency(what, agency);
+  const closed = closedAgency.exec(core)?.groups?.subject;
+  if (closed !== undefined) return namesAgency(closed, agency);
   const named = subject.exec(core)?.groups?.subject;
-  return (
-    named !== undefined &&
-    (everything.test(named) ||
-      [agency.name, agency.shortName].some(
-        (name) => name && normalizedName(name) === normalizedName(named),
-      ))
-  );
+  return named !== undefined && (everything.test(named) || namesAgency(named, agency));
 }
 
 /** The day a holiday's name states, undefined for one that moves each year. */
 function holidayDate(name: string): string | undefined {
   const text = name.toLowerCase().replace("'", "");
   if (/^(?:christmas|xmas)/u.test(text)) return text.endsWith("eve") ? "12-24" : "12-25";
+  if (text === "boxing day") return "12-26";
   if (text.startsWith("new year")) return text.endsWith("eve") ? "12-31" : "01-01";
   return undefined;
 }
@@ -113,7 +158,12 @@ function holidayDate(name: string): string | undefined {
 function mayQualify(sentence: string, day: number): boolean {
   const { aside, dated, range, holiday, datedWeekday, weekday, everyDay, part, undated } =
     compiled!;
-  const text = plain(sentence.replace(aside, " ").replace(/[.!]$/u, ""));
+  const { pointer, twoEves, schedule } = compiled!;
+  const whole = plain(sentence.replace(aside, " ").replace(/[.!]$/u, ""));
+  if (pointer.test(whole)) return false;
+  const eves = whole.replace(twoEves, "Christmas Eve and ");
+  const withoutSchedule = eves.replace(schedule, " ");
+  const text = dated.test(withoutSchedule) ? withoutSchedule : eves;
   if (everyDay.test(text)) return true;
   if (!dated.test(text)) return part.test(text) || undated.test(text);
   if (range.test(text)) return true;
@@ -131,6 +181,40 @@ function mayQualify(sentence: string, day: number): boolean {
   );
 }
 
+/** Gives each day under one closure heading its own sentence. */
+function withoutDayLists(text: string): string {
+  const { dayList, listedDay } = compiled!;
+  return text.replace(/[\u2018\u2019]/gu, "'").replace(dayList, (...match) => {
+    const { subject, days } = match.at(-1) as { subject: string; days: string };
+    const sentences = [...days.matchAll(listedDay)].map(
+      ({ groups }) => `${subject}will be closed on ${groups!.holiday}, ${groups!.date}.`,
+    );
+    return `\n${sentences.join("\n")}\n`;
+  });
+}
+
+/** When buses the day before run past midnight, the closure starts once they stop. */
+function lateRunEnd(text: string, day: number): number {
+  const eve = new Date(day - DAY);
+  const { lateRun, dated } = compiled!;
+  const named = new RegExp(String.raw`(?<!\d)0?${eve.getUTCDate()}(?!\d)`, "u");
+  return Math.max(
+    0,
+    ...sentencesOf(text).map((sentence) => {
+      const run = lateRun.exec(sentence);
+      const namesEve =
+        dated.test(sentence) &&
+        (named.test(sentence.replace(lateRun, "")) ||
+          [...sentence.replace(/[\u2018\u2019]/gu, "'").matchAll(compiled!.holiday)].some(
+            ([name]) => holidayDate(name) === eve.toISOString().slice(5, 10),
+          ));
+      return run && namesEve
+        ? Number(run.groups!.hour) * 3_600_000 + Number(run.groups!.minute ?? 0) * 60_000
+        : 0;
+    }),
+  );
+}
+
 /** Days one sentence plainly closes the whole service, each with that sentence. */
 function sentenceClosures(
   alert: GenericAlert,
@@ -144,8 +228,8 @@ function sentenceClosures(
     const reading = typeof closed === "object" ? closed : readSentence(sentence, publication);
     const isClosure =
       typeof reading === "object" &&
-      (reading.kind === "closed" ||
-        (reading.kind === "loss" && isWholeService(reading.core, agency)));
+      (reading.kind === "closed" || reading.kind === "loss") &&
+      isWholeService(reading.core, agency);
     return { sentence, reading, isClosure };
   };
   // A title that says more than the text is read as another sentence.
@@ -156,7 +240,7 @@ function sentenceClosures(
   const heading = isTitleRead ? undefined : readOne(title);
   // A heading that names part of the service bounds everything under it.
   if (heading && !heading.isClosure && part.test(title)) return new Map();
-  const read = [...sentencesOf(text).map(readOne), ...(heading ? [heading] : [])];
+  const read = [...sentencesOf(withoutDayLists(text)).map(readOne), ...(heading ? [heading] : [])];
   const closures = new Map<number, string>();
   for (const { reading, isClosure } of read)
     if (isClosure && typeof reading === "object")
@@ -292,8 +376,10 @@ function addedClosures(alert: GenericAlert, timeZone: string, agency: Agency): D
     ...sentenceClosures(alert, text, publication, agency),
   ]);
   return [...closures].flatMap(([day, sentence]): DatedPart[] => {
-    const period = dayPeriod(alert, day, timeZone);
-    if (!period) return [];
+    const wholeDay = dayPeriod(alert, day, timeZone);
+    // A board that keeps old notices would otherwise list last year's closures.
+    if (!wholeDay || day < publication.updated - NEAR) return [];
+    const period = { ...wholeDay, startsAt: wholeDay.startsAt + lateRunEnd(text, day) };
     return [
       {
         ...alert,
