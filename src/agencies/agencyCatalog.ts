@@ -488,6 +488,8 @@ import santaRosaCityBusManifestRaw from "./us/ca/santa-rosa-citybus/manifest.jso
 import santaRosaCityBusSchematicRaw from "./us/ca/santa-rosa-citybus/schematic.json";
 import kitsapTransitManifestRaw from "./us/wa/kitsap-transit/manifest.json";
 import kitsapTransitSchematicRaw from "./us/wa/kitsap-transit/schematic.json";
+import linkWenatcheeManifestRaw from "./us/wa/link-transit-wenatchee/manifest.json";
+import linkWenatcheeSchematicRaw from "./us/wa/link-transit-wenatchee/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -762,5 +764,6 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(montereySalinasManifestRaw, montereySalinasSchematicRaw),
   lazyDefinition(santaRosaCityBusManifestRaw, santaRosaCityBusSchematicRaw),
   lazyDefinition(kitsapTransitManifestRaw, kitsapTransitSchematicRaw),
+  lazyDefinition(linkWenatcheeManifestRaw, linkWenatcheeSchematicRaw),
   lazyDefinition(vermontTranslinesManifestRaw, vermontTranslinesSchematicRaw),
 ];
