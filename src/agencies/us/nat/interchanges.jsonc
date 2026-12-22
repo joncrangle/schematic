@@ -244,6 +244,44 @@
     ]
   },
   {
+    "id": "amtrak-camtran-flixbus-us-johnstownamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Johnstown Amtrak",
+        "feedStopIds": [
+          "JST"
+        ]
+      },
+      {
+        "agencyId": "camtran",
+        "stationName": "Johnstown Amtrak",
+        "stationId": "amtrak-johnstown",
+        "feedStopIds": [
+          "1203",
+          "1204",
+          "1212",
+          "1213",
+          "377",
+          "378",
+          "379",
+          "477",
+          "478",
+          "479",
+          "480",
+          "484"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Johnstown Bus Stop",
+        "feedStopIds": [
+          "0097384c-0597-4d05-80e0-f4a48dba9470"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-carta-charlestonsc",
     "endpoints": [
       {
@@ -2874,6 +2912,25 @@
         "agencyId": "vre",
         "stationName": "Quantico",
         "stationId": "quantico"
+      }
+    ]
+  },
+  {
+    "id": "camtran-flixbus-us-ebensburg",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Ebensburg (A-Z Travel Agency)",
+        "feedStopIds": [
+          "643915c2-d19c-48c9-af6f-d2e0151402f3"
+        ]
+      },
+      {
+        "agencyId": "camtran",
+        "stationName": "High St & Center St Ebensburg",
+        "feedStopIds": [
+          "2037"
+        ]
       }
     ]
   },

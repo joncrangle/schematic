@@ -1,0 +1,294 @@
+{
+  "id": "camtran",
+  "name": "CamTran",
+  "shortName": "CamTran",
+  "serviceArea": "Johnstown and Cambria County, Pennsylvania",
+  "brandColor": "#0054A6",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "pa"
+  },
+  "bounds": [
+    {
+      "minLat": 40.2146,
+      "maxLat": 40.3027,
+      "minLon": -78.887,
+      "maxLon": -78.806
+    },
+    {
+      "minLat": 40.2787,
+      "maxLat": 40.3869,
+      "minLon": -78.9832,
+      "maxLon": -78.8672
+    },
+    {
+      "minLat": 40.3759,
+      "maxLat": 40.4041,
+      "minLon": -78.6773,
+      "maxLon": -78.6554
+    },
+    {
+      "minLat": 40.4007,
+      "maxLat": 40.4867,
+      "minLon": -78.8593,
+      "maxLon": -78.8293
+    },
+    {
+      "minLat": 40.4228,
+      "maxLat": 40.4288,
+      "minLon": -78.6242,
+      "maxLon": -78.6162
+    },
+    {
+      "minLat": 40.4536,
+      "maxLat": 40.4678,
+      "minLon": -78.6593,
+      "maxLon": -78.5759
+    },
+    {
+      "minLat": 40.4614,
+      "maxLat": 40.4934,
+      "minLon": -78.7635,
+      "maxLon": -78.6966
+    },
+    {
+      "minLat": 40.4663,
+      "maxLat": 40.4834,
+      "minLon": -78.4243,
+      "maxLon": -78.4056
+    },
+    {
+      "minLat": 40.4777,
+      "maxLat": 40.4878,
+      "minLon": -78.5628,
+      "maxLon": -78.5422
+    },
+    {
+      "minLat": 40.5261,
+      "maxLat": 40.6288,
+      "minLon": -78.732,
+      "maxLon": -78.7051
+    },
+    {
+      "minLat": 40.6269,
+      "maxLat": 40.6417,
+      "minLon": -78.6627,
+      "maxLon": -78.6436
+    },
+    {
+      "minLat": 40.6393,
+      "maxLat": 40.6725,
+      "minLon": -78.7923,
+      "maxLon": -78.6779
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Transit Center, Johnstown",
+      "lat": 40.3251,
+      "lon": -78.9166
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "15", "14", "12", "16", "17", "11", "13"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Cambria County Transit Authority (CamTran) via its public real-time tracker",
+    "url": "https://www.camtranbus.com/",
+    "license": "Published by CamTran through its keyless Avail InfoPoint service. No explicit terms for reuse of its GTFS or real-time feeds were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "CamTran GTFS",
+        "url": "https://live.camtranbus.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "camtran-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0054A6",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://live.camtranbus.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://live.camtranbus.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://live.camtranbus.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial"
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.camtranbus.com/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".hsas-widget"
+      },
+      "requestTimeoutMs": 8000,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 600
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "11", "12", "13", "14", "15", "16", "17"],
+    "rules": [
+      {
+        "priority": 620,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\bno (bus |train |transit )?service\\b(?!\\s+(after|before)\\b)",
+            "\\b(service|services|transit|buses|trains|routes?)\\b(?:(?!\\boffices?\\b)[^.]){0,40}\\b(is|are|be|been|remain|remains) (currently |temporarily )?(closed|suspended|cancell?ed|not (running|operating))\\b",
+            "\\b(service|services|buses|trains|routes?)\\b[^.]{0,40}\\b(will not|won['\u2019]t) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closing|closures?|relocat\\w*|delay(s|ed)?|disrupt\\w*)\\b",
+            "\\breduced (holiday )?(schedule|service)\\b",
+            "\\b(weekend|saturday|sunday|holiday|modified) (service|schedule)\\b",
+            "\\bno longer (serv\\w+|run|runs|stop|stops)\\b",
+            "\\bservices? (will )?ends?\\b",
+            "\\bstops?\\b[^.]{0,60}\\b(moving|moved|(not|be) (be )?serv\\w+)\\b",
+            "\\b(service|schedule|route|stop) (changes?|modifications?|updates?)\\b",
+            "\\binclement weather\\b",
+            "\\bpilot modifications\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 605,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b(?!\\s+(after|before)\\b)",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['\u2019]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
