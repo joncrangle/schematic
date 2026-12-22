@@ -5125,7 +5125,8 @@
         ]
       }
     ]
-  },  {
+  },
+  {
     "id": "flixbus-us-vermont-translines-albany",
     "endpoints": [
       {
@@ -5415,6 +5416,23 @@
         "agencyId": "yamhill-county-transit",
         "stationName": "Spirit Mountain Casino",
         "stationId": "spirit-mountain-casino"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-indygo-indianapolisairport",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Indianapolis International Airport",
+        "feedStopIds": [
+          "e6d1ead2-e1de-441d-abe3-0421899e1e2a"
+        ]
+      },
+      {
+        "agencyId": "indygo",
+        "stationName": "Indianapolis Airport",
+        "stationId": "airport"
       }
     ]
   }

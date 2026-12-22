@@ -1211,6 +1211,14 @@
       },
       "tripBuckets": 1
     },
+    "indygo": {
+      "sourceHash": "79d9ff43aa6300f9c17c5e859e2bb8a44e060a86f79ae27d1382d45b7ac5710d",
+      "generation": "6cf653ed7c26a3af587660bbf1428da9bf7bdb1588bc9b63ac497e6c3c525f87",
+      "scope": {
+        "hash": "818ed451bef257685681354e5701749cbfe7500e30f6554d719d994459c34b67",
+        "bytes": 43109
+      }
+    },
     "intercity-transit": {
       "sourceHash": "05d4875e614121f2f913cc925220d3ad294f42e1cf7c4be43762aab3fde328d2",
       "generation": "0ce017e422c4c7faf861ffd727a0d642bbb7ca8131c0b2f2c930ce106470665f",
