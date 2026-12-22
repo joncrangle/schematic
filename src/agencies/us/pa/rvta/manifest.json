@@ -103,6 +103,7 @@
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
     "lineIds": ["10", "15", "24", "36", "54", "68", "84", "102"],
     "rules": [
       {

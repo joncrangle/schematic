@@ -1872,6 +1872,17 @@ export function createLiveAlertEvaluatorService(
                   )
                   .map((d) => d.incidentKey),
               );
+            /**
+             * A closure added beside this notice for today, which carries its whole text and so
+             * pushes in its place.
+             */
+            const addedClosureFor = (alert: AgencyAlert, sub: PushSubscriptionRecord) =>
+              severeAlerts.find(
+                (other) =>
+                  other.id !== alert.id &&
+                  other.copyIds?.includes(alert.id) === true &&
+                  matchRider(other, sub).matches,
+              );
             /** A row for each severe push not yet sent to this recipient or already owed. */
             const unsentRows = (
               sub: PushSubscriptionRecord,
@@ -1886,7 +1897,7 @@ export function createLiveAlertEvaluatorService(
               // Trip-only and rule-raised pushes are never owed: they must not cost another
               // push its query.
               return (evaluationOptions.onlyRaisedRows ? [] : statedAlerts).flatMap((alert) => {
-                if (alert.scope === "trip") return [];
+                if (alert.scope === "trip" || addedClosureFor(alert, sub)) return [];
                 const match = matchRider(alert, sub);
                 const incidentKey = incidentKeyForAlert(snapshot.agencyId, alert);
                 if (!match.matches || seen.has(incidentKey)) return [];
@@ -2802,6 +2813,12 @@ export function createLiveAlertEvaluatorService(
                 raisedClearSends.push(raisedClears);
                 raisedRecipients.push(sub.id);
 
+                // Notices whose added closure pushes for them on its day.
+                const answeredByClosure: {
+                  readonly closureKey: string;
+                  readonly row: AlertDeliveryRecord;
+                }[] = [];
+
                 // 1. Evaluate active severe alerts
                 for (const alert of isForDebtsOnly(sub) ? [] : severeAlerts) {
                   if (evaluationOptions.onlyRaisedRows && !alert.raisedFrom) continue;
@@ -2821,6 +2838,26 @@ export function createLiveAlertEvaluatorService(
                       alertId: alert.id,
                       incidentKey,
                       reason: "incident-already-sent",
+                    });
+                    continue;
+                  }
+
+                  const closure = addedClosureFor(alert, sub);
+                  if (closure) {
+                    answeredByClosure.push({
+                      closureKey: incidentKeyForAlert(snapshot.agencyId, closure),
+                      row: {
+                        id: `del_${Date.now()}_${crypto.randomUUID().slice(0, 8)}`,
+                        agencyId: snapshot.agencyId,
+                        alertId: `${alert.raisedFrom ? RAISED_ROW_PREFIX : ""}${alert.id}`,
+                        incidentKey,
+                        subscriptionId: sub.id,
+                        locale: subscriptionLocale,
+                        lineId: match.lineId,
+                        routeId: match.routeId,
+                        status: "active_sent",
+                        deliveredAt: now,
+                      },
                     });
                     continue;
                   }
@@ -2860,6 +2897,15 @@ export function createLiveAlertEvaluatorService(
                   if (isSubPruned) break;
                   if (isRecipientDeferred) break;
                   if (isRecipientBackedOff) break;
+                }
+
+                // Recorded as sent, so the notice doesn't push once the closed day is over.
+                for (const { closureKey, row } of answeredByClosure) {
+                  if (isSubPruned || !seenIncidentKeys.has(closureKey)) continue;
+                  seenIncidentKeys.add(row.incidentKey);
+                  acceptedIncidentKeys.add(row.incidentKey);
+                  keepReplacedTarget(row);
+                  saveLater(row);
                 }
 
                 if (recipientStorageFailed) continue recipientLoop;

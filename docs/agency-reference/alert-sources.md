@@ -1303,6 +1303,21 @@ These run after decoding, for direct and daemon sources alike:
   keeps the whole notice on its feed period. The setting only dates the notice:
   add a rule if the agency's rules don't already rate its wording as a
   suspension.
+
+  When the notice stays whole, Core adds a suspension beside it for each day on
+  which one sentence plainly closes the whole service, such as "We are closed
+  only on December 25th and January 1, 2027." The notice itself never changes.
+  The added part is severe whatever the agency's rules say, covers the notice's
+  routes or else the network, and needs a day within the feed's own period. A
+  date without a year is the one nearest the notice's update in that period.
+  The sentence must say `we are closed`, that there is no service, or that all
+  routes, all buses or the agency by name will not run. `No regular service`,
+  part of the service, an exception, a range or a wrong weekday adds nothing.
+  Neither does a day that another sentence may qualify: one that names that day
+  or `both days`, or undated wording about what runs, closes or changes. Where
+  an agency also runs other modes, wording about buses alone adds nothing. Each
+  closed day pushes at most once. A notice that is itself severe doesn't push
+  separately on that day.
 - **`preserveFeedPeriods: true`** beside `titleDateTimezone` when the machine
   feed's periods are verified impact windows, so date-only web captions can't
   widen them.
