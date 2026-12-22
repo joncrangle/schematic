@@ -3213,5 +3213,40 @@
         "stationId": "csusb"
       }
     ]
+  },
+  {
+    "id": "foothill-transit-norwalk-transit-system-ca-riohondocollege-1fb74ec269bc",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Workman Mill and Rio Hondo College N",
+        "feedStopIds": [
+          "2758-a2"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-system-ca",
+        "stationName": "Rio Hondo College",
+        "stationId": "rio-hondo"
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-norwalk-transit-system-ca-riohondocollege-1fc648781a23",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Workman Mill Rd. and Rio Hondo College S",
+        "feedStopIds": [
+          "2767-a2",
+          "2868-a2"
+        ]
+      },
+      {
+        "agencyId": "norwalk-transit-system-ca",
+        "stationName": "Rio Hondo College",
+        "stationId": "rio-hondo"
+      }
+    ]
   }
 ]
