@@ -210,7 +210,6 @@
     {
       "type": "web",
       "parser": "notice-blocks",
-      "format": "html",
       "language": "en",
       "coverage": "partial",
       "partialOnFailure": true,
@@ -229,7 +228,6 @@
     {
       "type": "web",
       "parser": "notice-blocks",
-      "format": "html",
       "language": "en",
       "coverage": "partial",
       "partialOnFailure": true,
@@ -248,7 +246,6 @@
   ],
   "alertInterpretation": {
     "datedSentencesTimezone": "America/New_York",
-    "wholeServiceStopTimezone": "America/New_York",
     "lineIds": [
       "3",
       "5",
@@ -292,6 +289,18 @@
             "\\bno (bus )?service\\b",
             "\\bwill not (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
           ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 590,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "wholeServiceStopTimezone": "America/New_York"
         },
         "result": {
           "kind": "suspension",

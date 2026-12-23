@@ -74,9 +74,6 @@ function epochTime(value: unknown, unitMs: number): number {
 function isCancelled(value: unknown): boolean {
   return mappedFlag(value) || /^(?:cancell?ed|skipped)$/i.test(String(value));
 }
-function isCancelled(value: unknown): boolean {
-  return mappedFlag(value) || /^(?:cancell?ed|skipped)$/i.test(String(value));
-}
 function mappedField(value: unknown, path: string | undefined): unknown {
   if (!path) return undefined;
   if (path === "$") return value;
@@ -239,8 +236,8 @@ export function decodeMappedStationDepartures(
       const rawScheduled = mappedField(departure, mapping.scheduledTimeField);
       const scheduled = !mapping.scheduledTimeField
         ? undefined
-        : mapping.timeFormat === "epoch-seconds"
-          ? epochSeconds(rawScheduled)
+        : epochUnitMs
+          ? epochTime(rawScheduled, epochUnitMs)
           : departureTime(
               String(rawScheduled),
               mapping.timeZone,
@@ -279,6 +276,7 @@ export function decodeMappedStationDepartures(
       if (!Number.isFinite(predictedTime))
         throw new Error("Invalid absolute station departure timestamp");
       const scheduledTime = scheduled ?? predictedTime;
+      const sign = trimmedString(mappedField(departure, mapping.headsignField)) ?? headsign;
       const departureHeadsign =
         sign && mapping.headsignPattern
           ? (new RegExp(mapping.headsignPattern, "u").exec(sign)?.[1] ?? sign)
@@ -303,10 +301,11 @@ export function decodeMappedStationDepartures(
         isRealtime:
           !isUnpredicted &&
           (mapping.realtimeMarkerField
-            ? trimmedString(mappedField(departure, mapping.realtimeMarkerField)) !== undefined
+            ? isTracked
             : mapping.timeFormat === "countdown-seconds" ||
               mapping.realtimePresenceField !== undefined ||
               mappedFlag(mappedField(departure, mapping.realtimeField))),
+        ...(isTimetabled ? { isTimetabled } : {}),
         rawEntityId: `station-${stopId}-${routeIndex}-${index}|${rawDirection ?? directionId}`,
         ...(departureHeadsign ? { headsign: departureHeadsign } : {}),
       });

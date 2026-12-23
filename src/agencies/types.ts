@@ -395,7 +395,9 @@ export const JsonAlertParserSchema = Schema.Union([
   Schema.Literal("bustime-service-bulletins"),
   Schema.Literal("peak-transit-notices"),
   Schema.Literal("etaspot-announcements"),
+  Schema.Literal("downtowner-announcements"),
   Schema.Literal("opentripplanner-subway-alerts"),
+  Schema.Literal("opentripplanner-bus-alerts"),
   Schema.Literal("hubup-service-alerts"),
   Schema.Literal("simplify-transit-alerts"),
   Schema.Literal("gtfs-alert-list"),
@@ -1376,6 +1378,8 @@ export const StationDeparturesResponseMappingSchema = Schema.Struct({
   realtimePresenceField: Schema.optional(NonBlankStringSchema),
   /** A call is live only when this field holds something; the others stay as timetable calls. */
   realtimeMarkerField: Schema.optional(NonBlankStringSchema),
+  /** Marker values that name no tracked vehicle; a call holding one is a timetable call too. */
+  untrackedPattern: Schema.optional(IncidentIdentityPatternSchema),
   routesPath: NonBlankStringSchema,
   routeIdField: NonBlankStringSchema,
   departuresField: NonBlankStringSchema,

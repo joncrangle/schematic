@@ -144,6 +144,18 @@ import cartaManifestRaw from "./us/sc/carta/manifest.json";
 import cartaSchematicRaw from "./us/sc/carta/schematic.json";
 import catbusManifestRaw from "./us/sc/catbus/manifest.json";
 import catbusSchematicRaw from "./us/sc/catbus/schematic.json";
+import jumpAroundCarsonManifestRaw from "./us/nv/jump-around-carson/manifest.json";
+import jumpAroundCarsonSchematicRaw from "./us/nv/jump-around-carson/schematic.json";
+import mountainRidesManifestRaw from "./us/id/mountain-rides/manifest.json";
+import mountainRidesSchematicRaw from "./us/id/mountain-rides/schematic.json";
+import fairfaxCueManifestRaw from "./us/va/fairfax-cue/manifest.json";
+import fairfaxCueSchematicRaw from "./us/va/fairfax-cue/schematic.json";
+import glacierValleyTransitManifestRaw from "./us/ak/glacier-valley-transit/manifest.json";
+import glacierValleyTransitSchematicRaw from "./us/ak/glacier-valley-transit/schematic.json";
+import fallsrideManifestRaw from "./us/tx/fallsride/manifest.json";
+import fallsrideSchematicRaw from "./us/tx/fallsride/schematic.json";
+import fondDuLacManifestRaw from "./us/wi/fond-du-lac-area-transit/manifest.json";
+import fondDuLacSchematicRaw from "./us/wi/fond-du-lac-area-transit/schematic.json";
 import valleyMetroRgvManifestRaw from "./us/tx/valley-metro-rgv/manifest.json";
 import valleyMetroRgvSchematicRaw from "./us/tx/valley-metro-rgv/schematic.json";
 import coastRtaManifestRaw from "./us/sc/coast-rta/manifest.json";
@@ -691,6 +703,8 @@ import senecaTransitManifestRaw from "./us/ny/seneca-transit/manifest.json";
 import senecaTransitSchematicRaw from "./us/ny/seneca-transit/schematic.json";
 import broomeCountyTransitManifestRaw from "./us/ny/broome-county-transit/manifest.json";
 import broomeCountyTransitSchematicRaw from "./us/ny/broome-county-transit/schematic.json";
+import nyWaterwayManifestRaw from "./us/ny/ny-waterway/manifest.json";
+import nyWaterwaySchematicRaw from "./us/ny/ny-waterway/schematic.json";
 import keyWestTransitManifestRaw from "./us/fl/key-west-transit/manifest.json";
 import keyWestTransitSchematicRaw from "./us/fl/key-west-transit/schematic.json";
 import rtdDenverManifestRaw from "./us/co/rtd-denver/manifest.json";
@@ -979,10 +993,32 @@ import anchoragePeopleMoverManifestRaw from "./us/ak/anchorage-people-mover/mani
 import anchoragePeopleMoverSchematicRaw from "./us/ak/anchorage-people-mover/schematic.json";
 import marcManifestRaw from "./us/md/marc/manifest.json";
 import marcSchematicRaw from "./us/md/marc/schematic.json";
+import martaBusManifestRaw from "./us/ga/marta-bus/manifest.json";
+import martaBusSchematicRaw from "./us/ga/marta-bus/schematic.json";
 import martaRailManifestRaw from "./us/ga/marta-rail/manifest.json";
 import martaRailSchematicRaw from "./us/ga/marta-rail/schematic.json";
 import lewistonTransitManifestRaw from "./us/id/lewiston-transit/manifest.json";
 import lewistonTransitSchematicRaw from "./us/id/lewiston-transit/schematic.json";
+import butlerTransitAuthorityManifestRaw from "./us/pa/butler-transit-authority/manifest.json";
+import butlerTransitAuthoritySchematicRaw from "./us/pa/butler-transit-authority/schematic.json";
+import oleanAreaTransitSystemManifestRaw from "./us/ny/olean-area-transit-system/manifest.json";
+import oleanAreaTransitSystemSchematicRaw from "./us/ny/olean-area-transit-system/schematic.json";
+import detroitDdotManifestRaw from "./us/mi/detroit-ddot/manifest.json";
+import detroitDdotSchematicRaw from "./us/mi/detroit-ddot/schematic.json";
+import citibusManifestRaw from "./us/tx/citibus/manifest.json";
+import citibusSchematicRaw from "./us/tx/citibus/schematic.json";
+import sanJoaquinRtdManifestRaw from "./us/ca/san-joaquin-rtd/manifest.json";
+import sanJoaquinRtdSchematicRaw from "./us/ca/san-joaquin-rtd/schematic.json";
+import theRideManifestRaw from "./us/mi/theride/manifest.json";
+import theRideSchematicRaw from "./us/mi/theride/schematic.json";
+import worcesterWrtaManifestRaw from "./us/ma/worcester-wrta/manifest.json";
+import worcesterWrtaSchematicRaw from "./us/ma/worcester-wrta/schematic.json";
+import suntranManifestRaw from "./us/ut/suntran/manifest.json";
+import suntranSchematicRaw from "./us/ut/suntran/schematic.json";
+import citilinkFortWayneManifestRaw from "./us/in/citilink-fort-wayne/manifest.json";
+import citilinkFortWayneSchematicRaw from "./us/in/citilink-fort-wayne/schematic.json";
+import centroManifestRaw from "./us/ny/centro/manifest.json";
+import centroSchematicRaw from "./us/ny/centro/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1179,6 +1215,12 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(cometManifestRaw, cometSchematicRaw),
   lazyDefinition(palmettoBreezeManifestRaw, palmettoBreezeSchematicRaw),
   lazyDefinition(catbusManifestRaw, catbusSchematicRaw),
+  lazyDefinition(jumpAroundCarsonManifestRaw, jumpAroundCarsonSchematicRaw),
+  lazyDefinition(mountainRidesManifestRaw, mountainRidesSchematicRaw),
+  lazyDefinition(fairfaxCueManifestRaw, fairfaxCueSchematicRaw),
+  lazyDefinition(glacierValleyTransitManifestRaw, glacierValleyTransitSchematicRaw),
+  lazyDefinition(fallsrideManifestRaw, fallsrideSchematicRaw),
+  lazyDefinition(fondDuLacManifestRaw, fondDuLacSchematicRaw),
   lazyDefinition(valleyMetroRgvManifestRaw, valleyMetroRgvSchematicRaw),
   lazyDefinition(coastRtaManifestRaw, coastRtaSchematicRaw),
   lazyDefinition(cartaManifestRaw, cartaSchematicRaw),
@@ -1455,6 +1497,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(orangeCountyTransitManifestRaw, orangeCountyTransitSchematicRaw),
   lazyDefinition(senecaTransitManifestRaw, senecaTransitSchematicRaw),
   lazyDefinition(broomeCountyTransitManifestRaw, broomeCountyTransitSchematicRaw),
+  lazyDefinition(nyWaterwayManifestRaw, nyWaterwaySchematicRaw),
   lazyDefinition(ncrtdManifestRaw, ncrtdSchematicRaw),
   lazyDefinition(scrtdManifestRaw, scrtdSchematicRaw),
   lazyDefinition(hernandoCountyThebusManifestRaw, hernandoCountyThebusSchematicRaw),
@@ -1498,6 +1541,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(theJuleManifestRaw, theJuleSchematicRaw),
   lazyDefinition(anchoragePeopleMoverManifestRaw, anchoragePeopleMoverSchematicRaw),
   lazyDefinition(marcManifestRaw, marcSchematicRaw),
+  lazyDefinition(martaBusManifestRaw, martaBusSchematicRaw),
   lazyDefinition(martaRailManifestRaw, martaRailSchematicRaw),
   lazyDefinition(lewistonTransitManifestRaw, lewistonTransitSchematicRaw),
   lazyDefinition(lakeCharlesTransitManifestRaw, lakeCharlesTransitSchematicRaw),

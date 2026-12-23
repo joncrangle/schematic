@@ -4812,6 +4812,29 @@
     }
   },
   {
+    "id": "amtrak-lewis-county-transit-centraliaamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Centralia Amtrak Station",
+        "feedStopIds": [
+          "CTL"
+        ]
+      },
+      {
+        "agencyId": "lewis-county-transit",
+        "stationName": "Tower Ave & Cherry St",
+        "stationId": "tower",
+        "feedStopIds": [
+          "3460575",
+          "3460611",
+          "4223966",
+          "4259961"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-lynx-sunrail-kissimmeeamtrak",
     "endpoints": [
       {
@@ -6015,6 +6038,26 @@
         "feedStopIds": [
           "171",
           "172"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-startran-lincolnamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Lincoln Amtrak Station",
+        "feedStopIds": [
+          "LNK"
+        ]
+      },
+      {
+        "agencyId": "startran",
+        "stationName": "North 8th Street & P Street, NW",
+        "feedStopIds": [
+          "651",
+          "652"
         ]
       }
     ]
@@ -8127,23 +8170,6 @@
     ]
   },
   {
-    "id": "flixbus-us-marta-rail-airport",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Atlanta Airport",
-        "feedStopIds": [
-          "9b6b2a4c-3ecb-11ea-8017-02437075395e"
-        ]
-      },
-      {
-        "agencyId": "marta-rail",
-        "stationName": "Airport",
-        "stationId": "airport"
-      }
-    ]
-  },
-  {
     "id": "flixbus-us-marta-rail-civiccenter",
     "endpoints": [
       {
@@ -8157,6 +8183,18 @@
         "agencyId": "marta-rail",
         "stationName": "Civic Center",
         "stationId": "civic-center"
+      },
+      {
+        "agencyId": "marta-bus",
+        "stationName": "CIVIC CENTER STATION - IVAN ALLEN JR BLVD",
+        "feedStopIds": [
+          "213845",
+          "214113",
+          "214115",
+          "900689",
+          "900690",
+          "900723"
+        ]
       }
     ]
   },
@@ -8175,6 +8213,19 @@
         "agencyId": "marta-rail",
         "stationName": "Garnett",
         "stationId": "garnett"
+      },
+      {
+        "agencyId": "marta-bus",
+        "stationName": "TED TURNER DR @ BROTHERTON ST",
+        "feedStopIds": [
+          "101010",
+          "101126",
+          "102074",
+          "102078",
+          "102554",
+          "210568",
+          "211005"
+        ]
       }
     ],
     "badgeOffsets": {

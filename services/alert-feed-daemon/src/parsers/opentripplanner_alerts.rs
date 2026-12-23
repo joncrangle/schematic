@@ -1,4 +1,4 @@
-//! Twin of the Core OpenTripPlanner subway alert normalizer.
+//! Twin of the Core OpenTripPlanner alert normalizer.
 use super::strip_html::is_js_space;
 use chrono::{DateTime, SecondsFormat};
 use serde::Deserialize;
@@ -54,27 +54,48 @@ fn filled(value: &Option<String>) -> Option<&str> {
     value.as_deref().filter(|text| !text.is_empty())
 }
 
-/// GTFS route types that are known not to be a subway, basic and extended.
-fn is_other_route_type(kind: i64) -> bool {
-    matches!(kind, 0 | 2..=7 | 11 | 12 | 200..=299 | 700..=999)
+/// The one mode an agency covers out of a planner's several.
+#[derive(Clone, Copy)]
+pub enum Mode {
+    Subway,
+    Bus,
 }
 
-fn route_scope(route: Option<&RouteRef>) -> Scope<'_> {
+impl Mode {
+    fn covers(self, mode: &str) -> bool {
+        match self {
+            Mode::Subway => mode == "SUBWAY",
+            Mode::Bus => matches!(mode, "BUS" | "COACH" | "TROLLEYBUS"),
+        }
+    }
+
+    /// GTFS route types that are known to be another mode, basic and extended.
+    fn is_other_route_type(self, kind: i64) -> bool {
+        match self {
+            Mode::Subway => matches!(kind, 0 | 2..=7 | 11 | 12 | 200..=299 | 700..=999),
+            Mode::Bus => {
+                matches!(kind, 0..=2 | 4..=7 | 12 | 100..=199 | 400..=499 | 900..=1399)
+            }
+        }
+    }
+}
+
+fn route_scope(covered: Mode, route: Option<&RouteRef>) -> Scope<'_> {
     let Some((route, mode)) = route.and_then(|route| Some((route, filled(&route.mode)?))) else {
         return Scope::Network;
     };
-    if mode != "SUBWAY" {
+    if !covered.covers(mode) {
         return Scope::Other;
     }
     filled(&route.short_name).map_or(Scope::Network, Scope::Route)
 }
 
-fn stop_scope(stop: Option<&StopRef>) -> Scope<'_> {
+fn stop_scope(covered: Mode, stop: Option<&StopRef>) -> Scope<'_> {
     let Some(stop) = stop else {
         return Scope::Network;
     };
-    // A station's mode is drawn from all its bays, so a subway station can report BUS.
-    if filled(&stop.vehicle_mode).is_some_and(|mode| mode != "SUBWAY")
+    // A station's mode is drawn from all its bays, so one shared by both modes reports either.
+    if filled(&stop.vehicle_mode).is_some_and(|mode| !covered.covers(mode))
         && stop.location_type.as_deref() != Some("STATION")
     {
         return Scope::Other;
@@ -86,13 +107,19 @@ fn stop_scope(stop: Option<&StopRef>) -> Scope<'_> {
 }
 
 /// What one entity says the alert covers. Anything it doesn't say plainly is the whole network.
-fn scope_of(entity: &Entity) -> Scope<'_> {
+fn scope_of(covered: Mode, entity: &Entity) -> Scope<'_> {
     match entity.typename.as_str() {
-        "Route" => route_scope(Some(&entity.as_route)),
-        "Stop" => stop_scope(Some(&entity.as_stop)),
-        "Pattern" | "StopOnRoute" | "Trip" => route_scope(entity.route.as_ref()),
-        "StopOnTrip" => route_scope(entity.trip.as_ref().map(|trip| &trip.route)),
-        "RouteType" if entity.route_type.is_some_and(is_other_route_type) => Scope::Other,
+        "Route" => route_scope(covered, Some(&entity.as_route)),
+        "Stop" => stop_scope(covered, Some(&entity.as_stop)),
+        "Pattern" | "StopOnRoute" | "Trip" => route_scope(covered, entity.route.as_ref()),
+        "StopOnTrip" => route_scope(covered, entity.trip.as_ref().map(|trip| &trip.route)),
+        "RouteType"
+            if entity
+                .route_type
+                .is_some_and(|kind| covered.is_other_route_type(kind)) =>
+        {
+            Scope::Other
+        }
         _ => Scope::Network,
     }
 }
@@ -111,7 +138,7 @@ fn instant(seconds: i64) -> Option<String> {
 }
 
 /// `Some(None)` names only other modes; `None` is a row that can't be read.
-fn read(row: &Value) -> Option<Option<Value>> {
+fn read(row: &Value, mode: Mode) -> Option<Option<Value>> {
     let id = row.get("id")?.as_str()?;
     let header: Option<String> = nullable(row, "alertHeaderText")?;
     let description: Option<String> = nullable(row, "alertDescriptionText")?;
@@ -127,7 +154,10 @@ fn read(row: &Value) -> Option<Option<Value>> {
     };
     let header = trimmed(&header);
     let description = trimmed(&description).or_else(|| header.clone())?;
-    let scopes: Vec<_> = entities.iter().map(scope_of).collect();
+    let scopes: Vec<_> = entities
+        .iter()
+        .map(|entity| scope_of(mode, entity))
+        .collect();
     if !scopes.is_empty() && scopes.iter().all(|scope| matches!(scope, Scope::Other)) {
         return Some(None);
     }
@@ -175,7 +205,7 @@ fn read(row: &Value) -> Option<Option<Value>> {
     Some(Some(alert))
 }
 
-pub fn normalize(payload: &Value) -> Result<Value, io::Error> {
+pub fn normalize(payload: &Value, mode: Mode) -> Result<Value, io::Error> {
     // GraphQL answers 200 for a failed resolver, which must not read as a quiet board.
     match payload.get("errors") {
         None => {}
@@ -186,7 +216,7 @@ pub fn normalize(payload: &Value) -> Result<Value, io::Error> {
         .pointer("/data/alerts")
         .and_then(Value::as_array)
         .ok_or_else(invalid)?;
-    let read: Vec<_> = rows.iter().map(read).collect();
+    let read: Vec<_> = rows.iter().map(|row| read(row, mode)).collect();
     let unread = read.iter().filter(|row| row.is_none()).count();
     if unread > 0 && unread == rows.len() {
         return Err(invalid());
@@ -200,13 +230,16 @@ mod tests {
     use super::*;
 
     #[test]
-    fn keeps_subway_alerts_and_fails_on_errors() {
+    fn keeps_one_modes_alerts_and_fails_on_errors() {
         let payload: Value = serde_json::from_str(include_str!(
             "../../../../tests/fixtures/opentripplanner-alerts/contract.json"
         ))
         .unwrap();
-        assert_eq!(normalize(&payload["input"]).unwrap(), payload["output"]);
-        assert!(normalize(&json!({"errors": [{}], "data": {"alerts": []}})).is_err());
-        assert!(normalize(&json!({"data": {}})).is_err());
+        let read = |mode| normalize(&payload["input"], mode).unwrap();
+        assert_eq!(read(Mode::Subway), payload["output"]);
+        assert_eq!(read(Mode::Bus), payload["busOutput"]);
+        let failed = json!({"errors": [{}], "data": {"alerts": []}});
+        assert!(normalize(&failed, Mode::Subway).is_err());
+        assert!(normalize(&json!({"data": {}}), Mode::Subway).is_err());
     }
 }

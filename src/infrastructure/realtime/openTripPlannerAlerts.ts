@@ -32,43 +32,60 @@ const Document = Schema.Struct({
   data: Schema.Struct({ alerts: Schema.Array(Schema.Unknown) }),
 });
 
-/** GTFS route types that are known not to be a subway, basic and extended. */
-const isOtherRouteType = (type: number) =>
-  [0, 2, 3, 4, 5, 6, 7, 11, 12].includes(type) ||
-  (type >= 200 && type < 300) ||
-  (type >= 700 && type < 1000);
+interface Coverage {
+  readonly modes: readonly string[];
+  /** GTFS route types that are known to be another mode, basic and extended. */
+  readonly isOtherRouteType: (type: number) => boolean;
+}
+const COVERAGE = {
+  subway: {
+    modes: ["SUBWAY"],
+    isOtherRouteType: (type) =>
+      [0, 2, 3, 4, 5, 6, 7, 11, 12].includes(type) ||
+      (type >= 200 && type < 300) ||
+      (type >= 700 && type < 1000),
+  },
+  bus: {
+    modes: ["BUS", "COACH", "TROLLEYBUS"],
+    isOtherRouteType: (type) =>
+      [0, 1, 2, 4, 5, 6, 7, 12].includes(type) ||
+      (type >= 100 && type < 200) ||
+      (type >= 400 && type < 500) ||
+      (type >= 900 && type < 1400),
+  },
+} satisfies Record<string, Coverage>;
 
 type Scope = { route: string } | { stop: typeof StopRef.Type } | "network" | "other";
 
-function routeScope(route: typeof RouteRef.Type | null | undefined): Scope {
+function routeScope({ modes }: Coverage, route: typeof RouteRef.Type | null | undefined): Scope {
   if (!route?.mode) return "network";
-  if (route.mode !== "SUBWAY") return "other";
+  if (!modes.includes(route.mode)) return "other";
   return route.shortName ? { route: route.shortName } : "network";
 }
 
-function stopScope(stop: typeof StopRef.Type | null | undefined): Scope {
+function stopScope({ modes }: Coverage, stop: typeof StopRef.Type | null | undefined): Scope {
   if (!stop) return "network";
-  // A station's mode is drawn from all its bays, so a subway station can report BUS.
-  if (stop.vehicleMode && stop.vehicleMode !== "SUBWAY" && stop.locationType !== "STATION")
+  // A station's mode is drawn from all its bays, so one shared by both modes reports either.
+  if (stop.vehicleMode && !modes.includes(stop.vehicleMode) && stop.locationType !== "STATION")
     return "other";
   return stop.gtfsId && stop.name ? { stop } : "network";
 }
 
 /** What one entity says the alert covers. Anything it doesn't say plainly is the whole network. */
-function scopeOf(entity: typeof Entity.Type): Scope {
+function scopeOf(coverage: Coverage, entity: typeof Entity.Type): Scope {
   switch (entity.__typename) {
     case "Route":
-      return routeScope(entity);
+      return routeScope(coverage, entity);
     case "Stop":
-      return stopScope(entity);
+      return stopScope(coverage, entity);
     case "Pattern":
     case "StopOnRoute":
     case "Trip":
-      return routeScope(entity.route);
+      return routeScope(coverage, entity.route);
     case "StopOnTrip":
-      return routeScope(entity.trip?.route);
+      return routeScope(coverage, entity.trip?.route);
     case "RouteType":
-      return typeof entity.routeType === "number" && isOtherRouteType(entity.routeType)
+      return typeof entity.routeType === "number" && coverage.isOtherRouteType(entity.routeType)
         ? "other"
         : "network";
     default:
@@ -81,11 +98,12 @@ const instant = (seconds: number) => new Date(seconds * 1000).toISOString();
 const staticId = (id: string) => id.slice(id.indexOf(":") + 1);
 
 /**
- * Reads an OpenTripPlanner `alerts` query for a subway operator that shares its planner with
- * buses. A row is dropped only when every entity positively names another mode. A row that
- * can't be read leaves the read partial.
+ * Reads an OpenTripPlanner `alerts` query for one mode of a planner that carries several. A row is
+ * dropped only when every entity positively names another mode. A row that can't be read leaves
+ * the read partial.
  */
-export function normalizeOpenTripPlannerSubwayAlerts(payload: unknown) {
+export function normalizeOpenTripPlannerAlerts(payload: unknown, mode: keyof typeof COVERAGE) {
+  const coverage = COVERAGE[mode];
   const document = Schema.decodeUnknownSync(Document)(payload);
   // GraphQL answers 200 for a failed resolver, which must not read as a quiet board.
   if (document.errors?.length) throw new Error("OpenTripPlanner returned errors");
@@ -100,7 +118,7 @@ export function normalizeOpenTripPlannerSubwayAlerts(payload: unknown) {
       unread++;
       return [];
     }
-    const scopes = row.entities.map(scopeOf);
+    const scopes = row.entities.map((entity) => scopeOf(coverage, entity));
     if (scopes.length && scopes.every((scope) => scope === "other")) return [];
     const isNetwork = !scopes.length || scopes.includes("network");
     const routes = isNetwork

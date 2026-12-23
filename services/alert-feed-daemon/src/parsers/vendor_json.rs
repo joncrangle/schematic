@@ -346,7 +346,16 @@ pub fn normalize(payload: Value, parser: &str) -> Result<Value, io::Error> {
         return super::etaspot_announcements::normalize(&payload);
     }
     if parser == "opentripplanner-subway-alerts" {
-        return super::opentripplanner_alerts::normalize(&payload);
+        return super::opentripplanner_alerts::normalize(&payload, Mode::Subway);
+    }
+    if parser == "opentripplanner-bus-alerts" {
+        return super::opentripplanner_alerts::normalize(&payload, Mode::Bus);
+    }
+    if parser == "peak-transit-notices" {
+        return super::peak_transit_notices::normalize(&payload);
+    }
+    if parser == "bustime-service-bulletins" {
+        return super::bustime_service_bulletins::normalize(&payload);
     }
     if parser == "service-message-list" {
         return super::service_message_list::normalize(&payload);
