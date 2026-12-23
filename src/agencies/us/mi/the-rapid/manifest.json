@@ -122,15 +122,25 @@
     "lineIds": ["90", "46", "2", "4", "9", "11", "28"],
     "rules": [
       {
+        "priority": 300,
+        "match": {
+          "textPatterns": ["\\broutes? 37/48/85 (no service|will not be running)\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
         "priority": 200,
         "raisesOnly": true,
         "match": {
           "excludeEffects": ["ACCESSIBILITY_ISSUE"],
           "textPatterns": [
             "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
-            "\\bno (bus )?service\\b",
+            "(?<!\\broutes? 37/48/85 )\\bno (bus )?service\\b",
             "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
-            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b"
+            "(?<!\\broutes? 37/48/85 (will )?)\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b"
           ]
         },
         "result": {
