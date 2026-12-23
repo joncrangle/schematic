@@ -130,6 +130,86 @@
           "feedStopIds": ["SLM"]
         }
       ]
+    },
+    {
+      "id": "cascades-east-transit-flixbus-us-grant-county-people-mover-redmondtransitcenter",
+      "endpoints": [
+        {
+          "agencyId": "cascades-east-transit",
+          "stationId": "redmond",
+          "stationName": "Redmond Transit Center"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Redmond Transit Center",
+          "feedStopIds": ["e8f7848e-10db-4868-9c46-6066469eef0e"]
+        },
+        {
+          "agencyId": "grant-county-people-mover",
+          "stationId": "redmond-transit-center",
+          "stationName": "Redmond Transit Center"
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-grant-county-people-mover-redmond-airport",
+      "endpoints": [
+        {
+          "agencyId": "grant-county-people-mover",
+          "stationId": "redmond-airport",
+          "stationName": "Redmond Airport"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Redmond Airport",
+          "feedStopIds": ["9c16a3f2-a426-42f7-8b79-00a2b2a19ccf"]
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-grant-county-people-mover-burns",
+      "endpoints": [
+        {
+          "agencyId": "grant-county-people-mover",
+          "stationId": "burns-reids",
+          "stationName": "Reid’s Country Store"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Burns (Reids Country Store)",
+          "feedStopIds": ["addd4339-a5b1-4f4d-92b2-ce602c915e24"]
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-grant-county-people-mover-vale",
+      "endpoints": [
+        {
+          "agencyId": "grant-county-people-mover",
+          "stationId": "vale",
+          "stationName": "Vale Courthouse"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Vale (Malheur County Courthouse)",
+          "feedStopIds": ["326bdc64-52e0-47be-a08e-ba68c9fa385e"]
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-grant-county-people-mover-ontario",
+      "endpoints": [
+        {
+          "agencyId": "grant-county-people-mover",
+          "stationId": "ontario-transit-hub",
+          "stationName": "Snake River Transit Hub"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Ontario (Malheur Counc Aging Bldg)",
+          "feedStopIds": ["2d706bd8-47cd-4ead-a3ae-a48ce9992251"]
+        }
+      ]
     }
   ],
   "exclusions": [
@@ -142,6 +222,40 @@
       "right": {
         "agencyId": "wilsonville-smart",
         "stationName": "2nd Ave & Cedar"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "cascades-east-transit",
+        "stationName": "Prineville Library",
+        "stationId": "prineville-library"
+      },
+      "right": {
+        "agencyId": "grant-county-people-mover",
+        "stationName": "Prineville - McDonald's Hwy. 26 NW 3rd Street"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "cascades-east-transit",
+        "stationName": "Prineville Library",
+        "stationId": "prineville-library"
+      },
+      "right": {
+        "agencyId": "grant-county-people-mover",
+        "stationName": "Prineville - McDonald's NW 2nd Street"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "cascades-east-transit",
+        "stationName": "Prineville Library",
+        "stationId": "prineville-library"
+      },
+      "right": {
+        "agencyId": "grant-county-people-mover",
+        "stationName": "Prineville",
+        "stationId": "prineville"
       }
     }
   ],

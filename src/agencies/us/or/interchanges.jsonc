@@ -435,12 +435,24 @@
     }
   },
   {
-    "id": "cascades-east-transit-flixbus-us-hawthorne",
+    "id": "cascades-east-transit-flixbus-us-grant-county-people-mover-hawthorne",
     "endpoints": [
       {
         "agencyId": "cascades-east-transit",
         "stationName": "Hawthorne Station",
-        "stationId": "hawthorne"
+        "stationId": "hawthorne",
+        "feedStopIds": [
+          "130057",
+          "130167",
+          "130190",
+          "130191",
+          "130192",
+          "130193",
+          "130194",
+          "130207",
+          "130230",
+          "141955"
+        ]
       },
       {
         "agencyId": "flixbus-us",
@@ -448,11 +460,26 @@
         "feedStopIds": [
           "016d0395-33ef-46c3-a2be-f3f8349f8a6e"
         ]
+      },
+      {
+        "agencyId": "grant-county-people-mover",
+        "stationName": "Bend Hawthorne Station",
+        "stationId": "bend-hawthorne"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "cascades-east-transit": {
+        "dx": 90.3,
+        "dy": 28
+      },
+      "grant-county-people-mover": {
+        "dx": 28,
+        "dy": 28
+      }
+    }
   },
   {
-    "id": "cascades-east-transit-flixbus-us-redmondtransitcenter",
+    "id": "cascades-east-transit-flixbus-us-grant-county-people-mover-redmondtransitcenter",
     "endpoints": [
       {
         "agencyId": "cascades-east-transit",
@@ -465,8 +492,23 @@
         "feedStopIds": [
           "e8f7848e-10db-4868-9c46-6066469eef0e"
         ]
+      },
+      {
+        "agencyId": "grant-county-people-mover",
+        "stationName": "Redmond Transit Center",
+        "stationId": "redmond-transit-center"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "cascades-east-transit": {
+        "dx": 86.3,
+        "dy": -28
+      },
+      "grant-county-people-mover": {
+        "dx": 49.65,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "cascades-east-transit-flixbus-us-sisters",
@@ -1061,6 +1103,99 @@
       },
       "philomath-connection": {
         "dx": 28,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "flixbus-us-grant-county-people-mover-burns",
+    "endpoints": [
+      {
+        "agencyId": "grant-county-people-mover",
+        "stationName": "Reid’s Country Store",
+        "stationId": "burns-reids"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Burns (Reids Country Store)",
+        "feedStopIds": [
+          "addd4339-a5b1-4f4d-92b2-ce602c915e24"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-grant-county-people-mover-ontario",
+    "endpoints": [
+      {
+        "agencyId": "grant-county-people-mover",
+        "stationName": "Snake River Transit Hub",
+        "stationId": "ontario-transit-hub"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Ontario (Malheur Counc Aging Bldg)",
+        "feedStopIds": [
+          "2d706bd8-47cd-4ead-a3ae-a48ce9992251"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-grant-county-people-mover-redmond-airport",
+    "endpoints": [
+      {
+        "agencyId": "grant-county-people-mover",
+        "stationName": "Redmond Airport",
+        "stationId": "redmond-airport"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Redmond Airport",
+        "feedStopIds": [
+          "9c16a3f2-a426-42f7-8b79-00a2b2a19ccf"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-grant-county-people-mover-vale",
+    "endpoints": [
+      {
+        "agencyId": "grant-county-people-mover",
+        "stationName": "Vale Courthouse",
+        "stationId": "vale"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Vale (Malheur County Courthouse)",
+        "feedStopIds": [
+          "326bdc64-52e0-47be-a08e-ba68c9fa385e"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "grant-county-people-mover-valley-transit-walla-walla-wallawallavaclinic",
+    "endpoints": [
+      {
+        "agencyId": "grant-county-people-mover",
+        "stationName": "Walla Walla VA Clinic",
+        "stationId": "walla-walla-va"
+      },
+      {
+        "agencyId": "valley-transit-walla-walla",
+        "stationName": "VA Medical Center",
+        "stationId": "va"
+      }
+    ],
+    "badgeOffsets": {
+      "grant-county-people-mover": {
+        "dx": 92,
+        "dy": 0
+      },
+      "valley-transit-walla-walla": {
+        "dx": 0,
         "dy": -28
       }
     }
