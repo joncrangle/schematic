@@ -112,7 +112,8 @@
       "parser": "notice-blocks",
       "url": "https://newcastletransit.org/",
       "noticeBlocks": {
-        "block": ".display-posts-listing > li"
+        "block": ".display-posts-listing > li",
+        "emptyTexts": ["*", "**"]
       },
       "coverage": "partial",
       "partialOnFailure": true,
