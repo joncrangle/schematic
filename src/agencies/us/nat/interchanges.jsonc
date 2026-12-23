@@ -2817,16 +2817,6 @@
         ]
       },
       {
-        "agencyId": "butler-transit-authority",
-        "stationName": "Penn Station & Steel Tower",
-        "stationId": "penn-station",
-        "feedStopIds": [
-          "524",
-          "525",
-          "526"
-        ]
-      },
-      {
         "agencyId": "new-castle-area-transit",
         "stationName": "Pittsburgh Penn Station",
         "stationId": "penn-station"
@@ -2844,25 +2834,21 @@
       },
       "westmoreland-transit": {
         "dx": 0,
-        "dy": -92,
+        "dy": -80,
         "layout": "vertical"
       },
       "beaver-county-transit": {
-        "dx": -84,
-        "dy": 0,
-        "layout": "vertical"
+        "dx": -28,
+        "dy": -28
       },
       "new-castle-area-transit": {
-        "dx": 0,
-        "dy": 28
+        "dx": 84,
+        "dy": -28,
+        "layout": "vertical"
       },
       "pittsburgh-regional-transit": {
         "dx": 0,
         "dy": -28
-      },
-      "butler-transit-authority": {
-        "dx": 0,
-        "dy": 44
       }
     }
   },
@@ -9034,74 +9020,6 @@
         "agencyId": "pittsburgh-regional-transit",
         "stationName": "Pittsburgh International Airport",
         "stationId": "pittsburgh-international-airport"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-pocono-pony-marshallscreekpr",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Marshalls Creek",
-        "feedStopIds": [
-          "95968780-80e9-4d75-b2d7-fbf0ff378ec0"
-        ]
-      },
-      {
-        "agencyId": "pocono-pony",
-        "stationName": "Marshalls Creek P&R",
-        "stationId": "marshalls-creek"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-pueblo-transit-transitcenter",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Pueblo Transit",
-        "feedStopIds": [
-          "bd9d6dbe-f924-4ec0-8b49-fc56d09d2f70"
-        ]
-      },
-      {
-        "agencyId": "pueblo-transit",
-        "stationName": "Transit Center",
-        "stationId": "transit-center"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-pvta-northampton",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Northampton (Northampton Market)",
-        "feedStopIds": [
-          "e419039e-fa95-4484-8b64-80aed2e5e8fc"
-        ]
-      },
-      {
-        "agencyId": "pvta",
-        "stationName": "Northampton",
-        "stationId": "northampton"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-pvta-umass",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "University of Massachusetts Amherst",
-        "feedStopIds": [
-          "9b6af8a7-3ecb-11ea-8017-02437075395e"
-        ]
-      },
-      {
-        "agencyId": "pvta",
-        "stationName": "UMass",
-        "stationId": "umass"
       }
     ]
   },
