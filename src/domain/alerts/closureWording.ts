@@ -1637,3 +1637,48 @@ export function partDaySubject(sentence: string): string | undefined {
   const { subject = "", day } = partDayLoss.exec(bareOf(sentence))?.groups ?? {};
   return day && oneDay.test(day) ? subject : undefined;
 }
+
+function compileOffices() {
+  const owner = String.raw`(?:city|county|town(?:ship)?|village|borough|parish|municipal|state|federal|government)(?: of (?:[\p{L}'-]+ ){0,2}[\p{L}'-]+)?`;
+  const kind = String.raw`(?:(?:administrati(?:ve|on)|customer (?:service|care)|business|main|billing) )?`;
+  const place = String.raw`${kind}(?:offices?|facilit(?:y|ies)|lobb(?:y|ies)|departments?|buildings?|customer service(?: (?:cent(?:er|re)|desk)s?)?|ticket (?:counters?|windows?|offices?|booths?))`;
+  const places = String.raw`${place}(?:(?:,? (?:and|&) |, )${place})*`;
+  return {
+    /** Offices the agency shares with its city, as "RTA and city offices". */
+    shared: new RegExp(
+      String.raw`^(?<name>.+?)(?: (?:and|&)|(?:, ${owner})+,? (?:and|&)) ${owner} ${places}$`,
+      "iu",
+    ),
+    /** What runs, closed together with offices, as "Metro service and offices". */
+    withService: new RegExp(
+      String.raw`^(?<service>.+? services?) (?:and|&) (?:(?:its|our|the|all) ){0,2}(?:${owner} )?${places}$`,
+      "iu",
+    ),
+  };
+}
+let compiledOffices: ReturnType<typeof compileOffices> | undefined;
+const officeWording = () => (compiledOffices ??= compileOffices());
+
+/**
+ * Who shares closed offices with a city. "Metro and its offices" and "Metro and offices" may close
+ * Metro itself, so neither is one.
+ */
+export const officeSharer = (subject: string): string | undefined =>
+  officeWording().shared.exec(plain(subject))?.groups?.name;
+
+/** The service that closes along with offices. */
+export const serviceWithOffices = (subject: string): string | undefined =>
+  officeWording().withService.exec(plain(subject))?.groups?.service;
+
+/** True when a sentence may say that service stops, whatever else it says. */
+export const mayStopService = (sentence: string): boolean => {
+  const said = plain(sentence).replace(/\bcustomer service\b/giu, " ");
+  return (
+    /\b(?:no|not|without|cannot|\w+n't)\b[^.;]*\b(?:services?|bus(?:es)?|transit|routes?|trips?|run\w*|operat\w*)\b/iu.test(
+      said,
+    ) ||
+    /\b(?:services?|bus(?:es)?|transit|routes?|trips?)\b[^.;]*\b(?:suspend|cancel|clos|stop|ceas|halt|end)\w*/iu.test(
+      said,
+    )
+  );
+};

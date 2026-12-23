@@ -1762,6 +1762,12 @@ These run after decoding, for direct and daemon sources alike:
   the next sentence keeps ADA paratransit running. When a feed's period covers
   only the first of several closed days in a row, the next days are still added.
 
+  "FT and city offices will be closed on December 25" closes only offices, as do shared facilities,
+  lobbies, departments, customer service and ticket counters. It counts as a closure when the notice
+  may also say that service stops on a day that can't be read. "FT and its offices", "FT service and
+  offices" and wording that could mean either, such as "FT and offices" or "FT and customer service",
+  close the network.
+
   Numeric days read like named ones, as in "No bus service on 12/25". A United States agency's are
   month first. Elsewhere a number above 12 in the notice must show the order, and a day that could be
   either, such as "1/2", stays unread. So does a pair of the agency's own `lineIds` with nothing to
