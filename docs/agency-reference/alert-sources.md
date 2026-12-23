@@ -1415,6 +1415,12 @@ These run after decoding, for direct and daemon sources alike:
   45 days of the notice's update. The closed day's own part may only say that
   nothing runs and that offices close.
 
+  A day with no service joined to an early end, as in "Services end at 7 p.m.
+  on Christmas Eve (December 24), with no service on Christmas Day (December
+  25).", is read as a sentence of its own. The early end must be the whole
+  service's: the agency by name, or all services, routes or buses. After a
+  route, stop, day type or place, the sentence stays whole.
+
   Under a line such as "Note the following holiday service schedule
   exceptions:", each row such as "- Friday, December 25th | No Service" is read
   as a sentence, with or without its dash. Fares described above the list don't stop it, unless they name
@@ -1426,6 +1432,7 @@ These run after decoding, for direct and daemon sources alike:
   together with the notice's wording to rate it `delay` and `degraded`. If the
   wording changes so that a day can't be read, the rule stops matching and the
   notice is a suspension again. Exclude any second loss in the rule's pattern.
+
 - **`preserveFeedPeriods: true`** beside `titleDateTimezone` when the machine
   feed's periods are verified impact windows, so date-only web captions can't
   widen them.

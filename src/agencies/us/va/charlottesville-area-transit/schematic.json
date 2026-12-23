@@ -1,0 +1,711 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 1040,
+  "lines": [
+    {
+      "id": "1",
+      "name": "1 PVCC / Woolen Mills",
+      "color": "#F47721",
+      "points": [
+        {
+          "x": 760,
+          "y": 940
+        },
+        {
+          "x": 760,
+          "y": 640
+        },
+        {
+          "x": 980,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "2 5th St Station",
+      "color": "#9C4E0F",
+      "points": [
+        {
+          "x": 760,
+          "y": 640
+        },
+        {
+          "x": 660,
+          "y": 740
+        },
+        {
+          "x": 660,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "3 Southwood / Belmont",
+      "color": "#2B328A",
+      "points": [
+        {
+          "x": 760,
+          "y": 640
+        },
+        {
+          "x": 660,
+          "y": 740
+        },
+        {
+          "x": 660,
+          "y": 820
+        },
+        {
+          "x": 520,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "4 Cherry Ave / Harris Rd",
+      "color": "#ED2124",
+      "points": [
+        {
+          "x": 760,
+          "y": 640
+        },
+        {
+          "x": 680,
+          "y": 720
+        },
+        {
+          "x": 480,
+          "y": 720
+        },
+        {
+          "x": 420,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "5 Commonwealth",
+      "color": "#0B7A8C",
+      "points": [
+        {
+          "x": 420,
+          "y": 380
+        },
+        {
+          "x": 420,
+          "y": 240
+        },
+        {
+          "x": 520,
+          "y": 140
+        },
+        {
+          "x": 720,
+          "y": 140
+        },
+        {
+          "x": 800,
+          "y": 60
+        },
+        {
+          "x": 860,
+          "y": 60
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "11 Locust Ave / Rio Rd",
+      "color": "#68BD45",
+      "points": [
+        {
+          "x": 760,
+          "y": 640
+        },
+        {
+          "x": 860,
+          "y": 540
+        },
+        {
+          "x": 860,
+          "y": 280
+        },
+        {
+          "x": 720,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "Trolley",
+      "name": "Free Trolley",
+      "color": "#086D38",
+      "points": [
+        {
+          "x": 760,
+          "y": 640
+        },
+        {
+          "x": 320,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "7 Emmet St / Seminole Trail",
+      "color": "#752B8F",
+      "points": [
+        {
+          "x": 760,
+          "y": 640
+        },
+        {
+          "x": 480,
+          "y": 640
+        },
+        {
+          "x": 420,
+          "y": 580
+        },
+        {
+          "x": 420,
+          "y": 380
+        },
+        {
+          "x": 500,
+          "y": 300
+        },
+        {
+          "x": 560,
+          "y": 300
+        },
+        {
+          "x": 720,
+          "y": 140
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown-transit-station",
+      "name": "Downtown Transit Station",
+      "x": 760,
+      "y": 640,
+      "lines": ["1", "2", "3", "4", "7", "11", "Trolley"],
+      "label": {
+        "x": 786,
+        "y": 676,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "union-station",
+      "name": "Union Station (W Main St)",
+      "x": 580,
+      "y": 640,
+      "lines": ["7", "Trolley"],
+      "label": {
+        "x": 580,
+        "y": 606,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "uva-chapel",
+      "name": "UVA Chapel",
+      "x": 320,
+      "y": 640,
+      "lines": ["Trolley"],
+      "label": {
+        "x": 320,
+        "y": 676,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "central-grounds",
+      "name": "Central Grounds Garage",
+      "x": 420,
+      "y": 520,
+      "lines": ["7"],
+      "label": {
+        "x": 394,
+        "y": 526,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "barracks-road",
+      "name": "Barracks Road Shopping Center",
+      "x": 420,
+      "y": 380,
+      "lines": ["5", "7"],
+      "label": {
+        "x": 394,
+        "y": 386,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "commonwealth",
+      "name": "Commonwealth Dr",
+      "x": 420,
+      "y": 260,
+      "lines": ["5"],
+      "label": {
+        "x": 394,
+        "y": 266,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hydraulic-emmet",
+      "name": "Hydraulic Rd at Emmet St",
+      "x": 500,
+      "y": 300,
+      "lines": ["7"],
+      "label": {
+        "x": 526,
+        "y": 330,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mall-drive",
+      "name": "Mall Dr (Fashion Square)",
+      "x": 720,
+      "y": 140,
+      "lines": ["5", "7", "11"],
+      "label": {
+        "x": 694,
+        "y": 112,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 860,
+      "y": 60,
+      "lines": ["5"],
+      "label": {
+        "x": 886,
+        "y": 66,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "northeast-park",
+      "name": "Northeast Park",
+      "x": 860,
+      "y": 420,
+      "lines": ["11"],
+      "label": {
+        "x": 886,
+        "y": 426,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "woolen-mills",
+      "name": "Riverside Ave (Woolen Mills)",
+      "x": 980,
+      "y": 640,
+      "lines": ["1"],
+      "label": {
+        "x": 980,
+        "y": 606,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "monticello-elliott",
+      "name": "Monticello Ave at Elliott Ave",
+      "x": 760,
+      "y": 800,
+      "lines": ["1"],
+      "label": {
+        "x": 786,
+        "y": 806,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pvcc",
+      "name": "PVCC",
+      "x": 760,
+      "y": 940,
+      "lines": ["1"],
+      "label": {
+        "x": 786,
+        "y": 946,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fifth-street-station",
+      "name": "5th St Station",
+      "x": 660,
+      "y": 900,
+      "lines": ["2"],
+      "label": {
+        "x": 686,
+        "y": 906,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "southwood",
+      "name": "Southwood",
+      "x": 520,
+      "y": 960,
+      "lines": ["3"],
+      "label": {
+        "x": 494,
+        "y": 966,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cherry-10th",
+      "name": "Cherry Ave at 10th St",
+      "x": 540,
+      "y": 720,
+      "lines": ["4"],
+      "label": {
+        "x": 540,
+        "y": 756,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "willoughby",
+      "name": "Willoughby Square",
+      "x": 420,
+      "y": 780,
+      "lines": ["4"],
+      "label": {
+        "x": 394,
+        "y": 786,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["pvcc", "monticello-elliott", "downtown-transit-station", "woolen-mills"],
+    "2": ["downtown-transit-station", "fifth-street-station"],
+    "3": ["downtown-transit-station", "southwood"],
+    "4": ["downtown-transit-station", "cherry-10th", "willoughby"],
+    "5": ["barracks-road", "commonwealth", "mall-drive", "walmart"],
+    "7": [
+      "downtown-transit-station",
+      "union-station",
+      "central-grounds",
+      "barracks-road",
+      "hydraulic-emmet",
+      "mall-drive"
+    ],
+    "11": ["downtown-transit-station", "northeast-park", "mall-drive"],
+    "Trolley": ["downtown-transit-station", "union-station", "uva-chapel"]
+  },
+  "stationAliases": {
+    "id:17333": "downtown-transit-station",
+    "id:11101": "union-station",
+    "id:11091": "union-station",
+    "id:11186": "union-station",
+    "id:11908": "uva-chapel",
+    "id:10472": "central-grounds",
+    "id:13265": "barracks-road",
+    "id:13157": "barracks-road",
+    "id:13072": "commonwealth",
+    "id:16520": "hydraulic-emmet",
+    "id:17118": "mall-drive",
+    "id:16583": "mall-drive",
+    "id:13296": "walmart",
+    "id:18203": "northeast-park",
+    "id:12902": "northeast-park",
+    "id:19041": "woolen-mills",
+    "id:12676": "monticello-elliott",
+    "id:19877": "monticello-elliott",
+    "id:12800": "pvcc",
+    "id:20054": "fifth-street-station",
+    "id:12939": "southwood",
+    "id:14547": "cherry-10th",
+    "id:19428": "cherry-10th",
+    "id:19324": "willoughby"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 870,
+      "y": 610,
+      "color": "#F47721",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 694,
+      "y": 860,
+      "color": "#9C4E0F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 548,
+      "y": 892,
+      "color": "#2B328A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 520,
+      "y": 686,
+      "color": "#ED2124",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 436,
+      "y": 170,
+      "color": "#0B7A8C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 386,
+      "y": 450,
+      "color": "#752B8F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 894,
+      "y": 500,
+      "color": "#68BD45",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Trolley",
+      "num": "T",
+      "x": 380,
+      "y": 610,
+      "color": "#086D38",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 180,
+      "maxX": 1100,
+      "minY": 20,
+      "maxY": 1000
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -78.524,
+    "refLonEast": -78.456,
+    "refXWest": 420,
+    "refXEast": 980,
+    "refLatNorth": 38.097,
+    "refLatSouth": 37.999,
+    "refYNorth": 60,
+    "refYSouth": 960
+  },
+  "stationIndex": [
+    {
+      "id": "20054",
+      "schematicId": "fifth-street-station",
+      "name": "5th St Station",
+      "lat": 38.01011276245117,
+      "lon": -78.4983901977539,
+      "lines": ["2"],
+      "platformIds": ["20054"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "barracks-road",
+      "schematicId": "barracks-road",
+      "name": "Barracks Road Shopping Center",
+      "lat": 38.04875183105469,
+      "lon": -78.50444030761719,
+      "lines": ["5", "7"],
+      "platformIds": ["13157", "13265"],
+      "departureRouteIds": ["5", "7"]
+    },
+    {
+      "id": "10472",
+      "schematicId": "central-grounds",
+      "name": "Central Grounds Garage",
+      "lat": 38.036293029785156,
+      "lon": -78.50785827636719,
+      "lines": ["7"],
+      "platformIds": ["10472"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "cherry-10th",
+      "schematicId": "cherry-10th",
+      "name": "Cherry Ave at 10th St",
+      "lat": 38.02845764160156,
+      "lon": -78.49683380126953,
+      "lines": ["4"],
+      "platformIds": ["14547", "19428"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "13072",
+      "schematicId": "commonwealth",
+      "name": "Commonwealth Dr",
+      "lat": 38.07143020629883,
+      "lon": -78.49070739746094,
+      "lines": ["5"],
+      "platformIds": ["13072"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "17333",
+      "schematicId": "downtown-transit-station",
+      "name": "Downtown Transit Station",
+      "lat": 38.028987884521484,
+      "lon": -78.47733306884766,
+      "lines": ["1", "11", "2", "3", "4", "7", "Trolley"],
+      "platformIds": ["17333"],
+      "departureRouteIds": ["1", "10", "11", "2", "3", "4", "6", "7", "8", "9", "Trolley"]
+    },
+    {
+      "id": "16520",
+      "schematicId": "hydraulic-emmet",
+      "name": "Hydraulic Rd at Emmet St",
+      "lat": 38.06278991699219,
+      "lon": -78.49212646484375,
+      "lines": ["7"],
+      "platformIds": ["16520"],
+      "departureRouteIds": ["7", "8"]
+    },
+    {
+      "id": "mall-drive",
+      "schematicId": "mall-drive",
+      "name": "Mall Dr (Fashion Square)",
+      "lat": 38.07479476928711,
+      "lon": -78.47335052490234,
+      "lines": ["11", "5", "7"],
+      "platformIds": ["16583", "17118"],
+      "departureRouteIds": ["11", "5", "7"]
+    },
+    {
+      "id": "monticello-elliott",
+      "schematicId": "monticello-elliott",
+      "name": "Monticello Ave at Elliott Ave",
+      "lat": 38.01857376098633,
+      "lon": -78.47504425048828,
+      "lines": ["1"],
+      "platformIds": ["12676", "19877"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "northeast-park",
+      "schematicId": "northeast-park",
+      "name": "Northeast Park",
+      "lat": 38.04206466674805,
+      "lon": -78.46520233154297,
+      "lines": ["11"],
+      "platformIds": ["12902", "18203"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "12800",
+      "schematicId": "pvcc",
+      "name": "PVCC",
+      "lat": 38.00517654418945,
+      "lon": -78.4881362915039,
+      "lines": ["1"],
+      "platformIds": ["12800"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "19041",
+      "schematicId": "woolen-mills",
+      "name": "Riverside Ave (Woolen Mills)",
+      "lat": 38.02696990966797,
+      "lon": -78.45626068115234,
+      "lines": ["1"],
+      "platformIds": ["19041"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "12939",
+      "schematicId": "southwood",
+      "name": "Southwood",
+      "lat": 37.99909210205078,
+      "lon": -78.52404022216797,
+      "lines": ["3"],
+      "platformIds": ["12939"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "union-station",
+      "schematicId": "union-station",
+      "name": "Union Station (W Main St)",
+      "lat": 38.03170394897461,
+      "lon": -78.49053192138672,
+      "lines": ["7", "Trolley"],
+      "platformIds": ["11091", "11101", "11186"],
+      "departureRouteIds": ["7", "9", "Trolley"]
+    },
+    {
+      "id": "11908",
+      "schematicId": "uva-chapel",
+      "name": "UVA Chapel",
+      "lat": 38.036197662353516,
+      "lon": -78.50466918945312,
+      "lines": ["Trolley"],
+      "platformIds": ["11908"],
+      "departureRouteIds": ["Trolley"]
+    },
+    {
+      "id": "13296",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 38.09650421142578,
+      "lon": -78.4670639038086,
+      "lines": ["5"],
+      "platformIds": ["13296"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "19324",
+      "schematicId": "willoughby",
+      "name": "Willoughby Square",
+      "lat": 38.01356887817383,
+      "lon": -78.5023422241211,
+      "lines": ["4"],
+      "platformIds": ["19324"],
+      "departureRouteIds": ["2", "3", "4", "6"]
+    }
+  ]
+}
