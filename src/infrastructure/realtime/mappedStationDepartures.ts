@@ -181,14 +181,11 @@ export function decodeMappedStationDepartures(
         mappedFlag(mappedField(departure, mapping.terminalField))
       )
         continue;
-      if (mapping.realtimePresenceField) {
-        const marker = trimmedString(mappedField(departure, mapping.realtimePresenceField));
-        if (
-          marker === undefined ||
-          (mapping.untrackedPattern && new RegExp(mapping.untrackedPattern, "u").test(marker))
-        )
-          continue;
-      }
+      if (
+        mapping.realtimePresenceField &&
+        trimmedString(mappedField(departure, mapping.realtimePresenceField)) === undefined
+      )
+        continue;
       const departureDirection = mappedField(departure, mapping.directionField) ?? direction;
       const aliasedDirection =
         mapping.directionAliases?.[String(departureDirection)] ?? departureDirection;
@@ -261,6 +258,10 @@ export function decodeMappedStationDepartures(
       const scheduledTime = scheduled ?? predictedTime;
       const departureHeadsign =
         trimmedString(mappedField(departure, mapping.headsignField)) ?? headsign;
+      const marker = trimmedString(mappedField(departure, mapping.realtimeMarkerField));
+      const isTracked =
+        marker !== undefined &&
+        !(mapping.untrackedPattern && new RegExp(mapping.untrackedPattern, "u").test(marker));
       arrivals.push({
         tripId:
           trimmedString(mappedField(departure, mapping.tripIdField)) ??
@@ -281,7 +282,7 @@ export function decodeMappedStationDepartures(
         isRealtime:
           !isUnpredicted &&
           (mapping.realtimeMarkerField
-            ? trimmedString(mappedField(departure, mapping.realtimeMarkerField)) !== undefined
+            ? isTracked
             : mapping.timeFormat === "countdown-seconds" ||
               mapping.realtimePresenceField !== undefined ||
               mappedFlag(mappedField(departure, mapping.realtimeField))),

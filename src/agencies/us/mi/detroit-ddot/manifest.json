@@ -110,7 +110,7 @@
           "timeFormat": "epoch-seconds",
           "directionField": "directionId",
           "tripIdField": "tripId",
-          "realtimePresenceField": "vid",
+          "realtimeMarkerField": "vid",
           "untrackedPattern": "(_schedBasedVehicle)$"
         }
       }

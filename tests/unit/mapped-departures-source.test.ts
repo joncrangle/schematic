@@ -55,18 +55,17 @@ const topology = {
     },
   ],
 };
-it("leaves out calls whose marker names no tracked vehicle", () => {
+it("keeps a call whose marker names no tracked vehicle, but not as live", () => {
+  const { realtimePresenceField: _, ...mapping } = feed.responseMapping!;
   const calls = [call, { ...call, trip: 124, bus: { key: "block_2-206_schedBasedVehicle" } }];
   const arrivals = decodeMappedStationDepartures(
     { board: { routes: [{ route: { key: "A1" }, calls }] } },
     "s1",
-    { ...feed.responseMapping!, untrackedPattern: "(_schedBasedVehicle)$" },
+    { ...mapping, realtimeMarkerField: "bus.key", untrackedPattern: "(_schedBasedVehicle)$" },
     undefined,
     now,
   );
-  expect(
-    arrivals.map((arrival) => [arrival.rawEntityId?.split("|")[0], arrival.isRealtime]),
-  ).toEqual([["station-s1-0-0", true]]);
+  expect(arrivals.map((arrival) => arrival.isRealtime)).toEqual([true, false]);
 });
 
 function makeSource(calls: unknown[] = [call]) {

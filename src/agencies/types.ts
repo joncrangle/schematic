@@ -1209,10 +1209,10 @@ export const StationDeparturesResponseMappingSchema = Schema.Struct({
   timeZone: Schema.optional(TimeZoneSchema),
   scheduledTimeField: Schema.optional(NonBlankStringSchema),
   realtimePresenceField: Schema.optional(NonBlankStringSchema),
-  /** Marker values that name no tracked vehicle; calls holding one are left out like unmarked ones. */
-  untrackedPattern: Schema.optional(IncidentIdentityPatternSchema),
   /** A call is live only when this field holds something; the others stay as timetable calls. */
   realtimeMarkerField: Schema.optional(NonBlankStringSchema),
+  /** Marker values that name no tracked vehicle; a call holding one is a timetable call too. */
+  untrackedPattern: Schema.optional(IncidentIdentityPatternSchema),
   routesPath: NonBlankStringSchema,
   routeIdField: NonBlankStringSchema,
   departuresField: NonBlankStringSchema,
@@ -1275,10 +1275,10 @@ const stationDeparturesFeedSchema = Schema.Struct({
     if (feed.pageToken && !feed.responseMapping)
       return { path: ["pageToken"], issue: "requires responseMapping" };
     const { timeFormat, timeZone, dateField } = feed.responseMapping ?? {};
-    if (feed.responseMapping?.untrackedPattern && !feed.responseMapping.realtimePresenceField)
+    if (feed.responseMapping?.untrackedPattern && !feed.responseMapping.realtimeMarkerField)
       return {
         path: ["responseMapping", "untrackedPattern"],
-        issue: "requires realtimePresenceField",
+        issue: "requires realtimeMarkerField",
       };
     if (dateField !== undefined && timeFormat !== "clock-12h")
       return { path: ["responseMapping", "dateField"], issue: "is for clock-12h times only" };
