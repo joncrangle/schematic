@@ -376,6 +376,7 @@ export const JsonAlertParserSchema = Schema.Union([
   Schema.Literal("transloc-messages"),
   Schema.Literal("tripshot-rider-notices"),
   Schema.Literal("service-message-list"),
+  Schema.Literal("bustime-service-bulletins"),
   Schema.Literal("etaspot-announcements"),
   Schema.Literal("opentripplanner-subway-alerts"),
   Schema.Literal("hubup-service-alerts"),
@@ -1447,6 +1448,10 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     timeZone: TimeZoneSchema,
     /** Query parameter naming the API method, for proxies that expose a single URL. */
     methodParameter: Schema.optional(NonBlankStringSchema),
+    /** The method a rider proxy names its predictions, where it isn't `getpredictions`. */
+    predictionsMethod: Schema.optional(Schema.Literal("predictionsforstop")),
+    /** Set false where the proxy serves no `getvehicles`: no positions are read. */
+    vehiclePositions: Schema.optional(Schema.Literal(false)),
     /** Stop codes sent in one prediction request; the API accepts at most ten. */
     stopsPerRequest: Schema.optional(
       Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 10 })),

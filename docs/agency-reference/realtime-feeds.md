@@ -901,7 +901,9 @@ Declare `format: "json"` for the BusTime developer API's `bustime-response`
 documents, with `timeZone` for their offset-free local stamps. `url` is the API
 base, queried as `<url>/getpredictions?format=json&stpid=…`; a proxy that serves
 one URL declares `methodParameter` instead, giving `<url>?<name>=getpredictions&stpid=…`.
-`stopsPerRequest` and `routesPerRequest` batch up to ten identifiers. A read
+`stopsPerRequest` and `routesPerRequest` batch up to ten identifiers. A rider proxy that names its
+predictions `predictionsforstop` declares that as `predictionsMethod`, and one with no
+`getvehicles` declares `vehiclePositions: false`. A read
 sends at most 40 requests, four at a time, shared by vehicles and predictions.
 
 Predictions are keyed by public stop code. A call needs an assigned vehicle, and

@@ -1,0 +1,216 @@
+{
+  "input": [
+    {
+      "sb": {
+        "nm": "detour",
+        "sbj": "detour subject",
+        "dtl": "Detail of detour",
+        "brf": "Brief",
+        "efct": "Detour",
+        "mod": "20261223 08:00:00",
+        "srvc": [
+          {
+            "rt": "26",
+            "stpid": ""
+          },
+          {
+            "rt": "25",
+            "stpid": ""
+          },
+          {
+            "rt": "26",
+            "stpid": ""
+          }
+        ]
+      }
+    },
+    {
+      "sb": {
+        "nm": "network",
+        "sbj": "network subject",
+        "dtl": "Detail of network",
+        "brf": "Brief",
+        "efct": "Other effect",
+        "mod": "20261223 08:00:00",
+        "srvc": []
+      }
+    },
+    {
+      "sb": {
+        "nm": "stop-only",
+        "sbj": "stop-only subject",
+        "dtl": "Detail of stop-only",
+        "brf": "Brief",
+        "efct": "Other effect",
+        "mod": "20261223 08:00:00",
+        "srvc": [
+          {
+            "rt": "7",
+            "stpid": ""
+          },
+          {
+            "rt": "",
+            "stpid": ""
+          }
+        ]
+      }
+    },
+    {
+      "sb": {
+        "nm": "brief",
+        "sbj": null,
+        "dtl": "",
+        "brf": "Brief",
+        "efct": "Other effect",
+        "mod": null,
+        "srvc": []
+      }
+    },
+    {
+      "sb": {
+        "nm": "twice",
+        "sbj": "twice subject",
+        "dtl": "First",
+        "brf": "Brief",
+        "efct": "Other effect",
+        "mod": null,
+        "srvc": [
+          {
+            "rt": "5",
+            "stpid": ""
+          },
+          {
+            "rt": "4",
+            "stpid": ""
+          }
+        ]
+      }
+    },
+    {
+      "sb": {
+        "nm": "twice",
+        "sbj": "twice subject",
+        "dtl": "Second",
+        "brf": "Brief",
+        "efct": "Other effect",
+        "mod": null,
+        "srvc": [
+          {
+            "rt": "6",
+            "stpid": ""
+          }
+        ]
+      }
+    },
+    {
+      "sb": {
+        "nm": "twice",
+        "sbj": "twice subject",
+        "dtl": "Third",
+        "brf": "Brief",
+        "efct": "Other effect",
+        "mod": null,
+        "srvc": [
+          {
+            "rt": "6",
+            "stpid": ""
+          }
+        ]
+      }
+    },
+    {
+      "sb": {
+        "nm": "broken"
+      }
+    }
+  ],
+  "output": {
+    "alerts": [
+      {
+        "id": "detour",
+        "title": "detour subject",
+        "description": "Detail of detour",
+        "category": "service",
+        "effect": "DETOUR",
+        "stopScoped": false,
+        "routes": ["26", "25"]
+      },
+      {
+        "id": "network",
+        "title": "network subject",
+        "description": "Detail of network",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "stopScoped": false
+      },
+      {
+        "id": "stop-only",
+        "title": "stop-only subject",
+        "description": "Detail of stop-only",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "stopScoped": false
+      },
+      {
+        "id": "brief",
+        "title": "brief",
+        "description": "Brief",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "stopScoped": false
+      },
+      {
+        "id": "twice|4,5",
+        "title": "twice subject",
+        "description": "First",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "stopScoped": false,
+        "routes": ["5", "4"]
+      },
+      {
+        "id": "twice|6",
+        "title": "twice subject",
+        "description": "Second",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "stopScoped": false,
+        "routes": ["6"]
+      },
+      {
+        "id": "twice|6|2",
+        "title": "twice subject",
+        "description": "Third",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "stopScoped": false,
+        "routes": ["6"]
+      }
+    ],
+    "partial": true
+  },
+  "edited": {
+    "sb": {
+      "nm": "detour",
+      "sbj": "detour subject, updated",
+      "dtl": "Longer detail of detour",
+      "brf": "Brief",
+      "efct": "Detour",
+      "mod": "20261223 11:30:00",
+      "srvc": [
+        {
+          "rt": "26",
+          "stpid": ""
+        },
+        {
+          "rt": "25",
+          "stpid": ""
+        },
+        {
+          "rt": "26",
+          "stpid": ""
+        }
+      ]
+    }
+  }
+}

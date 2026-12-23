@@ -208,7 +208,7 @@ export async function fetchBusTimeJsonArrivals(
     const byCode = new Map(batch.map((job) => [job.code, job]));
     const { document, observedAt } = await pollBusTime(
       feed,
-      requestUrl(feed, "getpredictions", "stpid", [...byCode.keys()]),
+      requestUrl(feed, feed.predictionsMethod ?? "getpredictions", "stpid", [...byCode.keys()]),
       options,
       (bytes) => envelope(bytes, "prd"),
     );
