@@ -334,6 +334,9 @@ pub fn normalize(payload: Value, parser: &str) -> Result<Value, io::Error> {
     if parser == "tripshot-rider-notices" {
         return super::tripshot_rider_notices::normalize(&payload);
     }
+    if parser == "downtowner-announcements" {
+        return super::downtowner_announcements::normalize(&payload);
+    }
     if parser == "etaspot-announcements" {
         return super::etaspot_announcements::normalize(&payload);
     }

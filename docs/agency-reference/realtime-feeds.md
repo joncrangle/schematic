@@ -17,6 +17,7 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 | `tmix_anyride`         | Consat/Tmix AnyRide; see [Tmix AnyRide](#tmix-anyride)                                                                 |
 | `fleet_integrations`   | Supplemental live vehicle positions; see [Fleet Integrations](#fleet-integrations)                                     |
 | `transloc`             | Ride Systems JSON tracking; see [TransLoc](#transloc-ride-systems)                                                     |
+| `downtowner`           | Downtowner rider maps; see [Downtowner](#downtowner-rider-maps)                                                        |
 | `etaspot`              | ETA SPOT rider service, for tenants without its GTFS-Realtime export; see [ETA SPOT](#eta-spot-rider-service)          |
 | `opentripplanner`      | OpenTripPlanner GraphQL stop departures; see [OpenTripPlanner](#opentripplanner)                                       |
 | `bustime`              | Clever Devices XML, JSON or text-page tracking; see [BusTime](#clever-devices-bustime)                                 |
@@ -782,6 +783,33 @@ The rows state no direction. TransLoc runs each route as one repeating pattern, 
 its GTFS often leaves off the return to the first stop, so the last listed stop is
 not a destination. A line drawn as a ring reads "Loop"; one drawn out and back stays
 unlabelled. Draw a route closed only when its shape is a real circuit.
+
+## Downtowner rider maps
+
+Declare `kind: "downtowner"`, `format: "json"` and the site's root URL. The site's
+numbers differ from GTFS, so map its stops in `stopIds` (`routes_stops.php`) and its
+routes in `routeIds` (`routes_routes.php`, which lists only routes running now). Match
+stops by name and position. A route left out of the maps isn't listed and marks its
+boards partial.
+
+`routes_eta.php?stop=<n>` answers one stop per request with each bus's next call in
+whole minutes, or `{}` when none is due. Core adds those to the document's `calculation_time` and refuses a
+document more than five minutes old. Rows name a bus but no trip or direction, so
+draw a circuit as a ring for its rows to read "Loop". For a route that always runs to one
+end, give that stop in `destinations`, so other stops show `→ <name>`.
+`routes_buses.php` gives vehicle fixes.
+
+Where one bus runs several routes in turn under a single rider route, list that rider
+route in `sharedLoop.routeIds` instead of `routeIds`. `sharedLoop.stopRoutes` then
+gives the route at each stop. At a stop the routes share, name the stops a bus can go
+to next and the route each one means:
+
+```json
+"stopRoutes": { "8": "red", "14": "blue", "13": { "8": "red", "14": "blue" } }
+```
+
+Core also reads the boards of those next stops and takes the one the bus reaches
+soonest. List only the first stop after each branch, since each costs a request.
 
 ## ETA SPOT rider service
 
