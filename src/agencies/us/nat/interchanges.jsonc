@@ -517,6 +517,27 @@
     ]
   },
   {
+    "id": "amtrak-citrus-connection-lakelandamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Lakeland Amtrak Station",
+        "feedStopIds": [
+          "LAK",
+          "LKL"
+        ]
+      },
+      {
+        "agencyId": "citrus-connection",
+        "stationName": "E Main St (Lakeland Amtrak)",
+        "stationId": "lakeland-amtrak",
+        "feedStopIds": [
+          "938"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-comet-columbia",
     "endpoints": [
       {

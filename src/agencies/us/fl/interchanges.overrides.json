@@ -2,6 +2,21 @@
   "boardingIdentityAgencyIds": ["palm-tran"],
   "hubs": [
     {
+      "id": "citrus-connection-flixbus-us-fortmeade",
+      "endpoints": [
+        {
+          "agencyId": "citrus-connection",
+          "stationName": "Fort Meade Community Center",
+          "feedStopIds": ["561"]
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Ft Meade (Community Ctr)",
+          "feedStopIds": ["04b6056e-3747-4337-9f79-9681a6f7eada"]
+        }
+      ]
+    },
+    {
       "id": "mcat-psta-pinesva",
       "endpoints": [
         {

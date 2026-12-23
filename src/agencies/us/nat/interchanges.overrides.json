@@ -23,7 +23,8 @@
     "jta",
     "rider-transit",
     "metro-stl",
-    "santa-maria-regional-transit"
+    "santa-maria-regional-transit",
+    "citrus-connection"
   ],
   "hubs": [
     {

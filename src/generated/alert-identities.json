@@ -443,6 +443,14 @@
       },
       "tripBuckets": 1
     },
+    "citrus-connection": {
+      "sourceHash": "6e5501496dc2e7bf0fed61992f2f012e69201d836fc32415bc6222678c76d003",
+      "generation": "7c00d23b3efbdc097d65f3979f48d0d78fafa5219272dd5b27127562a8aa09a6",
+      "scope": {
+        "hash": "735e23e4815dc2bb672f8dcd7f4e6ce58dc0be129906dda720f34814408f3b8f",
+        "bytes": 14770
+      }
+    },
     "citylink-edmond": {
       "sourceHash": "c3e30806f2db0fe15eec02662fbaad08223b1d848e0bb6900127c9f331a8a1c2",
       "generation": "e6c75f0519789687c924e9a4fc7c488c85d79135f93c9bd9461b1f3793b728e7",
