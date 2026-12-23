@@ -188,6 +188,17 @@
       },
       "tripBuckets": 1
     },
+    "bozeman-streamline": {
+      "sourceHash": "6a876b9939946d950469ed2faa35b62bec1720eaa5bb20d07c7cbc33a8304091",
+      "generation": "4777e58a5cda71580935c70c4288b0e1a6f5c93910ce1b5f88db2af41a7d273f",
+      "trips": {
+        "0": {
+          "hash": "b70576c67ce9a67b6f7ace9bd1b9467c4736536d3218efbc86369d8363333a08",
+          "bytes": 2512
+        }
+      },
+      "tripBuckets": 1
+    },
     "brampton": {
       "sourceHash": "a0c6ad44a6ca56842ba94fb9504301b7d34d8217a6ae4d7d4684a9e8169bab7c",
       "generation": "5b31d640b43a8089b067cfbe57fcbd46c9f7659ae01b71352e32788d55516b4c",
