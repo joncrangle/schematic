@@ -1,0 +1,215 @@
+{
+  "id": "pottstown-area-rapid-transit",
+  "name": "Pottstown Area Rapid Transit",
+  "shortName": "PART",
+  "serviceArea": "Pottstown, Pennsylvania and nearby townships",
+  "brandColor": "#46C495",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "pa"
+  },
+  "bounds": [
+    {
+      "minLat": 40.224,
+      "maxLat": 40.338,
+      "minLon": -75.692,
+      "maxLon": -75.567
+    }
+  ],
+  "focus": {
+    "lat": 40.2448,
+    "lon": -75.6512
+  },
+  "cityPresets": [
+    {
+      "name": "Transportation Center",
+      "lat": 40.2448,
+      "lon": -75.6512
+    }
+  ],
+  "popularSurfaceRoutes": ["2", "3", "4", "5", "6"],
+  "routeShortNames": {
+    "2": "Green",
+    "3": "Purple",
+    "4": "Yellow",
+    "5": "Blue",
+    "6": "Orange"
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Schedule and real-time data: Pottstown Area Rapid Transit",
+    "url": "https://pottstownarearapidtransit.com/",
+    "license": "Published by Pottstown Area Rapid Transit through Availtec InfoPoint. No explicit open-data licence or reuse terms were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Pottstown Area Rapid Transit GTFS",
+        "url": "https://part.rideralerts.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "pottstown-area-rapid-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#46C495",
+    "defaultTextColor": "#000000"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://part.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://part.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "stopSequenceZero": "published"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://part.rideralerts.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://pottstownarearapidtransit.com/alerts/",
+      "noticeBlocks": {
+        "block": ".hentry",
+        "title": ".entry-title",
+        "body": ".entry-content > p"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["2", "3", "4", "5", "6"],
+    "rules": [
+      {
+        "priority": 800,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "outdatedTimezone": "America/New_York"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 700,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+(?:via|along|through|down)\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['’]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
