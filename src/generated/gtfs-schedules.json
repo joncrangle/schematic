@@ -3280,15 +3280,15 @@
       }
     },
     "rutgers-nb": {
-      "sourceHash": "ae8a929743372227663ff75998e4f9de0837ad280a810da62e87ee15cea68fa5",
+      "sourceHash": "f301efba6ea6b445270fb24f0f46742bddec4363c874bb6c5cb00aa19e085207",
       "serviceDates": {
         "from": "20260703",
         "to": "20271209"
       },
       "packs": [
         {
-          "hash": "bacd4f67f05a19b33da64f731f45e19bb09de8a7a9ee00f497f861787afab8c1",
-          "bytes": 185283
+          "hash": "2c2b41c5cdaf8c9633ab0cfba197d327941d9e85932dfe35995d2225e0c29cf9",
+          "bytes": 186961
         }
       ],
       "routes": {
