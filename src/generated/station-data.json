@@ -110,11 +110,8 @@
       "lastServiceDate": "20271218"
     },
     "corvallis-transit": {
-      "waiting": {
-        "feedHash": "185d4c87f60b9da094d6245c2f9f0a073f8b8646bddcca6214f26a0b4c1d5da4",
-        "since": "2026-12-22",
-        "runs": 5
-      }
+      "feedHash": "185d4c87f60b9da094d6245c2f9f0a073f8b8646bddcca6214f26a0b4c1d5da4",
+      "lastServiceDate": "20271231"
     },
     "cowichan-valley": {
       "feedHash": "5e52bcb98b2c68ca11d9c791c2a22394a638bb6060ac3596ca35c50166c653e2",
@@ -129,11 +126,8 @@
       "lastServiceDate": "20270221"
     },
     "cyride": {
-      "waiting": {
-        "feedHash": "1275a9b2530be44e2c45dd11e10d3955c09088e9ca5d5e4c11aa1562f67dbc76",
-        "since": "2026-12-22",
-        "runs": 5
-      }
+      "feedHash": "252aa13670f0c10cb1708c9d7ac4780795cc40b72d5aef01d58441b96f7e5171",
+      "lastServiceDate": "20261231"
     },
     "danville-mass-transit": {
       "feedHash": "4807d0463e20191c42408cc9d30bb92e6abcf8d1330dbbf0da2a89dddefd18af",
@@ -156,11 +150,8 @@
       "lastServiceDate": "20270206"
     },
     "exo": {
-      "waiting": {
-        "feedHash": "a759987f45b7bb7337726fcb1713fa6d86999768cf6bce0685e15ba9a9b5ceda",
-        "since": "2026-12-22",
-        "runs": 5
-      }
+      "feedHash": "a759987f45b7bb7337726fcb1713fa6d86999768cf6bce0685e15ba9a9b5ceda",
+      "lastServiceDate": "20270613"
     },
     "fort-saskatchewan-transit": {
       "feedHash": "552eb8d6a0063570895a42bb66ede482b85b1622cb006ea1a1986ae995758ce5",
@@ -207,11 +198,8 @@
       "lastServiceDate": "20270424"
     },
     "harford-transit-link": {
-      "waiting": {
-        "feedHash": "ab7eebccb1e4acbb38eaf5d41ba5f05c7610a266332f554b569418fbbd95db6f",
-        "since": "2026-12-22",
-        "runs": 4
-      }
+      "feedHash": "e0a7a0979e5856b4c93cba24c670dc46a95d74a7c6beedf5e7f161cb8e003fb6",
+      "lastServiceDate": "20271231"
     },
     "harrisonburg-transit": {
       "feedHash": "af06063145ac34025625e223c1b28d826bda46da4eeffd92df5011c6890890ac",
@@ -242,11 +230,8 @@
       "lastServiceDate": "20991231"
     },
     "las-cruces-roadrunner": {
-      "waiting": {
-        "feedHash": "fead2e1642fea56f9128e633c12febb54f6aefaaa625f089846ddceef465594a",
-        "since": "2026-12-22",
-        "runs": 4
-      }
+      "feedHash": "540019bc7b5a207aa7419315dd2789be2767119f7ffb755eab89ea5fd8a98f7d",
+      "lastServiceDate": "20271231"
     },
     "lethbridge": {
       "feedHash": "30ced318b3192b619394b422c2eafd188c7761234608adab2b31101f4207cdba",
@@ -301,11 +286,8 @@
       "lastServiceDate": "20271231"
     },
     "mta-flint": {
-      "waiting": {
-        "feedHash": "01368a06073981622ad49cbcde9cba19498519aaf0edc03384b8c964d40210a8",
-        "since": "2026-12-22",
-        "runs": 5
-      }
+      "feedHash": "19dd998c6ebc69f0fff8feaed7582336faaf39c41509d9652c8d428125839f01",
+      "lastServiceDate": "20271231"
     },
     "nanaimo": {
       "feedHash": "5f2ca2c1d00c1c81db274114ec85c498105d5d77c546aca2de3a98f306818a5c",
@@ -316,11 +298,8 @@
       "lastServiceDate": "20271231"
     },
     "oc-transpo": {
-      "waiting": {
-        "feedHash": "ceb7b36ccbca2e916f12e946e7e2179bb8e30c65911f14281d4ba1c5175e11bd",
-        "since": "2026-12-22",
-        "runs": 5
-      }
+      "feedHash": "ceb7b36ccbca2e916f12e946e7e2179bb8e30c65911f14281d4ba1c5175e11bd",
+      "lastServiceDate": "20270120"
     },
     "ontario-northland": {
       "feedHash": "67187a1e734fccb6568128f48228de0ec77e1d0063129bd660bd64139642389f",
@@ -335,18 +314,12 @@
       "lastServiceDate": "20280115"
     },
     "ozark-regional-transit": {
-      "waiting": {
-        "feedHash": "0374ec8c46d11b0a3c99465b4210a31b31a3c034a6ecedf004c3b4e1bebd86ae",
-        "since": "2026-12-22",
-        "runs": 4
-      }
+      "feedHash": "01e24e27fa6a7a0b51558b57be1576aefaca3d566c2459fe6f2b2de28f9832e7",
+      "lastServiceDate": "20271231"
     },
     "parta": {
-      "waiting": {
-        "feedHash": "d776216fd28750b558b6613cae7ad2bb37a4cf0c15f7c980b59b4cade4888a35",
-        "since": "2026-12-22",
-        "runs": 5
-      }
+      "feedHash": "a8bcf2334a65989cbdeea5e45f8af255ee18cfe5f2c6e6f5d602d93e7932268b",
+      "lastServiceDate": "20270116"
     },
     "pasadena-transit": {
       "feedHash": "69ef8cf369f3008241cdfeed12c202bc154186a0c186eb6cc9b04d1f84992577",
@@ -421,22 +394,16 @@
       "lastServiceDate": "20270328"
     },
     "rtc": {
-      "waiting": {
-        "feedHash": "ba16eca3622e68a70b1b449418cd5542454f8099d8e5f8f303693d63dfb729e0",
-        "since": "2026-12-22",
-        "runs": 1
-      }
+      "feedHash": "1b1cb401e71df62687647ae96f03858df222bf489207c3c8fcb4402f3c32559e",
+      "lastServiceDate": "20270319"
     },
     "rtd-denver": {
       "feedHash": "5ecb3dbed175cabbecc4a6ffe2d46511735fd295f9eb75f16ba3b4753ad13506",
       "lastServiceDate": "20270327"
     },
     "saguenay": {
-      "waiting": {
-        "feedHash": "ab499522ffecfb18589d1fb798cbe9b383533bf8d62eef6e6a4075f7586bd88a",
-        "since": "2026-12-22",
-        "runs": 6
-      }
+      "feedHash": "b0d78144bcf01f68bced395ddef8b57dd453403eb5830ee817895475ab45c695",
+      "lastServiceDate": "20270404"
     },
     "saint-jean-sur-richelieu": {
       "feedHash": "cb115665a24f15e7ce79351e7a72245153fdc8c163b48e1d708283e939fea482",
@@ -477,11 +444,8 @@
       "lastServiceDate": "20271231"
     },
     "south-bend-transpo": {
-      "waiting": {
-        "feedHash": "69859d5e2f360a1b8cad349bfc51f6a59ed6f23ff47392b2afa5d393bccd7aa9",
-        "since": "2026-12-22",
-        "runs": 5
-      }
+      "feedHash": "1e399f3abf70796c4d6c5039e7b49385d29f03605354ab74a88148cc64628f27",
+      "lastServiceDate": "20271231"
     },
     "south-okanagan-similkameen": {
       "feedHash": "7910dc008ea8b9f46bdd730531c0fdcba5c23004327c8e29d26db7b44e40a02e",
@@ -519,18 +483,12 @@
       "lastServiceDate": "20261231"
     },
     "stl": {
-      "waiting": {
-        "feedHash": "f1a9e92d10bac9614656336fa921da0c5af3d129ac7a2b858fe9168d21a9aa3f",
-        "since": "2026-12-22",
-        "runs": 5
-      }
+      "feedHash": "f1a9e92d10bac9614656336fa921da0c5af3d129ac7a2b858fe9168d21a9aa3f",
+      "lastServiceDate": "20270319"
     },
     "stm": {
-      "waiting": {
-        "feedHash": "89485f1bcab9b823a85a9ba3cbed000ae874d02cbb8390a9e75da5ad83e9d0f6",
-        "since": "2026-12-22",
-        "runs": 5
-      }
+      "feedHash": "89485f1bcab9b823a85a9ba3cbed000ae874d02cbb8390a9e75da5ad83e9d0f6",
+      "lastServiceDate": "20270321"
     },
     "sto": {
       "waiting": {

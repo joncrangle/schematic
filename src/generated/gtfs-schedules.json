@@ -696,15 +696,15 @@
       }
     },
     "corvallis-transit": {
-      "sourceHash": "787719d169c134e1a4eb1cb419d11d25a040f8c7a0a6fa9259f072624e3d8e7d",
+      "sourceHash": "185d4c87f60b9da094d6245c2f9f0a073f8b8646bddcca6214f26a0b4c1d5da4",
       "serviceDates": {
         "from": "20261216",
         "to": "20271231"
       },
       "packs": [
         {
-          "hash": "d8900b608e4d78da4cc64686b812189ea178bd245b6b8a697239d35fd094e56b",
-          "bytes": 15623
+          "hash": "44d269a682897becd9711da1654f3afba6ec301b0a8609f616e343c923ac43fd",
+          "bytes": 14658
         }
       ],
       "routes": {
@@ -730,9 +730,6 @@
           0
         ],
         "8": [
-          0
-        ],
-        "50": [
           0
         ]
       }

@@ -570,7 +570,7 @@
       "lon": -86.232865,
       "lines": ["7"],
       "platformIds": ["141375"],
-      "departureRouteIds": ["7901", "8932"]
+      "departureRouteIds": ["7901"]
     },
     {
       "id": "140734",
@@ -579,8 +579,7 @@
       "lat": 41.700657,
       "lon": -86.311557,
       "lines": ["4"],
-      "platformIds": ["140734"],
-      "departureRouteIds": ["7900"]
+      "platformIds": []
     },
     {
       "id": "141561",
