@@ -1205,6 +1205,11 @@ detour, street or exception never matches. A stated day must include today in th
 `closedDaysRead` notices are left to their added day. Use it only for page readers, whose
 notices carry the time of the read as their update.
 
+Core reads the same wording for every agency with a `timezone` and rates a network-scope notice
+severe on the days it states. There, wording without a date holds only on the day the notice was
+posted or until further notice. Service that runs that day, a stop for part of the day, or a
+closed office leaves the rating alone.
+
 `plainImpact` matches an English notice that plainly states one thing, for an agency whose other
 notices all rate severe:
 
@@ -1560,6 +1565,7 @@ These run after decoding, for direct and daemon sources alike:
   together with the notice's wording to rate it `delay` and `degraded`. If the
   wording changes so that a day can't be read, the rule stops matching and the
   notice is a suspension again. Exclude any second loss in the rule's pattern.
+
 - **`preserveFeedPeriods: true`** beside `titleDateTimezone` when the machine
   feed's periods are verified impact windows, so date-only web captions can't
   widen them.

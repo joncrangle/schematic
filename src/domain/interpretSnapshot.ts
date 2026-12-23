@@ -77,7 +77,7 @@ export interface InterpretSnapshotOptions {
   readonly equipmentKeywords?: Readonly<Record<string, readonly string[]>>;
   readonly interpretation?: AlertInterpretationConfig;
   readonly manifest?: Pick<AgencyManifest, "alertInterpretation"> &
-    Partial<Pick<AgencyManifest, "locale" | "name" | "shortName" | "modes">>;
+    Partial<Pick<AgencyManifest, "locale" | "name" | "shortName" | "modes" | "timezone">>;
   /** Provider-owned station identity index used to canonicalize feed stop ids. */
   readonly stationIndex?: readonly SchematicStationIndexEntry[];
   /** Optional schematic station names and aliases used for bounded name resolution. */
@@ -1154,9 +1154,20 @@ function toAgencyAlert(
       : rateWith(allRules);
   // A notice that names only trips has its own additive kind of push, so no raise reaches it.
   const isRaised = raisedRating?.interpretation.severity === "severe" && scope !== "trip";
+  // A plain statement that everything has stopped today is severe in any agency's words.
+  const stopsEverything =
+    !isRaised &&
+    scope === "network" &&
+    stated.interpretation.severity !== "severe" &&
+    options.manifest?.timezone !== undefined &&
+    statesWholeServiceStop(normalizedAlert, options.manifest.timezone, options.manifest, now);
   const { shownReading, copies } = isRaised ? raisedRating : stated;
-  const raisedFrom = isRaised ? stated.interpretation.severity : undefined;
-  const interpretation = isRaised ? raisedRating.interpretation : stated.interpretation;
+  const raisedFrom = isRaised || stopsEverything ? stated.interpretation.severity : undefined;
+  const interpretation: AlertClassification = isRaised
+    ? raisedRating.interpretation
+    : stopsEverything
+      ? { ...stated.interpretation, kind: "suspension", severity: "severe" }
+      : stated.interpretation;
   const readings = new Map<GenericAlert, AgencyAlert>();
   const readAlone = (copy: GenericAlert) => {
     let reading = readings.get(copy);

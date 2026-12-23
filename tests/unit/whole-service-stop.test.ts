@@ -1,5 +1,6 @@
 import { Effect } from "effect";
 import { expect, it } from "vitest";
+import { interpretSnapshot } from "~/domain/interpretSnapshot";
 import { fetchAgencyAlerts } from "~/infrastructure/realtime/fetchAgencyAlerts";
 
 const timeZone = "America/New_York";
@@ -147,4 +148,26 @@ it.each([
     days.map((day) => rate("Holiday Hours", text.replaceAll("\n", "<br>"), `${day}T17:00:00Z`)),
   );
   expect(ratings).toEqual(["degraded", "degraded", "severe", "degraded"]);
+});
+
+it.each([
+  ["Elm Transit will not operate today due to weather.", ["2026-12-22"]],
+  ["No bus service after 5:00 PM Christmas Eve.", []],
+])("rates %j severe only while everything has stopped, for any agency", (description, expected) => {
+  const posted = Date.parse("2026-12-22T14:00:00Z");
+  const severeOn = (day: string) => {
+    const now = Date.parse(`${day}T17:00:00Z`);
+    return interpretSnapshot(
+      {
+        header: { version: "test", timestamp: now },
+        tripUpdates: [],
+        vehiclePositions: [],
+        alerts: [
+          { id: "a", title: "Service alert", description, startsAt: posted, updatedAt: posted },
+        ],
+      },
+      { agencyId: "fictional", now, manifest: { name: "Elm Transit", timezone: timeZone } },
+    ).alerts.some(({ severity }) => severity === "severe");
+  };
+  expect(["2026-12-22", "2026-12-23", "2026-12-24"].filter(severeOn)).toEqual(expected);
 });
