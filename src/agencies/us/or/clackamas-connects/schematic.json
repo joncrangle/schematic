@@ -1,0 +1,489 @@
+{
+  "viewBoxWidth": 1140,
+  "viewBoxHeight": 860,
+  "lines": [
+    {
+      "id": "CCC",
+      "name": "CCC Xpress",
+      "color": "#9467BD",
+      "points": [
+        {
+          "x": 600,
+          "y": 160
+        },
+        {
+          "x": 520,
+          "y": 240
+        },
+        {
+          "x": 520,
+          "y": 440
+        },
+        {
+          "x": 440,
+          "y": 520
+        },
+        {
+          "x": 320,
+          "y": 520
+        },
+        {
+          "x": 440,
+          "y": 640
+        },
+        {
+          "x": 580,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "CI",
+      "name": "Clackamas Industrial Area Shuttle",
+      "color": "#3182BD",
+      "points": [
+        {
+          "x": 600,
+          "y": 160
+        },
+        {
+          "x": 720,
+          "y": 160
+        },
+        {
+          "x": 780,
+          "y": 220
+        },
+        {
+          "x": 780,
+          "y": 300
+        },
+        {
+          "x": 840,
+          "y": 360
+        },
+        {
+          "x": 940,
+          "y": 360
+        },
+        {
+          "x": 940,
+          "y": 480
+        },
+        {
+          "x": 720,
+          "y": 480
+        },
+        {
+          "x": 660,
+          "y": 420
+        },
+        {
+          "x": 660,
+          "y": 220
+        },
+        {
+          "x": 600,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "EST",
+      "name": "Estacada Shuttle",
+      "color": "#FF7F0E",
+      "points": [
+        {
+          "x": 580,
+          "y": 640
+        },
+        {
+          "x": 660,
+          "y": 640
+        },
+        {
+          "x": 760,
+          "y": 740
+        },
+        {
+          "x": 960,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "OC",
+      "name": "Oregon City Shuttle",
+      "color": "#2CA02C",
+      "points": [
+        {
+          "x": 220,
+          "y": 160
+        },
+        {
+          "x": 220,
+          "y": 420
+        },
+        {
+          "x": 320,
+          "y": 520
+        },
+        {
+          "x": 320,
+          "y": 700
+        },
+        {
+          "x": 380,
+          "y": 760
+        },
+        {
+          "x": 460,
+          "y": 760
+        },
+        {
+          "x": 580,
+          "y": 640
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "clackamas-town-center",
+      "name": "Clackamas Town Center",
+      "x": 600,
+      "y": 160,
+      "lines": ["CCC", "CI"],
+      "label": {
+        "x": 570,
+        "y": 152,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "harmony-campus",
+      "name": "CCC Harmony Campus",
+      "x": 520,
+      "y": 300,
+      "lines": ["CCC"],
+      "label": {
+        "x": 492,
+        "y": 305,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "milwaukie-community-center",
+      "name": "Milwaukie Community Center",
+      "x": 220,
+      "y": 160,
+      "lines": ["OC"],
+      "label": {
+        "x": 220,
+        "y": 126,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "oak-lodge-library",
+      "name": "Oak Lodge Library",
+      "x": 220,
+      "y": 300,
+      "lines": ["OC"],
+      "label": {
+        "x": 248,
+        "y": 305,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "oregon-city-transit-center",
+      "name": "Oregon City Transit Center",
+      "x": 320,
+      "y": 520,
+      "lines": ["CCC", "OC"],
+      "label": {
+        "x": 292,
+        "y": 525,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "south-end",
+      "name": "South End & Lawton",
+      "x": 320,
+      "y": 640,
+      "lines": ["OC"],
+      "label": {
+        "x": 292,
+        "y": 645,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "oregon-city-campus",
+      "name": "CCC Oregon City Campus",
+      "x": 580,
+      "y": 640,
+      "lines": ["CCC", "EST", "OC"],
+      "label": {
+        "x": 600,
+        "y": 610,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "estacada",
+      "name": "Main & 3rd, Estacada",
+      "x": 960,
+      "y": 740,
+      "lines": ["EST"],
+      "label": {
+        "x": 960,
+        "y": 780,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "se-97th-lawnfield",
+      "name": "SE 97th & Lawnfield",
+      "x": 780,
+      "y": 260,
+      "lines": ["CI"],
+      "label": {
+        "x": 808,
+        "y": 265,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hwy-212-122nd",
+      "name": "Hwy 212 & 122nd",
+      "x": 890,
+      "y": 360,
+      "lines": ["CI"],
+      "label": {
+        "x": 890,
+        "y": 328,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "jennifer-106th",
+      "name": "SE Jennifer & 106th",
+      "x": 820,
+      "y": 480,
+      "lines": ["CI"],
+      "label": {
+        "x": 820,
+        "y": 520,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "CCC": [
+      "clackamas-town-center",
+      "harmony-campus",
+      "oregon-city-transit-center",
+      "oregon-city-campus"
+    ],
+    "CI": ["clackamas-town-center", "se-97th-lawnfield", "hwy-212-122nd", "jennifer-106th"],
+    "EST": ["oregon-city-campus", "estacada"],
+    "OC": [
+      "milwaukie-community-center",
+      "oak-lodge-library",
+      "oregon-city-transit-center",
+      "south-end",
+      "oregon-city-campus"
+    ]
+  },
+  "stationAliases": {
+    "id:198588": "oregon-city-campus",
+    "id:126482": "oregon-city-campus",
+    "id:225632": "oregon-city-campus",
+    "id:225633": "oregon-city-campus",
+    "id:126520": "clackamas-town-center",
+    "id:126547": "clackamas-town-center",
+    "id:155321": "harmony-campus",
+    "id:151733": "harmony-campus",
+    "id:219674": "oregon-city-transit-center",
+    "id:126461": "oregon-city-transit-center",
+    "id:219677": "milwaukie-community-center",
+    "id:219660": "milwaukie-community-center",
+    "id:222787": "oak-lodge-library",
+    "id:222786": "oak-lodge-library",
+    "id:224422": "south-end",
+    "id:126470": "south-end",
+    "id:126522": "se-97th-lawnfield",
+    "id:126531": "hwy-212-122nd",
+    "id:126534": "jennifer-106th",
+    "id:156184": "estacada"
+  },
+  "badges": [
+    {
+      "line": "CCC",
+      "num": "CCC",
+      "x": 554,
+      "y": 380,
+      "color": "#9467BD",
+      "textColor": "#000000"
+    },
+    {
+      "line": "CI",
+      "num": "CI",
+      "x": 694,
+      "y": 340,
+      "color": "#3182BD",
+      "textColor": "#000000"
+    },
+    {
+      "line": "EST",
+      "num": "EST",
+      "x": 860,
+      "y": 708,
+      "color": "#FF7F0E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "OC",
+      "num": "OC",
+      "x": 186,
+      "y": 360,
+      "color": "#2CA02C",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1100,
+      "minY": 30,
+      "maxY": 800
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.64,
+    "refLonEast": -122.334,
+    "refXWest": 220,
+    "refXEast": 960,
+    "refLatNorth": 45.4363,
+    "refLatSouth": 45.287,
+    "refYNorth": 160,
+    "refYSouth": 740
+  },
+  "stationIndex": [
+    {
+      "id": "harmony-campus",
+      "schematicId": "harmony-campus",
+      "name": "CCC Harmony Campus",
+      "lat": 45.431647601,
+      "lon": -122.582830545,
+      "lines": ["CCC"],
+      "platformIds": ["151733", "155321"],
+      "departureRouteIds": ["9527"]
+    },
+    {
+      "id": "oregon-city-campus",
+      "schematicId": "oregon-city-campus",
+      "name": "CCC Oregon City Campus",
+      "lat": 45.322058051,
+      "lon": -122.575363765,
+      "lines": ["CCC", "EST", "OC"],
+      "platformIds": ["126482", "198588", "225632", "225633"],
+      "departureRouteIds": ["4155", "6140", "9527"]
+    },
+    {
+      "id": "clackamas-town-center",
+      "schematicId": "clackamas-town-center",
+      "name": "Clackamas Town Center",
+      "lat": 45.436253646,
+      "lon": -122.569007198,
+      "lines": ["CCC", "CI"],
+      "platformIds": ["126520", "126547"],
+      "departureRouteIds": ["4154", "9527"]
+    },
+    {
+      "id": "126531",
+      "schematicId": "hwy-212-122nd",
+      "name": "Hwy 212 & 122nd",
+      "lat": 45.407764255,
+      "lon": -122.538135554,
+      "lines": ["CI"],
+      "platformIds": ["126531"],
+      "departureRouteIds": ["4154"]
+    },
+    {
+      "id": "156184",
+      "schematicId": "estacada",
+      "name": "Main & 3rd, Estacada",
+      "lat": 45.287344282,
+      "lon": -122.333976624,
+      "lines": ["EST"],
+      "platformIds": ["156184"],
+      "departureRouteIds": ["6140"]
+    },
+    {
+      "id": "milwaukie-community-center",
+      "schematicId": "milwaukie-community-center",
+      "name": "Milwaukie Community Center",
+      "lat": 45.426728787,
+      "lon": -122.606441903,
+      "lines": ["OC"],
+      "platformIds": ["219660", "219677"],
+      "departureRouteIds": ["4155"]
+    },
+    {
+      "id": "oak-lodge-library",
+      "schematicId": "oak-lodge-library",
+      "name": "Oak Lodge Library",
+      "lat": 45.410151742,
+      "lon": -122.623762217,
+      "lines": ["OC"],
+      "platformIds": ["222786", "222787"],
+      "departureRouteIds": ["4155"]
+    },
+    {
+      "id": "oregon-city-transit-center",
+      "schematicId": "oregon-city-transit-center",
+      "name": "Oregon City Transit Center",
+      "lat": 45.360148444,
+      "lon": -122.60370287,
+      "lines": ["CCC", "OC"],
+      "platformIds": ["126461", "219674"],
+      "departureRouteIds": ["4155", "9527"]
+    },
+    {
+      "id": "126522",
+      "schematicId": "se-97th-lawnfield",
+      "name": "SE 97th & Lawnfield",
+      "lat": 45.424675425,
+      "lon": -122.561714617,
+      "lines": ["CI"],
+      "platformIds": ["126522"],
+      "departureRouteIds": ["4154"]
+    },
+    {
+      "id": "126534",
+      "schematicId": "jennifer-106th",
+      "name": "SE Jennifer & 106th",
+      "lat": 45.403213011,
+      "lon": -122.554963431,
+      "lines": ["CI"],
+      "platformIds": ["126534"],
+      "departureRouteIds": ["4154"]
+    },
+    {
+      "id": "south-end",
+      "schematicId": "south-end",
+      "name": "South End & Lawton",
+      "lat": 45.337059685,
+      "lon": -122.622997577,
+      "lines": ["OC"],
+      "platformIds": ["126470", "224422"],
+      "departureRouteIds": ["4155"]
+    }
+  ]
+}
