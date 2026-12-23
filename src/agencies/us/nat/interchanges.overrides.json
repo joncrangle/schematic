@@ -2,6 +2,7 @@
   "boardingIdentityAgencyIds": [
     "gcrta",
     "king-county-metro",
+    "metro-transit-minneapolis",
     "pittsburgh-regional-transit",
     "macomb-go-west",
     "valley-transit-appleton",
@@ -1101,6 +1102,62 @@
       ]
     },
     {
+      "id": "amtrak-flixbus-us-metro-transit-minneapolis-mvta-union-depot",
+      "endpoints": [
+        {
+          "agencyId": "amtrak",
+          "stationId": "st-paul-minneapolis",
+          "stationName": "St. Paul–Minneapolis"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Saint Paul Union Depot",
+          "feedStopIds": ["3bf10258-fb9b-4199-a778-89e03bdbb65b"]
+        },
+        {
+          "agencyId": "metro-transit-minneapolis",
+          "stationName": "Union Depot",
+          "stationId": "union-depot"
+        },
+        {
+          "agencyId": "mvta",
+          "stationId": "union-depot",
+          "stationName": "St Paul Union Depot",
+          "feedStopIds": ["11839", "56099", "56100"]
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-metro-transit-minneapolis-bus-station",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Minneapolis Bus Station",
+          "feedStopIds": ["912aa3f4-c241-46e3-9978-0f07fc6d1290"]
+        },
+        {
+          "agencyId": "metro-transit-minneapolis",
+          "stationName": "5th St Transit Center Gate A",
+          "feedStopIds": ["17857"]
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-metro-transit-minneapolis-95th-ave",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Blaine 95th Park & Ride",
+          "feedStopIds": ["6a566d8d-fa99-4084-a93f-fd0144035d88"]
+        },
+        {
+          "agencyId": "metro-transit-minneapolis",
+          "stationName": "95th Ave P&R & Shelter",
+          "feedStopIds": ["53435"]
+        }
+      ]
+    },
+    {
       "id": "flixbus-us-st-express-seatac",
       "endpoints": [
         {
@@ -1209,6 +1266,62 @@
     }
   ],
   "exclusions": [
+    {
+      "left": {
+        "agencyId": "metro-transit-minneapolis",
+        "stationId": "second-washington",
+        "stationName": "2nd & Washington"
+      },
+      "right": {
+        "agencyId": "flixbus-us",
+        "stationId": "minneapolis",
+        "stationName": "Minneapolis"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "metro-transit-minneapolis",
+        "stationId": "university-rec-center",
+        "stationName": "U of M Rec Center"
+      },
+      "right": {
+        "agencyId": "flixbus-us",
+        "stationName": "Minneapolis (Univ of Minnesota)",
+        "feedStopIds": ["c7906a11-eeb9-4181-8e6e-8a14c2403ae7"]
+      }
+    },
+    {
+      "left": { "agencyId": "mvta", "stationId": "gateway", "stationName": "Gateway Ramp" },
+      "right": {
+        "agencyId": "flixbus-us",
+        "stationId": "minneapolis",
+        "stationName": "Minneapolis"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "plymouth-metrolink",
+        "stationId": "gateway",
+        "stationName": "Downtown Minneapolis"
+      },
+      "right": {
+        "agencyId": "flixbus-us",
+        "stationId": "minneapolis",
+        "stationName": "Minneapolis"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "maple-grove-transit",
+        "stationId": "4th-hennepin",
+        "stationName": "4th St N & Hennepin Ave"
+      },
+      "right": {
+        "agencyId": "flixbus-us",
+        "stationId": "minneapolis",
+        "stationName": "Minneapolis"
+      }
+    },
     {
       "left": {
         "agencyId": "kitsap-transit",

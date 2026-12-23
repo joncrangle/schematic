@@ -20,13 +20,31 @@
       "endpoints": [
         {
           "agencyId": "plymouth-metrolink",
+          "stationName": "Coffman Union",
           "stationId": "coffman-union",
-          "stationName": "Coffman Union"
+          "feedStopIds": ["13207", "13209"]
         },
         {
           "agencyId": "southwest-transit",
+          "stationName": "Coffman Union",
           "stationId": "coffman-union",
-          "stationName": "Coffman Union"
+          "feedStopIds": ["13207", "13209"]
+        },
+        {
+          "agencyId": "maple-grove-transit",
+          "stationName": "Coffman Union (to Maple Grove)",
+          "stationId": "coffman-outbound",
+          "feedStopIds": ["13207", "13209"]
+        },
+        {
+          "agencyId": "mvta",
+          "stationName": "Washington Ave & Coffman Union South",
+          "feedStopIds": ["13207", "13209"]
+        },
+        {
+          "agencyId": "metro-transit-minneapolis",
+          "stationName": "Washington Ave & Coffman Union",
+          "feedStopIds": ["13207"]
         }
       ],
       "badgeOffsets": {
@@ -39,6 +57,278 @@
           "dy": -36
         }
       }
+    },
+    {
+      "id": "maple-grove-transit-mvta-oakstse4thstse",
+      "endpoints": [
+        {
+          "agencyId": "maple-grove-transit",
+          "stationName": "Oak St SE & 4th St SE",
+          "stationId": "oak-4th"
+        },
+        {
+          "agencyId": "mvta",
+          "stationName": "Oak St at 4 St / 5 St SE",
+          "feedStopIds": ["16154", "49884"]
+        },
+        {
+          "agencyId": "metro-transit-minneapolis",
+          "stationName": "Oak St SE & 4th St SE",
+          "feedStopIds": ["49884"]
+        }
+      ]
+    },
+    {
+      "id": "maple-grove-transit-mvta-plymouth-metrolink-southwest-transit-2ndaves10thsth",
+      "endpoints": [
+        {
+          "agencyId": "maple-grove-transit",
+          "stationName": "2nd Ave S & 10th St (H)",
+          "stationId": "2nd-10th"
+        },
+        {
+          "agencyId": "mvta",
+          "stationName": "2 Av S at 10 St S NE corner",
+          "feedStopIds": ["19335", "53307"]
+        },
+        {
+          "agencyId": "plymouth-metrolink",
+          "stationName": "2nd Ave S & 11th St - Stop Group F",
+          "feedStopIds": ["53311"]
+        },
+        {
+          "agencyId": "southwest-transit",
+          "stationName": "2nd Ave S & 11th St - Stop Group F",
+          "feedStopIds": ["53311"]
+        },
+        {
+          "agencyId": "metro-transit-minneapolis",
+          "stationId": "second-11th",
+          "stationName": "2nd & 11th"
+        }
+      ]
+    },
+    {
+      "id": "maple-grove-transit-mvta-plymouth-metrolink-southwest-transit-2ndaves8thsth",
+      "endpoints": [
+        {
+          "agencyId": "maple-grove-transit",
+          "stationName": "2nd Ave S & 8th St (H)",
+          "stationId": "2nd-8th"
+        },
+        {
+          "agencyId": "mvta",
+          "stationName": "2 Av S at 8 St S NE corner",
+          "feedStopIds": ["53308"]
+        },
+        {
+          "agencyId": "plymouth-metrolink",
+          "stationName": "2nd Ave S & 9th St - Stop Group F",
+          "feedStopIds": ["53312"]
+        },
+        {
+          "agencyId": "southwest-transit",
+          "stationName": "2nd Ave S & 9th St - Stop Group F",
+          "feedStopIds": ["53312"]
+        },
+        {
+          "agencyId": "metro-transit-minneapolis",
+          "stationName": "2nd Ave S & 9th St - Stop Group F",
+          "feedStopIds": ["53312"]
+        }
+      ]
+    },
+    {
+      "id": "maple-grove-transit-mvta-plymouth-metrolink-southwest-transit-4thstnhennepinave",
+      "endpoints": [
+        {
+          "agencyId": "maple-grove-transit",
+          "stationName": "4th St S & Portland Ave",
+          "stationId": "4th-portland",
+          "feedStopIds": ["17863", "17864", "41383", "49407", "49542", "57207"]
+        },
+        {
+          "agencyId": "mvta",
+          "stationName": "Gateway Ramp",
+          "stationId": "gateway",
+          "feedStopIds": ["17863", "19301", "41383", "57207"]
+        },
+        {
+          "agencyId": "plymouth-metrolink",
+          "stationName": "Downtown Minneapolis",
+          "stationId": "gateway",
+          "feedStopIds": ["19260", "53287", "53288"]
+        },
+        {
+          "agencyId": "southwest-transit",
+          "stationName": "Gateway",
+          "stationId": "gateway",
+          "feedStopIds": ["19260", "19301", "19307", "19317", "53302", "57012"]
+        },
+        {
+          "agencyId": "metro-transit-minneapolis",
+          "stationId": "second-washington",
+          "stationName": "2nd & Washington"
+        }
+      ]
+    },
+    {
+      "id": "maple-grove-transit-mvta-plymouth-metrolink-southwest-transit-marquetteave10thstd",
+      "endpoints": [
+        {
+          "agencyId": "maple-grove-transit",
+          "stationName": "Marquette Ave & 10th St (D)",
+          "stationId": "marquette-10th"
+        },
+        {
+          "agencyId": "mvta",
+          "stationName": "12 St S at Nicollet Mall SE corner",
+          "feedStopIds": ["19334", "53301"]
+        },
+        {
+          "agencyId": "plymouth-metrolink",
+          "stationName": "11th St S & La Salle Ave S",
+          "feedStopIds": ["19329", "19334", "53291"]
+        },
+        {
+          "agencyId": "southwest-transit",
+          "stationName": "11th St S & La Salle Ave S",
+          "feedStopIds": ["19329", "19334", "53305"]
+        },
+        {
+          "agencyId": "metro-transit-minneapolis",
+          "stationName": "11th St S & La Salle Ave S",
+          "feedStopIds": ["19329"]
+        }
+      ]
+    },
+    {
+      "id": "maple-grove-transit-mvta-plymouth-metrolink-southwest-transit-marquetteave8thstd",
+      "endpoints": [
+        {
+          "agencyId": "maple-grove-transit",
+          "stationName": "Marquette Ave & 8th St (D)",
+          "stationId": "marquette-8th"
+        },
+        {
+          "agencyId": "mvta",
+          "stationName": "Marquette Av S at 7 St S SW corner",
+          "feedStopIds": ["53299"]
+        },
+        {
+          "agencyId": "plymouth-metrolink",
+          "stationName": "Marquette Ave & 8th St - Stop Group A",
+          "feedStopIds": ["53290"]
+        },
+        {
+          "agencyId": "southwest-transit",
+          "stationName": "Marquette Ave & 8th St - Stop Group D",
+          "feedStopIds": ["53304"]
+        },
+        {
+          "agencyId": "metro-transit-minneapolis",
+          "stationName": "Marquette Ave & 8th St - Stop Group A",
+          "feedStopIds": ["53290"]
+        }
+      ]
+    },
+    {
+      "id": "maple-grove-transit-mvta-plymouth-metrolink-southwest-transit-oakstseuniversityave",
+      "endpoints": [
+        {
+          "agencyId": "maple-grove-transit",
+          "stationName": "Oak St SE & University Ave",
+          "stationId": "oak-university",
+          "feedStopIds": ["41243", "41248"]
+        },
+        {
+          "agencyId": "mvta",
+          "stationName": "Oak St SE at University Av SE SE corner",
+          "feedStopIds": ["41243", "41248"]
+        },
+        {
+          "agencyId": "plymouth-metrolink",
+          "stationName": "Oak & Delaware St SE",
+          "stationId": "oak-delaware",
+          "feedStopIds": ["52826", "53766"]
+        },
+        {
+          "agencyId": "southwest-transit",
+          "stationName": "Oak & Delaware St SE",
+          "stationId": "oak-delaware",
+          "feedStopIds": ["52826", "53766"]
+        },
+        {
+          "agencyId": "metro-transit-minneapolis",
+          "stationName": "Oak St SE & University Ave SE",
+          "feedStopIds": ["41243"]
+        }
+      ]
+    },
+    {
+      "id": "maple-grove-transit-plymouth-metrolink-7thsts3rdave",
+      "endpoints": [
+        {
+          "agencyId": "maple-grove-transit",
+          "stationName": "7th St S & 3rd Ave",
+          "stationId": "7th-2nd"
+        },
+        {
+          "agencyId": "plymouth-metrolink",
+          "stationName": "2nd Ave S & 7th St - Stop Group F",
+          "feedStopIds": ["53313"]
+        },
+        {
+          "agencyId": "metro-transit-minneapolis",
+          "stationName": "7th St S & 3rd Ave / 2nd Ave S",
+          "feedStopIds": ["17901"]
+        }
+      ]
+    },
+    {
+      "id": "maple-grove-transit-plymouth-metrolink-southwest-transit-andersonhall",
+      "endpoints": [
+        {
+          "agencyId": "maple-grove-transit",
+          "stationName": "Anderson Hall",
+          "stationId": "anderson"
+        },
+        {
+          "agencyId": "plymouth-metrolink",
+          "stationName": "Washington Ave & Anderson Hall",
+          "feedStopIds": ["13223"]
+        },
+        {
+          "agencyId": "southwest-transit",
+          "stationName": "Washington Ave & Anderson Hall",
+          "feedStopIds": ["13223"]
+        },
+        {
+          "agencyId": "metro-transit-minneapolis",
+          "stationName": "Washington Ave & Anderson Hall",
+          "feedStopIds": ["13223"]
+        }
+      ]
+    },
+    {
+      "id": "maple-grove-transit-southwest-transit-7thsts5thaves",
+      "endpoints": [
+        {
+          "agencyId": "maple-grove-transit",
+          "stationName": "7th St S & 5th Ave S",
+          "stationId": "7th-5th"
+        },
+        {
+          "agencyId": "southwest-transit",
+          "stationName": "5th Ave S & 7th St S",
+          "feedStopIds": ["18007"]
+        },
+        {
+          "agencyId": "metro-transit-minneapolis",
+          "stationName": "7th St S & 5th Ave S",
+          "feedStopIds": ["17899"]
+        }
+      ]
     }
   ],
   "isolated": [
@@ -48,5 +338,42 @@
       "stationName": "Marquette & 2nd Aves"
     }
   ],
-  "exclusions": []
+  "exclusions": [
+    {
+      "left": {
+        "agencyId": "metro-transit-minneapolis",
+        "stationId": "university-rec-center",
+        "stationName": "U of M Rec Center"
+      },
+      "right": {
+        "agencyId": "plymouth-metrolink",
+        "stationId": "coffman-union",
+        "stationName": "Coffman Union"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "metro-transit-minneapolis",
+        "stationId": "university-rec-center",
+        "stationName": "U of M Rec Center"
+      },
+      "right": {
+        "agencyId": "southwest-transit",
+        "stationId": "coffman-union",
+        "stationName": "Coffman Union"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "metro-transit-minneapolis",
+        "stationId": "university-rec-center",
+        "stationName": "U of M Rec Center"
+      },
+      "right": {
+        "agencyId": "maple-grove-transit",
+        "stationId": "coffman-outbound",
+        "stationName": "Coffman Union (to Maple Grove)"
+      }
+    }
+  ]
 }

@@ -1,0 +1,614 @@
+{
+  "id": "metro-transit-minneapolis",
+  "name": "Metro Transit",
+  "shortName": "Metro Transit",
+  "serviceArea": "Minneapolis–Saint Paul, Minnesota",
+  "brandColor": "#0053A0",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "mn"
+  },
+  "bounds": [
+    {
+      "minLat": 44.7,
+      "maxLat": 44.72,
+      "minLon": -93.3,
+      "maxLon": -93.28
+    },
+    {
+      "minLat": 44.72,
+      "maxLat": 44.76,
+      "minLon": -93.22,
+      "maxLon": -93.2
+    },
+    {
+      "minLat": 44.76,
+      "maxLat": 44.78,
+      "minLon": -93.3,
+      "maxLon": -93.26
+    },
+    {
+      "minLat": 44.8,
+      "maxLat": 44.88,
+      "minLon": -93.38,
+      "maxLon": -93.22
+    },
+    {
+      "minLat": 44.8,
+      "maxLat": 44.82,
+      "minLon": -93.22,
+      "maxLon": -93.2
+    },
+    {
+      "minLat": 44.8,
+      "maxLat": 44.9,
+      "minLon": -93.12,
+      "maxLon": -93.0
+    },
+    {
+      "minLat": 44.82,
+      "maxLat": 44.84,
+      "minLon": -92.96,
+      "maxLon": -92.94
+    },
+    {
+      "minLat": 44.88,
+      "maxLat": 44.92,
+      "minLon": -93.52,
+      "maxLon": -93.48
+    },
+    {
+      "minLat": 44.88,
+      "maxLat": 44.92,
+      "minLon": -93.44,
+      "maxLon": -93.4
+    },
+    {
+      "minLat": 44.88,
+      "maxLat": 44.882327,
+      "minLon": -93.34,
+      "maxLon": -93.16
+    },
+    {
+      "minLat": 44.882927,
+      "maxLat": 44.9,
+      "minLon": -93.34,
+      "maxLon": -93.16
+    },
+    {
+      "minLat": 44.882327,
+      "maxLat": 44.882927,
+      "minLon": -93.34,
+      "maxLon": -93.206381
+    },
+    {
+      "minLat": 44.882327,
+      "maxLat": 44.882927,
+      "minLon": -93.205781,
+      "maxLon": -93.16
+    },
+    {
+      "minLat": 44.9,
+      "maxLat": 44.92,
+      "minLon": -93.36,
+      "maxLon": -93.04
+    },
+    {
+      "minLat": 44.92,
+      "maxLat": 44.94,
+      "minLon": -93.68,
+      "maxLon": -93.58
+    },
+    {
+      "minLat": 44.92,
+      "maxLat": 44.96,
+      "minLon": -93.48,
+      "maxLon": -92.94
+    },
+    {
+      "minLat": 44.94,
+      "maxLat": 44.96,
+      "minLon": -93.6,
+      "maxLon": -93.58
+    },
+    {
+      "minLat": 44.96,
+      "maxLat": 44.971169,
+      "minLon": -93.56,
+      "maxLon": -92.96
+    },
+    {
+      "minLat": 44.971769,
+      "maxLat": 44.98,
+      "minLon": -93.56,
+      "maxLon": -92.96
+    },
+    {
+      "minLat": 44.971169,
+      "maxLat": 44.971769,
+      "minLon": -93.56,
+      "maxLon": -93.223003
+    },
+    {
+      "minLat": 44.971169,
+      "maxLat": 44.971769,
+      "minLon": -93.222403,
+      "maxLon": -92.96
+    },
+    {
+      "minLat": 44.98,
+      "maxLat": 44.9808,
+      "minLon": -93.42,
+      "maxLon": -92.88
+    },
+    {
+      "minLat": 44.9814,
+      "maxLat": 45.0,
+      "minLon": -93.42,
+      "maxLon": -92.88
+    },
+    {
+      "minLat": 44.9808,
+      "maxLat": 44.9814,
+      "minLon": -93.42,
+      "maxLon": -93.2761
+    },
+    {
+      "minLat": 44.9808,
+      "maxLat": 44.9814,
+      "minLon": -93.2755,
+      "maxLon": -92.88
+    },
+    {
+      "minLat": 45.0,
+      "maxLat": 45.04,
+      "minLon": -93.42,
+      "maxLon": -92.98
+    },
+    {
+      "minLat": 45.0,
+      "maxLat": 45.06,
+      "minLon": -92.9,
+      "maxLon": -92.8
+    },
+    {
+      "minLat": 45.04,
+      "maxLat": 45.08,
+      "minLon": -93.42,
+      "maxLon": -93.06
+    },
+    {
+      "minLat": 45.04,
+      "maxLat": 45.06,
+      "minLon": -93.02,
+      "maxLon": -92.98
+    },
+    {
+      "minLat": 45.08,
+      "maxLat": 45.14,
+      "minLon": -93.42,
+      "maxLon": -93.16
+    },
+    {
+      "minLat": 45.08,
+      "maxLat": 45.1,
+      "minLon": -93.14,
+      "maxLon": -93.1
+    },
+    {
+      "minLat": 45.14,
+      "maxLat": 45.2,
+      "minLon": -93.42,
+      "maxLon": -93.26
+    },
+    {
+      "minLat": 45.14,
+      "maxLat": 45.145406,
+      "minLon": -93.2,
+      "maxLon": -93.18
+    },
+    {
+      "minLat": 45.14554,
+      "maxLat": 45.16,
+      "minLon": -93.2,
+      "maxLon": -93.18
+    },
+    {
+      "minLat": 45.145406,
+      "maxLat": 45.14554,
+      "minLon": -93.2,
+      "maxLon": -93.18389
+    },
+    {
+      "minLat": 45.145406,
+      "maxLat": 45.14554,
+      "minLon": -93.183756,
+      "maxLon": -93.18
+    },
+    {
+      "minLat": 45.16,
+      "maxLat": 45.18,
+      "minLon": -93.04,
+      "maxLon": -93.02
+    },
+    {
+      "minLat": 45.2,
+      "maxLat": 45.22,
+      "minLon": -93.42,
+      "maxLon": -93.34
+    },
+    {
+      "minLat": 45.22,
+      "maxLat": 45.24,
+      "minLon": -93.48,
+      "maxLon": -93.46
+    },
+    {
+      "minLat": 45.28,
+      "maxLat": 45.3,
+      "minLon": -93.56,
+      "maxLon": -93.54
+    },
+    {
+      "minLat": 45.32,
+      "maxLat": 45.34,
+      "minLon": -93.74,
+      "maxLon": -93.72
+    },
+    {
+      "minLat": 44.9705,
+      "maxLat": 44.9781,
+      "minLon": -93.2826,
+      "maxLon": -93.2695
+    },
+    {
+      "minLat": 44.9705,
+      "maxLat": 44.9781,
+      "minLon": -93.2695,
+      "maxLon": -93.2564
+    },
+    {
+      "minLat": 44.9781,
+      "maxLat": 44.9808,
+      "minLon": -93.2816,
+      "maxLon": -93.271067
+    },
+    {
+      "minLat": 44.9814,
+      "maxLat": 44.9831,
+      "minLon": -93.2816,
+      "maxLon": -93.271067
+    },
+    {
+      "minLat": 44.9808,
+      "maxLat": 44.9814,
+      "minLon": -93.2816,
+      "maxLon": -93.2761
+    },
+    {
+      "minLat": 44.9808,
+      "maxLat": 44.9814,
+      "minLon": -93.2755,
+      "maxLon": -93.271067
+    },
+    {
+      "minLat": 44.9781,
+      "maxLat": 44.9831,
+      "minLon": -93.271067,
+      "maxLon": -93.260533
+    },
+    {
+      "minLat": 44.9781,
+      "maxLat": 44.9831,
+      "minLon": -93.260533,
+      "maxLon": -93.25
+    },
+    {
+      "minLat": 44.9705,
+      "maxLat": 44.9756,
+      "minLon": -93.2466,
+      "maxLon": -93.239533
+    },
+    {
+      "minLat": 44.9705,
+      "maxLat": 44.9756,
+      "minLon": -93.239533,
+      "maxLon": -93.232467
+    },
+    {
+      "minLat": 44.9705,
+      "maxLat": 44.9756,
+      "minLon": -93.232467,
+      "maxLon": -93.2254
+    },
+    {
+      "minLat": 44.9369,
+      "maxLat": 44.9512,
+      "minLon": -93.1054,
+      "maxLon": -93.09175
+    },
+    {
+      "minLat": 44.9369,
+      "maxLat": 44.9512,
+      "minLon": -93.09175,
+      "maxLon": -93.0781
+    },
+    {
+      "minLat": 44.8534,
+      "maxLat": 44.8661,
+      "minLon": -93.3621,
+      "maxLon": -93.299
+    },
+    {
+      "minLat": 44.8534,
+      "maxLat": 44.8661,
+      "minLon": -93.299,
+      "maxLon": -93.2359
+    },
+    {
+      "minLat": 44.8794,
+      "maxLat": 44.8851,
+      "minLon": -93.3271,
+      "maxLon": -93.322
+    },
+    {
+      "minLat": 44.8794,
+      "maxLat": 44.8851,
+      "minLon": -93.322,
+      "maxLon": -93.3169
+    },
+    {
+      "minLat": 44.8719,
+      "maxLat": 44.8821,
+      "minLon": -93.2255,
+      "maxLon": -93.2034
+    },
+    {
+      "minLat": 44.976,
+      "maxLat": 44.9793,
+      "minLon": -93.2356,
+      "maxLon": -93.2264
+    }
+  ],
+  "focus": {
+    "lat": 44.9786,
+    "lon": -93.2699
+  },
+  "cityPresets": [
+    {
+      "name": "Nicollet Mall",
+      "lat": 44.978597,
+      "lon": -93.269919
+    },
+    {
+      "name": "Union Depot, Saint Paul",
+      "lat": 44.948208,
+      "lon": -93.086735
+    },
+    {
+      "name": "Mall of America",
+      "lat": 44.854277,
+      "lon": -93.238877
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "901",
+    "902",
+    "904",
+    "905",
+    "921",
+    "922",
+    "923",
+    "924",
+    "925",
+    "18",
+    "10",
+    "2",
+    "54",
+    "3",
+    "64"
+  ],
+  "modes": ["rail", "bus"],
+  "stationService": [
+    {
+      "routeType": "rail"
+    },
+    {
+      "routeType": "bus"
+    }
+  ],
+  "routeInterpretation": {
+    "routeTypeRules": [
+      {
+        "routeType": "rail",
+        "routeIds": ["901", "902"]
+      }
+    ]
+  },
+  "routeShortNames": {
+    "901": "Blue",
+    "902": "Green",
+    "903": "Red",
+    "904": "Orange",
+    "905": "Gold",
+    "921": "A",
+    "922": "B",
+    "923": "C",
+    "924": "D",
+    "925": "E"
+  },
+  "attribution": {
+    "name": "Metro Transit / Metropolitan Council",
+    "url": "https://svc.metrotransit.org/",
+    "license": "No explicit data reuse licence or terms were confirmed for these public feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "sourceAgencyIds": ["0", "1", "2"],
+    "feeds": [
+      {
+        "name": "Metro Transit GTFS",
+        "url": "https://svc.metrotransit.org/mtgtfs/gtfs.zip",
+        "cacheFileName": "metro-transit-regional-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0053A0",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://svc.metrotransit.org/mtgtfs/vehiclepositions.pb",
+        "format": "protobuf",
+        "accept": "*/*",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://svc.metrotransit.org/mtgtfs/tripupdates.pb",
+        "format": "protobuf",
+        "accept": "*/*",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://svc.metrotransit.org/mtgtfs/alerts.pb",
+      "format": "protobuf",
+      "accept": "*/*",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["901", "902", "903", "904", "905", "921", "922", "923", "924", "925"],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\bsuspend(s|ed|ing)?\\b",
+            "\\bsuspensions?\\b(?!\\s+of\\s+(the\\s+)?construction)",
+            "\\bno (bus |train |light rail |rail )?service\\b",
+            "\\b(replacement bus(es)?|bus(es)? (will )?(replace|replacing))\\b",
+            "^(?![\\s\\S]*\\b(trips?|elevators?|escalators?)\\b)[\\s\\S]*\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": ["\\b(discontinued|no longer)\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 280,
+        "match": {
+          "textPatterns": [
+            "\\bstop #\\d+ \\([^)]*\\) (is|are) (temporarily |permanently )?(closed|eliminated)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 260,
+        "match": {
+          "effects": ["NO_SERVICE"],
+          "textPatterns": ["\\btrips? .*\\b(cancelled|canceled|not operating)\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 200,
+        "match": {
+          "titleIncludes": ["elevator", "elevators", "escalator", "escalators"]
+        },
+        "result": {
+          "kind": "accessibility",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 150,
+        "match": {
+          "textPatterns": [
+            "\\bpark & ride\\b[^.]*\\blot closed\\b",
+            "^effective [^.]*\\.? ?\\d+, service changes begin\\b"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 90,
+        "match": {
+          "textPatterns": ["\\bdetoured\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "textPatterns": ["."]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
