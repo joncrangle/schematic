@@ -1,0 +1,1314 @@
+{
+  "viewBoxWidth": 1740,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "3",
+      "name": "Route 3 Park Ave",
+      "color": "#E64D00",
+      "points": [
+        {
+          "x": 1200,
+          "y": 500
+        },
+        {
+          "x": 1200,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Route 5 Vestal Ave",
+      "color": "#19B3E6",
+      "points": [
+        {
+          "x": 1200,
+          "y": 500
+        },
+        {
+          "x": 1186,
+          "y": 514
+        },
+        {
+          "x": 1186,
+          "y": 670
+        },
+        {
+          "x": 1156,
+          "y": 700
+        },
+        {
+          "x": 800,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Route 7 Clinton St",
+      "color": "#94A66C",
+      "points": [
+        {
+          "x": 1200,
+          "y": 500
+        },
+        {
+          "x": 1179,
+          "y": 479
+        },
+        {
+          "x": 1179,
+          "y": 420
+        },
+        {
+          "x": 1149,
+          "y": 390
+        },
+        {
+          "x": 1100,
+          "y": 390
+        },
+        {
+          "x": 1060,
+          "y": 350
+        },
+        {
+          "x": 1060,
+          "y": 260
+        },
+        {
+          "x": 1040,
+          "y": 240
+        },
+        {
+          "x": 793,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Route 8 Front St",
+      "color": "#E043C5",
+      "points": [
+        {
+          "x": 1200,
+          "y": 500
+        },
+        {
+          "x": 1193,
+          "y": 493
+        },
+        {
+          "x": 1193,
+          "y": 211
+        },
+        {
+          "x": 1290,
+          "y": 114
+        },
+        {
+          "x": 1480,
+          "y": 114
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Route 12 Conklin Ave",
+      "color": "#8F3FCC",
+      "points": [
+        {
+          "x": 1200,
+          "y": 500
+        },
+        {
+          "x": 1218,
+          "y": 518
+        },
+        {
+          "x": 1290,
+          "y": 518
+        },
+        {
+          "x": 1350,
+          "y": 578
+        },
+        {
+          "x": 1440,
+          "y": 578
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "Route 15 Leroy St",
+      "color": "#996600",
+      "points": [
+        {
+          "x": 1200,
+          "y": 500
+        },
+        {
+          "x": 1172,
+          "y": 500
+        },
+        {
+          "x": 1140,
+          "y": 468
+        },
+        {
+          "x": 1100,
+          "y": 468
+        },
+        {
+          "x": 1086,
+          "y": 482
+        },
+        {
+          "x": 1086,
+          "y": 522
+        },
+        {
+          "x": 1060,
+          "y": 548
+        },
+        {
+          "x": 912,
+          "y": 548
+        },
+        {
+          "x": 828,
+          "y": 632
+        },
+        {
+          "x": 828,
+          "y": 672
+        },
+        {
+          "x": 800,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "Route 16 BU Express",
+      "color": "#808000",
+      "points": [
+        {
+          "x": 1120,
+          "y": 454
+        },
+        {
+          "x": 1000,
+          "y": 454
+        },
+        {
+          "x": 984,
+          "y": 470
+        },
+        {
+          "x": 984,
+          "y": 510
+        },
+        {
+          "x": 960,
+          "y": 534
+        },
+        {
+          "x": 906,
+          "y": 534
+        },
+        {
+          "x": 814,
+          "y": 626
+        },
+        {
+          "x": 814,
+          "y": 686
+        },
+        {
+          "x": 800,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "name": "Route 17 Johnson City",
+      "color": "#6170BF",
+      "points": [
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 800,
+          "y": 620
+        },
+        {
+          "x": 900,
+          "y": 520
+        },
+        {
+          "x": 950,
+          "y": 520
+        },
+        {
+          "x": 970,
+          "y": 500
+        },
+        {
+          "x": 970,
+          "y": 474
+        },
+        {
+          "x": 950,
+          "y": 454
+        },
+        {
+          "x": 830,
+          "y": 454
+        },
+        {
+          "x": 793,
+          "y": 417
+        },
+        {
+          "x": 793,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "name": "Route 28 Robinson St",
+      "color": "#CCB500",
+      "points": [
+        {
+          "x": 1200,
+          "y": 500
+        },
+        {
+          "x": 1210,
+          "y": 490
+        },
+        {
+          "x": 1400,
+          "y": 490
+        },
+        {
+          "x": 1460,
+          "y": 430
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "name": "Route 35 Endicott-Binghamton",
+      "color": "#C81414",
+      "points": [
+        {
+          "x": 1200,
+          "y": 500
+        },
+        {
+          "x": 1140,
+          "y": 440
+        },
+        {
+          "x": 836,
+          "y": 440
+        },
+        {
+          "x": 807,
+          "y": 411
+        },
+        {
+          "x": 807,
+          "y": 226
+        },
+        {
+          "x": 793,
+          "y": 212
+        },
+        {
+          "x": 700,
+          "y": 212
+        },
+        {
+          "x": 560,
+          "y": 352
+        },
+        {
+          "x": 520,
+          "y": 392
+        },
+        {
+          "x": 420,
+          "y": 392
+        },
+        {
+          "x": 266,
+          "y": 546
+        },
+        {
+          "x": 100,
+          "y": 546
+        },
+        {
+          "x": 80,
+          "y": 566
+        },
+        {
+          "x": 80,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "name": "Route 40 Chenango St",
+      "color": "#1F6BFF",
+      "points": [
+        {
+          "x": 1200,
+          "y": 500
+        },
+        {
+          "x": 1207,
+          "y": 493
+        },
+        {
+          "x": 1207,
+          "y": 217
+        },
+        {
+          "x": 1296,
+          "y": 128
+        },
+        {
+          "x": 1480,
+          "y": 128
+        }
+      ]
+    },
+    {
+      "id": "47",
+      "name": "Route 47 Vestal",
+      "color": "#739999",
+      "points": [
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 786,
+          "y": 714
+        },
+        {
+          "x": 340,
+          "y": 714
+        },
+        {
+          "x": 287,
+          "y": 661
+        },
+        {
+          "x": 287,
+          "y": 574
+        },
+        {
+          "x": 273,
+          "y": 560
+        },
+        {
+          "x": 106,
+          "y": 560
+        },
+        {
+          "x": 94,
+          "y": 572
+        },
+        {
+          "x": 94,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "48",
+      "name": "Route 48 Shoppers Express Oakdale Mall",
+      "color": "#00FFFF",
+      "points": [
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 779,
+          "y": 679
+        },
+        {
+          "x": 779,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "51",
+      "name": "Route 51 K Commuter",
+      "color": "#35F05D",
+      "points": [
+        {
+          "x": 1200,
+          "y": 500
+        },
+        {
+          "x": 1204,
+          "y": 504
+        },
+        {
+          "x": 1606,
+          "y": 504
+        },
+        {
+          "x": 1632,
+          "y": 530
+        },
+        {
+          "x": 1632,
+          "y": 600
+        },
+        {
+          "x": 1660,
+          "y": 628
+        },
+        {
+          "x": 1660,
+          "y": 650
+        }
+      ]
+    },
+    {
+      "id": "53",
+      "name": "Route 53 Corporate Park",
+      "color": "#D2B48C",
+      "points": [
+        {
+          "x": 1200,
+          "y": 500
+        },
+        {
+          "x": 1232,
+          "y": 532
+        },
+        {
+          "x": 1284,
+          "y": 532
+        },
+        {
+          "x": 1344,
+          "y": 592
+        },
+        {
+          "x": 1500,
+          "y": 592
+        },
+        {
+          "x": 1574,
+          "y": 518
+        },
+        {
+          "x": 1600,
+          "y": 518
+        },
+        {
+          "x": 1618,
+          "y": 536
+        },
+        {
+          "x": 1618,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "57",
+      "name": "Route 57 Shoppers Special",
+      "color": "#8C8C8C",
+      "points": [
+        {
+          "x": 1200,
+          "y": 500
+        },
+        {
+          "x": 1172,
+          "y": 528
+        },
+        {
+          "x": 1172,
+          "y": 570
+        },
+        {
+          "x": 1142,
+          "y": 600
+        },
+        {
+          "x": 960,
+          "y": 600
+        },
+        {
+          "x": 874,
+          "y": 686
+        },
+        {
+          "x": 814,
+          "y": 686
+        },
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 480,
+          "y": 700
+        },
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 765,
+          "y": 665
+        },
+        {
+          "x": 765,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "91",
+      "name": "Route 91 Shoppers Special Express",
+      "color": "#DAA520",
+      "points": [
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 786,
+          "y": 686
+        },
+        {
+          "x": 480,
+          "y": 686
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "bc-junction",
+      "name": "BC Junction",
+      "x": 1200,
+      "y": 500,
+      "lines": ["3", "5", "7", "8", "12", "15", "28", "35", "40", "51", "53", "57"],
+      "label": {
+        "x": 1226,
+        "y": 470,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-front",
+      "name": "Main & Front",
+      "x": 1120,
+      "y": 454,
+      "lines": ["15", "16", "35"],
+      "label": {
+        "x": 1120,
+        "y": 424,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "binghamton-university",
+      "name": "Binghamton University",
+      "x": 800,
+      "y": 700,
+      "lines": ["5", "15", "16", "17", "47", "48", "57", "91"],
+      "label": {
+        "x": 800,
+        "y": 746,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "floral-willow",
+      "name": "Floral & Willow",
+      "x": 930,
+      "y": 534,
+      "lines": ["15", "16", "17"],
+      "label": {
+        "x": 914,
+        "y": 578,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "oakdale-commons",
+      "name": "Oakdale Commons",
+      "x": 786,
+      "y": 240,
+      "lines": ["7", "17", "35", "48", "57"],
+      "label": {
+        "x": 826,
+        "y": 268,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-allen",
+      "name": "Main & Allen",
+      "x": 880,
+      "y": 447,
+      "lines": ["17", "35"],
+      "label": {
+        "x": 880,
+        "y": 420,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "legacy-bay",
+      "name": "Legacy Bay",
+      "x": 1060,
+      "y": 290,
+      "lines": ["7"],
+      "label": {
+        "x": 1084,
+        "y": 296,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "general-hospital",
+      "name": "Binghamton General Hospital",
+      "x": 1200,
+      "y": 670,
+      "lines": ["3"],
+      "label": {
+        "x": 1226,
+        "y": 676,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ross-park-zoo",
+      "name": "Ross Park Zoo",
+      "x": 1200,
+      "y": 800,
+      "lines": ["3"],
+      "label": {
+        "x": 1226,
+        "y": 806,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "saratoga",
+      "name": "Saratoga Apartments",
+      "x": 1440,
+      "y": 585,
+      "lines": ["12", "53"],
+      "label": {
+        "x": 1440,
+        "y": 630,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gbhc",
+      "name": "Greater Binghamton Health Center",
+      "x": 1460,
+      "y": 430,
+      "lines": ["28"],
+      "label": {
+        "x": 1484,
+        "y": 424,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "binghamton-plaza",
+      "name": "Binghamton Plaza",
+      "x": 1207,
+      "y": 410,
+      "lines": ["40"],
+      "label": {
+        "x": 1232,
+        "y": 416,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "suny-broome",
+      "name": "SUNY Broome",
+      "x": 1200,
+      "y": 290,
+      "lines": ["8", "40"],
+      "label": {
+        "x": 1232,
+        "y": 296,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "chenango-park-ride",
+      "name": "Chenango Park & Ride",
+      "x": 1480,
+      "y": 121,
+      "lines": ["8", "40"],
+      "label": {
+        "x": 1506,
+        "y": 127,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pilot",
+      "name": "Pilot",
+      "x": 1590,
+      "y": 511,
+      "lines": ["51", "53"],
+      "label": {
+        "x": 1590,
+        "y": 482,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "atkore",
+      "name": "Atkore",
+      "x": 1660,
+      "y": 650,
+      "lines": ["51"],
+      "label": {
+        "x": 1660,
+        "y": 690,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "corporate-park",
+      "name": "Broome Corporate Park",
+      "x": 1618,
+      "y": 760,
+      "lines": ["53"],
+      "label": {
+        "x": 1594,
+        "y": 766,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "town-square-mall",
+      "name": "Town Square Mall",
+      "x": 480,
+      "y": 700,
+      "lines": ["47", "57", "91"],
+      "label": {
+        "x": 480,
+        "y": 748,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "washington-main",
+      "name": "Washington & Main, Endicott",
+      "x": 240,
+      "y": 553,
+      "lines": ["35", "47"],
+      "label": {
+        "x": 272,
+        "y": 520,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "glendale",
+      "name": "Glendale Technology Park",
+      "x": 87,
+      "y": 600,
+      "lines": ["35", "47"],
+      "label": {
+        "x": 60,
+        "y": 640,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hooper-watson",
+      "name": "Hooper & Watson, Endwell",
+      "x": 560,
+      "y": 352,
+      "lines": ["35"],
+      "label": {
+        "x": 538,
+        "y": 336,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "3": ["bc-junction", "general-hospital", "ross-park-zoo"],
+    "5": ["bc-junction", "binghamton-university"],
+    "7": ["bc-junction", "legacy-bay", "oakdale-commons"],
+    "8": ["bc-junction", "suny-broome", "chenango-park-ride"],
+    "12": ["bc-junction", "saratoga"],
+    "15": ["bc-junction", "main-front", "floral-willow", "binghamton-university"],
+    "16": ["main-front", "floral-willow", "binghamton-university"],
+    "17": ["binghamton-university", "floral-willow", "main-allen", "oakdale-commons"],
+    "28": ["bc-junction", "gbhc"],
+    "35": [
+      "bc-junction",
+      "main-front",
+      "main-allen",
+      "oakdale-commons",
+      "hooper-watson",
+      "washington-main",
+      "glendale"
+    ],
+    "40": ["bc-junction", "binghamton-plaza", "suny-broome", "chenango-park-ride"],
+    "47": ["binghamton-university", "town-square-mall", "washington-main", "glendale"],
+    "48": ["binghamton-university", "oakdale-commons"],
+    "51": ["bc-junction", "pilot", "atkore"],
+    "53": ["bc-junction", "saratoga", "pilot", "corporate-park"],
+    "57": ["bc-junction", "binghamton-university", "town-square-mall", "oakdale-commons"],
+    "91": ["binghamton-university", "town-square-mall"]
+  },
+  "stationAliases": {
+    "id:2": "bc-junction",
+    "id:243": "main-front",
+    "id:245": "main-front",
+    "id:609": "binghamton-university",
+    "id:610": "binghamton-university",
+    "id:614": "binghamton-university",
+    "id:615": "binghamton-university",
+    "id:46": "floral-willow",
+    "id:85": "floral-willow",
+    "id:298": "oakdale-commons",
+    "id:349": "main-allen",
+    "id:277": "main-allen",
+    "id:659": "legacy-bay",
+    "id:661": "legacy-bay",
+    "id:231": "general-hospital",
+    "id:233": "general-hospital",
+    "id:234": "general-hospital",
+    "id:209": "ross-park-zoo",
+    "id:3": "saratoga",
+    "id:5": "saratoga",
+    "id:7": "saratoga",
+    "id:208": "gbhc",
+    "id:397": "binghamton-plaza",
+    "id:399": "binghamton-plaza",
+    "id:401": "binghamton-plaza",
+    "id:716": "suny-broome",
+    "id:689": "chenango-park-ride",
+    "id:743": "pilot",
+    "id:749": "atkore",
+    "id:751": "atkore",
+    "id:762": "corporate-park",
+    "id:763": "corporate-park",
+    "id:764": "corporate-park",
+    "id:765": "corporate-park",
+    "id:766": "corporate-park",
+    "id:767": "corporate-park",
+    "id:768": "corporate-park",
+    "id:769": "corporate-park",
+    "id:770": "corporate-park",
+    "id:495": "town-square-mall",
+    "id:497": "town-square-mall",
+    "id:263": "washington-main",
+    "id:377": "washington-main",
+    "id:240": "glendale",
+    "id:242": "glendale",
+    "id:321": "hooper-watson",
+    "id:314": "hooper-watson",
+    "id:340": "hooper-watson"
+  },
+  "badges": [
+    {
+      "line": "3",
+      "num": "3",
+      "x": 1200,
+      "y": 740,
+      "color": "#E64D00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 1010,
+      "y": 700,
+      "color": "#19B3E6",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 980,
+      "y": 240,
+      "color": "#94A66C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 1340,
+      "y": 114,
+      "color": "#E043C5",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 1320,
+      "y": 548,
+      "color": "#8F3FCC",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "15",
+      "num": "15",
+      "x": 1030,
+      "y": 548,
+      "color": "#996600",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "16",
+      "num": "16",
+      "x": 1040,
+      "y": 454,
+      "color": "#808000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "17",
+      "num": "17",
+      "x": 793,
+      "y": 340,
+      "color": "#6170BF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "28",
+      "num": "28",
+      "x": 1340,
+      "y": 490,
+      "color": "#CCB500",
+      "textColor": "#000000"
+    },
+    {
+      "line": "35",
+      "num": "35",
+      "x": 640,
+      "y": 272,
+      "color": "#C81414",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "40",
+      "num": "40",
+      "x": 1207,
+      "y": 350,
+      "color": "#1F6BFF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "47",
+      "num": "47",
+      "x": 400,
+      "y": 714,
+      "color": "#739999",
+      "textColor": "#000000"
+    },
+    {
+      "line": "48",
+      "num": "48",
+      "x": 779,
+      "y": 560,
+      "color": "#00FFFF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "51",
+      "num": "51",
+      "x": 1480,
+      "y": 504,
+      "color": "#35F05D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "53",
+      "num": "53",
+      "x": 1618,
+      "y": 640,
+      "color": "#D2B48C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "57",
+      "num": "57",
+      "x": 1060,
+      "y": 600,
+      "color": "#8C8C8C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "91",
+      "num": "91",
+      "x": 640,
+      "y": 686,
+      "color": "#DAA520",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1720,
+      "minY": 60,
+      "maxY": 840
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -76.0908,
+    "refLonEast": -75.91077,
+    "refXWest": 87,
+    "refXEast": 1200,
+    "refLatNorth": 42.167681,
+    "refLatSouth": 42.075096,
+    "refYNorth": 121,
+    "refYSouth": 800
+  },
+  "stationIndex": [
+    {
+      "id": "atkore",
+      "schematicId": "atkore",
+      "name": "Atkore",
+      "lat": 42.087078,
+      "lon": -75.820407,
+      "lines": ["51"],
+      "platformIds": ["749", "751"],
+      "departureRouteIds": ["51"]
+    },
+    {
+      "id": "2",
+      "schematicId": "bc-junction",
+      "name": "BC Junction",
+      "lat": 42.101491,
+      "lon": -75.91077,
+      "lines": ["12", "15", "28", "3", "35", "40", "5", "51", "53", "57", "7", "8"],
+      "platformIds": ["2"],
+      "departureRouteIds": ["12", "15", "28", "3", "35", "40", "5", "51", "53", "57", "7", "8"]
+    },
+    {
+      "id": "general-hospital",
+      "schematicId": "general-hospital",
+      "name": "Binghamton General Hospital",
+      "lat": 42.086275,
+      "lon": -75.915295,
+      "lines": ["3"],
+      "platformIds": ["231", "233", "234"],
+      "departureRouteIds": ["12", "3"]
+    },
+    {
+      "id": "binghamton-plaza",
+      "schematicId": "binghamton-plaza",
+      "name": "Binghamton Plaza",
+      "lat": 42.10947,
+      "lon": -75.9049,
+      "lines": ["40"],
+      "platformIds": ["397", "399", "401"],
+      "departureRouteIds": ["12", "28", "40"]
+    },
+    {
+      "id": "binghamton-university",
+      "schematicId": "binghamton-university",
+      "name": "Binghamton University",
+      "lat": 42.087051,
+      "lon": -75.967056,
+      "lines": ["15", "16", "17", "47", "48", "5", "57", "91"],
+      "platformIds": ["609", "610", "614", "615"],
+      "departureRouteIds": ["15", "16", "17", "47", "48", "5", "57", "91"]
+    },
+    {
+      "id": "corporate-park",
+      "schematicId": "corporate-park",
+      "name": "Broome Corporate Park",
+      "lat": 42.063261,
+      "lon": -75.81648,
+      "lines": ["53"],
+      "platformIds": ["762", "763", "764", "765", "766", "767", "768", "769", "770"],
+      "departureRouteIds": ["53"]
+    },
+    {
+      "id": "689",
+      "schematicId": "chenango-park-ride",
+      "name": "Chenango Park & Ride",
+      "lat": 42.167681,
+      "lon": -75.874513,
+      "lines": ["40", "8"],
+      "platformIds": ["689"],
+      "departureRouteIds": ["40", "8"]
+    },
+    {
+      "id": "floral-willow",
+      "schematicId": "floral-willow",
+      "name": "Floral & Willow",
+      "lat": 42.108111,
+      "lon": -75.954333,
+      "lines": ["15", "16", "17"],
+      "platformIds": ["46", "85"],
+      "departureRouteIds": ["15", "16", "17"]
+    },
+    {
+      "id": "glendale",
+      "schematicId": "glendale",
+      "name": "Glendale Technology Park",
+      "lat": 42.094946,
+      "lon": -76.090671,
+      "lines": ["35", "47"],
+      "platformIds": ["240", "242"],
+      "departureRouteIds": ["35", "47"]
+    },
+    {
+      "id": "208",
+      "schematicId": "gbhc",
+      "name": "Greater Binghamton Health Center",
+      "lat": 42.105726,
+      "lon": -75.867619,
+      "lines": ["28"],
+      "platformIds": ["208"],
+      "departureRouteIds": ["12", "28"]
+    },
+    {
+      "id": "hooper-watson",
+      "schematicId": "hooper-watson",
+      "name": "Hooper & Watson, Endwell",
+      "lat": 42.109847,
+      "lon": -76.017525,
+      "lines": ["35"],
+      "platformIds": ["314", "321", "340"],
+      "departureRouteIds": ["35"]
+    },
+    {
+      "id": "legacy-bay",
+      "schematicId": "legacy-bay",
+      "name": "Legacy Bay",
+      "lat": 42.125461,
+      "lon": -75.925759,
+      "lines": ["7"],
+      "platformIds": ["659", "661"],
+      "departureRouteIds": ["17", "7"]
+    },
+    {
+      "id": "main-allen",
+      "schematicId": "main-allen",
+      "name": "Main & Allen",
+      "lat": 42.115787,
+      "lon": -75.963471,
+      "lines": ["17", "35"],
+      "platformIds": ["277", "349"],
+      "departureRouteIds": ["17", "35", "8"]
+    },
+    {
+      "id": "main-front",
+      "schematicId": "main-front",
+      "name": "Main & Front",
+      "lat": 42.09896,
+      "lon": -75.917981,
+      "lines": ["15", "16", "35"],
+      "platformIds": ["243", "245"],
+      "departureRouteIds": ["15", "16", "35"]
+    },
+    {
+      "id": "298",
+      "schematicId": "oakdale-commons",
+      "name": "Oakdale Commons",
+      "lat": 42.127732,
+      "lon": -75.975144,
+      "lines": ["17", "35", "48", "57", "7"],
+      "platformIds": ["298"],
+      "departureRouteIds": ["17", "35", "48", "57", "7"]
+    },
+    {
+      "id": "743",
+      "schematicId": "pilot",
+      "name": "Pilot",
+      "lat": 42.101991,
+      "lon": -75.83611,
+      "lines": ["51", "53"],
+      "platformIds": ["743"],
+      "departureRouteIds": ["51", "53"]
+    },
+    {
+      "id": "209",
+      "schematicId": "ross-park-zoo",
+      "name": "Ross Park Zoo",
+      "lat": 42.075096,
+      "lon": -75.905869,
+      "lines": ["3"],
+      "platformIds": ["209"],
+      "departureRouteIds": ["12", "3"]
+    },
+    {
+      "id": "saratoga",
+      "schematicId": "saratoga",
+      "name": "Saratoga Apartments",
+      "lat": 42.097966,
+      "lon": -75.876199,
+      "lines": ["12", "53"],
+      "platformIds": ["3", "5", "7"],
+      "departureRouteIds": ["12", "53"]
+    },
+    {
+      "id": "716",
+      "schematicId": "suny-broome",
+      "name": "SUNY Broome",
+      "lat": 42.13607,
+      "lon": -75.910862,
+      "lines": ["40", "8"],
+      "platformIds": ["716"],
+      "departureRouteIds": ["40", "8"]
+    },
+    {
+      "id": "town-square-mall",
+      "schematicId": "town-square-mall",
+      "name": "Town Square Mall",
+      "lat": 42.097069,
+      "lon": -76.007721,
+      "lines": ["47", "57", "91"],
+      "platformIds": ["495", "497"],
+      "departureRouteIds": ["47", "57", "91"]
+    },
+    {
+      "id": "washington-main",
+      "schematicId": "washington-main",
+      "name": "Washington & Main, Endicott",
+      "lat": 42.099258,
+      "lon": -76.047812,
+      "lines": ["35", "47"],
+      "platformIds": ["263", "377"],
+      "departureRouteIds": ["35", "47"]
+    }
+  ]
+}

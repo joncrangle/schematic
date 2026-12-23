@@ -632,6 +632,8 @@ import orangeCountyTransitManifestRaw from "./us/nc/orange-county-transit/manife
 import orangeCountyTransitSchematicRaw from "./us/nc/orange-county-transit/schematic.json";
 import senecaTransitManifestRaw from "./us/ny/seneca-transit/manifest.json";
 import senecaTransitSchematicRaw from "./us/ny/seneca-transit/schematic.json";
+import broomeCountyTransitManifestRaw from "./us/ny/broome-county-transit/manifest.json";
+import broomeCountyTransitSchematicRaw from "./us/ny/broome-county-transit/schematic.json";
 import keyWestTransitManifestRaw from "./us/fl/key-west-transit/manifest.json";
 import keyWestTransitSchematicRaw from "./us/fl/key-west-transit/schematic.json";
 import rtdDenverManifestRaw from "./us/co/rtd-denver/manifest.json";
@@ -1305,6 +1307,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(canbyAreaTransitManifestRaw, canbyAreaTransitSchematicRaw),
   lazyDefinition(orangeCountyTransitManifestRaw, orangeCountyTransitSchematicRaw),
   lazyDefinition(senecaTransitManifestRaw, senecaTransitSchematicRaw),
+  lazyDefinition(broomeCountyTransitManifestRaw, broomeCountyTransitSchematicRaw),
   lazyDefinition(ncrtdManifestRaw, ncrtdSchematicRaw),
   lazyDefinition(scrtdManifestRaw, scrtdSchematicRaw),
   lazyDefinition(hernandoCountyThebusManifestRaw, hernandoCountyThebusSchematicRaw),

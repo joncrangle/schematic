@@ -1,0 +1,403 @@
+{
+  "id": "broome-county-transit",
+  "name": "Broome County Transit",
+  "shortName": "BC Transit",
+  "serviceArea": "Binghamton, New York",
+  "brandColor": "#004B9B",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ny"
+  },
+  "bounds": [
+    {
+      "minLat": 42.078,
+      "maxLat": 42.101,
+      "minLon": -76.055,
+      "maxLon": -75.862
+    },
+    {
+      "minLat": 42.1014,
+      "maxLat": 42.122,
+      "minLon": -76.055,
+      "maxLon": -75.862
+    },
+    {
+      "minLat": 42.101,
+      "maxLat": 42.1014,
+      "minLon": -76.055,
+      "maxLon": -75.9106
+    },
+    {
+      "minLat": 42.101,
+      "maxLat": 42.1014,
+      "minLon": -75.91,
+      "maxLon": -75.862
+    },
+    {
+      "minLat": 42.085,
+      "maxLat": 42.115,
+      "minLon": -76.095,
+      "maxLon": -76.055
+    },
+    {
+      "minLat": 42.122,
+      "maxLat": 42.137,
+      "minLon": -76.036,
+      "maxLon": -75.885
+    },
+    {
+      "minLat": 42.137,
+      "maxLat": 42.175,
+      "minLon": -75.945,
+      "maxLon": -75.852
+    },
+    {
+      "minLat": 42.07,
+      "maxLat": 42.078,
+      "minLon": -75.92,
+      "maxLon": -75.9
+    },
+    {
+      "minLat": 42.083,
+      "maxLat": 42.106,
+      "minLon": -75.862,
+      "maxLon": -75.815
+    },
+    {
+      "minLat": 42.03,
+      "maxLat": 42.083,
+      "minLon": -75.84,
+      "maxLon": -75.802
+    }
+  ],
+  "focus": {
+    "lat": 42.1015,
+    "lon": -75.9108
+  },
+  "cityPresets": [
+    {
+      "name": "BC Junction",
+      "lat": 42.101491,
+      "lon": -75.91077
+    },
+    {
+      "name": "Binghamton University",
+      "lat": 42.087051,
+      "lon": -75.967056
+    },
+    {
+      "name": "Oakdale Commons",
+      "lat": 42.127732,
+      "lon": -75.975144
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "3",
+    "5",
+    "7",
+    "8",
+    "12",
+    "15",
+    "16",
+    "17",
+    "28",
+    "35",
+    "40",
+    "47",
+    "48",
+    "51",
+    "53",
+    "57",
+    "91"
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Broome County Department of Public Transportation and Connexionz",
+    "url": "https://broomecountyny.gov/transit/gtfs/",
+    "license": "Published by Broome County Transit and delivered through Connexionz. The county asks data users to tell it how the data will be used. No explicit open-data licence or reuse terms were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Broome County Transit GTFS",
+        "url": "https://broomecounty.connexionz.net/rtt/public/resource/gtfs.zip",
+        "cacheFileName": "broome-county-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#004B9B",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://broomecounty.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/vehicleposition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://broomecounty.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "connexionz_boards",
+        "format": "json",
+        "url": "https://broomecounty.connexionz.net/rtt/public/api/transit",
+        "projectTag": 1,
+        "timeZone": "America/New_York",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "url": "https://broomecounty.connexionz.net/rtt/public/api/transit/ServiceAlert",
+      "parser": "connexionz-service-alerts",
+      "projectTag": 1,
+      "language": "en",
+      "pollIntervalSeconds": 180
+    },
+    {
+      "type": "gtfs-rt",
+      "url": "https://broomecounty.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/alert",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://broomecounty.connexionz.net/rtt/public/ServiceCalendar.aspx",
+      "parser": "connexionz-service-calendar",
+      "routeNames": {
+        "3": ["3"],
+        "5": ["5"],
+        "7": ["7"],
+        "8": ["8"],
+        "12": ["12"],
+        "15": ["15"],
+        "16": ["16"],
+        "17": ["17"],
+        "28": ["28"],
+        "35": ["35"],
+        "40": ["40"],
+        "47": ["47"],
+        "48": ["48"],
+        "51": ["51"],
+        "53": ["53"],
+        "57": ["57"],
+        "91": ["91"]
+      },
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 300
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "format": "html",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900,
+      "url": "https://broomecountyny.gov/transit/",
+      "noticeBlocks": {
+        "block": ".entry-content",
+        "sections": {
+          "heading": ["strong"],
+          "until": "3 Park Ave"
+        }
+      }
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "format": "html",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900,
+      "url": "https://broomecountyny.gov/transit/service-alert/",
+      "noticeBlocks": {
+        "block": ".entry-content",
+        "sections": {
+          "heading": ["h3"],
+          "until": "Johnson City Arch"
+        }
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "wholeServiceStopTimezone": "America/New_York",
+    "lineIds": [
+      "3",
+      "5",
+      "7",
+      "8",
+      "12",
+      "15",
+      "16",
+      "17",
+      "28",
+      "35",
+      "40",
+      "47",
+      "48",
+      "51",
+      "53",
+      "57",
+      "91"
+    ],
+    "routeNames": {
+      "8": ["the 8 Express"]
+    },
+    "rules": [
+      {
+        "priority": 620,
+        "match": {
+          "textPatterns": ["\\b11/9/26 the 8 express will not be in service this afternoon\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus )?service\\b",
+            "\\bwill not (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 505,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "plainImpact": "harmless"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 505,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "plainImpact": "delay"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 505,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "plainImpact": "detour"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "excludeEffects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 400,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|deviat\\w*|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|moved|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "DETOUR"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 5,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 5,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "connexionz-service-alerts"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

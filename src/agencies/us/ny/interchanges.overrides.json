@@ -618,7 +618,14 @@
     }
   ],
   "exclusions": [],
-  "boardingIdentityAgencyIds": ["mta-bus", "mta-subway", "lirr", "metro-north", "path"],
+  "boardingIdentityAgencyIds": [
+    "mta-bus",
+    "mta-subway",
+    "lirr",
+    "metro-north",
+    "path",
+    "broome-county-transit"
+  ],
   "isolated": [
     { "agencyId": "nyc-ferry", "stationName": "Astoria", "stationId": "astoria" },
     { "agencyId": "nyc-ferry", "stationName": "Atlantic Ave/Pier 6", "stationId": "atlantic-ave" },
