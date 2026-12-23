@@ -1,10 +1,13 @@
+import { Effect } from "effect";
 import { expect, it } from "vitest";
 import { interpretSnapshot } from "~/domain/interpretSnapshot";
 import { allProviders } from "~/agencies/registry";
+import { decodeGenericJsonAlertFeed } from "~/infrastructure/realtime/genericJsonAlertDecoder";
+import { normalizeInfoPointPublicMessages } from "~/infrastructure/realtime/infoPointPublicMessages";
 
 const NOW = Date.parse("2026-12-22T20:00:00Z");
 const HOLIDAYS =
-  "No service Christmas Day or New Year's Day. Service ends early both eves @6pm. See specifics: https://tcatbus.com/no-service-christmas-day-or-new-years-day/";
+  "No service Christmas Day or New Year's Day.  Service ends early both eves @6pm.  See specifics: https://tcatbus.com/no-service-christmas-day-or-new-years-day/";
 const manifest = allProviders().find(({ manifest: { id } }) => id === "tcat")!.manifest;
 
 it.each([
@@ -37,27 +40,31 @@ it.each([
   ["2026-12-25T20:00:00Z", ["degraded", "severe"]],
   ["2026-12-27T20:00:00Z", ["degraded"]],
   ["2027-01-01T20:00:00Z", ["degraded", "severe"]],
-])("suspends TCAT only on its closed days, at %s", (time, severities) => {
+])("suspends TCAT only on its closed days, at %s", async (time, severities) => {
   const now = Date.parse(time);
-  const snapshot = interpretSnapshot(
-    {
-      header: { version: "2.0", timestamp: now },
-      tripUpdates: [],
-      vehiclePositions: [],
-      alerts: [
-        {
-          id: "notice",
-          title: HOLIDAYS,
-          description: HOLIDAYS,
-          startsAt: Date.parse("2026-12-21T05:00:00Z"),
-          endsAt: Date.parse("2027-01-02T05:00:00Z"),
-          updatedAt: Date.parse("2026-12-21T05:00:00Z"),
-          effect: "UNKNOWN_EFFECT",
-        },
-      ],
-    },
-    { agencyId: manifest.id, manifest, now },
+  // The feed cuts its headline off at 100 characters.
+  const message = {
+    MessageId: 7930,
+    Header: HOLIDAYS.slice(0, HOLIDAYS.indexOf("s://")),
+    Message: HOLIDAYS,
+    Effect: 8,
+    Published: true,
+    Routes: [],
+    MessageTranslations: [],
+    DaysOfWeek: 127,
+    FromDate: "/Date(1797829200000-0500)/",
+    ToDate: "/Date(1798779600000-0500)/",
+    FromTime: "/Date(1797829200000-0500)/",
+    ToTime: "/Date(1797915599000-0500)/",
+  };
+  const notices = normalizeInfoPointPublicMessages([message], {
+    timeZone: "America/New_York",
+    routeIds: new Set(),
+  });
+  const feed = await Effect.runPromise(
+    decodeGenericJsonAlertFeed(notices.alerts, now, { language: "en", sourceScope: "tcat" }),
   );
+  const snapshot = interpretSnapshot(feed, { agencyId: manifest.id, manifest, now });
 
   const active = snapshot.alerts.filter(({ lifecycle }) => lifecycle === "active");
   expect(active.map(({ severity }) => severity).sort()).toEqual(severities);

@@ -95,7 +95,7 @@
           "sourceField": "closedDaysRead",
           "sourceValue": true,
           "textPatterns": [
-            "^(?:no service (?:on )?christmas day or new year['\\u2019]s day\\. service ends early both eves @ ?6 ?pm\\. see specifics:? https?://\\S+\\s*){1,2}$"
+            "^(?:no service (?:on )?christmas day or new year['\\u2019]s day\\.\\s+service ends early both eves @ ?6 ?pm\\.\\s+see specifics:? http(?:s?://\\S+)?\\s*)+$"
           ]
         },
         "result": {
