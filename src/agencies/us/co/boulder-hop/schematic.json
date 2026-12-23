@@ -1,0 +1,358 @@
+{
+  "viewBoxWidth": 1320,
+  "viewBoxHeight": 760,
+  "lines": [
+    {
+      "id": "CW",
+      "name": "HOP Clockwise",
+      "color": "#CE5504",
+      "points": [
+        {
+          "x": 1020,
+          "y": 320
+        },
+        {
+          "x": 800,
+          "y": 320
+        },
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 260,
+          "y": 600
+        },
+        {
+          "x": 260,
+          "y": 320
+        },
+        {
+          "x": 520,
+          "y": 320
+        },
+        {
+          "x": 640,
+          "y": 200
+        },
+        {
+          "x": 1180,
+          "y": 200
+        },
+        {
+          "x": 1180,
+          "y": 320
+        },
+        {
+          "x": 1020,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "CCW",
+      "name": "HOP Counterclockwise",
+      "color": "#4E0963",
+      "points": [
+        {
+          "x": 1020,
+          "y": 306
+        },
+        {
+          "x": 786,
+          "y": 306
+        },
+        {
+          "x": 786,
+          "y": 586
+        },
+        {
+          "x": 274,
+          "y": 586
+        },
+        {
+          "x": 274,
+          "y": 334
+        },
+        {
+          "x": 526,
+          "y": 334
+        },
+        {
+          "x": 646,
+          "y": 214
+        },
+        {
+          "x": 1166,
+          "y": 214
+        },
+        {
+          "x": 1166,
+          "y": 306
+        },
+        {
+          "x": 1020,
+          "y": 306
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "29th-street",
+      "name": "29th Street",
+      "x": 1020,
+      "y": 313,
+      "lines": ["CW", "CCW"],
+      "label": {
+        "x": 1020,
+        "y": 354,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "folsom-arapahoe",
+      "name": "Folsom & Arapahoe",
+      "x": 793,
+      "y": 450,
+      "lines": ["CW", "CCW"],
+      "label": {
+        "x": 822,
+        "y": 455,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "18th-euclid",
+      "name": "18th & Euclid",
+      "x": 620,
+      "y": 593,
+      "lines": ["CW", "CCW"],
+      "label": {
+        "x": 620,
+        "y": 634,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "college-9th",
+      "name": "College & 9th",
+      "x": 380,
+      "y": 593,
+      "lines": ["CW", "CCW"],
+      "label": {
+        "x": 380,
+        "y": 634,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "9th-walnut",
+      "name": "9th & Walnut",
+      "x": 267,
+      "y": 450,
+      "lines": ["CW", "CCW"],
+      "label": {
+        "x": 238,
+        "y": 455,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "boulder-station",
+      "name": "Downtown Boulder Station",
+      "x": 440,
+      "y": 327,
+      "lines": ["CW", "CCW"],
+      "label": {
+        "x": 440,
+        "y": 295,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pearl-folsom",
+      "name": "Pearl & Folsom",
+      "x": 800,
+      "y": 207,
+      "lines": ["CW", "CCW"],
+      "label": {
+        "x": 800,
+        "y": 175,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "junction-place",
+      "name": "Junction Place",
+      "x": 1100,
+      "y": 207,
+      "lines": ["CW", "CCW"],
+      "label": {
+        "x": 1100,
+        "y": 175,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "CW": [
+      "29th-street",
+      "folsom-arapahoe",
+      "18th-euclid",
+      "college-9th",
+      "9th-walnut",
+      "boulder-station",
+      "pearl-folsom",
+      "junction-place"
+    ],
+    "CCW": [
+      "29th-street",
+      "junction-place",
+      "pearl-folsom",
+      "boulder-station",
+      "9th-walnut",
+      "college-9th",
+      "18th-euclid",
+      "folsom-arapahoe"
+    ]
+  },
+  "stationAliases": {
+    "id:161624": "29th-street",
+    "id:161607": "29th-street",
+    "id:161598": "folsom-arapahoe",
+    "id:161596": "folsom-arapahoe",
+    "id:161623": "18th-euclid",
+    "id:161588": "18th-euclid",
+    "id:161600": "college-9th",
+    "id:161585": "college-9th",
+    "id:161574": "9th-walnut",
+    "id:161575": "9th-walnut",
+    "id:161629": "boulder-station",
+    "id:161619": "boulder-station",
+    "id:161594": "pearl-folsom",
+    "id:161586": "pearl-folsom",
+    "id:206772": "junction-place",
+    "id:206776": "junction-place"
+  },
+  "badges": [
+    {
+      "line": "CW",
+      "num": "CW",
+      "x": 500,
+      "y": 634,
+      "color": "#CE5504",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "CCW",
+      "num": "CCW",
+      "x": 500,
+      "y": 552,
+      "color": "#4E0963",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 80,
+      "maxX": 1240,
+      "minY": 100,
+      "maxY": 680
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -105.2836,
+    "refLonEast": -105.2518,
+    "refXWest": 267,
+    "refXEast": 1100,
+    "refLatNorth": 40.0226,
+    "refLatSouth": 40.0073,
+    "refYNorth": 207,
+    "refYSouth": 593
+  },
+  "stationIndex": [
+    {
+      "id": "18th-euclid",
+      "schematicId": "18th-euclid",
+      "name": "18th & Euclid",
+      "lat": 40.005891968,
+      "lon": -105.269872057,
+      "lines": ["CCW", "CW"],
+      "platformIds": ["161588", "161623"],
+      "departureRouteIds": ["6097", "6098"]
+    },
+    {
+      "id": "29th-street",
+      "schematicId": "29th-street",
+      "name": "29th Street",
+      "lat": 40.018841765,
+      "lon": -105.255839882,
+      "lines": ["CCW", "CW"],
+      "platformIds": ["161607", "161624"],
+      "departureRouteIds": ["6097", "6098", "6100"]
+    },
+    {
+      "id": "9th-walnut",
+      "schematicId": "9th-walnut",
+      "name": "9th & Walnut",
+      "lat": 40.016380405,
+      "lon": -105.283508,
+      "lines": ["CCW", "CW"],
+      "platformIds": ["161574", "161575"],
+      "departureRouteIds": ["6097", "6098"]
+    },
+    {
+      "id": "college-9th",
+      "schematicId": "college-9th",
+      "name": "College & 9th",
+      "lat": 40.007228956,
+      "lon": -105.281760978,
+      "lines": ["CCW", "CW"],
+      "platformIds": ["161585", "161600"],
+      "departureRouteIds": ["6097", "6098"]
+    },
+    {
+      "id": "boulder-station",
+      "schematicId": "boulder-station",
+      "name": "Downtown Boulder Station",
+      "lat": 40.018854011,
+      "lon": -105.275618373,
+      "lines": ["CCW", "CW"],
+      "platformIds": ["161619", "161629"],
+      "departureRouteIds": ["6097", "6098", "6127", "7336"]
+    },
+    {
+      "id": "folsom-arapahoe",
+      "schematicId": "folsom-arapahoe",
+      "name": "Folsom & Arapahoe",
+      "lat": 40.014201186,
+      "lon": -105.262954914,
+      "lines": ["CCW", "CW"],
+      "platformIds": ["161596", "161598"],
+      "departureRouteIds": ["6097", "6098"]
+    },
+    {
+      "id": "junction-place",
+      "schematicId": "junction-place",
+      "name": "Junction Place",
+      "lat": 40.022495,
+      "lon": -105.251818,
+      "lines": ["CCW", "CW"],
+      "platformIds": ["206772", "206776"],
+      "departureRouteIds": ["6097", "6098"]
+    },
+    {
+      "id": "pearl-folsom",
+      "schematicId": "pearl-folsom",
+      "name": "Pearl & Folsom",
+      "lat": 40.021823,
+      "lon": -105.261334,
+      "lines": ["CCW", "CW"],
+      "platformIds": ["161586", "161594"],
+      "departureRouteIds": ["6097", "6098"]
+    }
+  ]
+}

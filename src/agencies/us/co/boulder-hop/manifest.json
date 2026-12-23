@@ -1,0 +1,164 @@
+{
+  "id": "boulder-hop",
+  "name": "Boulder HOP",
+  "shortName": "HOP",
+  "serviceArea": "Boulder, Colorado",
+  "brandColor": "#CE5504",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "co"
+  },
+  "bounds": [
+    {
+      "minLat": 40.0,
+      "maxLat": 40.03,
+      "minLon": -105.29,
+      "maxLon": -105.245
+    }
+  ],
+  "focus": {
+    "lat": 40.01738,
+    "lon": -105.27686
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Boulder Station",
+      "lat": 40.01738,
+      "lon": -105.27686
+    },
+    {
+      "name": "29th Street",
+      "lat": 40.01896,
+      "lon": -105.256
+    }
+  ],
+  "routeShortNames": {
+    "6097": "HOP CW",
+    "6098": "HOP CCW",
+    "6099": "LF",
+    "6100": "GHC",
+    "6101": "MR",
+    "6112": "ELDO",
+    "6127": "P2P",
+    "6309": "SH",
+    "7336": "NL"
+  },
+  "popularSurfaceRoutes": ["6097", "6098", "6099", "6112", "6127", "7336"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Boulder HOP and Via Mobility Services, via Passio Technologies",
+    "url": "https://bouldercolorado.gov/services/hop-bus",
+    "license": "Published for Via Mobility Services through Passio GO. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Via Mobility Services GTFS (Passio)",
+        "url": "https://passio3.com/viaboulder/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "boulder-hop-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#CE5504",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/viaboulder/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/viaboulder/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/viaboulder/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["CW", "CCW"],
+    "routeLineMap": {
+      "6097": "CW",
+      "6098": "CCW"
+    },
+    "datedSentencesTimezone": "America/Denver",
+    "rules": [
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike|detour\\w*)\\b)(?![\\s\\S]*\\bno service\\b(?! (?:will operate )?on (?:thanksgiving|christmas|new year['\u2019]?s)))[\\s\\S]*"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?|hop|shuttles?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (\\w+ )?(bus |shuttle )?service\\b",
+            "\\bwill not (be )?(run(ning)?|operat(e|ing))\\b(?! (via|on (\\w+ ){0,3}(street|st|avenue|ave|road|rd|drive|dr)\\b))"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|reduced (holiday )?(schedule|service)|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
