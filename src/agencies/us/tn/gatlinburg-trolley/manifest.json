@@ -98,24 +98,6 @@
       "language": "en",
       "cloudflareMaxCrawlPages": 1,
       "pollIntervalSeconds": 300
-    },
-    {
-      "type": "web",
-      "parser": "notice-blocks",
-      "url": "https://www.gatlinburgtn.gov/news",
-      "runtimeUserAgent": true,
-      "coverage": "partial",
-      "partialOnFailure": true,
-      "retireWhileFailed": true,
-      "language": "en",
-      "noticeBlocks": {
-        "block": ".article-info",
-        "title": ".title",
-        "body": ".content",
-        "archiveAfterMinutes": 86400
-      },
-      "cloudflareMaxCrawlPages": 1,
-      "pollIntervalSeconds": 900
     }
   ],
   "alertInterpretation": {
