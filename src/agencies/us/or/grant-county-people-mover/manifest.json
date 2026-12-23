@@ -325,6 +325,7 @@
       "type": "web",
       "parser": "notice-blocks",
       "url": "https://grantcountypeoplemover.com/",
+      "format": "html",
       "language": "en",
       "coverage": "partial",
       "partialOnFailure": true,
@@ -339,6 +340,7 @@
   ],
   "alertInterpretation": {
     "datedSentencesTimezone": "America/Los_Angeles",
+    "wholeServiceStopTimezone": "America/Los_Angeles",
     "lineIds": ["12495", "12494", "285", "1859", "1858", "14477"],
     "routeNames": {
       "12495": ["JD/CC Loop", "John Day/Canyon City Loop"],
@@ -371,18 +373,6 @@
             "\\bno (bus )?service\\b",
             "\\bwill not (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
           ]
-        },
-        "result": {
-          "kind": "suspension",
-          "severity": "severe"
-        }
-      },
-      {
-        "priority": 590,
-        "match": {
-          "sourceField": "category",
-          "sourceValue": "notice-blocks",
-          "wholeServiceStopTimezone": "America/Los_Angeles"
         },
         "result": {
           "kind": "suspension",
