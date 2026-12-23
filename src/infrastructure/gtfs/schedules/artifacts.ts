@@ -88,7 +88,8 @@ export function readsStaticSchedules(feed: RealtimeFeedConfig): boolean {
     (feed.kind === "trip_updates" &&
       (feed.predictionTimeSource === "static-with-delay" ||
         feed.scheduleOnlyPredictions === "drop" ||
-        feed.skippedOriginIsPlaceholder === true))
+        feed.skippedOriginIsPlaceholder === true ||
+        feed.tripJoin !== undefined))
   );
 }
 export type SchedulePackData = Schema.Schema.Type<typeof SchedulePackSchema>;

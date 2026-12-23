@@ -1,4 +1,4 @@
-import { terminatingPredictions } from "~/domain/surface/boarding";
+import { staticTripFact, staticTripIdOf, terminatingPredictions } from "~/domain/surface/boarding";
 import { toClientAlert } from "~/domain/snapshotWire";
 import * as Context from "effect/Context";
 import * as Cache from "effect/Cache";
@@ -807,8 +807,12 @@ export const NearbyTransitLive = Layer.effect(
           for (const [index, exit] of exits.entries()) {
             if (!Exit.isSuccess(exit)) continue;
             for (const prediction of exit.value) {
-              if (isBoardablePrediction(prediction, routeId, stopsForRoute[index]!.stop))
-                tripIds.add(prediction.tripId);
+              const tripId = staticTripIdOf(prediction);
+              if (
+                tripId !== undefined &&
+                isBoardablePrediction(prediction, routeId, stopsForRoute[index]!.stop)
+              )
+                tripIds.add(tripId);
             }
           }
           if (tripIds.size > 0) tripIdsByRoute.set(routeId, [...tripIds]);
@@ -1047,18 +1051,18 @@ export const NearbyTransitLive = Layer.effect(
               // Attribution: bucket each prediction by the group its own trip
               // belongs to, joined on trip_id, which every operator's feed
               // carries and which maps exactly onto the seeded groups.
-              const stopTripIds = matchingPreds.map((p) => p.tripId);
+              const stopTripIds = matchingPreds.flatMap((p) => staticTripIdOf(p) ?? []);
               const routeTripFacts = tripFactsByRoute.get(routeId);
               const tripTerminals = pickTripFacts(routeTripFacts?.terminals, stopTripIds);
               const directionByTrip = pickTripFacts(routeTripFacts?.directions, stopTripIds);
               const terminating = terminatingPredictions(matchingPreds, (p) =>
-                tripTerminals.get(p.tripId),
+                staticTripFact(tripTerminals, p),
               );
               // A live call proves its trip serves this stop, even when the
               // representative static trip omits this branch. Prefer the
               // static trip's direction to the decoder's inferred sentinel.
               for (const p of matchingPreds) {
-                directionIds.add(directionByTrip.get(p.tripId) ?? p.directionId ?? 0);
+                directionIds.add(staticTripFact(directionByTrip, p) ?? p.directionId ?? 0);
               }
               if (directionIds.size === 0) {
                 for (const dirId of DIRECTION_IDS) directionIds.add(dirId);
@@ -1071,7 +1075,8 @@ export const NearbyTransitLive = Layer.effect(
               // collapsed, which is what keeps a route's distinct destinations
               // in separate rows.
               const unattributed = matchingPreds.filter(
-                (p) => directionByTrip.get(p.tripId) === undefined && p.directionInferred === true,
+                (p) =>
+                  staticTripFact(directionByTrip, p) === undefined && p.directionInferred === true,
               );
               const collapseToOneBucket =
                 unattributed.length > 0 && directionByTrip.size === 0 && directionIds.size > 1;
@@ -1084,7 +1089,7 @@ export const NearbyTransitLive = Layer.effect(
                 const topologyEndsHere =
                   directionDetails !== undefined && isTerminalRouteStop(directionDetails, stop);
                 const directionPredictions = matchingPreds.filter((p) => {
-                  const joined = directionByTrip.get(p.tripId);
+                  const joined = staticTripFact(directionByTrip, p);
                   if (joined !== undefined && joined !== directionId) return false;
                   // Unattributable: the single collapsed bucket, or the
                   // prediction's own claimed direction.

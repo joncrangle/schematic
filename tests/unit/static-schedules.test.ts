@@ -1176,6 +1176,34 @@ it("lists a route's calls at requested stops, marking a loop's first departure a
   ]);
 });
 
+it("lists the trips running between two instants, whichever service day they belong to", async () => {
+  const trip = (id: string, start: string, end: string) =>
+    `${id},P,1,${start},${start}\n${id},Q,2,${end},${end}\n`;
+  const route = (
+    await compileGtfsSchedules([
+      gtfsZip({
+        ...files,
+        "trips.txt": "route_id,service_id,trip_id\nR,S,evening\nR,S,overnight\nR,S,morning\n",
+        "stops.txt": files["stops.txt"] + "Q,Quay,45,-73\n",
+        "stop_times.txt":
+          "trip_id,stop_id,stop_sequence,arrival_time,departure_time\n" +
+          trip("evening", "20:00:00", "20:30:00") +
+          trip("overnight", "24:50:00", "25:20:00") +
+          trip("morning", "06:00:00", "06:30:00"),
+      }),
+    ])
+  ).get("R")!;
+  const lookup = await lookupFor(route, "2026-07-15T05:00:00Z");
+  const at = (clock: string) => Date.parse(`2026-07-15T${clock}:00-04:00`);
+  const trips = await Effect.runPromise(lookup.tripsBetween!(["R"], at("01:00"), at("02:00")));
+  expect(trips.map(({ tripId, routeId }) => [tripId, routeId])).toEqual([["overnight", "R"]]);
+  const [{ startsAt, calls }] = trips as [(typeof trips)[number]];
+  expect(calls.map((call) => [call.stopId, startsAt + call.departure! * 1000])).toEqual([
+    ["P", at("00:50")],
+    ["Q", at("01:20")],
+  ]);
+});
+
 it("grows packs toward the byte limit only while there are more than may be read", async () => {
   const compiled = await compileGtfsSchedules([gtfsZip(largeBoard(40, 40).files)]);
   const options = { targetBytes: 4 * 1024, maxBytes: 64 * 1024 };

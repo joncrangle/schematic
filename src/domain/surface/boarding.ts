@@ -32,6 +32,23 @@ export type TripRouteLookup = (
   tripIds: readonly string[],
 ) => Effect.Effect<ReadonlyMap<string, TripRoute>, unknown>;
 
+/** The static trip to read a prediction's facts from; a joined feed's own ID may name another trip. */
+export function staticTripIdOf(
+  prediction: Pick<ArrivalPrediction, "tripId" | "staticTripId">,
+): string | undefined {
+  return prediction.staticTripId === undefined
+    ? prediction.tripId
+    : (prediction.staticTripId ?? undefined);
+}
+/** What a trip lookup knows about a prediction's static trip. */
+export function staticTripFact<V>(
+  facts: ReadonlyMap<string, V> | undefined,
+  prediction: Pick<ArrivalPrediction, "tripId" | "staticTripId">,
+): V | undefined {
+  const tripId = staticTripIdOf(prediction);
+  return tripId === undefined ? undefined : facts?.get(tripId);
+}
+
 /** A vendor call that names its trip only by vehicle block and first scheduled departure. */
 export interface BlockTripRequest {
   readonly routeId: string;
