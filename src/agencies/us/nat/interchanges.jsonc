@@ -5414,6 +5414,28 @@
     ]
   },
   {
+    "id": "amtrak-octa-irvine",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Irvine",
+        "feedStopIds": [
+          "IRV"
+        ]
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "IRVINE STATION-DOCK 5",
+        "feedStopIds": [
+          "3111",
+          "3209",
+          "3697",
+          "3701"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-octa-sanjuancapistranoamtrak",
     "endpoints": [
       {
