@@ -179,4 +179,26 @@ describe("push rejection retry policy", () => {
       { pushRetryCount: 6, pushHardFailureCount: 0 },
     ]);
   });
+
+  it("prunes after five hard failures spaced by exponential backoff", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(baseTime);
+    const send = vi.fn(async () => ({ success: false, expired: false, statusCode: 400 }));
+    const { evaluator, repository } = await makeServices(send);
+    let rejectedSubscriptionsPruned = 0;
+
+    for (const minutes of [0, 2, 6, 14, 30]) {
+      vi.setSystemTime(baseTime + minutes * 60_000);
+      const summary = await Effect.runPromise(
+        evaluator.evaluateAndDispatch(snapshot, baseTime + minutes * 60_000),
+      );
+      rejectedSubscriptionsPruned = summary.rejectedSubscriptionsPruned;
+    }
+
+    expect(send).toHaveBeenCalledTimes(5);
+    expect(rejectedSubscriptionsPruned).toBe(1);
+    expect(await Effect.runPromise(repository.getActiveSubscriptions())).toEqual([]);
+    await Effect.runPromise(repository.upsertSubscription(subscription));
+    expect(await Effect.runPromise(repository.getActiveSubscriptions())).toEqual([]);
+  });
 });

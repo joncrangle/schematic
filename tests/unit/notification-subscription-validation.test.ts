@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { Effect } from "effect";
+import { getActiveAgency } from "~/agencies";
 import {
   handleSyncPushSubscription,
   handleDeletePushSubscription,
@@ -65,6 +66,10 @@ describe("notification subscription registration boundary", () => {
   it.each([
     ["invalid policy revision", { policyRevision: -1 }],
     ["unsupported locale", { locale: "de-DE" }],
+    ["invalid timezone", { timezone: "Mars/Transit" }],
+    ["invalid authentication secret", { auth: "private-invalid-auth" }],
+    ["userinfo on trusted host", { endpoint: "https://user:password@fcm.googleapis.com/push" }],
+    ["oversized line ID", { favouriteLines: [{ agencyId: "metro", lineId: "L".repeat(129) }] }],
     [
       "oversized station name",
       { favouriteStations: [{ agencyId: "metro", stationName: "S".repeat(201) }] },
@@ -114,6 +119,7 @@ describe("notification subscription registration boundary", () => {
   it.each([
     "https://fcm.googleapis.com/fcm/send/fake-token",
     "https://east.notify.windows.com/w/?token=fake-token",
+    "https://web.push.apple.com/fake-token",
   ])("accepts a known browser push service endpoint: %s", async (endpoint) => {
     const policy = { ...(await validPolicy()), endpoint };
     expect(await handleSyncPushSubscription(policy)).toEqual({ success: true });
@@ -146,6 +152,30 @@ describe("notification subscription registration boundary", () => {
       else process.env.PUSH_ENDPOINT_HOSTS = original;
     }
   });
+
+  it("defaults a registration without a timezone to the active agency's timezone", async () => {
+    const policy = { ...(await validPolicy()) };
+    delete policy.timezone;
+    expect(await handleSyncPushSubscription(policy)).toEqual({ success: true });
+    const subscriptions = await Effect.runPromise(
+      Effect.flatMap(SubscriptionRepository, (repo) => repo.getActiveSubscriptions()).pipe(
+        Effect.provide(MemorySubscriptionRepositoryLive),
+      ),
+    );
+    expect(subscriptions.find((sub) => sub.endpoint === policy.endpoint)?.timezone).toBe(
+      getActiveAgency().manifest.timezone,
+    );
+  });
+
+  it("rejects a policy revision more than one day ahead of server time", async () => {
+    const policy = {
+      ...(await validPolicy()),
+      policyRevision: Date.now() + 24 * 60 * 60 * 1000 + 60_000,
+    };
+    await expect(handleSyncPushSubscription(policy)).rejects.toMatchObject({
+      message: "Invalid push subscription",
+    });
+  });
 });
 
 it("ignores late mirrors and healing deletes without losing the current subscription identity", async () => {
@@ -174,8 +204,11 @@ it("ignores late mirrors and healing deletes without losing the current subscrip
   expect((await read()).find((sub) => sub.endpoint === policy.endpoint)).toBeUndefined();
 });
 
-it.each([null])("rejects malformed deletion input before storage", async (input) => {
-  await expect(handleDeletePushSubscription(input)).rejects.toMatchObject({
-    message: "Invalid push subscription",
-  });
-});
+it.each([null, { endpoint: "http://push.example/invalid" }])(
+  "rejects malformed deletion input before storage",
+  async (input) => {
+    await expect(handleDeletePushSubscription(input)).rejects.toMatchObject({
+      message: "Invalid push subscription",
+    });
+  },
+);

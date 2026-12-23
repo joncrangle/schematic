@@ -1,73 +1,25 @@
-vi.mock("~/agencies/agencyCatalog", async () => {
-  const { testAgencyCatalog } = await import("../helpers/agency-fixtures");
-  return { agencyCatalog: testAgencyCatalog };
-});
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { Effect, Layer } from "effect";
-import type { AgencyAlert, SchematicStationId } from "~/agencies/types";
-import { makeStationSchematic, makeTestProvider } from "../helpers/agency-fixtures";
-import { createMemoryD1 } from "../helpers/memoryD1";
+import { makeRider, makeSuspension, openScheduler } from "../helpers/scheduler-harness";
+import { describe, expect, it, vi } from "vitest";
+import { Effect } from "effect";
+import type { SchematicStationId } from "~/agencies/types";
 import {
-  captureServerEnvChannels,
-  clearServerEnvChannels,
-  setGlobalEnvChannel,
-} from "../helpers/env-channels";
-import type { PushSubscriptionRecord } from "~/domain/notifications/types";
-import { dangerouslyRegisterProvider, dangerouslyResetProviders } from "~/agencies/registry";
-import type { SubscriptionRepositoryService } from "~/infrastructure/storage/SubscriptionRepository";
-import { agencyTaskRunner } from "~/services/AgencyTaskRunner";
+  createMemorySubscriptionRepository,
+  SubscriptionRepository,
+} from "~/infrastructure/storage/SubscriptionRepository";
+import { makeStationSchematic } from "../helpers/agency-fixtures";
 import {
   FAST_ALERT_SOURCE_TYPES,
   runEvaluationCycle,
-  resetSchedulerForTests,
 } from "~/services/notifications/ProductionScheduler";
 
-const { notifications } = vi.hoisted(() => ({
-  notifications: { current: undefined as SubscriptionRepositoryService | undefined },
-}));
-vi.mock("~/infrastructure/storage/SubscriptionRepository", async (importOriginal) => {
-  const actual =
-    await importOriginal<typeof import("~/infrastructure/storage/SubscriptionRepository")>();
-  return {
-    ...actual,
-    createLiveNotificationsRepositoryLayer: () =>
-      Layer.sync(actual.SubscriptionRepository, () => notifications.current!),
-  };
-});
-vi.mock("~/infrastructure/logging/logger", () => ({
-  logger: { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), getLevel: () => "none" },
-}));
-const vapidVarNames = ["VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "VAPID_SUBJECT"] as const;
-const restoreEnvChannels = captureServerEnvChannels(vapidVarNames);
-afterEach(async () => {
-  vi.useRealTimers();
-  restoreEnvChannels();
-  await resetSchedulerForTests();
-  dangerouslyResetProviders();
-  notifications.current = undefined;
-  vi.restoreAllMocks();
-  vi.clearAllMocks();
-  vi.unstubAllGlobals();
-});
 const MINUTE = 60_000;
 const SEND_TIMEOUT = 10_000;
 const BASE = Date.parse("2026-10-14T12:00:00Z");
 const schematic = makeStationSchematic(["Elm Street"], "1");
 
-const suspension: AgencyAlert = {
-  id: "closure",
-  title: "Line 1 suspended",
-  kind: "suspension",
-  severity: "severe",
-  lifecycle: "active",
-  scope: "line",
-  affectedLineIds: ["1"],
-  startsAt: 0,
-  updatedAt: 0,
-};
-const lift: AgencyAlert = {
-  ...suspension,
-  id: "lift",
+const suspension = makeSuspension("closure");
+/** Closes the Elm Street card for riders who follow only the station, not the line. */
+const lift = makeSuspension("lift", {
   title: "Elm Street elevator closed",
   copyStationScopes: [
     {
@@ -76,34 +28,10 @@ const lift: AgencyAlert = {
       equipmentTitle: true,
     },
   ],
-};
-
-const rider = (
-  id: string,
-  favourites: Partial<PushSubscriptionRecord>,
-): PushSubscriptionRecord => ({
-  id,
-  endpoint: `https://example.test/${id}`,
-  auth: "fictional-auth",
-  p256dh: "fictional-key",
-  favouriteLines: [],
-  favouriteStations: [],
-  favouriteSurfaceRoutes: [],
-  ...favourites,
-  commuteSchedules: [
-    {
-      id: "all-day",
-      label: "All day",
-      enabled: true,
-      days: [0, 1, 2, 3, 4, 5, 6],
-      start: "00:00",
-      end: "23:59",
-    },
-  ],
-  timezone: "UTC",
-  createdAt: BASE,
-  updatedAt: BASE,
 });
+
+const stationRider = (id: string) =>
+  makeRider(id, { favouriteStations: [{ agencyId: "alpha", stationName: "Elm Street" }] });
 
 /**
  * Two Workers or self-hosted agencies under a fake clock. Twelve riders follow a station whose
@@ -115,98 +43,34 @@ async function arrange(
   { feedMs, isListed }: { feedMs: number; isListed: (elapsedMs: number) => boolean },
 ) {
   vi.useFakeTimers({ now: BASE, toFake: ["Date", "setTimeout", "clearTimeout"] });
-  clearServerEnvChannels(vapidVarNames);
-  setGlobalEnvChannel({
-    VAPID_PUBLIC_KEY: "fictional-public",
-    VAPID_PRIVATE_KEY: "fictional-private",
-  });
-  if (hosting === "Workers") vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
-  vi.stubGlobal(
-    "fetch",
-    vi.fn(async () => new Response(null, { status: 404 })),
-  );
-  for (const id of ["alpha", "beta"])
-    dangerouslyRegisterProvider(
-      makeTestProvider(
-        {
-          id,
-          alerts: [
-            { type: "json", parser: "generic-alert-feed", url: `https://example.test/${id}` },
-          ],
-        },
-        schematic,
-      ),
-    );
-  const runtimeModule = await import("~/services/AgencyRuntime");
-  const createRuntime = runtimeModule.createAgencyRuntime;
-  vi.spyOn(runtimeModule, "createAgencyRuntime").mockImplementation((provider, options) => ({
-    ...createRuntime(provider, options),
-    hasSnapshot: true,
-    getSnapshot: async () => {
-      await new Promise((resolve) => setTimeout(resolve, feedMs));
-      return {
-        agencyId: provider.manifest.id,
-        generatedAt: Date.now(),
-        freshness: "live" as const,
-        alerts:
-          provider.manifest.id === "alpha"
-            ? [lift]
-            : isListed(Date.now() - BASE)
-              ? [suspension]
-              : [],
-      };
-    },
-  }));
-  const storage = await import("~/infrastructure/storage/SubscriptionRepository");
-  const { AlertEvaluatorService, createLiveAlertEvaluatorService } =
-    await import("~/services/notifications/AlertEvaluatorService");
-  const { createMockVapidClient } = await import("~/infrastructure/notifications/VapidClient");
-  const repository = storage.makeD1SubscriptionRepositoryService(await createMemoryD1(), {
-    fallbackTimezone: "UTC",
-  });
-  notifications.current = repository;
-  const followers = Array.from({ length: 12 }, (_, index) =>
-    rider(`station-${index}`, {
-      favouriteStations: [{ agencyId: "alpha", stationName: "Elm Street" }],
-    }),
-  );
-  const lineRider = rider("zz-line", {
-    favouriteLines: [{ agencyId: "beta", lineId: "1" }],
-  });
-  for (const subscription of [...followers, lineRider])
-    await Effect.runPromise(repository.upsertSubscription(subscription));
   const unanswered: number[] = [];
   const accepted: { push: string; at: number }[] = [];
-  const evaluator = await Effect.runPromise(
-    Effect.gen(function* () {
-      return yield* AlertEvaluatorService;
-    }).pipe(
-      Effect.provide(
-        createLiveAlertEvaluatorService().pipe(
-          Layer.provide(
-            Layer.merge(
-              Layer.succeed(storage.SubscriptionRepository, repository),
-              createMockVapidClient(async (subscription, payload) => {
-                if (!payload.tag!.endsWith("-title")) {
-                  accepted.push({
-                    push: `${subscription.id} ${payload.data!.alertId}`,
-                    at: Date.now() - BASE,
-                  });
-                  return { success: true, statusCode: 201, expired: false };
-                }
-                unanswered.push((Date.now() - BASE) % MINUTE);
-                await new Promise((resolve) => setTimeout(resolve, SEND_TIMEOUT));
-                return { success: false, statusCode: 0, expired: false };
-              }),
-            ),
-          ),
-        ),
-      ),
-    ),
-  );
-  vi.spyOn(agencyTaskRunner, "getEvaluationStackEffect").mockReturnValue(
-    Effect.succeed({ evaluator }),
-  );
+  await openScheduler({
+    agencies: ["alpha", "beta"],
+    network: schematic,
+    hosting,
+    read: async (agencyId) => {
+      await new Promise((resolve) => setTimeout(resolve, feedMs));
+      if (agencyId === "alpha") return { alerts: [lift] };
+      return { alerts: isListed(Date.now() - BASE) ? [suspension] : [] };
+    },
+    send: async (subscription, payload) => {
+      if (!payload.tag!.endsWith("-title")) {
+        accepted.push({
+          push: `${subscription.id} ${payload.data!.alertId}`,
+          at: Date.now() - BASE,
+        });
+        return;
+      }
+      unanswered.push((Date.now() - BASE) % MINUTE);
+      await new Promise((resolve) => setTimeout(resolve, SEND_TIMEOUT));
+      return { success: false, statusCode: 0, expired: false };
+    },
+    riders: [
+      ...Array.from({ length: 12 }, (_, index) => stationRider(`station-${index}`)),
+      makeRider("zz-line", { favouriteLines: [{ agencyId: "beta", lineId: "1" }] }),
+    ],
+  });
   return { accepted, unanswered };
 }
 
@@ -239,59 +103,41 @@ describe.each(["Workers", "self-hosted"] as const)("unanswered station pushes (%
 });
 
 describe("a station push at the run's cutoff", () => {
-  it("is not sent when the cutoff passes before its claim", async () => {
-    const cutoff = -1;
-
+  it.each([
+    { passes: "before its claim", cutoff: -1, claims: 0 },
+    { passes: "while it is being claimed", cutoff: 1_000, claims: 1 },
+  ])("is not sent when the cutoff passes $passes", async ({ cutoff, claims }) => {
     let now = BASE;
-    vi.spyOn(Date, "now").mockImplementation(() => now);
-    const storage = await import("~/infrastructure/storage/SubscriptionRepository");
-    const { AlertEvaluatorService, createLiveAlertEvaluatorService } =
-      await import("~/services/notifications/AlertEvaluatorService");
-    const { createMockVapidClient } = await import("~/infrastructure/notifications/VapidClient");
     const memory = await Effect.runPromise(
-      storage.SubscriptionRepository.pipe(
-        Effect.provide(storage.createMemorySubscriptionRepository({ now: () => now })),
+      SubscriptionRepository.pipe(
+        Effect.provide(createMemorySubscriptionRepository({ now: () => now })),
       ),
     );
     const claimed = vi.fn(memory.claimDelivery);
-    const repository: SubscriptionRepositoryService = {
-      ...memory,
-      // A slow claim: the cutoff is a second away when it starts.
-      claimDelivery: (claim) =>
-        claimed(claim).pipe(Effect.tap(() => Effect.sync(() => (now += 2_000)))),
-    };
-    await Effect.runPromise(
-      repository.upsertSubscription(
-        rider("station", {
-          favouriteStations: [{ agencyId: "alpha", stationName: "Elm Street" }],
-        }),
-      ),
-    );
-    const send = vi.fn(async () => ({ success: true, statusCode: 201, expired: false }));
+    const send = vi.fn();
+    const { evaluator } = await openScheduler({
+      agencies: ["alpha"],
+      read: () => ({}),
+      send,
+      riders: [stationRider("station")],
+      repository: {
+        ...memory,
+        // A slow claim: the cutoff is a second away when it starts.
+        claimDelivery: (claim) =>
+          claimed(claim).pipe(Effect.tap(() => Effect.sync(() => (now += 2_000)))),
+      },
+    });
+    vi.spyOn(Date, "now").mockImplementation(() => now);
 
     await Effect.runPromise(
-      Effect.gen(function* () {
-        const evaluator = yield* AlertEvaluatorService;
-        yield* evaluator.evaluateAndDispatch(
-          { agencyId: "alpha", generatedAt: now, freshness: "live", alerts: [lift] },
-          now,
-          { stationNetwork: schematic, titleWorkCutoff: now + cutoff },
-        );
-      }).pipe(
-        Effect.provide(
-          createLiveAlertEvaluatorService().pipe(
-            Layer.provide(
-              Layer.merge(
-                Layer.succeed(storage.SubscriptionRepository, repository),
-                createMockVapidClient(send),
-              ),
-            ),
-          ),
-        ),
+      evaluator.evaluateAndDispatch(
+        { agencyId: "alpha", generatedAt: now, freshness: "live", alerts: [lift] },
+        now,
+        { stationNetwork: schematic, titleWorkCutoff: now + cutoff },
       ),
     );
 
     expect(send).not.toHaveBeenCalled();
-    expect(claimed).toHaveBeenCalledTimes(0);
+    expect(claimed).toHaveBeenCalledTimes(claims);
   });
 });

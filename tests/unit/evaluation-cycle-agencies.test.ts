@@ -309,4 +309,22 @@ describe("runEvaluationCycle multi-agency iteration", () => {
     await expect(runEvaluationCycle()).rejects.toThrowError(/evaluate-alerts failed/);
     expect(fixtures.sent).toHaveLength(0);
   });
+
+  it("skips providers without a snapshot port without failing the cycle", async () => {
+    const beta = makeHealthyBeta();
+    fixtures.providers = [makeProvider("gamma"), beta.provider];
+    fixtures.seeds.beta = [beta.subscriber];
+
+    await runEvaluationCycle();
+
+    expect(
+      loggerMocks.debug.mock.calls.some(
+        ([message, details]) =>
+          String(message).includes("no snapshot port") &&
+          (details as { agencyId?: string } | undefined)?.agencyId === "gamma",
+      ),
+    ).toBe(true);
+    expect(fixtures.sent).toHaveLength(1);
+    expect(fixtures.sent[0]?.endpoint).toBe("https://push.example.com/bob");
+  });
 });

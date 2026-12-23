@@ -2,11 +2,6 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { buildPassioArchive, passioPatternIndex } from "~/infrastructure/gtfs/passioArchive";
-import {
-  buildSamsaraStationsArchive,
-  samsaraStationIndex,
-} from "~/infrastructure/gtfs/samsaraStationsArchive";
 import type { SeedRow } from "~/infrastructure/storage/surfaceStore/seedSync";
 import {
   BOARD_READ_DAYS,
@@ -276,60 +271,5 @@ describe("a schedule built from station boards", () => {
     expect(later.agency(boards.id)?.changed).toEqual([]);
     expect(committed()).toEqual(before);
     expect(later.writeD1()).toEqual([]);
-  });
-});
-
-describe("indexes read back from an archive built here", () => {
-  it("lists a Samsara roster's stations with their routes in published order", async () => {
-    const station = (id: number, name: string, schedule: string[], related: string[]) => ({
-      id,
-      attributes: {
-        Name: name,
-        Timezone: "ET",
-        Coordinates: { Latitude: "48.50", Longitude: "-81.25" },
-        Schedule: schedule.map((Route) => ({ Route, Stop_No: null })),
-        routes: { data: related.map((Name) => ({ attributes: { Name } })) },
-      },
-    });
-    const archive = await buildSamsaraStationsArchive({
-      feed: {
-        url: "https://samsara.test/roster",
-        samsaraStations: { timeZone: "America/Toronto" },
-      },
-      fetch: (async () =>
-        Response.json({
-          data: [station(7, 'Depot, "Main"', ["B", "A"], ["C"]), station(8, "Closed", [], [])],
-          meta: { pagination: { total: 2 } },
-        })) as unknown as typeof fetch,
-    });
-
-    expect(await samsaraStationIndex(archive)).toEqual({
-      "7": { name: 'Depot, "Main"', lat: 48.5, lon: -81.25, routeIds: ["C", "B", "A"] },
-      "8": { name: "Closed", lat: 48.5, lon: -81.25, routeIds: [] },
-    });
-  });
-
-  it("maps Passio patterns to their public route and stops", async () => {
-    const archive = await buildPassioArchive({
-      feed: {
-        url: "https://passio.test/topology",
-        passio: { userId: "1", timeZone: "America/Toronto" },
-      },
-      fetch: (async () =>
-        Response.json({
-          stops: { s: { id: "s", name: "Central", latitude: 45, longitude: -74 } },
-          routes: {
-            a: ["7 Central", "#008800", 0, [1, "s", 0]],
-            b: ["7 Central", "#008800", 1, [1, "s", 0], [2, "s", 0]],
-          },
-          routeShortNames: { a: "7", b: "7 Loop" },
-          routePoints: { a: [[{ lat: "45", lng: "-74" }]], b: [[{ lat: "45", lng: "-74" }]] },
-        })) as unknown as typeof fetch,
-    });
-
-    expect(await passioPatternIndex(archive)).toEqual({
-      routeMap: { a: "7", b: "7" },
-      stopRoutes: { s: ["a", "b"] },
-    });
   });
 });

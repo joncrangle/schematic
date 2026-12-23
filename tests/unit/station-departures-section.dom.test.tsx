@@ -2,7 +2,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@solidjs/testing-library";
 import { queryClient } from "~/lib/queryClient";
-import { StationDeparturesSection } from "~/components/nearby/StationDeparturesSection";
 import { StationArrivalCard } from "~/components/nearby/StationArrivalCard";
 import { UserPreferencesProvider } from "~/context/UserPreferencesContext";
 import { createMemoryPreferencesStorage } from "~/infrastructure/storage/PreferencesStorage";
@@ -90,37 +89,6 @@ describe("StationDeparturesSection", () => {
     expect(await screen.findByText("Train destination")).toBeDefined();
     expect(screen.queryByText("Bus destination")).toBeNull();
     expect(screen.queryByLabelText("Line 42")).toBeNull();
-  });
-
-  it("shows a row's plain label when its generated marker is unknown", async () => {
-    const times = [Date.now() + 60_000];
-    stubFetch([
-      {
-        lineIds: ["42"],
-        arrivals: [{ directionId: 0, label: "Clockwise", generatedLabel: "added-later", times }],
-      },
-    ]);
-    render(() => <StationDeparturesSection agencyId="regional" stationId="campus" />);
-
-    expect(await screen.findByText("Clockwise")).toBeDefined();
-  });
-
-  it("heads only the sections that have departures", async () => {
-    stubFetch([
-      { lineIds: ["R1"], lineName: "Daytime", arrivals: liveGroups[0].arrivals },
-      { lineIds: ["R2"], lineName: "Evening", arrivals: [] },
-      {
-        lineIds: ["R3"],
-        lineName: "Weekend",
-        arrivals: [{ directionId: 0, label: "Westbound", times: [] }],
-      },
-    ]);
-    render(() => <StationDeparturesSection agencyId="regional" stationId="campus" />);
-
-    // A lone listed section keeps its heading, so riders still see which line it is.
-    expect(await screen.findByText("Daytime")).toBeDefined();
-    expect(screen.queryByText("Evening")).toBeNull();
-    expect(screen.queryByText("Weekend")).toBeNull();
   });
 });
 

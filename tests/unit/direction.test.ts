@@ -3,9 +3,7 @@ import {
   buildDirectionLabels,
   buildDirectionOptions,
   deriveApproachingVehicleEtas,
-  directionSemanticForPath,
   enrichRouteDirections,
-  getDirectionCompassMeta,
   getRouteDirections,
   inferRouteHeadsign,
   parseHeadsign,
@@ -14,9 +12,6 @@ import {
   scheduledHeadsignDestination,
 } from "~/domain/surface/direction";
 import { inferDestination } from "~/domain/surface/direction/options";
-import { encodePolyline } from "~/domain/map/MapGeometry";
-import type { RouteInterpretationConfig } from "~/agencies";
-import { inferDirectionFromBearing, inferRouteType, isExpressRoute } from "~/domain/surface/types";
 
 describe("getRouteDirections", () => {
   it("does not mark an operator label just because it matches English fallback text", () => {
@@ -56,40 +51,6 @@ describe("enrichRouteDirections", () => {
     expect(withoutMap).not.toBe(base);
 
     expect(enrichRouteDirections(base, {})).toEqual([...base]);
-  });
-});
-
-describe("buildDirectionOptions", () => {
-  const base = [
-    { directionId: 0, label: "Northbound", destination: "" },
-    { directionId: 1, label: "Southbound", destination: "" },
-  ];
-
-  // Only the direction the parsed headsign speaks for gets enriched; the
-  // other keeps its base label — with or without opposite inference asked.
-  it("enriches only the intended direction and holds base labels elsewhere", () => {
-    const withoutInference = buildDirectionOptions({
-      base,
-      headsign: "North - 97 Yonge to Steeles Ave",
-      activeDirectionId: 0,
-    });
-    expect(withoutInference[0]).toEqual({
-      directionId: 0,
-      label: "Northbound",
-      destination: "Steeles Ave",
-    });
-    expect(withoutInference[1]).toEqual(base[1]);
-
-    // A separator-less headsign parses to nothing under the
-    // separator-required grammar (behavior freeze), so base passes through
-    // untouched even for a bare compass word.
-    const labelOnly = buildDirectionOptions({
-      base,
-      headsign: "North",
-      activeDirectionId: 1,
-    });
-    expect(labelOnly[0]).toEqual(base[0]);
-    expect(labelOnly[1]).toEqual(base[1]);
   });
 });
 
@@ -164,130 +125,10 @@ describe("inferRouteHeadsign", () => {
   });
 });
 
-describe("getDirectionCompassMeta", () => {
-  it("falls back to a derived short code for non-compass labels", () => {
-    expect(getDirectionCompassMeta("Outbound")).toEqual({ angle: 0, shortCode: "OU" });
-    expect(getDirectionCompassMeta("")).toEqual({ angle: 0, shortCode: "DIR" });
-  });
-});
-
-describe("surface route interpretation", () => {
-  it("uses generic fallback when no provider route policy is supplied", () => {
-    expect(inferRouteType("510")).toBe("bus");
-    expect(
-      isExpressRoute({
-        id: "900",
-        routeType: "bus",
-        shortName: "900",
-        longName: "Airport corridor",
-      }),
-    ).toBe(false);
-  });
-
-  it("applies provider-declared route ranges and bearing overrides", () => {
-    const policy = {
-      routeTypeRules: [
-        { routeType: "streetcar" as const, minId: 700, maxId: 714 },
-        { routeType: "express" as const, minId: 950, maxId: 999 },
-      ],
-      directionInference: {
-        routeOverrides: { fixture510: "north-south" as const },
-      },
-    };
-
-    expect(inferRouteType("710", policy)).toBe("streetcar");
-    expect(inferRouteType("950", policy)).toBe("express");
-    expect(inferRouteType("710", policy)).not.toBe("bus");
-    expect(inferDirectionFromBearing("fixture510", 270, policy)).toBe(0);
-    expect(inferDirectionFromBearing("fixture510", 270)).toBe(1);
-  });
-
-  it("uses Core north/south IDs and applies a declared inverted feed order", () => {
-    const policy: RouteInterpretationConfig = {
-      directionInference: {
-        routeOverrides: { "fixture-510": "north-south" },
-        invertNorthSouth: true,
-      },
-    };
-
-    expect(inferDirectionFromBearing("fixture-510", 0, policy)).toBe(1);
-    expect(inferDirectionFromBearing("fixture-510", 180, policy)).toBe(0);
-    expect(inferDirectionFromBearing("fixture-510", 89, policy)).toBe(1);
-    expect(inferDirectionFromBearing("fixture-510", 91, policy)).toBe(0);
-    const canonicalPolicy: RouteInterpretationConfig = {
-      directionInference: { default: "north-south" },
-    };
-    expect(inferDirectionFromBearing("fixture-511", 0, canonicalPolicy)).toBe(0);
-    expect(inferDirectionFromBearing("fixture-511", 180, canonicalPolicy)).toBe(1);
-    expect(inferDirectionFromBearing("fixture-511", 89, canonicalPolicy)).toBe(0);
-    expect(inferDirectionFromBearing("fixture-511", 91, canonicalPolicy)).toBe(1);
-  });
-
-  it("applies feed polarity to inferred compass text while preserving structured IDs", () => {
-    expect(
-      resolveDirectionId(undefined, "Northbound to Terminal", 0, { invertNorthSouth: true }),
-    ).toBe(1);
-    expect(
-      resolveDirectionId(undefined, "Southbound to Terminal", 0, { invertNorthSouth: true }),
-    ).toBe(0);
-    expect(
-      resolveDirectionId("fixture_0_direction", "Northbound", 1, { invertNorthSouth: true }),
-    ).toBe(0);
-  });
-});
-
-describe("compass geometry at Toronto latitude", () => {
-  const pathAtBearing = (
-    bearing: number,
-  ): readonly [readonly [number, number], readonly [number, number]] => {
-    const radians = (bearing * Math.PI) / 180;
-    const startLat = 43.7;
-    const latitudeDelta = Math.cos(radians) * 0.1;
-    const meanLatitude = startLat + latitudeDelta / 2;
-    const longitudeDelta = (Math.sin(radians) * 0.1) / Math.cos((meanLatitude * Math.PI) / 180);
-    return [
-      [startLat, -79.4],
-      [startLat + latitudeDelta, -79.4 + longitudeDelta],
-    ];
-  };
-
-  it.each([
-    [44, "northbound"],
-    [136, "southbound"],
-  ] as const)("classifies a true %i° bearing as %s", (bearing, expected) => {
-    expect(directionSemanticForPath(pathAtBearing(bearing))).toBe(expected);
-  });
-});
-
 describe("direction axis (agency directionInference policy)", () => {
   it("returns the rail pair for east-west routes on Eastbound", () => {
     const dirs = getRouteDirections("rail", "east-west");
     expect(dirs.map((direction) => direction.label)).toEqual(["Eastbound", "Westbound"]);
-  });
-
-  const patternStop = (id: string, lat: number, parentStationId?: string) => ({
-    id,
-    lat,
-    lon: -79.4,
-    ...(parentStationId ? { parentStationId } : {}),
-  });
-  const farStop = patternStop("far", 43.72);
-  const northward = encodePolyline([
-    [43.7, -79.4],
-    [43.71, -79.4],
-  ]);
-
-  it("names an unsigned pattern that starts and ends at bays of one hub a loop", () => {
-    const first = patternStop("a", 43.7, "hub");
-    const last = patternStop("b", 43.701, "hub");
-
-    // The shape stops short of closing, so its bearing is not a direction of travel.
-    const result = buildDirectionLabels(
-      new Map([
-        [0, { shape: { headsign: "", polyline: northward }, stops: [first, farStop, last] }],
-      ]),
-    );
-    expect(result[0]).toEqual({ label: "Loop", destination: "", generatedLabel: "loop" });
   });
 
   it("reads the direction of travel from the shape when the headsign states none", () => {

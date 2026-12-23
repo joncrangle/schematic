@@ -102,6 +102,20 @@ tool and never runs in CI. See [the replay README](../../scripts/replay/README.m
 bun run replay -- --base main --head HEAD --profile all --sequences 200
 ```
 
+## Searching for lost pushes and all-clears
+
+`tests/integration/push-season.test.ts` runs riders through random weeks of changing notices,
+failed reads and refused sends, and checks each read against what a rider is promised. The
+integration suite runs three fixed seasons. After changing the evaluator, claims, either store or
+the scheduler, search more of them by hand. Each season takes a few seconds:
+
+```bash
+SEASONS=200 SEASON_FROM=1000 bun run test:integration tests/integration/push-season.test.ts
+```
+
+Seasons repeat, so `SEASONS=1 SEASON_FROM=1042` replays one that failed. The failure names the
+broken promise and the reads before it. Turn what you find into a short test beside the code.
+
 ## Production correlation
 
 Workers use `DB_NOTIFICATIONS`; local Miniflare and self-hosted

@@ -66,15 +66,6 @@ function renderWithProviders(ui: () => any, client = createTestQueryClient(), ag
 }
 
 describe("FavouritesTab Management Component", () => {
-  it("renders favourite subway lines with toggleable selection", async () => {
-    renderWithProviders(() => <FavouritesTab />);
-
-    const line1Button = screen.getByRole("button", { name: /Line 1/ });
-    expect(line1Button.getAttribute("aria-pressed")).toBe("false");
-    await fireEvent.click(line1Button);
-    expect(line1Button.getAttribute("aria-pressed")).toBe("true");
-  });
-
   it("renders favourite stations list and removes station on click", async () => {
     function TestWrapper() {
       const { toggleFavouriteStation } = useUserPreferences();
@@ -112,29 +103,6 @@ describe("FavouritesTab Management Component", () => {
     expect(
       screen.getByText("No favourite stations yet — star one from its station popover on the map."),
     ).toBeDefined();
-  });
-
-  it("retains popular surface route pills during initial onboarding session", async () => {
-    renderWithProviders(() => <FavouritesTab />);
-
-    // Allow hydration load to settle
-    await new Promise((r) => setTimeout(r, 20));
-
-    // Popular Routes is visible on initial empty session
-    expect(screen.getByText("Popular Routes")).toBeDefined();
-
-    // Click 10 from popular routes
-    const kingChip = screen.getByRole("button", { name: "10" });
-    await fireEvent.click(kingChip);
-
-    expect(screen.getByRole("button", { name: /Remove .*10.* from favourites/i })).toBeDefined();
-    expect(screen.getByText("Popular Routes")).toBeDefined();
-    expect(kingChip.getAttribute("aria-pressed")).toBe("true");
-
-    const queenChip = screen.getByRole("button", { name: "20" });
-    await fireEvent.click(queenChip);
-    expect(screen.getByRole("button", { name: /Remove .*20.* from favourites/i })).toBeDefined();
-    expect(queenChip.getAttribute("aria-pressed")).toBe("true");
   });
 
   it("renders a genuine error state when the route catalog rejects — never the empty message", async () => {

@@ -281,6 +281,40 @@ describe("a pushed trip notice that shrinks or leaves", () => {
         cleared,
       ]);
     });
+
+    it.each([
+      { row: "a route", subscription: rider("A"), notice: morning(3) },
+      {
+        row: "a line",
+        subscription: {
+          ...rider("A"),
+          favouriteLines: [{ agencyId: "fictional", lineId: "A" }],
+          favouriteSurfaceRoutes: [],
+        },
+        notice: morning(3),
+      },
+      {
+        row: "no line or route",
+        subscription: rider("A"),
+        notice: {
+          id: "storm",
+          headline: "All service suspended",
+          selectors: [{ agencyId: "fictional" }],
+          effect: NO_SERVICE,
+        },
+      },
+    ])("delays the all-clear for $row", async ({ subscription, notice }) => {
+      const reads = await Promise.all(
+        [[notice, beside], [beside], [beside], []].map((notices) => readNotices(notices)),
+      );
+
+      expect(await replayFor([subscription], ...reads)).toMatchObject([
+        pushed(1),
+        quiet,
+        quiet,
+        cleared,
+      ]);
+    });
   });
 });
 

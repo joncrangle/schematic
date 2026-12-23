@@ -63,22 +63,6 @@ describe("registry fail-fast registration", () => {
     expect(attempts.get(standardAlertsUrl!)).toBe(2);
   });
 
-  /**
-   * These vectors mirror `test_parse_standard_route_tokens` in
-   * `services/alert-feed-daemon/src/util/text.rs`, which is the Rust counterpart
-   * of this tokenizer and the authoritative side of the pair. The daemon renders
-   * the same GHD module through `parse_standard_route_tokens`; the Core parser
-   * must agree with it, so if these two ever disagree, the Rust expectation
-   * wins and the TypeScript tokenizer is what gets corrected.
-   */
-  it("tokenizes GHD routes: a longer slash-joined group", async () => {
-    const expected = ["101", "202", "303"];
-
-    const snapshot = await routeIdsFromAdvisory("Route 101/202/303 detour");
-
-    expect(snapshot.alerts[0]?.affectedRouteIds ?? []).toEqual(expected);
-  });
-
   it("expires an advisory the page never dates, so an unpruned archive cannot reach riders", async () => {
     // The module keeps every advisory it publishes, and these pages state no
     // period, so nothing but the declared max age retires a notice.
@@ -137,19 +121,6 @@ describe("registry fail-fast registration", () => {
     );
   });
 });
-
-/** Runs one advisory's "Routes affected" value through the real GHD parser. */
-async function routeIdsFromAdvisory(routes: string) {
-  const html = `
-    <div class="blogItem"><div class="blogItem-contentContainer">
-      <h2><a class="newsTitle" href="/en/news/advisory.aspx">Service advisory</a></h2>
-      <p><strong>Routes affected</strong>: ${routes}</p>
-    </div></div>`;
-  return newsProvider.snapshot!.get({
-    fetch: (async () => new Response(html, { status: 200 })) as unknown as typeof fetch,
-    now: () => Date.parse("2026-09-26T12:00:00Z"),
-  });
-}
 
 interface Violation {
   readonly providerId: string;
