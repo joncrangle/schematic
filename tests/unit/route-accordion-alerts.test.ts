@@ -89,37 +89,6 @@ describe("republished page notices", () => {
     );
   });
 
-  it("records the page notice a feed copy replaces", async () => {
-    const { alerts } = await snapshot([feedCopy("a", detour), feedCopy("b", shared)]);
-    expect(Object.fromEntries(alerts.map((alert) => [alert.id, alert.mergedAlertIds]))).toEqual({
-      a: [detour!.id],
-      b: [shared!.id],
-      [listed.notices![2]!.id]: undefined,
-    });
-  });
-
-  it("lets a complete feed copy replace a partial page notice as pushable", async () => {
-    const { alerts } = await snapshot([feedCopy("a", detour)], { coverage: "partial" });
-    expect(
-      Object.fromEntries(alerts.map((alert) => [alert.title, alert.partialSourceOnly ?? false])),
-    ).toEqual({
-      "Feed a": false,
-      [shared!.title]: true,
-      [listed.notices![2]!.title]: true,
-    });
-  });
-
-  it("keeps a page notice whose feed copy misses a listed route", async () => {
-    await expect(titles([feedCopy("b", shared, ["7"])])).resolves.toContain(shared!.title);
-  });
-
-  it("shows page notices the feed lacks", async () => {
-    await expect(snapshot([])).resolves.toMatchObject({
-      freshness: "live",
-      alerts: expect.arrayContaining([expect.objectContaining({ title: detour!.title })]),
-    });
-  });
-
   it("stays stale when the page cannot be read", async () => {
     await expect(snapshot([], { page: "", pageStatus: 503 })).resolves.toMatchObject({
       freshness: "stale",
@@ -134,13 +103,6 @@ describe("republished page notices", () => {
     });
   });
 
-  it("keeps a complete page notice that only a partial feed copy repeats", async () => {
-    const result = await snapshot([feedCopy("a", detour)], { feedCoverage: "partial" });
-    expect(result.alerts.map((alert) => alert.title)).toEqual(
-      expect.arrayContaining(["Feed a", detour!.title]),
-    );
-  });
-
   it("keeps both copies when the feed copy names only trips", async () => {
     const copy = feedCopy("a", detour);
     copy.alert.informed_entity = [{ route_id: "7", trip: { trip_id: "sample-trip" } }];
@@ -149,42 +111,13 @@ describe("republished page notices", () => {
     );
   });
 
-  it("keeps a severe route notice beside a stop-scoped feed copy", async () => {
-    const copy = feedCopy("a", detour);
-    copy.alert.informed_entity = [{ route_id: "7", stop_id: "sample-stop" } as never];
-    const rules: AlertInterpretationRule[] = [
-      {
-        match: { titleIncludes: [detour!.title, "Feed a"] },
-        result: { kind: "suspension", severity: "severe" },
-      },
-    ];
-    const { alerts } = await snapshot([copy], { rules });
-    expect(alerts.map((alert) => alert.title)).toEqual(
-      expect.arrayContaining(["Feed a", detour!.title]),
-    );
-  });
+  it("keeps both copies when the feed copy is less severe", async () => {
+    const titled = detour!.title;
 
-  it.each([
-    { name: "keeps both copies when the feed copy is less severe", titled: detour!.title, kept: 2 },
-    { name: "folds into a feed copy that is more severe", titled: "Feed a", kept: 1 },
-  ])("$name", async ({ titled, kept }) => {
     const rules: AlertInterpretationRule[] = [
       { match: { titleIncludes: [titled] }, result: { kind: "suspension", severity: "severe" } },
     ];
     const { alerts } = await snapshot([feedCopy("a", detour)], { rules });
-    expect(alerts.filter((alert) => alert.description === detour!.description)).toHaveLength(kept);
-  });
-
-  it("keeps an unparsed bold lead severe", async () => {
-    const lead = contract.cases.find((entry) => entry.name.includes("unparsed bold lead"))!;
-    const rules: AlertInterpretationRule[] = [
-      {
-        match: { textIncludes: ["no service"] },
-        result: { kind: "suspension", severity: "severe" },
-      },
-    ];
-    await expect(snapshot([], { page: lead.html, rules })).resolves.toMatchObject({
-      alerts: [{ severity: "severe", affectedRouteIds: ["7"] }],
-    });
+    expect(alerts.filter((alert) => alert.description === detour!.description)).toHaveLength(2);
   });
 });

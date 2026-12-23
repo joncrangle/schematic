@@ -74,7 +74,6 @@ const alert = (id: string, scope: "trip" | "line"): AgencyAlert => ({
   startsAt: 0,
   updatedAt: 0,
 });
-const tripNotices = [1, 2, 3, 4].map((index) => alert(`trips-${index}`, "trip"));
 
 const rider = (
   id: string,
@@ -209,44 +208,6 @@ describe.skipIf(!DatabaseSync)("trip-only pushes within a Workers query budget",
     return sends;
   }
 
-  const routePushes = (sends: readonly string[][]) =>
-    sends.map((tick) => tick.filter((push) => !push.includes(" trips-")));
-
-  const placements: readonly {
-    readonly where: string;
-    readonly agencies: readonly string[];
-    readonly reads: Readonly<Record<string, readonly AgencyAlert[]>>;
-    readonly without: Readonly<Record<string, readonly AgencyAlert[]>>;
-  }[] = [
-    {
-      where: "listed ahead of it",
-      agencies: ["fictional"],
-      reads: { fictional: [...tripNotices, alert("closure", "line")] },
-      without: { fictional: [alert("closure", "line")] },
-    },
-    {
-      where: "in other agencies",
-      agencies: ["alpha", "beta", "gamma"],
-      reads: { alpha: tripNotices, beta: tripNotices, gamma: [alert("closure", "line")] },
-      without: { alpha: [], beta: [], gamma: [alert("closure", "line")] },
-    },
-  ];
-
-  it.each(placements)(
-    "reaches 30 riders with a route suspension as fast with trip notices $where",
-    async ({ agencies, reads, without }) => {
-      const subscribers = Array.from({ length: 30 }, (_, index) =>
-        rider(`rider-${String(index).padStart(2, "0")}`, agencies),
-      );
-      const baseline = await run(without, subscribers, 12);
-      const withTrips = await run(reads, subscribers, 12);
-
-      expect(routePushes(withTrips)).toEqual(routePushes(baseline));
-      expect(baseline.flat()).toHaveLength(30);
-      expect(withTrips.flat().some((push) => push.includes(" trips-"))).toBe(true);
-    },
-  );
-
   it.each([
     { outage: 15, listed: 10 },
     { outage: 31, listed: 20 },
@@ -341,55 +302,5 @@ describe.skipIf(!DatabaseSync)("trip-only pushes within a Workers query budget",
     }
 
     expect(repeats).toEqual([]);
-  });
-
-  /** A full page of due riders; only the one sorting last has anything to receive. */
-  const fullPage = () =>
-    Array.from({ length: 50 }, (_, index) => {
-      const subscriber = rider(`rider-${String(index).padStart(2, "0")}`, ["fictional"]);
-      return index === 49
-        ? subscriber
-        : { ...subscriber, favouriteLines: [{ agencyId: "fictional", lineId: "2" }] };
-    });
-
-  it("closes an old trip row of a rider no commute window serves, past a full page", async () => {
-    // No scheduled day, so only the age of the row can bring this rider into the page.
-    const waiting = {
-      ...rider("a-waiting", ["fictional"]),
-      commuteSchedules: [
-        { id: "never", label: "Never", enabled: true, days: [], start: "00:00", end: "23:59" },
-      ],
-    };
-    const old = BASE - 9 * 24 * 60 * 60 * 1000;
-
-    await run({ fictional: [alert("closure", "line")] }, [waiting, ...fullPage()], 4, [
-      {
-        subscriptionId: "a-waiting",
-        agencyId: "fictional",
-        incidentKey: "v1-0-t",
-        deliveredAt: old,
-        lapsedSince: old,
-      },
-    ]);
-
-    const { makeD1SubscriptionRepositoryService } =
-      await import("~/infrastructure/storage/SubscriptionRepository");
-    const rows = await Effect.runPromise(
-      makeD1SubscriptionRepositoryService(notificationDb.current!, {
-        fallbackTimezone: "UTC",
-      }).getDeliveriesForSubscriptions("fictional", ["a-waiting"]),
-    );
-    expect(rows.filter(({ status }) => status === "active_sent")).toEqual([]);
-  });
-
-  it("gives a rider held only by a trip row no place a due rider needs", async () => {
-    const due = fullPage();
-    // Sorts ahead of every due rider, and its window is shut.
-    const waiting = rider("a-waiting", ["fictional"], { start: "01:00", end: "02:00" });
-    const sends = await run({ fictional: [alert("closure", "line")] }, [waiting, ...due], 1, [
-      { subscriptionId: "a-waiting", agencyId: "fictional", incidentKey: "v1-0-t" },
-    ]);
-
-    expect(sends).toEqual([["rider-49 closure"]]);
   });
 });

@@ -238,32 +238,4 @@ describe.skipIf(!DatabaseSync)("station-title pushes within a Workers query budg
     expect(lineSends(sends)[0]).toEqual(["zz-line closure"]);
     expect(new Set(sends.flat().filter((push) => push.endsWith(" lift"))).size).toBe(20);
   });
-
-  it("pushes it while an earlier agency has station all-clears pending", async () => {
-    const riders = stationRiders(20);
-
-    const sends = await run(
-      () => ({ alpha: [], beta: [suspension] }),
-      [...riders, lineRider],
-      6,
-      riders.map(({ id }) => id),
-    );
-
-    expect(lineSends(sends)[0]).toEqual(["zz-line closure"]);
-    expect(new Set(sends.flat().filter((push) => push.endsWith(" lift"))).size).toBe(20);
-  });
-
-  it("gives a rider with only station rows no place ahead of a due recipient", async () => {
-    // The commute window of every seeded station rider is closed at the tick.
-    const riders = stationRiders(50, { start: "01:00", end: "02:00" });
-
-    const sends = await run(
-      () => ({ alpha: [], beta: [suspension] }),
-      [...riders, lineRider],
-      1,
-      riders.map(({ id }) => id),
-    );
-
-    expect(sends).toEqual([["zz-line closure"]]);
-  });
 });

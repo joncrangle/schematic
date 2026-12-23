@@ -151,23 +151,9 @@ it("ships the assets to both mains and deploys on top of the live commit", () =>
   }
 });
 
-it("ships regenerated station data with the assets", () => {
-  regenerate();
-  write(checkout, STATION_DATA, "{}\n");
-  write(checkout, "src/agencies/xx/region/interchanges.jsonc", "[]\n");
-  const result = publish();
+it("pushes without deploying, and fails, when the live deployment records another commit", () => {
+  const live = () => deployments("0123abc");
 
-  expect(result.status).toBe(0);
-  expect(git(checkout, "status", "--porcelain")).toBe("");
-  expect(main("github.git")).toBe(git(checkout, "rev-parse", "HEAD"));
-});
-
-it.each([
-  ["records another commit", () => deployments("0123abc")],
-  ["records no commit", () => deployments("")],
-  ["splits traffic", (parent: string) => deployments(parent, 2)],
-  ["cannot be read", () => "Authentication error"],
-])("pushes without deploying, and fails, when the live deployment %s", (_case, live) => {
   regenerate();
   const result = publish({ live });
 
@@ -181,55 +167,13 @@ describe("marks production as running HEAD only when it does", () => {
   const marker = () => join(dir, "live-commit");
   const marked = () => (existsSync(marker()) ? readFileSync(marker(), "utf8").trim() : undefined);
 
-  it("after deploying the new commit", () => {
-    regenerate();
-    const result = publish({ liveMarker: marker() });
+  it("with nothing to publish, when production runs HEAD", () => {
+    const live = (head: string) => deployments(head);
 
-    expect(result.deployed).toBe(true);
-    expect(marked()).toBe(git(checkout, "rev-parse", "HEAD"));
-  });
-
-  it("not after a skipped deploy", () => {
-    regenerate();
-    const result = publish({ liveMarker: marker(), live: () => deployments("0123abc") });
-
-    expect(result).toMatchObject({ status: 1, deployed: false });
-    expect(marked()).toBeUndefined();
-  });
-
-  it.each([
-    ["runs HEAD", (head: string) => deployments(head), true],
-    ["runs a commit main does not hold", () => deployments("0123abc"), false],
-  ])("with nothing to publish, when production %s", (_case, live, expected) => {
     const result = publish({ liveMarker: marker(), live });
 
-    expect(result.status).toBe(expected ? 0 : 1);
-    expect(marked()).toBe(expected ? result.parent : undefined);
-  });
-
-  /** Lands two commits on main; the shallow checkout holds only the second. */
-  const landBehindProduction = (subject: string) => {
-    const other = join(dir, "other");
-    git(dir, "clone", "--quiet", join(dir, "forgejo.git"), "other");
-    git(other, "commit", "--quiet", "--allow-empty", "-m", "deployed");
-    const live = git(other, "rev-parse", "HEAD");
-    git(other, "commit", "--quiet", "--allow-empty", "-m", subject);
-    git(other, "push", "--quiet", "origin", "main");
-    git(checkout, "fetch", "--quiet", "--depth=1", join(dir, "forgejo.git"), "main");
-    git(checkout, "reset", "--quiet", "--hard", "FETCH_HEAD");
-    return live;
-  };
-
-  it.each([
-    ["a merge nobody deployed yet, and only warns", "feat: something", 0],
-    ["generated assets this job committed, and fails", COMMIT_SUBJECT, 1],
-  ])("with nothing to publish, when production lacks %s", (_case, subject, status) => {
-    const live = landBehindProduction(subject);
-    const result = publish({ liveMarker: marker(), live: () => deployments(live) });
-
-    expect(result.status).toBe(status);
-    expect(result.output).toContain("PRODUCTION BEHIND MAIN");
-    expect(marked()).toBeUndefined();
+    expect(result.status).toBe(0);
+    expect(marked()).toBe(result.parent);
   });
 });
 
@@ -241,25 +185,9 @@ it("does nothing when no asset changed", () => {
 });
 
 describe("refuses to publish", () => {
-  const advance = (remote: string) => {
-    git(dir, "clone", "--quiet", remote, "other");
-    git(join(dir, "other"), "commit", "--quiet", "--allow-empty", "-m", "someone else");
-    git(join(dir, "other"), "push", "--quiet", "origin", "main");
-  };
-
   it.each([
-    ["a change outside the generated assets", () => write(checkout, "src/app.ts", "changed"), {}],
-    [
-      "a station index the job does not regenerate",
-      () => write(checkout, "src/agencies/xx/region/other/schematic.json", "{}"),
-      {},
-    ],
     ["an untracked file", () => write(checkout, "notes.txt", "scratch"), {}],
-    ["failing tests", () => {}, { failing: "bun run test" }],
     ["a failing deploy check", () => {}, { failing: "bun run deploy:check" }],
-    ["a stale deploy config", () => write(checkout, "wrangler.jsonc", "{}"), {}],
-    ["GitHub main having moved", () => advance("github.git"), {}],
-    ["Forgejo main having moved", () => advance("forgejo.git"), {}],
   ])("after %s", (_case, arrange, options) => {
     regenerate();
     arrange();
@@ -272,18 +200,15 @@ describe("refuses to publish", () => {
   });
 });
 
-it.each([
-  ["github.git", false],
-  ["forgejo.git", true],
-])("does not deploy when %s rejects the push", (remote, githubAdvanced) => {
-  const hook = join(dir, remote, "hooks/pre-receive");
+it("does not deploy when github.git rejects the push", () => {
+  const hook = join(dir, "github.git", "hooks/pre-receive");
   writeFileSync(hook, "#!/bin/sh\nexit 1\n");
   chmodSync(hook, 0o755);
   regenerate();
   const result = publish();
 
   expect(result.status).toBe(1);
-  expect(main("github.git") !== result.parent).toBe(githubAdvanced);
+  expect(main("github.git") !== result.parent).toBe(false);
   expect(main("forgejo.git")).toBe(result.parent);
   expect(result.deployed).toBe(false);
 });

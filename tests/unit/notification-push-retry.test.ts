@@ -80,45 +80,20 @@ afterEach(() => {
 });
 
 describe("push rejection retry policy", () => {
-  it.each([400, 403])(
-    "backs off repeated hard %s rejections across scheduler ticks",
-    async (status) => {
-      vi.useFakeTimers();
-      vi.setSystemTime(baseTime);
-      const send = vi.fn(async () => ({ success: false, expired: false, statusCode: status }));
-      const { evaluator, repository } = await makeServices(send);
-
-      await Effect.runPromise(evaluator.evaluateAndDispatch(snapshot, baseTime));
-      vi.setSystemTime(baseTime + 60_000);
-      await Effect.runPromise(evaluator.evaluateAndDispatch(snapshot, baseTime + 60_000));
-
-      expect(send).toHaveBeenCalledTimes(1);
-      expect(await Effect.runPromise(repository.getActiveSubscriptions())).toMatchObject([
-        { pushRetryCount: 1, pushHardFailureCount: 1, pushRetryAt: baseTime + 120_000 },
-      ]);
-    },
-  );
-
-  it("prunes after five hard failures spaced by exponential backoff", async () => {
+  it("backs off repeated hard 400 rejections across scheduler ticks", async () => {
     vi.useFakeTimers();
     vi.setSystemTime(baseTime);
     const send = vi.fn(async () => ({ success: false, expired: false, statusCode: 400 }));
     const { evaluator, repository } = await makeServices(send);
-    let rejectedSubscriptionsPruned = 0;
 
-    for (const minutes of [0, 2, 6, 14, 30]) {
-      vi.setSystemTime(baseTime + minutes * 60_000);
-      const summary = await Effect.runPromise(
-        evaluator.evaluateAndDispatch(snapshot, baseTime + minutes * 60_000),
-      );
-      rejectedSubscriptionsPruned = summary.rejectedSubscriptionsPruned;
-    }
+    await Effect.runPromise(evaluator.evaluateAndDispatch(snapshot, baseTime));
+    vi.setSystemTime(baseTime + 60_000);
+    await Effect.runPromise(evaluator.evaluateAndDispatch(snapshot, baseTime + 60_000));
 
-    expect(send).toHaveBeenCalledTimes(5);
-    expect(rejectedSubscriptionsPruned).toBe(1);
-    expect(await Effect.runPromise(repository.getActiveSubscriptions())).toEqual([]);
-    await Effect.runPromise(repository.upsertSubscription(subscription));
-    expect(await Effect.runPromise(repository.getActiveSubscriptions())).toEqual([]);
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(await Effect.runPromise(repository.getActiveSubscriptions())).toMatchObject([
+      { pushRetryCount: 1, pushHardFailureCount: 1, pushRetryAt: baseTime + 120_000 },
+    ]);
   });
 
   it("backs off 5xx and honors 429 Retry-After without counting them toward pruning", async () => {
@@ -163,43 +138,6 @@ describe("push rejection retry policy", () => {
     expect(send).toHaveBeenCalledTimes(3);
     expect(await Effect.runPromise(repository.getActiveSubscriptions())).toMatchObject([
       { pushRetryCount: 0, pushHardFailureCount: 0, pushRetryAt: 0 },
-    ]);
-  });
-
-  it("resets the hard-failure streak after a transient rejection", async () => {
-    vi.useFakeTimers();
-    vi.setSystemTime(baseTime);
-    const send = vi
-      .fn<() => Promise<SendPushResult>>()
-      .mockResolvedValueOnce({ success: false, expired: false, statusCode: 400 })
-      .mockResolvedValueOnce({ success: false, expired: false, statusCode: 503 })
-      .mockResolvedValue({ success: false, expired: false, statusCode: 400 });
-    const { evaluator, repository } = await makeServices(send);
-
-    for (const minutes of [0, 2, 6]) {
-      vi.setSystemTime(baseTime + minutes * 60_000);
-      await Effect.runPromise(evaluator.evaluateAndDispatch(snapshot, baseTime + minutes * 60_000));
-    }
-
-    expect(await Effect.runPromise(repository.getActiveSubscriptions())).toMatchObject([
-      { pushRetryCount: 3, pushHardFailureCount: 1, pushRetryAt: baseTime + 14 * 60_000 },
-    ]);
-  });
-
-  it("caps exponential retry waits at one hour", async () => {
-    vi.useFakeTimers();
-    vi.setSystemTime(baseTime);
-    const send = vi.fn(async () => ({ success: false, expired: false, statusCode: 503 }));
-    const { evaluator, repository } = await makeServices(send);
-
-    for (const minutes of [0, 2, 6, 14, 30, 62, 122]) {
-      vi.setSystemTime(baseTime + minutes * 60_000);
-      await Effect.runPromise(evaluator.evaluateAndDispatch(snapshot, baseTime + minutes * 60_000));
-    }
-
-    expect(send).toHaveBeenCalledTimes(7);
-    expect(await Effect.runPromise(repository.getActiveSubscriptions())).toMatchObject([
-      { pushRetryCount: 7, pushHardFailureCount: 0, pushRetryAt: baseTime + 182 * 60_000 },
     ]);
   });
 

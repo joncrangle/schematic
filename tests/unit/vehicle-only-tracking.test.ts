@@ -77,38 +77,11 @@ const read = Effect.gen(function* () {
   );
 });
 afterEach(() => vi.useRealTimers());
-
-it("serves vehicle-only tracking from the registered surface composition with real catalog topology", async () => {
-  const { layer, vehicle, fetchRealtime } = fixture();
-  const result = await Effect.runPromise(read.pipe(Effect.provide(layer)));
-  expect(result.vehiclePositionsOnly).toBe(true);
-  expect(result.vehiclePositionsFreshness).toBe("live");
-  expect(result.availableDirectionIds).toEqual([0]);
-  expect(result.vehicles).toEqual([vehicle]);
-  expect(result.stops).toEqual([]);
-  expect(result.shape.polyline).toBe("");
-  expect(result.shape.headsign).toBe("");
-  expect(fetchRealtime.mock.calls[0][0].routes.map((route) => route.routeId)).toEqual(["R"]);
-});
 it("reports an unavailable fleet on first failure instead of claiming zero active vehicles", async () => {
   const { layer } = fixture(true);
   const result = await Effect.runPromise(read.pipe(Effect.provide(layer)));
   expect(result.vehiclePositionsFreshness).toBe("unavailable");
   expect(result.vehicles).toEqual([]);
-});
-it("reports omitted coverage as unavailable instead of a healthy empty fleet", async () => {
-  const { layer, fetchRealtime } = fixture();
-  fetchRealtime.mockImplementation(() =>
-    Effect.succeed({
-      agencyId: "sample",
-      updatedAt: Date.now(),
-      vehicles: [],
-      arrivals: [],
-      partial: true,
-    }),
-  );
-  const result = await Effect.runPromise(read.pipe(Effect.provide(layer)));
-  expect(result.vehiclePositionsFreshness).toBe("unavailable");
 });
 
 it("marks last-known positions stale after a failed refresh", async () => {

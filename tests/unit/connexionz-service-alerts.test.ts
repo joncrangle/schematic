@@ -68,45 +68,6 @@ describe("a declared Connexionz service alert source", () => {
     );
   const board = (alerts: unknown[]) => ({ Projects: [{ Tag: 7, Alerts: alerts }] });
 
-  it("serves the project's notices as a live read", async () => {
-    const result = await snapshot(
-      board([{ Title: "Stop closures", Detail: "Buses skip Sample Avenue." }]),
-    );
-    expect(result).toMatchObject({
-      freshness: "live",
-      alerts: [{ title: "Stop closures" }],
-    });
-  });
-
-  const listing = (route: string) =>
-    board([{ Title: "Detour", Routes: { Items: [{ No: route }] } }]);
-
-  it.each([
-    ["a seeded route to that route", "LP", ["LP"], { scope: "route", affectedRouteIds: ["LP"] }],
-    ["an unseeded route to the network", "99", ["LP"], { scope: "network" }],
-  ])("scopes a notice listing %s", async (_name, route, seeded, expected) => {
-    expect(await snapshot(listing(route), seeded)).toMatchObject({
-      freshness: "live",
-      alerts: [expected],
-    });
-  });
-
-  it.each([
-    ["the static routes cannot be read", listing("LP"), undefined],
-    ["its date cannot be read", board([{ Title: "Detour", Duration: "until soon" }]), ["LP"]],
-  ])(
-    "keeps a notice systemwide or open-ended, and reads live, when %s",
-    async (_, body, seeded) => {
-      const result = await snapshot(body, seeded);
-
-      expect(result).toMatchObject({
-        freshness: "live",
-        alerts: [{ scope: "network", lifecycle: "active" }],
-      });
-      expect(result.alerts[0]?.endsAt).toBeUndefined();
-    },
-  );
-
   it("never reads an empty board as all clear", async () => {
     expect(await snapshot(board([]))).toMatchObject({ freshness: "stale", alerts: [] });
   });

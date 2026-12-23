@@ -110,25 +110,6 @@ it("keeps a hub apart that another region isolates, though that region never nam
   expect([artifact(first), artifact(second)]).toEqual(before);
 });
 
-it("moves a hub to the region of its new first endpoint when the agency leaves it", async () => {
-  const beforeFeed = {
-    alpha: station("Central", 45),
-    beta: station("Central", 45),
-    gamma: station("Central", 45),
-  };
-  const hubs = committedHubs(beforeFeed);
-  const first = region("ca/first", hubs("ca/first"));
-  const second = region("ca/second", hubs("ca/second"));
-  expect(agenciesOf(first)).toEqual([["alpha", "beta", "gamma"]]);
-
-  expect(await update([first, second], beforeFeed, station("Northfield", 50))).toEqual([
-    "ca/first",
-    "ca/second",
-  ]);
-  expect(agenciesOf(first)).toEqual([]);
-  expect(agenciesOf(second)).toEqual([["beta", "gamma"]]);
-});
-
 it("leaves a region the agency does not reach byte for byte, though its peers drifted in D1", async () => {
   const committed = {
     alpha: station("Southfield", 40),

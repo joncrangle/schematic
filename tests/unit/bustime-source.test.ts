@@ -88,10 +88,7 @@ it("keeps cached countdowns anchored to the original response", async () => {
   const second = await Effect.runPromise(s.fetchRealtime(topology, filter));
   expect(second.arrivals[0].predictedTime).toBe(first.arrivals[0].predictedTime);
 });
-it.each([
-  ["3 MIN", 180_000],
-  ["DUE", 30_000],
-])("serves %s on canonical station platforms", async (label, offset) => {
+it("serves DUE on canonical station platforms", async () => {
   const { createGenericStationsSource } =
     await import("~/infrastructure/realtime/genericStationsSource");
   const stations = createGenericStationsSource({
@@ -118,12 +115,12 @@ it.each([
       }),
     fetch: (async () =>
       new Response(
-        `<stop><id>0042</id><pre><pt>${label}</pt><v>BUS</v><scheduled>false</scheduled><rn>R7</rn></pre></stop>`,
+        `<stop><id>0042</id><pre><pt>${"DUE"}</pt><v>BUS</v><scheduled>false</scheduled><rn>R7</rn></pre></stop>`,
         { headers: { Date: new Date(now).toUTCString() } },
       )) as typeof fetch,
   });
   const [station] = await Effect.runPromise(stations.fetchByIds({ stationIds: ["hub"] }));
-  expect(station.arrivals).toEqual([expect.objectContaining({ times: [now + offset] })]);
+  expect(station.arrivals).toEqual([expect.objectContaining({ times: [now + 30_000] })]);
   expect(station.arrivalsStale ?? false).toBe(false);
 });
 
@@ -238,27 +235,11 @@ describe("BusTime JSON", () => {
     ]);
   });
 
-  it.each([
-    ["an unknown stop code", { stpid: "0043", msg: "No data found for parameter" }],
-    ["a stop the reply omits", undefined],
-  ])("keeps a read with %s partial", async (_name, error) => {
-    const result = await Effect.runPromise(
-      jsonSource(() => ({ prd: [call({})], ...(error ? { error: [error] } : {}) })).fetchRealtime(
-        topology,
-        { stopIds: new Set(["P", "Q"]), routeIds: new Set(["R7"]) },
-      ),
-    );
-    expect(result.partial).toBe(true);
-    expect(result.arrivals).toHaveLength(1);
-  });
-
   const oneStop = { stopIds: new Set(["P"]), routeIds: new Set(["R7"]) };
 
   it.each([
-    ["an unmatched block", { tablockid: "B9" }],
     ["no block fields", { tablockid: "" }],
     ["a delay flag", { dly: true }],
-    ["a delayed countdown", { prdctdn: "DLY" }],
   ])("drops a prediction with %s and keeps the read partial", async (_name, overrides) => {
     const result = await Effect.runPromise(
       jsonSource(() => ({

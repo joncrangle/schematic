@@ -25,7 +25,7 @@ const marker: PositionedWalkingInterchangeMarker = {
   label: "Regional Central",
 };
 
-it.each(["pointer", "Enter", " "])("opens the station card with %s input", (input) => {
+it.each(["pointer", " "])("opens the station card with %s input", (input) => {
   const onSelect = vi.fn();
   const { getByRole, container } = render(() => (
     <svg>

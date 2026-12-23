@@ -14,31 +14,43 @@ const ADVERSARIAL = [
   ["fixed route", "fixed rte.", "fixed routes", "route", "rte", "bus", "trip", "service"].map(
     (phrase) => `no ${`${phrase} `.repeat(REPEATS)}!`,
   ),
-  ["no", "route", "service", "cancelled", "not running"].map((word) => `${`${word} `.repeat(500)}!`),
+  ["no", "route", "service", "cancelled", "not running"].map(
+    (word) => `${`${word} `.repeat(500)}!`,
+  ),
 ].flat();
 
-it("reads long repetitive notices in bounded time under every declared text pattern", () => {
-  const slowest = allProviders().flatMap(({ manifest, schematic }) => {
-    const started = performance.now();
-    interpretSnapshot(
-      {
-        header: { version: "2.0", timestamp: NOW },
-        tripUpdates: [],
-        vehiclePositions: [],
-        alerts: ADVERSARIAL.map((title, index) => ({
-          id: `notice-${index}`,
-          title,
-          description: title,
-          routeIds: ["route-1"],
-          startsAt: NOW - 1_000,
-          updatedAt: NOW,
-        })),
-      },
-      { agencyId: manifest.id, manifest, now: NOW, schematic, stationIndex: schematic?.stationIndex },
-    );
-    const elapsed = performance.now() - started;
-    return elapsed > BUDGET_MS ? [`${manifest.id}: ${Math.round(elapsed)}ms`] : [];
-  });
+it(
+  "reads long repetitive notices in bounded time under every declared text pattern",
+  () => {
+    const slowest = allProviders().flatMap(({ manifest, schematic }) => {
+      const started = performance.now();
+      interpretSnapshot(
+        {
+          header: { version: "2.0", timestamp: NOW },
+          tripUpdates: [],
+          vehiclePositions: [],
+          alerts: ADVERSARIAL.map((title, index) => ({
+            id: `notice-${index}`,
+            title,
+            description: title,
+            routeIds: ["route-1"],
+            startsAt: NOW - 1_000,
+            updatedAt: NOW,
+          })),
+        },
+        {
+          agencyId: manifest.id,
+          manifest,
+          now: NOW,
+          schematic,
+          stationIndex: schematic?.stationIndex,
+        },
+      );
+      const elapsed = performance.now() - started;
+      return elapsed > BUDGET_MS ? [`${manifest.id}: ${Math.round(elapsed)}ms`] : [];
+    });
 
-  expect(slowest).toEqual([]);
-}, CATALOG_TIMEOUT_MS);
+    expect(slowest).toEqual([]);
+  },
+  CATALOG_TIMEOUT_MS,
+);

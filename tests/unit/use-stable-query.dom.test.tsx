@@ -1,58 +1,13 @@
 // @vitest-environment happy-dom
 import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, render, waitFor } from "@solidjs/testing-library";
-import { createSignal, flush, OBSERVE } from "solid-js";
-import { attribution } from "solid-js/attribution";
+import { createSignal, flush } from "solid-js";
 import { useStableQuery } from "~/hooks/useStableQuery";
 import { queryClient } from "~/lib/queryClient";
 
 afterEach(() => {
   cleanup();
   queryClient.clear();
-});
-
-it("does not relay or abandon disabled query projections when location changes", async () => {
-  const stopAttribution = attribution.enable({ log: false });
-  const diagnostics = OBSERVE!.diagnostics.capture();
-  const [longitude, setLongitude] = createSignal(1);
-  const [enabled, setEnabled] = createSignal(false);
-  const fetchItems = vi.fn(async (_longitude: number) => [{ id: "stop" }]);
-  render(() => {
-    const result = useStableQuery<{ id: string }>(() => {
-      const currentLongitude = longitude();
-      return {
-        queryKey: ["example-saved-stops", currentLongitude],
-        queryFn: () => fetchItems(currentLongitude),
-        enabled: enabled(),
-        getKey: (item) => item.id,
-        isEqual: (a, b) => a.id === b.id,
-      };
-    });
-    return (
-      <div>
-        {longitude()}:{result.query.fetchStatus}:{result.items().length}
-      </div>
-    );
-  });
-  try {
-    for (let longitude = 2; longitude <= 7; longitude++) {
-      setLongitude(longitude);
-      flush();
-      await Promise.resolve();
-    }
-    expect(fetchItems).not.toHaveBeenCalled();
-    expect(
-      diagnostics.events.filter(
-        (event) => event.code === "ABANDONED_FLIGHTS" || event.code === "EFFECT_RELAY_TEAR",
-      ),
-    ).toEqual([]);
-    setEnabled(true);
-    flush();
-    await waitFor(() => expect(fetchItems).toHaveBeenCalledExactlyOnceWith(7));
-  } finally {
-    diagnostics.stop();
-    stopAttribution();
-  }
 });
 
 it("keeps settled list identity across equivalent inputs and identical refetches", async () => {

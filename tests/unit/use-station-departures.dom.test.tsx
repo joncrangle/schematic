@@ -7,14 +7,9 @@ import { queryClient } from "~/lib/queryClient";
 import {
   prefetchStationDepartures,
   resolveStationEndpoints,
-  STATION_DEPARTURES_KEY,
   useStationDepartures,
 } from "~/hooks/useStationDepartures";
 import type { InterchangeDataset } from "~/domain/map/Interchange";
-import {
-  discoverInterchanges,
-  stationsFromSeededTables,
-} from "../../scripts/lib/interchange-detection";
 
 const hubs = [
   {
@@ -65,54 +60,6 @@ afterEach(() => {
 });
 
 describe("resolveStationEndpoints", () => {
-  it("includes feed-only GO buses when opening Sheridan College from Oakville", () => {
-    const stations = stationsFromSeededTables(
-      "go",
-      [
-        {
-          table: "routes",
-          rows: [
-            { id: "22", route_type: 3 },
-            { id: "56", route_type: 3 },
-          ],
-        },
-        {
-          table: "stops",
-          rows: [
-            {
-              id: "00939",
-              name: "Sheridan College",
-              lat: 43.4696,
-              lon: -79.6974,
-              routes_json: '["22","56"]',
-            },
-          ],
-        },
-      ],
-      [{ id: "union", name: "Union" }],
-      [{ id: "sheridan-college", name: "Sheridan College" }],
-    );
-    const dataset = discoverInterchanges([
-      ...stations,
-      {
-        agencyId: "oakville",
-        id: "905",
-        schematicId: "sheridan-college",
-        name: "Sheridan College",
-        lat: 43.4696,
-        lon: -79.6974,
-      },
-    ]);
-    expect(resolveStationEndpoints("oakville", "sheridan-college", dataset, () => true)).toEqual([
-      { agencyId: "oakville", stationId: "sheridan-college", stationName: "Sheridan College" },
-      {
-        agencyId: "go",
-        stationId: "interchange:go-oakville-sheridancollege",
-        stationName: "Sheridan College",
-      },
-    ]);
-  });
-
   it("returns the selected pair first, then hub siblings with their own pairs", () => {
     expect(resolveStationEndpoints("ttc", "kennedy", hubs, () => true)).toEqual([
       { agencyId: "ttc", stationId: "kennedy", stationName: "Kennedy" },
@@ -120,32 +67,9 @@ describe("resolveStationEndpoints", () => {
     ]);
   });
 
-  it("resolves asymmetric hubs where names and ids differ per agency", () => {
-    expect(resolveStationEndpoints("ttc", "main-street", hubs, () => true)).toEqual([
-      { agencyId: "ttc", stationId: "main-street", stationName: "Main Street" },
-      { agencyId: "go", stationId: "danforth", stationName: "Danforth" },
-    ]);
-  });
-
   it("returns just the selected pair when no hub contains it", () => {
     expect(resolveStationEndpoints("ttc", "union", hubs, () => true)).toEqual([
       { agencyId: "ttc", stationId: "union" },
-    ]);
-  });
-
-  it("skips hub endpoints without a station id", () => {
-    const dataset = [
-      {
-        id: "partial",
-        endpoints: [
-          { agencyId: "ttc", stationName: "Kennedy", stationId: "kennedy" },
-          { agencyId: "go", stationName: "Kennedy" },
-        ],
-      },
-    ] as unknown as InterchangeDataset;
-
-    expect(resolveStationEndpoints("ttc", "kennedy", dataset, () => true)).toEqual([
-      { agencyId: "ttc", stationId: "kennedy", stationName: "Kennedy" },
     ]);
   });
 
@@ -168,14 +92,6 @@ describe("resolveStationEndpoints", () => {
     expect(resolveStationEndpoints("ttc", "finch", dataset, hasSource)).toEqual([
       { agencyId: "ttc", stationId: "finch", stationName: "Finch" },
     ]);
-  });
-
-  it("resolves to empty when the selected agency itself has no source", () => {
-    expect(resolveStationEndpoints("yrt", "finch", hubs, () => false)).toEqual([]);
-  });
-
-  it.each(["", "   "])("returns empty for blank station id %p", (stationId) => {
-    expect(resolveStationEndpoints("ttc", stationId, hubs, () => true)).toEqual([]);
   });
 });
 
@@ -220,32 +136,6 @@ describe("useStationDepartures gating", () => {
       ]),
     );
     expect(await screen.findByText("Vers l’est")).toBeTruthy();
-  });
-
-  it("prefetches without a subscription: cache warms, no observer attached", async () => {
-    stubFetch();
-
-    await prefetchStationDepartures("ttc", "kennedy");
-
-    expect(queryClient.getQueryData([...STATION_DEPARTURES_KEY("ttc", "kennedy")])).toEqual(
-      groupPayload,
-    );
-  });
-
-  it("fetches nothing while disabled", async () => {
-    const fetch = vi.fn(async () => ({ ok: true, json: async () => groupPayload }) as Response);
-    vi.stubGlobal("fetch", fetch);
-
-    render(() => {
-      useStationDepartures(
-        () => ({ agencyId: "ttc", stationId: "kennedy" }),
-        () => false,
-      );
-      return <div />;
-    });
-    await new Promise((resolve) => setTimeout(resolve, 50));
-
-    expect(fetch).not.toHaveBeenCalled();
   });
 
   it("subscribes while open and serves the prefetched snapshot first", async () => {

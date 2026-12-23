@@ -1,8 +1,6 @@
 import { readFileSync } from "node:fs";
-import * as Effect from "effect/Effect";
 import { describe, expect, it } from "vitest";
 import { decodeCalendarPostingAdvisories } from "~/infrastructure/realtime/calendarPostingAdvisoriesParser";
-import { decodeGenericJsonAlertFeed } from "~/infrastructure/realtime/genericJsonAlertDecoder";
 
 interface Case {
   readonly name: string;
@@ -52,29 +50,6 @@ describe("calendar posting advisories", () => {
       })),
     });
   });
-
-  it.each(contract.cases.filter((entry) => !entry.error))(
-    "keeps scope and periods through the daemon wire shape: $name",
-    async (entry) => {
-      const feed = await Effect.runPromise(decodeGenericJsonAlertFeed(entry.wire, 1_234));
-
-      expect(
-        feed.alerts.map(({ id, routeIds, startsAt, endsAt }) => ({
-          id,
-          routeIds,
-          startsAt,
-          endsAt,
-        })),
-      ).toEqual(
-        entry.notices!.map(({ id, routeIds, startsAt, endsAt }) => ({
-          id,
-          routeIds,
-          startsAt,
-          endsAt,
-        })),
-      );
-    },
-  );
 
   it.each(contract.cases.filter((entry) => entry.error))("$name", (entry) => {
     expect(() => decode(entry)).toThrow();

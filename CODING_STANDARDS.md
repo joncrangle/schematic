@@ -105,26 +105,45 @@ the TypeScript suite and corresponding Rust contract tests, including
 ## Tests
 
 Develop behavior changes in vertical slices: write a failing test through a
-public seam, implement the minimal change, then verify. Add coverage only for behaviors
-introduced or changed.
+public seam, implement the minimal change, then verify.
 
-### Behavior and assertions
+### When a change earns a test
 
-- Each test proves one behavior through an exported function, service, RPC
-  handler, or rendered interaction. Exercise production code rather than
-  rebuilding its logic in the test.
-- Use `it.each` for variants of the same behavior. One suite owns each behavior;
-  consolidate helper-versus-wiring duplicates into one observable assertion.
+The suite stays small so it stays fast and readable. Add a test when a plausible
+mistake in the change would harm a rider, a push, stored data, a cost limit, or a
+secret, and no existing test would fail. Check first: break the new code on
+purpose and run the suite that owns it.
+
+- One suite owns each behavior. Extend it instead of opening a second file for
+  the same rule, and prefer one test through a public function, service, RPC
+  handler, or rendered interaction over several on its helpers.
+- For a bug fix, add the one case that fails without the fix. If an existing
+  case can carry the regression, change that case.
+- Use `it.each` rows only where each row reaches a different branch. More wordings
+  or agencies through the same branch add time, not protection.
+- A screen needs one or two real interactions, including its keyboard or
+  screen-reader behavior.
+
+Do not write tests that:
+
+- restate configuration, constants, copy, class names, types, or markup;
+- assert mock call counts when the result is visible elsewhere;
+- repeat a shared rule for each agency, or a helper already covered through its
+  caller;
+- test a library, the framework, or a test helper.
+
+### Assertions and upkeep
+
+- Exercise production code rather than rebuilding its logic in the test.
 - Every passing case must assert unconditionally. Declare optional dependencies
   with `describe.skipIf` instead of returning silently or guarding assertions.
-- Assert semantic output, such as "Normal Service", rather than palette classes,
-  documentation prose, package/workflow text, configuration constants, or
-  library internals.
-- Remove a test when its deletion does not change what the suite catches. Audit
-  an inherited bloated section before extending it: give every case a keep,
-  merge, or delete verdict. Treat regression guards and wire-format fixtures as
-  untouchable during that audit,
-  and record the rationale on the tracking issue in one `test:` commit.
+- Assert semantic output, such as "Normal Service".
+- Avoid real waits. Use fake timers or an injected clock.
+- Removing a test that nothing else needs is welcome in any pull request. Undo
+  the fix or break the code it guards: if another test fails, delete the weaker
+  one. A regression guard may go when a better test catches the same bug.
+- Keep one suite per wire format or [parser parity](#parser-parity) contract,
+  and run every case in the shared contract file.
 
 ### Agency-independent coverage
 

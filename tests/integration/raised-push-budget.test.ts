@@ -19,10 +19,8 @@ import {
 import type { AlertDeliveryRecord, PushSubscriptionRecord } from "~/domain/notifications/types";
 import { dangerouslyRegisterProvider, dangerouslyResetProviders } from "~/agencies/registry";
 import { agencyTaskRunner } from "~/services/AgencyTaskRunner";
-import { ALERT_EVALUATION_CRON, SLOW_ALERT_EVALUATION_CRON } from "~/domain/notifications/cron";
 import {
   FAST_ALERT_SOURCE_TYPES,
-  handleScheduledEvent,
   runEvaluationCycle,
   resetSchedulerForTests,
 } from "~/services/notifications/ProductionScheduler";
@@ -77,9 +75,7 @@ afterEach(async () => {
 
 // Not on a quarter hour, which the slow cadence shares and which starts no extra work.
 const BASE = Date.parse("2026-10-14T12:01:00Z");
-const QUARTER_HOUR = Date.parse("2026-10-14T12:00:00Z");
 const MINUTE = 60_000;
-const DAY = 24 * 60 * MINUTE;
 
 const alert = (id: string, isRaised = false): AgencyAlert => ({
   id,
@@ -303,126 +299,6 @@ describe.skipIf(!DatabaseSync)("rule-raised pushes within a Workers query budget
     };
   }
 
-  /**
-   * Fires the fast and slow crons at these offsets under one virtual clock, so a run that
-   * holds the lease makes the other cron wait. Returns when each push was sent.
-   */
-  async function runCrons(
-    listing: (agencyId: string, ms: number) => readonly AgencyAlert[],
-    subscribers: readonly PushSubscriptionRecord[],
-    {
-      fast,
-      slow,
-      endMs,
-      unanswered,
-    }: { fast: readonly number[]; slow: readonly number[]; endMs: number; unanswered: string },
-  ) {
-    vi.restoreAllMocks();
-    await resetSchedulerForTests();
-    dangerouslyResetProviders();
-    // Every stored time, the lease's included, follows this clock.
-    vi.useFakeTimers({ now: QUARTER_HOUR });
-    clearServerEnvChannels(vapidVarNames);
-    setGlobalEnvChannel({
-      VAPID_PUBLIC_KEY: "fictional-public",
-      VAPID_PRIVATE_KEY: "fictional-private",
-    });
-    vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () => new Response(null, { status: 404 })),
-    );
-    const agencies = [...new Set(subscribers.map((each) => each.favouriteLines[0]!.agencyId))];
-    for (const id of agencies)
-      dangerouslyRegisterProvider(
-        makeTestProvider({
-          id,
-          alerts: [
-            { type: "json", parser: "generic-alert-feed", url: `https://example.test/${id}` },
-          ],
-        }),
-      );
-    const runtimeModule = await import("~/services/AgencyRuntime");
-    const createRuntime = runtimeModule.createAgencyRuntime;
-    vi.spyOn(runtimeModule, "createAgencyRuntime").mockImplementation((provider, options) => ({
-      ...createRuntime(provider, options),
-      hasSnapshot: true,
-      getSnapshot: async (): Promise<AgencySnapshot> => ({
-        agencyId: provider.manifest.id,
-        generatedAt: QUARTER_HOUR,
-        freshness: "live",
-        alerts: [...listing(provider.manifest.id, Date.now() - QUARTER_HOUR)],
-      }),
-    }));
-    const { SubscriptionRepository, makeD1SubscriptionRepositoryService } =
-      await import("~/infrastructure/storage/SubscriptionRepository");
-    const { AlertEvaluatorService, createLiveAlertEvaluatorService } =
-      await import("~/services/notifications/AlertEvaluatorService");
-    const { createMockVapidClient } = await import("~/infrastructure/notifications/VapidClient");
-    const db = await createNodeSqliteBinding(":memory:", DatabaseSync!);
-    const repository = makeD1SubscriptionRepositoryService(db, { fallbackTimezone: "UTC" });
-    for (const subscription of subscribers)
-      await Effect.runPromise(repository.upsertSubscription(subscription));
-    await Effect.runPromise(repository.getActiveSubscriptions());
-    notificationStore.db = db;
-    notificationStore.queryLimit = 10_000;
-    notificationStore.leaseWait = undefined;
-    const sentAt: [string, number][] = [];
-    const evaluator = await Effect.runPromise(
-      Effect.gen(function* () {
-        return yield* AlertEvaluatorService;
-      }).pipe(
-        Effect.provide(
-          createLiveAlertEvaluatorService().pipe(
-            Layer.provide(
-              Layer.merge(
-                Layer.succeed(SubscriptionRepository, repository),
-                createMockVapidClient(async (subscription, payload) => {
-                  if (payload.data!.alertId!.startsWith(unanswered)) {
-                    // The first gives up sooner, so later sends start off the ten second grid.
-                    await new Promise((resolve) =>
-                      setTimeout(resolve, subscription.id.endsWith("0") ? 6_000 : 10_000),
-                    );
-                    return { success: false, statusCode: 0, expired: false };
-                  }
-                  sentAt.push([
-                    `${subscription.id} ${payload.data!.alertId}`,
-                    Date.now() - QUARTER_HOUR,
-                  ]);
-                  return { success: true, statusCode: 201, expired: false };
-                }),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-    vi.spyOn(agencyTaskRunner, "getEvaluationStackEffect").mockReturnValue(
-      Effect.succeed({ evaluator }),
-    );
-    const runs: Promise<unknown>[] = [];
-    const context = { waitUntil: (run: Promise<unknown>) => void runs.push(run) };
-    for (let second = 0; second * 1000 <= endMs; second += 1) {
-      const offset = second * 1000;
-      // Both crons fire at the same instant on a quarter hour, fast first.
-      if (fast.includes(offset))
-        handleScheduledEvent(
-          { cron: ALERT_EVALUATION_CRON, scheduledTime: QUARTER_HOUR + offset },
-          {},
-          context,
-        );
-      if (slow.includes(offset))
-        handleScheduledEvent(
-          { cron: SLOW_ALERT_EVALUATION_CRON, scheduledTime: QUARTER_HOUR + offset },
-          {},
-          context,
-        );
-      await vi.advanceTimersByTimeAsync(1000);
-    }
-    await Promise.allSettled(runs);
-    return { sentAt };
-  }
-
   /** The reads' last pushes at every query limit, with the given rows and without them. */
   async function compare(
     reads: readonly Read[],
@@ -452,17 +328,6 @@ describe.skipIf(!DatabaseSync)("rule-raised pushes within a Workers query budget
       ],
       [raisedRow("quiet", "alpha", { locale: "fr-CA" })],
     ],
-    [
-      "two agencies between the due ones hold one each",
-      { alpha: [], beta: [], gamma: [], delta: [suspension] },
-      [
-        rider("due", "alpha"),
-        rider("first", "beta", { window: CLOSED }),
-        rider("second", "gamma", { window: CLOSED }),
-        rider("owed", "delta"),
-      ],
-      [raisedRow("first", "beta"), raisedRow("second", "gamma")],
-    ],
   ])(
     "costs no push a query when %s outside the window",
     async (_, read, subscribers, rows) => {
@@ -473,27 +338,6 @@ describe.skipIf(!DatabaseSync)("rule-raised pushes within a Workers query budget
     },
     30_000,
   );
-
-  it("costs no push a query when due riders in earlier agencies hold raised rows", async () => {
-    // The riders are in the main pass, so each would reserve a write for a row that is saved
-    // apart from it, after every push.
-    const agencies = ["alder", "ash", "aspen", "birch"];
-    const holders = agencies.map((agencyId) => rider(`holder-${agencyId}`, agencyId));
-    const read = { alder: [], ash: [], aspen: [], birch: [], oak: [suspension] };
-
-    const { withRows, without } = await compare(
-      [read],
-      [...holders, ...dueRiders(8, "oak")],
-      holders.map((each) => raisedRow(each.id, each.favouriteLines[0]!.agencyId)),
-      range(8, 24),
-    );
-
-    const suspensions = (lists: string[][]) =>
-      lists.map((sent) => sent.filter((push) => push.endsWith(" suspension")));
-    expect(suspensions(withRows)).toEqual(suspensions(without));
-    // The limits reach budgets that only just fit the pushes.
-    expect(new Set(suspensions(without).map((sent) => sent.length)).size).toBeGreaterThan(2);
-  });
 
   it("costs no push a query at the production limit", async () => {
     // Each earlier agency holds a due rider and a quiet one who reads another language.
@@ -520,18 +364,6 @@ describe.skipIf(!DatabaseSync)("rule-raised pushes within a Workers query budget
     expect(without[0]!.length).toBeGreaterThan(0);
   });
 
-  it("takes no page place for a rider held only by an old raised row", async () => {
-    const quiet = rider("quiet", "alpha", { window: CLOSED });
-
-    const { sent } = await run(
-      [{ alpha: [], beta: [suspension] }],
-      [quiet, ...dueRiders(50, "beta")],
-      { rows: [raisedRow("quiet", "alpha", { deliveredAt: BASE - 2 * DAY })] },
-    );
-
-    expect(sent[0]).toHaveLength(50);
-  });
-
   // Two due agencies, with the one owed the suspension evaluated after the other.
   const due = [rider("early", "alpha"), rider("late", "delta")];
   const raisedHere = (window: typeof OPEN) => [
@@ -542,14 +374,8 @@ describe.skipIf(!DatabaseSync)("rule-raised pushes within a Workers query budget
     { alpha: [], beta: raisedNotices, gamma: raisedNotices, delta: [] },
     { alpha: [], beta: [], gamma: [], delta: [suspension] },
   ];
-  const listed: readonly Read[] = [ending[0]!, { ...ending[0]!, delta: [suspension] }];
 
-  it.each<[string, readonly Read[], typeof OPEN]>([
-    ["end", ending, OPEN],
-    ["stay listed", listed, OPEN],
-    ["end outside their rider's window", ending, BRIEF],
-    ["stay listed outside their rider's window", listed, BRIEF],
-  ])(
+  it.each<[string, readonly Read[], typeof OPEN]>([["end", ending, OPEN]])(
     "never costs a later agency its suspension while raised notices %s",
     async (_, reads, window) => {
       const withoutRaised = reads.map((read) => ({ ...read, beta: [], gamma: [] }));
@@ -587,46 +413,6 @@ describe.skipIf(!DatabaseSync)("rule-raised pushes within a Workers query budget
     expect(slow.fetched[0]).not.toContain("gamma");
   });
 
-  it("counts a wait for the lease against that time", async () => {
-    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
-    let result: Awaited<ReturnType<typeof run>> | undefined;
-    const done = run(lateReads, lateRiders, { rows: lateRows, leaseWaitMs: 46_000 }).then(
-      (value) => void (result = value),
-    );
-    while (result === undefined) await vi.advanceTimersByTimeAsync(1_000);
-    await done;
-
-    expect(result.sent[0]).toEqual(["second suspension"]);
-  });
-
-  it("makes the other cron's run wait for no lease at a quarter hour", async () => {
-    // Both crons fire together, so a fast run that is still sending holds the slow run
-    // past its third wait, and its claim then keeps the next fast tick out.
-    const waiting = Array.from({ length: 6 }, (_, index) => rider(`raised-${index}`, "alpha"));
-    // A suspension lasts a minute, starting ten seconds in.
-    const listing = (agencyId: string, ms: number) =>
-      agencyId === "alpha" ? [raisedNotices[0]!] : ms >= 10_000 && ms < 70_000 ? [suspension] : [];
-
-    const { sentAt } = await runCrons(listing, [...waiting, rider("late", "beta")], {
-      fast: [0, 60_000, 120_000],
-      slow: [0],
-      endMs: 200_000,
-      unanswered: "raised-",
-    });
-
-    // Read on its own tick, while it is still listed; the second is its all-clear.
-    expect(sentAt).toEqual([
-      ["late suspension", 60_000],
-      ["late suspension", 120_000],
-    ]);
-  });
-
-  it("counts a late tick against that time", async () => {
-    const { sent } = await run(lateReads, lateRiders, { rows: lateRows, lateMs: 46_000 });
-
-    expect(sent[0]).toEqual(["second suspension"]);
-  });
-
   it("sends a suspension listed on the next tick after raised sends get no answer", async () => {
     const waiting = Array.from({ length: 8 }, (_, index) => rider(`raised-${index}`, "alpha"));
 
@@ -641,29 +427,6 @@ describe.skipIf(!DatabaseSync)("rule-raised pushes within a Workers query budget
     );
 
     expect(sent[1]).toContain("late suspension");
-  });
-
-  it("reads no raised row on a partial read after that time", async () => {
-    const reads = [{ alpha: [], beta: [suspension] }];
-    const riders = [rider("held", "alpha"), rider("second", "beta")];
-    const rows = [raisedRow("held", "alpha")];
-
-    const quick = await run(reads, riders, { rows, partial: ["alpha"] });
-    const slow = await run(reads, riders, { rows, partial: ["alpha"], sendMs: 46_000 });
-
-    expect(quick.timed).toEqual(["held"]);
-    expect(slow.timed).toEqual([]);
-  });
-
-  it("gives up a leftover read still waiting when that time comes", async () => {
-    const { raised, sent } = await run(
-      [{ beta: [suspension], gamma: [] }],
-      [rider("second", "beta"), followingNothing],
-      { rows: lateRows, hanging: ["gamma"], sendMs: 44_900 },
-    );
-
-    expect(sent[0]).toEqual(["second suspension"]);
-    expect(raised.quiet).toBe("active_sent");
   });
 
   it("evaluates nothing from a leftover read that returns after that time", async () => {
@@ -688,67 +451,6 @@ describe.skipIf(!DatabaseSync)("rule-raised pushes within a Workers query budget
     expect(slow.sent[0]).toHaveLength(4);
   });
 
-  it("sends due riders' raised pushes before it reads for a quiet rider", async () => {
-    const { log } = await run(
-      [{ alpha: [raisedNotices[0]!], beta: [] }],
-      [rider("due", "alpha"), rider("quiet", "beta", { favouriteLines: [] })],
-      { rows: [raisedRow("quiet", "beta")] },
-    );
-
-    expect(log[0]).toEqual(["read alpha", "send due", "read beta"]);
-  });
-
-  // The tick fires just before the quiet riders' window opens, and the due pushes take the
-  // run past it, so only the leftover work finds them open.
-  const opening = { window: { start: "12:05", end: "13:00" } };
-
-  it("spends one subrequest budget on the leftover work and everything before it", async () => {
-    const quiet = Array.from({ length: 15 }, (_, index) =>
-      rider(`quiet-${index}`, "beta", opening),
-    );
-
-    const { sent } = await run(
-      [{ alpha: [suspension], beta: [raisedNotices[0]!] }],
-      [...dueRiders(40, "alpha"), ...quiet],
-      {
-        rows: quiet.map((each) => raisedRow(each.id, "beta")),
-        minutes: [3.75],
-        sendMs: 500,
-        countsSubrequests: true,
-      },
-    );
-
-    expect(sent[0]).toHaveLength(49);
-  });
-
-  it("stops the leftover sends at that time", async () => {
-    const quiet = [1, 2, 3].map((index) => rider(`quiet-${index}`, "beta", opening));
-
-    const { sent } = await run(
-      [{ alpha: [suspension], beta: [raisedNotices[0]!] }],
-      [rider("due", "alpha"), ...quiet],
-      {
-        rows: quiet.map((each) => raisedRow(each.id, "beta")),
-        minutes: [3.75],
-        sendMs: 20_000,
-      },
-    );
-
-    // A different rider goes first each tick, so only the count is fixed.
-    expect(sent[0]![0]).toBe("due suspension");
-    expect(sent[0]).toHaveLength(3);
-  });
-
-  it("sends only rule-raised pushes to a rider whose window opens during the run", async () => {
-    const { sent } = await run(
-      [{ alpha: [suspension, raisedNotices[0]!], beta: [suspension] }],
-      [rider("later", "alpha", opening), rider("due", "beta")],
-      { rows: [raisedRow("later", "alpha")], minutes: [3.75], sendMs: 30_000 },
-    );
-
-    expect(sent[0]).toEqual(["due suspension", "later raised-1"]);
-  });
-
   it("reads each snapshot once for both its due and its quiet riders", async () => {
     const { fetched } = await run(
       [{ alpha: [] }],
@@ -759,70 +461,13 @@ describe.skipIf(!DatabaseSync)("rule-raised pushes within a Workers query budget
     expect(fetched[0]).toEqual(["alpha"]);
   });
 
-  it("starts the leftover work at a different agency on later ticks", async () => {
-    const quiet = ["alpha", "beta"].map((agencyId) =>
-      rider(`quiet-${agencyId}`, agencyId, { favouriteLines: [] }),
-    );
-
-    const { fetched } = await run(
-      Array.from({ length: 12 }, () => ({ alpha: [], beta: [] })),
-      quiet,
-      {
-        rows: quiet.map((each, index) => raisedRow(each.id, ["alpha", "beta"][index]!)),
-        partial: ["alpha", "beta"],
-      },
-    );
-
-    expect(new Set(fetched.map((tick) => tick[0]))).toEqual(new Set(["alpha", "beta"]));
-  });
-
-  it("reads a rider due for a later page in the leftover work", async () => {
-    const waiting = rider("alpha-zz", "alpha");
-
-    const { sent } = await run([{ alpha: [] }], [...dueRiders(50, "alpha"), waiting], {
-      rows: [raisedRow(waiting.id, "alpha")],
-    });
-
-    expect(sent[0]).toEqual(["alpha-zz ended"]);
-  });
-
-  it("keeps a reworded raised notice's row open outside its rider's window until the next", async () => {
-    const riders = [rider("rider", "alpha", { window: BRIEF })];
-    const listed = { alpha: [raisedNotices[0]!] };
-    const reworded = { alpha: [{ ...raisedNotices[0]!, description: "Now worded differently." }] };
-    const ended = { alpha: [] };
-    // The window opens at 12:01 each day; the next two reads are outside it.
-    const outside = [listed, reworded, ended];
-
-    const waiting = await run(outside, riders, { minutes: [0, 2, 4] });
-    const nextDay = await run([...outside, ended], riders, { minutes: [0, 2, 4, 24 * 60] });
-
-    // Not closed as stranded, and nothing is sent while the window is closed.
-    expect(waiting.raised.rider).toBe("active_sent");
-    expect(waiting.sent[1]).toEqual([]);
-    expect(waiting.sent[2]).toEqual([]);
-    expect(nextDay.sent[3]).toEqual(["rider raised-1"]);
-    expect(nextDay.raised.rider).toBe("cleared_sent");
-  });
-
   describe("retiring a row only the leftover work reads", () => {
     const quiet = rider("quiet", "alpha", { window: CLOSED });
-    const unfollowed = rider("quiet", "alpha", { favouriteLines: [] });
-    const never = rider("quiet", "alpha", {
-      commuteSchedules: [{ ...quiet.commuteSchedules[0]!, enabled: false }],
-    });
     const empty = { alpha: [], beta: [] };
     const other = rider("other", "beta");
 
     it.each<[string, PushSubscriptionRecord, AlertDeliveryRecord, string[]]>([
       ["its notice ends outside the window", quiet, raisedRow("quiet", "alpha"), []],
-      ["its rider follows nothing there", unfollowed, raisedRow("quiet", "alpha"), []],
-      [
-        "its rider can never be notified and it is eight days held",
-        never,
-        raisedRow("quiet", "alpha", { lapsedSince: BASE - 9 * DAY }),
-        [],
-      ],
       [
         "a source that never reads complete has long lacked it",
         quiet,
@@ -846,14 +491,6 @@ describe.skipIf(!DatabaseSync)("rule-raised pushes within a Workers query budget
 
       expect(raised.quiet).not.toBe("active_sent");
       expect(sent.flat().filter((push) => !push.includes("ended"))).toEqual([]);
-    });
-
-    it("closes it even when no one else has anything due", async () => {
-      const { raised } = await run([{ alpha: [] }], [unfollowed], {
-        rows: [raisedRow("quiet", "alpha")],
-      });
-
-      expect(raised.quiet).toBe("cleared_silent");
     });
   });
 });

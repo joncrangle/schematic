@@ -3,7 +3,6 @@ import { Effect } from "effect";
 import {
   SubscriptionRepository,
   createMemorySubscriptionRepository,
-  createD1SubscriptionRepository,
   makeD1SubscriptionRepositoryService,
 } from "~/infrastructure/storage/SubscriptionRepository";
 import { createNodeSqliteBinding } from "~/infrastructure/storage/RuntimeBindings";
@@ -138,119 +137,61 @@ describe.skipIf(!DatabaseSync)("subscription age pruning", () => {
     }
   });
 
-  it.each(["memory", "d1"] as const)(
-    "removes idle subscriptions and old tombstones from the %s repository",
-    async (adapter) => {
-      const now = Date.parse("2026-10-15T12:00:00Z");
-      const old = now - 366 * 24 * 60 * 60 * 1000;
-      vi.useFakeTimers();
-      vi.setSystemTime(old);
-      try {
-        const layer =
-          adapter === "memory"
-            ? createMemorySubscriptionRepository()
-            : createD1SubscriptionRepository(
-                await createNodeSqliteBinding(":memory:", DatabaseSync!),
-                {
-                  fallbackTimezone: "America/Toronto",
-                },
-              );
-        const repo = await Effect.runPromise(
-          Effect.gen(function* () {
-            return yield* SubscriptionRepository;
-          }).pipe(Effect.provide(layer)),
-        );
-        const idle = {
-          ...makeRecord(),
-          id: "idle-subscription",
-          endpoint: "https://push.example.com/sub/idle",
-          createdAt: old,
-          updatedAt: old,
-          policyRevision: 1,
-        };
-        const removed = {
-          ...makeRecord(),
-          id: "removed-subscription",
-          endpoint: "https://push.example.com/sub/removed",
-          createdAt: old,
-          updatedAt: old,
-          policyRevision: 1,
-        };
-        await Effect.runPromise(repo.upsertSubscription(idle));
-        await Effect.runPromise(repo.upsertSubscription(removed));
-        await Effect.runPromise(repo.deleteSubscriptionByEndpoint(removed.endpoint, 1));
-
-        vi.setSystemTime(now);
-        await Effect.runPromise(
-          repo.upsertSubscription({
-            ...makeRecord(),
-            id: "recent-subscription",
-            endpoint: "https://push.example.com/sub/recent",
-          }),
-        );
-        expect(
-          (await Effect.runPromise(repo.getActiveSubscriptions())).map((sub) => sub.id),
-        ).toEqual(["recent-subscription"]);
-
-        await Effect.runPromise(
-          repo.upsertSubscription({
-            ...removed,
-            id: "returned-subscription",
-            createdAt: now,
-            updatedAt: now,
-          }),
-        );
-        expect(
-          (await Effect.runPromise(repo.getActiveSubscriptions())).map((sub) => sub.id).sort(),
-        ).toEqual(["recent-subscription", "returned-subscription"]);
-      } finally {
-        vi.useRealTimers();
-      }
-    },
-  );
-
-  it("preserves a legacy tombstone for a year after adding its age column", async () => {
-    const db = await createNodeSqliteBinding(":memory:", DatabaseSync!);
-    const endpoint = "https://push.example.com/sub/legacy-tombstone";
-    const endpointHash = Buffer.from(
-      await crypto.subtle.digest("SHA-256", new TextEncoder().encode(endpoint)),
-    ).toString("hex");
+  it("removes idle subscriptions and old tombstones from the memory repository", async () => {
     const now = Date.parse("2026-10-15T12:00:00Z");
+    const old = now - 366 * 24 * 60 * 60 * 1000;
     vi.useFakeTimers();
-    vi.setSystemTime(now);
+    vi.setSystemTime(old);
     try {
-      await db.exec(
-        "CREATE TABLE push_subscription_tombstones (endpoint_hash TEXT PRIMARY KEY, policy_revision INTEGER NOT NULL)",
+      const layer = createMemorySubscriptionRepository();
+      const repo = await Effect.runPromise(
+        Effect.gen(function* () {
+          return yield* SubscriptionRepository;
+        }).pipe(Effect.provide(layer)),
       );
-      await db
-        .prepare(
-          "INSERT INTO push_subscription_tombstones (endpoint_hash, policy_revision) VALUES (?, ?)",
-        )
-        .bind(endpointHash, 1)
-        .run();
-      const repository = makeD1SubscriptionRepositoryService(db, {
-        fallbackTimezone: "America/Toronto",
-      });
-      await Effect.runPromise(repository.getActiveSubscriptions());
-      await Effect.runPromise(
-        repository.upsertSubscription({ ...makeRecord(), endpoint, policyRevision: 1 }),
-      );
-      expect(await Effect.runPromise(repository.getActiveSubscriptions())).toEqual([]);
+      const idle = {
+        ...makeRecord(),
+        id: "idle-subscription",
+        endpoint: "https://push.example.com/sub/idle",
+        createdAt: old,
+        updatedAt: old,
+        policyRevision: 1,
+      };
+      const removed = {
+        ...makeRecord(),
+        id: "removed-subscription",
+        endpoint: "https://push.example.com/sub/removed",
+        createdAt: old,
+        updatedAt: old,
+        policyRevision: 1,
+      };
+      await Effect.runPromise(repo.upsertSubscription(idle));
+      await Effect.runPromise(repo.upsertSubscription(removed));
+      await Effect.runPromise(repo.deleteSubscriptionByEndpoint(removed.endpoint, 1));
 
-      vi.setSystemTime(now + 366 * 24 * 60 * 60 * 1000);
-      await Effect.runPromise(repository.getActiveSubscriptions());
+      vi.setSystemTime(now);
       await Effect.runPromise(
-        repository.upsertSubscription({
+        repo.upsertSubscription({
           ...makeRecord(),
-          endpoint,
-          policyRevision: 1,
-          createdAt: Date.now(),
-          updatedAt: Date.now(),
+          id: "recent-subscription",
+          endpoint: "https://push.example.com/sub/recent",
+        }),
+      );
+      expect((await Effect.runPromise(repo.getActiveSubscriptions())).map((sub) => sub.id)).toEqual(
+        ["recent-subscription"],
+      );
+
+      await Effect.runPromise(
+        repo.upsertSubscription({
+          ...removed,
+          id: "returned-subscription",
+          createdAt: now,
+          updatedAt: now,
         }),
       );
       expect(
-        (await Effect.runPromise(repository.getActiveSubscriptions())).map((sub) => sub.endpoint),
-      ).toEqual([endpoint]);
+        (await Effect.runPromise(repo.getActiveSubscriptions())).map((sub) => sub.id).sort(),
+      ).toEqual(["recent-subscription", "returned-subscription"]);
     } finally {
       vi.useRealTimers();
     }

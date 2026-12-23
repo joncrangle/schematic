@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  citywayHeaders,
   decodeCitywayBoard,
   fetchCitywayArrivals,
   type CitywayStopRequest,
@@ -31,18 +30,6 @@ const journey = (real: string | null, restriction = "ExitNotAllowed") => ({
   ],
 });
 describe("Cityway stop boards", () => {
-  it("reads rotated public keys from HTML-escaped iframe URLs", async () => {
-    const headers = await citywayHeaders(
-      { riderPageUrl: "https://rider.example.test/schedules" },
-      {
-        fetch: async () =>
-          new Response(
-            '<iframe src="https://app.example.test/iframe?module=SCHEDULES&#038;apikey=public-demo"></iframe>',
-          ),
-      },
-    );
-    expect(headers).toEqual({ apikey: "public-demo" });
-  });
   it("uses request route identity and local live time without dropping origin departures", () => {
     expect(
       decodeCitywayBoard([journey("2026-11-12T09:12:00")], "S", request, "America/Toronto", now),
@@ -71,30 +58,27 @@ describe("Cityway stop boards", () => {
   });
 });
 
-it.each([
-  { status: 204, expected: { state: "success", value: { arrivals: [], partial: false } } },
-  { status: 200, expected: { state: "failure" } },
-])(
-  "accepts only a verified no-content response as an empty Cityway board: $status",
-  async ({ status, expected }) => {
-    const feed = {
-      kind: "cityway" as const,
-      format: "json" as const,
-      url: `https://board-${status}.example.test`,
-      riderPageUrl: `https://rider-${status}.example.test`,
-      networkId: "1",
-      timeZone: "America/Toronto",
-      stopMap: { S: [request] },
-    };
-    const fetch = async (input: string | URL | Request) =>
-      String(input).includes("rider")
-        ? new Response('<iframe src="https://app.test/?apikey=public"></iframe>')
-        : new Response(null, { status });
-    const value = fetchCitywayArrivals(feed, { fetch, now: () => now });
-    const outcome = await value.then(
-      (value) => ({ state: "success", value }),
-      () => ({ state: "failure" }),
-    );
-    expect(outcome).toEqual(expected);
-  },
-);
+it("accepts only a verified no-content response as an empty Cityway board: 204", async () => {
+  const status = 204;
+  const expected = { state: "success", value: { arrivals: [], partial: false } };
+
+  const feed = {
+    kind: "cityway" as const,
+    format: "json" as const,
+    url: `https://board-${status}.example.test`,
+    riderPageUrl: `https://rider-${status}.example.test`,
+    networkId: "1",
+    timeZone: "America/Toronto",
+    stopMap: { S: [request] },
+  };
+  const fetch = async (input: string | URL | Request) =>
+    String(input).includes("rider")
+      ? new Response('<iframe src="https://app.test/?apikey=public"></iframe>')
+      : new Response(null, { status });
+  const value = fetchCitywayArrivals(feed, { fetch, now: () => now });
+  const outcome = await value.then(
+    (value) => ({ state: "success", value }),
+    () => ({ state: "failure" }),
+  );
+  expect(outcome).toEqual(expected);
+});

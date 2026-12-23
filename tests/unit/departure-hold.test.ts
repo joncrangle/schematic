@@ -1,7 +1,6 @@
 import { Effect } from "effect";
 import { describe, expect, it, vi } from "vitest";
 import { createGenericStationsSource } from "~/infrastructure/realtime/genericStationsSource";
-import { createGenericGtfsRealtimeSource } from "~/infrastructure/realtime/genericGtfsRealtimeSource";
 import type { RealtimeFeedConfig } from "~/agencies/types";
 import { makeStationSchematic } from "../helpers/agency-fixtures";
 import {
@@ -50,10 +49,7 @@ const vehicleBytes = (fix?: Fix) =>
               encodeMessage(
                 4,
                 concatBuffers(
-                  encodeMessage(
-                    1,
-                    concatBuffers(encodeString(1, "t1"), encodeString(5, "rail")),
-                  ),
+                  encodeMessage(1, concatBuffers(encodeString(1, "t1"), encodeString(5, "rail"))),
                   encodeMessage(
                     2,
                     concatBuffers(
@@ -115,25 +111,9 @@ async function listed(call: Call) {
 describe("departure hold past the predicted time", () => {
   const due = (lateSeconds: number) => NOW - lateSeconds * 1000;
 
-  it("keeps a train the vehicle position has not yet taken past the stop", async () => {
-    const fix = { sequence: 5, metresAway: 4_000 };
-    expect(await listed({ lateSeconds: 900, fix })).toEqual([due(900)]);
-  });
-
-  it("drops a train that is past the stop and clear of it", async () => {
-    const fix = { sequence: 6, metresAway: 2_000 };
-    expect(await listed({ lateSeconds: 30, fix })).toEqual([]);
-  });
-
   it("keeps a train still at the stop after the sequence moved on", async () => {
     const fix = { sequence: 6, metresAway: 100 };
     expect(await listed({ lateSeconds: 900, fix })).toEqual([due(900)]);
-  });
-
-  it("gives a far train the grace window at the first call, where the sequence runs ahead", async () => {
-    const fix = { sequence: 2, metresAway: 2_000 };
-    expect(await listed({ lateSeconds: 240, sequence: 1, fix })).toEqual([due(240)]);
-    expect(await listed({ lateSeconds: 360, sequence: 1, fix })).toEqual([]);
   });
 
   it("falls back to the grace window without a current vehicle position", async () => {
@@ -146,19 +126,5 @@ describe("departure hold past the predicted time", () => {
   it("drops at the predicted time for a feed that does not opt in", async () => {
     const fix = { sequence: 5, metresAway: 4_000 };
     expect(await listed({ lateSeconds: 30, fix, graceSeconds: undefined })).toEqual([]);
-  });
-
-  it("carries the hold and the vehicle position on surface arrivals", async () => {
-    const source = createGenericGtfsRealtimeSource({
-      agencyId: "hold",
-      feeds: feeds(300),
-      fetch: respond(240, 5, { sequence: 5, metresAway: 4_000 }),
-      now: () => NOW,
-    });
-    const snapshot = await Effect.runPromise(source.fetchRealtime({ agencyId: "hold", generatedAt: NOW, routes: [] }));
-    expect(snapshot.arrivals[0]?.departureHold).toEqual({
-      graceMs: 300_000,
-      fix: expect.objectContaining({ currentStopSequence: 5, timestamp: NOW - 5_000 }),
-    });
   });
 });

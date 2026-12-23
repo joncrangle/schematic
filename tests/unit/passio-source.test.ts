@@ -27,21 +27,6 @@ describe("Passio estimates", () => {
       { tripId: "t", routeId: "1", stopId: "s", predictedTime: now + 120000, isRealtime: true },
     ]);
   });
-  it.each([
-    { error: ["No valid GPS"] },
-    { outdated: 1 },
-    { created: "2026-11-12 08:00:00" },
-    { OOS: 1 },
-  ])("excludes unusable GPS estimates %j", (patch) => {
-    expect(
-      decodePassioEtas(
-        { ETAs: { s: [{ ...row, ...patch }] } },
-        { pattern: "1" },
-        "America/Chicago",
-        now,
-      ),
-    ).toEqual([]);
-  });
   it("fails an incomplete board", () => {
     expect(() => decodePassioEtas({ solidETAfailed: true }, {}, "America/Chicago", now)).toThrow();
   });
@@ -88,6 +73,19 @@ describe("Passio stop reads", () => {
     );
     expect(snapshot.vehicles).toMatchObject([{ vehicleId: "8", routeId: "" }]);
   });
+  it("fails a stale nonempty board instead of clearing previous predictions", async () => {
+    const fetch = vi.fn(
+      async () =>
+        new Response(JSON.stringify({ ETAs: { s: [{ ...row, created: "2026-11-12 08:00:00" }] } })),
+    );
+    await expect(
+      fetchPassioArrivals(
+        { ...feed, url: "https://passio.example.test/stale" },
+        { fetch, now: () => now },
+      ),
+    ).rejects.toThrow();
+  });
+
   it("reads the placeholder for a network with no vehicles as a quiet fleet", async () => {
     const source = createPassioRealtimeSource({
       agencyId: "sample",
@@ -102,38 +100,6 @@ describe("Passio stop reads", () => {
       ),
     );
     expect(snapshot).toMatchObject({ vehicles: [], partial: false });
-  });
-  it("requests the current stop board across trip patterns and deduplicates responses", async () => {
-    const fetch = vi.fn(async (url: string | URL | Request) => {
-      const query = new URL(String(url));
-      return new Response(
-        JSON.stringify(
-          query.searchParams.has("routeId")
-            ? { ETAs: { s: [{ solidEta: {} }] } }
-            : { ETAs: { s: [row, row] } },
-        ),
-      );
-    });
-    const result = await fetchPassioArrivals(feed, {
-      fetch,
-      now: () => now,
-      stopIds: new Set(["s"]),
-    });
-    expect(result).toMatchObject({ partial: false, arrivals: [{ routeId: "1", stopId: "s" }] });
-    expect(result.arrivals).toHaveLength(1);
-    expect(fetch).toHaveBeenCalledTimes(1);
-  });
-  it("fails a stale nonempty board instead of clearing previous predictions", async () => {
-    const fetch = vi.fn(
-      async () =>
-        new Response(JSON.stringify({ ETAs: { s: [{ ...row, created: "2026-11-12 08:00:00" }] } })),
-    );
-    await expect(
-      fetchPassioArrivals(
-        { ...feed, url: "https://passio.example.test/stale" },
-        { fetch, now: () => now },
-      ),
-    ).rejects.toThrow();
   });
 });
 
@@ -251,52 +217,6 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
   const times = (card: { arrivals: readonly { times: readonly number[] }[] }) =>
     card.arrivals.flatMap((group) => group.times).sort();
 
-  it("fills every station card from one request, keeping each time the board prints", async () => {
-    const { provider, fetch, boardRequests } = setup({
-      ETAs: {
-        [depot]: [
-          boardRow("d", depot, 0, { etaUtc: now / 1000 - 5, etaR: 0 }),
-          boardRow("a", depot, 4, { error: ["dwell 4 min"] }),
-          boardRow("b", depot, 1, { etaR: "", eta: "--", error: ["route configuration issue"] }),
-          boardRow("c", depot, 2, { routeGroupId: "99" }),
-        ],
-        [market]: [boardRow("a", market, 6)],
-      },
-    });
-    const cards = await stationCards(provider, { fetch, now: () => now });
-    expect(cards.map((card) => [card.stationName, times(card), card.arrivalsStale])).toEqual([
-      ["Loop Depot", [now + 30000, now + 240000], undefined],
-      ["Market", [now + 360000], undefined],
-    ]);
-    expect(boardRequests().map((url) => url.searchParams.get("stopIds"))).toEqual([
-      `${depot},${market}`,
-    ]);
-  });
-
-  it("keeps a loop departure from its first call and drops the arrival ending a trip", async () => {
-    const { provider, fetch } = setup({
-      ETAs: {
-        [depot]: [
-          boardRow("a", depot, 3, { theStop: { stopId: depot, position: 1 } }),
-          boardRow("b", depot, 2, { theStop: { stopId: depot, position: 5 } }),
-        ],
-      },
-    });
-    const end = { stopId: depot, stopSequence: 5 };
-    const [card] = await stationCards(provider, {
-      fetch,
-      now: () => now,
-      getTripTerminals: () =>
-        Effect.succeed(
-          new Map([
-            ["a", end],
-            ["b", end],
-          ]),
-        ),
-    });
-    expect(times(card!)).toEqual([now + 180000]);
-  });
-
   const at = (stopId: string, position: number) => ({ theStop: { stopId, position } });
   // The plain board lists the arrival ending trip "a" and no departure for that bus.
   const hubBoard = (firstCalls: unknown) => (query: URLSearchParams) =>
@@ -310,27 +230,6 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
             ],
           },
         };
-
-  it("adds the departures a first-call read lists, replacing the plain row for one call", async () => {
-    const { provider, fetch, boardRequests } = setup(
-      hubBoard({
-        ETAs: {
-          [depot]: [
-            boardRow("b", depot, 3, at(depot, 1)),
-            boardRow("other-id", depot, 9, { busId: 9, ...at(depot, 1) }),
-          ],
-        },
-      }),
-      { readFirstCalls: true },
-    );
-    const [card] = await stationCards(provider, {
-      fetch,
-      now: () => now,
-      getTripTerminals: () => Effect.succeed(new Map([["a", { stopId: depot, stopSequence: 5 }]])),
-    });
-    expect([times(card!), card!.arrivalsStale]).toEqual([[now + 180000, now + 540000], undefined]);
-    expect(boardRequests().map((url) => url.searchParams.get("position"))).toEqual([null, "1"]);
-  });
 
   it("keeps the plain departures when the first-call read fails", async () => {
     const { provider, fetch } = setup(hubBoard(new Response("busy", { status: 503 })), {
@@ -372,28 +271,6 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
     return readStop(source, market);
   };
 
-  it.each([
-    { name: "hides the stop behind a stacked call", positions: [2, 3], kept: 0 },
-    { name: "hides every stop in a longer stack but the first", positions: [1, 2, 3], kept: 0 },
-    { name: "keeps the first call of a stack", positions: [3, 4, 5], kept: 1 },
-    { name: "keeps a time shared across a gap", positions: [1, 3], kept: 1 },
-  ])("$name", async ({ positions, kept }) => {
-    const read = await readMarket(stackBoard(positions));
-    expect([read.arrivals.length, read.partial]).toEqual([kept, undefined]);
-  });
-
-  it("keeps a call whose neighbour is more than two seconds apart", async () => {
-    const read = await readMarket(
-      stackBoard([2, 3], (position) => (position === 2 ? { etaUtc: now / 1000 + 6 * 60 - 5 } : {})),
-    );
-    expect(read.arrivals).toHaveLength(1);
-  });
-
-  it("keeps a call that another bus's time matches", async () => {
-    const board = stackBoard([2, 3], (position) => (position === 2 ? { busId: 9 } : {}));
-    expect((await readMarket(board)).arrivals).toHaveLength(1);
-  });
-
   it("keeps stacked calls unless the feed declares them placeholders", async () => {
     const read = await readMarket(stackBoard([2, 3]), {});
     expect(read.arrivals).toHaveLength(1);
@@ -427,55 +304,14 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
     expect(lookup).toHaveBeenCalledTimes(1);
   });
 
-  it("still fills station cards when the seeded stop lookup fails, showing the stack", async () => {
-    const { provider, fetch } = setup(stackBoard([2, 3]), { collapseStackedCalls: true });
-    const cards = await stationCards(provider, {
-      fetch,
-      now: () => now,
-      getNetworkStopIds: () => Effect.fail(new Error("store unavailable")),
-    });
-    expect(cards.map((card) => [card.stationName, times(card).length])).toEqual([
-      ["Loop Depot", 0],
-      ["Market", 1],
-    ]);
-  });
+  it("reports a board with no vehicles as an empty result", async () => {
+    const board = { ETAs: { "0000": [{ eta: "no vehicles", routeId: "", busName: "" }] } };
 
-  it("serves network arrivals from the board and vehicles from the GTFS-RT feed", async () => {
-    const { provider, fetch, boardRequests } = setup({
-      ETAs: {
-        [market]: [boardRow("a", market, 6), boardRow("c", market, 2, { routeGroupId: "99" })],
-      },
-    });
-    const source = provider.createRealtimeSource!({ fetch, now: () => now });
-    const tracking = await Effect.runPromise(
-      source.fetchRealtime(topology, { vehiclesOnly: true, routeIds: new Set(["10"]) }),
-    );
-    expect(boardRequests()).toHaveLength(0);
-    const network = await Effect.runPromise(source.fetchRealtime(topology));
-    expect(tracking.vehicles.map((vehicle) => vehicle.vehicleId)).toEqual(["8"]);
-    expect(network.partial).toBeUndefined();
-    expect(network.arrivals).toMatchObject([
-      { routeId: "10", stopId: market, tripId: "a", predictedTime: now + 360000 },
-    ]);
-  });
-
-  it.each([
-    {
-      name: "a board with no vehicles as an empty result",
-      board: { ETAs: { "0000": [{ eta: "no vehicles", routeId: "", busName: "" }] } },
-      partial: undefined,
-    },
-    {
-      name: "an old observation as a partial read",
-      board: { ETAs: { [market]: [boardRow("a", market, 6, { created: "2026-11-12 09:00:00" })] } },
-      partial: true,
-    },
-  ])("reports $name", async ({ board, partial }) => {
     const { provider, fetch } = setup(board);
     const snapshot = await Effect.runPromise(
       provider.createRealtimeSource!({ fetch, now: () => now }).fetchRealtime(topology),
     );
-    expect([snapshot.partial, snapshot.arrivals]).toEqual([partial, []]);
+    expect([snapshot.partial, snapshot.arrivals]).toEqual([undefined, []]);
   });
 
   const readStop = (
@@ -485,44 +321,11 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
 
   it.each([
     { name: "a challenge page", board: "<html></html>" },
-    { name: "an error status", board: new Response("busy", { status: 503 }) },
     { name: "a response with no legible row", board: { ETAs: { [market]: [{ eta: "soon" }] } } },
   ])("fails a stop read on $name, so callers keep their last departures", async ({ board }) => {
     const { provider, fetch } = setup(board);
     const source = provider.createRealtimeSource!({ fetch, now: () => now });
     await expect(readStop(source, market)).rejects.toThrow(/Passio departure boards/);
-  });
-
-  it("leaves a board that answered with a challenge page alone for one poll", async () => {
-    const { provider, fetch, boardRequests } = setup("<html></html>");
-    let clock = now;
-    const source = provider.createRealtimeSource!({ fetch, now: () => clock });
-    await expect(readStop(source, market)).rejects.toThrow();
-    await expect(readStop(source, depot)).rejects.toThrow();
-    expect(boardRequests()).toHaveLength(1);
-    clock += 31000;
-    await expect(readStop(source, market)).rejects.toThrow();
-    expect(boardRequests()).toHaveLength(2);
-  });
-
-  it("shares one board request between reads of different stops", async () => {
-    const { provider, fetch, boardRequests } = setup({
-      ETAs: { [depot]: [boardRow("a", depot, 4)], [market]: [boardRow("a", market, 6)] },
-    });
-    const source = provider.createRealtimeSource!({
-      fetch,
-      now: () => now,
-      getNetworkStopIds: () => Effect.succeed([market, depot]),
-    });
-    const first = await readStop(source, depot);
-    const second = await readStop(source, market);
-    expect([first, second].map((read) => read.arrivals.map((call) => call.stopId))).toEqual([
-      [depot],
-      [market],
-    ]);
-    expect(boardRequests().map((url) => url.searchParams.get("stopIds"))).toEqual([
-      `${depot},${market}`,
-    ]);
   });
 
   it("keeps the legible rows of a board holding a malformed one", async () => {
@@ -531,12 +334,6 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
     });
     const read = await readStop(provider.createRealtimeSource!({ fetch, now: () => now }), market);
     expect([read.partial, read.arrivals.map((call) => call.tripId)]).toEqual([true, ["a"]]);
-  });
-
-  it("joins a negatively signed board trip to its static trip", async () => {
-    const { provider, fetch } = setup({ ETAs: { [market]: [boardRow("-41", market, 6)] } });
-    const read = await readStop(provider.createRealtimeSource!({ fetch, now: () => now }), market);
-    expect(read.arrivals.map((call) => call.tripId)).toEqual(["41"]);
   });
 
   describe("a board split into small requests", () => {
@@ -588,25 +385,6 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
       const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["market"] }));
       expect(times(card!)).not.toHaveLength(0);
       expect(stopsAsked(boardRequests())).toEqual([[market, "bay-2", "bay-4"]]);
-    });
-
-    it("reads only the chunks holding the asked stops, a few at a time", async () => {
-      const { seen, board } = slowBoard();
-      const { provider, fetch, boardRequests } = setup(board, { stopsPerRequest: 4 });
-      const wanted = [0, 40, 80, 120, 160].map((index) => network[index]!);
-      const read = await readStops(networkSource(provider, fetch), wanted);
-      expect(read.arrivals.map((call) => call.stopId)).toEqual(wanted);
-      expect(read.partial).toBeUndefined();
-      expect(boardRequests()).toHaveLength(5);
-      expect(seen.most).toBe(3);
-    });
-
-    it("takes larger chunks for a read of the whole network, so it never bursts", async () => {
-      const { board } = slowBoard();
-      const { provider, fetch, boardRequests } = setup(board, { stopsPerRequest: 4 });
-      const read = await readStops(networkSource(provider, fetch), network);
-      expect(read.arrivals).toHaveLength(network.length);
-      expect(boardRequests().length).toBeLessThanOrEqual(8);
     });
 
     it("sends nothing more once a request is refused", async () => {

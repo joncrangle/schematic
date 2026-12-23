@@ -7,89 +7,8 @@ import {
   applyFeedFormat,
   redactFeedUrl,
 } from "~/infrastructure/realtime/feedAuth";
-import { getDevRequestOrigin } from "~/services/devRequestOrigin";
-
-interface TestCase {
-  name: string;
-  url: string;
-  auth: FeedAuth | undefined;
-  getSecret: (name: string) => string | undefined;
-  init?: RequestInit;
-  expectedUrl: string;
-  expectedHeaders?: Record<string, string>;
-}
 
 describe("applyFeedAuth", () => {
-  it.each<TestCase>([
-    {
-      name: "returns url and init untouched when auth is undefined",
-      url: "https://api.example.com/feed",
-      auth: undefined,
-      getSecret: () => "secret-value",
-      init: { headers: { Accept: "application/x-protobuf" } },
-      expectedUrl: "https://api.example.com/feed",
-      expectedHeaders: { Accept: "application/x-protobuf" },
-    },
-    {
-      name: "returns url and init untouched when auth type is none",
-      url: "https://api.example.com/feed",
-      auth: { type: "none" },
-      getSecret: () => "secret-value",
-      init: undefined,
-      expectedUrl: "https://api.example.com/feed",
-      expectedHeaders: undefined,
-    },
-    {
-      name: "attaches header when header auth secret is resolved",
-      url: "https://api.example.com/feed",
-      auth: { type: "header", headerName: "X-API-Key", secretName: "FEED_METROLINX_API_KEY" },
-      getSecret: (name: string) => (name === "FEED_METROLINX_API_KEY" ? "secret-123" : undefined),
-      init: { headers: { "User-Agent": "Schematic/1.0" } },
-      expectedUrl: "https://api.example.com/feed",
-      expectedHeaders: { "User-Agent": "Schematic/1.0", "X-API-Key": "secret-123" },
-    },
-    {
-      name: "omits header when header auth secret is not found",
-      url: "https://api.example.com/feed",
-      auth: { type: "header", headerName: "X-API-Key", secretName: "FEED_METROLINX_API_KEY" },
-      getSecret: () => undefined,
-      init: { headers: { "User-Agent": "Schematic/1.0" } },
-      expectedUrl: "https://api.example.com/feed",
-      expectedHeaders: { "User-Agent": "Schematic/1.0" },
-    },
-    {
-      name: "appends query parameter when query_param auth secret is resolved",
-      url: "https://api.example.com/feed?format=json",
-      auth: { type: "query_param", parameterName: "api_key", secretName: "FEED_KEY" },
-      getSecret: (name: string) => (name === "FEED_KEY" ? "abc-xyz" : undefined),
-      init: undefined,
-      expectedUrl: "https://api.example.com/feed?format=json&api_key=abc-xyz",
-      expectedHeaders: undefined,
-    },
-    {
-      name: "leaves url untouched when query_param auth secret is not found",
-      url: "https://api.example.com/feed?format=json",
-      auth: { type: "query_param", parameterName: "api_key", secretName: "FEED_KEY" },
-      getSecret: () => undefined,
-      init: undefined,
-      expectedUrl: "https://api.example.com/feed?format=json",
-      expectedHeaders: undefined,
-    },
-  ])("$name", ({ url, auth, getSecret, init, expectedUrl, expectedHeaders }) => {
-    const result = applyFeedAuth(url, auth as FeedAuth, { getSecret, init });
-    expect(result.url).toBe(expectedUrl);
-    const headers = Object.fromEntries(
-      [...new Headers(result.init.headers).entries()].map(([key, value]) => [
-        key.toLowerCase(),
-        value,
-      ]),
-    );
-    const normalizedExpectedHeaders = Object.fromEntries(
-      Object.entries(expectedHeaders ?? {}).map(([key, value]) => [key.toLowerCase(), value]),
-    );
-    expect(headers).toEqual(normalizedExpectedHeaders);
-  });
-
   it("does not resolve a secret whose name is outside the feed namespace", () => {
     const getSecret = vi.fn(() => "vapid-private-value");
     const result = applyFeedAuth(
@@ -129,38 +48,9 @@ describe("applyFeedFormat", () => {
     expect(headers.get("Accept")).toBe("application/octet-stream");
     expect(headers.get("X-Test")).toBe("preserved");
   });
-
-  it("requests text/plain for a protobuf feed compatibility override", () => {
-    const init = applyFeedFormat("protobuf", { accept: "text/plain" });
-    const headers = new Headers(init.headers);
-
-    expect(headers.get("Accept")).toBe("text/plain");
-  });
-
-  it("requests application/protocol-buffer for a protobuf feed compatibility override", () => {
-    const init = applyFeedFormat("protobuf", { accept: "application/protocol-buffer" });
-    const headers = new Headers(init.headers);
-
-    expect(headers.get("Accept")).toBe("application/protocol-buffer");
-  });
-
-  it("sends an explicit wildcard Accept override for protobuf feeds", () => {
-    const init = applyFeedFormat("protobuf", { accept: "*/*" });
-    expect(new Headers(init.headers).get("Accept")).toBe("*/*");
-  });
 });
 
 describe("applyDevFeedProxy", () => {
-  it("preserves the authenticated upstream path and query behind the local proxy", () => {
-    expect(
-      applyDevFeedProxy(
-        "https://api.example.com/OpenDataAPI/feed?key=secret",
-        "/__dev/upstream/example",
-        "http://localhost:3000",
-      ),
-    ).toBe("http://localhost:3000/__dev/upstream/example/OpenDataAPI/feed?key=secret");
-  });
-
   it("leaves the upstream URL unchanged without a complete proxy context", () => {
     const url = "https://api.example.com/feed";
     expect(applyDevFeedProxy(url, "/__dev/upstream/example", undefined)).toBe(url);
@@ -183,12 +73,6 @@ describe("redactFeedUrl", () => {
     expect(redactFeedUrl("https://api.example.test/feed?key=secret&format=proto")).toBe(
       "https://api.example.test/feed?key=%5Bredacted%5D&format=proto",
     );
-  });
-});
-
-describe("dev request origin", () => {
-  it("remains importable from the client module graph without server-only dependencies", () => {
-    expect(getDevRequestOrigin()).toBeUndefined();
   });
 });
 

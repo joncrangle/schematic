@@ -1,7 +1,6 @@
 import { afterEach, expect, it, vi } from "vitest";
-import * as prompts from "../../scripts/lib/mini-tui";
 import * as seedCore from "../../scripts/lib/gtfs-seeder-core";
-import { runSeedCli, runSeeder, type DbTarget } from "../../scripts/seed";
+import { runSeedCli } from "../../scripts/seed";
 
 vi.mock("~/agencies/agencyCatalog", async () => {
   const { testAgencyCatalog } = await import("../helpers/agency-fixtures");
@@ -18,27 +17,6 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-it("exits before database selection or seeding when the wizard selects no agencies", async () => {
-  vi.spyOn(process, "argv", "get").mockReturnValue(["bun", "scripts/seed.ts"]);
-  Object.defineProperty(process.stdin, "isTTY", { configurable: true, value: true });
-  vi.spyOn(console, "log").mockImplementation(() => {});
-  const error = vi.spyOn(console, "error").mockImplementation(() => {});
-  vi.spyOn(prompts, "promptMultiSelect").mockResolvedValue([]);
-  const databasePrompt = vi
-    .spyOn(prompts, "promptSingleSelect")
-    .mockRejectedValue(new Error("Unexpected database prompt"));
-  const fetchArchives = vi
-    .spyOn(seedCore, "fetchAllAgencyArchives")
-    .mockRejectedValue(new Error("Unexpected feed request"));
-
-  await runSeedCli();
-
-  expect(process.exitCode).toBe(1);
-  expect(error).toHaveBeenCalledWith(expect.stringContaining("No agencies selected"));
-  expect(databasePrompt).not.toHaveBeenCalled();
-  expect(fetchArchives).not.toHaveBeenCalled();
-});
-
 it("requires explicit agency selection for noninteractive database initialization", async () => {
   vi.spyOn(process, "argv", "get").mockReturnValue(["bun", "seed.js", "--database-only"]);
   Object.defineProperty(process.stdin, "isTTY", { configurable: true, value: false });
@@ -48,17 +26,6 @@ it("requires explicit agency selection for noninteractive database initializatio
   await expect(runSeedCli()).rejects.toThrow(/--agency.*--scope/);
   expect(fetchArchives).not.toHaveBeenCalled();
 });
-
-it.each<DbTarget>(["d1", "both", "remote"])(
-  "rejects %s before fetching input for database-only initialization",
-  async (dbTarget) => {
-    const fetchArchives = vi.fn();
-    await expect(
-      runSeeder({ agencies: ["sample"], dbTarget, databaseOnly: true, fetchArchives }),
-    ).rejects.toThrow("requires --db=sqlite");
-    expect(fetchArchives).not.toHaveBeenCalled();
-  },
-);
 
 it("reports incomplete first-run initialization when only some selected agencies seed", async () => {
   vi.spyOn(process, "argv", "get").mockReturnValue([

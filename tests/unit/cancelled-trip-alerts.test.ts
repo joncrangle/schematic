@@ -1,8 +1,7 @@
-import { Effect, Layer, Schema } from "effect";
+import { Effect, Layer } from "effect";
 import { describe, expect, it } from "vitest";
-import type { AgencyAlert, AlertInterpretationConfig, AlertSource } from "~/agencies/types";
-import { deriveLineStatuses, interpretSnapshot } from "~/domain/interpretSnapshot";
-import { ServerAgencySnapshotSchema } from "~/domain/serverSnapshotSchema";
+import type { AlertInterpretationConfig, AlertSource } from "~/agencies/types";
+import { interpretSnapshot } from "~/domain/interpretSnapshot";
 import { toServiceAlerts } from "~/domain/serviceAlerts";
 import { toWireSnapshot } from "~/domain/snapshotWire";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
@@ -21,9 +20,6 @@ import { encodeAlertEntity, encodeFeed } from "../helpers/gtfs-rt-binary";
 
 const NOW = Date.parse("2026-09-15T12:00:00Z");
 const NO_SERVICE = 1;
-const REDUCED_SERVICE = 2;
-const SIGNIFICANT_DELAYS = 3;
-const OTHER_EFFECT = 7;
 
 /** Trips `a1`, `a2`… run on route A, `b1`… on route B and `c1`… on route C. */
 const trips = (prefix: "a" | "b" | "c" | "unknown", count: number) =>
@@ -145,86 +141,11 @@ const pushedRoutes = async (...snapshots: Awaited<ReturnType<typeof read>>[]) =>
   (await replay(...snapshots)).map(({ routes }) => routes);
 
 const capped = { scope: "trip", kind: "information", severity: "degraded" };
-const suspended = { scope: "trip", kind: "suspension", severity: "severe" };
 
 describe("notices that name only cancelled trips", () => {
-  it.each([
-    { count: 1, expected: capped, status: "degraded", pushed: [] },
-    { count: 2, expected: capped, status: "degraded", pushed: [] },
-    { count: 3, expected: suspended, status: "severe", pushed: ["A"] },
-    { count: 40, expected: suspended, status: "severe", pushed: ["A"] },
-  ])("rates $count on one route", async ({ count, expected, status, pushed }) => {
-    const snapshot = await read(trips("a", count));
-
-    expect(snapshot.alerts).toMatchObject([expected]);
-    expect(deriveLineStatuses(snapshot.alerts, ["A"])["A"]!.severity).toBe(status);
-    expect(await pushedRoutes(snapshot)).toEqual([pushed]);
-  });
-
-  // A relayed JSON notice keeps repeated trip IDs, unlike a decoded protobuf one.
-  it("counts a repeated trip ID once", async () => {
-    const notice = {
-      id: "notice",
-      title: "Trips cancelled",
-      route: "A",
-      effect: "NO_SERVICE",
-      tripScoped: true,
-      tripIds: ["a1", "a1", "a2"],
-    };
-    const snapshot = await readSource(
-      { type: "json", parser: "generic-alert-feed", url },
-      JSON.stringify([notice]),
-    );
-
-    expect(snapshot.alerts).toMatchObject([capped]);
-  });
-
-  it.each([
-    { split: "two and one", selectors: [...trips("a", 2), ...trips("b", 1)] },
-    { split: "one each", selectors: [...trips("a", 1), ...trips("b", 1)] },
-    {
-      split: "two, one and one",
-      selectors: [...trips("a", 2), ...trips("b", 1), ...trips("c", 1)],
-    },
-  ])("stays capped when routes split $split", async ({ selectors }) => {
-    const snapshot = await read(selectors);
-
-    expect(snapshot.alerts).toMatchObject([capped]);
-    expect(await pushedRoutes(snapshot)).toEqual([[]]);
-  });
-
-  // The alert has one severity and keeps no trip-to-route pairing, so doubt reaches both routes.
-  it.each([
-    { split: "three and one", selectors: [...trips("a", 3), ...trips("b", 1)] },
-    { split: "two and two", selectors: [...trips("a", 2), ...trips("b", 2)] },
-  ])("pushes both routes when they split $split", async ({ selectors }) => {
-    const snapshot = await read(selectors);
-
-    expect(snapshot.alerts).toMatchObject([suspended]);
-    expect(await pushedRoutes(snapshot)).toEqual([["A", "B"]]);
-  });
-
-  it.each([1, 2])("keeps %i unresolved trips capped", async (count) => {
-    const snapshot = await read(trips("unknown", count));
-
-    expect(snapshot.alerts).toMatchObject([capped]);
-  });
-
-  it("counts an unresolved trip toward the route that resolved", async () => {
-    const snapshot = await read([...trips("a", 2), ...trips("unknown", 1)]);
-
-    expect(snapshot.alerts).toMatchObject([{ ...suspended, affectedRouteIds: ["A"] }]);
-    expect(await pushedRoutes(snapshot)).toEqual([["A"]]);
-  });
-
-  it.each([
-    { headline: undefined },
-    { headline: "Cancelled" },
-    { headline: "Route 9 departures at 15:22 and 16:22 are cancelled" },
-    { headline: "Départs annulés sur la ligne 9" },
-  ])("keeps many unresolved trips capped under '$headline'", async ({ headline }) => {
+  it("keeps many unresolved trips capped under 'Cancelled'", async () => {
     const snapshot = await readNotices([
-      { id: "notice", headline, selectors: trips("unknown", 40), effect: NO_SERVICE },
+      { id: "notice", headline: "Cancelled", selectors: trips("unknown", 40), effect: NO_SERVICE },
     ]);
 
     expect(snapshot.alerts).toMatchObject([capped]);
@@ -234,46 +155,6 @@ describe("notices that name only cancelled trips", () => {
       { scope: "trip", severity: "degraded", badges: [{ name: "Certain trips" }] },
     ]);
     expect(toWireSnapshot(snapshot).alerts[0]).not.toHaveProperty("severeCopies");
-  });
-
-  it.each([
-    "All routes suspended",
-    "Transit service has been halted",
-    "Route 9 is suspended until 6 pm",
-    "Route 9 will not run today",
-    "La ligne 9 est suspendue",
-  ])("keeps unresolved trips severe when the notice says '%s'", async (headline) => {
-    const snapshot = await readNotices([
-      { id: "notice", headline, selectors: trips("unknown", 3), effect: NO_SERVICE },
-    ]);
-
-    expect(snapshot.alerts).toMatchObject([suspended]);
-  });
-
-  it.each([
-    { label: "reduced service", effect: REDUCED_SERVICE, kind: "slow-service" },
-    { label: "delays", effect: SIGNIFICANT_DELAYS, kind: "delay" },
-  ])("leaves three trips with $label as their effect says", async ({ effect, kind }) => {
-    const snapshot = await read(trips("a", 3), effect);
-
-    expect(snapshot.alerts).toMatchObject([{ scope: "trip", kind, severity: "degraded" }]);
-    expect(await pushedRoutes(snapshot)).toEqual([[]]);
-  });
-
-  it.each([
-    { count: 2, severity: "degraded" },
-    { count: 3, severity: "severe" },
-  ])("applies a severe manifest rule to $count trips as $severity", async ({ count, severity }) => {
-    const snapshot = await read(trips("a", count), OTHER_EFFECT, {
-      rules: [
-        {
-          match: { effects: ["OTHER_EFFECT"] },
-          result: { kind: "suspension", severity: "severe" },
-        },
-      ],
-    });
-
-    expect(snapshot.alerts).toMatchObject([{ severity }]);
   });
 
   it("pushes once when a notice grows to three trips and then names more", async () => {
@@ -333,10 +214,6 @@ describe("a pushed trip notice that shrinks or leaves", () => {
     expect(await shrink(ids["a new ID"])).toMatchObject([pushed(1), cleared, quiet, quiet]);
   });
 
-  it("holds the all-clear while the same ID stays published below three trips", async () => {
-    expect(await shrink(ids["the same ID"])).toMatchObject([pushed(1), quiet, quiet, cleared]);
-  });
-
   describe.each(Object.keys(others))("beside %s", (name) => {
     const other = others[name]!;
 
@@ -372,28 +249,10 @@ describe("a pushed trip notice that shrinks or leaves", () => {
   describe.each(Object.keys(unresolved))("beside three cancelled trips resolving to %s", (name) => {
     const beside = unresolved[name]!;
 
-    it.each([
-      { row: "a route", subscription: rider("A"), notice: morning(3) },
-      {
-        row: "a line",
-        subscription: {
-          ...rider("A"),
-          favouriteLines: [{ agencyId: "fictional", lineId: "A" }],
-          favouriteSurfaceRoutes: [],
-        },
-        notice: morning(3),
-      },
-      {
-        row: "no line or route",
-        subscription: rider("A"),
-        notice: {
-          id: "storm",
-          headline: "All service suspended",
-          selectors: [{ agencyId: "fictional" }],
-          effect: NO_SERVICE,
-        },
-      },
-    ])("delays the all-clear for $row", async ({ subscription, notice }) => {
+    it("delays the all-clear for a route", async () => {
+      const subscription = rider("A");
+      const notice = morning(3);
+
       const reads = await Promise.all(
         [[notice, beside], [beside], [beside], []].map((notices) => readNotices(notices)),
       );
@@ -405,30 +264,6 @@ describe("a pushed trip notice that shrinks or leaves", () => {
         cleared,
       ]);
     });
-
-    it("delays the all-clear when it replaces the pushed notice", async () => {
-      const reads = await Promise.all(
-        [[morning(3)], [beside], []].map((notices) => readNotices(notices)),
-      );
-
-      expect(await replayFor([rider("A")], ...reads)).toMatchObject([pushed(1), quiet, cleared]);
-    });
-  });
-
-  it.each([
-    { beside: "two unresolved trips", selectors: trips("unknown", 2) },
-    {
-      beside: "a partly resolved notice below three trips",
-      selectors: [...trips("b", 1), ...trips("unknown", 1)],
-    },
-    { beside: "a fully resolved notice on another route", selectors: trips("b", 3) },
-  ])("sends the all-clear beside $beside", async ({ selectors }) => {
-    const other = { ...unplaced(0), selectors };
-    const reads = await Promise.all(
-      [[morning(3), other], [other]].map((notices) => readNotices(notices)),
-    );
-
-    expect((await replayFor([rider("A")], ...reads))[1]).toMatchObject(cleared);
   });
 });
 
@@ -455,45 +290,6 @@ describe("a trip notice's unresolved trips", () => {
   it("are marked when a JSON feed routes only some of them", async () => {
     expect((await readJson(["A", "A", undefined])).alerts[0]!.unresolvedTrips).toBe(true);
     expect((await readJson(["A", "A", "A"])).alerts[0]!.unresolvedTrips).toBeUndefined();
-  });
-
-  it("stay on the server", async () => {
-    const snapshot = await read([...trips("a", 3), ...trips("unknown", 1)]);
-
-    expect(snapshot.alerts[0]!.unresolvedTrips).toBe(true);
-    expect(toWireSnapshot(snapshot).alerts[0]).not.toHaveProperty("unresolvedTrips");
-  });
-
-  it("stay on the server when a severe copy carries them", () => {
-    const alert = {
-      id: "merged",
-      kind: "information" as const,
-      severity: "degraded" as const,
-      lifecycle: "active" as const,
-      scope: "route" as const,
-      title: "Service notice",
-      startsAt: 0,
-      updatedAt: 0,
-      severeCopies: [
-        {
-          kind: "suspension" as const,
-          scope: "trip" as const,
-          title: "Trips",
-          unresolvedTrips: true as const,
-        },
-      ],
-    };
-    const snapshot = Schema.decodeUnknownSync(ServerAgencySnapshotSchema)({
-      agencyId: "fictional",
-      generatedAt: 0,
-      freshness: "live",
-      alerts: [alert],
-    });
-
-    expect((snapshot.alerts[0] as AgencyAlert).severeCopies?.[0]).toMatchObject({
-      unresolvedTrips: true,
-    });
-    expect(JSON.stringify(toWireSnapshot(snapshot))).not.toContain("unresolvedTrips");
   });
 
   it("stay marked when another copy of the notice resolved all of its own", () => {

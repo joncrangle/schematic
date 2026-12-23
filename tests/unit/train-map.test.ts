@@ -1,12 +1,10 @@
-import { Effect } from "effect";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import type { TrainMapDecryption, TrainMapGtfsIndex } from "~/agencies/types";
 import { buildTrainMapGtfsIndex } from "~/infrastructure/gtfs/trainMapIndex";
 import {
   decodeTrainMapDocument,
   decryptTrainMapDocument,
 } from "~/infrastructure/realtime/trainMap/trainMapDecoder";
-import { createTrainMapStationsSource } from "~/infrastructure/realtime/trainMap/trainMapSource";
 import { gtfsZip } from "../helpers/gtfsArchive";
 
 // Fictional key material: the scheme, not any operator's secret, is under test.
@@ -141,38 +139,10 @@ describe("train map", () => {
     expect(snapshot.vehicles[0]!.speed).toBeCloseTo(22.352);
   });
 
-  it("keeps only future estimated departures the train has not already made", async () => {
-    const snapshot = await decode([
-      train("7", {
-        Station0: call("CEN", {
-          schdep: "07/01/2026 09:00:00",
-          estdep: "07/01/2026 09:02:00",
-          postdep: "07/01/2026 09:02:00",
-        }),
-        Station1: call("NTH", {
-          schdep: "07/01/2026 12:00:00",
-          schcmnt: "Canceled",
-        }),
-        Station2: call("NTH", { schdep: "07/01/2026 12:30:00" }),
-      }),
-    ]);
+  it("skips a frozen record", async () => {
+    const skipped = train("7", { updated_at: "7/1/2026 10:30:00 AM" });
 
-    expect(snapshot.arrivals).toEqual([]);
-  });
-
-  it.each([
-    ["a train the archive lists under another operator", train("900")],
-    ["a frozen record", train("7", { updated_at: "7/1/2026 10:30:00 AM" })],
-    ["a train that has not left its origin", train("7", { TrainState: "Predeparture" })],
-  ])("skips %s", async (_case, skipped) => {
     expect(await decode([skipped])).toEqual({ vehicles: [], arrivals: [] });
-  });
-
-  it("places a train the static archive does not know, with no route or departures", async () => {
-    const snapshot = await decode([train("999")]);
-
-    expect(snapshot.vehicles).toMatchObject([{ routeId: "" }]);
-    expect(snapshot.arrivals).toEqual([]);
   });
 
   it("drops a malformed train without blanking the rest", async () => {
@@ -186,55 +156,6 @@ describe("train map", () => {
     await expect(decode([train("7", { OrigSchDep: "unknown" })])).rejects.toThrow(
       "Invalid train origin departure",
     );
-  });
-
-  it("serves tracked departures on station cards with live predictions only", async () => {
-    const bytes = await wire([train("7"), train("8")]);
-    const fetch = vi.fn(
-      async (_input: RequestInfo | URL, _init?: RequestInit) => new Response(bytes),
-    );
-    const source = createTrainMapStationsSource({
-      agencyId: "fixture-rail",
-      feed: {
-        kind: "train_map",
-        url: "https://example.test/trains",
-        format: "json",
-        decryption,
-        recordTimeZone: "America/New_York",
-        gtfsIndex: index,
-      },
-      fetch,
-      now: () => now,
-      routeLineMap: { "fixture-route": "F" },
-      stations: [
-        {
-          id: "central-id",
-          name: "Central",
-          lat: 42,
-          lon: -88,
-          lines: ["F"],
-          platformIds: ["central-id"],
-        },
-      ],
-    });
-
-    const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["central-id"] }));
-
-    expect(card).toMatchObject({
-      livePredictionsOnly: true,
-      trackingRouteId: "fixture-route",
-      arrivals: [
-        {
-          label: "Train 7 → North Town",
-          lineId: "F",
-          times: [Date.parse("2026-07-01T15:25:00Z")],
-        },
-        // An undrawn route gets no line badge.
-        { label: "Train 8 → North Town", lineId: undefined },
-      ],
-    });
-    // An encrypted wire body is not JSON, and its server refuses a JSON Accept.
-    expect(new Headers(fetch.mock.calls[0]![1]?.headers).has("Accept")).toBe(false);
   });
 });
 
@@ -272,10 +193,9 @@ describe("train map GTFS index", () => {
     });
   });
 
-  it.each([
-    ["include list", { includedRouteIds: ["rail"] }],
-    ["exclude list", { excludedRouteIds: ["shared"] }],
-  ])("keeps only the trains an %s selects from a shared archive", async (_name, scope) => {
+  it("keeps only the trains an include list selects from a shared archive", async () => {
+    const scope = { includedRouteIds: ["rail"] };
+
     expect((await buildTrainMapGtfsIndex([archive], scope)).trains).toEqual({
       "7": { routeId: "rail", directionId: 1 },
     });

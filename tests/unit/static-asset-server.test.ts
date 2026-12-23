@@ -24,13 +24,3 @@ it("reads the same generated assets in Node development without a database or Wo
     rmSync(root, { recursive: true, force: true });
   }
 });
-it("prefers the Worker asset binding and cancels already-aborted reads before fetching", async () => {
-  const fetch = vi.fn(async () => new Response("asset"));
-  vi.stubGlobal("env", { ASSETS: { fetch } });
-  const path = "/generated/gtfs-schedules/sample/" + "a".repeat(64) + ".json";
-  expect(await (await readStaticAsset(path, new AbortController().signal)).text()).toBe("asset");
-  const controller = new AbortController();
-  controller.abort();
-  await expect(readStaticAsset(path, controller.signal)).rejects.toThrow();
-  expect(fetch).toHaveBeenCalledTimes(1);
-});

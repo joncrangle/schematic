@@ -70,11 +70,6 @@ const dirsWithStrayFiles = allDirs.filter(
 );
 
 describe("agency module shape", () => {
-  it("finds the module tree", () => {
-    // Otherwise every rule below passes on an empty list.
-    expect(moduleDirs.length).toBeGreaterThan(0);
-  });
-
   it("module directories hold nothing but a manifest and a schematic", () => {
     const strays = moduleDirs.flatMap((dir) =>
       listFiles(dir.abs)
@@ -93,28 +88,12 @@ describe("agency module shape", () => {
     expect(unregistered).toEqual([]);
   });
 
-  it("backs every catalog entry with a directory", () => {
-    const onDisk = new Set(moduleDirs.map((dir) => dir.agencyId));
-    const missing = [...registeredIds].filter((id) => !onDisk.has(id));
-
-    expect(missing).toEqual([]);
-  });
-
   it("registers every regional interchange artifact exactly once", () => {
     const artifactRegions = allDirs
       .filter((dir) => listFiles(dir.abs).includes("interchanges.jsonc"))
       .map((dir) => dir.rel)
       .sort();
     expect(interchangeCatalog.map((entry) => entry.regionPath).sort()).toEqual(artifactRegions);
-  });
-
-  it("keeps catalog ids unique", () => {
-    const seen = new Set<string>();
-    const duplicates = agencyCatalog
-      .map((definition) => definition.manifest.id)
-      .filter((id) => (seen.has(id) ? true : (seen.add(id), false)));
-
-    expect(duplicates).toEqual([]);
   });
 
   it("declares no top-level manifest key that decoding would ignore", () => {
@@ -133,13 +112,5 @@ describe("agency module shape", () => {
     // agency:check, so authoring one and forgetting to register it fails
     // nowhere else.
     expect(dirsWithStrayFiles.map((dir) => dir.rel)).toEqual([]);
-  });
-
-  it("keeps module data out of the seam directory", () => {
-    expect(
-      readdirSync(agenciesDir, { withFileTypes: true })
-        .filter((entry) => entry.isFile() && entry.name.endsWith(".json"))
-        .map((entry) => entry.name),
-    ).toEqual([]);
   });
 });

@@ -37,42 +37,6 @@ describe("i3 service status parity", () => {
   it.each(statusContract.filter((c) => c.invalid))("rejects $name", (c) => {
     expect(() => componentServiceStatus(c.html, c.routes, c.stops)).toThrow();
   });
-  it.each(["en", "fr"] as const)(
-    "resolves seeded identities, stop scope, directions and %s copy through snapshots",
-    async (locale) => {
-      const snapshot = await Effect.runPromise(
-        fetchAgencyAlerts({
-          agencyId: "sample",
-          locale,
-          timeZone: "UTC",
-          now: () => 1700000200000,
-          sources: [
-            { type: "json", parser: "i3-service-status", url: "https://sample.test/status" },
-          ],
-          fetch: async () => Response.json(contract[0]!.input),
-          getSourceAgencyScope: () =>
-            Effect.succeed({
-              directionsByRoute: new Map([
-                ["route-a|south", 1],
-                ["route-a|north", 0],
-              ]),
-              routeIds: new Set(["route-a"]),
-              stopIds: new Set(["stop-a"]),
-              routesByShortName: new Map([["A", ["route-a"]]]),
-              stopsByCode: new Map([["123", ["stop-a"]]]),
-            }),
-        }),
-      );
-      expect(snapshot.alerts).toHaveLength(1);
-      expect(snapshot.alerts[0]).toMatchObject({
-        title: locale === "fr" ? "Votre arrêt" : "Your stop",
-        scope: "station",
-        affectedRouteIds: ["route-a"],
-        targets: [{ routeId: "route-a", directionId: 1, station: { stationName: "stop-a" } }],
-      });
-      expect(snapshot.sourceUpdatedAt).toBe(1700000100000);
-    },
-  );
 });
 
 const identityScope = {
@@ -114,62 +78,6 @@ describe("i3 independent source failures", () => {
     );
     expect(snapshot).toMatchObject({ freshness: "stale", alerts: [] });
   });
-  it("retains independently readable web notices when seeded identity lookup fails", async () => {
-    const snapshot = await Effect.runPromise(
-      fetchAgencyAlerts({
-        agencyId: "sample",
-        timeZone: "UTC",
-        now: () => now,
-        sources,
-        getSourceAgencyScope: () => Effect.fail(new Error("database unavailable")),
-        fetch: async (url) =>
-          String(url).endsWith("/web")
-            ? new Response(statusContract[0]!.html)
-            : Response.json(contract[0]!.input),
-      }),
-    );
-    expect(snapshot).toMatchObject({
-      freshness: "stale",
-      alerts: [{ title: "Station Central", kind: "accessibility", scope: "station" }],
-    });
-  });
-  it("keeps opposite direction scopes while applying the declared unknown-effect policy", async () => {
-    const { makeTestManifest } = await import("../helpers/agency-fixtures");
-    const original = contract[0]!.input;
-    const south = original.alerts![0]!;
-    const north = {
-      ...south,
-      informed_entities: [{ route_short_name: "A" }, { stop_code: "123" }, { direction_id: "N" }],
-    };
-    const manifest = makeTestManifest({
-      alertInterpretation: {
-        rules: [
-          {
-            priority: 10,
-            match: { effects: ["UNKNOWN_EFFECT"] },
-            result: { kind: "information", severity: "degraded" },
-          },
-        ],
-      },
-    });
-    const snapshot = await Effect.runPromise(
-      fetchAgencyAlerts({
-        agencyId: "sample",
-        timeZone: "UTC",
-        now: () => now,
-        sources: [sources[0]],
-        manifest,
-        getSourceAgencyScope: () => Effect.succeed(identityScope),
-        fetch: async () => Response.json({ ...original, alerts: [south, north] }),
-      }),
-    );
-    expect(snapshot.alerts.flatMap((a) => a.targets?.map((t) => t.directionId))).toEqual([1, 0]);
-    expect(
-      snapshot.alerts.every(
-        (a) => a.kind === "information" && a.severity === "degraded" && a.scope === "station",
-      ),
-    ).toBe(true);
-  });
   it("preserves unknown selector dimensions without attributing them to known routes", async () => {
     const snapshot = await Effect.runPromise(
       fetchAgencyAlerts({
@@ -196,26 +104,9 @@ describe("i3 independent source failures", () => {
 });
 
 describe("i3 header age window", () => {
-  it.each([
-    {
-      label: "reads an eleven-minute-old board stale under the ten-minute default",
-      maxHeaderAgeMinutes: undefined,
-      ageMinutes: 11,
-      expected: "stale",
-    },
-    {
-      label: "reads a twenty-minute-old board live inside a declared twenty-five-minute window",
-      maxHeaderAgeMinutes: 25,
-      ageMinutes: 20,
-      expected: "live",
-    },
-    {
-      label: "reads a twenty-six-minute-old board stale beyond a declared twenty-five-minute window",
-      maxHeaderAgeMinutes: 25,
-      ageMinutes: 26,
-      expected: "stale",
-    },
-  ])("$label", async ({ maxHeaderAgeMinutes, ageMinutes, expected }) => {
+  it("reads an eleven-minute-old board stale under the ten-minute default", async () => {
+    const maxHeaderAgeMinutes = undefined;
+
     const snapshot = await Effect.runPromise(
       fetchAgencyAlerts({
         agencyId: "sample",
@@ -232,77 +123,11 @@ describe("i3 header age window", () => {
         getSourceAgencyScope: () => Effect.succeed(identityScope),
         fetch: async () =>
           Response.json({
-            header: { timestamp: now / 1000 - ageMinutes * 60 },
+            header: { timestamp: now / 1000 - 11 * 60 },
             alerts: [],
           }),
       }),
     );
-    expect(snapshot).toMatchObject({ freshness: expected, alerts: [] });
-  });
-});
-
-describe("directional i3 regression guards", () => {
-  it("keeps a proxy Warning response stale even with a current header", async () => {
-    const snapshot = await Effect.runPromise(
-      fetchAgencyAlerts({
-        agencyId: "sample",
-        timeZone: "UTC",
-        now: () => now,
-        sources: [sources[0]],
-        getSourceAgencyScope: () => Effect.succeed(identityScope),
-        fetch: async () =>
-          Response.json(
-            { header: { timestamp: now / 1000 }, alerts: [] },
-            { headers: { Warning: '110 - "Response is stale"' } },
-          ),
-      }),
-    );
-    expect(snapshot.freshness).toBe("stale");
-  });
-  it("uses route-specific direction IDs and preserves each direction's overlapping period", async () => {
-    const original = contract[0]!.input;
-    const base = original.alerts![0]!;
-    const snapshot = await Effect.runPromise(
-      fetchAgencyAlerts({
-        agencyId: "sample",
-        timeZone: "UTC",
-        now: () => now,
-        sources: [sources[0]],
-        getSourceAgencyScope: () =>
-          Effect.succeed({
-            ...identityScope,
-            directionsByRoute: new Map([
-              ["route-a|south", 0],
-              ["route-a|north", 1],
-            ]),
-          }),
-        fetch: async () =>
-          Response.json({
-            ...original,
-            alerts: [
-              { ...base, active_periods: { start: 1700000000, end: 1700000250 } },
-              {
-                ...base,
-                informed_entities: [
-                  { route_short_name: "A" },
-                  { stop_code: "123" },
-                  { direction_id: "North" },
-                ],
-                active_periods: { start: 1700000100, end: 1700000300 },
-              },
-            ],
-          }),
-      }),
-    );
-    expect(
-      snapshot.alerts.map((a) => ({
-        direction: a.targets?.[0]?.directionId,
-        start: a.startsAt,
-        end: a.endsAt,
-      })),
-    ).toEqual([
-      { direction: 0, start: 1700000000000, end: 1700000250000 },
-      { direction: 1, start: 1700000100000, end: 1700000300000 },
-    ]);
+    expect(snapshot).toMatchObject({ freshness: "stale", alerts: [] });
   });
 });

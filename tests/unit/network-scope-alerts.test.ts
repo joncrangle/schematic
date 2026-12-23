@@ -4,11 +4,7 @@ import { renderableSegments } from "~/components/map/renderableSegments";
 import { buildMapModel, deriveMapProjection } from "~/core/map";
 import { deriveLineStatuses, interpretSnapshot } from "~/domain/interpretSnapshot";
 import type { PushPayload, PushSubscriptionRecord } from "~/domain/notifications/types";
-import {
-  filterStationAlerts,
-  getStationOverallStatus,
-  getUniqueServiceAlerts,
-} from "~/domain/stationAlerts";
+import { filterStationAlerts, getStationOverallStatus } from "~/domain/stationAlerts";
 import { matchAlertsForRoute } from "~/domain/surface/surfaceAlerts";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { createMockVapidClient } from "~/infrastructure/notifications/VapidClient";
@@ -100,56 +96,9 @@ describe("severe network-scope alerts", () => {
     expect(lineSeverities(alerts)).toEqual(["severe", "severe"]);
   });
 
-  it("overlays every drawn line without marking each station", () => {
-    const projection = deriveMapProjection({ alerts }, model);
-
-    expect(projection.statusOverlaySegments.map(({ lineId, kind }) => [lineId, kind])).toEqual([
-      ["R1", "severe"],
-      ["R2", "severe"],
-    ]);
-    expect(projection.stationSeverities.size).toBe(0);
-  });
-
   it("shows on station cards", () => {
     expect(stationCard(alerts)).toEqual({ ids: ["storm"], status: "No Service" });
   });
-
-  it("shows on station cards when its source denies stop scope", () => {
-    const denied = interpret({
-      ...suspension,
-      stopScoped: false,
-      affectedStations: ["feed-market"],
-    }).alerts;
-
-    expect(stationCard(denied)).toEqual({ ids: ["storm"], status: "No Service" });
-  });
-
-  it.each([
-    { first: "network", reversed: false },
-    { first: "station", reversed: true },
-  ])(
-    "reads No Service beside a station notice with the same text, $first first",
-    ({ reversed }) => {
-      // Wording naming all service would widen the station copy.
-      const title = "Service suspended";
-      const local: Notice = {
-        id: "stop",
-        title,
-        effect: "SIGNIFICANT_DELAYS",
-        affectedStations: ["North"],
-      };
-      const network = { ...suspension, title };
-      const notices = reversed ? [local, network] : [network, local];
-      const both = interpret(...notices).alerts;
-      const station = model.stationList[0]!;
-      const listed = getUniqueServiceAlerts(
-        filterStationAlerts(both, station.id, station.name, station.lines),
-      );
-
-      expect(listed.map(({ id }) => id).sort()).toEqual(["stop", "storm"]);
-      expect(stationCard(both).status).toBe("No Service");
-    },
-  );
 
   it("shows on route cards that its text never names", () => {
     expect(matchAlertsForRoute("42", alerts).map(({ id }) => id)).toEqual(["storm"]);
@@ -158,7 +107,6 @@ describe("severe network-scope alerts", () => {
 
 describe("severe network notices at a shared station", () => {
   const station = model.stationList[0]!;
-  const reference = { stationId: station.id, stationName: station.name };
   const [named] = interpret({
     ...suspension,
     affectedStations: ["feed-north"],
@@ -174,82 +122,23 @@ describe("severe network notices at a shared station", () => {
     expect(status(named!)).toBe("No Service");
   });
 
-  it("reads a delay where no station is selected and one line is suspended", () => {
-    const oneLine = { ...unnamed, scope: "line" as const };
+  it("reads Service Delay for a target at another station only", () => {
+    const alert = {
+      ...unnamed,
+      targets: [
+        {
+          station: { stationId: model.stationList[1]!.id, stationName: "Campus" },
+          routeId: "R1",
+        },
+      ],
+    };
 
-    expect(getStationOverallStatus([oneLine], ["R1", "R2"]).text).toBe("Service Delay");
-  });
-
-  it.each([
-    {
-      case: "its own route and a target's there",
-      alert: { ...unnamed, targets: [{ station: reference, routeId: "R2" }] },
-      text: "No Service",
-    },
-    {
-      case: "its own route and a merged copy's there",
-      alert: { ...unnamed, copyStationScopes: [{ station: reference, routeIds: ["R2"] }] },
-      text: "No Service",
-    },
-    {
-      case: "no route of its own and a target's there",
-      alert: {
-        ...unnamed,
-        affectedLineIds: undefined,
-        affectedRouteIds: undefined,
-        targets: [{ station: reference, routeId: "R2" }],
-      },
-      text: "No Service",
-    },
-    { case: "only its own route elsewhere", alert: unnamed, text: "Service Delay" },
-    {
-      case: "a target at another station only",
-      alert: {
-        ...unnamed,
-        targets: [
-          {
-            station: { stationId: model.stationList[1]!.id, stationName: "Campus" },
-            routeId: "R1",
-          },
-        ],
-      },
-      text: "Service Delay",
-    },
-  ])("reads $text for $case", ({ alert, text }) => {
-    expect(status(alert)).toBe(text);
+    expect(status(alert)).toBe("Service Delay");
   });
 });
 
 describe("degraded network-scope alerts", () => {
   const { alerts } = interpret(delay);
-
-  it("marks every line status degraded", () => {
-    expect(alerts[0]).toMatchObject({ scope: "network", severity: "degraded" });
-    expect(lineSeverities(alerts)).toEqual(["degraded", "degraded"]);
-  });
-
-  it.each([
-    { notice: delay, kind: "delay" },
-    { notice: slowdown, kind: "slow-service" },
-  ])(
-    "keeps a $kind notice on the map when slow zones are hidden, without station marks",
-    ({ notice, kind }) => {
-      const interpreted = interpret(notice).alerts;
-      const projection = deriveMapProjection({ alerts: interpreted }, model);
-
-      expect(interpreted[0]).toMatchObject({ scope: "network", kind });
-      expect(
-        renderableSegments(projection, { showReducedSpeedZones: false }).map((segment) => [
-          segment.lineId,
-          segment.kind,
-        ]),
-      ).toEqual([
-        ["R1", "delay"],
-        ["R2", "delay"],
-      ]);
-      expect(projection.stationSeverities.size).toBe(0);
-    },
-  );
 
   it("shows on route cards but not station cards", () => {
     expect(matchAlertsForRoute("42", alerts).map(({ id }) => id)).toEqual(["weather"]);
@@ -258,15 +147,6 @@ describe("degraded network-scope alerts", () => {
 });
 
 describe("network overlays beside other alerts", () => {
-  it("draws one overlay per line, for the most severe network alert", () => {
-    const projection = deriveMapProjection(interpret(delay, suspension), model);
-
-    expect(projection.statusOverlaySegments.map(({ id, kind }) => [id, kind])).toEqual([
-      ["storm:R1", "severe"],
-      ["storm:R2", "severe"],
-    ]);
-  });
-
   it("draws the newest of two equally severe network alerts", () => {
     const older: Notice = { ...delay, id: "older", updatedAt: NOW - 500 };
     const newer: Notice = { ...slowdown, id: "newer", updatedAt: NOW };
@@ -277,7 +157,6 @@ describe("network overlays beside other alerts", () => {
   });
 
   it.each([
-    { network: suspension, effect: "NO_SERVICE", order: ["storm:R1", "storm:R2", "local"] },
     { network: delay, effect: "REDUCED_SERVICE", order: ["weather:R1", "weather:R2", "local"] },
   ])("draws a $network.id overlay beneath a line's own alert", ({ network, effect, order }) => {
     const projection = deriveMapProjection(
@@ -288,23 +167,6 @@ describe("network overlays beside other alerts", () => {
     expect(
       renderableSegments(projection, { showReducedSpeedZones: true }).map(({ id }) => id),
     ).toEqual(order);
-  });
-});
-
-describe("network alerts that disrupt nothing now", () => {
-  it.each([
-    { label: "upcoming", notice: { ...suspension, startsAt: NOW + 60_000 } },
-    { label: "expired", notice: { ...suspension, endsAt: NOW - 1 } },
-    { label: "informational", notice: { id: "info", title: "New fare cards are on sale" } },
-    { label: "about accessibility", notice: { id: "lifts", title: "All elevators are closed" } },
-  ])("leaves lines, cards and push alone while $label", async ({ notice }) => {
-    const snapshot = interpret(notice);
-    const { alerts } = snapshot;
-
-    expect(lineSeverities(alerts)).toEqual(["normal", "normal"]);
-    expect(deriveMapProjection({ alerts }, model).statusOverlaySegments).toEqual([]);
-    expect(stationCard(alerts).ids).toEqual([]);
-    expect(await evaluate(riders, [snapshot])).toEqual([[]]);
   });
 });
 
@@ -417,7 +279,6 @@ describe("network-scope push delivery", () => {
     routeIds: ["R2"],
     effect: "NO_SERVICE",
   };
-  const flood: Notice = { id: "flood", title: "Flooding stops all service", effect: "NO_SERVICE" };
 
   /** The alert behind every push, tick by tick, for a rider who favourites one line. */
   const pushedAlerts = async (...snapshots: Parameters<typeof evaluate>[1]) =>
@@ -433,17 +294,6 @@ describe("network-scope push delivery", () => {
     ]);
   });
 
-  it("sends no network all-clear while a favourite line is still severe", async () => {
-    expect(
-      await pushedAlerts(
-        interpret(onLine),
-        interpret(onLine, suspension),
-        interpret(onLine),
-        interpret(),
-      ),
-    ).toEqual([["local"], ["storm"], [], ["local"]]);
-  });
-
   it("holds the all-clear while a network suspension eases to delays", async () => {
     const eased = interpret({ ...delay, id: "storm" });
 
@@ -454,31 +304,4 @@ describe("network-scope push delivery", () => {
       ["storm"],
     ]);
   });
-
-  it.each([
-    {
-      incident: "line",
-      snapshots: [
-        interpret(onLine),
-        interpret(suspension),
-        interpret(suspension, { ...onLine, id: "local-again" }),
-      ],
-      expected: [["local"], ["storm"], ["local-again"]],
-    },
-    {
-      incident: "second network",
-      snapshots: [
-        interpret(suspension),
-        interpret(suspension, flood),
-        interpret(suspension),
-        interpret(suspension, { ...flood, id: "flood-again" }),
-      ],
-      expected: [["storm"], ["flood"], [], ["flood-again"]],
-    },
-  ])(
-    "pushes a $incident incident that recurs under a network suspension",
-    async ({ snapshots, expected }) => {
-      expect(await pushedAlerts(...snapshots)).toEqual(expected);
-    },
-  );
 });

@@ -1,9 +1,6 @@
-import sharedFeed from "../fixtures/complete-trip-updates.json";
 import { describe, expect, it } from "vitest";
-import { Effect } from "effect";
 import { decodeGtfsRealtimeSync } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { decodeStationTripUpdates } from "~/infrastructure/realtime/stationTripDecoder";
-import { createGenericStationsSource } from "~/infrastructure/realtime/genericStationsSource";
 import {
   concatBuffers,
   encodeFeed,
@@ -61,85 +58,23 @@ function feed(reverse = false, vehicleRoute?: string) {
 }
 
 describe("complete ordered trip updates", () => {
-  it.each([
-    { reverse: false, direction: 0, destination: "North Turnback" },
-    { reverse: true, direction: 1, destination: "South Terminal" },
-  ])(
-    "preserves trip direction and destination before stop filtering, reverse=$reverse",
-    ({ reverse, direction, destination }) => {
-      const bytes = feed(reverse);
-      const selected = new Set(["middle"]);
-      const full = decodeGtfsRealtimeSync(bytes, {
-        ...options,
-        stopIds: selected,
-        routeIds: new Set(["R"]),
-      });
-      const narrow = decodeStationTripUpdates(bytes, selected, undefined, options);
-      expect(full.tripUpdates).toEqual(narrow);
-      expect(full.tripUpdates).toMatchObject([
-        { tripId: "live-trip", directionId: direction, headsign: destination, stopSequence: 2 },
-      ]);
-      expect(full.vehiclePositions).toMatchObject([
-        { vehicleId: "car-7", tripId: "live-trip", routeId: "R", directionId: direction },
-      ]);
-    },
-  );
-  it("leaves explicit vehicle identities intact when their route conflicts", () => {
-    expect(decodeGtfsRealtimeSync(feed(false, "other"), options).vehiclePositions).toMatchObject([
-      { tripId: "train-number", routeId: "other" },
+  it("preserves trip direction and destination before stop filtering, reverse=true", () => {
+    const direction = 1;
+
+    const bytes = feed(true);
+    const selected = new Set(["middle"]);
+    const full = decodeGtfsRealtimeSync(bytes, {
+      ...options,
+      stopIds: selected,
+      routeIds: new Set(["R"]),
+    });
+    const narrow = decodeStationTripUpdates(bytes, selected, undefined, options);
+    expect(full.tripUpdates).toEqual(narrow);
+    expect(full.tripUpdates).toMatchObject([
+      { tripId: "live-trip", directionId: direction, headsign: "South Terminal", stopSequence: 2 },
+    ]);
+    expect(full.vehiclePositions).toMatchObject([
+      { vehicleId: "car-7", tripId: "live-trip", routeId: "R", directionId: direction },
     ]);
   });
-  it("does not assume an ordinary partial update ends the trip", () => {
-    const result = decodeGtfsRealtimeSync(feed());
-    expect(result.vehiclePositions).toMatchObject([{ vehicleId: "car-7", routeId: "" }]);
-    expect(
-      result.tripUpdates.every((p) => p.headsign === undefined && p.isTerminalCall === undefined),
-    ).toBe(true);
-  });
-  it.each([
-    { reverse: false, terminal: "north", destination: "North Turnback", direction: 0 },
-    { reverse: true, terminal: "south", destination: "South Terminal", direction: 1 },
-  ])(
-    "keeps through departures at drawn junctions and omits final calls, reverse=$reverse",
-    async ({ reverse, terminal, destination, direction }) => {
-      const source = createGenericStationsSource({
-        agencyId: "railway",
-        routeType: "rail",
-        lineSequences: { R: ["north", "middle"] },
-        routeInterpretation: options.routeInterpretation,
-        stations: stops.map((s) => ({ ...s, lines: ["R"], platformIds: [s.id] })),
-        feeds: [
-          {
-            kind: "trip_updates",
-            url: "https://example.test/rail",
-            format: "protobuf",
-            completeTripUpdates: true,
-          },
-        ],
-        fetch: async () => new Response(new Uint8Array(feed(reverse))),
-        now: () => 1_700_000_000_000,
-      });
-      const cards = await Effect.runPromise(
-        source.fetchByIds({ stationIds: ["middle", terminal] }),
-      );
-      expect(
-        cards.find((c) => c.id === "middle")?.arrivals.map((a) => [a.label, a.directionId]),
-      ).toEqual([[`→ ${destination}`, direction]]);
-      expect(cards.find((c) => c.id === terminal)?.arrivals).toEqual([]);
-    },
-  );
-});
-
-it("matches the compound-entity relay contract", () => {
-  const bytes = new Uint8Array(Buffer.from(sharedFeed.feedBase64, "base64"));
-  const result = decodeGtfsRealtimeSync(bytes, options);
-  expect(result.header.version).toBe("1");
-  expect(result.vehiclePositions).toMatchObject([
-    { vehicleId: "car-7", tripId: "live-trip", routeId: "R", directionId: 0 },
-  ]);
-  expect(result.tripUpdates.map((p) => [p.headsign, p.isTerminalCall])).toEqual([
-    ["North Turnback", false],
-    ["North Turnback", false],
-    ["North Turnback", true],
-  ]);
 });

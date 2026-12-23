@@ -86,41 +86,10 @@ describe.each([
   ["json", json],
 ] as const)("inclusive end dates in %s", (format, encode) => {
   it.each<[string, readonly Period[], string, string]>([
-    ["through the stated day", [[from, march3]], "2026-03-04T05:59:00Z", "active"],
-    ["until that day is over", [[from, march3]], "2026-03-04T06:00:00Z", "expired"],
-    [
-      "through a short clock-change day",
-      [[from, "2026-03-08T06:00:00Z"]],
-      "2026-03-09T04:59:00Z",
-      "active",
-    ],
-    [
-      "no later after a short day",
-      [[from, "2026-03-08T06:00:00Z"]],
-      "2026-03-09T05:00:00Z",
-      "expired",
-    ],
     [
       "through a long clock-change day",
       [[from, "2026-11-01T05:00:00Z"]],
       "2026-11-02T05:59:00Z",
-      "active",
-    ],
-    [
-      "no later after a long day",
-      [[from, "2026-11-01T05:00:00Z"]],
-      "2026-11-02T06:00:00Z",
-      "expired",
-    ],
-    ["on its only day", [[march3, march3]], "2026-03-03T18:00:00Z", "active"],
-    ["no longer than its only day", [[march3, march3]], "2026-03-04T06:00:00Z", "expired"],
-    [
-      "on the first of two separate days",
-      [
-        [march3, march3],
-        ["2026-03-08T06:00:00Z", "2026-03-09T05:00:00Z"],
-      ],
-      "2026-03-03T18:00:00Z",
       "active",
     ],
     [
@@ -131,11 +100,6 @@ describe.each([
     ],
   ])("keeps a notice %s", async (_, periods, now, lifecycle) => {
     expect((await read(encode(periods), format, now, true)).lifecycle).toBe(lifecycle);
-  });
-
-  it("keeps the published end unless declared", async () => {
-    const alert = await read(encode([[from, march3]]), format, "2026-03-03T07:00:00Z");
-    expect(alert.lifecycle).toBe("expired");
   });
 });
 

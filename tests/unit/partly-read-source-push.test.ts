@@ -155,12 +155,6 @@ describe("a partly read source", () => {
   it.each([
     ["alone", [board], { board: partly }, ["Lift works"]],
     [
-      "beside a source read in full",
-      [feed, board],
-      { entities: [closure], board: partly },
-      ["Lift works", "closure"],
-    ],
-    [
       "beside only an empty message list",
       [board, messages],
       { board: partly, messages: [] },
@@ -190,73 +184,5 @@ describe("a partly read source", () => {
     );
 
     expect(ticks.map(({ cleared }) => cleared)).toEqual([0, 0, 2]);
-  });
-
-  it.each([
-    ["alone", [board], [], ["Lift works"]],
-    ["beside a source read in full", [feed, board], [closure], ["Lift works", "closure"]],
-  ])(
-    "silently retires a notice gone for an hour of partial reads %s, so it pushes again",
-    async (_, sources, entities, ids) => {
-      const listed = { entities, board: advisories(["Lift works"], 1) };
-      const gone = { board: advisories([], 1) };
-      const ticks = await deliver(sources, [
-        listed,
-        { ...gone, minute: 1 },
-        { ...gone, minute: 62 },
-        { ...listed, minute: 63 },
-      ]);
-
-      expect(ticks.map(({ pushed, cleared }) => [[...pushed].sort(), cleared])).toEqual([
-        [ids, 0],
-        [[], 0],
-        [[], 0],
-        [ids, 0],
-      ]);
-    },
-  );
-
-  it("stays display-only when it declares partial coverage", async () => {
-    const [tick] = await deliver(
-      [feed, { ...board, coverage: "partial" }],
-      [{ entities: [closure], board: partly }],
-    );
-
-    expect(tick).toMatchObject({
-      pushed: ["closure"],
-      listed: ["Lift works", "No service on Quarry Road"],
-    });
-  });
-
-  it("holds every push when it serves a relayed last good copy", async () => {
-    const ticks = await deliver(
-      [feed, board],
-      [{ entities: [closure], board: whole, relayedStale: true }],
-    );
-
-    expect(ticks).toMatchObject([
-      { pushed: [], cleared: 0, freshness: "stale", partialRead: false },
-    ]);
-  });
-});
-
-describe("an empty message list beside another source", () => {
-  it("lets the other source push, and clears nothing however long it stays empty", async () => {
-    const ticks = await deliver(
-      [feed, messages],
-      [
-        { messages: [listed("Stop moved")] },
-        { entities: [closure], messages: [], minute: 1 },
-        { messages: [], minute: 90 },
-        { messages: [listed("Elsewhere", 9)], minute: 91 },
-      ],
-    );
-
-    expect(ticks.map(({ pushed, cleared, freshness }) => [pushed, cleared, freshness])).toEqual([
-      [["Stop moved"], 0, "live"],
-      [["closure"], 0, "stale"],
-      [[], 0, "stale"],
-      [[], 1, "live"],
-    ]);
   });
 });

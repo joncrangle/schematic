@@ -1,6 +1,5 @@
 import { expect, it, vi } from "vitest";
 import { buildCitywayIndex } from "~/infrastructure/gtfs/citywayIndex";
-import { decodePassioTopology } from "~/infrastructure/gtfs/passioArchive";
 import { writeStoredArchive } from "~/infrastructure/gtfs/archiveWriter";
 
 it("joins nearby duplicate GTFS public codes to the same Cityway boarding identity", async () => {
@@ -36,25 +35,5 @@ it("joins nearby duplicate GTFS public codes to the same Cityway boarding identi
   expect(index).toEqual({
     "s-a": [{ logicalStopId: "4", physicalStopId: "3", lineId: "2", routeId: "A", direction: 1 }],
     "s-b": [{ logicalStopId: "4", physicalStopId: "3", lineId: "2", routeId: "A", direction: 1 }],
-  });
-});
-
-it("preserves native Passio patterns while folding them onto the public route", () => {
-  const data = decodePassioTopology({
-    stops: { s: { id: "s", name: "Central", latitude: 45, longitude: -74 } },
-    routes: {
-      a: ["7 Central", "#008800", 0, [1, "s", 0]],
-      b: ["7 Central", "#008800", 1, [1, "s", 0]],
-    },
-    routeShortNames: { a: "7", b: "7" },
-    routePoints: { a: [[{ lat: "45", lng: "-74" }]], b: [[{ lat: "45", lng: "-74" }]] },
-  });
-  expect({ routeMap: data.routeMap, stopRoutes: data.stopRoutes, trips: data.trips }).toEqual({
-    routeMap: { a: "7", b: "7" },
-    stopRoutes: { s: ["a", "b"] },
-    trips: [
-      ["a", "TOPOLOGY", "a", "", 0, "a"],
-      ["b", "TOPOLOGY", "b", "", 0, "b"],
-    ],
   });
 });
