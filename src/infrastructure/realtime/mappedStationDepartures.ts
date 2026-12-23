@@ -64,6 +64,9 @@ function clockTime(clock: unknown, timeZone: string, now: number, date?: unknown
   if (!day) throw new Error("Invalid departure clock date");
   return parseWallClock(`${day} ${time}`, timeZone);
 }
+function epochSeconds(value: unknown): number {
+  return typeof value === "number" && value > 0 ? value * 1000 : NaN;
+}
 function mappedField(value: unknown, path: string | undefined): unknown {
   if (!path) return undefined;
   if (path === "$") return value;
@@ -245,24 +248,37 @@ export function decodeMappedStationDepartures(
             updatedAt !== undefined
             ? updatedAt + time * 1000
             : NaN
-          : mapping.timeFormat === "clock-12h"
-            ? clockTime(
-                rawTime,
-                mapping.timeZone!,
-                now,
-                mapping.dateField ? (mappedField(departure, mapping.dateField) ?? null) : undefined,
-              )
-            : typeof time === "string"
-              ? departureTime(
-                  time,
-                  mapping.timeZone,
-                  mapping.timeFormat === "local-time" ? now : undefined,
+          : mapping.timeFormat === "epoch-seconds"
+            ? epochSeconds(rawTime)
+            : mapping.timeFormat === "clock-12h"
+              ? clockTime(
+                  rawTime,
+                  mapping.timeZone!,
+                  now,
+                  mapping.dateField
+                    ? (mappedField(departure, mapping.dateField) ?? null)
+                    : undefined,
                 )
-              : NaN;
+              : typeof time === "string"
+                ? departureTime(
+                    time,
+                    mapping.timeZone,
+                    mapping.timeFormat === "local-time" ? now : undefined,
+                  )
+                : NaN;
       if (!Number.isFinite(predictedTime))
         throw new Error("Invalid absolute station departure timestamp");
-      const scheduledTime = scheduled ?? predictedTime;
-      const sign = trimmedString(mappedField(departure, mapping.headsignField)) ?? headsign;
+      const rawScheduled = mappedField(departure, mapping.scheduledTimeField);
+      const scheduledTime = !mapping.scheduledTimeField
+        ? predictedTime
+        : mapping.timeFormat === "epoch-seconds"
+          ? epochSeconds(rawScheduled)
+          : departureTime(
+              String(rawScheduled),
+              mapping.timeZone,
+              mapping.timeFormat === "local-time" ? now : undefined,
+            );
+      if (!Number.isFinite(scheduledTime)) throw new Error("Invalid scheduled departure timestamp");
       const departureHeadsign =
         sign && mapping.headsignPattern
           ? (new RegExp(mapping.headsignPattern, "u").exec(sign)?.[1] ?? sign)

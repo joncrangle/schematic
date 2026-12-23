@@ -106,6 +106,32 @@ describe("a board that publishes clock times without a date", () => {
   });
 });
 
+describe("a board that publishes epoch seconds", () => {
+  it("reads predicted and scheduled times and skips a timetable row", () => {
+    const at = Date.parse("2026-01-10T12:00:00Z");
+    const seconds = at / 1000;
+    const arrivals = decodeMappedStationDepartures(
+      [
+        { route: "R", predicted: seconds + 300, scheduled: seconds + 240 },
+        { route: "R", predicted: null, scheduled: seconds + 900 },
+      ],
+      "stop",
+      {
+        routesPath: "$",
+        routeIdField: "route",
+        departuresField: "$",
+        timeField: "predicted",
+        scheduledTimeField: "scheduled",
+        timeFormat: "epoch-seconds",
+        realtimePresenceField: "predicted",
+      },
+      undefined,
+      at,
+    );
+    expect(arrivals).toMatchObject([{ predictedTime: at + 300_000, delaySeconds: 60 }]);
+  });
+});
+
 describe("a board that needs its public page's token", () => {
   const row = { day: "2026-01-10T00:00:00", at: "12:05 pm", train: "P1", live: true };
   /** Answers only to the newest token, as the page's own server does. */
