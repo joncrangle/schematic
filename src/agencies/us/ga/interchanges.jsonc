@@ -19,5 +19,66 @@
         ]
       }
     ]
+  },
+  {
+    "id": "cobblinc-marta-rail-martaartscenter",
+    "endpoints": [
+      {
+        "agencyId": "cobblinc",
+        "stationName": "MARTA Arts Center",
+        "stationId": "arts-center",
+        "feedStopIds": [
+          "901789",
+          "920907"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Arts Center",
+        "stationId": "arts-center"
+      }
+    ],
+    "badgeOffsets": {
+      "cobblinc": {
+        "dx": 78.6,
+        "dy": 0
+      },
+      "marta-rail": {
+        "dx": -71,
+        "dy": -36,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "cobblinc-marta-rail-martaheholmes",
+    "endpoints": [
+      {
+        "agencyId": "cobblinc",
+        "stationName": "MARTA H.E. Holmes",
+        "stationId": "he-holmes",
+        "feedStopIds": [
+          "600023",
+          "600034",
+          "600038",
+          "901140"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Hamilton E. Holmes",
+        "stationId": "hamilton-e-holmes"
+      }
+    ],
+    "badgeOffsets": {
+      "cobblinc": {
+        "dx": 0,
+        "dy": 36
+      },
+      "marta-rail": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   }
 ]
