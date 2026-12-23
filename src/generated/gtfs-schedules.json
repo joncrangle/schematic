@@ -88,6 +88,30 @@
         ]
       }
     },
+    "apple-country": {
+      "sourceHash": "ef662f0459ead76fda6c96f6ad0ae2e1849995a66fe7662f61f27ad4db660dd0",
+      "serviceDates": {
+        "from": "20251120",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "2c122ebf5f87d5a5764299a5036546c87f6de5fe8df01412b05bacd8256eff06",
+          "bytes": 3107
+        }
+      ],
+      "routes": {
+        "1": [
+          0
+        ],
+        "2": [
+          0
+        ],
+        "3": [
+          0
+        ]
+      }
+    },
     "arlington-transit": {
       "sourceHash": "c91bd7eb395b3ad527c02523dd56d599f09a64184591fb7f5450d3c12b77a9ba",
       "serviceDates": {
@@ -2089,6 +2113,33 @@
         ]
       }
     },
+    "gatlinburg-trolley": {
+      "sourceHash": "7b42a930bcf6afd53e5e8acf4029fb1226844acbca973dc37445eb751779d240",
+      "serviceDates": {
+        "from": "20261120",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "5298a582ca60a3fae27bea08580b9479a70b65c6e25d806043fbb7d06ac4cd54",
+          "bytes": 8344
+        }
+      ],
+      "routes": {
+        "1": [
+          0
+        ],
+        "2": [
+          0
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          0
+        ]
+      }
+    },
     "goapex": {
       "sourceHash": "ba5c0a8460f83d5a5f4d1237edd85c301d33d2d3bd588dedd6711664bb986021",
       "serviceDates": {
@@ -2308,6 +2359,153 @@
         ]
       }
     },
+    "mta-flint": {
+      "sourceHash": "19dd998c6ebc69f0fff8feaed7582336faaf39c41509d9652c8d428125839f01",
+      "serviceDates": {
+        "from": "20261216",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "7aebe6f224cdef0d7e890697b090bbd8cafedf9e43ef2f2f477c804dfd2d03b6",
+          "bytes": 83850
+        }
+      ],
+      "routes": {
+        "1": [
+          0
+        ],
+        "2": [
+          0
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          0
+        ],
+        "5": [
+          0
+        ],
+        "7": [
+          0
+        ],
+        "8": [
+          0
+        ],
+        "9": [
+          0
+        ],
+        "10": [
+          0
+        ],
+        "11": [
+          0
+        ],
+        "12": [
+          0
+        ],
+        "13": [
+          0
+        ],
+        "14": [
+          0
+        ],
+        "15": [
+          0
+        ],
+        "502": [
+          0
+        ],
+        "504": [
+          0
+        ],
+        "505": [
+          0
+        ],
+        "3A": [
+          0
+        ],
+        "4-5": [
+          0
+        ],
+        "DAV": [
+          0
+        ]
+      }
+    },
+    "muskegon-area-transit": {
+      "sourceHash": "95120e3e5d817350c0984a5ad91407fe17e090ffa62f2af019bcf2a83fe0e9f6",
+      "serviceDates": {
+        "from": "20260908",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "be51fcab0d7a238b6617c80f4e655466bd26718888373f18edd526838a0c2baf",
+          "bytes": 11145
+        }
+      ],
+      "routes": {
+        "1": [
+          0
+        ],
+        "2": [
+          0
+        ],
+        "11": [
+          0
+        ],
+        "12": [
+          0
+        ],
+        "21": [
+          0
+        ],
+        "22": [
+          0
+        ],
+        "31": [
+          0
+        ]
+      }
+    },
+    "nyc-ferry": {
+      "sourceHash": "511b6b01e44d100caef296305d45fa720ad025923bc41ece916ec04d0b6a5a19",
+      "serviceDates": {
+        "from": "20261127",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "3bad9188201f2654f41798edcd0bc55738c5be633772f8b3b107d9cf3fcf8e49",
+          "bytes": 42208
+        }
+      ],
+      "routes": {
+        "AS": [
+          0
+        ],
+        "ER": [
+          0
+        ],
+        "RES": [
+          0
+        ],
+        "RS": [
+          0
+        ],
+        "RWS": [
+          0
+        ],
+        "SB": [
+          0
+        ],
+        "SG": [
+          0
+        ]
+      }
+    },
     "pasadena-transit": {
       "sourceHash": "69ef8cf369f3008241cdfeed12c202bc154186a0c186eb6cc9b04d1f84992577",
       "serviceDates": {
@@ -2373,6 +2571,42 @@
       ],
       "routes": {
         "PC": [
+          0
+        ]
+      }
+    },
+    "pigeon-forge-mass-transit": {
+      "sourceHash": "57ea7830fffc8003eabc631dddb24e0f56158b44f4cb1ceb31c4287ffbf4c0cb",
+      "serviceDates": {
+        "from": "20250820",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "edaddaf0b744aecebd373f94709b60c05b234d091b5f87fbbfd012a37d22d554",
+          "bytes": 14590
+        }
+      ],
+      "routes": {
+        "2": [
+          0
+        ],
+        "5": [
+          0
+        ],
+        "6": [
+          0
+        ],
+        "7": [
+          0
+        ],
+        "8": [
+          0
+        ],
+        "9": [
+          0
+        ],
+        "16": [
           0
         ]
       }
@@ -4731,6 +4965,105 @@
         ]
       }
     },
+    "valley-transit-walla-walla": {
+      "sourceHash": "657853152f6931dae79d569d742d1cbb4962702f6493520a481a07c858001bbb",
+      "serviceDates": {
+        "from": "20260511",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "c070159f7682def58908feca947aa1f1c64bb59582d0351fda9913e6aaca762b",
+          "bytes": 14368
+        }
+      ],
+      "routes": {
+        "1": [
+          0
+        ],
+        "2": [
+          0
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          0
+        ],
+        "5": [
+          0
+        ],
+        "6": [
+          0
+        ],
+        "7": [
+          0
+        ],
+        "8": [
+          0
+        ],
+        "9": [
+          0
+        ],
+        "15": [
+          0
+        ],
+        "300": [
+          0
+        ],
+        "310": [
+          0
+        ]
+      }
+    },
+    "wave-transit": {
+      "sourceHash": "17e393e1c4a11a567a06472e4e46ffcab62b981e4edb7e65fa4f02b55d057a91",
+      "serviceDates": {
+        "from": "20261211",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "4c7e30714395748cb4969d74042b662d262122c38e82f94cfb7ef0993f72a55a",
+          "bytes": 35226
+        }
+      ],
+      "routes": {
+        "101": [
+          0
+        ],
+        "105": [
+          0
+        ],
+        "106": [
+          0
+        ],
+        "107": [
+          0
+        ],
+        "108": [
+          0
+        ],
+        "109": [
+          0
+        ],
+        "201": [
+          0
+        ],
+        "205": [
+          0
+        ],
+        "206": [
+          0
+        ],
+        "210": [
+          0
+        ],
+        "712": [
+          0
+        ]
+      }
+    },
     "wego": {
       "sourceHash": "416639df0379dff563673835383e1cf3032d5d8dc11192a866ab486492c39ae6",
       "serviceDates": {
@@ -4889,6 +5222,48 @@
           0
         ],
         "daf1b256-7678-4e51-a20c-d2817c7c8846": [
+          0
+        ]
+      }
+    },
+    "yamhill-county-transit": {
+      "sourceHash": "e3a58cfdf9bf9eee9d079e6920dda1d9683b4864066a5486811629e235b0dc3a",
+      "serviceDates": {
+        "from": "20260822",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "e3e823ff3c9a653610517f839af6753f3a5972ef6602971c260e7d22a5a3debc",
+          "bytes": 14705
+        }
+      ],
+      "routes": {
+        "1": [
+          0
+        ],
+        "2": [
+          0
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          0
+        ],
+        "11": [
+          0
+        ],
+        "22": [
+          0
+        ],
+        "33": [
+          0
+        ],
+        "44": [
+          0
+        ],
+        "24S": [
           0
         ]
       }

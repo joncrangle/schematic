@@ -85,6 +85,7 @@ export const ScheduleCatalogSchema = Schema.Struct({
 export function readsStaticSchedules(feed: RealtimeFeedConfig): boolean {
   return (
     feed.kind === "connexionz" ||
+    feed.kind === "connexionz_boards" ||
     (feed.kind === "trip_updates" &&
       (feed.predictionTimeSource === "static-with-delay" ||
         feed.scheduleOnlyPredictions === "drop" ||
