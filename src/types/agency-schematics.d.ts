@@ -1,3 +1,10 @@
+declare module "virtual:agency-station-points" {
+  /** `[lat, lon]` of every indexed station per map-bearing agency id. */
+  export const agencyStationPoints: Readonly<
+    Record<string, readonly (readonly [number, number])[]>
+  >;
+}
+
 declare module "virtual:agency-schematics" {
   import type { AgencyLightIndex } from "~/agencies/lightIndex";
 

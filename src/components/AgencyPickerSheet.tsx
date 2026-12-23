@@ -198,6 +198,17 @@ function groupAgencyCount(group: AgencyGroup): number {
   );
 }
 
+type StationPoints = Readonly<Record<string, readonly (readonly [number, number])[]>>;
+const [stationPoints, setStationPoints] = createSignal<StationPoints>({});
+
+/** Loaded by the first open picker. Until then, or if it fails, no agency has a distance. */
+function loadStationPoints() {
+  void import("virtual:agency-station-points").then(
+    (module) => setStationPoints(() => module.agencyStationPoints),
+    () => undefined,
+  );
+}
+
 /**
  * Meters from the fix to the agency's nearest indexed station, or undefined
  * when there is nothing to measure against: no fix, or an agency whose
@@ -205,7 +216,7 @@ function groupAgencyCount(group: AgencyGroup): number {
  * made-up score, and callers order those agencies by another rule.
  */
 function nearestStationMeters(provider: BrowserAgency, fix: PickerFix): number | undefined {
-  const stations = provider.light?.stationPoints;
+  const stations = provider.light?.stationPoints ?? stationPoints()[provider.manifest.id];
   if (!fix || !stations || stations.length === 0) return undefined;
   let nearest = Number.POSITIVE_INFINITY;
   for (const [lat, lon] of stations) {
@@ -243,6 +254,7 @@ export function AgencyPickerSheet(props: AgencyPickerSheetProps): JSX.Element {
   );
 
   onSettled(() => {
+    loadStationPoints();
     const handlePointerDown = (event: PointerEvent) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
