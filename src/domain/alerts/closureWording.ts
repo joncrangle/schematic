@@ -117,9 +117,10 @@ function compile() {
     ),
     /** Advice, page furniture and moved stops, which state nothing about a closed day. */
     advice: new GatedPattern(
-      /trip|early closure|vanpools|questions|appeared first|patience|alerts|dialysis|noted above|own schedules|routes: \(all\)|our staff|we hope|upcoming holidays|holiday hours|fare-free|we wish|wishes|as follows|office hours|more information|hiring|all other holidays|holiday falls|relocating/iu,
+      /trip|adjusted|early closure|vanpools|questions|appeared first|patience|alerts|dialysis|noted above|own schedules|routes: \(all\)|our staff|we hope|upcoming holidays|holiday hours|fare-free|we wish|wishes|as follows|office hours|more information|hiring|all other holidays|holiday falls|relocating/iu,
       [
         String.raw`plan your trip`,
+        String.raw`(?:please be advised: )?due to the holidays, service will be (?:significantly )?adjusted`,
         String.raw`view (?:the )?early closure schedule`,
         String.raw`(?:customers|passengers|riders) are encouraged to plan their trips in advance(?: and allow extra travel time)?(?: during the holiday season)?`,
         String.raw`for (?:route )?schedules and trip planning, visit \S+(?: or (?:call|contact) [\d -]+(?:, ${WEEKDAY} to ${WEEKDAY}, [\d:]+ ?[ap]\.?m(?:\.? to [\d:]+ ?[ap]\.?m)?)?)?`,
@@ -175,12 +176,12 @@ function compile() {
       /^christmas eve and new year'?s eve (?<subject>.+?) will be on an? (?:reduced|modified|limited) schedule$/iu,
     /** One day whose service ends early, and the last buses and pickups listed after it. */
     earlyDay: new GatedPattern(
-      / service (?:ends|will end) early$/iu,
-      String.raw`^(?:holiday service hours: )?(?:on )?(?:${WEEKDAY},? )?${calendarDay},? service (?:ends|will end) early$`,
+      / service (?:(?:ends|will end) early$|at \d)/iu,
+      String.raw`^(?:(?:holiday service hours: )?(?:on )?(?:${WEEKDAY},? )?${calendarDay},? service (?:ends|will end) early|we will (?:be stopping|stop) service at ${clock} on (?:${WEEKDAY},? )?${calendarDay})$`,
       "iu",
     ),
     lastTrips:
-      /^(?:(?:, |,? and )?(?:the )?last (?:\p{L}+ )?(?:bus|pickup) (?:leaves (?:the )?(?:\p{L}+ ){1,4}at|is(?: at)?) \d{1,2}(?::\d{2})? ?[ap]\.?m)+$/iu,
+      /^(?:(?:, |,? and )?(?:the )?last (?:\p{L}+ )?(?:bus|pickup) (?:leaves (?:the )?(?:\p{L}+ ){1,4}at|is(?: at)?) \d{1,2}(?::\d{2})? ?[ap]\.?m)+$|^the last \p{L}+ is leaving (?:at )?\d{1,2}(?::\d{2})? ?[ap]\.?m and will depart from \p{L}+ at \d{1,2}(?::\d{2})? ?[ap]\.?m$/iu,
     /** What runs on the days just named. */
     operatingDetail:
       /^(?:- ?)?(?:we will be running the same hours as (?:mon|tues|wednes|thurs|fri|satur|sun)day(?:\.? we will be in operation from [\d:]+ ?[ap]\.?m\.? (?:until|to) [\d:]+ ?[ap]\.?m)?|there will be no [\p{L}\d]{1,4} service either day|routes operating: [\p{L}\d]{1,4}(?:(?:, and |,? and |, )[\p{L}\d]{1,4})*|bus service begins at [\d:]+ ?[ap]\.?m|last trips depart at [\d:]+ ?[ap]\.?m|paratransit service will operate during the same operating hours)$/iu,

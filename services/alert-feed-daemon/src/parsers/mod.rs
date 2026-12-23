@@ -7,6 +7,7 @@ pub mod current_advisory_accordion;
 pub mod dated_alert_paragraphs;
 pub mod elementor_accordion_notices;
 pub mod elementor_post_loop;
+mod etaspot_announcements;
 pub mod generic_json;
 pub mod ghd_news;
 pub mod gtfs_relay;
