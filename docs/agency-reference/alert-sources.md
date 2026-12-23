@@ -1626,8 +1626,9 @@ These run after decoding, for direct and daemon sources alike:
 
   Weekdays right after a named holiday take its dates, as in "stop running at 1:15 on Christmas Eve
   and we will be closed both Friday and Saturday". Under a title like "2026 Remaining Holiday
-  Closures", rows of a full date over the name of its day close each date. One row of any other kind
-  leaves the list unread.
+  Closures", rows of a full date over the name of its day close each date only when
+  **`closedHolidaysLabel`** declares the title's words, here "Holiday Closures". A city's page may list
+  its offices' closures the same way. One row of any other kind leaves the list unread.
 
   What stops may stand in brackets, as in "CLOSED (no fixed-route or Dial-A-Ride services)", when
   it names fixed routes, buses or transit. A bracket that names only another service leaves the

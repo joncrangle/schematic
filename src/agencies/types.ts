@@ -1840,7 +1840,8 @@ export const AlertInterpretationConfigSchema = Schema.Struct({
   separateServices: Schema.optional(NonEmptyStringArraySchema),
   /**
    * What heads the operator's list of holidays without service when the list doesn't say so itself,
-   * such as "Holidays". Declare it only when the operator says elsewhere that nothing runs.
+   * such as "Holidays" or "Holiday Closures". Declare it only when the operator says elsewhere
+   * that nothing runs.
    */
   closedHolidaysLabel: Schema.optional(NonBlankStringSchema),
   /** The lines in each area that the operator's notices name, such as "Hill Service: No Service". */

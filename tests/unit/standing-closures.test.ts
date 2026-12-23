@@ -755,6 +755,11 @@ describe("closed days, however they are written", () => {
       ["2026-12-25", "2026-12-26", "2027-01-01", "2027-01-02"],
     ],
     [
+      "a loss that lists what it includes",
+      "Fictional Area Transit (FAT) will observe the following service schedule for the Christmas holiday:\nChristmas Eve \u2013 Thursday, December 24, 2026\nRegularly scheduled transit service on all routes.\nFare-free service all day on Route 9 and RIDE.\nChristmas Day \u2013 Friday, December 25, 2026\nNo transit service will be provided, including Route 9 and RIDE.\nFAT wishes everyone a Merry Christmas and a safe and happy holiday season!",
+      ["2026-12-25"],
+    ],
+    [
       "a labelled list with the day after a holiday",
       "Holiday Schedules: FAT does not operate on the following holidays: New Year's Day, Martin Luther King Jr. Day, Memorial Day, Thanksgiving Day and the day after Thanksgiving, and Christmas Day.",
       ["2026-12-25", "2027-01-01"],
@@ -786,30 +791,33 @@ describe("closed days, however they are written", () => {
   const cards =
     "Thursday, December 24th, 2026\nChristmas Eve Day\nFriday, December 25th, 2026\nChristmas Day";
 
-  it("reads dates over their names under a heading of holiday closures", () => {
-    expect(closed(cards, "2026 Remaining Holiday Closures")).toEqual(["2026-12-24", "2026-12-25"]);
+  const labelled = (label: string) => ({
+    ...agency,
+    alertInterpretation: { ...interpretation, closedHolidaysLabel: label },
+  });
+
+  it.each([
+    ["2026 Remaining Holiday Closures", cards, ["2026-12-24", "2026-12-25"]],
+    ["2027 Holiday Closures", cards, []],
+    ["2026 Holiday Closures", cards.replace("Friday", "Saturday"), []],
+    ["2026 Holiday Closures", cards.replace("Christmas Eve Day", "Limited service"), []],
+  ])("reads dates over their names under the declared label in %s", (title, text, days) => {
+    expect(seasonClosures(title, text, labelled("Holiday Closures")).map(([day]) => day)).toEqual(
+      days,
+    );
+    // A city's page may list its offices' closures in the same layout.
+    expect(closed(text, title)).toEqual([]);
   });
 
   it("reads a bare list of holidays as closed only for an agency that declares its label", () => {
     const holidays =
       "Holidays: New Years Eve, New Year\u2019s Day, Memorial Day, Thanksgiving, Thanksgiving Friday and Christmas Day and Eve.";
     expect(closed("[Details](https://example.test/)", holidays)).toEqual([]);
-    const labelled = {
-      ...agency,
-      alertInterpretation: { ...interpretation, closedHolidaysLabel: "Holidays" },
-    };
     expect(
-      seasonClosures(holidays, "[Details](https://example.test/)", labelled).map(([day]) => day),
+      seasonClosures(holidays, "[Details](https://example.test/)", labelled("Holidays")).map(
+        ([day]) => day,
+      ),
     ).toEqual(["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"]);
-  });
-
-  it.each([
-    ["Holiday Office Closures", cards],
-    ["2027 Holiday Closures", cards],
-    ["2026 Holiday Closures", cards.replace("Friday", "Saturday")],
-    ["2026 Holiday Closures", cards.replace("Christmas Eve Day", "Limited service")],
-  ])("closes nothing for %s over other rows", (title, text) => {
-    expect(closed(text, title)).toEqual([]);
   });
 
   it.each([
@@ -821,6 +829,7 @@ describe("closed days, however they are written", () => {
     "Regular schedule will run through Friday, 01/08/2027. FAT will be closed 12/25/2026.",
     "Affected Routes:\n9\nThere is no service on 12/25/2026.",
     "Dec. 25: No RIDE service.",
+    "Christmas Day \u2013 Friday, December 25, 2026\nNo transit service will be provided, including Route 9 but not Route 1.",
     "Buses will stop running at 1:15 on Christmas Eve and we will be closed both Saturday and Sunday.",
     "Buses will stop running at 1:15 on Christmas Eve and our office will be closed both Friday and Saturday.",
     "Thursday, December 24, 2026, Christmas Day\n- No FAT services",

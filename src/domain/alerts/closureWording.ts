@@ -122,6 +122,8 @@ function compile() {
         String.raw`we hope the same for you`,
         String.raw`due to the upcoming holidays,? we have (?:two|three|four) stats`,
         String.raw`transit holiday hours:`,
+        String.raw`(?:on ${day}, )?fare-free service all day(?: on [\p{L}\d ,-]+)?`,
+        String.raw`[\p{L} ]+ wishes everyone a [\p{L} ]+`,
         String.raw`the schedule is as follows:`,
         String.raw`regular office hours will resume on [\p{L}\d ,:.]+`,
         String.raw`(?!.*\b(?:run|running|operat\w+|open|resum\w+|clos\w+|suspend\w*|cancel\w*)\b)more information (?:on|about) [\p{L} ]+ is available at .+`,
@@ -140,7 +142,7 @@ function compile() {
     announcement: new RegExp(
       [
         String.raw`^please be advised of the following changes to (?<subject1>.+?) services? during the holiday season:?$`,
-        String.raw`^(?:(?:please be advised that,? )?due to (?:the )?(?:holiday season|christmas and new year'?s holidays),? )?(?:the )?(?<subject3>.+?) will (?:be operating|operate) on the following schedule:$`,
+        String.raw`^(?:(?:please be advised that,? )?due to (?:the )?(?:holiday season|christmas and new year'?s holidays),? )?(?:the )?(?<subject3>.+?) will (?:be operating on|operate on|observe) the following (?:service )?schedule(?: for the (?:christmas|new year's|thanksgiving) holiday)?:$`,
         String.raw`^(?<subject2>.+?)'s? schedules will be modified from ${calendarDay},? until ${calendarDay},? in celebration of the holiday season$`,
         String.raw`^(?<subject4>[^,.]+?)(?:, operated by [^,.]+,)? announces (?:their|its) (?:${FIXED_HOLIDAY}|christmas|new year's|and|holiday| )+ schedule$`,
       ].join("|"),
@@ -320,7 +322,12 @@ const withoutDeskNote = (words: string) =>
 const plainLoss = (sentence: string) =>
   sentence
     .replace(/\bwill not be in service\b/iu, "will not operate")
-    .replace(/ due to the holiday(?=[.!]?$)/iu, "");
+    .replace(/ due to the holiday(?=[.!]?$)/iu, "")
+    // What a loss of everything includes only repeats it.
+    .replace(
+      /^no (?<kind>(?:bus |transit )?services?) will be provided(?:,? including (?:(?!\b(?:but|except\w*|excluding|not|only|unless|until|after|before|from)\b)[^.;:])+)?(?=[.!]?$)/iu,
+      "There will be no $<kind>",
+    );
 
 function plainSentence(sentence: string): string {
   const { shortLoss, dueTo, weekdayFirst, officesToo, serviceFrom } = plainWording();
@@ -646,7 +653,7 @@ export function listedHolidays(
 function compileLists() {
   return {
     holidayHeading:
-      /^(?:(?<subject>.{1,60}?) )??(?<what>(?:(?:bus|transit) )?services?) (?:(?:is|are|will be) not (?:provided|available|offered)|will not be (?:provided|available|offered)|(?:(?:is|are|will be) )?closed?)(?: on)?(?: the day of)? the following holidays:$/iu,
+      /^(?:(?<subject>.{1,60}?) )??(?<what>(?:(?:bus|transit) )?services?) (?:(?:is|are|will be) not (?:provided|available|offered)|will not be (?:provided|available|offered)|(?:(?:is|are|will be) )?closed?)(?: on)?(?: the day of)? (?:the following|these) holidays:$/iu,
     /** An opening remark on the days service usually runs, which holidays are the exceptions to. */
     usualHours: new RegExp(
       String.raw`^(?:[\p{L}&' -]{1,60} runs ${WEEKDAY} (?:through|to) ${WEEKDAY}(?: with modified weekend service)?|please refer to the maps and schedules page for the exact hours of service on each route)$`,
@@ -1199,12 +1206,16 @@ export function withoutWasteLines(text: string): string {
 }
 
 /**
- * Dates a list headed only "2026 Remaining Holiday Closures", whose rows are each a full date over
- * the name of its day. Undefined when any line is something else.
+ * Dates a list titled with the label its agency declares, as "2026 Remaining Holiday Closures", whose
+ * rows are each a full date over the name of its day. Undefined when any line is something else.
  */
-export function closureCards(title: string, text: string): string | undefined {
-  const heading = /^(?:(?<year>\d{4}) )?(?:remaining )?holiday closures?$/iu.exec(title)?.groups;
-  if (!heading) return undefined;
+export function closureCards(
+  title: string,
+  text: string,
+  label: string | undefined,
+): string | undefined {
+  const heading = /^(?:(?<year>\d{4}) )?(?:remaining )?(?<label>.+)$/iu.exec(title)?.groups;
+  if (!label || key(heading?.label) !== key(label)) return undefined;
   const lines = text
     .split(/\r?\n/u)
     .map((line) => plain(line).replace(/[\u2018\u2019]/gu, "'"))
@@ -1218,7 +1229,7 @@ export function closureCards(title: string, text: string): string | undefined {
     const name = lines[index + 1]?.replace(/(?<=\beve) day$/iu, "") ?? "";
     return day &&
       fallsOn(weekday!, day) &&
-      (heading.year ?? year) === year &&
+      (heading!.year ?? year) === year &&
       /^(?!.*\b(?:open|service|schedule|regular|limited|reduced|office|offices)\b)[\p{L}' .]+$/iu.test(
         name,
       ) &&

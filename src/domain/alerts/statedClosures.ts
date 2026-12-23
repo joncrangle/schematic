@@ -496,7 +496,7 @@ function holidayClosures(title: string, text: string, agency: Agency, now: numbe
     isTitleRead ||
     isHolidayLabel(title) ||
     key(text).startsWith(key(title.replace(/\s*(?:\u2026|\.{3})$/u, ""))) ||
-    /\bthe following holidays:$/iu.test(title);
+    /\b(?:the following|these) holidays:$/iu.test(title);
   const listed =
     (isTitleRead ? closedHolidays(text, now, country) : undefined) ??
     (isOwnTitle ? listedHolidays(title, text, now, country) : undefined);
@@ -821,7 +821,7 @@ function saysNothingOfService(sentence: string, agency: Agency): boolean {
   // "Metro and its offices" also closes what runs, so only the name itself may own them.
   if (owner !== undefined) return !owner || isOwnName(owner.trim().replace(/'s?$/u, ""), agency);
   const announcer = announcement.exec(bare)?.groups?.subject ?? announcedAgency(sentence);
-  if (announcer !== undefined) return isOwnName(announcer, agency);
+  if (announcer !== undefined) return isOwnName(announcer.replace(/ \(\p{Lu}+\)$/u, ""), agency);
   const listed = routesCaption
     .exec(bare)
     ?.groups?.routes?.toUpperCase()
@@ -1083,11 +1083,16 @@ function sentenceClosures(
     return days.length === split.length && isInOrder ? split : [sentence];
   };
   // A title that says more than the text is read as another sentence.
-  const title = plain(withoutEmoji(alert.title).replace(/ ?\/ ?alerta de servicio\b/iu, ""));
+  const title = plain(
+    withoutEmoji(alert.title).replace(
+      / ?\/ ?alerta de servicio\b| (?:&|and) fare-free (?:travel|service|rides)$/iu,
+      "",
+    ),
+  );
   const calendar =
     closingCalendar(title, text) ??
     holidayClosures(title, text, agency, now) ??
-    closureCards(withoutOwnName(title, agency), text);
+    closureCards(title, text, agency.alertInterpretation?.closedHolidaysLabel);
   const scheduled = compiled!.holidaySchedules.exec(title)?.groups?.subject;
   const unnamedTitle = withoutClosureNames(title, agency);
   const isTitleRead =
