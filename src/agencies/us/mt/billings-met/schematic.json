@@ -1,0 +1,852 @@
+{
+  "viewBoxWidth": 1560,
+  "viewBoxHeight": 920,
+  "lines": [
+    {
+      "id": "3",
+      "name": "Crosstown",
+      "color": "#6CB3A1",
+      "points": [
+        {
+          "x": 1000,
+          "y": 460
+        },
+        {
+          "x": 1000,
+          "y": 280
+        },
+        {
+          "x": 960,
+          "y": 240
+        },
+        {
+          "x": 640,
+          "y": 240
+        },
+        {
+          "x": 560,
+          "y": 320
+        },
+        {
+          "x": 560,
+          "y": 580
+        },
+        {
+          "x": 480,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "Downtown Circulator",
+      "color": "#00ACFF",
+      "points": [
+        {
+          "x": 1000,
+          "y": 460
+        },
+        {
+          "x": 1000,
+          "y": 280
+        },
+        {
+          "x": 880,
+          "y": 280
+        },
+        {
+          "x": 880,
+          "y": 340
+        },
+        {
+          "x": 1000,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Grand",
+      "color": "#FFB901",
+      "points": [
+        {
+          "x": 1000,
+          "y": 460
+        },
+        {
+          "x": 180,
+          "y": 460
+        },
+        {
+          "x": 120,
+          "y": 520
+        },
+        {
+          "x": 120,
+          "y": 600
+        },
+        {
+          "x": 180,
+          "y": 660
+        },
+        {
+          "x": 480,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Broadwater",
+      "color": "#FE7BFF",
+      "points": [
+        {
+          "x": 1000,
+          "y": 460
+        },
+        {
+          "x": 920,
+          "y": 540
+        },
+        {
+          "x": 440,
+          "y": 540
+        },
+        {
+          "x": 400,
+          "y": 580
+        },
+        {
+          "x": 480,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Central South",
+      "color": "#00FE00",
+      "points": [
+        {
+          "x": 1000,
+          "y": 460
+        },
+        {
+          "x": 1000,
+          "y": 700
+        },
+        {
+          "x": 920,
+          "y": 780
+        },
+        {
+          "x": 860,
+          "y": 780
+        },
+        {
+          "x": 740,
+          "y": 660
+        },
+        {
+          "x": 480,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "King Ave West",
+      "color": "#D48984",
+      "points": [
+        {
+          "x": 480,
+          "y": 660
+        },
+        {
+          "x": 480,
+          "y": 780
+        },
+        {
+          "x": 440,
+          "y": 820
+        },
+        {
+          "x": 200,
+          "y": 820
+        },
+        {
+          "x": 160,
+          "y": 780
+        },
+        {
+          "x": 160,
+          "y": 760
+        },
+        {
+          "x": 200,
+          "y": 720
+        },
+        {
+          "x": 420,
+          "y": 720
+        },
+        {
+          "x": 480,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "Heights to Downtown",
+      "color": "#A1CAEA",
+      "points": [
+        {
+          "x": 1000,
+          "y": 460
+        },
+        {
+          "x": 1180,
+          "y": 280
+        },
+        {
+          "x": 1300,
+          "y": 160
+        },
+        {
+          "x": 1300,
+          "y": 120
+        },
+        {
+          "x": 1180,
+          "y": 120
+        },
+        {
+          "x": 1180,
+          "y": 280
+        },
+        {
+          "x": 1000,
+          "y": 460
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown",
+      "name": "Downtown Transfer Center",
+      "x": 1000,
+      "y": 460,
+      "lines": ["1", "3", "5", "7", "9", "16"],
+      "label": {
+        "x": 1032,
+        "y": 468,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "stewart-park",
+      "name": "Stewart Park Transfer Center",
+      "x": 480,
+      "y": 660,
+      "lines": ["3", "5", "7", "9", "13"],
+      "label": {
+        "x": 506,
+        "y": 700,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "msu-billings",
+      "name": "MSU Billings",
+      "x": 1000,
+      "y": 280,
+      "lines": ["1", "3"],
+      "label": {
+        "x": 1026,
+        "y": 276,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "30th-9th",
+      "name": "N 30th St & 9th Ave N",
+      "x": 880,
+      "y": 310,
+      "lines": ["1"],
+      "label": {
+        "x": 856,
+        "y": 317,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "rimrock-virginia",
+      "name": "Rimrock Rd & Virginia Ln",
+      "x": 780,
+      "y": 240,
+      "lines": ["3"],
+      "label": {
+        "x": 780,
+        "y": 212,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "15th-avenue-d",
+      "name": "15th St W & Avenue D",
+      "x": 560,
+      "y": 370,
+      "lines": ["3"],
+      "label": {
+        "x": 534,
+        "y": 377,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "grand-virginia",
+      "name": "Grand Ave & Virginia Ln",
+      "x": 840,
+      "y": 460,
+      "lines": ["5"],
+      "label": {
+        "x": 820,
+        "y": 432,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "grand-17th",
+      "name": "Grand Ave & 17th St W",
+      "x": 660,
+      "y": 460,
+      "lines": ["5"],
+      "label": {
+        "x": 680,
+        "y": 498,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "zimmerman-grand",
+      "name": "Zimmerman Trl & Grand Ave",
+      "x": 220,
+      "y": 460,
+      "lines": ["5"],
+      "label": {
+        "x": 220,
+        "y": 432,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "broadwater-5th",
+      "name": "Broadwater Ave & 5th St W",
+      "x": 820,
+      "y": 540,
+      "lines": ["7"],
+      "label": {
+        "x": 820,
+        "y": 578,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "broadwater-24th",
+      "name": "Broadwater Ave & 24th St W",
+      "x": 460,
+      "y": 540,
+      "lines": ["7"],
+      "label": {
+        "x": 440,
+        "y": 512,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "central-36th",
+      "name": "Central Ave & 36th St W",
+      "x": 400,
+      "y": 580,
+      "lines": ["7"],
+      "label": {
+        "x": 376,
+        "y": 587,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "state-washington",
+      "name": "State Ave & Washington St",
+      "x": 1000,
+      "y": 600,
+      "lines": ["9"],
+      "label": {
+        "x": 1026,
+        "y": 607,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "king-orchard",
+      "name": "King Ave E & Orchard Ln",
+      "x": 890,
+      "y": 780,
+      "lines": ["9"],
+      "label": {
+        "x": 890,
+        "y": 818,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "central-6th",
+      "name": "Central Ave & 6th St W",
+      "x": 700,
+      "y": 660,
+      "lines": ["9"],
+      "label": {
+        "x": 700,
+        "y": 632,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "24th-king",
+      "name": "24th St W & King Ave W",
+      "x": 480,
+      "y": 780,
+      "lines": ["13"],
+      "label": {
+        "x": 506,
+        "y": 790,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "king-st-mary",
+      "name": "King Ave W & St Mary Way",
+      "x": 280,
+      "y": 820,
+      "lines": ["13"],
+      "label": {
+        "x": 280,
+        "y": 858,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "central-38th",
+      "name": "Central Ave & 38th St W",
+      "x": 240,
+      "y": 720,
+      "lines": ["13"],
+      "label": {
+        "x": 270,
+        "y": 756,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "n-18th",
+      "name": "N 18th St & 4th Ave N",
+      "x": 1090,
+      "y": 370,
+      "lines": ["16"],
+      "label": {
+        "x": 1116,
+        "y": 382,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-airport",
+      "name": "Main St & Airport Rd",
+      "x": 1180,
+      "y": 280,
+      "lines": ["16"],
+      "label": {
+        "x": 1206,
+        "y": 292,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wicks-walmart",
+      "name": "Wicks Ln & Walmart",
+      "x": 1300,
+      "y": 140,
+      "lines": ["16"],
+      "label": {
+        "x": 1326,
+        "y": 147,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lake-elmo-milton",
+      "name": "Lake Elmo Dr & Milton Rd",
+      "x": 1180,
+      "y": 200,
+      "lines": ["16"],
+      "label": {
+        "x": 1156,
+        "y": 207,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "3": ["downtown", "msu-billings", "rimrock-virginia", "15th-avenue-d", "stewart-park"],
+    "1": ["downtown", "msu-billings", "30th-9th"],
+    "5": ["downtown", "grand-virginia", "grand-17th", "zimmerman-grand", "stewart-park"],
+    "7": ["downtown", "broadwater-5th", "broadwater-24th", "central-36th", "stewart-park"],
+    "9": ["downtown", "state-washington", "king-orchard", "central-6th", "stewart-park"],
+    "13": ["stewart-park", "24th-king", "king-st-mary", "central-38th"],
+    "16": ["downtown", "n-18th", "main-airport", "wicks-walmart", "lake-elmo-milton"]
+  },
+  "stationAliases": {
+    "id:155737": "downtown",
+    "id:152081": "stewart-park",
+    "id:155874": "msu-billings",
+    "id:155819": "msu-billings",
+    "id:155807": "msu-billings",
+    "id:155806": "msu-billings",
+    "id:155865": "30th-9th",
+    "id:155821": "rimrock-virginia",
+    "id:155805": "rimrock-virginia",
+    "id:155827": "15th-avenue-d",
+    "id:155798": "15th-avenue-d",
+    "id:155943": "grand-virginia",
+    "id:155936": "grand-virginia",
+    "id:155950": "grand-17th",
+    "id:155929": "grand-17th",
+    "id:155958": "zimmerman-grand",
+    "id:155921": "zimmerman-grand",
+    "id:156019": "broadwater-5th",
+    "id:156007": "broadwater-5th",
+    "id:156027": "broadwater-24th",
+    "id:156000": "broadwater-24th",
+    "id:156034": "central-36th",
+    "id:155993": "central-36th",
+    "id:156072": "state-washington",
+    "id:156061": "state-washington",
+    "id:155913": "king-orchard",
+    "id:156053": "king-orchard",
+    "id:156084": "central-6th",
+    "id:156047": "central-6th",
+    "id:155852": "24th-king",
+    "id:155838": "king-st-mary",
+    "id:155844": "central-38th",
+    "id:155971": "n-18th",
+    "id:155966": "n-18th",
+    "id:155974": "main-airport",
+    "id:155964": "main-airport",
+    "id:155983": "wicks-walmart",
+    "id:155961": "lake-elmo-milton"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 935,
+      "y": 345,
+      "color": "#00ACFF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 660,
+      "y": 202,
+      "color": "#6CB3A1",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 400,
+      "y": 428,
+      "color": "#FFB901",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 640,
+      "y": 572,
+      "color": "#FE7BFF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 610,
+      "y": 628,
+      "color": "#00FE00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "13",
+      "num": "13",
+      "x": 390,
+      "y": 788,
+      "color": "#D48984",
+      "textColor": "#000000"
+    },
+    {
+      "line": "16",
+      "num": "16",
+      "x": 1045,
+      "y": 370,
+      "color": "#A1CAEA",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1540,
+      "minY": 60,
+      "maxY": 890
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -108.58203,
+    "refLonEast": -108.50389,
+    "refXWest": 480,
+    "refXEast": 1000,
+    "refLatNorth": 45.78492,
+    "refLatSouth": 45.75545,
+    "refYNorth": 460,
+    "refYSouth": 780
+  },
+  "stationIndex": [
+    {
+      "id": "15th-avenue-d",
+      "schematicId": "15th-avenue-d",
+      "name": "15th St W & Avenue D",
+      "lat": 45.787117868,
+      "lon": -108.553689392,
+      "lines": ["3"],
+      "platformIds": ["155798", "155827"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "155852",
+      "schematicId": "24th-king",
+      "name": "24th St W & King Ave W",
+      "lat": 45.755340389,
+      "lon": -108.57647819,
+      "lines": ["13"],
+      "platformIds": ["155852"],
+      "departureRouteIds": ["13"]
+    },
+    {
+      "id": "broadwater-24th",
+      "schematicId": "broadwater-24th",
+      "name": "Broadwater Ave & 24th St W",
+      "lat": 45.776905532,
+      "lon": -108.576532398,
+      "lines": ["7"],
+      "platformIds": ["156000", "156027"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "broadwater-5th",
+      "schematicId": "broadwater-5th",
+      "name": "Broadwater Ave & 5th St W",
+      "lat": 45.777063905,
+      "lon": -108.528148876,
+      "lines": ["7"],
+      "platformIds": ["156007", "156019"],
+      "departureRouteIds": ["19", "7"]
+    },
+    {
+      "id": "central-36th",
+      "schematicId": "central-36th",
+      "name": "Central Ave & 36th St W",
+      "lat": 45.769121506,
+      "lon": -108.607088265,
+      "lines": ["7"],
+      "platformIds": ["155993", "156034"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "155844",
+      "schematicId": "central-38th",
+      "name": "Central Ave & 38th St W",
+      "lat": 45.76947047,
+      "lon": -108.611320535,
+      "lines": ["13"],
+      "platformIds": ["155844"],
+      "departureRouteIds": ["13"]
+    },
+    {
+      "id": "central-6th",
+      "schematicId": "central-6th",
+      "name": "Central Ave & 6th St W",
+      "lat": 45.769777264,
+      "lon": -108.530765312,
+      "lines": ["9"],
+      "platformIds": ["156047", "156084"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "155737",
+      "schematicId": "downtown",
+      "name": "Downtown Transfer Center",
+      "lat": 45.784908054516,
+      "lon": -108.503874987418,
+      "lines": ["1", "16", "3", "5", "7", "9"],
+      "platformIds": ["155737"],
+      "departureRouteIds": ["1", "10", "16", "19", "3", "5", "7", "9"]
+    },
+    {
+      "id": "grand-17th",
+      "schematicId": "grand-17th",
+      "name": "Grand Ave & 17th St W",
+      "lat": 45.784028,
+      "lon": -108.559142,
+      "lines": ["5"],
+      "platformIds": ["155929", "155950"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "grand-virginia",
+      "schematicId": "grand-virginia",
+      "name": "Grand Ave & Virginia Ln",
+      "lat": 45.783935813,
+      "lon": -108.528181383,
+      "lines": ["5"],
+      "platformIds": ["155936", "155943"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "king-orchard",
+      "schematicId": "king-orchard",
+      "name": "King Ave E & Orchard Ln",
+      "lat": 45.755418142,
+      "lon": -108.525181233,
+      "lines": ["9"],
+      "platformIds": ["155913", "156053"],
+      "departureRouteIds": ["10", "9"]
+    },
+    {
+      "id": "155838",
+      "schematicId": "king-st-mary",
+      "name": "King Ave W & St Mary Way",
+      "lat": 45.755275186,
+      "lon": -108.622206753,
+      "lines": ["13"],
+      "platformIds": ["155838"],
+      "departureRouteIds": ["13"]
+    },
+    {
+      "id": "155961",
+      "schematicId": "lake-elmo-milton",
+      "name": "Lake Elmo Dr & Milton Rd",
+      "lat": 45.815120119,
+      "lon": -108.476354396,
+      "lines": ["16"],
+      "platformIds": ["155961"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "main-airport",
+      "schematicId": "main-airport",
+      "name": "Main St & Airport Rd",
+      "lat": 45.80425,
+      "lon": -108.477335,
+      "lines": ["16"],
+      "platformIds": ["155964", "155974"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "msu-billings",
+      "schematicId": "msu-billings",
+      "name": "MSU Billings",
+      "lat": 45.797183638,
+      "lon": -108.519034313,
+      "lines": ["1", "3"],
+      "platformIds": ["155806", "155807", "155819", "155874"],
+      "departureRouteIds": ["1", "3"]
+    },
+    {
+      "id": "n-18th",
+      "schematicId": "n-18th",
+      "name": "N 18th St & 4th Ave N",
+      "lat": 45.792446815,
+      "lon": -108.49769751,
+      "lines": ["16"],
+      "platformIds": ["155966", "155971"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "155865",
+      "schematicId": "30th-9th",
+      "name": "N 30th St & 9th Ave N",
+      "lat": 45.787851693,
+      "lon": -108.515216313,
+      "lines": ["1"],
+      "platformIds": ["155865"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "rimrock-virginia",
+      "schematicId": "rimrock-virginia",
+      "name": "Rimrock Rd & Virginia Ln",
+      "lat": 45.798449883,
+      "lon": -108.528067572,
+      "lines": ["3"],
+      "platformIds": ["155805", "155821"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "state-washington",
+      "schematicId": "state-washington",
+      "name": "State Ave & Washington St",
+      "lat": 45.769774105,
+      "lon": -108.510088876,
+      "lines": ["9"],
+      "platformIds": ["156061", "156072"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "152081",
+      "schematicId": "stewart-park",
+      "name": "Stewart Park Transfer Center",
+      "lat": 45.7679967200163,
+      "lon": -108.582042801344,
+      "lines": ["13", "3", "5", "7", "9"],
+      "platformIds": ["152081"],
+      "departureRouteIds": ["10", "13", "19", "21", "23", "3", "5", "7", "9"]
+    },
+    {
+      "id": "155983",
+      "schematicId": "wicks-walmart",
+      "name": "Wicks Ln & Walmart",
+      "lat": 45.82751781,
+      "lon": -108.467300729,
+      "lines": ["16"],
+      "platformIds": ["155983"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "zimmerman-grand",
+      "schematicId": "zimmerman-grand",
+      "name": "Zimmerman Trl & Grand Ave",
+      "lat": 45.783941704,
+      "lon": -108.600523664,
+      "lines": ["5"],
+      "platformIds": ["155921", "155958"],
+      "departureRouteIds": ["5"]
+    }
+  ]
+}
