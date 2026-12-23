@@ -1,0 +1,1200 @@
+{
+  "viewBoxWidth": 1700,
+  "viewBoxHeight": 2060,
+  "lines": [
+    {
+      "id": "RED",
+      "name": "Red Line",
+      "color": "#CE242B",
+      "points": [
+        {
+          "x": 694,
+          "y": 170
+        },
+        {
+          "x": 694,
+          "y": 1900
+        }
+      ]
+    },
+    {
+      "id": "GOLD",
+      "name": "Gold Line",
+      "color": "#D4A723",
+      "points": [
+        {
+          "x": 1070,
+          "y": 310
+        },
+        {
+          "x": 706,
+          "y": 674
+        },
+        {
+          "x": 706,
+          "y": 1900
+        }
+      ]
+    },
+    {
+      "id": "BLUE",
+      "name": "Blue Line",
+      "color": "#0075B2",
+      "points": [
+        {
+          "x": 170,
+          "y": 1256
+        },
+        {
+          "x": 1560,
+          "y": 1256
+        }
+      ]
+    },
+    {
+      "id": "GREEN",
+      "name": "Green Line",
+      "color": "#009D4B",
+      "points": [
+        {
+          "x": 300,
+          "y": 1140
+        },
+        {
+          "x": 404,
+          "y": 1244
+        },
+        {
+          "x": 1085,
+          "y": 1244
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "north-springs",
+      "name": "North Springs",
+      "x": 700,
+      "y": 170,
+      "lines": ["RED"],
+      "label": {
+        "x": 672,
+        "y": 176,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sandy-springs",
+      "name": "Sandy Springs",
+      "x": 700,
+      "y": 260,
+      "lines": ["RED"],
+      "label": {
+        "x": 672,
+        "y": 266,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dunwoody",
+      "name": "Dunwoody",
+      "x": 700,
+      "y": 350,
+      "lines": ["RED"],
+      "label": {
+        "x": 672,
+        "y": 356,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "medical-center",
+      "name": "Medical Center",
+      "x": 700,
+      "y": 440,
+      "lines": ["RED"],
+      "label": {
+        "x": 672,
+        "y": 446,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "buckhead",
+      "name": "Buckhead",
+      "x": 700,
+      "y": 560,
+      "lines": ["RED"],
+      "label": {
+        "x": 672,
+        "y": 566,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "doraville",
+      "name": "Doraville",
+      "x": 1070,
+      "y": 310,
+      "lines": ["GOLD"],
+      "label": {
+        "x": 1098,
+        "y": 316,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "chamblee",
+      "name": "Chamblee",
+      "x": 980,
+      "y": 400,
+      "lines": ["GOLD"],
+      "label": {
+        "x": 1008,
+        "y": 406,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "brookhaven",
+      "name": "Brookhaven-Oglethorpe",
+      "x": 890,
+      "y": 490,
+      "lines": ["GOLD"],
+      "label": {
+        "x": 918,
+        "y": 496,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lenox",
+      "name": "Lenox",
+      "x": 800,
+      "y": 580,
+      "lines": ["GOLD"],
+      "label": {
+        "x": 828,
+        "y": 586,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lindbergh-center",
+      "name": "Lindbergh Center",
+      "x": 700,
+      "y": 680,
+      "lines": ["RED", "GOLD"],
+      "label": {
+        "x": 728,
+        "y": 686,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "arts-center",
+      "name": "Arts Center",
+      "x": 700,
+      "y": 790,
+      "lines": ["RED", "GOLD"],
+      "label": {
+        "x": 728,
+        "y": 796,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "midtown",
+      "name": "Midtown",
+      "x": 700,
+      "y": 880,
+      "lines": ["RED", "GOLD"],
+      "label": {
+        "x": 728,
+        "y": 886,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "north-avenue",
+      "name": "North Ave",
+      "x": 700,
+      "y": 970,
+      "lines": ["RED", "GOLD"],
+      "label": {
+        "x": 728,
+        "y": 976,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "civic-center",
+      "name": "Civic Center",
+      "x": 700,
+      "y": 1060,
+      "lines": ["RED", "GOLD"],
+      "label": {
+        "x": 728,
+        "y": 1066,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "peachtree-center",
+      "name": "Peachtree Center",
+      "x": 700,
+      "y": 1150,
+      "lines": ["RED", "GOLD"],
+      "label": {
+        "x": 728,
+        "y": 1156,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "five-points",
+      "name": "Five Points",
+      "x": 700,
+      "y": 1250,
+      "lines": ["RED", "GOLD", "BLUE", "GREEN"],
+      "label": {
+        "x": 728,
+        "y": 1224,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "garnett",
+      "name": "Garnett",
+      "x": 700,
+      "y": 1350,
+      "lines": ["RED", "GOLD"],
+      "label": {
+        "x": 728,
+        "y": 1356,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "west-end",
+      "name": "West End",
+      "x": 700,
+      "y": 1450,
+      "lines": ["RED", "GOLD"],
+      "label": {
+        "x": 728,
+        "y": 1456,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "oakland-city",
+      "name": "Oakland City",
+      "x": 700,
+      "y": 1540,
+      "lines": ["RED", "GOLD"],
+      "label": {
+        "x": 728,
+        "y": 1546,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lakewood",
+      "name": "Lakewood-Ft. McPherson",
+      "x": 700,
+      "y": 1630,
+      "lines": ["RED", "GOLD"],
+      "label": {
+        "x": 728,
+        "y": 1636,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "east-point",
+      "name": "East Point",
+      "x": 700,
+      "y": 1720,
+      "lines": ["RED", "GOLD"],
+      "label": {
+        "x": 728,
+        "y": 1726,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "college-park",
+      "name": "College Park",
+      "x": 700,
+      "y": 1810,
+      "lines": ["RED", "GOLD"],
+      "label": {
+        "x": 728,
+        "y": 1816,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "airport",
+      "name": "Airport",
+      "x": 700,
+      "y": 1900,
+      "lines": ["RED", "GOLD"],
+      "label": {
+        "x": 728,
+        "y": 1906,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hamilton-e-holmes",
+      "name": "Hamilton E. Holmes",
+      "x": 170,
+      "y": 1250,
+      "lines": ["BLUE"],
+      "label": {
+        "x": 170,
+        "y": 1290,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "west-lake",
+      "name": "West Lake",
+      "x": 300,
+      "y": 1250,
+      "lines": ["BLUE"],
+      "label": {
+        "x": 300,
+        "y": 1224,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ashby",
+      "name": "Ashby",
+      "x": 410,
+      "y": 1250,
+      "lines": ["BLUE", "GREEN"],
+      "label": {
+        "x": 410,
+        "y": 1290,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bankhead",
+      "name": "Bankhead",
+      "x": 300,
+      "y": 1140,
+      "lines": ["GREEN"],
+      "label": {
+        "x": 300,
+        "y": 1114,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "vine-city",
+      "name": "Vine City",
+      "x": 505,
+      "y": 1250,
+      "lines": ["BLUE", "GREEN"],
+      "label": {
+        "x": 505,
+        "y": 1224,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sec-district",
+      "name": "SEC District",
+      "x": 600,
+      "y": 1250,
+      "lines": ["BLUE", "GREEN"],
+      "label": {
+        "x": 600,
+        "y": 1290,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "georgia-state",
+      "name": "Georgia State",
+      "x": 800,
+      "y": 1250,
+      "lines": ["BLUE", "GREEN"],
+      "label": {
+        "x": 800,
+        "y": 1290,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "king-memorial",
+      "name": "King Memorial",
+      "x": 895,
+      "y": 1250,
+      "lines": ["BLUE", "GREEN"],
+      "label": {
+        "x": 895,
+        "y": 1224,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "inman-park",
+      "name": "Inman Park-Reynoldstown",
+      "x": 990,
+      "y": 1250,
+      "lines": ["BLUE", "GREEN"],
+      "label": {
+        "x": 990,
+        "y": 1290,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "edgewood",
+      "name": "Edgewood-Candler Park",
+      "x": 1085,
+      "y": 1250,
+      "lines": ["BLUE", "GREEN"],
+      "label": {
+        "x": 1085,
+        "y": 1224,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "east-lake",
+      "name": "East Lake",
+      "x": 1180,
+      "y": 1250,
+      "lines": ["BLUE"],
+      "label": {
+        "x": 1180,
+        "y": 1290,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "decatur",
+      "name": "Decatur",
+      "x": 1275,
+      "y": 1250,
+      "lines": ["BLUE"],
+      "label": {
+        "x": 1275,
+        "y": 1224,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "avondale",
+      "name": "Avondale",
+      "x": 1370,
+      "y": 1250,
+      "lines": ["BLUE"],
+      "label": {
+        "x": 1370,
+        "y": 1290,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kensington",
+      "name": "Kensington",
+      "x": 1465,
+      "y": 1250,
+      "lines": ["BLUE"],
+      "label": {
+        "x": 1465,
+        "y": 1224,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "indian-creek",
+      "name": "Indian Creek",
+      "x": 1560,
+      "y": 1250,
+      "lines": ["BLUE"],
+      "label": {
+        "x": 1560,
+        "y": 1290,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "BLUE": [
+      "hamilton-e-holmes",
+      "west-lake",
+      "ashby",
+      "vine-city",
+      "sec-district",
+      "five-points",
+      "georgia-state",
+      "king-memorial",
+      "inman-park",
+      "edgewood",
+      "east-lake",
+      "decatur",
+      "avondale",
+      "kensington",
+      "indian-creek"
+    ],
+    "GOLD": [
+      "doraville",
+      "chamblee",
+      "brookhaven",
+      "lenox",
+      "lindbergh-center",
+      "arts-center",
+      "midtown",
+      "north-avenue",
+      "civic-center",
+      "peachtree-center",
+      "five-points",
+      "garnett",
+      "west-end",
+      "oakland-city",
+      "lakewood",
+      "east-point",
+      "college-park",
+      "airport"
+    ],
+    "GREEN": [
+      "bankhead",
+      "ashby",
+      "vine-city",
+      "sec-district",
+      "five-points",
+      "georgia-state",
+      "king-memorial",
+      "inman-park",
+      "edgewood"
+    ],
+    "RED": [
+      "north-springs",
+      "sandy-springs",
+      "dunwoody",
+      "medical-center",
+      "buckhead",
+      "lindbergh-center",
+      "arts-center",
+      "midtown",
+      "north-avenue",
+      "civic-center",
+      "peachtree-center",
+      "five-points",
+      "garnett",
+      "west-end",
+      "oakland-city",
+      "lakewood",
+      "east-point",
+      "college-park",
+      "airport"
+    ]
+  },
+  "stationAliases": {
+    "id:907766": "north-springs",
+    "id:908480": "north-springs",
+    "id:907845": "sandy-springs",
+    "id:907846": "sandy-springs",
+    "id:908047": "dunwoody",
+    "id:908051": "dunwoody",
+    "id:908872": "medical-center",
+    "id:908885": "medical-center",
+    "id:908639": "buckhead",
+    "id:908718": "buckhead",
+    "id:908845": "doraville",
+    "id:908862": "doraville",
+    "id:908603": "chamblee",
+    "id:908604": "chamblee",
+    "id:908186": "brookhaven",
+    "id:908187": "brookhaven",
+    "id:906827": "lenox",
+    "id:908717": "lenox",
+    "id:907775": "lindbergh-center",
+    "id:907823": "lindbergh-center",
+    "id:908054": "lindbergh-center",
+    "id:908055": "lindbergh-center",
+    "id:906369": "arts-center",
+    "id:906370": "arts-center",
+    "id:908374": "midtown",
+    "id:908375": "midtown",
+    "id:907913": "north-avenue",
+    "id:907914": "north-avenue",
+    "id:908911": "civic-center",
+    "id:908912": "civic-center",
+    "id:907842": "peachtree-center",
+    "id:908601": "peachtree-center",
+    "id:908976": "five-points",
+    "id:908981": "five-points",
+    "id:908986": "five-points",
+    "id:908990": "five-points",
+    "id:907843": "garnett",
+    "id:908600": "garnett",
+    "id:908704": "west-end",
+    "id:908705": "west-end",
+    "id:908301": "oakland-city",
+    "id:908302": "oakland-city",
+    "id:908629": "lakewood",
+    "id:908706": "lakewood",
+    "id:908628": "east-point",
+    "id:908707": "east-point",
+    "id:907844": "college-park",
+    "id:908599": "college-park",
+    "id:906647": "airport",
+    "id:906837": "airport",
+    "id:908695": "airport",
+    "id:907907": "hamilton-e-holmes",
+    "id:907933": "hamilton-e-holmes",
+    "id:907906": "west-lake",
+    "id:908023": "west-lake",
+    "id:908963": "ashby",
+    "id:908964": "ashby",
+    "id:907960": "bankhead",
+    "id:907961": "bankhead",
+    "id:908958": "vine-city",
+    "id:908959": "vine-city",
+    "id:908435": "sec-district",
+    "id:908694": "sec-district",
+    "id:908618": "georgia-state",
+    "id:908696": "georgia-state",
+    "id:908436": "king-memorial",
+    "id:908693": "king-memorial",
+    "id:908437": "inman-park",
+    "id:908692": "inman-park",
+    "id:908476": "edgewood",
+    "id:908699": "edgewood",
+    "id:908566": "east-lake",
+    "id:908567": "east-lake",
+    "id:908475": "decatur",
+    "id:908700": "decatur",
+    "id:908438": "avondale",
+    "id:908691": "avondale",
+    "id:908634": "kensington",
+    "id:908709": "kensington",
+    "id:908515": "indian-creek",
+    "id:908516": "indian-creek"
+  },
+  "badges": [
+    {
+      "line": "RED",
+      "num": "RED",
+      "x": 640,
+      "y": 120,
+      "color": "#CE242B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "GOLD",
+      "num": "GOLD",
+      "x": 1130,
+      "y": 260,
+      "color": "#D4A723",
+      "textColor": "#000000"
+    },
+    {
+      "line": "BLUE",
+      "num": "BLUE",
+      "x": 1640,
+      "y": 1250,
+      "color": "#0075B2",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "GREEN",
+      "num": "GRN",
+      "x": 250,
+      "y": 1085,
+      "color": "#009D4B",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1700,
+      "minY": 30,
+      "maxY": 2030
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -84.47003,
+    "refLonEast": -84.22953,
+    "refXWest": 170,
+    "refXEast": 1560,
+    "refLatNorth": 33.94498,
+    "refLatSouth": 33.640806,
+    "refYNorth": 170,
+    "refYSouth": 1900
+  },
+  "stationIndex": [
+    {
+      "id": "510037",
+      "schematicId": "airport",
+      "name": "Airport",
+      "lat": 33.640806,
+      "lon": -84.446214,
+      "lines": ["GOLD", "RED"],
+      "platformIds": ["906647", "906837", "908695"],
+      "departureRouteIds": ["GOLD", "RED"]
+    },
+    {
+      "id": "510001",
+      "schematicId": "arts-center",
+      "name": "Arts Center",
+      "lat": 33.78918,
+      "lon": -84.38728,
+      "lines": ["GOLD", "RED"],
+      "platformIds": ["500108", "500109", "906369", "906370"],
+      "departureRouteIds": ["GOLD", "RED"]
+    },
+    {
+      "id": "510002",
+      "schematicId": "ashby",
+      "name": "Ashby",
+      "lat": 33.75645,
+      "lon": -84.41728,
+      "lines": ["BLUE", "GREEN"],
+      "platformIds": ["500110", "500111", "908963", "908964"],
+      "departureRouteIds": ["BLUE", "GREEN"]
+    },
+    {
+      "id": "510003",
+      "schematicId": "avondale",
+      "name": "Avondale",
+      "lat": 33.77535,
+      "lon": -84.28191,
+      "lines": ["BLUE"],
+      "platformIds": [
+        "214043",
+        "500112",
+        "500113",
+        "500114",
+        "500115",
+        "500117",
+        "908438",
+        "908691"
+      ],
+      "departureRouteIds": ["BLUE"]
+    },
+    {
+      "id": "510004",
+      "schematicId": "bankhead",
+      "name": "Bankhead",
+      "lat": 33.77231,
+      "lon": -84.4289,
+      "lines": ["GREEN"],
+      "platformIds": ["500119", "500120", "500121", "500122", "907960", "907961"],
+      "departureRouteIds": ["GREEN"]
+    },
+    {
+      "id": "510005",
+      "schematicId": "brookhaven",
+      "name": "Brookhaven-Oglethorpe",
+      "lat": 33.85999,
+      "lon": -84.3394,
+      "lines": ["GOLD"],
+      "platformIds": ["500126", "500127", "500128", "908186", "908187"],
+      "departureRouteIds": ["GOLD"]
+    },
+    {
+      "id": "510036",
+      "schematicId": "buckhead",
+      "name": "Buckhead",
+      "lat": 33.84773,
+      "lon": -84.36766,
+      "lines": ["RED"],
+      "platformIds": ["500132", "500133", "908639", "908718"],
+      "departureRouteIds": ["RED"]
+    },
+    {
+      "id": "510006",
+      "schematicId": "chamblee",
+      "name": "Chamblee",
+      "lat": 33.88786,
+      "lon": -84.30566,
+      "lines": ["GOLD"],
+      "platformIds": ["500137", "500138", "500139", "500140", "500141", "908603", "908604"],
+      "departureRouteIds": ["GOLD"]
+    },
+    {
+      "id": "510007",
+      "schematicId": "civic-center",
+      "name": "Civic Center",
+      "lat": 33.76634,
+      "lon": -84.38749,
+      "lines": ["GOLD", "RED"],
+      "platformIds": ["213845", "214113", "908911", "908912"],
+      "departureRouteIds": ["GOLD", "RED"]
+    },
+    {
+      "id": "510008",
+      "schematicId": "college-park",
+      "name": "College Park",
+      "lat": 33.65159,
+      "lon": -84.44878,
+      "lines": ["GOLD", "RED"],
+      "platformIds": [
+        "500151",
+        "500152",
+        "500153",
+        "500154",
+        "500155",
+        "500157",
+        "500158",
+        "500159",
+        "500160",
+        "907844",
+        "908599"
+      ],
+      "departureRouteIds": ["GOLD", "RED"]
+    },
+    {
+      "id": "510009",
+      "schematicId": "decatur",
+      "name": "Decatur",
+      "lat": 33.77468,
+      "lon": -84.29553,
+      "lines": ["BLUE"],
+      "platformIds": ["500162", "500163", "500164", "500165", "908475", "908700"],
+      "departureRouteIds": ["BLUE"]
+    },
+    {
+      "id": "510010",
+      "schematicId": "doraville",
+      "name": "Doraville",
+      "lat": 33.90296,
+      "lon": -84.28026,
+      "lines": ["GOLD"],
+      "platformIds": ["500169", "500170", "500171", "500172", "908845", "908862"],
+      "departureRouteIds": ["GOLD"]
+    },
+    {
+      "id": "510011",
+      "schematicId": "dunwoody",
+      "name": "Dunwoody",
+      "lat": 33.92124,
+      "lon": -84.34427,
+      "lines": ["RED"],
+      "platformIds": ["500174", "500175", "500176", "500177", "908047", "908051"],
+      "departureRouteIds": ["RED"]
+    },
+    {
+      "id": "510012",
+      "schematicId": "east-lake",
+      "name": "East Lake",
+      "lat": 33.76518,
+      "lon": -84.31315,
+      "lines": ["BLUE"],
+      "platformIds": ["500180", "908566", "908567"],
+      "departureRouteIds": ["BLUE"]
+    },
+    {
+      "id": "510013",
+      "schematicId": "east-point",
+      "name": "East Point",
+      "lat": 33.67753,
+      "lon": -84.4405,
+      "lines": ["GOLD", "RED"],
+      "platformIds": [
+        "500185",
+        "500186",
+        "500188",
+        "500190",
+        "500191",
+        "500192",
+        "908628",
+        "908707"
+      ],
+      "departureRouteIds": ["GOLD", "RED"]
+    },
+    {
+      "id": "510014",
+      "schematicId": "edgewood",
+      "name": "Edgewood-Candler Park",
+      "lat": 33.76193,
+      "lon": -84.33962,
+      "lines": ["BLUE", "GREEN"],
+      "platformIds": ["500194", "908476", "908699"],
+      "departureRouteIds": ["BLUE", "GREEN"]
+    },
+    {
+      "id": "510015",
+      "schematicId": "five-points",
+      "name": "Five Points",
+      "lat": 33.75387,
+      "lon": -84.39157,
+      "lines": ["BLUE", "GOLD", "GREEN", "RED"],
+      "platformIds": ["500200", "500201", "908976", "908981", "908986", "908990"],
+      "departureRouteIds": ["BLUE", "GOLD", "GREEN", "RED"]
+    },
+    {
+      "id": "510038",
+      "schematicId": "garnett",
+      "name": "Garnett",
+      "lat": 33.748544,
+      "lon": -84.395888,
+      "lines": ["GOLD", "RED"],
+      "platformIds": ["907843", "908600"],
+      "departureRouteIds": ["GOLD", "RED"]
+    },
+    {
+      "id": "510016",
+      "schematicId": "georgia-state",
+      "name": "Georgia State",
+      "lat": 33.75007,
+      "lon": -84.38587,
+      "lines": ["BLUE", "GREEN"],
+      "platformIds": ["500210", "500211", "500350", "500351", "908618", "908696"],
+      "departureRouteIds": ["BLUE", "GREEN"]
+    },
+    {
+      "id": "510017",
+      "schematicId": "hamilton-e-holmes",
+      "name": "Hamilton E. Holmes",
+      "lat": 33.75448,
+      "lon": -84.47003,
+      "lines": ["BLUE"],
+      "platformIds": [
+        "500214",
+        "500216",
+        "500217",
+        "500218",
+        "500219",
+        "500220",
+        "500221",
+        "500222",
+        "907907",
+        "907933"
+      ],
+      "departureRouteIds": ["BLUE"]
+    },
+    {
+      "id": "510018",
+      "schematicId": "indian-creek",
+      "name": "Indian Creek",
+      "lat": 33.76982,
+      "lon": -84.22953,
+      "lines": ["BLUE"],
+      "platformIds": ["500227", "500228", "500229", "500230", "500231", "908515", "908516"],
+      "departureRouteIds": ["BLUE"]
+    },
+    {
+      "id": "510019",
+      "schematicId": "inman-park",
+      "name": "Inman Park-Reynoldstown",
+      "lat": 33.75753,
+      "lon": -84.35265,
+      "lines": ["BLUE", "GREEN"],
+      "platformIds": ["500237", "500238", "500239", "908437", "908692"],
+      "departureRouteIds": ["BLUE", "GREEN"]
+    },
+    {
+      "id": "510020",
+      "schematicId": "kensington",
+      "name": "Kensington",
+      "lat": 33.77262,
+      "lon": -84.25192,
+      "lines": ["BLUE"],
+      "platformIds": [
+        "214339",
+        "500240",
+        "500241",
+        "500242",
+        "500243",
+        "500244",
+        "500245",
+        "500246",
+        "908634",
+        "908709"
+      ],
+      "departureRouteIds": ["BLUE"]
+    },
+    {
+      "id": "510021",
+      "schematicId": "king-memorial",
+      "name": "King Memorial",
+      "lat": 33.7499,
+      "lon": -84.3758,
+      "lines": ["BLUE", "GREEN"],
+      "platformIds": ["500247", "500248", "500249", "908436", "908693"],
+      "departureRouteIds": ["BLUE", "GREEN"]
+    },
+    {
+      "id": "510022",
+      "schematicId": "lakewood",
+      "name": "Lakewood-Ft. McPherson",
+      "lat": 33.70042,
+      "lon": -84.42883,
+      "lines": ["GOLD", "RED"],
+      "platformIds": ["500250", "500251", "500256", "500257", "500258", "908629", "908706"],
+      "departureRouteIds": ["GOLD", "RED"]
+    },
+    {
+      "id": "510023",
+      "schematicId": "lenox",
+      "name": "Lenox",
+      "lat": 33.8454,
+      "lon": -84.35811,
+      "lines": ["GOLD"],
+      "platformIds": ["500260", "500261", "500262", "906827", "908717"],
+      "departureRouteIds": ["GOLD"]
+    },
+    {
+      "id": "510024",
+      "schematicId": "lindbergh-center",
+      "name": "Lindbergh Center",
+      "lat": 33.82291,
+      "lon": -84.36947,
+      "lines": ["GOLD", "RED"],
+      "platformIds": [
+        "500276",
+        "500278",
+        "500279",
+        "500280",
+        "500281",
+        "907775",
+        "907823",
+        "908054",
+        "908055"
+      ],
+      "departureRouteIds": ["GOLD", "RED"]
+    },
+    {
+      "id": "510025",
+      "schematicId": "medical-center",
+      "name": "Medical Center",
+      "lat": 33.91072,
+      "lon": -84.35145,
+      "lines": ["RED"],
+      "platformIds": ["500288", "908872", "908885"],
+      "departureRouteIds": ["RED"]
+    },
+    {
+      "id": "510026",
+      "schematicId": "midtown",
+      "name": "Midtown",
+      "lat": 33.78107,
+      "lon": -84.38632,
+      "lines": ["GOLD", "RED"],
+      "platformIds": ["214116", "500292", "500293", "908374", "908375"],
+      "departureRouteIds": ["GOLD", "RED"]
+    },
+    {
+      "id": "510027",
+      "schematicId": "north-avenue",
+      "name": "North Ave",
+      "lat": 33.77179,
+      "lon": -84.38709,
+      "lines": ["GOLD", "RED"],
+      "platformIds": ["500294", "500296", "500298", "500299", "907913", "907914"],
+      "departureRouteIds": ["GOLD", "RED"]
+    },
+    {
+      "id": "510028",
+      "schematicId": "north-springs",
+      "name": "North Springs",
+      "lat": 33.94498,
+      "lon": -84.3572,
+      "lines": ["RED"],
+      "platformIds": ["500303", "500304", "500305", "500306", "907766", "908480"],
+      "departureRouteIds": ["RED"]
+    },
+    {
+      "id": "510029",
+      "schematicId": "oakland-city",
+      "name": "Oakland City",
+      "lat": 33.71716,
+      "lon": -84.42507,
+      "lines": ["GOLD", "RED"],
+      "platformIds": ["500310", "500312", "500313", "908301", "908302"],
+      "departureRouteIds": ["GOLD", "RED"]
+    },
+    {
+      "id": "510040",
+      "schematicId": "peachtree-center",
+      "name": "Peachtree Center",
+      "lat": 33.759684,
+      "lon": -84.387598,
+      "lines": ["GOLD", "RED"],
+      "platformIds": ["907842", "908601"],
+      "departureRouteIds": ["GOLD", "RED"]
+    },
+    {
+      "id": "510030",
+      "schematicId": "sandy-springs",
+      "name": "Sandy Springs",
+      "lat": 33.93174,
+      "lon": -84.35096,
+      "lines": ["RED"],
+      "platformIds": ["907845", "907846"],
+      "departureRouteIds": ["RED"]
+    },
+    {
+      "id": "510039",
+      "schematicId": "sec-district",
+      "name": "SEC District",
+      "lat": 33.75618,
+      "lon": -84.39725,
+      "lines": ["BLUE", "GREEN"],
+      "platformIds": ["908435", "908694"],
+      "departureRouteIds": ["BLUE", "GREEN"]
+    },
+    {
+      "id": "510032",
+      "schematicId": "vine-city",
+      "name": "Vine City",
+      "lat": 33.75657,
+      "lon": -84.404,
+      "lines": ["BLUE", "GREEN"],
+      "platformIds": ["908958", "908959"],
+      "departureRouteIds": ["BLUE", "GREEN"]
+    },
+    {
+      "id": "510033",
+      "schematicId": "west-end",
+      "name": "West End",
+      "lat": 33.73612,
+      "lon": -84.41364,
+      "lines": ["GOLD", "RED"],
+      "platformIds": [
+        "500330",
+        "500332",
+        "500333",
+        "500335",
+        "500336",
+        "500338",
+        "908704",
+        "908705"
+      ],
+      "departureRouteIds": ["GOLD", "RED"]
+    },
+    {
+      "id": "510034",
+      "schematicId": "west-lake",
+      "name": "West Lake",
+      "lat": 33.75327,
+      "lon": -84.4453,
+      "lines": ["BLUE"],
+      "platformIds": ["500340", "500341", "907906", "908023"],
+      "departureRouteIds": ["BLUE"]
+    }
+  ]
+}
