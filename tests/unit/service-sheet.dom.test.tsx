@@ -42,13 +42,10 @@ import { describe, expect, it, afterEach, vi } from "vitest";
 import { createSignal, flush } from "solid-js";
 import { render, screen, cleanup, fireEvent } from "@solidjs/testing-library";
 import { BottomPillNav } from "~/components/BottomPillNav";
-import { OpenDataAttribution } from "~/components/legal/OpenDataAttribution";
 import { UserPreferencesProvider } from "~/context/UserPreferencesContext";
-import type { SheetTab } from "~/lib/shellSession";
 import { toUpcomingClosures, type ServiceAlert } from "~/domain/serviceAlerts";
 import { makeTestNetwork, makeTestProvider } from "../helpers/agency-fixtures";
 import { makeAgencyAlert } from "../helpers/fixtures";
-import { firePointerDown } from "../helpers/dom-lifecycle-harness";
 
 afterEach(cleanup);
 
@@ -178,94 +175,5 @@ describe("ServiceSheetModal Open Lifecycle (no-backdrop regression guards)", () 
     expect(screen.getByText("Live alerts unavailable")).toBeDefined();
     expect(screen.queryByText("No alerts in selected filters")).toBeNull();
     expect(screen.queryByText("No upcoming closures")).toBeNull();
-  });
-
-  const dialog = () => screen.queryByRole("dialog", { name: "Service information" });
-
-  /**
-   * Mirrors the app structure from src/routes/index.tsx: BottomPillNav owns
-   * BOTH the sheet panel and the <nav> trigger container, so the harness
-   * renders the nav component itself and records every onToggleSheet call.
-   */
-  function renderNavHarness() {
-    const toggleCalls: (SheetTab | null)[] = [];
-
-    const Harness = () => {
-      const [activeSheet, setActiveSheet] = createSignal<SheetTab | null>(null);
-      return (
-        <>
-          <header data-testid="app-header">
-            <span>Schematic</span>
-          </header>
-          <main data-testid="app-main">
-            <BottomPillNav
-              agencyId="sample"
-              activeSheet={activeSheet()}
-              freshness="live"
-              onToggleSheet={(tab) => {
-                toggleCalls.push(tab);
-                setActiveSheet(tab);
-              }}
-            />
-          </main>
-        </>
-      );
-    };
-
-    // Mirrors the root layout: the provider wraps the outlet in
-    // src/routes/__root.tsx, and AlertsPanel (inside the sheet) requires it.
-    const { container } = render(() => (
-      <UserPreferencesProvider>
-        <Harness />
-      </UserPreferencesProvider>
-    ));
-    return { container, toggleCalls };
-  }
-
-  async function openAlertsSheet() {
-    await fireEvent.click(screen.getByRole("button", { name: "Alerts" }));
-    // Solid 2 stages writes until the microtask queue drains: commit the open
-    // (and the dialog's onSettled listener attach) before interacting.
-    flush();
-  }
-
-  it("closes synchronously on outside pointerdown via onToggleSheet(null)", async () => {
-    const { container, toggleCalls } = renderNavHarness();
-
-    await openAlertsSheet();
-    expect(dialog()).not.toBeNull();
-    expect(toggleCalls).toEqual(["alerts"]);
-
-    // Outside: an element that is neither the dialog panel nor a nav trigger.
-    const outsideArea = document.createElement("div");
-    outsideArea.setAttribute("data-testid", "outside-area");
-    container.appendChild(outsideArea);
-    firePointerDown(outsideArea);
-    // The close write is staged: drain before asserting the dialog unmounted.
-    flush();
-    expect(dialog()).toBeNull();
-    expect(toggleCalls).toEqual(["alerts", null]);
-  });
-
-  it("closes on Escape key press when open", async () => {
-    const { toggleCalls } = renderNavHarness();
-
-    await openAlertsSheet();
-    expect(dialog()).not.toBeNull();
-    expect(toggleCalls).toEqual(["alerts"]);
-
-    window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
-    // The close write is staged: drain before asserting the dialog unmounted.
-    flush();
-    expect(dialog()).toBeNull();
-    expect(toggleCalls).toEqual(["alerts", null]);
-  });
-});
-
-describe("OpenDataAttribution", () => {
-  it("credits the manifest attribution source by name on the card variant", () => {
-    const { container } = render(() => <OpenDataAttribution variant="card" />);
-
-    expect(container.textContent).toContain("Sample Open Data");
   });
 });

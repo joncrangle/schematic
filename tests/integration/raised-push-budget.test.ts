@@ -1,94 +1,26 @@
-vi.mock("~/agencies/agencyCatalog", async () => {
-  const { testAgencyCatalog } = await import("../helpers/agency-fixtures");
-  return { agencyCatalog: testAgencyCatalog };
-});
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { Effect, Layer } from "effect";
-import type { AgencyAlert, AgencySnapshot } from "~/agencies/types";
-import { makeTestProvider } from "../helpers/agency-fixtures";
-import { loadDatabaseSync } from "../helpers/sqlite-fixture";
 import {
-  captureServerEnvChannels,
-  clearServerEnvChannels,
-  setGlobalEnvChannel,
-} from "../helpers/env-channels";
-import {
-  createNodeSqliteBinding,
-  type D1DatabaseBinding,
-} from "~/infrastructure/storage/RuntimeBindings";
+  ACCEPTED,
+  ledger,
+  makeRider,
+  makeSuspension,
+  openScheduler,
+} from "../helpers/scheduler-harness";
+import { describe, expect, it, vi } from "vitest";
+import { Effect } from "effect";
+import type { AgencyAlert } from "~/agencies/types";
 import type { AlertDeliveryRecord, PushSubscriptionRecord } from "~/domain/notifications/types";
-import { dangerouslyRegisterProvider, dangerouslyResetProviders } from "~/agencies/registry";
-import { agencyTaskRunner } from "~/services/AgencyTaskRunner";
+import { createInvocationBudget } from "~/infrastructure/http/InvocationIo";
 import {
   FAST_ALERT_SOURCE_TYPES,
   runEvaluationCycle,
-  resetSchedulerForTests,
 } from "~/services/notifications/ProductionScheduler";
-const { notificationStore } = vi.hoisted(() => ({
-  notificationStore: {
-    db: undefined as D1DatabaseBinding | undefined,
-    queryLimit: 50,
-    /** Runs while the first lease attempt is refused. */
-    leaseWait: undefined as (() => void) | undefined,
-  },
-}));
-vi.mock("~/infrastructure/storage/SubscriptionRepository", async (importOriginal) => {
-  const actual =
-    await importOriginal<typeof import("~/infrastructure/storage/SubscriptionRepository")>();
-  const { createInvocationBudget: budgetOf } = await import("~/infrastructure/http/InvocationIo");
-  return {
-    ...actual,
-    createLiveNotificationsRepositoryLayer: () => {
-      const repository = actual.makeD1SubscriptionRepositoryService(notificationStore.db!, {
-        fallbackTimezone: "UTC",
-        queryBudget: budgetOf(notificationStore.queryLimit),
-      });
-      return Layer.succeed(actual.SubscriptionRepository, {
-        ...repository,
-        acquireEvaluationLease: (...args) => {
-          const wait = notificationStore.leaseWait;
-          if (wait === undefined) return repository.acquireEvaluationLease(...args);
-          notificationStore.leaseWait = undefined;
-          wait();
-          return Effect.succeed(null);
-        },
-      });
-    },
-  };
-});
-vi.mock("~/infrastructure/logging/logger", () => ({
-  logger: { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), getLevel: () => "none" },
-}));
-const DatabaseSync = await loadDatabaseSync();
-const vapidVarNames = ["VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "VAPID_SUBJECT"] as const;
-const restoreEnvChannels = captureServerEnvChannels(vapidVarNames);
-afterEach(async () => {
-  vi.useRealTimers();
-  restoreEnvChannels();
-  await resetSchedulerForTests();
-  dangerouslyResetProviders();
-  notificationStore.db = undefined;
-  vi.restoreAllMocks();
-  vi.clearAllMocks();
-  vi.unstubAllGlobals();
-});
 
 // Not on a quarter hour, which the slow cadence shares and which starts no extra work.
 const BASE = Date.parse("2026-10-14T12:01:00Z");
 const MINUTE = 60_000;
 
-const alert = (id: string, isRaised = false): AgencyAlert => ({
-  id,
-  title: `Service suspended ${id}`,
-  kind: "suspension",
-  severity: "severe",
-  lifecycle: "active",
-  scope: "line",
-  affectedLineIds: ["1"],
-  raisedFrom: isRaised ? "degraded" : undefined,
-  startsAt: 0,
-  updatedAt: 0,
-});
+const alert = (id: string, isRaised = false) =>
+  makeSuspension(id, { raisedFrom: isRaised ? "degraded" : undefined });
 const raisedNotices = [1, 2, 3].map((index) => alert(`raised-${index}`, true));
 const suspension = alert("suspension");
 
@@ -97,29 +29,13 @@ const OPEN = { start: "00:00", end: "23:59" };
 const BRIEF = { start: "12:01", end: "12:01" };
 const CLOSED = { start: "00:00", end: "00:01" };
 
-const rider = (
-  id: string,
-  agencyId: string,
-  overrides: Partial<PushSubscriptionRecord> & { window?: typeof OPEN } = {},
-): PushSubscriptionRecord => {
-  const { window = OPEN, ...rest } = overrides;
-  return {
-    id,
-    endpoint: `https://example.test/${id}`,
-    auth: "fictional-auth",
-    p256dh: "fictional-key",
+const rider = (id: string, agencyId: string, overrides: Parameters<typeof makeRider>[1] = {}) =>
+  makeRider(id, {
     favouriteLines: [{ agencyId, lineId: "1" }],
-    favouriteStations: [],
-    favouriteSurfaceRoutes: [],
-    commuteSchedules: [
-      { id: "window", label: "Window", enabled: true, days: [0, 1, 2, 3, 4, 5, 6], ...window },
-    ],
-    timezone: "UTC",
     createdAt: BASE,
     updatedAt: BASE,
-    ...rest,
-  };
-};
+    ...overrides,
+  });
 const dueRiders = (count: number, agencyId: string) =>
   Array.from({ length: count }, (_, index) =>
     rider(`${agencyId}-${String(index).padStart(2, "0")}`, agencyId),
@@ -147,7 +63,7 @@ type Read = Readonly<Record<string, readonly AgencyAlert[]>>;
 
 const DAY = 24 * 60 * MINUTE;
 
-describe.skipIf(!DatabaseSync)("rule-raised pushes within a Workers query budget", () => {
+describe("rule-raised pushes within a Workers query budget", () => {
   /** Runs one scheduled tick per read; returns each tick's pushes and the rows left. */
   async function run(
     reads: readonly Read[],
@@ -176,102 +92,59 @@ describe.skipIf(!DatabaseSync)("rule-raised pushes within a Workers query budget
       partial = [] as readonly string[],
     } = {},
   ) {
-    // A second run must wrap the real runtime, not the previous run's stub.
-    vi.restoreAllMocks();
-    await resetSchedulerForTests();
-    dangerouslyResetProviders();
     let tick = 0;
     let elapsed = 0;
-    vi.spyOn(Date, "now").mockImplementation(() => BASE + minutes[tick]! * MINUTE + elapsed);
-    clearServerEnvChannels(vapidVarNames);
-    setGlobalEnvChannel({
-      VAPID_PUBLIC_KEY: "fictional-public",
-      VAPID_PRIVATE_KEY: "fictional-private",
-    });
-    if (!selfHosted) vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () => new Response(null, { status: 404 })),
-    );
-    for (const id of Object.keys(reads[0]!))
-      dangerouslyRegisterProvider(
-        makeTestProvider({
-          id,
-          alerts: [
-            { type: "json", parser: "generic-alert-feed", url: `https://example.test/${id}` },
-          ],
-        }),
-      );
-    const runtimeModule = await import("~/services/AgencyRuntime");
-    const createRuntime = runtimeModule.createAgencyRuntime;
+    const sent: string[][] = reads.map(() => []);
     const fetched: string[][] = reads.map(() => []);
     /** Reads and sends in the order they happened. */
     const log: string[][] = reads.map(() => []);
-    vi.spyOn(runtimeModule, "createAgencyRuntime").mockImplementation((provider, options) => ({
-      ...createRuntime(provider, options),
-      hasSnapshot: true,
-      getSnapshot: async (): Promise<AgencySnapshot> => {
-        fetched[tick]!.push(provider.manifest.id);
-        log[tick]!.push(`read ${provider.manifest.id}`);
-        if (hanging.includes(provider.manifest.id)) await new Promise<never>(() => {});
-        if (slow.includes(provider.manifest.id)) elapsed += 46_000;
+    const { db, over, repository } = await openScheduler({
+      agencies: Object.keys(reads[0]!),
+      hosting: selfHosted ? "self-hosted" : "Workers",
+      read: async (agencyId) => {
+        fetched[tick]!.push(agencyId);
+        log[tick]!.push(`read ${agencyId}`);
+        if (hanging.includes(agencyId)) await new Promise<never>(() => {});
+        if (slow.includes(agencyId)) elapsed += 46_000;
         const isListed = Date.now() < BASE + minutes[tick]! * MINUTE + listedMs;
         return {
-          agencyId: provider.manifest.id,
-          generatedAt: BASE,
-          ...(partial.includes(provider.manifest.id)
+          ...(partial.includes(agencyId)
             ? { freshness: "stale", partialRead: true, partialCoverage: true }
-            : { freshness: "live" }),
-          alerts: isListed ? [...(reads[tick]![provider.manifest.id] ?? [])] : [],
+            : {}),
+          alerts: isListed ? (reads[tick]![agencyId] ?? []) : [],
         };
       },
-    }));
-    const { SubscriptionRepository, makeD1SubscriptionRepositoryService } =
-      await import("~/infrastructure/storage/SubscriptionRepository");
-    const { AlertEvaluatorService, createLiveAlertEvaluatorService } =
-      await import("~/services/notifications/AlertEvaluatorService");
-    const { createMockVapidClient } = await import("~/infrastructure/notifications/VapidClient");
-    const db = await createNodeSqliteBinding(":memory:", DatabaseSync!);
-    const repository = makeD1SubscriptionRepositoryService(db, { fallbackTimezone: "UTC" });
-    for (const subscription of subscribers)
-      await Effect.runPromise(repository.upsertSubscription(subscription));
+      send: async (subscription, payload, options) => {
+        const alertId = payload.data!.alertId!;
+        if (countsSubrequests) await options?.fetch?.(subscription.endpoint);
+        if (unanswered !== undefined && alertId.startsWith(unanswered)) {
+          elapsed += 10_000;
+          return { success: false, statusCode: 0, expired: false };
+        }
+        log[tick]!.push(`send ${subscription.id}`);
+        sent[tick]!.push(`${subscription.id} ${alertId}`);
+        elapsed += sendMs;
+        return ACCEPTED;
+      },
+      riders: subscribers,
+    });
+    vi.spyOn(Date, "now").mockImplementation(() => BASE + minutes[tick]! * MINUTE + elapsed);
     for (const row of rows) await Effect.runPromise(repository.recordDelivery(row));
     // The daily cleanup spends its queries before any tick is bounded.
     await Effect.runPromise(repository.getActiveSubscriptions());
-    notificationStore.db = db;
-    notificationStore.queryLimit = queryLimit;
-    const sent: string[][] = reads.map(() => []);
-    const evaluator = await Effect.runPromise(
-      Effect.gen(function* () {
-        return yield* AlertEvaluatorService;
-      }).pipe(
-        Effect.provide(
-          createLiveAlertEvaluatorService().pipe(
-            Layer.provide(
-              Layer.merge(
-                Layer.succeed(SubscriptionRepository, repository),
-                createMockVapidClient(async (subscription, payload, options) => {
-                  if (countsSubrequests) await options?.fetch?.(subscription.endpoint);
-                  if (unanswered !== undefined && payload.data!.alertId!.startsWith(unanswered)) {
-                    elapsed += 10_000;
-                    return { success: false, statusCode: 0, expired: false };
-                  }
-                  log[tick]!.push(`send ${subscription.id}`);
-                  sent[tick]!.push(`${subscription.id} ${payload.data!.alertId}`);
-                  elapsed += sendMs;
-                  return { success: true, statusCode: 201, expired: false };
-                }),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-    vi.spyOn(agencyTaskRunner, "getEvaluationStackEffect").mockReturnValue(
-      Effect.succeed({ evaluator }),
-    );
-    notificationStore.leaseWait =
-      leaseWaitMs === 0 ? undefined : () => void (elapsed += leaseWaitMs);
+    let leaseWait = leaseWaitMs;
+    ledger.open = () => {
+      const run = over(createInvocationBudget(queryLimit));
+      return {
+        ...run,
+        acquireEvaluationLease: (...args) => {
+          if (leaseWait === 0) return run.acquireEvaluationLease(...args);
+          elapsed += leaseWait;
+          leaseWait = 0;
+          return Effect.succeed(null);
+        },
+      };
+    };
     let finishedAt = BASE;
     for (; tick < reads.length; tick += 1) {
       // A tick that fires while a run still holds the lease waits for it.

@@ -32,6 +32,33 @@ describe("coldPollingSubrequestsForSources (per-agency formula)", () => {
       ),
     ).toBe(45);
   });
+
+  it("charges an AnyRide message read one POST per polled stop, on the fast cadence", () => {
+    const stops = Array.from({ length: 12 }, (_value, index) => ({
+      stopId: `S${index}`,
+      routeIds: ["A"],
+    }));
+    const anyRide: AlertSource = {
+      type: "anyride-messages",
+      url: "https://anyride.example.test/api",
+      operatorPrefix: "70",
+      stops,
+    };
+    expect(coldPollingSubrequestsForSources([anyRide], "fast")).toBe(12);
+    expect(coldPollingSubrequestsForSources([anyRide], "slow")).toBe(0);
+    expect(
+      coldPollingSubrequestsForSources(
+        [
+          {
+            type: "anyride-messages",
+            url: "https://alerts.example.test/x.json",
+            relay: "daemon-document",
+          },
+        ],
+        "fast",
+      ),
+    ).toBe(3);
+  });
 });
 
 describe("coldPollingSubrequestsForCycle (registry totals)", () => {

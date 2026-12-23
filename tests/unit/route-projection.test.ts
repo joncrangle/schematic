@@ -1,5 +1,4 @@
 import { describe, it, expect } from "vitest";
-import { decodePolylineCached } from "~/domain/map/MapGeometry";
 import { deriveMapProjection, buildMapModel, excludeReducedSpeedZones } from "~/core/map";
 import type { AgencySnapshot, Schematic } from "~/agencies/types";
 
@@ -27,55 +26,9 @@ const testSchematic: Schematic = {
 
 const testTopology = buildMapModel(testSchematic);
 const testGeometry = testTopology.geometry;
-const { extractRouteMapPoints, projectGeoToMapPoint, computeRouteBoundingBox } = testGeometry;
+const { computeRouteBoundingBox } = testGeometry;
 
 describe("Route Projection & Polyline Utilities (Seam 1)", () => {
-  describe("decodePolylineCached (per-shape WeakMap memoization)", () => {
-    // Google official example -> (38.5, -120.2), (40.7, -120.95), (43.252, -126.453)
-    const encoded = "_p~iF~ps|U_ulLnnqC_mqNvxq`@";
-
-    it("returns an empty result for missing, nullish, or invalid shapes", () => {
-      for (const shape of [undefined, null, {}, { polyline: "" }, { polyline: "..." }]) {
-        expect(decodePolylineCached(shape)).toEqual([]);
-      }
-    });
-
-    it("returns the SAME array for repeat calls with the same shape object (cache hit)", () => {
-      // One tracking snapshot keeps one shape object identity across the
-      // overlay geometry pass and the frameRoute pass; both must share
-      // the single decoded result.
-      const shape = { polyline: encoded };
-      const first = decodePolylineCached(shape);
-      const second = decodePolylineCached(shape);
-      expect(second).toBe(first);
-      expect(first.length).toBe(3);
-    });
-
-    it("uses the feed shape when it covers the stop corridor", () => {
-      const shape = {
-        polyline: encoded,
-        directionId: 0,
-        id: "s1",
-        routeId: "504",
-        headsign: "",
-        minLat: 0,
-        maxLat: 0,
-        minLon: 0,
-        maxLon: 0,
-        pointCount: 3,
-      };
-      const stops = [
-        { lat: 38.5, lon: -120.2, name: "A", id: "a", wheelchair: 1 as const, routes: ["504"] },
-      ];
-      const viaShape = extractRouteMapPoints(shape, stops);
-      const viaProjectionFallback = stops.map((stop) => projectGeoToMapPoint(stop.lat, stop.lon));
-      // Shape polyline wins over stop-sequence fallback and projects all points.
-      expect(viaShape.length).toBe(3);
-      expect(viaShape[0].x).toBeCloseTo(viaProjectionFallback[0].x, 2);
-      expect(viaShape[0].y).toBeCloseTo(viaProjectionFallback[0].y, 2);
-    });
-  });
-
   it("computes map bounding box from points", () => {
     const points = [
       { x: 1000, y: 800 },

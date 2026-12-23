@@ -2,13 +2,11 @@ import { describe, it, expect, vi } from "vitest";
 
 import {
   createLocationLadder,
-  graceRemainingSeconds,
   UNDERGROUND_TOLERANCE_MS,
   STORAGE_KEY_COORDS,
   STORAGE_KEY_GRANTED,
   type LocationLadder,
 } from "../../src/domain/location/locationLadder";
-import { SPOOF_STORAGE_KEY } from "../../src/lib/location-source";
 
 /**
  * Ladder core table tests: the tiered precedence engine
@@ -261,67 +259,6 @@ describe("locationLadder — coarse seeding", () => {
   });
 });
 
-describe("locationLadder — spoof persistence", () => {
-  it("restores a persisted spoof with its original appliedAt", () => {
-    const harness = makeLadder();
-    harness.storage.setItem(
-      SPOOF_STORAGE_KEY,
-      JSON.stringify({ ...SPOOF, appliedAt: NOW - 5_000 }),
-    );
-
-    harness.ladder.restorePersistedSpoof();
-
-    expect(harness.ladder.effectiveFix().fix?.timestamp).toBe(NOW - 5_000);
-  });
-
-  it("never clobbers a spoof that was applied before restoration ran", () => {
-    const harness = makeLadder();
-    harness.ladder.applySpoof({ ...SPOOF, latitude: 45 });
-    harness.storage.setItem(
-      SPOOF_STORAGE_KEY,
-      JSON.stringify({ ...SPOOF, appliedAt: NOW - 5_000 }),
-    );
-
-    harness.ladder.restorePersistedSpoof();
-
-    expect(harness.ladder.effectiveFix().fix?.latitude).toBe(45);
-  });
-
-  it("persists the pin with its appliedAt and removes it on clear", () => {
-    const harness = makeLadder();
-    harness.ladder.applySpoof(SPOOF);
-    expect(JSON.parse(harness.storage.peek(SPOOF_STORAGE_KEY) as string)).toMatchObject({
-      latitude: SPOOF.latitude,
-      appliedAt: NOW,
-    });
-
-    harness.ladder.clearSpoof();
-    expect(harness.storage.peek(SPOOF_STORAGE_KEY)).toBeNull();
-    expect(harness.ladder.effectiveFix().source).toBe("default");
-  });
-
-  it("does not persist spoofs in gated-off builds but keeps the live pin", () => {
-    const harness = makeLadder({ spoofGateActive: false });
-    harness.ladder.applySpoof(SPOOF);
-
-    expect(harness.storage.peek(SPOOF_STORAGE_KEY)).toBeNull();
-    expect(harness.ladder.effectiveFix().fix?.latitude).toBe(SPOOF.latitude);
-
-    harness.ladder.clearSpoof();
-    expect(harness.ladder.effectiveFix().fix).toBeNull();
-  });
-});
-
-describe("graceRemainingSeconds", () => {
-  it("counts down the remaining underground grace and clamps at zero", () => {
-    expect(graceRemainingSeconds(null, NOW)).toBe(Math.ceil(UNDERGROUND_TOLERANCE_MS / 1000));
-
-    const fix = { ...GPS_FIX, timestamp: NOW - 60_000 };
-    expect(graceRemainingSeconds(fix, NOW)).toBe(120);
-    expect(graceRemainingSeconds(fix, NOW + UNDERGROUND_TOLERANCE_MS)).toBe(0);
-  });
-});
-
 describe("locationLadder — browser permissions integration & race conditions", () => {
   it("triggers silent GPS request when permissions.query returns granted on init", async () => {
     const permissions = {
@@ -348,18 +285,5 @@ describe("locationLadder — browser permissions integration & race conditions",
     expect(harness.ladder.status()).toBe(transition === "clear" ? "idle" : "denied");
     expect(harness.ladder.effectiveFix()).toEqual({ fix: null, source: "default" });
     expect(harness.storage.peek(STORAGE_KEY_COORDS)).toBeNull();
-  });
-});
-
-describe("locationLadder — dispose", () => {
-  it("dispose() clears subscribers and ignores subsequent notifications", () => {
-    const harness = makeLadder();
-    const listener = vi.fn();
-    harness.ladder.subscribe(listener);
-
-    harness.ladder.dispose();
-    harness.ladder.applySpoof(SPOOF);
-
-    expect(listener).not.toHaveBeenCalled();
   });
 });

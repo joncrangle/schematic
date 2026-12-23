@@ -117,6 +117,7 @@ import {
   resetSchedulerForTests,
   runEvaluationCycle,
   type ScheduledEventContext,
+  startScheduler,
 } from "~/services/notifications/ProductionScheduler";
 import { createFakeConditionalCache } from "../helpers/fake-conditional-cache";
 
@@ -352,6 +353,12 @@ describe("ProductionScheduler hosting detection & bootstrap", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it("no-ops on Cloudflare even when called repeatedly", () => {
+    vi.stubGlobal("navigator", { userAgent: "Mozilla/5.0 (Cloudflare-Workers)" });
+    expect(startScheduler()).toEqual({ hosting: "cloudflare", started: false });
+    expect(startScheduler()).toEqual({ hosting: "cloudflare", started: false });
   });
 });
 

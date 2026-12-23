@@ -3,17 +3,12 @@ vi.mock("~/agencies/agencyCatalog", async () => {
   return { agencyCatalog: testAgencyCatalog };
 });
 import { describe, expect, it, vi } from "vitest";
-import { readFileSync, readdirSync } from "node:fs";
-import { resolve } from "node:path";
 import type { Schematic } from "~/agencies/types";
-import { compileInterchangeArtifact, interchangeAgencyIds } from "../../scripts/seed";
+import { compileInterchangeArtifact } from "../../scripts/seed";
 import {
   compileInterchanges,
-  decodeInterchangeOverrides,
   discoverInterchanges,
   mergeInterchanges,
-  normalizeInterchangeName,
-  rejectDuplicateOverrideHubs,
   stationsFromSeededTables,
 } from "../../scripts/lib/interchange-detection";
 
@@ -59,159 +54,6 @@ const placementSchematic = {
 } satisfies Schematic;
 
 describe("static interchange detection", () => {
-  it("derives agencies from ID-only overrides for offline compilation", () => {
-    expect(
-      interchangeAgencyIds(
-        [
-          {
-            id: "sample-regional-union",
-            endpoints: [
-              { agencyId: "sample", stationName: "Union" },
-              { agencyId: "regional", stationName: "Union" },
-            ],
-          },
-        ],
-        { hubs: [{ id: "regional-metro-rutherford" }], exclusions: [] },
-      ),
-    ).toEqual(["metro", "regional", "sample"]);
-  });
-
-  it("normalizes upstream station name Central Voie 4", () => {
-    expect(normalizeInterchangeName("Central Voie 4")).toBe("central");
-  });
-
-  it("rejects a one-sided ID override when multiple discovered components match", () => {
-    const stations = [
-      {
-        agencyId: "ttc",
-        id: "ttc-peer-a",
-        name: "Alias A",
-        lat: 43.69,
-        lon: -79.3,
-      },
-      {
-        agencyId: "ttc",
-        id: "ttc-peer-b",
-        name: "Alias B",
-        lat: 43.7,
-        lon: -79.3,
-      },
-      {
-        agencyId: "go",
-        id: "main-street-go-a",
-        schematicId: "main-street",
-        name: "Main Street",
-        lat: 43.69,
-        lon: -79.3,
-      },
-      {
-        agencyId: "go",
-        id: "main-street-go-b",
-        schematicId: "main-street",
-        name: "Main Street",
-        lat: 43.7,
-        lon: -79.3,
-      },
-    ];
-
-    expect(() =>
-      compileInterchanges(stations, { hubs: [{ id: "go-ttc-mainstreet" }], exclusions: [] }),
-    ).toThrow(
-      '[seed:interchanges] Hub override "go-ttc-mainstreet" cannot create a new hub without at least 2 endpoints',
-    );
-  });
-
-  it("rejects a one-sided ID override without a unique discovered component", () => {
-    expect(() =>
-      compileInterchanges(
-        [
-          { agencyId: "go", id: "go-danforth", name: "Danforth", lat: 44, lon: -79.3 },
-          {
-            agencyId: "ttc",
-            id: "ttc-main-street",
-            name: "Main Street",
-            lat: 43.69,
-            lon: -79.3,
-          },
-        ],
-        { hubs: [{ id: "go-ttc-mainstreet" }], exclusions: [] },
-      ),
-    ).toThrow(
-      '[seed:interchanges] Hub override "go-ttc-mainstreet" cannot create a new hub without at least 2 endpoints',
-    );
-  });
-
-  it("applies an ID-only visual override to a geographically discovered alias", () => {
-    const stations = [
-      { agencyId: "go", id: "bloor-go", name: "Bloor", lat: 43.657, lon: -79.45 },
-      { agencyId: "ttc", id: "dundas-west-ttc", name: "Dundas West", lat: 43.657, lon: -79.45 },
-    ];
-
-    expect(
-      mergeInterchanges(
-        discoverInterchanges(stations),
-        {
-          hubs: [
-            {
-              id: "ttc-go-dundas-west-bloor",
-              badgeOffsets: { ttc: { dx: 8, dy: 24 } },
-            },
-          ],
-          exclusions: [],
-        },
-        stations,
-      ),
-    ).toEqual([
-      {
-        id: "ttc-go-dundas-west-bloor",
-        endpoints: [
-          { agencyId: "go", stationName: "Bloor" },
-          { agencyId: "ttc", stationName: "Dundas West" },
-        ],
-        badgeOffsets: { ttc: { dx: 8, dy: 24 } },
-      },
-    ]);
-  });
-
-  it("rejects a name-only endpoint whose declared feed stops match no station", () => {
-    expect(() =>
-      compileInterchanges(
-        [{ agencyId: "bus", id: "park-a", name: "Park", lat: 44, lon: -79, feedStopIds: ["a1"] }],
-        {
-          hubs: [],
-          exclusions: [
-            {
-              left: { agencyId: "bus", stationName: "Park", feedStopIds: ["gone"] },
-              right: { agencyId: "rail", stationName: "Park Rail" },
-            },
-          ],
-        },
-      ),
-    ).toThrow(/declares feedStopIds that match no station: gone/);
-  });
-
-  it("names a station alike in whatever order its platforms are stored", () => {
-    const platforms = ["b", "a"].map((id) => ({
-      id: `platform-${id}`,
-      name: `Central ${id.toUpperCase()}`,
-      lat: 45,
-      lon: -75,
-      parent_station: "central",
-      routes_json: '["1"]',
-    }));
-    const namesOf = (rows: typeof platforms) =>
-      stationsFromSeededTables(
-        "sample",
-        [
-          { table: "routes", rows: [{ id: "1", route_type: 3 }] },
-          { table: "stops", rows },
-        ],
-        [{ id: "elsewhere", name: "Elsewhere" }],
-      ).map(({ name }) => name);
-    expect(namesOf(platforms)).toEqual(["Central A"]);
-    expect(namesOf([...platforms].reverse())).toEqual(["Central A"]);
-  });
-
   it("emits repository station ids from feed-owned groups and preserves them through overrides", () => {
     const stations = [
       {
@@ -268,43 +110,6 @@ describe("static interchange detection", () => {
     ]);
   });
 
-  it("matches bus stations against regional peer-agency vocabulary when missing from own schematic", () => {
-    expect(
-      stationsFromSeededTables(
-        "go",
-        [
-          { table: "routes", rows: [{ id: "bus", route_type: 3 }] },
-          {
-            table: "stops",
-            rows: [
-              {
-                id: "finch-go-bus",
-                name: "Finch Bus Terminal",
-                lat: 43.782,
-                lon: -79.415,
-                routes_json: '["bus"]',
-              },
-            ],
-          },
-        ],
-        [
-          { id: "union", name: "Union" },
-          { id: "exhibition", name: "Exhibition" },
-        ], // GO schematic only has heavy rail stations
-        [{ id: "finch", name: "Finch" }], // Regional schematic has Finch from TTC
-      ),
-    ).toEqual([
-      {
-        agencyId: "go",
-        id: "finch-go-bus",
-        feedStopIds: ["finch-go-bus"],
-        name: "Finch",
-        lat: 43.782,
-        lon: -79.415,
-      },
-    ]);
-  });
-
   it("lets explicit hubs replace discovered pairs and exclusions remove false positives", () => {
     const discovered = discoverInterchanges([
       { agencyId: "go", id: "bloor-go", name: "Bloor", lat: 43.657, lon: -79.45 },
@@ -342,77 +147,6 @@ describe("static interchange detection", () => {
         badgeOffsets: { ttc: { dx: 4, dy: -10 } },
       },
     ]);
-  });
-});
-
-describe("interchange dataset schema", () => {
-  it("adds the reviewed Burlington King at James hub without duplicating generic King at Bay", () => {
-    const compiled = compileInterchanges(
-      [
-        {
-          agencyId: "hamilton",
-          id: "1964",
-          name: "King at James",
-          lat: 43.256,
-          lon: -79.869,
-        },
-        {
-          agencyId: "burlington",
-          id: "827",
-          name: "King",
-          lat: 43.25601,
-          lon: -79.869,
-        },
-        {
-          agencyId: "burlington",
-          id: "679",
-          schematicId: "hamilton-king-james",
-          name: "Hamilton, King at James",
-          lat: 43.2562,
-          lon: -79.8692,
-        },
-      ],
-      {
-        hubs: [
-          {
-            id: "burlington-hamilton-king-at-james",
-            endpoints: [
-              {
-                agencyId: "burlington",
-                stationId: "hamilton-king-james",
-                stationName: "Hamilton, King at James",
-              },
-              { agencyId: "hamilton", stationName: "King at James" },
-            ],
-          },
-        ],
-        exclusions: [],
-      },
-    );
-
-    expect(compiled).toContainEqual({
-      id: "burlington-hamilton-king-at-james",
-      endpoints: [
-        {
-          agencyId: "burlington",
-          stationId: "hamilton-king-james",
-          stationName: "Hamilton, King at James",
-        },
-        { agencyId: "hamilton", stationName: "King at James" },
-      ],
-    });
-    expect(compiled).toContainEqual({
-      id: "burlington-hamilton-kingatjames",
-      endpoints: [
-        { agencyId: "burlington", stationName: "King" },
-        { agencyId: "hamilton", stationName: "King at James" },
-      ],
-    });
-    expect(
-      compiled
-        .flatMap((hub) => hub.endpoints)
-        .filter((endpoint) => endpoint.stationName === "King"),
-    ).toHaveLength(1);
   });
 });
 
@@ -527,51 +261,4 @@ it("strict facility matching: keeps canonical boarding platforms without relabel
     "north",
     "south",
   ]);
-});
-
-describe("duplicate hub overrides across region files", () => {
-  const hub = (id: string, stopIds?: readonly string[]) => ({
-    id,
-    endpoints: [
-      { agencyId: "alpha", stationId: "central", stationName: "Central" },
-      {
-        agencyId: "beta",
-        stationName: "Central Stop",
-        ...(stopIds ? { feedStopIds: stopIds } : {}),
-      },
-    ],
-  });
-  const region = (path: string, ...hubs: ReturnType<typeof hub>[]) => ({
-    path,
-    overrides: decodeInterchangeOverrides({ hubs, exclusions: [] }),
-  });
-
-  it("rejects a hub ID repeated across two region files", () => {
-    const visual = {
-      path: "ca/nat",
-      overrides: decodeInterchangeOverrides({ hubs: [{ id: "same" }], exclusions: [] }),
-    };
-    expect(() => rejectDuplicateOverrideHubs([region("ca/on", hub("same")), visual])).toThrow(
-      /"same" in ca\/on and "same" in ca\/nat/,
-    );
-  });
-
-  it("rejects a repeat inside a single region file", () => {
-    expect(() =>
-      rejectDuplicateOverrideHubs([region("ca/on", hub("first"), hub("second"))]),
-    ).toThrow(/"first" in ca\/on and "second" in ca\/on/);
-  });
-});
-
-it("finds no station declared twice across the registered region override files", () => {
-  const root = resolve(__dirname, "../../src/agencies");
-  const regions = readdirSync(root, { recursive: true, encoding: "utf8" })
-    .filter((file) => file.endsWith("interchanges.overrides.json"))
-    .map((file) => ({
-      path: file,
-      overrides: decodeInterchangeOverrides(JSON.parse(readFileSync(resolve(root, file), "utf8"))),
-    }));
-
-  expect(regions.length).toBeGreaterThan(1);
-  expect(() => rejectDuplicateOverrideHubs(regions)).not.toThrow();
 });

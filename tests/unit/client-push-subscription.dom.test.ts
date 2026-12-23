@@ -9,7 +9,9 @@ import { MemoryLocalStorage } from "../helpers/fixtures";
 import {
   checkAndHealPushSubscription,
   getStoredVapidKey,
+  healPushSubscription,
   registerPushHealListener,
+  subscribeToPush,
   unsubscribeFromPush,
   urlBase64ToUint8Array,
   HEAL_TIMESTAMP_STORAGE_KEY,
@@ -159,6 +161,55 @@ describe("Client Push Subscription Helpers & Lifecycle", () => {
     if (originalWindowFetch) Object.defineProperty(window, "fetch", originalWindowFetch);
   });
 
+  describe("stored VAPID key persistence", () => {
+    it("records the VAPID public key used at subscribe time and getStoredVapidKey reads it back", async () => {
+      stubPushGlobalsGranted();
+      getVapidKeyMock.mockResolvedValue({ configured: true, publicKey: SERVER_KEY_A });
+      setupServiceWorkerWorld({});
+
+      const result = await subscribeToPush(makePrefs());
+      expect(result.success).toBe(true);
+      expect(syncMock).toHaveBeenCalledTimes(1);
+      expect(localStorage.getItem(STORED_VAPID_KEY_STORAGE_KEY)).toBe(SERVER_KEY_A);
+      expect(getStoredVapidKey()).toBe(SERVER_KEY_A);
+
+      vi.unstubAllGlobals();
+    });
+
+    it("does not record a stored key when subscription fails", async () => {
+      stubPushGlobalsGranted();
+      getVapidKeyMock.mockResolvedValue({
+        configured: true,
+        publicKey: SERVER_KEY_A,
+      });
+      setupServiceWorkerWorld({});
+      syncMock.mockRejectedValue(new Error("server down"));
+
+      const result = await subscribeToPush(makePrefs());
+      expect(result.success).toBe(false);
+      expect(localStorage.getItem(STORED_VAPID_KEY_STORAGE_KEY)).toBeNull();
+
+      vi.unstubAllGlobals();
+    });
+
+    it("removes the stored VAPID key after a successful unsubscribe", async () => {
+      vi.stubGlobal("Notification", { permission: "granted" });
+      vi.stubGlobal("PushManager", {});
+      localStorage.setItem(STORED_VAPID_KEY_STORAGE_KEY, SERVER_KEY_A);
+
+      const sub = makeFakeSubscription();
+      setupServiceWorkerWorld({ subscription: sub });
+
+      const result = await unsubscribeFromPush();
+      expect(result.success).toBe(true);
+      expect(deleteMock).toHaveBeenCalledTimes(1);
+      expect(sub.unsubscribe).toHaveBeenCalledTimes(1);
+      expect(localStorage.getItem(STORED_VAPID_KEY_STORAGE_KEY)).toBeNull();
+
+      vi.unstubAllGlobals();
+    });
+  });
+
   describe("push subscription healing", () => {
     it("heals a browser key mismatch even when local bookkeeping matches the server", async () => {
       stubPushGlobalsGranted();
@@ -285,6 +336,101 @@ describe("Client Push Subscription Helpers & Lifecycle", () => {
       expect(localStorage.getItem(HEAL_TIMESTAMP_STORAGE_KEY)).toBe(oneHourAgo);
       vi.unstubAllGlobals();
     });
+
+    it.each([null, SERVER_KEY_B])(
+      "uses the browser's matching key without tearing down when local bookkeeping is %s",
+      async (storedKey) => {
+        stubPushGlobalsGranted();
+        if (storedKey) localStorage.setItem(STORED_VAPID_KEY_STORAGE_KEY, storedKey);
+        getVapidKeyMock.mockResolvedValue({ configured: true, publicKey: SERVER_KEY_A });
+        const sub = makeFakeSubscription();
+        sub.options = {
+          applicationServerKey: new Uint8Array(urlBase64ToUint8Array(SERVER_KEY_A)).buffer,
+        };
+        setupServiceWorkerWorld({ subscription: sub });
+        expect(await checkAndHealPushSubscription(makePrefs())).toBe("not-needed");
+        expect(sub.unsubscribe).not.toHaveBeenCalled();
+        expect(localStorage.getItem(STORED_VAPID_KEY_STORAGE_KEY)).toBe(SERVER_KEY_A);
+      },
+    );
+
+    it("heals a subscribed client whose stored VAPID key differs from the server key", async () => {
+      stubPushGlobalsGranted();
+      localStorage.setItem(STORED_VAPID_KEY_STORAGE_KEY, SERVER_KEY_A);
+      getVapidKeyMock.mockResolvedValue({ configured: true, publicKey: SERVER_KEY_B });
+      const staleSub = makeFakeSubscription();
+      setupServiceWorkerWorld({ subscription: staleSub });
+
+      const status = await checkAndHealPushSubscription(makePrefs());
+
+      // Heal = tear down the stale subscription first (InvalidStateError
+      // otherwise), then re-subscribe under the current server key.
+      expect(status).toBe("healed");
+      expect(staleSub.unsubscribe).toHaveBeenCalledTimes(1);
+      expect(deleteMock).toHaveBeenCalledTimes(1);
+      expect(localStorage.getItem(STORED_VAPID_KEY_STORAGE_KEY)).toBe(SERVER_KEY_B);
+      expect(syncMock).toHaveBeenCalledTimes(1);
+      // The attempt is stamped so repeats stay rate-limited.
+      expect(localStorage.getItem(HEAL_TIMESTAMP_STORAGE_KEY)).toBeTruthy();
+      vi.unstubAllGlobals();
+    });
+
+    it("heals again once the rate-limit window has elapsed", async () => {
+      stubPushGlobalsGranted();
+      const sevenHoursAgo = String(Date.now() - 7 * 60 * 60 * 1000);
+      localStorage.setItem(HEAL_TIMESTAMP_STORAGE_KEY, sevenHoursAgo);
+      localStorage.setItem(STORED_VAPID_KEY_STORAGE_KEY, SERVER_KEY_A);
+      getVapidKeyMock.mockResolvedValue({ configured: true, publicKey: SERVER_KEY_B });
+      const staleSub = makeFakeSubscription();
+      setupServiceWorkerWorld({ subscription: staleSub });
+
+      const status = await healPushSubscription(makePrefs());
+
+      expect(status).toBe("healed");
+      expect(staleSub.unsubscribe).toHaveBeenCalledTimes(1);
+      expect(Number(localStorage.getItem(HEAL_TIMESTAMP_STORAGE_KEY))).toBeGreaterThan(
+        Number(sevenHoursAgo),
+      );
+      vi.unstubAllGlobals();
+    });
+  });
+
+  it("returns permission_denied error result gracefully when push notification permission is not granted", async () => {
+    vi.stubGlobal("Notification", {
+      permission: "denied",
+      requestPermission: vi.fn().mockResolvedValue("denied"),
+    });
+    vi.stubGlobal("PushManager", {});
+    Object.defineProperty(navigator, "serviceWorker", {
+      value: { ready: Promise.resolve({}) },
+      configurable: true,
+    });
+
+    const result = await subscribeToPush(makePrefs());
+    expect(result.success).toBe(false);
+    expect(result.reason).toBe("permission_denied");
+    expect(result.message).toContain("permission");
+
+    vi.unstubAllGlobals();
+  });
+
+  it("returns vapid_unconfigured or network_error when VAPID keys are missing", async () => {
+    vi.stubGlobal("Notification", {
+      permission: "granted",
+      requestPermission: vi.fn().mockResolvedValue("granted"),
+    });
+    vi.stubGlobal("PushManager", {});
+    Object.defineProperty(navigator, "serviceWorker", {
+      value: { ready: Promise.resolve({}) },
+      configurable: true,
+    });
+
+    const result = await subscribeToPush(makePrefs());
+    expect(result.success).toBe(false);
+    expect(["vapid_unconfigured", "network_error"]).toContain(result.reason);
+    expect(result.message).toBeTruthy();
+
+    vi.unstubAllGlobals();
   });
 });
 

@@ -1,3 +1,4 @@
+import type { PushSubscriptionRecord } from "~/domain/notifications/types";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Effect, Layer } from "effect";
 import type { AgencyProvider } from "~/agencies/types";
@@ -240,5 +241,83 @@ describe("AgencyTaskRunner public seams", () => {
     callbacks.get("alpha")!();
     await runner.getEvaluationStack(alpha);
     expect(builds).toBe(4);
+  });
+
+  it.each([
+    ["a drawn line", "90001", "Harbour Line"],
+    ["no drawn line", "90002", "Route 90002"],
+  ])("names a recovery for %s without a transit database read", async (_label, routeId, name) => {
+    resolveBinding.mockClear();
+    const now = Date.now();
+    const schematic = makeStationSchematic(["Elm", "Oak"], "EX");
+    const agency = makeTestProvider(
+      { id: "sample", alertInterpretation: { routeLineMap: { "90001": "EX" } } },
+      { ...schematic, lines: schematic.lines.map((line) => ({ ...line, name: "Harbour Line" })) },
+    );
+    const titles: string[] = [];
+    const subscription: PushSubscriptionRecord = {
+      id: "sub",
+      endpoint: "https://push.example.com/sub",
+      p256dh: "key",
+      auth: "auth",
+      favouriteLines: [],
+      favouriteStations: [],
+      favouriteSurfaceRoutes: [{ agencyId: "sample", routeId }],
+      commuteSchedules: [
+        {
+          id: "always",
+          label: "Always",
+          enabled: true,
+          days: [0, 1, 2, 3, 4, 5, 6],
+          start: "00:00",
+          end: "23:59",
+        },
+      ],
+      timezone: "UTC",
+      createdAt: now,
+      updatedAt: now,
+    };
+    const repository = createMemorySubscriptionRepository();
+    const dependencies = Layer.merge(
+      repository,
+      createMockVapidClient(async (_subscription, payload) => {
+        titles.push(payload.title);
+        return { success: true, statusCode: 201, expired: false };
+      }),
+    );
+    const evaluator = await Effect.runPromise(
+      Effect.gen(function* () {
+        yield* (yield* SubscriptionRepository).upsertSubscription(subscription);
+        return yield* AlertEvaluatorService;
+      }).pipe(
+        Effect.provide(
+          Layer.merge(createLiveAlertEvaluatorService(), dependencies).pipe(
+            Layer.provide(dependencies),
+          ),
+        ),
+      ),
+    );
+    const runner = new AgencyTaskRunner({
+      buildStack: async () => ({ evaluator }),
+      vapidConfig: () => ({ publicKey: "public", privateKey: "private", subject: "mailto:test" }),
+    });
+    const snapshot = {
+      agencyId: "sample",
+      generatedAt: now,
+      freshness: "live" as const,
+      alerts: [
+        makeAgencyAlert({
+          severity: "severe",
+          affectedRouteIds: [routeId],
+          startsAt: now - 1_000,
+        }),
+      ],
+    };
+    await runner.evaluateSnapshot(agency, snapshot);
+    await runner.evaluateSnapshot(agency, { ...snapshot, alerts: [] });
+
+    expect(titles).toHaveLength(2);
+    expect(titles[1]).toContain(name);
+    expect(resolveBinding).not.toHaveBeenCalled();
   });
 });

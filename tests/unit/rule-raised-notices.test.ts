@@ -1,3 +1,4 @@
+import { createInvocationBudget } from "~/infrastructure/http/InvocationIo";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Effect, Layer } from "effect";
 import type { AgencySnapshot, AlertInterpretationRule, GenericAlert } from "~/agencies/types";
@@ -11,6 +12,7 @@ import type {
 } from "~/domain/notifications/types";
 import {
   createD1SubscriptionRepository,
+  makeD1SubscriptionRepositoryService,
   createMemorySubscriptionRepository,
   SubscriptionRepository,
 } from "~/infrastructure/storage/SubscriptionRepository";
@@ -395,6 +397,13 @@ describe("rule-raised notification delivery", () => {
       expect(before["raised:sent"]?.absentSince).toBeUndefined();
       expect(after["raised:sent"]?.absentSince).toBe(NOW);
     });
+
+    it("times only raised rows on a partial read", async () => {
+      const { after } = await evaluate(partial, true);
+
+      expect(after["stated-sent"]?.absentSince).toBeUndefined();
+      expect(after["raised:sent"]?.absentSince).toBe(NOW);
+    });
   });
 
   it.each([["the same wording", direction(0), direction(1)]])(
@@ -408,4 +417,161 @@ describe("rule-raised notification delivery", () => {
       expect(allClears(sent)).toEqual([0, 0, 0, 0, 1, 0]);
     },
   );
+
+  it.each<[string, Refusal]>([
+    ["a server error", { statusCode: 500 }],
+    ["a rejected subscription", { statusCode: 400 }],
+    ["a rate limit that states no wait", { statusCode: 429 }],
+    ["no answer", { statusCode: 0 }],
+  ])("sends the next push at once after a raised push meets %s", async (_, refusal) => {
+    for (const adapter of ["memory", "sqlite"] as const) {
+      const { sent, owed } = await replay([[stopNotice], [stopNotice, suspension]], {
+        adapter,
+        reject: (_payload, read) => (read === 0 ? refusal : undefined),
+      });
+
+      expect(bodies(sent[1]!)[0]).toBe("Route 50 is suspended.");
+      expect(owed).toEqual([]);
+    }
+  });
+
+  it("sends a stated all-clear while a raised row's notice has only eased", async () => {
+    const detour = notice("detour", "DETOUR", "One stop is out of service.", {
+      title: "Route 50 detour",
+    });
+    const eased = { ...detour, description: "Route 50 runs with delays." };
+
+    const { sent } = await replay([[suspension, detour], [eased]]);
+
+    expect(sent[1]!.filter((push) => push.includes("Route 50 has ended"))).toHaveLength(1);
+  });
+
+  it("sends no all-clear when a raised detour ends beside a suspension", async () => {
+    const detour = notice("detour", "DETOUR", "One stop is out of service.", {
+      title: "Route 50 detour",
+    });
+
+    const { sent } = await replay([[suspension, detour], [suspension], [], []]);
+
+    expect(allClears(sent)).toEqual([0, 0, 1, 0]);
+  });
+
+  it("holds a suspension's all-clear for a raised copy that names its route only in its text", async () => {
+    const merged = [
+      copy("DETOUR", "Buses detour.", { title: "Route 1 detour", routeIds: ["1"] }),
+      copy("DETOUR", "One stop is out of service on Route 50.", {
+        title: "Stop notice",
+        routeIds: ["1"],
+      }),
+    ];
+
+    const { sent } = await replay([[suspension], merged, merged, []]);
+
+    expect(allClears(sent)).toEqual([0, 0, 0, 1]);
+  });
+
+  it("retries a rejected raised all-clear without delaying another push", async () => {
+    const other = notice("other", "NO_SERVICE", "Route 60 is suspended.", {
+      title: "Route 60 suspended",
+      routeIds: ["60"],
+    });
+
+    const { sent } = await replay([[stopNotice], [], [other], []], {
+      riders: [
+        rider("rider", {
+          favouriteSurfaceRoutes: [
+            { agencyId: "fictional", routeId: "50" },
+            { agencyId: "fictional", routeId: "60" },
+          ],
+        }),
+      ],
+      reject: (_payload, read) => (read === 1 ? 500 : undefined),
+    });
+
+    expect(bodies(sent[2]!)[0]).toBe("Route 60 is suspended.");
+    expect(allClears(sent)).toEqual([0, 0, 1, 1]);
+  });
+
+  it("delays rather than drops a network all-clear while a raised notice is listed", async () => {
+    const washroom = notice("washroom", "DETOUR", "Washroom cleaning is paused.", {
+      title: "Terminal washroom",
+    });
+
+    const { sent } = await replay([
+      [networkSuspension],
+      [networkSuspension, washroom],
+      [washroom],
+      [],
+      [],
+    ]);
+
+    expect(allClears(sent)).toEqual([0, 0, 0, 2, 0]);
+  });
+
+  it("pushes a raised notice again when it returns after a rejected all-clear", async () => {
+    const detour = notice("detour", "DETOUR", "One stop is out of service.", {
+      title: "Route 50 detour",
+    });
+    const { sent } = await replay([[detour], [], [detour]], {
+      reject: (_payload, read) => (read === 1 ? 500 : undefined),
+    });
+
+    expect(bodies(sent[2]!)).toEqual(["One stop is out of service."]);
+  });
+});
+
+describe("the query a read holds back for the rows it writes", () => {
+  const row = (incidentKey: string): AlertDeliveryRecord => ({
+    id: "row",
+    agencyId: "fictional",
+    alertId: incidentKey.endsWith("-w") ? "raised:ended" : "ended",
+    incidentKey,
+    subscriptionId: "rider",
+    routeId: "50",
+    status: "active_sent",
+    deliveredAt: NOW - MINUTE,
+    locale: "en-CA",
+  });
+
+  /** How many times one read over a rider's row reserves a write. */
+  async function reservations(delivery: AlertDeliveryRecord) {
+    let count = 0;
+    const repository = makeD1SubscriptionRepositoryService(await createMemoryD1(), {
+      fallbackTimezone: "UTC",
+      queryBudget: createInvocationBudget(50),
+    });
+    const counting = Layer.succeed(SubscriptionRepository, {
+      ...repository,
+      reserveDeliveryWrite: () => {
+        count += 1;
+        return repository.reserveDeliveryWrite!();
+      },
+    });
+    const dependencies = Layer.merge(
+      counting,
+      createMockVapidClient(async () => ({ success: true, statusCode: 201, expired: false })),
+    );
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const repository = yield* SubscriptionRepository;
+        yield* repository.upsertSubscription(rider("rider"));
+        yield* repository.recordDelivery(delivery);
+        yield* (yield* AlertEvaluatorService).evaluateAndDispatch(interpret([]), NOW);
+      }).pipe(
+        Effect.provide(
+          Layer.merge(
+            dependencies,
+            createLiveAlertEvaluatorService().pipe(Layer.provide(dependencies)),
+          ),
+        ),
+      ),
+    );
+    return count;
+  }
+
+  it("reserves one for a row another push may close, and none for a rule-raised row", async () => {
+    // The raised row is saved apart, after every push, so it must not cost one its query.
+    expect(await reservations(row("v1-5eed"))).toBeGreaterThan(0);
+    expect(await reservations(row("v1-5eed-w"))).toBe(0);
+  });
 });
