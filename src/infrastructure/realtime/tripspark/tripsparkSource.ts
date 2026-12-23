@@ -61,7 +61,9 @@ function readDirection(directionName: unknown, routeName: unknown) {
   const name = text(directionName);
   const bound = /^(in|out)\s*bound$/iu.exec(name)?.[1];
   if (bound) return { directionName: `${bound}bound` };
-  if (/^(?:regular\s+)?loop$/iu.test(name)) return { directionName: "loop" };
+  // "Full Route" and "to/from Downtown & Mall" are sites' names for the whole circuit.
+  if (/^(?:(?:regular\s+)?loop|full\s+route|to\s*\/\s*fro?m\b.*)$/iu.test(name))
+    return { directionName: "loop" };
   // A bilingual site repeats the word, as in "North / Nord".
   const [compass, ...others] = new Set(name.split("/").map(normalizeCardinalDirection));
   if (compass && others.length === 0) return { directionName: compass };

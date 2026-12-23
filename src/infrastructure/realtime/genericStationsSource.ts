@@ -40,7 +40,9 @@ import {
   directionSemanticForCanonicalLabel,
   generatedDirectionLabelText,
   isNorthSouthDirectionIdsInverted,
+  parseHeadsign,
   scheduledHeadsignDestination,
+  isTripLabel,
   isUninformativeLoopSign,
   scheduledHeadsignDirection,
   type GeneratedBearingLabel,
@@ -1447,6 +1449,24 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       .replace(/[^\p{L}\p{N}]+/gu, " ")
       .trim();
   const sameName = (a: string, b: string) => foldName(a) === foldName(b);
+  /** Every name the operator may sign a route by, to tell its own name from a destination. */
+  const routeNamesFor = (routeId: string | undefined): readonly (string | undefined)[] => [
+    routeId,
+    opts.lineMetadata?.find(({ id }) => id === routeId)?.name,
+  ];
+  /** Whether a trip's static sign gives no destination: it is blank or a trip label, or ends in one. */
+  const isPlaceless = (
+    { headsign: sign, routeShortName }: TripTerminal,
+    routeId: string | undefined,
+  ): boolean => {
+    const names = [routeShortName, ...routeNamesFor(routeId)];
+    // "Fictional Exchange to Route 81" reads as bound for "Route 81".
+    return (
+      !sign?.trim() ||
+      isTripLabel(sign, names) ||
+      isTripLabel(parseHeadsign(sign).destination, names)
+    );
+  };
   /** A trip's end as a rider names it: its terminal station, scheduled headsign, or last stop. */
   const scheduledDestinationFor = (
     terminal: TripTerminal | undefined,
@@ -1459,12 +1479,11 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     const end = stationByStop.get(terminal.stopId);
     if (end && end.id !== station.id) return end.name;
     if (isUnsignedLoop(terminal, routeId)) return undefined;
-    const headsign = scheduledHeadsignDestination(
-      terminal.headsign,
-      routeId,
-      terminal.routeShortName,
-    );
-    if (!end && isUnlabelled && endsUnnamed(terminal)) return stopNames.get(terminal.stopId);
+    const headsign = isPlaceless(terminal, routeId)
+      ? undefined
+      : scheduledHeadsignDestination(terminal.headsign, routeId, terminal.routeShortName);
+    if (!end && isUnlabelled && endsUnnamed(terminal, routeId))
+      return stopNames.get(terminal.stopId);
     if (!end || (headsign && !sameName(headsign, station.name))) return headsign;
     // The trip calls at two of this station's stops, so its last stop is all a blank row can name.
     const isBlank =
@@ -1481,8 +1500,10 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     return first === last && first === hubOf(terminal.stopId);
   };
   /** Whether neither the drawing nor the feed names where the trip goes. */
-  const endsUnnamed = (terminal: TripTerminal): boolean =>
-    !terminal.headsign?.trim() && !stationByStop.has(terminal.stopId) && !closesPattern(terminal);
+  const endsUnnamed = (terminal: TripTerminal, routeId: string | undefined): boolean =>
+    isPlaceless(terminal, routeId) &&
+    !stationByStop.has(terminal.stopId) &&
+    !closesPattern(terminal);
   /** The added trip's last listed stop; naming this station says the trip goes no further. */
   const addedDestinationFor = (
     { addedTripEnd: end }: ArrivalPrediction,
@@ -1508,9 +1529,9 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     if (!terminal || !closesPattern(terminal)) return false;
     const hub = stationByStop.get(terminal.stopId);
     return (
-      !terminal.headsign ||
-      isUninformativeLoopSign(terminal.headsign, routeId, terminal.routeShortName) ||
-      (hub !== undefined && sameName(terminal.headsign, hub.name))
+      isPlaceless(terminal, routeId) ||
+      isUninformativeLoopSign(terminal.headsign!) ||
+      (hub !== undefined && sameName(terminal.headsign!, hub.name))
     );
   };
   const staticRouteId = (routeId: string): string => {
@@ -1666,9 +1687,9 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
           { concurrency: 4 },
         );
       }
-      for (const terminals of terminalsByRoute.values())
+      for (const [routeId, terminals] of terminalsByRoute)
         for (const terminal of terminals.values())
-          if (endsUnnamed(terminal)) unnamedEnds.add(terminal.stopId);
+          if (endsUnnamed(terminal, normalizeRouteId(routeId))) unnamedEnds.add(terminal.stopId);
       // A failed name read leaves rows unlabelled rather than failing the board.
       const stopNames: ReadonlyMap<string, string> =
         unnamedEnds.size > 0 && opts.getStopNames
@@ -1957,7 +1978,11 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       // (both Lakeshore legs read northbound leaving Union). Bucket by
       // headsign so they never merge; labels stay plain unless buckets
       // actually collide.
-      const headsign = prediction.headsign && destinationName(prediction.headsign);
+      const isSignedByRoute =
+        prediction.headsign !== undefined &&
+        isTripLabel(prediction.headsign, routeNamesFor(targetRouteId));
+      const headsign =
+        prediction.headsign && !isSignedByRoute ? destinationName(prediction.headsign) : undefined;
       // A rail trip can end beyond the simplified drawing or turn short.
       const scheduledDestination =
         headsign || (label && opts.routeType !== "rail")
@@ -1973,7 +1998,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         rawDirection === "loop" ||
         (!terminal &&
           (isAddedLoop(prediction, station) ||
-            (prediction.runsWholeLine === true &&
+            ((prediction.runsWholeLine === true || isSignedByRoute) &&
               predLineId !== undefined &&
               opts.ringLineIds?.has(predLineId) === true)));
       const number = routeNumber(prediction.routeId);

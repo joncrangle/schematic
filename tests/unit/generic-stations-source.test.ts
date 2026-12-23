@@ -171,6 +171,12 @@ it.each([
     true,
   ],
   [
+    "loops under a sign that names only its route and day",
+    { patternEnds: ["hub-b", "hub-a"], headsign: "Route 7 Weekday Trip" },
+    "Loop",
+    true,
+  ],
+  [
     "loops under a sign that is only a number",
     { patternEnds: ["hub-b", "hub-a"], headsign: "121" },
     "Loop",
@@ -1408,7 +1414,50 @@ it("labels a trip whose static sign states only Ouest", async () => {
   expect(rows).toEqual([{ ...expected, minutes: [5] }]);
 });
 
-describe("a timetabled trip with no sign ending at a stop no station covers", () => {
+it("labels a live bus signed only by a line drawn as a ring", async () => {
+  const now = 1_700_000_000_000;
+  const schematic = makeStationSchematic(["Hub", "Mill", "Quay"], "7");
+  const corners = [
+    { x: 0, y: 0 },
+    { x: 40, y: 90 },
+    { x: 80, y: 20 },
+    { x: 0, y: 0 },
+  ];
+  const source = createAgencyProvider({
+    manifest: makeTestManifest({
+      stationService: { routeType: "bus" },
+      realtime: {
+        feeds: [
+          {
+            kind: "station_departures",
+            format: "json",
+            url: "https://ring-sign.test/stops/{stopId}",
+            responseMapping: {
+              routesPath: "$",
+              routeIdField: "route",
+              departuresField: "$",
+              timeField: "at",
+              headsignField: "sign",
+            },
+          },
+        ],
+      },
+    }),
+    schematic: { ...schematic, lines: [{ ...schematic.lines[0]!, points: corners }] },
+  }).createStationsSource!({
+    fetch: (async () =>
+      Response.json([
+        { route: "7", at: new Date(now + 60_000).toISOString(), sign: "Route 7" },
+      ])) as unknown as typeof fetch,
+    now: () => now,
+  });
+
+  const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
+
+  expect(card!.arrivals).toMatchObject([{ label: "Loop", isLoop: true }]);
+});
+
+describe("a timetabled trip with no destination ending at a stop no station covers", () => {
   const end = { stopId: "harbour-kerb", stopSequence: 9 };
   const rowsFor = (
     terminal: object,
@@ -1420,9 +1469,11 @@ describe("a timetabled trip with no sign ending at a stop no station covers", ()
     });
   const named = () => Effect.succeed(new Map([["harbour-kerb", "Harbour"]]));
 
-  it("names its last stop", async () => {
-    const terminal = {};
-
+  it.each([
+    ["is blank", {}],
+    ["names only its route and day", { headsign: "Route 4 Weekday Trip" }],
+    ["ends in another route's number", { headsign: "Market to Route 81" }],
+  ])("names its last stop when its sign %s", async (_name, terminal) => {
     expect(await rowsFor(terminal, named)).toMatchObject([{ label: "→ Harbour", minutes: [5] }]);
   });
 
