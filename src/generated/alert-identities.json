@@ -1456,6 +1456,14 @@
       },
       "tripBuckets": 1
     },
+    "indigo": {
+      "sourceHash": "ade6232326d8c731409a7b69fbff9543ff8dca32191f35bf3472dce8d86b5f9a",
+      "generation": "8168572d47b329a3ec7ed9cc049cfea5415228dbe286c4085dc9178c5243b865",
+      "scope": {
+        "hash": "2a8233f3f0eb628cdcf6004e22f25cace58fed4a7b9e040a89c722d926c24261",
+        "bytes": 4123
+      }
+    },
     "indygo": {
       "sourceHash": "79d9ff43aa6300f9c17c5e859e2bb8a44e060a86f79ae27d1382d45b7ac5710d",
       "generation": "6cf653ed7c26a3af587660bbf1428da9bf7bdb1588bc9b63ac497e6c3c525f87",

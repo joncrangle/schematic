@@ -1,6 +1,21 @@
 {
   "hubs": [
     {
+      "id": "indigo-flixbus-us-kovalchick",
+      "endpoints": [
+        {
+          "agencyId": "indigo",
+          "stationName": "KCAC Bus Shelter on Pratt Dr",
+          "feedStopIds": ["29"]
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Indiana (Kovalchick Complex)",
+          "feedStopIds": ["f218b741-058a-41cf-95e5-4ece336c59f4"]
+        }
+      ]
+    },
+    {
       "id": "rvta-flixbus-us-williamsport",
       "endpoints": [
         {

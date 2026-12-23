@@ -680,6 +680,8 @@ import nycFerryManifestRaw from "./us/ny/nyc-ferry/manifest.json";
 import nycFerrySchematicRaw from "./us/ny/nyc-ferry/schematic.json";
 import beeLineManifestRaw from "./us/ny/bee-line/manifest.json";
 import beeLineSchematicRaw from "./us/ny/bee-line/schematic.json";
+import indigoManifestRaw from "./us/pa/indigo/manifest.json";
+import indigoSchematicRaw from "./us/pa/indigo/schematic.json";
 import westmorelandTransitManifestRaw from "./us/pa/westmoreland-transit/manifest.json";
 import westmorelandTransitSchematicRaw from "./us/pa/westmoreland-transit/schematic.json";
 import hartransitManifestRaw from "./us/ct/hartransit/manifest.json";
@@ -1062,6 +1064,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(citrusConnectionManifestRaw, citrusConnectionSchematicRaw),
   lazyDefinition(cdtaManifestRaw, cdtaSchematicRaw),
   lazyDefinition(duluthTransitManifestRaw, duluthTransitSchematicRaw),
+  lazyDefinition(indigoManifestRaw, indigoSchematicRaw),
   lazyDefinition(westmorelandTransitManifestRaw, westmorelandTransitSchematicRaw),
   lazyDefinition(hartransitManifestRaw, hartransitSchematicRaw),
   lazyDefinition(ncrtdManifestRaw, ncrtdSchematicRaw),
