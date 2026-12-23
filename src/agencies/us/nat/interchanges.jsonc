@@ -4129,6 +4129,35 @@
     ]
   },
   {
+    "id": "amtrak-hart-tampa",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Tampa",
+        "feedStopIds": [
+          "TPA"
+        ]
+      },
+      {
+        "agencyId": "hart",
+        "stationName": "Union Station",
+        "stationId": "union-station",
+        "feedStopIds": [
+          "403",
+          "404",
+          "546",
+          "7808",
+          "7900",
+          "7960",
+          "8108",
+          "8109",
+          "8112",
+          "8113"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-hrt-newportnews",
     "endpoints": [
       {
@@ -6262,6 +6291,31 @@
         "agencyId": "green-bay-metro",
         "stationName": "Transit Center",
         "stationId": "transit-center"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-hart-psta-mariontransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Tampa Bus Station",
+        "feedStopIds": [
+          "e7dd5c96-acab-4323-ba02-0b684fc21d33"
+        ]
+      },
+      {
+        "agencyId": "hart",
+        "stationName": "Marion Transit Center",
+        "stationId": "mtc"
+      },
+      {
+        "agencyId": "psta",
+        "stationName": "MARION TRANSIT PARKING LOT",
+        "feedStopIds": [
+          "5214",
+          "9886"
+        ]
       }
     ]
   },

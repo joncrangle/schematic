@@ -74,6 +74,23 @@
     ]
   },
   {
+    "id": "gopasco-hart-wiregrassparkandride",
+    "endpoints": [
+      {
+        "agencyId": "gopasco",
+        "stationName": "Wiregrass Park and Ride",
+        "stationId": "wiregrass"
+      },
+      {
+        "agencyId": "hart",
+        "stationName": "Wiregrass Park n Ride",
+        "feedStopIds": [
+          "7977"
+        ]
+      }
+    ]
+  },
+  {
     "id": "gopasco-hernando-county-thebus-emeraldbeachsus19",
     "endpoints": [
       {
@@ -144,6 +161,84 @@
         ]
       }
     ]
+  },
+  {
+    "id": "hart-psta-hattricks",
+    "endpoints": [
+      {
+        "agencyId": "hart",
+        "stationName": "Hattricks",
+        "stationId": "hattricks"
+      },
+      {
+        "agencyId": "psta",
+        "stationName": "JACKSON ST + FRANKLIN ST N",
+        "feedStopIds": [
+          "5205",
+          "5242"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hart-psta-northwesttransfercenter-1ab913d61380",
+    "endpoints": [
+      {
+        "agencyId": "hart",
+        "stationName": "Northwest Transfer Center",
+        "stationId": "nwtc"
+      },
+      {
+        "agencyId": "psta",
+        "stationName": "NORTH WEST TRANSFER CENTER TAMPA",
+        "feedStopIds": [
+          "5501"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hart-psta-northwesttransfercenter-9c8c1aee3de1",
+    "endpoints": [
+      {
+        "agencyId": "hart",
+        "stationName": "Northwest Transfer Center",
+        "stationId": "nwtc"
+      },
+      {
+        "agencyId": "psta",
+        "stationName": "WATERS AVE + SHELDON RD",
+        "feedStopIds": [
+          "5500",
+          "5502"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hart-psta-tampaairport",
+    "endpoints": [
+      {
+        "agencyId": "hart",
+        "stationName": "Tampa Airport",
+        "stationId": "airport"
+      },
+      {
+        "agencyId": "psta",
+        "stationName": "Tampa Airport (TPA)",
+        "stationId": "tampa-airport"
+      }
+    ],
+    "badgeOffsets": {
+      "hart": {
+        "dx": -55.5,
+        "dy": 28
+      },
+      "psta": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "lynx-sunrail-adventhealth",
