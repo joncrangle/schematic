@@ -672,6 +672,8 @@ import davenportCitibusManifestRaw from "./us/ia/davenport-citibus/manifest.json
 import davenportCitibusSchematicRaw from "./us/ia/davenport-citibus/schematic.json";
 import transfortManifestRaw from "./us/co/transfort/manifest.json";
 import transfortSchematicRaw from "./us/co/transfort/schematic.json";
+import valleyRegionalTransitManifestRaw from "./us/id/valley-regional-transit/manifest.json";
+import valleyRegionalTransitSchematicRaw from "./us/id/valley-regional-transit/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -1039,4 +1041,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(davenportCitibusManifestRaw, davenportCitibusSchematicRaw),
   lazyDefinition(transfortManifestRaw, transfortSchematicRaw),
   lazyDefinition(bloomingtonTransitManifestRaw, bloomingtonTransitSchematicRaw),
+  lazyDefinition(valleyRegionalTransitManifestRaw, valleyRegionalTransitSchematicRaw),
 ];

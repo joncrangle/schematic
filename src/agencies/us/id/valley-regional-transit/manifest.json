@@ -1,0 +1,278 @@
+{
+  "id": "valley-regional-transit",
+  "name": "Valley Regional Transit",
+  "shortName": "VRT",
+  "serviceArea": "Boise, Meridian, Nampa and Caldwell, Idaho",
+  "brandColor": "#253C80",
+  "locale": "en-US",
+  "timezone": "America/Boise",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "id"
+  },
+  "bounds": [
+    {
+      "minLat": 43.56416984,
+      "maxLat": 43.5979548,
+      "minLon": -116.23807626,
+      "maxLon": -116.2015676
+    },
+    {
+      "minLat": 43.56772895,
+      "maxLat": 43.59880166,
+      "minLon": -116.1987391,
+      "maxLon": -116.16232963
+    },
+    {
+      "minLat": 43.5691175,
+      "maxLat": 43.57845025,
+      "minLon": -116.15380196,
+      "maxLon": -116.12158103
+    },
+    {
+      "minLat": 43.56993384,
+      "maxLat": 43.56993584,
+      "minLon": -116.11832528,
+      "maxLon": -116.11832328
+    },
+    {
+      "minLat": 43.57166953,
+      "maxLat": 43.59452157,
+      "minLon": -116.3167582,
+      "maxLon": -116.28157706
+    },
+    {
+      "minLat": 43.57539268,
+      "maxLat": 43.59210687,
+      "minLon": -116.55724435,
+      "maxLon": -116.52258964
+    },
+    {
+      "minLat": 43.57871909,
+      "maxLat": 43.59795098,
+      "minLon": -116.5921412,
+      "maxLon": -116.56243034
+    },
+    {
+      "minLat": 43.58071799,
+      "maxLat": 43.59821801,
+      "minLon": -116.27857308,
+      "maxLon": -116.2432775
+    },
+    {
+      "minLat": 43.58486076,
+      "maxLat": 43.59902673,
+      "minLon": -116.43425088,
+      "maxLon": -116.41316886
+    },
+    {
+      "minLat": 43.58998771,
+      "maxLat": 43.59039407,
+      "minLon": -116.39923959,
+      "maxLon": -116.37518211
+    },
+    {
+      "minLat": 43.59022041,
+      "maxLat": 43.59043984,
+      "minLon": -116.34932809,
+      "maxLon": -116.33403678
+    },
+    {
+      "minLat": 43.5947103,
+      "maxLat": 43.59505181,
+      "minLon": -116.51789193,
+      "maxLon": -116.51675315
+    },
+    {
+      "minLat": 43.60003562,
+      "maxLat": 43.63982491,
+      "minLon": -116.23888497,
+      "maxLon": -116.2002172
+    },
+    {
+      "minLat": 43.60058494,
+      "maxLat": 43.62230019,
+      "minLon": -116.19965463,
+      "maxLon": -116.16784568
+    },
+    {
+      "minLat": 43.60097785,
+      "maxLat": 43.605651,
+      "minLon": -116.27958779,
+      "maxLon": -116.24001975
+    },
+    {
+      "minLat": 43.60262199,
+      "maxLat": 43.61484246,
+      "minLon": -116.51336007,
+      "maxLon": -116.49169822
+    },
+    {
+      "minLat": 43.60278602,
+      "maxLat": 43.6033297,
+      "minLon": -116.59972482,
+      "maxLon": -116.59931846
+    },
+    {
+      "minLat": 43.60295005,
+      "maxLat": 43.6120234,
+      "minLon": -116.439889,
+      "maxLon": -116.40397544
+    },
+    {
+      "minLat": 43.60468955,
+      "maxLat": 43.60494714,
+      "minLon": -116.45552926,
+      "maxLon": -116.45547385
+    },
+    {
+      "minLat": 43.605851,
+      "maxLat": 43.63993173,
+      "minLon": -116.27958779,
+      "maxLon": -116.24001975
+    },
+    {
+      "minLat": 43.6078176,
+      "maxLat": 43.62781625,
+      "minLon": -116.63491921,
+      "maxLon": -116.60625358
+    },
+    {
+      "minLat": 43.60943504,
+      "maxLat": 43.63998895,
+      "minLon": -116.31533913,
+      "maxLon": -116.28022666
+    },
+    {
+      "minLat": 43.61189551,
+      "maxLat": 43.61232476,
+      "minLon": -116.39438729,
+      "maxLon": -116.36032767
+    },
+    {
+      "minLat": 43.61209006,
+      "maxLat": 43.63402657,
+      "minLon": -116.35944466,
+      "maxLon": -116.32191367
+    },
+    {
+      "minLat": 43.63253303,
+      "maxLat": 43.63311868,
+      "minLon": -116.64427285,
+      "maxLon": -116.64290519
+    },
+    {
+      "minLat": 43.64004798,
+      "maxLat": 43.65556435,
+      "minLon": -116.23978524,
+      "maxLon": -116.2060308
+    },
+    {
+      "minLat": 43.64206214,
+      "maxLat": 43.65933709,
+      "minLon": -116.6761332,
+      "maxLon": -116.65720267
+    },
+    {
+      "minLat": 43.64378638,
+      "maxLat": 43.67807107,
+      "minLon": -116.279954,
+      "maxLon": -116.24246116
+    },
+    {
+      "minLat": 43.64382453,
+      "maxLat": 43.67045693,
+      "minLon": -116.29943948,
+      "maxLon": -116.2816915
+    },
+    {
+      "minLat": 43.6587667,
+      "maxLat": 43.66205315,
+      "minLon": -116.3428431,
+      "maxLon": -116.32775779
+    },
+    {
+      "minLat": 43.65935798,
+      "maxLat": 43.66373162,
+      "minLon": -116.68704324,
+      "maxLon": -116.68125053
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Main Street Station",
+      "lat": 43.615177,
+      "lon": -116.203552
+    }
+  ],
+  "popularSurfaceRoutes": ["9", "3", "7", "2", "20", "42", "45", "40"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Valley Regional Transit / ETA Transit Systems",
+    "url": "https://www.valleyregionaltransit.org/about-us/resources/",
+    "license": "CC BY 3.0"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Valley Regional Transit GTFS",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/valleyregionaltransit.etaspot.net/gtfs.zip",
+        "cacheFileName": "valley-regional-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#253C80",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/valleyregionaltransit.etaspot.net/position_updates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/valleyregionaltransit.etaspot.net/trip_updates.pb",
+        "format": "protobuf",
+        "predictionTimeSource": "static-with-delay",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://s3.amazonaws.com/etatransit.gtfs/valleyregionaltransit.etaspot.net/alerts.pb",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Boise",
+    "rules": [
+      {
+        "priority": 210,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?:holiday service )+(?:reduced services on christmas eve\\. no service on christmas day\\. details: \\S+ ?)+$"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      }
+    ]
+  }
+}
