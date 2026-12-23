@@ -3231,7 +3231,7 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-mbta-pvta-worcester-wrta-worcesterunion",
+    "id": "amtrak-flixbus-us-mbta-montachusett-rta-pvta-worcester-wrta-worcesterunion",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -3251,6 +3251,11 @@
         "agencyId": "mbta",
         "stationName": "Worcester",
         "stationId": "worcester"
+      },
+      {
+        "agencyId": "montachusett-rta",
+        "stationName": "Union Station Worcester",
+        "stationId": "worcester-union-station"
       },
       {
         "agencyId": "pvta",
@@ -3274,11 +3279,16 @@
     ],
     "badgeOffsets": {
       "worcester-wrta": {
-        "dx": -59.5,
-        "dy": -28
+        "dx": -60,
+        "dy": -56,
+        "layout": "vertical"
       },
       "mbta": {
-        "dx": 28,
+        "dx": 0,
+        "dy": 28
+      },
+      "montachusett-rta": {
+        "dx": 0,
         "dy": 28
       }
     }
@@ -11304,7 +11314,7 @@
     ]
   },
   {
-    "id": "flixbus-us-mbta-fitchburg",
+    "id": "flixbus-us-mbta-montachusett-rta-fitchburg",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
@@ -11317,8 +11327,30 @@
         "agencyId": "mbta",
         "stationName": "Fitchburg",
         "stationId": "fitchburg"
+      },
+      {
+        "agencyId": "montachusett-rta",
+        "stationName": "MART Intermodal Center",
+        "stationId": "mart-intermodal-center",
+        "feedStopIds": [
+          "166415",
+          "166625",
+          "60269",
+          "60278",
+          "60307"
+        ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "mbta": {
+        "dx": 0,
+        "dy": 28
+      },
+      "montachusett-rta": {
+        "dx": 0,
+        "dy": -44
+      }
+    }
   },
   {
     "id": "flixbus-us-memphis-mata-memphis",
@@ -11764,6 +11796,23 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "flixbus-us-montachusett-rta-atholdepot",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Athol MA",
+        "feedStopIds": [
+          "aa033b24-6be9-4145-8611-e598974bc552"
+        ]
+      },
+      {
+        "agencyId": "montachusett-rta",
+        "stationName": "Athol Depot",
+        "stationId": "athol-depot"
+      }
+    ]
   },
   {
     "id": "flixbus-us-moover-market32",
