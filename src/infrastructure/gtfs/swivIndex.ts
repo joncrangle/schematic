@@ -1,6 +1,6 @@
 import * as Schema from "effect/Schema";
 import type { RealtimeFeedConfig } from "~/agencies/types";
-import { readVendorDocument } from "../realtime/vendorDocument";
+import { readResponseBody } from "../realtime/fetchDecodedFeeds";
 import { processArchiveCsv, readGtfsArchive } from "./archive";
 
 const topoSchema = Schema.Struct({
@@ -54,6 +54,16 @@ export function buildSwivIndexFromTopology(
   return { stopMap: sorted(stopMap), lineMap: sorted(lineMap) };
 }
 
+/** A large network's topology outgrows the feed limit; only the seed reads it. */
+const MAX_TOPOLOGY_BYTES = 32 * 1024 * 1024;
+
+async function readTopology(url: string, fetch: typeof globalThis.fetch): Promise<unknown> {
+  const response = await fetch(url, { signal: AbortSignal.timeout(60_000) });
+  if (!response.ok) throw new Error(`SWIV topology read failed: HTTP ${response.status}`);
+  const bytes = await readResponseBody(response, url, undefined, MAX_TOPOLOGY_BYTES);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
 export async function buildSwivIndex(
   feed: Extract<RealtimeFeedConfig, { kind: "cadavl_swiv" }>,
   archives: readonly Uint8Array[],
@@ -73,8 +83,6 @@ export async function buildSwivIndex(
       routeIds.add(get("route_id"));
     });
   }
-  const body = await readVendorDocument({ fetch }, `${feed.url.replace(/\/+$/u, "")}/topo`, {
-    interval: 3600,
-  });
+  const body = await readTopology(`${feed.url.replace(/\/+$/u, "")}/topo`, fetch);
   return buildSwivIndexFromTopology(body, stopsByCode, routeIds);
 }
