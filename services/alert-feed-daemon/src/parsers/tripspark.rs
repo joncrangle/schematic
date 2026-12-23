@@ -160,7 +160,11 @@ pub fn decode(
     for row in interruptions {
         let key = id(&row["key"]);
         let title = text(&row["name"]);
-        let description = plain(&text(&row["description"]));
+        // Some notices are only a heading; a null body is the board's, not a failed read.
+        let description = match row.get("description") {
+            Some(Value::Null) => title.clone(),
+            _ => plain(&text(&row["description"])),
+        };
         if key.is_empty() || title.is_empty() || description.is_empty() {
             return Err(bad());
         }
