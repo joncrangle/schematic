@@ -377,7 +377,7 @@ read each call first, then the route; direction also falls back to the document.
 `directionPattern` extracts a 0/1 direction from its first capture group when a
 vendor encodes it inside a variant ID. Boolean cancellation fields accept both
 JSON booleans and the strings `"true"` / `"false"`. `realtimePresenceField` requires
-a live marker such as an assigned bus ID; calls without it are excluded.
+a live marker such as an assigned bus ID; calls without it are excluded. An empty string counts as absent.
 
 GET mappings also serve surface departures through requested stop allowlists.
 They never sweep an entire route or network. `requestsPerMinute` limits actual
@@ -969,6 +969,8 @@ booleans. A route-level `terminalField` excludes arrival-only boards.
 
 `responseMapping.timeFormat: "clock-12h"` reads times such as "1:05 pm" in `timeZone` on the
 calendar day in `dateField`, given as `yyyy-MM-dd` with or without a midnight clock.
+A board that publishes no date leaves `dateField` out; the clock is then placed like
+`local-time`, so use it only for a current departure board.
 
 Some WordPress boards answer only with a token that their public page asks for first, without
 signing in. Declare it in `pageToken` as `{ url, field, headerName }`, where `url` is a JSON
