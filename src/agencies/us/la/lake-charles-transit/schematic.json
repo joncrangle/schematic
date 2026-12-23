@@ -1,0 +1,651 @@
+{
+  "viewBoxWidth": 1600,
+  "viewBoxHeight": 1500,
+  "lines": [
+    {
+      "id": "1",
+      "name": "1 Kirkman/University",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 620,
+          "y": 660
+        },
+        {
+          "x": 680,
+          "y": 660
+        },
+        {
+          "x": 740,
+          "y": 720
+        },
+        {
+          "x": 740,
+          "y": 1060
+        },
+        {
+          "x": 860,
+          "y": 1180
+        },
+        {
+          "x": 860,
+          "y": 1220
+        },
+        {
+          "x": 820,
+          "y": 1260
+        },
+        {
+          "x": 740,
+          "y": 1260
+        },
+        {
+          "x": 620,
+          "y": 1140
+        },
+        {
+          "x": 620,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "2 Simmons/Prater",
+      "color": "#FF6600",
+      "points": [
+        {
+          "x": 620,
+          "y": 660
+        },
+        {
+          "x": 620,
+          "y": 500
+        },
+        {
+          "x": 660,
+          "y": 460
+        },
+        {
+          "x": 860,
+          "y": 460
+        },
+        {
+          "x": 960,
+          "y": 360
+        },
+        {
+          "x": 960,
+          "y": 240
+        },
+        {
+          "x": 1020,
+          "y": 180
+        },
+        {
+          "x": 920,
+          "y": 180
+        },
+        {
+          "x": 880,
+          "y": 220
+        },
+        {
+          "x": 880,
+          "y": 260
+        },
+        {
+          "x": 720,
+          "y": 420
+        },
+        {
+          "x": 720,
+          "y": 560
+        },
+        {
+          "x": 620,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "3 Mill Street",
+      "color": "#F7C224",
+      "points": [
+        {
+          "x": 620,
+          "y": 660
+        },
+        {
+          "x": 700,
+          "y": 580
+        },
+        {
+          "x": 1300,
+          "y": 580
+        },
+        {
+          "x": 1360,
+          "y": 640
+        },
+        {
+          "x": 1360,
+          "y": 680
+        },
+        {
+          "x": 1300,
+          "y": 740
+        },
+        {
+          "x": 720,
+          "y": 740
+        },
+        {
+          "x": 640,
+          "y": 660
+        },
+        {
+          "x": 620,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "4 Oak Park",
+      "color": "#5FB406",
+      "points": [
+        {
+          "x": 620,
+          "y": 660
+        },
+        {
+          "x": 660,
+          "y": 700
+        },
+        {
+          "x": 660,
+          "y": 720
+        },
+        {
+          "x": 840,
+          "y": 900
+        },
+        {
+          "x": 1140,
+          "y": 900
+        },
+        {
+          "x": 1220,
+          "y": 980
+        },
+        {
+          "x": 1300,
+          "y": 900
+        },
+        {
+          "x": 1300,
+          "y": 860
+        },
+        {
+          "x": 1240,
+          "y": 800
+        },
+        {
+          "x": 680,
+          "y": 800
+        },
+        {
+          "x": 620,
+          "y": 740
+        },
+        {
+          "x": 620,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "5 Nelson Road",
+      "color": "#2E9AFE",
+      "points": [
+        {
+          "x": 620,
+          "y": 660
+        },
+        {
+          "x": 500,
+          "y": 660
+        },
+        {
+          "x": 500,
+          "y": 780
+        },
+        {
+          "x": 260,
+          "y": 1020
+        },
+        {
+          "x": 260,
+          "y": 1260
+        },
+        {
+          "x": 340,
+          "y": 1260
+        },
+        {
+          "x": 560,
+          "y": 1040
+        },
+        {
+          "x": 560,
+          "y": 720
+        },
+        {
+          "x": 620,
+          "y": 660
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "terminal",
+      "name": "Terminal",
+      "x": 620,
+      "y": 660,
+      "lines": ["1", "2", "3", "4", "5"],
+      "label": {
+        "x": 480,
+        "y": 600,
+        "anchor": "end",
+        "leader": true
+      }
+    },
+    {
+      "id": "railroad-avenue",
+      "name": "Railroad Avenue",
+      "x": 620,
+      "y": 500,
+      "lines": ["2"],
+      "label": {
+        "x": 592,
+        "y": 500,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cessford-street",
+      "name": "Cessford Street",
+      "x": 960,
+      "y": 360,
+      "lines": ["2"],
+      "label": {
+        "x": 988,
+        "y": 392,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-bayou",
+      "name": "Walmart on the Bayou",
+      "x": 1020,
+      "y": 180,
+      "lines": ["2"],
+      "label": {
+        "x": 1048,
+        "y": 180,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "augustus-street",
+      "name": "Augustus Street",
+      "x": 880,
+      "y": 260,
+      "lines": ["2"],
+      "label": {
+        "x": 852,
+        "y": 260,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mill-street",
+      "name": "Mill Street",
+      "x": 1100,
+      "y": 580,
+      "lines": ["3"],
+      "label": {
+        "x": 1100,
+        "y": 552,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "avenue-f",
+      "name": "Avenue F",
+      "x": 1360,
+      "y": 680,
+      "lines": ["3"],
+      "label": {
+        "x": 1388,
+        "y": 680,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cinemark",
+      "name": "Cinemark Bistro Theater",
+      "x": 1220,
+      "y": 980,
+      "lines": ["4"],
+      "label": {
+        "x": 1248,
+        "y": 980,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "oak-park",
+      "name": "Oak Park Boulevard",
+      "x": 840,
+      "y": 860,
+      "lines": ["4"],
+      "label": {
+        "x": 868,
+        "y": 832,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sunset",
+      "name": "Sunset",
+      "x": 860,
+      "y": 1180,
+      "lines": ["1"],
+      "label": {
+        "x": 888,
+        "y": 1180,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pedros",
+      "name": "Pedros",
+      "x": 620,
+      "y": 1140,
+      "lines": ["1"],
+      "label": {
+        "x": 592,
+        "y": 1140,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart-nelson",
+      "name": "Walmart",
+      "x": 260,
+      "y": 1000,
+      "lines": ["5"],
+      "label": {
+        "x": 232,
+        "y": 1000,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "southlake",
+      "name": "Southlake Crossing",
+      "x": 260,
+      "y": 1260,
+      "lines": ["5"],
+      "label": {
+        "x": 288,
+        "y": 1288,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "st-patricks",
+      "name": "St Patrick's Hospital",
+      "x": 500,
+      "y": 720,
+      "lines": ["5"],
+      "label": {
+        "x": 472,
+        "y": 748,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "1": ["terminal", "sunset", "pedros"],
+    "2": ["terminal", "railroad-avenue", "cessford-street", "walmart-bayou", "augustus-street"],
+    "3": ["terminal", "mill-street", "avenue-f"],
+    "4": ["terminal", "oak-park", "cinemark"],
+    "5": ["terminal", "walmart-nelson", "southlake", "st-patricks"]
+  },
+  "stationAliases": {
+    "id:201": "terminal",
+    "id:204": "railroad-avenue",
+    "id:213": "cessford-street",
+    "id:218": "walmart-bayou",
+    "id:229": "augustus-street",
+    "id:312": "mill-street",
+    "id:319": "avenue-f",
+    "id:426": "cinemark",
+    "id:414": "oak-park",
+    "id:113": "sunset",
+    "id:123": "pedros",
+    "id:510": "walmart-nelson",
+    "id:516": "southlake",
+    "id:536": "st-patricks"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 774,
+      "y": 900,
+      "color": "#FF0000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 790,
+      "y": 426,
+      "color": "#FF6600",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 950,
+      "y": 546,
+      "color": "#F7C224",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 1010,
+      "y": 934,
+      "color": "#5FB406",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 346,
+      "y": 880,
+      "color": "#2E9AFE",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1540,
+      "minY": 80,
+      "maxY": 1400
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -93.25,
+    "refLonEast": -93.16,
+    "refXWest": 200,
+    "refXEast": 1400,
+    "refLatNorth": 30.27,
+    "refLatSouth": 30.17,
+    "refYNorth": 150,
+    "refYSouth": 1250
+  },
+  "stationIndex": [
+    {
+      "id": "229",
+      "schematicId": "augustus-street",
+      "name": "Augustus Street",
+      "lat": 30.254621,
+      "lon": -93.19329,
+      "lines": ["2"],
+      "platformIds": ["229"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "319",
+      "schematicId": "avenue-f",
+      "name": "Avenue F",
+      "lat": 30.2211,
+      "lon": -93.158691,
+      "lines": ["3"],
+      "platformIds": ["319"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "213",
+      "schematicId": "cessford-street",
+      "name": "Cessford Street",
+      "lat": 30.246315,
+      "lon": -93.186735,
+      "lines": ["2"],
+      "platformIds": ["213"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "426",
+      "schematicId": "cinemark",
+      "name": "Cinemark Bistro Theater",
+      "lat": 30.194742,
+      "lon": -93.17413,
+      "lines": ["4"],
+      "platformIds": ["426"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "mill-street",
+      "schematicId": "mill-street",
+      "name": "Mill Street",
+      "lat": 30.23208,
+      "lon": -93.204446,
+      "lines": ["3"],
+      "platformIds": ["239", "303", "312"],
+      "departureRouteIds": ["2", "3"]
+    },
+    {
+      "id": "414",
+      "schematicId": "oak-park",
+      "name": "Oak Park Boulevard",
+      "lat": 30.203205,
+      "lon": -93.197717,
+      "lines": ["4"],
+      "platformIds": ["414"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "123",
+      "schematicId": "pedros",
+      "name": "Pedros",
+      "lat": 30.185216,
+      "lon": -93.218459,
+      "lines": ["1"],
+      "platformIds": ["123"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "204",
+      "schematicId": "railroad-avenue",
+      "name": "Railroad Avenue",
+      "lat": 30.237984,
+      "lon": -93.216803,
+      "lines": ["2"],
+      "platformIds": ["204"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "516",
+      "schematicId": "southlake",
+      "name": "Southlake Crossing",
+      "lat": 30.172449,
+      "lon": -93.249348,
+      "lines": ["5"],
+      "platformIds": ["516"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "536",
+      "schematicId": "st-patricks",
+      "name": "St Patrick's Hospital",
+      "lat": 30.215558,
+      "lon": -93.227304,
+      "lines": ["5"],
+      "platformIds": ["536"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "113",
+      "schematicId": "sunset",
+      "name": "Sunset",
+      "lat": 30.183092,
+      "lon": -93.201331,
+      "lines": ["1"],
+      "platformIds": ["113"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "201",
+      "schematicId": "terminal",
+      "name": "Terminal",
+      "lat": 30.22407,
+      "lon": -93.217552,
+      "lines": ["1", "2", "3", "4", "5"],
+      "platformIds": ["201"],
+      "departureRouteIds": ["1", "2", "3", "4", "5"]
+    },
+    {
+      "id": "510",
+      "schematicId": "walmart-nelson",
+      "name": "Walmart",
+      "lat": 30.194003,
+      "lon": -93.246715,
+      "lines": ["5"],
+      "platformIds": ["510"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "218",
+      "schematicId": "walmart-bayou",
+      "name": "Walmart on the Bayou",
+      "lat": 30.270334,
+      "lon": -93.180099,
+      "lines": ["2"],
+      "platformIds": ["218"],
+      "departureRouteIds": ["2"]
+    }
+  ]
+}
