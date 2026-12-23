@@ -1768,6 +1768,11 @@ These run after decoding, for direct and daemon sources alike:
   offices" and wording that could mean either, such as "FT and offices" or "FT and customer service",
   close the network.
 
+  "There will be no bus service" takes the day of the sentence before it when that sentence closes
+  offices or the agency on exactly stated days, as in "Our offices will be closed on December 25.
+  There will be no bus service." It takes none from another line, a range, or a sentence about
+  service running, part of the service or an early end. A loss with its own time or place takes none.
+
   Numeric days read like named ones, as in "No bus service on 12/25". A United States agency's are
   month first. Elsewhere a number above 12 in the notice must show the order, and a day that could be
   either, such as "1/2", stays unread. So does a pair of the agency's own `lineIds` with nothing to

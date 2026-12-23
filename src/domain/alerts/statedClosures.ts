@@ -34,6 +34,7 @@ import {
   isBesideService,
   isEarlyDay,
   isHolidayLine,
+  isOffices,
   isHolidaysOwn,
   isLastTrips,
   isOperatingDetail,
@@ -65,6 +66,7 @@ import {
   withoutJoinedDays,
   withoutSpanishCopy,
   withoutSpanishTitle,
+  withClosedDaysCarried,
   withObservedDays,
   withoutWasteLines,
 } from "./closureWording";
@@ -491,6 +493,33 @@ function closesSharedOffices(core: string | undefined, agency: Agency): boolean 
   return !!sharer && !isOwnName(closed, agency) && namesAgency(sharer, agency);
 }
 
+/** True when a sentence closes only offices, whoever's they are, so it says nothing of service. */
+function closesOffices(core: string | undefined, agency: Agency): boolean {
+  const closed = core && compiled!.closedAgency.exec(core)?.groups?.subject;
+  return !!closed && isOffices(withoutOwnName(plain(closed).replace(/^the /iu, ""), agency));
+}
+
+/** The days a sentence closes offices or everything the agency runs, and nothing in between. */
+function wholeClosedDays(
+  sentence: string,
+  publication: Publication,
+  agency: Agency,
+  now: number,
+): readonly number[] {
+  const { conditional, range } = compiled!;
+  if (conditional.test(sentence) || range.test(sentence)) return [];
+  const read = splitClosedDays(sentence, now).map((one) => {
+    const closed = readSentence(one, publication, ["closed"]);
+    if (typeof closed !== "object") return [];
+    const isClosing =
+      closesOffices(closed.core, agency) ||
+      closesSharedOffices(closed.core, agency) ||
+      isWholeService(closed.core, agency);
+    return isClosing ? closed.days : [];
+  });
+  return read.every((days) => days.length > 0) ? read.flat() : [];
+}
+
 /** True when the words name the agency's whole service, and no route, stop, day type or place. */
 function isAgencyService(subject: string, agency: Agency): boolean {
   const { part, everything } = compiled!;
@@ -814,6 +843,8 @@ function splitJoinedLoss(sentence: string, agency: Agency): readonly string[] {
   if (
     joined &&
     !condition.test(joined.head!) &&
+    // "City offices and Metro" close as one, so the offices are no sentence of their own.
+    !isOffices(joined.head!) &&
     (/^we$/iu.test(joined.subject!)
       ? !place.test(joined.head!)
       : isOwnName(joined.subject!, agency))
@@ -1292,6 +1323,16 @@ function sentenceClosures(
         .join(" ")
         .replace(/\bclos(?:ed|ures?)\b/giu, "holiday"),
     );
+  const named = numericDays(
+    `${title}\n${text}`,
+    agency.jurisdiction?.country,
+    agency.alertInterpretation?.lineIds,
+  );
+  const carried = withClosedDaysCarried(
+    text,
+    (loss) => isWholeService(loss, agency),
+    (sentence) => wholeClosedDays(named(sentence), publication, agency, now),
+  );
   const listed = withoutLastStops(
     withoutDayLists(
       withoutExceptionList(
@@ -1311,7 +1352,7 @@ function sentenceClosures(
                                   withoutGreeting(
                                     calendar ??
                                       withDatedWeekdays(
-                                        withObservedDays(withoutSpanishCopy(withoutEmoji(text))),
+                                        withObservedDays(withoutSpanishCopy(withoutEmoji(carried))),
                                         now,
                                         agency.jurisdiction?.country,
                                       ),
@@ -1341,11 +1382,6 @@ function sentenceClosures(
       ),
     ),
   ).replace(compiled!.clockStop, "m");
-  const named = numericDays(
-    `${title}\n${text}`,
-    agency.jurisdiction?.country,
-    agency.alertInterpretation?.lineIds,
-  );
   const split = (sentence: string) =>
     splitJoinedLoss(sentence, agency).flatMap(splitListedLoss).flatMap(splitDays);
   /** Numeric days are spelled out only where that closes a day, as other readers take them bare. */
@@ -1355,7 +1391,16 @@ function sentenceClosures(
     if (spelled === sentence || written.some((one) => typeof readOne(one).reading === "object"))
       return written;
     const read = split(spelled);
-    return read.some((one) => readOne(one).isClosure) ? read : written;
+    return read.some((one) => {
+      const { reading, isClosure, isSharedOffice } = readOne(one);
+      return (
+        isClosure ||
+        isSharedOffice ||
+        (typeof reading === "object" && closesOffices(reading.core, agency))
+      );
+    })
+      ? read
+      : written;
   };
   const sentencesRead = () => sentencesOf(listed).flatMap(withNamedDays);
   let sentences = sentencesRead();
@@ -1426,6 +1471,7 @@ function sentenceClosures(
       ({ sentence, reading, isClosure }) =>
         !isClosure &&
         reading !== "harmless" &&
+        !(typeof reading === "object" && closesOffices(reading.core, agency)) &&
         !isAgencyHeading(sentence) &&
         !saysNothingOfService(sentence, agency) &&
         !isSeparateService(sentence, agency),
