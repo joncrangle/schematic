@@ -1,0 +1,197 @@
+{
+  "id": "theride",
+  "name": "TheRide",
+  "shortName": "TheRide",
+  "serviceArea": "Ann Arbor and Ypsilanti, Michigan",
+  "brandColor": "#005A9C",
+  "locale": "en-US",
+  "timezone": "America/Detroit",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "mi"
+  },
+  "bounds": [
+    {
+      "minLat": 42.19,
+      "maxLat": 42.34,
+      "minLon": -83.86,
+      "maxLon": -83.53
+    }
+  ],
+  "focus": {
+    "lat": 42.2803,
+    "lon": -83.7462
+  },
+  "cityPresets": [
+    {
+      "name": "Blake Transit Center",
+      "lat": 42.2803,
+      "lon": -83.7462
+    },
+    {
+      "name": "Ypsilanti Transit Center",
+      "lat": 42.2423,
+      "lon": -83.6155
+    }
+  ],
+  "popularSurfaceRoutes": ["3", "4", "5", "6", "23", "30", "32"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Transit scheduling, geographic, and real-time data provided by permission of AAATA/TheRide",
+    "url": "https://www.theride.org/",
+    "license": "AAATA/TheRide data terms require the legend \"Transit scheduling, geographic, and real-time data provided by permission of AAATA/TheRide\".",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "TheRide GTFS",
+        "url": "https://www.theride.org/sites/default/files/google/google_transit.zip",
+        "cacheFileName": "theride-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#005A9C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "bustime",
+        "format": "json",
+        "url": "https://www.theride.org/api/ServiceData",
+        "methodParameter": "method",
+        "predictionsMethod": "predictionsforstop",
+        "vehiclePositions": false,
+        "timeZone": "America/Detroit",
+        "stopsPerRequest": 10,
+        "tripJoin": "block-start",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "url": "https://www.theride.org/api/ServiceData?method=getservicebulletins",
+      "parser": "bustime-service-bulletins",
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Detroit",
+    "lineIds": ["3", "4", "5", "6", "23", "25", "30", "32", "42", "43"],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "TheRide will not operate Fixed-Route bus service, FlexRide East or A-Ride services on Friday, December 25",
+        "url": "https://www.theride.org/about/news/theride-announces-2026-2027-holiday-transit-schedule"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "TheRide will not operate Fixed-Route bus service, FlexRide East or A-Ride services on Friday, January 1",
+        "url": "https://www.theride.org/about/news/theride-announces-2026-2027-holiday-transit-schedule"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus )?service (today|until further notice)\\b",
+            "\\b(will not (be )?(run|running|operate|operating)|not (running|operating)) (today|tonight|until further notice)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "excludeEffects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 450,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "service",
+          "textPatterns": [
+            "\\b(detour\\w*|re-?rout\\w*|construction|closed|closures?|not be able to (service|serve))\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 400,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "service"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "MODIFIED_SERVICE"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
