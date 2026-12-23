@@ -1,0 +1,1856 @@
+{
+  "viewBoxWidth": 2040,
+  "viewBoxHeight": 1660,
+  "lines": [
+    {
+      "id": "TL-87",
+      "name": "Route 1",
+      "color": "#DE2525",
+      "points": [
+        {
+          "x": 1000,
+          "y": 900
+        },
+        {
+          "x": 760,
+          "y": 660
+        },
+        {
+          "x": 760,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 400,
+          "y": 500
+        },
+        {
+          "x": 340,
+          "y": 560
+        },
+        {
+          "x": 340,
+          "y": 800
+        },
+        {
+          "x": 400,
+          "y": 860
+        },
+        {
+          "x": 960,
+          "y": 860
+        },
+        {
+          "x": 1000,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "TL-63",
+      "name": "Route 8",
+      "color": "#8CDEA7",
+      "points": [
+        {
+          "x": 1000,
+          "y": 900
+        },
+        {
+          "x": 960,
+          "y": 940
+        },
+        {
+          "x": 220,
+          "y": 940
+        },
+        {
+          "x": 160,
+          "y": 1000
+        },
+        {
+          "x": 160,
+          "y": 1060
+        },
+        {
+          "x": 220,
+          "y": 1120
+        },
+        {
+          "x": 420,
+          "y": 1120
+        },
+        {
+          "x": 480,
+          "y": 1180
+        },
+        {
+          "x": 540,
+          "y": 1120
+        },
+        {
+          "x": 540,
+          "y": 1040
+        },
+        {
+          "x": 600,
+          "y": 980
+        },
+        {
+          "x": 920,
+          "y": 980
+        },
+        {
+          "x": 1000,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "TL-49",
+      "name": "Route 10",
+      "color": "#7A3D7A",
+      "points": [
+        {
+          "x": 1000,
+          "y": 900
+        },
+        {
+          "x": 880,
+          "y": 1020
+        },
+        {
+          "x": 640,
+          "y": 1020
+        },
+        {
+          "x": 480,
+          "y": 1180
+        },
+        {
+          "x": 360,
+          "y": 1300
+        },
+        {
+          "x": 360,
+          "y": 1420
+        },
+        {
+          "x": 420,
+          "y": 1480
+        },
+        {
+          "x": 480,
+          "y": 1480
+        },
+        {
+          "x": 540,
+          "y": 1420
+        },
+        {
+          "x": 540,
+          "y": 1240
+        },
+        {
+          "x": 700,
+          "y": 1080
+        },
+        {
+          "x": 920,
+          "y": 1080
+        },
+        {
+          "x": 1000,
+          "y": 1000
+        },
+        {
+          "x": 1000,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "TL-51",
+      "name": "Route 12",
+      "color": "#F0B8B8",
+      "points": [
+        {
+          "x": 1000,
+          "y": 900
+        },
+        {
+          "x": 1000,
+          "y": 1200
+        },
+        {
+          "x": 940,
+          "y": 1260
+        },
+        {
+          "x": 620,
+          "y": 1260
+        },
+        {
+          "x": 540,
+          "y": 1180
+        },
+        {
+          "x": 480,
+          "y": 1180
+        },
+        {
+          "x": 900,
+          "y": 1180
+        },
+        {
+          "x": 960,
+          "y": 1120
+        },
+        {
+          "x": 960,
+          "y": 940
+        },
+        {
+          "x": 1000,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "TL-50",
+      "name": "Route 11",
+      "color": "#37807E",
+      "points": [
+        {
+          "x": 1000,
+          "y": 900
+        },
+        {
+          "x": 1100,
+          "y": 1000
+        },
+        {
+          "x": 1100,
+          "y": 1520
+        },
+        {
+          "x": 1060,
+          "y": 1560
+        },
+        {
+          "x": 1000,
+          "y": 1560
+        },
+        {
+          "x": 960,
+          "y": 1520
+        },
+        {
+          "x": 960,
+          "y": 1400
+        },
+        {
+          "x": 1040,
+          "y": 1320
+        },
+        {
+          "x": 1040,
+          "y": 940
+        },
+        {
+          "x": 1000,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "TL-70",
+      "name": "Route 7",
+      "color": "#157685",
+      "points": [
+        {
+          "x": 1000,
+          "y": 900
+        },
+        {
+          "x": 1200,
+          "y": 1100
+        },
+        {
+          "x": 1200,
+          "y": 1400
+        },
+        {
+          "x": 1260,
+          "y": 1460
+        },
+        {
+          "x": 1360,
+          "y": 1460
+        },
+        {
+          "x": 1420,
+          "y": 1400
+        },
+        {
+          "x": 1420,
+          "y": 1200
+        },
+        {
+          "x": 1120,
+          "y": 900
+        },
+        {
+          "x": 1000,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "TL-41",
+      "name": "Route 2",
+      "color": "#B068B0",
+      "points": [
+        {
+          "x": 1000,
+          "y": 900
+        },
+        {
+          "x": 1040,
+          "y": 860
+        },
+        {
+          "x": 1560,
+          "y": 860
+        },
+        {
+          "x": 1620,
+          "y": 800
+        },
+        {
+          "x": 1560,
+          "y": 740
+        },
+        {
+          "x": 1320,
+          "y": 740
+        },
+        {
+          "x": 1320,
+          "y": 720
+        },
+        {
+          "x": 1280,
+          "y": 680
+        },
+        {
+          "x": 1240,
+          "y": 680
+        },
+        {
+          "x": 1180,
+          "y": 740
+        },
+        {
+          "x": 1160,
+          "y": 740
+        },
+        {
+          "x": 1000,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "TL-44",
+      "name": "Route 5",
+      "color": "#46C231",
+      "points": [
+        {
+          "x": 1000,
+          "y": 900
+        },
+        {
+          "x": 1500,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "TL-42",
+      "name": "Route 3",
+      "color": "#8E4A8E",
+      "points": [
+        {
+          "x": 1000,
+          "y": 900
+        },
+        {
+          "x": 1000,
+          "y": 460
+        },
+        {
+          "x": 1060,
+          "y": 400
+        },
+        {
+          "x": 1200,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "TL-43",
+      "name": "Route 6",
+      "color": "#857D7D",
+      "points": [
+        {
+          "x": 1000,
+          "y": 900
+        },
+        {
+          "x": 940,
+          "y": 840
+        },
+        {
+          "x": 940,
+          "y": 480
+        },
+        {
+          "x": 880,
+          "y": 420
+        },
+        {
+          "x": 700,
+          "y": 420
+        },
+        {
+          "x": 640,
+          "y": 360
+        },
+        {
+          "x": 640,
+          "y": 300
+        },
+        {
+          "x": 700,
+          "y": 240
+        },
+        {
+          "x": 880,
+          "y": 240
+        },
+        {
+          "x": 960,
+          "y": 320
+        },
+        {
+          "x": 960,
+          "y": 860
+        },
+        {
+          "x": 1000,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "TL-52",
+      "name": "Route 20",
+      "color": "#00A0A8",
+      "points": [
+        {
+          "x": 1500,
+          "y": 400
+        },
+        {
+          "x": 1560,
+          "y": 460
+        },
+        {
+          "x": 1800,
+          "y": 460
+        },
+        {
+          "x": 1860,
+          "y": 400
+        },
+        {
+          "x": 1860,
+          "y": 280
+        },
+        {
+          "x": 1800,
+          "y": 220
+        },
+        {
+          "x": 1620,
+          "y": 220
+        },
+        {
+          "x": 1500,
+          "y": 340
+        },
+        {
+          "x": 1500,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "TL-53",
+      "name": "Route 30",
+      "color": "#954FFF",
+      "points": [
+        {
+          "x": 1500,
+          "y": 400
+        },
+        {
+          "x": 1360,
+          "y": 260
+        },
+        {
+          "x": 1360,
+          "y": 180
+        },
+        {
+          "x": 820,
+          "y": 180
+        },
+        {
+          "x": 760,
+          "y": 120
+        },
+        {
+          "x": 820,
+          "y": 60
+        },
+        {
+          "x": 1400,
+          "y": 60
+        },
+        {
+          "x": 1520,
+          "y": 180
+        },
+        {
+          "x": 1520,
+          "y": 380
+        },
+        {
+          "x": 1500,
+          "y": 400
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "gtc",
+      "name": "Ground Transportation Center",
+      "x": 1000,
+      "y": 900,
+      "lines": [
+        "TL-87",
+        "TL-63",
+        "TL-49",
+        "TL-51",
+        "TL-50",
+        "TL-70",
+        "TL-41",
+        "TL-44",
+        "TL-42",
+        "TL-43"
+      ],
+      "label": {
+        "x": 970,
+        "y": 886,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ellis",
+      "name": "Ellis Blvd",
+      "x": 820,
+      "y": 720,
+      "lines": ["TL-87"],
+      "label": {
+        "x": 842,
+        "y": 714,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "o-ave",
+      "name": "O Ave & 26th St",
+      "x": 520,
+      "y": 500,
+      "lines": ["TL-87"],
+      "label": {
+        "x": 520,
+        "y": 474,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "edgewood-johnson-north",
+      "name": "Edgewood Rd & Johnson Ave",
+      "x": 340,
+      "y": 680,
+      "lines": ["TL-87"],
+      "label": {
+        "x": 316,
+        "y": 680,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "8th-ave",
+      "name": "8th Ave & 15th St SW",
+      "x": 720,
+      "y": 860,
+      "lines": ["TL-87"],
+      "label": {
+        "x": 720,
+        "y": 838,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "b-ave",
+      "name": "B Ave & 18th St",
+      "x": 740,
+      "y": 940,
+      "lines": ["TL-63"],
+      "label": {
+        "x": 740,
+        "y": 920,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "johnson-edgewood",
+      "name": "Johnson & Edgewood",
+      "x": 300,
+      "y": 940,
+      "lines": ["TL-63"],
+      "label": {
+        "x": 300,
+        "y": 974,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "west-post",
+      "name": "West Post Rd",
+      "x": 160,
+      "y": 1030,
+      "lines": ["TL-63"],
+      "label": {
+        "x": 136,
+        "y": 1030,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "westdale",
+      "name": "Westdale Mall",
+      "x": 480,
+      "y": 1180,
+      "lines": ["TL-63", "TL-49", "TL-51"],
+      "label": {
+        "x": 450,
+        "y": 1180,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "1st-ave-west",
+      "name": "1st Ave & 15th St SW",
+      "x": 800,
+      "y": 1020,
+      "lines": ["TL-49"],
+      "label": {
+        "x": 800,
+        "y": 1054,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "edgewood-33rd",
+      "name": "Edgewood Rd & 33rd Ave",
+      "x": 360,
+      "y": 1340,
+      "lines": ["TL-49"],
+      "label": {
+        "x": 336,
+        "y": 1340,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "beverly",
+      "name": "Beverly Rd",
+      "x": 420,
+      "y": 1480,
+      "lines": ["TL-49"],
+      "label": {
+        "x": 420,
+        "y": 1516,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "j-wilson",
+      "name": "J St & Wilson Ave",
+      "x": 1000,
+      "y": 1115,
+      "lines": ["TL-51"],
+      "label": {
+        "x": 948,
+        "y": 1115,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "33rd-6th",
+      "name": "33rd Ave & 6th St",
+      "x": 860,
+      "y": 1260,
+      "lines": ["TL-51"],
+      "label": {
+        "x": 860,
+        "y": 1294,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wiley-walmart",
+      "name": "Wiley Blvd Walmart",
+      "x": 660,
+      "y": 1260,
+      "lines": ["TL-51"],
+      "label": {
+        "x": 660,
+        "y": 1294,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilson-14th",
+      "name": "Wilson Ave & 14th St",
+      "x": 760,
+      "y": 1180,
+      "lines": ["TL-51"],
+      "label": {
+        "x": 760,
+        "y": 1214,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "6th-33rd",
+      "name": "6th St & 33rd Ave SW",
+      "x": 1100,
+      "y": 1220,
+      "lines": ["TL-50"],
+      "label": {
+        "x": 1120,
+        "y": 1190,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hacap",
+      "name": "6th St SW Goodwill",
+      "x": 1100,
+      "y": 1360,
+      "lines": ["TL-50"],
+      "label": {
+        "x": 1120,
+        "y": 1360,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "airport",
+      "name": "Airport Terminal",
+      "x": 1030,
+      "y": 1560,
+      "lines": ["TL-50"],
+      "label": {
+        "x": 1030,
+        "y": 1598,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "c-st",
+      "name": "C St & 16th Ave",
+      "x": 1140,
+      "y": 1040,
+      "lines": ["TL-70"],
+      "label": {
+        "x": 1162,
+        "y": 1036,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bowling",
+      "name": "Bowling St & 33rd Ave",
+      "x": 1200,
+      "y": 1240,
+      "lines": ["TL-70"],
+      "label": {
+        "x": 1222,
+        "y": 1240,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kirkwood-blvd",
+      "name": "Kirkwood Blvd & 76th Ave",
+      "x": 1200,
+      "y": 1380,
+      "lines": ["TL-70"],
+      "label": {
+        "x": 1222,
+        "y": 1380,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kirkwood-college",
+      "name": "Kirkwood Community College",
+      "x": 1310,
+      "y": 1460,
+      "lines": ["TL-70"],
+      "label": {
+        "x": 1310,
+        "y": 1496,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "c-st-south",
+      "name": "C St SW",
+      "x": 1420,
+      "y": 1280,
+      "lines": ["TL-70"],
+      "label": {
+        "x": 1442,
+        "y": 1280,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mercy",
+      "name": "Mercy Medical Center",
+      "x": 1140,
+      "y": 860,
+      "lines": ["TL-41"],
+      "label": {
+        "x": 1170,
+        "y": 890,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mt-vernon",
+      "name": "Mt Vernon Rd & Memorial Dr",
+      "x": 1420,
+      "y": 860,
+      "lines": ["TL-41"],
+      "label": {
+        "x": 1420,
+        "y": 894,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hy-vee-east",
+      "name": "Mt Vernon Hy-Vee",
+      "x": 1620,
+      "y": 800,
+      "lines": ["TL-41"],
+      "label": {
+        "x": 1642,
+        "y": 800,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bever",
+      "name": "Bever Ave & 19th St",
+      "x": 1440,
+      "y": 740,
+      "lines": ["TL-41"],
+      "label": {
+        "x": 1440,
+        "y": 718,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cottage-grove",
+      "name": "Cottage Grove Ave",
+      "x": 1260,
+      "y": 680,
+      "lines": ["TL-41"],
+      "label": {
+        "x": 1278,
+        "y": 660,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "1st-ave-13th",
+      "name": "1st Ave & 13th St SE",
+      "x": 1100,
+      "y": 800,
+      "lines": ["TL-44"],
+      "label": {
+        "x": 1122,
+        "y": 810,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "1st-ave-32nd",
+      "name": "1st Ave & 32nd St",
+      "x": 1300,
+      "y": 600,
+      "lines": ["TL-44"],
+      "label": {
+        "x": 1322,
+        "y": 610,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "twixt",
+      "name": "Twixt Town Transfer",
+      "x": 1500,
+      "y": 400,
+      "lines": ["TL-44", "TL-52", "TL-53"],
+      "label": {
+        "x": 1538,
+        "y": 404,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "b-ave-east",
+      "name": "B Ave & 17th St NE",
+      "x": 1000,
+      "y": 760,
+      "lines": ["TL-42"],
+      "label": {
+        "x": 1016,
+        "y": 760,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "oakland",
+      "name": "Oakland Rd & 33rd St",
+      "x": 1000,
+      "y": 580,
+      "lines": ["TL-42"],
+      "label": {
+        "x": 1022,
+        "y": 580,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "council",
+      "name": "Council St Target",
+      "x": 1060,
+      "y": 400,
+      "lines": ["TL-42"],
+      "label": {
+        "x": 1050,
+        "y": 376,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rockwell",
+      "name": "Rockwell Collins",
+      "x": 1200,
+      "y": 400,
+      "lines": ["TL-42"],
+      "label": {
+        "x": 1200,
+        "y": 434,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "coe",
+      "name": "Coe College",
+      "x": 940,
+      "y": 740,
+      "lines": ["TL-43"],
+      "label": {
+        "x": 918,
+        "y": 740,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "center-point",
+      "name": "Center Point Rd & 42nd St",
+      "x": 940,
+      "y": 520,
+      "lines": ["TL-43"],
+      "label": {
+        "x": 918,
+        "y": 536,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "river-ridge",
+      "name": "River Ridge",
+      "x": 760,
+      "y": 420,
+      "lines": ["TL-43"],
+      "label": {
+        "x": 760,
+        "y": 454,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "blairs-ferry",
+      "name": "Blairs Ferry Rd Walmart",
+      "x": 760,
+      "y": 240,
+      "lines": ["TL-43"],
+      "label": {
+        "x": 790,
+        "y": 274,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "boyson-east",
+      "name": "Boyson Rd & C Ave",
+      "x": 1400,
+      "y": 60,
+      "lines": ["TL-53"],
+      "label": {
+        "x": 1420,
+        "y": 48,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "council-blairs",
+      "name": "Blairs Ferry & Council",
+      "x": 1100,
+      "y": 180,
+      "lines": ["TL-53"],
+      "label": {
+        "x": 1100,
+        "y": 214,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hiawatha",
+      "name": "Hiawatha Walmart",
+      "x": 760,
+      "y": 120,
+      "lines": ["TL-53"],
+      "label": {
+        "x": 736,
+        "y": 120,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "marion-7th",
+      "name": "Marion 7th Ave",
+      "x": 1680,
+      "y": 460,
+      "lines": ["TL-52"],
+      "label": {
+        "x": 1680,
+        "y": 494,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "marion-15th",
+      "name": "S 15th St & 1st Ave",
+      "x": 1860,
+      "y": 340,
+      "lines": ["TL-52"],
+      "label": {
+        "x": 1882,
+        "y": 340,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "marion-walmart",
+      "name": "Marion Walmart",
+      "x": 1700,
+      "y": 220,
+      "lines": ["TL-52"],
+      "label": {
+        "x": 1700,
+        "y": 196,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "TL-87": ["gtc", "ellis", "o-ave", "edgewood-johnson-north", "8th-ave"],
+    "TL-63": ["gtc", "b-ave", "johnson-edgewood", "west-post", "westdale"],
+    "TL-49": ["gtc", "1st-ave-west", "westdale", "edgewood-33rd", "beverly"],
+    "TL-51": ["gtc", "j-wilson", "33rd-6th", "wiley-walmart", "westdale", "wilson-14th"],
+    "TL-50": ["gtc", "6th-33rd", "hacap", "airport"],
+    "TL-70": ["gtc", "c-st", "bowling", "kirkwood-blvd", "kirkwood-college", "c-st-south"],
+    "TL-41": ["gtc", "mercy", "mt-vernon", "hy-vee-east", "bever", "cottage-grove"],
+    "TL-44": ["gtc", "1st-ave-13th", "1st-ave-32nd", "twixt"],
+    "TL-42": ["gtc", "b-ave-east", "oakland", "council", "rockwell"],
+    "TL-43": ["gtc", "coe", "center-point", "river-ridge", "blairs-ferry"],
+    "TL-52": ["twixt", "marion-7th", "marion-15th", "marion-walmart"],
+    "TL-53": ["twixt", "council-blairs", "hiawatha", "boyson-east"]
+  },
+  "stationAliases": {
+    "id:TL-5": "gtc",
+    "id:TL-20": "ellis",
+    "id:TL-21": "ellis",
+    "id:TL-22": "ellis",
+    "id:TL-24": "ellis",
+    "id:TL-25": "ellis",
+    "id:TL-33": "o-ave",
+    "id:TL-35": "o-ave",
+    "id:TL-32": "o-ave",
+    "id:TL-31": "o-ave",
+    "id:TL-42": "edgewood-johnson-north",
+    "id:TL-1212": "edgewood-johnson-north",
+    "id:TL-803": "8th-ave",
+    "id:TL-801": "8th-ave",
+    "id:TL-800": "8th-ave",
+    "id:TL-1395": "8th-ave",
+    "id:TL-1054": "b-ave",
+    "id:TL-1500": "b-ave",
+    "id:TL-1052": "b-ave",
+    "id:TL-626": "johnson-edgewood",
+    "id:TL-1058": "johnson-edgewood",
+    "id:TL-627": "johnson-edgewood",
+    "id:TL-898": "west-post",
+    "id:TL-901": "west-post",
+    "id:TL-897": "west-post",
+    "id:TL-791": "westdale",
+    "id:TL-1504": "westdale",
+    "id:TL-1145": "1st-ave-west",
+    "id:TL-1426": "1st-ave-west",
+    "id:TL-1152": "1st-ave-west",
+    "id:TL-1144": "1st-ave-west",
+    "id:TL-1216": "edgewood-33rd",
+    "id:TL-1422": "edgewood-33rd",
+    "id:TL-1421": "edgewood-33rd",
+    "id:TL-1372": "beverly",
+    "id:TL-1373": "beverly",
+    "id:TL-1387": "beverly",
+    "id:TL-815": "j-wilson",
+    "id:TL-1291": "j-wilson",
+    "id:TL-813": "j-wilson",
+    "id:TL-1281": "33rd-6th",
+    "id:TL-821": "33rd-6th",
+    "id:TL-882": "33rd-6th",
+    "id:TL-892": "wiley-walmart",
+    "id:TL-889": "wiley-walmart",
+    "id:TL-919": "wilson-14th",
+    "id:TL-1099": "wilson-14th",
+    "id:TL-917": "wilson-14th",
+    "id:TL-822": "6th-33rd",
+    "id:TL-1084": "6th-33rd",
+    "id:TL-880": "6th-33rd",
+    "id:TL-847": "6th-33rd",
+    "id:TL-1510": "hacap",
+    "id:TL-825": "hacap",
+    "id:TL-845": "hacap",
+    "id:TL-835": "airport",
+    "id:TL-550": "c-st",
+    "id:TL-1115": "c-st",
+    "id:TL-602": "c-st",
+    "id:TL-562": "bowling",
+    "id:TL-1122": "bowling",
+    "id:TL-593": "kirkwood-blvd",
+    "id:TL-590": "kirkwood-blvd",
+    "id:TL-578": "kirkwood-college",
+    "id:TL-579": "kirkwood-college",
+    "id:TL-580": "kirkwood-college",
+    "id:TL-585": "c-st-south",
+    "id:TL-843": "c-st-south",
+    "id:TL-583": "c-st-south",
+    "id:TL-82": "mercy",
+    "id:TL-84": "mercy",
+    "id:TL-85": "mercy",
+    "id:TL-93": "mt-vernon",
+    "id:TL-1227": "mt-vernon",
+    "id:TL-108": "hy-vee-east",
+    "id:TL-1319": "bever",
+    "id:TL-142": "bever",
+    "id:TL-1228": "bever",
+    "id:TL-1070": "cottage-grove",
+    "id:TL-296": "1st-ave-13th",
+    "id:TL-377": "1st-ave-13th",
+    "id:TL-309": "1st-ave-32nd",
+    "id:TL-1000": "1st-ave-32nd",
+    "id:TL-1355": "twixt",
+    "id:TL-1374": "twixt",
+    "id:TL-315": "twixt",
+    "id:TL-241": "b-ave-east",
+    "id:TL-1410": "b-ave-east",
+    "id:TL-240": "b-ave-east",
+    "id:TL-1239": "oakland",
+    "id:TL-256": "oakland",
+    "id:TL-981": "oakland",
+    "id:TL-1244": "oakland",
+    "id:TL-202": "council",
+    "id:TL-204": "council",
+    "id:TL-213": "rockwell",
+    "id:TL-1234": "rockwell",
+    "id:TL-484": "coe",
+    "id:TL-542": "coe",
+    "id:TL-543": "coe",
+    "id:TL-1360": "center-point",
+    "id:TL-501": "center-point",
+    "id:TL-1041": "center-point",
+    "id:TL-1461": "river-ridge",
+    "id:TL-1462": "river-ridge",
+    "id:TL-1447": "river-ridge",
+    "id:TL-509": "blairs-ferry",
+    "id:TL-1251": "blairs-ferry",
+    "id:TL-1415": "blairs-ferry",
+    "id:TL-359": "boyson-east",
+    "id:TL-361": "boyson-east",
+    "id:TL-331": "council-blairs",
+    "id:TL-332": "council-blairs",
+    "id:TL-329": "council-blairs",
+    "id:TL-1318": "hiawatha",
+    "id:TL-1453": "marion-7th",
+    "id:TL-1454": "marion-7th",
+    "id:TL-1135": "marion-7th",
+    "id:TL-1314": "marion-7th",
+    "id:TL-465": "marion-15th",
+    "id:TL-1134": "marion-15th",
+    "id:TL-463": "marion-15th",
+    "id:TL-420": "marion-walmart"
+  },
+  "stationIndex": [
+    {
+      "id": "1st-ave-13th",
+      "schematicId": "1st-ave-13th",
+      "name": "1st Ave & 13th St SE",
+      "lat": 41.9860906766,
+      "lon": -91.6556114854,
+      "lines": ["TL-44"],
+      "platformIds": ["TL-296", "TL-377"],
+      "departureRouteIds": ["TL-44"]
+    },
+    {
+      "id": "1st-ave-west",
+      "schematicId": "1st-ave-west",
+      "name": "1st Ave & 15th St SW",
+      "lat": 41.9712114281,
+      "lon": -91.6882353276,
+      "lines": ["TL-49"],
+      "platformIds": ["TL-1144", "TL-1145", "TL-1152", "TL-1426"],
+      "departureRouteIds": ["TL-49"]
+    },
+    {
+      "id": "1st-ave-32nd",
+      "schematicId": "1st-ave-32nd",
+      "name": "1st Ave & 32nd St",
+      "lat": 42.0100081847,
+      "lon": -91.6351107415,
+      "lines": ["TL-44"],
+      "platformIds": ["TL-1000", "TL-309"],
+      "departureRouteIds": ["TL-44"]
+    },
+    {
+      "id": "33rd-6th",
+      "schematicId": "33rd-6th",
+      "name": "33rd Ave & 6th St",
+      "lat": 41.943067,
+      "lon": -91.676149,
+      "lines": ["TL-51"],
+      "platformIds": ["TL-1281", "TL-821", "TL-882"],
+      "departureRouteIds": ["TL-51"]
+    },
+    {
+      "id": "6th-33rd",
+      "schematicId": "6th-33rd",
+      "name": "6th St & 33rd Ave SW",
+      "lat": 41.9436275575,
+      "lon": -91.6762197017,
+      "lines": ["TL-50"],
+      "platformIds": ["TL-1084", "TL-822", "TL-847", "TL-880"],
+      "departureRouteIds": ["TL-50"]
+    },
+    {
+      "id": "hacap",
+      "schematicId": "hacap",
+      "name": "6th St SW Goodwill",
+      "lat": 41.9011364752,
+      "lon": -91.6761116935,
+      "lines": ["TL-50"],
+      "platformIds": ["TL-1510", "TL-825", "TL-845"],
+      "departureRouteIds": ["TL-50"]
+    },
+    {
+      "id": "8th-ave",
+      "schematicId": "8th-ave",
+      "name": "8th Ave & 15th St SW",
+      "lat": 41.96887,
+      "lon": -91.68746,
+      "lines": ["TL-87"],
+      "platformIds": ["TL-1395", "TL-800", "TL-801", "TL-803"],
+      "departureRouteIds": ["TL-87"]
+    },
+    {
+      "id": "TL-835",
+      "schematicId": "airport",
+      "name": "Airport Terminal",
+      "lat": 41.8893797097,
+      "lon": -91.7013972625,
+      "lines": ["TL-50"],
+      "platformIds": ["TL-835"],
+      "departureRouteIds": ["TL-50"]
+    },
+    {
+      "id": "b-ave-east",
+      "schematicId": "b-ave-east",
+      "name": "B Ave & 17th St NE",
+      "lat": 41.99214,
+      "lon": -91.65027,
+      "lines": ["TL-42"],
+      "platformIds": ["TL-1410", "TL-240", "TL-241"],
+      "departureRouteIds": ["TL-42"]
+    },
+    {
+      "id": "b-ave",
+      "schematicId": "b-ave",
+      "name": "B Ave & 18th St",
+      "lat": 41.9749179783,
+      "lon": -91.6918730736,
+      "lines": ["TL-63"],
+      "platformIds": ["TL-1052", "TL-1054", "TL-1500"],
+      "departureRouteIds": ["TL-63"]
+    },
+    {
+      "id": "bever",
+      "schematicId": "bever",
+      "name": "Bever Ave & 19th St",
+      "lat": 41.984372,
+      "lon": -91.637953,
+      "lines": ["TL-41"],
+      "platformIds": ["TL-1228", "TL-1319", "TL-142"],
+      "departureRouteIds": ["TL-41"]
+    },
+    {
+      "id": "beverly",
+      "schematicId": "beverly",
+      "name": "Beverly Rd",
+      "lat": 41.93518,
+      "lon": -91.71581,
+      "lines": ["TL-49"],
+      "platformIds": ["TL-1372", "TL-1373", "TL-1387"],
+      "departureRouteIds": ["TL-49"]
+    },
+    {
+      "id": "council-blairs",
+      "schematicId": "council-blairs",
+      "name": "Blairs Ferry & Council",
+      "lat": 42.0353094399,
+      "lon": -91.6552418097,
+      "lines": ["TL-53"],
+      "platformIds": ["TL-329", "TL-331", "TL-332"],
+      "departureRouteIds": ["TL-53"]
+    },
+    {
+      "id": "blairs-ferry",
+      "schematicId": "blairs-ferry",
+      "name": "Blairs Ferry Rd Walmart",
+      "lat": 42.034652,
+      "lon": -91.694772,
+      "lines": ["TL-43"],
+      "platformIds": ["TL-1251", "TL-1415", "TL-509"],
+      "departureRouteIds": ["TL-43"]
+    },
+    {
+      "id": "bowling",
+      "schematicId": "bowling",
+      "name": "Bowling St & 33rd Ave",
+      "lat": 41.9448279907,
+      "lon": -91.6570100019,
+      "lines": ["TL-70"],
+      "platformIds": ["TL-1122", "TL-562"],
+      "departureRouteIds": ["TL-70"]
+    },
+    {
+      "id": "boyson-east",
+      "schematicId": "boyson-east",
+      "name": "Boyson Rd & C Ave",
+      "lat": 42.046649589,
+      "lon": -91.6389247588,
+      "lines": ["TL-53"],
+      "platformIds": ["TL-359", "TL-361"],
+      "departureRouteIds": ["TL-53"]
+    },
+    {
+      "id": "c-st",
+      "schematicId": "c-st",
+      "name": "C St & 16th Ave",
+      "lat": 41.9640055401,
+      "lon": -91.6613011835,
+      "lines": ["TL-70"],
+      "platformIds": ["TL-1115", "TL-550", "TL-602"],
+      "departureRouteIds": ["TL-70"]
+    },
+    {
+      "id": "c-st-south",
+      "schematicId": "c-st-south",
+      "name": "C St SW",
+      "lat": 41.9331541986,
+      "lon": -91.6375150904,
+      "lines": ["TL-70"],
+      "platformIds": ["TL-583", "TL-585", "TL-843"],
+      "departureRouteIds": ["TL-70"]
+    },
+    {
+      "id": "center-point",
+      "schematicId": "center-point",
+      "name": "Center Point Rd & 42nd St",
+      "lat": 42.0198767454,
+      "lon": -91.6649664938,
+      "lines": ["TL-43"],
+      "platformIds": ["TL-1041", "TL-1360", "TL-501"],
+      "departureRouteIds": ["TL-43"]
+    },
+    {
+      "id": "coe",
+      "schematicId": "coe",
+      "name": "Coe College",
+      "lat": 41.986809538,
+      "lon": -91.65605871,
+      "lines": ["TL-43"],
+      "platformIds": ["TL-484", "TL-542", "TL-543"],
+      "departureRouteIds": ["TL-43"]
+    },
+    {
+      "id": "TL-1070",
+      "schematicId": "cottage-grove",
+      "name": "Cottage Grove Ave",
+      "lat": 41.9951743572,
+      "lon": -91.6336154938,
+      "lines": ["TL-41"],
+      "platformIds": ["TL-1070"],
+      "departureRouteIds": ["TL-41"]
+    },
+    {
+      "id": "council",
+      "schematicId": "council",
+      "name": "Council St Target",
+      "lat": 42.0369642737,
+      "lon": -91.653376501,
+      "lines": ["TL-42"],
+      "platformIds": ["TL-202", "TL-204"],
+      "departureRouteIds": ["TL-42"]
+    },
+    {
+      "id": "edgewood-33rd",
+      "schematicId": "edgewood-33rd",
+      "name": "Edgewood Rd & 33rd Ave",
+      "lat": 41.94597,
+      "lon": -91.71622,
+      "lines": ["TL-49"],
+      "platformIds": ["TL-1216", "TL-1421", "TL-1422"],
+      "departureRouteIds": ["TL-49", "TL-63"]
+    },
+    {
+      "id": "edgewood-johnson-north",
+      "schematicId": "edgewood-johnson-north",
+      "name": "Edgewood Rd & Johnson Ave",
+      "lat": 41.9794123862,
+      "lon": -91.7160944606,
+      "lines": ["TL-87"],
+      "platformIds": ["TL-1212", "TL-42"],
+      "departureRouteIds": ["TL-87"]
+    },
+    {
+      "id": "ellis",
+      "schematicId": "ellis",
+      "name": "Ellis Blvd",
+      "lat": 41.9799501738,
+      "lon": -91.6819601319,
+      "lines": ["TL-87"],
+      "platformIds": ["TL-20", "TL-21", "TL-22", "TL-24", "TL-25"],
+      "departureRouteIds": ["TL-87"]
+    },
+    {
+      "id": "TL-5",
+      "schematicId": "gtc",
+      "name": "Ground Transportation Center",
+      "lat": 41.9757496184,
+      "lon": -91.6666346602,
+      "lines": [
+        "TL-41",
+        "TL-42",
+        "TL-43",
+        "TL-44",
+        "TL-49",
+        "TL-50",
+        "TL-51",
+        "TL-63",
+        "TL-70",
+        "TL-87"
+      ],
+      "platformIds": ["TL-5"],
+      "departureRouteIds": [
+        "TL-41",
+        "TL-42",
+        "TL-43",
+        "TL-44",
+        "TL-49",
+        "TL-50",
+        "TL-51",
+        "TL-63",
+        "TL-70",
+        "TL-87"
+      ]
+    },
+    {
+      "id": "TL-1318",
+      "schematicId": "hiawatha",
+      "name": "Hiawatha Walmart",
+      "lat": 42.0349337117,
+      "lon": -91.683035384,
+      "lines": ["TL-53"],
+      "platformIds": ["TL-1318"],
+      "departureRouteIds": ["TL-53"]
+    },
+    {
+      "id": "j-wilson",
+      "schematicId": "j-wilson",
+      "name": "J St & Wilson Ave",
+      "lat": 41.955917,
+      "lon": -91.66728,
+      "lines": ["TL-51"],
+      "platformIds": ["TL-1291", "TL-813", "TL-815"],
+      "departureRouteIds": ["TL-51"]
+    },
+    {
+      "id": "johnson-edgewood",
+      "schematicId": "johnson-edgewood",
+      "name": "Johnson & Edgewood",
+      "lat": 41.9744234507,
+      "lon": -91.7161309719,
+      "lines": ["TL-63"],
+      "platformIds": ["TL-1058", "TL-626", "TL-627"],
+      "departureRouteIds": ["TL-63"]
+    },
+    {
+      "id": "kirkwood-blvd",
+      "schematicId": "kirkwood-blvd",
+      "name": "Kirkwood Blvd & 76th Ave",
+      "lat": 41.905364155,
+      "lon": -91.6565106623,
+      "lines": ["TL-70"],
+      "platformIds": ["TL-590", "TL-593"],
+      "departureRouteIds": ["TL-70"]
+    },
+    {
+      "id": "kirkwood-college",
+      "schematicId": "kirkwood-college",
+      "name": "Kirkwood Community College",
+      "lat": 41.9145015076,
+      "lon": -91.6550609283,
+      "lines": ["TL-70"],
+      "platformIds": ["TL-578", "TL-579", "TL-580"],
+      "departureRouteIds": ["TL-70"]
+    },
+    {
+      "id": "marion-7th",
+      "schematicId": "marion-7th",
+      "name": "Marion 7th Ave",
+      "lat": 42.0317476087,
+      "lon": -91.6111332178,
+      "lines": ["TL-52"],
+      "platformIds": ["TL-1135", "TL-1314", "TL-1453", "TL-1454"],
+      "departureRouteIds": ["TL-52"]
+    },
+    {
+      "id": "TL-420",
+      "schematicId": "marion-walmart",
+      "name": "Marion Walmart",
+      "lat": 42.034034318,
+      "lon": -91.554563921,
+      "lines": ["TL-52"],
+      "platformIds": ["TL-420"],
+      "departureRouteIds": ["TL-52"]
+    },
+    {
+      "id": "mercy",
+      "schematicId": "mercy",
+      "name": "Mercy Medical Center",
+      "lat": 41.9771034877,
+      "lon": -91.6563545075,
+      "lines": ["TL-41"],
+      "platformIds": ["TL-82", "TL-84", "TL-85"],
+      "departureRouteIds": ["TL-41"]
+    },
+    {
+      "id": "TL-108",
+      "schematicId": "hy-vee-east",
+      "name": "Mt Vernon Hy-Vee",
+      "lat": 41.97536,
+      "lon": -91.60887,
+      "lines": ["TL-41"],
+      "platformIds": ["TL-108"],
+      "departureRouteIds": ["TL-41"]
+    },
+    {
+      "id": "mt-vernon",
+      "schematicId": "mt-vernon",
+      "name": "Mt Vernon Rd & Memorial Dr",
+      "lat": 41.97682,
+      "lon": -91.62812,
+      "lines": ["TL-41"],
+      "platformIds": ["TL-1227", "TL-93"],
+      "departureRouteIds": ["TL-41"]
+    },
+    {
+      "id": "o-ave",
+      "schematicId": "o-ave",
+      "name": "O Ave & 26th St",
+      "lat": 41.9891500787,
+      "lon": -91.7002454213,
+      "lines": ["TL-87"],
+      "platformIds": ["TL-31", "TL-32", "TL-33", "TL-35"],
+      "departureRouteIds": ["TL-87"]
+    },
+    {
+      "id": "oakland",
+      "schematicId": "oakland",
+      "name": "Oakland Rd & 33rd St",
+      "lat": 42.011272,
+      "lon": -91.657948,
+      "lines": ["TL-42"],
+      "platformIds": ["TL-1239", "TL-1244", "TL-256", "TL-981"],
+      "departureRouteIds": ["TL-42"]
+    },
+    {
+      "id": "river-ridge",
+      "schematicId": "river-ridge",
+      "name": "River Ridge",
+      "lat": 42.0195429549,
+      "lon": -91.7013215448,
+      "lines": ["TL-43"],
+      "platformIds": ["TL-1447", "TL-1461", "TL-1462"],
+      "departureRouteIds": ["TL-43"]
+    },
+    {
+      "id": "rockwell",
+      "schematicId": "rockwell",
+      "name": "Rockwell Collins",
+      "lat": 42.033708965,
+      "lon": -91.6493060055,
+      "lines": ["TL-42"],
+      "platformIds": ["TL-1234", "TL-213"],
+      "departureRouteIds": ["TL-42"]
+    },
+    {
+      "id": "marion-15th",
+      "schematicId": "marion-15th",
+      "name": "S 15th St & 1st Ave",
+      "lat": 42.0314402995,
+      "lon": -91.5938825905,
+      "lines": ["TL-52"],
+      "platformIds": ["TL-1134", "TL-463", "TL-465"],
+      "departureRouteIds": ["TL-52"]
+    },
+    {
+      "id": "twixt",
+      "schematicId": "twixt",
+      "name": "Twixt Town Transfer",
+      "lat": 42.02769,
+      "lon": -91.62083,
+      "lines": ["TL-44", "TL-52", "TL-53"],
+      "platformIds": ["TL-1355", "TL-1374", "TL-315"],
+      "departureRouteIds": ["TL-44", "TL-52", "TL-53"]
+    },
+    {
+      "id": "west-post",
+      "schematicId": "west-post",
+      "name": "West Post Rd",
+      "lat": 41.9566580411,
+      "lon": -91.7349999771,
+      "lines": ["TL-63"],
+      "platformIds": ["TL-897", "TL-898", "TL-901"],
+      "departureRouteIds": ["TL-63"]
+    },
+    {
+      "id": "westdale",
+      "schematicId": "westdale",
+      "name": "Westdale Mall",
+      "lat": 41.9543828542,
+      "lon": -91.7194561107,
+      "lines": ["TL-49", "TL-51", "TL-63"],
+      "platformIds": ["TL-1504", "TL-791"],
+      "departureRouteIds": ["TL-49", "TL-51", "TL-63"]
+    },
+    {
+      "id": "wiley-walmart",
+      "schematicId": "wiley-walmart",
+      "name": "Wiley Blvd Walmart",
+      "lat": 41.9456945044,
+      "lon": -91.7141982726,
+      "lines": ["TL-51"],
+      "platformIds": ["TL-889", "TL-892"],
+      "departureRouteIds": ["TL-51", "TL-63"]
+    },
+    {
+      "id": "wilson-14th",
+      "schematicId": "wilson-14th",
+      "name": "Wilson Ave & 14th St",
+      "lat": 41.956141081,
+      "lon": -91.6870518029,
+      "lines": ["TL-51"],
+      "platformIds": ["TL-1099", "TL-917", "TL-919"],
+      "departureRouteIds": ["TL-51"]
+    }
+  ],
+  "badges": [
+    {
+      "line": "TL-87",
+      "num": "1",
+      "x": 560,
+      "y": 470,
+      "color": "#DE2525",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-63",
+      "num": "8",
+      "x": 600,
+      "y": 910,
+      "color": "#8CDEA7",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-49",
+      "num": "10",
+      "x": 330,
+      "y": 1420,
+      "color": "#7A3D7A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-51",
+      "num": "12",
+      "x": 980,
+      "y": 1290,
+      "color": "#F0B8B8",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-50",
+      "num": "11",
+      "x": 940,
+      "y": 1590,
+      "color": "#37807E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-70",
+      "num": "7",
+      "x": 1450,
+      "y": 1430,
+      "color": "#157685",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-41",
+      "num": "2",
+      "x": 1600,
+      "y": 880,
+      "color": "#B068B0",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-44",
+      "num": "5",
+      "x": 1400,
+      "y": 540,
+      "color": "#46C231",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-42",
+      "num": "3",
+      "x": 960,
+      "y": 440,
+      "color": "#8E4A8E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-43",
+      "num": "6",
+      "x": 620,
+      "y": 270,
+      "color": "#857D7D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-52",
+      "num": "20",
+      "x": 1900,
+      "y": 420,
+      "color": "#00A0A8",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-53",
+      "num": "30",
+      "x": 960,
+      "y": 30,
+      "color": "#954FFF",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 2020,
+      "minY": 10,
+      "maxY": 1630
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -91.755,
+    "refLonEast": -91.545,
+    "refXWest": 100,
+    "refXEast": 1900,
+    "refLatNorth": 42.059,
+    "refLatSouth": 41.882,
+    "refYNorth": 80,
+    "refYSouth": 1580
+  }
+}

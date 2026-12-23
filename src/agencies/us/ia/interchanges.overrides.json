@@ -137,6 +137,146 @@
         "stationId": "va-hospital",
         "stationName": "VA Hospital"
       }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Cedar Rapids, IA (JL - Lindale)",
+        "feedStopIds": [
+          "11375202-a0ff-4b60-a400-2ef7f4af97cf",
+          "661ff9ca-15ec-4d36-8f35-fdc7e72b06c9"
+        ]
+      },
+      "right": {
+        "agencyId": "cedar-rapids-transit",
+        "stationName": "1st Ave at Lindale Mall"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Cedar Rapids, IA (JL - Lindale)",
+        "feedStopIds": [
+          "11375202-a0ff-4b60-a400-2ef7f4af97cf",
+          "661ff9ca-15ec-4d36-8f35-fdc7e72b06c9"
+        ]
+      },
+      "right": {
+        "agencyId": "cedar-rapids-transit",
+        "stationName": "1st Ave past Glenbrook Dr"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Cedar Rapids, IA (JL - Lindale)",
+        "feedStopIds": [
+          "11375202-a0ff-4b60-a400-2ef7f4af97cf",
+          "661ff9ca-15ec-4d36-8f35-fdc7e72b06c9"
+        ]
+      },
+      "right": {
+        "agencyId": "cedar-rapids-transit",
+        "stationName": "439 Lindale Dr (Hilltop Manor)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Cedar Rapids, IA (JL - Lindale)",
+        "feedStopIds": [
+          "11375202-a0ff-4b60-a400-2ef7f4af97cf",
+          "661ff9ca-15ec-4d36-8f35-fdc7e72b06c9"
+        ]
+      },
+      "right": {
+        "agencyId": "cedar-rapids-transit",
+        "stationName": "Collins Rd across from Lindale(Home Goods)"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Cedar Rapids, IA (JL - Lindale)",
+        "feedStopIds": [
+          "11375202-a0ff-4b60-a400-2ef7f4af97cf",
+          "661ff9ca-15ec-4d36-8f35-fdc7e72b06c9"
+        ]
+      },
+      "right": {
+        "agencyId": "cedar-rapids-transit",
+        "stationName": "Collins Square Exit @ Lindale Dr"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Cedar Rapids, IA (JL - Lindale)",
+        "feedStopIds": [
+          "11375202-a0ff-4b60-a400-2ef7f4af97cf",
+          "661ff9ca-15ec-4d36-8f35-fdc7e72b06c9"
+        ]
+      },
+      "right": {
+        "agencyId": "cedar-rapids-transit",
+        "stationName": "Lindale Dr & Collins RD NE"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Cedar Rapids, IA (JL - Lindale)",
+        "feedStopIds": [
+          "11375202-a0ff-4b60-a400-2ef7f4af97cf",
+          "661ff9ca-15ec-4d36-8f35-fdc7e72b06c9"
+        ]
+      },
+      "right": {
+        "agencyId": "cedar-rapids-transit",
+        "stationName": "Lindale Mall Access Rd"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Cedar Rapids, IA (JL - Lindale)",
+        "feedStopIds": [
+          "11375202-a0ff-4b60-a400-2ef7f4af97cf",
+          "661ff9ca-15ec-4d36-8f35-fdc7e72b06c9"
+        ]
+      },
+      "right": {
+        "agencyId": "cedar-rapids-transit",
+        "stationName": "Twixt Town Rd & Southview Dr"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Cedar Rapids, IA (JL - Lindale)",
+        "feedStopIds": [
+          "11375202-a0ff-4b60-a400-2ef7f4af97cf",
+          "661ff9ca-15ec-4d36-8f35-fdc7e72b06c9"
+        ]
+      },
+      "right": {
+        "agencyId": "cedar-rapids-transit",
+        "stationName": "Twixt Town Rd Transfer"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Cedar Rapids, IA (JL - Lindale)",
+        "feedStopIds": [
+          "11375202-a0ff-4b60-a400-2ef7f4af97cf",
+          "661ff9ca-15ec-4d36-8f35-fdc7e72b06c9"
+        ]
+      },
+      "right": {
+        "agencyId": "cedar-rapids-transit",
+        "stationName": "Twixt Town Transfer"
+      }
     }
   ]
 }
