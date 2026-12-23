@@ -3,10 +3,13 @@ import * as Schema from "effect/Schema";
 import type { RealtimeFeedConfig } from "~/agencies/types";
 import { RealtimeError, type RealtimeSource } from "~/domain/surface/realtimeSource";
 import type { ArrivalPrediction, LiveVehiclePosition } from "~/domain/surface/types";
-import { fetchDecodedFeeds } from "../fetchDecodedFeeds";
+import { fetchDecodedFeeds, TransportFailure } from "../fetchDecodedFeeds";
 import { createFeedPollingFetch } from "../feedPolling";
 
 export type SwiftlyFeed = Extract<RealtimeFeedConfig, { kind: "swiftly" }>;
+/** Every agency shares one rider key, so a request asks for as many stops as it can. */
+const STOPS_PER_REQUEST = 50;
+
 interface Options {
   readonly agencyId: string;
   readonly fetch: typeof fetch;
@@ -140,87 +143,91 @@ export async function fetchSwiftlyArrivals(
     options,
     3600_000,
   );
-  const groups = directory.routes.map((route) => {
-    if (options.routeIds?.size && !options.routeIds.has(route.id)) return [];
-    const stops = new Map(route.directions.flatMap((d) => d.stops).map((s) => [s.id, s]));
+  const routesByStop = new Map<string, Set<string>>();
+  // Swiftly takes a stop id or code here, and some agencies publish no codes.
+  const askedAs = new Set<string>();
+  for (const route of directory.routes) {
+    if (options.routeIds?.size && !options.routeIds.has(route.id)) continue;
     const wanted = options.stopIdsByRoute?.get(route.id) ?? options.stopIds;
-    return [...stops.values()].filter((s) => wanted.has(s.id)).map((stop) => ({ route, stop }));
-  });
-  const limit = Math.max(0, Math.min(38, (options.maxSubrequests ?? 39) - 1));
-  const total = groups.reduce((sum, group) => sum + group.length, 0);
-  // Rotate oversized boards, taking one stop per route before a second from any route.
-  const offset =
-    total > limit
-      ? Math.floor(
-          (options.now ?? Date.now)() / (Math.max(10, feed.pollIntervalSeconds ?? 10) * 1000),
-        )
-      : 0;
-  const selected: (typeof groups)[number][number][] = [];
-  for (
-    let step = 0;
-    selected.length < limit && step < Math.max(0, ...groups.map((g) => g.length));
-    step++
-  ) {
-    for (const group of groups) {
-      if (step < group.length && selected.length < limit)
-        selected.push(group[(offset + step) % group.length]);
+    for (const stop of route.directions.flatMap((entry) => entry.stops)) {
+      if (!wanted.has(stop.id)) continue;
+      const routes = routesByStop.get(stop.id) ?? new Set();
+      routesByStop.set(stop.id, routes.add(route.id));
+      askedAs.add(String(stop.code ?? stop.id));
     }
   }
-  const results = await Effect.runPromise(
-    Effect.forEach(
-      selected,
-      ({ route, stop }) =>
-        Effect.promise(async () => {
-          const url = new URL(endpoint(feed, "predictions"));
-          url.searchParams.set("route", route.shortName);
-          // Swiftly takes a stop id or code here, and some agencies publish no codes.
-          url.searchParams.set("stop", String(stop.code ?? stop.id));
-          try {
-            const data = await poll(feed, url.toString(), predictionsSchema, options);
-            const arrivals: ArrivalPrediction[] = [];
-            for (const board of data.predictionsData) {
-              if (board.routeId !== route.id || board.stopId !== stop.id)
-                throw new Error("Swiftly returned a different route or stop");
-              for (const destination of board.destinations)
-                for (const p of destination.predictions) {
-                  if (
-                    p.scheduleBased === true ||
-                    p.vehicleId.endsWith("_schedBasedVehicle") ||
-                    (p.atEndOfTrip === true && p.departure !== true)
-                  )
-                    continue;
-                  if (!Number.isFinite(p.time) || p.time * 1000 < (options.now ?? Date.now)())
-                    continue;
-                  arrivals.push({
-                    tripId: p.tripId,
-                    routeId: route.id,
-                    stopId: stop.id,
-                    vehicleId: p.vehicleId,
-                    directionId: Number(destination.directionId),
-                    stopSequence: 0,
-                    predictedTime: p.time * 1000,
-                    delaySeconds: 0,
-                    scheduleRelationship: "SCHEDULED",
-                    isRealtime: true,
-                    departureConfirmed: p.departure === true,
-                    headsign: destination.headsign,
-                    directionAuthoritative: true,
-                    headsignPreferred: true,
-                  });
-                }
-            }
-            return { arrivals, failed: false };
-          } catch (cause) {
-            return { arrivals: [] as ArrivalPrediction[], failed: true, cause };
-          }
-        }),
-      { concurrency: 4 },
-    ),
+  const stops = [...askedAs].sort();
+  const batches = Array.from({ length: Math.ceil(stops.length / STOPS_PER_REQUEST) }, (_, index) =>
+    stops.slice(index * STOPS_PER_REQUEST, (index + 1) * STOPS_PER_REQUEST),
   );
-  if (results.length && results.every((r) => r.failed)) throw results[0].cause;
+  const now = (options.now ?? Date.now)();
+  let budget = Math.max(0, Math.min(38, (options.maxSubrequests ?? 39) - 1));
+  const read = (batch: readonly string[]) =>
+    Effect.promise(async () => {
+      // Every route at each stop comes back, whichever of them are wanted.
+      const url = new URL(endpoint(feed, "predictions"));
+      url.searchParams.set("stop", batch.join(","));
+      try {
+        const data = await poll(feed, url.toString(), predictionsSchema, options);
+        const arrivals: ArrivalPrediction[] = [];
+        for (const { routeId, stopId, destinations } of data.predictionsData) {
+          if (!routesByStop.get(stopId)?.has(routeId)) continue;
+          for (const { directionId, headsign, predictions } of destinations)
+            for (const p of predictions) {
+              if (
+                p.scheduleBased === true ||
+                p.vehicleId.endsWith("_schedBasedVehicle") ||
+                (p.atEndOfTrip === true && p.departure !== true)
+              )
+                continue;
+              if (!Number.isFinite(p.time) || p.time * 1000 < now) continue;
+              arrivals.push({
+                tripId: p.tripId,
+                routeId,
+                stopId,
+                vehicleId: p.vehicleId,
+                directionId: Number(directionId),
+                stopSequence: 0,
+                predictedTime: p.time * 1000,
+                delaySeconds: 0,
+                scheduleRelationship: "SCHEDULED",
+                isRealtime: true,
+                departureConfirmed: p.departure === true,
+                headsign,
+                directionAuthoritative: true,
+                headsignPreferred: true,
+              });
+            }
+        }
+        return { batch, arrivals };
+      } catch (cause) {
+        return { batch, arrivals: [] as ArrivalPrediction[], cause };
+      }
+    });
+  const readAll = (asked: readonly (readonly string[])[]) => {
+    const selected = asked.slice(0, budget);
+    budget -= selected.length;
+    return Effect.runPromise(Effect.forEach(selected, read, { concurrency: 4 }));
+  };
+  const first = await readAll(batches);
+  // One stop the vendor has dropped fails its whole batch, so its neighbours are asked for alone.
+  const refused = first.filter(
+    ({ batch, cause }) =>
+      batch.length > 1 && cause instanceof TransportFailure && cause.status === 400,
+  );
+  const results = [
+    ...first.filter((result) => !refused.includes(result)),
+    ...(await readAll(refused.flatMap(({ batch }) => batch.map((stop) => [stop])))),
+  ];
+  if (first.length && results.every((result) => result.cause !== undefined))
+    throw (results[0] ?? first[0]).cause;
+  const answered = results.reduce(
+    (sum, { batch, cause }) => sum + (cause === undefined ? batch.length : 0),
+    0,
+  );
   return {
-    arrivals: results.flatMap((r) => r.arrivals),
-    partial: selected.length < total || results.some((r) => r.failed),
+    arrivals: results.flatMap((result) => result.arrivals),
+    partial: answered < stops.length,
   };
 }
 
