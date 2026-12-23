@@ -1,0 +1,295 @@
+{
+  "id": "gatlinburg-trolley",
+  "name": "Gatlinburg Trolley",
+  "shortName": "Gatlinburg Trolley",
+  "serviceArea": "Gatlinburg, Tennessee",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "tn"
+  },
+  "bounds": [
+    {
+      "minLat": 35.702,
+      "maxLat": 35.759,
+      "minLon": -83.53,
+      "maxLon": -83.414
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Gatlinburg Transit Center",
+      "lat": 35.714,
+      "lon": -83.5126
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "2", "3", "4"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Gatlinburg Mass Transit (Gatlinburg Trolley); real-time data via Connexionz",
+    "url": "https://www.gatlinburg.com/trolley/",
+    "license": "Published by the City of Gatlinburg and delivered through Connexionz. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Gatlinburg Trolley GTFS",
+        "url": "https://gatlinburg.connexionz.net/rtt/public/resource/gtfs.zip",
+        "cacheFileName": "gatlinburg-trolley-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#8000FF",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gatlinburg.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/vehicleposition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gatlinburg.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gatlinburg.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/alert",
+      "format": "protobuf",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "json",
+      "parser": "connexionz-service-alerts",
+      "projectTag": 1,
+      "url": "https://gatlinburg.connexionz.net/rtt/public/api/transit/ServiceAlert",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "connexionz-service-calendar",
+      "url": "https://gatlinburg.connexionz.net/rtt/public/ServiceCalendar.aspx",
+      "routeNames": {
+        "1": ["1"],
+        "2": ["2"],
+        "3": ["3"],
+        "4": ["4"]
+      },
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 300
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.gatlinburgtn.gov/news",
+      "runtimeUserAgent": true,
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".article-info",
+        "title": ".title",
+        "body": ".content",
+        "archiveAfterMinutes": 86400
+      },
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4"],
+    "rules": [
+      {
+        "priority": 505,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "connexionz-service-alerts",
+          "plainImpact": "harmless"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 505,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "connexionz-service-alerts",
+          "plainImpact": "delay"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 505,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "connexionz-service-alerts",
+          "plainImpact": "detour"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "connexionz-service-alerts",
+          "excludeEffects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 505,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "plainImpact": "harmless"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 505,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "plainImpact": "delay"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 505,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "plainImpact": "detour"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "excludeEffects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 620,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\bno (trolley|bus|transit)( [a-z]+)? service\\b",
+            "\\b(trolley|trolleys|transit service|buses)\\b[^.]{0,60}\\b(will not|won['\u2019]t) (be )?(run|running|operate|operating)\\b",
+            "\\b(trolley|trolleys|transit service|trolley service)\\b[^.]{0,60}\\b(closed|suspended|cancell?ed|not (run|running|operating))\\b",
+            "\\b(suspend\\w*|cancel\\w*)\\b[^.]{0,40}\\btrolley"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": ["\\btrolle?y"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 605,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "effects": ["REDUCED_SERVICE", "SIGNIFICANT_DELAYS", "MODIFIED_SERVICE"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
