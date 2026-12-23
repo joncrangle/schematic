@@ -180,6 +180,8 @@ export interface DecodedFeedRequest<T, E> {
   readonly decode: (bytes: Uint8Array) => Effect.Effect<T, unknown>;
   /** Explicit decoder version/configuration namespace. Absent disables decoded-value caching. */
   readonly cacheIdentity?: string;
+  /** The page only leads to the data, so an unchanged page proves nothing about it. */
+  readonly alwaysFetch?: boolean | undefined;
   /** Rejects incompatible cached values before conditional reuse. */
   readonly validateCached?: (value: unknown) => value is T;
   /** Applies current response metadata after decoding or conditional reuse. Must be pure and total. */
@@ -533,8 +535,10 @@ export function fetchDecodedFeeds<T, E>(
                 }
               }
               const requestHeaders = new Headers(headers);
-              if (entry?.etag !== undefined) requestHeaders.set("If-None-Match", entry.etag);
-              if (entry?.lastModified !== undefined)
+              const canRevalidate = feed.alwaysFetch !== true;
+              if (canRevalidate && entry?.etag !== undefined)
+                requestHeaders.set("If-None-Match", entry.etag);
+              if (canRevalidate && entry?.lastModified !== undefined)
                 requestHeaders.set("If-Modified-Since", entry.lastModified);
               const requestInit: RequestInit = {
                 ...request.init,
@@ -560,6 +564,7 @@ export function fetchDecodedFeeds<T, E>(
                 });
               return fetchBytes(requestUrl, requestInit, feed.url, feed.auth, {
                 reuseIfNotModified:
+                  canRevalidate &&
                   entry !== undefined &&
                   (entry.etag !== undefined || entry.lastModified !== undefined),
                 onOkResponse: (response) => {

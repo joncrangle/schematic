@@ -560,6 +560,8 @@ describe("a full closure stated in a notice that can't be split", () => {
       title: "Free Fare Schedule for December 2026",
       description: `${FARES}\n${HEADING}\n${ROWS}\n[Details](https://www.example.com/fares)`,
     };
+    const HEADED =
+      "Saturday service on December 24, 2026 *Ending at 7pm\nNO SERVICE on December 25, 2026\nSaturday service on January 1, 2027\n[Details](https://www.example.com/alerts)";
     const lowered: AlertInterpretationConfig = {
       ...dated,
       rules: [
@@ -598,6 +600,16 @@ describe("a full closure stated in a notice that can't be split", () => {
       )
         .alerts.filter(({ lifecycle }) => lifecycle === "active")
         .map(({ id, severity }) => `${id.split("#date-")[1] ?? "notice"} ${severity}`);
+
+    it("reads days listed under a heading that names the whole agency", () => {
+      const headed = {
+        title: "Fictional Transit Holiday Hours",
+        description: `Fictional Transit will operate:\n${HEADED}`,
+      };
+      expect(ratings("2026-12-24T17:00:00Z", headed)).toEqual(["notice degraded"]);
+      expect(ratings("2026-12-25T17:00:00Z", headed)).toContain("2026-12-25 severe");
+      expect(ratings("2027-01-01T17:00:00Z", headed)).toEqual(["notice degraded"]);
+    });
 
     it.each<[string, string[], string[]]>([
       ["2026-12-22T17:00:00Z", [], []],
@@ -643,6 +655,10 @@ describe("a full closure stated in a notice that can't be split", () => {
         name,
         { ...listed, description: listed.description.replace(from, to) },
       ]),
+      [
+        "days under a heading that names one route",
+        { title: "Holiday Hours", description: `Route 5 will operate:\n${HEADED}` },
+      ],
       ["a title about one service", { ...listed, title: "Micro Bus Schedule for December 2026" }],
     ])("stays severe with %s", (_name, overrides) => {
       expect(ratings("2026-12-22T17:00:00Z", overrides)).toEqual(["notice severe"]);

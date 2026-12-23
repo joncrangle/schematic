@@ -22,6 +22,7 @@ import {
   splitPublishedCancellations,
 } from "~/domain/alerts/publishedImpactPeriod";
 import { datedNotices } from "~/domain/alerts/statedClosures";
+import { statesWholeServiceStop } from "~/domain/alerts/wholeServiceStop";
 import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
 import { normalizedNoticeText } from "~/domain/alerts/noticeText";
 import {
@@ -227,7 +228,11 @@ function normalizedRuleTerm(term: string): string {
   return normalized;
 }
 
-function ruleMatches(alert: GenericAlert, rule: AlertInterpretationRule): boolean {
+function ruleMatches(
+  alert: GenericAlert,
+  rule: AlertInterpretationRule,
+  agency?: InterpretSnapshotOptions["manifest"],
+): boolean {
   const { effects, sourceField, sourceValue, textIncludes, titleIncludes, textPatterns } =
     rule.match;
   if (effects && effects.length > 0) {
@@ -246,6 +251,9 @@ function ruleMatches(alert: GenericAlert, rule: AlertInterpretationRule): boolea
     }
   }
 
+  const { wholeServiceStopTimezone } = rule.match;
+  if (wholeServiceStopTimezone && !statesWholeServiceStop(alert, wholeServiceStopTimezone, agency))
+    return false;
   if (!titleIncludes?.length && !textIncludes?.length && !textPatterns?.length) return true;
   const translatedTitles = alert.sourceTranslations
     ?.filter((translation) => translation.field === "title")
@@ -347,12 +355,13 @@ function classifyEvidence(
     !alert.statedImpact && (!structured || structured.kind === "suspension")
       ? partiallyClosedStations(alert.affectedStations, options.stationIndex)
       : undefined;
-  if (!partialStations) return classifyStatement(alert, baselineRules, rules, structured);
+  if (!partialStations)
+    return classifyStatement(alert, baselineRules, rules, structured, options.manifest);
   const softens = routesCoverStations(
     [...(alert.routeIds ?? []), ...(alert.lineId ? [alert.lineId] : [])],
     partialStations,
   );
-  const stated = classifyStatement(alert, baselineRules, rules, structured);
+  const stated = classifyStatement(alert, baselineRules, rules, structured, options.manifest);
   const partialImpact: AlertClassification = {
     kind: "delay",
     severity: "degraded",
@@ -379,10 +388,11 @@ function classifyStatement(
   baselineRules: readonly AlertInterpretationRule[],
   rules: readonly AlertInterpretationRule[],
   structured: AlertClassification | undefined,
+  agency?: InterpretSnapshotOptions["manifest"],
 ): AlertClassification {
   const matchingRule = rules
     .map((rule, index) => ({ rule, index }))
-    .filter(({ rule }) => ruleMatches(alert, rule))
+    .filter(({ rule }) => ruleMatches(alert, rule, agency))
     .sort((a, b) => (b.rule.priority ?? 0) - (a.rule.priority ?? 0) || a.index - b.index)[0]?.rule;
   // A matching manifest rule is an explicit, agency-owned refinement. It
   // therefore wins over the protocol fallback; priority resolves overlaps.

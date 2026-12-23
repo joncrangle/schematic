@@ -14,6 +14,7 @@ pub mod heading_notices;
 pub mod infopoint_messages;
 pub mod news_flash_notices;
 pub mod notice_blocks;
+pub mod notice_list;
 pub mod opencities_notices;
 pub mod rider_alert_drawer;
 pub mod route_accordion_alerts;
@@ -53,6 +54,7 @@ mod transit_notices;
 pub mod zenbus_messages;
 
 pub mod municipal_news;
+pub mod named_routes;
 
 pub mod hubup_alerts;
 
