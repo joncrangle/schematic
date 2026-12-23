@@ -2629,6 +2629,17 @@
         "bytes": 2042
       }
     },
+    "new-river-transit": {
+      "sourceHash": "52d9265c9da8336db6ea624b6a09500121e36e240e5285b0b31c8399c46cbd5e",
+      "generation": "1d0568dbb8e2d1e90e66a5b020af52fc791f87bfe07394c7398a71433ac69e50",
+      "trips": {
+        "0": {
+          "hash": "3a2df57f8ebd993bbb3f49f0f4aeddee44e4b340544a8a7de718a42ec94a25ee",
+          "bytes": 789
+        }
+      },
+      "tripBuckets": 1
+    },
     "north-okanagan": {
       "sourceHash": "43f028a60974de2a1ad75647f7552619c7e30eac14afc3b094525f95a36110af",
       "generation": "8184699c75f6a3a85a5695b422c6bb31c9550944bff3645b214a78efa306cbf9",
