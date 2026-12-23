@@ -496,7 +496,9 @@ function holidayClosures(title: string, text: string, agency: Agency, now: numbe
     isTitleRead ||
     isHolidayLabel(title) ||
     key(text).startsWith(key(title.replace(/\s*(?:\u2026|\.{3})$/u, ""))) ||
-    /\b(?:the following|these) holidays:$/iu.test(title);
+    /\b(?:(?:the following|these) holidays:|not (?:operate|run) on ?[-\u2013\u2014:])$/iu.test(
+      title,
+    );
   const listed =
     (isTitleRead ? closedHolidays(text, now, country) : undefined) ??
     (isOwnTitle ? listedHolidays(title, text, now, country) : undefined);
@@ -1076,7 +1078,7 @@ function sentenceClosures(
   /** Gives each day its own sentence, unless one of them doesn't read or they are out of order. */
   const splitDays = (sentence: string): readonly string[] => {
     if (readOne(sentence).reading) return [sentence];
-    const split = splitClosedDays(sentence);
+    const split = splitClosedDays(sentence, now);
     const days = split.flatMap((one) => {
       const { reading } = readOne(one);
       return typeof reading === "object" ? reading.days : [];

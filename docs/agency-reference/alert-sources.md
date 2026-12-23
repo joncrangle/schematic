@@ -1625,6 +1625,10 @@ These run after decoding, for direct and daemon sources alike:
   stops, so it stays unread. When the operator says so elsewhere, declare the list's heading in
   **`closedHolidaysLabel`**.
 
+  A weekday named beside a break, as in "no service on Sundays or from December 25 through January 1",
+  also closes the last one before the break and the first one after it. Later ones aren't added, since
+  the notice may outlast its season. "From December 25" alone gives no end, so it stays unread.
+
   Weekdays right after a named holiday take its dates, as in "stop running at 1:15 on Christmas Eve
   and we will be closed both Friday and Saturday". Under a title like "2026 Remaining Holiday
   Closures", rows of a full date over the name of its day close each date only when
