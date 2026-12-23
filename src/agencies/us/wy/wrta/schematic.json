@@ -1,0 +1,465 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "Yellow",
+      "name": "Yellow",
+      "color": "#BCBD22",
+      "points": [
+        {
+          "x": 200,
+          "y": 760
+        },
+        {
+          "x": 680,
+          "y": 760
+        },
+        {
+          "x": 830,
+          "y": 610
+        },
+        {
+          "x": 830,
+          "y": 470
+        },
+        {
+          "x": 940,
+          "y": 360
+        },
+        {
+          "x": 940,
+          "y": 260
+        },
+        {
+          "x": 780,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "Blue",
+      "name": "Blue Line",
+      "color": "#6F91C7",
+      "points": [
+        {
+          "x": 200,
+          "y": 760
+        },
+        {
+          "x": 200,
+          "y": 360
+        },
+        {
+          "x": 940,
+          "y": 360
+        },
+        {
+          "x": 940,
+          "y": 260
+        },
+        {
+          "x": 780,
+          "y": 100
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "lander-safeway",
+      "name": "Lander Safeway",
+      "x": 200,
+      "y": 760,
+      "lines": ["Blue", "Yellow"],
+      "label": {
+        "x": 175,
+        "y": 766,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "shoshone-rose-casino",
+      "name": "Shoshone Rose Casino",
+      "x": 200,
+      "y": 600,
+      "lines": ["Blue"],
+      "label": {
+        "x": 175,
+        "y": 606,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fort-washakie",
+      "name": "Fort Washakie",
+      "x": 200,
+      "y": 360,
+      "lines": ["Blue"],
+      "label": {
+        "x": 200,
+        "y": 330,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ethete",
+      "name": "Ethete",
+      "x": 420,
+      "y": 360,
+      "lines": ["Blue"],
+      "label": {
+        "x": 420,
+        "y": 330,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "arapaho",
+      "name": "Arapaho",
+      "x": 640,
+      "y": 360,
+      "lines": ["Blue"],
+      "label": {
+        "x": 640,
+        "y": 330,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "riverton-pitstop",
+      "name": "Riverton Pitstop",
+      "x": 940,
+      "y": 360,
+      "lines": ["Blue", "Yellow"],
+      "label": {
+        "x": 965,
+        "y": 366,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "riverton-city-hall",
+      "name": "Riverton City Hall",
+      "x": 940,
+      "y": 260,
+      "lines": ["Blue", "Yellow"],
+      "label": {
+        "x": 965,
+        "y": 266,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "riverton-cwc",
+      "name": "Riverton CWC",
+      "x": 860,
+      "y": 180,
+      "lines": ["Blue", "Yellow"],
+      "label": {
+        "x": 885,
+        "y": 180,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "riverton-airport",
+      "name": "Riverton Airport",
+      "x": 780,
+      "y": 100,
+      "lines": ["Blue", "Yellow"],
+      "label": {
+        "x": 805,
+        "y": 100,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lander-8th-main",
+      "name": "Lander 8th & Main",
+      "x": 330,
+      "y": 760,
+      "lines": ["Yellow"],
+      "label": {
+        "x": 330,
+        "y": 795,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lander-3rd-main",
+      "name": "Lander 3rd & Main",
+      "x": 450,
+      "y": 760,
+      "lines": ["Yellow"],
+      "label": {
+        "x": 450,
+        "y": 730,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lander-post-office",
+      "name": "Lander Post Office",
+      "x": 570,
+      "y": 760,
+      "lines": ["Yellow"],
+      "label": {
+        "x": 570,
+        "y": 795,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lander-cwc",
+      "name": "Lander CWC",
+      "x": 680,
+      "y": 760,
+      "lines": ["Yellow"],
+      "label": {
+        "x": 680,
+        "y": 795,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hudson",
+      "name": "Hudson",
+      "x": 830,
+      "y": 610,
+      "lines": ["Yellow"],
+      "label": {
+        "x": 855,
+        "y": 616,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "Blue": [
+      "lander-safeway",
+      "shoshone-rose-casino",
+      "fort-washakie",
+      "ethete",
+      "arapaho",
+      "riverton-pitstop",
+      "riverton-city-hall",
+      "riverton-cwc",
+      "riverton-airport"
+    ],
+    "Yellow": [
+      "lander-safeway",
+      "lander-8th-main",
+      "lander-3rd-main",
+      "lander-post-office",
+      "lander-cwc",
+      "hudson",
+      "riverton-pitstop",
+      "riverton-city-hall",
+      "riverton-cwc",
+      "riverton-airport"
+    ]
+  },
+  "stationAliases": {
+    "id:198569": "lander-safeway",
+    "id:198571": "shoshone-rose-casino",
+    "id:198574": "fort-washakie",
+    "id:198572": "ethete",
+    "id:222840": "arapaho",
+    "id:198557": "riverton-pitstop",
+    "id:198558": "riverton-pitstop",
+    "id:198555": "riverton-city-hall",
+    "id:198551": "riverton-cwc",
+    "id:198549": "riverton-airport",
+    "id:222855": "lander-8th-main",
+    "id:198824": "lander-8th-main",
+    "id:222854": "lander-3rd-main",
+    "id:222853": "lander-3rd-main",
+    "id:198564": "lander-post-office",
+    "id:198563": "lander-cwc",
+    "id:198562": "hudson",
+    "id:198561": "hudson"
+  },
+  "badges": [
+    {
+      "line": "Blue",
+      "num": "Blue",
+      "x": 234,
+      "y": 480,
+      "color": "#6F91C7",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Yellow",
+      "num": "Yellow",
+      "x": 796,
+      "y": 540,
+      "color": "#BCBD22",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1180,
+      "minY": 40,
+      "maxY": 860
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -108.88,
+    "refLonEast": -108.38,
+    "refXWest": 200,
+    "refXEast": 940,
+    "refLatNorth": 43.06118,
+    "refLatSouth": 42.837659,
+    "refYNorth": 100,
+    "refYSouth": 760
+  },
+  "stationIndex": [
+    {
+      "id": "222840",
+      "schematicId": "arapaho",
+      "name": "Arapaho",
+      "lat": 42.985085,
+      "lon": -108.486242,
+      "lines": ["Blue"],
+      "platformIds": ["222840"],
+      "departureRouteIds": ["9385"]
+    },
+    {
+      "id": "198572",
+      "schematicId": "ethete",
+      "name": "Ethete",
+      "lat": 43.02567116,
+      "lon": -108.7756777,
+      "lines": ["Blue"],
+      "platformIds": ["198572"],
+      "departureRouteIds": ["9385"]
+    },
+    {
+      "id": "198574",
+      "schematicId": "fort-washakie",
+      "name": "Fort Washakie",
+      "lat": 43.00350051,
+      "lon": -108.8795839,
+      "lines": ["Blue"],
+      "platformIds": ["198574"],
+      "departureRouteIds": ["8088", "9385"]
+    },
+    {
+      "id": "hudson",
+      "schematicId": "hudson",
+      "name": "Hudson",
+      "lat": 42.90403184,
+      "lon": -108.5838259,
+      "lines": ["Yellow"],
+      "platformIds": ["198561", "198562"],
+      "departureRouteIds": ["8088", "8170"]
+    },
+    {
+      "id": "lander-3rd-main",
+      "schematicId": "lander-3rd-main",
+      "name": "Lander 3rd & Main",
+      "lat": 42.833201857,
+      "lon": -108.730879814,
+      "lines": ["Yellow"],
+      "platformIds": ["222853", "222854"],
+      "departureRouteIds": ["8170"]
+    },
+    {
+      "id": "lander-8th-main",
+      "schematicId": "lander-8th-main",
+      "name": "Lander 8th & Main",
+      "lat": 42.835176,
+      "lon": -108.740317,
+      "lines": ["Yellow"],
+      "platformIds": ["198824", "222855"],
+      "departureRouteIds": ["8170"]
+    },
+    {
+      "id": "198563",
+      "schematicId": "lander-cwc",
+      "name": "Lander CWC",
+      "lat": 42.83885526,
+      "lon": -108.7152446,
+      "lines": ["Yellow"],
+      "platformIds": ["198563"],
+      "departureRouteIds": ["8170"]
+    },
+    {
+      "id": "198564",
+      "schematicId": "lander-post-office",
+      "name": "Lander Post Office",
+      "lat": 42.83071286,
+      "lon": -108.7222,
+      "lines": ["Yellow"],
+      "platformIds": ["198564"],
+      "departureRouteIds": ["8088", "8170"]
+    },
+    {
+      "id": "198569",
+      "schematicId": "lander-safeway",
+      "name": "Lander Safeway",
+      "lat": 42.83765913,
+      "lon": -108.7450232,
+      "lines": ["Blue", "Yellow"],
+      "platformIds": ["198569"],
+      "departureRouteIds": ["8170", "9385"]
+    },
+    {
+      "id": "198549",
+      "schematicId": "riverton-airport",
+      "name": "Riverton Airport",
+      "lat": 43.06118,
+      "lon": -108.45837,
+      "lines": ["Blue", "Yellow"],
+      "platformIds": ["198549"],
+      "departureRouteIds": ["8170", "9385"]
+    },
+    {
+      "id": "198555",
+      "schematicId": "riverton-city-hall",
+      "name": "Riverton City Hall",
+      "lat": 43.032131,
+      "lon": -108.3810231,
+      "lines": ["Blue", "Yellow"],
+      "platformIds": ["198555"],
+      "departureRouteIds": ["8088", "8170", "9385"]
+    },
+    {
+      "id": "198551",
+      "schematicId": "riverton-cwc",
+      "name": "Riverton CWC",
+      "lat": 43.029692,
+      "lon": -108.425904,
+      "lines": ["Blue", "Yellow"],
+      "platformIds": ["198551"],
+      "departureRouteIds": ["8170", "9385"]
+    },
+    {
+      "id": "riverton-pitstop",
+      "schematicId": "riverton-pitstop",
+      "name": "Riverton Pitstop",
+      "lat": 43.01573665,
+      "lon": -108.3800419,
+      "lines": ["Blue", "Yellow"],
+      "platformIds": ["198557", "198558"],
+      "departureRouteIds": ["8170", "9385"]
+    },
+    {
+      "id": "198571",
+      "schematicId": "shoshone-rose-casino",
+      "name": "Shoshone Rose Casino",
+      "lat": 42.89016347,
+      "lon": -108.791972,
+      "lines": ["Blue"],
+      "platformIds": ["198571"],
+      "departureRouteIds": ["9385"]
+    }
+  ]
+}

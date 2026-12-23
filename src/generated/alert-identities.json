@@ -4718,6 +4718,17 @@
       },
       "tripBuckets": 1
     },
+    "wrta": {
+      "sourceHash": "4bd26f01ad2ea583de0d95c8e61802dbafebe7e325db039a7fb805b0d5f41644",
+      "generation": "fbe91ac93e70f22bb0d52213bc7e2f7b7725c436ebaa264ddaa77b1dd268ce25",
+      "trips": {
+        "0": {
+          "hash": "6a81bd5f200d5cdb091a0ba2857d52bb8dd9ae319932fd55a6da4aa1714bf11b",
+          "bytes": 270
+        }
+      },
+      "tripBuckets": 1
+    },
     "yamhill-county-transit": {
       "sourceHash": "e3a58cfdf9bf9eee9d079e6920dda1d9683b4864066a5486811629e235b0dc3a",
       "generation": "8a27b604e254d3303a2d63c971fa83d34526771413fed5f408fb8ba6bd2548fb",
