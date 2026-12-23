@@ -962,7 +962,9 @@ cancelled, expressed and discharge-only rows are excluded. Delayed rows (`dly`,
 or a `DLY` countdown) and five-minute-old rows are excluded and mark the read
 partial. A repeated fall-back local time reads as the instant nearest the
 response.
-`No arrival times` and `No service scheduled` are quiet stops; any other stop
+`No arrival times` and `No service scheduled` are quiet stops. So is
+`No data found for parameter` when another stop in the same response has calls, since every
+requested stop is in the static feed; alone, it also means an unknown stop. Any other stop
 error, or a stop the response omits, marks the read partial.
 
 `tripJoin: "block-start"` joins `tablockid` and `stst` to the static `block_id`
