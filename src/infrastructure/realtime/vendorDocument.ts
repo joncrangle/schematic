@@ -1,4 +1,5 @@
 import * as Effect from "effect/Effect";
+import type { FeedAuth } from "~/agencies/types";
 import { fetchDecodedFeeds } from "./fetchDecodedFeeds";
 import { createFeedPollingFetch } from "./feedPolling";
 
@@ -8,6 +9,7 @@ export interface VendorOptions {
   readonly fetch: typeof fetch;
   readonly now?: () => number;
   readonly devProxyOrigin?: string;
+  readonly getSecret?: (name: string) => string | undefined;
 }
 /** Cache dynamic vendor requests with the same byte limits and failure policy as declared feeds. */
 export async function readVendorDocument(
@@ -21,6 +23,7 @@ export async function readVendorDocument(
     readonly text?: boolean;
     readonly form?: string;
     readonly emptyOn204?: boolean;
+    readonly auth?: FeedAuth;
     readonly observeResponse?: (response: Response) => void;
   } = {},
 ): Promise<unknown> {
@@ -39,6 +42,7 @@ export async function readVendorDocument(
       [
         {
           url,
+          auth: request.auth,
           format: "json",
           headers: request.form
             ? { ...request.headers, "Content-Type": "application/x-www-form-urlencoded" }
@@ -63,7 +67,7 @@ export async function readVendorDocument(
           mapError: (cause) => cause,
         },
       ],
-      { fetch: pollingFetch, attempts: 1, timeoutMs: 8000 },
+      { fetch: pollingFetch, getSecret: options.getSecret, attempts: 1, timeoutMs: 8000 },
     ),
   );
   if (!result.usable.length) throw result.firstError ?? new Error("Incomplete vendor document");
