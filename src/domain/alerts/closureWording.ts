@@ -1544,3 +1544,96 @@ const nextWording = () =>
       "gimu",
     ),
   });
+
+function compileNumeric() {
+  return {
+    // Money, fractions, phone numbers and longer runs of numbers are no dates.
+    day: /(?<![\d/.$#])(?<!(?<![\d/])\d+-)(?<first>\d{1,2})\/(?<second>\d{1,2})(?:\/(?<year>\d{4}|\d{2}))?(?![\d/%]|\.\d|-\d{3}| ?-?(?:hours?|hrs?|minutes?|mins?|miles?|mi|km|blocks?|inch(?:es)?|price[ds]?|fares?|off|cents?|days?|weeks?|years?|full|size|scale)\b)/giu,
+    weekdayBefore: new RegExp(String.raw`\b(?<weekday>${WEEKDAY}),? \(?$`, "iu"),
+    fixedHoliday: new RegExp(FIXED_HOLIDAY, "giu"),
+    /** A line that only names the holidays its notice is about, as "Labor Day Holiday Closure". */
+    holidayLine: new RegExp(
+      String.raw`^(?:(?:(?:the )?day after )?(?:${HOLIDAY}|(?:(?!(?:and|or|bus|route|line|stop|station|every|each|all|week|same)\b)[\p{L}'.-]+ ){1,3}day)(?:,? (?:and|&) |, )?)+ holiday (?:closures?|closings?|service|schedules?|hours)$`,
+      "iu",
+    ),
+    /** The end of service on one day, which leaves the rest of that day running. */
+    partDayLoss:
+      /^(?:(?<subject>[^.;:]{1,60}?) will not (?:operate|run|have)|(?:there (?:will be|is|are) )?no)(?: (?:any|bus|transit|trips?|buses|services?)){0,3} after (?:about )?(?:\d{1,2}(?::\d{2})? ?[ap]\.?m\.?|noon) (?:on )?(?<day>[^;:]+)$/iu,
+    oneDay: new RegExp(
+      String.raw`^(?:${FIXED_HOLIDAY}|(?:(?:${FIXED_HOLIDAY}|${WEEKDAY}),? )*${MONTH} \d{1,2}(?:st|nd|rd|th)?(?:, \d{4})?)$`,
+      "iu",
+    ),
+  };
+}
+let compiledNumeric: ReturnType<typeof compileNumeric> | undefined;
+const numericWording = () => (compiledNumeric ??= compileNumeric());
+
+/**
+ * Spells out each numeric day of a notice, as "12/25", so it reads like a named one. The agency's
+ * country gives the order in the United States. Elsewhere a number above 12 must show it, and a day
+ * that could be either stays as it is. Two of the agency's own lines, as in "no service on 1/2",
+ * stay too, unless something else shows that they are a day.
+ */
+export function numericDays(
+  notice: string,
+  country: string | undefined,
+  lineIds: readonly string[] = [],
+): (text: string) => string {
+  if (!/\d\/\d/u.test(notice)) return (text) => text;
+  const { day, weekdayBefore, fixedHoliday } = numericWording();
+  const found = [...notice.matchAll(day)].map((match) => ({
+    pair: [match.groups!.first!, match.groups!.second!] as const,
+    first: Number(match.groups!.first),
+    second: Number(match.groups!.second),
+    isDated: match.groups!.year !== undefined || weekdayBefore.test(notice.slice(0, match.index)),
+  }));
+  const isMonthFirst = found.some(({ first, second }) => first <= 12 && second > 12);
+  const isDayFirst = found.some(({ first, second }) => second <= 12 && first > 12);
+  const order =
+    isMonthFirst && isDayFirst
+      ? undefined
+      : isMonthFirst || (country === "us" && !isDayFirst)
+        ? "month"
+        : isDayFirst && country !== "us"
+          ? "day"
+          : undefined;
+  const holidays = [...notice.replace(/[\u2018\u2019]/gu, "'").matchAll(fixedHoliday)].map(
+    ([name]) => holidayDate(name),
+  );
+  const isLine = (id: string) => lineIds.includes(id) || lineIds.includes(String(Number(id)));
+  const mayBeLines =
+    lineIds.length > 0 &&
+    found.every(
+      ({ pair, first, second, isDated }) =>
+        !isDated &&
+        !holidays.includes(monthDay(first, second)) &&
+        !holidays.includes(monthDay(second, first)) &&
+        (lineIds.includes(pair.join("/")) || pair.every(isLine)),
+    );
+  if (mayBeLines) return (text) => text;
+  return (text) => {
+    // A part of a notice under its own numeric day is read with the title's days.
+    if (/^\d{1,2}\/\d{1,2} ?[-\u2013\u2014:] /u.test(text)) return text;
+    return text.replace(day, (whole, ...match) => {
+      const { first, second, year } = match.at(-1) as Record<string, string | undefined>;
+      const [one, two] = [Number(first), Number(second)];
+      const isMonth = one === two || order === "month" || (!order && country !== "us" && two > 12);
+      if (!isMonth && order !== "day" && !(country !== "us" && one > 12)) return whole;
+      const [month, date] = isMonth ? [one, two] : [two, one];
+      if (month < 1 || month > 12 || date < 1 || date > 31) return whole;
+      const inYear = year && `, ${year.length === 2 ? `20${year}` : year}`;
+      return `${monthName(month)} ${date}${inYear ?? ""}`;
+    });
+  };
+}
+
+/** True for a line that only names a notice's holidays, and says nothing of its own. */
+export const isHolidayLine = (sentence: string): boolean =>
+  numericWording().holidayLine.test(bareOf(sentence).replace(/\bjr\./giu, "Jr"));
+
+/** Whose service a sentence ends for the rest of one named day, empty when it names nobody. */
+export function partDaySubject(sentence: string): string | undefined {
+  const { partDayLoss, oneDay } = numericWording();
+  const { subject = "", day } = partDayLoss.exec(bareOf(sentence))?.groups ?? {};
+  return day && oneDay.test(day) ? subject : undefined;
+}
