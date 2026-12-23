@@ -1,17 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { normalizeOpenTripPlannerAlerts } from "~/infrastructure/realtime/openTripPlannerAlerts";
+import { normalizeOpenTripPlannerSubwayAlerts } from "~/infrastructure/realtime/openTripPlannerAlerts";
 import contract from "../fixtures/opentripplanner-alerts/contract.json";
 
-describe("OpenTripPlanner alerts", () => {
+describe("OpenTripPlanner subway alerts", () => {
   it("matches the contract shared with the daemon", () => {
-    expect(normalizeOpenTripPlannerAlerts(contract.input, "subway")).toEqual(contract.output);
-    expect(normalizeOpenTripPlannerAlerts(contract.input, "bus")).toEqual(contract.busOutput);
+    expect(normalizeOpenTripPlannerSubwayAlerts(contract.input)).toEqual(contract.output);
   });
 
   it("fails rather than reading a quiet board from a failed query", () => {
     expect(() =>
-      normalizeOpenTripPlannerAlerts({ errors: [{}], data: { alerts: [] } }, "subway"),
+      normalizeOpenTripPlannerSubwayAlerts({ errors: [{}], data: { alerts: [] } }),
     ).toThrow();
-    expect(() => normalizeOpenTripPlannerAlerts({ data: {} }, "subway")).toThrow();
+    expect(() => normalizeOpenTripPlannerSubwayAlerts({ data: {} })).toThrow();
   });
 });
