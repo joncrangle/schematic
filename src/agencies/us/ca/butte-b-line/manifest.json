@@ -49,19 +49,8 @@
       "lon": -121.8408
     }
   ],
-  "popularSurfaceRoutes": [
-    "15",
-    "14",
-    "5",
-    "9C",
-    "2",
-    "3",
-    "4",
-    "20"
-  ],
-  "modes": [
-    "bus"
-  ],
+  "popularSurfaceRoutes": ["15", "14", "5", "9C", "2", "3", "4", "20"],
+  "modes": ["bus"],
   "stationService": {
     "routeType": "bus"
   },
@@ -126,60 +115,24 @@
         "titleRoutes": true
       },
       "routeNames": {
-        "2": [
-          "2"
-        ],
-        "3": [
-          "3"
-        ],
-        "4": [
-          "4"
-        ],
-        "5": [
-          "5"
-        ],
-        "7": [
-          "7"
-        ],
-        "9C": [
-          "9C"
-        ],
-        "14": [
-          "14"
-        ],
-        "15": [
-          "15"
-        ],
-        "16": [
-          "16"
-        ],
-        "17": [
-          "17"
-        ],
-        "20": [
-          "20"
-        ],
-        "24": [
-          "24"
-        ],
-        "25": [
-          "25"
-        ],
-        "26": [
-          "26"
-        ],
-        "27": [
-          "27"
-        ],
-        "30": [
-          "30"
-        ],
-        "32": [
-          "32"
-        ],
-        "41": [
-          "41"
-        ]
+        "2": ["2"],
+        "3": ["3"],
+        "4": ["4"],
+        "5": ["5"],
+        "7": ["7"],
+        "9C": ["9C"],
+        "14": ["14"],
+        "15": ["15"],
+        "16": ["16"],
+        "17": ["17"],
+        "20": ["20"],
+        "24": ["24"],
+        "25": ["25"],
+        "26": ["26"],
+        "27": ["27"],
+        "30": ["30"],
+        "32": ["32"],
+        "41": ["41"]
       }
     }
   ],
@@ -223,9 +176,7 @@
         "match": {
           "sourceField": "closedDaysRead",
           "sourceValue": true,
-          "titleIncludes": [
-            "holiday schedules"
-          ],
+          "titleIncludes": ["holiday schedules"],
           "textPatterns": [
             "^(?!.*\\bwill not\\b(?! be operating, and all offices))(?!.*\\b(?:suspen\\w*|cancel\\w*|detour\\w*|reduced|limited|no service|until further notice)\\b).*\\bservices will not be operating\\b.*\\bclosed on friday, december 25th\\b"
           ]
@@ -239,10 +190,7 @@
         "priority": 200,
         "raisesOnly": true,
         "match": {
-          "excludeEffects": [
-            "ACCESSIBILITY_ISSUE",
-            "NO_SERVICE"
-          ],
+          "excludeEffects": ["ACCESSIBILITY_ISSUE", "NO_SERVICE"],
           "textPatterns": [
             "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
             "\\bno (bus )?service\\b",
@@ -258,9 +206,7 @@
       {
         "priority": 100,
         "match": {
-          "titleIncludes": [
-            "service alerts for"
-          ]
+          "titleIncludes": ["service alerts for"]
         },
         "result": {
           "kind": "delay",
@@ -270,9 +216,7 @@
       {
         "priority": 95,
         "match": {
-          "titleIncludes": [
-            "delays during roadwork"
-          ]
+          "titleIncludes": ["delays during roadwork"]
         },
         "result": {
           "kind": "delay",
