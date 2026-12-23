@@ -30,5 +30,22 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "murfreesboro-transit-wego-transitcenter",
+    "endpoints": [
+      {
+        "agencyId": "murfreesboro-transit",
+        "stationName": "Transit Center",
+        "stationId": "transit-center"
+      },
+      {
+        "agencyId": "wego",
+        "stationName": "MURFREESBORO TC BAY 12",
+        "feedStopIds": [
+          "MTC_12"
+        ]
+      }
+    ]
   }
 ]

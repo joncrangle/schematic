@@ -214,6 +214,8 @@ import puebloTransitManifestRaw from "./us/co/pueblo-transit/manifest.json";
 import puebloTransitSchematicRaw from "./us/co/pueblo-transit/schematic.json";
 import grandValleyTransitManifestRaw from "./us/co/grand-valley-transit/manifest.json";
 import grandValleyTransitSchematicRaw from "./us/co/grand-valley-transit/schematic.json";
+import murfreesboroTransitManifestRaw from "./us/tn/murfreesboro-transit/manifest.json";
+import murfreesboroTransitSchematicRaw from "./us/tn/murfreesboro-transit/schematic.json";
 import codiacManifestRaw from "./ca/nb/codiac/manifest.json";
 import codiacSchematicRaw from "./ca/nb/codiac/schematic.json";
 import whitecourtManifestRaw from "./ca/ab/whitecourt/manifest.json";
@@ -1381,4 +1383,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(butlerTransitAuthorityManifestRaw, butlerTransitAuthoritySchematicRaw),
   lazyDefinition(oleanAreaTransitSystemManifestRaw, oleanAreaTransitSystemSchematicRaw),
   lazyDefinition(detroitDdotManifestRaw, detroitDdotSchematicRaw),
+  lazyDefinition(murfreesboroTransitManifestRaw, murfreesboroTransitSchematicRaw),
 ];
