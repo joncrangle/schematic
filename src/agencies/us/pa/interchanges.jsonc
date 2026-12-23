@@ -4,6 +4,23 @@
 
 [
   {
+    "id": "catabus-flixbus-us-walkerbuilding",
+    "endpoints": [
+      {
+        "agencyId": "catabus",
+        "stationName": "Walker Building",
+        "stationId": "walker-building"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "State College Bus Station",
+        "feedStopIds": [
+          "32dc9241-0e62-47f9-8793-8724dd93cdef"
+        ]
+      }
+    ]
+  },
+  {
     "id": "colts-flixbus-us-transitcenter",
     "endpoints": [
       {
