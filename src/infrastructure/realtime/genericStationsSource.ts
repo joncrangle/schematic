@@ -9,6 +9,7 @@ import { fetchTripSparkArrivals } from "./tripspark/tripsparkSource";
 import { fetchBusTimeArrivals } from "./bustime/bustimeSource";
 import { fetchConnexionzArrivals, fetchConnexionzBoardCalls } from "./connexionz/connexionzSource";
 import { fetchTranslocArrivals } from "./transloc/translocSource";
+import { fetchDowntownerArrivals } from "./downtowner/downtownerSource";
 import { fetchEtaSpotArrivals } from "./etaspot/etaspotSource";
 import { fetchOpenTripPlannerArrivals } from "./opentripplanner/opentripplannerSource";
 import { fetchSwiftlyArrivals } from "./swiftly/swiftlySource";
@@ -657,6 +658,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
   const connexionz = opts.feeds.find((feed) => feed.kind === "connexionz");
   const connexionzBoards = opts.feeds.find((feed) => feed.kind === "connexionz_boards");
   const transloc = opts.feeds.find((feed) => feed.kind === "transloc");
+  const downtowner = opts.feeds.find((feed) => feed.kind === "downtowner");
   const etaspot = opts.feeds.find((feed) => feed.kind === "etaspot");
   const openTripPlanner = opts.feeds.find((feed) => feed.kind === "opentripplanner");
   const swiftly = opts.feeds.find((feed) => feed.kind === "swiftly");
@@ -730,6 +732,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         passioBoards !== undefined ||
         hubup !== undefined ||
         transloc !== undefined ||
+        downtowner !== undefined ||
         etaspot !== undefined ||
         openTripPlanner !== undefined
       ) {
@@ -1248,6 +1251,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         !hubup &&
         !swiftly &&
         !transloc &&
+        !downtowner &&
         !etaspot &&
         !openTripPlanner &&
         !bustime &&
@@ -1282,6 +1286,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
             hubup ||
             swiftly ||
             transloc ||
+            downtowner ||
             etaspot ||
             openTripPlanner ||
             bustime ||
@@ -1338,19 +1343,24 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                                   })
                                 : transloc
                                   ? fetchTranslocArrivals(transloc, arrivalOptions)
-                                  : etaspot
-                                    ? fetchEtaSpotArrivals(etaspot, {
+                                  : downtowner
+                                    ? fetchDowntownerArrivals(downtowner, {
                                         ...arrivalOptions,
                                         stopIds: new Set(cardStopIds(station)),
                                       })
-                                    : openTripPlanner
-                                      ? fetchOpenTripPlannerArrivals(openTripPlanner, {
+                                    : etaspot
+                                      ? fetchEtaSpotArrivals(etaspot, {
                                           ...arrivalOptions,
                                           stopIds: new Set(cardStopIds(station)),
                                         })
-                                      : swiv
-                                        ? fetchSwivArrivals(swiv, arrivalOptions)
-                                        : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
+                                      : openTripPlanner
+                                        ? fetchOpenTripPlannerArrivals(openTripPlanner, {
+                                            ...arrivalOptions,
+                                            stopIds: new Set(cardStopIds(station)),
+                                          })
+                                        : swiv
+                                          ? fetchSwivArrivals(swiv, arrivalOptions)
+                                          : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
             const byStop = new Map<string, ArrivalPrediction[]>();
             for (const arrival of result.arrivals) {
               const rows = byStop.get(arrival.stopId!) ?? [];

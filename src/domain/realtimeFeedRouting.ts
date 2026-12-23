@@ -16,6 +16,7 @@ export type NetworkDocumentFeed = Extract<
       | "passio"
       | "hubup"
       | "transloc"
+      | "downtowner"
       | "etaspot"
       | "opentripplanner"
       | "bustime"
@@ -49,6 +50,7 @@ export function networkDocumentFeed(feed: RealtimeFeedConfig): NetworkDocumentFe
     case "passio":
     case "hubup":
     case "transloc":
+    case "downtowner":
     case "etaspot":
     case "opentripplanner":
     case "bustime":
