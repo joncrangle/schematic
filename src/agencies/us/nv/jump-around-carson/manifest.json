@@ -78,43 +78,6 @@
     }
   ],
   "alertInterpretation": {
-    "statedClosures": [
-      {
-        "date": "2026-12-25",
-        "text": "JAC observes New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving and Christmas Day, and no service is available.",
-        "url": "https://www.carsoncity.gov/government/departments-g-z/public-works/transportation/jac-jump-around-carson/about-jac"
-      },
-      {
-        "date": "2027-01-01",
-        "text": "JAC observes New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving and Christmas Day, and no service is available.",
-        "url": "https://www.carsoncity.gov/government/departments-g-z/public-works/transportation/jac-jump-around-carson/about-jac"
-      },
-      {
-        "date": "2027-05-31",
-        "text": "JAC observes New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving and Christmas Day, and no service is available.",
-        "url": "https://www.carsoncity.gov/government/departments-g-z/public-works/transportation/jac-jump-around-carson/about-jac"
-      },
-      {
-        "date": "2027-07-05",
-        "text": "JAC observes New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving and Christmas Day, and no service is available.",
-        "url": "https://www.carsoncity.gov/government/departments-g-z/public-works/transportation/jac-jump-around-carson/about-jac"
-      },
-      {
-        "date": "2027-09-06",
-        "text": "JAC observes New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving and Christmas Day, and no service is available.",
-        "url": "https://www.carsoncity.gov/government/departments-g-z/public-works/transportation/jac-jump-around-carson/about-jac"
-      },
-      {
-        "date": "2027-11-25",
-        "text": "JAC observes New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving and Christmas Day, and no service is available.",
-        "url": "https://www.carsoncity.gov/government/departments-g-z/public-works/transportation/jac-jump-around-carson/about-jac"
-      },
-      {
-        "date": "2027-12-25",
-        "text": "JAC observes New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving and Christmas Day, and no service is available.",
-        "url": "https://www.carsoncity.gov/government/departments-g-z/public-works/transportation/jac-jump-around-carson/about-jac"
-      }
-    ],
     "datedSentencesTimezone": "America/Los_Angeles",
     "lineIds": ["TL-1", "TL-2", "TL-3", "TL-4"],
     "routeNames": {
