@@ -3,10 +3,13 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Plugin } from "vite";
 import { deriveAgencyLight } from "../../src/agencies/lightIndex.ts";
+import { stripJsonComments } from "./jsonc-vite-plugin.ts";
 import { trimBrowserManifest } from "../../src/agencies/browserManifest.ts";
 
 const VIRTUAL_ID = "virtual:agency-schematics";
 const RESOLVED_VIRTUAL_ID = `\0${VIRTUAL_ID}`;
+const POINTS_ID = "virtual:agency-station-points";
+const RESOLVED_POINTS_ID = `\0${POINTS_ID}`;
 const OMITTED_ID = "\0agency-schematic-omitted";
 const BROWSER_MANIFEST_PREFIX = "\0agency-browser-manifest:";
 // Keeps Vite's JSON plugin, which matches ids ending in `.json`, off the module.
@@ -37,6 +40,23 @@ function findAgencyFiles(dir: string, found: AgencyFiles[] = []): AgencyFiles[] 
   return found;
 }
 
+/** Every station an interchange hub names, as `agencyId station id` pairs. */
+function interchangeStations(dir = AGENCIES_DIR, found = new Set<string>()): Set<string> {
+  for (const name of readdirSync(dir)) {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) interchangeStations(path, found);
+    else if (name === "interchanges.jsonc") {
+      const hubs = JSON.parse(stripJsonComments(readFileSync(path, "utf8"))) as {
+        endpoints: { agencyId: string; stationId?: string }[];
+      }[];
+      for (const { endpoints } of hubs)
+        for (const { agencyId, stationId } of endpoints)
+          if (stationId) found.add(`${agencyId} ${stationId}`);
+    }
+  }
+  return found;
+}
+
 /**
  * Splits agency data for the browser. `virtual:agency-schematics` exports a
  * light index derived from every `schematic.json` plus a lazy loader per
@@ -58,11 +78,16 @@ export interface AgencySchematicsPluginOptions {
 export function agencySchematicsPlugin({
   trimClientManifests = true,
 }: AgencySchematicsPluginOptions = {}): Plugin {
+  let isBuild = false;
   return {
     name: "schematic:agency-schematics",
     enforce: "pre",
+    configResolved(config) {
+      isBuild = config.command === "build";
+    },
     resolveId(source, importer) {
       if (source === VIRTUAL_ID) return RESOLVED_VIRTUAL_ID;
+      if (source === POINTS_ID) return RESOLVED_POINTS_ID;
       if (this.environment?.name !== "client" || !importer) return undefined;
       const importerPath = importer.split("?")[0];
       if (importerPath === CATALOG_PATH) {
@@ -88,22 +113,40 @@ export function agencySchematicsPlugin({
       if (id.startsWith(BROWSER_MANIFEST_PREFIX)) {
         const manifestPath = id.slice(BROWSER_MANIFEST_PREFIX.length, -BROWSER_MANIFEST_SUFFIX.length);
         this.addWatchFile(manifestPath);
-        const trimmed = trimBrowserManifest(JSON.parse(readFileSync(manifestPath, "utf8")));
+        const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+        // Only the development location drawer reads the presets.
+        if (isBuild) delete manifest.cityPresets;
+        const trimmed = trimBrowserManifest(manifest);
         return [
           `import { markBrowserManifest } from ${JSON.stringify(BROWSER_MANIFEST_MODULE)};`,
           `export default markBrowserManifest(${JSON.stringify(trimmed)});`,
         ].join("\n");
       }
+      if (id === RESOLVED_POINTS_ID) {
+        const points: Record<string, unknown> = {};
+        for (const agency of findAgencyFiles(AGENCIES_DIR)) {
+          this.addWatchFile(agency.schematicPath);
+          points[agency.id] = deriveAgencyLight(
+            JSON.parse(readFileSync(agency.schematicPath, "utf8")),
+          ).stationPoints;
+        }
+        return `export const agencyStationPoints = ${JSON.stringify(points)};`;
+      }
       if (id !== RESOLVED_VIRTUAL_ID) return undefined;
+      const linked = trimClientManifests ? interchangeStations() : undefined;
       const agencies = findAgencyFiles(AGENCIES_DIR).sort((a, b) => a.id.localeCompare(b.id));
       const light: Record<string, unknown> = {};
       const loaders: string[] = [];
       for (const agency of agencies) {
         this.addWatchFile(agency.schematicPath);
         this.addWatchFile(agency.manifestPath);
-        light[agency.id] = deriveAgencyLight(
+        const { stationPoints: _points, ...slice } = deriveAgencyLight(
           JSON.parse(readFileSync(agency.schematicPath, "utf8")),
         );
+        light[agency.id] = {
+          ...slice,
+          stationIds: slice.stationIds.filter((id) => !linked || linked.has(`${agency.id} ${id}`)),
+        };
         loaders.push(
           `  ${JSON.stringify(agency.id)}: () => import(${JSON.stringify(agency.schematicPath)}).then((m) => m.default),`,
         );
