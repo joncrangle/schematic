@@ -239,6 +239,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
               devProxyOrigin: ctx.devProxyOrigin,
               routeInterpretation: manifest.routeInterpretation,
               routeLineMap: manifest.alertInterpretation?.routeLineMap,
+              routeShortNames: manifest.routeShortNames,
             }),
         ),
       );
@@ -265,6 +266,8 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                       getTripTerminals: ctx.getTripTerminals,
                       getNetworkStopIds: ctx.getNetworkStopIds,
                       getStopNames: ctx.getStopNames,
+                      getRouteNames: ctx.getRouteNames,
+                      routeShortNames: manifest.routeShortNames,
                       getDirectionsForTrips: ctx.getDirectionsForTrips,
                       staticRouteIdField: staticTopology.routeIdField,
                       stations: schematic?.stationIndex ?? [],

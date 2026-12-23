@@ -64,6 +64,11 @@ export function fetchFeedStationDepartures(
       () => import("~/infrastructure/realtime/trackedTrips"),
     );
     const routeTypes = [...new Set(routes.map((route) => route.routeType))];
+    // Read before the stop's own routes decide anything: a sibling may not call here.
+    const getRouteNames = () =>
+      store
+        .getAllRoutes()
+        .pipe(Effect.map((all) => new Map(all.map((route) => [route.id, route.shortName]))));
     const cards = yield* Effect.all(
       routeTypes.map((routeType) => {
         const modeRoutes = routes.filter((route) => route.routeType === routeType);
@@ -106,6 +111,8 @@ export function fetchFeedStationDepartures(
           directionLiterals: provider.manifest.directionLiterals,
           routeInterpretation: provider.manifest.routeInterpretation,
           routeLineMap: provider.manifest.alertInterpretation?.routeLineMap,
+          routeShortNames: provider.manifest.routeShortNames,
+          getRouteNames,
           staticRouteIdField: provider.staticTopology.routeIdField,
           ...tripLookups,
           // Only echo filtering reads the timetable here; delay-only feeds are not joined.
