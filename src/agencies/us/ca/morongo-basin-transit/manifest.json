@@ -1,0 +1,231 @@
+{
+  "id": "morongo-basin-transit",
+  "name": "Morongo Basin Transit Authority",
+  "shortName": "Basin Transit",
+  "serviceArea": "Yucca Valley and Twentynine Palms, California",
+  "brandColor": "#8F020D",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 34.09,
+      "maxLat": 34.27,
+      "minLon": -116.46,
+      "maxLon": -116.03
+    },
+    {
+      "minLat": 34.035,
+      "maxLat": 34.09,
+      "minLon": -116.59,
+      "maxLon": -116.52
+    }
+  ],
+  "focus": {
+    "lat": 34.121,
+    "lon": -116.4109
+  },
+  "cityPresets": [
+    {
+      "name": "Yucca Valley Transit Center",
+      "lat": 34.121,
+      "lon": -116.4109
+    },
+    {
+      "name": "29 Palms Transit Center",
+      "lat": 34.1343,
+      "lon": -116.0541
+    },
+    {
+      "name": "Landers",
+      "lat": 34.2656,
+      "lon": -116.3933
+    }
+  ],
+  "popularSurfaceRoutes": ["6588", "6589", "6590", "6591", "6594", "6595", "6593", "6596"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Morongo Basin Transit Authority (Basin Transit) data, via GMV Syncromatics",
+    "url": "https://basintransit.ca.gov/",
+    "license": "Published for Basin Transit by GMV Syncromatics without a key or terms gate. No explicit open-data licence or reuse terms were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Basin Transit GTFS",
+        "url": "https://ridebasintransit.com/gtfs.zip",
+        "cacheFileName": "morongo-basin-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#8F020D",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://ridebasintransit.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://ridebasintransit.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://ridebasintransit.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://basintransit.ca.gov/holidays/",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "pollIntervalSeconds": 900,
+      "noticeBlocks": {
+        "block": ".entry-content"
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "lineIds": ["1", "3A", "3B", "7A", "7B", "12", "15", "21"],
+    "routeLineMap": {
+      "6588": "1",
+      "6589": "3A",
+      "6590": "3B",
+      "6591": "7A",
+      "6594": "7B",
+      "6595": "12",
+      "6593": "15",
+      "6596": "21"
+    },
+    "rules": [
+      {
+        "priority": 660,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textIncludes": ["basin transit does not operate on new year"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 650,
+        "match": {
+          "textIncludes": ["basin transit does not operate on new year"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "route cancelled",
+            "route canceled",
+            "routes cancelled",
+            "routes canceled",
+            "service cancelled",
+            "service canceled",
+            "service is cancelled",
+            "service is canceled",
+            "not running",
+            "will not be running",
+            "not operating",
+            "will not run",
+            "will not operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["cancelled", "canceled", "cancellation", "delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

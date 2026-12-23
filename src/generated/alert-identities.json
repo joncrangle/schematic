@@ -2159,6 +2159,17 @@
       },
       "tripBuckets": 1
     },
+    "morongo-basin-transit": {
+      "sourceHash": "bea5d02c348975b22902f62491aa54ca52b07af98406b751839e229c27cae78b",
+      "generation": "fe8db2c229f5830434449758732e6946bb94211be2a7da32cd08159ebbad4852",
+      "trips": {
+        "0": {
+          "hash": "0480283249e8c12bb464645f219fe23a0361e276e6e673fefcd980ed3539bfe4",
+          "bytes": 1507
+        }
+      },
+      "tripBuckets": 1
+    },
     "mount-waddington": {
       "sourceHash": "48d8eadf9c8c34ae1f00958ba2cd04f9c19ce77c2a3d741ad7191010b5de380d",
       "generation": "41b40b48b5742f30f6e6d2d110c43eacabd093f04b01ef5f996fa6b25d647ae0",
