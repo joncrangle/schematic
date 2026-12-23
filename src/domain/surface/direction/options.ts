@@ -8,7 +8,13 @@ import {
   oppositeDirectionLabel,
 } from "./compass";
 import { decodePolyline } from "~/domain/map/MapGeometry";
-import { destinationName, parseHeadsign, statedCompassLabel } from "./headsign";
+import {
+  destinationName,
+  isNumberedPlace,
+  parseHeadsign,
+  statedCompassLabel,
+  withoutRouteNumber,
+} from "./headsign";
 import { isLoopPattern, type PatternStop } from "./loop";
 import type {
   DirectionAxis,
@@ -370,8 +376,13 @@ export function inferDestination(headsign: string, routeShortName?: string): str
   }
 
   const shortName = routeShortName?.trim();
-  if (shortName && trimmed.slice(0, shortName.length).toUpperCase() === shortName.toUpperCase()) {
-    const after = trimmed.slice(shortName.length);
+  const after = shortName ? trimmed.slice(shortName.length) : "";
+  if (
+    shortName &&
+    trimmed.slice(0, shortName.length).toUpperCase() === shortName.toUpperCase() &&
+    // "100 Mile House" on route 1 opens with another number, and "8 Mile" on route 8 is a place.
+    !(/\d$/.test(shortName) && (/^\d/.test(after) || isNumberedPlace(after)))
+  ) {
     // Only strip when the short name stands alone. GO names a route "18" but
     // headsigns its branches "18A - Union Station", where the trailing letter
     // is part of the name, not a prefix to remove: stripping there yielded the
@@ -399,11 +410,6 @@ export function inferDestination(headsign: string, routeShortName?: string): str
     if (/^[A-Za-z0-9]+$/.test(prefix)) return remainder;
   }
 
-  // If headsign begins with a route number followed by a space (e.g. "301 Conestoga")
-  const leadingRouteMatch = trimmed.match(/^([0-9]+[A-Za-z]?)\s+(.+)$/);
-  if (leadingRouteMatch) {
-    return leadingRouteMatch[2].trim();
-  }
-
-  return trimmed;
+  // A branch of the route's own number (e.g. "301B Conestoga" on route 301A)
+  return withoutRouteNumber(trimmed, shortName).trim();
 }

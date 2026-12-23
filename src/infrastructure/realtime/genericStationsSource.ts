@@ -1434,11 +1434,17 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     const end = stationByStop.get(terminal.stopId);
     if (end && end.id !== station.id) return end.name;
     if (isUnsignedLoop(terminal)) return undefined;
-    const headsign = scheduledHeadsignDestination(terminal.headsign, routeId);
+    const headsign = scheduledHeadsignDestination(
+      terminal.headsign,
+      routeId,
+      terminal.routeShortName,
+    );
     if (!end && isUnlabelled && endsUnnamed(terminal)) return stopNames.get(terminal.stopId);
     if (!end || (headsign && !sameName(headsign, station.name))) return headsign;
     // The trip calls at two of this station's stops, so its last stop is all a blank row can name.
-    const isBlank = isUnlabelled && !scheduledHeadsignDirection(terminal.headsign, routeId);
+    const isBlank =
+      isUnlabelled &&
+      !scheduledHeadsignDirection(terminal.headsign, routeId, terminal.routeShortName);
     return isBlank && !closesPattern(terminal) ? station.name : undefined;
   };
   /** Whether a trip runs a closed pattern back to the stop or station it left. */
@@ -1933,7 +1939,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       const signedDirection =
         headsign || label || scheduledDestination
           ? ""
-          : scheduledHeadsignDirection(terminal?.headsign, targetRouteId);
+          : scheduledHeadsignDirection(terminal?.headsign, targetRouteId, terminal?.routeShortName);
       const loops =
         isUnsignedLoop(terminal) ||
         rawDirection === "loop" ||

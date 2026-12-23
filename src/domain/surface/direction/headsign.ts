@@ -114,20 +114,56 @@ export function isUninformativeLoopSign(headsign: string): boolean {
   return /^(?:(?:in|out)bound|route[ _]\w{1,4}|\d+)$/iu.test(headsign.trim());
 }
 
+/** Words that make the number before them part of a place's name, as in "8 Mile" or "36 St". */
+const NUMBERED_PLACE = /^(?:mile|street|av|ave|avenue|rue|rd|road|drive|blvd|boulevard)\b/i;
+/** "St" and "Dr" end a numbered street here; before a name they read Saint or Doctor. */
+const NUMBERED_SHORT_STREET =
+  /^(?:st|dr)\.?(?=$|\s*[-/&,(]|\s+(?:[nsew]|[ns][ew]|north|south|east|west)\b)/i;
+
+/** Whether a number belongs to the place named after it, even on the route with that number. */
+export function isNumberedPlace(afterNumber: string): boolean {
+  const text = afterNumber.trim();
+  return NUMBERED_PLACE.test(text) || NUMBERED_SHORT_STREET.test(text);
+}
+
+function digitsOf(text: string): string | undefined {
+  return /\d+/.exec(text)?.[0].replace(/^0+(?=\d)/, "");
+}
+
+/**
+ * The sign without the route's own number at its start, as in "18A Union" on route 18.
+ * Any other number is part of the place: "8 Mile" on route 6, "36 St" on route B16.
+ */
+export function withoutRouteNumber(headsign: string, route: string | undefined): string {
+  const [, number, rest] = /^(\d+)[A-Za-z]?\s+(.*)$/s.exec(headsign) ?? [];
+  if (!number || !route || digitsOf(number) !== digitsOf(route) || isNumberedPlace(rest!))
+    return headsign;
+  return rest!;
+}
+
 /** The compass label of a static headsign that states only a direction, else "". */
 export function scheduledHeadsignDirection(
   headsign: string | undefined,
   routeId: string | undefined,
+  routeShortName?: string,
 ): string {
-  const word = withoutRoutePrefix(headsign, routeId).toLowerCase();
+  const word = withoutRoutePrefix(headsign, routeId, routeShortName).toLowerCase();
   return directionLabelFor(FRENCH_COMPASS[word] ?? word);
 }
 
-function withoutRoutePrefix(headsign: string | undefined, routeId: string | undefined): string {
+function withoutRoutePrefix(
+  headsign: string | undefined,
+  routeId: string | undefined,
+  routeShortName: string | undefined,
+): string {
   const full = headsign?.trim() ?? "";
-  const text = full.replace(/^\d+[A-Za-z]?\s+/, "");
+  // The number riders see is the short name's; a feed's route ID can be an unrelated key.
+  const text = withoutRouteNumber(
+    full,
+    routeShortName && /\d/.test(routeShortName) ? routeShortName : routeId,
+  );
   const rest =
-    routeId && text.toLowerCase().startsWith(`${routeId.toLowerCase()} `)
+    routeId && !/^\d+$/.test(routeId) && text.toLowerCase().startsWith(`${routeId.toLowerCase()} `)
       ? text.slice(routeId.length).trim()
       : text;
   // "M1 - Merced West" separates the route from its destination.
@@ -138,8 +174,9 @@ function withoutRoutePrefix(headsign: string | undefined, routeId: string | unde
 export function scheduledHeadsignDestination(
   headsign: string | undefined,
   routeId: string | undefined,
+  routeShortName?: string,
 ): string | undefined {
-  let text = withoutRoutePrefix(headsign, routeId);
+  let text = withoutRoutePrefix(headsign, routeId, routeShortName);
   text = parseHeadsign(text).destination || text;
   if (!text || /^\d+$/.test(text) || BARE_DIRECTION.test(text) || NOT_IN_SERVICE.test(text))
     return undefined;
