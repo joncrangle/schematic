@@ -27,7 +27,7 @@ import {
   manifestClosures,
   statesClosure,
 } from "~/domain/alerts/manifestClosures";
-import { datedNotices } from "~/domain/alerts/statedClosures";
+import { datedNotices, defaultDatedNotices } from "~/domain/alerts/statedClosures";
 import { statesWholeServiceStop } from "~/domain/alerts/wholeServiceStop";
 import { labelledStopClosure } from "~/domain/alerts/labelledStopClosure";
 import { isOutdatedNotice } from "~/domain/alerts/outdatedNotice";
@@ -345,8 +345,32 @@ function sourceValuesEqual(actual: AlertSourceValue, expected: AlertSourceValue)
   return actual === expected;
 }
 
+/**
+ * Whether a notice of nothing but closed days takes the shared rating on its other days. Where a
+ * manifest declares how to date notices, its own rules still rate them.
+ */
+function ratesClosedDays(
+  alert: PreparedAlert,
+  options: InterpretSnapshotOptions,
+  rules: readonly AlertInterpretationRule[],
+): boolean {
+  if (!alert.onlyClosedDays) return false;
+  if (rules.some(({ match }) => match.sourceField === "closedDaysRead")) return false;
+  return (
+    !interpretationConfig(options).datedSentencesTimezone || !winningRule(alert, rules, options)
+  );
+}
+
+/** A delay would hold back the all-clear for a closed day, so only a changed service is one. */
+const closedDaysRating = ({ title, description }: GenericAlert): AlertClassification =>
+  /\b(?:reduced|limited|modified|early|end(?:s|ing)? (?:service )?at|until \d|(?:saturday|sunday|weekend) (?:service|schedule|level))\b/iu.test(
+    `${title}\n${description ?? ""}`,
+  )
+    ? { kind: "delay", severity: "degraded" }
+    : { kind: "information", severity: "normal" };
+
 function classifyAlert(
-  alert: GenericAlert,
+  alert: PreparedAlert,
   options: InterpretSnapshotOptions,
   baselineRules: readonly AlertInterpretationRule[],
   rules: readonly AlertInterpretationRule[],
@@ -357,9 +381,13 @@ function classifyAlert(
   const isLost =
     plainImpact === "partial" &&
     partialImpactOf(alert, options.manifest, options.schematic)?.isLost === true;
-  return isLost || (interpretationConfig(options).minimumSeverity === "severe" && !plainImpact)
-    ? { ...evidence, kind: "suspension", severity: "severe" }
-    : evidence;
+  const reading: AlertClassification =
+    isLost || (interpretationConfig(options).minimumSeverity === "severe" && !plainImpact)
+      ? { ...evidence, kind: "suspension", severity: "severe" }
+      : evidence;
+  return reading.severity === "severe" && ratesClosedDays(alert, options, rules)
+    ? closedDaysRating(alert)
+    : reading;
 }
 
 function classifyEvidence(
@@ -814,6 +842,8 @@ type PreparedAlert = GenericAlert & {
   readonly noticeText?: string;
   /** A day its notice says has no service at all, which no agency rule may rate lower. */
   readonly statedClosure?: true;
+  /** Every loss it states is a closed day that has a part of its own, so other days rate lower. */
+  readonly onlyClosedDays?: true;
   readonly mergedWording?: readonly AlertWording[];
   /** A merged copy forbade stop scope; kept apart so deduplication still reads each source mark. */
   readonly stopScopeDenied?: boolean;
@@ -1301,6 +1331,7 @@ function toAgencyAlert(
     scope === "network" &&
     stated.interpretation.severity !== "severe" &&
     options.manifest?.timezone !== undefined &&
+    !ratesClosedDays(normalizedAlert, options, allRules) &&
     statesWholeServiceStop(normalizedAlert, options.manifest.timezone, options.manifest, now);
   const { shownReading, copies } = isRaised ? raisedRating : stated;
   const raisedFrom = isRaised || stopsEverything ? stated.interpretation.severity : undefined;
@@ -1848,11 +1879,11 @@ export function interpretSnapshot(
   const stationCandidates =
     feed.alerts.length === 0 ? [] : stationTextCandidates(options.schematic);
   const config = interpretationConfig(options);
-  const datedAlerts = config.datedSentencesTimezone
-    ? feed.alerts.flatMap((alert) =>
-        datedNotices(alert, config.datedSentencesTimezone!, options.manifest, now),
-      )
-    : feed.alerts;
+  const datedAlerts = feed.alerts.flatMap((alert) =>
+    config.datedSentencesTimezone
+      ? datedNotices(alert, config.datedSentencesTimezone, options.manifest, now)
+      : withClosedDays(alert, now, config, options, stationCandidates),
+  );
   const sourceAlerts = deduplicateDecodedAlerts(
     config.titleDateTimezone
       ? datedAlerts.flatMap((alert) =>
@@ -1902,6 +1933,48 @@ export function interpretSnapshot(
       ? reconcilePublishedRestorations(interpretedAlerts, now, keptOpen)
       : interpretedAlerts,
   };
+}
+
+/**
+ * Reads a notice's closed days in the agency's own zone when its manifest doesn't say how. A
+ * notice that already reads as a closure on its days alone keeps its own times and identity.
+ */
+function withClosedDays(
+  alert: GenericAlert,
+  now: number,
+  config: AlertInterpretationConfig,
+  options: InterpretSnapshotOptions,
+  stationCandidates: readonly StationTextCandidate[],
+): readonly PreparedAlert[] {
+  const timeZone = options.manifest?.timezone;
+  if (!timeZone) return [alert];
+  const [notice, ...parts] = defaultDatedNotices(alert, timeZone, options.manifest, now);
+  if (parts.length === 0) return [alert];
+  // A declared setting that dates the notice needs no default.
+  if (
+    (config.titleDateTimezone && publishedImpactPeriod(alert, config.titleDateTimezone)) ||
+    (config.noServiceDateTimezone && statedNoServiceDay(alert, config.noServiceDateTimezone))
+  )
+    return [alert];
+  const isWithinDays = periodsForAlert(alert).every(
+    ({ startsAt, endsAt }) =>
+      startsAt !== undefined &&
+      endsAt !== undefined &&
+      parts.some((part) => startsAt >= part.startsAt && endsAt <= part.endsAt!),
+  );
+  if (notice!.onlyClosedDays && !isWithinDays) return [notice!, ...parts];
+  // The notice stays as it is, so a part adds only a day it doesn't already close.
+  const prepared = prepareAlertEvidence(alert, config, stationCandidates, options);
+  const midday = ({ startsAt, endsAt }: GenericAlert) => (startsAt + endsAt!) / 2;
+  const unread = parts.filter((part) => {
+    const onDay = toAgencyAlert(prepared, midday(part), options, stationCandidates);
+    return !(
+      onDay.lifecycle === "active" &&
+      onDay.severity === "severe" &&
+      (onDay.scope === "network" || !part.agencyWide)
+    );
+  });
+  return [alert, ...unread];
 }
 
 /**
@@ -2376,8 +2449,8 @@ function mergedSourceCopies(first: PreparedAlert, second: PreparedAlert): readon
 }
 
 function mergeDecodedAlerts(
-  first: GenericAlert,
-  second: GenericAlert,
+  first: PreparedAlert,
+  second: PreparedAlert,
   options: StationReferenceResolutionOptions,
   stripLinePrefixFromTitle: boolean,
 ): PreparedAlert {
@@ -2451,6 +2524,7 @@ function mergeDecodedAlerts(
     routesFixed: first.routesFixed && second.routesFixed,
     mergedAlertIds: mergedAlertIds(first, second),
     copyIds: mergedCopyIds(first, second),
+    onlyClosedDays: first.onlyClosedDays && second.onlyClosedDays,
   };
 }
 

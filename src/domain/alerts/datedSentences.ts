@@ -16,6 +16,8 @@ export type DatedPart = GenericAlert & {
   readonly noticeText?: string;
   /** Added beside its unchanged notice, for a day the notice says has no service at all. */
   readonly statedClosure?: true;
+  /** Every loss it states is a closed day read with certainty, which has a part of its own. */
+  readonly onlyClosedDays?: true;
 };
 
 /** The only holidays whose name alone states a date, as month index and day. */
@@ -315,6 +317,18 @@ export function splitDatedSentences(alert: GenericAlert, timeZone: string): read
   return parts ?? [alert];
 }
 
+let joinedYear: RegExp | undefined;
+/** Spells out dates that operators run together. */
+export const withPlainDates = (text: string): string =>
+  text
+    // "December 25,2026"
+    .replace(
+      (joinedYear ??= new RegExp(String.raw`\b(${MONTH}\.? \d{1,2}),(?=20\d{2}\b)`, "giu")),
+      "$1, ",
+    )
+    // "Christmas & New Year's Days"
+    .replace(/\b(christmas) (and|&) (new year['\u2019]?s) (day|eve)s\b/giu, "$1 $4 $2 $3 $4");
+
 /** The notice's text, undefined when it states its own impact or more than the text read here. */
 export function readableText(alert: GenericAlert): string | undefined {
   const effect = alertEffectName(alert.effect);
@@ -324,11 +338,7 @@ export function readableText(alert: GenericAlert): string | undefined {
   const known = new Set([key(alert.title), key(alert.description)]);
   if (alert.sourceTranslations?.some((translation) => !known.has(key(translation.text))))
     return undefined;
-  // "December 25,2026"
-  return (alert.description?.trim() || alert.title).replace(
-    new RegExp(String.raw`\b(${MONTH}\.? \d{1,2}),(?=20\d{2}\b)`, "giu"),
-    "$1, ",
-  );
+  return withPlainDates(alert.description?.trim() || alert.title);
 }
 
 /** True when a title only labels a holiday notice, so it says nothing of its own. */
