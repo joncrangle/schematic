@@ -13,10 +13,12 @@ export interface ManifestClosure {
 
 const RECORDED_CLOSURE = "stated-closure";
 
-/** The day alone names the incident, so its push is the same whether or not its page loads. */
-export const recordedClosureIdentity = (date: string) => ({
+/**
+ * The day and any routes name the incident, so its push is the same whether or not its page loads.
+ */
+export const recordedClosureIdentity = (date: string, routeIds?: readonly string[]) => ({
   namespace: RECORDED_CLOSURE,
-  value: date,
+  value: [date, ...(routeIds ?? [])].join(" "),
 });
 
 /** A closure a manifest records, whose end the clock alone proves. */
@@ -29,9 +31,9 @@ export function manifestClosures(
   timeZone: string,
   now: number,
 ): readonly ManifestClosure[] {
-  return (closures ?? []).flatMap(({ date, text, url }) => {
+  return (closures ?? []).flatMap(({ date, text, url, routeIds }) => {
     const day = Date.parse(`${date}T00:00:00Z`);
-    const id = partId("stated-closure", day);
+    const id = partId(["stated-closure", ...(routeIds ?? [])].join("-"), day);
     const base: GenericAlert = { id, title: text, startsAt: 0, updatedAt: now };
     const period = dayPeriod(base, day, timeZone);
     if (!period || now >= period.endsAt) return [];
@@ -41,12 +43,13 @@ export function manifestClosures(
         day,
         alert: {
           ...base,
-          incidentIdentity: recordedClosureIdentity(date),
-          title: `No service on ${named}.`,
+          incidentIdentity: recordedClosureIdentity(date, routeIds),
+          // The operator's words name the routes, which a manifest knows only by id.
+          title: routeIds ? `${named}: ${text}` : `No service on ${named}.`,
           description: `${text}\n\n[Details](${url})`,
           statedClosure: true,
           effect: "NO_SERVICE",
-          agencyWide: true,
+          ...(routeIds ? { routeIds: [...routeIds], routesFixed: true } : { agencyWide: true }),
           partialSourceOnly: true,
           startsAt: period.startsAt,
           endsAt: period.endsAt,

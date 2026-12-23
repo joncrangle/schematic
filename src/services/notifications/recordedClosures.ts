@@ -37,11 +37,11 @@ export function recordedClosureSnapshot(
 export function endedClosureIdentities(manifest: AgencyManifest, now: number) {
   const recorded = manifest.alertInterpretation?.statedClosures;
   const ahead = new Set(
-    manifestClosures(recorded, manifest.timezone, now).map(({ day }) =>
-      new Date(day).toISOString().slice(0, 10),
+    manifestClosures(recorded, manifest.timezone, now).map(
+      ({ alert }) => alert.incidentIdentity?.value,
     ),
   );
   return (recorded ?? [])
-    .filter(({ date }) => !ahead.has(date))
-    .map(({ date }) => recordedClosureIdentity(date));
+    .map(({ date, routeIds }) => recordedClosureIdentity(date, routeIds))
+    .filter(({ value }) => !ahead.has(value));
 }
