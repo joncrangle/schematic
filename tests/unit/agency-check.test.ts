@@ -48,6 +48,23 @@ describe("agency:check", () => {
     });
   });
 
+  it("rejects malformed or repeated stated closures and warns once all are past", () => {
+    const check = (...dates: string[]) => {
+      const provider = getAgencyById("sample")!;
+      const closure = { text: "No service.", url: "https://example.com/news" };
+      const statedClosures = dates.map((date) => ({ ...closure, date }));
+      const { issues, warnings } = checkAgencyProvider({
+        ...provider,
+        manifest: { ...provider.manifest, alertInterpretation: { statedClosures } },
+      });
+      return [...issues, ...warnings].map((found) => found.check);
+    };
+    expect(check("2026-02-30")).toContain("contract-validation");
+    expect(check("9998-12-25", "9998-12-25")).toContain("contract-validation");
+    expect(check("2020-12-25")).toEqual(["stated-closures"]);
+    expect(check("2020-12-25", "9998-12-25")).toEqual([]);
+  });
+
   it("rejects non-feed secret names in realtime and alert declarations", () => {
     const provider = getAgencyById("sample");
     expect(provider).toBeDefined();

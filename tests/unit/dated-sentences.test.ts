@@ -19,6 +19,12 @@ import {
 
 const at = (iso: string) => Date.parse(iso);
 const dated: AlertInterpretationConfig = { datedSentencesTimezone: "America/New_York" };
+const recorded: AlertInterpretationConfig = {
+  ...dated,
+  statedClosures: [
+    { date: "2027-01-01", text: "No buses on New Year's Day.", url: "https://example.com/news" },
+  ],
+};
 const EVE_AND_DAY =
   "On New Year's Eve, Thursday, December 31, 2026, Fictional County Transit will operate a Saturday schedule. There will be no service on New Year's Day, Friday, January 1, 2027.";
 
@@ -45,7 +51,7 @@ function snapshotAt(
       vehiclePositions: [],
       alerts: [...alerts],
     },
-    { agencyId: "fictional", now, interpretation },
+    { agencyId: "fictional", now, interpretation, timeZone: "America/New_York" },
   );
 }
 
@@ -890,6 +896,24 @@ describe("pushes for a split notice", () => {
     ]);
   });
 
+  it("pushes a recorded closure once, whether or not its page loads, and clears it once", async () => {
+    expect(
+      await replay([
+        ["2026-12-31T17:00:00Z", [], recorded],
+        ["2027-01-01T06:00:00Z", [], recorded],
+        ["2027-01-01T12:00:00Z", [notice], recorded],
+        ["2027-01-01T17:00:00Z", [], recorded],
+        ["2027-01-02T06:00:00Z", [], recorded],
+      ]),
+    ).toEqual([
+      [0, 0],
+      [1, 0],
+      [0, 0],
+      [0, 0],
+      [0, 1],
+    ]);
+  });
+
   it("holds the all-clear of a push sent before one sentence's two days were read", async () => {
     const both = { ...notice, description: "No service on December 25 and January 1." };
 
@@ -1402,5 +1426,68 @@ describe("routes that a title stops for a range of days", () => {
     expect(periodOf("Rides end at 10 p.m. from Monday, Dec. 14, through Tuesday, Dec. 22.")).toBe(
       at("2026-12-23T05:00:00Z"),
     );
+  });
+});
+
+describe("closures a manifest records from a page production can't read", () => {
+  const agency = { alertInterpretation: recorded, name: "Fictional County Transit" };
+  const failing = (now: string) =>
+    Effect.runPromise(
+      fetchAgencyAlerts({
+        agencyId: "fictional",
+        sources: [
+          {
+            type: "web",
+            url: "https://example.com/news",
+            parser: "notice-blocks",
+            noticeBlocks: { block: ".notice" },
+            coverage: "partial",
+            partialOnFailure: true,
+            retireWhileFailed: true,
+          },
+        ],
+        fetch: (async () => new Response("denied", { status: 403 })) as unknown as typeof fetch,
+        now: () => at(now),
+        timeZone: "America/New_York",
+        manifest: agency,
+        hostingTarget: "cloudflare",
+      }),
+    );
+  const summary = (alerts: readonly { lifecycle: string; severity: string; scope?: string }[]) =>
+    alerts.map(({ lifecycle, severity, scope }) => [lifecycle, severity, scope]);
+
+  it("shows the closure while every source fails, and never as a read", async () => {
+    const before = await failing("2026-12-31T17:00:00Z");
+    expect(summary(before.alerts)).toEqual([["upcoming", "normal", "network"]]);
+    const onDay = await failing("2027-01-01T05:00:00Z");
+    expect(summary(onDay.alerts)).toEqual([["active", "severe", "network"]]);
+    // Stale and partial: it may push, but nothing recovers or retires on this read.
+    expect(onDay).toMatchObject({ freshness: "stale", partialRead: true, keptOnly: true });
+    expect(onDay.partialCoverage).toBeUndefined();
+    await expect(failing("2027-01-02T05:00:00Z")).rejects.toThrow();
+  });
+
+  it("joins only a source's own closure of the whole agency that day", () => {
+    const day = { startsAt: at("2027-01-01T05:00:00Z"), endsAt: at("2027-01-02T05:00:00Z") };
+    const shown = (overrides: Partial<GenericAlert>) =>
+      snapshotAt(
+        at("2027-01-01T17:00:00Z"),
+        [{ ...notice, partialSourceOnly: true, ...overrides }],
+        recorded,
+      ).alerts.filter(({ severity }) => severity === "severe");
+
+    const [joined, ...others] = shown({});
+    expect(others).toEqual([]);
+    expect(joined).toMatchObject({
+      id: DAY,
+      incidentIdentity: { namespace: "stated-closure", value: "2027-01-01" },
+      mergedAlertIds: ["stated-closure#date-2027-01-01"],
+    });
+    expect(joined?.partialSourceOnly).toBeUndefined();
+
+    const route = { title: "Route 5", description: "Route 5 will not run on January 1, 2027." };
+    expect(
+      shown({ ...route, ...day, effect: "NO_SERVICE", agencyWide: undefined }).map(({ id }) => id),
+    ).toEqual([DAY, "stated-closure#date-2027-01-01"]);
   });
 });

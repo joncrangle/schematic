@@ -21,6 +21,11 @@ import {
   statedNoServiceDay,
   splitPublishedCancellations,
 } from "~/domain/alerts/publishedImpactPeriod";
+import {
+  type ManifestClosure,
+  manifestClosures,
+  statesClosure,
+} from "~/domain/alerts/manifestClosures";
 import { datedNotices } from "~/domain/alerts/statedClosures";
 import { statesWholeServiceStop } from "~/domain/alerts/wholeServiceStop";
 import { labelledStopClosure } from "~/domain/alerts/labelledStopClosure";
@@ -85,6 +90,8 @@ export interface InterpretSnapshotOptions {
   readonly stationIndex?: readonly SchematicStationIndexEntry[];
   /** Optional schematic station names and aliases used for bounded name resolution. */
   readonly schematic?: InterpretationSchematic;
+  /** Zone of the days in `statedClosures`; the manifest's own by default. */
+  readonly timeZone?: string;
   /** A successfully fetched but partially degraded feed remains stale. */
   readonly feedIsStale?: boolean;
   /** Every stop the static feed lists; a detour widens off its stops only when this is known. */
@@ -560,6 +567,9 @@ function interpretationConfig(options: InterpretSnapshotOptions): AlertInterpret
     datedSentencesTimezone:
       options.interpretation?.datedSentencesTimezone ??
       options.manifest?.alertInterpretation?.datedSentencesTimezone,
+    statedClosures:
+      options.interpretation?.statedClosures ??
+      options.manifest?.alertInterpretation?.statedClosures,
     preserveFeedPeriods:
       options.interpretation?.preserveFeedPeriods ??
       options.manifest?.alertInterpretation?.preserveFeedPeriods,
@@ -1137,12 +1147,14 @@ function toAgencyAlert(
     !evidence.targets?.length && evidence.affectedStations && evidence.affectedStations.length === 2
       ? evidence.affectedStations
       : undefined;
-  const titlePeriod = config.titleDateTimezone
-    ? publishedImpactPeriod(alert, config.titleDateTimezone)
-    : undefined;
+  // A stated closure already has its exact day, though its wording may name others.
+  const titlePeriod =
+    config.titleDateTimezone && !alert.statedClosure
+      ? publishedImpactPeriod(alert, config.titleDateTimezone)
+      : undefined;
   const impactPeriod =
     titlePeriod ??
-    (config.noServiceDateTimezone
+    (config.noServiceDateTimezone && !alert.statedClosure
       ? statedNoServiceDay(alert, config.noServiceDateTimezone)
       : undefined);
   const impactDays = impactPeriod && (titlePeriod?.days ?? [impactPeriod]);
@@ -1867,7 +1879,17 @@ export function interpretSnapshot(
         config.stripLinePrefixFromTitle ?? false,
       );
   const keptOpen = new Set<string>();
-  const interpretedAlerts = withUniqueIds(finalAlerts).map((alert) =>
+  const closureTimeZone = options.timeZone ?? options.manifest?.timezone;
+  const closures = closureTimeZone
+    ? manifestClosures(config.statedClosures, closureTimeZone, now)
+    : [];
+  const withClosures = closures.reduce(
+    (alerts, closure) =>
+      withManifestClosure(alerts, closure, closureTimeZone!, options, stationCandidates),
+    finalAlerts,
+  );
+  for (const { alert } of closures) keptOpen.add(alert.id);
+  const interpretedAlerts = withUniqueIds(withClosures).map((alert) =>
     toAgencyAlert(alert, now, options, stationCandidates, keptOpen),
   );
   return {
@@ -1879,6 +1901,38 @@ export function interpretSnapshot(
       ? reconcilePublishedRestorations(interpretedAlerts, now, keptOpen)
       : interpretedAlerts,
   };
+}
+
+/**
+ * Adds a closure the manifest records, or marks the alerts that already report it. Those keep
+ * their own words and take its identity, so a page that loads only sometimes never pushes twice.
+ */
+function withManifestClosure(
+  alerts: readonly GenericAlert[],
+  closure: ManifestClosure,
+  timeZone: string,
+  options: InterpretSnapshotOptions,
+  stationCandidates: readonly StationTextCandidate[],
+): readonly GenericAlert[] {
+  // Only an alert riders see as a severe closure of the whole network may stand in for it.
+  const reports = (alert: GenericAlert) => {
+    if (!statesClosure(alert, closure, timeZone, options.manifest)) return false;
+    const onDay = toAgencyAlert(alert, closure.alert.endsAt - 1, options, stationCandidates);
+    return onDay.lifecycle === "active" && onDay.severity === "severe" && onDay.scope === "network";
+  };
+  let isReported = false;
+  const marked = alerts.map((alert) => {
+    if (!reports(alert)) return alert;
+    isReported = true;
+    return {
+      ...alert,
+      incidentIdentity: closure.alert.incidentIdentity,
+      // The recorded statement is certain, whatever its own source leaves out.
+      partialSourceOnly: undefined,
+      mergedAlertIds: [...new Set([...(alert.mergedAlertIds ?? []), closure.alert.id])],
+    };
+  });
+  return isReported ? marked : [...alerts, closure.alert];
 }
 
 /**

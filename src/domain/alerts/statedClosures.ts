@@ -1475,7 +1475,8 @@ function closureText(alert: GenericAlert): string | undefined {
     : text;
 }
 
-function addedClosures(
+/** A part for each day the notice plainly closes the service, whatever else it says. */
+export function addedClosures(
   alert: GenericAlert,
   timeZone: string,
   agency: Agency,

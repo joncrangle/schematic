@@ -1823,6 +1823,23 @@ export const AlertInterpretationRuleSchema = Schema.Struct({
 );
 export type AlertInterpretationRule = Schema.Schema.Type<typeof AlertInterpretationRuleSchema>;
 
+/** A day the operator's own page says the whole agency has no service. */
+const StatedClosureSchema = Schema.Struct({
+  /** Local calendar day, `YYYY-MM-DD`. */
+  date: Schema.String.check(
+    Schema.makeFilter((date) => {
+      const day = /^\d{4}-\d{2}-\d{2}$/u.test(date) ? new Date(`${date}T00:00:00Z`) : undefined;
+      return day && !Number.isNaN(day.getTime()) && day.toISOString().startsWith(date)
+        ? undefined
+        : `"${date}" is not a calendar date written YYYY-MM-DD`;
+    }),
+  ),
+  /** The operator's wording, copied exactly. */
+  text: NonBlankStringSchema,
+  /** The page that says so. */
+  url: HttpUrlSchema,
+});
+
 /** Declarative Core alert interpretation and attribution policy for a manifest. */
 export const AlertInterpretationConfigSchema = Schema.Struct({
   /** Treat explicit title dates and holiday occurrence clauses as impact windows. */
@@ -1834,6 +1851,21 @@ export const AlertInterpretationConfigSchema = Schema.Struct({
    * plainly stated full closure is added beside the unchanged notice on its day.
    */
   datedSentencesTimezone: Schema.optional(TimeZoneSchema),
+  /**
+   * Full-day closures of the whole agency that the operator states on a page production can't
+   * read. They only add to the alerts: the page still counts as unread.
+   */
+  statedClosures: Schema.optional(
+    Schema.Array(StatedClosureSchema).check(
+      Schema.isMinLength(1),
+      Schema.makeFilter((closures) =>
+        duplicateIssue(
+          [],
+          closures.map(({ date }) => date),
+        ),
+      ),
+    ),
+  ),
   /** Other names the operator's own notices give the whole service, for reading its closures. */
   closureNames: Schema.optional(NonEmptyStringArraySchema),
   /** Services the operator runs beside this network, whose own sentences never doubt a closure. */
