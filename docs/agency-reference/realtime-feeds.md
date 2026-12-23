@@ -801,7 +801,8 @@ Stop numbers are static stop_ids on tenants whose GTFS comes from ETA SPOT. When
 they aren't, declare `stopIdAliases: "static-code"` to join `extID` from
 `get_stops` to the static stop code, which costs one hourly request. Check every
 stop with `get_stops`, and list the misses in `stopIdOverrides`, keyed by the
-vendor's stop number. Rows at stops the static feed lacks can't appear on a card.
+vendor's stop number. A listed number may also be another stop's static ID. Rows at
+stops the static feed lacks can't appear on a card.
 
 `get_routes` lists only the routes running this season. If some of the
 operator's routes are missing from it, declare `routeAbbreviations`, from the

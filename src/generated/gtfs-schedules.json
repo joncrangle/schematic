@@ -145,6 +145,41 @@
         ]
       }
     },
+    "bettendorf-transit": {
+      "sourceHash": "da82d9996f5f2fa664df8913f6545d8ee952d132025d3bc37e6fb8a521176ea1",
+      "serviceDates": {
+        "from": "20260817",
+        "to": "20270301"
+      },
+      "packs": [
+        {
+          "hash": "ce71383e5ee01574e4b804f25d01a13131d0846dc2273f7b9c2b5b3357d6b27f",
+          "bytes": 7929
+        }
+      ],
+      "routes": {
+        "1RED": [
+          0
+        ],
+        "2Blue": [
+          0
+        ],
+        "3Purple": [
+          0
+        ]
+      },
+      "routeAliases": {
+        "1": [
+          "1RED"
+        ],
+        "2": [
+          "2Blue"
+        ],
+        "3": [
+          "3Purple"
+        ]
+      }
+    },
     "bloomington-transit": {
       "sourceHash": "aa97d3ec44e249bed4453d5bfe42d3f877e634f119890eeee2e8936ed3a458e3",
       "serviceDates": {

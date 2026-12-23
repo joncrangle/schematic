@@ -4,6 +4,77 @@
 
 [
   {
+    "id": "bettendorf-transit-davenport-citibus-burlingtoncoatfactory",
+    "endpoints": [
+      {
+        "agencyId": "bettendorf-transit",
+        "stationName": "Burlington Coat Factory",
+        "stationId": "burlington",
+        "feedStopIds": [
+          "111",
+          "112",
+          "3",
+          "32",
+          "36"
+        ]
+      },
+      {
+        "agencyId": "davenport-citibus",
+        "stationName": "Burlington Coat Factory",
+        "stationId": "burlington-coat-factory",
+        "feedStopIds": [
+          "4206432",
+          "4208711",
+          "4208712"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "davenport-citibus": {
+        "dx": 109.4,
+        "dy": 0
+      },
+      "bettendorf-transit": {
+        "dx": -67.05,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "bettendorf-transit-davenport-citibus-northridge",
+    "endpoints": [
+      {
+        "agencyId": "bettendorf-transit",
+        "stationName": "North Ridge",
+        "stationId": "north-ridge"
+      },
+      {
+        "agencyId": "davenport-citibus",
+        "stationName": "Utica Ridge Hub",
+        "feedStopIds": [
+          "4206399"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bettendorf-transit-flixbus-us-molinecenter",
+    "endpoints": [
+      {
+        "agencyId": "bettendorf-transit",
+        "stationName": "Moline Center Station",
+        "stationId": "moline-center"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Moline Center Station (Metrolink)",
+        "feedStopIds": [
+          "078f6979-c4e3-44d0-97a7-af94dbf53931"
+        ]
+      }
+    ]
+  },
+  {
     "id": "cambus-coralville-transit-1stavehighway6",
     "endpoints": [
       {

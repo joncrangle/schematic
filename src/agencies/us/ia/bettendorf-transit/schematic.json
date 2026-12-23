@@ -1,0 +1,861 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 920,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Red Route",
+      "color": "#CE0000",
+      "points": [
+        {
+          "x": 300,
+          "y": 800
+        },
+        {
+          "x": 300,
+          "y": 680
+        },
+        {
+          "x": 240,
+          "y": 620
+        },
+        {
+          "x": 240,
+          "y": 480
+        },
+        {
+          "x": 420,
+          "y": 480
+        },
+        {
+          "x": 420,
+          "y": 360
+        },
+        {
+          "x": 620,
+          "y": 360
+        },
+        {
+          "x": 700,
+          "y": 440
+        },
+        {
+          "x": 840,
+          "y": 440
+        },
+        {
+          "x": 840,
+          "y": 320
+        },
+        {
+          "x": 1160,
+          "y": 320
+        },
+        {
+          "x": 1240,
+          "y": 400
+        },
+        {
+          "x": 1240,
+          "y": 620
+        },
+        {
+          "x": 1180,
+          "y": 680
+        },
+        {
+          "x": 300,
+          "y": 680
+        },
+        {
+          "x": 300,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Blue Route",
+      "color": "#0030CE",
+      "points": [
+        {
+          "x": 840,
+          "y": 320
+        },
+        {
+          "x": 840,
+          "y": 220
+        },
+        {
+          "x": 920,
+          "y": 140
+        },
+        {
+          "x": 1000,
+          "y": 140
+        },
+        {
+          "x": 1000,
+          "y": 60
+        },
+        {
+          "x": 540,
+          "y": 60
+        },
+        {
+          "x": 500,
+          "y": 100
+        },
+        {
+          "x": 500,
+          "y": 360
+        },
+        {
+          "x": 420,
+          "y": 360
+        },
+        {
+          "x": 460,
+          "y": 320
+        },
+        {
+          "x": 840,
+          "y": 320
+        },
+        {
+          "x": 840,
+          "y": 500
+        },
+        {
+          "x": 780,
+          "y": 560
+        },
+        {
+          "x": 240,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Purple Route",
+      "color": "#8322CE",
+      "points": [
+        {
+          "x": 500,
+          "y": 100
+        },
+        {
+          "x": 200,
+          "y": 100
+        },
+        {
+          "x": 160,
+          "y": 140
+        },
+        {
+          "x": 160,
+          "y": 260
+        },
+        {
+          "x": 200,
+          "y": 300
+        },
+        {
+          "x": 280,
+          "y": 300
+        },
+        {
+          "x": 340,
+          "y": 360
+        },
+        {
+          "x": 420,
+          "y": 360
+        },
+        {
+          "x": 380,
+          "y": 400
+        },
+        {
+          "x": 380,
+          "y": 600
+        },
+        {
+          "x": 300,
+          "y": 680
+        },
+        {
+          "x": 340,
+          "y": 720
+        },
+        {
+          "x": 560,
+          "y": 720
+        },
+        {
+          "x": 600,
+          "y": 680
+        },
+        {
+          "x": 600,
+          "y": 460
+        },
+        {
+          "x": 500,
+          "y": 360
+        },
+        {
+          "x": 420,
+          "y": 360
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "moline-center",
+      "name": "Moline Center Station",
+      "x": 300,
+      "y": 800,
+      "lines": ["1"],
+      "label": {
+        "x": 328,
+        "y": 800,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "grant-i74",
+      "name": "Grant & I-74",
+      "x": 300,
+      "y": 680,
+      "lines": ["1", "3"],
+      "label": {
+        "x": 272,
+        "y": 688,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "grant-18th",
+      "name": "Grant & 18th",
+      "x": 460,
+      "y": 680,
+      "lines": ["1"],
+      "label": {
+        "x": 460,
+        "y": 650,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "grant-23rd",
+      "name": "Grant & 23rd",
+      "x": 600,
+      "y": 680,
+      "lines": ["1", "3"],
+      "label": {
+        "x": 600,
+        "y": 722,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "burlington",
+      "name": "Burlington Coat Factory",
+      "x": 240,
+      "y": 560,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 212,
+        "y": 560,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "middle-14th",
+      "name": "Middle & 14th",
+      "x": 340,
+      "y": 480,
+      "lines": ["1"],
+      "label": {
+        "x": 340,
+        "y": 450,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lincoln-18th",
+      "name": "18th & Lincoln",
+      "x": 420,
+      "y": 560,
+      "lines": ["2"],
+      "label": {
+        "x": 448,
+        "y": 534,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lincoln-23rd",
+      "name": "23rd & Lincoln",
+      "x": 600,
+      "y": 560,
+      "lines": ["2", "3"],
+      "label": {
+        "x": 628,
+        "y": 534,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fayes-field",
+      "name": "Faye's Field",
+      "x": 420,
+      "y": 360,
+      "lines": ["1", "2", "3"],
+      "label": {
+        "x": 410,
+        "y": 330,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "spruce-middle",
+      "name": "Spruce Hills & Middle",
+      "x": 560,
+      "y": 360,
+      "lines": ["1"],
+      "label": {
+        "x": 560,
+        "y": 402,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hillside",
+      "name": "Hillside & Greenway",
+      "x": 280,
+      "y": 300,
+      "lines": ["3"],
+      "label": {
+        "x": 300,
+        "y": 274,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "unity-point",
+      "name": "UnityPoint Hospital",
+      "x": 160,
+      "y": 200,
+      "lines": ["3"],
+      "label": {
+        "x": 188,
+        "y": 200,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "north-ridge",
+      "name": "North Ridge",
+      "x": 260,
+      "y": 100,
+      "lines": ["3"],
+      "label": {
+        "x": 260,
+        "y": 70,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "genesis-healthplex",
+      "name": "ORA / Genesis Healthplex",
+      "x": 500,
+      "y": 100,
+      "lines": ["2", "3"],
+      "label": {
+        "x": 480,
+        "y": 142,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "maplecrest-18th",
+      "name": "18th & Maplecrest",
+      "x": 500,
+      "y": 220,
+      "lines": ["2"],
+      "label": {
+        "x": 528,
+        "y": 220,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "the-plex",
+      "name": "The Plex",
+      "x": 1000,
+      "y": 100,
+      "lines": ["2"],
+      "label": {
+        "x": 1028,
+        "y": 100,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "springs",
+      "name": "The Springs",
+      "x": 920,
+      "y": 140,
+      "lines": ["2"],
+      "label": {
+        "x": 900,
+        "y": 114,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "devils-crow",
+      "name": "Devils Glen & Crow Creek",
+      "x": 840,
+      "y": 220,
+      "lines": ["2"],
+      "label": {
+        "x": 868,
+        "y": 220,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fareway",
+      "name": "Fareway",
+      "x": 840,
+      "y": 320,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 868,
+        "y": 300,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "middle-arbys",
+      "name": "Middle & Devils Glen",
+      "x": 840,
+      "y": 440,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 868,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "belmont-middle",
+      "name": "Middle & Belmont",
+      "x": 1000,
+      "y": 320,
+      "lines": ["1"],
+      "label": {
+        "x": 1000,
+        "y": 362,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "scott-college",
+      "name": "Scott Community College",
+      "x": 1160,
+      "y": 320,
+      "lines": ["1"],
+      "label": {
+        "x": 1160,
+        "y": 290,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "riverside",
+      "name": "Riverside Industrial Park",
+      "x": 1240,
+      "y": 600,
+      "lines": ["1"],
+      "label": {
+        "x": 1212,
+        "y": 600,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "state-devils-glen",
+      "name": "State & Devils Glen",
+      "x": 840,
+      "y": 680,
+      "lines": ["1"],
+      "label": {
+        "x": 840,
+        "y": 722,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "1": [
+      "moline-center",
+      "grant-i74",
+      "burlington",
+      "middle-14th",
+      "fayes-field",
+      "spruce-middle",
+      "middle-arbys",
+      "fareway",
+      "belmont-middle",
+      "scott-college",
+      "riverside",
+      "state-devils-glen",
+      "grant-23rd",
+      "grant-18th"
+    ],
+    "2": [
+      "fareway",
+      "devils-crow",
+      "springs",
+      "the-plex",
+      "genesis-healthplex",
+      "maplecrest-18th",
+      "fayes-field",
+      "middle-arbys",
+      "lincoln-23rd",
+      "lincoln-18th",
+      "burlington"
+    ],
+    "3": [
+      "genesis-healthplex",
+      "north-ridge",
+      "unity-point",
+      "hillside",
+      "fayes-field",
+      "grant-i74",
+      "grant-23rd",
+      "lincoln-23rd"
+    ]
+  },
+  "stationAliases": {
+    "id:1": "moline-center",
+    "id:34": "grant-i74",
+    "id:10": "grant-18th",
+    "id:9": "grant-23rd",
+    "id:3": "burlington",
+    "id:38": "middle-14th",
+    "id:15": "lincoln-18th",
+    "id:65": "lincoln-23rd",
+    "id:4": "fayes-field",
+    "id:41": "spruce-middle",
+    "id:77": "hillside",
+    "id:20": "unity-point",
+    "id:21": "north-ridge",
+    "id:12": "genesis-healthplex",
+    "id:60": "maplecrest-18th",
+    "id:24": "the-plex",
+    "id:11": "springs",
+    "id:55": "devils-crow",
+    "id:5": "fareway",
+    "id:75": "middle-arbys",
+    "id:101": "belmont-middle",
+    "id:6": "scott-college",
+    "id:8": "riverside",
+    "id:50": "state-devils-glen"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 1080,
+      "y": 680,
+      "color": "#CE0000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 740,
+      "y": 60,
+      "color": "#0030CE",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 160,
+      "y": 250,
+      "color": "#8322CE",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1400,
+      "minY": 0,
+      "maxY": 920
+    },
+    "minZoom": 0.5,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -90.519,
+    "refLonEast": -90.4693,
+    "refXWest": 160,
+    "refXEast": 1160,
+    "refLatNorth": 41.5763,
+    "refLatSouth": 41.5073,
+    "refYNorth": 100,
+    "refYSouth": 800
+  },
+  "stationIndex": [
+    {
+      "id": "15",
+      "schematicId": "lincoln-18th",
+      "name": "18th & Lincoln",
+      "lat": 41.536338806152344,
+      "lon": -90.50713348388672,
+      "lines": ["2"],
+      "platformIds": ["15"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "60",
+      "schematicId": "maplecrest-18th",
+      "name": "18th & Maplecrest",
+      "lat": 41.55584212111897,
+      "lon": -90.49929171800613,
+      "lines": ["2"],
+      "platformIds": ["60"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "65",
+      "schematicId": "lincoln-23rd",
+      "name": "23rd & Lincoln",
+      "lat": 41.537828748504964,
+      "lon": -90.50000405311584,
+      "lines": ["2", "3"],
+      "platformIds": ["65"],
+      "departureRouteIds": ["2", "3"]
+    },
+    {
+      "id": "burlington",
+      "schematicId": "burlington",
+      "name": "Burlington Coat Factory",
+      "lat": 41.536748665949986,
+      "lon": -90.52079647779465,
+      "lines": ["1", "2"],
+      "platformIds": ["112", "3"],
+      "departureRouteIds": ["1", "2"]
+    },
+    {
+      "id": "55",
+      "schematicId": "devils-crow",
+      "name": "Devils Glen & Crow Creek",
+      "lat": 41.56750421239763,
+      "lon": -90.48326349258423,
+      "lines": ["2"],
+      "platformIds": ["55"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "5",
+      "schematicId": "fareway",
+      "name": "Fareway",
+      "lat": 41.556331634521484,
+      "lon": -90.48040008544922,
+      "lines": ["1", "2"],
+      "platformIds": ["5"],
+      "departureRouteIds": ["1", "2"]
+    },
+    {
+      "id": "4",
+      "schematicId": "fayes-field",
+      "name": "Faye's Field",
+      "lat": 41.55148437137279,
+      "lon": -90.50269636511801,
+      "lines": ["1", "2", "3"],
+      "platformIds": ["4"],
+      "departureRouteIds": ["1", "2", "3"]
+    },
+    {
+      "id": "10",
+      "schematicId": "grant-18th",
+      "name": "Grant & 18th",
+      "lat": 41.52639169535097,
+      "lon": -90.50706204771997,
+      "lines": ["1"],
+      "platformIds": ["10"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "9",
+      "schematicId": "grant-23rd",
+      "name": "Grant & 23rd",
+      "lat": 41.52679816835312,
+      "lon": -90.50014269351959,
+      "lines": ["1", "3"],
+      "platformIds": ["9"],
+      "departureRouteIds": ["1", "3"]
+    },
+    {
+      "id": "34",
+      "schematicId": "grant-i74",
+      "name": "Grant & I-74",
+      "lat": 41.526077460116184,
+      "lon": -90.51292288303375,
+      "lines": ["1", "3"],
+      "platformIds": ["34"],
+      "departureRouteIds": ["1", "3"]
+    },
+    {
+      "id": "77",
+      "schematicId": "hillside",
+      "name": "Hillside & Greenway",
+      "lat": 41.55072021484375,
+      "lon": -90.51545715332031,
+      "lines": ["3"],
+      "platformIds": ["77"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "38",
+      "schematicId": "middle-14th",
+      "name": "Middle & 14th",
+      "lat": 41.54308098718787,
+      "lon": -90.51316890120506,
+      "lines": ["1"],
+      "platformIds": ["38"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "101",
+      "schematicId": "belmont-middle",
+      "name": "Middle & Belmont",
+      "lat": 41.55441420080647,
+      "lon": -90.47780627600501,
+      "lines": ["1"],
+      "platformIds": ["101"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "75",
+      "schematicId": "middle-arbys",
+      "name": "Middle & Devils Glen",
+      "lat": 41.55217199735515,
+      "lon": -90.48201018571855,
+      "lines": ["1", "2"],
+      "platformIds": ["75"],
+      "departureRouteIds": ["1", "2"]
+    },
+    {
+      "id": "1",
+      "schematicId": "moline-center",
+      "name": "Moline Center Station",
+      "lat": 41.507266998291016,
+      "lon": -90.5176773071289,
+      "lines": ["1"],
+      "platformIds": ["1"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "21",
+      "schematicId": "north-ridge",
+      "name": "North Ridge",
+      "lat": 41.576995849609375,
+      "lon": -90.51709747314453,
+      "lines": ["3"],
+      "platformIds": ["21"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "12",
+      "schematicId": "genesis-healthplex",
+      "name": "ORA / Genesis Healthplex",
+      "lat": 41.576273517398825,
+      "lon": -90.50134768337615,
+      "lines": ["2", "3"],
+      "platformIds": ["12"],
+      "departureRouteIds": ["2", "3"]
+    },
+    {
+      "id": "8",
+      "schematicId": "riverside",
+      "name": "Riverside Industrial Park",
+      "lat": 41.55175018310547,
+      "lon": -90.44157409667969,
+      "lines": ["1"],
+      "platformIds": ["8"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "6",
+      "schematicId": "scott-college",
+      "name": "Scott Community College",
+      "lat": 41.54866027832031,
+      "lon": -90.46932220458984,
+      "lines": ["1"],
+      "platformIds": ["6"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "41",
+      "schematicId": "spruce-middle",
+      "name": "Spruce Hills & Middle",
+      "lat": 41.547110878749734,
+      "lon": -90.4986047744751,
+      "lines": ["1"],
+      "platformIds": ["41"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "50",
+      "schematicId": "state-devils-glen",
+      "name": "State & Devils Glen",
+      "lat": 41.52948863967903,
+      "lon": -90.48123383522034,
+      "lines": ["1"],
+      "platformIds": ["50"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "24",
+      "schematicId": "the-plex",
+      "name": "The Plex",
+      "lat": 41.590118408203125,
+      "lon": -90.46390533447266,
+      "lines": ["2"],
+      "platformIds": ["24"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "11",
+      "schematicId": "springs",
+      "name": "The Springs",
+      "lat": 41.57417520106457,
+      "lon": -90.4774603843689,
+      "lines": ["2"],
+      "platformIds": ["11"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "20",
+      "schematicId": "unity-point",
+      "name": "UnityPoint Hospital",
+      "lat": 41.56625747680664,
+      "lon": -90.51902770996094,
+      "lines": ["3"],
+      "platformIds": ["20"],
+      "departureRouteIds": ["3"]
+    }
+  ]
+}
