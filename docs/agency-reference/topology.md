@@ -365,6 +365,12 @@ times take priority; a trip's `start_time` never becomes a prediction by itself.
 Missing trips, unknown stops, ambiguous calendars, and events without an explicit
 live delay produce no invented departure.
 
+Some publishers remove a service from `calendar_dates` on days its trips still
+report delays. Declare `ignoreCalendarRemovals: true` beside
+`predictionTimeSource` only after a live capture shows it. A delayed trip with no
+running calendar then takes its weekly pattern, so its buses stay visible. A
+trip whose calendar runs that day is always read first.
+
 For feeds that sometimes put a public stop code in `stop_id`, declare
 `stopIdAliases: "static-code"` on the affected realtime or alert source. Core
 prefers an exact static stop ID, then an unambiguous public code. Unknown and

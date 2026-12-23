@@ -7,6 +7,8 @@ export interface ScheduledStopRequest {
   readonly stopId?: string;
   readonly startDate?: string;
   readonly startTime?: string;
+  /** Falls back to the weekly pattern when no running calendar holds the call. */
+  readonly ignoreCalendarRemovals?: true;
 }
 export interface ScheduledStopTime {
   readonly stopId: string;

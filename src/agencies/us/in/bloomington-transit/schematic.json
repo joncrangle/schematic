@@ -1,0 +1,690 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "1",
+      "name": "North Fee Lane / BHS North",
+      "color": "#EC0E0E",
+      "points": [
+        {
+          "x": 560,
+          "y": 450
+        },
+        {
+          "x": 680,
+          "y": 330
+        },
+        {
+          "x": 680,
+          "y": 240
+        },
+        {
+          "x": 560,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "3E",
+      "name": "East College Mall / IU Health Hospital",
+      "color": "#239504",
+      "points": [
+        {
+          "x": 560,
+          "y": 450
+        },
+        {
+          "x": 920,
+          "y": 450
+        },
+        {
+          "x": 1000,
+          "y": 370
+        },
+        {
+          "x": 1000,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "4S",
+      "name": "South High Street / Sherwood Oaks",
+      "color": "#B505F5",
+      "points": [
+        {
+          "x": 560,
+          "y": 450
+        },
+        {
+          "x": 700,
+          "y": 590
+        },
+        {
+          "x": 700,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "4W",
+      "name": "West Bloomfield Road",
+      "color": "#B505F5",
+      "points": [
+        {
+          "x": 560,
+          "y": 450
+        },
+        {
+          "x": 520,
+          "y": 490
+        },
+        {
+          "x": 340,
+          "y": 490
+        },
+        {
+          "x": 220,
+          "y": 610
+        },
+        {
+          "x": 220,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "6-1",
+      "name": "Campus Shuttle",
+      "color": "#A46A3A",
+      "points": [
+        {
+          "x": 440,
+          "y": 240
+        },
+        {
+          "x": 520,
+          "y": 320
+        },
+        {
+          "x": 920,
+          "y": 320
+        },
+        {
+          "x": 1000,
+          "y": 400
+        },
+        {
+          "x": 1080,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "South Walnut / Clear Creek",
+      "color": "#918800",
+      "points": [
+        {
+          "x": 560,
+          "y": 450
+        },
+        {
+          "x": 560,
+          "y": 660
+        },
+        {
+          "x": 500,
+          "y": 720
+        },
+        {
+          "x": 500,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "9-1",
+      "name": "IU Campus / College Mall",
+      "color": "#41C1F2",
+      "points": [
+        {
+          "x": 920,
+          "y": 540
+        },
+        {
+          "x": 920,
+          "y": 440
+        },
+        {
+          "x": 800,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "122928",
+      "name": "West Side",
+      "color": "#5A5A5A",
+      "points": [
+        {
+          "x": 560,
+          "y": 450
+        },
+        {
+          "x": 520,
+          "y": 410
+        },
+        {
+          "x": 200,
+          "y": 410
+        },
+        {
+          "x": 140,
+          "y": 470
+        },
+        {
+          "x": 140,
+          "y": 620
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Transit Center",
+      "x": 560,
+      "y": 450,
+      "lines": ["1", "3E", "4S", "4W", "7", "122928"],
+      "label": {
+        "x": 522,
+        "y": 450,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bhs-north",
+      "name": "BHS North",
+      "x": 560,
+      "y": 120,
+      "lines": ["1"],
+      "label": {
+        "x": 595,
+        "y": 110,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "kelley-school",
+      "name": "Kelley School",
+      "x": 680,
+      "y": 280,
+      "lines": ["1"],
+      "label": {
+        "x": 652,
+        "y": 275,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "third-eagleson",
+      "name": "3rd & Eagleson",
+      "x": 760,
+      "y": 450,
+      "lines": ["3E"],
+      "label": {
+        "x": 760,
+        "y": 485,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "college-mall",
+      "name": "College Mall",
+      "x": 920,
+      "y": 450,
+      "lines": ["3E", "9-1"],
+      "label": {
+        "x": 950,
+        "y": 470,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "iu-health-hospital",
+      "name": "IU Health Hospital",
+      "x": 1000,
+      "y": 240,
+      "lines": ["3E"],
+      "label": {
+        "x": 1000,
+        "y": 205,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wells-library",
+      "name": "Wells Library",
+      "x": 800,
+      "y": 320,
+      "lines": ["6-1", "9-1"],
+      "label": {
+        "x": 800,
+        "y": 290,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "monroe-apts",
+      "name": "Monroe Apts",
+      "x": 920,
+      "y": 540,
+      "lines": ["9-1"],
+      "label": {
+        "x": 920,
+        "y": 575,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "aspen-heights",
+      "name": "Aspen Heights",
+      "x": 440,
+      "y": 240,
+      "lines": ["6-1"],
+      "label": {
+        "x": 440,
+        "y": 205,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "third-apts",
+      "name": "Third Apts",
+      "x": 1080,
+      "y": 400,
+      "lines": ["6-1"],
+      "label": {
+        "x": 1080,
+        "y": 435,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walnut-allendale",
+      "name": "Walnut Park",
+      "x": 700,
+      "y": 720,
+      "lines": ["4S"],
+      "label": {
+        "x": 730,
+        "y": 720,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "basswood",
+      "name": "Basswood",
+      "x": 340,
+      "y": 490,
+      "lines": ["4W"],
+      "label": {
+        "x": 340,
+        "y": 460,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "heatherwood",
+      "name": "Heatherwood Park",
+      "x": 220,
+      "y": 760,
+      "lines": ["4W"],
+      "label": {
+        "x": 220,
+        "y": 795,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mcpl-southwest",
+      "name": "MCPL Southwest",
+      "x": 500,
+      "y": 780,
+      "lines": ["7"],
+      "label": {
+        "x": 500,
+        "y": 815,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ivy-tech",
+      "name": "Ivy Tech",
+      "x": 200,
+      "y": 410,
+      "lines": ["122928"],
+      "label": {
+        "x": 200,
+        "y": 378,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sr45-walmart",
+      "name": "SR 45 Walmart",
+      "x": 140,
+      "y": 620,
+      "lines": ["122928"],
+      "label": {
+        "x": 140,
+        "y": 655,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["transit-center", "kelley-school", "bhs-north"],
+    "3E": ["transit-center", "third-eagleson", "college-mall", "iu-health-hospital"],
+    "4S": ["transit-center", "walnut-allendale"],
+    "4W": ["transit-center", "basswood", "heatherwood"],
+    "6-1": ["aspen-heights", "wells-library", "third-apts"],
+    "7": ["transit-center", "mcpl-southwest"],
+    "9-1": ["monroe-apts", "college-mall", "wells-library"],
+    "122928": ["transit-center", "ivy-tech", "sr45-walmart"]
+  },
+  "stationAliases": {
+    "id:45691": "transit-center",
+    "id:45383": "transit-center",
+    "id:45510": "bhs-north",
+    "id:45511": "bhs-north",
+    "id:45403": "bhs-north",
+    "id:45549": "kelley-school",
+    "id:45750": "kelley-school",
+    "id:45275": "third-eagleson",
+    "id:2947050": "third-eagleson",
+    "id:45198": "college-mall",
+    "id:45296": "college-mall",
+    "id:2952351": "college-mall",
+    "id:45747": "iu-health-hospital",
+    "id:2949775": "wells-library",
+    "id:2952394": "wells-library",
+    "id:2952387": "monroe-apts",
+    "id:45243": "monroe-apts",
+    "id:3202322": "aspen-heights",
+    "id:45808": "aspen-heights",
+    "id:45806": "third-apts",
+    "id:45328": "walnut-allendale",
+    "id:45783": "walnut-allendale",
+    "id:45465": "basswood",
+    "id:45470": "basswood",
+    "id:45468": "basswood",
+    "id:45295": "heatherwood",
+    "id:45852": "mcpl-southwest",
+    "id:45816": "ivy-tech",
+    "id:42842": "ivy-tech",
+    "id:45476": "sr45-walmart",
+    "id:45475": "sr45-walmart"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 645,
+      "y": 158,
+      "color": "#EC0E0E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3E",
+      "num": "3",
+      "x": 1032,
+      "y": 310,
+      "color": "#239504",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4S",
+      "num": "4S",
+      "x": 734,
+      "y": 660,
+      "color": "#B505F5",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4W",
+      "num": "4W",
+      "x": 254,
+      "y": 690,
+      "color": "#B505F5",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6-1",
+      "num": "6",
+      "x": 508,
+      "y": 262,
+      "color": "#A46A3A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 528,
+      "y": 610,
+      "color": "#918800",
+      "textColor": "#000000"
+    },
+    {
+      "line": "9-1",
+      "num": "9",
+      "x": 886,
+      "y": 508,
+      "color": "#41C1F2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "122928",
+      "num": "16",
+      "x": 390,
+      "y": 378,
+      "color": "#5A5A5A",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1180,
+      "minY": 40,
+      "maxY": 860
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -86.599,
+    "refLonEast": -86.474,
+    "refXWest": 140,
+    "refXEast": 1080,
+    "refLatNorth": 39.209,
+    "refLatSouth": 39.121,
+    "refYNorth": 100,
+    "refYSouth": 790
+  },
+  "stationIndex": [
+    {
+      "id": "third-eagleson",
+      "schematicId": "third-eagleson",
+      "name": "3rd & Eagleson",
+      "lat": 39.16438293457031,
+      "lon": -86.51753234863281,
+      "lines": ["3E"],
+      "platformIds": ["2947050", "45275"],
+      "departureRouteIds": ["12", "14", "3E", "4S", "5", "7", "9-1", "9L"]
+    },
+    {
+      "id": "aspen-heights",
+      "schematicId": "aspen-heights",
+      "name": "Aspen Heights",
+      "lat": 39.18217086791992,
+      "lon": -86.5380859375,
+      "lines": ["6-1"],
+      "platformIds": ["3202322", "45808"],
+      "departureRouteIds": ["6-1"]
+    },
+    {
+      "id": "basswood",
+      "schematicId": "basswood",
+      "name": "Basswood",
+      "lat": 39.157562255859375,
+      "lon": -86.57128143310547,
+      "lines": ["4W"],
+      "platformIds": ["45465", "45468", "45470"],
+      "departureRouteIds": ["4W"]
+    },
+    {
+      "id": "bhs-north",
+      "schematicId": "bhs-north",
+      "name": "BHS North",
+      "lat": 39.20103454589844,
+      "lon": -86.54692077636719,
+      "lines": ["1"],
+      "platformIds": ["45403", "45510", "45511"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "college-mall",
+      "schematicId": "college-mall",
+      "name": "College Mall",
+      "lat": 39.161136627197266,
+      "lon": -86.49311065673828,
+      "lines": ["3E", "9-1"],
+      "platformIds": ["2952351", "45198", "45296"],
+      "departureRouteIds": ["3E", "9L"]
+    },
+    {
+      "id": "45295",
+      "schematicId": "heatherwood",
+      "name": "Heatherwood Park",
+      "lat": 39.12666320800781,
+      "lon": -86.58293914794922,
+      "lines": ["4W"],
+      "platformIds": ["45295"],
+      "departureRouteIds": ["4W"]
+    },
+    {
+      "id": "45747",
+      "schematicId": "iu-health-hospital",
+      "name": "IU Health Hospital",
+      "lat": 39.17610549926758,
+      "lon": -86.50138854980469,
+      "lines": ["3E"],
+      "platformIds": ["45747"],
+      "departureRouteIds": ["3E"]
+    },
+    {
+      "id": "ivy-tech",
+      "schematicId": "ivy-tech",
+      "name": "Ivy Tech",
+      "lat": 39.16606140136719,
+      "lon": -86.59900665283203,
+      "lines": ["122928"],
+      "platformIds": ["42842", "45816"],
+      "departureRouteIds": ["122928"]
+    },
+    {
+      "id": "kelley-school",
+      "schematicId": "kelley-school",
+      "name": "Kelley School",
+      "lat": 39.17284393310547,
+      "lon": -86.51902770996094,
+      "lines": ["1"],
+      "platformIds": ["45549", "45750"],
+      "departureRouteIds": ["1", "11"]
+    },
+    {
+      "id": "45852",
+      "schematicId": "mcpl-southwest",
+      "name": "MCPL Southwest",
+      "lat": 39.121944427490234,
+      "lon": -86.54351806640625,
+      "lines": ["7"],
+      "platformIds": ["45852"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "monroe-apts",
+      "schematicId": "monroe-apts",
+      "name": "Monroe Apts",
+      "lat": 39.15375900268555,
+      "lon": -86.4925765991211,
+      "lines": ["9-1"],
+      "platformIds": ["2952387", "45243"],
+      "departureRouteIds": ["3E", "9-1", "9L"]
+    },
+    {
+      "id": "sr45-walmart",
+      "schematicId": "sr45-walmart",
+      "name": "SR 45 Walmart",
+      "lat": 39.14125442504883,
+      "lon": -86.58247375488281,
+      "lines": ["122928"],
+      "platformIds": ["45475", "45476"],
+      "departureRouteIds": ["122928", "4W"]
+    },
+    {
+      "id": "45806",
+      "schematicId": "third-apts",
+      "name": "Third Apts",
+      "lat": 39.16317367553711,
+      "lon": -86.4737319946289,
+      "lines": ["6-1"],
+      "platformIds": ["45806"],
+      "departureRouteIds": ["6-1"]
+    },
+    {
+      "id": "transit-center",
+      "schematicId": "transit-center",
+      "name": "Transit Center",
+      "lat": 39.164512634277344,
+      "lon": -86.5331802368164,
+      "lines": ["1", "122928", "3E", "4S", "4W", "7"],
+      "platformIds": ["45383", "45691"],
+      "departureRouteIds": ["1", "122928", "2S", "2W", "3E", "4S", "4W", "5", "7"]
+    },
+    {
+      "id": "walnut-allendale",
+      "schematicId": "walnut-allendale",
+      "name": "Walnut Park",
+      "lat": 39.13087463378906,
+      "lon": -86.52670288085938,
+      "lines": ["4S"],
+      "platformIds": ["45328", "45783"],
+      "departureRouteIds": ["4S", "7"]
+    },
+    {
+      "id": "wells-library",
+      "schematicId": "wells-library",
+      "name": "Wells Library",
+      "lat": 39.17147445678711,
+      "lon": -86.51660919189453,
+      "lines": ["6-1", "9-1"],
+      "platformIds": ["2949775", "2952394"],
+      "departureRouteIds": ["12", "14", "6-1", "9-1"]
+    }
+  ]
+}

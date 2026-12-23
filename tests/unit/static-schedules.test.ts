@@ -170,6 +170,22 @@ it.each([0, -90, 120])(
     expect(decodeStationTripUpdates(bytes, new Set(["P"]))).toEqual([]);
   },
 );
+it("reads a removed date's weekly pattern only for a request that asks for it", async () => {
+  const route = (await compileGtfsSchedules([gtfsZip(files)])).get("R")!;
+  const lookup = await lookupFor(route, "2026-10-26T20:00:00Z");
+  const request = {
+    tripId: "T",
+    routeId: "R",
+    stopId: "P",
+    stopSequence: 1,
+    startDate: "20261026",
+  };
+  const live = { ...request, ignoreCalendarRemovals: true as const };
+  expect((await Effect.runPromise(lookup([request]))).size).toBe(0);
+  expect((await Effect.runPromise(lookup([live]))).get(scheduledStopKey(live))?.departureTime).toBe(
+    Date.parse("2026-10-27T05:01:00Z"),
+  );
+});
 it("never predicts from an empty stop-time event or from a trip start time", async () => {
   const descriptor = concatBuffers(
     encodeString(1, "T"),
