@@ -11,6 +11,7 @@ import {
 import * as Schema from "effect/Schema";
 import * as Effect from "effect/Effect";
 import { manifestFallbackBounds } from "~/domain/location/EffectiveAgency";
+import { closedDayCallTest } from "~/domain/surface/closedDays";
 import type { RealtimeSource } from "~/domain/surface/realtimeSource";
 import type { StationsSource } from "~/domain/surface/stationsSource";
 import type { TopologySource } from "~/domain/surface/topologySource";
@@ -158,6 +159,12 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
   const restrictToSeededTrips =
     staticTopology.sourceAgencyIds !== undefined || staticTopology.includedRouteIds !== undefined;
 
+  const isClosedDayCall = closedDayCallTest(
+    manifest.alertInterpretation?.statedClosures,
+    manifest.timezone,
+    manifest.alertInterpretation?.routeLineMap,
+  );
+
   return {
     manifest,
     staticTopology,
@@ -271,8 +278,17 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
       );
 
       return {
-        fetchRealtime: (topology, options) =>
-          lazyEffect(() => getSource().then((source) => source.fetchRealtime(topology, options))),
+        fetchRealtime: (topology, options) => {
+          const read = lazyEffect(() =>
+            getSource().then((source) => source.fetchRealtime(topology, options)),
+          );
+          return isClosedDayCall
+            ? Effect.map(read, (result) => ({
+                ...result,
+                arrivals: result.arrivals.filter((call) => !isClosedDayCall(call)),
+              }))
+            : read;
+        },
       };
     },
     ...(stationServices.length > 0
@@ -321,6 +337,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                               inferRouteType(routeId, manifest.routeInterpretation) ===
                               service.routeType
                           : undefined,
+                      isClosedDayCall,
                     }),
                   ),
               ),

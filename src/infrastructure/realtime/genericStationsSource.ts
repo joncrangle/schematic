@@ -129,6 +129,8 @@ export interface GenericStationsSourceOptions extends RouteNameSource {
    * onto bus departures. Absent for single-service agencies: no filtering.
    */
   readonly predictionFilter?: (routeId: string) => boolean;
+  /** Finds timetable calls on a stated closed day, which no card lists. */
+  readonly isClosedDayCall?: (prediction: ArrivalPrediction) => boolean;
 }
 
 /**
@@ -1545,6 +1547,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         for (const [stopId, predictions] of result.byStop) {
           for (const prediction of predictions) {
             if (!keepPrediction(prediction.routeId)) continue;
+            if (opts.isClosedDayCall?.(prediction)) continue;
             if (
               result === tripArrivals &&
               listedLinesByStop
