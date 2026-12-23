@@ -1,0 +1,1341 @@
+{
+  "viewBoxWidth": 1840,
+  "viewBoxHeight": 1300,
+  "lines": [
+    {
+      "id": "1859",
+      "name": "Prairie City to Walla Walla",
+      "color": "#FF8000",
+      "points": [
+        {
+          "x": 1180,
+          "y": 560
+        },
+        {
+          "x": 620,
+          "y": 560
+        },
+        {
+          "x": 600,
+          "y": 540
+        },
+        {
+          "x": 600,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "285",
+      "name": "Prairie City to Bend",
+      "color": "#0000FF",
+      "points": [
+        {
+          "x": 1180,
+          "y": 574
+        },
+        {
+          "x": 170,
+          "y": 574
+        },
+        {
+          "x": 120,
+          "y": 624
+        },
+        {
+          "x": 120,
+          "y": 830
+        }
+      ]
+    },
+    {
+      "id": "12494",
+      "name": "Prairie City/Mount Vernon",
+      "color": "#008000",
+      "points": [
+        {
+          "x": 910,
+          "y": 588
+        },
+        {
+          "x": 1186,
+          "y": 588
+        },
+        {
+          "x": 1210,
+          "y": 564
+        },
+        {
+          "x": 1210,
+          "y": 470
+        },
+        {
+          "x": 1196,
+          "y": 456
+        },
+        {
+          "x": 1180,
+          "y": 472
+        },
+        {
+          "x": 1180,
+          "y": 574
+        },
+        {
+          "x": 1166,
+          "y": 588
+        },
+        {
+          "x": 586,
+          "y": 588
+        },
+        {
+          "x": 572,
+          "y": 602
+        },
+        {
+          "x": 586,
+          "y": 616
+        },
+        {
+          "x": 610,
+          "y": 616
+        },
+        {
+          "x": 638,
+          "y": 588
+        },
+        {
+          "x": 910,
+          "y": 588
+        }
+      ]
+    },
+    {
+      "id": "14477",
+      "name": "John Day to Ontario",
+      "color": "#808080",
+      "points": [
+        {
+          "x": 610,
+          "y": 602
+        },
+        {
+          "x": 1420,
+          "y": 602
+        },
+        {
+          "x": 1470,
+          "y": 652
+        },
+        {
+          "x": 1470,
+          "y": 1080
+        }
+      ]
+    },
+    {
+      "id": "1858",
+      "name": "Prairie City to Burns",
+      "color": "#800080",
+      "points": [
+        {
+          "x": 1180,
+          "y": 616
+        },
+        {
+          "x": 610,
+          "y": 616
+        },
+        {
+          "x": 910,
+          "y": 616
+        },
+        {
+          "x": 910,
+          "y": 1180
+        }
+      ]
+    },
+    {
+      "id": "12495",
+      "name": "John Day/Canyon City Loop",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 910,
+          "y": 630
+        },
+        {
+          "x": 924,
+          "y": 616
+        },
+        {
+          "x": 924,
+          "y": 480
+        },
+        {
+          "x": 910,
+          "y": 466
+        },
+        {
+          "x": 896,
+          "y": 480
+        },
+        {
+          "x": 896,
+          "y": 616
+        },
+        {
+          "x": 882,
+          "y": 630
+        },
+        {
+          "x": 720,
+          "y": 630
+        },
+        {
+          "x": 706,
+          "y": 644
+        },
+        {
+          "x": 720,
+          "y": 658
+        },
+        {
+          "x": 858,
+          "y": 658
+        },
+        {
+          "x": 872,
+          "y": 672
+        },
+        {
+          "x": 872,
+          "y": 876
+        },
+        {
+          "x": 886,
+          "y": 890
+        },
+        {
+          "x": 896,
+          "y": 880
+        },
+        {
+          "x": 896,
+          "y": 660
+        },
+        {
+          "x": 912,
+          "y": 644
+        },
+        {
+          "x": 1020,
+          "y": 644
+        },
+        {
+          "x": 1034,
+          "y": 630
+        },
+        {
+          "x": 1020,
+          "y": 616
+        },
+        {
+          "x": 924,
+          "y": 616
+        },
+        {
+          "x": 910,
+          "y": 630
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "bus-station",
+      "name": "People Mover Bus Station",
+      "x": 910,
+      "y": 595,
+      "lines": ["1859", "285", "12494", "14477", "1858", "12495"],
+      "label": {
+        "x": 944,
+        "y": 530,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mount-vernon",
+      "name": "Mount Vernon Mini Market",
+      "x": 610,
+      "y": 588,
+      "lines": ["1859", "285", "12494", "14477", "1858"],
+      "label": {
+        "x": 572,
+        "y": 530,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "prairie-city",
+      "name": "Prairie City Mini-Mart",
+      "x": 1180,
+      "y": 588,
+      "lines": ["1859", "285", "12494", "14477", "1858"],
+      "label": {
+        "x": 1190,
+        "y": 652,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "clyde-holliday",
+      "name": "Clyde Holliday State Park",
+      "x": 720,
+      "y": 588,
+      "lines": ["12494"],
+      "label": {
+        "x": 720,
+        "y": 540,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "depot-park",
+      "name": "Depot Park",
+      "x": 1210,
+      "y": 500,
+      "lines": ["12494"],
+      "label": {
+        "x": 1238,
+        "y": 506,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "strawberry-village",
+      "name": "Strawberry Village",
+      "x": 1196,
+      "y": 456,
+      "lines": ["12494"],
+      "label": {
+        "x": 1196,
+        "y": 430,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "long-creek",
+      "name": "Long Creek",
+      "x": 600,
+      "y": 470,
+      "lines": ["1859"],
+      "label": {
+        "x": 628,
+        "y": 476,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dale",
+      "name": "Dale Store",
+      "x": 600,
+      "y": 405,
+      "lines": ["1859"],
+      "label": {
+        "x": 628,
+        "y": 411,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ukiah",
+      "name": "Ukiah",
+      "x": 600,
+      "y": 340,
+      "lines": ["1859"],
+      "label": {
+        "x": 628,
+        "y": 346,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pilot-rock",
+      "name": "Pilot Rock",
+      "x": 600,
+      "y": 275,
+      "lines": ["1859"],
+      "label": {
+        "x": 628,
+        "y": 281,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pendleton-walmart",
+      "name": "Pendleton Walmart",
+      "x": 600,
+      "y": 210,
+      "lines": ["1859"],
+      "label": {
+        "x": 628,
+        "y": 216,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pendleton-airport",
+      "name": "Pendleton Airport",
+      "x": 600,
+      "y": 165,
+      "lines": ["1859"],
+      "label": {
+        "x": 572,
+        "y": 171,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "milton-freewater",
+      "name": "Milton-Freewater",
+      "x": 600,
+      "y": 120,
+      "lines": ["1859"],
+      "label": {
+        "x": 628,
+        "y": 126,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walla-walla-va",
+      "name": "Walla Walla VA Clinic",
+      "x": 600,
+      "y": 80,
+      "lines": ["1859"],
+      "label": {
+        "x": 572,
+        "y": 86,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dayville",
+      "name": "Dayville",
+      "x": 490,
+      "y": 574,
+      "lines": ["285"],
+      "label": {
+        "x": 490,
+        "y": 614,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mitchell",
+      "name": "Mitchell",
+      "x": 370,
+      "y": 574,
+      "lines": ["285"],
+      "label": {
+        "x": 370,
+        "y": 614,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "prineville",
+      "name": "Prineville",
+      "x": 250,
+      "y": 574,
+      "lines": ["285"],
+      "label": {
+        "x": 250,
+        "y": 614,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "redmond-airport",
+      "name": "Redmond Airport",
+      "x": 120,
+      "y": 660,
+      "lines": ["285"],
+      "label": {
+        "x": 148,
+        "y": 666,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "redmond-transit-center",
+      "name": "Redmond Transit Center",
+      "x": 120,
+      "y": 740,
+      "lines": ["285"],
+      "label": {
+        "x": 148,
+        "y": 746,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bend-hawthorne",
+      "name": "Bend Hawthorne Station",
+      "x": 120,
+      "y": 830,
+      "lines": ["285"],
+      "label": {
+        "x": 148,
+        "y": 836,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "unity",
+      "name": "Unity",
+      "x": 1290,
+      "y": 602,
+      "lines": ["14477"],
+      "label": {
+        "x": 1290,
+        "y": 574,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ironside",
+      "name": "Ironside",
+      "x": 1390,
+      "y": 602,
+      "lines": ["14477"],
+      "label": {
+        "x": 1390,
+        "y": 642,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "brogan",
+      "name": "Brogan",
+      "x": 1470,
+      "y": 680,
+      "lines": ["14477"],
+      "label": {
+        "x": 1498,
+        "y": 686,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "jamieson",
+      "name": "Jamieson",
+      "x": 1470,
+      "y": 745,
+      "lines": ["14477"],
+      "label": {
+        "x": 1498,
+        "y": 751,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "willowcreek",
+      "name": "Willowcreek",
+      "x": 1470,
+      "y": 810,
+      "lines": ["14477"],
+      "label": {
+        "x": 1498,
+        "y": 816,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vale",
+      "name": "Vale Courthouse",
+      "x": 1470,
+      "y": 880,
+      "lines": ["14477"],
+      "label": {
+        "x": 1498,
+        "y": 886,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ontario-saint-alphonsus",
+      "name": "Saint Alphonsus Medical Center",
+      "x": 1470,
+      "y": 950,
+      "lines": ["14477"],
+      "label": {
+        "x": 1498,
+        "y": 956,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ontario-transit-hub",
+      "name": "Snake River Transit Hub",
+      "x": 1470,
+      "y": 1015,
+      "lines": ["14477"],
+      "label": {
+        "x": 1498,
+        "y": 1021,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ontario-walmart",
+      "name": "Ontario Walmart",
+      "x": 1470,
+      "y": 1080,
+      "lines": ["14477"],
+      "label": {
+        "x": 1498,
+        "y": 1086,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "seneca",
+      "name": "Seneca",
+      "x": 910,
+      "y": 960,
+      "lines": ["1858"],
+      "label": {
+        "x": 938,
+        "y": 966,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "burns-hospital",
+      "name": "Burns Hospital",
+      "x": 910,
+      "y": 1035,
+      "lines": ["1858"],
+      "label": {
+        "x": 938,
+        "y": 1041,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "burns-reids",
+      "name": "Reid’s Country Store",
+      "x": 910,
+      "y": 1110,
+      "lines": ["1858"],
+      "label": {
+        "x": 938,
+        "y": 1116,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hines",
+      "name": "Hines McDonald’s",
+      "x": 910,
+      "y": 1180,
+      "lines": ["1858"],
+      "label": {
+        "x": 938,
+        "y": 1186,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "7th-bridge",
+      "name": "7th & Bridge",
+      "x": 910,
+      "y": 466,
+      "lines": ["12495"],
+      "label": {
+        "x": 910,
+        "y": 440,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "apple-road",
+      "name": "Apple Road",
+      "x": 706,
+      "y": 644,
+      "lines": ["12495"],
+      "label": {
+        "x": 678,
+        "y": 650,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "blue-mountain-hospital",
+      "name": "Blue Mountain Hospital",
+      "x": 810,
+      "y": 658,
+      "lines": ["12495"],
+      "label": {
+        "x": 858,
+        "y": 692,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "health-department",
+      "name": "Health Department",
+      "x": 1034,
+      "y": 630,
+      "lines": ["12495"],
+      "label": {
+        "x": 1034,
+        "y": 690,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "library",
+      "name": "Grant County Library",
+      "x": 872,
+      "y": 740,
+      "lines": ["12495"],
+      "label": {
+        "x": 844,
+        "y": 746,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "grant-union",
+      "name": "Grant Union High School",
+      "x": 872,
+      "y": 810,
+      "lines": ["12495"],
+      "label": {
+        "x": 844,
+        "y": 816,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "canyon-city",
+      "name": "Canyon City Courthouse",
+      "x": 872,
+      "y": 876,
+      "lines": ["12495"],
+      "label": {
+        "x": 844,
+        "y": 882,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "1859": [
+      "prairie-city",
+      "bus-station",
+      "mount-vernon",
+      "long-creek",
+      "dale",
+      "ukiah",
+      "pilot-rock",
+      "pendleton-walmart",
+      "pendleton-airport",
+      "milton-freewater",
+      "walla-walla-va"
+    ],
+    "285": [
+      "prairie-city",
+      "bus-station",
+      "mount-vernon",
+      "dayville",
+      "mitchell",
+      "prineville",
+      "redmond-airport",
+      "redmond-transit-center",
+      "bend-hawthorne"
+    ],
+    "12494": [
+      "bus-station",
+      "prairie-city",
+      "depot-park",
+      "strawberry-village",
+      "clyde-holliday",
+      "mount-vernon"
+    ],
+    "14477": [
+      "mount-vernon",
+      "bus-station",
+      "prairie-city",
+      "unity",
+      "ironside",
+      "brogan",
+      "jamieson",
+      "willowcreek",
+      "vale",
+      "ontario-saint-alphonsus",
+      "ontario-transit-hub",
+      "ontario-walmart"
+    ],
+    "1858": [
+      "prairie-city",
+      "mount-vernon",
+      "bus-station",
+      "seneca",
+      "burns-hospital",
+      "burns-reids",
+      "hines"
+    ],
+    "12495": [
+      "bus-station",
+      "7th-bridge",
+      "apple-road",
+      "blue-mountain-hospital",
+      "library",
+      "grant-union",
+      "canyon-city",
+      "health-department"
+    ]
+  },
+  "stationAliases": {
+    "id:10024": "bus-station",
+    "id:2506775": "bus-station",
+    "id:781591": "mount-vernon",
+    "id:10023": "prairie-city",
+    "id:2506716": "prairie-city",
+    "id:2506728": "clyde-holliday",
+    "id:2506713": "depot-park",
+    "id:2506711": "strawberry-village",
+    "id:781596": "long-creek",
+    "id:781605": "long-creek",
+    "id:781597": "dale",
+    "id:781598": "ukiah",
+    "id:2576322": "pilot-rock",
+    "id:781600": "pendleton-walmart",
+    "id:781601": "pendleton-airport",
+    "id:781602": "milton-freewater",
+    "id:781603": "walla-walla-va",
+    "id:10026": "dayville",
+    "id:28773": "mitchell",
+    "id:10031": "prineville",
+    "id:2618113": "prineville",
+    "id:10029": "redmond-airport",
+    "id:2505180": "redmond-transit-center",
+    "id:10032": "bend-hawthorne",
+    "id:2562272": "unity",
+    "id:2562273": "ironside",
+    "id:2562312": "ironside",
+    "id:2562303": "brogan",
+    "id:2562304": "jamieson",
+    "id:2562311": "jamieson",
+    "id:2562305": "willowcreek",
+    "id:2562310": "willowcreek",
+    "id:2562306": "vale",
+    "id:2562308": "ontario-saint-alphonsus",
+    "id:2562307": "ontario-transit-hub",
+    "id:2562301": "ontario-walmart",
+    "id:781592": "seneca",
+    "id:781593": "burns-hospital",
+    "id:781595": "burns-reids",
+    "id:4246075": "hines",
+    "id:2506736": "7th-bridge",
+    "id:2506735": "7th-bridge",
+    "id:2506727": "apple-road",
+    "id:2506749": "blue-mountain-hospital",
+    "id:2506704": "health-department",
+    "id:2506753": "library",
+    "id:2506756": "grant-union",
+    "id:2506760": "canyon-city"
+  },
+  "badges": [
+    {
+      "line": "1859",
+      "num": "WW",
+      "x": 600,
+      "y": 512,
+      "color": "#FF8000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "285",
+      "num": "Bend",
+      "x": 430,
+      "y": 574,
+      "color": "#0000FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12494",
+      "num": "PC/MV",
+      "x": 1100,
+      "y": 588,
+      "color": "#008000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "14477",
+      "num": "ONT",
+      "x": 1340,
+      "y": 602,
+      "color": "#808080",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1858",
+      "num": "Burns",
+      "x": 910,
+      "y": 910,
+      "color": "#800080",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12495",
+      "num": "JD/CC",
+      "x": 872,
+      "y": 700,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    }
+  ],
+  "cornerInsertions": [
+    {
+      "lineId": "1858",
+      "stationId": "mount-vernon",
+      "before": {
+        "x": 640,
+        "y": 616
+      },
+      "after": {
+        "x": 640,
+        "y": 616
+      }
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 90,
+      "maxX": 1800,
+      "minY": 0,
+      "maxY": 1290
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -121.3008,
+    "refLonEast": -116.9382,
+    "refXWest": 120,
+    "refXEast": 1470,
+    "refLatNorth": 46.0524,
+    "refLatSouth": 43.5738,
+    "refYNorth": 80,
+    "refYSouth": 1180
+  },
+  "stationIndex": [
+    {
+      "id": "7th-bridge",
+      "schematicId": "7th-bridge",
+      "name": "7th & Bridge",
+      "lat": 44.4222487410934,
+      "lon": -118.951223150921,
+      "lines": ["12495"],
+      "platformIds": ["2506735", "2506736"],
+      "departureRouteIds": ["12495"]
+    },
+    {
+      "id": "2506727",
+      "schematicId": "apple-road",
+      "name": "Apple Road",
+      "lat": 44.4209132775928,
+      "lon": -118.985194102265,
+      "lines": ["12495"],
+      "platformIds": ["2506727"],
+      "departureRouteIds": ["12494", "12495"]
+    },
+    {
+      "id": "10032",
+      "schematicId": "bend-hawthorne",
+      "name": "Bend Hawthorne Station",
+      "lat": 44.058324,
+      "lon": -121.300789,
+      "lines": ["285"],
+      "platformIds": ["10032"],
+      "departureRouteIds": ["285"]
+    },
+    {
+      "id": "2506749",
+      "schematicId": "blue-mountain-hospital",
+      "name": "Blue Mountain Hospital",
+      "lat": 44.41726030825839,
+      "lon": -118.95915396201204,
+      "lines": ["12495"],
+      "platformIds": ["2506749"],
+      "departureRouteIds": ["12495"]
+    },
+    {
+      "id": "2562303",
+      "schematicId": "brogan",
+      "name": "Brogan",
+      "lat": 44.24609,
+      "lon": -117.51831,
+      "lines": ["14477"],
+      "platformIds": ["2562303"],
+      "departureRouteIds": ["14477"]
+    },
+    {
+      "id": "781593",
+      "schematicId": "burns-hospital",
+      "name": "Burns Hospital",
+      "lat": 43.5886922,
+      "lon": -119.0607198,
+      "lines": ["1858"],
+      "platformIds": ["781593"],
+      "departureRouteIds": ["1858"]
+    },
+    {
+      "id": "2506760",
+      "schematicId": "canyon-city",
+      "name": "Canyon City Courthouse",
+      "lat": 44.3875534832215,
+      "lon": -118.950858977978,
+      "lines": ["12495"],
+      "platformIds": ["2506760"],
+      "departureRouteIds": ["12495"]
+    },
+    {
+      "id": "2506728",
+      "schematicId": "clyde-holliday",
+      "name": "Clyde Holliday State Park",
+      "lat": 44.4160904381355,
+      "lon": -119.087065579577,
+      "lines": ["12494"],
+      "platformIds": ["2506728"],
+      "departureRouteIds": ["12494"]
+    },
+    {
+      "id": "781597",
+      "schematicId": "dale",
+      "name": "Dale Store",
+      "lat": 44.9883944,
+      "lon": -118.9479653,
+      "lines": ["1859"],
+      "platformIds": ["781597"],
+      "departureRouteIds": ["1859"]
+    },
+    {
+      "id": "10026",
+      "schematicId": "dayville",
+      "name": "Dayville",
+      "lat": 44.468117276235034,
+      "lon": -119.53549597832867,
+      "lines": ["285"],
+      "platformIds": ["10026"],
+      "departureRouteIds": ["285"]
+    },
+    {
+      "id": "2506713",
+      "schematicId": "depot-park",
+      "name": "Depot Park",
+      "lat": 44.4581200982374,
+      "lon": -118.707661959809,
+      "lines": ["12494"],
+      "platformIds": ["2506713"],
+      "departureRouteIds": ["12494"]
+    },
+    {
+      "id": "2506753",
+      "schematicId": "library",
+      "name": "Grant County Library",
+      "lat": 44.4096906829392,
+      "lon": -118.952165544025,
+      "lines": ["12495"],
+      "platformIds": ["2506753"],
+      "departureRouteIds": ["12495"]
+    },
+    {
+      "id": "2506756",
+      "schematicId": "grant-union",
+      "name": "Grant Union High School",
+      "lat": 44.4052247049708,
+      "lon": -118.947941274346,
+      "lines": ["12495"],
+      "platformIds": ["2506756"],
+      "departureRouteIds": ["12495"]
+    },
+    {
+      "id": "2506704",
+      "schematicId": "health-department",
+      "name": "Health Department",
+      "lat": 44.4155899859829,
+      "lon": -118.943857838609,
+      "lines": ["12495"],
+      "platformIds": ["2506704"],
+      "departureRouteIds": ["12494", "12495"]
+    },
+    {
+      "id": "4246075",
+      "schematicId": "hines",
+      "name": "Hines McDonald’s",
+      "lat": 43.5737581590864,
+      "lon": -119.074309136652,
+      "lines": ["1858"],
+      "platformIds": ["4246075"],
+      "departureRouteIds": ["1858"]
+    },
+    {
+      "id": "ironside",
+      "schematicId": "ironside",
+      "name": "Ironside",
+      "lat": 44.323769931167,
+      "lon": -117.943666722317,
+      "lines": ["14477"],
+      "platformIds": ["2562273", "2562312"],
+      "departureRouteIds": ["14477"]
+    },
+    {
+      "id": "jamieson",
+      "schematicId": "jamieson",
+      "name": "Jamieson",
+      "lat": 44.182149,
+      "lon": -117.438512,
+      "lines": ["14477"],
+      "platformIds": ["2562304", "2562311"],
+      "departureRouteIds": ["14477"]
+    },
+    {
+      "id": "long-creek",
+      "schematicId": "long-creek",
+      "name": "Long Creek",
+      "lat": 44.7140289,
+      "lon": -119.1037367,
+      "lines": ["1859"],
+      "platformIds": ["781596", "781605"],
+      "departureRouteIds": ["1859"]
+    },
+    {
+      "id": "781602",
+      "schematicId": "milton-freewater",
+      "name": "Milton-Freewater",
+      "lat": 45.933428282962,
+      "lon": -118.388189180816,
+      "lines": ["1859"],
+      "platformIds": ["781602"],
+      "departureRouteIds": ["1859"]
+    },
+    {
+      "id": "28773",
+      "schematicId": "mitchell",
+      "name": "Mitchell",
+      "lat": 44.5667414685131,
+      "lon": -120.152661779037,
+      "lines": ["285"],
+      "platformIds": ["28773"],
+      "departureRouteIds": ["285"]
+    },
+    {
+      "id": "781591",
+      "schematicId": "mount-vernon",
+      "name": "Mount Vernon Mini Market",
+      "lat": 44.418217352,
+      "lon": -119.113222806,
+      "lines": ["12494", "14477", "1858", "1859", "285"],
+      "platformIds": ["781591"],
+      "departureRouteIds": ["12494", "14477", "1858", "1859", "285"]
+    },
+    {
+      "id": "2562301",
+      "schematicId": "ontario-walmart",
+      "name": "Ontario Walmart",
+      "lat": 44.02681,
+      "lon": -116.9382,
+      "lines": ["14477"],
+      "platformIds": ["2562301"],
+      "departureRouteIds": ["14477"]
+    },
+    {
+      "id": "781601",
+      "schematicId": "pendleton-airport",
+      "name": "Pendleton Airport",
+      "lat": 45.6893948,
+      "lon": -118.8393889,
+      "lines": ["1859"],
+      "platformIds": ["781601"],
+      "departureRouteIds": ["1859"]
+    },
+    {
+      "id": "781600",
+      "schematicId": "pendleton-walmart",
+      "name": "Pendleton Walmart",
+      "lat": 45.667951,
+      "lon": -118.8093727,
+      "lines": ["1859"],
+      "platformIds": ["781600"],
+      "departureRouteIds": ["1859"]
+    },
+    {
+      "id": "bus-station",
+      "schematicId": "bus-station",
+      "name": "People Mover Bus Station",
+      "lat": 44.41814810485948,
+      "lon": -118.95107306119195,
+      "lines": ["12494", "12495", "14477", "1858", "1859", "285"],
+      "platformIds": ["10024", "2506775"],
+      "departureRouteIds": ["12494", "12495", "14477", "1858", "1859", "285"]
+    },
+    {
+      "id": "2576322",
+      "schematicId": "pilot-rock",
+      "name": "Pilot Rock",
+      "lat": 45.48331226804049,
+      "lon": -118.83344899773405,
+      "lines": ["1859"],
+      "platformIds": ["2576322"],
+      "departureRouteIds": ["1859"]
+    },
+    {
+      "id": "prairie-city",
+      "schematicId": "prairie-city",
+      "name": "Prairie City Mini-Mart",
+      "lat": 44.462242,
+      "lon": -118.711708,
+      "lines": ["12494", "14477", "1858", "1859", "285"],
+      "platformIds": ["10023", "2506716"],
+      "departureRouteIds": ["12494", "14477", "1858", "1859", "285"]
+    },
+    {
+      "id": "prineville",
+      "schematicId": "prineville",
+      "name": "Prineville",
+      "lat": 44.302803,
+      "lon": -120.851692,
+      "lines": ["285"],
+      "platformIds": ["10031", "2618113"],
+      "departureRouteIds": ["285"]
+    },
+    {
+      "id": "10029",
+      "schematicId": "redmond-airport",
+      "name": "Redmond Airport",
+      "lat": 44.2534567346012,
+      "lon": -121.161054074764,
+      "lines": ["285"],
+      "platformIds": ["10029"],
+      "departureRouteIds": ["285"]
+    },
+    {
+      "id": "2505180",
+      "schematicId": "redmond-transit-center",
+      "name": "Redmond Transit Center",
+      "lat": 44.2663345301854,
+      "lon": -121.176721,
+      "lines": ["285"],
+      "platformIds": ["2505180"],
+      "departureRouteIds": ["285"]
+    },
+    {
+      "id": "781595",
+      "schematicId": "burns-reids",
+      "name": "Reid’s Country Store",
+      "lat": 43.58387936375951,
+      "lon": -119.06415646603837,
+      "lines": ["1858"],
+      "platformIds": ["781595"],
+      "departureRouteIds": ["1858"]
+    },
+    {
+      "id": "2562308",
+      "schematicId": "ontario-saint-alphonsus",
+      "name": "Saint Alphonsus Medical Center",
+      "lat": 44.025214,
+      "lon": -116.976671,
+      "lines": ["14477"],
+      "platformIds": ["2562308"],
+      "departureRouteIds": ["14477"]
+    },
+    {
+      "id": "781592",
+      "schematicId": "seneca",
+      "name": "Seneca",
+      "lat": 44.135982700197,
+      "lon": -118.972500906626,
+      "lines": ["1858"],
+      "platformIds": ["781592"],
+      "departureRouteIds": ["1858"]
+    },
+    {
+      "id": "2562307",
+      "schematicId": "ontario-transit-hub",
+      "name": "Snake River Transit Hub",
+      "lat": 44.024083,
+      "lon": -116.95132,
+      "lines": ["14477"],
+      "platformIds": ["2562307"],
+      "departureRouteIds": ["14477"]
+    },
+    {
+      "id": "2506711",
+      "schematicId": "strawberry-village",
+      "name": "Strawberry Village",
+      "lat": 44.45411538430446,
+      "lon": -118.7075120884488,
+      "lines": ["12494"],
+      "platformIds": ["2506711"],
+      "departureRouteIds": ["12494"]
+    },
+    {
+      "id": "781598",
+      "schematicId": "ukiah",
+      "name": "Ukiah",
+      "lat": 45.1340848,
+      "lon": -118.9312619,
+      "lines": ["1859"],
+      "platformIds": ["781598"],
+      "departureRouteIds": ["1859"]
+    },
+    {
+      "id": "2562272",
+      "schematicId": "unity",
+      "name": "Unity",
+      "lat": 44.4371436435069,
+      "lon": -118.184490415995,
+      "lines": ["14477"],
+      "platformIds": ["2562272"],
+      "departureRouteIds": ["14477"]
+    },
+    {
+      "id": "2562306",
+      "schematicId": "vale",
+      "name": "Vale Courthouse",
+      "lat": 43.98109247608414,
+      "lon": -117.24165650755238,
+      "lines": ["14477"],
+      "platformIds": ["2562306"],
+      "departureRouteIds": ["14477"]
+    },
+    {
+      "id": "781603",
+      "schematicId": "walla-walla-va",
+      "name": "Walla Walla VA Clinic",
+      "lat": 46.0523909,
+      "lon": -118.3601721,
+      "lines": ["1859"],
+      "platformIds": ["781603"],
+      "departureRouteIds": ["1859"]
+    },
+    {
+      "id": "willowcreek",
+      "schematicId": "willowcreek",
+      "name": "Willowcreek",
+      "lat": 44.114263,
+      "lon": -117.365399,
+      "lines": ["14477"],
+      "platformIds": ["2562305", "2562310"],
+      "departureRouteIds": ["14477"]
+    }
+  ]
+}
