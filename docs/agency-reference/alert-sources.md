@@ -1393,7 +1393,8 @@ These run after decoding, for direct and daemon sources alike:
   routes or else the network, and needs a day within the feed's own period. A
   date without a year is the one nearest the notice's update in that period.
   The sentence must say that there is no service, that all routes or all buses
-  will not run, or that `we` or the agency by name are closed or will not run.
+  will not run or provide service, or that `we` or the agency by name are closed
+  or will not run or provide service.
   The name may be the manifest's `name` or `shortName`, or its initials, so a
   neighbour's closure on a shared board adds nothing. When a sentence says the
   day before runs until an hour after midnight, the closure starts then. A

@@ -114,7 +114,8 @@ function compile() {
       "giu",
     ),
     lateRun: /\buntil (?<hour>[1-6])(?::(?<minute>[0-5]\d))? ?a(?:m\b|\.m\.)/iu,
-    subject: /^(?<subject>.+) will not (?:be )?(?:operate|run|operating|running)$/iu,
+    subject:
+      /^(?<subject>.+) will not (?:(?:be )?(?:operate|run|operating|running)|provide (?:(?:bus|transit|public) )?service)$/iu,
     everything:
       /^(?:we|(?:the )?buses|(?:all )?(?:bus|transit) services?|all (?:(?:bus|transit) )?(?:routes|services?|buses))$/iu,
     /** Links, phone numbers, clock times and greetings, whose words and digits state no day. */
