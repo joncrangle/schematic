@@ -1184,7 +1184,9 @@ export const StationDeparturesResponseMappingSchema = Schema.Struct({
   ),
   routeAliases: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
   directionAliases: Schema.optional(Schema.Record(NonBlankStringSchema, Schema.Literals([0, 1]))),
-  timeFormat: Schema.optional(Schema.Literals(["countdown-seconds", "local-time", "clock-12h"])),
+  timeFormat: Schema.optional(
+    Schema.Literals(["countdown-seconds", "local-time", "clock-12h", "epoch-seconds"]),
+  ),
   /**
    * The calendar day of a `clock-12h` time, as `yyyy-MM-dd` with or without a midnight clock.
    * Without it the clock is placed near the time of the read, like `local-time`.
