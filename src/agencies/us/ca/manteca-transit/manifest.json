@@ -1,0 +1,151 @@
+{
+  "id": "manteca-transit",
+  "name": "Manteca Transit",
+  "shortName": "Manteca",
+  "serviceArea": "Manteca and Lathrop, California",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 37.762,
+      "maxLat": 37.829,
+      "minLon": -121.277,
+      "maxLon": -121.182
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Transit Center",
+      "lat": 37.7946,
+      "lon": -121.214
+    },
+    {
+      "name": "Lathrop ACE Station",
+      "lat": 37.7979,
+      "lon": -121.2636
+    },
+    {
+      "name": "Promenade Shops",
+      "lat": 37.78,
+      "lon": -121.2305
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "routeShortNames": {
+    "10": "1",
+    "11": "2",
+    "7": "3",
+    "6": "4",
+    "8": "5",
+    "74397": "ACE",
+    "74396": "ST"
+  },
+  "attribution": {
+    "name": "City of Manteca",
+    "url": "https://www.manteca.gov/384/GTFS-Data",
+    "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Data is reformatted and filtered by Schematic.",
+    "licenseIsStatement": false
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Manteca Transit GTFS",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/mantecatransit.etaspot.net/gtfs.zip",
+        "cacheFileName": "manteca-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#555555",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/mantecatransit.etaspot.net/position_updates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/mantecatransit.etaspot.net/trip_updates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "predictionTimeSource": "static-with-delay",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://s3.amazonaws.com/etatransit.gtfs/mantecatransit.etaspot.net/alerts.pb",
+      "format": "protobuf",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "lineIds": ["10", "11", "7", "6", "8", "74397"],
+    "rules": [
+      {
+        "priority": 600,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 510,
+        "match": {
+          "plainImpact": "harmless"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 100,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": ["\\bno (?:bus )?service\\b"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "textIncludes": ["detour"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  },
+  "popularSurfaceRoutes": ["10", "11", "7", "6", "8", "74397"]
+}

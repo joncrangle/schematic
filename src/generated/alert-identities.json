@@ -2029,6 +2029,17 @@
       },
       "tripBuckets": 2
     },
+    "manteca-transit": {
+      "sourceHash": "03c4c29985d9783db1f1b1ef2534dc69377bfad19343b9211cf8bd144146bb8b",
+      "generation": "6718a0571901faba0c5da9a456bce1cb8e56c94a93ed7500e1565e33c0295a99",
+      "trips": {
+        "0": {
+          "hash": "7dc02160791c2a41f07db8bee128e1e7155c8f4dda9812c8687b90f78129bd68",
+          "bytes": 11173
+        }
+      },
+      "tripBuckets": 1
+    },
     "maple-grove-transit": {
       "sourceHash": "fef1826752360af2db2b7e6249028770d643d90480e298b2a55f06bd99c9a361",
       "generation": "53e6078fefb663095f2986e2755d88edd69105581777108df7095d17664f7a63",
