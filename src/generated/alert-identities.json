@@ -2588,6 +2588,14 @@
         "bytes": 5700
       }
     },
+    "new-castle-area-transit": {
+      "sourceHash": "46cacbfd78cdfaf311e44b9a7db598ccf4349476a9ec4afe18d94d11d67e5861",
+      "generation": "a88722eb924216616cdeb13da91a49061143945dd309abc13cde979c7d00208c",
+      "scope": {
+        "hash": "ebfdc9349c14473e434230e592dbe0cf6d1ef5ad8f6bae789c3993fd9b23d5ca",
+        "bytes": 2042
+      }
+    },
     "north-okanagan": {
       "sourceHash": "43f028a60974de2a1ad75647f7552619c7e30eac14afc3b094525f95a36110af",
       "generation": "8184699c75f6a3a85a5695b422c6bb31c9550944bff3645b214a78efa306cbf9",
