@@ -56,6 +56,7 @@ import {
   withoutSpanishCopy,
   withoutWasteLines,
 } from "./closureWording";
+import { GatedPattern } from "./gatedPattern";
 import { periodsForAlert } from "./periods";
 import { calendarCaption, DAY, readableDate } from "./publishedImpactPeriod";
 
@@ -76,12 +77,14 @@ function compile() {
     /** A day with no service, joined to the sentence before it. */
     joinedLoss: /^(?<head>.+?), (?:and )?with (?<loss>no service on .+)$/iu,
     /** Shorter hours on one day, listed before a day with no service. */
-    shortHours: new RegExp(
+    shortHours: new GatedPattern(
+      /^(?:reduced|limited|modified) /iu,
       String.raw`^(?<head>(?:reduced|limited|modified) (?:hours(?: of service)?|service|schedule) on ${statedDay}),(?: and)? (?<loss>no service on ${statedDay})$`,
       "iu",
     ),
     /** A closed day of the agency's own, joined to another sentence. */
-    joinedClosure: new RegExp(
+    joinedClosure: new GatedPattern(
+      / and .* closed /iu,
       String.raw`^(?<head>.+?),? and (?<loss>(?<subject>.{1,60}?)(?:(?: are| is|'re| will be) closed) (?:on )?${statedDay}(?: and (?:on )?${statedDay})?)$`,
       "iu",
     ),
@@ -95,7 +98,8 @@ function compile() {
     conditional:
       /\b(?:if|when(?:ever)?|unless|should|whether|in case|in the event|depend(?:s|ing) on|(?:weather|conditions) permitting)\b/iu,
     /** The only wording that may stand before it: a service ending early one day. */
-    earlyEnd: new RegExp(
+    earlyEnd: new GatedPattern(
+      / (?:end|stop)s? /iu,
       String.raw`^(?<subject>.+?) (?:will )?(?:end|stop)s?(?: early)? at (?:\d{1,2}(?::\d{2})? ?[ap]\.?m\.?|noon|midnight) on (?:${WEEKDAY}, )?(?:${FIXED_HOLIDAY}|${calendarDay})(?: \((?:${FIXED_HOLIDAY}|(?:${WEEKDAY}, )?${calendarDay})\))?$`,
       "iu",
     ),
@@ -104,7 +108,8 @@ function compile() {
     /** A part of a notice that starts with its own day, as in "12/25 - Buses do not run." */
     label: /(?<!\S)(?=\d{1,2}\/\d{1,2} ?[-\u2013\u2014:] )/u,
     labelled: /^(\d{1,2})\/(\d{1,2}) ?[-\u2013\u2014:] ((?!\d)[^]*)$/u,
-    cityBullet: new RegExp(
+    cityBullet: new GatedPattern(
+      /^[\u2022*-] .* will not /iu,
       String.raw`^[\u2022*-] (?<services>[^.;:]{1,80}?) will not (?:be in service|operate|run) (?:on )?(?<days>${MONTH} \d{1,2}(?:, \d{4})?(?:,? (?:and|&) ${MONTH} \d{1,2}(?:, \d{4})?)?)\.?$`,
       "iu",
     ),
@@ -142,7 +147,8 @@ function compile() {
     /** A brand written as one word, which stands for the agency without its city. */
     brand: /(?<= )\p{Lu}\p{Ll}+\p{Lu}\p{L}*$/u,
     /** One heading over several days, each with its weekday, date and holiday. */
-    dayList: new RegExp(
+    dayList: new GatedPattern(
+      / closed .*on the following (?:day|date)/iu,
       String.raw`(?<subject>(?:[\p{L}&'-]+ ){1,5})will be closed(?: and no services? will (?:operate|run))? on the following (?:days?|dates)(?: in observance of [\p{L}' ]{1,40})?: (?<days>(?:(?:- )?${WEEKDAY}, ${MONTH} \d{1,2}(?:, \d{4})?(?: ?[-\u2013\u2014] ?| )${FIXED_HOLIDAY}(?:[ ,;]+|$))+)(?<rest>[^\r\n]*)`,
       "giu",
     ),
@@ -151,7 +157,8 @@ function compile() {
       "giu",
     ),
     /** Rows under this heading are the exceptions to the wording above it. */
-    exceptionList: new RegExp(
+    exceptionList: new GatedPattern(
+      / exceptions:/iu,
       String.raw`^(?<before>[^]*?)^(?:please )?(?:note )?the following holiday (?:service )?(?:schedule )?exceptions:[ \t]*\n(?<rows>(?:(?:[-*\u2022][ \t]*)?(?:${WEEKDAY},? )?${MONTH} \d{1,2}(?:st|nd|rd|th)?(?:, \d{4})? ?\| ?[^\n|]+(?:\n|$))+)`,
       "imu",
     ),
@@ -168,7 +175,8 @@ function compile() {
     postedRange: /^(\d{1,2}\/\d{1,2}\/\d{2}) ?[-\u2013\u2014] ?(\d{1,2}\/\d{1,2}\/\d{2})$/u,
     allOf: /^all (?<name>.+?) (?:services?|routes|buses)$/iu,
     /** A named holiday set off by a dash from its own weekday and date. */
-    dashedHoliday: new RegExp(
+    dashedHoliday: new GatedPattern(
+      / (?:eve|day) [-\u2013\u2014] /iu,
       String.raw`\b(?<holiday>${FIXED_HOLIDAY}) [-\u2013\u2014] (?=${WEEKDAY}, ${MONTH} \d)`,
       "giu",
     ),
@@ -179,7 +187,8 @@ function compile() {
     officesClosed:
       /(?<=\bthere (?:will be|is) no (?:(?:bus|transit|public) ){0,2}service),? and (?:(?:all|our|the) )?administrative offices (?:are|will be) closed(?=[.!]?$)/iu,
     /** Offices alone, checked against the agency's own name, on days they give or none. */
-    ownOffices: new RegExp(
+    ownOffices: new GatedPattern(
+      / (?:will be|are) closed\b/iu,
       String.raw`^(?:(?:all|the|our|its) ){0,2}(?<owner>(?:[\p{L}&'-]+ ){0,8}?)${offices}(?: and (?:the |our )?${offices})? (?:will be|are) closed(?: on ${statedDay}(?: and (?:on )?${statedDay})?)?$`,
       "iu",
     ),
@@ -194,7 +203,8 @@ function compile() {
     /** A heading over each route's hours on the day named before it. */
     hoursHeading: /^the (?:full )?(?:service )?schedule is as follows:$/iu,
     /** A row that only says when a route's buses run, and what follows its last trip. */
-    hoursRow: new RegExp(
+    hoursRow: new GatedPattern(
+      / will (?:operate|run|end) /iu,
       String.raw`^[\p{L}\p{N} ]{1,40} will (?:(?:operate|run) (?:until ${clock}|as scheduled)|end at ${clock})(?:, with the last (?<trips>.+))?$`,
       "iu",
     ),
@@ -206,30 +216,39 @@ function compile() {
     /** A title that only says what kind of notice this is. */
     plainTitle: /^(?:no|modified) service$/iu,
     /** Days that run together within one month. */
-    monthRange: new RegExp(
+    monthRange: new GatedPattern(
+      /\d ?[-\u2013] ?\d/u,
       String.raw`\b(?<month>${MONTH}) (?<first>\d{1,2}) ?[-\u2013] ?(?<last>\d{1,2})(?![\d/])`,
       "giu",
     ),
     /** The days a title's holidays span. */
-    titleSpan: new RegExp(
+    titleSpan: new GatedPattern(
+      /\d to /iu,
       String.raw` ${MONTH}\.? \d{1,2}, \d{4} to ${MONTH}\.? \d{1,2}, \d{4}$`,
       "iu",
     ),
-    numericDay: new RegExp(String.raw`\b${WEEKDAY},? \d{1,2}/\d{1,2}/(?:\d{4}|\d{2})\b`, "giu"),
+    numericDay: new GatedPattern(
+      / \d{1,2}\/\d/u,
+      String.raw`\b${WEEKDAY},? \d{1,2}/\d{1,2}/(?:\d{4}|\d{2})\b`,
+      "giu",
+    ),
     /** A caption of the last day a notice is posted for. */
     effectiveUntil: /^effective until (\d{1,2})\/(\d{1,2})\/(\d{4}|\d{2}):$/iu,
     /** A title that only says a holiday's service ends early. */
-    earlyTitle: new RegExp(
+    earlyTitle: new GatedPattern(
+      /\bearly service /iu,
       String.raw`^(?:${HOLIDAY} )?(?:half ?- ?day )?early service (?:termination|end(?:ing)?)$`,
       "iu",
     ),
     /** A line with only a weekday and its date, which heads the lines under it. */
-    dateHeading: new RegExp(
+    dateHeading: new GatedPattern(
+      /^(?:mon|tue|wed|thu|fri|sat|sun).* \d/iu,
       String.raw`^(?<weekday>${WEEKDAY}),? (?:(?<month>\d{1,2})/(?<day>\d{1,2})/(?<year>\d{4}|\d{2})|(?<named>${calendarDay})(?:, (?<holiday>${FIXED_HOLIDAY}|day before christmas))?):?$`,
       "iu",
     ),
     /** A line that heads the times of one holiday, as in "Christmas Eve Schedule - December 24". */
-    scheduleHeading: new RegExp(
+    scheduleHeading: new GatedPattern(
+      / (?:schedule|hours)\b.*\d/iu,
       String.raw`^(?<holiday>${FIXED_HOLIDAY}) (?:service )?(?:schedule|hours) ?[-\u2013\u2014:] ?(?<named>${calendarDay})$`,
       "iu",
     ),
@@ -244,7 +263,8 @@ function compile() {
     sectionOffice:
       /^(?:(?:all|our|the) )?(?:administrative )?offices? (?:(?:is|are|will be) )?closed(?: ?[-\u2013\u2014] ?(?:federal |state )?holiday)?$/iu,
     /** A line that heads the routes running, or not, on one day. */
-    routesHeading: new RegExp(
+    routesHeading: new GatedPattern(
+      /^routes \(/iu,
       String.raw`^routes \((?:in|not)\)(?: in)? service on (?<weekday>${WEEKDAY}),? (?<named>${calendarDay})$`,
       "iu",
     ),

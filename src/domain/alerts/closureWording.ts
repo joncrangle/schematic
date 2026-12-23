@@ -8,6 +8,7 @@ import {
   WEEKDAY,
   WEEKDAYS,
 } from "./datedSentences";
+import { GatedPattern } from "./gatedPattern";
 import { DAY } from "./publishedImpactPeriod";
 
 /** Built on first use, as module evaluation must stay cheap. */
@@ -26,23 +27,27 @@ function compile() {
   const desk = String.raw`(?:(?:the|our|all) )?(?:(?:customer (?:service|care)|administrati(?:ve|on)|business) (?:offices?|desks?|cent(?:er|re)s?|counters?)|${word}{0,4}(?:ticket (?:windows?|offices?|counters?|booths?)|transit offices?|booking (?:lines?|offices?)|call cent(?:er|re)s?))(?: at (?:${word}|\p{L}+(?= (?:and|will|are)\b)){1,3})?`;
   return {
     /** A holiday set off by a dash from its own weekday and date, which heads what follows it. */
-    dayLabel: new RegExp(
+    dayLabel: new GatedPattern(
+      /[-\u2013\u2014] ?\(?(?:mon|tue|wed|thu|fri|sat|sun)/iu,
       String.raw`(?:^|(?<=[.!] ))(?<first>${HOLIDAY})(?:,? (?:(?:and|&) )?(?<second>${HOLIDAY}))? ?[-\u2013\u2014] ?(?:\((?<weekday1>${WEEKDAY}),? (?<numeric1>${numericDay})(?:,? (?:(?:and|&) )?(?<numeric2>${numericDay}))?\)|\(?(?<weekday2>${WEEKDAY}),? (?<named>${calendarDay})\)?)(?<end>: ?|$)`,
       "giu",
     ),
     /** A holiday with its own weekday and date, before a colon or after one. */
-    colonLabel: new RegExp(
+    colonLabel: new GatedPattern(
+      /:/u,
       String.raw`^(?<holiday>${HOLIDAY})(?: \((?<beside>${WEEKDAY},? ${calendarDay})\) ?:|: (?<after>${WEEKDAY},? ${calendarDay}),) (?<rest>.+)$`,
       "iu",
     ),
     /** One day before a colon, as in "Friday, Dec. 25, 2026: Transit: No service". */
-    dayColon: new RegExp(
+    dayColon: new GatedPattern(
+      /: /u,
       String.raw`^(?<day>(?:${WEEKDAY},? )?${calendarDay}): (?:transit: )?(?<rest>[^:]+)$`,
       "iu",
     ),
     ownDate: new RegExp(String.raw`\b(?:${MONTH} \d|${HOLIDAY}\b|\d{1,2}/\d)`, "iu"),
     /** Days without service, each on its own bullet. */
-    bulletedLoss: new RegExp(
+    bulletedLoss: new GatedPattern(
+      /\bservices? on ?:/iu,
       String.raw`(?<loss>(?<![\p{L}\d] )${noService}) on ?:\s*(?<days>(?:[-*\u2022]\s*${WEEKDAY},? ${calendarDay}(?: \(${HOLIDAY}\))?(?:\s+|$))+)`,
       "giu",
     ),
@@ -51,7 +56,8 @@ function compile() {
       "giu",
     ),
     /** Several days joined to one loss, where a month may cover more than one of them. */
-    listedLoss: new RegExp(
+    listedLoss: new GatedPattern(
+      /^(?:there|no) .*\bservices? on [a-z]/iu,
       String.raw`^(?<loss>${noService}) on (?<days>${monthDay}(?:(?:,? (?:and |& |or )(?:on )?|, )(?:${monthDay}|\d{4}|\d{1,2}${ordinal})(?!\d))+)(?: in (?:observance|observation) of (?:the )?${HOLIDAY}(?: holidays?)?)?(?<end>[.!]?)$`,
       "iu",
     ),
@@ -62,22 +68,26 @@ function compile() {
     /** A year's closed days, under a heading that says no service runs on them. */
     closingCalendar:
       /^(?:\d{4} )?holiday clos(?:ings|ures)\b(?<about>[^\n.]{0,40})\bno (?:(?:bus|transit|public) ){0,2}service:?$/iu,
-    closingRow: new RegExp(
+    closingRow: new GatedPattern(
+      /\d\/\d/u,
       String.raw`^[\p{L}.,&' ]+ (?<first>\d{1,2}/\d{1,2}/\d{2}(?:\d{2})?)(?: (?:and|&) (?<second>\d{1,2}/\d{1,2}/\d{2}(?:\d{2})?))?$`,
       "iu",
     ),
     /** A sentence that stops all service on the days in the table under it. */
     closedDaysTable:
       /^(?:(?:all|transit|public) ){0,2}services? will not be (?:provided|available) on (?:the )?holidays listed (?:on|in) the table below:?$/iu,
-    tableRow: new RegExp(
+    tableRow: new GatedPattern(
+      /, \d{4}$/u,
       String.raw`^(?<holiday>${HOLIDAY})(?<observed> \(observed\))? (?<weekday>${WEEKDAY}), (?<date>${MONTH} \d{1,2}, \d{4})$`,
       "iu",
     ),
-    closedRow: new RegExp(
+    closedRow: new GatedPattern(
+      / no service$/iu,
       String.raw`^(?<numeric>\d{2}/\d{2}/\d{4}) (?<holiday>${HOLIDAY}) [-\u2013] no service$`,
       "iu",
     ),
-    standingList: new RegExp(
+    standingList: new GatedPattern(
+      / not (?:operate|run|provide services?) on /iu,
       String.raw`^(?:holiday schedules?: )?(?<subject>.{1,60}?) (?:does|do|will) not (?:operate|run|provide services?) on (?:(?:these|the following|\p{L}{3,6}) holidays(?: (?:each|every) year)?: )?(?<list>[\p{L}\d' ,&-]+)$`,
       "iu",
     ),
@@ -85,11 +95,13 @@ function compile() {
     closedDates:
       /^(?<subject>.{1,60}?) will be closed (?:on )?the following (?:dates|days|holidays):?$/iu,
     closedHoliday: /^(?<holiday>[\p{L}\d' ]+?) ?[-\u2013:] ?closed\.?$/iu,
-    earlyHoliday: new RegExp(
+    earlyHoliday: new GatedPattern(
+      / then closed for the rest /iu,
       String.raw`^(?<holiday>[\p{L}\d' ]+?) ?[-\u2013:] ?service will (?:run|operate) from ${clock} (?:to|until) ${clock}\. then closed for the rest of the day\.?$`,
       "iu",
     ),
-    lossExcept: new RegExp(
+    lossExcept: new GatedPattern(
+      /: no service except /iu,
       String.raw`^(?<days>${exceptDay}(?:,? (?:and|&) ${exceptDay})?): no service except (?:routes? )?(?<kept>\d{1,4}[a-z]?(?:(?:, |,? (?:and|&) )\d{1,4}[a-z]?)*)$`,
       "iu",
     ),
@@ -98,12 +110,14 @@ function compile() {
       "giu",
     ),
     /** Offices, ticket windows and phone lines alone, which close without their buses. */
-    desks: new RegExp(
+    desks: new GatedPattern(
+      / will be closed\b/iu,
       String.raw`^(?:on ${day}, )?${desk}(?:,? (?:and )?${desk}){0,3} will be closed(?: (?:on )?${day}(?:,? (?:(?:and|&) )?(?:on )?${day}){0,4})?(?:,? so [\p{L}, -]{1,60} will not be available for purchase)?$`,
       "iu",
     ),
     /** Advice, page furniture and moved stops, which state nothing about a closed day. */
-    advice: new RegExp(
+    advice: new GatedPattern(
+      /trip|early closure|vanpools|questions|appeared first|patience|alerts|dialysis|noted above|own schedules|routes: \(all\)|our staff|we hope|upcoming holidays|holiday hours|fare-free|we wish|wishes|as follows|office hours|more information|hiring|all other holidays|holiday falls|relocating/iu,
       [
         String.raw`plan your trip`,
         String.raw`view (?:the )?early closure schedule`,
@@ -140,7 +154,8 @@ function compile() {
       "iu",
     ),
     /** An opening line that only says which holiday changes follow. */
-    announcement: new RegExp(
+    announcement: new GatedPattern(
+      / following | in celebration of | announces /iu,
       [
         String.raw`^please be advised of the following changes to (?<subject1>.+?) services? during the holiday season:?$`,
         String.raw`^(?:(?:please be advised that,? )?due to (?:the )?(?:holiday season|christmas and new year'?s holidays),? )?(?:the )?(?<subject3>.+?) will (?:be operating on|operate on|observe) the following (?:service )?schedule(?: for the (?:christmas|new year's|thanksgiving) holiday)?:$`,
@@ -150,7 +165,8 @@ function compile() {
       "iu",
     ),
     /** The days one agency's own schedule covers, each of them named. */
-    operatingDays: new RegExp(
+    operatingDays: new GatedPattern(
+      / will operate an? .*schedule on /iu,
       String.raw`^(?:${MONTH} [\d ,\u2013-]+ )?(?<subject>.+?) will operate an? (?:\p{L}+ ){1,4}schedule on ${monthDay}(?:(?:,? and |, )(?:${monthDay}|\d{1,2}))+$`,
       "iu",
     ),
@@ -158,7 +174,8 @@ function compile() {
     operatingEves:
       /^christmas eve and new year'?s eve (?<subject>.+?) will be on an? (?:reduced|modified|limited) schedule$/iu,
     /** One day whose service ends early, and the last buses and pickups listed after it. */
-    earlyDay: new RegExp(
+    earlyDay: new GatedPattern(
+      / service (?:ends|will end) early$/iu,
       String.raw`^(?:holiday service hours: )?(?:on )?(?:${WEEKDAY},? )?${calendarDay},? service (?:ends|will end) early$`,
       "iu",
     ),
@@ -168,7 +185,8 @@ function compile() {
     operatingDetail:
       /^(?:- ?)?(?:we will be running the same hours as (?:mon|tues|wednes|thurs|fri|satur|sun)day(?:\.? we will be in operation from [\d:]+ ?[ap]\.?m\.? (?:until|to) [\d:]+ ?[ap]\.?m)?|there will be no [\p{L}\d]{1,4} service either day|routes operating: [\p{L}\d]{1,4}(?:(?:, and |,? and |, )[\p{L}\d]{1,4})*|bus service begins at [\d:]+ ?[ap]\.?m|last trips depart at [\d:]+ ?[ap]\.?m|paratransit service will operate during the same operating hours)$/iu,
     /** A sentence that opens with the one day it is about. */
-    dayLead: new RegExp(
+    dayLead: new GatedPattern(
+      /^on .*\d/iu,
       String.raw`^on (?:(?<holiday>${HOLIDAY}), )?(?<day>(?:${WEEKDAY}, )?${calendarDay}), (?<rest>.+)$`,
       "iu",
     ),
@@ -232,7 +250,7 @@ export function withoutDayLabels(text: string): string {
     .replace(/[\u2018\u2019]/gu, "'")
     .split(/\r?\n/u)
     .flatMap((line) => {
-      const labels = [...line.matchAll(dayLabel)].flatMap((match) => {
+      const labels = dayLabel.matchAll(line).flatMap((match) => {
         const { first, second, weekday1, numeric1, numeric2, weekday2, named, end } = match.groups!;
         const days = named
           ? !second && isHolidaysOwn(named, first!) && `${weekday2}, ${named}`
@@ -358,19 +376,26 @@ function compilePlain() {
     /** "No service 12/25", which gives the day without a year. */
     shortLoss:
       /^(?<loss>no (?:\p{L}+ ){0,2}service) (?:on )?(?<month>\d{1,2})\/(?<date>\d{1,2})(?=[.!]?$)/iu,
-    dueTo: new RegExp(
+    dueTo: new GatedPattern(
+      /^on .* due to /iu,
       String.raw`^(?<day>on (?:${WEEKDAY}, )?${day}),? due to (?:the )?(?:christmas|new year'?s)(?: day)?(?: holidays?)? ?, `,
       "iu",
     ),
-    weekdayFirst: new RegExp(
+    weekdayFirst: new GatedPattern(
+      /, \d{1,2}\/\d/u,
       String.raw`(?<weekday>\b${WEEKDAY}), (?<holiday>${FIXED_HOLIDAY}), (?=\d{1,2}/\d{1,2}/\d{2})`,
       "iu",
     ),
-    officesToo: new RegExp(
+    officesToo: new GatedPattern(
+      / offices are closed and /iu,
       String.raw`^(?<day>on (?:${WEEKDAY}, )?${day}), offices are closed and (?=buses will not run\b)`,
       "iu",
     ),
-    serviceFrom: new RegExp(String.raw`^regular service from (?<day>${day}) on(?=[.!]?$)`, "iu"),
+    serviceFrom: new GatedPattern(
+      /^regular service from /iu,
+      String.raw`^regular service from (?<day>${day}) on(?=[.!]?$)`,
+      "iu",
+    ),
   };
 }
 let compiledPlain: ReturnType<typeof compilePlain> | undefined;
@@ -656,7 +681,8 @@ function compileLists() {
     holidayHeading:
       /^(?:(?<subject>.{1,60}?) )??(?<what>(?:(?:bus|transit) )?services?) (?:(?:is|are|will be) not (?:provided|available|offered)|will not be (?:provided|available|offered)|(?:(?:is|are|will be) )?closed?)(?: on)?(?: the day of)? (?:the following|these) holidays:$|^(?<operator>.{1,60}?) (?:does|do|will) not (?:operate|run) on(?: (?:the following|these) holidays)? ?[-\u2013\u2014:]$/iu,
     /** An opening remark on the days service usually runs, which holidays are the exceptions to. */
-    usualHours: new RegExp(
+    usualHours: new GatedPattern(
+      / runs |^please refer to /iu,
       String.raw`^(?:[\p{L}&' -]{1,60} runs ${WEEKDAY} (?:through|to) ${WEEKDAY}(?: with modified weekend service)?|please refer to the maps and schedules page for the exact hours of service on each route)$`,
       "iu",
     ),
@@ -694,11 +720,13 @@ function compileDayList() {
   const noService = String.raw`(?:there (?:will be|is) )?no (?:[\p{L}&'-]+,? ){0,6}services?`;
   return {
     /** Days before a colon, which head the loss after it. A title must confirm numeric ones. */
-    heading: new RegExp(
+    heading: new GatedPattern(
+      /: (?:there|no) /iu,
       String.raw`^(?!\d{1,2}/)(?<days>${dayList}): (?<loss>${noService})(?=[.!]?$)`,
       "iu",
     ),
-    list: new RegExp(
+    list: new GatedPattern(
+      /(?:\bservices?|\bclosed|\boperat(?:e|ing)|\brun(?:ning)?)\b.*\d/iu,
       String.raw`^(?:as a reminder, |in observance of (?:the )?(?:${holiday}|holidays?)(?: holiday)?, )?(?<loss>${noService}|[^.;:()\d]{1,80}? (?:closed|will not (?:be )?(?:operate|run|operating|running)))(?: \(no (?<services>[^()]{1,100}) services?\))?(?: on|:)?(?: (?<weekly>${WEEKDAY})s (?:and|or))?(?<from> from)? (?<days>${dayList})(?:,? (?:per the holiday schedule|(?:for|in observance of) the holidays?))?[.!]?$`,
       "iu",
     ),
@@ -1071,12 +1099,14 @@ function compileJoined() {
   const day = observed((_, words) => words);
   const dated = String.raw`${WEEKDAY},? ${MONTH} \d{1,2}${ordinal}, \d{4}`;
   return {
-    scheduleRow: new RegExp(
+    scheduleRow: new GatedPattern(
+      /, (?:closed|service ends at )/iu,
       String.raw`^(?<day>${WEEKDAY}, ${named}), (?:closed|(?<ends>service ends at \d{1,2}(?::\d{2})? ?[ap]\.?m))\.?$`,
       "iu",
     ),
     /** Holidays with their dates, then one sentence that stops service on all of them. */
-    theseDays: new RegExp(
+    theseDays: new GatedPattern(
+      / no service on these /iu,
       String.raw`^(?<list>${day}(?:(?:,? and |, )${day}){1,3})\. there will be no service on these (?<count>two|three|four) days[.!]?$`,
       "iu",
     ),
@@ -1084,16 +1114,22 @@ function compileJoined() {
       observed((name, words) => `(?<${name}>${words})`),
       "giu",
     ),
-    twoDays: new RegExp(
+    twoDays: new GatedPattern(
+      / no service for transit /iu,
       String.raw`^(?<first>${dated}) and (?<second>${dated}),? there will be no service for transit or handydart(?:, as it is a stat(?:utory)? holiday)?[.!]?$`,
       "iu",
     ),
-    dayRow: new RegExp(
+    dayRow: new GatedPattern(
+      / no service$/iu,
       String.raw`^(?<month>${MONTH}) (?<from>\d{1,2})${ordinal}(?: ?[-\u2013] ?(?<to>\d{1,2})${ordinal})? no service$`,
       "iu",
     ),
     partRow: /^no (?:(?!service\b)[\p{L}-]+)(?: or (?!service\b)[\p{L}-]+){0,3}$/iu,
-    singleDay: new RegExp(String.raw`^(?<day>${named}) ?, .*\bservice only\b`, "iu"),
+    singleDay: new GatedPattern(
+      / service only\b/iu,
+      String.raw`^(?<day>${named}) ?, .*\bservice only\b`,
+      "iu",
+    ),
   };
 }
 let compiledJoined: ReturnType<typeof compileJoined> | undefined;
@@ -1168,7 +1204,8 @@ function compileSuspension() {
   const collection = String.raw`(?:residential |commercial |curbside )*(?:garbage|trash|refuse|recycling|yard waste|solid waste)(?:(?: and |, )(?:garbage|trash|refuse|recycling|yard waste))* (?:collection|pickup)`;
   return {
     /** Holidays, each with its date, on which an agency stops everything it runs. */
-    suspendedDays: new RegExp(
+    suspendedDays: new GatedPattern(
+      / suspend(?:ing)? all /iu,
       String.raw`^(?:as part of ${words}, )?(?<subject>${words}) (?:will suspend|will be suspending|is suspending) all (?<what>(?:(?:bus|transit|public) ){0,2})services?(?:,? including ${words},?)? on (?<days>${day}(?:(?:,? (?:and|&) |, )(?:on )?${day}){0,5})(?:,? (?:to allow|so that|so) ${words})?$`,
       "iu",
     ),
@@ -1176,7 +1213,8 @@ function compileSuspension() {
       String.raw`(?<holiday>${HOLIDAY})(?: \(|,? )(?<date>${date})\)?`,
       "giu",
     ),
-    wasteCollection: new RegExp(
+    wasteCollection: new GatedPattern(
+      / (?:collection|pickup) will /iu,
       String.raw`^${collection} will (?:continue|remain|operate|run) on (?:its|the|a) (?:normal|regular) schedule(?: during the holiday season)?(?:,? including [^.;:]+)?$`,
       "iu",
     ),
@@ -1296,10 +1334,11 @@ export function withDatedWeekdays(text: string, now: number, country: string | u
   });
 }
 
-let compiledNext: { readonly nextWeekdays: RegExp } | undefined;
+let compiledNext: { readonly nextWeekdays: GatedPattern } | undefined;
 const nextWording = () =>
   (compiledNext ??= {
-    nextWeekdays: new RegExp(
+    nextWeekdays: new GatedPattern(
+      / and .* closed .*(?:mon|tue|wed|thu|fri|sat|sun)/iu,
       String.raw`(?<head>\bon (?<holiday>${FIXED_HOLIDAY}),? and (?:we|[\p{L}&'-]+) (?:will be|are) closed )(?:(?:both|on) )?(?<first>${WEEKDAY})(?: (?:and|&) (?<second>${WEEKDAY}))?(?=[.!]|$)`,
       "gimu",
     ),
