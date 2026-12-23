@@ -1,0 +1,277 @@
+{
+  "id": "ucat",
+  "name": "Ulster County Area Transit",
+  "shortName": "UCAT",
+  "serviceArea": "Ulster County, New York",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ny"
+  },
+  "bounds": [
+    {
+      "minLat": 41.885,
+      "maxLat": 41.99,
+      "minLon": -74.07,
+      "maxLon": -73.955
+    },
+    {
+      "minLat": 41.955,
+      "maxLat": 42.095,
+      "minLon": -74.01,
+      "maxLon": -73.93
+    },
+    {
+      "minLat": 41.975,
+      "maxLat": 42.065,
+      "minLon": -74.14,
+      "maxLon": -74.085
+    },
+    {
+      "minLat": 41.99,
+      "maxLat": 42.16,
+      "minLon": -74.52,
+      "maxLon": -74.245
+    },
+    {
+      "minLat": 41.705,
+      "maxLat": 41.87,
+      "minLon": -74.41,
+      "maxLon": -74.19
+    },
+    {
+      "minLat": 41.82,
+      "maxLat": 41.872,
+      "minLon": -74.16,
+      "maxLon": -74.1
+    },
+    {
+      "minLat": 41.73,
+      "maxLat": 41.77,
+      "minLon": -74.1,
+      "maxLon": -74.025
+    },
+    {
+      "minLat": 41.825,
+      "maxLat": 41.86,
+      "minLon": -74.095,
+      "maxLon": -74.055
+    },
+    {
+      "minLat": 41.51,
+      "maxLat": 41.68,
+      "minLon": -74.2,
+      "maxLon": -74.06
+    },
+    {
+      "minLat": 41.703,
+      "maxLat": 41.745,
+      "minLon": -73.97,
+      "maxLon": -73.955
+    },
+    {
+      "minLat": 41.703,
+      "maxLat": 41.71,
+      "minLon": -73.942,
+      "maxLon": -73.927
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Kingston Plaza",
+      "lat": 41.936,
+      "lon": -74.016
+    },
+    {
+      "name": "New Paltz",
+      "lat": 41.747,
+      "lon": -74.082
+    },
+    {
+      "name": "Saugerties",
+      "lat": 42.077,
+      "lon": -73.954
+    },
+    {
+      "name": "Ellenville",
+      "lat": 41.716,
+      "lon": -74.392
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "routeShortNames": {
+    "3844": "CL",
+    "3845": "E",
+    "3846": "KPL",
+    "3847": "KS",
+    "3848": "Mall",
+    "3849": "NPL",
+    "3850": "R",
+    "3851": "UPL",
+    "3852": "W",
+    "3853": "X",
+    "3854": "Z",
+    "4065": "E",
+    "4066": "KS",
+    "4067": "UPL",
+    "4068": "CL",
+    "4069": "KPL",
+    "4070": "R",
+    "4071": "W",
+    "4072": "X",
+    "4073": "Z",
+    "11935": "Red",
+    "11936": "Blue",
+    "11937": "Yellow",
+    "12162": "Mall",
+    "12248": "Mall",
+    "12249": "Blue",
+    "12251": "Yellow",
+    "12252": "CL",
+    "12283": "T",
+    "12327": "Belleayre",
+    "12337": "Mountain",
+    "12338": "River",
+    "12339": "Ridge",
+    "12489": "Fair",
+    "12491": "Special",
+    "12824": "Ridge",
+    "12918": "PEL",
+    "12936": "2S",
+    "12949": "7",
+    "12963": "6",
+    "13138": "NPL"
+  },
+  "attribution": {
+    "name": "Ulster County Area Transit (Ulster County), data via Peak Transit",
+    "url": "https://ucat.ulstercountyny.gov/",
+    "license": "Published without registration or explicit reuse terms. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "UCAT GTFS",
+        "url": "https://data.peaktransit.com/staticgtfs/72/gtfs.zip",
+        "cacheFileName": "ucat-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#595959",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://data.peaktransit.com/gtfsrt/72/VehiclePosition.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://data.peaktransit.com/gtfsrt/72/TripUpdate.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "rss",
+      "url": "https://ucat.ulstercountyny.gov/feed/",
+      "descriptionField": "content:encoded",
+      "expiryPolicy": "feed-presence",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 900
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://ucat.ulstercountyny.gov/",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "noticeBlocks": {
+        "block": ".cff-item",
+        "body": ".cff-post-text",
+        "wholePage": true
+      },
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["KPL", "KS", "E", "UPL", "Z", "X", "BLUE", "YEL"],
+    "routeLineMap": {
+      "3846": "KPL",
+      "4069": "KPL",
+      "3847": "KS",
+      "4066": "KS",
+      "3845": "E",
+      "4065": "E",
+      "3851": "UPL",
+      "4067": "UPL",
+      "3854": "Z",
+      "4073": "Z",
+      "3853": "X",
+      "4072": "X",
+      "12249": "BLUE",
+      "11936": "BLUE",
+      "12251": "YEL",
+      "11937": "YEL"
+    },
+    "rules": [
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": ["\\bservice will end early\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textIncludes": ["detour", "delay"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(?:will not be (?:running|operating)|will not (?:run|operate)|not running|no service|cancell?ed|suspended|end(?:ing)? early)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "popularSurfaceRoutes": ["3846", "3847", "3845", "3851", "3854", "12249", "12251", "3853"]
+}
