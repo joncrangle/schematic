@@ -1,0 +1,193 @@
+{
+  "id": "rabbittransit",
+  "name": "rabbittransit",
+  "shortName": "rabbittransit",
+  "serviceArea": "York, Hanover and Adams County, Pennsylvania",
+  "brandColor": "#C8102E",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "pa"
+  },
+  "bounds": [
+    {
+      "minLat": 39.785,
+      "maxLat": 40.015,
+      "minLon": -77.0,
+      "maxLon": -76.64
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "York Transfer Center",
+      "lat": 39.96,
+      "lon": -76.732
+    }
+  ],
+  "popularSurfaceRoutes": ["100", "101", "200", "300", "501", "800", "1000", "1600", "8300"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "routeShortNames": {
+    "100": "1W",
+    "101": "1E",
+    "200": "2N",
+    "300": "3N",
+    "400": "4E",
+    "500": "5W",
+    "501": "5E",
+    "600": "6N",
+    "800": "8S",
+    "900": "9S",
+    "1000": "10S",
+    "1200": "12",
+    "1300": "13",
+    "1600": "16",
+    "2000": "20N",
+    "2001": "20S",
+    "2200": "22N",
+    "3200": "32",
+    "3300": "33",
+    "7000": "LL2",
+    "7001": "LL1",
+    "7100": "BL",
+    "7200": "GL",
+    "7500": "15N",
+    "7999": "GHC",
+    "8300": "83N",
+    "8500": "83S"
+  },
+  "attribution": {
+    "name": "rabbittransit (Susquehanna Regional Transportation Authority)",
+    "url": "https://www.rabbittransit.org/",
+    "license": "Route and schedule data: rabbittransit, via its public GTFS and GTFS-Realtime feeds. No explicit terms for reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "rabbittransit GTFS",
+        "url": "https://realtime.rabbittransit.org/InfoPoint/GTFS-Zip.ashx",
+        "cacheFileName": "rabbittransit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#C8102E",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://realtime.rabbittransit.org/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://realtime.rabbittransit.org/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://realtime.rabbittransit.org/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["100", "101", "200", "300", "501", "800", "1000", "1600", "8300"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['\u2019]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
