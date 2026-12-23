@@ -1775,6 +1775,11 @@ export const AlertInterpretationRuleSchema = Schema.Struct({
      * reader's notices, whose update time is the time of the read.
      */
     wholeServiceStopTimezone: Schema.optional(TimeZoneSchema),
+    /**
+     * Matches a notice whose every sentence is plainly this and nothing that may be lost service.
+     * For agencies whose other notices all rate severe.
+     */
+    plainImpact: Schema.optional(Schema.Literals(["harmless", "delay", "detour"])),
   }),
   result: Schema.Struct({
     kind: AlertKindSchema,
@@ -1789,6 +1794,7 @@ export const AlertInterpretationRuleSchema = Schema.Struct({
       (effects?.length ?? 0) > 0 ||
       sourceField !== undefined ||
       rule.match.wholeServiceStopTimezone !== undefined ||
+      rule.match.plainImpact !== undefined ||
       (textIncludes?.length ?? 0) > 0 ||
       (titleIncludes?.length ?? 0) > 0 ||
       (textPatterns?.length ?? 0) > 0;
@@ -1828,7 +1834,7 @@ export const AlertInterpretationConfigSchema = Schema.Struct({
   /** Published route names used only when an alert carries no explicit route scope, on any transport. */
   routeNames: Schema.optional(Schema.Record(NonBlankStringSchema, NonEmptyStringArraySchema)),
   rules: Schema.optional(Schema.Array(AlertInterpretationRuleSchema)),
-  /** No wording, effect or platform reading rates this agency's notices lower. */
+  /** Only a `plainImpact` rule rates this agency's notices lower. */
   minimumSeverity: Schema.optional(Schema.Literal("severe")),
   /**
    * Exact texts of permanent rider reminders. A notice saying only one of them, with no
