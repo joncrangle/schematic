@@ -358,6 +358,11 @@ board. Entries aren't split per stop, which would cost one cache call per
 platform. Partial reads and feeds that need the static timetable or stop-code
 aliases skip the cache.
 
+The entry stays for five minutes. After 12 seconds it no longer counts as
+fresh, but a Worker instance whose own read is refused lists it, marked stale,
+because a new instance has no earlier read in memory. A kept call is
+dropped once its time passes, even where the feed has a departure grace.
+
 ## JSON departure boards
 
 `station_departures` reads an agency JSON endpoint. Its URL or body template
