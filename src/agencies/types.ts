@@ -1418,8 +1418,15 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     projectTag: Schema.Int,
     /** Zone of the minute-only `Created` clock on each document. */
     timeZone: TimeZoneSchema,
-    /** Static route id to the published route name that the position endpoint is queried by. */
+    /** The host's route `No` to the published name that the position endpoint is queried by. */
     routeNames: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+    /** `No` to static route id where they differ. Several numbers may share one static route. */
+    routeIds: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
+    /**
+     * Static stop id to platform tag, for a host whose tags are not the static stop ids. Only
+     * listed stops have a board, and the host's trip tags then name no static trip.
+     */
+    stopTags: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,
