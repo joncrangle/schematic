@@ -1,0 +1,821 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 760,
+  "lines": [
+    {
+      "id": "5",
+      "name": "Big Bear Route 5",
+      "color": "#F3630F",
+      "points": [
+        {
+          "x": 1100,
+          "y": 280
+        },
+        {
+          "x": 1040,
+          "y": 340
+        },
+        {
+          "x": 1040,
+          "y": 440
+        },
+        {
+          "x": 900,
+          "y": 440
+        },
+        {
+          "x": 860,
+          "y": 480
+        },
+        {
+          "x": 700,
+          "y": 480
+        },
+        {
+          "x": 520,
+          "y": 660
+        },
+        {
+          "x": 320,
+          "y": 660
+        },
+        {
+          "x": 200,
+          "y": 660
+        },
+        {
+          "x": 80,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "RIM Route 6",
+      "color": "#32619B",
+      "points": [
+        {
+          "x": 600,
+          "y": 240
+        },
+        {
+          "x": 520,
+          "y": 320
+        },
+        {
+          "x": 320,
+          "y": 320
+        },
+        {
+          "x": 260,
+          "y": 380
+        },
+        {
+          "x": 260,
+          "y": 600
+        },
+        {
+          "x": 320,
+          "y": 660
+        },
+        {
+          "x": 200,
+          "y": 660
+        },
+        {
+          "x": 80,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "RIM Route 4",
+      "color": "#589446",
+      "points": [
+        {
+          "x": 820,
+          "y": 480
+        },
+        {
+          "x": 700,
+          "y": 480
+        },
+        {
+          "x": 600,
+          "y": 380
+        },
+        {
+          "x": 460,
+          "y": 380
+        },
+        {
+          "x": 520,
+          "y": 320
+        },
+        {
+          "x": 600,
+          "y": 240
+        },
+        {
+          "x": 720,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "RIM Route 2",
+      "color": "#F2662F",
+      "points": [
+        {
+          "x": 720,
+          "y": 120
+        },
+        {
+          "x": 600,
+          "y": 240
+        },
+        {
+          "x": 520,
+          "y": 320
+        },
+        {
+          "x": 460,
+          "y": 380
+        },
+        {
+          "x": 380,
+          "y": 380
+        },
+        {
+          "x": 320,
+          "y": 320
+        },
+        {
+          "x": 260,
+          "y": 380
+        },
+        {
+          "x": 140,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "Gold",
+      "name": "Gold Line",
+      "color": "#D2BE43",
+      "points": [
+        {
+          "x": 1040,
+          "y": 560
+        },
+        {
+          "x": 1040,
+          "y": 440
+        },
+        {
+          "x": 1080,
+          "y": 440
+        },
+        {
+          "x": 1160,
+          "y": 360
+        },
+        {
+          "x": 1320,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "Red",
+      "name": "Red Line",
+      "color": "#B22124",
+      "points": [
+        {
+          "x": 1040,
+          "y": 440
+        },
+        {
+          "x": 1080,
+          "y": 440
+        },
+        {
+          "x": 1160,
+          "y": 360
+        },
+        {
+          "x": 1240,
+          "y": 360
+        },
+        {
+          "x": 1320,
+          "y": 440
+        },
+        {
+          "x": 1320,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "Blue",
+      "name": "Blue Line",
+      "color": "#334EA1",
+      "points": [
+        {
+          "x": 1160,
+          "y": 360
+        },
+        {
+          "x": 1160,
+          "y": 440
+        },
+        {
+          "x": 1040,
+          "y": 440
+        },
+        {
+          "x": 940,
+          "y": 540
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "sb-transit-center",
+      "name": "SB Transit Center",
+      "x": 80,
+      "y": 660,
+      "lines": ["5", "6"],
+      "label": {
+        "x": 80,
+        "y": 695,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "santa-fe-depot",
+      "name": "Santa Fe Depot",
+      "x": 200,
+      "y": 660,
+      "lines": ["5", "6"],
+      "label": {
+        "x": 200,
+        "y": 632,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "st-bernardine",
+      "name": "St. Bernardine",
+      "x": 320,
+      "y": 660,
+      "lines": ["5", "6"],
+      "label": {
+        "x": 320,
+        "y": 695,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "voe",
+      "name": "Valley of Enchantment",
+      "x": 140,
+      "y": 260,
+      "lines": ["2"],
+      "label": {
+        "x": 140,
+        "y": 232,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "top-town",
+      "name": "Top Town Crestline",
+      "x": 260,
+      "y": 380,
+      "lines": ["2", "6"],
+      "label": {
+        "x": 235,
+        "y": 386,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lake-gregory",
+      "name": "Lake & Lake Gregory",
+      "x": 320,
+      "y": 320,
+      "lines": ["2", "6"],
+      "label": {
+        "x": 320,
+        "y": 290,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "blue-jay",
+      "name": "Blue Jay",
+      "x": 520,
+      "y": 320,
+      "lines": ["2", "4"],
+      "label": {
+        "x": 545,
+        "y": 336,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "arrowhead-village",
+      "name": "Arrowhead Village",
+      "x": 600,
+      "y": 240,
+      "lines": ["2", "4", "6"],
+      "label": {
+        "x": 575,
+        "y": 236,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mountains-hospital",
+      "name": "Mountains Community Hospital",
+      "x": 720,
+      "y": 120,
+      "lines": ["2", "4"],
+      "label": {
+        "x": 720,
+        "y": 92,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "rim-high-school",
+      "name": "Rim High School",
+      "x": 460,
+      "y": 380,
+      "lines": ["2", "4"],
+      "label": {
+        "x": 460,
+        "y": 415,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "running-springs",
+      "name": "Running Springs",
+      "x": 700,
+      "y": 480,
+      "lines": ["4", "5"],
+      "label": {
+        "x": 718,
+        "y": 515,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "arrowbear",
+      "name": "Arrowbear Lake",
+      "x": 820,
+      "y": 480,
+      "lines": ["4"],
+      "label": {
+        "x": 820,
+        "y": 452,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "big-bear-village",
+      "name": "Big Bear Village",
+      "x": 1040,
+      "y": 440,
+      "lines": ["5", "Red", "Blue", "Gold"],
+      "label": {
+        "x": 1010,
+        "y": 415,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "community-garden",
+      "name": "Community Garden",
+      "x": 1100,
+      "y": 280,
+      "lines": ["5"],
+      "label": {
+        "x": 1100,
+        "y": 250,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "big-bear-vons",
+      "name": "Vons",
+      "x": 1160,
+      "y": 360,
+      "lines": ["Red", "Blue", "Gold"],
+      "label": {
+        "x": 1138,
+        "y": 348,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "paradise-way",
+      "name": "Paradise Way",
+      "x": 1320,
+      "y": 200,
+      "lines": ["Gold"],
+      "label": {
+        "x": 1320,
+        "y": 172,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sugarloaf",
+      "name": "Oak Lane",
+      "x": 1320,
+      "y": 540,
+      "lines": ["Red"],
+      "label": {
+        "x": 1320,
+        "y": 575,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "willow-landing",
+      "name": "Willow Landing",
+      "x": 940,
+      "y": 540,
+      "lines": ["Blue"],
+      "label": {
+        "x": 915,
+        "y": 546,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mountain-meadows",
+      "name": "Mountain Meadows",
+      "x": 1040,
+      "y": 560,
+      "lines": ["Gold"],
+      "label": {
+        "x": 1040,
+        "y": 595,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "2": [
+      "voe",
+      "top-town",
+      "lake-gregory",
+      "rim-high-school",
+      "blue-jay",
+      "arrowhead-village",
+      "mountains-hospital"
+    ],
+    "4": [
+      "arrowbear",
+      "running-springs",
+      "rim-high-school",
+      "blue-jay",
+      "arrowhead-village",
+      "mountains-hospital"
+    ],
+    "5": [
+      "community-garden",
+      "big-bear-village",
+      "running-springs",
+      "st-bernardine",
+      "santa-fe-depot",
+      "sb-transit-center"
+    ],
+    "6": [
+      "arrowhead-village",
+      "lake-gregory",
+      "top-town",
+      "st-bernardine",
+      "santa-fe-depot",
+      "sb-transit-center"
+    ],
+    "Red": ["big-bear-village", "big-bear-vons", "sugarloaf"],
+    "Blue": ["big-bear-vons", "big-bear-village", "willow-landing"],
+    "Gold": ["mountain-meadows", "big-bear-village", "big-bear-vons", "paradise-way"]
+  },
+  "stationAliases": {
+    "id:9274856": "sb-transit-center",
+    "id:9283591": "santa-fe-depot",
+    "id:9283356": "st-bernardine",
+    "id:9289528": "voe",
+    "id:9283088": "top-town",
+    "id:9283047": "lake-gregory",
+    "id:9283895": "blue-jay",
+    "id:9290648": "blue-jay",
+    "id:9284942": "arrowhead-village",
+    "id:9272305": "mountains-hospital",
+    "id:9289535": "rim-high-school",
+    "id:9272308": "running-springs",
+    "id:9284945": "arrowbear",
+    "id:9279416": "big-bear-village",
+    "id:9329895": "big-bear-village",
+    "id:9329894": "big-bear-village",
+    "id:9280232": "big-bear-village",
+    "id:12523555": "community-garden",
+    "id:12773254": "big-bear-vons",
+    "id:9284228": "big-bear-vons",
+    "id:12609103": "big-bear-vons",
+    "id:9281450": "paradise-way",
+    "id:9284164": "sugarloaf",
+    "id:9280055": "willow-landing",
+    "id:9284476": "mountain-meadows"
+  },
+  "badges": [
+    {
+      "line": "2",
+      "num": "2",
+      "x": 170,
+      "y": 330,
+      "color": "#F2662F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 630,
+      "y": 450,
+      "color": "#589446",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 580,
+      "y": 640,
+      "color": "#F3630F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 225,
+      "y": 500,
+      "color": "#32619B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Red",
+      "num": "Red",
+      "x": 1280,
+      "y": 330,
+      "color": "#B22124",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Gold",
+      "num": "Gold",
+      "x": 1230,
+      "y": 255,
+      "color": "#D2BE43",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Blue",
+      "num": "Blue",
+      "x": 960,
+      "y": 490,
+      "color": "#334EA1",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1400,
+      "minY": 40,
+      "maxY": 740
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -117.304,
+    "refLonEast": -116.791,
+    "refXWest": 140,
+    "refXEast": 1320,
+    "refLatNorth": 34.27,
+    "refLatSouth": 34.1,
+    "refYNorth": 120,
+    "refYSouth": 660
+  },
+  "stationIndex": [
+    {
+      "id": "9284945",
+      "schematicId": "arrowbear",
+      "name": "Arrowbear Lake",
+      "lat": 34.213754,
+      "lon": -117.078694,
+      "lines": ["4"],
+      "platformIds": ["9284945"],
+      "departureRouteIds": ["6301"]
+    },
+    {
+      "id": "9284942",
+      "schematicId": "arrowhead-village",
+      "name": "Arrowhead Village",
+      "lat": 34.250513,
+      "lon": -117.190036,
+      "lines": ["2", "4", "6"],
+      "platformIds": ["9284942"],
+      "departureRouteIds": ["6301", "6303", "6308"]
+    },
+    {
+      "id": "big-bear-village",
+      "schematicId": "big-bear-village",
+      "name": "Big Bear Village",
+      "lat": 34.24031,
+      "lon": -116.909818,
+      "lines": ["5", "Blue", "Gold", "Red"],
+      "platformIds": ["9279416", "9280232", "9329894", "9329895"],
+      "departureRouteIds": ["6302", "6304", "6305", "6306"]
+    },
+    {
+      "id": "blue-jay",
+      "schematicId": "blue-jay",
+      "name": "Blue Jay",
+      "lat": 34.246534,
+      "lon": -117.209479,
+      "lines": ["2", "4"],
+      "platformIds": ["9283895", "9290648"],
+      "departureRouteIds": ["6301", "6303", "6308"]
+    },
+    {
+      "id": "12523555",
+      "schematicId": "community-garden",
+      "name": "Community Garden",
+      "lat": 34.248718,
+      "lon": -116.884401,
+      "lines": ["5"],
+      "platformIds": ["12523555"],
+      "departureRouteIds": ["6302", "6304", "6305", "6306"]
+    },
+    {
+      "id": "9283047",
+      "schematicId": "lake-gregory",
+      "name": "Lake & Lake Gregory",
+      "lat": 34.243802,
+      "lon": -117.27668,
+      "lines": ["2", "6"],
+      "platformIds": ["9283047"],
+      "departureRouteIds": ["6303", "6308"]
+    },
+    {
+      "id": "9284476",
+      "schematicId": "mountain-meadows",
+      "name": "Mountain Meadows",
+      "lat": 34.237692,
+      "lon": -116.911803,
+      "lines": ["Gold"],
+      "platformIds": ["9284476"],
+      "departureRouteIds": ["6306"]
+    },
+    {
+      "id": "9272305",
+      "schematicId": "mountains-hospital",
+      "name": "Mountains Community Hospital",
+      "lat": 34.266022,
+      "lon": -117.168282,
+      "lines": ["2", "4"],
+      "platformIds": ["9272305"],
+      "departureRouteIds": ["6301", "6308"]
+    },
+    {
+      "id": "9284164",
+      "schematicId": "sugarloaf",
+      "name": "Oak Lane",
+      "lat": 34.245167,
+      "lon": -116.790872,
+      "lines": ["Red"],
+      "platformIds": ["9284164"],
+      "departureRouteIds": ["6304"]
+    },
+    {
+      "id": "9281450",
+      "schematicId": "paradise-way",
+      "name": "Paradise Way",
+      "lat": 34.264374,
+      "lon": -116.839947,
+      "lines": ["Gold"],
+      "platformIds": ["9281450"],
+      "departureRouteIds": ["6306"]
+    },
+    {
+      "id": "9289535",
+      "schematicId": "rim-high-school",
+      "name": "Rim High School",
+      "lat": 34.23127,
+      "lon": -117.208427,
+      "lines": ["2", "4"],
+      "platformIds": ["9289535"],
+      "departureRouteIds": ["6301", "6308"]
+    },
+    {
+      "id": "9272308",
+      "schematicId": "running-springs",
+      "name": "Running Springs",
+      "lat": 34.20509,
+      "lon": -117.106182,
+      "lines": ["4", "5"],
+      "platformIds": ["9272308"],
+      "departureRouteIds": ["6301", "6302"]
+    },
+    {
+      "id": "9283591",
+      "schematicId": "santa-fe-depot",
+      "name": "Santa Fe Depot",
+      "lat": 34.103911,
+      "lon": -117.309781,
+      "lines": ["5", "6"],
+      "platformIds": ["9283591"],
+      "departureRouteIds": ["6302", "6303"]
+    },
+    {
+      "id": "9274856",
+      "schematicId": "sb-transit-center",
+      "name": "SB Transit Center",
+      "lat": 34.100491,
+      "lon": -117.29654,
+      "lines": ["5", "6"],
+      "platformIds": ["9274856"],
+      "departureRouteIds": ["6302", "6303"]
+    },
+    {
+      "id": "9283356",
+      "schematicId": "st-bernardine",
+      "name": "St. Bernardine",
+      "lat": 34.135818,
+      "lon": -117.277948,
+      "lines": ["5", "6"],
+      "platformIds": ["9283356"],
+      "departureRouteIds": ["6302", "6303"]
+    },
+    {
+      "id": "9283088",
+      "schematicId": "top-town",
+      "name": "Top Town Crestline",
+      "lat": 34.237708,
+      "lon": -117.290958,
+      "lines": ["2", "6"],
+      "platformIds": ["9283088"],
+      "departureRouteIds": ["6303", "6308"]
+    },
+    {
+      "id": "9289528",
+      "schematicId": "voe",
+      "name": "Valley of Enchantment",
+      "lat": 34.249093,
+      "lon": -117.30373,
+      "lines": ["2"],
+      "platformIds": ["9289528"],
+      "departureRouteIds": ["6308"]
+    },
+    {
+      "id": "big-bear-vons",
+      "schematicId": "big-bear-vons",
+      "name": "Vons",
+      "lat": 34.2485695657518,
+      "lon": -116.88457,
+      "lines": ["Blue", "Gold", "Red"],
+      "platformIds": ["12609103", "12773254", "9284228"],
+      "departureRouteIds": ["6304", "6305", "6306"]
+    },
+    {
+      "id": "9280055",
+      "schematicId": "willow-landing",
+      "name": "Willow Landing",
+      "lat": 34.239489,
+      "lon": -116.946762,
+      "lines": ["Blue"],
+      "platformIds": ["9280055"],
+      "departureRouteIds": ["6305"]
+    }
+  ]
+}
