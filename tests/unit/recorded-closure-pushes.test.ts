@@ -1,6 +1,6 @@
 import { Effect, Layer } from "effect";
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import type { AgencyAlert, AlertSource } from "~/agencies/types";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { AgencyAlert, AgencyManifest, AgencySnapshot, AlertSource } from "~/agencies/types";
 import type { PushPayload, PushSubscriptionRecord } from "~/domain/notifications/types";
 import { createMockVapidClient } from "~/infrastructure/notifications/VapidClient";
 import { fetchAgencyAlerts } from "~/infrastructure/realtime/fetchAgencyAlerts";
@@ -13,6 +13,7 @@ import {
   createLiveAlertEvaluatorService,
 } from "~/services/notifications/AlertEvaluatorService";
 import {
+  closedDayClock,
   endedClosureIdentities,
   recordedClosureSnapshot,
 } from "~/services/notifications/recordedClosures";
@@ -31,6 +32,11 @@ const manifest = {
     statedClosures: [closure("2026-12-24"), closure("2026-12-25"), closure("2027-01-01")],
   },
 };
+/** The same agency when its page is read, so nothing is recorded. */
+const unrecorded = {
+  ...manifest,
+  alertInterpretation: { datedSentencesTimezone: "America/New_York" },
+};
 const page: AlertSource = {
   type: "web",
   url,
@@ -40,6 +46,8 @@ const page: AlertSource = {
   partialOnFailure: true,
   retireWhileFailed: true,
 };
+const boardUrl = "https://example.com/board";
+const board = { ...page, url: boardUrl };
 const rider: PushSubscriptionRecord = {
   id: "rider",
   endpoint: "https://push.example/rider",
@@ -77,6 +85,10 @@ interface Read {
   readonly now: string;
   /** The page's HTML, which otherwise refuses the server. */
   readonly html?: string;
+  /** The second page's HTML. */
+  readonly board?: string;
+  /** The notices of a JSON feed, in place of a page. */
+  readonly feed?: readonly object[];
   readonly isRejected?: boolean;
   readonly extra?: AgencyAlert;
 }
@@ -84,8 +96,23 @@ interface Read {
 /** The [push, all-clear] counts of each read, and every payload sent. */
 async function replay(
   reads: readonly Read[],
-  { start = "00:00", source = page }: { start?: string; source?: AlertSource } = {},
+  {
+    start = "00:00",
+    source = page,
+    manifest: agency = manifest,
+    hasBoard = false,
+    hasOldRow = false,
+  }: {
+    start?: string;
+    source?: AlertSource;
+    manifest?: AgencyManifest;
+    /** Adds a second page, which is read in full. */
+    hasBoard?: boolean;
+    /** The rider got the first read's closure before closed days pushed by date. */
+    hasOldRow?: boolean;
+  } = {},
 ) {
+  const sources = hasBoard ? [source, { ...board, coverage: undefined } as AlertSource] : [source];
   let clock = 0;
   let isRejected = false;
   const payloads: PushPayload[] = [];
@@ -98,6 +125,7 @@ async function replay(
     }),
   );
   const sent: [number, number][] = [];
+  const snapshots: AgencySnapshot[] = [];
   await Effect.runPromise(
     Effect.gen(function* () {
       yield* (yield* SubscriptionRepository).upsertSubscription({
@@ -111,23 +139,45 @@ async function replay(
         isRejected = read.isRejected === true;
         const fetched = yield* fetchAgencyAlerts({
           agencyId: "fictional",
-          sources: [source],
-          fetch: (async () =>
-            read.html
-              ? new Response(`<html><body>${read.html}</body></html>`, {
+          sources,
+          fetch: (async (input: RequestInfo | URL) => {
+            if (read.feed) return Response.json(read.feed);
+            const html = String(input).startsWith(boardUrl) ? read.board : read.html;
+            return html
+              ? new Response(`<html><body>${html}</body></html>`, {
                   headers: { "Content-Type": "text/html" },
                 })
-              : new Response("denied", { status: 403 })) as unknown as typeof fetch,
+              : new Response("denied", { status: 403 });
+          }) as unknown as typeof fetch,
           now: () => clock,
-          timeZone: manifest.timezone,
-          manifest,
+          timeZone: agency.timezone,
+          manifest: agency,
           hostingTarget: "cloudflare",
         }).pipe(Effect.catch(() => Effect.succeed(undefined)));
-        const snapshot = recordedClosureSnapshot(manifest, fetched, clock)!;
+        const snapshot = recordedClosureSnapshot(agency, fetched, clock, sources)!;
+        snapshots.push(snapshot);
+        if (hasOldRow && sent.length === 0) {
+          const closure = snapshot.alerts.find(
+            (alert) => alert.severity === "severe" && alert.lifecycle === "active",
+          )!;
+          yield* (yield* SubscriptionRepository).recordDelivery({
+            id: "old",
+            agencyId: "fictional",
+            alertId: closure.id,
+            incidentKey: "v1-old",
+            subscriptionId: rider.id,
+            locale: rider.locale,
+            status: "active_sent",
+            deliveredAt: clock - 60_000,
+          });
+        }
         const summary = yield* evaluator.evaluateAndDispatch(
           read.extra ? { ...snapshot, alerts: [...snapshot.alerts, read.extra] } : snapshot,
           clock,
-          { endedClosures: endedClosureIdentities(manifest, clock) },
+          {
+            closedDayToday: closedDayClock(agency, clock, sources),
+            endedClosures: endedClosureIdentities(agency, clock),
+          },
         );
         sent.push([summary.activePushesSent, summary.clearedPushesSent]);
       }
@@ -140,7 +190,7 @@ async function replay(
       ),
     ),
   );
-  return { sent, payloads };
+  return { sent, payloads, snapshots };
 }
 
 it.each([
@@ -265,6 +315,234 @@ it("waits while any other severe alert reaches the rider, even one that can't pu
     [0, 0],
     [0, 1],
   ]);
+});
+
+const notice = (title: string, text: string) =>
+  `<div class="notice"><h2>${title}</h2><p>${text}</p></div>`;
+
+describe("a closed day a partial source states", () => {
+  const read = { manifest: unrecorded };
+
+  it("pushes once a day however its notice changes, then ends with one all-clear by the clock", async () => {
+    const { sent, payloads } = await replay(
+      [
+        { now: "2026-12-23T17:00:00Z", html: NOTICE },
+        { now: "2026-12-24T06:00:00Z", html: NOTICE },
+        {
+          now: "2026-12-24T09:00:00Z",
+          html: notice(
+            "Christmas",
+            "There will be no service on December 24 and December 25, 2026.",
+          ),
+        },
+        // Gone for longer than an absence takes to retire a row, then posted again.
+        { now: "2026-12-24T12:00:00Z", html: OTHER_NEWS },
+        { now: "2026-12-24T14:00:00Z", html: OTHER_NEWS },
+        { now: "2026-12-24T15:00:00Z", html: NOTICE },
+        // Unread as the next closed day begins, and again when that one ends.
+        { now: "2026-12-25T06:00:00Z" },
+        { now: "2026-12-25T07:00:00Z", html: NOTICE },
+        { now: "2026-12-25T18:00:00Z", html: OTHER_NEWS },
+        { now: "2026-12-26T04:30:00Z", html: OTHER_NEWS },
+        { now: "2026-12-26T06:00:00Z" },
+        { now: "2026-12-26T09:00:00Z", html: NOTICE },
+      ],
+      { ...read, source: { ...page, partialOnFailure: undefined } as AlertSource },
+    );
+    expect(sent.map(([pushes]) => pushes)).toEqual([0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]);
+    expect(sent.map(([, clears]) => clears)).toEqual([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]);
+    expect(payloads.at(-1)!.body).toContain("has ended; delays may remain");
+  });
+
+  it.each([
+    ["is corrected before the day", "Buses run as usual on December 24, 2026."],
+    ["ends early", "Buses will stop running at 3 p.m. on December 24, 2026."],
+    ["names one route", "Route 5 will not operate on December 24, 2026."],
+    ["names another agency", "Neighbour Transit will be closed on December 24, 2026."],
+    ["is severe only by a manifest rule", "Emergency on December 24, 2026."],
+  ])("pushes nothing when its notice %s", async (_, text) => {
+    const { sent } = await replay(
+      [
+        { now: "2026-12-23T17:00:00Z", html: NOTICE },
+        { now: "2026-12-24T17:00:00Z", html: notice("Holiday service", text) },
+        { now: "2026-12-25T06:00:00Z", html: OTHER_NEWS },
+      ],
+      {
+        manifest: {
+          ...unrecorded,
+          alertInterpretation: {
+            ...unrecorded.alertInterpretation,
+            rules: [
+              {
+                match: { textIncludes: ["emergency"] },
+                result: { kind: "suspension", severity: "severe" },
+              },
+            ],
+          },
+        },
+      },
+    );
+    expect(sent).toEqual([
+      [0, 0],
+      [0, 0],
+      [0, 0],
+    ]);
+  });
+
+  it.each([
+    [
+      "ends early on some days and closes on others",
+      {
+        title: "Temporary Service Change Notice: 2026 Holiday Schedule",
+        description:
+          "UCAT bus service will end early on Thursday, December 24 (Christmas Eve) and Thursday, December 31 (New Years Eve). Please refer to the table below for specific route information.\nAs a reminder, there is no service on Friday, December 25 (Christmas Day) and Friday, January 1, 2027 (New Years Day) per the holiday schedule.",
+      },
+    ],
+    [
+      "stops one route the next day",
+      {
+        title: "INDUSTRIAL ROUTE WILL NOT RUN ON 12.24.2026",
+        description:
+          "DUE TO THE HOLIDAY, OUR INDUSTRIAL ROUTE WILL NOT RUN ON DECEMBER 24TH, 2026.",
+        activePeriod: { start: "2026-12-23T11:00:00Z", end: "2026-12-25T03:00:00Z" },
+      },
+    ],
+    [
+      "ends early the next day and closes the day after",
+      {
+        title: "CHRISTMAS HALF- DAY EARLY SERVICE TERMINATION",
+        description:
+          "CITIBUS WILL END SERVICES EARLY DUE TO THE HOLIDAY, BUS SERVICE ROUTES WILL STOP AT 3PM ON THURSDAY DECEMBER 24TH, 2026 AND WE WILL BE CLOSED ON CHRISTMAS DAY.",
+        activePeriod: { start: "2026-12-23T16:00:00Z", end: "2026-12-26T02:00:00Z" },
+      },
+    ],
+    [
+      "lists each day's service",
+      {
+        title: "Holiday Schedule",
+        description: "Thursday, Dec. 24: Weekend/Holiday schedule\nFriday, Dec. 25: No service",
+        activePeriod: { start: "2026-12-23T07:00:00Z", end: "2026-12-26T06:59:59Z" },
+      },
+    ],
+    [
+      "stops some routes for days",
+      {
+        title: "Route 37/48/85 No Service from December 23rd - January 3rd Service.",
+        description:
+          "GVSU routes 37/48/85 will not be running from December 23rd through January 3rd. Service with the route 85 will resume January 4th.",
+        activePeriod: { start: "2026-12-23T05:00:00Z", end: "2027-01-04T04:59:00Z" },
+      },
+    ],
+    [
+      "names no day, though its feed gives one",
+      {
+        title: "Service suspended",
+        description: "There is no service.",
+        activePeriod: { start: "2026-12-23T05:00:00Z", end: "2026-12-24T05:00:00Z" },
+      },
+    ],
+    [
+      "closes on later days alone",
+      {
+        title: "Holiday closures",
+        description:
+          "Please note that there will be no services on December 24th, 25th and January 1st.",
+      },
+      1,
+    ],
+  ])(
+    "pushes nothing today for a severe NO_SERVICE notice that %s",
+    async (_, fields, nextDay = 0) => {
+      const feed = [{ id: "notice", effect: "NO_SERVICE", ...fields }];
+      const { sent, snapshots } = await replay(
+        ["2026-12-23T17:00:00Z", "2026-12-24T17:00:00Z"].map((now) => ({ now, feed })),
+        {
+          manifest: {
+            ...unrecorded,
+            alertInterpretation: {
+              ...unrecorded.alertInterpretation,
+              rules: [
+                {
+                  match: { effects: ["NO_SERVICE"] },
+                  result: { kind: "suspension", severity: "severe" },
+                },
+              ],
+            },
+          },
+          source: { type: "json", url, parser: "generic-alert-feed", coverage: "partial" },
+        },
+      );
+      // What keeps it from pushing is not how it is rated.
+      expect(snapshots[0]!.alerts).toContainEqual(
+        expect.objectContaining({ severity: "severe", scope: "network", lifecycle: "active" }),
+      );
+      expect(sent).toEqual([
+        [0, 0],
+        [nextDay, 0],
+      ]);
+    },
+  );
+
+  it("shares its push with a complete source and with a record of the same day", async () => {
+    const closed = notice("Closed", "There will be no service on December 25, 2026.");
+    const reads = [
+      { now: "2026-12-25T06:00:00Z", html: closed },
+      { now: "2026-12-25T07:00:00Z", html: closed, board: NOTICE },
+      { now: "2026-12-25T08:00:00Z", board: NOTICE },
+      { now: "2026-12-26T06:00:00Z", board: OTHER_NEWS },
+    ];
+    const expected = [
+      [1, 0],
+      [0, 0],
+      [0, 0],
+      [0, 1],
+    ];
+    for (const agency of [unrecorded, manifest])
+      expect((await replay(reads, { manifest: agency, hasBoard: true })).sent).toEqual(expected);
+  });
+
+  it("keeps to one push when another source states that day in words no date reader knows", async () => {
+    const calendar: AgencyAlert = {
+      id: "calendar",
+      kind: "suspension",
+      severity: "severe",
+      lifecycle: "active",
+      scope: "network",
+      title: "Service suspended",
+      startsAt: at("2026-12-25T05:00:00Z"),
+      endsAt: at("2026-12-26T05:00:00Z"),
+      updatedAt: at("2026-12-20T05:00:00Z"),
+    };
+    const { sent } = await replay(
+      [
+        { now: "2026-12-25T06:00:00Z", html: NOTICE },
+        { now: "2026-12-25T07:00:00Z", extra: calendar },
+        { now: "2026-12-26T06:00:00Z", html: OTHER_NEWS },
+      ],
+      read,
+    );
+    expect(sent).toEqual([
+      [1, 0],
+      [0, 0],
+      [0, 1],
+    ]);
+  });
+
+  it("gives a row sent before days had an identity its one all-clear", async () => {
+    const { sent } = await replay(
+      [
+        { now: "2026-12-25T18:00:00Z", board: NOTICE },
+        { now: "2026-12-26T06:00:00Z", board: NOTICE },
+        { now: "2026-12-26T09:00:00Z", board: NOTICE },
+      ],
+      { ...read, hasBoard: true, hasOldRow: true },
+    );
+    expect(sent).toEqual([
+      [0, 0],
+      [0, 1],
+      [0, 0],
+    ]);
+  });
 });
 
 it("clears a closed day beside a delay across the whole network", async () => {
