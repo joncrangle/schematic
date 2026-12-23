@@ -286,6 +286,27 @@ describe("an agency that suspends all service on listed holidays", () => {
   });
 });
 
+describe("a notice that all service is suspended on dates", () => {
+  const closedDays = (description: string) =>
+    ["12-23", "12-24", "12-25", "12-26", "12-31"].filter(
+      (day) => closuresAt(`2026-${day}T17:00:00Z`, { title: description, description }).length > 0,
+    );
+
+  it("closes only the listed days", () => {
+    expect(
+      closedDays("All service will be suspended December 24, December 25 and January 1."),
+    ).toEqual(["12-24", "12-25"]);
+  });
+
+  it.each([
+    "All service except Route 5 will be suspended December 24.",
+    "All service will be suspended December 24 at 3 p.m.",
+    "All service will be suspended from December 24 through January 1.",
+  ])("adds no full day for %s", (description) => {
+    expect(closedDays(description)).toEqual([]);
+  });
+});
+
 describe("a service whose riders call it the shuttle", () => {
   const NOTICE = "The shuttle will not operate on Friday, December 25.";
   const named = {

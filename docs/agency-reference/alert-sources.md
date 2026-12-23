@@ -1752,6 +1752,10 @@ These run after decoding, for direct and daemon sources alike:
   the next sentence keeps ADA paratransit running. When a feed's period covers
   only the first of several closed days in a row, the next days are still added.
 
+  "All service will be suspended December 24 and December 25" and "All buses
+  are suspended Christmas Day" close each listed day. An exception, a time or a
+  range leaves the sentence unread.
+
   A notice whose every stated closed day was read carries
   `sourceFields.closedDaysRead: true`. When
   its own wording rates as a suspension on every day, match that field in a rule

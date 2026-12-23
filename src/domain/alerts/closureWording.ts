@@ -1381,6 +1381,7 @@ function compileSuspension() {
   const words = String.raw`${word}(?: ${word}){0,9}`;
   const date = String.raw`(?:${WEEKDAY},? )?${MONTH} \d{1,2}(?:st|nd|rd|th)?(?:, \d{4})?`;
   const day = String.raw`${HOLIDAY}(?: \(${date}\)|,? ${date})`;
+  const item = String.raw`(?:${day}|${date}|${HOLIDAY})`;
   const collection = String.raw`(?:residential |commercial |curbside )*(?:garbage|trash|refuse|recycling|yard waste|solid waste)(?:(?: and |, )(?:garbage|trash|refuse|recycling|yard waste))* (?:collection|pickup)`;
   return {
     /** Holidays, each with its date, on which an agency stops everything it runs. */
@@ -1392,6 +1393,12 @@ function compileSuspension() {
     suspendedDay: new RegExp(
       String.raw`(?<holiday>${HOLIDAY})(?: \(|,? )(?<date>${date})\)?`,
       "giu",
+    ),
+    /** The same loss said of the whole service: "All buses will be suspended December 24". */
+    allSuspended: new GatedPattern(
+      / suspended /iu,
+      String.raw`^all (?<what>(?:(?:bus|transit|public) ){0,2})(?:services?|buses|routes) (?:will be|is|are) suspended (?:on )?(?<days>${item}(?:(?:,? (?:and|&) |, )(?:on )?${item}){0,5})$`,
+      "iu",
     ),
     wasteCollection: new GatedPattern(
       / (?:collection|pickup) will /iu,
@@ -1430,6 +1437,20 @@ export function suspendedDays(sentence: string) {
         ),
       }
     : undefined;
+}
+
+/**
+ * Reads "All service will be suspended December 24, December 25 and January 1." as no service on
+ * those days. A holiday beside another's date, or anything after the list, leaves it unread.
+ */
+export function allServiceSuspended(sentence: string) {
+  const { allSuspended, suspendedDay } = suspensionWording();
+  const { what, days } = allSuspended.exec(bareOf(sentence))?.groups ?? {};
+  if (!days) return undefined;
+  const isDated = [...days.matchAll(suspendedDay)].every(({ groups }) =>
+    isHolidaysOwn(withoutWeekday(groups!.date!), groups!.holiday!),
+  );
+  return isDated ? `No ${what}service on ${days}.` : undefined;
 }
 
 /** Drops what a city's holiday notice says about rubbish, whose closed days aren't the buses'. */
