@@ -13,7 +13,7 @@ import {
 
 export type RemoteSeedCommandRunner = (args: readonly string[]) => Promise<string>;
 
-const runWrangler: RemoteSeedCommandRunner = async (args) => {
+export const runWrangler: RemoteSeedCommandRunner = async (args) => {
   const runtime = globalThis as typeof globalThis & {
     Bun?: {
       spawn(
@@ -221,18 +221,22 @@ export async function readD1RowsWrittenToday(options: UsageCredentials): Promise
   return today;
 }
 
-/** D1 bills a write per row and per index entry the statement touches. */
+/**
+ * D1 bills a write per row and per index entry the statement touches. A primary key is an
+ * index of its own unless the table is WITHOUT ROWID.
+ */
 export function estimateSeedWrites(
   statements: readonly SeedStatement[],
   schema: readonly string[],
 ): number {
   const indexCounts = new Map<string, number>();
   for (const sql of schema) {
-    const table = /^CREATE TABLE IF NOT EXISTS (\w+)/i.exec(sql)?.[1];
-    if (table) indexCounts.set(table, /PRIMARY KEY/i.test(sql) ? 1 : 0);
+    const table = /^CREATE TABLE (?:IF NOT EXISTS )?"?(\w+)/i.exec(sql)?.[1];
+    if (table)
+      indexCounts.set(table, /PRIMARY KEY/i.test(sql) && !/WITHOUT ROWID;?\s*$/i.test(sql) ? 1 : 0);
   }
   for (const sql of schema) {
-    const table = /^CREATE INDEX IF NOT EXISTS \w+ ON (\w+)/i.exec(sql)?.[1];
+    const table = /^CREATE INDEX (?:IF NOT EXISTS )?\w+ ON "?(\w+)/i.exec(sql)?.[1];
     if (table) indexCounts.set(table, (indexCounts.get(table) ?? 0) + 1);
   }
   return statements.reduce((total, statement) => {
@@ -283,11 +287,24 @@ export function createRemoteSeedSyncStore(options: {
     return output.flatMap((result) => result.results);
   };
   let tables: Promise<Set<string>> | undefined;
+  let liveSchema: readonly SeedRow[] = [];
   const hasTable = async (name: string) => {
-    tables ??= query("SELECT name FROM sqlite_master WHERE type = 'table'").then(
-      (rows) => new Set(rows.map((row) => String(row.name))),
-    );
+    tables ??= query(
+      "SELECT type, name, sql FROM sqlite_master WHERE type = 'table' OR type = 'index'",
+    ).then((rows) => {
+      liveSchema = rows;
+      return new Set(rows.filter((row) => row.type !== "index").map((row) => String(row.name)));
+    });
     return (await tables).has(name);
+  };
+  // A database not yet migrated is billed for the tables it has, not the declared ones.
+  const billedSchema = () => {
+    const live = liveSchema.filter((row) => typeof row.sql === "string");
+    const names = new Set(live.map((row) => String(row.name)));
+    return [
+      ...live.map((row) => String(row.sql)),
+      ...options.schema.filter((sql) => !names.has(/ IF NOT EXISTS (\w+)/i.exec(sql)?.[1] ?? "")),
+    ];
   };
   return {
     hasTopology: async (id) =>
@@ -336,10 +353,10 @@ export function createRemoteSeedSyncStore(options: {
         `SELECT * FROM ${table} WHERE agency_id IN (${ids.map(escapeSqlValue).join(", ")})`,
       );
     },
-    estimateWrites: (statements) => estimateSeedWrites(statements, options.schema),
+    estimateWrites: (statements) => estimateSeedWrites(statements, billedSchema()),
     commit: async (statements) => {
       if (!statements.length) return;
-      const estimatedWrites = estimateSeedWrites(statements, options.schema);
+      const estimatedWrites = estimateSeedWrites(statements, billedSchema());
       const budget = options.maxEstimatedWrites ?? 100_000;
       if (estimatedWrites > budget) {
         throw new Error(
