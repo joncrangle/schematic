@@ -1,0 +1,207 @@
+{
+  "id": "votran",
+  "name": "Votran",
+  "shortName": "Votran",
+  "serviceArea": "Volusia County, Florida",
+  "brandColor": "#005DAA",
+  "timezone": "America/New_York",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "fl"
+  },
+  "bounds": [
+    {
+      "minLat": 29.089,
+      "maxLat": 29.297,
+      "minLon": -81.155,
+      "maxLon": -80.965
+    },
+    {
+      "minLat": 28.978,
+      "maxLat": 29.074,
+      "minLon": -81.33,
+      "maxLon": -81.251
+    },
+    {
+      "minLat": 28.869,
+      "maxLat": 28.974,
+      "minLon": -81.318,
+      "maxLon": -81.289
+    },
+    {
+      "minLat": 29.021,
+      "maxLat": 29.078,
+      "minLon": -80.956,
+      "maxLon": -80.917
+    },
+    {
+      "minLat": 29.097,
+      "maxLat": 29.11,
+      "minLon": -81.218,
+      "maxLon": -81.204
+    },
+    {
+      "minLat": 28.851,
+      "maxLat": 28.864,
+      "minLon": -81.328,
+      "maxLon": -81.315
+    },
+    {
+      "minLat": 29.079,
+      "maxLat": 29.09,
+      "minLon": -81.242,
+      "maxLon": -81.231
+    },
+    {
+      "minLat": 29.078,
+      "maxLat": 29.088,
+      "minLon": -80.971,
+      "maxLon": -80.96
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Transfer Plaza, Daytona Beach",
+      "lat": 29.2157,
+      "lon": -81.0242
+    }
+  ],
+  "popularSurfaceRoutes": ["300", "400", "600", "1700", "1800", "1900", "3100", "6000"],
+  "locale": "en-US",
+  "status": "experimental",
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Votran (Volusia County Transit System)",
+    "url": "https://www.votran.org/",
+    "license": "Votran serves its GTFS and real-time feeds from its own keyless Avail InfoPoint service. No explicit licence or reuse terms were found on those feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Votran GTFS",
+        "url": "https://realtimevotran.availtec.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "votran-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#005DAA",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://realtimevotran.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://realtimevotran.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://realtimevotran.availtec.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["300", "400", "600", "1700", "1800", "1900", "3100", "6000"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['\u2019]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

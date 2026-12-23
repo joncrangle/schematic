@@ -1,0 +1,580 @@
+{
+  "viewBoxWidth": 1800,
+  "viewBoxHeight": 1200,
+  "lines": [
+    {
+      "id": "300",
+      "name": "North Ridgewood",
+      "color": "#6146CE",
+      "points": [
+        {
+          "x": 1000,
+          "y": 500
+        },
+        {
+          "x": 1000,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "400",
+      "name": "South Ridgewood",
+      "color": "#B34786",
+      "points": [
+        {
+          "x": 1000,
+          "y": 500
+        },
+        {
+          "x": 1000,
+          "y": 740
+        },
+        {
+          "x": 940,
+          "y": 800
+        },
+        {
+          "x": 860,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "600",
+      "name": "North Nova",
+      "color": "#00B5B5",
+      "points": [
+        {
+          "x": 1000,
+          "y": 500
+        },
+        {
+          "x": 900,
+          "y": 500
+        },
+        {
+          "x": 900,
+          "y": 400
+        },
+        {
+          "x": 700,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "1700",
+      "name": "Dunlawton",
+      "color": "#21B024",
+      "points": [
+        {
+          "x": 1000,
+          "y": 500
+        },
+        {
+          "x": 1100,
+          "y": 600
+        },
+        {
+          "x": 1100,
+          "y": 780
+        },
+        {
+          "x": 1080,
+          "y": 800
+        },
+        {
+          "x": 860,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "1800",
+      "name": "International Speedway",
+      "color": "#CC00A3",
+      "points": [
+        {
+          "x": 1000,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "1900",
+      "name": "Granada",
+      "color": "#FF80FF",
+      "points": [
+        {
+          "x": 1000,
+          "y": 500
+        },
+        {
+          "x": 1100,
+          "y": 400
+        },
+        {
+          "x": 1100,
+          "y": 200
+        },
+        {
+          "x": 700,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "3100",
+      "name": "SunRail - U.S. 17-92",
+      "color": "#EA7F1E",
+      "points": [
+        {
+          "x": 400,
+          "y": 800
+        },
+        {
+          "x": 400,
+          "y": 1060
+        }
+      ]
+    },
+    {
+      "id": "6000",
+      "name": "East West Connector",
+      "color": "#00C98D",
+      "points": [
+        {
+          "x": 1000,
+          "y": 500
+        },
+        {
+          "x": 900,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 400,
+          "y": 800
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transfer-plaza",
+      "name": "Transfer Plaza",
+      "x": 1000,
+      "y": 500,
+      "lines": ["300", "400", "600", "1700", "1800", "1900", "6000"],
+      "label": {
+        "x": 1035,
+        "y": 506,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-ormond",
+      "name": "Walmart Ormond Beach",
+      "x": 700,
+      "y": 200,
+      "lines": ["600", "1800", "1900"],
+      "label": {
+        "x": 675,
+        "y": 192,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "thompson-creek",
+      "name": "Thompson Creek & Granada",
+      "x": 1000,
+      "y": 80,
+      "lines": ["300"],
+      "label": {
+        "x": 1025,
+        "y": 86,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "granada-a1a",
+      "name": "Granada & A1A",
+      "x": 1100,
+      "y": 200,
+      "lines": ["1900"],
+      "label": {
+        "x": 1125,
+        "y": 206,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "holly-hill",
+      "name": "Holly Hill City Hall",
+      "x": 1000,
+      "y": 340,
+      "lines": ["300"],
+      "label": {
+        "x": 975,
+        "y": 346,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "volusia-mall",
+      "name": "Volusia Mall",
+      "x": 700,
+      "y": 500,
+      "lines": ["1800"],
+      "label": {
+        "x": 675,
+        "y": 506,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "us1-dunlawton",
+      "name": "US 1 & Dunlawton",
+      "x": 1000,
+      "y": 720,
+      "lines": ["400"],
+      "label": {
+        "x": 975,
+        "y": 712,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "a1a-broad",
+      "name": "A1A & Broad",
+      "x": 1100,
+      "y": 700,
+      "lines": ["1700"],
+      "label": {
+        "x": 1125,
+        "y": 706,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "swallowtail",
+      "name": "Swallowtail Village",
+      "x": 860,
+      "y": 800,
+      "lines": ["400", "1700"],
+      "label": {
+        "x": 835,
+        "y": 806,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "amelia",
+      "name": "Amelia Super Stop",
+      "x": 400,
+      "y": 800,
+      "lines": ["3100", "6000"],
+      "label": {
+        "x": 375,
+        "y": 806,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "deland-intermodal",
+      "name": "DeLand Intermodal",
+      "x": 400,
+      "y": 900,
+      "lines": ["3100"],
+      "label": {
+        "x": 375,
+        "y": 906,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "debary-sunrail",
+      "name": "DeBary SunRail Station",
+      "x": 400,
+      "y": 1060,
+      "lines": ["3100"],
+      "label": {
+        "x": 375,
+        "y": 1066,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "300",
+      "num": "3",
+      "x": 1032,
+      "y": 130,
+      "color": "#6146CE",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "400",
+      "num": "4",
+      "x": 968,
+      "y": 620,
+      "color": "#B34786",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "600",
+      "num": "6",
+      "x": 834,
+      "y": 286,
+      "color": "#00B5B5",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1700",
+      "num": "17",
+      "x": 1134,
+      "y": 620,
+      "color": "#21B024",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1800",
+      "num": "18",
+      "x": 668,
+      "y": 360,
+      "color": "#CC00A3",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1900",
+      "num": "19",
+      "x": 880,
+      "y": 168,
+      "color": "#FF80FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3100",
+      "num": "31",
+      "x": 434,
+      "y": 980,
+      "color": "#EA7F1E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6000",
+      "num": "60",
+      "x": 750,
+      "y": 632,
+      "color": "#00C98D",
+      "textColor": "#000000"
+    }
+  ],
+  "sequences": {
+    "300": ["transfer-plaza", "holly-hill", "thompson-creek"],
+    "400": ["transfer-plaza", "us1-dunlawton", "swallowtail"],
+    "600": ["transfer-plaza", "walmart-ormond"],
+    "1700": ["transfer-plaza", "a1a-broad", "swallowtail"],
+    "1800": ["transfer-plaza", "volusia-mall", "walmart-ormond"],
+    "1900": ["transfer-plaza", "granada-a1a", "walmart-ormond"],
+    "3100": ["amelia", "deland-intermodal", "debary-sunrail"],
+    "6000": ["transfer-plaza", "amelia"]
+  },
+  "stationAliases": {
+    "id:1148": "granada-a1a",
+    "id:1210": "holly-hill",
+    "id:1280": "granada-a1a",
+    "id:1542": "volusia-mall",
+    "id:1551": "volusia-mall",
+    "id:2346": "transfer-plaza",
+    "id:2463": "thompson-creek",
+    "id:2492": "walmart-ormond",
+    "id:255": "a1a-broad",
+    "id:2855": "swallowtail",
+    "id:2986": "amelia",
+    "id:2989": "deland-intermodal",
+    "id:3001": "debary-sunrail",
+    "id:347": "us1-dunlawton"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 180,
+      "maxX": 1400,
+      "minY": 40,
+      "maxY": 1100
+    },
+    "minZoom": 0.6,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -81.303,
+    "refLonEast": -81.005,
+    "refXWest": 400,
+    "refXEast": 1100,
+    "refLatNorth": 29.283,
+    "refLatSouth": 28.856,
+    "refYNorth": 80,
+    "refYSouth": 1060
+  },
+  "stationIndex": [
+    {
+      "id": "255",
+      "schematicId": "a1a-broad",
+      "name": "A1A & Broad",
+      "lat": 29.1543857735,
+      "lon": -80.970928709,
+      "lines": ["1700"],
+      "platformIds": ["255"],
+      "departureRouteIds": ["1700"]
+    },
+    {
+      "id": "2986",
+      "schematicId": "amelia",
+      "name": "Amelia Super Stop",
+      "lat": 29.056704,
+      "lon": -81.300148,
+      "lines": ["3100", "6000"],
+      "platformIds": ["2986"],
+      "departureRouteIds": ["3000", "3100", "6000"]
+    },
+    {
+      "id": "3001",
+      "schematicId": "debary-sunrail",
+      "name": "DeBary SunRail Station",
+      "lat": 28.8556026397,
+      "lon": -81.323180297,
+      "lines": ["3100"],
+      "platformIds": ["3001"],
+      "departureRouteIds": ["3100"]
+    },
+    {
+      "id": "2989",
+      "schematicId": "deland-intermodal",
+      "name": "DeLand Intermodal",
+      "lat": 29.021702,
+      "lon": -81.302586,
+      "lines": ["3100"],
+      "platformIds": ["2989"],
+      "departureRouteIds": ["3000", "3100", "6100"]
+    },
+    {
+      "id": "granada-a1a",
+      "schematicId": "granada-a1a",
+      "name": "Granada & A1A",
+      "lat": 29.2867010033,
+      "lon": -81.0374042415,
+      "lines": ["1900"],
+      "platformIds": ["1148", "1280"],
+      "departureRouteIds": ["1900", "1970"]
+    },
+    {
+      "id": "1210",
+      "schematicId": "holly-hill",
+      "name": "Holly Hill City Hall",
+      "lat": 29.2445368397,
+      "lon": -81.0408286976,
+      "lines": ["300"],
+      "platformIds": ["1210"],
+      "departureRouteIds": ["300"]
+    },
+    {
+      "id": "2855",
+      "schematicId": "swallowtail",
+      "name": "Swallowtail Village",
+      "lat": 29.1247970362,
+      "lon": -81.0064247204,
+      "lines": ["1700", "400"],
+      "platformIds": ["2855"],
+      "departureRouteIds": ["1200", "1700", "400", "4000", "700"]
+    },
+    {
+      "id": "2463",
+      "schematicId": "thompson-creek",
+      "name": "Thompson Creek & Granada",
+      "lat": 29.2827838487,
+      "lon": -81.0671119067,
+      "lines": ["300"],
+      "platformIds": ["2463"],
+      "departureRouteIds": ["300"]
+    },
+    {
+      "id": "2346",
+      "schematicId": "transfer-plaza",
+      "name": "Transfer Plaza",
+      "lat": 29.215757,
+      "lon": -81.024293,
+      "lines": ["1700", "1800", "1900", "300", "400", "600", "6000"],
+      "platformIds": ["2346"],
+      "departureRouteIds": [
+        "1000",
+        "1100",
+        "1200",
+        "1500",
+        "1700",
+        "1770",
+        "1800",
+        "1900",
+        "1970",
+        "300",
+        "400",
+        "500",
+        "600",
+        "6000",
+        "6070",
+        "6100",
+        "6110",
+        "700",
+        "800"
+      ]
+    },
+    {
+      "id": "347",
+      "schematicId": "us1-dunlawton",
+      "name": "US 1 & Dunlawton",
+      "lat": 29.1423931557,
+      "lon": -80.9870236503,
+      "lines": ["400"],
+      "platformIds": ["347"],
+      "departureRouteIds": ["400", "4000"]
+    },
+    {
+      "id": "volusia-mall",
+      "schematicId": "volusia-mall",
+      "name": "Volusia Mall",
+      "lat": 29.1955775747,
+      "lon": -81.065691111,
+      "lines": ["1800"],
+      "platformIds": ["1542", "1551"],
+      "departureRouteIds": ["1000", "1100", "1800", "900"]
+    },
+    {
+      "id": "2492",
+      "schematicId": "walmart-ormond",
+      "name": "Walmart Ormond Beach",
+      "lat": 29.258996,
+      "lon": -81.114429,
+      "lines": ["1800", "1900", "600"],
+      "platformIds": ["2492"],
+      "departureRouteIds": ["1800", "1900", "600"]
+    }
+  ]
+}
