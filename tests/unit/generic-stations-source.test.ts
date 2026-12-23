@@ -100,6 +100,44 @@ it("keeps seeded suffixed route identities separate on one station board", async
   ]);
 });
 
+it("drops the preposition a live headsign opens with, and keeps both signs' buses", async () => {
+  const now = 1_700_000_000_000;
+  const headsigns = new Map([
+    ["one", "to Birchgate"],
+    ["two", "Birchgate"],
+    ["three", "Torwood"],
+  ]);
+  const source = createGenericStationsSource({
+    agencyId: "sample",
+    routeType: "bus",
+    now: () => now,
+    stations: [
+      { id: "hub", name: "Hub", lat: 43.7, lon: -79.4, lines: ["6"], platformIds: ["platform"] },
+    ],
+    feeds: [
+      {
+        kind: "station_departures",
+        url: "https://example.test/{stopId}",
+        format: "json",
+      },
+    ],
+    fetch: vi.fn(async () =>
+      Response.json(
+        [...headsigns.values()].map((headsign, index) => ({
+          line: "6",
+          directionText: `Northbound to ${headsign}`,
+          nextTrains: `${index + 1}`,
+        })),
+      ),
+    ),
+  });
+  const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
+  expect(card!.arrivals.map((row) => [row.label, row.times.length])).toEqual([
+    ["→ Birchgate", 2],
+    ["→ Torwood", 1],
+  ]);
+});
+
 it("lists a published stop the static feed omits and a nearby departure-only stop on one card", async () => {
   const now = 1_700_000_000_000;
   const bytes = encodeFeed(now / 1000, [

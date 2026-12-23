@@ -212,6 +212,12 @@ async function runNearbyMulti(
   );
 }
 
+it("drops the preposition an operator's sign opens with", () => {
+  expect(collapsedDirectionLabel({ label: "", destination: "", headsign: "to Birchgate" })).toBe(
+    "→ Birchgate",
+  );
+});
+
 describe("NearbyTransit inferred-direction collapse", () => {
   it("merges all-inferred predictions into one bucket carrying the RT headsign", async () => {
     const stop = makeStop("s1", 43.6709, ["7"]);

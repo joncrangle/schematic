@@ -654,6 +654,30 @@ function makeDetails(
   };
 }
 
+describe("a headsign that opens with its own preposition", () => {
+  it.each([
+    ["to Birchgate", "Birchgate"],
+    ["TO BIRCHGATE VIA MILL", "BIRCHGATE VIA MILL"],
+    ["Towards the Quay", "the Quay"],
+    ["Toward Birchgate", "Birchgate"],
+    ["vers Boisclair", "Boisclair"],
+    ["12 to Birchgate", "Birchgate"],
+    ["To 129th & Mill", "129th & Mill"],
+    ["Tobermill", "Tobermill"],
+    ["Torwood Centre", "Torwood Centre"],
+    ["Versford", "Versford"],
+    ["To-Go Depot", "To-Go Depot"],
+    ["TO", "TO"],
+  ])("names %s as %s", (headsign, destination) => {
+    expect(scheduledHeadsignDestination(headsign, "12")).toBe(destination);
+    const labels = buildDirectionLabels(
+      new Map([[0, { shape: { headsign, polyline: "" } }]]),
+      "12",
+    );
+    expect(labels[0]?.destination).toBe(destination);
+  });
+});
+
 describe("buildDirectionLabels (single-homed)", () => {
   it("states no bearing for a rail headsign that names only a terminal", () => {
     // "Outbound"/"Inbound" is terminal vocabulary: away from a terminal it
