@@ -3466,6 +3466,21 @@
       },
       "tripBuckets": 1
     },
+    "transfort": {
+      "sourceHash": "4de687d25271589603451fe897406490b6a98f245001e6497c5a95afc6d57faf",
+      "generation": "eb66fbb16de40bd1596c66af64a72325f1ae9e631238a778e296730420b746a3",
+      "trips": {
+        "0": {
+          "hash": "9a600e8c9ddc2111aa27b1a02436d14ee6041af657f8fe9d6c8f91d2785fc536",
+          "bytes": 52790
+        },
+        "1": {
+          "hash": "22b11da9b4fc0db0abd319602787d3b0e454c8011cd1ee1d4281acbfcded1798",
+          "bytes": 51747
+        }
+      },
+      "tripBuckets": 2
+    },
     "translink": {
       "sourceHash": "a8a554a8deda5ea891226a193e6f896bec4969cbaa2917bd18f9cd2d80d13714",
       "generation": "2c7d55bcecc14dc9662cb39bdff5b0201280165eec2d36699ce199aa1e6c8c21",
