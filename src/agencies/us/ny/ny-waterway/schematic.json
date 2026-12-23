@@ -1,0 +1,913 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 1440,
+  "lines": [
+    {
+      "id": "11",
+      "name": "Port Imperial - Midtown",
+      "color": "#4FBFA5",
+      "points": [
+        {
+          "x": 300,
+          "y": 260
+        },
+        {
+          "x": 588,
+          "y": 260
+        },
+        {
+          "x": 688,
+          "y": 360
+        },
+        {
+          "x": 688,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Port Imperial & Hoboken 14th St - Brookfield Place & Pier 11",
+      "color": "#9A4597",
+      "points": [
+        {
+          "x": 314,
+          "y": 267
+        },
+        {
+          "x": 314,
+          "y": 607
+        },
+        {
+          "x": 593,
+          "y": 886
+        },
+        {
+          "x": 870,
+          "y": 886
+        },
+        {
+          "x": 950,
+          "y": 966
+        },
+        {
+          "x": 1080,
+          "y": 966
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "Hoboken/NJ Transit - Pier 11",
+      "color": "#B0246A",
+      "points": [
+        {
+          "x": 380,
+          "y": 740
+        },
+        {
+          "x": 648,
+          "y": 1008
+        },
+        {
+          "x": 1080,
+          "y": 1008
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "Hoboken/NJ Transit - Brookfield Place",
+      "color": "#F47D38",
+      "points": [
+        {
+          "x": 380,
+          "y": 740
+        },
+        {
+          "x": 400,
+          "y": 740
+        },
+        {
+          "x": 560,
+          "y": 900
+        },
+        {
+          "x": 820,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "name": "Lincoln Harbor & Hoboken 14th St - Midtown",
+      "color": "#EB859C",
+      "points": [
+        {
+          "x": 300,
+          "y": 420
+        },
+        {
+          "x": 300,
+          "y": 540
+        },
+        {
+          "x": 320,
+          "y": 560
+        },
+        {
+          "x": 500,
+          "y": 560
+        },
+        {
+          "x": 660,
+          "y": 400
+        },
+        {
+          "x": 680,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "name": "Paulus Hook & Hoboken/NJ Transit - Midtown",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 680,
+          "y": 400
+        },
+        {
+          "x": 680,
+          "y": 420
+        },
+        {
+          "x": 380,
+          "y": 720
+        },
+        {
+          "x": 380,
+          "y": 880
+        },
+        {
+          "x": 460,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "Edgewater - Midtown",
+      "color": "#0A86A8",
+      "points": [
+        {
+          "x": 300,
+          "y": 160
+        },
+        {
+          "x": 300,
+          "y": 274
+        },
+        {
+          "x": 581,
+          "y": 274
+        },
+        {
+          "x": 674,
+          "y": 367
+        },
+        {
+          "x": 674,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "name": "Paulus Hook - Brookfield Place",
+      "color": "#00B2E6",
+      "points": [
+        {
+          "x": 460,
+          "y": 960
+        },
+        {
+          "x": 506,
+          "y": 914
+        },
+        {
+          "x": 820,
+          "y": 914
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "name": "Port Liberté - Pier 11",
+      "color": "#C0ABD2",
+      "points": [
+        {
+          "x": 320,
+          "y": 1220
+        },
+        {
+          "x": 560,
+          "y": 1220
+        },
+        {
+          "x": 744,
+          "y": 1036
+        },
+        {
+          "x": 1080,
+          "y": 1036
+        }
+      ]
+    },
+    {
+      "id": "45",
+      "name": "Liberty Harbor & Paulus Hook - Pier 11",
+      "color": "#85C557",
+      "points": [
+        {
+          "x": 400,
+          "y": 1060
+        },
+        {
+          "x": 460,
+          "y": 1000
+        },
+        {
+          "x": 460,
+          "y": 960
+        },
+        {
+          "x": 522,
+          "y": 1022
+        },
+        {
+          "x": 1080,
+          "y": 1022
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "name": "Haverstraw - Ossining",
+      "color": "#3F6FD1",
+      "points": [
+        {
+          "x": 900,
+          "y": 160
+        },
+        {
+          "x": 980,
+          "y": 240
+        },
+        {
+          "x": 1040,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "60",
+      "name": "Belford",
+      "color": "#E8C547",
+      "points": [
+        {
+          "x": 694,
+          "y": 400
+        },
+        {
+          "x": 694,
+          "y": 426
+        },
+        {
+          "x": 474,
+          "y": 646
+        },
+        {
+          "x": 474,
+          "y": 960
+        },
+        {
+          "x": 506,
+          "y": 928
+        },
+        {
+          "x": 872,
+          "y": 928
+        },
+        {
+          "x": 938,
+          "y": 994
+        },
+        {
+          "x": 1080,
+          "y": 994
+        },
+        {
+          "x": 1094,
+          "y": 1008
+        },
+        {
+          "x": 1094,
+          "y": 1174
+        },
+        {
+          "x": 1002,
+          "y": 1266
+        },
+        {
+          "x": 820,
+          "y": 1266
+        }
+      ]
+    },
+    {
+      "id": "69",
+      "name": "South Amboy - Midtown",
+      "color": "#7193C8",
+      "points": [
+        {
+          "x": 708,
+          "y": 400
+        },
+        {
+          "x": 708,
+          "y": 760
+        },
+        {
+          "x": 820,
+          "y": 872
+        },
+        {
+          "x": 820,
+          "y": 900
+        },
+        {
+          "x": 863,
+          "y": 900
+        },
+        {
+          "x": 943,
+          "y": 980
+        },
+        {
+          "x": 1088,
+          "y": 980
+        },
+        {
+          "x": 1108,
+          "y": 1000
+        },
+        {
+          "x": 1108,
+          "y": 1180
+        },
+        {
+          "x": 994,
+          "y": 1294
+        },
+        {
+          "x": 560,
+          "y": 1294
+        }
+      ]
+    },
+    {
+      "id": "1623",
+      "name": "Hoboken/NJ Transit & Paulus Hook - Brookfield Place",
+      "color": "#B8B8B8",
+      "points": [
+        {
+          "x": 366,
+          "y": 740
+        },
+        {
+          "x": 366,
+          "y": 886
+        },
+        {
+          "x": 454,
+          "y": 974
+        },
+        {
+          "x": 460,
+          "y": 974
+        },
+        {
+          "x": 492,
+          "y": 942
+        },
+        {
+          "x": 820,
+          "y": 942
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "haverstraw",
+      "name": "Haverstraw",
+      "x": 900,
+      "y": 160,
+      "lines": ["50"],
+      "label": {
+        "x": 874,
+        "y": 166,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ossining",
+      "name": "Ossining",
+      "x": 1040,
+      "y": 240,
+      "lines": ["50"],
+      "label": {
+        "x": 1066,
+        "y": 246,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "edgewater",
+      "name": "Edgewater Ferry Landing",
+      "x": 300,
+      "y": 160,
+      "lines": ["21"],
+      "label": {
+        "x": 274,
+        "y": 166,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "port-imperial",
+      "name": "Port Imperial / Weehawken",
+      "x": 304,
+      "y": 267,
+      "lines": ["11", "12", "21"],
+      "label": {
+        "x": 270,
+        "y": 273,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lincoln-harbor",
+      "name": "Lincoln Harbor",
+      "x": 300,
+      "y": 420,
+      "lines": ["18"],
+      "label": {
+        "x": 274,
+        "y": 426,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hoboken-14th",
+      "name": "Hoboken 14th Street",
+      "x": 307,
+      "y": 530,
+      "lines": ["12", "18"],
+      "label": {
+        "x": 274,
+        "y": 536,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "midtown",
+      "name": "Midtown / W. 39th St.",
+      "x": 690,
+      "y": 400,
+      "lines": ["11", "18", "19", "21", "60", "69"],
+      "label": {
+        "x": 734,
+        "y": 406,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hoboken-njt",
+      "name": "Hoboken / NJ Transit Terminal",
+      "x": 376,
+      "y": 740,
+      "lines": ["15", "16", "19", "1623"],
+      "label": {
+        "x": 342,
+        "y": 746,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "paulus-hook",
+      "name": "Paulus Hook",
+      "x": 463,
+      "y": 966,
+      "lines": ["19", "23", "45", "60", "1623"],
+      "label": {
+        "x": 424,
+        "y": 1000,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "liberty-harbor",
+      "name": "Liberty Harbor / Marin Blvd.",
+      "x": 400,
+      "y": 1060,
+      "lines": ["45"],
+      "label": {
+        "x": 374,
+        "y": 1066,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "brookfield-place",
+      "name": "Brookfield Place",
+      "x": 820,
+      "y": 914,
+      "lines": ["12", "16", "23", "60", "69", "1623"],
+      "label": {
+        "x": 840,
+        "y": 860,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pier-11",
+      "name": "Pier 11 / Wall St.",
+      "x": 1080,
+      "y": 1001,
+      "lines": ["12", "15", "32", "45", "60", "69"],
+      "label": {
+        "x": 1130,
+        "y": 1007,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "port-liberte",
+      "name": "Port Liberté",
+      "x": 320,
+      "y": 1220,
+      "lines": ["32"],
+      "label": {
+        "x": 294,
+        "y": 1226,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "belford",
+      "name": "Belford / Harbor Way",
+      "x": 820,
+      "y": 1266,
+      "lines": ["60"],
+      "label": {
+        "x": 820,
+        "y": 1236,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "south-amboy",
+      "name": "South Amboy",
+      "x": 560,
+      "y": 1294,
+      "lines": ["69"],
+      "label": {
+        "x": 534,
+        "y": 1300,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "11": ["port-imperial", "midtown"],
+    "12": ["port-imperial", "hoboken-14th", "brookfield-place", "pier-11"],
+    "15": ["hoboken-njt", "pier-11"],
+    "16": ["hoboken-njt", "brookfield-place"],
+    "18": ["lincoln-harbor", "hoboken-14th", "midtown"],
+    "19": ["midtown", "hoboken-njt", "paulus-hook"],
+    "21": ["edgewater", "port-imperial", "midtown"],
+    "23": ["paulus-hook", "brookfield-place"],
+    "32": ["port-liberte", "pier-11"],
+    "45": ["liberty-harbor", "paulus-hook", "pier-11"],
+    "50": ["haverstraw", "ossining"],
+    "60": ["midtown", "paulus-hook", "brookfield-place", "pier-11", "belford"],
+    "69": ["midtown", "brookfield-place", "pier-11", "south-amboy"],
+    "1623": ["hoboken-njt", "paulus-hook", "brookfield-place"]
+  },
+  "stationAliases": {
+    "id:8": "haverstraw",
+    "id:16": "ossining",
+    "id:5": "edgewater",
+    "id:11": "port-imperial",
+    "id:13": "lincoln-harbor",
+    "id:9": "hoboken-14th",
+    "id:14": "midtown",
+    "id:10": "hoboken-njt",
+    "id:17": "paulus-hook",
+    "id:12": "liberty-harbor",
+    "id:4": "brookfield-place",
+    "id:18": "pier-11",
+    "id:20": "port-liberte",
+    "id:2": "belford",
+    "id:30": "south-amboy"
+  },
+  "badges": [
+    {
+      "line": "11",
+      "num": "11",
+      "x": 480,
+      "y": 260,
+      "color": "#4FBFA5",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 314,
+      "y": 470,
+      "color": "#9A4597",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "15",
+      "num": "15",
+      "x": 560,
+      "y": 920,
+      "color": "#B0246A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "16",
+      "num": "16",
+      "x": 470,
+      "y": 810,
+      "color": "#F47D38",
+      "textColor": "#000000"
+    },
+    {
+      "line": "18",
+      "num": "18",
+      "x": 420,
+      "y": 560,
+      "color": "#EB859C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "19",
+      "num": "19",
+      "x": 560,
+      "y": 540,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "21",
+      "num": "21",
+      "x": 420,
+      "y": 274,
+      "color": "#0A86A8",
+      "textColor": "#000000"
+    },
+    {
+      "line": "23",
+      "num": "23",
+      "x": 620,
+      "y": 914,
+      "color": "#00B2E6",
+      "textColor": "#000000"
+    },
+    {
+      "line": "32",
+      "num": "32",
+      "x": 660,
+      "y": 1120,
+      "color": "#C0ABD2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "45",
+      "num": "45",
+      "x": 760,
+      "y": 1022,
+      "color": "#85C557",
+      "textColor": "#000000"
+    },
+    {
+      "line": "50",
+      "num": "50",
+      "x": 940,
+      "y": 200,
+      "color": "#3F6FD1",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "60",
+      "num": "60",
+      "x": 1094,
+      "y": 1140,
+      "color": "#E8C547",
+      "textColor": "#000000"
+    },
+    {
+      "line": "69",
+      "num": "69",
+      "x": 708,
+      "y": 620,
+      "color": "#7193C8",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1623",
+      "num": "1623",
+      "x": 366,
+      "y": 830,
+      "color": "#B8B8B8",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1290,
+      "minY": 10,
+      "maxY": 1430
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -74.0265,
+    "refLonEast": -74.0061,
+    "refXWest": 380,
+    "refXEast": 1080,
+    "refLatNorth": 40.7764,
+    "refLatSouth": 40.7032,
+    "refYNorth": 267,
+    "refYSouth": 1001
+  },
+  "stationIndex": [
+    {
+      "id": "2",
+      "schematicId": "belford",
+      "name": "Belford / Harbor Way",
+      "lat": 40.433438,
+      "lon": -74.078873,
+      "lines": ["60"],
+      "platformIds": ["2"],
+      "departureRouteIds": ["60"]
+    },
+    {
+      "id": "4",
+      "schematicId": "brookfield-place",
+      "name": "Brookfield Place",
+      "lat": 40.715029,
+      "lon": -74.017775,
+      "lines": ["12", "16", "1623", "23", "60", "69"],
+      "platformIds": ["4"],
+      "departureRouteIds": ["12", "16", "1623", "23", "60", "69"]
+    },
+    {
+      "id": "5",
+      "schematicId": "edgewater",
+      "name": "Edgewater Ferry Landing",
+      "lat": 40.827934,
+      "lon": -73.969722,
+      "lines": ["21"],
+      "platformIds": ["5"],
+      "departureRouteIds": ["21"]
+    },
+    {
+      "id": "8",
+      "schematicId": "haverstraw",
+      "name": "Haverstraw",
+      "lat": 41.192803,
+      "lon": -73.957989,
+      "lines": ["50"],
+      "platformIds": ["8"],
+      "departureRouteIds": ["50"]
+    },
+    {
+      "id": "10",
+      "schematicId": "hoboken-njt",
+      "name": "Hoboken / NJ Transit Terminal",
+      "lat": 40.735127,
+      "lon": -74.026492,
+      "lines": ["15", "16", "1623", "19"],
+      "platformIds": ["10"],
+      "departureRouteIds": ["15", "16", "1623", "19"]
+    },
+    {
+      "id": "9",
+      "schematicId": "hoboken-14th",
+      "name": "Hoboken 14th Street",
+      "lat": 40.752562,
+      "lon": -74.021875,
+      "lines": ["12", "18"],
+      "platformIds": ["9"],
+      "departureRouteIds": ["12", "18"]
+    },
+    {
+      "id": "12",
+      "schematicId": "liberty-harbor",
+      "name": "Liberty Harbor / Marin Blvd.",
+      "lat": 40.711277,
+      "lon": -74.043438,
+      "lines": ["45"],
+      "platformIds": ["12"],
+      "departureRouteIds": ["45"]
+    },
+    {
+      "id": "13",
+      "schematicId": "lincoln-harbor",
+      "name": "Lincoln Harbor",
+      "lat": 40.758716,
+      "lon": -74.02266,
+      "lines": ["18"],
+      "platformIds": ["13"],
+      "departureRouteIds": ["18"]
+    },
+    {
+      "id": "14",
+      "schematicId": "midtown",
+      "name": "Midtown / W. 39th St.",
+      "lat": 40.760595,
+      "lon": -74.003862,
+      "lines": ["11", "18", "19", "21", "60", "69"],
+      "platformIds": ["14"],
+      "departureRouteIds": ["11", "12", "18", "19", "21", "60", "69"]
+    },
+    {
+      "id": "16",
+      "schematicId": "ossining",
+      "name": "Ossining",
+      "lat": 41.157038,
+      "lon": -73.871415,
+      "lines": ["50"],
+      "platformIds": ["16"],
+      "departureRouteIds": ["50"]
+    },
+    {
+      "id": "17",
+      "schematicId": "paulus-hook",
+      "name": "Paulus Hook",
+      "lat": 40.713836,
+      "lon": -74.032389,
+      "lines": ["1623", "19", "23", "45", "60"],
+      "platformIds": ["17"],
+      "departureRouteIds": ["1623", "19", "23", "45", "60"]
+    },
+    {
+      "id": "18",
+      "schematicId": "pier-11",
+      "name": "Pier 11 / Wall St.",
+      "lat": 40.703161,
+      "lon": -74.006144,
+      "lines": ["12", "15", "32", "45", "60", "69"],
+      "platformIds": ["18"],
+      "departureRouteIds": ["12", "15", "32", "45", "60", "69"]
+    },
+    {
+      "id": "11",
+      "schematicId": "port-imperial",
+      "name": "Port Imperial / Weehawken",
+      "lat": 40.776397,
+      "lon": -74.010043,
+      "lines": ["11", "12", "21"],
+      "platformIds": ["11"],
+      "departureRouteIds": ["11", "12", "21"]
+    },
+    {
+      "id": "20",
+      "schematicId": "port-liberte",
+      "name": "Port Liberté",
+      "lat": 40.6873,
+      "lon": -74.075224,
+      "lines": ["32"],
+      "platformIds": ["20"],
+      "departureRouteIds": ["32"]
+    },
+    {
+      "id": "30",
+      "schematicId": "south-amboy",
+      "name": "South Amboy",
+      "lat": 40.489683,
+      "lon": -74.274482,
+      "lines": ["69"],
+      "platformIds": ["30"],
+      "departureRouteIds": ["69"]
+    }
+  ]
+}
