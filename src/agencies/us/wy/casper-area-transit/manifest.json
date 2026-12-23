@@ -1,0 +1,195 @@
+{
+  "id": "casper-area-transit",
+  "name": "Casper Area Transit",
+  "shortName": "LINK",
+  "serviceArea": "Casper, Wyoming",
+  "brandColor": "#1F4E8C",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wy"
+  },
+  "bounds": [
+    {
+      "minLat": 42.8075,
+      "maxLat": 42.8681,
+      "minLon": -106.402,
+      "maxLon": -106.2454
+    }
+  ],
+  "focus": {
+    "lat": 42.848,
+    "lon": -106.3209
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Transfer Center",
+      "lat": 42.848,
+      "lon": -106.3209
+    },
+    {
+      "name": "Walmart East",
+      "lat": 42.8508,
+      "lon": -106.2659
+    },
+    {
+      "name": "Walmart West",
+      "lat": 42.8179,
+      "lon": -106.3748
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "popularSurfaceRoutes": ["5560", "5562", "5561", "5565", "5563", "5564"],
+  "routeShortNames": {
+    "5560": "Blue",
+    "5562": "Green",
+    "5561": "Orange",
+    "5565": "Purple",
+    "5563": "Red",
+    "5564": "Yellow",
+    "6580": "Green/Blue",
+    "6581": "Red/Yellow"
+  },
+  "attribution": {
+    "name": "City of Casper, Casper Area Transit, via Passio Technologies",
+    "url": "https://www.casperwy.gov/services/casper_area_transit/index.php",
+    "license": "No explicit data licence or terms of reuse were found. Attributed on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Casper Area Transit GTFS (Passio)",
+        "url": "https://passio3.com/casper/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "casper-area-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F4E8C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/casper/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/casper/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/casper/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.casperwy.gov/services/casper_area_transit/index.php",
+      "noticeBlocks": {
+        "block": "[id^=\"post\"]",
+        "sections": {
+          "heading": "h2"
+        }
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en"
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Denver",
+    "closureNames": ["LINK"],
+    "separateServices": ["ASSIST"],
+    "lineIds": ["Blue", "Green", "Orange", "Purple", "Red", "Yellow"],
+    "routeLineMap": {
+      "5560": "Blue",
+      "5562": "Green",
+      "5561": "Orange",
+      "5565": "Purple",
+      "5563": "Red",
+      "5564": "Yellow"
+    },
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "titleIncludes": [
+            "Holiday Closures",
+            "Inclement Weather",
+            "Passenger Guidelines",
+            "Transit News"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 200,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(closed|closures?|suspend\\w*|cancell?\\w*|delay\\w*|detour\\w*|combined|no (link|service))\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "DETOUR"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
