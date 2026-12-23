@@ -71,6 +71,20 @@ const vendors: [string, unknown, (rows: (number | null)[], url: string) => unkno
     },
   ],
   [
+    "tripspark-flat",
+    {
+      ...{ kind: "tripspark", format: "json", dateTimezone: "UTC", vehicleTimeZone: "UTC" },
+      sessionTokenArgument: 3,
+    },
+    (rows, url) => {
+      if (url.includes("GetBaseData")) return { routes: [{ key: "k", shortName: "7" }] };
+      if (!url.includes("GetVehicles"))
+        return '<script>new Home.HomeViewModel("/", "maps", {}, "ZmljdGlvbmFs", document.body);</script>';
+      const vehicles = rows.map((row, i) => tripspark(i, row));
+      return vehicles.map((vehicle) => ({ ...vehicle, routeKey: "k" }));
+    },
+  ],
+  [
     "tsimobile",
     {
       ...{ kind: "tsimobile", format: "json" },
