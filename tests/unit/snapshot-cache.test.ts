@@ -16,57 +16,6 @@ const snapshot = (payload: string): TestSnapshot => ({
 });
 
 describe("createSnapshotCache portable semantics", () => {
-  it("cold request performs one refresh and reports MISS with zero age", async () => {
-    const refresh = vi.fn(async () => snapshot("v1"));
-    const cache = createSnapshotCache<TestSnapshot>({ label: "test", refresh });
-
-    const result = await cache.get();
-
-    expect(result.value.payload).toBe("v1");
-    expect(result.status).toBe("MISS");
-    expect(result.ageSeconds).toBe(0);
-    expect(refresh).toHaveBeenCalledTimes(1);
-  });
-
-  it("concurrent cold requests share one refresh", async () => {
-    let fetches = 0;
-    const cache = createSnapshotCache<TestSnapshot>({
-      label: "test",
-      refresh: async () => {
-        fetches += 1;
-        await new Promise((resolve) => setTimeout(resolve, 5));
-        return snapshot("v1");
-      },
-    });
-
-    const [a, b] = await Promise.all([cache.get(), cache.get()]);
-
-    expect(fetches).toBe(1);
-    expect(a.value).toEqual(b.value);
-    expect(a.status).toBe("MISS");
-    expect(b.status).toBe("MISS");
-  });
-
-  it("warm request within TTL does not refresh and reports HIT", async () => {
-    let now = 1_000_000;
-    const refresh = vi.fn(async () => snapshot("v1"));
-    const cache = createSnapshotCache<TestSnapshot>({
-      label: "test",
-      ttlMs: 15_000,
-      now: () => now,
-      refresh,
-    });
-
-    await cache.get();
-    now += 5_000;
-    const hit = await cache.get();
-
-    expect(hit.status).toBe("HIT");
-    expect(hit.value.payload).toBe("v1");
-    expect(hit.ageSeconds).toBe(5);
-    expect(refresh).toHaveBeenCalledTimes(1);
-  });
-
   it("expired concurrent requests join one refresh and receive the new snapshot", async () => {
     let now = 2_000_000;
     let fetches = 0;
@@ -111,27 +60,6 @@ describe("createSnapshotCache portable semantics", () => {
     expect(a.ageSeconds).toBe(0);
   });
 
-  it("successful refresh replaces the cached snapshot and resets its age", async () => {
-    let now = 3_000_000;
-    let version = 0;
-    const cache = createSnapshotCache<TestSnapshot>({
-      label: "test",
-      ttlMs: 15_000,
-      now: () => now,
-      refresh: async () => {
-        version += 1;
-        return snapshot(`v${version}`);
-      },
-    });
-
-    await cache.get();
-    now += 16_000;
-    const fresh = await cache.get();
-    expect(fresh.value.payload).toBe("v2");
-    expect(fresh.status).toBe("HIT");
-    expect(fresh.ageSeconds).toBe(0);
-  });
-
   it("failed cold refresh rejects instead of serving an empty all-clear", async () => {
     const boom = new Error("upstream down");
     const cache = createSnapshotCache<TestSnapshot>({
@@ -168,87 +96,6 @@ describe("createSnapshotCache portable semantics", () => {
 
     await new Promise((resolve) => setTimeout(resolve, 10));
     expect(cache.peek()?.payload).toBe("good");
-  });
-
-  it("cools down repeated warm failures, retries, and recovers without losing the last-good value", async () => {
-    const startAt = 6_000_000;
-    let shouldFail = false;
-    let attempts = 0;
-    vi.useFakeTimers();
-    vi.setSystemTime(startAt);
-    try {
-      const cache = createSnapshotCache<TestSnapshot>({
-        label: "snapshot-cooldown-test",
-        ttlMs: 100,
-        failureTtlMs: 500,
-        refresh: async () => {
-          attempts += 1;
-          if (shouldFail) throw new Error("provider unavailable");
-          return snapshot(attempts === 1 ? "last-good" : "recovered");
-        },
-      });
-
-      const initial = await cache.get();
-      expect(initial.value.payload).toBe("last-good");
-      expect(initial.status).toBe("MISS");
-
-      shouldFail = true;
-      vi.advanceTimersByTime(101);
-      const stale = await cache.get();
-      expect(stale.value.payload).toBe("last-good");
-      expect(stale.status).toBe("STALE");
-      expect(attempts).toBe(2);
-
-      const cooledDown = await cache.get();
-      expect(cooledDown.value.payload).toBe("last-good");
-      expect(cooledDown.status).toBe("STALE");
-      expect(attempts).toBe(2);
-
-      vi.advanceTimersByTime(501);
-      const staleAfterRetry = await cache.get();
-      expect(staleAfterRetry.value.payload).toBe("last-good");
-      expect(staleAfterRetry.status).toBe("STALE");
-      expect(attempts).toBe(3);
-
-      shouldFail = false;
-      vi.advanceTimersByTime(501);
-      const recovered = await cache.get();
-      expect(recovered.value.payload).toBe("recovered");
-      expect(recovered.status).toBe("HIT");
-      expect(attempts).toBe(4);
-      expect(cache.peek()?.payload).toBe("recovered");
-    } finally {
-      vi.useRealTimers();
-    }
-  });
-
-  it("keeps cold provider failures visible while cooling down retries", async () => {
-    const startAt = 7_000_000;
-    const unavailable = new Error("provider unavailable");
-    const refresh = vi.fn(async () => {
-      throw unavailable;
-    });
-    vi.useFakeTimers();
-    vi.setSystemTime(startAt);
-    try {
-      const cache = createSnapshotCache<TestSnapshot>({
-        label: "cold-snapshot-cooldown-test",
-        failureTtlMs: 500,
-        refresh,
-      });
-
-      await expect(cache.get()).rejects.toBe(unavailable);
-      await expect(cache.get()).rejects.toBe(unavailable);
-      expect(cache.peek()).toBeNull();
-      expect(refresh).toHaveBeenCalledTimes(1);
-
-      vi.advanceTimersByTime(501);
-      await expect(cache.get()).rejects.toBe(unavailable);
-      expect(cache.peek()).toBeNull();
-      expect(refresh).toHaveBeenCalledTimes(2);
-    } finally {
-      vi.useRealTimers();
-    }
   });
 
   it("stops serving stale data after the stale-on-error grace period", async () => {

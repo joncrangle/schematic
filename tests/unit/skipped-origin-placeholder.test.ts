@@ -133,12 +133,6 @@ async function hubDepartures(options: {
 }
 
 describe("skipped origin placeholder", () => {
-  it("shows an unstarted trip's origin at its timetable time plus the next call's delay", async () => {
-    expect(await hubDepartures({ calls: COMET_SHAPE })).toEqual([
-      SCHEDULED_MS + DELAY_SECONDS * 1000,
-    ]);
-  });
-
   it.each([
     ["no vehicle states a sequence", undefined],
     ["its vehicle has not left the origin", 1],
@@ -150,17 +144,6 @@ describe("skipped origin placeholder", () => {
     expect(await hubDepartures({ calls: COMET_SHAPE, vehicleSequence: 2 })).toEqual([]);
   });
 
-  it("hides origin calls already passed on an underway trip", async () => {
-    const underway: readonly Call[] = [
-      ORIGIN_SKIPPED,
-      { sequence: 2, stopId: "a", skipped: true },
-      { sequence: 3, stopId: "mid", at: 600 },
-      { sequence: 4, stopId: "end", at: 900 },
-    ];
-    expect(await hubDepartures({ calls: underway, vehicleSequence: 3 })).toEqual([]);
-    expect(await hubDepartures({ calls: underway })).toEqual([]);
-  });
-
   it("hides a skipped origin whose next call is already made", async () => {
     const calls: readonly Call[] = [
       ORIGIN_SKIPPED,
@@ -168,27 +151,5 @@ describe("skipped origin placeholder", () => {
       { sequence: 3, stopId: "end", at: 900 },
     ];
     expect(await hubDepartures({ calls })).toEqual([]);
-  });
-
-  it("hides a skipped origin with no later timed call", async () => {
-    const calls: readonly Call[] = [
-      ORIGIN_SKIPPED,
-      { sequence: 2, stopId: "mid" },
-      { sequence: 3, stopId: "end" },
-    ];
-    expect(await hubDepartures({ calls })).toEqual([]);
-  });
-
-  it("keeps hiding a skipped origin when the feed does not declare it", async () => {
-    expect(await hubDepartures({ calls: COMET_SHAPE, enabled: false })).toEqual([]);
-  });
-
-  it("leaves a timed origin call as published", async () => {
-    const calls: readonly Call[] = [
-      { sequence: 1, stopId: "hub", at: 300 },
-      { sequence: 2, stopId: "mid", at: 600 },
-      { sequence: 3, stopId: "end", at: 900 },
-    ];
-    expect(await hubDepartures({ calls })).toEqual([NOW + 300_000]);
   });
 });

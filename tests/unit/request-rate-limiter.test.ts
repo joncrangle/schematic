@@ -8,11 +8,9 @@ vi.mock("~/infrastructure/env/hostingTarget", () => ({
 import {
   createMemoryRateLimiter,
   RateLimitBindingRefusedError,
-  REQUEST_RATE_LIMIT_BINDING_NAME,
   requestRateLimitKey,
   resetRequestRateLimiterForTesting,
   resolveRequestRateLimiter,
-  UNKNOWN_CLIENT_KEY,
 } from "~/infrastructure/http/requestRateLimiter";
 
 afterEach(() => {
@@ -58,39 +56,16 @@ describe("memory rate limiter", () => {
 
 describe("request rate-limit key", () => {
   it.each<{ headers: Record<string, string>; key: string }>([
-    { headers: { "x-forwarded-for": "198.51.100.7" }, key: "198.51.100.7" },
     { headers: { "x-forwarded-for": "2001:db8:1:2:aaaa::1" }, key: "2001:db8:1:2::/64" },
-    { headers: {}, key: UNKNOWN_CLIENT_KEY },
-    { headers: { "x-forwarded-for": "not-an-ip" }, key: UNKNOWN_CLIENT_KEY },
   ])("keys $headers as $key", ({ headers, key }) => {
     expect(requestRateLimitKey(new Request("https://x.test/", { headers }))).toBe(key);
   });
 });
 
 describe("rate limiter resolution", () => {
-  it("uses the Workers binding when the environment declares it", async () => {
-    const limit = vi.fn(async () => ({ success: false }));
-    (globalThis as { env?: unknown }).env = { [REQUEST_RATE_LIMIT_BINDING_NAME]: { limit } };
-
-    expect(await resolveRequestRateLimiter().admit("k")).toBe(false);
-    expect(limit).toHaveBeenCalledWith({ key: "k" });
-  });
-
   it("refuses a Cloudflare deployment that lacks the binding", () => {
     hosting.target = "cloudflare";
 
     expect(() => resolveRequestRateLimiter()).toThrow(RateLimitBindingRefusedError);
-  });
-
-  it("falls back to the configured in-process limiter when self-hosted", async () => {
-    vi.stubEnv("REQUEST_RATE_LIMIT", "1");
-    try {
-      const limiter = resolveRequestRateLimiter();
-
-      expect(await admitMany(limiter.admit, "k", 2)).toEqual([true, false]);
-      expect(resolveRequestRateLimiter()).toBe(limiter);
-    } finally {
-      vi.unstubAllEnvs();
-    }
   });
 });

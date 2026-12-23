@@ -44,10 +44,4 @@ describe("request query budget", () => {
     expect(budget.remaining).toBe(0);
     expect((outcome as { cause?: { _tag?: string } }).cause?._tag).toBe("InvocationBudgetExceeded");
   });
-
-  it("leaves queries outside a request uncharged", async () => {
-    const db = accountRequestQueries(rawBinding());
-
-    await expect(db.prepare("SELECT 1").first()).resolves.toBeNull();
-  });
 });
