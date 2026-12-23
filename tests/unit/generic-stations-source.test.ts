@@ -1291,6 +1291,99 @@ describe("trips the timetable lacks", () => {
   });
 });
 
+describe("a metro terminal whose bulk feed lists only arriving trains", () => {
+  const now = 1_700_000_000_000;
+  const schematic = makeStationSchematic(["North End", "Middle", "South End"]);
+  const call = (tripId: string, minutes: number, stopSequence: number) =>
+    encodeSubwayTripUpdateEntity({
+      entityId: tripId,
+      routeId: "1",
+      stopId: "arrive",
+      stopSequence,
+      arrivalTimeSec: now / 1000 + minutes * 60,
+    });
+  const read = async (
+    name: string,
+    routeType: "subway" | "rail",
+    board: string,
+    calls: Uint8Array[],
+  ) => {
+    const requests: string[] = [];
+    const provider = createAgencyProvider({
+      manifest: makeTestManifest({
+        stationService: { routeType },
+        realtime: {
+          feeds: [
+            {
+              kind: "station_trip_updates",
+              url: `https://${name}.test/trips`,
+              format: "protobuf",
+            },
+            {
+              kind: "station_departures",
+              url: `https://${name}.test/board/{stopId}`,
+              format: "json",
+              lineIds: ["1"],
+              departurePlatformIds: ["leave"],
+            },
+          ],
+        },
+      }),
+      schematic: {
+        ...schematic,
+        stationIndex: schematic.stationIndex!.map((station, index) =>
+          index === 0 ? { ...station, platformIds: ["leave", "arrive"] } : station,
+        ),
+      },
+    });
+    const source = provider.createStationsSource!({
+      now: () => now,
+      fetch: (async (input: RequestInfo | URL) => {
+        const url = String(input);
+        requests.push(url);
+        if (url.endsWith("/trips"))
+          return new Response(new Uint8Array(encodeFeed(now / 1000, calls)));
+        return Response.json([
+          {
+            line: "1",
+            direction: "0",
+            nextTrains: board,
+            directionText: "Southbound to South End",
+          },
+        ]);
+      }) as unknown as typeof fetch,
+      getTripTerminals: () =>
+        Effect.succeed(
+          new Map(["in-1", "in-2"].map((id) => [id, { stopId: "arrive", stopSequence: 9 }])),
+        ),
+    });
+    const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["north-end"] }));
+    return {
+      rows: card!.arrivals.map(({ label, times }) => [
+        label,
+        ...times.map((time) => Math.round((time - now) / 60_000)),
+      ]),
+      boards: requests.filter((url) => url.includes("/board/")),
+    };
+  };
+  const arriving = [call("in-1", 3, 9), call("in-2", 8, 9)];
+
+  it("lists the operator's own departures once, from the leaving platform alone", async () => {
+    const { rows, boards } = await read("stated", "subway", "4, 9", arriving);
+    expect(rows).toEqual([["Southbound", 4, 9]]);
+    expect(boards).toEqual(["https://stated.test/board/leave"]);
+  });
+
+  it.each([
+    ["turns arriving metro trains around", "subway", arriving, [["Eastbound", 3, 8]]],
+    ["keeps a listed departure alone", "subway", [...arriving, call("out", 5, 1)], [["", 5]]],
+    ["claims no departure for a commuter train", "rail", arriving, []],
+  ] as const)("%s when the board is empty", async (name, routeType, calls, expected) => {
+    const { rows } = await read(name.replaceAll(" ", "-"), routeType, "", [...calls]);
+    expect(rows).toEqual(expected);
+  });
+});
+
 it("names trips the feed numbers its own way by their last listed call", async () => {
   const lookedUp: string[] = [];
   const rows = await townRows(
