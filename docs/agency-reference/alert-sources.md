@@ -1595,6 +1595,11 @@ These run after decoding, for direct and daemon sources alike:
   line is passed over when it names the same days. When only a link stands under a title, the title
   is read.
 
+  A holiday may give its date in brackets, as in "No bus service: Christmas Day (12/25)". A list of
+  the holidays an agency doesn't run on closes each one, except a day whose "service will end 1 hour
+  early". Undated lines under a heading like "Christmas Eve Schedule - December 24, 2026" are about
+  that day, up to the next dated line.
+
   What stops may stand in brackets, as in "CLOSED (no fixed-route or Dial-A-Ride services)", when
   it names fixed routes, buses or transit. A bracket that names only another service leaves the
   sentence unread.

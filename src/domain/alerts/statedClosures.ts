@@ -29,6 +29,7 @@ import {
   holidayDate,
   isBesideService,
   isEarlyDay,
+  isHolidaysOwn,
   isLastTrips,
   isOperatingDetail,
   isSeasonNote,
@@ -185,7 +186,7 @@ function compile() {
       /^(?<subject>.+) announces (?:schedule|service) changes for the (?:\d{4} )?holidays?(?: season)?$/iu,
     /** A caption of the routes a notice is posted under. */
     routesCaption:
-      /^routes? affected: (?<routes>[\p{L}\p{N}]{1,4}(?:(?:, ?| )[\p{L}\p{N}]{1,4})*)$/iu,
+      /^routes?(?: affected)?: (?<routes>[\p{L}\p{N}]{1,4}(?:(?:, ?| & | )[\p{L}\p{N}]{1,4})*)$/iu,
     /** A caption of the day a notice took effect. */
     effectiveDate: /^effective date: (\d{1,2})\/(\d{1,2})\/(\d{4}|\d{2})$/iu,
     /** A heading over each route's hours on the day named before it. */
@@ -223,6 +224,11 @@ function compile() {
     /** A line with only a weekday and its date, which heads the lines under it. */
     dateHeading: new RegExp(
       String.raw`^(?<weekday>${WEEKDAY}),? (?:(?<month>\d{1,2})/(?<day>\d{1,2})/(?<year>\d{4}|\d{2})|(?<named>${calendarDay})):?$`,
+      "iu",
+    ),
+    /** A line that heads the times of one holiday, as in "Christmas Eve Schedule - December 24". */
+    scheduleHeading: new RegExp(
+      String.raw`^(?<holiday>${FIXED_HOLIDAY}) (?:service )?(?:schedule|hours) ?[-\u2013\u2014:] ?(?<named>${calendarDay})$`,
       "iu",
     ),
     /** A line with only a date, which heads its lines when the notice has more than one. */
@@ -440,11 +446,18 @@ function withoutStandingLists(text: string, agency: Agency, now: number): string
     .split(/\r?\n/u)
     .flatMap((line) => {
       const bare = plain(line);
-      if (!/\bdo(?:es)? not (?:operate|run|provide)\b/iu.test(bare)) return [line];
-      return sentencesOf(bare).flatMap((sentence) => {
+      if (!/\b(?:do(?:es)?|will) not (?:operate|run|provide)\b/iu.test(bare)) return [line];
+      const sentences = sentencesOf(bare);
+      const lists = sentences.map((sentence) => {
         const listed = standingList(sentence, now, agency.jurisdiction?.country);
-        return listed && isAgencyService(listed.subject, agency) ? listed.sentences : [sentence];
+        return listed &&
+          !compiled!.conditional.test(sentence) &&
+          isAgencyService(listed.subject, agency)
+          ? listed.sentences
+          : undefined;
       });
+      if (!lists.some(Boolean)) return [line];
+      return sentences.flatMap((sentence, index) => lists[index] ?? [sentence]);
     })
     .join("\n");
 }
@@ -759,7 +772,14 @@ function isPostedOver(sentence: string, day: number): boolean {
 /** True for a caption that keeps a notice posted through the closed day. */
 function isPostedUntil(sentence: string, day: number): boolean {
   const [, month, date, year] = compiled!.effectiveUntil.exec(sentence) ?? [];
-  return !!year && Date.UTC((Number(year) % 100) + 2000, Number(month) - 1, Number(date)) >= day;
+  return (
+    !!year &&
+    Date.UTC(
+      year.length > 2 ? Number(year) : Number(year) + 2000,
+      Number(month) - 1,
+      Number(date),
+    ) >= day
+  );
 }
 
 /** When buses the day before run past midnight, the closure starts once they stop. */
@@ -794,7 +814,10 @@ function saysNothingOfService(sentence: string, agency: Agency): boolean {
   if (owner !== undefined) return !owner || isOwnName(owner.trim().replace(/'s?$/u, ""), agency);
   const announcer = announcement.exec(bare)?.groups?.subject ?? announcedAgency(sentence);
   if (announcer !== undefined) return isOwnName(announcer, agency);
-  const listed = routesCaption.exec(bare)?.groups?.routes?.toUpperCase().split(/[ ,]+/u);
+  const listed = routesCaption
+    .exec(bare)
+    ?.groups?.routes?.toUpperCase()
+    .split(/[ ,&]+/u);
   const lineIds = agency.alertInterpretation?.lineIds ?? [];
   if (!listed || lineIds.length === 0) return false;
   // A caption of only some routes may be all that a closure below it reaches.
@@ -803,6 +826,9 @@ function saysNothingOfService(sentence: string, agency: Agency): boolean {
 
 /** The day a heading gives, spelled out. Undefined when either number could be the month. */
 function headedDay(line: string): string | undefined {
+  const schedule = compiled!.scheduleHeading.exec(line)?.groups;
+  if (schedule)
+    return isHolidaysOwn(schedule.named!, schedule.holiday!) ? schedule.named : undefined;
   const { weekday, month, day, year, named } = compiled!.dateHeading.exec(line)?.groups ?? {};
   if (!weekday || named) return weekday && `${weekday}, ${named}`;
   const dayOf = (monthOfYear: number, date: number) => {

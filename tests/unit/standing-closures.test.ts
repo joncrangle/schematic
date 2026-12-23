@@ -734,6 +734,21 @@ describe("closed days, however they are written", () => {
       "[EN ESPA\u00d1OL ABAJO]\n\ud83d\udcc5 Thurs., Dec. 24: No fixed-route bus service. \ud83d\ude90 RIDE will operate on a Sunday schedule from 9 AM\u20136 PM.\n\ud83c\udf85 Fri., Dec. 25 & \ud83c\udf89 Fri., Jan. 1: \u26d4 NO FICTIONAL AREA TRANSIT OR RIDE SERVICE.\nMore information: example.com\n------------\njueves, 24 de dic.: No habr\u00e1 servicio.\nviernes, 25 de dic. y viernes, 1 de ene.: No habr\u00e1 servicio.",
       ["2026-12-24", "2026-12-25", "2027-01-01"],
     ],
+    [
+      "holidays with their dates in brackets",
+      "NO Bus Service: Christmas Day (12/25) & New Years Day (1/1/27).",
+      ["2026-12-25", "2027-01-01"],
+    ],
+    [
+      "a list of holidays with one that only ends early",
+      "Routes: 1, 2 & 9\nEffective until 12/31/2100:\nFAT will not run on these holidays: New Year's Day, MLK Jr. Day, Good Friday, Memorial Day, Christmas Eve - Service will end 1 hour early, Christmas Day",
+      ["2026-12-25", "2027-01-01"],
+    ],
+    [
+      "a line under another day's timetable",
+      "FAT is now hiring drivers.\nChristmas Eve Schedule - December 24, 2026\nBlue Line 4:00 p.m.\nNote: the 2:30 p.m. departure will NOT operate.\nNo Service on Christmas Day, December 25, 2026",
+      ["2026-12-25"],
+    ],
   ])("closes only the days stated by %s", (_, text, days) => {
     expect(closed(text)).toEqual(days);
   });
@@ -757,6 +772,9 @@ describe("closed days, however they are written", () => {
     "Regular schedule will run through Friday, 01/08/2027. FAT will be closed 12/25/2026.",
     "Affected Routes:\n9\nThere is no service on 12/25/2026.",
     "Dec. 25: No RIDE service.",
+    "No Bus Service: Christmas Day (12/26) & New Years Day (1/1/27).",
+    "If snow falls, FAT will not run on these holidays: Good Friday, Memorial Day, Christmas Day",
+    "Christmas Eve Schedule - December 23, 2026\nNote: the 2:30 p.m. departure will NOT operate.\nNo Service on Christmas Day, December 25, 2026",
     "[EN ESPA\u00d1OL ABAJO]\nDec. 25: No bus service.\n------------\n24 de dic.: No habr\u00e1 servicio.",
   ])("closes nothing for %s", (text) => {
     expect(closed(text)).toEqual([]);
