@@ -1,0 +1,250 @@
+{
+  "id": "coast-rta",
+  "name": "Coast RTA",
+  "shortName": "Coast RTA",
+  "serviceArea": "Horry and Georgetown counties, South Carolina",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "sc"
+  },
+  "bounds": [
+    {
+      "minLat": 33.31,
+      "maxLat": 34.07,
+      "minLon": -79.57,
+      "maxLon": -78.64
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Coast RTA (Waccamaw Regional Transportation Authority)",
+    "url": "https://coastrta.com/",
+    "license": "No explicit reuse terms were found for the published GTFS and TransLoc feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Coast RTA GTFS",
+        "url": "https://coastrta.transloc.com/Secure/Admin/Reports/GTFSDownload.aspx",
+        "cacheFileName": "coast-rta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0091F2",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "transloc",
+        "format": "json",
+        "url": "https://coastrta.transloc.com/Services/JSONPRelay.svc",
+        "routeIds": [
+          "103",
+          "84",
+          "40",
+          "153",
+          "58",
+          "128",
+          "129",
+          "79",
+          "82",
+          "78",
+          "106",
+          "104",
+          "156",
+          "157",
+          "158",
+          "159",
+          "160",
+          "162",
+          "176",
+          "141",
+          "140",
+          "143",
+          "142",
+          "136",
+          "137",
+          "144",
+          "152",
+          "154",
+          "155",
+          "163",
+          "164",
+          "146",
+          "145",
+          "171",
+          "174",
+          "175",
+          "150",
+          "149",
+          "147",
+          "148"
+        ],
+        "idPrefix": "TL-",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "routeShortNames": {
+    "TL-103": "1",
+    "TL-84": "2",
+    "TL-40": "3",
+    "TL-153": "4X",
+    "TL-58": "7",
+    "TL-128": "10",
+    "TL-129": "11",
+    "TL-79": "14",
+    "TL-82": "15N",
+    "TL-78": "15S",
+    "TL-106": "16",
+    "TL-104": "17",
+    "TL-156": "4X",
+    "TL-157": "4X",
+    "TL-158": "4X",
+    "TL-159": "4X",
+    "TL-160": "4X",
+    "TL-162": "4X",
+    "TL-176": "4X",
+    "TL-141": "7A",
+    "TL-140": "7H",
+    "TL-143": "7H",
+    "TL-142": "7H",
+    "TL-136": "7X",
+    "TL-137": "7X",
+    "TL-144": "11H",
+    "TL-152": "11X",
+    "TL-154": "14H",
+    "TL-155": "14H",
+    "TL-163": "14X",
+    "TL-164": "14X",
+    "TL-146": "15SH",
+    "TL-145": "15SH",
+    "TL-171": "16H",
+    "TL-174": "16 Limited",
+    "TL-175": "16 Limited",
+    "TL-150": "17H",
+    "TL-149": "17H",
+    "TL-147": "17X",
+    "TL-148": "17X"
+  },
+  "popularSurfaceRoutes": ["TL-58", "TL-104", "TL-78", "TL-106", "TL-82"],
+  "cityPresets": [
+    {
+      "name": "Ivory Wilson Transfer Center",
+      "lat": 33.696,
+      "lon": -78.882
+    },
+    {
+      "name": "Conway Terminal",
+      "lat": 33.832,
+      "lon": -79.053
+    },
+    {
+      "name": "Georgetown Transfer Center",
+      "lat": 33.376,
+      "lon": -79.291
+    }
+  ],
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Coast RTA observes the holidays of New Year\u2019s Day, Thanksgiving and Christmas",
+        "url": "https://coastrta.com/coast-rta-routes/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Coast RTA observes the holidays of New Year\u2019s Day, Thanksgiving and Christmas",
+        "url": "https://coastrta.com/coast-rta-routes/"
+      },
+      {
+        "date": "2027-11-25",
+        "text": "Coast RTA observes the holidays of New Year\u2019s Day, Thanksgiving and Christmas",
+        "url": "https://coastrta.com/coast-rta-routes/"
+      },
+      {
+        "date": "2027-12-25",
+        "text": "Coast RTA observes the holidays of New Year\u2019s Day, Thanksgiving and Christmas",
+        "url": "https://coastrta.com/coast-rta-routes/"
+      }
+    ],
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": [
+      "TL-103",
+      "TL-84",
+      "TL-40",
+      "TL-153",
+      "TL-58",
+      "TL-128",
+      "TL-129",
+      "TL-79",
+      "TL-82",
+      "TL-78",
+      "TL-106",
+      "TL-104"
+    ],
+    "routeLineMap": {
+      "TL-156": "TL-153",
+      "TL-157": "TL-153",
+      "TL-158": "TL-153",
+      "TL-159": "TL-153",
+      "TL-160": "TL-153",
+      "TL-162": "TL-153",
+      "TL-176": "TL-153",
+      "TL-141": "TL-58",
+      "TL-140": "TL-58",
+      "TL-143": "TL-58",
+      "TL-142": "TL-58",
+      "TL-136": "TL-58",
+      "TL-137": "TL-58",
+      "TL-144": "TL-129",
+      "TL-152": "TL-129",
+      "TL-154": "TL-79",
+      "TL-155": "TL-79",
+      "TL-163": "TL-79",
+      "TL-164": "TL-79",
+      "TL-146": "TL-78",
+      "TL-145": "TL-78",
+      "TL-171": "TL-106",
+      "TL-174": "TL-106",
+      "TL-175": "TL-106",
+      "TL-150": "TL-104",
+      "TL-149": "TL-104",
+      "TL-147": "TL-104",
+      "TL-148": "TL-104"
+    },
+    "routeNames": {
+      "TL-103": ["Route 1"],
+      "TL-84": ["Route 2"],
+      "TL-40": ["Route 3"],
+      "TL-153": ["Route 4X"],
+      "TL-58": ["Route 7"],
+      "TL-128": ["Route 10"],
+      "TL-129": ["Route 11"],
+      "TL-79": ["Route 14"],
+      "TL-82": ["Route 15N"],
+      "TL-78": ["Route 15S"],
+      "TL-106": ["Route 16"],
+      "TL-104": ["Route 17"]
+    }
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "transloc-messages",
+      "url": "https://coastrta.transloc.com/Services/JSONPRelay.svc/GetTwitterJSON",
+      "language": "en",
+      "pollIntervalSeconds": 300,
+      "coverage": "partial"
+    }
+  ]
+}
