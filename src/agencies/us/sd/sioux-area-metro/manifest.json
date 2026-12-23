@@ -1,0 +1,254 @@
+{
+  "id": "sioux-area-metro",
+  "name": "Sioux Area Metro",
+  "shortName": "SAM",
+  "serviceArea": "Sioux Falls, South Dakota",
+  "brandColor": "#1F5AA6",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "sd"
+  },
+  "bounds": [
+    {
+      "minLat": 43.5,
+      "maxLat": 43.606,
+      "minLon": -96.81,
+      "maxLon": -96.649
+    }
+  ],
+  "focus": {
+    "lat": 43.5449,
+    "lon": -96.7254
+  },
+  "cityPresets": [
+    {
+      "name": "The Bus Stop (TBS)",
+      "lat": 43.5449,
+      "lon": -96.7254
+    },
+    {
+      "name": "Southwest Center",
+      "lat": 43.5048,
+      "lon": -96.7715
+    },
+    {
+      "name": "Walmart East",
+      "lat": 43.5417,
+      "lon": -96.6598
+    }
+  ],
+  "routeShortNames": {
+    "Orang": "Orange",
+    "Purpl": "Purple",
+    "Yello": "Yellow"
+  },
+  "popularSurfaceRoutes": [
+    "Blue",
+    "Orang",
+    "Green",
+    "Pink",
+    "Purpl",
+    "Red",
+    "Yello",
+    "Black",
+    "Gray"
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Sioux Area Metro (City of Sioux Falls), data via ETA Transit Systems",
+    "url": "https://siouxareametro.info/",
+    "license": "Published by ETA Transit Systems for Sioux Area Metro. No explicit open-data licence or reuse terms were found. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "feeds": [
+      {
+        "name": "Sioux Area Metro GTFS",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/siouxareametro.etaspot.net/gtfs.zip",
+        "cacheFileName": "sioux-area-metro-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F5AA6",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/siouxareametro.etaspot.net/position_updates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/siouxareametro.etaspot.net/trip_updates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "predictionTimeSource": "static-with-delay",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://s3.amazonaws.com/etatransit.gtfs/siouxareametro.etaspot.net/alerts.pb",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "language": "en",
+      "pollIntervalSeconds": 120,
+      "coverage": "partial"
+    },
+    {
+      "type": "web",
+      "url": "https://siouxareametro.info/",
+      "parser": "notice-blocks",
+      "noticeBlocks": {
+        "block": ".alert-row",
+        "emptyTexts": ["No updates."]
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900
+    },
+    {
+      "type": "web",
+      "url": "https://siouxareametro.info/",
+      "parser": "notice-blocks",
+      "noticeBlocks": {
+        "block": ".large-8"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Chicago",
+    "lineIds": ["Blue", "Orang", "Green", "Pink", "Purpl", "Red", "Yello", "Black", "Gray"],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus )?service (today|until further notice)\\b",
+            "\\b(will not (be )?(run|running|operate|operating)|not (running|operating)) (today|tonight|until further notice)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 460,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": ["^(?![\\s\\S]*\\bclosed\\b)[\\s\\S]*\\bdetour removed\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 450,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(closed|closures?|temporary stops?|detour\\w*|re-?rout\\w*|construction)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 440,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(service ends early|holiday|delays?|delayed|reduced|cancel\\w*|suspen\\w*|no (bus )?service)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 400,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "MODIFIED_SERVICE"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
