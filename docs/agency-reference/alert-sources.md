@@ -506,13 +506,13 @@ pages in `tests/fixtures/ghd-news/`. After changing either side, run
 
 ### `heading-service-notices`
 
-Yearless update-card archives require a `publicationReference` with a fixed
-`publicationYear`, `validFrom`, and `validThrough`. Set it only when a dated,
-authoritative publication establishes the archive edition. The parser uses that
-year for every card and rejects the board outside the declared validity window;
-it never assigns the polling year. Refresh the reference when new dated evidence
-establishes a new edition. This keeps old yearless incidents from returning in a
-later year. Card dates and explicit date ranges use the agency timezone.
+A yearless update-card archive or social post board declares a
+`publicationReference` once a dated, authoritative publication shows it is
+current. The field marks the board as known to be yearless; its dates record that
+publication and never expire the board. A card takes the latest occurrence of its
+date, because the board lists past posts, and an "until" date earlier in the year
+than its card is next year's. An abandoned board would therefore show old cards again. Card dates
+and explicit date ranges use the agency timezone.
 
 Reads heading-led sections inside a page's `main`, for operators mixing
 schedules and advisories on one page. It keeps sections about a detour, closure,

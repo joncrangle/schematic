@@ -892,43 +892,41 @@
       "error": true
     },
     {
-      "name": "uncertain archive bounded cards do not persist or erase independent closure",
-      "now": 1824595200000,
-      "error": true,
-      "html": "<main><div class=\"service-update\"><h4>October 19 3:51pm</h4><p>East Stop is closed today until further notice.</p></div><div class=\"service-update\"><h4>October 18 1:26pm</h4><p>Route 8: West Stop is closed for today.</p></div><div class=\"service-update\"><h4>October 17 5:00pm</h4><p>Route 8 is closed until October 18.</p></div><div class=\"service-update\"><h4>October 17 4:00pm</h4><p>Route 8 is closed until 21:00PM.</p></div><div class=\"service-update\"><h4>October 17 3:00pm</h4><p>Route 8: no closures.</p></div></main>",
+      "name": "dates a yearless archive by each card's latest occurrence",
+      "now": 1799172000000,
+      "timeZone": "America/Edmonton",
+      "publicationReference": {
+        "publicationYear": 2026,
+        "validFrom": "2026-09-30",
+        "validThrough": "2026-11-30"
+      },
+      "html": "<main><div class=\"service-update\"><h4>January 4 9:00am</h4><p>Route 8 is suspended until further notice.</p></div><div class=\"service-update\"><h4>December 30 3:00pm</h4><p>Route 8 is closed until January 20.</p></div></main>",
       "routeNames": {
         "8": [
           "Route 8"
         ]
       },
-      "stopNames": {
-        "east": [
-          "East Stop"
-        ],
-        "west": [
-          "West Stop"
-        ]
-      },
       "notices": [
         {
-          "title": "October 19 3:51pm: East Stop is closed today until further notice.",
-          "description": "East Stop is closed today until further notice.",
-          "affectedStations": [
-            "east"
-          ],
-          "targets": [
-            {
-              "stopId": "east",
-              "publishedStopLabel": true
-            }
+          "title": "January 4 9:00am: Route 8 is suspended until further notice.",
+          "description": "Route 8 is suspended until further notice.",
+          "startsAt": 1799074800000,
+          "updatedAt": 1799074800000,
+          "routeIds": [
+            "8"
+          ]
+        },
+        {
+          "title": "December 30 3:00pm: Route 8 is closed until January 20.",
+          "description": "Route 8 is closed until January 20.",
+          "startsAt": 1798664400000,
+          "updatedAt": 1798664400000,
+          "endsAt": 1800511199000,
+          "routeIds": [
+            "8"
           ]
         }
-      ],
-      "publicationReference": {
-        "publicationYear": 2026,
-        "validFrom": "2026-09-30",
-        "validThrough": "2026-11-30"
-      }
+      ]
     },
     {
       "name": "Edmonton dated article end after timezone change",

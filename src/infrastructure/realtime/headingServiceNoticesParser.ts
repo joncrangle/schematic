@@ -725,8 +725,36 @@ function decodeUpdateCards(
     day: "2-digit",
   }).formatToParts(new Date(now));
   const localDate = `${localParts.find((part) => part.type === "year")?.value}-${localParts.find((part) => part.type === "month")?.value}-${localParts.find((part) => part.type === "day")?.value}`;
-  if (localDate < publicationReference.validFrom || localDate > publicationReference.validThrough)
-    throw new Error("Verified publication reference is outside its validity window");
+  const months = [
+    "january",
+    "february",
+    "march",
+    "april",
+    "may",
+    "june",
+    "july",
+    "august",
+    "september",
+    "october",
+    "november",
+    "december",
+  ];
+  /** The first year from `from` in which a stated month and day exists and fits. */
+  const yearOf = (
+    text: string,
+    from: number,
+    step: 1 | -1,
+    fits: (day: number) => boolean,
+  ): number => {
+    const [name, day] = text.toLowerCase().split(/\s+/u);
+    const month = name.length < 3 ? -1 : months.findIndex((full) => full.startsWith(name));
+    // Eight years always span a February 29.
+    for (let year = from; month >= 0 && Math.abs(year - from) <= 8; year += step) {
+      const at = Date.UTC(year, month, Number(day));
+      if (new Date(at).getUTCMonth() === month && fits(at)) return year;
+    }
+    return from;
+  };
   const alerts = cards.flatMap((card) => {
     const headings: Node[] = [],
       paragraphs: Node[] = [];
@@ -741,25 +769,16 @@ function decodeUpdateCards(
     const description = paragraphs
       .map((p) => formatNoticeText(p, source).replace(/\s+/gu, " ").trim())
       .join("\n");
-    const months = [
-      "january",
-      "february",
-      "march",
-      "april",
-      "may",
-      "june",
-      "july",
-      "august",
-      "september",
-      "october",
-      "november",
-      "december",
-    ];
     const [month, day] = (date?.[1] ?? "").toLowerCase().split(" ");
     const monthIndex = months.indexOf(month);
-    const calendarDate = new Date(
-      Date.UTC(publicationReference.publicationYear, monthIndex, Number(day)),
+    // The board lists past posts, so a yearless card is its latest occurrence.
+    const cardYear = yearOf(
+      date?.[1] ?? "",
+      Number(localDate.slice(0, 4)),
+      -1,
+      (at) => at <= Date.parse(localDate),
     );
+    const calendarDate = new Date(Date.UTC(cardYear, monthIndex, Number(day)));
     if (
       !date ||
       !description ||
@@ -774,23 +793,25 @@ function decodeUpdateCards(
     const publicationAt = publishedAdvisoryTimestamp(
       date[1],
       `${date[2]}:${date[3]}${date[4]}`,
-      publicationReference.publicationYear,
+      cardYear,
       timeZone,
     );
     const eventStart =
       /\b(?:today,?\s+)?([A-Za-z]+\s+\d{1,2}),?\s+from\s+(\d{1,2}:\d{2}\s*[ap]\.?(?:m\.?)?)/iu.exec(
         description,
       );
+    const eventYear = eventStart
+      ? yearOf(eventStart[1], cardYear, 1, (at) => at >= calendarDate.getTime() - 183 * 86400000)
+      : cardYear;
     const startsAt = eventStart
-      ? publishedAdvisoryTimestamp(
-          eventStart[1],
-          eventStart[2],
-          publicationReference.publicationYear,
-          timeZone,
-        )
+      ? publishedAdvisoryTimestamp(eventStart[1], eventStart[2], eventYear, timeZone)
       : publicationAt;
-    const publication = `${date[1]}, ${publicationReference.publicationYear}`;
+    const publication = `${date[1]}, ${cardYear}`;
     const until = /\buntil\s+([A-Za-z]+\s+\d{1,2})\b/iu.exec(description)?.[1];
+    // "Until January 4" on a December card is next year's.
+    const endYear = until
+      ? yearOf(until, cardYear, 1, (at) => at >= calendarDate.getTime())
+      : eventYear;
     const endClock =
       /\buntil\s+(\d{1,2}:\d{2}\s*[ap]\.?m\.?)(?=\s|[,!?]|$)/iu.exec(description)?.[1] ??
       /\bfrom\s+\d{1,2}:\d{2}\s*[ap]\.?m\.?(?:\s|,)[^!?]{0,100}?\bto\s+(\d{1,2}:\d{2}\s*[ap]\.?m\.?)(?=\s|[,!?]|$)/iu.exec(
@@ -807,15 +828,10 @@ function decodeUpdateCards(
     const endDateText = until ?? eventStart?.[1] ?? date[1];
     const endsAt =
       endClock && !/\bapproximately\b/iu.test(description)
-        ? publishedAdvisoryTimestamp(
-            endDateText,
-            endClock,
-            publicationReference.publicationYear,
-            timeZone,
-          )
+        ? publishedAdvisoryTimestamp(endDateText, endClock, endYear, timeZone)
         : endDate && !/\bapproximately\b/iu.test(description)
           ? publishedAdvisoryPeriod(
-              `from ${endDate}, ${publicationReference.publicationYear} to ${endDate}, ${publicationReference.publicationYear}`,
+              `from ${endDate}, ${until ? endYear : cardYear} to ${endDate}, ${until ? endYear : cardYear}`,
               publication,
               timeZone,
             ).endsAt
