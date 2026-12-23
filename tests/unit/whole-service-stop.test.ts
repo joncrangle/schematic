@@ -87,6 +87,10 @@ it.each([
 it.each([
   ["Elm Transit will not operate today or tomorrow due to ice.", ["2026-12-22", "2026-12-23"]],
   ["No bus service after 5:00 PM Christmas Eve.", []],
+  [
+    "The last trips from downtown will be at 7:05 pm. There will be no Elm Transit services on Thursday, December 24th. The Hill Railway will be closed.",
+    ["2026-12-24"],
+  ],
 ])("rates %j severe only while everything has stopped, for any agency", (description, expected) => {
   const posted = Date.parse("2026-12-22T14:00:00Z");
   const severeOn = (day: string) => {

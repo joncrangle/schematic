@@ -50,7 +50,7 @@ function compile() {
     /** Wording that covers everything only when the notice names nothing smaller. */
     bare: (own: string) =>
       new RegExp(
-        String.raw`\bno (?:(?:${own}|public|city|fixed[- ]route) )*(?:bus|transit|${own}) service(?: (?:(?:is|will be) )?(?:provided|available|operated|operating|running))?${tail}|\bno buses(?: (?:(?:are|will be) )?(?:running|operating|in service))?${tail}|\b(?:bus|transit) service ${aux}${stopped}${tail}|${start}(?:bus|transit) service ${notRunning}${tail}|${start}buses (?:${notRunning}|${aux}${stopped})${tail}|${start}no service (?:today|tonight)\b`,
+        String.raw`\bno (?:(?:${own}|public|city|fixed[- ]route) )*(?:bus|transit|${own}) services?(?: (?:(?:is|are|will be) )?(?:provided|available|operated|operating|running))?${tail}|\bno buses(?: (?:(?:are|will be) )?(?:running|operating|in service))?${tail}|\b(?:bus|transit) service ${aux}${stopped}${tail}|${start}(?:bus|transit) service ${notRunning}${tail}|${start}buses (?:${notRunning}|${aux}${stopped})${tail}|${start}no service (?:today|tonight)\b`,
         "u",
       ),
     /** One route, stop, station or trip, or a detour. */
