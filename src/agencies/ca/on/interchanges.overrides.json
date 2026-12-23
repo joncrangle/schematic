@@ -1824,49 +1824,6 @@
       }
     },
     {
-      "id": "ontario-northland-temiskaming-hwy-65-wilson",
-      "endpoints": [
-        {
-          "agencyId": "ontario-northland",
-          "stationName": "NEW LISKEARD",
-          "stationId": "new-liskeard",
-          "feedStopIds": ["114"],
-          "walkingMarkers": {
-            "temiskaming": {
-              "dx": -65,
-              "dy": 35,
-              "label": "Ontario Northland New Liskeard"
-            }
-          }
-        },
-        {
-          "agencyId": "ontario-northland",
-          "stationName": "NEW LISKEARD",
-          "feedStopIds": ["114"],
-          "stationId": "new-liskeard",
-          "walkingMarkers": {
-            "temiskaming": {
-              "dx": -65,
-              "dy": 35,
-              "label": "Ontario Northland New Liskeard"
-            }
-          }
-        },
-        {
-          "agencyId": "temiskaming",
-          "stationId": "hwy-65-wilson",
-          "stationName": "Highway 65 & Wilson",
-          "walkingMarkers": {
-            "ontario-northland": {
-              "dx": -62,
-              "dy": -46,
-              "label": "Highway 65 & Wilson"
-            }
-          }
-        }
-      ]
-    },
-    {
       "id": "ontario-northland-temiskaming-georgina-little",
       "endpoints": [
         {

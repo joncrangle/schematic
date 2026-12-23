@@ -778,14 +778,10 @@ function declaresSameHub(first: InterchangeHubOverride, second: InterchangeHubOv
 }
 
 /**
- * Refuses a hub declared in two region override files, where the second would
- * silently rename or replace the first. A repeat inside one file only warns, so
- * existing files keep compiling until they are cleaned up.
+ * Refuses a hub declared twice, in one region override file or across two, where
+ * the second would silently rename or replace the first.
  */
-export function rejectDuplicateOverrideHubs(
-  regions: readonly RegionInterchangeOverrides[],
-  warn: (message: string) => void = console.warn,
-): void {
+export function rejectDuplicateOverrideHubs(regions: readonly RegionInterchangeOverrides[]): void {
   const declared = regions.flatMap(({ path, overrides }) =>
     overrides.hubs.map((hub) => ({ hub, path })),
   );
@@ -794,12 +790,8 @@ export function rejectDuplicateOverrideHubs(
   for (const [index, first] of declared.entries())
     for (const second of declared.slice(index + 1)) {
       if (!declaresSameHub(first.hub, second.hub)) continue;
-      if (first.path !== second.path)
-        throw new Error(
-          `[seed:interchanges] Duplicate hub overrides for one station: ${label(first)} and ${label(second)}`,
-        );
-      warn(
-        `[seed:interchanges] Duplicate hub override for one station: ${label(first)} and ${label(second)}`,
+      throw new Error(
+        `[seed:interchanges] Duplicate hub overrides for one station: ${label(first)} and ${label(second)}`,
       );
     }
 }
