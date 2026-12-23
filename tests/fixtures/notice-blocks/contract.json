@@ -891,6 +891,181 @@
           "category": "notice-blocks-unrouted"
         }
       ]
+    },
+    {
+      "name": "lists only the dated lines right under their heading, each on its own days",
+      "noticeBlocks": {
+        "block": "[id^=\"post\"]",
+        "datedLines": "FT 4, 7, & RIDE Rider Alerts"
+      },
+      "html": "<!doctype html><html><body><main><div id=\"post-1\"><p>March 3, 2027: Rail closes early</p><h2>FT 4, 7, &amp; RIDE Rider Alerts</h2><p>March 12, 2027: FT &amp; RIDE will not be in service &lt;all day&gt;</p><p>&nbsp;</p><p>March 13 - 14, 2027:&nbsp;FT will run on a Sunday schedule</p><h2>Rail Alerts</h2><p>March 16, 2027: No service</p></div></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#march-12-2027-ft-ride-will-not-be-in-service-all-day",
+          "title": "March 12, 2027: FT & RIDE will not be in service <all day>",
+          "description": "[Details](https://example.test/notices)",
+          "startsAt": 1804827600000,
+          "endsAt": 1804914000000
+        },
+        {
+          "id": "https://example.test/notices#march-13-14-2027-ft-will-run-on-a-sunday-schedule",
+          "title": "March 13 - 14, 2027: FT will run on a Sunday schedule",
+          "description": "[Details](https://example.test/notices)",
+          "startsAt": 1804914000000,
+          "endsAt": 1805083200000
+        }
+      ]
+    },
+    {
+      "name": "lists nothing when no dated line follows the heading",
+      "noticeBlocks": {
+        "block": "[id^=\"post\"]",
+        "datedLines": "FT 4, 7, & RIDE Rider Alerts"
+      },
+      "html": "<!doctype html><html><body><main><div id=\"post-1\"><h2>FT 4, 7, &amp; RIDE Rider Alerts</h2><p>There are no alerts.</p><p>March 12, 2027: No service</p></div></main></body></html>",
+      "notices": []
+    },
+    {
+      "name": "ends the dated lines at a day that doesn't exist or a reversed range",
+      "noticeBlocks": {
+        "block": "[id^=\"post\"]",
+        "datedLines": "FT 4, 7, & RIDE Rider Alerts"
+      },
+      "html": "<!doctype html><html><body><main><div id=\"post-1\"><h2>FT 4, 7, &amp; RIDE Rider Alerts</h2><p>February 30, 2027: No service</p><p>March 14-12, 2027: No service</p><p>March 12, 2027: No service</p></div></main></body></html>",
+      "notices": []
+    },
+    {
+      "name": "fails when the heading of the dated lines is gone",
+      "noticeBlocks": {
+        "block": "[id^=\"post\"]",
+        "datedLines": "FT 4, 7, & RIDE Rider Alerts"
+      },
+      "html": "<!doctype html><html><body><main><div id=\"post-1\"><p>March 12, 2027: No service</p></div></main></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails when two lists share the heading",
+      "noticeBlocks": {
+        "block": "[id^=\"post\"]",
+        "datedLines": "FT 4, 7, & RIDE Rider Alerts"
+      },
+      "html": "<!doctype html><html><body><main><div id=\"post-1\"><h2>FT 4, 7, &amp; RIDE Rider Alerts</h2><p>March 12, 2027: No service</p></div><div id=\"post-2\"><h2>FT 4, 7, &amp; RIDE Rider Alerts</h2></div></main></body></html>",
+      "error": true
+    },
+    {
+      "name": "reads a widget outside the main content when the whole page is declared",
+      "noticeBlocks": {
+        "block": ".alert",
+        "wholePage": true
+      },
+      "html": "<!doctype html><html><body><main><p>Welcome</p></main><div class=\"alerts\"><div class=\"alert\"><h5>Stop by request</h5><p>Ask the driver.</p></div></div></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#stop-by-request",
+          "title": "Stop by request",
+          "description": "Ask the driver.\n[Details](https://example.test/notices)"
+        }
+      ]
+    },
+    {
+      "name": "fails when a widget is outside the main content and the whole page isn't declared",
+      "noticeBlocks": {
+        "block": ".alert"
+      },
+      "html": "<!doctype html><html><body><main><p>Welcome</p></main><div class=\"alert\"><h5>Stop by request</h5></div></body></html>",
+      "error": true
+    }
+  ],
+  "monthLink": "Rider Alert",
+  "monthPages": [
+    {
+      "name": "follows the current month's link",
+      "html": "<!doctype html><html><body><a href=\"/m/february_2027.php\">February 2027 Rider Alerts</a><a href=\"/m/march_2027.php#top\"> March&nbsp;2027 <b>Rider Alert</b></a><a href=\"/m/march_2027.php\">MARCH 2027 RIDER ALERTS</a><a href=\"/m/march_2026.php\">March 2026 Rider Alert</a></body></html>",
+      "page": "https://example.test/m/march_2027.php"
+    },
+    {
+      "name": "uses the publisher's month, not UTC's",
+      "now": 1806544800000,
+      "html": "<!doctype html><html><body><a href=\"/m/3.php\">March 2027 Rider Alert</a><a href=\"/m/4.php\">April 2027 Rider Alert</a></body></html>",
+      "page": "https://example.test/m/3.php"
+    },
+    {
+      "name": "never falls back to another month",
+      "html": "<!doctype html><html><body><a href=\"/m/2.php\">February 2027 Rider Alert</a><a href=\"/m/4.php\">April 2027 Rider Alert</a><a href=\"/m/n.php\">March 2027 Newsletter</a></body></html>",
+      "error": true
+    },
+    {
+      "name": "refuses two different pages for the month",
+      "html": "<!doctype html><html><body><a href=\"/m/3.php\">March 2027 Rider Alert</a><a href=\"/m/3b.php\">March 2027 Rider Alerts</a></body></html>",
+      "error": true
+    },
+    {
+      "name": "refuses another site's page",
+      "html": "<!doctype html><html><body><a href=\"https://elsewhere.test/m/3.php\">March 2027 Rider Alert</a></body></html>",
+      "error": true
+    },
+    {
+      "name": "refuses a link back to the index",
+      "html": "<!doctype html><html><body><a href=\"#march\">March 2027 Rider Alert</a><a href=\"/notices#march\">March 2027 Rider Alert</a></body></html>",
+      "error": true
+    },
+    {
+      "name": "refuses a truncated index",
+      "html": "<html><body><a href=\"/m/3.php\">March 2027 Rider Alert</a>",
+      "error": true
+    }
+  ],
+  "detailPages": [
+    {
+      "name": "follows the title of every listed notice once",
+      "noticeBlocks": {
+        "block": ".alert",
+        "detailPages": true
+      },
+      "html": "<!doctype html><html><body><a class=\"alert\" href=\"/bar\">Bar</a><main><ol><li><div class=\"alert\"><h3><a href=\"/alert?id=2\">Two</a></h3><p>Cut short… <a href=\"/more\">Read on</a></p></div></li><li><div class=\"alert\"><h3><a href=\"https://example.test/alert?id=1\">One</a></h3><p>Cut short… <a href=\"/more\">Read on</a></p></div></li><li><div class=\"alert\"><h3><a href=\"/alert?id=2\">Two again</a></h3><p>Cut short… <a href=\"/more\">Read on</a></p></div></li></ol></main></body></html>",
+      "pages": [
+        "https://example.test/alert?id=2",
+        "https://example.test/alert?id=1"
+      ]
+    },
+    {
+      "name": "finds no page when the listing says it is empty",
+      "noticeBlocks": {
+        "block": ".alert",
+        "detailPages": true,
+        "emptyTexts": [
+          "No alerts."
+        ]
+      },
+      "html": "<!doctype html><html><body><a class=\"alert\" href=\"/bar\">Bar</a><main><ol><li class=\"alert\">No alerts.</li></ol></main></body></html>",
+      "pages": []
+    },
+    {
+      "name": "fails when a listed notice has no page of its own",
+      "noticeBlocks": {
+        "block": ".alert",
+        "detailPages": true
+      },
+      "html": "<!doctype html><html><body><a class=\"alert\" href=\"/bar\">Bar</a><main><ol><li><div class=\"alert\"><h3><a href=\"/alert?id=2\">Two</a></h3><p>Cut short… <a href=\"/more\">Read on</a></p></div></li><li class=\"alert\"><h3>One</h3></li></ol></main></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails when a listed notice leads to another site",
+      "noticeBlocks": {
+        "block": ".alert",
+        "detailPages": true
+      },
+      "html": "<!doctype html><html><body><a class=\"alert\" href=\"/bar\">Bar</a><main><ol><li><div class=\"alert\"><h3><a href=\"https://elsewhere.test/1\">One</a></h3><p>Cut short… <a href=\"/more\">Read on</a></p></div></li></ol></main></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails when the listing lost its blocks",
+      "noticeBlocks": {
+        "block": ".alert",
+        "detailPages": true
+      },
+      "html": "<!doctype html><html><body><a class=\"alert\" href=\"/bar\">Bar</a><main><ol><li>One</li></ol></main></body></html>",
+      "error": true
     }
   ]
 }

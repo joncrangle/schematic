@@ -23,16 +23,20 @@ import {
 } from "./datedSentences";
 import {
   announcedAgency,
+  closedHolidays,
   closingCalendar,
   holidayDate,
   isBesideService,
   isEarlyDay,
   isLastTrips,
   isOperatingDetail,
+  lossExcept,
+  namesDay,
   onDay,
   operatingDaysAgency,
   spanishClosedDay,
   splitListedLoss,
+  standingList,
   withPlainDays,
   withoutBulletedLosses,
   withoutDayDetails,
@@ -42,7 +46,9 @@ import {
 import { periodsForAlert } from "./periods";
 import { calendarCaption, DAY, readableDate } from "./publishedImpactPeriod";
 
-type Agency = Partial<Pick<AgencyManifest, "name" | "shortName" | "modes" | "alertInterpretation">>;
+type Agency = Partial<
+  Pick<AgencyManifest, "name" | "shortName" | "modes" | "jurisdiction" | "alertInterpretation">
+>;
 
 /** Built on first use, as module evaluation must stay cheap. */
 function compile() {
@@ -82,6 +88,16 @@ function compile() {
     /** A part of a notice that starts with its own day, as in "12/25 - Buses do not run." */
     label: /(?<!\S)(?=\d{1,2}\/\d{1,2} ?[-\u2013\u2014:] )/u,
     labelled: /^(\d{1,2})\/(\d{1,2}) ?[-\u2013\u2014:] ((?!\d)[^]*)$/u,
+    cityBullet: new RegExp(
+      String.raw`^[\u2022*-] (?<services>[^.;:]{1,80}?) will not (?:be in service|operate|run) (?:on )?(?<days>${MONTH} \d{1,2}(?:, \d{4})?(?:,? (?:and|&) ${MONTH} \d{1,2}(?:, \d{4})?)?)\.?$`,
+      "iu",
+    ),
+    cityIntro: /\bservice (?:adjustments|changes) will be in effect:$/iu,
+    transitWord:
+      /\b(?:bus(?:es)?|transit|routes?|lines?|shuttles?|trolleys?|trains?|rail|rid(?:es?|ers?|ing)|passengers?|paratransit|dial-a-ride|services?|stops?|fares?|trips?)\b/u,
+    /** A salutation to the agency's own riders. */
+    greeting:
+      /^(?:attn|attention):? (?:all )?(?<owner>(?:[\p{L}&'-]+ ){0,6}?)(?:passengers|riders|customers)[:,] +/iu,
     joined:
       /(?:\b(?:from|to|through|thru|until|till|and|or|after|before|by)|[&,\u2013\u2014-])\s*$/iu,
     titleDays: new RegExp(
@@ -345,6 +361,130 @@ function withServiceNames(text: string, { alertInterpretation }: Agency): string
         "no $<name> service ",
       )
     : text;
+}
+
+/** Drops a salutation, unless it is to the riders of a route or of another agency. */
+const withoutGreeting = (text: string, agency: Agency): string =>
+  text
+    .split(/\r?\n/u)
+    .map((line) =>
+      line.replace(compiled!.greeting, (greeting, ...match) => {
+        const { owner } = match.at(-1) as { owner: string };
+        return !owner || isOwnName(owner.trim(), agency) ? "" : greeting;
+      }),
+    )
+    .join("\n");
+
+/** Gives each holiday of the agency's standing list its nearest day. */
+function withoutStandingLists(text: string, agency: Agency, now: number): string {
+  return text
+    .split(/\r?\n/u)
+    .flatMap((line) => {
+      const bare = plain(line);
+      if (!/\bdo(?:es)? not (?:operate|run|provide)\b/iu.test(bare)) return [line];
+      return sentencesOf(bare).flatMap((sentence) => {
+        const listed = standingList(sentence, now, agency.jurisdiction?.country);
+        return listed && isAgencyService(listed.subject, agency) ? listed.sentences : [sentence];
+      });
+    })
+    .join("\n");
+}
+
+/** Dates a list of the agency's closed holidays, whose title may only say what it lists. */
+function holidayClosures(title: string, text: string, agency: Agency, now: number) {
+  const isTitleRead =
+    /^(?:holiday )?(?:closures?|closings?)(?: for (?:the holidays|christmas(?: (?:and|&) new year'?s?)?))?$/iu.test(
+      withoutOwnName(title, agency),
+    );
+  const listed = isTitleRead ? closedHolidays(text, now, agency.jurisdiction?.country) : undefined;
+  return listed && isAgencyService(listed.subject, agency)
+    ? listed.sentences.join("\n")
+    : undefined;
+}
+
+/**
+ * Days closed by the one bullet about the agency in its city's holiday notice. No other wording
+ * may be about transit, whatever days the city's own offices close.
+ */
+function cityListClosures(
+  title: string,
+  text: string,
+  publication: Publication,
+  agency: Agency,
+): ReadonlyMap<number, string> {
+  const { cityBullet, cityIntro, transitWord } = compiled!;
+  const none = new Map<number, string>();
+  const lines = text
+    .split(/\r?\n/u)
+    .map(plain)
+    .filter((line) => line && !/^\[[^\]]*\]\([^)]*\)$/u.test(line));
+  const bullets = lines.filter((line) => cityBullet.test(line));
+  const { services, days } = cityBullet.exec(bullets.length === 1 ? bullets[0]! : "")?.groups ?? {};
+  if (!services || !days) return none;
+  const separate = agency.alertInterpretation?.separateServices?.map(key) ?? [];
+  const names = services.split(/,? (?:and|&) |, /iu).map((name) => name.replace(/^the /iu, ""));
+  if (
+    !names.some((name) => isOwnName(name, agency)) ||
+    !names.every((name) => isOwnName(name, agency) || separate.includes(key(name)))
+  )
+    return none;
+  const others = lines.filter((line) => line !== bullets[0]);
+  const ownNames = [agency.name, agency.shortName, ...separate].filter(Boolean).map(key);
+  if (
+    !others.some((line) => /^[\u2022*-] /u.test(line)) ||
+    [title, ...others].some((line) => {
+      const said = key(line.replace(cityIntro, ""));
+      return transitWord.test(said) || ownNames.some((name) => said.includes(name));
+    })
+  )
+    return none;
+  const sentence = `${services.replace(/^the /u, "The ")} will not be in service ${days}.`;
+  const read = days
+    .split(/,? (?:and|&) /iu)
+    .map((day) => readSentence(`No service on ${day}.`, publication));
+  return new Map(
+    read.flatMap((reading) =>
+      typeof reading === "object" ? reading.days.map((day) => [day, sentence] as const) : [],
+    ),
+  );
+}
+
+/** Closed days that leave some routes running, each with the feed's IDs of the routes that stop. */
+function closuresExcept(
+  alert: GenericAlert,
+  text: string,
+  publication: Publication,
+  { alertInterpretation }: Agency,
+): ReadonlyMap<number, { readonly sentence: string; readonly routeIds: readonly string[] }> {
+  const { lineIds = [], routeLineMap = {} } = alertInterpretation ?? {};
+  const none = new Map<number, { sentence: string; routeIds: string[] }>();
+  if (alert.routeIds?.length || alert.lineId || alert.targets?.some((target) => target.routeId))
+    return none;
+  const sentences = sentencesOf(text);
+  const stated = sentences.flatMap((sentence) => {
+    const read = lossExcept(sentence);
+    return read ? [{ ...read, sentence }] : [];
+  });
+  const [only] = stated;
+  // A route that keeps running must be known, or the ones that stop aren't certain.
+  if (!only || stated.length > 1 || !only.kept.every((id) => lineIds.includes(id.toUpperCase())))
+    return none;
+  const kept = new Set(only.kept.map((id) => id.toUpperCase()));
+  const routeIds = lineIds
+    .filter((id) => !kept.has(id))
+    .flatMap((id) => {
+      const mapped = Object.keys(routeLineMap).filter((routeId) => routeLineMap[routeId] === id);
+      return mapped.length > 0 ? mapped : [id];
+    });
+  if (routeIds.length === 0) return none;
+  const days = only.days.map((day) => readSentence(`No service on ${day}.`, publication));
+  const read = days.flatMap((day) => (typeof day === "object" ? day.days : []));
+  const isDoubted = sentences.some(
+    (sentence) => sentence !== only.sentence && read.some((day) => namesDay(sentence, day)),
+  );
+  if (isDoubted || read.length !== only.days.length) return none;
+  const sentence = plain(only.sentence).replace(/^(?:br )+/iu, "");
+  return new Map(read.map((day) => [day, { sentence, routeIds }]));
 }
 
 /** True for a sentence only about a service that the operator runs beside its network. */
@@ -701,6 +841,7 @@ function sentenceClosures(
   text: string,
   publication: Publication,
   agency: Agency,
+  now: number,
 ): { readonly closures: ReadonlyMap<number, string>; readonly isDoubted: boolean } {
   const { part } = compiled!;
   const readOne = (sentence: string, reference = publication) => {
@@ -719,7 +860,7 @@ function sentenceClosures(
   };
   // A title that says more than the text is read as another sentence.
   const title = plain(alert.title);
-  const calendar = closingCalendar(title, text);
+  const calendar = closingCalendar(title, text) ?? holidayClosures(title, text, agency, now);
   const scheduled = compiled!.holidaySchedules.exec(title)?.groups?.subject;
   const isTitleRead =
     calendar !== undefined ||
@@ -744,7 +885,14 @@ function sentenceClosures(
               withoutDayLabels(
                 withPlainDays(
                   withoutJoinedDays(
-                    withServiceNames((calendar ?? text).replace(compiled!.clockStop, "m"), agency),
+                    withServiceNames(
+                      withoutStandingLists(
+                        withoutGreeting(calendar ?? text, agency),
+                        agency,
+                        now,
+                      ).replace(compiled!.clockStop, "m"),
+                      agency,
+                    ),
                   ),
                   title,
                 ),
@@ -1006,9 +1154,16 @@ function addedClosures(
   const hasRoutes =
     Boolean(alert.routeIds?.length || alert.lineId) ||
     alert.targets?.some((target) => target.routeId) === true;
-  const stated = sentenceClosures(alert, text, publication, agency);
+  const stated = sentenceClosures(alert, text, publication, agency, now);
   const labelled = labelledClosures(alert, text, publication, agency);
-  const closures = new Map([...labelled.closures, ...stated.closures]);
+  const partial = closuresExcept(alert, text, publication, agency);
+  const inCity = cityListClosures(alert.title, text, publication, agency);
+  const closures = new Map([
+    ...inCity,
+    ...[...partial].map(([day, { sentence }]) => [day, sentence] as const),
+    ...labelled.closures,
+    ...stated.closures,
+  ]);
   const added = [...closures].flatMap(([day, sentence]): DatedPart[] => {
     // A feed may post a notice for the first of its closed days alone.
     const wholeDay =
@@ -1022,6 +1177,8 @@ function addedClosures(
         : undefined);
     // A board that keeps old notices would otherwise list last year's closures.
     if (!wholeDay || day < publication.updated - NEAR) return [];
+    const isWhole = labelled.closures.has(day) || stated.closures.has(day) || inCity.has(day);
+    const routeIds = isWhole ? undefined : partial.get(day)?.routeIds;
     const period = { ...wholeDay, startsAt: wholeDay.startsAt + lateRunEnd(text, day) };
     return [
       {
@@ -1039,7 +1196,8 @@ function addedClosures(
         statedClosure: true,
         sourceTranslations: undefined,
         effect: "NO_SERVICE",
-        agencyWide: hasRoutes ? undefined : true,
+        agencyWide: hasRoutes || routeIds ? undefined : true,
+        ...(routeIds ? { routeIds, targets: undefined } : {}),
         startsAt: period.startsAt,
         endsAt: period.endsAt,
         activePeriods: [period],

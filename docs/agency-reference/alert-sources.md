@@ -1087,6 +1087,19 @@ Prefer it to a new parser for one operator's markup. A selector is one `.class`,
   says when the notices below it were posted: it ends the notice above and is left out, and
   wording right under it is a notice of its own that the date doesn't time. A date still to
   come starts a notice like any other heading.
+- **`datedLines`** names the line above a list such as `December 25, 2026: No service` or
+  `November 26-27, 2026: …`, in a block that also holds unrelated wording. Each line right
+  under it becomes a notice for its own days, and the first line without a date ends the
+  list. Nothing else in the block is read. No list reads as partial with no notice. A
+  missing or repeated heading fails.
+- **`monthLink`** says that `url` is an index of monthly pages, for a publisher whose page
+  moves each month. With `"Rider Alert"`, the parser follows the same-site link named
+  `December 2026 Rider Alert`, or `Alerts`, for the current month in the source's time zone.
+  Without exactly one such page the source fails, and never reads another month's.
+- **`detailPages: true`** says that `url` is a listing that cuts its notices short. Each
+  `block`'s title must link to a page on the same site, where the same `block` holds the whole
+  notice. A listed notice without its own page fails the source. The crawl's page limits apply.
+- **`wholePage: true`** also reads what stands outside `<main>`, such as a banner after it.
 - **`titleRoutes: true`** gives a notice without route labels the routes its title names as
   `Route 4` or `Routes 4, 5 and 7`, plus any its wording also names. An unknown route, a range
   or wording such as `all routes` makes it systemwide, with the category
@@ -1514,6 +1527,22 @@ These run after decoding, for direct and daemon sources alike:
   usual" doesn't put the network's closed day in doubt. A source that polls stops
   and gives no times is read when its targets cover every line and no single stop
   serves them all.
+
+  A year's list without dates, such as "Fictional Transit does not operate on Memorial Day,
+  Labor Day or Christmas.", closes the nearest day of each holiday. It must name the whole
+  agency and at least three holidays that Core knows, one of them Memorial Day, Labor Day or
+  Thanksgiving, so a season's notice isn't taken for a yearly one. Only the holiday's own
+  date closes, never a day it may be observed on. The manifest's `jurisdiction.country`
+  decides when Thanksgiving is.
+
+  Rows such as "Christmas Day - CLOSED" under "FAT will be closed the following dates:" are
+  dated the same way. A row where service runs until noon and is "then closed for the rest of
+  the day" closes no whole day, and any other row leaves the list unread.
+
+  "Christmas Day (Fri Dec 25): no service except 991." adds a severe part for every line in
+  `lineIds` but 991, and never one for the network. The route left running must be one of
+  `lineIds`, and no other sentence may name the day. A greeting such as "Attn All FAT
+  Passengers:" is passed over, unless it is to a route's or another agency's riders.
 
   A notice whose parts each start with a numeric day, such as "12/24 - Buses run
   as normal. 12/25 - Buses do not run.", also adds its closed day. Its title must
