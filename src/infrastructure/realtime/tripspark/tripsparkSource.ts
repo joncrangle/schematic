@@ -31,7 +31,10 @@ function rows(value: unknown): unknown[] {
 }
 const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
 function routeId(raw: string, scope: Omit<SourceAgencyScope, "agencyIds">): string | undefined {
-  const ids = scope.routesByShortName?.get(raw);
+  // A rider site may pad a route number its GTFS doesn't: "05" for "5".
+  const ids =
+    scope.routesByShortName?.get(raw) ??
+    scope.routesByShortName?.get(raw.replace(/^0+(?=\d)/u, ""));
   return ids?.length === 1 ? ids[0] : scope.routeIds.has(raw) ? raw : undefined;
 }
 function scopeFor(options: Options) {
