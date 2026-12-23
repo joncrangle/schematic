@@ -87,6 +87,12 @@ it("leaves the notice whole for an agency that has not opted in", () => {
   expect(read("2026-12-22T17:00:00Z", {}, {})).toEqual([["holiday", "active", "severe"]]);
 });
 
+it("reads a long reason that ends in unknown wording without stalling", () => {
+  const description =
+    "There will be no service on December 25, so our employees can enjoy the holiday with their family, friends.";
+  expect(read("2026-12-23T17:00:00Z", { description }).map(([id]) => id)).toContain("holiday");
+}, 3_000);
+
 describe("a board whose title is the notice's own text", () => {
   const text =
     "Fictional Transit will operate weekend service Thu Dec 24 for Christmas Eve. There will be no service Fri Dec 25 for Christmas Day. Service resumes Sat Dec 26.";

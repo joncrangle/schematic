@@ -230,3 +230,38 @@ it.each([
     endsAt: Date.parse("2026-11-12T06:00:00Z"),
   });
 });
+
+it.each([
+  [
+    "Buses run a Sunday schedule on December 24. There is no service on Dec. 25, 2026 and Jan. 1, 2027.",
+    ["2026-12-25", "2027-01-01"],
+  ],
+  [
+    "Route 5 is suspended on December 25 until further notice.",
+    ["2026-12-25", "2026-12-27", "2027-01-01", "2027-01-02"],
+  ],
+])("closes only the days a holiday notice states: %s", (description, expected) => {
+  const posted = Date.parse("2026-12-20T18:00:00Z");
+  const severeOn = (day: string) => {
+    const now = Date.parse(`${day}T18:00:00Z`);
+    return interpretSnapshot(
+      {
+        header: { version: "test", timestamp: now },
+        tripUpdates: [],
+        vehiclePositions: [],
+        alerts: [
+          {
+            id: "holiday",
+            title: "Holiday service",
+            description,
+            startsAt: posted,
+            updatedAt: posted,
+          },
+        ],
+      },
+      { agencyId: "sample", now, interpretation: { titleDateTimezone: "America/Regina" } },
+    ).alerts.some(({ lifecycle, severity }) => lifecycle === "active" && severity === "severe");
+  };
+  const days = ["2026-12-24", "2026-12-25", "2026-12-27", "2027-01-01", "2027-01-02"];
+  expect(days.filter(severeOn)).toEqual(expected);
+});

@@ -203,6 +203,10 @@ export const NUMERIC_ALERT_EFFECTS: Readonly<Record<number, string>> = {
   11: "ACCESSIBILITY_ISSUE",
 };
 
+/** Reports that service is unaffected. Punctuation or a line between the words may be a real loss. */
+export const NO_SERVICE_CHANGE =
+  /\bno service (?:changes?|disruptions?|interruptions?|impacts?|delays?|alerts|advisories)\b/giu;
+
 /** The canonical GTFS-RT effect name of a wire value, or undefined when it names none. */
 export function alertEffectName(effect: string | number | undefined): string | undefined {
   const name = typeof effect === "number" ? NUMERIC_ALERT_EFFECTS[effect] : effect;
