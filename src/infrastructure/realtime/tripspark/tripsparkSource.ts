@@ -50,6 +50,25 @@ const mapping = {
   tripIdField: "tripPointId",
   directionField: "directionName",
 };
+/** Decodes a stop board row by row, so one unreadable departure costs only itself. */
+function readBoard(payload: unknown, stopId: string) {
+  const board = record(payload);
+  const decode = (routeStopSchedules: unknown[]) =>
+    decodeMappedStationDepartures({ ...board, routeStopSchedules }, stopId, mapping, undefined);
+  const { items, partial } = readRows(
+    rows(board.routeStopSchedules).flatMap((route) => {
+      const times = (route as { stopTimes?: unknown } | null)?.stopTimes;
+      return Array.isArray(times)
+        ? times.map((time: unknown) => ({ ...record(route), stopTimes: [time] }))
+        : [route];
+    }),
+    (row) => {
+      decode([row]);
+      return row;
+    },
+  );
+  return { arrivals: decode(items), partial };
+}
 export async function fetchTripSparkArrivals(
   feed: TripSparkFeed,
   options: Options & RealtimeFetchOptions,
@@ -58,22 +77,19 @@ export async function fetchTripSparkArrivals(
   if (!options.stopIds?.size && !options.stopIdsByRoute?.size)
     return { arrivals: [], partial: false };
   const scope = await scopeFor(options),
-    codes = new Map<string, string>();
+    codes = new Map<string, string | undefined>();
   for (const [code, ids] of scope.stopsByCode ?? [])
-    if (ids.length === 1) {
-      const previous = codes.get(ids[0]);
-      if (previous && previous !== code) throw new Error("Ambiguous TripSpark stop code");
-      codes.set(ids[0], code);
-    }
+    // A stop listed under two codes can't be asked for under either.
+    if (ids.length === 1) codes.set(ids[0], codes.has(ids[0]) ? undefined : code);
   const requested = new Set([
     ...(options.stopIds ?? []),
     ...[...(options.stopIdsByRoute?.values() ?? [])].flatMap((ids) => [...ids]),
   ]);
-  const jobs = [...requested].map((stopId) => {
+  const jobs = [...requested].flatMap((stopId) => {
     const code = codes.get(stopId);
-    if (!code || !scope.stopIds.has(stopId)) throw new Error("Missing TripSpark public stop code");
-    return { stopId, code };
+    return code && scope.stopIds.has(stopId) ? [{ stopId, code }] : [];
   });
+  if (!jobs.length) throw new Error("Missing TripSpark public stop code");
   const selected = jobs.slice(
     0,
     Math.max(0, Math.min(37, Math.floor(options.maxSubrequests ?? 37))),
@@ -85,7 +101,8 @@ export async function fetchTripSparkArrivals(
     day: "2-digit",
   }).format(new Date((options.now ?? Date.now)()));
   const arrivals: ArrivalPrediction[] = [];
-  let failed = 0;
+  let failed = 0,
+    unread = jobs.length < requested.size;
   for (let i = 0; i < selected.length; i += 4) {
     const results = await Promise.allSettled(
       selected.slice(i, i + 4).map(async ({ stopId, code }) => {
@@ -93,7 +110,9 @@ export async function fetchTripSparkArrivals(
           stopCode: code,
           date,
         });
-        return decodeMappedStationDepartures(payload, stopId, mapping, undefined)
+        const board = readBoard(payload, stopId);
+        unread ||= board.partial;
+        return board.arrivals
           .filter((a) => a.isRealtime)
           .flatMap((a) => {
             const id = routeId(a.routeId, scope);
@@ -125,7 +144,7 @@ export async function fetchTripSparkArrivals(
   }
   if (selected.length && failed === selected.length)
     throw new Error("All TripSpark stop boards failed");
-  return { arrivals, partial: failed > 0 || selected.length < jobs.length };
+  return { arrivals, partial: unread || failed > 0 || selected.length < jobs.length };
 }
 async function vehicles(
   feed: TripSparkFeed,
