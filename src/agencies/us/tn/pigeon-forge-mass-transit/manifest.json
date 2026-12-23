@@ -1,0 +1,222 @@
+{
+  "id": "pigeon-forge-mass-transit",
+  "name": "Pigeon Forge Mass Transit",
+  "shortName": "PFMT",
+  "serviceArea": "Pigeon Forge, Tennessee",
+  "brandColor": "#C500FF",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "tn"
+  },
+  "bounds": [
+    {
+      "minLat": 35.729,
+      "maxLat": 35.843,
+      "minLon": -83.638,
+      "maxLon": -83.518
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Pigeon Forge Mass Transit Station",
+      "lat": 35.788,
+      "lon": -83.55
+    },
+    {
+      "name": "Gatlinburg Welcome Center",
+      "lat": 35.7332,
+      "lon": -83.5219
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Pigeon Forge Mass Transit (City of Pigeon Forge, TN), via its public Connexionz GTFS and GTFS-RT feeds",
+    "url": "https://www.cityofpigeonforgetn.gov/235/Transit",
+    "license": "Published without a key or terms gate. No explicit open-data licence or reuse terms were found. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["2", "9", "6", "8", "5"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Pigeon Forge GTFS",
+        "url": "https://pigeonforge.connexionz.net/rtt/public/resource/gtfs.zip",
+        "cacheFileName": "pigeon-forge-mass-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#C500FF",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://pigeonforge.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/vehicleposition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://pigeonforge.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "url": "https://pigeonforge.connexionz.net/rtt/public/api/transit/ServiceAlert",
+      "parser": "connexionz-service-alerts",
+      "projectTag": 1,
+      "language": "en",
+      "pollIntervalSeconds": 180
+    },
+    {
+      "type": "gtfs-rt",
+      "url": "https://pigeonforge.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/alert",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://pigeonforge.connexionz.net/rtt/public/ServiceCalendar.aspx",
+      "parser": "connexionz-service-calendar",
+      "routeNames": {
+        "2": ["2"],
+        "5": ["5"],
+        "6": ["6"],
+        "7": ["7"],
+        "8": ["8"],
+        "9": ["9"],
+        "16": ["16"]
+      },
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 300
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.cityofpigeonforgetn.gov/235/Transit",
+      "noticeBlocks": {
+        "block": ".editor"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["2", "5", "6", "7", "8", "9", "16"],
+    "rules": [
+      {
+        "priority": 650,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w*|cancel\\w*|detour\\w*|until further notice)\\b)[\\s\\S]*\\bpfmt will be closed on december 24th and 25th\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|trolleys|routes?) (is|are) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (trolley |bus )?service (today|until further notice)\\b",
+            "\\b(will not (be )?(run|running|operate|operating)|not (running|operating)) (today|tonight|until further notice)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "excludeEffects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 400,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "MODIFIED_SERVICE"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 5,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "connexionz-service-alerts"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
