@@ -840,6 +840,8 @@ import goldCoastTransitManifestRaw from "./us/ca/gold-coast-transit/manifest.jso
 import goldCoastTransitSchematicRaw from "./us/ca/gold-coast-transit/schematic.json";
 import stanfordMargueriteManifestRaw from "./us/ca/stanford-marguerite/manifest.json";
 import stanfordMargueriteSchematicRaw from "./us/ca/stanford-marguerite/schematic.json";
+import ashlandBusSystemManifestRaw from "./us/ky/ashland-bus-system/manifest.json";
+import ashlandBusSystemSchematicRaw from "./us/ky/ashland-bus-system/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -1291,4 +1293,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(goldCoastTransitManifestRaw, goldCoastTransitSchematicRaw),
   lazyDefinition(stanfordMargueriteManifestRaw, stanfordMargueriteSchematicRaw),
   lazyDefinition(puebloTransitManifestRaw, puebloTransitSchematicRaw),
+  lazyDefinition(ashlandBusSystemManifestRaw, ashlandBusSystemSchematicRaw),
 ];

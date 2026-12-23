@@ -1,0 +1,142 @@
+{
+  "id": "ashland-bus-system",
+  "name": "Ashland Bus System",
+  "shortName": "Ashland Bus",
+  "serviceArea": "Ashland and Catlettsburg, Kentucky",
+  "brandColor": "#1F4E79",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ky"
+  },
+  "bounds": [
+    {
+      "minLat": 38.384,
+      "maxLat": 38.507,
+      "minLon": -82.719,
+      "maxLon": -82.593
+    }
+  ],
+  "focus": {
+    "lat": 38.4811,
+    "lon": -82.6398
+  },
+  "cityPresets": [
+    {
+      "name": "ABS Depot",
+      "lat": 38.4811,
+      "lon": -82.6398
+    }
+  ],
+  "popularSurfaceRoutes": ["8871", "8873", "8872", "8874", "8875"],
+  "routeShortNames": {
+    "8871": "13",
+    "8873": "29",
+    "8872": "CT",
+    "8874": "CB",
+    "8875": "DT"
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Ashland Bus System, City of Ashland, Kentucky; data via Passio GO",
+    "url": "https://www.ashlandky.gov/residents/ashland_bus_system/routes___schedule.php",
+    "license": "Published for the City of Ashland through Passio GO. No explicit transit data licence or reuse refusal was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Ashland Bus System GTFS",
+        "url": "https://passio3.com/ashlandky/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "ashland-bus-system-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F4E79",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "passio_boards",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "format": "json",
+        "userId": "6091",
+        "timeZone": "America/New_York",
+        "readFirstCalls": true,
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "url": "https://www.ashlandky.gov/residents/ashland_bus_system/routes___schedule.php",
+      "parser": "notice-blocks",
+      "noticeBlocks": {
+        "block": "[id^=\"post\"]",
+        "body": "[id^=\"post\"] > h4"
+      },
+      "runtimeUserAgent": "named",
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["13", "29", "CT", "CB", "DT"],
+    "routeLineMap": {
+      "8871": "13",
+      "8873": "29",
+      "8872": "CT",
+      "8874": "CB",
+      "8875": "DT"
+    },
+    "rules": [
+      {
+        "priority": 650,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus |transit )?services?\\b",
+            "\\bwill not (run|operate)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
