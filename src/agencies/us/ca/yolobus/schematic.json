@@ -1,0 +1,623 @@
+{
+  "viewBoxWidth": 1340,
+  "viewBoxHeight": 880,
+  "lines": [
+    {
+      "id": "138",
+      "name": "138 Causeway Connection",
+      "color": "#FF00FF",
+      "points": [
+        {
+          "x": 480,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 720
+        },
+        {
+          "x": 1160,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "215",
+      "name": "215 Cache Creek",
+      "color": "#6B6B6B",
+      "points": [
+        {
+          "x": 140,
+          "y": 140
+        },
+        {
+          "x": 260,
+          "y": 260
+        },
+        {
+          "x": 480,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "211",
+      "name": "211 West Woodland",
+      "color": "#1B559E",
+      "points": [
+        {
+          "x": 480,
+          "y": 260
+        },
+        {
+          "x": 420,
+          "y": 200
+        },
+        {
+          "x": 340,
+          "y": 200
+        },
+        {
+          "x": 340,
+          "y": 140
+        },
+        {
+          "x": 420,
+          "y": 140
+        },
+        {
+          "x": 480,
+          "y": 200
+        },
+        {
+          "x": 480,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "212",
+      "name": "212 East Woodland",
+      "color": "#F08434",
+      "points": [
+        {
+          "x": 480,
+          "y": 260
+        },
+        {
+          "x": 540,
+          "y": 200
+        },
+        {
+          "x": 660,
+          "y": 200
+        },
+        {
+          "x": 660,
+          "y": 140
+        },
+        {
+          "x": 540,
+          "y": 140
+        },
+        {
+          "x": 480,
+          "y": 200
+        },
+        {
+          "x": 480,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "37",
+      "name": "37 Southport",
+      "color": "#4A90D9",
+      "points": [
+        {
+          "x": 1040,
+          "y": 608
+        },
+        {
+          "x": 880,
+          "y": 608
+        },
+        {
+          "x": 880,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "name": "40 West Sacramento",
+      "color": "#6F308E",
+      "points": [
+        {
+          "x": 1040,
+          "y": 592
+        },
+        {
+          "x": 880,
+          "y": 592
+        },
+        {
+          "x": 880,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "42A",
+      "name": "42A Intercity Clockwise",
+      "color": "#17468F",
+      "points": [
+        {
+          "x": 480,
+          "y": 256
+        },
+        {
+          "x": 884,
+          "y": 256
+        },
+        {
+          "x": 1044,
+          "y": 416
+        },
+        {
+          "x": 1044,
+          "y": 604
+        },
+        {
+          "x": 476,
+          "y": 604
+        },
+        {
+          "x": 476,
+          "y": 256
+        },
+        {
+          "x": 480,
+          "y": 256
+        }
+      ]
+    },
+    {
+      "id": "42B",
+      "name": "42B Intercity Counter-Clockwise",
+      "color": "#008751",
+      "points": [
+        {
+          "x": 484,
+          "y": 264
+        },
+        {
+          "x": 880,
+          "y": 264
+        },
+        {
+          "x": 1036,
+          "y": 420
+        },
+        {
+          "x": 1036,
+          "y": 596
+        },
+        {
+          "x": 484,
+          "y": 596
+        },
+        {
+          "x": 484,
+          "y": 264
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "cache-creek",
+      "name": "Cache Creek Casino Resort",
+      "x": 140,
+      "y": 140,
+      "lines": ["215"],
+      "label": {
+        "x": 140,
+        "y": 105,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "esparto",
+      "name": "Esparto",
+      "x": 260,
+      "y": 260,
+      "lines": ["215"],
+      "label": {
+        "x": 260,
+        "y": 295,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "west-kentucky",
+      "name": "W Kentucky & N Ashley",
+      "x": 340,
+      "y": 140,
+      "lines": ["211"],
+      "label": {
+        "x": 320,
+        "y": 120,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "woodland-college",
+      "name": "Woodland Community College",
+      "x": 660,
+      "y": 200,
+      "lines": ["212"],
+      "label": {
+        "x": 688,
+        "y": 206,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "county-fair-mall",
+      "name": "Woodland County Fair Mall",
+      "x": 480,
+      "y": 260,
+      "lines": ["42A", "42B", "215", "211", "212"],
+      "label": {
+        "x": 452,
+        "y": 296,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sac-airport",
+      "name": "Sacramento Airport",
+      "x": 820,
+      "y": 260,
+      "lines": ["42A", "42B"],
+      "label": {
+        "x": 820,
+        "y": 226,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "downtown-sacramento",
+      "name": "Downtown Sacramento",
+      "x": 1040,
+      "y": 600,
+      "lines": ["42A", "42B", "37", "40"],
+      "label": {
+        "x": 1072,
+        "y": 606,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "west-sacramento-tc",
+      "name": "West Sacramento Transit Center",
+      "x": 880,
+      "y": 600,
+      "lines": ["42A", "42B", "37", "40"],
+      "label": {
+        "x": 854,
+        "y": 570,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ikea-court",
+      "name": "Ikea Court",
+      "x": 880,
+      "y": 440,
+      "lines": ["40"],
+      "label": {
+        "x": 854,
+        "y": 446,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "southport",
+      "name": "Southport Pkwy at Promenade",
+      "x": 880,
+      "y": 820,
+      "lines": ["37"],
+      "label": {
+        "x": 908,
+        "y": 826,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "uc-davis",
+      "name": "UC Davis Memorial Union",
+      "x": 480,
+      "y": 600,
+      "lines": ["42A", "42B", "138"],
+      "label": {
+        "x": 452,
+        "y": 582,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "uc-davis-medical",
+      "name": "UC Davis Medical Center",
+      "x": 1160,
+      "y": 720,
+      "lines": ["138"],
+      "label": {
+        "x": 1160,
+        "y": 755,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "215": ["cache-creek", "esparto", "county-fair-mall"],
+    "211": ["county-fair-mall", "west-kentucky"],
+    "212": ["county-fair-mall", "woodland-college"],
+    "37": ["downtown-sacramento", "west-sacramento-tc", "southport"],
+    "40": ["downtown-sacramento", "west-sacramento-tc", "ikea-court"],
+    "42A": [
+      "county-fair-mall",
+      "sac-airport",
+      "downtown-sacramento",
+      "west-sacramento-tc",
+      "uc-davis"
+    ],
+    "42B": [
+      "county-fair-mall",
+      "uc-davis",
+      "west-sacramento-tc",
+      "downtown-sacramento",
+      "sac-airport"
+    ],
+    "138": ["uc-davis", "uc-davis-medical"]
+  },
+  "stationAliases": {
+    "id:23585": "county-fair-mall",
+    "id:23306": "county-fair-mall",
+    "id:23358": "cache-creek",
+    "id:23355": "esparto",
+    "id:23354": "esparto",
+    "id:23492": "sac-airport",
+    "id:23493": "sac-airport",
+    "id:23003": "uc-davis",
+    "id:1453": "uc-davis",
+    "id:23397": "downtown-sacramento",
+    "id:23398": "downtown-sacramento",
+    "id:23385": "downtown-sacramento",
+    "id:23391": "downtown-sacramento",
+    "id:23600": "downtown-sacramento",
+    "id:23396": "downtown-sacramento",
+    "id:23400": "downtown-sacramento",
+    "id:23387": "downtown-sacramento",
+    "id:23473": "west-sacramento-tc",
+    "id:23421": "ikea-court",
+    "id:23566": "ikea-court",
+    "id:23592": "southport",
+    "id:23302": "woodland-college",
+    "id:23498": "west-kentucky",
+    "id:1434": "uc-davis-medical"
+  },
+  "badges": [
+    {
+      "line": "42A",
+      "num": "42A",
+      "x": 680,
+      "y": 222,
+      "color": "#17468F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "42B",
+      "num": "42B",
+      "x": 680,
+      "y": 298,
+      "color": "#008751",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "215",
+      "num": "215",
+      "x": 350,
+      "y": 294,
+      "color": "#6B6B6B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "211",
+      "num": "211",
+      "x": 306,
+      "y": 170,
+      "color": "#1B559E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "212",
+      "num": "212",
+      "x": 694,
+      "y": 150,
+      "color": "#F08434",
+      "textColor": "#000000"
+    },
+    {
+      "line": "40",
+      "num": "40",
+      "x": 914,
+      "y": 500,
+      "color": "#6F308E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "37",
+      "num": "37",
+      "x": 914,
+      "y": 700,
+      "color": "#4A90D9",
+      "textColor": "#000000"
+    },
+    {
+      "line": "138",
+      "num": "138",
+      "x": 760,
+      "y": 754,
+      "color": "#FF00FF",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1300,
+      "minY": 80,
+      "maxY": 860
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -121.764,
+    "refLonEast": -121.499,
+    "refXWest": 480,
+    "refXEast": 1040,
+    "refLatNorth": 38.66,
+    "refLatSouth": 38.544,
+    "refYNorth": 260,
+    "refYSouth": 600
+  },
+  "stationIndex": [
+    {
+      "id": "23358",
+      "schematicId": "cache-creek",
+      "name": "Cache Creek Casino Resort",
+      "lat": 38.7358794943549,
+      "lon": -122.142400683498,
+      "lines": ["215"],
+      "platformIds": ["23358"],
+      "departureRouteIds": ["215"]
+    },
+    {
+      "id": "downtown-sacramento",
+      "schematicId": "downtown-sacramento",
+      "name": "Downtown Sacramento",
+      "lat": 38.5792464951902,
+      "lon": -121.495463675532,
+      "lines": ["37", "40", "42A", "42B"],
+      "platformIds": ["23385", "23387", "23391", "23396", "23397", "23398", "23400", "23600"],
+      "departureRouteIds": ["230", "240", "37", "40", "41", "42A", "42B", "43", "43R", "44", "45"]
+    },
+    {
+      "id": "esparto",
+      "schematicId": "esparto",
+      "name": "Esparto",
+      "lat": 38.6927599592818,
+      "lon": -122.016622002392,
+      "lines": ["215"],
+      "platformIds": ["23354", "23355"],
+      "departureRouteIds": ["215"]
+    },
+    {
+      "id": "ikea-court",
+      "schematicId": "ikea-court",
+      "name": "Ikea Court",
+      "lat": 38.5891254478189,
+      "lon": -121.552002162713,
+      "lines": ["40"],
+      "platformIds": ["23421", "23566"],
+      "departureRouteIds": ["240", "40", "41"]
+    },
+    {
+      "id": "sac-airport",
+      "schematicId": "sac-airport",
+      "name": "Sacramento Airport",
+      "lat": 38.6924514306278,
+      "lon": -121.58859109074,
+      "lines": ["42A", "42B"],
+      "platformIds": ["23492", "23493"],
+      "departureRouteIds": ["42A", "42B"]
+    },
+    {
+      "id": "23592",
+      "schematicId": "southport",
+      "name": "Southport Pkwy at Promenade",
+      "lat": 38.5449846711746,
+      "lon": -121.570112947828,
+      "lines": ["37"],
+      "platformIds": ["23592"],
+      "departureRouteIds": ["37"]
+    },
+    {
+      "id": "1434",
+      "schematicId": "uc-davis-medical",
+      "name": "UC Davis Medical Center",
+      "lat": 38.5525002212823,
+      "lon": -121.452880290322,
+      "lines": ["138"],
+      "platformIds": ["1434"],
+      "departureRouteIds": ["138"]
+    },
+    {
+      "id": "uc-davis",
+      "schematicId": "uc-davis",
+      "name": "UC Davis Memorial Union",
+      "lat": 38.5392138981351,
+      "lon": -121.7538442763,
+      "lines": ["138", "42A", "42B"],
+      "platformIds": ["1453", "23003"],
+      "departureRouteIds": ["138", "42A", "42B", "43", "43R"]
+    },
+    {
+      "id": "23498",
+      "schematicId": "west-kentucky",
+      "name": "W Kentucky & N Ashley",
+      "lat": 38.6920772338174,
+      "lon": -121.797534044046,
+      "lines": ["211"],
+      "platformIds": ["23498"],
+      "departureRouteIds": ["211"]
+    },
+    {
+      "id": "23473",
+      "schematicId": "west-sacramento-tc",
+      "name": "West Sacramento Transit Center",
+      "lat": 38.5809329796394,
+      "lon": -121.522479595094,
+      "lines": ["37", "40", "42A", "42B"],
+      "platformIds": ["23473"],
+      "departureRouteIds": ["240", "37", "40", "41", "42A"]
+    },
+    {
+      "id": "23302",
+      "schematicId": "woodland-college",
+      "name": "Woodland Community College",
+      "lat": 38.6606980896216,
+      "lon": -121.735572224789,
+      "lines": ["212"],
+      "platformIds": ["23302"],
+      "departureRouteIds": ["212"]
+    },
+    {
+      "id": "county-fair-mall",
+      "schematicId": "county-fair-mall",
+      "name": "Woodland County Fair Mall",
+      "lat": 38.6598918533261,
+      "lon": -121.764814511825,
+      "lines": ["211", "212", "215", "42A", "42B"],
+      "platformIds": ["23306", "23585"],
+      "departureRouteIds": ["211", "212", "215", "42A", "42B"]
+    }
+  ]
+}
