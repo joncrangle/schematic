@@ -28,6 +28,8 @@ import {
 } from "~/domain/surface/types";
 import {
   GenericAlertSchema,
+  GenericArrivalPredictionSchema,
+  GenericVehiclePositionSchema,
   GenericDecodedFeedSchema,
   type GenericAlertTranslationEvidence,
 } from "~/agencies/types";
@@ -202,7 +204,7 @@ function decodeSync(buffer: Uint8Array, options: GtfsRealtimeDecodeOptions = {})
   });
 
   const cancelled = cancelledTripIds(buffer, options.idNamespace);
-  return validateDecodedFeed({
+  return keepReadableRows({
     header,
     tripUpdates: tripUpdates.filter((arrival) => !cancelled.has(arrival.tripId)),
     vehiclePositions:
@@ -215,6 +217,35 @@ function decodeSync(buffer: Uint8Array, options: GtfsRealtimeDecodeOptions = {})
   });
 }
 
+const isArrival = Schema.is(GenericArrivalPredictionSchema);
+const isVehicle = Schema.is(GenericVehiclePositionSchema);
+const isAlert = Schema.is(GenericAlertSchema);
+
+/**
+ * Validates the feed whole and checks row by row only when that fails, so good feeds cost no more.
+ * An invalid row is dropped and counted; a feed left with no rows still fails.
+ */
+function keepReadableRows(feed: DecodedFeed): DecodedFeed {
+  try {
+    return validateDecodedFeed(feed);
+  } catch (error) {
+    const tripUpdates = feed.tripUpdates.filter(isArrival);
+    const vehiclePositions = feed.vehiclePositions.filter(isVehicle);
+    const alerts = feed.alerts.filter(isAlert);
+    const count = (rows: Pick<DecodedFeed, "tripUpdates" | "vehiclePositions" | "alerts">) =>
+      rows.tripUpdates.length + rows.vehiclePositions.length + rows.alerts.length;
+    const kept = count({ tripUpdates, vehiclePositions, alerts });
+    if (kept === 0) throw error;
+    return validateDecodedFeed({
+      ...feed,
+      tripUpdates,
+      vehiclePositions,
+      alerts,
+      droppedEntities: (feed.droppedEntities ?? 0) + count(feed) - kept,
+    });
+  }
+}
+
 /** A decoded fix and whether it carried its own timestamp or inherited the feed header's. */
 interface DecodedFix {
   readonly vehicle: LiveVehiclePosition;
@@ -223,6 +254,9 @@ interface DecodedFix {
 
 /** True when `candidate` should replace `kept` as the one fix of a trip. */
 function isPreferredFix(candidate: DecodedFix, kept: DecodedFix): boolean {
+  // An invalid fix is dropped later, so it must not displace a good one here.
+  const candidateValid = isVehicle(candidate.vehicle);
+  if (candidateValid !== isVehicle(kept.vehicle)) return candidateValid;
   // A routed fix keeps the bus on its line.
   const candidateRouted = candidate.vehicle.routeId !== "";
   if (candidateRouted !== (kept.vehicle.routeId !== "")) return candidateRouted;
@@ -523,6 +557,10 @@ function decodeVehiclePosition(
     directionId ??= entityTrip.directionId;
   }
   if (latitude === 0 && longitude === 0) return null;
+  // A bad optional reading never costs riders the vehicle.
+  if (bearing !== undefined && !(bearing >= 0 && bearing <= 360)) bearing = undefined;
+  if (speed !== undefined && !(speed >= 0 && Number.isFinite(speed))) speed = undefined;
+  if (!Number.isSafeInteger(currentStopSequence)) currentStopSequence = undefined;
 
   const normalizedVehicleId = vehicleId.trim();
   const normalizedRouteId = routeId.trim();

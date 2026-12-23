@@ -31,8 +31,11 @@ export function decodeTripDescriptor(
     else if (field === 2 && wire === 2) startTime = reader.readString().trim() || undefined;
     else if (field === 3 && wire === 2) startDate = reader.readString().trim() || undefined;
     else if (field === 5 && wire === 2) routeId = reader.readString().trim() || undefined;
-    else if (field === 6 && wire === 0) directionId = reader.readVarint();
-    else if (field === 4 && wire === 0) {
+    else if (field === 6 && wire === 0) {
+      const value = reader.readVarint();
+      // A negative number arrives as a huge one; without it the direction is inferred.
+      directionId = Number.isSafeInteger(value) ? value : undefined;
+    } else if (field === 4 && wire === 0) {
       const relationship = reader.readVarint();
       canceled = relationship === 3;
       deleted = relationship === 7;

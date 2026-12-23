@@ -40,6 +40,17 @@ describe("BusTime XML", () => {
       }),
     ]);
   });
+  it("keeps the other departures when one countdown is unreadable", async () => {
+    const row = (label: string, bus: string) =>
+      `<pre><pt>${label}</pt><v>${bus}</v><scheduled>false</scheduled><rn>R7</rn></pre>`;
+    const result = await Effect.runPromise(
+      source(
+        `<stop><id>0042</id>${row("DELAYED", "A")}${row("APPROACHING", "B")}${row("1 MINS", "C")}</stop>`,
+      ).fetchRealtime(topology, { stopIds: new Set(["P"]), routeIds: new Set(["R7"]) }),
+    );
+    expect(result.arrivals.map((arrival) => arrival.vehicleId)).toEqual(["B", "C"]);
+    expect(result.partial).toBe(true);
+  });
   it("does not poll predictions for vehicle-only consumers", async () => {
     const result = await Effect.runPromise(
       source(
@@ -279,15 +290,11 @@ describe("BusTime JSON", () => {
     const clock = Date.parse(seen);
     const tmstmp = clock < Date.parse("2027-11-07T06:00:00Z") ? "20271107 01:54" : "20271107 01:01";
     const result = await Effect.runPromise(
-      jsonSource(
-        () => ({ prd: [call({ tmstmp, prdtm: "20271107 01:05" })], vehicle: [] }),
-        [],
-        { clock },
-      ).fetchRealtime(topology, oneStop),
+      jsonSource(() => ({ prd: [call({ tmstmp, prdtm: "20271107 01:05" })], vehicle: [] }), [], {
+        clock,
+      }).fetchRealtime(topology, oneStop),
     );
-    expect(result.arrivals.map((arrival) => arrival.predictedTime)).toEqual([
-      Date.parse(expected),
-    ]);
+    expect(result.arrivals.map((arrival) => arrival.predictedTime)).toEqual([Date.parse(expected)]);
   });
 
   it("rejects a read whose every request reports an API error", async () => {

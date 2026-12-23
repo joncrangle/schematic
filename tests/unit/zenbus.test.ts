@@ -50,6 +50,8 @@ function wire(
     estimate?: number;
     target?: number;
     column?: number;
+    vehicle?: number;
+    itinerary?: string;
   } = {},
 ) {
   const time = (index: number, seconds: number) => [...integer(1, index), ...integer(6, seconds)];
@@ -67,12 +69,12 @@ function wire(
           ...integer(3, 43200 - (options.age ?? 10)),
         ])),
     ...integer(7, options.column ?? 4),
-    ...integer(12, 345),
+    ...integer(12, options.vehicle ?? 345),
     ...integer(14, options.relationship ?? 100),
   ];
   return new Uint8Array([
     ...message(1, [
-      ...integer(2, BigInt(itineraryId)),
+      ...integer(2, BigInt(options.itinerary ?? itineraryId)),
       ...integer(6, midnight),
       ...message(7, column),
     ]),
@@ -118,6 +120,21 @@ describe("Zenbus live departures", () => {
   });
   it("does not turn a past estimate into a scheduled departure", () => {
     expect(decodeZenbusDocument(wire({ estimate: 43190 }), index, now).arrivals).toEqual([]);
+  });
+  it("keeps a bus on an unknown itinerary without hiding the known ones", () => {
+    const bytes = [
+      wire({ vehicle: 1, itinerary: "77" }),
+      wire({ vehicle: 2, column: 5 }),
+      wire({ vehicle: 3, column: 6 }),
+    ].flatMap((document) => [...document]);
+    const data = decodeZenbusDocument(new Uint8Array(bytes), index, now);
+    expect(data.vehicles.map((v) => [v.vehicleId, v.routeId])).toEqual([
+      ["1", ""],
+      ["2", "A"],
+      ["3", "A"],
+    ]);
+    expect(data.arrivals).toHaveLength(2);
+    expect(data.partial).toBe(true);
   });
   it("fails unknown live itineraries instead of displaying an empty healthy board", () => {
     expect(() => decodeZenbusDocument(wire(), {}, now)).toThrow(/itinerary/i);

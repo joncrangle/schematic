@@ -2,42 +2,37 @@ import * as Schema from "effect/Schema";
 import type { TsimobileGtfsIndex } from "~/agencies/types";
 import type { ArrivalPrediction, LiveVehiclePosition } from "~/domain/surface/types";
 import { calculateFreshness } from "~/domain/freshness";
+import { readBearing } from "../vendorRows";
 
-const TimeSchema = Schema.Struct({
-  scheduled: Schema.String,
-  estimated: Schema.optional(Schema.Union([Schema.String, Schema.Null])),
-});
-const StopSchema = Schema.Struct({
-  station: Schema.String,
-  code: Schema.String,
-  tz: Schema.String,
-  scheduled: Schema.String,
-  estimated: Schema.String,
-  eta: Schema.String,
-  arrival: Schema.optional(TimeSchema),
-  departure: Schema.optional(TimeSchema),
-  diff: Schema.optional(
-    Schema.Union([Schema.Literal("goo"), Schema.Literal("med"), Schema.Literal("bad")]),
-  ),
-  diffMin: Schema.optional(Schema.Number),
-  cancelled: Schema.optional(Schema.Boolean),
-  replaced: Schema.optional(Schema.Unknown),
-});
-const TrainSchema = Schema.Struct({
-  instance: Schema.String,
-  departed: Schema.Boolean,
-  arrived: Schema.Boolean,
-  from: Schema.String,
-  to: Schema.String,
-  times: Schema.Array(StopSchema),
-  lat: Schema.optional(Schema.Union([Schema.Number, Schema.Null, Schema.String])),
-  lng: Schema.optional(Schema.Union([Schema.Number, Schema.Null, Schema.String])),
-  speed: Schema.optional(Schema.Number),
-  direction: Schema.optional(Schema.Union([Schema.Number, Schema.Null])),
-  poll: Schema.optional(Schema.String),
-  pollMin: Schema.optional(Schema.Number),
-});
-const DocumentSchema = Schema.Record(Schema.String, TrainSchema).check(
+// Only the fields read here are declared, so an odd value elsewhere cannot cost a train.
+const decodeStop = Schema.decodeUnknownSync(
+  Schema.Struct({
+    code: Schema.String,
+    eta: Schema.String,
+    departure: Schema.optional(
+      Schema.Struct({
+        scheduled: Schema.String,
+        estimated: Schema.optional(Schema.NullOr(Schema.String)),
+      }),
+    ),
+    cancelled: Schema.optional(Schema.Boolean),
+    replaced: Schema.optional(Schema.Unknown),
+  }),
+);
+const decodeTrain = Schema.decodeUnknownSync(
+  Schema.Struct({
+    instance: Schema.String,
+    departed: Schema.Boolean,
+    arrived: Schema.Boolean,
+    times: Schema.Array(Schema.Unknown),
+    lat: Schema.optional(Schema.Unknown),
+    lng: Schema.optional(Schema.Unknown),
+    speed: Schema.optional(Schema.Unknown),
+    direction: Schema.optional(Schema.Unknown),
+    poll: Schema.optional(Schema.NullOr(Schema.String)),
+  }),
+);
+const DocumentSchema = Schema.Record(Schema.String, Schema.Unknown).check(
   Schema.makeFilter((document) =>
     Object.keys(document).length > 0
       ? undefined
@@ -48,6 +43,7 @@ const DocumentSchema = Schema.Record(Schema.String, TrainSchema).check(
 export interface TsimobileSnapshot {
   readonly vehicles: readonly LiveVehiclePosition[];
   readonly arrivals: readonly ArrivalPrediction[];
+  readonly partial?: boolean;
 }
 
 function epoch(value: string): number | undefined {
@@ -71,66 +67,80 @@ export function decodeTsimobileDocument(
   );
   const vehicles: LiveVehiclePosition[] = [];
   const arrivals: ArrivalPrediction[] = [];
-  for (const [key, train] of Object.entries(document)) {
+  let failure: { readonly cause: unknown } | undefined;
+  /** An unreadable train, position or stop costs only itself. */
+  const attempt = (read: () => void) => {
+    try {
+      read();
+    } catch (cause) {
+      failure ??= { cause };
+    }
+  };
+  const readTrain = (key: string, value: unknown) => {
+    const train = decodeTrain(value);
+    if (!train.departed || train.arrived) return;
     const match = /^(\d+)(?: \(\d{2}-\d{2}\))?$/.exec(key);
     if (!match || !/^\d{4}-\d{2}-\d{2}$/.test(train.instance))
       throw new Error(`Invalid tsimobile train identity: ${key}`);
-    if (!train.departed || train.arrived) continue;
     const number = match[1];
     const timestamp = train.poll ? epoch(train.poll) : undefined;
     // Missing fixes and frozen retained instances cannot establish live predictions.
     if (timestamp === undefined || now - timestamp > 15 * 60_000 || timestamp > now + 60_000)
-      continue;
+      return;
     const trip = index.trains[number];
     // Extra trains and temporary stops appear before the static feed lists them.
     // One of them must not hide every other train.
-    if (!trip) continue;
+    if (!trip) return;
     const identity = `${number}:${train.instance}`;
-    const freshness = calculateFreshness(now, timestamp).state;
-    if (typeof train.lat === "number" && typeof train.lng === "number") {
-      if (
-        !Number.isFinite(train.lat) ||
-        !Number.isFinite(train.lng) ||
-        Math.abs(train.lat) > 90 ||
-        Math.abs(train.lng) > 180
-      )
+    const state = calculateFreshness(now, timestamp).state;
+    const freshness = state === "unavailable" ? "stale" : state;
+    attempt(() => {
+      const { lat, lng, speed } = train;
+      if (typeof lat !== "number" || typeof lng !== "number") return;
+      if (!(Math.abs(lat) <= 90) || !(Math.abs(lng) <= 180))
         throw new Error(`Invalid train position: ${key}`);
       vehicles.push({
         vehicleId: identity,
         tripId: identity,
         routeId: trip.routeId,
         directionId: trip.directionId,
-        latitude: train.lat,
-        longitude: train.lng,
-        bearing: train.direction ?? undefined,
-        speed: train.speed === undefined ? undefined : train.speed / 3.6,
+        latitude: lat,
+        longitude: lng,
+        bearing: readBearing(train.direction),
+        speed: typeof speed === "number" ? speed / 3.6 : undefined,
         timestamp,
-        freshness: freshness === "unavailable" ? "stale" : freshness,
+        freshness,
       });
-    }
-    for (const [sequence, stop] of train.times.entries()) {
-      if (!stop.departure || stop.cancelled || stop.replaced || stop.eta === "ARR") continue;
-      const predictedTime = stop.departure.estimated ? epoch(stop.departure.estimated) : undefined;
-      if (predictedTime === undefined || predictedTime <= now) continue;
-      const stopId = index.stops[stop.code];
-      if (!stopId) continue;
-      const scheduled = epoch(stop.departure.scheduled);
-      if (scheduled === undefined) throw new Error(`Missing scheduled departure: ${stop.code}`);
-      arrivals.push({
-        tripId: identity,
-        vehicleId: identity,
-        routeId: trip.routeId,
-        directionId: trip.directionId,
-        stopSequence: sequence + 1,
-        stopId,
-        predictedTime,
-        delaySeconds: (predictedTime - scheduled) / 1000,
-        scheduleRelationship: "SCHEDULED",
-        isRealtime: true,
-        headsign: trip.headsign,
-        freshness: freshness === "unavailable" ? "stale" : freshness,
+    });
+    for (const [sequence, row] of train.times.entries())
+      attempt(() => {
+        const stop = decodeStop(row);
+        if (!stop.departure || stop.cancelled || stop.replaced || stop.eta === "ARR") return;
+        const predictedTime = stop.departure.estimated
+          ? epoch(stop.departure.estimated)
+          : undefined;
+        if (predictedTime === undefined || predictedTime <= now) return;
+        const stopId = index.stops[stop.code];
+        if (!stopId) return;
+        const scheduled = epoch(stop.departure.scheduled);
+        arrivals.push({
+          tripId: identity,
+          vehicleId: identity,
+          routeId: trip.routeId,
+          directionId: trip.directionId,
+          stopSequence: sequence + 1,
+          stopId,
+          predictedTime,
+          delaySeconds: scheduled === undefined ? 0 : (predictedTime - scheduled) / 1000,
+          scheduleRelationship: "SCHEDULED",
+          isRealtime: true,
+          headsign: trip.headsign,
+          freshness,
+        });
       });
-    }
-  }
-  return { vehicles, arrivals };
+  };
+  for (const [key, value] of Object.entries(document)) attempt(() => readTrain(key, value));
+  // With nothing readable left, an outage would look like a quiet network.
+  if (failure && vehicles.length === 0 && arrivals.length === 0) throw failure.cause;
+  return { vehicles, arrivals, ...(failure ? { partial: true } : {}) };
 }

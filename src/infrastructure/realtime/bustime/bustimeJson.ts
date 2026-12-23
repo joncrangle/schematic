@@ -4,6 +4,7 @@ import { blockTripKey, type BlockTrip, type BlockTripRequest } from "~/domain/su
 import { inferVehicleDirectionFromTopology } from "~/domain/surface/topologyDirection";
 import type { RouteTopology } from "~/domain/surface/topologySource";
 import type { ArrivalPrediction, LiveVehiclePosition } from "~/domain/surface/types";
+import { readBearing, readRows } from "../vendorRows";
 import { parseWallClock } from "../wallClock";
 import { pollBusTime, type BusTimeOptions } from "./bustimePoll";
 
@@ -34,7 +35,7 @@ function envelope(bytes: Uint8Array, key: "prd" | "vehicle") {
   const rows = root[key] ?? [],
     errors = root.error ?? [];
   if (!Array.isArray(rows) || !Array.isArray(errors)) throw new Error("Invalid BusTime array");
-  return { rows: rows.map(record), errors: errors.map(record) };
+  return { rows, errors: errors.map(record) };
 }
 function localTime(value: unknown, timeZone: string, observedAt: number): number {
   const match = /^(\d{4})(\d{2})(\d{2}) (\d{2}:\d{2})(:\d{2})?$/u.exec(text(value));
@@ -126,33 +127,33 @@ export async function fetchBusTimeJsonVehicles(
     );
     if (document.errors.some((error) => !text(error.rt) || text(error.msg) !== QUIET_ROUTE_MESSAGE))
       throw new Error("BusTime vehicle error");
-    return document.rows.flatMap((row) => {
-      const routeId = text(row.rt);
-      if (!batch.includes(routeId)) return [];
+    return readRows(document.rows, (value) => {
+      const row = record(value),
+        routeId = text(row.rt);
+      if (!batch.includes(routeId)) return undefined;
       const vehicleId = text(row.vid),
         latitude = Number(text(row.lat) || NaN),
         longitude = Number(text(row.lon) || NaN);
       if (!vehicleId || !(Math.abs(latitude) <= 90) || !(Math.abs(longitude) <= 180))
         throw new Error("Invalid BusTime vehicle fix");
       const timestamp = localTime(row.tmstmp, feed.timeZone, observedAt);
-      if (observedAt - timestamp > MAX_AGE_MS) return [];
-      const heading = Number(text(row.hdg) || NaN);
-      return [
-        {
-          vehicleId,
-          routeId,
-          latitude,
-          longitude,
-          bearing: heading >= 0 && heading <= 360 ? heading : undefined,
-          timestamp,
-          request: blockRequest(row, routeId),
-        },
-      ];
+      if (observedAt - timestamp > MAX_AGE_MS) return undefined;
+      return {
+        vehicleId,
+        routeId,
+        latitude,
+        longitude,
+        bearing: readBearing(row.hdg),
+        timestamp,
+        request: blockRequest(row, routeId),
+      };
     });
   });
-  const rows = results.flatMap((result) => (result.status === "fulfilled" ? result.value : []));
+  const reads = results.flatMap((result) => (result.status === "fulfilled" ? [result.value] : []));
+  const rows = reads.flatMap((read) => read.items);
   const failed = results.filter((result) => result.status === "rejected");
-  if (selected.length && failed.length === selected.length) throw failed[0].reason;
+  // A failed batch beside quiet ones is no proof that the network has no buses.
+  if (failed.length && !rows.length) throw failed[0].reason;
   const join = await joinTrips(
     feed,
     options,
@@ -176,7 +177,11 @@ export async function fetchBusTimeJsonVehicles(
   });
   return {
     vehicles: [...new Map(vehicles.map((vehicle) => [vehicle.vehicleId, vehicle])).values()],
-    partial: join.failed || failed.length > 0 || selected.length < batches.length,
+    partial:
+      join.failed ||
+      failed.length > 0 ||
+      reads.some((read) => read.partial) ||
+      selected.length < batches.length,
   };
 }
 
@@ -215,7 +220,7 @@ export async function fetchBusTimeJsonArrivals(
       (QUIET_STOP_MESSAGES.has(text(error.msg)) ? answered : rejected).add(code);
     }
     let incomplete = false;
-    const calls = document.rows.flatMap((row) => {
+    const calls = document.rows.map(record).flatMap((row) => {
       const job = byCode.get(text(row.stpid));
       if (!job) throw new Error("BusTime prediction for an unrequested stop");
       answered.add(job.code);
