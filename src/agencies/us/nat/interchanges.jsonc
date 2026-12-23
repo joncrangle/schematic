@@ -7208,6 +7208,57 @@
     ]
   },
   {
+    "id": "flixbus-us-scrtd-sun-metro-elpaso",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "El Paso",
+        "stationId": "el-paso"
+      },
+      {
+        "agencyId": "scrtd",
+        "stationName": "Downtown Transfer Center",
+        "stationId": "downtown-el-paso"
+      },
+      {
+        "agencyId": "sun-metro",
+        "stationName": "Downtown Transit Center",
+        "stationId": "downtown-tc",
+        "feedStopIds": [
+          "1318",
+          "3997",
+          "3998",
+          "3999",
+          "4000",
+          "4001",
+          "4002",
+          "4003",
+          "4004",
+          "4007",
+          "4010",
+          "4011",
+          "4012",
+          "4279",
+          "4321"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "sun-metro": {
+        "dx": 0,
+        "dy": 44
+      },
+      "flixbus-us": {
+        "dx": 0,
+        "dy": -28
+      },
+      "scrtd": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
     "id": "flixbus-us-shore-transit-umes",
     "endpoints": [
       {

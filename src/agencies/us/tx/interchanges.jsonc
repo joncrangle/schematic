@@ -55,23 +55,6 @@
     ]
   },
   {
-    "id": "el-paso-eta-scrtd-doniphandrmcclintockdr",
-    "endpoints": [
-      {
-        "agencyId": "el-paso-eta",
-        "stationName": "Doniphan Dr & Mcclintock Dr",
-        "stationId": "doniphan-dr-and-mcclintock-dr"
-      },
-      {
-        "agencyId": "scrtd",
-        "stationName": "Doniphan & Country Club",
-        "feedStopIds": [
-          "209164"
-        ]
-      }
-    ]
-  },
-  {
     "id": "el-paso-eta-scrtd-franklinsts2ndst",
     "endpoints": [
       {
@@ -90,7 +73,34 @@
     ]
   },
   {
-    "id": "el-paso-eta-scrtd-westsidetransfercenter",
+    "id": "el-paso-eta-scrtd-sun-metro-doniphandrmcclintockdr",
+    "endpoints": [
+      {
+        "agencyId": "el-paso-eta",
+        "stationName": "Doniphan Dr & Mcclintock Dr",
+        "stationId": "doniphan-dr-and-mcclintock-dr"
+      },
+      {
+        "agencyId": "scrtd",
+        "stationName": "Doniphan & Country Club",
+        "feedStopIds": [
+          "209164"
+        ]
+      },
+      {
+        "agencyId": "sun-metro",
+        "stationName": "5044 Doniphan/McClintock",
+        "feedStopIds": [
+          "2564",
+          "2610",
+          "319",
+          "50"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "el-paso-eta-scrtd-sun-metro-westsidetransfercenter",
     "endpoints": [
       {
         "agencyId": "el-paso-eta",
@@ -105,16 +115,167 @@
         "agencyId": "scrtd",
         "stationName": "Westside Transfer Center",
         "stationId": "westside"
+      },
+      {
+        "agencyId": "sun-metro",
+        "stationName": "Westside TC",
+        "stationId": "westside-tc",
+        "feedStopIds": [
+          "4021",
+          "4022",
+          "4023",
+          "4024",
+          "4026",
+          "4145"
+        ]
       }
     ],
     "badgeOffsets": {
+      "sun-metro": {
+        "dx": -75,
+        "dy": 48,
+        "layout": "vertical"
+      },
       "el-paso-eta": {
-        "dx": -57.35,
-        "dy": 0
+        "dx": 73,
+        "dy": -36,
+        "layout": "vertical"
       },
       "scrtd": {
         "dx": 0,
         "dy": -28
+      }
+    }
+  },
+  {
+    "id": "el-paso-eta-sun-metro-doniphandrmcclintockdr",
+    "endpoints": [
+      {
+        "agencyId": "el-paso-eta",
+        "stationName": "Doniphan Dr & Mcclintock Dr",
+        "stationId": "doniphan-dr-and-mcclintock-dr"
+      },
+      {
+        "agencyId": "sun-metro",
+        "stationName": "Doniphan\\Mcclintock",
+        "feedStopIds": [
+          "2627",
+          "2628",
+          "2680"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "el-paso-eta-sun-metro-missionvalleytransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "el-paso-eta",
+        "stationName": "Mission Valley Transit Center",
+        "stationId": "mission-valley-transit-center"
+      },
+      {
+        "agencyId": "sun-metro",
+        "stationName": "Mission Valley TC",
+        "stationId": "mission-valley-tc",
+        "feedStopIds": [
+          "2926",
+          "2993",
+          "4052",
+          "4053",
+          "4391",
+          "4392",
+          "4393"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "sun-metro": {
+        "dx": 74.75,
+        "dy": -28
+      },
+      "el-paso-eta": {
+        "dx": 0,
+        "dy": -36
+      }
+    }
+  },
+  {
+    "id": "el-paso-eta-sun-metro-montanaavetierraesterd",
+    "endpoints": [
+      {
+        "agencyId": "el-paso-eta",
+        "stationName": "Montana Ave. & Tierra Este Rd.",
+        "stationId": "montana-ave-and-tierra-este-rd"
+      },
+      {
+        "agencyId": "sun-metro",
+        "stationName": "Montana/Tierra Este RTS",
+        "feedStopIds": [
+          "4451",
+          "4452"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "el-paso-eta-sun-metro-socorrordyayaln",
+    "endpoints": [
+      {
+        "agencyId": "el-paso-eta",
+        "stationName": "Socorro Rd & Yaya Ln",
+        "stationId": "socorro-rd-and-yaya-ln"
+      },
+      {
+        "agencyId": "sun-metro",
+        "stationName": "Socorro\\Yaya",
+        "feedStopIds": [
+          "2912",
+          "2913",
+          "3031",
+          "3032"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "el-paso-eta-sun-metro-uppereastsidetransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "el-paso-eta",
+        "stationName": "Upper Eastside Transit Center",
+        "stationId": "upper-eastside-transit-center",
+        "feedStopIds": [
+          "151465",
+          "151917",
+          "151936",
+          "151937"
+        ]
+      },
+      {
+        "agencyId": "sun-metro",
+        "stationName": "Upper East Side TC",
+        "stationId": "upper-east-side-tc",
+        "feedStopIds": [
+          "3765",
+          "3766",
+          "4074",
+          "4087",
+          "4094",
+          "4454",
+          "4455",
+          "4456"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "el-paso-eta": {
+        "dx": -72.75,
+        "dy": 0
+      },
+      "sun-metro": {
+        "dx": 72.75,
+        "dy": 0
       }
     }
   }
