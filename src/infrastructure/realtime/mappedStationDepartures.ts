@@ -181,11 +181,14 @@ export function decodeMappedStationDepartures(
         mappedFlag(mappedField(departure, mapping.terminalField))
       )
         continue;
-      if (
-        mapping.realtimePresenceField &&
-        trimmedString(mappedField(departure, mapping.realtimePresenceField)) === undefined
-      )
-        continue;
+      if (mapping.realtimePresenceField) {
+        const marker = trimmedString(mappedField(departure, mapping.realtimePresenceField));
+        if (
+          marker === undefined ||
+          (mapping.untrackedPattern && new RegExp(mapping.untrackedPattern, "u").test(marker))
+        )
+          continue;
+      }
       const departureDirection = mappedField(departure, mapping.directionField) ?? direction;
       const aliasedDirection =
         mapping.directionAliases?.[String(departureDirection)] ?? departureDirection;

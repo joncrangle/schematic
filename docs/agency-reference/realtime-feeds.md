@@ -387,7 +387,9 @@ read each call first, then the route; direction also falls back to the document.
 `directionPattern` extracts a 0/1 direction from its first capture group when a
 vendor encodes it inside a variant ID. Boolean cancellation fields accept both
 JSON booleans and the strings `"true"` / `"false"`. `realtimePresenceField` requires
-a live marker such as an assigned bus ID; calls without it are excluded. An empty string counts as absent. Where the board is the only departure source, that
+a live marker such as an assigned bus ID; calls without it are excluded. An empty string counts as absent.
+Where a board fills the marker for untracked calls too, `untrackedPattern` matches those values and
+excludes them. Where the board is the only departure source, that
 hides timetable calls: name the marker in `realtimeMarkerField` instead, which keeps every call
 and marks only those holding it as live. A call with no `timeField` takes its
 `scheduledTimeField` time and is never live. `cancelledField` also drops the words `canceled`,
