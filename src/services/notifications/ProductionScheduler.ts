@@ -75,6 +75,7 @@ import {
   detectHostingTarget,
   resetHostingTargetProbeForTesting,
 } from "~/infrastructure/env/hostingTarget";
+import { recordedClosureSnapshot } from "./recordedClosures";
 export { type HostingTarget, detectHostingTarget };
 
 /** Keeps per-locale failure detail in the log without dumping whole schema causes. */
@@ -385,6 +386,15 @@ function evaluationJob(
                       }),
                     ),
                   ),
+                  // A recorded closure starts and ends by the clock, whatever the sources do.
+                  Effect.catch((cause) => {
+                    const recorded = recordedClosureSnapshot(
+                      provider.manifest,
+                      undefined,
+                      Date.now(),
+                    );
+                    return recorded ? Effect.succeed(recorded) : Effect.fail(cause);
+                  }),
                   Effect.flatMap((snapshot) =>
                     Effect.suspend(() =>
                       (generation !== undefined && generation !== schedulerGeneration) ||

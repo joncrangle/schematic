@@ -1755,11 +1755,15 @@ These run after decoding, for direct and daemon sources alike:
   `text` and the page's `url`. It shows as upcoming, then as a severe closure on
   its local day, even when every source fails. It only adds to the alerts: the
   page still counts as unread, so alerts stay marked as possibly out of date.
-  It never pushes, as an unread page can't prove the all-clear. When a source
-  reports the same closure, that alert is shown instead. Never use
-  it for a short day, part of the service, or a guess, and check the dates
-  against the timetable. `agency:check` rejects malformed or repeated dates and
-  warns once all are past.
+  When a source reports the same closure, that alert is shown instead. Each
+  date pushes once on its day. After the last of consecutive dates, one
+  all-clear is sent by the clock, even while every source fails, once nothing
+  else severe reaches the rider. If the sources are unread, it says delays may
+  remain. Never use it for a short day, part of the service, or a guess, and
+  check the dates against the timetable. Keep each date for two weeks after it
+  passes, as removing it sooner can lose the all-clear of a rider whose commute
+  window opens later. `agency:check` rejects malformed or repeated dates and
+  warns two weeks after the last.
 
 - **`preserveFeedPeriods: true`** beside `titleDateTimezone` when the machine
   feed's periods are verified impact windows, so date-only web captions can't

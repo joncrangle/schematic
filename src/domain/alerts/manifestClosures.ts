@@ -11,6 +11,18 @@ export interface ManifestClosure {
   readonly alert: DatedPart & { readonly startsAt: number; readonly endsAt: number };
 }
 
+const RECORDED_CLOSURE = "stated-closure";
+
+/** The day alone names the incident, so its push is the same whether or not its page loads. */
+export const recordedClosureIdentity = (date: string) => ({
+  namespace: RECORDED_CLOSURE,
+  value: date,
+});
+
+/** A closure a manifest records, whose end the clock alone proves. */
+export const isRecordedClosure = (alert: Pick<GenericAlert, "incidentIdentity">) =>
+  alert.incidentIdentity?.namespace === RECORDED_CLOSURE;
+
 /** The full-day closures a manifest records from the operator's own page, until each day ends. */
 export function manifestClosures(
   closures: readonly StatedClosure[] | undefined,
@@ -29,12 +41,12 @@ export function manifestClosures(
         day,
         alert: {
           ...base,
+          incidentIdentity: recordedClosureIdentity(date),
           title: `No service on ${named}.`,
           description: `${text}\n\n[Details](${url})`,
           statedClosure: true,
           effect: "NO_SERVICE",
           agencyWide: true,
-          // Shown only: a push would need an all-clear, which an unread page can't prove.
           partialSourceOnly: true,
           startsAt: period.startsAt,
           endsAt: period.endsAt,

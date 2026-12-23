@@ -16,6 +16,7 @@ import {
 import { createLiveNotificationsRepositoryLayer } from "~/infrastructure/storage/SubscriptionRepository";
 import { createVapidClientLayer } from "~/infrastructure/notifications/VapidClient";
 import { logger } from "~/infrastructure/logging/logger";
+import { endedClosureIdentities, recordedClosureSnapshot } from "./notifications/recordedClosures";
 
 /** The services needed by an agency's background alert task. */
 export interface AgencyTaskStack {
@@ -240,10 +241,13 @@ export class AgencyTaskRunner {
       );
     }
 
+    const now = Date.now();
+    const evaluated = recordedClosureSnapshot(provider.manifest, snapshot, now) ?? snapshot;
     return this.getEvaluationStackEffect(provider).pipe(
       Effect.flatMap(({ evaluator }) =>
-        evaluator.evaluateAndDispatch(snapshot, undefined, {
+        evaluator.evaluateAndDispatch(evaluated, undefined, {
           ...options,
+          endedClosures: endedClosureIdentities(provider.manifest, now),
           routeIdNormalization:
             options?.routeIdNormalization ??
             provider.manifest.alertInterpretation?.routeIdNormalization,
