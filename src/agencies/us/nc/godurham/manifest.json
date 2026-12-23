@@ -50,7 +50,7 @@
     "routeType": "bus"
   },
   "attribution": {
-    "name": "GoDurham; data via Avail InfoPoint",
+    "name": "GoDurham; data via Avail InfoPoint and the regional GoTriangle rider alert list",
     "url": "https://godurhamtransit.org/developer-resources/",
     "license": "Published by GoDurham through its Avail InfoPoint service. No explicit terms for reuse of its GTFS or real-time feeds were confirmed.",
     "licenseIsStatement": true
@@ -99,11 +99,91 @@
       "language": "en",
       "coverage": "partial",
       "defaultEffect": "UNKNOWN_EFFECT"
+    },
+    {
+      "type": "web",
+      "parser": "notice-list",
+      "url": "https://gotriangle.org/rider-alerts/",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "noticeList": {
+        "request": {
+          "variable": "GTA",
+          "action": "gta_get_alerts"
+        },
+        "items": "data",
+        "id": "id",
+        "title": "title",
+        "description": "description",
+        "routes": {
+          "items": "routes",
+          "label": "shortName",
+          "operator": {
+            "field": "agencyId",
+            "ids": ["gd"]
+          }
+        },
+        "range": "range",
+        "effect": "effectLabel",
+        "link": "url",
+        "omitPrefixes": [
+          "For a complete list of active service alerts",
+          "For trips to the airport after 7:00pm every day, please use Route 100",
+          "Stop #8908 Wilmington St at Davie Street:\nGoTriangle Routes 300 and 305",
+          "Due to construction,\nStop ID 1327 McCrimmon Pkwy"
+        ],
+        "omitLinkHosts": ["chapelhillnc.gov", "gocary.org"],
+        "detailsUrl": "https://godurhamtransit.org/rider-alerts/"
+      },
+      "routeNames": {
+        "1": ["1"],
+        "2": ["2"],
+        "3": ["3"],
+        "4": ["4"],
+        "412": ["4B"],
+        "5": ["5"],
+        "6": ["6"],
+        "7": ["7"],
+        "8": ["8"],
+        "9": ["9"],
+        "10": ["10"],
+        "1012": ["10B"],
+        "11": ["11"],
+        "112": ["11B"],
+        "12": ["12"],
+        "1311": ["13"],
+        "161": ["16"]
+      }
     }
   ],
   "alertInterpretation": {
     "lineIds": ["1", "2", "3", "4", "5", "10", "11", "12"],
     "rules": [
+      {
+        "priority": 260,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-list-unrouted",
+          "wholeServiceStopTimezone": "America/New_York"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-list-unrouted"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      },
       {
         "priority": 200,
         "raisesOnly": true,
