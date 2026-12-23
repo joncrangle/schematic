@@ -3528,6 +3528,17 @@
         "bytes": 13437
       }
     },
+    "start-bus": {
+      "sourceHash": "da7f92e745a7c04bf7905983e1aa3e9269066091307141ffeb3456ee28241813",
+      "generation": "37b4b72d26dbf09a3cd1327bea080dc21c78126cdf7dfe8cdaf8cc62cd02452c",
+      "trips": {
+        "0": {
+          "hash": "6e4db9e620dfb84a8cac65b279002d35ddde0198e45da39aa19eefb4723a24fe",
+          "bytes": 9272
+        }
+      },
+      "tripBuckets": 1
+    },
     "stc-pierre-de-saurel": {
       "sourceHash": "2cd01d2d2bf49e02ca34b7e7b4044cd944f17dbe43bf558bf4f9c2068e9c6ffd",
       "generation": "748e4b9ae2adbfddd1d58f489cf88623a58b8806c306ea090db1f31c87a4f78f",

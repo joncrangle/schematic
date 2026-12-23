@@ -1,0 +1,640 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 960,
+  "lines": [
+    {
+      "id": "TVC",
+      "name": "Teton Valley Commuter",
+      "color": "#B57231",
+      "points": [
+        {
+          "x": 1140,
+          "y": 620
+        },
+        {
+          "x": 1140,
+          "y": 480
+        },
+        {
+          "x": 1080,
+          "y": 420
+        },
+        {
+          "x": 1000,
+          "y": 420
+        },
+        {
+          "x": 880,
+          "y": 540
+        },
+        {
+          "x": 880,
+          "y": 620
+        },
+        {
+          "x": 700,
+          "y": 440
+        },
+        {
+          "x": 600,
+          "y": 440
+        },
+        {
+          "x": 440,
+          "y": 440
+        },
+        {
+          "x": 300,
+          "y": 300
+        },
+        {
+          "x": 300,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "SVC",
+      "name": "Star Valley Commuter",
+      "color": "#F5843F",
+      "points": [
+        {
+          "x": 1140,
+          "y": 620
+        },
+        {
+          "x": 1140,
+          "y": 480
+        },
+        {
+          "x": 1080,
+          "y": 420
+        },
+        {
+          "x": 1000,
+          "y": 420
+        },
+        {
+          "x": 880,
+          "y": 540
+        },
+        {
+          "x": 880,
+          "y": 620
+        },
+        {
+          "x": 880,
+          "y": 760
+        },
+        {
+          "x": 780,
+          "y": 860
+        },
+        {
+          "x": 540,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "TOS",
+      "name": "Town Shuttle",
+      "color": "#FEC221",
+      "points": [
+        {
+          "x": 760,
+          "y": 740
+        },
+        {
+          "x": 880,
+          "y": 620
+        },
+        {
+          "x": 1020,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "TVL",
+      "name": "Teton Village Local",
+      "color": "#82418E",
+      "points": [
+        {
+          "x": 1020,
+          "y": 480
+        },
+        {
+          "x": 1140,
+          "y": 480
+        },
+        {
+          "x": 1140,
+          "y": 620
+        },
+        {
+          "x": 880,
+          "y": 620
+        },
+        {
+          "x": 700,
+          "y": 440
+        },
+        {
+          "x": 600,
+          "y": 440
+        },
+        {
+          "x": 600,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "TVX",
+      "name": "Teton Village Express",
+      "color": "#00688F",
+      "points": [
+        {
+          "x": 1020,
+          "y": 480
+        },
+        {
+          "x": 880,
+          "y": 620
+        },
+        {
+          "x": 700,
+          "y": 440
+        },
+        {
+          "x": 600,
+          "y": 440
+        },
+        {
+          "x": 600,
+          "y": 120
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "miller-park",
+      "name": "Miller Park",
+      "x": 1020,
+      "y": 480,
+      "lines": ["TOS", "TVL", "TVX"],
+      "terminal": true,
+      "label": {
+        "x": 1044,
+        "y": 518,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "st-johns",
+      "name": "St John's Hospital",
+      "x": 1140,
+      "y": 480,
+      "lines": ["TVL", "SVC", "TVC"],
+      "label": {
+        "x": 1166,
+        "y": 486,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "snow-king",
+      "name": "Snow King Center",
+      "x": 1140,
+      "y": 620,
+      "lines": ["TVL", "SVC", "TVC"],
+      "terminal": true,
+      "label": {
+        "x": 1166,
+        "y": 626,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "albertsons",
+      "name": "Albertsons",
+      "x": 880,
+      "y": 620,
+      "lines": ["TOS", "TVL", "TVX", "SVC", "TVC"],
+      "label": {
+        "x": 908,
+        "y": 656,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "smiths",
+      "name": "Smith's",
+      "x": 760,
+      "y": 740,
+      "lines": ["TOS"],
+      "terminal": true,
+      "label": {
+        "x": 736,
+        "y": 746,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "stilson",
+      "name": "Stilson Transit Center",
+      "x": 600,
+      "y": 440,
+      "lines": ["TVL", "TVX", "TVC"],
+      "label": {
+        "x": 600,
+        "y": 484,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "aspens",
+      "name": "The Aspens",
+      "x": 600,
+      "y": 260,
+      "lines": ["TVL"],
+      "label": {
+        "x": 624,
+        "y": 266,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "teton-village",
+      "name": "Teton Village",
+      "x": 600,
+      "y": 120,
+      "lines": ["TVL", "TVX"],
+      "terminal": true,
+      "label": {
+        "x": 624,
+        "y": 126,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wilson",
+      "name": "Wilson",
+      "x": 440,
+      "y": 440,
+      "lines": ["TVC"],
+      "label": {
+        "x": 440,
+        "y": 484,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "victor",
+      "name": "Victor",
+      "x": 300,
+      "y": 300,
+      "lines": ["TVC"],
+      "label": {
+        "x": 276,
+        "y": 306,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "driggs",
+      "name": "Driggs",
+      "x": 300,
+      "y": 140,
+      "lines": ["TVC"],
+      "terminal": true,
+      "label": {
+        "x": 276,
+        "y": 146,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hoback",
+      "name": "Hoback",
+      "x": 880,
+      "y": 760,
+      "lines": ["SVC"],
+      "label": {
+        "x": 906,
+        "y": 766,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "alpine",
+      "name": "Alpine",
+      "x": 720,
+      "y": 860,
+      "lines": ["SVC"],
+      "label": {
+        "x": 720,
+        "y": 830,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "etna",
+      "name": "Etna",
+      "x": 540,
+      "y": 860,
+      "lines": ["SVC"],
+      "terminal": true,
+      "label": {
+        "x": 516,
+        "y": 866,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "TVC": ["snow-king", "st-johns", "albertsons", "stilson", "wilson", "victor", "driggs"],
+    "SVC": ["snow-king", "st-johns", "albertsons", "hoback", "alpine", "etna"],
+    "TOS": ["smiths", "albertsons", "miller-park"],
+    "TVL": [
+      "miller-park",
+      "st-johns",
+      "snow-king",
+      "albertsons",
+      "stilson",
+      "aspens",
+      "teton-village"
+    ],
+    "TVX": ["miller-park", "albertsons", "stilson", "teton-village"]
+  },
+  "stationAliases": {
+    "id:1:32A": "miller-park",
+    "id:0:32A": "miller-park",
+    "id:1:32B": "miller-park",
+    "id:0:32B": "miller-park",
+    "id:1:10": "st-johns",
+    "id:0:10": "st-johns",
+    "id:1:11": "st-johns",
+    "id:0:11": "st-johns",
+    "id:1:8": "snow-king",
+    "id:0:8": "snow-king",
+    "id:1:9": "snow-king",
+    "id:0:9": "snow-king",
+    "id:1:53": "albertsons",
+    "id:0:53": "albertsons",
+    "id:1:54": "albertsons",
+    "id:0:54": "albertsons",
+    "id:1:55": "albertsons",
+    "id:0:55": "albertsons",
+    "id:1:56": "albertsons",
+    "id:0:56": "albertsons",
+    "id:1:60": "smiths",
+    "id:0:60": "smiths",
+    "id:1:70A": "stilson",
+    "id:0:70A": "stilson",
+    "id:1:70B": "stilson",
+    "id:0:70B": "stilson",
+    "id:1:70C": "stilson",
+    "id:0:70C": "stilson",
+    "id:1:70D": "stilson",
+    "id:0:70D": "stilson",
+    "id:1:70E": "stilson",
+    "id:0:70E": "stilson",
+    "id:1:84A": "aspens",
+    "id:0:84A": "aspens",
+    "id:1:84B": "aspens",
+    "id:0:84B": "aspens",
+    "id:1:89": "teton-village",
+    "id:0:89": "teton-village",
+    "id:1:71": "wilson",
+    "id:0:71": "wilson",
+    "id:1:72": "wilson",
+    "id:0:72": "wilson",
+    "id:1:74A": "victor",
+    "id:0:74A": "victor",
+    "id:1:74B": "victor",
+    "id:0:74B": "victor",
+    "id:1:76A": "victor",
+    "id:0:76A": "victor",
+    "id:1:78": "driggs",
+    "id:0:78": "driggs",
+    "id:1:92A": "hoback",
+    "id:0:92A": "hoback",
+    "id:1:92B": "hoback",
+    "id:0:92B": "hoback",
+    "id:1:94A": "alpine",
+    "id:0:94A": "alpine",
+    "id:1:94B": "alpine",
+    "id:0:94B": "alpine",
+    "id:1:98A": "etna",
+    "id:0:98A": "etna",
+    "id:1:98B": "etna",
+    "id:0:98B": "etna"
+  },
+  "badges": [
+    {
+      "line": "TVC",
+      "num": "TVC",
+      "x": 334,
+      "y": 220,
+      "color": "#B57231",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "SVC",
+      "num": "SVC",
+      "x": 640,
+      "y": 826,
+      "color": "#F5843F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TOS",
+      "num": "TOS",
+      "x": 850,
+      "y": 694,
+      "color": "#FEC221",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TVL",
+      "num": "TVL",
+      "x": 566,
+      "y": 200,
+      "color": "#82418E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TVX",
+      "num": "TVX",
+      "x": 700,
+      "y": 480,
+      "color": "#00688F",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 160,
+      "maxX": 1340,
+      "minY": 60,
+      "maxY": 940
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -111.114,
+    "refLonEast": -110.75,
+    "refXWest": 300,
+    "refXEast": 1140,
+    "refLatNorth": 43.722,
+    "refLatSouth": 43.031,
+    "refYNorth": 140,
+    "refYSouth": 860
+  },
+  "stationIndex": [
+    {
+      "id": "albertsons",
+      "schematicId": "albertsons",
+      "name": "Albertsons",
+      "lat": 43.471789,
+      "lon": -110.7884529,
+      "lines": ["SVC", "TOS", "TVC", "TVL", "TVX"],
+      "platformIds": ["0:53", "0:54", "0:55", "0:56"],
+      "departureRouteIds": ["SVC", "TOS", "TVC", "TVL", "TVX"]
+    },
+    {
+      "id": "alpine",
+      "schematicId": "alpine",
+      "name": "Alpine",
+      "lat": 43.1728232,
+      "lon": -111.0172316,
+      "lines": ["SVC"],
+      "platformIds": ["0:94A", "0:94B"],
+      "departureRouteIds": ["SVC"]
+    },
+    {
+      "id": "1:78",
+      "schematicId": "driggs",
+      "name": "Driggs",
+      "lat": 43.7222616,
+      "lon": -111.1126086,
+      "lines": ["TVC"],
+      "platformIds": ["0:78"],
+      "departureRouteIds": ["TVC"]
+    },
+    {
+      "id": "etna",
+      "schematicId": "etna",
+      "name": "Etna",
+      "lat": 43.0305161,
+      "lon": -111.0123159,
+      "lines": ["SVC"],
+      "platformIds": ["0:98A", "0:98B"],
+      "departureRouteIds": ["SVC"]
+    },
+    {
+      "id": "hoback",
+      "schematicId": "hoback",
+      "name": "Hoback",
+      "lat": 43.3234845,
+      "lon": -110.7302902,
+      "lines": ["SVC"],
+      "platformIds": ["0:92A", "0:92B"],
+      "departureRouteIds": ["SVC"]
+    },
+    {
+      "id": "miller-park",
+      "schematicId": "miller-park",
+      "name": "Miller Park",
+      "lat": 43.480327,
+      "lon": -110.7653032,
+      "lines": ["TOS", "TVL", "TVX"],
+      "platformIds": ["0:32", "0:32A", "0:32B"],
+      "departureRouteIds": ["TOS", "TVL", "TVX"]
+    },
+    {
+      "id": "1:60",
+      "schematicId": "smiths",
+      "name": "Smith's",
+      "lat": 43.4582698,
+      "lon": -110.7957915,
+      "lines": ["TOS"],
+      "platformIds": ["0:60"],
+      "departureRouteIds": ["TOS"]
+    },
+    {
+      "id": "snow-king",
+      "schematicId": "snow-king",
+      "name": "Snow King Center",
+      "lat": 43.4733756,
+      "lon": -110.7592164,
+      "lines": ["SVC", "TVC", "TVL"],
+      "platformIds": ["0:8", "0:9"],
+      "departureRouteIds": ["SVC", "TVC", "TVL"]
+    },
+    {
+      "id": "st-johns",
+      "schematicId": "st-johns",
+      "name": "St John's Hospital",
+      "lat": 43.4796558,
+      "lon": -110.7509389,
+      "lines": ["SVC", "TVC", "TVL"],
+      "platformIds": ["0:10", "0:11"],
+      "departureRouteIds": ["SVC", "TVC", "TVL"]
+    },
+    {
+      "id": "stilson",
+      "schematicId": "stilson",
+      "name": "Stilson Transit Center",
+      "lat": 43.50131,
+      "lon": -110.8482261,
+      "lines": ["TVC", "TVL", "TVX"],
+      "platformIds": ["0:70A", "0:70B", "0:70C", "0:70D", "0:70E"],
+      "departureRouteIds": ["TVC", "TVL", "TVX"]
+    },
+    {
+      "id": "1:89",
+      "schematicId": "teton-village",
+      "name": "Teton Village",
+      "lat": 43.5874279,
+      "lon": -110.8270229,
+      "lines": ["TVL", "TVX"],
+      "platformIds": ["0:89"],
+      "departureRouteIds": ["TVL", "TVX"]
+    },
+    {
+      "id": "aspens",
+      "schematicId": "aspens",
+      "name": "The Aspens",
+      "lat": 43.5311441,
+      "lon": -110.8418661,
+      "lines": ["TVL"],
+      "platformIds": ["0:84A", "0:84B"],
+      "departureRouteIds": ["TVL"]
+    },
+    {
+      "id": "victor",
+      "schematicId": "victor",
+      "name": "Victor",
+      "lat": 43.5944634,
+      "lon": -111.1031293,
+      "lines": ["TVC"],
+      "platformIds": ["0:74A", "0:74B", "0:76A"],
+      "departureRouteIds": ["TVC"]
+    },
+    {
+      "id": "wilson",
+      "schematicId": "wilson",
+      "name": "Wilson",
+      "lat": 43.4982315,
+      "lon": -110.8745851,
+      "lines": ["TVC"],
+      "platformIds": ["0:71", "0:72"],
+      "departureRouteIds": ["TVC"]
+    }
+  ]
+}
