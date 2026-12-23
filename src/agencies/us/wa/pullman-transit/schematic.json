@@ -1,0 +1,770 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 870,
+  "lines": [
+    {
+      "id": "Wheat",
+      "name": "Wheat",
+      "color": "#4776DD",
+      "points": [
+        {
+          "x": 940,
+          "y": 390
+        },
+        {
+          "x": 1140,
+          "y": 190
+        },
+        {
+          "x": 1100,
+          "y": 150
+        },
+        {
+          "x": 700,
+          "y": 150
+        },
+        {
+          "x": 660,
+          "y": 190
+        },
+        {
+          "x": 660,
+          "y": 250
+        },
+        {
+          "x": 700,
+          "y": 290
+        },
+        {
+          "x": 840,
+          "y": 290
+        },
+        {
+          "x": 940,
+          "y": 390
+        },
+        {
+          "x": 940,
+          "y": 650
+        },
+        {
+          "x": 860,
+          "y": 730
+        },
+        {
+          "x": 580,
+          "y": 730
+        },
+        {
+          "x": 520,
+          "y": 670
+        },
+        {
+          "x": 520,
+          "y": 590
+        },
+        {
+          "x": 580,
+          "y": 530
+        },
+        {
+          "x": 760,
+          "y": 530
+        },
+        {
+          "x": 800,
+          "y": 490
+        },
+        {
+          "x": 900,
+          "y": 390
+        },
+        {
+          "x": 940,
+          "y": 390
+        }
+      ]
+    },
+    {
+      "id": "Lentil",
+      "name": "Lentil",
+      "color": "#0CCC8F",
+      "points": [
+        {
+          "x": 940,
+          "y": 390
+        },
+        {
+          "x": 900,
+          "y": 350
+        },
+        {
+          "x": 560,
+          "y": 350
+        },
+        {
+          "x": 520,
+          "y": 390
+        },
+        {
+          "x": 520,
+          "y": 490
+        },
+        {
+          "x": 460,
+          "y": 550
+        },
+        {
+          "x": 460,
+          "y": 710
+        },
+        {
+          "x": 520,
+          "y": 770
+        },
+        {
+          "x": 820,
+          "y": 770
+        },
+        {
+          "x": 680,
+          "y": 630
+        },
+        {
+          "x": 920,
+          "y": 390
+        },
+        {
+          "x": 940,
+          "y": 390
+        }
+      ]
+    },
+    {
+      "id": "CSE",
+      "name": "Community Service Express",
+      "color": "#6C6666",
+      "points": [
+        {
+          "x": 1140,
+          "y": 190
+        },
+        {
+          "x": 1040,
+          "y": 290
+        },
+        {
+          "x": 840,
+          "y": 290
+        },
+        {
+          "x": 940,
+          "y": 390
+        },
+        {
+          "x": 940,
+          "y": 550
+        },
+        {
+          "x": 880,
+          "y": 490
+        },
+        {
+          "x": 800,
+          "y": 490
+        },
+        {
+          "x": 900,
+          "y": 390
+        },
+        {
+          "x": 940,
+          "y": 390
+        },
+        {
+          "x": 1100,
+          "y": 230
+        },
+        {
+          "x": 1140,
+          "y": 230
+        },
+        {
+          "x": 1140,
+          "y": 190
+        }
+      ]
+    },
+    {
+      "id": "Paradise",
+      "name": "Paradise",
+      "color": "#1AFF1A",
+      "points": [
+        {
+          "x": 520,
+          "y": 490
+        },
+        {
+          "x": 460,
+          "y": 430
+        },
+        {
+          "x": 220,
+          "y": 430
+        },
+        {
+          "x": 160,
+          "y": 490
+        },
+        {
+          "x": 160,
+          "y": 570
+        },
+        {
+          "x": 220,
+          "y": 630
+        },
+        {
+          "x": 520,
+          "y": 630
+        },
+        {
+          "x": 580,
+          "y": 570
+        },
+        {
+          "x": 760,
+          "y": 570
+        },
+        {
+          "x": 940,
+          "y": 390
+        },
+        {
+          "x": 840,
+          "y": 390
+        },
+        {
+          "x": 800,
+          "y": 430
+        },
+        {
+          "x": 580,
+          "y": 430
+        },
+        {
+          "x": 520,
+          "y": 490
+        }
+      ]
+    },
+    {
+      "id": "Silver",
+      "name": "Silver",
+      "color": "#B7B0B0",
+      "points": [
+        {
+          "x": 520,
+          "y": 490
+        },
+        {
+          "x": 800,
+          "y": 490
+        },
+        {
+          "x": 900,
+          "y": 390
+        },
+        {
+          "x": 940,
+          "y": 390
+        },
+        {
+          "x": 940,
+          "y": 690
+        },
+        {
+          "x": 860,
+          "y": 770
+        },
+        {
+          "x": 640,
+          "y": 770
+        },
+        {
+          "x": 520,
+          "y": 650
+        },
+        {
+          "x": 520,
+          "y": 490
+        }
+      ]
+    },
+    {
+      "id": "Loop",
+      "name": "Loop",
+      "color": "#EC00EC",
+      "points": [
+        {
+          "x": 520,
+          "y": 490
+        },
+        {
+          "x": 520,
+          "y": 370
+        },
+        {
+          "x": 600,
+          "y": 290
+        },
+        {
+          "x": 840,
+          "y": 290
+        },
+        {
+          "x": 940,
+          "y": 390
+        },
+        {
+          "x": 940,
+          "y": 550
+        },
+        {
+          "x": 880,
+          "y": 610
+        },
+        {
+          "x": 720,
+          "y": 610
+        },
+        {
+          "x": 640,
+          "y": 690
+        },
+        {
+          "x": 640,
+          "y": 770
+        },
+        {
+          "x": 820,
+          "y": 770
+        },
+        {
+          "x": 820,
+          "y": 650
+        },
+        {
+          "x": 720,
+          "y": 550
+        },
+        {
+          "x": 580,
+          "y": 550
+        },
+        {
+          "x": 520,
+          "y": 490
+        }
+      ]
+    },
+    {
+      "id": "Blue",
+      "name": "Blue",
+      "color": "#273695",
+      "points": [
+        {
+          "x": 520,
+          "y": 490
+        },
+        {
+          "x": 520,
+          "y": 330
+        },
+        {
+          "x": 700,
+          "y": 150
+        },
+        {
+          "x": 840,
+          "y": 290
+        },
+        {
+          "x": 940,
+          "y": 390
+        },
+        {
+          "x": 940,
+          "y": 550
+        },
+        {
+          "x": 880,
+          "y": 490
+        },
+        {
+          "x": 520,
+          "y": 490
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transfer",
+      "name": "Transfer Station",
+      "x": 520,
+      "y": 490,
+      "lines": ["Blue", "Silver", "Loop", "Paradise", "Lentil"],
+      "label": {
+        "x": 490,
+        "y": 496,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "flag-lane",
+      "name": "Flag Lane",
+      "x": 940,
+      "y": 390,
+      "lines": ["Blue", "Silver", "Loop", "Paradise", "CSE", "Wheat", "Lentil"],
+      "label": {
+        "x": 975,
+        "y": 396,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "troy-lane",
+      "name": "Troy Lane",
+      "x": 940,
+      "y": 550,
+      "lines": ["Blue", "Silver", "Loop", "CSE", "Wheat"],
+      "label": {
+        "x": 970,
+        "y": 556,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harvey-duncan",
+      "name": "Harvey / Duncan",
+      "x": 840,
+      "y": 290,
+      "lines": ["Blue", "Loop", "CSE", "Wheat"],
+      "label": {
+        "x": 840,
+        "y": 265,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "chinook",
+      "name": "The Chinook",
+      "x": 800,
+      "y": 490,
+      "lines": ["Silver", "CSE", "Wheat"],
+      "label": {
+        "x": 790,
+        "y": 525,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 640,
+      "y": 770,
+      "lines": ["Silver", "Loop", "Lentil"],
+      "label": {
+        "x": 640,
+        "y": 805,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hospital",
+      "name": "Pullman Hospital",
+      "x": 820,
+      "y": 770,
+      "lines": ["Loop", "Lentil"],
+      "label": {
+        "x": 820,
+        "y": 805,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "jins-mart",
+      "name": "Jin's Mart",
+      "x": 520,
+      "y": 630,
+      "lines": ["Silver", "Paradise", "Wheat", "Lentil"],
+      "label": {
+        "x": 495,
+        "y": 665,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "terre-view",
+      "name": "Dillon / Terre View",
+      "x": 700,
+      "y": 150,
+      "lines": ["Blue", "Wheat"],
+      "label": {
+        "x": 700,
+        "y": 120,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "birch-hills",
+      "name": "Birch Hills",
+      "x": 1140,
+      "y": 190,
+      "lines": ["CSE", "Wheat"],
+      "label": {
+        "x": 1140,
+        "y": 160,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "golden-hills",
+      "name": "Golden Hills",
+      "x": 160,
+      "y": 490,
+      "lines": ["Paradise"],
+      "label": {
+        "x": 160,
+        "y": 405,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "Blue": ["transfer", "terre-view", "harvey-duncan", "flag-lane", "troy-lane"],
+    "Loop": ["transfer", "harvey-duncan", "flag-lane", "troy-lane", "walmart", "hospital"],
+    "Silver": ["transfer", "chinook", "flag-lane", "troy-lane", "walmart", "jins-mart"],
+    "Paradise": ["transfer", "golden-hills", "jins-mart", "flag-lane"],
+    "Lentil": ["flag-lane", "transfer", "walmart", "hospital", "jins-mart"],
+    "CSE": ["birch-hills", "harvey-duncan", "flag-lane", "troy-lane", "chinook"],
+    "Wheat": [
+      "flag-lane",
+      "birch-hills",
+      "terre-view",
+      "harvey-duncan",
+      "troy-lane",
+      "jins-mart",
+      "chinook"
+    ]
+  },
+  "stationAliases": {
+    "id:3052090": "transfer",
+    "id:9766759": "flag-lane",
+    "id:9767756": "flag-lane",
+    "id:12426807": "flag-lane",
+    "id:12899566": "flag-lane",
+    "id:3052124": "troy-lane",
+    "id:3052120": "harvey-duncan",
+    "id:3052128": "chinook",
+    "id:3053188": "walmart",
+    "id:3053190": "hospital",
+    "id:3053207": "jins-mart",
+    "id:3052105": "terre-view",
+    "id:3676534": "terre-view",
+    "id:3053442": "birch-hills",
+    "id:3053990": "birch-hills",
+    "id:3052770": "golden-hills"
+  },
+  "badges": [
+    {
+      "line": "Blue",
+      "num": "Blue",
+      "x": 555,
+      "y": 245,
+      "color": "#273695",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Loop",
+      "num": "Loop",
+      "x": 730,
+      "y": 255,
+      "color": "#EC00EC",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Paradise",
+      "num": "Par",
+      "x": 290,
+      "y": 395,
+      "color": "#1AFF1A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Wheat",
+      "num": "Wht",
+      "x": 920,
+      "y": 115,
+      "color": "#4776DD",
+      "textColor": "#000000"
+    },
+    {
+      "line": "CSE",
+      "num": "CSE",
+      "x": 1090,
+      "y": 275,
+      "color": "#6C6666",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Lentil",
+      "num": "Len",
+      "x": 425,
+      "y": 670,
+      "color": "#0CCC8F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Silver",
+      "num": "Sil",
+      "x": 975,
+      "y": 650,
+      "color": "#B7B0B0",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1240,
+      "minY": 40,
+      "maxY": 830
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -117.2087,
+    "refLonEast": -117.1453,
+    "refXWest": 160,
+    "refXEast": 1140,
+    "refLatNorth": 46.7504,
+    "refLatSouth": 46.7125,
+    "refYNorth": 150,
+    "refYSouth": 770
+  },
+  "stationIndex": [
+    {
+      "id": "birch-hills",
+      "schematicId": "birch-hills",
+      "name": "Birch Hills",
+      "lat": 46.748377,
+      "lon": -117.147749,
+      "lines": ["CSE", "Wheat"],
+      "platformIds": ["3053442", "3053990"],
+      "departureRouteIds": ["3545", "3989"]
+    },
+    {
+      "id": "terre-view",
+      "schematicId": "terre-view",
+      "name": "Dillon / Terre View",
+      "lat": 46.750406,
+      "lon": -117.174009,
+      "lines": ["Blue", "Wheat"],
+      "platformIds": ["3052105", "3676534"],
+      "departureRouteIds": ["3135", "3545"]
+    },
+    {
+      "id": "flag-lane",
+      "schematicId": "flag-lane",
+      "name": "Flag Lane",
+      "lat": 46.734181,
+      "lon": -117.159189,
+      "lines": ["Blue", "CSE", "Lentil", "Loop", "Paradise", "Silver", "Wheat"],
+      "platformIds": ["12426807", "12899566", "9766759", "9767756"],
+      "departureRouteIds": ["3135", "3137", "3138", "3544", "3545", "3549", "3989"]
+    },
+    {
+      "id": "3052770",
+      "schematicId": "golden-hills",
+      "name": "Golden Hills",
+      "lat": 46.733202,
+      "lon": -117.208703,
+      "lines": ["Paradise"],
+      "platformIds": ["3052770"],
+      "departureRouteIds": ["3544"]
+    },
+    {
+      "id": "3052120",
+      "schematicId": "harvey-duncan",
+      "name": "Harvey / Duncan",
+      "lat": 46.736405,
+      "lon": -117.163101,
+      "lines": ["Blue", "CSE", "Loop", "Wheat"],
+      "platformIds": ["3052120"],
+      "departureRouteIds": ["3135", "3138", "3545", "3989"]
+    },
+    {
+      "id": "3053207",
+      "schematicId": "jins-mart",
+      "name": "Jin's Mart",
+      "lat": 46.726277,
+      "lon": -117.185016,
+      "lines": ["Lentil", "Paradise", "Silver", "Wheat"],
+      "platformIds": ["3053207"],
+      "departureRouteIds": ["3137", "3544", "3545", "3549"]
+    },
+    {
+      "id": "3053190",
+      "schematicId": "hospital",
+      "name": "Pullman Hospital",
+      "lat": 46.713357,
+      "lon": -117.169826,
+      "lines": ["Lentil", "Loop"],
+      "platformIds": ["3053190"],
+      "departureRouteIds": ["3138", "3549"]
+    },
+    {
+      "id": "3052128",
+      "schematicId": "chinook",
+      "name": "The Chinook",
+      "lat": 46.732507,
+      "lon": -117.165812,
+      "lines": ["CSE", "Silver", "Wheat"],
+      "platformIds": ["3052128"],
+      "departureRouteIds": ["3137", "3545", "3989"]
+    },
+    {
+      "id": "3052090",
+      "schematicId": "transfer",
+      "name": "Transfer Station",
+      "lat": 46.732066,
+      "lon": -117.181877,
+      "lines": ["Blue", "Lentil", "Loop", "Paradise", "Silver"],
+      "platformIds": ["3052090"],
+      "departureRouteIds": ["3135", "3137", "3138", "3544", "3549"]
+    },
+    {
+      "id": "3052124",
+      "schematicId": "troy-lane",
+      "name": "Troy Lane",
+      "lat": 46.728639,
+      "lon": -117.162092,
+      "lines": ["Blue", "CSE", "Loop", "Silver", "Wheat"],
+      "platformIds": ["3052124"],
+      "departureRouteIds": ["3135", "3137", "3138", "3545", "3989"]
+    },
+    {
+      "id": "3053188",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 46.712487,
+      "lon": -117.177148,
+      "lines": ["Lentil", "Loop", "Silver"],
+      "platformIds": ["3053188"],
+      "departureRouteIds": ["3137", "3138", "3549"]
+    }
+  ]
+}
