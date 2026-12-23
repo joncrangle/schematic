@@ -1,0 +1,283 @@
+{
+  "id": "marta-rail",
+  "name": "MARTA Rail",
+  "shortName": "MARTA Rail",
+  "serviceArea": "Atlanta, Georgia",
+  "brandColor": "#0075B2",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ga"
+  },
+  "bounds": [
+    {
+      "minLat": 33.635,
+      "maxLat": 33.83,
+      "minLon": -84.41,
+      "maxLon": -84.36
+    },
+    {
+      "minLat": 33.74,
+      "maxLat": 33.78,
+      "minLon": -84.475,
+      "maxLon": -84.224
+    },
+    {
+      "minLat": 33.82,
+      "maxLat": 33.95,
+      "minLon": -84.375,
+      "maxLon": -84.34
+    },
+    {
+      "minLat": 33.82,
+      "maxLat": 33.91,
+      "minLon": -84.36,
+      "maxLon": -84.275
+    },
+    {
+      "minLat": 33.63,
+      "maxLat": 33.75,
+      "minLon": -84.455,
+      "maxLon": -84.4
+    }
+  ],
+  "focus": {
+    "lat": 33.7539,
+    "lon": -84.3916
+  },
+  "cityPresets": [
+    {
+      "name": "Five Points",
+      "lat": 33.7539,
+      "lon": -84.3916
+    },
+    {
+      "name": "Airport",
+      "lat": 33.6408,
+      "lon": -84.4462
+    }
+  ],
+  "modes": ["subway"],
+  "stationService": {
+    "routeType": "subway"
+  },
+  "attribution": {
+    "name": "Data provided by MARTA (itsmarta.com)",
+    "url": "https://itsmarta.com/app-developer-resources.aspx",
+    "license": "Static GTFS from MARTA's developer resources and departures from the anonymous endpoint behind MARTA's rider arrivals page. No reuse terms were reviewed for that endpoint and no refusal of reuse was found.",
+    "licenseIsStatement": true
+  },
+  "routeShortNames": {
+    "BLUE": "BLUE",
+    "GOLD": "GOLD",
+    "GREEN": "GRN",
+    "RED": "RED"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "useParentStationNames": true,
+    "feeds": [
+      {
+        "name": "MARTA GTFS",
+        "url": "https://itsmarta.com/google_transit_feed/google_transit.zip",
+        "cacheFileName": "marta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0075B2",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "opentripplanner",
+        "url": "https://itsmarta.com/ride/graphql",
+        "format": "json",
+        "feedId": "MARTA",
+        "routeIdField": "short_name",
+        "routeIds": ["BLUE", "GOLD", "GREEN", "RED"],
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "url": "https://itsmarta.com/ride/graphql",
+      "parser": "opentripplanner-subway-alerts",
+      "method": "POST",
+      "body": {
+        "query": "{ alerts { id alertHeaderText alertDescriptionText alertEffect effectiveStartDate effectiveEndDate entities { __typename ... on Agency { gtfsId name } ... on Pattern { code route { shortName mode } } ... on Route { gtfsId shortName mode } ... on RouteType { routeType } ... on Stop { gtfsId name vehicleMode locationType } ... on StopOnRoute { route { shortName mode } } ... on StopOnTrip { trip { route { shortName mode } } } ... on Trip { route { shortName mode } } ... on Unknown { description } } } }"
+      },
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["BLUE", "GOLD", "GREEN", "RED"],
+    "routeLineMap": {
+      "Blue": "BLUE",
+      "Gold": "GOLD",
+      "Green": "GREEN",
+      "Red": "RED"
+    },
+    "rules": [
+      {
+        "priority": 195,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:system[- ]?wide|service|transit|marta|rail|trains|christmas|thanksgiving|new year|holiday|memorial day|independence day|labor day)\\b.*\\bclosed\\b",
+            "\\bclosed\\b.*\\b(?:christmas|thanksgiving|new year|holiday|memorial day|independence day|labor day)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 58,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": ["\\bclos(?:ed|ures?|ing)\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won\u2019t run",
+            "won\u2019t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 196,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\bno (?:(?:red|gold|blue|green) line |rail |train )+(?:service|trains)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 66,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:trains?|lines?) (?:is |are )?(?:only )?(?:servicing|serving|terminat|will (?:only )?(?:service|serve|terminate)|not (?:servicing|serving))"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 65,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": ["\\b(?:single[- ]track(?:s|ing)?|bus bridge|shuttle bus(?:es)?)\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
