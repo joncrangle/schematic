@@ -12,6 +12,17 @@
       },
       "tripBuckets": 1
     },
+    "alhambra-community-transit": {
+      "sourceHash": "96237ec6ad471065892c3212cca51e678b136b909eb24c51098b7f99778a0976",
+      "generation": "6f315f5f475cb644487fcc8145474ea3695117764d3e38830d13e95aafd4d6dc",
+      "trips": {
+        "0": {
+          "hash": "bf3d5b79bd4554169c12cda8b41f055834167b0410cc4f4bd2fcddc27e72f2a7",
+          "bytes": 1398
+        }
+      },
+      "tripBuckets": 1
+    },
     "altoona-amtran": {
       "sourceHash": "9abae8e5b7bcb3b3f759657235e07cae9da97261bc5d47d1ced2a07c34edece6",
       "generation": "38ed9e551829f25e625c0f817301cb0612a86941dfa8370efbaee072bc850861",

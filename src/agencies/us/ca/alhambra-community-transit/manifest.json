@@ -1,0 +1,220 @@
+{
+  "id": "alhambra-community-transit",
+  "name": "Alhambra Community Transit",
+  "shortName": "ACT",
+  "serviceArea": "Alhambra, California",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 34.0715,
+      "maxLat": 34.101,
+      "minLon": -118.155,
+      "maxLon": -118.11
+    },
+    {
+      "minLat": 34.062,
+      "maxLat": 34.0715,
+      "minLon": -118.171,
+      "maxLon": -118.12
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Main St & Garfield Ave",
+      "lat": 34.0953,
+      "lon": -118.1265
+    }
+  ],
+  "routeShortNames": {
+    "8576": "Blue",
+    "8579": "Green",
+    "8575": "Green"
+  },
+  "popularSurfaceRoutes": ["8579", "8575", "8576"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Alhambra Community Transit (City of Alhambra), data via Passio Technologies",
+    "url": "https://www.alhambraca.gov/293/Alhambra-Community-Transit-ACT",
+    "license": "Published for Alhambra Community Transit through Passio GO. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Alhambra Community Transit GTFS (Passio)",
+        "url": "https://passio3.com/alhambraca/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "alhambra-community-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#31A354",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/alhambraca/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/alhambraca/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/alhambraca/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.alhambraca.gov/293/Alhambra-Community-Transit-ACT",
+      "noticeBlocks": {
+        "block": "[id^=\"divEditorea90e0ad\"]"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.alhambraca.gov/293/Alhambra-Community-Transit-ACT",
+      "noticeBlocks": {
+        "block": ".fr-view > p"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "lineIds": ["Green", "Blue"],
+    "routeLineMap": {
+      "8576": "Blue",
+      "8579": "Green",
+      "8575": "Green"
+    },
+    "rules": [
+      {
+        "priority": 650,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 660,
+        "match": {
+          "titleIncludes": ["bus fare"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 640,
+        "match": {
+          "plainImpact": "harmless"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(no (bus )?service|not be in service|not in service|will not (run|operate)|not operating|not running|suspended)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|construction|relocat\\w*|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

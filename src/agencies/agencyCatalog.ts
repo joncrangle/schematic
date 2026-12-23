@@ -782,6 +782,8 @@ import route130ConnectionManifestRaw from "./us/nj/route-130-connection/manifest
 import route130ConnectionSchematicRaw from "./us/nj/route-130-connection/schematic.json";
 import tawcManifestRaw from "./us/pa/tawc/manifest.json";
 import tawcSchematicRaw from "./us/pa/tawc/schematic.json";
+import alhambraCommunityTransitManifestRaw from "./us/ca/alhambra-community-transit/manifest.json";
+import alhambraCommunityTransitSchematicRaw from "./us/ca/alhambra-community-transit/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -1204,4 +1206,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(petalumaTransitManifestRaw, petalumaTransitSchematicRaw),
   lazyDefinition(route130ConnectionManifestRaw, route130ConnectionSchematicRaw),
   lazyDefinition(tawcManifestRaw, tawcSchematicRaw),
+  lazyDefinition(alhambraCommunityTransitManifestRaw, alhambraCommunityTransitSchematicRaw),
 ];
