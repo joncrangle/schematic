@@ -1,0 +1,1355 @@
+{
+  "viewBoxWidth": 1560,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Route 1 Summitview / Lincoln",
+      "color": "#2894FF",
+      "points": [
+        {
+          "x": 1180,
+          "y": 400
+        },
+        {
+          "x": 1180,
+          "y": 352
+        },
+        {
+          "x": 1168,
+          "y": 340
+        },
+        {
+          "x": 642,
+          "y": 340
+        },
+        {
+          "x": 622,
+          "y": 360
+        },
+        {
+          "x": 622,
+          "y": 374
+        },
+        {
+          "x": 602,
+          "y": 394
+        },
+        {
+          "x": 140,
+          "y": 394
+        },
+        {
+          "x": 120,
+          "y": 414
+        },
+        {
+          "x": 120,
+          "y": 440
+        },
+        {
+          "x": 140,
+          "y": 460
+        },
+        {
+          "x": 210,
+          "y": 460
+        },
+        {
+          "x": 230,
+          "y": 440
+        },
+        {
+          "x": 230,
+          "y": 426
+        },
+        {
+          "x": 250,
+          "y": 406
+        },
+        {
+          "x": 1174,
+          "y": 406
+        },
+        {
+          "x": 1180,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2 Tieton / Nob Hill",
+      "color": "#E67300",
+      "points": [
+        {
+          "x": 1180,
+          "y": 400
+        },
+        {
+          "x": 1180,
+          "y": 420
+        },
+        {
+          "x": 1150,
+          "y": 450
+        },
+        {
+          "x": 940,
+          "y": 450
+        },
+        {
+          "x": 920,
+          "y": 470
+        },
+        {
+          "x": 920,
+          "y": 474
+        },
+        {
+          "x": 900,
+          "y": 494
+        },
+        {
+          "x": 294,
+          "y": 494
+        },
+        {
+          "x": 274,
+          "y": 514
+        },
+        {
+          "x": 274,
+          "y": 706
+        },
+        {
+          "x": 294,
+          "y": 726
+        },
+        {
+          "x": 386,
+          "y": 726
+        },
+        {
+          "x": 406,
+          "y": 706
+        },
+        {
+          "x": 406,
+          "y": 626
+        },
+        {
+          "x": 426,
+          "y": 606
+        },
+        {
+          "x": 1198,
+          "y": 606
+        },
+        {
+          "x": 1218,
+          "y": 586
+        },
+        {
+          "x": 1218,
+          "y": 438
+        },
+        {
+          "x": 1180,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Route 3 Mead / Fruitvale",
+      "color": "#D50000",
+      "points": [
+        {
+          "x": 1180,
+          "y": 400
+        },
+        {
+          "x": 1150,
+          "y": 430
+        },
+        {
+          "x": 1066,
+          "y": 430
+        },
+        {
+          "x": 1046,
+          "y": 450
+        },
+        {
+          "x": 1046,
+          "y": 664
+        },
+        {
+          "x": 1030,
+          "y": 680
+        },
+        {
+          "x": 890,
+          "y": 680
+        },
+        {
+          "x": 870,
+          "y": 660
+        },
+        {
+          "x": 870,
+          "y": 265
+        },
+        {
+          "x": 860,
+          "y": 255
+        },
+        {
+          "x": 740,
+          "y": 255
+        },
+        {
+          "x": 705,
+          "y": 290
+        },
+        {
+          "x": 688,
+          "y": 290
+        },
+        {
+          "x": 668,
+          "y": 270
+        },
+        {
+          "x": 668,
+          "y": 160
+        },
+        {
+          "x": 688,
+          "y": 140
+        },
+        {
+          "x": 934,
+          "y": 140
+        },
+        {
+          "x": 954,
+          "y": 160
+        },
+        {
+          "x": 954,
+          "y": 410
+        },
+        {
+          "x": 974,
+          "y": 430
+        },
+        {
+          "x": 1150,
+          "y": 430
+        },
+        {
+          "x": 1180,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Route 4 Fruitvale / Mead",
+      "color": "#FF4D4D",
+      "points": [
+        {
+          "x": 1180,
+          "y": 400
+        },
+        {
+          "x": 1180,
+          "y": 410
+        },
+        {
+          "x": 1150,
+          "y": 440
+        },
+        {
+          "x": 986,
+          "y": 440
+        },
+        {
+          "x": 966,
+          "y": 420
+        },
+        {
+          "x": 966,
+          "y": 265
+        },
+        {
+          "x": 946,
+          "y": 245
+        },
+        {
+          "x": 735,
+          "y": 245
+        },
+        {
+          "x": 656,
+          "y": 166
+        },
+        {
+          "x": 656,
+          "y": 282
+        },
+        {
+          "x": 676,
+          "y": 302
+        },
+        {
+          "x": 860,
+          "y": 302
+        },
+        {
+          "x": 880,
+          "y": 322
+        },
+        {
+          "x": 880,
+          "y": 740
+        },
+        {
+          "x": 900,
+          "y": 760
+        },
+        {
+          "x": 940,
+          "y": 760
+        },
+        {
+          "x": 960,
+          "y": 740
+        },
+        {
+          "x": 960,
+          "y": 712
+        },
+        {
+          "x": 980,
+          "y": 692
+        },
+        {
+          "x": 1010,
+          "y": 692
+        },
+        {
+          "x": 1034,
+          "y": 668
+        },
+        {
+          "x": 1034,
+          "y": 460
+        },
+        {
+          "x": 1054,
+          "y": 440
+        },
+        {
+          "x": 1150,
+          "y": 440
+        },
+        {
+          "x": 1180,
+          "y": 410
+        },
+        {
+          "x": 1180,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Route 5 Nob Hill / Tieton",
+      "color": "#A3003F",
+      "points": [
+        {
+          "x": 1180,
+          "y": 400
+        },
+        {
+          "x": 1206,
+          "y": 426
+        },
+        {
+          "x": 1206,
+          "y": 574
+        },
+        {
+          "x": 1186,
+          "y": 594
+        },
+        {
+          "x": 414,
+          "y": 594
+        },
+        {
+          "x": 394,
+          "y": 614
+        },
+        {
+          "x": 394,
+          "y": 694
+        },
+        {
+          "x": 374,
+          "y": 714
+        },
+        {
+          "x": 306,
+          "y": 714
+        },
+        {
+          "x": 286,
+          "y": 694
+        },
+        {
+          "x": 286,
+          "y": 526
+        },
+        {
+          "x": 306,
+          "y": 506
+        },
+        {
+          "x": 908,
+          "y": 506
+        },
+        {
+          "x": 932,
+          "y": 482
+        },
+        {
+          "x": 932,
+          "y": 472
+        },
+        {
+          "x": 944,
+          "y": 460
+        },
+        {
+          "x": 1150,
+          "y": 460
+        },
+        {
+          "x": 1180,
+          "y": 430
+        },
+        {
+          "x": 1180,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Route 6 Fair Ave / N. 1st St",
+      "color": "#B5651D",
+      "points": [
+        {
+          "x": 1180,
+          "y": 400
+        },
+        {
+          "x": 1320,
+          "y": 400
+        },
+        {
+          "x": 1380,
+          "y": 460
+        },
+        {
+          "x": 1380,
+          "y": 600
+        },
+        {
+          "x": 1360,
+          "y": 620
+        },
+        {
+          "x": 1320,
+          "y": 620
+        },
+        {
+          "x": 1300,
+          "y": 600
+        },
+        {
+          "x": 1300,
+          "y": 432
+        },
+        {
+          "x": 1280,
+          "y": 412
+        },
+        {
+          "x": 1192,
+          "y": 412
+        },
+        {
+          "x": 1180,
+          "y": 400
+        },
+        {
+          "x": 1242,
+          "y": 338
+        },
+        {
+          "x": 1242,
+          "y": 148
+        },
+        {
+          "x": 1214,
+          "y": 120
+        },
+        {
+          "x": 1080,
+          "y": 120
+        },
+        {
+          "x": 1120,
+          "y": 160
+        },
+        {
+          "x": 1220,
+          "y": 160
+        },
+        {
+          "x": 1230,
+          "y": 170
+        },
+        {
+          "x": 1230,
+          "y": 350
+        },
+        {
+          "x": 1180,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Route 7 40th Ave / Washington",
+      "color": "#0D7215",
+      "points": [
+        {
+          "x": 1180,
+          "y": 400
+        },
+        {
+          "x": 1180,
+          "y": 388
+        },
+        {
+          "x": 1092,
+          "y": 300
+        },
+        {
+          "x": 1092,
+          "y": 237
+        },
+        {
+          "x": 1080,
+          "y": 225
+        },
+        {
+          "x": 735,
+          "y": 225
+        },
+        {
+          "x": 634,
+          "y": 124
+        },
+        {
+          "x": 634,
+          "y": 734
+        },
+        {
+          "x": 654,
+          "y": 754
+        },
+        {
+          "x": 1310,
+          "y": 754
+        },
+        {
+          "x": 1376,
+          "y": 820
+        },
+        {
+          "x": 1380,
+          "y": 820
+        },
+        {
+          "x": 1380,
+          "y": 808
+        },
+        {
+          "x": 1192,
+          "y": 620
+        },
+        {
+          "x": 1192,
+          "y": 412
+        },
+        {
+          "x": 1180,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Route 8 Lincoln / Summitview",
+      "color": "#7A56A5",
+      "points": [
+        {
+          "x": 1180,
+          "y": 400
+        },
+        {
+          "x": 1174,
+          "y": 394
+        },
+        {
+          "x": 910,
+          "y": 394
+        },
+        {
+          "x": 890,
+          "y": 374
+        },
+        {
+          "x": 890,
+          "y": 140
+        },
+        {
+          "x": 910,
+          "y": 120
+        },
+        {
+          "x": 1060,
+          "y": 120
+        },
+        {
+          "x": 1080,
+          "y": 140
+        },
+        {
+          "x": 1080,
+          "y": 300
+        },
+        {
+          "x": 1180,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Route 9 1st Street / Washington",
+      "color": "#00D96C",
+      "points": [
+        {
+          "x": 1180,
+          "y": 400
+        },
+        {
+          "x": 1180,
+          "y": 640
+        },
+        {
+          "x": 1360,
+          "y": 820
+        },
+        {
+          "x": 1380,
+          "y": 820
+        },
+        {
+          "x": 1380,
+          "y": 832
+        },
+        {
+          "x": 1354,
+          "y": 832
+        },
+        {
+          "x": 1288,
+          "y": 766
+        },
+        {
+          "x": 666,
+          "y": 766
+        },
+        {
+          "x": 646,
+          "y": 746
+        },
+        {
+          "x": 646,
+          "y": 146
+        },
+        {
+          "x": 735,
+          "y": 235
+        },
+        {
+          "x": 1056,
+          "y": 235
+        },
+        {
+          "x": 1068,
+          "y": 247
+        },
+        {
+          "x": 1068,
+          "y": 300
+        },
+        {
+          "x": 1168,
+          "y": 400
+        },
+        {
+          "x": 1180,
+          "y": 400
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Transit Center",
+      "x": 1180,
+      "y": 400,
+      "lines": ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
+      "label": {
+        "x": 1216,
+        "y": 386,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "north-1st-r",
+      "name": "North 1st & R",
+      "x": 1080,
+      "y": 122,
+      "lines": ["6", "8"],
+      "label": {
+        "x": 1080,
+        "y": 92,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "north-1st-i",
+      "name": "North 1st & I",
+      "x": 1080,
+      "y": 240,
+      "lines": ["7", "8", "9"],
+      "label": {
+        "x": 1108,
+        "y": 262,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dshs",
+      "name": "DSHS",
+      "x": 880,
+      "y": 240,
+      "lines": ["3", "4", "8", "9"],
+      "label": {
+        "x": 862,
+        "y": 208,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "public-works",
+      "name": "Public Works",
+      "x": 770,
+      "y": 240,
+      "lines": ["3", "4", "7", "9"],
+      "label": {
+        "x": 795,
+        "y": 284,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "40th-fruitvale",
+      "name": "40th & Fruitvale",
+      "x": 652,
+      "y": 152,
+      "lines": ["3", "4", "7", "9"],
+      "label": {
+        "x": 618,
+        "y": 150,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "40th-lincoln",
+      "name": "40th & Lincoln",
+      "x": 640,
+      "y": 340,
+      "lines": ["1", "7", "9"],
+      "label": {
+        "x": 606,
+        "y": 345,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "16th-lincoln",
+      "name": "16th & Lincoln",
+      "x": 880,
+      "y": 340,
+      "lines": ["1", "3", "4", "8"],
+      "label": {
+        "x": 850,
+        "y": 327,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "96th-summitview",
+      "name": "96th & Summitview",
+      "x": 127,
+      "y": 407,
+      "lines": ["1"],
+      "label": {
+        "x": 127,
+        "y": 370,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "72nd-tieton",
+      "name": "72nd & Tieton",
+      "x": 290,
+      "y": 508,
+      "lines": ["2", "5"],
+      "label": {
+        "x": 258,
+        "y": 503,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "72nd-washington",
+      "name": "72nd & Washington",
+      "x": 284,
+      "y": 704,
+      "lines": ["2", "5"],
+      "label": {
+        "x": 258,
+        "y": 734,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart West Valley",
+      "x": 406,
+      "y": 614,
+      "lines": ["2", "5"],
+      "label": {
+        "x": 434,
+        "y": 642,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "40th-tieton",
+      "name": "40th & Tieton",
+      "x": 640,
+      "y": 500,
+      "lines": ["2", "5", "7"],
+      "label": {
+        "x": 664,
+        "y": 480,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "40th-nob-hill",
+      "name": "40th & Nob Hill",
+      "x": 640,
+      "y": 600,
+      "lines": ["2", "5", "7", "9"],
+      "label": {
+        "x": 664,
+        "y": 634,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "yvc",
+      "name": "Yakima Valley College",
+      "x": 875,
+      "y": 555,
+      "lines": ["3", "4"],
+      "label": {
+        "x": 848,
+        "y": 560,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "3rd-mead",
+      "name": "3rd Ave & Mead",
+      "x": 1038,
+      "y": 676,
+      "lines": ["3", "4"],
+      "label": {
+        "x": 1064,
+        "y": 702,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "16th-washington",
+      "name": "16th & Washington",
+      "x": 886,
+      "y": 760,
+      "lines": ["4", "9"],
+      "label": {
+        "x": 886,
+        "y": 802,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "valley-mall",
+      "name": "Valley Mall",
+      "x": 1380,
+      "y": 820,
+      "lines": ["7", "9"],
+      "label": {
+        "x": 1408,
+        "y": 826,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "yvc-tech",
+      "name": "YVC Tech",
+      "x": 1380,
+      "y": 540,
+      "lines": ["6"],
+      "label": {
+        "x": 1406,
+        "y": 546,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "1": ["transit-center", "16th-lincoln", "40th-lincoln", "96th-summitview"],
+    "2": [
+      "transit-center",
+      "40th-tieton",
+      "72nd-tieton",
+      "72nd-washington",
+      "walmart",
+      "40th-nob-hill"
+    ],
+    "3": [
+      "transit-center",
+      "3rd-mead",
+      "yvc",
+      "16th-lincoln",
+      "dshs",
+      "public-works",
+      "40th-fruitvale"
+    ],
+    "4": [
+      "transit-center",
+      "dshs",
+      "public-works",
+      "40th-fruitvale",
+      "16th-lincoln",
+      "yvc",
+      "16th-washington",
+      "3rd-mead"
+    ],
+    "5": [
+      "transit-center",
+      "40th-nob-hill",
+      "walmart",
+      "72nd-washington",
+      "72nd-tieton",
+      "40th-tieton"
+    ],
+    "6": ["transit-center", "yvc-tech", "north-1st-r"],
+    "7": [
+      "transit-center",
+      "north-1st-i",
+      "public-works",
+      "40th-fruitvale",
+      "40th-lincoln",
+      "40th-tieton",
+      "40th-nob-hill",
+      "valley-mall"
+    ],
+    "8": ["transit-center", "16th-lincoln", "dshs", "north-1st-r", "north-1st-i"],
+    "9": [
+      "transit-center",
+      "valley-mall",
+      "16th-washington",
+      "40th-nob-hill",
+      "40th-lincoln",
+      "40th-fruitvale",
+      "public-works",
+      "dshs",
+      "north-1st-i"
+    ]
+  },
+  "stationAliases": {
+    "id:599": "transit-center",
+    "id:650": "north-1st-r",
+    "id:533": "north-1st-r",
+    "id:294": "north-1st-i",
+    "id:536": "north-1st-i",
+    "id:101": "dshs",
+    "id:595": "dshs",
+    "id:649": "dshs",
+    "id:102": "dshs",
+    "id:594": "dshs",
+    "id:648": "public-works",
+    "id:104": "public-works",
+    "id:475": "40th-fruitvale",
+    "id:110": "40th-fruitvale",
+    "id:111": "40th-fruitvale",
+    "id:305": "40th-lincoln",
+    "id:585": "40th-lincoln",
+    "id:19": "40th-lincoln",
+    "id:9": "16th-lincoln",
+    "id:639": "16th-lincoln",
+    "id:640": "16th-lincoln",
+    "id:39": "96th-summitview",
+    "id:210": "72nd-tieton",
+    "id:372": "72nd-tieton",
+    "id:380": "72nd-washington",
+    "id:381": "72nd-washington",
+    "id:200": "72nd-washington",
+    "id:202": "72nd-washington",
+    "id:386": "walmart",
+    "id:196": "walmart",
+    "id:359": "40th-tieton",
+    "id:631": "40th-tieton",
+    "id:221": "40th-tieton",
+    "id:310": "40th-tieton",
+    "id:313": "40th-nob-hill",
+    "id:392": "40th-nob-hill",
+    "id:190": "40th-nob-hill",
+    "id:637": "40th-nob-hill",
+    "id:439": "yvc",
+    "id:143": "yvc",
+    "id:144": "yvc",
+    "id:154": "3rd-mead",
+    "id:427": "3rd-mead",
+    "id:323": "16th-washington",
+    "id:567": "16th-washington",
+    "id:601": "valley-mall",
+    "id:248": "yvc-tech"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 400,
+      "y": 362,
+      "color": "#2894FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 242,
+      "y": 610,
+      "color": "#E67300",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 780,
+      "y": 107,
+      "color": "#D50000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 848,
+      "y": 715,
+      "color": "#FF4D4D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 320,
+      "y": 610,
+      "color": "#A3003F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 1413,
+      "y": 480,
+      "color": "#B5651D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 601,
+      "y": 680,
+      "color": "#0D7215",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 1000,
+      "y": 87,
+      "color": "#7A56A5",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 740,
+      "y": 799,
+      "color": "#00D96C",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 30,
+      "maxX": 1530,
+      "minY": 50,
+      "maxY": 860
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -120.604,
+    "refLonEast": -120.5005,
+    "refXWest": 280,
+    "refXEast": 1180,
+    "refLatNorth": 46.6035,
+    "refLatSouth": 46.571,
+    "refYNorth": 340,
+    "refYSouth": 760
+  },
+  "stationIndex": [
+    {
+      "id": "16th-lincoln",
+      "schematicId": "16th-lincoln",
+      "name": "16th & Lincoln",
+      "lat": 46.602519,
+      "lon": -120.53056,
+      "lines": ["1", "3", "4", "8"],
+      "platformIds": ["639", "640", "9"],
+      "departureRouteIds": ["1", "3", "4", "8"]
+    },
+    {
+      "id": "16th-washington",
+      "schematicId": "16th-washington",
+      "name": "16th & Washington",
+      "lat": 46.570772,
+      "lon": -120.529544,
+      "lines": ["4", "9"],
+      "platformIds": ["323", "567"],
+      "departureRouteIds": ["4", "9"]
+    },
+    {
+      "id": "3rd-mead",
+      "schematicId": "3rd-mead",
+      "name": "3rd Ave & Mead",
+      "lat": 46.578678,
+      "lon": -120.509407,
+      "lines": ["3", "4"],
+      "platformIds": ["154", "427"],
+      "departureRouteIds": ["3", "4"]
+    },
+    {
+      "id": "40th-fruitvale",
+      "schematicId": "40th-fruitvale",
+      "name": "40th & Fruitvale",
+      "lat": 46.620455,
+      "lon": -120.559269,
+      "lines": ["3", "4", "7", "9"],
+      "platformIds": ["110", "111", "475"],
+      "departureRouteIds": ["3", "4", "7", "9"]
+    },
+    {
+      "id": "40th-lincoln",
+      "schematicId": "40th-lincoln",
+      "name": "40th & Lincoln",
+      "lat": 46.603578,
+      "lon": -120.560703,
+      "lines": ["1", "7", "9"],
+      "platformIds": ["19", "305", "585"],
+      "departureRouteIds": ["1", "7", "9"]
+    },
+    {
+      "id": "40th-nob-hill",
+      "schematicId": "40th-nob-hill",
+      "name": "40th & Nob Hill",
+      "lat": 46.585512,
+      "lon": -120.562886,
+      "lines": ["2", "5", "7", "9"],
+      "platformIds": ["190", "313", "392", "637"],
+      "departureRouteIds": ["2", "5", "7", "9"]
+    },
+    {
+      "id": "40th-tieton",
+      "schematicId": "40th-tieton",
+      "name": "40th & Tieton",
+      "lat": 46.592565,
+      "lon": -120.563262,
+      "lines": ["2", "5", "7"],
+      "platformIds": ["221", "310", "359", "631"],
+      "departureRouteIds": ["2", "5", "7"]
+    },
+    {
+      "id": "72nd-tieton",
+      "schematicId": "72nd-tieton",
+      "name": "72nd & Tieton",
+      "lat": 46.592878,
+      "lon": -120.603739,
+      "lines": ["2", "5"],
+      "platformIds": ["210", "372"],
+      "departureRouteIds": ["2", "5"]
+    },
+    {
+      "id": "72nd-washington",
+      "schematicId": "72nd-washington",
+      "name": "72nd & Washington",
+      "lat": 46.571188,
+      "lon": -120.602583,
+      "lines": ["2", "5"],
+      "platformIds": ["200", "202", "380", "381"],
+      "departureRouteIds": ["2", "5"]
+    },
+    {
+      "id": "39",
+      "schematicId": "96th-summitview",
+      "name": "96th & Summitview",
+      "lat": 46.599539,
+      "lon": -120.63588,
+      "lines": ["1"],
+      "platformIds": ["39"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "dshs",
+      "schematicId": "dshs",
+      "name": "DSHS",
+      "lat": 46.615283,
+      "lon": -120.532131,
+      "lines": ["3", "4", "8", "9"],
+      "platformIds": ["101", "102", "594", "595", "649"],
+      "departureRouteIds": ["3", "4", "8", "9"]
+    },
+    {
+      "id": "north-1st-i",
+      "schematicId": "north-1st-i",
+      "name": "North 1st & I",
+      "lat": 46.614399,
+      "lon": -120.512515,
+      "lines": ["7", "8", "9"],
+      "platformIds": ["294", "536"],
+      "departureRouteIds": ["7", "8", "9"]
+    },
+    {
+      "id": "north-1st-r",
+      "schematicId": "north-1st-r",
+      "name": "North 1st & R",
+      "lat": 46.621782,
+      "lon": -120.512021,
+      "lines": ["6", "8"],
+      "platformIds": ["533", "650"],
+      "departureRouteIds": ["6", "8"]
+    },
+    {
+      "id": "public-works",
+      "schematicId": "public-works",
+      "name": "Public Works",
+      "lat": 46.612759,
+      "lon": -120.539326,
+      "lines": ["3", "4", "7", "9"],
+      "platformIds": ["104", "648"],
+      "departureRouteIds": ["3", "4", "7", "9"]
+    },
+    {
+      "id": "599",
+      "schematicId": "transit-center",
+      "name": "Transit Center",
+      "lat": 46.60152,
+      "lon": -120.500264,
+      "lines": ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
+      "platformIds": ["599"],
+      "departureRouteIds": ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+    },
+    {
+      "id": "601",
+      "schematicId": "valley-mall",
+      "name": "Valley Mall",
+      "lat": 46.563667,
+      "lon": -120.479938,
+      "lines": ["7", "9"],
+      "platformIds": ["601"],
+      "departureRouteIds": ["7", "9"]
+    },
+    {
+      "id": "walmart",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 46.584813,
+      "lon": -120.594061,
+      "lines": ["2", "5"],
+      "platformIds": ["196", "386"],
+      "departureRouteIds": ["2", "5"]
+    },
+    {
+      "id": "yvc",
+      "schematicId": "yvc",
+      "name": "Yakima Valley College",
+      "lat": 46.586679,
+      "lon": -120.530438,
+      "lines": ["3", "4"],
+      "platformIds": ["143", "144", "439"],
+      "departureRouteIds": ["3", "4"]
+    },
+    {
+      "id": "248",
+      "schematicId": "yvc-tech",
+      "name": "YVC Tech",
+      "lat": 46.589036,
+      "lon": -120.47774,
+      "lines": ["6"],
+      "platformIds": ["248"],
+      "departureRouteIds": ["6"]
+    }
+  ]
+}
