@@ -1757,6 +1757,14 @@ These run after decoding, for direct and daemon sources alike:
   the next sentence keeps ADA paratransit running. When a feed's period covers
   only the first of several closed days in a row, the next days are still added.
 
+  Numeric days read like named ones, as in "No bus service on 12/25". A United States agency's are
+  month first. Elsewhere a number above 12 in the notice must show the order, and a day that could be
+  either, such as "1/2", stays unread. So does a pair of the agency's own `lineIds` with nothing to
+  show that it is a day. The nearest year is taken, so "1/1" posted in December is next January.
+  "No trips after 8PM on 12/24" closes no day and says nothing of the next one, and a line that only
+  names holidays, as "Labor Day Holiday Closure", is passed over. The agency's name may stand before
+  "bus service", as in "There is no FT bus service on Monday, February 15".
+
   "All service will be suspended December 24 and December 25" and "All buses
   are suspended Christmas Day" close each listed day. An exception, a time or a
   range leaves the sentence unread.
