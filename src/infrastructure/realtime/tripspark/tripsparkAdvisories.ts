@@ -117,8 +117,9 @@ export function decodeTripSparkAdvisories(
     if (row.dailyStartTime !== "00:00:00" || row.dailyEndTime !== "23:59:59")
       throw new Error("Unsupported daily TripSpark period");
     const start = instant(row.startDateUtc),
-      end = instant(row.endDateUtc);
-    if (Date.parse(end) < Date.parse(start)) throw new Error("Reversed TripSpark period");
+      // A null end is the operator's "until further notice".
+      end = row.endDateUtc === null ? undefined : instant(row.endDateUtc);
+    if (end && Date.parse(end) < Date.parse(start)) throw new Error("Reversed TripSpark period");
     const selected = selectors.get(id) ?? [],
       codes = /(?:bus stops will be closed|arrêts d.autobus suivants seront hors service)/iu.test(
         description,
@@ -135,7 +136,7 @@ export function decodeTripSparkAdvisories(
       title,
       description,
       start_time: start,
-      expires_at: end,
+      ...(end ? { expires_at: end } : {}),
       routes: [...new Set(selected.map((s) => s.routeId))],
       ...(codes.length
         ? {

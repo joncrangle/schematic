@@ -168,10 +168,15 @@ pub fn decode(
             return Err(bad());
         }
         let start = instant(&row["startDateUtc"])?;
-        let end = instant(&row["endDateUtc"])?;
-        if chrono::DateTime::parse_from_rfc3339(&end).unwrap()
-            < chrono::DateTime::parse_from_rfc3339(&start).unwrap()
-        {
+        // A null end is the operator's "until further notice".
+        let end = match row.get("endDateUtc") {
+            Some(Value::Null) => None,
+            _ => Some(instant(&row["endDateUtc"])?),
+        };
+        if end.as_ref().is_some_and(|end| {
+            chrono::DateTime::parse_from_rfc3339(end).unwrap()
+                < chrono::DateTime::parse_from_rfc3339(&start).unwrap()
+        }) {
             return Err(bad());
         }
         let selected = selectors.get(&key).cloned().unwrap_or_default();
@@ -196,7 +201,10 @@ pub fn decode(
                 }
             }
         }
-        let mut notice = json!({"id":format!("interruption:{key}"),"title":title,"description":description,"start_time":start,"expires_at":end,"routes":unique(selected.iter().map(|s|text(&s["routeId"]))) });
+        let mut notice = json!({"id":format!("interruption:{key}"),"title":title,"description":description,"start_time":start,"routes":unique(selected.iter().map(|s|text(&s["routeId"]))) });
+        if let Some(end) = end {
+            notice["expires_at"] = json!(end);
+        }
         if codes.is_empty() {
             notice["effect"] = json!("DETOUR");
             if !selected.is_empty() {
