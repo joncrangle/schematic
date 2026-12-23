@@ -8,10 +8,6 @@ import capmetroManifestRaw from "./us/tx/capmetro/manifest.json";
 import capmetroSchematicRaw from "./us/tx/capmetro/schematic.json";
 import wacoTransitManifestRaw from "./us/tx/waco-transit/manifest.json";
 import wacoTransitSchematicRaw from "./us/tx/waco-transit/schematic.json";
-import cedarRapidsTransitManifestRaw from "./us/ia/cedar-rapids-transit/manifest.json";
-import cedarRapidsTransitSchematicRaw from "./us/ia/cedar-rapids-transit/schematic.json";
-import kingsportAreaTransitManifestRaw from "./us/tn/kingsport-area-transit/manifest.json";
-import kingsportAreaTransitSchematicRaw from "./us/tn/kingsport-area-transit/schematic.json";
 import elPasoEtaManifestRaw from "./us/tx/el-paso-eta/manifest.json";
 import elPasoEtaSchematicRaw from "./us/tx/el-paso-eta/schematic.json";
 import pittsburghRegionalTransitManifestRaw from "./us/pa/pittsburgh-regional-transit/manifest.json";
@@ -1302,8 +1298,6 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(janesvilleTransitManifestRaw, janesvilleTransitSchematicRaw),
   lazyDefinition(conchoValleyTransitManifestRaw, conchoValleyTransitSchematicRaw),
   lazyDefinition(wacoTransitManifestRaw, wacoTransitSchematicRaw),
-  lazyDefinition(cedarRapidsTransitManifestRaw, cedarRapidsTransitSchematicRaw),
-  lazyDefinition(kingsportAreaTransitManifestRaw, kingsportAreaTransitSchematicRaw),
   lazyDefinition(capmetroManifestRaw, capmetroSchematicRaw),
   lazyDefinition(appalcartManifestRaw, appalcartSchematicRaw),
   lazyDefinition(catsManifestRaw, catsSchematicRaw),
