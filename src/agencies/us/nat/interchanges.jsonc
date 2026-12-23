@@ -3053,6 +3053,19 @@
         ]
       },
       {
+        "agencyId": "king-county-metro",
+        "stationName": "4th Ave S & S Jackson St",
+        "feedStopIds": [
+          "619",
+          "620"
+        ]
+      },
+      {
+        "agencyId": "kitsap-transit",
+        "stationName": "Seattle Pier 50",
+        "stationId": "pier-50"
+      },
+      {
         "agencyId": "seattle-streetcar",
         "stationName": "5th & Jackson",
         "stationId": "5th-jackson",
@@ -3062,6 +3075,90 @@
           "1661",
           "1662"
         ]
+      }
+    ],
+    "excludedPairs": [
+      {
+        "left": {
+          "agencyId": "kitsap-transit",
+          "stationName": "Seattle Pier 50",
+          "stationId": "pier-50"
+        },
+        "right": {
+          "agencyId": "amtrak",
+          "stationName": "Seattle",
+          "stationId": "seattle"
+        }
+      },
+      {
+        "left": {
+          "agencyId": "kitsap-transit",
+          "stationName": "Seattle Pier 50",
+          "stationId": "pier-50"
+        },
+        "right": {
+          "agencyId": "flixbus-us",
+          "stationName": "Seattle Train Station",
+          "feedStopIds": [
+            "a0f3080b-e7df-4c9e-b904-abded54d55f2"
+          ]
+        }
+      },
+      {
+        "left": {
+          "agencyId": "kitsap-transit",
+          "stationName": "Seattle Pier 50",
+          "stationId": "pier-50"
+        },
+        "right": {
+          "agencyId": "st-express",
+          "stationName": "4th Ave S & S Jackson St",
+          "stationId": "jackson-4th",
+          "feedStopIds": [
+            "ct:2706",
+            "ct:640",
+            "metro:1471",
+            "metro:619",
+            "metro:620",
+            "metro:844",
+            "pierce:1224",
+            "pierce:2483",
+            "pierce:483"
+          ]
+        }
+      },
+      {
+        "left": {
+          "agencyId": "kitsap-transit",
+          "stationName": "Seattle Pier 50",
+          "stationId": "pier-50"
+        },
+        "right": {
+          "agencyId": "king-county-metro",
+          "stationName": "4th Ave S & S Jackson St",
+          "feedStopIds": [
+            "619",
+            "620"
+          ]
+        }
+      },
+      {
+        "left": {
+          "agencyId": "kitsap-transit",
+          "stationName": "Seattle Pier 50",
+          "stationId": "pier-50"
+        },
+        "right": {
+          "agencyId": "seattle-streetcar",
+          "stationName": "5th & Jackson",
+          "stationId": "5th-jackson",
+          "feedStopIds": [
+            "1651",
+            "1652",
+            "1661",
+            "1662"
+          ]
+        }
       }
     ],
     "badgeOffsets": {
@@ -3076,6 +3173,11 @@
       "seattle-streetcar": {
         "dx": 0,
         "dy": -28
+      },
+      "kitsap-transit": {
+        "dx": -79,
+        "dy": -28,
+        "layout": "vertical"
       }
     }
   },
@@ -3650,6 +3752,27 @@
         "dy": 0
       }
     }
+  },
+  {
+    "id": "amtrak-king-county-metro-tukwila",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Tukwila Amtrak",
+        "feedStopIds": [
+          "TUK"
+        ]
+      },
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Tukwila Station",
+        "stationId": "tukwila-station",
+        "feedStopIds": [
+          "59881",
+          "59882"
+        ]
+      }
+    ]
   },
   {
     "id": "amtrak-ladot-northridge",
@@ -5424,6 +5547,126 @@
     ]
   },
   {
+    "id": "flixbus-us-king-county-metro-firsthillterry-2a7d183e2ba3",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Seattle (Poly Clinic)",
+        "feedStopIds": [
+          "e04493c0-403d-4d81-b7b3-d4d49b860565"
+        ]
+      },
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "First Hill–Terry",
+        "stationId": "first-hill-terry"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-king-county-metro-firsthillterry-c2e7b4f3b24d",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Seattle (Virgin Mason Hospital)",
+        "feedStopIds": [
+          "365f602d-0e32-4a2d-b160-a965e74e3ccf"
+        ]
+      },
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "First Hill–Terry",
+        "stationId": "first-hill-terry"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-king-county-metro-seattle-bus-station",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Seattle Bus Station",
+        "stationId": "seattle",
+        "feedStopIds": [
+          "ae4be8dd-9195-4a49-9060-2d55cd04e6e4"
+        ]
+      },
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "6th Ave S & S Royal Brougham Way",
+        "feedStopIds": [
+          "21833"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-king-county-metro-seattle-streetcar-harborview",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Seattle (Harborview Medical Center)",
+        "feedStopIds": [
+          "fbc8e0b3-c4d1-49da-8c8b-115d84b07e36"
+        ]
+      },
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "9th Ave & Alder St",
+        "feedStopIds": [
+          "41930",
+          "42010"
+        ]
+      },
+      {
+        "agencyId": "seattle-streetcar",
+        "stationName": "Broadway & Terrace",
+        "stationId": "broadway-terrace"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-king-county-metro-seattle-streetcar-madisonboylston",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Seattle (Arnold Med)",
+        "feedStopIds": [
+          "40ee7229-30ac-4f6e-89c3-41c80fecad8e",
+          "602fbe7f-1fd3-40de-8df7-3a8744ec2ae3"
+        ]
+      },
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Madison & Boylston",
+        "stationId": "madison-boylston",
+        "feedStopIds": [
+          "105",
+          "125"
+        ]
+      },
+      {
+        "agencyId": "seattle-streetcar",
+        "stationName": "Broadway & Marion",
+        "stationId": "broadway-marion",
+        "feedStopIds": [
+          "41908",
+          "41986"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "king-county-metro": {
+        "dx": -61.75,
+        "dy": -28
+      },
+      "seattle-streetcar": {
+        "dx": -57.35,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "flixbus-us-kitsap-transit-kingstonferry",
     "endpoints": [
       {
@@ -6371,41 +6614,6 @@
     ]
   },
   {
-    "id": "flixbus-us-seattle-streetcar-broadwaymarion",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Seattle (Arnold Med)",
-        "feedStopIds": [
-          "40ee7229-30ac-4f6e-89c3-41c80fecad8e",
-          "602fbe7f-1fd3-40de-8df7-3a8744ec2ae3"
-        ]
-      },
-      {
-        "agencyId": "seattle-streetcar",
-        "stationName": "Broadway & Marion",
-        "stationId": "broadway-marion"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-seattle-streetcar-broadwayterrace",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Seattle (Harborview Medical Center)",
-        "feedStopIds": [
-          "fbc8e0b3-c4d1-49da-8c8b-115d84b07e36"
-        ]
-      },
-      {
-        "agencyId": "seattle-streetcar",
-        "stationName": "Broadway & Terrace",
-        "stationId": "broadway-terrace"
-      }
-    ]
-  },
-  {
     "id": "flixbus-us-seneca-transit-savealot",
     "endpoints": [
       {
@@ -6566,6 +6774,13 @@
         "stationName": "SeaTac Airport Terminal",
         "feedStopIds": [
           "pierce:1776"
+        ]
+      },
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Seattle-Tacoma International Airport",
+        "feedStopIds": [
+          "61082"
         ]
       }
     ]

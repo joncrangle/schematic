@@ -1,6 +1,7 @@
 {
   "boardingIdentityAgencyIds": [
     "gcrta",
+    "king-county-metro",
     "pittsburgh-regional-transit",
     "macomb-go-west",
     "valley-transit-appleton",
@@ -30,6 +31,26 @@
     "citrus-connection"
   ],
   "hubs": [
+    {
+      "id": "flixbus-us-king-county-metro-seattle-streetcar-harborview",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Seattle (Harborview Medical Center)",
+          "feedStopIds": ["fbc8e0b3-c4d1-49da-8c8b-115d84b07e36"]
+        },
+        {
+          "agencyId": "king-county-metro",
+          "stationName": "9th Ave & Alder St",
+          "feedStopIds": ["41930", "42010"]
+        },
+        {
+          "agencyId": "seattle-streetcar",
+          "stationId": "broadway-terrace",
+          "stationName": "Broadway & Terrace"
+        }
+      ]
+    },
     {
       "id": "amtrak-flixbus-us-charlottesville",
       "endpoints": [
@@ -1026,6 +1047,11 @@
             "pierce:2483",
             "pierce:483"
           ]
+        },
+        {
+          "agencyId": "king-county-metro",
+          "stationName": "4th Ave S & S Jackson St",
+          "feedStopIds": ["390", "619", "620", "844", "1471", "1530"]
         }
       ]
     },
@@ -1086,6 +1112,37 @@
           "agencyId": "st-express",
           "stationName": "SeaTac Airport Terminal",
           "feedStopIds": ["pierce:1776"]
+        },
+        {
+          "agencyId": "king-county-metro",
+          "stationName": "Seattle-Tacoma International Airport",
+          "feedStopIds": ["61082"]
+        }
+      ]
+    },
+    {
+      "id": "amtrak-king-county-metro-tukwila",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationName": "Tukwila Amtrak", "feedStopIds": ["TUK"] },
+        {
+          "agencyId": "king-county-metro",
+          "stationId": "tukwila-station",
+          "stationName": "Tukwila Station"
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-king-county-metro-seattle-bus-station",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Seattle Bus Station",
+          "feedStopIds": ["ae4be8dd-9195-4a49-9060-2d55cd04e6e4"]
+        },
+        {
+          "agencyId": "king-county-metro",
+          "stationName": "6th Ave S & S Royal Brougham Way",
+          "feedStopIds": ["21833"]
         }
       ]
     },
@@ -1152,6 +1209,62 @@
     }
   ],
   "exclusions": [
+    {
+      "left": {
+        "agencyId": "kitsap-transit",
+        "stationId": "pier-50",
+        "stationName": "Seattle Pier 50"
+      },
+      "right": { "agencyId": "amtrak", "stationId": "seattle", "stationName": "Seattle" }
+    },
+    {
+      "left": {
+        "agencyId": "kitsap-transit",
+        "stationId": "pier-50",
+        "stationName": "Seattle Pier 50"
+      },
+      "right": {
+        "agencyId": "flixbus-us",
+        "stationName": "Seattle Train Station",
+        "feedStopIds": ["a0f3080b-e7df-4c9e-b904-abded54d55f2"]
+      }
+    },
+    {
+      "left": {
+        "agencyId": "kitsap-transit",
+        "stationId": "pier-50",
+        "stationName": "Seattle Pier 50"
+      },
+      "right": {
+        "agencyId": "st-express",
+        "stationId": "jackson-4th",
+        "stationName": "4th Ave S & S Jackson St"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "kitsap-transit",
+        "stationId": "pier-50",
+        "stationName": "Seattle Pier 50"
+      },
+      "right": {
+        "agencyId": "king-county-metro",
+        "stationName": "4th Ave S & S Jackson St",
+        "feedStopIds": ["619", "620"]
+      }
+    },
+    {
+      "left": {
+        "agencyId": "kitsap-transit",
+        "stationId": "pier-50",
+        "stationName": "Seattle Pier 50"
+      },
+      "right": {
+        "agencyId": "seattle-streetcar",
+        "stationId": "5th-jackson",
+        "stationName": "5th & Jackson"
+      }
+    },
     {
       "left": {
         "agencyId": "amtrak",

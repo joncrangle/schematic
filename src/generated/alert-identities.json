@@ -1972,6 +1972,49 @@
       },
       "tripBuckets": 1
     },
+    "king-county-metro": {
+      "sourceHash": "a42899820dea769f511d65cecee0c6a630080a0745ff955af273cf721149170a",
+      "generation": "3ba98fce0d7c7032d8299ddefec027f8432dc8877fc8a6164f370005242a42e9",
+      "scope": {
+        "hash": "218a7277730a7ece53edbbbde9737221a90f5c13f7187f038de737058e682867",
+        "bytes": 112591
+      },
+      "trips": {
+        "0": {
+          "hash": "6f20ce61edb0cf646db2d054d40e0b67b66668be751ed3adc7c64c7016f13f3c",
+          "bytes": 47703
+        },
+        "1": {
+          "hash": "aed96f1709fdc9b5773fecac0a51a04955fbdb9e2ae5a8fcff401374c239d5e7",
+          "bytes": 47372
+        },
+        "2": {
+          "hash": "ffb3e677257185d3667f40c0017c6c6d01baf6cdfb7b214919be92b5eb01996f",
+          "bytes": 46984
+        },
+        "3": {
+          "hash": "35c985f5f69f1772af4f1304cee1694098745950482a1f9d64244ba5dd5e4a6e",
+          "bytes": 48344
+        },
+        "4": {
+          "hash": "3a2857533fd386fb3edd1fd76fbb3d324a4c82dc2f0c816d2fb8131d9e195f87",
+          "bytes": 47416
+        },
+        "5": {
+          "hash": "621988b60380eb4c992f927cff046f54931d57c59d3d1397f94a85012e96c455",
+          "bytes": 47814
+        },
+        "6": {
+          "hash": "6040c0e71f1f6e7786aeb5e9ce2a405127c61d769a89cce981e927b29fe7da2c",
+          "bytes": 48467
+        },
+        "7": {
+          "hash": "b014eadd06e8d087029d19b0b173b186fac7b30139cd1ce9151cd95df6ed8ff2",
+          "bytes": 47561
+        }
+      },
+      "tripBuckets": 8
+    },
     "kingston": {
       "sourceHash": "22d546db4ca40c447a00bd72c2921f5676f010269d7be0f405a67231a61db651",
       "generation": "0422152a0d3637e4afc46e03cd3c6d819f9f1a5a9c02c17061ea5eb3a4a98d79",

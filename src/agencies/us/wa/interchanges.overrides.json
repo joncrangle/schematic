@@ -11,9 +11,59 @@
         "stationName": "E CASINO RD & MERIDIAN AVE - WB",
         "feedStopIds": ["1157"]
       }
+    },
+    {
+      "left": {
+        "agencyId": "king-county-metro",
+        "stationName": "Westlake & Mercer",
+        "stationId": "westlake-mercer"
+      },
+      "right": {
+        "agencyId": "st-express",
+        "stationName": "Stewart St & 9th Ave",
+        "stationId": "stewart-9th"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "seattle-streetcar",
+        "stationName": "Westlake & Mercer",
+        "stationId": "westlake-mercer"
+      },
+      "right": {
+        "agencyId": "st-express",
+        "stationName": "Stewart St & 9th Ave",
+        "stationId": "stewart-9th"
+      }
     }
   ],
   "hubs": [
+    {
+      "id": "king-county-metro-seattle-streetcar-westlakemercer",
+      "endpoints": [
+        {
+          "agencyId": "king-county-metro",
+          "stationId": "westlake-mercer",
+          "stationName": "Westlake & Mercer"
+        },
+        {
+          "agencyId": "seattle-streetcar",
+          "stationId": "westlake-mercer",
+          "stationName": "Westlake & Mercer"
+        }
+      ]
+    },
+    {
+      "id": "king-county-metro-kitsap-transit-pier-50",
+      "endpoints": [
+        {
+          "agencyId": "king-county-metro",
+          "stationName": "Alaskan Way & Columbia St",
+          "feedStopIds": ["1559"]
+        },
+        { "agencyId": "kitsap-transit", "stationId": "pier-50", "stationName": "Seattle Pier 50" }
+      ]
+    },
     {
       "id": "intercity-transit-st-express-lakewood-station",
       "endpoints": [
@@ -73,6 +123,64 @@
           "agencyId": "st-express",
           "stationName": "South Everett Freeway Station",
           "stationId": "south-everett-fwy"
+        }
+      ]
+    },
+    {
+      "id": "king-county-metro-seattle-streetcar-st-express-terrythomas",
+      "endpoints": [
+        {
+          "agencyId": "king-county-metro",
+          "stationName": "Fairview Ave N & Thomas St",
+          "feedStopIds": ["10225"]
+        },
+        {
+          "agencyId": "seattle-streetcar",
+          "stationName": "Terry & Thomas",
+          "stationId": "terry-thomas"
+        },
+        {
+          "agencyId": "st-express",
+          "stationName": "Fairview Ave N & Thomas St",
+          "feedStopIds": ["pierce:1691"]
+        }
+      ]
+    },
+    {
+      "id": "king-county-metro-seattle-streetcar-st-express-westlake7th",
+      "endpoints": [
+        {
+          "agencyId": "king-county-metro",
+          "stationName": "Olive Way & 6th Ave",
+          "feedStopIds": ["1040"]
+        },
+        {
+          "agencyId": "seattle-streetcar",
+          "stationName": "Westlake Hub",
+          "stationId": "westlake-hub",
+          "feedStopIds": ["1619", "26680", "26689"]
+        },
+        {
+          "agencyId": "st-express",
+          "stationName": "Stewart St & 9th Ave",
+          "stationId": "stewart-9th",
+          "feedStopIds": [
+            "ct:1908",
+            "ct:1909",
+            "ct:2698",
+            "ct:430",
+            "ct:473",
+            "metro:1050",
+            "metro:760",
+            "metro:905",
+            "metro:940",
+            "metro:950",
+            "pierce:1244",
+            "pierce:1699",
+            "pierce:1984",
+            "pierce:2028",
+            "pierce:475"
+          ]
         }
       ]
     }
