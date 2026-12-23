@@ -95,7 +95,15 @@
         },
         {
           "x": 860,
+          "y": 600
+        },
+        {
+          "x": 960,
           "y": 500
+        },
+        {
+          "x": 860,
+          "y": 400
         },
         {
           "x": 760,
@@ -275,14 +283,14 @@
       "y": 600,
       "lines": ["14213"],
       "label": {
-        "x": 788,
-        "y": 604,
+        "x": 780,
+        "y": 630,
         "anchor": "start"
       }
     },
     {
       "id": "glenbrook",
-      "name": "Glenbrook Shopping Center",
+      "name": "Glenbrook Center",
       "x": 760,
       "y": 500,
       "lines": ["16672"],
@@ -297,10 +305,10 @@
       "name": "Fowler Center",
       "x": 760,
       "y": 400,
-      "lines": ["14216"],
+      "lines": ["14216", "14213"],
       "label": {
-        "x": 788,
-        "y": 404,
+        "x": 780,
+        "y": 382,
         "anchor": "start"
       }
     },
@@ -524,7 +532,7 @@
       "north-san-juan",
       "north-columbia"
     ],
-    "14213": ["tinloy", "sierra-college"],
+    "14213": ["tinloy", "sierra-college", "fowler-center"],
     "14215": ["tinloy", "ridge-road", "briarpatch", "nevada-union"],
     "14214": ["tinloy", "fairgrounds", "pine-creek", "s-auburn"],
     "14210": ["tinloy", "mt-air", "alta-sierra"],
@@ -572,8 +580,8 @@
     {
       "line": "14216",
       "num": "1",
-      "x": 690,
-      "y": 430,
+      "x": 748,
+      "y": 462,
       "color": "#ed1c24",
       "textColor": "#000000"
     },
@@ -588,7 +596,7 @@
     {
       "line": "14213",
       "num": "4",
-      "x": 850,
+      "x": 950,
       "y": 560,
       "color": "#853638",
       "textColor": "#FFFFFF"
@@ -721,7 +729,7 @@
       "name": "Fowler Center",
       "lat": 39.237915,
       "lon": -121.036011,
-      "lines": ["14216"],
+      "lines": ["14213", "14216"],
       "platformIds": ["2558837", "2558845"],
       "departureRouteIds": ["14213", "14216"]
     },
