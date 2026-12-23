@@ -58,6 +58,7 @@ pub mod named_routes;
 
 pub mod hubup_alerts;
 
+mod gtfs_alert_list;
 pub mod simplify_transit_alerts;
 
 pub mod incident_boards;
