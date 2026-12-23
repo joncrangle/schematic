@@ -1433,7 +1433,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     if (!terminal) return undefined;
     const end = stationByStop.get(terminal.stopId);
     if (end && end.id !== station.id) return end.name;
-    if (isUnsignedLoop(terminal)) return undefined;
+    if (isUnsignedLoop(terminal, routeId)) return undefined;
     const headsign = scheduledHeadsignDestination(
       terminal.headsign,
       routeId,
@@ -1476,12 +1476,15 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
   ): boolean =>
     end !== undefined && !end.isThisCall && stationByStop.get(end.stopId)?.id === station.id;
   /** A loop whose sign is blank, says nothing, or repeats the name of the station it returns to. */
-  const isUnsignedLoop = (terminal: TripTerminal | undefined): boolean => {
+  const isUnsignedLoop = (
+    terminal: TripTerminal | undefined,
+    routeId: string | undefined,
+  ): boolean => {
     if (!terminal || !closesPattern(terminal)) return false;
     const hub = stationByStop.get(terminal.stopId);
     return (
       !terminal.headsign ||
-      isUninformativeLoopSign(terminal.headsign) ||
+      isUninformativeLoopSign(terminal.headsign, routeId, terminal.routeShortName) ||
       (hub !== undefined && sameName(terminal.headsign, hub.name))
     );
   };
@@ -1941,7 +1944,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
           ? ""
           : scheduledHeadsignDirection(terminal?.headsign, targetRouteId, terminal?.routeShortName);
       const loops =
-        isUnsignedLoop(terminal) ||
+        isUnsignedLoop(terminal, targetRouteId) ||
         rawDirection === "loop" ||
         (!terminal &&
           (isAddedLoop(prediction, station) ||
