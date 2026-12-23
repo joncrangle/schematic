@@ -67,6 +67,7 @@
         "kind": "trip_updates",
         "url": "https://realtimehpts.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
         "format": "protobuf",
+        "stopSequenceZero": "published",
         "pollIntervalSeconds": 30
       }
     ]
