@@ -6549,6 +6549,23 @@
     ]
   },
   {
+    "id": "flixbus-us-windham-region-transit-storrsnashzimmercenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Storrs (University of Connecticut)",
+        "feedStopIds": [
+          "4706e3f5-96cd-4ceb-9ed6-0bd5f588d0d5"
+        ]
+      },
+      {
+        "agencyId": "windham-region-transit",
+        "stationName": "Storrs Nash-Zimmer Center",
+        "stationId": "storrs-nztc"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-winston-salem-transit-transit-center",
     "endpoints": [
       {

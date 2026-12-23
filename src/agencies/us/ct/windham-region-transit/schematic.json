@@ -1,0 +1,936 @@
+{
+  "viewBoxWidth": 1100,
+  "viewBoxHeight": 860,
+  "lines": [
+    {
+      "id": "671A",
+      "name": "671A City Bus Clockwise",
+      "color": "#6E1D14",
+      "points": [
+        {
+          "x": 420,
+          "y": 560
+        },
+        {
+          "x": 160,
+          "y": 560
+        },
+        {
+          "x": 260,
+          "y": 450
+        },
+        {
+          "x": 540,
+          "y": 380
+        },
+        {
+          "x": 420,
+          "y": 310
+        },
+        {
+          "x": 700,
+          "y": 450
+        },
+        {
+          "x": 420,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "671B",
+      "name": "671B City Bus Counterclockwise",
+      "color": "#EB650F",
+      "points": [
+        {
+          "x": 420,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 450
+        },
+        {
+          "x": 540,
+          "y": 380
+        },
+        {
+          "x": 420,
+          "y": 310
+        },
+        {
+          "x": 260,
+          "y": 450
+        },
+        {
+          "x": 160,
+          "y": 560
+        },
+        {
+          "x": 420,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "674A",
+      "name": "674A Willimantic/Storrs",
+      "color": "#1F77B4",
+      "points": [
+        {
+          "x": 420,
+          "y": 560
+        },
+        {
+          "x": 260,
+          "y": 450
+        },
+        {
+          "x": 420,
+          "y": 310
+        },
+        {
+          "x": 420,
+          "y": 230
+        },
+        {
+          "x": 420,
+          "y": 140
+        },
+        {
+          "x": 300,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "674B",
+      "name": "674B Willimantic/Storrs Express",
+      "color": "#32B1CD",
+      "points": [
+        {
+          "x": 420,
+          "y": 560
+        },
+        {
+          "x": 420,
+          "y": 310
+        },
+        {
+          "x": 420,
+          "y": 230
+        },
+        {
+          "x": 420,
+          "y": 140
+        },
+        {
+          "x": 300,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "674C",
+      "name": "674C Willimantic/Storrs Senior Center",
+      "color": "#4D84D6",
+      "points": [
+        {
+          "x": 420,
+          "y": 560
+        },
+        {
+          "x": 420,
+          "y": 310
+        },
+        {
+          "x": 420,
+          "y": 230
+        },
+        {
+          "x": 420,
+          "y": 140
+        },
+        {
+          "x": 620,
+          "y": 200
+        },
+        {
+          "x": 420,
+          "y": 230
+        }
+      ]
+    },
+    {
+      "id": "674D",
+      "name": "674D Opening",
+      "color": "#17BECF",
+      "points": [
+        {
+          "x": 220,
+          "y": 340
+        },
+        {
+          "x": 260,
+          "y": 450
+        },
+        {
+          "x": 420,
+          "y": 560
+        },
+        {
+          "x": 420,
+          "y": 310
+        },
+        {
+          "x": 420,
+          "y": 230
+        },
+        {
+          "x": 300,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "674E",
+      "name": "674E Closing",
+      "color": "#6B6ECF",
+      "points": [
+        {
+          "x": 300,
+          "y": 140
+        },
+        {
+          "x": 420,
+          "y": 140
+        },
+        {
+          "x": 420,
+          "y": 230
+        },
+        {
+          "x": 420,
+          "y": 310
+        },
+        {
+          "x": 420,
+          "y": 560
+        },
+        {
+          "x": 260,
+          "y": 450
+        },
+        {
+          "x": 220,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "id": "675",
+      "name": "675 Hunting Lodge",
+      "color": "#FF1493",
+      "points": [
+        {
+          "x": 200,
+          "y": 70
+        },
+        {
+          "x": 100,
+          "y": 140
+        },
+        {
+          "x": 300,
+          "y": 140
+        },
+        {
+          "x": 200,
+          "y": 70
+        }
+      ]
+    },
+    {
+      "id": "676",
+      "name": "676 Hunting Lodge Breaks",
+      "color": "#E377C2",
+      "points": [
+        {
+          "x": 200,
+          "y": 70
+        },
+        {
+          "x": 100,
+          "y": 140
+        },
+        {
+          "x": 300,
+          "y": 140
+        },
+        {
+          "x": 200,
+          "y": 70
+        }
+      ]
+    },
+    {
+      "id": "991",
+      "name": "991 Willimantic/Norwich",
+      "color": "#9D0909",
+      "points": [
+        {
+          "x": 420,
+          "y": 560
+        },
+        {
+          "x": 640,
+          "y": 700
+        },
+        {
+          "x": 820,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "993",
+      "name": "993 Willimantic/Danielson",
+      "color": "#177D3C",
+      "points": [
+        {
+          "x": 420,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 450
+        },
+        {
+          "x": 820,
+          "y": 320
+        },
+        {
+          "x": 960,
+          "y": 200
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "wic",
+      "name": "Windham Intermodal Center",
+      "x": 420,
+      "y": 560,
+      "lines": ["671A", "671B", "674A", "674B", "674C", "674D", "674E", "991", "993"],
+      "label": {
+        "x": 398,
+        "y": 592,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "s-frontage",
+      "name": "S. Frontage Rd & Ash",
+      "x": 220,
+      "y": 340,
+      "lines": ["674D", "674E"],
+      "label": {
+        "x": 220,
+        "y": 316,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "village-heights",
+      "name": "Village Heights",
+      "x": 160,
+      "y": 560,
+      "lines": ["671A", "671B"],
+      "label": {
+        "x": 160,
+        "y": 600,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ecsu",
+      "name": "ECSU High St",
+      "x": 260,
+      "y": 450,
+      "lines": ["671A", "671B", "674A", "674D", "674E"],
+      "label": {
+        "x": 232,
+        "y": 446,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "east-brook",
+      "name": "East Brook Mall",
+      "x": 540,
+      "y": 380,
+      "lines": ["671A", "671B"],
+      "label": {
+        "x": 540,
+        "y": 420,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "n-windham",
+      "name": "N. Windham Walmart",
+      "x": 700,
+      "y": 450,
+      "lines": ["671A", "671B", "993"],
+      "label": {
+        "x": 700,
+        "y": 492,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "foster",
+      "name": "Foster Dr at Rt 195",
+      "x": 420,
+      "y": 310,
+      "lines": ["671A", "671B", "674A", "674B", "674C", "674D", "674E"],
+      "label": {
+        "x": 392,
+        "y": 306,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mansfield-center",
+      "name": "Mansfield Center",
+      "x": 420,
+      "y": 230,
+      "lines": ["674A", "674B", "674C", "674D", "674E"],
+      "label": {
+        "x": 392,
+        "y": 234,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "storrs-nztc",
+      "name": "Storrs Nash-Zimmer Center",
+      "x": 420,
+      "y": 140,
+      "lines": ["674A", "674B", "674C", "674E"],
+      "label": {
+        "x": 432,
+        "y": 108,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "senior-center",
+      "name": "Mansfield Senior Center",
+      "x": 620,
+      "y": 200,
+      "lines": ["674C"],
+      "label": {
+        "x": 646,
+        "y": 204,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "uconn-rosebrooks",
+      "name": "UConn Rosebrooks House",
+      "x": 300,
+      "y": 140,
+      "lines": ["674A", "674B", "674D", "674E", "675", "676"],
+      "label": {
+        "x": 294,
+        "y": 166,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "north-garage",
+      "name": "North Garage",
+      "x": 200,
+      "y": 70,
+      "lines": ["675", "676"],
+      "label": {
+        "x": 230,
+        "y": 56,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hunting-lodge",
+      "name": "Hunting Lodge Clubhouse",
+      "x": 100,
+      "y": 140,
+      "lines": ["675", "676"],
+      "label": {
+        "x": 100,
+        "y": 184,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "chaplin",
+      "name": "Chaplin Post Office",
+      "x": 820,
+      "y": 320,
+      "lines": ["993"],
+      "label": {
+        "x": 848,
+        "y": 336,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "danielson",
+      "name": "Danielson Downtown",
+      "x": 960,
+      "y": 200,
+      "lines": ["993"],
+      "label": {
+        "x": 960,
+        "y": 168,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "norwich",
+      "name": "Norwich Transportation Center",
+      "x": 640,
+      "y": 700,
+      "lines": ["991"],
+      "label": {
+        "x": 612,
+        "y": 724,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "foxwoods",
+      "name": "Foxwoods Great Cedar",
+      "x": 820,
+      "y": 780,
+      "lines": ["991"],
+      "label": {
+        "x": 820,
+        "y": 820,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "671A": ["wic", "village-heights", "ecsu", "east-brook", "foster", "n-windham"],
+    "671B": ["wic", "n-windham", "east-brook", "foster", "ecsu", "village-heights"],
+    "674A": ["wic", "ecsu", "foster", "mansfield-center", "storrs-nztc", "uconn-rosebrooks"],
+    "674B": ["wic", "foster", "mansfield-center", "uconn-rosebrooks", "storrs-nztc"],
+    "674C": ["wic", "foster", "mansfield-center", "storrs-nztc", "senior-center"],
+    "674D": ["s-frontage", "ecsu", "wic", "foster", "mansfield-center", "uconn-rosebrooks"],
+    "674E": [
+      "uconn-rosebrooks",
+      "storrs-nztc",
+      "mansfield-center",
+      "foster",
+      "wic",
+      "ecsu",
+      "s-frontage"
+    ],
+    "675": ["north-garage", "hunting-lodge", "uconn-rosebrooks"],
+    "676": ["north-garage", "hunting-lodge", "uconn-rosebrooks"],
+    "991": ["wic", "norwich", "foxwoods"],
+    "993": ["wic", "n-windham", "chaplin", "danielson"]
+  },
+  "stationAliases": {
+    "id:174794": "wic",
+    "id:141918": "wic",
+    "id:208545": "wic",
+    "id:84955": "s-frontage",
+    "id:84954": "s-frontage",
+    "id:172509": "village-heights",
+    "id:84887": "ecsu",
+    "id:84888": "ecsu",
+    "id:84889": "east-brook",
+    "id:140044": "n-windham",
+    "id:84972": "n-windham",
+    "id:84950": "n-windham",
+    "id:84892": "foster",
+    "id:84893": "foster",
+    "id:84926": "mansfield-center",
+    "id:84927": "mansfield-center",
+    "id:84931": "storrs-nztc",
+    "id:84932": "storrs-nztc",
+    "id:179201": "storrs-nztc",
+    "id:84930": "senior-center",
+    "id:162760": "senior-center",
+    "id:145677": "uconn-rosebrooks",
+    "id:84960": "uconn-rosebrooks",
+    "id:84961": "uconn-rosebrooks",
+    "id:18944": "north-garage",
+    "id:18911": "hunting-lodge",
+    "id:84885": "chaplin",
+    "id:140042": "chaplin",
+    "id:84886": "danielson",
+    "id:84939": "norwich",
+    "id:208546": "norwich",
+    "id:179438": "foxwoods"
+  },
+  "badges": [
+    {
+      "line": "671A",
+      "num": "671A",
+      "x": 210,
+      "y": 505,
+      "color": "#6E1D14",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "671B",
+      "num": "671B",
+      "x": 560,
+      "y": 505,
+      "color": "#EB650F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "674A",
+      "num": "674A",
+      "x": 340,
+      "y": 380,
+      "color": "#1F77B4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "674B",
+      "num": "674B",
+      "x": 420,
+      "y": 430,
+      "color": "#32B1CD",
+      "textColor": "#000000"
+    },
+    {
+      "line": "674C",
+      "num": "674C",
+      "x": 540,
+      "y": 170,
+      "color": "#4D84D6",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "674D",
+      "num": "674D",
+      "x": 240,
+      "y": 395,
+      "color": "#17BECF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "674E",
+      "num": "674E",
+      "x": 340,
+      "y": 505,
+      "color": "#6B6ECF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "675",
+      "num": "675",
+      "x": 150,
+      "y": 105,
+      "color": "#FF1493",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "676",
+      "num": "676",
+      "x": 250,
+      "y": 105,
+      "color": "#E377C2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "991",
+      "num": "991",
+      "x": 540,
+      "y": 646,
+      "color": "#9D0909",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "993",
+      "num": "993",
+      "x": 890,
+      "y": 260,
+      "color": "#177D3C",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1100,
+      "minY": 0,
+      "maxY": 860
+    },
+    "minZoom": 0.5,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -72.28,
+    "refLonEast": -71.88,
+    "refXWest": 100,
+    "refXEast": 960,
+    "refLatNorth": 41.82,
+    "refLatSouth": 41.47,
+    "refYNorth": 70,
+    "refYSouth": 780
+  },
+  "stationIndex": [
+    {
+      "id": "chaplin",
+      "schematicId": "chaplin",
+      "name": "Chaplin Post Office",
+      "lat": 41.759449871,
+      "lon": -72.143627314,
+      "lines": ["993"],
+      "platformIds": ["140042", "84885"],
+      "departureRouteIds": ["60901"]
+    },
+    {
+      "id": "84886",
+      "schematicId": "danielson",
+      "name": "Danielson Downtown",
+      "lat": 41.805126491,
+      "lon": -71.884417823,
+      "lines": ["993"],
+      "platformIds": ["84886"],
+      "departureRouteIds": ["60901"]
+    },
+    {
+      "id": "84889",
+      "schematicId": "east-brook",
+      "name": "East Brook Mall",
+      "lat": 41.735137457,
+      "lon": -72.20137784,
+      "lines": ["671A", "671B"],
+      "platformIds": ["84889"],
+      "departureRouteIds": ["60882", "60883"]
+    },
+    {
+      "id": "ecsu",
+      "schematicId": "ecsu",
+      "name": "ECSU High St",
+      "lat": 41.7200714,
+      "lon": -72.215641,
+      "lines": ["671A", "671B", "674A", "674D", "674E"],
+      "platformIds": ["84887", "84888"],
+      "departureRouteIds": [
+        "55162",
+        "55166",
+        "55167",
+        "55173",
+        "59294",
+        "60882",
+        "60883",
+        "61000",
+        "72001",
+        "75126",
+        "75232"
+      ]
+    },
+    {
+      "id": "foster",
+      "schematicId": "foster",
+      "name": "Foster Dr at Rt 195",
+      "lat": 41.728180338,
+      "lon": -72.202098452,
+      "lines": ["671A", "671B", "674A", "674B", "674C", "674D", "674E"],
+      "platformIds": ["84892", "84893"],
+      "departureRouteIds": [
+        "55162",
+        "55166",
+        "55167",
+        "55173",
+        "59294",
+        "60882",
+        "60883",
+        "60893",
+        "61000",
+        "61001",
+        "72001",
+        "75126",
+        "75232"
+      ]
+    },
+    {
+      "id": "179438",
+      "schematicId": "foxwoods",
+      "name": "Foxwoods Great Cedar",
+      "lat": 41.47226,
+      "lon": -71.95908,
+      "lines": ["991"],
+      "platformIds": ["179438"],
+      "departureRouteIds": ["73655"]
+    },
+    {
+      "id": "18911",
+      "schematicId": "hunting-lodge",
+      "name": "Hunting Lodge Clubhouse",
+      "lat": 41.821625,
+      "lon": -72.27901,
+      "lines": ["675", "676"],
+      "platformIds": ["18911"],
+      "departureRouteIds": ["60894", "60908"]
+    },
+    {
+      "id": "mansfield-center",
+      "schematicId": "mansfield-center",
+      "name": "Mansfield Center",
+      "lat": 41.7647453,
+      "lon": -72.1978312,
+      "lines": ["674A", "674B", "674C", "674D", "674E"],
+      "platformIds": ["84926", "84927"],
+      "departureRouteIds": [
+        "55162",
+        "55166",
+        "55167",
+        "55173",
+        "59294",
+        "60893",
+        "61000",
+        "61001",
+        "72001",
+        "75126",
+        "75232"
+      ]
+    },
+    {
+      "id": "senior-center",
+      "schematicId": "senior-center",
+      "name": "Mansfield Senior Center",
+      "lat": 41.794486,
+      "lon": -72.250742,
+      "lines": ["674C"],
+      "platformIds": ["162760", "84930"],
+      "departureRouteIds": ["60893"]
+    },
+    {
+      "id": "n-windham",
+      "schematicId": "n-windham",
+      "name": "N. Windham Walmart",
+      "lat": 41.740117827,
+      "lon": -72.174210364,
+      "lines": ["671A", "671B", "993"],
+      "platformIds": ["140044", "84950", "84972"],
+      "departureRouteIds": ["60882", "60883", "60901"]
+    },
+    {
+      "id": "18944",
+      "schematicId": "north-garage",
+      "name": "North Garage",
+      "lat": 41.808405022,
+      "lon": -72.256864031,
+      "lines": ["675", "676"],
+      "platformIds": ["18944"],
+      "departureRouteIds": ["60894", "60908"]
+    },
+    {
+      "id": "norwich",
+      "schematicId": "norwich",
+      "name": "Norwich Transportation Center",
+      "lat": 41.524075,
+      "lon": -72.083862,
+      "lines": ["991"],
+      "platformIds": ["208546", "84939"],
+      "departureRouteIds": ["73655"]
+    },
+    {
+      "id": "s-frontage",
+      "schematicId": "s-frontage",
+      "name": "S. Frontage Rd & Ash",
+      "lat": 41.729330961,
+      "lon": -72.210659296,
+      "lines": ["674D", "674E"],
+      "platformIds": ["84954", "84955"],
+      "departureRouteIds": ["55162", "55166", "55167", "55173", "59294", "72001", "75126", "75232"]
+    },
+    {
+      "id": "storrs-nztc",
+      "schematicId": "storrs-nztc",
+      "name": "Storrs Nash-Zimmer Center",
+      "lat": 41.804407842,
+      "lon": -72.241715387,
+      "lines": ["674A", "674B", "674C", "674E"],
+      "platformIds": ["179201", "84931", "84932"],
+      "departureRouteIds": ["55166", "55173", "60893", "61000", "61001", "72001", "75126", "75232"]
+    },
+    {
+      "id": "uconn-rosebrooks",
+      "schematicId": "uconn-rosebrooks",
+      "name": "UConn Rosebrooks House",
+      "lat": 41.818464,
+      "lon": -72.255653,
+      "lines": ["674A", "674B", "674D", "674E", "675", "676"],
+      "platformIds": ["145677", "84960", "84961"],
+      "departureRouteIds": [
+        "55162",
+        "55166",
+        "55167",
+        "55173",
+        "59294",
+        "60894",
+        "60908",
+        "61000",
+        "61001",
+        "72001",
+        "75126",
+        "75232"
+      ]
+    },
+    {
+      "id": "172509",
+      "schematicId": "village-heights",
+      "name": "Village Heights",
+      "lat": 41.7249,
+      "lon": -72.23767,
+      "lines": ["671A", "671B"],
+      "platformIds": ["172509"],
+      "departureRouteIds": ["60882", "60883"]
+    },
+    {
+      "id": "wic",
+      "schematicId": "wic",
+      "name": "Windham Intermodal Center",
+      "lat": 41.713518,
+      "lon": -72.21517,
+      "lines": ["671A", "671B", "674A", "674B", "674C", "674D", "674E", "991", "993"],
+      "platformIds": ["141918", "174794", "208545"],
+      "departureRouteIds": [
+        "55162",
+        "55166",
+        "55167",
+        "55173",
+        "59294",
+        "60882",
+        "60883",
+        "60893",
+        "60901",
+        "61000",
+        "61001",
+        "72001",
+        "73655",
+        "75126",
+        "75232"
+      ]
+    }
+  ]
+}

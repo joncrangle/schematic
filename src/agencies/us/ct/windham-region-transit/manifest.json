@@ -1,0 +1,235 @@
+{
+  "id": "windham-region-transit",
+  "name": "Windham Region Transit District",
+  "shortName": "WRTD",
+  "serviceArea": "Willimantic and Storrs, Connecticut",
+  "brandColor": "#6E1D14",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ct"
+  },
+  "bounds": [
+    {
+      "minLat": 41.685,
+      "maxLat": 41.835,
+      "minLon": -72.296,
+      "maxLon": -72.18
+    },
+    {
+      "minLat": 41.695,
+      "maxLat": 41.83,
+      "minLon": -72.18,
+      "maxLon": -71.87
+    },
+    {
+      "minLat": 41.46,
+      "maxLat": 41.695,
+      "minLon": -72.23,
+      "maxLon": -71.95
+    }
+  ],
+  "focus": {
+    "lat": 41.7135,
+    "lon": -72.2152
+  },
+  "cityPresets": [
+    {
+      "name": "Windham Intermodal Center",
+      "lat": 41.7135,
+      "lon": -72.2152
+    },
+    {
+      "name": "Storrs Nash-Zimmer Center",
+      "lat": 41.8042,
+      "lon": -72.2418
+    },
+    {
+      "name": "Norwich Transportation Center",
+      "lat": 41.525,
+      "lon": -72.075
+    }
+  ],
+  "popularSurfaceRoutes": ["60882", "60883", "61000", "73655", "60901"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Windham Region Transit District via Passio Technologies",
+    "url": "https://wrtd.org/",
+    "license": "Schedule and real-time data from the public Passio GO feed WRTD shares with UConn, read without a key. No explicit open-data licence or reuse refusal was found. Attributed on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "sourceAgencyIds": ["1541"],
+    "excludedRouteIds": [
+      "71994",
+      "74442",
+      "58363",
+      "58364",
+      "56565",
+      "56566",
+      "74434",
+      "74428",
+      "74420"
+    ],
+    "feeds": [
+      {
+        "name": "UConn and WRTD GTFS (Passio)",
+        "url": "https://passio3.com/uconn/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "windham-region-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#6E1D14",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/uconn/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/uconn/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/uconn/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["671A", "671B", "674A", "674B", "674C", "674D", "674E", "675", "676", "991", "993"],
+    "routeLineMap": {
+      "60882": "671A",
+      "60883": "671B",
+      "61000": "674A",
+      "61001": "674B",
+      "60893": "674C",
+      "59294": "674D",
+      "55162": "674D",
+      "55167": "674D",
+      "55166": "674E",
+      "55173": "674E",
+      "72001": "674E",
+      "75126": "674E",
+      "75232": "674E",
+      "60894": "675",
+      "60908": "676",
+      "73655": "991",
+      "60901": "993"
+    },
+    "rules": [
+      {
+        "priority": 270,
+        "match": {
+          "textPatterns": ["\\bno service except\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 260,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "wholeServiceStopTimezone": "America/New_York"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus |fixed[- ]route |transit )?service\\b",
+            "\\b(route|routes|service|trip|trips)s?( [a-z0-9]{1,4})? (is |are |will be )?(cancell?ed)\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["cancelled", "canceled", "cancellation", "delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": ["\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing))\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
