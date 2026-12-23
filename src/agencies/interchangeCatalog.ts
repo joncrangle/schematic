@@ -31,6 +31,7 @@ import montana from "./us/mt/interchanges.jsonc";
 import newMexico from "./us/nm/interchanges.jsonc";
 import northDakota from "./us/nd/interchanges.jsonc";
 import texas from "./us/tx/interchanges.jsonc";
+import tennessee from "./us/tn/interchanges.jsonc";
 import pennsylvania from "./us/pa/interchanges.jsonc";
 
 /** Explicit generated artifacts only. Regions without hubs need no entry. */
@@ -71,4 +72,5 @@ export const interchangeCatalog: readonly {
   { regionPath: "us/nm", hubs: newMexico },
   { regionPath: "us/nd", hubs: northDakota },
   { regionPath: "us/tx", hubs: texas },
+  { regionPath: "us/tn", hubs: tennessee },
 ];

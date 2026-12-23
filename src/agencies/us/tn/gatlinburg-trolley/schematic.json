@@ -1,0 +1,581 @@
+{
+  "viewBoxWidth": 1280,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "1",
+      "name": "1 Purple",
+      "color": "#8000FF",
+      "points": [
+        {
+          "x": 480,
+          "y": 626
+        },
+        {
+          "x": 560,
+          "y": 626
+        },
+        {
+          "x": 560,
+          "y": 390
+        },
+        {
+          "x": 420,
+          "y": 250
+        },
+        {
+          "x": 180,
+          "y": 250
+        },
+        {
+          "x": 420,
+          "y": 250
+        },
+        {
+          "x": 560,
+          "y": 390
+        },
+        {
+          "x": 560,
+          "y": 626
+        },
+        {
+          "x": 480,
+          "y": 626
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "2 Red",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 480,
+          "y": 640
+        },
+        {
+          "x": 300,
+          "y": 640
+        },
+        {
+          "x": 190,
+          "y": 750
+        },
+        {
+          "x": 190,
+          "y": 820
+        },
+        {
+          "x": 480,
+          "y": 820
+        },
+        {
+          "x": 480,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "3 Blue",
+      "color": "#00C0FF",
+      "points": [
+        {
+          "x": 480,
+          "y": 640
+        },
+        {
+          "x": 834,
+          "y": 640
+        },
+        {
+          "x": 954,
+          "y": 520
+        },
+        {
+          "x": 1100,
+          "y": 520
+        },
+        {
+          "x": 954,
+          "y": 520
+        },
+        {
+          "x": 834,
+          "y": 640
+        },
+        {
+          "x": 480,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "4 Yellow",
+      "color": "#FFC000",
+      "points": [
+        {
+          "x": 480,
+          "y": 654
+        },
+        {
+          "x": 820,
+          "y": 654
+        },
+        {
+          "x": 820,
+          "y": 300
+        },
+        {
+          "x": 900,
+          "y": 220
+        },
+        {
+          "x": 1060,
+          "y": 220
+        },
+        {
+          "x": 1060,
+          "y": 400
+        },
+        {
+          "x": 940,
+          "y": 520
+        },
+        {
+          "x": 806,
+          "y": 654
+        },
+        {
+          "x": 480,
+          "y": 654
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Transit Center",
+      "x": 480,
+      "y": 640,
+      "lines": ["1", "2", "3", "4"],
+      "label": {
+        "x": 455,
+        "y": 600,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "welcome-center",
+      "name": "Welcome Center",
+      "x": 180,
+      "y": 250,
+      "lines": ["1"],
+      "label": {
+        "x": 180,
+        "y": 290,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "westgate",
+      "name": "Westgate Resort",
+      "x": 330,
+      "y": 250,
+      "lines": ["1"],
+      "label": {
+        "x": 330,
+        "y": 215,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "traffic-light-1",
+      "name": "Traffic Light #1",
+      "x": 560,
+      "y": 420,
+      "lines": ["1"],
+      "label": {
+        "x": 590,
+        "y": 420,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mcmahan-garage",
+      "name": "McMahan Parking Garage",
+      "x": 560,
+      "y": 640,
+      "lines": ["1", "3", "4"],
+      "label": {
+        "x": 575,
+        "y": 690,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "city-hall",
+      "name": "City Hall",
+      "x": 700,
+      "y": 647,
+      "lines": ["3", "4"],
+      "label": {
+        "x": 700,
+        "y": 605,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "camp-leconte",
+      "name": "Camp LeConte",
+      "x": 947,
+      "y": 520,
+      "lines": ["3", "4"],
+      "label": {
+        "x": 915,
+        "y": 500,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "community-center",
+      "name": "Community Center",
+      "x": 1100,
+      "y": 520,
+      "lines": ["3"],
+      "label": {
+        "x": 1100,
+        "y": 485,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "arts-village",
+      "name": "Arts & Crafts Village",
+      "x": 820,
+      "y": 360,
+      "lines": ["4"],
+      "label": {
+        "x": 790,
+        "y": 360,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "glades-village",
+      "name": "Glades Village",
+      "x": 900,
+      "y": 220,
+      "lines": ["4"],
+      "label": {
+        "x": 880,
+        "y": 190,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "arts-complex",
+      "name": "Mountain Arts Complex",
+      "x": 1060,
+      "y": 220,
+      "lines": ["4"],
+      "label": {
+        "x": 1060,
+        "y": 185,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sky-lift",
+      "name": "Sky Lift Park",
+      "x": 300,
+      "y": 640,
+      "lines": ["2"],
+      "label": {
+        "x": 300,
+        "y": 605,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ski-mountain-road",
+      "name": "Ski Mountain Road",
+      "x": 190,
+      "y": 780,
+      "lines": ["2"],
+      "label": {
+        "x": 220,
+        "y": 780,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "convention-center",
+      "name": "Convention Center",
+      "x": 370,
+      "y": 820,
+      "lines": ["2"],
+      "label": {
+        "x": 370,
+        "y": 855,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "park-vista",
+      "name": "Park Vista",
+      "x": 480,
+      "y": 760,
+      "lines": ["2"],
+      "label": {
+        "x": 510,
+        "y": 760,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "1": ["transit-center", "mcmahan-garage", "traffic-light-1", "westgate", "welcome-center"],
+    "2": ["transit-center", "sky-lift", "ski-mountain-road", "convention-center", "park-vista"],
+    "3": ["transit-center", "mcmahan-garage", "city-hall", "camp-leconte", "community-center"],
+    "4": [
+      "transit-center",
+      "mcmahan-garage",
+      "city-hall",
+      "arts-village",
+      "glades-village",
+      "arts-complex",
+      "camp-leconte"
+    ]
+  },
+  "stationAliases": {
+    "id:3": "transit-center",
+    "id:1": "welcome-center",
+    "id:54": "westgate",
+    "id:53": "traffic-light-1",
+    "id:55": "traffic-light-1",
+    "id:47": "mcmahan-garage",
+    "id:109": "city-hall",
+    "id:82": "camp-leconte",
+    "id:98": "community-center",
+    "id:97": "arts-village",
+    "id:99": "glades-village",
+    "id:46": "arts-complex",
+    "id:8": "sky-lift",
+    "id:13": "ski-mountain-road",
+    "id:22": "convention-center",
+    "id:89": "convention-center",
+    "id:90": "park-vista"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 240,
+      "y": 218,
+      "color": "#8000FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 250,
+      "y": 852,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 1030,
+      "y": 553,
+      "color": "#00C0FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 1095,
+      "y": 300,
+      "color": "#FFC000",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 90,
+      "maxX": 1210,
+      "minY": 150,
+      "maxY": 880
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -83.5219,
+    "refLonEast": -83.4356,
+    "refXWest": 180,
+    "refXEast": 1060,
+    "refLatNorth": 35.7514,
+    "refLatSouth": 35.7032,
+    "refYNorth": 220,
+    "refYSouth": 820
+  },
+  "stationIndex": [
+    {
+      "id": "97",
+      "schematicId": "arts-village",
+      "name": "Arts & Crafts Village",
+      "lat": 35.730743,
+      "lon": -83.466719,
+      "lines": ["4"],
+      "platformIds": ["97"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "82",
+      "schematicId": "camp-leconte",
+      "name": "Camp LeConte",
+      "lat": 35.730792,
+      "lon": -83.450349,
+      "lines": ["3", "4"],
+      "platformIds": ["82"],
+      "departureRouteIds": ["3", "4"]
+    },
+    {
+      "id": "109",
+      "schematicId": "city-hall",
+      "name": "City Hall",
+      "lat": 35.725741,
+      "lon": -83.480719,
+      "lines": ["3", "4"],
+      "platformIds": ["109"],
+      "departureRouteIds": ["3", "4"]
+    },
+    {
+      "id": "98",
+      "schematicId": "community-center",
+      "name": "Community Center",
+      "lat": 35.734993,
+      "lon": -83.446846,
+      "lines": ["3"],
+      "platformIds": ["98"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "convention-center",
+      "schematicId": "convention-center",
+      "name": "Convention Center",
+      "lat": 35.710122,
+      "lon": -83.519589,
+      "lines": ["2"],
+      "platformIds": ["22", "89"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "99",
+      "schematicId": "glades-village",
+      "name": "Glades Village",
+      "lat": 35.743432,
+      "lon": -83.455869,
+      "lines": ["4"],
+      "platformIds": ["99"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "47",
+      "schematicId": "mcmahan-garage",
+      "name": "McMahan Parking Garage",
+      "lat": 35.714164,
+      "lon": -83.510352,
+      "lines": ["1", "3", "4"],
+      "platformIds": ["47"],
+      "departureRouteIds": ["1", "3", "4"]
+    },
+    {
+      "id": "46",
+      "schematicId": "arts-complex",
+      "name": "Mountain Arts Complex",
+      "lat": 35.751363,
+      "lon": -83.43555,
+      "lines": ["4"],
+      "platformIds": ["46"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "90",
+      "schematicId": "park-vista",
+      "name": "Park Vista",
+      "lat": 35.703226,
+      "lon": -83.512806,
+      "lines": ["2"],
+      "platformIds": ["90"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "13",
+      "schematicId": "ski-mountain-road",
+      "name": "Ski Mountain Road",
+      "lat": 35.707092,
+      "lon": -83.526989,
+      "lines": ["2"],
+      "platformIds": ["13"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "8",
+      "schematicId": "sky-lift",
+      "name": "Sky Lift Park",
+      "lat": 35.712534,
+      "lon": -83.51927,
+      "lines": ["2"],
+      "platformIds": ["8"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "traffic-light-1",
+      "schematicId": "traffic-light-1",
+      "name": "Traffic Light #1",
+      "lat": 35.723506,
+      "lon": -83.509956,
+      "lines": ["1"],
+      "platformIds": ["53", "55"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "3",
+      "schematicId": "transit-center",
+      "name": "Transit Center",
+      "lat": 35.713958,
+      "lon": -83.512557,
+      "lines": ["1", "2", "3", "4"],
+      "platformIds": ["3"],
+      "departureRouteIds": ["1", "2", "3", "4"]
+    },
+    {
+      "id": "1",
+      "schematicId": "welcome-center",
+      "name": "Welcome Center",
+      "lat": 35.733184,
+      "lon": -83.521932,
+      "lines": ["1"],
+      "platformIds": ["1"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "54",
+      "schematicId": "westgate",
+      "name": "Westgate Resort",
+      "lat": 35.733003,
+      "lon": -83.519103,
+      "lines": ["1"],
+      "platformIds": ["54"],
+      "departureRouteIds": ["1"]
+    }
+  ]
+}
