@@ -124,7 +124,49 @@
       "TL-10": ["Route 8"],
       "TL-56": ["Route 9"],
       "TL-44": ["Route 10"]
-    }
+    },
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Service is provided year-round with the exception of the following Holidays: New Year's Day, Martin Luther King Jr. Day, Memorial Day, Juneteenth, July 4th, Labor Day, Thanksgiving, and Christmas Day.",
+        "url": "https://www.waco-texas.com/Departments/Transit-System/Rider-Guide"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Service is provided year-round with the exception of the following Holidays: New Year's Day, Martin Luther King Jr. Day, Memorial Day, Juneteenth, July 4th, Labor Day, Thanksgiving, and Christmas Day.",
+        "url": "https://www.waco-texas.com/Departments/Transit-System/Rider-Guide"
+      },
+      {
+        "date": "2027-01-18",
+        "text": "Service is provided year-round with the exception of the following Holidays: New Year's Day, Martin Luther King Jr. Day, Memorial Day, Juneteenth, July 4th, Labor Day, Thanksgiving, and Christmas Day.",
+        "url": "https://www.waco-texas.com/Departments/Transit-System/Rider-Guide"
+      },
+      {
+        "date": "2027-05-31",
+        "text": "Service is provided year-round with the exception of the following Holidays: New Year's Day, Martin Luther King Jr. Day, Memorial Day, Juneteenth, July 4th, Labor Day, Thanksgiving, and Christmas Day.",
+        "url": "https://www.waco-texas.com/Departments/Transit-System/Rider-Guide"
+      },
+      {
+        "date": "2027-06-19",
+        "text": "Service is provided year-round with the exception of the following Holidays: New Year's Day, Martin Luther King Jr. Day, Memorial Day, Juneteenth, July 4th, Labor Day, Thanksgiving, and Christmas Day.",
+        "url": "https://www.waco-texas.com/Departments/Transit-System/Rider-Guide"
+      },
+      {
+        "date": "2027-09-06",
+        "text": "Service is provided year-round with the exception of the following Holidays: New Year's Day, Martin Luther King Jr. Day, Memorial Day, Juneteenth, July 4th, Labor Day, Thanksgiving, and Christmas Day.",
+        "url": "https://www.waco-texas.com/Departments/Transit-System/Rider-Guide"
+      },
+      {
+        "date": "2027-11-25",
+        "text": "Service is provided year-round with the exception of the following Holidays: New Year's Day, Martin Luther King Jr. Day, Memorial Day, Juneteenth, July 4th, Labor Day, Thanksgiving, and Christmas Day.",
+        "url": "https://www.waco-texas.com/Departments/Transit-System/Rider-Guide"
+      },
+      {
+        "date": "2027-12-25",
+        "text": "Service is provided year-round with the exception of the following Holidays: New Year's Day, Martin Luther King Jr. Day, Memorial Day, Juneteenth, July 4th, Labor Day, Thanksgiving, and Christmas Day.",
+        "url": "https://www.waco-texas.com/Departments/Transit-System/Rider-Guide"
+      }
+    ]
   },
   "alerts": [
     {
