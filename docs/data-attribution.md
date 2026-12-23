@@ -254,6 +254,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | BC Transit Port Alberni | [BC Transit Port Alberni](<https://www.bctransit.com/port-alberni/>) | BC Transit Open Data Terms of Use |
 | Pottstown Area Rapid Transit | [Schedule and real-time data: Pottstown Area Rapid Transit](<https://pottstownarearapidtransit.com/>) | Published by Pottstown Area Rapid Transit through Availtec InfoPoint. No explicit open-data licence or reuse terms were found. |
 | BC Transit Powell River | [BC Transit Powell River](<https://www.bctransit.com/powell-river/>) | BC Transit Open Data Terms of Use |
+| Presidio GO Shuttle | [Presidio Trust, Presidio GO Shuttle (GTFS via GMV Syncromatics)](<https://presidio.gov/visit/getting-to-and-around-the-park/presidio-go-shuttle>) | Published for the Presidio GO Shuttle through GMV Syncromatics. No explicit open-data licence or reuse terms were found. |
 | Prince Albert Transit | [City of Prince Albert / TransitLive](<https://www.citypa.ca/parking-streets-and-transportation/transit/routes-schedules/>) | Prince Albert publishes GTFS for profit and non-profit applications. No explicit terms were found for the live TransitLive data. |
 | BC Transit Prince George | [BC Transit Prince George](<https://www.bctransit.com/prince-george/>) | BC Transit Open Data Terms of Use |
 | BC Transit Prince Rupert | [BC Transit Prince Rupert](<https://www.bctransit.com/prince-rupert/>) | BC Transit Open Data Terms of Use |
