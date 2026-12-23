@@ -74,6 +74,31 @@
     ]
   },
   {
+    "id": "gopasco-hernando-county-thebus-emeraldbeachsus19",
+    "endpoints": [
+      {
+        "agencyId": "gopasco",
+        "stationName": "Emerald Beach S & US 19",
+        "stationId": "emerald"
+      },
+      {
+        "agencyId": "hernando-county-thebus",
+        "stationName": "Emerald Blvd & US 19",
+        "stationId": "emerald"
+      }
+    ],
+    "badgeOffsets": {
+      "hernando-county-thebus": {
+        "dx": -65.05,
+        "dy": 0
+      },
+      "gopasco": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "gopasco-psta-arfarasstdodecaneseblvd",
     "endpoints": [
       {
