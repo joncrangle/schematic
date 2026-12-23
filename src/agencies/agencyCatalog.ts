@@ -244,16 +244,6 @@ import grandValleyTransitManifestRaw from "./us/co/grand-valley-transit/manifest
 import grandValleyTransitSchematicRaw from "./us/co/grand-valley-transit/schematic.json";
 import murfreesboroTransitManifestRaw from "./us/tn/murfreesboro-transit/manifest.json";
 import murfreesboroTransitSchematicRaw from "./us/tn/murfreesboro-transit/schematic.json";
-import gojoJonesboroManifestRaw from "./us/ar/gojo-jonesboro/manifest.json";
-import gojoJonesboroSchematicRaw from "./us/ar/gojo-jonesboro/schematic.json";
-import benFranklinTransitManifestRaw from "./us/wa/ben-franklin-transit/manifest.json";
-import benFranklinTransitSchematicRaw from "./us/wa/ben-franklin-transit/schematic.json";
-import startranManifestRaw from "./us/ne/startran/manifest.json";
-import startranSchematicRaw from "./us/ne/startran/schematic.json";
-import omahaMetroManifestRaw from "./us/ne/omaha-metro/manifest.json";
-import omahaMetroSchematicRaw from "./us/ne/omaha-metro/schematic.json";
-import cuTransitManifestRaw from "./us/mo/cu-transit/manifest.json";
-import cuTransitSchematicRaw from "./us/mo/cu-transit/schematic.json";
 import codiacManifestRaw from "./ca/nb/codiac/manifest.json";
 import codiacSchematicRaw from "./ca/nb/codiac/schematic.json";
 import whitecourtManifestRaw from "./ca/ab/whitecourt/manifest.json";
@@ -1529,4 +1519,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(butlerTransitAuthorityManifestRaw, butlerTransitAuthoritySchematicRaw),
   lazyDefinition(oleanAreaTransitSystemManifestRaw, oleanAreaTransitSystemSchematicRaw),
   lazyDefinition(detroitDdotManifestRaw, detroitDdotSchematicRaw),
+  lazyDefinition(murfreesboroTransitManifestRaw, murfreesboroTransitSchematicRaw),
 ];
