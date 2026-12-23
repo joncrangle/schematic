@@ -159,8 +159,8 @@
         "layout": "vertical"
       },
       "cambus": {
-        "dx": -56,
-        "dy": -56,
+        "dx": 56,
+        "dy": 56,
         "layout": "vertical"
       },
       "coralville-transit": {
@@ -223,6 +223,23 @@
         "stationName": "Ames Intermodel Facility",
         "feedStopIds": [
           "92a4fcc1-d6a2-4e07-842c-5264ef740878"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "davenport-citibus-flixbus-us-gtc",
+    "endpoints": [
+      {
+        "agencyId": "davenport-citibus",
+        "stationName": "Ground Transportation Center",
+        "stationId": "gtc"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Davenport (Ground Transportation)",
+        "feedStopIds": [
+          "f969a31c-1a36-405e-aca7-27a1386c8166"
         ]
       }
     ]
