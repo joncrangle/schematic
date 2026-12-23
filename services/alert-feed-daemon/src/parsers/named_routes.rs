@@ -10,7 +10,7 @@ type RouteNames = BTreeMap<String, Vec<String>>;
 
 static MENTION: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(
-        r"(?-u:\b)(?:(?:all|any|every|each) )?routes? #?([0-9]+[a-z]?(?: ?(?:,(?: ?(?:and|&))?|and|&|/|\+) ?[0-9]+[a-z]?)*)(?-u:\b)",
+        r"(?-u:\b)(?:(?:all|any|every|each) )?routes?:? #?([0-9]+[a-z]?(?: ?(?:,(?: ?(?:and|&))?|and|&|/|\+) ?[0-9]+[a-z]?)*)(?-u:\b)",
     )
     .unwrap()
 });

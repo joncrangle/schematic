@@ -1,6 +1,7 @@
 {
   "routeNames": { "R4": ["4"], "R5": ["5"], "R7": ["7", "Harbor Line"], "R7X": ["7X"] },
   "cases": [
+    { "title": "Routes: 4, 5", "body": "December 20 to December 26", "routes": ["R4", "R5"] },
     { "title": "Route 4 detour", "body": "Buses skip Elm St", "routes": ["R4"] },
     { "title": "Routes 4, 5 and 7X: stop closed", "body": "", "routes": ["R4", "R5", "R7X"] },
     { "title": "Routes 4/5 stop moved", "body": "", "routes": ["R4", "R5"] },
