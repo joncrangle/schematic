@@ -205,6 +205,8 @@ export async function fetchBusTimeArrivals(
             vehicleId,
             directionId: directionIds.size === 1 ? [...directionIds][0] : 0,
             directionInferred: true,
+            // The page says where each bus goes, so the first stop of a drawn line ends none of them.
+            ...(feed.format === "html" && { directionAuthoritative: true }),
             stopSequence: 0,
             // DUE remains imminent for one poll interval, without advancing on cache hits.
             predictedTime: observedAt + (due ? 30_000 : minutes * 60_000),
