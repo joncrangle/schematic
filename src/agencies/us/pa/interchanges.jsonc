@@ -4,6 +4,35 @@
 
 [
   {
+    "id": "camtran-westmoreland-transit-transitcenter",
+    "endpoints": [
+      {
+        "agencyId": "camtran",
+        "stationName": "Transit Center",
+        "stationId": "transit-center",
+        "feedStopIds": [
+          "1209",
+          "143",
+          "270",
+          "271",
+          "273",
+          "375",
+          "481",
+          "482",
+          "53",
+          "56"
+        ]
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "Transit Center",
+        "feedStopIds": [
+          "271"
+        ]
+      }
+    ]
+  },
+  {
     "id": "catabus-flixbus-us-walkerbuilding",
     "endpoints": [
       {
