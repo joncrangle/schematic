@@ -3775,6 +3775,14 @@
       },
       "tripBuckets": 1
     },
+    "westmoreland-transit": {
+      "sourceHash": "8fc505244ea23b9aef337b989c7aa9147f7ea988eae0b07da415b8f04c3f35d2",
+      "generation": "64b0f4e64d3568572f36b62df292fc66fe5c59f6e7b053f7b24a53b9533ca5e3",
+      "scope": {
+        "hash": "36d07ab371e21cc698edc2a645740bb5793076c0a74cdf972280351aea67f3f3",
+        "bytes": 15656
+      }
+    },
     "whatcom-transit": {
       "sourceHash": "1be6a789233ab6027623d0e8f87ae31b989cfbc83b366946fc9e86fcba063475",
       "generation": "674b1721650d89a01892dab1911ade9beccaea10b0667d6e476c7e23467776b5",

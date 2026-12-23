@@ -577,6 +577,51 @@
       ]
     },
     {
+      "id": "amtrak-flixbus-us-westmoreland-transit-greensburg",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationName": "Greensburg Amtrak", "feedStopIds": ["GNB"] },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Greensburg Westmoreland Transit Ctr",
+          "feedStopIds": ["04ee9ae8-6cda-4981-ab0f-71599991b8cd"]
+        },
+        {
+          "agencyId": "westmoreland-transit",
+          "stationId": "greensburg",
+          "stationName": "Greensburg Transit Center",
+          "feedStopIds": ["1"]
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-westmoreland-transit-latrobeairport",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Latrobe Arnold Palmer Reg Airport",
+          "feedStopIds": ["6b643574-bf7d-4d0d-a30c-9dfb455b2b55"]
+        },
+        {
+          "agencyId": "westmoreland-transit",
+          "stationId": "airport",
+          "stationName": "Arnold Palmer Airport",
+          "feedStopIds": ["200"]
+        }
+      ]
+    },
+    {
+      "id": "amtrak-westmoreland-transit-latrobe",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationName": "Latrobe Amtrak", "feedStopIds": ["LAB"] },
+        {
+          "agencyId": "westmoreland-transit",
+          "stationId": "latrobe",
+          "stationName": "Latrobe",
+          "feedStopIds": ["936"]
+        }
+      ]
+    },
+    {
       "id": "amtrak-flixbus-us-mmvta-pittsburgh",
       "endpoints": [
         {
@@ -595,6 +640,12 @@
           "stationId": "liberty-at-11th",
           "stationName": "Liberty at 11th (Amtrak)",
           "feedStopIds": ["2171"]
+        },
+        {
+          "agencyId": "westmoreland-transit",
+          "stationId": "pittsburgh",
+          "stationName": "Downtown Pittsburgh",
+          "feedStopIds": ["180", "526"]
         }
       ]
     },

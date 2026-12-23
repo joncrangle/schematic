@@ -1,0 +1,787 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "1",
+      "name": "1F Greensburg - Pittsburgh",
+      "color": "#BF0A30",
+      "points": [
+        {
+          "x": 150,
+          "y": 480
+        },
+        {
+          "x": 350,
+          "y": 480
+        },
+        {
+          "x": 410,
+          "y": 500
+        },
+        {
+          "x": 520,
+          "y": 640
+        },
+        {
+          "x": 820,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "2F Latrobe - Pittsburgh",
+      "color": "#002868",
+      "points": [
+        {
+          "x": 150,
+          "y": 468
+        },
+        {
+          "x": 350,
+          "y": 468
+        },
+        {
+          "x": 470,
+          "y": 420
+        },
+        {
+          "x": 820,
+          "y": 420
+        },
+        {
+          "x": 820,
+          "y": 640
+        },
+        {
+          "x": 850,
+          "y": 670
+        },
+        {
+          "x": 970,
+          "y": 670
+        },
+        {
+          "x": 1060,
+          "y": 760
+        },
+        {
+          "x": 1140,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "4 Greensburg - Oakland - Pittsburgh",
+      "color": "#E4572E",
+      "points": [
+        {
+          "x": 150,
+          "y": 492
+        },
+        {
+          "x": 172,
+          "y": 492
+        },
+        {
+          "x": 250,
+          "y": 570
+        },
+        {
+          "x": 340,
+          "y": 492
+        },
+        {
+          "x": 404,
+          "y": 512
+        },
+        {
+          "x": 508,
+          "y": 640
+        },
+        {
+          "x": 540,
+          "y": 620
+        },
+        {
+          "x": 590,
+          "y": 570
+        },
+        {
+          "x": 660,
+          "y": 570
+        },
+        {
+          "x": 750,
+          "y": 570
+        },
+        {
+          "x": 820,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "8 Greensburg - Mount Pleasant",
+      "color": "#561C8C",
+      "points": [
+        {
+          "x": 820,
+          "y": 640
+        },
+        {
+          "x": 820,
+          "y": 700
+        },
+        {
+          "x": 750,
+          "y": 770
+        },
+        {
+          "x": 790,
+          "y": 810
+        },
+        {
+          "x": 790,
+          "y": 940
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "9 Greensburg - Latrobe",
+      "color": "#0077B6",
+      "points": [
+        {
+          "x": 820,
+          "y": 640
+        },
+        {
+          "x": 1080,
+          "y": 640
+        },
+        {
+          "x": 1140,
+          "y": 580
+        },
+        {
+          "x": 1220,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "12 New Kensington - Greensburg",
+      "color": "#009E07",
+      "points": [
+        {
+          "x": 540,
+          "y": 200
+        },
+        {
+          "x": 600,
+          "y": 200
+        },
+        {
+          "x": 700,
+          "y": 300
+        },
+        {
+          "x": 808,
+          "y": 408
+        },
+        {
+          "x": 808,
+          "y": 640
+        },
+        {
+          "x": 820,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "14 Lower Burrell - Pittsburgh Mills",
+      "color": "#8D6E00",
+      "points": [
+        {
+          "x": 660,
+          "y": 110
+        },
+        {
+          "x": 630,
+          "y": 110
+        },
+        {
+          "x": 540,
+          "y": 200
+        },
+        {
+          "x": 420,
+          "y": 200
+        },
+        {
+          "x": 380,
+          "y": 160
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "pittsburgh",
+      "name": "Downtown Pittsburgh",
+      "x": 150,
+      "y": 480,
+      "lines": ["1", "2", "4"],
+      "label": {
+        "x": 130,
+        "y": 486,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "oakland",
+      "name": "Oakland (Forbes & Bouquet)",
+      "x": 250,
+      "y": 570,
+      "lines": ["4"],
+      "label": {
+        "x": 250,
+        "y": 600,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilkinsburg",
+      "name": "Wilkinsburg (Ross & Wood)",
+      "x": 350,
+      "y": 480,
+      "lines": ["1", "2", "4"],
+      "label": {
+        "x": 366,
+        "y": 450,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "irwin",
+      "name": "Irwin",
+      "x": 520,
+      "y": 640,
+      "lines": ["1", "4"],
+      "label": {
+        "x": 514,
+        "y": 684,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "jeannette",
+      "name": "Jeannette",
+      "x": 660,
+      "y": 570,
+      "lines": ["4"],
+      "label": {
+        "x": 660,
+        "y": 546,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "greensburg",
+      "name": "Greensburg Transit Center",
+      "x": 820,
+      "y": 640,
+      "lines": ["1", "2", "4", "8", "9", "12"],
+      "label": {
+        "x": 798,
+        "y": 684,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "murrysville",
+      "name": "Murrysville",
+      "x": 660,
+      "y": 420,
+      "lines": ["2"],
+      "label": {
+        "x": 660,
+        "y": 398,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "delmont",
+      "name": "Delmont",
+      "x": 820,
+      "y": 420,
+      "lines": ["2", "12"],
+      "label": {
+        "x": 842,
+        "y": 412,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "penn-state",
+      "name": "Penn State New Kensington",
+      "x": 700,
+      "y": 300,
+      "lines": ["12"],
+      "label": {
+        "x": 722,
+        "y": 296,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "new-kensington",
+      "name": "New Kensington",
+      "x": 540,
+      "y": 200,
+      "lines": ["12", "14"],
+      "label": {
+        "x": 526,
+        "y": 176,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lower-burrell",
+      "name": "Lower Burrell",
+      "x": 660,
+      "y": 110,
+      "lines": ["14"],
+      "label": {
+        "x": 680,
+        "y": 114,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pittsburgh-mills",
+      "name": "Pittsburgh Mills",
+      "x": 380,
+      "y": 160,
+      "lines": ["14"],
+      "label": {
+        "x": 360,
+        "y": 164,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "westmoreland-mall",
+      "name": "Westmoreland Mall",
+      "x": 940,
+      "y": 640,
+      "lines": ["9"],
+      "label": {
+        "x": 948,
+        "y": 616,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "latrobe",
+      "name": "Latrobe",
+      "x": 1140,
+      "y": 580,
+      "lines": ["9"],
+      "label": {
+        "x": 1140,
+        "y": 554,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mountain-laurel",
+      "name": "Mountain Laurel Plaza",
+      "x": 1220,
+      "y": 660,
+      "lines": ["9"],
+      "label": {
+        "x": 1220,
+        "y": 696,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "airport",
+      "name": "Arnold Palmer Airport",
+      "x": 1140,
+      "y": 760,
+      "lines": ["2"],
+      "label": {
+        "x": 1140,
+        "y": 796,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "youngwood",
+      "name": "Youngwood",
+      "x": 750,
+      "y": 770,
+      "lines": ["8"],
+      "label": {
+        "x": 730,
+        "y": 776,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "wccc",
+      "name": "Westmoreland College",
+      "x": 790,
+      "y": 850,
+      "lines": ["8"],
+      "label": {
+        "x": 810,
+        "y": 856,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mount-pleasant",
+      "name": "Mount Pleasant (Countryside Plaza)",
+      "x": 790,
+      "y": 940,
+      "lines": ["8"],
+      "label": {
+        "x": 790,
+        "y": 976,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["pittsburgh", "wilkinsburg", "irwin", "greensburg"],
+    "2": ["pittsburgh", "wilkinsburg", "murrysville", "delmont", "greensburg", "airport"],
+    "4": ["pittsburgh", "oakland", "wilkinsburg", "irwin", "jeannette", "greensburg"],
+    "8": ["greensburg", "youngwood", "wccc", "mount-pleasant"],
+    "9": ["greensburg", "westmoreland-mall", "latrobe", "mountain-laurel"],
+    "12": ["new-kensington", "penn-state", "delmont", "greensburg"],
+    "14": ["lower-burrell", "new-kensington", "pittsburgh-mills"]
+  },
+  "stationAliases": {
+    "id:15287": "pittsburgh",
+    "id:7874": "pittsburgh",
+    "id:5564": "pittsburgh",
+    "id:526": "pittsburgh",
+    "id:180": "pittsburgh",
+    "id:30": "oakland",
+    "id:17677": "wilkinsburg",
+    "id:145": "irwin",
+    "id:542": "jeannette",
+    "id:1": "greensburg",
+    "id:280": "murrysville",
+    "id:279": "murrysville",
+    "id:5100": "delmont",
+    "id:283": "delmont",
+    "id:1402": "penn-state",
+    "id:1412": "penn-state",
+    "id:12658": "new-kensington",
+    "id:1495": "lower-burrell",
+    "id:60019": "lower-burrell",
+    "id:1411": "pittsburgh-mills",
+    "id:5": "westmoreland-mall",
+    "id:2": "westmoreland-mall",
+    "id:217": "westmoreland-mall",
+    "id:6": "westmoreland-mall",
+    "id:936": "latrobe",
+    "id:903": "mountain-laurel",
+    "id:200": "airport",
+    "id:20000": "airport",
+    "id:840": "youngwood",
+    "id:8005": "wccc",
+    "id:8004": "wccc",
+    "id:8007": "wccc",
+    "id:300": "mount-pleasant"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1F",
+      "x": 268,
+      "y": 510,
+      "color": "#BF0A30",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2F",
+      "x": 530,
+      "y": 392,
+      "color": "#002868",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 196,
+      "y": 556,
+      "color": "#E4572E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 750,
+      "y": 895,
+      "color": "#561C8C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 1030,
+      "y": 610,
+      "color": "#0077B6",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 652,
+      "y": 226,
+      "color": "#009E07",
+      "textColor": "#000000"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 462,
+      "y": 226,
+      "color": "#8D6E00",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 30,
+      "maxX": 1340,
+      "minY": 40,
+      "maxY": 1080
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -80.005,
+    "refLonEast": -79.24,
+    "refXWest": 150,
+    "refXEast": 1300,
+    "refLatNorth": 40.59,
+    "refLatSouth": 40.127,
+    "refYNorth": 110,
+    "refYSouth": 980
+  },
+  "stationIndex": [
+    {
+      "id": "airport",
+      "schematicId": "airport",
+      "name": "Arnold Palmer Airport",
+      "lat": 40.27278,
+      "lon": -79.405506,
+      "lines": ["2"],
+      "platformIds": ["200", "20000"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "delmont",
+      "schematicId": "delmont",
+      "name": "Delmont",
+      "lat": 40.410506,
+      "lon": -79.572,
+      "lines": ["12", "2"],
+      "platformIds": ["283", "5100"],
+      "departureRouteIds": ["12", "2"]
+    },
+    {
+      "id": "pittsburgh",
+      "schematicId": "pittsburgh",
+      "name": "Downtown Pittsburgh",
+      "lat": 40.443294,
+      "lon": -79.994327,
+      "lines": ["1", "2", "4"],
+      "platformIds": ["15287", "180", "526", "5564", "7874"],
+      "departureRouteIds": ["1", "144", "2", "3", "4"]
+    },
+    {
+      "id": "1",
+      "schematicId": "greensburg",
+      "name": "Greensburg Transit Center",
+      "lat": 40.302718,
+      "lon": -79.547159,
+      "lines": ["1", "12", "2", "4", "8", "9"],
+      "platformIds": ["1"],
+      "departureRouteIds": ["1", "11", "12", "16", "2", "4", "5", "6", "8", "9"]
+    },
+    {
+      "id": "145",
+      "schematicId": "irwin",
+      "name": "Irwin",
+      "lat": 40.328559,
+      "lon": -79.710146,
+      "lines": ["1", "4"],
+      "platformIds": ["145"],
+      "departureRouteIds": ["1", "4"]
+    },
+    {
+      "id": "542",
+      "schematicId": "jeannette",
+      "name": "Jeannette",
+      "lat": 40.328468,
+      "lon": -79.620155,
+      "lines": ["4"],
+      "platformIds": ["542"],
+      "departureRouteIds": ["4", "5", "6"]
+    },
+    {
+      "id": "936",
+      "schematicId": "latrobe",
+      "name": "Latrobe",
+      "lat": 40.317029,
+      "lon": -79.385297,
+      "lines": ["9"],
+      "platformIds": ["936"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "lower-burrell",
+      "schematicId": "lower-burrell",
+      "name": "Lower Burrell",
+      "lat": 40.582122,
+      "lon": -79.705117,
+      "lines": ["14"],
+      "platformIds": ["1495", "60019"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "300",
+      "schematicId": "mount-pleasant",
+      "name": "Mount Pleasant (Countryside Plaza)",
+      "lat": 40.127298,
+      "lon": -79.550471,
+      "lines": ["8"],
+      "platformIds": ["300"],
+      "departureRouteIds": ["16", "17", "3", "8"]
+    },
+    {
+      "id": "903",
+      "schematicId": "mountain-laurel",
+      "name": "Mountain Laurel Plaza",
+      "lat": 40.283369,
+      "lon": -79.390688,
+      "lines": ["9"],
+      "platformIds": ["903"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "murrysville",
+      "schematicId": "murrysville",
+      "name": "Murrysville",
+      "lat": 40.427991,
+      "lon": -79.684323,
+      "lines": ["2"],
+      "platformIds": ["279", "280"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "12658",
+      "schematicId": "new-kensington",
+      "name": "New Kensington",
+      "lat": 40.564103,
+      "lon": -79.766068,
+      "lines": ["12", "14"],
+      "platformIds": ["12658"],
+      "departureRouteIds": ["12", "14"]
+    },
+    {
+      "id": "30",
+      "schematicId": "oakland",
+      "name": "Oakland (Forbes & Bouquet)",
+      "lat": 40.442177,
+      "lon": -79.955995,
+      "lines": ["4"],
+      "platformIds": ["30"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "penn-state",
+      "schematicId": "penn-state",
+      "name": "Penn State New Kensington",
+      "lat": 40.552321,
+      "lon": -79.696818,
+      "lines": ["12"],
+      "platformIds": ["1402", "1412"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "1411",
+      "schematicId": "pittsburgh-mills",
+      "name": "Pittsburgh Mills",
+      "lat": 40.564682,
+      "lon": -79.803414,
+      "lines": ["14"],
+      "platformIds": ["1411"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "wccc",
+      "schematicId": "wccc",
+      "name": "Westmoreland College",
+      "lat": 40.230907,
+      "lon": -79.569843,
+      "lines": ["8"],
+      "platformIds": ["8004", "8005", "8007"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "westmoreland-mall",
+      "schematicId": "westmoreland-mall",
+      "name": "Westmoreland Mall",
+      "lat": 40.29942,
+      "lon": -79.508755,
+      "lines": ["9"],
+      "platformIds": ["2", "217", "5", "6"],
+      "departureRouteIds": ["11", "2", "9"]
+    },
+    {
+      "id": "17677",
+      "schematicId": "wilkinsburg",
+      "name": "Wilkinsburg (Ross & Wood)",
+      "lat": 40.442457,
+      "lon": -79.884106,
+      "lines": ["1", "2", "4"],
+      "platformIds": ["17677"],
+      "departureRouteIds": ["1", "2", "3", "4"]
+    },
+    {
+      "id": "840",
+      "schematicId": "youngwood",
+      "name": "Youngwood",
+      "lat": 40.239926,
+      "lon": -79.57819,
+      "lines": ["8"],
+      "platformIds": ["840"],
+      "departureRouteIds": ["8"]
+    }
+  ]
+}
