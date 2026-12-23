@@ -114,6 +114,8 @@ export interface GenericStationsSourceOptions extends RouteNameSource {
    * behaves exactly as before.
    */
   readonly lineSequences?: Readonly<Record<string, readonly string[]>>;
+  /** Lines drawn as a ring, which never double back along their own path. */
+  readonly ringLineIds?: ReadonlySet<string>;
   readonly getSecret?: (name: string) => string | undefined;
   readonly devProxyOrigin?: string;
   readonly routeInterpretation?: RouteInterpretationConfig;
@@ -1866,7 +1868,14 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         headsign || label || scheduledDestination
           ? ""
           : scheduledHeadsignDirection(terminal?.headsign, targetRouteId);
-      const loops = isUnsignedLoop(terminal) || (!terminal && isAddedLoop(prediction, station));
+      const loops =
+        isUnsignedLoop(terminal) ||
+        rawDirection === "loop" ||
+        (!terminal &&
+          (isAddedLoop(prediction, station) ||
+            (prediction.runsWholeLine === true &&
+              predLineId !== undefined &&
+              opts.ringLineIds?.has(predLineId) === true)));
       const number = routeNumber(prediction.routeId);
       const key = JSON.stringify([
         predLineId,

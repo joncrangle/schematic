@@ -189,11 +189,14 @@ function decodeTripUpdate(
     rawDirection === "west";
   const directionInferred = directionId === undefined && !hasEntityDirection;
 
+  // A feed with its own direction enum also numbers trips its own way and lists each to its end.
+  const listsOwnTrips = options.tripDirectionExtension !== undefined;
   // One listed call may be only the next stop, so it can't show where the trip ends.
   const servedIndexes = stopUpdates.flatMap((stop, index) =>
     stop.relationship === "SKIPPED" ? [] : [index],
   );
-  const endIndex = descriptor.added && servedIndexes.length > 1 ? servedIndexes.at(-1)! : -1;
+  const endIndex =
+    (descriptor.added || listsOwnTrips) && servedIndexes.length > 1 ? servedIndexes.at(-1)! : -1;
   const endStopId = stopUpdates[endIndex]?.stopId;
 
   for (const [index, stop] of stopUpdates.entries()) {
@@ -207,7 +210,7 @@ function decodeTripUpdate(
       continue;
     arrivals.push({
       tripId: normalizedTripId,
-      ...staticTripField(normalizedTripId, options),
+      ...(listsOwnTrips ? { staticTripId: null } : staticTripField(normalizedTripId, options)),
       routeId: normalizedRouteId,
       directionId: resolvedDirectionId,
       stopSequence: stop.stopSequence || (complete ? index + 1 : 0),

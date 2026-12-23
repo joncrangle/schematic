@@ -1,3 +1,5 @@
+import { directionLabelFor } from "~/domain/surface/direction";
+import { normalizeCardinalDirection } from "~/domain/surface/direction/cardinal";
 import { inferVehicleDirectionFromTopology } from "~/domain/surface/topologyDirection";
 import * as Effect from "effect/Effect";
 import type { SourceAgencyScope, SourceAgencyScopeLookup } from "~/domain/surface/boarding";
@@ -52,7 +54,22 @@ const mapping = {
   terminalField: "isLastPoint",
   tripIdField: "tripPointId",
   directionField: "directionName",
+  headsignField: "destination",
 };
+/** Sorts a site's free-text direction name into a direction, a loop or the place it names. */
+function readDirection(directionName: unknown, routeName: unknown) {
+  const name = text(directionName);
+  const bound = /^(in|out)\s*bound$/iu.exec(name)?.[1];
+  if (bound) return { directionName: `${bound}bound` };
+  if (/^(?:regular\s+)?loop$/iu.test(name)) return { directionName: "loop" };
+  // A bilingual site repeats the word, as in "North / Nord".
+  const [compass, ...others] = new Set(name.split("/").map(normalizeCardinalDirection));
+  if (compass && others.length === 0) return { directionName: compass };
+  if (directionLabelFor(name)) return { directionName: name };
+  const isPlace =
+    /\p{L}{2}/u.test(name) && !text(routeName).toLowerCase().startsWith(name.toLowerCase());
+  return { directionName: undefined, ...(isPlace ? { destination: name } : {}) };
+}
 /** Decodes a stop board row by row, so one unreadable departure costs only itself. */
 function readBoard(payload: unknown, stopId: string) {
   const board = record(payload);
@@ -62,7 +79,14 @@ function readBoard(payload: unknown, stopId: string) {
     rows(board.routeStopSchedules).flatMap((route) => {
       const times = (route as { stopTimes?: unknown } | null)?.stopTimes;
       return Array.isArray(times)
-        ? times.map((time: unknown) => ({ ...record(route), stopTimes: [time] }))
+        ? times.map((time: unknown) => {
+            const row = record(route);
+            return {
+              ...row,
+              ...readDirection(row.directionName, row.routeName),
+              stopTimes: [time],
+            };
+          })
         : [route];
     }),
     (row) => {

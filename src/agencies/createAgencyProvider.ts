@@ -111,6 +111,19 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
       })
       .map((line) => line.id),
   );
+  // A line drawn out and back also closes, but a rider there still has two ways to go.
+  const ringLineIds = new Set(
+    schematic?.lines
+      .filter(
+        ({ id, points }) =>
+          circuitLineIds.has(id) &&
+          points.some(({ x, y }, index) => {
+            const mirrored = points.at(-1 - index)!;
+            return x !== mirrored.x || y !== mirrored.y;
+          }),
+      )
+      .map((line) => line.id),
+  );
   const terminusSequences = schematic?.sequences
     ? Object.fromEntries(
         Object.entries(schematic.sequences).filter(([lineId]) => !circuitLineIds.has(lineId)),
@@ -292,6 +305,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                       livePredictions: service.livePredictions,
                       lineMetadata: schematic?.lines,
                       lineSequences: terminusSequences,
+                      ringLineIds,
                       getSecret: ctx.getSecret,
                       devProxyOrigin: ctx.devProxyOrigin,
                       routeInterpretation: manifest.routeInterpretation,

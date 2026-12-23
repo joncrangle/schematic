@@ -154,6 +154,7 @@ export async function fetchTranslocArrivals(
       vehicleId: String(vehicleId),
       directionId: 0,
       directionInferred: true,
+      runsWholeLine: true,
       stopSequence: 0,
       predictedTime,
       delaySeconds: 0,

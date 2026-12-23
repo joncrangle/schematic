@@ -327,7 +327,9 @@ always applies without this option.
 when the standard `direction_id` is absent. Declare `fieldNumber`,
 `directionFieldNumber`, and `values` mapping wire enums to GTFS directions 0/1.
 Standard directions take precedence; an unknown enum stays inferred. The bulk
-and station departure decoders share the mapping.
+and station departure decoders share the mapping. Station boards also read such
+a feed's trips as absent from the timetable and name each by its last listed call,
+so confirm that every trip lists its remaining calls to the end.
 
 **Modified trips.** Core accepts `modified_trip.affected_trip_id` when the
 ordinary `trip_id` is absent, and fills a missing `route_id` from seeded trip
@@ -760,6 +762,11 @@ be hours ahead of its own server clock. Departure epochs are UTC instants.
 A failed optional vehicle poll keeps departures visible as a partial result.
 An unreadable departure row or time costs only itself and marks the read partial;
 a board where nothing can be read fails.
+
+The rows state no direction. TransLoc runs each route as one repeating pattern, and
+its GTFS often leaves off the return to the first stop, so the last listed stop is
+not a destination. A line drawn as a ring reads "Loop"; one drawn out and back stays
+unlabelled. Draw a route closed only when its shape is a real circuit.
 
 ## ETA SPOT rider service
 
