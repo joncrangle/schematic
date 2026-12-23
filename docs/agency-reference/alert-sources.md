@@ -2227,6 +2227,20 @@ inside a longer period. A row that can't be read leaves the read partial, a list
 with no readable row fails, and an empty list is quiet. The daemon has the same
 parser.
 
+## OpenTripPlanner subway alerts
+
+The `opentripplanner-subway-alerts` JSON parser reads an OpenTripPlanner GraphQL
+`alerts` query, posted with `method: "POST"` and a `body` holding the `query`. It
+is for a subway operator whose planner also carries its buses: a row is kept when
+one of its entities is a subway route or station, or when it names none. The
+query must ask for `id`, `alertHeaderText`, `alertDescriptionText`,
+`alertEffect`, `effectiveStartDate`, `effectiveEndDate` and `entities` with
+`__typename`, `gtfsId`, `name`, `shortName`, `mode` and `vehicleMode`. A named
+route covers the line, so declare a `routeLineMap` where its short names differ
+from the static ones. Alerts naming only stations stay on those stations. GraphQL
+errors fail the read, and a row that can't be read leaves it partial. The daemon
+has the same parser.
+
 ## Incident messages and component notices
 
 `everbridge-messages` reads timestamped incident arrays with `ebid`,

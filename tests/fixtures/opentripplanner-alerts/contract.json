@@ -1,0 +1,109 @@
+{
+  "input": {
+    "data": {
+      "alerts": [
+        {
+          "id": "line",
+          "alertHeaderText": "Alert line",
+          "alertDescriptionText": "Trains are short-turning.",
+          "alertEffect": "UNKNOWN_EFFECT",
+          "effectiveStartDate": 1798002000,
+          "effectiveEndDate": null,
+          "entities": [
+            {
+              "__typename": "Stop",
+              "gtfsId": "SAMPLE:100",
+              "name": "Central",
+              "vehicleMode": "SUBWAY"
+            },
+            {
+              "__typename": "Route",
+              "gtfsId": "SAMPLE:1",
+              "shortName": "Green",
+              "mode": "SUBWAY"
+            }
+          ]
+        },
+        {
+          "id": "lift",
+          "alertHeaderText": "Alert lift",
+          "alertDescriptionText": "Trains are short-turning.",
+          "alertEffect": "ACCESSIBILITY_ISSUE",
+          "effectiveStartDate": 1798002000,
+          "effectiveEndDate": 1798005600,
+          "entities": [
+            {
+              "__typename": "Stop",
+              "gtfsId": "SAMPLE:100",
+              "name": "Central",
+              "vehicleMode": "SUBWAY"
+            }
+          ]
+        },
+        {
+          "id": "bus",
+          "alertHeaderText": "Alert bus",
+          "alertDescriptionText": "Trains are short-turning.",
+          "alertEffect": "UNKNOWN_EFFECT",
+          "effectiveStartDate": 1798002000,
+          "effectiveEndDate": null,
+          "entities": [
+            {
+              "__typename": "Route",
+              "gtfsId": "SAMPLE:2",
+              "shortName": "2",
+              "mode": "BUS"
+            }
+          ]
+        },
+        {
+          "id": "blank",
+          "alertHeaderText": "Alert blank",
+          "alertDescriptionText": " ",
+          "alertEffect": "UNKNOWN_EFFECT",
+          "effectiveStartDate": 1798002000,
+          "effectiveEndDate": null,
+          "entities": []
+        }
+      ]
+    }
+  },
+  "output": {
+    "partial": true,
+    "alerts": [
+      {
+        "description": "Trains are short-turning.",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "start_time": "2026-12-23T05:00:00.000Z",
+        "id": "line",
+        "title": "Alert line",
+        "routes": [
+          "Green"
+        ],
+        "stops": [
+          "Central"
+        ],
+        "stopScoped": false
+      },
+      {
+        "description": "Trains are short-turning.",
+        "category": "accessibility",
+        "effect": "ACCESSIBILITY_ISSUE",
+        "start_time": "2026-12-23T05:00:00.000Z",
+        "id": "lift",
+        "title": "Alert lift",
+        "expires_at": "2026-12-23T06:00:00.000Z",
+        "stops": [
+          "Central"
+        ],
+        "targets": [
+          {
+            "stopId": "100"
+          }
+        ],
+        "stopScoped": true
+      }
+    ]
+  }
+}
