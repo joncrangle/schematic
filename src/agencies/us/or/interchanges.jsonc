@@ -858,5 +858,40 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "sandy-area-metro-wilsonville-smart-clackamastowncenter-1acf1112bb61",
+    "endpoints": [
+      {
+        "agencyId": "sandy-area-metro",
+        "stationName": "Clackamas Town Center Parking Garage",
+        "feedStopIds": [
+          "160646"
+        ]
+      },
+      {
+        "agencyId": "wilsonville-smart",
+        "stationName": "Clackamas Town Center",
+        "stationId": "clackamas-town-center"
+      }
+    ]
+  },
+  {
+    "id": "sandy-area-metro-wilsonville-smart-clackamastowncenter-fd86f7499d98",
+    "endpoints": [
+      {
+        "agencyId": "sandy-area-metro",
+        "stationName": "Clackamas Town Center",
+        "stationId": "clackamas-town-center"
+      },
+      {
+        "agencyId": "wilsonville-smart",
+        "stationName": "Clackamas Town Center Mall",
+        "feedStopIds": [
+          "11867319",
+          "12069096"
+        ]
+      }
+    ]
   }
 ]
