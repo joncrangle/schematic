@@ -2287,6 +2287,16 @@
         ]
       },
       {
+        "agencyId": "butler-transit-authority",
+        "stationName": "Penn Station & Steel Tower",
+        "stationId": "penn-station",
+        "feedStopIds": [
+          "524",
+          "525",
+          "526"
+        ]
+      },
+      {
         "agencyId": "new-castle-area-transit",
         "stationName": "Pittsburgh Penn Station",
         "stationId": "penn-station"
@@ -2295,7 +2305,8 @@
     "badgeOffsets": {
       "flixbus-us": {
         "dx": 0,
-        "dy": -36
+        "dy": -92,
+        "layout": "vertical"
       },
       "mmvta": {
         "dx": 0,
@@ -2303,21 +2314,25 @@
       },
       "westmoreland-transit": {
         "dx": 0,
-        "dy": -80,
+        "dy": -92,
         "layout": "vertical"
       },
       "beaver-county-transit": {
-        "dx": -28,
-        "dy": -28
+        "dx": -84,
+        "dy": 0,
+        "layout": "vertical"
       },
       "new-castle-area-transit": {
-        "dx": 84,
-        "dy": -28,
-        "layout": "vertical"
+        "dx": 0,
+        "dy": 28
       },
       "pittsburgh-regional-transit": {
         "dx": 0,
         "dy": -28
+      },
+      "butler-transit-authority": {
+        "dx": 0,
+        "dy": 44
       }
     }
   },
