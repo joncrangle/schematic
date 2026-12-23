@@ -622,6 +622,8 @@ import rtdDenverManifestRaw from "./us/co/rtd-denver/manifest.json";
 import rtdDenverSchematicRaw from "./us/co/rtd-denver/schematic.json";
 import bustangSouthLineManifestRaw from "./us/co/bustang-south-line/manifest.json";
 import bustangSouthLineSchematicRaw from "./us/co/bustang-south-line/schematic.json";
+import lovelandTransitManifestRaw from "./us/co/loveland-transit/manifest.json";
+import lovelandTransitSchematicRaw from "./us/co/loveland-transit/schematic.json";
 import vermontTranslinesManifestRaw from "./us/vt/vermont-translines/manifest.json";
 import vermontTranslinesSchematicRaw from "./us/vt/vermont-translines/schematic.json";
 import lorainCountyTransitManifestRaw from "./us/oh/lorain-county-transit/manifest.json";
@@ -1274,6 +1276,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(davenportCitibusManifestRaw, davenportCitibusSchematicRaw),
   lazyDefinition(bettendorfTransitManifestRaw, bettendorfTransitSchematicRaw),
   lazyDefinition(transfortManifestRaw, transfortSchematicRaw),
+  lazyDefinition(lovelandTransitManifestRaw, lovelandTransitSchematicRaw),
   lazyDefinition(bloomingtonTransitManifestRaw, bloomingtonTransitSchematicRaw),
   lazyDefinition(valleyRegionalTransitManifestRaw, valleyRegionalTransitSchematicRaw),
   lazyDefinition(wausauMetroRideManifestRaw, wausauMetroRideSchematicRaw),
