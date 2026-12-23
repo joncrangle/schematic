@@ -1988,6 +1988,8 @@ function withManifestClosure(
   options: InterpretSnapshotOptions,
   stationCandidates: readonly StationTextCandidate[],
 ): readonly GenericAlert[] {
+  // No report of the whole agency stands in for a closure of some routes.
+  if (closure.alert.routeIds) return [...alerts, closure.alert];
   // Only an alert riders see as a severe closure of the whole network may stand in for it.
   const reports = (alert: GenericAlert) => {
     if (!statesClosure(alert, closure, timeZone, options.manifest)) return false;
