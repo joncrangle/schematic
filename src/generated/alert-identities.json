@@ -3427,6 +3427,17 @@
       },
       "tripBuckets": 1
     },
+    "valley-transit-appleton": {
+      "sourceHash": "cf0feba4cf5301ef33695a1b403d5730c2a6e4480d2ac08a7efa918f130640a6",
+      "generation": "90ad7789641fcdb05bf6a4ae21b6f25e408a8096dae318772cc039c69e26670e",
+      "trips": {
+        "0": {
+          "hash": "142acef7412108fdfab67c20514f2d5f93145458a894cbdfb0fd9938aab2b14c",
+          "bytes": 4988
+        }
+      },
+      "tripBuckets": 1
+    },
     "victor-valley-transit": {
       "sourceHash": "b2cf3a0b537609e8abc4e7a314084d0a7a14982f4a5737f46054b19df4cbd700",
       "generation": "858fa9890826bcfd503a794573d513c626b1098d78ce6d8ed082cd9c8a699693",
