@@ -1,0 +1,569 @@
+{
+  "viewBoxWidth": 1320,
+  "viewBoxHeight": 880,
+  "lines": [
+    {
+      "id": "4685",
+      "name": "Red Route",
+      "color": "#D62728",
+      "points": [
+        {
+          "x": 460,
+          "y": 160
+        },
+        {
+          "x": 740,
+          "y": 440
+        },
+        {
+          "x": 780,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "4618",
+      "name": "Green Route",
+      "color": "#2CA02C",
+      "points": [
+        {
+          "x": 540,
+          "y": 790
+        },
+        {
+          "x": 540,
+          "y": 680
+        },
+        {
+          "x": 780,
+          "y": 440
+        },
+        {
+          "x": 840,
+          "y": 500
+        },
+        {
+          "x": 1020,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "4683",
+      "name": "Purple Route",
+      "color": "#756BB1",
+      "points": [
+        {
+          "x": 780,
+          "y": 440
+        },
+        {
+          "x": 820,
+          "y": 440
+        },
+        {
+          "x": 920,
+          "y": 340
+        },
+        {
+          "x": 920,
+          "y": 280
+        },
+        {
+          "x": 840,
+          "y": 200
+        },
+        {
+          "x": 780,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "4684",
+      "name": "Gold Route",
+      "color": "#E7BA52",
+      "points": [
+        {
+          "x": 780,
+          "y": 440
+        },
+        {
+          "x": 780,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "4682",
+      "name": "Blue Route",
+      "color": "#1F77B4",
+      "points": [
+        {
+          "x": 780,
+          "y": 200
+        },
+        {
+          "x": 880,
+          "y": 100
+        },
+        {
+          "x": 1200,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "8029",
+      "name": "White Route",
+      "color": "#000000",
+      "points": [
+        {
+          "x": 660,
+          "y": 560
+        },
+        {
+          "x": 540,
+          "y": 680
+        },
+        {
+          "x": 360,
+          "y": 680
+        },
+        {
+          "x": 310,
+          "y": 730
+        },
+        {
+          "x": 360,
+          "y": 780
+        },
+        {
+          "x": 440,
+          "y": 780
+        },
+        {
+          "x": 540,
+          "y": 680
+        },
+        {
+          "x": 660,
+          "y": 560
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "big-transfer",
+      "name": "BIG Transfer Center",
+      "x": 780,
+      "y": 440,
+      "lines": ["4685", "4618", "4683", "4684"],
+      "label": {
+        "x": 835,
+        "y": 465,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "crossroads-mall",
+      "name": "Crossroads Mall",
+      "x": 780,
+      "y": 200,
+      "lines": ["4683", "4684", "4682"],
+      "label": {
+        "x": 750,
+        "y": 205,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "beckley-arh",
+      "name": "Beckley ARH",
+      "x": 920,
+      "y": 340,
+      "lines": ["4683"],
+      "label": {
+        "x": 950,
+        "y": 348,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "raleigh-general",
+      "name": "Raleigh General Hospital",
+      "x": 600,
+      "y": 300,
+      "lines": ["4685"],
+      "label": {
+        "x": 572,
+        "y": 312,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "beckley-west",
+      "name": "Beckley West",
+      "x": 460,
+      "y": 160,
+      "lines": ["4685"],
+      "terminal": true,
+      "label": {
+        "x": 432,
+        "y": 152,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "oak-hill",
+      "name": "Plateau Medical Center",
+      "x": 960,
+      "y": 100,
+      "lines": ["4682"],
+      "label": {
+        "x": 960,
+        "y": 68,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fayetteville",
+      "name": "Fayetteville Walmart",
+      "x": 1080,
+      "y": 100,
+      "lines": ["4682"],
+      "label": {
+        "x": 1080,
+        "y": 142,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "exxon-turnaround",
+      "name": "Exxon Turnaround",
+      "x": 1200,
+      "y": 100,
+      "lines": ["4682"],
+      "terminal": true,
+      "label": {
+        "x": 1200,
+        "y": 68,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart-crab-orchard",
+      "name": "Walmart Crab Orchard",
+      "x": 660,
+      "y": 560,
+      "lines": ["4618", "8029"],
+      "label": {
+        "x": 630,
+        "y": 556,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lester-square",
+      "name": "Lester Square",
+      "x": 540,
+      "y": 680,
+      "lines": ["4618", "8029"],
+      "label": {
+        "x": 570,
+        "y": 692,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sophia",
+      "name": "Leona Drive Sophia",
+      "x": 540,
+      "y": 790,
+      "lines": ["4618"],
+      "terminal": true,
+      "label": {
+        "x": 570,
+        "y": 798,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kroger-beaver",
+      "name": "Kroger Beaver",
+      "x": 1020,
+      "y": 500,
+      "lines": ["4618"],
+      "terminal": true,
+      "label": {
+        "x": 1020,
+        "y": 544,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wyoming-courthouse",
+      "name": "Wyoming County Courthouse",
+      "x": 310,
+      "y": 730,
+      "lines": ["8029"],
+      "label": {
+        "x": 310,
+        "y": 648,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mullens-iga",
+      "name": "IGA Mullens",
+      "x": 440,
+      "y": 780,
+      "lines": ["8029"],
+      "label": {
+        "x": 420,
+        "y": 825,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "4685": ["beckley-west", "raleigh-general", "big-transfer"],
+    "4618": ["sophia", "lester-square", "walmart-crab-orchard", "big-transfer", "kroger-beaver"],
+    "4683": ["big-transfer", "beckley-arh", "crossroads-mall"],
+    "4684": ["big-transfer", "crossroads-mall"],
+    "4682": ["crossroads-mall", "oak-hill", "fayetteville", "exxon-turnaround"],
+    "8029": ["walmart-crab-orchard", "lester-square", "wyoming-courthouse", "mullens-iga"]
+  },
+  "stationAliases": {
+    "id:134608": "big-transfer",
+    "id:135256": "big-transfer",
+    "id:134631": "crossroads-mall",
+    "id:135533": "crossroads-mall",
+    "id:134627": "beckley-arh",
+    "id:134609": "raleigh-general",
+    "id:237120": "beckley-west",
+    "id:134641": "oak-hill",
+    "id:134646": "fayetteville",
+    "id:138835": "exxon-turnaround",
+    "id:134616": "walmart-crab-orchard",
+    "id:198308": "walmart-crab-orchard",
+    "id:134617": "lester-square",
+    "id:134619": "sophia",
+    "id:134623": "kroger-beaver",
+    "id:198310": "wyoming-courthouse",
+    "id:198313": "mullens-iga"
+  },
+  "badges": [
+    {
+      "line": "4685",
+      "num": "Red",
+      "x": 497,
+      "y": 243,
+      "color": "#D62728",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4618",
+      "num": "Green",
+      "x": 930,
+      "y": 534,
+      "color": "#2CA02C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4683",
+      "num": "Purple",
+      "x": 954,
+      "y": 310,
+      "color": "#756BB1",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4684",
+      "num": "Gold",
+      "x": 746,
+      "y": 320,
+      "color": "#E7BA52",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4682",
+      "num": "Blue",
+      "x": 806,
+      "y": 126,
+      "color": "#1F77B4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8029",
+      "num": "White",
+      "x": 420,
+      "y": 646,
+      "color": "#000000",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 100,
+      "maxX": 1290,
+      "minY": 40,
+      "maxY": 850
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -81.5403,
+    "refLonEast": -81.1039,
+    "refXWest": 310,
+    "refXEast": 1200,
+    "refLatNorth": 38.0567,
+    "refLatSouth": 37.5697,
+    "refYNorth": 100,
+    "refYSouth": 780
+  },
+  "stationIndex": [
+    {
+      "id": "134627",
+      "schematicId": "beckley-arh",
+      "name": "Beckley ARH",
+      "lat": 37.798835686,
+      "lon": -81.16843317,
+      "lines": ["4683"],
+      "platformIds": ["134627"],
+      "departureRouteIds": ["4683"]
+    },
+    {
+      "id": "237120",
+      "schematicId": "beckley-west",
+      "name": "Beckley West",
+      "lat": 37.8194259,
+      "lon": -81.2234826,
+      "lines": ["4685"],
+      "platformIds": ["237120"],
+      "departureRouteIds": ["4685"]
+    },
+    {
+      "id": "big-transfer",
+      "schematicId": "big-transfer",
+      "name": "BIG Transfer Center",
+      "lat": 37.775592265,
+      "lon": -81.193270097,
+      "lines": ["4618", "4683", "4684", "4685"],
+      "platformIds": ["134608", "135256"],
+      "departureRouteIds": ["4618", "4682", "4683", "4684", "4685"]
+    },
+    {
+      "id": "crossroads-mall",
+      "schematicId": "crossroads-mall",
+      "name": "Crossroads Mall",
+      "lat": 37.846630918,
+      "lon": -81.196398514,
+      "lines": ["4682", "4683", "4684"],
+      "platformIds": ["134631", "135533"],
+      "departureRouteIds": ["4682", "4683", "4684"]
+    },
+    {
+      "id": "138835",
+      "schematicId": "exxon-turnaround",
+      "name": "Exxon Turnaround",
+      "lat": 38.056659698,
+      "lon": -81.103942871,
+      "lines": ["4682"],
+      "platformIds": ["138835"],
+      "departureRouteIds": ["4682"]
+    },
+    {
+      "id": "134646",
+      "schematicId": "fayetteville",
+      "name": "Fayetteville Walmart",
+      "lat": 38.033821123,
+      "lon": -81.120379637,
+      "lines": ["4682"],
+      "platformIds": ["134646"],
+      "departureRouteIds": ["4682"]
+    },
+    {
+      "id": "198313",
+      "schematicId": "mullens-iga",
+      "name": "IGA Mullens",
+      "lat": 37.569655352,
+      "lon": -81.376402395,
+      "lines": ["8029"],
+      "platformIds": ["198313"],
+      "departureRouteIds": ["8029"]
+    },
+    {
+      "id": "134623",
+      "schematicId": "kroger-beaver",
+      "name": "Kroger Beaver",
+      "lat": 37.750441811,
+      "lon": -81.136643594,
+      "lines": ["4618"],
+      "platformIds": ["134623"],
+      "departureRouteIds": ["4618"]
+    },
+    {
+      "id": "134619",
+      "schematicId": "sophia",
+      "name": "Leona Drive Sophia",
+      "lat": 37.70452158,
+      "lon": -81.27124688,
+      "lines": ["4618"],
+      "platformIds": ["134619"],
+      "departureRouteIds": ["4618"]
+    },
+    {
+      "id": "134617",
+      "schematicId": "lester-square",
+      "name": "Lester Square",
+      "lat": 37.727966686,
+      "lon": -81.244308782,
+      "lines": ["4618", "8029"],
+      "platformIds": ["134617"],
+      "departureRouteIds": ["4618", "8029"]
+    },
+    {
+      "id": "134641",
+      "schematicId": "oak-hill",
+      "name": "Plateau Medical Center",
+      "lat": 37.972236013,
+      "lon": -81.148875995,
+      "lines": ["4682"],
+      "platformIds": ["134641"],
+      "departureRouteIds": ["4682"]
+    },
+    {
+      "id": "134609",
+      "schematicId": "raleigh-general",
+      "name": "Raleigh General Hospital",
+      "lat": 37.7876798,
+      "lon": -81.20239855,
+      "lines": ["4685"],
+      "platformIds": ["134609"],
+      "departureRouteIds": ["4685"]
+    },
+    {
+      "id": "walmart-crab-orchard",
+      "schematicId": "walmart-crab-orchard",
+      "name": "Walmart Crab Orchard",
+      "lat": 37.754098597,
+      "lon": -81.221645048,
+      "lines": ["4618", "8029"],
+      "platformIds": ["134616", "198308"],
+      "departureRouteIds": ["4618", "8029"]
+    },
+    {
+      "id": "198310",
+      "schematicId": "wyoming-courthouse",
+      "name": "Wyoming County Courthouse",
+      "lat": 37.5834432,
+      "lon": -81.5402554,
+      "lines": ["8029"],
+      "platformIds": ["198310"],
+      "departureRouteIds": ["8029"]
+    }
+  ]
+}
