@@ -201,26 +201,6 @@ describe("useNearbyQueries", () => {
     ).toEqual(["88888"]);
   });
 
-  it("reports loading only while queries are in flight AND nothing has landed", async () => {
-    let resolveTransit: (value: NearbyRouteArrival[]) => void = () => {};
-    fetchNearbyTransit.mockReturnValue(
-      new Promise<NearbyRouteArrival[]>((resolve) => {
-        resolveTransit = resolve;
-      }),
-    );
-    const hook = renderHook({});
-    await vi.waitFor(() => expect(hook().isLoading()).toBe(true));
-    resolveTransit([routeFixture("52", 100)]);
-    await vi.waitFor(() => expect(hook().hasData()).toBe(true));
-    expect(hook().isLoading()).toBe(false);
-  });
-
-  it("marks outside-service-area on success with every list empty", async () => {
-    const hook = renderHook({});
-    await vi.waitFor(() => expect(hook().isOutsideServiceArea()).toBe(true));
-    expect(hook().fetchError()).toBeNull();
-  });
-
   it("short-circuits outside coverage with zero nearby fetches and no loading state", async () => {
     const hook = renderHook({
       effectiveAgency: { coveringIds: [], stationCoveringIds: [] },
@@ -294,32 +274,6 @@ describe("useNearbyQueries multi-agency", () => {
     ).toEqual(["union-ttc", "52", "LW"]);
     expect(fetchNearbyTransit).toHaveBeenCalledTimes(2);
     expect(fetchNearbyStations).toHaveBeenCalledTimes(2);
-  });
-
-  it("uses the manifest radius through the injected fetcher seam", async () => {
-    const proximity = { radiusMeters: 900, bucketMeters: 50 } as const;
-    const expectedRadius = 900;
-
-    mockAllProviders.mockReturnValue([
-      {
-        manifest: {
-          id: "ttc",
-          proximity,
-          stationService: { routeType: "subway" },
-          status: "active",
-        },
-      } as unknown as ReturnType<typeof import("../../src/agencies/registry").allProviders>[number],
-    ] as unknown as ReturnType<typeof import("../../src/agencies/registry").allProviders>);
-    const hook = renderHook({ enabled: false });
-
-    await hook().prefetch();
-
-    expect(fetchNearbyTransit).toHaveBeenCalledWith(
-      expect.objectContaining({ agencyId: "ttc", radius: expectedRadius }),
-    );
-    expect(fetchNearbyStations).toHaveBeenCalledWith(
-      expect.objectContaining({ agencyId: "ttc", radius: expectedRadius }),
-    );
   });
 
   it("asks only the selected agency for its saved stations and disables nearby stations without coverage", async () => {

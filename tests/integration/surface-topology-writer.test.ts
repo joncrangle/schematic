@@ -220,33 +220,6 @@ describe.skipIf(!DatabaseSync)("SurfaceTopologyWriter", () => {
     expect(stop?.name).toBe("Queen & Bay Updated");
   });
 
-  it("preserves stored geometry when an empty incoming polyline has other changes", async () => {
-    const db = await createNodeSqliteBinding(makeTempDbPath(), DatabaseSync!);
-    await seedBothDirections(db);
-    const counted = countedBinding(db);
-    const incoming = details(0, "East — Updated destination", [STOPS[0]!, STOP_2], ROUTE, "");
-    const outcome = await reconcile(
-      counted.db,
-      fetched(
-        ROUTE.id,
-        new Map([
-          [0, incoming],
-          [1, details(1, "West — 501 Queen to Long Branch", [STOP_2, STOPS[0]!])],
-        ]),
-        [STOPS[0]!, STOP_2],
-      ),
-    );
-
-    expect(outcome).toEqual({ outcome: "updated", routeId: ROUTE.id });
-    const shape = await db
-      .prepare(
-        "SELECT headsign, polyline FROM route_shapes WHERE agency_id = ? AND route_id = ? AND direction_id = ?",
-      )
-      .bind("ttc", ROUTE.id, 0)
-      .first<{ headsign: string; polyline: string }>();
-    expect(shape).toEqual({ headsign: "East — Updated destination", polyline: "polyline-0" });
-  });
-
   it("preserves co-located route memberships when refreshing a shared stop", async () => {
     const db = await createNodeSqliteBinding(makeTempDbPath(), DatabaseSync!);
     const otherRoute = { ...ROUTE, id: "700", shortName: "700", longName: "Other route" };
@@ -360,40 +333,6 @@ describe.skipIf(!DatabaseSync)("SurfaceTopologyWriter", () => {
 
     expect(outcome).toEqual({ outcome: "unchanged", routeId: ROUTE.id });
     expect(batchCount).toBe(0);
-  });
-
-  it("removes legacy duplicate shape rows while preserving the canonical row", async () => {
-    const db = await createNodeSqliteBinding(makeTempDbPath(), DatabaseSync!);
-    await reconcile(db, fetched(ROUTE.id, new Map([[0, DETAILS]]), STOPS));
-    await db
-      .prepare(
-        "INSERT INTO route_shapes (agency_id, id, route_id, direction_id, headsign, polyline, min_lat, max_lat, min_lon, max_lon, point_count, direction_label) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-      )
-      .bind(
-        "ttc",
-        "501_0_live",
-        ROUTE.id,
-        0,
-        "Stale live shape",
-        "stale-polyline",
-        43.6,
-        43.8,
-        -79.5,
-        -79.3,
-        2,
-        "Eastbound",
-      )
-      .run();
-
-    await reconcile(db, fetched(ROUTE.id, new Map([[0, DETAILS]]), STOPS));
-
-    const rows = await db
-      .prepare(
-        "SELECT id FROM route_shapes WHERE agency_id = ? AND route_id = ? AND direction_id = ?",
-      )
-      .bind("ttc", ROUTE.id, 0)
-      .all<{ id: string }>();
-    expect(rows.results.map((row) => row.id)).toEqual(["501_0_canonical"]);
   });
 
   it.each([

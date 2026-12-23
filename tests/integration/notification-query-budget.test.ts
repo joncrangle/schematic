@@ -364,4 +364,160 @@ describe("notification invocation query budget", () => {
     expect(summary.activePushesSent).toBe(1);
     expect(f.send).toHaveBeenCalledTimes(4);
   });
+
+  it("counts cold bootstrap and refuses the first query beyond capacity", async () => {
+    const f = await fixture([]);
+    // Marker read, 19 schema statements, column inspection, delivery backfill,
+    // two delivery triggers, terminal index, and version marker; the prune
+    // batch is the first query over budget.
+    const bounded = f.bounded(26);
+    expect((await Effect.runPromiseExit(bounded.repository.getActiveSubscriptions()))._tag).toBe(
+      "Failure",
+    );
+    expect(f.count()).toBe(26);
+    expect(bounded.queryBudget.remaining).toBe(0);
+    const retry = f.bounded(1);
+    await Effect.runPromise(retry.repository.getDelivery("fictional", "none", "none"));
+    expect(f.count()).toBe(27);
+  });
+
+  it("reads one marker on a warm database in a cold isolate and skips the bootstrap", async () => {
+    const f = await fixture([]);
+    await Effect.runPromise(f.repository.getActiveSubscriptions());
+    f.reset();
+    // A fresh binding wrapper stands in for a new isolate: no in-memory state
+    // is shared, but the database already holds the version and prune marker.
+    const isolate: typeof f.db = { prepare: f.db.prepare, exec: f.db.exec, batch: f.db.batch };
+    const queryBudget = createInvocationBudget(2);
+    const coldRepository = makeD1SubscriptionRepositoryService(isolate, {
+      fallbackTimezone: "UTC",
+      queryBudget,
+    });
+    await Effect.runPromise(coldRepository.getActiveSubscriptions());
+    // Version marker read plus the subscriber read; no bootstrap or prune.
+    expect(f.count()).toBe(2);
+    expect(queryBudget.remaining).toBe(0);
+  });
+
+  it("keeps endpoint expiry pruning atomic and returns unused mutation capacity", async () => {
+    const f = await fixture(
+      ["expired"],
+      vi.fn(async () => ({ success: false, expired: true, statusCode: 410 })),
+    );
+    f.reset();
+    const bounded = f.bounded(7);
+    const summary = await Effect.runPromise(
+      f.evaluator.evaluateAndDispatch(snapshot, now, {
+        subscriptions: f.subscriptions,
+        repository: bounded.repository,
+      }),
+    );
+    expect(summary.expiredSubscriptionsPruned).toBe(1);
+    expect(f.count()).toBe(5);
+    expect(bounded.queryBudget.remaining).toBe(2);
+    expect(await Effect.runPromise(f.repository.getActiveSubscriptions())).toEqual([]);
+    await Effect.runPromise(f.repository.upsertSubscription(f.subscriptions[0]!));
+    expect(await Effect.runPromise(f.repository.getActiveSubscriptions())).toEqual([]);
+  });
+
+  it("lends the held bookkeeping query to a send that needs it", async () => {
+    const f = await fixture(["one"]);
+    const bounded = f.bounded(7);
+
+    const summary = await Effect.runPromise(
+      f.evaluator.evaluateAndDispatch(snapshot, now, {
+        subscriptions: f.subscriptions,
+        outstandingSubscriptionIds: [],
+        repository: bounded.repository,
+        // A push request spends the same invocation quota as a query.
+        sendOptions: { beforeSend: () => bounded.queryBudget.consume() },
+      }),
+    );
+
+    expect(summary.activePushesSent).toBe(1);
+  });
+
+  it("takes the bookkeeping query back from a push that borrowed it", async () => {
+    const send = vi.fn(async () => ({ success: true, expired: false, statusCode: 201 }));
+    const f = await fixture(["one", "two"], send);
+    f.reset();
+    // Too few for a reservation unless the held query is lent to it.
+    const bounded = f.bounded(7);
+    const reserve = bounded.repository.reserveMutation!;
+    let isDrained = false;
+
+    await Effect.runPromiseExit(
+      f.evaluator.evaluateAndDispatch(snapshot, now, {
+        subscriptions: f.subscriptions,
+        repository: {
+          ...bounded.repository,
+          // Another agency takes every free query once the first push is done.
+          reserveMutation: () =>
+            Effect.suspend(() => {
+              if (!isDrained && send.mock.calls.length === 1) {
+                isDrained = true;
+                while (bounded.queryBudget.remaining > 0) bounded.queryBudget.consume();
+              }
+              return reserve();
+            }),
+        },
+      }),
+    );
+
+    expect(
+      await Effect.runPromise(f.repository.getDeliveriesForSubscriptions("fictional", ["two"])),
+    ).toEqual([expect.objectContaining({ status: "push_owed" })]);
+  });
+
+  it.each(["silent", "push"] as const)(
+    "counts %s recovery reads and writes without losing deferred incidents",
+    async (mode) => {
+      const f = await fixture(["one"]);
+      const delivery = {
+        id: "previous",
+        agencyId: "fictional",
+        alertId: "incident",
+        incidentKey: "previous-key",
+        subscriptionId: "one",
+        status: "active_sent" as const,
+        deliveredAt: 123,
+        lineId: undefined,
+        routeId: undefined,
+        locale: "en-CA" as const,
+      };
+      await Effect.runPromise(f.repository.recordDelivery(delivery));
+      const subscriptions =
+        mode === "silent"
+          ? f.subscriptions.map((sub) => ({ ...sub, commuteSchedules: [] }))
+          : f.subscriptions;
+      const unavailable = f.bounded(mode === "silent" ? 2 : 3);
+      const exit = await Effect.runPromiseExit(
+        f.evaluator.evaluateAndDispatch({ ...snapshot, alerts: [] }, now, {
+          subscriptions,
+          repository: unavailable.repository,
+        }),
+      );
+      // Batched bookkeeping is best effort; a refused push still fails the run.
+      expect(exit._tag).toBe(mode === "silent" ? "Success" : "Failure");
+      expect(f.send).not.toHaveBeenCalled();
+      expect(
+        await Effect.runPromise(f.repository.getDelivery("fictional", "incident", "one")),
+      ).toMatchObject({ id: "previous", status: "active_sent", deliveredAt: 123 });
+      f.reset();
+      const retry = f.bounded(mode === "silent" ? 3 : 7);
+      await Effect.runPromise(
+        f.evaluator.evaluateAndDispatch({ ...snapshot, alerts: [] }, now, {
+          subscriptions,
+          repository: retry.repository,
+        }),
+      );
+      expect(f.count()).toBe(mode === "silent" ? 3 : 6);
+      const cleared = await Effect.runPromise(
+        f.repository.getDelivery("fictional", "incident", "one"),
+      );
+      expect(cleared?.status).toBe(mode === "silent" ? "cleared_silent" : "cleared_sent");
+      expect(cleared?.deliveredAt).toBe(mode === "silent" ? 123 : now);
+      expect(f.send).toHaveBeenCalledTimes(mode === "silent" ? 0 : 1);
+    },
+  );
 });

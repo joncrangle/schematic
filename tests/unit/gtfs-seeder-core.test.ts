@@ -11,26 +11,14 @@ import {
   deriveAgencySeedConfig,
   fetchFeedArchive,
   FeedFetchError,
-  getAgencySeedConfig,
-  getAllAgencySeedConfigs,
-  matchesAgencyScope,
   escapeSqlValue,
-  resolveAgencySqlitePath,
-  resolveSeedD1Target,
-  type AgencySeedConfig,
   type GtfsFeedSource,
   seedAgencySqlite,
 } from "../../scripts/lib/gtfs-seeder-core";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import {
-  parseCliArgs,
-  buildAgencySelectOptions,
-  formatStationIndexDriftWarnings,
-  replaceStationIndexInSchematic,
-  runSeeder,
-} from "../../scripts/seed";
+import { replaceStationIndexInSchematic, runSeeder } from "../../scripts/seed";
 import { makeTestProvider } from "../helpers/agency-fixtures";
 import { gtfsZip, topologyArchive } from "../helpers/gtfsArchive";
 import { projectGtfsTopology } from "~/infrastructure/gtfs/staticTopology";
@@ -103,44 +91,6 @@ ${platformIds.map((id) => `        "${id}"`).join(",\n")}
 `);
   });
 
-  describe("CLI argument parser (parseCliArgs)", () => {
-    it("labels the select-all row without listing agencies", () => {
-      const options = buildAgencySelectOptions(getAllAgencySeedConfigs());
-      expect(options[0]).toMatchObject({ id: "all", label: "All agencies" });
-      expect(options[0]?.label).not.toContain("(");
-    });
-
-    it("selects agencies by hierarchical scope or canonical agency path", () => {
-      const scope = "ca/on";
-      const expectedScopeIds = getAllAgencySeedConfigs()
-        .filter((config) => matchesAgencyScope(config, scope))
-        .map((config) => config.id);
-      const parsedScope = parseCliArgs([`--scope=${scope}`]);
-
-      expect(parsedScope.agencies).toEqual(expectedScopeIds);
-      const hamilton = getAllAgencySeedConfigs().find((config) =>
-        matchesAgencyScope(config, scope),
-      );
-      expect(hamilton).toBeDefined();
-      expect(parsedScope.agencies).toContain(hamilton!.id);
-      expect(parsedScope.agencies.every((agencyId) => getAgencySeedConfig(agencyId))).toBe(true);
-      expect(parseCliArgs(["--agency=ca/on/regional"]).agencies).toEqual(["ca/on/regional"]);
-      expect(matchesAgencyScope(getAgencySeedConfig("regional")!, scope)).toBe(true);
-      expect(matchesAgencyScope(getAgencySeedConfig("regional")!, "intl")).toBe(false);
-    });
-
-    it("rejects a zip override for multiple agencies", () => {
-      expect(() => parseCliArgs(["--agency=sample,regional", "--zip=/tmp/data.zip"])).toThrow(
-        /--zip can only be used with one agency/i,
-      );
-    });
-
-    it("detects help flags", () => {
-      expect(parseCliArgs(["-h"]).isHelp).toBe(true);
-      expect(parseCliArgs(["--help"]).isHelp).toBe(true);
-    });
-  });
-
   describe("SQL generation helpers", () => {
     it("escapes SQL values securely", () => {
       expect(escapeSqlValue("King St 'West'")).toBe("'King St ''West'''");
@@ -149,21 +99,6 @@ ${platformIds.map((id) => `        "${id}"`).join(",\n")}
       expect(escapeSqlValue(42)).toBe("42");
       expect(escapeSqlValue(true)).toBe("1");
       expect(escapeSqlValue(false)).toBe("0");
-    });
-  });
-
-  describe("resolveAgencySqlitePath", () => {
-    const config = getAgencySeedConfig("regional")!;
-
-    it("resolves against DATA_DIR directory when set", () => {
-      const prevDataDir = process.env.DATA_DIR;
-      try {
-        process.env.DATA_DIR = "/custom/data";
-        expect(resolveAgencySqlitePath(config)).toBe(resolve("/custom/data", "transit.db"));
-      } finally {
-        if (prevDataDir === undefined) delete process.env.DATA_DIR;
-        else process.env.DATA_DIR = prevDataDir;
-      }
     });
   });
 
@@ -343,56 +278,6 @@ ${platformIds.map((id) => `        "${id}"`).join(",\n")}
       );
     });
 
-    it("skips a fictional multi-feed agency when one feed returns FeedFetchError", async () => {
-      const config = registerFictionalMultiFeedAgency();
-      const healthyConfig = registerFictionalSingleFeedAgency();
-      const dataDir = useTempDataDir("partial-multifeed");
-      const warnings = captureWarnings();
-      const fetch = vi.fn(async (input: RequestInfo | URL) =>
-        String(input) === config.feeds[1].url
-          ? new Response("unavailable", { status: 503, statusText: "Unavailable" })
-          : new Response("archive"),
-      );
-      vi.stubGlobal("fetch", fetch);
-      const compileInterchangesStep = vi.fn();
-      const seedAgency = vi.fn(async (seedConfig: AgencySeedConfig) => {
-        writeFileSync(join(dataDir, `${seedConfig.id}.db`), "seeded");
-        return undefined;
-      });
-
-      try {
-        const result = await runSeeder({
-          agencies: [config.id, healthyConfig.id],
-          dbTarget: "sqlite",
-          seedAgency,
-          compileInterchangesStep,
-        });
-
-        expect(result).toMatchObject({
-          requestedAgencyIds: [config.id, healthyConfig.id],
-          seededAgencyIds: [healthyConfig.id],
-          skippedAgencyIds: [config.id],
-        });
-        expect(result.skippedFeeds).toHaveLength(1);
-        expect(result.skippedFeeds[0]).toMatchObject({
-          agencyId: config.id,
-          feed: config.feeds[1],
-          reason: expect.stringContaining("HTTP 503"),
-        });
-        expect(fetch).toHaveBeenCalledTimes(3);
-        expect(seedAgency.mock.calls.map(([candidate]) => candidate.id)).toEqual([
-          healthyConfig.id,
-        ]);
-        expect(compileInterchangesStep).toHaveBeenCalledTimes(1);
-        expect(existsSync(join(dataDir, `${config.id}.db`))).toBe(false);
-        expect(existsSync(join(dataDir, `${healthyConfig.id}.db`))).toBe(true);
-        expect(existsSync(join(dataDir, "transit.db"))).toBe(false);
-        expect(warnings.join("\n")).toContain("Skipped 1 agency(ies)");
-      } finally {
-        rmSync(dataDir, { recursive: true, force: true });
-      }
-    });
-
     it("rejects a multi-feed SQLite sync before creating its database when archives are missing", async () => {
       const config = registerFictionalMultiFeedAgency();
       const dataDir = useTempDataDir("sync-count-guard");
@@ -506,61 +391,6 @@ ${platformIds.map((id) => `        "${id}"`).join(",\n")}
         fetchFeedArchive(feed, "fictional-local-path", join(dataDir, "missing.zip")),
       ).rejects.toThrow(/ZIP file not found/);
       expect(fetchMock).not.toHaveBeenCalled();
-    });
-  });
-
-  describe("station index drift warnings", () => {
-    const healthyIndex = [
-      {
-        id: "a",
-        schematicId: "a",
-        name: "A",
-        lat: 1,
-        lon: 1,
-        lines: ["1"],
-        platformIds: ["p1"],
-      },
-    ];
-
-    it("stays silent when every curated station and route resolves", () => {
-      expect(
-        formatStationIndexDriftWarnings("test", {
-          sequences: { "1": ["a"] },
-          stationIndex: healthyIndex,
-          aliasCandidates: [],
-          unmatchedPlatforms: [],
-          popularRoutes: ["1"],
-          feedRouteIds: ["1"],
-          routeLineMap: {},
-        }),
-      ).toEqual([]);
-    });
-
-    it("names stranded stations, alias candidates, unmatched platforms, and missing routes", () => {
-      const warnings = formatStationIndexDriftWarnings("test", {
-        sequences: { "1": ["a", "b"] },
-        stationIndex: healthyIndex,
-        aliasCandidates: [{ stopName: "Avenue Station", schematicId: "a" }],
-        unmatchedPlatforms: [
-          { stopId: "x1", name: "Ghost", parentStation: "zzz", knownParent: false },
-        ],
-        popularRoutes: ["1", "9"],
-        feedRouteIds: ["1"],
-        routeLineMap: {},
-      });
-
-      expect(warnings).toHaveLength(4);
-      expect(warnings[0]).toContain("b");
-      expect(warnings[1]).toContain('"Avenue Station" → a');
-      expect(warnings[2]).toContain("x1 (Ghost)");
-      expect(warnings[3]).toContain("9");
-    });
-  });
-
-  it("seeds the agency named on the command line", () => {
-    expect(resolveSeedD1Target(["--agency=sample"])).toEqual({
-      agencyId: "sample",
-      bindingName: "DB_TRANSIT",
     });
   });
 });

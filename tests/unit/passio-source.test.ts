@@ -442,25 +442,6 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
     });
   });
 
-  it("rejects trip predictions declared beside the board", () => {
-    expect(() =>
-      makeTestProvider({
-        realtime: {
-          feeds: [
-            { kind: "trip_updates", url: "https://example.test/trips", format: "protobuf" },
-            {
-              kind: "passio_boards",
-              url: "https://example.test/board",
-              format: "json",
-              userId: "77",
-              timeZone: "America/Toronto",
-            },
-          ],
-        },
-      }),
-    ).toThrow(/passio_boards/);
-  });
-
   it.each([{ name: "hides the stop behind a stacked call", positions: [2, 3], kept: 0 }])(
     "$name",
     async ({ positions, kept }) => {

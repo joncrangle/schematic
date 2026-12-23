@@ -151,6 +151,31 @@ describe("an empty standing-alert feed beside a source that is read in full", ()
 
     expect(ticks[2]?.pushed).toContain("closure");
   });
+
+  const ended = encodeAlertEntity({
+    id: "ended",
+    effect: 1,
+    selectors: [{ routeId: "41" }],
+    headline: "Morning closure",
+    startSec: NOW / 1000 - 7200,
+    endSec: NOW / 1000 - 3600,
+  });
+  const received = (ticks: Awaited<ReturnType<typeof deliver>>) =>
+    ticks.map(({ pushed, cleared }) => ({ closure: pushed.includes("closure"), cleared }));
+
+  it.each([
+    ["nothing", []],
+    ["another notice", [other]],
+    ["only an ended notice", [ended]],
+  ])("pushes its notice again after a gap in which it lists %s", async (_, meanwhile) => {
+    const ticks = await deliver([[], [], []], { beside: [[closure], meanwhile, [closure]] });
+
+    expect(received(ticks)).toEqual([
+      { closure: true, cleared: 0 },
+      { closure: false, cleared: 0 },
+      { closure: true, cleared: 0 },
+    ]);
+  });
 });
 
 describe("an empty standing-alert feed beside an authoritative source", () => {

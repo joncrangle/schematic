@@ -196,4 +196,51 @@ describe.skipIf(!DatabaseSync)("subscription age pruning", () => {
       vi.useRealTimers();
     }
   });
+
+  it("preserves a legacy tombstone for a year after adding its age column", async () => {
+    const db = await createNodeSqliteBinding(":memory:", DatabaseSync!);
+    const endpoint = "https://push.example.com/sub/legacy-tombstone";
+    const endpointHash = Buffer.from(
+      await crypto.subtle.digest("SHA-256", new TextEncoder().encode(endpoint)),
+    ).toString("hex");
+    const now = Date.parse("2026-10-15T12:00:00Z");
+    vi.useFakeTimers();
+    vi.setSystemTime(now);
+    try {
+      await db.exec(
+        "CREATE TABLE push_subscription_tombstones (endpoint_hash TEXT PRIMARY KEY, policy_revision INTEGER NOT NULL)",
+      );
+      await db
+        .prepare(
+          "INSERT INTO push_subscription_tombstones (endpoint_hash, policy_revision) VALUES (?, ?)",
+        )
+        .bind(endpointHash, 1)
+        .run();
+      const repository = makeD1SubscriptionRepositoryService(db, {
+        fallbackTimezone: "America/Toronto",
+      });
+      await Effect.runPromise(repository.getActiveSubscriptions());
+      await Effect.runPromise(
+        repository.upsertSubscription({ ...makeRecord(), endpoint, policyRevision: 1 }),
+      );
+      expect(await Effect.runPromise(repository.getActiveSubscriptions())).toEqual([]);
+
+      vi.setSystemTime(now + 366 * 24 * 60 * 60 * 1000);
+      await Effect.runPromise(repository.getActiveSubscriptions());
+      await Effect.runPromise(
+        repository.upsertSubscription({
+          ...makeRecord(),
+          endpoint,
+          policyRevision: 1,
+          createdAt: Date.now(),
+          updatedAt: Date.now(),
+        }),
+      );
+      expect(
+        (await Effect.runPromise(repository.getActiveSubscriptions())).map((sub) => sub.endpoint),
+      ).toEqual([endpoint]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

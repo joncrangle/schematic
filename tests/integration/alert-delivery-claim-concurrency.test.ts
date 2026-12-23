@@ -1,3 +1,7 @@
+import {
+  createInvocationBudget,
+  InvocationBudgetExceeded,
+} from "~/infrastructure/http/InvocationIo";
 import { describe, expect, it } from "vitest";
 import { Effect, Layer } from "effect";
 import type { AgencyAlert, AgencySnapshot } from "~/agencies/types";
@@ -5,6 +9,7 @@ import type { PushSubscriptionRecord } from "~/domain/notifications/types";
 import {
   SubscriptionRepository,
   createD1SubscriptionRepository,
+  makeD1SubscriptionRepositoryService,
   type SubscriptionRepositoryService,
 } from "~/infrastructure/storage/SubscriptionRepository";
 import { createNodeSqliteBinding } from "~/infrastructure/storage/RuntimeBindings";
@@ -239,5 +244,86 @@ describe.skipIf(!DatabaseSync)("atomic delivery claims", () => {
     );
 
     expect(claims?.status).toBe("active_sent");
+  });
+
+  it("reserves claim and outcome queries and releases claims when transport is deferred", async () => {
+    const binding = await createNodeSqliteBinding(
+      makeTempDbPath("ttc-claim-budget-"),
+      DatabaseSync!,
+    );
+    const baseRepositoryLayer = createD1SubscriptionRepository(binding, {
+      fallbackTimezone: "UTC",
+    });
+    let sends = 0;
+    const pushLayer = createMockVapidClient(async () => {
+      sends += 1;
+      return { success: true, expired: false, statusCode: 201 };
+    });
+    const evaluatorLayer = Layer.merge(
+      createLiveAlertEvaluatorService(),
+      Layer.merge(baseRepositoryLayer, pushLayer),
+    ).pipe(Layer.provide(Layer.merge(baseRepositoryLayer, pushLayer)));
+    const setup = await Effect.runPromise(
+      Effect.gen(function* () {
+        const repository = yield* SubscriptionRepository;
+        yield* repository.upsertSubscription(subscription);
+        return { repository, evaluator: yield* AlertEvaluatorService };
+      }).pipe(Effect.provide(evaluatorLayer)),
+    );
+    const deferredBudget = createInvocationBudget(6);
+    const deferredRepository = makeD1SubscriptionRepositoryService(binding, {
+      fallbackTimezone: "UTC",
+      queryBudget: deferredBudget,
+    });
+    const options = {
+      subscriptions: [subscription],
+      outstandingSubscriptionIds: [],
+    } as const;
+
+    const deferred = await Effect.runPromise(
+      setup.evaluator.evaluateAndDispatch(liveSnapshot, now, {
+        ...options,
+        repository: deferredRepository,
+        sendOptions: {
+          beforeSend: () => {
+            throw new InvocationBudgetExceeded({ message: "transport request capacity exhausted" });
+          },
+        },
+      }),
+    );
+
+    expect(deferred.activePushesSent).toBe(0);
+    expect(sends).toBe(0);
+    // One query beyond the claim and its release records the push as owed.
+    expect(deferredBudget.remaining).toBe(2);
+    expect(
+      await Effect.runPromise(
+        setup.repository.getDelivery("fictional", activeAlert.id, subscription.id),
+      ),
+    ).toBeNull();
+
+    const acceptedBudget = createInvocationBudget(6);
+    const acceptedRepository = makeD1SubscriptionRepositoryService(binding, {
+      fallbackTimezone: "UTC",
+      queryBudget: acceptedBudget,
+    });
+    const accepted = await Effect.runPromise(
+      setup.evaluator.evaluateAndDispatch(liveSnapshot, now, {
+        ...options,
+        repository: acceptedRepository,
+      }),
+    );
+
+    expect(accepted.activePushesSent).toBe(1);
+    expect(sends).toBe(1);
+    // The last query closes the owed row the accepted push supersedes.
+    expect(acceptedBudget.remaining).toBe(0);
+    expect(
+      (
+        await Effect.runPromise(
+          setup.repository.getDelivery("fictional", activeAlert.id, subscription.id),
+        )
+      )?.status,
+    ).toBe("active_sent");
   });
 });

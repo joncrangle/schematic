@@ -101,4 +101,26 @@ describe("offline notification replay", () => {
       await expect(replayNotificationEvaluation(input)).rejects.toThrow(/^Invalid replay input:/);
     },
   );
+
+  it("replays recovery from captured delivery facts", async () => {
+    const report = await replayNotificationEvaluation({
+      now,
+      subscription,
+      snapshot: { agencyId: "ttc", generatedAt: now, freshness: "live", alerts: [] },
+      deliveries: [
+        {
+          agencyId: "ttc",
+          alertId: alert.id,
+          incidentKey: incidentKeyForAlert("ttc", alert),
+          status: "active_sent",
+          deliveredAt: now - 1000,
+          lineId: "2",
+        },
+      ],
+    });
+    expect(report.events).toContainEqual(
+      expect.objectContaining({ stage: "push", phase: "recovery", outcome: "accepted" }),
+    );
+    expect(report.summary.clearedPushesSent).toBe(1);
+  });
 });

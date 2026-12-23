@@ -204,4 +204,17 @@ describe("triggerTestPush handler logic", () => {
     expect(result.ok).toBe(true);
     expect(result.sent).toBe(0);
   });
+
+  it("returns an actionable ok:false result in dev when VAPID keys are absent", async () => {
+    process.env.NODE_ENV = "development";
+    delete process.env.VAPID_PUBLIC_KEY;
+    delete process.env.VAPID_PRIVATE_KEY;
+    setGlobalEnv({});
+
+    const result = await handleTriggerTestPush({ title: "hello" });
+
+    expect(result.ok).toBe(false);
+    expect(result.sent).toBe(0);
+    expect(result.message).toMatch(/VAPID/i);
+  });
 });
