@@ -567,6 +567,17 @@
       },
       "tripBuckets": 1
     },
+    "clackamas-connects": {
+      "sourceHash": "da6a7f48e45a1f02d904df9e92936c7eadfeda0ea781f849c70bd14676929238",
+      "generation": "d636ed89133c61b40aff5dd76a15bff0bcbf685218f5c02d68aadc773226cc4e",
+      "trips": {
+        "0": {
+          "hash": "cb9dc738d79a21ce5e418b31aeb79927652169a6393951aa5944696d55ef6e6f",
+          "bytes": 808
+        }
+      },
+      "tripBuckets": 1
+    },
     "clearwater": {
       "sourceHash": "65afaecde311ea08ac230272bf2e68549d371903ef1d666a6114c7c5d634773f",
       "generation": "db533c70ab123915466b78bff8c728dbe5fddbdda4fb59521fc498f2eee0cf22",
