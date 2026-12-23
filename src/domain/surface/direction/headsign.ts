@@ -112,10 +112,14 @@ const FRENCH_COMPASS: Readonly<Record<string, string>> = {
 const BARE_ROUTE_NOUN = /^(?:route|line)$/iu;
 
 /** Whether a loop's sign is only "Inbound", its own route, as in "Route_4", or a sign code. */
-export function isUninformativeLoopSign(headsign: string, routeId?: string): boolean {
+export function isUninformativeLoopSign(
+  headsign: string,
+  routeId?: string,
+  routeShortName?: string,
+): boolean {
   return (
     /^(?:(?:in|out)bound|route[ _]\w{1,4}|\d+)$/iu.test(headsign.trim()) ||
-    BARE_ROUTE_NOUN.test(withoutRoutePrefix(headsign, routeId))
+    BARE_ROUTE_NOUN.test(withoutRoutePrefix(headsign, routeId, routeShortName))
   );
 }
 
