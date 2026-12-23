@@ -230,6 +230,54 @@ describe("createD1SubscriptionRepository lazy schema bootstrap", () => {
     expect(exit._tag).toBe("Failure");
     expect(events).not.toContain("exec:SCHEMA");
   });
+
+  it("maps an empty stored timezone onto the resolved agency's manifest default", async () => {
+    const row = {
+      id: "sub-blank-tz",
+      endpoint: "https://push.example.com/sub/2",
+      auth: "auth-key",
+      favourite_lines_json: null,
+      favourite_stations_json: null,
+      favourite_routes_json: null,
+      commute_schedules_json: "[]",
+      timezone: "",
+      created_at: 1,
+      updated_at: 1,
+    };
+    const rowDb: D1DatabaseBinding = {
+      prepare: (_query: string) => {
+        const stmt: D1PreparedStatement = {
+          bind: () => stmt,
+          first: async () => null,
+          all: async <T>() => ({ results: [row] as T[], success: true }),
+          run: async () => ({ success: true }),
+        };
+        return stmt;
+      },
+      exec: async () => {},
+      batch: async () => ({}),
+    };
+    const subscriptions = await Effect.runPromise(
+      Effect.gen(function* () {
+        const repo = yield* SubscriptionRepository;
+        return yield* repo.getActiveSubscriptions();
+      }).pipe(
+        Effect.provide(
+          createD1SubscriptionRepository(rowDb, { fallbackTimezone: "Europe/Stockholm" }),
+        ),
+      ),
+    );
+
+    expect(subscriptions).toHaveLength(1);
+    expect(subscriptions[0].timezone).toBe("Europe/Stockholm");
+    const second = makeD1SubscriptionRepositoryService(rowDb, {
+      fallbackTimezone: "America/Vancouver",
+    });
+    expect((await Effect.runPromise(second.getActiveSubscriptions()))[0]?.timezone).toBe(
+      "America/Vancouver",
+    );
+    expect(subscriptions[0].locale).toBe("en-CA");
+  });
 });
 
 describe("batched delivery writes", () => {
@@ -428,6 +476,26 @@ describe.each(["memory", "sqlite"] as const)(
         }),
       );
     });
+
+    it("keeps the held state and the merged IDs of both, and does not close the row", async () => {
+      await run((repo, read) =>
+        Effect.gen(function* () {
+          const old = (yield* read)!;
+          yield* repo.recordDeliveries(
+            [{ ...old, lapsedSince: 2_000, mergedAlertIds: ["newer"] }],
+            2_000,
+          );
+          yield* repo.recordDeliveries([{ ...old, mergedAlertIds: ["older"] }], 3_000);
+          yield* repo.recordDeliveries([{ ...old, status: "cleared_silent" }], 3_000);
+
+          expect(yield* read).toMatchObject({
+            status: "active_sent",
+            lapsedSince: 2_000,
+            mergedAlertIds: ["newer", "older"],
+          });
+        }),
+      );
+    });
   },
 );
 
@@ -491,6 +559,140 @@ describe("outstanding notification agency selection", () => {
       }).pipe(Effect.provide(layer)),
     );
   });
+
+  it.each(["memory", "sqlite"] as const)(
+    "closes an owed push nobody could receive, but keeps a recent one (%s)",
+    async (adapter) => {
+      const { createMemorySubscriptionRepository } =
+        await import("~/infrastructure/storage/SubscriptionRepository");
+      const { createMemoryD1 } = await import("../helpers/memoryD1");
+      const layer =
+        adapter === "memory"
+          ? createMemorySubscriptionRepository()
+          : createD1SubscriptionRepository(await createMemoryD1(), {
+              fallbackTimezone: "America/Toronto",
+            });
+      const day = 24 * 60 * 60 * 1000;
+      const owed = (alertId: string, age: number) => ({
+        id: alertId,
+        agencyId: "fictional",
+        alertId,
+        incidentKey: "incident",
+        subscriptionId: makeRecord().id,
+        status: "push_owed" as const,
+        deliveredAt: Date.now() - age,
+      });
+
+      await Effect.runPromise(
+        Effect.gen(function* () {
+          const repo = yield* SubscriptionRepository;
+          yield* repo.upsertSubscription({
+            ...makeRecord(),
+            createdAt: Date.now(),
+            updatedAt: Date.now(),
+          });
+          yield* repo.recordDeliveries([owed("old", 9 * day), owed("recent", 7 * day)], 0);
+          yield* repo.getActiveSubscriptions();
+
+          const kept = yield* repo.getDeliveriesForSubscriptions("fictional", [makeRecord().id]);
+          expect(kept.map((row) => row.alertId)).toEqual(["recent"]);
+        }).pipe(Effect.provide(layer)),
+      );
+    },
+  );
+
+  it("reads outstanding targets through a partial index instead of cleared history", async () => {
+    const { createMemoryD1 } = await import("../helpers/memoryD1");
+    const db = await createMemoryD1();
+    const prepare = db.prepare;
+    let outstandingQuery = "";
+    db.prepare = (query) => {
+      if (query.includes("AS leftover_only")) outstandingQuery = query;
+      return prepare(query);
+    };
+    const repository = makeD1SubscriptionRepositoryService(db, {
+      fallbackTimezone: "America/Toronto",
+    });
+    await Effect.runPromise(repository.getOutstandingDeliveryTargets());
+    expect(outstandingQuery).not.toBe("");
+    const plan = await db
+      .prepare(`EXPLAIN QUERY PLAN ${outstandingQuery}`)
+      .all<{ detail: string }>();
+    expect(plan.results?.map((row) => row.detail).join("\n")).toContain(
+      "USING INDEX idx_alert_deliveries_outstanding",
+    );
+  });
+
+  it("finds station rows through the alert-ID index instead of every outstanding row", async () => {
+    const { createMemoryD1 } = await import("../helpers/memoryD1");
+    const db = await createMemoryD1();
+    const prepare = db.prepare;
+    const stationQueries: string[] = [];
+    db.prepare = (query) => {
+      if (query.includes("-title")) stationQueries.push(query);
+      return prepare(query);
+    };
+    const repository = makeD1SubscriptionRepositoryService(db, {
+      fallbackTimezone: "America/Toronto",
+    });
+    await Effect.runPromise(repository.getStationDeliveries("fictional"));
+    await Effect.runPromise(repository.retireStrandedStationDeliveries(0));
+
+    expect(stationQueries).toHaveLength(2);
+    for (const query of stationQueries) {
+      const marks = (query.match(/\?/g) ?? []).length;
+      const plan = await prepare(`EXPLAIN QUERY PLAN ${query}`)
+        .bind(...Array.from({ length: marks }, () => "title:"))
+        .all<{ detail: string }>();
+      const details = plan.results!.map((row) => row.detail).join("\n");
+      expect(details).toMatch(/SEARCH alert_deliveries USING INDEX .*alert_id>\? AND alert_id<\?/);
+      expect(details).not.toMatch(/SCAN alert_deliveries/);
+    }
+  });
+
+  it.each(["memory", "sqlite"] as const)(
+    "finds active agencies for existing subscribers after favourites change (%s)",
+    async (adapter) => {
+      const { createMemorySubscriptionRepository } =
+        await import("~/infrastructure/storage/SubscriptionRepository");
+      const { createMemoryD1 } = await import("../helpers/memoryD1");
+      const layer =
+        adapter === "memory"
+          ? createMemorySubscriptionRepository()
+          : createD1SubscriptionRepository(await createMemoryD1(), {
+              fallbackTimezone: "America/Toronto",
+            });
+      await Effect.runPromise(
+        Effect.gen(function* () {
+          const repo = yield* SubscriptionRepository;
+          const sub = { ...makeRecord(), favouriteLines: [] };
+          const deleted = { ...sub, id: "deleted", endpoint: "https://example.test/deleted" };
+          yield* repo.upsertSubscription(sub);
+          yield* repo.upsertSubscription(deleted);
+          for (const [index, agencyId, status, subscriptionId] of [
+            [0, "old-favourite", "active_sent", sub.id],
+            [1, "old-favourite", "active_sent", sub.id],
+            [2, "already-cleared", "cleared_sent", sub.id],
+            [3, "silently-cleared", "cleared_silent", sub.id],
+            [4, "deleted-subscriber", "active_sent", deleted.id],
+          ] as const) {
+            yield* repo.recordDelivery({
+              id: `delivery-${index}`,
+              alertId: `alert-${index}`,
+              incidentKey: `incident-${index}`,
+              agencyId,
+              status,
+              subscriptionId,
+              deliveredAt: 0,
+            });
+          }
+          yield* repo.deleteSubscriptionById(deleted.id);
+          const targets = yield* repo.getOutstandingDeliveryTargets();
+          expect(targets).toEqual([{ agencyId: "old-favourite", subscriptionId: sub.id }]);
+        }).pipe(Effect.provide(layer)),
+      );
+    },
+  );
 });
 
 describe.each(["memory", "sqlite"] as const)("push backoff (%s)", (adapter) => {

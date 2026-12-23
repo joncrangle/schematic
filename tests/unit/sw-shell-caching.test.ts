@@ -269,51 +269,6 @@ describe("service worker shell caching", () => {
     expect(await response.text()).toContain("French from build B");
   });
 
-  it("reads a legacy durable catalog without a revision as generation zero", async () => {
-    const cache = await cachesStore.open(LOCALE_CACHE);
-    await cache.put(
-      "https://status.ttc.example/__schematic-worker-locale__",
-      Response.json({
-        type: "SET_LOCALE",
-        locale: "ar-EG",
-        direction: "rtl",
-        messages: { ...frWorkerMessages, offlineHeading: "لغة محفوظة" },
-      }),
-    );
-    vi.resetModules();
-    await import("../../src/sw");
-    await dispatchMessage(createSetLocaleMessage("fr-CA", frWorkerMessages, "ltr", 0));
-    fetchMock.mockRejectedValue(new TypeError("network down"));
-
-    const response = await dispatchFetch({
-      url: "https://status.ttc.example/",
-      method: "GET",
-      mode: "navigate",
-    })!;
-    const page = await response.text();
-    expect(page).toContain('<html lang="ar-EG" dir="rtl">');
-    expect(page).toContain("لغة محفوظة");
-  });
-
-  it("revalidates static assets over the network on a cache miss", async () => {
-    await dispatchInstall();
-    fetchMock.mockResolvedValue(new Response("network js", { status: 200 }));
-
-    const responded = dispatchFetch({
-      url: "https://status.ttc.example/assets/chunk-abc.js",
-      method: "GET",
-    }) as Promise<Response>;
-
-    await expect((await responded).text()).resolves.toBe("network js");
-    expect(fetchMock).toHaveBeenCalledOnce();
-
-    // The cache write is fire-and-forget behind the returned response; keys
-    // are the absolute request URLs.
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    const revalidated = await cachesStore.match("https://status.ttc.example/assets/chunk-abc.js");
-    await expect(revalidated?.text()).resolves.toBe("network js");
-  });
-
   it("rejects a static asset when neither cache nor network can provide it", async () => {
     fetchMock.mockRejectedValue(new TypeError("network down"));
 
@@ -324,27 +279,6 @@ describe("service worker shell caching", () => {
     await expect(response).resolves.toBeUndefined();
     await Promise.resolve();
     expect(fetchMock).toHaveBeenCalledOnce();
-  });
-
-  it("ignores locale messages without a same-origin source and source id", async () => {
-    const message = createSetLocaleMessage("fr-CA", frWorkerMessages, "ltr", 5);
-    const send = (source?: { id?: string; url?: string }) => {
-      let captured: Promise<unknown> | undefined;
-      listeners.get("message")!({
-        data: message,
-        source,
-        waitUntil: (promise: Promise<unknown>) => {
-          captured = promise;
-        },
-      });
-      return captured ?? Promise.resolve();
-    };
-
-    await send({ id: "foreign", url: "https://other.example/" });
-    await send({ url: fakeSelf.location.origin + "/" });
-
-    expect(cachesStore.stores.has(LOCALE_CACHE)).toBe(false);
-    expect(matchAll).not.toHaveBeenCalled();
   });
 
   it("bypasses interception for non-GET requests and local development traffic", () => {

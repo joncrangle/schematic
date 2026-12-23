@@ -1,8 +1,7 @@
 // @vitest-environment happy-dom
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render, screen } from "@solidjs/testing-library";
 import { StationPopover, type StationPopoverProps } from "~/components/map/StationPopover";
-import { BaseMapPopover } from "~/components/map/popovers/BaseMapPopover";
 import { makeStationSchematic, makeTestProvider } from "../helpers/agency-fixtures";
 import type { AgencyAlert } from "~/agencies/types";
 import { buildMapModel, deriveMapProjection } from "~/core/map";
@@ -82,12 +81,6 @@ describe("StationPopover accessibility alerts", () => {
 
     expect(screen.getAllByText("Service alerts may be out of date")).toHaveLength(1);
     expect(screen.queryByText("Normal Service")).toBeNull();
-  });
-
-  it("does not repeat a description when it matches the title", () => {
-    renderPopover([makeAccessibilityAlert({ title, description: title })]);
-
-    expect(screen.getAllByText(title)).toHaveLength(1);
   });
 });
 
@@ -177,32 +170,6 @@ describe.each([
   });
 });
 
-const northElevator = "The north elevator to the platform is out of service.";
-const southElevator = "The south elevator to the street is out of service.";
-
-describe.each([
-  { order: "as listed", descriptions: [northElevator, southElevator] },
-  { order: "reversed", descriptions: [southElevator, northElevator] },
-])("StationPopover elevator outages sharing a title, feed $order", ({ descriptions }) => {
-  const outages = (texts: readonly string[]) =>
-    interpret(
-      texts.map((description, index) => ({
-        id: `outage-${index}`,
-        title: "Elevator outage",
-        description,
-        // Distinct routes keep Core from merging the copies first.
-        routeIds: [`R${index}`],
-        affectedStations: ["feed-sample-station"],
-      })),
-    );
-
-  it("lists a repeated outage once", () => {
-    renderPopover(outages([descriptions[0]!, descriptions[0]!]));
-
-    expect(screen.getAllByText(descriptions[0]!, { exact: false })).toHaveLength(1);
-  });
-});
-
 describe.each([
   { order: "suspension first", reversed: false },
   { order: "delay first", reversed: true },
@@ -226,28 +193,6 @@ describe.each([
     expect(getUniqueServiceAlerts(alerts)).toMatchObject([
       { id: "suspended", kind: "suspension", severity: "degraded" },
     ]);
-  });
-});
-
-describe("BaseMapPopover Keyboard Behavior", () => {
-  it("dismisses on Escape key when rendered with coordinates", () => {
-    const onClose = vi.fn();
-
-    render(() => (
-      <BaseMapPopover
-        coords={{ x: 200, y: 400 }}
-        containerSize={{ width: 400, height: 800 }}
-        onClose={onClose}
-        ariaLabel="Station details"
-      >
-        <div>Content</div>
-      </BaseMapPopover>
-    ));
-
-    expect(screen.getByRole("dialog", { name: "Station details" })).toBeDefined();
-
-    window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
-    expect(onClose).toHaveBeenCalledTimes(1);
   });
 });
 

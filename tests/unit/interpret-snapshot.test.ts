@@ -2368,6 +2368,25 @@ it.each([0])(
   },
 );
 
+it("suspends no network for one cancelled trip merged into its delay", () => {
+  const notice = {
+    id: "notice",
+    effect: "SIGNIFICANT_DELAYS",
+    title: "Delays across the network",
+    startsAt: NOW,
+    updatedAt: NOW,
+  };
+  const trip = { ...notice, effect: "NO_SERVICE", title: "Trip cancelled", tripIds: ["trip"] };
+  const sourceCopies = [notice, { ...trip, tripScoped: true }];
+
+  const { alerts } = interpretSnapshot(feed([Object.assign({ ...notice }, { sourceCopies })]), {
+    agencyId: "sample",
+    now: NOW,
+  });
+
+  expect(alerts.map(({ scope, severity }) => [scope, severity])).toEqual([["network", "degraded"]]);
+});
+
 it.each([[undefined, "No service"]])(
   "shows a trip-resolved platform alert as a delay at its station: %s, %s",
   (effect, title) => {

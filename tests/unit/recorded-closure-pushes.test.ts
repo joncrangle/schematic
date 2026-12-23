@@ -531,6 +531,51 @@ describe("a closed day a partial source states", () => {
     ]);
   });
 
+  it("still pushes a longer suspension, and a loss on the rider's own line, on a closed day", async () => {
+    const storm: AgencyAlert = {
+      id: "storm",
+      kind: "suspension",
+      severity: "severe",
+      lifecycle: "active",
+      scope: "network",
+      title: "Storm damage",
+      startsAt: at("2026-12-25T06:30:00Z"),
+      endsAt: at("2026-12-28T05:00:00Z"),
+      updatedAt: at("2026-12-25T06:30:00Z"),
+    };
+    const washout: AgencyAlert = {
+      ...storm,
+      id: "washout",
+      scope: "line",
+      title: "Line 1 washout",
+      affectedLineIds: ["1"],
+      endsAt: at("2026-12-26T05:00:00Z"),
+    };
+    for (const extra of [storm, washout]) {
+      const { sent, payloads } = await replay(
+        [
+          { now: "2026-12-25T06:00:00Z", html: NOTICE },
+          { now: "2026-12-25T07:00:00Z", html: NOTICE, extra },
+        ],
+        read,
+      );
+      expect(sent).toEqual([
+        [1, 0],
+        [1, 0],
+      ]);
+      expect(payloads.at(-1)!.data?.alertId).toBe(extra.id);
+    }
+  });
+
+  it("pushes a closed day although its notice was last sent the evening before", async () => {
+    const { sent } = await replay([{ now: "2026-12-25T05:00:30Z", board: NOTICE }], {
+      ...read,
+      hasBoard: true,
+      hasOldRow: true,
+    });
+    expect(sent).toEqual([[1, 0]]);
+  });
+
   it("gives a row sent before days had an identity its one all-clear", async () => {
     const { sent } = await replay(
       [
@@ -588,4 +633,45 @@ it("closes only the named routes, and ends them apart from a whole closure that 
   expect(
     endedClosureIdentities(partial, at("2026-12-26T17:00:00Z")).map(({ value }) => value),
   ).toEqual(["2026-12-24", "2026-12-24 9"]);
+});
+
+it("keeps only closed days that may push from an outdated read", () => {
+  const day = (id: string, value: string, isPartial?: true): AgencyAlert => ({
+    id,
+    kind: "suspension",
+    severity: "severe",
+    lifecycle: "active",
+    scope: "network",
+    title: "Closed",
+    startsAt: at(`${value}T05:00:00Z`),
+    updatedAt: 0,
+    partialSourceOnly: isPartial,
+    incidentIdentity: { namespace: "stated-closure", value },
+  });
+  const outdated: AgencySnapshot = {
+    agencyId: "fictional",
+    generatedAt: 0,
+    freshness: "stale",
+    alerts: [
+      day("recorded", "2026-12-25"),
+      day("complete", "2026-12-26"),
+      day("partial", "2026-12-26", true),
+      { ...day("other", "2026-12-26"), incidentIdentity: { namespace: "board", value: "7" } },
+    ],
+  };
+  const evaluated = recordedClosureSnapshot(manifest, outdated, at("2026-12-26T17:00:00Z"))!;
+
+  expect(evaluated).toMatchObject({ freshness: "stale", partialRead: true });
+  expect(
+    evaluated.alerts.map((alert) => [
+      alert.id,
+      alert.partialSourceOnly,
+      alert.incidentIdentity?.value,
+    ]),
+  ).toEqual([
+    ["recorded", true, "2026-12-25"],
+    ["complete", true, undefined],
+    ["partial", true, "2026-12-26"],
+    ["other", true, "7"],
+  ]);
 });

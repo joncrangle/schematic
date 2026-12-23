@@ -222,4 +222,52 @@ describe("trip-only pushes", () => {
       { first: [], queued: ["clear trips"] },
     ]);
   });
+
+  it("push both notices again when saving the second one's all-clear failed", async () => {
+    const second = { ...trips, id: "second", title: "More trips cancelled" };
+    const { results } = await evaluate(
+      [{ alerts: [trips, second] }, { alerts: [] }, { alerts: [trips, second] }],
+      () => accepted,
+      { failFollowerSaves: 1 },
+    );
+
+    expect([...results[2]!.queued].sort()).toEqual(["second", "trips"]);
+  });
+
+  it("leave a notice's route row in place when it is edited to name only trips", async () => {
+    const edited = { ...trips, id: "route" };
+    const { results } = await evaluate([{ alerts: [route] }, { alerts: [edited] }, { alerts: [] }]);
+
+    expect(results.slice(1)).toEqual([
+      { first: [], queued: [] },
+      { first: ["clear route"], queued: [] },
+    ]);
+  });
+
+  it.each([
+    { statusCode: 503, retryAfterAt: undefined, next: ["route"] },
+    { statusCode: 429, retryAfterAt: NOW + 30 * MINUTE, next: [] },
+  ])(
+    "delay the next route suspension after a $statusCode only when the provider asks",
+    async ({ statusCode, retryAfterAt, next }) => {
+      const { results } = await evaluate([{ alerts: [trips] }, { alerts: [route] }], (alertId) =>
+        alertId === "trips" ? rejected(statusCode, retryAfterAt) : accepted,
+      );
+
+      expect(results[1]!.first).toEqual(next);
+    },
+  );
+
+  it.each([
+    { refusal: "outright", retryAfter: false },
+    { refusal: "with a retry time", retryAfter: true },
+  ])("never drop a subscriber refused $refusal, however often", async ({ retryAfter }) => {
+    const { results, subscribers } = await evaluate(
+      Array.from({ length: 12 }, (_, index) => ({ alerts: [trips], hour: index * 2 })),
+      () => rejected(403, retryAfter ? NOW + 1 : undefined),
+    );
+
+    expect(results.map(({ queued }) => queued)).toEqual(Array(12).fill(["trips"]));
+    expect(subscribers).toHaveLength(1);
+  });
 });

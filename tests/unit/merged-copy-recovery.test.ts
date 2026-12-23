@@ -242,4 +242,27 @@ describe("an all-clear beside a merged notice with a severe copy", () => {
       expect(snapshotOf(merged, START).alerts).toMatchObject([{ scope: "network" }]);
     },
   );
+
+  it("sends an all-clear held for an equipment notice once that notice leaves", async () => {
+    const equipment: Notice = {
+      id: "lift",
+      title: "Lift out on Route 3",
+      routeIds: ["3"],
+      effect: "ACCESSIBILITY_ISSUE",
+      raisingEffects: ["NO_SERVICE"],
+    };
+    const subscription = {
+      ...rider,
+      favouriteStations: [{ agencyId: "sample", stationName: "Elm" }],
+    };
+
+    const [, second, third] = await replay(subscription, [
+      [elmClosure, equipment],
+      [equipment],
+      [],
+    ]);
+
+    expect(second).toEqual([]);
+    expect(third).toEqual([expect.stringContaining("Service Resumed")]);
+  });
 });

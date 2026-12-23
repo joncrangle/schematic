@@ -15,8 +15,24 @@ vi.mock("~/agencies/agencyCatalog", async () => {
       },
     ],
   });
+  const linked = makeTestManifest({
+    id: "linked-pages",
+    alerts: [
+      {
+        type: "web",
+        parser: "notice-blocks",
+        url: "https://linked.test/list",
+        coverage: "partial",
+        noticeBlocks: { block: ".alert", detailPages: true },
+      },
+    ],
+  });
   return {
-    agencyCatalog: [...testAgencyCatalog, { manifest: page, schematic: makeTestSchematic() }],
+    agencyCatalog: [
+      ...testAgencyCatalog,
+      { manifest: page, schematic: makeTestSchematic() },
+      { manifest: linked, schematic: makeTestSchematic() },
+    ],
   };
 });
 // @vitest-environment happy-dom
@@ -184,7 +200,8 @@ describe("a closure only a web page states", () => {
       expect(await read("2026-12-25T21:01-05:00", "<html><body>FAQ</body></html>")).toEqual(
         nothing,
       );
-      expect(await read("2026-12-25T21:02-05:00")).toEqual(nothing);
+      for (const at of ["21:02", "21:03"])
+        expect(await read(`2026-12-25T${at}-05:00`)).toEqual(nothing);
     },
   );
 
@@ -192,19 +209,17 @@ describe("a closure only a web page states", () => {
     stubHost("cloudflare");
     const start = Date.parse("2026-12-25T10:00-05:00");
     const clock = vi.spyOn(Date, "now");
-    const feed = encodeFeed(start / 1000, [
-      encodeAlertEntity({
-        id: "detour",
-        selectors: [{ routeId: "9" }],
-        effect: 4,
-        headline: "Detour",
-      }),
-    ]);
-    let isUp = true;
+    const feed = (headline: string) =>
+      encodeFeed(start / 1000, [
+        encodeAlertEntity({ id: "detour", selectors: [{ routeId: "9" }], effect: 4, headline }),
+      ]);
+    let headline: string | undefined = "Detour";
+    let isPageUp = true;
     vi.stubGlobal("fetch", async (url: string) => {
-      if (!isUp) return new Response(null, { status: 500 });
+      if (url.endsWith("/alerts") ? !headline : !isPageUp)
+        return new Response(null, { status: 500 });
       return new Response(
-        url.endsWith("/alerts") ? new Uint8Array(feed) : page("December 25, 2026"),
+        url.endsWith("/alerts") ? new Uint8Array(feed(headline!)) : page("December 25, 2026"),
       );
     });
     const titlesAfter = async (seconds: number) => {
@@ -215,13 +230,56 @@ describe("a closure only a web page states", () => {
     const closure = "December 25, 2026: No service";
 
     expect(await titlesAfter(0)).toEqual([closure, "Detour"]);
-    isUp = false;
+    headline = undefined;
+    isPageUp = false;
     // The grace period runs from the first failure, at 20 seconds, and ends during a cooldown.
     for (const seconds of [20, 25, 70, 79])
       expect(await titlesAfter(seconds)).toEqual([closure, "Detour"]);
     for (const seconds of [80, 100, 3600]) expect(await titlesAfter(seconds)).toEqual([closure]);
-    isUp = true;
+    headline = "Detour";
+    isPageUp = true;
     expect(await titlesAfter(3620)).toEqual([closure, "Detour"]);
+    // One source that loads is news, so nothing holds it back.
+    headline = "New detour";
+    isPageUp = false;
+    expect(await titlesAfter(3640)).toEqual([closure, "New detour"]);
+  });
+
+  it("outlives failures of the list that links to it and of its own page", async () => {
+    stubHost("self-hosted");
+    const start = Date.parse("2026-12-25T10:00-05:00");
+    const clock = vi.spyOn(Date, "now");
+    const link = (name: string) =>
+      `<div class="alert"><h2><a href="/${name}">${name}</a></h2></div>`;
+    const notice = (title: string) =>
+      `<html><body><div class="alert"><h2>${title}</h2><p>Route 9 is affected.</p></div></body></html>`;
+    const up: Record<string, string | undefined> = {};
+    vi.stubGlobal("fetch", async (url: string) => {
+      const html = up[new URL(url).pathname.slice(1)];
+      return html ? new Response(html) : new Response(null, { status: 500 });
+    });
+    const readAfter = async (seconds: number, pages: typeof up) => {
+      clock.mockReturnValue(start + seconds * 1000);
+      Object.assign(up, pages);
+      const response = await handleSnapshotGet("linked-pages");
+      return ((await response.json()) as AgencySnapshot).alerts.map(({ title }) => title).sort();
+    };
+    const list = `<html><body>${link("closure")}${link("detour")}</body></html>`;
+
+    expect(
+      await readAfter(0, { list, closure: notice("Route 9 closed"), detour: notice("Detour") }),
+    ).toEqual(["Detour", "Route 9 closed"]);
+    expect(await readAfter(20, { closure: undefined, detour: notice("Detour ended") })).toEqual([
+      "Detour ended",
+      "Route 9 closed",
+    ]);
+    // The last read comes after the last whole snapshot has stopped standing in.
+    await readAfter(40, { closure: notice("Route 9 closed") });
+    for (const seconds of [60, 140])
+      expect(await readAfter(seconds, { list: undefined })).toEqual([
+        "Detour ended",
+        "Route 9 closed",
+      ]);
   });
 });
 

@@ -1,23 +1,8 @@
-vi.mock("~/agencies/agencyCatalog", async () => {
-  const { testAgencyCatalog } = await import("../helpers/agency-fixtures");
-  return { agencyCatalog: testAgencyCatalog };
-});
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { Effect, Layer } from "effect";
+import { makeRider, makeSuspension, openScheduler } from "../helpers/scheduler-harness";
+import { describe, expect, it, vi } from "vitest";
+import { Effect } from "effect";
 import type { AgencyAlert } from "~/agencies/types";
-import { makeTestProvider } from "../helpers/agency-fixtures";
-import { loadDatabaseSync } from "../helpers/sqlite-fixture";
-import {
-  captureServerEnvChannels,
-  clearServerEnvChannels,
-  setGlobalEnvChannel,
-} from "../helpers/env-channels";
-import {
-  createNodeSqliteBinding,
-  type D1DatabaseBinding,
-} from "~/infrastructure/storage/RuntimeBindings";
 import type { PushSubscriptionRecord } from "~/domain/notifications/types";
-import { dangerouslyRegisterProvider, dangerouslyResetProviders } from "~/agencies/registry";
 import { createInvocationBudget } from "~/infrastructure/http/InvocationIo";
 import { agencyTaskRunner } from "~/services/AgencyTaskRunner";
 import {
@@ -27,57 +12,11 @@ import {
 import {
   FAST_ALERT_SOURCE_TYPES,
   runEvaluationCycle,
-  resetSchedulerForTests,
 } from "~/services/notifications/ProductionScheduler";
-const { notificationDb } = vi.hoisted(() => ({
-  notificationDb: { current: undefined as D1DatabaseBinding | undefined },
-}));
-vi.mock("~/infrastructure/storage/SubscriptionRepository", async (importOriginal) => {
-  const actual =
-    await importOriginal<typeof import("~/infrastructure/storage/SubscriptionRepository")>();
-  return {
-    ...actual,
-    createLiveNotificationsRepositoryLayer: (
-      options: Parameters<typeof actual.createLiveNotificationsRepositoryLayer>[0],
-    ) =>
-      Layer.succeed(
-        actual.SubscriptionRepository,
-        actual.makeD1SubscriptionRepositoryService(notificationDb.current!, {
-          fallbackTimezone: "UTC",
-          queryBudget: options?.queryBudget,
-        }),
-      ),
-  };
-});
-vi.mock("~/infrastructure/logging/logger", () => ({
-  logger: { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), getLevel: () => "none" },
-}));
-const DatabaseSync = await loadDatabaseSync();
-const vapidVarNames = ["VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "VAPID_SUBJECT"] as const;
-const restoreEnvChannels = captureServerEnvChannels(vapidVarNames);
-afterEach(async () => {
-  restoreEnvChannels();
-  await resetSchedulerForTests();
-  dangerouslyResetProviders();
-  notificationDb.current = undefined;
-  vi.restoreAllMocks();
-  vi.clearAllMocks();
-  vi.unstubAllGlobals();
-});
 
 const BASE = Date.parse("2026-10-14T12:00:00Z");
 
-const closure = (id: string, lineId = "1"): AgencyAlert => ({
-  id,
-  title: `Service suspended ${id}`,
-  kind: "suspension",
-  severity: "severe",
-  lifecycle: "active",
-  scope: "line",
-  affectedLineIds: [lineId],
-  startsAt: 0,
-  updatedAt: 0,
-});
+const closure = (id: string, lineId = "1") => makeSuspension(id, { affectedLineIds: [lineId] });
 /** Still published but no longer severe, so a push owed for it is a late push. */
 const slowdown = (id: string): AgencyAlert => ({
   ...closure(id),
@@ -86,28 +25,8 @@ const slowdown = (id: string): AgencyAlert => ({
   severity: "degraded",
 });
 
-const rider = (id: string, agencyIds: readonly string[], lineId = "1"): PushSubscriptionRecord => ({
-  id,
-  endpoint: `https://example.test/${id}`,
-  auth: "fictional-auth",
-  p256dh: "fictional-key",
-  favouriteLines: agencyIds.map((agencyId) => ({ agencyId, lineId })),
-  favouriteStations: [],
-  favouriteSurfaceRoutes: [],
-  commuteSchedules: [
-    {
-      id: "window",
-      label: "Window",
-      enabled: true,
-      days: [0, 1, 2, 3, 4, 5, 6],
-      start: "00:00",
-      end: "23:59",
-    },
-  ],
-  timezone: "UTC",
-  createdAt: Date.now(),
-  updatedAt: Date.now(),
-});
+const rider = (id: string, agencyIds: readonly string[], lineId = "1") =>
+  makeRider(id, { favouriteLines: agencyIds.map((agencyId) => ({ agencyId, lineId })) });
 
 const riders = (prefix: string, agencyId: string, count: number) =>
   Array.from({ length: count }, (_, index) =>
@@ -120,7 +39,7 @@ interface OwedPush {
   readonly alert: AgencyAlert;
 }
 
-describe.skipIf(!DatabaseSync)("late pushes within a Workers query budget", () => {
+describe("late pushes within a Workers query budget", () => {
   /** Runs scheduled ticks over fixed reads and reports every push, diagnostic and cursor. */
   async function run(
     reads: Readonly<Record<string, readonly AgencyAlert[]>>,
@@ -132,49 +51,17 @@ describe.skipIf(!DatabaseSync)("late pushes within a Workers query budget", () =
     /** An agency whose evaluation also hands the scheduler a late pass that fails. */
     failingLatePassOf?: string,
   ) {
-    await resetSchedulerForTests();
-    dangerouslyResetProviders();
     let tick = 0;
-    clearServerEnvChannels(vapidVarNames);
-    setGlobalEnvChannel({
-      VAPID_PUBLIC_KEY: "fictional-public",
-      VAPID_PRIVATE_KEY: "fictional-private",
+    const sent: string[] = [];
+    const diagnostics: EvaluationDiagnostic[] = [];
+    const { db, repository } = await openScheduler({
+      agencies: Object.keys(reads),
+      read: (agencyId) => ({ alerts: reads[agencyId] ?? [] }),
+      send: (subscription, payload) =>
+        void sent.push(`${subscription.id} ${payload.data!.alertId}`),
+      riders: subscribers,
+      evaluator: { onDiagnostic: (event) => diagnostics.push(event) },
     });
-    vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () => new Response(null, { status: 404 })),
-    );
-    for (const id of Object.keys(reads))
-      dangerouslyRegisterProvider(
-        makeTestProvider({
-          id,
-          alerts: [
-            { type: "json", parser: "generic-alert-feed", url: `https://example.test/${id}` },
-          ],
-        }),
-      );
-    const runtimeModule = await import("~/services/AgencyRuntime");
-    const createRuntime = runtimeModule.createAgencyRuntime;
-    vi.spyOn(runtimeModule, "createAgencyRuntime").mockImplementation((provider, options) => ({
-      ...createRuntime(provider, options),
-      hasSnapshot: true,
-      getSnapshot: async () => ({
-        agencyId: provider.manifest.id,
-        generatedAt: 0,
-        freshness: "live",
-        alerts: reads[provider.manifest.id] ?? [],
-      }),
-    }));
-    const { SubscriptionRepository, makeD1SubscriptionRepositoryService } =
-      await import("~/infrastructure/storage/SubscriptionRepository");
-    const { AlertEvaluatorService, createLiveAlertEvaluatorService } =
-      await import("~/services/notifications/AlertEvaluatorService");
-    const { createMockVapidClient } = await import("~/infrastructure/notifications/VapidClient");
-    const db = await createNodeSqliteBinding(":memory:", DatabaseSync!);
-    const repository = makeD1SubscriptionRepositoryService(db, { fallbackTimezone: "UTC" });
-    for (const subscription of subscribers)
-      await Effect.runPromise(repository.upsertSubscription(subscription));
     for (const [index, row] of owed.entries()) {
       const incidentKey = incidentKeyForAlert(row.agencyId, row.alert);
       await Effect.runPromise(
@@ -205,33 +92,6 @@ describe.skipIf(!DatabaseSync)("late pushes within a Workers query budget", () =
           deliveredAt: BASE - 120_000,
         }),
       );
-    notificationDb.current = db;
-    const sent: string[] = [];
-    const diagnostics: EvaluationDiagnostic[] = [];
-    const evaluator = await Effect.runPromise(
-      Effect.gen(function* () {
-        return yield* AlertEvaluatorService;
-      }).pipe(
-        Effect.provide(
-          createLiveAlertEvaluatorService({
-            onDiagnostic: (event) => diagnostics.push(event),
-          }).pipe(
-            Layer.provide(
-              Layer.merge(
-                Layer.succeed(SubscriptionRepository, repository),
-                createMockVapidClient(async (subscription, payload) => {
-                  sent.push(`${subscription.id} ${payload.data!.alertId}`);
-                  return { success: true, statusCode: 201, expired: false };
-                }),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-    vi.spyOn(agencyTaskRunner, "getEvaluationStackEffect").mockReturnValue(
-      Effect.succeed({ evaluator }),
-    );
     if (failingLatePassOf !== undefined) {
       const evaluateSnapshot = agencyTaskRunner.evaluateSnapshot.bind(agencyTaskRunner);
       vi.spyOn(agencyTaskRunner, "evaluateSnapshot").mockImplementation(
@@ -348,7 +208,7 @@ describe.skipIf(!DatabaseSync)("late pushes within a Workers query budget", () =
 });
 
 // The sweeps run hundreds of reads, so wall time tracks machine load rather than behaviour.
-describe.skipIf(!DatabaseSync)("a query held for a ledger write", { timeout: 30_000 }, () => {
+describe("a query held for a ledger write", { timeout: 30_000 }, () => {
   interface Seed {
     readonly subscriptionId: string;
     readonly agencyId: string;
@@ -379,15 +239,22 @@ describe.skipIf(!DatabaseSync)("a query held for a ledger write", { timeout: 30_
 
   /** One scheduled read of two agencies, then reads with budget to spare. */
   async function read(geometry: Geometry) {
-    const { SubscriptionRepository, makeD1SubscriptionRepositoryService } =
-      await import("~/infrastructure/storage/SubscriptionRepository");
-    const { AlertEvaluatorService, createLiveAlertEvaluatorService } =
-      await import("~/services/notifications/AlertEvaluatorService");
-    const { createMockVapidClient } = await import("~/infrastructure/notifications/VapidClient");
-    const db = await createNodeSqliteBinding(":memory:", DatabaseSync!);
-    const seeding = makeD1SubscriptionRepositoryService(db, { fallbackTimezone: "UTC" });
-    for (const subscriber of [...geometry.alpha.riders, ...geometry.beta.riders])
-      await Effect.runPromise(seeding.upsertSubscription(subscriber));
+    const sent: string[] = [];
+    const {
+      db,
+      over,
+      repository: seeding,
+      evaluator,
+    } = await openScheduler({
+      agencies: ["alpha", "beta"],
+      read: () => ({}),
+      send: (subscription, payload) => {
+        const { alertId, lineId } = payload.data!;
+        const isClear = !payload.title.startsWith("🚨");
+        sent.push(`${subscription.id} ${isClear ? `clear ${alertId} line ${lineId}` : alertId}`);
+      },
+      riders: [...geometry.alpha.riders, ...geometry.beta.riders],
+    });
     for (const [index, seed] of geometry.alpha.seeds.entries())
       await Effect.runPromise(
         seeding.recordDelivery({
@@ -397,35 +264,7 @@ describe.skipIf(!DatabaseSync)("a query held for a ledger write", { timeout: 30_
           deliveredAt: BASE - 60_000,
         }),
       );
-    const budgeted = makeD1SubscriptionRepositoryService(db, {
-      fallbackTimezone: "UTC",
-      queryBudget: createInvocationBudget(geometry.limit),
-    });
-    const sent: string[] = [];
-    const evaluator = await Effect.runPromise(
-      Effect.gen(function* () {
-        return yield* AlertEvaluatorService;
-      }).pipe(
-        Effect.provide(
-          createLiveAlertEvaluatorService().pipe(
-            Layer.provide(
-              Layer.merge(
-                Layer.succeed(SubscriptionRepository, seeding),
-                createMockVapidClient(async (subscription, payload) => {
-                  const isClear = !payload.title.startsWith("🚨");
-                  sent.push(
-                    isClear
-                      ? `${subscription.id} clear ${payload.data!.alertId} line ${payload.data!.lineId}`
-                      : `${subscription.id} ${payload.data!.alertId}`,
-                  );
-                  return { success: true, statusCode: 201, expired: false };
-                }),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
+    const budgeted = over(createInvocationBudget(geometry.limit));
     const latePasses: Effect.Effect<void, unknown>[] = [];
     // Without lending nothing is ever offered, so every held query stays with its agency.
     class NothingLent extends Set<() => boolean> {

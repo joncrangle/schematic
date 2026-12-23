@@ -118,4 +118,41 @@ describe("notification dispatch isolation and incident transitions", () => {
       }).pipe(Effect.provide(layer)),
     );
   });
+
+  it.each(["stale", "unavailable"] as const)(
+    "preserves the incident ledger without sending from %s snapshots",
+    async (freshness) => {
+      let sends = 0;
+      const dependencies = Layer.merge(
+        createMemorySubscriptionRepository(),
+        createMockVapidClient(async () => {
+          sends++;
+          return { success: true, statusCode: 201, expired: false };
+        }),
+      );
+      const layer = Layer.merge(
+        dependencies,
+        createLiveAlertEvaluatorService().pipe(Layer.provide(dependencies)),
+      );
+      await Effect.runPromise(
+        Effect.gen(function* () {
+          const repo = yield* SubscriptionRepository;
+          const evaluator = yield* AlertEvaluatorService;
+          yield* repo.upsertSubscription(subscription);
+          yield* evaluator.evaluateAndDispatch(snapshot([alert]), now);
+          sends = 0;
+          yield* evaluator.evaluateAndDispatch(snapshot([], freshness), now + 60_000);
+          yield* evaluator.evaluateAndDispatch(
+            snapshot([{ ...alert, id: "other", title: "Another closure" }], freshness),
+            now + 120_000,
+          );
+          expect(sends).toBe(0);
+          expect((yield* repo.getDelivery("metro", alert.id, subscription.id))?.status).toBe(
+            "active_sent",
+          );
+          expect(yield* repo.getDelivery("metro", "other", subscription.id)).toBeNull();
+        }).pipe(Effect.provide(layer)),
+      );
+    },
+  );
 });

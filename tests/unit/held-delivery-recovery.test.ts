@@ -7,11 +7,13 @@ import {
   type AlertDeliveryRecord,
   type PushSubscriptionRecord,
 } from "~/domain/notifications/types";
+import { createInvocationBudget } from "~/infrastructure/http/InvocationIo";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { createMockVapidClient } from "~/infrastructure/notifications/VapidClient";
 import {
   createD1SubscriptionRepository,
   createMemorySubscriptionRepository,
+  makeD1SubscriptionRepositoryService,
   SubscriptionRepository,
 } from "~/infrastructure/storage/SubscriptionRepository";
 import {
@@ -312,6 +314,15 @@ async function replay(
 const both = ["alert closure", "alert detour"];
 
 describe("a route or line with another severe notice", () => {
+  it("retires every notice missing from partial reads for an hour, so each pushes again", async () => {
+    const listed = { notices: [closure, notice("detour", { routeIds: ["15", "16"] })] };
+    const gone = { notices: [], partial: true, retiring: true } as const;
+
+    const { pushes } = await replay([listed, gone, gone, listed]);
+
+    expect(pushes.map((sent) => [...sent].sort())).toEqual([both, [], [], both]);
+  });
+
   it("sends one all-clear for a line only after its last notice leaves", async () => {
     const subscription = lineRider;
     const routeIds = ["1"];
@@ -319,13 +330,35 @@ describe("a route or line with another severe notice", () => {
     const first = { ...closure, routeIds };
     const second = { ...detour, routeIds };
 
-    const { pushes, statuses } = await replay(
+    const { pushes, statuses, texts } = await replay(
       [{ notices: [first, second] }, { notices: [second] }, { notices: [] }, { notices: [] }],
       { subscription },
     );
 
     expect(pushes).toEqual([both, [], ["clear R1"], []]);
+    expect(texts[0]!.title).toBe("🚨 Line R1: No service: closure");
     expect(statuses).toEqual({ closure: "cleared_sent", detour: "cleared_silent" });
+  });
+
+  it("pushes a notice again once its start is corrected to a later day that arrives", async () => {
+    // One source covers only part of the agency, so no read may send an all-clear.
+    const read = (minutes: number, notice: Notice): Read => ({
+      minutes,
+      notices: [notice],
+      partial: true,
+      retiring: true,
+    });
+    const upcoming = { ...closure, startsAt: START + 2 * 24 * 60 * MINUTE };
+
+    const { pushes } = await replay([
+      read(0, closure),
+      read(10, upcoming),
+      read(70, upcoming),
+      read(2 * 24 * 60, upcoming),
+      read(1, upcoming),
+    ]);
+
+    expect(pushes).toEqual([["alert closure"], [], [], ["alert closure"], []]);
   });
 
   it("pushes a returning notice that ended while another push was rejected (memory)", async () => {
@@ -345,6 +378,26 @@ describe("a route or line with another severe notice", () => {
 
     expect(pushes).toEqual([["alert closure"], [], ["alert closure"], ["clear 15"]]);
   });
+
+  it.each([
+    { when: "inside the window", closed: false, rejected: false },
+    { when: "outside the window", closed: true, rejected: false },
+    { when: "with its push rejected", closed: false, rejected: true },
+  ])(
+    "pushes an incident again after its notice was rewritten $when",
+    async ({ closed, rejected }) => {
+      const reworded = { ...closure, routeIds: ["20"], title: "Bravo" };
+      const twin = { ...detour, title: closure.title };
+
+      const { pushes } = await replay([
+        { notices: [closure] },
+        { notices: [reworded], refused: "closure", closed, rejected },
+        { notices: [reworded, twin], refused: "closure" },
+      ]);
+
+      expect(pushes).toEqual([["alert closure"], [], ["alert detour"]]);
+    },
+  );
 });
 
 describe.each<Store>(["memory", "SQL"])("a route whose other notice goes away (%s)", (store) => {
@@ -504,6 +557,24 @@ describe.each<Store>(["memory", "SQL"])("repeated rejections (%s)", (store) => {
       attempted.filter((read) => read >= opening.length).map((read) => read - opening.length),
     ).toEqual(expected);
   });
+
+  it.each([
+    { failure: "a rate limit", rejected: { statusCode: 429 } },
+    { failure: "a named wait", rejected: { statusCode: 503, waitMinutes: 30 } },
+    { failure: "a hard rejection", rejected: { statusCode: 400 } },
+  ])("backs a repeat off at once after $failure", async ({ rejected }) => {
+    const { pushes } = await replay(
+      [
+        { notices: [closure] },
+        { notices: [eased] },
+        { notices: [closure], rejected },
+        { notices: [eased, detour], minutes: 1 },
+      ],
+      { store },
+    );
+
+    expect(pushes.at(-1)).toEqual([]);
+  });
 });
 
 describe.each<Store>(["memory", "SQL"])("late push delivery (%s)", (store) => {
@@ -520,6 +591,27 @@ describe.each<Store>(["memory", "SQL"])("late push delivery (%s)", (store) => {
     expect(texts).toEqual([
       { title: "🚨 Route 15: Transit Alert", body: "Transit service alert", url: "/" },
     ]);
+  });
+
+  it("sends once across overlapping evaluations", async () => {
+    const { pushes } = await replay(
+      [
+        { notices: [closure], rejected: true },
+        { notices: [eased], overlapped: true },
+      ],
+      { store },
+    );
+
+    expect(pushes.at(-1)).toEqual(["alert closure"]);
+  });
+
+  it("quotes the notice while it still reaches the rider's route", async () => {
+    const { texts } = await replay(
+      [{ notices: [closure], refused: "closure" }, { notices: [eased] }],
+      { store },
+    );
+
+    expect(texts).toEqual([expect.objectContaining({ title: "🚨 Transit: Delays: closure" })]);
   });
 });
 
@@ -587,6 +679,54 @@ describe("held notices", () => {
 
     expect(pushes).toEqual([both, ["alert detour"], [], ["clear 15"]]);
   });
+
+  it("holds a route's all-clear while a delivered network notice eases", async () => {
+    const storm = notice("detour", { title: "No service anywhere", routeIds: undefined });
+    const eased = { ...downgraded(storm), title: "Delays across the network" };
+
+    const { pushes } = await replay([
+      { notices: [closure] },
+      { notices: [closure, storm] },
+      { notices: [closure, eased] },
+      { notices: [eased] },
+      { notices: [] },
+    ]);
+
+    expect(pushes.slice(0, 4)).toEqual([["alert closure"], ["alert detour"], [], []]);
+    expect([...pushes[4]!].sort()).toEqual(["clear 15", "clear service"]);
+  });
+
+  it("keeps a held notice when its incident is re-sent in a new language", async () => {
+    const original = { ...closure, title: "Alpha" };
+    const twin = { ...detour, title: "Alpha" };
+
+    const { pushes } = await replay([
+      { notices: [original] },
+      { notices: [downgraded(original)] },
+      { notices: [downgraded(original), twin], locale: "fr-CA" },
+      { notices: [downgraded(original)], locale: "fr-CA" },
+      { notices: [], locale: "fr-CA" },
+    ]);
+
+    expect(pushes).toEqual([["alert closure"], [], ["alert detour"], [], ["clear 15"]]);
+  });
+
+  it("holds an all-clear while a row sharing its incident stays published", async () => {
+    const original = { ...closure, title: "Alpha" };
+    const twin = { ...detour, title: "Alpha" };
+    const reworded = { ...original, routeIds: ["20"], title: "Bravo" };
+
+    const { pushes } = await replay([
+      { notices: [original] },
+      { notices: [downgraded(original)] },
+      { notices: [downgraded(original), twin] },
+      { notices: [reworded], refused: "closure" },
+      { notices: [downgraded(original)] },
+      { notices: [] },
+    ]);
+
+    expect(pushes).toEqual([["alert closure"], [], ["alert detour"], [], [], ["clear 15"]]);
+  });
 });
 
 describe.each<Store>(["memory", "SQL"])("an older evaluation saving late (%s)", (store) => {
@@ -607,6 +747,22 @@ describe.each<Store>(["memory", "SQL"])("an older evaluation saving late (%s)", 
     );
 
     expect(pushes).toEqual([["alert closure"], [], [], [], ["clear 15"]]);
+  });
+
+  it("starts the wait again once a missing copy is listed", async () => {
+    const { pushes } = await replay(
+      [
+        { notices: [alpha, bravo] },
+        { notices: [alpha] },
+        { notices: [alpha, bravo] },
+        { notices: [alpha] },
+        { notices: [eased(bravo)] },
+        { notices: [] },
+      ],
+      { store },
+    );
+
+    expect(pushes).toEqual([["alert closure"], [], [], [], [], ["clear 15"]]);
   });
 });
 
@@ -731,6 +887,31 @@ describe.each<Store>(["memory", "SQL"])("what may drop a merged copy (%s)", (sto
 
     expect(pushes).toEqual([["alert closure"], [], [], [], ["clear 15"]]);
   });
+
+  it.each([
+    {
+      reads: "a partial read long after the copy went missing",
+      middle: [{ notices: [alpha] }, { notices: [alpha], partial: true }],
+    },
+    {
+      reads: "a partial read that is first to lack the copy",
+      middle: [{ notices: [alpha], partial: true }, { notices: [alpha] }],
+    },
+    {
+      reads: "complete reads in another language",
+      middle: [
+        { notices: [alpha], locale: "fr-CA" as const },
+        { notices: [alpha], locale: "fr-CA" as const },
+      ],
+    },
+  ])("keeps it through $reads", async ({ middle }) => {
+    const { pushes } = await replay(
+      [{ notices: [alpha, bravo] }, ...middle, { notices: [eased] }, { notices: [] }],
+      { store },
+    );
+
+    expect(pushes).toEqual([["alert closure"], [], [], [], ["clear 15"]]);
+  });
 });
 
 describe.each<Store>(["memory", "SQL"])("narrow guards (%s)", (store) => {
@@ -763,6 +944,58 @@ describe.each<Store>(["memory", "SQL"])("narrow guards (%s)", (store) => {
     );
 
     expect(pushes).toEqual([[], [], ["alert closure"]]);
+  });
+
+  it("claims no all-clear for a row rewritten since it was read", async () => {
+    const { pushes } = await replay(
+      [{ notices: [closure] }, { notices: [], rewritten: true }, { notices: [] }],
+      { store },
+    );
+
+    expect(pushes).toEqual([["alert closure"], [], ["clear 15"]]);
+  });
+
+  it("keeps no all-clear for a held route removed outside the commute window", async () => {
+    const eased = downgraded(closure);
+
+    const { pushes } = await replay(
+      [
+        { notices: [closure] },
+        { notices: [eased], unfavourited: true, closed: true },
+        { notices: [eased] },
+        { notices: [] },
+      ],
+      { store },
+    );
+
+    expect(pushes).toEqual([["alert closure"], [], [], []]);
+  });
+
+  it("closes an owed push unsent for eight days while its notice stays", async () => {
+    const { pushes, owed } = await replay(
+      [
+        { notices: [closure], rejected: true },
+        { notices: [downgraded(closure)], minutes: 9 * day },
+      ],
+      { store },
+    );
+
+    expect(pushes).toEqual([[], []]);
+    expect(owed).toBe(0);
+  });
+
+  it("closes an owed push missing from partial reads for a day", async () => {
+    const { pushes, owed } = await replay(
+      [
+        { notices: [closure], rejected: true },
+        { notices: [downgraded(detour)], partial: true, minutes: 25 * 60 },
+        { notices: [downgraded(closure)] },
+      ],
+      { store },
+    );
+
+    expect(pushes).toEqual([[], [], []]);
+    expect(owed).toBe(0);
   });
 });
 
@@ -909,6 +1142,33 @@ describe.each<Store>(["memory", "SQL"])("a held earlier target (%s)", (store) =>
     expect(pushes.slice(3, 6)).toEqual([["clear 16"], ["alert later"], ["clear 16"]]);
     expect([...pushes[6]!].sort()).toEqual(["clear 16", "clear R2"]);
   });
+
+  it.each([
+    {
+      eased: "its route and a station there",
+      left: downgraded({ ...moved, affectedStations: ["stop-harbour"] }),
+    },
+    {
+      eased: "only a station elsewhere",
+      left: downgraded({ ...first, routeIds: [], affectedStations: ["stop-park"] }),
+    },
+  ])("takes no other row's all-clear while its eased notice names $eased", async ({ left }) => {
+    const { pushes } = await replay(
+      [
+        { notices: [first] },
+        { notices: [first, other] },
+        { notices: [moved, other] },
+        { notices: [left] },
+        { notices: [left, later] },
+        { notices: [left] },
+        { notices: [] },
+      ],
+      { subscription, stationNetwork, store },
+    );
+
+    expect(pushes.slice(3, 6)).toEqual([["clear 16"], ["alert later"], ["clear 16"]]);
+    expect([...pushes[6]!].sort()).toEqual(["clear 16", "clear R2"]);
+  });
 });
 
 describe.each<Store>(["memory", "SQL"])("a notice re-sent under another target (%s)", (store) => {
@@ -1020,6 +1280,8 @@ describe.each<Store>(["memory", "SQL"])("a notice re-sent under another target (
   });
   const quarry = incident(closure, "quarry");
   const quarryOnLine = incident(onLine, "quarry");
+  const bridge = incident(onLine, "bridge");
+  const other = incident(notice("other", { routeIds: ["1"] }), "quarry");
 
   it.each<{ kept: string; reads: readonly Read[] }>([
     {
@@ -1039,6 +1301,24 @@ describe.each<Store>(["memory", "SQL"])("a notice re-sent under another target (
         { notices: [quarryOnLine] },
         { notices: [detour], refused: "detour" },
         { notices: [] },
+      ],
+    },
+    {
+      kept: "a late alert pushed moments earlier",
+      reads: [
+        { notices: [quarry] },
+        { notices: [bridge] },
+        { notices: [bridge, other], rejected: true },
+        { notices: [bridge, downgraded(other)] },
+      ],
+    },
+    {
+      kept: "another held alert of that incident",
+      reads: [
+        { notices: [quarry] },
+        { notices: [bridge] },
+        { notices: [bridge, other, detour], refused: "detour" },
+        { notices: [bridge, downgraded(other)] },
       ],
     },
   ])("leaves the notification of $kept in place", async ({ reads }) => {
@@ -1171,6 +1451,90 @@ describe.each<Store>(["memory", "SQL"])("a notice re-sent under another target (
 
     expect(pushes.at(-1)).toContain("alert other");
   });
+
+  it("clears the earlier target once the notice no longer names it", async () => {
+    const { pushes, texts } = await run([
+      { notices: [closure] },
+      { notices: [onLine] },
+      { notices: [onLine] },
+      { notices: [] },
+    ]);
+
+    expect(pushes).toEqual([["alert closure"], ["alert closure"], ["clear 15"], ["clear R1"]]);
+    expect(texts[2]).toEqual({
+      title: "✅ Service Resumed: Route 15",
+      body: expect.any(String),
+      url: "/",
+    });
+  });
+
+  it("sends one all-clear when two notices owing a target end together", async () => {
+    const moved = [onLine, notice("detour", { routeIds: ["1"] })];
+
+    const { pushes, outstanding } = await run([
+      { notices: [closure, detour] },
+      { notices: moved },
+      { notices: moved },
+      { notices: moved },
+    ]);
+
+    expect(pushes.slice(2)).toEqual([["clear 15"], []]);
+    expect(outstanding).toBe(2);
+  });
+
+  it.each([
+    { change: "disappears", merged: [["twin"], [], []] },
+    { change: "changes on every read", merged: [["twin"], ["second"], ["third"]] },
+  ])("sends on the first clear read while a merged copy $change", async ({ merged }) => {
+    // Identical wording folds each copy into the notice, which then names only the line.
+    const [first, ...later] = merged.map((ids) => [
+      onLine,
+      ...ids.map((id) => notice(id, { title: closure.title, routeIds: ["1"] })),
+    ]);
+    const start = [closure, notice("twin", { title: closure.title })];
+
+    const { pushes } = await run([
+      { notices: start },
+      { notices: first! },
+      ...later.map((notices) => ({ notices })),
+    ]);
+
+    expect(pushes[2]).toEqual(["clear 15"]);
+  });
+
+  it("leaves the tag of a severe incident whose alert has yet to go out", async () => {
+    const { pushes, tags } = await run([
+      { notices: [quarry] },
+      { notices: [bridge] },
+      { notices: [bridge, other], refused: "other" },
+    ]);
+
+    expect(pushes[2]).toEqual(["clear 15"]);
+    expect(tags.at(-1)).not.toBe(tags[0]);
+  });
+
+  it("records nothing for an earlier target the rider no longer follows", async () => {
+    const { outstanding } = await run(
+      [{ notices: [closure] }, { notices: [onLine], unfavourited: true }],
+      { ...lineRider, favouriteSurfaceRoutes: rider.favouriteSurfaceRoutes },
+    );
+
+    expect(outstanding).toBe(1);
+  });
+
+  it("retires it silently once partial reads keep lacking its notice", async () => {
+    const gap = { notices: [], partial: true, retiring: true } as const;
+
+    const { pushes, outstanding } = await run([
+      { notices: [closure] },
+      { notices: [onLine] },
+      gap,
+      gap,
+    ]);
+
+    expect(pushes.slice(2)).toEqual([[], []]);
+    expect(outstanding).toBe(0);
+  });
 });
 
 describe.each<Store>(["memory", "SQL"])("rows left in another language (%s)", (store) => {
@@ -1186,6 +1550,34 @@ describe.each<Store>(["memory", "SQL"])("rows left in another language (%s)", (s
 
     expect(pushes).toEqual([["alert closure"], ["alert detour"], both]);
   });
+
+  it("closes one even when an all-clear for the same incident goes out", async () => {
+    const identity = { namespace: "sample", value: "quarry" };
+    const first = notice("closure", { incidentIdentity: identity });
+    const second = notice("detour", { incidentIdentity: identity });
+
+    const { pushes } = await replay(
+      [
+        { notices: [first] },
+        { notices: [downgraded(first)] },
+        { notices: [downgraded(first), second] },
+        // The held row follows the rider; the severe one stays in the earlier language.
+        { notices: [downgraded(first), second], locale: "fr-CA" },
+        { notices: [], locale: "fr-CA" },
+        { notices: [second], locale: "fr-CA" },
+      ],
+      { store },
+    );
+
+    expect(pushes).toEqual([
+      ["alert closure"],
+      [],
+      ["alert detour"],
+      [],
+      ["clear 15"],
+      ["alert detour"],
+    ]);
+  });
 });
 
 describe.each<Store>(["memory", "SQL"])("a rejected extra push (%s)", (store) => {
@@ -1197,11 +1589,222 @@ describe.each<Store>(["memory", "SQL"])("a rejected extra push (%s)", (store) =>
       reads: [{ notices: [closure] }, { notices: [eased] }, { notices: [closure], rejected: true }],
       next: ["alert detour", "alert closure"],
     },
+    {
+      extra: "held all-clear",
+      reads: [{ notices: [closure] }, { notices: [eased] }, { notices: [], rejected: true }],
+      next: ["alert detour"],
+    },
   ])("after a $extra does not delay the next incident", async ({ reads, next }) => {
     const { pushes } = await replay([...reads, { notices: [eased, detour], minutes: 1 }], {
       store,
     });
 
     expect(pushes.at(-1)).toEqual(next);
+  });
+});
+
+describe.each<Store>(["memory", "SQL"])("every merged source (%s)", (store) => {
+  const alpha = notice("closure", { title: "Alpha" });
+  const bravo = notice("detour", { title: "Alpha" });
+
+  it("holds another all-clear while a merged copy of a rewritten notice has eased", async () => {
+    const other = notice("other", { title: "Bravo" });
+    const rewritten = { ...alpha, title: "Charlie", routeIds: ["20"] };
+
+    const { pushes } = await replay([
+      { notices: [alpha, bravo] },
+      { notices: [alpha, bravo, other] },
+      { notices: [rewritten, downgraded(bravo)] },
+      { notices: [] },
+    ]);
+
+    expect(pushes.slice(0, 3)).toEqual([["alert closure"], ["alert other"], []]);
+    expect(pushes[3]).toEqual(["clear 15"]);
+  });
+
+  it("keeps the all-clear through a closed window while only a copy remains", async () => {
+    const { pushes } = await replay(
+      [
+        { notices: [alpha, bravo] },
+        { notices: [tripOnly(bravo)], closed: true },
+        { notices: [tripOnly(bravo)] },
+        { notices: [] },
+      ],
+      { store },
+    );
+
+    expect(pushes).toEqual([["alert closure"], [], [], ["clear 15"]]);
+  });
+});
+
+describe.each<Store>(["memory", "SQL"])("further holds (%s)", (store) => {
+  it("holds a postponed notice merged with an ended identical one", async () => {
+    const alpha = notice("closure", { title: "Alpha" });
+    const day = 24 * 60 * MINUTE;
+    const postponed = startingAt(alpha, START + 4 * day);
+    const ended = {
+      ...notice("detour", { title: "Alpha" }),
+      startsAt: START - MINUTE,
+      endsAt: START + 100 * MINUTE,
+    };
+
+    const { pushes } = await replay(
+      [{ notices: [alpha] }, { notices: [postponed, ended] }, { notices: [] }],
+      { store },
+    );
+
+    expect(pushes).toEqual([["alert closure"], [], ["clear 15"]]);
+  });
+
+  it("owes a rejected push under every merged copy", async () => {
+    const alpha = notice("closure", { title: "Alpha" });
+    const bravo = notice("detour", { title: "Alpha" });
+
+    const { pushes } = await replay(
+      [
+        { notices: [alpha, bravo], rejected: true },
+        { notices: [{ ...downgraded(bravo), title: "Delays: Alpha" }] },
+      ],
+      { store },
+    );
+
+    expect(pushes).toEqual([[], ["alert detour"]]);
+  });
+
+  it("keeps a held all-clear past eight days when the window can still open", async () => {
+    const eased = downgraded(closure);
+    const day = 24 * 60;
+
+    const { pushes } = await replay(
+      [
+        { notices: [closure] },
+        { notices: [eased], asleep: true },
+        { notices: [eased], asleep: true, minutes: 9 * day },
+        { notices: [] },
+      ],
+      { store },
+    );
+
+    expect(pushes.slice(1)).toEqual([[], [], ["clear 15"]]);
+  });
+});
+
+describe.each<Store>(["memory", "SQL"])(
+  "a station rider's debt beside other lines (%s)",
+  (store) => {
+    const onFirstLine = notice("n", { routeIds: ["1"], affectedStations: ["Campus"] });
+    const onSecondLine = { ...onFirstLine, routeIds: ["2"] };
+    const delayed = delays("o", { routeIds: ["2"], affectedStations: ["Campus"] });
+
+    it("sends the earlier line's all-clear while a delay stays at the station on another line", async () => {
+      const { pushes, texts } = await replay(
+        [
+          { notices: [onFirstLine, delayed] },
+          { notices: [onSecondLine, delayed] },
+          { notices: [delayed] },
+          { notices: [delayed] },
+        ],
+        { subscription: stationRider, store },
+      );
+
+      // The debt's send time follows its own line, so the other line's delay only words it.
+      expect(pushes).toEqual([["alert n"], ["alert n"], ["clear R2", "clear R1"], []]);
+      expect(texts.at(-1)!.title).toBe("⚠️ Service Update: Line R1");
+    });
+  },
+);
+
+describe("an earlier target under a query budget", () => {
+  it("takes no query from a later language's push", async () => {
+    const binding = await createMemoryD1();
+    const repository = (limit?: number) =>
+      makeD1SubscriptionRepositoryService(binding, {
+        fallbackTimezone: "UTC",
+        queryBudget: limit === undefined ? undefined : createInvocationBudget(limit),
+      });
+    const sent: string[] = [];
+    const evaluator = createLiveAlertEvaluatorService().pipe(
+      Layer.provide(
+        Layer.merge(
+          Layer.succeed(SubscriptionRepository, repository()),
+          createMockVapidClient(async (subscription, payload) => {
+            sent.push(`${subscription.id} ${payload.data?.alertId}`);
+            return { success: true, statusCode: 201, expired: false };
+          }),
+        ),
+      ),
+    );
+    const french: PushSubscriptionRecord = {
+      ...lineRider,
+      id: "french",
+      endpoint: "https://push.example.test/french",
+      locale: "fr-CA",
+      favouriteLines: [{ agencyId: "sample", lineId: "R2" }],
+    };
+    const english = { ...rider, favouriteLines: lineRider.favouriteLines };
+    const flood = notice("flood", { routeIds: ["2"] });
+
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const { evaluateAndDispatch } = yield* AlertEvaluatorService;
+        const unbudgeted = repository();
+        yield* unbudgeted.upsertSubscription(english);
+        yield* unbudgeted.getActiveSubscriptions();
+        yield* evaluateAndDispatch(snapshotOf([closure], START), START, { locale: "en-CA" });
+        yield* unbudgeted.upsertSubscription(french);
+        // Three reads and a push for each language, with nothing spare for a third write.
+        const shared = repository(15);
+        const later: Effect.Effect<void>[] = [];
+        const now = START + MINUTE;
+        const notices = [{ ...closure, routeIds: ["1"] }, flood];
+        for (const locale of ["en-CA", "fr-CA"] as const) {
+          yield* evaluateAndDispatch(snapshotOf(notices, now), now, {
+            locale,
+            repository: shared,
+            deferAbsenceObservation: (work) => void later.push(work),
+          });
+        }
+        yield* Effect.all(later, { discard: true });
+      }).pipe(Effect.provide(evaluator)),
+    );
+
+    expect(sent).toEqual(["rider closure", "rider closure", "french flood"]);
+  });
+});
+
+describe("an earlier target left alone in the ledger", () => {
+  it("holds no query during an agency read", async () => {
+    const binding = await createMemoryD1();
+    const budgeted = makeD1SubscriptionRepositoryService(binding, {
+      fallbackTimezone: "UTC",
+      queryBudget: createInvocationBudget(500),
+    });
+    const reserveDeliveryWrite = vi.fn(budgeted.reserveDeliveryWrite!);
+    const evaluator = createLiveAlertEvaluatorService().pipe(
+      Layer.provide(
+        Layer.merge(
+          Layer.succeed(SubscriptionRepository, { ...budgeted, reserveDeliveryWrite }),
+          createMockVapidClient(async () => ({ success: true, statusCode: 201, expired: false })),
+        ),
+      ),
+    );
+    const follower = { ...rider, favouriteLines: lineRider.favouriteLines };
+    const onLine = { ...closure, routeIds: ["1"] };
+
+    await Effect.runPromise(
+      Effect.gen(function* () {
+        const { evaluateAndDispatch } = yield* AlertEvaluatorService;
+        yield* budgeted.upsertSubscription(follower);
+        yield* evaluateAndDispatch(snapshotOf([closure], START), START);
+        yield* evaluateAndDispatch(snapshotOf([onLine], START + MINUTE), START + MINUTE);
+        // The line's row closes unheard outside the window; only the route's debt is left.
+        yield* budgeted.upsertSubscription({ ...follower, commuteSchedules: [] });
+        yield* evaluateAndDispatch(snapshotOf([], START + 2 * MINUTE), START + 2 * MINUTE);
+        reserveDeliveryWrite.mockClear();
+        yield* evaluateAndDispatch(snapshotOf([], START + 3 * MINUTE), START + 3 * MINUTE);
+      }).pipe(Effect.provide(evaluator)),
+    );
+
+    expect(reserveDeliveryWrite).not.toHaveBeenCalled();
   });
 });

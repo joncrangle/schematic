@@ -1,103 +1,43 @@
-vi.mock("~/agencies/agencyCatalog", async () => {
-  const { testAgencyCatalog } = await import("../helpers/agency-fixtures");
-  return { agencyCatalog: testAgencyCatalog };
-});
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { Effect, Layer } from "effect";
+import { makeRider, makeSuspension, openScheduler, warnings } from "../helpers/scheduler-harness";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { Effect } from "effect";
 import type { AgencyAlert } from "~/agencies/types";
-import { dangerouslyRegisterProvider, dangerouslyResetProviders } from "~/agencies/registry";
 import { EVALUATION_LEASE_MS, EVALUATION_RUN_DEADLINE_MS } from "~/domain/notifications/cron";
-import type { PushSubscriptionRecord } from "~/domain/notifications/types";
-import { createMockVapidClient } from "~/infrastructure/notifications/VapidClient";
 import {
-  createD1SubscriptionRepository,
   createMemorySubscriptionRepository,
+  makeD1SubscriptionRepositoryService,
   SubscriptionRepository,
   SubscriptionStorageError,
   type SubscriptionRepositoryService,
 } from "~/infrastructure/storage/SubscriptionRepository";
 import { agencyTaskRunner } from "~/services/AgencyTaskRunner";
 import {
-  AlertEvaluatorService,
-  createLiveAlertEvaluatorService,
-} from "~/services/notifications/AlertEvaluatorService";
-import {
   ALERT_EVALUATION_CRON,
-  resetSchedulerForTests,
   runEvaluationCycle,
   SLOW_ALERT_EVALUATION_CRON,
 } from "~/services/notifications/ProductionScheduler";
-import {
-  captureServerEnvChannels,
-  clearServerEnvChannels,
-  setGlobalEnvChannel,
-} from "../helpers/env-channels";
-import { makeTestProvider } from "../helpers/agency-fixtures";
 import { createMemoryD1 } from "../helpers/memoryD1";
-import { logger } from "~/infrastructure/logging/logger";
 
-const { shared } = vi.hoisted(() => ({ shared: { repository: undefined as unknown } }));
-
-// Every cycle resolves the one repository the test inspects, whichever its store.
-vi.mock("~/infrastructure/storage/SubscriptionRepository", async (importOriginal) => {
-  const actual =
-    await importOriginal<typeof import("~/infrastructure/storage/SubscriptionRepository")>();
-  return {
-    ...actual,
-    createLiveNotificationsRepositoryLayer: () =>
-      Layer.succeed(
-        actual.SubscriptionRepository,
-        shared.repository as SubscriptionRepositoryService,
-      ),
-  };
-});
-
-vi.mock("~/infrastructure/logging/logger", () => ({
-  logger: { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn(), getLevel: () => "none" },
-}));
-
-const vapidVarNames = ["VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "VAPID_SUBJECT"] as const;
-const restoreEnvChannels = captureServerEnvChannels(vapidVarNames);
 // One minute past a quarter hour, so only the slow cadence is due elsewhere.
 const NOW = Date.parse("2026-10-14T12:01:00Z");
 const MINUTE = 60_000;
 const CURSOR = "evaluate-alerts";
 const QUARTER_HOUR = Date.parse("2026-10-14T12:15:00Z");
 
-const rider: PushSubscriptionRecord = {
-  id: "rider",
-  endpoint: "https://push.example.test/rider",
-  p256dh: "fictional-key",
-  auth: "fictional-auth",
-  timezone: "UTC",
+const rider = makeRider("rider", {
   favouriteLines: [{ agencyId: "leased", lineId: "1" }],
-  favouriteStations: [],
-  favouriteSurfaceRoutes: [],
-  commuteSchedules: [
-    {
-      id: "all-day",
-      label: "All day",
-      enabled: true,
-      days: [0, 1, 2, 3, 4, 5, 6],
-      start: "00:00",
-      end: "23:59",
-    },
-  ],
   createdAt: NOW,
   updatedAt: NOW,
-};
+});
 
-const suspension: AgencyAlert = {
-  id: "suspension",
-  title: "Line 1 suspended",
-  kind: "suspension",
-  severity: "severe",
-  lifecycle: "active",
-  scope: "line",
-  affectedLineIds: ["1"],
-  startsAt: 0,
-  updatedAt: 0,
-};
+const openStore = async (store: "memory" | "SQL"): Promise<SubscriptionRepositoryService> =>
+  store === "SQL"
+    ? makeD1SubscriptionRepositoryService(await createMemoryD1(), { fallbackTimezone: "UTC" })
+    : Effect.runPromise(
+        SubscriptionRepository.pipe(
+          Effect.provide(createMemorySubscriptionRepository({ now: () => NOW })),
+        ),
+      );
 
 describe.each(["memory", "SQL"] as const)("the evaluation lease on Workers (%s)", (store) => {
   let now = NOW;
@@ -112,94 +52,35 @@ describe.each(["memory", "SQL"] as const)("the evaluation lease on Workers (%s)"
 
   beforeEach(async () => {
     now = NOW;
-    alerts = [suspension];
+    alerts = [makeSuspension("suspension")];
     sent = [];
     evaluations = 0;
     duringSend = async () => {};
     readTime = () => 0;
-    const db = await createMemoryD1();
-    repository = await Effect.runPromise(
-      Effect.gen(function* () {
-        return yield* SubscriptionRepository;
-      }).pipe(
-        Effect.provide(
-          store === "SQL"
-            ? createD1SubscriptionRepository(db, { fallbackTimezone: "UTC" })
-            : createMemorySubscriptionRepository({ now: () => NOW }),
-        ),
-      ),
-    );
-    shared.repository = repository;
-    // SQL retention pruning reads the real clock.
-    await Effect.runPromise(
-      repository.upsertSubscription({ ...rider, createdAt: Date.now(), updatedAt: Date.now() }),
-    );
-
-    clearServerEnvChannels(vapidVarNames);
-    setGlobalEnvChannel({
-      VAPID_PUBLIC_KEY: "fictional-public",
-      VAPID_PRIVATE_KEY: "fictional-private",
-    });
-    vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () => new Response(null, { status: 404 })),
-    );
-    vi.spyOn(Date, "now").mockImplementation(() => now);
-    dangerouslyRegisterProvider(
-      makeTestProvider({
-        id: "leased",
-        alerts: [{ type: "gtfs-rt", url: "https://example.test/leased" }],
-      }),
-    );
-    const runtimeModule = await import("~/services/AgencyRuntime");
-    const createRuntime = runtimeModule.createAgencyRuntime;
-    vi.spyOn(runtimeModule, "createAgencyRuntime").mockImplementation((provider, options) => ({
-      ...createRuntime(provider, options),
-      hasSnapshot: true,
-      getSnapshot: async () => {
-        const delay = provider.manifest.id === "leased" ? readTime() : 0;
+    repository = await openStore(store);
+    const { evaluator } = await openScheduler({
+      agencies: ["leased"],
+      read: async (agencyId) => {
+        if (agencyId !== "leased") return {};
+        const delay = readTime();
         if (delay > 0) await new Promise((resolve) => setTimeout(resolve, delay));
-        return {
-          agencyId: provider.manifest.id,
-          generatedAt: now,
-          freshness: "live",
-          alerts: provider.manifest.id === "leased" ? alerts : [],
-        };
+        return { alerts };
       },
-    }));
-    const dependencies = Layer.merge(
-      Layer.succeed(SubscriptionRepository, repository),
-      createMockVapidClient(async (_subscription, payload) => {
+      send: async (_subscription, payload) => {
         sent.push(payload.title);
         await duringSend();
-        return { success: true, statusCode: 201, expired: false };
-      }),
-    );
-    const evaluator = await Effect.runPromise(
-      Effect.gen(function* () {
-        return yield* AlertEvaluatorService;
-      }).pipe(Effect.provide(createLiveAlertEvaluatorService().pipe(Layer.provide(dependencies)))),
-    );
-    vi.spyOn(agencyTaskRunner, "getEvaluationStackEffect").mockReturnValue(
-      Effect.succeed({ evaluator }),
-    );
+      },
+      // SQL retention pruning reads the real clock.
+      riders: [{ ...rider, createdAt: Date.now(), updatedAt: Date.now() }],
+      repository,
+    });
+    vi.spyOn(Date, "now").mockImplementation(() => now);
     vi.spyOn(agencyTaskRunner, "evaluateSnapshot").mockImplementation(
       (_provider, snapshot, options) => {
         evaluations += 1;
         return Effect.runPromise(evaluator.evaluateAndDispatch(snapshot, Date.now(), options));
       },
     );
-  });
-
-  afterEach(async () => {
-    vi.useRealTimers();
-    restoreEnvChannels();
-    await resetSchedulerForTests();
-    dangerouslyResetProviders();
-    vi.restoreAllMocks();
-    vi.clearAllMocks();
-    vi.unstubAllGlobals();
   });
 
   const fastTick = () => runEvaluationCycle({ cron: ALERT_EVALUATION_CRON });
@@ -324,20 +205,6 @@ describe.each(["memory", "SQL"] as const)("the evaluation lease on Workers (%s)"
       );
   }
 
-  it("fails a fast run after 1 attempts that cannot reach storage", async () => {
-    const tick = () => fastTick();
-
-    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
-    const acquire = failAttempts(() => true);
-
-    const failed = expect(tick()).rejects.toThrow("storage unavailable");
-    await vi.advanceTimersByTimeAsync(315_000);
-    await failed;
-
-    expect(acquire).toHaveBeenCalledTimes(1);
-    expect(evaluations).toBe(0);
-  });
-
   it("keeps a waiting slow run's claim for ten seconds past its next attempt", async () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     const held = (await abandonedRun(now))!;
@@ -366,14 +233,9 @@ describe.each(["memory", "SQL"] as const)("the evaluation lease on Workers (%s)"
     expect(
       await Effect.runPromise(repository.getDeliveriesForSubscriptions("leased", ["rider"])),
     ).toEqual([]);
-    expect(logger.warn).toHaveBeenCalledWith(
+    expect(warnings).toEqual([
       "ProductionScheduler: evaluation skipped, another run holds the lease",
-      {
-        cron: ALERT_EVALUATION_CRON,
-        waitedMs: expect.any(Number),
-        skippedTicks: expect.any(Number),
-      },
-    );
+    ]);
 
     await Effect.runPromise(held.release());
     now += MINUTE;
@@ -437,26 +299,64 @@ describe.each(["memory", "SQL"] as const)("the evaluation lease on Workers (%s)"
     await fastTick();
     expect(sent).toHaveLength(1);
   });
+
+  it("leaves the cursor alone when no recipient is due", async () => {
+    await Effect.runPromise(
+      repository.upsertSubscription({
+        ...rider,
+        commuteSchedules: [],
+        policyRevision: 1,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+      }),
+    );
+
+    await fastTick();
+
+    expect(await Effect.runPromise(repository.getRecipientRotationCursor(CURSOR))).toBe(0);
+    expect(await isFree()).toBe(true);
+  });
+
+  it.each([
+    { failing: "the first attempt", isFailing: (attempt: number) => attempt === 1 },
+    { failing: "a retry", isFailing: (attempt: number) => attempt === 2 },
+  ])("has a slow run try again when $failing cannot reach storage", async ({ isFailing }) => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const held = (await abandonedRun(now))!;
+    failAttempts(isFailing);
+
+    const cycle = slowTick();
+    await vi.advanceTimersByTimeAsync(10_000);
+    await Effect.runPromise(held.release());
+    await vi.advanceTimersByTimeAsync(5_000);
+    await cycle;
+
+    expect(sent).toHaveLength(1);
+    expect(warnings).toEqual(["ProductionScheduler: evaluation lease attempt failed, retrying"]);
+  });
+
+  it.each([
+    { cadence: "slow", tick: () => slowTick(), attempts: 9 },
+    { cadence: "fast", tick: () => fastTick(), attempts: 1 },
+  ])(
+    "fails a $cadence run after $attempts attempts that cannot reach storage",
+    async ({ tick, attempts }) => {
+      vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+      const acquire = failAttempts(() => true);
+
+      const failed = expect(tick()).rejects.toThrow("storage unavailable");
+      await vi.advanceTimersByTimeAsync(315_000);
+      await failed;
+
+      expect(acquire).toHaveBeenCalledTimes(attempts);
+      expect(evaluations).toBe(0);
+    },
+  );
 });
 
 describe.each(["memory", "SQL"] as const)("lease ownership (%s)", (store) => {
-  async function repository() {
-    const db = await createMemoryD1();
-    return Effect.runPromise(
-      Effect.gen(function* () {
-        return yield* SubscriptionRepository;
-      }).pipe(
-        Effect.provide(
-          store === "SQL"
-            ? createD1SubscriptionRepository(db, { fallbackTimezone: "UTC" })
-            : createMemorySubscriptionRepository(),
-        ),
-      ),
-    );
-  }
-
   it("cannot release a lease another run has since taken", async () => {
-    const repo = await repository();
+    const repo = await openStore(store);
     const take = (at: number) =>
       Effect.runPromise(repo.acquireEvaluationLease(CURSOR, at, EVALUATION_LEASE_MS));
     const first = (await take(NOW))!;

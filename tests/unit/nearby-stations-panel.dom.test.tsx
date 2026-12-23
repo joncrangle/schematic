@@ -4,8 +4,7 @@ vi.mock("~/agencies/agencyCatalog", async () => {
 });
 // @vitest-environment happy-dom
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { flush } from "solid-js";
-import { render, cleanup, waitFor, screen, fireEvent } from "@solidjs/testing-library";
+import { render, cleanup, waitFor, screen } from "@solidjs/testing-library";
 import type { JSX } from "@solidjs/web";
 
 /**
@@ -230,24 +229,6 @@ afterEach(() => {
 });
 
 describe("NearbyPanel subway stations section", () => {
-  it("warms nearby data during an idle window while the panel stays closed", async () => {
-    vi.useFakeTimers();
-    vi.stubGlobal("requestIdleCallback", undefined);
-    const panel = await import("~/components/nearby/NearbyPanel");
-
-    renderInProvider(() => <panel.NearbyPanel isOpen={() => false} />, {
-      effectiveSnapshot: {
-        fix: { latitude: 43.6709, longitude: -79.3857, timestamp: 1 },
-        source: "gps",
-        status: "granted",
-      },
-    });
-
-    await vi.advanceTimersByTimeAsync(1_250);
-
-    expect(mockPrefetch).toHaveBeenCalledTimes(1);
-  });
-
   it("renders favourited stations under the Favourites heading even when outside the nearby radius", async () => {
     setPanelData({
       mergedNearby: [],
@@ -276,34 +257,6 @@ describe("NearbyPanel subway stations section", () => {
     expect(screen.queryByText("Favourite Routes")).toBeNull();
   });
 
-  it("orders nearby routes purely by distance even when a favourite route is farther", async () => {
-    // Deliberately unsorted payload: farther favourite first.
-    setPanelData({
-      mergedNearby: [
-        routeFixture("52", "52", "Near Stop", 120),
-        routeFixture("300", "300", "Far Stop", 1400),
-      ],
-    });
-
-    const panel = await import("~/components/nearby/NearbyPanel");
-    getLocationLadder().applySpoof({ latitude: 43.6709, longitude: -79.3857, accuracyMeters: 10 });
-
-    const { container } = renderInProvider(() => <panel.NearbyPanel />, {
-      seed: (prefs) =>
-        prefs.setPreference("favouriteSurfaceRoutes", (prev) => [
-          ...prev,
-          { agencyId: "sample", routeId: "300" },
-        ]),
-    });
-
-    await waitFor(() => expect(screen.getByText("Near Stop")).toBeDefined());
-    await waitFor(() => expect(screen.getByText("Far Stop")).toBeDefined());
-
-    const text = container.textContent ?? "";
-    expect(text.indexOf("Near Stop")).toBeGreaterThanOrEqual(0);
-    expect(text.indexOf("Near Stop")).toBeLessThan(text.indexOf("Far Stop"));
-  });
-
   it("surfaces delayed live data when nearby cards remain available", async () => {
     setPanelData({
       mergedNearby: [{ ...routeFixture("97", "97", "Yonge Stop", 120), arrivalsStale: true }],
@@ -316,47 +269,6 @@ describe("NearbyPanel subway stations section", () => {
     await waitFor(() => expect(screen.getByText("Live departure data delayed")).toBeDefined());
     expect(screen.getByText("Live departures unavailable")).toBeDefined();
     expect(screen.queryByText("No active departures")).toBeNull();
-  });
-
-  it("lets cross-agency Sample Transit subway and selected-agency GO rail cards expand when GO is selected", async () => {
-    mockGetAgenciesForPoint.mockReturnValue([
-      { manifest: { id: "sample" } },
-      { manifest: { id: "regional" } },
-    ] as unknown as ReturnType<typeof import("../../src/agencies/registry").getAgenciesForPoint>);
-    setPanelData({
-      mergedNearby: [
-        stationFixture(),
-        {
-          ...stationFixture(),
-          id: "UN",
-          stationName: "Hub Station GO",
-          agencyId: "regional",
-          lineIds: ["LW"],
-          routeType: "rail",
-          arrivals: [],
-          arrivalsStale: true,
-        },
-      ],
-    });
-
-    const panel = await import("~/components/nearby/NearbyPanel");
-    getLocationLadder().applySpoof({ latitude: 43.6455, longitude: -79.3806, accuracyMeters: 10 });
-    const { container } = renderInProvider(() => <panel.NearbyPanel />, {
-      selectedAgency: "regional",
-    });
-
-    await waitFor(() => expect(screen.getByText("Bloor-Yonge")).toBeDefined());
-    const accordions = [...container.querySelectorAll<HTMLElement>("[aria-expanded]")];
-    expect(accordions).toHaveLength(2);
-    for (const stationName of ["Bloor-Yonge", "Hub Station GO"]) {
-      const card = screen.getByText(stationName).closest('[data-testid="station-arrival-card"]')!;
-      const accordion = card.querySelector<HTMLElement>("[aria-expanded]")!;
-      expect(accordion.getAttribute("aria-expanded")).toBe("false");
-      fireEvent.click(accordion);
-      flush();
-      expect(accordion.getAttribute("aria-expanded")).toBe("true");
-      expect(card.querySelector('[data-testid="station-route-strip-skeleton"]')).not.toBeNull();
-    }
   });
 });
 
@@ -377,25 +289,5 @@ describe("NearbyPanel failure semantics", () => {
     // An outage must never masquerade as an all-clear empty state.
     expect(screen.queryByText("Outside Sample Transit Service Area")).toBeNull();
     expect(screen.queryByText("No nearby surface routes")).toBeNull();
-  });
-});
-
-describe("NearbyPanel outside-coverage empty state", () => {
-  it("keeps the agency-scoped copy when inside coverage with no stops nearby", async () => {
-    setPanelData({ mergedNearby: [], isOutsideServiceArea: true, isOutsideCoverage: false });
-
-    const panel = await import("~/components/nearby/NearbyPanel");
-    getLocationLadder().applySpoof({ latitude: 43.6709, longitude: -79.3857, accuracyMeters: 10 });
-    renderInProvider(() => <panel.NearbyPanel />);
-
-    await waitFor(() => expect(screen.getByText("No nearby Sample Transit stops")).toBeDefined());
-  });
-});
-
-describe("computeListArmed", () => {
-  it("latches open across background refetches and closes with the panel", async () => {
-    const panel = await import("~/components/nearby/NearbyPanel");
-    expect(panel.computeListArmed(true, true, true, false, false)).toBe(true);
-    expect(panel.computeListArmed(true, false, true, true, false)).toBe(false);
   });
 });

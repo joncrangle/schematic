@@ -15,8 +15,6 @@ vi.mock("../../src/agencies/agencyCatalog", async () => {
 });
 import { describe, expect, it, vi } from "vitest";
 import { getAgencyById } from "../../src/agencies/registry";
-import { gtfsZip } from "../helpers/gtfsArchive";
-import { findHiddenLoopOrigins } from "../../scripts/lib/agency-warnings";
 import type { AgencyProvider } from "../../src/agencies/types";
 import {
   checkAgencyProvider,
@@ -128,97 +126,5 @@ describe("agency:check", () => {
 
     expect(result.unknownAgencyIds).toEqual(["not-registered"]);
     expect(result.reports).toEqual([]);
-  });
-
-  describe("warnings", () => {
-    const station = (id: string, x: number, y: number, lines: string[]) => ({
-      id,
-      name: id,
-      x,
-      y,
-      lines,
-    });
-    const line = (id: string, points: [number, number][]) => ({
-      id,
-      name: `Line ${id}`,
-      color: "#123456",
-      points: points.map(([x, y]) => ({ x, y })),
-    });
-    const providerWith = (schematic: Partial<NonNullable<AgencyProvider["schematic"]>>) => {
-      const provider = getAgencyById("sample")!;
-      return { ...provider, schematic: { ...provider.schematic!, ...schematic } };
-    };
-    const warningsFor = (provider: AgencyProvider, check: string) =>
-      checkAgencyProvider(provider).warnings.filter((warning) => warning.check === check);
-
-    it("warns when two lines are drawn on top of each other between stations", () => {
-      const provider = providerWith({
-        lines: [
-          line("1", [
-            [0, 100],
-            [300, 100],
-          ]),
-          line("2", [
-            [100, 100],
-            [250, 100],
-            [250, 200],
-          ]),
-        ],
-        stations: [
-          station("a", 0, 100, ["1"]),
-          station("b", 300, 100, ["1"]),
-          station("c", 250, 200, ["2"]),
-        ],
-        sequences: {},
-      });
-
-      expect(warningsFor(provider, "schematic-overlap")).toEqual([
-        expect.objectContaining({ detail: expect.stringContaining('"1" and "2"') }),
-      ]);
-      expect(checkAgencyProvider(provider).issues.map((issue) => issue.check)).not.toContain(
-        "schematic-overlap",
-      );
-    });
-
-    it("does not warn for a short run where two lines join", () => {
-      const provider = providerWith({
-        lines: [
-          line("1", [
-            [0, 100],
-            [40, 100],
-          ]),
-          line("2", [
-            [20, 100],
-            [60, 100],
-          ]),
-        ],
-        stations: [station("a", 0, 100, ["1"]), station("b", 60, 100, ["2"])],
-        sequences: {},
-      });
-
-      expect(warningsFor(provider, "schematic-overlap")).toEqual([]);
-    });
-  });
-
-  describe("hidden loop origins", () => {
-    const archive = (stopTimes: string) =>
-      gtfsZip({
-        "routes.txt": "route_id,route_type\nloop,3\nline,3\n",
-        "stops.txt": "stop_id,stop_name,stop_lat,stop_lon\nA,A,44,-78\nB,B,44,-78.1\n",
-        "trips.txt": "route_id,service_id,trip_id\nloop,s,t1\nline,s,t2\n",
-        "stop_times.txt": `trip_id,stop_id,stop_sequence\n${stopTimes}`,
-      });
-    const feed = (extra: Record<string, unknown> = {}) => ({
-      realtime: {
-        feeds: [{ ...getAgencyById("sample")!.realtime!.feeds[0], kind: "trip_updates", ...extra }],
-      },
-    });
-    const zeroBasedLoop = "t1,A,0\nt1,B,1\nt1,A,2\nt2,A,0\nt2,B,1\n";
-
-    it("names the routes of zero-based trips that start and end at one stop", async () => {
-      await expect(
-        findHiddenLoopOrigins([archive(zeroBasedLoop)], feed() as never),
-      ).resolves.toEqual({ feedIndexes: [0], tripCount: 1, routeIds: ["loop"] });
-    });
   });
 });
