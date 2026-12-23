@@ -37,6 +37,7 @@ import {
   withoutBulletedLosses,
   withoutDayDetails,
   withoutDayLabels,
+  withoutJoinedDays,
 } from "./closureWording";
 import { periodsForAlert } from "./periods";
 import { calendarCaption, DAY, readableDate } from "./publishedImpactPeriod";
@@ -104,7 +105,7 @@ function compile() {
       /^(?:there (?:will be|is) )?no (?<what>(?:[\p{L}&'-]+,? )*)services?(?: (?:at all|in operation|will (?:operate|run)))?$/iu,
     /** Service of no kind, or of the agency's buses along with every other kind it names. */
     anyService:
-      /^(?:(?:(?:bus|public|transit) ){0,2}|fixed-route |(?:bus|transit)(?:(?:,|,? (?:and|or)) (?:paratransit|streetcar|trolley|microtransit|on-demand|dial-a-ride))+ )$/iu,
+      /^(?:(?:(?:bus|public|transit) ){0,2}|fixed-route |(?:bus|transit)(?:(?:,|,? (?:and|or)) (?:paratransit|handydart|streetcar|trolley|microtransit|on-demand|dial-a-ride))+ )$/iu,
     closedAgency: /^(?<subject>.+?) (?:(?:will be|is|are) )?closed$/iu,
     /** A brand written as one word, which stands for the agency without its city. */
     brand: /(?<= )\p{Lu}\p{Ll}+\p{Lu}\p{L}*$/u,
@@ -331,6 +332,48 @@ function isAgencyService(subject: string, agency: Agency): boolean {
   if (everything.test(subject) || /^(?:all )?services?$/iu.test(subject)) return true;
   const named = bare.replace(/ (?:services?|routes|buses)$/iu, "").replace(/^all /iu, "");
   return namesAgency(named, agency);
+}
+
+const escaped = (name: string) => name.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+
+/** Reads "no Regular Route on Friday" as the service of that name. */
+function withServiceNames(text: string, { alertInterpretation }: Agency): string {
+  const names = alertInterpretation?.closureNames?.map(escaped).join("|");
+  return names
+    ? text.replace(
+        new RegExp(String.raw`\bno (?:service for (?:the )?)?(?<name>${names}) (?=on )`, "giu"),
+        "no $<name> service ",
+      )
+    : text;
+}
+
+/** True for a sentence only about a service that the operator runs beside its network. */
+function isSeparateService(sentence: string, { alertInterpretation }: Agency): boolean {
+  const names = alertInterpretation?.separateServices?.map(escaped).join("|");
+  return (
+    !!names &&
+    new RegExp(
+      `^(?:(?:the )?(?:${names}) will (?:run|operate) as usual|there will be no service for (?:the )?(?:${names}) on (?:(?!\\b(?:and|or)\\b)[^.!;])+)[.!]?$`,
+      "iu",
+    ).test(sentence)
+  );
+}
+
+/** True when a notice polled stop by stop covers every line the agency has. */
+function coversEveryLine({ targets }: GenericAlert, { alertInterpretation }: Agency): boolean {
+  const { lineIds = [], routeLineMap = {} } = alertInterpretation ?? {};
+  const linesOf = (routes: typeof targets) =>
+    new Set(routes?.flatMap(({ routeId }) => (routeId ? [routeLineMap[routeId] ?? routeId] : [])));
+  const coversAll = (lines: ReadonlySet<string>) => lineIds.every((id) => lines.has(id));
+  // One stop with every route may be all that closes.
+  return (
+    lineIds.length > 1 &&
+    targets?.every(({ routeId }) => routeId) === true &&
+    coversAll(linesOf(targets)) &&
+    !targets.some(({ stopId }) =>
+      coversAll(linesOf(targets.filter((one) => one.stopId === stopId))),
+    )
+  );
 }
 
 /** Reads a day with no service apart from the agency's early end that it is joined to. */
@@ -699,7 +742,12 @@ function sentenceClosures(
           withoutDayDetails(
             withoutBulletedLosses(
               withoutDayLabels(
-                withPlainDays((calendar ?? text).replace(compiled!.clockStop, "m"), title),
+                withPlainDays(
+                  withoutJoinedDays(
+                    withServiceNames((calendar ?? text).replace(compiled!.clockStop, "m"), agency),
+                  ),
+                  title,
+                ),
               ),
             ),
           ),
@@ -761,7 +809,8 @@ function sentenceClosures(
         !isClosure &&
         reading !== "harmless" &&
         !isAgencyHeading(sentence) &&
-        !saysNothingOfService(sentence, agency),
+        !saysNothingOfService(sentence, agency) &&
+        !isSeparateService(sentence, agency),
     );
   // Posted days close a notice. Anywhere else a range may be about what follows it.
   const last = body.filter(({ sentence }) => !/^\[[^\]]*\]\([^)]*\)$/u.test(sentence)).at(-1);
@@ -902,24 +951,37 @@ function nearestDay(month: number, date: number, reference: number): number | un
  * Splits a notice into its days when every sentence reads plainly. Otherwise the notice stays
  * exactly as published, with a severe part beside it for each day it plainly has no service.
  * When every closed day it states was read, it carries `sourceFields.closedDaysRead` for a
- * manifest rule to rate its other days.
+ * manifest rule to rate its other days. A source without any times still shows the notice at
+ * `now`, which its dates without a year are read from.
  */
 export function datedNotices(
-  alert: GenericAlert,
+  alert: GenericAlert & { readonly sourceCopies?: readonly GenericAlert[] },
   timeZone: string,
   agency: Agency = {},
+  now = alert.updatedAt,
 ): readonly DatedPart[] {
   const parts = splitDatedSentences(alert, timeZone);
   if (parts.length !== 1 || parts[0] !== alert) return parts;
-  const { added, isEveryDayRead } = addedClosures(alert, timeZone, agency);
+  const { added, isEveryDayRead } = addedClosures(alert, timeZone, agency, now);
   if (!isEveryDayRead) return [alert, ...added];
-  return [{ ...alert, sourceFields: { ...alert.sourceFields, closedDaysRead: true } }, ...added];
+  const asRead = <Copy extends Pick<GenericAlert, "sourceFields">>(copy: Copy): Copy => ({
+    ...copy,
+    sourceFields: { ...copy.sourceFields, closedDaysRead: true },
+  });
+  // Each copy is rated on its own, so one with the same words was read as well.
+  const sourceCopies = alert.sourceCopies?.map((copy) =>
+    key(copy.title) === key(alert.title) && key(copy.description) === key(alert.description)
+      ? asRead(copy)
+      : copy,
+  );
+  return [asRead({ ...alert, ...(sourceCopies ? { sourceCopies } : {}) }), ...added];
 }
 
 function addedClosures(
   alert: GenericAlert,
   timeZone: string,
   agency: Agency,
+  now: number,
 ): { readonly added: readonly DatedPart[]; readonly isEveryDayRead: boolean } {
   const text = readableText(alert);
   // A notice about trips, stops or equipment never closes the whole service.
@@ -932,11 +994,15 @@ function addedClosures(
     alert.fromStationId ||
     alert.toStationId ||
     alert.equipmentOutages?.length ||
-    alert.targets?.some((target) => target.stopId)
+    (alert.targets?.some((target) => target.stopId) && !coversEveryLine(alert, agency))
   )
     return { added: [], isEveryDayRead: false };
   compiled ??= compile();
-  const publication = withinFeedPeriod(alert, publicationOf(alert, timeZone), timeZone);
+  const publication = withinFeedPeriod(
+    alert,
+    publicationOf({ ...alert, updatedAt: alert.updatedAt || now }, timeZone),
+    timeZone,
+  );
   const hasRoutes =
     Boolean(alert.routeIds?.length || alert.lineId) ||
     alert.targets?.some((target) => target.routeId) === true;
