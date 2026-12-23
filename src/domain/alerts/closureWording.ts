@@ -631,6 +631,186 @@ export function lossExcept(sentence: string) {
     : undefined;
 }
 
+function compileDayList() {
+  const holiday = HOLIDAY;
+  // A day may give its own holiday before or after its date, and share the month before it.
+  const day = (group: (name: string, words: string) => string) =>
+    String.raw`(?:${group("before", holiday)},? )?(?:${group("weekday", WEEKDAY)},? )?(?:${group("month", MONTH)} ${group("date", String.raw`\d{1,2}`)}(?:st|nd|rd|th)?(?:,? ${group("year", String.raw`\d{4}`)})?|${group("numeric", String.raw`\d{1,2}/\d{1,2}(?:/(?:\d{4}|\d{2}))?`)}|${group("short", String.raw`\d{1,2}`)}(?:st|nd|rd|th)?(?:, ${group("shortYear", String.raw`\d{4}`)})?)(?![\d/])(?: ?\(${group("inBrackets", holiday)}\)|, ${group("after", holiday)})?`;
+  const range = String.raw`(?: ?[-\u2013\u2014] ?| (?:through|thru) )`;
+  const joins = String.raw`(?:${range}|,? (?:and|&) (?:on )?|, )`;
+  const plainDay = day((_, words) => words);
+  return {
+    list: new RegExp(
+      String.raw`^(?:as a reminder, |in observance of (?:the )?(?:${holiday}|holidays?)(?: holiday)?, )?(?<loss>(?:there (?:will be|is) )?no (?:[\p{L}&'-]+,? ){0,6}services?|[^.;:()\d]{1,80}? (?:closed|will not (?:be )?(?:operate|run|operating|running)))(?: \(no (?<services>[^()]{1,100}) services?\))?(?: on)? (?<days>${plainDay}(?:${joins}${plainDay}){0,7})(?:,? (?:per the holiday schedule|(?:for|in observance of) the holidays?))?[.!]?$`,
+      "iu",
+    ),
+    day: new RegExp(`(?<join>${joins})?${day((name, words) => `(?<${name}>${words})`)}`, "giu"),
+    isRange: new RegExp(`^${range}$`, "iu"),
+    /** Named with the brackets of a closure, these leave no other service running. */
+    everyRoute: /(?:^|, | or )(?:fixed-route|bus|transit)(?=,| or |$)/iu,
+  };
+}
+let compiledDayList: ReturnType<typeof compileDayList> | undefined;
+
+/** Longer ranges are more often a season than a closure. */
+const MAX_CLOSED_RANGE = 16;
+
+/**
+ * Gives each day of a stated loss its own sentence, however the days are written: with numbers or
+ * names, beside their holidays, or as a range. A day that contradicts its holiday, or numbers that
+ * don't show which is the month, leave the sentence as it is.
+ */
+export function splitClosedDays(sentence: string): readonly string[] {
+  const { list, day, isRange, everyRoute } = (compiledDayList ??= compileDayList());
+  const { loss, services, days } = list.exec(sentence)?.groups ?? {};
+  // A bracket that names only a side service may be all that closes.
+  if (!loss || !days || (services && !everyRoute.test(services))) return [sentence];
+  const listed = [...days.matchAll(day)].map(({ groups }) => groups as Groups);
+  const numeric = listed.flatMap(({ numeric: date }) => date ?? []);
+  const isMonthFirst = listed.some(({ numeric: date, weekday }) => {
+    const [month, dayOfMonth, year] = date?.split("/").map(Number) ?? [];
+    if (!month || !dayOfMonth) return false;
+    return (
+      dayOfMonth > 12 ||
+      month === dayOfMonth ||
+      (!!weekday &&
+        !!year &&
+        isOn(weekday, year, month, dayOfMonth) &&
+        !isOn(weekday, year, dayOfMonth, month))
+    );
+  });
+  if (numeric.length > 0 && !isMonthFirst) return [sentence];
+  const read: { month: number; date: number; year?: number; weekday?: string }[] = [];
+  for (const groups of listed) {
+    const [month, date, year] = groups.numeric
+      ? groups.numeric.split("/").map(Number)
+      : [
+          groups.month
+            ? MONTHS.indexOf(groups.month.slice(0, 3).toLowerCase()) + 1
+            : read.at(-1)?.month,
+          Number(groups.date ?? groups.short),
+          Number(groups.year ?? groups.shortYear) || undefined,
+        ];
+    if (!month || !date || month > 12) return [sentence];
+    const named = `${monthName(month)} ${date}`;
+    const holidays = [groups.before, groups.inBrackets, groups.after];
+    if (!holidays.every((name) => !name || isHolidaysOwn(named, name))) return [sentence];
+    const next = {
+      month,
+      date,
+      year: year && year < 100 ? 2000 + year : year,
+      weekday: groups.weekday,
+    };
+    if (groups.join && isRange.test(groups.join)) {
+      const span = daysBetween(read.at(-1)!, next);
+      if (!span) return [sentence];
+      read.push(...span);
+    }
+    // A year after days that share its month covers them too.
+    if (groups.shortYear)
+      for (const before of read) if (before.month === month) before.year ??= next.year;
+    read.push(next);
+  }
+  return read.map(
+    ({ month, date, year, weekday }) =>
+      `${loss[0]!.toUpperCase()}${loss.slice(1)} on ${weekday ? `${weekday}, ` : ""}${monthName(month)} ${date}${year ? `, ${year}` : ""}.`,
+  );
+}
+
+/** The days between two others, undefined when they are out of order or too far apart. */
+function daysBetween(
+  first: { month: number; date: number; year?: number },
+  last: { month: number; date: number; year?: number },
+) {
+  const lastYear = last.year ?? (first.year && first.year + Number(first.month > last.month));
+  const firstYear = first.year ?? (lastYear && lastYear - Number(first.month > last.month));
+  const end = Date.UTC(lastYear ?? 2002, last.month - 1, last.date);
+  const start = Date.UTC(
+    firstYear ?? 2002 - Number(first.month > last.month),
+    first.month - 1,
+    first.date,
+  );
+  const count = (end - start) / DAY;
+  if (count < 1 || count >= MAX_CLOSED_RANGE) return undefined;
+  return Array.from({ length: count - 1 }, (_, index) => {
+    const at = new Date(start + (index + 1) * DAY);
+    return {
+      month: at.getUTCMonth() + 1,
+      date: at.getUTCDate(),
+      year: lastYear && at.getUTCFullYear(),
+      weekday: undefined,
+    };
+  });
+}
+
+const isOn = (weekday: string, year: number, month: number, date: number): boolean =>
+  fallsOn(weekday, `${monthName(month)} ${date}, ${year < 100 ? 2000 + year : year}`);
+
+/** Ends a sentence after a link, which has no full stop of its own. */
+export const withLinksApart = (text: string): string =>
+  text.replace(/(\bhttps?:\/\/\S+)[ \t]+(?=\p{Lu})/gu, "$1\n");
+
+/** True for a sentence that only says which timetable a season has, or what else is out in it. */
+export const isSeasonNote = (sentence: string): boolean =>
+  /^(?!.*\b(?:regular|normal|usual|full)\b)[\p{L} ]{1,60} schedule (?:will )?(?:begins?|starts?|runs?) (?:on |from )?[\p{L}\d/, ]{1,40}? (?:and (?:will )?runs? )?(?:through|thru|until|to) [\p{L}\d/, ]{1,40}$|^there (?:will be|is) no (?:[\p{L}&'-]+ ){1,4}service during th(?:is|at) (?:time|period)$/iu.test(
+    bareOf(sentence),
+  );
+
+function compileAreas() {
+  const route = String.raw`[\p{L}\p{N}]{1,10}`;
+  const clock = String.raw`\d{1,2}(?::\d{2})? ?[ap]\.?m\.?`;
+  return {
+    day: new RegExp(
+      String.raw`^(?<weekday>${WEEKDAY}),? (?<date>${MONTH} \d{1,2}, \d{4}), (?<holiday>${HOLIDAY})$`,
+      "iu",
+    ),
+    area: new RegExp(
+      String.raw`^(?<area>[\p{L}\p{N} &'-]{1,40}?) service: (?:(?<loss>no service)|(?:operating hours )?${clock} ?[-\u2013\u2014] ?${clock}(?: runs hourly)?)$`,
+      "iu",
+    ),
+    routes: new RegExp(
+      String.raw`^\(?(?:(?<area>[\p{L}\p{N} &'-]{1,40}?) )?(?<routes>routes? ${route}(?:(?:, |,? (?:and|&) )(?:routes? )?${route}){0,5}) do(?:es)? not run on holidays\)?$`,
+      "iu",
+    ),
+    /** Headings and pointers of the same notice, which state nothing about service. */
+    furniture: new RegExp(
+      String.raw`^(?:date/time:|routes?:|more info:|entire service area|in observance of the ${HOLIDAY} holiday|[\p{L}&' -]{1,60} will operate as follows:|the [\p{L}&' -]{1,60} office and dispatch will be closed|for updates to service & live tracking visit below links:)$`,
+      "iu",
+    ),
+  };
+}
+let compiledAreas: ReturnType<typeof compileAreas> | undefined;
+
+/**
+ * Reads a holiday's notice that gives each area of the network its own line, such as "Hill
+ * Service: No Service", with the routes that never run on a holiday. `rest` is every other line.
+ */
+export function areaLosses(text: string) {
+  const { day, area, routes, furniture } = (compiledAreas ??= compileAreas());
+  const lines = text.split(/\r?\n/u).map(bareOf).filter(Boolean);
+  const days = lines.flatMap((line): Groups[] => {
+    const groups = day.exec(line)?.groups;
+    return groups ? [groups] : [];
+  });
+  const areas = lines.flatMap((line) => {
+    const groups = area.exec(line)?.groups;
+    return groups ? [{ line, area: groups.area!, isClosed: groups.loss !== undefined }] : [];
+  });
+  const [only] = days;
+  if (!only || days.length > 1 || areas.length === 0 || !isHolidaysOwn(only.date!, only.holiday!))
+    return undefined;
+  return {
+    day: `${only.weekday}, ${only.date}`,
+    areas,
+    routes: lines.flatMap((line) => {
+      const groups = routes.exec(line)?.groups;
+      const ids = groups?.routes!.replace(/\broutes? /giu, "").split(/,? (?:and|&) |, /iu);
+      return ids ? [{ line: line.replace(/^\(|\)$/gu, ""), area: groups!.area, ids }] : [];
+    }),
+    rest: lines.filter((line) => ![day, area, routes, furniture].some((known) => known.test(line))),
+  };
+}
+
 /** True when a sentence names one of these days by its date or its holiday's full name. */
 export function namesDay(sentence: string, day: number): boolean {
   const date = new Date(day);
@@ -821,6 +1001,7 @@ export function withoutDayDetails(text: string): string {
 }
 
 const withoutWeekday = (day: string) => day.replace(/^\p{L}+,? (?=\p{L})/u, "");
+type Groups = Readonly<Record<string, string | undefined>>;
 const bareOf = (sentence: string) => plain(sentence).replace(/[.!]$/u, "");
 
 /** True for a sentence about desks and phone lines alone, or that only gives advice. */
