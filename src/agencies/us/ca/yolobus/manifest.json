@@ -1,0 +1,197 @@
+{
+  "id": "yolobus",
+  "name": "Yolobus",
+  "shortName": "Yolobus",
+  "serviceArea": "Yolo County and Sacramento, California",
+  "brandColor": "#17468F",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 38.645,
+      "maxLat": 38.705,
+      "minLon": -121.815,
+      "maxLon": -121.72
+    },
+    {
+      "minLat": 38.53,
+      "maxLat": 38.58,
+      "minLon": -121.79,
+      "maxLon": -121.68
+    },
+    {
+      "minLat": 38.53,
+      "maxLat": 38.6,
+      "minLon": -121.58,
+      "maxLon": -121.45
+    },
+    {
+      "minLat": 38.665,
+      "maxLat": 38.74,
+      "minLon": -122.15,
+      "maxLon": -121.96
+    },
+    {
+      "minLat": 38.688,
+      "maxLat": 38.696,
+      "minLon": -121.594,
+      "maxLon": -121.586
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Woodland County Fair Mall",
+      "lat": 38.660333,
+      "lon": -121.76464
+    },
+    {
+      "name": "UC Davis Memorial Union",
+      "lat": 38.544,
+      "lon": -121.75
+    },
+    {
+      "name": "West Sacramento Transit Center",
+      "lat": 38.581,
+      "lon": -121.522
+    },
+    {
+      "name": "Downtown Sacramento",
+      "lat": 38.581,
+      "lon": -121.498
+    }
+  ],
+  "popularSurfaceRoutes": ["42A", "42B", "37", "40", "215"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Yolo County Transportation District (Yolobus)",
+    "url": "https://yolobus.com/gtfs/",
+    "license": "Data provided by Yolo County Transportation District. No explicit reuse licence was found for the published GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Yolobus GTFS",
+        "url": "https://avl.yctd.org/RealTime/google_transit.zip",
+        "cacheFileName": "yolobus-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#17468F",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://avl.yctd.org/RealTime/GTFS_VehiclePositions.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://avl.yctd.org/RealTime/GTFS_TripUpdates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://avl.yctd.org/RealTime/GTFS_ServiceAlerts.pb",
+      "format": "protobuf",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://yolobus.com/alerts/",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "noticeBlocks": {
+        "block": ".card",
+        "routes": ".rt-number"
+      },
+      "routeNames": {
+        "37": ["37"],
+        "40": ["40"],
+        "41": ["41"],
+        "42A": ["42A"],
+        "42B": ["42B"],
+        "43": ["43"],
+        "43R": ["43R"],
+        "44": ["44"],
+        "45": ["45"],
+        "138": ["138"],
+        "211": ["211"],
+        "212": ["212"],
+        "215": ["215"],
+        "230": ["230"],
+        "240": ["240"]
+      },
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "lineIds": ["42A", "42B", "37", "40", "215", "138", "211", "212"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\bno (?:bus )?service\\b",
+            "\\b(?:service|buses|routes?) (?:is|are|will be) (?:temporarily )?(?:suspended|cancell?ed)\\b",
+            "\\bwill not (?:run|operate)\\b(?! (?:via|on|along))"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}
