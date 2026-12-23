@@ -957,8 +957,8 @@ carries no routes, sends `stopScoped: false`, has no start or end, carries
 `UNKNOWN_EFFECT` and has the category `current-advisory-accordion`. Rate it with
 a rule matching `sourceField: "category"`; rate it severe, since any listed
 notice may report lost service, below [`plainImpact`](#interpretation) rules for
-those that plainly don't. This accepts over-alerting, such as an old detour with
-closed stops reading as a severe systemwide notice.
+those that plainly don't, and below an [`outdatedTimezone`](#interpretation) rule when the
+board keeps years-old advisories.
 
 Every read is partial, so declare `coverage: "partial"`. A page without such a
 board, a board with neither a current card nor another notice, a card missing its
@@ -1211,6 +1211,13 @@ posted or until further notice. Service that runs that day, a stop for part of t
 closed office leaves the rating alone.
 
 Wording such as "no service changes" or "no service disruptions" never counts as "no service".
+
+`outdatedTimezone` matches a notice whose posting date and every day it names are more than 45 days
+before the read, in that zone, for a board that never takes old news down. A notice without a date,
+or with a year or season still ahead, doesn't match. Give it an information result above the
+board's severe rule. Core still rates a whole-service stop severe while its wording holds, however
+old the notice. Use it only for page readers, whose notices carry the time of the read as their
+update.
 
 `plainImpact` matches an English notice that plainly states one thing, for an agency whose other
 notices all rate severe:

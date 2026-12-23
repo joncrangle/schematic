@@ -23,6 +23,7 @@ import {
 } from "~/domain/alerts/publishedImpactPeriod";
 import { datedNotices } from "~/domain/alerts/statedClosures";
 import { statesWholeServiceStop } from "~/domain/alerts/wholeServiceStop";
+import { isOutdatedNotice } from "~/domain/alerts/outdatedNotice";
 import { plainImpactOf } from "~/domain/alerts/plainImpact";
 import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
 import { normalizedNoticeText } from "~/domain/alerts/noticeText";
@@ -253,7 +254,8 @@ function ruleMatches(
     }
   }
 
-  const { wholeServiceStopTimezone, plainImpact } = rule.match;
+  const { wholeServiceStopTimezone, outdatedTimezone, plainImpact } = rule.match;
+  if (outdatedTimezone && !isOutdatedNotice(alert, outdatedTimezone)) return false;
   if (plainImpact && plainImpactOf(alert, agency) !== plainImpact) return false;
   if (wholeServiceStopTimezone && !statesWholeServiceStop(alert, wholeServiceStopTimezone, agency))
     return false;
