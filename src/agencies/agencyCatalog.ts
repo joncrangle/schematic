@@ -670,6 +670,8 @@ import wausauMetroRideManifestRaw from "./us/wi/wausau-metro-ride/manifest.json"
 import wausauMetroRideSchematicRaw from "./us/wi/wausau-metro-ride/schematic.json";
 import centralTransportationManifestRaw from "./us/wi/central-transportation/manifest.json";
 import centralTransportationSchematicRaw from "./us/wi/central-transportation/schematic.json";
+import transfortManifestRaw from "./us/co/transfort/manifest.json";
+import transfortSchematicRaw from "./us/co/transfort/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -1036,4 +1038,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(davenportCitibusManifestRaw, davenportCitibusSchematicRaw),
   lazyDefinition(wausauMetroRideManifestRaw, wausauMetroRideSchematicRaw),
   lazyDefinition(centralTransportationManifestRaw, centralTransportationSchematicRaw),
+  lazyDefinition(transfortManifestRaw, transfortSchematicRaw),
 ];
