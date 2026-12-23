@@ -1706,6 +1706,14 @@
       },
       "tripBuckets": 1
     },
+    "lcta": {
+      "sourceHash": "8676f053d5147172dc3816ff49ced7fe7bc3976839bc83a6f70fb8d4e62fd7c3",
+      "generation": "337f65d72719f5c91323359c240ddbc99fdd55ef5729527a4445d3dcdcaeb417",
+      "scope": {
+        "hash": "610305bfd5100c207b6f1d9886d65bfc0a958603c24ee8e9ed6905be5784ca20",
+        "bytes": 11115
+      }
+    },
     "lethbridge": {
       "sourceHash": "30ced318b3192b619394b422c2eafd188c7761234608adab2b31101f4207cdba",
       "generation": "a78574acd7850afd0e8921aa2b99449809e9e5efac75d38cb7065c513023bb56",
