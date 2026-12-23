@@ -545,7 +545,7 @@
     ]
   },
   {
-    "id": "bee-line-metro-north-ossining",
+    "id": "bee-line-metro-north-ny-waterway-ossining",
     "endpoints": [
       {
         "agencyId": "bee-line",
@@ -560,11 +560,20 @@
         "agencyId": "metro-north",
         "stationName": "Ossining",
         "stationId": "ossining"
+      },
+      {
+        "agencyId": "ny-waterway",
+        "stationName": "Ossining",
+        "stationId": "ossining"
       }
     ],
     "badgeOffsets": {
+      "ny-waterway": {
+        "dx": 0,
+        "dy": 28
+      },
       "metro-north": {
-        "dx": 68.9,
+        "dx": 120.43,
         "dy": 0
       },
       "bee-line": {
@@ -11872,6 +11881,59 @@
     ]
   },
   {
+    "id": "mta-bus-ny-waterway-brookfieldplace",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "VESEY ST/NORTH END AV",
+        "feedStopIds": [
+          "403878",
+          "405054",
+          "803094"
+        ]
+      },
+      {
+        "agencyId": "ny-waterway",
+        "stationName": "Brookfield Place",
+        "stationId": "brookfield-place"
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-ny-waterway-midtownw39thst",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "12 AV/W 40 ST",
+        "feedStopIds": [
+          "405458"
+        ]
+      },
+      {
+        "agencyId": "ny-waterway",
+        "stationName": "Midtown / W. 39th St.",
+        "stationId": "midtown"
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-ny-waterway-pier11wallst",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "WATER ST/OLD SLIP",
+        "feedStopIds": [
+          "401665"
+        ]
+      },
+      {
+        "agencyId": "ny-waterway",
+        "stationName": "Pier 11 / Wall St.",
+        "stationId": "pier-11"
+      }
+    ]
+  },
+  {
     "id": "mta-subway-nyc-ferry-beach-105-st",
     "endpoints": [
       {
@@ -12138,5 +12200,132 @@
         "stationId": "world-trade-center"
       }
     ]
+  },
+  {
+    "id": "ny-waterway-nyc-ferry-brookfield-place",
+    "endpoints": [
+      {
+        "agencyId": "ny-waterway",
+        "stationName": "Brookfield Place",
+        "stationId": "brookfield-place"
+      },
+      {
+        "agencyId": "nyc-ferry",
+        "stationName": "Battery Park City",
+        "stationId": "battery-park-city"
+      }
+    ],
+    "badgeOffsets": {
+      "ny-waterway": {
+        "dx": 0,
+        "dy": 44
+      },
+      "nyc-ferry": {
+        "dx": 69.45,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "ny-waterway-nyc-ferry-midtown",
+    "endpoints": [
+      {
+        "agencyId": "ny-waterway",
+        "stationName": "Midtown / W. 39th St.",
+        "stationId": "midtown"
+      },
+      {
+        "agencyId": "nyc-ferry",
+        "stationName": "Midtown West 39th St",
+        "stationId": "midtown-west"
+      }
+    ],
+    "badgeOffsets": {
+      "ny-waterway": {
+        "dx": 67.75,
+        "dy": -28
+      },
+      "nyc-ferry": {
+        "dx": 69.45,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "ny-waterway-nyc-ferry-pier-11",
+    "endpoints": [
+      {
+        "agencyId": "ny-waterway",
+        "stationName": "Pier 11 / Wall St.",
+        "stationId": "pier-11"
+      },
+      {
+        "agencyId": "nyc-ferry",
+        "stationName": "Wall St/Pier 11",
+        "stationId": "wall-st-pier-11"
+      }
+    ],
+    "badgeOffsets": {
+      "nyc-ferry": {
+        "dx": -75.45,
+        "dy": -28
+      },
+      "ny-waterway": {
+        "dx": 68,
+        "dy": -44,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "ny-waterway-path-hoboken-njt",
+    "endpoints": [
+      {
+        "agencyId": "ny-waterway",
+        "stationName": "Hoboken / NJ Transit Terminal",
+        "stationId": "hoboken-njt"
+      },
+      {
+        "agencyId": "path",
+        "stationName": "Hoboken",
+        "stationId": "hoboken"
+      }
+    ],
+    "badgeOffsets": {
+      "ny-waterway": {
+        "dx": -59.5,
+        "dy": -28
+      },
+      "path": {
+        "dx": -71.45,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "ny-waterway-path-paulus-hook",
+    "endpoints": [
+      {
+        "agencyId": "ny-waterway",
+        "stationName": "Paulus Hook",
+        "stationId": "paulus-hook"
+      },
+      {
+        "agencyId": "path",
+        "stationName": "Exchange Place",
+        "stationId": "exchange-place"
+      }
+    ],
+    "badgeOffsets": {
+      "ny-waterway": {
+        "dx": 59.5,
+        "dy": 28
+      },
+      "path": {
+        "dx": 71,
+        "dy": -36,
+        "layout": "vertical"
+      }
+    }
   }
 ]

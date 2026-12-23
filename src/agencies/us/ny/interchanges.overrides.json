@@ -615,6 +615,78 @@
           "dy": 65
         }
       }
+    },
+    {
+      "id": "ny-waterway-nyc-ferry-pier-11",
+      "endpoints": [
+        { "agencyId": "ny-waterway", "stationId": "pier-11", "stationName": "Pier 11 / Wall St." },
+        {
+          "agencyId": "nyc-ferry",
+          "stationId": "wall-st-pier-11",
+          "stationName": "Wall St/Pier 11"
+        }
+      ]
+    },
+    {
+      "id": "ny-waterway-nyc-ferry-brookfield-place",
+      "endpoints": [
+        {
+          "agencyId": "ny-waterway",
+          "stationId": "brookfield-place",
+          "stationName": "Brookfield Place"
+        },
+        {
+          "agencyId": "nyc-ferry",
+          "stationId": "battery-park-city",
+          "stationName": "Battery Park City"
+        }
+      ]
+    },
+    {
+      "id": "ny-waterway-nyc-ferry-midtown",
+      "endpoints": [
+        {
+          "agencyId": "ny-waterway",
+          "stationId": "midtown",
+          "stationName": "Midtown / W. 39th St."
+        },
+        {
+          "agencyId": "nyc-ferry",
+          "stationId": "midtown-west",
+          "stationName": "Midtown West 39th St"
+        }
+      ]
+    },
+    {
+      "id": "ny-waterway-path-hoboken-njt",
+      "endpoints": [
+        {
+          "agencyId": "ny-waterway",
+          "stationId": "hoboken-njt",
+          "stationName": "Hoboken / NJ Transit Terminal"
+        },
+        { "agencyId": "path", "stationId": "hoboken", "stationName": "Hoboken" }
+      ]
+    },
+    {
+      "id": "ny-waterway-path-paulus-hook",
+      "endpoints": [
+        { "agencyId": "ny-waterway", "stationId": "paulus-hook", "stationName": "Paulus Hook" },
+        { "agencyId": "path", "stationId": "exchange-place", "stationName": "Exchange Place" }
+      ]
+    },
+    {
+      "id": "bee-line-metro-north-ny-waterway-ossining",
+      "endpoints": [
+        {
+          "agencyId": "bee-line",
+          "stationId": "ossining",
+          "stationName": "Ossining",
+          "feedStopIds": ["2813", "3382"]
+        },
+        { "agencyId": "metro-north", "stationId": "ossining", "stationName": "Ossining" },
+        { "agencyId": "ny-waterway", "stationId": "ossining", "stationName": "Ossining" }
+      ]
     }
   ],
   "exclusions": [],
