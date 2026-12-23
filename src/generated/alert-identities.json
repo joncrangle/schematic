@@ -1078,6 +1078,17 @@
       },
       "tripBuckets": 1
     },
+    "dutchess-county-transit": {
+      "sourceHash": "bd97a338b7721c39b1afc2984c88ae0f2bdb18ad430e6507fd0f0402736cb97c",
+      "generation": "c94d29f7013038cb89d9073c01a59492370100326e1915f0f6bd52b62cc7ddc3",
+      "trips": {
+        "0": {
+          "hash": "6984560c84469a8eb83fefa17e468b2af4011580cc331c44b4b4472fccba78d2",
+          "bytes": 6932
+        }
+      },
+      "tripBuckets": 1
+    },
     "el-paso-eta": {
       "sourceHash": "dfe67d2514483bf533fc687e4b0db4d7dd0ec8b5ebc413bd0759f046b86a3082",
       "generation": "d8f08dd96ec0a13d63a7d1d6ae84fff862781bf1f82a00f9ed267df0f46c22ff",
