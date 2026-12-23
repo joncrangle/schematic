@@ -110,6 +110,19 @@
         "block": ".alert",
         "wholePage": true
       }
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.baywaytransit.org/faqs/",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "pollIntervalSeconds": 3600,
+      "noticeBlocks": {
+        "block": ".kioken-accordion-item-content > table"
+      }
     }
   ],
   "alertInterpretation": {
@@ -123,6 +136,28 @@
       "8177": "7"
     },
     "rules": [
+      {
+        "priority": 230,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": ["^holiday demand response fixed route\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 220,
+        "match": {
+          "textPatterns": ["^type price\\b.*\\bfare\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
       {
         "priority": 210,
         "match": {
