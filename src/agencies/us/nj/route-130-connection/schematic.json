@@ -1,0 +1,413 @@
+{
+  "viewBoxWidth": 1320,
+  "viewBoxHeight": 800,
+  "lines": [
+    {
+      "id": "130",
+      "name": "Route 130 Connection",
+      "color": "#359429",
+      "points": [
+        {
+          "x": 180,
+          "y": 620
+        },
+        {
+          "x": 400,
+          "y": 400
+        },
+        {
+          "x": 200,
+          "y": 400
+        },
+        {
+          "x": 400,
+          "y": 400
+        },
+        {
+          "x": 400,
+          "y": 560
+        },
+        {
+          "x": 480,
+          "y": 640
+        },
+        {
+          "x": 520,
+          "y": 640
+        },
+        {
+          "x": 1000,
+          "y": 160
+        },
+        {
+          "x": 1220,
+          "y": 160
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "trenton-transit-center",
+      "name": "Trenton Transit Center",
+      "x": 180,
+      "y": 620,
+      "lines": ["130"],
+      "terminal": true,
+      "label": {
+        "x": 180,
+        "y": 662,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hamilton-train-station",
+      "name": "Hamilton Train Station",
+      "x": 200,
+      "y": 400,
+      "lines": ["130"],
+      "terminal": true,
+      "label": {
+        "x": 200,
+        "y": 366,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mccc",
+      "name": "MCCC West Windsor",
+      "x": 400,
+      "y": 400,
+      "lines": ["130"],
+      "label": {
+        "x": 400,
+        "y": 366,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hamilton-plaza",
+      "name": "Hamilton Plaza",
+      "x": 400,
+      "y": 520,
+      "lines": ["130"],
+      "label": {
+        "x": 426,
+        "y": 526,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hamilton-marketplace",
+      "name": "Hamilton Marketplace",
+      "x": 480,
+      "y": 640,
+      "lines": ["130"],
+      "label": {
+        "x": 500,
+        "y": 682,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hamilton-business-center",
+      "name": "Hamilton Business Center",
+      "x": 600,
+      "y": 560,
+      "lines": ["130"],
+      "label": {
+        "x": 624,
+        "y": 576,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hickory-corner",
+      "name": "Hickory Corner",
+      "x": 680,
+      "y": 480,
+      "lines": ["130"],
+      "label": {
+        "x": 704,
+        "y": 496,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "east-windsor-town-center",
+      "name": "East Windsor Town Center",
+      "x": 760,
+      "y": 400,
+      "lines": ["130"],
+      "label": {
+        "x": 784,
+        "y": 416,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cranbury-main-st",
+      "name": "Main St & Cranbury Rd",
+      "x": 840,
+      "y": 320,
+      "lines": ["130"],
+      "label": {
+        "x": 864,
+        "y": 336,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wayfair-logan-drive",
+      "name": "Wayfair Logan Drive",
+      "x": 920,
+      "y": 240,
+      "lines": ["130"],
+      "label": {
+        "x": 944,
+        "y": 256,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "half-acre-santa-fe",
+      "name": "Half Acre Rd & Santa Fe Way",
+      "x": 1000,
+      "y": 160,
+      "lines": ["130"],
+      "label": {
+        "x": 980,
+        "y": 126,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "barnes-and-noble",
+      "name": "Barnes & Noble",
+      "x": 1110,
+      "y": 160,
+      "lines": ["130"],
+      "label": {
+        "x": 1110,
+        "y": 200,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ups-cranbury",
+      "name": "UPS Cranbury",
+      "x": 1220,
+      "y": 160,
+      "lines": ["130"],
+      "terminal": true,
+      "label": {
+        "x": 1220,
+        "y": 126,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "130": [
+      "trenton-transit-center",
+      "mccc",
+      "hamilton-plaza",
+      "hamilton-marketplace",
+      "hamilton-business-center",
+      "hickory-corner",
+      "east-windsor-town-center",
+      "cranbury-main-st",
+      "wayfair-logan-drive",
+      "half-acre-santa-fe",
+      "barnes-and-noble",
+      "ups-cranbury"
+    ]
+  },
+  "stationAliases": {
+    "id:8a30cb61-c723-4ba8-9371-7ef78b21808c": "trenton-transit-center",
+    "id:Ham": "hamilton-train-station",
+    "id:MCCC": "mccc",
+    "id:Ham_Plz": "hamilton-plaza",
+    "id:HMS_N": "hamilton-marketplace",
+    "id:HMS_S": "hamilton-marketplace",
+    "id:HM-RT": "hamilton-marketplace",
+    "id:HM-CF": "hamilton-marketplace",
+    "id:Ham_Bus_N": "hamilton-business-center",
+    "id:Ham_Bus_S": "hamilton-business-center",
+    "id:Hickory_N": "hickory-corner",
+    "id:Hickory_S": "hickory-corner",
+    "id:Town_Center": "east-windsor-town-center",
+    "id:Cranbury_Main_N": "cranbury-main-st",
+    "id:Cranbury_Main_S": "cranbury-main-st",
+    "id:t5k8": "wayfair-logan-drive",
+    "id:p89l_N": "half-acre-santa-fe",
+    "id:61m2_S": "half-acre-santa-fe",
+    "id:Barnes": "barnes-and-noble",
+    "id:melb": "ups-cranbury"
+  },
+  "badges": [
+    {
+      "line": "130",
+      "num": "130",
+      "x": 697,
+      "y": 423,
+      "color": "#359429",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 90,
+      "maxX": 1290,
+      "minY": 90,
+      "maxY": 700
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -74.7548,
+    "refLonEast": -74.4513,
+    "refXWest": 180,
+    "refXEast": 1220,
+    "refLatNorth": 40.3828,
+    "refLatSouth": 40.1927,
+    "refYNorth": 160,
+    "refYSouth": 640
+  },
+  "stationIndex": [
+    {
+      "id": "Barnes",
+      "schematicId": "barnes-and-noble",
+      "name": "Barnes & Noble",
+      "lat": 40.359299,
+      "lon": -74.465015,
+      "lines": ["130"],
+      "platformIds": ["Barnes"],
+      "departureRouteIds": ["11c0e9f7-280c-4431-b6ab-74f9674b0ffa"]
+    },
+    {
+      "id": "Town_Center",
+      "schematicId": "east-windsor-town-center",
+      "name": "East Windsor Town Center",
+      "lat": 40.277386,
+      "lon": -74.531082,
+      "lines": ["130"],
+      "platformIds": ["Town_Center"],
+      "departureRouteIds": ["11c0e9f7-280c-4431-b6ab-74f9674b0ffa"]
+    },
+    {
+      "id": "half-acre-santa-fe",
+      "schematicId": "half-acre-santa-fe",
+      "name": "Half Acre Rd & Santa Fe Way",
+      "lat": 40.315604,
+      "lon": -74.49894,
+      "lines": ["130"],
+      "platformIds": ["61m2_S", "p89l_N"],
+      "departureRouteIds": ["11c0e9f7-280c-4431-b6ab-74f9674b0ffa"]
+    },
+    {
+      "id": "hamilton-business-center",
+      "schematicId": "hamilton-business-center",
+      "name": "Hamilton Business Center",
+      "lat": 40.209153,
+      "lon": -74.628035,
+      "lines": ["130"],
+      "platformIds": ["Ham_Bus_N", "Ham_Bus_S"],
+      "departureRouteIds": ["11c0e9f7-280c-4431-b6ab-74f9674b0ffa"]
+    },
+    {
+      "id": "hamilton-marketplace",
+      "schematicId": "hamilton-marketplace",
+      "name": "Hamilton Marketplace",
+      "lat": 40.196485,
+      "lon": -74.638693,
+      "lines": ["130"],
+      "platformIds": ["HM-CF", "HM-RT", "HMS_N", "HMS_S"],
+      "departureRouteIds": ["11c0e9f7-280c-4431-b6ab-74f9674b0ffa"]
+    },
+    {
+      "id": "Ham_Plz",
+      "schematicId": "hamilton-plaza",
+      "name": "Hamilton Plaza",
+      "lat": 40.226457,
+      "lon": -74.664098,
+      "lines": ["130"],
+      "platformIds": ["Ham_Plz"],
+      "departureRouteIds": ["11c0e9f7-280c-4431-b6ab-74f9674b0ffa"]
+    },
+    {
+      "id": "Ham",
+      "schematicId": "hamilton-train-station",
+      "name": "Hamilton Train Station",
+      "lat": 40.254557,
+      "lon": -74.704771,
+      "lines": ["130"],
+      "platformIds": ["Ham"],
+      "departureRouteIds": ["11c0e9f7-280c-4431-b6ab-74f9674b0ffa"]
+    },
+    {
+      "id": "hickory-corner",
+      "schematicId": "hickory-corner",
+      "name": "Hickory Corner",
+      "lat": 40.257619,
+      "lon": -74.54844,
+      "lines": ["130"],
+      "platformIds": ["Hickory_N", "Hickory_S"],
+      "departureRouteIds": ["11c0e9f7-280c-4431-b6ab-74f9674b0ffa"]
+    },
+    {
+      "id": "cranbury-main-st",
+      "schematicId": "cranbury-main-st",
+      "name": "Main St & Cranbury Rd",
+      "lat": 40.28309,
+      "lon": -74.520899,
+      "lines": ["130"],
+      "platformIds": ["Cranbury_Main_N", "Cranbury_Main_S"],
+      "departureRouteIds": ["11c0e9f7-280c-4431-b6ab-74f9674b0ffa"]
+    },
+    {
+      "id": "MCCC",
+      "schematicId": "mccc",
+      "name": "MCCC West Windsor",
+      "lat": 40.254768,
+      "lon": -74.651294,
+      "lines": ["130"],
+      "platformIds": ["MCCC"],
+      "departureRouteIds": ["11c0e9f7-280c-4431-b6ab-74f9674b0ffa"]
+    },
+    {
+      "id": "8a30cb61-c723-4ba8-9371-7ef78b21808c",
+      "schematicId": "trenton-transit-center",
+      "name": "Trenton Transit Center",
+      "lat": 40.2186074220369,
+      "lon": -74.7548389019218,
+      "lines": ["130"],
+      "platformIds": ["8a30cb61-c723-4ba8-9371-7ef78b21808c"],
+      "departureRouteIds": ["11c0e9f7-280c-4431-b6ab-74f9674b0ffa"]
+    },
+    {
+      "id": "melb",
+      "schematicId": "ups-cranbury",
+      "name": "UPS Cranbury",
+      "lat": 40.382813,
+      "lon": -74.45134,
+      "lines": ["130"],
+      "platformIds": ["melb"],
+      "departureRouteIds": ["11c0e9f7-280c-4431-b6ab-74f9674b0ffa"]
+    },
+    {
+      "id": "t5k8",
+      "schematicId": "wayfair-logan-drive",
+      "name": "Wayfair Logan Drive",
+      "lat": 40.3059465003007,
+      "lon": -74.5016005886078,
+      "lines": ["130"],
+      "platformIds": ["t5k8"],
+      "departureRouteIds": ["11c0e9f7-280c-4431-b6ab-74f9674b0ffa"]
+    }
+  ],
+  "branchSequences": {
+    "130": [["hamilton-train-station", "mccc"]]
+  }
+}
