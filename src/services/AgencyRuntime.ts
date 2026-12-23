@@ -34,6 +34,8 @@ export interface AgencyRuntimeContext {
   readonly alertHostLimiter?: import("~/infrastructure/http/hostConcurrency").HostConcurrencyLimiter;
   readonly requestCache?: RequestScopedEffectCache;
   readonly alertSourceTypes?: readonly import("~/agencies/types").AlertSource["type"][];
+  /** Rider surfaces only; see `FetchAgencyAlertsOptions.keepFailedPages`. */
+  readonly keepFailedAlertPages?: boolean;
   readonly fetch: typeof fetch;
   readonly now: () => number;
   readonly locale?: UiLocale;
@@ -124,6 +126,7 @@ export function createAgencyRuntime(
       getSecret: context.getSecret,
       devProxyOrigin: context.devProxyOrigin,
       alertSourceTypes: context.alertSourceTypes,
+      keepFailedAlertPages: context.keepFailedAlertPages,
       alertConditionalCache: context.alertConditionalCache,
       alertHostLimiter: context.alertHostLimiter,
       requestCache: requestCache ?? context.requestCache,

@@ -32,6 +32,7 @@ function providerSnapshotGetter(agencyId: string): SnapshotGetter {
     if (!provider) throw new UnknownAgencyError(agencyId);
     const snapshot = await createServerAgencyRuntime(provider, {
       locale,
+      keepFailedAlertPages: true,
     }).getSnapshot();
     return snapshot;
   };

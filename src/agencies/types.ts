@@ -3029,6 +3029,7 @@ export interface ProviderRuntimeContext {
   readonly alertHostLimiter?: HostConcurrencyLimiter;
   readonly requestCache?: RequestScopedEffectCache;
   readonly alertSourceTypes?: readonly AlertSource["type"][];
+  readonly keepFailedAlertPages?: boolean;
   readonly fetch: typeof fetch;
   readonly now: () => number;
   readonly locale?: UiLocale;

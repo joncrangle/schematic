@@ -1,6 +1,23 @@
 vi.mock("~/agencies/agencyCatalog", async () => {
-  const { testAgencyCatalog } = await import("../helpers/agency-fixtures");
-  return { agencyCatalog: testAgencyCatalog };
+  const { makeTestManifest, makeTestSchematic, testAgencyCatalog } =
+    await import("../helpers/agency-fixtures");
+  const page = makeTestManifest({
+    id: "page-only",
+    alerts: [
+      { type: "gtfs-rt", url: "https://page.test/alerts", coverage: "partial" },
+      {
+        type: "web",
+        parser: "notice-blocks",
+        url: "https://page.test/faq",
+        coverage: "partial",
+        partialOnFailure: true,
+        noticeBlocks: { block: '[id^="post"]', datedLines: "Alerts" },
+      },
+    ],
+  });
+  return {
+    agencyCatalog: [...testAgencyCatalog, { manifest: page, schematic: makeTestSchematic() }],
+  };
 });
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -9,6 +26,11 @@ import * as Schema from "effect/Schema";
 import type { AgencySnapshot } from "~/agencies/types";
 import { fetchSnapshotViaHttp } from "~/hooks/useAgencySnapshot";
 import { PreviousSnapshotSchema } from "../helpers/previous-snapshot-schema";
+import { createFakeConditionalCache } from "../helpers/fake-conditional-cache";
+import { encodeFeed } from "../helpers/gtfs-rt-binary";
+import { getAgencyById } from "~/agencies";
+import { resetHostingTargetProbeForTesting } from "~/infrastructure/env/hostingTarget";
+import { createServerAgencyRuntime } from "~/services/AgencyRuntimeServer";
 import { resetSnapshotCachesForTests } from "~/services/SnapshotClient";
 import {
   handleSnapshotGet,
@@ -28,6 +50,8 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.unstubAllGlobals();
+  resetHostingTargetProbeForTesting();
   vi.restoreAllMocks();
 });
 
@@ -100,6 +124,64 @@ describe("GET /api/snapshot/:agencyId", () => {
     expect(retained.status).toBe(200);
     expect((await retained.json()) as AgencySnapshot).toEqual(body);
   });
+});
+
+describe("a closure only a web page states", () => {
+  const page = (day: string) =>
+    `<html><body><div id="post"><p>Alerts</p><p>${day}: No service</p></div></body></html>`;
+
+  it.each(["self-hosted", "cloudflare"])(
+    "outlives failed reads of its page on %s",
+    async (host) => {
+      if (host === "cloudflare") {
+        vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
+        vi.stubGlobal("caches", { default: createFakeConditionalCache().cache });
+      }
+      resetHostingTargetProbeForTesting();
+      const clock = vi.spyOn(Date, "now");
+      let html: string | undefined;
+      vi.stubGlobal("fetch", async (url: string) => {
+        if (url.endsWith("/alerts"))
+          return new Response(new Uint8Array(encodeFeed(Date.now() / 1000, [])));
+        return html ? new Response(html) : new Response(null, { status: 500 });
+      });
+      // Each read is a new isolate: only the page cache carries over.
+      const read = async (at: string, body?: string) => {
+        clock.mockReturnValue(Date.parse(at));
+        html = body;
+        resetSnapshotCachesForTests();
+        const response = await handleSnapshotGet("page-only");
+        const { alerts, freshness } = (await response.json()) as AgencySnapshot;
+        return { freshness, notices: alerts.map(({ title, lifecycle }) => [title, lifecycle]) };
+      };
+      const closed = (lifecycle: string) => ({
+        freshness: "stale",
+        notices: [["December 25, 2026: No service", lifecycle]],
+      });
+      const nothing = { freshness: "stale", notices: [] };
+
+      expect(await read("2026-12-24T20:00-05:00", page("December 25, 2026"))).toEqual(
+        closed("upcoming"),
+      );
+      expect(await read("2026-12-25T10:00-05:00")).toEqual(closed("active"));
+      // Push evaluation reads without this option, so a kept notice never reaches it.
+      const pushed = await createServerAgencyRuntime(getAgencyById("page-only")!).getSnapshot();
+      expect(pushed.alerts).toEqual([]);
+      expect(await read("2026-12-25T20:01-05:00")).toEqual(nothing);
+
+      await read("2026-12-25T21:00-05:00", page("December 25, 2026"));
+      expect((await read("2026-12-26T03:00-05:00")).notices).not.toContainEqual(
+        closed("active").notices[0],
+      );
+
+      // A page that loads with its notices gone drops them, and a later failure can't restore them.
+      await read("2026-12-25T21:00-05:00", page("December 25, 2026"));
+      expect(await read("2026-12-25T21:01-05:00", "<html><body>FAQ</body></html>")).toEqual(
+        nothing,
+      );
+      expect(await read("2026-12-25T21:02-05:00")).toEqual(nothing);
+    },
+  );
 });
 
 describe("snapshots carrying merged copy scope", () => {

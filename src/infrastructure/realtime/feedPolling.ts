@@ -31,6 +31,7 @@ const documents = new Map<string, PollEntry>();
 const requestBudgets = new WeakMap<typeof fetch, Map<string, number[]>>();
 const OBSERVED_AT = "x-schematic-feed-observed-at";
 const LOCAL_BUDGET_EXHAUSTED = "Local feed request budget exhausted";
+const POLL_TIMEOUT_MS = 8_000;
 const MAX_CACHE_BYTES = 32 * 1024 * 1024;
 const MAX_CACHE_ENTRIES = 128;
 
@@ -128,7 +129,9 @@ export function createFeedPollingFetch(
     let entry = memory.get(key);
     const age =
       entry === undefined ? Infinity : now() - (entry.document?.observedAt ?? entry.startedAt);
-    if (entry && age >= 0 && age < intervalMs) {
+    // Workers never settles a poll whose own request has ended, so none is joined past its timeout.
+    const reusableMs = entry?.document ? intervalMs : Math.min(intervalMs, POLL_TIMEOUT_MS);
+    if (entry && age >= 0 && age < reusableMs) {
       // Refresh recency so trim evicts idle feeds before frequently read ones.
       memory.delete(key);
       memory.set(key, entry);
@@ -181,7 +184,7 @@ export function createFeedPollingFetch(
           method: request.method,
           body,
           headers: sharedHeaders,
-          signal: AbortSignal.timeout(8_000),
+          signal: AbortSignal.timeout(POLL_TIMEOUT_MS),
         });
         const document = {
           bytes: await readResponseBody(upstream, "polled feed", undefined),

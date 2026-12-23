@@ -799,6 +799,10 @@ the rows that lack them, in the same deferred step and even when temporarily
 partial, since a later read may show them apart. A dropped entity can also
 change a merged alert's content key and send it again.
 
+The app can also list notices from a `web` page that is failing to load, kept
+from its last good read. The evaluator reads without them, so they never push,
+count as present, or hold an all-clear.
+
 Any other incomplete read is stale: `snapshot-not-live` means no sends or ledger
 changes. Causes include a failed or unprovisioned source or advisory page
 without `partialOnFailure`, a proxy's `Warning` for a last good copy, an

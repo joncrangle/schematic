@@ -79,6 +79,8 @@ export interface FetchAgencyAlertsOptions {
   readonly requestCache?: RequestScopedEffectCache;
   /** Shares per-host request slots with other agencies polled in the same cycle. */
   readonly hostLimiter?: HostConcurrencyLimiter;
+  /** Show an unreadable page's last good notices. Only for riders: push evaluation never sets it. */
+  readonly keepFailedPages?: boolean;
   /** Workers poll these types; other types reuse a recent observation or fetch on a miss. */
   readonly sourceTypes?: readonly AlertSource["type"][];
 }
@@ -644,6 +646,7 @@ function alertFeedContext(
     excludedRouteIds: options.excludedRouteIds,
     hostingTarget,
     sourceTypes: options.sourceTypes,
+    keepFailedPages: options.keepFailedPages,
     requestCache: options.requestCache,
     fetchDecoded: (request) => {
       // `attempts` is adapter transport policy, not kernel input: resolve it
@@ -651,6 +654,12 @@ function alertFeedContext(
       // `onNotModified` stays on the request; the kernel owns reuse.
       const { attempts, maxCacheAgeMs, timeoutMs, allowLegacyResponseHeaders, ...kernelRequest } =
         request;
+      // Self-hosted keeps pages only to outlast a failure, so it still reads each one in full.
+      const keptPages =
+        hostingTarget === "self-hosted" && conditionalStore === undefined && request.onReadFailure
+          ? { cache: processPages, now: options.now }
+          : undefined;
+      const store = conditionalStore ?? keptPages;
       const directLegacyFetch: typeof fetch = async (input, init) => {
         const { fetchLegacyHeaderDocument } = await import("./legacyHeaderFetch");
         return fetchLegacyHeaderDocument(input, init);
@@ -659,6 +668,7 @@ function alertFeedContext(
         [
           {
             ...kernelRequest,
+            alwaysFetch: kernelRequest.alwaysFetch || keptPages !== undefined,
             mapError: (cause) =>
               cause instanceof AlertFetchError
                 ? cause
@@ -684,19 +694,35 @@ function alertFeedContext(
           retryDelayMs: DEFAULT_FETCH_RETRY_DELAY_MS,
           ...(timeoutMs !== undefined ? { timeoutMs } : {}),
           ...(options.hostLimiter !== undefined ? { hostLimiter: options.hostLimiter } : {}),
-          ...(conditionalStore !== undefined ? { conditionalStore } : {}),
+          ...(store !== undefined ? { conditionalStore: store } : {}),
         },
       );
     },
   };
 }
 
+const MAX_PROCESS_PAGES = 512;
+const pageBodies = new Map<string, string>();
+
+/** Last good decoded pages for a process with no edge cache, oldest dropped first. */
+const processPages = {
+  match: async (key: string) => {
+    const body = pageBodies.get(key);
+    return body === undefined ? undefined : new Response(body);
+  },
+  put: async (key: string, response: Response) => {
+    const body = await response.text();
+    pageBodies.delete(key);
+    pageBodies.set(key, body);
+    if (pageBodies.size > MAX_PROCESS_PAGES) pageBodies.delete(pageBodies.keys().next().value!);
+  },
+} as unknown as Cache;
+
 /**
  * Resolves the conditional-fetch store. Cloudflare persists validators plus
  * the last decoded value in `caches.default`, so unchanged boards answer 304
- * with zero decode work. Everywhere else — including self-hosted, where a
- * process-lifetime memo would trade memory growth for no durability — the
- * path stays today's unconditional fetch+decode.
+ * with zero decode work. Everywhere else the path stays an unconditional
+ * fetch and decode.
  */
 function resolveConditionalStore(
   options: FetchAgencyAlertsOptions,

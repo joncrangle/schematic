@@ -51,6 +51,14 @@ export class TransportFailure extends Data.TaggedError("TransportFailure")<{
   readonly retryable?: boolean;
 }> {}
 
+/** True when nothing arrived, including from a request the decoder made for the page's own data. */
+function failedToLoad(cause: unknown): boolean {
+  return (
+    cause instanceof TransportFailure ||
+    (cause instanceof Error && cause.cause instanceof TransportFailure)
+  );
+}
+
 export const DEFAULT_USER_AGENT =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36";
 
@@ -76,6 +84,8 @@ interface CachedConditionalEntry {
   readonly decoded: unknown;
   readonly observedAt: number;
   readonly failedAt?: number;
+  /** The page has since loaded without decoding, so this value may be gone from it. */
+  readonly superseded?: true;
 }
 
 const CONDITIONAL_CACHE_TTL_SECONDS = 86_400;
@@ -102,14 +112,21 @@ export async function conditionalCacheKey(
 function readConditionalEnvelope(value: unknown): CachedConditionalEntry | undefined {
   if (typeof value !== "object" || value === null) return undefined;
   const record = value as Record<string, unknown>;
-  const { etag, lastModified, decoded, observedAt, failedAt } = record;
+  const { etag, lastModified, decoded, observedAt, failedAt, superseded } = record;
   if (decoded === undefined) return undefined;
   if (etag !== undefined && typeof etag !== "string") return undefined;
   if (lastModified !== undefined && typeof lastModified !== "string") return undefined;
   if (typeof observedAt !== "number" || !Number.isFinite(observedAt)) return undefined;
   if (failedAt !== undefined && (typeof failedAt !== "number" || !Number.isFinite(failedAt)))
     return undefined;
-  return { etag, lastModified, decoded, observedAt, failedAt };
+  return {
+    etag,
+    lastModified,
+    decoded,
+    observedAt,
+    failedAt,
+    superseded: superseded === true ? true : undefined,
+  };
 }
 
 /** Cache failures and corrupt entries are misses, overwritten after a successful fetch. */
@@ -138,6 +155,7 @@ async function storeConditionalEntry(
   observedAt: number,
   failedAt?: number,
   reservation?: CacheMutationReservation,
+  superseded?: true,
 ): Promise<void> {
   try {
     const body = JSON.stringify({
@@ -146,6 +164,7 @@ async function storeConditionalEntry(
       decoded,
       observedAt,
       failedAt,
+      superseded,
     });
     const put = reservation?.put ?? store.cache.put.bind(store.cache);
     await put(
@@ -195,6 +214,8 @@ export interface DecodedFeedRequest<T, E> {
    * value unchanged.
    */
   readonly onNotModified?: ((cached: T, reusedAt: number) => T) | undefined;
+  /** Offers the last good value, at most a day old, when nothing loads; undefined fails as usual. */
+  readonly onReadFailure?: ((cached: T) => T | undefined) | undefined;
 }
 
 /**
@@ -644,7 +665,7 @@ export function fetchDecodedFeeds<T, E>(
                     ),
                   );
                 }),
-                Effect.tapError(() =>
+                Effect.tapError((cause) =>
                   activeStore !== undefined && cached !== undefined && entry !== undefined
                     ? Effect.promise(() =>
                         storeConditionalEntry(
@@ -655,11 +676,19 @@ export function fetchDecodedFeeds<T, E>(
                           entry.observedAt,
                           activeStore.now(),
                           reservation,
+                          failedToLoad(cause) ? entry.superseded : true,
                         ),
                       )
                     : Effect.void,
                 ),
                 Effect.ensuring(Effect.sync(() => reservation?.release())),
+                Effect.catch((cause) => {
+                  const kept =
+                    entry && !entry.superseded && failedToLoad(cause)
+                      ? feed.onReadFailure?.(entry.decoded as T)
+                      : undefined;
+                  return kept === undefined ? Effect.fail(cause) : Effect.succeed(kept);
+                }),
               );
             }),
           );
