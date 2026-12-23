@@ -440,6 +440,17 @@
       },
       "tripBuckets": 4
     },
+    "central-transportation": {
+      "sourceHash": "68b26d57ba27a8d2b5b583b4077a50564f7ad642b538c676bef4b68f16572da6",
+      "generation": "565b7d566faeb2d2c0f9033a2630a54186ccb3761d24bdd224ac7234d6f99af7",
+      "trips": {
+        "0": {
+          "hash": "f35b653ce927d9060dfea24942980d76c267c5b82e8b2ef4b5e6c4942d1a5382",
+          "bytes": 1580
+        }
+      },
+      "tripBuckets": 1
+    },
     "champaign-urbana-mtd": {
       "sourceHash": "d94f0f6df51f4179ce946c8efb47dea69206b3d711192633e5f13b058f6261ee",
       "generation": "179dfa353eaa42a9f181f8efce22c0a0044717733ad7e116182bae37d7279cf5",
