@@ -1,0 +1,4288 @@
+{
+  "viewBoxWidth": 4260,
+  "viewBoxHeight": 3080,
+  "lines": [
+    {
+      "id": "901",
+      "name": "METRO Blue Line",
+      "color": "#0053A0",
+      "points": [
+        {
+          "x": 580,
+          "y": 1226
+        },
+        {
+          "x": 1240,
+          "y": 1226
+        },
+        {
+          "x": 1380,
+          "y": 1366
+        },
+        {
+          "x": 1380,
+          "y": 1960
+        },
+        {
+          "x": 1740,
+          "y": 2320
+        },
+        {
+          "x": 1740,
+          "y": 2400
+        },
+        {
+          "x": 1580,
+          "y": 2560
+        },
+        {
+          "x": 1320,
+          "y": 2560
+        }
+      ]
+    },
+    {
+      "id": "902",
+      "name": "METRO Green Line",
+      "color": "#00733A",
+      "points": [
+        {
+          "x": 580,
+          "y": 1214
+        },
+        {
+          "x": 1680,
+          "y": 1214
+        },
+        {
+          "x": 1986,
+          "y": 1520
+        },
+        {
+          "x": 2680,
+          "y": 1520
+        },
+        {
+          "x": 2880,
+          "y": 1720
+        },
+        {
+          "x": 2880,
+          "y": 1810
+        },
+        {
+          "x": 2940,
+          "y": 1870
+        },
+        {
+          "x": 3020,
+          "y": 1870
+        },
+        {
+          "x": 3110,
+          "y": 1780
+        }
+      ]
+    },
+    {
+      "id": "903",
+      "name": "METRO Red Line",
+      "color": "#C8102E",
+      "points": [
+        {
+          "x": 1320,
+          "y": 2560
+        },
+        {
+          "x": 1320,
+          "y": 3000
+        }
+      ]
+    },
+    {
+      "id": "904",
+      "name": "METRO Orange Line",
+      "color": "#D45D00",
+      "points": [
+        {
+          "x": 860,
+          "y": 2900
+        },
+        {
+          "x": 780,
+          "y": 2820
+        },
+        {
+          "x": 780,
+          "y": 2240
+        },
+        {
+          "x": 920,
+          "y": 2100
+        },
+        {
+          "x": 920,
+          "y": 1130
+        },
+        {
+          "x": 980,
+          "y": 1070
+        }
+      ]
+    },
+    {
+      "id": "905",
+      "name": "METRO Gold Line",
+      "color": "#D9A800",
+      "points": [
+        {
+          "x": 2640,
+          "y": 1774
+        },
+        {
+          "x": 3160,
+          "y": 1774
+        },
+        {
+          "x": 3240,
+          "y": 1694
+        },
+        {
+          "x": 4000,
+          "y": 1694
+        },
+        {
+          "x": 4080,
+          "y": 1774
+        },
+        {
+          "x": 4080,
+          "y": 1960
+        },
+        {
+          "x": 4010,
+          "y": 2030
+        }
+      ]
+    },
+    {
+      "id": "921",
+      "name": "METRO A Line",
+      "color": "#6A3FA0",
+      "points": [
+        {
+          "x": 1380,
+          "y": 1920
+        },
+        {
+          "x": 2100,
+          "y": 1920
+        },
+        {
+          "x": 2100,
+          "y": 1920
+        },
+        {
+          "x": 2100,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "922",
+      "name": "METRO B Line",
+      "color": "#8A5A2B",
+      "points": [
+        {
+          "x": 240,
+          "y": 1680
+        },
+        {
+          "x": 2480,
+          "y": 1680
+        },
+        {
+          "x": 2586,
+          "y": 1786
+        },
+        {
+          "x": 3110,
+          "y": 1786
+        }
+      ]
+    },
+    {
+      "id": "923",
+      "name": "METRO C Line",
+      "color": "#A3195B",
+      "points": [
+        {
+          "x": 1250,
+          "y": 1346
+        },
+        {
+          "x": 320,
+          "y": 1346
+        },
+        {
+          "x": 234,
+          "y": 1260
+        },
+        {
+          "x": 234,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "924",
+      "name": "METRO D Line",
+      "color": "#007C89",
+      "points": [
+        {
+          "x": 1320,
+          "y": 2560
+        },
+        {
+          "x": 1200,
+          "y": 2560
+        },
+        {
+          "x": 1120,
+          "y": 2480
+        },
+        {
+          "x": 1120,
+          "y": 2200
+        },
+        {
+          "x": 1180,
+          "y": 2140
+        },
+        {
+          "x": 1180,
+          "y": 1374
+        },
+        {
+          "x": 1140,
+          "y": 1334
+        },
+        {
+          "x": 540,
+          "y": 1334
+        },
+        {
+          "x": 460,
+          "y": 1254
+        },
+        {
+          "x": 460,
+          "y": 700
+        },
+        {
+          "x": 246,
+          "y": 486
+        },
+        {
+          "x": 246,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "925",
+      "name": "METRO E Line",
+      "color": "#4B6B00",
+      "points": [
+        {
+          "x": 240,
+          "y": 2400
+        },
+        {
+          "x": 240,
+          "y": 2100
+        },
+        {
+          "x": 580,
+          "y": 1760
+        },
+        {
+          "x": 580,
+          "y": 1500
+        },
+        {
+          "x": 720,
+          "y": 1360
+        },
+        {
+          "x": 720,
+          "y": 1100
+        },
+        {
+          "x": 820,
+          "y": 1000
+        },
+        {
+          "x": 1730,
+          "y": 1000
+        },
+        {
+          "x": 1810,
+          "y": 1080
+        },
+        {
+          "x": 1810,
+          "y": 1344
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "target-field",
+      "name": "Target Field",
+      "x": 580,
+      "y": 1220,
+      "lines": ["901", "902"],
+      "label": {
+        "x": 580,
+        "y": 1268,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "warehouse-district",
+      "name": "Warehouse District–Hennepin",
+      "x": 720,
+      "y": 1220,
+      "lines": ["901", "902", "925"],
+      "label": {
+        "x": 694,
+        "y": 1200,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "nicollet-mall",
+      "name": "Nicollet Mall",
+      "x": 830,
+      "y": 1220,
+      "lines": ["901", "902"],
+      "label": {
+        "x": 830,
+        "y": 1186,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "government-plaza",
+      "name": "Government Plaza",
+      "x": 1020,
+      "y": 1220,
+      "lines": ["901", "902"],
+      "label": {
+        "x": 1020,
+        "y": 1186,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "us-bank-stadium",
+      "name": "U.S. Bank Stadium",
+      "x": 1150,
+      "y": 1220,
+      "lines": ["901", "902"],
+      "label": {
+        "x": 1150,
+        "y": 1186,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cedar-riverside",
+      "name": "Cedar–Riverside",
+      "x": 1320,
+      "y": 1306,
+      "lines": ["901"],
+      "label": {
+        "x": 1342,
+        "y": 1294,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "franklin-blue",
+      "name": "Franklin Ave",
+      "x": 1380,
+      "y": 1490,
+      "lines": ["901"],
+      "label": {
+        "x": 1406,
+        "y": 1494,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "thirty-eighth-blue",
+      "name": "38th St",
+      "x": 1380,
+      "y": 1800,
+      "lines": ["901"],
+      "label": {
+        "x": 1406,
+        "y": 1804,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lake-midtown",
+      "name": "Lake St–Midtown",
+      "x": 1380,
+      "y": 1680,
+      "lines": ["901", "922"],
+      "label": {
+        "x": 1404,
+        "y": 1660,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "forty-sixth-blue",
+      "name": "46th St",
+      "x": 1380,
+      "y": 1920,
+      "lines": ["901", "921"],
+      "label": {
+        "x": 1354,
+        "y": 1924,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "minnehaha-park",
+      "name": "50th St–Minnehaha Park",
+      "x": 1470,
+      "y": 2050,
+      "lines": ["901"],
+      "label": {
+        "x": 1492,
+        "y": 2038,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "va-medical-center",
+      "name": "VA Medical Center",
+      "x": 1580,
+      "y": 2160,
+      "lines": ["901"],
+      "label": {
+        "x": 1602,
+        "y": 2148,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fort-snelling",
+      "name": "Fort Snelling",
+      "x": 1680,
+      "y": 2260,
+      "lines": ["901"],
+      "label": {
+        "x": 1702,
+        "y": 2248,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "terminal-1",
+      "name": "Airport Terminal 1",
+      "x": 1740,
+      "y": 2360,
+      "lines": ["901"],
+      "label": {
+        "x": 1766,
+        "y": 2364,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "terminal-2",
+      "name": "Airport Terminal 2",
+      "x": 1680,
+      "y": 2460,
+      "lines": ["901"],
+      "label": {
+        "x": 1702,
+        "y": 2480,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "american-blvd",
+      "name": "American Blvd",
+      "x": 1610,
+      "y": 2530,
+      "lines": ["901"],
+      "label": {
+        "x": 1632,
+        "y": 2550,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bloomington-central",
+      "name": "Bloomington Central",
+      "x": 1520,
+      "y": 2560,
+      "lines": ["901"],
+      "label": {
+        "x": 1520,
+        "y": 2598,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "thirtieth-ave",
+      "name": "30th Ave",
+      "x": 1420,
+      "y": 2560,
+      "lines": ["901"],
+      "label": {
+        "x": 1420,
+        "y": 2532,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mall-of-america",
+      "name": "Mall of America",
+      "x": 1320,
+      "y": 2560,
+      "lines": ["901", "903", "924"],
+      "label": {
+        "x": 1298,
+        "y": 2598,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "west-bank",
+      "name": "West Bank",
+      "x": 1370,
+      "y": 1214,
+      "lines": ["902"],
+      "label": {
+        "x": 1370,
+        "y": 1186,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "east-bank",
+      "name": "East Bank",
+      "x": 1480,
+      "y": 1214,
+      "lines": ["902"],
+      "label": {
+        "x": 1480,
+        "y": 1252,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "stadium-village",
+      "name": "Stadium Village",
+      "x": 1600,
+      "y": 1214,
+      "lines": ["902"],
+      "label": {
+        "x": 1600,
+        "y": 1186,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "prospect-park",
+      "name": "Prospect Park",
+      "x": 1730,
+      "y": 1264,
+      "lines": ["902"],
+      "label": {
+        "x": 1708,
+        "y": 1284,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "westgate",
+      "name": "Westgate",
+      "x": 1810,
+      "y": 1344,
+      "lines": ["902", "925"],
+      "label": {
+        "x": 1836,
+        "y": 1348,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "raymond",
+      "name": "Raymond Ave",
+      "x": 1900,
+      "y": 1434,
+      "lines": ["902"],
+      "label": {
+        "x": 1922,
+        "y": 1422,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fairview-green",
+      "name": "Fairview Ave",
+      "x": 2010,
+      "y": 1520,
+      "lines": ["902"],
+      "label": {
+        "x": 2010,
+        "y": 1558,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "snelling-university",
+      "name": "Snelling & University",
+      "x": 2100,
+      "y": 1520,
+      "lines": ["902", "921"],
+      "label": {
+        "x": 2122,
+        "y": 1500,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hamline",
+      "name": "Hamline Ave",
+      "x": 2200,
+      "y": 1520,
+      "lines": ["902"],
+      "label": {
+        "x": 2200,
+        "y": 1558,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lexington",
+      "name": "Lexington Pkwy",
+      "x": 2325,
+      "y": 1520,
+      "lines": ["902"],
+      "label": {
+        "x": 2325,
+        "y": 1492,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "victoria",
+      "name": "Victoria St",
+      "x": 2440,
+      "y": 1520,
+      "lines": ["902"],
+      "label": {
+        "x": 2440,
+        "y": 1558,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dale",
+      "name": "Dale St",
+      "x": 2510,
+      "y": 1520,
+      "lines": ["902"],
+      "label": {
+        "x": 2510,
+        "y": 1492,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "western",
+      "name": "Western Ave",
+      "x": 2580,
+      "y": 1520,
+      "lines": ["902"],
+      "label": {
+        "x": 2580,
+        "y": 1558,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "capitol-rice",
+      "name": "Capitol–Rice St",
+      "x": 2660,
+      "y": 1520,
+      "lines": ["902"],
+      "label": {
+        "x": 2660,
+        "y": 1492,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "robert",
+      "name": "Robert St",
+      "x": 2740,
+      "y": 1580,
+      "lines": ["902"],
+      "label": {
+        "x": 2762,
+        "y": 1568,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tenth-st",
+      "name": "10th St",
+      "x": 2820,
+      "y": 1660,
+      "lines": ["902"],
+      "label": {
+        "x": 2842,
+        "y": 1648,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "smith-5th",
+      "name": "Smith & 5th",
+      "x": 2640,
+      "y": 1780,
+      "lines": ["905", "922"],
+      "label": {
+        "x": 2640,
+        "y": 1828,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rice-park",
+      "name": "Rice Park",
+      "x": 2760,
+      "y": 1780,
+      "lines": ["905", "922"],
+      "label": {
+        "x": 2760,
+        "y": 1746,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "central",
+      "name": "Central",
+      "x": 2880,
+      "y": 1780,
+      "lines": ["902", "905", "922"],
+      "label": {
+        "x": 2856,
+        "y": 1820,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "robert-5th",
+      "name": "5th & Robert",
+      "x": 2995,
+      "y": 1780,
+      "lines": ["905", "922"],
+      "label": {
+        "x": 2995,
+        "y": 1746,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "union-depot",
+      "name": "Union Depot",
+      "x": 3110,
+      "y": 1780,
+      "lines": ["902", "905", "922"],
+      "label": {
+        "x": 3134,
+        "y": 1814,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mounds",
+      "name": "Mounds Blvd",
+      "x": 3280,
+      "y": 1694,
+      "lines": ["905"],
+      "label": {
+        "x": 3280,
+        "y": 1666,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "earl",
+      "name": "Earl St",
+      "x": 3370,
+      "y": 1694,
+      "lines": ["905"],
+      "label": {
+        "x": 3370,
+        "y": 1732,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "etna",
+      "name": "Etna St",
+      "x": 3460,
+      "y": 1694,
+      "lines": ["905"],
+      "label": {
+        "x": 3460,
+        "y": 1666,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hazel",
+      "name": "Hazel St",
+      "x": 3600,
+      "y": 1694,
+      "lines": ["905"],
+      "label": {
+        "x": 3600,
+        "y": 1732,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sun-ray",
+      "name": "Sun Ray",
+      "x": 3680,
+      "y": 1694,
+      "lines": ["905"],
+      "label": {
+        "x": 3680,
+        "y": 1666,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "maplewood",
+      "name": "Maplewood",
+      "x": 3770,
+      "y": 1694,
+      "lines": ["905"],
+      "label": {
+        "x": 3770,
+        "y": 1732,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "greenway",
+      "name": "Greenway Ave",
+      "x": 3870,
+      "y": 1694,
+      "lines": ["905"],
+      "label": {
+        "x": 3870,
+        "y": 1666,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "helmo",
+      "name": "Helmo Ave",
+      "x": 3980,
+      "y": 1694,
+      "lines": ["905"],
+      "label": {
+        "x": 3980,
+        "y": 1732,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tamarack",
+      "name": "Tamarack Rd",
+      "x": 4080,
+      "y": 1820,
+      "lines": ["905"],
+      "label": {
+        "x": 4106,
+        "y": 1824,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "queens",
+      "name": "Queens Dr",
+      "x": 4080,
+      "y": 1920,
+      "lines": ["905"],
+      "label": {
+        "x": 4106,
+        "y": 1924,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "woodlane",
+      "name": "Woodlane Dr",
+      "x": 4010,
+      "y": 2030,
+      "lines": ["905"],
+      "label": {
+        "x": 4036,
+        "y": 2034,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cedar-grove",
+      "name": "Cedar Grove",
+      "x": 1320,
+      "y": 2680,
+      "lines": ["903"],
+      "label": {
+        "x": 1346,
+        "y": 2684,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "one-fortieth",
+      "name": "140th St",
+      "x": 1320,
+      "y": 2820,
+      "lines": ["903"],
+      "label": {
+        "x": 1346,
+        "y": 2824,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "one-forty-seventh",
+      "name": "147th St",
+      "x": 1320,
+      "y": 2910,
+      "lines": ["903"],
+      "label": {
+        "x": 1346,
+        "y": 2914,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "apple-valley",
+      "name": "Apple Valley Transit Station",
+      "x": 1320,
+      "y": 3000,
+      "lines": ["903"],
+      "label": {
+        "x": 1346,
+        "y": 3004,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "gateway-ramp",
+      "name": "Gateway Ramp",
+      "x": 980,
+      "y": 1070,
+      "lines": ["904"],
+      "label": {
+        "x": 1006,
+        "y": 1074,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "second-washington",
+      "name": "2nd & Washington",
+      "x": 920,
+      "y": 1150,
+      "lines": ["904"],
+      "label": {
+        "x": 946,
+        "y": 1154,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "second-5th",
+      "name": "2nd & 5th",
+      "x": 920,
+      "y": 1280,
+      "lines": ["904"],
+      "label": {
+        "x": 946,
+        "y": 1284,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "second-7th",
+      "name": "2nd & 7th",
+      "x": 920,
+      "y": 1395,
+      "lines": ["904"],
+      "label": {
+        "x": 946,
+        "y": 1399,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "second-11th",
+      "name": "2nd & 11th",
+      "x": 920,
+      "y": 1480,
+      "lines": ["904"],
+      "label": {
+        "x": 946,
+        "y": 1484,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lake-35w",
+      "name": "Lake & I-35W",
+      "x": 920,
+      "y": 1680,
+      "lines": ["904", "922"],
+      "label": {
+        "x": 944,
+        "y": 1660,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "forty-sixth-35w",
+      "name": "I-35W & 46th",
+      "x": 920,
+      "y": 1920,
+      "lines": ["904"],
+      "label": {
+        "x": 946,
+        "y": 1924,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sixty-sixth-35w",
+      "name": "I-35W & 66th",
+      "x": 850,
+      "y": 2170,
+      "lines": ["904"],
+      "label": {
+        "x": 872,
+        "y": 2190,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "knox-76th",
+      "name": "Knox & 76th",
+      "x": 780,
+      "y": 2280,
+      "lines": ["904"],
+      "label": {
+        "x": 806,
+        "y": 2284,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "knox-american",
+      "name": "Knox & American",
+      "x": 780,
+      "y": 2380,
+      "lines": ["904"],
+      "label": {
+        "x": 806,
+        "y": 2384,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ninety-eighth",
+      "name": "I-35W & 98th",
+      "x": 780,
+      "y": 2550,
+      "lines": ["904"],
+      "label": {
+        "x": 806,
+        "y": 2554,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "burnsville-pkwy",
+      "name": "Burnsville Pkwy",
+      "x": 780,
+      "y": 2780,
+      "lines": ["904"],
+      "label": {
+        "x": 806,
+        "y": 2784,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "burnsville-heart",
+      "name": "Burnsville Heart of the City",
+      "x": 860,
+      "y": 2900,
+      "lines": ["904"],
+      "label": {
+        "x": 886,
+        "y": 2904,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "forty-sixth-46th",
+      "name": "46th & 46th Ave",
+      "x": 1530,
+      "y": 1920,
+      "lines": ["921"],
+      "label": {
+        "x": 1530,
+        "y": 1892,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ford-woodlawn",
+      "name": "Ford & Woodlawn",
+      "x": 1680,
+      "y": 1920,
+      "lines": ["921"],
+      "label": {
+        "x": 1680,
+        "y": 1958,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ford-finn",
+      "name": "Ford & Finn",
+      "x": 1810,
+      "y": 1920,
+      "lines": ["921"],
+      "label": {
+        "x": 1810,
+        "y": 1892,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ford-fairview",
+      "name": "Ford & Fairview",
+      "x": 1960,
+      "y": 1920,
+      "lines": ["921"],
+      "label": {
+        "x": 1960,
+        "y": 1958,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "snelling-randolph",
+      "name": "Snelling & Randolph",
+      "x": 2100,
+      "y": 1820,
+      "lines": ["921"],
+      "label": {
+        "x": 2126,
+        "y": 1824,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "snelling-dayton",
+      "name": "Snelling & Dayton",
+      "x": 2100,
+      "y": 1680,
+      "lines": ["921", "922"],
+      "label": {
+        "x": 2124,
+        "y": 1660,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "snelling-minnehaha",
+      "name": "Snelling & Minnehaha",
+      "x": 2100,
+      "y": 1430,
+      "lines": ["921"],
+      "label": {
+        "x": 2126,
+        "y": 1434,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "snelling-como",
+      "name": "Snelling & Como",
+      "x": 2100,
+      "y": 1280,
+      "lines": ["921"],
+      "label": {
+        "x": 2126,
+        "y": 1284,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "snelling-larpenteur",
+      "name": "Snelling & Larpenteur",
+      "x": 2100,
+      "y": 1180,
+      "lines": ["921"],
+      "label": {
+        "x": 2126,
+        "y": 1184,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "snelling-county-b",
+      "name": "Snelling & County Rd B",
+      "x": 2100,
+      "y": 1090,
+      "lines": ["921"],
+      "label": {
+        "x": 2126,
+        "y": 1094,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rosedale",
+      "name": "Rosedale Transit Center",
+      "x": 2100,
+      "y": 1000,
+      "lines": ["921"],
+      "label": {
+        "x": 2126,
+        "y": 1004,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lake-france",
+      "name": "Lake & France",
+      "x": 240,
+      "y": 1680,
+      "lines": ["922"],
+      "label": {
+        "x": 214,
+        "y": 1684,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "west-lake",
+      "name": "West Lake St",
+      "x": 360,
+      "y": 1680,
+      "lines": ["922"],
+      "label": {
+        "x": 360,
+        "y": 1718,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "east-bde-maka-ska",
+      "name": "East Bde Maka Ska",
+      "x": 470,
+      "y": 1680,
+      "lines": ["922"],
+      "label": {
+        "x": 470,
+        "y": 1652,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "uptown",
+      "name": "Uptown–Hennepin",
+      "x": 580,
+      "y": 1680,
+      "lines": ["922", "925"],
+      "label": {
+        "x": 604,
+        "y": 1714,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lake-lyndale",
+      "name": "Lake & Lyndale",
+      "x": 760,
+      "y": 1680,
+      "lines": ["922"],
+      "label": {
+        "x": 760,
+        "y": 1652,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "chicago-lake",
+      "name": "Chicago & Lake",
+      "x": 1180,
+      "y": 1680,
+      "lines": ["922", "924"],
+      "label": {
+        "x": 1204,
+        "y": 1714,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lake-36th",
+      "name": "Lake & 36th Ave",
+      "x": 1560,
+      "y": 1680,
+      "lines": ["922"],
+      "label": {
+        "x": 1560,
+        "y": 1718,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lake-44th",
+      "name": "Lake & 44th Ave",
+      "x": 1690,
+      "y": 1680,
+      "lines": ["922"],
+      "label": {
+        "x": 1690,
+        "y": 1652,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "marshall-cretin",
+      "name": "Marshall & Cretin",
+      "x": 1820,
+      "y": 1680,
+      "lines": ["922"],
+      "label": {
+        "x": 1820,
+        "y": 1718,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "marshall-fairview",
+      "name": "Marshall & Fairview",
+      "x": 1970,
+      "y": 1680,
+      "lines": ["922"],
+      "label": {
+        "x": 1970,
+        "y": 1652,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "selby-hamline",
+      "name": "Selby & Hamline",
+      "x": 2200,
+      "y": 1680,
+      "lines": ["922"],
+      "label": {
+        "x": 2200,
+        "y": 1718,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "selby-lexington",
+      "name": "Selby & Lexington",
+      "x": 2300,
+      "y": 1680,
+      "lines": ["922"],
+      "label": {
+        "x": 2300,
+        "y": 1652,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "selby-dale",
+      "name": "Selby & Dale",
+      "x": 2450,
+      "y": 1680,
+      "lines": ["922"],
+      "label": {
+        "x": 2450,
+        "y": 1652,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "john-ireland",
+      "name": "John Ireland & Marshall",
+      "x": 2530,
+      "y": 1730,
+      "lines": ["922"],
+      "label": {
+        "x": 2508,
+        "y": 1750,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "seventh-hennepin",
+      "name": "7th & Hennepin",
+      "x": 720,
+      "y": 1340,
+      "lines": ["923", "924", "925"],
+      "label": {
+        "x": 694,
+        "y": 1320,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "seventh-nicollet",
+      "name": "7th & Nicollet",
+      "x": 830,
+      "y": 1340,
+      "lines": ["923", "924"],
+      "label": {
+        "x": 830,
+        "y": 1386,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "seventh-3rd",
+      "name": "7th & 3rd–4th Ave",
+      "x": 1030,
+      "y": 1340,
+      "lines": ["923", "924"],
+      "label": {
+        "x": 1030,
+        "y": 1306,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "seventh-park",
+      "name": "7th & Park",
+      "x": 1130,
+      "y": 1340,
+      "lines": ["923", "924"],
+      "label": {
+        "x": 1124,
+        "y": 1386,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eighth-9th",
+      "name": "8th St & 9th Ave",
+      "x": 1250,
+      "y": 1346,
+      "lines": ["923"],
+      "label": {
+        "x": 1250,
+        "y": 1384,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "american-chicago",
+      "name": "American & Chicago",
+      "x": 1160,
+      "y": 2520,
+      "lines": ["924"],
+      "label": {
+        "x": 1138,
+        "y": 2540,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "portland-77th",
+      "name": "Portland & 77th",
+      "x": 1120,
+      "y": 2450,
+      "lines": ["924"],
+      "label": {
+        "x": 1146,
+        "y": 2454,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "portland-66th",
+      "name": "Portland & 66th",
+      "x": 1120,
+      "y": 2350,
+      "lines": ["924"],
+      "label": {
+        "x": 1146,
+        "y": 2354,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "portland-60th",
+      "name": "Portland & 60th",
+      "x": 1120,
+      "y": 2250,
+      "lines": ["924"],
+      "label": {
+        "x": 1146,
+        "y": 2254,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "chicago-52nd",
+      "name": "Chicago & 52nd",
+      "x": 1180,
+      "y": 2100,
+      "lines": ["924"],
+      "label": {
+        "x": 1206,
+        "y": 2104,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "chicago-46th",
+      "name": "Chicago & 46th",
+      "x": 1180,
+      "y": 1920,
+      "lines": ["924"],
+      "label": {
+        "x": 1206,
+        "y": 1924,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "park-38th",
+      "name": "Chicago–Park & 38th",
+      "x": 1180,
+      "y": 1810,
+      "lines": ["924"],
+      "label": {
+        "x": 1206,
+        "y": 1814,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "chicago-franklin",
+      "name": "Chicago & Franklin",
+      "x": 1180,
+      "y": 1550,
+      "lines": ["924"],
+      "label": {
+        "x": 1206,
+        "y": 1554,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "chicago-14th",
+      "name": "Chicago & 14th",
+      "x": 1180,
+      "y": 1450,
+      "lines": ["924"],
+      "label": {
+        "x": 1206,
+        "y": 1454,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "seventh-5th-n",
+      "name": "7th St & 5th Ave N",
+      "x": 580,
+      "y": 1334,
+      "lines": ["924"],
+      "label": {
+        "x": 580,
+        "y": 1380,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "seventh-bryant",
+      "name": "7th St & Bryant",
+      "x": 500,
+      "y": 1294,
+      "lines": ["924"],
+      "label": {
+        "x": 478,
+        "y": 1314,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "emerson-plymouth",
+      "name": "Emerson & Plymouth",
+      "x": 460,
+      "y": 1200,
+      "lines": ["924"],
+      "label": {
+        "x": 434,
+        "y": 1204,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "emerson-broadway",
+      "name": "Emerson & W Broadway",
+      "x": 460,
+      "y": 1100,
+      "lines": ["924"],
+      "label": {
+        "x": 486,
+        "y": 1104,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "emerson-lowry",
+      "name": "Emerson & Lowry",
+      "x": 460,
+      "y": 940,
+      "lines": ["924"],
+      "label": {
+        "x": 486,
+        "y": 944,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fremont-dowling",
+      "name": "Fremont & Dowling",
+      "x": 460,
+      "y": 820,
+      "lines": ["924"],
+      "label": {
+        "x": 486,
+        "y": 824,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fremont-42nd",
+      "name": "Fremont & 42nd",
+      "x": 460,
+      "y": 720,
+      "lines": ["924"],
+      "label": {
+        "x": 486,
+        "y": 724,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "forty-fourth-penn",
+      "name": "44th & Penn",
+      "x": 340,
+      "y": 580,
+      "lines": ["924"],
+      "label": {
+        "x": 362,
+        "y": 568,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "olson-7th",
+      "name": "Olson & 7th",
+      "x": 480,
+      "y": 1346,
+      "lines": ["923"],
+      "label": {
+        "x": 480,
+        "y": 1384,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "olson-humboldt",
+      "name": "Olson & Humboldt",
+      "x": 380,
+      "y": 1346,
+      "lines": ["923"],
+      "label": {
+        "x": 380,
+        "y": 1384,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "olson-penn",
+      "name": "Olson & Penn",
+      "x": 280,
+      "y": 1306,
+      "lines": ["923"],
+      "label": {
+        "x": 258,
+        "y": 1326,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "penn-plymouth",
+      "name": "Penn & Plymouth",
+      "x": 234,
+      "y": 1220,
+      "lines": ["923"],
+      "label": {
+        "x": 208,
+        "y": 1224,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "penn-golden-valley",
+      "name": "Penn & Golden Valley",
+      "x": 234,
+      "y": 1140,
+      "lines": ["923"],
+      "label": {
+        "x": 208,
+        "y": 1144,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "penn-broadway",
+      "name": "Penn & W Broadway",
+      "x": 234,
+      "y": 1060,
+      "lines": ["923"],
+      "label": {
+        "x": 208,
+        "y": 1064,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "penn-lowry",
+      "name": "Penn & Lowry",
+      "x": 234,
+      "y": 940,
+      "lines": ["923"],
+      "label": {
+        "x": 208,
+        "y": 944,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "penn-dowling",
+      "name": "Penn & Dowling",
+      "x": 234,
+      "y": 820,
+      "lines": ["923"],
+      "label": {
+        "x": 208,
+        "y": 824,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "penn-43rd",
+      "name": "Penn & 43rd",
+      "x": 234,
+      "y": 700,
+      "lines": ["923"],
+      "label": {
+        "x": 208,
+        "y": 704,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "osseo-47th",
+      "name": "Osseo & 47th",
+      "x": 240,
+      "y": 440,
+      "lines": ["923", "924"],
+      "label": {
+        "x": 208,
+        "y": 444,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "brooklyn-51st",
+      "name": "Brooklyn & 51st",
+      "x": 240,
+      "y": 350,
+      "lines": ["923", "924"],
+      "label": {
+        "x": 208,
+        "y": 354,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "xerxes-56th",
+      "name": "Xerxes & 56th",
+      "x": 240,
+      "y": 265,
+      "lines": ["923", "924"],
+      "label": {
+        "x": 208,
+        "y": 269,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "brooklyn-center",
+      "name": "Brooklyn Center Transit Center",
+      "x": 240,
+      "y": 180,
+      "lines": ["923", "924"],
+      "label": {
+        "x": 272,
+        "y": 184,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "southdale",
+      "name": "Southdale Transit Center",
+      "x": 240,
+      "y": 2400,
+      "lines": ["925"],
+      "label": {
+        "x": 266,
+        "y": 2404,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "southdale-hospital",
+      "name": "Southdale Hospital",
+      "x": 240,
+      "y": 2310,
+      "lines": ["925"],
+      "label": {
+        "x": 266,
+        "y": 2314,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "france-58th",
+      "name": "France & 58th",
+      "x": 240,
+      "y": 2220,
+      "lines": ["925"],
+      "label": {
+        "x": 266,
+        "y": 2224,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "france-50th",
+      "name": "France & 50th",
+      "x": 240,
+      "y": 2130,
+      "lines": ["925"],
+      "label": {
+        "x": 266,
+        "y": 2134,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "forty-fourth-abbott",
+      "name": "44th & Abbott",
+      "x": 300,
+      "y": 2040,
+      "lines": ["925"],
+      "label": {
+        "x": 322,
+        "y": 2060,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sheridan-39th",
+      "name": "Sheridan & 39th",
+      "x": 370,
+      "y": 1970,
+      "lines": ["925"],
+      "label": {
+        "x": 392,
+        "y": 1990,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "richfield-bde-maka-ska",
+      "name": "Richfield & Bde Maka Ska",
+      "x": 470,
+      "y": 1870,
+      "lines": ["925"],
+      "label": {
+        "x": 492,
+        "y": 1890,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hennepin-36th",
+      "name": "Hennepin & 36th",
+      "x": 540,
+      "y": 1800,
+      "lines": ["925"],
+      "label": {
+        "x": 562,
+        "y": 1820,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hennepin-25th",
+      "name": "Hennepin & 25th",
+      "x": 580,
+      "y": 1590,
+      "lines": ["925"],
+      "label": {
+        "x": 554,
+        "y": 1594,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hennepin-franklin",
+      "name": "Hennepin & Franklin",
+      "x": 580,
+      "y": 1510,
+      "lines": ["925"],
+      "label": {
+        "x": 554,
+        "y": 1514,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hennepin-spruce",
+      "name": "Hennepin & Spruce",
+      "x": 660,
+      "y": 1420,
+      "lines": ["925"],
+      "label": {
+        "x": 634,
+        "y": 1424,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hennepin-gateway",
+      "name": "Hennepin & Gateway",
+      "x": 720,
+      "y": 1120,
+      "lines": ["925"],
+      "label": {
+        "x": 694,
+        "y": 1124,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hennepin-2nd-ne",
+      "name": "Hennepin & 2nd NE",
+      "x": 910,
+      "y": 1000,
+      "lines": ["925"],
+      "label": {
+        "x": 910,
+        "y": 972,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "university-central",
+      "name": "University & Central",
+      "x": 1050,
+      "y": 1000,
+      "lines": ["925"],
+      "label": {
+        "x": 1050,
+        "y": 1038,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "university-6th",
+      "name": "University & 6th",
+      "x": 1190,
+      "y": 1000,
+      "lines": ["925"],
+      "label": {
+        "x": 1190,
+        "y": 972,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "university-15th",
+      "name": "University & 15th",
+      "x": 1330,
+      "y": 1000,
+      "lines": ["925"],
+      "label": {
+        "x": 1330,
+        "y": 1038,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "university-rec-center",
+      "name": "U of M Rec Center",
+      "x": 1460,
+      "y": 1000,
+      "lines": ["925"],
+      "label": {
+        "x": 1460,
+        "y": 1038,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "university-huron",
+      "name": "University & Huron",
+      "x": 1580,
+      "y": 1000,
+      "lines": ["925"],
+      "label": {
+        "x": 1580,
+        "y": 1038,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "university-27th",
+      "name": "University & 27th",
+      "x": 1700,
+      "y": 1000,
+      "lines": ["925"],
+      "label": {
+        "x": 1700,
+        "y": 972,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "university-malcolm",
+      "name": "University & Malcolm",
+      "x": 1810,
+      "y": 1170,
+      "lines": ["925"],
+      "label": {
+        "x": 1836,
+        "y": 1174,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "901": [
+      "target-field",
+      "warehouse-district",
+      "nicollet-mall",
+      "government-plaza",
+      "us-bank-stadium",
+      "cedar-riverside",
+      "franklin-blue",
+      "lake-midtown",
+      "thirty-eighth-blue",
+      "forty-sixth-blue",
+      "minnehaha-park",
+      "va-medical-center",
+      "fort-snelling",
+      "terminal-1",
+      "terminal-2",
+      "american-blvd",
+      "bloomington-central",
+      "thirtieth-ave",
+      "mall-of-america"
+    ],
+    "902": [
+      "target-field",
+      "warehouse-district",
+      "nicollet-mall",
+      "government-plaza",
+      "us-bank-stadium",
+      "west-bank",
+      "east-bank",
+      "stadium-village",
+      "prospect-park",
+      "westgate",
+      "raymond",
+      "fairview-green",
+      "snelling-university",
+      "hamline",
+      "lexington",
+      "victoria",
+      "dale",
+      "western",
+      "capitol-rice",
+      "robert",
+      "tenth-st",
+      "central",
+      "union-depot"
+    ],
+    "903": ["mall-of-america", "cedar-grove", "one-fortieth", "one-forty-seventh", "apple-valley"],
+    "904": [
+      "burnsville-heart",
+      "burnsville-pkwy",
+      "ninety-eighth",
+      "knox-american",
+      "knox-76th",
+      "sixty-sixth-35w",
+      "forty-sixth-35w",
+      "lake-35w",
+      "second-11th",
+      "second-7th",
+      "second-5th",
+      "second-washington",
+      "gateway-ramp"
+    ],
+    "905": [
+      "smith-5th",
+      "rice-park",
+      "central",
+      "robert-5th",
+      "union-depot",
+      "mounds",
+      "earl",
+      "etna",
+      "hazel",
+      "sun-ray",
+      "maplewood",
+      "greenway",
+      "helmo",
+      "tamarack",
+      "queens",
+      "woodlane"
+    ],
+    "921": [
+      "forty-sixth-blue",
+      "forty-sixth-46th",
+      "ford-woodlawn",
+      "ford-finn",
+      "ford-fairview",
+      "snelling-randolph",
+      "snelling-dayton",
+      "snelling-university",
+      "snelling-minnehaha",
+      "snelling-como",
+      "snelling-larpenteur",
+      "snelling-county-b",
+      "rosedale"
+    ],
+    "922": [
+      "lake-france",
+      "west-lake",
+      "east-bde-maka-ska",
+      "uptown",
+      "lake-lyndale",
+      "lake-35w",
+      "chicago-lake",
+      "lake-midtown",
+      "lake-36th",
+      "lake-44th",
+      "marshall-cretin",
+      "marshall-fairview",
+      "snelling-dayton",
+      "selby-hamline",
+      "selby-lexington",
+      "selby-dale",
+      "john-ireland",
+      "smith-5th",
+      "rice-park",
+      "central",
+      "robert-5th",
+      "union-depot"
+    ],
+    "923": [
+      "eighth-9th",
+      "seventh-park",
+      "seventh-3rd",
+      "seventh-nicollet",
+      "seventh-hennepin",
+      "olson-7th",
+      "olson-humboldt",
+      "olson-penn",
+      "penn-plymouth",
+      "penn-golden-valley",
+      "penn-broadway",
+      "penn-lowry",
+      "penn-dowling",
+      "penn-43rd",
+      "osseo-47th",
+      "brooklyn-51st",
+      "xerxes-56th",
+      "brooklyn-center"
+    ],
+    "924": [
+      "mall-of-america",
+      "american-chicago",
+      "portland-77th",
+      "portland-66th",
+      "portland-60th",
+      "chicago-52nd",
+      "chicago-46th",
+      "park-38th",
+      "chicago-lake",
+      "chicago-franklin",
+      "chicago-14th",
+      "seventh-park",
+      "seventh-3rd",
+      "seventh-nicollet",
+      "seventh-hennepin",
+      "seventh-5th-n",
+      "seventh-bryant",
+      "emerson-plymouth",
+      "emerson-broadway",
+      "emerson-lowry",
+      "fremont-dowling",
+      "fremont-42nd",
+      "forty-fourth-penn",
+      "osseo-47th",
+      "brooklyn-51st",
+      "xerxes-56th",
+      "brooklyn-center"
+    ],
+    "925": [
+      "southdale",
+      "southdale-hospital",
+      "france-58th",
+      "france-50th",
+      "forty-fourth-abbott",
+      "sheridan-39th",
+      "richfield-bde-maka-ska",
+      "hennepin-36th",
+      "uptown",
+      "hennepin-25th",
+      "hennepin-franklin",
+      "hennepin-spruce",
+      "seventh-hennepin",
+      "warehouse-district",
+      "hennepin-gateway",
+      "hennepin-2nd-ne",
+      "university-central",
+      "university-6th",
+      "university-15th",
+      "university-rec-center",
+      "university-huron",
+      "university-27th",
+      "university-malcolm",
+      "westgate"
+    ]
+  },
+  "stationAliases": {
+    "id:56335": "target-field",
+    "id:56333": "target-field",
+    "id:56334": "target-field",
+    "id:56339": "target-field",
+    "id:17947": "warehouse-district",
+    "id:56332": "warehouse-district",
+    "id:17922": "warehouse-district",
+    "id:56336": "warehouse-district",
+    "id:51408": "nicollet-mall",
+    "id:51423": "nicollet-mall",
+    "id:51424": "government-plaza",
+    "id:51409": "government-plaza",
+    "id:56338": "us-bank-stadium",
+    "id:56330": "us-bank-stadium",
+    "id:51426": "cedar-riverside",
+    "id:51411": "cedar-riverside",
+    "id:51427": "franklin-blue",
+    "id:51412": "franklin-blue",
+    "id:51429": "thirty-eighth-blue",
+    "id:51414": "thirty-eighth-blue",
+    "id:40954": "lake-midtown",
+    "id:51413": "lake-midtown",
+    "id:51428": "lake-midtown",
+    "id:43022": "lake-midtown",
+    "id:51430": "forty-sixth-blue",
+    "id:51544": "forty-sixth-blue",
+    "id:51415": "forty-sixth-blue",
+    "id:51416": "minnehaha-park",
+    "id:51431": "minnehaha-park",
+    "id:51432": "va-medical-center",
+    "id:51417": "va-medical-center",
+    "id:51418": "fort-snelling",
+    "id:51433": "fort-snelling",
+    "id:51419": "terminal-1",
+    "id:51434": "terminal-1",
+    "id:51420": "terminal-2",
+    "id:51435": "terminal-2",
+    "id:53279": "american-blvd",
+    "id:53280": "american-blvd",
+    "id:51421": "bloomington-central",
+    "id:51436": "bloomington-central",
+    "id:51437": "thirtieth-ave",
+    "id:51422": "thirtieth-ave",
+    "id:51405": "mall-of-america",
+    "id:56873": "mall-of-america",
+    "id:56874": "mall-of-america",
+    "id:56043": "west-bank",
+    "id:56001": "west-bank",
+    "id:56042": "east-bank",
+    "id:56002": "east-bank",
+    "id:56041": "stadium-village",
+    "id:56003": "stadium-village",
+    "id:56040": "prospect-park",
+    "id:56004": "prospect-park",
+    "id:15882": "westgate",
+    "id:56005": "westgate",
+    "id:56039": "westgate",
+    "id:15881": "westgate",
+    "id:56038": "raymond",
+    "id:56006": "raymond",
+    "id:56007": "fairview-green",
+    "id:56037": "fairview-green",
+    "id:56117": "snelling-university",
+    "id:56122": "snelling-university",
+    "id:56036": "snelling-university",
+    "id:56008": "snelling-university",
+    "id:56009": "hamline",
+    "id:56035": "hamline",
+    "id:56010": "lexington",
+    "id:56034": "lexington",
+    "id:56011": "victoria",
+    "id:56033": "victoria",
+    "id:56032": "dale",
+    "id:56012": "dale",
+    "id:56013": "western",
+    "id:56031": "western",
+    "id:56030": "capitol-rice",
+    "id:56014": "capitol-rice",
+    "id:56015": "robert",
+    "id:56029": "robert",
+    "id:56028": "tenth-st",
+    "id:56016": "tenth-st",
+    "id:57416": "smith-5th",
+    "id:52759": "smith-5th",
+    "id:52760": "smith-5th",
+    "id:11863": "rice-park",
+    "id:3142": "rice-park",
+    "id:56017": "central",
+    "id:57455": "central",
+    "id:56027": "central",
+    "id:57417": "central",
+    "id:57418": "robert-5th",
+    "id:57456": "robert-5th",
+    "id:56099": "union-depot",
+    "id:57419": "union-depot",
+    "id:56018": "union-depot",
+    "id:56026": "union-depot",
+    "id:57420": "union-depot",
+    "id:57421": "mounds",
+    "id:57422": "mounds",
+    "id:57424": "earl",
+    "id:57423": "earl",
+    "id:57425": "etna",
+    "id:57426": "etna",
+    "id:57427": "hazel",
+    "id:57428": "hazel",
+    "id:57429": "sun-ray",
+    "id:57430": "sun-ray",
+    "id:57431": "maplewood",
+    "id:57432": "maplewood",
+    "id:57433": "greenway",
+    "id:57434": "greenway",
+    "id:57436": "helmo",
+    "id:57435": "helmo",
+    "id:57437": "tamarack",
+    "id:57438": "tamarack",
+    "id:57439": "queens",
+    "id:57440": "queens",
+    "id:57441": "woodlane",
+    "id:56510": "cedar-grove",
+    "id:56511": "cedar-grove",
+    "id:48977": "one-fortieth",
+    "id:48976": "one-fortieth",
+    "id:48179": "one-forty-seventh",
+    "id:53494": "one-forty-seventh",
+    "id:56980": "apple-valley",
+    "id:56979": "apple-valley",
+    "id:56800": "gateway-ramp",
+    "id:53297": "second-washington",
+    "id:19260": "second-washington",
+    "id:53314": "second-5th",
+    "id:53298": "second-5th",
+    "id:53299": "second-7th",
+    "id:53313": "second-7th",
+    "id:53301": "second-11th",
+    "id:53311": "second-11th",
+    "id:17781": "lake-35w",
+    "id:16855": "lake-35w",
+    "id:16857": "lake-35w",
+    "id:17780": "lake-35w",
+    "id:53543": "forty-sixth-35w",
+    "id:53542": "forty-sixth-35w",
+    "id:52719": "sixty-sixth-35w",
+    "id:48084": "sixty-sixth-35w",
+    "id:56828": "knox-76th",
+    "id:56832": "knox-76th",
+    "id:56884": "knox-american",
+    "id:51110": "knox-american",
+    "id:56833": "ninety-eighth",
+    "id:56831": "ninety-eighth",
+    "id:56829": "burnsville-pkwy",
+    "id:56830": "burnsville-heart",
+    "id:56128": "forty-sixth-46th",
+    "id:51514": "forty-sixth-46th",
+    "id:56111": "ford-woodlawn",
+    "id:56127": "ford-woodlawn",
+    "id:56126": "ford-finn",
+    "id:56112": "ford-finn",
+    "id:56124": "ford-fairview",
+    "id:56113": "ford-fairview",
+    "id:56123": "snelling-randolph",
+    "id:56115": "snelling-randolph",
+    "id:17371": "snelling-dayton",
+    "id:17307": "snelling-dayton",
+    "id:56118": "snelling-minnehaha",
+    "id:15116": "snelling-minnehaha",
+    "id:56119": "snelling-como",
+    "id:18523": "snelling-como",
+    "id:50032": "snelling-larpenteur",
+    "id:50010": "snelling-larpenteur",
+    "id:50015": "snelling-county-b",
+    "id:50013": "snelling-county-b",
+    "id:52531": "rosedale",
+    "id:57314": "lake-france",
+    "id:57353": "west-lake",
+    "id:57354": "west-lake",
+    "id:3525": "east-bde-maka-ska",
+    "id:4866": "east-bde-maka-ska",
+    "id:50196": "uptown",
+    "id:57355": "uptown",
+    "id:50195": "uptown",
+    "id:3523": "uptown",
+    "id:57356": "lake-lyndale",
+    "id:57357": "lake-lyndale",
+    "id:16871": "chicago-lake",
+    "id:56796": "chicago-lake",
+    "id:52300": "chicago-lake",
+    "id:56913": "chicago-lake",
+    "id:57326": "lake-36th",
+    "id:57337": "lake-36th",
+    "id:16933": "lake-44th",
+    "id:57327": "lake-44th",
+    "id:16950": "marshall-cretin",
+    "id:16949": "marshall-cretin",
+    "id:16971": "marshall-fairview",
+    "id:57335": "marshall-fairview",
+    "id:16996": "selby-hamline",
+    "id:16997": "selby-hamline",
+    "id:17005": "selby-lexington",
+    "id:57328": "selby-lexington",
+    "id:57338": "selby-dale",
+    "id:17022": "selby-dale",
+    "id:11885": "john-ireland",
+    "id:11888": "john-ireland",
+    "id:17923": "seventh-hennepin",
+    "id:17903": "seventh-hennepin",
+    "id:17906": "seventh-hennepin",
+    "id:53099": "seventh-hennepin",
+    "id:17907": "seventh-nicollet",
+    "id:17902": "seventh-nicollet",
+    "id:17910": "seventh-3rd",
+    "id:17900": "seventh-3rd",
+    "id:17912": "seventh-park",
+    "id:17897": "seventh-park",
+    "id:56897": "eighth-9th",
+    "id:56920": "american-chicago",
+    "id:47447": "american-chicago",
+    "id:620": "portland-77th",
+    "id:449": "portland-77th",
+    "id:436": "portland-66th",
+    "id:643": "portland-66th",
+    "id:737": "portland-60th",
+    "id:431": "portland-60th",
+    "id:56919": "chicago-52nd",
+    "id:779": "chicago-52nd",
+    "id:56923": "chicago-46th",
+    "id:56917": "chicago-46th",
+    "id:80138": "park-38th",
+    "id:80139": "park-38th",
+    "id:56910": "chicago-franklin",
+    "id:56928": "chicago-franklin",
+    "id:56909": "chicago-14th",
+    "id:56929": "chicago-14th",
+    "id:56930": "seventh-5th-n",
+    "id:56317": "seventh-5th-n",
+    "id:56908": "seventh-bryant",
+    "id:8919": "seventh-bryant",
+    "id:11161": "emerson-plymouth",
+    "id:8920": "emerson-plymouth",
+    "id:56907": "emerson-broadway",
+    "id:43275": "emerson-broadway",
+    "id:8935": "emerson-lowry",
+    "id:11146": "emerson-lowry",
+    "id:56904": "fremont-dowling",
+    "id:56951": "fremont-dowling",
+    "id:8945": "fremont-42nd",
+    "id:9611": "fremont-42nd",
+    "id:9646": "forty-fourth-penn",
+    "id:9589": "forty-fourth-penn",
+    "id:17856": "olson-7th",
+    "id:17848": "olson-humboldt",
+    "id:17847": "olson-humboldt",
+    "id:17840": "olson-penn",
+    "id:17839": "olson-penn",
+    "id:56422": "penn-plymouth",
+    "id:56421": "penn-plymouth",
+    "id:56420": "penn-golden-valley",
+    "id:52667": "penn-golden-valley",
+    "id:52664": "penn-broadway",
+    "id:52671": "penn-broadway",
+    "id:56834": "penn-lowry",
+    "id:56401": "penn-lowry",
+    "id:9674": "penn-dowling",
+    "id:9673": "penn-dowling",
+    "id:56527": "penn-43rd",
+    "id:56528": "penn-43rd",
+    "id:9577": "osseo-47th",
+    "id:9658": "osseo-47th",
+    "id:9173": "brooklyn-51st",
+    "id:9263": "brooklyn-51st",
+    "id:9087": "xerxes-56th",
+    "id:9089": "xerxes-56th",
+    "id:56823": "brooklyn-center",
+    "id:56826": "brooklyn-center",
+    "id:53703": "southdale",
+    "id:4369": "southdale-hospital",
+    "id:1156": "southdale-hospital",
+    "id:1255": "france-58th",
+    "id:1149": "france-58th",
+    "id:52177": "france-50th",
+    "id:1287": "france-50th",
+    "id:6195": "forty-fourth-abbott",
+    "id:6386": "forty-fourth-abbott",
+    "id:1117": "sheridan-39th",
+    "id:6206": "sheridan-39th",
+    "id:57540": "richfield-bde-maka-ska",
+    "id:57539": "richfield-bde-maka-ska",
+    "id:1111": "hennepin-36th",
+    "id:1316": "hennepin-36th",
+    "id:1327": "hennepin-25th",
+    "id:1100": "hennepin-25th",
+    "id:1096": "hennepin-franklin",
+    "id:1330": "hennepin-franklin",
+    "id:17941": "hennepin-spruce",
+    "id:17927": "hennepin-spruce",
+    "id:17951": "hennepin-gateway",
+    "id:17919": "hennepin-gateway",
+    "id:15562": "hennepin-2nd-ne",
+    "id:15477": "hennepin-2nd-ne",
+    "id:16124": "university-central",
+    "id:12281": "university-central",
+    "id:16130": "university-6th",
+    "id:16119": "university-6th",
+    "id:16112": "university-15th",
+    "id:16137": "university-15th",
+    "id:16142": "university-rec-center",
+    "id:16154": "university-rec-center",
+    "id:16143": "university-huron",
+    "id:16569": "university-huron",
+    "id:56521": "university-27th",
+    "id:16566": "university-27th",
+    "id:15884": "university-malcolm",
+    "id:15792": "university-malcolm",
+    "id:991010": "lake-midtown",
+    "id:991140": "west-bank"
+  },
+  "badges": [
+    {
+      "line": "901",
+      "num": "Blue",
+      "x": 1380,
+      "y": 1600,
+      "color": "#0053A0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "902",
+      "num": "Green",
+      "x": 2380,
+      "y": 1520,
+      "color": "#00733A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "903",
+      "num": "Red",
+      "x": 1320,
+      "y": 2750,
+      "color": "#C8102E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "904",
+      "num": "Orange",
+      "x": 920,
+      "y": 2020,
+      "color": "#D45D00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "905",
+      "num": "Gold",
+      "x": 3530,
+      "y": 1694,
+      "color": "#D9A800",
+      "textColor": "#000000"
+    },
+    {
+      "line": "921",
+      "num": "A",
+      "x": 2100,
+      "y": 1360,
+      "color": "#6A3FA0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "922",
+      "num": "B",
+      "x": 1050,
+      "y": 1680,
+      "color": "#8A5A2B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "923",
+      "num": "C",
+      "x": 234,
+      "y": 1000,
+      "color": "#A3195B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "924",
+      "num": "D",
+      "x": 1180,
+      "y": 2010,
+      "color": "#007C89",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "925",
+      "num": "E",
+      "x": 420,
+      "y": 1920,
+      "color": "#4B6B00",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 4220,
+      "minY": 100,
+      "maxY": 3040
+    },
+    "minZoom": 0.2,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -93.328935,
+    "refLonEast": -92.9543,
+    "refXWest": 240,
+    "refXEast": 4080,
+    "refLatNorth": 45.059728,
+    "refLatSouth": 44.725663,
+    "refYNorth": 180,
+    "refYSouth": 3000
+  },
+  "stationIndex": [
+    {
+      "id": "tenth-st",
+      "schematicId": "tenth-st",
+      "name": "10th St",
+      "lat": 44.950612,
+      "lon": -93.097608,
+      "lines": ["902"],
+      "platformIds": ["56016", "56028"],
+      "departureRouteIds": ["902"]
+    },
+    {
+      "id": "one-fortieth",
+      "schematicId": "one-fortieth",
+      "name": "140th St",
+      "lat": 44.748363,
+      "lon": -93.217378,
+      "lines": ["903"],
+      "platformIds": ["48976", "48977"],
+      "departureRouteIds": ["903"]
+    },
+    {
+      "id": "one-forty-seventh",
+      "schematicId": "one-forty-seventh",
+      "name": "147th St",
+      "lat": 44.736894,
+      "lon": -93.218001,
+      "lines": ["903"],
+      "platformIds": ["48179", "53494"],
+      "departureRouteIds": ["903"]
+    },
+    {
+      "id": "second-11th",
+      "schematicId": "second-11th",
+      "name": "2nd & 11th",
+      "lat": 44.972032,
+      "lon": -93.274496,
+      "lines": ["904"],
+      "platformIds": ["53301", "53311"],
+      "departureRouteIds": ["250", "264", "270", "904"]
+    },
+    {
+      "id": "second-5th",
+      "schematicId": "second-5th",
+      "name": "2nd & 5th",
+      "lat": 44.977824,
+      "lon": -93.269698,
+      "lines": ["904"],
+      "platformIds": ["53298", "53314"],
+      "departureRouteIds": ["250", "264", "270", "7", "904"]
+    },
+    {
+      "id": "second-7th",
+      "schematicId": "second-7th",
+      "name": "2nd & 7th",
+      "lat": 44.975929,
+      "lon": -93.271325,
+      "lines": ["904"],
+      "platformIds": ["53299", "53313"],
+      "departureRouteIds": ["250", "264", "270", "904"]
+    },
+    {
+      "id": "second-washington",
+      "schematicId": "second-washington",
+      "name": "2nd & Washington",
+      "lat": 44.980324,
+      "lon": -93.265519,
+      "lines": ["904"],
+      "platformIds": ["19260", "53297"],
+      "departureRouteIds": [
+        "156",
+        "250",
+        "264",
+        "270",
+        "467",
+        "578",
+        "645",
+        "667",
+        "673",
+        "7",
+        "824",
+        "827",
+        "904"
+      ]
+    },
+    {
+      "id": "thirtieth-ave",
+      "schematicId": "thirtieth-ave",
+      "name": "30th Ave",
+      "lat": 44.855597,
+      "lon": -93.231942,
+      "lines": ["901"],
+      "platformIds": ["51422", "51437"],
+      "departureRouteIds": ["901"]
+    },
+    {
+      "id": "thirty-eighth-blue",
+      "schematicId": "thirty-eighth-blue",
+      "name": "38th St",
+      "lat": 44.934651,
+      "lon": -93.229461,
+      "lines": ["901"],
+      "platformIds": ["51414", "51429"],
+      "departureRouteIds": ["901"]
+    },
+    {
+      "id": "forty-fourth-abbott",
+      "schematicId": "forty-fourth-abbott",
+      "name": "44th & Abbott",
+      "lat": 44.923297,
+      "lon": -93.322834,
+      "lines": ["925"],
+      "platformIds": ["6195", "6386"],
+      "departureRouteIds": ["925"]
+    },
+    {
+      "id": "forty-fourth-penn",
+      "schematicId": "forty-fourth-penn",
+      "name": "44th & Penn",
+      "lat": 45.035391,
+      "lon": -93.308222,
+      "lines": ["924"],
+      "platformIds": ["9589", "9646"],
+      "departureRouteIds": ["5", "924"]
+    },
+    {
+      "id": "forty-sixth-46th",
+      "schematicId": "forty-sixth-46th",
+      "name": "46th & 46th Ave",
+      "lat": 44.919653,
+      "lon": -93.207841,
+      "lines": ["921"],
+      "platformIds": ["51514", "56128"],
+      "departureRouteIds": ["74", "921"]
+    },
+    {
+      "id": "forty-sixth-blue",
+      "schematicId": "forty-sixth-blue",
+      "name": "46th St",
+      "lat": 44.920736,
+      "lon": -93.21992,
+      "lines": ["901", "921"],
+      "platformIds": ["51415", "51430", "51544"],
+      "departureRouteIds": ["901", "921"]
+    },
+    {
+      "id": "minnehaha-park",
+      "schematicId": "minnehaha-park",
+      "name": "50th St–Minnehaha Park",
+      "lat": 44.91241,
+      "lon": -93.210193,
+      "lines": ["901"],
+      "platformIds": ["51416", "51431"],
+      "departureRouteIds": ["901"]
+    },
+    {
+      "id": "robert-5th",
+      "schematicId": "robert-5th",
+      "name": "5th & Robert",
+      "lat": 44.947629,
+      "lon": -93.090281,
+      "lines": ["905", "922"],
+      "platformIds": ["57418", "57456"],
+      "departureRouteIds": ["54", "905", "922", "94"]
+    },
+    {
+      "id": "seventh-3rd",
+      "schematicId": "seventh-3rd",
+      "name": "7th & 3rd–4th Ave",
+      "lat": 44.974976,
+      "lon": -93.2675,
+      "lines": ["923", "924"],
+      "platformIds": ["17900", "17910"],
+      "departureRouteIds": [
+        "134",
+        "22",
+        "355",
+        "363",
+        "48",
+        "5",
+        "755",
+        "764",
+        "9",
+        "923",
+        "924",
+        "94"
+      ]
+    },
+    {
+      "id": "seventh-hennepin",
+      "schematicId": "seventh-hennepin",
+      "name": "7th & Hennepin",
+      "lat": 44.978369,
+      "lon": -93.275296,
+      "lines": ["923", "924", "925"],
+      "platformIds": ["17903", "17906", "17923", "53099"],
+      "departureRouteIds": [
+        "134",
+        "22",
+        "3",
+        "355",
+        "363",
+        "4",
+        "48",
+        "5",
+        "61",
+        "7",
+        "755",
+        "764",
+        "9",
+        "923",
+        "924",
+        "925",
+        "94"
+      ]
+    },
+    {
+      "id": "seventh-nicollet",
+      "schematicId": "seventh-nicollet",
+      "name": "7th & Nicollet",
+      "lat": 44.977311,
+      "lon": -93.273066,
+      "lines": ["923", "924"],
+      "platformIds": ["17902", "17907"],
+      "departureRouteIds": ["14", "22", "3", "48", "5", "755", "9", "923", "924"]
+    },
+    {
+      "id": "seventh-park",
+      "schematicId": "seventh-park",
+      "name": "7th & Park",
+      "lat": 44.972836,
+      "lon": -93.262431,
+      "lines": ["923", "924"],
+      "platformIds": ["17897", "17912"],
+      "departureRouteIds": ["134", "14", "355", "363", "5", "923", "924", "94"]
+    },
+    {
+      "id": "seventh-5th-n",
+      "schematicId": "seventh-5th-n",
+      "name": "7th St & 5th Ave N",
+      "lat": 44.983974,
+      "lon": -93.283382,
+      "lines": ["924"],
+      "platformIds": ["56317", "56930"],
+      "departureRouteIds": ["22", "5", "755", "923", "924"]
+    },
+    {
+      "id": "seventh-bryant",
+      "schematicId": "seventh-bryant",
+      "name": "7th St & Bryant",
+      "lat": 44.989378,
+      "lon": -93.290855,
+      "lines": ["924"],
+      "platformIds": ["56908", "8919"],
+      "departureRouteIds": ["5", "924"]
+    },
+    {
+      "id": "56897",
+      "schematicId": "eighth-9th",
+      "name": "8th St & 9th Ave",
+      "lat": 44.970743,
+      "lon": -93.261059,
+      "lines": ["923"],
+      "platformIds": ["56897"],
+      "departureRouteIds": ["923"]
+    },
+    {
+      "id": "terminal-1",
+      "schematicId": "terminal-1",
+      "name": "Airport Terminal 1",
+      "lat": 44.88077,
+      "lon": -93.205,
+      "lines": ["901"],
+      "platformIds": ["51419", "51434"],
+      "departureRouteIds": ["901"]
+    },
+    {
+      "id": "terminal-2",
+      "schematicId": "terminal-2",
+      "name": "Airport Terminal 2",
+      "lat": 44.874102,
+      "lon": -93.224116,
+      "lines": ["901"],
+      "platformIds": ["51420", "51435"],
+      "departureRouteIds": ["901"]
+    },
+    {
+      "id": "american-chicago",
+      "schematicId": "american-chicago",
+      "name": "American & Chicago",
+      "lat": 44.859952,
+      "lon": -93.264524,
+      "lines": ["924"],
+      "platformIds": ["47447", "56920"],
+      "departureRouteIds": ["542", "924"]
+    },
+    {
+      "id": "american-blvd",
+      "schematicId": "american-blvd",
+      "name": "American Blvd",
+      "lat": 44.857944,
+      "lon": -93.223185,
+      "lines": ["901"],
+      "platformIds": ["53279", "53280"],
+      "departureRouteIds": ["901"]
+    },
+    {
+      "id": "apple-valley",
+      "schematicId": "apple-valley",
+      "name": "Apple Valley Transit Station",
+      "lat": 44.725663,
+      "lon": -93.217518,
+      "lines": ["903"],
+      "platformIds": ["56979", "56980"],
+      "departureRouteIds": ["903"]
+    },
+    {
+      "id": "bloomington-central",
+      "schematicId": "bloomington-central",
+      "name": "Bloomington Central",
+      "lat": 44.856387,
+      "lon": -93.226485,
+      "lines": ["901"],
+      "platformIds": ["51421", "51436"],
+      "departureRouteIds": ["901"]
+    },
+    {
+      "id": "brooklyn-51st",
+      "schematicId": "brooklyn-51st",
+      "name": "Brooklyn & 51st",
+      "lat": 45.047714,
+      "lon": -93.321058,
+      "lines": ["923", "924"],
+      "platformIds": ["9173", "9263"],
+      "departureRouteIds": ["5", "923", "924"]
+    },
+    {
+      "id": "brooklyn-center",
+      "schematicId": "brooklyn-center",
+      "name": "Brooklyn Center Transit Center",
+      "lat": 45.059485,
+      "lon": -93.319004,
+      "lines": ["923", "924"],
+      "platformIds": ["56823", "56826"],
+      "departureRouteIds": ["923", "924"]
+    },
+    {
+      "id": "56830",
+      "schematicId": "burnsville-heart",
+      "name": "Burnsville Heart of the City",
+      "lat": 44.776176,
+      "lon": -93.278552,
+      "lines": ["904"],
+      "platformIds": ["56830"],
+      "departureRouteIds": ["904"]
+    },
+    {
+      "id": "56829",
+      "schematicId": "burnsville-pkwy",
+      "name": "Burnsville Pkwy",
+      "lat": 44.770138,
+      "lon": -93.287037,
+      "lines": ["904"],
+      "platformIds": ["56829"],
+      "departureRouteIds": ["904"]
+    },
+    {
+      "id": "capitol-rice",
+      "schematicId": "capitol-rice",
+      "name": "Capitol–Rice St",
+      "lat": 44.955682,
+      "lon": -93.105177,
+      "lines": ["902"],
+      "platformIds": ["56014", "56030"],
+      "departureRouteIds": ["902"]
+    },
+    {
+      "id": "cedar-grove",
+      "schematicId": "cedar-grove",
+      "name": "Cedar Grove",
+      "lat": 44.812369,
+      "lon": -93.219675,
+      "lines": ["903"],
+      "platformIds": ["56510", "56511"],
+      "departureRouteIds": ["903"]
+    },
+    {
+      "id": "cedar-riverside",
+      "schematicId": "cedar-riverside",
+      "name": "Cedar–Riverside",
+      "lat": 44.968395,
+      "lon": -93.251064,
+      "lines": ["901"],
+      "platformIds": ["51411", "51426"],
+      "departureRouteIds": ["901"]
+    },
+    {
+      "id": "central",
+      "schematicId": "central",
+      "name": "Central",
+      "lat": 44.94613,
+      "lon": -93.092306,
+      "lines": ["902", "905", "922"],
+      "platformIds": ["56017", "56027", "57417", "57455"],
+      "departureRouteIds": ["54", "902", "905", "922", "94"]
+    },
+    {
+      "id": "chicago-14th",
+      "schematicId": "chicago-14th",
+      "name": "Chicago & 14th",
+      "lat": 44.968759,
+      "lon": -93.262621,
+      "lines": ["924"],
+      "platformIds": ["56909", "56929"],
+      "departureRouteIds": ["5", "924"]
+    },
+    {
+      "id": "chicago-46th",
+      "schematicId": "chicago-46th",
+      "name": "Chicago & 46th",
+      "lat": 44.919592,
+      "lon": -93.262668,
+      "lines": ["924"],
+      "platformIds": ["56917", "56923"],
+      "departureRouteIds": ["5", "924"]
+    },
+    {
+      "id": "chicago-52nd",
+      "schematicId": "chicago-52nd",
+      "name": "Chicago & 52nd",
+      "lat": 44.908744,
+      "lon": -93.262716,
+      "lines": ["924"],
+      "platformIds": ["56919", "779"],
+      "departureRouteIds": ["5", "924"]
+    },
+    {
+      "id": "chicago-franklin",
+      "schematicId": "chicago-franklin",
+      "name": "Chicago & Franklin",
+      "lat": 44.962584,
+      "lon": -93.26263,
+      "lines": ["924"],
+      "platformIds": ["56910", "56928"],
+      "departureRouteIds": ["5", "924"]
+    },
+    {
+      "id": "chicago-lake",
+      "schematicId": "chicago-lake",
+      "name": "Chicago & Lake",
+      "lat": 44.948408,
+      "lon": -93.262977,
+      "lines": ["922", "924"],
+      "platformIds": ["16871", "52300", "56796", "56913"],
+      "departureRouteIds": ["5", "922", "924"]
+    },
+    {
+      "id": "park-38th",
+      "schematicId": "park-38th",
+      "name": "Chicago–Park & 38th",
+      "lat": 44.934279,
+      "lon": -93.264974,
+      "lines": ["924"],
+      "platformIds": ["80138", "80139"],
+      "departureRouteIds": ["5", "924"]
+    },
+    {
+      "id": "dale",
+      "schematicId": "dale",
+      "name": "Dale St",
+      "lat": 44.955697,
+      "lon": -93.125412,
+      "lines": ["902"],
+      "platformIds": ["56012", "56032"],
+      "departureRouteIds": ["902"]
+    },
+    {
+      "id": "earl",
+      "schematicId": "earl",
+      "name": "Earl St",
+      "lat": 44.952175,
+      "lon": -93.056093,
+      "lines": ["905"],
+      "platformIds": ["57423", "57424"],
+      "departureRouteIds": ["905"]
+    },
+    {
+      "id": "east-bank",
+      "schematicId": "east-bank",
+      "name": "East Bank",
+      "lat": 44.973645,
+      "lon": -93.231064,
+      "lines": ["902"],
+      "platformIds": ["56002", "56042"],
+      "departureRouteIds": ["902"]
+    },
+    {
+      "id": "east-bde-maka-ska",
+      "schematicId": "east-bde-maka-ska",
+      "name": "East Bde Maka Ska",
+      "lat": 44.949293,
+      "lon": -93.305214,
+      "lines": ["922"],
+      "platformIds": ["3525", "4866"],
+      "departureRouteIds": ["17", "38", "922"]
+    },
+    {
+      "id": "emerson-lowry",
+      "schematicId": "emerson-lowry",
+      "name": "Emerson & Lowry",
+      "lat": 45.01277,
+      "lon": -93.295664,
+      "lines": ["924"],
+      "platformIds": ["11146", "8935"],
+      "departureRouteIds": ["5", "924"]
+    },
+    {
+      "id": "emerson-plymouth",
+      "schematicId": "emerson-plymouth",
+      "name": "Emerson & Plymouth",
+      "lat": 44.991897,
+      "lon": -93.295122,
+      "lines": ["924"],
+      "platformIds": ["11161", "8920"],
+      "departureRouteIds": ["5", "7", "924"]
+    },
+    {
+      "id": "emerson-broadway",
+      "schematicId": "emerson-broadway",
+      "name": "Emerson & W Broadway",
+      "lat": 44.999401,
+      "lon": -93.294058,
+      "lines": ["924"],
+      "platformIds": ["43275", "56907"],
+      "departureRouteIds": ["5", "924"]
+    },
+    {
+      "id": "etna",
+      "schematicId": "etna",
+      "name": "Etna St",
+      "lat": 44.953552,
+      "lon": -93.04325,
+      "lines": ["905"],
+      "platformIds": ["57425", "57426"],
+      "departureRouteIds": ["905"]
+    },
+    {
+      "id": "fairview-green",
+      "schematicId": "fairview-green",
+      "name": "Fairview Ave",
+      "lat": 44.956386,
+      "lon": -93.178742,
+      "lines": ["902"],
+      "platformIds": ["56007", "56037"],
+      "departureRouteIds": ["902"]
+    },
+    {
+      "id": "ford-fairview",
+      "schematicId": "ford-fairview",
+      "name": "Ford & Fairview",
+      "lat": 44.91788,
+      "lon": -93.176754,
+      "lines": ["921"],
+      "platformIds": ["56113", "56124"],
+      "departureRouteIds": ["921"]
+    },
+    {
+      "id": "ford-finn",
+      "schematicId": "ford-finn",
+      "name": "Ford & Finn",
+      "lat": 44.917828,
+      "lon": -93.188937,
+      "lines": ["921"],
+      "platformIds": ["56112", "56126"],
+      "departureRouteIds": ["38", "74", "921"]
+    },
+    {
+      "id": "ford-woodlawn",
+      "schematicId": "ford-woodlawn",
+      "name": "Ford & Woodlawn",
+      "lat": 44.917828,
+      "lon": -93.195929,
+      "lines": ["921"],
+      "platformIds": ["56111", "56127"],
+      "departureRouteIds": ["38", "74", "921"]
+    },
+    {
+      "id": "fort-snelling",
+      "schematicId": "fort-snelling",
+      "name": "Fort Snelling",
+      "lat": 44.893229,
+      "lon": -93.19812,
+      "lines": ["901"],
+      "platformIds": ["51418", "51433"],
+      "departureRouteIds": ["901"]
+    },
+    {
+      "id": "france-50th",
+      "schematicId": "france-50th",
+      "name": "France & 50th",
+      "lat": 44.91265,
+      "lon": -93.328979,
+      "lines": ["925"],
+      "platformIds": ["1287", "52177"],
+      "departureRouteIds": ["925"]
+    },
+    {
+      "id": "france-58th",
+      "schematicId": "france-58th",
+      "name": "France & 58th",
+      "lat": 44.897944,
+      "lon": -93.329137,
+      "lines": ["925"],
+      "platformIds": ["1149", "1255"],
+      "departureRouteIds": ["925"]
+    },
+    {
+      "id": "franklin-blue",
+      "schematicId": "franklin-blue",
+      "name": "Franklin Ave",
+      "lat": 44.962518,
+      "lon": -93.247072,
+      "lines": ["901"],
+      "platformIds": ["51412", "51427"],
+      "departureRouteIds": ["901"]
+    },
+    {
+      "id": "fremont-42nd",
+      "schematicId": "fremont-42nd",
+      "name": "Fremont & 42nd",
+      "lat": 45.031409,
+      "lon": -93.295698,
+      "lines": ["924"],
+      "platformIds": ["8945", "9611"],
+      "departureRouteIds": ["5", "924"]
+    },
+    {
+      "id": "fremont-dowling",
+      "schematicId": "fremont-dowling",
+      "name": "Fremont & Dowling",
+      "lat": 45.02372,
+      "lon": -93.295713,
+      "lines": ["924"],
+      "platformIds": ["56904", "56951"],
+      "departureRouteIds": ["5", "924"]
+    },
+    {
+      "id": "56800",
+      "schematicId": "gateway-ramp",
+      "name": "Gateway Ramp",
+      "lat": 44.978319,
+      "lon": -93.262771,
+      "lines": ["904"],
+      "platformIds": ["56800"],
+      "departureRouteIds": ["17", "18", "467", "645", "904"]
+    },
+    {
+      "id": "government-plaza",
+      "schematicId": "government-plaza",
+      "name": "Government Plaza",
+      "lat": 44.976796,
+      "lon": -93.265899,
+      "lines": ["901", "902"],
+      "platformIds": ["51409", "51424"],
+      "departureRouteIds": ["901", "902"]
+    },
+    {
+      "id": "greenway",
+      "schematicId": "greenway",
+      "name": "Greenway Ave",
+      "lat": 44.9489,
+      "lon": -92.973186,
+      "lines": ["905"],
+      "platformIds": ["57433", "57434"],
+      "departureRouteIds": ["905"]
+    },
+    {
+      "id": "hamline",
+      "schematicId": "hamline",
+      "name": "Hamline Ave",
+      "lat": 44.95569,
+      "lon": -93.155934,
+      "lines": ["902"],
+      "platformIds": ["56009", "56035"],
+      "departureRouteIds": ["902"]
+    },
+    {
+      "id": "hazel",
+      "schematicId": "hazel",
+      "name": "Hazel St",
+      "lat": 44.951902,
+      "lon": -93.019994,
+      "lines": ["905"],
+      "platformIds": ["57427", "57428"],
+      "departureRouteIds": ["905"]
+    },
+    {
+      "id": "helmo",
+      "schematicId": "helmo",
+      "name": "Helmo Ave",
+      "lat": 44.950366,
+      "lon": -92.952415,
+      "lines": ["905"],
+      "platformIds": ["57435", "57436"],
+      "departureRouteIds": ["905"]
+    },
+    {
+      "id": "hennepin-25th",
+      "schematicId": "hennepin-25th",
+      "name": "Hennepin & 25th",
+      "lat": 44.957088,
+      "lon": -93.295865,
+      "lines": ["925"],
+      "platformIds": ["1100", "1327"],
+      "departureRouteIds": ["114", "17", "925"]
+    },
+    {
+      "id": "hennepin-2nd-ne",
+      "schematicId": "hennepin-2nd-ne",
+      "name": "Hennepin & 2nd NE",
+      "lat": 44.987567,
+      "lon": -93.257316,
+      "lines": ["925"],
+      "platformIds": ["15477", "15562"],
+      "departureRouteIds": ["11", "4", "61", "925"]
+    },
+    {
+      "id": "hennepin-36th",
+      "schematicId": "hennepin-36th",
+      "name": "Hennepin & 36th",
+      "lat": 44.937824,
+      "lon": -93.298481,
+      "lines": ["925"],
+      "platformIds": ["1111", "1316"],
+      "departureRouteIds": ["114", "36", "925"]
+    },
+    {
+      "id": "hennepin-franklin",
+      "schematicId": "hennepin-franklin",
+      "name": "Hennepin & Franklin",
+      "lat": 44.962418,
+      "lon": -93.291788,
+      "lines": ["925"],
+      "platformIds": ["1096", "1330"],
+      "departureRouteIds": ["114", "2", "925"]
+    },
+    {
+      "id": "hennepin-gateway",
+      "schematicId": "hennepin-gateway",
+      "name": "Hennepin & Gateway",
+      "lat": 44.982613,
+      "lon": -93.268548,
+      "lines": ["925"],
+      "platformIds": ["17919", "17951"],
+      "departureRouteIds": ["11", "4", "61", "925"]
+    },
+    {
+      "id": "hennepin-spruce",
+      "schematicId": "hennepin-spruce",
+      "name": "Hennepin & Spruce",
+      "lat": 44.97384,
+      "lon": -93.282864,
+      "lines": ["925"],
+      "platformIds": ["17927", "17941"],
+      "departureRouteIds": ["4", "925"]
+    },
+    {
+      "id": "forty-sixth-35w",
+      "schematicId": "forty-sixth-35w",
+      "name": "I-35W & 46th",
+      "lat": 44.919902,
+      "lon": -93.274801,
+      "lines": ["904"],
+      "platformIds": ["53542", "53543"],
+      "departureRouteIds": ["578", "904"]
+    },
+    {
+      "id": "sixty-sixth-35w",
+      "schematicId": "sixty-sixth-35w",
+      "name": "I-35W & 66th",
+      "lat": 44.88321,
+      "lon": -93.295321,
+      "lines": ["904"],
+      "platformIds": ["48084", "52719"],
+      "departureRouteIds": ["904"]
+    },
+    {
+      "id": "ninety-eighth",
+      "schematicId": "ninety-eighth",
+      "name": "I-35W & 98th",
+      "lat": 44.825493,
+      "lon": -93.290872,
+      "lines": ["904"],
+      "platformIds": ["56831", "56833"],
+      "departureRouteIds": ["904"]
+    },
+    {
+      "id": "john-ireland",
+      "schematicId": "john-ireland",
+      "name": "John Ireland & Marshall",
+      "lat": 44.94805,
+      "lon": -93.107742,
+      "lines": ["922"],
+      "platformIds": ["11885", "11888"],
+      "departureRouteIds": ["72", "922"]
+    },
+    {
+      "id": "knox-76th",
+      "schematicId": "knox-76th",
+      "name": "Knox & 76th",
+      "lat": 44.864536,
+      "lon": -93.302232,
+      "lines": ["904"],
+      "platformIds": ["56828", "56832"],
+      "departureRouteIds": ["904"]
+    },
+    {
+      "id": "knox-american",
+      "schematicId": "knox-american",
+      "name": "Knox & American",
+      "lat": 44.859396,
+      "lon": -93.301744,
+      "lines": ["904"],
+      "platformIds": ["51110", "56884"],
+      "departureRouteIds": ["904"]
+    },
+    {
+      "id": "lake-36th",
+      "schematicId": "lake-36th",
+      "name": "Lake & 36th Ave",
+      "lat": 44.94831,
+      "lon": -93.220179,
+      "lines": ["922"],
+      "platformIds": ["57326", "57337"],
+      "departureRouteIds": ["922"]
+    },
+    {
+      "id": "lake-44th",
+      "schematicId": "lake-44th",
+      "name": "Lake & 44th Ave",
+      "lat": 44.948443,
+      "lon": -93.21003,
+      "lines": ["922"],
+      "platformIds": ["16933", "57327"],
+      "departureRouteIds": ["922"]
+    },
+    {
+      "id": "57314",
+      "schematicId": "lake-france",
+      "name": "Lake & France",
+      "lat": 44.948131,
+      "lon": -93.328168,
+      "lines": ["922"],
+      "platformIds": ["57314"],
+      "departureRouteIds": ["922"]
+    },
+    {
+      "id": "lake-35w",
+      "schematicId": "lake-35w",
+      "name": "Lake & I-35W",
+      "lat": 44.948438,
+      "lon": -93.275192,
+      "lines": ["904", "922"],
+      "platformIds": ["16855", "16857", "17780", "17781"],
+      "departureRouteIds": ["156", "467", "578", "904", "922"]
+    },
+    {
+      "id": "lake-lyndale",
+      "schematicId": "lake-lyndale",
+      "name": "Lake & Lyndale",
+      "lat": 44.948313,
+      "lon": -93.287918,
+      "lines": ["922"],
+      "platformIds": ["57356", "57357"],
+      "departureRouteIds": ["27", "38", "922"]
+    },
+    {
+      "id": "lake-midtown",
+      "schematicId": "lake-midtown",
+      "name": "Lake St–Midtown",
+      "lat": 44.948505,
+      "lon": -93.239741,
+      "lines": ["901", "922"],
+      "platformIds": ["40954", "43022", "51413", "51428"],
+      "departureRouteIds": ["27", "901", "922"]
+    },
+    {
+      "id": "lexington",
+      "schematicId": "lexington",
+      "name": "Lexington Pkwy",
+      "lat": 44.955705,
+      "lon": -93.145702,
+      "lines": ["902"],
+      "platformIds": ["56010", "56034"],
+      "departureRouteIds": ["902"]
+    },
+    {
+      "id": "mall-of-america",
+      "schematicId": "mall-of-america",
+      "name": "Mall of America",
+      "lat": 44.854277,
+      "lon": -93.238877,
+      "lines": ["901", "903", "924"],
+      "platformIds": ["51405", "56873", "56874"],
+      "departureRouteIds": ["901", "903", "924"]
+    },
+    {
+      "id": "maplewood",
+      "schematicId": "maplewood",
+      "name": "Maplewood",
+      "lat": 44.949445,
+      "lon": -92.99384,
+      "lines": ["905"],
+      "platformIds": ["57431", "57432"],
+      "departureRouteIds": ["905"]
+    },
+    {
+      "id": "marshall-cretin",
+      "schematicId": "marshall-cretin",
+      "name": "Marshall & Cretin",
+      "lat": 44.948451,
+      "lon": -93.192899,
+      "lines": ["922"],
+      "platformIds": ["16949", "16950"],
+      "departureRouteIds": ["922"]
+    },
+    {
+      "id": "marshall-fairview",
+      "schematicId": "marshall-fairview",
+      "name": "Marshall & Fairview",
+      "lat": 44.948327,
+      "lon": -93.177356,
+      "lines": ["922"],
+      "platformIds": ["16971", "57335"],
+      "departureRouteIds": ["922"]
+    },
+    {
+      "id": "mounds",
+      "schematicId": "mounds",
+      "name": "Mounds Blvd",
+      "lat": 44.954061,
+      "lon": -93.071149,
+      "lines": ["905"],
+      "platformIds": ["57421", "57422"],
+      "departureRouteIds": ["905"]
+    },
+    {
+      "id": "nicollet-mall",
+      "schematicId": "nicollet-mall",
+      "name": "Nicollet Mall",
+      "lat": 44.978541,
+      "lon": -93.26996,
+      "lines": ["901", "902"],
+      "platformIds": ["51408", "51423"],
+      "departureRouteIds": ["901", "902"]
+    },
+    {
+      "id": "17856",
+      "schematicId": "olson-7th",
+      "name": "Olson & 7th",
+      "lat": 44.984519,
+      "lon": -93.284843,
+      "lines": ["923"],
+      "platformIds": ["17856"],
+      "departureRouteIds": ["755", "923"]
+    },
+    {
+      "id": "olson-humboldt",
+      "schematicId": "olson-humboldt",
+      "name": "Olson & Humboldt",
+      "lat": 44.984213,
+      "lon": -93.298396,
+      "lines": ["923"],
+      "platformIds": ["17847", "17848"],
+      "departureRouteIds": ["923"]
+    },
+    {
+      "id": "olson-penn",
+      "schematicId": "olson-penn",
+      "name": "Olson & Penn",
+      "lat": 44.98422,
+      "lon": -93.307743,
+      "lines": ["923"],
+      "platformIds": ["17839", "17840"],
+      "departureRouteIds": ["755", "923"]
+    },
+    {
+      "id": "osseo-47th",
+      "schematicId": "osseo-47th",
+      "name": "Osseo & 47th",
+      "lat": 45.039465,
+      "lon": -93.315249,
+      "lines": ["923", "924"],
+      "platformIds": ["9577", "9658"],
+      "departureRouteIds": ["5", "923", "924"]
+    },
+    {
+      "id": "penn-43rd",
+      "schematicId": "penn-43rd",
+      "name": "Penn & 43rd",
+      "lat": 45.03328,
+      "lon": -93.308442,
+      "lines": ["923"],
+      "platformIds": ["56527", "56528"],
+      "departureRouteIds": ["923"]
+    },
+    {
+      "id": "penn-dowling",
+      "schematicId": "penn-dowling",
+      "name": "Penn & Dowling",
+      "lat": 45.023956,
+      "lon": -93.308263,
+      "lines": ["923"],
+      "platformIds": ["9673", "9674"],
+      "departureRouteIds": ["923"]
+    },
+    {
+      "id": "penn-golden-valley",
+      "schematicId": "penn-golden-valley",
+      "name": "Penn & Golden Valley",
+      "lat": 44.998455,
+      "lon": -93.308297,
+      "lines": ["923"],
+      "platformIds": ["52667", "56420"],
+      "departureRouteIds": ["923"]
+    },
+    {
+      "id": "penn-lowry",
+      "schematicId": "penn-lowry",
+      "name": "Penn & Lowry",
+      "lat": 45.013577,
+      "lon": -93.308142,
+      "lines": ["923"],
+      "platformIds": ["56401", "56834"],
+      "departureRouteIds": ["923"]
+    },
+    {
+      "id": "penn-plymouth",
+      "schematicId": "penn-plymouth",
+      "name": "Penn & Plymouth",
+      "lat": 44.991747,
+      "lon": -93.308142,
+      "lines": ["923"],
+      "platformIds": ["56421", "56422"],
+      "departureRouteIds": ["48", "923"]
+    },
+    {
+      "id": "penn-broadway",
+      "schematicId": "penn-broadway",
+      "name": "Penn & W Broadway",
+      "lat": 45.00428,
+      "lon": -93.308271,
+      "lines": ["923"],
+      "platformIds": ["52664", "52671"],
+      "departureRouteIds": ["923"]
+    },
+    {
+      "id": "portland-60th",
+      "schematicId": "portland-60th",
+      "name": "Portland & 60th",
+      "lat": 44.894061,
+      "lon": -93.267891,
+      "lines": ["924"],
+      "platformIds": ["431", "737"],
+      "departureRouteIds": ["924"]
+    },
+    {
+      "id": "portland-66th",
+      "schematicId": "portland-66th",
+      "name": "Portland & 66th",
+      "lat": 44.883978,
+      "lon": -93.267991,
+      "lines": ["924"],
+      "platformIds": ["436", "643"],
+      "departureRouteIds": ["924"]
+    },
+    {
+      "id": "portland-77th",
+      "schematicId": "portland-77th",
+      "name": "Portland & 77th",
+      "lat": 44.863998,
+      "lon": -93.268225,
+      "lines": ["924"],
+      "platformIds": ["449", "620"],
+      "departureRouteIds": ["924"]
+    },
+    {
+      "id": "prospect-park",
+      "schematicId": "prospect-park",
+      "name": "Prospect Park",
+      "lat": 44.971754,
+      "lon": -93.215303,
+      "lines": ["902"],
+      "platformIds": ["56004", "56040"],
+      "departureRouteIds": ["902"]
+    },
+    {
+      "id": "queens",
+      "schematicId": "queens",
+      "name": "Queens Dr",
+      "lat": 44.928514,
+      "lon": -92.95637,
+      "lines": ["905"],
+      "platformIds": ["57439", "57440"],
+      "departureRouteIds": ["323", "905"]
+    },
+    {
+      "id": "raymond",
+      "schematicId": "raymond",
+      "name": "Raymond Ave",
+      "lat": 44.963067,
+      "lon": -93.195466,
+      "lines": ["902"],
+      "platformIds": ["56006", "56038"],
+      "departureRouteIds": ["902"]
+    },
+    {
+      "id": "rice-park",
+      "schematicId": "rice-park",
+      "name": "Rice Park",
+      "lat": 44.946148,
+      "lon": -93.097248,
+      "lines": ["905", "922"],
+      "platformIds": ["11863", "3142"],
+      "departureRouteIds": [
+        "275",
+        "294",
+        "363",
+        "54",
+        "61",
+        "63",
+        "64",
+        "72",
+        "74",
+        "860",
+        "905",
+        "922",
+        "94"
+      ]
+    },
+    {
+      "id": "richfield-bde-maka-ska",
+      "schematicId": "richfield-bde-maka-ska",
+      "name": "Richfield & Bde Maka Ska",
+      "lat": 44.9345,
+      "lon": -93.30754,
+      "lines": ["925"],
+      "platformIds": ["57539", "57540"],
+      "departureRouteIds": ["36", "925"]
+    },
+    {
+      "id": "robert",
+      "schematicId": "robert",
+      "name": "Robert St",
+      "lat": 44.954023,
+      "lon": -93.097507,
+      "lines": ["902"],
+      "platformIds": ["56015", "56029"],
+      "departureRouteIds": ["902"]
+    },
+    {
+      "id": "52531",
+      "schematicId": "rosedale",
+      "name": "Rosedale Transit Center",
+      "lat": 45.012557,
+      "lon": -93.168544,
+      "lines": ["921"],
+      "platformIds": ["52531"],
+      "departureRouteIds": ["921"]
+    },
+    {
+      "id": "selby-dale",
+      "schematicId": "selby-dale",
+      "name": "Selby & Dale",
+      "lat": 44.946533,
+      "lon": -93.126716,
+      "lines": ["922"],
+      "platformIds": ["17022", "57338"],
+      "departureRouteIds": ["72", "922"]
+    },
+    {
+      "id": "selby-hamline",
+      "schematicId": "selby-hamline",
+      "name": "Selby & Hamline",
+      "lat": 44.946592,
+      "lon": -93.156228,
+      "lines": ["922"],
+      "platformIds": ["16996", "16997"],
+      "departureRouteIds": ["72", "922"]
+    },
+    {
+      "id": "selby-lexington",
+      "schematicId": "selby-lexington",
+      "name": "Selby & Lexington",
+      "lat": 44.946679,
+      "lon": -93.146406,
+      "lines": ["922"],
+      "platformIds": ["17005", "57328"],
+      "departureRouteIds": ["72", "922"]
+    },
+    {
+      "id": "sheridan-39th",
+      "schematicId": "sheridan-39th",
+      "name": "Sheridan & 39th",
+      "lat": 44.932354,
+      "lon": -93.312857,
+      "lines": ["925"],
+      "platformIds": ["1117", "6206"],
+      "departureRouteIds": ["36", "925"]
+    },
+    {
+      "id": "smith-5th",
+      "schematicId": "smith-5th",
+      "name": "Smith & 5th",
+      "lat": 44.946237,
+      "lon": -93.102941,
+      "lines": ["905", "922"],
+      "platformIds": ["52759", "52760", "57416"],
+      "departureRouteIds": ["275", "294", "61", "63", "64", "72", "860", "905", "922"]
+    },
+    {
+      "id": "snelling-como",
+      "schematicId": "snelling-como",
+      "name": "Snelling & Como",
+      "lat": 44.976978,
+      "lon": -93.167713,
+      "lines": ["921"],
+      "platformIds": ["18523", "56119"],
+      "departureRouteIds": ["3", "921"]
+    },
+    {
+      "id": "snelling-county-b",
+      "schematicId": "snelling-county-b",
+      "name": "Snelling & County Rd B",
+      "lat": 45.004575,
+      "lon": -93.166164,
+      "lines": ["921"],
+      "platformIds": ["50013", "50015"],
+      "departureRouteIds": ["921"]
+    },
+    {
+      "id": "snelling-dayton",
+      "schematicId": "snelling-dayton",
+      "name": "Snelling & Dayton",
+      "lat": 44.94756,
+      "lon": -93.167118,
+      "lines": ["921", "922"],
+      "platformIds": ["17307", "17371"],
+      "departureRouteIds": ["921", "922"]
+    },
+    {
+      "id": "snelling-larpenteur",
+      "schematicId": "snelling-larpenteur",
+      "name": "Snelling & Larpenteur",
+      "lat": 44.992226,
+      "lon": -93.166419,
+      "lines": ["921"],
+      "platformIds": ["50010", "50032"],
+      "departureRouteIds": ["921"]
+    },
+    {
+      "id": "snelling-minnehaha",
+      "schematicId": "snelling-minnehaha",
+      "name": "Snelling & Minnehaha",
+      "lat": 44.96246,
+      "lon": -93.167191,
+      "lines": ["921"],
+      "platformIds": ["15116", "56118"],
+      "departureRouteIds": ["921"]
+    },
+    {
+      "id": "snelling-randolph",
+      "schematicId": "snelling-randolph",
+      "name": "Snelling & Randolph",
+      "lat": 44.927254,
+      "lon": -93.166927,
+      "lines": ["921"],
+      "platformIds": ["56115", "56123"],
+      "departureRouteIds": ["921"]
+    },
+    {
+      "id": "snelling-university",
+      "schematicId": "snelling-university",
+      "name": "Snelling & University",
+      "lat": 44.95565,
+      "lon": -93.166107,
+      "lines": ["902", "921"],
+      "platformIds": ["56008", "56036", "56117", "56122"],
+      "departureRouteIds": ["902", "921"]
+    },
+    {
+      "id": "southdale-hospital",
+      "schematicId": "southdale-hospital",
+      "name": "Southdale Hospital",
+      "lat": 44.885369,
+      "lon": -93.328006,
+      "lines": ["925"],
+      "platformIds": ["1156", "4369"],
+      "departureRouteIds": ["925"]
+    },
+    {
+      "id": "53703",
+      "schematicId": "southdale",
+      "name": "Southdale Transit Center",
+      "lat": 44.881482,
+      "lon": -93.32228,
+      "lines": ["925"],
+      "platformIds": ["53703"],
+      "departureRouteIds": ["925"]
+    },
+    {
+      "id": "stadium-village",
+      "schematicId": "stadium-village",
+      "name": "Stadium Village",
+      "lat": 44.974753,
+      "lon": -93.222757,
+      "lines": ["902"],
+      "platformIds": ["56003", "56041"],
+      "departureRouteIds": ["902"]
+    },
+    {
+      "id": "sun-ray",
+      "schematicId": "sun-ray",
+      "name": "Sun Ray",
+      "lat": 44.951457,
+      "lon": -93.012198,
+      "lines": ["905"],
+      "platformIds": ["57429", "57430"],
+      "departureRouteIds": ["905"]
+    },
+    {
+      "id": "tamarack",
+      "schematicId": "tamarack",
+      "name": "Tamarack Rd",
+      "lat": 44.941662,
+      "lon": -92.95424,
+      "lines": ["905"],
+      "platformIds": ["57437", "57438"],
+      "departureRouteIds": ["905"]
+    },
+    {
+      "id": "target-field",
+      "schematicId": "target-field",
+      "name": "Target Field",
+      "lat": 44.983045,
+      "lon": -93.277453,
+      "lines": ["901", "902"],
+      "platformIds": ["56333", "56334", "56335", "56339"],
+      "departureRouteIds": ["901", "902"]
+    },
+    {
+      "id": "university-rec-center",
+      "schematicId": "university-rec-center",
+      "name": "U of M Rec Center",
+      "lat": 44.976759,
+      "lon": -93.229845,
+      "lines": ["925"],
+      "platformIds": ["16142", "16154"],
+      "departureRouteIds": ["113", "114", "2", "252", "33", "925"]
+    },
+    {
+      "id": "us-bank-stadium",
+      "schematicId": "us-bank-stadium",
+      "name": "U.S. Bank Stadium",
+      "lat": 44.975101,
+      "lon": -93.259722,
+      "lines": ["901", "902"],
+      "platformIds": ["56330", "56338"],
+      "departureRouteIds": ["901", "902"]
+    },
+    {
+      "id": "union-depot",
+      "schematicId": "union-depot",
+      "name": "Union Depot",
+      "lat": 44.948208,
+      "lon": -93.086735,
+      "lines": ["902", "905", "922"],
+      "platformIds": ["56018", "56026", "56099", "57419", "57420"],
+      "departureRouteIds": ["294", "3", "363", "54", "63", "67", "72", "902", "905", "922", "94"]
+    },
+    {
+      "id": "university-15th",
+      "schematicId": "university-15th",
+      "name": "University & 15th",
+      "lat": 44.980106,
+      "lon": -93.234715,
+      "lines": ["925"],
+      "platformIds": ["16112", "16137"],
+      "departureRouteIds": ["113", "114", "2", "252", "925"]
+    },
+    {
+      "id": "university-27th",
+      "schematicId": "university-27th",
+      "name": "University & 27th",
+      "lat": 44.972191,
+      "lon": -93.218416,
+      "lines": ["925"],
+      "platformIds": ["16566", "56521"],
+      "departureRouteIds": ["33", "925"]
+    },
+    {
+      "id": "university-6th",
+      "schematicId": "university-6th",
+      "name": "University & 6th",
+      "lat": 44.984911,
+      "lon": -93.246701,
+      "lines": ["925"],
+      "platformIds": ["16119", "16130"],
+      "departureRouteIds": ["250", "264", "270", "925"]
+    },
+    {
+      "id": "university-central",
+      "schematicId": "university-central",
+      "name": "University & Central",
+      "lat": 44.986653,
+      "lon": -93.254584,
+      "lines": ["925"],
+      "platformIds": ["12281", "16124"],
+      "departureRouteIds": ["925"]
+    },
+    {
+      "id": "university-huron",
+      "schematicId": "university-huron",
+      "name": "University & Huron",
+      "lat": 44.973994,
+      "lon": -93.223175,
+      "lines": ["925"],
+      "platformIds": ["16143", "16569"],
+      "departureRouteIds": ["33", "925"]
+    },
+    {
+      "id": "university-malcolm",
+      "schematicId": "university-malcolm",
+      "name": "University & Malcolm",
+      "lat": 44.969895,
+      "lon": -93.212927,
+      "lines": ["925"],
+      "platformIds": ["15792", "15884"],
+      "departureRouteIds": ["33", "925"]
+    },
+    {
+      "id": "uptown",
+      "schematicId": "uptown",
+      "name": "Uptown–Hennepin",
+      "lat": 44.949308,
+      "lon": -93.29851,
+      "lines": ["922", "925"],
+      "platformIds": ["3523", "50195", "50196", "57355"],
+      "departureRouteIds": ["114", "17", "27", "38", "922", "925"]
+    },
+    {
+      "id": "va-medical-center",
+      "schematicId": "va-medical-center",
+      "name": "VA Medical Center",
+      "lat": 44.902785,
+      "lon": -93.202297,
+      "lines": ["901"],
+      "platformIds": ["51417", "51432"],
+      "departureRouteIds": ["901"]
+    },
+    {
+      "id": "victoria",
+      "schematicId": "victoria",
+      "name": "Victoria St",
+      "lat": 44.95571,
+      "lon": -93.135578,
+      "lines": ["902"],
+      "platformIds": ["56011", "56033"],
+      "departureRouteIds": ["902"]
+    },
+    {
+      "id": "warehouse-district",
+      "schematicId": "warehouse-district",
+      "name": "Warehouse District–Hennepin",
+      "lat": 44.979396,
+      "lon": -93.272986,
+      "lines": ["901", "902", "925"],
+      "platformIds": ["17922", "17947", "56332", "56336"],
+      "departureRouteIds": ["14", "4", "61", "901", "902", "925"]
+    },
+    {
+      "id": "991140",
+      "schematicId": "west-bank",
+      "name": "West Bank",
+      "lat": 44.97197,
+      "lon": -93.2463,
+      "lines": ["902"],
+      "platformIds": ["56001", "56043"],
+      "departureRouteIds": ["902"]
+    },
+    {
+      "id": "west-lake",
+      "schematicId": "west-lake",
+      "name": "West Lake St",
+      "lat": 44.94859,
+      "lon": -93.324197,
+      "lines": ["922"],
+      "platformIds": ["57353", "57354"],
+      "departureRouteIds": ["17", "922"]
+    },
+    {
+      "id": "western",
+      "schematicId": "western",
+      "name": "Western Ave",
+      "lat": 44.955736,
+      "lon": -93.115269,
+      "lines": ["902"],
+      "platformIds": ["56013", "56031"],
+      "departureRouteIds": ["902"]
+    },
+    {
+      "id": "westgate",
+      "schematicId": "westgate",
+      "name": "Westgate",
+      "lat": 44.967553,
+      "lon": -93.206248,
+      "lines": ["902", "925"],
+      "platformIds": ["15881", "15882", "56005", "56039"],
+      "departureRouteIds": ["30", "902", "925"]
+    },
+    {
+      "id": "57441",
+      "schematicId": "woodlane",
+      "name": "Woodlane Dr",
+      "lat": 44.930491,
+      "lon": -92.962091,
+      "lines": ["905"],
+      "platformIds": ["57441"],
+      "departureRouteIds": ["905"]
+    },
+    {
+      "id": "xerxes-56th",
+      "schematicId": "xerxes-56th",
+      "name": "Xerxes & 56th",
+      "lat": 45.057084,
+      "lon": -93.321886,
+      "lines": ["923", "924"],
+      "platformIds": ["9087", "9089"],
+      "departureRouteIds": ["22", "5", "717", "923", "924"]
+    }
+  ]
+}
