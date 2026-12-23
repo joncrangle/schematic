@@ -4447,6 +4447,27 @@
         ]
       }
     },
+    "south-shore-line": {
+      "sourceHash": "60d8f56d25225c65e9b6ed0aea7930d681cc578e3640b793e2409758c510601f",
+      "serviceDates": {
+        "from": "20260331",
+        "to": "20270915"
+      },
+      "packs": [
+        {
+          "hash": "264e97feab0e4ae95a02c9b9b7026cd35ebc86be50d97c960a96695fe674e08d",
+          "bytes": 17935
+        }
+      ],
+      "routes": {
+        "mo_co": [
+          0
+        ],
+        "so_shore": [
+          0
+        ]
+      }
+    },
     "stanislaus-regional-transit": {
       "sourceHash": "d937999782f1a49457ecf0928747f865285f8b858f91b98592c7bee2e107af08",
       "serviceDates": {

@@ -1,0 +1,623 @@
+{
+  "viewBoxWidth": 1960,
+  "viewBoxHeight": 960,
+  "lines": [
+    {
+      "id": "mo_co",
+      "name": "Monon Corridor",
+      "color": "#ED1B24",
+      "points": [
+        {
+          "x": 140,
+          "y": 150
+        },
+        {
+          "x": 140,
+          "y": 350
+        },
+        {
+          "x": 300,
+          "y": 510
+        },
+        {
+          "x": 540,
+          "y": 510
+        },
+        {
+          "x": 540,
+          "y": 810
+        }
+      ]
+    },
+    {
+      "id": "so_shore",
+      "name": "Lakeshore Corridor",
+      "color": "#F6931C",
+      "points": [
+        {
+          "x": 140,
+          "y": 150
+        },
+        {
+          "x": 140,
+          "y": 350
+        },
+        {
+          "x": 300,
+          "y": 510
+        },
+        {
+          "x": 540,
+          "y": 510
+        },
+        {
+          "x": 1805,
+          "y": 510
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "millennium-station",
+      "name": "Millennium Station",
+      "x": 140,
+      "y": 150,
+      "lines": ["so_shore", "mo_co"],
+      "label": {
+        "x": 170,
+        "y": 156,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "van-buren-st",
+      "name": "Van Buren St.",
+      "x": 140,
+      "y": 250,
+      "lines": ["so_shore", "mo_co"],
+      "label": {
+        "x": 170,
+        "y": 256,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "museum-campus-11th-st",
+      "name": "Museum Campus/11th St.",
+      "x": 140,
+      "y": 350,
+      "lines": ["so_shore", "mo_co"],
+      "label": {
+        "x": 170,
+        "y": 356,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "57th-st",
+      "name": "57th St. (Hyde Park)",
+      "x": 220,
+      "y": 430,
+      "lines": ["so_shore", "mo_co"],
+      "label": {
+        "x": 250,
+        "y": 436,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "63rd-st",
+      "name": "63rd St.",
+      "x": 300,
+      "y": 510,
+      "lines": ["so_shore"],
+      "label": {
+        "x": 300,
+        "y": 545,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hegewisch",
+      "name": "Hegewisch",
+      "x": 420,
+      "y": 510,
+      "lines": ["so_shore", "mo_co"],
+      "label": {
+        "x": 420,
+        "y": 545,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hammond-station",
+      "name": "Hammond Station",
+      "x": 540,
+      "y": 510,
+      "lines": ["so_shore", "mo_co"],
+      "label": {
+        "x": 540,
+        "y": 480,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "east-chicago",
+      "name": "East Chicago",
+      "x": 655,
+      "y": 510,
+      "lines": ["so_shore"],
+      "label": {
+        "x": 655,
+        "y": 545,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gary-chicago-airport",
+      "name": "Gary/Chicago Airport",
+      "x": 770,
+      "y": 510,
+      "lines": ["so_shore"],
+      "label": {
+        "x": 770,
+        "y": 480,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gary-metro-center",
+      "name": "Gary Metro Center",
+      "x": 885,
+      "y": 510,
+      "lines": ["so_shore"],
+      "label": {
+        "x": 885,
+        "y": 545,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "miller",
+      "name": "Miller",
+      "x": 1000,
+      "y": 510,
+      "lines": ["so_shore"],
+      "label": {
+        "x": 1000,
+        "y": 480,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "portage-ogden-dunes",
+      "name": "Portage/Ogden Dunes",
+      "x": 1115,
+      "y": 510,
+      "lines": ["so_shore"],
+      "label": {
+        "x": 1115,
+        "y": 545,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dune-park",
+      "name": "Dune Park",
+      "x": 1230,
+      "y": 510,
+      "lines": ["so_shore"],
+      "label": {
+        "x": 1230,
+        "y": 480,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "beverly-shores",
+      "name": "Beverly Shores",
+      "x": 1345,
+      "y": 510,
+      "lines": ["so_shore"],
+      "label": {
+        "x": 1345,
+        "y": 545,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "11th-st-michigan-city",
+      "name": "11th St. (Michigan City)",
+      "x": 1460,
+      "y": 510,
+      "lines": ["so_shore"],
+      "label": {
+        "x": 1460,
+        "y": 480,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "carroll-ave",
+      "name": "Carroll Ave. (Michigan City)",
+      "x": 1575,
+      "y": 510,
+      "lines": ["so_shore"],
+      "label": {
+        "x": 1575,
+        "y": 545,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hudson-lake",
+      "name": "Hudson Lake",
+      "x": 1690,
+      "y": 510,
+      "lines": ["so_shore"],
+      "label": {
+        "x": 1690,
+        "y": 480,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "south-bend-airport",
+      "name": "South Bend Airport",
+      "x": 1805,
+      "y": 510,
+      "lines": ["so_shore"],
+      "label": {
+        "x": 1805,
+        "y": 545,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "south-hammond",
+      "name": "South Hammond",
+      "x": 540,
+      "y": 610,
+      "lines": ["mo_co"],
+      "label": {
+        "x": 570,
+        "y": 616,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "munster-ridge",
+      "name": "Munster Ridge",
+      "x": 540,
+      "y": 710,
+      "lines": ["mo_co"],
+      "label": {
+        "x": 570,
+        "y": 716,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "munster-dyer",
+      "name": "Munster/Dyer",
+      "x": 540,
+      "y": 810,
+      "lines": ["mo_co"],
+      "label": {
+        "x": 570,
+        "y": 816,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "so_shore": [
+      "millennium-station",
+      "van-buren-st",
+      "museum-campus-11th-st",
+      "57th-st",
+      "63rd-st",
+      "hegewisch",
+      "hammond-station",
+      "east-chicago",
+      "gary-chicago-airport",
+      "gary-metro-center",
+      "miller",
+      "portage-ogden-dunes",
+      "dune-park",
+      "beverly-shores",
+      "11th-st-michigan-city",
+      "carroll-ave",
+      "hudson-lake",
+      "south-bend-airport"
+    ],
+    "mo_co": [
+      "millennium-station",
+      "van-buren-st",
+      "museum-campus-11th-st",
+      "57th-st",
+      "hegewisch",
+      "hammond-station",
+      "south-hammond",
+      "munster-ridge",
+      "munster-dyer"
+    ]
+  },
+  "stationAliases": {
+    "id:s1": "millennium-station",
+    "id:s2": "van-buren-st",
+    "id:s3": "museum-campus-11th-st",
+    "id:s5": "57th-st",
+    "id:s6": "63rd-st",
+    "id:s7": "hegewisch",
+    "id:s8": "hammond-station",
+    "id:s9": "east-chicago",
+    "id:s10": "gary-chicago-airport",
+    "id:s11": "gary-metro-center",
+    "id:s12": "miller",
+    "id:s13": "portage-ogden-dunes",
+    "id:s14": "dune-park",
+    "id:s15": "beverly-shores",
+    "id:s16": "11th-st-michigan-city",
+    "id:s17": "carroll-ave",
+    "id:s18": "hudson-lake",
+    "id:s19": "south-bend-airport",
+    "id:s20": "south-hammond",
+    "id:s21": "munster-ridge",
+    "id:s22": "munster-dyer"
+  },
+  "badges": [
+    {
+      "line": "so_shore",
+      "num": "LC",
+      "x": 598,
+      "y": 543,
+      "color": "#F6931C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "mo_co",
+      "num": "MC",
+      "x": 506,
+      "y": 660,
+      "color": "#ED1B24",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1920,
+      "minY": 80,
+      "maxY": 880
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -87.623055,
+    "refLonEast": -86.310951,
+    "refXWest": 140,
+    "refXEast": 1805,
+    "refLatNorth": 41.884167,
+    "refLatSouth": 41.524063,
+    "refYNorth": 150,
+    "refYSouth": 810
+  },
+  "stationIndex": [
+    {
+      "id": "s16",
+      "schematicId": "11th-st-michigan-city",
+      "name": "11th St. (Michigan City)",
+      "lat": 41.71178436279297,
+      "lon": -86.89791870117188,
+      "lines": ["so_shore"],
+      "platformIds": ["s16"],
+      "departureRouteIds": ["so_shore"]
+    },
+    {
+      "id": "s5",
+      "schematicId": "57th-st",
+      "name": "57th St. (Hyde Park)",
+      "lat": 41.7933349609375,
+      "lon": -87.5875015258789,
+      "lines": ["mo_co", "so_shore"],
+      "platformIds": ["s5"],
+      "departureRouteIds": ["mo_co", "so_shore"]
+    },
+    {
+      "id": "s6",
+      "schematicId": "63rd-st",
+      "name": "63rd St.",
+      "lat": 41.780277252197266,
+      "lon": -87.5905532836914,
+      "lines": ["so_shore"],
+      "platformIds": ["s6"],
+      "departureRouteIds": ["so_shore"]
+    },
+    {
+      "id": "s15",
+      "schematicId": "beverly-shores",
+      "name": "Beverly Shores",
+      "lat": 41.673213958740234,
+      "lon": -86.98551940917969,
+      "lines": ["so_shore"],
+      "platformIds": ["s15"],
+      "departureRouteIds": ["so_shore"]
+    },
+    {
+      "id": "s17",
+      "schematicId": "carroll-ave",
+      "name": "Carroll Ave. (Michigan City)",
+      "lat": 41.71326446533203,
+      "lon": -86.86768341064453,
+      "lines": ["so_shore"],
+      "platformIds": ["s17"],
+      "departureRouteIds": ["so_shore"]
+    },
+    {
+      "id": "s14",
+      "schematicId": "dune-park",
+      "name": "Dune Park",
+      "lat": 41.644901275634766,
+      "lon": -87.0608139038086,
+      "lines": ["so_shore"],
+      "platformIds": ["s14"],
+      "departureRouteIds": ["so_shore"]
+    },
+    {
+      "id": "s9",
+      "schematicId": "east-chicago",
+      "name": "East Chicago",
+      "lat": 41.61178207397461,
+      "lon": -87.47930145263672,
+      "lines": ["so_shore"],
+      "platformIds": ["s9"],
+      "departureRouteIds": ["so_shore"]
+    },
+    {
+      "id": "s11",
+      "schematicId": "gary-metro-center",
+      "name": "Gary Metro Center",
+      "lat": 41.60472869873047,
+      "lon": -87.33792114257812,
+      "lines": ["so_shore"],
+      "platformIds": ["s11"],
+      "departureRouteIds": ["so_shore"]
+    },
+    {
+      "id": "s10",
+      "schematicId": "gary-chicago-airport",
+      "name": "Gary/Chicago Airport",
+      "lat": 41.60550308227539,
+      "lon": -87.39424133300781,
+      "lines": ["so_shore"],
+      "platformIds": ["s10"],
+      "departureRouteIds": ["so_shore"]
+    },
+    {
+      "id": "s8",
+      "schematicId": "hammond-station",
+      "name": "Hammond Station",
+      "lat": 41.631195068359375,
+      "lon": -87.52010345458984,
+      "lines": ["mo_co", "so_shore"],
+      "platformIds": ["s8"],
+      "departureRouteIds": ["mo_co", "so_shore"]
+    },
+    {
+      "id": "s7",
+      "schematicId": "hegewisch",
+      "name": "Hegewisch",
+      "lat": 41.64619064331055,
+      "lon": -87.54346466064453,
+      "lines": ["mo_co", "so_shore"],
+      "platformIds": ["s7"],
+      "departureRouteIds": ["mo_co", "so_shore"]
+    },
+    {
+      "id": "s18",
+      "schematicId": "hudson-lake",
+      "name": "Hudson Lake",
+      "lat": 41.70945358276367,
+      "lon": -86.53766632080078,
+      "lines": ["so_shore"],
+      "platformIds": ["s18"],
+      "departureRouteIds": ["so_shore"]
+    },
+    {
+      "id": "s1",
+      "schematicId": "millennium-station",
+      "name": "Millennium Station",
+      "lat": 41.8841667175293,
+      "lon": -87.62305450439453,
+      "lines": ["mo_co", "so_shore"],
+      "platformIds": ["s1"],
+      "departureRouteIds": ["mo_co", "so_shore"]
+    },
+    {
+      "id": "s12",
+      "schematicId": "miller",
+      "name": "Miller",
+      "lat": 41.59785842895508,
+      "lon": -87.26797485351562,
+      "lines": ["so_shore"],
+      "platformIds": ["s12"],
+      "departureRouteIds": ["so_shore"]
+    },
+    {
+      "id": "s21",
+      "schematicId": "munster-ridge",
+      "name": "Munster Ridge",
+      "lat": 41.56415939331055,
+      "lon": -87.51908874511719,
+      "lines": ["mo_co"],
+      "platformIds": ["s21"],
+      "departureRouteIds": ["mo_co"]
+    },
+    {
+      "id": "s22",
+      "schematicId": "munster-dyer",
+      "name": "Munster/Dyer",
+      "lat": 41.52406311035156,
+      "lon": -87.5182113647461,
+      "lines": ["mo_co"],
+      "platformIds": ["s22"],
+      "departureRouteIds": ["mo_co"]
+    },
+    {
+      "id": "s3",
+      "schematicId": "museum-campus-11th-st",
+      "name": "Museum Campus/11th St.",
+      "lat": 41.86861038208008,
+      "lon": -87.62139129638672,
+      "lines": ["mo_co", "so_shore"],
+      "platformIds": ["s3"],
+      "departureRouteIds": ["mo_co", "so_shore"]
+    },
+    {
+      "id": "s13",
+      "schematicId": "portage-ogden-dunes",
+      "name": "Portage/Ogden Dunes",
+      "lat": 41.617332458496094,
+      "lon": -87.1868667602539,
+      "lines": ["so_shore"],
+      "platformIds": ["s13"],
+      "departureRouteIds": ["so_shore"]
+    },
+    {
+      "id": "s19",
+      "schematicId": "south-bend-airport",
+      "name": "South Bend Airport",
+      "lat": 41.70075988769531,
+      "lon": -86.31095123291016,
+      "lines": ["so_shore"],
+      "platformIds": ["s19"],
+      "departureRouteIds": ["so_shore"]
+    },
+    {
+      "id": "s20",
+      "schematicId": "south-hammond",
+      "name": "South Hammond",
+      "lat": 41.58098220825195,
+      "lon": -87.5188980102539,
+      "lines": ["mo_co"],
+      "platformIds": ["s20"],
+      "departureRouteIds": ["mo_co"]
+    },
+    {
+      "id": "s2",
+      "schematicId": "van-buren-st",
+      "name": "Van Buren St.",
+      "lat": 41.87702941894531,
+      "lon": -87.62294006347656,
+      "lines": ["mo_co", "so_shore"],
+      "platformIds": ["s2"],
+      "departureRouteIds": ["mo_co", "so_shore"]
+    }
+  ]
+}
