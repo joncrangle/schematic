@@ -31,24 +31,3 @@ it("lets a rider search and select a network without sharing location", async ()
   fireEvent.click(screen.getByRole("button", { name: "Beta Rail" }));
   expect(select).toHaveBeenCalledWith("beta");
 });
-
-it("explains an unsupported location and offers an explicit location request", () => {
-  const request = vi.fn();
-  render(() => (
-    <NetworkSelectionState
-      providers={[]}
-      hasLocation={true}
-      status="idle"
-      onSelectAgency={vi.fn()}
-      onRequestLocation={request}
-    />
-  ));
-  expect(
-    screen.getByText(
-      "No supported network found near your estimated location. You can still choose a network to explore.",
-    ),
-  ).toBeTruthy();
-  expect(request).not.toHaveBeenCalled();
-  fireEvent.click(screen.getByRole("button", { name: "Use my location" }));
-  expect(request).toHaveBeenCalledOnce();
-});

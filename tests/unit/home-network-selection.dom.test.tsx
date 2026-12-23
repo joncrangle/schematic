@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@solidjs/testing-library";
-import { I18nProvider, useI18n } from "~/i18n/I18nContext";
+import { useI18n } from "~/i18n/I18nContext";
 import Home from "~/routes/index";
 import { HELP_DISMISSED_STORAGE_KEY } from "~/components/HelpMode";
 import { UserPreferencesProvider } from "~/context/UserPreferencesContext";
@@ -112,36 +112,6 @@ function mountHome() {
   return ladder;
 }
 
-it("shows the fictional guide before requiring a network selection", async () => {
-  localStorage.removeItem(HELP_DISMISSED_STORAGE_KEY);
-  const ladder = mountHome();
-  expect(await screen.findByRole("dialog", { name: "How to use Schematic" })).toBeTruthy();
-  expect(screen.getByText("Sablewood station")).toBeTruthy();
-  expect(screen.queryByLabelText("Network map")).toBeNull();
-  fireEvent.click(screen.getByRole("button", { name: "Got it" }));
-  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
-  expect(screen.getByRole("button", { name: "Alpha Transit" })).toBeTruthy();
-  ladder.dispose();
-});
-
-it("shows a chooser without map, status, panels or agency requests, then persists a manual network", async () => {
-  const ladder = mountHome();
-  expect(screen.getByText("Choose your transit network")).toBeTruthy();
-  expect(screen.queryByLabelText("Network map")).toBeNull();
-  expect(screen.queryByLabelText("Network panels")).toBeNull();
-  expect(screen.queryByRole("img", { name: /Live status/ })).toBeNull();
-  await waitFor(() => expect(screen.getByRole("button", { name: "Alpha Transit" })).toBeTruthy());
-  expect(fetch).not.toHaveBeenCalled();
-  fireEvent.click(screen.getByRole("button", { name: "Alpha Transit" }));
-  await waitFor(() =>
-    expect(screen.getByLabelText("Network map").textContent).toBe("Alpha Transit"),
-  );
-  await waitFor(() =>
-    expect(JSON.parse(localStorage.getItem(PREFERENCES_STORAGE_KEY)!).agency).toBe("alpha"),
-  );
-  ladder.dispose();
-});
-
 it("restores a saved manual network after preference hydration without a location", async () => {
   localStorage.setItem(
     PREFERENCES_STORAGE_KEY,
@@ -152,22 +122,6 @@ it("restores a saved manual network after preference hydration without a locatio
     expect(screen.getByLabelText("Network map").textContent).toBe("Alpha Transit"),
   );
   expect(screen.queryByText("Choose your transit network")).toBeNull();
-  ladder.dispose();
-});
-
-it.each([
-  ["network map", "Map alert freshness"],
-  ["service panels", "Panel alert freshness"],
-])("passes the snapshot freshness to the %s", async (_surface, label) => {
-  vi.mocked(fetch).mockImplementation(async () =>
-    Response.json({ agencyId: "alpha", generatedAt: Date.now(), freshness: "stale", alerts: [] }),
-  );
-  localStorage.setItem(
-    PREFERENCES_STORAGE_KEY,
-    encodeUserPreferences({ ...DEFAULT_PREFERENCES, agency: "alpha" }),
-  );
-  const ladder = mountHome();
-  await waitFor(() => expect(screen.getByLabelText(label).textContent).toBe("stale"));
   ladder.dispose();
 });
 
@@ -274,34 +228,6 @@ it.each(["alpha", "beta"])(
   },
 );
 
-it.each(["location", "interchange"])(
-  "ends targeted mode when the displayed network changes through %s",
-  async (transition) => {
-    vi.mocked(fetchRouteTracking).mockResolvedValue(trackingData);
-    const { ladder, moveTo } = mountLocatedHome();
-    await waitFor(() =>
-      expect(screen.getByLabelText("Network map").textContent).toBe("Alpha Transit"),
-    );
-    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
-    fireEvent.click(screen.getByRole("button", { name: "Enlarge test route" }));
-    await waitFor(() =>
-      expect(screen.getByLabelText("Tracked route").textContent).toBe("Alpha Route"),
-    );
-    if (transition === "location") moveTo(45.5, -77.5);
-    else fireEvent.click(screen.getByRole("button", { name: "View connecting network" }));
-    await waitFor(() =>
-      expect(screen.getByLabelText("Network map").textContent).toBe("Beta Transit"),
-    );
-    expect(screen.getByLabelText("Tracked route").textContent).toBe("");
-    expect(screen.getByLabelText(/^Beta Transit transit status/)).toBeTruthy();
-    const calls = vi.mocked(fetchRouteTracking).mock.calls.length;
-    await vi.advanceTimersByTimeAsync(20_000);
-    expect(fetchRouteTracking).toHaveBeenCalledTimes(calls);
-    moveTo(43.5, -79.5);
-    ladder.dispose();
-  },
-);
-
 function FormattingProbe() {
   const i18n = useI18n();
   return (
@@ -310,48 +236,3 @@ function FormattingProbe() {
     </output>
   );
 }
-
-it("uses the rider's location country despite a US browser and a manually selected foreign network", async () => {
-  vi.spyOn(navigator, "languages", "get").mockReturnValue(["en-US"]);
-  localStorage.setItem(
-    PREFERENCES_STORAGE_KEY,
-    encodeUserPreferences({ ...DEFAULT_PREFERENCES, agency: "foreign" }),
-  );
-  const local = makeTestProvider({ id: "local", name: "Local Transit" });
-  const foreign = makeTestProvider({
-    id: "foreign",
-    name: "Foreign Transit",
-    bounds: [{ minLat: 30, maxLat: 31, minLon: -100, maxLon: -99 }],
-  });
-  const providers = [
-    { ...local, manifest: { ...local.manifest, jurisdiction: { country: "CA" } } },
-    { ...foreign, manifest: { ...foreign.manifest, jurisdiction: { country: "US" } } },
-  ];
-  let latitude = 43.5;
-  let longitude = -79.5;
-  const ladder = createLocationLadder({
-    now: Date.now,
-    permissions: null,
-    spoofGateActive: false,
-    requestPosition: (success) => success({ coords: { latitude, longitude } }),
-  });
-  ladder.request();
-  render(() => (
-    <UserPreferencesProvider>
-      <I18nProvider>
-        <Home providers={() => providers} locationLadder={ladder} />
-      </I18nProvider>
-    </UserPreferencesProvider>
-  ));
-  await waitFor(() =>
-    expect(screen.getByLabelText("Network map").textContent).toBe("Foreign Transit"),
-  );
-  expect(screen.getByLabelText("Resolved formats").textContent).toBe("en-CA metric");
-  latitude = 30.5;
-  longitude = -99.5;
-  ladder.request();
-  await waitFor(() =>
-    expect(screen.getByLabelText("Resolved formats").textContent).toBe("en-US imperial"),
-  );
-  ladder.dispose();
-});

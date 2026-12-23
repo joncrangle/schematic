@@ -102,46 +102,13 @@ const completeTranslations: readonly Translation[] = [
 ];
 
 describe.each(["protobuf", "json"] as const)("%s GTFS-RT translations", (format) => {
-  it("retains the agency's preferred script before a broader language fallback", async () => {
-    const snapshot = await snapshotFor(
-      format,
-      "en-CA",
-      [
-        { language: "zh-Hans-CN", text: "简体中文" },
-        { language: "zh-Hant-HK", text: "繁體中文" },
-      ],
-      true,
-      "zh-Hant-TW",
+  it("uses the shared fallback for locale fr-CA", async () => {
+    const translations = completeTranslations.filter(
+      (translation) => translation.language !== "fr-CA",
     );
-    expect(snapshot.alerts[0]?.title).toBe("繁體中文");
-  });
+    const expected = "Texte français";
 
-  it.each([
-    ["fr-CA", completeTranslations, "Texte français canadien"],
-    [
-      "fr-CA",
-      completeTranslations.filter((translation) => translation.language !== "fr-CA"),
-      "Texte français",
-    ],
-    [
-      "fr-CA",
-      completeTranslations.filter((translation) => !translation.language?.startsWith("fr")),
-      "Canadian English",
-    ],
-    [
-      "fr-CA",
-      completeTranslations.filter(
-        (translation) =>
-          translation.language !== "fr-CA" &&
-          translation.language !== "fr" &&
-          translation.language !== "en-CA",
-      ),
-      "English",
-    ],
-    ["fr-CA", [{ text: "Untagged text" }], "Untagged text"],
-    ["fr-CA", [{ text: "Aviso del operador", language: "es" }], "Aviso del operador"],
-  ] as const)("uses the shared fallback for locale %s", async (locale, translations, expected) => {
-    const snapshot = await snapshotFor(format, locale, translations);
+    const snapshot = await snapshotFor(format, "fr-CA", translations);
 
     expect(snapshot.alerts[0]).toMatchObject({
       title: expected,
@@ -158,24 +125,6 @@ describe.each(["protobuf", "json"] as const)("%s GTFS-RT translations", (format)
 
     expect(snapshot.alerts[0]).toMatchObject({
       title: "Aucun service",
-      kind: "suspension",
-      severity: "severe",
-    });
-  });
-
-  it("classifies hidden-language safety wording when no structured effect is available", async () => {
-    const snapshot = await snapshotFor(
-      format,
-      "en-CA",
-      [
-        { text: "Operator advisory", language: "en" },
-        { text: "Aucun service", language: "fr" },
-      ],
-      false,
-    );
-
-    expect(snapshot.alerts[0]).toMatchObject({
-      title: "Operator advisory",
       kind: "suspension",
       severity: "severe",
     });

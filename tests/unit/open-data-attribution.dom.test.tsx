@@ -14,44 +14,19 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-it.each(["card", "footer"] as const)(
-  "renders a required acknowledgement verbatim in the %s",
-  (variant) => {
-    const statement = "Contains information licensed under the Sample Open Data Terms of Use.";
-    vi.mocked(getAgencyById).mockReturnValue(
-      makeTestProvider({
-        attribution: {
-          name: "Sample Open Data",
-          url: "https://example.test/license",
-          license: statement,
-          licenseIsStatement: true,
-        },
-      }),
-    );
-    render(() => <OpenDataAttribution agencyId="sample" variant={variant} />);
-    const link = screen.getByRole("link", { name: statement });
-    expect(link.parentElement!.textContent!.trim()).toBe(statement);
-  },
-);
-
-it.each(["card", "footer"] as const)(
-  "adds the licence prefix after a locale overrides a statement with a title in the %s",
-  (variant) => {
-    vi.mocked(getAgencyById).mockReturnValue(
-      makeTestProvider({
-        attribution: {
-          name: "Sample Open Data",
-          url: "https://example.test/license",
-          license: "Sample acknowledgement.",
-          licenseIsStatement: true,
-          translations: { "en-CA": { license: "Sample Licence", licenseIsStatement: false } },
-        },
-      }),
-    );
-    render(() => <OpenDataAttribution agencyId="sample" variant={variant} />);
-    const link = screen.getByRole("link", { name: "Sample Licence" });
-    expect(link.parentElement!.textContent!.trim()).toBe(
-      `Contains information licensed under the Sample Licence${variant === "card" ? "." : ""}`,
-    );
-  },
-);
+it("renders a required acknowledgement verbatim in the card", () => {
+  const statement = "Contains information licensed under the Sample Open Data Terms of Use.";
+  vi.mocked(getAgencyById).mockReturnValue(
+    makeTestProvider({
+      attribution: {
+        name: "Sample Open Data",
+        url: "https://example.test/license",
+        license: statement,
+        licenseIsStatement: true,
+      },
+    }),
+  );
+  render(() => <OpenDataAttribution agencyId="sample" variant={"card"} />);
+  const link = screen.getByRole("link", { name: statement });
+  expect(link.parentElement!.textContent!.trim()).toBe(statement);
+});

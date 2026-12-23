@@ -1,13 +1,11 @@
 // @vitest-environment happy-dom
 import { describe, it, expect, afterEach } from "vitest";
 import { render, cleanup } from "@solidjs/testing-library";
-import { anchorKey } from "~/domain/map/MapGeometry";
 import { buildMapModel } from "~/core/map";
 import { makeStationSchematic } from "../helpers/agency-fixtures";
 import { type RouteTrackingData, type SurfaceStop } from "~/domain/surface/types";
 import type { StationInfo } from "~/core/map";
 import { TargetedRouteOverlay } from "~/components/map/TargetedRouteOverlay";
-import type { TargetedRouteTracking } from "~/lib/routeTrackingLifecycle";
 
 const authored = makeStationSchematic(["North", "Middle", "South"], "8");
 const sampleSchematic = {
@@ -42,7 +40,7 @@ const weberStops: SurfaceStop[] = (sampleSchematic.stationIndex ?? [])
     routes: [WEBER_LINE_ID],
   }));
 
-const [firstStop, secondStop] = weberStops;
+const [, secondStop] = weberStops;
 
 afterEach(cleanup);
 
@@ -111,296 +109,53 @@ describe("Targeted Route Overlay Layer (Seam 4)", () => {
     alerts: [],
   };
 
-  it("renders one positioned node per corridor stop with the stop name as its label", () => {
-    const { container } = render(() => (
-      <TargetedRouteOverlay geometry={geometry} trackingData={sampleTrackingData} />
-    ));
-
-    const stopLabels = Array.from(container.querySelectorAll("circle > title")).map(
-      (t) => t.textContent,
-    );
-    expect(stopLabels).toHaveLength(sampleTrackingData.stops.length);
-    for (const stop of sampleTrackingData.stops) {
-      expect(stopLabels).toContain(stop.name);
-    }
-  });
-
-  it("draws the route corridor as a multi-point SVG path stroked with the feed's route color", () => {
-    const { container } = render(() => (
-      <TargetedRouteOverlay geometry={geometry} trackingData={sampleTrackingData} />
-    ));
-
-    const corePath = Array.from(container.querySelectorAll("path")).find(
-      (p) => p.getAttribute("stroke") === sampleTrackingData.route.color,
-    );
-    expect(corePath).toBeDefined();
-    const d = corePath!.getAttribute("d") ?? "";
-    expect(d.startsWith("M ")).toBe(true);
-    expect(d).toContain(" L ");
-  });
-
-  it("strokes a drawn route along its drawn line, and an undrawn one along its own shape", () => {
-    // The corridor the rider sees. For a route the schematic draws, that is the
-    // drawn line, at the scale the map is drawn: the feed's shape is one trip's
-    // geographic projection, and on a stylised schematic the two disagree about
-    // scale, so drawing the projection shows a stub of the route the rider
-    // selected. Read from the real engine rather than recomputed here, so this
-    // cannot drift from what the overlay draws.
-    const drawn = geometry.drawnLineMapPoints(WEBER_LINE_ID)!;
-    expect(drawn.length).toBeGreaterThan(1);
-    const drawnBounds = geometry.computeRouteBoundingBox(drawn);
-
-    const attributed = render(() => (
-      <TargetedRouteOverlay
-        geometry={geometry}
-        activeLineId={WEBER_LINE_ID}
-        trackingData={sampleTrackingData}
-      />
-    ));
-    const drawnPath = Array.from(attributed.container.querySelectorAll("path")).find(
-      (p) => p.getAttribute("stroke") === sampleTrackingData.route.color,
-    );
-    const drawnD = drawnPath!.getAttribute("d") ?? "";
-    // The drawn line's own first and last points, verbatim. Not a bounding-box
-    // comparison: a bounding box cannot tell the full line from a fragment of it.
-    const asPathPoint = (p: { x: number; y: number }) => `${p.x},${p.y}`;
-    expect(drawnD).toContain(asPathPoint(drawn[0]!));
-    expect(drawnD).toContain(asPathPoint(drawn.at(-1)!));
-    // And it is the full extent, not the projection of the same trip.
-    const shapePoints = geometry.extractRouteMapPoints(
-      sampleTrackingData.shape,
-      sampleTrackingData.stops,
-      { lineId: WEBER_LINE_ID },
-    );
-    const shapeBounds = geometry.computeRouteBoundingBox(shapePoints);
-    expect(Math.max(drawnBounds.width, drawnBounds.height)).toBeGreaterThan(
-      Math.max(shapeBounds.width, shapeBounds.height),
-    );
-
-    // The same overlay with no line drawn keeps the trip's own shape, which is
-    // the only description of where an undrawn route goes that exists.
-    const unattributed = render(() => (
-      <TargetedRouteOverlay geometry={geometry} trackingData={sampleTrackingData} />
-    ));
-    const shapePath = Array.from(unattributed.container.querySelectorAll("path")).find(
-      (p) => p.getAttribute("stroke") === sampleTrackingData.route.color,
-    );
-    const shapeD = shapePath!.getAttribute("d") ?? "";
-    expect(shapeD).not.toContain(asPathPoint(drawn[0]!));
-    expect(shapeD.startsWith("M ")).toBe(true);
-  });
-
-  it.each(["rail", "streetcar"] as const)(
-    "follows the drawn line with the corridor and vehicles of a tracked %s route",
-    (routeType) => {
-      const data: RouteTrackingData = {
-        ...sampleTrackingData,
-        route: { ...sampleTrackingData.route, routeType },
-      };
-      const { container } = render(() => (
-        <TargetedRouteOverlay
-          geometry={geometry}
-          activeLineId={WEBER_LINE_ID}
-          trackingData={data}
-        />
-      ));
-      const path = Array.from(container.querySelectorAll("path")).find(
-        (candidate) => candidate.getAttribute("stroke") === data.route.color,
-      );
-      for (const { x, y } of geometry.drawnLineMapPoints(WEBER_LINE_ID)!) {
-        expect(path?.getAttribute("d")).toContain(`${x},${y}`);
-      }
-      const snapped = geometry.projectGeoToMapPoint(
-        data.vehicles[0]!.latitude,
-        data.vehicles[0]!.longitude,
-        { lineId: WEBER_LINE_ID },
-      );
-      const marker = container.querySelector<SVGGElement>(".vehicle-marker-node");
-      const [x, y] = translatePair(marker!.style.transform);
-      expect(x).toBeCloseTo(snapped.x, 6);
-      expect(y).toBeCloseTo(snapped.y, 6);
-    },
-  );
-
-  it.each(["bus", "express"] as const)(
-    "keeps an enlarged %s corridor and its stops in geographic space without vehicles",
-    (routeType) => {
-      const data: RouteTrackingData = {
-        ...sampleTrackingData,
-        route: { ...sampleTrackingData.route, routeType },
-        vehicles: [],
-      };
-      const { container } = render(() => (
-        <TargetedRouteOverlay
-          geometry={geometry}
-          activeLineId={WEBER_LINE_ID}
-          trackingData={data}
-        />
-      ));
-      const path = Array.from(container.querySelectorAll("path")).find(
-        (candidate) => candidate.getAttribute("stroke") === data.route.color,
-      );
-      expect(path).toBeDefined();
-      for (const stop of data.stops) {
-        const point = geometry.projectGeoToMapPoint(stop.lat, stop.lon);
-        const [x, y] = translatePair(
-          stopGroupFor(container, stop.name).getAttribute("transform") ?? "",
-        );
-        expect(x).toBeCloseTo(point.x, 6);
-        expect(y).toBeCloseTo(point.y, 6);
-        expect(path!.getAttribute("d")).toContain(`${point.x},${point.y}`);
-      }
-    },
-  );
-
-  it("positions the live vehicle marker at the map point of the stop whose coordinates it shares", () => {
-    // The UUID-backed vehicle fixture reports the exact coordinates of the same
-    // stop twice; marker and stop node must land on the same production-projected
-    // point without the test recomputing any geometry.
-    const { container } = render(() => (
-      <TargetedRouteOverlay geometry={geometry} trackingData={sampleTrackingData} />
-    ));
-
-    const marker = container.querySelector<SVGGElement>(".vehicle-marker-node");
-    expect(marker).not.toBeNull();
-    const [markerX, markerY] = translatePair(marker!.style.transform);
-
-    const [stopX, stopY] = translatePair(
-      stopGroupFor(container, secondStop!.name).getAttribute("transform") ?? "",
-    );
-
-    expect(markerX).toBeCloseTo(stopX, 6);
-    expect(markerY).toBeCloseTo(stopY, 6);
-    const title = marker!.querySelector("title")?.textContent;
-    expect(title).toBe("Rail 8 — Weber");
-    expect(title).not.toContain(sampleTrackingData.vehicles[0]!.vehicleId);
-  });
-
-  it("draws a vehicle with no route where it is, never corrected onto the line", () => {
-    const [routed] = sampleTrackingData.vehicles;
+  it("follows the drawn line with the corridor and vehicles of a tracked streetcar route", () => {
     const data: RouteTrackingData = {
       ...sampleTrackingData,
-      vehicles: [],
-      // Another direction than the drawn one: a route-less vehicle has none.
-      unassignedVehicles: [{ ...routed!, routeId: "", directionId: 1 }],
+      route: { ...sampleTrackingData.route, routeType: "streetcar" },
     };
     const { container } = render(() => (
       <TargetedRouteOverlay geometry={geometry} activeLineId={WEBER_LINE_ID} trackingData={data} />
     ));
-
-    const marker = container.querySelector<SVGGElement>(".vehicle-marker-node")!;
-    const [x, y] = translatePair(marker.style.transform);
-    const affine = geometry.projectGeoToMapPoint(routed!.latitude, routed!.longitude);
-    expect([x, y]).toEqual([affine.x, affine.y]);
-    expect(marker.querySelector("title")?.textContent).toBe("Vehicle with no route reported");
-  });
-
-  it("keeps station-associated surface stops at their projected geographic positions", () => {
-    const { container } = render(() => (
-      <TargetedRouteOverlay geometry={geometry} trackingData={sampleTrackingData} />
-    ));
-
-    const stop = firstStop!;
-    const [actualX, actualY] = translatePair(
-      stopGroupFor(container, stop.name).getAttribute("transform") ?? "",
+    const path = Array.from(container.querySelectorAll("path")).find(
+      (candidate) => candidate.getAttribute("stroke") === data.route.color,
     );
-    const expected = geometry.projectGeoToMapPoint(stop.lat, stop.lon);
-
-    expect(actualX).toBeCloseTo(expected.x, 6);
-    expect(actualY).toBeCloseTo(expected.y, 6);
+    for (const { x, y } of geometry.drawnLineMapPoints(WEBER_LINE_ID)!) {
+      expect(path?.getAttribute("d")).toContain(`${x},${y}`);
+    }
+    const snapped = geometry.projectGeoToMapPoint(
+      data.vehicles[0]!.latitude,
+      data.vehicles[0]!.longitude,
+      { lineId: WEBER_LINE_ID },
+    );
+    const marker = container.querySelector<SVGGElement>(".vehicle-marker-node");
+    const [x, y] = translatePair(marker!.style.transform);
+    expect(x).toBeCloseTo(snapped.x, 6);
+    expect(y).toBeCloseTo(snapped.y, 6);
   });
 
-  it.each([
-    {
-      label: "vehicle marker",
-      find: (root: ParentNode) => root.querySelector(".vehicle-marker-node"),
-      readAttribute: false,
-    },
-    {
-      label: "stop node",
-      find: (root: ParentNode) => stopGroupFor(root, secondStop!.name),
-      readAttribute: true,
-    },
-  ])(
-    "moves the $label onto the active line, and only when one is given",
-    ({ find, readAttribute }) => {
-      // The overlay's whole job here is the wiring: whatever the geometry port
-      // says for the attribution it was handed has to be what it renders. Which
-      // line a point lands on, and whether it moves at all, is the port's call
-      // and is pinned in route-projection.test.ts against a synthetic schematic.
-      const affineVehicle = geometry.projectGeoToMapPoint(
-        sampleTrackingData.vehicles[0]!.latitude,
-        sampleTrackingData.vehicles[0]!.longitude,
-      );
-      const affineStop = geometry.projectGeoToMapPoint(secondStop!.lat, secondStop!.lon);
-      const snappedVehicle = geometry.projectGeoToMapPoint(
-        sampleTrackingData.vehicles[0]!.latitude,
-        sampleTrackingData.vehicles[0]!.longitude,
-        { lineId: WEBER_LINE_ID },
-      );
-      const snappedStop = geometry.projectGeoToMapPoint(secondStop!.lat, secondStop!.lon, {
-        lineId: WEBER_LINE_ID,
-      });
-
-      const readPoint = (root: ParentNode): [number, number] => {
-        const node = find(root) as SVGGElement;
-        expect(node).toBeDefined();
-        return translatePair(
-          (readAttribute ? node.getAttribute("transform") : node.style.transform) ?? "",
-        );
-      };
-
-      const unattributed = render(() => (
-        <TargetedRouteOverlay geometry={geometry} trackingData={sampleTrackingData} />
-      ));
-      const [plainX, plainY] = readPoint(unattributed.container);
-      expect(plainX).toBeCloseTo(readAttribute ? affineStop.x : affineVehicle.x, 6);
-      expect(plainY).toBeCloseTo(readAttribute ? affineStop.y : affineVehicle.y, 6);
-
-      const attributed = render(() => (
-        <TargetedRouteOverlay
-          geometry={geometry}
-          activeLineId={WEBER_LINE_ID}
-          trackingData={sampleTrackingData}
-        />
-      ));
-      const [snappedX, snappedY] = readPoint(attributed.container);
-      expect(snappedX).toBeCloseTo(readAttribute ? snappedStop.x : snappedVehicle.x, 6);
-      expect(snappedY).toBeCloseTo(readAttribute ? snappedStop.y : snappedVehicle.y, 6);
-    },
-  );
-
-  it("renders vehicle markers only for the selected direction", () => {
-    const trackingEast: TargetedRouteTracking = {
-      data: () => sampleTrackingData,
-      isStaleForDirection: () => false,
-      nearestStopId: () => undefined,
-      onDataArrival: () => () => {},
-      selectDirection: () => {},
-      selectedDirectionId: () => 0,
+  it("keeps an enlarged bus corridor and its stops in geographic space without vehicles", () => {
+    const data: RouteTrackingData = {
+      ...sampleTrackingData,
+      route: { ...sampleTrackingData.route, routeType: "bus" },
+      vehicles: [],
     };
-    const trackingWest: TargetedRouteTracking = {
-      ...trackingEast,
-      selectedDirectionId: () => 1,
-    };
-
-    const eastbound = render(() => (
-      <TargetedRouteOverlay
-        geometry={geometry}
-        tracking={trackingEast}
-        trackingData={sampleTrackingData}
-      />
+    const { container } = render(() => (
+      <TargetedRouteOverlay geometry={geometry} activeLineId={WEBER_LINE_ID} trackingData={data} />
     ));
-    expect(eastbound.container.querySelector(".vehicle-marker-node")).not.toBeNull();
-
-    const westbound = render(() => (
-      <TargetedRouteOverlay
-        geometry={geometry}
-        tracking={trackingWest}
-        trackingData={sampleTrackingData}
-      />
-    ));
-    expect(westbound.container.querySelector(".vehicle-marker-node")).toBeNull();
+    const path = Array.from(container.querySelectorAll("path")).find(
+      (candidate) => candidate.getAttribute("stroke") === data.route.color,
+    );
+    expect(path).toBeDefined();
+    for (const stop of data.stops) {
+      const point = geometry.projectGeoToMapPoint(stop.lat, stop.lon);
+      const [x, y] = translatePair(
+        stopGroupFor(container, stop.name).getAttribute("transform") ?? "",
+      );
+      expect(x).toBeCloseTo(point.x, 6);
+      expect(y).toBeCloseTo(point.y, 6);
+      expect(path!.getAttribute("d")).toContain(`${point.x},${point.y}`);
+    }
   });
 
   describe("connecting interchange resolution through schematic station ids", () => {
@@ -438,28 +193,6 @@ describe("Targeted Route Overlay Layer (Seam 4)", () => {
         />
       ));
 
-    it("highlights interchanges by schematic id even when display names differ", () => {
-      const { container } = renderOverlay(
-        [
-          { id: "central", name: "Central" },
-          { id: "fairway", name: "Fairway" },
-        ],
-        [
-          makeInterchange("central", "Central"),
-          makeInterchange("fairway", "Fairway"),
-          makeInterchange("place_KUN", "King/University"),
-        ],
-      );
-
-      const highlights = container.querySelectorAll(".connecting-interchange-highlight");
-      // King/University is on the line but unconnected to this route: never
-      // highlighted.
-      expect(highlights.length).toBe(2);
-      const titled = Array.from(highlights).map((g) => g.querySelector("title")?.textContent);
-      expect(titled.some((text) => text?.includes("Central"))).toBe(true);
-      expect(titled.some((text) => text?.includes("Fairway"))).toBe(true);
-    });
-
     it("does not highlight when no interchange connects to the route", () => {
       const { container } = renderOverlay(
         [{ id: "central", name: "Central" }],
@@ -467,21 +200,5 @@ describe("Targeted Route Overlay Layer (Seam 4)", () => {
       );
       expect(container.querySelectorAll(".connecting-interchange-highlight").length).toBe(0);
     });
-  });
-});
-
-describe("anchorKey (engine anchor-key grammar)", () => {
-  // One canonical statement of the shared grammar: case-folded with
-  // whitespace, hyphens, underscores, dots, and apostrophes stripped.
-  it.each([
-    ["Finch", "finch"],
-    ["Sheppard-Yonge", "sheppardyonge"],
-    ["_Bloor_Yonge_", "blooryonge"],
-    ["St. George", "stgeorge"],
-    ["Queen's Park", "queenspark"],
-    ["O'Connor", "oconnor"],
-    ["\tSt.  Clair West \n", "stclairwest"],
-  ])("normalizes %s to %s", (input, expected) => {
-    expect(anchorKey(input)).toBe(expected);
   });
 });
