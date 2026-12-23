@@ -838,10 +838,10 @@ Core uses synthetic vehicle/route identities and topology-based directions.
 Declare `format: "html"`, the public `/bustime/wireless/html` base URL and `timeZone` for a tenant
 that serves neither feed to riders. Core reads `eta.jsp` for selected stops only, by the same public
 stop codes. A departure with a vehicle number is live, and one marked `SCH` is left to the
-timetable. The day's last bus carries `(Last vehicle for route)` instead of either mark. It is left
-to the timetable too, but within 90 minutes it also marks the read partial, as it may be live. The
-page must name the stop that was asked for, and its clock must be within five minutes of the read,
-so a stuck page fails instead of showing old countdowns.
+timetable. The day's last bus says `(Last vehicle for route)` instead of `SCH`, or after its number
+once it is tracked, as in `(Vehicle 151 - Last vehicle for route)`. The page must name the stop that
+was asked for, and its clock must be within five minutes of the read, so a stuck page fails instead
+of showing old countdowns.
 
 The page prints route labels, so set `staticTopology.routeIdField` to `short_name`. It gives a
 destination but no direction, trip or vehicle position. Riders see the destination it prints.
