@@ -1440,6 +1440,35 @@
     ]
   },
   {
+    "id": "broome-county-transit-flixbus-us-bcjunction",
+    "endpoints": [
+      {
+        "agencyId": "broome-county-transit",
+        "stationName": "BC Junction",
+        "stationId": "bc-junction",
+        "feedStopIds": [
+          "2"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Binghamton",
+        "stationId": "binghamton"
+      }
+    ],
+    "badgeOffsets": {
+      "broome-county-transit": {
+        "dx": 71,
+        "dy": -44,
+        "layout": "vertical"
+      },
+      "flixbus-us": {
+        "dx": -76.6,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "cdta-flixbus-us-gatewayplaza",
     "endpoints": [
       {
