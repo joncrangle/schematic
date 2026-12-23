@@ -1,0 +1,186 @@
+{
+  "id": "lakeway-transit",
+  "name": "Lakeway Transit",
+  "shortName": "Lakeway Transit",
+  "serviceArea": "Morristown, Tennessee",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "tn"
+  },
+  "bounds": [
+    {
+      "minLat": 36.195,
+      "maxLat": 36.239,
+      "minLon": -83.337,
+      "maxLon": -83.255
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Lakeway Transit Hub",
+      "lat": 36.2026,
+      "lon": -83.3336
+    }
+  ],
+  "routeShortNames": {
+    "6040": "Blue",
+    "6041": "Green",
+    "6042": "Orange"
+  },
+  "popularSurfaceRoutes": ["6040", "6041", "6042"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Lakeway Transit (ETHRA); data via Passio Technologies",
+    "url": "https://www.lakewaytransit.com/",
+    "license": "Published for Lakeway Transit through Passio GO. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Lakeway Transit GTFS (Passio)",
+        "url": "https://passio3.com/ethra/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "lakeway-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F77B4",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/ethra/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/ethra/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/ethra/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.lakewaytransit.com/routes",
+      "noticeBlocks": {
+        "block": "[id^=\"comp-k79cl0x6\"]"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["6040", "6041", "6042"],
+    "rules": [
+      {
+        "priority": 650,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 640,
+        "match": {
+          "plainImpact": "harmless"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(no (bus )?service|not be in service|not in service|will not (run|operate)|not operating|not running|suspended)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closing|closures?|delays?|hours of operation|end(s)? (at )?\\d)"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ],
+    "closedHolidaysLabel": "Holidays"
+  }
+}

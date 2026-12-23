@@ -1,0 +1,742 @@
+{
+  "viewBoxWidth": 1360,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "6040",
+      "name": "Blue",
+      "color": "#1F77B4",
+      "points": [
+        {
+          "x": 150,
+          "y": 620
+        },
+        {
+          "x": 150,
+          "y": 386
+        },
+        {
+          "x": 710,
+          "y": 386
+        },
+        {
+          "x": 760,
+          "y": 336
+        },
+        {
+          "x": 760,
+          "y": 170
+        },
+        {
+          "x": 340,
+          "y": 170
+        },
+        {
+          "x": 300,
+          "y": 210
+        },
+        {
+          "x": 300,
+          "y": 620
+        },
+        {
+          "x": 150,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "6041",
+      "name": "Green",
+      "color": "#2CA02C",
+      "points": [
+        {
+          "x": 150,
+          "y": 620
+        },
+        {
+          "x": 290,
+          "y": 760
+        },
+        {
+          "x": 760,
+          "y": 760
+        },
+        {
+          "x": 820,
+          "y": 700
+        },
+        {
+          "x": 880,
+          "y": 700
+        },
+        {
+          "x": 820,
+          "y": 640
+        },
+        {
+          "x": 640,
+          "y": 640
+        },
+        {
+          "x": 480,
+          "y": 480
+        },
+        {
+          "x": 480,
+          "y": 560
+        },
+        {
+          "x": 420,
+          "y": 620
+        },
+        {
+          "x": 150,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "6042",
+      "name": "Orange",
+      "color": "#FF7F0E",
+      "points": [
+        {
+          "x": 150,
+          "y": 620
+        },
+        {
+          "x": 290,
+          "y": 480
+        },
+        {
+          "x": 480,
+          "y": 480
+        },
+        {
+          "x": 560,
+          "y": 400
+        },
+        {
+          "x": 1100,
+          "y": 400
+        },
+        {
+          "x": 1100,
+          "y": 480
+        },
+        {
+          "x": 1040,
+          "y": 540
+        },
+        {
+          "x": 230,
+          "y": 540
+        },
+        {
+          "x": 150,
+          "y": 620
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-hub",
+      "name": "Lakeway Transit Hub",
+      "x": 150,
+      "y": 620,
+      "lines": ["6040", "6041", "6042"],
+      "label": {
+        "x": 125,
+        "y": 620,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fairway",
+      "name": "Fairway Apartments",
+      "x": 150,
+      "y": 460,
+      "lines": ["6040"],
+      "label": {
+        "x": 125,
+        "y": 460,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "courthouse",
+      "name": "Courthouse",
+      "x": 430,
+      "y": 386,
+      "lines": ["6040"],
+      "label": {
+        "x": 430,
+        "y": 355,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tcac-depot",
+      "name": "TCAC Depot",
+      "x": 610,
+      "y": 393,
+      "lines": ["6040", "6042"],
+      "label": {
+        "x": 610,
+        "y": 360,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "east-main",
+      "name": "East Main at King",
+      "x": 700,
+      "y": 393,
+      "lines": ["6040", "6042"],
+      "label": {
+        "x": 700,
+        "y": 435,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "liberty-hill",
+      "name": "N Liberty Hill",
+      "x": 760,
+      "y": 260,
+      "lines": ["6040"],
+      "label": {
+        "x": 785,
+        "y": 260,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "crestmore",
+      "name": "Crestmore",
+      "x": 760,
+      "y": 170,
+      "lines": ["6040"],
+      "label": {
+        "x": 785,
+        "y": 160,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "terrace-view",
+      "name": "Terrace View",
+      "x": 550,
+      "y": 170,
+      "lines": ["6040"],
+      "label": {
+        "x": 550,
+        "y": 140,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "henry-manor",
+      "name": "Henry Manor",
+      "x": 300,
+      "y": 300,
+      "lines": ["6040"],
+      "label": {
+        "x": 325,
+        "y": 300,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walters-nfc",
+      "name": "Walters at NFC",
+      "x": 300,
+      "y": 620,
+      "lines": ["6040", "6041"],
+      "label": {
+        "x": 300,
+        "y": 655,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "s-economy",
+      "name": "S Economy",
+      "x": 360,
+      "y": 760,
+      "lines": ["6041"],
+      "label": {
+        "x": 360,
+        "y": 795,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lincoln",
+      "name": "Lincoln Ave",
+      "x": 600,
+      "y": 760,
+      "lines": ["6041"],
+      "label": {
+        "x": 600,
+        "y": 795,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gaston",
+      "name": "Gaston at Russell",
+      "x": 880,
+      "y": 700,
+      "lines": ["6041"],
+      "label": {
+        "x": 905,
+        "y": 700,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "inman",
+      "name": "Inman St",
+      "x": 720,
+      "y": 640,
+      "lines": ["6041"],
+      "label": {
+        "x": 720,
+        "y": 610,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "farmers-market",
+      "name": "Farmers Market",
+      "x": 540,
+      "y": 540,
+      "lines": ["6041", "6042"],
+      "label": {
+        "x": 565,
+        "y": 515,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "health-department",
+      "name": "Health Department",
+      "x": 480,
+      "y": 480,
+      "lines": ["6041", "6042"],
+      "label": {
+        "x": 464,
+        "y": 458,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "morningside",
+      "name": "Morningside",
+      "x": 870,
+      "y": 400,
+      "lines": ["6042"],
+      "label": {
+        "x": 870,
+        "y": 370,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walters-state",
+      "name": "Walters State",
+      "x": 990,
+      "y": 400,
+      "lines": ["6042"],
+      "label": {
+        "x": 990,
+        "y": 435,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "crockett-trace",
+      "name": "Crockett Trace",
+      "x": 1100,
+      "y": 400,
+      "lines": ["6042"],
+      "label": {
+        "x": 1100,
+        "y": 370,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "college-square",
+      "name": "College Square Mall",
+      "x": 1100,
+      "y": 475,
+      "lines": ["6042"],
+      "label": {
+        "x": 1125,
+        "y": 475,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "food-city-liberty",
+      "name": "Food City S Liberty Hill",
+      "x": 880,
+      "y": 540,
+      "lines": ["6042"],
+      "label": {
+        "x": 880,
+        "y": 575,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "va-clinic",
+      "name": "VA Clinic",
+      "x": 700,
+      "y": 540,
+      "lines": ["6042"],
+      "label": {
+        "x": 700,
+        "y": 575,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "6040": [
+      "transit-hub",
+      "fairway",
+      "courthouse",
+      "tcac-depot",
+      "east-main",
+      "liberty-hill",
+      "crestmore",
+      "terrace-view",
+      "henry-manor",
+      "walters-nfc"
+    ],
+    "6041": [
+      "transit-hub",
+      "s-economy",
+      "lincoln",
+      "gaston",
+      "inman",
+      "farmers-market",
+      "health-department",
+      "walters-nfc"
+    ],
+    "6042": [
+      "transit-hub",
+      "health-department",
+      "tcac-depot",
+      "east-main",
+      "morningside",
+      "walters-state",
+      "crockett-trace",
+      "college-square",
+      "food-city-liberty",
+      "va-clinic",
+      "farmers-market"
+    ]
+  },
+  "stationAliases": {
+    "id:159310": "transit-hub",
+    "id:159312": "fairway",
+    "id:159320": "courthouse",
+    "id:159323": "tcac-depot",
+    "id:159324": "east-main",
+    "id:159325": "liberty-hill",
+    "id:159328": "crestmore",
+    "id:159331": "terrace-view",
+    "id:159339": "henry-manor",
+    "id:159343": "walters-nfc",
+    "id:166622": "s-economy",
+    "id:159432": "lincoln",
+    "id:159388": "gaston",
+    "id:159394": "inman",
+    "id:159363": "farmers-market",
+    "id:159321": "health-department",
+    "id:159354": "morningside",
+    "id:159355": "morningside",
+    "id:159357": "walters-state",
+    "id:159358": "crockett-trace",
+    "id:159359": "college-square",
+    "id:160977": "food-city-liberty",
+    "id:159362": "va-clinic"
+  },
+  "badges": [
+    {
+      "line": "6040",
+      "num": "Blue",
+      "x": 450,
+      "y": 137,
+      "color": "#1F77B4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6041",
+      "num": "Green",
+      "x": 480,
+      "y": 793,
+      "color": "#2CA02C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6042",
+      "num": "Orange",
+      "x": 970,
+      "y": 575,
+      "color": "#FF7F0E",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1300,
+      "minY": 110,
+      "maxY": 820
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -83.3336,
+    "refLonEast": -83.2575,
+    "refXWest": 150,
+    "refXEast": 1100,
+    "refLatNorth": 36.2356,
+    "refLatSouth": 36.1976,
+    "refYNorth": 170,
+    "refYSouth": 760
+  },
+  "stationIndex": [
+    {
+      "id": "159359",
+      "schematicId": "college-square",
+      "name": "College Square Mall",
+      "lat": 36.219285207,
+      "lon": -83.261017955,
+      "lines": ["6042"],
+      "platformIds": ["159359"],
+      "departureRouteIds": ["6042"]
+    },
+    {
+      "id": "159320",
+      "schematicId": "courthouse",
+      "name": "Courthouse",
+      "lat": 36.212522825,
+      "lon": -83.298473135,
+      "lines": ["6040"],
+      "platformIds": ["159320"],
+      "departureRouteIds": ["6040"]
+    },
+    {
+      "id": "159328",
+      "schematicId": "crestmore",
+      "name": "Crestmore",
+      "lat": 36.235554752,
+      "lon": -83.28309582,
+      "lines": ["6040"],
+      "platformIds": ["159328"],
+      "departureRouteIds": ["6040"]
+    },
+    {
+      "id": "159358",
+      "schematicId": "crockett-trace",
+      "name": "Crockett Trace",
+      "lat": 36.21430972,
+      "lon": -83.25750627,
+      "lines": ["6042"],
+      "platformIds": ["159358"],
+      "departureRouteIds": ["6042"]
+    },
+    {
+      "id": "159324",
+      "schematicId": "east-main",
+      "name": "East Main at King",
+      "lat": 36.219184947,
+      "lon": -83.279431515,
+      "lines": ["6040", "6042"],
+      "platformIds": ["159324"],
+      "departureRouteIds": ["6040", "6042"]
+    },
+    {
+      "id": "159312",
+      "schematicId": "fairway",
+      "name": "Fairway Apartments",
+      "lat": 36.212408006,
+      "lon": -83.330772207,
+      "lines": ["6040"],
+      "platformIds": ["159312"],
+      "departureRouteIds": ["6040"]
+    },
+    {
+      "id": "159363",
+      "schematicId": "farmers-market",
+      "name": "Farmers Market",
+      "lat": 36.212089561,
+      "lon": -83.292958385,
+      "lines": ["6041", "6042"],
+      "platformIds": ["159363"],
+      "departureRouteIds": ["6041", "6042"]
+    },
+    {
+      "id": "160977",
+      "schematicId": "food-city-liberty",
+      "name": "Food City S Liberty Hill",
+      "lat": 36.217419765,
+      "lon": -83.280164971,
+      "lines": ["6042"],
+      "platformIds": ["160977"],
+      "departureRouteIds": ["6042"]
+    },
+    {
+      "id": "159388",
+      "schematicId": "gaston",
+      "name": "Gaston at Russell",
+      "lat": 36.210890431,
+      "lon": -83.270955873,
+      "lines": ["6041"],
+      "platformIds": ["159388"],
+      "departureRouteIds": ["6041"]
+    },
+    {
+      "id": "159321",
+      "schematicId": "health-department",
+      "name": "Health Department",
+      "lat": 36.211922784,
+      "lon": -83.29561815,
+      "lines": ["6041", "6042"],
+      "platformIds": ["159321"],
+      "departureRouteIds": ["6040", "6041", "6042"]
+    },
+    {
+      "id": "159339",
+      "schematicId": "henry-manor",
+      "name": "Henry Manor",
+      "lat": 36.215915686,
+      "lon": -83.29633619,
+      "lines": ["6040"],
+      "platformIds": ["159339"],
+      "departureRouteIds": ["6040"]
+    },
+    {
+      "id": "159394",
+      "schematicId": "inman",
+      "name": "Inman St",
+      "lat": 36.209738892,
+      "lon": -83.289363455,
+      "lines": ["6041"],
+      "platformIds": ["159394"],
+      "departureRouteIds": ["6041"]
+    },
+    {
+      "id": "159310",
+      "schematicId": "transit-hub",
+      "name": "Lakeway Transit Hub",
+      "lat": 36.202585189,
+      "lon": -83.333572832,
+      "lines": ["6040", "6041", "6042"],
+      "platformIds": ["159310"],
+      "departureRouteIds": ["6040", "6041", "6042"]
+    },
+    {
+      "id": "159432",
+      "schematicId": "lincoln",
+      "name": "Lincoln Ave",
+      "lat": 36.198771047,
+      "lon": -83.295941277,
+      "lines": ["6041"],
+      "platformIds": ["159432"],
+      "departureRouteIds": ["6041"]
+    },
+    {
+      "id": "morningside",
+      "schematicId": "morningside",
+      "name": "Morningside",
+      "lat": 36.220835746,
+      "lon": -83.269913975,
+      "lines": ["6042"],
+      "platformIds": ["159354", "159355"],
+      "departureRouteIds": ["6042"]
+    },
+    {
+      "id": "159325",
+      "schematicId": "liberty-hill",
+      "name": "N Liberty Hill",
+      "lat": 36.226233451,
+      "lon": -83.27747254,
+      "lines": ["6040"],
+      "platformIds": ["159325"],
+      "departureRouteIds": ["6040"]
+    },
+    {
+      "id": "166622",
+      "schematicId": "s-economy",
+      "name": "S Economy",
+      "lat": 36.200036134,
+      "lon": -83.318712769,
+      "lines": ["6041"],
+      "platformIds": ["166622"],
+      "departureRouteIds": ["6041"]
+    },
+    {
+      "id": "159323",
+      "schematicId": "tcac-depot",
+      "name": "TCAC Depot",
+      "lat": 36.216927753,
+      "lon": -83.284820566,
+      "lines": ["6040", "6042"],
+      "platformIds": ["159323"],
+      "departureRouteIds": ["6040", "6042"]
+    },
+    {
+      "id": "159331",
+      "schematicId": "terrace-view",
+      "name": "Terrace View",
+      "lat": 36.222939891,
+      "lon": -83.286199884,
+      "lines": ["6040"],
+      "platformIds": ["159331"],
+      "departureRouteIds": ["6040"]
+    },
+    {
+      "id": "159362",
+      "schematicId": "va-clinic",
+      "name": "VA Clinic",
+      "lat": 36.215148643,
+      "lon": -83.285568249,
+      "lines": ["6042"],
+      "platformIds": ["159362"],
+      "departureRouteIds": ["6042"]
+    },
+    {
+      "id": "159343",
+      "schematicId": "walters-nfc",
+      "name": "Walters at NFC",
+      "lat": 36.207590895,
+      "lon": -83.319702925,
+      "lines": ["6040", "6041"],
+      "platformIds": ["159343"],
+      "departureRouteIds": ["6040", "6041"]
+    },
+    {
+      "id": "159357",
+      "schematicId": "walters-state",
+      "name": "Walters State",
+      "lat": 36.214387371,
+      "lon": -83.260775552,
+      "lines": ["6042"],
+      "platformIds": ["159357"],
+      "departureRouteIds": ["6042"]
+    }
+  ]
+}
