@@ -343,6 +343,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | Yellowknife Transit | [City of Yellowknife / PassioGO](<https://www.yellowknife.ca/transit/routes-and-schedules>) | No explicit reuse terms were found for the published transit data. |
 | Yolobus | [Yolo County Transportation District (Yolobus)](<https://yolobus.com/gtfs/>) | Data provided by Yolo County Transportation District. No explicit reuse licence was found for the published GTFS and real-time feeds. |
 | York Region Transit | [York Region Transit Open Data](<https://www.yrt.ca/about-yrt/open-data/>) | YRT Open Data Licence Agreement |
+| Yuba-Sutter Transit | [Yuba-Sutter Transit (feeds published through Passio)](<https://www.yubasuttertransit.com/>) | No explicit data licence or terms of reuse were found. |
 
 Source links and licence labels are declared in each registered agency's `manifest.attribution`. Consult the linked source for its full terms.
 
