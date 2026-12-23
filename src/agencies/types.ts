@@ -582,6 +582,8 @@ const NoticeBlocksSchema = Schema.Struct({
   fragment: Schema.optional(Schema.Literal(true)),
   /** Moves notices published longer ago to the `notice-blocks-archive` category. */
   archiveAfterMinutes: Schema.optional(RssMaxAgeMinutesSchema),
+  /** Holds the date the page's one notice was posted, which its dates without a year follow. */
+  posted: Schema.optional(BlockSelectorSchema),
 });
 
 const FieldPathSchema = Schema.String.check(Schema.isPattern(/^\w+(?:\.\w+)*$/));

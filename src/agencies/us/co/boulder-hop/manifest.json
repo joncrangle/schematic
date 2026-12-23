@@ -97,6 +97,21 @@
       "coverage": "partial",
       "language": "en",
       "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://bouldercolorado.gov/services/hop-bus",
+      "format": "html",
+      "parser": "notice-blocks",
+      "noticeBlocks": {
+        "block": ".notification",
+        "wholePage": true
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "pollIntervalSeconds": 300
     }
   ],
   "alertInterpretation": {

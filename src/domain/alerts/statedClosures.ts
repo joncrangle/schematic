@@ -30,6 +30,7 @@ import {
   isEarlyDay,
   isLastTrips,
   isOperatingDetail,
+  listedHolidays,
   lossExcept,
   mayBeObserved,
   namesDay,
@@ -38,11 +39,13 @@ import {
   spanishClosedDay,
   splitListedLoss,
   standingList,
+  suspendedDays,
   withPlainDays,
   withoutBulletedLosses,
   withoutDayDetails,
   withoutDayLabels,
   withoutJoinedDays,
+  withoutWasteLines,
 } from "./closureWording";
 import { periodsForAlert } from "./periods";
 import { calendarCaption, DAY, readableDate } from "./publishedImpactPeriod";
@@ -160,6 +163,9 @@ function compile() {
     /** Offices that close along with the service add nothing to its loss. */
     closedOffices:
       /(?<=^there (?:will be|is) no (?:[\p{L}&'-]+ ){0,4}service),? and (?:(?:the|our) )?(?:[\p{L}&'-]+ ){0,3}offices? will (?:also )?be closed(?= on )/iu,
+    /** Offices that close beside a loss whose days come first. */
+    officesClosed:
+      /(?<=\bthere (?:will be|is) no (?:(?:bus|transit|public) ){0,2}service),? and (?:(?:all|our|the) )?administrative offices (?:are|will be) closed(?=[.!]?$)/iu,
     /** Offices alone, checked against the agency's own name, on days they give or none. */
     ownOffices: new RegExp(
       String.raw`^(?:(?:all|the|our|its) ){0,2}(?<owner>(?:[\p{L}&'-]+ ){0,8}?)${offices}(?: and (?:the |our )?${offices})? (?:will be|are) closed(?: on ${statedDay}(?: and (?:on )?${statedDay})?)?$`,
@@ -210,6 +216,16 @@ function compile() {
       String.raw`^(?<weekday>${WEEKDAY}),? (?:(?<month>\d{1,2})/(?<day>\d{1,2})/(?<year>\d{4}|\d{2})|(?<named>${calendarDay})):?$`,
       "iu",
     ),
+    /** A line with only a date, which heads its lines when the notice has more than one. */
+    bareDate: new RegExp(
+      String.raw`^(?<day>${MONTH}\.? \d{1,2}(?:st|nd|rd|th)?(?:, \d{4})?):?$`,
+      "iu",
+    ),
+    /** The whole of what a dated section says when nothing runs, with or without the offices. */
+    sectionLoss:
+      /^(?:(?:(?:all|our|the) )?(?:administrative )?offices? (?:is|are|will be) closed and )?there (?:is|will be) (?<loss>no (?:(?:bus|transit) )?service)$/iu,
+    sectionOffice:
+      /^(?:(?:all|our|the) )?(?:administrative )?offices? (?:(?:is|are|will be) )?closed(?: ?[-\u2013\u2014] ?(?:federal |state )?holiday)?$/iu,
     /** A line that heads the routes running, or not, on one day. */
     routesHeading: new RegExp(
       String.raw`^routes \((?:in|not)\)(?: in)? service on (?<weekday>${WEEKDAY}),? (?<named>${calendarDay})$`,
@@ -315,6 +331,24 @@ function namesAgency(words: string, agency: Agency): boolean {
 const isOwnName = (words: string, agency: Agency): boolean =>
   ownNames(agency).some((own) => own && normalizedName(own) === normalizedName(words));
 
+/** A title without any of `closureNames`, as "Shuttle Closure" says no more than "Closure". */
+function withoutClosureNames(title: string, { alertInterpretation }: Agency): string {
+  const names = alertInterpretation?.closureNames?.map((name) =>
+    escaped(name.replace(/^the /iu, "")),
+  );
+  return names
+    ? plain(
+        title.replace(
+          new RegExp(
+            String.raw`(?<![\p{L}\d])(?:the )?(?:${names.sort((a, b) => b.length - a.length).join("|")})(?![\p{L}\d])`,
+            "giu",
+          ),
+          " ",
+        ),
+      )
+    : title;
+}
+
 /** What a title says after the agency's own name. */
 function withoutOwnName(title: string, { name, shortName }: Agency): string {
   const own = [name, shortName].find((entry) => entry && key(title).startsWith(`${key(entry)} `));
@@ -391,13 +425,36 @@ function withoutStandingLists(text: string, agency: Agency, now: number): string
     .join("\n");
 }
 
+/** Gives each day on which the agency suspends all service its own sentence. */
+function withoutSuspendedDays(text: string, agency: Agency): string {
+  return text
+    .split(/\r?\n/u)
+    .flatMap((line) => {
+      if (!/\bsuspend/iu.test(line)) return [line];
+      return sentencesOf(line).flatMap((sentence) => {
+        const read = suspendedDays(sentence);
+        return read && isAgencyService(read.subject, agency) ? read.sentences : [sentence];
+      });
+    })
+    .join("\n");
+}
+
 /** Dates a list of the agency's closed holidays, whose title may only say what it lists. */
 function holidayClosures(title: string, text: string, agency: Agency, now: number) {
   const isTitleRead =
     /^(?:holiday )?(?:closures?|closings?)(?: for (?:the holidays|christmas(?: (?:and|&) new year'?s?)?))?$/iu.test(
       withoutOwnName(title, agency),
     );
-  const listed = isTitleRead ? closedHolidays(text, now, agency.jurisdiction?.country) : undefined;
+  const country = agency.jurisdiction?.country;
+  // A title that isn't the list's own first line may say which part of the service it is about.
+  const isOwnTitle =
+    isTitleRead ||
+    isHolidayLabel(title) ||
+    key(text).startsWith(key(title.replace(/\s*(?:\u2026|\.{3})$/u, ""))) ||
+    /\bthe following holidays:$/iu.test(title);
+  const listed =
+    (isTitleRead ? closedHolidays(text, now, country) : undefined) ??
+    (isOwnTitle ? listedHolidays(title, text, now, country) : undefined);
   return listed && isAgencyService(listed.subject, agency)
     ? listed.sentences.join("\n")
     : undefined;
@@ -740,6 +797,40 @@ function withoutDateHeadings(text: string, reference: number): string {
   return lines.join("\n");
 }
 
+/** Gives what stands under each bare date that date, in a notice laid out as one part per day. */
+function withoutBareDates(text: string, { alertInterpretation }: Agency): string {
+  const { bareDate, sectionLoss, sectionOffice } = compiled!;
+  const lines = text.split(/\r?\n/u).map(plain).filter(Boolean);
+  const headings = lines.map((line) => bareDate.exec(line)?.groups?.day);
+  const days = headings.filter((day) => day !== undefined);
+  // Dates in a row, or one alone, may be a list or when the notice was posted.
+  if (
+    days.length < 2 ||
+    new Set(days.map(key)).size !== days.length ||
+    headings.some((day, index) => day && (index + 1 === lines.length || headings[index + 1]))
+  )
+    return text;
+  const beside = alertInterpretation?.separateServices?.map((name) => `no ${key(name)} service`);
+  let day: string | undefined;
+  return lines
+    .flatMap((line, index) => {
+      if (headings[index]) {
+        day = headings[index]!.replace(".", "");
+        return [];
+      }
+      if (/^\[[^\]]*\]\([^)]*\)$/u.test(line)) return [line];
+      if (!day) return isHolidayLabel(line) ? [] : [line];
+      return sentencesOf(line).flatMap((sentence) => {
+        const bare = sentence.replace(/[.!]$/u, "");
+        const loss = sectionLoss.exec(bare)?.groups?.loss;
+        if (loss) return [`${loss.replace(/^n/u, "N")} on ${day}.`];
+        if (sectionOffice.test(bare) || beside?.includes(key(bare))) return [];
+        return [isBesideService(sentence) ? sentence : onDay(day!, sentence)];
+      });
+    })
+    .join("\n");
+}
+
 /** Stands for a list of last stops, so the full stops in its street names end no sentence. */
 const LAST_STOPS = "[last stops]";
 
@@ -850,6 +941,7 @@ function sentenceClosures(
       .replace(compiled!.dashedHoliday, "$<holiday>, ")
       .replace(compiled!.closedOffices, "")
       .replace(compiled!.closedCentre, "")
+      .replace(compiled!.officesClosed, "")
       .replace(compiled!.observance, "");
     const closed = readSentence(bare, reference, ["closed"]);
     const reading = typeof closed === "object" ? closed : readSentence(sentence, reference);
@@ -863,8 +955,12 @@ function sentenceClosures(
   const title = plain(alert.title);
   const calendar = closingCalendar(title, text) ?? holidayClosures(title, text, agency, now);
   const scheduled = compiled!.holidaySchedules.exec(title)?.groups?.subject;
+  const unnamedTitle = withoutClosureNames(title, agency);
   const isTitleRead =
     calendar !== undefined ||
+    (unnamedTitle !== title &&
+      (compiled!.plainTitle.test(unnamedTitle) ||
+        isHolidayLabel(unnamedTitle.replace(/\bclos(?:ed|ures?)\b/giu, "holiday")))) ||
     (scheduled !== undefined && namesAgency(scheduled, agency)) ||
     compiled!.plainTitle.test(title) ||
     // Some boards mark where they cut the text short to make the title.
@@ -888,7 +984,12 @@ function sentenceClosures(
                   withoutJoinedDays(
                     withServiceNames(
                       withoutStandingLists(
-                        withoutGreeting(calendar ?? text, agency),
+                        withoutSuspendedDays(
+                          withoutWasteLines(
+                            withoutBareDates(withoutGreeting(calendar ?? text, agency), agency),
+                          ),
+                          agency,
+                        ),
                         agency,
                         now,
                       ).replace(compiled!.clockStop, "m"),
