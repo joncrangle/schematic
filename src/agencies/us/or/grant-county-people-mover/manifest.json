@@ -1,0 +1,435 @@
+{
+  "id": "grant-county-people-mover",
+  "name": "Grant County People Mover",
+  "shortName": "People Mover",
+  "serviceArea": "John Day and Grant County, Oregon",
+  "brandColor": "#0F766E",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "or"
+  },
+  "bounds": [
+    {
+      "minLat": 44.375,
+      "maxLat": 44.433,
+      "minLon": -118.996,
+      "maxLon": -118.924
+    },
+    {
+      "minLat": 44.406,
+      "maxLat": 44.429,
+      "minLon": -119.125,
+      "maxLon": -119.077
+    },
+    {
+      "minLat": 44.444,
+      "maxLat": 44.473,
+      "minLon": -118.722,
+      "maxLon": -118.696
+    },
+    {
+      "minLat": 44.125,
+      "maxLat": 44.146,
+      "minLon": -118.983,
+      "maxLon": -118.962
+    },
+    {
+      "minLat": 43.585,
+      "maxLat": 43.599,
+      "minLon": -119.085,
+      "maxLon": -119.043
+    },
+    {
+      "minLat": 43.563,
+      "maxLat": 43.5825,
+      "minLon": -119.09,
+      "maxLon": -119.05
+    },
+    {
+      "minLat": 44.458,
+      "maxLat": 44.479,
+      "minLon": -119.546,
+      "maxLon": -119.525
+    },
+    {
+      "minLat": 44.556,
+      "maxLat": 44.573,
+      "minLon": -120.166,
+      "maxLon": -120.142
+    },
+    {
+      "minLat": 44.427,
+      "maxLat": 44.448,
+      "minLon": -118.195,
+      "maxLon": -118.174
+    },
+    {
+      "minLat": 44.313,
+      "maxLat": 44.334,
+      "minLon": -117.954,
+      "maxLon": -117.933
+    },
+    {
+      "minLat": 44.236,
+      "maxLat": 44.257,
+      "minLon": -117.529,
+      "maxLon": -117.508
+    },
+    {
+      "minLat": 44.172,
+      "maxLat": 44.193,
+      "minLon": -117.449,
+      "maxLon": -117.428
+    },
+    {
+      "minLat": 44.104,
+      "maxLat": 44.125,
+      "minLon": -117.376,
+      "maxLon": -117.354
+    },
+    {
+      "minLat": 44.014,
+      "maxLat": 44.037,
+      "minLon": -116.948,
+      "maxLon": -116.928
+    },
+    {
+      "minLat": 44.014,
+      "maxLat": 44.037,
+      "minLon": -116.987,
+      "maxLon": -116.956
+    },
+    {
+      "minLat": 44.704,
+      "maxLat": 44.725,
+      "minLon": -119.114,
+      "maxLon": -119.093
+    },
+    {
+      "minLat": 44.978,
+      "maxLat": 44.999,
+      "minLon": -118.958,
+      "maxLon": -118.937
+    },
+    {
+      "minLat": 45.124,
+      "maxLat": 45.145,
+      "minLon": -118.942,
+      "maxLon": -118.921
+    },
+    {
+      "minLat": 45.473,
+      "maxLat": 45.494,
+      "minLon": -118.844,
+      "maxLon": -118.823
+    },
+    {
+      "minLat": 45.655,
+      "maxLat": 45.705,
+      "minLon": -118.86,
+      "maxLon": -118.795
+    },
+    {
+      "minLat": 45.92,
+      "maxLat": 45.96,
+      "minLon": -118.41,
+      "maxLon": -118.37
+    }
+  ],
+  "focus": {
+    "lat": 44.4182,
+    "lon": -118.9511
+  },
+  "cityPresets": [
+    {
+      "name": "John Day",
+      "lat": 44.418148,
+      "lon": -118.951073
+    },
+    {
+      "name": "Prairie City",
+      "lat": 44.462242,
+      "lon": -118.711708
+    }
+  ],
+  "popularSurfaceRoutes": ["12495", "12494", "285", "1859", "1858", "14477"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Grant County Transportation District / The People Mover, Trillium and iTransitNW",
+    "url": "https://grantcountypeoplemover.com/",
+    "license": "Published by Grant County Transportation District through Trillium and iTransitNW. No explicit open-data licence or reuse terms were found for its GTFS and departure estimates.",
+    "licenseIsStatement": true
+  },
+  "routeShortNames": {
+    "12495": "JD/CC",
+    "12494": "PC/MV",
+    "285": "Bend",
+    "1859": "Walla Walla",
+    "1858": "Burns",
+    "14477": "Ontario"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Grant County People Mover GTFS",
+        "url": "https://oregon-gtfs.trilliumtransit.com/gtfs_data/peoplemover-or-us/peoplemover-or-us.zip",
+        "cacheFileName": "grant-county-people-mover-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0F766E",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "connexionz",
+        "format": "json",
+        "url": "https://itransitnw.com/rtt/public/api/transit",
+        "projectTag": 4,
+        "timeZone": "America/Los_Angeles",
+        "routeNames": {
+          "101": "JD/CC Loop",
+          "102": "PC/MV Route",
+          "103": "Bend Route",
+          "104": "Pendleton/Walla Walla Route",
+          "105": "Burns Route",
+          "107": "Ontario Route"
+        },
+        "routeIds": {
+          "101": "12495",
+          "102": "12494",
+          "103": "285",
+          "104": "1859",
+          "105": "1858",
+          "107": "14477"
+        },
+        "stopTags": {
+          "10023": "483",
+          "10024": "430",
+          "10026": "512",
+          "10031": "516",
+          "10032": "518",
+          "28773": "513",
+          "781591": "492",
+          "781592": "499",
+          "781593": "498",
+          "781595": "496",
+          "781596": "519",
+          "781597": "530",
+          "781598": "520",
+          "781600": "523",
+          "781602": "647",
+          "781603": "93",
+          "781605": "519",
+          "2505180": "517",
+          "2506704": "476",
+          "2506705": "480",
+          "2506706": "477",
+          "2506707": "479",
+          "2506708": "478",
+          "2506709": "484",
+          "2506710": "485",
+          "2506711": "486",
+          "2506712": "487",
+          "2506713": "488",
+          "2506714": "489",
+          "2506715": "490",
+          "2506716": "483",
+          "2506717": "481",
+          "2506718": "437",
+          "2506720": "439",
+          "2506721": "439",
+          "2506722": "440",
+          "2506723": "441",
+          "2506724": "447",
+          "2506725": "442",
+          "2506726": "445",
+          "2506727": "446",
+          "2506728": "491",
+          "2506729": "493",
+          "2506730": "495",
+          "2506731": "442",
+          "2506732": "448",
+          "2506733": "431",
+          "2506734": "432",
+          "2506735": "433",
+          "2506736": "434",
+          "2506746": "435",
+          "2506747": "436",
+          "2506748": "449",
+          "2506749": "450",
+          "2506750": "451",
+          "2506751": "453",
+          "2506752": "454",
+          "2506753": "455",
+          "2506754": "456",
+          "2506755": "457",
+          "2506756": "458",
+          "2506757": "459",
+          "2506758": "460",
+          "2506759": "461",
+          "2506760": "462",
+          "2506761": "463",
+          "2506762": "464",
+          "2506763": "465",
+          "2506764": "466",
+          "2506765": "467",
+          "2506766": "468",
+          "2506767": "469",
+          "2506768": "470",
+          "2506769": "471",
+          "2506770": "472",
+          "2506771": "473",
+          "2506772": "474",
+          "2506773": "475",
+          "2506774": "482",
+          "2506775": "430",
+          "2506776": "452",
+          "2562272": "510",
+          "2562273": "509",
+          "2562301": "503",
+          "2562303": "508",
+          "2562304": "507",
+          "2562305": "529",
+          "2562306": "506",
+          "2562307": "504",
+          "2562308": "505",
+          "2562310": "529",
+          "2562311": "507",
+          "2562312": "509",
+          "2576322": "521",
+          "2618113": "515"
+        },
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "url": "https://itransitnw.com/rtt/public/api/transit/ServiceAlert",
+      "parser": "connexionz-service-alerts",
+      "projectTag": 4,
+      "language": "en",
+      "pollIntervalSeconds": 180
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://grantcountypeoplemover.com/",
+      "format": "html",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "requestTimeoutMs": 8000,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900,
+      "noticeBlocks": {
+        "block": ".border-red-500"
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "wholeServiceStopTimezone": "America/Los_Angeles",
+    "lineIds": ["12495", "12494", "285", "1859", "1858", "14477"],
+    "routeNames": {
+      "12495": ["JD/CC Loop", "John Day/Canyon City Loop"],
+      "12494": ["PC/MV Route", "Prairie City/Mount Vernon Route"],
+      "285": ["Bend Route"],
+      "1859": ["Walla Walla Route"],
+      "1858": ["Burns Route"],
+      "14477": ["Ontario Route"]
+    },
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "We may be closed on the following holidays: New Year’s Day – January 1st Memorial Day – Last Monday in May Independence Day – July 4th Labor Day – First Monday in September Thanksgiving Day – 4th Thursday in November Christmas Day – December 25th",
+        "url": "https://grantcountypeoplemover.com/People-Mover-Ride-Guide-2026.pdf"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "We may be closed on the following holidays: New Year’s Day – January 1st Memorial Day – Last Monday in May Independence Day – July 4th Labor Day – First Monday in September Thanksgiving Day – 4th Thursday in November Christmas Day – December 25th",
+        "url": "https://grantcountypeoplemover.com/People-Mover-Ride-Guide-2026.pdf"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus )?service\\b",
+            "\\bwill not (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 400,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|deviat\\w*|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|moved|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "DETOUR"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 5,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 5,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "connexionz-service-alerts"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
