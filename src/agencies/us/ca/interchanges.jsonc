@@ -2246,7 +2246,7 @@
     ]
   },
   {
-    "id": "foothill-transit-montebello-bus-lines-calstatela",
+    "id": "foothill-transit-montebello-bus-lines-monterey-park-spirit-bus-calstatela",
     "endpoints": [
       {
         "agencyId": "foothill-transit",
@@ -2262,8 +2262,27 @@
         "agencyId": "montebello-bus-lines",
         "stationName": "Cal State LA",
         "stationId": "cal-state-la"
+      },
+      {
+        "agencyId": "monterey-park-spirit-bus",
+        "stationName": "Cal State LA",
+        "stationId": "csula",
+        "feedStopIds": [
+          "132740",
+          "158943"
+        ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "montebello-bus-lines": {
+        "dx": -76.6,
+        "dy": 0
+      },
+      "monterey-park-spirit-bus": {
+        "dx": -49.65,
+        "dy": 0
+      }
+    }
   },
   {
     "id": "foothill-transit-montebello-bus-lines-norwalk-transit-system-ca-beverlynorwalk",
@@ -3283,6 +3302,161 @@
         "dy": 28
       }
     }
+  },
+  {
+    "id": "montebello-bus-lines-monterey-park-spirit-bus-atlanticcesarchavez",
+    "endpoints": [
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Atlantic & Cesar Chavez",
+        "stationId": "atlantic-and-cesar-chavez",
+        "feedStopIds": [
+          "1001",
+          "1003",
+          "10130",
+          "10131",
+          "10132",
+          "10167"
+        ]
+      },
+      {
+        "agencyId": "monterey-park-spirit-bus",
+        "stationName": "ELAC Transit Center",
+        "stationId": "elac",
+        "feedStopIds": [
+          "132635",
+          "132641",
+          "132748",
+          "133930",
+          "195055",
+          "195066"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "monterey-park-spirit-bus": {
+        "dx": 51.65,
+        "dy": -28
+      },
+      "montebello-bus-lines": {
+        "dx": -76.6,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "montebello-bus-lines-monterey-park-spirit-bus-garfieldgarvey-01dd5e2da2d7",
+    "endpoints": [
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Garfield & Garvey",
+        "stationId": "garfield-and-garvey"
+      },
+      {
+        "agencyId": "monterey-park-spirit-bus",
+        "stationName": "E Hellman Avenue and N Garfield Avenue",
+        "feedStopIds": [
+          "132695"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "montebello-bus-lines-monterey-park-spirit-bus-garfieldgarvey-7a3a05eec061",
+    "endpoints": [
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Garfield & Garvey",
+        "stationId": "garfield-and-garvey"
+      },
+      {
+        "agencyId": "monterey-park-spirit-bus",
+        "stationName": "N Garfield Avenue and E Emerson Avenue",
+        "feedStopIds": [
+          "132670",
+          "132690",
+          "194722"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "montebello-bus-lines-monterey-park-spirit-bus-garfieldgarvey-8cff4c7111c1",
+    "endpoints": [
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Garfield & Garvey",
+        "stationId": "garfield-and-garvey",
+        "feedStopIds": [
+          "3042",
+          "3044",
+          "3048",
+          "3050",
+          "3079",
+          "3081",
+          "3085",
+          "3087"
+        ]
+      },
+      {
+        "agencyId": "monterey-park-spirit-bus",
+        "stationName": "City Hall",
+        "stationId": "city-hall",
+        "feedStopIds": [
+          "132742",
+          "132744",
+          "194723",
+          "195072"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "monterey-park-spirit-bus": {
+        "dx": -51.65,
+        "dy": -28
+      },
+      "montebello-bus-lines": {
+        "dx": -76.6,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "montebello-bus-lines-monterey-park-spirit-bus-riggingarfield-34b842f55ed2",
+    "endpoints": [
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Garfield/Riggin",
+        "feedStopIds": [
+          "3062",
+          "3064",
+          "3065",
+          "3067"
+        ]
+      },
+      {
+        "agencyId": "monterey-park-spirit-bus",
+        "stationName": "Riggin / Garfield",
+        "stationId": "riggin-garfield"
+      }
+    ]
+  },
+  {
+    "id": "montebello-bus-lines-monterey-park-spirit-bus-riggingarfield-df1f88b12201",
+    "endpoints": [
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Garfield/Fernfield",
+        "feedStopIds": [
+          "3066"
+        ]
+      },
+      {
+        "agencyId": "monterey-park-spirit-bus",
+        "stationName": "Riggin / Garfield",
+        "stationId": "riggin-garfield"
+      }
+    ]
   },
   {
     "id": "montebello-bus-lines-norwalk-transit-system-ca-adelfasantagertrudes",

@@ -1,0 +1,114 @@
+{
+  "id": "monterey-park-spirit-bus",
+  "name": "Monterey Park Spirit Bus",
+  "shortName": "Spirit Bus",
+  "serviceArea": "Monterey Park, California",
+  "brandColor": "#1B4F8A",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": { "country": "us", "region": "ca" },
+  "bounds": [{ "minLat": 34.034, "maxLat": 34.072, "minLon": -118.17, "maxLon": -118.108 }],
+  "cityPresets": [{ "name": "City Hall (Ramona and Newmark)", "lat": 34.05982, "lon": -118.12546 }],
+  "routeShortNames": { "4556": "1", "4557": "2", "4558": "3", "4560": "5" },
+  "popularSurfaceRoutes": ["4556", "4557", "4558", "4560"],
+  "modes": ["bus"],
+  "stationService": { "routeType": "bus" },
+  "attribution": {
+    "name": "City of Monterey Park Spirit Bus (feeds published through Passio)",
+    "url": "https://www.montereypark.ca.gov/549/Spirit-Bus",
+    "license": "Published for Monterey Park Spirit Bus through Passio GO. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Monterey Park Spirit Bus GTFS (Passio)",
+        "url": "https://passio3.com/montereyp/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "monterey-park-spirit-bus-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1B4F8A",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/montereyp/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/montereyp/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/montereyp/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.montereypark.ca.gov/AlertCenter.aspx",
+      "noticeBlocks": { "block": ".on", "detailPages": true },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "lineIds": ["1", "2", "3", "5"],
+    "separateServices": ["MPK Transit Express"],
+    "routeLineMap": { "4556": "1", "4557": "2", "4558": "3", "4560": "5" },
+    "rules": [
+      {
+        "priority": 650,
+        "match": { "sourceField": "closedDaysRead", "sourceValue": true },
+        "result": { "kind": "information", "severity": "normal" }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(no (bus )?service|not be in service|not in service|will not (run|operate)|not operating|not running|suspended)\\b"
+          ]
+        },
+        "result": { "kind": "suspension", "severity": "severe" }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|delays?)\\b"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
+        "priority": 100,
+        "match": { "effects": ["UNKNOWN_EFFECT"] },
+        "result": { "kind": "delay", "severity": "degraded" }
+      }
+    ]
+  }
+}
