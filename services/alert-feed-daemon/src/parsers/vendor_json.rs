@@ -343,6 +343,9 @@ pub fn normalize(payload: Value, parser: &str) -> Result<Value, io::Error> {
     if parser == "opentripplanner-subway-alerts" {
         return super::opentripplanner_alerts::normalize(&payload);
     }
+    if parser == "peak-transit-notices" {
+        return super::peak_transit_notices::normalize(&payload);
+    }
     if parser == "bustime-service-bulletins" {
         return super::bustime_service_bulletins::normalize(&payload);
     }
