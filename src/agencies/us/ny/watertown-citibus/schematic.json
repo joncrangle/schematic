@@ -1,0 +1,795 @@
+{
+  "viewBoxWidth": 1140,
+  "viewBoxHeight": 860,
+  "lines": [
+    {
+      "id": "A-1",
+      "name": "A-1 State Street - E. Main Street",
+      "color": "#1F77B4",
+      "points": [
+        {
+          "x": 640,
+          "y": 430
+        },
+        {
+          "x": 720,
+          "y": 430
+        },
+        {
+          "x": 800,
+          "y": 510
+        },
+        {
+          "x": 960,
+          "y": 510
+        },
+        {
+          "x": 1040,
+          "y": 430
+        },
+        {
+          "x": 960,
+          "y": 350
+        },
+        {
+          "x": 800,
+          "y": 350
+        },
+        {
+          "x": 720,
+          "y": 430
+        },
+        {
+          "x": 640,
+          "y": 430
+        }
+      ]
+    },
+    {
+      "id": "A-2",
+      "name": "A-2 Washington Street",
+      "color": "#E377C2",
+      "points": [
+        {
+          "x": 640,
+          "y": 430
+        },
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 560,
+          "y": 600
+        },
+        {
+          "x": 560,
+          "y": 660
+        },
+        {
+          "x": 640,
+          "y": 740
+        },
+        {
+          "x": 700,
+          "y": 680
+        },
+        {
+          "x": 700,
+          "y": 490
+        },
+        {
+          "x": 640,
+          "y": 430
+        }
+      ]
+    },
+    {
+      "id": "B-1",
+      "name": "B-1 Arsenal Street - Mall",
+      "color": "#D62728",
+      "points": [
+        {
+          "x": 640,
+          "y": 430
+        },
+        {
+          "x": 180,
+          "y": 430
+        },
+        {
+          "x": 100,
+          "y": 510
+        },
+        {
+          "x": 220,
+          "y": 510
+        },
+        {
+          "x": 300,
+          "y": 430
+        },
+        {
+          "x": 640,
+          "y": 430
+        }
+      ]
+    },
+    {
+      "id": "C-1",
+      "name": "C-1 Northside Loop",
+      "color": "#98DF8A",
+      "points": [
+        {
+          "x": 640,
+          "y": 430
+        },
+        {
+          "x": 720,
+          "y": 350
+        },
+        {
+          "x": 720,
+          "y": 200
+        },
+        {
+          "x": 660,
+          "y": 140
+        },
+        {
+          "x": 580,
+          "y": 140
+        },
+        {
+          "x": 580,
+          "y": 200
+        },
+        {
+          "x": 640,
+          "y": 260
+        },
+        {
+          "x": 640,
+          "y": 430
+        }
+      ]
+    },
+    {
+      "id": "C-2",
+      "name": "C-2 Coffeen Street - JCC",
+      "color": "#6B6ECF",
+      "points": [
+        {
+          "x": 640,
+          "y": 430
+        },
+        {
+          "x": 480,
+          "y": 270
+        },
+        {
+          "x": 400,
+          "y": 190
+        },
+        {
+          "x": 300,
+          "y": 190
+        },
+        {
+          "x": 300,
+          "y": 270
+        },
+        {
+          "x": 480,
+          "y": 270
+        },
+        {
+          "x": 640,
+          "y": 430
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transfer-station",
+      "name": "CitiBus Transfer Station",
+      "x": 640,
+      "y": 430,
+      "lines": ["A-1", "A-2", "B-1", "C-1", "C-2"],
+      "label": {
+        "x": 626,
+        "y": 458,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "franklin-st",
+      "name": "Franklin St",
+      "x": 720,
+      "y": 430,
+      "lines": ["A-1"],
+      "label": {
+        "x": 716,
+        "y": 408,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "northland-plaza",
+      "name": "Northland Plaza",
+      "x": 960,
+      "y": 510,
+      "lines": ["A-1"],
+      "label": {
+        "x": 960,
+        "y": 544,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "huntington-heights",
+      "name": "Huntington Heights",
+      "x": 960,
+      "y": 350,
+      "lines": ["A-1"],
+      "label": {
+        "x": 960,
+        "y": 324,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "midtown-towers",
+      "name": "Midtown Towers",
+      "x": 870,
+      "y": 350,
+      "lines": ["A-1"],
+      "label": {
+        "x": 870,
+        "y": 384,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "skyline",
+      "name": "Skyline",
+      "x": 800,
+      "y": 350,
+      "lines": ["A-1"],
+      "label": {
+        "x": 800,
+        "y": 324,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "samaritan-medical-center",
+      "name": "Samaritan Medical Center",
+      "x": 640,
+      "y": 520,
+      "lines": ["A-2"],
+      "label": {
+        "x": 620,
+        "y": 524,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "maple-courts",
+      "name": "Maple Courts",
+      "x": 560,
+      "y": 620,
+      "lines": ["A-2"],
+      "label": {
+        "x": 536,
+        "y": 626,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "samaritan-medical-plaza",
+      "name": "Samaritan Medical Plaza",
+      "x": 640,
+      "y": 740,
+      "lines": ["A-2"],
+      "label": {
+        "x": 640,
+        "y": 776,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "franklin-winslow",
+      "name": "Franklin & Winslow",
+      "x": 700,
+      "y": 600,
+      "lines": ["A-2"],
+      "label": {
+        "x": 724,
+        "y": 606,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "arsenal-commerce",
+      "name": "Arsenal & Commerce Park",
+      "x": 440,
+      "y": 430,
+      "lines": ["B-1"],
+      "label": {
+        "x": 440,
+        "y": 404,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "salmon-run-mall",
+      "name": "Salmon Run Mall",
+      "x": 300,
+      "y": 430,
+      "lines": ["B-1"],
+      "label": {
+        "x": 300,
+        "y": 404,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 180,
+      "y": 430,
+      "lines": ["B-1"],
+      "label": {
+        "x": 180,
+        "y": 404,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "target",
+      "name": "Target",
+      "x": 100,
+      "y": 510,
+      "lines": ["B-1"],
+      "label": {
+        "x": 100,
+        "y": 544,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "price-chopper",
+      "name": "Price Chopper",
+      "x": 220,
+      "y": 510,
+      "lines": ["B-1"],
+      "label": {
+        "x": 220,
+        "y": 544,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "factory-st",
+      "name": "Factory Street",
+      "x": 720,
+      "y": 290,
+      "lines": ["C-1"],
+      "label": {
+        "x": 744,
+        "y": 296,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "starwood",
+      "name": "Starwood Apartments",
+      "x": 720,
+      "y": 200,
+      "lines": ["C-1"],
+      "label": {
+        "x": 744,
+        "y": 196,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "seaway-plaza",
+      "name": "Seaway Plaza",
+      "x": 660,
+      "y": 140,
+      "lines": ["C-1"],
+      "label": {
+        "x": 660,
+        "y": 114,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kelsey-creek",
+      "name": "Kelsey Creek",
+      "x": 580,
+      "y": 140,
+      "lines": ["C-1"],
+      "label": {
+        "x": 556,
+        "y": 146,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "coffeen-vanduzee",
+      "name": "Coffeen & Vanduzee",
+      "x": 530,
+      "y": 320,
+      "lines": ["C-2"],
+      "label": {
+        "x": 506,
+        "y": 336,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "jcc",
+      "name": "Jefferson Community College",
+      "x": 400,
+      "y": 190,
+      "lines": ["C-2"],
+      "label": {
+        "x": 400,
+        "y": 164,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "stateway-plaza",
+      "name": "Stateway Plaza",
+      "x": 300,
+      "y": 270,
+      "lines": ["C-2"],
+      "label": {
+        "x": 300,
+        "y": 304,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "A-1": [
+      "transfer-station",
+      "franklin-st",
+      "northland-plaza",
+      "huntington-heights",
+      "midtown-towers",
+      "skyline"
+    ],
+    "A-2": [
+      "transfer-station",
+      "samaritan-medical-center",
+      "maple-courts",
+      "samaritan-medical-plaza",
+      "franklin-winslow"
+    ],
+    "B-1": [
+      "transfer-station",
+      "arsenal-commerce",
+      "salmon-run-mall",
+      "walmart",
+      "target",
+      "price-chopper"
+    ],
+    "C-1": ["transfer-station", "factory-st", "starwood", "seaway-plaza", "kelsey-creek"],
+    "C-2": ["transfer-station", "coffeen-vanduzee", "jcc", "stateway-plaza"]
+  },
+  "stationAliases": {
+    "id:135930": "transfer-station",
+    "id:135935": "transfer-station",
+    "id:218073": "franklin-st",
+    "id:135931": "northland-plaza",
+    "id:135932": "huntington-heights",
+    "id:135933": "midtown-towers",
+    "id:135934": "skyline",
+    "id:141653": "samaritan-medical-center",
+    "id:138427": "maple-courts",
+    "id:138430": "samaritan-medical-plaza",
+    "id:138431": "franklin-winslow",
+    "id:218060": "arsenal-commerce",
+    "id:140233": "salmon-run-mall",
+    "id:140234": "walmart",
+    "id:140235": "target",
+    "id:140237": "price-chopper",
+    "id:140228": "factory-st",
+    "id:218113": "starwood",
+    "id:140225": "seaway-plaza",
+    "id:140227": "kelsey-creek",
+    "id:140229": "coffeen-vanduzee",
+    "id:140230": "jcc",
+    "id:140231": "stateway-plaza"
+  },
+  "badges": [
+    {
+      "line": "A-1",
+      "num": "A-1",
+      "x": 1000,
+      "y": 470,
+      "color": "#1F77B4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "A-2",
+      "num": "A-2",
+      "x": 600,
+      "y": 700,
+      "color": "#E377C2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "B-1",
+      "num": "B-1",
+      "x": 380,
+      "y": 470,
+      "color": "#D62728",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "C-1",
+      "num": "C-1",
+      "x": 690,
+      "y": 310,
+      "color": "#98DF8A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "C-2",
+      "num": "C-2",
+      "x": 420,
+      "y": 270,
+      "color": "#6B6ECF",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1120,
+      "minY": 80,
+      "maxY": 800
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -75.962,
+    "refLonEast": -75.877,
+    "refXWest": 100,
+    "refXEast": 1040,
+    "refLatNorth": 43.995,
+    "refLatSouth": 43.95,
+    "refYNorth": 140,
+    "refYSouth": 740
+  },
+  "stationIndex": [
+    {
+      "id": "218060",
+      "schematicId": "arsenal-commerce",
+      "name": "Arsenal & Commerce Park",
+      "lat": 43.977022641,
+      "lon": -75.939339714,
+      "lines": ["B-1"],
+      "platformIds": ["218060"],
+      "departureRouteIds": ["5092"]
+    },
+    {
+      "id": "transfer-station",
+      "schematicId": "transfer-station",
+      "name": "CitiBus Transfer Station",
+      "lat": 43.974933421,
+      "lon": -75.911692464,
+      "lines": ["A-1", "A-2", "B-1", "C-1", "C-2"],
+      "platformIds": ["135930", "135935"],
+      "departureRouteIds": ["5090", "5091", "5092", "5093", "5094"]
+    },
+    {
+      "id": "140229",
+      "schematicId": "coffeen-vanduzee",
+      "name": "Coffeen & Vanduzee",
+      "lat": 43.982631611,
+      "lon": -75.925819588,
+      "lines": ["C-2"],
+      "platformIds": ["140229"],
+      "departureRouteIds": ["5094"]
+    },
+    {
+      "id": "140228",
+      "schematicId": "factory-st",
+      "name": "Factory Street",
+      "lat": 43.977331415,
+      "lon": -75.901257316,
+      "lines": ["C-1"],
+      "platformIds": ["140228"],
+      "departureRouteIds": ["5093"]
+    },
+    {
+      "id": "138431",
+      "schematicId": "franklin-winslow",
+      "name": "Franklin & Winslow",
+      "lat": 43.968688544,
+      "lon": -75.90244118,
+      "lines": ["A-2"],
+      "platformIds": ["138431"],
+      "departureRouteIds": ["5091"]
+    },
+    {
+      "id": "218073",
+      "schematicId": "franklin-st",
+      "name": "Franklin St",
+      "lat": 43.97204572,
+      "lon": -75.906950318,
+      "lines": ["A-1"],
+      "platformIds": ["218073"],
+      "departureRouteIds": ["5090"]
+    },
+    {
+      "id": "135932",
+      "schematicId": "huntington-heights",
+      "name": "Huntington Heights",
+      "lat": 43.977296875,
+      "lon": -75.880614507,
+      "lines": ["A-1"],
+      "platformIds": ["135932"],
+      "departureRouteIds": ["5090"]
+    },
+    {
+      "id": "140230",
+      "schematicId": "jcc",
+      "name": "Jefferson Community College",
+      "lat": 43.992765412,
+      "lon": -75.933992775,
+      "lines": ["C-2"],
+      "platformIds": ["140230"],
+      "departureRouteIds": ["5094"]
+    },
+    {
+      "id": "140227",
+      "schematicId": "kelsey-creek",
+      "name": "Kelsey Creek",
+      "lat": 43.992660254,
+      "lon": -75.923606933,
+      "lines": ["C-1"],
+      "platformIds": ["140227"],
+      "departureRouteIds": ["5093"]
+    },
+    {
+      "id": "138427",
+      "schematicId": "maple-courts",
+      "name": "Maple Courts",
+      "lat": 43.964017856,
+      "lon": -75.933329699,
+      "lines": ["A-2"],
+      "platformIds": ["138427"],
+      "departureRouteIds": ["5091"]
+    },
+    {
+      "id": "135933",
+      "schematicId": "midtown-towers",
+      "name": "Midtown Towers",
+      "lat": 43.973954277,
+      "lon": -75.903717296,
+      "lines": ["A-1"],
+      "platformIds": ["135933"],
+      "departureRouteIds": ["5090"]
+    },
+    {
+      "id": "135931",
+      "schematicId": "northland-plaza",
+      "name": "Northland Plaza",
+      "lat": 43.967560762,
+      "lon": -75.876931739,
+      "lines": ["A-1"],
+      "platformIds": ["135931"],
+      "departureRouteIds": ["5090"]
+    },
+    {
+      "id": "140237",
+      "schematicId": "price-chopper",
+      "name": "Price Chopper",
+      "lat": 43.974696594,
+      "lon": -75.945067854,
+      "lines": ["B-1"],
+      "platformIds": ["140237"],
+      "departureRouteIds": ["5092"]
+    },
+    {
+      "id": "140233",
+      "schematicId": "salmon-run-mall",
+      "name": "Salmon Run Mall",
+      "lat": 43.977107577,
+      "lon": -75.953091125,
+      "lines": ["B-1"],
+      "platformIds": ["140233"],
+      "departureRouteIds": ["5092"]
+    },
+    {
+      "id": "141653",
+      "schematicId": "samaritan-medical-center",
+      "name": "Samaritan Medical Center",
+      "lat": 43.966069832,
+      "lon": -75.914039193,
+      "lines": ["A-2"],
+      "platformIds": ["141653"],
+      "departureRouteIds": ["5091"]
+    },
+    {
+      "id": "138430",
+      "schematicId": "samaritan-medical-plaza",
+      "name": "Samaritan Medical Plaza",
+      "lat": 43.950830414,
+      "lon": -75.91265084,
+      "lines": ["A-2"],
+      "platformIds": ["138430"],
+      "departureRouteIds": ["5091"]
+    },
+    {
+      "id": "140225",
+      "schematicId": "seaway-plaza",
+      "name": "Seaway Plaza",
+      "lat": 43.994608717,
+      "lon": -75.900721466,
+      "lines": ["C-1"],
+      "platformIds": ["140225"],
+      "departureRouteIds": ["5093"]
+    },
+    {
+      "id": "135934",
+      "schematicId": "skyline",
+      "name": "Skyline",
+      "lat": 43.979141931,
+      "lon": -75.905852322,
+      "lines": ["A-1"],
+      "platformIds": ["135934"],
+      "departureRouteIds": ["5090"]
+    },
+    {
+      "id": "218113",
+      "schematicId": "starwood",
+      "name": "Starwood Apartments",
+      "lat": 43.989499483,
+      "lon": -75.896615986,
+      "lines": ["C-1"],
+      "platformIds": ["218113"],
+      "departureRouteIds": ["5093"]
+    },
+    {
+      "id": "140231",
+      "schematicId": "stateway-plaza",
+      "name": "Stateway Plaza",
+      "lat": 43.979040804,
+      "lon": -75.943650723,
+      "lines": ["C-2"],
+      "platformIds": ["140231"],
+      "departureRouteIds": ["5094"]
+    },
+    {
+      "id": "140235",
+      "schematicId": "target",
+      "name": "Target",
+      "lat": 43.970202814,
+      "lon": -75.962275188,
+      "lines": ["B-1"],
+      "platformIds": ["140235"],
+      "departureRouteIds": ["5092"]
+    },
+    {
+      "id": "140234",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 43.974873788,
+      "lon": -75.957936027,
+      "lines": ["B-1"],
+      "platformIds": ["140234"],
+      "departureRouteIds": ["5092"]
+    }
+  ]
+}
