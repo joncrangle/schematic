@@ -1749,6 +1749,17 @@
       },
       "tripBuckets": 1
     },
+    "iu-campus-bus": {
+      "sourceHash": "894d5950d6909a107e5439b9910ee14a1c431b96955599927f27c879e1446762",
+      "generation": "9473567a2e533c7374a6a93862d822c931caacf79c7416bc5597c85f2286ea35",
+      "trips": {
+        "0": {
+          "hash": "d93808f18dfb224e9457e3751d8bbde56701cccc5845d7f5a52108f9b463321c",
+          "bytes": 5389
+        }
+      },
+      "tripBuckets": 1
+    },
     "janesville-transit": {
       "sourceHash": "4018de0b7036e928d0cdc4fb665e043a7b5983222ade2920aea3a2747bfa23b7",
       "generation": "58f4667f9f689827a4e3525a1058ff632507e5b3b8f6c87d22689b2d6ac71568",
