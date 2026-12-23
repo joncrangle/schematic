@@ -1,0 +1,1009 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "1A",
+      "name": "Johnson / Tank Farm / Airport",
+      "color": "#42235F",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 900,
+          "y": 560
+        },
+        {
+          "x": 1040,
+          "y": 700
+        },
+        {
+          "x": 1040,
+          "y": 760
+        },
+        {
+          "x": 1040,
+          "y": 860
+        },
+        {
+          "x": 960,
+          "y": 940
+        },
+        {
+          "x": 960,
+          "y": 1040
+        },
+        {
+          "x": 960,
+          "y": 940
+        },
+        {
+          "x": 820,
+          "y": 940
+        },
+        {
+          "x": 700,
+          "y": 820
+        },
+        {
+          "x": 700,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "1B",
+      "name": "Broad / Airport / Johnson",
+      "color": "#9451A0",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 820
+        },
+        {
+          "x": 820,
+          "y": 940
+        },
+        {
+          "x": 960,
+          "y": 940
+        },
+        {
+          "x": 960,
+          "y": 1040
+        },
+        {
+          "x": 960,
+          "y": 940
+        },
+        {
+          "x": 1040,
+          "y": 860
+        },
+        {
+          "x": 1040,
+          "y": 780
+        },
+        {
+          "x": 820,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "2A",
+      "name": "Higuera / LOVR / Madonna",
+      "color": "#3C62AE",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 580,
+          "y": 680
+        },
+        {
+          "x": 580,
+          "y": 860
+        },
+        {
+          "x": 480,
+          "y": 960
+        },
+        {
+          "x": 420,
+          "y": 960
+        },
+        {
+          "x": 300,
+          "y": 960
+        },
+        {
+          "x": 200,
+          "y": 860
+        },
+        {
+          "x": 200,
+          "y": 660
+        },
+        {
+          "x": 260,
+          "y": 720
+        },
+        {
+          "x": 420,
+          "y": 720
+        },
+        {
+          "x": 460,
+          "y": 760
+        },
+        {
+          "x": 500,
+          "y": 760
+        },
+        {
+          "x": 580,
+          "y": 680
+        },
+        {
+          "x": 700,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "2B",
+      "name": "Madonna / LOVR / Higuera",
+      "color": "#509CD5",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 580,
+          "y": 680
+        },
+        {
+          "x": 500,
+          "y": 760
+        },
+        {
+          "x": 460,
+          "y": 760
+        },
+        {
+          "x": 340,
+          "y": 760
+        },
+        {
+          "x": 300,
+          "y": 760
+        },
+        {
+          "x": 200,
+          "y": 660
+        },
+        {
+          "x": 200,
+          "y": 860
+        },
+        {
+          "x": 300,
+          "y": 960
+        },
+        {
+          "x": 420,
+          "y": 960
+        },
+        {
+          "x": 480,
+          "y": 960
+        },
+        {
+          "x": 580,
+          "y": 860
+        },
+        {
+          "x": 580,
+          "y": 680
+        },
+        {
+          "x": 700,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "3A",
+      "name": "Promenade / LOVR / Cal Poly",
+      "color": "#C65427",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 780,
+          "y": 560
+        },
+        {
+          "x": 840,
+          "y": 620
+        },
+        {
+          "x": 840,
+          "y": 660
+        },
+        {
+          "x": 840,
+          "y": 760
+        },
+        {
+          "x": 460,
+          "y": 760
+        },
+        {
+          "x": 340,
+          "y": 760
+        },
+        {
+          "x": 300,
+          "y": 760
+        },
+        {
+          "x": 200,
+          "y": 660
+        },
+        {
+          "x": 200,
+          "y": 300
+        },
+        {
+          "x": 440,
+          "y": 300
+        },
+        {
+          "x": 440,
+          "y": 240
+        },
+        {
+          "x": 500,
+          "y": 180
+        },
+        {
+          "x": 620,
+          "y": 180
+        },
+        {
+          "x": 640,
+          "y": 180
+        },
+        {
+          "x": 780,
+          "y": 320
+        },
+        {
+          "x": 780,
+          "y": 480
+        },
+        {
+          "x": 700,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "3B",
+      "name": "Cal Poly / LOVR / Amtrak",
+      "color": "#F3A31F",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 780,
+          "y": 480
+        },
+        {
+          "x": 780,
+          "y": 320
+        },
+        {
+          "x": 640,
+          "y": 180
+        },
+        {
+          "x": 620,
+          "y": 180
+        },
+        {
+          "x": 320,
+          "y": 180
+        },
+        {
+          "x": 200,
+          "y": 300
+        },
+        {
+          "x": 200,
+          "y": 660
+        },
+        {
+          "x": 300,
+          "y": 760
+        },
+        {
+          "x": 340,
+          "y": 760
+        },
+        {
+          "x": 460,
+          "y": 760
+        },
+        {
+          "x": 840,
+          "y": 760
+        },
+        {
+          "x": 840,
+          "y": 660
+        },
+        {
+          "x": 840,
+          "y": 620
+        },
+        {
+          "x": 780,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "4A",
+      "name": "Monterey / Foothill / Cal Poly",
+      "color": "#2B7439",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 560,
+          "y": 420
+        },
+        {
+          "x": 440,
+          "y": 300
+        },
+        {
+          "x": 440,
+          "y": 240
+        },
+        {
+          "x": 500,
+          "y": 180
+        },
+        {
+          "x": 620,
+          "y": 180
+        },
+        {
+          "x": 640,
+          "y": 180
+        },
+        {
+          "x": 780,
+          "y": 320
+        },
+        {
+          "x": 780,
+          "y": 480
+        },
+        {
+          "x": 700,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "4B",
+      "name": "Cal Poly / Ramona / Monterey",
+      "color": "#39A949",
+      "points": [
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 780,
+          "y": 480
+        },
+        {
+          "x": 780,
+          "y": 320
+        },
+        {
+          "x": 640,
+          "y": 180
+        },
+        {
+          "x": 620,
+          "y": 180
+        },
+        {
+          "x": 560,
+          "y": 180
+        },
+        {
+          "x": 440,
+          "y": 300
+        },
+        {
+          "x": 560,
+          "y": 420
+        },
+        {
+          "x": 700,
+          "y": 560
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown-transit-center",
+      "name": "Downtown Transit Center",
+      "x": 700,
+      "y": 560,
+      "lines": ["1A", "1B", "2A", "2B", "3A", "3B", "4A", "4B"],
+      "label": {
+        "x": 654,
+        "y": 530,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "santa-rosa-park",
+      "name": "Santa Rosa Park",
+      "x": 560,
+      "y": 420,
+      "lines": ["4A", "4B"],
+      "label": {
+        "x": 534,
+        "y": 426,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ramona-palomar",
+      "name": "Ramona at Palomar",
+      "x": 440,
+      "y": 300,
+      "lines": ["3A", "4A", "4B"],
+      "label": {
+        "x": 466,
+        "y": 306,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kennedy-library",
+      "name": "Kennedy Library",
+      "x": 620,
+      "y": 180,
+      "lines": ["3A", "3B", "4A", "4B"],
+      "label": {
+        "x": 620,
+        "y": 148,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "grand-abbott",
+      "name": "Grand at Abbott",
+      "x": 780,
+      "y": 320,
+      "lines": ["3A", "3B", "4A", "4B"],
+      "label": {
+        "x": 806,
+        "y": 324,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "amtrak",
+      "name": "Amtrak Station",
+      "x": 840,
+      "y": 660,
+      "lines": ["3B"],
+      "label": {
+        "x": 814,
+        "y": 664,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "santa-barbara-high",
+      "name": "Santa Barbara at High",
+      "x": 840,
+      "y": 760,
+      "lines": ["3A", "3B"],
+      "label": {
+        "x": 840,
+        "y": 796,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "madonna-plaza",
+      "name": "Madonna Plaza",
+      "x": 460,
+      "y": 760,
+      "lines": ["2A", "2B", "3A", "3B"],
+      "label": {
+        "x": 460,
+        "y": 796,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "promenade",
+      "name": "Promenade",
+      "x": 340,
+      "y": 760,
+      "lines": ["2B", "3A", "3B"],
+      "label": {
+        "x": 340,
+        "y": 796,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "laguna-lane",
+      "name": "Laguna Lane",
+      "x": 200,
+      "y": 660,
+      "lines": ["2A", "2B", "3A", "3B"],
+      "label": {
+        "x": 174,
+        "y": 664,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "higuera-suburban",
+      "name": "Higuera at Suburban",
+      "x": 420,
+      "y": 960,
+      "lines": ["2A", "2B"],
+      "label": {
+        "x": 420,
+        "y": 996,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "higuera-margarita",
+      "name": "Higuera at Margarita",
+      "x": 580,
+      "y": 860,
+      "lines": ["2A", "2B"],
+      "label": {
+        "x": 554,
+        "y": 864,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "broad-sweeney",
+      "name": "Broad at Sweeney",
+      "x": 700,
+      "y": 820,
+      "lines": ["1A", "1B"],
+      "label": {
+        "x": 726,
+        "y": 826,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "broad-tank-farm",
+      "name": "Broad at Tank Farm",
+      "x": 960,
+      "y": 940,
+      "lines": ["1A", "1B"],
+      "label": {
+        "x": 986,
+        "y": 944,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "slo-airport",
+      "name": "SLO Airport",
+      "x": 960,
+      "y": 1040,
+      "lines": ["1A", "1B"],
+      "label": {
+        "x": 986,
+        "y": 1044,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "laurel-lane",
+      "name": "Laurel Lane",
+      "x": 1040,
+      "y": 780,
+      "lines": ["1A", "1B"],
+      "label": {
+        "x": 1066,
+        "y": 784,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "1A": [
+      "downtown-transit-center",
+      "laurel-lane",
+      "broad-tank-farm",
+      "slo-airport",
+      "broad-sweeney"
+    ],
+    "1B": [
+      "downtown-transit-center",
+      "broad-sweeney",
+      "broad-tank-farm",
+      "slo-airport",
+      "laurel-lane"
+    ],
+    "2A": [
+      "downtown-transit-center",
+      "higuera-margarita",
+      "higuera-suburban",
+      "laguna-lane",
+      "madonna-plaza"
+    ],
+    "2B": [
+      "downtown-transit-center",
+      "madonna-plaza",
+      "promenade",
+      "laguna-lane",
+      "higuera-suburban",
+      "higuera-margarita"
+    ],
+    "3A": [
+      "downtown-transit-center",
+      "santa-barbara-high",
+      "madonna-plaza",
+      "promenade",
+      "laguna-lane",
+      "ramona-palomar",
+      "kennedy-library",
+      "grand-abbott"
+    ],
+    "3B": [
+      "downtown-transit-center",
+      "grand-abbott",
+      "kennedy-library",
+      "laguna-lane",
+      "promenade",
+      "madonna-plaza",
+      "santa-barbara-high",
+      "amtrak"
+    ],
+    "4A": [
+      "downtown-transit-center",
+      "santa-rosa-park",
+      "ramona-palomar",
+      "kennedy-library",
+      "grand-abbott"
+    ],
+    "4B": [
+      "downtown-transit-center",
+      "grand-abbott",
+      "kennedy-library",
+      "ramona-palomar",
+      "santa-rosa-park"
+    ]
+  },
+  "stationAliases": {
+    "id:159": "downtown-transit-center",
+    "id:136": "santa-rosa-park",
+    "id:158": "santa-rosa-park",
+    "id:113": "ramona-palomar",
+    "id:107": "kennedy-library",
+    "id:150": "kennedy-library",
+    "id:101": "grand-abbott",
+    "id:125": "grand-abbott",
+    "id:133": "amtrak",
+    "id:134": "amtrak",
+    "id:96": "santa-barbara-high",
+    "id:130": "santa-barbara-high",
+    "id:60": "madonna-plaza",
+    "id:89": "madonna-plaza",
+    "id:61": "promenade",
+    "id:162": "promenade",
+    "id:68": "laguna-lane",
+    "id:75": "laguna-lane",
+    "id:69": "higuera-suburban",
+    "id:81": "higuera-suburban",
+    "id:160": "higuera-margarita",
+    "id:84": "higuera-margarita",
+    "id:45": "broad-sweeney",
+    "id:18": "broad-sweeney",
+    "id:32": "broad-tank-farm",
+    "id:1": "slo-airport",
+    "id:19": "laurel-lane",
+    "id:30": "laurel-lane",
+    "id:29": "laurel-lane"
+  },
+  "badges": [
+    {
+      "line": "1A",
+      "num": "1A",
+      "x": 1006,
+      "y": 632,
+      "color": "#42235F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1B",
+      "num": "1B",
+      "x": 958,
+      "y": 664,
+      "color": "#9451A0",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2A",
+      "num": "2A",
+      "x": 340,
+      "y": 686,
+      "color": "#3C62AE",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2B",
+      "num": "2B",
+      "x": 234,
+      "y": 920,
+      "color": "#509CD5",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3A",
+      "num": "3A",
+      "x": 234,
+      "y": 480,
+      "color": "#C65427",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3B",
+      "num": "3B",
+      "x": 380,
+      "y": 146,
+      "color": "#F3A31F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4A",
+      "num": "4A",
+      "x": 466,
+      "y": 362,
+      "color": "#2B7439",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4B",
+      "num": "4B",
+      "x": 482,
+      "y": 226,
+      "color": "#39A949",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1180,
+      "minY": 100,
+      "maxY": 1090
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -120.705,
+    "refLonEast": -120.64,
+    "refXWest": 200,
+    "refXEast": 960,
+    "refLatNorth": 35.302,
+    "refLatSouth": 35.239,
+    "refYNorth": 180,
+    "refYSouth": 1040
+  },
+  "stationIndex": [
+    {
+      "id": "amtrak",
+      "schematicId": "amtrak",
+      "name": "Amtrak Station",
+      "lat": 35.276119,
+      "lon": -120.654884,
+      "lines": ["3B"],
+      "platformIds": ["133", "134"],
+      "departureRouteIds": ["3B"]
+    },
+    {
+      "id": "broad-sweeney",
+      "schematicId": "broad-sweeney",
+      "name": "Broad at Sweeney",
+      "lat": 35.26276,
+      "lon": -120.651237,
+      "lines": ["1A", "1B"],
+      "platformIds": ["18", "45"],
+      "departureRouteIds": ["1A", "1B"]
+    },
+    {
+      "id": "32",
+      "schematicId": "broad-tank-farm",
+      "name": "Broad at Tank Farm",
+      "lat": 35.24729,
+      "lon": -120.642535,
+      "lines": ["1A", "1B"],
+      "platformIds": ["32"],
+      "departureRouteIds": ["1A", "1B"]
+    },
+    {
+      "id": "159",
+      "schematicId": "downtown-transit-center",
+      "name": "Downtown Transit Center",
+      "lat": 35.282734,
+      "lon": -120.662285,
+      "lines": ["1A", "1B", "2A", "2B", "3A", "3B", "4A", "4B"],
+      "platformIds": ["159"],
+      "departureRouteIds": ["1A", "1B", "2A", "2B", "3A", "3B", "4A", "4B"]
+    },
+    {
+      "id": "grand-abbott",
+      "schematicId": "grand-abbott",
+      "name": "Grand at Abbott",
+      "lat": 35.291269,
+      "lon": -120.653044,
+      "lines": ["3A", "3B", "4A", "4B"],
+      "platformIds": ["101", "125"],
+      "departureRouteIds": ["3A", "3B", "4A", "4B"]
+    },
+    {
+      "id": "higuera-margarita",
+      "schematicId": "higuera-margarita",
+      "name": "Higuera at Margarita",
+      "lat": 35.256448,
+      "lon": -120.668861,
+      "lines": ["2A", "2B"],
+      "platformIds": ["160", "84"],
+      "departureRouteIds": ["2A", "2B"]
+    },
+    {
+      "id": "higuera-suburban",
+      "schematicId": "higuera-suburban",
+      "name": "Higuera at Suburban",
+      "lat": 35.2443,
+      "lon": -120.675317,
+      "lines": ["2A", "2B"],
+      "platformIds": ["69", "81"],
+      "departureRouteIds": ["2A", "2B"]
+    },
+    {
+      "id": "kennedy-library",
+      "schematicId": "kennedy-library",
+      "name": "Kennedy Library",
+      "lat": 35.302233,
+      "lon": -120.663178,
+      "lines": ["3A", "3B", "4A", "4B"],
+      "platformIds": ["107", "150"],
+      "departureRouteIds": ["3A", "3B", "4A", "4B"]
+    },
+    {
+      "id": "laguna-lane",
+      "schematicId": "laguna-lane",
+      "name": "Laguna Lane",
+      "lat": 35.262443,
+      "lon": -120.69696,
+      "lines": ["2A", "2B", "3A", "3B"],
+      "platformIds": ["68", "75"],
+      "departureRouteIds": ["2A", "2B", "3A", "3B"]
+    },
+    {
+      "id": "laurel-lane",
+      "schematicId": "laurel-lane",
+      "name": "Laurel Lane",
+      "lat": 35.265072,
+      "lon": -120.640907,
+      "lines": ["1A", "1B"],
+      "platformIds": ["19", "29", "30"],
+      "departureRouteIds": ["1A", "1B"]
+    },
+    {
+      "id": "madonna-plaza",
+      "schematicId": "madonna-plaza",
+      "name": "Madonna Plaza",
+      "lat": 35.264294,
+      "lon": -120.676277,
+      "lines": ["2A", "2B", "3A", "3B"],
+      "platformIds": ["60", "89"],
+      "departureRouteIds": ["2A", "2B", "3A", "3B"]
+    },
+    {
+      "id": "promenade",
+      "schematicId": "promenade",
+      "name": "Promenade",
+      "lat": 35.26021,
+      "lon": -120.678875,
+      "lines": ["2B", "3A", "3B"],
+      "platformIds": ["162", "61"],
+      "departureRouteIds": ["2B", "3A", "3B"]
+    },
+    {
+      "id": "113",
+      "schematicId": "ramona-palomar",
+      "name": "Ramona at Palomar",
+      "lat": 35.292711,
+      "lon": -120.674013,
+      "lines": ["3A", "4A", "4B"],
+      "platformIds": ["113"],
+      "departureRouteIds": ["3A", "4A", "4B"]
+    },
+    {
+      "id": "santa-barbara-high",
+      "schematicId": "santa-barbara-high",
+      "name": "Santa Barbara at High",
+      "lat": 35.272427,
+      "lon": -120.656075,
+      "lines": ["3A", "3B"],
+      "platformIds": ["130", "96"],
+      "departureRouteIds": ["3A", "3B"]
+    },
+    {
+      "id": "santa-rosa-park",
+      "schematicId": "santa-rosa-park",
+      "name": "Santa Rosa Park",
+      "lat": 35.289453,
+      "lon": -120.665816,
+      "lines": ["4A", "4B"],
+      "platformIds": ["136", "158"],
+      "departureRouteIds": ["4A", "4B"]
+    },
+    {
+      "id": "1",
+      "schematicId": "slo-airport",
+      "name": "SLO Airport",
+      "lat": 35.23934,
+      "lon": -120.637537,
+      "lines": ["1A", "1B"],
+      "platformIds": ["1"],
+      "departureRouteIds": ["1A", "1B"]
+    }
+  ]
+}
