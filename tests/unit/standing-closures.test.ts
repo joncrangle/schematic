@@ -852,6 +852,7 @@ describe("closed days, however they are written", () => {
     "Dec. 25: No RIDE service.",
     "There will be no service from December 25.",
     "FAT will be closed on the following dates: - Thursday, December 24 Christmas Eve - Friday, December 25 Christmas Day until noon",
+    "FAT will be closed on the following dates: Thursday, December 24 Christmas Eve Friday, December 25 Christmas Day Sunday, December 27 Winter Cleaning",
     "Christmas Day \u2013 Friday, December 25, 2026\nNo transit service will be provided, including Route 9 but not Route 1.",
     "Buses will stop running at 1:15 on Christmas Eve and we will be closed both Saturday and Sunday.",
     "Buses will stop running at 1:15 on Christmas Eve and our office will be closed both Friday and Saturday.",

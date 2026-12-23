@@ -1,4 +1,5 @@
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
+import { GatedPattern } from "./gatedPattern";
 import { periodsForAlert } from "./periods";
 import { PLACEHOLDER_ALERT_TITLE } from "./placeholderTitle";
 import {
@@ -66,17 +67,23 @@ function compile() {
   const subject = String.raw`(?:(?!(?:until|through|thru|from|after|before|starting|beginning|effective|since|except|unless|currently|now|today|also|while|no|not)\b)[\p{L}\p{N}&'/-]+ ){1,6}`;
   const loss = String.raw`(?:(?:there (?:will be|is) )?no (?:(?:regular|bus|transit|public) ){0,2}service|${subject}will not (?:be )?(?:operate|run|operating|running))`;
   const change = String.raw`${subject}will (?:be )?(?:operate|run|follow|operating|running|following) (?:on )?(?:an? |its |the )?(?:(?:regular|modified|reduced|limited) )?(?:saturday|sunday|weekend|holiday|modified|reduced|limited)(?: level)? (?:service|schedule|hours)`;
-  const sentence = (core: string) => [
-    new RegExp(`^${when}, (?<core>${core})${why}$`, "iu"),
-    new RegExp(`^(?<core>${core}),? ${when}${why}$`, "iu"),
+  const startsWithDay = new RegExp(`^(?:on |${WEEKDAY}|${MONTH}|${HOLIDAY})`, "iu");
+  const statesDay = /\d|christmas|new year/iu;
+  const sentence = (needs: RegExp, core: string) => [
+    new GatedPattern([needs, startsWithDay], `^${when}, (?<core>${core})${why}$`, "iu"),
+    new GatedPattern([needs, statesDay], `^(?<core>${core}),? ${when}${why}$`, "iu"),
   ];
   // Wider wording, where the words that name what stops are checked against the agency.
   const eitherDay = (joins: string) =>
     String.raw`(?:on )?${day(1)}(?:,? (?:${joins}) (?:on )?${day(2)})?`;
   const reason = String.raw`(?:,? (?:for|to observe|in observance of|in recognition of|in honou?r of) (?:the )?(?:${HOLIDAY}|new year|holiday)(?: (?:and|&) ${HOLIDAY})?(?: holidays?)?|,? so (?:that )?(?:our|its|all) employees(?: (?!(?:except|but|unless|until|only)\b)[\p{L}'-]+)+)?`;
-  const closure = (core: string, joins: string) => [
-    new RegExp(`^${eitherDay(joins)},? (?<core>${core})${reason}$`, "iu"),
-    new RegExp(`^(?<core>${core}),? ${eitherDay(joins)}${reason}$`, "iu"),
+  const closure = (needs: RegExp, core: string, joins: string) => [
+    new GatedPattern(
+      [needs, startsWithDay],
+      `^${eitherDay(joins)},? (?<core>${core})${reason}$`,
+      "iu",
+    ),
+    new GatedPattern([needs, statesDay], `^(?<core>${core}),? ${eitherDay(joins)}${reason}$`, "iu"),
   ];
   // Long enough for an agency named together with another.
   const named = subject.replace("]+ )", "]+,? )").replace("{1,6}", "{1,8}");
@@ -85,42 +92,50 @@ function compile() {
   const spanishDay = (n: number) =>
     String.raw`(?:el )?(?:(?:dia de )?(?<holiday${n}>navidad|ano nuevo)(?:,? | ?\( ?))?(?:(?<weekday${n}>${SPANISH_WEEKDAYS.join("|")}),? )?(?<day${n}>\d{1,2}) de (?<month${n}>${Object.keys(SPANISH_MONTHS).join("|")})(?: del? (?<year${n}>\d{4}))?(?: ?\))?`;
   const office = String.raw`(?:customer (?:service|care)|administrati(?:ve|on)|business) (?:cent(?:er|re)s?|offices?|counters?)`;
+  const needsLoss = /\bno .*service|\bwill not (?:be )?(?:operat|run|provide)/iu;
+  const needsClosed = /\bclosed\b/iu;
   return {
     loss: [
-      ...sentence(loss),
-      new RegExp(
+      ...sentence(needsLoss, loss),
+      new GatedPattern(
+        /^in observance of /iu,
         `^in observance of (?:the )?(?<observed>(?<named1>${FIXED_HOLIDAY}))(?: holiday)?, (?<core>${loss})$`,
         "iu",
       ),
     ],
-    change: sentence(change),
+    change: sentence(/\bwill (?:be )?(?:operat|run|follow)/iu, change),
     /** Never splits a notice, as only an added part reads it. */
     closed: [
-      ...closure(lostService, "and|&|or"),
-      ...closure(closedAgency, "and|&"),
+      ...closure(needsLoss, lostService, "and|&|or"),
+      ...closure(needsClosed, closedAgency, "and|&"),
       // The observed holiday shows which number is the month.
-      new RegExp(
+      new GatedPattern(
+        / to observe /iu,
         String.raw`^(?<core>${closedAgency}) to observe (?<numericHoliday1>christmas|new year'?s)(?: day)?,? (?:on )?(?<numericMonth1>\d{1,2})/(?<numericDay1>\d{1,2})/(?<numericYear1>\d{4}|\d{2})$`,
         "iu",
       ),
-      new RegExp(
+      new GatedPattern(
+        /^we will be .* and closed /iu,
         String.raw`^(?<core>we will be (?:running|operating)) [^.,;]+ on ${FIXED_HOLIDAY} and closed (?:on )?${day(1)}$`,
         "iu",
       ),
     ],
     resume: [
-      new RegExp(
+      new GatedPattern(
+        /\bservice (?:will )?resumes? /iu,
         String.raw`^(?:(?:regular|normal|full) )?(?:bus )?service (?:will )?resumes? ${when}$`,
         "iu",
       ),
     ],
     /** Matched without accents. */
     spanishLoss: [
-      new RegExp(
+      new GatedPattern(
+        /^no habra servicio /iu,
         String.raw`^no habra servicio(?: de (?:autobus(?:es)?|transporte|transito))? ${spanishDay(1)}(?:,? (?:y|ni) ${spanishDay(2)})?$`,
         "iu",
       ),
-      new RegExp(
+      new GatedPattern(
+        / no habra servicio\b/iu,
         String.raw`^${spanishDay(1)}(?:,? y ${spanishDay(2)})?,? no habra servicio(?: de (?:autobus(?:es)?|transporte|transito))?(?: y las oficinas administrativas estaran cerradas)?$`,
         "iu",
       ),
@@ -128,7 +143,8 @@ function compile() {
     courtesy:
       /^(?:please plan (?:your trips? |ahead ?)?(?:accordingly)?|thank you for riding [\p{L} ]+|we apologi[sz]e for any inconvenience|https?:\/\/\S+|\d{3}[.-]\d{3}[.-]\d{4})$/iu,
     // Offices alone. An agency's name must end in a word that can't be its vehicles or stops.
-    office: new RegExp(
+    office: new GatedPattern(
+      / will be closed$/iu,
       String.raw`^(?:all |the |our ){0,2}(?:(?:(?!(?:and|or|bus(?:es)?|trains?|routes?|services?|lines?|stops?|stations?|terminals?)\b)[\p{L}'-]+ ){1,3}(?:transit|transportation) )?${office}(?: and (?:the |our )?${office})? will be closed$`,
       "iu",
     ),
