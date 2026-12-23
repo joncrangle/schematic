@@ -69,6 +69,8 @@ export interface OutstandingDeliveryTarget {
   readonly tripOnlySince?: number;
   /** Set when every outstanding row there is a rule-raised notice's or an earlier-target debt. */
   readonly raisedOnly?: boolean;
+  /** An entry of its own for station-title rows, which need polling but select no recipient. */
+  readonly isStationRows?: boolean;
 }
 
 export interface AlertDeliveryClaim {
@@ -178,7 +180,10 @@ export interface SubscriptionRepositoryService {
     SubscriptionStorageError
   >;
 
-  /** Distinct accepted incident targets belonging to existing subscribers. */
+  /**
+   * Distinct accepted incident targets belonging to existing subscribers, then one
+   * `isStationRows` entry per recipient and agency with an outstanding station-title row.
+   */
   readonly getOutstandingDeliveryTargets: () => Effect.Effect<
     readonly OutstandingDeliveryTarget[],
     SubscriptionStorageError
@@ -541,15 +546,26 @@ export function createMemorySubscriptionRepository(
             });
             targets.set(delivery.agencyId, ids);
           }
-          return Array.from(targets, ([agencyId, ids]) =>
-            Array.from(ids, ([subscriptionId, seen]) => ({
-              agencyId,
-              subscriptionId,
-              isDebtOnly: (seen.leftoverOnly && seen.hasDebt) || undefined,
-              tripOnlySince: seen.tripSince ?? undefined,
-              raisedOnly: (seen.leftoverOnly && seen.hasRaised) || undefined,
-            })),
-          ).flat();
+          const stationRows = new Map<string, OutstandingDeliveryTarget>();
+          for (const { status, incidentKey, agencyId, subscriptionId } of deliveries.values())
+            if (status === "active_sent" && isTitleIncidentKey(incidentKey))
+              stationRows.set(JSON.stringify([agencyId, subscriptionId]), {
+                agencyId,
+                subscriptionId,
+                isStationRows: true,
+              });
+          return [
+            ...Array.from(targets, ([agencyId, ids]) =>
+              Array.from(ids, ([subscriptionId, seen]) => ({
+                agencyId,
+                subscriptionId,
+                isDebtOnly: (seen.leftoverOnly && seen.hasDebt) || undefined,
+                tripOnlySince: seen.tripSince ?? undefined,
+                raisedOnly: (seen.leftoverOnly && seen.hasRaised) || undefined,
+              })),
+            ).flat(),
+            ...stationRows.values(),
+          ];
         }),
 
       updateDeliveryAbsence: (updates, observedAt) =>
@@ -1661,13 +1677,20 @@ function makeSqlSubscriptionRepositoryService(
             MAX(delivery.incident_key LIKE 'v_-%${RAISED_INCIDENT_SUFFIX}%') AS has_raised,
             CASE WHEN MIN(delivery.incident_key LIKE '%${TRIP_INCIDENT_SUFFIX}'
                 AND substr(delivery.incident_key, 1, 1) <> char(31)) = 1
-              THEN MIN(delivery.delivered_at) END AS trip_only_since
+              THEN MIN(delivery.delivered_at) END AS trip_only_since,
+            0 AS station_rows
           FROM alert_deliveries AS delivery
           JOIN push_subscriptions AS subscription ON subscription.id = delivery.subscription_id
           WHERE delivery.status = 'active_sent'
             AND delivery.incident_key NOT LIKE '%${TITLE_KEY_SUFFIX}'
           GROUP BY delivery.agency_id, delivery.subscription_id
+          UNION ALL
+          SELECT DISTINCT agency_id, subscription_id, 0, 0, 0, NULL, 1
+          FROM alert_deliveries
+          WHERE alert_id >= ? AND alert_id < ? AND status = 'active_sent'
+            AND incident_key LIKE '%${TITLE_KEY_SUFFIX}'
         `)
+            .bind(...TITLE_ROW_RANGE)
             .all<{
               agency_id: string;
               subscription_id: string;
@@ -1675,10 +1698,12 @@ function makeSqlSubscriptionRepositoryService(
               has_debt: number;
               has_raised: number;
               trip_only_since: number | null;
+              station_rows: number;
             }>();
           return (result.results ?? []).map((row) => ({
             agencyId: row.agency_id,
             subscriptionId: row.subscription_id,
+            isStationRows: row.station_rows === 1 || undefined,
             isDebtOnly: (row.leftover_only === 1 && row.has_debt === 1) || undefined,
             raisedOnly: (row.leftover_only === 1 && row.has_raised === 1) || undefined,
             tripOnlySince: row.trip_only_since ?? undefined,

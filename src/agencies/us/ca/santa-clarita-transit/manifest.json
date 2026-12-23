@@ -176,7 +176,7 @@
         "raisesOnly": true,
         "match": {
           "textPatterns": [
-            "(?<!\\btuesday,? december 1\\b[\\s\\S]*)\\b(service|services|buses|routes?) (is|are) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\b(?=service|buses|route)(?<!\\btuesday,? december 1\\b[\\s\\S]*)(service|services|buses|routes?) (is|are) (currently |temporarily )?(suspended|cancell?ed)\\b",
             "\\bsuspended until further notice\\b",
             "\\bno (bus )?service (today|until further notice)\\b",
             "\\broutes? [0-9]+\\b[^.]{0,60}\\b(is|are|has been|have been|will be) (currently |temporarily )?(suspended|cancell?ed|not (running|operating|in service))\\b",

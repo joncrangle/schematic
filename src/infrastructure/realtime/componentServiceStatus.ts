@@ -1,4 +1,5 @@
-import { parse, serializeOuter, type DefaultTreeAdapterTypes } from "parse5";
+import { serializeOuter, type DefaultTreeAdapterTypes } from "parse5";
+import { parsedPage } from "./parsedPage";
 import { stripHtml } from "./stripHtml";
 
 type Node = DefaultTreeAdapterTypes.Node;
@@ -27,7 +28,7 @@ export function componentServiceStatus(
   routeNames: Readonly<Record<string, readonly string[]>>,
   stopNames: Readonly<Record<string, readonly string[]>>,
 ) {
-  const boards = elements(parse(html)).filter((el) =>
+  const boards = elements(parsedPage(html)).filter((el) =>
     el.attrs.some((a) => a.name === "id" && a.value.endsWith("-service-status-content")),
   );
   if (!boards.length) return undefined;

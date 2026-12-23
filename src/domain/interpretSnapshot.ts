@@ -219,6 +219,7 @@ function textPattern(source: string): RegExp {
  * and so does any effect that states an impact.
  */
 function isStandingNotice(alert: GenericAlert, notices: readonly string[] | undefined): boolean {
+  if (!notices?.length) return false;
   const effect = effectName(alert.effect);
   if (effect && effect !== "NO_EFFECT" && effect !== "UNKNOWN_EFFECT") return false;
   const texts = [alert.title === PLACEHOLDER_ALERT_TITLE ? "" : alert.title, alert.description]
@@ -226,7 +227,7 @@ function isStandingNotice(alert: GenericAlert, notices: readonly string[] | unde
     .filter(Boolean);
   return (
     texts.length > 0 &&
-    (notices ?? []).some((notice) => texts.every((text) => text === normalizedNoticeText(notice)))
+    notices.some((notice) => texts.every((text) => text === normalizedNoticeText(notice)))
   );
 }
 
@@ -276,38 +277,17 @@ function ruleMatches(
   if (wholeServiceStopTimezone && !statesWholeServiceStop(alert, wholeServiceStopTimezone, agency))
     return false;
   if (!titleIncludes?.length && !textIncludes?.length && !textPatterns?.length) return true;
-  const translatedTitles = alert.sourceTranslations
-    ?.filter((translation) => translation.field === "title")
-    .map((translation) => translation.text)
-    .join(" ");
-  const translatedDescriptions = alert.sourceTranslations
-    ?.filter((translation) => translation.field === "description")
-    .map((translation) => translation.text)
-    .join(" ");
-  const bodyFields = [
-    alert.title,
-    translatedTitles,
-    alert.description,
-    translatedDescriptions,
-    alert.category,
-  ];
+  const body = rule.raisesOnly ? "raisingBody" : "body";
   if (textPatterns?.length) {
-    // A raising rule reads each field without clauses that deny a loss or report its end.
-    const text = rule.raisesOnly
-      ? bodyFields.map((field) => withoutExemptClauses(normalizeText(field ?? ""))).join(" ")
-      : normalizeText(bodyFields.map((field) => field ?? "").join(" "));
+    const text = ruleText(alert, body);
     if (!textPatterns.some((source) => textPattern(source).test(text))) return false;
   }
-  for (const [terms, fields, isBody] of [
-    [titleIncludes, [alert.title, translatedTitles], false],
-    [textIncludes, bodyFields, true],
+  for (const [terms, field] of [
+    [titleIncludes, "title"],
+    [textIncludes, body],
   ] as const) {
     if (!terms?.length) continue;
-    // Each field is read alone, so a heading's end never takes the next field's words.
-    const text =
-      isBody && rule.raisesOnly
-        ? fields.map((field) => withoutExemptClauses(normalizeText(field ?? ""))).join(" ")
-        : normalizeText(fields.map((field) => field ?? "").join(" "));
+    const text = ruleText(alert, field);
     if (
       !terms.some((term) => {
         const normalizedTerm = normalizedRuleTerm(term);
@@ -320,6 +300,34 @@ function ruleMatches(
   }
 
   return true;
+}
+
+type RuleText = "title" | "body" | "raisingBody";
+/** Every rule reads the same few texts, so each is normalized once per alert. */
+const ruleTexts = new WeakMap<GenericAlert, Partial<Record<RuleText, string>>>();
+
+function ruleText(alert: GenericAlert, kind: RuleText): string {
+  let texts = ruleTexts.get(alert);
+  if (!texts) ruleTexts.set(alert, (texts = {}));
+  return (texts[kind] ??= readRuleText(alert, kind));
+}
+
+function readRuleText(alert: GenericAlert, kind: RuleText): string {
+  const translated = (field: "title" | "description") =>
+    alert.sourceTranslations
+      ?.filter((translation) => translation.field === field)
+      .map((translation) => translation.text)
+      .join(" ");
+  const titles = [alert.title, translated("title")];
+  const fields =
+    kind === "title"
+      ? titles
+      : [...titles, alert.description, translated("description"), alert.category];
+  // A raising rule reads each field alone and without clauses that deny a loss or report
+  // its end, so a heading's end never takes the next field's words.
+  return kind === "raisingBody"
+    ? fields.map((field) => withoutExemptClauses(normalizeText(field ?? ""))).join(" ")
+    : normalizeText(fields.map((field) => field ?? "").join(" "));
 }
 
 const withoutExemptClauses = (text: string) =>
@@ -446,6 +454,26 @@ function winningRule(
     .sort((a, b) => (b.rule.priority ?? 0) - (a.rule.priority ?? 0) || a.index - b.index)[0]?.rule;
 }
 
+/** Returns the alert itself when it denies nothing, so texts read for its rules are reused. */
+function withoutDenials(source: GenericAlert): GenericAlert {
+  const strip = (text: string) => text.replace(NO_SERVICE_CHANGE, ".");
+  const texts = [
+    source.title,
+    source.description,
+    ...(source.sourceTranslations ?? []).map(({ text }) => text),
+  ];
+  if (texts.every((text) => !text || strip(text) === text)) return source;
+  return {
+    ...source,
+    title: source.title && strip(source.title),
+    description: source.description && strip(source.description),
+    sourceTranslations: source.sourceTranslations?.map((translation) => ({
+      ...translation,
+      text: strip(translation.text),
+    })),
+  };
+}
+
 /** What an alert's rules, effect and wording state, apart from the platforms it selects. */
 function classifyStatement(
   source: GenericAlert,
@@ -454,16 +482,7 @@ function classifyStatement(
   structured: AlertClassification | undefined,
   context: RuleContext,
 ): AlertClassification {
-  const withoutDenials = (text: string) => text.replace(NO_SERVICE_CHANGE, ".");
-  const alert = {
-    ...source,
-    title: source.title && withoutDenials(source.title),
-    description: source.description && withoutDenials(source.description),
-    sourceTranslations: source.sourceTranslations?.map((translation) => ({
-      ...translation,
-      text: withoutDenials(translation.text),
-    })),
-  };
+  const alert = withoutDenials(source);
   const matchingRule = winningRule(alert, rules, context);
   // A matching manifest rule is an explicit, agency-owned refinement. It
   // therefore wins over the protocol fallback; priority resolves overlaps.
@@ -1385,10 +1404,11 @@ function toAgencyAlert(
     const raw = station.trim();
     if (!reference || reference.stationId || reference.stationName !== raw) return reference;
     // A bare number is never a published name, even from sources that send no stop target.
-    const isStopId =
-      /^\d+$/u.test(raw) ||
-      (feedStopIds.has(raw) &&
-        !stationCandidates.some((candidate) => candidate.key === alertStationKey(raw)));
+    const isPublishedName = () => {
+      const key = alertStationKey(raw);
+      return stationCandidates.some((candidate) => candidate.key === key);
+    };
+    const isStopId = /^\d+$/u.test(raw) || (feedStopIds.has(raw) && !isPublishedName());
     return isStopId ? { ...reference, unresolvedStopId: true } : reference;
   };
   const affectedStations = normalizedAlert.affectedStations?.flatMap((station) => {

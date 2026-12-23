@@ -1281,7 +1281,7 @@ export function createLiveAlertEvaluatorService(
             const outstanding = yield* subRepo.getOutstandingDeliveryTargets();
             const recoveryRecipients = new Set(
               outstanding
-                .filter((target) => target.agencyId === agencyId)
+                .filter((target) => target.agencyId === agencyId && !target.isStationRows)
                 .map((target) => target.subscriptionId),
             );
             const relevantSubscriptions = subscriptions.filter(
@@ -1462,7 +1462,7 @@ export function createLiveAlertEvaluatorService(
                 ? repository.getOutstandingDeliveryTargets().pipe(
                     Effect.map((targets) => {
                       const here = targets.filter(
-                        (target) => target.agencyId === snapshot.agencyId,
+                        (target) => target.agencyId === snapshot.agencyId && !target.isStationRows,
                       );
                       for (const target of here)
                         if (target.isDebtOnly) debtOnlyIds.add(target.subscriptionId);

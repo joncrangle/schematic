@@ -64,7 +64,7 @@ describe("Surface Store Schema", () => {
     it("re-runs the DDL when any schema object is missing", async () => {
       const { binding } = makeMemoryBinding();
       await ensureSurfaceSchema(binding);
-      await binding.exec("DROP INDEX idx_stops_agency_code");
+      await binding.exec("DROP INDEX idx_stops_agency_lat_lon");
       const execs: string[] = [];
       const coldIsolate: D1DatabaseBinding = {
         prepare: binding.prepare,
@@ -79,7 +79,7 @@ describe("Surface Store Schema", () => {
 
       expect(execs).toEqual([CREATE_SURFACE_TABLES_SQL]);
       const restored = await binding
-        .prepare("SELECT name FROM sqlite_master WHERE name = 'idx_stops_agency_code'")
+        .prepare("SELECT name FROM sqlite_master WHERE name = 'idx_stops_agency_lat_lon'")
         .first();
       expect(restored).not.toBeNull();
     });

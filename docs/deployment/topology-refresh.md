@@ -79,6 +79,21 @@ bun scripts/seed.ts --agency=AGENCY_ID --db=remote
 
 Unlike the refresh CLI, `seed.ts` uses normal Wrangler config discovery, not `--config`. It builds a local SQLite projection and can regenerate repository artifacts. Run it in your operator checkout and review those changes. Do not run an all-agency backfill as part of the daily refresh.
 
+### Migrate an existing remote database
+
+`route_stops` and `stop_routes` are stored `WITHOUT ROWID`, which saves one billed write per row. A new database is created that way. One created earlier keeps working and keeps its old cost until you migrate it once:
+
+```sh
+bun scripts/migrate-topology-tables.ts --config=/private/path/topology.json          # plan only
+bun scripts/migrate-topology-tables.ts --config=/private/path/topology.json --apply
+```
+
+- **Deploy first.** Deploy the version that has this script before you migrate. An older Worker rebuilds the `idx_stops_agency_code` index that the migration drops, one billed write per stop.
+- **Time it away from the daily refresh.** A refresh that lands midway is safe: the swap is refused, nothing changes, and the next run copies that agency again. The migration's writes also count toward that UTC day's `--d1-daily-cap`, so the refresh may hold feeds back until the next day.
+- **Reading continues.** Copies are built beside the live tables. One final import checks that they match exactly, swaps both tables and builds one index. D1 answers no other query while an import runs.
+- **Stopping is safe.** Run the same command again; it keeps every agency already copied. `--max-writes` (2,000,000 by default) limits one run, but must cover the swap's index build, one write per `route_stops` row.
+- **Going back.** `--to=rowid --apply` rebuilds the old shape the same way, at about 1.7 times the writes. Reverting the code does not need it, because older versions read either shape.
+
 ## Schedule the CLI with cron, systemd, or a container host
 
 Run daily at 04:00 UTC and serialize executions. Choose one scheduler for each destination. Multiple independent hosts do not share a lock.
@@ -139,7 +154,7 @@ workflow files, not these settings.
 | Kind | Name | Value |
 | --- | --- | --- |
 | Variable | `TOPOLOGY_RUNNER_LABEL` | An online container-capable runner's label, such as `ubuntu-latest` |
-| Secret | `CLOUDFLARE_API_TOKEN` | An API token with D1 edit access to the target Cloudflare account. The asset job also needs Account Analytics read, to read the day's D1 writes; Workers Scripts edit; and Zone Workers Routes edit for configured routes |
+| Secret | `CLOUDFLARE_API_TOKEN` | An API token with D1 edit access to the target Cloudflare account. The asset job also needs Account Analytics read, to read the day's D1 writes and the account's monthly usage; Workers Scripts edit; and Zone Workers Routes edit for configured routes |
 | Secret | `CLOUDFLARE_ACCOUNT_ID` | The account ID that owns the transit database |
 | Secret | `TOPOLOGY_WRANGLER_CONFIG` | The plain JSON configuration above, with the existing transit database's name and UUID substituted. The asset job also uses it for station data |
 | Secret | `DEPLOY_WRANGLER_CONFIG` | Asset job: your whole private `wrangler.jsonc`, as used by `bun run deploy`. Update it whenever that file changes |
@@ -288,6 +303,20 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    failed Wrangler command twice and refuses a
    write larger than the one its run admitted. A failed write is retried by
    the next nightly run, which finds D1 still on the older feed hash.
+
+6. `scripts/check-cloudflare-usage.ts` then prints one line each for Workers CPU
+   time, Workers requests, D1 rows written and D1 rows read across the account:
+   the last 24 whole hours, the calendar month to date (UTC), the projected
+   month, and the share of the Workers Paid allowance. The projection is the
+   month to date plus the last 24 hours' rate for the days left, so one heavy
+   seeding day can raise it for a night. A projection past 80%, or a metric
+   printed as `UNREAD`, fails the job in its final step, after the refresh,
+   deploy and D1 write. A Workers spending limit does not cover D1, so for D1
+   rows this check is the only guard besides a budget alert. The analytics
+   dataset counts requests that ran the Worker. Cloudflare also bills cache hits
+   and static files as requests while the Worker cache is on, so read that total
+   under Billing → Billable Usage. A billing period that starts mid-month
+   differs from the calendar month.
 
 `.forgejo/workflows/station-data-refresh.yml` repeats this job hourly from
 07:00 to 11:00 UTC, in the same concurrency group, for agencies that are
