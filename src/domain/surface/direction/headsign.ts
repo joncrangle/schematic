@@ -91,6 +91,14 @@ export function parseHeadsign(headsign: string): ParsedHeadsign {
   return { label, destination };
 }
 
+/** Whole English or French words only, so "Torrance" and "Versailles" stay whole. */
+const LEADING_PREPOSITION = /^(?:to|towards?|vers)\s+(?=[\p{L}\p{N}])/iu;
+
+/** A destination without the "to" its sign opens with, which the arrow already says. */
+export function destinationName(text: string): string {
+  return text.trim().replace(LEADING_PREPOSITION, "");
+}
+
 const BARE_DIRECTION = /^(?:north|south|east|west|nord|sud|est|ouest)(?:bound)?$/i;
 const NOT_IN_SERVICE = /^(?:fin de service|hors service|not in service|out of service)$/i;
 
@@ -131,5 +139,5 @@ export function scheduledHeadsignDestination(
   if (!text || /^\d+$/.test(text) || BARE_DIRECTION.test(text) || NOT_IN_SERVICE.test(text))
     return undefined;
   if (routeId && text.toLowerCase() === routeId.toLowerCase()) return undefined;
-  return text;
+  return destinationName(text);
 }

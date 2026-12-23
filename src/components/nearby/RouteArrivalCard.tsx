@@ -23,6 +23,7 @@ import {
   buildDirectionOptions,
   deriveApproachingVehicleEtas,
   getRouteDirectionsForRoute,
+  destinationName,
 } from "~/domain/surface/direction";
 import { indexVehicleStops } from "~/domain/surface/corridor/index";
 import { getSurfaceModeMeta } from "~/components/route/routeTrackingHelpers";
@@ -105,7 +106,7 @@ export function collapsedDirectionLabel(
   }
   const headsign = direction.headsign?.trim() ?? "";
   if (headsign && headsign !== direction.label) {
-    return `→ ${headsign}`;
+    return `→ ${destinationName(headsign)}`;
   }
   return displayLabel;
 }
