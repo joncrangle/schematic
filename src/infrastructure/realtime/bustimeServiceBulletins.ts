@@ -8,7 +8,6 @@ const Row = Schema.Struct({
     dtl: Text,
     brf: Text,
     efct: Text,
-    mod: Text,
     srvc: Schema.Array(Schema.Struct({ rt: Text })),
   }),
 });
@@ -17,6 +16,7 @@ const decodeRow = Schema.decodeUnknownOption(Row);
 /**
  * Reads the bare array of Clever Devices service bulletins a BusTime rider site serves. A bulletin
  * states no period, so it applies while listed. A row that can't be read leaves the read partial.
+ * The name alone identifies a bulletin, so that an edit doesn't end it and start another.
  */
 export function normalizeBusTimeServiceBulletins(payload: unknown) {
   const rows = Schema.decodeUnknownSync(Schema.Array(Schema.Unknown))(payload);
@@ -35,7 +35,8 @@ export function normalizeBusTimeServiceBulletins(payload: unknown) {
     const routes = named.every(Boolean) ? [...new Set(named)] : [];
     return [
       {
-        id: `${name}|${row.mod?.trim() ?? ""}`,
+        id: name,
+        named: [...new Set(named.filter(Boolean))].sort().join(","),
         title,
         description: row.dtl?.trim() || row.brf?.trim() || title,
         category: "service",
@@ -46,5 +47,19 @@ export function normalizeBusTimeServiceBulletins(payload: unknown) {
     ];
   });
   if (unread > 0 && unread === rows.length) throw new Error("Unreadable service bulletins");
-  return { alerts, partial: unread > 0 };
+  return { alerts: identify(alerts), partial: unread > 0 };
+}
+
+/** A name listed more than once also takes its routes, and a count where those match too. */
+function identify<Alert extends { id: string; named: string }>(alerts: readonly Alert[]) {
+  const listed = new Map<string, number>();
+  for (const { id } of alerts) listed.set(id, (listed.get(id) ?? 0) + 1);
+  const taken = new Map<string, number>();
+  return alerts.map(({ named, ...alert }) => {
+    if (listed.get(alert.id) === 1) return alert;
+    const key = `${alert.id}|${named}`;
+    const count = (taken.get(key) ?? 0) + 1;
+    taken.set(key, count);
+    return { ...alert, id: count === 1 ? key : `${key}|${count}` };
+  });
 }

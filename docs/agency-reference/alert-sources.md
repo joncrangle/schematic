@@ -2246,7 +2246,9 @@ Devices rider site serves for `getservicebulletins`. A bulletin scopes to the ro
 one listing none, or an entry without a route, is network-wide. The efct `Detour` reads as a
 detour. No period is stated, so a bulletin applies while listed, and a route-less one that says
 the whole agency won't run on a later day needs `datedSentencesTimezone` or a stated closure.
-A row that can't be read leaves the read partial. The daemon has the same parser.
+A row that can't be read leaves the read partial. A bulletin is identified by its name alone, so an
+edit keeps the same incident; a name listed twice also takes its routes. The daemon has the same
+parser.
 
 ## Service message lists
 
