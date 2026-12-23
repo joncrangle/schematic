@@ -19,7 +19,7 @@ export async function pollBusTime<T>(
   feed: Extract<RealtimeFeedConfig, { kind: "bustime" }>,
   url: string,
   options: BusTimeOptions,
-  decode: (bytes: Uint8Array) => T,
+  decode: (bytes: Uint8Array, observedAt: number) => T,
 ): Promise<{ document: T; observedAt: number }> {
   const now = options.now ?? Date.now;
   let observedAt = now();
@@ -49,7 +49,8 @@ export async function pollBusTime<T>(
           auth: feed.auth,
           format: feed.format,
           devProxyPrefix: feed.devProxyPrefix,
-          decode: (bytes) => Effect.try(() => ({ document: decode(bytes), observedAt })),
+          decode: (bytes) =>
+            Effect.try(() => ({ document: decode(bytes, observedAt), observedAt })),
           mapError: (cause) => cause,
         },
       ],

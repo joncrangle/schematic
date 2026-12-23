@@ -1,7 +1,7 @@
 import type { FeedAccept, FeedAuth } from "~/agencies/types";
 import { isFeedSecretName } from "~/infrastructure/env/feedSecretName";
 
-export type FeedFormat = "protobuf" | "json" | "xml";
+export type FeedFormat = "protobuf" | "json" | "xml" | "html";
 
 /** Protobuf first, because some origins answer HTTP 406 to the bare type. */
 const PROTOBUF_ACCEPT = "application/x-protobuf, application/octet-stream;q=0.9, */*;q=0.8";
@@ -69,7 +69,9 @@ export function applyFeedFormat(
         ? "application/json"
         : format === "xml"
           ? "application/xml"
-          : undefined);
+          : format === "html"
+            ? "text/html"
+            : undefined);
   if (!mediaType) return nextInit;
   const headers = new Headers(nextInit.headers);
   headers.set("Accept", mediaType);
