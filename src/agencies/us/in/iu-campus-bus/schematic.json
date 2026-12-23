@@ -1,0 +1,874 @@
+{
+  "viewBoxWidth": 1100,
+  "viewBoxHeight": 760,
+  "lines": [
+    {
+      "id": "B",
+      "name": "B Route",
+      "color": "#BD0000",
+      "points": [
+        {
+          "x": 500,
+          "y": 100
+        },
+        {
+          "x": 620,
+          "y": 220
+        },
+        {
+          "x": 620,
+          "y": 300
+        },
+        {
+          "x": 520,
+          "y": 400
+        },
+        {
+          "x": 470,
+          "y": 450
+        },
+        {
+          "x": 470,
+          "y": 590
+        },
+        {
+          "x": 420,
+          "y": 640
+        },
+        {
+          "x": 220,
+          "y": 640
+        },
+        {
+          "x": 420,
+          "y": 640
+        },
+        {
+          "x": 540,
+          "y": 520
+        },
+        {
+          "x": 540,
+          "y": 380
+        },
+        {
+          "x": 620,
+          "y": 300
+        },
+        {
+          "x": 620,
+          "y": 220
+        },
+        {
+          "x": 500,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "name": "E Route",
+      "color": "#00008C",
+      "points": [
+        {
+          "x": 760,
+          "y": 340
+        },
+        {
+          "x": 900,
+          "y": 480
+        },
+        {
+          "x": 900,
+          "y": 660
+        },
+        {
+          "x": 900,
+          "y": 480
+        },
+        {
+          "x": 760,
+          "y": 340
+        },
+        {
+          "x": 760,
+          "y": 580
+        },
+        {
+          "x": 700,
+          "y": 640
+        },
+        {
+          "x": 160,
+          "y": 640
+        },
+        {
+          "x": 160,
+          "y": 580
+        },
+        {
+          "x": 240,
+          "y": 500
+        },
+        {
+          "x": 250,
+          "y": 500
+        },
+        {
+          "x": 250,
+          "y": 400
+        },
+        {
+          "x": 700,
+          "y": 400
+        },
+        {
+          "x": 760,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "name": "F Route",
+      "color": "#8A2983",
+      "points": [
+        {
+          "x": 160,
+          "y": 180
+        },
+        {
+          "x": 390,
+          "y": 180
+        },
+        {
+          "x": 390,
+          "y": 340
+        },
+        {
+          "x": 470,
+          "y": 420
+        },
+        {
+          "x": 470,
+          "y": 590
+        },
+        {
+          "x": 420,
+          "y": 640
+        },
+        {
+          "x": 220,
+          "y": 640
+        },
+        {
+          "x": 160,
+          "y": 580
+        },
+        {
+          "x": 240,
+          "y": 500
+        },
+        {
+          "x": 250,
+          "y": 490
+        },
+        {
+          "x": 250,
+          "y": 400
+        },
+        {
+          "x": 310,
+          "y": 340
+        },
+        {
+          "x": 390,
+          "y": 340
+        },
+        {
+          "x": 390,
+          "y": 180
+        },
+        {
+          "x": 160,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "W",
+      "name": "W Route",
+      "color": "#00AD00",
+      "points": [
+        {
+          "x": 160,
+          "y": 180
+        },
+        {
+          "x": 160,
+          "y": 220
+        },
+        {
+          "x": 250,
+          "y": 310
+        },
+        {
+          "x": 250,
+          "y": 500
+        },
+        {
+          "x": 340,
+          "y": 500
+        },
+        {
+          "x": 250,
+          "y": 410
+        },
+        {
+          "x": 250,
+          "y": 310
+        },
+        {
+          "x": 160,
+          "y": 220
+        },
+        {
+          "x": 160,
+          "y": 180
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "stadium",
+      "name": "Stadium White Lot",
+      "x": 160,
+      "y": 180,
+      "lines": ["F", "W"],
+      "label": {
+        "x": 140,
+        "y": 156,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "foster-quad",
+      "name": "Foster Quad",
+      "x": 390,
+      "y": 180,
+      "lines": ["F"],
+      "label": {
+        "x": 390,
+        "y": 154,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "assembly-hall",
+      "name": "Assembly Hall",
+      "x": 260,
+      "y": 180,
+      "lines": ["F"],
+      "label": {
+        "x": 260,
+        "y": 154,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "luddy-hall",
+      "name": "Luddy Hall",
+      "x": 250,
+      "y": 310,
+      "lines": ["W"],
+      "label": {
+        "x": 226,
+        "y": 316,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kelley",
+      "name": "Kelley School of Business",
+      "x": 390,
+      "y": 340,
+      "lines": ["F"],
+      "label": {
+        "x": 408,
+        "y": 346,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tenth-woodlawn",
+      "name": "10th & Woodlawn",
+      "x": 250,
+      "y": 400,
+      "lines": ["E", "F", "W"],
+      "label": {
+        "x": 224,
+        "y": 406,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "seventh-woodlawn",
+      "name": "7th & Woodlawn",
+      "x": 250,
+      "y": 500,
+      "lines": ["E", "F", "W"],
+      "label": {
+        "x": 224,
+        "y": 474,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "auditorium",
+      "name": "Auditorium",
+      "x": 340,
+      "y": 500,
+      "lines": ["W"],
+      "label": {
+        "x": 340,
+        "y": 534,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sample-gates",
+      "name": "Sample Gates",
+      "x": 160,
+      "y": 580,
+      "lines": ["E", "F"],
+      "label": {
+        "x": 136,
+        "y": 586,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "law-school",
+      "name": "Law School",
+      "x": 280,
+      "y": 640,
+      "lines": ["B", "E", "F"],
+      "label": {
+        "x": 280,
+        "y": 676,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "third-eagleson",
+      "name": "3rd & Eagleson",
+      "x": 420,
+      "y": 640,
+      "lines": ["B", "E", "F"],
+      "label": {
+        "x": 420,
+        "y": 676,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "forest-quad",
+      "name": "Forest Quad",
+      "x": 580,
+      "y": 640,
+      "lines": ["E"],
+      "label": {
+        "x": 580,
+        "y": 676,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "union-street",
+      "name": "Union Street Center",
+      "x": 760,
+      "y": 500,
+      "lines": ["E"],
+      "label": {
+        "x": 784,
+        "y": 506,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tulip-tree",
+      "name": "Tulip Tree",
+      "x": 760,
+      "y": 340,
+      "lines": ["E"],
+      "label": {
+        "x": 784,
+        "y": 336,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "eigenmann",
+      "name": "Eigenmann",
+      "x": 660,
+      "y": 400,
+      "lines": ["E"],
+      "label": {
+        "x": 660,
+        "y": 434,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wells-library",
+      "name": "Wells Library",
+      "x": 470,
+      "y": 400,
+      "lines": ["E"],
+      "label": {
+        "x": 496,
+        "y": 424,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "college-mall",
+      "name": "College Mall",
+      "x": 900,
+      "y": 520,
+      "lines": ["E"],
+      "label": {
+        "x": 924,
+        "y": 526,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "jackson-creek",
+      "name": "Jackson Creek",
+      "x": 900,
+      "y": 660,
+      "lines": ["E"],
+      "label": {
+        "x": 900,
+        "y": 696,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fisher-court",
+      "name": "Fisher Court",
+      "x": 500,
+      "y": 100,
+      "lines": ["B"],
+      "label": {
+        "x": 500,
+        "y": 74,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "david-baker",
+      "name": "David Baker Ave",
+      "x": 620,
+      "y": 220,
+      "lines": ["B"],
+      "label": {
+        "x": 644,
+        "y": 226,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "campus-view",
+      "name": "Campus View Apartments",
+      "x": 620,
+      "y": 300,
+      "lines": ["B"],
+      "label": {
+        "x": 644,
+        "y": 306,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "neal-marshall",
+      "name": "Neal Marshall",
+      "x": 470,
+      "y": 540,
+      "lines": ["B", "F"],
+      "label": {
+        "x": 446,
+        "y": 564,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "east-parking",
+      "name": "East Parking Garage",
+      "x": 540,
+      "y": 460,
+      "lines": ["B"],
+      "label": {
+        "x": 564,
+        "y": 466,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "B": [
+      "fisher-court",
+      "david-baker",
+      "campus-view",
+      "neal-marshall",
+      "third-eagleson",
+      "law-school",
+      "east-parking"
+    ],
+    "E": [
+      "tulip-tree",
+      "college-mall",
+      "jackson-creek",
+      "union-street",
+      "forest-quad",
+      "third-eagleson",
+      "law-school",
+      "sample-gates",
+      "seventh-woodlawn",
+      "tenth-woodlawn",
+      "wells-library",
+      "eigenmann"
+    ],
+    "F": [
+      "stadium",
+      "foster-quad",
+      "kelley",
+      "neal-marshall",
+      "third-eagleson",
+      "law-school",
+      "sample-gates",
+      "seventh-woodlawn",
+      "tenth-woodlawn",
+      "assembly-hall"
+    ],
+    "W": ["stadium", "luddy-hall", "seventh-woodlawn", "auditorium", "tenth-woodlawn"]
+  },
+  "stationAliases": {
+    "id:1": "stadium",
+    "id:5": "foster-quad",
+    "id:26": "assembly-hall",
+    "id:2": "luddy-hall",
+    "id:40": "luddy-hall",
+    "id:30": "kelley",
+    "id:4": "kelley",
+    "id:8": "tenth-woodlawn",
+    "id:6": "seventh-woodlawn",
+    "id:24": "seventh-woodlawn",
+    "id:7": "seventh-woodlawn",
+    "id:9": "auditorium",
+    "id:23": "sample-gates",
+    "id:22": "law-school",
+    "id:20": "third-eagleson",
+    "id:19": "forest-quad",
+    "id:16": "union-street",
+    "id:64": "tulip-tree",
+    "id:63": "eigenmann",
+    "id:31": "wells-library",
+    "id:12": "college-mall",
+    "id:11": "jackson-creek",
+    "id:42": "fisher-court",
+    "id:46": "david-baker",
+    "id:15": "campus-view",
+    "id:36": "campus-view",
+    "id:41": "neal-marshall",
+    "id:50": "east-parking"
+  },
+  "badges": [
+    {
+      "line": "B",
+      "num": "B",
+      "x": 590,
+      "y": 150,
+      "color": "#BD0000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "E",
+      "num": "E",
+      "x": 860,
+      "y": 400,
+      "color": "#00008C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "F",
+      "num": "F",
+      "x": 320,
+      "y": 140,
+      "color": "#8A2983",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "W",
+      "num": "W",
+      "x": 160,
+      "y": 270,
+      "color": "#00AD00",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1080,
+      "minY": 40,
+      "maxY": 720
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -86.5276,
+    "refLonEast": -86.496,
+    "refXWest": 160,
+    "refXEast": 900,
+    "refLatNorth": 39.184,
+    "refLatSouth": 39.1555,
+    "refYNorth": 100,
+    "refYSouth": 660
+  },
+  "stationIndex": [
+    {
+      "id": "8",
+      "schematicId": "tenth-woodlawn",
+      "name": "10th & Woodlawn",
+      "lat": 39.1714973449707,
+      "lon": -86.5234603881836,
+      "lines": ["E", "F", "W"],
+      "platformIds": ["8"],
+      "departureRouteIds": ["10", "2", "25", "34", "7"]
+    },
+    {
+      "id": "20",
+      "schematicId": "third-eagleson",
+      "name": "3rd & Eagleson",
+      "lat": 39.164363861083984,
+      "lon": -86.51750183105469,
+      "lines": ["B", "E", "F"],
+      "platformIds": ["20"],
+      "departureRouteIds": ["10", "25", "34", "7", "8"]
+    },
+    {
+      "id": "seventh-woodlawn",
+      "schematicId": "seventh-woodlawn",
+      "name": "7th & Woodlawn",
+      "lat": 39.16843795776367,
+      "lon": -86.52392578125,
+      "lines": ["E", "F", "W"],
+      "platformIds": ["24", "6", "7"],
+      "departureRouteIds": ["10", "2", "25", "34", "35_", "7"]
+    },
+    {
+      "id": "26",
+      "schematicId": "assembly-hall",
+      "name": "Assembly Hall",
+      "lat": 39.17909240722656,
+      "lon": -86.52180480957031,
+      "lines": ["F"],
+      "platformIds": ["26"],
+      "departureRouteIds": ["34", "7"]
+    },
+    {
+      "id": "9",
+      "schematicId": "auditorium",
+      "name": "Auditorium",
+      "lat": 39.168663024902344,
+      "lon": -86.5185775756836,
+      "lines": ["W"],
+      "platformIds": ["9"],
+      "departureRouteIds": ["2", "33"]
+    },
+    {
+      "id": "campus-view",
+      "schematicId": "campus-view",
+      "name": "Campus View Apartments",
+      "lat": 39.17363357543945,
+      "lon": -86.50982666015625,
+      "lines": ["B"],
+      "platformIds": ["15", "36"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "12",
+      "schematicId": "college-mall",
+      "name": "College Mall",
+      "lat": 39.16226577758789,
+      "lon": -86.49774169921875,
+      "lines": ["E"],
+      "platformIds": ["12"],
+      "departureRouteIds": ["25"]
+    },
+    {
+      "id": "46",
+      "schematicId": "david-baker",
+      "name": "David Baker Ave",
+      "lat": 39.17909240722656,
+      "lon": -86.51100158691406,
+      "lines": ["B"],
+      "platformIds": ["46"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "50",
+      "schematicId": "east-parking",
+      "name": "East Parking Garage",
+      "lat": 39.167545318603516,
+      "lon": -86.51603698730469,
+      "lines": ["B"],
+      "platformIds": ["50"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "63",
+      "schematicId": "eigenmann",
+      "name": "Eigenmann",
+      "lat": 39.171470642089844,
+      "lon": -86.50831604003906,
+      "lines": ["E"],
+      "platformIds": ["63"],
+      "departureRouteIds": ["10", "25"]
+    },
+    {
+      "id": "42",
+      "schematicId": "fisher-court",
+      "name": "Fisher Court",
+      "lat": 39.183998107910156,
+      "lon": -86.51691436767578,
+      "lines": ["B"],
+      "platformIds": ["42"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "19",
+      "schematicId": "forest-quad",
+      "name": "Forest Quad",
+      "lat": 39.16435623168945,
+      "lon": -86.5128173828125,
+      "lines": ["E"],
+      "platformIds": ["19"],
+      "departureRouteIds": ["10", "25"]
+    },
+    {
+      "id": "5",
+      "schematicId": "foster-quad",
+      "name": "Foster Quad",
+      "lat": 39.176170349121094,
+      "lon": -86.5188217163086,
+      "lines": ["F"],
+      "platformIds": ["5"],
+      "departureRouteIds": ["34", "7"]
+    },
+    {
+      "id": "11",
+      "schematicId": "jackson-creek",
+      "name": "Jackson Creek",
+      "lat": 39.15547561645508,
+      "lon": -86.49596405029297,
+      "lines": ["E"],
+      "platformIds": ["11"],
+      "departureRouteIds": ["25"]
+    },
+    {
+      "id": "kelley",
+      "schematicId": "kelley",
+      "name": "Kelley School of Business",
+      "lat": 39.17283630371094,
+      "lon": -86.5190200805664,
+      "lines": ["F"],
+      "platformIds": ["30", "4"],
+      "departureRouteIds": ["34", "7"]
+    },
+    {
+      "id": "22",
+      "schematicId": "law-school",
+      "name": "Law School",
+      "lat": 39.164344787597656,
+      "lon": -86.52618408203125,
+      "lines": ["B", "E", "F"],
+      "platformIds": ["22"],
+      "departureRouteIds": ["10", "25", "34", "7", "8"]
+    },
+    {
+      "id": "luddy-hall",
+      "schematicId": "luddy-hall",
+      "name": "Luddy Hall",
+      "lat": 39.173648834228516,
+      "lon": -86.5235595703125,
+      "lines": ["W"],
+      "platformIds": ["2", "40"],
+      "departureRouteIds": ["2", "35_"]
+    },
+    {
+      "id": "41",
+      "schematicId": "neal-marshall",
+      "name": "Neal Marshall",
+      "lat": 39.16785430908203,
+      "lon": -86.51615905761719,
+      "lines": ["B", "F"],
+      "platformIds": ["41"],
+      "departureRouteIds": ["34", "7", "8"]
+    },
+    {
+      "id": "23",
+      "schematicId": "sample-gates",
+      "name": "Sample Gates",
+      "lat": 39.16639709472656,
+      "lon": -86.52686309814453,
+      "lines": ["E", "F"],
+      "platformIds": ["23"],
+      "departureRouteIds": ["10", "25", "34", "7"]
+    },
+    {
+      "id": "1",
+      "schematicId": "stadium",
+      "name": "Stadium White Lot",
+      "lat": 39.18006134033203,
+      "lon": -86.52759552001953,
+      "lines": ["F", "W"],
+      "platformIds": ["1"],
+      "departureRouteIds": ["2", "34", "35_", "7"]
+    },
+    {
+      "id": "64",
+      "schematicId": "tulip-tree",
+      "name": "Tulip Tree",
+      "lat": 39.1726188659668,
+      "lon": -86.50521087646484,
+      "lines": ["E"],
+      "platformIds": ["64"],
+      "departureRouteIds": ["10", "25"]
+    },
+    {
+      "id": "16",
+      "schematicId": "union-street",
+      "name": "Union Street Center",
+      "lat": 39.17074203491211,
+      "lon": -86.5095443725586,
+      "lines": ["E"],
+      "platformIds": ["16"],
+      "departureRouteIds": ["10", "25"]
+    },
+    {
+      "id": "31",
+      "schematicId": "wells-library",
+      "name": "Wells Library",
+      "lat": 39.17152786254883,
+      "lon": -86.5166015625,
+      "lines": ["E"],
+      "platformIds": ["31"],
+      "departureRouteIds": ["10", "25", "34", "7"]
+    }
+  ]
+}

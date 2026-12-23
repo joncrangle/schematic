@@ -1,0 +1,265 @@
+{
+  "id": "iu-campus-bus",
+  "name": "Indiana University Campus Bus",
+  "shortName": "IU Campus Bus",
+  "serviceArea": "Bloomington, Indiana",
+  "brandColor": "#990000",
+  "locale": "en-US",
+  "timezone": "America/Indiana/Indianapolis",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "in"
+  },
+  "bounds": [
+    {
+      "minLat": 39.161,
+      "maxLat": 39.186,
+      "minLon": -86.529,
+      "maxLon": -86.504
+    },
+    {
+      "minLat": 39.154,
+      "maxLat": 39.165,
+      "minLon": -86.504,
+      "maxLon": -86.494
+    }
+  ],
+  "focus": {
+    "lat": 39.1715,
+    "lon": -86.5166
+  },
+  "cityPresets": [
+    {
+      "name": "Wells Library",
+      "lat": 39.1715,
+      "lon": -86.5166
+    },
+    {
+      "name": "Stadium White Lot",
+      "lat": 39.1801,
+      "lon": -86.5276
+    }
+  ],
+  "popularSurfaceRoutes": ["7", "10", "8", "2", "25"],
+  "routeShortNames": {
+    "7": "F",
+    "2": "W",
+    "8": "B",
+    "10": "E",
+    "25": "EM",
+    "34": "FD",
+    "35_": "WD",
+    "33": "Shtle"
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Indiana University Campus Bus; data via ETA SPOT",
+    "url": "https://iubus.indiana.edu/",
+    "license": "Published by ETA Transit Systems for Indiana University Campus Bus. No explicit open-data licence or reuse terms were found. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "IU Campus Bus GTFS",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/iucbs.etaspot.net/gtfs.zip",
+        "cacheFileName": "iu-campus-bus-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#990000",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/iucbs.etaspot.net/position_updates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/iucbs.etaspot.net/trip_updates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "predictionTimeSource": "static-with-delay",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://s3.amazonaws.com/etatransit.gtfs/iucbs.etaspot.net/alerts.pb",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://iubus.indiana.edu/",
+      "format": "html",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "pollIntervalSeconds": 900,
+      "noticeBlocks": {
+        "block": ".teaser"
+      }
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://iubus.indiana.edu/schedules/index.html",
+      "format": "html",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "pollIntervalSeconds": 900,
+      "noticeBlocks": {
+        "block": ".text > p"
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Indiana/Indianapolis",
+    "lineIds": ["B", "E", "F", "W"],
+    "routeLineMap": {
+      "8": "B",
+      "10": "E",
+      "25": "E",
+      "7": "F",
+      "34": "F",
+      "2": "W",
+      "35_": "W"
+    },
+    "rules": [
+      {
+        "priority": 220,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": ["\\bno service on sundays or from\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 210,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\bregular service will be suspended\\b[^.]*\\. during this period, we will operate a modified schedule\\b",
+            "^all other routes will be suspended\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "route cancelled",
+            "route canceled",
+            "routes cancelled",
+            "routes canceled",
+            "service cancelled",
+            "service canceled",
+            "service is cancelled",
+            "service is canceled",
+            "not running",
+            "will not be running",
+            "not operating",
+            "will not run",
+            "will not operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["cancelled", "canceled", "cancellation", "delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 20,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": ["\\bmay affect\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  }
+}
