@@ -52,6 +52,15 @@ function departureTime(value: string, timeZone?: string, localTimeNow?: number):
     throw new Error("Departure timestamp requires an offset or declared time zone");
   return Date.parse(value);
 }
+/** Reads "1:05 pm" on the day its row gives. */
+function clockTime(date: unknown, clock: unknown, timeZone: string): number {
+  const day = /^(\d{4}-\d{2}-\d{2})(?:T00:00:00)?$/.exec(String(date))?.[1];
+  const [, hour, minute, half] =
+    /^(1[0-2]|0?[1-9]):([0-5]\d) ?([ap])\.?m\.?$/i.exec(String(clock)) ?? [];
+  if (!day || !hour) throw new Error("Invalid departure clock time");
+  const hours = (Number(hour) % 12) + (half!.toLowerCase() === "p" ? 12 : 0);
+  return parseWallClock(`${day} ${String(hours).padStart(2, "0")}:${minute}:00`, timeZone);
+}
 function mappedField(value: unknown, path: string | undefined): unknown {
   if (!path) return undefined;
   if (path === "$") return value;
@@ -128,7 +137,9 @@ export function decodeMappedStationDepartures(
       now,
     ).map((arrival) => ({
       ...arrival,
-      tripId: `board-${code}-${arrival.routeId}-${arrival.directionId}-${arrival.headsign ?? ""}-${arrival.predictedTime}`,
+      tripId: mapping.tripIdField
+        ? arrival.tripId
+        : `board-${code}-${arrival.routeId}-${arrival.directionId}-${arrival.headsign ?? ""}-${arrival.predictedTime}`,
       rawEntityId: undefined,
     }));
   }
@@ -201,13 +212,15 @@ export function decodeMappedStationDepartures(
             updatedAt !== undefined
             ? updatedAt + time * 1000
             : NaN
-          : typeof time === "string"
-            ? departureTime(
-                time,
-                mapping.timeZone,
-                mapping.timeFormat === "local-time" ? now : undefined,
-              )
-            : NaN;
+          : mapping.timeFormat === "clock-12h"
+            ? clockTime(mappedField(departure, mapping.dateField), rawTime, mapping.timeZone!)
+            : typeof time === "string"
+              ? departureTime(
+                  time,
+                  mapping.timeZone,
+                  mapping.timeFormat === "local-time" ? now : undefined,
+                )
+              : NaN;
       if (!Number.isFinite(predictedTime))
         throw new Error("Invalid absolute station departure timestamp");
       const scheduledTime = mapping.scheduledTimeField
@@ -260,6 +273,51 @@ interface CachedRead {
 }
 const reads = new WeakMap<typeof fetch, Map<string, CachedRead>>();
 
+/** WordPress nonces last at least twelve hours, so an hour-old one still works. */
+const PAGE_TOKEN_MS = 60 * 60 * 1000;
+/** Held in memory alone and never logged. */
+const pageTokens = new WeakMap<
+  typeof fetch,
+  Map<string, { readonly expiresAt: number; readonly token: string }>
+>();
+
+async function readPageToken(opts: Options, feed: MappedFeed): Promise<string> {
+  const { url, field } = feed.pageToken!;
+  const response = await opts.fetch(url, {
+    headers: { Accept: "application/json" },
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!response.ok) throw new Error(`Page token read failed with HTTP ${response.status}`);
+  const token = mappedField(await response.json().catch(() => undefined), field);
+  if (typeof token !== "string" || !/^[\w.-]{1,512}$/.test(token))
+    throw new Error("Page token is missing");
+  return token;
+}
+
+/** Runs a read with the page's token, once more with a new one if a kept token fails. */
+async function withPageToken<Value>(
+  opts: Options,
+  feed: MappedFeed,
+  read: (headers: Readonly<Record<string, string>> | undefined) => Promise<Value>,
+): Promise<Value> {
+  if (!feed.pageToken) return read(feed.headers);
+  const { url, headerName } = feed.pageToken;
+  const now = (opts.now ?? Date.now)();
+  const tokens = pageTokens.get(opts.fetch) ?? new Map();
+  pageTokens.set(opts.fetch, tokens);
+  const kept = tokens.get(url);
+  if (kept && kept.expiresAt > now)
+    try {
+      return await read({ ...feed.headers, [headerName]: kept.token });
+    } catch {
+      tokens.delete(url);
+    }
+  const token = await readPageToken(opts, feed);
+  const value = await read({ ...feed.headers, [headerName]: token });
+  tokens.set(url, { expiresAt: now + PAGE_TOKEN_MS, token });
+  return value;
+}
+
 /** Station and surface callers share one bounded read for each stop and credential. */
 export function fetchMappedStationDepartures(
   opts: Options,
@@ -299,6 +357,7 @@ export function fetchMappedStationDepartures(
     feed.pollIntervalSeconds,
     feed.auth,
     feed.headers,
+    feed.pageToken,
     feed.emptyBoardIsError,
     feed.auth && "secretName" in feed.auth && feed.auth.secretName
       ? opts.getSecret?.(feed.auth.secretName)
@@ -320,14 +379,14 @@ export function fetchMappedStationDepartures(
     );
   if (cached && cached.expiresAt > now) return decode(cached.value);
   if (cache.size >= 512) cache.delete(cache.keys().next().value!);
-  const value = (async () => {
+  const value = withPageToken(opts, feed, async (headers) => {
     const result = await Effect.runPromise(
       fetchDecodedFeeds(
         [
           {
             url,
             auth: feed.auth,
-            headers: feed.headers,
+            headers,
             devProxyPrefix: feed.devProxyPrefix,
             format: "json",
             decode: (bytes) =>
@@ -354,7 +413,7 @@ export function fetchMappedStationDepartures(
     );
     if (!result.usable.length) throw result.firstError ?? new Error("Departure read failed");
     return result.usable[0]!;
-  })();
+  });
   cache.set(key, {
     value,
     expiresAt: now + Math.max(12000, (feed.pollIntervalSeconds ?? 12) * 1000),
