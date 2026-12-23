@@ -33,6 +33,7 @@ import {
 import { datedNotices, defaultDatedNotices } from "~/domain/alerts/statedClosures";
 import { statesWholeServiceStop } from "~/domain/alerts/wholeServiceStop";
 import { labelledStopClosure } from "~/domain/alerts/labelledStopClosure";
+import { besideLaterLosses } from "~/domain/alerts/laterLosses";
 import { isOutdatedNotice } from "~/domain/alerts/outdatedNotice";
 import { partialImpactOf, plainImpactOf } from "~/domain/alerts/plainImpact";
 import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
@@ -89,7 +90,9 @@ export interface InterpretSnapshotOptions {
   readonly equipmentKeywords?: Readonly<Record<string, readonly string[]>>;
   readonly interpretation?: AlertInterpretationConfig;
   readonly manifest?: Pick<AgencyManifest, "alertInterpretation"> &
-    Partial<Pick<AgencyManifest, "locale" | "name" | "shortName" | "modes" | "timezone">>;
+    Partial<
+      Pick<AgencyManifest, "locale" | "name" | "shortName" | "modes" | "timezone" | "jurisdiction">
+    >;
   /** Provider-owned station identity index used to canonicalize feed stop ids. */
   readonly stationIndex?: readonly SchematicStationIndexEntry[];
   /** Optional schematic station names and aliases used for bounded name resolution. */
@@ -460,6 +463,23 @@ function winningRule(
     .map((rule, index) => ({ rule, index }))
     .filter(({ rule }) => ruleMatches(alert, rule, context))
     .sort((a, b) => (b.rule.priority ?? 0) - (a.rule.priority ?? 0) || a.index - b.index)[0]?.rule;
+}
+
+/**
+ * Whether a rule still reads this part of a notice's text as severe. A rule that rates any
+ * wording it doesn't know would, so its rating never came from the losses left out.
+ */
+function ratesTextSevere(
+  source: GenericAlert,
+  text: string,
+  rules: readonly AlertInterpretationRule[],
+  context: RuleContext,
+): boolean {
+  const part = { ...source, title: text, description: undefined, sourceTranslations: undefined };
+  const rule = winningRule(part, applicableRules(part, rules), context);
+  if (rule?.result.severity !== "severe") return false;
+  const { textPatterns, textIncludes, titleIncludes } = rule.match;
+  return Boolean(textPatterns ?? textIncludes ?? titleIncludes);
 }
 
 /** Returns the alert itself when it denies nothing, so texts read for its rules are reused. */
@@ -1289,6 +1309,34 @@ function toAgencyAlert(
           options,
         )
       : [];
+  // Its own effect or wording still rates it severe on each day it names.
+  const besideLosses = new Map<GenericAlert, string | undefined>();
+  const isLaterLoss = (
+    source: PreparedAlert,
+    rules: readonly AlertInterpretationRule[],
+  ): boolean => {
+    const timeZone = options.timeZone ?? options.manifest?.timezone;
+    if (scope !== "network" || source.statedClosure || !timeZone) return false;
+    // A feed's own impact window outranks the days its text names.
+    if (source.impactPeriods?.length || config.minimumSeverity === "severe") return false;
+    if (!besideLosses.has(source))
+      besideLosses.set(
+        source,
+        besideLaterLosses(source, timeZone, now, options.manifest?.jurisdiction?.country),
+      );
+    const beside = besideLosses.get(source);
+    return beside !== undefined && !ratesTextSevere(source, beside, rules, options);
+  };
+  let isLowered = false;
+  const rateToday = (
+    source: PreparedAlert,
+    reading: AlertClassification,
+    rules: readonly AlertInterpretationRule[],
+  ): AlertClassification => {
+    if (reading.severity !== "severe" || !isLaterLoss(source, rules)) return reading;
+    isLowered = true;
+    return { kind: "delay", severity: "degraded" };
+  };
   // Selected bays can't cap a loss that reaches past them.
   const rateWith = (rules: readonly AlertInterpretationRule[]) => {
     const classified = classifyReadings(
@@ -1301,7 +1349,7 @@ function toAgencyAlert(
       ? { kind: "information", severity: "normal" }
       : scope === "trip"
         ? capTripScope(classified, normalizedAlert)
-        : classified;
+        : rateToday(normalizedAlert, classified, rules);
     // Each copy is also read alone, and a worse one rates the whole notice.
     const copies = prepared.map(({ copy, ownDate, isCurrent }) => {
       // Targets alone show no open platforms, so one heading's copies share the merged list.
@@ -1330,7 +1378,10 @@ function toAgencyAlert(
         ALERT_LANGUAGE_DATA.baselineRules,
         rules,
       );
-      const reading = scope === "trip" || copy.tripScoped ? capTripScope(read, copy) : read;
+      const reading =
+        scope === "trip" || copy.tripScoped
+          ? capTripScope(read, copy)
+          : rateToday(copy, read, rules);
       return { copy, reading, splitsSelection, ownDate, isCurrent };
     });
     // A planned or ended copy rates nothing, or it would silence all-clears for no live closure.
@@ -1359,14 +1410,22 @@ function toAgencyAlert(
     stated.interpretation.severity !== "severe" &&
     options.manifest?.timezone !== undefined &&
     !ratesClosedDays(normalizedAlert, options, allRules) &&
-    statesWholeServiceStop(normalizedAlert, options.manifest.timezone, options.manifest, now);
-  const { shownReading, copies } = isRaised ? raisedRating : stated;
+    statesWholeServiceStop(normalizedAlert, options.manifest.timezone, options.manifest, now) &&
+    !isLaterLoss(normalizedAlert, allRules);
+  // One it would raise only for a later day still reads worse than normal service.
+  const isRaisedLater =
+    !stopsEverything &&
+    raisedRating !== undefined &&
+    isLowered &&
+    isWorse(raisedRating.interpretation, stated.interpretation);
+  const { shownReading, copies } = isRaised || isRaisedLater ? raisedRating : stated;
   const raisedFrom = isRaised || stopsEverything ? stated.interpretation.severity : undefined;
-  const interpretation: AlertClassification = isRaised
-    ? raisedRating.interpretation
-    : stopsEverything
-      ? { ...stated.interpretation, kind: "suspension", severity: "severe" }
-      : stated.interpretation;
+  const interpretation: AlertClassification =
+    isRaised || isRaisedLater
+      ? raisedRating.interpretation
+      : stopsEverything
+        ? { ...stated.interpretation, kind: "suspension", severity: "severe" }
+        : stated.interpretation;
   const readings = new Map<GenericAlert, AgencyAlert>();
   const readAlone = (copy: GenericAlert) => {
     let reading = readings.get(copy);
