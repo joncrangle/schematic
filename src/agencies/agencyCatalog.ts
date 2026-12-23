@@ -770,6 +770,8 @@ import stLawrenceCountyTransitManifestRaw from "./us/ny/st-lawrence-county-trans
 import stLawrenceCountyTransitSchematicRaw from "./us/ny/st-lawrence-county-transit/schematic.json";
 import petalumaTransitManifestRaw from "./us/ca/petaluma-transit/manifest.json";
 import petalumaTransitSchematicRaw from "./us/ca/petaluma-transit/schematic.json";
+import route130ConnectionManifestRaw from "./us/nj/route-130-connection/manifest.json";
+import route130ConnectionSchematicRaw from "./us/nj/route-130-connection/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -1186,4 +1188,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(gatlinburgTrolleyManifestRaw, gatlinburgTrolleySchematicRaw),
   lazyDefinition(stLawrenceCountyTransitManifestRaw, stLawrenceCountyTransitSchematicRaw),
   lazyDefinition(petalumaTransitManifestRaw, petalumaTransitSchematicRaw),
+  lazyDefinition(route130ConnectionManifestRaw, route130ConnectionSchematicRaw),
 ];
