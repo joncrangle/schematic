@@ -82,10 +82,12 @@
         "pollIntervalSeconds": 30
       },
       {
-        "kind": "trip_updates",
-        "url": "https://passio3.com/santafenm/passioTransit/gtfs/realtime/tripUpdates",
-        "format": "protobuf",
-        "tripDirectionSource": "static",
+        "kind": "passio_boards",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "format": "json",
+        "userId": "5880",
+        "timeZone": "America/Denver",
+        "readFirstCalls": true,
         "pollIntervalSeconds": 30
       }
     ]
