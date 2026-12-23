@@ -52,14 +52,17 @@ function departureTime(value: string, timeZone?: string, localTimeNow?: number):
     throw new Error("Departure timestamp requires an offset or declared time zone");
   return Date.parse(value);
 }
-/** Reads "1:05 pm" on the day its row gives. */
-function clockTime(date: unknown, clock: unknown, timeZone: string): number {
-  const day = /^(\d{4}-\d{2}-\d{2})(?:T00:00:00)?$/.exec(String(date))?.[1];
+/** Reads "1:05 pm" on the day its row gives, or else on the day nearest the read. */
+function clockTime(clock: unknown, timeZone: string, now: number, date?: unknown): number {
   const [, hour, minute, half] =
     /^(1[0-2]|0?[1-9]):([0-5]\d) ?([ap])\.?m\.?$/i.exec(String(clock)) ?? [];
-  if (!day || !hour) throw new Error("Invalid departure clock time");
+  if (!hour) throw new Error("Invalid departure clock time");
   const hours = (Number(hour) % 12) + (half!.toLowerCase() === "p" ? 12 : 0);
-  return parseWallClock(`${day} ${String(hours).padStart(2, "0")}:${minute}:00`, timeZone);
+  const time = `${String(hours).padStart(2, "0")}:${minute}:00`;
+  if (date === undefined) return departureTime(time, timeZone, now);
+  const day = /^(\d{4}-\d{2}-\d{2})(?:T00:00:00)?$/.exec(String(date))?.[1];
+  if (!day) throw new Error("Invalid departure clock date");
+  return parseWallClock(`${day} ${time}`, timeZone);
 }
 function mappedField(value: unknown, path: string | undefined): unknown {
   if (!path) return undefined;
@@ -174,7 +177,7 @@ export function decodeMappedStationDepartures(
         continue;
       if (
         mapping.realtimePresenceField &&
-        mappedField(departure, mapping.realtimePresenceField) == null
+        trimmedString(mappedField(departure, mapping.realtimePresenceField)) === undefined
       )
         continue;
       const departureDirection = mappedField(departure, mapping.directionField) ?? direction;
@@ -213,7 +216,12 @@ export function decodeMappedStationDepartures(
             ? updatedAt + time * 1000
             : NaN
           : mapping.timeFormat === "clock-12h"
-            ? clockTime(mappedField(departure, mapping.dateField), rawTime, mapping.timeZone!)
+            ? clockTime(
+                rawTime,
+                mapping.timeZone!,
+                now,
+                mapping.dateField ? (mappedField(departure, mapping.dateField) ?? null) : undefined,
+              )
             : typeof time === "string"
               ? departureTime(
                   time,
