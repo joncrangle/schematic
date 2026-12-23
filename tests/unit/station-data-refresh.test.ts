@@ -44,6 +44,20 @@ describe("mergeInterchangeChanges", () => {
       hub("central", { rail: ["r1"], bus: ["b1", "b2"] }),
     ]);
   });
+
+  it("adds hubs the feed creates, drops hubs it removes, and ignores peer-only hubs", () => {
+    const kept = hub("kept", { rail: ["r1"], bus: ["b1"] });
+    const peerOnly = hub("peer-only", { rail: ["r9"], bus: ["b9"] });
+    const created = hub("created", { rail: ["r3"], bus: ["b3"] });
+
+    expect(
+      mergeInterchangeChanges(
+        [kept, hub("removed", { rail: ["r2"], bus: ["b2"] })],
+        [kept, hub("removed", { rail: ["r2"], bus: ["b2"] }), peerOnly],
+        [kept, created, peerOnly],
+      ),
+    ).toEqual([kept, created]);
+  });
 });
 
 const START = "20261220";
@@ -234,6 +248,29 @@ describe("createStationDataRefresher", () => {
     expect(readFeedHashes).toHaveBeenCalledTimes(Math.min(failures + 1, 2));
     // planSeedWrite reads the stored meta once per agency either way.
     expect(readMeta.mock.calls.length).toBe(2);
+  });
+
+  it("records a pending feed so a morning run applies it once its service day begins", async () => {
+    commit("applied");
+    const refresher = refresherFor();
+    await prepare("2026-12-20T07:30:00Z", {}, refresher);
+
+    const catalog = JSON.parse(readFileSync(join(root, STATION_DATA_CATALOG), "utf8"));
+    expect(catalog.agencies["feed-applied"]).toMatchObject({
+      feedHash: "applied",
+      pending: { effective: START },
+    });
+    expect(refresher.due?.(provider, Date.parse("2026-12-20T07:30:00Z"))).toBe(false);
+    expect(refresher.due?.(provider, Date.parse("2026-12-20T08:30:00Z"))).toBe("pending");
+  });
+
+  it("refuses to bootstrap an agency D1 has never stored", async () => {
+    await expect(
+      prepare("2026-12-21T12:00:00Z", {
+        readMeta: async () => null,
+        hasTopology: async () => false,
+      }),
+    ).rejects.toThrow(/seed this agency manually/);
   });
 });
 

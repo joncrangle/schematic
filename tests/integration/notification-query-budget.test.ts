@@ -315,4 +315,53 @@ describe("notification invocation query budget", () => {
 
     expect(sent).toEqual(["incident", "incident", "late"]);
   });
+
+  it("releases failed attempt reservations and retries with a fresh rotated invocation", async () => {
+    const f = await fixture(
+      ["one", "two"],
+      vi.fn(async () => ({ success: false, expired: false, statusCode: 503 })),
+    );
+    const first = f.bounded(11);
+    expect(
+      (
+        await Effect.runPromiseExit(
+          f.evaluator.evaluateAndDispatch(snapshot, now, {
+            subscriptions: f.subscriptions,
+            repository: first.repository,
+          }),
+        )
+      )._tag,
+    ).toBe("Success");
+    expect(f.send).toHaveBeenCalledTimes(2);
+    // The first rejection keeps one query, which saves both recipients' unsent pushes.
+    expect(first.queryBudget.remaining).toBe(2);
+    expect(
+      await Effect.runPromise(f.repository.getDelivery("fictional", "incident", "one")),
+    ).toBeNull();
+    f.send.mockResolvedValue({ success: true, expired: false, statusCode: 201 });
+    const next = f.bounded(7);
+    expect(
+      (
+        await Effect.runPromiseExit(
+          f.evaluator.evaluateAndDispatch(snapshot, now + 120_000, {
+            subscriptions: f.subscriptions,
+            repository: next.repository,
+            recipientOffset: 1,
+          }),
+        )
+      )._tag,
+    ).toBe("Failure");
+    expect(
+      (await Effect.runPromise(f.repository.getDelivery("fictional", "incident", "two")))?.status,
+    ).toBe("active_sent");
+    const complete = f.bounded(7);
+    const summary = await Effect.runPromise(
+      f.evaluator.evaluateAndDispatch(snapshot, now + 120_000, {
+        subscriptions: f.subscriptions,
+        repository: complete.repository,
+      }),
+    );
+    expect(summary.activePushesSent).toBe(1);
+    expect(f.send).toHaveBeenCalledTimes(4);
+  });
 });

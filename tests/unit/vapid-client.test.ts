@@ -433,4 +433,36 @@ describe("sendNotification signed-send contract", () => {
       generate.mockRestore();
     }
   });
+
+  it("sends exactly one request carrying a VAPID Authorization header", async () => {
+    const keys = await makeTestVapidKeys();
+    const clientKeys = await makeClientSubscriptionKeys();
+    const fetchMock = vi.fn<(input: RequestInfo | URL, init?: RequestInit) => Promise<Response>>(
+      async () => new Response(null, { status: 201 }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    try {
+      const result = await Effect.runPromise(
+        Effect.gen(function* () {
+          const client = yield* VapidClient;
+          return yield* client.sendNotification(makeSubscription(clientKeys), pushPayload);
+        }).pipe(Effect.provide(createVapidClientLayer(keys))),
+      );
+
+      expect(result.success).toBe(true);
+      expect(result.statusCode).toBe(201);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+
+      const requestInit = fetchMock.mock.calls[0]?.[1] as RequestInit | undefined;
+      if (!requestInit) throw new Error("expected exactly one fetch call");
+      expect(requestInit.redirect).toBe("error");
+      const headers = requestInit.headers as Record<string, string>;
+      expect(headers.TTL).toBe("60");
+      expect(headers.Authorization).toMatch(/^vapid t=[\w-]+\.[\w-]+\.[\w-]+, k=/);
+      expect(headers.Authorization.endsWith(`k=${keys.publicKey}`)).toBe(true);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });

@@ -61,6 +61,7 @@ it.each([
   ["GoElm is closed today due to snow"],
   ["All GoElm service except paratransit is suspended"],
   ["All service is suspended Wednesday, December 23 and Thursday, December 24 due to snow"],
+  ["All service is suspended from Tuesday through Friday"],
 ])("rates %s %s as a network suspension", async (title, text?: string) => {
   expect(await rate(title, text)).toBe("severe");
 });
@@ -72,6 +73,7 @@ it.each([
   ["No bus service on Oak Street"],
   ["Express buses are not running"],
   ["Service is not suspended", "All service is running."],
+  ["Airport shuttle", "All service is suspended today."],
 ])("keeps %s %s a warning", async (title, text?: string) => {
   expect(await rate(title, text)).toBe("degraded");
 });
@@ -96,4 +98,15 @@ it.each([
     ).alerts.some(({ severity }) => severity === "severe");
   };
   expect(["2026-12-22", "2026-12-23", "2026-12-24"].filter(severeOn)).toEqual(expected);
+});
+
+it.each([
+  ["GoElm will not operate on Friday, December 25, 2026."],
+  ["December 25\nNo bus service"],
+])("closes only the stated day of %j", async (text) => {
+  const days = ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26"];
+  const ratings = await Promise.all(
+    days.map((day) => rate("Holiday Hours", text.replaceAll("\n", "<br>"), `${day}T17:00:00Z`)),
+  );
+  expect(ratings).toEqual(["degraded", "degraded", "severe", "degraded"]);
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateStopsAway } from "~/domain/surface/corridor/index";
+import { calculateStopsAway, orderStopsAlongCorridor } from "~/domain/surface/corridor/index";
 
 /**
  * Corridor geometry pins.
@@ -17,5 +17,16 @@ describe("calculateStopsAway", () => {
     expect(calculateStopsAway(1, 3)).toBe(2);
     expect(calculateStopsAway(3, 3)).toBe(0);
     expect(calculateStopsAway(4, 2)).toBe(-2);
+  });
+});
+
+describe("orderStopsAlongCorridor", () => {
+  it("reverses the corridor order for direction 1", () => {
+    const stops = [
+      { id: "a", lat: 0, lon: 2 },
+      { id: "b", lat: 0, lon: 0 },
+      { id: "c", lat: 0, lon: 1 },
+    ];
+    expect(orderStopsAlongCorridor(stops, 1).map((s) => s.id)).toEqual(["a", "c", "b"]);
   });
 });

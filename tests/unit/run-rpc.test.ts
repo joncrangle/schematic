@@ -89,4 +89,13 @@ describe("runRpc helper contract", () => {
       error: "Error: binding unavailable",
     });
   });
+
+  it.each(["https%3A%2F%2Ffeed.test%2F%3Fkey%3DSECRET"])(
+    "keeps credentials out of the log for %s",
+    async (message) => {
+      const logged = await failWith(new Error(`failed ${message}`, { cause: message }));
+
+      expect(JSON.stringify(logged)).not.toContain("SECRET");
+    },
+  );
 });

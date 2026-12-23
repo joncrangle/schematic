@@ -84,4 +84,23 @@ describe("protobuf stop-moved, no-effect and accessibility effects", () => {
 
     expect(alerts).toMatchObject([expected]);
   });
+
+  it.each([
+    {
+      reading: "a disrupted kind beside a worse accessibility rating",
+      title: "Detour on Pier Street",
+      effect: ACCESSIBILITY_ISSUE,
+      rules: [
+        {
+          match: { effects: ["ACCESSIBILITY_ISSUE"] },
+          result: { kind: "accessibility" as const, severity: "severe" as const },
+        },
+      ],
+      expected: { severity: "severe", kind: "information", serviceChange: "detour" },
+    },
+  ])("keeps $reading", async ({ title, effect, rules, expected }) => {
+    const alerts = await interpret([{ title, effect }], rules);
+
+    expect(alerts).toMatchObject([expected]);
+  });
 });

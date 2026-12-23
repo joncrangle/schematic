@@ -257,4 +257,70 @@ describe.each(["memory", "SQL"] as const)("a station row nothing else reads (%s)
 
     expect(sends).toEqual([["alert lift"], [], [], ["clear"]]);
   });
+
+  it.each([
+    { schedules: "dayless", commuteSchedules: [{ ...everyDay, days: [] }] },
+    { schedules: "no", commuteSchedules: [] },
+  ])(
+    "closes after eight days for a rider with $schedules schedules",
+    async ({ commuteSchedules }) => {
+      const never = { at: 1, alerts: [], saves: { commuteSchedules } };
+
+      const early = await run([{ at: 0, alerts: [lift] }, never, { at: 7 * 24 * 60, alerts: [] }]);
+
+      expect(early.outstanding).toBe(1);
+
+      vi.restoreAllMocks();
+      await resetSchedulerForTests();
+      dangerouslyResetProviders();
+      const { sends } = await run([
+        { at: 0, alerts: [lift] },
+        never,
+        { at: 9 * 24 * 60, alerts: [] },
+        { at: 9 * 24 * 60 + 1, alerts: [lift], saves: { commuteSchedules: [everyDay] } },
+      ]);
+
+      expect(sends).toEqual([["alert lift"], [], [], ["alert lift"]]);
+    },
+  );
+});
+
+describe.each(["memory", "SQL"] as const)("a rejected station send (%s)", (store) => {
+  const closure: AgencyAlert = {
+    ...lift,
+    id: "closure",
+    title: "Line 9 suspended",
+    affectedLineIds: ["9"],
+    copyStationScopes: undefined,
+  };
+
+  const replay = (reads: readonly Read[]) =>
+    runWith(store, [
+      {
+        ...reads[0]!,
+        saves: { favouriteLines: [{ agencyId: "alpha", lineId: "9" }], ...reads[0]!.saves },
+      },
+      ...reads.slice(1),
+    ]);
+
+  it("treats a rejected station all-clear the same way", async () => {
+    const { sends } = await replay([
+      { at: 0, alerts: [lift] },
+      { at: 1, alerts: [], stationSend: "503" },
+      { at: 3, alerts: [], stationSend: "503" },
+      { at: 4, alerts: [closure] },
+    ]);
+
+    expect(sends).toEqual([["alert lift"], [], [], ["alert closure"]]);
+  });
+
+  it("removes the subscription when the endpoint is gone", async () => {
+    const { sends, subscribers } = await replay([
+      { at: 0, alerts: [lift], stationSend: "gone" },
+      { at: 5, alerts: [lift, closure] },
+    ]);
+
+    expect(sends).toEqual([[], []]);
+    expect(subscribers).toBe(0);
+  });
 });

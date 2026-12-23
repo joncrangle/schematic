@@ -7,6 +7,7 @@ import {
   createD1SeedSyncStore,
   reconcileSeedTopology,
   shouldRefreshSeedTopology,
+  compareSeedRows,
 } from "~/infrastructure/storage/surfaceStore/seedSync";
 import { hashGtfsArchives, projectGtfsTopology } from "~/infrastructure/gtfs/staticTopology";
 import { gtfsZip, topologyArchive } from "../helpers/gtfsArchive";
@@ -341,4 +342,32 @@ it("records a new feed hash whose rows already match, so the feed reads as appli
     sql: expect.stringContaining("INSERT INTO seed_topology_meta"),
     values: ["sample", "next", expect.any(String)],
   });
+});
+
+it.each(["empty", "missing-stop", "missing-route"])(
+  "invalid source projection %s cannot create a destructive plan",
+  async (kind) => {
+    const before = await projectGtfsTopology([topologyArchive()], config);
+    const topology = { ...before };
+    if (kind === "empty") topology.routes = [];
+    if (kind === "missing-stop")
+      topology.route_stops = [{ ...topology.route_stops[0], stop_id: "unknown" }];
+    if (kind === "missing-route")
+      topology.route_shapes = [{ ...topology.route_shapes[0], route_id: "unknown" }];
+    const store = recordingStore(before);
+    await expect(
+      reconcileSeedTopology({ agencyId: "sample", topology, feedHash: "new", store }),
+    ).rejects.toThrow(/Invalid|Missing|Empty/);
+    expect(store.commit).not.toHaveBeenCalled();
+  },
+);
+
+it("the keyed comparator normalizes unordered stop membership and rejects cross-agency rows", () => {
+  const stop = { agency_id: "sample", id: "a", lat: 43, lon: -79, routes_json: '["a","b"]' };
+  expect(
+    compareSeedRows("stops", [stop], [{ ...stop, routes_json: '["b","a","b"]' }], "sample"),
+  ).toEqual({ upserts: [], deletes: [] });
+  expect(() =>
+    compareSeedRows("stops", [{ ...stop, agency_id: "other" }], [stop], "sample"),
+  ).toThrow(/Unscoped/);
 });

@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render } from "@solidjs/testing-library";
 import { createSignal } from "solid-js";
 import { RouteControls } from "~/components/map/RouteControls";
@@ -98,5 +98,34 @@ describe("enlarged route direction indicator", () => {
       getByRole("button", { name: "Switch route direction (currently Clockwise Loop)" })
         .textContent,
     ).toContain("Clockwise Loop");
+  });
+
+  it("shows a single declared direction as a static headsign without switch controls", () => {
+    const selectDirection = vi.fn();
+    const { queryByRole, getByText } = render(() => (
+      <RouteControls
+        routeId="L"
+        routeShortName="L"
+        routeLongName="Loop"
+        onClearRoute={() => {}}
+        availableDirectionIds={[0]}
+        directionLabels={{
+          0: { label: "", destination: "Central Terminal" },
+          1: { label: "", destination: "" },
+        }}
+        tracking={{
+          data: () => null,
+          isStaleForDirection: () => false,
+          nearestStopId: () => undefined,
+          onDataArrival: () => () => {},
+          selectDirection,
+          selectedDirectionId: () => 0,
+        }}
+      />
+    ));
+    expect(getByText("Central Terminal")).toBeDefined();
+    expect(queryByRole("tablist")).toBeNull();
+    expect(queryByRole("button", { name: /Switch route direction/ })).toBeNull();
+    expect(selectDirection).not.toHaveBeenCalled();
   });
 });

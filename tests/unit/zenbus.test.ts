@@ -135,6 +135,10 @@ describe("Zenbus live departures", () => {
 
     expect(() => decodeZenbusDocument(bytes, index, now)).toThrow();
   });
+
+  it("rejects a frozen processing timestamp", () => {
+    expect(() => decodeZenbusDocument(wire(), index, now + 301000)).toThrow(/stale/i);
+  });
 });
 describe("Zenbus static identities", () => {
   it("preserves exact source-native IDs", () => {

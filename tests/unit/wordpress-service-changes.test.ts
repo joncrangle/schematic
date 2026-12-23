@@ -59,6 +59,26 @@ describe("WordPress service changes", () => {
   it("fails the source when the document is not a post list", async () => {
     await expect(read({ code: "rest_no_route" })).rejects.toThrow();
   });
+
+  it("reads a relayed full page as incomplete, with its notices free to push", async () => {
+    const relay: AlertSource = Schema.decodeUnknownSync(AlertSourceSchema)({
+      type: "json",
+      parser: "generic-alert-feed",
+      url: "https://relay.test/changes.json",
+    });
+    const snapshot = await Effect.runPromise(
+      fetchAgencyAlerts({
+        agencyId: "sample",
+        sources: [relay],
+        fetch: async () => new Response(JSON.stringify(contract.fullPageRelay.document)),
+        now: () => NOW,
+        timeZone: "America/Chicago",
+      }),
+    );
+
+    expect(snapshot).toMatchObject({ freshness: "stale", partialRead: true });
+    expect(snapshot.alerts.map(({ id }) => id)).toEqual(["service-change-1"]);
+  });
 });
 
 /** What one rider on route 7 receives as each successive pair of lists is evaluated. */

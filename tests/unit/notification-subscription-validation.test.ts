@@ -82,6 +82,17 @@ describe("notification subscription registration boundary", () => {
         })),
       },
     ],
+    ["invalid encryption key", { p256dh: "private-invalid-key" }],
+    ["oversized endpoint", { endpoint: `https://fcm.googleapis.com/${"x".repeat(2048)}` }],
+    [
+      "too many favourite lines",
+      {
+        favouriteLines: Array.from({ length: 101 }, (_, index) => ({
+          agencyId: "metro",
+          lineId: `line-${index}`,
+        })),
+      },
+    ],
   ])("rejects %s without storing it or exposing credentials", async (_label, override) => {
     const policy = { ...(await validPolicy()), ...override };
     const before = await Effect.runPromise(
@@ -161,4 +172,10 @@ it("ignores late mirrors and healing deletes without losing the current subscrip
   await handleDeletePushSubscription({ endpoint: policy.endpoint, policyRevision: 4 });
   await handleSyncPushSubscription({ ...policy, policyRevision: 2 });
   expect((await read()).find((sub) => sub.endpoint === policy.endpoint)).toBeUndefined();
+});
+
+it.each([null])("rejects malformed deletion input before storage", async (input) => {
+  await expect(handleDeletePushSubscription(input)).rejects.toMatchObject({
+    message: "Invalid push subscription",
+  });
 });

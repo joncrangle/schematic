@@ -156,3 +156,12 @@ describe("station cards of an agency with no seeded rows", () => {
     expect(cards.map((card) => card.arrivalsStale)).toEqual([true, undefined]);
   });
 });
+
+describe("an empty route catalogue response", () => {
+  it("is never cached, so a landing seed is not pinned at the edge", async () => {
+    const response = await handleRoutesCatalogGet("sample", () => Promise.resolve([]));
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
+  });
+});

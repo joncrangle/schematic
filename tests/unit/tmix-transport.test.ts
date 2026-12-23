@@ -25,6 +25,7 @@ import {
   encodeString,
   encodeVarintField,
 } from "../helpers/gtfs-rt-binary";
+import { logger } from "~/infrastructure/logging/logger";
 
 const MILTON_BASE_URL = "https://milton.tmix.se/Tmix.Cap.Ti.Process.AnyRide/api";
 
@@ -404,6 +405,18 @@ describe("Tmix AnyRide realtime source (RealtimeSource.fetchRealtime)", () => {
     expect(error).toBeInstanceOf(RealtimeError);
     expect(error.message).toContain(`HTTP ${status}`);
   });
+
+  it("drops vehicles the vendor answers with a literal null body instead of failing the fetch", async () => {
+    const { fetch } = miltonRealtimeFetch({
+      position: () => new Response("null", { status: 200 }),
+    });
+    const snapshot = await Effect.runPromise(miltonRealtime(fetch).fetchRealtime(topology));
+
+    expect(snapshot.vehicles).toEqual([]);
+    // Reached, and honestly empty: the panel shows no vehicles rather than
+    // claiming a feed failure that did not happen.
+    expect(snapshot.arrivals.length).toBeGreaterThan(0);
+  });
 });
 
 const station: SchematicStationIndexEntry = {
@@ -507,6 +520,35 @@ describe("Tmix AnyRide stations source (StationsSource.fetchByIds)", () => {
     );
 
     expect(cards[0]?.arrivals.length).toBeGreaterThan(0);
+  });
+
+  it("caps station subrequests to the budget when a station has many platforms", async () => {
+    const manyPlatforms = Array.from({ length: 50 }, (_, i) => `MI_PLATFORM_${i}`);
+    const station = {
+      id: "large-station",
+      name: "Large Terminal",
+      lines: ["5"],
+      platformIds: manyPlatforms,
+    } as unknown as SchematicStationIndexEntry;
+
+    const { fetch, calls } = routeFetch(() => new Response(CALLS_BODY, { status: 200 }));
+    const warn = vi.spyOn(logger, "warn");
+    await Effect.runPromise(
+      createGenericStationsSource({
+        agencyId: "milton",
+        stations: [station],
+        feeds: [miltonFeed],
+        fetch,
+        routeType: "bus",
+      }).fetchByIds({ stationIds: ["large-station"] }),
+    );
+
+    expect(calls.length).toBe(TMIX_MAX_SUBREQUESTS);
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining("station subrequest budget reached"),
+      expect.objectContaining({ dropped: 10, requested: 50 }),
+    );
+    warn.mockRestore();
   });
 });
 

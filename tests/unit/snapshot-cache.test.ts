@@ -125,6 +125,26 @@ describe("createSnapshotCache portable semantics", () => {
     expect(cache.peek()?.payload).toBe("good");
     expect(attempts).toBe(3);
   });
+
+  it("warm request within TTL does not refresh and reports HIT", async () => {
+    let now = 1_000_000;
+    const refresh = vi.fn(async () => snapshot("v1"));
+    const cache = createSnapshotCache<TestSnapshot>({
+      label: "test",
+      ttlMs: 15_000,
+      now: () => now,
+      refresh,
+    });
+
+    await cache.get();
+    now += 5_000;
+    const hit = await cache.get();
+
+    expect(hit.status).toBe("HIT");
+    expect(hit.value.payload).toBe("v1");
+    expect(hit.ageSeconds).toBe(5);
+    expect(refresh).toHaveBeenCalledTimes(1);
+  });
 });
 
 it("replaces an abandoned refresh and ignores its late completion", async () => {

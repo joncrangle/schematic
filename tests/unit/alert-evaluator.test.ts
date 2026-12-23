@@ -1,10 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { Effect, Layer, Schema } from "effect";
 import {
   isScheduleActive,
   doesAlertMatchSubscription,
   createLiveAlertEvaluatorService,
   AlertEvaluatorService,
+  incidentKeyForAlert,
 } from "~/services/notifications/AlertEvaluatorService";
 import type {
   AgencyAlert,
@@ -27,10 +28,12 @@ import {
   SubscriptionRepository,
   createD1SubscriptionRepository,
   createMemorySubscriptionRepository,
+  SubscriptionStorageError,
 } from "~/infrastructure/storage/SubscriptionRepository";
 import { createMockVapidClient } from "~/infrastructure/notifications/VapidClient";
 import { createMemoryD1 } from "../helpers/memoryD1";
 import { makeStationSchematic } from "../helpers/agency-fixtures";
+import { logger } from "~/infrastructure/logging/logger";
 
 // Fixtures date between August and October 2026; a fixed clock keeps retention from expiring them.
 const memoryRepository = () =>
@@ -52,6 +55,17 @@ describe("Commute Schedule Time Evaluation (isScheduleActive)", () => {
     expect(
       isScheduleActive(schedule, "America/Toronto", new Date("2026-08-20T03:00:00Z").getTime()),
     ).toBe(true);
+  });
+
+  it.each([
+    {
+      label: "overnight window after midnight",
+      schedule: overnightSchedule,
+      now: "2026-08-20T05:30:00Z",
+      expected: true,
+    },
+  ])("$label", ({ schedule, now, expected }) => {
+    expect(isScheduleActive(schedule, "America/Toronto", new Date(now).getTime())).toBe(expected);
   });
 });
 
@@ -155,12 +169,70 @@ describe("Alert Matching to Subscriptions (doesAlertMatchSubscription)", () => {
 
     const declared: RouteIdNormalization = { caseSensitiveRouteIds: ["AT"] };
 
-    it.each([["Change at Orchard Station", ["9"], false]])(
+    it.each([
+      ["Change at Orchard Station", ["9"], false],
+      ["Routes 15 and AT detoured", ["15"], true],
+    ])(
       'reaches a rider following a declared AT through "%s" (attributed %j): %s',
       (title, attributed, expected) => {
         expect(reaches(title, "AT", attributed, declared)).toBe(expected);
       },
     );
+
+    it.each([
+      ["Loop", "The Loop is closed"],
+      ["EPX", "Delays on EPX"],
+    ])(
+      'still reaches a rider following %s through "%s" on a notice naming another route',
+      (id, title) => {
+        expect(reaches(title, id, ["9"])).toBe(true);
+      },
+    );
+  });
+
+  it("scopes station-name favorites by agency", () => {
+    const alert: AgencyAlert = {
+      id: "kingston-union",
+      kind: "accessibility",
+      scope: "network",
+      title: "Union station elevator outage",
+      severity: "severe",
+      lifecycle: "active",
+      startsAt: fixedNow,
+      updatedAt: fixedNow,
+    };
+    const ttcStationOnly = {
+      ...baseSub,
+      favouriteLines: [],
+      favouriteStations: [{ agencyId: "ttc", stationName: "Union" }],
+      favouriteSurfaceRoutes: [],
+    };
+
+    expect(doesAlertMatchSubscription(alert, ttcStationOnly, "kingston").matches).toBe(false);
+    expect(doesAlertMatchSubscription(alert, ttcStationOnly, "ttc").matches).toBe(true);
+  });
+
+  it.each([
+    { title: "No service at Woodbine Station", stationName: "Woodbine Station", expected: true },
+  ])("uses station evidence for $title", ({ title, stationName, expected }) => {
+    const alert: AgencyAlert = {
+      id: "station-evidence",
+      kind: "suspension",
+      scope: "route",
+      title,
+      severity: "severe",
+      lifecycle: "active",
+      startsAt: fixedNow,
+      updatedAt: fixedNow,
+    };
+    const subscription = {
+      ...baseSub,
+      favouriteLines: [],
+      favouriteStations: [{ agencyId: "metro", stationName }],
+      favouriteSurfaceRoutes: [],
+    };
+
+    expect(doesAlertMatchSubscription(alert, subscription, "metro").matches).toBe(expected);
   });
 });
 
@@ -1211,6 +1283,87 @@ describe("notification recovery regressions", () => {
       }).pipe(Effect.provide(layer)),
     );
     expect(sent.some((payload) => payload.data?.alertId === "held-alert")).toBe(true);
+  });
+
+  it("logs a recipient storage failure and continues with other recipients", async () => {
+    const repository = Layer.effect(
+      SubscriptionRepository,
+      Effect.gen(function* () {
+        const memory = yield* SubscriptionRepository;
+        return {
+          ...memory,
+          completeDeliveryClaim: (claim, delivery) =>
+            claim.subscriptionId === "storage-failure"
+              ? Effect.fail(
+                  new SubscriptionStorageError({ message: "Subscription was removed mid-run" }),
+                )
+              : memory.completeDeliveryClaim(claim, delivery),
+        } satisfies typeof memory;
+      }).pipe(Effect.provide(memoryRepository())),
+    );
+    const sentTo: string[] = [];
+    const dependencies = Layer.merge(
+      repository,
+      createMockVapidClient(async (subscription) => {
+        sentTo.push(subscription.id);
+        return { success: true, statusCode: 201, expired: false };
+      }),
+    );
+    const layer = Layer.merge(
+      dependencies,
+      createLiveAlertEvaluatorService().pipe(Layer.provide(dependencies)),
+    );
+    const alert: AgencyAlert = {
+      id: "current-alert",
+      kind: "suspension",
+      scope: "line",
+      affectedLineIds: ["A"],
+      title: "Line A suspended",
+      severity: "severe",
+      lifecycle: "active",
+      startsAt: now,
+      updatedAt: now,
+    };
+    const incidentKey = incidentKeyForAlert("fictional", alert);
+    const warn = vi.spyOn(logger, "warn").mockImplementation(() => {});
+
+    try {
+      await Effect.runPromise(
+        Effect.gen(function* () {
+          const repo = yield* SubscriptionRepository;
+          const evaluator = yield* AlertEvaluatorService;
+          yield* repo.upsertSubscription(makeSubscription("storage-failure", "A", "fr-CA"));
+          yield* repo.upsertSubscription(makeSubscription("healthy-recipient"));
+          yield* repo.recordDelivery({
+            ...makeDelivery("storage-failure", "A", "en-CA"),
+            id: "prior-delivery",
+            alertId: "prior-alert",
+            incidentKey,
+          });
+
+          const summary = yield* evaluator.evaluateAndDispatch(
+            { ...emptyLiveSnapshot, alerts: [alert] },
+            now,
+          );
+
+          expect(summary.activePushesSent).toBe(2);
+          expect(
+            (yield* repo.getDelivery("fictional", "current-alert", "healthy-recipient"))?.status,
+          ).toBe("active_sent");
+          expect(
+            (yield* repo.getDelivery("fictional", "prior-alert", "storage-failure"))?.status,
+          ).toBe("active_sent");
+        }).pipe(Effect.provide(layer)),
+      );
+
+      expect(sentTo).toEqual(["storage-failure", "healthy-recipient"]);
+      expect(warn).toHaveBeenCalledWith(
+        "AlertEvaluator: subscription storage failed",
+        expect.objectContaining({ subscriptionId: "storage-failure" }),
+      );
+    } finally {
+      warn.mockRestore();
+    }
   });
 });
 

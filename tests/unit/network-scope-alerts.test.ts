@@ -117,6 +117,8 @@ describe("severe network notices at a shared station", () => {
   const status = (alert: NonNullable<typeof named>) =>
     getStationOverallStatus([alert], ["R1", "R2"], station.id, station.name).text;
 
+  const reference = { stationId: station.id, stationName: station.name };
+
   it("stays station-wide where it names the station without a route", () => {
     expect(named).toMatchObject({ scope: "network", severity: "severe" });
     expect(status(named!)).toBe("No Service");
@@ -134,6 +136,16 @@ describe("severe network notices at a shared station", () => {
     };
 
     expect(status(alert)).toBe("Service Delay");
+  });
+
+  it.each([
+    {
+      case: "its own route and a target's there",
+      alert: { ...unnamed, targets: [{ station: reference, routeId: "R2" }] },
+      text: "No Service",
+    },
+  ])("reads $text for $case", ({ alert, text }) => {
+    expect(status(alert)).toBe(text);
   });
 });
 

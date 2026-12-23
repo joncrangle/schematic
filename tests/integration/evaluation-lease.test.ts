@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Effect, Layer } from "effect";
 import type { AgencyAlert } from "~/agencies/types";
 import { dangerouslyRegisterProvider, dangerouslyResetProviders } from "~/agencies/registry";
-import { EVALUATION_LEASE_MS } from "~/domain/notifications/cron";
+import { EVALUATION_LEASE_MS, EVALUATION_RUN_DEADLINE_MS } from "~/domain/notifications/cron";
 import type { PushSubscriptionRecord } from "~/domain/notifications/types";
 import { createMockVapidClient } from "~/infrastructure/notifications/VapidClient";
 import {
@@ -34,6 +34,7 @@ import {
 } from "../helpers/env-channels";
 import { makeTestProvider } from "../helpers/agency-fixtures";
 import { createMemoryD1 } from "../helpers/memoryD1";
+import { logger } from "~/infrastructure/logging/logger";
 
 const { shared } = vi.hoisted(() => ({ shared: { repository: undefined as unknown } }));
 
@@ -213,6 +214,14 @@ describe.each(["memory", "SQL"] as const)("the evaluation lease on Workers (%s)"
     return true;
   };
 
+  async function waitOut(tick: () => Promise<void>) {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const cycle = tick();
+    await vi.advanceTimersByTimeAsync(120_000);
+    await cycle;
+    vi.useRealTimers();
+  }
+
   it("rotates past the reached recipients as it releases", async () => {
     await fastTick();
 
@@ -344,5 +353,117 @@ describe.each(["memory", "SQL"] as const)("the evaluation lease on Workers (%s)"
     await Effect.runPromise(fast!.release());
     await vi.advanceTimersByTimeAsync(5_000);
     await cycle;
+  });
+
+  it("leaves a skipped tick's work for the next one", async () => {
+    const held = (await abandonedRun(now))!;
+
+    now += MINUTE;
+    await waitOut(fastTick);
+
+    expect(evaluations).toBe(0);
+    expect(sent).toHaveLength(0);
+    expect(
+      await Effect.runPromise(repository.getDeliveriesForSubscriptions("leased", ["rider"])),
+    ).toEqual([]);
+    expect(logger.warn).toHaveBeenCalledWith(
+      "ProductionScheduler: evaluation skipped, another run holds the lease",
+      {
+        cron: ALERT_EVALUATION_CRON,
+        waitedMs: expect.any(Number),
+        skippedTicks: expect.any(Number),
+      },
+    );
+
+    await Effect.runPromise(held.release());
+    now += MINUTE;
+    await fastTick();
+
+    expect(sent).toHaveLength(1);
+  });
+
+  it("reads and writes nothing for an agency reached after the deadline", async () => {
+    const evaluate = vi.mocked(agencyTaskRunner.evaluateSnapshot).getMockImplementation()!;
+    const read = vi.spyOn(repository, "getDeliveriesForSubscriptions");
+    vi.mocked(agencyTaskRunner.evaluateSnapshot).mockImplementation(
+      (provider, snapshot, options) => {
+        now += EVALUATION_RUN_DEADLINE_MS;
+        return evaluate(provider, snapshot, { ...options, repository });
+      },
+    );
+
+    await fastTick();
+
+    expect(read).not.toHaveBeenCalled();
+    expect(sent).toHaveLength(0);
+  });
+
+  it("starts no send after the run's deadline and owes it to a later run", async () => {
+    duringSend = async () => {
+      now += EVALUATION_RUN_DEADLINE_MS;
+    };
+    await Effect.runPromise(
+      repository.upsertSubscription({
+        ...rider,
+        id: "second",
+        endpoint: "https://push.example.test/second",
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+      }),
+    );
+
+    await fastTick();
+
+    expect(sent).toHaveLength(1);
+    const owed = await Effect.runPromise(
+      repository.getDeliveriesForSubscriptions("leased", ["rider", "second"]),
+    );
+    expect(owed.map((row) => row.status).sort()).toEqual(["active_sent", "push_owed"]);
+
+    duringSend = async () => {};
+    now += MINUTE;
+    await fastTick();
+    expect(sent).toHaveLength(2);
+  });
+
+  it("takes over a lease that has expired", async () => {
+    await abandonedRun(now);
+
+    now += EVALUATION_LEASE_MS - 1;
+    await waitOut(fastTick);
+    expect(sent).toHaveLength(0);
+
+    now += 1;
+    await fastTick();
+    expect(sent).toHaveLength(1);
+  });
+});
+
+describe.each(["memory", "SQL"] as const)("lease ownership (%s)", (store) => {
+  async function repository() {
+    const db = await createMemoryD1();
+    return Effect.runPromise(
+      Effect.gen(function* () {
+        return yield* SubscriptionRepository;
+      }).pipe(
+        Effect.provide(
+          store === "SQL"
+            ? createD1SubscriptionRepository(db, { fallbackTimezone: "UTC" })
+            : createMemorySubscriptionRepository(),
+        ),
+      ),
+    );
+  }
+
+  it("cannot release a lease another run has since taken", async () => {
+    const repo = await repository();
+    const take = (at: number) =>
+      Effect.runPromise(repo.acquireEvaluationLease(CURSOR, at, EVALUATION_LEASE_MS));
+    const first = (await take(NOW))!;
+    await take(NOW + EVALUATION_LEASE_MS);
+
+    await Effect.runPromise(first.release());
+
+    expect(await take(NOW + EVALUATION_LEASE_MS + 1)).toBeNull();
   });
 });

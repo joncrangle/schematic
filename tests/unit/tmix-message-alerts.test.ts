@@ -144,4 +144,11 @@ describe("AnyRide message alert source", () => {
     expect(fetch).toHaveBeenCalledTimes(TMIX_MAX_SUBREQUESTS);
     expect(snapshot.freshness).toBe("stale");
   });
+
+  it("treats a zero-byte unknown-stop answer as incomplete, not as an empty stop", async () => {
+    const fetch = anyRideFetch((stopId) =>
+      stopId === "S2" ? new Response(null, { status: 204 }) : new Response(wireBody([])),
+    );
+    expect((await readAlerts(fetch, stopSource())).freshness).toBe("stale");
+  });
 });

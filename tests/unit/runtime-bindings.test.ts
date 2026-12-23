@@ -6,6 +6,7 @@ import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vites
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { Effect, Layer } from "effect";
 
 /**
  * Tests for the single runtime storage-binding seam.
@@ -75,6 +76,23 @@ describe("resolveRuntimeBinding", () => {
       expect(refusal.message).toContain("DATA_DIR");
     },
   );
+
+  it("evicts a failed election so the next caller retries the ladder", async () => {
+    // First election fails: DATA_DIR points into a directory that does
+    // not exist, and the Bun arm is forced so the open error propagates.
+    vi.stubGlobal("Bun", {});
+    process.env.DATA_DIR = join(tmpdir(), `ttc-missing-${crypto.randomUUID()}`, "elected.db");
+
+    const { resolveRuntimeBinding } = await loadSeam();
+    await expect(resolveRuntimeBinding("DB_TRANSIT")).rejects.toThrow();
+
+    // Misconfiguration fixed: the binding now arrives via globalThis.env. The
+    // second resolve must retry the ladder instead of replaying the rejection.
+    const sentinel = { __sentinelD1: true };
+    setGlobalEnv({ DB_TRANSIT: sentinel });
+    const db = await resolveRuntimeBinding("DB_TRANSIT");
+    expect(db).toBe(sentinel);
+  });
 });
 
 // Probe once at collection time: without node:sqlite the file-backed suite
@@ -113,5 +131,28 @@ describe.skipIf(!databaseSync)("file-backed election via DATA_DIR", () => {
       exec: expect.any(Function),
       prepare: expect.any(Function),
     });
+  });
+});
+
+describe("storage layer factories", () => {
+  async function buildRefused<A>(layer: Layer.Layer<A>): Promise<string> {
+    let caught: unknown;
+    try {
+      await Effect.runPromise(Effect.scoped(Layer.build(layer)));
+    } catch (err) {
+      caught = err;
+    }
+    expect(caught).toBeDefined();
+    return (caught as AggregateError).errors?.map(String).join(" ") ?? String(caught);
+  }
+
+  it("makeSurfaceDataStoreLayer elects under DB_TRANSIT and refuses naming it", async () => {
+    setGlobalEnv({});
+    const { makeSurfaceDataStoreLayer } =
+      await import("~/infrastructure/storage/d1SurfaceDataStore");
+
+    const refusal = await buildRefused(makeSurfaceDataStoreLayer("sample"));
+
+    expect(refusal).toContain('"DB_TRANSIT"');
   });
 });

@@ -189,4 +189,21 @@ describe("trip-only pushes", () => {
     expect(results.map(({ queued }) => queued)).toEqual(Array(12).fill(["trips"]));
     expect(subscribers).toHaveLength(1);
   });
+
+  it("try a refused recipient no further in the same run", async () => {
+    const second = { ...trips, id: "second", title: "More trips cancelled" };
+    const { results } = await evaluate([{ alerts: [trips, second] }], () => rejected(503));
+
+    expect(results[0]!.queued).toEqual(["trips"]);
+  });
+
+  it("leave one all-clear to the route row when both end together", async () => {
+    const { results } = await evaluate([
+      { alerts: [trips] },
+      { alerts: [trips, route] },
+      { alerts: [] },
+    ]);
+
+    expect(results[2]).toEqual({ first: ["clear route"], queued: [] });
+  });
 });

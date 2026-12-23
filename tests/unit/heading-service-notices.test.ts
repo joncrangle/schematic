@@ -196,3 +196,32 @@ it.each([
   const snapshot = interpretSnapshot(feed, { agencyId: "sample", now });
   expect(snapshot.alerts).toMatchObject([{ scope: "network", lifecycle, severity }]);
 });
+
+it("retires component outages from their published date range", () => {
+  const now = Date.parse("2026-11-07T12:00:00Z");
+  const feed = decodeHeadingServiceNotices(
+    '<div class="maincontentparct"><div class="alert-body"><h2><span class="title-text">October 19 - November 6, 2026: East Station elevator temporarily closed</span></h2><p>Use the replacement shuttle.</p></div></div>',
+    "https://example.test/board",
+    now,
+  );
+  const snapshot = interpretSnapshot(feed, {
+    agencyId: "sample",
+    now,
+    interpretation: { titleDateTimezone: "America/Edmonton" },
+  });
+  expect(snapshot.alerts[0].lifecycle).toBe("expired");
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Edmonton",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(snapshot.alerts[0].endsAt);
+  expect(parts.filter((part) => part.type !== "literal").map((part) => part.value)).toEqual([
+    "2026",
+    "11",
+    "07",
+    "00",
+  ]);
+});

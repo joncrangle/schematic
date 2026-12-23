@@ -54,7 +54,10 @@ describe("toServiceAlerts", () => {
         }),
       ),
     );
-    expect(alerts.map((alert) => alert.description)).toEqual(["Elm", "Oak"]);
+    expect(alerts).toMatchObject([
+      { scope: "station", description: "Elm" },
+      { scope: "station", description: "Oak" },
+    ]);
   });
   it("names the stops of a textless placeholder notice widened to the network", () => {
     const [alert] = formatAlerts([
@@ -100,6 +103,18 @@ describe("toServiceAlerts", () => {
 
     expect(withDescription?.description).toBe("Signal issue");
     expect(withoutDescription?.description).toBe("Delay at Yonge");
+  });
+
+  it("de-duplicates route-only slow-service notices by content and route set", () => {
+    const alerts = formatAlerts(
+      [
+        { id: "first", affectedRouteIds: ["36", "40"] },
+        { id: "republished", affectedRouteIds: ["36", "40"] },
+        { id: "other-routes", affectedRouteIds: ["36", "50"] },
+      ].map((overrides) => makeAgencyAlert({ kind: "slow-service", ...overrides })),
+    );
+
+    expect(alerts.map((alert) => alert.id)).toEqual(["first", "other-routes"]);
   });
 });
 

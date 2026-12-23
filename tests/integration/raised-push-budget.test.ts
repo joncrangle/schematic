@@ -145,6 +145,8 @@ const raisedRow = (
 
 type Read = Readonly<Record<string, readonly AgencyAlert[]>>;
 
+const DAY = 24 * 60 * MINUTE;
+
 describe.skipIf(!DatabaseSync)("rule-raised pushes within a Workers query budget", () => {
   /** Runs one scheduled tick per read; returns each tick's pushes and the rows left. */
   async function run(
@@ -317,6 +319,10 @@ describe.skipIf(!DatabaseSync)("rule-raised pushes within a Workers query budget
   const range = (from: number, to: number) =>
     Array.from({ length: to - from + 1 }, (_, index) => from + index);
 
+  // The tick fires just before the quiet riders' window opens, and the due pushes take the
+  // run past it, so only the leftover work finds them open.
+  const opening = { window: { start: "12:05", end: "13:00" } };
+
   it.each<[string, Read, PushSubscriptionRecord[], AlertDeliveryRecord[]]>([
     [
       "a due agency also holds one in another language",
@@ -466,6 +472,10 @@ describe.skipIf(!DatabaseSync)("rule-raised pushes within a Workers query budget
     const empty = { alpha: [], beta: [] };
     const other = rider("other", "beta");
 
+    const never = rider("quiet", "alpha", {
+      commuteSchedules: [{ ...quiet.commuteSchedules[0]!, enabled: false }],
+    });
+
     it.each<[string, PushSubscriptionRecord, AlertDeliveryRecord, string[]]>([
       ["its notice ends outside the window", quiet, raisedRow("quiet", "alpha"), []],
       [
@@ -480,6 +490,12 @@ describe.skipIf(!DatabaseSync)("rule-raised pushes within a Workers query budget
         raisedRow("quiet", "alpha"),
         ["alpha"],
       ],
+      [
+        "its rider can never be notified and it is eight days held",
+        never,
+        raisedRow("quiet", "alpha", { lapsedSince: BASE - 9 * DAY }),
+        [],
+      ],
     ])("closes it when %s", async (_, subscriber, row, partial) => {
       const minutes = [0, 1, 120, 121];
 
@@ -492,5 +508,57 @@ describe.skipIf(!DatabaseSync)("rule-raised pushes within a Workers query budget
       expect(raised.quiet).not.toBe("active_sent");
       expect(sent.flat().filter((push) => !push.includes("ended"))).toEqual([]);
     });
+  });
+
+  it("spends one subrequest budget on the leftover work and everything before it", async () => {
+    const quiet = Array.from({ length: 15 }, (_, index) =>
+      rider(`quiet-${index}`, "beta", opening),
+    );
+
+    const { sent } = await run(
+      [{ alpha: [suspension], beta: [raisedNotices[0]!] }],
+      [...dueRiders(40, "alpha"), ...quiet],
+      {
+        rows: quiet.map((each) => raisedRow(each.id, "beta")),
+        minutes: [3.75],
+        sendMs: 500,
+        countsSubrequests: true,
+      },
+    );
+
+    expect(sent[0]).toHaveLength(49);
+  });
+
+  it("costs no push a query when due riders in earlier agencies hold raised rows", async () => {
+    // The riders are in the main pass, so each would reserve a write for a row that is saved
+    // apart from it, after every push.
+    const agencies = ["alder", "ash", "aspen", "birch"];
+    const holders = agencies.map((agencyId) => rider(`holder-${agencyId}`, agencyId));
+    const read = { alder: [], ash: [], aspen: [], birch: [], oak: [suspension] };
+
+    const { withRows, without } = await compare(
+      [read],
+      [...holders, ...dueRiders(8, "oak")],
+      holders.map((each) => raisedRow(each.id, each.favouriteLines[0]!.agencyId)),
+      range(8, 24),
+    );
+
+    const suspensions = (lists: string[][]) =>
+      lists.map((sent) => sent.filter((push) => push.endsWith(" suspension")));
+    expect(suspensions(withRows)).toEqual(suspensions(without));
+    // The limits reach budgets that only just fit the pushes.
+    expect(new Set(suspensions(without).map((sent) => sent.length)).size).toBeGreaterThan(2);
+  });
+
+  it("reads no raised row on a partial read after that time", async () => {
+    const reads = [{ alpha: [], beta: [suspension] }];
+    const riders = [rider("held", "alpha"), rider("second", "beta")];
+    const rows = [raisedRow("held", "alpha")];
+
+    const quick = await run(reads, riders, { rows, partial: ["alpha"] });
+    const slow = await run(reads, riders, { rows, partial: ["alpha"], sendMs: 46_000 });
+
+    expect(quick.timed).toEqual(["held"]);
+    expect(slow.timed).toEqual([]);
   });
 });

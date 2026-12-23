@@ -126,6 +126,13 @@ const elmClosure: Notice = {
 };
 
 describe("an all-clear beside a merged notice with a severe copy", () => {
+  const equipmentCopy: Notice = {
+    id: "merged",
+    title: "Elevator out at Oak",
+    affectedStations: ["oak-1"],
+    effect: "ACCESSIBILITY_ISSUE",
+  };
+
   it("waits while an undated severe copy is open beside a future dated one", async () => {
     const zone = "America/Toronto";
     const nextWeek = new Intl.DateTimeFormat("en-US", {
@@ -222,4 +229,17 @@ describe("an all-clear beside a merged notice with a severe copy", () => {
       ),
     ).not.toThrow();
   });
+
+  it.each([["an equipment copy", equipmentCopy, "All service suspended"]])(
+    "waits when %s shares its ID with '%s'",
+    async (_, shown, title) => {
+      const merged = [shown, { id: "merged", title, effect: "NO_SERVICE" }];
+
+      const [first, second] = await replay(rider, [[routeClosure, ...merged], merged]);
+
+      expect(first).not.toEqual([]);
+      expect(second).toEqual([]);
+      expect(snapshotOf(merged, START).alerts).toMatchObject([{ scope: "network" }]);
+    },
+  );
 });

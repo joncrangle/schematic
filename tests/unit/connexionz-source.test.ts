@@ -174,6 +174,14 @@ describe("Connexionz platform departures", () => {
     expect(asked.boards).toBeGreaterThanOrEqual(7);
     expect(result.partial).toBe(true);
   });
+
+  it.each([["another stop's document", board("other", [{ ET: 9 }])]])(
+    "fails on %s instead of reporting an empty board",
+    async (_name, document) => {
+      const result = await departures("mid", () => document);
+      expect(result).toMatchObject({ partial: true, arrivals: [] });
+    },
+  );
 });
 
 describe("Connexionz vehicles", () => {
@@ -201,4 +209,11 @@ describe("Connexionz vehicles", () => {
     expect(result.vehicles[0].latitude).toBeCloseTo(44.55, 1);
     expect(result.vehicles[0].longitude).toBeCloseTo(-123.377, 2);
   });
+
+  it.each([["a stale document", { created: "11:58 AM", trips: [] }]])(
+    "fails on %s",
+    async (_name, document) => {
+      await expect(vehicles(document)).rejects.toThrow();
+    },
+  );
 });

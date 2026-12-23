@@ -98,6 +98,12 @@ describe.each([
       "2026-03-03T18:00:00Z",
       "expired",
     ],
+    [
+      "through a short clock-change day",
+      [[from, "2026-03-08T06:00:00Z"]],
+      "2026-03-09T04:59:00Z",
+      "active",
+    ],
   ])("keeps a notice %s", async (_, periods, now, lifecycle) => {
     expect((await read(encode(periods), format, now, true)).lifecycle).toBe(lifecycle);
   });
