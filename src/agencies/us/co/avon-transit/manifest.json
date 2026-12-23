@@ -1,0 +1,192 @@
+{
+  "id": "avon-transit",
+  "name": "Avon Transit",
+  "shortName": "Avon Transit",
+  "serviceArea": "Avon, Colorado",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "co"
+  },
+  "bounds": [
+    {
+      "minLat": 39.627,
+      "maxLat": 39.66,
+      "minLon": -106.55,
+      "maxLon": -106.493
+    },
+    {
+      "minLat": 39.603,
+      "maxLat": 39.627,
+      "minLon": -106.525,
+      "maxLon": -106.515
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Avon Transit, Town of Avon; live data via Downtowner",
+    "url": "https://www.avon.org/2038/Mobility",
+    "license": "No explicit reuse terms were found for the published GTFS and rider map data.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Avon Transit GTFS",
+        "url": "https://www.avon.org/DocumentCenter/View/25051/TownOfAvon_gtfs",
+        "cacheFileName": "avon-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1D4ED8",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "downtowner",
+        "format": "json",
+        "url": "https://avon.downtownerapp.com",
+        "pollIntervalSeconds": 30,
+        "stopIds": {
+          "13": "001_AS",
+          "27": "002_WP",
+          "18": "003_A",
+          "26": "004_WBC",
+          "25": "005_SMV",
+          "14": "006_CS",
+          "15": "007_CM",
+          "20": "008_CSMF",
+          "34": "009_LP",
+          "4": "010_W",
+          "23": "011_PW",
+          "16": "013_CL",
+          "21": "014_CI",
+          "22": "015_LS",
+          "12": "016_EL",
+          "24": "017_RE",
+          "1": "018_BRW",
+          "2": "019_BRE",
+          "3": "020_SHS",
+          "6": "021_ANB",
+          "7": "022_LJ",
+          "8": "023_ACCR",
+          "9": "024_EN",
+          "10": "025_SD",
+          "11": "026_EW",
+          "17": "027_NK",
+          "35": "028_WRR",
+          "19": "029_BCV",
+          "36": "030_NSP",
+          "39": "031_WF",
+          "37": "032_OD",
+          "38": "033_OS",
+          "40": "034_SL"
+        },
+        "routeIds": {
+          "10": "rt_skier"
+        },
+        "sharedLoop": {
+          "routeIds": ["13", "14", "15"],
+          "stopRoutes": {
+            "8": "rt_red",
+            "9": "rt_red",
+            "10": "rt_red",
+            "11": "rt_red",
+            "17": "rt_red",
+            "1": "rt_red",
+            "2": "rt_red",
+            "3": "rt_red",
+            "6": "rt_red",
+            "7": "rt_red",
+            "12": "rt_blue",
+            "24": "rt_blue",
+            "27": "rt_blue",
+            "18": "rt_blue",
+            "26": "rt_blue",
+            "25": "rt_blue",
+            "14": "rt_blue",
+            "15": "rt_blue",
+            "20": "rt_blue",
+            "34": "rt_blue",
+            "16": "rt_blue",
+            "21": "rt_blue",
+            "22": "rt_blue",
+            "13": {
+              "12": "rt_blue",
+              "14": "rt_blue",
+              "8": "rt_red",
+              "17": "rt_red"
+            },
+            "4": {
+              "6": "rt_red",
+              "16": "rt_blue"
+            },
+            "23": {
+              "6": "rt_red",
+              "16": "rt_blue"
+            }
+          }
+        },
+        "destinations": {
+          "10": {
+            "stopId": "029_BCV",
+            "name": "Beaver Creek Village"
+          }
+        }
+      }
+    ]
+  },
+  "routeShortNames": {
+    "rt_blue": "Blue",
+    "rt_red": "Red",
+    "rt_skier": "Skier",
+    "rt_rest": "Restaurant",
+    "rt_wild": "Wildridge"
+  },
+  "popularSurfaceRoutes": ["rt_blue", "rt_red", "rt_skier", "rt_rest", "rt_wild"],
+  "cityPresets": [
+    {
+      "name": "Avon Station",
+      "lat": 39.63407,
+      "lon": -106.52438
+    },
+    {
+      "name": "Walmart",
+      "lat": 39.62747,
+      "lon": -106.50187
+    },
+    {
+      "name": "Beaver Creek Village",
+      "lat": 39.60393,
+      "lon": -106.5186
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Denver",
+    "lineIds": ["rt_blue", "rt_red", "rt_skier", "rt_rest", "rt_wild"],
+    "routeNames": {
+      "rt_blue": ["Blue Line"],
+      "rt_red": ["Red Line"],
+      "rt_skier": ["Skier Express"],
+      "rt_rest": ["Restaurant Shuttle"],
+      "rt_wild": ["Wildridge Shuttle", "Wildridge Weekend Shuttle"]
+    }
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "downtowner-announcements",
+      "url": "https://avon.downtownerapp.com/routes_announcements.php",
+      "language": "en",
+      "pollIntervalSeconds": 300,
+      "coverage": "partial"
+    }
+  ]
+}

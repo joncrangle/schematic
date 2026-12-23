@@ -1,0 +1,1144 @@
+{
+  "viewBoxWidth": 1560,
+  "viewBoxHeight": 1000,
+  "lines": [
+    {
+      "id": "rt_wild",
+      "name": "Wildridge Weekend Shuttle",
+      "color": "#7E3FF2",
+      "points": [
+        {
+          "x": 600,
+          "y": 920
+        },
+        {
+          "x": 600,
+          "y": 160
+        },
+        {
+          "x": 540,
+          "y": 100
+        },
+        {
+          "x": 100,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "rt_rest",
+      "name": "Restaurant Shuttle",
+      "color": "#FACC15",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 980,
+          "y": 500
+        },
+        {
+          "x": 1030,
+          "y": 450
+        },
+        {
+          "x": 980,
+          "y": 400
+        },
+        {
+          "x": 940,
+          "y": 400
+        },
+        {
+          "x": 800,
+          "y": 260
+        },
+        {
+          "x": 740,
+          "y": 260
+        },
+        {
+          "x": 740,
+          "y": 360
+        },
+        {
+          "x": 700,
+          "y": 400
+        },
+        {
+          "x": 640,
+          "y": 400
+        },
+        {
+          "x": 600,
+          "y": 440
+        },
+        {
+          "x": 600,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "rt_skier",
+      "name": "Skier Express",
+      "color": "#10B981",
+      "points": [
+        {
+          "x": 780,
+          "y": 500
+        },
+        {
+          "x": 980,
+          "y": 500
+        },
+        {
+          "x": 1030,
+          "y": 450
+        },
+        {
+          "x": 980,
+          "y": 400
+        },
+        {
+          "x": 640,
+          "y": 400
+        },
+        {
+          "x": 600,
+          "y": 440
+        },
+        {
+          "x": 600,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "rt_blue",
+      "name": "Blue Line",
+      "color": "#1D4ED8",
+      "points": [
+        {
+          "x": 240,
+          "y": 680
+        },
+        {
+          "x": 200,
+          "y": 680
+        },
+        {
+          "x": 140,
+          "y": 620
+        },
+        {
+          "x": 140,
+          "y": 300
+        },
+        {
+          "x": 200,
+          "y": 240
+        },
+        {
+          "x": 520,
+          "y": 240
+        },
+        {
+          "x": 600,
+          "y": 320
+        },
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 1000,
+          "y": 500
+        },
+        {
+          "x": 1160,
+          "y": 660
+        },
+        {
+          "x": 1360,
+          "y": 660
+        },
+        {
+          "x": 1390,
+          "y": 630
+        },
+        {
+          "x": 1390,
+          "y": 610
+        },
+        {
+          "x": 1360,
+          "y": 580
+        },
+        {
+          "x": 1200,
+          "y": 580
+        },
+        {
+          "x": 1020,
+          "y": 400
+        },
+        {
+          "x": 640,
+          "y": 400
+        },
+        {
+          "x": 600,
+          "y": 440
+        },
+        {
+          "x": 600,
+          "y": 640
+        },
+        {
+          "x": 560,
+          "y": 680
+        },
+        {
+          "x": 240,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "rt_red",
+      "name": "Red Line",
+      "color": "#E63946",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 660,
+          "y": 560
+        },
+        {
+          "x": 880,
+          "y": 560
+        },
+        {
+          "x": 1000,
+          "y": 680
+        },
+        {
+          "x": 1000,
+          "y": 740
+        },
+        {
+          "x": 960,
+          "y": 780
+        },
+        {
+          "x": 700,
+          "y": 780
+        },
+        {
+          "x": 640,
+          "y": 720
+        },
+        {
+          "x": 640,
+          "y": 540
+        },
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 740,
+          "y": 500
+        },
+        {
+          "x": 740,
+          "y": 240
+        },
+        {
+          "x": 800,
+          "y": 180
+        },
+        {
+          "x": 1400,
+          "y": 180
+        },
+        {
+          "x": 1460,
+          "y": 240
+        },
+        {
+          "x": 1460,
+          "y": 600
+        },
+        {
+          "x": 1400,
+          "y": 660
+        },
+        {
+          "x": 1360,
+          "y": 660
+        },
+        {
+          "x": 1390,
+          "y": 630
+        },
+        {
+          "x": 1390,
+          "y": 610
+        },
+        {
+          "x": 1360,
+          "y": 580
+        },
+        {
+          "x": 1200,
+          "y": 580
+        },
+        {
+          "x": 1120,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 500
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "avon-station",
+      "name": "Avon Station",
+      "x": 600,
+      "y": 500,
+      "lines": ["rt_blue", "rt_red", "rt_skier", "rt_rest", "rt_wild"],
+      "label": {
+        "x": 574,
+        "y": 506,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "westgate",
+      "name": "Westgate Plaza",
+      "x": 240,
+      "y": 680,
+      "lines": ["rt_blue"],
+      "label": {
+        "x": 240,
+        "y": 716,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "aspens",
+      "name": "Aspens",
+      "x": 140,
+      "y": 440,
+      "lines": ["rt_blue"],
+      "label": {
+        "x": 166,
+        "y": 446,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "west-beaver-creek",
+      "name": "West Beaver Creek Blvd",
+      "x": 360,
+      "y": 240,
+      "lines": ["rt_blue"],
+      "label": {
+        "x": 360,
+        "y": 212,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sheraton",
+      "name": "Sheraton",
+      "x": 600,
+      "y": 350,
+      "lines": ["rt_blue"],
+      "label": {
+        "x": 574,
+        "y": 356,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "christy-sports",
+      "name": "Christy Sports",
+      "x": 780,
+      "y": 500,
+      "lines": ["rt_skier", "rt_blue", "rt_red", "rt_rest"],
+      "label": {
+        "x": 780,
+        "y": 536,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "city-market",
+      "name": "City Market",
+      "x": 870,
+      "y": 500,
+      "lines": ["rt_skier", "rt_blue", "rt_red", "rt_rest"],
+      "label": {
+        "x": 870,
+        "y": 472,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "chapel-square",
+      "name": "Chapel Square",
+      "x": 960,
+      "y": 500,
+      "lines": ["rt_skier", "rt_blue", "rt_rest"],
+      "label": {
+        "x": 960,
+        "y": 536,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 1360,
+      "y": 660,
+      "lines": ["rt_blue", "rt_red"],
+      "label": {
+        "x": 1340,
+        "y": 696,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "piedmont",
+      "name": "Piedmont",
+      "x": 1200,
+      "y": 580,
+      "lines": ["rt_blue", "rt_red"],
+      "label": {
+        "x": 1230,
+        "y": 554,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "christie-lodge",
+      "name": "Christie Lodge",
+      "x": 940,
+      "y": 400,
+      "lines": ["rt_skier", "rt_blue", "rt_rest"],
+      "label": {
+        "x": 950,
+        "y": 372,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "comfort-inn",
+      "name": "Comfort Inn",
+      "x": 690,
+      "y": 400,
+      "lines": ["rt_skier", "rt_blue", "rt_rest"],
+      "label": {
+        "x": 690,
+        "y": 436,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lake-street",
+      "name": "Lake Street",
+      "x": 600,
+      "y": 440,
+      "lines": ["rt_skier", "rt_blue", "rt_rest"],
+      "label": {
+        "x": 574,
+        "y": 446,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "elk-lot",
+      "name": "Elk Lot",
+      "x": 600,
+      "y": 600,
+      "lines": ["rt_blue"],
+      "label": {
+        "x": 574,
+        "y": 606,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "river-edge",
+      "name": "River Edge",
+      "x": 400,
+      "y": 680,
+      "lines": ["rt_blue"],
+      "label": {
+        "x": 400,
+        "y": 716,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "buffalo-ridge-west",
+      "name": "Buffalo Ridge West",
+      "x": 940,
+      "y": 180,
+      "lines": ["rt_red"],
+      "label": {
+        "x": 940,
+        "y": 152,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "buffalo-ridge-east",
+      "name": "Buffalo Ridge East",
+      "x": 1180,
+      "y": 180,
+      "lines": ["rt_red"],
+      "label": {
+        "x": 1180,
+        "y": 152,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "spring-hill",
+      "name": "Spring Hill Suites",
+      "x": 1460,
+      "y": 400,
+      "lines": ["rt_red"],
+      "label": {
+        "x": 1434,
+        "y": 406,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "avon-crossing",
+      "name": "Avon Crossing",
+      "x": 760,
+      "y": 560,
+      "lines": ["rt_red"],
+      "label": {
+        "x": 760,
+        "y": 596,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eaglebend-north",
+      "name": "Eaglebend North",
+      "x": 940,
+      "y": 620,
+      "lines": ["rt_red"],
+      "label": {
+        "x": 914,
+        "y": 640,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "stonebridge",
+      "name": "Stonebridge Drive",
+      "x": 1000,
+      "y": 710,
+      "lines": ["rt_red"],
+      "label": {
+        "x": 1026,
+        "y": 716,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "eaglebend-west",
+      "name": "Eaglebend West",
+      "x": 820,
+      "y": 780,
+      "lines": ["rt_red"],
+      "label": {
+        "x": 820,
+        "y": 816,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "northside",
+      "name": "Northside Kitchen",
+      "x": 740,
+      "y": 260,
+      "lines": ["rt_red", "rt_rest"],
+      "label": {
+        "x": 714,
+        "y": 266,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "westin",
+      "name": "Westin Riverfront",
+      "x": 600,
+      "y": 820,
+      "lines": ["rt_rest"],
+      "label": {
+        "x": 574,
+        "y": 826,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "beaver-creek-village",
+      "name": "Beaver Creek Village",
+      "x": 600,
+      "y": 920,
+      "lines": ["rt_skier", "rt_rest", "rt_wild"],
+      "terminal": true,
+      "label": {
+        "x": 600,
+        "y": 956,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "firehouse",
+      "name": "Wildridge Firehouse",
+      "x": 500,
+      "y": 100,
+      "lines": ["rt_wild"],
+      "label": {
+        "x": 500,
+        "y": 72,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "long-spur",
+      "name": "Saddle Ridge & Long Spur",
+      "x": 400,
+      "y": 100,
+      "lines": ["rt_wild"],
+      "label": {
+        "x": 400,
+        "y": 136,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "saddle-ridge",
+      "name": "Saddle Ridge Loop",
+      "x": 300,
+      "y": 100,
+      "lines": ["rt_wild"],
+      "label": {
+        "x": 300,
+        "y": 72,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "draw-spur",
+      "name": "Old Trail & Draw Spur",
+      "x": 200,
+      "y": 100,
+      "lines": ["rt_wild"],
+      "label": {
+        "x": 200,
+        "y": 136,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "oneal",
+      "name": "O'Neal Spur Park",
+      "x": 100,
+      "y": 100,
+      "lines": ["rt_wild"],
+      "terminal": true,
+      "label": {
+        "x": 100,
+        "y": 72,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "rt_wild": [
+      "beaver-creek-village",
+      "avon-station",
+      "firehouse",
+      "long-spur",
+      "saddle-ridge",
+      "draw-spur",
+      "oneal"
+    ],
+    "rt_rest": [
+      "avon-station",
+      "christy-sports",
+      "city-market",
+      "chapel-square",
+      "christie-lodge",
+      "northside",
+      "comfort-inn",
+      "lake-street",
+      "westin",
+      "beaver-creek-village"
+    ],
+    "rt_skier": [
+      "christy-sports",
+      "city-market",
+      "chapel-square",
+      "christie-lodge",
+      "comfort-inn",
+      "lake-street",
+      "avon-station",
+      "beaver-creek-village"
+    ],
+    "rt_blue": [
+      "westgate",
+      "aspens",
+      "west-beaver-creek",
+      "sheraton",
+      "avon-station",
+      "christy-sports",
+      "city-market",
+      "chapel-square",
+      "walmart",
+      "piedmont",
+      "christie-lodge",
+      "comfort-inn",
+      "lake-street",
+      "elk-lot",
+      "river-edge"
+    ],
+    "rt_red": [
+      "avon-station",
+      "avon-crossing",
+      "eaglebend-north",
+      "stonebridge",
+      "eaglebend-west",
+      "northside",
+      "buffalo-ridge-west",
+      "buffalo-ridge-east",
+      "spring-hill",
+      "walmart",
+      "piedmont",
+      "city-market",
+      "christy-sports"
+    ]
+  },
+  "badges": [
+    {
+      "line": "rt_blue",
+      "num": "B",
+      "x": 112,
+      "y": 540,
+      "color": "#1D4ED8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "rt_red",
+      "num": "R",
+      "x": 1490,
+      "y": 520,
+      "color": "#E63946",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "rt_skier",
+      "num": "S",
+      "x": 978,
+      "y": 450,
+      "color": "#10B981",
+      "textColor": "#000000"
+    },
+    {
+      "line": "rt_rest",
+      "num": "RS",
+      "x": 890,
+      "y": 306,
+      "color": "#FACC15",
+      "textColor": "#000000"
+    },
+    {
+      "line": "rt_wild",
+      "num": "W",
+      "x": 628,
+      "y": 190,
+      "color": "#7E3FF2",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1540,
+      "minY": 40,
+      "maxY": 980
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -106.5377,
+    "refLonEast": -106.5019,
+    "refXWest": 200,
+    "refXEast": 1360,
+    "refLatNorth": 39.6341,
+    "refLatSouth": 39.6039,
+    "refYNorth": 500,
+    "refYSouth": 920
+  },
+  "stationAliases": {
+    "id:001_AS": "avon-station",
+    "id:002_WP": "westgate",
+    "id:003_A": "aspens",
+    "id:004_WBC": "west-beaver-creek",
+    "id:005_SMV": "sheraton",
+    "id:006_CS": "christy-sports",
+    "id:022_LJ": "christy-sports",
+    "id:007_CM": "city-market",
+    "id:021_ANB": "city-market",
+    "id:008_CSMF": "chapel-square",
+    "id:010_W": "walmart",
+    "id:011_PW": "piedmont",
+    "id:013_CL": "christie-lodge",
+    "id:014_CI": "comfort-inn",
+    "id:015_LS": "lake-street",
+    "id:016_EL": "elk-lot",
+    "id:017_RE": "river-edge",
+    "id:018_BRW": "buffalo-ridge-west",
+    "id:019_BRE": "buffalo-ridge-east",
+    "id:020_SHS": "spring-hill",
+    "id:023_ACCR": "avon-crossing",
+    "id:024_EN": "eaglebend-north",
+    "id:025_SD": "stonebridge",
+    "id:026_EW": "eaglebend-west",
+    "id:027_NK": "northside",
+    "id:028_WRR": "westin",
+    "id:029_BCV": "beaver-creek-village",
+    "id:031_WF": "firehouse",
+    "id:034_SL": "long-spur",
+    "id:033_OS": "saddle-ridge",
+    "id:032_OD": "draw-spur",
+    "id:030_NSP": "oneal"
+  },
+  "departureStopAliases": {
+    "id:009_LP": "walmart"
+  },
+  "stationIndex": [
+    {
+      "id": "003_A",
+      "schematicId": "aspens",
+      "name": "Aspens",
+      "lat": 39.6378456,
+      "lon": -106.53485,
+      "lines": ["rt_blue"],
+      "platformIds": ["003_A"],
+      "departureRouteIds": ["rt_blue"]
+    },
+    {
+      "id": "023_ACCR",
+      "schematicId": "avon-crossing",
+      "name": "Avon Crossing",
+      "lat": 39.6312855,
+      "lon": -106.5191791,
+      "lines": ["rt_red"],
+      "platformIds": ["023_ACCR"],
+      "departureRouteIds": ["rt_red"]
+    },
+    {
+      "id": "001_AS",
+      "schematicId": "avon-station",
+      "name": "Avon Station",
+      "lat": 39.634066,
+      "lon": -106.524379,
+      "lines": ["rt_blue", "rt_red", "rt_rest", "rt_skier", "rt_wild"],
+      "platformIds": ["001_AS"],
+      "departureRouteIds": ["rt_blue", "rt_red", "rt_rest", "rt_skier", "rt_wild"]
+    },
+    {
+      "id": "029_BCV",
+      "schematicId": "beaver-creek-village",
+      "name": "Beaver Creek Village",
+      "lat": 39.603928487829364,
+      "lon": -106.51860107808724,
+      "lines": ["rt_rest", "rt_skier", "rt_wild"],
+      "platformIds": ["029_BCV"],
+      "departureRouteIds": ["rt_rest", "rt_skier", "rt_wild"]
+    },
+    {
+      "id": "019_BRE",
+      "schematicId": "buffalo-ridge-east",
+      "name": "Buffalo Ridge East",
+      "lat": 39.632445,
+      "lon": -106.504386,
+      "lines": ["rt_red"],
+      "platformIds": ["019_BRE"],
+      "departureRouteIds": ["rt_red"]
+    },
+    {
+      "id": "018_BRW",
+      "schematicId": "buffalo-ridge-west",
+      "name": "Buffalo Ridge West",
+      "lat": 39.633326,
+      "lon": -106.507179,
+      "lines": ["rt_red"],
+      "platformIds": ["018_BRW"],
+      "departureRouteIds": ["rt_red"]
+    },
+    {
+      "id": "008_CSMF",
+      "schematicId": "chapel-square",
+      "name": "Chapel Square",
+      "lat": 39.633018,
+      "lon": -106.518444,
+      "lines": ["rt_blue", "rt_rest", "rt_skier"],
+      "platformIds": ["008_CSMF"],
+      "departureRouteIds": ["rt_blue", "rt_rest", "rt_skier"]
+    },
+    {
+      "id": "013_CL",
+      "schematicId": "christie-lodge",
+      "name": "Christie Lodge",
+      "lat": 39.635104,
+      "lon": -106.521184,
+      "lines": ["rt_blue", "rt_rest", "rt_skier"],
+      "platformIds": ["013_CL"],
+      "departureRouteIds": ["rt_blue", "rt_rest", "rt_skier"]
+    },
+    {
+      "id": "christy-sports",
+      "schematicId": "christy-sports",
+      "name": "Christy Sports",
+      "lat": 39.63373,
+      "lon": -106.521785,
+      "lines": ["rt_blue", "rt_red", "rt_rest", "rt_skier"],
+      "platformIds": ["006_CS", "022_LJ"],
+      "departureRouteIds": ["rt_blue", "rt_red", "rt_rest", "rt_skier"]
+    },
+    {
+      "id": "city-market",
+      "schematicId": "city-market",
+      "name": "City Market",
+      "lat": 39.633791,
+      "lon": -106.519475,
+      "lines": ["rt_blue", "rt_red", "rt_rest", "rt_skier"],
+      "platformIds": ["007_CM", "021_ANB"],
+      "departureRouteIds": ["rt_blue", "rt_red", "rt_rest", "rt_skier"]
+    },
+    {
+      "id": "014_CI",
+      "schematicId": "comfort-inn",
+      "name": "Comfort Inn",
+      "lat": 39.637128,
+      "lon": -106.524687,
+      "lines": ["rt_blue", "rt_rest", "rt_skier"],
+      "platformIds": ["014_CI"],
+      "departureRouteIds": ["rt_blue", "rt_rest", "rt_skier"]
+    },
+    {
+      "id": "024_EN",
+      "schematicId": "eaglebend-north",
+      "name": "Eaglebend North",
+      "lat": 39.630302,
+      "lon": -106.515126,
+      "lines": ["rt_red"],
+      "platformIds": ["024_EN"],
+      "departureRouteIds": ["rt_red"]
+    },
+    {
+      "id": "026_EW",
+      "schematicId": "eaglebend-west",
+      "name": "Eaglebend West",
+      "lat": 39.629633,
+      "lon": -106.517915,
+      "lines": ["rt_red"],
+      "platformIds": ["026_EW"],
+      "departureRouteIds": ["rt_red"]
+    },
+    {
+      "id": "016_EL",
+      "schematicId": "elk-lot",
+      "name": "Elk Lot",
+      "lat": 39.630707,
+      "lon": -106.524744,
+      "lines": ["rt_blue"],
+      "platformIds": ["016_EL"],
+      "departureRouteIds": ["rt_blue"]
+    },
+    {
+      "id": "015_LS",
+      "schematicId": "lake-street",
+      "name": "Lake Street",
+      "lat": 39.636449,
+      "lon": -106.526962,
+      "lines": ["rt_blue", "rt_rest", "rt_skier"],
+      "platformIds": ["015_LS"],
+      "departureRouteIds": ["rt_blue", "rt_rest", "rt_skier"]
+    },
+    {
+      "id": "027_NK",
+      "schematicId": "northside",
+      "name": "Northside Kitchen",
+      "lat": 39.638797,
+      "lon": -106.521386,
+      "lines": ["rt_red", "rt_rest"],
+      "platformIds": ["027_NK"],
+      "departureRouteIds": ["rt_red", "rt_rest"]
+    },
+    {
+      "id": "030_NSP",
+      "schematicId": "oneal",
+      "name": "O'Neal Spur Park",
+      "lat": 39.6573773,
+      "lon": -106.5488191,
+      "lines": ["rt_wild"],
+      "platformIds": ["030_NSP"],
+      "departureRouteIds": ["rt_wild"]
+    },
+    {
+      "id": "032_OD",
+      "schematicId": "draw-spur",
+      "name": "Old Trail & Draw Spur",
+      "lat": 39.6581518,
+      "lon": -106.5436068,
+      "lines": ["rt_wild"],
+      "platformIds": ["032_OD"],
+      "departureRouteIds": ["rt_wild"]
+    },
+    {
+      "id": "011_PW",
+      "schematicId": "piedmont",
+      "name": "Piedmont",
+      "lat": 39.62825087671282,
+      "lon": -106.5077930648998,
+      "lines": ["rt_blue", "rt_red"],
+      "platformIds": ["011_PW"],
+      "departureRouteIds": ["rt_blue", "rt_red"]
+    },
+    {
+      "id": "017_RE",
+      "schematicId": "river-edge",
+      "name": "River Edge",
+      "lat": 39.634028,
+      "lon": -106.530333,
+      "lines": ["rt_blue"],
+      "platformIds": ["017_RE"],
+      "departureRouteIds": ["rt_blue"]
+    },
+    {
+      "id": "034_SL",
+      "schematicId": "long-spur",
+      "name": "Saddle Ridge & Long Spur",
+      "lat": 39.6530806,
+      "lon": -106.5419629,
+      "lines": ["rt_wild"],
+      "platformIds": ["034_SL"],
+      "departureRouteIds": ["rt_wild"]
+    },
+    {
+      "id": "033_OS",
+      "schematicId": "saddle-ridge",
+      "name": "Saddle Ridge Loop",
+      "lat": 39.6565241,
+      "lon": -106.5421393,
+      "lines": ["rt_wild"],
+      "platformIds": ["033_OS"],
+      "departureRouteIds": ["rt_wild"]
+    },
+    {
+      "id": "005_SMV",
+      "schematicId": "sheraton",
+      "name": "Sheraton",
+      "lat": 39.636245,
+      "lon": -106.524466,
+      "lines": ["rt_blue"],
+      "platformIds": ["005_SMV"],
+      "departureRouteIds": ["rt_blue"]
+    },
+    {
+      "id": "020_SHS",
+      "schematicId": "spring-hill",
+      "name": "Spring Hill Suites",
+      "lat": 39.6290974,
+      "lon": -106.4938115,
+      "lines": ["rt_red"],
+      "platformIds": ["020_SHS"],
+      "departureRouteIds": ["rt_red"]
+    },
+    {
+      "id": "025_SD",
+      "schematicId": "stonebridge",
+      "name": "Stonebridge Drive",
+      "lat": 39.628424,
+      "lon": -106.512663,
+      "lines": ["rt_red"],
+      "platformIds": ["025_SD"],
+      "departureRouteIds": ["rt_red"]
+    },
+    {
+      "id": "010_W",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 39.627472,
+      "lon": -106.501871,
+      "lines": ["rt_blue", "rt_red"],
+      "platformIds": ["010_W"],
+      "departureStopIds": ["009_LP"],
+      "departureRouteIds": ["rt_blue", "rt_red"]
+    },
+    {
+      "id": "004_WBC",
+      "schematicId": "west-beaver-creek",
+      "name": "West Beaver Creek Blvd",
+      "lat": 39.638856,
+      "lon": -106.526256,
+      "lines": ["rt_blue"],
+      "platformIds": ["004_WBC"],
+      "departureRouteIds": ["rt_blue"]
+    },
+    {
+      "id": "002_WP",
+      "schematicId": "westgate",
+      "name": "Westgate Plaza",
+      "lat": 39.63591,
+      "lon": -106.537655,
+      "lines": ["rt_blue"],
+      "platformIds": ["002_WP"],
+      "departureRouteIds": ["rt_blue"]
+    },
+    {
+      "id": "028_WRR",
+      "schematicId": "westin",
+      "name": "Westin Riverfront",
+      "lat": 39.6333526371486,
+      "lon": -106.523916939841,
+      "lines": ["rt_rest"],
+      "platformIds": ["028_WRR"],
+      "departureRouteIds": ["rt_rest"]
+    },
+    {
+      "id": "031_WF",
+      "schematicId": "firehouse",
+      "name": "Wildridge Firehouse",
+      "lat": 39.655321,
+      "lon": -106.5409139,
+      "lines": ["rt_wild"],
+      "platformIds": ["031_WF"],
+      "departureRouteIds": ["rt_wild"]
+    }
+  ]
+}
