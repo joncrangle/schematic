@@ -130,7 +130,14 @@
       "retireWhileFailed": true,
       "pollIntervalSeconds": 900,
       "noticeBlocks": {
-        "block": ".text > p"
+        "block": ".text > p",
+        "emptyTexts": [
+          "View E Route Schedules View F Route Schedules",
+          "To access schedule information for the B, E, F, and W routes, simply choose a route from the options below. We welcome all individuals associated with the IU Bloomington campus, including students, faculty, staff, and visitors. There is no need for IDs, passes, or fares to enjoy our service.",
+          "IU students, faculty, and staff may ride *select Bloomington Transit (BT) routes free of charge by downloading the Umo Mobility app. *Members of the IU community must continue to pay a fare to ride BT routes 11, 12, and 14.",
+          "Once you receive an Umo Mobility coupon code from IU, log in to the IU Card Management app and follow prompts to redeem it. Each time you board a Bloomington Transit bus, open the Umo Mobility app and scan the dynamic QR code.",
+          "Questions? Leave a comment online through the Bloomington Transit website."
+        ]
       }
     }
   ],
