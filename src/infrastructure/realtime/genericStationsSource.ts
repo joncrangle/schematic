@@ -129,6 +129,8 @@ export interface GenericStationsSourceOptions extends RouteNameSource {
    * onto bus departures. Absent for single-service agencies: no filtering.
    */
   readonly predictionFilter?: (routeId: string) => boolean;
+  /** Finds timetable calls on a stated closed day, which no card lists. */
+  readonly isClosedDayCall?: (prediction: ArrivalPrediction) => boolean;
 }
 
 /**
@@ -588,7 +590,8 @@ function decodeStationDeparturesJson(
     for (const [predictionIndex, minutes] of parseStationDepartureMinutes(
       entry.nextTrains,
     ).entries()) {
-      const predictedTime = baseNow + Math.max(1_000, minutes * 60_000);
+      // A second past each minute keeps a due train in the future and a full minute from the next.
+      const predictedTime = baseNow + minutes * 60_000 + 1_000;
       arrivals.push({
         tripId: `station-${stopId}-${routeId}-${directionId}-${entryIndex}-${predictionIndex}`,
         routeId,
@@ -1431,11 +1434,17 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     const end = stationByStop.get(terminal.stopId);
     if (end && end.id !== station.id) return end.name;
     if (isUnsignedLoop(terminal, routeId)) return undefined;
-    const headsign = scheduledHeadsignDestination(terminal.headsign, routeId);
+    const headsign = scheduledHeadsignDestination(
+      terminal.headsign,
+      routeId,
+      terminal.routeShortName,
+    );
     if (!end && isUnlabelled && endsUnnamed(terminal)) return stopNames.get(terminal.stopId);
     if (!end || (headsign && !sameName(headsign, station.name))) return headsign;
     // The trip calls at two of this station's stops, so its last stop is all a blank row can name.
-    const isBlank = isUnlabelled && !scheduledHeadsignDirection(terminal.headsign, routeId);
+    const isBlank =
+      isUnlabelled &&
+      !scheduledHeadsignDirection(terminal.headsign, routeId, terminal.routeShortName);
     return isBlank && !closesPattern(terminal) ? station.name : undefined;
   };
   /** Whether a trip runs a closed pattern back to the stop or station it left. */
@@ -1475,7 +1484,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     const hub = stationByStop.get(terminal.stopId);
     return (
       !terminal.headsign ||
-      isUninformativeLoopSign(terminal.headsign, routeId) ||
+      isUninformativeLoopSign(terminal.headsign, routeId, terminal.routeShortName) ||
       (hub !== undefined && sameName(terminal.headsign, hub.name))
     );
   };
@@ -1547,6 +1556,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         for (const [stopId, predictions] of result.byStop) {
           for (const prediction of predictions) {
             if (!keepPrediction(prediction.routeId)) continue;
+            if (opts.isClosedDayCall?.(prediction)) continue;
             if (
               result === tripArrivals &&
               listedLinesByStop
@@ -1932,7 +1942,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       const signedDirection =
         headsign || label || scheduledDestination
           ? ""
-          : scheduledHeadsignDirection(terminal?.headsign, targetRouteId);
+          : scheduledHeadsignDirection(terminal?.headsign, targetRouteId, terminal?.routeShortName);
       const loops =
         isUnsignedLoop(terminal, targetRouteId) ||
         rawDirection === "loop" ||

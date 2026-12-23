@@ -734,7 +734,7 @@ describe("generic stations source", () => {
         directionId: 0,
         label: "Northbound",
         generatedLabel: "northbound",
-        times: [1_700_000_300_000],
+        times: [1_700_000_301_000],
       },
     ]);
   });
@@ -860,7 +860,7 @@ describe("generic stations source", () => {
     const [station] = await Effect.runPromise(source.fetchByIds({ stationIds: ["union"] }));
 
     expect(station?.arrivals).toEqual([
-      { directionId: 0, label: "→ Oshawa", times: [1_700_000_300_000], lineId: "LE" },
+      { directionId: 0, label: "→ Oshawa", times: [1_700_000_301_000], lineId: "LE" },
     ]);
   });
 
@@ -1013,6 +1013,102 @@ describe("station cards on a feed that drops undelayed trips", () => {
 
   it("leaves the served card unmarked on any other feed", async () => {
     expect((await card("served")).livePredictionsOnly).toBeUndefined();
+  });
+});
+
+describe("a board that lists its timetable on a day the operator is closed", () => {
+  const schematic = makeStationSchematic(["Hub", "Next"], "A");
+  const stopId = schematic.stationIndex![0]!.platformIds[0]!;
+  const now = Date.parse("2026-12-23T21:00:00-05:00");
+  const calls = [
+    { trip: "tonight", at: "2026-12-23T22:00:00-05:00" },
+    { trip: "tonight-past-midnight", at: "2026-12-24T00:40:00-05:00" },
+    { trip: "closed-morning", at: "2026-12-24T06:49:00-05:00" },
+    { trip: "tracked", at: "2026-12-24T07:00:00-05:00", bus: "942" },
+    { trip: "closed-past-midnight", at: "2026-12-25T00:40:00-05:00" },
+  ];
+  const provider = (routeIds?: string[]) =>
+    createAgencyProvider({
+      manifest: makeTestManifest({
+        alertInterpretation: {
+          rules: [],
+          statedClosures: [
+            {
+              date: "2026-12-24",
+              text: "No service on December 24.",
+              url: "https://example.test/holidays",
+              ...(routeIds ? { routeIds } : {}),
+            },
+          ],
+        },
+        realtime: {
+          feeds: [
+            {
+              kind: "station_departures",
+              format: "json",
+              url: "https://example.test/stops/{stopId}",
+              pollIntervalSeconds: 30,
+              requestsPerMinute: 60,
+              responseMapping: {
+                routesPath: "$",
+                routeIdField: "route",
+                departuresField: "$",
+                timeField: "at",
+                tripIdField: "trip",
+                realtimeMarkerField: "bus",
+              },
+            },
+          ],
+        },
+      }),
+      schematic,
+    });
+  const context = {
+    fetch: (async () =>
+      Response.json(calls.map((call) => ({ route: "A", ...call })))) as unknown as typeof fetch,
+    now: () => now,
+  };
+  const open = calls
+    .filter(({ trip }) => !trip.startsWith("closed"))
+    .map(({ at }) => Date.parse(at));
+
+  it("drops that service day's untracked calls from station cards", async () => {
+    const timesFor = async (routeIds?: string[]) => {
+      const source = provider(routeIds).createStationsSource!(context);
+      const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
+      return card!.arrivals.flatMap(({ times }) => times);
+    };
+    expect(await timesFor()).toEqual(open);
+    // A closure of another route changes nothing; the card lists the first three.
+    expect(await timesFor(["B"])).toEqual(calls.slice(0, 3).map(({ at }) => Date.parse(at)));
+  });
+
+  it("drops them from route stops", async () => {
+    const stops = [{ id: stopId, name: "Hub", lat: 43.5, lon: -79.5 }];
+    const { arrivals } = await Effect.runPromise(
+      provider().createRealtimeSource!(context).fetchRealtime(
+        {
+          agencyId: "sample",
+          generatedAt: now,
+          routes: [
+            {
+              routeId: "A",
+              shortName: "A",
+              longName: "A",
+              color: "000000",
+              textColor: "FFFFFF",
+              routeType: "bus",
+              polyline: "",
+              directionId: 0,
+              headsign: "",
+              stops,
+            },
+          ],
+        },
+        { stopIds: new Set([stopId]) },
+      ),
+    );
+    expect(arrivals.map(({ predictedTime }) => predictedTime)).toEqual(open);
   });
 });
 
@@ -1369,8 +1465,8 @@ describe("a metro terminal whose bulk feed lists only arriving trains", () => {
   const arriving = [call("in-1", 3, 9), call("in-2", 8, 9)];
 
   it("lists the operator's own departures once, from the leaving platform alone", async () => {
-    const { rows, boards } = await read("stated", "subway", "4, 9", arriving);
-    expect(rows).toEqual([["Southbound", 4, 9]]);
+    const { rows, boards } = await read("stated", "subway", "0, 1, 9", arriving);
+    expect(rows).toEqual([["Southbound", 0, 1, 9]]);
     expect(boards).toEqual(["https://stated.test/board/leave"]);
   });
 

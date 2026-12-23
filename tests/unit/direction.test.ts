@@ -12,6 +12,7 @@ import {
   resolveDirectionId,
   scheduledHeadsignDestination,
 } from "~/domain/surface/direction";
+import { inferDestination } from "~/domain/surface/direction/options";
 import { encodePolyline } from "~/domain/map/MapGeometry";
 import type { RouteInterpretationConfig } from "~/agencies";
 import { inferDirectionFromBearing, inferRouteType, isExpressRoute } from "~/domain/surface/types";
@@ -317,5 +318,29 @@ describe("scheduledHeadsignDestination", () => {
 
   it("reads M1 - Merced West on route M1 as Merced West", () => {
     expect(scheduledHeadsignDestination("M1 - Merced West", "M1")).toBe("Merced West");
+  });
+
+  it.each([
+    // sign, route ID, route short name, destination
+    ["8 Mile", "6", "6", "8 Mile"],
+    ["8 Mile", "8", "8", "8 Mile"],
+    ["36 ST", "B16", "B16", "36 ST"],
+    ["13e Avenue / 24-Juin", "3", "3", "13e Avenue / 24-Juin"],
+    ["10 to Fairlane", "10", "10", "Fairlane"],
+    ["18A Grand Central", "18", "18", "Grand Central"],
+    ["23 TO LIBERTY", "6810", "23", "LIBERTY"],
+    ["205 ST. THOMAS AM", "205", "205", "ST. THOMAS AM"],
+    ["36 ST SE/ERIN WOODS", "36", "36", "36 ST SE/ERIN WOODS"],
+    ["103 EmX WEST 11TH", "103", "EmX", "EmX WEST 11TH"],
+  ])("reads %s on route %s (%s) as %s", (sign, routeId, shortName, destination) => {
+    expect(scheduledHeadsignDestination(sign, routeId, shortName)).toBe(destination);
+  });
+
+  it.each([
+    ["8 Mile", "6"],
+    ["8 Mile", "8"],
+    ["100 Mile House", "1"],
+  ])("keeps %s whole in the direction labels of route %s", (sign, shortName) => {
+    expect(inferDestination(sign, shortName)).toBe(sign);
   });
 });

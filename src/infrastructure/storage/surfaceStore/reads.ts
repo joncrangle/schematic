@@ -70,12 +70,16 @@ const PATTERN_ENDS = [
   )
   .join(", ");
 
+const ROUTE_SHORT_NAME = `(SELECT q.short_name FROM routes q
+    WHERE q.agency_id = ends.agency_id AND q.id = ends.route_id) AS route_short_name`;
+
 interface TripTerminalRow {
   readonly trip_id: string;
   readonly direction_id: number | string;
   readonly terminal_stop_id: string;
   readonly terminal_stop_sequence: number;
   readonly headsign: string | null;
+  readonly route_short_name: string | null;
   readonly pattern_first_stop_id: string | null;
   readonly pattern_last_stop_id: string | null;
 }
@@ -86,6 +90,7 @@ function mapRowToTripTerminal(row: TripTerminalRow): TripTerminal {
     stopSequence: Number(row.terminal_stop_sequence),
     directionId: Number(row.direction_id),
     ...(row.headsign ? { headsign: row.headsign } : {}),
+    ...(row.route_short_name ? { routeShortName: row.route_short_name } : {}),
     ...(row.pattern_first_stop_id && row.pattern_last_stop_id
       ? { patternEnds: [row.pattern_first_stop_id, row.pattern_last_stop_id] as const }
       : {}),
@@ -328,7 +333,7 @@ export function makeD1Reads(db: D1DatabaseBinding, opts?: D1ReadsOptions) {
           FROM route_trip_headsigns h, json_each(h.trip_ids) k
           WHERE h.agency_id = ? AND h.route_id = ? AND k.value IN (SELECT trip_id FROM wanted))
         SELECT ends.trip_id, ends.direction_id, ends.terminal_stop_id,
-          ends.terminal_stop_sequence, signs.headsign, ${PATTERN_ENDS}
+          ends.terminal_stop_sequence, signs.headsign, ${ROUTE_SHORT_NAME}, ${PATTERN_ENDS}
         FROM ends LEFT JOIN signs ON signs.trip_id = ends.trip_id`)
         .bind(JSON.stringify(tripIds), agencyId, routeId, agencyId, routeId)
         .all<TripTerminalRow>();
@@ -378,7 +383,7 @@ export function makeD1Reads(db: D1DatabaseBinding, opts?: D1ReadsOptions) {
             WHERE h.agency_id = ? AND h.route_id IN (SELECT route_id FROM wanted_routes)
               AND k.value IN (SELECT trip_id FROM wanted))
           SELECT ends.route_id, ends.trip_id, ends.direction_id, ends.terminal_stop_id,
-            ends.terminal_stop_sequence, signs.headsign, ${PATTERN_ENDS}
+            ends.terminal_stop_sequence, signs.headsign, ${ROUTE_SHORT_NAME}, ${PATTERN_ENDS}
           FROM ends LEFT JOIN signs
             ON signs.route_id = ends.route_id AND signs.trip_id = ends.trip_id`)
           .bind(tripsJson, routesJson, agencyId, agencyId)
