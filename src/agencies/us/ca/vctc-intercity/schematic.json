@@ -1,0 +1,767 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1040,
+  "lines": [
+    {
+      "id": "87X",
+      "name": "87X Coastal Express (Ventura - UCSB)",
+      "color": "#4057EB",
+      "points": [
+        {
+          "x": 600,
+          "y": 480
+        },
+        {
+          "x": 600,
+          "y": 280
+        },
+        {
+          "x": 520,
+          "y": 200
+        },
+        {
+          "x": 200,
+          "y": 200
+        },
+        {
+          "x": 80,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "80",
+      "name": "80 Coastal Express (Camarillo - Santa Barbara)",
+      "color": "#3316C4",
+      "points": [
+        {
+          "x": 840,
+          "y": 800
+        },
+        {
+          "x": 720,
+          "y": 800
+        },
+        {
+          "x": 600,
+          "y": 680
+        },
+        {
+          "x": 600,
+          "y": 480
+        },
+        {
+          "x": 440,
+          "y": 480
+        },
+        {
+          "x": 320,
+          "y": 360
+        },
+        {
+          "x": 180,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "60",
+      "name": "60 Highway 126 (Ventura - Fillmore)",
+      "color": "#EB1C2B",
+      "points": [
+        {
+          "x": 600,
+          "y": 480
+        },
+        {
+          "x": 600,
+          "y": 680
+        },
+        {
+          "x": 840,
+          "y": 440
+        },
+        {
+          "x": 1040,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "name": "50 Highway 101 (Ventura - Thousand Oaks)",
+      "color": "#FFB620",
+      "points": [
+        {
+          "x": 600,
+          "y": 480
+        },
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 840,
+          "y": 800
+        },
+        {
+          "x": 960,
+          "y": 920
+        },
+        {
+          "x": 1140,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "77",
+      "name": "77 Cross County Limited (Ventura - Simi Valley)",
+      "color": "#FF7722",
+      "points": [
+        {
+          "x": 600,
+          "y": 480
+        },
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 840,
+          "y": 800
+        },
+        {
+          "x": 1000,
+          "y": 640
+        },
+        {
+          "x": 1080,
+          "y": 560
+        },
+        {
+          "x": 1340,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "70",
+      "name": "70 East County (Newbury Park - Simi Valley)",
+      "color": "#434C9C",
+      "points": [
+        {
+          "x": 900,
+          "y": 920
+        },
+        {
+          "x": 1140,
+          "y": 920
+        },
+        {
+          "x": 1140,
+          "y": 780
+        },
+        {
+          "x": 1000,
+          "y": 640
+        },
+        {
+          "x": 1080,
+          "y": 560
+        },
+        {
+          "x": 1220,
+          "y": 560
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "ucsb",
+      "name": "UCSB",
+      "x": 80,
+      "y": 200,
+      "lines": ["87X"],
+      "label": {
+        "x": 80,
+        "y": 170,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "goleta",
+      "name": "Goleta",
+      "x": 200,
+      "y": 200,
+      "lines": ["87X"],
+      "label": {
+        "x": 200,
+        "y": 236,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cottage-hospital",
+      "name": "Cottage Hospital",
+      "x": 180,
+      "y": 360,
+      "lines": ["80"],
+      "label": {
+        "x": 180,
+        "y": 396,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "santa-barbara",
+      "name": "Santa Barbara Transit Center",
+      "x": 320,
+      "y": 360,
+      "lines": ["80"],
+      "label": {
+        "x": 320,
+        "y": 328,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "carpinteria",
+      "name": "Carpinteria",
+      "x": 440,
+      "y": 480,
+      "lines": ["80"],
+      "label": {
+        "x": 440,
+        "y": 516,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ventura-transit-center",
+      "name": "Ventura Transit Center",
+      "x": 600,
+      "y": 480,
+      "lines": ["87X", "80", "60", "50", "77"],
+      "label": {
+        "x": 624,
+        "y": 472,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ventura-college",
+      "name": "Ventura College",
+      "x": 600,
+      "y": 580,
+      "lines": ["60", "50", "77"],
+      "label": {
+        "x": 576,
+        "y": 586,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "government-center",
+      "name": "Government Center",
+      "x": 600,
+      "y": 680,
+      "lines": ["80", "60", "50", "77"],
+      "label": {
+        "x": 576,
+        "y": 686,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "esplanade",
+      "name": "Esplanade Mall",
+      "x": 600,
+      "y": 800,
+      "lines": ["50", "77"],
+      "label": {
+        "x": 576,
+        "y": 820,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "santa-paula",
+      "name": "Santa Paula",
+      "x": 840,
+      "y": 440,
+      "lines": ["60"],
+      "label": {
+        "x": 868,
+        "y": 448,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fillmore",
+      "name": "Fillmore",
+      "x": 1040,
+      "y": 240,
+      "lines": ["60"],
+      "label": {
+        "x": 1040,
+        "y": 210,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "camarillo",
+      "name": "Camarillo Metrolink",
+      "x": 840,
+      "y": 800,
+      "lines": ["80", "50", "77"],
+      "label": {
+        "x": 824,
+        "y": 842,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "newbury-park",
+      "name": "Newbury Park",
+      "x": 900,
+      "y": 920,
+      "lines": ["70"],
+      "label": {
+        "x": 900,
+        "y": 956,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "the-oaks",
+      "name": "The Oaks",
+      "x": 1020,
+      "y": 920,
+      "lines": ["50", "70"],
+      "label": {
+        "x": 1020,
+        "y": 956,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "thousand-oaks",
+      "name": "Thousand Oaks Transit Center",
+      "x": 1140,
+      "y": 920,
+      "lines": ["50", "70"],
+      "label": {
+        "x": 1164,
+        "y": 928,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "moorpark",
+      "name": "Moorpark Station",
+      "x": 1000,
+      "y": 640,
+      "lines": ["77", "70"],
+      "label": {
+        "x": 1028,
+        "y": 656,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "moorpark-college",
+      "name": "Moorpark College",
+      "x": 1080,
+      "y": 560,
+      "lines": ["77", "70"],
+      "label": {
+        "x": 1070,
+        "y": 528,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "simi-town-center",
+      "name": "Simi Town Center",
+      "x": 1220,
+      "y": 560,
+      "lines": ["77", "70"],
+      "label": {
+        "x": 1220,
+        "y": 596,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "simi-valley",
+      "name": "Simi Valley Metrolink",
+      "x": 1340,
+      "y": 560,
+      "lines": ["77"],
+      "label": {
+        "x": 1340,
+        "y": 528,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "87X": ["ventura-transit-center", "goleta", "ucsb"],
+    "80": [
+      "camarillo",
+      "government-center",
+      "ventura-transit-center",
+      "carpinteria",
+      "santa-barbara",
+      "cottage-hospital"
+    ],
+    "60": [
+      "ventura-transit-center",
+      "ventura-college",
+      "government-center",
+      "santa-paula",
+      "fillmore"
+    ],
+    "50": [
+      "ventura-transit-center",
+      "ventura-college",
+      "government-center",
+      "esplanade",
+      "camarillo",
+      "the-oaks",
+      "thousand-oaks"
+    ],
+    "77": [
+      "ventura-transit-center",
+      "ventura-college",
+      "government-center",
+      "esplanade",
+      "camarillo",
+      "moorpark",
+      "moorpark-college",
+      "simi-town-center",
+      "simi-valley"
+    ],
+    "70": [
+      "newbury-park",
+      "the-oaks",
+      "thousand-oaks",
+      "moorpark",
+      "moorpark-college",
+      "simi-town-center"
+    ]
+  },
+  "stationAliases": {
+    "id:4506493": "ucsb",
+    "id:4498153": "goleta",
+    "id:4499372": "goleta",
+    "id:4482955": "cottage-hospital",
+    "id:4481674": "santa-barbara",
+    "id:4480428": "carpinteria",
+    "id:4481679": "carpinteria",
+    "id:4439889": "ventura-transit-center",
+    "id:4438842": "ventura-college",
+    "id:4439890": "ventura-college",
+    "id:4480425": "government-center",
+    "id:4438841": "government-center",
+    "id:4439891": "government-center",
+    "id:8365313": "government-center",
+    "id:8362322": "government-center",
+    "id:4438840": "esplanade",
+    "id:4439892": "esplanade",
+    "id:4461537": "santa-paula",
+    "id:4461536": "fillmore",
+    "id:4436113": "camarillo",
+    "id:9774211": "newbury-park",
+    "id:4438838": "the-oaks",
+    "id:4438837": "thousand-oaks",
+    "id:9029699": "thousand-oaks",
+    "id:4466117": "moorpark",
+    "id:4466920": "moorpark",
+    "id:4466119": "moorpark-college",
+    "id:4466918": "simi-town-center",
+    "id:4477570": "simi-town-center",
+    "id:4477568": "simi-valley"
+  },
+  "badges": [
+    {
+      "line": "87X",
+      "num": "87X",
+      "x": 400,
+      "y": 170,
+      "color": "#4057EB",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "80",
+      "num": "80",
+      "x": 420,
+      "y": 430,
+      "color": "#3316C4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "60",
+      "num": "60",
+      "x": 950,
+      "y": 300,
+      "color": "#EB1C2B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "50",
+      "num": "50",
+      "x": 650,
+      "y": 834,
+      "color": "#FFB620",
+      "textColor": "#000000"
+    },
+    {
+      "line": "77",
+      "num": "77",
+      "x": 940,
+      "y": 676,
+      "color": "#FF7722",
+      "textColor": "#000000"
+    },
+    {
+      "line": "70",
+      "num": "70",
+      "x": 1176,
+      "y": 850,
+      "color": "#434C9C",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1500,
+      "minY": 100,
+      "maxY": 1000
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -119.8461,
+    "refLonEast": -118.695,
+    "refXWest": 80,
+    "refXEast": 1340,
+    "refLatNorth": 34.4434,
+    "refLatSouth": 34.17,
+    "refYNorth": 200,
+    "refYSouth": 920
+  },
+  "stationIndex": [
+    {
+      "id": "4436113",
+      "schematicId": "camarillo",
+      "name": "Camarillo Metrolink",
+      "lat": 34.216402,
+      "lon": -119.033809,
+      "lines": ["50", "77", "80"],
+      "platformIds": ["4436113"],
+      "departureRouteIds": ["4119", "4126", "4133", "6912", "6918", "6919", "6922", "6932", "6933"]
+    },
+    {
+      "id": "carpinteria",
+      "schematicId": "carpinteria",
+      "name": "Carpinteria",
+      "lat": 34.398227,
+      "lon": -119.51741,
+      "lines": ["80"],
+      "platformIds": ["4480428", "4481679"],
+      "departureRouteIds": ["6912", "6917", "6920", "6922"]
+    },
+    {
+      "id": "4482955",
+      "schematicId": "cottage-hospital",
+      "name": "Cottage Hospital",
+      "lat": 34.43043,
+      "lon": -119.721816,
+      "lines": ["80"],
+      "platformIds": ["4482955"],
+      "departureRouteIds": ["6912", "6917", "6920", "6922", "6932"]
+    },
+    {
+      "id": "esplanade",
+      "schematicId": "esplanade",
+      "name": "Esplanade Mall",
+      "lat": 34.232098,
+      "lon": -119.176079,
+      "lines": ["50", "77"],
+      "platformIds": ["4438840", "4439892"],
+      "departureRouteIds": ["4119", "4126", "4133"]
+    },
+    {
+      "id": "4461536",
+      "schematicId": "fillmore",
+      "name": "Fillmore",
+      "lat": 34.398074,
+      "lon": -118.914892,
+      "lines": ["60"],
+      "platformIds": ["4461536"],
+      "departureRouteIds": ["4127"]
+    },
+    {
+      "id": "goleta",
+      "schematicId": "goleta",
+      "name": "Goleta",
+      "lat": 34.435787,
+      "lon": -119.821155,
+      "lines": ["87X"],
+      "platformIds": ["4498153", "4499372"],
+      "departureRouteIds": ["6918", "6919", "6933", "6934"]
+    },
+    {
+      "id": "government-center",
+      "schematicId": "government-center",
+      "name": "Government Center",
+      "lat": 34.266069,
+      "lon": -119.212377,
+      "lines": ["50", "60", "77", "80"],
+      "platformIds": ["4438841", "4439891", "4480425", "8362322", "8365313"],
+      "departureRouteIds": ["4119", "4126", "4127", "4133", "6918", "6919", "6922", "6932", "6933"]
+    },
+    {
+      "id": "4466119",
+      "schematicId": "moorpark-college",
+      "name": "Moorpark College",
+      "lat": 34.302071,
+      "lon": -118.836431,
+      "lines": ["70", "77"],
+      "platformIds": ["4466119"],
+      "departureRouteIds": ["4129", "4132", "4133", "6575"]
+    },
+    {
+      "id": "moorpark",
+      "schematicId": "moorpark",
+      "name": "Moorpark Station",
+      "lat": 34.28533,
+      "lon": -118.877338,
+      "lines": ["70", "77"],
+      "platformIds": ["4466117", "4466920"],
+      "departureRouteIds": ["4129", "4132", "4133", "6575"]
+    },
+    {
+      "id": "9774211",
+      "schematicId": "newbury-park",
+      "name": "Newbury Park",
+      "lat": 34.182095,
+      "lon": -118.925391,
+      "lines": ["70"],
+      "platformIds": ["9774211"],
+      "departureRouteIds": ["4129"]
+    },
+    {
+      "id": "4481674",
+      "schematicId": "santa-barbara",
+      "name": "Santa Barbara Transit Center",
+      "lat": 34.421555,
+      "lon": -119.704517,
+      "lines": ["80"],
+      "platformIds": ["4481674"],
+      "departureRouteIds": ["6912", "6917", "6920", "6922", "6932", "6933"]
+    },
+    {
+      "id": "4461537",
+      "schematicId": "santa-paula",
+      "name": "Santa Paula",
+      "lat": 34.352023,
+      "lon": -119.060129,
+      "lines": ["60"],
+      "platformIds": ["4461537"],
+      "departureRouteIds": ["4127"]
+    },
+    {
+      "id": "simi-town-center",
+      "schematicId": "simi-town-center",
+      "name": "Simi Town Center",
+      "lat": 34.285252,
+      "lon": -118.76934,
+      "lines": ["70", "77"],
+      "platformIds": ["4466918", "4477570"],
+      "departureRouteIds": ["4129", "4132", "4133", "6575"]
+    },
+    {
+      "id": "4477568",
+      "schematicId": "simi-valley",
+      "name": "Simi Valley Metrolink",
+      "lat": 34.271629,
+      "lon": -118.695205,
+      "lines": ["77"],
+      "platformIds": ["4477568"],
+      "departureRouteIds": ["4133"]
+    },
+    {
+      "id": "4438838",
+      "schematicId": "the-oaks",
+      "name": "The Oaks",
+      "lat": 34.182689,
+      "lon": -118.88711,
+      "lines": ["50", "70"],
+      "platformIds": ["4438838"],
+      "departureRouteIds": ["4119", "4129", "4132", "6575"]
+    },
+    {
+      "id": "thousand-oaks",
+      "schematicId": "thousand-oaks",
+      "name": "Thousand Oaks Transit Center",
+      "lat": 34.174943,
+      "lon": -118.861033,
+      "lines": ["50", "70"],
+      "platformIds": ["4438837", "9029699"],
+      "departureRouteIds": ["4119", "4126", "4129", "4132", "6575"]
+    },
+    {
+      "id": "4506493",
+      "schematicId": "ucsb",
+      "name": "UCSB",
+      "lat": 34.414968,
+      "lon": -119.848292,
+      "lines": ["87X"],
+      "platformIds": ["4506493"],
+      "departureRouteIds": ["6912", "6917", "6918", "6934"]
+    },
+    {
+      "id": "ventura-college",
+      "schematicId": "ventura-college",
+      "name": "Ventura College",
+      "lat": 34.275719,
+      "lon": -119.230985,
+      "lines": ["50", "60", "77"],
+      "platformIds": ["4438842", "4439890"],
+      "departureRouteIds": ["4119", "4127", "4133"]
+    },
+    {
+      "id": "4439889",
+      "schematicId": "ventura-transit-center",
+      "name": "Ventura Transit Center",
+      "lat": 34.272503,
+      "lon": -119.249508,
+      "lines": ["50", "60", "77", "80", "87X"],
+      "platformIds": ["4439889"],
+      "departureRouteIds": [
+        "4119",
+        "4126",
+        "4127",
+        "4133",
+        "6912",
+        "6917",
+        "6918",
+        "6920",
+        "6922",
+        "6933",
+        "6934"
+      ]
+    }
+  ]
+}

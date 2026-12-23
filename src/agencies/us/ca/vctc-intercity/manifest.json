@@ -1,0 +1,273 @@
+{
+  "id": "vctc-intercity",
+  "name": "VCTC Intercity",
+  "shortName": "VCTC",
+  "serviceArea": "Ventura and Santa Barbara counties, California",
+  "brandColor": "#3D44A8",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 34.15,
+      "maxLat": 34.3,
+      "minLon": -119.32,
+      "maxLon": -119.14
+    },
+    {
+      "minLat": 34.405,
+      "maxLat": 34.455,
+      "minLon": -119.9,
+      "maxLon": -119.66
+    },
+    {
+      "minLat": 34.38,
+      "maxLat": 34.41,
+      "minLon": -119.54,
+      "maxLon": -119.5
+    },
+    {
+      "minLat": 34.32,
+      "maxLat": 34.41,
+      "minLon": -119.1,
+      "maxLon": -118.9
+    },
+    {
+      "minLat": 34.155,
+      "maxLat": 34.31,
+      "minLon": -119.07,
+      "maxLon": -118.69
+    }
+  ],
+  "focus": {
+    "lat": 34.272503,
+    "lon": -119.249508
+  },
+  "cityPresets": [
+    {
+      "name": "Ventura Transit Center",
+      "lat": 34.272503,
+      "lon": -119.249508
+    },
+    {
+      "name": "Santa Barbara Transit Center",
+      "lat": 34.421555,
+      "lon": -119.704517
+    },
+    {
+      "name": "Camarillo Metrolink",
+      "lat": 34.216402,
+      "lon": -119.033809
+    },
+    {
+      "name": "Thousand Oaks Transit Center",
+      "lat": 34.174943,
+      "lon": -118.861033
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Ventura County Transportation Commission (VCTC Intercity), via GMV Syncromatics",
+    "url": "https://www.goventura.org/",
+    "license": "Published on GovCBus by GMV Syncromatics without a key or terms gate. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["4119", "4127", "6922", "4133", "6934", "4129"],
+  "staticTopology": {
+    "source": "seed",
+    "sourceAgencyIds": ["143"],
+    "feeds": [
+      {
+        "name": "GovCBus shared GTFS, VCTC Intercity operator",
+        "url": "https://govcbus.com/gtfs",
+        "cacheFileName": "govcbus-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#3D44A8",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "4119": "50",
+    "4126": "55X",
+    "4127": "60",
+    "4129": "70",
+    "6575": "71",
+    "4132": "74",
+    "4133": "77",
+    "6922": "80",
+    "6932": "80X",
+    "6920": "82",
+    "6919": "85",
+    "6933": "85X",
+    "6918": "87",
+    "6934": "87X",
+    "6912": "88",
+    "6917": "89",
+    "4559": "99"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://govcbus.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://govcbus.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://govcbus.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["50", "60", "70", "77", "80", "87X"],
+    "routeLineMap": {
+      "4119": "50",
+      "4127": "60",
+      "4129": "70",
+      "4133": "77",
+      "6922": "80",
+      "6934": "87X"
+    },
+    "rules": [
+      {
+        "priority": 195,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:system[- ]?wide|service|transit|vctc|buses|christmas|thanksgiving|new year|holiday|memorial day|independence day|labor day)\\b.*\\bclosed\\b",
+            "\\bclosed\\b.*\\b(?:christmas|thanksgiving|new year|holiday|memorial day|independence day|labor day)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 58,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": ["\\bclos(?:ed|ures?|ing)\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

@@ -4073,6 +4073,61 @@
     ]
   },
   {
+    "id": "amtrak-vctc-intercity-camarilloamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Camarillo Amtrak",
+        "feedStopIds": [
+          "CML"
+        ]
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Camarillo Metrolink",
+        "stationId": "camarillo"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-vctc-intercity-moorparkamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Moorpark Amtrak",
+        "feedStopIds": [
+          "MPK"
+        ]
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Moorpark Station",
+        "stationId": "moorpark",
+        "feedStopIds": [
+          "4466117",
+          "4466920"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-vctc-intercity-simivalleyamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Simi Valley Amtrak",
+        "feedStopIds": [
+          "SIM"
+        ]
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Simi Valley Metrolink",
+        "stationId": "simi-valley"
+      }
+    ]
+  },
+  {
     "id": "amtrak-via-buffalo",
     "endpoints": [
       {
@@ -5962,6 +6017,24 @@
         "agencyId": "vermont-translines",
         "stationName": "Albany International Airport",
         "stationId": "albany-airport"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-vctc-intercity-ucsb",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Santa Barbara (UC Santa Barbara Bus Loop - University of California, Santa Barbara)",
+        "feedStopIds": [
+          "024eaf54-d500-475a-97a7-2fb5dfbd85bf",
+          "923bf45b-93c0-4ace-91fd-f6b787905001"
+        ]
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "UCSB",
+        "stationId": "ucsb"
       }
     ]
   },
