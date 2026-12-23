@@ -1,0 +1,539 @@
+{
+  "viewBoxWidth": 900,
+  "viewBoxHeight": 880,
+  "lines": [
+    {
+      "id": "EC",
+      "name": "Energy Corridor",
+      "color": "#8C578B",
+      "points": [
+        {
+          "x": 660,
+          "y": 300
+        },
+        {
+          "x": 580,
+          "y": 380
+        },
+        {
+          "x": 180,
+          "y": 380
+        },
+        {
+          "x": 100,
+          "y": 460
+        },
+        {
+          "x": 100,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "SD",
+      "name": "Sawdust",
+      "color": "#F28D00",
+      "points": [
+        {
+          "x": 660,
+          "y": 300
+        },
+        {
+          "x": 660,
+          "y": 340
+        },
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 500,
+          "y": 760
+        },
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 400,
+          "y": 600
+        },
+        {
+          "x": 340,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "SR",
+      "name": "Sterling Ridge",
+      "color": "#FCDA00",
+      "points": [
+        {
+          "x": 200,
+          "y": 200
+        },
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 500,
+          "y": 760
+        },
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 400,
+          "y": 600
+        },
+        {
+          "x": 340,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "RF",
+      "name": "Research Forest",
+      "color": "#578C63",
+      "points": [
+        {
+          "x": 500,
+          "y": 160
+        },
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 500,
+          "y": 760
+        },
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 400,
+          "y": 600
+        },
+        {
+          "x": 340,
+          "y": 660
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "sterling-ridge",
+      "name": "Sterling Ridge Park & Ride",
+      "x": 200,
+      "y": 200,
+      "lines": ["SR"],
+      "terminal": true,
+      "label": {
+        "x": 200,
+        "y": 170,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "research-forest",
+      "name": "Research Forest Park & Ride",
+      "x": 500,
+      "y": 160,
+      "lines": ["RF"],
+      "terminal": true,
+      "label": {
+        "x": 500,
+        "y": 130,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sawdust",
+      "name": "Sawdust Park & Ride",
+      "x": 660,
+      "y": 300,
+      "lines": ["SD", "EC"],
+      "label": {
+        "x": 686,
+        "y": 305,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "downtown",
+      "name": "Downtown Houston",
+      "x": 500,
+      "y": 500,
+      "lines": ["RF", "SR", "SD"],
+      "label": {
+        "x": 528,
+        "y": 505,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "greenway-plaza",
+      "name": "Greenway Plaza",
+      "x": 340,
+      "y": 660,
+      "lines": ["RF", "SR", "SD"],
+      "terminal": true,
+      "label": {
+        "x": 314,
+        "y": 665,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "medical-center",
+      "name": "Texas Medical Center",
+      "x": 500,
+      "y": 760,
+      "lines": ["RF", "SR", "SD"],
+      "terminal": true,
+      "label": {
+        "x": 500,
+        "y": 796,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "energy-corridor",
+      "name": "Energy Corridor",
+      "x": 100,
+      "y": 540,
+      "lines": ["EC"],
+      "terminal": true,
+      "label": {
+        "x": 100,
+        "y": 576,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "RF": ["research-forest", "downtown", "medical-center"],
+    "SR": ["sterling-ridge", "downtown", "medical-center"],
+    "SD": ["sawdust", "downtown", "medical-center"],
+    "EC": ["sawdust", "energy-corridor"]
+  },
+  "branchSequences": {
+    "RF": [["downtown", "greenway-plaza"]],
+    "SR": [["downtown", "greenway-plaza"]],
+    "SD": [["downtown", "greenway-plaza"]]
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 860,
+      "minY": 60,
+      "maxY": 880
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -95.6353,
+    "refLonEast": -95.3624,
+    "refXWest": 100,
+    "refXEast": 660,
+    "refLatNorth": 30.1928,
+    "refLatSouth": 29.694,
+    "refYNorth": 160,
+    "refYSouth": 760
+  },
+  "badges": [
+    {
+      "line": "RF",
+      "num": "RF",
+      "x": 534,
+      "y": 280,
+      "color": "#578C63",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "SR",
+      "num": "SR",
+      "x": 260,
+      "y": 300,
+      "color": "#FCDA00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "SD",
+      "num": "SD",
+      "x": 660,
+      "y": 404,
+      "color": "#F28D00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "EC",
+      "num": "EC",
+      "x": 260,
+      "y": 346,
+      "color": "#8C578B",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "stationAliases": {
+    "id:196371": "sterling-ridge",
+    "id:196361": "research-forest",
+    "id:196370": "sawdust",
+    "id:196364": "downtown",
+    "id:196368": "downtown",
+    "id:196366": "downtown",
+    "id:196363": "downtown",
+    "id:196365": "downtown",
+    "id:196369": "downtown",
+    "id:196362": "downtown",
+    "id:196367": "downtown",
+    "id:196410": "downtown",
+    "id:196406": "downtown",
+    "id:196357": "downtown",
+    "id:196408": "downtown",
+    "id:196411": "downtown",
+    "id:196409": "downtown",
+    "id:196405": "downtown",
+    "id:196399": "downtown",
+    "id:196412": "downtown",
+    "id:196407": "downtown",
+    "id:196358": "greenway-plaza",
+    "id:196359": "greenway-plaza",
+    "id:196360": "greenway-plaza",
+    "id:196381": "medical-center",
+    "id:196377": "medical-center",
+    "id:196385": "medical-center",
+    "id:196378": "medical-center",
+    "id:196384": "medical-center",
+    "id:196376": "medical-center",
+    "id:196386": "medical-center",
+    "id:196379": "medical-center",
+    "id:196383": "medical-center",
+    "id:196373": "medical-center",
+    "id:196374": "medical-center",
+    "id:196388": "medical-center",
+    "id:196389": "medical-center",
+    "id:196375": "medical-center",
+    "id:196387": "medical-center",
+    "id:196391": "medical-center",
+    "id:196382": "medical-center",
+    "id:196380": "medical-center",
+    "id:196397": "energy-corridor",
+    "id:196398": "energy-corridor",
+    "id:196403": "energy-corridor",
+    "id:196404": "energy-corridor",
+    "id:196396": "energy-corridor",
+    "id:196394": "energy-corridor",
+    "id:196402": "energy-corridor",
+    "id:196401": "energy-corridor",
+    "id:196400": "energy-corridor",
+    "id:196395": "energy-corridor"
+  },
+  "stationIndex": [
+    {
+      "id": "downtown",
+      "schematicId": "downtown",
+      "name": "Downtown Houston",
+      "lat": 29.763501,
+      "lon": -95.362428,
+      "lines": ["RF", "SD", "SR"],
+      "platformIds": [
+        "196357",
+        "196362",
+        "196363",
+        "196364",
+        "196365",
+        "196366",
+        "196367",
+        "196368",
+        "196369",
+        "196399",
+        "196405",
+        "196406",
+        "196407",
+        "196408",
+        "196409",
+        "196410",
+        "196411",
+        "196412"
+      ],
+      "departureRouteIds": [
+        "7834",
+        "7835",
+        "7836",
+        "7837",
+        "7839",
+        "7840",
+        "7841",
+        "7842",
+        "7843",
+        "7844",
+        "7846",
+        "7847",
+        "7848",
+        "7850",
+        "7851",
+        "7852",
+        "7854",
+        "7855",
+        "7856",
+        "7857",
+        "8755",
+        "8858",
+        "8859",
+        "8861"
+      ]
+    },
+    {
+      "id": "energy-corridor",
+      "schematicId": "energy-corridor",
+      "name": "Energy Corridor",
+      "lat": 29.787331,
+      "lon": -95.616628,
+      "lines": ["EC"],
+      "platformIds": [
+        "196394",
+        "196395",
+        "196396",
+        "196397",
+        "196398",
+        "196400",
+        "196401",
+        "196402",
+        "196403",
+        "196404"
+      ],
+      "departureRouteIds": ["7838", "7849"]
+    },
+    {
+      "id": "greenway-plaza",
+      "schematicId": "greenway-plaza",
+      "name": "Greenway Plaza",
+      "lat": 29.731711,
+      "lon": -95.438307,
+      "lines": ["RF", "SD", "SR"],
+      "platformIds": ["196358", "196359", "196360"],
+      "departureRouteIds": ["7839", "7840", "7841", "7843", "7847", "7851", "8857", "8864"]
+    },
+    {
+      "id": "196361",
+      "schematicId": "research-forest",
+      "name": "Research Forest Park & Ride",
+      "lat": 30.192808,
+      "lon": -95.474862,
+      "lines": ["RF"],
+      "platformIds": ["196361"],
+      "departureRouteIds": [
+        "7834",
+        "7836",
+        "7839",
+        "7842",
+        "7843",
+        "7844",
+        "7845",
+        "7853",
+        "7854",
+        "7857",
+        "8858",
+        "8862"
+      ]
+    },
+    {
+      "id": "196370",
+      "schematicId": "sawdust",
+      "name": "Sawdust Park & Ride",
+      "lat": 30.120431,
+      "lon": -95.453774,
+      "lines": ["EC", "SD"],
+      "platformIds": ["196370"],
+      "departureRouteIds": [
+        "7835",
+        "7836",
+        "7838",
+        "7840",
+        "7846",
+        "7847",
+        "7848",
+        "7849",
+        "7855",
+        "7857",
+        "8759",
+        "8856",
+        "8857",
+        "8859",
+        "8864"
+      ]
+    },
+    {
+      "id": "196371",
+      "schematicId": "sterling-ridge",
+      "name": "Sterling Ridge Park & Ride",
+      "lat": 30.181274,
+      "lon": -95.559202,
+      "lines": ["SR"],
+      "platformIds": ["196371"],
+      "departureRouteIds": [
+        "7836",
+        "7837",
+        "7841",
+        "7850",
+        "7851",
+        "7852",
+        "7856",
+        "7857",
+        "8755",
+        "8861"
+      ]
+    },
+    {
+      "id": "medical-center",
+      "schematicId": "medical-center",
+      "name": "Texas Medical Center",
+      "lat": 29.715754,
+      "lon": -95.397707,
+      "lines": ["RF", "SD", "SR"],
+      "platformIds": [
+        "196373",
+        "196374",
+        "196375",
+        "196376",
+        "196377",
+        "196378",
+        "196379",
+        "196380",
+        "196381",
+        "196382",
+        "196383",
+        "196384",
+        "196385",
+        "196386",
+        "196387",
+        "196388",
+        "196389",
+        "196391"
+      ],
+      "departureRouteIds": [
+        "7844",
+        "7845",
+        "7848",
+        "7852",
+        "7853",
+        "7854",
+        "7855",
+        "7856",
+        "7857",
+        "8759",
+        "8856",
+        "8862"
+      ]
+    }
+  ]
+}
