@@ -166,14 +166,16 @@ async function vehicles(
   const body = new URLSearchParams();
   for (const key of keyToId.keys()) body.append("routeKeys", key);
   const payload = await requestTripSparkJson(feed, "/RouteMap/GetVehicles/", options, body);
+  // Sites list vehicles either grouped by route and direction, or as one flat list.
   const fixes = rows(payload).flatMap((groupValue) => {
     const group = record(groupValue),
       id = keyToId.get(text(group.routeKey));
-    return id
-      ? rows(group.vehiclesByDirections)
-          .flatMap((direction) => rows(record(direction).vehicles))
-          .map((value) => ({ id, value }))
-      : [];
+    if (!id) return [];
+    const values =
+      group.vehiclesByDirections === undefined
+        ? [group]
+        : rows(group.vehiclesByDirections).flatMap((direction) => rows(record(direction).vehicles));
+    return values.map((value) => ({ id, value }));
   });
   const { items, partial } = readRows(fixes, ({ id, value }): LiveVehiclePosition | undefined => {
     const vehicle = record(value);
