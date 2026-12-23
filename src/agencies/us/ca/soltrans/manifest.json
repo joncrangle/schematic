@@ -93,6 +93,14 @@
         "tripDirectionSource": "static",
         "scheduleOnlyPredictions": "drop",
         "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "connexionz_boards",
+        "format": "json",
+        "url": "https://soltrans.connexionz.net/rtt/public/api/transit",
+        "projectTag": 1,
+        "timeZone": "America/Los_Angeles",
+        "pollIntervalSeconds": 30
       }
     ]
   },

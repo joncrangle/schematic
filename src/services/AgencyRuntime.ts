@@ -161,6 +161,7 @@ export function createAgencyRuntime(
       getScheduledStopTimes: context.getScheduledStopTimes,
       getSourceAgencyScope: context.getSourceAgencyScope,
       getRoutesForTrips: context.getRoutesForTrips,
+      getTripTerminals: context.getTripTerminals,
       getNetworkStopIds: context.getNetworkStopIds,
       fetch: context.fetch,
       now: context.now,

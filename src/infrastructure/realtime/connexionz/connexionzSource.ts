@@ -8,12 +8,14 @@ import {
 } from "~/domain/surface/realtimeSource";
 import type { ScheduledCall, ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
 import { inferVehicleDirectionFromTopology } from "~/domain/surface/topologyDirection";
+import { staticTripIdOf, type TripTerminalLookup } from "~/domain/surface/boarding";
 import type { RouteTopology } from "~/domain/surface/topologySource";
 import type { ArrivalPrediction, LiveVehiclePosition } from "~/domain/surface/types";
 import { readVendorDocument, type VendorOptions } from "../vendorDocument";
 import { parseWallClock } from "../wallClock";
 
 type Feed = Extract<RealtimeFeedConfig, { kind: "connexionz" }>;
+type BoardFeed = Extract<RealtimeFeedConfig, { kind: "connexionz_boards" }>;
 export interface ConnexionzOptions extends VendorOptions {
   readonly agencyId: string;
   readonly getScheduledStopTimes?: ScheduledStopLookup;
@@ -22,12 +24,18 @@ export interface ConnexionzOptions extends VendorOptions {
 /** Boards and route positions share this, as each request can cost a fetch plus two edge-cache calls. */
 const MAX_REQUESTS_PER_READ = 14;
 const CONCURRENCY = 4;
+/** Boards read beside GTFS-RT leave room for its two documents in the same subrequest budget. */
+const MAX_BOARDS_BESIDE_TRIP_UPDATES = 12;
 const MAX_AGE_MS = 5 * 60_000;
 const MAX_AHEAD_MS = 2 * 60_000;
 const MAX_EARLY_MS = 10 * 60_000;
 /** Buses hold for their start time; only minute rounding puts a departure ahead of it. */
 const MAX_EARLY_START_MS = 150_000;
 const MAX_LATE_MS = 30 * 60_000;
+/** How long before its first departure a bus may reach the stop it starts from. */
+const MAX_LAYOVER_MS = 25 * 60_000;
+/** A trip update and a board that name one bus agree on its time this closely. */
+const SAME_CALL_MS = 150_000;
 /** Radius of the Web Mercator sphere the vehicle positions are projected on. */
 const MERCATOR_RADIUS_M = 6_378_137;
 
@@ -43,6 +51,7 @@ const boardSchema = Schema.Struct({
           No: Schema.String,
           Destinations: Schema.Array(
             Schema.Struct({
+              Name: Schema.String,
               Trips: Schema.Array(Schema.Struct({ ET: Schema.NullOr(Schema.Number) })),
             }),
           ),
@@ -91,7 +100,12 @@ function createdAt(value: string, timeZone: string, now: number): number {
   return nearest;
 }
 
-function read(feed: Feed, options: ConnexionzOptions, path: string, query: URLSearchParams) {
+function read(
+  feed: Feed | BoardFeed,
+  options: VendorOptions,
+  path: string,
+  query: URLSearchParams,
+) {
   return readVendorDocument(options, `${feed.url.replace(/\/+$/u, "")}/${path}?${query}`, {
     interval: feed.pollIntervalSeconds ?? 30,
   });
@@ -101,30 +115,64 @@ interface Estimate {
   readonly stopId: string;
   readonly routeId: string;
   readonly time: number;
+  /** The destination on the bus's sign, which is its static `trip_headsign`. */
+  readonly destination: string;
 }
 
 async function readBoard(
-  feed: Feed,
-  options: ConnexionzOptions,
+  feed: Feed | BoardFeed,
+  options: VendorOptions,
   stopId: string,
-  routeIds: ReadonlySet<string>,
+  serves: (routeId: string) => boolean,
 ): Promise<Estimate[]> {
   const body = await read(feed, options, "PlatformET", new URLSearchParams({ Tag: stopId }));
   const document = Schema.decodeUnknownSync(boardSchema)(body);
   if (String(document.Tag) !== stopId) throw new Error("Connexionz board stop mismatch");
   const created = createdAt(document.Created, feed.timeZone, (options.now ?? Date.now)());
   return document.Projects.filter((project) => project.Tag === feed.projectTag).flatMap((project) =>
-    project.Routes.filter((route) => routeIds.has(route.No)).flatMap((route) =>
+    project.Routes.filter((route) => serves(route.No)).flatMap((route) =>
       route.Destinations.flatMap((destination) =>
         destination.Trips.flatMap(({ ET }) => {
           // A trip without an estimate is a timetable entry, not a live departure.
           if (ET === null) return [];
           if (!Number.isFinite(ET) || ET < 0) throw new Error("Invalid Connexionz estimate");
-          return [{ stopId, routeId: route.No, time: created + ET * 60_000 }];
+          return [
+            {
+              stopId,
+              routeId: route.No,
+              time: created + ET * 60_000,
+              destination: destination.Name.trim(),
+            },
+          ];
         }),
       ),
     ),
   );
+}
+
+async function readBoards(
+  feed: Feed | BoardFeed,
+  options: VendorOptions,
+  stopIds: readonly string[],
+  serves: (routeId: string) => boolean,
+): Promise<{ estimates: Estimate[]; failed: number }> {
+  const estimates: Estimate[] = [];
+  let failed = 0,
+    cause: unknown;
+  for (let i = 0; i < stopIds.length; i += CONCURRENCY) {
+    const results = await Promise.allSettled(
+      stopIds.slice(i, i + CONCURRENCY).map((stopId) => readBoard(feed, options, stopId, serves)),
+    );
+    for (const result of results)
+      if (result.status === "fulfilled") estimates.push(...result.value);
+      else {
+        failed++;
+        cause = result.reason;
+      }
+  }
+  if (stopIds.length && failed === stopIds.length)
+    throw new Error("Connexionz departure boards unavailable", { cause });
+  return { estimates, failed };
 }
 
 /** Estimates carry no trip, so each takes the nearest call its route publishes at that stop. */
@@ -194,24 +242,7 @@ export async function fetchConnexionzArrivals(
     0,
     Math.max(0, Math.min(MAX_REQUESTS_PER_READ, Math.floor(options.maxSubrequests ?? Infinity))),
   );
-  const estimates: Estimate[] = [];
-  let failed = 0,
-    cause: unknown;
-  for (let i = 0; i < selected.length; i += CONCURRENCY) {
-    const results = await Promise.allSettled(
-      selected
-        .slice(i, i + CONCURRENCY)
-        .map((stopId) => readBoard(feed, options, stopId, routeIds)),
-    );
-    for (const result of results)
-      if (result.status === "fulfilled") estimates.push(...result.value);
-      else {
-        failed++;
-        cause = result.reason;
-      }
-  }
-  if (selected.length && failed === selected.length)
-    throw new Error("Connexionz departure boards unavailable", { cause });
+  const { estimates, failed } = await readBoards(feed, options, selected, (id) => routeIds.has(id));
   const partial = failed > 0 || selected.length < requested.length;
   if (!estimates.length) return { arrivals: [], partial };
   // Without the published calls a loop's ending arrival would read as a departure.
@@ -225,6 +256,143 @@ export async function fetchConnexionzArrivals(
     (estimate) => options.stopIdsByRoute?.get(estimate.routeId)?.has(estimate.stopId) ?? true,
   );
   return { arrivals: wanted.flatMap((estimate) => toArrival(estimate, calls, now)), partial };
+}
+
+/**
+ * Departures the boards add to a trip feed that lists only each bus's next call.
+ *
+ * A board times the bus's arrival, so where a trip starts it runs early by the layover, and it
+ * drops a bus already waiting there. Trip updates state those departures, so a listed call always
+ * stands and the board row for the same bus is left out.
+ */
+export async function fetchConnexionzBoardCalls(
+  feed: BoardFeed,
+  options: VendorOptions &
+    RealtimeFetchOptions & {
+      readonly getScheduledStopTimes?: ScheduledStopLookup;
+      readonly getTripTerminals?: TripTerminalLookup;
+      /** Every current trip-update call at the requested stops. */
+      readonly listed: readonly ArrivalPrediction[];
+    },
+): Promise<{ arrivals: ArrivalPrediction[]; partial: boolean }> {
+  const requested = [...new Set(options.stopIds)];
+  const selected = requested.slice(
+    0,
+    Math.max(
+      0,
+      Math.min(MAX_BOARDS_BESIDE_TRIP_UPDATES, Math.floor(options.maxSubrequests ?? Infinity)),
+    ),
+  );
+  const { estimates, failed } = await readBoards(
+    feed,
+    options,
+    selected,
+    (id) => !options.routeIds?.size || options.routeIds.has(id),
+  );
+  // A stop past the cap keeps its trip updates, so only a failed board leaves the read short.
+  const partial = failed > 0;
+  if (!estimates.length) return { arrivals: [], partial };
+  const lookup = options.getScheduledStopTimes?.callsAt;
+  if (!lookup) throw new Error("Connexionz static schedules unavailable");
+  const now = (options.now ?? Date.now)();
+  const routeIds = [...new Set(estimates.map((estimate) => estimate.routeId))];
+  const calls = await Effect.runPromise(
+    lookup(routeIds, new Set(estimates.map((estimate) => estimate.stopId))),
+  );
+  const signs = new Map<string, string | undefined>();
+  if (options.getTripTerminals)
+    for (const routeId of routeIds) {
+      const tripIds = [
+        ...new Set([
+          ...calls
+            .filter((call) => call.routeId === routeId && Math.abs(call.time - now) < 2 * 3600_000)
+            .map((call) => call.tripId),
+          ...options.listed.flatMap((call) =>
+            call.routeId === routeId ? (staticTripIdOf(call) ?? []) : [],
+          ),
+        ]),
+      ];
+      const terminals = await Effect.runPromise(options.getTripTerminals(routeId, tripIds));
+      for (const [tripId, { headsign }] of terminals) signs.set(tripId, headsign?.trim());
+    }
+  const groups = new Map<string, Estimate[]>();
+  for (const estimate of estimates) {
+    const key = JSON.stringify([estimate.stopId, estimate.routeId]);
+    groups.set(key, [...(groups.get(key) ?? []), estimate]);
+  }
+  const arrivals = [...groups.values()].flatMap((rows) => {
+    const { stopId, routeId } = rows[0]!;
+    const here = (call: { readonly stopId?: string; readonly routeId: string }) =>
+      call.stopId === stopId && call.routeId === routeId;
+    return addedCalls(rows, calls.filter(here), options.listed.filter(here), signs, now);
+  });
+  return { arrivals, partial };
+}
+
+/** The board rows of one route at one stop that no trip update already covers. */
+function addedCalls(
+  rows: readonly Estimate[],
+  calls: readonly ScheduledCall[],
+  listed: readonly ArrivalPrediction[],
+  signs: ReadonlyMap<string, string | undefined>,
+  now: number,
+): ArrivalPrediction[] {
+  const known = new Set(calls.map((call) => signs.get(call.tripId)));
+  // A sign the timetable never shows here was reworded since the seed, so it rules out no trip.
+  const goesTo = (tripId: string | undefined, { destination }: Estimate) => {
+    const sign = tripId === undefined ? undefined : signs.get(tripId);
+    return !sign || sign === destination || !known.has(destination);
+  };
+  const starts = new Set(calls.filter((call) => call.first).map((call) => call.tripId));
+  const taken = new Set(listed.map(staticTripIdOf));
+  const open = new Set(rows);
+  for (const call of listed) {
+    const tripId = staticTripIdOf(call);
+    // A listed start is matched below, as its board row can be a layover earlier.
+    if (tripId !== undefined && starts.has(tripId)) continue;
+    const apart = (row: Estimate) => Math.abs(row.time - call.predictedTime);
+    // A bus that has left covers only a row the board has yet to clear, never the next bus.
+    const latest = call.predictedTime <= now ? now + 60_000 : Infinity;
+    const [same] = [...open]
+      .filter((row) => goesTo(tripId, row) && apart(row) <= SAME_CALL_MS && row.time <= latest)
+      .sort((a, b) => apart(a) - apart(b));
+    if (same) open.delete(same);
+  }
+  return [...open]
+    .sort((a, b) => a.time - b.time)
+    .flatMap((row): ArrivalPrediction[] => {
+      let call: ScheduledCall | undefined;
+      for (const candidate of calls) {
+        const late = row.time - candidate.time;
+        if (!candidate.boardable || !goesTo(candidate.tripId, row)) continue;
+        if (taken.has(candidate.tripId) && !candidate.first) continue;
+        if (late < -(candidate.first ? MAX_LAYOVER_MS : MAX_EARLY_MS) || late > MAX_LATE_MS)
+          continue;
+        if (!call || Math.abs(late) < Math.abs(row.time - call.time)) call = candidate;
+      }
+      if (call?.first) {
+        // Past its start time, only trip updates can tell a late bus from one that never came.
+        if (taken.has(call.tripId) || call.time <= now) return [];
+      } else if (!call && calls.some((other) => other.first || !other.boardable)) return [];
+      if (call) taken.add(call.tripId);
+      const time = call?.first ? Math.max(row.time, call.time) : row.time;
+      return [
+        {
+          tripId: call?.tripId ?? `connexionz:${row.routeId}:${row.stopId}:${row.time}`,
+          routeId: row.routeId,
+          stopId: row.stopId,
+          directionId: 0,
+          directionInferred: true,
+          stopSequence: call?.stopSequence ?? 0,
+          predictedTime: time < now ? now + 30_000 : time,
+          delaySeconds: 0,
+          scheduleRelationship: "SCHEDULED",
+          isRealtime: true,
+          // Without a trip to name the destination, the bus's own sign does.
+          ...(call ? {} : { headsign: row.destination }),
+        },
+      ];
+    });
 }
 
 async function fetchRouteVehicles(

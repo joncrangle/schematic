@@ -299,6 +299,7 @@ export const RealtimeFeedKindSchema = Schema.Union([
   Schema.Literal("bustime"),
   /** Connexionz per-stop estimates and route positions, joined to published schedules. */
   Schema.Literal("connexionz"),
+  Schema.Literal("connexionz_boards"),
   Schema.Literal("tripspark"),
   Schema.Literal("fleet_integrations"),
   /** Per-terminal ferry sailing boards keyed by operator terminal codes. */
@@ -1394,6 +1395,16 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     timeZone: TimeZoneSchema,
     /** Static route id to the published route name that the position endpoint is queried by. */
     routeNames: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+  }),
+  Schema.Struct({
+    ...realtimeFeedCommonFields,
+    ...unsupportedAcceptField,
+    kind: Schema.Literal("connexionz_boards"),
+    format: Schema.Literal("json"),
+    /** One Connexionz host can serve several operators; only this project's buses count. */
+    projectTag: Schema.Int,
+    /** Zone of the minute-only `Created` clock on each document. */
+    timeZone: TimeZoneSchema,
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,
@@ -3071,6 +3082,7 @@ export interface RealtimeSourceContext {
   readonly getScheduledStopTimes?: import("~/domain/surface/scheduledStopTimes").ScheduledStopLookup;
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly getRoutesForTrips?: TripRouteLookup;
+  readonly getTripTerminals?: TripTerminalLookup;
   readonly fetch: typeof fetch;
   readonly now?: () => number;
   readonly getSecret?: (name: string) => string | undefined;

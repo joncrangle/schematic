@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import * as Effect from "effect/Effect";
+import { fetchConnexionzBoardCalls } from "~/infrastructure/realtime/connexionz/connexionzSource";
 import { createGenericGtfsRealtimeSource } from "~/infrastructure/realtime/genericGtfsRealtimeSource";
 import type { RealtimeFeedConfig } from "~/agencies/types";
 import type { ScheduledCall, ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
+import type { ArrivalPrediction } from "~/domain/surface/types";
 import type { StaticSnapshot } from "~/domain/surface/topologySource";
 
 // 12:18:20 in Los Angeles; documents state their minute as "12:18 PM".
@@ -182,6 +184,83 @@ describe("Connexionz platform departures", () => {
       expect(result).toMatchObject({ partial: true, arrivals: [] });
     },
   );
+});
+
+describe("Connexionz boards beside trip updates", () => {
+  const listedCall = (tripId: string, time: string, stopSequence: number): ArrivalPrediction => ({
+    tripId,
+    routeId: "LP",
+    stopId: "hub",
+    directionId: 0,
+    stopSequence,
+    predictedTime: clock(time),
+    delaySeconds: 0,
+    scheduleRelationship: "SCHEDULED",
+    isRealtime: true,
+  });
+  const start = (tripId: string, time: string) =>
+    call(tripId, "hub", time, { stopSequence: 1, first: true });
+  const added = async (
+    minutes: readonly number[],
+    published: readonly ScheduledCall[],
+    listed: readonly ArrivalPrediction[],
+  ) => {
+    const { arrivals } = await fetchConnexionzBoardCalls(
+      { ...feed(), kind: "connexionz_boards" },
+      {
+        fetch: fetcher(() =>
+          board(
+            "hub",
+            minutes.map((ET) => ({ ET })),
+          ),
+        ),
+        now: () => now,
+        stopIds: new Set(["hub"]),
+        getScheduledStopTimes: schedule(published),
+        listed,
+      },
+    );
+    return arrivals.map(({ tripId, predictedTime }) => [
+      tripId,
+      new Date(predictedTime - 8 * 3600_000).toISOString().slice(11, 16),
+    ]);
+  };
+
+  it("adds buses further out and leaves the one trip updates already list", async () => {
+    const published = [call("near", "hub", "12:25"), call("far", "hub", "12:55")];
+    expect(await added([8, 39], published, [listedCall("near", "12:25", 5)])).toEqual([
+      ["far", "12:57"],
+    ]);
+  });
+
+  it("shows the next bus when the one ahead has just left", async () => {
+    const published = [call("left", "hub", "12:15"), call("next", "hub", "12:20")];
+    expect(await added([2], published, [listedCall("left", "12:18", 5)])).toEqual([
+      ["next", "12:20"],
+    ]);
+  });
+
+  it("keeps two buses whose nearest scheduled call is the same", async () => {
+    const published = [call("first", "hub", "12:40"), call("second", "hub", "12:55")];
+    expect(await added([20, 26], published, [])).toEqual([
+      ["first", "12:38"],
+      [expect.any(String), "12:44"],
+    ]);
+  });
+
+  it.each([
+    [
+      "shows a later start at its departure, not when its bus pulls in",
+      [32],
+      [],
+      [["later", "13:00"]],
+    ],
+    ["repeats no start that trip updates list", [32], [listedCall("later", "13:00", 1)], []],
+    ["shows no overdue start that trip updates do not list", [1], [], []],
+  ])("%s", async (_name, minutes, listed, expected) => {
+    const published = [start("overdue", "12:15"), start("later", "13:00")];
+    expect(await added(minutes, published, listed)).toEqual(expected);
+  });
 });
 
 describe("Connexionz vehicles", () => {
