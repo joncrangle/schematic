@@ -44,7 +44,8 @@ it("keeps the buses a text page tracks, with the destinations it prints", async 
         "(Vehicle 169)",
       ) +
       line("4", "DOWNTOWN", "24&nbsp;MIN", "SCH") +
-      line("4", "DOWNTOWN", "3&nbsp;H", "(Last vehicle for route)"),
+      line("4", "DOWNTOWN", "27&nbsp;MIN", "(Last vehicle for route)") +
+      line("33", "SOUTH SIDE", "40&nbsp;MIN", "(Vehicle 151 - Last vehicle for route)"),
   );
 
   const { arrivals, partial } = await read(board);
@@ -60,7 +61,10 @@ it("keeps the buses a text page tracks, with the destinations it prints", async 
   ).toEqual([
     ["33", "NORTH SHORE", "722", 0.5],
     ["4", "EASTGATE & HAMILTON PL", "169", 69],
+    ["33", "SOUTH SIDE", "151", 40],
   ]);
+  // A drawn line's first stop would otherwise turn these into arrivals that end there.
+  expect(arrivals.every(({ directionAuthoritative }) => directionAuthoritative)).toBe(true);
 });
 
 it("reads a quiet stop as empty", async () => {
@@ -74,7 +78,6 @@ it.each([
   ["a stuck clock", page(bus, "11:20 AM")],
   ["another stop", page(bus, "12:35 PM", "0043")],
   ["neither a bus nor a quiet stop", page("")],
-  ["a near last bus of unknown kind", page(line("4", "A", "9 MIN", "(Last vehicle for route)"))],
   ["an unreadable countdown", page(line("4", "DOWNTOWN", "DELAYED", "(Vehicle 168)"))],
 ])("doesn't take a page with %s for a complete board", async (_name, board) => {
   expect(await read(board).catch(() => ({ partial: true, arrivals: [] }))).toMatchObject({
