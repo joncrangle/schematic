@@ -34,6 +34,7 @@ export {
   destinationName,
   parseHeadsign,
   scheduledHeadsignDestination,
+  isUninformativeLoopSign,
   scheduledHeadsignDirection,
   statedCompassLabel,
 } from "./headsign";

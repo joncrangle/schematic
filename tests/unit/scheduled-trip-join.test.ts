@@ -25,6 +25,8 @@ const published = (tripId: string, stops: readonly string[], starts: number): Sc
   tripId,
   routeId: "7",
   startsAt: NOW + starts * MINUTE,
+  serviceDate: "20270115",
+  baseSeconds: 0,
   calls: stops.map((stopId, index) => ({
     sequence: index + 1,
     stopId,

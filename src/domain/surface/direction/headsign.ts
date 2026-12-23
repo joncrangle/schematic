@@ -109,6 +109,11 @@ const FRENCH_COMPASS: Readonly<Record<string, string>> = {
   ouest: "west",
 };
 
+/** Whether a loop's sign is only "Inbound" or its own route, as in "Route_4". */
+export function isUninformativeLoopSign(headsign: string): boolean {
+  return /^(?:(?:in|out)bound|route[ _]\w{1,4})$/iu.test(headsign.trim());
+}
+
 /** The compass label of a static headsign that states only a direction, else "". */
 export function scheduledHeadsignDirection(
   headsign: string | undefined,
