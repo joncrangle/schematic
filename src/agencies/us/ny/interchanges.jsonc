@@ -49,6 +49,32 @@
     }
   },
   {
+    "id": "bee-line-hartransit-metro-north-katonah",
+    "endpoints": [
+      {
+        "agencyId": "bee-line",
+        "stationName": "KATONAH RAILROAD STATION",
+        "feedStopIds": [
+          "1887"
+        ]
+      },
+      {
+        "agencyId": "hartransit",
+        "stationName": "Metro-North Railroad Katonah",
+        "feedStopIds": [
+          "74741"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Katonah",
+        "feedStopIds": [
+          "86"
+        ]
+      }
+    ]
+  },
+  {
     "id": "bee-line-metro-north-bedfordhills",
     "endpoints": [
       {
@@ -288,25 +314,6 @@
         "stationName": "Hawthorne",
         "feedStopIds": [
           "80"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "bee-line-metro-north-katonah",
-    "endpoints": [
-      {
-        "agencyId": "bee-line",
-        "stationName": "KATONAH RAILROAD STATION",
-        "feedStopIds": [
-          "1887"
-        ]
-      },
-      {
-        "agencyId": "metro-north",
-        "stationName": "Katonah",
-        "feedStopIds": [
-          "86"
         ]
       }
     ]
@@ -3412,35 +3419,6 @@
       },
       "norwalk-transit-district": {
         "dx": -80.45,
-        "dy": -28
-      }
-    }
-  },
-  {
-    "id": "metro-north-norwalk-transit-district-wilton",
-    "endpoints": [
-      {
-        "agencyId": "metro-north",
-        "stationName": "Wilton",
-        "stationId": "wilton"
-      },
-      {
-        "agencyId": "norwalk-transit-district",
-        "stationName": "Wilton Center",
-        "stationId": "wilton",
-        "feedStopIds": [
-          "132",
-          "171"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "metro-north": {
-        "dx": -76.6,
-        "dy": 0
-      },
-      "norwalk-transit-district": {
-        "dx": 0,
         "dy": -28
       }
     }
