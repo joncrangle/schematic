@@ -2388,6 +2388,17 @@
       },
       "tripBuckets": 1
     },
+    "montachusett-rta": {
+      "sourceHash": "a63c85ba8b97d2b1756bbdfe2177211e46d55993114cfb01d4927a1ba74b7fc6",
+      "generation": "b51a23e8bf255ea7ccf0d462ca78b07cfcc0e66c6779842e40862a2ecc470cdc",
+      "trips": {
+        "0": {
+          "hash": "732e723226d09f97a1fd0d42595b734872daaa8fdea1eda659dbf86af326a6f7",
+          "bytes": 8541
+        }
+      },
+      "tripBuckets": 1
+    },
     "montclair-shuttles": {
       "sourceHash": "56251aa4f80626574e3abd9556f9ae002233413f1977f9dddedb8a18ba95bdb8",
       "generation": "d52c17fdd07595d7c190ba55ed020d17926ea6a4b9c66518fe0963349fa1b5c6",
