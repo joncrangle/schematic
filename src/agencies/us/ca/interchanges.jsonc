@@ -2778,6 +2778,34 @@
     ]
   },
   {
+    "id": "foothill-transit-octa-breamall",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "State College Blvd and Birch St S",
+        "feedStopIds": [
+          "3060-a1",
+          "3062-a1",
+          "3086-a1"
+        ]
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "Brea Mall",
+        "stationId": "brea-mall",
+        "feedStopIds": [
+          "0928",
+          "0945",
+          "1010",
+          "1017",
+          "1018",
+          "1030",
+          "8349"
+        ]
+      }
+    ]
+  },
+  {
     "id": "foothill-transit-pasadena-transit-lakecolorado",
     "endpoints": [
       {
@@ -4519,6 +4547,49 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "norwalk-transit-system-ca-octa-beachimperial",
+    "endpoints": [
+      {
+        "agencyId": "norwalk-transit-system-ca",
+        "stationName": "Beach & Imperial",
+        "stationId": "beach-imperial",
+        "feedStopIds": [
+          "1024",
+          "1108",
+          "1149"
+        ]
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "Beach & Imperial",
+        "feedStopIds": [
+          "4303",
+          "4304",
+          "4315",
+          "4316"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "norwalk-transit-system-ca-octa-loscerritoscenter",
+    "endpoints": [
+      {
+        "agencyId": "norwalk-transit-system-ca",
+        "stationName": "Los Cerritos Center",
+        "stationId": "cerritos"
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "183RD-LOS CERRITOS CENTER (FARSIDE)",
+        "feedStopIds": [
+          "1031",
+          "1032"
+        ]
+      }
+    ]
   },
   {
     "id": "petaluma-transit-smart-sonoma-county-transit-copelandstreettransitmall",

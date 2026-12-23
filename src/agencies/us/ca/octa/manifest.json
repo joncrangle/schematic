@@ -1,0 +1,287 @@
+{
+  "id": "octa",
+  "name": "Orange County Transportation Authority",
+  "shortName": "OCTA",
+  "serviceArea": "Orange County, California",
+  "brandColor": "#F48221",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 33.84,
+      "maxLat": 33.94,
+      "minLon": -118.1,
+      "maxLon": -117.77
+    },
+    {
+      "minLat": 33.725,
+      "maxLat": 33.84,
+      "minLon": -118.125,
+      "maxLon": -117.755
+    },
+    {
+      "minLat": 33.63,
+      "maxLat": 33.725,
+      "minLon": -118.09,
+      "maxLon": -117.575
+    },
+    {
+      "minLat": 33.58,
+      "maxLat": 33.63,
+      "minLon": -118.0,
+      "maxLon": -117.58
+    },
+    {
+      "minLat": 33.49,
+      "maxLat": 33.58,
+      "minLon": -117.87,
+      "maxLon": -117.6
+    },
+    {
+      "minLat": 33.38,
+      "maxLat": 33.49,
+      "minLon": -117.745,
+      "maxLon": -117.58
+    }
+  ],
+  "focus": {
+    "lat": 33.7599,
+    "lon": -117.8845
+  },
+  "cityPresets": [
+    {
+      "name": "Santa Ana Depot",
+      "lat": 33.75085,
+      "lon": -117.856243
+    },
+    {
+      "name": "Disneyland Resort",
+      "lat": 33.809714,
+      "lon": -117.915552
+    },
+    {
+      "name": "Goldenwest Transit Center",
+      "lat": 33.734653,
+      "lon": -117.999402
+    },
+    {
+      "name": "Fullerton Transit Center",
+      "lat": 33.869406,
+      "lon": -117.921751
+    },
+    {
+      "name": "Newport Transit Center",
+      "lat": 33.614813,
+      "lon": -117.867932
+    },
+    {
+      "name": "Laguna Beach",
+      "lat": 33.541735,
+      "lon": -117.782905
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "43",
+    "543",
+    "57",
+    "64",
+    "60",
+    "560",
+    "50",
+    "553",
+    "55",
+    "66",
+    "47",
+    "42",
+    "29",
+    "529",
+    "1"
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Orange County Transportation Authority (OCTA); Swiftly",
+    "url": "https://www.octa.net/",
+    "license": "Data: Orange County Transportation Authority (OCTA). Live estimates are provided by Swiftly.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "OCTA GTFS",
+        "url": "https://www.octa.net/current/google_transit.zip",
+        "cacheFileName": "octa-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00AFF2",
+    "defaultTextColor": "#000000"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/octa",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.octa.net/getting-around/bus/oc-bus/rider-alerts/rider-alerts",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "runtimeUserAgent": "named",
+      "noticeBlocks": {
+        "block": ".rideralerts__item",
+        "titleRoutes": true
+      },
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 600,
+      "routeNames": {
+        "1": ["1"],
+        "123": ["123"],
+        "129": ["129"],
+        "143": ["143"],
+        "150": ["150"],
+        "150A": ["150A"],
+        "151": ["151"],
+        "167": ["167"],
+        "177": ["177"],
+        "178": ["178"],
+        "25": ["25"],
+        "26": ["26"],
+        "29": ["29"],
+        "29A": ["29A"],
+        "30": ["30"],
+        "33": ["33"],
+        "35": ["35"],
+        "37": ["37"],
+        "38": ["38"],
+        "42": ["42"],
+        "42A": ["42A"],
+        "43": ["43"],
+        "453": ["453"],
+        "46": ["46"],
+        "47": ["47"],
+        "472": ["472"],
+        "473": ["473"],
+        "47A": ["47A"],
+        "480": ["480"],
+        "50": ["50"],
+        "529": ["529"],
+        "53": ["53"],
+        "54": ["54"],
+        "543": ["543"],
+        "55": ["55"],
+        "553": ["553"],
+        "56": ["56"],
+        "560": ["560"],
+        "57": ["57"],
+        "59": ["59"],
+        "60": ["60"],
+        "64": ["64"],
+        "66": ["66"],
+        "70": ["70"],
+        "71": ["71"],
+        "72": ["72"],
+        "76": ["76"],
+        "79": ["79"],
+        "79A": ["79A"],
+        "83": ["83"],
+        "85": ["85"],
+        "86": ["86"],
+        "862": ["862"],
+        "89": ["89"],
+        "90": ["90"],
+        "91": ["91"]
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["529", "543", "553", "560", "57", "64", "50", "1"],
+    "rules": [
+      {
+        "priority": 260,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "wholeServiceStopTimezone": "America/Los_Angeles"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(route|routes|service|buses)\\b[^.]{0,40}\\b(is|are|has been|have been|will be) (currently |temporarily )?(suspended|cancell?ed|discontinued)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|buses)\\b[^.]{0,40}\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\bstops?\\b[^.]{0,60}\\b(closed|relocated|moved)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

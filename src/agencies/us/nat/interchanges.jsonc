@@ -972,25 +972,6 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-anaheim",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Anaheim",
-        "feedStopIds": [
-          "ANA"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Anaheim Regional Transportation Intermodal Center",
-        "feedStopIds": [
-          "522211a4-f03a-47cf-b6e5-2808ceb25828"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-flixbus-us-annistonamtrak",
     "endpoints": [
       {
@@ -2524,6 +2505,38 @@
         "stationName": "Oceanside Transportation Center",
         "feedStopIds": [
           "6f4171eb-cd41-4bc9-b9bd-50fa794cb9db"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-octa-anaheim",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Anaheim",
+        "feedStopIds": [
+          "ANA"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Anaheim Regional Transportation Intermodal Center",
+        "feedStopIds": [
+          "522211a4-f03a-47cf-b6e5-2808ceb25828"
+        ]
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "ARTIC",
+        "stationId": "artic",
+        "feedStopIds": [
+          "8361",
+          "8362",
+          "8363",
+          "8364",
+          "8365",
+          "8366"
         ]
       }
     ]
@@ -4509,6 +4522,109 @@
         "agencyId": "ncrtd",
         "stationName": "Las Vegas Transportation Center",
         "stationId": "las-vegas"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-octa-fullertonamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Fullerton Amtrak Station",
+        "feedStopIds": [
+          "FUL"
+        ]
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "Fullerton Transit Center",
+        "stationId": "fullerton-tc",
+        "feedStopIds": [
+          "1717",
+          "1718",
+          "1808",
+          "1833",
+          "1848",
+          "1958",
+          "1960",
+          "1961",
+          "1962",
+          "1963",
+          "7983",
+          "8442"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-octa-irvine",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Irvine",
+        "feedStopIds": [
+          "IRV"
+        ]
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "IRVINE STATION-DOCK 5",
+        "feedStopIds": [
+          "3111",
+          "3209",
+          "3697",
+          "3701"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-octa-sanjuancapistranoamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "San Juan Capistrano Amtrak Station",
+        "feedStopIds": [
+          "SNC"
+        ]
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "CAMINO CAPISTRANO-OLD MISSION",
+        "feedStopIds": [
+          "7042",
+          "7054",
+          "7055",
+          "7056"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-octa-santaana",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Santa Ana",
+        "feedStopIds": [
+          "SNA"
+        ]
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "Santa Ana Depot",
+        "stationId": "santa-ana-depot",
+        "feedStopIds": [
+          "6676",
+          "6677",
+          "6681",
+          "6800",
+          "6802",
+          "6803",
+          "6804",
+          "8018",
+          "8020"
+        ]
       }
     ]
   },
