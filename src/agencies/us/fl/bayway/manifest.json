@@ -1,0 +1,240 @@
+{
+  "id": "bayway",
+  "name": "Bayway",
+  "shortName": "Bayway",
+  "serviceArea": "Bay County, Florida",
+  "brandColor": "#0068A2",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "fl"
+  },
+  "bounds": [
+    {
+      "minLat": 30.128,
+      "maxLat": 30.195,
+      "minLon": -85.805,
+      "maxLon": -85.587
+    },
+    {
+      "minLat": 30.17,
+      "maxLat": 30.268,
+      "minLon": -85.98,
+      "maxLon": -85.805
+    }
+  ],
+  "focus": {
+    "lat": 30.1852,
+    "lon": -85.6493
+  },
+  "cityPresets": [
+    {
+      "name": "Panama City Mall",
+      "lat": 30.1852,
+      "lon": -85.64933
+    },
+    {
+      "name": "Gulf Coast State College",
+      "lat": 30.18729,
+      "lon": -85.72798
+    }
+  ],
+  "popularSurfaceRoutes": ["8173", "8174", "8175", "8176", "8177"],
+  "routeShortNames": {
+    "8866": "Seasonal"
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Bayway (Bay County TPO) via Passio Technologies",
+    "url": "https://www.baywaytransit.org/",
+    "license": "Published for Bayway through Passio Technologies without a key or terms gate. No explicit licence or reuse refusal was found. Attributed on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Bayway GTFS (Passio)",
+        "url": "https://passio3.com/bayway/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "bayway-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0068A2",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/bayway/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/bayway/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/bayway/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.baywaytransit.org/",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "pollIntervalSeconds": 900,
+      "noticeBlocks": {
+        "block": ".alert",
+        "wholePage": true
+      }
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.baywaytransit.org/faqs/",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "pollIntervalSeconds": 3600,
+      "noticeBlocks": {
+        "block": ".kioken-accordion-item-content > table"
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Chicago",
+    "lineIds": ["3", "4", "5", "6", "7"],
+    "routeLineMap": {
+      "8173": "3",
+      "8174": "4",
+      "8175": "5",
+      "8176": "6",
+      "8177": "7"
+    },
+    "rules": [
+      {
+        "priority": 230,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": ["^holiday demand response fixed route\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 220,
+        "match": {
+          "textPatterns": ["^type price\\b.*\\bfare\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 210,
+        "match": {
+          "textPatterns": ["\\bwill be serviced by request only\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus |fixed[- ]route |transit )?service\\b",
+            "\\b(route|routes|service|trip|trips)s?( [a-z0-9]{1,4})? (is |are |will be )?(cancell?ed)\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["cancelled", "canceled", "cancellation", "delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": ["\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing))\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
