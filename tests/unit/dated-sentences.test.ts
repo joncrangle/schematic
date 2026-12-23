@@ -460,6 +460,91 @@ describe("a full closure stated in a notice that can't be split", () => {
     ]);
   });
 
+  it("adds only the day a partial Spanish copy also gives", () => {
+    const description =
+      "There will be no bus service on December 25 and January 1. No habrá servicio de autobús el día de Navidad (25 de diciembre).";
+
+    expect(addedDays({ description })).toEqual(["2026-12-25"]);
+  });
+
+  describe("worded around the agency's own name", () => {
+    const agency = { name: "Fictional Transit Authority", shortName: "Fictional" };
+    const daysFor = (
+      description: string,
+      overrides: Partial<GenericAlert> = {},
+      now = "2026-12-22T17:00:00Z",
+    ) =>
+      interpretSnapshot(
+        {
+          header: { version: "2.0", timestamp: at(now) },
+          tripUpdates: [],
+          vehiclePositions: [],
+          alerts: [
+            {
+              ...board,
+              title: "Holiday service",
+              description,
+              startsAt: 0,
+              endsAt: undefined,
+              updatedAt: at(now),
+              ...overrides,
+            },
+          ],
+        },
+        {
+          agencyId: "fictional",
+          now: at(now),
+          manifest: { ...agency, modes: ["bus"], alertInterpretation: dated },
+        },
+      )
+        .alerts.filter(({ id }) => id.includes("#date-"))
+        // Days in a row share one card, so each day it covers is listed.
+        .flatMap(({ startsAt, endsAt }) =>
+          Array.from({ length: Math.ceil((endsAt! - startsAt) / 86_400_000) }, (_, day) =>
+            new Date(startsAt + day * 86_400_000).toISOString().slice(0, 16),
+          ),
+        )
+        .sort();
+    const [EVE_24, DAY_25, DAY_1] = [
+      "2026-12-24T05:00",
+      "2026-12-25T05:00",
+      "2027-01-01T05:00",
+    ] as const;
+
+    it.each<[string, string[]]>([
+      [
+        "Fictional Announces 2026 Holiday Service Changes (download as a PDF) Fictional will be closed and no services will operate on the following days: Friday, December 25 – Christmas Day Friday, January 1, 2027 – New Year’s Day Local Routes & Rides on Demand Holiday Service Changes Fictional will close early on: Thursday, […]",
+        [DAY_25, DAY_1],
+      ],
+      ["There will be no FTA service on December 25. Have a great season.", [DAY_25]],
+      ["There are no FTA Services on December 25,2026.", [DAY_25]],
+      [
+        "There will be no transit service on Christmas Day (December 25) or New Year’s Day (January 1).\nOn Boxing Day (December 26), transit will operate on a Sunday service schedule, with an earlier start time of 7 a.m.",
+        [DAY_25, DAY_1],
+      ],
+      [
+        "Fictional will close early at 6:30 PM on Christmas Eve, 12/24, and be closed on Christmas Day, 12/25. Services will resume on Saturday for normal operating hours.",
+        [DAY_25],
+      ],
+    ])("adds each closed day of %j", (description, days) => {
+      expect(daysFor(description)).toEqual(days);
+    });
+
+    it("keeps a closed day whose sentence also names the day before it", () => {
+      const description = "No service on Christmas Eve and Christmas Day. Have a great season.";
+
+      expect(daysFor(description, {}, "2026-12-25T17:00:00Z")).toEqual([EVE_24, DAY_25]);
+    });
+
+    it.each([
+      "Fictional will be closed on the following days: Friday, December 25 – New Year's Day",
+      "There will be NO FTA service and the FTA Offices will be CLOSED on Christmas Day – Friday, December 25, 2026.\nDecember 25, 2026\nSunday schedule",
+      "The Harbor Station will close early at 6:30 PM on Christmas Eve, 12/24, and be closed on Christmas Day, 12/25.",
+    ])("adds nothing for %j", (description) => {
+      expect(daysFor(description)).toEqual([]);
+    });
+  });
+
   describe("a card whose own wording reads as a suspension", () => {
     const both = {
       title: "No Service on Christmas Day or New Year\u2019s Day",
