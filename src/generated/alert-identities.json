@@ -3577,6 +3577,17 @@
       },
       "tripBuckets": 1
     },
+    "seneca-transit": {
+      "sourceHash": "bc9a6a450f771def37bbdf45f10c5bcd5dbe8cd03c62f7eae3423c3f326ce426",
+      "generation": "73b35d3d7de5d37953e53d43ae8c58c871ab4f997d5d475b96462f65fd6ad458",
+      "trips": {
+        "0": {
+          "hash": "8bf5c83c954e44ce77871f1e83b015a01fc7e95f47d3bd20599c885c5e5af0c8",
+          "bytes": 684
+        }
+      },
+      "tripBuckets": 1
+    },
     "shenango-valley-shuttle": {
       "sourceHash": "1ce2534759e00b2ab84f90a0685d9675123ecf4dc43e91d926e7723d1d829a20",
       "generation": "1d457f1e5c4efd1fd9b52cf0f92d3fa6fa042ff5cc2f50664a7f2d694f5bca08",

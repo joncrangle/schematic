@@ -1,0 +1,504 @@
+{
+  "viewBoxWidth": 1460,
+  "viewBoxHeight": 880,
+  "lines": [
+    {
+      "id": "M",
+      "name": "Irving - Steamburg",
+      "color": "#1F77B4",
+      "points": [
+        {
+          "x": 100,
+          "y": 100
+        },
+        {
+          "x": 340,
+          "y": 100
+        },
+        {
+          "x": 820,
+          "y": 580
+        },
+        {
+          "x": 680,
+          "y": 580
+        },
+        {
+          "x": 560,
+          "y": 700
+        },
+        {
+          "x": 460,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Allegany Circulator",
+      "color": "#7B4173",
+      "points": [
+        {
+          "x": 440,
+          "y": 580
+        },
+        {
+          "x": 1320,
+          "y": 580
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "irving",
+      "name": "Seneca One Stop - Irving",
+      "x": 100,
+      "y": 100,
+      "lines": ["M"],
+      "terminal": true,
+      "label": {
+        "x": 100,
+        "y": 70,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cattaraugus-community",
+      "name": "Cattaraugus Community Center",
+      "x": 220,
+      "y": 100,
+      "lines": ["M"],
+      "label": {
+        "x": 220,
+        "y": 136,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "winnie-kettle",
+      "name": "Winnie Kettle Building",
+      "x": 340,
+      "y": 100,
+      "lines": ["M"],
+      "label": {
+        "x": 356,
+        "y": 82,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "zoar-valley",
+      "name": "Zoar Valley Clinic",
+      "x": 460,
+      "y": 220,
+      "lines": ["M"],
+      "label": {
+        "x": 484,
+        "y": 216,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cattaraugus-village",
+      "name": "Village of Cattaraugus",
+      "x": 580,
+      "y": 340,
+      "lines": ["M"],
+      "label": {
+        "x": 604,
+        "y": 336,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "county-building",
+      "name": "Cattaraugus County Building",
+      "x": 700,
+      "y": 460,
+      "lines": ["M"],
+      "label": {
+        "x": 724,
+        "y": 456,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "one-stop-salamanca",
+      "name": "Seneca One Stop - Salamanca",
+      "x": 820,
+      "y": 580,
+      "lines": ["M", "C"],
+      "label": {
+        "x": 832,
+        "y": 548,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "admin-building",
+      "name": "Seneca Allegany Admin Building",
+      "x": 680,
+      "y": 580,
+      "lines": ["M", "C"],
+      "label": {
+        "x": 682,
+        "y": 618,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lrj-health",
+      "name": "LRJ Health Center",
+      "x": 560,
+      "y": 580,
+      "lines": ["C"],
+      "label": {
+        "x": 560,
+        "y": 552,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "community-center",
+      "name": "Seneca Allegany Community Center",
+      "x": 440,
+      "y": 580,
+      "lines": ["C"],
+      "terminal": true,
+      "label": {
+        "x": 418,
+        "y": 585,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "parkview",
+      "name": "Parkview",
+      "x": 940,
+      "y": 580,
+      "lines": ["C"],
+      "label": {
+        "x": 960,
+        "y": 618,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rite-aid",
+      "name": "Rite Aid",
+      "x": 1060,
+      "y": 580,
+      "lines": ["C"],
+      "label": {
+        "x": 1060,
+        "y": 552,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "save-a-lot",
+      "name": "Save-A-Lot",
+      "x": 1180,
+      "y": 580,
+      "lines": ["C"],
+      "label": {
+        "x": 1180,
+        "y": 618,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sullivan-hollow",
+      "name": "Sullivan Hollow",
+      "x": 1320,
+      "y": 580,
+      "lines": ["C"],
+      "terminal": true,
+      "label": {
+        "x": 1320,
+        "y": 552,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "steamburg",
+      "name": "Steamburg Community Center",
+      "x": 560,
+      "y": 700,
+      "lines": ["M"],
+      "label": {
+        "x": 586,
+        "y": 708,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "highbanks",
+      "name": "Highbanks",
+      "x": 460,
+      "y": 800,
+      "lines": ["M"],
+      "terminal": true,
+      "label": {
+        "x": 486,
+        "y": 808,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "M": [
+      "irving",
+      "cattaraugus-community",
+      "winnie-kettle",
+      "zoar-valley",
+      "cattaraugus-village",
+      "county-building",
+      "one-stop-salamanca",
+      "admin-building",
+      "steamburg",
+      "highbanks"
+    ],
+    "C": [
+      "community-center",
+      "lrj-health",
+      "admin-building",
+      "one-stop-salamanca",
+      "parkview",
+      "rite-aid",
+      "save-a-lot",
+      "sullivan-hollow"
+    ]
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1420,
+      "minY": 40,
+      "maxY": 860
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -79.1051,
+    "refLonEast": -78.6592,
+    "refXWest": 100,
+    "refXEast": 1320,
+    "refLatNorth": 42.5791,
+    "refLatSouth": 42.0565,
+    "refYNorth": 100,
+    "refYSouth": 800
+  },
+  "badges": [
+    {
+      "line": "M",
+      "num": "M",
+      "x": 420,
+      "y": 240,
+      "color": "#1F77B4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "C",
+      "num": "C",
+      "x": 1120,
+      "y": 546,
+      "color": "#7B4173",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "stationAliases": {
+    "id:38619": "irving",
+    "id:38655": "irving",
+    "id:38621": "cattaraugus-community",
+    "id:161848": "cattaraugus-community",
+    "id:38627": "winnie-kettle",
+    "id:164933": "winnie-kettle",
+    "id:164940": "zoar-valley",
+    "id:38650": "cattaraugus-village",
+    "id:38630": "cattaraugus-village",
+    "id:38649": "county-building",
+    "id:38631": "county-building",
+    "id:38648": "one-stop-salamanca",
+    "id:38634": "one-stop-salamanca",
+    "id:38637": "admin-building",
+    "id:164939": "admin-building",
+    "id:38636": "lrj-health",
+    "id:164934": "lrj-health",
+    "id:38635": "community-center",
+    "id:164935": "community-center",
+    "id:40876": "parkview",
+    "id:166217": "rite-aid",
+    "id:40798": "save-a-lot",
+    "id:166212": "save-a-lot",
+    "id:166216": "sullivan-hollow",
+    "id:38638": "steamburg",
+    "id:164936": "steamburg",
+    "id:38640": "highbanks",
+    "id:164938": "highbanks"
+  },
+  "stationIndex": [
+    {
+      "id": "cattaraugus-community",
+      "schematicId": "cattaraugus-community",
+      "name": "Cattaraugus Community Center",
+      "lat": 42.542537727,
+      "lon": -79.00442886,
+      "lines": ["M"],
+      "platformIds": ["161848", "38621"],
+      "departureRouteIds": ["14602", "48865", "49796", "49824"]
+    },
+    {
+      "id": "county-building",
+      "schematicId": "county-building",
+      "name": "Cattaraugus County Building",
+      "lat": 42.251871,
+      "lon": -78.801451,
+      "lines": ["M"],
+      "platformIds": ["38631", "38649"],
+      "departureRouteIds": ["14611", "14616", "49796", "49824"]
+    },
+    {
+      "id": "highbanks",
+      "schematicId": "highbanks",
+      "name": "Highbanks",
+      "lat": 42.0565664,
+      "lon": -78.901866887,
+      "lines": ["M"],
+      "platformIds": ["164938", "38640"],
+      "departureRouteIds": ["14611", "14616", "49796", "49824"]
+    },
+    {
+      "id": "lrj-health",
+      "schematicId": "lrj-health",
+      "name": "LRJ Health Center",
+      "lat": 42.15814795,
+      "lon": -78.755066519,
+      "lines": ["C"],
+      "platformIds": ["164934", "38636"],
+      "departureRouteIds": ["14616", "49796", "49824", "49829"]
+    },
+    {
+      "id": "40876",
+      "schematicId": "parkview",
+      "name": "Parkview",
+      "lat": 42.157614099,
+      "lon": -78.735719413,
+      "lines": ["C"],
+      "platformIds": ["40876"],
+      "departureRouteIds": ["49829"]
+    },
+    {
+      "id": "166217",
+      "schematicId": "rite-aid",
+      "name": "Rite Aid",
+      "lat": 42.154760438,
+      "lon": -78.717472031,
+      "lines": ["C"],
+      "platformIds": ["166217"],
+      "departureRouteIds": ["49829"]
+    },
+    {
+      "id": "save-a-lot",
+      "schematicId": "save-a-lot",
+      "name": "Save-A-Lot",
+      "lat": 42.15903825,
+      "lon": -78.712333133,
+      "lines": ["C"],
+      "platformIds": ["166212", "40798"],
+      "departureRouteIds": ["49829"]
+    },
+    {
+      "id": "admin-building",
+      "schematicId": "admin-building",
+      "name": "Seneca Allegany Admin Building",
+      "lat": 42.156486008,
+      "lon": -78.753872361,
+      "lines": ["C", "M"],
+      "platformIds": ["164939", "38637"],
+      "departureRouteIds": ["14611", "14616", "49796", "49824", "49829"]
+    },
+    {
+      "id": "community-center",
+      "schematicId": "community-center",
+      "name": "Seneca Allegany Community Center",
+      "lat": 42.153149728,
+      "lon": -78.766799484,
+      "lines": ["C"],
+      "platformIds": ["164935", "38635"],
+      "departureRouteIds": ["14611", "14616", "49796", "49824", "49829"]
+    },
+    {
+      "id": "irving",
+      "schematicId": "irving",
+      "name": "Seneca One Stop - Irving",
+      "lat": 42.570372942,
+      "lon": -79.100801929,
+      "lines": ["M"],
+      "platformIds": ["38619", "38655"],
+      "departureRouteIds": ["14602", "48865", "49796", "49824"]
+    },
+    {
+      "id": "one-stop-salamanca",
+      "schematicId": "one-stop-salamanca",
+      "name": "Seneca One Stop - Salamanca",
+      "lat": 42.158903421,
+      "lon": -78.74521297,
+      "lines": ["C", "M"],
+      "platformIds": ["38634", "38648"],
+      "departureRouteIds": ["14611", "14616", "49796", "49824", "49829"]
+    },
+    {
+      "id": "steamburg",
+      "schematicId": "steamburg",
+      "name": "Steamburg Community Center",
+      "lat": 42.096001451,
+      "lon": -78.890554106,
+      "lines": ["M"],
+      "platformIds": ["164936", "38638"],
+      "departureRouteIds": ["14611", "14616", "49796", "49824"]
+    },
+    {
+      "id": "166216",
+      "schematicId": "sullivan-hollow",
+      "name": "Sullivan Hollow",
+      "lat": 42.147033,
+      "lon": -78.659191,
+      "lines": ["C"],
+      "platformIds": ["166216"],
+      "departureRouteIds": ["49829"]
+    },
+    {
+      "id": "cattaraugus-village",
+      "schematicId": "cattaraugus-village",
+      "name": "Village of Cattaraugus",
+      "lat": 42.330175,
+      "lon": -78.869122,
+      "lines": ["M"],
+      "platformIds": ["38630", "38650"],
+      "departureRouteIds": ["49796", "49824"]
+    },
+    {
+      "id": "winnie-kettle",
+      "schematicId": "winnie-kettle",
+      "name": "Winnie Kettle Building",
+      "lat": 42.539286612,
+      "lon": -78.994569188,
+      "lines": ["M"],
+      "platformIds": ["164933", "38627"],
+      "departureRouteIds": ["14602", "49796", "49824"]
+    },
+    {
+      "id": "164940",
+      "schematicId": "zoar-valley",
+      "name": "Zoar Valley Clinic",
+      "lat": 42.461626907,
+      "lon": -78.93547283,
+      "lines": ["M"],
+      "platformIds": ["164940"],
+      "departureRouteIds": ["49796", "49824"]
+    }
+  ]
+}
