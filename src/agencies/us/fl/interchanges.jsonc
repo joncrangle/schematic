@@ -4,6 +4,76 @@
 
 [
   {
+    "id": "citrus-connection-flixbus-us-fortmeade",
+    "endpoints": [
+      {
+        "agencyId": "citrus-connection",
+        "stationName": "Fort Meade Community Center",
+        "feedStopIds": [
+          "561"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Ft Meade (Community Ctr)",
+        "feedStopIds": [
+          "04b6056e-3747-4337-9f79-9681a6f7eada"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "citrus-connection-flixbus-us-gowbfieldsparkride",
+    "endpoints": [
+      {
+        "agencyId": "citrus-connection",
+        "stationName": "Gow B. Fields Park & Ride",
+        "stationId": "gow-fields"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Lakeland Gow B Fields Park & Ride",
+        "feedStopIds": [
+          "0f3cca9f-b412-492c-bbba-80db6de97380"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "citrus-connection-flixbus-us-polkcountycourthouse",
+    "endpoints": [
+      {
+        "agencyId": "citrus-connection",
+        "stationName": "Polk County Courthouse",
+        "stationId": "courthouse"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Bartow (Polk Courthouse Garage)",
+        "feedStopIds": [
+          "03b5f19d-5387-4045-91bc-55d733d1173a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "citrus-connection-flixbus-us-winterhavendowntown",
+    "endpoints": [
+      {
+        "agencyId": "citrus-connection",
+        "stationName": "Winter Haven Downtown Terminal",
+        "stationId": "winter-haven"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Winter Haven Transportation Center",
+        "feedStopIds": [
+          "d927f932-7bab-4f64-a0d3-47248f10e369"
+        ]
+      }
+    ]
+  },
+  {
     "id": "gopasco-psta-arfarasstdodecaneseblvd",
     "endpoints": [
       {

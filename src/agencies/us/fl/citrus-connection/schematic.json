@@ -1,0 +1,570 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 880,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Gold Line North",
+      "color": "#C9C212",
+      "points": [
+        {
+          "x": 440,
+          "y": 420
+        },
+        {
+          "x": 440,
+          "y": 220
+        },
+        {
+          "x": 340,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Blue Line 1",
+      "color": "#0019E6",
+      "points": [
+        {
+          "x": 440,
+          "y": 420
+        },
+        {
+          "x": 340,
+          "y": 420
+        },
+        {
+          "x": 340,
+          "y": 320
+        },
+        {
+          "x": 440,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Gold Line South",
+      "color": "#938F0B",
+      "points": [
+        {
+          "x": 440,
+          "y": 420
+        },
+        {
+          "x": 440,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "Red Line",
+      "color": "#D90000",
+      "points": [
+        {
+          "x": 440,
+          "y": 420
+        },
+        {
+          "x": 280,
+          "y": 580
+        },
+        {
+          "x": 200,
+          "y": 580
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Purple Line",
+      "color": "#6336F7",
+      "points": [
+        {
+          "x": 440,
+          "y": 420
+        },
+        {
+          "x": 900,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "name": "Silver Line",
+      "color": "#BFCCCC",
+      "points": [
+        {
+          "x": 440,
+          "y": 420
+        },
+        {
+          "x": 560,
+          "y": 420
+        },
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "name": "Route 30",
+      "color": "#DD7EB3",
+      "points": [
+        {
+          "x": 900,
+          "y": 420
+        },
+        {
+          "x": 960,
+          "y": 420
+        },
+        {
+          "x": 1140,
+          "y": 600
+        },
+        {
+          "x": 1140,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "150",
+      "name": "Route 15",
+      "color": "#A80000",
+      "points": [
+        {
+          "x": 900,
+          "y": 420
+        },
+        {
+          "x": 900,
+          "y": 300
+        },
+        {
+          "x": 1020,
+          "y": 180
+        },
+        {
+          "x": 1140,
+          "y": 180
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "lakeland-downtown",
+      "name": "Lakeland Downtown Terminal",
+      "x": 440,
+      "y": 420,
+      "lines": ["1", "2", "10", "12", "13", "22"],
+      "label": {
+        "x": 466,
+        "y": 516,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "gow-fields",
+      "name": "Gow B. Fields Park & Ride",
+      "x": 440,
+      "y": 220,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 466,
+        "y": 226,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lakeland-square",
+      "name": "Lakeland Square Mall",
+      "x": 340,
+      "y": 120,
+      "lines": ["1"],
+      "label": {
+        "x": 314,
+        "y": 126,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-imperial",
+      "name": "Walmart at Imperial Blvd",
+      "x": 440,
+      "y": 640,
+      "lines": ["10"],
+      "label": {
+        "x": 466,
+        "y": 646,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lakeland-airport",
+      "name": "Lakeland Linder Airport",
+      "x": 200,
+      "y": 580,
+      "lines": ["13"],
+      "label": {
+        "x": 200,
+        "y": 616,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lakeland-amtrak",
+      "name": "E Main St (Lakeland Amtrak)",
+      "x": 540,
+      "y": 420,
+      "lines": ["12", "22"],
+      "label": {
+        "x": 540,
+        "y": 394,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "winter-haven",
+      "name": "Winter Haven Downtown Terminal",
+      "x": 900,
+      "y": 420,
+      "lines": ["12", "30", "150"],
+      "label": {
+        "x": 874,
+        "y": 456,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "polk-state",
+      "name": "Polk State College Lakeland",
+      "x": 700,
+      "y": 620,
+      "lines": ["22"],
+      "label": {
+        "x": 674,
+        "y": 626,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "courthouse",
+      "name": "Polk County Courthouse",
+      "x": 700,
+      "y": 760,
+      "lines": ["22"],
+      "label": {
+        "x": 700,
+        "y": 796,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cypress-gardens",
+      "name": "Walmart at Cypress Gardens",
+      "x": 1020,
+      "y": 480,
+      "lines": ["30"],
+      "label": {
+        "x": 1046,
+        "y": 476,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "eagle-ridge",
+      "name": "Eagle Ridge Mall",
+      "x": 1140,
+      "y": 680,
+      "lines": ["30"],
+      "label": {
+        "x": 1140,
+        "y": 716,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "haines-city",
+      "name": "Haines City Plaza",
+      "x": 1140,
+      "y": 180,
+      "lines": ["150"],
+      "label": {
+        "x": 1140,
+        "y": 146,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["lakeland-downtown", "gow-fields", "lakeland-square"],
+    "2": ["lakeland-downtown", "gow-fields"],
+    "10": ["lakeland-downtown", "walmart-imperial"],
+    "13": ["lakeland-downtown", "lakeland-airport"],
+    "12": ["lakeland-downtown", "lakeland-amtrak", "winter-haven"],
+    "22": ["lakeland-downtown", "lakeland-amtrak", "polk-state", "courthouse"],
+    "30": ["winter-haven", "cypress-gardens", "eagle-ridge"],
+    "150": ["winter-haven", "haines-city"]
+  },
+  "stationAliases": {
+    "id:1050": "lakeland-downtown",
+    "id:1554": "gow-fields",
+    "id:1287": "lakeland-square",
+    "id:1067": "walmart-imperial",
+    "id:1383": "lakeland-airport",
+    "id:938": "lakeland-amtrak",
+    "id:341": "winter-haven",
+    "id:713": "polk-state",
+    "id:662": "courthouse",
+    "id:262": "cypress-gardens",
+    "id:250": "cypress-gardens",
+    "id:94": "eagle-ridge",
+    "id:97": "haines-city"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "Gold N",
+      "x": 404,
+      "y": 290,
+      "color": "#C9C212",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "Blue 1",
+      "x": 306,
+      "y": 370,
+      "color": "#0019E6",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10",
+      "num": "Gold S",
+      "x": 476,
+      "y": 540,
+      "color": "#938F0B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "13",
+      "num": "Red",
+      "x": 330,
+      "y": 490,
+      "color": "#D90000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12",
+      "num": "Purple",
+      "x": 720,
+      "y": 386,
+      "color": "#6336F7",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "22",
+      "num": "Silver",
+      "x": 734,
+      "y": 700,
+      "color": "#BFCCCC",
+      "textColor": "#000000"
+    },
+    {
+      "line": "30",
+      "num": "30",
+      "x": 1106,
+      "y": 610,
+      "color": "#DD7EB3",
+      "textColor": "#000000"
+    },
+    {
+      "line": "150",
+      "num": "15",
+      "x": 1070,
+      "y": 214,
+      "color": "#A80000",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 100,
+      "maxX": 1250,
+      "minY": 80,
+      "maxY": 830
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -81.958,
+    "refLonEast": -81.618,
+    "refXWest": 440,
+    "refXEast": 1140,
+    "refLatNorth": 28.106,
+    "refLatSouth": 27.898,
+    "refYNorth": 180,
+    "refYSouth": 760
+  },
+  "stationIndex": [
+    {
+      "id": "938",
+      "schematicId": "lakeland-amtrak",
+      "name": "E Main St (Lakeland Amtrak)",
+      "lat": 28.045575,
+      "lon": -81.951731,
+      "lines": ["12", "22"],
+      "platformIds": ["938"],
+      "departureRouteIds": ["12", "22"]
+    },
+    {
+      "id": "94",
+      "schematicId": "eagle-ridge",
+      "name": "Eagle Ridge Mall",
+      "lat": 27.95563,
+      "lon": -81.614419,
+      "lines": ["30"],
+      "platformIds": ["94"],
+      "departureRouteIds": ["210", "27", "30", "35"]
+    },
+    {
+      "id": "1554",
+      "schematicId": "gow-fields",
+      "name": "Gow B. Fields Park & Ride",
+      "lat": 28.083788,
+      "lon": -81.968272,
+      "lines": ["1", "2"],
+      "platformIds": ["1554"],
+      "departureRouteIds": ["1", "2", "3", "4", "5"]
+    },
+    {
+      "id": "97",
+      "schematicId": "haines-city",
+      "name": "Haines City Plaza",
+      "lat": 28.105877,
+      "lon": -81.617935,
+      "lines": ["150"],
+      "platformIds": ["97"],
+      "departureRouteIds": ["150"]
+    },
+    {
+      "id": "1050",
+      "schematicId": "lakeland-downtown",
+      "name": "Lakeland Downtown Terminal",
+      "lat": 28.045207,
+      "lon": -81.957751,
+      "lines": ["1", "10", "12", "13", "2", "22"],
+      "platformIds": ["1050"],
+      "departureRouteIds": [
+        "1",
+        "10",
+        "12",
+        "13",
+        "18",
+        "19",
+        "2",
+        "20",
+        "22",
+        "3",
+        "5",
+        "6",
+        "7",
+        "9",
+        "9001"
+      ]
+    },
+    {
+      "id": "1383",
+      "schematicId": "lakeland-airport",
+      "name": "Lakeland Linder Airport",
+      "lat": 27.995821,
+      "lon": -82.014368,
+      "lines": ["13"],
+      "platformIds": ["1383"],
+      "departureRouteIds": ["13"]
+    },
+    {
+      "id": "1287",
+      "schematicId": "lakeland-square",
+      "name": "Lakeland Square Mall",
+      "lat": 28.091074,
+      "lon": -81.978818,
+      "lines": ["1"],
+      "platformIds": ["1287"],
+      "departureRouteIds": ["1", "4", "5"]
+    },
+    {
+      "id": "662",
+      "schematicId": "courthouse",
+      "name": "Polk County Courthouse",
+      "lat": 27.898406,
+      "lon": -81.844466,
+      "lines": ["22"],
+      "platformIds": ["662"],
+      "departureRouteIds": ["21", "210", "22", "23", "25"]
+    },
+    {
+      "id": "713",
+      "schematicId": "polk-state",
+      "name": "Polk State College Lakeland",
+      "lat": 27.991096,
+      "lon": -81.891098,
+      "lines": ["22"],
+      "platformIds": ["713"],
+      "departureRouteIds": ["22"]
+    },
+    {
+      "id": "cypress-gardens",
+      "schematicId": "cypress-gardens",
+      "name": "Walmart at Cypress Gardens",
+      "lat": 28.0038942441081,
+      "lon": -81.7235081789511,
+      "lines": ["30"],
+      "platformIds": ["250", "262"],
+      "departureRouteIds": ["30"]
+    },
+    {
+      "id": "1067",
+      "schematicId": "walmart-imperial",
+      "name": "Walmart at Imperial Blvd",
+      "lat": 28.00135,
+      "lon": -81.959046,
+      "lines": ["10"],
+      "platformIds": ["1067"],
+      "departureRouteIds": ["10", "33", "8"]
+    },
+    {
+      "id": "341",
+      "schematicId": "winter-haven",
+      "name": "Winter Haven Downtown Terminal",
+      "lat": 28.027335523815,
+      "lon": -81.7319398345771,
+      "lines": ["12", "150", "30"],
+      "platformIds": ["341"],
+      "departureRouteIds": ["12", "150", "23", "25", "27", "30", "60"]
+    }
+  ]
+}
