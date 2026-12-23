@@ -145,7 +145,8 @@
         "block": ".avia_textblock",
         "sections": {
           "heading": ["h3"]
-        }
+        },
+        "emptyTexts": ["Current Short-Term Rider Alerts None at this time."]
       }
     }
   ],

@@ -146,10 +146,17 @@ function sectioned(
     const day = date ? instant(`${date[1]}, ${date[2]}`, timeZone) : undefined;
     return day !== undefined && day <= now;
   };
+  /** Editors nest pasted wording in boxes, so a box that holds a heading is opened up. */
+  const contents = (node: Element): Node[] =>
+    node.childNodes.flatMap((child) =>
+      "tagName" in child && child.tagName === "div" && !ends(child) && find(child, isHeading).length
+        ? contents(child)
+        : [child],
+    );
   const sections: string[][] = [];
   for (const block of find(document, isBlock)) {
     let current: string[] | undefined;
-    for (const child of block.childNodes) {
+    for (const child of contents(block)) {
       if (ends(child)) break;
       if (isHeading(child)) {
         sections.push((current = []));
