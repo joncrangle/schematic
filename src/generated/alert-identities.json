@@ -363,6 +363,21 @@
       },
       "tripBuckets": 1
     },
+    "broome-county-transit": {
+      "sourceHash": "85a2450cf58366732865da2d75b4ed884ffe3db87d7b283ace3c932dc9686147",
+      "generation": "df6e3a7c07ce40f72120976a39fcb4b69a604862626178e4294c0bc1626010eb",
+      "scope": {
+        "hash": "6c9df3b522b4f4cf6944d0bd18ad0a5bc1b99ab689748f95530973f1b9115eda",
+        "bytes": 10150
+      },
+      "trips": {
+        "0": {
+          "hash": "39871040a9e19b4f390e6d30f39061bc5ad6237292c187acb87f818bfd4cc8a7",
+          "bytes": 5063
+        }
+      },
+      "tripBuckets": 1
+    },
     "burbank-bus": {
       "sourceHash": "bf5555e4bf323268519eae5a912d51323d7e5fad71ea2a591da84dd2e30ae2b5",
       "generation": "822d90c5cce91f4e8f92b1c3df51386b4e687a43139774fa225fbef0778d22c5",
