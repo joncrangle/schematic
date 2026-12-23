@@ -474,6 +474,8 @@ import metrolinkTulsaManifestRaw from "./us/ok/metrolink-tulsa/manifest.json";
 import metrolinkTulsaSchematicRaw from "./us/ok/metrolink-tulsa/schematic.json";
 import intercityTransitManifestRaw from "./us/wa/intercity-transit/manifest.json";
 import intercityTransitSchematicRaw from "./us/wa/intercity-transit/schematic.json";
+import seattleStreetcarManifestRaw from "./us/wa/seattle-streetcar/manifest.json";
+import seattleStreetcarSchematicRaw from "./us/wa/seattle-streetcar/schematic.json";
 import spokaneTransitManifestRaw from "./us/wa/spokane-transit/manifest.json";
 import spokaneTransitSchematicRaw from "./us/wa/spokane-transit/schematic.json";
 import stExpressManifestRaw from "./us/wa/st-express/manifest.json";
@@ -917,6 +919,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(spokaneTransitManifestRaw, spokaneTransitSchematicRaw),
   lazyDefinition(metrolinkTulsaManifestRaw, metrolinkTulsaSchematicRaw),
   lazyDefinition(intercityTransitManifestRaw, intercityTransitSchematicRaw),
+  lazyDefinition(seattleStreetcarManifestRaw, seattleStreetcarSchematicRaw),
   lazyDefinition(ozarkRegionalTransitManifestRaw, ozarkRegionalTransitSchematicRaw),
   lazyDefinition(bustangSouthLineManifestRaw, bustangSouthLineSchematicRaw),
   lazyDefinition(lorainCountyTransitManifestRaw, lorainCountyTransitSchematicRaw),

@@ -1,0 +1,577 @@
+{
+  "viewBoxWidth": 1000,
+  "viewBoxHeight": 1420,
+  "lines": [
+    {
+      "id": "100340",
+      "name": "South Lake Union Streetcar",
+      "color": "#F47836",
+      "points": [
+        {
+          "x": 380,
+          "y": 750
+        },
+        {
+          "x": 380,
+          "y": 550
+        },
+        {
+          "x": 460,
+          "y": 470
+        },
+        {
+          "x": 460,
+          "y": 310
+        },
+        {
+          "x": 380,
+          "y": 230
+        },
+        {
+          "x": 380,
+          "y": 130
+        },
+        {
+          "x": 380,
+          "y": 230
+        },
+        {
+          "x": 300,
+          "y": 310
+        },
+        {
+          "x": 300,
+          "y": 470
+        },
+        {
+          "x": 380,
+          "y": 550
+        }
+      ]
+    },
+    {
+      "id": "102638",
+      "name": "First Hill Streetcar",
+      "color": "#F47836",
+      "points": [
+        {
+          "x": 380,
+          "y": 1250
+        },
+        {
+          "x": 800,
+          "y": 1250
+        },
+        {
+          "x": 800,
+          "y": 1190
+        },
+        {
+          "x": 640,
+          "y": 1030
+        },
+        {
+          "x": 640,
+          "y": 550
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "fairview-campus",
+      "name": "Fairview & Campus Drive",
+      "x": 380,
+      "y": 130,
+      "lines": ["100340"],
+      "label": {
+        "x": 410,
+        "y": 135,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lake-union-park",
+      "name": "Lake Union Park",
+      "x": 380,
+      "y": 230,
+      "lines": ["100340"],
+      "label": {
+        "x": 412,
+        "y": 225,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "terry-mercer",
+      "name": "Terry & Mercer",
+      "x": 460,
+      "y": 340,
+      "lines": ["100340"],
+      "label": {
+        "x": 488,
+        "y": 345,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "terry-thomas",
+      "name": "Terry & Thomas",
+      "x": 460,
+      "y": 440,
+      "lines": ["100340"],
+      "label": {
+        "x": 488,
+        "y": 445,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "westlake-mercer",
+      "name": "Westlake & Mercer",
+      "x": 300,
+      "y": 340,
+      "lines": ["100340"],
+      "label": {
+        "x": 272,
+        "y": 345,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "westlake-thomas",
+      "name": "Westlake & Thomas",
+      "x": 300,
+      "y": 440,
+      "lines": ["100340"],
+      "label": {
+        "x": 272,
+        "y": 445,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "westlake-9th-denny",
+      "name": "Westlake & 9th-Denny",
+      "x": 380,
+      "y": 550,
+      "lines": ["100340"],
+      "label": {
+        "x": 410,
+        "y": 555,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "westlake-7th",
+      "name": "Westlake & 7th",
+      "x": 380,
+      "y": 650,
+      "lines": ["100340"],
+      "label": {
+        "x": 410,
+        "y": 655,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "westlake-hub",
+      "name": "Westlake Hub",
+      "x": 380,
+      "y": 750,
+      "lines": ["100340"],
+      "label": {
+        "x": 410,
+        "y": 755,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "broadway-denny",
+      "name": "Broadway & Denny",
+      "x": 640,
+      "y": 550,
+      "lines": ["102638"],
+      "label": {
+        "x": 670,
+        "y": 555,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "broadway-pike-pine",
+      "name": "Broadway & Pike-Pine",
+      "x": 640,
+      "y": 670,
+      "lines": ["102638"],
+      "label": {
+        "x": 670,
+        "y": 675,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "broadway-marion",
+      "name": "Broadway & Marion",
+      "x": 640,
+      "y": 790,
+      "lines": ["102638"],
+      "label": {
+        "x": 670,
+        "y": 795,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "broadway-terrace",
+      "name": "Broadway & Terrace",
+      "x": 640,
+      "y": 910,
+      "lines": ["102638"],
+      "label": {
+        "x": 670,
+        "y": 915,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "yesler-broadway",
+      "name": "Yesler & Broadway",
+      "x": 680,
+      "y": 1070,
+      "lines": ["102638"],
+      "label": {
+        "x": 710,
+        "y": 1065,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "14th-washington",
+      "name": "14th & Washington",
+      "x": 800,
+      "y": 1250,
+      "lines": ["102638"],
+      "label": {
+        "x": 800,
+        "y": 1290,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "12th-jackson",
+      "name": "12th & Jackson",
+      "x": 700,
+      "y": 1250,
+      "lines": ["102638"],
+      "label": {
+        "x": 700,
+        "y": 1220,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "7th-jackson",
+      "name": "7th & Jackson",
+      "x": 600,
+      "y": 1250,
+      "lines": ["102638"],
+      "label": {
+        "x": 600,
+        "y": 1290,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "5th-jackson",
+      "name": "5th & Jackson",
+      "x": 500,
+      "y": 1250,
+      "lines": ["102638"],
+      "label": {
+        "x": 500,
+        "y": 1220,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "occidental-mall",
+      "name": "Occidental Mall",
+      "x": 380,
+      "y": 1250,
+      "lines": ["102638"],
+      "label": {
+        "x": 380,
+        "y": 1290,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "100340": [
+      "westlake-hub",
+      "westlake-7th",
+      "westlake-9th-denny",
+      "terry-thomas",
+      "terry-mercer",
+      "lake-union-park",
+      "fairview-campus"
+    ],
+    "102638": [
+      "occidental-mall",
+      "5th-jackson",
+      "7th-jackson",
+      "12th-jackson",
+      "14th-washington",
+      "yesler-broadway",
+      "broadway-terrace",
+      "broadway-marion",
+      "broadway-pike-pine",
+      "broadway-denny"
+    ]
+  },
+  "branchSequences": {
+    "100340": [["lake-union-park", "westlake-mercer", "westlake-thomas", "westlake-9th-denny"]]
+  },
+  "stationAliases": {
+    "code:11175": "broadway-denny",
+    "code:1619": "westlake-7th",
+    "code:26689": "westlake-7th",
+    "code:41904": "broadway-terrace",
+    "code:41988": "broadway-terrace"
+  },
+  "badges": [
+    {
+      "line": "100340",
+      "num": "SLU",
+      "x": 346,
+      "y": 610,
+      "color": "#F47836",
+      "textColor": "#000000"
+    },
+    {
+      "line": "102638",
+      "num": "FH",
+      "x": 606,
+      "y": 730,
+      "color": "#F47836",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 80,
+      "maxX": 940,
+      "minY": 0,
+      "maxY": 1420
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.3386,
+    "refLonEast": -122.314,
+    "refXWest": 300,
+    "refXEast": 800,
+    "refLatNorth": 47.6277,
+    "refLatSouth": 47.5993,
+    "refYNorth": 130,
+    "refYSouth": 1250
+  },
+  "stationIndex": [
+    {
+      "id": "12th-jackson",
+      "schematicId": "12th-jackson",
+      "name": "12th & Jackson",
+      "lat": 47.5992737,
+      "lon": -122.315758,
+      "lines": ["102638"],
+      "platformIds": ["1671", "1672"],
+      "departureRouteIds": ["102638"]
+    },
+    {
+      "id": "14th-washington",
+      "schematicId": "14th-washington",
+      "name": "14th & Washington",
+      "lat": 47.6005898,
+      "lon": -122.31424,
+      "lines": ["102638"],
+      "platformIds": ["1681", "1682"],
+      "departureRouteIds": ["102638"]
+    },
+    {
+      "id": "5th-jackson",
+      "schematicId": "5th-jackson",
+      "name": "5th & Jackson",
+      "lat": 47.5992661,
+      "lon": -122.327095,
+      "lines": ["102638"],
+      "platformIds": ["1651", "1652"],
+      "departureRouteIds": ["102638"]
+    },
+    {
+      "id": "7th-jackson",
+      "schematicId": "7th-jackson",
+      "name": "7th & Jackson",
+      "lat": 47.5992661,
+      "lon": -122.323296,
+      "lines": ["102638"],
+      "platformIds": ["1661", "1662"],
+      "departureRouteIds": ["102638"]
+    },
+    {
+      "id": "broadway-marion",
+      "schematicId": "broadway-marion",
+      "name": "Broadway & Marion",
+      "lat": 47.6099854,
+      "lon": -122.320663,
+      "lines": ["102638"],
+      "platformIds": ["41908", "41986"],
+      "departureRouteIds": ["102638"]
+    },
+    {
+      "id": "broadway-pike-pine",
+      "schematicId": "broadway-pike-pine",
+      "name": "Broadway & Pike-Pine",
+      "lat": 47.6151657,
+      "lon": -122.320702,
+      "lines": ["102638"],
+      "platformIds": ["41970", "41980"],
+      "departureRouteIds": ["102638"]
+    },
+    {
+      "id": "broadway-terrace",
+      "schematicId": "broadway-terrace",
+      "name": "Broadway & Terrace",
+      "lat": 47.6054497,
+      "lon": -122.320648,
+      "lines": ["102638"],
+      "platformIds": ["41904", "41988"],
+      "departureRouteIds": ["102638"]
+    },
+    {
+      "id": "fairview-campus",
+      "schematicId": "fairview-campus",
+      "name": "Fairview & Campus Drive",
+      "lat": 47.6276665,
+      "lon": -122.332367,
+      "lines": ["100340"],
+      "platformIds": ["26700", "26705"],
+      "departureRouteIds": ["100340"]
+    },
+    {
+      "id": "lake-union-park",
+      "schematicId": "lake-union-park",
+      "name": "Lake Union Park",
+      "lat": 47.6258316,
+      "lon": -122.336372,
+      "lines": ["100340"],
+      "platformIds": ["26701", "26702"],
+      "departureRouteIds": ["100340"]
+    },
+    {
+      "id": "1551",
+      "schematicId": "occidental-mall",
+      "name": "Occidental Mall",
+      "lat": 47.5992737,
+      "lon": -122.333282,
+      "lines": ["102638"],
+      "platformIds": ["1551"],
+      "departureRouteIds": ["102638"]
+    },
+    {
+      "id": "26698",
+      "schematicId": "terry-mercer",
+      "name": "Terry & Mercer",
+      "lat": 47.6234169,
+      "lon": -122.337044,
+      "lines": ["100340"],
+      "platformIds": ["26698"],
+      "departureRouteIds": ["100340"]
+    },
+    {
+      "id": "26693",
+      "schematicId": "terry-thomas",
+      "name": "Terry & Thomas",
+      "lat": 47.6215019,
+      "lon": -122.337051,
+      "lines": ["100340"],
+      "platformIds": ["26693"],
+      "departureRouteIds": ["100340"]
+    },
+    {
+      "id": "westlake-7th",
+      "schematicId": "westlake-7th",
+      "name": "Westlake & 7th",
+      "lat": 47.6148643,
+      "lon": -122.33786,
+      "lines": ["100340"],
+      "platformIds": ["1619", "26689"],
+      "departureRouteIds": ["100340"]
+    },
+    {
+      "id": "westlake-9th-denny",
+      "schematicId": "westlake-9th-denny",
+      "name": "Westlake & 9th-Denny",
+      "lat": 47.617794,
+      "lon": -122.338463,
+      "lines": ["100340"],
+      "platformIds": ["26665", "26690"],
+      "departureRouteIds": ["100340"]
+    },
+    {
+      "id": "26641",
+      "schematicId": "westlake-mercer",
+      "name": "Westlake & Mercer",
+      "lat": 47.6241531,
+      "lon": -122.338547,
+      "lines": ["100340"],
+      "platformIds": ["26641"],
+      "departureRouteIds": ["100340"]
+    },
+    {
+      "id": "26645",
+      "schematicId": "westlake-thomas",
+      "name": "Westlake & Thomas",
+      "lat": 47.6213799,
+      "lon": -122.33857,
+      "lines": ["100340"],
+      "platformIds": ["26645"],
+      "departureRouteIds": ["100340"]
+    },
+    {
+      "id": "26680",
+      "schematicId": "westlake-hub",
+      "name": "Westlake Hub",
+      "lat": 47.613121,
+      "lon": -122.337318,
+      "lines": ["100340"],
+      "platformIds": ["26680"],
+      "departureRouteIds": ["100340"]
+    },
+    {
+      "id": "yesler-broadway",
+      "schematicId": "yesler-broadway",
+      "name": "Yesler & Broadway",
+      "lat": 47.601757,
+      "lon": -122.320297,
+      "lines": ["102638"],
+      "platformIds": ["27420", "27500"],
+      "departureRouteIds": ["102638"]
+    },
+    {
+      "id": "11175",
+      "schematicId": "broadway-denny",
+      "name": "Broadway And Denny",
+      "lat": 47.6180534,
+      "lon": -122.320946,
+      "lines": ["102638"],
+      "platformIds": ["11175"],
+      "departureRouteIds": ["102638"]
+    }
+  ]
+}

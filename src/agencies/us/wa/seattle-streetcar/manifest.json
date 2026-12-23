@@ -1,0 +1,131 @@
+{
+  "id": "seattle-streetcar",
+  "name": "Seattle Streetcar",
+  "serviceArea": "Seattle, Washington",
+  "shortName": "Streetcar",
+  "brandColor": "#F47836",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wa"
+  },
+  "bounds": [
+    {
+      "minLat": 47.6128,
+      "maxLat": 47.628,
+      "minLon": -122.3392,
+      "maxLon": -122.3318
+    },
+    {
+      "minLat": 47.59895,
+      "maxLat": 47.60205,
+      "minLon": -122.334,
+      "maxLon": -122.3135
+    },
+    {
+      "minLat": 47.6013,
+      "maxLat": 47.6187,
+      "minLon": -122.3214,
+      "maxLon": -122.3195
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Westlake Hub",
+      "lat": 47.613121,
+      "lon": -122.337318
+    },
+    {
+      "name": "Broadway & Denny",
+      "lat": 47.618053,
+      "lon": -122.320946
+    },
+    {
+      "name": "Occidental Mall",
+      "lat": 47.599274,
+      "lon": -122.333282
+    }
+  ],
+  "popularSurfaceRoutes": ["102638", "100340"],
+  "modes": ["streetcar"],
+  "stationService": {
+    "routeType": "streetcar"
+  },
+  "attribution": {
+    "name": "King County Metro and City of Seattle (SDOT)",
+    "url": "https://kingcounty.gov/en/dept/metro/rider-tools/mobile-and-web-apps#transit-data-terms-of-use",
+    "license": "Transit scheduling, geographic, and real-time data provided by permission of King County",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "sourceAgencyIds": ["23"],
+    "feeds": [
+      {
+        "name": "King County Metro GTFS, City of Seattle streetcar",
+        "url": "https://metro.kingcounty.gov/GTFS/google_transit.zip",
+        "cacheFileName": "seattle-streetcar-kcm.zip"
+      }
+    ],
+    "defaultColor": "#F47836",
+    "defaultTextColor": "#000000"
+  },
+  "routeShortNames": {
+    "100340": "SLU",
+    "102638": "First Hill"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://s3.amazonaws.com/kcm-alerts-realtime-prod/vehiclepositions.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://s3.amazonaws.com/kcm-alerts-realtime-prod/tripupdates.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://s3.amazonaws.com/kcm-alerts-realtime-prod/alerts.pb",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["100340", "102638"],
+    "rules": [
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 1,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
