@@ -1,0 +1,699 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 980,
+  "lines": [
+    {
+      "id": "GW",
+      "name": "Gateway",
+      "color": "#6B7280",
+      "points": [
+        {
+          "x": 800,
+          "y": 500
+        },
+        {
+          "x": 760,
+          "y": 460
+        },
+        {
+          "x": 760,
+          "y": 200
+        },
+        {
+          "x": 700,
+          "y": 140
+        },
+        {
+          "x": 520,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "MM",
+      "name": "Memorial",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 800,
+          "y": 500
+        },
+        {
+          "x": 900,
+          "y": 400
+        },
+        {
+          "x": 900,
+          "y": 90
+        }
+      ]
+    },
+    {
+      "id": "AVE",
+      "name": "The Avenues",
+      "color": "#FF4500",
+      "points": [
+        {
+          "x": 800,
+          "y": 500
+        },
+        {
+          "x": 660,
+          "y": 500
+        },
+        {
+          "x": 580,
+          "y": 420
+        },
+        {
+          "x": 460,
+          "y": 420
+        },
+        {
+          "x": 400,
+          "y": 360
+        },
+        {
+          "x": 300,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "SA",
+      "name": "St. Andrews",
+      "color": "#DC143C",
+      "points": [
+        {
+          "x": 800,
+          "y": 500
+        },
+        {
+          "x": 640,
+          "y": 660
+        },
+        {
+          "x": 420,
+          "y": 660
+        },
+        {
+          "x": 240,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "SS",
+      "name": "Social Security Office",
+      "color": "#5C9A4B",
+      "points": [
+        {
+          "x": 800,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 420,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "HL",
+      "name": "Highland",
+      "color": "#8A2BE2",
+      "points": [
+        {
+          "x": 800,
+          "y": 500
+        },
+        {
+          "x": 960,
+          "y": 500
+        },
+        {
+          "x": 1120,
+          "y": 340
+        },
+        {
+          "x": 1180,
+          "y": 340
+        },
+        {
+          "x": 1240,
+          "y": 400
+        },
+        {
+          "x": 1180,
+          "y": 460
+        },
+        {
+          "x": 1000,
+          "y": 460
+        },
+        {
+          "x": 960,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "MLK",
+      "name": "Martin Luther King",
+      "color": "#228B22",
+      "points": [
+        {
+          "x": 800,
+          "y": 500
+        },
+        {
+          "x": 880,
+          "y": 580
+        },
+        {
+          "x": 1300,
+          "y": 580
+        }
+      ]
+    },
+    {
+      "id": "SC",
+      "name": "South Church",
+      "color": "#4682B4",
+      "points": [
+        {
+          "x": 800,
+          "y": 500
+        },
+        {
+          "x": 840,
+          "y": 540
+        },
+        {
+          "x": 840,
+          "y": 860
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Transit Center",
+      "x": 800,
+      "y": 500,
+      "lines": ["GW", "MM", "AVE", "SA", "SS", "HL", "MLK", "SC"],
+      "label": {
+        "x": 800,
+        "y": 460,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walnut-burton",
+      "name": "Walnut & Burton",
+      "x": 900,
+      "y": 400,
+      "lines": ["MM"],
+      "label": {
+        "x": 924,
+        "y": 406,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "memorial-walmart",
+      "name": "Walmart on Memorial",
+      "x": 900,
+      "y": 220,
+      "lines": ["MM"],
+      "label": {
+        "x": 924,
+        "y": 226,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "memorial-haynes",
+      "name": "Memorial & Haynes",
+      "x": 900,
+      "y": 100,
+      "lines": ["MM"],
+      "label": {
+        "x": 924,
+        "y": 106,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "broad-kroger",
+      "name": "Kroger on Broad",
+      "x": 760,
+      "y": 270,
+      "lines": ["GW"],
+      "label": {
+        "x": 736,
+        "y": 276,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "broad-thompson",
+      "name": "NW Broad & Thompson",
+      "x": 580,
+      "y": 140,
+      "lines": ["GW"],
+      "label": {
+        "x": 580,
+        "y": 112,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "highland-northfield",
+      "name": "Highland & Northfield",
+      "x": 1120,
+      "y": 340,
+      "lines": ["HL"],
+      "label": {
+        "x": 1120,
+        "y": 312,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "greenland",
+      "name": "Greenland & Old Lascassas",
+      "x": 1240,
+      "y": 400,
+      "lines": ["HL"],
+      "label": {
+        "x": 1266,
+        "y": 406,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "patterson-park",
+      "name": "Patterson Park",
+      "x": 1060,
+      "y": 580,
+      "lines": ["MLK"],
+      "label": {
+        "x": 1060,
+        "y": 616,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "s-rutherford",
+      "name": "S. Rutherford & Woodbury",
+      "x": 1280,
+      "y": 580,
+      "lines": ["MLK"],
+      "label": {
+        "x": 1280,
+        "y": 548,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "s-church-caroline",
+      "name": "S. Church & Caroline",
+      "x": 840,
+      "y": 720,
+      "lines": ["SC"],
+      "label": {
+        "x": 864,
+        "y": 726,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "savannah-ridge",
+      "name": "Savannah Ridge",
+      "x": 840,
+      "y": 860,
+      "lines": ["SC"],
+      "label": {
+        "x": 864,
+        "y": 866,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "social-security",
+      "name": "Social Security Office",
+      "x": 420,
+      "y": 600,
+      "lines": ["SS"],
+      "label": {
+        "x": 394,
+        "y": 606,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "avenue-walmart",
+      "name": "Walmart",
+      "x": 500,
+      "y": 420,
+      "lines": ["AVE"],
+      "label": {
+        "x": 500,
+        "y": 456,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mimis-cafe",
+      "name": "Mimi's Cafe",
+      "x": 320,
+      "y": 360,
+      "lines": ["AVE"],
+      "label": {
+        "x": 320,
+        "y": 332,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "st-andrews",
+      "name": "St. Andrews",
+      "x": 480,
+      "y": 660,
+      "lines": ["SA"],
+      "label": {
+        "x": 480,
+        "y": 696,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ascension-st-thomas",
+      "name": "Ascension St. Thomas",
+      "x": 240,
+      "y": 840,
+      "lines": ["SA"],
+      "label": {
+        "x": 266,
+        "y": 858,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "GW": ["transit-center", "broad-kroger", "broad-thompson"],
+    "MM": ["transit-center", "walnut-burton", "memorial-walmart", "memorial-haynes"],
+    "AVE": ["transit-center", "avenue-walmart", "mimis-cafe"],
+    "SA": ["transit-center", "st-andrews", "ascension-st-thomas"],
+    "SS": ["transit-center", "social-security"],
+    "HL": ["transit-center", "highland-northfield", "greenland"],
+    "MLK": ["transit-center", "patterson-park", "s-rutherford"],
+    "SC": ["transit-center", "s-church-caroline", "savannah-ridge"]
+  },
+  "badges": [
+    {
+      "line": "GW",
+      "num": "GW",
+      "x": 520,
+      "y": 180,
+      "color": "#000000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "MM",
+      "num": "MM",
+      "x": 940,
+      "y": 160,
+      "color": "#FF0000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "HL",
+      "num": "HL",
+      "x": 1180,
+      "y": 300,
+      "color": "#8A2BE2",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "MLK",
+      "num": "MLK",
+      "x": 1180,
+      "y": 620,
+      "color": "#228B22",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "SC",
+      "num": "SC",
+      "x": 800,
+      "y": 790,
+      "color": "#4682B4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "SS",
+      "num": "SS",
+      "x": 520,
+      "y": 570,
+      "color": "#5C9A4B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "AVE",
+      "num": "AVE",
+      "x": 400,
+      "y": 400,
+      "color": "#FF4500",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "SA",
+      "num": "SA",
+      "x": 340,
+      "y": 720,
+      "color": "#DC143C",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1500,
+      "minY": 0,
+      "maxY": 980
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -86.46,
+    "refLonEast": -86.352,
+    "refXWest": 200,
+    "refXEast": 1280,
+    "refLatNorth": 35.888,
+    "refLatSouth": 35.782,
+    "refYNorth": 100,
+    "refYSouth": 860
+  },
+  "stationIndex": [
+    {
+      "id": "565",
+      "schematicId": "ascension-st-thomas",
+      "name": "Ascension St. Thomas",
+      "lat": 35.810097368759,
+      "lon": -86.4604016749414,
+      "lines": ["SA"],
+      "platformIds": ["565"],
+      "departureRouteIds": ["SA"]
+    },
+    {
+      "id": "87",
+      "schematicId": "greenland",
+      "name": "Greenland & Old Lascassas",
+      "lat": 35.8546365785285,
+      "lon": -86.3667456492828,
+      "lines": ["HL"],
+      "platformIds": ["87"],
+      "departureRouteIds": ["HL"]
+    },
+    {
+      "id": "9",
+      "schematicId": "highland-northfield",
+      "name": "Highland & Northfield",
+      "lat": 35.8655037094812,
+      "lon": -86.3787395114713,
+      "lines": ["HL"],
+      "platformIds": ["9"],
+      "departureRouteIds": ["HL"]
+    },
+    {
+      "id": "224",
+      "schematicId": "broad-kroger",
+      "name": "Kroger on Broad",
+      "lat": 35.8705717341054,
+      "lon": -86.4165021214251,
+      "lines": ["GW"],
+      "platformIds": ["224"],
+      "departureRouteIds": ["GW"]
+    },
+    {
+      "id": "19",
+      "schematicId": "memorial-haynes",
+      "name": "Memorial & Haynes",
+      "lat": 35.8881063710464,
+      "lon": -86.3823435362461,
+      "lines": ["MM"],
+      "platformIds": ["19"],
+      "departureRouteIds": ["MM"]
+    },
+    {
+      "id": "124",
+      "schematicId": "mimis-cafe",
+      "name": "Mimi's Cafe",
+      "lat": 35.8602752391416,
+      "lon": -86.4439093073846,
+      "lines": ["AVE"],
+      "platformIds": ["124"],
+      "departureRouteIds": ["AVE", "AVESt"]
+    },
+    {
+      "id": "172",
+      "schematicId": "broad-thompson",
+      "name": "NW Broad & Thompson",
+      "lat": 35.8759993820023,
+      "lon": -86.4240988953999,
+      "lines": ["GW"],
+      "platformIds": ["172"],
+      "departureRouteIds": ["GW"]
+    },
+    {
+      "id": "7",
+      "schematicId": "patterson-park",
+      "name": "Patterson Park",
+      "lat": 35.8376183039391,
+      "lon": -86.3809396674499,
+      "lines": ["MLK"],
+      "platformIds": ["7"],
+      "departureRouteIds": ["MLK"]
+    },
+    {
+      "id": "93",
+      "schematicId": "s-church-caroline",
+      "name": "S. Church & Caroline",
+      "lat": 35.7960385444058,
+      "lon": -86.3991619635888,
+      "lines": ["SC"],
+      "platformIds": ["93"],
+      "departureRouteIds": ["SC"]
+    },
+    {
+      "id": "261",
+      "schematicId": "s-rutherford",
+      "name": "S. Rutherford & Woodbury",
+      "lat": 35.8383550193245,
+      "lon": -86.3517043730998,
+      "lines": ["MLK"],
+      "platformIds": ["261"],
+      "departureRouteIds": ["MLK"]
+    },
+    {
+      "id": "255",
+      "schematicId": "savannah-ridge",
+      "name": "Savannah Ridge",
+      "lat": 35.7817249661486,
+      "lon": -86.4009709984269,
+      "lines": ["SC"],
+      "platformIds": ["255"],
+      "departureRouteIds": ["SC"]
+    },
+    {
+      "id": "31",
+      "schematicId": "social-security",
+      "name": "Social Security Office",
+      "lat": 35.8416198047748,
+      "lon": -86.4477447140537,
+      "lines": ["SS"],
+      "platformIds": ["31"],
+      "departureRouteIds": ["SA", "SS"]
+    },
+    {
+      "id": "204",
+      "schematicId": "st-andrews",
+      "name": "St. Andrews",
+      "lat": 35.8371949418678,
+      "lon": -86.4466008605348,
+      "lines": ["SA"],
+      "platformIds": ["204"],
+      "departureRouteIds": ["SA"]
+    },
+    {
+      "id": "219",
+      "schematicId": "transit-center",
+      "name": "Transit Center",
+      "lat": 35.8418492486479,
+      "lon": -86.4097373513466,
+      "lines": ["AVE", "GW", "HL", "MLK", "MM", "SA", "SC", "SS"],
+      "platformIds": ["219"],
+      "departureRouteIds": ["AVE", "AVESt", "EXR", "GW", "HL", "MLK", "MM", "SA", "SC", "SS"]
+    },
+    {
+      "id": "avenue-walmart",
+      "schematicId": "avenue-walmart",
+      "name": "Walmart",
+      "lat": 35.8492280619936,
+      "lon": -86.4289911847274,
+      "lines": ["AVE"],
+      "platformIds": ["115", "210", "236"],
+      "departureRouteIds": ["AVE", "AVESt", "SA"]
+    },
+    {
+      "id": "42",
+      "schematicId": "memorial-walmart",
+      "name": "Walmart on Memorial",
+      "lat": 35.8785605218037,
+      "lon": -86.3843380959516,
+      "lines": ["MM"],
+      "platformIds": ["42"],
+      "departureRouteIds": ["MM"]
+    },
+    {
+      "id": "38",
+      "schematicId": "walnut-burton",
+      "name": "Walnut & Burton",
+      "lat": 35.8494543045434,
+      "lon": -86.3931528564187,
+      "lines": ["MM"],
+      "platformIds": ["38"],
+      "departureRouteIds": ["EXR", "GW", "MLK", "MM"]
+    }
+  ],
+  "stationAliases": {
+    "code:219": "transit-center",
+    "code:38": "walnut-burton",
+    "code:42": "memorial-walmart",
+    "code:19": "memorial-haynes",
+    "code:224": "broad-kroger",
+    "code:172": "broad-thompson",
+    "code:9": "highland-northfield",
+    "code:87": "greenland",
+    "code:7": "patterson-park",
+    "code:261": "s-rutherford",
+    "code:93": "s-church-caroline",
+    "code:255": "savannah-ridge",
+    "code:31": "social-security",
+    "code:115": "avenue-walmart",
+    "code:124": "mimis-cafe",
+    "code:204": "st-andrews",
+    "code:565": "ascension-st-thomas"
+  }
+}
