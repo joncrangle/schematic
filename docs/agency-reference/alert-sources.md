@@ -961,8 +961,8 @@ carries no routes, sends `stopScoped: false`, has no start or end, carries
 `UNKNOWN_EFFECT` and has the category `current-advisory-accordion`. Rate it with
 a rule matching `sourceField: "category"`; rate it severe, since any listed
 notice may report lost service, below [`plainImpact`](#interpretation) rules for
-those that plainly don't, and below an [`outdatedTimezone`](#interpretation) rule when the
-board keeps years-old advisories.
+those that plainly don't. This accepts over-alerting, such as an old detour with
+closed stops reading as a severe systemwide notice.
 
 Every read is partial, so declare `coverage: "partial"`. A page without such a
 board, a board with neither a current card nor another notice, a card missing its
@@ -1209,6 +1209,51 @@ detour, street or exception never matches. A stated day must include today in th
 `closedDaysRead` notices are left to their added day. Use it only for page readers, whose
 notices carry the time of the read as their update.
 
+`plainImpact` matches an English notice that plainly states one thing, for an agency whose other
+notices all rate severe:
+
+- `harmless`: fares, parking, hiring, events, a new stop, or one elevator, entrance, parking area
+  or office that is shut.
+- `delay`: a delay, single tracking, or a reduced, modified, holiday or weekend schedule.
+- `detour`: a detour that states no lost stop.
+
+Declare one rule for each, above the agency's severe rules:
+
+```json
+[
+  {
+    "priority": 510,
+    "match": { "plainImpact": "harmless" },
+    "result": { "kind": "information", "severity": "normal" }
+  },
+  {
+    "priority": 510,
+    "match": { "plainImpact": "delay" },
+    "result": { "kind": "delay", "severity": "degraded" }
+  },
+  {
+    "priority": 510,
+    "match": { "plainImpact": "detour" },
+    "result": { "kind": "delay", "severity": "degraded", "serviceChange": "detour" }
+  }
+]
+```
+
+Every sentence of the title and body must be recognised, and a sentence about service may use only
+words known to be harmless, so unfamiliar wording matches none of them and stays severe. So does:
+
+- any wording that may mean lost service, anywhere, such as `no`, `closed`, `bypass`, `last train`,
+  `shuttle` or `resumes`, unless it is only about that elevator, entrance, parking area or office.
+  Closing all entrances, or the only one, closes the station. A long holiday article that says two
+  stations will not be served stays severe, whatever else it covers
+- a title with no body, a body that only links elsewhere, or works with no stated effect
+- a notice whose effect is `NO_SERVICE`, other than one about an elevator or escalator
+- a notice with no English copy, or whose category states a loss
+
+A notice whose effect is a delay or detour never matches `harmless`. Don't add an operator's phrases
+to the reader to lower one notice; add a word only when it is harmless in any notice. A notice
+already pushed as severe sends no all-clear when its rating drops, only once it is no longer listed.
+
 A rule marked `raisesOnly` applies only to a notice the other rules rate below
 severe, so a notice already severe keeps its rating. Use it for broad wording
 that rates notices severe where they would not push otherwise: what it raises is
@@ -1445,6 +1490,21 @@ These run after decoding, for direct and daemon sources alike:
   brand such as "RiverLink" stands for "Harbor RiverLink". Ticket windows, phone
   lines, offices and the agency's own route labels don't put a closed day in
   doubt, but a route or service that runs does.
+
+  Some lists are read only as a whole, so one row that doesn't fit leaves the
+  notice unread. "No Service Holidays" must open with a sentence that stops
+  services on the days listed in the table below, and each weekday must fit its
+  date. Rows such as "12/25/2026 Christmas Day - No Service" must make up the whole
+  notice. "Fri, Dec 25, Closed." is read only under "Holiday Schedule:" with
+  another row that states when service ends, since "closed" alone may mean an office.
+  A past row closes nothing but still counts as read, so a manifest can rate
+  a standing list as information.
+
+  When the operator runs a service that isn't on the map, name it in
+  **`separateServices`**, so "The Health Connections to Williams Lake will run as
+  usual" doesn't put the network's closed day in doubt. A source that polls stops
+  and gives no times is read when its targets cover every line and no single stop
+  serves them all.
 
   A notice whose parts each start with a numeric day, such as "12/24 - Buses run
   as normal. 12/25 - Buses do not run.", also adds its closed day. Its title must

@@ -1775,6 +1775,11 @@ export const AlertInterpretationRuleSchema = Schema.Struct({
      * reader's notices, whose update time is the time of the read.
      */
     wholeServiceStopTimezone: Schema.optional(TimeZoneSchema),
+    /**
+     * Matches a notice whose every sentence is plainly this and nothing that may be lost service.
+     * For agencies whose other notices all rate severe.
+     */
+    plainImpact: Schema.optional(Schema.Literals(["harmless", "delay", "detour"])),
   }),
   result: Schema.Struct({
     kind: AlertKindSchema,
@@ -1789,6 +1794,7 @@ export const AlertInterpretationRuleSchema = Schema.Struct({
       (effects?.length ?? 0) > 0 ||
       sourceField !== undefined ||
       rule.match.wholeServiceStopTimezone !== undefined ||
+      rule.match.plainImpact !== undefined ||
       (textIncludes?.length ?? 0) > 0 ||
       (titleIncludes?.length ?? 0) > 0 ||
       (textPatterns?.length ?? 0) > 0;
@@ -1813,6 +1819,8 @@ export const AlertInterpretationConfigSchema = Schema.Struct({
   datedSentencesTimezone: Schema.optional(TimeZoneSchema),
   /** Other names the operator's own notices give the whole service, for reading its closures. */
   closureNames: Schema.optional(NonEmptyStringArraySchema),
+  /** Services the operator runs beside this network, whose own sentences never doubt a closure. */
+  separateServices: Schema.optional(NonEmptyStringArraySchema),
   /** Preserve verified machine service windows when title dates are publication captions. */
   preserveFeedPeriods: Schema.optional(Schema.Boolean),
   /** Exact publisher timestamp used to mean an unknown retirement. */
