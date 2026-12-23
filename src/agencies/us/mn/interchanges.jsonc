@@ -4,6 +4,40 @@
 
 [
   {
+    "id": "duluth-transit-flixbus-us-duluthtransportationcenter",
+    "endpoints": [
+      {
+        "agencyId": "duluth-transit",
+        "stationName": "Duluth Transportation Center",
+        "stationId": "dtc"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Duluth Jefferson Station",
+        "feedStopIds": [
+          "f1823e37-de56-4509-9afc-53982dd8bb7f"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "duluth-transit-flixbus-us-umdkirbyplaza",
+    "endpoints": [
+      {
+        "agencyId": "duluth-transit",
+        "stationName": "UMD Kirby Plaza",
+        "stationId": "kirby"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Duluth(U of MN - Kirby Plaza)",
+        "feedStopIds": [
+          "4a3e3cab-c668-45ae-a346-fab6359a4c72"
+        ]
+      }
+    ]
+  },
+  {
     "id": "mvta-plymouth-metrolink-southwest-transit-gatewayramp",
     "endpoints": [
       {
