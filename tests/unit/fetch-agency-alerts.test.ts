@@ -1013,3 +1013,20 @@ it("discovers new holiday details and reports failed article reads honestly: fal
   ).toEqual([{ affectedLineIds: ["A", "B"], startsAt: fixture.startsAt, endsAt: fixture.endsAt }]);
   expect(fetch.mock.calls.map(([url]) => String(url))).toContain("https://sample.test/holiday");
 });
+
+it("gives an RSS source its own request deadline", async () => {
+  const read = fetchAgencyAlerts({
+    agencyId: "sample",
+    sources: [
+      { type: "rss", url: "https://example.com/feed", maxAgeMinutes: 60, requestTimeoutMs: 20 },
+    ],
+    fetch: ((_url: unknown, init?: RequestInit) =>
+      new Promise((_resolve, reject) => {
+        init?.signal?.addEventListener("abort", () => reject(new Error("aborted")));
+      })) as unknown as typeof fetch,
+    now: () => Date.now(),
+    timeZone: "UTC",
+    hostingTarget: "cloudflare",
+  });
+  await expect(Effect.runPromise(read)).rejects.toThrow("Timed out after 20ms");
+});

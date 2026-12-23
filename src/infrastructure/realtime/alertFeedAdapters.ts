@@ -863,6 +863,7 @@ const rssAdapter = (
     url,
     auth: source.auth,
     devProxyPrefix: source.devProxyPrefix,
+    timeoutMs: source.type === "rss" ? source.requestTimeoutMs : undefined,
     validateCached: isDecodedFeed,
     attempts: slowFeedAttempts(ctx.hostingTarget),
     onNotModified: refreshReusedFeed,
@@ -974,10 +975,13 @@ function loggablePageUrl(url: string): string {
   }
 }
 
+/** Schematic's own name, for a publisher that refuses both a browser's and none. */
+const NAMED_USER_AGENT = "Schematic/1.0";
+
 function webAlertHeaders(
   locale: UiLocale,
   agencyLocale: string,
-  runtimeUserAgent = false,
+  runtimeUserAgent?: boolean | "named",
 ): Readonly<Record<string, string>> {
   const languages = localeFallbacks(locale, agencyLocale).filter(Boolean);
   const qualityStep = Math.min(0.1, 0.9 / Math.max(1, languages.length - 1));
@@ -991,6 +995,7 @@ function webAlertHeaders(
     "Accept-Language": acceptLanguage,
   };
   // A client that does not claim to be a browser sends no navigation metadata either.
+  if (runtimeUserAgent === "named") return { ...content, "User-Agent": NAMED_USER_AGENT };
   if (runtimeUserAgent) return content;
   return {
     ...content,
@@ -1124,7 +1129,7 @@ const webAdapter = (
     // Retrying a hung supplement would only delay the other sources' pushes.
     const attempts =
       source.type === "web" && source.partialOnFailure ? 1 : slowFeedAttempts(ctx.hostingTarget);
-    const runtimeUserAgent = source.type === "web" && source.runtimeUserAgent === true;
+    const runtimeUserAgent = source.type === "web" ? source.runtimeUserAgent : undefined;
     let keptPages = 0;
     const keepPage = (page: { readonly feed: DecodedFeed; readonly pageUrls: string[] }) => {
       // An empty page adds nothing, so its failure stays a failure.
@@ -1149,7 +1154,7 @@ const webAdapter = (
         ctx.agencyLocale ?? DEFAULT_UI_LOCALE,
         runtimeUserAgent,
       ),
-      runtimeUserAgent,
+      runtimeUserAgent: runtimeUserAgent === true,
       // An unchanged index still leads to another page once the month turns.
       alwaysFetch:
         source.type === "web" &&
@@ -1521,7 +1526,7 @@ const webAdapter = (
               ctx.agencyLocale ?? DEFAULT_UI_LOCALE,
               runtimeUserAgent,
             ),
-            runtimeUserAgent,
+            runtimeUserAgent: runtimeUserAgent === true,
             validateCached: isDecodedPage,
             onReadFailure,
             attempts,

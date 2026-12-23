@@ -455,8 +455,10 @@ active while published. An item's own expiry date wins under either policy.
 A `web` source sends a browser `User-Agent`. Set `runtimeUserAgent: true` only
 when a live capture shows the publisher's firewall refusing it: Core then sets
 no `User-Agent` and no navigation headers. The runtime's default applies, and
-Workers may send no `User-Agent` at all. The daemon can set `request.headers`
-per feed instead.
+Workers may send no `User-Agent` at all. If the publisher also refuses an empty
+name but accepts our own, set `runtimeUserAgent: "named"` to send
+`Schematic/1.0`. Never use another client's name. The daemon can set
+`request.headers` per feed instead.
 
 On `web`, an unset `maxAgeMinutes` means postings never age out. Omit it for
 notices that stay valid while published.
@@ -2052,8 +2054,8 @@ The Rust daemon supports the same parser, with `timeZone` and optional
 The `heading-service-notices` adapter also follows municipal news templates
 with `d-flex-comm` or `news-list__item` cards. It follows lazy monthly archives and reads candidate articles before
 classifying transit content. A missing article or truncated crawl is stale.
-Web sources may set `requestTimeoutMs` from 1 to 10,000 for an accessible but
-slow publisher; the default remains two seconds per page. Rouyn-Noranda and
+Web and RSS sources may set `requestTimeoutMs` from 1 to 10,000 for an
+accessible but slow publisher; the default remains two seconds per request. Rouyn-Noranda and
 Saint-Hyacinthe use direct web sources, verified from deployed Cloudflare.
 Explicit leading reopening updates supersede the archived incident prose.
 Unresolved notices have no invented publication-age expiry. The daemon bounds
