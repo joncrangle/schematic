@@ -64,8 +64,7 @@ export interface AliasCandidate {
 /**
  * A published stop ID the static feed also has would be silently remapped away from its own stop,
  * and an override with no static target would drop its departures. A feed with `ownStopNumbering`
- * may reuse one, unless a route serves both stops and so could call at either. ETA SPOT lists
- * one stop per number, so its override can't be ambiguous.
+ * may reuse one, unless a route serves both stops and so could call at either.
  */
 export function assertStopIdOverrides(
   feeds: readonly object[],
@@ -82,18 +81,12 @@ export function assertStopIdOverrides(
   const sharesRoute = (left: string, right: string) =>
     [...(routesByStop.get(left) ?? [])].some((route) => routesByStop.get(right)?.has(route));
   for (const feed of feeds) {
-    const { kind, stopIdOverrides, ownStopNumbering } = feed as {
-      readonly kind?: string;
+    const { stopIdOverrides, ownStopNumbering } = feed as {
       readonly stopIdOverrides?: Readonly<Record<string, string>>;
       readonly ownStopNumbering?: true;
     };
     for (const [published, target] of Object.entries(stopIdOverrides ?? {})) {
-      if (
-        kind !== "etaspot" &&
-        kind !== "etaspot_boards" &&
-        stopIds.has(published) &&
-        (!ownStopNumbering || sharesRoute(published, target))
-      )
+      if (stopIds.has(published) && (!ownStopNumbering || sharesRoute(published, target)))
         throw new Error(
           `[seed:station-index] stopIdOverrides key "${published}" is also a static stop_id`,
         );

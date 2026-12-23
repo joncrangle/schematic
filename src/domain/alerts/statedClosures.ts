@@ -1320,7 +1320,7 @@ function sentenceClosures(
   // A title that says more than the text is read as another sentence.
   const title = withoutSpanishTitle(
     withoutOwnLabel(
-      withoutEmoji(alert.title).replace(
+      withPlainDates(withoutEmoji(alert.title)).replace(
         / ?\/ ?alerta de servicio\b| (?:&|and) fare-free (?:travel|service|rides)$/iu,
         "",
       ),

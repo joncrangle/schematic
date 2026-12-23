@@ -530,6 +530,23 @@
     ]
   },
   {
+    "id": "bart-stanislaus-regional-transit-dublinpleasanton",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "Fremont",
+        "stationId": "fremont"
+      },
+      {
+        "agencyId": "stanford-marguerite",
+        "stationName": "Fremont BART (Line U Stop)",
+        "feedStopIds": [
+          "156"
+        ]
+      }
+    ]
+  },
+  {
     "id": "beach-cities-transit-culver-citybus-ladot-torrance-transit-laxtransitcenter",
     "endpoints": [
       {
@@ -5524,267 +5541,6 @@
       "samtrans": {
         "dx": -76.6,
         "dy": 0
-      }
-    }
-  },
-  {
-    "id": "san-joaquin-rtd-stanislaus-regional-transit-downtowntransitcenter",
-    "endpoints": [
-      {
-        "agencyId": "san-joaquin-rtd",
-        "stationName": "Downtown Transit Center",
-        "stationId": "downtown"
-      },
-      {
-        "agencyId": "stanislaus-regional-transit",
-        "stationName": "Stockton Transit Center",
-        "feedStopIds": [
-          "906"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "san-joaquin-rtd-tracer-eaststgrantlinerd-21310daf47a7",
-    "endpoints": [
-      {
-        "agencyId": "san-joaquin-rtd",
-        "stationName": "East & Grant Line Southbound",
-        "feedStopIds": [
-          "3797",
-          "3903"
-        ]
-      },
-      {
-        "agencyId": "tracer",
-        "stationName": "East St & Grant Line Rd",
-        "stationId": "east-grant-line"
-      }
-    ]
-  },
-  {
-    "id": "san-joaquin-rtd-tracer-eaststgrantlinerd-3b3113943017",
-    "endpoints": [
-      {
-        "agencyId": "san-joaquin-rtd",
-        "stationName": "East & Grant Line Northbound",
-        "feedStopIds": [
-          "7953"
-        ]
-      },
-      {
-        "agencyId": "tracer",
-        "stationName": "East St & Grant Line Rd",
-        "stationId": "east-grant-line"
-      }
-    ]
-  },
-  {
-    "id": "san-joaquin-rtd-yolobus-downtownsacramento",
-    "endpoints": [
-      {
-        "agencyId": "san-joaquin-rtd",
-        "stationName": "N & 10Th Eastbound",
-        "feedStopIds": [
-          "9927"
-        ]
-      },
-      {
-        "agencyId": "yolobus",
-        "stationName": "Downtown Sacramento",
-        "stationId": "downtown-sacramento"
-      }
-    ]
-  },
-  {
-    "id": "santa-barbara-mtd-vctc-intercity-airport-661239a50734",
-    "endpoints": [
-      {
-        "agencyId": "santa-barbara-mtd",
-        "stationName": "Airport",
-        "stationId": "airport"
-      },
-      {
-        "agencyId": "vctc-intercity",
-        "stationName": "SB Airport SB",
-        "feedStopIds": [
-          "11375331"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "santa-barbara-mtd-vctc-intercity-airport-bff73f8d9354",
-    "endpoints": [
-      {
-        "agencyId": "santa-barbara-mtd",
-        "stationName": "Airport",
-        "stationId": "airport"
-      },
-      {
-        "agencyId": "vctc-intercity",
-        "stationName": "SB Airport NB",
-        "feedStopIds": [
-          "11375330"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "santa-barbara-mtd-vctc-intercity-caminoreal",
-    "endpoints": [
-      {
-        "agencyId": "santa-barbara-mtd",
-        "stationName": "Camino Real",
-        "stationId": "camino-real"
-      },
-      {
-        "agencyId": "vctc-intercity",
-        "stationName": "Cortona at Castilian",
-        "feedStopIds": [
-          "4498157"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "santa-barbara-mtd-vctc-intercity-carpinteria",
-    "endpoints": [
-      {
-        "agencyId": "santa-barbara-mtd",
-        "stationName": "Carpinteria",
-        "stationId": "carpinteria",
-        "feedStopIds": [
-          "311",
-          "323",
-          "464",
-          "465",
-          "661",
-          "662",
-          "8"
-        ]
-      },
-      {
-        "agencyId": "vctc-intercity",
-        "stationName": "Carpinteria",
-        "stationId": "carpinteria",
-        "feedStopIds": [
-          "4480428",
-          "4481679"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "vctc-intercity": {
-        "dx": 0,
-        "dy": 28
-      },
-      "santa-barbara-mtd": {
-        "dx": 0,
-        "dy": 28
-      }
-    }
-  },
-  {
-    "id": "santa-barbara-mtd-vctc-intercity-cottagehospital",
-    "endpoints": [
-      {
-        "agencyId": "santa-barbara-mtd",
-        "stationName": "Cottage Hospital",
-        "stationId": "cottage-hospital",
-        "feedStopIds": [
-          "1183",
-          "1191",
-          "202",
-          "438",
-          "439"
-        ]
-      },
-      {
-        "agencyId": "vctc-intercity",
-        "stationName": "Cottage Hospital",
-        "stationId": "cottage-hospital"
-      }
-    ],
-    "badgeOffsets": {
-      "santa-barbara-mtd": {
-        "dx": -53.5,
-        "dy": 0
-      },
-      "vctc-intercity": {
-        "dx": 0,
-        "dy": -28
-      }
-    }
-  },
-  {
-    "id": "santa-barbara-mtd-vctc-intercity-goletaoldtown",
-    "endpoints": [
-      {
-        "agencyId": "santa-barbara-mtd",
-        "stationName": "Goleta Old Town",
-        "stationId": "goleta-old-town",
-        "feedStopIds": [
-          "128",
-          "147",
-          "148",
-          "624",
-          "800"
-        ]
-      },
-      {
-        "agencyId": "vctc-intercity",
-        "stationName": "Goleta",
-        "stationId": "goleta",
-        "feedStopIds": [
-          "4498153",
-          "4499372"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "santa-barbara-mtd": {
-        "dx": -53.5,
-        "dy": 28
-      },
-      "vctc-intercity": {
-        "dx": 0,
-        "dy": -28
-      }
-    }
-  },
-  {
-    "id": "santa-barbara-mtd-vctc-intercity-transitcenter",
-    "endpoints": [
-      {
-        "agencyId": "santa-barbara-mtd",
-        "stationName": "Transit Center",
-        "stationId": "transit-center",
-        "feedStopIds": [
-          "1182",
-          "216",
-          "262",
-          "272",
-          "639",
-          "64",
-          "84",
-          "93"
-        ]
-      },
-      {
-        "agencyId": "vctc-intercity",
-        "stationName": "Santa Barbara Transit Center",
-        "stationId": "santa-barbara"
-      }
-    ],
-    "badgeOffsets": {
-      "santa-barbara-mtd": {
-        "dx": -59.5,
-        "dy": -28
-      },
-      "vctc-intercity": {
-        "dx": 0,
-        "dy": -28
       }
     }
   },
