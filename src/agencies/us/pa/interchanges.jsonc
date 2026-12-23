@@ -67,6 +67,40 @@
     ]
   },
   {
+    "id": "area-transportation-authority-north-central-pa-flixbus-us-clearfieldcourthouse",
+    "endpoints": [
+      {
+        "agencyId": "area-transportation-authority-north-central-pa",
+        "stationName": "Clearfield Courthouse",
+        "stationId": "clearfield"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Clearfield (Fullington Trailways)",
+        "feedStopIds": [
+          "05b8d8d7-6d4c-477c-94a4-00b63f76e2d6"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "area-transportation-authority-north-central-pa-flixbus-us-stmarystransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "area-transportation-authority-north-central-pa",
+        "stationName": "St. Marys Transit Center",
+        "stationId": "st-marys"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Saint Marys (Depot Street Parking)",
+        "feedStopIds": [
+          "3e97a7f5-a73f-4258-a089-2ef29d582759"
+        ]
+      }
+    ]
+  },
+  {
     "id": "camtran-westmoreland-transit-transitcenter",
     "endpoints": [
       {

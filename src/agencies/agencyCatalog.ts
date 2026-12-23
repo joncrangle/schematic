@@ -604,6 +604,8 @@ import cascadesEastTransitManifestRaw from "./us/or/cascades-east-transit/manife
 import cascadesEastTransitSchematicRaw from "./us/or/cascades-east-transit/schematic.json";
 import corvallisTransitManifestRaw from "./us/or/corvallis-transit/manifest.json";
 import corvallisTransitSchematicRaw from "./us/or/corvallis-transit/schematic.json";
+import ataNorthCentralPaManifestRaw from "./us/pa/area-transportation-authority-north-central-pa/manifest.json";
+import ataNorthCentralPaSchematicRaw from "./us/pa/area-transportation-authority-north-central-pa/schematic.json";
 import citiesAreaTransitManifestRaw from "./us/nd/cities-area-transit/manifest.json";
 import citiesAreaTransitSchematicRaw from "./us/nd/cities-area-transit/schematic.json";
 import billingsMetManifestRaw from "./us/mt/billings-met/manifest.json";
@@ -998,6 +1000,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(goldenEmpireTransitManifestRaw, goldenEmpireTransitSchematicRaw),
   lazyDefinition(cascadesEastTransitManifestRaw, cascadesEastTransitSchematicRaw),
   lazyDefinition(corvallisTransitManifestRaw, corvallisTransitSchematicRaw),
+  lazyDefinition(ataNorthCentralPaManifestRaw, ataNorthCentralPaSchematicRaw),
   lazyDefinition(citiesAreaTransitManifestRaw, citiesAreaTransitSchematicRaw),
   lazyDefinition(billingsMetManifestRaw, billingsMetSchematicRaw),
   lazyDefinition(mountainLineMissoulaManifestRaw, mountainLineMissoulaSchematicRaw),
