@@ -1,4 +1,5 @@
-import { parse, type DefaultTreeAdapterTypes } from "parse5";
+import { parse, serializeOuter, type DefaultTreeAdapterTypes } from "parse5";
+import { namedRoutes } from "./namedRoutes";
 import { plainText } from "./stripHtml";
 import { parseWallClock } from "./wallClock";
 import { captionedDays, statedDays } from "./statedDays";
@@ -15,10 +16,13 @@ const BLOCK_SELECTOR = /^(?:\.([\w-]+)|\[([a-z-]+)(?:\^="([^"\\]+)")?\])(?: > ([
 
 export interface NoticeBlocks {
   readonly block: string;
+  /** The block is one flat list, and each of its headings starts a notice. */
+  readonly sections?: { readonly heading: "h2" | "h3" | "h4" | "strong"; readonly until?: string };
   readonly title?: string;
   readonly body?: string;
   readonly emptyTexts?: readonly string[];
   readonly routes?: string;
+  readonly titleRoutes?: true;
   readonly fragment?: true;
   readonly archiveAfterMinutes?: number;
 }
@@ -77,6 +81,38 @@ const isBlank = (node: Element) =>
 function dropInert(node: Parent): void {
   node.childNodes = node.childNodes.filter((child) => !INERT.has(child.nodeName));
   for (const child of node.childNodes) if ("childNodes" in child) dropInert(child);
+}
+
+const SECTION = "data-notice-section";
+/** Wraps each heading of a flat list, with everything up to the next one, in its own block. */
+function sectioned(
+  document: Node,
+  isBlock: (element: Element) => boolean,
+  { heading, until }: NonNullable<NoticeBlocks["sections"]>,
+): string {
+  const isHeading = (node: Node) => {
+    if (!("tagName" in node) || !plain(node)) return false;
+    if (heading !== "strong") return node.tagName === heading;
+    const [bold] = find(node, ({ tagName }) => tagName === "strong");
+    return node.tagName === "p" && !!bold && plain(bold) === plain(node);
+  };
+  const ends = (node: Node) =>
+    until !== undefined &&
+    "tagName" in node &&
+    (plain(node) === until ||
+      find(node, ({ tagName }) => /^h[1-6]$/.test(tagName))
+        .map(plain)
+        .find(Boolean) === until);
+  const sections: string[][] = [];
+  for (const block of find(document, isBlock)) {
+    let current: string[] | undefined;
+    for (const child of block.childNodes) {
+      if (ends(child)) break;
+      if (isHeading(child)) sections.push((current = []));
+      current?.push(serializeOuter(child));
+    }
+  }
+  return sections.map((parts) => `<div ${SECTION}>${parts.join("")}</div>`).join("");
 }
 
 /** Site builders inline most of a page as scripts, so only the main content is parsed. */
@@ -236,9 +272,11 @@ export function decodeNoticeBlocks(
 ): DecodedFeed {
   if (!(blocks.fragment ? FRAGMENT_END : COMPLETE_PAGE).test(html))
     throw new Error("Truncated notice page");
-  const document = parse(blockLines(mainContent(html)));
-  dropInert(document);
-  const isBlock = matcher(blocks.block);
+  const page = parse(blockLines(mainContent(html)));
+  dropInert(page);
+  const { sections } = blocks;
+  const document = sections ? parse(sectioned(page, matcher(blocks.block), sections)) : page;
+  const isBlock = matcher(sections ? `[${SECTION}]` : blocks.block);
   const isTitle = blocks.title === undefined ? undefined : matcher(blocks.title);
   const isBody = blocks.body === undefined ? undefined : matcher(blocks.body);
   const saysEmpty = (element: Element) => blocks.emptyTexts?.includes(plain(element)) === true;
@@ -307,7 +345,14 @@ export function decodeNoticeBlocks(
       blocks.archiveAfterMinutes !== undefined &&
       times.publishedAt !== undefined &&
       now - times.publishedAt > blocks.archiveAfterMinutes * 60_000;
-    const category = archived ? `${CATEGORY}-archive` : CATEGORY;
+    const published = labels.filter((label) => !isBlank(label)).map(plain);
+    const routeIds =
+      blocks.titleRoutes && !published.length
+        ? namedRoutes(title, wording.join("\n"), routeNames)
+        : scope(published, routeNames);
+    const isUnrouted = blocks.titleRoutes && !routeIds.length;
+    const suffix = archived ? "-archive" : isUnrouted ? "-unrouted" : "";
+    const category = `${CATEGORY}${suffix}`;
     const slug =
       title
         .toLowerCase()
@@ -325,7 +370,7 @@ export function decodeNoticeBlocks(
       effect: "UNKNOWN_EFFECT",
       category,
       sourceFields: { category },
-      routeIds: scope(labels.filter((label) => !isBlank(label)).map(plain), routeNames),
+      routeIds,
       stopScoped: false,
       startsAt: times.startsAt,
       ...(times.endsAt === undefined ? {} : { endsAt: times.endsAt }),
