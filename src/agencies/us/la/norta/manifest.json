@@ -1,0 +1,290 @@
+{
+  "id": "norta",
+  "name": "New Orleans Regional Transit Authority",
+  "shortName": "NORTA",
+  "serviceArea": "New Orleans, Louisiana",
+  "brandColor": "#5F259F",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "la"
+  },
+  "bounds": [
+    {
+      "minLat": 29.88,
+      "maxLat": 30.09,
+      "minLon": -90.15,
+      "maxLon": -89.88
+    },
+    {
+      "minLat": 29.93,
+      "maxLat": 29.985,
+      "minLon": -90.2,
+      "maxLon": -90.15
+    },
+    {
+      "minLat": 29.985,
+      "maxLat": 30.005,
+      "minLon": -90.27,
+      "maxLon": -90.24
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Canal & Rampart",
+      "lat": 29.9559,
+      "lon": -90.0731
+    },
+    {
+      "name": "Union Passenger Terminal",
+      "lat": 29.945455,
+      "lon": -90.078234
+    },
+    {
+      "name": "New Orleans East Hub",
+      "lat": 30.0322,
+      "lon": -89.9723
+    }
+  ],
+  "popularSurfaceRoutes": ["12", "47", "48", "46", "49", "9", "8", "3", "11", "55", "61", "57"],
+  "modes": ["streetcar", "bus", "ferry"],
+  "stationService": [
+    {
+      "routeType": "streetcar"
+    },
+    {
+      "routeType": "bus"
+    },
+    {
+      "routeType": "ferry"
+    }
+  ],
+  "attribution": {
+    "name": "New Orleans Regional Transit Authority",
+    "url": "https://www.norta.com/help-and-contacts/business-information/open-transit-data-(otd)",
+    "license": "Schedule and real-time data: New Orleans Regional Transit Authority. The schedule file is the RTA's own export, hosted by the Mobility Database. Used under the RTA's Data License Agreement, which runs for one year from signing and excludes its logos and maps.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "excludedRouteIds": ["9999"],
+    "feeds": [
+      {
+        "name": "New Orleans RTA GTFS",
+        "url": "https://files.mobilitydatabase.org/ntd-60032/latest.zip",
+        "cacheFileName": "norta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#5F259F",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://bustime.norta.com/gtfsrt/vehicles",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://bustime.norta.com/gtfsrt/trips",
+        "tripJoin": "stops-and-time",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.norta.com/ride-with-us/service-alerts",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".panel-default",
+        "routes": ".alert-number",
+        "titleRoutes": true,
+        "title": ".panel-content > h3",
+        "body": ".panel-content"
+      },
+      "routeNames": {
+        "1": ["1"],
+        "103": ["103"],
+        "105": ["105"],
+        "11": ["11"],
+        "114A": ["114A"],
+        "114B": ["114B"],
+        "12": ["12"],
+        "202": ["202"],
+        "27": ["27"],
+        "3": ["3"],
+        "31": ["31"],
+        "32": ["32"],
+        "4": ["4"],
+        "45": ["45"],
+        "46": ["46"],
+        "47": ["47"],
+        "48": ["48"],
+        "49": ["49"],
+        "51": ["51"],
+        "52": ["52"],
+        "53-O": ["53-O"],
+        "55": ["55"],
+        "57": ["57"],
+        "61": ["61"],
+        "62": ["62"],
+        "62-O": ["62-O"],
+        "66": ["66"],
+        "67": ["67"],
+        "68": ["68"],
+        "8": ["8"],
+        "80": ["80"],
+        "84": ["84"],
+        "86": ["86"],
+        "9": ["9"],
+        "91": ["91"]
+      },
+      "requestTimeoutMs": 8000,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 300
+    },
+    {
+      "type": "gtfs-rt",
+      "url": "https://bustime.norta.com/gtfsrt/alerts",
+      "format": "protobuf",
+      "coverage": "partial",
+      "emptyIsStale": true,
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "closureNames": ["RTA"],
+    "lineIds": ["202", "3", "9", "11", "114A", "1", "8", "55", "12", "46", "47", "48", "49"],
+    "rules": [
+      {
+        "priority": 660,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "wholeServiceStopTimezone": "America/Chicago"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 655,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "textPatterns": [
+            "\\ball (?:of )?(?:the )?(?:new orleans )?(?:rta(?:['’]s)? )?(?:(?:(?:(?:bus(?:es)?|streetcars?)(?:,| and| &) (?:streetcars?|bus(?:es)?)(?:,?(?: and| &)? ferr(?:y|ies))?) )?(?:service|services|operations)|(?:(?:bus(?:es)?|streetcars?)(?:,| and| &) (?:streetcars?|bus(?:es)?)(?:,?(?: and| &)? ferr(?:y|ies))?)) (?:(?:(?:(?:is|are|has been|have been|remains?) (?:now |all |currently |temporarily |immediately )*)?(?:suspended|cancell?ed|halted|shut down)|(?:is|are) (?:now |currently )?not (?:running|operating))(?! (?:on|along|between|near|via|past|beyond|across|for|from|to|by|if|unless|except|excluding|other|starting|beginning|tomorrow|at (?!this time|\\d)|in (?!effect|response|anticipation|observance)|effective (?!immediately|today|now))\\b)|will (?:not (?:run|operate|be (?:running|operating))|be (?:suspended|cancell?ed|halted|shut down)) (?:today|tonight|immediately|until further notice|due to|at \\d)(?![^.]{0,80}\\b(?:tomorrow|(?:mon|tues|wednes|thurs|fri|satur|sun)day|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.? \\d)\\b))",
+            "^(?!.*\\b(?:stops?|stations?|terminal|routes? \\d|lines?|detour\\w*|street|ave|avenue)\\b).*(?<!\\b(?:by|of|for|on|other) )\\brta(?:['’]s)? (?:transit )?(?:service|services|operations) (?:(?:(?:(?:is|are|has been|have been|remains?) (?:now |all |currently |temporarily |immediately )*)?(?:suspended|cancell?ed|halted|shut down)|(?:is|are) (?:now |currently )?not (?:running|operating))(?! (?:on|along|between|near|via|past|beyond|across|for|from|to|by|if|unless|except|excluding|other|starting|beginning|tomorrow|at (?!this time|\\d)|in (?!effect|response|anticipation|observance)|effective (?!immediately|today|now))\\b)|will (?:not (?:run|operate|be (?:running|operating))|be (?:suspended|cancell?ed|halted|shut down)) (?:today|tonight|immediately|until further notice|due to|at \\d)(?![^.]{0,80}\\b(?:tomorrow|(?:mon|tues|wednes|thurs|fri|satur|sun)day|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.? \\d)\\b))",
+            "(?<!\\b(?:by|of|for|on) )\\brta has (?:ceased|suspended|shut down) (?:all )?(?:service|operations)(?! (?:on|along|between|near|via|past|beyond|across|for|from|to|by|if|unless|except|excluding|other|starting|beginning|tomorrow|at (?!this time|\\d)|in (?!effect|response|anticipation|observance)|effective (?!immediately|today|now))\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 650,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "textPatterns": ["\\b(?:detour(?:s|ed|ing)?|re-?rout(?:e|es|ed|ing))\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 640,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 630,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "wholeServiceStopTimezone": "America/Chicago"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 620,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\bno (?:bus |streetcar |ferry |transit )?service\\b(?! (?:changes?|impacts?|interruptions?))",
+            "\\b(?:service|services|ferry|ferries|streetcars?|bus|buses|line|routes?)\\b[^.]{0,60}\\b(?:is|are|be|been|remains?)\\s+(?:currently |temporarily )?(?:suspended|cancell?ed|shut down|closed|out of service|not (?:running|operating|in service))\\b",
+            "\\b(?:service|services|ferry|ferries|streetcars?|bus|buses|line|routes?)\\b[^.]{0,60}\\b(?:will not|won['’]t|not) (?:be )?(?:run|running|operate|operating)\\b(?! (?:on|along|down|via|past|beyond)\\b)",
+            "\\b(?:suspension|cease operations?|suspends?|ceases?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": ["\\b(?:detour(?:s|ed|ing)?|re-?rout(?:e|es|ed|ing))\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 605,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

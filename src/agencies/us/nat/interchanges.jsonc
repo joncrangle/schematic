@@ -2283,23 +2283,6 @@
     }
   },
   {
-    "id": "amtrak-flixbus-us-neworleans",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "New Orleans",
-        "stationId": "new-orleans"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "New Orleans",
-        "feedStopIds": [
-          "00a18e5c-8da5-4f97-9000-590e19d0f2b5"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-flixbus-us-newton",
     "endpoints": [
       {
@@ -2317,6 +2300,54 @@
         ]
       }
     ]
+  },
+  {
+    "id": "amtrak-flixbus-us-norta-neworleans",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "New Orleans",
+        "stationId": "new-orleans"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "New Orleans",
+        "feedStopIds": [
+          "00a18e5c-8da5-4f97-9000-590e19d0f2b5"
+        ]
+      },
+      {
+        "agencyId": "norta",
+        "stationName": "Union Passenger Terminal",
+        "stationId": "union-passenger-terminal",
+        "feedStopIds": [
+          "1285",
+          "1446",
+          "1458",
+          "1467",
+          "1958",
+          "1959",
+          "2138",
+          "2139",
+          "2140",
+          "2142",
+          "2143",
+          "2840",
+          "920",
+          "921"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "amtrak": {
+        "dx": -48.35,
+        "dy": -28
+      },
+      "norta": {
+        "dx": -63.2,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "amtrak-flixbus-us-oceanside",
@@ -5977,6 +6008,23 @@
         "agencyId": "new-river-transit",
         "stationName": "BIG Transfer Center",
         "stationId": "big-transfer"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-norta-louisarmstrongairportmsy",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "New Orleans International Airport",
+        "feedStopIds": [
+          "4f6a99b2-7419-45fb-b68d-e92277750585"
+        ]
+      },
+      {
+        "agencyId": "norta",
+        "stationName": "Louis Armstrong Airport (MSY)",
+        "stationId": "louis-armstrong-airport"
       }
     ]
   },

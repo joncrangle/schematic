@@ -2774,6 +2774,21 @@
       },
       "tripBuckets": 1
     },
+    "norta": {
+      "sourceHash": "f15aa85da47783a15322899bc91be76fb731348a4c1947255449dcbadbb1a69e",
+      "generation": "94759e5c9a53ebf9cfc7d5405fd3b89e8542a0a1f4031341146aab501555c9f7",
+      "trips": {
+        "0": {
+          "hash": "2d607730923219ba783d1b6dedcf640ad38d0418bebd0d99a743170bdb97269d",
+          "bytes": 48646
+        },
+        "1": {
+          "hash": "062961c8ddde4c19933af7ff323dd4fb6200ed4dba56d1bb7ece43633f43680a",
+          "bytes": 49406
+        }
+      },
+      "tripBuckets": 2
+    },
     "north-okanagan": {
       "sourceHash": "43f028a60974de2a1ad75647f7552619c7e30eac14afc3b094525f95a36110af",
       "generation": "8184699c75f6a3a85a5695b422c6bb31c9550944bff3645b214a78efa306cbf9",
