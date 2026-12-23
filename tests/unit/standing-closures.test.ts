@@ -766,6 +766,38 @@ describe("closed days given as numbers, beside the agency's own name", () => {
   });
 });
 
+describe("an agency named beside offices that close", () => {
+  const OFFICES = "FAT and city offices will be closed on December 25.";
+  const closed = (text: string, title = "Holiday Schedule") =>
+    seasonClosures(title, text).map(([day]) => day);
+
+  it.each([
+    ["offices it shares with its city", OFFICES],
+    [
+      "several owners and places",
+      "FAT, city and county facilities and lobby are closed December 25.",
+    ],
+    ["its own customer service", "FAT customer service and offices will be closed on December 25."],
+  ])("closes nothing for %s", (_, text) => {
+    expect(closed(text)).toEqual([]);
+    expect(closed(text, OFFICES)).toEqual([]);
+  });
+
+  it.each([
+    ["itself with its offices", "FAT and its offices will be closed on December 25."],
+    ["its service with offices", "FAT service and offices will be closed on December 25."],
+    ["offices that may not be all that closes", "FAT and offices will be closed on December 25."],
+    ["a loss beside shared offices", `${OFFICES} No bus service on December 25.`],
+  ])("closes the network for %s", (_, text) => {
+    expect(closed(text)).toEqual(["2026-12-25"]);
+    expect(closed(text, OFFICES)).toEqual(["2026-12-25"]);
+  });
+
+  it("takes shared offices as a closure when the title says that service stops", () => {
+    expect(closed(OFFICES, "No service")).toEqual(["2026-12-25"]);
+  });
+});
+
 describe("a holiday that closes some of the operator's areas", () => {
   const NOTICE = [
     "Friday December 25, 2026, Christmas Day",

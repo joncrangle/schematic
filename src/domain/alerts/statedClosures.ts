@@ -41,11 +41,14 @@ import {
   listedHolidays,
   lossExcept,
   mayBeObserved,
+  mayStopService,
   namesDay,
   numericDays,
+  officeSharer,
   onDay,
   operatingDaysAgency,
   partDaySubject,
+  serviceWithOffices,
   spanishClosedDay,
   splitClosedDays,
   splitListedLoss,
@@ -469,10 +472,23 @@ function isWholeService(core: string | undefined, agency: Agency): boolean {
       what.split(/ or /iu).some((one) => namesAgency(one.replace(ownBuses, ""), agency))
     );
   const closed = closedAgency.exec(core)?.groups?.subject;
+  const service = closed && serviceWithOffices(closed);
+  if (
+    service &&
+    (everything.test(service) || namesAgency(service.replace(/ (?:bus )?services?$/iu, ""), agency))
+  )
+    return true;
   const named = closed ?? subject.exec(core)?.groups?.subject;
   if (named === undefined) return false;
   const all = compiled!.allOf.exec(named)?.groups?.name;
   return everything.test(named) || namesAgency(all ?? named.replace(ownBuses, ""), agency);
+}
+
+/** True when only offices close, which the agency shares with its city. */
+function closesSharedOffices(core: string | undefined, agency: Agency): boolean {
+  const closed = core && compiled!.closedAgency.exec(core)?.groups?.subject;
+  const sharer = closed && officeSharer(closed);
+  return !!sharer && !isOwnName(closed, agency) && namesAgency(sharer, agency);
 }
 
 /** True when the words name the agency's whole service, and no route, stop, day type or place. */
@@ -1207,6 +1223,8 @@ function sentenceClosures(
   readonly isOnlyLoss: boolean;
 } {
   const { part } = compiled!;
+  /** Service may stop on a day that doesn't read, so offices closing still count as a closure. */
+  let mayCloseMore = false;
   const readOne = (sentence: string, reference = publication) => {
     const bare = sentence
       .replace(compiled!.dashedHoliday, "$<holiday>, ")
@@ -1221,7 +1239,9 @@ function sentenceClosures(
       (reading.kind === "closed" || reading.kind === "loss") &&
       !compiled!.conditional.test(sentence) &&
       isWholeService(reading.core, agency);
-    return { sentence, reading, isClosure };
+    if (!isClosure || mayCloseMore || !closesSharedOffices(reading.core, agency))
+      return { sentence, reading, isClosure, isSharedOffice: false };
+    return { sentence, reading: "harmless" as const, isClosure: false, isSharedOffice: true };
   };
   /** Gives each day its own sentence, unless one of them doesn't read or they are out of order. */
   const splitDays = (sentence: string): readonly string[] => {
@@ -1337,7 +1357,17 @@ function sentenceClosures(
     const read = split(spelled);
     return read.some((one) => readOne(one).isClosure) ? read : written;
   };
-  const sentences = sentencesOf(listed).flatMap(withNamedDays);
+  const sentencesRead = () => sentencesOf(listed).flatMap(withNamedDays);
+  let sentences = sentencesRead();
+  mayCloseMore = [title, ...sentences].some(
+    (sentence) =>
+      mayStopService(sentence) &&
+      !withNamedDays(sentence).some((one) => {
+        const { reading, isClosure } = readOne(one);
+        return isClosure || reading === "harmless";
+      }),
+  );
+  if (mayCloseMore) sentences = sentencesRead();
   const effective = effectiveDay(sentences, publication);
   const firstRead = sentences.map((sentence) => {
     const now = readOne(sentence);
@@ -1372,7 +1402,7 @@ function sentenceClosures(
     return { closures: new Map(), isDoubted: true, isOnlyLoss: false };
   // A heading that names part of the service bounds everything under it.
   if (
-    headings.some(({ isClosure }) => !isClosure) &&
+    headings.some(({ isClosure, isSharedOffice }) => !isClosure && !isSharedOffice) &&
     part.test(title) &&
     !namesAgency(titledDays(title).heading, agency)
   )
@@ -1543,7 +1573,9 @@ function labelledClosures(
   for (const [index, { month, date, body }] of parts.entries()) {
     const [first, ...rest] = sentencesOf(body);
     const clauses = (first ?? "").replace(/[.!]$/u, "").split(/, (?:and )?|; /u);
-    const losses = clauses.filter((clause) => !officeClause.test(clause));
+    const losses = clauses.filter(
+      (clause) => !officeClause.test(clause) && !closesSharedOffices(clause, agency),
+    );
     const isClosed =
       losses.length > 0 &&
       losses.every((clause) => lossClause.test(clause) || isWholeService(clause, agency)) &&
