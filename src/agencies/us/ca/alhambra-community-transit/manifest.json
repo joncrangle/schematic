@@ -108,7 +108,17 @@
       "parser": "notice-blocks",
       "url": "https://www.alhambraca.gov/293/Alhambra-Community-Transit-ACT",
       "noticeBlocks": {
-        "block": ".fr-view > p"
+        "block": "[id^=\"divEditor\"] > div > p",
+        "emptyTexts": [
+          "Alhambra Community Transit (ACT) provides low-cost, fixed-route bus service that connects riders to local schools, parks, shopping areas, restaurants, and public facilities, including Cal State LA, the Metrolink Station, and the LA Metro Busway. The system operates two community bus lines (Green Line and Blue Line) using seven CNG clean-air buses, offering a convenient way for riders to travel throughout the city.",
+          "Real time bus arrival information is available now! Zoom in and out the map to see the bus's location and arrival time at the bus stop. You can also track the buses on smartphone app, including Passio Go! (City's official app), Transit, Google Maps, Apple Maps, and Moovit.",
+          "Valley Blvd - Main St - Fremont Ave - Almansor St Clockwise and counter-clockwise directions throughout Alhambra, traveling along Main Street (between Palm and Chapel) and Valley Boulevard (from Fremont to Vega). It also provides north-south connections on both the east and west sides of the city.",
+          "Downtown Alhambra <> Cal State LA / Metrolink / J Line Station Operates on a split schedule during peak hours, connecting Downtown Alhambra with Cal State LA. It provides access to the Cal State LA Metrolink Station, LA Metro’s J Line, and other transit services at the Cal State LA Transit Center. The service connects the destinations via Garfield Avenue and Hellman Avenue.",
+          "$0.25 (one way) cash only",
+          "1. Instructions: ACT Bus Real Time on Passio Go!",
+          "7/13/26: GTFS (Jul 2026) download here GTFS Feeds GTFS Feeds GTFS Feeds(Hosted on Passio Go!) or download here GTFS Feeds GTFS Feeds GTFS Feeds(Hosted on City website)",
+          "Call: 626-289-1220 Email: pw-requests@alhambraca.gov"
+        ]
       },
       "coverage": "partial",
       "partialOnFailure": true,

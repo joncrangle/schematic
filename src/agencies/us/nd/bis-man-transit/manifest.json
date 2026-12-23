@@ -105,7 +105,9 @@
           "Route: no. 4 Red Changes to Service: NONE",
           "Route: no. 5 Orange Changes to Service: NONE",
           "Route: no. 6 Purple Changes to Service: NONE",
-          "See below for a more detailed photo of the current detours."
+          "See below for a more detailed photo of the current detours.",
+          "Service Changes",
+          "If there is a detour along any CAT bus route, the bus will follow the detour. The operator will do his/her best to get back on the regular route and schedule as quickly as possible. If you usually get picked up in the middle of an ongoing construction project, we suggest that you wait at the beginning or end of the detour. Make sure you have the most recent printing of the CAT map. Our newest version was revised as of April 2026. Service interruptions and detours can also be found by calling 701.258.6817 and selecting option #5. If a paratransit bus is being used on a fixed route, a color magnet specific to the route will be placed on the vehicle. You can also find detours and service changes on our Facebook page BismarckCATBus . Contact Us"
         ]
       }
     },
@@ -119,7 +121,11 @@
       "pollIntervalSeconds": 600,
       "url": "https://bismantransit.com/days-hours/",
       "noticeBlocks": {
-        "block": ".the_list_item_desc > ul > li"
+        "block": ".the_list_item_desc > ul > li",
+        "emptyTexts": [
+          "The CAT provides service to Bismarck and Mandan through 6 routes, Monday through Friday from 6:00 a.m. until 10:00 p.m., and Saturday 7:00 a.m. until 10:00 p.m.",
+          "CAT bus services are not available on Sundays."
+        ]
       }
     }
   ],

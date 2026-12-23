@@ -51,7 +51,10 @@
       "url": "https://www.woodlandstransit.com/Explore-More/Alerts",
       "parser": "notice-blocks",
       "noticeBlocks": {
-        "block": ".main-container"
+        "block": ".main-container",
+        "emptyTexts": [
+          "Transit Alerts Stay informed with Transit Alerts for The Woodlands Express and Trolley. Sign up through GovDelivery to receive real time updates by email or text, including service changes, delays and important notifications. Stay connected and plan ahead with timely alerts delivered directly to you. Sign Up for Transit Alerts There are no active alerts at this time."
+        ]
       },
       "coverage": "partial",
       "partialOnFailure": true,

@@ -110,8 +110,16 @@
       "noticeBlocks": {
         "block": "[id^=\"post\"]",
         "sections": {
-          "heading": "h2"
-        }
+          "heading": "h2",
+          "until": "TITLE VI RIGHTS & AMERICANS WITH DISABILITIES ACT (ADA)"
+        },
+        "emptyTexts": [
+          "Passenger Guidelines for LINK Riders Please click on the above to review our Passenger Guidelines, which outlines our general guidelines and policies.",
+          "Fare Rates LINK Service Fare LINK General Public Single Ride $1.25 LINK General Public Monthly Pass $30.00 LINK Reduced Fare Single Ride* $0.50 LINK Reduced Fare Monthly Pass* $15.00 ASSIST Service Fare ASSIST General Public Single Ride $5.00 ASSIST Honored Citizen** $2.50 ASSIST Children from 2 to 12 $1.00 ASSIST Children under 2 (w/ carseat) Free * Qualified reduced fare rides must be pre-purchased at the transit office. Paying cash on the transit buses will not be accepted for reduced fare rides. For more information on applying for reduced fare rides click here. ** 62 and over, disabled, and Medicare card holders.",
+          "Reduced Fare Program To participate in the reduced fare program*, please fill out a LINK application at the office, or click on the appropriate link below for printable copies. Do note that program applications need to be resubmitted annually or when proof of program eligibility expires. LINK Registration Form Bring the completed application, along with your proof of eligibility, to Casper Area Transit office located at 1715 East 4th Street during office hours. Once qualified reduced fare rides must be pre-purchased at the Casper Area Transit office. Paying cash on the transit buses will not be accepted for reduced fare rides, except for riders 62 and over, which must present proof of age with a government-issued ID or passport. *Reduced fare rides apply to the following: people 62 or older, people with disabilities, low income, students, and veterans.",
+          "Transit News Click here for ASSIST specific News Click here for LINK specific News",
+          "Accessibility TTY-based TRS users can call 7-1-1. All vehicles are lift equipped and accessible."
+        ]
       },
       "coverage": "partial",
       "partialOnFailure": true,
