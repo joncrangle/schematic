@@ -1,0 +1,180 @@
+{
+  "id": "billings-met",
+  "name": "Billings MET Transit",
+  "shortName": "MET Transit",
+  "serviceArea": "Billings, Montana",
+  "brandColor": "#00ACFF",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "mt"
+  },
+  "bounds": [
+    {
+      "minLat": 45.73,
+      "maxLat": 45.845,
+      "minLon": -108.635,
+      "maxLon": -108.44
+    }
+  ],
+  "focus": {
+    "lat": 45.78492,
+    "lon": -108.50389
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Transfer Center",
+      "lat": 45.78492,
+      "lon": -108.50389
+    },
+    {
+      "name": "Stewart Park Transfer Center",
+      "lat": 45.76801,
+      "lon": -108.58203
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Billings MET Transit, data via TripShot",
+    "url": "https://www.billingsmt.gov/3389/MET",
+    "license": "No licence or reuse terms were found for these keyless feeds.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["5", "9", "3", "1", "13", "16", "7", "19"],
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "feeds": [
+      {
+        "name": "Billings MET Transit GTFS (TripShot)",
+        "url": "https://billings.tripshot.com/v1/gtfs.zip",
+        "cacheFileName": "billings-met-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00ACFF",
+    "defaultTextColor": "#000000"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://billings.tripshot.com/v1/gtfs/realtime/vehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "tripDirectionSource": "static"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://billings.tripshot.com/v1/gtfs/realtime/tripUpdate",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "tripDirectionSource": "static"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "tripshot-rider-notices",
+      "url": "https://billings.tripshot.com/u/riderNotices",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://www.billingsmt.gov/3389/MET",
+      "parser": "news-flash-notices",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Denver",
+    "lineIds": ["3", "1", "5", "7", "9", "13", "16"],
+    "rules": [
+      {
+        "priority": 210,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?:no bus service on [\\w'’ ]+ )?(?:billings )?met transit will not provide bus service on [^.]+\\.\\s*(?!.*\\b(?:no|not|suspen\\w*|cancel\\w*|clos\\w*)\\b)"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\bno (?:bus |transit )?service\\b",
+            "\\b(?:service|services|buses|routes?) (?:is|are|has been|have been|will be) (?:currently |temporarily )?(?:suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bnot (?:be )?(?:operating|running)\\b",
+            "\\bwill not (?:run|operate|provide (?:bus )?service)\\b(?! via)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 150,
+        "match": {
+          "titleIncludes": ["now hiring"],
+          "textPatterns": ["start your career with met transit"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "textIncludes": ["detour", "reroute"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "textPatterns": [
+            "\\b(?:clos(?:ed|ures?|ing)|relocat\\w*|reduced|delay(?:s|ed)?|cancell?ed|cancellations?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
