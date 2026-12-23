@@ -1,5 +1,6 @@
 import type { ArrivalPrediction, LiveVehiclePosition } from "~/domain/surface/types";
 import { calculateFreshness } from "~/domain/freshness";
+import type { NetworkTrainSnapshot } from "../networkTrains";
 import { decodeZenbusLive, type ZenbusTable } from "./zenbusProtocol";
 
 export interface ZenbusPattern {
@@ -10,12 +11,18 @@ export interface ZenbusPattern {
 }
 export type ZenbusIndex = Readonly<Record<string, ZenbusPattern>>;
 
-export function decodeZenbusDocument(bytes: Uint8Array, index: ZenbusIndex, now: number) {
+export function decodeZenbusDocument(
+  bytes: Uint8Array,
+  index: ZenbusIndex,
+  now: number,
+): NetworkTrainSnapshot {
   const live = decodeZenbusLive(bytes);
   if (now - live.processed > 300_000 || live.processed > now + 60_000)
     throw new Error("Stale Zenbus processing timestamp");
   const vehicles = new Map<string, LiveVehiclePosition>();
   const arrivals: ArrivalPrediction[] = [];
+  // A trip the index does not cover yet must not hide the others.
+  let unreadable: Error | undefined;
   const tables: ZenbusTable[] = [
     ...live.tables,
     ...live.columns.map((c) => ({
@@ -47,27 +54,29 @@ export function decodeZenbusDocument(bytes: Uint8Array, index: ZenbusIndex, now:
         !Number.isFinite(pos.longitude) ||
         Math.abs(pos.latitude) > 90 ||
         Math.abs(pos.longitude) > 180
-      )
-        throw new Error("Invalid Zenbus live position");
+      ) {
+        unreadable = new Error("Invalid Zenbus live position");
+        continue;
+      }
       const itineraryId =
         column.itineraryId ??
         column.itinerary?.id ??
         column.id?.itineraryId ??
         table.itineraryId ??
         table.itinerary?.id;
-      const pattern = itineraryId && index[itineraryId];
-      if (!pattern) throw new Error("Unknown live Zenbus itinerary; reseed topology");
+      const pattern = itineraryId ? index[itineraryId] : undefined;
       const col = column.column ?? column.id?.column;
-      if (!Number.isFinite(midnight) || midnight <= 0 || col === undefined)
-        throw new Error("Missing Zenbus trip identity");
-      const tripId = `${itineraryId}:${midnight / 1000}:${col}`;
-      const vehicleId = column.vehicleId ?? tripId;
+      const tripId =
+        Number.isFinite(midnight) && midnight > 0 && col !== undefined
+          ? `${itineraryId}:${midnight / 1000}:${col}`
+          : undefined;
+      const vehicleId = column.vehicleId ?? tripId ?? `${itineraryId}:${col}`;
       const freshness = calculateFreshness(now, pos.timestamp).state;
       const vehicle: LiveVehiclePosition = {
         vehicleId,
         tripId,
-        routeId: pattern.routeId,
-        directionId: pattern.directionId,
+        routeId: pattern?.routeId ?? "",
+        directionId: pattern?.directionId ?? 0,
         latitude: pos.latitude,
         longitude: pos.longitude,
         bearing: pos.heading,
@@ -75,8 +84,21 @@ export function decodeZenbusDocument(bytes: Uint8Array, index: ZenbusIndex, now:
         timestamp: pos.timestamp,
         freshness: freshness === "unavailable" ? "stale" : freshness,
       };
-      if (!vehicles.has(vehicleId) || vehicles.get(vehicleId)!.timestamp < vehicle.timestamp)
+      const previous = vehicles.get(vehicleId);
+      if (
+        !previous ||
+        (!previous.routeId && pattern) ||
+        (previous.timestamp < vehicle.timestamp && (pattern || !previous.routeId))
+      )
         vehicles.set(vehicleId, vehicle);
+      if (!pattern || !tripId) {
+        unreadable = new Error(
+          pattern
+            ? "Missing Zenbus trip identity"
+            : "Unknown live Zenbus itinerary; reseed topology",
+        );
+        continue;
+      }
       for (const estimate of column.estimates) {
         const stopIndex = estimate.index ?? 0;
         if (
@@ -90,7 +112,10 @@ export function decodeZenbusDocument(bytes: Uint8Array, index: ZenbusIndex, now:
         const predictedTime = midnight + seconds * 1000;
         if (predictedTime <= now) continue;
         const stopId = pattern.stopIds[stopIndex];
-        if (!stopId) throw new Error("Unknown Zenbus stop index; reseed topology");
+        if (!stopId) {
+          unreadable = new Error("Unknown Zenbus stop index; reseed topology");
+          continue;
+        }
         const aimed = column.aimed.find((s) => (s.index ?? 0) === stopIndex);
         const scheduled = aimed?.departure ?? aimed?.arrival ?? aimed?.arriparture;
         arrivals.push({
@@ -110,5 +135,7 @@ export function decodeZenbusDocument(bytes: Uint8Array, index: ZenbusIndex, now:
         });
       }
     }
-  return { vehicles: [...vehicles.values()], arrivals };
+  // With no bus on a known route the index is out of date, which is not a quiet network.
+  if (unreadable && ![...vehicles.values()].some((vehicle) => vehicle.routeId)) throw unreadable;
+  return { vehicles: [...vehicles.values()], arrivals, ...(unreadable ? { partial: true } : {}) };
 }

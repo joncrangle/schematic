@@ -80,6 +80,19 @@ it("selects the active static board and respects exceptions and postmidnight ser
   });
   expect(result.has(scheduledStopKey({ ...request, startDate: "20261026" }))).toBe(false);
 });
+it("finds tomorrow's undated trip before midnight", async () => {
+  const early = {
+    ...files,
+    "stop_times.txt": files["stop_times.txt"].replaceAll("25:0", "00:1"),
+  };
+  const route = (await compileGtfsSchedules([gtfsZip(early)])).get("R")!;
+  const lookup = await lookupFor(route, "2026-11-12T04:50:00Z");
+  const request = { tripId: "T", routeId: "R", stopId: "P", stopSequence: 1 };
+  const result = await Effect.runPromise(lookup([request]));
+  expect(result.get(scheduledStopKey(request))?.departureTime).toBe(
+    Date.parse("2026-11-12T05:11:00Z"),
+  );
+});
 
 import { prepareScheduledPredictions } from "~/infrastructure/realtime/scheduledPredictions";
 import { decodeGtfsRealtimeSync } from "~/infrastructure/realtime/gtfsRealtimeDecoder";

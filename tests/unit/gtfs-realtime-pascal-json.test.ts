@@ -110,8 +110,8 @@ describe("PascalCase GTFS-RT headings", () => {
     await expect(heading(published)).resolves.toBe(read);
   });
 
-  it("still fails a heading outside the signed range", async () => {
-    await expect(heading(-181)).rejects.toThrow();
+  it("leaves out a heading outside the signed range", async () => {
+    await expect(heading(-181)).resolves.toBeUndefined();
   });
 });
 

@@ -270,8 +270,7 @@ function decodeGhdExtractedAdvisories(
             yearAtNow(),
           );
     const postedAt = posted?.timestamp;
-    const defaultYear = posted?.year ?? yearAtNow();
-    const stated = parsePeriod(fields.when, dateFormatters, defaultYear);
+    const stated = parseLabeledPeriod(fields.when, postedAt, now, dateFormatters);
     const anchor = postedAt ?? now;
     const startsAt = stated?.startsAt ?? anchor;
     const isResolved = ADVISORY_RESOLUTION_TITLE.test(title);
@@ -470,12 +469,17 @@ const WEEKDAYS: Readonly<Record<string, number>> = {
  * candidates to years where the weekday agrees; without a year or weekday, the
  * source leaves the intended year ambiguous.
  */
-function startYearFor(line: string, now: number, dateFormatters: DateFormatters): number {
+function startYearFor(
+  line: string,
+  now: number,
+  dateFormatters: DateFormatters,
+  trustsWeekday = true,
+): number {
   const current = yearInZone(now, dateFormatters);
   const first = parseAdvisoryDates(line, NEAREST_YEAR_PROBE)[0];
   if (!first) return current;
   if (first.year !== NEAREST_YEAR_PROBE) return first.year;
-  const weekday = weekdayBeforeFirstDate(line, first);
+  const weekday = trustsWeekday ? weekdayBeforeFirstDate(line, first) : undefined;
   const years = Array.from({ length: 15 }, (_, index) => current - 7 + index);
   const validCandidates = years.flatMap((year) => {
     const probe = new Date(Date.UTC(year, first.month - 1, first.day));
@@ -514,20 +518,47 @@ function parseAccordionPeriod(
   line: string,
   now: number,
   dateFormatters: DateFormatters,
+  year = startYearFor(line, now, dateFormatters),
 ): { readonly startsAt?: number; readonly endsAt?: number } | undefined {
-  const year = startYearFor(line, now, dateFormatters);
   const period = parsePeriod(line, dateFormatters, year);
   if (
     period?.startsAt !== undefined &&
     period.endsAt !== undefined &&
     period.endsAt < period.startsAt
   ) {
-    return {
-      startsAt: period.startsAt,
-      endsAt: parsePeriod(line, dateFormatters, year + 1)?.endsAt,
-    };
+    const endsAt = parsePeriod(line, dateFormatters, year + 1)?.endsAt;
+    // "December 28 to January 8, 2027" lends its one year to both dates.
+    const startsAt =
+      endsAt !== undefined && endsAt < period.startsAt && line.match(STATED_YEAR)?.length === 1
+        ? parsePeriod(line.replace(STATED_YEAR, ""), dateFormatters, year - 1)?.startsAt
+        : period.startsAt;
+    return { startsAt, endsAt };
   }
   return period;
+}
+
+const STATED_YEAR = /\b20\d{2}\b/gu;
+
+/**
+ * A `When` field read against its posting date, which outweighs a mistyped
+ * weekday. A lone retirement is the first occurrence from the posting day on.
+ */
+function parseLabeledPeriod(
+  when: string | undefined,
+  postedAt: number | undefined,
+  now: number,
+  dateFormatters: DateFormatters,
+): { readonly startsAt?: number; readonly endsAt?: number } | undefined {
+  if (!when) return undefined;
+  const anchor = postedAt ?? now;
+  const year = startYearFor(when, anchor, dateFormatters, false);
+  const period = parseAccordionPeriod(when, anchor, dateFormatters, year);
+  const isPast =
+    postedAt !== undefined &&
+    period?.startsAt === undefined &&
+    period?.endsAt !== undefined &&
+    period.endsAt < postedAt - 86_400_000;
+  return isPast ? parsePeriod(when, dateFormatters, year + 1) : period;
 }
 
 function assertGhdPageRecognized(extracted: GhdExtractedPage): void {

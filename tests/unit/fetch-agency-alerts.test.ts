@@ -322,7 +322,7 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
     },
   );
 
-  it("keeps verified yearless web archives live on a complete read and stale after reference expiry", async () => {
+  it("keeps verified yearless web archives live on a complete read and stale on a broken one", async () => {
     const html =
       '<main><div class="service-update"><h4>October 19 3:51pm</h4><p>Upper Hot Springs is closed until further notice.</p></div></main>';
     const source: AlertSource = {
@@ -352,7 +352,6 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
         }),
       );
     const live = await read(Date.parse("2026-10-27T12:00:00Z"));
-    const expiredReference = await read(Date.parse("2026-12-01T12:00:00Z"));
     const malformed = await read(
       Date.parse("2026-10-27T12:00:00Z"),
       '<main><div class="service-update"><p>Upper Hot Springs is closed.</p></div></main>',
@@ -377,7 +376,6 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
     expect(live.alerts).toMatchObject([
       { scope: "station", affectedStations: [{ stationName: "hot" }] },
     ]);
-    expect(expiredReference.freshness).toBe("stale");
     expect(malformed.freshness).toBe("stale");
     expect(failed.freshness).toBe("stale");
   });

@@ -24,6 +24,7 @@ import {
 import { datedNotices } from "~/domain/alerts/statedClosures";
 import { statesWholeServiceStop } from "~/domain/alerts/wholeServiceStop";
 import { labelledStopClosure } from "~/domain/alerts/labelledStopClosure";
+import { isOutdatedNotice } from "~/domain/alerts/outdatedNotice";
 import { partialImpactOf, plainImpactOf } from "~/domain/alerts/plainImpact";
 import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
 import { normalizedNoticeText } from "~/domain/alerts/noticeText";
@@ -259,7 +260,8 @@ function ruleMatches(
     }
   }
 
-  const { wholeServiceStopTimezone, plainImpact } = rule.match;
+  const { wholeServiceStopTimezone, outdatedTimezone, plainImpact } = rule.match;
+  if (outdatedTimezone && !isOutdatedNotice(alert, outdatedTimezone)) return false;
   if (plainImpact === "partial") {
     if (!partialImpactOf(alert, agency, schematic)) return false;
   } else if (plainImpact && plainImpactOf(alert, agency) !== plainImpact) return false;

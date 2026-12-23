@@ -56,7 +56,12 @@ function publishedEnd(title: string, published: number, zone: string): number | 
     range[5] ??
       new Intl.DateTimeFormat("en", { timeZone: zone, year: "numeric" }).format(published),
   );
-  const date = `${year}-${String(month).padStart(2, "0")}-${range[3].padStart(2, "0")}`;
+  const dated = (candidate: number) =>
+    `${candidate}-${String(month).padStart(2, "0")}-${range[3].padStart(2, "0")}`;
+  // A yearless end over half a year before its publication is in the next year.
+  const isNextYear =
+    !range[5] && parseWallClock(`${dated(year)} 00:00:00`, zone) + 183 * 86400000 < published;
+  const date = dated(year + Number(isNextYear));
   parseWallClock(`${date} 00:00:00`, zone);
   const following = new Date(Date.parse(`${date}T12:00:00Z`) + 86400000).toISOString().slice(0, 10);
   return parseWallClock(`${following} 00:00:00`, zone);

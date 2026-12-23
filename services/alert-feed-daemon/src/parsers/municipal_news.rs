@@ -93,10 +93,17 @@ fn published_end(title: &str, published: i64, zone: &Zone) -> Result<Option<i64>
         .position(|m| *m == range[4].to_lowercase())
         .ok_or_else(invalid)? as u32
         + 1;
-    let day = NaiveDate::from_ymd_opt(year, month, range[3].parse().map_err(|_| invalid())?)
-        .ok_or_else(invalid)?
-        .succ_opt()
+    let day_of_month = range[3].parse().map_err(|_| invalid())?;
+    let mut day = NaiveDate::from_ymd_opt(year, month, day_of_month).ok_or_else(invalid)?;
+    let midnight = zone
+        .from_local_datetime(&day.and_hms_opt(0, 0, 0).ok_or_else(invalid)?)
+        .single()
         .ok_or_else(invalid)?;
+    // A yearless end over half a year before its publication is in the next year.
+    if range.get(5).is_none() && midnight.timestamp_millis() + 183 * 86_400_000 < published {
+        day = NaiveDate::from_ymd_opt(year + 1, month, day_of_month).ok_or_else(invalid)?;
+    }
+    let day = day.succ_opt().ok_or_else(invalid)?;
     zone.from_local_datetime(&day.and_hms_opt(0, 0, 0).ok_or_else(invalid)?)
         .single()
         .map(|d| Some(d.timestamp_millis()))

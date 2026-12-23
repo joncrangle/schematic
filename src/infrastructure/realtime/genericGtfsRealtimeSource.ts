@@ -358,6 +358,14 @@ export function createGenericGtfsRealtimeSource(
                   knownRouteIds: expandRouteFilter(options?.knownRouteIds, opts.routeLineMap),
                   stopIds: options?.stopIds,
                 }).pipe(
+                  // Dropped rows with none of this kind left may be all of them, not a quiet feed.
+                  Effect.filterOrFail(
+                    (decoded) =>
+                      !decoded.droppedEntities ||
+                      (label === "vehicle" ? decoded.vehiclePositions : decoded.tripUpdates)
+                        .length > 0,
+                    () => new Error("every row was unreadable"),
+                  ),
                   Effect.flatMap((decoded) =>
                     Effect.try(() =>
                       opts.restrictToSeededTrips

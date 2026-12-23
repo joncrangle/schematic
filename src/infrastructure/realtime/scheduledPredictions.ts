@@ -69,7 +69,9 @@ export function readLiveStopUpdate(reader: ProtobufReader, options: PredictionId
     if (!tag) break;
     const [field, wire] = tag;
     if (field === 1 && wire === 0) {
-      stopSequence = reader.readVarint();
+      const value = reader.readVarint();
+      if (!Number.isSafeInteger(value)) continue;
+      stopSequence = value;
       hasStopSequence = true;
     } else if (field === 4 && wire === 2)
       stopId = canonicalFeedStopId(reader.readString(), options) || undefined;

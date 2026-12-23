@@ -21,6 +21,8 @@ import { readSharedLineNumbers, type RouteNameSource } from "./routeNames";
 export interface NetworkTrainSnapshot {
   readonly vehicles: readonly LiveVehiclePosition[];
   readonly arrivals: readonly ArrivalPrediction[];
+  /** Some rows could not be read; the rest are good. */
+  readonly partial?: boolean;
 }
 
 export interface NetworkTrainFeed {
@@ -247,7 +249,11 @@ function mergeReads(reads: readonly DocumentRead[]): NetworkTrainSnapshot {
       if (!arrivals.has(key)) arrivals.set(key, arrival);
     }
   }
-  return { vehicles: [...vehicles.values()], arrivals: [...arrivals.values()] };
+  return {
+    vehicles: [...vehicles.values()],
+    arrivals: [...arrivals.values()],
+    partial: reads.some(({ snapshot }) => snapshot.partial),
+  };
 }
 
 export function createNetworkTrainsRealtimeSource(options: SourceOptions): RealtimeSource {
@@ -265,7 +271,7 @@ export function createNetworkTrainsRealtimeSource(options: SourceOptions): Realt
           return {
             agencyId: options.agencyId,
             updatedAt: (options.now ?? Date.now)(),
-            partial: failures.length > 0 ? true : undefined,
+            partial: failures.length > 0 || snapshot.partial ? true : undefined,
             vehicles: snapshot.vehicles.filter(
               (vehicle) => !vehicle.routeId || matchesRoute(vehicle.routeId),
             ),
@@ -312,7 +318,7 @@ export function createNetworkTrainsStationsSource(
           .map((station) => {
             const stationReads = documentsOf(station).map((url) => reads.get(url)!);
             const snapshot = mergeReads(stationReads);
-            const stale = stationReads.some((read) => read.failure);
+            const stale = snapshot.partial || stationReads.some((read) => read.failure);
             const distanceMeters =
               lat === undefined || lon === undefined
                 ? 0

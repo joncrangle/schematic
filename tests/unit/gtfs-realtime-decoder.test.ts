@@ -167,21 +167,33 @@ describe("gtfsRealtimeDecoder (Core, D1)", () => {
     ]);
   });
 
-  it("rejects a decoded vehicle with non-finite geographic data", async () => {
-    const feed = encodeFeed(1700000000, [
+  it("drops only the vehicle with no usable position, and fails when it is the only one", async () => {
+    const vehicle = (entityId: string, over: { latitude?: number; bearing?: number } = {}) =>
       encodeSurfaceVehiclePositionEntity({
-        entityId: "bad-position",
-        tripId: "trip-bad",
+        entityId,
+        tripId: `trip-${entityId}`,
         routeId: "504",
-        latitude: Number.NaN,
+        latitude: 43.65,
         longitude: -79.38,
-      }),
+        ...over,
+      });
+    const bad = vehicle("bad-position", { latitude: Number.NaN });
+
+    const decoded = await Effect.runPromise(
+      decodeGtfsRealtimeFeed(
+        encodeFeed(1700000000, [vehicle("bad-heading", { bearing: 400 }), bad, vehicle("good")]),
+      ),
+    );
+    expect(decoded.vehiclePositions.map((v) => [v.vehicleId, v.bearing])).toEqual([
+      ["bad-heading", undefined],
+      ["good", undefined],
     ]);
+    expect(decoded.droppedEntities).toBe(1);
 
-    const error = await Effect.runPromise(Effect.flip(decodeGtfsRealtimeFeed(feed)));
-
+    const error = await Effect.runPromise(
+      Effect.flip(decodeGtfsRealtimeFeed(encodeFeed(1700000000, [bad]))),
+    );
     expect(error).toBeInstanceOf(DecodeError);
-    expect(error.message).toContain("finite");
   });
 
   it("keeps a vehicle whose route is blank, with an empty route", async () => {

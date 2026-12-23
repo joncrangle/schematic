@@ -1371,7 +1371,7 @@ fn labelled_notice_period(
 
 /// Extracts only an explicit date range. Days listed after "service on" each get a range,
 /// so the days between them stay clear.
-fn article_date_ranges(text: &str, publication_year: i32) -> Vec<String> {
+fn article_date_ranges(text: &str, posted: chrono::NaiveDate) -> Vec<String> {
     let tokens: Vec<_> = text.split_whitespace().collect();
     let month = |index: usize| {
         tokens.get(index).is_some_and(|token| {
@@ -1443,8 +1443,9 @@ fn article_date_ranges(text: &str, publication_year: i32) -> Vec<String> {
         }
         let mut ranges = Vec::new();
         let mut listed = listed_day(index + 1);
-        let mut list_year = publication_year;
-        let mut previous_month = None;
+        let mut list_year = posted.year();
+        // January, posted in December, is next year's.
+        let mut previous_month = (posted.month0() as usize).checked_sub(6);
         while let Some((start, end)) = listed {
             let date = tokens[start..end].join(" ");
             let date = date.trim_end_matches([',', '.']);
@@ -1496,9 +1497,42 @@ fn article_date_ranges(text: &str, publication_year: i32) -> Vec<String> {
         if digits(end, 4, 4) {
             end += 1;
         }
-        return vec![tokens[index..end].join(" ")];
+        let stated = |at: usize| {
+            let number = |at: usize| tokens[at].trim_end_matches([',', '.']).parse::<i32>().ok();
+            let month = month_number(tokens[at]).map_or(0, |month| month as i32 + 1);
+            let year = digits(at + 2, 4, 4).then(|| number(at + 2)).flatten();
+            (tokens[at], month, number(at + 1).unwrap_or(0), year)
+        };
+        let (first_name, first_month, first_day, first_year) = stated(index + 1);
+        let last_at = end - 2 - usize::from(digits(end - 1, 4, 4));
+        let (last_name, last_month, last_day, last_year) = stated(last_at);
+        let crossing = i32::from((last_month, last_day) < (first_month, first_day));
+        let ahead = first_month - posted.month() as i32;
+        let start_year = first_year.unwrap_or(match last_year {
+            Some(year) => year - crossing,
+            None if ahead < -6 => posted.year() + 1,
+            // A range posted after it began in December started last year.
+            None if crossing == 1 && ahead > 6 => posted.year() - 1,
+            None => posted.year(),
+        });
+        let end_year = last_year.unwrap_or(start_year + crossing);
+        return vec![format!(
+            "from {first_name} {first_day}, {start_year} to {last_name} {last_day}, {end_year}"
+        )];
     }
     Vec::new()
+}
+
+/// The first year in which a stated month and day exists and fits. Callers offer
+/// eight years, which always span a February 29.
+fn year_of(
+    text: &str,
+    mut years: impl Iterator<Item = i32>,
+    fits: impl Fn(chrono::NaiveDate) -> bool,
+) -> Option<i32> {
+    years.find(|year| {
+        chrono::NaiveDate::parse_from_str(&format!("{text} {year}"), "%B %d %Y").is_ok_and(&fits)
+    })
 }
 
 fn decode_update_cards(
@@ -1533,11 +1567,6 @@ fn decode_update_cards(
         .ok_or_else(|| io::Error::other("Invalid source clock"))?
         .with_timezone(time_zone)
         .date_naive();
-    if local_date < valid_from || local_date > valid_through {
-        return Err(io::Error::other(
-            "Verified publication reference is outside its validity window",
-        ));
-    }
     let date_re = regex::Regex::new(r"(?i)^([A-Za-z]+ \d{1,2}) (\d{1,2}):(\d{2})(am|pm)$").unwrap();
     let until_re = regex::Regex::new(r"(?i)\buntil\s+([A-Za-z]+\s+\d{1,2})\b").unwrap();
     let today_re = regex::Regex::new(r"(?i)\btoday\b").unwrap();
@@ -1582,22 +1611,24 @@ fn decode_update_cards(
             })
             .collect::<Vec<_>>()
             .join("\n");
-        if description.is_empty()
-            || chrono::NaiveDate::parse_from_str(
-                &format!("{} {}", &date[1], reference.publication_year),
-                "%B %d %Y",
-            )
-            .is_err()
-            || !(1..=12).contains(&hour)
-            || minute > 59
-        {
+        // The board lists past posts, so a yearless card is its latest occurrence.
+        let this_year = local_date.year();
+        let card_year = year_of(&date[1], (this_year - 8..=this_year).rev(), |day| {
+            day <= local_date
+        });
+        if description.is_empty() || !(1..=12).contains(&hour) || minute > 59 {
             return Err(io::Error::other("Invalid dated service update"));
         }
+        let card_year =
+            card_year.ok_or_else(|| io::Error::other("Invalid dated service update"))?;
+        let card_date =
+            chrono::NaiveDate::parse_from_str(&format!("{} {card_year}", &date[1]), "%B %d %Y")
+                .map_err(|_| io::Error::other("Invalid dated service update"))?;
         let clock = format!("{}:{}{}", &date[2], &date[3], &date[4]);
         let posted = crate::parsers::ghd_news::parse_posted_at(
-            &format!("{} {} {}", &date[1], reference.publication_year, clock),
+            &format!("{} {card_year} {clock}", &date[1]),
             time_zone,
-            reference.publication_year,
+            card_year,
         )
         .ok_or_else(|| io::Error::other("Invalid update publication date"))?;
         if no_closures_re.is_match(&description) {
@@ -1625,23 +1656,29 @@ fn decode_update_cards(
         let event_date = event_start_re
             .captures(&description)
             .map(|capture| capture[1].to_string());
+        let event_year = event_date
+            .as_deref()
+            .and_then(|event| {
+                year_of(event, card_year..=card_year + 8, |day| {
+                    day >= card_date - chrono::Days::new(183)
+                })
+            })
+            .unwrap_or(card_year);
+        // "Until January 4" on a December card is next year's.
+        let until_year = until.as_deref().map(|until| {
+            year_of(until, card_year..=card_year + 8, |day| day >= card_date).unwrap_or(card_year)
+        });
         let expires_at = end_date.and_then(|value| {
             if description.to_lowercase().contains("approximately") {
                 return None;
             }
-            let when = format!(
-                "from {value} {} to {value} {}",
-                reference.publication_year, reference.publication_year
-            );
-            crate::util::time::parse_period_lexical(
-                Some(&when),
-                time_zone,
-                reference.publication_year,
-            )
-            .last()
-            .and_then(|range| range.end)
-            .and_then(|value| i64::try_from(value).ok())
-            .map(|value| value * 1000)
+            let year = until_year.unwrap_or(card_year);
+            let when = format!("from {value} {year} to {value} {year}");
+            crate::util::time::parse_period_lexical(Some(&when), time_zone, year)
+                .last()
+                .and_then(|range| range.end)
+                .and_then(|value| i64::try_from(value).ok())
+                .map(|value| value * 1000)
         });
         let explicit_clock_expiry = explicit_end_clock
             .filter(|_| !description.to_lowercase().contains("approximately"))
@@ -1651,7 +1688,7 @@ fn decode_update_cards(
                     .or(event_date.as_deref())
                     .unwrap_or(&date[1]);
                 let date = chrono::NaiveDate::parse_from_str(
-                    &format!("{} {}", expiry_date, reference.publication_year),
+                    &format!("{expiry_date} {}", until_year.unwrap_or(event_year)),
                     "%B %d %Y",
                 )
                 .map_err(|_| io::Error::other("Invalid update retirement date"))?;
@@ -1711,9 +1748,9 @@ fn decode_update_cards(
         let mut notice = json!({"id":format!("{source}#{}-{title}", posted * 1000),"title":title,"description":description,"routes":routes,"start_time":start_time});
         if let Some(event) = event_start_re.captures(&description) {
             let start = crate::parsers::ghd_news::parse_posted_at(
-                &format!("{} {} {}", &event[1], reference.publication_year, &event[2]),
+                &format!("{} {event_year} {}", &event[1], &event[2]),
                 time_zone,
-                reference.publication_year,
+                event_year,
             )
             .ok_or_else(|| io::Error::other("Invalid update service start"))?;
             notice["activePeriod"] = json!({"start":chrono::DateTime::from_timestamp(start, 0).unwrap().to_rfc3339_opts(chrono::SecondsFormat::Secs, true)});
@@ -1814,8 +1851,9 @@ fn decode_route_list_article(
             .as_ref()
             .and_then(|m| m.get(3))
             .map_or(start, |m| m.as_str());
+        let stated = article_date_ranges(&format!("from {start} to {end}"), posted);
         let period = crate::util::time::parse_period_lexical(
-            Some(&format!("from {start} to {end}")),
+            stated.first().map(String::as_str),
             time_zone,
             posted.year(),
         );
@@ -1916,7 +1954,7 @@ fn decode_published_article(
         .map_err(|_| io::Error::other("Invalid article publication date"))?;
     let period_texts = paragraphs
         .iter()
-        .map(|line| article_date_ranges(line, posted.year()))
+        .map(|line| article_date_ranges(line, posted))
         .find(|ranges| !ranges.is_empty())
         .ok_or_else(|| io::Error::other("Article has no stated retirement"))?;
     let routes: Vec<_> = route_names
@@ -2722,6 +2760,17 @@ mod tests {
                         if let Some(value) = wanted.get(key) {
                             notice[raw_key] = value.clone();
                         }
+                    }
+                    if let Some(periods) = wanted.get("activePeriods").and_then(Value::as_array) {
+                        let iso = |period: &Value, key: &str| {
+                            chrono::DateTime::from_timestamp_millis(period[key].as_i64().unwrap())
+                                .unwrap()
+                                .to_rfc3339_opts(chrono::SecondsFormat::Secs, true)
+                        };
+                        notice["activePeriods"] = periods
+                            .iter()
+                            .map(|p| json!({"start":iso(p, "startsAt"),"end":iso(p, "endsAt")}))
+                            .collect();
                     }
                     if let Some(id) = wanted.get("id") {
                         notice["id"] = id.clone();
