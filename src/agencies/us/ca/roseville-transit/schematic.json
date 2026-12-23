@@ -1,0 +1,686 @@
+{
+  "viewBoxWidth": 1760,
+  "viewBoxHeight": 1160,
+  "lines": [
+    {
+      "id": "A",
+      "name": "Route A",
+      "color": "#ED8B00",
+      "points": [
+        {
+          "x": 813,
+          "y": 873
+        },
+        {
+          "x": 713,
+          "y": 513
+        },
+        {
+          "x": 873,
+          "y": 293
+        },
+        {
+          "x": 1153,
+          "y": 353
+        },
+        {
+          "x": 1013,
+          "y": 513
+        },
+        {
+          "x": 813,
+          "y": 873
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Route B",
+      "color": "#009CDE",
+      "points": [
+        {
+          "x": 727,
+          "y": 527
+        },
+        {
+          "x": 827,
+          "y": 887
+        },
+        {
+          "x": 1027,
+          "y": 527
+        },
+        {
+          "x": 1167,
+          "y": 367
+        },
+        {
+          "x": 887,
+          "y": 307
+        },
+        {
+          "x": 727,
+          "y": 527
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Route C",
+      "color": "#00984D",
+      "points": [
+        {
+          "x": 1020,
+          "y": 520
+        },
+        {
+          "x": 1160,
+          "y": 660
+        },
+        {
+          "x": 1160,
+          "y": 840
+        },
+        {
+          "x": 1020,
+          "y": 700
+        },
+        {
+          "x": 1020,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Route D",
+      "color": "#B19ACA",
+      "points": [
+        {
+          "x": 720,
+          "y": 520
+        },
+        {
+          "x": 540,
+          "y": 620
+        },
+        {
+          "x": 220,
+          "y": 520
+        },
+        {
+          "x": 320,
+          "y": 420
+        },
+        {
+          "x": 320,
+          "y": 160
+        },
+        {
+          "x": 560,
+          "y": 340
+        },
+        {
+          "x": 720,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "L",
+      "name": "Route L",
+      "color": "#964D37",
+      "points": [
+        {
+          "x": 720,
+          "y": 520
+        },
+        {
+          "x": 960,
+          "y": 600
+        },
+        {
+          "x": 1220,
+          "y": 600
+        },
+        {
+          "x": 1440,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "M",
+      "name": "Route M",
+      "color": "#4C3081",
+      "points": [
+        {
+          "x": 880,
+          "y": 300
+        },
+        {
+          "x": 600,
+          "y": 320
+        },
+        {
+          "x": 220,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "R",
+      "name": "Route R",
+      "color": "#A82B66",
+      "points": [
+        {
+          "x": 816,
+          "y": 876
+        },
+        {
+          "x": 716,
+          "y": 736
+        },
+        {
+          "x": 616,
+          "y": 436
+        },
+        {
+          "x": 556,
+          "y": 156
+        }
+      ]
+    },
+    {
+      "id": "Rapid Link",
+      "name": "Rapid Link",
+      "color": "#FF94F1",
+      "points": [
+        {
+          "x": 540,
+          "y": 1060
+        },
+        {
+          "x": 1000,
+          "y": 1060
+        },
+        {
+          "x": 1300,
+          "y": 900
+        },
+        {
+          "x": 1220,
+          "y": 600
+        },
+        {
+          "x": 1160,
+          "y": 360
+        },
+        {
+          "x": 880,
+          "y": 300
+        },
+        {
+          "x": 760,
+          "y": 100
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "lincoln-park-and-ride",
+      "name": "Lincoln Park and Ride",
+      "x": 760,
+      "y": 100,
+      "lines": ["Rapid Link"],
+      "label": {
+        "x": 795,
+        "y": 105,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "galleria",
+      "name": "Galleria Transfer Point",
+      "x": 880,
+      "y": 300,
+      "lines": ["A", "B", "M", "Rapid Link"],
+      "label": {
+        "x": 845,
+        "y": 280,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sutter-medical-center",
+      "name": "Sutter Roseville Medical Center",
+      "x": 1160,
+      "y": 360,
+      "lines": ["A", "B", "Rapid Link"],
+      "label": {
+        "x": 1195,
+        "y": 350,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "douglas-at-eureka",
+      "name": "Douglas at Eureka",
+      "x": 1220,
+      "y": 600,
+      "lines": ["L", "Rapid Link"],
+      "label": {
+        "x": 1255,
+        "y": 605,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sierra-college-douglas",
+      "name": "Sierra College Blvd at Douglas",
+      "x": 1440,
+      "y": 660,
+      "lines": ["L"],
+      "label": {
+        "x": 1440,
+        "y": 708,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sierra-gardens",
+      "name": "Sierra Gardens Transfer Point",
+      "x": 1020,
+      "y": 520,
+      "lines": ["A", "B", "C"],
+      "label": {
+        "x": 1055,
+        "y": 490,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "civic-center",
+      "name": "Civic Center Transfer Point",
+      "x": 720,
+      "y": 520,
+      "lines": ["A", "B", "D", "L"],
+      "label": {
+        "x": 720,
+        "y": 480,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "roseville-amtrak",
+      "name": "Roseville Amtrak",
+      "x": 540,
+      "y": 620,
+      "lines": ["D"],
+      "label": {
+        "x": 510,
+        "y": 650,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "junction-baseline",
+      "name": "Junction at Baseline",
+      "x": 220,
+      "y": 520,
+      "lines": ["D"],
+      "label": {
+        "x": 220,
+        "y": 565,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "woodcreek-oaks-blue-oaks",
+      "name": "Woodcreek Oaks at Blue Oaks",
+      "x": 320,
+      "y": 160,
+      "lines": ["D"],
+      "label": {
+        "x": 320,
+        "y": 128,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pleasant-grove-fiddyment",
+      "name": "Pleasant Grove at Fiddyment",
+      "x": 220,
+      "y": 320,
+      "lines": ["M"],
+      "label": {
+        "x": 220,
+        "y": 288,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "foothills-blue-oaks",
+      "name": "Foothills at Blue Oaks",
+      "x": 560,
+      "y": 160,
+      "lines": ["R"],
+      "label": {
+        "x": 560,
+        "y": 128,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "louis-orlando",
+      "name": "Louis & Orlando Transit Center",
+      "x": 820,
+      "y": 880,
+      "lines": ["A", "B", "R"],
+      "label": {
+        "x": 855,
+        "y": 910,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cirby-rocky-ridge",
+      "name": "Cirby at Rocky Ridge",
+      "x": 1160,
+      "y": 840,
+      "lines": ["C"],
+      "label": {
+        "x": 1195,
+        "y": 845,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "light-rail",
+      "name": "Light Rail",
+      "x": 540,
+      "y": 1060,
+      "lines": ["Rapid Link"],
+      "label": {
+        "x": 575,
+        "y": 1065,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "A": ["louis-orlando", "civic-center", "galleria", "sutter-medical-center", "sierra-gardens"],
+    "B": ["civic-center", "louis-orlando", "sierra-gardens", "sutter-medical-center", "galleria"],
+    "C": ["sierra-gardens", "cirby-rocky-ridge"],
+    "D": ["civic-center", "roseville-amtrak", "junction-baseline", "woodcreek-oaks-blue-oaks"],
+    "L": ["civic-center", "douglas-at-eureka", "sierra-college-douglas"],
+    "M": ["galleria", "pleasant-grove-fiddyment"],
+    "R": ["louis-orlando", "foothills-blue-oaks"],
+    "Rapid Link": [
+      "light-rail",
+      "douglas-at-eureka",
+      "sutter-medical-center",
+      "galleria",
+      "lincoln-park-and-ride"
+    ]
+  },
+  "stationAliases": {
+    "id:53050": "civic-center",
+    "id:53052": "civic-center",
+    "id:664ea9ce-38ce-493e-9660-ad86331218c7": "roseville-amtrak",
+    "id:53303": "pleasant-grove-fiddyment",
+    "id:53252": "pleasant-grove-fiddyment"
+  },
+  "badges": [
+    {
+      "line": "A",
+      "num": "A",
+      "x": 780,
+      "y": 400,
+      "color": "#ED8B00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "B",
+      "num": "B",
+      "x": 760,
+      "y": 720,
+      "color": "#009CDE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "C",
+      "num": "C",
+      "x": 1220,
+      "y": 720,
+      "color": "#00984D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "D",
+      "num": "D",
+      "x": 380,
+      "y": 590,
+      "color": "#B19ACA",
+      "textColor": "#000000"
+    },
+    {
+      "line": "L",
+      "num": "L",
+      "x": 1340,
+      "y": 590,
+      "color": "#964D37",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "M",
+      "num": "M",
+      "x": 420,
+      "y": 290,
+      "color": "#4C3081",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "R",
+      "num": "R",
+      "x": 660,
+      "y": 620,
+      "color": "#A82B66",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Rapid Link",
+      "num": "Rapid",
+      "x": 820,
+      "y": 200,
+      "color": "#FF94F1",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1760,
+      "minY": 60,
+      "maxY": 1120
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -121.385,
+    "refLonEast": -121.226,
+    "refXWest": 220,
+    "refXEast": 1440,
+    "refLatNorth": 38.861,
+    "refLatSouth": 38.645,
+    "refYNorth": 100,
+    "refYSouth": 1060
+  },
+  "stationIndex": [
+    {
+      "id": "53108",
+      "schematicId": "cirby-rocky-ridge",
+      "name": "Cirby at Rocky Ridge",
+      "lat": 38.729665,
+      "lon": -121.25708,
+      "lines": ["C"],
+      "platformIds": ["53108"],
+      "departureRouteIds": ["Local Route C"]
+    },
+    {
+      "id": "civic-center",
+      "schematicId": "civic-center",
+      "name": "Civic Center Transfer Point",
+      "lat": 38.7488190875728,
+      "lon": -121.284153106096,
+      "lines": ["A", "B", "D", "L"],
+      "platformIds": ["53050", "53052"],
+      "departureRouteIds": ["Local Route A", "Local Route B", "Local Route D", "Local Route L"]
+    },
+    {
+      "id": "douglas-at-eureka",
+      "schematicId": "douglas-at-eureka",
+      "name": "Douglas at Eureka",
+      "lat": 38.744085,
+      "lon": -121.246212,
+      "lines": ["L", "Rapid Link"],
+      "platformIds": ["53117", "53166"],
+      "departureRouteIds": ["Local Route L", "Rapid Link"]
+    },
+    {
+      "id": "53017",
+      "schematicId": "foothills-blue-oaks",
+      "name": "Foothills at Blue Oaks",
+      "lat": 38.796122,
+      "lon": -121.31352,
+      "lines": ["R"],
+      "platformIds": ["53017"],
+      "departureRouteIds": ["Local Route R"]
+    },
+    {
+      "id": "53045",
+      "schematicId": "galleria",
+      "name": "Galleria Transfer Point",
+      "lat": 38.771771754472,
+      "lon": -121.271450084633,
+      "lines": ["A", "B", "M", "Rapid Link"],
+      "platformIds": ["53045"],
+      "departureRouteIds": [
+        "Local Route A",
+        "Local Route B",
+        "Local Route E",
+        "Local Route M",
+        "Local Route S",
+        "Rapid Link"
+      ]
+    },
+    {
+      "id": "53329",
+      "schematicId": "junction-baseline",
+      "name": "Junction at Baseline",
+      "lat": 38.752511,
+      "lon": -121.352189,
+      "lines": ["D"],
+      "platformIds": ["53329"],
+      "departureRouteIds": ["Local Route D"]
+    },
+    {
+      "id": "53341",
+      "schematicId": "light-rail",
+      "name": "Light Rail",
+      "lat": 38.6449836935693,
+      "lon": -121.384772151233,
+      "lines": ["Rapid Link"],
+      "platformIds": ["53341"],
+      "departureRouteIds": ["Rapid Link"]
+    },
+    {
+      "id": "53342",
+      "schematicId": "lincoln-park-and-ride",
+      "name": "Lincoln Park and Ride",
+      "lat": 38.8608911550988,
+      "lon": -121.302986696907,
+      "lines": ["Rapid Link"],
+      "platformIds": ["53342"],
+      "departureRouteIds": ["Rapid Link"]
+    },
+    {
+      "id": "53044",
+      "schematicId": "louis-orlando",
+      "name": "Louis & Orlando Transit Center",
+      "lat": 38.72261005445,
+      "lon": -121.289572449074,
+      "lines": ["A", "B", "R"],
+      "platformIds": ["53044"],
+      "departureRouteIds": ["Local Route A", "Local Route B", "Local Route R"]
+    },
+    {
+      "id": "pleasant-grove-fiddyment",
+      "schematicId": "pleasant-grove-fiddyment",
+      "name": "Pleasant Grove at Fiddyment",
+      "lat": 38.7663943140134,
+      "lon": -121.359421963299,
+      "lines": ["M"],
+      "platformIds": ["53252", "53303"],
+      "departureRouteIds": ["Local Route M"]
+    },
+    {
+      "id": "664ea9ce-38ce-493e-9660-ad86331218c7",
+      "schematicId": "roseville-amtrak",
+      "name": "Roseville Amtrak",
+      "lat": 38.7498614754377,
+      "lon": -121.28647365377,
+      "lines": ["D"],
+      "platformIds": ["664ea9ce-38ce-493e-9660-ad86331218c7"],
+      "departureRouteIds": ["Local Route D"]
+    },
+    {
+      "id": "53119",
+      "schematicId": "sierra-college-douglas",
+      "name": "Sierra College Blvd at Douglas",
+      "lat": 38.74244,
+      "lon": -121.226406,
+      "lines": ["L"],
+      "platformIds": ["53119"],
+      "departureRouteIds": ["Local Route L"]
+    },
+    {
+      "id": "53042",
+      "schematicId": "sierra-gardens",
+      "name": "Sierra Gardens Transfer Point",
+      "lat": 38.747643403811,
+      "lon": -121.263263135886,
+      "lines": ["A", "B", "C"],
+      "platformIds": ["53042"],
+      "departureRouteIds": [
+        "Local Route A",
+        "Local Route B",
+        "Local Route C",
+        "Local Route E",
+        "Local Route F"
+      ]
+    },
+    {
+      "id": "53022",
+      "schematicId": "sutter-medical-center",
+      "name": "Sutter Roseville Medical Center",
+      "lat": 38.7651786374753,
+      "lon": -121.249149951009,
+      "lines": ["A", "B", "Rapid Link"],
+      "platformIds": ["53022"],
+      "departureRouteIds": ["Local Route A", "Local Route B", "Rapid Link"]
+    },
+    {
+      "id": "53179",
+      "schematicId": "woodcreek-oaks-blue-oaks",
+      "name": "Woodcreek Oaks at Blue Oaks",
+      "lat": 38.794502,
+      "lon": -121.328896,
+      "lines": ["D"],
+      "platformIds": ["53179"],
+      "departureRouteIds": ["Local Route D"]
+    }
+  ]
+}

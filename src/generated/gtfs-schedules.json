@@ -2222,6 +2222,120 @@
         ]
       }
     },
+    "roseville-transit": {
+      "sourceHash": "448ea03bc93bebf9d99329da819b3273fbcd810dc3545213a480325f6f776da9",
+      "serviceDates": {
+        "from": "20250620",
+        "to": "20271130"
+      },
+      "packs": [
+        {
+          "hash": "d89678da56105b621ebb43d35b2fb05c28e14175429de03f6eba7b0b7e53a16d",
+          "bytes": 29037
+        }
+      ],
+      "routes": {
+        "Commuter AM 10": [
+          0
+        ],
+        "Commuter AM 11": [
+          0
+        ],
+        "Commuter AM 2": [
+          0
+        ],
+        "Commuter AM 3": [
+          0
+        ],
+        "Commuter AM 4": [
+          0
+        ],
+        "Commuter AM 5": [
+          0
+        ],
+        "Commuter AM 6": [
+          0
+        ],
+        "Commuter AM 7": [
+          0
+        ],
+        "Commuter AM 8": [
+          0
+        ],
+        "Commuter AM 9": [
+          0
+        ],
+        "Commuter Am 1": [
+          0
+        ],
+        "Commuter PM 1": [
+          0
+        ],
+        "Commuter PM 10": [
+          0
+        ],
+        "Commuter PM 11": [
+          0
+        ],
+        "Commuter PM 2": [
+          0
+        ],
+        "Commuter PM 3": [
+          0
+        ],
+        "Commuter PM 4": [
+          0
+        ],
+        "Commuter PM 5": [
+          0
+        ],
+        "Commuter PM 6": [
+          0
+        ],
+        "Commuter PM 7": [
+          0
+        ],
+        "Commuter PM 8": [
+          0
+        ],
+        "Commuter PM 9": [
+          0
+        ],
+        "Local Route A": [
+          0
+        ],
+        "Local Route B": [
+          0
+        ],
+        "Local Route C": [
+          0
+        ],
+        "Local Route D": [
+          0
+        ],
+        "Local Route E": [
+          0
+        ],
+        "Local Route F": [
+          0
+        ],
+        "Local Route L": [
+          0
+        ],
+        "Local Route M": [
+          0
+        ],
+        "Local Route R": [
+          0
+        ],
+        "Local Route S": [
+          0
+        ],
+        "Rapid Link": [
+          0
+        ]
+      }
+    },
     "rtd-denver": {
       "sourceHash": "9b6fd2a439113d2be992c8fa0feef6839478c238c2ea65b88fad4f02c731a0fa",
       "serviceDates": {
