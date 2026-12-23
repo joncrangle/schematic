@@ -1,0 +1,116 @@
+{
+  "id": "cats",
+  "name": "Charlotte Area Transit System",
+  "shortName": "CATS",
+  "serviceArea": "Charlotte, North Carolina",
+  "brandColor": "#005DAA",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nc"
+  },
+  "bounds": [
+    {
+      "minLat": 35.03,
+      "maxLat": 35.3,
+      "minLon": -81.01,
+      "maxLon": -80.66
+    },
+    {
+      "minLat": 35.3,
+      "maxLat": 35.36,
+      "minLon": -80.89,
+      "maxLon": -80.7
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Charlotte Transportation Center",
+      "lat": 35.2253,
+      "lon": -80.841
+    },
+    {
+      "name": "Charlotte Douglas Airport",
+      "lat": 35.2214,
+      "lon": -80.9431
+    },
+    {
+      "name": "UNC Charlotte Station",
+      "lat": 35.3121,
+      "lon": -80.7337
+    }
+  ],
+  "modes": ["rail", "bus"],
+  "stationService": [
+    {
+      "routeType": "rail"
+    },
+    {
+      "routeType": "bus"
+    }
+  ],
+  "routeInterpretation": {
+    "routeTypeRules": [
+      {
+        "routeType": "rail",
+        "routeIds": ["501", "510"]
+      }
+    ]
+  },
+  "routeShortNames": {
+    "501": "Blue Line",
+    "510": "Gold Line"
+  },
+  "attribution": {
+    "name": "Charlotte Area Transit System (CATS) GTFS and GTFS-RT feeds",
+    "url": "https://www.charlottenc.gov/CATS",
+    "license": "Published without a key. No explicit open-data licence or reuse terms were found. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["9", "5", "7", "6", "211", "11", "16", "14", "27", "34"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "CATS GTFS",
+        "url": "https://gtfsrealtime.ridetransit.org/GTFSStatic/api/GTFSDownload/GTFS.zip",
+        "cacheFileName": "cats-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#005DAA",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gtfsrealtime.ridetransit.org/GTFSRealTime/Vehicle/VehiclePositions.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gtfsrealtime.ridetransit.org/GTFSRealTime/TripUpdate/TripUpdates.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gtfsrealtime.ridetransit.org/GTFSRealTime/Alerts/Alerts.pb",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["501", "510", "9", "5", "6", "7"]
+  }
+}

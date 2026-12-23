@@ -1,0 +1,1656 @@
+{
+  "viewBoxWidth": 1900,
+  "viewBoxHeight": 2200,
+  "lines": [
+    {
+      "id": "501",
+      "name": "LYNX Blue Line",
+      "color": "#005DAA",
+      "points": [
+        {
+          "x": 540,
+          "y": 2090
+        },
+        {
+          "x": 540,
+          "y": 1460
+        },
+        {
+          "x": 1642,
+          "y": 358
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "9 Central Avenue",
+      "color": "#2E7D32",
+      "points": [
+        {
+          "x": 900,
+          "y": 1100
+        },
+        {
+          "x": 1140,
+          "y": 1100
+        },
+        {
+          "x": 1340,
+          "y": 900
+        },
+        {
+          "x": 1730,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "5 Airport",
+      "color": "#7B3F98",
+      "points": [
+        {
+          "x": 900,
+          "y": 1100
+        },
+        {
+          "x": 660,
+          "y": 1100
+        },
+        {
+          "x": 480,
+          "y": 1280
+        },
+        {
+          "x": 220,
+          "y": 1280
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "6 Kings Drive",
+      "color": "#00857C",
+      "points": [
+        {
+          "x": 900,
+          "y": 1100
+        },
+        {
+          "x": 980,
+          "y": 1100
+        },
+        {
+          "x": 980,
+          "y": 1270
+        },
+        {
+          "x": 920,
+          "y": 1330
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "7 Beatties Ford",
+      "color": "#C0392B",
+      "points": [
+        {
+          "x": 900,
+          "y": 1100
+        },
+        {
+          "x": 500,
+          "y": 1100
+        },
+        {
+          "x": 440,
+          "y": 1040
+        },
+        {
+          "x": 440,
+          "y": 370
+        }
+      ]
+    },
+    {
+      "id": "510",
+      "name": "CityLYNX Gold Line",
+      "color": "#B8860B",
+      "points": [
+        {
+          "x": 440,
+          "y": 800
+        },
+        {
+          "x": 440,
+          "y": 1040
+        },
+        {
+          "x": 500,
+          "y": 1100
+        },
+        {
+          "x": 1140,
+          "y": 1100
+        },
+        {
+          "x": 1210,
+          "y": 1170
+        },
+        {
+          "x": 1300,
+          "y": 1170
+        },
+        {
+          "x": 1420,
+          "y": 1050
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "ctc",
+      "name": "Charlotte Transportation Center",
+      "x": 900,
+      "y": 1100,
+      "lines": ["501", "510", "9", "7", "5", "6"],
+      "terminal": false,
+      "label": {
+        "x": 872,
+        "y": 1030,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "third-street",
+      "name": "3rd St / Convention Center",
+      "x": 840,
+      "y": 1160,
+      "lines": ["501"],
+      "terminal": false,
+      "label": {
+        "x": 860,
+        "y": 1182,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "brooklyn-village",
+      "name": "Brooklyn Village",
+      "x": 780,
+      "y": 1220,
+      "lines": ["501"],
+      "terminal": false,
+      "label": {
+        "x": 800,
+        "y": 1242,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "carson",
+      "name": "Carson",
+      "x": 720,
+      "y": 1280,
+      "lines": ["501"],
+      "terminal": false,
+      "label": {
+        "x": 740,
+        "y": 1302,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bland",
+      "name": "Bland",
+      "x": 660,
+      "y": 1340,
+      "lines": ["501"],
+      "terminal": false,
+      "label": {
+        "x": 680,
+        "y": 1362,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "east-west",
+      "name": "East/West",
+      "x": 600,
+      "y": 1400,
+      "lines": ["501"],
+      "terminal": false,
+      "label": {
+        "x": 620,
+        "y": 1422,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "new-bern",
+      "name": "New Bern",
+      "x": 540,
+      "y": 1460,
+      "lines": ["501"],
+      "terminal": false,
+      "label": {
+        "x": 560,
+        "y": 1482,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "scaleybark",
+      "name": "Scaleybark",
+      "x": 540,
+      "y": 1550,
+      "lines": ["501"],
+      "terminal": false,
+      "label": {
+        "x": 568,
+        "y": 1555,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "woodlawn",
+      "name": "Woodlawn",
+      "x": 540,
+      "y": 1640,
+      "lines": ["501"],
+      "terminal": false,
+      "label": {
+        "x": 568,
+        "y": 1645,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tyvola",
+      "name": "Tyvola",
+      "x": 540,
+      "y": 1730,
+      "lines": ["501"],
+      "terminal": false,
+      "label": {
+        "x": 568,
+        "y": 1735,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "archdale",
+      "name": "Archdale",
+      "x": 540,
+      "y": 1820,
+      "lines": ["501"],
+      "terminal": false,
+      "label": {
+        "x": 568,
+        "y": 1825,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "arrowood",
+      "name": "Arrowood",
+      "x": 540,
+      "y": 1910,
+      "lines": ["501"],
+      "terminal": false,
+      "label": {
+        "x": 568,
+        "y": 1915,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sharon-road-west",
+      "name": "Sharon Road West",
+      "x": 540,
+      "y": 2000,
+      "lines": ["501"],
+      "terminal": false,
+      "label": {
+        "x": 568,
+        "y": 2005,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "i-485",
+      "name": "I-485",
+      "x": 540,
+      "y": 2090,
+      "lines": ["501"],
+      "terminal": true,
+      "label": {
+        "x": 568,
+        "y": 2095,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "7th-street",
+      "name": "7th Street",
+      "x": 960,
+      "y": 1040,
+      "lines": ["501"],
+      "terminal": false,
+      "label": {
+        "x": 980,
+        "y": 1062,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "9th-street",
+      "name": "9th Street",
+      "x": 1022,
+      "y": 978,
+      "lines": ["501"],
+      "terminal": false,
+      "label": {
+        "x": 1042,
+        "y": 1000,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "parkwood",
+      "name": "Parkwood",
+      "x": 1084,
+      "y": 916,
+      "lines": ["501"],
+      "terminal": false,
+      "label": {
+        "x": 1104,
+        "y": 938,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "25th-street",
+      "name": "25th Street",
+      "x": 1146,
+      "y": 854,
+      "lines": ["501"],
+      "terminal": false,
+      "label": {
+        "x": 1166,
+        "y": 876,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "36th-street",
+      "name": "36th Street",
+      "x": 1208,
+      "y": 792,
+      "lines": ["501"],
+      "terminal": false,
+      "label": {
+        "x": 1228,
+        "y": 814,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sugar-creek",
+      "name": "Sugar Creek",
+      "x": 1270,
+      "y": 730,
+      "lines": ["501"],
+      "terminal": false,
+      "label": {
+        "x": 1290,
+        "y": 752,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "old-concord",
+      "name": "Old Concord Road",
+      "x": 1332,
+      "y": 668,
+      "lines": ["501"],
+      "terminal": false,
+      "label": {
+        "x": 1352,
+        "y": 690,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tom-hunter",
+      "name": "Tom Hunter",
+      "x": 1394,
+      "y": 606,
+      "lines": ["501"],
+      "terminal": false,
+      "label": {
+        "x": 1414,
+        "y": 628,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "university-city",
+      "name": "University City Blvd",
+      "x": 1456,
+      "y": 544,
+      "lines": ["501"],
+      "terminal": false,
+      "label": {
+        "x": 1476,
+        "y": 566,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mccullough",
+      "name": "McCullough",
+      "x": 1518,
+      "y": 482,
+      "lines": ["501"],
+      "terminal": false,
+      "label": {
+        "x": 1538,
+        "y": 504,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "jw-clay",
+      "name": "JW Clay",
+      "x": 1580,
+      "y": 420,
+      "lines": ["501"],
+      "terminal": false,
+      "label": {
+        "x": 1600,
+        "y": 442,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "unc-charlotte",
+      "name": "UNC Charlotte",
+      "x": 1642,
+      "y": 358,
+      "lines": ["501"],
+      "terminal": true,
+      "label": {
+        "x": 1662,
+        "y": 380,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "davidson",
+      "name": "Davidson St",
+      "x": 980,
+      "y": 1100,
+      "lines": ["510"],
+      "terminal": false,
+      "label": {
+        "x": 966,
+        "y": 1134,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mcdowell",
+      "name": "McDowell St",
+      "x": 1060,
+      "y": 1100,
+      "lines": ["510"],
+      "terminal": false,
+      "label": {
+        "x": 1060,
+        "y": 1140,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cpcc",
+      "name": "CPCC",
+      "x": 1140,
+      "y": 1100,
+      "lines": ["510"],
+      "terminal": false,
+      "label": {
+        "x": 1140,
+        "y": 1070,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "elizabeth-hawthorne",
+      "name": "Elizabeth & Hawthorne",
+      "x": 1210,
+      "y": 1170,
+      "lines": ["510"],
+      "terminal": false,
+      "label": {
+        "x": 1182,
+        "y": 1175,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hawthorne-5th",
+      "name": "Hawthorne & 5th",
+      "x": 1300,
+      "y": 1170,
+      "lines": ["510"],
+      "terminal": false,
+      "label": {
+        "x": 1300,
+        "y": 1210,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hawthorne-8th",
+      "name": "Hawthorne & 8th",
+      "x": 1360,
+      "y": 1110,
+      "lines": ["510"],
+      "terminal": false,
+      "label": {
+        "x": 1388,
+        "y": 1115,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sunnyside",
+      "name": "Sunnyside",
+      "x": 1420,
+      "y": 1050,
+      "lines": ["510"],
+      "terminal": true,
+      "label": {
+        "x": 1448,
+        "y": 1055,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tryon",
+      "name": "Tryon St",
+      "x": 820,
+      "y": 1100,
+      "lines": ["510"],
+      "terminal": false,
+      "label": {
+        "x": 820,
+        "y": 1125,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mint",
+      "name": "Mint St",
+      "x": 740,
+      "y": 1100,
+      "lines": ["510"],
+      "terminal": false,
+      "label": {
+        "x": 740,
+        "y": 1070,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gateway",
+      "name": "Gateway Station",
+      "x": 660,
+      "y": 1100,
+      "lines": ["510"],
+      "terminal": false,
+      "label": {
+        "x": 660,
+        "y": 1140,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "johnson-wales",
+      "name": "Johnson & Wales",
+      "x": 580,
+      "y": 1100,
+      "lines": ["510"],
+      "terminal": false,
+      "label": {
+        "x": 600,
+        "y": 1070,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "irwin",
+      "name": "Irwin Ave",
+      "x": 500,
+      "y": 1100,
+      "lines": ["510"],
+      "terminal": false,
+      "label": {
+        "x": 500,
+        "y": 1140,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wesley-heights",
+      "name": "Wesley Heights",
+      "x": 440,
+      "y": 1040,
+      "lines": ["510"],
+      "terminal": false,
+      "label": {
+        "x": 412,
+        "y": 1045,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bruns",
+      "name": "Bruns Ave",
+      "x": 440,
+      "y": 960,
+      "lines": ["510"],
+      "terminal": false,
+      "label": {
+        "x": 412,
+        "y": 965,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "jcsu",
+      "name": "Johnson C. Smith University",
+      "x": 440,
+      "y": 880,
+      "lines": ["510"],
+      "terminal": false,
+      "label": {
+        "x": 412,
+        "y": 885,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "french",
+      "name": "French St",
+      "x": 440,
+      "y": 800,
+      "lines": ["510", "7"],
+      "terminal": true,
+      "label": {
+        "x": 468,
+        "y": 805,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "eastway",
+      "name": "Central & Eastway",
+      "x": 1440,
+      "y": 900,
+      "lines": ["9"],
+      "terminal": false,
+      "label": {
+        "x": 1440,
+        "y": 870,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eastland",
+      "name": "Eastland Transit Center",
+      "x": 1580,
+      "y": 900,
+      "lines": ["9"],
+      "terminal": false,
+      "label": {
+        "x": 1580,
+        "y": 940,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "albemarle-lawyers",
+      "name": "Albemarle & Lawyers",
+      "x": 1730,
+      "y": 900,
+      "lines": ["9"],
+      "terminal": true,
+      "label": {
+        "x": 1730,
+        "y": 870,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rosa-parks",
+      "name": "Rosa Parks Place",
+      "x": 440,
+      "y": 620,
+      "lines": ["7"],
+      "terminal": false,
+      "label": {
+        "x": 412,
+        "y": 625,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sunset-beatties-ford",
+      "name": "Beatties Ford & Sunset",
+      "x": 440,
+      "y": 500,
+      "lines": ["7"],
+      "terminal": false,
+      "label": {
+        "x": 412,
+        "y": 505,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "harris-corners",
+      "name": "Harris Corners",
+      "x": 440,
+      "y": 370,
+      "lines": ["7"],
+      "terminal": true,
+      "label": {
+        "x": 412,
+        "y": 375,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "remount",
+      "name": "Wilkinson & Remount",
+      "x": 420,
+      "y": 1280,
+      "lines": ["5"],
+      "terminal": false,
+      "label": {
+        "x": 420,
+        "y": 1320,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "airport",
+      "name": "Charlotte Douglas Airport",
+      "x": 220,
+      "y": 1280,
+      "lines": ["5"],
+      "terminal": true,
+      "label": {
+        "x": 220,
+        "y": 1250,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kings-baxter",
+      "name": "Kings & Baxter",
+      "x": 980,
+      "y": 1230,
+      "lines": ["6"],
+      "terminal": false,
+      "label": {
+        "x": 1008,
+        "y": 1235,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "scott-blythe",
+      "name": "Scott & Blythe",
+      "x": 920,
+      "y": 1330,
+      "lines": ["6"],
+      "terminal": true,
+      "label": {
+        "x": 920,
+        "y": 1370,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "501": [
+      "i-485",
+      "sharon-road-west",
+      "arrowood",
+      "archdale",
+      "tyvola",
+      "woodlawn",
+      "scaleybark",
+      "new-bern",
+      "east-west",
+      "bland",
+      "carson",
+      "brooklyn-village",
+      "third-street",
+      "ctc",
+      "7th-street",
+      "9th-street",
+      "parkwood",
+      "25th-street",
+      "36th-street",
+      "sugar-creek",
+      "old-concord",
+      "tom-hunter",
+      "university-city",
+      "mccullough",
+      "jw-clay",
+      "unc-charlotte"
+    ],
+    "9": ["ctc", "eastway", "eastland", "albemarle-lawyers"],
+    "5": ["ctc", "remount", "airport"],
+    "6": ["ctc", "kings-baxter", "scott-blythe"],
+    "7": ["ctc", "french", "rosa-parks", "sunset-beatties-ford", "harris-corners"],
+    "510": [
+      "french",
+      "jcsu",
+      "bruns",
+      "wesley-heights",
+      "irwin",
+      "johnson-wales",
+      "gateway",
+      "mint",
+      "tryon",
+      "ctc",
+      "davidson",
+      "mcdowell",
+      "cpcc",
+      "elizabeth-hawthorne",
+      "hawthorne-5th",
+      "hawthorne-8th",
+      "sunnyside"
+    ]
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1880,
+      "minY": 240,
+      "maxY": 2160
+    },
+    "minZoom": 0.3,
+    "maxZoom": 30
+  },
+  "geoProjection": {
+    "refLonWest": -80.943,
+    "refLonEast": -80.724,
+    "refXWest": 220,
+    "refXEast": 1730,
+    "refLatNorth": 35.345,
+    "refLatSouth": 35.107,
+    "refYNorth": 370,
+    "refYSouth": 2090
+  },
+  "badges": [
+    {
+      "line": "501",
+      "num": "Blue",
+      "x": 565,
+      "y": 2040,
+      "color": "#005DAA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 1660,
+      "y": 932,
+      "color": "#2E7D32",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 320,
+      "y": 1250,
+      "color": "#7B3F98",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 1012,
+      "y": 1288,
+      "color": "#00857C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 408,
+      "y": 700,
+      "color": "#C0392B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "510",
+      "num": "Gold",
+      "x": 1430,
+      "y": 1140,
+      "color": "#B8860B",
+      "textColor": "#000000"
+    }
+  ],
+  "stationAliases": {
+    "id:00002": "ctc",
+    "id:51000": "ctc",
+    "id:51001": "ctc",
+    "id:place_TRANCT": "ctc",
+    "id:32550": "ctc",
+    "id:36140": "ctc",
+    "id:45037": "ctc",
+    "id:45038": "ctc",
+    "id:45039": "ctc",
+    "id:45040": "ctc",
+    "id:45041": "ctc",
+    "id:45042": "ctc",
+    "id:45043": "ctc",
+    "id:45044": "ctc",
+    "id:45046": "ctc",
+    "id:45047": "ctc",
+    "id:45048": "ctc",
+    "id:45049": "ctc",
+    "id:45051": "ctc",
+    "id:45052": "ctc",
+    "id:45054": "ctc",
+    "id:45055": "ctc",
+    "id:45056": "ctc",
+    "id:45058": "ctc",
+    "id:45059": "ctc",
+    "id:45075": "ctc",
+    "id:45102": "ctc",
+    "id:00003": "third-street",
+    "id:00004": "brooklyn-village",
+    "id:00005": "carson",
+    "id:00006": "bland",
+    "id:00007": "east-west",
+    "id:00008": "new-bern",
+    "id:00009": "scaleybark",
+    "id:60900": "scaleybark",
+    "id:00010": "woodlawn",
+    "id:46010": "woodlawn",
+    "id:00011": "tyvola",
+    "id:46025": "tyvola",
+    "id:00012": "archdale",
+    "id:46035": "archdale",
+    "id:00013": "arrowood",
+    "id:46040": "arrowood",
+    "id:46045": "arrowood",
+    "id:00014": "sharon-road-west",
+    "id:46050": "sharon-road-west",
+    "id:46055": "sharon-road-west",
+    "id:46384": "sharon-road-west",
+    "id:00015": "i-485",
+    "id:46065": "i-485",
+    "id:46070": "i-485",
+    "id:46072": "i-485",
+    "id:00001": "7th-street",
+    "id:00016": "9th-street",
+    "id:00081": "parkwood",
+    "id:00082": "25th-street",
+    "id:00083": "36th-street",
+    "id:60397": "36th-street",
+    "id:60398": "36th-street",
+    "id:00084": "sugar-creek",
+    "id:60280": "sugar-creek",
+    "id:00085": "old-concord",
+    "id:60230": "old-concord",
+    "id:00086": "tom-hunter",
+    "id:00087": "university-city",
+    "id:60310": "university-city",
+    "id:00088": "mccullough",
+    "id:00089": "jw-clay",
+    "id:60130": "jw-clay",
+    "id:place_JWCPNR": "jw-clay",
+    "id:00090": "unc-charlotte",
+    "id:51002": "davidson",
+    "id:51003": "davidson",
+    "id:51004": "mcdowell",
+    "id:51005": "mcdowell",
+    "id:51006": "cpcc",
+    "id:51007": "cpcc",
+    "id:51008": "elizabeth-hawthorne",
+    "id:51009": "elizabeth-hawthorne",
+    "id:51010": "hawthorne-5th",
+    "id:51011": "hawthorne-5th",
+    "id:51012": "hawthorne-8th",
+    "id:51014": "sunnyside",
+    "id:51031": "tryon",
+    "id:51032": "tryon",
+    "id:51030": "mint",
+    "id:51028": "gateway",
+    "id:51026": "johnson-wales",
+    "id:51024": "irwin",
+    "id:51022": "wesley-heights",
+    "id:51020": "bruns",
+    "id:51018": "jcsu",
+    "id:51016": "french",
+    "id:38620": "eastway",
+    "id:45103": "eastland",
+    "id:45106": "eastland",
+    "id:45107": "eastland",
+    "id:05630": "eastland",
+    "id:00285": "albemarle-lawyers",
+    "id:45112": "rosa-parks",
+    "id:24600": "rosa-parks",
+    "id:02940": "sunset-beatties-ford",
+    "id:42655": "sunset-beatties-ford",
+    "id:45293": "sunset-beatties-ford",
+    "id:46412": "harris-corners",
+    "id:46576": "harris-corners",
+    "id:35170": "remount",
+    "id:45409": "remount",
+    "id:23520": "airport",
+    "id:13770": "kings-baxter",
+    "id:25440": "kings-baxter",
+    "id:44630": "kings-baxter",
+    "id:26750": "scott-blythe"
+  },
+  "stationIndex": [
+    {
+      "id": "00082",
+      "schematicId": "25th-street",
+      "name": "25th Street",
+      "lat": 35.241703,
+      "lon": -80.817147,
+      "lines": ["501"],
+      "platformIds": ["00082"],
+      "departureRouteIds": ["501"]
+    },
+    {
+      "id": "36th-street",
+      "schematicId": "36th-street",
+      "name": "36th Street",
+      "lat": 35.249085,
+      "lon": -80.806364,
+      "lines": ["501"],
+      "platformIds": ["00083", "60397", "60398"],
+      "departureRouteIds": ["3", "501"]
+    },
+    {
+      "id": "00003",
+      "schematicId": "third-street",
+      "name": "3rd St / Convention Center",
+      "lat": 35.223631,
+      "lon": -80.843237,
+      "lines": ["501"],
+      "platformIds": ["00003"],
+      "departureRouteIds": ["501"]
+    },
+    {
+      "id": "00001",
+      "schematicId": "7th-street",
+      "name": "7th Street",
+      "lat": 35.227375,
+      "lon": -80.838088,
+      "lines": ["501"],
+      "platformIds": ["00001"],
+      "departureRouteIds": ["501"]
+    },
+    {
+      "id": "00016",
+      "schematicId": "9th-street",
+      "name": "9th Street",
+      "lat": 35.229656,
+      "lon": -80.835022,
+      "lines": ["501"],
+      "platformIds": ["00016"],
+      "departureRouteIds": ["501"]
+    },
+    {
+      "id": "00285",
+      "schematicId": "albemarle-lawyers",
+      "name": "Albemarle & Lawyers",
+      "lat": 35.20398,
+      "lon": -80.724266,
+      "lines": ["9"],
+      "platformIds": ["00285"],
+      "departureRouteIds": ["3", "40x", "46x", "9"]
+    },
+    {
+      "id": "archdale",
+      "schematicId": "archdale",
+      "name": "Archdale",
+      "lat": 35.152897,
+      "lon": -80.877485,
+      "lines": ["501"],
+      "platformIds": ["00012", "46035"],
+      "departureRouteIds": ["501", "57"]
+    },
+    {
+      "id": "arrowood",
+      "schematicId": "arrowood",
+      "name": "Arrowood",
+      "lat": 35.135606,
+      "lon": -80.876364,
+      "lines": ["501"],
+      "platformIds": ["00013", "46040", "46045"],
+      "departureRouteIds": ["24", "501", "56"]
+    },
+    {
+      "id": "sunset-beatties-ford",
+      "schematicId": "sunset-beatties-ford",
+      "name": "Beatties Ford & Sunset",
+      "lat": 35.303841,
+      "lon": -80.85761,
+      "lines": ["7"],
+      "platformIds": ["02940", "42655", "45293"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "00006",
+      "schematicId": "bland",
+      "name": "Bland",
+      "lat": 35.215787,
+      "lon": -80.855346,
+      "lines": ["501"],
+      "platformIds": ["00006"],
+      "departureRouteIds": ["501"]
+    },
+    {
+      "id": "00004",
+      "schematicId": "brooklyn-village",
+      "name": "Brooklyn Village",
+      "lat": 35.221319,
+      "lon": -80.847066,
+      "lines": ["501"],
+      "platformIds": ["00004"],
+      "departureRouteIds": ["501"]
+    },
+    {
+      "id": "51020",
+      "schematicId": "bruns",
+      "name": "Bruns Ave",
+      "lat": 35.240011,
+      "lon": -80.85846,
+      "lines": ["510"],
+      "platformIds": ["51020"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "00005",
+      "schematicId": "carson",
+      "name": "Carson",
+      "lat": 35.218822,
+      "lon": -80.850947,
+      "lines": ["501"],
+      "platformIds": ["00005"],
+      "departureRouteIds": ["501"]
+    },
+    {
+      "id": "38620",
+      "schematicId": "eastway",
+      "name": "Central & Eastway",
+      "lat": 35.215659,
+      "lon": -80.77989,
+      "lines": ["9"],
+      "platformIds": ["38620"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "23520",
+      "schematicId": "airport",
+      "name": "Charlotte Douglas Airport",
+      "lat": 35.221413,
+      "lon": -80.943115,
+      "lines": ["5"],
+      "platformIds": ["23520"],
+      "departureRouteIds": ["5", "60"]
+    },
+    {
+      "id": "place_TRANCT",
+      "schematicId": "ctc",
+      "name": "Charlotte Transportation Center",
+      "lat": 35.224463,
+      "lon": -80.841077,
+      "lines": ["5", "501", "510", "6", "7", "9"],
+      "platformIds": [
+        "00002",
+        "32550",
+        "36140",
+        "45037",
+        "45038",
+        "45039",
+        "45040",
+        "45041",
+        "45042",
+        "45043",
+        "45044",
+        "45046",
+        "45047",
+        "45048",
+        "45049",
+        "45051",
+        "45052",
+        "45054",
+        "45055",
+        "45056",
+        "45058",
+        "45059",
+        "45075",
+        "45102",
+        "51000",
+        "51001"
+      ],
+      "departureRouteIds": [
+        "1",
+        "10",
+        "11",
+        "14",
+        "15",
+        "16",
+        "17",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "26",
+        "27",
+        "34",
+        "35",
+        "4",
+        "40x",
+        "41x",
+        "46x",
+        "48x",
+        "5",
+        "501",
+        "510",
+        "52x",
+        "53x",
+        "6",
+        "61x",
+        "62x",
+        "63x",
+        "64x",
+        "7",
+        "74x",
+        "77x",
+        "8",
+        "85x",
+        "88x",
+        "9"
+      ]
+    },
+    {
+      "id": "cpcc",
+      "schematicId": "cpcc",
+      "name": "CPCC",
+      "lat": 35.217582,
+      "lon": -80.831506,
+      "lines": ["510"],
+      "platformIds": ["51006", "51007"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "davidson",
+      "schematicId": "davidson",
+      "name": "Davidson St",
+      "lat": 35.222706,
+      "lon": -80.837774,
+      "lines": ["510"],
+      "platformIds": ["51002", "51003"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "00007",
+      "schematicId": "east-west",
+      "name": "East/West",
+      "lat": 35.212157,
+      "lon": -80.85905,
+      "lines": ["501"],
+      "platformIds": ["00007"],
+      "departureRouteIds": ["501"]
+    },
+    {
+      "id": "eastland",
+      "schematicId": "eastland",
+      "name": "Eastland Transit Center",
+      "lat": 35.206859,
+      "lon": -80.752641,
+      "lines": ["9"],
+      "platformIds": ["05630", "45103", "45106", "45107"],
+      "departureRouteIds": ["221", "222", "28", "9"]
+    },
+    {
+      "id": "elizabeth-hawthorne",
+      "schematicId": "elizabeth-hawthorne",
+      "name": "Elizabeth & Hawthorne",
+      "lat": 35.213509,
+      "lon": -80.826439,
+      "lines": ["510"],
+      "platformIds": ["51008", "51009"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "51016",
+      "schematicId": "french",
+      "name": "French St",
+      "lat": 35.246023,
+      "lon": -80.856886,
+      "lines": ["510", "7"],
+      "platformIds": ["51016"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "51028",
+      "schematicId": "gateway",
+      "name": "Gateway Station",
+      "lat": 35.231424,
+      "lon": -80.847975,
+      "lines": ["510"],
+      "platformIds": ["51028"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "harris-corners",
+      "schematicId": "harris-corners",
+      "name": "Harris Corners",
+      "lat": 35.345426,
+      "lon": -80.842972,
+      "lines": ["7"],
+      "platformIds": ["46412", "46576"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "hawthorne-5th",
+      "schematicId": "hawthorne-5th",
+      "name": "Hawthorne & 5th",
+      "lat": 35.213852,
+      "lon": -80.824457,
+      "lines": ["510"],
+      "platformIds": ["51010", "51011"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "51012",
+      "schematicId": "hawthorne-8th",
+      "name": "Hawthorne & 8th",
+      "lat": 35.216483,
+      "lon": -80.821265,
+      "lines": ["510"],
+      "platformIds": ["51012"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "i-485",
+      "schematicId": "i-485",
+      "name": "I-485",
+      "lat": 35.107087,
+      "lon": -80.882925,
+      "lines": ["501"],
+      "platformIds": ["00015", "46065", "46070", "46072"],
+      "departureRouteIds": ["12", "42", "501", "58"]
+    },
+    {
+      "id": "51024",
+      "schematicId": "irwin",
+      "name": "Irwin Ave",
+      "lat": 35.235042,
+      "lon": -80.852809,
+      "lines": ["510"],
+      "platformIds": ["51024"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "51026",
+      "schematicId": "johnson-wales",
+      "name": "Johnson & Wales",
+      "lat": 35.233475,
+      "lon": -80.850601,
+      "lines": ["510"],
+      "platformIds": ["51026"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "51018",
+      "schematicId": "jcsu",
+      "name": "Johnson C. Smith University",
+      "lat": 35.243015,
+      "lon": -80.858398,
+      "lines": ["510"],
+      "platformIds": ["51018"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "place_JWCPNR",
+      "schematicId": "jw-clay",
+      "name": "JW Clay",
+      "lat": 35.310185,
+      "lon": -80.745751,
+      "lines": ["501"],
+      "platformIds": ["00089", "60130"],
+      "departureRouteIds": ["22", "29", "501", "59"]
+    },
+    {
+      "id": "kings-baxter",
+      "schematicId": "kings-baxter",
+      "name": "Kings & Baxter",
+      "lat": 35.211645,
+      "lon": -80.835084,
+      "lines": ["6"],
+      "platformIds": ["13770", "25440", "44630"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "00088",
+      "schematicId": "mccullough",
+      "name": "McCullough",
+      "lat": 35.301124,
+      "lon": -80.752875,
+      "lines": ["501"],
+      "platformIds": ["00088"],
+      "departureRouteIds": ["501"]
+    },
+    {
+      "id": "mcdowell",
+      "schematicId": "mcdowell",
+      "name": "McDowell St",
+      "lat": 35.221012,
+      "lon": -80.835823,
+      "lines": ["510"],
+      "platformIds": ["51004", "51005"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "51030",
+      "schematicId": "mint",
+      "name": "Mint St",
+      "lat": 35.22968,
+      "lon": -80.845939,
+      "lines": ["510"],
+      "platformIds": ["51030"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "00008",
+      "schematicId": "new-bern",
+      "name": "New Bern",
+      "lat": 35.199887,
+      "lon": -80.869042,
+      "lines": ["501"],
+      "platformIds": ["00008"],
+      "departureRouteIds": ["501"]
+    },
+    {
+      "id": "old-concord",
+      "schematicId": "old-concord",
+      "name": "Old Concord Road",
+      "lat": 35.259934,
+      "lon": -80.77279,
+      "lines": ["501"],
+      "platformIds": ["00085", "60230"],
+      "departureRouteIds": ["39", "501"]
+    },
+    {
+      "id": "00081",
+      "schematicId": "parkwood",
+      "name": "Parkwood",
+      "lat": 35.236921,
+      "lon": -80.82329,
+      "lines": ["501"],
+      "platformIds": ["00081"],
+      "departureRouteIds": ["501"]
+    },
+    {
+      "id": "rosa-parks",
+      "schematicId": "rosa-parks",
+      "name": "Rosa Parks Place",
+      "lat": 35.273282,
+      "lon": -80.854914,
+      "lines": ["7"],
+      "platformIds": ["24600", "45112"],
+      "departureRouteIds": ["18", "26", "7"]
+    },
+    {
+      "id": "scaleybark",
+      "schematicId": "scaleybark",
+      "name": "Scaleybark",
+      "lat": 35.190842,
+      "lon": -80.875075,
+      "lines": ["501"],
+      "platformIds": ["00009", "60900"],
+      "departureRouteIds": ["12", "2", "30", "501"]
+    },
+    {
+      "id": "26750",
+      "schematicId": "scott-blythe",
+      "name": "Scott & Blythe",
+      "lat": 35.204737,
+      "lon": -80.840921,
+      "lines": ["6"],
+      "platformIds": ["26750"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "sharon-road-west",
+      "schematicId": "sharon-road-west",
+      "name": "Sharon Road West",
+      "lat": 35.119534,
+      "lon": -80.882041,
+      "lines": ["501"],
+      "platformIds": ["00014", "46050", "46055", "46384"],
+      "departureRouteIds": ["43", "501", "55"]
+    },
+    {
+      "id": "sugar-creek",
+      "schematicId": "sugar-creek",
+      "name": "Sugar Creek",
+      "lat": 35.251423,
+      "lon": -80.792853,
+      "lines": ["501"],
+      "platformIds": ["00084", "60280"],
+      "departureRouteIds": ["13", "211", "4", "501"]
+    },
+    {
+      "id": "51014",
+      "schematicId": "sunnyside",
+      "name": "Sunnyside",
+      "lat": 35.219443,
+      "lon": -80.818893,
+      "lines": ["510"],
+      "platformIds": ["51014"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "00086",
+      "schematicId": "tom-hunter",
+      "name": "Tom Hunter",
+      "lat": 35.277951,
+      "lon": -80.766283,
+      "lines": ["501"],
+      "platformIds": ["00086"],
+      "departureRouteIds": ["501"]
+    },
+    {
+      "id": "tryon",
+      "schematicId": "tryon",
+      "name": "Tryon St",
+      "lat": 35.227491,
+      "lon": -80.843287,
+      "lines": ["510"],
+      "platformIds": ["51031", "51032"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "tyvola",
+      "schematicId": "tyvola",
+      "name": "Tyvola",
+      "lat": 35.163049,
+      "lon": -80.877424,
+      "lines": ["501"],
+      "platformIds": ["00011", "46025"],
+      "departureRouteIds": ["501", "60"]
+    },
+    {
+      "id": "00090",
+      "schematicId": "unc-charlotte",
+      "name": "UNC Charlotte",
+      "lat": 35.312136,
+      "lon": -80.733749,
+      "lines": ["501"],
+      "platformIds": ["00090"],
+      "departureRouteIds": ["501"]
+    },
+    {
+      "id": "university-city",
+      "schematicId": "university-city",
+      "name": "University City Blvd",
+      "lat": 35.286787,
+      "lon": -80.760864,
+      "lines": ["501"],
+      "platformIds": ["00087", "60310"],
+      "departureRouteIds": ["50", "501", "54"]
+    },
+    {
+      "id": "51022",
+      "schematicId": "wesley-heights",
+      "name": "Wesley Heights",
+      "lat": 35.237341,
+      "lon": -80.85881,
+      "lines": ["510"],
+      "platformIds": ["51022"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "remount",
+      "schematicId": "remount",
+      "name": "Wilkinson & Remount",
+      "lat": 35.223926,
+      "lon": -80.884353,
+      "lines": ["5"],
+      "platformIds": ["35170", "45409"],
+      "departureRouteIds": ["35", "5"]
+    },
+    {
+      "id": "woodlawn",
+      "schematicId": "woodlawn",
+      "name": "Woodlawn",
+      "lat": 35.175789,
+      "lon": -80.879063,
+      "lines": ["501"],
+      "platformIds": ["00010", "46010"],
+      "departureRouteIds": ["24", "501"]
+    }
+  ]
+}
