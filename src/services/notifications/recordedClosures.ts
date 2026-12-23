@@ -1,17 +1,28 @@
-import type { AgencyManifest, AgencySnapshot } from "~/agencies/types";
-import { manifestClosures, recordedClosureIdentity } from "~/domain/alerts/manifestClosures";
+import type { AgencyManifest, AgencySnapshot, AlertSource } from "~/agencies/types";
+import {
+  agencyDate,
+  isRecordedClosure,
+  manifestClosures,
+  recordedClosureIdentity,
+} from "~/domain/alerts/manifestClosures";
 import { interpretSnapshot } from "~/domain/interpretSnapshot";
 
+/** Whether an agency's closed days push by their date: it records some, or reads a partial source. */
+const pushesClosedDays = (manifest: AgencyManifest, sources: readonly AlertSource[] = []) =>
+  manifest.alertInterpretation?.statedClosures !== undefined ||
+  sources.some((source) => source.coverage === "partial");
+
 /**
- * What push evaluation reads for an agency whose manifest records closures. Their start and end
- * come from the clock, so a failed read still evaluates them, and nothing else pushes from it.
+ * What push evaluation reads for an agency whose closed days push by their date. The clock ends
+ * them, so a failed read is still evaluated, and nothing else pushes from it.
  */
 export function recordedClosureSnapshot(
   manifest: AgencyManifest,
   snapshot: AgencySnapshot | undefined,
   now: number,
+  sources?: readonly AlertSource[],
 ): AgencySnapshot | undefined {
-  if (!manifest.alertInterpretation?.statedClosures) return snapshot;
+  if (!pushesClosedDays(manifest, sources)) return snapshot;
   if (snapshot && (snapshot.freshness === "live" || snapshot.partialRead)) return snapshot;
   const read =
     snapshot ??
@@ -24,14 +35,33 @@ export function recordedClosureSnapshot(
       },
       { agencyId: manifest.id, now, manifest, feedIsStale: true },
     );
+  const recorded = manifest.alertInterpretation?.statedClosures ?? [];
+  const isRecorded = (value: string) => recorded.some(({ date }) => value.startsWith(date));
   return {
     ...read,
     freshness: "stale",
     partialRead: true,
     partialCoverage: undefined,
-    alerts: read.alerts.map((alert) => ({ ...alert, partialSourceOnly: true })),
+    alerts: read.alerts.map((alert) => ({
+      ...alert,
+      partialSourceOnly: true,
+      // A complete source's own notices wait for a read that can push them.
+      incidentIdentity:
+        !alert.partialSourceOnly &&
+        isRecordedClosure(alert) &&
+        !isRecorded(alert.incidentIdentity!.value)
+          ? undefined
+          : alert.incidentIdentity,
+    })),
   };
 }
+
+/** Today at an agency whose closed days push by their date, as the clock alone ends them. */
+export const closedDayClock = (
+  manifest: AgencyManifest,
+  now: number,
+  sources?: readonly AlertSource[],
+) => (pushesClosedDays(manifest, sources) ? agencyDate(now, manifest.timezone) : undefined);
 
 /** The recorded closures whose day is over, as identities the evaluator keys its rows by. */
 export function endedClosureIdentities(manifest: AgencyManifest, now: number) {

@@ -409,6 +409,13 @@ export function fetchAgencyAlerts(
         locale,
         stationIndex: options.stationIndex,
         schematic: options.schematic,
+        closedDays: options.sources.some((source) => source.coverage === "partial")
+          ? {
+              outdatedIds: new Set(
+                successful.flatMap((feed) => (feed.stale ? feed.alerts.map(({ id }) => id) : [])),
+              ),
+            }
+          : undefined,
         // Riders see failed and incomplete reads alike: advisories may be missing.
         feedIsStale: isUnread || readFailed || readIncomplete,
       },

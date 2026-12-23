@@ -393,12 +393,13 @@ function evaluationJob(
                       }),
                     ),
                   ),
-                  // A recorded closure starts and ends by the clock, whatever the sources do.
+                  // A closed day ends by the clock, and a recorded one starts by it, whatever the sources do.
                   Effect.catch((cause) => {
                     const recorded = recordedClosureSnapshot(
                       provider.manifest,
                       undefined,
                       Date.now(),
+                      provider.alerts,
                     );
                     return recorded ? Effect.succeed(recorded) : Effect.fail(cause);
                   }),

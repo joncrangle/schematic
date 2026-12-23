@@ -55,6 +55,43 @@ function snapshotAt(
   );
 }
 
+it("names a closed day by its date in every source that suspends all service on it alone", () => {
+  const oneDay = {
+    agencyWide: true as const,
+    startsAt: at("2027-01-01T05:00:00Z"),
+    endsAt: at("2027-01-02T05:00:00Z"),
+    updatedAt: at("2026-12-20T05:00:00Z"),
+  };
+  const effect = "NO_SERVICE";
+  const alerts: GenericAlert[] = [
+    { ...oneDay, id: "calendar", title: "No Service (1/1/2027)", effect, partialSourceOnly: true },
+    { ...oneDay, id: "feed", title: "Suspended", effect },
+    { ...oneDay, id: "effect-only", title: "Bridge works", effect, partialSourceOnly: true },
+  ];
+  const now = at("2027-01-01T17:00:00Z");
+  const read = interpretSnapshot(
+    {
+      header: { version: "2.0", timestamp: now },
+      tripUpdates: [],
+      vehiclePositions: [],
+      alerts,
+    },
+    {
+      agencyId: "fictional",
+      now,
+      interpretation: dated,
+      timeZone: "America/New_York",
+      closedDays: { outdatedIds: new Set() },
+    },
+  );
+  const day = { namespace: "stated-closure", value: "2027-01-01" };
+  expect(read.alerts.map(({ id, incidentIdentity }) => [id, incidentIdentity])).toEqual([
+    ["calendar", day],
+    ["feed", day],
+    ["effect-only", undefined],
+  ]);
+});
+
 const recordedAgency = { alertInterpretation: recorded, name: "Fictional County Transit" };
 /** The recorded closure's agency with its only page refusing the server. */
 const failing = (now: string) =>
