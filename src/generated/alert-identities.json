@@ -4101,6 +4101,21 @@
       },
       "tripBuckets": 1
     },
+    "valley-transit-walla-walla": {
+      "sourceHash": "657853152f6931dae79d569d742d1cbb4962702f6493520a481a07c858001bbb",
+      "generation": "26cb8576b892d256110238c69b38bfa7b81c1ddfcecdb85cfd7ec3d74fd078b2",
+      "scope": {
+        "hash": "7d4e584f6d2a1be741a8cabc2d760e7431fb39da8504d89a32a68e542a18e6da",
+        "bytes": 2900
+      },
+      "trips": {
+        "0": {
+          "hash": "a1f82d564972e379c6780b00ac4199cc700588b8b2e16abdf760d1439374aa83",
+          "bytes": 1819
+        }
+      },
+      "tripBuckets": 1
+    },
     "vctc-intercity": {
       "sourceHash": "804f5274fea27fa7aabc6717cd69a9484eeb55c1a9dda816a0e5c8683bc5f8f1",
       "generation": "9136f5bcf8c63d0e0039c2caec52cdd8b0ccd5bf587c727261fe64c9daaa20a5",

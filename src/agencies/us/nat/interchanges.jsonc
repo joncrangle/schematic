@@ -6396,6 +6396,23 @@
     ]
   },
   {
+    "id": "flixbus-us-valley-transit-walla-walla-transitcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Walla Walla Valley Transit Center",
+        "feedStopIds": [
+          "d562b80d-2f32-458e-ab33-f23aa05c80c9"
+        ]
+      },
+      {
+        "agencyId": "valley-transit-walla-walla",
+        "stationName": "Transit Center",
+        "stationId": "transit-center"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-vctc-intercity-ucsb",
     "endpoints": [
       {
