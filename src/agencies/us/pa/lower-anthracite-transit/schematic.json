@@ -1,0 +1,601 @@
+{
+  "viewBoxWidth": 1340,
+  "viewBoxHeight": 780,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Mount Carmel",
+      "color": "#953634",
+      "points": [
+        {
+          "x": 940,
+          "y": 680
+        },
+        {
+          "x": 1220,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Shamokin",
+      "color": "#7B2FB1",
+      "points": [
+        {
+          "x": 400,
+          "y": 680
+        },
+        {
+          "x": 940,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Sunbury",
+      "color": "#1153EE",
+      "points": [
+        {
+          "x": 360,
+          "y": 260
+        },
+        {
+          "x": 360,
+          "y": 120
+        },
+        {
+          "x": 520,
+          "y": 120
+        },
+        {
+          "x": 520,
+          "y": 260
+        },
+        {
+          "x": 360,
+          "y": 260
+        },
+        {
+          "x": 360,
+          "y": 380
+        },
+        {
+          "x": 250,
+          "y": 490
+        },
+        {
+          "x": 100,
+          "y": 490
+        },
+        {
+          "x": 100,
+          "y": 380
+        },
+        {
+          "x": 240,
+          "y": 380
+        },
+        {
+          "x": 360,
+          "y": 260
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "market",
+      "name": "4th & Market St.",
+      "x": 360,
+      "y": 260,
+      "lines": ["3"],
+      "label": {
+        "x": 342,
+        "y": 242,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "edison",
+      "name": "Edison & Packer St.",
+      "x": 360,
+      "y": 120,
+      "lines": ["3"],
+      "label": {
+        "x": 340,
+        "y": 98,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "weis-ymca",
+      "name": "Weis / YMCA",
+      "x": 520,
+      "y": 120,
+      "lines": ["3"],
+      "label": {
+        "x": 540,
+        "y": 98,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "packer",
+      "name": "Packer St. & 9th",
+      "x": 520,
+      "y": 260,
+      "lines": ["3"],
+      "label": {
+        "x": 545,
+        "y": 265,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walnut",
+      "name": "Walnut & 2nd St.",
+      "x": 360,
+      "y": 380,
+      "lines": ["3"],
+      "label": {
+        "x": 385,
+        "y": 385,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "monroe",
+      "name": "Monroe Marketplace",
+      "x": 250,
+      "y": 490,
+      "lines": ["3"],
+      "label": {
+        "x": 250,
+        "y": 530,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "susquehanna",
+      "name": "Susquehanna Valley Mall",
+      "x": 100,
+      "y": 490,
+      "lines": ["3"],
+      "label": {
+        "x": 100,
+        "y": 530,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sunbury-walmart",
+      "name": "Sunbury Walmart",
+      "x": 100,
+      "y": 380,
+      "lines": ["3"],
+      "label": {
+        "x": 100,
+        "y": 358,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "weis",
+      "name": "Weis",
+      "x": 400,
+      "y": 680,
+      "lines": ["2"],
+      "label": {
+        "x": 400,
+        "y": 720,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "senior",
+      "name": "Chestnut St. Senior Center",
+      "x": 520,
+      "y": 680,
+      "lines": ["2"],
+      "label": {
+        "x": 520,
+        "y": 658,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "independence",
+      "name": "Independence & 9th",
+      "x": 660,
+      "y": 680,
+      "lines": ["2"],
+      "label": {
+        "x": 660,
+        "y": 720,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ranshaw",
+      "name": "Ranshaw",
+      "x": 800,
+      "y": 680,
+      "lines": ["2"],
+      "label": {
+        "x": 800,
+        "y": 658,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "coal-twp",
+      "name": "Coal Twp Walmart",
+      "x": 940,
+      "y": 680,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 940,
+        "y": 720,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "kulpmont",
+      "name": "Kulpmont",
+      "x": 1010,
+      "y": 610,
+      "lines": ["1"],
+      "label": {
+        "x": 1035,
+        "y": 620,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "marion-heights",
+      "name": "Marion Heights",
+      "x": 1080,
+      "y": 540,
+      "lines": ["1"],
+      "label": {
+        "x": 1105,
+        "y": 550,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "atlas",
+      "name": "Atlas",
+      "x": 1150,
+      "y": 470,
+      "lines": ["1"],
+      "label": {
+        "x": 1175,
+        "y": 480,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mount-carmel",
+      "name": "Mount Carmel High Rise",
+      "x": 1220,
+      "y": 400,
+      "lines": ["1"],
+      "label": {
+        "x": 1220,
+        "y": 372,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["coal-twp", "kulpmont", "marion-heights", "atlas", "mount-carmel"],
+    "2": ["weis", "senior", "independence", "ranshaw", "coal-twp"],
+    "3": [
+      "market",
+      "edison",
+      "weis-ymca",
+      "packer",
+      "walnut",
+      "monroe",
+      "susquehanna",
+      "sunbury-walmart"
+    ]
+  },
+  "stationAliases": {
+    "id:101": "mount-carmel",
+    "id:125": "mount-carmel",
+    "id:120": "mount-carmel",
+    "id:127": "mount-carmel",
+    "id:129": "mount-carmel",
+    "id:126": "atlas",
+    "id:124": "atlas",
+    "id:128": "atlas",
+    "id:105": "atlas",
+    "id:106": "atlas",
+    "id:118": "marion-heights",
+    "id:117": "marion-heights",
+    "id:115": "marion-heights",
+    "id:114": "kulpmont",
+    "id:113": "kulpmont",
+    "id:107": "coal-twp",
+    "id:100": "coal-twp",
+    "id:102": "weis",
+    "id:135": "senior",
+    "id:146": "senior",
+    "id:137": "senior",
+    "id:145": "senior",
+    "id:144": "weis",
+    "id:138": "independence",
+    "id:134": "independence",
+    "id:133": "weis",
+    "id:139": "independence",
+    "id:142": "independence",
+    "id:149": "independence",
+    "id:147": "independence",
+    "id:151": "ranshaw",
+    "id:143": "ranshaw",
+    "id:148": "independence",
+    "id:131": "ranshaw",
+    "id:103": "ranshaw",
+    "id:150": "independence",
+    "id:136": "independence",
+    "id:154": "independence",
+    "id:140": "independence",
+    "id:141": "weis",
+    "id:153": "weis",
+    "id:152": "weis",
+    "id:111": "kulpmont",
+    "id:112": "kulpmont",
+    "id:110": "kulpmont",
+    "id:109": "kulpmont",
+    "id:108": "kulpmont",
+    "id:116": "atlas",
+    "id:104": "mount-carmel",
+    "id:200": "market",
+    "id:201": "edison",
+    "id:207": "walnut",
+    "id:208": "market",
+    "id:209": "market",
+    "id:210": "market",
+    "id:211": "walnut",
+    "id:212": "walnut",
+    "id:213": "walnut",
+    "id:214": "walnut",
+    "id:215": "monroe",
+    "id:216": "susquehanna",
+    "id:217": "sunbury-walmart",
+    "id:121": "mount-carmel",
+    "id:119": "mount-carmel",
+    "id:122": "mount-carmel",
+    "id:123": "mount-carmel",
+    "id:202": "edison",
+    "id:203": "weis-ymca",
+    "id:204": "weis-ymca",
+    "id:205": "packer",
+    "id:206": "market"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 1150,
+      "y": 580,
+      "color": "#953634",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 590,
+      "y": 610,
+      "color": "#7B2FB1",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 200,
+      "y": 250,
+      "color": "#1153EE",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1340,
+      "minY": 0,
+      "maxY": 780
+    },
+    "minZoom": 0.5,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -76.848,
+    "refLonEast": -76.41,
+    "refXWest": 100,
+    "refXEast": 1220,
+    "refLatNorth": 40.871,
+    "refLatSouth": 40.787,
+    "refYNorth": 120,
+    "refYSouth": 680
+  },
+  "stationIndex": [
+    {
+      "id": "market",
+      "schematicId": "market",
+      "name": "4th & Market St.",
+      "lat": 40.861322,
+      "lon": -76.790923,
+      "lines": ["3"],
+      "platformIds": ["200", "206", "208", "209", "210"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "atlas",
+      "schematicId": "atlas",
+      "name": "Atlas",
+      "lat": 40.799853,
+      "lon": -76.427466,
+      "lines": ["1"],
+      "platformIds": ["105", "106", "116", "124", "126", "128"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "senior",
+      "schematicId": "senior",
+      "name": "Chestnut St. Senior Center",
+      "lat": 40.787436,
+      "lon": -76.566683,
+      "lines": ["2"],
+      "platformIds": ["135", "137", "145", "146"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "coal-twp",
+      "schematicId": "coal-twp",
+      "name": "Coal Twp Walmart",
+      "lat": 40.787216,
+      "lon": -76.505733,
+      "lines": ["1", "2"],
+      "platformIds": ["100", "107"],
+      "departureRouteIds": ["1", "2", "3"]
+    },
+    {
+      "id": "edison",
+      "schematicId": "edison",
+      "name": "Edison & Packer St.",
+      "lat": 40.866356,
+      "lon": -76.792578,
+      "lines": ["3"],
+      "platformIds": ["201", "202"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "independence",
+      "schematicId": "independence",
+      "name": "Independence & 9th",
+      "lat": 40.788894,
+      "lon": -76.555744,
+      "lines": ["2"],
+      "platformIds": ["134", "136", "138", "139", "140", "142", "147", "148", "149", "150", "154"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "kulpmont",
+      "schematicId": "kulpmont",
+      "name": "Kulpmont",
+      "lat": 40.78737,
+      "lon": -76.455618,
+      "lines": ["1"],
+      "platformIds": ["108", "109", "110", "111", "112", "113", "114"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "marion-heights",
+      "schematicId": "marion-heights",
+      "name": "Marion Heights",
+      "lat": 40.797167,
+      "lon": -76.466556,
+      "lines": ["1"],
+      "platformIds": ["115", "117", "118"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "215",
+      "schematicId": "monroe",
+      "name": "Monroe Marketplace",
+      "lat": 40.842178,
+      "lon": -76.834475,
+      "lines": ["3"],
+      "platformIds": ["215"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "mount-carmel",
+      "schematicId": "mount-carmel",
+      "name": "Mount Carmel High Rise",
+      "lat": 40.793354,
+      "lon": -76.410628,
+      "lines": ["1"],
+      "platformIds": ["101", "104", "119", "120", "121", "122", "123", "125", "127", "129"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "205",
+      "schematicId": "packer",
+      "name": "Packer St. & 9th",
+      "lat": 40.868139,
+      "lon": -76.781656,
+      "lines": ["3"],
+      "platformIds": ["205"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "ranshaw",
+      "schematicId": "ranshaw",
+      "name": "Ranshaw",
+      "lat": 40.789651,
+      "lon": -76.521091,
+      "lines": ["2"],
+      "platformIds": ["103", "131", "143", "151"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "217",
+      "schematicId": "sunbury-walmart",
+      "name": "Sunbury Walmart",
+      "lat": 40.822819,
+      "lon": -76.846027,
+      "lines": ["3"],
+      "platformIds": ["217"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "216",
+      "schematicId": "susquehanna",
+      "name": "Susquehanna Valley Mall",
+      "lat": 40.825006,
+      "lon": -76.848287,
+      "lines": ["3"],
+      "platformIds": ["216"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "walnut",
+      "schematicId": "walnut",
+      "name": "Walnut & 2nd St.",
+      "lat": 40.860745,
+      "lon": -76.79748,
+      "lines": ["3"],
+      "platformIds": ["207", "211", "212", "213", "214"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "weis",
+      "schematicId": "weis",
+      "name": "Weis",
+      "lat": 40.790421,
+      "lon": -76.561186,
+      "lines": ["2"],
+      "platformIds": ["102", "133", "141", "144", "152", "153"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "weis-ymca",
+      "schematicId": "weis-ymca",
+      "name": "Weis / YMCA",
+      "lat": 40.872867,
+      "lon": -76.783843,
+      "lines": ["3"],
+      "platformIds": ["203", "204"],
+      "departureRouteIds": ["3"]
+    }
+  ]
+}

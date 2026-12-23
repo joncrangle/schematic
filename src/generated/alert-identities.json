@@ -2168,6 +2168,21 @@
       },
       "tripBuckets": 1
     },
+    "lower-anthracite-transit": {
+      "sourceHash": "0903e043ad3a44f38037cc2048c939df709c7ad258daabd26e81ffa1c92beb15",
+      "generation": "f614203ff291f4f14d7ebdd5b74a2eb0a85aabcaefe817be3ae67e8ba4c5a928",
+      "scope": {
+        "hash": "35ab88c0f9cf48fb006bc020c60b96b8bd3e2f9b23b3707589a3d01a9a7ecf5f",
+        "bytes": 1113
+      },
+      "trips": {
+        "0": {
+          "hash": "c5c88ecd58a40bcdd6c13e0b104dc21a5118e4ddcfc2d83012d6179a6e5a156f",
+          "bytes": 726
+        }
+      },
+      "tripBuckets": 1
+    },
     "ltc": {
       "sourceHash": "c7cd5e296fde9bdf86508daad59c4eaa059f9aa9856c0f8531d5f20b628c414b",
       "generation": "d11de7a50695ba3ec144f60c7f1a2402a8ef16cf643a9552449fef2eb40ef5bc",
