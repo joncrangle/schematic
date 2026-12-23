@@ -1,6 +1,63 @@
 {
   "version": 2,
   "agencies": {
+    "arlington-transit": {
+      "sourceHash": "c91bd7eb395b3ad527c02523dd56d599f09a64184591fb7f5450d3c12b77a9ba",
+      "serviceDates": {
+        "from": "20261004",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "0c91959800cf3ff74a8d594a6425548686e19964f591121d9bb9ebca1cc3f893",
+          "bytes": 197742
+        }
+      ],
+      "routes": {
+        "41": [
+          0
+        ],
+        "42": [
+          0
+        ],
+        "43": [
+          0
+        ],
+        "45": [
+          0
+        ],
+        "51": [
+          0
+        ],
+        "52": [
+          0
+        ],
+        "55": [
+          0
+        ],
+        "56": [
+          0
+        ],
+        "72": [
+          0
+        ],
+        "74": [
+          0
+        ],
+        "75": [
+          0
+        ],
+        "77": [
+          0
+        ],
+        "84": [
+          0
+        ],
+        "87": [
+          0
+        ]
+      }
+    },
     "cape-girardeau-transit": {
       "sourceHash": "671392fcb71570db06dee28b2e16aaecbf0f02a64a2109a3148a0f55bb623511",
       "serviceDates": {
