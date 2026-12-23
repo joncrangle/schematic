@@ -2291,6 +2291,21 @@
       },
       "tripBuckets": 2
     },
+    "ojai-trolley": {
+      "sourceHash": "bb70fa48bb07f241ae56267921b75a2e01a7f99e746cc7f0eaca9fafe80d90ab",
+      "generation": "a37986839ca6df1735a9e7a6c8c2952a377bfce651ad4cbe5454516930ebcb61",
+      "scope": {
+        "hash": "22f223a5137768616215d2edbf4490049ca4cca235f330da1c0c329a649e05aa",
+        "bytes": 951
+      },
+      "trips": {
+        "0": {
+          "hash": "a65d7b465b4cc84fbbedc0f2d33d387a3eda86ef6f1446c44d27c96e64787522",
+          "bytes": 697
+        }
+      },
+      "tripBuckets": 1
+    },
     "ontario-northland": {
       "sourceHash": "67187a1e734fccb6568128f48228de0ec77e1d0063129bd660bd64139642389f",
       "generation": "1af0193e4ad53b8210199c654ab94d9afd7c0b135d70f155f835c3a2d585a69d",
