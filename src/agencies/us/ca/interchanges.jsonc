@@ -3679,6 +3679,189 @@
     }
   },
   {
+    "id": "petaluma-transit-smart-sonoma-county-transit-copelandstreettransitmall",
+    "endpoints": [
+      {
+        "agencyId": "petaluma-transit",
+        "stationName": "Copeland Street Transit Mall",
+        "stationId": "transit-mall",
+        "feedStopIds": [
+          "9207111",
+          "9207112",
+          "9207115",
+          "9207142",
+          "9207366"
+        ]
+      },
+      {
+        "agencyId": "smart",
+        "stationName": "Petaluma Downtown",
+        "stationId": "petaluma-downtown"
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "Petaluma Transit Mall",
+        "stationId": "petaluma-mall",
+        "feedStopIds": [
+          "11665846",
+          "11667218",
+          "11670305"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "petaluma-transit": {
+        "dx": 59,
+        "dy": -48,
+        "layout": "vertical"
+      },
+      "sonoma-county-transit": {
+        "dx": 0,
+        "dy": 36
+      },
+      "smart": {
+        "dx": -69,
+        "dy": 28,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "petaluma-transit-smart-sonoma-county-transit-petalumanorth",
+    "endpoints": [
+      {
+        "agencyId": "petaluma-transit",
+        "stationName": "N McDowell Blvd at Youngstown MHP SB",
+        "feedStopIds": [
+          "9206597",
+          "9206658"
+        ]
+      },
+      {
+        "agencyId": "smart",
+        "stationName": "Petaluma North",
+        "stationId": "petaluma-north"
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "McDowell Blvd & Corona Rd",
+        "feedStopIds": [
+          "11667228",
+          "11667986"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "petaluma-transit-sonoma-county-transit-kellerwestern",
+    "endpoints": [
+      {
+        "agencyId": "petaluma-transit",
+        "stationName": "Keller & Western",
+        "stationId": "keller-western"
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "Washington & Petaluma Blvd (Downtown Petaluma)",
+        "feedStopIds": [
+          "11670306",
+          "11670909"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "petaluma-transit-sonoma-county-transit-mariadrmeadowschool",
+    "endpoints": [
+      {
+        "agencyId": "petaluma-transit",
+        "stationName": "Maria Dr & Meadow School",
+        "stationId": "meadow-school"
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "Sonoma Mtn Pkwy & Maria Dr",
+        "feedStopIds": [
+          "11664308",
+          "11665521"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "petaluma-transit-sonoma-county-transit-nmcdowellsouthpoint-bbf7f17ef4f6",
+    "endpoints": [
+      {
+        "agencyId": "petaluma-transit",
+        "stationName": "N McDowell & Southpoint",
+        "stationId": "southpoint"
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "N McDowell Blvd & Southpoint",
+        "feedStopIds": [
+          "11667226",
+          "11667227"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "petaluma-transit-sonoma-county-transit-nmcdowellsouthpoint-bc3d5cd569af",
+    "endpoints": [
+      {
+        "agencyId": "petaluma-transit",
+        "stationName": "N McDowell & Southpoint",
+        "stationId": "southpoint"
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "McDowell Blvd & Southpoint",
+        "feedStopIds": [
+          "11667225",
+          "11667988",
+          "11667989"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "petaluma-transit-sonoma-county-transit-oldredwoodhwynmcdowell",
+    "endpoints": [
+      {
+        "agencyId": "petaluma-transit",
+        "stationName": "Old Redwood Hwy & N McDowell",
+        "stationId": "old-redwood"
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "Old Redwood Hwy & McDowell Blvd",
+        "feedStopIds": [
+          "11664313",
+          "11665515"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "petaluma-transit-sonoma-county-transit-petalumablvdngossage",
+    "endpoints": [
+      {
+        "agencyId": "petaluma-transit",
+        "stationName": "Petaluma Blvd N & Gossage",
+        "stationId": "gossage"
+      },
+      {
+        "agencyId": "sonoma-county-transit",
+        "stationName": "Petaluma Blvd & Gossage Ave",
+        "feedStopIds": [
+          "11670310",
+          "11670904"
+        ]
+      }
+    ]
+  },
+  {
     "id": "redding-area-bus-authority-tehama-trax-andersonwalmart",
     "endpoints": [
       {
@@ -4363,53 +4546,6 @@
         "dy": 0
       }
     }
-  },
-  {
-    "id": "smart-sonoma-county-transit-petalumadowntown",
-    "endpoints": [
-      {
-        "agencyId": "smart",
-        "stationName": "Petaluma Downtown",
-        "stationId": "petaluma-downtown"
-      },
-      {
-        "agencyId": "sonoma-county-transit",
-        "stationName": "Petaluma Transit Mall",
-        "stationId": "petaluma-mall",
-        "feedStopIds": [
-          "11665846",
-          "11667218"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "sonoma-county-transit": {
-        "dx": -59.35,
-        "dy": 28
-      },
-      "smart": {
-        "dx": 49.65,
-        "dy": -28
-      }
-    }
-  },
-  {
-    "id": "smart-sonoma-county-transit-petalumanorth",
-    "endpoints": [
-      {
-        "agencyId": "smart",
-        "stationName": "Petaluma North",
-        "stationId": "petaluma-north"
-      },
-      {
-        "agencyId": "sonoma-county-transit",
-        "stationName": "N McDowell Blvd & Corona Rd",
-        "feedStopIds": [
-          "11667228",
-          "11667986"
-        ]
-      }
-    ]
   },
   {
     "id": "smart-sonoma-county-transit-rohnertpark",

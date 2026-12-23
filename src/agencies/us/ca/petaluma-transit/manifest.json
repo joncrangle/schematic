@@ -1,0 +1,152 @@
+{
+  "id": "petaluma-transit",
+  "name": "Petaluma Transit",
+  "shortName": "Petaluma",
+  "serviceArea": "Petaluma, California",
+  "brandColor": "#1F5C8B",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 38.215,
+      "maxLat": 38.279,
+      "minLon": -122.672,
+      "maxLon": -122.58
+    }
+  ],
+  "focus": {
+    "lat": 38.236376,
+    "lon": -122.636063
+  },
+  "cityPresets": [
+    {
+      "name": "Copeland Street Transit Mall",
+      "lat": 38.236376,
+      "lon": -122.636063
+    },
+    {
+      "name": "Washington Square",
+      "lat": 38.248182,
+      "lon": -122.621766
+    }
+  ],
+  "popularSurfaceRoutes": ["2", "3", "33", "11", "24", "10"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Petaluma Transit, data via GMV Syncromatics",
+    "url": "https://petalumatransit.com/",
+    "license": "Served by GMV Syncromatics for Petaluma Transit. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Petaluma Transit GTFS",
+        "url": "https://petaluma.syncromatics.com/gtfs.zip",
+        "cacheFileName": "petaluma-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F5C8B",
+    "defaultTextColor": "#FFFFFF",
+    "routeIdField": "short_name"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://petaluma.syncromatics.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 15
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://petaluma.syncromatics.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 15,
+        "stopSequenceZero": "published"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://petaluma.syncromatics.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["2", "3", "33", "10", "11", "24"],
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "separateServices": ["Access by LumaGo"],
+    "rules": [
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike|detour\\w*)\\b)(?![\\s\\S]*\\bno service\\b(?! (?:will operate )?on (?:thanksgiving|christmas|new year['’]?s)))[\\s\\S]*"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?|shuttles?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno ((petaluma|transit|fixed-route|bus) ){0,3}services?\\b",
+            "\\bwill not (be )?(run(ning)?|operat(e|ing))\\b(?! (via|on (\\w+ ){0,3}(street|st|avenue|ave|road|rd|drive|dr)\\b))"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|reduced (holiday )?(schedule|service)|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

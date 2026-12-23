@@ -2735,6 +2735,17 @@
       },
       "tripBuckets": 2
     },
+    "petaluma-transit": {
+      "sourceHash": "ce132f9bb5d2e914007c0e54e492262688eeb29d7436e955a6268061edc097eb",
+      "generation": "4fbccf05d733e92af75f2fe08d28e3996f4afdaba8fd9d61455724b2a0b479e2",
+      "trips": {
+        "0": {
+          "hash": "07acaf1f9f3eabe9b2f49775ff5acdc69240ad940fe3f13910a1960c9aa4e1f0",
+          "bytes": 29921
+        }
+      },
+      "tripBuckets": 1
+    },
     "philomath-connection": {
       "sourceHash": "03bfb4fcf4935543918c07653686cf535dcba9abbbc9d5689367f2b96384b01c",
       "generation": "07776771ace7a0ca1271013449969f866625eeee4a42a2cb587123a2a00f7ae0",
