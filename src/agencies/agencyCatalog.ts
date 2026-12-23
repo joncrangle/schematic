@@ -480,6 +480,8 @@ import vailManifestRaw from "./us/co/vail/manifest.json";
 import vailSchematicRaw from "./us/co/vail/schematic.json";
 import breckFreeRideManifestRaw from "./us/co/breck-free-ride/manifest.json";
 import breckFreeRideSchematicRaw from "./us/co/breck-free-ride/schematic.json";
+import pigeonForgeManifestRaw from "./us/tn/pigeon-forge-mass-transit/manifest.json";
+import pigeonForgeSchematicRaw from "./us/tn/pigeon-forge-mass-transit/schematic.json";
 import knoxvilleAreaTransitManifestRaw from "./us/tn/knoxville-area-transit/manifest.json";
 import knoxvilleAreaTransitSchematicRaw from "./us/tn/knoxville-area-transit/schematic.json";
 import connectTransitManifestRaw from "./us/il/connect-transit/manifest.json";
@@ -968,6 +970,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(highPointTransitManifestRaw, highPointTransitSchematicRaw),
   lazyDefinition(vailManifestRaw, vailSchematicRaw),
   lazyDefinition(breckFreeRideManifestRaw, breckFreeRideSchematicRaw),
+  lazyDefinition(pigeonForgeManifestRaw, pigeonForgeSchematicRaw),
   lazyDefinition(riderTransitManifestRaw, riderTransitSchematicRaw),
   lazyDefinition(frederickTransitManifestRaw, frederickTransitSchematicRaw),
   lazyDefinition(winstonSalemTransitManifestRaw, winstonSalemTransitSchematicRaw),

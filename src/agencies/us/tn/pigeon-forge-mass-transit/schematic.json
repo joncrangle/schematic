@@ -1,0 +1,605 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 980,
+  "lines": [
+    {
+      "id": "16",
+      "name": "Route D",
+      "color": "#A4D8F8",
+      "points": [
+        {
+          "x": 900,
+          "y": 640
+        },
+        {
+          "x": 900,
+          "y": 480
+        },
+        {
+          "x": 760,
+          "y": 340
+        },
+        {
+          "x": 600,
+          "y": 340
+        },
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 740,
+          "y": 640
+        },
+        {
+          "x": 900,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Wears Valley",
+      "color": "#FFAA00",
+      "points": [
+        {
+          "x": 900,
+          "y": 640
+        },
+        {
+          "x": 900,
+          "y": 480
+        },
+        {
+          "x": 760,
+          "y": 340
+        },
+        {
+          "x": 460,
+          "y": 340
+        },
+        {
+          "x": 340,
+          "y": 460
+        },
+        {
+          "x": 160,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "North Parkway",
+      "color": "#C500FF",
+      "points": [
+        {
+          "x": 900,
+          "y": 640
+        },
+        {
+          "x": 600,
+          "y": 340
+        },
+        {
+          "x": 600,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "South Parkway",
+      "color": "#734C00",
+      "points": [
+        {
+          "x": 900,
+          "y": 640
+        },
+        {
+          "x": 760,
+          "y": 640
+        },
+        {
+          "x": 760,
+          "y": 720
+        },
+        {
+          "x": 840,
+          "y": 800
+        },
+        {
+          "x": 940,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Gatlinburg Welcome Center",
+      "color": "#4CE600",
+      "points": [
+        {
+          "x": 900,
+          "y": 640
+        },
+        {
+          "x": 1060,
+          "y": 800
+        },
+        {
+          "x": 1060,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Dollywood",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 900,
+          "y": 640
+        },
+        {
+          "x": 1140,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Dollywood's Splash Country",
+      "color": "#00C5FF",
+      "points": [
+        {
+          "x": 900,
+          "y": 640
+        },
+        {
+          "x": 1100,
+          "y": 440
+        },
+        {
+          "x": 1160,
+          "y": 440
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-station",
+      "name": "Transit Station",
+      "x": 900,
+      "y": 640,
+      "lines": ["2", "5", "6", "7", "8", "9", "16"],
+      "label": {
+        "x": 874,
+        "y": 682,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "the-island",
+      "name": "The Island",
+      "x": 740,
+      "y": 480,
+      "lines": ["2"],
+      "label": {
+        "x": 716,
+        "y": 492,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "christmas-place",
+      "name": "Christmas Place",
+      "x": 600,
+      "y": 340,
+      "lines": ["2", "5", "16"],
+      "label": {
+        "x": 576,
+        "y": 318,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "tanger",
+      "name": "Tanger Five Oaks",
+      "x": 600,
+      "y": 220,
+      "lines": ["2"],
+      "label": {
+        "x": 576,
+        "y": 226,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "governors-crossing",
+      "name": "Governor's Crossing",
+      "x": 600,
+      "y": 100,
+      "lines": ["2"],
+      "terminal": true,
+      "label": {
+        "x": 576,
+        "y": 106,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cherokee-lodge",
+      "name": "Cherokee Lodge",
+      "x": 900,
+      "y": 520,
+      "lines": ["5", "16"],
+      "label": {
+        "x": 874,
+        "y": 500,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mountain-mile",
+      "name": "Mountain Mile Mall",
+      "x": 760,
+      "y": 340,
+      "lines": ["5"],
+      "label": {
+        "x": 760,
+        "y": 310,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "community-center",
+      "name": "Community Center",
+      "x": 460,
+      "y": 340,
+      "lines": ["5"],
+      "label": {
+        "x": 474,
+        "y": 378,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wears-valley",
+      "name": "Wears Valley",
+      "x": 220,
+      "y": 460,
+      "lines": ["5"],
+      "terminal": true,
+      "label": {
+        "x": 220,
+        "y": 430,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "leconte-center",
+      "name": "LeConte Center",
+      "x": 760,
+      "y": 640,
+      "lines": ["16", "9"],
+      "label": {
+        "x": 736,
+        "y": 682,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "gateway-rv",
+      "name": "Gateway RV",
+      "x": 940,
+      "y": 800,
+      "lines": ["9"],
+      "terminal": true,
+      "label": {
+        "x": 940,
+        "y": 836,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gatlinburg",
+      "name": "Gatlinburg Welcome Center",
+      "x": 1060,
+      "y": 900,
+      "lines": ["8"],
+      "terminal": true,
+      "label": {
+        "x": 1034,
+        "y": 906,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dollywood",
+      "name": "Dollywood",
+      "x": 1140,
+      "y": 640,
+      "lines": ["6"],
+      "terminal": true,
+      "label": {
+        "x": 1166,
+        "y": 646,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "splash-country",
+      "name": "Splash Country",
+      "x": 1160,
+      "y": 440,
+      "lines": ["7"],
+      "terminal": true,
+      "label": {
+        "x": 1186,
+        "y": 446,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "2": ["transit-station", "the-island", "christmas-place", "tanger", "governors-crossing"],
+    "5": [
+      "transit-station",
+      "cherokee-lodge",
+      "mountain-mile",
+      "christmas-place",
+      "community-center",
+      "wears-valley"
+    ],
+    "16": ["transit-station", "cherokee-lodge", "christmas-place", "leconte-center"],
+    "9": ["transit-station", "leconte-center", "gateway-rv"],
+    "8": ["transit-station", "gatlinburg"],
+    "6": ["transit-station", "dollywood"],
+    "7": ["transit-station", "splash-country"]
+  },
+  "stationAliases": {
+    "id:185": "transit-station",
+    "id:169": "the-island",
+    "id:55": "christmas-place",
+    "id:176": "tanger",
+    "id:38": "governors-crossing",
+    "id:42": "governors-crossing",
+    "id:178": "governors-crossing",
+    "id:76": "cherokee-lodge",
+    "id:170": "mountain-mile",
+    "id:123": "community-center",
+    "id:124": "community-center",
+    "id:137": "wears-valley",
+    "id:163": "wears-valley",
+    "id:78": "leconte-center",
+    "id:93": "gateway-rv",
+    "id:95": "gateway-rv",
+    "id:158": "gateway-rv",
+    "id:98": "gatlinburg",
+    "id:72": "dollywood",
+    "id:165": "splash-country"
+  },
+  "badges": [
+    {
+      "line": "16",
+      "num": "16",
+      "x": 634,
+      "y": 440,
+      "color": "#A4D8F8",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 320,
+      "y": 374,
+      "color": "#FFAA00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 634,
+      "y": 160,
+      "color": "#C500FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 794,
+      "y": 744,
+      "color": "#734C00",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 1094,
+      "y": 850,
+      "color": "#4CE600",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 1060,
+      "y": 674,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 1010,
+      "y": 490,
+      "color": "#00C5FF",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 120,
+      "maxX": 1320,
+      "minY": 60,
+      "maxY": 960
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -83.634,
+    "refLonEast": -83.522,
+    "refXWest": 220,
+    "refXEast": 1140,
+    "refLatNorth": 35.838,
+    "refLatSouth": 35.733,
+    "refYNorth": 100,
+    "refYSouth": 900
+  },
+  "stationIndex": [
+    {
+      "id": "76",
+      "schematicId": "cherokee-lodge",
+      "name": "Cherokee Lodge",
+      "lat": 35.790692,
+      "lon": -83.550944,
+      "lines": ["16", "5"],
+      "platformIds": ["76"],
+      "departureRouteIds": ["16", "5"]
+    },
+    {
+      "id": "55",
+      "schematicId": "christmas-place",
+      "name": "Christmas Place",
+      "lat": 35.810364,
+      "lon": -83.578169,
+      "lines": ["16", "2", "5"],
+      "platformIds": ["55"],
+      "departureRouteIds": ["16", "2", "5"]
+    },
+    {
+      "id": "community-center",
+      "schematicId": "community-center",
+      "name": "Community Center",
+      "lat": 35.806209,
+      "lon": -83.5811,
+      "lines": ["5"],
+      "platformIds": ["123", "124"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "72",
+      "schematicId": "dollywood",
+      "name": "Dollywood",
+      "lat": 35.795568,
+      "lon": -83.535195,
+      "lines": ["6"],
+      "platformIds": ["72"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "gateway-rv",
+      "schematicId": "gateway-rv",
+      "name": "Gateway RV",
+      "lat": 35.772049,
+      "lon": -83.546068,
+      "lines": ["9"],
+      "platformIds": ["158", "93", "95"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "98",
+      "schematicId": "gatlinburg",
+      "name": "Gatlinburg Welcome Center",
+      "lat": 35.733184,
+      "lon": -83.521932,
+      "lines": ["8"],
+      "platformIds": ["98"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "governors-crossing",
+      "schematicId": "governors-crossing",
+      "name": "Governor's Crossing",
+      "lat": 35.83831,
+      "lon": -83.563671,
+      "lines": ["2"],
+      "platformIds": ["178", "38", "42"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "78",
+      "schematicId": "leconte-center",
+      "name": "LeConte Center",
+      "lat": 35.79659,
+      "lon": -83.560916,
+      "lines": ["16", "9"],
+      "platformIds": ["78"],
+      "departureRouteIds": ["16", "9"]
+    },
+    {
+      "id": "170",
+      "schematicId": "mountain-mile",
+      "name": "Mountain Mile Mall",
+      "lat": 35.804679,
+      "lon": -83.567677,
+      "lines": ["5"],
+      "platformIds": ["170"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "165",
+      "schematicId": "splash-country",
+      "name": "Splash Country",
+      "lat": 35.808659,
+      "lon": -83.534949,
+      "lines": ["7"],
+      "platformIds": ["165"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "176",
+      "schematicId": "tanger",
+      "name": "Tanger Five Oaks",
+      "lat": 35.832518,
+      "lon": -83.5729,
+      "lines": ["2"],
+      "platformIds": ["176"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "169",
+      "schematicId": "the-island",
+      "name": "The Island",
+      "lat": 35.802848,
+      "lon": -83.570632,
+      "lines": ["2"],
+      "platformIds": ["169"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "185",
+      "schematicId": "transit-station",
+      "name": "Transit Station",
+      "lat": 35.787504,
+      "lon": -83.550415,
+      "lines": ["16", "2", "5", "6", "7", "8", "9"],
+      "platformIds": ["185"],
+      "departureRouteIds": ["16", "2", "5", "6", "7", "8", "9"]
+    },
+    {
+      "id": "wears-valley",
+      "schematicId": "wears-valley",
+      "name": "Wears Valley",
+      "lat": 35.789554,
+      "lon": -83.612501,
+      "lines": ["5"],
+      "platformIds": ["137", "163"],
+      "departureRouteIds": ["5"]
+    }
+  ]
+}
