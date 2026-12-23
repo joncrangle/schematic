@@ -203,7 +203,12 @@ that near when any call in its update, or under `drop` its first scheduled
 departure, is past or at most 30 minutes ahead. With neither time to read, it
 counts as near.
 
-The vehicle needs a route, from the feed or from `tripDirectionSource: "static"`.
+A trip that starts within those 30 minutes is also tracked when its update names a
+vehicle with a current fix, even if the fix names another trip or none. A bus
+finishing one trip is how its next departure from the hub gets there, and an
+on-time prediction for it matches the timetable.
+
+Otherwise the vehicle needs a route, from the feed or from `tripDirectionSource: "static"`.
 When the vehicle feed is unavailable, stale, or undeclared, its trips count as
 untracked: trips repeating the timetable drop and those with live evidence stay.
 

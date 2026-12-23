@@ -50,6 +50,19 @@ export function trackedTripIds(
   );
 }
 
+/** The vehicles with a current fix, whichever trip each one is working. */
+export function trackedVehicleIds(
+  vehicles: readonly LiveVehiclePosition[],
+  now: number,
+  maxAgeMs: number,
+): ReadonlySet<string> {
+  return new Set(
+    vehicles.flatMap(({ vehicleId, timestamp }) =>
+      vehicleId && now - timestamp <= maxAgeMs ? [vehicleId] : [],
+    ),
+  );
+}
+
 /** The stop sequence each trip's newest current fix states; a trip with none states nothing. */
 export function vehicleStopSequences(
   vehicles: readonly LiveVehiclePosition[],

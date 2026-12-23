@@ -70,6 +70,7 @@ import { cancelledTripsSources, dropCancelledTrips, fetchCancelledTripIds } from
 import {
   dropsScheduleOnlyPredictions,
   fetchTrackedTripIds,
+  trackedVehicleIds,
   keepsSkippedOrigin,
   trackedFixMaxAgeMs,
   vehicleStopSequences,
@@ -776,6 +777,19 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                         ? trackedTrips.pipe(Effect.map((read) => read.tripIds))
                         : Effect.succeed(undefined),
                     ),
+                    Effect.bind("trackedVehicles", () =>
+                      dropsScheduleOnlyPredictions(tripFeed)
+                        ? trackedTrips.pipe(
+                            Effect.map((read) =>
+                              trackedVehicleIds(
+                                read.vehicles,
+                                now(),
+                                trackedFixMaxAgeMs(tripFeeds),
+                              ),
+                            ),
+                          )
+                        : Effect.succeed(undefined),
+                    ),
                     Effect.bind("vehicleSequences", () =>
                       keepsSkippedOrigin(tripFeed)
                         ? trackedTrips.pipe(
@@ -790,10 +804,17 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                         : Effect.succeed(undefined),
                     ),
                     Effect.flatMap(
-                      ({ tripRoutes, staticTripIds, trackedTripIds, vehicleSequences }) =>
+                      ({
+                        tripRoutes,
+                        staticTripIds,
+                        trackedTripIds,
+                        trackedVehicles,
+                        vehicleSequences,
+                      }) =>
                         prepareScheduledPredictions(bytes, {
                           ...tripFeed,
                           trackedTripIds,
+                          trackedVehicleIds: trackedVehicles,
                           vehicleStopSequences: vehicleSequences,
                           readAt: now(),
                           stopLocations: tripFeed.completeTripUpdates
