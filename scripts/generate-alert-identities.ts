@@ -30,6 +30,7 @@ export function alertIdentityNeeds(
         (feed) =>
           feed.kind === "bustime" ||
           feed.kind === "tripspark" ||
+          feed.kind === "infoweb" ||
           ((feed.kind === "vehicle_positions" ||
             feed.kind === "trip_updates" ||
             feed.kind === "etaspot") &&
@@ -43,7 +44,8 @@ export function alertIdentityNeeds(
           source.type === "json" &&
           (source.parser === "i3-service-status" ||
             source.parser === "infopoint-public-messages" ||
-            source.parser === "connexionz-service-alerts"),
+            source.parser === "connexionz-service-alerts" ||
+            source.parser === "infoweb-notices"),
       ) ||
       (alerts.length > 0 && shared),
     // The JSON mapping resolves trips only to scope a shared feed.

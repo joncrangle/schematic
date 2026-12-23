@@ -301,6 +301,8 @@ export const RealtimeFeedKindSchema = Schema.Union([
   Schema.Literal("connexionz"),
   Schema.Literal("connexionz_boards"),
   Schema.Literal("tripspark"),
+  /** Per-stop boards of a TripSpark (Trapeze) InfoWeb trip planner, joined to published schedules. */
+  Schema.Literal("infoweb"),
   Schema.Literal("fleet_integrations"),
   /** Per-terminal ferry sailing boards keyed by operator terminal codes. */
   Schema.Literal("ferry_sailing_boards"),
@@ -387,6 +389,7 @@ export const JsonAlertParserSchema = Schema.Union([
   Schema.Literal("jsonapi-transit-notices"),
   Schema.Literal("infopoint-public-messages"),
   Schema.Literal("connexionz-service-alerts"),
+  Schema.Literal("infoweb-notices"),
   Schema.Literal("wordpress-service-changes"),
 ]);
 export type JsonAlertParser = Schema.Schema.Type<typeof JsonAlertParserSchema>;
@@ -702,6 +705,8 @@ export const AlertSourceSchema = Schema.Union([
     ...authoritativeField,
     /** The Connexionz project (operator) whose notices this source reads. */
     projectTag: Schema.optional(Schema.Int),
+    /** InfoWeb stops whose boards together list every line, for a planner with no notice list. */
+    boardStopIds: Schema.optional(NonEmptyStringArraySchema),
     /** Station aliases read from notice headlines, keyed by feed stop ID. */
     stopNames: Schema.optional(Schema.Record(NonBlankStringSchema, NonEmptyStringArraySchema)),
     sessionTokenArgument: Schema.optional(
@@ -741,6 +746,9 @@ export const AlertSourceSchema = Schema.Union([
           path: ["projectTag"],
           issue: "is required by, and only valid for, connexionz-service-alerts",
         };
+      }
+      if (source.boardStopIds !== undefined && source.parser !== "infoweb-notices") {
+        return { path: ["boardStopIds"], issue: "requires infoweb-notices" };
       }
       if (source.stopNames !== undefined && source.parser !== "cms-collapsible-notices") {
         return { path: ["stopNames"], issue: "requires cms-collapsible-notices" };
@@ -1387,6 +1395,19 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     sessionTokenArgument: Schema.optional(
       Schema.Int.check(Schema.isBetween({ minimum: 0, maximum: 8 })),
     ),
+  }),
+  Schema.Struct({
+    ...realtimeFeedCommonFields,
+    ...unsupportedAcceptField,
+    kind: Schema.Literal("infoweb"),
+    format: Schema.Literal("json"),
+    /** Zone of the planner's times, which are seconds of the local day. */
+    timeZone: TimeZoneSchema,
+    /**
+     * Static stop id to planner stop id, for a planner that numbers its stops another way. Only
+     * listed stops have a board.
+     */
+    stopIds: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,
