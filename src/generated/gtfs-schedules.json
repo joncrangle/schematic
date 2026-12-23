@@ -2170,6 +2170,42 @@
         ]
       }
     },
+    "manteca-transit": {
+      "sourceHash": "03c4c29985d9783db1f1b1ef2534dc69377bfad19343b9211cf8bd144146bb8b",
+      "serviceDates": {
+        "from": "20261001",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "e0f9486c37fe3f9ec6f679b3572ef7d53a4fb46ab8ac00bc6d9cfeee18018f78",
+          "bytes": 20851
+        }
+      ],
+      "routes": {
+        "6": [
+          0
+        ],
+        "7": [
+          0
+        ],
+        "8": [
+          0
+        ],
+        "10": [
+          0
+        ],
+        "11": [
+          0
+        ],
+        "74396": [
+          0
+        ],
+        "74397": [
+          0
+        ]
+      }
+    },
     "mcat": {
       "sourceHash": "72f3bc826dafdb33b1587ab75652aafca95fa619f27aa9354196edae8b24153e",
       "serviceDates": {
