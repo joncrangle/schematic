@@ -1,0 +1,319 @@
+{
+  "viewBoxWidth": 1280,
+  "viewBoxHeight": 760,
+  "lines": [
+    {
+      "id": "A",
+      "name": "Trolley Route A",
+      "color": "#C72230",
+      "points": [
+        {
+          "x": 900,
+          "y": 400
+        },
+        {
+          "x": 720,
+          "y": 400
+        },
+        {
+          "x": 580,
+          "y": 400
+        },
+        {
+          "x": 400,
+          "y": 400
+        },
+        {
+          "x": 220,
+          "y": 580
+        },
+        {
+          "x": 340,
+          "y": 580
+        },
+        {
+          "x": 400,
+          "y": 520
+        },
+        {
+          "x": 400,
+          "y": 400
+        },
+        {
+          "x": 520,
+          "y": 280
+        },
+        {
+          "x": 600,
+          "y": 280
+        },
+        {
+          "x": 720,
+          "y": 400
+        },
+        {
+          "x": 900,
+          "y": 400
+        },
+        {
+          "x": 1000,
+          "y": 300
+        },
+        {
+          "x": 1120,
+          "y": 300
+        },
+        {
+          "x": 1120,
+          "y": 340
+        },
+        {
+          "x": 1060,
+          "y": 400
+        },
+        {
+          "x": 900,
+          "y": 400
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "arcade-plaza",
+      "name": "Arcade Plaza",
+      "x": 900,
+      "y": 400,
+      "lines": ["A"],
+      "label": {
+        "x": 900,
+        "y": 440,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "y-memorial-vons",
+      "name": "Y Memorial Garden / Vons",
+      "x": 720,
+      "y": 400,
+      "lines": ["A"],
+      "label": {
+        "x": 720,
+        "y": 440,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hospital",
+      "name": "Ojai Hospital",
+      "x": 580,
+      "y": 400,
+      "lines": ["A"],
+      "label": {
+        "x": 580,
+        "y": 440,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "meiners-oaks",
+      "name": "Meiners Oaks",
+      "x": 400,
+      "y": 400,
+      "lines": ["A"],
+      "label": {
+        "x": 376,
+        "y": 388,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "woodland-hwy-33",
+      "name": "Woodland & Hwy 33",
+      "x": 220,
+      "y": 580,
+      "lines": ["A"],
+      "label": {
+        "x": 220,
+        "y": 620,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "red-horse-plaza",
+      "name": "Red Horse Plaza",
+      "x": 340,
+      "y": 580,
+      "lines": ["A"],
+      "label": {
+        "x": 360,
+        "y": 620,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nordhoff-high-school",
+      "name": "Nordhoff High School",
+      "x": 600,
+      "y": 280,
+      "lines": ["A"],
+      "label": {
+        "x": 600,
+        "y": 250,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "grand-gridley",
+      "name": "Grand & Gridley",
+      "x": 1120,
+      "y": 300,
+      "lines": ["A"],
+      "label": {
+        "x": 1120,
+        "y": 268,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "A": [
+      "arcade-plaza",
+      "y-memorial-vons",
+      "hospital",
+      "meiners-oaks",
+      "woodland-hwy-33",
+      "red-horse-plaza",
+      "nordhoff-high-school",
+      "grand-gridley"
+    ]
+  },
+  "stationAliases": {
+    "id:3679162": "arcade-plaza",
+    "id:3676533": "arcade-plaza",
+    "id:3679134": "y-memorial-vons",
+    "id:3679159": "y-memorial-vons",
+    "id:3679135": "hospital",
+    "id:3679139": "meiners-oaks",
+    "id:3679151": "meiners-oaks",
+    "id:3679154": "meiners-oaks",
+    "id:3679146": "woodland-hwy-33",
+    "id:3679147": "woodland-hwy-33",
+    "id:3677838": "red-horse-plaza",
+    "id:3679158": "nordhoff-high-school",
+    "id:3679167": "grand-gridley",
+    "id:3679168": "grand-gridley"
+  },
+  "badges": [
+    {
+      "line": "A",
+      "num": "A",
+      "x": 300,
+      "y": 470,
+      "color": "#C72230",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 80,
+      "maxX": 1240,
+      "minY": 200,
+      "maxY": 660
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -119.294,
+    "refLonEast": -119.229,
+    "refXWest": 220,
+    "refXEast": 1120,
+    "refLatNorth": 34.454,
+    "refLatSouth": 34.422,
+    "refYNorth": 280,
+    "refYSouth": 580
+  },
+  "stationIndex": [
+    {
+      "id": "arcade-plaza",
+      "schematicId": "arcade-plaza",
+      "name": "Arcade Plaza",
+      "lat": 34.447976,
+      "lon": -119.243865,
+      "lines": ["A"],
+      "platformIds": ["3676533", "3679162"],
+      "departureRouteIds": ["3547"]
+    },
+    {
+      "id": "grand-gridley",
+      "schematicId": "grand-gridley",
+      "name": "Grand & Gridley",
+      "lat": 34.454291,
+      "lon": -119.22856,
+      "lines": ["A"],
+      "platformIds": ["3679167", "3679168"],
+      "departureRouteIds": ["3547"]
+    },
+    {
+      "id": "meiners-oaks",
+      "schematicId": "meiners-oaks",
+      "name": "Meiners Oaks",
+      "lat": 34.45030994168321,
+      "lon": -119.28351983374692,
+      "lines": ["A"],
+      "platformIds": ["3679139", "3679151", "3679154"],
+      "departureRouteIds": ["3547"]
+    },
+    {
+      "id": "3679158",
+      "schematicId": "nordhoff-high-school",
+      "name": "Nordhoff High School",
+      "lat": 34.442407,
+      "lon": -119.265603,
+      "lines": ["A"],
+      "platformIds": ["3679158"],
+      "departureRouteIds": ["3547"]
+    },
+    {
+      "id": "3679135",
+      "schematicId": "hospital",
+      "name": "Ojai Hospital",
+      "lat": 34.442486,
+      "lon": -119.265247,
+      "lines": ["A"],
+      "platformIds": ["3679135"],
+      "departureRouteIds": ["3547"]
+    },
+    {
+      "id": "3677838",
+      "schematicId": "red-horse-plaza",
+      "name": "Red Horse Plaza",
+      "lat": 34.42511,
+      "lon": -119.288956,
+      "lines": ["A"],
+      "platformIds": ["3677838"],
+      "departureRouteIds": ["3547"]
+    },
+    {
+      "id": "woodland-hwy-33",
+      "schematicId": "woodland-hwy-33",
+      "name": "Woodland & Hwy 33",
+      "lat": 34.423179,
+      "lon": -119.294142,
+      "lines": ["A"],
+      "platformIds": ["3679146", "3679147"],
+      "departureRouteIds": ["3547"]
+    },
+    {
+      "id": "y-memorial-vons",
+      "schematicId": "y-memorial-vons",
+      "name": "Y Memorial Garden / Vons",
+      "lat": 34.441779,
+      "lon": -119.261324,
+      "lines": ["A"],
+      "platformIds": ["3679134", "3679159"],
+      "departureRouteIds": ["3547"]
+    }
+  ]
+}
