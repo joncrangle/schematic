@@ -19,5 +19,437 @@
         ]
       }
     ]
+  },
+  {
+    "id": "bloomington-transit-iu-campus-bus-10thwoodlawn",
+    "endpoints": [
+      {
+        "agencyId": "bloomington-transit",
+        "stationName": "Woodlawn Ave and 10th St at Woodlawn Field",
+        "feedStopIds": [
+          "2927981",
+          "2933826",
+          "45368",
+          "45593"
+        ]
+      },
+      {
+        "agencyId": "iu-campus-bus",
+        "stationName": "10th & Woodlawn",
+        "stationId": "tenth-woodlawn"
+      }
+    ]
+  },
+  {
+    "id": "bloomington-transit-iu-campus-bus-3rdeagleson",
+    "endpoints": [
+      {
+        "agencyId": "bloomington-transit",
+        "stationName": "3rd & Eagleson",
+        "stationId": "third-eagleson",
+        "feedStopIds": [
+          "2947004",
+          "2947005",
+          "2947050",
+          "45270",
+          "45274",
+          "45275",
+          "45522"
+        ]
+      },
+      {
+        "agencyId": "iu-campus-bus",
+        "stationName": "3rd & Eagleson",
+        "stationId": "third-eagleson",
+        "feedStopIds": [
+          "20",
+          "67"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "iu-campus-bus": {
+        "dx": -47.8,
+        "dy": -28
+      },
+      "bloomington-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "bloomington-transit-iu-campus-bus-7thwoodlawn-8ac3bdee76ac",
+    "endpoints": [
+      {
+        "agencyId": "bloomington-transit",
+        "stationName": "7th St and Woodlawn Ave at the Indiana Memorial Union",
+        "feedStopIds": [
+          "2927980",
+          "2933828",
+          "2933829",
+          "45597",
+          "45629"
+        ]
+      },
+      {
+        "agencyId": "iu-campus-bus",
+        "stationName": "7th & Woodlawn",
+        "stationId": "seventh-woodlawn"
+      }
+    ]
+  },
+  {
+    "id": "bloomington-transit-iu-campus-bus-7thwoodlawn-bb4469a9d360",
+    "endpoints": [
+      {
+        "agencyId": "bloomington-transit",
+        "stationName": "Woodlawn Ave and 7th St at Indiana Memorial Union",
+        "feedStopIds": [
+          "2933827",
+          "45366"
+        ]
+      },
+      {
+        "agencyId": "iu-campus-bus",
+        "stationName": "7th & Woodlawn",
+        "stationId": "seventh-woodlawn"
+      }
+    ]
+  },
+  {
+    "id": "bloomington-transit-iu-campus-bus-assemblyhall",
+    "endpoints": [
+      {
+        "agencyId": "bloomington-transit",
+        "stationName": "17th @ Assembly Hall",
+        "feedStopIds": [
+          "45398",
+          "45541"
+        ]
+      },
+      {
+        "agencyId": "iu-campus-bus",
+        "stationName": "Assembly Hall",
+        "stationId": "assembly-hall"
+      }
+    ]
+  },
+  {
+    "id": "bloomington-transit-iu-campus-bus-campusviewapartments-4f714f332abc",
+    "endpoints": [
+      {
+        "agencyId": "bloomington-transit",
+        "stationName": "Union @ Campus View SB",
+        "feedStopIds": [
+          "45834"
+        ]
+      },
+      {
+        "agencyId": "iu-campus-bus",
+        "stationName": "Campus View Apartments",
+        "stationId": "campus-view"
+      }
+    ]
+  },
+  {
+    "id": "bloomington-transit-iu-campus-bus-campusviewapartments-8dd0eac15863",
+    "endpoints": [
+      {
+        "agencyId": "bloomington-transit",
+        "stationName": "Union @ Campus View NB",
+        "feedStopIds": [
+          "45835"
+        ]
+      },
+      {
+        "agencyId": "iu-campus-bus",
+        "stationName": "Campus View Apartments",
+        "stationId": "campus-view"
+      }
+    ]
+  },
+  {
+    "id": "bloomington-transit-iu-campus-bus-collegemall",
+    "endpoints": [
+      {
+        "agencyId": "bloomington-transit",
+        "stationName": "College Mall Rd @ College Mall and Eastland Plaza",
+        "feedStopIds": [
+          "2952357",
+          "2952358",
+          "2952392",
+          "2952397",
+          "45186",
+          "45441",
+          "45757",
+          "45758",
+          "45760"
+        ]
+      },
+      {
+        "agencyId": "iu-campus-bus",
+        "stationName": "College Mall",
+        "stationId": "college-mall"
+      }
+    ]
+  },
+  {
+    "id": "bloomington-transit-iu-campus-bus-davidbakerave",
+    "endpoints": [
+      {
+        "agencyId": "bloomington-transit",
+        "stationName": "Lingelbach Southbound",
+        "feedStopIds": [
+          "45639",
+          "45838"
+        ]
+      },
+      {
+        "agencyId": "iu-campus-bus",
+        "stationName": "David Baker Ave",
+        "stationId": "david-baker"
+      }
+    ]
+  },
+  {
+    "id": "bloomington-transit-iu-campus-bus-eigenmann",
+    "endpoints": [
+      {
+        "agencyId": "bloomington-transit",
+        "stationName": "10th St & Union St",
+        "feedStopIds": [
+          "2951177",
+          "45858"
+        ]
+      },
+      {
+        "agencyId": "iu-campus-bus",
+        "stationName": "Eigenmann",
+        "stationId": "eigenmann"
+      }
+    ]
+  },
+  {
+    "id": "bloomington-transit-iu-campus-bus-forestquad",
+    "endpoints": [
+      {
+        "agencyId": "bloomington-transit",
+        "stationName": "3rd St at Forest Quad",
+        "feedStopIds": [
+          "2952421",
+          "2952422",
+          "2976968",
+          "45634",
+          "45637",
+          "45638"
+        ]
+      },
+      {
+        "agencyId": "iu-campus-bus",
+        "stationName": "Forest Quad",
+        "stationId": "forest-quad"
+      }
+    ]
+  },
+  {
+    "id": "bloomington-transit-iu-campus-bus-fosterquad",
+    "endpoints": [
+      {
+        "agencyId": "bloomington-transit",
+        "stationName": "Fee @ Foster Quad",
+        "feedStopIds": [
+          "45333",
+          "45335",
+          "45542",
+          "45548"
+        ]
+      },
+      {
+        "agencyId": "iu-campus-bus",
+        "stationName": "Foster Quad",
+        "stationId": "foster-quad"
+      }
+    ]
+  },
+  {
+    "id": "bloomington-transit-iu-campus-bus-lawschool",
+    "endpoints": [
+      {
+        "agencyId": "bloomington-transit",
+        "stationName": "3rd St & Indiana Ave",
+        "feedStopIds": [
+          "2947002",
+          "2947003",
+          "2947052",
+          "45180",
+          "45269",
+          "45272",
+          "45273"
+        ]
+      },
+      {
+        "agencyId": "iu-campus-bus",
+        "stationName": "Law School",
+        "stationId": "law-school"
+      }
+    ]
+  },
+  {
+    "id": "bloomington-transit-iu-campus-bus-luddyhall",
+    "endpoints": [
+      {
+        "agencyId": "bloomington-transit",
+        "stationName": "10th St & Woodlawn",
+        "feedStopIds": [
+          "3202323"
+        ]
+      },
+      {
+        "agencyId": "iu-campus-bus",
+        "stationName": "Luddy Hall",
+        "stationId": "luddy-hall"
+      }
+    ]
+  },
+  {
+    "id": "bloomington-transit-iu-campus-bus-monroeapts",
+    "endpoints": [
+      {
+        "agencyId": "bloomington-transit",
+        "stationName": "Monroe Apts",
+        "stationId": "monroe-apts",
+        "feedStopIds": [
+          "2952387",
+          "2952398",
+          "45243",
+          "45261",
+          "45604",
+          "45605"
+        ]
+      },
+      {
+        "agencyId": "iu-campus-bus",
+        "stationName": "Jackson Creek",
+        "stationId": "jackson-creek"
+      }
+    ],
+    "badgeOffsets": {
+      "bloomington-transit": {
+        "dx": -88.15,
+        "dy": 0
+      },
+      "iu-campus-bus": {
+        "dx": -45.8,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "bloomington-transit-iu-campus-bus-samplegates",
+    "endpoints": [
+      {
+        "agencyId": "bloomington-transit",
+        "stationName": "Indiana Ave & Kirkwood",
+        "feedStopIds": [
+          "2933830",
+          "2947054",
+          "2949774",
+          "2951181",
+          "45371",
+          "45372",
+          "45595",
+          "45829"
+        ]
+      },
+      {
+        "agencyId": "iu-campus-bus",
+        "stationName": "Sample Gates",
+        "stationId": "sample-gates"
+      }
+    ]
+  },
+  {
+    "id": "bloomington-transit-iu-campus-bus-stadiumwhitelot",
+    "endpoints": [
+      {
+        "agencyId": "bloomington-transit",
+        "stationName": "17th St and Indiana Ave",
+        "feedStopIds": [
+          "45334",
+          "45397",
+          "45544",
+          "45686"
+        ]
+      },
+      {
+        "agencyId": "iu-campus-bus",
+        "stationName": "Stadium White Lot",
+        "stationId": "stadium"
+      }
+    ]
+  },
+  {
+    "id": "bloomington-transit-iu-campus-bus-unionstreetcenter",
+    "endpoints": [
+      {
+        "agencyId": "bloomington-transit",
+        "stationName": "10th St @ Union St Center",
+        "feedStopIds": [
+          "2949776",
+          "2949777",
+          "2951178"
+        ]
+      },
+      {
+        "agencyId": "iu-campus-bus",
+        "stationName": "Union Street Center",
+        "stationId": "union-street"
+      }
+    ]
+  },
+  {
+    "id": "bloomington-transit-iu-campus-bus-wellslibrary",
+    "endpoints": [
+      {
+        "agencyId": "bloomington-transit",
+        "stationName": "Kelley School",
+        "stationId": "kelley-school",
+        "feedStopIds": [
+          "2927982",
+          "2933825",
+          "2949775",
+          "2951180",
+          "2952394",
+          "45396",
+          "45549",
+          "45630",
+          "45750"
+        ]
+      },
+      {
+        "agencyId": "iu-campus-bus",
+        "stationName": "Kelley School of Business",
+        "stationId": "kelley",
+        "feedStopIds": [
+          "29",
+          "3",
+          "30",
+          "31",
+          "4",
+          "52"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "bloomington-transit": {
+        "dx": 88.15,
+        "dy": -28
+      },
+      "iu-campus-bus": {
+        "dx": 45.8,
+        "dy": -28
+      }
+    }
   }
 ]
