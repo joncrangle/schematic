@@ -1,0 +1,606 @@
+{
+  "viewBoxWidth": 1240,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "South",
+      "name": "South",
+      "color": "#F10A0E",
+      "points": [
+        {
+          "x": 300,
+          "y": 540
+        },
+        {
+          "x": 300,
+          "y": 720
+        },
+        {
+          "x": 380,
+          "y": 800
+        },
+        {
+          "x": 520,
+          "y": 800
+        },
+        {
+          "x": 600,
+          "y": 720
+        },
+        {
+          "x": 860,
+          "y": 720
+        },
+        {
+          "x": 960,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "East",
+      "name": "East",
+      "color": "#613FA6",
+      "points": [
+        {
+          "x": 300,
+          "y": 540
+        },
+        {
+          "x": 760,
+          "y": 540
+        },
+        {
+          "x": 840,
+          "y": 480
+        },
+        {
+          "x": 960,
+          "y": 480
+        },
+        {
+          "x": 960,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "Northeast",
+      "name": "Northeast",
+      "color": "#099AE3",
+      "points": [
+        {
+          "x": 300,
+          "y": 540
+        },
+        {
+          "x": 420,
+          "y": 420
+        },
+        {
+          "x": 760,
+          "y": 420
+        },
+        {
+          "x": 820,
+          "y": 360
+        },
+        {
+          "x": 820,
+          "y": 220
+        },
+        {
+          "x": 740,
+          "y": 140
+        },
+        {
+          "x": 640,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "Northwest",
+      "name": "Northwest",
+      "color": "#78AD04",
+      "points": [
+        {
+          "x": 300,
+          "y": 540
+        },
+        {
+          "x": 300,
+          "y": 140
+        },
+        {
+          "x": 640,
+          "y": 140
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transfer-center",
+      "name": "Transfer Center",
+      "x": 300,
+      "y": 540,
+      "lines": ["South", "East", "Northeast", "Northwest"],
+      "label": {
+        "x": 278,
+        "y": 545,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "east-walmart",
+      "name": "East Walmart",
+      "x": 960,
+      "y": 620,
+      "lines": ["South", "East"],
+      "label": {
+        "x": 985,
+        "y": 625,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "north-walmart",
+      "name": "North Walmart",
+      "x": 640,
+      "y": 140,
+      "lines": ["Northeast", "Northwest"],
+      "label": {
+        "x": 640,
+        "y": 115,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fifth-cribbon",
+      "name": "5th St & Cribbon",
+      "x": 300,
+      "y": 640,
+      "lines": ["South"],
+      "label": {
+        "x": 278,
+        "y": 645,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fox-farm",
+      "name": "W Fox Farm",
+      "x": 300,
+      "y": 720,
+      "lines": ["South"],
+      "label": {
+        "x": 278,
+        "y": 725,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "safeway",
+      "name": "Safeway",
+      "x": 460,
+      "y": 800,
+      "lines": ["South"],
+      "label": {
+        "x": 460,
+        "y": 832,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fox-farm-ave-d",
+      "name": "Fox Farm & Ave D",
+      "x": 720,
+      "y": 720,
+      "lines": ["South"],
+      "label": {
+        "x": 720,
+        "y": 752,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lincolnway-russell",
+      "name": "Lincolnway & Russell",
+      "x": 500,
+      "y": 540,
+      "lines": ["East"],
+      "label": {
+        "x": 500,
+        "y": 572,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lincolnway-college",
+      "name": "Lincolnway & College",
+      "x": 760,
+      "y": 540,
+      "lines": ["East"],
+      "label": {
+        "x": 760,
+        "y": 572,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "taft",
+      "name": "Taft & Clubhouse",
+      "x": 960,
+      "y": 480,
+      "lines": ["East"],
+      "label": {
+        "x": 985,
+        "y": 485,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rayor",
+      "name": "20th & Rayor",
+      "x": 560,
+      "y": 420,
+      "lines": ["Northeast"],
+      "label": {
+        "x": 560,
+        "y": 395,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "senior-center",
+      "name": "Laramie County Senior Center",
+      "x": 820,
+      "y": 360,
+      "lines": ["Northeast"],
+      "label": {
+        "x": 845,
+        "y": 365,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "housing-authority",
+      "name": "Cheyenne Housing Authority",
+      "x": 820,
+      "y": 240,
+      "lines": ["Northeast"],
+      "label": {
+        "x": 845,
+        "y": 245,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "library",
+      "name": "Library",
+      "x": 300,
+      "y": 440,
+      "lines": ["Northwest"],
+      "label": {
+        "x": 278,
+        "y": 445,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "central-29th",
+      "name": "Central & 29th",
+      "x": 300,
+      "y": 320,
+      "lines": ["Northwest"],
+      "label": {
+        "x": 278,
+        "y": 325,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "yellowstone-dell-range",
+      "name": "Yellowstone & Dell Range",
+      "x": 300,
+      "y": 140,
+      "lines": ["Northwest"],
+      "label": {
+        "x": 300,
+        "y": 115,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "frontier-mall",
+      "name": "Frontier Mall",
+      "x": 480,
+      "y": 140,
+      "lines": ["Northwest"],
+      "label": {
+        "x": 480,
+        "y": 175,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "South": [
+      "transfer-center",
+      "fifth-cribbon",
+      "fox-farm",
+      "safeway",
+      "fox-farm-ave-d",
+      "east-walmart"
+    ],
+    "East": ["transfer-center", "lincolnway-russell", "lincolnway-college", "taft", "east-walmart"],
+    "Northeast": [
+      "transfer-center",
+      "rayor",
+      "senior-center",
+      "housing-authority",
+      "north-walmart"
+    ],
+    "Northwest": [
+      "transfer-center",
+      "library",
+      "central-29th",
+      "yellowstone-dell-range",
+      "frontier-mall",
+      "north-walmart"
+    ]
+  },
+  "badges": [
+    {
+      "line": "South",
+      "num": "S",
+      "x": 600,
+      "y": 760,
+      "color": "#F10A0E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "East",
+      "num": "E",
+      "x": 630,
+      "y": 540,
+      "color": "#613FA6",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Northeast",
+      "num": "NE",
+      "x": 680,
+      "y": 420,
+      "color": "#099AE3",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Northwest",
+      "num": "NW",
+      "x": 300,
+      "y": 230,
+      "color": "#78AD04",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1180,
+      "minY": 30,
+      "maxY": 870
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -104.8207,
+    "refLonEast": -104.7628,
+    "refXWest": 300,
+    "refXEast": 960,
+    "refLatNorth": 41.1624,
+    "refLatSouth": 41.1098,
+    "refYNorth": 140,
+    "refYSouth": 800
+  },
+  "stationIndex": [
+    {
+      "id": "167",
+      "schematicId": "rayor",
+      "name": "20th & Rayor",
+      "lat": 41.143986,
+      "lon": -104.797142,
+      "lines": ["Northeast"],
+      "platformIds": ["167"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "174",
+      "schematicId": "fifth-cribbon",
+      "name": "5th St & Cribbon",
+      "lat": 41.120419,
+      "lon": -104.823517,
+      "lines": ["South"],
+      "platformIds": ["174"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "172",
+      "schematicId": "central-29th",
+      "name": "Central & 29th",
+      "lat": 41.144203,
+      "lon": -104.821487,
+      "lines": ["Northwest"],
+      "platformIds": ["172"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "192",
+      "schematicId": "housing-authority",
+      "name": "Cheyenne Housing Authority",
+      "lat": 41.16098408871433,
+      "lon": -104.7691874865463,
+      "lines": ["Northeast"],
+      "platformIds": ["192"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "168",
+      "schematicId": "east-walmart",
+      "name": "East Walmart",
+      "lat": 41.1272,
+      "lon": -104.762759,
+      "lines": ["East", "South"],
+      "platformIds": ["168"],
+      "departureRouteIds": ["13", "9"]
+    },
+    {
+      "id": "140",
+      "schematicId": "fox-farm-ave-d",
+      "name": "Fox Farm & Ave D",
+      "lat": 41.11655,
+      "lon": -104.769707,
+      "lines": ["South"],
+      "platformIds": ["140"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "frontier-mall",
+      "schematicId": "frontier-mall",
+      "name": "Frontier Mall",
+      "lat": 41.16166,
+      "lon": -104.8012997,
+      "lines": ["Northwest"],
+      "platformIds": ["194", "199"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "152",
+      "schematicId": "senior-center",
+      "name": "Laramie County Senior Center",
+      "lat": 41.1458848,
+      "lon": -104.761103,
+      "lines": ["Northeast"],
+      "platformIds": ["152"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "155",
+      "schematicId": "library",
+      "name": "Library",
+      "lat": 41.137345,
+      "lon": -104.821202,
+      "lines": ["Northwest"],
+      "platformIds": ["155"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "149",
+      "schematicId": "lincolnway-college",
+      "name": "Lincolnway & College",
+      "lat": 41.141529,
+      "lon": -104.760582,
+      "lines": ["East"],
+      "platformIds": ["149"],
+      "departureRouteIds": ["13"]
+    },
+    {
+      "id": "171",
+      "schematicId": "lincolnway-russell",
+      "name": "Lincolnway & Russell",
+      "lat": 41.136425,
+      "lon": -104.805679,
+      "lines": ["East"],
+      "platformIds": ["171"],
+      "departureRouteIds": ["13"]
+    },
+    {
+      "id": "190",
+      "schematicId": "north-walmart",
+      "name": "North Walmart",
+      "lat": 41.162363,
+      "lon": -104.791637,
+      "lines": ["Northeast", "Northwest"],
+      "platformIds": ["190"],
+      "departureRouteIds": ["10", "12"]
+    },
+    {
+      "id": "209",
+      "schematicId": "safeway",
+      "name": "Safeway",
+      "lat": 41.109804,
+      "lon": -104.801425,
+      "lines": ["South"],
+      "platformIds": ["209"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "173",
+      "schematicId": "taft",
+      "name": "Taft & Clubhouse",
+      "lat": 41.1440895,
+      "lon": -104.749479,
+      "lines": ["East"],
+      "platformIds": ["173"],
+      "departureRouteIds": ["13"]
+    },
+    {
+      "id": "transfer-center",
+      "schematicId": "transfer-center",
+      "name": "Transfer Center",
+      "lat": 41.1326751,
+      "lon": -104.8207174,
+      "lines": ["East", "Northeast", "Northwest", "South"],
+      "platformIds": ["132", "212", "287", "66"],
+      "departureRouteIds": ["10", "12", "13", "9"]
+    },
+    {
+      "id": "161",
+      "schematicId": "fox-farm",
+      "name": "W Fox Farm",
+      "lat": 41.116982,
+      "lon": -104.807899,
+      "lines": ["South"],
+      "platformIds": ["161"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "yellowstone-dell-range",
+      "schematicId": "yellowstone-dell-range",
+      "name": "Yellowstone & Dell Range",
+      "lat": 41.163589,
+      "lon": -104.828907,
+      "lines": ["Northwest"],
+      "platformIds": ["141", "170"],
+      "departureRouteIds": ["12"]
+    }
+  ],
+  "stationAliases": {
+    "id:212": "transfer-center",
+    "id:66": "transfer-center",
+    "id:132": "transfer-center",
+    "id:287": "transfer-center",
+    "id:168": "east-walmart",
+    "id:190": "north-walmart",
+    "id:174": "fifth-cribbon",
+    "id:161": "fox-farm",
+    "id:209": "safeway",
+    "id:140": "fox-farm-ave-d",
+    "id:171": "lincolnway-russell",
+    "id:149": "lincolnway-college",
+    "id:173": "taft",
+    "id:167": "rayor",
+    "id:152": "senior-center",
+    "id:192": "housing-authority",
+    "id:155": "library",
+    "id:172": "central-29th",
+    "id:141": "yellowstone-dell-range",
+    "id:170": "yellowstone-dell-range",
+    "id:194": "frontier-mall",
+    "id:199": "frontier-mall"
+  }
+}

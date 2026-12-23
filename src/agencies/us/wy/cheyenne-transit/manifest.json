@@ -1,0 +1,155 @@
+{
+  "id": "cheyenne-transit",
+  "name": "Cheyenne Transit Program",
+  "shortName": "CTP",
+  "serviceArea": "Cheyenne, Wyoming",
+  "brandColor": "#099AE3",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wy"
+  },
+  "bounds": [
+    {
+      "minLat": 41.105,
+      "maxLat": 41.18,
+      "minLon": -104.835,
+      "maxLon": -104.744
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Transit data: Cheyenne Transit Program (City of Cheyenne), published through Spare",
+    "url": "https://www.cheyennetransit.org/",
+    "license": "No explicit data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Cheyenne Transit Program GTFS",
+        "url": "https://api.sparelabs.com/v1/fixedRoute/public/e599d785-76b9-46df-bb67-e9e99a8d47a7/gtfs.zip",
+        "cacheFileName": "cheyenne-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#099AE3",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "popularSurfaceRoutes": ["9", "10", "12", "13"],
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://api.sparelabs.com/v1/fixedRoute/public/e599d785-76b9-46df-bb67-e9e99a8d47a7/gtfs-rt/vehicle-positions.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://api.sparelabs.com/v1/fixedRoute/public/e599d785-76b9-46df-bb67-e9e99a8d47a7/gtfs-rt/trip-updates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "cityPresets": [
+    {
+      "name": "Transfer Center",
+      "lat": 41.132675,
+      "lon": -104.820717
+    },
+    {
+      "name": "East Walmart",
+      "lat": 41.1272,
+      "lon": -104.76276
+    },
+    {
+      "name": "North Walmart",
+      "lat": 41.162363,
+      "lon": -104.791637
+    }
+  ],
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.cheyennetransit.org/Home",
+      "noticeBlocks": {
+        "block": ".emergency-message-box",
+        "body": ".side-box-content"
+      },
+      "runtimeUserAgent": true,
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en"
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.cheyennetransit.org/News-articles",
+      "noticeBlocks": {
+        "block": ".list-item-container"
+      },
+      "runtimeUserAgent": true,
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en"
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Denver",
+    "lineIds": ["South", "East", "Northeast", "Northwest"],
+    "routeLineMap": {
+      "9": "South",
+      "13": "East",
+      "10": "Northeast",
+      "12": "Northwest"
+    },
+    "rules": [
+      {
+        "priority": 400,
+        "match": {
+          "wholeServiceStopTimezone": "America/Denver"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 200,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(closed|closures?|suspend\\w*|cancell?\\w*|delay\\w*|detour\\w*|no service)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  }
+}
