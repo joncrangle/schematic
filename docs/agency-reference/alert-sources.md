@@ -1798,7 +1798,7 @@ These run after decoding, for direct and daemon sources alike:
 
 - **`statedClosures`** for full-day closures of the whole agency that the
   operator states, with a definite date or named holiday, on a page production
-  can't read. Each entry has a `date` (`YYYY-MM-DD`), the operator's exact
+  can't read or in wording the reader can't parse. Each entry has a `date` (`YYYY-MM-DD`), the operator's exact
   `text` and the page's `url`. It shows as upcoming, then as a severe closure on
   its local day, even when every source fails. It only adds to the alerts: the
   page still counts as unread, so alerts stay marked as possibly out of date.

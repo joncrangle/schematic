@@ -1941,7 +1941,8 @@ export const AlertInterpretationConfigSchema = Schema.Struct({
   datedSentencesTimezone: Schema.optional(TimeZoneSchema),
   /**
    * Full-day closures of the whole agency that the operator states on a page production can't
-   * read. They only add to the alerts: the page still counts as unread.
+   * read, or in definite wording the reader can't parse. They only add to the alerts: an
+   * unread page still counts as unread.
    */
   statedClosures: Schema.optional(
     Schema.Array(StatedClosureSchema).check(
