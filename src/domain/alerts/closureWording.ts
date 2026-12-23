@@ -78,7 +78,7 @@ function compile() {
       "iu",
     ),
     standingList: new RegExp(
-      String.raw`^(?:holiday schedules?: )?(?<subject>.{1,60}?) (?:does|do|will) not (?:operate|run|provide service) on (?:(?:these|the following) holidays: )?(?<list>[\p{L}\d' ,&-]+)$`,
+      String.raw`^(?:holiday schedules?: )?(?<subject>.{1,60}?) (?:does|do|will) not (?:operate|run|provide services?) on (?:(?:these|the following|\p{L}{3,6}) holidays(?: (?:each|every) year)?: )?(?<list>[\p{L}\d' ,&-]+)$`,
       "iu",
     ),
     observedOn: /\bholiday falls on a (saturday|sunday)\b/giu,
@@ -123,6 +123,7 @@ function compile() {
         String.raw`due to the upcoming holidays,? we have (?:two|three|four) stats`,
         String.raw`transit holiday hours:`,
         String.raw`(?:on ${day}, )?fare-free service all day(?: on [\p{L}\d ,-]+)?`,
+        String.raw`(?:from all of us at [\p{L} -]+, )?we wish you and your family a [\p{L} ]+`,
         String.raw`[\p{L} ]+ wishes everyone a [\p{L} ]+`,
         String.raw`the schedule is as follows:`,
         String.raw`regular office hours will resume on [\p{L}\d ,:.]+`,

@@ -143,11 +143,11 @@ function compile() {
     brand: /(?<= )\p{Lu}\p{Ll}+\p{Lu}\p{L}*$/u,
     /** One heading over several days, each with its weekday, date and holiday. */
     dayList: new RegExp(
-      String.raw`(?<subject>(?:[\p{L}&'-]+ ){1,5})will be closed(?: and no services? will (?:operate|run))? on the following days?: (?<days>(?:${WEEKDAY}, ${MONTH} \d{1,2}(?:, \d{4})? ?[-\u2013\u2014] ?${FIXED_HOLIDAY}(?:[ ,;]+|$))+)`,
+      String.raw`(?<subject>(?:[\p{L}&'-]+ ){1,5})will be closed(?: and no services? will (?:operate|run))? on the following (?:days?|dates)(?: in observance of [\p{L}' ]{1,40})?: (?<days>(?:(?:- )?${WEEKDAY}, ${MONTH} \d{1,2}(?:, \d{4})?(?: ?[-\u2013\u2014] ?| )${FIXED_HOLIDAY}(?:[ ,;]+|$))+)(?<rest>[^\\r\\n]*)`,
       "giu",
     ),
     listedDay: new RegExp(
-      String.raw`(?<date>${WEEKDAY}, ${MONTH} \d{1,2}(?:, \d{4})?) ?[-\u2013\u2014] ?(?<holiday>${FIXED_HOLIDAY})`,
+      String.raw`(?<date>${WEEKDAY}, ${MONTH} \d{1,2}(?:, \d{4})?)(?: ?[-\u2013\u2014] ?| )(?<holiday>${FIXED_HOLIDAY})`,
       "giu",
     ),
     /** Rows under this heading are the exceptions to the wording above it. */
@@ -727,12 +727,14 @@ function mayQualify(sentence: string, day: number): boolean {
 /** Gives each day under one closure heading its own sentence. */
 function withoutDayLists(text: string): string {
   const { dayList, listedDay } = compiled!;
-  return text.replace(/[\u2018\u2019]/gu, "'").replace(dayList, (...match) => {
-    const { subject, days } = match.at(-1) as { subject: string; days: string };
+  return text.replace(/[\u2018\u2019]/gu, "'").replace(dayList, (whole: string, ...match) => {
+    const { subject, days, rest } = match.at(-1) as Record<"subject" | "days" | "rest", string>;
+    // What follows may bound the last day, or be a day that doesn't read.
+    if (rest && !/^\p{Lu}(?!\p{L}*day\b)/u.test(rest)) return whole;
     const sentences = [...days.matchAll(listedDay)].map(
       ({ groups }) => `${subject}will be closed on ${groups!.holiday}, ${groups!.date}.`,
     );
-    return `\n${sentences.join("\n")}\n`;
+    return `\n${sentences.join("\n")}\n${rest}`;
   });
 }
 

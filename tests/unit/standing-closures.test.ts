@@ -755,6 +755,16 @@ describe("closed days, however they are written", () => {
       ["2026-12-25", "2026-12-26", "2027-01-01", "2027-01-02"],
     ],
     [
+      "a bulleted list run together on one line",
+      "FAT will be CLOSED on the following dates in observance of the Christmas holiday: - Thursday, December 24 Christmas Eve - Friday, December 25 Christmas Day From all of us at FAT, we wish you and your family a safe and Merry Christmas",
+      ["2026-12-24", "2026-12-25"],
+    ],
+    [
+      "a counted list of yearly holidays",
+      "FAT does not provide services on six holidays each year: New Years Day, Memorial Day, 4th of July, Labor Day, Thanksgiving Day, and Christmas Day.",
+      ["2026-12-25", "2027-01-01"],
+    ],
+    [
       "a loss that lists what it includes",
       "Fictional Area Transit (FAT) will observe the following service schedule for the Christmas holiday:\nChristmas Eve \u2013 Thursday, December 24, 2026\nRegularly scheduled transit service on all routes.\nFare-free service all day on Route 9 and RIDE.\nChristmas Day \u2013 Friday, December 25, 2026\nNo transit service will be provided, including Route 9 and RIDE.\nFAT wishes everyone a Merry Christmas and a safe and happy holiday season!",
       ["2026-12-25"],
@@ -829,6 +839,7 @@ describe("closed days, however they are written", () => {
     "Regular schedule will run through Friday, 01/08/2027. FAT will be closed 12/25/2026.",
     "Affected Routes:\n9\nThere is no service on 12/25/2026.",
     "Dec. 25: No RIDE service.",
+    "FAT will be closed on the following dates: - Thursday, December 24 Christmas Eve - Friday, December 25 Christmas Day until noon",
     "Christmas Day \u2013 Friday, December 25, 2026\nNo transit service will be provided, including Route 9 but not Route 1.",
     "Buses will stop running at 1:15 on Christmas Eve and we will be closed both Saturday and Sunday.",
     "Buses will stop running at 1:15 on Christmas Eve and our office will be closed both Friday and Saturday.",
