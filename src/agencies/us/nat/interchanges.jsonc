@@ -2066,6 +2066,30 @@
     }
   },
   {
+    "id": "amtrak-flixbus-us-montachusett-rta-worcesterunion",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Worcester Union Station",
+        "feedStopIds": [
+          "WOR"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Worcester Union Station",
+        "feedStopIds": [
+          "f0220601-d819-4965-bc21-68d2b0141312"
+        ]
+      },
+      {
+        "agencyId": "montachusett-rta",
+        "stationName": "Union Station Worcester",
+        "stationId": "worcester-union-station"
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-mountain-line-flagstaff-flagstaff",
     "endpoints": [
       {
@@ -3343,25 +3367,6 @@
         "stationName": "Wilson Bus Stop",
         "feedStopIds": [
           "de3e90c2-abad-4730-ad34-376d1b74bcf5"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-flixbus-us-worcesterunion",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Worcester Union Station",
-        "feedStopIds": [
-          "WOR"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Worcester Union Station",
-        "feedStopIds": [
-          "f0220601-d819-4965-bc21-68d2b0141312"
         ]
       }
     ]
@@ -5620,6 +5625,40 @@
         "agencyId": "meva",
         "stationName": "Kennedy Transfer Center, Lowell",
         "stationId": "lowell-transit"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-montachusett-rta-atholdepot",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Athol MA",
+        "feedStopIds": [
+          "aa033b24-6be9-4145-8611-e598974bc552"
+        ]
+      },
+      {
+        "agencyId": "montachusett-rta",
+        "stationName": "Athol Depot",
+        "stationId": "athol-depot"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-montachusett-rta-martintermodalcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Fitchburg MA",
+        "feedStopIds": [
+          "ac0eec03-6c53-491e-9527-c5a688cff604"
+        ]
+      },
+      {
+        "agencyId": "montachusett-rta",
+        "stationName": "MART Intermodal Center",
+        "stationId": "mart-intermodal-center"
       }
     ]
   },

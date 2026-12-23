@@ -1,0 +1,251 @@
+{
+  "id": "montachusett-rta",
+  "name": "Montachusett Regional Transit Authority",
+  "shortName": "MART",
+  "serviceArea": "Fitchburg, Leominster, Gardner and Athol, Massachusetts",
+  "brandColor": "#1E4180",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ma"
+  },
+  "bounds": [
+    {
+      "minLat": 42.48,
+      "maxLat": 42.62,
+      "minLon": -72.03,
+      "maxLon": -71.7
+    },
+    {
+      "minLat": 42.55,
+      "maxLat": 42.62,
+      "minLon": -72.33,
+      "maxLon": -72.03
+    },
+    {
+      "minLat": 42.62,
+      "maxLat": 42.7,
+      "minLon": -72.1,
+      "maxLon": -72.03
+    }
+  ],
+  "focus": {
+    "lat": 42.581,
+    "lon": -71.793
+  },
+  "cityPresets": [
+    {
+      "name": "MART Intermodal Center, Fitchburg",
+      "lat": 42.581,
+      "lon": -71.793
+    },
+    {
+      "name": "Monument Square, Leominster",
+      "lat": 42.526,
+      "lon": -71.76
+    },
+    {
+      "name": "Gardner City Hall",
+      "lat": 42.575,
+      "lon": -71.997
+    },
+    {
+      "name": "Athol",
+      "lat": 42.593,
+      "lon": -72.23
+    }
+  ],
+  "routeShortNames": {
+    "2550": "5A/1A",
+    "2551": "5P/3P",
+    "2552": "AOL",
+    "2561": "BOS",
+    "7533": "EHS",
+    "6244": "F1",
+    "6267": "F2",
+    "6283": "F5/7",
+    "6284": "F9/8",
+    "6469": "WOR",
+    "7265": "FLX",
+    "2547": "FSU",
+    "2553": "G1",
+    "2554": "G2",
+    "6021": "G3",
+    "3090": "GWL",
+    "2556": "GAL",
+    "5926": "HCS",
+    "2559": "IC",
+    "2560": "WCS"
+  },
+  "popularSurfaceRoutes": ["2564", "2546", "2569", "2559", "2556", "2552", "6469"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Montachusett Regional Transit Authority (MART), data via Passio GO",
+    "url": "https://www.mrta.us/",
+    "license": "Published by MART through Passio Technologies. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "MART GTFS (Passio)",
+        "url": "https://passio3.com/montachusett/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "montachusett-rta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1E4180",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/montachusett/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "passio_boards",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "format": "json",
+        "userId": "2173",
+        "timeZone": "America/New_York",
+        "stopsPerRequest": 6,
+        "readFirstCalls": true,
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/montachusett/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["2", "4", "9", "AOL", "GAL", "IC", "WOR"],
+    "routeLineMap": {
+      "2546": "2",
+      "2564": "4",
+      "2569": "9",
+      "2552": "AOL",
+      "2556": "GAL",
+      "2559": "IC",
+      "6469": "WOR"
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "route cancelled",
+            "route canceled",
+            "routes cancelled",
+            "routes canceled",
+            "service cancelled",
+            "service canceled",
+            "service is cancelled",
+            "service is canceled",
+            "not running",
+            "will not be running",
+            "not operating",
+            "will not run",
+            "will not operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["cancelled", "canceled", "cancellation", "delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 45,
+        "match": {
+          "textIncludes": ["closed", "closure", "cannot service"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
