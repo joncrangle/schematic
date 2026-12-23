@@ -19,7 +19,11 @@ import {
   doesAlertMatchSubscription,
   incidentKeyForAlert,
 } from "~/services/notifications/AlertEvaluatorService";
-import { filterStationAlerts, getStationOverallStatus, stationRoutes } from "~/domain/stationAlerts";
+import {
+  filterStationAlerts,
+  getStationOverallStatus,
+  stationRoutes,
+} from "~/domain/stationAlerts";
 import { classifySurfaceAlert } from "~/domain/surface/surfaceAlerts";
 import { decodeGtfsRealtimeSync } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { encodeAlertEntity, encodeFeed } from "../helpers/gtfs-rt-binary";
@@ -122,14 +126,15 @@ describe("a detour onto temporary stops", () => {
     });
   const cards = (alert: ReturnType<typeof detour>) => {
     const [read] = interpretWithStaticStops(alert).alerts;
-    return railSchematic.stations.map((station) =>
-      filterStationAlerts(
-        [read!],
-        station.id,
-        station.name,
-        station.lines,
-        stationRoutes(station, railSchematic.stationIndex),
-      ).length,
+    return railSchematic.stations.map(
+      (station) =>
+        filterStationAlerts(
+          [read!],
+          station.id,
+          station.name,
+          station.lines,
+          stationRoutes(station, railSchematic.stationIndex),
+        ).length,
     );
   };
 
@@ -618,9 +623,15 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     ["Update", "Route 5 will not be running past the terminal."],
     ["Update", "Buses are not running past Sample Station."],
     ["Update", "Buses will not run past the last stop; the line is closed."],
-    ["Update", "Buses will not be running past Dec 24 because service is suspended on Main Street."],
+    [
+      "Update",
+      "Buses will not be running past Dec 24 because service is suspended on Main Street.",
+    ],
     ["Update", "Buses will not be running past the weekend, all service cancelled at Main Street."],
-    ["Update", "Buses will not be running past Oak Street stop. Route 5 will not be running tomorrow."],
+    [
+      "Update",
+      "Buses will not be running past Oak Street stop. Route 5 will not be running tomorrow.",
+    ],
   ])("still raises a loss stated beside or without a denial: %s. %s", (title, description) => {
     expect(rated(title, description)).toMatchObject({
       severity: "severe",
@@ -2935,18 +2946,21 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     ["2026-12-25T00:00:00-05:00", "active", "severe"],
     ["2026-12-25T23:54:59-05:00", "active", "severe"],
     ["2026-12-25T23:55:00-05:00", "expired", "severe"],
-  ] as const)("rates a dated no-service notice on its day alone at %s", (time, lifecycle, severity) => {
-    const snapshot = interpretHoliday(time);
-    expect(snapshot.alerts[0]).toMatchObject({
-      lifecycle,
-      severity,
-      startsAt: Date.parse("2026-12-25T00:00:00-05:00"),
-      endsAt: Date.parse("2026-12-25T23:55:00-05:00"),
-    });
-    expect(deriveLineStatuses(snapshot.alerts, ["R1"])["R1"]?.severity).toBe(
-      lifecycle === "active" ? "severe" : "normal",
-    );
-  });
+  ] as const)(
+    "rates a dated no-service notice on its day alone at %s",
+    (time, lifecycle, severity) => {
+      const snapshot = interpretHoliday(time);
+      expect(snapshot.alerts[0]).toMatchObject({
+        lifecycle,
+        severity,
+        startsAt: Date.parse("2026-12-25T00:00:00-05:00"),
+        endsAt: Date.parse("2026-12-25T23:55:00-05:00"),
+      });
+      expect(deriveLineStatuses(snapshot.alerts, ["R1"])["R1"]?.severity).toBe(
+        lifecycle === "active" ? "severe" : "normal",
+      );
+    },
+  );
 
   it.each<[string, Partial<GenericAlert>]>([
     [
@@ -2982,7 +2996,7 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
   });
 
   // The feed contract requires a start, so an absent one needs a cast.
-  const undated =(record: Omit<GenericAlert, "startsAt" | "updatedAt">) =>
+  const undated = (record: Omit<GenericAlert, "startsAt" | "updatedAt">) =>
     ({ ...record, updatedAt: NOW }) as GenericAlert;
   const interpretTitleDated = (alerts: readonly GenericAlert[]) =>
     interpretSnapshot(feed(alerts), {
@@ -4508,6 +4522,112 @@ it("uses declared stop identity extraction for an unstructured boarding closure"
     title: "Stop #1234 (West Road) will be temporarily closed.",
     affectedStations: [{ stationName: "1234" }],
     targets: [{ routeId: "B7", station: { stationName: "1234" } }],
+  });
+});
+
+describe("a labelled stop closure published without selectors", () => {
+  const title = "Stop closure Alder Rd Before Birch Cr (4501) is closed for construction";
+  const lines = [
+    "Stop Closure Notice",
+    "Routes: 12 Harbour View Outbound",
+    "Date Effective: Thursday, November 19, 2026 18:22",
+    "Location: Alder Rd Before Birch Cr (4501)",
+    "Cause: Stop Closed Construction",
+    "Affected Stops:",
+    "Alder Rd Before Birch Cr (4501)",
+  ];
+  const sentence =
+    "12 Harbour View Outbound Alder Rd Before Birch Cr (4501) stop is closed for Construction";
+  const read = (...records: Partial<GenericAlert>[]) =>
+    interpretSnapshot(
+      feed(
+        records.map((record) => ({
+          id: "closure",
+          title,
+          description: lines.join("\n"),
+          startsAt: NOW - 1_000,
+          updatedAt: NOW,
+          ...record,
+        })),
+      ),
+      {
+        agencyId: "metro",
+        now: NOW,
+        interpretation: {
+          stopIdPattern:
+            "\\((\\d+)\\)(?:(?= is closed for )|(?<=\\nAffected Stops:[^:]*)(?=\\n|$))",
+          rules: [
+            {
+              match: { textIncludes: ["closed", "suspended"] },
+              result: { kind: "suspension", severity: "severe" },
+            },
+          ],
+        },
+      },
+    ).alerts;
+  const translated = (text: string): Partial<GenericAlert> => ({
+    sourceTranslations: [{ field: "description", text, language: "en" }],
+  });
+
+  it.each<[string, Partial<GenericAlert>, string[], string[]]>([
+    ["its labels", {}, ["12"], ["4501"]],
+    ["a second description", translated(sentence), ["12"], ["4501"]],
+    [
+      "several routes and stops",
+      {
+        description: [...lines, "Terminal Bay 5 (4502)"]
+          .join("\n")
+          .replace("Routes: 12 Harbour View Outbound", "Routes affected: 9A, 9B"),
+      },
+      ["9A", "9B"],
+      ["4501", "4502"],
+    ],
+    ["a title alone", { description: undefined }, [], ["4501"]],
+  ])("stays at the closed stops and their routes, read from %s", (_, record, routes, stops) => {
+    const [alert, ...others] = read(record);
+
+    expect(others).toEqual([]);
+    expect(alert).toMatchObject({ scope: "station", severity: "severe" });
+    expect(alert?.affectedRouteIds ?? []).toEqual(routes);
+    expect(alert?.affectedStations?.map((station) => station.stationName)).toEqual(stops);
+  });
+
+  it.each<[string, Partial<GenericAlert>]>([
+    ["an added sentence", { description: [...lines, "All routes suspended"].join("\n") }],
+    ["an unfamiliar line", { description: [...lines, "Expect no buses tonight"].join("\n") }],
+    [
+      "its route label",
+      { description: lines.join("\n").replace("12 Harbour View Outbound", "All Routes") },
+    ],
+    ["its cause", { description: lines.join("\n").replace("Stop Closed Construction", "Strike") }],
+    ["its title", { title: `${title}. Service suspended` }],
+    ["a second description", translated(`${sentence}. Route 12 is suspended`)],
+    [
+      "a stop the pattern missed",
+      {
+        description: lines
+          .join("\n")
+          .replace("Location: Alder Rd", "Location: Cedar Rd (4503)\nAlder Rd"),
+      },
+    ],
+  ])("stays network-wide when %s says more than the closure", (_, record) => {
+    expect(read(record)).toMatchObject([{ scope: "network", severity: "severe" }]);
+  });
+
+  it("keeps a route's own suspension on the route", () => {
+    const description = [...lines, "Route 12 is suspended"].join("\n");
+
+    expect(read({ description, routeIds: ["12"] })).toMatchObject([
+      { scope: "route", severity: "severe", affectedRouteIds: ["12"] },
+    ]);
+  });
+
+  it("widens when a merged copy states a wider loss", () => {
+    const [alert, ...others] = read({}, { description: "All routes suspended" });
+
+    expect(others).toEqual([]);
+    expect(alert).toMatchObject({ scope: "network", severity: "severe" });
+    expect(alert?.affectedRouteIds).toBeUndefined();
   });
 });
 
