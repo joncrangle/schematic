@@ -4,7 +4,7 @@ import type { AgencyProvider } from "~/agencies";
 import { normalizeStationServices } from "~/agencies/types";
 import { closedDayCallTest } from "~/domain/surface/closedDays";
 import { StationsError } from "~/domain/surface/stationsSource";
-import { selectStationTripLookups } from "~/services/stationTripLookups";
+import { memoizedStopNames, selectStationTripLookups } from "~/services/stationTripLookups";
 import type { BoardStationArrival } from "~/domain/surface/types";
 import type { AlertIdentityLookups } from "~/infrastructure/alerts/staticAlertIdentities";
 import type { SurfaceDataStoreService } from "~/infrastructure/storage/SurfaceDataStore";
@@ -120,6 +120,7 @@ export function fetchFeedStationDepartures(
           isClosedDayCall,
           routeShortNames: provider.manifest.routeShortNames,
           getRouteNames,
+          getStopNames: memoizedStopNames(input.agencyId, Effect.succeed(store)),
           staticRouteIdField: provider.staticTopology.routeIdField,
           ...tripLookups,
           // Only echo filtering and vendor boards read the timetable; delay-only feeds are not joined.

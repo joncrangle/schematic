@@ -1830,15 +1830,19 @@ These run after decoding, for direct and daemon sources alike:
   `noServiceDateTimezone` reads comes first, and a `closedDaysRead` rule replaces the default
   rating. With `datedSentencesTimezone` set, any matching manifest rule does.
 
-  Every agency also gets a guard on its network-wide notices, whether or not their closed days were
-  read. One that would rate severe now reads as a delay while every loss it states is tied to exact
-  days and every day it names is still ahead in the agency's zone. It rates as before from the first
+  Every agency also gets a guard on its network-wide, line, route and trip notices, whether or not
+  their closed days were read. Stop and segment closures never get it. One that would rate severe
+  now reads as a delay while every loss it states is tied to exact days
+  and every day it names is still ahead in the agency's zone. It rates as before from the first
   of those days on, so a notice of several days pushes no more often. A loss without a day, a
   weekday or holiday without a date, "today", "until", "from" without an end, a condition, a day
   tied to something else ("due to the parade on December 28"), and any sign of weather, a strike or
   an emergency all leave the rating alone, as does an impact period from the feed. So does a rule
   that would rate the rest of the notice severe, such as one for any wording it doesn't know, and
-  `minimumSeverity: "severe"`. A range that includes today counts as today. No manifest rule is needed for such a notice before its days.
+  `minimumSeverity: "severe"`. A range that includes today counts as today. A bare
+  "No service" line takes the day alone on the line above it, and "on these three days" takes the
+  days the sentence before it lists when their number matches. A departure time listed without a day
+  counts as a trip lost now. No manifest rule is needed for such a notice before its days.
 
 - **`statedClosures`** for full-day closures of the whole agency that the
   operator states, with a definite date or named holiday, on a page production

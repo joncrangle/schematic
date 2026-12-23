@@ -8,6 +8,7 @@ import {
   inferRouteHeadsign,
   parseHeadsign,
   resolveDirectionId,
+  isTripLabel,
   scheduledHeadsignDestination,
 } from "~/domain/surface/direction";
 import { inferDestination } from "~/domain/surface/direction/options";
@@ -149,6 +150,37 @@ describe("direction axis (agency directionInference policy)", () => {
     expect(result[1].generatedLabel).toBe("westbound");
     // The destination is still the operator's terminal, not a derived guess.
     expect(result[0].destination).toBe("Aldershot GO");
+  });
+});
+
+describe("isTripLabel", () => {
+  it.each([
+    "Route 1 Weekday Trip",
+    "Route 2/4",
+    "Route A - Saturday Regular Outbound Trip",
+    "Fairview Route - Saturdays, Regular Trip",
+    "SATURDAY_9_2025",
+    "9 2025",
+    "FAIRVIEW ROUTE   6",
+    "Loop to/from Fairview & Market",
+  ])("reads %s as naming no place", (sign) => {
+    expect(isTripLabel(sign, ["9", "Fairview Route"])).toBe(true);
+  });
+
+  it.each([
+    "Route 1 Mount Carmel",
+    "Route 2 to Downtown",
+    "Route Mall",
+    "Butler 3",
+    "Fairview",
+    "OUTBOUND-FAIRVIEW",
+    "Route 1 Fairview",
+    "Night Market",
+    "Inbound",
+    "Loop",
+    "",
+  ])("leaves %j to its reader", (sign) => {
+    expect(isTripLabel(sign, ["9", "Fairview Route"])).toBe(false);
   });
 });
 

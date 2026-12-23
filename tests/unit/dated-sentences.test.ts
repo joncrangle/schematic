@@ -1056,7 +1056,7 @@ describe("a network-wide notice about days still ahead", () => {
             name: "Fictional County Transit",
             modes: ["bus"],
             timezone,
-            jurisdiction: { country: "US" },
+            jurisdiction: { country: "us" },
             alertInterpretation: config,
           } as unknown as AgencyManifest,
         },
@@ -1205,5 +1205,121 @@ describe("a network-wide notice about days still ahead", () => {
         ],
       }),
     ).toEqual(["severe"]);
+  });
+
+  describe("on one line, route or trip", () => {
+    const reach = { line: { routeIds: ["7"] }, route: { routeIds: ["70"] } };
+    /** Read by its own effect, as such notices are in feeds. */
+    const readOn = (days: readonly string[], overrides: Partial<GenericAlert>) =>
+      days.map((day) => {
+        const now = at(`${day}T20:00:00Z`);
+        const { alerts } = interpretSnapshot(
+          {
+            header: { version: "2.0", timestamp: now },
+            tripUpdates: [],
+            vehiclePositions: [],
+            alerts: [{ ...posted, effect: "NO_SERVICE", ...overrides }],
+          },
+          {
+            agencyId: "fictional",
+            now,
+            interpretation: { lineIds: ["7"] },
+            manifest: {
+              name: "Fictional County Transit",
+              modes: ["bus"],
+              timezone: "America/Vancouver",
+              jurisdiction: { country: "ca" },
+            } as unknown as AgencyManifest,
+          },
+        );
+        const [{ severity, scope } = { severity: "none", scope: "none" }] = alerts.filter(
+          ({ lifecycle }) => lifecycle === "active",
+        );
+        return `${scope} ${severity}`;
+      });
+
+    const westCoast = {
+      title:
+        "West Coast Express will not operate on Mon, Dec 28 in leiu of Boxing Day. Some online trip planners may incorrectly show trips operating on this day.",
+      description:
+        "Holiday schedule as follows:\nChristmas Eve: Thursday, Dec. 24\nWCE will operate earlier eastbound service on Dec. 24. Trains will depart from Waterfront Station at 1:00 p.m., 3:00 p.m., 4:20 p.m., 5:30 p.m., and 6:20 p.m. There are no changes to morning service.\nChristmas Day: Friday, Dec. 25\nNo Service\nBoxing Day (in lieu of): Monday, Dec. 28\nNo Service\nNew Years Eve: Thursday, Dec. 31\nWCE will operate earlier eastbound service on Dec. 31. Trains will depart from Waterfront Station at 1:00 p.m., 3:00 p.m., 4:20 p.m., 5:30 p.m., and 6:20 p.m. There are no changes to morning service.\nNew Years Day: Friday, Jan. 1\nNo Service",
+    };
+    const threeStats = {
+      title: "Modified Service",
+      description:
+        "Please be advised that due to the upcoming holidays we have three stats. Christmas Day the 25th, Boxing Day which will be observed Dec 28th and New Year's Day on January 1. There will be no service on these three days.\nRegular transit service will run Dec 29, 30, 31 and full regular services will resume on January 4th.\nBC Transit thanks you for your patience and apologizes for any inconvenience this may cause. For information on schedules and to sign up for alerts, please visit www.bctransit.com",
+    };
+
+    it.each(["line", "route"] as const)("rates a %s severe only from its first day", (scope) => {
+      const days = ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-28", "2027-01-01"];
+      const rated = (...severities: string[]) => severities.map((one) => `${scope} ${one}`);
+      expect(readOn(days, { ...reach[scope], ...westCoast })).toEqual(
+        rated("degraded", "severe", "severe", "severe", "severe"),
+      );
+      expect(readOn(days, { ...reach[scope], ...threeStats })).toEqual(
+        rated("degraded", "degraded", "severe", "severe", "severe"),
+      );
+    });
+
+    const trips = { ...reach.route, tripScoped: true as const, tripIds: ["a", "b", "c", "d"] };
+
+    it("rates trips severe only from their day", () => {
+      const description = "Evening trips are cancelled on December 24.";
+      expect(
+        readOn(["2026-12-23", "2026-12-24"], { ...trips, title: "Route 7", description }),
+      ).toEqual(["trip degraded", "trip severe"]);
+    });
+
+    it.each<[string, Partial<GenericAlert>]>([
+      [
+        "departures listed without a day",
+        { ...trips, description: "4:52 PM\n5:38 PM\nNo service on December 25." },
+      ],
+      [
+        "a label without a day",
+        {
+          ...trips,
+          title: "Cancelled Trips",
+          description: "Select Route 1 cancellations after 3pm, Christmas Eve.",
+        },
+      ],
+      [
+        "days that don't match their count",
+        { description: "Our holidays are December 25 and 28. No service on these three days." },
+      ],
+      [
+        "days listed beside one that can't be read",
+        { description: "Our holidays are Easter, December 25 and 28. No service on these days." },
+      ],
+      [
+        "days that only bound the service before them",
+        { description: "Buses run until December 25. No service on these days." },
+      ],
+      ["a bare loss under other words", { description: "December 25 schedule\nNo service" }],
+      ["a bare loss above a day", { description: "No service\nDecember 25" }],
+      ["a range that has begun", { description: "No service December 20 through January 8." }],
+      [
+        "a reopening day",
+        { description: "All sailings are cancelled until repairs end. Next update December 29." },
+      ],
+    ])("stays severe for %s", (_name, overrides) => {
+      const [rated] = readOn(["2026-12-23"], { ...reach.line, title: "Notice", ...overrides });
+      expect(rated).toMatch(/ severe$/u);
+    });
+
+    it("leaves a stop closure as it was", () => {
+      const stop = { stopScoped: true, affectedStations: ["Harbor Station"] };
+      const [rated] = readOn(["2026-12-23"], {
+        ...stop,
+        title: "Harbor Station",
+        description: "Harbor Station will be closed on December 25.",
+      });
+      expect(rated).toBe("station severe");
+    });
+  });
+
+  it("reads a numeric day month first in the United States alone", () => {
+    const description = "Our Harbor route will not run on 1/2/2027.";
+    expect(ratedOn(["2026-12-23", "2027-01-02"], { description })).toEqual(["degraded", "severe"]);
   });
 });

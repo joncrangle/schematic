@@ -1,5 +1,5 @@
 import { Effect } from "effect";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   createGenericStationsSource,
   STATION_FEED_CACHE_TTL_MS,
@@ -167,6 +167,12 @@ it.each([
   [
     "loops under a sign that names only its route",
     { patternEnds: ["hub-b", "hub-a"], headsign: "Route_4" },
+    "Loop",
+    true,
+  ],
+  [
+    "loops under a sign that names only its route and day",
+    { patternEnds: ["hub-b", "hub-a"], headsign: "Route 7 Weekday Trip" },
     "Loop",
     true,
   ],
@@ -383,6 +389,81 @@ describe("generic stations source", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  describe("a new isolate whose read is refused", () => {
+    const start = 1_700_000_000_000;
+    const departsAt = start + 200_000;
+    let feed: "good" | "empty" | "refused";
+    let match: ReturnType<typeof vi.fn>;
+
+    beforeEach(() => {
+      feed = "good";
+      const stored = new Map<string, Response>();
+      match = vi.fn(async (key: Request) => stored.get(key.url)?.clone());
+      vi.stubGlobal("caches", {
+        default: {
+          match,
+          put: async (key: Request, value: Response) => void stored.set(key.url, value),
+        },
+      });
+      vi.useFakeTimers({ toFake: ["Date"] });
+      vi.setSystemTime(start);
+    });
+    afterEach(() => {
+      vi.useRealTimers();
+      vi.unstubAllGlobals();
+    });
+
+    const readFromNewIsolate = async (otherFeeds: readonly string[] = []) => {
+      const source = createGenericStationsSource({
+        agencyId: "refusing-agency",
+        stations: [unionStation],
+        feeds: ["https://example.test/refusing", ...otherFeeds].map((url) => ({
+          kind: "trip_updates" as const,
+          url,
+          format: "protobuf" as const,
+          departureGraceSeconds: 600,
+        })),
+        fetch: vi.fn(async (input) => {
+          if (feed === "empty" || String(input).endsWith("/other"))
+            return new Response(new Uint8Array(encodeFeedHeader(start / 1_000)));
+          return feed === "refused"
+            ? new Response("refused", { status: 401 })
+            : new Response(new Uint8Array(buildTripFeedBytes("good-trip", departsAt / 1_000)));
+        }) as typeof fetch,
+        now: Date.now,
+      });
+      const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: [unionStation.id] }));
+      return { times: card!.arrivals.flatMap((row) => row.times), stale: card!.arrivalsStale };
+    };
+
+    it.each([
+      ["the only feed", []],
+      ["one of two feeds", ["https://example.test/other"]],
+    ])("lists the last good calls until they are due, when %s refuses", async (_, others) => {
+      expect(await readFromNewIsolate(others)).toEqual({ times: [departsAt], stale: undefined });
+      expect(match).toHaveBeenCalledTimes(1);
+
+      feed = "refused";
+      vi.setSystemTime(start + 60_000);
+      expect(await readFromNewIsolate(others)).toEqual({ times: [departsAt], stale: true });
+      expect(match).toHaveBeenCalledTimes(3);
+
+      vi.setSystemTime(departsAt + 1);
+      expect(await readFromNewIsolate(others)).toEqual({ times: [], stale: true });
+    });
+
+    it("lists nothing after a complete read that was empty", async () => {
+      await readFromNewIsolate();
+      feed = "empty";
+      vi.setSystemTime(start + 30_000);
+      expect(await readFromNewIsolate()).toEqual({ times: [], stale: undefined });
+
+      feed = "refused";
+      vi.setSystemTime(start + 60_000);
+      expect(await readFromNewIsolate()).toEqual({ times: [], stale: true });
+    });
   });
 
   it("uses the GTFS direction id when a trip entity id is not directional", async () => {
@@ -1333,7 +1414,50 @@ it("labels a trip whose static sign states only Ouest", async () => {
   expect(rows).toEqual([{ ...expected, minutes: [5] }]);
 });
 
-describe("a timetabled trip with no sign ending at a stop no station covers", () => {
+it("labels a live bus signed only by a line drawn as a ring", async () => {
+  const now = 1_700_000_000_000;
+  const schematic = makeStationSchematic(["Hub", "Mill", "Quay"], "7");
+  const corners = [
+    { x: 0, y: 0 },
+    { x: 40, y: 90 },
+    { x: 80, y: 20 },
+    { x: 0, y: 0 },
+  ];
+  const source = createAgencyProvider({
+    manifest: makeTestManifest({
+      stationService: { routeType: "bus" },
+      realtime: {
+        feeds: [
+          {
+            kind: "station_departures",
+            format: "json",
+            url: "https://ring-sign.test/stops/{stopId}",
+            responseMapping: {
+              routesPath: "$",
+              routeIdField: "route",
+              departuresField: "$",
+              timeField: "at",
+              headsignField: "sign",
+            },
+          },
+        ],
+      },
+    }),
+    schematic: { ...schematic, lines: [{ ...schematic.lines[0]!, points: corners }] },
+  }).createStationsSource!({
+    fetch: (async () =>
+      Response.json([
+        { route: "7", at: new Date(now + 60_000).toISOString(), sign: "Route 7" },
+      ])) as unknown as typeof fetch,
+    now: () => now,
+  });
+
+  const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
+
+  expect(card!.arrivals).toMatchObject([{ label: "Loop", isLoop: true }]);
+});
+
+describe("a timetabled trip with no destination ending at a stop no station covers", () => {
   const end = { stopId: "harbour-kerb", stopSequence: 9 };
   const rowsFor = (
     terminal: object,
@@ -1345,9 +1469,11 @@ describe("a timetabled trip with no sign ending at a stop no station covers", ()
     });
   const named = () => Effect.succeed(new Map([["harbour-kerb", "Harbour"]]));
 
-  it("names its last stop", async () => {
-    const terminal = {};
-
+  it.each([
+    ["is blank", {}],
+    ["names only its route and day", { headsign: "Route 4 Weekday Trip" }],
+    ["ends in another route's number", { headsign: "Market to Route 81" }],
+  ])("names its last stop when its sign %s", async (_name, terminal) => {
     expect(await rowsFor(terminal, named)).toMatchObject([{ label: "→ Harbour", minutes: [5] }]);
   });
 

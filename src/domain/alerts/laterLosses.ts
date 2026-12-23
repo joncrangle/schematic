@@ -46,6 +46,22 @@ function compile() {
     ),
     observance:
       /,? (?:in observance of|to observe|per) (?:the )?(?:(?:christmas|new year'?s?)(?: (?:and|&) new year'?s?)?(?: days?| eve)?(?: holidays?)?(?! (?:eve|week|break))|holidays?(?: (?:schedule|season))?)(?= ?(?:$|[.,;!)]))/gu,
+    /** The holiday a day off replaces, as in "December 28 in lieu of Boxing Day". */
+    replaced: new RegExp(
+      String.raw`,? ?(?:\(in (?:lieu|leiu)(?: of)?\)|\bin (?:lieu|leiu) of (?:the )?${HOLIDAY}\b(?! (?:eve|week|break)))`,
+      "gu",
+    ),
+    observed: new RegExp(
+      String.raw`\b${HOLIDAY},? (?:which )?(?:(?:will be|is) )?observed (?:on )?(?=${day})`,
+      "gu",
+    ),
+    unchanged: /\bno changes?\b/gu,
+    /** A line that is only a day, so the bare loss below it is on that day. */
+    heading: new RegExp(String.raw`^(?:(?:${HOLIDAY}|${day})[ :,()-]*)+$`, "u"),
+    bareLoss: /^(?:there (?:is|will be) )?(?:no (?:bus |train |transit )?service|closed)[.!]?$/u,
+    listed: /\bon (?:these|those) (?:(?<count>two|three|four|five|\d) )?(?:days|dates)\b/u,
+    /** A departure listed alone, which is a trip of the current day. */
+    departure: /^(?:[-•*] ?)?T(?! ?(?:-|to T|until|till))/u,
     aside:
       /https?:\/\/\S+|\S+@\S+|\b(?:[\w-]+\.)+(?:com|org|net|gov|us|ca)\b\S*|(?:\+?1[ .-]?)?\(?\b\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b/gu,
     time: /\b\d{1,2}(?::\d{2})? ?[ap](?:\.m\.|m\b)|\bnoon\b|\bmidnight\b/gu,
@@ -84,11 +100,16 @@ interface Span {
   readonly last: number;
 }
 
+interface DatedText {
+  readonly text: string;
+  readonly days: readonly (readonly Span[])[];
+}
+
 /**
  * Replaces each day with a token such as `<0>`, joining lists and ranges into one. Undefined when
  * a range runs backwards. A day that can't be read stays as written.
  */
-function withDays(text: string, today: number, isMonthFirst: boolean) {
+function withDays(text: string, today: number, isMonthFirst: boolean): DatedText | undefined {
   const { dotted, named, numeric, holiday, more, beside, range, list } = compiled!;
   const days: (readonly Span[])[] = [];
   const add = (spans: readonly Span[]) => `<${days.push(spans) - 1}>`;
@@ -134,6 +155,12 @@ function withDays(text: string, today: number, isMonthFirst: boolean) {
       const [month, date] = holidayDate(name!)!.split("-").map(Number);
       return token(whole, dayOf(month!, date!, undefined, weekday));
     });
+  // "Christmas Day the 25th"
+  read = read.replace(
+    /(<(\d+)>),? the (\d{1,2})(?:st|nd|rd|th)\b/gu,
+    (whole: string, named: string, index: string, date: string) =>
+      new Date(days[Number(index)]![0]!.first).getUTCDate() === Number(date) ? named : whole,
+  );
   let isBackwards = false;
   const merge = (
     pattern: RegExp,
@@ -170,6 +197,31 @@ function withDays(text: string, today: number, isMonthFirst: boolean) {
   return isBackwards ? undefined : { text: read, days };
 }
 
+const COUNTS = ["two", "three", "four", "five"];
+
+/**
+ * Ties "on these three days" to the days the sentence before it lists. It stays as written, so
+ * undated, when that sentence says more than a list or its days don't match the count.
+ */
+function withListedDays(sentence: string, before: DatedText | undefined): string {
+  const { listed, unread, bounded, beyond, condition, loss } = compiled!;
+  const match = listed.exec(sentence);
+  if (!match || !before) return sentence;
+  if ([unread, bounded, beyond, condition, loss].some((wording) => wording.test(before.text)))
+    return sentence;
+  const spans = spansOf(before);
+  const count = match.groups!.count;
+  const stated = count && (COUNTS.indexOf(count) + 2 || Number(count));
+  const isExact = spans.every(({ first, last }) => first === last);
+  const total = new Set(spans.map(({ first }) => first)).size;
+  if (total === 0 || (stated && (!isExact || total !== stated))) return sentence;
+  // The days themselves are already among those the notice names.
+  return sentence.replace(listed, "on <0>");
+}
+
+const spansOf = ({ text, days }: DatedText): Span[] =>
+  [...text.matchAll(/<(\d+)>/gu)].flatMap(([, index]) => days[Number(index)]!);
+
 /** True when every loss a sentence states is tied to a day of its own. */
 function datesEveryLoss(sentence: string): boolean {
   const { loss, condition, between, beyond, bounded, unread, lead, clause, day, state } = compiled!;
@@ -204,8 +256,9 @@ export function besideLaterLosses(
   country?: string,
 ): string | undefined {
   compiled ??= compile();
-  const { present, loss, observance, aside, time, label } = compiled;
-  const texts = [alert, ...(alert.mergedWording ?? [])].flatMap(({ title, description }) =>
+  const { present, loss, observance, aside, time, label, replaced, observed, unchanged } = compiled;
+  const { heading, bareLoss, departure, day } = compiled;
+  const texts = [alert, ...(alert.mergedWording ?? [])].flatMap(({ title = "", description }) =>
     // Some boards cut the text short to make the title.
     description && key(description).startsWith(key(title.replace(/\s*(?:…|\.{3})$/u, "")))
       ? [description]
@@ -219,6 +272,7 @@ export function besideLaterLosses(
   const spans: Span[] = [];
   const beside: string[] = [];
   let isDated = false;
+  let before: DatedText | undefined;
   for (const stated of sentencesOf(whole.replace(/\]\([^)]*\)/gu, "] ").replace(/ \/ /gu, "\n"))) {
     const plainText = key(stated)
       .replace(/[‐‑‒–—]/gu, "-")
@@ -226,17 +280,28 @@ export function besideLaterLosses(
       .replace(aside, " ")
       .replace(time, "T")
       .replace(observance, "")
+      .replace(replaced, "")
+      .replace(unchanged, " ")
       .replace(/ {2,}/gu, " ")
       .trim();
-    const read = withDays(plainText, today, country === "US");
-    if (!read) return undefined;
-    for (const [, index] of read.text.matchAll(/<(\d+)>/gu))
-      spans.push(...read.days[Number(index)]!);
+    const dated = withDays(plainText, today, country === "us");
+    if (!dated) return undefined;
+    const read = { ...dated, text: dated.text.replace(observed, "") };
+    const above = before;
+    before = read;
+    spans.push(...spansOf(read));
+    if (departure.test(read.text) && !day.test(read.text)) return undefined;
     const losses = read.text
       .replace(label, "\n")
       .split("\n")
       .filter((line) => loss.test(line));
-    if (!losses.every(datesEveryLoss)) return undefined;
+    const isUnderDay =
+      above !== undefined &&
+      bareLoss.test(read.text) &&
+      heading.test(above.text) &&
+      day.test(above.text);
+    if (!isUnderDay && !losses.every((line) => datesEveryLoss(withListedDays(line, above))))
+      return undefined;
     if (losses.length > 0) isDated = true;
     else beside.push(stated);
   }
