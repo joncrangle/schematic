@@ -1,0 +1,213 @@
+{
+  "id": "pullman-transit",
+  "name": "Pullman Transit",
+  "shortName": "Pullman Transit",
+  "serviceArea": "Pullman, Washington",
+  "brandColor": "#273695",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wa"
+  },
+  "bounds": [
+    {
+      "minLat": 46.71,
+      "maxLat": 46.753,
+      "minLon": -117.211,
+      "maxLon": -117.143
+    }
+  ],
+  "focus": {
+    "lat": 46.7321,
+    "lon": -117.1819
+  },
+  "cityPresets": [
+    {
+      "name": "Transfer Station",
+      "lat": 46.7321,
+      "lon": -117.1819
+    },
+    {
+      "name": "Flag Lane",
+      "lat": 46.7342,
+      "lon": -117.1593
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Data provided by Pullman Transit via GMV Syncromatics",
+    "url": "https://www.pullman-wa.gov/services/transit/index.php",
+    "license": "Published for Pullman Transit by GMV Syncromatics without a key or terms gate. No explicit open-data licence or reuse terms were found.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["3135", "3137", "3138", "3544", "3989", "3545", "3549"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Pullman Transit GTFS",
+        "url": "https://pullmanbusbeacon.com/gtfs.zip",
+        "cacheFileName": "pullman-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#273695",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "3139": "Apt",
+    "3989": "CSE",
+    "5328": "Campus"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://pullmanbusbeacon.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://pullmanbusbeacon.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://pullmanbusbeacon.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.pullman-wa.gov/services/transit/index.php",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "pollIntervalSeconds": 900,
+      "noticeBlocks": {
+        "block": "[id^=\"post\"]"
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "lineIds": ["Blue", "Silver", "Loop", "Paradise", "CSE", "Wheat", "Lentil"],
+    "routeLineMap": {
+      "3135": "Blue",
+      "3137": "Silver",
+      "3138": "Loop",
+      "3544": "Paradise",
+      "3989": "CSE",
+      "3545": "Wheat",
+      "3549": "Lentil"
+    },
+    "rules": [
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "route cancelled",
+            "route canceled",
+            "routes cancelled",
+            "routes canceled",
+            "service cancelled",
+            "service canceled",
+            "service is cancelled",
+            "service is canceled",
+            "not running",
+            "will not be running",
+            "not operating",
+            "will not run",
+            "will not operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["cancelled", "canceled", "cancellation", "delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}
