@@ -1158,6 +1158,9 @@ describe("scheduledHeadsignDestination", () => {
     ["4", "4", undefined],
     ["  ", "4", undefined],
     [undefined, "4", undefined],
+    ["M1 - Merced West", "M1", "Merced West"],
+    ["12 – Downtown", "12", "Downtown"],
+    ["10th - Main", "M1", "10th - Main"],
   ])("reads %j on route %s as %j", (headsign, routeId, expected) => {
     expect(scheduledHeadsignDestination(headsign, routeId)).toBe(expected);
   });
