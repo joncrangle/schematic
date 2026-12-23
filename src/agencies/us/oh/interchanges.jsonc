@@ -4,6 +4,33 @@
 
 [
   {
+    "id": "amtrak-sorta-cincinnati-union-terminal",
+    "endpoints": [
+      {
+        "agencyId": "sorta",
+        "stationName": "Museum Center",
+        "stationId": "museum-center",
+        "feedStopIds": [
+          "DAL1455w",
+          "DALCOUe",
+          "DALHOPn",
+          "DALHOPs",
+          "GESDALi",
+          "GESDALo",
+          "KENDENe",
+          "MUSCEN"
+        ]
+      },
+      {
+        "agencyId": "amtrak",
+        "stationName": "Cincinnati Union Terminal",
+        "feedStopIds": [
+          "CIN"
+        ]
+      }
+    ]
+  },
+  {
     "id": "laketran-parta-clevelandlouisstokesva",
     "endpoints": [
       {
@@ -18,6 +45,112 @@
         "agencyId": "parta",
         "stationName": "Cleveland Louis Stokes VA",
         "stationId": "cleveland-va"
+      }
+    ]
+  },
+  {
+    "id": "sorta-tank-5thatelm",
+    "endpoints": [
+      {
+        "agencyId": "sorta",
+        "stationName": "5TH ST & ELM ST",
+        "feedStopIds": [
+          "4THPLUw",
+          "4THRAC",
+          "5THELMi",
+          "5THVINi",
+          "6THELMw",
+          "6THPLU",
+          "6THRAC",
+          "7THPLUi",
+          "7THRACi",
+          "CEN4THi",
+          "RAC6THi",
+          "RAC7THi"
+        ]
+      },
+      {
+        "agencyId": "tank",
+        "stationName": "5th at Elm",
+        "stationId": "fifth-at-elm"
+      }
+    ]
+  },
+  {
+    "id": "sorta-tank-government-square",
+    "endpoints": [
+      {
+        "agencyId": "sorta",
+        "stationName": "Government Square",
+        "stationId": "government-square"
+      },
+      {
+        "agencyId": "tank",
+        "stationName": "Government Square",
+        "stationId": "government-square"
+      }
+    ],
+    "badgeOffsets": {
+      "sorta": {
+        "dx": -59.5,
+        "dy": 28
+      },
+      "tank": {
+        "dx": -52.35,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "sorta-tank-thebanks2ndmain",
+    "endpoints": [
+      {
+        "agencyId": "sorta",
+        "stationName": "4TH ST & WALNUT ST",
+        "feedStopIds": [
+          "3RDSYCi",
+          "3RDVWALi",
+          "3RDWALi",
+          "4THMAIo",
+          "4THPOSo",
+          "4THSYC",
+          "4THVINo",
+          "4THWALo",
+          "5THFOUi",
+          "5THSYCw",
+          "6THMAI",
+          "6THRUT",
+          "GSqA",
+          "GSqB",
+          "GSqC",
+          "GSqD",
+          "GSqF",
+          "GSqH",
+          "RivTrCtr",
+          "SC-01",
+          "SC-02",
+          "SC-03",
+          "SC-18",
+          "SYC4THi",
+          "SYC5THi",
+          "VIN4THi",
+          "VIN6THo"
+        ]
+      },
+      {
+        "agencyId": "tank",
+        "stationName": "4th at Walnut",
+        "stationId": "fourth-at-walnut",
+        "feedStopIds": [
+          "22501221",
+          "401012",
+          "402022",
+          "402032",
+          "402040",
+          "412020",
+          "42501030",
+          "439062"
+        ]
       }
     ]
   }

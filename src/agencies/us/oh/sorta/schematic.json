@@ -1,0 +1,1181 @@
+{
+  "viewBoxWidth": 1600,
+  "viewBoxHeight": 1400,
+  "lines": [
+    {
+      "id": "17",
+      "name": "17 Hamilton Avenue",
+      "color": "#D64541",
+      "points": [
+        {
+          "x": 900,
+          "y": 1140
+        },
+        {
+          "x": 960,
+          "y": 1080
+        },
+        {
+          "x": 960,
+          "y": 920
+        },
+        {
+          "x": 760,
+          "y": 720
+        },
+        {
+          "x": 760,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "43",
+      "name": "43 Reading Road",
+      "color": "#1F4E9C",
+      "points": [
+        {
+          "x": 900,
+          "y": 1140
+        },
+        {
+          "x": 1060,
+          "y": 980
+        },
+        {
+          "x": 1060,
+          "y": 560
+        },
+        {
+          "x": 1220,
+          "y": 400
+        },
+        {
+          "x": 1220,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "4 Montgomery Road",
+      "color": "#2E8B57",
+      "points": [
+        {
+          "x": 900,
+          "y": 1140
+        },
+        {
+          "x": 1060,
+          "y": 980
+        },
+        {
+          "x": 1380,
+          "y": 660
+        },
+        {
+          "x": 1380,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "78",
+      "name": "78 Vine Street",
+      "color": "#C2185B",
+      "points": [
+        {
+          "x": 900,
+          "y": 1140
+        },
+        {
+          "x": 960,
+          "y": 1080
+        },
+        {
+          "x": 960,
+          "y": 420
+        },
+        {
+          "x": 1140,
+          "y": 240
+        },
+        {
+          "x": 1220,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "name": "33 Glenway Avenue",
+      "color": "#8E44AD",
+      "points": [
+        {
+          "x": 900,
+          "y": 1140
+        },
+        {
+          "x": 480,
+          "y": 1140
+        },
+        {
+          "x": 340,
+          "y": 1000
+        },
+        {
+          "x": 340,
+          "y": 880
+        },
+        {
+          "x": 400,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "21 Harrison Avenue",
+      "color": "#B8860B",
+      "points": [
+        {
+          "x": 900,
+          "y": 1140
+        },
+        {
+          "x": 820,
+          "y": 1140
+        },
+        {
+          "x": 580,
+          "y": 900
+        },
+        {
+          "x": 480,
+          "y": 900
+        },
+        {
+          "x": 400,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "id": "49",
+      "name": "49 Fairmount",
+      "color": "#5D4037",
+      "points": [
+        {
+          "x": 900,
+          "y": 1140
+        },
+        {
+          "x": 740,
+          "y": 1140
+        },
+        {
+          "x": 640,
+          "y": 1040
+        },
+        {
+          "x": 640,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "100",
+      "name": "Cincinnati Streetcar",
+      "color": "#68C9F2",
+      "points": [
+        {
+          "x": 760,
+          "y": 880
+        },
+        {
+          "x": 900,
+          "y": 880
+        },
+        {
+          "x": 900,
+          "y": 1240
+        },
+        {
+          "x": 760,
+          "y": 1240
+        },
+        {
+          "x": 760,
+          "y": 880
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "government-square",
+      "name": "Government Square",
+      "x": 900,
+      "y": 1140,
+      "lines": ["17", "43", "4", "78", "33", "21", "49", "100"],
+      "label": {
+        "x": 930,
+        "y": 1174,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "brewery-district",
+      "name": "Brewery District",
+      "x": 760,
+      "y": 880,
+      "lines": ["100"],
+      "label": {
+        "x": 736,
+        "y": 884,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "findlay-market",
+      "name": "Findlay Market",
+      "x": 760,
+      "y": 950,
+      "lines": ["100"],
+      "label": {
+        "x": 736,
+        "y": 956,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "washington-park",
+      "name": "Washington Park",
+      "x": 760,
+      "y": 1020,
+      "lines": ["100"],
+      "label": {
+        "x": 784,
+        "y": 1026,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "the-banks",
+      "name": "The Banks",
+      "x": 900,
+      "y": 1240,
+      "lines": ["100"],
+      "label": {
+        "x": 926,
+        "y": 1246,
+        "anchor": "start"
+      },
+      "terminal": false
+    },
+    {
+      "id": "museum-center",
+      "name": "Museum Center",
+      "x": 640,
+      "y": 1040,
+      "lines": ["49"],
+      "label": {
+        "x": 614,
+        "y": 1050,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fairmount",
+      "name": "Fairmount",
+      "x": 640,
+      "y": 920,
+      "lines": ["49"],
+      "label": {
+        "x": 664,
+        "y": 914,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sutter-avenue",
+      "name": "Sutter Avenue",
+      "x": 640,
+      "y": 780,
+      "lines": ["49"],
+      "label": {
+        "x": 640,
+        "y": 748,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "price-hill",
+      "name": "Price Hill",
+      "x": 480,
+      "y": 1140,
+      "lines": ["33"],
+      "label": {
+        "x": 480,
+        "y": 1182,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "glenway-crossing",
+      "name": "Glenway Crossing",
+      "x": 340,
+      "y": 960,
+      "lines": ["33"],
+      "label": {
+        "x": 314,
+        "y": 966,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "parkcrest",
+      "name": "Parkcrest Lane",
+      "x": 400,
+      "y": 820,
+      "lines": ["33", "21"],
+      "label": {
+        "x": 400,
+        "y": 786,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "westwood-avenue",
+      "name": "Harrison & Westwood",
+      "x": 580,
+      "y": 900,
+      "lines": ["21"],
+      "label": {
+        "x": 580,
+        "y": 868,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "north-bend",
+      "name": "Harrison & North Bend",
+      "x": 480,
+      "y": 900,
+      "lines": ["21"],
+      "label": {
+        "x": 474,
+        "y": 940,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "clifton",
+      "name": "Clifton",
+      "x": 880,
+      "y": 840,
+      "lines": ["17"],
+      "label": {
+        "x": 854,
+        "y": 840,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "northside",
+      "name": "Northside",
+      "x": 760,
+      "y": 680,
+      "lines": ["17"],
+      "label": {
+        "x": 734,
+        "y": 686,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "college-hill",
+      "name": "College Hill",
+      "x": 760,
+      "y": 540,
+      "lines": ["17"],
+      "label": {
+        "x": 734,
+        "y": 546,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mt-healthy",
+      "name": "Mt. Healthy",
+      "x": 760,
+      "y": 420,
+      "lines": ["17"],
+      "label": {
+        "x": 734,
+        "y": 426,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hilltop-plaza",
+      "name": "Hilltop Plaza",
+      "x": 760,
+      "y": 300,
+      "lines": ["17"],
+      "label": {
+        "x": 760,
+        "y": 268,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "uc-vine",
+      "name": "Vine & Jefferson",
+      "x": 960,
+      "y": 760,
+      "lines": ["78"],
+      "label": {
+        "x": 934,
+        "y": 766,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "st-bernard",
+      "name": "St. Bernard",
+      "x": 960,
+      "y": 650,
+      "lines": ["78"],
+      "label": {
+        "x": 934,
+        "y": 656,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "paddock-hills",
+      "name": "Paddock & Edison",
+      "x": 960,
+      "y": 540,
+      "lines": ["78"],
+      "label": {
+        "x": 934,
+        "y": 546,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lockland",
+      "name": "Lockland",
+      "x": 1050,
+      "y": 330,
+      "lines": ["78"],
+      "label": {
+        "x": 1024,
+        "y": 324,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "evendale-commons",
+      "name": "Evendale Commons",
+      "x": 1220,
+      "y": 240,
+      "lines": ["43", "78"],
+      "label": {
+        "x": 1220,
+        "y": 206,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walnut-hills",
+      "name": "Gilbert & Lincoln",
+      "x": 1060,
+      "y": 980,
+      "lines": ["43", "4"],
+      "label": {
+        "x": 1088,
+        "y": 996,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "avondale",
+      "name": "Reading & Lexington",
+      "x": 1060,
+      "y": 860,
+      "lines": ["43"],
+      "label": {
+        "x": 1086,
+        "y": 866,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bond-hill",
+      "name": "Paddock & California",
+      "x": 1060,
+      "y": 700,
+      "lines": ["43"],
+      "label": {
+        "x": 1086,
+        "y": 706,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "roselawn",
+      "name": "Roselawn",
+      "x": 1140,
+      "y": 480,
+      "lines": ["43"],
+      "label": {
+        "x": 1166,
+        "y": 494,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "reading-galbraith",
+      "name": "Reading & Galbraith",
+      "x": 1220,
+      "y": 360,
+      "lines": ["43"],
+      "label": {
+        "x": 1246,
+        "y": 366,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "norwood",
+      "name": "Norwood",
+      "x": 1200,
+      "y": 840,
+      "lines": ["4"],
+      "label": {
+        "x": 1224,
+        "y": 866,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pleasant-ridge",
+      "name": "Pleasant Ridge",
+      "x": 1310,
+      "y": 730,
+      "lines": ["4"],
+      "label": {
+        "x": 1334,
+        "y": 756,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "silverton",
+      "name": "Silverton",
+      "x": 1380,
+      "y": 600,
+      "lines": ["4"],
+      "label": {
+        "x": 1354,
+        "y": 606,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "uc-blue-ash",
+      "name": "UC Blue Ash",
+      "x": 1380,
+      "y": 360,
+      "lines": ["4"],
+      "label": {
+        "x": 1380,
+        "y": 326,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "17",
+      "num": "17",
+      "x": 728,
+      "y": 360,
+      "color": "#D64541",
+      "textColor": "#000000"
+    },
+    {
+      "line": "43",
+      "num": "43",
+      "x": 1092,
+      "y": 620,
+      "color": "#1F4E9C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 1412,
+      "y": 480,
+      "color": "#2E8B57",
+      "textColor": "#000000"
+    },
+    {
+      "line": "78",
+      "num": "78",
+      "x": 928,
+      "y": 490,
+      "color": "#C2185B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "33",
+      "num": "33",
+      "x": 400,
+      "y": 1172,
+      "color": "#8E44AD",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "21",
+      "num": "21",
+      "x": 548,
+      "y": 932,
+      "color": "#B8860B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "49",
+      "num": "49",
+      "x": 672,
+      "y": 830,
+      "color": "#5D4037",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "100",
+      "num": "SC",
+      "x": 830,
+      "y": 1272,
+      "color": "#68C9F2",
+      "textColor": "#000000"
+    }
+  ],
+  "sequences": {
+    "17": [
+      "government-square",
+      "clifton",
+      "northside",
+      "college-hill",
+      "mt-healthy",
+      "hilltop-plaza"
+    ],
+    "43": [
+      "government-square",
+      "walnut-hills",
+      "avondale",
+      "bond-hill",
+      "roselawn",
+      "reading-galbraith",
+      "evendale-commons"
+    ],
+    "4": [
+      "government-square",
+      "walnut-hills",
+      "norwood",
+      "pleasant-ridge",
+      "silverton",
+      "uc-blue-ash"
+    ],
+    "78": [
+      "government-square",
+      "uc-vine",
+      "st-bernard",
+      "paddock-hills",
+      "lockland",
+      "evendale-commons"
+    ],
+    "33": ["government-square", "price-hill", "glenway-crossing", "parkcrest"],
+    "21": ["government-square", "westwood-avenue", "north-bend", "parkcrest"],
+    "49": ["government-square", "museum-center", "fairmount", "sutter-avenue"],
+    "100": [
+      "brewery-district",
+      "findlay-market",
+      "washington-park",
+      "the-banks",
+      "government-square"
+    ]
+  },
+  "stationAliases": {
+    "id:4THWALo": "government-square",
+    "id:EVECOM": "evendale-commons",
+    "id:GCTCa": "glenway-crossing",
+    "id:GILLINi": "walnut-hills",
+    "id:GILLINo": "walnut-hills",
+    "id:GSqA": "government-square",
+    "id:GSqB": "government-square",
+    "id:GSqC": "government-square",
+    "id:GSqD": "government-square",
+    "id:GSqF": "government-square",
+    "id:GSqH": "government-square",
+    "id:HAM8097i": "hilltop-plaza",
+    "id:HAMCEDi": "college-hill",
+    "id:HAMCEDo": "college-hill",
+    "id:HAMCHAi": "northside",
+    "id:HAMHOBo": "northside",
+    "id:HAMMADi": "mt-healthy",
+    "id:HAMMADo": "mt-healthy",
+    "id:HARBOUi": "north-bend",
+    "id:HARBOUo": "north-bend",
+    "id:HARQUEo": "fairmount",
+    "id:HARWESi": "westwood-avenue",
+    "id:HILTOPi": "hilltop-plaza",
+    "id:JEFCHAi": "uc-vine",
+    "id:JEFCHAo": "uc-vine",
+    "id:JEFCORi": "uc-vine",
+    "id:LUDCLIFo": "clifton",
+    "id:LUDCLIi": "clifton",
+    "id:LUDLAFi": "clifton",
+    "id:LUDLAFo": "clifton",
+    "id:MAI7MIDo": "government-square",
+    "id:MONJESi": "norwood",
+    "id:MONNORo": "norwood",
+    "id:MONPLAi": "silverton",
+    "id:MONRIDi": "pleasant-ridge",
+    "id:MONRIDo": "pleasant-ridge",
+    "id:MONSAMo": "silverton",
+    "id:MUSCEN": "museum-center",
+    "id:PADCALi": "bond-hill",
+    "id:PADCALo": "bond-hill",
+    "id:PADEDIi": "paddock-hills",
+    "id:PADEDIo": "paddock-hills",
+    "id:PARK": "parkcrest",
+    "id:QUELAWi": "fairmount",
+    "id:QUELAWo": "fairmount",
+    "id:RAYWALi": "uc-blue-ash",
+    "id:RAYWALo": "uc-blue-ash",
+    "id:REA7155i": "roselawn",
+    "id:REA7162o": "roselawn",
+    "id:REAGALi": "reading-galbraith",
+    "id:REALEXi": "avondale",
+    "id:REALEXo": "avondale",
+    "id:ReaGaln": "reading-galbraith",
+    "id:SC-01": "the-banks",
+    "id:SC-02": "government-square",
+    "id:SC-03": "government-square",
+    "id:SC-08": "washington-park",
+    "id:SC-10": "findlay-market",
+    "id:SC-11": "brewery-district",
+    "id:SC-12": "findlay-market",
+    "id:SC-14": "washington-park",
+    "id:SC-18": "government-square",
+    "id:SUTBOLi": "sutter-avenue",
+    "id:SUTBOLo": "sutter-avenue",
+    "id:VINKESSo": "st-bernard",
+    "id:VINKESi": "st-bernard",
+    "id:WARMCPi": "price-hill",
+    "id:WARMCPo": "price-hill",
+    "id:WAYCOOi": "lockland",
+    "id:WAYCOOo": "lockland"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 200,
+      "maxX": 1520,
+      "minY": 140,
+      "maxY": 1330
+    },
+    "minZoom": 0.5,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -84.6217,
+    "refLonEast": -84.3987,
+    "refXWest": 343,
+    "refXEast": 1414,
+    "refLatNorth": 39.2507,
+    "refLatSouth": 39.0982,
+    "refYNorth": 231,
+    "refYSouth": 1110
+  },
+  "stationIndex": [
+    {
+      "id": "SC-11",
+      "schematicId": "brewery-district",
+      "name": "Brewery District",
+      "lat": 39.117535,
+      "lon": -84.520348,
+      "lines": ["100"],
+      "platformIds": ["SC-11"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "clifton",
+      "schematicId": "clifton",
+      "name": "Clifton",
+      "lat": 39.148712,
+      "lon": -84.532677,
+      "lines": ["17"],
+      "platformIds": ["LUDCLIFo", "LUDCLIi", "LUDLAFi", "LUDLAFo"],
+      "departureRouteIds": ["17", "19", "24", "51"]
+    },
+    {
+      "id": "college-hill",
+      "schematicId": "college-hill",
+      "name": "College Hill",
+      "lat": 39.198559,
+      "lon": -84.546707,
+      "lines": ["17"],
+      "platformIds": ["HAMCEDi", "HAMCEDo"],
+      "departureRouteIds": ["17", "41"]
+    },
+    {
+      "id": "EVECOM",
+      "schematicId": "evendale-commons",
+      "name": "Evendale Commons",
+      "lat": 39.250687,
+      "lon": -84.430176,
+      "lines": ["43", "78"],
+      "platformIds": ["EVECOM"],
+      "departureRouteIds": ["43", "78"]
+    },
+    {
+      "id": "fairmount",
+      "schematicId": "fairmount",
+      "name": "Fairmount",
+      "lat": 39.125809,
+      "lon": -84.548088,
+      "lines": ["49"],
+      "platformIds": ["HARQUEo", "QUELAWi", "QUELAWo"],
+      "departureRouteIds": ["21", "27", "36", "49"]
+    },
+    {
+      "id": "findlay-market",
+      "schematicId": "findlay-market",
+      "name": "Findlay Market",
+      "lat": 39.114986,
+      "lon": -84.51973,
+      "lines": ["100"],
+      "platformIds": ["SC-10", "SC-12"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "walnut-hills",
+      "schematicId": "walnut-hills",
+      "name": "Gilbert & Lincoln",
+      "lat": 39.132248,
+      "lon": -84.488098,
+      "lines": ["4", "43"],
+      "platformIds": ["GILLINi", "GILLINo"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "GCTCa",
+      "schematicId": "glenway-crossing",
+      "name": "Glenway Crossing",
+      "lat": 39.130447,
+      "lon": -84.614937,
+      "lines": ["33"],
+      "platformIds": ["GCTCa"],
+      "departureRouteIds": ["33"]
+    },
+    {
+      "id": "government-square",
+      "schematicId": "government-square",
+      "name": "Government Square",
+      "lat": 39.100323,
+      "lon": -84.510643,
+      "lines": ["100", "17", "21", "33", "4", "43", "49", "78"],
+      "platformIds": [
+        "4THWALo",
+        "GSqA",
+        "GSqB",
+        "GSqC",
+        "GSqD",
+        "GSqF",
+        "GSqH",
+        "MAI7MIDo",
+        "SC-02",
+        "SC-03",
+        "SC-18"
+      ],
+      "departureRouteIds": [
+        "1",
+        "10",
+        "100",
+        "11",
+        "16",
+        "17",
+        "19",
+        "2",
+        "20",
+        "21",
+        "23",
+        "25",
+        "27",
+        "28",
+        "29",
+        "3",
+        "30",
+        "32",
+        "33",
+        "4",
+        "40",
+        "43",
+        "46",
+        "49",
+        "50",
+        "52",
+        "6",
+        "71",
+        "74",
+        "75",
+        "77",
+        "78",
+        "8",
+        "81",
+        "82",
+        "90"
+      ]
+    },
+    {
+      "id": "north-bend",
+      "schematicId": "north-bend",
+      "name": "Harrison & North Bend",
+      "lat": 39.153217,
+      "lon": -84.602577,
+      "lines": ["21"],
+      "platformIds": ["HARBOUi", "HARBOUo"],
+      "departureRouteIds": ["21", "38", "40", "41"]
+    },
+    {
+      "id": "HARWESi",
+      "schematicId": "westwood-avenue",
+      "name": "Harrison & Westwood",
+      "lat": 39.12533,
+      "lon": -84.547708,
+      "lines": ["21"],
+      "platformIds": ["HARWESi"],
+      "departureRouteIds": ["21", "27", "36", "49"]
+    },
+    {
+      "id": "hilltop-plaza",
+      "schematicId": "hilltop-plaza",
+      "name": "Hilltop Plaza",
+      "lat": 39.240788,
+      "lon": -84.547562,
+      "lines": ["17"],
+      "platformIds": ["HAM8097i", "HILTOPi"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "lockland",
+      "schematicId": "lockland",
+      "name": "Lockland",
+      "lat": 39.223972,
+      "lon": -84.46125,
+      "lines": ["78"],
+      "platformIds": ["WAYCOOi", "WAYCOOo"],
+      "departureRouteIds": ["78"]
+    },
+    {
+      "id": "mt-healthy",
+      "schematicId": "mt-healthy",
+      "name": "Mt. Healthy",
+      "lat": 39.228767,
+      "lon": -84.548569,
+      "lines": ["17"],
+      "platformIds": ["HAMMADi", "HAMMADo"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "MUSCEN",
+      "schematicId": "museum-center",
+      "name": "Museum Center",
+      "lat": 39.109488,
+      "lon": -84.536711,
+      "lines": ["49"],
+      "platformIds": ["MUSCEN"],
+      "departureRouteIds": ["49"]
+    },
+    {
+      "id": "northside",
+      "schematicId": "northside",
+      "name": "Northside",
+      "lat": 39.163445,
+      "lon": -84.540154,
+      "lines": ["17"],
+      "platformIds": ["HAMCHAi", "HAMHOBo"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "norwood",
+      "schematicId": "norwood",
+      "name": "Norwood",
+      "lat": 39.164909,
+      "lon": -84.454254,
+      "lines": ["4"],
+      "platformIds": ["MONJESi", "MONNORo"],
+      "departureRouteIds": ["4", "90"]
+    },
+    {
+      "id": "bond-hill",
+      "schematicId": "bond-hill",
+      "name": "Paddock & California",
+      "lat": 39.175926,
+      "lon": -84.477921,
+      "lines": ["43"],
+      "platformIds": ["PADCALi", "PADCALo"],
+      "departureRouteIds": ["43", "78"]
+    },
+    {
+      "id": "paddock-hills",
+      "schematicId": "paddock-hills",
+      "name": "Paddock & Edison",
+      "lat": 39.188358,
+      "lon": -84.476608,
+      "lines": ["78"],
+      "platformIds": ["PADEDIi", "PADEDIo"],
+      "departureRouteIds": ["78"]
+    },
+    {
+      "id": "PARK",
+      "schematicId": "parkcrest",
+      "name": "Parkcrest Lane",
+      "lat": 39.146328,
+      "lon": -84.621742,
+      "lines": ["21", "33"],
+      "platformIds": ["PARK"],
+      "departureRouteIds": ["21", "33", "6"]
+    },
+    {
+      "id": "pleasant-ridge",
+      "schematicId": "pleasant-ridge",
+      "name": "Pleasant Ridge",
+      "lat": 39.182323,
+      "lon": -84.427132,
+      "lines": ["4"],
+      "platformIds": ["MONRIDi", "MONRIDo"],
+      "departureRouteIds": ["4", "8"]
+    },
+    {
+      "id": "price-hill",
+      "schematicId": "price-hill",
+      "name": "Price Hill",
+      "lat": 39.11039,
+      "lon": -84.570709,
+      "lines": ["33"],
+      "platformIds": ["WARMCPi", "WARMCPo"],
+      "departureRouteIds": ["22", "33", "36"]
+    },
+    {
+      "id": "reading-galbraith",
+      "schematicId": "reading-galbraith",
+      "name": "Reading & Galbraith",
+      "lat": 39.211712,
+      "lon": -84.447769,
+      "lines": ["43"],
+      "platformIds": ["REAGALi", "ReaGaln"],
+      "departureRouteIds": ["43", "61"]
+    },
+    {
+      "id": "avondale",
+      "schematicId": "avondale",
+      "name": "Reading & Lexington",
+      "lat": 39.14632,
+      "lon": -84.489906,
+      "lines": ["43"],
+      "platformIds": ["REALEXi", "REALEXo"],
+      "departureRouteIds": ["36", "43", "47"]
+    },
+    {
+      "id": "roselawn",
+      "schematicId": "roselawn",
+      "name": "Roselawn",
+      "lat": 39.191013,
+      "lon": -84.46244,
+      "lines": ["43"],
+      "platformIds": ["REA7155i", "REA7162o"],
+      "departureRouteIds": ["43"]
+    },
+    {
+      "id": "silverton",
+      "schematicId": "silverton",
+      "name": "Silverton",
+      "lat": 39.193508,
+      "lon": -84.400169,
+      "lines": ["4"],
+      "platformIds": ["MONPLAi", "MONSAMo"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "st-bernard",
+      "schematicId": "st-bernard",
+      "name": "St. Bernard",
+      "lat": 39.163113,
+      "lon": -84.503494,
+      "lines": ["78"],
+      "platformIds": ["VINKESSo", "VINKESi"],
+      "departureRouteIds": ["53", "78"]
+    },
+    {
+      "id": "sutter-avenue",
+      "schematicId": "sutter-avenue",
+      "name": "Sutter Avenue",
+      "lat": 39.14032,
+      "lon": -84.557137,
+      "lines": ["49"],
+      "platformIds": ["SUTBOLi", "SUTBOLo"],
+      "departureRouteIds": ["49"]
+    },
+    {
+      "id": "SC-01",
+      "schematicId": "the-banks",
+      "name": "The Banks",
+      "lat": 39.098217,
+      "lon": -84.509896,
+      "lines": ["100"],
+      "platformIds": ["SC-01"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "uc-blue-ash",
+      "schematicId": "uc-blue-ash",
+      "name": "UC Blue Ash",
+      "lat": 39.23383,
+      "lon": -84.399087,
+      "lines": ["4"],
+      "platformIds": ["RAYWALi", "RAYWALo"],
+      "departureRouteIds": ["4", "5", "70"]
+    },
+    {
+      "id": "uc-vine",
+      "schematicId": "uc-vine",
+      "name": "Vine & Jefferson",
+      "lat": 39.13063,
+      "lon": -84.511368,
+      "lines": ["78"],
+      "platformIds": ["JEFCHAi", "JEFCHAo", "JEFCORi"],
+      "departureRouteIds": ["12", "19", "36", "38", "78"]
+    },
+    {
+      "id": "washington-park",
+      "schematicId": "washington-park",
+      "name": "Washington Park",
+      "lat": 39.109982,
+      "lon": -84.518463,
+      "lines": ["100"],
+      "platformIds": ["SC-08", "SC-14"],
+      "departureRouteIds": ["100"]
+    }
+  ]
+}
