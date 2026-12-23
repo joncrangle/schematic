@@ -280,8 +280,10 @@
           "textPatterns": [
             "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
             "\\bno (bus |rail |light rail |train |incline )?service\\b",
-            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)",
-            "\\b(bus|rail) (shuttles?|substitution|bridges?)\\b"
+            "(?<!(?:\\bthe (?:[\\w&'-]+ ){0,4}(?:elevators?|escalators?)(?: (?!(?:is|are|was|were|will|has|have|trains?|rail|bus|buses|service|lines?|routes?|incline|but|while|because|so)\\b)[\\w&'-]+){0,8}|\\b(?:elevators?|escalators?)(?: (?!(?:is|are|was|were|will|has|have|trains?|rail|bus|buses|service|lines?|routes?|incline|but|while|because|so|stations?)\\b)[\\w&'-]+){0,8})(?: (?:is|are|will|will be|has been|have been))?(?: (?:currently|temporarily))? )\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)",
+            "\\b(bus|rail) (shuttles?|substitution|bridges?)\\b",
+            "(?<!\\bthe (?:[\\w&'-]+ ){0,4}(?:elevators?|escalators?)(?: (?!(?:is|are|was|were|will|has|have|trains?|rail|bus|buses|service|lines?|routes?|incline|but|while|because|so)\\b)[\\w&'-]+){0,8} )\\bstations?(?: (?:is|are|will|will be|has been|have been))?(?: (?:currently|temporarily))?(?: will)? (closed|close|closures?)\\b",
+            "\\b(trains|rail cars|light rail vehicles) (will not|won['’]t|are not|do not) (be )?(stop|stopping|serve|serving)\\b"
           ]
         },
         "result": {
@@ -306,6 +308,19 @@
         },
         "result": {
           "kind": "accessibility",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 195,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"],
+          "textPatterns": [
+            "^(?=.*\\bnew\\b)(?=.*\\bopen(ed|ing)?\\b)(?:(?:multiple|new|prtx|university|line|stops?|stations?|shelters?|now|open|opened|opening|the|of|are|\\d{1,2}/\\d{1,2})[\\s.:,!-]*)+$"
+          ]
+        },
+        "result": {
+          "kind": "information",
           "severity": "normal"
         }
       },
