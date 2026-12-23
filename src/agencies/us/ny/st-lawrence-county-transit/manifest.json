@@ -1,0 +1,213 @@
+{
+  "id": "st-lawrence-county-transit",
+  "name": "St. Lawrence County Public Transit",
+  "shortName": "SLC",
+  "serviceArea": "St. Lawrence County, New York",
+  "brandColor": "#1F4E9B",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ny"
+  },
+  "bounds": [
+    {
+      "minLat": 44.55,
+      "maxLat": 44.99,
+      "minLon": -75.24,
+      "maxLon": -74.61
+    },
+    {
+      "minLat": 44.5,
+      "maxLat": 44.75,
+      "minLon": -75.66,
+      "maxLon": -75.24
+    },
+    {
+      "minLat": 44.3,
+      "maxLat": 44.5,
+      "minLon": -75.76,
+      "maxLon": -75.42
+    }
+  ],
+  "focus": {
+    "lat": 44.595,
+    "lon": -75.168
+  },
+  "cityPresets": [
+    {
+      "name": "Canton Village Park",
+      "lat": 44.595,
+      "lon": -75.1679
+    },
+    {
+      "name": "Potsdam Walmart",
+      "lat": 44.6619,
+      "lon": -75.0272
+    }
+  ],
+  "routeShortNames": {
+    "5809": "12",
+    "5810": "31",
+    "5806": "61",
+    "5811": "62",
+    "5807": "63",
+    "5804": "65",
+    "5805": "66",
+    "5854": "67",
+    "5808": "68",
+    "5812": "69",
+    "5855": "70A",
+    "5813": "70B",
+    "5856": "71",
+    "5857": "73",
+    "5858": "74",
+    "9062": "80",
+    "9125": "81"
+  },
+  "popularSurfaceRoutes": ["5808", "5812", "5854", "5813", "5855", "5804", "5809", "5806"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "St. Lawrence County Public Transit, via Passio Technologies",
+    "url": "https://slcnypublictransit.com/",
+    "license": "Published for St. Lawrence County Public Transit through Passio GO. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "St. Lawrence County Public Transit GTFS (Passio)",
+        "url": "https://passio3.com/stlawrence/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "st-lawrence-county-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F4E9B",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/stlawrence/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/stlawrence/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/stlawrence/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://slcnypublictransit.com/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": "[id^=\"wp--skip-link\"] > p"
+      },
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["12", "31", "61", "62", "63", "66", "70A", "74"],
+    "routeLineMap": {
+      "5809": "12",
+      "5810": "31",
+      "5806": "61",
+      "5811": "62",
+      "5807": "63",
+      "5805": "66",
+      "5855": "70A",
+      "5858": "74"
+    },
+    "datedSentencesTimezone": "America/New_York",
+    "rules": [
+      {
+        "priority": 700,
+        "match": {
+          "titleIncludes": ["Track your bus with Passio Go"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike|detour\\w*)\\b)(?![\\s\\S]*\\bno service\\b(?! (?:will operate )?on (?:thanksgiving|christmas|new year['’]?s)))[\\s\\S]*"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?|shuttles?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (\\w+ )?(bus |shuttle )?services?\\b",
+            "\\bwill not (be )?(run(ning)?|operat(e|ing))\\b(?! (via|on (\\w+ ){0,3}(street|st|avenue|ave|road|rd|drive|dr)\\b))"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|(reduced|weekend|holiday) (holiday )?(schedules?|service)|delay(s|ed)?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
