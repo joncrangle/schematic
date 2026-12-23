@@ -1,0 +1,210 @@
+{
+  "id": "citrus-connection",
+  "name": "Citrus Connection",
+  "shortName": "Citrus Connection",
+  "serviceArea": "Polk County, Florida, including Lakeland, Winter Haven and Bartow",
+  "brandColor": "#0D85AA",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "fl"
+  },
+  "bounds": [
+    {
+      "minLat": 27.74,
+      "maxLat": 28.151,
+      "minLon": -82.057,
+      "maxLon": -81.555
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Lakeland Downtown Terminal",
+      "lat": 28.045207,
+      "lon": -81.957751
+    },
+    {
+      "name": "Winter Haven Downtown Terminal",
+      "lat": 28.027336,
+      "lon": -81.73194
+    },
+    {
+      "name": "Polk County Courthouse",
+      "lat": 27.898406,
+      "lon": -81.844466
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Citrus Connection (Lakeland Area Mass Transit District), data via Availtec InfoPoint",
+    "url": "https://ridecitrus.com/",
+    "license": "No explicit licence or reuse terms were found for these keyless feeds.",
+    "licenseIsStatement": true
+  },
+  "routeShortNames": {
+    "1": "Gold N",
+    "2": "Blue 1",
+    "10": "Gold S",
+    "12": "Purple",
+    "13": "Red",
+    "22": "Silver",
+    "30": "30",
+    "150": "15"
+  },
+  "popularSurfaceRoutes": ["1", "2", "10", "12", "13", "22", "30", "150"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Citrus Connection GTFS",
+        "url": "https://ccbusinfo.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "citrus-connection-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0D85AA",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://ccbusinfo.com/InfoPoint/gtfs-realtime.ashx?type=vehicleposition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://ccbusinfo.com/InfoPoint/gtfs-realtime.ashx?type=tripupdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://ccbusinfo.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial"
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://ridecitrus.com/",
+      "coverage": "partial",
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".feed-card"
+      },
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "requestTimeoutMs": 8000,
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["1", "2", "10", "12", "13", "22", "30", "150"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['\u2019]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 30,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  }
+}
