@@ -393,7 +393,6 @@ export const JsonAlertParserSchema = Schema.Union([
   Schema.Literal("tripshot-rider-notices"),
   Schema.Literal("service-message-list"),
   Schema.Literal("bustime-service-bulletins"),
-  Schema.Literal("peak-transit-notices"),
   Schema.Literal("etaspot-announcements"),
   Schema.Literal("downtowner-announcements"),
   Schema.Literal("opentripplanner-subway-alerts"),
