@@ -726,7 +726,9 @@ the `FEED_SWIFTLY_PUBLIC_TOKEN` deployment secret. Never
 commit the credential or put it in a browser variable.
 
 Core reads `/info/<agency-key>/routes?verbose=true` hourly to join route IDs
-and stop codes. Keep static route IDs as the canonical IDs. One predictions
+and stop codes. Keep static route IDs as the canonical IDs. When two static routes
+share a name, the directory can leave one out. Core still reads it, at the stops
+the directory lists for other routes. One predictions
 request names up to 50 stops and returns every route at them, because the
 agencies share one key. Swiftly refuses a whole request with HTTP 400 for one
 stop it no longer knows, so those stops are then asked for one at a time. Wire
