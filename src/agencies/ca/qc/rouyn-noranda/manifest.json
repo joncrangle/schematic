@@ -512,14 +512,6 @@
       "requestTimeoutMs": 10000
     }
   ],
-  "routeIdNormalization": {
-    "aliases": {
-      "4817434272858112": "1",
-      "4877650251218944": "1+",
-      "4792056082857984": "2",
-      "4830490738556928": "2+"
-    }
-  },
   "popularSurfaceRoutes": ["1", "1+", "2", "2+"],
   "alertInterpretation": {
     "lineIds": ["1", "2"],

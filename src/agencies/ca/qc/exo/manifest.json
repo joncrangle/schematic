@@ -1282,7 +1282,6 @@
       "languageGroup": "customer-notices"
     }
   ],
-  "lineIds": ["VH", "SJ", "SH", "CA", "MA"],
   "alertInterpretation": {
     "preserveFeedPeriods": true,
     "routeLineMap": {

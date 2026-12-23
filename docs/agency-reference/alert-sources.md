@@ -1406,7 +1406,8 @@ These run after decoding, for direct and daemon sources alike:
   will not run or provide service, or that `we` or the agency by name are closed
   or will not run or provide service.
   The name may be the manifest's `name` or `shortName`, or its initials, so a
-  neighbour's closure on a shared board adds nothing. When a sentence says the
+  neighbour's closure on a shared board adds nothing. `No A or B services`
+  counts when either name is the agency's. When a sentence says the
   day before runs until an hour after midnight, the closure starts then. A
   closure more than 45 days old isn't added. `No regular service`,
   part of the service, an exception, a range or a wrong weekday adds nothing.
