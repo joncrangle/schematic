@@ -448,6 +448,28 @@ describe("static interchange detection", () => {
     ).toThrow(/Ambiguous name-only endpoint/);
   });
 
+  it("names a station alike in whatever order its platforms are stored", () => {
+    const platforms = ["b", "a"].map((id) => ({
+      id: `platform-${id}`,
+      name: `Central ${id.toUpperCase()}`,
+      lat: 45,
+      lon: -75,
+      parent_station: "central",
+      routes_json: '["1"]',
+    }));
+    const namesOf = (rows: typeof platforms) =>
+      stationsFromSeededTables(
+        "sample",
+        [
+          { table: "routes", rows: [{ id: "1", route_type: 3 }] },
+          { table: "stops", rows },
+        ],
+        [{ id: "elsewhere", name: "Elsewhere" }],
+      ).map(({ name }) => name);
+    expect(namesOf(platforms)).toEqual(["Central A"]);
+    expect(namesOf([...platforms].reverse())).toEqual(["Central A"]);
+  });
+
   it("includes bus station groups alongside rail and rapid-transit station groups", () => {
     expect(
       stationsFromSeededTables(

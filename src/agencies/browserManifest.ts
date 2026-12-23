@@ -16,6 +16,7 @@ export interface BrowserManifestInput {
   readonly realtime?: unknown;
   readonly alerts?: readonly unknown[];
   readonly hasLiveAlerts?: boolean;
+  readonly alertInterpretation?: { readonly rules?: unknown };
 }
 
 export type TrimmedBrowserManifest<M extends BrowserManifestInput> = Omit<
@@ -30,7 +31,10 @@ export type TrimmedBrowserManifest<M extends BrowserManifestInput> = Omit<
 export function trimBrowserManifest<M extends BrowserManifestInput>(
   manifest: M,
 ): TrimmedBrowserManifest<M> {
-  const { staticTopology, realtime: _realtime, alerts, hasLiveAlerts, ...fields } = manifest;
+  const { staticTopology, realtime: _realtime, alerts, hasLiveAlerts, ...rest } = manifest;
+  // Only the server interprets alerts; the map still reads the line names.
+  const { rules: _rules, ...interpretation } = rest.alertInterpretation ?? {};
+  const fields = rest.alertInterpretation ? { ...rest, alertInterpretation: interpretation } : rest;
   const colors: { defaultColor?: string; defaultTextColor?: string } = {};
   if (staticTopology?.defaultColor !== undefined) colors.defaultColor = staticTopology.defaultColor;
   if (staticTopology?.defaultTextColor !== undefined) {

@@ -45,6 +45,7 @@ import {
   alertEffectName as effectName,
   STRUCTURED_ALERT_EFFECTS,
   type AlertStopClosurePattern,
+  NO_SERVICE_CHANGE,
   RAISE_EXEMPT_CLAUSES,
 } from "~/domain/alerts/rules";
 import {
@@ -78,7 +79,7 @@ export interface InterpretSnapshotOptions {
   readonly equipmentKeywords?: Readonly<Record<string, readonly string[]>>;
   readonly interpretation?: AlertInterpretationConfig;
   readonly manifest?: Pick<AgencyManifest, "alertInterpretation"> &
-    Partial<Pick<AgencyManifest, "locale" | "name" | "shortName" | "modes">>;
+    Partial<Pick<AgencyManifest, "locale" | "name" | "shortName" | "modes" | "timezone">>;
   /** Provider-owned station identity index used to canonicalize feed stop ids. */
   readonly stationIndex?: readonly SchematicStationIndexEntry[];
   /** Optional schematic station names and aliases used for bounded name resolution. */
@@ -409,12 +410,22 @@ function winningRule(
 
 /** What an alert's rules, effect and wording state, apart from the platforms it selects. */
 function classifyStatement(
-  alert: GenericAlert,
+  source: GenericAlert,
   baselineRules: readonly AlertInterpretationRule[],
   rules: readonly AlertInterpretationRule[],
   structured: AlertClassification | undefined,
   context: RuleContext,
 ): AlertClassification {
+  const withoutDenials = (text: string) => text.replace(NO_SERVICE_CHANGE, ".");
+  const alert = {
+    ...source,
+    title: source.title && withoutDenials(source.title),
+    description: source.description && withoutDenials(source.description),
+    sourceTranslations: source.sourceTranslations?.map((translation) => ({
+      ...translation,
+      text: withoutDenials(translation.text),
+    })),
+  };
   const matchingRule = winningRule(alert, rules, context);
   // A matching manifest rule is an explicit, agency-owned refinement. It
   // therefore wins over the protocol fallback; priority resolves overlaps.
@@ -1132,14 +1143,15 @@ function toAgencyAlert(
     (config.noServiceDateTimezone
       ? statedNoServiceDay(alert, config.noServiceDateTimezone)
       : undefined);
+  const impactDays = impactPeriod && (titlePeriod?.days ?? [impactPeriod]);
   const normalizedAlert: PreparedAlert = {
     ...alert,
     ...(impactPeriod
       ? {
           startsAt: impactPeriod.startsAt,
           endsAt: impactPeriod.endsAt,
-          activePeriods: [impactPeriod],
-          impactPeriods: [impactPeriod],
+          activePeriods: impactDays,
+          impactPeriods: impactDays,
         }
       : {}),
     lineId: alert.lineId,
@@ -1183,7 +1195,7 @@ function toAgencyAlert(
   const prepared = [...records.values()].map((source) => {
     const copy = prepareAlertEvidence(source, config, stationCandidates, options);
     const ownDate = readCopyDate(copy);
-    const ownPeriods = ownDate ? { ...ownDate, activePeriods: [ownDate] } : copy;
+    const ownPeriods = ownDate ? { ...ownDate, activePeriods: ownDate.days ?? [ownDate] } : copy;
     return { copy, ownDate, isCurrent: lifecycleFor(ownPeriods, now) === "active" };
   });
   // A planned or ended shown title states nothing live once a current copy dates the notice.
@@ -1268,9 +1280,20 @@ function toAgencyAlert(
       : rateWith(allRules);
   // A notice that names only trips has its own additive kind of push, so no raise reaches it.
   const isRaised = raisedRating?.interpretation.severity === "severe" && scope !== "trip";
+  // A plain statement that everything has stopped today is severe in any agency's words.
+  const stopsEverything =
+    !isRaised &&
+    scope === "network" &&
+    stated.interpretation.severity !== "severe" &&
+    options.manifest?.timezone !== undefined &&
+    statesWholeServiceStop(normalizedAlert, options.manifest.timezone, options.manifest, now);
   const { shownReading, copies } = isRaised ? raisedRating : stated;
-  const raisedFrom = isRaised ? stated.interpretation.severity : undefined;
-  const interpretation = isRaised ? raisedRating.interpretation : stated.interpretation;
+  const raisedFrom = isRaised || stopsEverything ? stated.interpretation.severity : undefined;
+  const interpretation: AlertClassification = isRaised
+    ? raisedRating.interpretation
+    : stopsEverything
+      ? { ...stated.interpretation, kind: "suspension", severity: "severe" }
+      : stated.interpretation;
   const readings = new Map<GenericAlert, AgencyAlert>();
   const readAlone = (copy: GenericAlert) => {
     let reading = readings.get(copy);
@@ -1613,7 +1636,7 @@ function withCopyPeriods(
 ): PreparedAlert {
   // A merged title date replaced the feed times, which an undated copy still needs.
   const added = copies.flatMap(
-    ({ copy, ownDate }) => ownDate ?? (isTitleDated ? periodsForAlert(copy) : []),
+    ({ copy, ownDate }) => ownDate?.days ?? ownDate ?? (isTitleDated ? periodsForAlert(copy) : []),
   );
   if (added.length === 0) return alert;
   const periods = foldAlertPeriods([...periodsForAlert(alert), ...added]);

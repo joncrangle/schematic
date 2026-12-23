@@ -17,10 +17,13 @@ export interface AgencyLightLine {
 
 export interface AgencyLightIndex {
   readonly lines: readonly AgencyLightLine[];
-  /** Every drawn station id, for interchange target validation. */
+  /** Drawn station ids, for interchange target validation; the client build keeps only those. */
   readonly stationIds: readonly string[];
-  /** `[lat, lon]` of every stationIndex entry, for nearest-station distance. */
-  readonly stationPoints: readonly (readonly [number, number])[];
+  /**
+   * `[lat, lon]` of every stationIndex entry, for nearest-station distance. The
+   * browser loads these with the picker, from `virtual:agency-station-points`.
+   */
+  readonly stationPoints?: readonly (readonly [number, number])[];
 }
 
 type LightSource = Pick<Schematic, "lines" | "stations" | "stationIndex">;

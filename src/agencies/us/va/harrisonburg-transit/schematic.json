@@ -825,8 +825,7 @@
       "lat": 38.4324989318848,
       "lon": -78.8581466674805,
       "lines": ["ICS"],
-      "platformIds": ["237"],
-      "departureRouteIds": ["10", "11", "12", "20", "21", "23", "24", "30", "31", "70"]
+      "platformIds": []
     },
     {
       "id": "175",
@@ -836,22 +835,7 @@
       "lon": -78.8709411621094,
       "lines": ["3", "6"],
       "platformIds": ["175"],
-      "departureRouteIds": [
-        "11",
-        "12",
-        "22",
-        "3",
-        "30",
-        "31",
-        "40",
-        "41",
-        "50",
-        "51",
-        "52",
-        "6",
-        "60",
-        "61"
-      ]
+      "departureRouteIds": ["3", "6"]
     },
     {
       "id": "93",
@@ -871,7 +855,7 @@
       "lon": -78.8542022705078,
       "lines": ["1", "6"],
       "platformIds": ["65"],
-      "departureRouteIds": ["1", "6", "60", "61"]
+      "departureRouteIds": ["1", "6"]
     },
     {
       "id": "23",
@@ -891,17 +875,17 @@
       "lon": -78.8727645874023,
       "lines": ["3", "ICS"],
       "platformIds": ["287"],
-      "departureRouteIds": ["10", "11", "12", "22", "3", "61"]
+      "departureRouteIds": ["3"]
     },
     {
       "id": "memorial-hall",
       "schematicId": "memorial-hall",
       "name": "Memorial Hall",
-      "lat": 38.4444160461426,
-      "lon": -78.8787689208984,
+      "lat": 38.44384765625,
+      "lon": -78.8782348632813,
       "lines": ["3", "ICS"],
-      "platformIds": ["243", "8"],
-      "departureRouteIds": ["10", "11", "12", "3"]
+      "platformIds": ["8"],
+      "departureRouteIds": ["3"]
     },
     {
       "id": "sentara-rmh",
@@ -931,7 +915,7 @@
       "lon": -78.8452072143555,
       "lines": ["1", "2"],
       "platformIds": ["147"],
-      "departureRouteIds": ["1", "2", "60", "61"]
+      "departureRouteIds": ["1", "2"]
     },
     {
       "id": "180",

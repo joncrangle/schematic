@@ -127,8 +127,8 @@ export function TargetedRouteOverlay(props: TargetedRouteOverlayProps) {
   );
 
   // Markers are keyed by vehicleId so renewals move existing nodes (keeping their
-  // 10s linear CSS motion). Single read, keyed: the checked entry is the rendered
-  // entry (see the stop-node note below).
+  // 10s linear CSS motion). The entry is new at every renewal, so a keyed Show
+  // would rebuild the node.
   const VehicleNodes = (list: {
     readonly vehicles: {
       readonly ids: readonly string[];
@@ -143,18 +143,18 @@ export function TargetedRouteOverlay(props: TargetedRouteOverlayProps) {
       {(vehicleId) => {
         const entry = () => list.vehicles.byId.get(vehicleId);
         return (
-          <Show when={entry()} keyed>
+          <Show when={entry()}>
             {(value) => (
               <g
                 class="vehicle-marker-node cursor-pointer select-none"
-                opacity={value.vehicle.freshness === "stale" ? 0.5 : 1}
+                opacity={value().vehicle.freshness === "stale" ? 0.5 : 1}
                 style={{
-                  transform: `translate(${value.point.x}px, ${value.point.y}px)`,
+                  transform: `translate(${value().point.x}px, ${value().point.y}px)`,
                   transition: props.prefersReducedMotion ? "none" : "transform 10s linear",
                 }}
                 onClick={(e) => {
                   e.stopPropagation();
-                  props.onSelectVehicle?.(value.vehicle, value.point);
+                  props.onSelectVehicle?.(value().vehicle, value().point);
                 }}
               >
                 <title>
@@ -165,8 +165,8 @@ export function TargetedRouteOverlay(props: TargetedRouteOverlayProps) {
                       }`}
                 </title>
                 {/* Bearing Arrow Direction Halo */}
-                <Show when={value.bearing !== undefined}>
-                  <g transform={`rotate(${value.bearing})`}>
+                <Show when={value().bearing !== undefined}>
+                  <g transform={`rotate(${value().bearing})`}>
                     <path
                       d="M 0 -18 L 6 -10 L -6 -10 Z"
                       fill={
@@ -182,7 +182,7 @@ export function TargetedRouteOverlay(props: TargetedRouteOverlayProps) {
                   r="13"
                   fill={list.unassigned ? "var(--card)" : "var(--muted)"}
                   stroke={
-                    props.selectedVehicleId === value.vehicle.vehicleId
+                    props.selectedVehicleId === value().vehicle.vehicleId
                       ? list.unassigned
                         ? "var(--foreground)"
                         : "var(--color-warning-400)"
@@ -192,7 +192,7 @@ export function TargetedRouteOverlay(props: TargetedRouteOverlayProps) {
                   }
                   // Dashed, so "no route" does not rest on colour alone.
                   stroke-dasharray={list.unassigned ? "4 3" : undefined}
-                  stroke-width={props.selectedVehicleId === value.vehicle.vehicleId ? "3" : "2"}
+                  stroke-width={props.selectedVehicleId === value().vehicle.vehicleId ? "3" : "2"}
                   class="shadow-xl"
                 />
 

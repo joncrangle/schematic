@@ -920,8 +920,8 @@
       "id": "garden-city",
       "schematicId": "garden-city",
       "name": "Garden City Hub",
-      "lat": 49.9520604554581,
-      "lon": -97.14553768817233,
+      "lat": 49.951998198916165,
+      "lon": -97.14558190207005,
       "lines": ["FX2"],
       "platformIds": ["30779", "30780"],
       "departureRouteIds": ["332", "FX2"]
@@ -1104,7 +1104,7 @@
       "lon": -96.97859680719293,
       "lines": ["FX3"],
       "platformIds": ["40717"],
-      "departureRouteIds": ["48", "D14", "FX3"]
+      "departureRouteIds": ["D14"]
     },
     {
       "id": "seel",

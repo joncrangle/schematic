@@ -2009,8 +2009,6 @@
           "1-1556",
           "1-1557",
           "1-1558",
-          "1-1830",
-          "1-1999",
           "1-6457",
           "1-6458",
           "1-7000",
@@ -2440,6 +2438,25 @@
         "agencyId": "via",
         "stationName": "Dorval",
         "stationId": "dorval"
+      }
+    ]
+  },
+  {
+    "id": "stm-via-sauveexo",
+    "endpoints": [
+      {
+        "agencyId": "stm",
+        "stationName": "Station Sauvé (Édicule Sud)",
+        "feedStopIds": [
+          "54269"
+        ]
+      },
+      {
+        "agencyId": "via",
+        "stationName": "Sauvé (EXO)",
+        "feedStopIds": [
+          "634"
+        ]
       }
     ]
   },

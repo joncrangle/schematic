@@ -668,8 +668,8 @@
       "id": "woodgrove",
       "schematicId": "woodgrove",
       "name": "Woodgrove Exchange",
-      "lat": 49.23638,
-      "lon": -124.05263,
+      "lat": 49.2364,
+      "lon": -124.05267,
       "lines": ["1-NAN", "15-NAN", "20-NAN", "25-NAN", "40-NAN", "9-NAN"],
       "platformIds": ["109925", "109926", "110517", "110518"],
       "departureRouteIds": [

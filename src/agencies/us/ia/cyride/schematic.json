@@ -931,7 +931,7 @@
       "lon": -93.671501,
       "lines": ["1"],
       "platformIds": ["5102598"],
-      "departureRouteIds": ["1", "A"]
+      "departureRouteIds": ["1"]
     },
     {
       "id": "city-hall",
@@ -951,7 +951,7 @@
       "lon": -93.64156,
       "lines": ["21"],
       "platformIds": ["5108919"],
-      "departureRouteIds": ["21"]
+      "departureRouteIds": []
     },
     {
       "id": "grand-16th",
@@ -1001,7 +1001,7 @@
       "lon": -93.644446,
       "lines": ["2", "21", "23", "25", "3", "6"],
       "platformIds": ["5103003", "5103402"],
-      "departureRouteIds": ["14", "2", "21", "23", "25", "3", "6", "9"]
+      "departureRouteIds": ["14", "2", "23", "25", "3", "6", "9"]
     },
     {
       "id": "lincoln-way-beach",
@@ -1011,7 +1011,7 @@
       "lon": -93.640043,
       "lines": ["1", "3"],
       "platformIds": ["5102291", "5102615"],
-      "departureRouteIds": ["1", "3", "9", "A"]
+      "departureRouteIds": ["1", "3", "9"]
     },
     {
       "id": "mary-greeley-hospital",
@@ -1031,7 +1031,7 @@
       "lon": -93.646708,
       "lines": ["23", "6"],
       "platformIds": ["5104703", "5106843", "5107636"],
-      "departureRouteIds": ["23", "6", "9"]
+      "departureRouteIds": ["23", "25", "6", "9"]
     },
     {
       "id": "5107912",
@@ -1101,7 +1101,7 @@
       "lon": -93.678806,
       "lines": ["1", "11"],
       "platformIds": ["5102304", "5102601"],
-      "departureRouteIds": ["1", "11", "A"]
+      "departureRouteIds": ["1", "11"]
     },
     {
       "id": "stange-bloomington",
@@ -1131,7 +1131,7 @@
       "lon": -93.650725,
       "lines": ["1", "11", "21", "25", "3", "6"],
       "platformIds": ["5108903"],
-      "departureRouteIds": ["1", "11", "12", "21", "25", "3", "6", "7"]
+      "departureRouteIds": ["1", "11", "25", "3", "6"]
     },
     {
       "id": "5105271",
@@ -1151,7 +1151,7 @@
       "lon": -93.649973,
       "lines": ["25"],
       "platformIds": ["5108927"],
-      "departureRouteIds": ["25", "6"]
+      "departureRouteIds": ["6"]
     },
     {
       "id": "welch-knapp",
@@ -1161,7 +1161,7 @@
       "lon": -93.650156,
       "lines": ["25", "6"],
       "platformIds": ["5104706", "5105285", "5108926"],
-      "departureRouteIds": ["25", "6"]
+      "departureRouteIds": ["6"]
     },
     {
       "id": "west-street-hyland",
@@ -1171,7 +1171,7 @@
       "lon": -93.655421,
       "lines": ["1", "11", "2"],
       "platformIds": ["5102296", "5102609"],
-      "departureRouteIds": ["1", "11", "12", "2", "7"]
+      "departureRouteIds": ["1", "11", "2"]
     }
   ]
 }

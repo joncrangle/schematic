@@ -394,8 +394,8 @@ export function createMapViewport(
       dragOrigin = undefined;
       pinchDistance = undefined;
 
-      // Handle double-tap to zoom
-      if (isStationaryTap) {
+      // Handle double-tap to zoom. A mouse also fires dblclick, which zooms by itself.
+      if (isStationaryTap && event.pointerType !== "mouse") {
         const timeSinceLastTap = now - lastTapTime;
         const distanceFromLastTap = Math.hypot(event.clientX - lastTapX, event.clientY - lastTapY);
 

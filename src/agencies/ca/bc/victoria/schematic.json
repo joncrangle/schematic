@@ -528,10 +528,10 @@
       "id": "colwood",
       "schematicId": "colwood",
       "name": "Colwood Exchange",
-      "lat": 48.44495,
-      "lon": -123.4662,
+      "lat": 48.44491,
+      "lon": -123.46611,
       "lines": ["95-VIC"],
-      "platformIds": ["101232", "101237", "101241", "101245", "101469"],
+      "platformIds": ["101232", "101241", "101245", "101469"],
       "departureRouteIds": [
         "38-VIC",
         "43-VIC",
@@ -730,7 +730,6 @@
         "72-VIC",
         "72A-VIC",
         "75-VIC",
-        "76-VIC",
         "83-VIC",
         "9-VIC"
       ]
@@ -784,14 +783,13 @@
       "id": "uvic",
       "schematicId": "uvic",
       "name": "UVic Exchange",
-      "lat": 48.46645,
-      "lon": -123.30886,
+      "lat": 48.46638,
+      "lon": -123.30899,
       "lines": ["14-VIC", "15-VIC", "26-VIC", "4-VIC"],
       "platformIds": [
         "100000",
         "100405",
         "100507",
-        "100705",
         "100741",
         "100858",
         "100871",
@@ -817,7 +815,6 @@
         "40-VIC",
         "51X-VIC",
         "7-VIC",
-        "76-VIC",
         "7N-VIC",
         "9-VIC"
       ]

@@ -1231,6 +1231,13 @@ detour, street or exception never matches. A stated day must include today in th
 `closedDaysRead` notices are left to their added day. Use it only for page readers, whose
 notices carry the time of the read as their update.
 
+Core reads the same wording for every agency with a `timezone` and rates a network-scope notice
+severe on the days it states. There, wording without a date holds only on the day the notice was
+posted or until further notice. Service that runs that day, a stop for part of the day, or a
+closed office leaves the rating alone.
+
+Wording such as "no service changes" or "no service disruptions" never counts as "no service".
+
 `plainImpact` matches an English notice that plainly states one thing, for an agency whose other
 notices all rate severe:
 
@@ -1473,7 +1480,9 @@ These run after decoding, for direct and daemon sources alike:
 - **`titleDateTimezone`** for feeds whose periods describe publication, not
   impact. Core reads a leading dated title, a full date caption after `|` or
   `:`, an explicit weekend title, a holiday's `which occurs on <date>`, or a
-  `transit detour on <date>` clause. A holiday title that leads with numbers,
+  `transit detour on <date>` clause. Days listed together, such as "December 25
+  and January 1", each apply alone, and a holiday notice that states a loss
+  covers only the lost days. "Until further notice" keeps a loss open from its date. A holiday title that leads with numbers,
   such as "12/25: No Service on Christmas Day", is read when the text spells
   out the same month and day and names no other day or span, bar the posting
   date and regular service resuming within two days. Single dates last the local service day;

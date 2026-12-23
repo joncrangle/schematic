@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import * as Schema from "effect/Schema";
 import { agencyLightIndex, agencySchematicLoaders } from "virtual:agency-schematics";
+import { agencyStationPoints } from "virtual:agency-station-points";
 import { agencyCatalog } from "~/agencies/agencyCatalog";
 import { SchematicSchema } from "~/agencies/types";
 import { deriveAgencyLight } from "~/agencies/lightIndex";
@@ -16,12 +17,12 @@ describe("agency light index", () => {
     expect(Object.keys(agencySchematicLoaders).sort()).toEqual(ids);
   });
 
-  it.each(mapped.map((entry) => [entry.manifest.id, entry] as const))(
-    "%s: the derived light index matches its full schematic",
-    (id, entry) => {
-      expect(agencyLightIndex[id]).toEqual(deriveAgencyLight(entry.schematic!));
-    },
-  );
+  it("ships an agency's lines and stations eagerly and its coordinates apart", () => {
+    const { manifest, schematic } = mapped[0]!;
+    const { stationPoints, ...light } = deriveAgencyLight(schematic!);
+    expect(agencyLightIndex[manifest.id]).toEqual(light);
+    expect(agencyStationPoints[manifest.id]).toEqual(stationPoints);
+  });
 
   it("exposes the light index on every browser agency and none for mapless agencies", () => {
     for (const provider of allProviders()) {

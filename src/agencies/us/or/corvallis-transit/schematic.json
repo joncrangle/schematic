@@ -1224,11 +1224,11 @@
       "id": "-314",
       "schematicId": "downtown-transit-center",
       "name": "Downtown Transit Center",
-      "lat": 44.564985,
-      "lon": -123.264056,
+      "lat": 44.564963,
+      "lon": -123.264116,
       "lines": ["1", "2", "3", "4", "5", "6", "7", "8"],
-      "platformIds": ["314", "317", "359", "418", "419", "451"],
-      "departureRouteIds": ["1", "2", "3", "4", "5", "50", "6", "7", "8", "PK1"]
+      "platformIds": ["314", "317", "359", "418", "419"],
+      "departureRouteIds": ["1", "2", "3", "4", "5", "6", "7", "8"]
     },
     {
       "id": "138",
@@ -1258,7 +1258,7 @@
       "lon": -123.294831,
       "lines": ["1"],
       "platformIds": ["285", "442"],
-      "departureRouteIds": ["1", "PK1"]
+      "departureRouteIds": ["1"]
     },
     {
       "id": "hewlett-packard",
@@ -1278,7 +1278,7 @@
       "lon": -123.262478,
       "lines": ["4", "7"],
       "platformIds": ["49", "66"],
-      "departureRouteIds": ["4", "50", "7"]
+      "departureRouteIds": ["4", "7"]
     },
     {
       "id": "jefferson-ave-8th-st",
@@ -1288,7 +1288,7 @@
       "lon": -123.267608,
       "lines": ["1", "2", "3", "5", "6", "7", "8"],
       "platformIds": ["13", "189"],
-      "departureRouteIds": ["1", "2", "3", "5", "50", "6", "7", "8", "PK1"]
+      "departureRouteIds": ["1", "2", "3", "5", "6", "7", "8"]
     },
     {
       "id": "kings-blvd-circle-blvd",
@@ -1318,7 +1318,7 @@
       "lon": -123.27494,
       "lines": ["1", "3", "5", "7", "8"],
       "platformIds": ["277", "311", "335"],
-      "departureRouteIds": ["1", "3", "5", "50", "7", "8", "PK1"]
+      "departureRouteIds": ["1", "3", "5", "7", "8"]
     },
     {
       "id": "osu-15th-st",
@@ -1338,7 +1338,7 @@
       "lon": -123.277901,
       "lines": ["1", "3", "7", "8"],
       "platformIds": ["278", "309", "310", "96"],
-      "departureRouteIds": ["1", "3", "7", "8", "PK1"]
+      "departureRouteIds": ["1", "3", "7", "8"]
     },
     {
       "id": "philomath-blvd-53rd-st",
@@ -1388,7 +1388,7 @@
       "lon": -123.29842,
       "lines": ["1"],
       "platformIds": ["391", "420"],
-      "departureRouteIds": ["1", "PK1"]
+      "departureRouteIds": ["1"]
     },
     {
       "id": "timberhill-shopping-center",
@@ -1398,7 +1398,7 @@
       "lon": -123.27594,
       "lines": ["1", "5", "7"],
       "platformIds": ["318", "319", "371", "372", "41"],
-      "departureRouteIds": ["1", "5", "7", "PK1"]
+      "departureRouteIds": ["1", "5", "7"]
     },
     {
       "id": "walnut-blvd-29th-st",
@@ -1408,7 +1408,7 @@
       "lon": -123.285585,
       "lines": ["1", "7"],
       "platformIds": ["29", "39"],
-      "departureRouteIds": ["1", "7", "PK1"]
+      "departureRouteIds": ["1", "7"]
     },
     {
       "id": "walnut-blvd-witham-hill-dr",
@@ -1418,7 +1418,7 @@
       "lon": -123.302281,
       "lines": ["1"],
       "platformIds": ["245", "33"],
-      "departureRouteIds": ["1", "PK1"]
+      "departureRouteIds": ["1"]
     },
     {
       "id": "western-blvd-26th-st",
@@ -1448,7 +1448,7 @@
       "lon": -123.295524,
       "lines": ["1"],
       "platformIds": ["339", "390"],
-      "departureRouteIds": ["1", "PK1"]
+      "departureRouteIds": ["1"]
     }
   ]
 }

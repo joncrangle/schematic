@@ -97,6 +97,17 @@ describe("LinearStopStrip subway presentation", () => {
     expect(screen.getByText("Bus 1 · Arriving now")).toBeDefined();
   });
 
+  it("draws every bus at the same stop", () => {
+    render(() => (
+      <LinearStopStrip
+        tracking={{ ...tracking, vehicles: [vehicle, { ...vehicle, vehicleId: "bus-2" }] }}
+        riderStop={{ id: "south" }}
+      />
+    ));
+
+    expect(screen.getAllByRole("button", { name: "Bus 1" })).toHaveLength(2);
+  });
+
   it("renders the shared direction options and relays direction selection", () => {
     const onSelectDirection = vi.fn();
     render(() => (

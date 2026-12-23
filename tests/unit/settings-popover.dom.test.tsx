@@ -284,6 +284,35 @@ describe("SettingsPopover Component Stability", () => {
     expect(screen.queryByText("Morning Commute")).toBeNull();
   });
 
+  it("keeps the time field in place while a rider types and never stores an empty time", async () => {
+    const storage = createMemoryPreferencesStorage(DEFAULT_PREFERENCES);
+    render(() => (
+      <QueryClientProvider client={createTestQueryClient()}>
+        <UserPreferencesProvider storage={storage}>
+          <AgencySessionProvider session={createMockAgencySession({ agencyId: "sample" })}>
+            <SettingsPopover isOpen={true} onClose={() => {}} />
+          </AgencySessionProvider>
+        </UserPreferencesProvider>
+      </QueryClientProvider>
+    ));
+    await fireEvent.click(screen.getByRole("tab", { name: /Commute/i }));
+    const field = () => screen.getByLabelText<HTMLInputElement>("Morning Commute start time");
+    const input = field();
+    const savedStart = async () => (await storage.load()).commuteSchedules[0]?.start;
+
+    // Typing 08 on the hour reports 00:30 after the first digit.
+    await fireEvent.change(input, { target: { value: "00:30" } });
+    expect(field()).toBe(input);
+    await fireEvent.change(input, { target: { value: "08:30" } });
+    expect(field()).toBe(input);
+    expect(await savedStart()).toBe("08:30");
+
+    await fireEvent.change(input, { target: { value: "" } });
+    expect(await savedStart()).toBe("08:30");
+    await fireEvent.blur(input);
+    expect(input.value).toBe("08:30");
+  });
+
   it("cancels inline editing when Escape key is pressed or Cancel button is clicked without closing popover", async () => {
     const testQueryClient = createTestQueryClient();
     let popoverClosed = false;

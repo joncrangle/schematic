@@ -653,6 +653,7 @@
         "MCC5_11",
         "MCC5_12",
         "MCC5_2",
+        "MCC5_3",
         "MCC5_4",
         "MCC5_5",
         "MCC5_6",
@@ -809,7 +810,7 @@
       "lon": -86.654986,
       "lines": ["55"],
       "platformIds": ["HICHICNN"],
-      "departureRouteIds": ["55", "84"]
+      "departureRouteIds": ["55", "73", "84"]
     },
     {
       "id": "HBHS",

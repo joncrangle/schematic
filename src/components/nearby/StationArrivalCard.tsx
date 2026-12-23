@@ -85,8 +85,13 @@ export function StationArrivalCard(props: StationArrivalCardProps) {
     Boolean(props.station?.arrivals?.some((group) => group.times.length > 0));
   // Fallback identity: panel cards ride the index id (`${indexId}:${lineId}`
   // when split by line); the departures lookup matches either namespace, so
-  // the base id is enough to recover rows the bulk payload missed.
-  const fallbackStationId = () => (props.station?.id ?? "").split(":")[0] ?? "";
+  // the base id is enough to recover rows the bulk payload missed. Station ids
+  // may hold a ":" themselves, so only the card's own line comes off.
+  const fallbackStationId = () => {
+    const id = props.station?.id ?? "";
+    const suffix = props.station?.lineIds.map((line) => `:${line}`).find((end) => id.endsWith(end));
+    return suffix ? id.slice(0, -suffix.length) : id;
+  };
   const canExpand = () =>
     Boolean(props.station && props.allowExpand === true && trackingRouteId() !== undefined);
   // A pick survives refresh and collapse, but directions don't carry to another line or route.

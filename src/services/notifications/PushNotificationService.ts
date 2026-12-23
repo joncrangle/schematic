@@ -143,7 +143,17 @@ type PreferenceSource = UserPreferences | (() => UserPreferences);
 const readPreferences = (source: PreferenceSource) =>
   typeof source === "function" ? source() : source;
 
-export async function subscribeToPush(preferences: PreferenceSource): Promise<PushOperationResult> {
+const TURNED_OFF: PushOperationResult = {
+  success: false,
+  reason: "subscription_failed",
+  message: "Push notifications were turned off.",
+};
+
+/** `stillWanted` lets a repair stop once the rider turns push off part-way through it. */
+export async function subscribeToPush(
+  preferences: PreferenceSource,
+  stillWanted: () => boolean = () => true,
+): Promise<PushOperationResult> {
   if (!isPushSupported()) {
     return {
       success: false,
@@ -210,6 +220,7 @@ export async function subscribeToPush(preferences: PreferenceSource): Promise<Pu
       applicationServerKey: applicationServerKey as BufferSource,
     };
 
+    if (!stillWanted()) return TURNED_OFF;
     let subscription: PushSubscription;
     try {
       subscription = await withPushDeadline(reg.pushManager.subscribe(subOptions));
@@ -220,6 +231,11 @@ export async function subscribeToPush(preferences: PreferenceSource): Promise<Pu
         reason: "subscription_failed",
         message: `Browser push registration failed: ${subErr instanceof Error ? subErr.message : String(subErr)}`,
       };
+    }
+
+    if (!stillWanted()) {
+      await withPushDeadline(subscription.unsubscribe());
+      return TURNED_OFF;
     }
 
     const subJson = subscription.toJSON();
@@ -238,7 +254,7 @@ export async function subscribeToPush(preferences: PreferenceSource): Promise<Pu
         );
         // Record which VAPID key produced this subscription so a later
         // server-side key rewrite can be detected and healed.
-        storeVapidKey(keyResponse.publicKey);
+        if (stillWanted()) storeVapidKey(keyResponse.publicKey);
         return { success: true };
       } catch (syncErr) {
         logger.warn("PushNotificationService: syncPushSubscription RPC failed", { syncErr });
@@ -274,12 +290,16 @@ export async function unsubscribeFromPush(): Promise<PushOperationResult> {
     };
   }
 
+  // Cleared first, so a repair in progress or a failure below cannot subscribe again.
+  turnOffCount += 1;
+  clearStoredVapidKey();
+  return removeSubscription();
+}
+
+async function removeSubscription(): Promise<PushOperationResult> {
   try {
     const reg = await getActiveServiceWorker(2000);
-    if (!reg) {
-      clearStoredVapidKey();
-      return { success: true };
-    }
+    if (!reg) return { success: true };
     const sub = await withPushDeadline(reg.pushManager.getSubscription());
 
     if (sub) {
@@ -291,7 +311,6 @@ export async function unsubscribeFromPush(): Promise<PushOperationResult> {
       await withPushDeadline(sub.unsubscribe());
     }
 
-    clearStoredVapidKey();
     return { success: true };
   } catch (err) {
     logger.warn("PushNotificationService: unsubscribeFromPush failed", { err });
@@ -319,7 +338,10 @@ export async function unsubscribeFromPush(): Promise<PushOperationResult> {
 //               key and heal on mismatch (see checkAndHealPushSubscription).
 // ---------------------------------------------------------------------------
 
-/** localStorage key holding the VAPID public key used at subscribe time. */
+/**
+ * localStorage key holding the VAPID public key used at subscribe time. Its
+ * presence also records that the rider wants pushes, until they turn them off.
+ */
 export const STORED_VAPID_KEY_STORAGE_KEY = "push-vapid-key";
 
 /** localStorage key stamping the last heal attempt (epoch ms). */
@@ -375,6 +397,15 @@ function clearStoredVapidKey(): void {
   removeStorageItem(STORED_VAPID_KEY_STORAGE_KEY);
 }
 
+let turnOffCount = 0;
+
+/** True until the rider turns push off, in this tab or another one. */
+function watchTurnOff(): () => boolean {
+  const count = turnOffCount;
+  const wasStored = getStoredVapidKey() !== null;
+  return () => turnOffCount === count && (!wasStored || getStoredVapidKey() !== null);
+}
+
 /**
  * Re-provisions the push subscription under the server's current VAPID keys:
  * rate-limited tear-down followed by a fresh subscribe + sync.
@@ -382,7 +413,10 @@ function clearStoredVapidKey(): void {
  * Errors are swallowed and logged, healing is opportunistic and must never
  * surface as an unhandled rejection to callers like event handlers.
  */
-export async function healPushSubscription(preferences: PreferenceSource): Promise<PushHealStatus> {
+export async function healPushSubscription(
+  preferences: PreferenceSource,
+  stillWanted: () => boolean = watchTurnOff(),
+): Promise<PushHealStatus> {
   const lastAttemptRaw = readStorageItem(HEAL_TIMESTAMP_STORAGE_KEY);
   const lastAttempt = lastAttemptRaw ? Number(lastAttemptRaw) : Number.NaN;
   if (
@@ -393,12 +427,19 @@ export async function healPushSubscription(preferences: PreferenceSource): Promi
     logger.info("PushNotificationService: heal skipped (rate-limited)");
     return "rate-limited";
   }
-  // Stamp before attempting so a crashed attempt still throttles retries.
-  writeStorageItem(HEAL_TIMESTAMP_STORAGE_KEY, String(Date.now()));
-
   logger.warn("PushNotificationService: healing push subscription (stale VAPID keys suspected)");
   try {
-    const unsubscribed = await unsubscribeFromPush();
+    if (getStoredVapidKey() === null && !(await isPushSubscribed())) return "not-needed";
+
+    // Without a key to subscribe with, removing the old subscription only loses pushes.
+    const key = await fetchVapidKey();
+    if (!key.configured || !key.publicKey) return "failed";
+    if (!stillWanted()) return "not-needed";
+    if (getStoredVapidKey() === null) storeVapidKey(key.publicKey);
+
+    // Stamp before attempting so a crashed attempt still throttles retries.
+    writeStorageItem(HEAL_TIMESTAMP_STORAGE_KEY, String(Date.now()));
+    const unsubscribed = await removeSubscription();
     if (!unsubscribed.success) {
       logger.warn("PushNotificationService: heal failed at unsubscribe", {
         reason: unsubscribed.reason,
@@ -406,7 +447,7 @@ export async function healPushSubscription(preferences: PreferenceSource): Promi
       return "failed";
     }
 
-    const resubscribed = await subscribeToPush(preferences);
+    const resubscribed = await subscribeToPush(preferences, stillWanted);
     if (!resubscribed.success) {
       logger.warn("PushNotificationService: heal failed at resubscribe", {
         reason: resubscribed.reason,
@@ -425,7 +466,7 @@ export async function healPushSubscription(preferences: PreferenceSource): Promi
 /**
  * Proactive arm: when a live subscription exists but was minted with a
  * different VAPID public key than the server currently serves, re-provision
- * it. Returns "not-needed" whenever there is nothing actionable, including
+ * it. When an earlier repair left none, subscribe again. Returns "not-needed" whenever there is nothing actionable, including
  * when the server has no configured key, since tearing down a possibly-working
  * subscription without being able to recreate one would only lose coverage.
  */
@@ -433,13 +474,21 @@ export async function checkAndHealPushSubscription(
   preferences: PreferenceSource,
 ): Promise<PushHealStatus> {
   if (!isPushSupported()) return "not-needed";
+  const stillWanted = watchTurnOff();
 
   try {
     const registration = await getActiveServiceWorker(2000);
-    const subscription = registration
-      ? await withPushDeadline(registration.pushManager.getSubscription())
-      : null;
-    if (!subscription) return "not-needed";
+    if (!registration) return "not-needed";
+    const subscription = await withPushDeadline(registration.pushManager.getSubscription());
+    if (!subscription) {
+      if (getStoredVapidKey() === null) return "not-needed";
+      if (getPushPermission() !== "granted") {
+        // Blocking notifications in the browser turns push off too.
+        clearStoredVapidKey();
+        return "not-needed";
+      }
+      return (await subscribeToPush(preferences, stillWanted)).success ? "healed" : "failed";
+    }
 
     let keyResponse: VapidKeyResponse;
     try {
@@ -464,12 +513,12 @@ export async function checkAndHealPushSubscription(
         new Uint8Array(browserKey).every((byte, index) => byte === serverKey[index])
       : getStoredVapidKey() === keyResponse.publicKey;
     if (keyMatches) {
-      storeVapidKey(keyResponse.publicKey);
+      if (stillWanted()) storeVapidKey(keyResponse.publicKey);
       return "not-needed";
     }
 
     logger.info("PushNotificationService: stored VAPID key differs from server key");
-    return await healPushSubscription(preferences);
+    return await healPushSubscription(preferences, stillWanted);
   } catch (err) {
     logger.warn("PushNotificationService: heal check failed", { err });
     return "failed";
