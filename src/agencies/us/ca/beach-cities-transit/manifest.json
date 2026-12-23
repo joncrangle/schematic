@@ -1,0 +1,225 @@
+{
+  "id": "beach-cities-transit",
+  "name": "Beach Cities Transit",
+  "shortName": "BCT",
+  "serviceArea": "Redondo, Hermosa and Manhattan Beach, California",
+  "brandColor": "#AC0000",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 33.815,
+      "maxLat": 33.886,
+      "minLon": -118.41,
+      "maxLon": -118.35
+    },
+    {
+      "minLat": 33.886,
+      "maxLat": 33.955,
+      "minLon": -118.42,
+      "maxLon": -118.369
+    }
+  ],
+  "focus": {
+    "lat": 33.8386,
+    "lon": -118.3903
+  },
+  "cityPresets": [
+    {
+      "name": "Redondo Beach Pier",
+      "lat": 33.8386,
+      "lon": -118.3903
+    },
+    {
+      "name": "LAX Transit Center",
+      "lat": 33.9523,
+      "lon": -118.3778
+    },
+    {
+      "name": "Redondo Beach Transit Center",
+      "lat": 33.868,
+      "lon": -118.3567
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Beach Cities Transit / City of Redondo Beach data, via GMV Syncromatics",
+    "url": "https://redondobeachbct.com/",
+    "license": "City of Redondo Beach and Beach Cities Transit Transit Data License Agreement: non-exclusive, limited, revocable rights to use, reproduce and redistribute. City and transit trademarks are not licensed.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["4815", "4819"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Beach Cities Transit GTFS",
+        "url": "https://redondobeachbct.com/gtfs",
+        "cacheFileName": "beach-cities-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#AC0000",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://redondobeachbct.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://redondobeachbct.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://redondobeachbct.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.redondo.org/departments/community_services/transit/rider_updates/rider_alerts.php",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "pollIntervalSeconds": 900,
+      "noticeBlocks": {
+        "block": "[id^=\"post\"]",
+        "datedLines": "BCT 102, 109, & WAVE Rider Alerts",
+        "monthLink": "Rider Alert"
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "lineIds": ["102", "109"],
+    "routeLineMap": {
+      "4815": "109",
+      "4819": "102"
+    },
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": ["\\b\\d{4}: (?:the )?wave will\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 210,
+        "match": {
+          "textPatterns": ["\\bwill run on a (?:saturday|sunday|holiday|reduced) schedule\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "route cancelled",
+            "route canceled",
+            "routes cancelled",
+            "routes canceled",
+            "service cancelled",
+            "service canceled",
+            "service is cancelled",
+            "service is canceled",
+            "not running",
+            "will not be running",
+            "not operating",
+            "will not run",
+            "will not operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["cancelled", "canceled", "cancellation", "delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

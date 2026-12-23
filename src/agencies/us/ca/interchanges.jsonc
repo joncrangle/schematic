@@ -332,6 +332,374 @@
     ]
   },
   {
+    "id": "beach-cities-transit-culver-citybus-ladot-torrance-transit-laxtransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "beach-cities-transit",
+        "stationName": "LAX Transit Center",
+        "stationId": "lax-transit-center"
+      },
+      {
+        "agencyId": "culver-citybus",
+        "stationName": "LAX/Metro Transit Center",
+        "stationId": "lax-transit-center",
+        "feedStopIds": [
+          "732",
+          "735",
+          "736",
+          "737"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Aviation Blvd and W Arbor Vitae St (Southbound)",
+        "feedStopIds": [
+          "11746700",
+          "11746702"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "LAX/Metro Transit Center",
+        "stationId": "lax-metro"
+      }
+    ],
+    "badgeOffsets": {
+      "culver-citybus": {
+        "dx": 0,
+        "dy": 28
+      },
+      "torrance-transit": {
+        "dx": -92,
+        "dy": 0,
+        "layout": "vertical"
+      },
+      "beach-cities-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "beach-cities-transit-ladot-manhattanave10thst",
+    "endpoints": [
+      {
+        "agencyId": "beach-cities-transit",
+        "stationName": "Manhattan Ave & 10th St",
+        "stationId": "manhattan-10th",
+        "feedStopIds": [
+          "5726814",
+          "5726904"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Manhattan Ave & 10th St",
+        "feedStopIds": [
+          "469256",
+          "469363"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "beach-cities-transit-ladot-metroklineredondobeach",
+    "endpoints": [
+      {
+        "agencyId": "beach-cities-transit",
+        "stationName": "Metro K Line Redondo Beach",
+        "stationId": "metro-k-redondo-beach"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Redondo Beach & Marine Park and Ride",
+        "feedStopIds": [
+          "1224017",
+          "12927788",
+          "4666838",
+          "4668087",
+          "485210",
+          "485233"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "beach-cities-transit-ladot-palosverdesblvdviavalencia",
+    "endpoints": [
+      {
+        "agencyId": "beach-cities-transit",
+        "stationName": "Palos Verdes Blvd & Via Valencia",
+        "stationId": "palos-verdes-via-valencia"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Palos Verdes Blvd & Via Valencia (Departing)",
+        "feedStopIds": [
+          "425382",
+          "426257",
+          "469206",
+          "486130"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "beach-cities-transit-ladot-torrance-transit-aviationimperial-33b480a23505",
+    "endpoints": [
+      {
+        "agencyId": "beach-cities-transit",
+        "stationName": "Aviation Blvd. / Imperial Hwy.",
+        "feedStopIds": [
+          "5726856",
+          "5726857"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Imperial Hwy & Aviation Blvd Park and Ride (Eastbound)",
+        "feedStopIds": [
+          "426249",
+          "4667726"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Aviation/Imperial Station",
+        "stationId": "aviation-imperial"
+      }
+    ]
+  },
+  {
+    "id": "beach-cities-transit-ladot-torrance-transit-aviationimperial-a988a809ae0f",
+    "endpoints": [
+      {
+        "agencyId": "beach-cities-transit",
+        "stationName": "Imperial Hwy. / Aviation Blvd.",
+        "feedStopIds": [
+          "5726870"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Imperial Hwy & Aviation Blvd Park and Ride (Westbound)",
+        "feedStopIds": [
+          "426254"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Aviation/Imperial Station",
+        "stationId": "aviation-imperial"
+      }
+    ]
+  },
+  {
+    "id": "beach-cities-transit-ladot-torrance-transit-diamondstpch",
+    "endpoints": [
+      {
+        "agencyId": "beach-cities-transit",
+        "stationName": "Diamond St & PCH",
+        "stationId": "diamond-pch"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Catalina Ave & Carnelian St (Northbound)",
+        "feedStopIds": [
+          "469242",
+          "469243",
+          "486123"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Catalina Av at Carnelian St",
+        "feedStopIds": [
+          "894",
+          "895",
+          "939"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "beach-cities-transit-ladot-torrance-transit-hermosaave8thst-99f0080c7e2a",
+    "endpoints": [
+      {
+        "agencyId": "beach-cities-transit",
+        "stationName": "Hermosa Ave & 8th St",
+        "stationId": "hermosa-8th"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Hermosa Ave & 10th St (Northbound)",
+        "feedStopIds": [
+          "469246",
+          "469372",
+          "469373"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Hermosa Av at 10th St",
+        "feedStopIds": [
+          "900",
+          "932"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "beach-cities-transit-ladot-torrance-transit-hermosaave8thst-b8526ab3b9b5",
+    "endpoints": [
+      {
+        "agencyId": "beach-cities-transit",
+        "stationName": "Hermosa Ave & 8th St",
+        "stationId": "hermosa-8th"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Hermosa Ave & 6th St (Northbound)",
+        "feedStopIds": [
+          "469245",
+          "469374"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Hermosa Av at 6th St",
+        "feedStopIds": [
+          "899",
+          "933"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "beach-cities-transit-ladot-torrance-transit-redondobeachpier",
+    "endpoints": [
+      {
+        "agencyId": "beach-cities-transit",
+        "stationName": "Redondo Beach Pier",
+        "stationId": "redondo-beach-pier",
+        "feedStopIds": [
+          "5726722",
+          "5726790"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Catalina Ave & Garnet St (Southbound)",
+        "feedStopIds": [
+          "486124"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Redondo Beach Pier",
+        "stationId": "redondo-pier",
+        "feedStopIds": [
+          "240",
+          "892",
+          "893",
+          "940"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "beach-cities-transit": {
+        "dx": -101.7,
+        "dy": -28
+      },
+      "torrance-transit": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "beach-cities-transit-ladot-torrance-transit-torrancebroadway",
+    "endpoints": [
+      {
+        "agencyId": "beach-cities-transit",
+        "stationName": "Catalina Ave. / Torrance Blvd.",
+        "feedStopIds": [
+          "5726723",
+          "5726724",
+          "5726799",
+          "5726922",
+          "5726923"
+        ]
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Catalina Ave & Torrance Blvd (Southbound)",
+        "feedStopIds": [
+          "469211",
+          "469212",
+          "486125"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Torrance & Broadway",
+        "stationId": "torrance-broadway"
+      }
+    ]
+  },
+  {
+    "id": "beach-cities-transit-torrance-transit-artesiahawthorne-cd3e8b9505e9",
+    "endpoints": [
+      {
+        "agencyId": "beach-cities-transit",
+        "stationName": "Hawthorne Blvd. / Artesia Blvd.",
+        "feedStopIds": [
+          "5726745"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Artesia & Hawthorne",
+        "stationId": "artesia-hawthorne"
+      }
+    ]
+  },
+  {
+    "id": "beach-cities-transit-torrance-transit-artesiahawthorne-f8c8346e4cc7",
+    "endpoints": [
+      {
+        "agencyId": "beach-cities-transit",
+        "stationName": "Artesia Blvd. / Kingsdale Ave.",
+        "feedStopIds": [
+          "5726744",
+          "5726748"
+        ]
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Artesia & Hawthorne",
+        "stationId": "artesia-hawthorne"
+      }
+    ]
+  },
+  {
+    "id": "beach-cities-transit-torrance-transit-redondobeachtransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "beach-cities-transit",
+        "stationName": "Redondo Beach Transit Center",
+        "stationId": "redondo-beach-transit-center"
+      },
+      {
+        "agencyId": "torrance-transit",
+        "stationName": "Redondo Beach Transit Center",
+        "feedStopIds": [
+          "949"
+        ]
+      }
+    ]
+  },
+  {
     "id": "calabasas-transit-ladot-agouraroadmetro",
     "endpoints": [
       {
@@ -1163,45 +1531,6 @@
         "stationId": "westwood-kinross"
       }
     ]
-  },
-  {
-    "id": "culver-citybus-ladot-torrance-transit-laxmetrotransitcenter",
-    "endpoints": [
-      {
-        "agencyId": "culver-citybus",
-        "stationName": "LAX/Metro Transit Center",
-        "stationId": "lax-transit-center",
-        "feedStopIds": [
-          "732",
-          "735",
-          "736",
-          "737"
-        ]
-      },
-      {
-        "agencyId": "ladot",
-        "stationName": "Aviation Blvd and W Arbor Vitae St (Southbound)",
-        "feedStopIds": [
-          "11746700",
-          "11746702"
-        ]
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "LAX/Metro Transit Center",
-        "stationId": "lax-metro"
-      }
-    ],
-    "badgeOffsets": {
-      "culver-citybus": {
-        "dx": 0,
-        "dy": 28
-      },
-      "torrance-transit": {
-        "dx": -92,
-        "dy": 0
-      }
-    }
   },
   {
     "id": "culver-citybus-ladot-westwoodpico",
@@ -2660,25 +2989,7 @@
     }
   },
   {
-    "id": "ladot-torrance-transit-aviationimperial-29bf79e79c1c",
-    "endpoints": [
-      {
-        "agencyId": "ladot",
-        "stationName": "Imperial Hwy & Aviation Blvd Park and Ride (Eastbound)",
-        "feedStopIds": [
-          "426249",
-          "4667726"
-        ]
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "Aviation/Imperial Station",
-        "stationId": "aviation-imperial"
-      }
-    ]
-  },
-  {
-    "id": "ladot-torrance-transit-aviationimperial-452d8d4f0d60",
+    "id": "ladot-torrance-transit-aviationimperial",
     "endpoints": [
       {
         "agencyId": "ladot",
@@ -2686,23 +2997,6 @@
         "feedStopIds": [
           "3781268",
           "4668085"
-        ]
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "Aviation/Imperial Station",
-        "stationId": "aviation-imperial"
-      }
-    ]
-  },
-  {
-    "id": "ladot-torrance-transit-aviationimperial-726b7193bab4",
-    "endpoints": [
-      {
-        "agencyId": "ladot",
-        "stationName": "Imperial Hwy & Aviation Blvd Park and Ride (Westbound)",
-        "feedStopIds": [
-          "426254"
         ]
       },
       {
@@ -2868,42 +3162,6 @@
         "agencyId": "torrance-transit",
         "stationName": "PCH & Hawthorne",
         "stationId": "pch-hawthorne"
-      }
-    ]
-  },
-  {
-    "id": "ladot-torrance-transit-redondobeachpier",
-    "endpoints": [
-      {
-        "agencyId": "ladot",
-        "stationName": "Catalina Ave & Garnet St (Southbound)",
-        "feedStopIds": [
-          "486124"
-        ]
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "Redondo Beach Pier",
-        "stationId": "redondo-pier"
-      }
-    ]
-  },
-  {
-    "id": "ladot-torrance-transit-torrancebroadway",
-    "endpoints": [
-      {
-        "agencyId": "ladot",
-        "stationName": "Catalina Ave & Torrance Blvd (Northbound)",
-        "feedStopIds": [
-          "469211",
-          "469212",
-          "486125"
-        ]
-      },
-      {
-        "agencyId": "torrance-transit",
-        "stationName": "Torrance & Broadway",
-        "stationId": "torrance-broadway"
       }
     ]
   },
