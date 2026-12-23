@@ -981,42 +981,6 @@ import watertownCitibusManifestRaw from "./us/ny/watertown-citibus/manifest.json
 import watertownCitibusSchematicRaw from "./us/ny/watertown-citibus/schematic.json";
 import simiValleyTransitManifestRaw from "./us/ca/simi-valley-transit/manifest.json";
 import simiValleyTransitSchematicRaw from "./us/ca/simi-valley-transit/schematic.json";
-import goldCoastTransitManifestRaw from "./us/ca/gold-coast-transit/manifest.json";
-import goldCoastTransitSchematicRaw from "./us/ca/gold-coast-transit/schematic.json";
-import stanfordMargueriteManifestRaw from "./us/ca/stanford-marguerite/manifest.json";
-import stanfordMargueriteSchematicRaw from "./us/ca/stanford-marguerite/schematic.json";
-import columbusTransitManifestRaw from "./us/in/columbus-transit/manifest.json";
-import columbusTransitSchematicRaw from "./us/in/columbus-transit/schematic.json";
-import anchoragePeopleMoverManifestRaw from "./us/ak/anchorage-people-mover/manifest.json";
-import anchoragePeopleMoverSchematicRaw from "./us/ak/anchorage-people-mover/schematic.json";
-import marcManifestRaw from "./us/md/marc/manifest.json";
-import marcSchematicRaw from "./us/md/marc/schematic.json";
-import martaBusManifestRaw from "./us/ga/marta-bus/manifest.json";
-import martaBusSchematicRaw from "./us/ga/marta-bus/schematic.json";
-import martaRailManifestRaw from "./us/ga/marta-rail/manifest.json";
-import martaRailSchematicRaw from "./us/ga/marta-rail/schematic.json";
-import lewistonTransitManifestRaw from "./us/id/lewiston-transit/manifest.json";
-import lewistonTransitSchematicRaw from "./us/id/lewiston-transit/schematic.json";
-import butlerTransitAuthorityManifestRaw from "./us/pa/butler-transit-authority/manifest.json";
-import butlerTransitAuthoritySchematicRaw from "./us/pa/butler-transit-authority/schematic.json";
-import oleanAreaTransitSystemManifestRaw from "./us/ny/olean-area-transit-system/manifest.json";
-import oleanAreaTransitSystemSchematicRaw from "./us/ny/olean-area-transit-system/schematic.json";
-import detroitDdotManifestRaw from "./us/mi/detroit-ddot/manifest.json";
-import detroitDdotSchematicRaw from "./us/mi/detroit-ddot/schematic.json";
-import citibusManifestRaw from "./us/tx/citibus/manifest.json";
-import citibusSchematicRaw from "./us/tx/citibus/schematic.json";
-import sanJoaquinRtdManifestRaw from "./us/ca/san-joaquin-rtd/manifest.json";
-import sanJoaquinRtdSchematicRaw from "./us/ca/san-joaquin-rtd/schematic.json";
-import theRideManifestRaw from "./us/mi/theride/manifest.json";
-import theRideSchematicRaw from "./us/mi/theride/schematic.json";
-import worcesterWrtaManifestRaw from "./us/ma/worcester-wrta/manifest.json";
-import worcesterWrtaSchematicRaw from "./us/ma/worcester-wrta/schematic.json";
-import suntranManifestRaw from "./us/ut/suntran/manifest.json";
-import suntranSchematicRaw from "./us/ut/suntran/schematic.json";
-import citilinkFortWayneManifestRaw from "./us/in/citilink-fort-wayne/manifest.json";
-import citilinkFortWayneSchematicRaw from "./us/in/citilink-fort-wayne/schematic.json";
-import centroManifestRaw from "./us/ny/centro/manifest.json";
-import centroSchematicRaw from "./us/ny/centro/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1531,32 +1495,4 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(watertownCitibusManifestRaw, watertownCitibusSchematicRaw),
   lazyDefinition(baywayManifestRaw, baywaySchematicRaw),
   lazyDefinition(simiValleyTransitManifestRaw, simiValleyTransitSchematicRaw),
-  lazyDefinition(goldCoastTransitManifestRaw, goldCoastTransitSchematicRaw),
-  lazyDefinition(stanfordMargueriteManifestRaw, stanfordMargueriteSchematicRaw),
-  lazyDefinition(puebloTransitManifestRaw, puebloTransitSchematicRaw),
-  lazyDefinition(columbusTransitManifestRaw, columbusTransitSchematicRaw),
-  lazyDefinition(theJuleManifestRaw, theJuleSchematicRaw),
-  lazyDefinition(anchoragePeopleMoverManifestRaw, anchoragePeopleMoverSchematicRaw),
-  lazyDefinition(marcManifestRaw, marcSchematicRaw),
-  lazyDefinition(martaBusManifestRaw, martaBusSchematicRaw),
-  lazyDefinition(martaRailManifestRaw, martaRailSchematicRaw),
-  lazyDefinition(lewistonTransitManifestRaw, lewistonTransitSchematicRaw),
-  lazyDefinition(lakeCharlesTransitManifestRaw, lakeCharlesTransitSchematicRaw),
-  lazyDefinition(grandValleyTransitManifestRaw, grandValleyTransitSchematicRaw),
-  lazyDefinition(butlerTransitAuthorityManifestRaw, butlerTransitAuthoritySchematicRaw),
-  lazyDefinition(oleanAreaTransitSystemManifestRaw, oleanAreaTransitSystemSchematicRaw),
-  lazyDefinition(detroitDdotManifestRaw, detroitDdotSchematicRaw),
-  lazyDefinition(murfreesboroTransitManifestRaw, murfreesboroTransitSchematicRaw),
-  lazyDefinition(citibusManifestRaw, citibusSchematicRaw),
-  lazyDefinition(gojoJonesboroManifestRaw, gojoJonesboroSchematicRaw),
-  lazyDefinition(sanJoaquinRtdManifestRaw, sanJoaquinRtdSchematicRaw),
-  lazyDefinition(benFranklinTransitManifestRaw, benFranklinTransitSchematicRaw),
-  lazyDefinition(theRideManifestRaw, theRideSchematicRaw),
-  lazyDefinition(worcesterWrtaManifestRaw, worcesterWrtaSchematicRaw),
-  lazyDefinition(suntranManifestRaw, suntranSchematicRaw),
-  lazyDefinition(citilinkFortWayneManifestRaw, citilinkFortWayneSchematicRaw),
-  lazyDefinition(startranManifestRaw, startranSchematicRaw),
-  lazyDefinition(omahaMetroManifestRaw, omahaMetroSchematicRaw),
-  lazyDefinition(cuTransitManifestRaw, cuTransitSchematicRaw),
-  lazyDefinition(centroManifestRaw, centroSchematicRaw),
 ];
