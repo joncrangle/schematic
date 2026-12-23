@@ -1,0 +1,589 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1000,
+  "lines": [
+    {
+      "id": "1",
+      "name": "1 - Agua Fria",
+      "color": "#00E2FA",
+      "points": [
+        {
+          "x": 1160,
+          "y": 200
+        },
+        {
+          "x": 820,
+          "y": 200
+        },
+        {
+          "x": 580,
+          "y": 440
+        },
+        {
+          "x": 320,
+          "y": 700
+        },
+        {
+          "x": 660,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "name": "24 - Tierra Contenta",
+      "color": "#A19E34",
+      "points": [
+        {
+          "x": 180,
+          "y": 700
+        },
+        {
+          "x": 320,
+          "y": 700
+        },
+        {
+          "x": 660,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "2 - Cerrillos",
+      "color": "#FF3BFF",
+      "points": [
+        {
+          "x": 660,
+          "y": 700
+        },
+        {
+          "x": 860,
+          "y": 500
+        },
+        {
+          "x": 1060,
+          "y": 300
+        },
+        {
+          "x": 1160,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "4 - St. Francis / Siringo",
+      "color": "#7030A0",
+      "points": [
+        {
+          "x": 660,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 740
+        },
+        {
+          "x": 880,
+          "y": 740
+        },
+        {
+          "x": 960,
+          "y": 660
+        },
+        {
+          "x": 960,
+          "y": 400
+        },
+        {
+          "x": 1060,
+          "y": 300
+        },
+        {
+          "x": 1160,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "name": "26 - Cerrillos South",
+      "color": "#F86206",
+      "points": [
+        {
+          "x": 660,
+          "y": 700
+        },
+        {
+          "x": 500,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "HC",
+      "name": "Historic-Canyon Road Shuttle",
+      "color": "#D35600",
+      "points": [
+        {
+          "x": 1060,
+          "y": 300
+        },
+        {
+          "x": 1240,
+          "y": 300
+        },
+        {
+          "x": 1320,
+          "y": 220
+        },
+        {
+          "x": 1300,
+          "y": 200
+        },
+        {
+          "x": 1160,
+          "y": 200
+        },
+        {
+          "x": 1060,
+          "y": 300
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown-transit-center",
+      "name": "Downtown Transit Center",
+      "x": 1160,
+      "y": 200,
+      "lines": ["1", "2", "4", "HC"],
+      "label": {
+        "x": 1160,
+        "y": 170,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "guadalupe-garfield",
+      "name": "Guadalupe & Garfield",
+      "x": 1060,
+      "y": 300,
+      "lines": ["2", "HC"],
+      "label": {
+        "x": 1035,
+        "y": 305,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "visitor-center",
+      "name": "Visitor Center",
+      "x": 1240,
+      "y": 300,
+      "lines": ["HC"],
+      "label": {
+        "x": 1240,
+        "y": 340,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "canyon-road",
+      "name": "Canyon Road",
+      "x": 1320,
+      "y": 220,
+      "lines": ["HC"],
+      "label": {
+        "x": 1345,
+        "y": 225,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "south-capitol",
+      "name": "South Capitol Station",
+      "x": 960,
+      "y": 400,
+      "lines": ["2", "4"],
+      "label": {
+        "x": 935,
+        "y": 405,
+        "anchor": "end"
+      },
+      "terminal": false
+    },
+    {
+      "id": "agua-fria-st-francis",
+      "name": "Agua Fria & St. Francis",
+      "x": 900,
+      "y": 200,
+      "lines": ["1"],
+      "label": {
+        "x": 900,
+        "y": 170,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "agua-fria-siler",
+      "name": "Agua Fria & Siler",
+      "x": 580,
+      "y": 440,
+      "lines": ["1"],
+      "label": {
+        "x": 555,
+        "y": 445,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cerrillos-siler",
+      "name": "Cerrillos & Siler",
+      "x": 860,
+      "y": 500,
+      "lines": ["2"],
+      "label": {
+        "x": 835,
+        "y": 505,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "airport-country-club",
+      "name": "Airport & Country Club",
+      "x": 320,
+      "y": 700,
+      "lines": ["1", "24"],
+      "label": {
+        "x": 320,
+        "y": 740,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "paseo-del-sol",
+      "name": "Paseo del Sol West",
+      "x": 180,
+      "y": 700,
+      "lines": ["24"],
+      "label": {
+        "x": 180,
+        "y": 740,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "santa-fe-place",
+      "name": "Santa Fe Place",
+      "x": 660,
+      "y": 700,
+      "lines": ["1", "24", "2", "4", "26"],
+      "label": {
+        "x": 648,
+        "y": 672,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "chavez-center",
+      "name": "Chavez Center",
+      "x": 880,
+      "y": 740,
+      "lines": ["4"],
+      "label": {
+        "x": 880,
+        "y": 780,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "siringo-camino-carlos-rey",
+      "name": "Siringo & Camino Carlos Rey",
+      "x": 960,
+      "y": 660,
+      "lines": ["4"],
+      "label": {
+        "x": 985,
+        "y": 665,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fashion-outlets",
+      "name": "Fashion Outlets",
+      "x": 500,
+      "y": 860,
+      "lines": ["26"],
+      "label": {
+        "x": 500,
+        "y": 900,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": [
+      "downtown-transit-center",
+      "agua-fria-st-francis",
+      "agua-fria-siler",
+      "airport-country-club",
+      "santa-fe-place"
+    ],
+    "24": ["paseo-del-sol", "airport-country-club", "santa-fe-place"],
+    "2": [
+      "santa-fe-place",
+      "cerrillos-siler",
+      "south-capitol",
+      "guadalupe-garfield",
+      "downtown-transit-center"
+    ],
+    "4": [
+      "santa-fe-place",
+      "chavez-center",
+      "siringo-camino-carlos-rey",
+      "south-capitol",
+      "downtown-transit-center"
+    ],
+    "26": ["santa-fe-place", "fashion-outlets"],
+    "HC": ["guadalupe-garfield", "visitor-center", "canyon-road", "downtown-transit-center"]
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 455,
+      "y": 532,
+      "color": "#00E2FA",
+      "textColor": "#000000"
+    },
+    {
+      "line": "24",
+      "num": "24",
+      "x": 470,
+      "y": 732,
+      "color": "#A19E34",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 748,
+      "y": 578,
+      "color": "#FF3BFF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 995,
+      "y": 540,
+      "color": "#7030A0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "26",
+      "num": "26",
+      "x": 605,
+      "y": 800,
+      "color": "#F86206",
+      "textColor": "#000000"
+    },
+    {
+      "line": "HC",
+      "num": "HC",
+      "x": 1180,
+      "y": 334,
+      "color": "#D35600",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 80,
+      "maxX": 1440,
+      "minY": 90,
+      "maxY": 940
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -106.0606,
+    "refLonEast": -105.9284,
+    "refXWest": 180,
+    "refXEast": 1320,
+    "refLatNorth": 35.6886,
+    "refLatSouth": 35.6108,
+    "refYNorth": 200,
+    "refYSouth": 860
+  },
+  "cornerInsertions": [],
+  "stationAliases": {
+    "id:192619": "downtown-transit-center",
+    "id:192639": "guadalupe-garfield",
+    "id:192637": "guadalupe-garfield",
+    "id:192661": "visitor-center",
+    "id:192549": "canyon-road",
+    "id:192788": "south-capitol",
+    "id:192446": "agua-fria-st-francis",
+    "id:192445": "agua-fria-st-francis",
+    "id:192442": "agua-fria-siler",
+    "id:192441": "agua-fria-siler",
+    "id:192595": "cerrillos-siler",
+    "id:192594": "cerrillos-siler",
+    "id:192456": "airport-country-club",
+    "id:192690": "paseo-del-sol",
+    "id:192760": "santa-fe-place",
+    "id:192720": "chavez-center",
+    "id:192721": "chavez-center",
+    "id:192779": "siringo-camino-carlos-rey",
+    "id:192621": "fashion-outlets"
+  },
+  "stationIndex": [
+    {
+      "id": "agua-fria-siler",
+      "schematicId": "agua-fria-siler",
+      "name": "Agua Fria & Siler",
+      "lat": 35.663396,
+      "lon": -105.996848,
+      "lines": ["1"],
+      "platformIds": ["192441", "192442"],
+      "departureRouteIds": ["7551"]
+    },
+    {
+      "id": "agua-fria-st-francis",
+      "schematicId": "agua-fria-st-francis",
+      "name": "Agua Fria & St. Francis",
+      "lat": 35.68409,
+      "lon": -105.955173,
+      "lines": ["1"],
+      "platformIds": ["192445", "192446"],
+      "departureRouteIds": ["7551"]
+    },
+    {
+      "id": "192456",
+      "schematicId": "airport-country-club",
+      "name": "Airport & Country Club",
+      "lat": 35.63483,
+      "lon": -106.05069,
+      "lines": ["1", "24"],
+      "platformIds": ["192456"],
+      "departureRouteIds": ["7551", "7558"]
+    },
+    {
+      "id": "192549",
+      "schematicId": "canyon-road",
+      "name": "Canyon Road",
+      "lat": 35.681637,
+      "lon": -105.928407,
+      "lines": ["HC"],
+      "platformIds": ["192549"],
+      "departureRouteIds": ["7561"]
+    },
+    {
+      "id": "cerrillos-siler",
+      "schematicId": "cerrillos-siler",
+      "name": "Cerrillos & Siler",
+      "lat": 35.655387,
+      "lon": -105.991155,
+      "lines": ["2"],
+      "platformIds": ["192594", "192595"],
+      "departureRouteIds": ["7552"]
+    },
+    {
+      "id": "chavez-center",
+      "schematicId": "chavez-center",
+      "name": "Chavez Center",
+      "lat": 35.638719,
+      "lon": -105.991832,
+      "lines": ["4"],
+      "platformIds": ["192720", "192721"],
+      "departureRouteIds": ["7553"]
+    },
+    {
+      "id": "192619",
+      "schematicId": "downtown-transit-center",
+      "name": "Downtown Transit Center",
+      "lat": 35.688636,
+      "lon": -105.939564,
+      "lines": ["1", "2", "4", "HC"],
+      "platformIds": ["192619"],
+      "departureRouteIds": ["7551", "7552", "7553", "7561"]
+    },
+    {
+      "id": "192621",
+      "schematicId": "fashion-outlets",
+      "name": "Fashion Outlets",
+      "lat": 35.61081282,
+      "lon": -106.03261932,
+      "lines": ["26"],
+      "platformIds": ["192621"],
+      "departureRouteIds": ["7559"]
+    },
+    {
+      "id": "guadalupe-garfield",
+      "schematicId": "guadalupe-garfield",
+      "name": "Guadalupe & Garfield",
+      "lat": 35.686448,
+      "lon": -105.945119,
+      "lines": ["2", "HC"],
+      "platformIds": ["192637", "192639"],
+      "departureRouteIds": ["7552", "7561"]
+    },
+    {
+      "id": "192690",
+      "schematicId": "paseo-del-sol",
+      "name": "Paseo del Sol West",
+      "lat": 35.632806,
+      "lon": -106.060586,
+      "lines": ["24"],
+      "platformIds": ["192690"],
+      "departureRouteIds": ["7558"]
+    },
+    {
+      "id": "192760",
+      "schematicId": "santa-fe-place",
+      "name": "Santa Fe Place",
+      "lat": 35.634827,
+      "lon": -106.013086,
+      "lines": ["1", "2", "24", "26", "4"],
+      "platformIds": ["192760"],
+      "departureRouteIds": ["7551", "7552", "7553", "7558", "7559"]
+    },
+    {
+      "id": "192779",
+      "schematicId": "siringo-camino-carlos-rey",
+      "name": "Siringo & Camino Carlos Rey",
+      "lat": 35.652028,
+      "lon": -105.984272,
+      "lines": ["4"],
+      "platformIds": ["192779"],
+      "departureRouteIds": ["7553"]
+    },
+    {
+      "id": "192788",
+      "schematicId": "south-capitol",
+      "name": "South Capitol Station",
+      "lat": 35.67344396,
+      "lon": -105.95746669,
+      "lines": ["2", "4"],
+      "platformIds": ["192788"],
+      "departureRouteIds": ["7552", "7553"]
+    },
+    {
+      "id": "192661",
+      "schematicId": "visitor-center",
+      "name": "Visitor Center",
+      "lat": 35.68257,
+      "lon": -105.937902,
+      "lines": ["HC"],
+      "platformIds": ["192661"],
+      "departureRouteIds": ["7561"]
+    }
+  ]
+}

@@ -828,6 +828,8 @@ import goldCoastTransitManifestRaw from "./us/ca/gold-coast-transit/manifest.jso
 import goldCoastTransitSchematicRaw from "./us/ca/gold-coast-transit/schematic.json";
 import stanfordMargueriteManifestRaw from "./us/ca/stanford-marguerite/manifest.json";
 import stanfordMargueriteSchematicRaw from "./us/ca/stanford-marguerite/schematic.json";
+import santaFeTrailsManifestRaw from "./us/nm/santa-fe-trails/manifest.json";
+import santaFeTrailsSchematicRaw from "./us/nm/santa-fe-trails/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -1273,4 +1275,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(simiValleyTransitManifestRaw, simiValleyTransitSchematicRaw),
   lazyDefinition(goldCoastTransitManifestRaw, goldCoastTransitSchematicRaw),
   lazyDefinition(stanfordMargueriteManifestRaw, stanfordMargueriteSchematicRaw),
+  lazyDefinition(santaFeTrailsManifestRaw, santaFeTrailsSchematicRaw),
 ];

@@ -1,0 +1,168 @@
+{
+  "id": "santa-fe-trails",
+  "name": "Santa Fe Trails",
+  "shortName": "Santa Fe Trails",
+  "serviceArea": "Santa Fe, New Mexico",
+  "brandColor": "#8B3A1F",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nm"
+  },
+  "bounds": [
+    {
+      "minLat": 35.605,
+      "maxLat": 35.698,
+      "minLon": -106.066,
+      "maxLon": -105.905
+    }
+  ],
+  "focus": {
+    "lat": 35.6886,
+    "lon": -105.9396
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Transit Center",
+      "lat": 35.6886,
+      "lon": -105.9396
+    },
+    {
+      "name": "Santa Fe Place",
+      "lat": 35.6348,
+      "lon": -106.0131
+    }
+  ],
+  "popularSurfaceRoutes": ["7552", "7551", "7553", "7558", "7559", "7561"],
+  "routeShortNames": {
+    "7551": "1",
+    "7552": "2",
+    "7553": "4",
+    "7558": "24",
+    "7559": "26",
+    "7561": "HC",
+    "7560": "M",
+    "7554": "5",
+    "7555": "6",
+    "7556": "21",
+    "7557": "22"
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Santa Fe Trails, City of Santa Fe; data via Passio GO",
+    "url": "https://santafenm.gov/public-works/transit",
+    "license": "Published by the City of Santa Fe through Passio GO. No explicit transit data licence or reuse refusal was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Santa Fe Trails GTFS",
+        "url": "https://passio3.com/santafenm/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "santa-fe-trails-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#8B3A1F",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/santafenm/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/santafenm/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/santafenm/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Santa Fe Trails will operate on a holiday schedule on Thursday, December 24. There will be no Santa Fe Trails or Santa Fe Ride service on December 25 or January 1.",
+        "url": "https://mailchi.mp/santafenm.gov/updated-city-of-santa-fe-holiday-closures-and-service-schedules"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Santa Fe Trails will operate on a holiday schedule on Thursday, December 24. There will be no Santa Fe Trails or Santa Fe Ride service on December 25 or January 1.",
+        "url": "https://mailchi.mp/santafenm.gov/updated-city-of-santa-fe-holiday-closures-and-service-schedules"
+      }
+    ],
+    "datedSentencesTimezone": "America/Denver",
+    "lineIds": ["1", "2", "4", "24", "26", "HC"],
+    "routeLineMap": {
+      "7551": "1",
+      "7552": "2",
+      "7553": "4",
+      "7558": "24",
+      "7559": "26",
+      "7561": "HC"
+    },
+    "rules": [
+      {
+        "priority": 650,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus |transit )?services?\\b",
+            "\\bwill not (run|operate)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

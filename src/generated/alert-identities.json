@@ -3578,6 +3578,17 @@
       },
       "tripBuckets": 1
     },
+    "santa-fe-trails": {
+      "sourceHash": "c332cf2faffef8e5ba8ff32fbcb05b292b43e0f74fca6cfbcf2d11795a20d1ca",
+      "generation": "0bbac6d6c4f7529994076cd1f8765f8a6ff9e814f897af6cda240cfa8e9aa067",
+      "trips": {
+        "0": {
+          "hash": "3540c468e48cb9596969fc56ffff919f5c67e657f8f5775fe5f3150ceb13992d",
+          "bytes": 1671
+        }
+      },
+      "tripBuckets": 1
+    },
     "santa-rosa-citybus": {
       "sourceHash": "873b595a3e9cc948ee8c03747fee09da8051c9510707d66afce88dddb18b511f",
       "generation": "6d3778c8faddc77488ecce45ac25bd54530da2ae92b4675cb328064b657ce79a",

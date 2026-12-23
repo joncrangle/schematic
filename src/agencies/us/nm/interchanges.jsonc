@@ -115,5 +115,141 @@
         ]
       }
     ]
+  },
+  {
+    "id": "ncrtd-santa-fe-trails-downtownsantafe-6bfe0e9e2494",
+    "endpoints": [
+      {
+        "agencyId": "ncrtd",
+        "stationName": "Downtown Santa Fe",
+        "stationId": "sf-downtown"
+      },
+      {
+        "agencyId": "santa-fe-trails",
+        "stationName": "Guadalupe @ Garfield OB",
+        "feedStopIds": [
+          "192406",
+          "192407",
+          "192413",
+          "192493",
+          "192589",
+          "192639",
+          "192640",
+          "192641",
+          "192642",
+          "192658",
+          "192660",
+          "192756"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ncrtd-santa-fe-trails-downtownsantafe-ddad20e3d003",
+    "endpoints": [
+      {
+        "agencyId": "ncrtd",
+        "stationName": "Downtown Santa Fe",
+        "stationId": "sf-downtown"
+      },
+      {
+        "agencyId": "santa-fe-trails",
+        "stationName": "Downtown Transit Center",
+        "stationId": "downtown-transit-center",
+        "feedStopIds": [
+          "192619",
+          "192696",
+          "192757",
+          "192758"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "ncrtd": {
+        "dx": 0,
+        "dy": -36
+      },
+      "santa-fe-trails": {
+        "dx": 0,
+        "dy": -44
+      }
+    }
+  },
+  {
+    "id": "ncrtd-santa-fe-trails-downtownsantafe-e3b7ae9c9802",
+    "endpoints": [
+      {
+        "agencyId": "ncrtd",
+        "stationName": "Downtown Santa Fe",
+        "stationId": "sf-downtown"
+      },
+      {
+        "agencyId": "santa-fe-trails",
+        "stationName": "Guadalupe @ Alameda IB",
+        "feedStopIds": [
+          "192414",
+          "192637",
+          "192638",
+          "192755"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ncrtd-santa-fe-trails-santafeplace",
+    "endpoints": [
+      {
+        "agencyId": "ncrtd",
+        "stationName": "Santa Fe Place Mall",
+        "feedStopIds": [
+          "158"
+        ]
+      },
+      {
+        "agencyId": "santa-fe-trails",
+        "stationName": "Santa Fe Place",
+        "stationId": "santa-fe-place"
+      }
+    ]
+  },
+  {
+    "id": "ncrtd-santa-fe-trails-southcapitol",
+    "endpoints": [
+      {
+        "agencyId": "ncrtd",
+        "stationName": "South Capitol Station",
+        "stationId": "south-capitol",
+        "feedStopIds": [
+          "12",
+          "131",
+          "162",
+          "200"
+        ]
+      },
+      {
+        "agencyId": "santa-fe-trails",
+        "stationName": "South Capitol Station",
+        "stationId": "south-capitol",
+        "feedStopIds": [
+          "192558",
+          "192569",
+          "192604",
+          "192605",
+          "192788",
+          "192795",
+          "192797"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "ncrtd": {
+        "dx": -97.85,
+        "dy": -28
+      },
+      "santa-fe-trails": {
+        "dx": -70.9,
+        "dy": -28
+      }
+    }
   }
 ]
