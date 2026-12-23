@@ -1,0 +1,217 @@
+{
+  "id": "breck-free-ride",
+  "name": "Breck Free Ride",
+  "shortName": "Free Ride",
+  "serviceArea": "Breckenridge, Colorado",
+  "brandColor": "#E79D29",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "co"
+  },
+  "bounds": [
+    {
+      "minLat": 39.4602,
+      "maxLat": 39.5364,
+      "minLon": -106.0708,
+      "maxLon": -106.0157
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Breckenridge Station",
+      "lat": 39.4846,
+      "lon": -106.0482
+    },
+    {
+      "name": "Ice Arena",
+      "lat": 39.4728,
+      "lon": -106.038
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Town of Breckenridge Free Ride, via GMV Syncromatics public GTFS and GTFS-RT feeds",
+    "url": "https://www.breckfreeride.com/",
+    "license": "Published without a key or terms gate. No explicit open-data licence or reuse terms were found. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["3500", "2561", "2564", "2658", "5900", "2563"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Breck Free Ride GTFS",
+        "url": "https://mybreckfreeride.com/gtfs",
+        "cacheFileName": "breck-free-ride-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#E79D29",
+    "defaultTextColor": "#000000"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://mybreckfreeride.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://mybreckfreeride.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://mybreckfreeride.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120,
+      "placeholderHeaders": ["Alerts"]
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["TROLLEY", "GOLD", "PURPLE", "GRAY", "GREEN", "UWM", "RED", "ICE"],
+    "routeLineMap": {
+      "2561": "TROLLEY",
+      "2563": "GOLD",
+      "6297": "GOLD",
+      "2564": "PURPLE",
+      "2658": "PURPLE",
+      "3500": "GRAY",
+      "5900": "GREEN",
+      "5188": "UWM",
+      "3160": "RED",
+      "6296": "ICE"
+    },
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": ["\\bwill not serve\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 195,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:system[- ]?wide|service|transit|free ride|buses|christmas|thanksgiving|new year|holiday|memorial day|independence day|labor day)\\b.*\\bclosed\\b",
+            "\\bclosed\\b.*\\b(?:christmas|thanksgiving|new year|holiday|memorial day|independence day|labor day)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 58,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": ["\\bclos(?:ed|ures?|ing)\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\bno service\\b(?!\\s+except\\b)",
+            "\\bsuspen(ded|sions?)\\b",
+            "\\broutes? (are |is )?cancell?ed\\b",
+            "\\bservice (is )?cancell?ed\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+(?:via|along|through|past|beyond|down)\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}
