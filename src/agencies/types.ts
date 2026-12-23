@@ -290,14 +290,8 @@ export const RealtimeFeedKindSchema = Schema.Union([
   Schema.Literal("train_map"),
   Schema.Literal("swiftly"),
   Schema.Literal("transloc"),
-  /** Downtowner rider map: one vehicle document and per-stop countdowns. */
-  Schema.Literal("downtowner"),
   /** ETA SPOT rider service, for tenants that publish no GTFS-Realtime export. */
   Schema.Literal("etaspot"),
-  /** ETA SPOT rider boards beside its GTFS-Realtime export, which lists only each bus's current trip. */
-  Schema.Literal("etaspot_boards"),
-  /** OpenTripPlanner GraphQL stop departures, for operators whose GTFS-RT omits a mode. */
-  Schema.Literal("opentripplanner"),
   Schema.Literal("samsara_boards"),
   Schema.Literal("cityway"),
   /** Peak Transit rider JSON, for an operator that publishes no GTFS-Realtime export. */
@@ -1802,61 +1796,18 @@ export const RealtimeFeedConfigSchema = Schema.Union([
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...unsupportedAcceptField,
-    kind: Schema.Literal("downtowner"),
-    format: Schema.Literal("json"),
-    /** Rider stop number to static stop_id. */
-    stopIds: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
-    /** Rider route number to static route_id. */
-    routeIds: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
-    /** Where a rider route that isn't a circuit always ends, for a sign at its other stops. */
-    destinations: Schema.optional(
-      Schema.Record(
-        NonBlankStringSchema,
-        Schema.Struct({ stopId: NonBlankStringSchema, name: NonBlankStringSchema }),
-      ),
-    ),
-    /** Rider routes whose buses run several static routes one after another. */
-    sharedLoop: Schema.optional(
-      Schema.Struct({
-        routeIds: NonEmptyStringArraySchema,
-        /**
-         * Rider stop number to the static route_id a bus runs there. Where routes share a stop, it
-         * maps each rider stop that can follow to the route a bus going there is running.
-         */
-        stopRoutes: Schema.Record(
-          NonBlankStringSchema,
-          Schema.Union([
-            NonBlankStringSchema,
-            Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
-          ]),
-        ),
-      }),
-    ),
-  }),
-  Schema.Struct({
-    ...realtimeFeedCommonFields,
-    ...unsupportedAcceptField,
-    ...etaspotFields,
     kind: Schema.Literal("etaspot"),
     format: Schema.Literal("json"),
-  }),
-  Schema.Struct({
-    ...realtimeFeedCommonFields,
-    ...unsupportedAcceptField,
-    ...etaspotFields,
-    kind: Schema.Literal("etaspot_boards"),
-    format: Schema.Literal("json"),
-  }),
-  Schema.Struct({
-    ...realtimeFeedCommonFields,
-    ...unsupportedAcceptField,
-    kind: Schema.Literal("opentripplanner"),
-    format: Schema.Literal("json"),
-    /** Prefix the planner puts before every static id, as in `FEED:123`. */
-    feedId: NonBlankStringSchema,
-    /** Matches `routeIds` to the route's short name, for a feed that renumbers its ids. */
-    routeIdField: Schema.optional(Schema.Literal("short_name")),
-    routeIds: NonEmptyStringArraySchema,
+    /** Zone of the date-free clock on each row. */
+    timeZone: TimeZoneSchema,
+    /** ETA SPOT route number to static route_id. */
+    routeMap: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+    /** `get_routes` abbreviation to static route_id, for running routes `routeMap` doesn't number. */
+    routeAbbreviations: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
+    /** Joins stops by the vendor's `extID` and the static stop code; otherwise numbers are stop_ids. */
+    stopIdAliases: Schema.optional(Schema.Literal("static-code")),
+    /** ETA SPOT stop number to static stop_id, where the declared join misses or is wrong. */
+    stopIdOverrides: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,

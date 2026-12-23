@@ -16,9 +16,7 @@ import {
 } from "./connexionz/connexionzSource";
 import { createMappedDeparturesSource } from "./mappedStationDepartures";
 import { createTranslocRealtimeSource } from "./transloc/translocSource";
-import { createDowntownerRealtimeSource } from "./downtowner/downtownerSource";
-import { createEtaSpotRealtimeSource, fetchEtaSpotBoardCalls } from "./etaspot/etaspotSource";
-import { createOpenTripPlannerRealtimeSource } from "./opentripplanner/opentripplannerSource";
+import { createEtaSpotRealtimeSource } from "./etaspot/etaspotSource";
 import { createFleetIntegrationsSource } from "./fleetIntegrations/fleetIntegrationsSource";
 import { createSwiftlyRealtimeSource } from "./swiftly/swiftlySource";
 import { feedMatchesScope } from "./feedScope";
@@ -242,12 +240,8 @@ export function createGenericGtfsRealtimeSource(
     return createConnexionzRealtimeSource({ ...opts, feed: networkFeed });
   if (networkFeed?.kind === "transloc")
     return createTranslocRealtimeSource({ ...opts, feed: networkFeed });
-  if (networkFeed?.kind === "downtowner")
-    return createDowntownerRealtimeSource({ ...opts, feed: networkFeed });
   if (networkFeed?.kind === "etaspot")
     return createEtaSpotRealtimeSource({ ...opts, feed: networkFeed });
-  if (networkFeed?.kind === "opentripplanner")
-    return createOpenTripPlannerRealtimeSource({ ...opts, feed: networkFeed });
   if (networkFeed?.kind === "zenbus")
     return createZenbusRealtimeSource({ ...opts, feed: networkFeed });
   if (networkFeed?.kind === "tsimobile")
