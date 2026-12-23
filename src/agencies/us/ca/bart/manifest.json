@@ -139,6 +139,15 @@
         }
       },
       {
+        "priority": 505,
+        "match": {
+          "sourceField": "advisoryBoard",
+          "sourceValue": true,
+          "plainImpact": "partial"
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
         "priority": 500,
         "match": {
           "sourceField": "advisoryBoard",

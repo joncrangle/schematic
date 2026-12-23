@@ -1785,9 +1785,10 @@ export const AlertInterpretationRuleSchema = Schema.Struct({
     wholeServiceStopTimezone: Schema.optional(TimeZoneSchema),
     /**
      * Matches a notice whose every sentence is plainly this and nothing that may be lost service.
-     * For agencies whose other notices all rate severe.
+     * For agencies whose other notices all rate severe. `partial` is wider: every sentence is
+     * recognised and each loss is limited to named places or hours.
      */
-    plainImpact: Schema.optional(Schema.Literals(["harmless", "delay", "detour"])),
+    plainImpact: Schema.optional(Schema.Literals(["harmless", "delay", "detour", "partial"])),
   }),
   result: Schema.Struct({
     kind: AlertKindSchema,

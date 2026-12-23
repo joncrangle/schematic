@@ -24,7 +24,7 @@ import {
 import { datedNotices } from "~/domain/alerts/statedClosures";
 import { statesWholeServiceStop } from "~/domain/alerts/wholeServiceStop";
 import { labelledStopClosure } from "~/domain/alerts/labelledStopClosure";
-import { plainImpactOf } from "~/domain/alerts/plainImpact";
+import { partialImpactOf, plainImpactOf } from "~/domain/alerts/plainImpact";
 import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
 import { normalizedNoticeText } from "~/domain/alerts/noticeText";
 import {
@@ -64,7 +64,7 @@ import { isNetworkDisruption } from "~/domain/networkAlerts";
 
 /** Station names resolve spans' ends, and sequences order the stations between them. */
 export type InterpretationSchematic = Pick<Schematic, "stations" | "stationAliases"> &
-  Partial<Pick<Schematic, "sequences" | "branchSequences">>;
+  Partial<Pick<Schematic, "lines" | "sequences" | "branchSequences">>;
 
 export interface InterpretSnapshotOptions {
   readonly agencyId: string;
@@ -232,10 +232,13 @@ function normalizedRuleTerm(term: string): string {
   return normalized;
 }
 
+/** Who a rule's wording is read for, and the places it may name. */
+type RuleContext = Pick<InterpretSnapshotOptions, "manifest" | "schematic">;
+
 function ruleMatches(
   alert: GenericAlert,
   rule: AlertInterpretationRule,
-  agency?: InterpretSnapshotOptions["manifest"],
+  { manifest: agency, schematic }: RuleContext = {},
 ): boolean {
   const { effects, sourceField, sourceValue, textIncludes, titleIncludes, textPatterns } =
     rule.match;
@@ -256,7 +259,9 @@ function ruleMatches(
   }
 
   const { wholeServiceStopTimezone, plainImpact } = rule.match;
-  if (plainImpact && plainImpactOf(alert, agency) !== plainImpact) return false;
+  if (plainImpact === "partial") {
+    if (!partialImpactOf(alert, agency, schematic)) return false;
+  } else if (plainImpact && plainImpactOf(alert, agency) !== plainImpact) return false;
   if (wholeServiceStopTimezone && !statesWholeServiceStop(alert, wholeServiceStopTimezone, agency))
     return false;
   if (!titleIncludes?.length && !textIncludes?.length && !textPatterns?.length) return true;
@@ -336,8 +341,12 @@ function classifyAlert(
   rules: readonly AlertInterpretationRule[],
 ): AlertClassification {
   const evidence = classifyEvidence(alert, options, baselineRules, rules);
-  return interpretationConfig(options).minimumSeverity === "severe" &&
-    !winningRule(alert, rules, options.manifest)?.match.plainImpact
+  const plainImpact = winningRule(alert, rules, options)?.match.plainImpact;
+  // Its place is bounded, but riders there have no service.
+  const isLost =
+    plainImpact === "partial" &&
+    partialImpactOf(alert, options.manifest, options.schematic)?.isLost === true;
+  return isLost || (interpretationConfig(options).minimumSeverity === "severe" && !plainImpact)
     ? { ...evidence, kind: "suspension", severity: "severe" }
     : evidence;
 }
@@ -361,13 +370,12 @@ function classifyEvidence(
     !alert.statedImpact && (!structured || structured.kind === "suspension")
       ? partiallyClosedStations(alert.affectedStations, options.stationIndex)
       : undefined;
-  if (!partialStations)
-    return classifyStatement(alert, baselineRules, rules, structured, options.manifest);
+  if (!partialStations) return classifyStatement(alert, baselineRules, rules, structured, options);
   const softens = routesCoverStations(
     [...(alert.routeIds ?? []), ...(alert.lineId ? [alert.lineId] : [])],
     partialStations,
   );
-  const stated = classifyStatement(alert, baselineRules, rules, structured, options.manifest);
+  const stated = classifyStatement(alert, baselineRules, rules, structured, options);
   const partialImpact: AlertClassification = {
     kind: "delay",
     severity: "degraded",
@@ -391,11 +399,11 @@ function classifyEvidence(
 function winningRule(
   alert: GenericAlert,
   rules: readonly AlertInterpretationRule[],
-  agency?: InterpretSnapshotOptions["manifest"],
+  context: RuleContext,
 ): AlertInterpretationRule | undefined {
   return rules
     .map((rule, index) => ({ rule, index }))
-    .filter(({ rule }) => ruleMatches(alert, rule, agency))
+    .filter(({ rule }) => ruleMatches(alert, rule, context))
     .sort((a, b) => (b.rule.priority ?? 0) - (a.rule.priority ?? 0) || a.index - b.index)[0]?.rule;
 }
 
@@ -405,9 +413,9 @@ function classifyStatement(
   baselineRules: readonly AlertInterpretationRule[],
   rules: readonly AlertInterpretationRule[],
   structured: AlertClassification | undefined,
-  agency?: InterpretSnapshotOptions["manifest"],
+  context: RuleContext,
 ): AlertClassification {
-  const matchingRule = winningRule(alert, rules, agency);
+  const matchingRule = winningRule(alert, rules, context);
   // A matching manifest rule is an explicit, agency-owned refinement. It
   // therefore wins over the protocol fallback; priority resolves overlaps.
   if (matchingRule) return matchingRule.result;
@@ -1036,6 +1044,50 @@ function withoutTextRoutes(alert: PreparedAlert): PreparedAlert {
   };
 }
 
+/**
+ * Gives a notice the stations and lines its own words limit it to. An advisory board's notice
+ * arrives without any, and only a reading of every sentence shows that nothing reaches further.
+ */
+function withStatedPlaces(alert: PreparedAlert, options: InterpretSnapshotOptions): PreparedAlert {
+  if (
+    alert.agencyWide ||
+    alert.tripScoped ||
+    alert.sourceCopies?.length ||
+    alert.lineId ||
+    alert.routeIds?.length ||
+    alert.targets?.length ||
+    alert.affectedStations?.length ||
+    alert.fromStationId ||
+    alert.toStationId
+  )
+    return alert;
+  const rules = applicableRules(alert, interpretationRules(options));
+  if (winningRule(alert, rules, options)?.match.plainImpact !== "partial") return alert;
+  const places = partialImpactOf(alert, options.manifest, options.schematic);
+  if (!places) return alert;
+  const { stationIds, stretch, lineIds } = places;
+  if (stretch)
+    return {
+      ...alert,
+      stopScoped: undefined,
+      fromStationId: stretch[0],
+      toStationId: stretch[1],
+    };
+  if (stationIds.length === 0) return lineIds.length > 0 ? { ...alert, routeIds: lineIds } : alert;
+  // A rider who follows only the line still travels through its stations.
+  const serving = (options.schematic?.stations ?? []).flatMap(({ id, lines }) =>
+    stationIds.includes(id) ? lines : [],
+  );
+  return {
+    ...alert,
+    stopScoped: undefined,
+    statedImpact: true,
+    affectedStations: stationIds,
+    targets: stationIds.map((stopId) => ({ stopId })),
+    routeIds: [...new Set([...lineIds, ...serving])],
+  };
+}
+
 function toAgencyAlert(
   alert: PreparedAlert,
   now: number,
@@ -1045,6 +1097,7 @@ function toAgencyAlert(
   keptOpen?: Set<string>,
 ): AgencyAlert {
   const config = interpretationConfig(options);
+  alert = withStatedPlaces(alert, options);
   // Agency interpretation at the Core seam: raw decoder route ids are
   // normalized through the manifest rule. Explicit feed values are retained
   // only when the agency has opted into line attribution below.

@@ -1,10 +1,28 @@
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { key, MONTH, WEEKDAY } from "./datedSentences";
+import { AGENCY, compilePartialWording, LINE, STATION } from "./partialWording";
 import { PLACEHOLDER_ALERT_TITLE } from "./placeholderTitle";
 import { alertEffectName, STRUCTURED_ALERT_EFFECTS } from "./rules";
 
 /** What a notice plainly states, when nothing in it may be lost service. */
 export type PlainImpact = "harmless" | "delay" | "detour";
+
+/** A loss limited to named places or part of the day, and where it is. */
+export interface PartialImpact {
+  /** Set when service is lost outright there, rather than delayed or shortened. */
+  readonly isLost: boolean;
+  /** Station IDs, or both ends of a stretch. All three are empty when the notice bounds nothing. */
+  readonly stationIds: readonly string[];
+  readonly stretch?: readonly [from: string, to: string];
+  readonly lineIds: readonly string[];
+}
+
+/** Stations and lines a notice may name. */
+export interface NamedNetwork {
+  readonly stations: readonly { readonly id: string; readonly name: string }[];
+  readonly stationAliases?: Readonly<Record<string, string>>;
+  readonly lines?: readonly { readonly id: string; readonly name: string }[];
+}
 
 /** Built on first use, as module evaluation must stay cheap. */
 function compile() {
@@ -165,10 +183,25 @@ const partsOf = (text: string): string[] =>
     .map((part) => part.replace(/^[\s,.()-]+|[\s.!?;,()-]+$/gu, "").replace(/\s+/gu, " "))
     .filter(Boolean);
 
+/** What a partial reading adds to the words above. */
+interface Wider {
+  readonly known: ReadonlySet<string>;
+  readonly linking: RegExp;
+  /** Collects names that are no known station or line. */
+  readonly unresolved: string[];
+}
+
 /** Whether every word is one that is known to be harmless, a number, or plainly a name. */
-function isFamiliar(part: string, masked: string, names: ReadonlySet<string>): boolean {
+function isFamiliar(
+  part: string,
+  masked: string,
+  names: ReadonlySet<string>,
+  wider?: Wider,
+): boolean {
   const { known, linking, beforePlace, number, calendar } = compiled!;
-  const left = new Set(masked.match(/[\p{L}\d'$#][\p{L}\d'$#:/.,-]*|&/gu) ?? []);
+  const left = new Set(
+    masked.match(wider ? /[\p{L}\d]+/gu : /[\p{L}\d'$#][\p{L}\d'$#:/.,-]*|&/gu) ?? [],
+  );
   // Capitals mark no names in a heading that is all capitals.
   const hasCase = /\p{Ll}{2}/u.test(part);
   const words = part.match(/[\p{L}\d'$#]+(?:[:.,]\d+)*|[&/]/gu) ?? [];
@@ -178,13 +211,27 @@ function isFamiliar(part: string, masked: string, names: ReadonlySet<string>): b
     const lower = word.toLowerCase().replace(/'(?:s|re|ll|ve)?$/u, "");
     const next = words[index + 1]?.toLowerCase() ?? "";
     const isPlain =
-      known.has(lower) || number.test(lower) || calendar.test(lower) || /^[&/]$/u.test(word);
+      known.has(lower) ||
+      wider?.known.has(lower) ||
+      number.test(lower) ||
+      calendar.test(lower) ||
+      /^[&/]$/u.test(word);
     const isName =
       names.has(lower) ||
       (hasCase &&
         /^\p{Lu}/u.test(word) &&
-        (linking.test(previous) || isAfterName || number.test(previous) || beforePlace.test(next)));
-    const isRead = isPlain || isName || ![...left].some((token) => token.includes(lower));
+        (linking.test(previous) ||
+          wider?.linking.test(previous) ||
+          isAfterName ||
+          number.test(previous) ||
+          beforePlace.test(next)));
+    if (isName && !isPlain && !names.has(lower)) wider?.unresolved.push(word);
+    const isRead =
+      isPlain ||
+      isName ||
+      !(wider
+        ? (lower.match(/[\p{L}\d]+/gu) ?? []).some((token) => left.has(token))
+        : [...left].some((token) => token.includes(lower)));
     previous = lower;
     isAfterName = isName && !isPlain;
     return isRead;
@@ -198,6 +245,7 @@ function readPart(
   isFacility: boolean,
   names: ReadonlySet<string>,
   agency: readonly string[],
+  wider?: Wider & { readonly exempt: readonly RegExp[] },
 ): Reading {
   const {
     facility,
@@ -214,13 +262,16 @@ function readPart(
   } = compiled!;
   const text = part.toLowerCase();
   const closed = text.replace(facility, " ");
-  const masked = (isFacility ? closed.replace(facilityAdvice, " ") : closed).replace(exempt, " ");
+  const masked = (wider?.exempt ?? []).reduce(
+    (rest, pattern) => rest.replace(pattern, " "),
+    (isFacility ? closed.replace(facilityAdvice, " ") : closed).replace(exempt, " "),
+  );
   if (loss.test(masked)) return undefined;
   const unnamed = agency
     // A name made of everyday words, such as "The Bus", may mean its vehicles.
     .filter((own) => !own.split(" ").every((word) => compiled!.known.has(word)))
     .reduce((rest, own) => rest.replaceAll(own, " "), masked);
-  if ((isFacility ? running : subject).test(unnamed) && !isFamiliar(part, masked, names))
+  if ((isFacility ? running : subject).test(unnamed) && !isFamiliar(part, masked, names, wider))
     return undefined;
   if (detour.test(masked)) return "detour";
   if (delay.test(text)) return "delay";
@@ -234,17 +285,10 @@ function readPart(
   return undefined;
 }
 
-const readings = new WeakMap<GenericAlert, Map<string, PlainImpact | undefined>>();
-
-function read(alert: GenericAlert, agency: readonly string[]): PlainImpact | undefined {
-  const effect = alertEffectName(alert.effect);
-  const structured = effect ? STRUCTURED_ALERT_EFFECTS[effect] : undefined;
-  compiled ??= compile();
-  const { loss, facility, exempt } = compiled;
+/** Whether a notice has English text and no category that states a loss. */
+function isReadable(alert: GenericAlert): boolean {
   // Another language repeats its English copy. Without one, this can't read it.
   const translations = alert.sourceTranslations ?? [];
-  const isEnglish = ({ language }: { readonly language?: string | null }) =>
-    !language || /^en\b/iu.test(language);
   if (
     translations.some(
       (copy) =>
@@ -252,10 +296,26 @@ function read(alert: GenericAlert, agency: readonly string[]): PlainImpact | und
         !translations.some((other) => other.field === copy.field && isEnglish(other)),
     )
   )
-    return undefined;
-  if (alert.category && loss.test(key(alert.category))) return undefined;
-  const title = alert.title === PLACEHOLDER_ALERT_TITLE ? "" : alert.title;
-  const names = new Set(agency.flatMap((own) => own.split(/[^\p{L}\d]+/u)).filter(Boolean));
+    return false;
+  return !(alert.category && compiled!.loss.test(key(alert.category)));
+}
+const isEnglish = ({ language }: { readonly language?: string | null }) =>
+  !language || /^en\b/iu.test(language);
+const shownTitle = (alert: GenericAlert) =>
+  alert.title === PLACEHOLDER_ALERT_TITLE ? "" : alert.title;
+const nameWords = (agency: readonly string[]) =>
+  new Set(agency.flatMap((own) => own.split(/[^\p{L}\d]+/u)).filter(Boolean));
+
+const readings = new WeakMap<GenericAlert, Map<string, PlainImpact | undefined>>();
+
+function read(alert: GenericAlert, agency: readonly string[]): PlainImpact | undefined {
+  const effect = alertEffectName(alert.effect);
+  const structured = effect ? STRUCTURED_ALERT_EFFECTS[effect] : undefined;
+  compiled ??= compile();
+  const { loss, facility, exempt } = compiled;
+  if (!isReadable(alert)) return undefined;
+  const title = shownTitle(alert);
+  const names = nameWords(agency);
   const heading = key(readable(title));
   const isFacility =
     heading.search(facility) >= 0 &&
@@ -269,7 +329,9 @@ function read(alert: GenericAlert, agency: readonly string[]): PlainImpact | und
   const readAll = (text: string) =>
     partsOf(text).map((part) => readPart(part, isFacility, names, agency));
   const body = readAll(alert.description ?? "");
-  const translated = translations.filter(isEnglish).flatMap(({ text }) => readAll(text));
+  const translated = (alert.sourceTranslations ?? [])
+    .filter(isEnglish)
+    .flatMap(({ text }) => readAll(text));
   const all = [...readAll(title), ...body, ...translated];
   if (all.includes(undefined)) return undefined;
   // A heading alone, or beside a bare link, leaves the impact unsaid.
@@ -294,4 +356,299 @@ export function plainImpactOf(
   if (!byAgency) readings.set(alert, (byAgency = new Map()));
   if (!byAgency.has(named)) byAgency.set(named, read(alert, agency));
   return byAgency.get(named);
+}
+
+let partialWording: ReturnType<typeof compilePartialWording> | undefined;
+
+interface PlaceReader {
+  /** Puts a plain word where a known station or line is named, and lists which. */
+  readonly mask: (part: string) => {
+    readonly text: string;
+    readonly stationIds: readonly string[];
+    readonly lineIds: readonly string[];
+  };
+}
+const placeReaders = new WeakMap<NamedNetwork, PlaceReader>();
+
+/** A name's pattern: "Street" may be short, and a slash may lose its spaces. */
+const namePattern = (name: string) =>
+  name
+    .trim()
+    .split(/[\s/,&-]+/u)
+    .filter(Boolean)
+    .map((word) =>
+      /^st(?:reet)?\.?$/iu.test(word)
+        ? String.raw`(?:street|st)\.?`
+        : word.replace(/[.*+?^${}()|[\]\\]/gu, String.raw`\$&`),
+    )
+    .join(String.raw`[\s/,&-]+`);
+
+function placeReader(network: NamedNetwork): PlaceReader {
+  const known = placeReaders.get(network);
+  if (known) return known;
+  const ids = new Map<string, Set<string>>();
+  const add = (name: string, id: string) => {
+    const pattern = namePattern(name).toLowerCase();
+    if (pattern) ids.set(pattern, (ids.get(pattern) ?? new Set()).add(id));
+  };
+  const named = [
+    ...network.stations.map(({ id, name }) => [name, id] as const),
+    ...Object.entries(network.stationAliases ?? {}),
+  ];
+  for (const [name, id] of named) add(name, id);
+  const whole = new Set(ids.keys());
+  // "Bay Point" or "SFO" alone, where only one station's name holds it and no ordinary words.
+  for (const [name, id] of named) {
+    for (const piece of name.split(/[/()]/u).map((text) => text.trim())) {
+      const isPlainWords = piece
+        .toLowerCase()
+        .split(/\s+/u)
+        .every((word) => compiled!.known.has(word) || partialWording!.known.has(word));
+      if (piece.length < 3 || isPlainWords || whole.has(namePattern(piece).toLowerCase())) continue;
+      add(piece, id);
+    }
+  }
+  const patterns = [...ids].filter(([, own]) => own.size === 1);
+  const stationNames = patterns.map(([pattern]) => pattern).sort((a, b) => b.length - a.length);
+  const stationOf = patterns.map(
+    ([pattern, own]) => [new RegExp(`^${pattern}$`, "iu"), [...own][0]!] as const,
+  );
+  // "Red Line" may be listed as "Red, Yellow and Blue lines".
+  const lineStems = (network.lines ?? []).flatMap(({ id, name }) => {
+    const stem = /^(.*\S)\s+line$/iu.exec(name.trim())?.[1];
+    return stem ? [{ id, stem: namePattern(stem) }] : [];
+  });
+  const lineOf = lineStems.map(
+    ({ id, stem }) => [new RegExp(String.raw`(?:^|[\s/])${stem}(?=[\s,/]|$)`, "iu"), id] as const,
+  );
+  const stems = lineStems
+    .map(({ stem }) => stem)
+    .sort((a, b) => b.length - a.length)
+    .join("|");
+  const stations = stationNames.length
+    ? new RegExp(String.raw`(?<![\p{L}\d])(?:${stationNames.join("|")})(?![\p{L}\d])`, "giu")
+    : undefined;
+  const lineList = stems
+    ? new RegExp(
+        String.raw`(?<![\p{L}\d])(?:(?:${stems})(?:(?: line)?(?:, and |, | and | or |/)))*(?:${stems}) (?:lines?(?![\p{L}\d])|(?=trains?\b))`,
+        "giu",
+      )
+    : undefined;
+  const reader: PlaceReader = {
+    mask: (part) => {
+      const lineIds: string[] = [];
+      const stationIds: string[] = [];
+      let text = part;
+      // Lowercase words are no names.
+      const isName = (match: string) => /^[\p{Lu}\d]/u.test(match);
+      if (lineList)
+        text = text.replace(lineList, (match) => {
+          if (!isName(match)) return match;
+          for (const [pattern, id] of lineOf) if (pattern.test(match)) lineIds.push(id);
+          return /\s$/u.test(match) ? `${LINE} ` : LINE;
+        });
+      if (stations)
+        text = text.replace(stations, (match) => {
+          if (!isName(match)) return match;
+          stationIds.push(stationOf.find(([pattern]) => pattern.test(match))![1]);
+          return STATION;
+        });
+      return { text, stationIds: [...new Set(stationIds)], lineIds: [...new Set(lineIds)] };
+    },
+  };
+  placeReaders.set(network, reader);
+  return reader;
+}
+
+type PartialReading =
+  | {
+      readonly kind: "background" | "aside" | "added-hours";
+      readonly isService?: boolean;
+    }
+  | {
+      readonly kind: "impact";
+      readonly stationIds: readonly string[];
+      readonly lineIds: readonly string[];
+      readonly isStretch?: boolean;
+      readonly isLost?: boolean;
+      /** It also names somewhere unknown, so what is known doesn't bound it. */
+      readonly isUnbounded: boolean;
+    };
+
+function readPartially(
+  part: string,
+  names: ReadonlySet<string>,
+  agency: readonly string[],
+  places: PlaceReader,
+  { isAddedHours, previous }: { readonly isAddedHours: boolean; readonly previous?: string },
+): PartialReading | undefined {
+  const wording = partialWording!;
+  const { loss, subject } = compiled!;
+  const { text: masked, stationIds, lineIds } = places.mask(part);
+  const unresolved: string[] = [];
+  const text = masked.replace(wording.directions, (direction) => {
+    unresolved.push(direction);
+    return "bound";
+  });
+  const lower = text.toLowerCase();
+  if (wording.addedHours.test(lower)) return { kind: "added-hours" };
+  if (wording.addedHeading.test(lower)) return { kind: "background" };
+  const lost = { kind: "impact", stationIds, lineIds, isLost: true, isUnbounded: false } as const;
+  if (wording.closedStretch.test(lower)) return { ...lost, isStretch: true };
+  // Hours added after the regular day take nothing from it.
+  const isLeftOut = isAddedHours && lower.search(wording.withinAddedHours) >= 0;
+  if (!isLeftOut && (wording.closedStations.test(lower) || wording.closedLines.test(lower)))
+    return lost;
+  // Hours that end early, or start late, leave part of a normal day without service.
+  const hours = lower.match(wording.hours) ?? [];
+  if (
+    !wording.slowed.test(lower) &&
+    (wording.lateStart.test(lower) || hours.some((range) => !wording.fullDay.test(range)))
+  )
+    return undefined;
+  if (wording.followsAside.test(lower)) {
+    if (previous !== "aside") return undefined;
+    return { kind: "aside" };
+  }
+  const wider = { known: wording.known, linking: wording.linking, unresolved };
+  const added = isAddedHours ? [wording.withinAddedHours] : [];
+  const phrases = [wording.limited, ...added, wording.exempt];
+  const isAside =
+    wording.aside.test(lower) && !wording.runs.test(lower) && !wording.everyone.test(lower);
+  if (isAside) {
+    const rest = phrases
+      .reduce((left, pattern) => left.replace(pattern, " "), lower.replace(compiled!.exempt, " "))
+      .replace(wording.asideLimits, " ");
+    if (loss.test(rest)) return undefined;
+    // An ordinary word in the agency's name, such as "area", doesn't mean the agency.
+    const isOrdinary = (word: string) => compiled!.known.has(word) || wording.known.has(word);
+    const named = new Set([...[...names].filter((word) => !isOrdinary(word)), STATION, LINE]);
+    if (!subject.test(rest) && !rest.split(/[^\p{L}\d]+/u).some((word) => named.has(word)))
+      return { kind: "aside" };
+    return isFamiliar(text, rest, names, wider) ? { kind: "aside" } : undefined;
+  }
+  const isLimited = [wording.limited, ...added].some((pattern) => lower.search(pattern) >= 0);
+  const reading = readPart(text, false, names, agency, { ...wider, exempt: phrases });
+  const rest = phrases.reduce(
+    (left, pattern) => left.replace(pattern, " "),
+    lower.replace(compiled!.exempt, " "),
+  );
+  // Read for every sentence, as it also lists the names that are no known place.
+  const isEveryWordKnown = isFamiliar(text, rest, names, wider);
+  const impact = {
+    kind: "impact",
+    stationIds,
+    lineIds,
+    isUnbounded: isAddedHours || !isEveryWordKnown || unresolved.length > 0,
+  } as const;
+  const named = agency.reduce((left, own) => left.replaceAll(own, AGENCY), rest);
+  if (!isAddedHours && wording.doubtful.test(named)) return undefined;
+  if (reading === "delay" || reading === "detour") {
+    const isPart = !isAddedHours && !wording.slowed.test(lower) && wording.stretch.test(rest);
+    return isPart && reading === "delay" ? undefined : impact;
+  }
+  if (reading === undefined && (loss.test(rest) || !isEveryWordKnown)) return undefined;
+  if (isLimited || wording.running.test(lower) || isAddedHours) return impact;
+  const isService = reading !== "neutral" && wording.runs.test(rest);
+  if (reading) return { kind: "background", isService };
+  // "Trains run until noon" is no loss word away from a shutdown.
+  return isService && wording.bounded.test(rest) ? undefined : { kind: "background", isService };
+}
+
+/** Sentences a rich-text page runs together, split where its spacing marks a new one. */
+const paragraphsOf = (text: string) =>
+  text
+    .replace(/(?:&nbsp;|\u00a0)+(?= ?[\p{Lu}\d])/gu, "\n")
+    .replace(/(?<=\p{Ll}[.!?]?)(?=(?:Christmas|New Year|[A-Z]{4,} staff)\b)/gu, "\n")
+    .split(/\n[^\S\n]*\n+/u);
+
+const partialReadings = new WeakMap<
+  GenericAlert,
+  { readonly network: NamedNetwork; readonly impact: PartialImpact | undefined }
+>();
+
+/**
+ * Where a notice limits what is lost, or undefined unless every sentence is recognised and each
+ * loss is at a named place, in part of the day, or in hours added after it. A named place that
+ * loses all service is only bounded, never lowered, and one that isn't known stays unread.
+ */
+export function partialImpactOf(
+  alert: GenericAlert,
+  { name = "", shortName = "" }: { readonly name?: string; readonly shortName?: string } = {},
+  network: NamedNetwork = NO_NETWORK,
+): PartialImpact | undefined {
+  const known = partialReadings.get(alert);
+  if (known?.network === network) return known.impact;
+  const agency = [name, shortName].filter(Boolean).map((own) => own.toLowerCase());
+  const impact = readPartialImpact(alert, agency, network);
+  partialReadings.set(alert, { network, impact });
+  return impact;
+}
+const NO_NETWORK: NamedNetwork = { stations: [] };
+
+function readPartialImpact(
+  alert: GenericAlert,
+  agency: readonly string[],
+  network: NamedNetwork,
+): PartialImpact | undefined {
+  compiled ??= compile();
+  partialWording ??= compilePartialWording();
+  const effect = alertEffectName(alert.effect);
+  if (effect && STRUCTURED_ALERT_EFFECTS[effect]?.severity === "severe") return undefined;
+  if (!isReadable(alert)) return undefined;
+  const names = nameWords(agency);
+  const places = placeReader(network);
+  const impacts: Extract<PartialReading, { kind: "impact" }>[] = [];
+  let isWide = false;
+  let saysMore = false;
+  /** Whether a text states an impact, or undefined when a sentence is unread. */
+  const readAll = (text: string): boolean | undefined => {
+    let hasImpact = false;
+    for (const block of paragraphsOf(text)) {
+      let isAddedHours = false;
+      let previous: string | undefined;
+      for (const part of partsOf(block)) {
+        const reading = readPartially(part, names, agency, places, { isAddedHours, previous });
+        if (!reading) return undefined;
+        previous = reading.kind;
+        isWide ||= partialWording!.wide.test(part.toLowerCase());
+        if (reading.kind === "added-hours") isAddedHours = true;
+        if (reading.kind !== "impact") {
+          saysMore ||= reading.isService === true;
+          continue;
+        }
+        impacts.push(reading);
+        hasImpact = true;
+      }
+    }
+    return hasImpact;
+  };
+  if (readAll(shownTitle(alert)) === undefined) return undefined;
+  // A heading alone leaves the impact unsaid.
+  if (!readAll(alert.description ?? "")) return undefined;
+  const copies = (alert.sourceTranslations ?? []).filter(isEnglish);
+  if (copies.some(({ text }) => readAll(text) === undefined)) return undefined;
+  const isBounded =
+    !isWide &&
+    impacts.every(
+      ({ stationIds, lineIds, isUnbounded }) =>
+        !isUnbounded && stationIds.length + lineIds.length > 0,
+    );
+  const isLost = impacts.some((impact) => impact.isLost);
+  // Beside a closure, anything more said of service may be about the rest of it.
+  if (isLost && saysMore) return undefined;
+  if (!isBounded) return isLost ? undefined : { isLost, stationIds: [], lineIds: [] };
+  const stationIds = [...new Set(impacts.flatMap((impact) => impact.stationIds))];
+  const lineIds = [...new Set(impacts.flatMap((impact) => impact.lineIds))];
+  const stretches = impacts.filter((impact) => impact.isStretch);
+  if (stretches.length > 0) {
+    // One stretch alone has two known ends. Beside another loss, its middle would go unsaid.
+    return impacts.every((impact) => impact.isStretch) && stationIds.length === 2
+      ? { isLost, stationIds: [], stretch: [stationIds[0]!, stationIds[1]!], lineIds: [] }
+      : undefined;
+  }
+  // A sentence about a whole line reaches past the stations another one names.
+  if (stationIds.length > 0 && impacts.some((impact) => impact.stationIds.length === 0))
+    return isLost ? undefined : { isLost, stationIds: [], lineIds: [] };
+  return { isLost, stationIds, lineIds };
 }
