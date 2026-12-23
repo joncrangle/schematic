@@ -1,0 +1,587 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 760,
+  "lines": [
+    {
+      "id": "673",
+      "name": "South Hills",
+      "color": "#228B22",
+      "points": [
+        {
+          "x": 600,
+          "y": 240
+        },
+        {
+          "x": 520,
+          "y": 320
+        },
+        {
+          "x": 520,
+          "y": 420
+        },
+        {
+          "x": 460,
+          "y": 480
+        },
+        {
+          "x": 180,
+          "y": 480
+        },
+        {
+          "x": 140,
+          "y": 520
+        },
+        {
+          "x": 140,
+          "y": 620
+        },
+        {
+          "x": 180,
+          "y": 660
+        },
+        {
+          "x": 420,
+          "y": 660
+        },
+        {
+          "x": 500,
+          "y": 580
+        },
+        {
+          "x": 500,
+          "y": 560
+        },
+        {
+          "x": 480,
+          "y": 540
+        },
+        {
+          "x": 380,
+          "y": 540
+        },
+        {
+          "x": 320,
+          "y": 480
+        },
+        {
+          "x": 520,
+          "y": 480
+        },
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 600,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "66",
+      "name": "Downtown (some weekday trips need a pass)",
+      "color": "#EA321B",
+      "points": [
+        {
+          "x": 600,
+          "y": 240
+        },
+        {
+          "x": 920,
+          "y": 240
+        },
+        {
+          "x": 1000,
+          "y": 320
+        },
+        {
+          "x": 1000,
+          "y": 360
+        },
+        {
+          "x": 1080,
+          "y": 440
+        },
+        {
+          "x": 1080,
+          "y": 560
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Presidio Transit Center",
+      "x": 600,
+      "y": 240,
+      "lines": ["673", "66"],
+      "label": {
+        "x": 600,
+        "y": 208,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pershing",
+      "name": "Pershing Square",
+      "x": 520,
+      "y": 340,
+      "lines": ["673"],
+      "label": {
+        "x": 498,
+        "y": 340,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "inspiration",
+      "name": "Inspiration Point",
+      "x": 520,
+      "y": 420,
+      "lines": ["673"],
+      "label": {
+        "x": 498,
+        "y": 420,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "east-washington",
+      "name": "East Washington",
+      "x": 420,
+      "y": 480,
+      "lines": ["673"],
+      "label": {
+        "x": 420,
+        "y": 455,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "west-washington",
+      "name": "West Washington",
+      "x": 320,
+      "y": 480,
+      "lines": ["673"],
+      "label": {
+        "x": 320,
+        "y": 455,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rob-hill",
+      "name": "Rob Hill Campground",
+      "x": 220,
+      "y": 480,
+      "lines": ["673"],
+      "label": {
+        "x": 220,
+        "y": 430,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "twenty-fifth",
+      "name": "25th Ave",
+      "x": 140,
+      "y": 580,
+      "lines": ["673"],
+      "label": {
+        "x": 118,
+        "y": 580,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "baker-beach",
+      "name": "Baker Beach",
+      "x": 240,
+      "y": 660,
+      "lines": ["673"],
+      "label": {
+        "x": 240,
+        "y": 695,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "public-health",
+      "name": "Public Health Services District",
+      "x": 400,
+      "y": 660,
+      "lines": ["673"],
+      "label": {
+        "x": 420,
+        "y": 695,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "landmark",
+      "name": "Presidio Landmark",
+      "x": 500,
+      "y": 570,
+      "lines": ["673"],
+      "label": {
+        "x": 522,
+        "y": 585,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "building-1450",
+      "name": "Building 1450",
+      "x": 420,
+      "y": 540,
+      "lines": ["673"],
+      "label": {
+        "x": 420,
+        "y": 575,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "deems",
+      "name": "Deems Road",
+      "x": 560,
+      "y": 440,
+      "lines": ["673"],
+      "label": {
+        "x": 582,
+        "y": 455,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "officers-club",
+      "name": "Officer's Club",
+      "x": 600,
+      "y": 360,
+      "lines": ["673"],
+      "label": {
+        "x": 622,
+        "y": 360,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "letterman",
+      "name": "Letterman Digital Arts Center",
+      "x": 760,
+      "y": 240,
+      "lines": ["66"],
+      "label": {
+        "x": 760,
+        "y": 208,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lombard-gate",
+      "name": "Lombard Gate",
+      "x": 880,
+      "y": 240,
+      "lines": ["66"],
+      "label": {
+        "x": 880,
+        "y": 272,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "van-ness",
+      "name": "Van Ness & Union",
+      "x": 1000,
+      "y": 340,
+      "lines": ["66"],
+      "label": {
+        "x": 1022,
+        "y": 335,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "embarcadero",
+      "name": "Embarcadero BART",
+      "x": 1080,
+      "y": 440,
+      "lines": ["66"],
+      "label": {
+        "x": 1102,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "beale-mission",
+      "name": "Beale & Mission",
+      "x": 1080,
+      "y": 560,
+      "lines": ["66"],
+      "label": {
+        "x": 1102,
+        "y": 560,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "673": [
+      "transit-center",
+      "pershing",
+      "inspiration",
+      "east-washington",
+      "west-washington",
+      "rob-hill",
+      "twenty-fifth",
+      "baker-beach",
+      "public-health",
+      "landmark",
+      "building-1450",
+      "deems",
+      "officers-club"
+    ],
+    "66": [
+      "transit-center",
+      "letterman",
+      "lombard-gate",
+      "van-ness",
+      "embarcadero",
+      "beale-mission"
+    ]
+  },
+  "stationAliases": {
+    "East Washington (outbound)": "east-washington",
+    "East Washington (inbound)": "east-washington",
+    "West Washington (outbound)": "west-washington",
+    "West Washington (inbound)": "west-washington",
+    "Van Ness & Union (Drop Off)": "van-ness",
+    "Van Ness & Union (Pick Up)": "van-ness",
+    "Davis & California (Embarcadero BART Drop Off)": "embarcadero",
+    "Drumm & California (Embarcadero BART Pick Up)": "embarcadero"
+  },
+  "badges": [
+    {
+      "line": "673",
+      "num": "SH",
+      "x": 200,
+      "y": 540,
+      "color": "#228B22",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "66",
+      "num": "DT",
+      "x": 960,
+      "y": 240,
+      "color": "#EA321B",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1260,
+      "minY": 160,
+      "maxY": 730
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.4823,
+    "refLonEast": -122.393,
+    "refXWest": 140,
+    "refXEast": 1080,
+    "refLatNorth": 37.8019,
+    "refLatSouth": 37.7877,
+    "refYNorth": 240,
+    "refYSouth": 660
+  },
+  "stationIndex": [
+    {
+      "id": "31792",
+      "schematicId": "twenty-fifth",
+      "name": "25th Ave",
+      "lat": 37.788689,
+      "lon": -122.482329,
+      "lines": ["673"],
+      "platformIds": ["31792"],
+      "departureRouteIds": ["673"]
+    },
+    {
+      "id": "31793",
+      "schematicId": "baker-beach",
+      "name": "Baker Beach",
+      "lat": 37.792374,
+      "lon": -122.481009,
+      "lines": ["673"],
+      "platformIds": ["31793"],
+      "departureRouteIds": ["673"]
+    },
+    {
+      "id": "8894813",
+      "schematicId": "beale-mission",
+      "name": "Beale & Mission",
+      "lat": 37.791651,
+      "lon": -122.3965,
+      "lines": ["66"],
+      "platformIds": ["8894813"],
+      "departureRouteIds": ["66"]
+    },
+    {
+      "id": "268762",
+      "schematicId": "building-1450",
+      "name": "Building 1450",
+      "lat": 37.792844,
+      "lon": -122.475306,
+      "lines": ["673"],
+      "platformIds": ["268762"],
+      "departureRouteIds": ["673"]
+    },
+    {
+      "id": "1681822",
+      "schematicId": "deems",
+      "name": "Deems Road",
+      "lat": 37.794737,
+      "lon": -122.46334,
+      "lines": ["673"],
+      "platformIds": ["1681822"],
+      "departureRouteIds": ["673"]
+    },
+    {
+      "id": "east-washington",
+      "schematicId": "east-washington",
+      "name": "East Washington",
+      "lat": 37.795638,
+      "lon": -122.467021,
+      "lines": ["673"],
+      "platformIds": ["382972", "61264"],
+      "departureRouteIds": ["673"]
+    },
+    {
+      "id": "embarcadero",
+      "schematicId": "embarcadero",
+      "name": "Embarcadero BART",
+      "lat": 37.793092,
+      "lon": -122.397595,
+      "lines": ["66"],
+      "platformIds": ["5296569", "839326"],
+      "departureRouteIds": ["66"]
+    },
+    {
+      "id": "31823",
+      "schematicId": "inspiration",
+      "name": "Inspiration Point",
+      "lat": 37.791844,
+      "lon": -122.458726,
+      "lines": ["673"],
+      "platformIds": ["31823"],
+      "departureRouteIds": ["673"]
+    },
+    {
+      "id": "letterman",
+      "schematicId": "letterman",
+      "name": "Letterman Digital Arts Center",
+      "lat": 37.798072,
+      "lon": -122.450074,
+      "lines": ["66"],
+      "platformIds": ["31930", "31980"],
+      "departureRouteIds": ["66"]
+    },
+    {
+      "id": "31933",
+      "schematicId": "lombard-gate",
+      "name": "Lombard Gate",
+      "lat": 37.798454,
+      "lon": -122.447371,
+      "lines": ["66"],
+      "platformIds": ["31933"],
+      "departureRouteIds": ["66"]
+    },
+    {
+      "id": "1681821",
+      "schematicId": "officers-club",
+      "name": "Officer's Club",
+      "lat": 37.79784,
+      "lon": -122.459153,
+      "lines": ["673"],
+      "platformIds": ["1681821"],
+      "departureRouteIds": ["673"]
+    },
+    {
+      "id": "382971",
+      "schematicId": "pershing",
+      "name": "Pershing Square",
+      "lat": 37.797994,
+      "lon": -122.459411,
+      "lines": ["673"],
+      "platformIds": ["382971"],
+      "departureRouteIds": ["673"]
+    },
+    {
+      "id": "268759",
+      "schematicId": "landmark",
+      "name": "Presidio Landmark",
+      "lat": 37.788238,
+      "lon": -122.475251,
+      "lines": ["673"],
+      "platformIds": ["268759"],
+      "departureRouteIds": ["673"]
+    },
+    {
+      "id": "31734",
+      "schematicId": "transit-center",
+      "name": "Presidio Transit Center",
+      "lat": 37.801858,
+      "lon": -122.455962,
+      "lines": ["66", "673"],
+      "platformIds": ["31734"],
+      "departureRouteIds": ["66", "673"]
+    },
+    {
+      "id": "268755",
+      "schematicId": "public-health",
+      "name": "Public Health Services District",
+      "lat": 37.787739,
+      "lon": -122.473262,
+      "lines": ["673"],
+      "platformIds": ["268755"],
+      "departureRouteIds": ["673"]
+    },
+    {
+      "id": "382974",
+      "schematicId": "rob-hill",
+      "name": "Rob Hill Campground",
+      "lat": 37.797526,
+      "lon": -122.476605,
+      "lines": ["673"],
+      "platformIds": ["382974"],
+      "departureRouteIds": ["673"]
+    },
+    {
+      "id": "van-ness",
+      "schematicId": "van-ness",
+      "name": "Van Ness & Union",
+      "lat": 37.798609,
+      "lon": -122.424085,
+      "lines": ["66"],
+      "platformIds": ["41492", "41520"],
+      "departureRouteIds": ["66"]
+    },
+    {
+      "id": "west-washington",
+      "schematicId": "west-washington",
+      "name": "West Washington",
+      "lat": 37.793923,
+      "lon": -122.474462,
+      "lines": ["673"],
+      "platformIds": ["31808", "382973"],
+      "departureRouteIds": ["673"]
+    }
+  ]
+}
