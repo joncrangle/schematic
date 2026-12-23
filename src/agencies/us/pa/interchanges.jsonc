@@ -113,12 +113,18 @@
     ]
   },
   {
-    "id": "colts-flixbus-us-transitcenter",
+    "id": "colts-flixbus-us-lcta-transitcenter",
     "endpoints": [
       {
         "agencyId": "colts",
         "stationName": "Transit Center",
-        "stationId": "transit-center"
+        "stationId": "transit-center",
+        "feedStopIds": [
+          "1001",
+          "1002",
+          "1061",
+          "2868"
+        ]
       },
       {
         "agencyId": "flixbus-us",
@@ -126,8 +132,66 @@
         "feedStopIds": [
           "0a997460-d871-4ec6-a0bc-dde77536b0c3"
         ]
+      },
+      {
+        "agencyId": "lcta",
+        "stationName": "Scranton Transit Center",
+        "stationId": "scranton"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "colts": {
+        "dx": 59.5,
+        "dy": -28
+      },
+      "lcta": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "colts-lcta-pittston",
+    "endpoints": [
+      {
+        "agencyId": "colts",
+        "stationName": "Pittston",
+        "stationId": "pittston",
+        "feedStopIds": [
+          "2095",
+          "2096",
+          "2097",
+          "2098",
+          "2099",
+          "2100"
+        ]
+      },
+      {
+        "agencyId": "lcta",
+        "stationName": "Pittston Main & Broad",
+        "stationId": "pittston",
+        "feedStopIds": [
+          "1505",
+          "1506",
+          "1655",
+          "1657",
+          "1658",
+          "1661",
+          "1670",
+          "1729"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "colts": {
+        "dx": -53.5,
+        "dy": 0
+      },
+      "lcta": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
   },
   {
     "id": "emta-flixbus-us-intermodaltransitcenter",
