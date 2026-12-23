@@ -22,6 +22,7 @@ import {
   splitPublishedCancellations,
 } from "~/domain/alerts/publishedImpactPeriod";
 import {
+  isRecordedClosure,
   type ManifestClosure,
   manifestClosures,
   statesClosure,
@@ -1903,7 +1904,10 @@ export function interpretSnapshot(
   };
 }
 
-/** Adds a closure the manifest records, unless an alert already reports it in its own words. */
+/**
+ * Adds a closure the manifest records, unless an alert already reports it. That one keeps its own
+ * words and takes the closure's identity, so a page that loads only sometimes pushes once.
+ */
 function withManifestClosure(
   alerts: readonly GenericAlert[],
   closure: ManifestClosure,
@@ -1917,7 +1921,15 @@ function withManifestClosure(
     const onDay = toAgencyAlert(alert, closure.alert.endsAt - 1, options, stationCandidates);
     return onDay.lifecycle === "active" && onDay.severity === "severe" && onDay.scope === "network";
   };
-  return alerts.some(reports) ? alerts : [...alerts, closure.alert];
+  let isReported = false;
+  const { incidentIdentity } = closure.alert;
+  const marked = alerts.map((alert) => {
+    if (!reports(alert)) return alert;
+    isReported = true;
+    // One spanning several closed days is known by the first still to end.
+    return isRecordedClosure(alert) ? alert : { ...alert, incidentIdentity, statedClosure: true };
+  });
+  return isReported ? marked : [...alerts, closure.alert];
 }
 
 /**

@@ -16,6 +16,7 @@ import {
 } from "~/domain/locale";
 import { formatLocaleMessage, getLocaleMessages } from "~/domain/localeMessages";
 import { isPartId } from "~/domain/alerts/datedSentences";
+import { isRecordedClosure } from "~/domain/alerts/manifestClosures";
 import { alertNamedRoutes, alertRunLines } from "~/domain/alerts/runLines";
 import { STATION_SPAN_CONNECTORS } from "~/domain/alerts/rules";
 import {
@@ -227,6 +228,8 @@ export interface EvaluationOptions {
   readonly drawnLineNames?: ReadonlyMap<string, string>;
   /** Places stations on lines and routes. Without it, every followed station counts. */
   readonly stationNetwork?: StationNetwork;
+  /** Closures the manifest records whose day is over, which any read may clear. */
+  readonly endedClosures?: readonly NonNullable<AgencyAlert["incidentIdentity"]>[];
   /** Wall-clock time after which this run no longer owns evaluation and starts nothing. */
   readonly deadline?: number;
   /**
@@ -413,14 +416,18 @@ const raisedSuffix = (alert: AgencyAlert) => (alert.raisedFrom ? RAISED_INCIDENT
  * rule, which would otherwise be read as already sent. Its content key also
  * covers the description, since the wording is what rated it.
  */
+function declaredIncidentKey(
+  agencyId: string,
+  { namespace, value }: NonNullable<AgencyAlert["incidentIdentity"]>,
+): string {
+  const canonical = JSON.stringify([agencyId.trim(), namespace.trim(), value.trim()]);
+  return `v2-${cyrb53(canonical).toString(16)}`;
+}
+
 export function incidentKeyForAlert(agencyId: string, alert: AgencyAlert): string {
   if (alert.incidentIdentity) {
-    const canonical = JSON.stringify([
-      agencyId.trim(),
-      alert.incidentIdentity.namespace.trim(),
-      alert.incidentIdentity.value.trim(),
-    ]);
-    return `v2-${cyrb53(canonical).toString(16)}${raisedSuffix(alert)}${tripSuffix(alert)}`;
+    const declared = declaredIncidentKey(agencyId, alert.incidentIdentity);
+    return `${declared}${raisedSuffix(alert)}${tripSuffix(alert)}`;
   }
 
   const lines = [...(alert.affectedLineIds ?? [])].map(normalizeIncidentId).sort();
@@ -1354,6 +1361,13 @@ export function createLiveAlertEvaluatorService(
               emit({ stage: "complete", summary, elapsedMs: Date.now() - startedAt });
               return summary;
             };
+            const endedClosureKeys = new Set(
+              (evaluationOptions.endedClosures ?? []).map((incidentIdentity) =>
+                declaredIncidentKey(snapshot.agencyId, incidentIdentity),
+              ),
+            );
+            const isEndedClosure = (row: AlertDeliveryRecord) =>
+              endedClosureKeys.has(row.incidentKey);
             // An empty board from a source that must never be empty proves no end.
             const hasEmptySource = snapshot.emptyBoard === true && snapshot.freshness !== "live";
             const isEmptyBoard = hasEmptySource && snapshot.alerts.length === 0;
@@ -1378,7 +1392,7 @@ export function createLiveAlertEvaluatorService(
                   : a.lifecycle !== "active"
                     ? "not-active"
                     : // Partial sources rate every notice severe for display.
-                      isPartialRead && a.partialSourceOnly
+                      isPartialRead && a.partialSourceOnly && !isRecordedClosure(a)
                       ? "partial-source"
                       : undefined;
               if (reason) emit({ stage: "skip", alertId: a.id, reason });
@@ -1396,7 +1410,13 @@ export function createLiveAlertEvaluatorService(
             const observeAbsence = (deliveries: readonly AlertDeliveryRecord[]) =>
               Effect.suspend(() =>
                 repository.updateDeliveryAbsence(
-                  deliveryAbsenceUpdates(deliveries, snapshot, isPartialRead, now),
+                  deliveryAbsenceUpdates(
+                    // Their all-clear comes from the clock, however late the rider can get it.
+                    deliveries.filter((row) => !isEndedClosure(row)),
+                    snapshot,
+                    isPartialRead,
+                    now,
+                  ),
                   now,
                 ),
               ).pipe(
@@ -1471,7 +1491,8 @@ export function createLiveAlertEvaluatorService(
             // A late push may quote any ongoing notice from a source that can push.
             const mayOweLatePush = snapshot.alerts.some(
               (a) =>
-                !a.partialSourceOnly && (a.lifecycle === "active" || a.lifecycle === "upcoming"),
+                (!a.partialSourceOnly || isRecordedClosure(a)) &&
+                (a.lifecycle === "active" || a.lifecycle === "upcoming"),
             );
             const showsMerge = snapshot.alerts.some((a) => a.mergedAlertIds?.length);
             // Only an agency with drawn stations has station-title rows. They are not
@@ -1519,8 +1540,13 @@ export function createLiveAlertEvaluatorService(
               !severeKeys.has(row.incidentKey)
                 ? { ...row, lapsedSince: now }
                 : row;
+            const mayClearClosure =
+              isPartialRead && endedClosureKeys.size > 0 && (yield* findOutstandingIds).size > 0;
             // With nothing to send, holding is all an empty board asks.
-            if (isEmptyBoard || (hasEmptySource && severeAlerts.length === 0 && !mayOweLatePush)) {
+            if (
+              !mayClearClosure &&
+              (isEmptyBoard || (hasEmptySource && severeAlerts.length === 0 && !mayOweLatePush))
+            ) {
               const holdOutstanding = Effect.gen(function* () {
                 const outstanding = yield* findOutstandingIds;
                 if (outstanding.size === 0) return;
@@ -1557,7 +1583,7 @@ export function createLiveAlertEvaluatorService(
             }
             // With nothing to send, only rows that may retire, or that a merged notice
             // may widen, still need this read.
-            if (isPartialRead && severeAlerts.length === 0 && !mayOweLatePush) {
+            if (!mayClearClosure && isPartialRead && severeAlerts.length === 0 && !mayOweLatePush) {
               const warnUnread = () =>
                 Effect.sync(() =>
                   logger.warn("AlertEvaluator: outstanding deliveries not read", {
@@ -2118,8 +2144,10 @@ export function createLiveAlertEvaluatorService(
                 const owedDeliveries = storedDeliveries
                   .filter((d) => d.status === "push_owed")
                   .sort((a, b) => b.deliveredAt - a.deliveredAt);
-                // Rows a partial read may recover or clear: none.
-                const clearableDeliveries = isPartialRead ? [] : previousDeliveries;
+                // Rows a partial read may recover or clear: only those whose end the clock proves.
+                const clearableDeliveries = isPartialRead
+                  ? previousDeliveries.filter(isEndedClosure)
+                  : previousDeliveries;
                 const isSevereAsPublished = (delivery: AlertDeliveryRecord) =>
                   evidenceFor(delivery).severeAlertIds.has(severeNoticeId(delivery));
                 const isStillSevere = (delivery: AlertDeliveryRecord) =>
@@ -2169,6 +2197,8 @@ export function createLiveAlertEvaluatorService(
                   clearableDeliveries.filter(
                     (delivery) =>
                       delivery.status === "active_sent" &&
+                      // Its page may list the whole notice long after this day.
+                      !isEndedClosure(delivery) &&
                       !isSevereAsPublished(delivery) &&
                       isStillPublished(
                         delivery,
@@ -2238,6 +2268,20 @@ export function createLiveAlertEvaluatorService(
                   evidenceFor(delivery).hiddenClosures.some(
                     (alert) => matchRider(alert, sub).matches,
                   );
+                // A closed day's all-clear waits for the next closed day, anything else severe that
+                // reaches the rider, and, when sources are unread, any push still outstanding.
+                const isClosureHeld = () =>
+                  [...snapshot.alerts, ...allEvidence.unshownClosures].some(
+                    (alert) =>
+                      alert.severity === "severe" &&
+                      alert.lifecycle === "active" &&
+                      !alert.standing &&
+                      matchRider(alert, sub).matches,
+                  ) ||
+                  (isPartialRead &&
+                    previousDeliveries.some(
+                      (row) => !isEndedClosure(row) && !isTitleRow(row) && !isTripRow(row),
+                    ));
                 // Rows this pass has already written, which a later release must not overwrite.
                 const settledDeliveries = new Set<AlertDeliveryRecord>();
                 const closeSilently = (delivery: AlertDeliveryRecord) => {
@@ -2389,9 +2433,9 @@ export function createLiveAlertEvaluatorService(
                       // A held row waits for an open window rather than lose its all-clear.
                       delivery.lapsedSince === undefined
                     ) {
-                      (isRewritten(delivery) || isHeld(delivery) ? keepLapsed : closeSilently)(
-                        delivery,
-                      );
+                      (isRewritten(delivery) || isEndedClosure(delivery) || isHeld(delivery)
+                        ? keepLapsed
+                        : closeSilently)(delivery);
                     }
                   }
                   // Rule-raised rows alone must not retire an owed push this window would keep.
@@ -2930,7 +2974,8 @@ export function createLiveAlertEvaluatorService(
                   // Current incidents go first; then those a rejection or backoff delayed.
                   for (const owed of isForDebtsOnly(sub) ? [] : owedDeliveries) {
                     const notices = ongoingOwedNotices(owed).filter(
-                      (alert) => !isPartialRead || !alert.partialSourceOnly,
+                      (alert) =>
+                        !isPartialRead || !alert.partialSourceOnly || isRecordedClosure(alert),
                     );
                     if (
                       notices.length === 0 ||
@@ -3209,7 +3254,8 @@ export function createLiveAlertEvaluatorService(
                     // An earlier row's all-clear covers every row of this incident.
                     if (attemptedRecoveryIncidentKeys.has(prevDelivery.incidentKey)) continue;
                     const isFavourite = isStillFollowed(prevDelivery, sub);
-                    if (isFavourite && isHeld(prevDelivery)) {
+                    const isClosure = isEndedClosure(prevDelivery);
+                    if (isFavourite && (isClosure ? isClosureHeld() : isHeld(prevDelivery))) {
                       keepLapsed(prevDelivery);
                       continue;
                     }
@@ -3231,16 +3277,17 @@ export function createLiveAlertEvaluatorService(
                       continue;
                     }
                     const target = deliveryTargetKey(prevDelivery);
-                    if (isStillReached(prevDelivery)) {
+                    if (!isClosure && isStillReached(prevDelivery)) {
                       (isCarried(prevDelivery) ? closeSilently : keepLapsed)(prevDelivery);
                       continue;
                     }
                     // Never closed here, even beside another row: only a delay is safe.
                     if (
-                      isStationClosed(prevDelivery) ||
-                      isCardClosed(prevDelivery) ||
-                      isStationRouteClosed(prevDelivery) ||
-                      isAwaitingRaise(prevDelivery)
+                      !isClosure &&
+                      (isStationClosed(prevDelivery) ||
+                        isCardClosed(prevDelivery) ||
+                        isStationRouteClosed(prevDelivery) ||
+                        isAwaitingRaise(prevDelivery))
                     ) {
                       keepLapsed(prevDelivery);
                       continue;
@@ -3351,11 +3398,13 @@ export function createLiveAlertEvaluatorService(
                       !activeDeliveries.some((row) => row.incidentKey === originKey)
                         ? originKey
                         : prevDelivery.incidentKey;
+                    // The day is over, but an incomplete read can't say service is normal.
+                    const isGuarded = (isClosure && isPartialRead) || isQualified(true);
                     const recoveryPayload: PushPayload = {
-                      title: formatLocaleMessage(isQualified(true) ? qualifiedTitle : title, {
+                      title: formatLocaleMessage(isGuarded ? qualifiedTitle : title, {
                         target: targetLabel,
                       }),
-                      body: formatLocaleMessage(isQualified(true) ? delaysRemainBody : body, {
+                      body: formatLocaleMessage(isGuarded ? delaysRemainBody : body, {
                         target: targetLabel,
                       }),
                       tag: `transit-alert-${snapshot.agencyId}-${tagKey}`,
