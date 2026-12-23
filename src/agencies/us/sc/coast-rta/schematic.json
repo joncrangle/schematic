@@ -1,0 +1,1463 @@
+{
+  "viewBoxWidth": 1900,
+  "viewBoxHeight": 1380,
+  "lines": [
+    {
+      "id": "TL-103",
+      "name": "Route 1",
+      "color": "#FFF700",
+      "points": [
+        {
+          "x": 640,
+          "y": 360
+        },
+        {
+          "x": 420,
+          "y": 360
+        },
+        {
+          "x": 340,
+          "y": 280
+        },
+        {
+          "x": 340,
+          "y": 200
+        },
+        {
+          "x": 420,
+          "y": 120
+        },
+        {
+          "x": 720,
+          "y": 120
+        },
+        {
+          "x": 800,
+          "y": 200
+        },
+        {
+          "x": 640,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "TL-84",
+      "name": "Route 2",
+      "color": "#400040",
+      "points": [
+        {
+          "x": 640,
+          "y": 360
+        },
+        {
+          "x": 940,
+          "y": 60
+        }
+      ]
+    },
+    {
+      "id": "TL-40",
+      "name": "Route 3",
+      "color": "#85A3F5",
+      "points": [
+        {
+          "x": 640,
+          "y": 360
+        },
+        {
+          "x": 440,
+          "y": 560
+        },
+        {
+          "x": 440,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "TL-153",
+      "name": "Route 4X",
+      "color": "#8C8C8C",
+      "points": [
+        {
+          "x": 640,
+          "y": 360
+        },
+        {
+          "x": 100,
+          "y": 900
+        },
+        {
+          "x": 100,
+          "y": 980
+        },
+        {
+          "x": 320,
+          "y": 1200
+        }
+      ]
+    },
+    {
+      "id": "TL-58",
+      "name": "Route 7",
+      "color": "#0091F2",
+      "points": [
+        {
+          "x": 640,
+          "y": 360
+        },
+        {
+          "x": 920,
+          "y": 640
+        },
+        {
+          "x": 1240,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "TL-128",
+      "name": "Route 10",
+      "color": "#821329",
+      "points": [
+        {
+          "x": 1240,
+          "y": 640
+        },
+        {
+          "x": 1240,
+          "y": 600
+        },
+        {
+          "x": 1160,
+          "y": 520
+        },
+        {
+          "x": 1060,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "TL-129",
+      "name": "Route 11",
+      "color": "#E48C5A",
+      "points": [
+        {
+          "x": 1240,
+          "y": 640
+        },
+        {
+          "x": 1240,
+          "y": 480
+        },
+        {
+          "x": 1280,
+          "y": 440
+        },
+        {
+          "x": 1280,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "TL-79",
+      "name": "Route 14",
+      "color": "#70FAFF",
+      "points": [
+        {
+          "x": 320,
+          "y": 1300
+        },
+        {
+          "x": 320,
+          "y": 1200
+        },
+        {
+          "x": 100,
+          "y": 980
+        }
+      ]
+    },
+    {
+      "id": "TL-82",
+      "name": "Route 15N",
+      "color": "#FF30FF",
+      "points": [
+        {
+          "x": 1240,
+          "y": 640
+        },
+        {
+          "x": 1500,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "TL-78",
+      "name": "Route 15S",
+      "color": "#FFBC03",
+      "points": [
+        {
+          "x": 1240,
+          "y": 640
+        },
+        {
+          "x": 1240,
+          "y": 680
+        },
+        {
+          "x": 1160,
+          "y": 760
+        },
+        {
+          "x": 920,
+          "y": 760
+        },
+        {
+          "x": 860,
+          "y": 820
+        },
+        {
+          "x": 860,
+          "y": 960
+        },
+        {
+          "x": 940,
+          "y": 1040
+        }
+      ]
+    },
+    {
+      "id": "TL-106",
+      "name": "Route 16",
+      "color": "#7412A8",
+      "points": [
+        {
+          "x": 1240,
+          "y": 640
+        },
+        {
+          "x": 1240,
+          "y": 680
+        },
+        {
+          "x": 1160,
+          "y": 760
+        },
+        {
+          "x": 1160,
+          "y": 820
+        },
+        {
+          "x": 940,
+          "y": 1040
+        },
+        {
+          "x": 780,
+          "y": 1200
+        },
+        {
+          "x": 320,
+          "y": 1200
+        }
+      ]
+    },
+    {
+      "id": "TL-104",
+      "name": "Route 17",
+      "color": "#138741",
+      "points": [
+        {
+          "x": 1240,
+          "y": 640
+        },
+        {
+          "x": 1500,
+          "y": 380
+        },
+        {
+          "x": 1600,
+          "y": 280
+        },
+        {
+          "x": 1680,
+          "y": 280
+        },
+        {
+          "x": 1760,
+          "y": 200
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "ivory-wilson",
+      "name": "Ivory Wilson Transfer Center",
+      "x": 1240,
+      "y": 640,
+      "lines": ["TL-58", "TL-128", "TL-129", "TL-82", "TL-78", "TL-106", "TL-104"],
+      "label": {
+        "x": 1262,
+        "y": 666,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "conway-terminal",
+      "name": "Conway Terminal",
+      "x": 640,
+      "y": 360,
+      "lines": ["TL-103", "TL-84", "TL-40", "TL-153", "TL-58"],
+      "label": {
+        "x": 616,
+        "y": 346,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "georgetown",
+      "name": "Georgetown Transfer Center",
+      "x": 320,
+      "y": 1200,
+      "lines": ["TL-153", "TL-79", "TL-106"],
+      "label": {
+        "x": 296,
+        "y": 1206,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "westridge",
+      "name": "Westridge",
+      "x": 480,
+      "y": 360,
+      "lines": ["TL-103"],
+      "label": {
+        "x": 480,
+        "y": 394,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "elie-lane",
+      "name": "Elie Lane",
+      "x": 340,
+      "y": 240,
+      "lines": ["TL-103"],
+      "label": {
+        "x": 318,
+        "y": 240,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "four-mile",
+      "name": "Four Mile Road",
+      "x": 520,
+      "y": 120,
+      "lines": ["TL-103"],
+      "label": {
+        "x": 520,
+        "y": 96,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "htc",
+      "name": "HTC",
+      "x": 800,
+      "y": 200,
+      "lines": ["TL-103", "TL-84"],
+      "label": {
+        "x": 822,
+        "y": 208,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "loris",
+      "name": "McLeod Health Loris",
+      "x": 940,
+      "y": 60,
+      "lines": ["TL-84"],
+      "label": {
+        "x": 962,
+        "y": 66,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "web-street",
+      "name": "Web Street",
+      "x": 560,
+      "y": 440,
+      "lines": ["TL-40"],
+      "label": {
+        "x": 540,
+        "y": 436,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bucksport",
+      "name": "Bucksport",
+      "x": 440,
+      "y": 760,
+      "lines": ["TL-40"],
+      "label": {
+        "x": 462,
+        "y": 766,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ccu",
+      "name": "Coastal Carolina University",
+      "x": 760,
+      "y": 480,
+      "lines": ["TL-58"],
+      "label": {
+        "x": 780,
+        "y": 476,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "conway-medical",
+      "name": "Conway Medical Center",
+      "x": 840,
+      "y": 560,
+      "lines": ["TL-58"],
+      "label": {
+        "x": 860,
+        "y": 556,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "myrtle-ridge",
+      "name": "Myrtle Ridge",
+      "x": 920,
+      "y": 640,
+      "lines": ["TL-58"],
+      "label": {
+        "x": 902,
+        "y": 662,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "postal-way",
+      "name": "Postal Way",
+      "x": 1020,
+      "y": 640,
+      "lines": ["TL-58"],
+      "label": {
+        "x": 1020,
+        "y": 616,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "airport",
+      "name": "Myrtle Beach Airport",
+      "x": 1120,
+      "y": 640,
+      "lines": ["TL-58"],
+      "label": {
+        "x": 1120,
+        "y": 674,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "broadway",
+      "name": "Broadway at the Beach",
+      "x": 1200,
+      "y": 560,
+      "lines": ["TL-128"],
+      "label": {
+        "x": 1180,
+        "y": 552,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "coastal-grand",
+      "name": "Coastal Grand Mall",
+      "x": 1060,
+      "y": 520,
+      "lines": ["TL-128"],
+      "label": {
+        "x": 1038,
+        "y": 520,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ripleys",
+      "name": "Ripley's",
+      "x": 1240,
+      "y": 520,
+      "lines": ["TL-129"],
+      "label": {
+        "x": 1220,
+        "y": 514,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "startek",
+      "name": "Startek Drive",
+      "x": 1280,
+      "y": 300,
+      "lines": ["TL-129"],
+      "label": {
+        "x": 1280,
+        "y": 276,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kings-38th",
+      "name": "Kings Hwy & 38th Ave N",
+      "x": 1380,
+      "y": 500,
+      "lines": ["TL-82"],
+      "label": {
+        "x": 1402,
+        "y": 510,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "grand-strand-medical",
+      "name": "Grand Strand Medical Center",
+      "x": 1460,
+      "y": 420,
+      "lines": ["TL-82", "TL-104"],
+      "label": {
+        "x": 1482,
+        "y": 430,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "82nd-parkway",
+      "name": "82nd Parkway",
+      "x": 1500,
+      "y": 380,
+      "lines": ["TL-82"],
+      "label": {
+        "x": 1480,
+        "y": 368,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "barefoot",
+      "name": "Barefoot Landing",
+      "x": 1600,
+      "y": 280,
+      "lines": ["TL-104"],
+      "label": {
+        "x": 1586,
+        "y": 262,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "north-myrtle-main",
+      "name": "Main Street, North Myrtle Beach",
+      "x": 1680,
+      "y": 280,
+      "lines": ["TL-104"],
+      "label": {
+        "x": 1680,
+        "y": 316,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "coastal-north",
+      "name": "Coastal North Town Center",
+      "x": 1760,
+      "y": 200,
+      "lines": ["TL-104"],
+      "label": {
+        "x": 1740,
+        "y": 190,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kings-29th",
+      "name": "S Kings Hwy & 29th Ave S",
+      "x": 1160,
+      "y": 760,
+      "lines": ["TL-78", "TL-106"],
+      "label": {
+        "x": 1182,
+        "y": 764,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pampas",
+      "name": "HGTC Pampas Drive",
+      "x": 1080,
+      "y": 760,
+      "lines": ["TL-78"],
+      "label": {
+        "x": 1080,
+        "y": 742,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "va-center",
+      "name": "VA Medical Center",
+      "x": 1000,
+      "y": 760,
+      "lines": ["TL-78"],
+      "label": {
+        "x": 1000,
+        "y": 794,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "south-strand",
+      "name": "South Strand Medical Center",
+      "x": 920,
+      "y": 760,
+      "lines": ["TL-78"],
+      "label": {
+        "x": 908,
+        "y": 740,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "socastee-tpc",
+      "name": "Socastee Blvd & TPC",
+      "x": 860,
+      "y": 880,
+      "lines": ["TL-78"],
+      "label": {
+        "x": 838,
+        "y": 884,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "springmaid",
+      "name": "Springmaid Beach",
+      "x": 1160,
+      "y": 820,
+      "lines": ["TL-106"],
+      "label": {
+        "x": 1182,
+        "y": 826,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "surfside",
+      "name": "Surfside Beach",
+      "x": 1080,
+      "y": 900,
+      "lines": ["TL-106"],
+      "label": {
+        "x": 1102,
+        "y": 908,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "garden-city",
+      "name": "Garden City",
+      "x": 1020,
+      "y": 960,
+      "lines": ["TL-106"],
+      "label": {
+        "x": 1042,
+        "y": 968,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "murrells-inlet",
+      "name": "Tidelands Health Murrells Inlet",
+      "x": 940,
+      "y": 1040,
+      "lines": ["TL-78", "TL-106"],
+      "label": {
+        "x": 962,
+        "y": 1048,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "willbrook",
+      "name": "Willbrook Boulevard",
+      "x": 880,
+      "y": 1100,
+      "lines": ["TL-106"],
+      "label": {
+        "x": 902,
+        "y": 1108,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "litchfield",
+      "name": "Litchfield",
+      "x": 830,
+      "y": 1150,
+      "lines": ["TL-106"],
+      "label": {
+        "x": 852,
+        "y": 1158,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pawleys",
+      "name": "Pawleys Island",
+      "x": 780,
+      "y": 1200,
+      "lines": ["TL-106"],
+      "label": {
+        "x": 790,
+        "y": 1234,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hgtc-georgetown",
+      "name": "HGTC Georgetown",
+      "x": 320,
+      "y": 1300,
+      "lines": ["TL-79"],
+      "label": {
+        "x": 342,
+        "y": 1306,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "andrews",
+      "name": "Andrews",
+      "x": 100,
+      "y": 980,
+      "lines": ["TL-153", "TL-79"],
+      "label": {
+        "x": 124,
+        "y": 976,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "TL-103": ["conway-terminal", "westridge", "elie-lane", "four-mile", "htc"],
+    "TL-84": ["conway-terminal", "htc", "loris"],
+    "TL-40": ["conway-terminal", "web-street", "bucksport"],
+    "TL-153": ["conway-terminal", "andrews", "georgetown"],
+    "TL-58": [
+      "conway-terminal",
+      "ccu",
+      "conway-medical",
+      "myrtle-ridge",
+      "postal-way",
+      "airport",
+      "ivory-wilson"
+    ],
+    "TL-128": ["ivory-wilson", "broadway", "coastal-grand"],
+    "TL-129": ["ivory-wilson", "ripleys", "startek"],
+    "TL-79": ["hgtc-georgetown", "georgetown", "andrews"],
+    "TL-82": ["ivory-wilson", "kings-38th", "grand-strand-medical", "82nd-parkway"],
+    "TL-78": [
+      "ivory-wilson",
+      "kings-29th",
+      "pampas",
+      "va-center",
+      "south-strand",
+      "socastee-tpc",
+      "murrells-inlet"
+    ],
+    "TL-106": [
+      "ivory-wilson",
+      "kings-29th",
+      "springmaid",
+      "surfside",
+      "garden-city",
+      "murrells-inlet",
+      "willbrook",
+      "litchfield",
+      "pawleys",
+      "georgetown"
+    ],
+    "TL-104": [
+      "ivory-wilson",
+      "grand-strand-medical",
+      "barefoot",
+      "north-myrtle-main",
+      "coastal-north"
+    ]
+  },
+  "stationAliases": {
+    "id:TL-1": "ivory-wilson",
+    "id:TL-20": "conway-terminal",
+    "id:TL-365": "conway-terminal",
+    "id:TL-182": "georgetown",
+    "id:TL-414": "georgetown",
+    "id:TL-1102": "westridge",
+    "id:TL-40": "westridge",
+    "id:TL-36": "elie-lane",
+    "id:TL-28": "four-mile",
+    "id:TL-29": "four-mile",
+    "id:TL-23": "htc",
+    "id:TL-643": "htc",
+    "id:TL-729": "loris",
+    "id:TL-638": "loris",
+    "id:TL-639": "loris",
+    "id:TL-1093": "web-street",
+    "id:TL-649": "web-street",
+    "id:TL-653": "web-street",
+    "id:TL-297": "bucksport",
+    "id:TL-284": "bucksport",
+    "id:TL-1168": "ccu",
+    "id:TL-878": "ccu",
+    "id:TL-953": "conway-medical",
+    "id:TL-53": "conway-medical",
+    "id:TL-242": "myrtle-ridge",
+    "id:TL-248": "myrtle-ridge",
+    "id:TL-1017": "postal-way",
+    "id:TL-1019": "postal-way",
+    "id:TL-910": "airport",
+    "id:TL-7": "broadway",
+    "id:TL-974": "coastal-grand",
+    "id:TL-1003": "ripleys",
+    "id:TL-1004": "ripleys",
+    "id:TL-765": "startek",
+    "id:TL-997": "startek",
+    "id:TL-359": "kings-38th",
+    "id:TL-685": "kings-38th",
+    "id:TL-126": "grand-strand-medical",
+    "id:TL-768": "grand-strand-medical",
+    "id:TL-807": "grand-strand-medical",
+    "id:TL-952": "82nd-parkway",
+    "id:TL-740": "82nd-parkway",
+    "id:TL-962": "barefoot",
+    "id:TL-1202": "barefoot",
+    "id:TL-1203": "barefoot",
+    "id:TL-787": "north-myrtle-main",
+    "id:TL-788": "north-myrtle-main",
+    "id:TL-1182": "coastal-north",
+    "id:TL-1185": "coastal-north",
+    "id:TL-158": "kings-29th",
+    "id:TL-165": "kings-29th",
+    "id:TL-402": "pampas",
+    "id:TL-907": "pampas",
+    "id:TL-847": "va-center",
+    "id:TL-954": "va-center",
+    "id:TL-1033": "south-strand",
+    "id:TL-860": "socastee-tpc",
+    "id:TL-199": "springmaid",
+    "id:TL-281": "springmaid",
+    "id:TL-446": "surfside",
+    "id:TL-507": "surfside",
+    "id:TL-493": "garden-city",
+    "id:TL-1163": "murrells-inlet",
+    "id:TL-1177": "murrells-inlet",
+    "id:TL-1178": "murrells-inlet",
+    "id:TL-464": "willbrook",
+    "id:TL-465": "willbrook",
+    "id:TL-472": "litchfield",
+    "id:TL-488": "litchfield",
+    "id:TL-195": "pawleys",
+    "id:TL-486": "pawleys",
+    "id:TL-917": "hgtc-georgetown",
+    "id:TL-940": "andrews",
+    "id:TL-941": "andrews",
+    "id:TL-939": "andrews"
+  },
+  "stationIndex": [
+    {
+      "id": "82nd-parkway",
+      "schematicId": "82nd-parkway",
+      "name": "82nd Parkway",
+      "lat": 33.754611667,
+      "lon": -78.816793333,
+      "lines": ["TL-82"],
+      "platformIds": ["TL-740", "TL-952"],
+      "departureRouteIds": ["TL-82"]
+    },
+    {
+      "id": "andrews",
+      "schematicId": "andrews",
+      "name": "Andrews",
+      "lat": 33.4493671,
+      "lon": -79.55420248,
+      "lines": ["TL-153", "TL-79"],
+      "platformIds": ["TL-939", "TL-940", "TL-941"],
+      "departureRouteIds": ["TL-155", "TL-79"]
+    },
+    {
+      "id": "barefoot",
+      "schematicId": "barefoot",
+      "name": "Barefoot Landing",
+      "lat": 33.801487,
+      "lon": -78.742765,
+      "lines": ["TL-104"],
+      "platformIds": ["TL-1202", "TL-1203", "TL-962"],
+      "departureRouteIds": ["TL-104", "TL-149", "TL-150"]
+    },
+    {
+      "id": "TL-7",
+      "schematicId": "broadway",
+      "name": "Broadway at the Beach",
+      "lat": 33.715185057,
+      "lon": -78.881530448,
+      "lines": ["TL-128"],
+      "platformIds": ["TL-7"],
+      "departureRouteIds": ["TL-128"]
+    },
+    {
+      "id": "bucksport",
+      "schematicId": "bucksport",
+      "name": "Bucksport",
+      "lat": 33.6905960791,
+      "lon": -79.1174729738,
+      "lines": ["TL-40"],
+      "platformIds": ["TL-284", "TL-297"],
+      "departureRouteIds": ["TL-40"]
+    },
+    {
+      "id": "ccu",
+      "schematicId": "ccu",
+      "name": "Coastal Carolina University",
+      "lat": 33.793461509,
+      "lon": -79.0104091015,
+      "lines": ["TL-58"],
+      "platformIds": ["TL-1168", "TL-878"],
+      "departureRouteIds": ["TL-141", "TL-143", "TL-58"]
+    },
+    {
+      "id": "TL-974",
+      "schematicId": "coastal-grand",
+      "name": "Coastal Grand Mall",
+      "lat": 33.6999498624,
+      "lon": -78.9215618895,
+      "lines": ["TL-128"],
+      "platformIds": ["TL-974"],
+      "departureRouteIds": ["TL-128"]
+    },
+    {
+      "id": "coastal-north",
+      "schematicId": "coastal-north",
+      "name": "Coastal North Town Center",
+      "lat": 33.842211,
+      "lon": -78.65945,
+      "lines": ["TL-104"],
+      "platformIds": ["TL-1182", "TL-1183", "TL-1184", "TL-1185"],
+      "departureRouteIds": ["TL-104", "TL-147", "TL-149", "TL-150"]
+    },
+    {
+      "id": "conway-medical",
+      "schematicId": "conway-medical",
+      "name": "Conway Medical Center",
+      "lat": 33.784494,
+      "lon": -79.001956,
+      "lines": ["TL-58"],
+      "platformIds": ["TL-53", "TL-953"],
+      "departureRouteIds": ["TL-140", "TL-141", "TL-142", "TL-143", "TL-58"]
+    },
+    {
+      "id": "conway-terminal",
+      "schematicId": "conway-terminal",
+      "name": "Conway Terminal",
+      "lat": 33.831905411,
+      "lon": -79.052974948,
+      "lines": ["TL-103", "TL-153", "TL-40", "TL-58", "TL-84"],
+      "platformIds": ["TL-20", "TL-365"],
+      "departureRouteIds": [
+        "TL-103",
+        "TL-136",
+        "TL-137",
+        "TL-140",
+        "TL-141",
+        "TL-142",
+        "TL-143",
+        "TL-147",
+        "TL-148",
+        "TL-152",
+        "TL-153",
+        "TL-156",
+        "TL-157",
+        "TL-158",
+        "TL-159",
+        "TL-160",
+        "TL-162",
+        "TL-176",
+        "TL-40",
+        "TL-58",
+        "TL-84"
+      ]
+    },
+    {
+      "id": "TL-36",
+      "schematicId": "elie-lane",
+      "name": "Elie Lane",
+      "lat": 33.8789346793,
+      "lon": -79.1401456576,
+      "lines": ["TL-103"],
+      "platformIds": ["TL-36"],
+      "departureRouteIds": ["TL-103"]
+    },
+    {
+      "id": "four-mile",
+      "schematicId": "four-mile",
+      "name": "Four Mile Road",
+      "lat": 33.8874215419,
+      "lon": -79.0770504912,
+      "lines": ["TL-103"],
+      "platformIds": ["TL-28", "TL-29"],
+      "departureRouteIds": ["TL-103"]
+    },
+    {
+      "id": "TL-493",
+      "schematicId": "garden-city",
+      "name": "Garden City",
+      "lat": 33.58947833,
+      "lon": -79.00760487,
+      "lines": ["TL-106"],
+      "platformIds": ["TL-493"],
+      "departureRouteIds": ["TL-106"]
+    },
+    {
+      "id": "georgetown",
+      "schematicId": "georgetown",
+      "name": "Georgetown Transfer Center",
+      "lat": 33.37592095,
+      "lon": -79.29071687,
+      "lines": ["TL-106", "TL-153", "TL-79"],
+      "platformIds": ["TL-182", "TL-414"],
+      "departureRouteIds": [
+        "TL-106",
+        "TL-153",
+        "TL-154",
+        "TL-155",
+        "TL-156",
+        "TL-158",
+        "TL-159",
+        "TL-160",
+        "TL-163",
+        "TL-164",
+        "TL-171",
+        "TL-174",
+        "TL-175",
+        "TL-176",
+        "TL-79"
+      ]
+    },
+    {
+      "id": "grand-strand-medical",
+      "schematicId": "grand-strand-medical",
+      "name": "Grand Strand Medical Center",
+      "lat": 33.757875831,
+      "lon": -78.819574945,
+      "lines": ["TL-104", "TL-82"],
+      "platformIds": ["TL-126", "TL-768", "TL-807"],
+      "departureRouteIds": ["TL-104", "TL-149", "TL-150", "TL-82"]
+    },
+    {
+      "id": "TL-917",
+      "schematicId": "hgtc-georgetown",
+      "name": "HGTC Georgetown",
+      "lat": 33.31990584,
+      "lon": -79.32260659,
+      "lines": ["TL-79"],
+      "platformIds": ["TL-917"],
+      "departureRouteIds": ["TL-154", "TL-164", "TL-79"]
+    },
+    {
+      "id": "pampas",
+      "schematicId": "pampas",
+      "name": "HGTC Pampas Drive",
+      "lat": 33.660797531,
+      "lon": -78.943260288,
+      "lines": ["TL-78"],
+      "platformIds": ["TL-402", "TL-907"],
+      "departureRouteIds": ["TL-145", "TL-146", "TL-78"]
+    },
+    {
+      "id": "htc",
+      "schematicId": "htc",
+      "name": "HTC",
+      "lat": 33.8918414007,
+      "lon": -79.0479563229,
+      "lines": ["TL-103", "TL-84"],
+      "platformIds": ["TL-23", "TL-643"],
+      "departureRouteIds": ["TL-103", "TL-84"]
+    },
+    {
+      "id": "TL-1",
+      "schematicId": "ivory-wilson",
+      "name": "Ivory Wilson Transfer Center",
+      "lat": 33.695934548,
+      "lon": -78.881584223,
+      "lines": ["TL-104", "TL-106", "TL-128", "TL-129", "TL-58", "TL-78", "TL-82"],
+      "platformIds": ["TL-1"],
+      "departureRouteIds": [
+        "TL-104",
+        "TL-106",
+        "TL-128",
+        "TL-129",
+        "TL-136",
+        "TL-137",
+        "TL-140",
+        "TL-141",
+        "TL-142",
+        "TL-143",
+        "TL-144",
+        "TL-145",
+        "TL-146",
+        "TL-148",
+        "TL-149",
+        "TL-150",
+        "TL-171",
+        "TL-174",
+        "TL-175",
+        "TL-58",
+        "TL-78",
+        "TL-82"
+      ]
+    },
+    {
+      "id": "kings-38th",
+      "schematicId": "kings-38th",
+      "name": "Kings Hwy & 38th Ave N",
+      "lat": 33.715119371,
+      "lon": -78.8564771648,
+      "lines": ["TL-82"],
+      "platformIds": ["TL-359", "TL-685"],
+      "departureRouteIds": ["TL-82"]
+    },
+    {
+      "id": "litchfield",
+      "schematicId": "litchfield",
+      "name": "Litchfield",
+      "lat": 33.45010514,
+      "lon": -79.11941867,
+      "lines": ["TL-106"],
+      "platformIds": ["TL-472", "TL-488"],
+      "departureRouteIds": ["TL-106", "TL-171"]
+    },
+    {
+      "id": "north-myrtle-main",
+      "schematicId": "north-myrtle-main",
+      "name": "Main Street, North Myrtle Beach",
+      "lat": 33.820572,
+      "lon": -78.673214,
+      "lines": ["TL-104"],
+      "platformIds": ["TL-787", "TL-788"],
+      "departureRouteIds": ["TL-104", "TL-149"]
+    },
+    {
+      "id": "loris",
+      "schematicId": "loris",
+      "name": "McLeod Health Loris",
+      "lat": 34.0589312803,
+      "lon": -78.8970123895,
+      "lines": ["TL-84"],
+      "platformIds": ["TL-638", "TL-639", "TL-729"],
+      "departureRouteIds": ["TL-84"]
+    },
+    {
+      "id": "TL-910",
+      "schematicId": "airport",
+      "name": "Myrtle Beach Airport",
+      "lat": 33.679403,
+      "lon": -78.922628,
+      "lines": ["TL-58"],
+      "platformIds": ["TL-910"],
+      "departureRouteIds": ["TL-140", "TL-141", "TL-142", "TL-143", "TL-58"]
+    },
+    {
+      "id": "myrtle-ridge",
+      "schematicId": "myrtle-ridge",
+      "name": "Myrtle Ridge",
+      "lat": 33.7747006045,
+      "lon": -78.9849183277,
+      "lines": ["TL-58"],
+      "platformIds": ["TL-242", "TL-248"],
+      "departureRouteIds": ["TL-140", "TL-141", "TL-142", "TL-143", "TL-58"]
+    },
+    {
+      "id": "pawleys",
+      "schematicId": "pawleys",
+      "name": "Pawleys Island",
+      "lat": 33.43913759,
+      "lon": -79.12672799,
+      "lines": ["TL-106"],
+      "platformIds": ["TL-195", "TL-486"],
+      "departureRouteIds": ["TL-106", "TL-171", "TL-175"]
+    },
+    {
+      "id": "postal-way",
+      "schematicId": "postal-way",
+      "name": "Postal Way",
+      "lat": 33.7581087599,
+      "lon": -78.9591265005,
+      "lines": ["TL-58"],
+      "platformIds": ["TL-1017", "TL-1019"],
+      "departureRouteIds": ["TL-140", "TL-141", "TL-142", "TL-143", "TL-58"]
+    },
+    {
+      "id": "ripleys",
+      "schematicId": "ripleys",
+      "name": "Ripley's",
+      "lat": 33.716223429,
+      "lon": -78.8773409297,
+      "lines": ["TL-129"],
+      "platformIds": ["TL-1003", "TL-1004"],
+      "departureRouteIds": ["TL-129", "TL-144"]
+    },
+    {
+      "id": "kings-29th",
+      "schematicId": "kings-29th",
+      "name": "S Kings Hwy & 29th Ave S",
+      "lat": 33.664546667,
+      "lon": -78.91852,
+      "lines": ["TL-106", "TL-78"],
+      "platformIds": ["TL-158", "TL-165"],
+      "departureRouteIds": ["TL-106", "TL-145", "TL-146", "TL-78"]
+    },
+    {
+      "id": "TL-860",
+      "schematicId": "socastee-tpc",
+      "name": "Socastee Blvd & TPC",
+      "lat": 33.586019,
+      "lon": -79.053175,
+      "lines": ["TL-78"],
+      "platformIds": ["TL-860"],
+      "departureRouteIds": ["TL-78"]
+    },
+    {
+      "id": "TL-1033",
+      "schematicId": "south-strand",
+      "name": "South Strand Medical Center",
+      "lat": 33.6668490384,
+      "lon": -78.9715997754,
+      "lines": ["TL-78"],
+      "platformIds": ["TL-1033"],
+      "departureRouteIds": ["TL-145", "TL-146", "TL-78"]
+    },
+    {
+      "id": "springmaid",
+      "schematicId": "springmaid",
+      "name": "Springmaid Beach",
+      "lat": 33.6590383779,
+      "lon": -78.9200428101,
+      "lines": ["TL-106"],
+      "platformIds": ["TL-199", "TL-281"],
+      "departureRouteIds": ["TL-106", "TL-171", "TL-174", "TL-175"]
+    },
+    {
+      "id": "startek",
+      "schematicId": "startek",
+      "name": "Startek Drive",
+      "lat": 33.759417,
+      "lon": -78.8543,
+      "lines": ["TL-129"],
+      "platformIds": ["TL-765", "TL-997"],
+      "departureRouteIds": ["TL-129", "TL-144", "TL-152"]
+    },
+    {
+      "id": "surfside",
+      "schematicId": "surfside",
+      "name": "Surfside Beach",
+      "lat": 33.6130586959,
+      "lon": -78.9807470459,
+      "lines": ["TL-106"],
+      "platformIds": ["TL-446", "TL-507"],
+      "departureRouteIds": ["TL-106", "TL-171", "TL-174", "TL-175"]
+    },
+    {
+      "id": "murrells-inlet",
+      "schematicId": "murrells-inlet",
+      "name": "Tidelands Health Murrells Inlet",
+      "lat": 33.5596079097,
+      "lon": -79.043871084,
+      "lines": ["TL-106", "TL-78"],
+      "platformIds": ["TL-1163", "TL-1177", "TL-1178"],
+      "departureRouteIds": ["TL-106", "TL-146", "TL-78"]
+    },
+    {
+      "id": "va-center",
+      "schematicId": "va-center",
+      "name": "VA Medical Center",
+      "lat": 33.677536,
+      "lon": -78.944958,
+      "lines": ["TL-78"],
+      "platformIds": ["TL-847", "TL-954"],
+      "departureRouteIds": ["TL-145", "TL-146", "TL-78"]
+    },
+    {
+      "id": "web-street",
+      "schematicId": "web-street",
+      "name": "Web Street",
+      "lat": 33.8170856201,
+      "lon": -79.0793356926,
+      "lines": ["TL-40"],
+      "platformIds": ["TL-1093", "TL-649", "TL-653"],
+      "departureRouteIds": ["TL-103", "TL-40"]
+    },
+    {
+      "id": "westridge",
+      "schematicId": "westridge",
+      "name": "Westridge",
+      "lat": 33.8415709371,
+      "lon": -79.0806003852,
+      "lines": ["TL-103"],
+      "platformIds": ["TL-1102", "TL-40"],
+      "departureRouteIds": ["TL-103"]
+    },
+    {
+      "id": "willbrook",
+      "schematicId": "willbrook",
+      "name": "Willbrook Boulevard",
+      "lat": 33.48465478,
+      "lon": -79.09762525,
+      "lines": ["TL-106"],
+      "platformIds": ["TL-464", "TL-465"],
+      "departureRouteIds": ["TL-106", "TL-171"]
+    }
+  ],
+  "badges": [
+    {
+      "line": "TL-103",
+      "num": "1",
+      "x": 340,
+      "y": 320,
+      "color": "#FFF700",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-84",
+      "num": "2",
+      "x": 880,
+      "y": 120,
+      "color": "#400040",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-40",
+      "num": "3",
+      "x": 440,
+      "y": 660,
+      "color": "#85A3F5",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-153",
+      "num": "4X",
+      "x": 240,
+      "y": 760,
+      "color": "#8C8C8C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-58",
+      "num": "7",
+      "x": 700,
+      "y": 420,
+      "color": "#0091F2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-128",
+      "num": "10",
+      "x": 1100,
+      "y": 520,
+      "color": "#821329",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-129",
+      "num": "11",
+      "x": 1280,
+      "y": 380,
+      "color": "#E48C5A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-79",
+      "num": "14",
+      "x": 200,
+      "y": 1080,
+      "color": "#70FAFF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-82",
+      "num": "15N",
+      "x": 1320,
+      "y": 560,
+      "color": "#FF30FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-78",
+      "num": "15S",
+      "x": 860,
+      "y": 920,
+      "color": "#FFBC03",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-106",
+      "num": "16",
+      "x": 560,
+      "y": 1200,
+      "color": "#7412A8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-104",
+      "num": "17",
+      "x": 1560,
+      "y": 320,
+      "color": "#138741",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1880,
+      "minY": 20,
+      "maxY": 1360
+    },
+    "minZoom": 0.35,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -79.561,
+    "refLonEast": -78.659,
+    "refXWest": 100,
+    "refXEast": 1760,
+    "refLatNorth": 34.059,
+    "refLatSouth": 33.32,
+    "refYNorth": 60,
+    "refYSouth": 1300
+  }
+}
