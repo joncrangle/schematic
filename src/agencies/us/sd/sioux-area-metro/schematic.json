@@ -1,0 +1,763 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 880,
+  "lines": [
+    {
+      "id": "Blue",
+      "name": "Blue",
+      "color": "#00A8E2",
+      "points": [
+        {
+          "x": 560,
+          "y": 440
+        },
+        {
+          "x": 560,
+          "y": 640
+        },
+        {
+          "x": 520,
+          "y": 680
+        },
+        {
+          "x": 120,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "Orang",
+      "name": "Orange",
+      "color": "#F78F20",
+      "points": [
+        {
+          "x": 560,
+          "y": 440
+        },
+        {
+          "x": 440,
+          "y": 560
+        },
+        {
+          "x": 440,
+          "y": 720
+        },
+        {
+          "x": 400,
+          "y": 760
+        },
+        {
+          "x": 400,
+          "y": 800
+        },
+        {
+          "x": 360,
+          "y": 800
+        },
+        {
+          "x": 320,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "Green",
+      "name": "Green",
+      "color": "#00A559",
+      "points": [
+        {
+          "x": 560,
+          "y": 440
+        },
+        {
+          "x": 520,
+          "y": 400
+        },
+        {
+          "x": 520,
+          "y": 360
+        },
+        {
+          "x": 460,
+          "y": 300
+        },
+        {
+          "x": 400,
+          "y": 300
+        },
+        {
+          "x": 360,
+          "y": 260
+        },
+        {
+          "x": 280,
+          "y": 260
+        },
+        {
+          "x": 200,
+          "y": 260
+        },
+        {
+          "x": 160,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "Purpl",
+      "name": "Purple",
+      "color": "#542D7F",
+      "points": [
+        {
+          "x": 560,
+          "y": 440
+        },
+        {
+          "x": 560,
+          "y": 320
+        },
+        {
+          "x": 620,
+          "y": 260
+        },
+        {
+          "x": 760,
+          "y": 260
+        },
+        {
+          "x": 760,
+          "y": 320
+        },
+        {
+          "x": 800,
+          "y": 360
+        },
+        {
+          "x": 920,
+          "y": 360
+        },
+        {
+          "x": 1000,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "Red",
+      "name": "Red",
+      "color": "#912A2C",
+      "points": [
+        {
+          "x": 560,
+          "y": 440
+        },
+        {
+          "x": 1080,
+          "y": 440
+        },
+        {
+          "x": 1080,
+          "y": 520
+        },
+        {
+          "x": 1000,
+          "y": 520
+        },
+        {
+          "x": 1000,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "Yello",
+      "name": "Yellow",
+      "color": "#F6CF48",
+      "points": [
+        {
+          "x": 560,
+          "y": 440
+        },
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 840,
+          "y": 520
+        },
+        {
+          "x": 840,
+          "y": 600
+        },
+        {
+          "x": 920,
+          "y": 600
+        },
+        {
+          "x": 920,
+          "y": 520
+        },
+        {
+          "x": 1000,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "Black",
+      "name": "Black",
+      "color": "#211F1F",
+      "points": [
+        {
+          "x": 560,
+          "y": 440
+        },
+        {
+          "x": 640,
+          "y": 360
+        },
+        {
+          "x": 640,
+          "y": 160
+        },
+        {
+          "x": 600,
+          "y": 120
+        },
+        {
+          "x": 520,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "Gray",
+      "name": "Gray",
+      "color": "#AEB2B4",
+      "points": [
+        {
+          "x": 560,
+          "y": 440
+        },
+        {
+          "x": 520,
+          "y": 480
+        },
+        {
+          "x": 240,
+          "y": 480
+        },
+        {
+          "x": 200,
+          "y": 520
+        },
+        {
+          "x": 200,
+          "y": 600
+        },
+        {
+          "x": 280,
+          "y": 600
+        },
+        {
+          "x": 320,
+          "y": 640
+        },
+        {
+          "x": 320,
+          "y": 760
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "the-bus-stop",
+      "name": "The Bus Stop (TBS)",
+      "x": 560,
+      "y": 440,
+      "lines": ["Blue", "Orang", "Green", "Purpl", "Red", "Yello", "Black", "Gray"],
+      "label": {
+        "x": 584,
+        "y": 420,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "airport",
+      "name": "Airport",
+      "x": 520,
+      "y": 120,
+      "lines": ["Black"],
+      "label": {
+        "x": 496,
+        "y": 124,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cliff-rice",
+      "name": "Cliff & Rice",
+      "x": 640,
+      "y": 260,
+      "lines": ["Black", "Purpl"],
+      "label": {
+        "x": 622,
+        "y": 232,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "washington-high",
+      "name": "Washington High School",
+      "x": 860,
+      "y": 360,
+      "lines": ["Purpl"],
+      "label": {
+        "x": 860,
+        "y": 330,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart-east",
+      "name": "Walmart East",
+      "x": 1000,
+      "y": 440,
+      "lines": ["Purpl", "Red", "Yello"],
+      "label": {
+        "x": 1018,
+        "y": 414,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "highline-one-stop",
+      "name": "Highline & One Stop",
+      "x": 1080,
+      "y": 520,
+      "lines": ["Red"],
+      "label": {
+        "x": 1080,
+        "y": 556,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "10th-lewis",
+      "name": "10th & Lewis",
+      "x": 720,
+      "y": 440,
+      "lines": ["Red"],
+      "label": {
+        "x": 720,
+        "y": 466,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cleveland-26th",
+      "name": "26th & Cleveland",
+      "x": 840,
+      "y": 600,
+      "lines": ["Yello"],
+      "label": {
+        "x": 840,
+        "y": 636,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sti",
+      "name": "Southeast Technical Institute",
+      "x": 160,
+      "y": 300,
+      "lines": ["Green"],
+      "label": {
+        "x": 160,
+        "y": 340,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "madison-kiwanis",
+      "name": "Madison & Kiwanis",
+      "x": 360,
+      "y": 260,
+      "lines": ["Green"],
+      "label": {
+        "x": 360,
+        "y": 232,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "marion-dunham-park",
+      "name": "Marion & Dunham Park",
+      "x": 200,
+      "y": 560,
+      "lines": ["Gray"],
+      "label": {
+        "x": 182,
+        "y": 564,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "empire-mall",
+      "name": "Empire Mall",
+      "x": 320,
+      "y": 680,
+      "lines": ["Blue", "Gray"],
+      "label": {
+        "x": 302,
+        "y": 712,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "southwest-center",
+      "name": "Southwest Center",
+      "x": 320,
+      "y": 760,
+      "lines": ["Gray", "Orang"],
+      "label": {
+        "x": 296,
+        "y": 776,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "grange-26th",
+      "name": "Grange & 26th",
+      "x": 440,
+      "y": 600,
+      "lines": ["Orang"],
+      "label": {
+        "x": 462,
+        "y": 604,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kuehn-park",
+      "name": "Kuehn Park (Roosevelt HS)",
+      "x": 120,
+      "y": 680,
+      "lines": ["Blue"],
+      "label": {
+        "x": 120,
+        "y": 720,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "minnesota-27th",
+      "name": "Minnesota & 27th",
+      "x": 560,
+      "y": 560,
+      "lines": ["Blue"],
+      "label": {
+        "x": 582,
+        "y": 564,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "Blue": ["the-bus-stop", "minnesota-27th", "empire-mall", "kuehn-park"],
+    "Orang": ["the-bus-stop", "grange-26th", "southwest-center"],
+    "Green": ["the-bus-stop", "madison-kiwanis", "sti"],
+    "Purpl": ["the-bus-stop", "cliff-rice", "washington-high", "walmart-east"],
+    "Red": ["the-bus-stop", "10th-lewis", "walmart-east", "highline-one-stop"],
+    "Yello": ["the-bus-stop", "cleveland-26th", "walmart-east"],
+    "Black": ["the-bus-stop", "cliff-rice", "airport"],
+    "Gray": ["the-bus-stop", "marion-dunham-park", "empire-mall", "southwest-center"]
+  },
+  "stationAliases": {
+    "id:767253": "the-bus-stop",
+    "id:283": "airport",
+    "id:767497": "cliff-rice",
+    "id:767444": "cliff-rice",
+    "id:767455": "washington-high",
+    "id:767459": "walmart-east",
+    "id:4311711": "highline-one-stop",
+    "id:767369": "10th-lewis",
+    "id:767368": "10th-lewis",
+    "id:767524": "cleveland-26th",
+    "id:767623": "sti",
+    "id:767611": "madison-kiwanis",
+    "id:767558": "marion-dunham-park",
+    "id:767346": "empire-mall",
+    "id:4311721": "empire-mall",
+    "id:767270": "southwest-center",
+    "id:767298": "grange-26th",
+    "id:4311699": "kuehn-park",
+    "id:767362": "minnesota-27th"
+  },
+  "badges": [
+    {
+      "line": "Blue",
+      "num": "BL",
+      "x": 220,
+      "y": 680,
+      "color": "#00A8E2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Orang",
+      "num": "OR",
+      "x": 440,
+      "y": 660,
+      "color": "#F78F20",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Green",
+      "num": "GN",
+      "x": 240,
+      "y": 260,
+      "color": "#00A559",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Purpl",
+      "num": "PR",
+      "x": 700,
+      "y": 260,
+      "color": "#542D7F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Red",
+      "num": "RD",
+      "x": 920,
+      "y": 440,
+      "color": "#912A2C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Yello",
+      "num": "YL",
+      "x": 720,
+      "y": 520,
+      "color": "#F6CF48",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Black",
+      "num": "BK",
+      "x": 640,
+      "y": 200,
+      "color": "#211F1F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Gray",
+      "num": "GY",
+      "x": 280,
+      "y": 480,
+      "color": "#AEB2B4",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1160,
+      "minY": 80,
+      "maxY": 840
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -96.805,
+    "refLonEast": -96.66,
+    "refXWest": 120,
+    "refXEast": 1080,
+    "refLatNorth": 43.58,
+    "refLatSouth": 43.505,
+    "refYNorth": 120,
+    "refYSouth": 800
+  },
+  "stationIndex": [
+    {
+      "id": "10th-lewis",
+      "schematicId": "10th-lewis",
+      "name": "10th & Lewis",
+      "lat": 43.54658126831055,
+      "lon": -96.7098388671875,
+      "lines": ["Red"],
+      "platformIds": ["767368", "767369"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "767524",
+      "schematicId": "cleveland-26th",
+      "name": "26th & Cleveland",
+      "lat": 43.52939987182617,
+      "lon": -96.69113159179688,
+      "lines": ["Yello"],
+      "platformIds": ["767524"],
+      "departureRouteIds": ["Yello"]
+    },
+    {
+      "id": "283",
+      "schematicId": "airport",
+      "name": "Airport",
+      "lat": 43.57970428466797,
+      "lon": -96.7304458618164,
+      "lines": ["Black"],
+      "platformIds": ["283"],
+      "departureRouteIds": ["Black"]
+    },
+    {
+      "id": "cliff-rice",
+      "schematicId": "cliff-rice",
+      "name": "Cliff & Rice",
+      "lat": 43.56206130981445,
+      "lon": -96.7119369506836,
+      "lines": ["Black", "Purpl"],
+      "platformIds": ["767444", "767497"],
+      "departureRouteIds": ["Black", "Purpl"]
+    },
+    {
+      "id": "empire-mall",
+      "schematicId": "empire-mall",
+      "name": "Empire Mall",
+      "lat": 43.51475143432617,
+      "lon": -96.7733383178711,
+      "lines": ["Blue", "Gray"],
+      "platformIds": ["4311721", "767346"],
+      "departureRouteIds": ["Blue", "Gray"]
+    },
+    {
+      "id": "767298",
+      "schematicId": "grange-26th",
+      "name": "Grange & 26th",
+      "lat": 43.52962875366211,
+      "lon": -96.74136352539062,
+      "lines": ["Orang"],
+      "platformIds": ["767298"],
+      "departureRouteIds": ["Orang"]
+    },
+    {
+      "id": "4311711",
+      "schematicId": "highline-one-stop",
+      "name": "Highline & One Stop",
+      "lat": 43.5323371887207,
+      "lon": -96.65386199951172,
+      "lines": ["Red"],
+      "platformIds": ["4311711"],
+      "departureRouteIds": ["Red"]
+    },
+    {
+      "id": "4311699",
+      "schematicId": "kuehn-park",
+      "name": "Kuehn Park (Roosevelt HS)",
+      "lat": 43.51466751098633,
+      "lon": -96.80494689941406,
+      "lines": ["Blue"],
+      "platformIds": ["4311699"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "767611",
+      "schematicId": "madison-kiwanis",
+      "name": "Madison & Kiwanis",
+      "lat": 43.5584716796875,
+      "lon": -96.7606201171875,
+      "lines": ["Green"],
+      "platformIds": ["767611"],
+      "departureRouteIds": ["Green"]
+    },
+    {
+      "id": "767558",
+      "schematicId": "marion-dunham-park",
+      "name": "Marion & Dunham Park",
+      "lat": 43.535179138183594,
+      "lon": -96.79113006591797,
+      "lines": ["Gray"],
+      "platformIds": ["767558"],
+      "departureRouteIds": ["Gray"]
+    },
+    {
+      "id": "767362",
+      "schematicId": "minnesota-27th",
+      "name": "Minnesota & 27th",
+      "lat": 43.52872085571289,
+      "lon": -96.7311019897461,
+      "lines": ["Blue"],
+      "platformIds": ["767362"],
+      "departureRouteIds": ["Blue"]
+    },
+    {
+      "id": "767623",
+      "schematicId": "sti",
+      "name": "Southeast Technical Institute",
+      "lat": 43.5682487487793,
+      "lon": -96.78089904785156,
+      "lines": ["Green"],
+      "platformIds": ["767623"],
+      "departureRouteIds": ["Green"]
+    },
+    {
+      "id": "767270",
+      "schematicId": "southwest-center",
+      "name": "Southwest Center",
+      "lat": 43.50478744506836,
+      "lon": -96.77149963378906,
+      "lines": ["Gray", "Orang"],
+      "platformIds": ["767270"],
+      "departureRouteIds": ["Gray", "Orang"]
+    },
+    {
+      "id": "767253",
+      "schematicId": "the-bus-stop",
+      "name": "The Bus Stop (TBS)",
+      "lat": 43.54493713378906,
+      "lon": -96.72541046142578,
+      "lines": ["Black", "Blue", "Gray", "Green", "Orang", "Purpl", "Red", "Yello"],
+      "platformIds": ["767253"],
+      "departureRouteIds": [
+        "Black",
+        "Blue",
+        "Gray",
+        "Green",
+        "Orang",
+        "Pink",
+        "Purpl",
+        "Red",
+        "Yello"
+      ]
+    },
+    {
+      "id": "767459",
+      "schematicId": "walmart-east",
+      "name": "Walmart East",
+      "lat": 43.54173278808594,
+      "lon": -96.65982055664062,
+      "lines": ["Purpl", "Red", "Yello"],
+      "platformIds": ["767459"],
+      "departureRouteIds": ["Purpl", "Red", "Yello"]
+    },
+    {
+      "id": "767455",
+      "schematicId": "washington-high",
+      "name": "Washington High School",
+      "lat": 43.55488967895508,
+      "lon": -96.6738052368164,
+      "lines": ["Purpl"],
+      "platformIds": ["767455"],
+      "departureRouteIds": ["Purpl"]
+    }
+  ]
+}

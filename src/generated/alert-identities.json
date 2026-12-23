@@ -3150,13 +3150,13 @@
       },
       "tripBuckets": 1
     },
-    "slo-rta": {
-      "sourceHash": "ce01df5805b8ec21588fc20cd2c2f5ed647a066a28e107b76e00ec634d9ccc1e",
-      "generation": "406c18c2dfbfaa7b8fcd6e50e56ffc17a4fe5b0576dbd0367e5f8b3b6cf548bb",
+    "sioux-area-metro": {
+      "sourceHash": "1a50f90b743dfa0854bf9fbdadc36754c18082e6c3403b64c2eed11758ff203e",
+      "generation": "7d5047283dce194024e3d6f37262bd63ae0ac11871d176fc7054e2102fdc0a62",
       "trips": {
         "0": {
-          "hash": "fb6ac30b20824366e4e12c29d1449073ab5e3ed99a427560b662894a3fdbf0b3",
-          "bytes": 2594
+          "hash": "0a46c947670c6c814eaa8a022a02c1b14013e88fbe95e902bc59fd3e24e95745",
+          "bytes": 19141
         }
       },
       "tripBuckets": 1

@@ -1813,8 +1813,6 @@ export const AlertInterpretationConfigSchema = Schema.Struct({
   datedSentencesTimezone: Schema.optional(TimeZoneSchema),
   /** Other names the operator's own notices give the whole service, for reading its closures. */
   closureNames: Schema.optional(NonEmptyStringArraySchema),
-  /** Services the operator runs beside this network, whose own sentences never doubt a closure. */
-  separateServices: Schema.optional(NonEmptyStringArraySchema),
   /** Preserve verified machine service windows when title dates are publication captions. */
   preserveFeedPeriods: Schema.optional(Schema.Boolean),
   /** Exact publisher timestamp used to mean an unknown retirement. */
