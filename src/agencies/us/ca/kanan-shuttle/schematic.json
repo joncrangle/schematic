@@ -1,0 +1,449 @@
+{
+  "viewBoxWidth": 800,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "KS",
+      "name": "Kanan Shuttle",
+      "color": "#E5711F",
+      "points": [
+        {
+          "x": 500,
+          "y": 820
+        },
+        {
+          "x": 640,
+          "y": 820
+        },
+        {
+          "x": 500,
+          "y": 680
+        },
+        {
+          "x": 500,
+          "y": 300
+        },
+        {
+          "x": 440,
+          "y": 240
+        },
+        {
+          "x": 140,
+          "y": 240
+        },
+        {
+          "x": 140,
+          "y": 400
+        },
+        {
+          "x": 300,
+          "y": 400
+        },
+        {
+          "x": 340,
+          "y": 360
+        },
+        {
+          "x": 340,
+          "y": 240
+        },
+        {
+          "x": 440,
+          "y": 240
+        },
+        {
+          "x": 500,
+          "y": 300
+        },
+        {
+          "x": 500,
+          "y": 820
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "roadside",
+      "name": "Roadside Dr & Kanan Rd",
+      "x": 500,
+      "y": 820,
+      "lines": ["KS"],
+      "label": {
+        "x": 480,
+        "y": 820,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cornell",
+      "name": "Roadside & Cornell Rd",
+      "x": 640,
+      "y": 820,
+      "lines": ["KS"],
+      "label": {
+        "x": 640,
+        "y": 855,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "canwood",
+      "name": "Canwood St",
+      "x": 500,
+      "y": 680,
+      "lines": ["KS"],
+      "label": {
+        "x": 525,
+        "y": 675,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "thousand-oaks-blvd",
+      "name": "Thousand Oaks Blvd",
+      "x": 500,
+      "y": 590,
+      "lines": ["KS"],
+      "label": {
+        "x": 525,
+        "y": 590,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "conifer",
+      "name": "Conifer St",
+      "x": 500,
+      "y": 500,
+      "lines": ["KS"],
+      "label": {
+        "x": 525,
+        "y": 500,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sunnycrest",
+      "name": "Sunnycrest Dr",
+      "x": 500,
+      "y": 400,
+      "lines": ["KS"],
+      "label": {
+        "x": 525,
+        "y": 400,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "deerhill",
+      "name": "Deerhill Rd",
+      "x": 500,
+      "y": 300,
+      "lines": ["KS"],
+      "label": {
+        "x": 525,
+        "y": 300,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "doubletree",
+      "name": "Doubletree Rd",
+      "x": 440,
+      "y": 240,
+      "lines": ["KS"],
+      "label": {
+        "x": 450,
+        "y": 215,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "spanish-oak",
+      "name": "Spanish Oak Ln",
+      "x": 340,
+      "y": 240,
+      "lines": ["KS"],
+      "label": {
+        "x": 340,
+        "y": 210,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "churchwood",
+      "name": "Churchwood Dr",
+      "x": 240,
+      "y": 240,
+      "lines": ["KS"],
+      "label": {
+        "x": 240,
+        "y": 275,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "golden-eagle",
+      "name": "Golden Eagle Dr",
+      "x": 140,
+      "y": 240,
+      "lines": ["KS"],
+      "label": {
+        "x": 140,
+        "y": 210,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ocho-rios",
+      "name": "Rockfield & Ocho Rios",
+      "x": 140,
+      "y": 400,
+      "lines": ["KS"],
+      "label": {
+        "x": 140,
+        "y": 435,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rockfield",
+      "name": "Rockfield & Hawthorne",
+      "x": 220,
+      "y": 400,
+      "lines": ["KS"],
+      "label": {
+        "x": 220,
+        "y": 370,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mareto",
+      "name": "Hawthorne & Mareto",
+      "x": 300,
+      "y": 400,
+      "lines": ["KS"],
+      "label": {
+        "x": 300,
+        "y": 435,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "KS": [
+      "roadside",
+      "cornell",
+      "canwood",
+      "thousand-oaks-blvd",
+      "conifer",
+      "sunnycrest",
+      "deerhill",
+      "doubletree",
+      "spanish-oak",
+      "churchwood",
+      "golden-eagle",
+      "ocho-rios",
+      "rockfield",
+      "mareto"
+    ]
+  },
+  "stationAliases": {
+    "id:3657925": "roadside",
+    "id:5364095": "cornell",
+    "id:5364096": "canwood",
+    "id:5364097": "canwood",
+    "id:3657774": "thousand-oaks-blvd",
+    "id:3658124": "thousand-oaks-blvd",
+    "id:3657929": "conifer",
+    "id:3657773": "conifer",
+    "id:3657932": "sunnycrest",
+    "id:3657772": "sunnycrest",
+    "id:3657933": "deerhill",
+    "id:3657771": "deerhill",
+    "id:3657934": "doubletree",
+    "id:3657770": "doubletree",
+    "id:3657769": "spanish-oak",
+    "id:3658122": "spanish-oak",
+    "id:3657926": "churchwood",
+    "id:3657765": "golden-eagle",
+    "id:3657766": "ocho-rios",
+    "id:3657767": "rockfield",
+    "id:3657768": "mareto"
+  },
+  "badges": [
+    {
+      "line": "KS",
+      "num": "KS",
+      "x": 462,
+      "y": 550,
+      "color": "#E5711F",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 780,
+      "minY": 150,
+      "maxY": 880
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -118.7849,
+    "refLonEast": -118.7558,
+    "refXWest": 140,
+    "refXEast": 640,
+    "refLatNorth": 34.1843,
+    "refLatSouth": 34.145,
+    "refYNorth": 240,
+    "refYSouth": 820
+  },
+  "stationIndex": [
+    {
+      "id": "canwood",
+      "schematicId": "canwood",
+      "name": "Canwood St",
+      "lat": 34.148696,
+      "lon": -118.76036599999998,
+      "lines": ["KS"],
+      "platformIds": ["5364096", "5364097"],
+      "departureRouteIds": ["3540"]
+    },
+    {
+      "id": "3657926",
+      "schematicId": "churchwood",
+      "name": "Churchwood Dr",
+      "lat": 34.179152,
+      "lon": -118.77619400000005,
+      "lines": ["KS"],
+      "platformIds": ["3657926"],
+      "departureRouteIds": ["3540"]
+    },
+    {
+      "id": "conifer",
+      "schematicId": "conifer",
+      "name": "Conifer St",
+      "lat": 34.170508,
+      "lon": -118.758664,
+      "lines": ["KS"],
+      "platformIds": ["3657773", "3657929"],
+      "departureRouteIds": ["3540"]
+    },
+    {
+      "id": "deerhill",
+      "schematicId": "deerhill",
+      "name": "Deerhill Rd",
+      "lat": 34.179772,
+      "lon": -118.76133700000004,
+      "lines": ["KS"],
+      "platformIds": ["3657771", "3657933"],
+      "departureRouteIds": ["3540"]
+    },
+    {
+      "id": "doubletree",
+      "schematicId": "doubletree",
+      "name": "Doubletree Rd",
+      "lat": 34.181033,
+      "lon": -118.76482299999998,
+      "lines": ["KS"],
+      "platformIds": ["3657770", "3657934"],
+      "departureRouteIds": ["3540"]
+    },
+    {
+      "id": "3657765",
+      "schematicId": "golden-eagle",
+      "name": "Golden Eagle Dr",
+      "lat": 34.184272,
+      "lon": -118.78385100000004,
+      "lines": ["KS"],
+      "platformIds": ["3657765"],
+      "departureRouteIds": ["3540"]
+    },
+    {
+      "id": "3657768",
+      "schematicId": "mareto",
+      "name": "Hawthorne & Mareto",
+      "lat": 34.17805,
+      "lon": -118.775549,
+      "lines": ["KS"],
+      "platformIds": ["3657768"],
+      "departureRouteIds": ["3540"]
+    },
+    {
+      "id": "5364095",
+      "schematicId": "cornell",
+      "name": "Roadside & Cornell Rd",
+      "lat": 34.144967,
+      "lon": -118.755804,
+      "lines": ["KS"],
+      "platformIds": ["5364095"],
+      "departureRouteIds": ["3540"]
+    },
+    {
+      "id": "3657925",
+      "schematicId": "roadside",
+      "name": "Roadside Dr & Kanan Rd",
+      "lat": 34.145205,
+      "lon": -118.760112,
+      "lines": ["KS"],
+      "platformIds": ["3657925"],
+      "departureRouteIds": ["3540"]
+    },
+    {
+      "id": "3657767",
+      "schematicId": "rockfield",
+      "name": "Rockfield & Hawthorne",
+      "lat": 34.178318,
+      "lon": -118.781232,
+      "lines": ["KS"],
+      "platformIds": ["3657767"],
+      "departureRouteIds": ["3540"]
+    },
+    {
+      "id": "3657766",
+      "schematicId": "ocho-rios",
+      "name": "Rockfield & Ocho Rios",
+      "lat": 34.175529,
+      "lon": -118.78488099999998,
+      "lines": ["KS"],
+      "platformIds": ["3657766"],
+      "departureRouteIds": ["3540"]
+    },
+    {
+      "id": "spanish-oak",
+      "schematicId": "spanish-oak",
+      "name": "Spanish Oak Ln",
+      "lat": 34.180776,
+      "lon": -118.772157,
+      "lines": ["KS"],
+      "platformIds": ["3657769", "3658122"],
+      "departureRouteIds": ["3540"]
+    },
+    {
+      "id": "sunnycrest",
+      "schematicId": "sunnycrest",
+      "name": "Sunnycrest Dr",
+      "lat": 34.176143,
+      "lon": -118.759816,
+      "lines": ["KS"],
+      "platformIds": ["3657772", "3657932"],
+      "departureRouteIds": ["3540"]
+    },
+    {
+      "id": "thousand-oaks-blvd",
+      "schematicId": "thousand-oaks-blvd",
+      "name": "Thousand Oaks Blvd",
+      "lat": 34.154304,
+      "lon": -118.756842,
+      "lines": ["KS"],
+      "platformIds": ["3657774", "3658124"],
+      "departureRouteIds": ["3540"]
+    }
+  ]
+}

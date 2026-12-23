@@ -1477,6 +1477,21 @@
       },
       "tripBuckets": 1
     },
+    "kanan-shuttle": {
+      "sourceHash": "1a50b8eb380e0faa8ede4dbd4451041936658af464b05cee23dbdf13df21cbef",
+      "generation": "42081c983961415e25f0d67faa965a9ba67244b5734bd0a1d941331b716a69db",
+      "scope": {
+        "hash": "36ee30d1ce5b736f9bf01c74a3af3f1e35601ba0a3f688f30e1d4852fb453321",
+        "bytes": 449
+      },
+      "trips": {
+        "0": {
+          "hash": "e0d9ff527d3746517453722f2f7cdccf9c305b33c160239616472a525913bd6d",
+          "bytes": 185
+        }
+      },
+      "tripBuckets": 1
+    },
     "kauai-bus": {
       "sourceHash": "ea6819096d2b82fe8b228fed09a017500ede6572e1abfa9905ee1c45034f18c8",
       "generation": "32a27511e6dad640d0396c6c39283dc6af1067c709f53bdd8227c16a52884fad",
