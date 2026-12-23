@@ -133,7 +133,14 @@
       "partialOnFailure": true,
       "retireWhileFailed": true,
       "noticeBlocks": {
-        "block": "[id^=\"1226126407\"] > p"
+        "block": "[id^=\"1226126407\"] > p",
+        "emptyTexts": [
+          "CATA 2026- Holiday Schedule:",
+          "01/01/2026 New Year's Day - No Service",
+          "05/25/2026 Memorial Day - No Service",
+          "07/04/2026 Independence Day - No Service 09/07/2026 Labor Day - No Service",
+          "*Exceptions may be made for medically necessary shared ride service.*"
+        ]
       },
       "pollIntervalSeconds": 900
     },
