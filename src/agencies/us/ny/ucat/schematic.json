@@ -1,0 +1,808 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "KPL",
+      "name": "Kingston\u2013Poughkeepsie Link",
+      "color": "#8064A2",
+      "points": [
+        {
+          "x": 600,
+          "y": 320
+        },
+        {
+          "x": 720,
+          "y": 320
+        },
+        {
+          "x": 780,
+          "y": 380
+        },
+        {
+          "x": 780,
+          "y": 600
+        },
+        {
+          "x": 880,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "KS",
+      "name": "Kingston\u2013Saugerties",
+      "color": "#4BACC6",
+      "points": [
+        {
+          "x": 600,
+          "y": 320
+        },
+        {
+          "x": 600,
+          "y": 180
+        },
+        {
+          "x": 680,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "name": "Ellenville",
+      "color": "#B0B0B0",
+      "points": [
+        {
+          "x": 600,
+          "y": 320
+        },
+        {
+          "x": 520,
+          "y": 400
+        },
+        {
+          "x": 520,
+          "y": 440
+        },
+        {
+          "x": 200,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "UPL",
+      "name": "Ulster\u2013Poughkeepsie Link",
+      "color": "#974806",
+      "points": [
+        {
+          "x": 600,
+          "y": 380
+        },
+        {
+          "x": 600,
+          "y": 420
+        },
+        {
+          "x": 560,
+          "y": 460
+        },
+        {
+          "x": 560,
+          "y": 600
+        },
+        {
+          "x": 780,
+          "y": 600
+        },
+        {
+          "x": 880,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "Z",
+      "name": "Kingston\u2013Woodstock\u2013Pine Hill",
+      "color": "#7A7A7A",
+      "points": [
+        {
+          "x": 600,
+          "y": 320
+        },
+        {
+          "x": 500,
+          "y": 220
+        },
+        {
+          "x": 220,
+          "y": 220
+        },
+        {
+          "x": 160,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "X",
+      "name": "New Paltz\u2013Newburgh",
+      "color": "#E5B8B7",
+      "points": [
+        {
+          "x": 600,
+          "y": 260
+        },
+        {
+          "x": 600,
+          "y": 420
+        },
+        {
+          "x": 560,
+          "y": 460
+        },
+        {
+          "x": 560,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "id": "BLUE",
+      "name": "Blue",
+      "color": "#1F6FBF",
+      "points": [
+        {
+          "x": 600,
+          "y": 320
+        },
+        {
+          "x": 640,
+          "y": 360
+        },
+        {
+          "x": 700,
+          "y": 360
+        },
+        {
+          "x": 700,
+          "y": 320
+        },
+        {
+          "x": 660,
+          "y": 280
+        },
+        {
+          "x": 640,
+          "y": 280
+        },
+        {
+          "x": 600,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "YEL",
+      "name": "Yellow",
+      "color": "#FDFD02",
+      "points": [
+        {
+          "x": 600,
+          "y": 380
+        },
+        {
+          "x": 540,
+          "y": 320
+        },
+        {
+          "x": 440,
+          "y": 320
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "kingston-plaza",
+      "name": "Kingston Plaza",
+      "x": 600,
+      "y": 320,
+      "lines": ["KPL", "KS", "E", "Z", "BLUE"],
+      "label": {
+        "x": 578,
+        "y": 292,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "golden-hill",
+      "name": "Golden Hill",
+      "x": 600,
+      "y": 380,
+      "lines": ["KPL", "KS", "E", "UPL", "Z", "X", "YEL"],
+      "label": {
+        "x": 622,
+        "y": 400,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "development-court",
+      "name": "Development Court",
+      "x": 600,
+      "y": 260,
+      "lines": ["KS", "X", "YEL"],
+      "label": {
+        "x": 622,
+        "y": 256,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "city-hall",
+      "name": "City Hall",
+      "x": 700,
+      "y": 320,
+      "lines": ["KPL", "BLUE"],
+      "label": {
+        "x": 720,
+        "y": 296,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kingston-inn",
+      "name": "Kingston Inn",
+      "x": 440,
+      "y": 320,
+      "lines": ["YEL"],
+      "label": {
+        "x": 440,
+        "y": 352,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "port-ewen",
+      "name": "Port Ewen",
+      "x": 780,
+      "y": 440,
+      "lines": ["KPL"],
+      "label": {
+        "x": 805,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "highland",
+      "name": "Highland Park & Ride",
+      "x": 780,
+      "y": 600,
+      "lines": ["KPL", "UPL"],
+      "label": {
+        "x": 805,
+        "y": 590,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "poughkeepsie-train-station",
+      "name": "Poughkeepsie Train Station",
+      "x": 880,
+      "y": 700,
+      "lines": ["KPL", "UPL"],
+      "label": {
+        "x": 880,
+        "y": 735,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "rosendale",
+      "name": "Rosendale Park & Ride",
+      "x": 560,
+      "y": 500,
+      "lines": ["UPL", "X"],
+      "label": {
+        "x": 585,
+        "y": 500,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "new-paltz",
+      "name": "New Paltz",
+      "x": 560,
+      "y": 600,
+      "lines": ["UPL", "X"],
+      "label": {
+        "x": 535,
+        "y": 615,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "newburgh",
+      "name": "Newburgh Mall",
+      "x": 560,
+      "y": 820,
+      "lines": ["X"],
+      "label": {
+        "x": 585,
+        "y": 820,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tech-city",
+      "name": "Tech City",
+      "x": 600,
+      "y": 190,
+      "lines": ["KS"],
+      "label": {
+        "x": 578,
+        "y": 180,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "saugerties",
+      "name": "Saugerties",
+      "x": 680,
+      "y": 100,
+      "lines": ["KS"],
+      "label": {
+        "x": 705,
+        "y": 100,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "woodstock",
+      "name": "Woodstock",
+      "x": 500,
+      "y": 220,
+      "lines": ["Z"],
+      "label": {
+        "x": 500,
+        "y": 192,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "phoenicia",
+      "name": "Phoenicia",
+      "x": 320,
+      "y": 220,
+      "lines": ["Z"],
+      "label": {
+        "x": 320,
+        "y": 252,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pine-hill",
+      "name": "Pine Hill",
+      "x": 160,
+      "y": 160,
+      "lines": ["Z"],
+      "label": {
+        "x": 160,
+        "y": 130,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "suny-ulster",
+      "name": "SUNY Ulster",
+      "x": 440,
+      "y": 520,
+      "lines": ["E"],
+      "label": {
+        "x": 415,
+        "y": 512,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kerhonkson",
+      "name": "Kerhonkson",
+      "x": 320,
+      "y": 640,
+      "lines": ["E"],
+      "label": {
+        "x": 345,
+        "y": 648,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ellenville",
+      "name": "Ellenville",
+      "x": 200,
+      "y": 760,
+      "lines": ["E"],
+      "label": {
+        "x": 200,
+        "y": 795,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "KPL": [
+      "golden-hill",
+      "kingston-plaza",
+      "city-hall",
+      "port-ewen",
+      "highland",
+      "poughkeepsie-train-station"
+    ],
+    "KS": ["golden-hill", "kingston-plaza", "development-court", "tech-city", "saugerties"],
+    "E": ["golden-hill", "kingston-plaza", "suny-ulster", "kerhonkson", "ellenville"],
+    "UPL": ["golden-hill", "rosendale", "new-paltz", "highland", "poughkeepsie-train-station"],
+    "Z": ["golden-hill", "kingston-plaza", "woodstock", "phoenicia", "pine-hill"],
+    "X": ["development-court", "golden-hill", "rosendale", "new-paltz", "newburgh"],
+    "BLUE": ["kingston-plaza", "city-hall"],
+    "YEL": ["golden-hill", "kingston-inn", "development-court"]
+  },
+  "stationAliases": {
+    "id:132725": "kingston-plaza",
+    "id:92735": "golden-hill",
+    "id:132968": "development-court",
+    "id:101400": "city-hall",
+    "id:151042": "kingston-inn",
+    "id:92670": "port-ewen",
+    "id:92712": "highland",
+    "id:92717": "poughkeepsie-train-station",
+    "id:92710": "rosendale",
+    "id:92719": "new-paltz",
+    "id:92725": "new-paltz",
+    "id:92734": "newburgh",
+    "id:92685": "tech-city",
+    "id:92682": "saugerties",
+    "id:92738": "woodstock",
+    "id:92740": "phoenicia",
+    "id:92741": "pine-hill",
+    "id:92666": "suny-ulster",
+    "id:92663": "kerhonkson",
+    "id:92660": "ellenville"
+  },
+  "badges": [
+    {
+      "line": "KPL",
+      "num": "KPL",
+      "x": 815,
+      "y": 510,
+      "color": "#8064A2",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "KS",
+      "num": "KS",
+      "x": 665,
+      "y": 160,
+      "color": "#4BACC6",
+      "textColor": "#000000"
+    },
+    {
+      "line": "E",
+      "num": "E",
+      "x": 285,
+      "y": 720,
+      "color": "#B0B0B0",
+      "textColor": "#000000"
+    },
+    {
+      "line": "UPL",
+      "num": "UPL",
+      "x": 670,
+      "y": 632,
+      "color": "#974806",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Z",
+      "num": "Z",
+      "x": 260,
+      "y": 188,
+      "color": "#7A7A7A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "X",
+      "num": "X",
+      "x": 527,
+      "y": 740,
+      "color": "#E5B8B7",
+      "textColor": "#000000"
+    },
+    {
+      "line": "BLUE",
+      "num": "Blue",
+      "x": 732,
+      "y": 388,
+      "color": "#1F6FBF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "YEL",
+      "num": "Yel",
+      "x": 500,
+      "y": 354,
+      "color": "#FDFD02",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1100,
+      "minY": 60,
+      "maxY": 850
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -74.479,
+    "refLonEast": -73.937,
+    "refXWest": 160,
+    "refXEast": 880,
+    "refLatNorth": 42.132,
+    "refLatSouth": 41.518,
+    "refYNorth": 160,
+    "refYSouth": 820
+  },
+  "stationIndex": [
+    {
+      "id": "101400",
+      "schematicId": "city-hall",
+      "name": "City Hall",
+      "lat": 41.92634,
+      "lon": -73.9954,
+      "lines": ["BLUE", "KPL"],
+      "platformIds": ["101400"],
+      "departureRouteIds": ["12249", "12918", "3846", "4069"]
+    },
+    {
+      "id": "132968",
+      "schematicId": "development-court",
+      "name": "Development Court",
+      "lat": 41.94759,
+      "lon": -73.99581,
+      "lines": ["KS", "X", "YEL"],
+      "platformIds": ["132968"],
+      "departureRouteIds": [
+        "12249",
+        "12251",
+        "12252",
+        "12918",
+        "3845",
+        "3847",
+        "3853",
+        "3854",
+        "4065",
+        "4066",
+        "4067",
+        "4069",
+        "4073"
+      ]
+    },
+    {
+      "id": "92660",
+      "schematicId": "ellenville",
+      "name": "Ellenville",
+      "lat": 41.71661,
+      "lon": -74.39299,
+      "lines": ["E"],
+      "platformIds": ["92660"],
+      "departureRouteIds": ["3845", "4065"]
+    },
+    {
+      "id": "92735",
+      "schematicId": "golden-hill",
+      "name": "Golden Hill",
+      "lat": 41.9179,
+      "lon": -74.01748,
+      "lines": ["E", "KPL", "KS", "UPL", "X", "YEL", "Z"],
+      "platformIds": ["92735"],
+      "departureRouteIds": [
+        "12248",
+        "12249",
+        "12251",
+        "12252",
+        "12327",
+        "12936",
+        "3845",
+        "3846",
+        "3847",
+        "3851",
+        "3853",
+        "3854",
+        "4065",
+        "4066",
+        "4067",
+        "4069",
+        "4073"
+      ]
+    },
+    {
+      "id": "92712",
+      "schematicId": "highland",
+      "name": "Highland Park & Ride",
+      "lat": 41.74169,
+      "lon": -73.9638,
+      "lines": ["KPL", "UPL"],
+      "platformIds": ["92712"],
+      "departureRouteIds": ["3846", "3851", "4067", "4069"]
+    },
+    {
+      "id": "92663",
+      "schematicId": "kerhonkson",
+      "name": "Kerhonkson",
+      "lat": 41.77509,
+      "lon": -74.29849,
+      "lines": ["E"],
+      "platformIds": ["92663"],
+      "departureRouteIds": ["3845", "4065"]
+    },
+    {
+      "id": "151042",
+      "schematicId": "kingston-inn",
+      "name": "Kingston Inn",
+      "lat": 41.95028,
+      "lon": -74.04023,
+      "lines": ["YEL"],
+      "platformIds": ["151042"],
+      "departureRouteIds": ["12251"]
+    },
+    {
+      "id": "132725",
+      "schematicId": "kingston-plaza",
+      "name": "Kingston Plaza",
+      "lat": 41.93654,
+      "lon": -74.01648,
+      "lines": ["BLUE", "E", "KPL", "KS", "Z"],
+      "platformIds": ["132725"],
+      "departureRouteIds": [
+        "12249",
+        "12251",
+        "12252",
+        "12327",
+        "12918",
+        "12936",
+        "3845",
+        "3846",
+        "3847",
+        "3851",
+        "3854",
+        "4065",
+        "4066",
+        "4067",
+        "4069",
+        "4073"
+      ]
+    },
+    {
+      "id": "new-paltz",
+      "schematicId": "new-paltz",
+      "name": "New Paltz",
+      "lat": 41.75297,
+      "lon": -74.08489,
+      "lines": ["UPL", "X"],
+      "platformIds": ["92719", "92725"],
+      "departureRouteIds": ["12252", "13138", "3849", "3851", "3853", "4067"]
+    },
+    {
+      "id": "92734",
+      "schematicId": "newburgh",
+      "name": "Newburgh Mall",
+      "lat": 41.51816,
+      "lon": -74.07077,
+      "lines": ["X"],
+      "platformIds": ["92734"],
+      "departureRouteIds": ["3853"]
+    },
+    {
+      "id": "92740",
+      "schematicId": "phoenicia",
+      "name": "Phoenicia",
+      "lat": 42.08327,
+      "lon": -74.31413,
+      "lines": ["Z"],
+      "platformIds": ["92740"],
+      "departureRouteIds": ["3854", "4073"]
+    },
+    {
+      "id": "92741",
+      "schematicId": "pine-hill",
+      "name": "Pine Hill",
+      "lat": 42.13264,
+      "lon": -74.47976,
+      "lines": ["Z"],
+      "platformIds": ["92741"],
+      "departureRouteIds": ["3854", "4073"]
+    },
+    {
+      "id": "92670",
+      "schematicId": "port-ewen",
+      "name": "Port Ewen",
+      "lat": 41.89634,
+      "lon": -73.97388,
+      "lines": ["KPL"],
+      "platformIds": ["92670"],
+      "departureRouteIds": ["3846", "4069"]
+    },
+    {
+      "id": "92717",
+      "schematicId": "poughkeepsie-train-station",
+      "name": "Poughkeepsie Train Station",
+      "lat": 41.70649,
+      "lon": -73.9377,
+      "lines": ["KPL", "UPL"],
+      "platformIds": ["92717"],
+      "departureRouteIds": ["3846", "3851", "4067", "4069"]
+    },
+    {
+      "id": "92710",
+      "schematicId": "rosendale",
+      "name": "Rosendale Park & Ride",
+      "lat": 41.84247,
+      "lon": -74.07432,
+      "lines": ["UPL", "X"],
+      "platformIds": ["92710"],
+      "departureRouteIds": ["12252", "3851", "3853", "4067"]
+    },
+    {
+      "id": "92682",
+      "schematicId": "saugerties",
+      "name": "Saugerties",
+      "lat": 42.07984,
+      "lon": -73.96038,
+      "lines": ["KS"],
+      "platformIds": ["92682"],
+      "departureRouteIds": ["3847", "4066"]
+    },
+    {
+      "id": "92666",
+      "schematicId": "suny-ulster",
+      "name": "SUNY Ulster",
+      "lat": 41.85129,
+      "lon": -74.13038,
+      "lines": ["E"],
+      "platformIds": ["92666"],
+      "departureRouteIds": ["12252", "3845", "4065"]
+    },
+    {
+      "id": "92685",
+      "schematicId": "tech-city",
+      "name": "Tech City",
+      "lat": 41.97244,
+      "lon": -73.99833,
+      "lines": ["KS"],
+      "platformIds": ["92685"],
+      "departureRouteIds": ["12248", "3847", "4066"]
+    },
+    {
+      "id": "92738",
+      "schematicId": "woodstock",
+      "name": "Woodstock",
+      "lat": 42.04111,
+      "lon": -74.11835,
+      "lines": ["Z"],
+      "platformIds": ["92738"],
+      "departureRouteIds": ["3854", "4073"]
+    }
+  ]
+}
