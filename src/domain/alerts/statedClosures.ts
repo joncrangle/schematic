@@ -72,7 +72,7 @@ function compile() {
     allOf: /^all (?<name>.+?) (?:services?|routes|buses)$/iu,
     /** Page furniture and pointers that state nothing about service. */
     pointer:
-      /^(?:close (?:banner|alert|notice|message)|if you have any questions,? please (?:contact|call) [\p{L} ]+(?: at)?|please (?:find|see|view) the (?:[\p{L}]+ )?schedules? below)$/iu,
+      /^(?:close (?:banner|alert|notice|message)|if you have any questions,? please (?:contact|call) [\p{L} ]+(?: at)?|please (?:find|see|view) the (?:[\p{L}]+ )?schedules? below|(?:please )?see (?:the )?(?:specifics|(?:more )?details)(?: at)? ?:?)$/iu,
     /** Two eves named in short, with both dates beside them. */
     twoEves:
       /\bchristmas (?:and|&) (?=new year'?s eve ?\( ?december 24(?:th)?,? (?:and|&) (?:december )?31(?:st)? ?\))/giu,

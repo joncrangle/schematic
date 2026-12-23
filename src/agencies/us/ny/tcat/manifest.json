@@ -86,8 +86,23 @@
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
     "lineIds": ["30", "32", "11", "13", "14", "15", "81", "82"],
     "rules": [
+      {
+        "priority": 210,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?:no service (?:on )?christmas day or new year['\\u2019]s day\\.\\s+service ends early both eves @ ?6 ?pm\\.\\s+see specifics:? http(?:s?://\\S+)?\\s*)+$"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
       {
         "priority": 200,
         "raisesOnly": true,
