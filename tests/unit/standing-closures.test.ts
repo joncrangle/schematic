@@ -74,6 +74,171 @@ const seasonClosures = (
       ),
   );
 
+describe("closed days, however they are written", () => {
+  const manifest = {
+    ...agency,
+    alertInterpretation: { ...interpretation, separateServices: ["RIDE"] },
+  };
+  const closed = (text: string, title = "Holiday Schedule") =>
+    seasonClosures(title, text, manifest).map(([day, severity, reach]) => {
+      expect([severity, reach]).toEqual(["severe", "network"]);
+      return day;
+    });
+
+  it.each([
+    [
+      "holidays after their dates, and what stops in brackets",
+      "FAT will be CLOSED (no fixed-route, Dial-A-Ride or Airporter services) on Friday, Dec. 25, 2026, Christmas Day, and Friday, Jan. 1, 2027, New Year's Day. Regular Core Service resumes Saturday, Dec. 26 and Saturday, Jan 2.",
+      ["2026-12-25", "2027-01-01"],
+    ],
+    [
+      "a range over the new year",
+      "We are closed December 31 - January 2 for the holidays.",
+      ["2026-12-31", "2027-01-01", "2027-01-02"],
+    ],
+    [
+      "headings beside a separate service, over a Spanish copy",
+      "[EN ESPA\u00d1OL ABAJO]\n\ud83d\udcc5 Thurs., Dec. 24: No fixed-route bus service. \ud83d\ude90 RIDE will operate on a Sunday schedule from 9 AM\u20136 PM.\n\ud83c\udf85 Fri., Dec. 25 & \ud83c\udf89 Fri., Jan. 1: \u26d4 NO FICTIONAL AREA TRANSIT OR RIDE SERVICE.\nMore information: example.com\n------------\njueves, 24 de dic.: No habr\u00e1 servicio.\nviernes, 25 de dic. y viernes, 1 de ene.: No habr\u00e1 servicio.",
+      ["2026-12-24", "2026-12-25", "2027-01-01"],
+    ],
+    [
+      "a list over New Year with the year on its last day",
+      "No service on December 25, 26 and January 1 and 2, 2027.",
+      ["2026-12-25", "2026-12-26", "2027-01-01", "2027-01-02"],
+    ],
+    [
+      "a bulleted list run together on one line",
+      "FAT will be CLOSED on the following dates in observance of the Christmas holiday: - Thursday, December 24 Christmas Eve - Friday, December 25 Christmas Day From all of us at FAT, we wish you and your family a safe and Merry Christmas",
+      ["2026-12-24", "2026-12-25"],
+    ],
+    [
+      "a counted list of yearly holidays",
+      "FAT does not provide services on six holidays each year: New Years Day, Memorial Day, 4th of July, Labor Day, Thanksgiving Day, and Christmas Day.",
+      ["2026-12-25", "2027-01-01"],
+    ],
+    [
+      "a break and the weekday beside it",
+      "Please note: There will be no service on Fridays or from Saturday, December 26, through New Year's Eve, December 31.",
+      ["2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01"],
+    ],
+    [
+      "a loss that lists what it includes",
+      "Fictional Area Transit (FAT) will observe the following service schedule for the Christmas holiday:\nChristmas Eve \u2013 Thursday, December 24, 2026\nRegularly scheduled transit service on all routes.\nFare-free service all day on Route 9 and RIDE.\nChristmas Day \u2013 Friday, December 25, 2026\nNo transit service will be provided, including Route 9 and RIDE.\nFAT wishes everyone a Merry Christmas and a safe and happy holiday season!",
+      ["2026-12-25"],
+    ],
+    [
+      "a labelled list with the day after a holiday",
+      "Holiday Schedules: FAT does not operate on the following holidays: New Year's Day, Martin Luther King Jr. Day, Memorial Day, Thanksgiving Day and the day after Thanksgiving, and Christmas Day.",
+      ["2026-12-25", "2027-01-01"],
+    ],
+    [
+      "the weekdays after a holiday",
+      "Due to the holiday, the buses will stop running at 1:15 on Christmas Eve and we will be closed both Friday and Saturday. Have a Happy and safe Holiday.",
+      ["2026-12-25", "2026-12-26"],
+    ],
+    [
+      "bullets under each day, beside a separate service",
+      "Fictional Area Transit, operated by the City of Harbor, announces their Christmas and New Year's holiday schedule. The schedule is as follows:\nThursday, December 24, 2026, Day Before Christmas\n- No FAT services\n- No RIDE services\nFriday, January 1, 2027\n- No FAT services\n- No RIDE services\nThe Transit Office will be closed December 24 and January 1, so passes will not be available for purchase. Regular office hours will resume on the following Monday at 8:00 a.m.\nMore information on Fictional Area Transit Service is available at 555-0100.\n[example.com](https://example.com/)",
+      ["2026-12-24", "2027-01-01"],
+    ],
+    [
+      "a list of holidays with one that only ends early",
+      "Routes: 1, 2 & 9\nEffective until 12/31/2100:\nFAT will not run on these holidays: New Year's Day, MLK Jr. Day, Good Friday, Memorial Day, Christmas Eve - Service will end 1 hour early, Christmas Day",
+      ["2026-12-25", "2027-01-01"],
+    ],
+    [
+      "a line under another day's timetable",
+      "FAT is now hiring drivers.\nChristmas Eve Schedule - December 24, 2026\nBlue Line 4:00 p.m.\nNote: the 2:30 p.m. departure will NOT operate.\nNo Service on Christmas Day, December 25, 2026",
+      ["2026-12-25"],
+    ],
+  ])("closes only the days stated by %s", (_, text, days) => {
+    expect(closed(text)).toEqual(days);
+  });
+
+  it("reads a title that has only a link under it", () => {
+    const title =
+      "Please note that there will be no services on December 24th, 25th and January 1st.";
+    expect(closed("[Details](https://example.test/)", title)).toEqual([
+      "2026-12-24",
+      "2026-12-25",
+      "2027-01-01",
+    ]);
+  });
+
+  const cards =
+    "Thursday, December 24th, 2026\nChristmas Eve Day\nFriday, December 25th, 2026\nChristmas Day";
+
+  const labelled = (label: string) => ({
+    ...agency,
+    alertInterpretation: { ...interpretation, closedHolidaysLabel: label },
+  });
+
+  it.each([
+    ["2026 Remaining Holiday Closures", cards, ["2026-12-24", "2026-12-25"]],
+    ["2027 Holiday Closures", cards, []],
+    ["2026 Holiday Closures", cards.replace("Friday", "Saturday"), []],
+    ["2026 Holiday Closures", cards.replace("Christmas Eve Day", "Limited service"), []],
+  ])("reads dates over their names under the declared label in %s", (title, text, days) => {
+    expect(seasonClosures(title, text, labelled("Holiday Closures")).map(([day]) => day)).toEqual(
+      days,
+    );
+    // A city's page may list its offices' closures in the same layout.
+    expect(closed(text, title)).toEqual([]);
+  });
+
+  it("reads the holidays listed under what stops on them", () => {
+    const holidays = "New Year\u2019s Day\nMemorial Day\nChristmas";
+    expect(closed(holidays, "FAT does not operate on -")).toEqual(["2026-12-25", "2027-01-01"]);
+    expect(closed(holidays, "FAT Route 9 does not operate on -")).toEqual([]);
+  });
+
+  it("reads the days in brackets beside the holidays without bus service", () => {
+    const rows =
+      "New Years Day (January 1st)\nMemorial Day (Last Monday in May)\nChristmas Day (December 25th)";
+    const title = "NO BUS SERVICE \u2013 Customer Service Center Closed";
+    expect(closed(rows, title)).toEqual(["2026-12-25", "2027-01-01"]);
+    expect(closed(rows.replace("in May", "in June"), title)).toEqual([]);
+  });
+
+  it("closes only the holidays named beside a mistyped weekday and a Spanish copy", () => {
+    const title =
+      "FAT | NO SERVICE Christmas Day & New Year's Day/ NO HAY SERVICIO el D\u00eda de Navidad y D\u00eda de A\u00f1o Nuevo \u{1f381}";
+    const text =
+      "In observance of the Christmas and New Year's Day holidays, there will be no service on Thursday, December 25, 2026 and Friday, January 1, 2027.\n\nEn observanca del los festivos de Navidad y A\u00f1o Nuevo, no habr\u00e1 servicio de autob\u00fas el Jueves, 25 de Diciembre de 2026 y Viernes, 1 de Enero.";
+    expect(closed(text, title)).toEqual(["2026-12-25", "2027-01-01"]);
+    // Between them the notice says that service runs.
+    expect(activeAt("2026-12-28T17:00:00Z", { title, description: text }, manifest)).toMatchObject([
+      { severity: "normal" },
+    ]);
+    expect(closed(text.replaceAll("25", "26"), title)).toEqual([]);
+  });
+
+  it("reads a bare list of holidays as closed only for an agency that declares its label", () => {
+    const holidays =
+      "Holidays: New Years Eve, New Year\u2019s Day, Memorial Day, Thanksgiving, Thanksgiving Friday and Christmas Day and Eve.";
+    expect(closed("[Details](https://example.test/)", holidays)).toEqual([]);
+    expect(
+      seasonClosures(holidays, "[Details](https://example.test/)", labelled("Holidays")).map(
+        ([day]) => day,
+      ),
+    ).toEqual(["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"]);
+  });
+
+  it.each([
+    "Affected Routes:\n9\nThere is no service on 12/25/2026.",
+    "There will be no service from December 25.",
+    "FAT will be closed on the following dates: - Thursday, December 24 Christmas Eve - Friday, December 25 Christmas Day until noon",
+    "FAT will be closed on the following dates: Thursday, December 24 Christmas Eve Friday, December 25 Christmas Day Sunday, December 27 Winter Cleaning",
+    "Christmas Day \u2013 Friday, December 25, 2026\nNo transit service will be provided, including Route 9 but not Route 1.",
+    "Buses will stop running at 1:15 on Christmas Eve and we will be closed both Saturday and Sunday.",
+    "Buses will stop running at 1:15 on Christmas Eve and our office will be closed both Friday and Saturday.",
+    "Thursday, December 24, 2026, Christmas Day\n- No FAT services",
+    "FAT will be closed 12/24/2026 - 1/31/2027.",
+  ])("closes nothing for %s", (text) => {
+    expect(closed(text)).toEqual([]);
+  });
+});
+
 describe("a holiday that closes some of the operator's areas", () => {
   const NOTICE = [
     "Friday December 25, 2026, Christmas Day",

@@ -70,7 +70,6 @@ import {
   withoutJoinedDays,
   withoutSpanishCopy,
   withoutSpanishTitle,
-  withClosedDaysCarried,
   withObservedDays,
   withoutWasteLines,
 } from "./closureWording";
@@ -479,9 +478,6 @@ function withoutOwnLabel(title: string, agency: Agency): string {
   const rest = withoutOwnName(named, agency);
   return rest !== named && rest.startsWith("| ") ? rest.slice(2) : named;
 }
-
-/** What an agency's name may stand before, as in "no Fictional Transit bus service". */
-const ownBuses = /(?<=\S) (?:bus services?|bus ?$|buses$|services$)/iu;
 
 /** True only for wording that covers everything the agency runs. */
 function isWholeService(core: string | undefined, agency: Agency): boolean {
@@ -1324,7 +1320,7 @@ function sentenceClosures(
   // A title that says more than the text is read as another sentence.
   const title = withoutSpanishTitle(
     withoutOwnLabel(
-      withHolidayNames(withPlainDates(withoutEmoji(alert.title))).replace(
+      withoutEmoji(alert.title).replace(
         / ?\/ ?alerta de servicio\b| (?:&|and) fare-free (?:travel|service|rides)$/iu,
         "",
       ),
@@ -1388,7 +1384,7 @@ function sentenceClosures(
                                   withoutGreeting(
                                     calendar ??
                                       withDatedWeekdays(
-                                        withObservedDays(withoutSpanishCopy(withoutEmoji(carried))),
+                                        withObservedDays(withoutSpanishCopy(withoutEmoji(text))),
                                         now,
                                         agency.jurisdiction?.country,
                                       ),
