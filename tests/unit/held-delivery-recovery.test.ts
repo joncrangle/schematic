@@ -731,6 +731,54 @@ describe("held notices", () => {
 
     expect(pushes).toEqual([["alert closure"], [], ["alert detour"], [], [], ["clear 15"]]);
   });
+
+  it("holds a route's all-clear while a delivered network notice eases", async () => {
+    const storm = notice("detour", { title: "No service anywhere", routeIds: undefined });
+    const eased = { ...downgraded(storm), title: "Delays across the network" };
+
+    const { pushes } = await replay([
+      { notices: [closure] },
+      { notices: [closure, storm] },
+      { notices: [closure, eased] },
+      { notices: [eased] },
+      { notices: [] },
+    ]);
+
+    expect(pushes.slice(0, 4)).toEqual([["alert closure"], ["alert detour"], [], []]);
+    expect([...pushes[4]!].sort()).toEqual(["clear 15", "clear service"]);
+  });
+
+  it("keeps a held notice when its incident is re-sent in a new language", async () => {
+    const original = { ...closure, title: "Alpha" };
+    const twin = { ...detour, title: "Alpha" };
+
+    const { pushes } = await replay([
+      { notices: [original] },
+      { notices: [downgraded(original)] },
+      { notices: [downgraded(original), twin], locale: "fr-CA" },
+      { notices: [downgraded(original)], locale: "fr-CA" },
+      { notices: [], locale: "fr-CA" },
+    ]);
+
+    expect(pushes).toEqual([["alert closure"], [], ["alert detour"], [], ["clear 15"]]);
+  });
+
+  it("holds an all-clear while a row sharing its incident stays published", async () => {
+    const original = { ...closure, title: "Alpha" };
+    const twin = { ...detour, title: "Alpha" };
+    const reworded = { ...original, routeIds: ["20"], title: "Bravo" };
+
+    const { pushes } = await replay([
+      { notices: [original] },
+      { notices: [downgraded(original)] },
+      { notices: [downgraded(original), twin] },
+      { notices: [reworded], refused: "closure" },
+      { notices: [downgraded(original)] },
+      { notices: [] },
+    ]);
+
+    expect(pushes).toEqual([["alert closure"], [], ["alert detour"], [], [], ["clear 15"]]);
+  });
 });
 
 describe.each<Store>(["memory", "SQL"])("an older evaluation saving late (%s)", (store) => {
@@ -915,95 +963,6 @@ describe.each<Store>(["memory", "SQL"])("what may drop a merged copy (%s)", (sto
     );
 
     expect(pushes).toEqual([["alert closure"], [], [], [], ["clear 15"]]);
-  });
-});
-
-/** One notice as read for an English and for a French rider. */
-function bilingual(english: string, french: string) {
-  const sourceTranslations = [
-    { field: "title" as const, language: "en", text: english },
-    { field: "title" as const, language: "fr", text: french },
-  ];
-  const read = { ...closure, title: english, sourceTranslations };
-  return { english: read, french: { ...read, riderWording: { title: french } } };
-}
-
-describe.each<Store>(["memory", "SQL"])("a rider who changes language (%s)", (store) => {
-  const sourceTranslations = [
-    { field: "title" as const, language: "en", text: closure.title! },
-    { field: "title" as const, language: "es", text: "Sin servicio: closure" },
-  ];
-  const translated = {
-    english: { ...closure, sourceTranslations },
-    spanish: {
-      ...closure,
-      sourceTranslations,
-      riderWording: { title: "Sin servicio: closure" },
-    },
-  };
-  const declared = { ...closure, incidentIdentity: { namespace: "sample", value: "quarry" } };
-  const [en, es, fr] = ["en-CA", "es-US", "fr-CA"] as const;
-  const inFrench = bilingual("No service", "Aucun service");
-
-  it.each([
-    ["to Spanish", translated.english, translated.spanish, en, es],
-    ["to English", translated.spanish, translated.english, es, en],
-    ["with a declared incident", declared, declared, en, es],
-    ["with no copy in the new language", closure, closure, en, es],
-    ["from English to its French copy", inFrench.english, inFrench.french, en, fr],
-    ["from its French copy to English", inFrench.french, inFrench.english, fr, en],
-    ["from its French copy to Spanish it lacks", inFrench.french, inFrench.english, fr, es],
-  ])("gets one push and one all-clear %s", async (_, before, after, from, to) => {
-    const ended = [1, 2, 3].map(() => ({ notices: [], locale: to }));
-
-    const listed = await replay(
-      [{ notices: [before], locale: from }, { notices: [after], locale: to }, ...ended],
-      { store },
-    );
-    const endedAtOnce = await replay([{ notices: [before], locale: from }, ...ended], { store });
-
-    expect(listed.pushes.flat()).toEqual(["alert closure", "clear 15"]);
-    expect(endedAtOnce.pushes.flat()).toEqual(["alert closure", "clear 15"]);
-    expect(listed.tags[1]).toBe(listed.tags[0]);
-    const { title } = getLocaleMessages(to).notifications.recovery;
-    for (const { texts } of [listed, endedAtOnce])
-      expect(texts[1]!.title).toContain(title.split("{")[0]);
-  });
-
-  it("gets a real update at the switch and after it, in the new language", async () => {
-    const reworded = bilingual("No service until noon", "Aucun service avant midi");
-    // The operator has yet to translate this one.
-    const again = bilingual("No service all day", "Aucun service avant midi");
-
-    const { pushes, texts } = await replay(
-      [
-        { notices: [inFrench.english], locale: en },
-        { notices: [reworded.french], locale: fr },
-        { notices: [reworded.english], locale: en },
-        { notices: [again.english], locale: en },
-        { notices: [], locale: en },
-      ],
-      { store },
-    );
-
-    expect(pushes).toEqual([
-      ["alert closure"],
-      ["alert closure"],
-      [],
-      ["alert closure"],
-      ["clear 15"],
-    ]);
-    expect(texts[1]!.title).toContain("Aucun service avant midi");
-    expect(texts[2]!.title).toContain("No service all day");
-  });
-
-  it("gets no all-clear when the new language's own feed never carried the notice", async () => {
-    const { pushes } = await replay(
-      [{ notices: [declared] }, ...[1, 2, 3].map(() => ({ notices: [], locale: es }))],
-      { store, hasLanguageFeeds: true },
-    );
-
-    expect(pushes.flat()).toEqual(["alert closure"]);
   });
 });
 
@@ -1642,6 +1601,34 @@ describe.each<Store>(["memory", "SQL"])("rows left in another language (%s)", (s
     );
 
     expect(pushes).toEqual([["alert closure"], ["alert detour"], ["alert closure"]]);
+  });
+
+  it("closes one even when an all-clear for the same incident goes out", async () => {
+    const identity = { namespace: "sample", value: "quarry" };
+    const first = notice("closure", { incidentIdentity: identity });
+    const second = notice("detour", { incidentIdentity: identity });
+
+    const { pushes } = await replay(
+      [
+        { notices: [first] },
+        { notices: [downgraded(first)] },
+        { notices: [downgraded(first), second] },
+        // The held row follows the rider; the severe one stays in the earlier language.
+        { notices: [downgraded(first), second], locale: "fr-CA" },
+        { notices: [], locale: "fr-CA" },
+        { notices: [second], locale: "fr-CA" },
+      ],
+      { store },
+    );
+
+    expect(pushes).toEqual([
+      ["alert closure"],
+      [],
+      ["alert detour"],
+      [],
+      ["clear 15"],
+      ["alert detour"],
+    ]);
   });
 
   it("closes one even when an all-clear for the same incident goes out", async () => {

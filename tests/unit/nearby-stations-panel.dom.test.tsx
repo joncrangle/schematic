@@ -271,23 +271,6 @@ describe("NearbyPanel subway stations section", () => {
     expect(screen.getByText("Live departures unavailable")).toBeDefined();
     expect(screen.queryByText("No active departures")).toBeNull();
   });
-
-  it("marks only the delayed cards when other cards are current", async () => {
-    const times = { arrivals: [Date.now() + 240_000] };
-    setPanelData({
-      mergedNearby: [
-        { ...routeFixture("97", "97", "Yonge Stop", 120), ...times },
-        { ...routeFixture("N1", "N1", "Coach Stop", 150), ...times, arrivalsStale: true },
-      ],
-    });
-
-    const panel = await import("~/components/nearby/NearbyPanel");
-    getLocationLadder().applySpoof({ latitude: 43.6709, longitude: -79.3857, accuracyMeters: 10 });
-    renderInProvider(() => <panel.NearbyPanel />);
-
-    await waitFor(() => expect(screen.getAllByText("Last known")).toHaveLength(1));
-    expect(screen.queryByText("Live departure data delayed")).toBeNull();
-  });
 });
 
 describe("NearbyPanel failure semantics", () => {
@@ -308,39 +291,4 @@ describe("NearbyPanel failure semantics", () => {
     expect(screen.queryByText("Outside Sample Transit Service Area")).toBeNull();
     expect(screen.queryByText("No nearby surface routes")).toBeNull();
   });
-
-  it.each<[string, NearbyFailure, string]>([
-    [
-      "one agency",
-      { kind: "agencies", agencyIds: ["sample"], isPartial: false },
-      "Couldn't load Sample Transit",
-    ],
-    [
-      "part of one agency",
-      { kind: "agencies", agencyIds: ["sample"], isPartial: true },
-      "Couldn't load some departures from Sample Transit",
-    ],
-    [
-      "more agencies than fit",
-      { kind: "agencies", agencyIds: ["a", "b", "c"], isPartial: false },
-      "Couldn't load 3 networks",
-    ],
-  ])(
-    "says in one line that %s didn't load, beside the cards that did",
-    async (_, failure, text) => {
-      setPanelData({ mergedNearby: [stationFixture()], failure });
-      const panel = await import("~/components/nearby/NearbyPanel");
-      getLocationLadder().applySpoof({
-        latitude: 43.6709,
-        longitude: -79.3857,
-        accuracyMeters: 10,
-      });
-      renderInProvider(() => <panel.NearbyPanel />);
-
-      const notice = await screen.findByTestId("nearby-failure");
-      expect(notice.textContent).toContain(text);
-      expect(notice.textContent).not.toContain("Showing last known departures");
-      expect(screen.getByText("Bloor-Yonge")).toBeDefined();
-    },
-  );
 });

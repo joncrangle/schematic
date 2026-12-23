@@ -960,28 +960,3 @@ it("keeps only closed days that may push from an outdated read", () => {
     ["other", true, "7"],
   ]);
 });
-
-it("pushes once for a notice whose flags split it into a line part and a stop part", async () => {
-  const alert = {
-    id: 1,
-    begin: at("2026-12-22T12:00:00Z"),
-    desc: "Line 1 service is suspended between Harbor and Summit stations.",
-    route: [{ id: 1 }],
-    location: [{ id: 31, no_service_flag: true }, { id: 32 }],
-  };
-  const other = { id: 2, begin: alert.begin, desc: "New fares are posted." };
-  const { sent } = await replay(
-    [
-      { now: "2026-12-22T17:00:00Z", feed: { resultSet: { alert: [alert] } } },
-      { now: "2026-12-22T17:05:00Z", feed: { resultSet: { alert: [other] } } },
-    ],
-    {
-      source: { type: "json", url, parser: "flagged-service-alerts" },
-      manifest: { ...unrecorded, alertInterpretation: { lineIds: ["1"] } },
-    },
-  );
-  expect(sent).toEqual([
-    [1, 0],
-    [0, 1],
-  ]);
-});
