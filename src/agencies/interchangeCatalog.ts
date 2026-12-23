@@ -13,6 +13,7 @@ import washington from "./us/wa/interchanges.jsonc";
 import california from "./us/ca/interchanges.jsonc";
 import wisconsin from "./us/wi/interchanges.jsonc";
 import illinois from "./us/il/interchanges.jsonc";
+import indiana from "./us/in/interchanges.jsonc";
 import florida from "./us/fl/interchanges.jsonc";
 import iowa from "./us/ia/interchanges.jsonc";
 import oregon from "./us/or/interchanges.jsonc";
@@ -50,6 +51,7 @@ export const interchangeCatalog: readonly {
   { regionPath: "us/ca", hubs: california },
   { regionPath: "us/wi", hubs: wisconsin },
   { regionPath: "us/il", hubs: illinois },
+  { regionPath: "us/in", hubs: indiana },
   { regionPath: "us/fl", hubs: florida },
   { regionPath: "us/ia", hubs: iowa },
   { regionPath: "us/or", hubs: oregon },
