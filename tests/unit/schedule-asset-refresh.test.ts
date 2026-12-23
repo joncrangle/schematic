@@ -95,6 +95,17 @@ const both = (end: string, extra?: Record<string, string>) => ({
   identified: feed(end, extra),
 });
 
+function manyTrips(count: number, width: number, calls: number): Uint8Array {
+  const ids = Array.from({ length: count }, (_, i) => String(i).padStart(width, "t"));
+  const times = ids.flatMap((id) =>
+    Array.from({ length: calls }, (_, i) => `${id},P,${i + 1},08:00:00,08:00:00\n`),
+  );
+  return feed("20270630", {
+    "trips.txt": `route_id,service_id,trip_id,direction_id\n${ids.map((id) => `R,S,${id},0\n`).join("")}`,
+    "stop_times.txt": `trip_id,stop_id,stop_sequence,arrival_time,departure_time\n${times.join("")}`,
+  });
+}
+
 it("reports a change only when a feed changes what gets published", async () => {
   const first = await refresh(both("20261220"));
   expect(first.agencies.map((a) => [a.agencyId, a.changed])).toEqual([
@@ -315,3 +326,28 @@ describe("station data", () => {
     expect(record).toHaveBeenCalledOnce();
   });
 });
+
+it.each([["more assets than one refresh may read", manyTrips(9000, 800, 1), "read budget"]])(
+  "holds back an agency with %s and publishes the rest",
+  async (_, oversized, expected) => {
+    await refresh(both("20261220"));
+    const before = committed("timetabled");
+
+    const result = await refresh({ timetabled: oversized, identified: manyTrips(2, 4, 1) });
+
+    expect(committed("timetabled")).toEqual(before);
+    expect(result.agencies.map((a) => [a.agencyId, a.changed])).toEqual([
+      ["identified", ["alert identities"]],
+      ["timetabled", []],
+    ]);
+    expect(refreshExitCode(result)).toBe(HELD_BACK_EXIT);
+    const summary = formatRefreshSummary(result).join("\n");
+    const [, held] = summary.split("held back");
+    expect(held).toContain("timetabled: ");
+    expect(held).toContain(expected);
+    expect(held).toContain("calendar ends 2026-12-20");
+    expect(held).not.toContain("identified");
+    // The oversized feeds are megabytes, which takes a loaded runner past the default timeout.
+  },
+  30_000,
+);

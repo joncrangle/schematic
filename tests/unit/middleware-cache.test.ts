@@ -133,6 +133,38 @@ describe("middleware edge-cache guards", () => {
     expect(response.headers.get("Allow")).toBe("GET, HEAD");
     expect(response.headers.get("Cache-Control")).toBeNull();
   });
+
+  it.each(apiPaths)(
+    "passes $path through with its split policy untouched",
+    async ({ path, marker }) => {
+      const { response } = await dispatch(`https://x.test${path}`);
+
+      expect(response.status).toBe(200);
+      expect(response.headers.get("Cache-Control")).toBe("public, max-age=0");
+      expect(response.headers.get("cloudflare-cdn-cache-control")).toMatch(/^public, /);
+      expect(((await response.json()) as { path: string }).path).toBe(marker);
+    },
+  );
+
+  it.each(["/api/snapshot/%E0%A4%A"])(
+    "returns 400 for malformed path encoding in %s",
+    async (path) => {
+      const { response } = await dispatch(`https://x.test${path}`);
+
+      expect(response.status).toBe(400);
+      expect(response.headers.get("Cache-Control")).toBe("no-store");
+    },
+  );
+
+  it("leaves non-GET fall-through responses alone", async () => {
+    const { response } = await dispatch(
+      "https://x.test/_server",
+      { method: "POST" },
+      async () => new Response("ok", { status: 200 }),
+    );
+
+    expect(response.headers.get("Cache-Control")).toBeNull();
+  });
 });
 
 describe("middleware request guard", () => {
@@ -160,5 +192,19 @@ describe("middleware request guard", () => {
     expect(response.headers.get("Cache-Control")).toBe("no-store");
     expect(limit).toHaveBeenCalledWith({ key: "203.0.113.9" });
     expect(terminal).not.toHaveBeenCalled();
+  });
+
+  it("admits the request when the limiter check itself fails", async () => {
+    (globalThis as { env?: unknown }).env = {
+      [REQUEST_RATE_LIMIT_BINDING_NAME]: {
+        limit: async () => {
+          throw new Error("limiter offline");
+        },
+      },
+    };
+
+    const { response } = await dispatch("https://x.test/", undefined, () => new Response("ok"));
+
+    expect(await response.text()).toBe("ok");
   });
 });

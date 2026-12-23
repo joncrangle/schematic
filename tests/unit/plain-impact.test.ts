@@ -145,6 +145,7 @@ describe("a notice that may be lost service", () => {
   it.each([
     ["No trains Sunday", "New fares start January 1."],
     ["New fares start January 1", "https://elm.example.com/fares"],
+    ["Fares", "New fares start January 1. Drivers walk off the job Sunday."],
   ])("stays severe: %s / %s", async (title, text) => {
     expect(await rate(title, text)).toBe("severe suspension");
   });
@@ -171,4 +172,12 @@ it("keeps a stated closed day severe on its day", async () => {
     interpret("UNKNOWN_EFFECT", "Holiday schedule", text, { now, config });
   expect(await on("2026-12-24T17:00:00Z")).toEqual(["degraded"]);
   expect(await on("2026-12-25T17:00:00Z")).toEqual(["severe"]);
+});
+
+describe("a notice that plainly states a delay or a changed schedule", () => {
+  it("reads a detour that loses nothing as a detour", async () => {
+    expect(await rate("Route 5 detour", "Route 5 will detour via Vine Street.")).toBe(
+      "degraded detour",
+    );
+  });
 });

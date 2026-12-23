@@ -259,4 +259,28 @@ describe.skipIf(!DatabaseSync)("an all-clear under a tight Workers query budget"
     expect(afterEnd).toEqual(afterAlert.map(() => "r9 all-clear"));
     expect(open).toEqual([]);
   });
+
+  it.each([14])(
+    "never costs another agency's current alert a send at a budget of %i",
+    async (limit) => {
+      const r8 = rider("r8", "fr-CA", [
+        { agencyId: "alpha", lineId: "L2" },
+        { agencyId: "beta", lineId: "L3" },
+      ]);
+      const r9 = rider("r9", "en-CA", [
+        { agencyId: "alpha", lineId: "L1" },
+        { agencyId: "beta", lineId: "L3" },
+      ]);
+      const beta = [notice("B1", "L3")];
+      const withOwed = await replay(limit, [r8, r9], beta);
+      const without = await replay(limit, [r8, r9], beta, false);
+      const alerts = (sent: readonly string[]) => sent.filter((push) => push.endsWith(" alert"));
+
+      // The all-clear is held a query's worth of capacity, which a current alert may borrow: beta's
+      // current alert goes to as many riders as when no all-clear is owed.
+      expect(alerts(withOwed.afterEnd).length).toBeGreaterThanOrEqual(
+        alerts(without.afterEnd).length,
+      );
+    },
+  );
 });

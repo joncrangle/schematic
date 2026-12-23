@@ -125,6 +125,32 @@ it("sums today's D1 row writes across every database", async () => {
 it.each([
   ["errors beside partial data", 200, { ...groups(5), errors: [{ message: "partial" }] }],
   ["an account-wide zero", 200, groups(0, 0)],
+  ["a failed request", 403, groups(5)],
+  ["no account data", 200, { data: { viewer: { accounts: [] } }, errors: null }],
 ])("refuses to report D1 usage from %s", async (_case, status, body) => {
   await expect(readUsage(usage(status, body))).rejects.toThrow(/D1 usage/);
+});
+
+it("rejects an unbudgeted index build over an existing remote table", async () => {
+  const runner = vi.fn(async (args: readonly string[]) =>
+    JSON.stringify([
+      {
+        success: true,
+        results: args[args.indexOf("--command") + 1].includes("type = 'table'")
+          ? [{ name: "stops" }]
+          : [],
+      },
+    ]),
+  );
+  const store = createRemoteSeedSyncStore({
+    bindingName: "DB_TRANSIT",
+    schema: SURFACE_SCHEMA_STATEMENTS,
+    commandRunner: runner,
+  });
+  await expect(
+    store.commit([
+      { sql: "INSERT INTO stops (agency_id, id) VALUES (?, ?)", values: ["sample", "a"] },
+    ]),
+  ).rejects.toThrow(/Budget this index migration separately/);
+  expect(runner.mock.calls.some(([args]) => args.includes("--file"))).toBe(false);
 });

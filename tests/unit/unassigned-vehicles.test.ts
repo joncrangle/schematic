@@ -168,27 +168,38 @@ it("derives no departure from a vehicle with no route", async () => {
   expect(await arrivals([vehicle("bus")])).toEqual([]);
 });
 
-it.each([{ scope: { includedRouteIds: ["10"] }, expected: ["lost"] }])(
-  "serves a route-less vehicle only when the feed is this operator's: $scope",
-  async (entry) => {
-    const provider = makeTestProvider({ staticTopology: { source: "seed", ...entry.scope } });
-    const source = provider.createRealtimeSource!({
-      fetch: async () =>
-        new Response(concatBuffers(encodeFeedHeader(NOW_SECONDS), vehicle("lost")).slice().buffer),
-      now: () => Date.now(),
-      getRoutesForTrips: () => Effect.succeed(new Map()),
-    });
-    const snapshot = await Effect.runPromise(
-      source.fetchRealtime(
-        { agencyId: "sample", generatedAt: 0, routes: [] },
-        { vehiclesOnly: true },
-      ),
-    );
-    expect(ids(snapshot.vehicles)).toEqual(entry.expected);
-  },
-);
+it.each([
+  { scope: { includedRouteIds: ["10"] }, expected: ["lost"] },
+  { scope: { sourceAgencyIds: ["1"] }, expected: [] },
+])("serves a route-less vehicle only when the feed is this operator's: $scope", async (entry) => {
+  const provider = makeTestProvider({ staticTopology: { source: "seed", ...entry.scope } });
+  const source = provider.createRealtimeSource!({
+    fetch: async () =>
+      new Response(concatBuffers(encodeFeedHeader(NOW_SECONDS), vehicle("lost")).slice().buffer),
+    now: () => Date.now(),
+    getRoutesForTrips: () => Effect.succeed(new Map()),
+  });
+  const snapshot = await Effect.runPromise(
+    source.fetchRealtime(
+      { agencyId: "sample", generatedAt: 0, routes: [] },
+      { vehiclesOnly: true },
+    ),
+  );
+  expect(ids(snapshot.vehicles)).toEqual(entry.expected);
+});
 
 it("lets no route-less vehicle vouch for a trip's departures", () => {
   const { vehiclePositions } = decodeGtfsRealtimeSync(vehicle("lost", { tripId: "unseeded" }));
   expect(trackedTripIds(vehiclePositions, Date.now(), 60_000)).toEqual(new Set());
+});
+
+it("keeps a bus on its line when a route-less fix repeats its trip", () => {
+  const { vehiclePositions } = decodeGtfsRealtimeSync(
+    concatBuffers(
+      vehicle("a-lost", { tripId: "t" }),
+      vehicle("z-routed", { tripId: "t", routeId: "10" }),
+    ),
+    { duplicateVehicleFixes: "collapse-by-trip" },
+  );
+  expect(ids(vehiclePositions)).toEqual(["z-routed"]);
 });

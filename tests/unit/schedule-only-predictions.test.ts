@@ -491,6 +491,9 @@ describe("a failed vehicle read on station boards", () => {
     vi.unstubAllGlobals();
   });
 
+  const changeTracked = (change: Partial<Call>) =>
+    CALLS.map((call) => (call.trip === "tracked" ? { ...call, ...change } : call));
+
   it("writes the edge cache 0 times when the vehicle feed is unavailable", async () => {
     const put = vi.fn(async () => undefined);
     vi.stubGlobal("caches", { default: { match: async () => undefined, put } });
@@ -526,4 +529,18 @@ describe("a failed vehicle read on station boards", () => {
     );
     expect(result.times).toEqual([NOW + 150_000, NOW + 960_000]);
   });
+
+  it.each([
+    { change: "cancels the trip", outage: { calls: changeTracked({ withdrawn: "canceled" }) } },
+    { change: "deletes the trip", outage: { calls: changeTracked({ withdrawn: "deleted" }) } },
+    { change: "skips the call", outage: { calls: changeTracked({ skipped: true }) } },
+    { change: "has an alert cancelling the trip", outage: { alertCancelled: ["tracked"] } },
+  ] satisfies readonly { change: string; outage: Scenario }[])(
+    "does not restore a departure once the current read $change",
+    async ({ outage }) => {
+      const result = await readThroughOutage(outage);
+      expect(result.trips).not.toContain("tracked");
+      expect(result.trips).toContain("late");
+    },
+  );
 });

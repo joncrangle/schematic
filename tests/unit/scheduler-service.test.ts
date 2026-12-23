@@ -116,6 +116,7 @@ import {
   runEvaluationCycle,
   type ScheduledEventContext,
 } from "~/services/notifications/ProductionScheduler";
+import { createFakeConditionalCache } from "../helpers/fake-conditional-cache";
 
 const vapidVarNames = ["VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "VAPID_SUBJECT"] as const;
 const restoreEnvChannels = captureServerEnvChannels(vapidVarNames);
@@ -496,6 +497,38 @@ describe("evaluation cycle source cadence", () => {
       vi.unstubAllGlobals();
       await resetSchedulerForTests();
     }
+  });
+
+  it("bounds real scheduled polling across cache and HTTP operations", async () => {
+    const fake = createFakeConditionalCache();
+    for (let index = 0; index < 24; index += 1) {
+      dangerouslyRegisterProvider(
+        makeTestProvider({
+          id: `budget-${index}`,
+          alerts: [
+            {
+              type: "json",
+              parser: "generic-alert-feed",
+              url: `https://example.test/budget-${index}`,
+            },
+          ],
+        }),
+      );
+    }
+    notificationReads.subscriptions.mockResolvedValue([
+      scheduledSubscriber(Array.from({ length: 24 }, (_, index) => `budget-${index}`)),
+    ]);
+    clearServerEnvChannels(vapidVarNames);
+    setGlobalEnvChannel({ VAPID_PUBLIC_KEY: "pk-budget", VAPID_PRIVATE_KEY: "sk-budget" });
+    vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
+    vi.stubGlobal("caches", { default: fake.cache });
+    const fetchImpl = vi.fn(async () => new Response("[]"));
+    vi.stubGlobal("fetch", fetchImpl);
+    const { ctx, promises } = scheduledContext();
+    handleScheduledEvent({ cron: ALERT_EVALUATION_CRON, scheduledTime: SCHEDULED_TIME }, {}, ctx);
+    await Promise.all(promises);
+    expect(fetchImpl.mock.calls.length + fake.operations().length).toBe(49);
+    expect(fetchImpl.mock.calls.length).toBeLessThan(24);
   });
 });
 
@@ -886,5 +919,14 @@ describe("Workers recipients holding only an earlier target's debt", () => {
     const result = await tick(options);
 
     expect(result.debt).toBe("cleared_silent");
+  });
+
+  it("starts with a different recipient of a debt on the next tick", async () => {
+    const at = Math.floor(Date.now() / SLOW_ALERT_TICK_MS) * SLOW_ALERT_TICK_MS + 2 * 60_000;
+    const first = await tick({ debtRiders: 2, at });
+    vi.restoreAllMocks();
+    const next = await tick({ debtRiders: 2, at: at + 60_000 });
+
+    expect(next.debtEvaluations.at(-1)).toEqual([...first.debtEvaluations.at(-1)!].reverse());
   });
 });

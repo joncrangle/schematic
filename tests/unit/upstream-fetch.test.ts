@@ -106,4 +106,43 @@ describe("createUpstreamFetch", () => {
     const response = await fetchUpstream("http://192.0.2.10/feed", { redirect: "follow" });
     expect([response.status, calls]).toEqual([200, 2]);
   });
+
+  it("sends a GET over a socket to a bare IPv4 HTTP host", async () => {
+    const socket = socketReplying(["HTTP/1.1 200 OK\r\nContent-Length: 4\r\n\r\nfeed"]);
+    const response = await socket.fetchUpstream("http://192.0.2.10:8080/rt/trips?x=1", {
+      headers: { Accept: "application/x-protobuf" },
+    });
+    expect(response.status).toBe(200);
+    expect(await response.text()).toBe("feed");
+    expect(socket.connect).toHaveBeenCalledWith({ hostname: "192.0.2.10", port: 8080 });
+    expect(socket.sent()).toMatch(/^GET \/rt\/trips\?x=1 HTTP\/1\.1\r\n/u);
+    expect(socket.sent()).toContain("host: 192.0.2.10:8080\r\n");
+    expect(socket.sent()).toContain("accept: application/x-protobuf\r\n");
+    expect(socket.platformFetch).not.toHaveBeenCalled();
+    expect(socket.close).toHaveBeenCalled();
+  });
+
+  it.each([
+    [
+      "an unterminated chunked body",
+      ["HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n4\r\nfeed\r\n"],
+    ],
+    ["a body over the size cap", ["HTTP/1.1 200 OK\r\nContent-Length: 999999999\r\n\r\n"]],
+  ])("fails on %s instead of returning partial bytes", async (_case, chunks) => {
+    const socket = socketReplying(chunks);
+    await expect(socket.fetchUpstream("http://192.0.2.10/feed")).rejects.toThrow(
+      "over a Workers TCP socket",
+    );
+    expect(socket.close).toHaveBeenCalled();
+  });
+
+  it("closes the socket and rejects with the abort reason", async () => {
+    const socket = socketReplying([], { hang: true });
+    const controller = new AbortController();
+    const pending = socket.fetchUpstream("http://192.0.2.10/feed", { signal: controller.signal });
+    await vi.waitFor(() => expect(socket.connect).toHaveBeenCalled());
+    controller.abort(new Error("caller gave up"));
+    await expect(pending).rejects.toThrow("caller gave up");
+    expect(socket.close).toHaveBeenCalled();
+  });
 });

@@ -215,4 +215,31 @@ describe("trips-only sends on a self-hosted scheduler", () => {
 
     await vi.waitFor(() => expect(f.sent).toEqual(["earlier", "later", "clear earlier"]));
   });
+
+  it.each([{ outage: 15, listed: 10 }])(
+    "deliver a closure listed $listed minutes after $outage minutes without an answer",
+    async ({ outage, listed }) => {
+      const f = await selfHosted(1);
+      const trips = notice("trips", "trip");
+      f.outage(true);
+      for (let minute = 0; minute < outage; minute += 1) {
+        await f.tick(minute, [trips]);
+        await f.settle(5);
+      }
+      // One trips-only attempt every other minute, however long it lasts.
+      expect(f.sent).toHaveLength(Math.ceil(outage / 2));
+      f.outage(false);
+      f.sent.length = 0;
+
+      const delivered: number[] = [];
+      for (let minute = outage; minute < outage + listed; minute += 1) {
+        await f.tick(minute, [trips, notice("closure", "line")]);
+        await f.settle(5);
+        if (f.sent.includes("closure")) delivered.push(minute);
+      }
+
+      expect(delivered[0]).toBe(outage);
+      expect(f.sent.filter((push) => push === "closure")).toHaveLength(1);
+    },
+  );
 });

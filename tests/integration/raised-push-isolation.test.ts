@@ -284,5 +284,19 @@ describe.skipIf(!DatabaseSync)(
       expect(sends[2]).toEqual(["lines clear line 2"]);
       expect(sends[3]).toEqual([]);
     });
+
+    it("lets a rule-raised notice end while a trips-only one stays, and then it", async () => {
+      // The trips-only row still stands, which neither holds the all-clear nor takes its turn.
+      const { sends } = await run([
+        [trips("trips", "2"), raised("raise", "2")],
+        [trips("trips", "2")],
+        [],
+        [],
+      ]);
+
+      expect(sends[1]).toEqual(["lines clear line 2"]);
+      expect(sends[2]).toEqual(["lines clear line 2"]);
+      expect(sends[3]).toEqual([]);
+    });
   },
 );

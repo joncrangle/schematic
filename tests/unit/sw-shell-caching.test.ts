@@ -1,6 +1,7 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { createSetLocaleMessage } from "~/domain/localeWorkerMessage";
 import { frWorkerMessages } from "~/domain/workerMessages/fr";
+import { enWorkerMessages } from "~/domain/workerMessages/en";
 
 /**
  * PWA service worker shell caching (src/sw.ts).
@@ -200,6 +201,7 @@ describe("service worker shell caching", () => {
   it.each([
     ["a non-HTML root response", "https://status.ttc.example/", "application/json"],
     ["another origin's root", "https://elsewhere.example/", "text/html"],
+    ["an HTML page other than the root", "https://status.ttc.example/other", "text/html"],
   ])("keeps the cached shell when a navigation loads %s", async (_label, url, contentType) => {
     const cache = await cachesStore.open(SHELL_CACHE);
     await cache.put("/", new Response("cached shell"));
@@ -344,6 +346,46 @@ describe("service worker shell caching", () => {
     expect(cachesStore.stores.has(LOCALE_CACHE)).toBe(false);
     expect(matchAll).not.toHaveBeenCalled();
   });
+
+  it("bypasses interception for non-GET requests and local development traffic", () => {
+    expect(
+      dispatchFetch({ url: "https://status.ttc.example/api/status", method: "POST" }),
+    ).toBeUndefined();
+
+    expect(
+      dispatchFetch({ url: "http://localhost:3000/assets/app.js", method: "GET" }),
+    ).toBeUndefined();
+
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("retains its catalog when a message is invalid, oversized, or from an uncontrolled client", async () => {
+    await dispatchMessage(createSetLocaleMessage("fr-CA", frWorkerMessages, "ltr", 1));
+    await dispatchMessage({
+      type: "SET_LOCALE",
+      locale: "en-CA",
+      direction: "ltr",
+      messages: { ...enWorkerMessages, offlineHeading: "x".repeat(4097) },
+    });
+    await dispatchMessage({ type: "SET_LOCALE", locale: "en-CA", direction: "ltr", messages: {} });
+    await dispatchMessage({
+      ...createSetLocaleMessage("en-CA", enWorkerMessages, "ltr", Number.MAX_SAFE_INTEGER + 1),
+    });
+    await dispatchMessage({ ...createSetLocaleMessage("en-CA", enWorkerMessages, "ltr", 1.5) });
+    await dispatchMessage({
+      ...createSetLocaleMessage("en-CA", enWorkerMessages, "ltr", 2, Number.MAX_SAFE_INTEGER + 1),
+    });
+    await dispatchMessage({ ...createSetLocaleMessage("en-CA", enWorkerMessages, "ltr", 2, 1.5) });
+    matchAll.mockResolvedValue([]);
+    await dispatchMessage(createSetLocaleMessage("en-CA", enWorkerMessages, "ltr", 2));
+    fetchMock.mockRejectedValue(new TypeError("network down"));
+    const response = await dispatchFetch({
+      url: fakeSelf.location.origin + "/api/alerts",
+      method: "GET",
+    })!;
+    expect(response.headers.get("Content-Language")).toBe("fr-CA");
+    await expect(response.json()).resolves.toMatchObject({ error: "Hors ligne" });
+  });
 });
 
 function dispatchPush(data?: { json: () => unknown; text: () => string }): Promise<unknown> {
@@ -421,6 +463,36 @@ describe("service worker push-unreadable heal signal", () => {
       expect.objectContaining({ body: "Une perturbation majeure affecte votre trajet." }),
     );
   });
+
+  it("uses the English unreadable-payload fallback when the raw body cannot be read", async () => {
+    await dispatchMessage(createSetLocaleMessage("fr-CA", frWorkerMessages, "ltr", 1));
+    await dispatchPush({
+      json: () => {
+        throw new Error("undecryptable");
+      },
+      text: () => {
+        throw new Error("body unavailable");
+      },
+    });
+
+    expect(showNotification).toHaveBeenCalledWith(
+      "🚨 Transit Status",
+      expect.objectContaining({ body: "A transit alert was received." }),
+    );
+  });
+
+  it("still shows the fallback notification when the client broadcast fails", async () => {
+    matchAll.mockRejectedValue(new Error("clients unavailable"));
+
+    const handled = dispatchPush(undefined);
+    await handled;
+
+    expect(showNotification).toHaveBeenCalledOnce();
+    expect(showNotification).toHaveBeenCalledWith(
+      "🚨 Transit Status",
+      expect.objectContaining({ tag: "transit-push-no-data" }),
+    );
+  });
 });
 
 describe("service worker notification clicks", () => {
@@ -434,5 +506,14 @@ describe("service worker notification clicks", () => {
 
     expect(openWindow).toHaveBeenCalledWith("/alerts");
     expect(client.focus).not.toHaveBeenCalled();
+  });
+
+  it("opens a new window when no existing same-origin client is available", async () => {
+    matchAll.mockResolvedValue([]);
+    openWindow.mockResolvedValue(null);
+
+    await dispatchNotificationClick({ url: "/" });
+
+    expect(openWindow).toHaveBeenCalledWith("/");
   });
 });

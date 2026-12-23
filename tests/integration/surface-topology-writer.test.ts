@@ -328,4 +328,121 @@ describe.skipIf(!DatabaseSync)("SurfaceTopologyWriter", () => {
       .first<{ count: number }>();
     expect(routes?.count).toBe(0);
   });
+
+  it("returns unchanged without a topology batch for equivalent fetched topology", async () => {
+    const db = await createNodeSqliteBinding(makeTempDbPath(), DatabaseSync!);
+    const seedWriter = makeSurfaceTopologyWriter({ agencyId: "ttc", db });
+    await Effect.runPromise(
+      seedWriter.reconcileRoute({
+        routeId: ROUTE.id,
+        detailsByDirection: new Map([[DETAILS.shape.directionId, DETAILS]]),
+        allStops: STOPS,
+      }),
+    );
+
+    let batchCount = 0;
+    const countedDb: D1DatabaseBinding = {
+      prepare: (query) => db.prepare(query),
+      exec: (query) => db.exec(query),
+      batch: async (statements) => {
+        batchCount++;
+        return db.batch(statements);
+      },
+    };
+
+    const outcome = await Effect.runPromise(
+      makeSurfaceTopologyWriter({ agencyId: "ttc", db: countedDb }).reconcileRoute({
+        routeId: ROUTE.id,
+        detailsByDirection: new Map([[DETAILS.shape.directionId, DETAILS]]),
+        allStops: STOPS,
+      }),
+    );
+
+    expect(outcome).toEqual({ outcome: "unchanged", routeId: ROUTE.id });
+    expect(batchCount).toBe(0);
+  });
+
+  it("removes legacy duplicate shape rows while preserving the canonical row", async () => {
+    const db = await createNodeSqliteBinding(makeTempDbPath(), DatabaseSync!);
+    await reconcile(db, fetched(ROUTE.id, new Map([[0, DETAILS]]), STOPS));
+    await db
+      .prepare(
+        "INSERT INTO route_shapes (agency_id, id, route_id, direction_id, headsign, polyline, min_lat, max_lat, min_lon, max_lon, point_count, direction_label) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      )
+      .bind(
+        "ttc",
+        "501_0_live",
+        ROUTE.id,
+        0,
+        "Stale live shape",
+        "stale-polyline",
+        43.6,
+        43.8,
+        -79.5,
+        -79.3,
+        2,
+        "Eastbound",
+      )
+      .run();
+
+    await reconcile(db, fetched(ROUTE.id, new Map([[0, DETAILS]]), STOPS));
+
+    const rows = await db
+      .prepare(
+        "SELECT id FROM route_shapes WHERE agency_id = ? AND route_id = ? AND direction_id = ?",
+      )
+      .bind("ttc", ROUTE.id, 0)
+      .all<{ id: string }>();
+    expect(rows.results.map((row) => row.id)).toEqual(["501_0_canonical"]);
+  });
+
+  it.each([
+    {
+      name: "a nonblank route id mismatch",
+      value: fetched("different", new Map([[0, DETAILS]]), STOPS),
+    },
+    {
+      name: "a direction map key mismatch",
+      value: fetched(ROUTE.id, new Map([[1, DETAILS]]), STOPS),
+    },
+    {
+      name: "inconsistent route facts",
+      value: fetched(
+        ROUTE.id,
+        new Map([
+          [0, DETAILS],
+          [1, details(1, "West — 501 Queen to Long Branch", STOPS, { ...ROUTE, color: "#000000" })],
+        ]),
+        STOPS,
+      ),
+    },
+    {
+      name: "a directional stop absent from the union",
+      value: fetched(ROUTE.id, new Map([[0, DETAILS]]), []),
+    },
+    {
+      name: "conflicting duplicate stop facts",
+      value: fetched(ROUTE.id, new Map([[0, DETAILS]]), [
+        { ...STOPS[0]!, name: "Other stop" },
+        STOPS[0]!,
+      ]),
+    },
+  ])("rejects $name before mutation", async ({ value }) => {
+    const db = await createNodeSqliteBinding(makeTempDbPath(), DatabaseSync!);
+    await db.exec(
+      "CREATE TABLE routes (agency_id TEXT NOT NULL, id TEXT NOT NULL, short_name TEXT NOT NULL, long_name TEXT NOT NULL, route_type INTEGER NOT NULL, color TEXT NOT NULL, text_color TEXT NOT NULL, PRIMARY KEY (agency_id, id))",
+    );
+    const counted = countedBinding(db);
+
+    await expect(reconcile(counted.db, value)).rejects.toMatchObject({
+      agencyId: "ttc",
+      phase: "validation",
+    });
+    expect(counted.getBatchCount()).toBe(0);
+    const rows = await db
+      .prepare("SELECT COUNT(*) AS count FROM routes WHERE agency_id = ?")
+      .bind("ttc")
+      .first<{ count: number }>();
+    expect(rows?.count).toBe(0);
+  });
 });

@@ -122,6 +122,31 @@ describe("TestPushService", () => {
 
     await Effect.runPromise(program);
   });
+
+  it("prunes subscriptions whose push service responds 404/410", async () => {
+    const layer = buildTestHarness(async () => ({
+      success: false,
+      statusCode: 410,
+      expired: true,
+      error: "Gone",
+    }));
+
+    const program = Effect.gen(function* () {
+      const repo = yield* SubscriptionRepository;
+      const testPush = yield* TestPushService;
+
+      yield* repo.upsertSubscription(makeSub({ id: "sub_dead" }));
+      expect((yield* repo.getActiveSubscriptions()).length).toBe(1);
+
+      const summary = yield* testPush.sendTestPush(buildTestPayload());
+
+      expect(summary.expiredSubscriptionsPruned).toBe(1);
+      expect(summary.sent).toBe(0);
+      expect((yield* repo.getActiveSubscriptions()).length).toBe(0);
+    }).pipe(Effect.provide(layer));
+
+    await Effect.runPromise(program);
+  });
 });
 
 describe("triggerTestPush handler logic", () => {

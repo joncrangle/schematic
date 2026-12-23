@@ -266,6 +266,25 @@ describe("Client Push Subscription Helpers & Lifecycle", () => {
       expect(serviceWorker.removeEventListener).toHaveBeenCalledWith("message", registeredHandler);
       vi.unstubAllGlobals();
     });
+
+    it("skips healing when the last attempt was less than six hours ago", async () => {
+      stubPushGlobalsGranted();
+      const oneHourAgo = String(Date.now() - 60 * 60 * 1000);
+      localStorage.setItem(HEAL_TIMESTAMP_STORAGE_KEY, oneHourAgo);
+      localStorage.setItem(STORED_VAPID_KEY_STORAGE_KEY, SERVER_KEY_A);
+      getVapidKeyMock.mockResolvedValue({ configured: true, publicKey: SERVER_KEY_B });
+      const sub = makeFakeSubscription();
+      setupServiceWorkerWorld({ subscription: sub });
+
+      const status = await checkAndHealPushSubscription(makePrefs());
+
+      expect(status).toBe("rate-limited");
+      expect(sub.unsubscribe).not.toHaveBeenCalled();
+      expect(syncMock).not.toHaveBeenCalled();
+      // A skipped check does not refresh the stamp.
+      expect(localStorage.getItem(HEAL_TIMESTAMP_STORAGE_KEY)).toBe(oneHourAgo);
+      vi.unstubAllGlobals();
+    });
   });
 });
 

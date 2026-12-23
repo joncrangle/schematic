@@ -460,4 +460,12 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
       }),
     ).toThrow(/passio_boards/);
   });
+
+  it.each([{ name: "hides the stop behind a stacked call", positions: [2, 3], kept: 0 }])(
+    "$name",
+    async ({ positions, kept }) => {
+      const read = await readMarket(stackBoard(positions));
+      expect([read.arrivals.length, read.partial]).toEqual([kept, undefined]);
+    },
+  );
 });

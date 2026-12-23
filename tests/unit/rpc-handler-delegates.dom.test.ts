@@ -129,6 +129,12 @@ describe("Nearby RPC input", () => {
       parseNearbyRpcInput({ agencyId: "sample", lat: 43.65, lon: -79.38, radius: 9999 }).radius,
     ).toBe(1500);
   });
+
+  it.each(["abc"])("rejects non-finite radius %p", (radius) => {
+    expect(() =>
+      parseNearbyRpcInput({ agencyId: "sample", lat: 43.65, lon: -79.38, radius }),
+    ).toThrow(/Invalid proximity radius/);
+  });
 });
 
 describe("createSwrFeedCache onRefreshFailure policies", () => {

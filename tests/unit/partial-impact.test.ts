@@ -105,6 +105,7 @@ describe("a loss limited to named places or part of the day", () => {
       "The schedule will change on January 10. If there is not a reserved spot, park in the Fee area and you will not be cited.",
     ],
     ["Expect delays at Orchard Station and Elmwood."],
+    ["Expect delays at Orchard Station. Expect delays on the Blue Line."],
   ])("is a disruption of the network: %s", async (body) => {
     expect(await show("Service advisory", [body])).toBe("degraded network");
   });
@@ -138,8 +139,25 @@ describe("a notice that may lose more than it names", () => {
     ["Expect delays. Trains run every 4 hours."],
     ["Sunday service between Orchard and Quarry Hill."],
     [`${ADDED}<br>Trains will not be served.`],
+    [`${HOLIDAY} There will be no service on New Year's Day.`],
+    ["Orchard Station is closed. Regular service will continue at Vine Street."],
+    ["Elm Area Transit is closed."],
   ])("stays severe everywhere: %s", async (body) => {
     expect(await show("Service advisory", [body])).toBe("severe network");
+  });
+
+  it("reads every item an article is split into", async () => {
+    const title = "Holiday schedule";
+    // This publisher's text keeps its escaped spaces.
+    const added = `${ADDED}&amp;nbsp;&amp;nbsp;HBR and Orchard stations will NOT be served.&amp;nbsp;`;
+    expect(await show(title, [HOLIDAY, added])).toBe("degraded network");
+    // The next item is no part of the added hours.
+    expect(await show(title, [HOLIDAY, added, "Orchard will not be served."])).toBe(
+      "severe network",
+    );
+    expect(await show(title, [HOLIDAY, added, "Trains will not run on Friday."])).toBe(
+      "severe network",
+    );
   });
 });
 

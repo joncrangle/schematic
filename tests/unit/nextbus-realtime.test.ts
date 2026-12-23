@@ -49,15 +49,15 @@ const options = (
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
 
 describe("NextBus public realtime", () => {
-  it.each([{ includeArrivals: false, includeVehicles: true }])(
-    "surfaces a total outage for %j",
-    async (include) => {
-      const fetch = vi.fn(async () => json({}, 503));
-      await expect(
-        Effect.runPromise(fetchNextBusRealtime(options(fetch, include))),
-      ).rejects.toThrow(/HTTP 503/);
-    },
-  );
+  it.each([
+    { includeArrivals: false, includeVehicles: true },
+    { includeArrivals: true, includeVehicles: false },
+  ])("surfaces a total outage for %j", async (include) => {
+    const fetch = vi.fn(async () => json({}, 503));
+    await expect(Effect.runPromise(fetchNextBusRealtime(options(fetch, include)))).rejects.toThrow(
+      /HTTP 503/,
+    );
+  });
 
   it("keeps successful per-stop arrivals when another stop fails", async () => {
     const fetch = vi.fn(async (input: string | URL | Request) =>

@@ -9,6 +9,10 @@ import { cleanup, render } from "@solidjs/testing-library";
 import { STORAGE_KEY_COORDS, type Coordinates } from "../../src/domain/location/locationLadder";
 import { installMemoryLocalStorage } from "../helpers/local-storage";
 import { loadHook, withMount } from "../helpers/geolocation-harness";
+// Loaded here, not in a test, so a slow machine cannot time the case out.
+import App from "~/AppRoot";
+import { getLocationLadder } from "~/hooks/useGeolocation";
+import { SPOOF_STORAGE_KEY } from "~/lib/location-source";
 
 // Spoof operations (persisted restore included) are gated behind
 // isDevServer(); pin the dev build so the root-route wiring tests below
@@ -17,15 +21,6 @@ const mocks = vi.hoisted(() => ({ isDevBuild: true }));
 vi.mock("~/lib/devFlags", () => ({ isDevServer: () => mocks.isDevBuild }));
 
 const KEY_COORDS = STORAGE_KEY_COORDS;
-
-/**
- * Resolves the location ladder from the CURRENT module registry. Suites that
- * vi.resetModules() produce a fresh singleton, so reads must never bind to a
- * stale first import.
- */
-async function ladderNow() {
-  return (await import("../../src/hooks/useGeolocation")).getLocationLadder();
-}
 
 function seedCoords(timestampMs: number): void {
   const coords: Coordinates = {
@@ -42,10 +37,9 @@ beforeEach(() => {
   installMemoryLocalStorage();
 });
 
-afterEach(async () => {
+afterEach(() => {
   cleanup();
-  (await ladderNow()).clearSpoof();
-  vi.useRealTimers();
+  getLocationLadder().clearSpoof();
 });
 
 describe("useGeolocation permission & underground state machine", () => {
@@ -102,18 +96,17 @@ describe("Root route dev-spoof restore wiring", () => {
     });
   }
 
-  async function mountRealRoot() {
-    vi.resetModules();
-    const [hookMod, appMod] = await Promise.all([
-      import("~/hooks/useGeolocation"),
-      import("~/AppRoot"),
-    ]);
-    render(() => createComponent(appMod.default, {}));
-    return hookMod;
-  }
-
-  it("the same mount without a persisted spoof never claims dev-spoof", async () => {
-    const hook = await mountRealRoot();
-    expect(hook.getLocationLadder().effectiveFix().source).not.toBe("dev-spoof");
+  it("a page load over a persisted spoof lands on dev-spoof", async () => {
+    localStorage.setItem(
+      SPOOF_STORAGE_KEY,
+      JSON.stringify({
+        latitude: 43.6455,
+        longitude: -79.3806,
+        accuracyMeters: 10,
+        appliedAt: Date.now(),
+      }),
+    );
+    render(() => createComponent(App, {}));
+    expect(getLocationLadder().effectiveFix().source).toBe("dev-spoof");
   });
 });
