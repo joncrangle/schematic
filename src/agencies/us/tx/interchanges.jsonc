@@ -53,5 +53,57 @@
         ]
       }
     ]
+  },
+  {
+    "id": "el-paso-eta-scrtd-doniphandrmcclintockdr",
+    "endpoints": [
+      {
+        "agencyId": "el-paso-eta",
+        "stationName": "Doniphan Dr & Mcclintock Dr",
+        "stationId": "doniphan-dr-and-mcclintock-dr"
+      },
+      {
+        "agencyId": "scrtd",
+        "stationName": "Doniphan & Country Club",
+        "feedStopIds": [
+          "209164"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "el-paso-eta-scrtd-franklinsts2ndst",
+    "endpoints": [
+      {
+        "agencyId": "el-paso-eta",
+        "stationName": "Franklin St. & S 2nd St.",
+        "stationId": "franklin-st-and-s-2nd-st"
+      },
+      {
+        "agencyId": "scrtd",
+        "stationName": "Franklin - La Feria",
+        "feedStopIds": [
+          "209096",
+          "209097"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "el-paso-eta-scrtd-westsidetransfercenter",
+    "endpoints": [
+      {
+        "agencyId": "el-paso-eta",
+        "stationName": "Westside Transfer Center",
+        "stationId": "westside-transfer-center-bay-a-remcon-cir-behind-walmart"
+      },
+      {
+        "agencyId": "scrtd",
+        "stationName": "Westside TC",
+        "feedStopIds": [
+          "209165"
+        ]
+      }
+    ]
   }
 ]
