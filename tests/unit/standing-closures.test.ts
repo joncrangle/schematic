@@ -359,3 +359,326 @@ describe("one holiday that leaves a route running", () => {
     expect(at25(sentence)).toMatchObject([{ id: "notice", severity: "degraded" }]);
   });
 });
+
+describe("an agency that suspends all service on listed holidays", () => {
+  const SUSPENDS =
+    "As part of a longstanding holiday tradition, Fictional Area Transit will suspend all bus service, including the Harbor Shuttle, on Thanksgiving Day (November 26), Christmas Day (December 25), and New Year\u2019s Day (January 1), to allow transit employees to spend the holiday with their families.";
+  const RESUMES = "Regular service will resume on Friday, November 27.";
+  const WASTE = [
+    "Residential garbage collection will continue on its normal schedule during the holiday season, including Thanksgiving Day, the day after Thanksgiving, Christmas Eve, Christmas Day, and New Year\u2019s Day.",
+    "The City Transfer Station will be closed to the public on the following dates:",
+    "Thanksgiving Day, November 26",
+    "Day After Thanksgiving, November 27",
+    "Christmas Eve, December 24",
+    "Christmas Day, December 25",
+    "New Year\u2019s Day, January 1",
+    "Following each holiday closure, the Transfer Station will reopen for its regular public hours:",
+    "Monday through Friday, 7:00 AM to 3:00 PM.",
+    "Saturday, 7:00 AM to 11:00 AM.",
+  ];
+  const posted = at("2026-11-09T05:00:00Z");
+  const article = (lines: readonly string[]) => ({
+    title: `${lines[0]!.slice(0, 110)}\u2026`,
+    description: lines.join("\n"),
+    startsAt: posted,
+    updatedAt: posted,
+  });
+  const whole = article([`${SUSPENDS} ${RESUMES}`, ...WASTE]);
+
+  it.each(["2026-11-26", "2026-12-25", "2027-01-01"])("closes the network on %s", (day) => {
+    expect(activeAt(`${day}T17:00:00Z`, whole)).toMatchObject([
+      { id: "notice", severity: "normal" },
+      { id: `notice#date-${day}`, kind: "suspension", severity: "severe", scope: "network" },
+    ]);
+  });
+
+  it.each([
+    "2026-11-25",
+    "2026-11-27",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-26",
+    "2026-12-31",
+    "2027-01-02",
+    // The same article, still up a year after it was posted.
+    "2027-11-25",
+    "2027-11-26",
+    "2027-12-25",
+    "2028-01-01",
+  ])("closes nothing on %s", (day) => {
+    expect(activeAt(`${day}T17:00:00Z`, whole)).toMatchObject([
+      { id: "notice", severity: "normal" },
+    ]);
+  });
+
+  const edited = (from: string, to: string) => article([SUSPENDS.replace(from, to)]);
+  it.each([
+    [
+      "no reason",
+      edited(", to allow transit employees to spend the holiday with their families", ""),
+    ],
+    ["no other service named", edited(", including the Harbor Shuttle,", "")],
+    ["abbreviated months", edited("December 25", "Dec. 25")],
+    ["a weekday beside the date", edited("(December 25)", "(Friday, December 25)")],
+    ["no commas between the days", edited("(December 25), and", "(December 25) and")],
+  ])("reads the same closure with %s", (_, notice) => {
+    expect(closuresAt("2026-12-25T17:00:00Z", notice)).toHaveLength(1);
+  });
+
+  it.each([
+    ["another agency", edited("Fictional Area", "Harbor")],
+    ["a route", edited("Fictional Area Transit", "Route 5")],
+    ["an exception", edited("including the Harbor Shuttle", "except the Harbor Shuttle")],
+    ["an exception among what stops", edited("Harbor Shuttle", "Harbor Shuttle but not Route 5")],
+    ["part of the service", edited("suspend all bus service", "suspend Saturday bus service")],
+    ["a date that isn't the holiday's", edited("December 25", "December 24")],
+    ["a weekday that doesn't fit", edited("(December 25)", "(Monday, December 25)")],
+    ["days with their hours", edited("(December 25)", "(December 25) after 6 PM")],
+    ["service on the day", article([SUSPENDS, "Route 5 will operate on Christmas Day."])],
+    ["a station closed on the day", article([SUSPENDS, ...WASTE.slice(1)])],
+    ["buses beside the garbage", article([SUSPENDS, ...WASTE, "Buses run on Christmas Day."])],
+  ])("closes nothing on Christmas for %s", (_, notice) => {
+    expect(closuresAt("2026-12-25T17:00:00Z", notice)).toEqual([]);
+  });
+
+  it("closes nothing for buses alone where trains run too", () => {
+    const manifest = { ...agency, modes: ["bus", "rail"] } as Partial<AgencyManifest>;
+    expect(closuresAt("2026-12-25T17:00:00Z", whole, manifest)).toEqual([]);
+  });
+
+  it.each([
+    "February 30",
+    "December 32",
+    "December 0",
+    "Dec.",
+    "December",
+    "Friday",
+    "13/45",
+    "December 25, 0000",
+    "December 25 2026 2027",
+  ])("reads past the odd date %s", (date) => {
+    expect(() => activeAt("2026-12-25T17:00:00Z", edited("December 25", date))).not.toThrow();
+  });
+});
+
+describe("a service whose riders call it the shuttle", () => {
+  const NOTICE = "The shuttle will not operate on Friday, December 25.";
+  const named = {
+    ...agency,
+    alertInterpretation: {
+      ...interpretation,
+      closureNames: ["the shuttle", "Fictional Connector Shuttle"],
+    },
+  };
+  const closed = (title: string, description: string, manifest?: Partial<AgencyManifest>) =>
+    ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01"].filter(
+      (day) => closuresAt(`${day}T17:00:00Z`, { title, description }, manifest).length > 0,
+    );
+
+  it.each([
+    ["Holiday Closure", NOTICE],
+    ["Shuttle Closure", NOTICE],
+    ["No Shuttle Service", NOTICE],
+    [NOTICE, NOTICE],
+    [
+      "Fictional Connector Shuttle Holiday Closure",
+      "Fictional Connector Shuttle will be closed Friday, December 25",
+    ],
+  ])("closes only the stated day under the title %s", (title, description) => {
+    expect(closed(title, description, named)).toEqual(["2026-12-25"]);
+  });
+
+  it("closes nothing for an agency that hasn't declared the name", () => {
+    expect(closed("Holiday Closure", NOTICE)).toEqual([]);
+  });
+
+  it.each([
+    ["Harbor Shuttle Closure", NOTICE],
+    ["Holiday Closure", "The Harbor shuttle will not operate on Friday, December 25."],
+    ["Holiday Closure", `${NOTICE} The Harbor shuttle will operate.`],
+  ])("closes nothing for one of several shuttles: %s, %s", (title, description) => {
+    expect(closed(title, description, named)).toEqual([]);
+  });
+});
+
+describe("an undated list of the holidays without service", () => {
+  const HOLIDAYS = [
+    "New Year\u2019s Day",
+    "President\u2019s Day",
+    "Memorial Day",
+    "4th of July",
+    "Labor Day",
+    "Columbus and Indigenous People\u2019s Day",
+    "Veteran\u2019s Day",
+    "Thanksgiving Day",
+    "Christmas Day",
+  ];
+  const HOURS =
+    "FAT runs Monday through Friday with modified weekend service. Please refer to the maps and schedules page for the exact hours of service on each route.";
+  const LINK = "[maps](https://example.test/routes/)";
+  /** The list under a line about the usual hours, which the title cuts short. */
+  const answer = (rows: readonly string[] = HOLIDAYS, opening = HOURS) => ({
+    title: `${opening.slice(0, 100)}\u2026`,
+    description: [
+      opening,
+      "Service is not provided on the following holidays:",
+      ...rows,
+      LINK,
+    ].join("\n"),
+  });
+  const NOTES = [
+    "In the event that any of the previous holidays fall on Saturday or Sunday, Fictional Area Transit administration office will close in observation of the holiday on a weekday. Each closure date is detailed below.",
+    "Service holidays and holiday closures will be changing in 2025. Find more details below.",
+  ];
+  /** The list whose first line is the notice's title. */
+  const titled = (
+    title = "Fictional Area Transit bus services close on the day of the following holidays:",
+    notes: readonly string[] = NOTES,
+  ) => ({ title, description: [...HOLIDAYS, ...notes, LINK].join("\n") });
+
+  it.each([
+    "2026-12-25",
+    "2027-01-01",
+    "2027-02-15",
+    "2027-05-31",
+    "2027-07-04",
+    "2027-09-06",
+    "2027-10-11",
+    "2027-11-11",
+    "2027-11-25",
+  ])("closes the network on %s, under a line or a title", (day) => {
+    for (const notice of [answer(), titled()])
+      expect(activeAt(`${day}T17:00:00Z`, notice)).toMatchObject([
+        { id: "notice", severity: "normal" },
+        { id: `notice#date-${day}`, kind: "suspension", severity: "severe", scope: "network" },
+      ]);
+  });
+
+  it.each(["2026-12-23", "2026-12-24", "2026-12-26", "2026-12-31", "2027-01-02", "2027-07-05"])(
+    "closes nothing on %s",
+    (day) => {
+      for (const notice of [answer(), titled()])
+        expect(closuresAt(`${day}T17:00:00Z`, notice)).toEqual([]);
+    },
+  );
+
+  it.each([
+    ["a holiday that isn't known", answer([...HOLIDAYS, "Founders Day"])],
+    ["a holiday listed twice", answer([...HOLIDAYS, "Christmas"])],
+    ["a row that says more", answer([...HOLIDAYS, "Christmas Eve after 6 PM"])],
+    ["an exception", answer([...HOLIDAYS, "Route 5 runs every day."])],
+    ["an opening line about one route", answer(HOLIDAYS, "Route 5 is a seasonal route.")],
+    ["another agency", titled("Harbor Transit services close on the following holidays:")],
+    ["a route", titled("Route 5 services close on the following holidays:")],
+    ["an office", titled("FAT office services close on the following holidays:")],
+    ["a change still to come", titled(undefined, [NOTES[1]!.replace("2025", "2027")])],
+    ["a title about part of the service", { ...answer(), title: "Dial-a-Ride" }],
+  ])("reads none of the list for %s", (_, notice) => {
+    expect(activeAt("2026-12-25T17:00:00Z", notice)).toMatchObject([
+      { id: "notice", severity: "degraded" },
+    ]);
+  });
+
+  it("closes nothing for buses alone where trains run too", () => {
+    const manifest = { ...agency, modes: ["bus", "rail"] } as Partial<AgencyManifest>;
+    expect(closuresAt("2026-12-25T17:00:00Z", titled(), manifest)).toEqual([]);
+  });
+});
+
+describe("two days without service on which the offices also close", () => {
+  const NOTICE =
+    "On December 25 and January 1, there is no bus service and administrative offices are closed.";
+  const closed = (description: string) =>
+    ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-02"].filter(
+      (day) => closuresAt(`${day}T17:00:00Z`, { title: "Holiday Service", description }).length > 0,
+    );
+
+  const SPANISH =
+    "El 24 y el 31 de diciembre, la hora del \u00faltimo viaje var\u00eda seg\u00fan la ruta. El 25 de diciembre y el 1 de enero no habr\u00e1 servicio de autobuses y las oficinas administrativas estar\u00e1n cerradas.";
+
+  it.each([
+    NOTICE,
+    `On December 24 and 31, last trip times vary by route. ${NOTICE}`,
+    `${NOTICE}\n${SPANISH}`,
+  ])("closes the network on those days alone: %s", (text) => {
+    expect(closed(text)).toEqual(["2026-12-25", "2027-01-01"]);
+  });
+
+  it("leaves a day unread when the Spanish copy closes another", () => {
+    expect(closed(`${NOTICE}\n${SPANISH.replace("El 25", "El 26")}`)).not.toContain("2026-12-25");
+  });
+
+  it.each([
+    NOTICE.replace("no bus service", "no Route 5 service"),
+    NOTICE.replace("no bus service", "no bus service after 6 PM"),
+    NOTICE.replace("are closed", "are closed, except for Route 5"),
+    `${NOTICE} Route 5 will run on both days.`,
+  ])("closes nothing: %s", (text) => {
+    expect(closed(text)).toEqual([]);
+  });
+});
+
+describe("a notice laid out as one part under each bare date", () => {
+  const closed = (
+    description: string,
+    title = "Holiday Schedule Change and Closures",
+    manifest?: Partial<AgencyManifest>,
+  ) =>
+    [
+      "2026-12-23",
+      "2026-12-24",
+      "2026-12-25",
+      "2026-12-26",
+      "2026-12-31",
+      "2027-01-01",
+      "2027-01-02",
+    ].filter((day) => closuresAt(`${day}T17:00:00Z`, { title, description }, manifest).length > 0);
+  const NORMAL =
+    "We will operate normally except for Route 16/16C. This route will end once the bus returns to the station at 6:51pm. Shared Ride trips for";
+  const SCHEDULE = [
+    "HOLIDAY SCHEDULE CHANGE 2026",
+    "December 24",
+    `${NORMAL} December 26 must be scheduled by 2:00pm this day.`,
+    "December 25",
+    "Offices are closed and there is no service.",
+    "December 31",
+    `${NORMAL} January 2 must be scheduled by 2:00pm this day.`,
+    "January 1",
+    "Offices are closed and there is no service",
+    "Thank you for your understanding as our staff enjoy time with their families. We hope the same for you!",
+    "The post Holiday Schedule Change and Closures appeared first on Fictional Area Transit.",
+  ].join("\n");
+
+  it("closes the days whose part has no service, and no other", () => {
+    expect(closed(SCHEDULE)).toEqual(["2026-12-25", "2027-01-01"]);
+  });
+
+  const CALENDAR = [
+    "December 24, 2026",
+    "Office Closed - Federal Holiday",
+    "December 25, 2026",
+    "Office Closed - Federal Holiday",
+    "No RIDE Service",
+    "No FAT Service",
+    "[Details](https://example.test/)",
+  ].join("\n");
+  const beside = {
+    ...agency,
+    alertInterpretation: { ...interpretation, separateServices: ["RIDE"] },
+  };
+
+  it("closes no day on which only the office does", () => {
+    expect(closed(CALENDAR, "Calendar", beside)).toEqual(["2026-12-25"]);
+  });
+
+  it.each([
+    ["the other service alone", CALENDAR.replace("No FAT Service\n", "")],
+    ["a route", CALENDAR.replace("No FAT", "No Route 5")],
+    ["service on the day", CALENDAR.replace("No RIDE Service", "Route 5 will operate")],
+    ["dates that head nothing", "December 24\nDecember 25\nThere is no service."],
+    ["one date, which may be when it was posted", "December 25, 2026\nThere is no service."],
+    ["a day that doesn't exist", CALENDAR.replace("December 25", "December 32")],
+  ])("closes nothing for %s", (_, text) => {
+    expect(closed(text, "Calendar", beside)).toEqual([]);
+  });
+});

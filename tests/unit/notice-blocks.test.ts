@@ -39,7 +39,7 @@ describe("notice blocks", () => {
         ...shared,
         ...notice,
         sourceFields: { category: notice.category ?? shared.category },
-        updatedAt: entry.now ?? now,
+        updatedAt: notice.updatedAt ?? entry.now ?? now,
       })),
     );
   });

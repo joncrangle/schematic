@@ -118,6 +118,8 @@ function compile() {
         String.raw`transit will operate on regular hours all other days except for those noted above`,
         String.raw`other transit agencies operate on their own schedules and may have modified or reduced service on holidays`,
         String.raw`routes: \(all\)`,
+        String.raw`thank you for your understanding as our staff enjoy time with their families`,
+        String.raw`we hope the same for you`,
         String.raw`due to the upcoming holidays,? we have (?:two|three|four) stats`,
         String.raw`transit holiday hours:`,
         // A standing list's own policy, which moves a day without stating which.
@@ -439,14 +441,18 @@ const LISTED_HOLIDAYS: readonly (readonly [
 ])[] = [
   [/^new year'?s(?: day)?$/iu, (year) => Date.UTC(year, 0, 1)],
   [/^(?:martin luther king(?: jr)?|mlk) day$/iu, (year) => nthWeekday(year, 0, 1, 3)],
-  [/^presidents'? day$/iu, (year) => nthWeekday(year, 1, 1, 3)],
+  [/^president(?:s'?|'s) day$/iu, (year) => nthWeekday(year, 1, 1, 3)],
   // The last Monday of May is the one after the 24th.
   [/^memorial day$/iu, (year) => weekdayFrom(year, 4, 25, 1)],
   [/^juneteenth$/iu, (year) => Date.UTC(year, 5, 19)],
   [/^canada day$/iu, (year) => Date.UTC(year, 6, 1)],
-  [/^(?:independence day|july 4th|fourth of july)$/iu, (year) => Date.UTC(year, 6, 4)],
+  [/^(?:independence day|july 4th|(?:4th|fourth) of july)$/iu, (year) => Date.UTC(year, 6, 4)],
   [/^labou?r day$/iu, (year) => nthWeekday(year, 8, 1, 1)],
-  [/^veterans day$/iu, (year) => Date.UTC(year, 10, 11)],
+  [
+    /^(?:columbus(?: day)?|indigenous people'?s'? day|columbus(?: day)? (?:and|&) indigenous people'?s'? day)$/iu,
+    (year, country) => (country === "us" ? nthWeekday(year, 9, 1, 2) : undefined),
+  ],
+  [/^veteran(?:s'?|'s) day$/iu, (year) => Date.UTC(year, 10, 11)],
   [
     /^thanksgiving(?: day)?$/iu,
     (year, country) =>
@@ -542,6 +548,74 @@ export function closedHolidays(text: string, now: number, country: string | unde
     ? undefined
     : { subject, sentences: closed.map(({ day }) => `No service on ${day}.`) };
 }
+
+/**
+ * Reads the holidays listed, without dates, under a line such as "Service is not provided on the
+ * following holidays:". The line may be the notice's title. Any line that isn't a known holiday or
+ * a standing remark leaves the whole list unread.
+ */
+export function listedHolidays(
+  title: string,
+  text: string,
+  now: number,
+  country: string | undefined,
+) {
+  const { holidayHeading, usualHours, listNote, changeNote } = listWording();
+  const body = text
+    .split(/\r?\n/u)
+    .map(plain)
+    .filter((line) => line && !/^\[[^\]]*\]\([^)]*\)$/u.test(line));
+  const lines =
+    holidayHeading.test(plain(title)) && key(body[0]) !== key(title)
+      ? [plain(title), ...body]
+      : body;
+  const at = lines.findIndex((line) => holidayHeading.test(line));
+  const isUsual = (sentence: string) => usualHours.test(bareOf(sentence));
+  if (at < 0 || !lines.slice(0, at).every((line) => sentencesOf(line).every(isUsual)))
+    return undefined;
+  const rest = lines.slice(at + 1);
+  const isNote = (sentence: string) => {
+    const year = changeNote.exec(bareOf(sentence))?.groups?.year;
+    // A change still to come may be to this list.
+    return year
+      ? Number(year) < new Date(now).getUTCFullYear()
+      : listNote.test(bareOf(sentence)) || isBesideService(sentence);
+  };
+  const end = rest.findIndex((line) => sentencesOf(line).every(isNote));
+  const rows = end < 0 ? rest : rest.slice(0, end);
+  const notes = end < 0 ? [] : rest.slice(end);
+  const days = rows.map((name) => nearestHoliday(name, now, country));
+  if (
+    days.length < 3 ||
+    days.includes(undefined) ||
+    new Set(days).size !== days.length ||
+    !notes.every((line) => sentencesOf(line).every(isNote))
+  )
+    return undefined;
+  const { subject, what } = holidayHeading.exec(lines[at]!)!.groups!;
+  return {
+    // Told apart, so an agency that also runs trains isn't closed by its buses.
+    subject: `${subject ?? ""} ${/^bus/iu.test(what!) ? "buses" : "services"}`.trim(),
+    sentences: days.map((day) => `No service on ${day}.`),
+  };
+}
+
+function compileLists() {
+  return {
+    holidayHeading:
+      /^(?:(?<subject>.{1,60}?) )??(?<what>(?:(?:bus|transit) )?services?) (?:(?:is|are|will be) not (?:provided|available|offered)|will not be (?:provided|available|offered)|(?:(?:is|are|will be) )?closed?)(?: on)?(?: the day of)? the following holidays:$/iu,
+    /** An opening remark on the days service usually runs, which holidays are the exceptions to. */
+    usualHours: new RegExp(
+      String.raw`^(?:[\p{L}&' -]{1,60} runs ${WEEKDAY} (?:through|to) ${WEEKDAY}(?: with modified weekend service)?|please refer to the maps and schedules page for the exact hours of service on each route)$`,
+      "iu",
+    ),
+    listNote:
+      /^(?:in the event that any of the previous holidays fall on saturday or sunday, [\p{L}&' -]{1,60} administrati(?:on|ve) offices? will close in observ(?:ation|ance) of the holiday on a weekday|each closure date is detailed below|find more details below)$/iu,
+    changeNote: /^service holidays and holiday closures will be changing in (?<year>\d{4})$/iu,
+  };
+}
+let compiledLists: ReturnType<typeof compileLists> | undefined;
+const listWording = () => (compiledLists ??= compileLists());
 
 /** Holidays on which every route but the ones named stops. */
 export function lossExcept(sentence: string) {
@@ -774,3 +848,78 @@ export const isEarlyDay = (sentence: string) => wording().earlyDay.test(bareOf(s
 export const isLastTrips = (sentence: string) => wording().lastTrips.test(bareOf(sentence));
 export const isOperatingDetail = (sentence: string) =>
   wording().operatingDetail.test(bareOf(sentence));
+
+function compileSuspension() {
+  // Wording that bounds or excepts part of a list leaves the sentence unread.
+  const word = String.raw`(?:(?!(?:except\w*|excluding|but|not|other|only|some|unless|until|through|thru|after|before|from|if|on|route|routes)\b)[\p{L}&'-]+)`;
+  const words = String.raw`${word}(?: ${word}){0,9}`;
+  const date = String.raw`(?:${WEEKDAY},? )?${MONTH} \d{1,2}(?:st|nd|rd|th)?(?:, \d{4})?`;
+  const day = String.raw`${HOLIDAY}(?: \(${date}\)|,? ${date})`;
+  const collection = String.raw`(?:residential |commercial |curbside )*(?:garbage|trash|refuse|recycling|yard waste|solid waste)(?:(?: and |, )(?:garbage|trash|refuse|recycling|yard waste))* (?:collection|pickup)`;
+  return {
+    /** Holidays, each with its date, on which an agency stops everything it runs. */
+    suspendedDays: new RegExp(
+      String.raw`^(?:as part of ${words}, )?(?<subject>${words}) (?:will suspend|will be suspending|is suspending) all (?<what>(?:(?:bus|transit|public) ){0,2})services?(?:,? including ${words},?)? on (?<days>${day}(?:(?:,? (?:and|&) |, )(?:on )?${day}){0,5})(?:,? (?:to allow|so that|so) ${words})?$`,
+      "iu",
+    ),
+    suspendedDay: new RegExp(
+      String.raw`(?<holiday>${HOLIDAY})(?: \(|,? )(?<date>${date})\)?`,
+      "giu",
+    ),
+    wasteCollection: new RegExp(
+      String.raw`^${collection} will (?:continue|remain|operate|run) on (?:its|the|a) (?:normal|regular) schedule(?: during the holiday season)?(?:,? including [^.;:]+)?$`,
+      "iu",
+    ),
+    /** Where a town takes its rubbish, which only a sentence about collection tells from a bus station. */
+    wasteSite:
+      /^the (?:city |county |town )?transfer station will be closed(?: to the public)? on the following (?:dates|days|holidays):$/iu,
+    wasteSiteDay: new RegExp(String.raw`^(?:(?:the )?day after )?${HOLIDAY}, ${date}$`, "iu"),
+    wasteSiteHours:
+      /^following each holiday closure, the transfer station will reopen for its regular public hours:$/iu,
+    hoursAlone: new RegExp(
+      String.raw`^${WEEKDAY}(?: (?:through|to) ${WEEKDAY})?, \d{1,2}(?::\d{2})? ?[ap]m to \d{1,2}(?::\d{2})? ?[ap]m\.?$`,
+      "iu",
+    ),
+  };
+}
+let compiledSuspension: ReturnType<typeof compileSuspension> | undefined;
+const suspensionWording = () => (compiledSuspension ??= compileSuspension());
+
+/**
+ * Reads "FT will suspend all bus service on Thanksgiving Day (November 26) and Christmas Day
+ * (December 25)" as a loss on each day. One holiday beside another's date leaves it unread.
+ */
+export function suspendedDays(sentence: string) {
+  const { suspendedDays: wordingOf, suspendedDay } = suspensionWording();
+  const { subject, what, days } = wordingOf.exec(bareOf(sentence))?.groups ?? {};
+  if (!subject || !days) return undefined;
+  const listed = [...days.matchAll(suspendedDay)].map(({ groups }) => groups!);
+  return listed.every(({ holiday, date }) => isHolidaysOwn(withoutWeekday(date!), holiday!))
+    ? {
+        subject,
+        sentences: listed.map(
+          ({ holiday, date }) => `No ${what}service on ${holiday}, ${withoutStaleYear(date!)}.`,
+        ),
+      }
+    : undefined;
+}
+
+/** Drops what a city's holiday notice says about rubbish, whose closed days aren't the buses'. */
+export function withoutWasteLines(text: string): string {
+  const wording = suspensionWording();
+  const lines = text.split(/\r?\n/u);
+  if (!lines.some((line) => wording.wasteCollection.test(bareOf(line)))) return text;
+  let rows: RegExp | undefined;
+  return lines
+    .filter((line) => {
+      const bare = plain(line);
+      if (wording.wasteSite.test(bare)) rows = wording.wasteSiteDay;
+      else if (wording.wasteSiteHours.test(bare)) rows = wording.hoursAlone;
+      else if (!rows?.test(bare)) {
+        rows = undefined;
+        return !wording.wasteCollection.test(bareOf(line));
+      }
+      return false;
+    })
+    .join("\n");
+}
