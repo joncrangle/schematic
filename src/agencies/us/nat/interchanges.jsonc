@@ -4747,6 +4747,23 @@
     ]
   },
   {
+    "id": "flixbus-us-merced-the-bus-mercedtranspo",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Merced Bus Stop",
+        "feedStopIds": [
+          "10b1b8a5-044e-4e36-8541-f9c2fdb284a0"
+        ]
+      },
+      {
+        "agencyId": "merced-the-bus",
+        "stationName": "Merced Transpo",
+        "stationId": "transpo"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-metro-stl-lambertairport1",
     "endpoints": [
       {
