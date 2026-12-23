@@ -1,0 +1,132 @@
+{
+  "id": "fond-du-lac-area-transit",
+  "name": "Fond du Lac Area Transit",
+  "shortName": "FDL Transit",
+  "serviceArea": "Fond du Lac, Wisconsin",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wi"
+  },
+  "bounds": [
+    {
+      "minLat": 43.736,
+      "maxLat": 43.8,
+      "minLon": -88.49,
+      "maxLon": -88.382
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Fond du Lac Area Transit",
+    "url": "https://www.fdl.wi.gov/transit/",
+    "license": "No explicit reuse terms were found for the published GTFS and TransLoc feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Fond du Lac Area Transit GTFS",
+        "url": "https://fonddulac.transloc.com/Secure/Admin/Reports/GTFSDownload.aspx",
+        "cacheFileName": "fond-du-lac-area-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#004B87",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "transloc",
+        "format": "json",
+        "url": "https://fonddulac.transloc.com/Services/JSONPRelay.svc",
+        "routeIds": ["38", "15", "61", "60", "12", "16", "58", "59"],
+        "idPrefix": "TL-",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "routeShortNames": {
+    "TL-38": "50",
+    "TL-15": "25",
+    "TL-61": "30",
+    "TL-60": "55",
+    "TL-12": "60",
+    "TL-16": "65",
+    "TL-58": "120",
+    "TL-59": "120"
+  },
+  "popularSurfaceRoutes": ["TL-38", "TL-12", "TL-15", "TL-61", "TL-60"],
+  "cityPresets": [
+    {
+      "name": "Transfer Zone",
+      "lat": 43.782,
+      "lon": -88.449
+    },
+    {
+      "name": "FDL High School",
+      "lat": 43.797,
+      "lon": -88.417
+    },
+    {
+      "name": "Radisson",
+      "lat": 43.756,
+      "lon": -88.478
+    }
+  ],
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-24",
+        "text": "Shared ride taxi will operate in the City and Village when fixed route buses do not operate from 12:00 pm to 6:30 pm on Christmas Eve, Christmas Day, New Years Eve and New Years Day.",
+        "url": "https://www.fdl.wi.gov/transit/shared-ride-taxi-service/"
+      },
+      {
+        "date": "2026-12-25",
+        "text": "Shared ride taxi will operate in the City and Village when fixed route buses do not operate from 12:00 pm to 6:30 pm on Christmas Eve, Christmas Day, New Years Eve and New Years Day.",
+        "url": "https://www.fdl.wi.gov/transit/shared-ride-taxi-service/"
+      },
+      {
+        "date": "2026-12-31",
+        "text": "Shared ride taxi will operate in the City and Village when fixed route buses do not operate from 12:00 pm to 6:30 pm on Christmas Eve, Christmas Day, New Years Eve and New Years Day.",
+        "url": "https://www.fdl.wi.gov/transit/shared-ride-taxi-service/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Shared ride taxi will operate in the City and Village when fixed route buses do not operate from 12:00 pm to 6:30 pm on Christmas Eve, Christmas Day, New Years Eve and New Years Day.",
+        "url": "https://www.fdl.wi.gov/transit/shared-ride-taxi-service/"
+      }
+    ],
+    "datedSentencesTimezone": "America/Chicago",
+    "lineIds": ["TL-38", "TL-15", "TL-61", "TL-60", "TL-12", "TL-16", "TL-58"],
+    "routeLineMap": {
+      "TL-59": "TL-58"
+    },
+    "routeNames": {
+      "TL-38": ["Route 50"],
+      "TL-15": ["Route 25"],
+      "TL-61": ["Route 30"],
+      "TL-60": ["Route 55"],
+      "TL-12": ["Route 60"],
+      "TL-16": ["Route 65"],
+      "TL-58": ["Route 120"]
+    }
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "transloc-messages",
+      "url": "https://fonddulac.transloc.com/Services/JSONPRelay.svc/GetTwitterJSON",
+      "language": "en",
+      "pollIntervalSeconds": 300,
+      "coverage": "partial"
+    }
+  ]
+}
