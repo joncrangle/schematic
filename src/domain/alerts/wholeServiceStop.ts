@@ -4,7 +4,7 @@ import { key, localDate, MONTH, sentencesOf, WEEKDAY, WEEKDAYS } from "./datedSe
 import { DAY } from "./publishedImpactPeriod";
 import { RAISE_EXEMPT_CLAUSES } from "./rules";
 
-type Agency = Partial<Pick<AgencyManifest, "name" | "shortName">>;
+type Agency = Partial<Pick<AgencyManifest, "name" | "shortName" | "modes" | "alertInterpretation">>;
 
 /** Built on first use, as module evaluation must stay cheap. */
 function compile() {
@@ -20,8 +20,17 @@ function compile() {
   const start = String.raw`(?:^|[^a-z ] ?|\b(?:the|our|and|today|so|is|are|snow|ice|weather|conditions) )`;
   const noun = String.raw`(?:services?|routes|buses|bus|transit|operations|transportation|system|network)`;
   const mode = String.raw`(?:(?:the|our|its|of|bus|transit|public|city|fixed[- ]routes?|scheduled|remaining|regular|(?:and|&) (?:paratransit|shuttle|trolley|rail)|(?:paratransit|shuttle|trolley|rail) (?:and|&)) )*`;
+  // A closure name may be an ordinary word, so "Harbor RTA" or "some RTA service" is smaller.
+  const clause = String.raw`(?<=^|[^a-z\d ] ?|\b(?:the|our|all|entire|no|and|or|today|tonight|so|because|as|that) )`;
   return {
     DATE,
+    /** Another name for the whole service, where a statement could begin with it. */
+    closureName: (names: string) => `${clause}(?:${names})\\b`,
+    /** A place after the statement, which bounds it even past a date. */
+    placed: new RegExp(
+      String.raw`\b(?:between|along|near|beyond|toward|towards)\b|\bon (?!(?:${DATE}|all|every)\b)`,
+      "u",
+    ),
     /** The statements that cover everything on their own, for an agency's own names. */
     whole: (own: string) => {
       const named = String.raw`(?:[a-z]+(?:,| and|, and| &) ){0,4}(?:the )?(?:${own})(?:'s)?(?:(?:,| and|, and| &) [a-z]+){0,4}`;
@@ -74,19 +83,31 @@ function compile() {
   };
 }
 let compiled: ReturnType<typeof compile> | undefined;
-const patterns = new Map<string, { readonly whole: RegExp; readonly bare: RegExp }>();
+interface Patterns {
+  readonly whole: RegExp;
+  readonly bare: RegExp;
+}
+const patterns = new Map<string, Patterns>();
 
 const escaped = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/gu, String.raw`\$&`);
-function patternsOf({ name, shortName }: Agency) {
-  compiled ??= compile();
-  const own = [name, shortName].flatMap((entry) => (entry ? [escaped(key(entry))] : []));
-  const names = own.length ? [...new Set(own)].join("|") : "(?!)";
+function patternsFor(names: string): Patterns {
   let found = patterns.get(names);
   if (!found) {
-    found = { whole: compiled.whole(names), bare: compiled.bare(names) };
+    found = { whole: compiled!.whole(names), bare: compiled!.bare(names) };
     patterns.set(names, found);
   }
   return found;
+}
+/** Patterns for the agency's own names and, more strictly placed, for its `closureNames`. */
+function patternsOf({ name, shortName, alertInterpretation }: Agency) {
+  compiled ??= compile();
+  const joined = (entries: readonly (string | undefined)[]) =>
+    [...new Set(entries.flatMap((entry) => (entry ? [escaped(key(entry))] : [])))].join("|");
+  const closureNames = joined(alertInterpretation?.closureNames ?? []);
+  return {
+    ...patternsFor(joined([name, shortName]) || "(?!)"),
+    closure: closureNames ? patternsFor(compiled.closureName(closureNames)) : undefined,
+  };
 }
 
 /**
@@ -150,7 +171,8 @@ function coversToday(
 /**
  * True when a notice plainly says that everything the agency runs has stopped today. The day is
  * the notice's update, which page readers set to the time of the read. Naming a route, stop,
- * station, trip or detour bounds the statement, and so does any wording this can't place.
+ * station, trip or detour bounds the statement, and so does any wording this can't place. The
+ * agency may go by its name, its short name or one of its `closureNames`.
  *
  * Given `now`, the day is now's instead, for a notice of any age. A statement without a date then
  * holds on the day it was posted or until further notice, and never beside service that runs.
@@ -163,9 +185,18 @@ export function statesWholeServiceStop(
 ): boolean {
   // Its closed days are already added beside it.
   if (alert.sourceFields?.closedDaysRead) return false;
-  const { whole, bare } = patternsOf(agency);
-  const { part, kind, qualified, paratransitOnly, partDay, running, denied, office, DATE } =
+  const { whole, bare, closure } = patternsOf(agency);
+  const { part, kind, qualified, paratransitOnly, partDay, running, denied, office, placed, DATE } =
     compiled!;
+  const runsMore = agency.modes?.some((mode) => mode !== "bus") ?? false;
+  /** What a closure name's statement says, unless a place or its other modes bound it. */
+  const closureStatement = (text: string, pattern: RegExp | undefined) => {
+    const found = pattern?.exec(text);
+    if (!found || placed.test(text.slice(found.index))) return undefined;
+    return runsMore && /\bbus(?:es)?\b/u.test(found[0]) ? undefined : found[0];
+  };
+  const wholeStatement = (text: string) =>
+    whole.exec(text)?.[0] ?? closureStatement(text, closure?.whole);
   const today = localDate(now ?? alert.updatedAt, timeZone);
   const posted = now === undefined ? today : localDate(alert.startsAt || alert.updatedAt, timeZone);
   const read = (text: string) =>
@@ -175,7 +206,7 @@ export function statesWholeServiceStop(
     read,
   );
   const isBounded = [title, ...lines].some((line) => part.test(line));
-  const isTitleBounded = part.test(title) || (kind.test(title) && !whole.test(title));
+  const isTitleBounded = part.test(title) || (kind.test(title) && !wholeStatement(title));
   // Service that runs today contradicts a stop of everything.
   if (
     now !== undefined &&
@@ -192,8 +223,9 @@ export function statesWholeServiceStop(
   return [title, ...lines].some((line, index, all) => {
     const text = RAISE_EXEMPT_CLAUSES.reduce((rest, clause) => rest.replace(clause, " . "), line);
     if (part.test(text) || (qualified.test(text) && !paratransitOnly.test(text))) return false;
-    const stated = whole.exec(text)?.[0];
-    if (!stated && (isBounded || !bare.test(text))) return false;
+    const stated = wholeStatement(text);
+    const isBare = () => bare.test(text) || !!closureStatement(text, closure?.bare);
+    if (!stated && (isBounded || !isBare())) return false;
     if (now !== undefined) {
       if (partDay.test(text)) return false;
       const mayMeanOffice = all.slice(0, index + 1).some((entry) => office.test(entry));
