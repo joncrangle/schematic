@@ -117,7 +117,8 @@
       "url": "https://matsbus.com/alerts/",
       "parser": "notice-blocks",
       "noticeBlocks": {
-        "block": ".inner_row"
+        "block": ".inner_row",
+        "emptyTexts": ["Plan Your Trip 231-724-6420"]
       },
       "coverage": "partial",
       "partialOnFailure": true,
