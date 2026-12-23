@@ -13,6 +13,7 @@ import { fetchBusTimeArrivals } from "./bustime/bustimeSource";
 import { fetchConnexionzArrivals, fetchConnexionzBoardCalls } from "./connexionz/connexionzSource";
 import { fetchTranslocArrivals } from "./transloc/translocSource";
 import { fetchEtaSpotArrivals } from "./etaspot/etaspotSource";
+import { fetchOpenTripPlannerArrivals } from "./opentripplanner/opentripplannerSource";
 import { fetchSwiftlyArrivals } from "./swiftly/swiftlySource";
 import { fetchNextBusStationArrivals } from "./nextBusRealtimeSource";
 import { feedMatchesScope } from "./feedScope";
@@ -790,6 +791,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
   const connexionzBoards = opts.feeds.find((feed) => feed.kind === "connexionz_boards");
   const transloc = opts.feeds.find((feed) => feed.kind === "transloc");
   const etaspot = opts.feeds.find((feed) => feed.kind === "etaspot");
+  const openTripPlanner = opts.feeds.find((feed) => feed.kind === "opentripplanner");
   const swiftly = opts.feeds.find((feed) => feed.kind === "swiftly");
   const now = opts.now ?? (() => Date.now());
   const stationTripFeeds = opts.feeds.filter(
@@ -920,7 +922,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         passioBoards !== undefined ||
         hubup !== undefined ||
         transloc !== undefined ||
-        etaspot !== undefined
+        etaspot !== undefined ||
+        openTripPlanner !== undefined
       ) {
         return {
           byStop: new Map() as StationArrivals,
@@ -1567,6 +1570,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         !swiftly &&
         !transloc &&
         !etaspot &&
+        !openTripPlanner &&
         !bustime &&
         !connexionz &&
         !connexionzBoards &&
@@ -1604,6 +1608,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
             swiftly ||
             transloc ||
             etaspot ||
+            openTripPlanner ||
             bustime ||
             connexionz ||
             connexionzBoards ||
@@ -1655,9 +1660,14 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                                     ...arrivalOptions,
                                     stopIds: new Set(cardStopIds(station)),
                                   })
-                                : swiv
-                                  ? fetchSwivArrivals(swiv, arrivalOptions)
-                                  : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
+                                : openTripPlanner
+                                  ? fetchOpenTripPlannerArrivals(openTripPlanner, {
+                                      ...arrivalOptions,
+                                      stopIds: new Set(cardStopIds(station)),
+                                    })
+                                  : swiv
+                                    ? fetchSwivArrivals(swiv, arrivalOptions)
+                                    : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
             const byStop = new Map<string, ArrivalPrediction[]>();
             for (const arrival of result.arrivals) {
               const rows = byStop.get(arrival.stopId!) ?? [];

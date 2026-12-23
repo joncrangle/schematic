@@ -82,15 +82,13 @@ export async function fetchOpenTripPlannerArrivals(
   // Unknown ids come back null, which would otherwise read as a station with no service.
   if (!stops.length) throw new Error("OpenTripPlanner knows none of the requested stops");
   const now = (options.now ?? Date.now)();
-  // Planners recase short names ("Gold" for a static "GOLD"), so names match without case.
-  const routes = new Map(feed.routeIds.map((id) => [id.toLowerCase(), id]));
+  const routes = new Set(feed.routeIds);
   const arrivals: ArrivalPrediction[] = [];
   for (const stop of stops) {
     for (const row of stop.stoptimesWithoutPatterns) {
       const { gtfsId, shortName } = row.trip.route;
-      const published = feed.routeIdField === "short_name" ? shortName?.trim() : bare(gtfsId);
-      const routeId = published && routes.get(published.toLowerCase());
-      if (!routeId) continue;
+      const routeId = feed.routeIdField === "short_name" ? shortName?.trim() : bare(gtfsId);
+      if (!routeId || !routes.has(routeId)) continue;
       if (options.routeIds?.size && !options.routeIds.has(routeId)) continue;
       if (row.realtimeState === "CANCELED") continue;
       const departure = row.realtime ? row.realtimeDeparture : row.scheduledDeparture;

@@ -18,6 +18,7 @@ export type NetworkDocumentFeed = Extract<
       | "hubup"
       | "transloc"
       | "etaspot"
+      | "opentripplanner"
       | "bustime"
       | "connexionz"
       | "tripspark"
@@ -53,6 +54,7 @@ export function networkDocumentFeed(feed: RealtimeFeedConfig): NetworkDocumentFe
     case "hubup":
     case "transloc":
     case "etaspot":
+    case "opentripplanner":
     case "bustime":
     case "connexionz":
     case "tripspark":
