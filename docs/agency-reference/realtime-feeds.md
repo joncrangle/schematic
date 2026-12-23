@@ -727,6 +727,8 @@ Vehicle fixes come from `GetMapVehiclePoints`. Core anchors the published
 time when the server omits that header. The vendor's vehicle `TimeStamp` can
 be hours ahead of its own server clock. Departure epochs are UTC instants.
 A failed optional vehicle poll keeps departures visible as a partial result.
+An unreadable departure row or time costs only itself and marks the read partial;
+a board where nothing can be read fails.
 
 ## Clever Devices BusTime
 
