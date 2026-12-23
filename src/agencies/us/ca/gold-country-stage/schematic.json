@@ -1,0 +1,887 @@
+{
+  "viewBoxWidth": 1240,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "14216",
+      "name": "1 Grass Valley - Nevada City",
+      "color": "#ed1c24",
+      "points": [
+        {
+          "x": 560,
+          "y": 600
+        },
+        {
+          "x": 660,
+          "y": 500
+        },
+        {
+          "x": 760,
+          "y": 400
+        },
+        {
+          "x": 760,
+          "y": 280
+        },
+        {
+          "x": 860,
+          "y": 180
+        },
+        {
+          "x": 860,
+          "y": 90
+        }
+      ]
+    },
+    {
+      "id": "16672",
+      "name": "7 North San Juan",
+      "color": "#FFD814",
+      "points": [
+        {
+          "x": 560,
+          "y": 600
+        },
+        {
+          "x": 660,
+          "y": 500
+        },
+        {
+          "x": 760,
+          "y": 500
+        },
+        {
+          "x": 660,
+          "y": 400
+        },
+        {
+          "x": 660,
+          "y": 380
+        },
+        {
+          "x": 760,
+          "y": 280
+        },
+        {
+          "x": 860,
+          "y": 180
+        },
+        {
+          "x": 860,
+          "y": 90
+        },
+        {
+          "x": 520,
+          "y": 90
+        },
+        {
+          "x": 260,
+          "y": 90
+        }
+      ]
+    },
+    {
+      "id": "14213",
+      "name": "4 Downtown - Brunswick Basin",
+      "color": "#853638",
+      "points": [
+        {
+          "x": 560,
+          "y": 600
+        },
+        {
+          "x": 760,
+          "y": 600
+        },
+        {
+          "x": 860,
+          "y": 600
+        },
+        {
+          "x": 960,
+          "y": 500
+        },
+        {
+          "x": 860,
+          "y": 400
+        },
+        {
+          "x": 760,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "14215",
+      "name": "2 Downtown - Ridge Road",
+      "color": "#009DDE",
+      "points": [
+        {
+          "x": 560,
+          "y": 600
+        },
+        {
+          "x": 460,
+          "y": 500
+        },
+        {
+          "x": 460,
+          "y": 420
+        },
+        {
+          "x": 460,
+          "y": 300
+        },
+        {
+          "x": 520,
+          "y": 300
+        },
+        {
+          "x": 560,
+          "y": 300
+        },
+        {
+          "x": 660,
+          "y": 400
+        },
+        {
+          "x": 560,
+          "y": 500
+        },
+        {
+          "x": 560,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "14214",
+      "name": "3 Grass Valley",
+      "color": "#008265",
+      "points": [
+        {
+          "x": 560,
+          "y": 600
+        },
+        {
+          "x": 660,
+          "y": 700
+        },
+        {
+          "x": 720,
+          "y": 700
+        },
+        {
+          "x": 880,
+          "y": 700
+        },
+        {
+          "x": 880,
+          "y": 800
+        },
+        {
+          "x": 800,
+          "y": 800
+        },
+        {
+          "x": 720,
+          "y": 800
+        },
+        {
+          "x": 560,
+          "y": 640
+        },
+        {
+          "x": 560,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "14210",
+      "name": "AS Alta Sierra",
+      "color": "#000000",
+      "points": [
+        {
+          "x": 560,
+          "y": 600
+        },
+        {
+          "x": 560,
+          "y": 740
+        },
+        {
+          "x": 560,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "14212",
+      "name": "5 Grass Valley - Auburn",
+      "color": "#F58132",
+      "points": [
+        {
+          "x": 560,
+          "y": 600
+        },
+        {
+          "x": 560,
+          "y": 740
+        },
+        {
+          "x": 560,
+          "y": 840
+        },
+        {
+          "x": 560,
+          "y": 930
+        },
+        {
+          "x": 560,
+          "y": 1020
+        }
+      ]
+    },
+    {
+      "id": "14211",
+      "name": "6 Grass Valley - Penn Valley",
+      "color": "#8561a9",
+      "points": [
+        {
+          "x": 560,
+          "y": 600
+        },
+        {
+          "x": 340,
+          "y": 600
+        },
+        {
+          "x": 220,
+          "y": 720
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "tinloy",
+      "name": "Tinloy Transit Center",
+      "x": 560,
+      "y": 600,
+      "lines": ["14216", "16672", "14213", "14215", "14214", "14210", "14212", "14211"],
+      "label": {
+        "x": 540,
+        "y": 582,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sierra-college",
+      "name": "Sierra College & Hospital",
+      "x": 760,
+      "y": 600,
+      "lines": ["14213"],
+      "label": {
+        "x": 780,
+        "y": 630,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "glenbrook",
+      "name": "Glenbrook Center",
+      "x": 760,
+      "y": 500,
+      "lines": ["16672"],
+      "label": {
+        "x": 788,
+        "y": 504,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fowler-center",
+      "name": "Fowler Center",
+      "x": 760,
+      "y": 400,
+      "lines": ["14216", "14213"],
+      "label": {
+        "x": 780,
+        "y": 382,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "spd-zion",
+      "name": "SPD Market, Zion Street",
+      "x": 760,
+      "y": 280,
+      "lines": ["14216", "16672"],
+      "label": {
+        "x": 788,
+        "y": 284,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nevada-city-hall",
+      "name": "Nevada City Hall",
+      "x": 860,
+      "y": 180,
+      "lines": ["14216", "16672"],
+      "label": {
+        "x": 888,
+        "y": 184,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "eric-rood",
+      "name": "Eric Rood Government Center",
+      "x": 860,
+      "y": 90,
+      "lines": ["14216", "16672"],
+      "label": {
+        "x": 888,
+        "y": 94,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "north-san-juan",
+      "name": "North San Juan",
+      "x": 520,
+      "y": 90,
+      "lines": ["16672"],
+      "label": {
+        "x": 520,
+        "y": 62,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "north-columbia",
+      "name": "North Columbia Cultural Center",
+      "x": 260,
+      "y": 90,
+      "lines": ["16672"],
+      "label": {
+        "x": 260,
+        "y": 130,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "nevada-union",
+      "name": "Nevada Union High School",
+      "x": 660,
+      "y": 400,
+      "lines": ["16672", "14215"],
+      "label": {
+        "x": 640,
+        "y": 382,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ridge-road",
+      "name": "Alta Street & Ridge Road",
+      "x": 460,
+      "y": 420,
+      "lines": ["14215"],
+      "label": {
+        "x": 432,
+        "y": 424,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "briarpatch",
+      "name": "BriarPatch Co-op",
+      "x": 520,
+      "y": 300,
+      "lines": ["14215"],
+      "label": {
+        "x": 520,
+        "y": 272,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fairgrounds",
+      "name": "Fairgrounds",
+      "x": 720,
+      "y": 700,
+      "lines": ["14214"],
+      "label": {
+        "x": 720,
+        "y": 672,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pine-creek",
+      "name": "Pine Creek Center",
+      "x": 880,
+      "y": 700,
+      "lines": ["14214"],
+      "label": {
+        "x": 908,
+        "y": 704,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "s-auburn",
+      "name": "South Auburn Street",
+      "x": 800,
+      "y": 800,
+      "lines": ["14214"],
+      "label": {
+        "x": 800,
+        "y": 840,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mt-air",
+      "name": "Mt Air",
+      "x": 560,
+      "y": 740,
+      "lines": ["14210", "14212"],
+      "label": {
+        "x": 532,
+        "y": 744,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "alta-sierra",
+      "name": "Alta Sierra",
+      "x": 560,
+      "y": 840,
+      "lines": ["14210", "14212"],
+      "label": {
+        "x": 532,
+        "y": 844,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "higgins",
+      "name": "Higgins Village",
+      "x": 560,
+      "y": 930,
+      "lines": ["14212"],
+      "label": {
+        "x": 588,
+        "y": 934,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "auburn",
+      "name": "Auburn Amtrak Station",
+      "x": 560,
+      "y": 1020,
+      "lines": ["14212"],
+      "label": {
+        "x": 588,
+        "y": 1024,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "penn-valley",
+      "name": "Penn Valley",
+      "x": 340,
+      "y": 600,
+      "lines": ["14211"],
+      "label": {
+        "x": 340,
+        "y": 572,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wildwood",
+      "name": "Wildwood Center",
+      "x": 220,
+      "y": 720,
+      "lines": ["14211"],
+      "label": {
+        "x": 220,
+        "y": 760,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "14216": ["tinloy", "fowler-center", "spd-zion", "nevada-city-hall", "eric-rood"],
+    "16672": [
+      "tinloy",
+      "glenbrook",
+      "nevada-union",
+      "spd-zion",
+      "nevada-city-hall",
+      "eric-rood",
+      "north-san-juan",
+      "north-columbia"
+    ],
+    "14213": ["tinloy", "sierra-college", "fowler-center"],
+    "14215": ["tinloy", "ridge-road", "briarpatch", "nevada-union"],
+    "14214": ["tinloy", "fairgrounds", "pine-creek", "s-auburn"],
+    "14210": ["tinloy", "mt-air", "alta-sierra"],
+    "14212": ["tinloy", "mt-air", "alta-sierra", "higgins", "auburn"],
+    "14211": ["tinloy", "penn-valley", "wildwood"]
+  },
+  "stationAliases": {
+    "id:2752364": "tinloy",
+    "id:2752365": "tinloy",
+    "id:2752366": "tinloy",
+    "id:2752367": "tinloy",
+    "id:2558800": "sierra-college",
+    "id:2558744": "sierra-college",
+    "id:2752322": "sierra-college",
+    "id:2558745": "sierra-college",
+    "id:2617951": "glenbrook",
+    "id:2558845": "fowler-center",
+    "id:2558837": "fowler-center",
+    "id:2558680": "spd-zion",
+    "id:2558676": "spd-zion",
+    "id:2617950": "nevada-city-hall",
+    "id:2558851": "eric-rood",
+    "id:2617945": "north-san-juan",
+    "id:2617938": "north-san-juan",
+    "id:2617947": "north-san-juan",
+    "id:2617941": "north-columbia",
+    "id:2558804": "nevada-union",
+    "id:2617936": "nevada-union",
+    "id:2558898": "ridge-road",
+    "id:2558896": "ridge-road",
+    "id:2558769": "briarpatch",
+    "id:2558894": "fairgrounds",
+    "id:2558747": "pine-creek",
+    "id:2558771": "s-auburn",
+    "id:2558774": "s-auburn",
+    "id:2558723": "mt-air",
+    "id:2558899": "alta-sierra",
+    "id:2558742": "higgins",
+    "id:2558848": "auburn",
+    "id:2558814": "penn-valley",
+    "id:2558827": "penn-valley",
+    "id:2558813": "wildwood"
+  },
+  "badges": [
+    {
+      "line": "14216",
+      "num": "1",
+      "x": 748,
+      "y": 462,
+      "color": "#ed1c24",
+      "textColor": "#000000"
+    },
+    {
+      "line": "16672",
+      "num": "7",
+      "x": 400,
+      "y": 125,
+      "color": "#FFD814",
+      "textColor": "#000000"
+    },
+    {
+      "line": "14213",
+      "num": "4",
+      "x": 950,
+      "y": 560,
+      "color": "#853638",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "14215",
+      "num": "2",
+      "x": 425,
+      "y": 500,
+      "color": "#009DDE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "14214",
+      "num": "3",
+      "x": 915,
+      "y": 760,
+      "color": "#008265",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "14210",
+      "num": "AS",
+      "x": 525,
+      "y": 800,
+      "color": "#000000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "14212",
+      "num": "5",
+      "x": 525,
+      "y": 975,
+      "color": "#F58132",
+      "textColor": "#000000"
+    },
+    {
+      "line": "14211",
+      "num": "6",
+      "x": 300,
+      "y": 675,
+      "color": "#8561a9",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1060,
+      "minY": 10,
+      "maxY": 1100
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -121.2041,
+    "refLonEast": -121.0638,
+    "refXWest": 220,
+    "refXEast": 880,
+    "refLatNorth": 39.3706,
+    "refLatSouth": 38.903,
+    "refYNorth": 90,
+    "refYSouth": 1020
+  },
+  "stationIndex": [
+    {
+      "id": "2558899",
+      "schematicId": "alta-sierra",
+      "name": "Alta Sierra",
+      "lat": 39.139913,
+      "lon": -121.069014,
+      "lines": ["14210", "14212"],
+      "platformIds": ["2558899"],
+      "departureRouteIds": ["14210", "14212"]
+    },
+    {
+      "id": "ridge-road",
+      "schematicId": "ridge-road",
+      "name": "Alta Street & Ridge Road",
+      "lat": 39.231704,
+      "lon": -121.07315,
+      "lines": ["14215"],
+      "platformIds": ["2558896", "2558898"],
+      "departureRouteIds": ["14215"]
+    },
+    {
+      "id": "2558848",
+      "schematicId": "auburn",
+      "name": "Auburn Amtrak Station",
+      "lat": 38.903021,
+      "lon": -121.082895,
+      "lines": ["14212"],
+      "platformIds": ["2558848"],
+      "departureRouteIds": ["14212"]
+    },
+    {
+      "id": "2558769",
+      "schematicId": "briarpatch",
+      "name": "BriarPatch Co-op",
+      "lat": 39.234873,
+      "lon": -121.0524,
+      "lines": ["14215"],
+      "platformIds": ["2558769"],
+      "departureRouteIds": ["14215"]
+    },
+    {
+      "id": "2558851",
+      "schematicId": "eric-rood",
+      "name": "Eric Rood Government Center",
+      "lat": 39.269661,
+      "lon": -121.02642,
+      "lines": ["14216", "16672"],
+      "platformIds": ["2558851"],
+      "departureRouteIds": ["14216", "14219", "16672"]
+    },
+    {
+      "id": "2558894",
+      "schematicId": "fairgrounds",
+      "name": "Fairgrounds",
+      "lat": 39.208868,
+      "lon": -121.074883,
+      "lines": ["14214"],
+      "platformIds": ["2558894"],
+      "departureRouteIds": ["14214"]
+    },
+    {
+      "id": "fowler-center",
+      "schematicId": "fowler-center",
+      "name": "Fowler Center",
+      "lat": 39.237915,
+      "lon": -121.036011,
+      "lines": ["14213", "14216"],
+      "platformIds": ["2558837", "2558845"],
+      "departureRouteIds": ["14213", "14216"]
+    },
+    {
+      "id": "2617951",
+      "schematicId": "glenbrook",
+      "name": "Glenbrook Shopping Center",
+      "lat": 39.233171,
+      "lon": -121.036422,
+      "lines": ["16672"],
+      "platformIds": ["2617951"],
+      "departureRouteIds": ["14213", "16672"]
+    },
+    {
+      "id": "2558742",
+      "schematicId": "higgins",
+      "name": "Higgins Village",
+      "lat": 39.04248,
+      "lon": -121.09198,
+      "lines": ["14212"],
+      "platformIds": ["2558742"],
+      "departureRouteIds": ["14212"]
+    },
+    {
+      "id": "2558723",
+      "schematicId": "mt-air",
+      "name": "Mt Air",
+      "lat": 39.160175,
+      "lon": -121.059561,
+      "lines": ["14210", "14212"],
+      "platformIds": ["2558723"],
+      "departureRouteIds": ["14210", "14212"]
+    },
+    {
+      "id": "2617950",
+      "schematicId": "nevada-city-hall",
+      "name": "Nevada City Hall",
+      "lat": 39.2627267,
+      "lon": -121.0194762,
+      "lines": ["14216", "16672"],
+      "platformIds": ["2617950"],
+      "departureRouteIds": ["14216", "14219", "16672"]
+    },
+    {
+      "id": "nevada-union",
+      "schematicId": "nevada-union",
+      "name": "Nevada Union High School",
+      "lat": 39.240632,
+      "lon": -121.056582,
+      "lines": ["14215", "16672"],
+      "platformIds": ["2558804", "2617936"],
+      "departureRouteIds": ["14215", "16672"]
+    },
+    {
+      "id": "2617941",
+      "schematicId": "north-columbia",
+      "name": "North Columbia Cultural Center",
+      "lat": 39.370647,
+      "lon": -120.990359,
+      "lines": ["16672"],
+      "platformIds": ["2617941"],
+      "departureRouteIds": ["16672"]
+    },
+    {
+      "id": "north-san-juan",
+      "schematicId": "north-san-juan",
+      "name": "North San Juan",
+      "lat": 39.370613,
+      "lon": -121.102424,
+      "lines": ["16672"],
+      "platformIds": ["2617938", "2617945", "2617947"],
+      "departureRouteIds": ["16672"]
+    },
+    {
+      "id": "penn-valley",
+      "schematicId": "penn-valley",
+      "name": "Penn Valley",
+      "lat": 39.204867,
+      "lon": -121.204745,
+      "lines": ["14211"],
+      "platformIds": ["2558814", "2558827"],
+      "departureRouteIds": ["14211"]
+    },
+    {
+      "id": "2558747",
+      "schematicId": "pine-creek",
+      "name": "Pine Creek Center",
+      "lat": 39.202222,
+      "lon": -121.063836,
+      "lines": ["14214"],
+      "platformIds": ["2558747"],
+      "departureRouteIds": ["14214"]
+    },
+    {
+      "id": "sierra-college",
+      "schematicId": "sierra-college",
+      "name": "Sierra College & Hospital",
+      "lat": 39.228172,
+      "lon": -121.047162,
+      "lines": ["14213"],
+      "platformIds": ["2558744", "2558745", "2558800", "2752322"],
+      "departureRouteIds": ["14213"]
+    },
+    {
+      "id": "s-auburn",
+      "schematicId": "s-auburn",
+      "name": "South Auburn Street",
+      "lat": 39.208595,
+      "lon": -121.061803,
+      "lines": ["14214"],
+      "platformIds": ["2558771", "2558774"],
+      "departureRouteIds": ["14214"]
+    },
+    {
+      "id": "spd-zion",
+      "schematicId": "spd-zion",
+      "name": "SPD Market, Zion Street",
+      "lat": 39.253723,
+      "lon": -121.025879,
+      "lines": ["14216", "16672"],
+      "platformIds": ["2558676", "2558680"],
+      "departureRouteIds": ["14216", "14219", "16672"]
+    },
+    {
+      "id": "2752363",
+      "schematicId": "tinloy",
+      "name": "Tinloy Transit Center",
+      "lat": 39.2186053,
+      "lon": -121.0595059,
+      "lines": ["14210", "14211", "14212", "14213", "14214", "14215", "14216", "16672"],
+      "platformIds": ["2752364", "2752365", "2752366", "2752367"],
+      "departureRouteIds": [
+        "14210",
+        "14211",
+        "14212",
+        "14213",
+        "14214",
+        "14215",
+        "14216",
+        "14219",
+        "16672"
+      ]
+    },
+    {
+      "id": "2558813",
+      "schematicId": "wildwood",
+      "name": "Wildwood Center",
+      "lat": 39.223289,
+      "lon": -121.204053,
+      "lines": ["14211"],
+      "platformIds": ["2558813"],
+      "departureRouteIds": ["14211"]
+    }
+  ]
+}

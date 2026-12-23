@@ -3249,6 +3249,26 @@
     ]
   },
   {
+    "id": "gold-country-stage-amtrak-auburn",
+    "endpoints": [
+      {
+        "agencyId": "gold-country-stage",
+        "stationName": "Auburn Amtrak Station",
+        "stationId": "auburn",
+        "feedStopIds": [
+          "2558848"
+        ]
+      },
+      {
+        "agencyId": "amtrak",
+        "stationName": "Auburn Amtrak",
+        "feedStopIds": [
+          "ARN"
+        ]
+      }
+    ]
+  },
+  {
     "id": "golden-empire-transit-kern-transit-bakersfieldcollege",
     "endpoints": [
       {
