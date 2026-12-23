@@ -1,0 +1,275 @@
+{
+  "id": "greater-portland-metro",
+  "name": "Greater Portland Metro",
+  "shortName": "METRO",
+  "serviceArea": "Portland, South Portland, Westbrook and nearby Maine towns",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "me"
+  },
+  "bounds": [
+    {
+      "minLat": 43.641202,
+      "maxLat": 43.72383,
+      "minLon": -70.338345,
+      "maxLon": -70.2397
+    },
+    {
+      "minLat": 43.612231,
+      "maxLat": 43.652176,
+      "minLon": -70.359592,
+      "maxLon": -70.228007
+    },
+    {
+      "minLat": 43.648298,
+      "maxLat": 43.715268,
+      "minLon": -70.387975,
+      "maxLon": -70.323306
+    },
+    {
+      "minLat": 43.586211,
+      "maxLat": 43.626845,
+      "minLon": -70.36976,
+      "maxLon": -70.311999
+    },
+    {
+      "minLat": 43.695837,
+      "maxLat": 43.735957,
+      "minLon": -70.298314,
+      "maxLon": -70.22797
+    },
+    {
+      "minLat": 43.837855,
+      "maxLat": 43.859577,
+      "minLon": -70.123752,
+      "maxLon": -70.100534
+    },
+    {
+      "minLat": 43.908394,
+      "maxLat": 43.915782,
+      "minLon": -69.990154,
+      "maxLon": -69.96048
+    },
+    {
+      "minLat": 43.678464,
+      "maxLat": 43.688812,
+      "minLon": -70.450168,
+      "maxLon": -70.416768
+    },
+    {
+      "minLat": 43.784203,
+      "maxLat": 43.806268,
+      "minLon": -70.194082,
+      "maxLon": -70.17603
+    }
+  ],
+  "focus": {
+    "lat": 43.6584,
+    "lon": -70.2597
+  },
+  "cityPresets": [
+    {
+      "name": "Metro Pulse",
+      "lat": 43.6584471,
+      "lon": -70.2596855
+    },
+    {
+      "name": "Portland Transportation Center",
+      "lat": 43.6542807,
+      "lon": -70.2915494
+    },
+    {
+      "name": "Maine Mall",
+      "lat": 43.6328481,
+      "lon": -70.3325977
+    },
+    {
+      "name": "Brunswick Station",
+      "lat": 43.9111761,
+      "lon": -69.9655481
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "7", "9A", "9B", "HSK", "BRZ", "3", "25"],
+  "routeShortNames": {
+    "HSK": "H",
+    "BRZ": "B"
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Greater Portland Transit District (Metro)",
+    "url": "https://www.gpmetro.org/about-us/projects-initiatives/developers/",
+    "license": "Metro's developer page lets developers use this data without further permission to disseminate static and real-time information about Metro's transit system. No named open-data licence is stated.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Greater Portland Metro GTFS",
+        "url": "https://gtfs.gptd.cadavl.com/GPTD/GTFS/GTFS_GPTD.zip",
+        "cacheFileName": "greater-portland-metro-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F497D",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gtfsrt.gptd.cadavl.com/ProfilGtfsRt2_0RSProducer-GPTD/VehiclePosition.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gtfsrt.gptd.cadavl.com/ProfilGtfsRt2_0RSProducer-GPTD/TripUpdate.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gtfsrt.gptd.cadavl.com/ProfilGtfsRt2_0RSProducer-GPTD/Alert.pb",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.gpmetro.org/rider-alerts-service-changes/",
+      "noticeBlocks": {
+        "block": ".accordion_bk"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "requestTimeoutMs": 8000,
+      "retireWhileFailed": true,
+      "language": "en",
+      "pollIntervalSeconds": 900
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.gpmetro.org/rider-alerts-service-changes/",
+      "noticeBlocks": {
+        "block": ".alert-bar"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "requestTimeoutMs": 8000,
+      "retireWhileFailed": true,
+      "language": "en",
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "7",
+      "8",
+      "9A",
+      "9B",
+      "21",
+      "24A",
+      "24B",
+      "25",
+      "BRZ",
+      "HSK"
+    ],
+    "rules": [
+      {
+        "priority": 210,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?!(?:.*\\bno\\b){2})(?!.*\\b(?:not|none|suspen\\w*|cancel\\w*|closures?|\\w+n['’]t)\\b)(?!.*(?<!\\ball metro offices )\\b(?:will be|is|are) closed\\b).*\\bthere will be no service on (?:christmas|new year['’]?s) day\\b"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "route cancelled",
+            "route canceled",
+            "routes cancelled",
+            "routes canceled",
+            "service cancelled",
+            "service canceled",
+            "service is cancelled",
+            "service is canceled",
+            "not running",
+            "will not be running",
+            "not operating",
+            "will not run",
+            "will not operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["cancelled", "canceled", "cancellation", "delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

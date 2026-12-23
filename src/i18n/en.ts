@@ -319,6 +319,7 @@ export const en = {
   Massachusetts: "Massachusetts",
   "South Carolina": "South Carolina",
   Pennsylvania: "Pennsylvania",
+  Maine: "Maine",
   "Service information": "Service information",
   "Close service information": "Close service information",
   "Transit networks": "Transit networks",

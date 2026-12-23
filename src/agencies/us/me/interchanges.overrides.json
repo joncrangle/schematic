@@ -1,0 +1,70 @@
+{
+  "hubs": [
+    {
+      "id": "amtrak-greater-portland-metro-portland-transportation-center",
+      "endpoints": [
+        {
+          "agencyId": "greater-portland-metro",
+          "stationName": "Portland Transportation Center",
+          "stationId": "ptc"
+        },
+        {
+          "agencyId": "amtrak",
+          "stationName": "Portland",
+          "feedStopIds": ["POR"]
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-greater-portland-metro-congress-street",
+      "endpoints": [
+        {
+          "agencyId": "greater-portland-metro",
+          "stationName": "Maine Medical Center",
+          "stationId": "maine-med"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "City of Portland",
+          "feedStopIds": ["099411f9-2fc2-41d7-a66b-f2a93cf0d10d"]
+        }
+      ]
+    },
+    {
+      "id": "amtrak-greater-portland-metro-freeport",
+      "endpoints": [
+        {
+          "agencyId": "greater-portland-metro",
+          "stationName": "Freeport",
+          "stationId": "freeport"
+        },
+        {
+          "agencyId": "amtrak",
+          "stationName": "Freeport Amtrak Station",
+          "feedStopIds": ["FRE"]
+        }
+      ]
+    },
+    {
+      "id": "amtrak-flixbus-us-greater-portland-metro-brunswick",
+      "endpoints": [
+        {
+          "agencyId": "greater-portland-metro",
+          "stationName": "Brunswick Station",
+          "stationId": "brunswick"
+        },
+        {
+          "agencyId": "amtrak",
+          "stationName": "Brunswick Amtrak Station",
+          "feedStopIds": ["BRK"]
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Brunswick Station (Maine)",
+          "feedStopIds": ["90d4741b-f590-4f4d-8d41-1a56218f0f31"]
+        }
+      ]
+    }
+  ],
+  "exclusions": []
+}
