@@ -1625,6 +1625,15 @@ These run after decoding, for direct and daemon sources alike:
   stops, so it stays unread. When the operator says so elsewhere, declare the list's heading in
   **`closedHolidaysLabel`**.
 
+  A list may also follow "FT public transit buses will not operate on the following federal
+  holidays:". "Print Page" above it, and a line giving whom to contact about holiday schedules
+  below it, are passed over.
+
+  Rows such as "Good Friday | March 26, 2027" under "FT runs regular hours Monday through Friday,
+  except on the following holidays." close each date, when the line names the agency exactly.
+  Only the table is read, so the rest of a schedules page puts no day in doubt. A row with a
+  "|" that isn't a known holiday and a full date leaves the whole table unread.
+
   A weekday named beside a break, as in "no service on Sundays or from December 25 through January 1",
   also closes the last one before the break and the first one after it. Later ones aren't added, since
   the notice may outlast its season. "From December 25" alone gives no end, so it stays unread.
@@ -1638,6 +1647,11 @@ These run after decoding, for direct and daemon sources alike:
   What stops may stand in brackets, as in "CLOSED (no fixed-route or Dial-A-Ride services)", when
   it names fixed routes, buses or transit. A bracket that names only another service leaves the
   sentence unread.
+
+  Weekly hours don't put a closed day in doubt when the line over them gives both ends of the
+  weeks they cover, as in "December 19 – 24, 2026 and January 2 – 14, 2027", and the closed
+  day is in none of them. Each row under it names its weekdays, then their hours or "No service".
+  A title such as "Fictional Transit hours of operation" only says whose hours follow.
 
   These don't put a closed day in doubt: a schedule's season, such as "Break Schedule will begin
   12/10/2026 and run through 01/08/2027", unless it is the regular one; "There will be no Night Owl
