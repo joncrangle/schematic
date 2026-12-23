@@ -16,5 +16,30 @@
       ]
     }
   ],
-  "exclusions": []
+  "exclusions": [
+    {
+      "left": {
+        "agencyId": "mmvta",
+        "stationName": "Smithfield St",
+        "stationId": "smithfield-street"
+      },
+      "right": {
+        "agencyId": "westmoreland-transit",
+        "stationName": "Blvd of Allies + Cherry Way FS",
+        "feedStopIds": ["5923"]
+      }
+    },
+    {
+      "left": {
+        "agencyId": "mmvta",
+        "stationName": "Smithfield St",
+        "stationId": "smithfield-street"
+      },
+      "right": {
+        "agencyId": "westmoreland-transit",
+        "stationName": "Blvd of Allies + Wood St",
+        "feedStopIds": ["41"]
+      }
+    }
+  ]
 }
