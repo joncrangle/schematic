@@ -27,6 +27,7 @@ import {
   closedHolidays,
   closingCalendar,
   closureCards,
+  exceptedHolidays,
   holidayDate,
   isBesideService,
   isEarlyDay,
@@ -587,6 +588,27 @@ function cityListClosures(
     read.flatMap((reading) =>
       typeof reading === "object" ? reading.days.map((day) => [day, sentence] as const) : [],
     ),
+  );
+}
+
+/**
+ * Days a table excepts from the agency's regular hours. The page around it describes ordinary
+ * service, so only the table is read.
+ */
+function exceptedClosures(
+  text: string,
+  publication: Publication,
+  agency: Agency,
+): ReadonlyMap<number, string> {
+  const read = exceptedHolidays(text);
+  if (!read || !isOwnName(read.subject, agency)) return new Map();
+  return new Map(
+    read.rows.flatMap(({ holiday, date }) => {
+      const day = readSentence(`No service on ${date}.`, publication);
+      return typeof day === "object"
+        ? day.days.map((one) => [one, `No service on ${holiday}, ${date}.`] as const)
+        : [];
+    }),
   );
 }
 
@@ -1485,9 +1507,12 @@ function addedClosures(
     ...closuresExcept(alert, text, publication, agency),
     ...areaClosures(alert, text, publication, agency),
   ]);
-  const inCity = cityListClosures(alert.title, text, publication, agency);
+  const listed = new Map([
+    ...cityListClosures(alert.title, text, publication, agency),
+    ...exceptedClosures(text, publication, agency),
+  ]);
   const closures = new Map([
-    ...inCity,
+    ...listed,
     ...[...partial].map(([day, { sentence }]) => [day, sentence] as const),
     ...labelled.closures,
     ...stated.closures,
@@ -1505,7 +1530,7 @@ function addedClosures(
         : undefined);
     // A board that keeps old notices would otherwise list last year's closures.
     if (!wholeDay || day < publication.updated - NEAR) return [];
-    const isWhole = labelled.closures.has(day) || stated.closures.has(day) || inCity.has(day);
+    const isWhole = labelled.closures.has(day) || stated.closures.has(day) || listed.has(day);
     const routeIds = isWhole ? undefined : partial.get(day)?.routeIds;
     const period = { ...wholeDay, startsAt: wholeDay.startsAt + lateRunEnd(text, day) };
     return [

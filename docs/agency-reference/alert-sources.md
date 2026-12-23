@@ -1625,6 +1625,15 @@ These run after decoding, for direct and daemon sources alike:
   stops, so it stays unread. When the operator says so elsewhere, declare the list's heading in
   **`closedHolidaysLabel`**.
 
+  A list may also follow "FT public transit buses will not operate on the following federal
+  holidays:". "Print Page" above it, and a line giving whom to contact about holiday schedules
+  below it, are passed over.
+
+  Rows such as "Good Friday | March 26, 2027" under "FT runs regular hours Monday through Friday,
+  except on the following holidays." close each date, when the line names the agency exactly.
+  Only the table is read, so the rest of a schedules page puts no day in doubt. A row with a
+  "|" that isn't a known holiday and a full date leaves the whole table unread.
+
   A weekday named beside a break, as in "no service on Sundays or from December 25 through January 1",
   also closes the last one before the break and the first one after it. Later ones aren't added, since
   the notice may outlast its season. "From December 25" alone gives no end, so it stays unread.

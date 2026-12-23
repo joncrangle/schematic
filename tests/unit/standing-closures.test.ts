@@ -381,6 +381,48 @@ describe("an undated list of the holidays without service", () => {
   });
 });
 
+describe("a printed page's holiday list with a contact line under it", () => {
+  const page = {
+    title: "Holiday Schedule",
+    description: [
+      "Print Page",
+      "Please note that Fictional Area Transit public transit buses will not operate on the following federal holidays:",
+      "New Year Day",
+      "Memorial Day",
+      "Thanksgiving Day",
+      "Christmas Day",
+      "For further information on holiday schedules, please contact the Fictional Area Transit at 716-555-0100 Ext. 30",
+    ].join("\n"),
+  };
+
+  it.each(["2026-12-25", "2027-01-01"])("closes the network on %s", (day) => {
+    expect(closuresAt(`${day}T17:00:00Z`, page)).toMatchObject([
+      { id: `notice#date-${day}`, severity: "severe", scope: "network" },
+    ]);
+  });
+});
+
+describe("holidays a schedule page excepts from regular hours", () => {
+  const manifest = { ...agency, name: "Fictional Express" };
+  const page = (row: string) => ({
+    title: "System Map",
+    description: [
+      "Schedules show weekday service, except on select holidays.",
+      "Fictional Express runs regular hours Monday through Friday, except on the following holidays.",
+      "New Year's Day | January 1, 2027",
+      row,
+      "Weather or other events may impact service.",
+    ].join("\n"),
+  });
+  const closedOn = (day: string, row: string) =>
+    closuresAt(`${day}T17:00:00Z`, page(row), manifest).map(({ severity }) => severity);
+
+  it("closes a listed day, and none of a table with a row it can't read", () => {
+    expect(closedOn("2027-01-01", "Christmas Day | December 25, 2027")).toEqual(["severe"]);
+    expect(closedOn("2027-01-01", "Christmas Eve | ends at noon")).toEqual([]);
+  });
+});
+
 describe("a notice laid out as one part under each bare date", () => {
   const closed = (
     description: string,

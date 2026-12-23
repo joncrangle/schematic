@@ -485,7 +485,7 @@ const LISTED_HOLIDAYS: readonly (readonly [
   name: RegExp,
   date: (year: number, country: string | undefined) => number | undefined,
 ])[] = [
-  [/^new year'?s(?: day)?$/iu, (year) => Date.UTC(year, 0, 1)],
+  [/^new year(?:'?s(?: day)?| day)$/iu, (year) => Date.UTC(year, 0, 1)],
   [/^(?:martin luther king|mlk)(?: jr)? day$/iu, (year) => nthWeekday(year, 0, 1, 3)],
   [/^president(?:s'?|'s) day$/iu, (year) => nthWeekday(year, 1, 1, 3)],
   [/^good friday$/iu, (year) => easter(year) - 2 * DAY],
@@ -636,11 +636,11 @@ export function listedHolidays(
   now: number,
   country: string | undefined,
 ) {
-  const { holidayHeading, usualHours, listNote, changeNote } = listWording();
+  const { holidayHeading, usualHours, listNote, contactNote, changeNote } = listWording();
   const body = text
     .split(/\r?\n/u)
-    .map(plain)
-    .filter((line) => line && !/^\[[^\]]*\]\([^)]*\)$/u.test(line));
+    .map((line) => plain(line).replace(LEAD_IN, ""))
+    .filter((line) => line && !/^(?:\[[^\]]*\]\([^)]*\)|print page)$/iu.test(line));
   const lines =
     holidayHeading.test(plain(title)) && key(body[0]) !== key(title)
       ? [plain(title), ...body]
@@ -657,7 +657,9 @@ export function listedHolidays(
       ? Number(year) < new Date(now).getUTCFullYear()
       : listNote.test(bareOf(sentence)) || isBesideService(sentence);
   };
-  const end = rest.findIndex((line) => sentencesOf(line).every(isNote));
+  // The full stop of "Ext." would end a sentence, so a contact line is read whole.
+  const isNoteLine = (line: string) => contactNote.test(line) || sentencesOf(line).every(isNote);
+  const end = rest.findIndex(isNoteLine);
   const rows = end < 0 ? rest : rest.slice(0, end);
   const notes = end < 0 ? [] : rest.slice(end);
   const days = rows.map((name) => nearestHoliday(name, now, country));
@@ -665,21 +667,32 @@ export function listedHolidays(
     days.length < 3 ||
     days.includes(undefined) ||
     new Set(days).size !== days.length ||
-    !notes.every((line) => sentencesOf(line).every(isNote))
+    !notes.every(isNoteLine)
   )
     return undefined;
-  const { subject, what, operator } = holidayHeading.exec(lines[at]!)!.groups!;
+  const { subject, what, operator, buses } = holidayHeading.exec(lines[at]!)!.groups!;
   return {
     // Told apart, so an agency that also runs trains isn't closed by its buses.
-    subject: operator ?? `${subject ?? ""} ${/^bus/iu.test(what!) ? "buses" : "services"}`.trim(),
+    subject:
+      (operator && `${operator}${buses ? " buses" : ""}`) ??
+      `${subject ?? ""} ${/^bus/iu.test(what!) ? "buses" : "services"}`.trim(),
     sentences: days.map((day) => `No service on ${day}.`),
   };
 }
 
 function compileLists() {
   return {
+    exceptedHeading: new GatedPattern(
+      / except (?:on )?the following holidays/iu,
+      String.raw`^(?<subject>.{1,60}?) runs regular (?:hours|service) ${WEEKDAY} (?:through|to) ${WEEKDAY},? except (?:on )?the following holidays[.:]?$`,
+      "iu",
+    ),
+    exceptedRow: new RegExp(
+      String.raw`^(?<holiday>[^|]+?) ?\| ?(?<date>${MONTH} \d{1,2}, \d{4})$`,
+      "iu",
+    ),
     holidayHeading:
-      /^(?:(?<subject>.{1,60}?) )??(?<what>(?:(?:bus|transit) )?services?) (?:(?:is|are|will be) not (?:provided|available|offered)|will not be (?:provided|available|offered)|(?:(?:is|are|will be) )?closed?)(?: on)?(?: the day of)? (?:the following|these) holidays:$|^(?<operator>.{1,60}?) (?:does|do|will) not (?:operate|run) on(?: (?:the following|these) holidays)? ?[-\u2013\u2014:]$/iu,
+      /^(?:(?<subject>.{1,60}?) )??(?<what>(?:(?:bus|transit) )?services?) (?:(?:is|are|will be) not (?:provided|available|offered)|will not be (?:provided|available|offered)|(?:(?:is|are|will be) )?closed?)(?: on)?(?: the day of)? (?:the following|these) holidays:$|^(?<operator>.{1,60}?)(?<buses> public transit buses)? (?:does|do|will) not (?:operate|run) on(?: (?:the following|these)(?: federal)? holidays)? ?[-\u2013\u2014:]$/iu,
     /** An opening remark on the days service usually runs, which holidays are the exceptions to. */
     usualHours: new GatedPattern(
       / runs |^please refer to /iu,
@@ -688,11 +701,34 @@ function compileLists() {
     ),
     listNote:
       /^(?:in the event that any of the previous holidays fall on saturday or sunday, [\p{L}&' -]{1,60} administrati(?:on|ve) offices? will close in observ(?:ation|ance) of the holiday on a weekday|each closure date is detailed below|find more details below)$/iu,
+    contactNote:
+      /^for (?:further|more) information (?:on|about) holiday schedules?, please contact [\p{L}' ]{1,60} at [\d()+ .-]+(?:ext\.? ?\d+)?\.?$/iu,
     changeNote: /^service holidays and holiday closures will be changing in (?<year>\d{4})$/iu,
   };
 }
 let compiledLists: ReturnType<typeof compileLists> | undefined;
 const listWording = () => (compiledLists ??= compileLists());
+
+/**
+ * Reads the dated rows under a line such as "FT runs regular hours Monday through Friday, except
+ * on the following holidays." Each row is "Holiday | date". One that reads otherwise leaves the
+ * whole table unread.
+ */
+export function exceptedHolidays(text: string) {
+  const { exceptedHeading, exceptedRow } = listWording();
+  const lines = text.split(/\r?\n/u).map(plain).filter(Boolean);
+  const at = lines.findIndex((line) => exceptedHeading.test(line));
+  if (at < 0) return undefined;
+  const rest = lines.slice(at + 1);
+  const end = rest.findIndex((line) => !line.includes("|"));
+  const rows = (end < 0 ? rest : rest.slice(0, end)).map((row) => exceptedRow.exec(row)?.groups);
+  return rows.every((row) => row && LISTED_HOLIDAYS.some(([name]) => name.test(row.holiday!)))
+    ? {
+        subject: exceptedHeading.exec(lines[at]!)!.groups!.subject!,
+        rows: rows.map((row) => ({ holiday: row!.holiday!, date: row!.date! })),
+      }
+    : undefined;
+}
 
 /** Holidays on which every route but the ones named stops. */
 export function lossExcept(sentence: string) {
