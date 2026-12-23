@@ -1,0 +1,104 @@
+{
+  "id": "marc",
+  "name": "MARC Train",
+  "shortName": "MARC",
+  "serviceArea": "Maryland, Washington, D.C. and West Virginia",
+  "brandColor": "#1C2168",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "md"
+  },
+  "bounds": [
+    { "minLat": 39.21, "maxLat": 39.32, "minLon": -76.72, "maxLon": -76.57 },
+    { "minLat": 39.2, "maxLat": 39.49, "minLon": -78.0, "maxLon": -77.36 },
+    { "minLat": 39.02, "maxLat": 39.2, "minLon": -77.34, "maxLon": -77.02 },
+    { "minLat": 38.98, "maxLat": 39.01, "minLon": -77.05, "maxLon": -77.01 },
+    { "minLat": 38.875, "maxLat": 38.915, "minLon": -77.04, "maxLon": -76.98 },
+    { "minLat": 38.94, "maxLat": 39.2, "minLon": -76.95, "maxLon": -76.66 },
+    { "minLat": 39.3, "maxLat": 39.58, "minLon": -76.43, "maxLon": -76.04 }
+  ],
+  "focus": { "lat": 39.0, "lon": -76.9 },
+  "cityPresets": [
+    { "name": "Washington Union Station", "lat": 38.899036, "lon": -77.006795 },
+    { "name": "Baltimore Penn Station", "lat": 39.307198, "lon": -76.615715 },
+    { "name": "Frederick", "lat": 39.411687, "lon": -77.40515 }
+  ],
+  "modes": ["rail"],
+  "stationService": {
+    "routeType": "rail",
+    "livePredictions": false
+  },
+  "attribution": {
+    "name": "Maryland Department of Transportation Maryland Transit Administration (MDOT MTA)",
+    "url": "https://www.mta.maryland.gov/developer-resources",
+    "license": "No explicit data licence or reuse terms were found for the MARC GTFS and real-time feeds. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "routeShortNames": {
+    "11704": "Brunswick",
+    "11705": "Penn",
+    "11706": "Camden"
+  },
+  "popularSurfaceRoutes": ["11705", "11704", "11706"],
+  "staticTopology": {
+    "source": "seed",
+    "sourceAgencyIds": ["30034"],
+    "feeds": [
+      {
+        "name": "MDOT MTA MARC GTFS",
+        "url": "https://feeds.mta.maryland.gov/gtfs/marc",
+        "cacheFileName": "marc-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://mdotmta-gtfs-rt.s3.amazonaws.com/MARC+RT/marc-vp.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://mdotmta-gtfs-rt.s3.amazonaws.com/MARC+RT/marc-tu.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://feeds.mta.maryland.gov/alerts.pb",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["11704", "11705", "11706"],
+    "rules": [
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(delay(s|ed)?|cancell?(ed|ations?)?|closed|closures?|suspend\\w*|reduced|holiday service|R schedule|single[- ]track\\w*|bus bridge)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
