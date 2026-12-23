@@ -1,5 +1,27 @@
 {
+  "boardingIdentityAgencyIds": ["pittsburgh-regional-transit"],
   "hubs": [
+    {
+      "id": "mmvta-pittsburgh-regional-transit-square",
+      "endpoints": [
+        {
+          "agencyId": "mmvta",
+          "stationId": "station-square",
+          "stationName": "Station Square",
+          "feedStopIds": ["6096", "9827"]
+        },
+        {
+          "agencyId": "pittsburgh-regional-transit",
+          "stationId": "station-square",
+          "stationName": "Station Square",
+          "feedStopIds": ["11216", "4841", "77", "78"]
+        }
+      ],
+      "badgeOffsets": {
+        "pittsburgh-regional-transit": { "dx": 63, "dy": 50 },
+        "mmvta": { "dx": -51.65, "dy": -28 }
+      }
+    },
     {
       "id": "indigo-flixbus-us-kovalchick",
       "endpoints": [

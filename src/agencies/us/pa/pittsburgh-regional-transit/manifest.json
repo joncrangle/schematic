@@ -1,0 +1,352 @@
+{
+  "id": "pittsburgh-regional-transit",
+  "name": "Pittsburgh Regional Transit",
+  "shortName": "PRT",
+  "serviceArea": "Pittsburgh and Allegheny County, Pennsylvania",
+  "brandColor": "#004F9E",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "pa"
+  },
+  "bounds": [
+    {
+      "minLat": 40.4345,
+      "maxLat": 40.4475,
+      "minLon": -80.012,
+      "maxLon": -79.9925
+    },
+    {
+      "minLat": 40.443,
+      "maxLat": 40.447,
+      "minLon": -79.9932,
+      "maxLon": -79.991
+    },
+    {
+      "minLat": 40.449,
+      "maxLat": 40.4575,
+      "minLon": -79.9925,
+      "maxLon": -79.974
+    },
+    {
+      "minLat": 40.434,
+      "maxLat": 40.459,
+      "minLon": -79.974,
+      "maxLon": -79.92
+    },
+    {
+      "minLat": 40.434,
+      "maxLat": 40.459,
+      "minLon": -79.92,
+      "maxLon": -79.8695
+    },
+    {
+      "minLat": 40.394,
+      "maxLat": 40.408,
+      "minLon": -79.852,
+      "maxLon": -79.837
+    },
+    {
+      "minLat": 40.408,
+      "maxLat": 40.4215,
+      "minLon": -79.852,
+      "maxLon": -79.837
+    },
+    {
+      "minLat": 40.3445,
+      "maxLat": 40.3855,
+      "minLon": -79.825,
+      "maxLon": -79.785
+    },
+    {
+      "minLat": 40.285,
+      "maxLat": 40.38,
+      "minLon": -80.035,
+      "maxLon": -79.98
+    },
+    {
+      "minLat": 40.4345,
+      "maxLat": 40.449,
+      "minLon": -79.9925,
+      "maxLon": -79.974
+    },
+    {
+      "minLat": 40.4475,
+      "maxLat": 40.4575,
+      "minLon": -80.02,
+      "maxLon": -79.9925
+    },
+    {
+      "minLat": 40.4245,
+      "maxLat": 40.4345,
+      "minLon": -80.012,
+      "maxLon": -79.985
+    },
+    {
+      "minLat": 40.4,
+      "maxLat": 40.5,
+      "minLon": -80.06,
+      "maxLon": -79.9
+    },
+    {
+      "minLat": 40.4,
+      "maxLat": 40.57,
+      "minLon": -80.23,
+      "maxLon": -80.06
+    },
+    {
+      "minLat": 40.5,
+      "maxLat": 40.57,
+      "minLon": -80.06,
+      "maxLon": -79.9
+    },
+    {
+      "minLat": 40.285,
+      "maxLat": 40.4,
+      "minLon": -80.07,
+      "maxLon": -80.0
+    },
+    {
+      "minLat": 40.27,
+      "maxLat": 40.67,
+      "minLon": -80.26,
+      "maxLon": -79.7
+    }
+  ],
+  "focus": {
+    "lat": 40.4406,
+    "lon": -79.9959
+  },
+  "cityPresets": [
+    {
+      "name": "Steel Plaza Station",
+      "lat": 40.439562,
+      "lon": -79.995332
+    },
+    {
+      "name": "East Liberty Station",
+      "lat": 40.459448,
+      "lon": -79.923137
+    },
+    {
+      "name": "South Hills Village Station",
+      "lat": 40.339308,
+      "lon": -80.053341
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "51",
+    "P1",
+    "28X",
+    "61C",
+    "71A",
+    "61D",
+    "G2",
+    "16",
+    "8",
+    "82",
+    "54",
+    "91"
+  ],
+  "modes": ["rail", "bus"],
+  "stationService": [
+    {
+      "routeType": "rail"
+    },
+    {
+      "routeType": "bus"
+    }
+  ],
+  "routeInterpretation": {
+    "routeTypeRules": [
+      {
+        "routeType": "rail",
+        "routeIds": ["BLUE", "RED", "SLVR", "DQI", "MI"]
+      }
+    ]
+  },
+  "routeShortNames": {
+    "BLUE": "Blue",
+    "RED": "Red",
+    "SLVR": "Silver"
+  },
+  "attribution": {
+    "name": "Pittsburgh Regional Transit",
+    "url": "https://www.rideprt.org/business-resources/web-developer-resources/",
+    "license": "Reproduced with permission granted by Pittsburgh Regional Transit (PRT). The information has been provided by means of a nonexclusive, limited, and revocable license granted by PRT. PRT does not guarantee the accuracy, adequacy, completeness, or usefulness of any information. PRT provides this information \"as is\" without warranty of any kind, express or implied, including, but not limited to, warranties of merchantability or fitness for a particular purpose and assumes no responsibility for anyone's use of the information.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "additionalRouteTypes": [1, 7],
+    "excludedRouteIds": ["TEST"],
+    "feeds": [
+      {
+        "name": "Pittsburgh Regional Transit GTFS",
+        "url": "https://www.rideprt.org/developerresources/gtfs.zip",
+        "cacheFileName": "pittsburgh-regional-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#004F9E",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://truetime.rideprt.org/gtfsrt-bus/vehicles",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "vehicle_positions",
+        "url": "https://truetime.rideprt.org/gtfsrt-train/vehicles",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://truetime.rideprt.org/gtfsrt-bus/trips",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://truetime.rideprt.org/gtfsrt-train/trips",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "stopIdOverrides": {
+          "5": "99999",
+          "6": "99998",
+          "7": "99997",
+          "8": "99996",
+          "20": "99987",
+          "21": "17482",
+          "22": "22280",
+          "23": "99984",
+          "24": "99983",
+          "26": "99981",
+          "27": "99980",
+          "28": "99979",
+          "29": "99978",
+          "31": "99976",
+          "32": "99975",
+          "33": "99974",
+          "34": "99973",
+          "35": "99972",
+          "36": "99971",
+          "38": "99969",
+          "39": "99968",
+          "41": "99966",
+          "42": "99965",
+          "43": "99964",
+          "44": "99963",
+          "56": "99951",
+          "59": "99949",
+          "60": "99948"
+        },
+        "ownStopNumbering": true
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://truetime.rideprt.org/gtfsrt-bus/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "gtfs-rt",
+      "url": "https://truetime.rideprt.org/gtfsrt-train/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["RED", "BLUE", "SLVR", "P1", "P3", "G2", "28X", "61C", "71A", "51"],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus |rail |light rail |train |incline )?service\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)",
+            "\\b(bus|rail) (shuttles?|substitution|bridges?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 200,
+        "match": {
+          "titleIncludes": ["elevator", "escalator"]
+        },
+        "result": {
+          "kind": "accessibility",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 190,
+        "match": {
+          "titleIncludes": ["readyfare card information"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "MODIFIED_SERVICE",
+            "STOP_MOVED",
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

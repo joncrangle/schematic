@@ -118,6 +118,74 @@
     ]
   },
   {
+    "id": "beaver-county-transit-pittsburgh-regional-transit-ambridgeparkride",
+    "endpoints": [
+      {
+        "agencyId": "beaver-county-transit",
+        "stationName": "Ambridge Park & Ride",
+        "stationId": "ambridge"
+      },
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "AMBRIDGE PARK AND RIDE",
+        "feedStopIds": [
+          "16051",
+          "23063"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "beaver-county-transit-pittsburgh-regional-transit-westmoreland-transit-gateway",
+    "endpoints": [
+      {
+        "agencyId": "beaver-county-transit",
+        "stationName": "Liberty Ave + Gateway #4",
+        "feedStopIds": [
+          "20295"
+        ]
+      },
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Gateway",
+        "stationId": "gateway"
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "Stanwix St + Fourth Ave (PPG Place)",
+        "feedStopIds": [
+          "2261",
+          "43"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "beaver-county-transit-pittsburgh-regional-transit-westmoreland-transit-marketsquare",
+    "endpoints": [
+      {
+        "agencyId": "beaver-county-transit",
+        "stationName": "Liberty Ave + Market St",
+        "feedStopIds": [
+          "3405",
+          "45"
+        ]
+      },
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Market Square",
+        "stationId": "market-square"
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "Blvd of Allies + Wood St",
+        "feedStopIds": [
+          "41"
+        ]
+      }
+    ]
+  },
+  {
     "id": "camtran-westmoreland-transit-transitcenter",
     "endpoints": [
       {
@@ -409,6 +477,670 @@
         "agencyId": "red-rose-transit",
         "stationName": "Park City",
         "stationId": "park-city"
+      }
+    ]
+  },
+  {
+    "id": "mmvta-pittsburgh-regional-transit-beagle-21caca3b2a1b",
+    "endpoints": [
+      {
+        "agencyId": "mmvta",
+        "stationName": "Route 88 + Beagle  Dr",
+        "feedStopIds": [
+          "994"
+        ]
+      },
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Beagle",
+        "stationId": "beagle"
+      }
+    ]
+  },
+  {
+    "id": "mmvta-pittsburgh-regional-transit-beagle-51a340f23f2e",
+    "endpoints": [
+      {
+        "agencyId": "mmvta",
+        "stationName": "Route 88 + Phillippi Ave",
+        "feedStopIds": [
+          "955"
+        ]
+      },
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Beagle",
+        "stationId": "beagle"
+      }
+    ]
+  },
+  {
+    "id": "mmvta-pittsburgh-regional-transit-castleshannon",
+    "endpoints": [
+      {
+        "agencyId": "mmvta",
+        "stationName": "Castle Shannon",
+        "stationId": "castle-shannon",
+        "feedStopIds": [
+          "967",
+          "982"
+        ]
+      },
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Washington Junction",
+        "stationId": "washington-junction",
+        "feedStopIds": [
+          "81",
+          "82"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "pittsburgh-regional-transit": {
+        "dx": -59.35,
+        "dy": -28
+      },
+      "mmvta": {
+        "dx": -49.65,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "mmvta-pittsburgh-regional-transit-hillcrest",
+    "endpoints": [
+      {
+        "agencyId": "mmvta",
+        "stationName": "Route 88 + Hillcrest Shopping",
+        "feedStopIds": [
+          "965"
+        ]
+      },
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Hillcrest",
+        "stationId": "hillcrest"
+      }
+    ]
+  },
+  {
+    "id": "mmvta-pittsburgh-regional-transit-killarney",
+    "endpoints": [
+      {
+        "agencyId": "mmvta",
+        "stationName": "Castle Shannon -  Rte. 88 at Killarney D",
+        "feedStopIds": [
+          "1001"
+        ]
+      },
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Killarney",
+        "stationId": "killarney"
+      }
+    ]
+  },
+  {
+    "id": "mmvta-pittsburgh-regional-transit-kingsschoolroad",
+    "endpoints": [
+      {
+        "agencyId": "mmvta",
+        "stationName": "Route 88 + Kings School Rd",
+        "feedStopIds": [
+          "957",
+          "992"
+        ]
+      },
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Kings School Road",
+        "stationId": "kings-school-road"
+      }
+    ]
+  },
+  {
+    "id": "mmvta-pittsburgh-regional-transit-library",
+    "endpoints": [
+      {
+        "agencyId": "mmvta",
+        "stationName": "Library: Route 88 after Brownsville Dr",
+        "feedStopIds": [
+          "933",
+          "949"
+        ]
+      },
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Library",
+        "stationId": "library"
+      }
+    ]
+  },
+  {
+    "id": "mmvta-pittsburgh-regional-transit-loganroad",
+    "endpoints": [
+      {
+        "agencyId": "mmvta",
+        "stationName": "Route 88 + Logan Rd",
+        "feedStopIds": [
+          "958",
+          "991"
+        ]
+      },
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Logan Road",
+        "stationId": "logan-road"
+      }
+    ]
+  },
+  {
+    "id": "mmvta-pittsburgh-regional-transit-sandycreek",
+    "endpoints": [
+      {
+        "agencyId": "mmvta",
+        "stationName": "Route 88 + Keystone Ct",
+        "feedStopIds": [
+          "954",
+          "995"
+        ]
+      },
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Sandy Creek",
+        "stationId": "sandy-creek"
+      }
+    ]
+  },
+  {
+    "id": "mmvta-pittsburgh-regional-transit-sarah",
+    "endpoints": [
+      {
+        "agencyId": "mmvta",
+        "stationName": "Route 88 + Sarah St",
+        "feedStopIds": [
+          "959",
+          "990"
+        ]
+      },
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Sarah",
+        "stationId": "sarah"
+      }
+    ]
+  },
+  {
+    "id": "mmvta-pittsburgh-regional-transit-smithfieldst-05c98b95ec87",
+    "endpoints": [
+      {
+        "agencyId": "mmvta",
+        "stationName": "Smithfield St",
+        "stationId": "smithfield-street"
+      },
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "BLVD OF ALLIES + CHERRY WAY FS",
+        "feedStopIds": [
+          "5923"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mmvta-pittsburgh-regional-transit-smithfieldst-56f499036f7c",
+    "endpoints": [
+      {
+        "agencyId": "mmvta",
+        "stationName": "Smithfield St",
+        "stationId": "smithfield-street"
+      },
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "SMITHFIELD ST + THIRD AVE",
+        "feedStopIds": [
+          "4839"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mmvta-pittsburgh-regional-transit-smithroad",
+    "endpoints": [
+      {
+        "agencyId": "mmvta",
+        "stationName": "Route 88 + Connor Rd",
+        "feedStopIds": [
+          "968",
+          "981"
+        ]
+      },
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Smith Road",
+        "stationId": "smith-road"
+      }
+    ]
+  },
+  {
+    "id": "mmvta-pittsburgh-regional-transit-square",
+    "endpoints": [
+      {
+        "agencyId": "mmvta",
+        "stationName": "Station Square",
+        "stationId": "station-square",
+        "feedStopIds": [
+          "6096",
+          "9827"
+        ]
+      },
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Station Square",
+        "stationId": "station-square",
+        "feedStopIds": [
+          "11216",
+          "4841",
+          "77",
+          "78"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "pittsburgh-regional-transit": {
+        "dx": 63,
+        "dy": 50
+      },
+      "mmvta": {
+        "dx": -51.65,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "mmvta-pittsburgh-regional-transit-westlibrary",
+    "endpoints": [
+      {
+        "agencyId": "mmvta",
+        "stationName": "Route 88 + Library T Crossing",
+        "feedStopIds": [
+          "952",
+          "953",
+          "996",
+          "997"
+        ]
+      },
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "West Library",
+        "stationId": "west-library"
+      }
+    ]
+  },
+  {
+    "id": "mmvta-pittsburgh-regional-transit-willow",
+    "endpoints": [
+      {
+        "agencyId": "mmvta",
+        "stationName": "Route 88 + Castle Shannon Blvd",
+        "feedStopIds": [
+          "904"
+        ]
+      },
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Willow",
+        "stationId": "willow"
+      }
+    ]
+  },
+  {
+    "id": "new-castle-area-transit-pittsburgh-regional-transit-allegheny",
+    "endpoints": [
+      {
+        "agencyId": "new-castle-area-transit",
+        "stationName": "Rivers Casino",
+        "feedStopIds": [
+          "151"
+        ]
+      },
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Allegheny",
+        "stationId": "allegheny"
+      }
+    ]
+  },
+  {
+    "id": "pittsburgh-regional-transit-westmoreland-transit-carnegiemellon",
+    "endpoints": [
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Carnegie Mellon",
+        "stationId": "carnegie-mellon"
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "Fifth Ave + Moorewood Ave",
+        "feedStopIds": [
+          "1167",
+          "1177"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pittsburgh-regional-transit-westmoreland-transit-duquesneuniversity",
+    "endpoints": [
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Duquesne University",
+        "stationId": "duquesne-university"
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "Fifth Ave + Washington Place",
+        "feedStopIds": [
+          "3157"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pittsburgh-regional-transit-westmoreland-transit-fifthatcraig-525a9f6ec780",
+    "endpoints": [
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Fifth at Craig",
+        "stationId": "fifth-craig"
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "Fifth Ave + Craig St",
+        "feedStopIds": [
+          "1170"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pittsburgh-regional-transit-westmoreland-transit-fifthatcraig-5f7cd7d9e82c",
+    "endpoints": [
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Fifth at Craig",
+        "stationId": "fifth-craig"
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "Fifth Ave + Craig St",
+        "feedStopIds": [
+          "1173",
+          "1174"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pittsburgh-regional-transit-westmoreland-transit-fifthathighland",
+    "endpoints": [
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Fifth at Highland",
+        "stationId": "fifth-highland"
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "Fifth Ave + Shady Ave",
+        "feedStopIds": [
+          "8311",
+          "8317"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pittsburgh-regional-transit-westmoreland-transit-fifthatnegley-617e4bcf57ab",
+    "endpoints": [
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Fifth at Negley",
+        "stationId": "fifth-negley"
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "Fifth Ave + Negley Ave",
+        "feedStopIds": [
+          "3143"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pittsburgh-regional-transit-westmoreland-transit-fifthatnegley-bf620b1fd171",
+    "endpoints": [
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Fifth at Negley",
+        "stationId": "fifth-negley"
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "Fifth Ave + Negley Ave",
+        "feedStopIds": [
+          "3257"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pittsburgh-regional-transit-westmoreland-transit-fifthatpenn-a58ff9a783e7",
+    "endpoints": [
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Fifth at Penn",
+        "stationId": "fifth-penn"
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "5th Ave + Hamilton",
+        "feedStopIds": [
+          "14573",
+          "9257"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pittsburgh-regional-transit-westmoreland-transit-fifthatpenn-b34332185f39",
+    "endpoints": [
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Fifth at Penn",
+        "stationId": "fifth-penn"
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "Fifth Ave + Hastings St FS (Penn)",
+        "feedStopIds": [
+          "20015"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pittsburgh-regional-transit-westmoreland-transit-fifthatpenn-db511ad3f104",
+    "endpoints": [
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Fifth at Penn",
+        "stationId": "fifth-penn"
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "Fifth Ave + Penn Ave FS",
+        "feedStopIds": [
+          "20014"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pittsburgh-regional-transit-westmoreland-transit-newkensington",
+    "endpoints": [
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "4TH AVE + CENTRAL CITY PLAZA",
+        "feedStopIds": [
+          "12658"
+        ]
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "New Kensington",
+        "stationId": "new-kensington"
+      }
+    ]
+  },
+  {
+    "id": "pittsburgh-regional-transit-westmoreland-transit-oaklandatatwood",
+    "endpoints": [
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Oakland at Atwood",
+        "stationId": "oakland-atwood",
+        "feedStopIds": [
+          "29",
+          "36",
+          "9023",
+          "9024"
+        ]
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "Oakland (Forbes & Bouquet)",
+        "stationId": "oakland",
+        "feedStopIds": [
+          "29",
+          "30",
+          "35",
+          "36",
+          "9023"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "westmoreland-transit": {
+        "dx": 0,
+        "dy": 28
+      },
+      "pittsburgh-regional-transit": {
+        "dx": 0,
+        "dy": -44
+      }
+    }
+  },
+  {
+    "id": "pittsburgh-regional-transit-westmoreland-transit-uptownatmoultrie-456b29d5aff5",
+    "endpoints": [
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Uptown at Moultrie",
+        "stationId": "uptown-moultrie"
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "Fifth Ave + Wyandotte St",
+        "feedStopIds": [
+          "3149"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pittsburgh-regional-transit-westmoreland-transit-uptownatmoultrie-81396d0bab12",
+    "endpoints": [
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Uptown at Moultrie",
+        "stationId": "uptown-moultrie"
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "Forbes Ave + Jumonville St",
+        "feedStopIds": [
+          "7112"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pittsburgh-regional-transit-westmoreland-transit-wilkinsburg-a16d7e44b25b",
+    "endpoints": [
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Wilkinsburg",
+        "stationId": "wilkinsburg"
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "East Busway + Wilkinsburg Station B",
+        "feedStopIds": [
+          "16111"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pittsburgh-regional-transit-westmoreland-transit-wilkinsburg-b49b217bf3ea",
+    "endpoints": [
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Wilkinsburg",
+        "stationId": "wilkinsburg"
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "Penn Ave + West St (IB)",
+        "feedStopIds": [
+          "7626",
+          "7700"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pittsburgh-regional-transit-westmoreland-transit-wilkinsburg-d6804129885d",
+    "endpoints": [
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Wilkinsburg",
+        "stationId": "wilkinsburg"
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "East Busawy + Wilkinsburg Station D",
+        "feedStopIds": [
+          "16118"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pittsburgh-regional-transit-westmoreland-transit-wilkinsburgrosswood",
+    "endpoints": [
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "ROSS ST + WOOD",
+        "feedStopIds": [
+          "17677"
+        ]
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "Wilkinsburg (Ross & Wood)",
+        "stationId": "wilkinsburg"
       }
     ]
   },

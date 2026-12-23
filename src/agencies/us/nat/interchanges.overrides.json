@@ -1,5 +1,6 @@
 {
   "boardingIdentityAgencyIds": [
+    "pittsburgh-regional-transit",
     "macomb-go-west",
     "valley-transit-appleton",
     "grtc",
@@ -669,6 +670,12 @@
           "stationId": "east-busway",
           "stationName": "East Busway",
           "feedStopIds": ["1350"]
+        },
+        {
+          "agencyId": "pittsburgh-regional-transit",
+          "stationId": "penn-station",
+          "stationName": "Penn Station",
+          "feedStopIds": ["1407", "23112", "5560"]
         }
       ]
     },
