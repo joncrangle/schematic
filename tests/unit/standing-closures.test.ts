@@ -508,7 +508,11 @@ describe("a notice laid out as one part under each bare date", () => {
 });
 
 /** The days in the holiday season with a closure, each with the lines it reaches. */
-const seasonClosures = (title: string, description: string, manifest = agency) =>
+const seasonClosures = (
+  title: string,
+  description: string,
+  manifest: Partial<AgencyManifest> = agency,
+) =>
   ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-02"].flatMap(
     (day) =>
       closuresAt(`${day}T17:00:00Z`, { title, description }, manifest).map(
@@ -801,7 +805,7 @@ describe("an agency named beside offices that close", () => {
 describe("a loss without a day, after a sentence that closes one", () => {
   const OFFICES = "FAT and city offices will be closed on December 25.";
   const LOSS = "There will be no bus service.";
-  const closed = (text: string, manifest = agency) =>
+  const closed = (text: string, manifest?: Partial<AgencyManifest>) =>
     seasonClosures("Holiday Schedule", text, manifest).map(([day]) => day);
 
   it.each([
