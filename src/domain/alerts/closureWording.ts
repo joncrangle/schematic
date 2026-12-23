@@ -78,7 +78,7 @@ function compile() {
       "iu",
     ),
     standingList: new RegExp(
-      String.raw`^(?<subject>.{1,60}?) (?:does|do) not (?:operate|run|provide service) on (?<list>[\p{L}\d' ]+(?:, [\p{L}\d' ]+)*,? (?:and|or|&) [\p{L}\d' ]+)$`,
+      String.raw`^(?<subject>.{1,60}?) (?:does|do|will) not (?:operate|run|provide service) on (?:(?:these|the following) holidays: )?(?<list>[\p{L}\d' ,&-]+)$`,
       "iu",
     ),
     observedOn: /\bholiday falls on a (saturday|sunday)\b/giu,
@@ -122,6 +122,7 @@ function compile() {
         String.raw`we hope the same for you`,
         String.raw`due to the upcoming holidays,? we have (?:two|three|four) stats`,
         String.raw`transit holiday hours:`,
+        String.raw`[\p{L} ]+ is (?:now |currently )?hiring [\p{L}\d -]+`,
         // A standing list's own policy, which moves a day without stating which.
         String.raw`regular (?:day )?service is provided on all other holidays`,
         // Two such sentences read as one, since a weekday's full stop can end an abbreviation.
@@ -207,7 +208,7 @@ function spelledDay(numeric: string, holiday: string): string | undefined {
 }
 
 /** True when a named date is the day its holiday falls on, or the holiday moves each year. */
-function isHolidaysOwn(named: string, holiday: string): boolean {
+export function isHolidaysOwn(named: string, holiday: string): boolean {
   const [, month, date] = /^([a-z]{3})[a-z]*\.? (\d{1,2})/iu.exec(named) ?? [];
   if (!month) return false;
   const stated = holidayDate(holiday);
@@ -440,8 +441,9 @@ const LISTED_HOLIDAYS: readonly (readonly [
   date: (year: number, country: string | undefined) => number | undefined,
 ])[] = [
   [/^new year'?s(?: day)?$/iu, (year) => Date.UTC(year, 0, 1)],
-  [/^(?:martin luther king(?: jr)?|mlk) day$/iu, (year) => nthWeekday(year, 0, 1, 3)],
+  [/^(?:martin luther king|mlk)(?: jr)? day$/iu, (year) => nthWeekday(year, 0, 1, 3)],
   [/^president(?:s'?|'s) day$/iu, (year) => nthWeekday(year, 1, 1, 3)],
+  [/^good friday$/iu, (year) => easter(year) - 2 * DAY],
   // The last Monday of May is the one after the 24th.
   [/^memorial day$/iu, (year) => weekdayFrom(year, 4, 25, 1)],
   [/^juneteenth$/iu, (year) => Date.UTC(year, 5, 19)],
@@ -467,6 +469,20 @@ const LISTED_HOLIDAYS: readonly (readonly [
   [/^boxing day$/iu, (year) => Date.UTC(year, 11, 26)],
   [/^new year'?s eve$/iu, (year) => Date.UTC(year, 11, 31)],
 ];
+
+/** Easter Sunday, by the anonymous Gregorian algorithm. */
+function easter(year: number): number {
+  const century = Math.floor(year / 100);
+  const golden = year % 19;
+  const correction = Math.floor((century - Math.floor((century + 8) / 25) + 1) / 3);
+  const epact = (19 * golden + century - Math.floor(century / 4) - correction + 15) % 30;
+  const [centuryRest, yearOfCentury] = [century % 4, year % 100];
+  const toSunday =
+    (32 + 2 * centuryRest + 2 * Math.floor(yearOfCentury / 4) - epact - (yearOfCentury % 4)) % 7;
+  const shift = Math.floor((golden + 11 * epact + 22 * toSunday) / 451);
+  const days = epact + toSunday - 7 * shift + 114;
+  return Date.UTC(year, Math.floor(days / 31) - 1, (days % 31) + 1);
+}
 
 /** The first such weekday on or after a date. */
 function weekdayFrom(year: number, month: number, date: number, weekday: number): number {
@@ -497,7 +513,16 @@ function nearestHoliday(name: string, now: number, country: string | undefined) 
 export function standingList(sentence: string, now: number, country: string | undefined) {
   const { subject, list } = wording().standingList.exec(bareOf(sentence))?.groups ?? {};
   if (!subject || !list) return undefined;
-  const names = list.split(/,? (?:and|or|&) |, /iu);
+  const listed = list.split(/,? (?:and|or|&) |, /iu);
+  // A day that only ends early isn't closed.
+  const early = / - service will end (?:\d{1,2} (?:hours?|minutes) )?early$/iu;
+  const names = listed.filter((name) => !early.test(name));
+  if (
+    listed.some(
+      (name) => early.test(name) && !nearestHoliday(name.replace(early, ""), now, country),
+    )
+  )
+    return undefined;
   const days = names.map((name) => nearestHoliday(name, now, country));
   const isYearly = names.some((name) => /^(?:memorial|labou?r|thanksgiving)/iu.test(name));
   return days.length < 3 || !isYearly || days.includes(undefined)
@@ -635,13 +660,20 @@ function compileDayList() {
   const holiday = HOLIDAY;
   // A day may give its own holiday before or after its date, and share the month before it.
   const day = (group: (name: string, words: string) => string) =>
-    String.raw`(?:${group("before", holiday)},? )?(?:${group("weekday", WEEKDAY)},? )?(?:${group("month", MONTH)} ${group("date", String.raw`\d{1,2}`)}(?:st|nd|rd|th)?(?:,? ${group("year", String.raw`\d{4}`)})?|${group("numeric", String.raw`\d{1,2}/\d{1,2}(?:/(?:\d{4}|\d{2}))?`)}|${group("short", String.raw`\d{1,2}`)}(?:st|nd|rd|th)?(?:, ${group("shortYear", String.raw`\d{4}`)})?)(?![\d/])(?: ?\(${group("inBrackets", holiday)}\)|, ${group("after", holiday)})?`;
+    String.raw`(?:${group("before", holiday)}(?:,? | ?\())?(?:${group("weekday", WEEKDAY)},? )?(?:${group("month", MONTH)} ${group("date", String.raw`\d{1,2}`)}(?:st|nd|rd|th)?(?:,? ${group("year", String.raw`\d{4}`)})?|${group("numeric", String.raw`\d{1,2}/\d{1,2}(?:/(?:\d{4}|\d{2}))?`)}|${group("short", String.raw`\d{1,2}`)}(?:st|nd|rd|th)?(?:, ${group("shortYear", String.raw`\d{4}`)})?)(?![\d/])\)?(?: ?\(${group("inBrackets", holiday)}\)|, ${group("after", holiday)})?`;
   const range = String.raw`(?: ?[-\u2013\u2014] ?| (?:through|thru) )`;
   const joins = String.raw`(?:${range}|,? (?:and|&) (?:on )?|, )`;
   const plainDay = day((_, words) => words);
+  const dayList = String.raw`${plainDay}(?:${joins}${plainDay}){0,7}`;
+  const noService = String.raw`(?:there (?:will be|is) )?no (?:[\p{L}&'-]+,? ){0,6}services?`;
   return {
+    /** Days before a colon, which head the loss after it. A title must confirm numeric ones. */
+    heading: new RegExp(
+      String.raw`^(?!\d{1,2}/)(?<days>${dayList}): (?<loss>${noService})(?=[.!]?$)`,
+      "iu",
+    ),
     list: new RegExp(
-      String.raw`^(?:as a reminder, |in observance of (?:the )?(?:${holiday}|holidays?)(?: holiday)?, )?(?<loss>(?:there (?:will be|is) )?no (?:[\p{L}&'-]+,? ){0,6}services?|[^.;:()\d]{1,80}? (?:closed|will not (?:be )?(?:operate|run|operating|running)))(?: \(no (?<services>[^()]{1,100}) services?\))?(?: on)? (?<days>${plainDay}(?:${joins}${plainDay}){0,7})(?:,? (?:per the holiday schedule|(?:for|in observance of) the holidays?))?[.!]?$`,
+      String.raw`^(?:as a reminder, |in observance of (?:the )?(?:${holiday}|holidays?)(?: holiday)?, )?(?<loss>${noService}|[^.;:()\d]{1,80}? (?:closed|will not (?:be )?(?:operate|run|operating|running)))(?: \(no (?<services>[^()]{1,100}) services?\))?(?: on|:)? (?<days>${dayList})(?:,? (?:per the holiday schedule|(?:for|in observance of) the holidays?))?[.!]?$`,
       "iu",
     ),
     day: new RegExp(`(?<join>${joins})?${day((name, words) => `(?<${name}>${words})`)}`, "giu"),
@@ -661,8 +693,9 @@ const MAX_CLOSED_RANGE = 16;
  * don't show which is the month, leave the sentence as it is.
  */
 export function splitClosedDays(sentence: string): readonly string[] {
-  const { list, day, isRange, everyRoute } = (compiledDayList ??= compileDayList());
-  const { loss, services, days } = list.exec(sentence)?.groups ?? {};
+  const { heading, list, day, isRange, everyRoute } = (compiledDayList ??= compileDayList());
+  const { loss, services, days } =
+    list.exec(sentence.replace(heading, "$<loss> on $<days>"))?.groups ?? {};
   // A bracket that names only a side service may be all that closes.
   if (!loss || !days || (services && !everyRoute.test(services))) return [sentence];
   const listed = [...days.matchAll(day)].map(({ groups }) => groups as Groups);
@@ -745,6 +778,48 @@ function daysBetween(
 
 const isOn = (weekday: string, year: number, month: number, date: number): boolean =>
   fallsOn(weekday, `${monthName(month)} ${date}, ${year < 100 ? 2000 + year : year}`);
+
+/** Leaves out pictographs, which operators put before a day or a loss. */
+export const withoutEmoji = (text: string): string =>
+  text.replace(/(?:\p{Extended_Pictographic}|\u200d|\ufe0f)+[ \t]*/gu, "");
+
+const SPANISH_MONTHS = [
+  "ene",
+  "feb",
+  "mar",
+  "abr",
+  "may",
+  "jun",
+  "jul",
+  "ago",
+  "sep",
+  "oct",
+  "nov",
+  "dic",
+];
+
+/**
+ * Leaves out the Spanish copy that a notice says stands below its English, under a dashed line.
+ * One that names other days may say more, so it stays.
+ */
+export function withoutSpanishCopy(text: string): string {
+  const parts = text.split(/^[ \t]*-{5,}[ \t]*$/mu);
+  const [english, spanish] = parts;
+  if (parts.length !== 2 || !/^\[en español abajo\]/iu.test(english!.trim())) return text;
+  const spanishDays = [...spanish!.matchAll(/(\d{1,2}) de (\p{L}{3})/giu)].map(([, date, month]) =>
+    monthDay(SPANISH_MONTHS.indexOf(month!.toLowerCase()) + 1, Number(date)),
+  );
+  const englishDays = [
+    ...english!.matchAll(new RegExp(String.raw`\b(${MONTH})\.? (\d{1,2})`, "giu")),
+  ].map(([, month, date]) =>
+    monthDay(MONTHS.indexOf(month!.slice(0, 3).toLowerCase()) + 1, Number(date)),
+  );
+  const isSame = (days: readonly string[], others: readonly string[]) =>
+    days.length > 0 && days.every((one) => others.includes(one));
+  return isSame(spanishDays, englishDays) && isSame(englishDays, spanishDays)
+    ? english!.replace(/^\s*\[[^\]]*\]\s*/u, "")
+    : text;
+}
 
 /** Ends a sentence after a link, which has no full stop of its own. */
 export const withLinksApart = (text: string): string =>

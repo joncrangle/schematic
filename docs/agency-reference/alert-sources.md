@@ -1610,6 +1610,16 @@ These run after decoding, for direct and daemon sources alike:
   The whole sentence stays unread when a weekday or holiday doesn't fit its date, the days are out
   of order, or no numeric date shows which number is the month.
 
+  Named days may also head the loss, as in "Fri., Dec. 25 & Fri., Jan. 1: NO FAT SERVICE". Emoji are
+  ignored. A Spanish copy that the notice announces with "[EN ESPAÑOL ABAJO]" and sets under a dashed
+  line is passed over when it names the same days. When only a link stands under a title, the title
+  is read.
+
+  A holiday may give its date in brackets, as in "No bus service: Christmas Day (12/25)". A list of
+  the holidays an agency doesn't run on closes each one, except a day whose "service will end 1 hour
+  early". Undated lines under a heading like "Christmas Eve Schedule - December 24, 2026" are about
+  that day, up to the next dated line.
+
   What stops may stand in brackets, as in "CLOSED (no fixed-route or Dial-A-Ride services)", when
   it names fixed routes, buses or transit. A bracket that names only another service leaves the
   sentence unread.
