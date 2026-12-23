@@ -139,6 +139,15 @@ export function checkAgencyProvider(provider: AgencyProvider): AgencyCheckReport
     checkAuthSecret(source.auth, `alerts[${index}].auth.secretName`);
   }
 
+  const closures = provider.manifest.alertInterpretation?.statedClosures ?? [];
+  if (closures.length > 0 && !provider.alerts?.length) {
+    record("stated-closures", "statedClosures need an alert source to show beside");
+  }
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: provider.manifest.timezone });
+  if (closures.length > 0 && closures.every(({ date }) => date < today)) {
+    warn("stated-closures", "every statedClosures date is past; remove them or add new ones");
+  }
+
   if (provider.schematic) {
     try {
       const topology = buildMapModel(provider.schematic);

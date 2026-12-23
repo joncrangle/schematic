@@ -2,6 +2,274 @@
 
 Schematic uses calendar versions (`vYYYY.M.N`). See [releasing](docs/releasing.md).
 
+## v2026.12.2
+
+### New agencies
+
+- Kitsap Transit
+- GoRaleigh
+- Kalamazoo Metro Transit
+- Greater Peoria CityLink
+- Link Transit
+- Sonoma County Transit
+- La Crosse MTU
+- Athens-Clarke County Transit
+- SunLine Transit Agency
+- Chapel Hill Transit
+- Norwalk Transit District
+- DASH (Alexandria)
+- Wilsonville SMART
+- Cherriots
+- C-TRAN
+- LADOT Transit
+- MeVa
+- NYC Ferry
+- Foothill Transit
+- Jacksonville Transportation Authority
+- Victor Valley Transit Authority
+- High Point Transit System
+- Westchester Bee-Line
+- SolTrans
+- Red Rose Transit
+- METRA Transit System (Columbus)
+- Williamsburg Area Transit Authority
+- Mountain Line Flagstaff
+- COLTS
+- Rogue Valley Transportation District
+- Everett Transit
+- Anne Arundel County Transit
+- Santa Clarita Transit
+- CamTran
+- Clovis Transit
+- Green Bay Metro
+- River Valley Transit Authority
+- Suffolk County Transit
+- Madison County Transit
+- Waukesha Metro Transit
+- Hele-On Bus
+- Rider Transit
+- Maui Bus
+- Montebello Bus Lines
+- Cascades East Transit
+- Erie Metropolitan Transit Authority
+- Norwalk Transit System
+- Metro Transit St. Louis
+- The Kauai Bus
+- TransIT Services of Frederick County
+- Town of Vail Transit
+- TCAT
+- IndyGo
+- Valley Metro Roanoke
+- Lane Transit District
+- Knoxville Area Transit
+- Minnesota Valley Transit Authority
+- LANTA
+- CATABUS
+- Connect Transit
+- Metro (SORTA)
+- Rabbittransit
+- Valley Transit Appleton
+- DART (Des Moines)
+- GoTriangle
+- Merced The Bus
+- Community Transit
+- Whatcom Transportation Authority
+- Votran
+- CDTA
+- Kern Transit
+- Seattle Streetcar
+- Duluth Transit Authority
+- Rutgers–New Brunswick Campus Buses
+- Island Transit
+- CapMetro
+- Santa Maria Regional Transit
+- TARTA
+- VCTC Intercity
+- Maple Grove Transit
+- Citrus Connection
+- Westmoreland Transit
+- Roseville Transit
+- HARTransit
+- Charlotte Area Transit System
+- CAMBUS
+- Charlottesville Area Transit
+- Valley Express
+- Amtran
+- Davenport CitiBus
+- Billings MET Transit
+- Ojai Trolley
+- Yolobus
+- Transfort
+- Greater Portland METRO
+- Bloomington Transit
+- Valley Regional Transit
+- Luzerne County Transportation Authority
+- Butte Regional Transit
+- North Central RTD
+- Janesville Transit
+- SLO RTA
+- Missoula Mountain Line
+- Kanan Shuttle
+- Wausau Metro Ride
+- Central Transportation
+- Muskegon Area Transit System
+- Hernando County TheBus
+- Sioux Area Metro
+- Crawford Area Transportation Authority
+- IndiGO
+- Yuba-Sutter Transit
+- Sandy Area Metro
+- Boulder HOP
+- Area Transportation Authority of North Central PA
+- Breck Free Ride
+- Morongo Basin Transit Authority
+- Beach Cities Transit
+- Beaver County Transit Authority
+- Windham Region Transit District
+- Cheyenne Transit Program
+- Monterey Park Spirit Bus
+- Macomb Go West Transit
+- SLO Transit
+- Pigeon Forge Mass Transit
+- Key West Transit
+- Davidson County Transportation
+- START Bus
+- Lebanon Transit
+- Streamline
+- South Central Regional Transit District
+- Valley Transit (Walla Walla)
+- Shenango Valley Shuttle Service
+- AppalCART
+- Gatlinburg Trolley
+- UCAT
+- Manteca Transit
+- Pullman Transit
+- Mountain Transit
+- St. Lawrence County Public Transit
+- Petaluma Transit
+- Hazleton Public Transit
+- Apple Country Public Transit
+- Route 130 Connection
+- Kootenai County Citylink North
+- Casper Area Transit
+- Coos County Area Transit
+- New Castle Area Transit Authority
+- Transit Authority of Warren County
+- Alhambra Community Transit
+- Lakeway Transit
+- Canby Area Transit
+- New River Transit Authority
+- Bis-Man Transit
+- Indiana University Campus Bus
+- Orange County Public Transportation
+- Watertown CitiBus
+- Wind River Transportation Authority
+- Pottstown Area Rapid Transit
+- Presidio GO Shuttle
+- RuralTRANSIT
+- Montclair State University Shuttles
+- Seneca Transit System
+- The Woodlands Express
+- Bayway
+
+### Features
+
+- **alerts:** Time each dated sentence of a holiday notice
+- **alerts:** Time dated holiday sentences for Sonoma County and Athens
+- **flixbus:** Link the newly indexed stations to their local transit
+- **alerts:** Read Amtrak's state partners in place of its refused page
+- **schedules:** Refresh manifest indexes and new agencies without a manual seed
+- **alerts:** Read holiday notices that name two days or no date
+- **alerts:** End notice blocks on their worded effective captions
+- **alerts:** Read numeric dates beside a named holiday
+- **alerts:** Add a closed day from a notice whose parts start with their dates
+- **alerts:** Read closed days from holiday exception lists and posted closure cards
+- **alerts:** Read JSON notice lists from rider pages
+- **alerts:** Read rider alerts laid out as one flat list
+- **alerts:** Show CapMetro's official service alerts
+- **alerts:** Read closed days from numeric and eve-and-day holiday titles
+- **alerts:** Read closed days beside office hours, date headings and joined clauses
+- **alerts:** Show GoDurham's detours and holiday service notices
+- **alerts:** Show Victor Valley's detour page
+- **alerts:** Read undated holiday closures and monthly notice pages
+- **alerts:** Read more holiday closure wordings and article posting dates
+- **alerts:** Read closed days however they are listed, and closed service areas
+- **alerts:** Read closed days under headings, in titles, in holiday lists and beside a Spanish copy
+- **alerts:** Read closed days as cards, bullets, following weekdays and longer holiday lists
+- **alerts:** Select page notices more than one step below a named block
+- **alerts:** Read a break with the weekday beside it, and holidays under what stops on them
+
+### Fixes
+
+- **kitsap:** Add the station index
+- Reject a schematic with an empty station index
+- **stations:** Name departures that showed no destination
+- **flixbus:** Read a week of station boards for the schedule
+- **realtime:** Keep one odd record from blanking VIA and Saint-Hyacinthe
+- **flixbus:** Show every coach by polling the boards each read is about
+- **ttc:** Treat an empty subway feed as a failed read
+- **alerts:** Time notice blocks by the days they state
+- Show Cherriots by name in the header
+- **stations:** Name departures that end at another bay of the station
+- **ladot:** Read holiday schedules as reduced service
+- **foothill-transit:** Read dated notices from the InfoPoint board
+- **ladot:** Time dated notices from their titles
+- **ladot:** Keep Commuter Express 573 and 574 buses on their own routes
+- **cherriots:** Read rider notices from the structured message list
+- **soltrans:** Stop taking Automatic selection from BART in San Francisco
+- **alerts:** Suspend Everett, Rogue Valley and Clovis only on their holidays
+- **stations:** Name a trip's last stop when nothing else says where it goes
+- **alerts:** Rate Foothill's partial trip cancellations as delays
+- Register Pennsylvania connections once
+- **alerts:** Read a holiday date with its weekday before a sign-off phone number
+- **alerts:** Suspend River Valley Transit on the days it says it is closed
+- **notifications:** Hold a notice's push only for its own added closure
+- **alerts:** Read Chapel Hill and Madison County holiday closures on their days
+- **alerts:** Suspend five more agencies on the days their notices say they are closed
+- **alerts:** Suspend TCAT only on the holidays its notice names
+- **alerts:** Match TCAT's holiday notice as its feed publishes it
+- **departures:** Drop the dash between a route and its destination
+- **alerts:** Suspend Red Rose Transit on the days its full notice says it is closed
+- Keep Plumobile's stations and connections after its stops were renamed
+- **departures:** Show each bus's own number on a shared line
+- **departures:** Drop the "to" a headsign opens with
+- **alerts:** Skip empty route links in notice blocks
+- **interchanges:** Remove a hub declared twice and refuse repeats
+- **realtime:** Name Arlington and Culver live trips by stops and time
+- **alerts:** Show agencies closed on Christmas and New Year's Day
+- Apply Harrisonburg's partial coverage and holiday closures
+- **alerts:** Suspend the network only on an agency's stated closed days
+- **alerts:** Rate plainly harmless and delay-only notices below severe
+- **alerts:** Read closed days in tables, short rows and lists
+- **refresh:** Give the publish step's tests time on a slow runner
+- **alerts:** Read a holiday label whose weekday has no comma
+- **refresh:** Name a station alike in whatever order D1 returns its platforms
+- **settings:** Keep a commute time intact while a rider types it
+- **nearby:** Ask only the selected agency for its saved stations
+- **push:** Retry a failed repair, and draw every bus at a stop
+- **alerts:** Show every closed day a notice lists, and rate a plain network stop severe
+- **realtime:** Keep the other buses when one row is unreadable
+- **alerts:** Stop rating old news a network suspension
+- **alerts:** Read holiday and year-end dates on operator pages
+- **refresh:** Blame the network only when no feed arrives
+- **alerts:** Keep Halifax stop closures without selectors at their stop
+- **alerts:** Stop unplaced trip notices reading as systemwide suspensions
+- **alerts:** Rate BART's limited losses as disruptions
+- **alerts:** Read three agencies' holiday closures
+- **realtime:** Read Passio boards without route groups
+- List only trolley notices for Gatlinburg
+- Keep page furniture out of service notices
+- **alerts:** End closures when service resumes and read holiday tables
+- **alerts:** Keep a page's last good notices when it fails to load
+- **alerts:** Rate a bathroom out of service as information
+
+### Performance
+
+- **interchanges:** Reject distant station pairs before measuring them
+- **realtime:** Read Island Transit's boards in small parallel requests
+- Send less agency data on a first visit
+- **alerts:** Build a closure pattern only for text that can match it
+
 ## v2026.12.1
 
 ### New agencies

@@ -106,6 +106,23 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-24",
+        "text": "CTP will be CLOSED the following dates: Chistmas Eve - CLOSED Christmas Day - CLOSED New Years Eve- service will run from 6:00 am to NOON. Then CLOSED for the rest of the day New Years Day- CLOSED",
+        "url": "https://www.cheyennetransit.org/Home"
+      },
+      {
+        "date": "2026-12-25",
+        "text": "CTP will be CLOSED the following dates: Chistmas Eve - CLOSED Christmas Day - CLOSED New Years Eve- service will run from 6:00 am to NOON. Then CLOSED for the rest of the day New Years Day- CLOSED",
+        "url": "https://www.cheyennetransit.org/Home"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "CTP will be CLOSED the following dates: Chistmas Eve - CLOSED Christmas Day - CLOSED New Years Eve- service will run from 6:00 am to NOON. Then CLOSED for the rest of the day New Years Day- CLOSED",
+        "url": "https://www.cheyennetransit.org/Home"
+      }
+    ],
     "datedSentencesTimezone": "America/Denver",
     "lineIds": ["South", "East", "Northeast", "Northwest"],
     "routeLineMap": {

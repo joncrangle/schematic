@@ -81,6 +81,23 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-24",
+        "text": "The Woodlands Express Park and Ride buses will not run on Thursday, December 24, and Friday, December 25, 2026, and Friday, January 1, 2027, in observance of the Christmas and New Year holidays.",
+        "url": "https://www.thewoodlandstownship-tx.gov/Township-News/2026-Press-Releases/December/121626-Winter-Holiday-Schedule"
+      },
+      {
+        "date": "2026-12-25",
+        "text": "The Woodlands Express Park and Ride buses will not run on Thursday, December 24, and Friday, December 25, 2026, and Friday, January 1, 2027, in observance of the Christmas and New Year holidays.",
+        "url": "https://www.thewoodlandstownship-tx.gov/Township-News/2026-Press-Releases/December/121626-Winter-Holiday-Schedule"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "The Woodlands Express Park and Ride buses will not run on Thursday, December 24, and Friday, December 25, 2026, and Friday, January 1, 2027, in observance of the Christmas and New Year holidays.",
+        "url": "https://www.thewoodlandstownship-tx.gov/Township-News/2026-Press-Releases/December/121626-Winter-Holiday-Schedule"
+      }
+    ],
     "datedSentencesTimezone": "America/Chicago",
     "lineIds": ["RF", "SR", "SD", "EC"],
     "routeLineMap": {

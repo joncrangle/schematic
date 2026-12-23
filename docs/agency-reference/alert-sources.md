@@ -1749,6 +1749,18 @@ These run after decoding, for direct and daemon sources alike:
   wording changes so that a day can't be read, the rule stops matching and the
   notice is a suspension again. Exclude any second loss in the rule's pattern.
 
+- **`statedClosures`** for full-day closures of the whole agency that the
+  operator states, with a definite date or named holiday, on a page production
+  can't read. Each entry has a `date` (`YYYY-MM-DD`), the operator's exact
+  `text` and the page's `url`. It shows as upcoming, then as a severe closure on
+  its local day, even when every source fails. It only adds to the alerts: the
+  page still counts as unread, so alerts stay marked as possibly out of date.
+  It never pushes, as an unread page can't prove the all-clear. When a source
+  reports the same closure, that alert is shown instead. Never use
+  it for a short day, part of the service, or a guess, and check the dates
+  against the timetable. `agency:check` rejects malformed or repeated dates and
+  warns once all are past.
+
 - **`preserveFeedPeriods: true`** beside `titleDateTimezone` when the machine
   feed's periods are verified impact windows, so date-only web captions can't
   widen them.

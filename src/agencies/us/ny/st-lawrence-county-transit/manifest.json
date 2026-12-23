@@ -122,6 +122,7 @@
       "type": "web",
       "parser": "notice-blocks",
       "url": "https://slcnypublictransit.com/",
+      "runtimeUserAgent": true,
       "coverage": "partial",
       "partialOnFailure": true,
       "retireWhileFailed": true,
@@ -133,6 +134,23 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-24",
+        "text": "Please note that there will be no services on December 24th, 25th and January 1st.",
+        "url": "https://slcnypublictransit.com/"
+      },
+      {
+        "date": "2026-12-25",
+        "text": "Please note that there will be no services on December 24th, 25th and January 1st.",
+        "url": "https://slcnypublictransit.com/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Please note that there will be no services on December 24th, 25th and January 1st.",
+        "url": "https://slcnypublictransit.com/"
+      }
+    ],
     "lineIds": ["12", "31", "61", "62", "63", "66", "70A", "74"],
     "routeLineMap": {
       "5809": "12",
