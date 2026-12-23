@@ -332,6 +332,170 @@
     ]
   },
   {
+    "id": "amtrak-cdta-flixbus-us-saratogasprings",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Saratoga Springs",
+        "stationId": "saratoga-springs"
+      },
+      {
+        "agencyId": "cdta",
+        "stationName": "256 Station Ln (Saratoga Rail Station)",
+        "feedStopIds": [
+          "11503"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Saratoga Springs Train Station",
+        "feedStopIds": [
+          "4a3ccf62-308c-4326-b539-6f42b71fa9d0"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-cdta-flixbus-us-vermont-translines-via-albanyrensselaer",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Albany\u2013Rensselaer",
+        "stationId": "albany-rensselaer"
+      },
+      {
+        "agencyId": "cdta",
+        "stationName": "Rensselaer Rail Station",
+        "stationId": "rensselaer",
+        "feedStopIds": [
+          "00317",
+          "00318",
+          "00319",
+          "00906",
+          "10799",
+          "10800",
+          "10801",
+          "10802"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Rensselaer Train Station",
+        "feedStopIds": [
+          "f62fdb47-aa0a-4ce6-bae9-65bd96f33eb4"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Albany-Rensselaer Station",
+        "stationId": "albany-rensselaer"
+      },
+      {
+        "agencyId": "via",
+        "stationName": "Albany",
+        "feedStopIds": [
+          "189"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "amtrak": {
+        "dx": 79,
+        "dy": -48,
+        "layout": "vertical"
+      },
+      "cdta": {
+        "dx": 28,
+        "dy": 28
+      },
+      "vermont-translines": {
+        "dx": 61,
+        "dy": 36,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "amtrak-cdta-fortedwardamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Fort Edward Amtrak",
+        "feedStopIds": [
+          "FED"
+        ]
+      },
+      {
+        "agencyId": "cdta",
+        "stationName": "East St & Amtrak Station",
+        "feedStopIds": [
+          "13619",
+          "13620",
+          "13621"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-cdta-via-amsterdamamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Amsterdam Amtrak Station",
+        "feedStopIds": [
+          "AMS"
+        ]
+      },
+      {
+        "agencyId": "cdta",
+        "stationName": "Amsterdam Rail Station",
+        "feedStopIds": [
+          "13221",
+          "13222"
+        ]
+      },
+      {
+        "agencyId": "via",
+        "stationName": "Amsterdam",
+        "feedStopIds": [
+          "173"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-cdta-via-schenectady",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Schenectady Station",
+        "feedStopIds": [
+          "SDY"
+        ]
+      },
+      {
+        "agencyId": "cdta",
+        "stationName": "Schenectady Station",
+        "stationId": "schenectady",
+        "feedStopIds": [
+          "03744",
+          "10207",
+          "10230",
+          "12411",
+          "12427",
+          "13096"
+        ]
+      },
+      {
+        "agencyId": "via",
+        "stationName": "Schenectady Station",
+        "feedStopIds": [
+          "25"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-comet-columbia",
     "endpoints": [
       {
@@ -760,7 +924,7 @@
     "endpoints": [
       {
         "agencyId": "amtrak",
-        "stationName": "Champaign–Urbana",
+        "stationName": "Champaign\u2013Urbana",
         "stationId": "champaign-urbana"
       },
       {
@@ -1801,7 +1965,7 @@
     "endpoints": [
       {
         "agencyId": "amtrak",
-        "stationName": "St. Paul–Minneapolis",
+        "stationName": "St. Paul\u2013Minneapolis",
         "stationId": "st-paul-minneapolis"
       },
       {
@@ -2325,23 +2489,6 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-saratogasprings",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Saratoga Springs",
-        "stationId": "saratoga-springs"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Saratoga Springs Train Station",
-        "feedStopIds": [
-          "4a3ccf62-308c-4326-b539-6f42b71fa9d0"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-flixbus-us-soltrans-suisunfairfield",
     "endpoints": [
       {
@@ -2663,45 +2810,6 @@
         "stationId": "rutland"
       }
     ]
-  },
-  {
-    "id": "amtrak-flixbus-us-vermont-translines-via-albanyrensselaer",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Albany–Rensselaer",
-        "stationId": "albany-rensselaer"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Rensselaer Train Station",
-        "feedStopIds": [
-          "f62fdb47-aa0a-4ce6-bae9-65bd96f33eb4"
-        ]
-      },
-      {
-        "agencyId": "vermont-translines",
-        "stationName": "Albany-Rensselaer Station",
-        "stationId": "albany-rensselaer"
-      },
-      {
-        "agencyId": "via",
-        "stationName": "Albany",
-        "feedStopIds": [
-          "189"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "amtrak": {
-        "dx": 78.6,
-        "dy": -28
-      },
-      "vermont-translines": {
-        "dx": 61.2,
-        "dy": 28
-      }
-    }
   },
   {
     "id": "amtrak-flixbus-us-via-rochester",
@@ -3884,25 +3992,6 @@
     ]
   },
   {
-    "id": "amtrak-via-amsterdamamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Amsterdam Amtrak Station",
-        "feedStopIds": [
-          "AMS"
-        ]
-      },
-      {
-        "agencyId": "via",
-        "stationName": "Amsterdam",
-        "feedStopIds": [
-          "173"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-via-buffalo",
     "endpoints": [
       {
@@ -3926,12 +4015,12 @@
     "endpoints": [
       {
         "agencyId": "amtrak",
-        "stationName": "Buffalo–Depew",
+        "stationName": "Buffalo\u2013Depew",
         "stationId": "buffalo-depew"
       },
       {
         "agencyId": "via",
-        "stationName": "Buffalo–Depew",
+        "stationName": "Buffalo\u2013Depew",
         "feedStopIds": [
           "357"
         ]
@@ -4008,25 +4097,6 @@
         "stationName": "Rome",
         "feedStopIds": [
           "259"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-via-schenectady",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Schenectady",
-        "feedStopIds": [
-          "SDY"
-        ]
-      },
-      {
-        "agencyId": "via",
-        "stationName": "Schenectady",
-        "feedStopIds": [
-          "25"
         ]
       }
     ]

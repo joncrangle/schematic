@@ -1,0 +1,1085 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1300,
+  "lines": [
+    {
+      "id": "905",
+      "name": "905 BusPlus Red Line",
+      "color": "#D72C2A",
+      "points": [
+        {
+          "x": 940,
+          "y": 1080
+        },
+        {
+          "x": 860,
+          "y": 1000
+        },
+        {
+          "x": 480,
+          "y": 620
+        },
+        {
+          "x": 220,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "910",
+      "name": "910 BusPlus Purple Line",
+      "color": "#67309F",
+      "points": [
+        {
+          "x": 940,
+          "y": 1080
+        },
+        {
+          "x": 860,
+          "y": 1000
+        },
+        {
+          "x": 800,
+          "y": 1060
+        },
+        {
+          "x": 480,
+          "y": 1060
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "12 Washington Ave",
+      "color": "#C2571A",
+      "points": [
+        {
+          "x": 900,
+          "y": 1040
+        },
+        {
+          "x": 860,
+          "y": 1000
+        },
+        {
+          "x": 620,
+          "y": 1000
+        },
+        {
+          "x": 560,
+          "y": 1060
+        },
+        {
+          "x": 480,
+          "y": 1060
+        }
+      ]
+    },
+    {
+      "id": "922",
+      "name": "922 BusPlus Blue Line",
+      "color": "#0072CE",
+      "points": [
+        {
+          "x": 1080,
+          "y": 420
+        },
+        {
+          "x": 1160,
+          "y": 500
+        },
+        {
+          "x": 1160,
+          "y": 620
+        },
+        {
+          "x": 1060,
+          "y": 620
+        },
+        {
+          "x": 900,
+          "y": 780
+        },
+        {
+          "x": 900,
+          "y": 1180
+        },
+        {
+          "x": 760,
+          "y": 1180
+        }
+      ]
+    },
+    {
+      "id": "87",
+      "name": "87 Hoosick St",
+      "color": "#00857C",
+      "points": [
+        {
+          "x": 1160,
+          "y": 620
+        },
+        {
+          "x": 1240,
+          "y": 540
+        },
+        {
+          "x": 1340,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "370",
+      "name": "370 Troy - Schenectady",
+      "color": "#7A5C00",
+      "points": [
+        {
+          "x": 1160,
+          "y": 620
+        },
+        {
+          "x": 1080,
+          "y": 540
+        },
+        {
+          "x": 420,
+          "y": 540
+        },
+        {
+          "x": 340,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "450",
+      "name": "450 Schenectady - Wilton",
+      "color": "#2E7D32",
+      "points": [
+        {
+          "x": 220,
+          "y": 620
+        },
+        {
+          "x": 220,
+          "y": 480
+        },
+        {
+          "x": 400,
+          "y": 300
+        },
+        {
+          "x": 400,
+          "y": 220
+        },
+        {
+          "x": 480,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "114",
+      "name": "114 Madison - Western Ave",
+      "color": "#AD1457",
+      "points": [
+        {
+          "x": 1200,
+          "y": 1080
+        },
+        {
+          "x": 940,
+          "y": 1080
+        },
+        {
+          "x": 820,
+          "y": 1080
+        },
+        {
+          "x": 800,
+          "y": 1060
+        },
+        {
+          "x": 480,
+          "y": 1060
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "albany-bus-terminal",
+      "name": "Albany Bus Terminal",
+      "x": 940,
+      "y": 1080,
+      "lines": ["905", "910", "114"],
+      "label": {
+        "x": 950,
+        "y": 1116,
+        "anchor": "start"
+      },
+      "accessible": true
+    },
+    {
+      "id": "state-pearl",
+      "name": "State & Pearl",
+      "x": 900,
+      "y": 1040,
+      "lines": ["905", "910", "12", "922"],
+      "label": {
+        "x": 924,
+        "y": 1005,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lark",
+      "name": "Lark St",
+      "x": 860,
+      "y": 1000,
+      "lines": ["905", "910", "12"],
+      "label": {
+        "x": 884,
+        "y": 990,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "central-quail",
+      "name": "Central & Quail",
+      "x": 760,
+      "y": 900,
+      "lines": ["905"],
+      "label": {
+        "x": 780,
+        "y": 894,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "west-mall",
+      "name": "West Mall",
+      "x": 680,
+      "y": 820,
+      "lines": ["905"],
+      "label": {
+        "x": 700,
+        "y": 814,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "colonie-center",
+      "name": "Colonie Center",
+      "x": 600,
+      "y": 740,
+      "lines": ["905"],
+      "label": {
+        "x": 620,
+        "y": 734,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "niskayuna",
+      "name": "Niskayuna",
+      "x": 520,
+      "y": 660,
+      "lines": ["905"],
+      "label": {
+        "x": 540,
+        "y": 666,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "schenectady",
+      "name": "Schenectady Station",
+      "x": 340,
+      "y": 620,
+      "lines": ["905", "370"],
+      "label": {
+        "x": 340,
+        "y": 656,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gateway-plaza",
+      "name": "Gateway Plaza",
+      "x": 220,
+      "y": 620,
+      "lines": ["905", "450"],
+      "label": {
+        "x": 220,
+        "y": 656,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "washington-manning",
+      "name": "Washington & Manning",
+      "x": 720,
+      "y": 1000,
+      "lines": ["12"],
+      "label": {
+        "x": 720,
+        "y": 978,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "collins-circle",
+      "name": "UAlbany Collins Circle",
+      "x": 620,
+      "y": 1000,
+      "lines": ["12"],
+      "label": {
+        "x": 604,
+        "y": 978,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "st-rose",
+      "name": "Western & Partridge",
+      "x": 760,
+      "y": 1060,
+      "lines": ["910", "114"],
+      "label": {
+        "x": 760,
+        "y": 1096,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ualbany",
+      "name": "UAlbany Uptown",
+      "x": 620,
+      "y": 1060,
+      "lines": ["910", "114"],
+      "label": {
+        "x": 620,
+        "y": 1096,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "crossgates",
+      "name": "Crossgates Mall",
+      "x": 480,
+      "y": 1060,
+      "lines": ["12", "910", "114"],
+      "label": {
+        "x": 460,
+        "y": 1066,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "rensselaer",
+      "name": "Rensselaer Rail Station",
+      "x": 1200,
+      "y": 1080,
+      "lines": ["114"],
+      "label": {
+        "x": 1200,
+        "y": 1056,
+        "anchor": "middle"
+      },
+      "terminal": true,
+      "accessible": true
+    },
+    {
+      "id": "cohoes",
+      "name": "Cohoes",
+      "x": 1080,
+      "y": 420,
+      "lines": ["922"],
+      "label": {
+        "x": 1080,
+        "y": 390,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "111th-st",
+      "name": "111th Street",
+      "x": 1160,
+      "y": 500,
+      "lines": ["922"],
+      "label": {
+        "x": 1182,
+        "y": 506,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "troy",
+      "name": "Troy Riverfront",
+      "x": 1160,
+      "y": 620,
+      "lines": ["922", "87", "370"],
+      "label": {
+        "x": 1182,
+        "y": 642,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "watervliet",
+      "name": "Watervliet 19th St",
+      "x": 1060,
+      "y": 620,
+      "lines": ["922"],
+      "label": {
+        "x": 1070,
+        "y": 656,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "menands",
+      "name": "Broadway & I-787",
+      "x": 960,
+      "y": 720,
+      "lines": ["922"],
+      "label": {
+        "x": 982,
+        "y": 732,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "north-albany",
+      "name": "North Albany",
+      "x": 900,
+      "y": 840,
+      "lines": ["922"],
+      "label": {
+        "x": 922,
+        "y": 846,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "second-ave",
+      "name": "Second Ave",
+      "x": 840,
+      "y": 1180,
+      "lines": ["922"],
+      "label": {
+        "x": 840,
+        "y": 1216,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "delaware",
+      "name": "Delaware Station",
+      "x": 760,
+      "y": 1180,
+      "lines": ["922"],
+      "label": {
+        "x": 740,
+        "y": 1186,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "samaritan",
+      "name": "Samaritan Hospital",
+      "x": 1240,
+      "y": 540,
+      "lines": ["87"],
+      "label": {
+        "x": 1248,
+        "y": 576,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "brunswick",
+      "name": "Brunswick Walmart",
+      "x": 1340,
+      "y": 540,
+      "lines": ["87"],
+      "label": {
+        "x": 1340,
+        "y": 516,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "latham",
+      "name": "Latham",
+      "x": 780,
+      "y": 540,
+      "lines": ["370"],
+      "label": {
+        "x": 780,
+        "y": 516,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ballston-spa",
+      "name": "Ballston Spa",
+      "x": 340,
+      "y": 360,
+      "lines": ["450"],
+      "label": {
+        "x": 322,
+        "y": 354,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "saratoga",
+      "name": "Saratoga Springs",
+      "x": 400,
+      "y": 240,
+      "lines": ["450"],
+      "label": {
+        "x": 378,
+        "y": 246,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "wilton-mall",
+      "name": "Wilton Mall",
+      "x": 480,
+      "y": 140,
+      "lines": ["450"],
+      "label": {
+        "x": 500,
+        "y": 146,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "905",
+      "num": "905",
+      "x": 420,
+      "y": 590,
+      "color": "#D72C2A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "910",
+      "num": "910",
+      "x": 540,
+      "y": 1095,
+      "color": "#67309F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 540,
+      "y": 1010,
+      "color": "#C2571A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "922",
+      "num": "922",
+      "x": 1110,
+      "y": 450,
+      "color": "#0072CE",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "87",
+      "num": "87",
+      "x": 1295,
+      "y": 540,
+      "color": "#00857C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "370",
+      "num": "370",
+      "x": 660,
+      "y": 510,
+      "color": "#7A5C00",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "450",
+      "num": "450",
+      "x": 250,
+      "y": 450,
+      "color": "#2E7D32",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "114",
+      "num": "114",
+      "x": 1080,
+      "y": 1080,
+      "color": "#AD1457",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "905": [
+      "albany-bus-terminal",
+      "state-pearl",
+      "lark",
+      "central-quail",
+      "west-mall",
+      "colonie-center",
+      "niskayuna",
+      "schenectady",
+      "gateway-plaza"
+    ],
+    "910": ["albany-bus-terminal", "lark", "st-rose", "ualbany", "crossgates"],
+    "12": ["state-pearl", "lark", "washington-manning", "collins-circle", "crossgates"],
+    "922": [
+      "cohoes",
+      "111th-st",
+      "troy",
+      "watervliet",
+      "menands",
+      "north-albany",
+      "state-pearl",
+      "second-ave",
+      "delaware"
+    ],
+    "87": ["troy", "samaritan", "brunswick"],
+    "370": ["troy", "latham", "schenectady"],
+    "450": ["gateway-plaza", "ballston-spa", "saratoga", "wilton-mall"],
+    "114": ["rensselaer", "albany-bus-terminal", "st-rose", "ualbany", "crossgates"]
+  },
+  "stationAliases": {
+    "id:00030": "albany-bus-terminal",
+    "id:00107": "menands",
+    "id:00141": "central-quail",
+    "id:00165": "colonie-center",
+    "id:00198": "west-mall",
+    "id:00222": "central-quail",
+    "id:00318": "rensselaer",
+    "id:00855": "111th-st",
+    "id:00882": "st-rose",
+    "id:00884": "st-rose",
+    "id:01788": "lark",
+    "id:01846": "washington-manning",
+    "id:02312": "ballston-spa",
+    "id:02421": "gateway-plaza",
+    "id:02509": "state-pearl",
+    "id:02663": "lark",
+    "id:02665": "state-pearl",
+    "id:02867": "brunswick",
+    "id:02913": "latham",
+    "id:02914": "latham",
+    "id:03221": "state-pearl",
+    "id:03239": "lark",
+    "id:03295": "second-ave",
+    "id:03419": "west-mall",
+    "id:03744": "schenectady",
+    "id:04093": "cohoes",
+    "id:04243": "111th-st",
+    "id:07118": "troy",
+    "id:07130": "troy",
+    "id:07151": "samaritan",
+    "id:07175": "crossgates",
+    "id:07216": "collins-circle",
+    "id:10207": "schenectady",
+    "id:10503": "albany-bus-terminal",
+    "id:10514": "colonie-center",
+    "id:10615": "ualbany",
+    "id:10680": "menands",
+    "id:10800": "rensselaer",
+    "id:10970": "samaritan",
+    "id:11005": "north-albany",
+    "id:11472": "saratoga",
+    "id:11487": "wilton-mall",
+    "id:11581": "washington-manning",
+    "id:11759": "ballston-spa",
+    "id:11964": "albany-bus-terminal",
+    "id:12194": "saratoga",
+    "id:12768": "niskayuna",
+    "id:12769": "niskayuna",
+    "id:12958": "north-albany",
+    "id:12964": "watervliet",
+    "id:12965": "watervliet",
+    "id:12971": "second-ave",
+    "id:12976": "delaware",
+    "id:16008": "gateway-plaza"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 100,
+      "maxX": 1440,
+      "minY": 80,
+      "maxY": 1240
+    },
+    "minZoom": 0.5,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -73.9478,
+    "refLonEast": -73.6395,
+    "refXWest": 177,
+    "refXEast": 1251,
+    "refLatNorth": 43.1039,
+    "refLatSouth": 42.637,
+    "refYNorth": 39,
+    "refYSouth": 974
+  },
+  "stationIndex": [
+    {
+      "id": "111th-st",
+      "schematicId": "111th-st",
+      "name": "111th Street",
+      "lat": 42.769975,
+      "lon": -73.679426,
+      "lines": ["922"],
+      "platformIds": ["00855", "04243"],
+      "departureRouteIds": ["922", "923"]
+    },
+    {
+      "id": "albany-bus-terminal",
+      "schematicId": "albany-bus-terminal",
+      "name": "Albany Bus Terminal",
+      "lat": 42.646259,
+      "lon": -73.751769,
+      "lines": ["114", "905", "910"],
+      "platformIds": ["00030", "10503", "11964"],
+      "departureRouteIds": [
+        "1",
+        "114",
+        "125",
+        "13",
+        "18",
+        "182",
+        "737",
+        "801",
+        "805",
+        "808",
+        "905",
+        "910"
+      ]
+    },
+    {
+      "id": "ballston-spa",
+      "schematicId": "ballston-spa",
+      "name": "Ballston Spa",
+      "lat": 43.000015,
+      "lon": -73.848793,
+      "lines": ["450"],
+      "platformIds": ["02312", "11759"],
+      "departureRouteIds": ["450", "540"]
+    },
+    {
+      "id": "menands",
+      "schematicId": "menands",
+      "name": "Broadway & I-787",
+      "lat": 42.68654,
+      "lon": -73.72907,
+      "lines": ["922"],
+      "platformIds": ["00107", "10680"],
+      "departureRouteIds": ["22", "922", "923"]
+    },
+    {
+      "id": "02867",
+      "schematicId": "brunswick",
+      "name": "Brunswick Walmart",
+      "lat": 42.74564,
+      "lon": -73.63947,
+      "lines": ["87"],
+      "platformIds": ["02867"],
+      "departureRouteIds": ["815", "87"]
+    },
+    {
+      "id": "central-quail",
+      "schematicId": "central-quail",
+      "name": "Central & Quail",
+      "lat": 42.665762,
+      "lon": -73.773555,
+      "lines": ["905"],
+      "platformIds": ["00141", "00222"],
+      "departureRouteIds": ["1", "712", "803", "807", "905"]
+    },
+    {
+      "id": "04093",
+      "schematicId": "cohoes",
+      "name": "Cohoes",
+      "lat": 42.775153,
+      "lon": -73.701444,
+      "lines": ["922"],
+      "platformIds": ["04093"],
+      "departureRouteIds": ["182", "922"]
+    },
+    {
+      "id": "colonie-center",
+      "schematicId": "colonie-center",
+      "name": "Colonie Center",
+      "lat": 42.706813,
+      "lon": -73.820343,
+      "lines": ["905"],
+      "platformIds": ["00165", "10514"],
+      "departureRouteIds": ["1", "117", "125", "190", "355", "807", "905"]
+    },
+    {
+      "id": "07175",
+      "schematicId": "crossgates",
+      "name": "Crossgates Mall",
+      "lat": 42.687963657,
+      "lon": -73.85033219,
+      "lines": ["114", "12", "910"],
+      "platformIds": ["07175"],
+      "departureRouteIds": ["10", "114", "117", "12", "155", "190", "763", "813", "910"]
+    },
+    {
+      "id": "12976",
+      "schematicId": "delaware",
+      "name": "Delaware Station",
+      "lat": 42.640396692,
+      "lon": -73.7855431,
+      "lines": ["922"],
+      "platformIds": ["12976"],
+      "departureRouteIds": ["922"]
+    },
+    {
+      "id": "gateway-plaza",
+      "schematicId": "gateway-plaza",
+      "name": "Gateway Plaza",
+      "lat": 42.815198,
+      "lon": -73.948062,
+      "lines": ["450", "905"],
+      "platformIds": ["02421", "16008"],
+      "departureRouteIds": ["353", "355", "370", "450", "605", "763", "810", "905"]
+    },
+    {
+      "id": "lark",
+      "schematicId": "lark",
+      "name": "Lark St",
+      "lat": 42.65556,
+      "lon": -73.761333,
+      "lines": ["12", "905", "910"],
+      "platformIds": ["01788", "02663", "03239"],
+      "departureRouteIds": ["1", "10", "12", "13", "18", "182", "737", "807", "808", "905", "910"]
+    },
+    {
+      "id": "latham",
+      "schematicId": "latham",
+      "name": "Latham",
+      "lat": 42.74693,
+      "lon": -73.7592,
+      "lines": ["370"],
+      "platformIds": ["02913", "02914"],
+      "departureRouteIds": ["370"]
+    },
+    {
+      "id": "niskayuna",
+      "schematicId": "niskayuna",
+      "name": "Niskayuna",
+      "lat": 42.772912,
+      "lon": -73.895712,
+      "lines": ["905"],
+      "platformIds": ["12768", "12769"],
+      "departureRouteIds": ["355", "905"]
+    },
+    {
+      "id": "north-albany",
+      "schematicId": "north-albany",
+      "name": "North Albany",
+      "lat": 42.671924,
+      "lon": -73.738318,
+      "lines": ["922"],
+      "platformIds": ["11005", "12958"],
+      "departureRouteIds": ["22", "801", "805", "922", "923"]
+    },
+    {
+      "id": "rensselaer",
+      "schematicId": "rensselaer",
+      "name": "Rensselaer Rail Station",
+      "lat": 42.64076,
+      "lon": -73.74015,
+      "lines": ["114"],
+      "platformIds": ["00318", "10800"],
+      "departureRouteIds": ["114", "214", "808"]
+    },
+    {
+      "id": "samaritan",
+      "schematicId": "samaritan",
+      "name": "Samaritan Hospital",
+      "lat": 42.733481,
+      "lon": -73.671349,
+      "lines": ["87"],
+      "platformIds": ["07151", "10970"],
+      "departureRouteIds": ["802", "87"]
+    },
+    {
+      "id": "saratoga",
+      "schematicId": "saratoga",
+      "name": "Saratoga Springs",
+      "lat": 43.0789,
+      "lon": -73.785886,
+      "lines": ["450"],
+      "platformIds": ["11472", "12194"],
+      "departureRouteIds": ["450", "540"]
+    },
+    {
+      "id": "schenectady",
+      "schematicId": "schenectady",
+      "name": "Schenectady Station",
+      "lat": 42.813778,
+      "lon": -73.943235,
+      "lines": ["370", "905"],
+      "platformIds": ["03744", "10207"],
+      "departureRouteIds": ["353", "355", "370", "605", "763", "810", "905"]
+    },
+    {
+      "id": "second-ave",
+      "schematicId": "second-ave",
+      "name": "Second Ave",
+      "lat": 42.637,
+      "lon": -73.76017,
+      "lines": ["922"],
+      "platformIds": ["03295", "12971"],
+      "departureRouteIds": ["106", "107", "801", "805", "922", "923"]
+    },
+    {
+      "id": "state-pearl",
+      "schematicId": "state-pearl",
+      "name": "State & Pearl",
+      "lat": 42.650126,
+      "lon": -73.753599,
+      "lines": ["12", "905", "922"],
+      "platformIds": ["02509", "02665", "03221"],
+      "departureRouteIds": [
+        "1",
+        "10",
+        "100",
+        "106",
+        "107",
+        "12",
+        "125",
+        "13",
+        "18",
+        "182",
+        "214",
+        "22",
+        "224",
+        "233",
+        "519",
+        "524",
+        "540",
+        "560",
+        "737",
+        "806",
+        "807",
+        "808",
+        "905",
+        "910",
+        "922",
+        "923"
+      ]
+    },
+    {
+      "id": "troy",
+      "schematicId": "troy",
+      "name": "Troy Riverfront",
+      "lat": 42.732888,
+      "lon": -73.69,
+      "lines": ["370", "87", "922"],
+      "platformIds": ["07118", "07130"],
+      "departureRouteIds": [
+        "182",
+        "22",
+        "224",
+        "286",
+        "289",
+        "370",
+        "802",
+        "85",
+        "87",
+        "922",
+        "923"
+      ]
+    },
+    {
+      "id": "07216",
+      "schematicId": "collins-circle",
+      "name": "UAlbany Collins Circle",
+      "lat": 42.688238,
+      "lon": -73.822915,
+      "lines": ["12"],
+      "platformIds": ["07216"],
+      "departureRouteIds": ["12", "190", "712"]
+    },
+    {
+      "id": "10615",
+      "schematicId": "ualbany",
+      "name": "UAlbany Uptown",
+      "lat": 42.68504,
+      "lon": -73.82618,
+      "lines": ["114", "910"],
+      "platformIds": ["10615"],
+      "departureRouteIds": ["114", "910"]
+    },
+    {
+      "id": "washington-manning",
+      "schematicId": "washington-manning",
+      "name": "Washington & Manning",
+      "lat": 42.67262,
+      "lon": -73.79062,
+      "lines": ["12"],
+      "platformIds": ["01846", "11581"],
+      "departureRouteIds": ["12", "803"]
+    },
+    {
+      "id": "watervliet",
+      "schematicId": "watervliet",
+      "name": "Watervliet 19th St",
+      "lat": 42.729788,
+      "lon": -73.701482,
+      "lines": ["922"],
+      "platformIds": ["12964", "12965"],
+      "departureRouteIds": ["22", "922", "923"]
+    },
+    {
+      "id": "west-mall",
+      "schematicId": "west-mall",
+      "name": "West Mall",
+      "lat": 42.680539,
+      "lon": -73.790632,
+      "lines": ["905"],
+      "platformIds": ["00198", "03419"],
+      "departureRouteIds": ["1", "712", "807", "905"]
+    },
+    {
+      "id": "st-rose",
+      "schematicId": "st-rose",
+      "name": "Western & Partridge",
+      "lat": 42.6635,
+      "lon": -73.78255,
+      "lines": ["114", "910"],
+      "platformIds": ["00882", "00884"],
+      "departureRouteIds": ["10", "808", "910"]
+    },
+    {
+      "id": "11487",
+      "schematicId": "wilton-mall",
+      "name": "Wilton Mall",
+      "lat": 43.103855,
+      "lon": -73.736877,
+      "lines": ["450"],
+      "platformIds": ["11487"],
+      "departureRouteIds": ["450", "840"]
+    }
+  ]
+}

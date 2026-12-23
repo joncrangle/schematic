@@ -1,0 +1,397 @@
+{
+  "id": "cdta",
+  "name": "CDTA",
+  "shortName": "CDTA",
+  "serviceArea": "Albany, Schenectady, Troy, Saratoga Springs and Glens Falls, New York",
+  "brandColor": "#00558C",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ny"
+  },
+  "bounds": [
+    {
+      "minLat": 42.4662,
+      "maxLat": 42.4753,
+      "minLon": -73.8172,
+      "maxLon": -73.793
+    },
+    {
+      "minLat": 42.5422,
+      "maxLat": 42.6006,
+      "minLon": -73.7121,
+      "maxLon": -73.6788
+    },
+    {
+      "minLat": 42.5518,
+      "maxLat": 42.5556,
+      "minLon": -73.6778,
+      "maxLon": -73.6711
+    },
+    {
+      "minLat": 42.6479,
+      "maxLat": 42.6596,
+      "minLon": -73.9407,
+      "maxLon": -73.9188
+    },
+    {
+      "minLat": 42.6046,
+      "maxLat": 42.6499,
+      "minLon": -73.9184,
+      "maxLon": -73.84
+    },
+    {
+      "minLat": 42.6003,
+      "maxLat": 42.661,
+      "minLon": -73.8407,
+      "maxLon": -73.7589
+    },
+    {
+      "minLat": 42.601,
+      "maxLat": 42.6609,
+      "minLon": -73.7609,
+      "maxLon": -73.6918
+    },
+    {
+      "minLat": 42.7059,
+      "maxLat": 42.72,
+      "minLon": -73.9344,
+      "maxLon": -73.9192
+    },
+    {
+      "minLat": 42.6829,
+      "maxLat": 42.7096,
+      "minLon": -73.9188,
+      "maxLon": -73.8392
+    },
+    {
+      "minLat": 42.6591,
+      "maxLat": 42.7209,
+      "minLon": -73.8411,
+      "maxLon": -73.7589
+    },
+    {
+      "minLat": 42.659,
+      "maxLat": 42.721,
+      "minLon": -73.7611,
+      "maxLon": -73.6788
+    },
+    {
+      "minLat": 42.6864,
+      "maxLat": 42.7208,
+      "minLon": -73.6811,
+      "maxLon": -73.6134
+    },
+    {
+      "minLat": 42.7197,
+      "maxLat": 42.7804,
+      "minLon": -73.9865,
+      "maxLon": -73.9328
+    },
+    {
+      "minLat": 42.723,
+      "maxLat": 42.7807,
+      "minLon": -73.914,
+      "maxLon": -73.8389
+    },
+    {
+      "minLat": 42.7196,
+      "maxLat": 42.7791,
+      "minLon": -73.8411,
+      "maxLon": -73.7589
+    },
+    {
+      "minLat": 42.719,
+      "maxLat": 42.7794,
+      "minLon": -73.7604,
+      "maxLon": -73.6788
+    },
+    {
+      "minLat": 42.7193,
+      "maxLat": 42.7809,
+      "minLon": -73.6812,
+      "maxLon": -73.6383
+    },
+    {
+      "minLat": 42.7864,
+      "maxLat": 42.7953,
+      "minLon": -74.0113,
+      "maxLon": -73.9992
+    },
+    {
+      "minLat": 42.7798,
+      "maxLat": 42.8381,
+      "minLon": -74.0002,
+      "maxLon": -73.9194
+    },
+    {
+      "minLat": 42.7792,
+      "maxLat": 42.8353,
+      "minLon": -73.9211,
+      "maxLon": -73.8476
+    },
+    {
+      "minLat": 42.8177,
+      "maxLat": 42.8197,
+      "minLon": -73.7722,
+      "maxLon": -73.7698
+    },
+    {
+      "minLat": 42.7799,
+      "maxLat": 42.7936,
+      "minLon": -73.6805,
+      "maxLon": -73.6605
+    },
+    {
+      "minLat": 42.8519,
+      "maxLat": 42.8539,
+      "minLon": -74.0081,
+      "maxLon": -74.0057
+    },
+    {
+      "minLat": 42.8404,
+      "maxLat": 42.8931,
+      "minLon": -73.9504,
+      "maxLon": -73.9197
+    },
+    {
+      "minLat": 42.8737,
+      "maxLat": 42.8981,
+      "minLon": -73.9132,
+      "maxLon": -73.9078
+    },
+    {
+      "minLat": 42.8592,
+      "maxLat": 42.8612,
+      "minLon": -73.7721,
+      "maxLon": -73.7697
+    },
+    {
+      "minLat": 42.9235,
+      "maxLat": 42.96,
+      "minLon": -74.2205,
+      "maxLon": -74.1631
+    },
+    {
+      "minLat": 42.903,
+      "maxLat": 42.9571,
+      "minLon": -73.9048,
+      "maxLon": -73.8643
+    },
+    {
+      "minLat": 42.9591,
+      "maxLat": 42.973,
+      "minLon": -74.1885,
+      "maxLon": -74.1691
+    },
+    {
+      "minLat": 42.9646,
+      "maxLat": 43.0175,
+      "minLon": -73.8648,
+      "maxLon": -73.8433
+    },
+    {
+      "minLat": 42.968,
+      "maxLat": 42.97,
+      "minLon": -73.798,
+      "maxLon": -73.7956
+    },
+    {
+      "minLat": 43.0222,
+      "maxLat": 43.0499,
+      "minLon": -73.854,
+      "maxLon": -73.8394
+    },
+    {
+      "minLat": 43.0214,
+      "maxLat": 43.0804,
+      "minLon": -73.8409,
+      "maxLon": -73.7633
+    },
+    {
+      "minLat": 43.0792,
+      "maxLat": 43.0978,
+      "minLon": -73.8111,
+      "maxLon": -73.7613
+    },
+    {
+      "minLat": 43.097,
+      "maxLat": 43.1081,
+      "minLon": -73.749,
+      "maxLon": -73.7357
+    },
+    {
+      "minLat": 43.2401,
+      "maxLat": 43.2446,
+      "minLon": -73.6846,
+      "maxLon": -73.6796
+    },
+    {
+      "minLat": 43.2482,
+      "maxLat": 43.2606,
+      "minLon": -73.6735,
+      "maxLon": -73.6564
+    },
+    {
+      "minLat": 43.2953,
+      "maxLat": 43.3032,
+      "minLon": -73.7107,
+      "maxLon": -73.6817
+    },
+    {
+      "minLat": 43.2609,
+      "maxLat": 43.3206,
+      "minLon": -73.6762,
+      "maxLon": -73.6011
+    },
+    {
+      "minLat": 43.2651,
+      "maxLat": 43.3209,
+      "minLon": -73.5997,
+      "maxLon": -73.5718
+    },
+    {
+      "minLat": 43.3255,
+      "maxLat": 43.3764,
+      "minLon": -73.7019,
+      "maxLon": -73.6788
+    },
+    {
+      "minLat": 43.3196,
+      "maxLat": 43.3597,
+      "minLon": -73.6807,
+      "maxLon": -73.6418
+    },
+    {
+      "minLat": 43.3194,
+      "maxLat": 43.3214,
+      "minLon": -73.5774,
+      "maxLon": -73.575
+    },
+    {
+      "minLat": 43.3905,
+      "maxLat": 43.4231,
+      "minLon": -73.7137,
+      "maxLon": -73.7028
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Albany",
+      "lat": 42.6501,
+      "lon": -73.7536
+    },
+    {
+      "name": "Schenectady",
+      "lat": 42.8138,
+      "lon": -73.9433
+    },
+    {
+      "name": "Troy",
+      "lat": 42.7329,
+      "lon": -73.69
+    },
+    {
+      "name": "Saratoga Springs",
+      "lat": 43.079,
+      "lon": -73.786
+    }
+  ],
+  "popularSurfaceRoutes": ["905", "910", "922", "12", "1", "85", "923", "87"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Capital District Transportation Authority (CDTA)",
+    "url": "https://www.cdta.org/developer",
+    "license": "Schedule and realtime data from CDTA, used under the CDTA Developer License Agreement (https://www.cdta.org/developer-license-agreement/169).",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "CDTA GTFS",
+        "url": "https://www.cdta.org/schedules/google_transit.zip",
+        "cacheFileName": "cdta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00558C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "http://gtfs.cdta.org:8080/gtfsrealtime/VehiclePositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "http://gtfs.cdta.org:8080/gtfsrealtime/TripUpdates",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.cdta.org/service-advisories",
+      "coverage": "partial",
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".clearfix",
+        "emptyTexts": ["None to display"]
+      },
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["905", "910", "12", "922", "87", "370", "450", "114"],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(will not|won['\u2019]t) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "textPatterns": ["\\bdetour(s|ed|ing)?\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
