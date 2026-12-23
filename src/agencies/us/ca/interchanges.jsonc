@@ -489,6 +489,23 @@
     ]
   },
   {
+    "id": "bart-stanford-marguerite-fremont",
+    "endpoints": [
+      {
+        "agencyId": "bart",
+        "stationName": "Fremont",
+        "stationId": "fremont"
+      },
+      {
+        "agencyId": "stanford-marguerite",
+        "stationName": "Fremont BART (Line U Stop)",
+        "feedStopIds": [
+          "156"
+        ]
+      }
+    ]
+  },
+  {
     "id": "bart-stanislaus-regional-transit-dublinpleasanton",
     "endpoints": [
       {
@@ -1244,7 +1261,21 @@
           "347084",
           "347085",
           "347606",
-          "347609"
+          "347609",
+          "347610"
+        ]
+      },
+      {
+        "agencyId": "stanford-marguerite",
+        "stationName": "Palo Alto Transit Center",
+        "stationId": "palo-alto-transit-center",
+        "feedStopIds": [
+          "101",
+          "113",
+          "117",
+          "55",
+          "60",
+          "66"
         ]
       }
     ],
@@ -1254,8 +1285,13 @@
         "dy": 0
       },
       "samtrans": {
-        "dx": 70.9,
-        "dy": 28
+        "dx": 79,
+        "dy": 48,
+        "layout": "vertical"
+      },
+      "stanford-marguerite": {
+        "dx": 0,
+        "dy": -44
       }
     }
   },
@@ -1280,6 +1316,13 @@
           "344636",
           "344637",
           "344647"
+        ]
+      },
+      {
+        "agencyId": "stanford-marguerite",
+        "stationName": "On Winslow Street @ Redwood City Caltrain",
+        "feedStopIds": [
+          "125"
         ]
       }
     ],
@@ -1375,6 +1418,40 @@
         "feedStopIds": [
           "334006",
           "334636"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "caltrain-stanford-marguerite-californiaavenue",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "California Avenue",
+        "stationId": "california-avenue"
+      },
+      {
+        "agencyId": "stanford-marguerite",
+        "stationName": "California Avenue Caltrain",
+        "feedStopIds": [
+          "327"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "caltrain-stanford-marguerite-sanantonio",
+    "endpoints": [
+      {
+        "agencyId": "caltrain",
+        "stationName": "San Antonio",
+        "stationId": "san-antonio"
+      },
+      {
+        "agencyId": "stanford-marguerite",
+        "stationName": "On California Street @ Pacchetti Way",
+        "feedStopIds": [
+          "223"
         ]
       }
     ]
@@ -4829,6 +4906,61 @@
         ]
       }
     ]
+  },
+  {
+    "id": "samtrans-stanford-marguerite-quarryrdatpsychiatry",
+    "endpoints": [
+      {
+        "agencyId": "samtrans",
+        "stationName": "Quarry Rd & Vinyard Ln",
+        "feedStopIds": [
+          "347611",
+          "347612",
+          "347613",
+          "347614"
+        ]
+      },
+      {
+        "agencyId": "stanford-marguerite",
+        "stationName": "Quarry Rd at Psychiatry",
+        "stationId": "psychiatry"
+      }
+    ]
+  },
+  {
+    "id": "samtrans-stanford-marguerite-stanfordoval",
+    "endpoints": [
+      {
+        "agencyId": "samtrans",
+        "stationName": "Stanford Oval",
+        "stationId": "stanford-oval"
+      },
+      {
+        "agencyId": "stanford-marguerite",
+        "stationName": "Main Quad",
+        "stationId": "main-quad",
+        "feedStopIds": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "79",
+          "80",
+          "95",
+          "96"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "stanford-marguerite": {
+        "dx": 28,
+        "dy": -28
+      },
+      "samtrans": {
+        "dx": -76.6,
+        "dy": 0
+      }
+    }
   },
   {
     "id": "santa-maria-regional-transit-slo-rta-marianregionalmedicalcenter-7c81862bc9d1",

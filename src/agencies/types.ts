@@ -1036,6 +1036,8 @@ const gtfsRtFeedFields = {
   stopIdAliases: Schema.optional(Schema.Literal("static-code")),
   /** Published stop ID → static stop ID, for a stop the feed publishes that the static feed omits. */
   stopIdOverrides: Schema.optional(StopIdOverridesSchema),
+  /** This feed numbers stops its own way, so an overridden ID may also be an unrelated static stop. */
+  ownStopNumbering: Schema.optional(Schema.Literal(true)),
   idNamespace: Schema.optional(FeedNamespaceSchema),
   /** Explicit media type for a GTFS-RT feed's Accept request header. */
   accept: Schema.optional(FeedAcceptSchema),
