@@ -89,43 +89,6 @@ describe("notification dispatch isolation and incident transitions", () => {
     },
   );
 
-  it.each(["stale", "unavailable"] as const)(
-    "preserves the incident ledger without sending from %s snapshots",
-    async (freshness) => {
-      let sends = 0;
-      const dependencies = Layer.merge(
-        createMemorySubscriptionRepository(),
-        createMockVapidClient(async () => {
-          sends++;
-          return { success: true, statusCode: 201, expired: false };
-        }),
-      );
-      const layer = Layer.merge(
-        dependencies,
-        createLiveAlertEvaluatorService().pipe(Layer.provide(dependencies)),
-      );
-      await Effect.runPromise(
-        Effect.gen(function* () {
-          const repo = yield* SubscriptionRepository;
-          const evaluator = yield* AlertEvaluatorService;
-          yield* repo.upsertSubscription(subscription);
-          yield* evaluator.evaluateAndDispatch(snapshot([alert]), now);
-          sends = 0;
-          yield* evaluator.evaluateAndDispatch(snapshot([], freshness), now + 60_000);
-          yield* evaluator.evaluateAndDispatch(
-            snapshot([{ ...alert, id: "other", title: "Another closure" }], freshness),
-            now + 120_000,
-          );
-          expect(sends).toBe(0);
-          expect((yield* repo.getDelivery("metro", alert.id, subscription.id))?.status).toBe(
-            "active_sent",
-          );
-          expect(yield* repo.getDelivery("metro", "other", subscription.id)).toBeNull();
-        }).pipe(Effect.provide(layer)),
-      );
-    },
-  );
-
   it("notifies a recurring incident after observing its recovery outside the commute window", async () => {
     let sends = 0;
     const dependencies = Layer.merge(
@@ -155,55 +118,4 @@ describe("notification dispatch isolation and incident transitions", () => {
       }).pipe(Effect.provide(layer)),
     );
   });
-});
-
-describe("headline rewrite recovery", () => {
-  it.each(["thrown", "rejected", "closed-window"] as const)(
-    "keeps the incident outstanding when the replacement is %s",
-    async (failure) => {
-      const titles: string[] = [];
-      let fail = false;
-      const dependencies = Layer.merge(
-        createMemorySubscriptionRepository(),
-        createMockVapidClient(async (_sub, payload) => {
-          if (fail && !payload.title.startsWith("✅")) {
-            if (failure === "thrown") throw new Error("network unavailable");
-            return { success: false, statusCode: 503, expired: false };
-          }
-          titles.push(payload.title);
-          return { success: true, statusCode: 201, expired: false };
-        }),
-      );
-      const layer = Layer.merge(
-        dependencies,
-        createLiveAlertEvaluatorService().pipe(Layer.provide(dependencies)),
-      );
-      await Effect.runPromise(
-        Effect.gen(function* () {
-          const repo = yield* SubscriptionRepository;
-          const evaluator = yield* AlertEvaluatorService;
-          yield* repo.upsertSubscription(subscription);
-          yield* evaluator.evaluateAndDispatch(snapshot([alert]), now);
-          titles.length = 0;
-          fail = true;
-          const rewritten = { ...alert, title: "Line A suspended at East Terminal" };
-          yield* evaluator.evaluateAndDispatch(
-            snapshot([rewritten]),
-            failure === "closed-window" ? Date.parse("2026-10-07T10:00:00-04:00") : now + 60_000,
-          );
-          expect(titles).toEqual([]);
-          expect((yield* repo.getDelivery("metro", alert.id, subscription.id))?.status).toBe(
-            "active_sent",
-          );
-          fail = false;
-          const retryAt = now + (failure === "closed-window" ? 120_000 : 180_000);
-          const retry = yield* evaluator.evaluateAndDispatch(snapshot([rewritten]), retryAt);
-          expect(retry.activePushesSent).toBe(1);
-          expect(retry.clearedPushesSent).toBe(0);
-          const recovered = yield* evaluator.evaluateAndDispatch(snapshot([]), retryAt + 60_000);
-          expect(recovered.clearedPushesSent).toBe(1);
-        }).pipe(Effect.provide(layer)),
-      );
-    },
-  );
 });

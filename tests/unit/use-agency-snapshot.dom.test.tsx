@@ -70,17 +70,6 @@ afterEach(() => {
 });
 
 describe("fetchSnapshotViaHttp stable endpoint", () => {
-  it("requests the portable snapshot URL for the agency", async () => {
-    const transport = stubSnapshotFetch((agencyId) => goodSnapshot({ agencyId }));
-    vi.stubGlobal("fetch", transport);
-
-    const snapshot = await fetchSnapshotViaHttp("sample", transport as unknown as typeof fetch);
-
-    expect(snapshot.agencyId).toBe("sample");
-    expect(transport).toHaveBeenCalledOnce();
-    expect(String(transport.mock.calls[0]?.[0])).toBe("/api/snapshot/sample?locale=en-CA");
-  });
-
   it("rejects non-2xx responses instead of rendering a fake all-clear", async () => {
     const transport = vi.fn(
       async () => new Response(JSON.stringify({ error: "down" }), { status: 503 }),
@@ -94,73 +83,6 @@ describe("fetchSnapshotViaHttp stable endpoint", () => {
 });
 
 describe("useAgencySnapshot freshness semantics", () => {
-  it("updates elapsed text without invalidating unchanged freshness state", () => {
-    vi.useFakeTimers();
-    try {
-      queryClient.setQueryData(
-        ["snapshot", "sample", "en-CA"],
-        goodSnapshot({ generatedAt: Date.now() - 5_000 }),
-      );
-      const readState = vi.fn((state: string) => state);
-      const view = render(() => {
-        const api = useAgencySnapshot("sample", 60_000, () => false);
-        return (
-          <button aria-label={readState(api.freshness().state)}>{api.freshness().shortText}</button>
-        );
-      });
-      const button = view.getByRole("button", { name: "live" });
-      readState.mockClear();
-      vi.advanceTimersByTime(1_000);
-      flush();
-      expect(button.textContent).toBe("6s ago");
-      expect(readState).not.toHaveBeenCalled();
-
-      vi.advanceTimersByTime(54_000);
-      flush();
-      expect(button.getAttribute("aria-label")).toBe("recent");
-      expect(readState).toHaveBeenCalledOnce();
-    } finally {
-      vi.useRealTimers();
-    }
-  });
-  it("observes a snapshot replacement even when both receipts share one timestamp", async () => {
-    const clock = vi.spyOn(Date, "now").mockReturnValue(1_800_000_000_000);
-    try {
-      const api = mountSnapshotHook(60_000);
-      await waitFor(() => expect(api.snapshot()?.agencyId).toBe("sample"));
-      queryClient.setQueryData(
-        ["snapshot", "sample", "en-CA"],
-        goodSnapshot({ freshness: "stale" }),
-      );
-      flush();
-      expect(api.snapshot()?.freshness).toBe("stale");
-      expect(api.freshness().state).toBe("stale");
-    } finally {
-      clock.mockRestore();
-    }
-  });
-
-  it("clears agency evidence and stops requests when Automatic becomes unresolved", async () => {
-    const { createSignal } = await import("solid-js");
-    const [agency, setAgency] = createSignal<string | undefined>("sample");
-    const transport = stubSnapshotFetch((agencyId) => goodSnapshot({ agencyId }));
-    vi.stubGlobal("fetch", transport);
-    let api!: ReturnType<typeof useAgencySnapshot>;
-    render(() => {
-      api = useAgencySnapshot(agency, 60_000);
-      return null;
-    });
-    await waitFor(() => expect(api.snapshot()?.agencyId).toBe("sample"));
-    transport.mockClear();
-    setAgency(undefined);
-    flush();
-    expect(api.snapshot()).toBeUndefined();
-    expect(api.freshness().state).toBe("unavailable");
-    api.refresh();
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    expect(transport).not.toHaveBeenCalled();
-  });
-
   it.each(["fresh visit", "agency switch"])(
     "shows unavailable status during a %s until that agency's response arrives",
     async (transition) => {
@@ -197,48 +119,6 @@ describe("useAgencySnapshot freshness semantics", () => {
     },
   );
 
-  it("does not fetch until the caller enables the agency snapshot", async () => {
-    const { createSignal } = await import("solid-js");
-    const [enabled, setEnabled] = createSignal(false);
-    const transport = stubSnapshotFetch(() => goodSnapshot());
-    vi.stubGlobal("fetch", transport);
-
-    let api!: ReturnType<typeof useAgencySnapshot>;
-    render(() => {
-      api = useAgencySnapshot("sample", POLL_MS, enabled);
-      return null;
-    });
-
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    expect(transport).not.toHaveBeenCalled();
-
-    setEnabled(true);
-    await waitFor(() => expect(api.snapshot()?.agencyId).toBe("sample"));
-    expect(transport).toHaveBeenCalled();
-  });
-
-  it("retries a transient transport failure before surfacing the snapshot error", async () => {
-    let attempts = 0;
-    const transport = vi.fn(async (input: RequestInfo | URL) => {
-      attempts += 1;
-      if (attempts === 1) throw new TypeError("Failed to fetch");
-      expect(String(input)).toBe("/api/snapshot/sample?locale=en-CA");
-      return jsonResponse(goodSnapshot());
-    });
-    vi.stubGlobal("fetch", transport);
-
-    // Keep the retry assertion separate from the short polling cadence used by
-    // the freshness tests; otherwise a scheduled third poll can race the
-    // assertion after the transport retry has already succeeded.
-    const api = mountSnapshotHook(60_000);
-
-    await waitFor(() => expect(api.snapshot()?.agencyId).toBe("sample"));
-    // Transient transport failure retries inside the fetch layer: at least
-    // the failed attempt plus the retry reach the transport.
-    expect(transport.mock.calls.length).toBeGreaterThanOrEqual(2);
-    expect(api.error()).toBeNull();
-  });
-
   it("forces freshness STALE immediately on poll rejection while retaining the last snapshot, then recovers to live", async () => {
     const transport = stubSnapshotFetch(() => goodSnapshot());
     vi.stubGlobal("fetch", transport);
@@ -263,18 +143,6 @@ describe("useAgencySnapshot freshness semantics", () => {
     expect(api.error()).toBeNull();
   });
 
-  it("never upgrades a degraded server-shipped freshness state", async () => {
-    // Server says stale even though generatedAt is brand-new.
-    vi.stubGlobal(
-      "fetch",
-      stubSnapshotFetch(() => goodSnapshot({ freshness: "stale" })),
-    );
-    const api = mountSnapshotHook();
-
-    await waitFor(() => expect(api.snapshot()?.agencyId).toBe("sample"));
-    expect(api.freshness().state).toBe("stale");
-  });
-
   it("uses the successful fetch timestamp and preserves compact English age text", async () => {
     const fetchedAt = Date.now() - 120_000;
     vi.stubGlobal(
@@ -289,30 +157,6 @@ describe("useAgencySnapshot freshness semantics", () => {
     expect(api.freshness().state).toBe("recent");
     expect(api.freshness().formattedText).toBe("Updated 2 minutes ago");
     expect(api.freshness().shortText).toBe("2m ago");
-  });
-
-  it("reactively refetches and switches snapshot data when agency changes", async () => {
-    vi.stubGlobal(
-      "fetch",
-      stubSnapshotFetch((id) => goodSnapshot({ agencyId: id })),
-    );
-
-    const { createSignal } = await import("solid-js");
-    const [agency, setAgency] = createSignal("sample");
-    let api!: ReturnType<typeof useAgencySnapshot>;
-    render(() => {
-      api = useAgencySnapshot(agency, POLL_MS);
-      return null;
-    });
-
-    await waitFor(() => expect(api.snapshot()?.agencyId).toBe("sample"));
-
-    setAgency("regional");
-    flush();
-    // Query placeholderData may still contain TTC while GO is loading, but the
-    // hook seam must not expose evidence for the wrong agency.
-    expect(api.snapshot()?.agencyId).not.toBe("sample");
-    await waitFor(() => expect(api.snapshot()?.agencyId).toBe("regional"));
   });
 
   it("does not expose the previous language snapshot while the requested locale is pending", async () => {

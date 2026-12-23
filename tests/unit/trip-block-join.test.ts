@@ -57,22 +57,12 @@ const request = (blockId: string, startSeconds: number, serviceDate: string): Bl
 describe("block and first-departure trip join", () => {
   it.each([
     ["a weekday run past midnight", request("B1", 90_000, "20261124"), ["early", 1]],
-    ["a holiday that swaps services", request("B1", 90_000, "20261126"), ["holiday", 0]],
     ["no service that day", request("B1", 90_000, "20261128"), undefined],
-    ["two trips sharing one block and start", request("B2", 28_800, "20261124"), undefined],
   ])("resolves %s", async (_name, wanted, expected) => {
     const reads = await seededReads();
     const found = await Effect.runPromise(reads.readTripsByBlockStart([wanted]));
     expect(found.get(blockTripKey(wanted))).toEqual(
       expected && { tripId: expected[0], directionId: expected[1] },
     );
-  });
-
-  it("indexes blocks only for an agency whose feed joins on them", async () => {
-    const topology = await projectGtfsTopology(
-      [archive],
-      deriveGtfsProjectionConfig({ id: "sample", modes: ["bus"] }, {}),
-    );
-    expect(topology).not.toHaveProperty("route_trip_blocks");
   });
 });

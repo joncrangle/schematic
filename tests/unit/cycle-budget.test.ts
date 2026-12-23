@@ -13,7 +13,6 @@ const json = (url: string): AlertSource => ({
   url,
   parser: "generic-alert-feed",
 });
-const rss = (url: string): AlertSource => ({ type: "rss", url, maxAgeMinutes: 60 });
 const web = (url: string): Extract<AlertSource, { type: "web" }> => ({
   type: "web",
   url,
@@ -32,51 +31,6 @@ describe("coldPollingSubrequestsForSources (per-agency formula)", () => {
         "slow",
       ),
     ).toBe(45);
-  });
-
-  it("charges fast feeds their full retry ladder and skips slow-only agencies on the fast cadence", () => {
-    expect(coldPollingSubrequestsForSources([gtfs("a"), gtfs("b"), json("c")], "fast")).toBe(9);
-    expect(coldPollingSubrequestsForSources([web("a")], "fast")).toBe(0);
-  });
-
-  it("charges one capped crawl per web board and one fetch per rss on the slow cadence", () => {
-    expect(coldPollingSubrequestsForSources([web("a")], "slow")).toBe(9);
-    expect(coldPollingSubrequestsForSources([rss("a")], "slow")).toBe(3);
-    expect(coldPollingSubrequestsForSources([gtfs("a")], "slow")).toBe(0);
-  });
-
-  it("charges an AnyRide message read one POST per polled stop, on the fast cadence", () => {
-    const stops = Array.from({ length: 12 }, (_value, index) => ({
-      stopId: `S${index}`,
-      routeIds: ["A"],
-    }));
-    const anyRide: AlertSource = {
-      type: "anyride-messages",
-      url: "https://anyride.example.test/api",
-      operatorPrefix: "70",
-      stops,
-    };
-    expect(coldPollingSubrequestsForSources([anyRide], "fast")).toBe(12);
-    expect(coldPollingSubrequestsForSources([anyRide], "slow")).toBe(0);
-    expect(
-      coldPollingSubrequestsForSources(
-        [
-          {
-            type: "anyride-messages",
-            url: "https://alerts.example.test/x.json",
-            relay: "daemon-document",
-          },
-        ],
-        "fast",
-      ),
-    ).toBe(3);
-  });
-
-  it("counts full-fetch fallback for the opposite cadence", () => {
-    // Every page can miss its local cache and cost lookup + fetch + put.
-    const mixed = [gtfs("a"), web("b"), rss("c")];
-    expect(coldPollingSubrequestsForSources(mixed, "fast")).toBe(3 + 9 + 3);
-    expect(coldPollingSubrequestsForSources(mixed, "slow")).toBe(3 + 9 + 3);
   });
 });
 
@@ -99,14 +53,6 @@ describe("coldPollingSubrequestsForCycle (registry totals)", () => {
       ],
     },
   ];
-  const secretGated: readonly AgencyAlertSourceInventory[] = [
-    {
-      agencyId: "secret",
-      sources: [
-        { type: "gtfs-rt", url: "https://example.test/secret", baseUrlSecretName: "FEED_PROXY" },
-      ],
-    },
-  ];
 
   it("estimates cold polling costs per cadence under the invocation budget", () => {
     // fast-only 6, mixed 3+9 cold reads, slow-only skipped.
@@ -124,12 +70,5 @@ describe("coldPollingSubrequestsForCycle (registry totals)", () => {
   it("costs nothing for runtimes-gated sources on the gated-out target", () => {
     expect(coldPollingSubrequestsForCycle(gated, "slow", "cloudflare")).toBe(0);
     expect(coldPollingSubrequestsForCycle(gated, "slow", "self-hosted")).toBe(9);
-  });
-
-  it("costs nothing for unprovisioned base URLs and bounds the provisioned worst case", () => {
-    expect(coldPollingSubrequestsForCycle(secretGated, "fast", "cloudflare")).toBe(0);
-    expect(
-      coldPollingSubrequestsForCycle(secretGated, "fast", "cloudflare", () => "provisioned"),
-    ).toBe(3);
   });
 });

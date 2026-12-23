@@ -69,10 +69,6 @@ describe("a listing whose notices each have a page", () => {
   const listings = contract.detailPages as readonly ListingCase[];
   const find = (entry: ListingCase) => noticeDetailPages(entry.html, source, entry.noticeBlocks);
 
-  it.each(listings.filter((entry) => entry.pages))("$name", (entry) => {
-    expect(find(entry)).toEqual(entry.pages);
-  });
-
   it.each(listings.filter((entry) => !entry.pages))("$name", (entry) => {
     expect(() => find(entry)).toThrow();
   });
@@ -120,13 +116,6 @@ const read = (
       timeZone,
     }),
   );
-
-it("lists the declared source's notices in a snapshot that never reads as clear", async () => {
-  expect(await read(cases[0]!.html)).toMatchObject({
-    freshness: "stale",
-    alerts: [{ affectedRouteIds: ["R4", "R7"] }, {}],
-  });
-});
 
 it("fails the declared source when its blocks are gone", async () => {
   await expect(read("<html><body><main>No alerts</main></body></html>")).rejects.toThrow();

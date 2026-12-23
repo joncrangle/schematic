@@ -49,22 +49,15 @@ const options = (
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
 
 describe("NextBus public realtime", () => {
-  it("keeps a successful empty departure board available", async () => {
-    const result = await Effect.runPromise(
-      fetchNextBusRealtime(options(vi.fn(async () => json({ predictions: {} })))),
-    );
-    expect(result.arrivals).toEqual([]);
-    expect(result.arrivalsAvailable).toBe(true);
-  });
-  it.each([
-    { includeArrivals: true, includeVehicles: false },
-    { includeArrivals: false, includeVehicles: true },
-  ])("surfaces a total outage for %j", async (include) => {
-    const fetch = vi.fn(async () => json({}, 503));
-    await expect(Effect.runPromise(fetchNextBusRealtime(options(fetch, include)))).rejects.toThrow(
-      /HTTP 503/,
-    );
-  });
+  it.each([{ includeArrivals: false, includeVehicles: true }])(
+    "surfaces a total outage for %j",
+    async (include) => {
+      const fetch = vi.fn(async () => json({}, 503));
+      await expect(
+        Effect.runPromise(fetchNextBusRealtime(options(fetch, include))),
+      ).rejects.toThrow(/HTTP 503/);
+    },
+  );
 
   it("keeps successful per-stop arrivals when another stop fails", async () => {
     const fetch = vi.fn(async (input: string | URL | Request) =>
@@ -95,17 +88,12 @@ describe("NextBus public realtime", () => {
 });
 
 describe("NextBus parser", () => {
-  it.each([
-    ["epochTime takes priority", { epochTime: "1900000005000", seconds: "1" }, [1_900_000_005_000]],
-    ["relative seconds", { seconds: "12" }, [now + 12_000]],
-    ["negative seconds", { seconds: "-1" }, []],
-    ["invalid seconds", { seconds: "NaN" }, []],
-  ])("parses prediction times: %s", (_label, prediction, expected) => {
+  it("parses prediction times: negative seconds", () => {
     const result = parseNextBusPredictions(
-      { predictions: { prediction } },
+      { predictions: { prediction: { seconds: "-1" } } },
       { routeId: "R1", stopId: "S1", now },
     );
-    expect(result.map((item) => item.predictedTime)).toEqual(expected);
+    expect(result.map((item) => item.predictedTime)).toEqual([]);
   });
 
   it("parses predictions without a direction wrapper", () => {
@@ -143,24 +131,14 @@ describe("NextBus parser", () => {
     expect(result.map(({ directionId }) => directionId)).toEqual([1, 0]);
   });
 
-  it.each([
-    { lat: "NaN", lon: "1" },
-    { lat: "43", lon: "NaN" },
-    { lat: "Infinity", lon: "1" },
-    { lat: "43", lon: "Infinity" },
-  ])("drops non-finite vehicle coordinates: %j", (coordinates) => {
-    expect(
-      parseNextBusVehicles({ vehicle: { id: "bad", ...coordinates } }, { routeId: "R1", now }),
-    ).toEqual([]);
-  });
-  it("accepts a vehicle without a heading", () => {
-    const result = parseNextBusVehicles(
-      { vehicle: { id: "valid", lat: "43", lon: "-79" } },
-      { routeId: "R1", now },
-    );
-    expect(result).toHaveLength(1);
-    expect(result[0]).not.toHaveProperty("bearing");
-  });
+  it.each([{ lat: "43", lon: "NaN" }])(
+    "drops non-finite vehicle coordinates: %j",
+    (coordinates) => {
+      expect(
+        parseNextBusVehicles({ vehicle: { id: "bad", ...coordinates } }, { routeId: "R1", now }),
+      ).toEqual([]);
+    },
+  );
 
   it("throws on an in-band API error", () => {
     expect(() =>

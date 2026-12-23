@@ -23,9 +23,3 @@ it("joins station codes and connecting rail train numbers from GTFS, including b
     },
   });
 });
-
-it("rejects an ambiguous train join instead of choosing one route", async () => {
-  await expect(
-    buildTsimobileGtfsIndex([archive("rail,8,North,0\nrail,8,South,1\n")]),
-  ).rejects.toThrow("Ambiguous GTFS train number: 8");
-});

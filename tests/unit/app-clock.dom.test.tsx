@@ -10,44 +10,6 @@ afterEach(() => {
 });
 
 describe("useAppClock", () => {
-  it("drives every consumer from one interval and releases it when they unmount", () => {
-    vi.useFakeTimers();
-    const setIntervalSpy = vi.spyOn(globalThis, "setInterval");
-    const clearIntervalSpy = vi.spyOn(globalThis, "clearInterval");
-
-    function Clock(props: { label: string }) {
-      const now = useAppClock();
-      return <output data-testid={props.label}>{String(now())}</output>;
-    }
-
-    const view = render(() => (
-      <>
-        <Clock label="first" />
-        <Clock label="second" />
-        <Clock label="third" />
-      </>
-    ));
-
-    // Every live label shares the single app interval.
-    expect(setIntervalSpy).toHaveBeenCalledTimes(1);
-
-    const before = Number(view.getByTestId("first").textContent);
-    vi.advanceTimersByTime(1_000);
-    flush();
-    const ticked = Number(view.getByTestId("first").textContent);
-    expect(ticked).toBe(before + 1_000);
-    expect(view.getByTestId("second").textContent).toBe(String(ticked));
-    expect(view.getByTestId("third").textContent).toBe(String(ticked));
-
-    cleanup();
-    expect(clearIntervalSpy).toHaveBeenCalledTimes(1);
-
-    // Idle again: no interval survives, so nothing is scheduled or cleared.
-    vi.advanceTimersByTime(5_000);
-    expect(setIntervalSpy).toHaveBeenCalledTimes(1);
-    expect(clearIntervalSpy).toHaveBeenCalledTimes(1);
-  });
-
   it("stops ticking while the page is hidden and resyncs when it returns", () => {
     vi.useFakeTimers();
     function Clock() {

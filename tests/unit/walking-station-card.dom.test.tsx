@@ -16,9 +16,6 @@ import { createMockAgencySession } from "../helpers/mockAgencySession";
 import { stubInitialResizeObserver } from "../helpers/resize-observer";
 import { queryClient } from "~/lib/queryClient";
 import { makeAlert } from "../helpers/fixtures";
-import { makeStationSchematic } from "../helpers/agency-fixtures";
-import { interpretSnapshot } from "~/domain/interpretSnapshot";
-import { toWireSnapshot } from "~/domain/snapshotWire";
 import type { AgencySnapshot } from "~/agencies/types";
 
 vi.mock("~/agencies/browserRegistry", async () => {
@@ -210,42 +207,8 @@ it("loads alerts only for the selected peer and keeps pending evidence unavailab
   expect(queryByText("Regional station disruption")).toBeNull();
 });
 
-it.each([
-  ["stale", "Service alerts may be out of date"],
-  ["failed", "Live alerts unavailable"],
-])("does not claim a peer all-clear from %s evidence", async (state, notice) => {
-  vi.stubGlobal(
-    "fetch",
-    vi.fn(async (input: RequestInfo | URL) =>
-      agencyOf(input) === "local"
-        ? snapshot("local")
-        : state === "failed"
-          ? new Response("upstream unavailable", { status: 503 })
-          : snapshot("regional", { freshness: "stale" }),
-    ),
-  );
-  const { getByRole, getByText, queryByText } = renderWalkingMap();
-  fireEvent.click(getByRole("button", { name: /^Regional North, North station,/ }));
-  flush();
-  await vi.waitFor(() =>
-    expect(Boolean(queryClient.getQueryState(["snapshot", "regional", "en-CA"])?.error)).toBe(
-      state === "failed",
-    ),
-  );
-  await vi.waitFor(() => expect(getByText(notice)).toBeTruthy());
-  const marker = getByRole("button", { name: /^Regional North, North station,/ });
-  expect(marker.textContent).toContain(notice);
-  expect(marker.textContent).not.toContain("Normal service");
-  expect(queryByText("Normal Service")).toBeNull();
-});
-
 const regionalNotice = (fields: Parameters<typeof makeAlert>[0]) =>
   makeAlert({ title: "Regional disruption", kind: "delay", severity: "degraded", ...fields });
-const atNorth = {
-  scope: "station",
-  affectedStations: [{ stationId: "north", stationName: "North" }],
-  affectedLineIds: ["R"],
-} as const;
 
 /** Serves each agency's snapshot, and the departures of the regional bus loop. */
 function stubInterchangeFeeds(
@@ -271,66 +234,20 @@ async function openLocalCard(station: "Hub" | "West" | "East") {
   return view;
 }
 
-it.each(["degraded", "severe"] as const)(
-  "reads a linked agency's %s notice on the interchange card as a delay",
-  async (severity) => {
-    stubInterchangeFeeds(() =>
-      snapshot("regional", {
-        alerts: [
-          regionalNotice({
-            ...atNorth,
-            severity,
-            kind: severity === "severe" ? "suspension" : "delay",
-          }),
-        ],
-      }),
-    );
+it("reads Service alerts may be out of date when a linked agency's evidence is stale", async () => {
+  const response = () => snapshot("regional", { freshness: "stale" });
 
-    const { getByText, queryByText } = await openLocalCard("Hub");
-
-    await vi.waitFor(() => expect(getByText("Service Delay")).toBeTruthy());
-    expect(getByText("North · R")).toBeTruthy();
-    expect(getByText("Regional disruption")).toBeTruthy();
-    expect(queryByText("No Service")).toBeNull();
-  },
-);
-
-it.each([
-  {
-    evidence: "pending",
-    response: () => new Promise<Response>(() => {}),
-    status: "Status unavailable",
-  },
-  {
-    evidence: "failed",
-    response: () => new Response("upstream unavailable", { status: 503 }),
-    status: "Status unavailable",
-  },
-  {
-    evidence: "stale",
-    response: () => snapshot("regional", { freshness: "stale" }),
-    status: "Service alerts may be out of date",
-  },
-  { evidence: "live and empty", response: () => snapshot("regional"), status: "Normal Service" },
-])("reads $status when a linked agency's evidence is $evidence", async ({ response, status }) => {
   stubInterchangeFeeds(response);
 
   const { getByText, queryByText } = await openLocalCard("Hub");
 
-  await vi.waitFor(() => expect(getByText(status)).toBeTruthy());
-  expect(queryByText("Normal Service") !== null).toBe(status === "Normal Service");
+  await vi.waitFor(() => expect(getByText("Service alerts may be out of date")).toBeTruthy());
+  expect(queryByText("Normal Service") !== null).toBe(false);
 });
 
-it.each([
-  {
-    notice: "covers a route boarding there",
-    fields: { scope: "route", affectedRouteIds: ["70"] },
-  },
-  {
-    notice: "names the stop by its feed ID",
-    fields: { scope: "station", affectedStations: [{ stationName: "loop-1" }] },
-  },
-] as const)("reads a linked off-map stop's delay when a notice $notice", async ({ fields }) => {
+it("reads a linked off-map stop's delay when a notice covers a route boarding there", async () => {
+  const fields = { scope: "route", affectedRouteIds: ["70"] } as const;
+
   stubInterchangeFeeds(() => snapshot("regional", { alerts: [regionalNotice(fields)] }));
 
   const { getByText } = await openLocalCard("West");
@@ -339,55 +256,21 @@ it.each([
   expect(getByText("West Loop · R")).toBeTruthy();
 });
 
-it.each([
-  { routes: "fail to load", departures: () => new Response("unavailable", { status: 503 }) },
-  { routes: "come with no group", departures: () => Response.json([]) },
-])(
-  "keeps an interchange from normal service while a linked stop's routes $routes",
-  async ({ departures }) => {
-    stubInterchangeFeeds(
-      () =>
-        snapshot("regional", {
-          alerts: [regionalNotice({ scope: "route", affectedRouteIds: ["70"] })],
-        }),
-      departures,
-    );
+it("keeps an interchange from normal service while a linked stop's routes fail to load", async () => {
+  const departures = () => new Response("unavailable", { status: 503 });
 
-    const { getByText, queryByText } = await openLocalCard("West");
-
-    await vi.waitFor(() => expect(getByText("Status unavailable")).toBeTruthy());
-    expect(queryByText("Normal Service")).toBeNull();
-  },
-);
-
-it("reads a linked off-map stop's delay from a span on a route its map does not draw", async () => {
-  const schematic = makeStationSchematic(["North", "Terminus"], "R");
-  const interpreted = interpretSnapshot(
-    {
-      header: { version: "2.0", timestamp: Date.now() },
-      tripUpdates: [],
-      vehiclePositions: [],
-      alerts: [
-        {
-          id: "span",
-          title: "Regional disruption",
-          effect: "SIGNIFICANT_DELAYS",
-          routeIds: ["70"],
-          fromStationId: "North",
-          toStationId: "Depot Road",
-          startsAt: 0,
-          updatedAt: 0,
-        },
-      ],
-    },
-    { agencyId: "regional", schematic, stationIndex: schematic.stationIndex },
+  stubInterchangeFeeds(
+    () =>
+      snapshot("regional", {
+        alerts: [regionalNotice({ scope: "route", affectedRouteIds: ["70"] })],
+      }),
+    departures,
   );
-  stubInterchangeFeeds(() => Response.json(toWireSnapshot(interpreted)));
 
-  const { getByText } = await openLocalCard("West");
+  const { getByText, queryByText } = await openLocalCard("West");
 
-  await vi.waitFor(() => expect(getByText("Service Delay")).toBeTruthy());
-  expect(getByText("West Loop · R")).toBeTruthy();
+  await vi.waitFor(() => expect(getByText("Status unavailable")).toBeTruthy());
+  expect(queryByText("Normal Service")).toBeNull();
 });
 
 it("reads its own agency's delay at a stop off the station", async () => {

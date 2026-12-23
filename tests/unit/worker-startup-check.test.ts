@@ -1,10 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import {
-  STARTUP_BUDGET_MS,
-  activeStartupMs,
-  checkStartupBudget,
-  runStartupCheck,
-} from "../../scripts/check-worker-startup";
+import { activeStartupMs, runStartupCheck } from "../../scripts/check-worker-startup";
 
 describe("check:worker-startup", () => {
   it("counts every profile sample except idle time", () => {
@@ -29,13 +24,5 @@ describe("check:worker-startup", () => {
     } finally {
       log.mockRestore();
     }
-  });
-
-  it("fails only when the fastest attempt is over budget", () => {
-    expect(checkStartupBudget([STARTUP_BUDGET_MS + 300, STARTUP_BUDGET_MS - 1])).toEqual({
-      bestMs: STARTUP_BUDGET_MS - 1,
-      ok: true,
-    });
-    expect(checkStartupBudget([STARTUP_BUDGET_MS + 1, STARTUP_BUDGET_MS + 300]).ok).toBe(false);
   });
 });

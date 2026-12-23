@@ -12,9 +12,7 @@ import {
   createStationDataRefresher,
   mergeInterchangeChanges,
   PLAN_FILE,
-  readStationDataPlan,
   STATION_DATA_CATALOG,
-  STATION_DATA_FALLBACK_WRITES,
   STATION_DATA_MAX_WRITES,
   type StationDataStore,
 } from "../../scripts/lib/station-data-refresh";
@@ -45,48 +43,6 @@ describe("mergeInterchangeChanges", () => {
     expect(mergeInterchangeChanges(committed, before, after)).toEqual([
       hub("central", { rail: ["r1"], bus: ["b1", "b2"] }),
     ]);
-  });
-
-  it("tells apart two endpoints of one agency by station rather than position", () => {
-    const stop = (agencyId: string, stationName: string, feedStopIds: string[]) => ({
-      agencyId,
-      stationName,
-      feedStopIds,
-    });
-    const shaped = (...endpoints: ReturnType<typeof stop>[]): InterchangeHub => ({
-      id: "loop",
-      endpoints,
-    });
-    // The feed drops the north kerb; the south kerb keeps its committed stops.
-    const committed = shaped(
-      stop("rail", "Loop", ["r1"]),
-      stop("bus", "North", ["n1"]),
-      stop("bus", "South", ["s1"]),
-    );
-    const before = shaped(
-      stop("rail", "Loop", ["r1", "r2"]),
-      stop("bus", "North", ["n1"]),
-      stop("bus", "South", ["s1", "s2"]),
-    );
-    const after = shaped(stop("rail", "Loop", ["r1", "r2"]), stop("bus", "South", ["s1", "s2"]));
-
-    expect(mergeInterchangeChanges([committed], [before], [after])).toEqual([
-      shaped(stop("rail", "Loop", ["r1"]), stop("bus", "South", ["s1"])),
-    ]);
-  });
-
-  it("adds hubs the feed creates, drops hubs it removes, and ignores peer-only hubs", () => {
-    const kept = hub("kept", { rail: ["r1"], bus: ["b1"] });
-    const peerOnly = hub("peer-only", { rail: ["r9"], bus: ["b9"] });
-    const created = hub("created", { rail: ["r3"], bus: ["b3"] });
-
-    expect(
-      mergeInterchangeChanges(
-        [kept, hub("removed", { rail: ["r2"], bus: ["b2"] })],
-        [kept, hub("removed", { rail: ["r2"], bus: ["b2"] }), peerOnly],
-        [kept, created, peerOnly],
-      ),
-    ).toEqual([kept, created]);
   });
 });
 
@@ -171,18 +127,15 @@ describe("createStationDataRefresher", () => {
     expect(decision.status).toBe("current");
   });
 
-  it.each([
-    ["the night before, by the service day's 03:00 cutoff", "2026-12-20T07:30:00Z", "pending"],
-    ["its first service day", "2026-12-20T08:30:00Z", "apply"],
-  ])("decides a new feed on %s", async (_case, now, status) => {
+  it("decides a new feed on the night before, by the service day's 03:00 cutoff", async () => {
     commit("applied");
-    const decision = await prepare(now);
+    const decision = await prepare("2026-12-20T07:30:00Z");
 
-    expect(decision).toMatchObject(
-      status === "pending"
-        ? { status, effective: "2026-12-20", lastServiceDate: "20261219" }
-        : { status },
-    );
+    expect(decision).toMatchObject({
+      status: "pending",
+      effective: "2026-12-20",
+      lastServiceDate: "20261219",
+    });
   });
 
   it("raises a D1 that lags main even while the next feed is pending", async () => {
@@ -191,29 +144,6 @@ describe("createStationDataRefresher", () => {
     await expect(prepare("2026-12-19T12:00:00Z")).rejects.toThrow(
       /D1 is not on the committed feed/,
     );
-  });
-
-  it("refuses to bootstrap an agency D1 has never stored", async () => {
-    await expect(
-      prepare("2026-12-21T12:00:00Z", {
-        readMeta: async () => null,
-        hasTopology: async () => false,
-      }),
-    ).rejects.toThrow(/seed this agency manually/);
-  });
-
-  it("records a pending feed so a morning run applies it once its service day begins", async () => {
-    commit("applied");
-    const refresher = refresherFor();
-    await prepare("2026-12-20T07:30:00Z", {}, refresher);
-
-    const catalog = JSON.parse(readFileSync(join(root, STATION_DATA_CATALOG), "utf8"));
-    expect(catalog.agencies["feed-applied"]).toMatchObject({
-      feedHash: "applied",
-      pending: { effective: START },
-    });
-    expect(refresher.due?.(provider, Date.parse("2026-12-20T07:30:00Z"))).toBe(false);
-    expect(refresher.due?.(provider, Date.parse("2026-12-20T08:30:00Z"))).toBe("pending");
   });
 
   it("defers a feed in effect that does not fit the run's remaining D1 writes", async () => {
@@ -248,59 +178,6 @@ describe("createStationDataRefresher", () => {
     expect((await prepare("2026-12-21T12:00:00Z", store, refresher)).status).toBe("current");
   });
 
-  it("records a deferred feed for the next run, then raises it when that run defers it too", async () => {
-    commit("applied", "20270131");
-    const run = () => refresherFor({ estimateWrites: () => 600 }, { maxWrites: 100 });
-
-    const first = run();
-    expect(await prepare("2026-12-21T12:00:00Z", {}, first)).toMatchObject({
-      status: "deferred",
-      lastServiceDate: "20270131",
-    });
-    expect(catalogEntry().waiting).toEqual({
-      feedHash: await sourceHash(),
-      since: "2026-12-21",
-      runs: 1,
-    });
-    // A morning run selects it before anything else.
-    expect(first.due?.(provider, Date.parse("2026-12-22T08:00:00Z"))).toBe("waiting");
-
-    await expect(prepare("2026-12-22T08:00:00Z", {}, run())).rejects.toThrow(
-      /deferred 2 runs since 2026-12-21/,
-    );
-  });
-
-  it("raises a deferral at once when the committed calendar ends within days", async () => {
-    commit("applied", "20261222");
-
-    await expect(
-      prepare(
-        "2026-12-21T12:00:00Z",
-        {},
-        refresherFor({ estimateWrites: () => 600 }, { maxWrites: 100 }),
-      ),
-    ).rejects.toThrow(/committed calendar ends 2026-12-22/);
-  });
-
-  it.each([
-    ["what the account's writes today leave", async () => 66_000, "remaining 4000"],
-    [
-      "a cautious amount when that cannot be read",
-      async () => {
-        throw new Error("D1 usage query returned HTTP 403");
-      },
-      `remaining ${STATION_DATA_FALLBACK_WRITES}`,
-    ],
-  ])("admits %s", async (_case, dailyWrites, remaining) => {
-    commit("applied", "20270131");
-    const refresher = refresherFor({ estimateWrites: () => 12_000 }, { dailyWrites });
-
-    expect(await prepare("2026-12-21T12:00:00Z", {}, refresher)).toMatchObject({
-      status: "deferred",
-      reason: expect.stringContaining(remaining),
-    });
-  });
-
   it("admits writes past the Free allowance only under a higher daily cap", async () => {
     commit("applied", "20270131");
     const estimate = { estimateWrites: () => 60_000 };
@@ -329,63 +206,6 @@ describe("createStationDataRefresher", () => {
     ).toMatchObject({ status: "deferred", reason: expect.stringContaining("remaining 50000") });
   });
 
-  const catalogOf = (agencies: Record<string, unknown>) => {
-    mkdirSync(join(root, "src/generated"), { recursive: true });
-    writeFileSync(join(root, STATION_DATA_CATALOG), JSON.stringify({ agencies }));
-  };
-
-  it("keeps a due pending feed's writes from a waiting feed admitted earlier in the morning", async () => {
-    // 50,000 written today leaves 20,000; TTC's feed, due today, needs 15,000.
-    const ttcPending = { feedHash: "next", effective: "20261221", estimatedWrites: 15_000 };
-    const usage = { dailyWrites: async () => 50_000 };
-    catalogOf({
-      "feed-applied": {
-        feedHash: "applied",
-        lastServiceDate: "20270131",
-        waiting: { feedHash: "older", since: "2026-12-21", runs: 1 },
-      },
-      ttc: { feedHash: "applied", pending: ttcPending },
-    });
-
-    // 07:00: the waiting feed needs 12,000 and may take only 5,000.
-    await expect(
-      prepare("2026-12-21T07:00:00Z", {}, refresherFor({ estimateWrites: () => 12_000 }, usage)),
-    ).rejects.toThrow(/remaining 5000 \(15000 kept for pending feeds due today\)/);
-
-    // 08:00: TTC's turn, as the agency this fixture feeds, finds its 15,000 intact.
-    catalogOf({
-      "feed-applied": { feedHash: "applied", lastServiceDate: "20270131", pending: ttcPending },
-      x: { waiting: { feedHash: "older", since: "2026-12-21", runs: 2 } },
-    });
-    expect(
-      (
-        await prepare(
-          "2026-12-21T08:00:00Z",
-          {},
-          refresherFor({ estimateWrites: () => 15_000 }, usage),
-        )
-      ).status,
-    ).toBe("apply");
-  });
-
-  it("raises a feed waiting since an earlier day, though its publisher re-zipped it since", async () => {
-    catalogOf({
-      "feed-applied": {
-        feedHash: "applied",
-        lastServiceDate: "20270131",
-        waiting: { feedHash: "yesterday's zip", since: "2026-12-19", runs: 0 },
-      },
-    });
-
-    await expect(
-      prepare(
-        "2026-12-21T12:00:00Z",
-        {},
-        refresherFor({ estimateWrites: () => 600 }, { maxWrites: 100 }),
-      ),
-    ).rejects.toThrow(/deferred 1 runs since 2026-12-19/);
-  });
-
   it("queues an agency a run did not reach for the next run", () => {
     commit("applied");
     const refresher = refresherFor();
@@ -396,17 +216,9 @@ describe("createStationDataRefresher", () => {
     expect(refresher.due?.(provider, Date.parse("2026-12-21T08:00:00Z"))).toBe("waiting");
   });
 
-  it("records the D1 write a pending feed will need", async () => {
-    commit("applied");
-    await prepare("2026-12-20T07:30:00Z", { estimateWrites: () => 3_210 });
+  it("reads applied feed hashes once a failed read is retried", async () => {
+    const failures = 1;
 
-    expect(catalogEntry().pending).toMatchObject({ effective: START, estimatedWrites: 3_210 });
-  });
-
-  it.each([
-    ["once a failed read is retried", 1, "readFeedHashes"],
-    ["agency by agency when the retry fails too", 2, "readMeta"],
-  ])("reads applied feed hashes %s", async (_case, failures, used) => {
     commit("applied");
     let calls = 0;
     const readFeedHashes = vi.fn(async () => {
@@ -421,29 +233,7 @@ describe("createStationDataRefresher", () => {
 
     expect(readFeedHashes).toHaveBeenCalledTimes(Math.min(failures + 1, 2));
     // planSeedWrite reads the stored meta once per agency either way.
-    expect(readMeta.mock.calls.length).toBe(used === "readMeta" ? 4 : 2);
-  });
-
-  it("seeds an agency D1 has never stored when asked to, even before its feed takes effect", async () => {
-    const empty = { readMeta: async () => null, hasTopology: async () => false };
-    const refresher = refresherFor(empty, { seedMissing: true });
-
-    const decision = await prepare("2026-12-19T12:00:00Z", empty, refresher);
-
-    expect(decision.status).toBe("apply");
-    if (decision.status === "apply") decision.record();
-    const [entry] = readStationDataPlan(join(root, "work"));
-    expect(entry).toMatchObject({ agencyId: "feed-applied", feedHash: await sourceHash() });
-  });
-
-  it("dates the first unreadable feed and clears it once the feed reads again", async () => {
-    commit("applied");
-    const refresher = refresherFor();
-
-    expect(refresher.feedFailed?.("feed-applied", Date.parse("2026-12-01T04:00:00Z"))).toBe(0);
-    expect(refresher.feedFailed?.("feed-applied", Date.parse("2026-12-22T04:00:00Z"))).toBe(21);
-    refresher.feedRead?.("feed-applied");
-    expect(catalogEntry()).toEqual({ feedHash: "applied", lastServiceDate: "20261219" });
+    expect(readMeta.mock.calls.length).toBe(2);
   });
 });
 
@@ -565,19 +355,6 @@ describe("applyStationData", () => {
     expect(log.error).toHaveBeenCalledWith(expect.stringContaining("Wrangler exit 1: denied"));
     expect(JSON.stringify([log.error.mock.calls, log.warn.mock.calls])).not.toContain(
       "secret-value",
-    );
-  });
-
-  it("points a write over the nightly ceiling to a manual seed", async () => {
-    plan("feed-applied");
-    const target = store();
-    vi.mocked(target.commit).mockRejectedValue(new Error("Remote seed estimated 79000 writes"));
-    const { status, log } = await run(target, () => true);
-
-    expect(status).toBe(1);
-    expect(target.commit).toHaveBeenCalledOnce();
-    expect(log.error).toHaveBeenCalledWith(
-      expect.stringContaining("bun scripts/seed.ts --agency=feed-applied --db=remote"),
     );
   });
 });

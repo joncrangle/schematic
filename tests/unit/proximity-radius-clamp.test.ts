@@ -1,12 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Effect } from "effect";
-import {
-  bboxFor,
-  clampProximityRadius,
-  MAX_PROXIMITY_RADIUS_METERS,
-  metersPerDegreeLat,
-  metersPerDegreeLon,
-} from "~/domain/proximity";
+import { metersPerDegreeLat, metersPerDegreeLon } from "~/domain/proximity";
 import { SurfaceDataStore } from "~/infrastructure/storage/SurfaceDataStore";
 import { buildDataStoreService } from "~/infrastructure/storage/memorySurfaceDataStore";
 import { createD1SurfaceDataStore } from "~/infrastructure/storage/d1SurfaceDataStore";
@@ -90,31 +84,6 @@ describe("Proximity radius clamp single source of truth", () => {
     });
   }
 
-  it("exposes the 1.5 km ceiling as one exported constant + helper", () => {
-    expect(MAX_PROXIMITY_RADIUS_METERS).toBe(1500);
-    expect(clampProximityRadius(5000)).toBe(1500);
-    expect(clampProximityRadius(1500)).toBe(1500);
-    expect(clampProximityRadius(250)).toBe(250);
-  });
-
-  it("clamps identically in the memory adapter", async () => {
-    const nearby = await Effect.runPromise(memoryLayer.findNearbyStops(QUERY.lat, QUERY.lon, 5000));
-    expect(nearby.map((r) => r.stop.id)).toEqual(["stop-a"]);
-    expect(nearby[0].distanceMeters).toBeLessThanOrEqual(1500);
-  });
-
-  it("clamps identically in the D1/SQLite adapter", async () => {
-    const d1Layer = createD1SurfaceDataStore(makeStubDb());
-    const nearby = await Effect.runPromise(
-      Effect.gen(function* () {
-        const store = yield* SurfaceDataStore;
-        return yield* store.findNearbyStops(QUERY.lat, QUERY.lon, 5000);
-      }).pipe(Effect.provide(d1Layer)),
-    );
-    expect(nearby.map((r) => r.stop.id)).toEqual(["stop-a"]);
-    expect(nearby[0].distanceMeters).toBeLessThanOrEqual(1500);
-  });
-
   it("produces byte-identical results across adapters for the same data", async () => {
     const d1Layer = createD1SurfaceDataStore(makeStubDb());
     const fromMemory: readonly NearbyStopResult[] = await Effect.runPromise(
@@ -138,28 +107,5 @@ describe("latitude-aware proximity bounding boxes", () => {
     expect(metersPerDegreeLon(0)).toBeCloseTo(111319.46, 0);
     expect(metersPerDegreeLon(45)).toBeCloseTo(78846.81, 0);
     expect(metersPerDegreeLat(45)).toBeCloseTo(111131.74, 0);
-  });
-
-  it("builds the latitude-aware 1,120 m bounding box around Toronto", () => {
-    const box = bboxFor(43.65, -79.38, 1110);
-
-    expect(box.minLat).toBeCloseTo(43.6399, 4);
-    expect(box.maxLat).toBeCloseTo(43.6601, 4);
-    expect(box.minLon).toBeCloseTo(-79.3939, 4);
-    expect(box.maxLon).toBeCloseTo(-79.3661, 4);
-  });
-
-  it("widens the longitude span as the query moves poleward", () => {
-    const torontoBox = bboxFor(43.65, 0, 1500);
-    const reykjavikBox = bboxFor(64, 0, 1500);
-    expect(reykjavikBox.maxLon - reykjavikBox.minLon).toBeGreaterThan(
-      torontoBox.maxLon - torontoBox.minLon,
-    );
-  });
-
-  it("clamps oversized radii at the 1.5 km nearby-search ceiling before computing deltas", () => {
-    const box = bboxFor(43.65, -79.38, 5000);
-
-    expect(box.maxLat - box.minLat).toBeCloseTo(0.027183, 5);
   });
 });

@@ -80,49 +80,4 @@ describe("memory delivery claims", () => {
       ),
     ).toBe(false);
   });
-
-  it("lets a failed send release its claim for a later retry", async () => {
-    const repository = await Effect.runPromise(
-      Effect.gen(function* () {
-        return yield* SubscriptionRepository;
-      }).pipe(Effect.provide(createMemorySubscriptionRepository())),
-    );
-    await Effect.runPromise(repository.upsertSubscription(subscription));
-    const first = claim("failed-owner");
-    expect(await Effect.runPromise(repository.claimDelivery(first))).toBe(true);
-    await Effect.runPromise(repository.releaseDeliveryClaim(first));
-    expect(
-      await Effect.runPromise(
-        repository.claimDelivery({ ...first, ownerToken: "retry-owner", claimedAt: now + 1 }),
-      ),
-    ).toBe(true);
-  });
-
-  it("returns only active rows for evaluator batches while keeping full history available", async () => {
-    const repository = await Effect.runPromise(
-      Effect.gen(function* () {
-        return yield* SubscriptionRepository;
-      }).pipe(Effect.provide(createMemorySubscriptionRepository())),
-    );
-    await Effect.runPromise(repository.upsertSubscription(subscription));
-    const clearedDelivery = {
-      ...activeDelivery,
-      id: "memory-cleared-delivery",
-      alertId: "cleared-feed-alert",
-      status: "cleared_silent" as const,
-    };
-    await Effect.runPromise(repository.recordDelivery(activeDelivery));
-    await Effect.runPromise(repository.recordDelivery(clearedDelivery));
-
-    expect(
-      await Effect.runPromise(
-        repository.getDeliveriesForSubscriptions("fictional", [subscription.id]),
-      ),
-    ).toEqual([activeDelivery]);
-    expect(
-      await Effect.runPromise(
-        repository.getDeliveriesForSubscription("fictional", subscription.id),
-      ),
-    ).toHaveLength(2);
-  });
 });

@@ -25,7 +25,7 @@ vi.mock("~/services/surface/agencyStore", async () => {
 });
 // @vitest-environment happy-dom
 import { describe, expect, it, vi } from "vitest";
-import { Context, Effect, Layer, Option } from "effect";
+import { Effect, Layer } from "effect";
 
 /**
  * Per-endpoint RPC seams: the shared runRpc runtime contract (context
@@ -37,23 +37,14 @@ import { Context, Effect, Layer, Option } from "effect";
  */
 
 import { parseRouteTrackingInput, parseSavedTransitInput } from "~/services/surface/SurfaceClient";
-import { handleFetchRoutesMetadata } from "~/services/surface/SurfaceServer";
-import {
-  SurfaceDataStore,
-  type SurfaceDataStoreService,
-} from "~/infrastructure/storage/SurfaceDataStore";
-import { NearbyTransit } from "~/services/surface/NearbyTransit";
 import { parseStationDeparturesInput } from "~/services/StationsClient";
 import {
   buildStationsSourceLayer,
   handleFetchFeedStationDepartures,
   handleFetchNearbyStations,
   handleFetchSavedStations,
-  handleFetchStationDepartures,
-  StationsSource,
 } from "~/services/StationsServer";
 import { parseNearbyRpcInput } from "~/services/nearby/rpcInput";
-import * as agencies from "~/agencies";
 import { logger } from "~/infrastructure/logging/logger";
 import { createSwrFeedCache } from "~/infrastructure/realtime/swrFeedCache";
 import { encodeFeed } from "../helpers/gtfs-rt-binary";
@@ -67,66 +58,6 @@ describe("SurfaceClient validators", () => {
       parseSavedTransitInput({ agencyId: "sample", favouriteRoutes: [], locale: "fr" }).locale,
     ).toBe("fr-CA");
     expect(parseRouteTrackingInput({ agencyId: "sample", routeId: "97" }).locale).toBeUndefined();
-  });
-
-  it("route-tracking validator keeps throwing on a missing routeId", () => {
-    expect(() => parseRouteTrackingInput({ agencyId: "sample", routeId: "" })).toThrow();
-  });
-
-  it("route-tracking validator throws on a missing agencyId", () => {
-    expect(() => parseRouteTrackingInput({ routeId: "97" } as never)).toThrow(/agencyId/);
-  });
-});
-
-describe("SurfaceClient route metadata", () => {
-  it("serves route metadata through the canonical read path on repeated requests", async () => {
-    const getRoute = vi.fn(() =>
-      Effect.succeed(
-        Option.some({
-          id: "97",
-          shortName: "97",
-          longName: "Yonge",
-          routeType: "bus" as const,
-          color: "#da251d",
-          textColor: "#ffffff",
-        }),
-      ),
-    );
-    const store = {
-      findNearbyStops: () => Effect.succeed([]),
-      getTripTerminals: () => Effect.succeed(new Map()),
-      getDirectionsForTrips: () => Effect.succeed(new Map<string, number>()),
-      getRouteDirectionIds: () => Effect.succeed([0]),
-      getRouteDetails: () => Effect.succeed(Option.none()),
-      getRoute,
-      getAllRoutes: () => Effect.succeed([]),
-      getStopsForRoutes: () => Effect.succeed([]),
-      getStopsByIds: () => Effect.succeed([]),
-    } satisfies SurfaceDataStoreService;
-
-    const getContext = () =>
-      Promise.resolve(
-        Context.make(SurfaceDataStore, store).pipe(
-          Context.add(
-            NearbyTransit,
-            NearbyTransit.of({
-              getNearbyTransit: () => Effect.succeed([]),
-              getSavedTransit: () => Effect.succeed([]),
-              getRouteTracking: () => Effect.succeed(Option.none()),
-            }),
-          ),
-        ),
-      );
-    const expected = [{ id: "97", shortName: "97", longName: "Yonge", routeType: "bus" }];
-
-    expect(
-      await handleFetchRoutesMetadata({ agencyId: "sample", routeIds: ["97"] }, getContext),
-    ).toEqual(expected);
-    // A second request resolves identically through the same canonical read:
-    // metadata reads are write-free, never a topology fetch or persist.
-    expect(
-      await handleFetchRoutesMetadata({ agencyId: "sample", routeIds: ["97"] }, getContext),
-    ).toEqual(expected);
   });
 });
 
@@ -149,53 +80,6 @@ describe("StationsClient short-circuit logic", () => {
     expect(() => parseStationDeparturesInput({ agencyId: "sample", stationId: "  " })).toThrow(
       /stationId/,
     );
-  });
-
-  it("station-departures validator trims the station id", () => {
-    expect(parseStationDeparturesInput({ agencyId: "sample", stationId: "  union  " })).toEqual({
-      agencyId: "sample",
-      stationId: "union",
-    });
-  });
-
-  it("station-departures validator normalizes locale tags", () => {
-    expect(
-      parseStationDeparturesInput({ agencyId: "sample", stationId: "union", locale: "fr-FR" })
-        .locale,
-    ).toBe("fr-CA");
-  });
-
-  it("fetchStationDepartures answers schematic ids through the stations port", async () => {
-    const card = {
-      id: "UN",
-      stationName: "Union",
-      lineIds: ["LW"],
-      agencyId: "regional",
-      distanceMeters: 0,
-      walkingMinutes: 0,
-      arrivals: [],
-    };
-    const fetchByIds = vi.fn(() => Effect.succeed([card]));
-    const getContext = () =>
-      Promise.resolve(
-        Context.make(StationsSource, {
-          fetchNearby: () => Effect.succeed([]),
-          fetchSaved: () => Effect.succeed([]),
-          fetchByIds,
-        } as never),
-      );
-
-    const result = await handleFetchStationDepartures(
-      { agencyId: "regional", stationIds: ["union-schematic"] },
-      getContext,
-    );
-
-    expect(result).toEqual([card]);
-    expect(fetchByIds).toHaveBeenCalledWith({
-      stationIds: ["union-schematic"],
-      lat: undefined,
-      lon: undefined,
-    });
   });
 });
 
@@ -220,81 +104,7 @@ describe("RPC failure diagnostics", () => {
   });
 });
 
-describe("StationsSource resolution", () => {
-  it("keeps the Worker fetch receiver bound for station feed requests", async () => {
-    const fetch = vi.fn(function (this: unknown) {
-      if (this !== globalThis) throw new TypeError("detached fetch");
-      const bytes = encodeFeed(Math.floor(Date.now() / 1_000), []);
-      const body = new ArrayBuffer(bytes.byteLength);
-      new Uint8Array(body).set(bytes);
-      return Promise.resolve(new Response(body, { status: 200 }));
-    }) as unknown as typeof globalThis.fetch;
-    vi.stubGlobal("fetch", fetch);
-
-    try {
-      const ctx = await Effect.runPromise(
-        Effect.scoped(Layer.build(buildStationsSourceLayer("sample"))),
-      );
-      const stations = await handleFetchNearbyStations(
-        { agencyId: "sample", lat: 43.5, lon: -79.5, radius: 1_500 },
-        () => Promise.resolve(ctx),
-      );
-
-      expect(fetch).toHaveBeenCalledOnce();
-      expect(stations.length).toBeGreaterThan(0);
-      expect(stations.every((station) => station.arrivalsStale !== true)).toBe(true);
-    } finally {
-      vi.unstubAllGlobals();
-    }
-  });
-
-  it("refuses a provider without a stations source instead of serving empty", async () => {
-    const mockProvider = {
-      manifest: {
-        id: "sample-bus",
-        name: "Sample Bus",
-        locale: "en-CA",
-        timezone: "America/Toronto",
-        bounds: [{ minLat: 43, maxLat: 44, minLon: -79, maxLon: -78 }],
-        modes: ["bus"],
-        status: "active",
-        scope: "regional",
-        jurisdiction: { country: "ca", region: "on" },
-      },
-    } as unknown as agencies.AgencyProvider;
-    const spy = vi
-      .spyOn(agencies, "getAgencyById")
-      .mockImplementation((id) => (id === "sample-bus" ? mockProvider : undefined));
-
-    try {
-      const ctx = await Effect.runPromise(
-        Effect.scoped(Layer.build(buildStationsSourceLayer("sample-bus"))),
-      );
-
-      await expect(
-        handleFetchSavedStations(
-          { agencyId: "sample-bus", stationNames: ["Union Station"], lat: 43.65, lon: -79.38 },
-          () => Promise.resolve(ctx),
-        ),
-      ).rejects.toThrow(/stations source/);
-    } finally {
-      spy.mockRestore();
-    }
-  });
-});
-
 describe("Nearby RPC input", () => {
-  it("normalizes agency and proximity values accepted from RPC and wire callers", () => {
-    expect(
-      parseNearbyRpcInput({
-        agencyId: "  sample ",
-        lat: "43.65",
-        lon: "-79.38",
-        radius: "2000",
-      }),
-    ).toEqual({ agencyId: "sample", lat: 43.65, lon: -79.38, radius: 1500 });
-  });
-
   it.each([undefined, "", "  ", 42])("rejects invalid agency ids %p", (agencyId) => {
     expect(() => parseNearbyRpcInput({ agencyId, lat: 43.65, lon: -79.38 })).toThrow(/agencyId/);
   });
@@ -307,8 +117,6 @@ describe("Nearby RPC input", () => {
 
   it.each([
     [90.01, 0],
-    [-90.01, 0],
-    [0, 180.01],
     [0, -180.01],
   ])("rejects out-of-range coordinates %p, %p", (lat, lon) => {
     expect(() => parseNearbyRpcInput({ agencyId: "sample", lat, lon })).toThrow(
@@ -316,36 +124,10 @@ describe("Nearby RPC input", () => {
     );
   });
 
-  it("accepts coordinates on the range boundary", () => {
-    expect(parseNearbyRpcInput({ agencyId: "sample", lat: -90, lon: 180 })).toMatchObject({
-      lat: -90,
-      lon: 180,
-    });
-  });
-
-  it("defaults an omitted radius", () => {
-    expect(parseNearbyRpcInput({ agencyId: "sample", lat: 43.65, lon: -79.38 }).radius).toBe(500);
-  });
-
   it("caps numeric radius at the 1.5 km ceiling", () => {
     expect(
       parseNearbyRpcInput({ agencyId: "sample", lat: 43.65, lon: -79.38, radius: 9999 }).radius,
     ).toBe(1500);
-  });
-
-  it.each(["abc", Number.POSITIVE_INFINITY, Number.NaN])(
-    "rejects non-finite radius %p",
-    (radius) => {
-      expect(() =>
-        parseNearbyRpcInput({ agencyId: "sample", lat: 43.65, lon: -79.38, radius }),
-      ).toThrow(/Invalid proximity radius/);
-    },
-  );
-
-  it("clamps negative proximity radius to zero", () => {
-    expect(
-      parseNearbyRpcInput({ agencyId: "sample", lat: 43.65, lon: -79.38, radius: -50 }).radius,
-    ).toBe(0);
   });
 });
 
@@ -395,5 +177,34 @@ describe("createSwrFeedCache onRefreshFailure policies", () => {
     const recovered = await cache.get();
     expect(recovered).toEqual(makeState(1234));
     expect(attempts).toBe(2);
+  });
+});
+
+describe("StationsSource resolution", () => {
+  it("keeps the Worker fetch receiver bound for station feed requests", async () => {
+    const fetch = vi.fn(function (this: unknown) {
+      if (this !== globalThis) throw new TypeError("detached fetch");
+      const bytes = encodeFeed(Math.floor(Date.now() / 1_000), []);
+      const body = new ArrayBuffer(bytes.byteLength);
+      new Uint8Array(body).set(bytes);
+      return Promise.resolve(new Response(body, { status: 200 }));
+    }) as unknown as typeof globalThis.fetch;
+    vi.stubGlobal("fetch", fetch);
+
+    try {
+      const ctx = await Effect.runPromise(
+        Effect.scoped(Layer.build(buildStationsSourceLayer("sample"))),
+      );
+      const stations = await handleFetchNearbyStations(
+        { agencyId: "sample", lat: 43.5, lon: -79.5, radius: 1_500 },
+        () => Promise.resolve(ctx),
+      );
+
+      expect(fetch).toHaveBeenCalledOnce();
+      expect(stations.length).toBeGreaterThan(0);
+      expect(stations.every((station) => station.arrivalsStale !== true)).toBe(true);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

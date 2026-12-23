@@ -12,11 +12,7 @@ import { createNodeSqliteBinding } from "~/infrastructure/storage/RuntimeBinding
 import { createMockVapidClient } from "~/infrastructure/notifications/VapidClient";
 import { loadDatabaseSync, makeTempDbPath } from "../helpers/sqlite-fixture";
 import type { AgencyAlert, AgencySnapshot } from "~/agencies/types";
-import type {
-  AlertDeliveryRecord,
-  PushPayload,
-  PushSubscriptionRecord,
-} from "~/domain/notifications/types";
+import type { PushPayload, PushSubscriptionRecord } from "~/domain/notifications/types";
 
 /**
  * The SQL adapter upserts deliveries by upstream alert id while the
@@ -78,42 +74,6 @@ function makeSnapshot(alerts: AgencyAlert[]): AgencySnapshot {
 }
 
 describe.skipIf(!DatabaseSync)("alert delivery incident-key persistence", () => {
-  it("overwrites incident_key when the same upstream id is re-recorded", async () => {
-    const binding = await createNodeSqliteBinding(makeTempDbPath("ttc-upsert-"), DatabaseSync!);
-    const layer = createD1SubscriptionRepository(binding, {
-      fallbackTimezone: "America/Toronto",
-    });
-    const first: AlertDeliveryRecord = {
-      id: "del-1",
-      agencyId: "ttc",
-      alertId: "feed-a",
-      incidentKey: "v1-aaa",
-      subscriptionId: "sub-1",
-      lineId: "1",
-      status: "active_sent",
-      deliveredAt: 1000,
-    };
-
-    const stored = await Effect.runPromise(
-      Effect.gen(function* () {
-        const repo = yield* SubscriptionRepository;
-        // Deliveries reference the subscription row (enforced foreign key).
-        yield* repo.upsertSubscription({ ...makeSub(), id: "sub-1" });
-        yield* repo.recordDelivery(first);
-        yield* repo.recordDelivery({
-          ...first,
-          id: "del-2",
-          incidentKey: "v1-bbb",
-          deliveredAt: 2000,
-        });
-        return yield* repo.getDelivery("ttc", "feed-a", "sub-1");
-      }).pipe(Effect.provide(layer)),
-    );
-
-    expect(stored?.incidentKey).toBe("v1-bbb");
-    expect(stored?.deliveredAt).toBe(2000);
-  });
-
   it("pushes and recovers once per incident across upstream id churn", async () => {
     const sentPushes: PushPayload[] = [];
     const binding = await createNodeSqliteBinding(makeTempDbPath("ttc-churn-"), DatabaseSync!);

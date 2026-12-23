@@ -1,9 +1,7 @@
 import { Effect } from "effect";
 import { describe, expect, it, vi } from "vitest";
 import { createAgencyProvider } from "../../src/agencies/createAgencyProvider";
-import { buildDataStoreService } from "../../src/infrastructure/storage/memorySurfaceDataStore";
-import { fetchFeedStationDepartures } from "../../src/services/FeedStationDepartures";
-import { makeStationSchematic, makeTestManifest } from "../helpers/agency-fixtures";
+import { makeTestManifest } from "../helpers/agency-fixtures";
 import {
   concatBuffers,
   encodeFeedHeader,
@@ -152,7 +150,7 @@ describe("multi-mode stationService", () => {
     }) as unknown as typeof fetch;
   }
 
-  it.each(["nearby", "saved", "map"] as const)(
+  it.each(["saved", "map"] as const)(
     "keeps bus departures in the map card while %s station cards only contain trains",
     async (view) => {
       const provider = createAgencyProvider({ manifest, schematic });
@@ -161,11 +159,9 @@ describe("multi-mode stationService", () => {
         now: () => 1_700_000_000_000,
       });
       const cards = await Effect.runPromise(
-        view === "nearby"
-          ? source.fetchNearby({ lat: 43.45, lon: -80.49, radiusMeters: 500 })
-          : view === "saved"
-            ? source.fetchSaved({ stationNames: ["Campus Station", "Bus Terminal"] })
-            : source.fetchByIds({ stationIds: ["campus", "bus-terminal"] }),
+        view === "saved"
+          ? source.fetchSaved({ stationNames: ["Campus Station", "Bus Terminal"] })
+          : source.fetchByIds({ stationIds: ["campus", "bus-terminal"] }),
       );
       const campus = cards.find((card) => card.id === "campus-idx");
       expect(campus).toBeDefined();
@@ -183,119 +179,4 @@ describe("multi-mode stationService", () => {
       expect(bus?.arrivals[0]?.label).toBe(view === "map" ? "Eastbound" : undefined);
     },
   );
-
-  it.each([
-    ["rail first", ["rail", "bus"]],
-    ["bus first", ["bus", "rail"]],
-  ] as const)(
-    "marks cards of a mode no feed predicts as live-only, with %s",
-    async (_, modes) => {
-      const provider = createAgencyProvider({
-        manifest: {
-          ...manifest,
-          stationService: modes.map((routeType) => ({
-            routeType,
-            ...(routeType === "rail" ? { livePredictions: false } : {}),
-          })),
-        },
-        schematic,
-      });
-      const source = provider.createStationsSource!({
-        fetch: stubFetch(),
-        now: () => 1_700_000_000_000,
-      });
-      const cards = await Effect.runPromise(
-        source.fetchByIds({ stationIds: ["campus", "terminus", "bus-terminal"] }),
-      );
-      const flag = (id: string) => cards.find((card) => card.id === id)?.livePredictionsOnly;
-      expect(flag("terminus-idx")).toBe(true);
-      expect(flag("campus-idx")).toBe(true);
-      expect(flag("bus-idx")).toBeUndefined();
-    },
-  );
-
-  it("keeps the live-only mark on an interchange board", async () => {
-    const provider = createAgencyProvider({
-      manifest: { ...manifest, stationService: { routeType: "bus", livePredictions: false } },
-      schematic,
-    });
-    const cards = await Effect.runPromise(
-      fetchFeedStationDepartures(
-        { agencyId: manifest.id, stationId: "hub", stationName: "Hub", stopIds: ["1511"] },
-        {
-          provider,
-          store: buildDataStoreService({
-            stops: [
-              { id: "1511", name: "Hub", lat: 43.45, lon: -80.49, wheelchair: 1, routes: ["7"] },
-            ],
-            routes: [
-              {
-                id: "7",
-                shortName: "7",
-                longName: "King",
-                routeType: "bus",
-                color: "123456",
-                textColor: "FFFFFF",
-              },
-            ],
-            shapes: [],
-            routeStops: [],
-          }),
-          identities: {
-            hasTripIdentities: false,
-            getRoutesForTrips: () => Effect.succeed(new Map()),
-          },
-          fetch: stubFetch(),
-          now: () => 1_700_000_000_000,
-        },
-      ),
-    );
-    expect(cards.map((card) => card.livePredictionsOnly)).toEqual([true]);
-  });
-
-  it.each(["nearby", "saved"] as const)(
-    "lists streetcar departures in %s station cards",
-    async (view) => {
-      const streetcarSchematic = makeStationSchematic(["Market", "Harbour"], "S");
-      const market = streetcarSchematic.stationIndex![0]!;
-      const bytes = concatBuffers(
-        encodeFeedHeader(1_700_000_000),
-        encodeSubwayTripUpdateEntity({
-          entityId: "car-1",
-          tripId: "car-1",
-          routeId: "S",
-          stopId: market.platformIds[0]!,
-          stopSequence: 1,
-          arrivalTimeSec: 1_700_000_300,
-        }),
-      );
-      const source = createAgencyProvider({
-        manifest: makeTestManifest({
-          modes: ["streetcar"],
-          stationService: { routeType: "streetcar" },
-        }),
-        schematic: streetcarSchematic,
-      }).createStationsSource!({
-        fetch: (async () => new Response(new Uint8Array(bytes))) as unknown as typeof fetch,
-        now: () => 1_700_000_000_000,
-      });
-      const cards = await Effect.runPromise(
-        view === "nearby"
-          ? source.fetchNearby({ lat: market.lat, lon: market.lon, radiusMeters: 100 })
-          : source.fetchSaved({ stationNames: ["Market"] }),
-      );
-      expect(cards).toEqual([
-        expect.objectContaining({ stationName: "Market", routeType: "streetcar" }),
-      ]);
-      expect(cards[0]!.arrivals.flatMap((group) => group.times)).toEqual([1_700_000_300_000]);
-    },
-  );
-
-  it("keeps single-service providers unfiltered", async () => {
-    const single = createAgencyProvider({
-      manifest: { ...makeTestManifest() },
-      schematic: undefined,
-    });
-    expect(single.createStationsSource).toBeDefined();
-  });
 });

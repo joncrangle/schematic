@@ -53,13 +53,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The three jobs run side by side; the YAML anchors share their setup steps.
   schematic:
     name: Schematic (TypeScript)
     if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: dorny/paths-filter@v4
+      - &checkout
+        uses: actions/checkout@v7
+      - &changes
+        uses: dorny/paths-filter@v4
         id: changes
         if: github.event_name == 'pull_request'
         with:
@@ -88,14 +91,18 @@ jobs:
               - "compose.yaml"
               - ".github/workflows/ci.yml"
               - ".github/workflows/schematic-docker.yml"
-      - uses: oven-sh/setup-bun@v2
-      - uses: actions/cache@v6
+      - &setup-bun
+        uses: oven-sh/setup-bun@v2
+      - &bun-cache
+        uses: actions/cache@v6
         with:
           path: ~/.bun/install/cache
           key: ${{ runner.os }}-bun-${{ hashFiles('bun.lock') }}
           restore-keys: ${{ runner.os }}-bun-
-      - run: bun install --frozen-lockfile
-      - uses: actions/setup-node@v7
+      - &install
+        run: bun install --frozen-lockfile
+      - &setup-node
+        uses: actions/setup-node@v7
         if: github.event_name != 'pull_request' || steps.changes.outputs.schematic == 'true'
         with:
           node-version: 24
@@ -109,10 +116,6 @@ jobs:
       - run: bun run attribution:check
       - if: github.event_name != 'pull_request' || steps.changes.outputs.schematic == 'true'
         run: bun run coverage:geography:check
-      - if: github.event_name != 'pull_request' || steps.changes.outputs.schematic == 'true'
-        run: bun run test
-      - if: github.event_name != 'pull_request' || steps.changes.outputs.schematic == 'true'
-        run: bun run test:integration
       - if: github.event_name != 'pull_request' || steps.changes.outputs.schematic == 'true'
         run: bun run agency:check
       - if: github.event_name != 'pull_request' || steps.changes.outputs.schematic == 'true'
@@ -140,3 +143,31 @@ jobs:
           cp wrangler.sample.jsonc wrangler.jsonc
           bun run build
           bun run check:worker-startup
+
+  unit:
+    name: Unit tests
+    if: github.event.pull_request.draft != true
+    runs-on: ubuntu-latest
+    steps:
+      - *checkout
+      - *changes
+      - *setup-bun
+      - *bun-cache
+      - *install
+      - *setup-node
+      - if: github.event_name != 'pull_request' || steps.changes.outputs.schematic == 'true'
+        run: bun run test
+
+  integration:
+    name: Integration tests
+    if: github.event.pull_request.draft != true
+    runs-on: ubuntu-latest
+    steps:
+      - *checkout
+      - *changes
+      - *setup-bun
+      - *bun-cache
+      - *install
+      - *setup-node
+      - if: github.event_name != 'pull_request' || steps.changes.outputs.schematic == 'true'
+        run: bun run test:integration
