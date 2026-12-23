@@ -1,0 +1,168 @@
+{
+  "id": "green-mountain-transit",
+  "name": "Green Mountain Transit",
+  "shortName": "GMT",
+  "serviceArea": "Burlington, Montpelier and St. Albans, Vermont",
+  "brandColor": "#00703C",
+  "jurisdiction": {
+    "country": "us",
+    "region": "vt"
+  },
+  "bounds": [
+    {
+      "minLat": 44.36,
+      "maxLat": 44.53,
+      "minLon": -73.29,
+      "maxLon": -73.04
+    },
+    {
+      "minLat": 44.58,
+      "maxLat": 44.66,
+      "minLon": -73.19,
+      "maxLon": -73.1
+    },
+    {
+      "minLat": 44.68,
+      "maxLat": 44.72,
+      "minLon": -73.13,
+      "maxLon": -73.09
+    },
+    {
+      "minLat": 44.78,
+      "maxLat": 44.83,
+      "minLon": -73.12,
+      "maxLon": -73.05
+    },
+    {
+      "minLat": 44.41,
+      "maxLat": 44.43,
+      "minLon": -73.02,
+      "maxLon": -72.99
+    },
+    {
+      "minLat": 44.32,
+      "maxLat": 44.36,
+      "minLon": -72.77,
+      "maxLon": -72.72
+    },
+    {
+      "minLat": 44.19,
+      "maxLat": 44.29,
+      "minLon": -72.63,
+      "maxLon": -72.47
+    }
+  ],
+  "focus": {
+    "lat": 44.4798,
+    "lon": -73.2143
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Transit Center",
+      "lat": 44.479694,
+      "lon": -73.214292
+    },
+    {
+      "name": "Essex Junction Amtrak",
+      "lat": 44.492741,
+      "lon": -73.110366
+    },
+    {
+      "name": "Montpelier Transit Center",
+      "lat": 44.2601,
+      "lon": -72.5798
+    },
+    {
+      "name": "St. Albans Park & Ride",
+      "lat": 44.8049,
+      "lon": -73.0696
+    }
+  ],
+  "popularSurfaceRoutes": ["19137", "19139", "19140", "19138", "19142", "19141"],
+  "attribution": {
+    "name": "Green Mountain Transit; Trillium Solutions, Inc.; Swiftly",
+    "url": "https://www.ridegmt.com/",
+    "license": "No licence was found for the Green Mountain Transit GTFS feed, published by Trillium Solutions. Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.ridegmt.com/AlertCenter.aspx",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": "[aria-labelledby^=\"alertHeader_\"]",
+        "emptyTexts": ["There are no active alerts."]
+      },
+      "pollIntervalSeconds": 600
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "There is no bus service, and Green Mountain Transit offices and facilities are closed on the following holidays: New Year's Day, Fourth of July, Thanksgiving, Labor Day, Christmas",
+        "url": "https://www.ridegmt.com/228/Holidays"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "There is no bus service, and Green Mountain Transit offices and facilities are closed on the following holidays: New Year's Day, Fourth of July, Thanksgiving, Labor Day, Christmas",
+        "url": "https://www.ridegmt.com/228/Holidays"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 100,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "status": "experimental",
+  "scope": "regional",
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Green Mountain Transit GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/ccta-vt-us/ccta-vt-us.zip",
+        "cacheFileName": "green-mountain-transit.zip"
+      }
+    ],
+    "sourceAgencyIds": ["461"],
+    "defaultColor": "#00703C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/green-mountain",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  }
+}
