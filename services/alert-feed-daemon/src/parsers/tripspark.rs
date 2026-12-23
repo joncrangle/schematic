@@ -115,9 +115,14 @@ pub fn decode(
     excluded: &[String],
 ) -> Result<Value, io::Error> {
     let routes = rows(&base["routes"])?;
+    // Some sites send no upcoming list at all; their current list is still required.
+    let upcoming = match base.get("upcomingServiceInterruptions") {
+        Some(list) => rows(list)?.as_slice(),
+        None => &[],
+    };
     let interruptions: Vec<_> = rows(&base["serviceInterruptions"])?
         .iter()
-        .chain(rows(&base["upcomingServiceInterruptions"])?)
+        .chain(upcoming)
         .collect();
     let mut selectors: BTreeMap<String, Vec<Value>> = BTreeMap::new();
     for route in routes {
