@@ -1088,9 +1088,9 @@ Prefer it to a new parser for one operator's markup. A selector is one `.class`,
   wording right under it is a notice of its own that the date doesn't time. A date still to
   come starts a notice like any other heading.
 - **`datedLines`** names the line above a list such as `December 25, 2026: No service` or
-  `November 26-27, 2026: …`, in a block that also holds unrelated wording. Each line right
-  under it becomes a notice for its own days, and the first line without a date ends the
-  list. Nothing else in the block is read. No list reads as partial with no notice. A
+  `November 26-27, 2026: …`, in a block that also holds unrelated wording. Each such line
+  becomes a notice for its own days, up to the next heading or wholly bold line. A line whose
+  day can't be read stays open. Nothing else in the block is read. No list reads as partial with no notice. A
   missing or repeated heading fails.
 - **`monthLink`** says that `url` is an index of monthly pages, for a publisher whose page
   moves each month. With `"Rider Alert"`, the parser follows the same-site link named

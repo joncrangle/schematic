@@ -31,6 +31,7 @@ import {
   isLastTrips,
   isOperatingDetail,
   lossExcept,
+  mayBeObserved,
   namesDay,
   onDay,
   operatingDaysAgency,
@@ -1205,7 +1206,15 @@ function addedClosures(
       },
     ];
   });
-  return { added, isEveryDayRead: closures.size > 0 && !stated.isDoubted && !labelled.isDoubted };
+  const { updated: today } = publicationOf({ ...alert, updatedAt: now }, timeZone);
+  const isEveryDayRead =
+    closures.size > 0 &&
+    !stated.isDoubted &&
+    !labelled.isDoubted &&
+    // Other closed days don't settle one that leaves some routes running.
+    (partial.size > 0 || !sentencesOf(text).some(lossExcept)) &&
+    !mayBeObserved(text, closures.keys(), today);
+  return { added, isEveryDayRead };
 }
 
 /** A date without a year is the one nearest the notice's update, within the feed's period. */

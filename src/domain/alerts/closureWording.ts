@@ -8,6 +8,7 @@ import {
   WEEKDAY,
   WEEKDAYS,
 } from "./datedSentences";
+import { DAY } from "./publishedImpactPeriod";
 
 /** Built on first use, as module evaluation must stay cheap. */
 function compile() {
@@ -80,6 +81,7 @@ function compile() {
       String.raw`^(?<subject>.{1,60}?) (?:does|do) not (?:operate|run|provide service) on (?<list>[\p{L}\d' ]+(?:, [\p{L}\d' ]+)*,? (?:and|or|&) [\p{L}\d' ]+)$`,
       "iu",
     ),
+    observedOn: /\bholiday falls on a (saturday|sunday)\b/giu,
     closedDates:
       /^(?<subject>.{1,60}?) will be closed (?:on )?the following (?:dates|days|holidays):?$/iu,
     closedHoliday: /^(?<holiday>[\p{L}\d' ]+?) ?[-\u2013:] ?closed\.?$/iu,
@@ -204,9 +206,10 @@ function spelledDay(numeric: string, holiday: string): string | undefined {
 
 /** True when a named date is the day its holiday falls on, or the holiday moves each year. */
 function isHolidaysOwn(named: string, holiday: string): boolean {
-  const [, month, date] = /^([a-z]{3})[a-z]* (\d{1,2})/iu.exec(named)!;
+  const [, month, date] = /^([a-z]{3})[a-z]*\.? (\d{1,2})/iu.exec(named) ?? [];
+  if (!month) return false;
   const stated = holidayDate(holiday);
-  return !stated || stated === monthDay(MONTHS.indexOf(month!.toLowerCase()) + 1, Number(date));
+  return !stated || stated === monthDay(MONTHS.indexOf(month.toLowerCase()) + 1, Number(date));
 }
 
 /**
@@ -497,6 +500,23 @@ export function standingList(sentence: string, now: number, country: string | un
 }
 
 /**
+ * True on a weekday when the text says that a holiday on the weekend may be observed, without
+ * saying whether service runs then.
+ */
+export function mayBeObserved(text: string, holidays: Iterable<number>, today: number): boolean {
+  const { observedOn } = wording();
+  const weekends = new Set([...text.matchAll(observedOn)].map((match) => match[1]!.toLowerCase()));
+  return [...holidays].some((holiday) => {
+    const weekday = new Date(holiday).getUTCDay();
+    return weekday === 0
+      ? weekends.has("sunday") && today === holiday + DAY
+      : weekday === 6 &&
+          weekends.has("saturday") &&
+          (today === holiday - DAY || today === holiday + 2 * DAY);
+  });
+}
+
+/**
  * Reads a list of closed holidays under a line such as "FT will be closed the following dates:".
  * A row may also say that service ends early, which closes no whole day. Any other row, or a
  * holiday named twice, leaves the list unread.
@@ -726,7 +746,7 @@ export function withoutDayDetails(text: string): string {
     .join("\n");
 }
 
-const withoutWeekday = (day: string) => day.replace(/^\p{L}+, /u, "");
+const withoutWeekday = (day: string) => day.replace(/^\p{L}+,? (?=\p{L})/u, "");
 const bareOf = (sentence: string) => plain(sentence).replace(/[.!]$/u, "");
 
 /** True for a sentence about desks and phone lines alone, or that only gives advice. */

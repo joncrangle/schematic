@@ -90,6 +90,10 @@ static DATED_LINE: LazyLock<Regex> = LazyLock::new(|| {
         .unwrap()
 });
 
+static DAY_LINE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]{0,6}\.? [0-9]{1,2}(?:[^0-9:][^:]*)?: \S").unwrap()
+});
+
 #[derive(Clone, Copy, Debug, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum SectionHeading {
@@ -360,25 +364,40 @@ fn line_period(line: &str, zone: Zone) -> Option<(i64, i64)> {
     (end > start).then_some((start, end))
 }
 
-/// Puts each dated line right under the one `heading` in its own block.
-fn dated_lines(document: &Html, block: &str, heading: &str, zone: Zone) -> Option<String> {
-    let texts: Vec<String> = matching(document.root_element(), block)
+/// Puts each dated line under the one `heading` in its own block, up to the next bold line.
+fn dated_lines(document: &Html, block: &str, heading: &str) -> Option<String> {
+    let lines_of = |element: ElementRef<'_>| -> Vec<String> {
+        strip_html(&element.html())
+            .split('\n')
+            .filter(|line| !line.is_empty())
+            .map(str::to_owned)
+            .collect()
+    };
+    let mut lists: Vec<Vec<String>> = Vec::new();
+    for block in matching(document.root_element(), block) {
+        let headings: BTreeSet<String> = find(block, |element| {
+            is_title(element) || matches!(element.value().name(), "strong" | "b")
+        })
         .into_iter()
-        .map(|block| strip_html(&block.html()))
+        .flat_map(lines_of)
         .collect();
-    let mut lists = texts.iter().flat_map(|text| {
-        let lines: Vec<&str> = text.split('\n').filter(|line| !line.is_empty()).collect();
-        (0..lines.len())
-            .filter(|index| lines[*index] == heading)
-            .map(|index| lines[index + 1..].to_vec())
-            .collect::<Vec<_>>()
-    });
-    let (Some(list), None) = (lists.next(), lists.next()) else {
+        let lines = lines_of(block);
+        for index in (0..lines.len()).filter(|index| lines[*index] == heading) {
+            lists.push(
+                lines[index + 1..]
+                    .iter()
+                    .take_while(|line| !headings.contains(*line) || DAY_LINE.is_match(line))
+                    .filter(|line| DAY_LINE.is_match(line))
+                    .cloned()
+                    .collect(),
+            );
+        }
+    }
+    let [list] = lists.as_slice() else {
         return None;
     };
     Some(
-        list.into_iter()
-            .take_while(|line| line_period(line, zone).is_some())
+        list.iter()
             .map(|line| line.replace('&', "&amp;").replace('<', "&lt;"))
             .map(|line| format!("<div {SECTION}>{line}</div>"))
             .collect(),
@@ -690,7 +709,7 @@ pub fn decode(
     drop_inert(&mut document);
     let mut selector = blocks.block.clone();
     if let Some(heading) = &blocks.dated_lines {
-        let lines = dated_lines(&document, &blocks.block, heading, zone)
+        let lines = dated_lines(&document, &blocks.block, heading)
             .ok_or_else(|| invalid("Dated lines need their one heading"))?;
         document = Html::parse_document(&lines);
         selector = format!("[{SECTION}]");

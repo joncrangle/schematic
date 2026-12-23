@@ -15,6 +15,12 @@ const interpretation: AlertInterpretationConfig = {
       match: { sourceField: "closedDaysRead", sourceValue: true },
       result: { kind: "information", severity: "normal" },
     },
+    {
+      // Whatever wasn't read whole keeps this.
+      priority: 10,
+      match: { effects: ["UNKNOWN_EFFECT"] },
+      result: { kind: "delay", severity: "degraded" },
+    },
   ],
 };
 const agency = {
@@ -87,9 +93,6 @@ describe("a yearly list of holidays without service", () => {
     "2026-12-26",
     "2026-12-31",
     "2027-01-02",
-    // Days a holiday could be observed on, which the list doesn't state.
-    "2027-07-05",
-    "2027-12-24",
     "2027-05-24",
     "2026-11-27",
     "2026-10-12",
@@ -98,6 +101,16 @@ describe("a yearly list of holidays without service", () => {
       { id: "notice", kind: "information", severity: "normal" },
     ]);
   });
+
+  it.each(["2027-07-05", "2027-12-24", "2027-12-27", "2027-12-31"])(
+    "leaves the notice to its own rules on %s, when a weekend holiday may be observed",
+    (day) => {
+      expect(activeAt(`${day}T17:00:00Z`, list(`${LIST}\n${POLICY}`))).toMatchObject([
+        { id: "notice", severity: "degraded" },
+      ]);
+      expect(activeAt(`${day}T17:00:00Z`, list(LIST))).toMatchObject([{ severity: "normal" }]);
+    },
+  );
 
   it("reads Thanksgiving by the agency's country, and not at all without one", () => {
     const text = "FAT does not run on Labour Day, Thanksgiving, and Christmas Day.";
@@ -321,5 +334,28 @@ describe("a city's holiday notice with one bullet about the agency", () => {
     ["two bullets", cityNotice([...LINES, BULLET])],
   ])("closes nothing for %s", (_, notice) => {
     expect(closuresAt("2026-12-25T17:00:00Z", notice, beside)).toEqual([]);
+  });
+});
+
+describe("one holiday that leaves a route running", () => {
+  const at25 = (description: string) =>
+    activeAt("2026-12-25T17:00:00Z", { title: "Winter break service", description });
+
+  it("stops every route but the known one", () => {
+    const alerts = at25("Christmas Day (Fri Dec 25): no service except 9.");
+    expect(alerts).toMatchObject([
+      { id: "notice", severity: "normal" },
+      { id: "notice#date-2026-12-25", severity: "severe" },
+    ]);
+    expect([...(alerts[1]?.affectedRouteIds ?? [])].sort()).toEqual(["101", "102", "2"]);
+  });
+
+  it.each([
+    "Christmas Day (Fri Dec 25): no service except 77.",
+    "Christmas Day (Fri Dec 24): no service except 9.",
+    "Christmas Day (Fri Dec 25): no service except 9. Route 1 will run a Sunday schedule on December 25.",
+    "There will be no service on December 24, 2026. Christmas Day (Fri Dec 25): no service except 77.",
+  ])("leaves the notice to its own rules when in doubt: %s", (sentence) => {
+    expect(at25(sentence)).toMatchObject([{ id: "notice", severity: "degraded" }]);
   });
 });

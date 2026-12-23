@@ -922,17 +922,59 @@
         "block": "[id^=\"post\"]",
         "datedLines": "FT 4, 7, & RIDE Rider Alerts"
       },
-      "html": "<!doctype html><html><body><main><div id=\"post-1\"><h2>FT 4, 7, &amp; RIDE Rider Alerts</h2><p>There are no alerts.</p><p>March 12, 2027: No service</p></div></main></body></html>",
+      "html": "<!doctype html><html><body><main><div id=\"post-1\"><h2>FT 4, 7, &amp; RIDE Rider Alerts</h2><p>There are no alerts.</p><h3>Rail</h3><p>March 12, 2027: No service</p></div></main></body></html>",
       "notices": []
     },
     {
-      "name": "ends the dated lines at a day that doesn't exist or a reversed range",
+      "name": "leaves a dated line open when its day doesn't exist, and still reads the next one",
       "noticeBlocks": {
         "block": "[id^=\"post\"]",
         "datedLines": "FT 4, 7, & RIDE Rider Alerts"
       },
       "html": "<!doctype html><html><body><main><div id=\"post-1\"><h2>FT 4, 7, &amp; RIDE Rider Alerts</h2><p>February 30, 2027: No service</p><p>March 14-12, 2027: No service</p><p>March 12, 2027: No service</p></div></main></body></html>",
-      "notices": []
+      "notices": [
+        {
+          "id": "https://example.test/notices#february-30-2027-no-service",
+          "title": "February 30, 2027: No service",
+          "description": "[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#march-14-12-2027-no-service",
+          "title": "March 14-12, 2027: No service",
+          "description": "[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#march-12-2027-no-service",
+          "title": "March 12, 2027: No service",
+          "description": "[Details](https://example.test/notices)",
+          "startsAt": 1804827600000,
+          "endsAt": 1804914000000
+        }
+      ]
+    },
+    {
+      "name": "reads dated lines past undated ones, up to the next bold line",
+      "noticeBlocks": {
+        "block": "[id^=\"post\"]",
+        "datedLines": "FT 4, 7, & RIDE Rider Alerts"
+      },
+      "html": "<!doctype html><html><body><main><div id=\"post-1\"><p><strong>Alerts March 2027</strong><br><br><strong>FT 4, 7, &amp; RIDE Rider Alerts</strong><br>March 2027: Regular schedule<br><strong>March 12, 2027:</strong> No service<br>Regular service resumes the day after.<br>March 17, 2027: No service<br><br><strong>FT 4 Tripper Rider Alerts</strong><br>March 18, 2027: No service</p></div></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#march-12-2027-no-service",
+          "title": "March 12, 2027: No service",
+          "description": "[Details](https://example.test/notices)",
+          "startsAt": 1804827600000,
+          "endsAt": 1804914000000
+        },
+        {
+          "id": "https://example.test/notices#march-17-2027-no-service",
+          "title": "March 17, 2027: No service",
+          "description": "[Details](https://example.test/notices)",
+          "startsAt": 1805256000000,
+          "endsAt": 1805342400000
+        }
+      ]
     },
     {
       "name": "fails when the heading of the dated lines is gone",

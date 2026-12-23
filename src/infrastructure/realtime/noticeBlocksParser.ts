@@ -71,6 +71,7 @@ const DATE_LINE =
   /^(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,? )?([a-z]{3,9}\.? [0-9]{1,2})(?:st|nd|rd|th)?,? ([0-9]{4})$/i;
 /** A line about its own day or days, such as `November 26-27, 2026: No service`. */
 const DATED_LINE = /^([a-z]{3,9}\.?) ([0-9]{1,2})(?: ?[-–—] ?([0-9]{1,2}))?, ([0-9]{4}): \S/i;
+const DAY_LINE = /^([a-z]{3})[a-z]{0,6}\.? [0-9]{1,2}(?![0-9])[^:]*: \S/i;
 const TITLE_LIMIT = 120;
 
 function find(node: Node, test: (element: Element) => boolean, found: Element[] = []): Element[] {
@@ -167,21 +168,31 @@ function linePeriod(line: string, timeZone: string) {
     : { startsAt, endsAt };
 }
 
-/** Puts each dated line right under the one `heading` in its own block. */
+/** True for a line about days of its own, even ones that `linePeriod` can't read. */
+const isDayLine = (line: string) => MONTHS.includes(DAY_LINE.exec(line)?.[1]?.toLowerCase() ?? "");
+
+/** Puts each dated line under the one `heading` in its own block, up to the next bold line. */
 function datedLines(
   document: Node,
   isBlock: (element: Element) => boolean,
   heading: string,
-  timeZone: string,
 ): string {
   const lists = find(document, isBlock).flatMap((block) => {
-    const lines = plainText(block).split("\n").filter(Boolean);
-    return lines.flatMap((line, index) => (line === heading ? [lines.slice(index + 1)] : []));
+    const linesOf = (element: Element) => plainText(element).split("\n").filter(Boolean);
+    const headings = new Set(
+      find(block, ({ tagName }) => /^(?:h[1-6]|strong|b)$/.test(tagName)).flatMap(linesOf),
+    );
+    const lines = linesOf(block);
+    return lines.flatMap((line, index) => {
+      if (line !== heading) return [];
+      const list = lines.slice(index + 1);
+      const end = list.findIndex((next) => headings.has(next) && !isDayLine(next));
+      return [end < 0 ? list : list.slice(0, end)];
+    });
   });
   if (lists.length !== 1) throw new Error("Dated lines need their one heading");
-  const list = lists[0]!;
-  const end = list.findIndex((line) => !linePeriod(line, timeZone));
-  return (end < 0 ? list : list.slice(0, end))
+  return lists[0]!
+    .filter(isDayLine)
     .map((line) => line.replaceAll("&", "&amp;").replaceAll("<", "&lt;"))
     .map((line) => `<div ${SECTION}>${line}</div>`)
     .join("");
@@ -409,7 +420,7 @@ export function decodeNoticeBlocks(
   const { sections } = blocks;
   const isListed = blocks.datedLines !== undefined;
   const document = isListed
-    ? parse(datedLines(page, matcher(blocks.block), blocks.datedLines!, timeZone))
+    ? parse(datedLines(page, matcher(blocks.block), blocks.datedLines!))
     : sections
       ? parse(sectioned(page, matcher(blocks.block), sections, now, timeZone))
       : page;
