@@ -662,6 +662,8 @@ import mtaFlintManifestRaw from "./us/mi/mta-flint/manifest.json";
 import mtaFlintSchematicRaw from "./us/mi/mta-flint/schematic.json";
 import waveTransitManifestRaw from "./us/nc/wave-transit/manifest.json";
 import waveTransitSchematicRaw from "./us/nc/wave-transit/schematic.json";
+import appleCountryManifestRaw from "./us/nc/apple-country/manifest.json";
+import appleCountrySchematicRaw from "./us/nc/apple-country/schematic.json";
 import hrtManifestRaw from "./us/va/hrt/manifest.json";
 import hrtSchematicRaw from "./us/va/hrt/schematic.json";
 import southBendTranspoManifestRaw from "./us/in/south-bend-transpo/manifest.json";
@@ -1085,6 +1087,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(mtaFlintManifestRaw, mtaFlintSchematicRaw),
   lazyDefinition(theRapidManifestRaw, theRapidSchematicRaw),
   lazyDefinition(waveTransitManifestRaw, waveTransitSchematicRaw),
+  lazyDefinition(appleCountryManifestRaw, appleCountrySchematicRaw),
   lazyDefinition(hrtManifestRaw, hrtSchematicRaw),
   lazyDefinition(southBendTranspoManifestRaw, southBendTranspoSchematicRaw),
   lazyDefinition(rockRegionMetroManifestRaw, rockRegionMetroSchematicRaw),
