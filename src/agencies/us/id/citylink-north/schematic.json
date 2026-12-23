@@ -1,0 +1,638 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 760,
+  "lines": [
+    {
+      "id": "A",
+      "name": "Route A",
+      "color": "#F55E0B",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 820,
+          "y": 380
+        },
+        {
+          "x": 1060,
+          "y": 380
+        },
+        {
+          "x": 1100,
+          "y": 420
+        },
+        {
+          "x": 1100,
+          "y": 620
+        },
+        {
+          "x": 900,
+          "y": 620
+        },
+        {
+          "x": 780,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Route B",
+      "color": "#008EF4",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 200,
+          "y": 500
+        },
+        {
+          "x": 160,
+          "y": 460
+        },
+        {
+          "x": 160,
+          "y": 300
+        },
+        {
+          "x": 380,
+          "y": 300
+        },
+        {
+          "x": 420,
+          "y": 340
+        },
+        {
+          "x": 420,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Route C",
+      "color": "#008001",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 700,
+          "y": 140
+        },
+        {
+          "x": 920,
+          "y": 140
+        },
+        {
+          "x": 920,
+          "y": 380
+        },
+        {
+          "x": 820,
+          "y": 380
+        },
+        {
+          "x": 700,
+          "y": 500
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "riverstone",
+      "name": "Riverstone Transit Center",
+      "x": 700,
+      "y": 500,
+      "lines": ["A", "B", "C"],
+      "label": {
+        "x": 700,
+        "y": 538,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "seltice-atlas",
+      "name": "Seltice & Atlas",
+      "x": 600,
+      "y": 500,
+      "lines": ["B"],
+      "label": {
+        "x": 600,
+        "y": 470,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "seltice-huetter",
+      "name": "Seltice & Huetter",
+      "x": 500,
+      "y": 500,
+      "lines": ["B"],
+      "label": {
+        "x": 500,
+        "y": 538,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "herborn",
+      "name": "Herborn",
+      "x": 320,
+      "y": 500,
+      "lines": ["B"],
+      "label": {
+        "x": 320,
+        "y": 538,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "milltown-center",
+      "name": "Milltown Center",
+      "x": 160,
+      "y": 440,
+      "lines": ["B"],
+      "label": {
+        "x": 135,
+        "y": 446,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "poleline-spokane",
+      "name": "Poleline & Spokane",
+      "x": 160,
+      "y": 300,
+      "lines": ["B"],
+      "label": {
+        "x": 160,
+        "y": 268,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "post-falls-walmart",
+      "name": "Post Falls Walmart",
+      "x": 330,
+      "y": 300,
+      "lines": ["B"],
+      "label": {
+        "x": 330,
+        "y": 268,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ross-point",
+      "name": "Seltice & Ross Point",
+      "x": 420,
+      "y": 420,
+      "lines": ["B"],
+      "label": {
+        "x": 445,
+        "y": 426,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kroc-center",
+      "name": "Kroc Center",
+      "x": 700,
+      "y": 400,
+      "lines": ["C"],
+      "label": {
+        "x": 675,
+        "y": 406,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lake-city-hs",
+      "name": "Lake City High School",
+      "x": 700,
+      "y": 260,
+      "lines": ["C"],
+      "label": {
+        "x": 675,
+        "y": 266,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "prairie-ramsey",
+      "name": "Prairie & Ramsey",
+      "x": 700,
+      "y": 140,
+      "lines": ["C"],
+      "label": {
+        "x": 675,
+        "y": 124,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hayden-walmart",
+      "name": "Hayden Walmart",
+      "x": 920,
+      "y": 140,
+      "lines": ["C"],
+      "label": {
+        "x": 945,
+        "y": 124,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "government-dalton",
+      "name": "Government & Dalton",
+      "x": 920,
+      "y": 280,
+      "lines": ["C"],
+      "label": {
+        "x": 945,
+        "y": 286,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kootenai-health",
+      "name": "Kootenai Health",
+      "x": 820,
+      "y": 380,
+      "lines": ["C", "A"],
+      "label": {
+        "x": 820,
+        "y": 350,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "emma-lincoln",
+      "name": "Emma & Lincoln",
+      "x": 1000,
+      "y": 380,
+      "lines": ["A"],
+      "label": {
+        "x": 1000,
+        "y": 350,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "north-idaho-college",
+      "name": "North Idaho College",
+      "x": 1100,
+      "y": 480,
+      "lines": ["A"],
+      "label": {
+        "x": 1125,
+        "y": 486,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sherman-15th",
+      "name": "Sherman & 15th",
+      "x": 1100,
+      "y": 620,
+      "lines": ["A"],
+      "label": {
+        "x": 1125,
+        "y": 626,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fourth-harrison",
+      "name": "4th & Harrison",
+      "x": 940,
+      "y": 620,
+      "lines": ["A"],
+      "label": {
+        "x": 940,
+        "y": 658,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "riverstone-old-mill",
+      "name": "Riverstone & Old Mill",
+      "x": 800,
+      "y": 520,
+      "lines": ["A"],
+      "label": {
+        "x": 816,
+        "y": 518,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "A": [
+      "riverstone",
+      "kootenai-health",
+      "emma-lincoln",
+      "north-idaho-college",
+      "sherman-15th",
+      "fourth-harrison",
+      "riverstone-old-mill"
+    ],
+    "B": [
+      "riverstone",
+      "seltice-atlas",
+      "seltice-huetter",
+      "herborn",
+      "milltown-center",
+      "poleline-spokane",
+      "post-falls-walmart",
+      "ross-point"
+    ],
+    "C": [
+      "riverstone",
+      "kroc-center",
+      "lake-city-hs",
+      "prairie-ramsey",
+      "hayden-walmart",
+      "government-dalton",
+      "kootenai-health"
+    ]
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1270,
+      "minY": 80,
+      "maxY": 700
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -116.9479,
+    "refLonEast": -116.754,
+    "refXWest": 160,
+    "refXEast": 1100,
+    "refLatNorth": 47.7518,
+    "refLatSouth": 47.6734,
+    "refYNorth": 140,
+    "refYSouth": 620
+  },
+  "badges": [
+    {
+      "line": "A",
+      "num": "A",
+      "x": 1066,
+      "y": 586,
+      "color": "#F55E0B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "B",
+      "num": "B",
+      "x": 250,
+      "y": 468,
+      "color": "#008EF4",
+      "textColor": "#000000"
+    },
+    {
+      "line": "C",
+      "num": "C",
+      "x": 886,
+      "y": 240,
+      "color": "#008001",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "stationAliases": {
+    "id:38496": "riverstone",
+    "id:145470": "riverstone",
+    "id:38486": "seltice-atlas",
+    "id:38495": "seltice-atlas",
+    "id:38487": "seltice-huetter",
+    "id:38493": "seltice-huetter",
+    "id:38490": "herborn",
+    "id:38517": "milltown-center",
+    "id:38520": "poleline-spokane",
+    "id:38526": "post-falls-walmart",
+    "id:38527": "ross-point",
+    "id:38473": "kroc-center",
+    "id:38475": "lake-city-hs",
+    "id:38532": "prairie-ramsey",
+    "id:38477": "hayden-walmart",
+    "id:38482": "government-dalton",
+    "id:38499": "kootenai-health",
+    "id:38510": "kootenai-health",
+    "id:38500": "emma-lincoln",
+    "id:38503": "north-idaho-college",
+    "id:38506": "sherman-15th",
+    "id:38468": "fourth-harrison",
+    "id:38485": "riverstone-old-mill"
+  },
+  "stationIndex": [
+    {
+      "id": "38468",
+      "schematicId": "fourth-harrison",
+      "name": "4th & Harrison",
+      "lat": 47.686978,
+      "lon": -116.78063,
+      "lines": ["A"],
+      "platformIds": ["38468"],
+      "departureRouteIds": ["5676"]
+    },
+    {
+      "id": "38500",
+      "schematicId": "emma-lincoln",
+      "name": "Emma & Lincoln",
+      "lat": 47.69252396,
+      "lon": -116.7921906,
+      "lines": ["A"],
+      "platformIds": ["38500"],
+      "departureRouteIds": ["5676"]
+    },
+    {
+      "id": "38482",
+      "schematicId": "government-dalton",
+      "name": "Government & Dalton",
+      "lat": 47.7217865,
+      "lon": -116.7869034,
+      "lines": ["C"],
+      "platformIds": ["38482"],
+      "departureRouteIds": ["5678"]
+    },
+    {
+      "id": "38477",
+      "schematicId": "hayden-walmart",
+      "name": "Hayden Walmart",
+      "lat": 47.75170517,
+      "lon": -116.7948532,
+      "lines": ["C"],
+      "platformIds": ["38477"],
+      "departureRouteIds": ["5678"]
+    },
+    {
+      "id": "38490",
+      "schematicId": "herborn",
+      "name": "Herborn",
+      "lat": 47.708134773,
+      "lon": -116.897347302,
+      "lines": ["B"],
+      "platformIds": ["38490"],
+      "departureRouteIds": ["5677"]
+    },
+    {
+      "id": "kootenai-health",
+      "schematicId": "kootenai-health",
+      "name": "Kootenai Health",
+      "lat": 47.6946373,
+      "lon": -116.7961884,
+      "lines": ["A", "C"],
+      "platformIds": ["38499", "38510"],
+      "departureRouteIds": ["5676", "5678"]
+    },
+    {
+      "id": "38473",
+      "schematicId": "kroc-center",
+      "name": "Kroc Center",
+      "lat": 47.7047081,
+      "lon": -116.8078232,
+      "lines": ["C"],
+      "platformIds": ["38473"],
+      "departureRouteIds": ["5678"]
+    },
+    {
+      "id": "38475",
+      "schematicId": "lake-city-hs",
+      "name": "Lake City High School",
+      "lat": 47.72948074,
+      "lon": -116.8081894,
+      "lines": ["C"],
+      "platformIds": ["38475"],
+      "departureRouteIds": ["5678"]
+    },
+    {
+      "id": "38517",
+      "schematicId": "milltown-center",
+      "name": "Milltown Center",
+      "lat": 47.70891571,
+      "lon": -116.947998,
+      "lines": ["B"],
+      "platformIds": ["38517"],
+      "departureRouteIds": ["5677"]
+    },
+    {
+      "id": "38503",
+      "schematicId": "north-idaho-college",
+      "name": "North Idaho College",
+      "lat": 47.67947388,
+      "lon": -116.7949371,
+      "lines": ["A"],
+      "platformIds": ["38503"],
+      "departureRouteIds": ["5676"]
+    },
+    {
+      "id": "38520",
+      "schematicId": "poleline-spokane",
+      "name": "Poleline & Spokane",
+      "lat": 47.73046494,
+      "lon": -116.9468231,
+      "lines": ["B"],
+      "platformIds": ["38520"],
+      "departureRouteIds": ["5677"]
+    },
+    {
+      "id": "38526",
+      "schematicId": "post-falls-walmart",
+      "name": "Post Falls Walmart",
+      "lat": 47.71414185,
+      "lon": -116.9051209,
+      "lines": ["B"],
+      "platformIds": ["38526"],
+      "departureRouteIds": ["5677"]
+    },
+    {
+      "id": "38532",
+      "schematicId": "prairie-ramsey",
+      "name": "Prairie & Ramsey",
+      "lat": 47.7446785,
+      "lon": -116.8098831,
+      "lines": ["C"],
+      "platformIds": ["38532"],
+      "departureRouteIds": ["5678"]
+    },
+    {
+      "id": "38485",
+      "schematicId": "riverstone-old-mill",
+      "name": "Riverstone & Old Mill",
+      "lat": 47.693857294,
+      "lon": -116.805748,
+      "lines": ["A"],
+      "platformIds": ["38485"],
+      "departureRouteIds": ["5676"]
+    },
+    {
+      "id": "riverstone",
+      "schematicId": "riverstone",
+      "name": "Riverstone Transit Center",
+      "lat": 47.699756114,
+      "lon": -116.815896534,
+      "lines": ["A", "B", "C"],
+      "platformIds": ["145470", "38496"],
+      "departureRouteIds": ["5676", "5677", "5678"]
+    },
+    {
+      "id": "seltice-atlas",
+      "schematicId": "seltice-atlas",
+      "name": "Seltice & Atlas",
+      "lat": 47.70082855,
+      "lon": -116.8270111,
+      "lines": ["B"],
+      "platformIds": ["38486", "38495"],
+      "departureRouteIds": ["5677"]
+    },
+    {
+      "id": "seltice-huetter",
+      "schematicId": "seltice-huetter",
+      "name": "Seltice & Huetter",
+      "lat": 47.70524,
+      "lon": -116.85157,
+      "lines": ["B"],
+      "platformIds": ["38487", "38493"],
+      "departureRouteIds": ["5677"]
+    },
+    {
+      "id": "38527",
+      "schematicId": "ross-point",
+      "name": "Seltice & Ross Point",
+      "lat": 47.70862198,
+      "lon": -116.8923569,
+      "lines": ["B"],
+      "platformIds": ["38527"],
+      "departureRouteIds": ["5677"]
+    },
+    {
+      "id": "38506",
+      "schematicId": "sherman-15th",
+      "name": "Sherman & 15th",
+      "lat": 47.67341614,
+      "lon": -116.7631683,
+      "lines": ["A"],
+      "platformIds": ["38506"],
+      "departureRouteIds": ["5676"]
+    }
+  ]
+}
