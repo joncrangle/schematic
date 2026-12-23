@@ -1702,6 +1702,11 @@ These run after decoding, for direct and daemon sources alike:
   service's: the agency by name, or all services, routes or buses. After a
   route, stop, day type or place, the sentence stays whole.
 
+  "Fictional Transit will close early at 6:30 PM on Christmas Eve, 12/24, and be closed on
+  Christmas Day, 12/25." is read as two sentences the same way. When the notice names the agency
+  with a place, as in "The FT System and the Transit Station", list that whole wording in
+  **`closureNames`**.
+
   Under a line such as "Note the following holiday service schedule
   exceptions:", each row such as "- Friday, December 25th | No Service" is read
   as a sentence, with or without its dash. Fares described above the list don't stop it, unless they name

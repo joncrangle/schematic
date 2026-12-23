@@ -81,6 +81,7 @@ function compile() {
   const statedDay = String.raw`(?:${FIXED_HOLIDAY}|(?:${WEEKDAY}, )?${calendarDay})(?: \((?:${WEEKDAY}, )?${calendarDay}\))?`;
   const hours = String.raw`\d{1,2}(?::\d{2})? ?[ap]\.?m\.?`;
   const period = String.raw`${MONTH} \d{1,2} ?[-\u2013\u2014] ?(?:${MONTH} )?\d{1,2}, \d{4}`;
+  const namedDay = String.raw`(?:${statedDay}|${FIXED_HOLIDAY}, (?:${calendarDay}|\d{1,2}/\d{1,2}))`;
   const clock = String.raw`(?:about )?\d{1,2}(?::[\do]{2})? ?[ap](?:m|\.m\.?)`;
   return {
     /** A day with no service, joined to the sentence before it. */
@@ -95,6 +96,12 @@ function compile() {
     stopBetween: new GatedPattern(
       / service at .*, there will be no /iu,
       String.raw`^(?<head>we will (?:be stopping|stop) service at ${clock} on (?:${WEEKDAY},? )?${calendarDay}), there will be no services? (?:running )?on (?<day>(?:${WEEKDAY},? )?${calendarDay})(?: and (?<resume>we will resume service on ${WEEKDAY}(?: at ${clock})?))?$`,
+      "iu",
+    ),
+    /** The whole service closing early on one day, then for all of the next, as one subject does. */
+    earlyThenClosed: new GatedPattern(
+      / clos(?:e|es|ing) .* closed /iu,
+      String.raw`^(?<subject>.+?) (?:will (?:close|be closing)|closes?)(?: early)? at (?<time>${hours}|noon) on (?<eve>${namedDay}),? and (?:will )?be closed (?:all day )?on (?<day>${namedDay})$`,
       "iu",
     ),
     /** A closed day of the agency's own, joined to another sentence. */
@@ -766,6 +773,12 @@ function splitJoinedLoss(sentence: string, agency: Agency): readonly string[] {
       `There will be no service on ${stop.day}.`,
       ...(stop.resume ? [`${stop.resume}.`] : []),
       `${stop.head}.`,
+    ];
+  const early = compiled!.earlyThenClosed.exec(sentence.replace(/[.!]$/u, ""))?.groups;
+  if (early && (isOwnName(early.subject!, agency) || isAgencyService(early.subject!, agency)))
+    return [
+      `${early.subject} will end early at ${early.time} on ${early.eve}.`,
+      `${early.subject} will be closed on ${early.day}.`,
     ];
   const joined = joinedClosure.exec(sentence.replace(/[.!]$/u, ""))?.groups;
   if (
