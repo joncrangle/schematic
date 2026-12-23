@@ -1410,7 +1410,9 @@ These run after decoding, for direct and daemon sources alike:
 - **`titleDateTimezone`** for feeds whose periods describe publication, not
   impact. Core reads a leading dated title, a full date caption after `|` or
   `:`, an explicit weekend title, a holiday's `which occurs on <date>`, or a
-  `transit detour on <date>` clause. Single dates last the local service day;
+  `transit detour on <date>` clause. A holiday title that leads with numbers,
+  such as "12/25: No Service on Christmas Day", is read when the text spells
+  out the same month and day. Single dates last the local service day;
   ranges include their last date. Operator impact periods win and unrelated
   prose dates are ignored. A notice whose date can't be read (`June 31`,
   29 February outside a leap year, a range that ends before it starts, or a date

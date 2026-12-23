@@ -88,6 +88,10 @@ function statedImpactPeriod(
         ? calendarCaption(prefix, reference)
         : undefined;
     if (prefixPeriod) return zonedPeriod(prefixPeriod, timeZone);
+    const numeric = numericHolidayDay(title, alert.description ?? "", reference);
+    if (numeric !== undefined)
+      return zonedPeriod({ startsAt: numeric, endsAt: numeric + DAY }, timeZone);
+
     const separator = Math.max(title.lastIndexOf("|"), title.lastIndexOf(":"));
     const caption = separator >= 0 ? title.slice(separator + 1).trim() : undefined;
     const captionPeriod = caption ? calendarCaption(caption, reference) : undefined;
@@ -231,6 +235,30 @@ export function statedNoServiceDay(
     }))
     .filter(({ startsAt, endsAt }) => startsAt < endsAt);
   return overlapping.length === 1 ? overlapping[0] : undefined;
+}
+
+/**
+ * The day of a holiday title that leads with numbers, as in "12/25: No Service on Christmas Day".
+ * The text must spell out the same month and day, which shows which number is the month.
+ */
+function numericHolidayDay(title: string, text: string, reference: number): number | undefined {
+  const [, month, day, year] =
+    /^(\d{1,2})\/(\d{1,2})(?:\/(\d{2}|\d{4}))?:(?=.*\b(?:holiday|christmas|new year(?:'?s)?|thanksgiving|independence day|labou?r day|memorial day|veterans day)\b)/iu.exec(
+      title,
+    ) ?? [];
+  if (!month || !day) return undefined;
+  const isSpelledOut = [
+    ...text.matchAll(/\b([A-Za-z]{3,})\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b/gu),
+  ].some(
+    ([, name, date]) =>
+      monthIndex(name!.toLowerCase()) === Number(month) - 1 && Number(date) === Number(day),
+  );
+  if (!isSpelledOut) return undefined;
+  const near = new Date(reference).getUTCFullYear();
+  const [start] = (year ? [(Number(year) % 100) + 2000] : [near - 1, near, near + 1])
+    .map((candidate) => Date.UTC(candidate, Number(month) - 1, Number(day)))
+    .sort((a, b) => Math.abs(a - reference) - Math.abs(b - reference));
+  return new Date(start!).getUTCDate() === Number(day) ? start : undefined;
 }
 
 /** Only an entire date caption supplies boundaries, so surrounding prose cannot extend them. */
