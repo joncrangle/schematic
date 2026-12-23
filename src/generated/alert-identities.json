@@ -2378,12 +2378,12 @@
       "tripBuckets": 1
     },
     "montclair-shuttles": {
-      "sourceHash": "d00c08ec60f7d8a606a69b63d1869137931e06672b167ad300f97767c91bb14f",
-      "generation": "1beb9cd67477ac2e177d466b260a9558b8e64334288c870a6c1669b9b4b87b18",
+      "sourceHash": "56251aa4f80626574e3abd9556f9ae002233413f1977f9dddedb8a18ba95bdb8",
+      "generation": "d52c17fdd07595d7c190ba55ed020d17926ea6a4b9c66518fe0963349fa1b5c6",
       "trips": {
         "0": {
-          "hash": "d31f83ad014c49178762991bed17e572d3e35ac8d16a585fb1388650778cbeb4",
-          "bytes": 21500
+          "hash": "b8ec69dfbde6f6dfc1b67d7ea3716392b663e517fab9663893fdeb7e173fc9c0",
+          "bytes": 21539
         }
       },
       "tripBuckets": 1
