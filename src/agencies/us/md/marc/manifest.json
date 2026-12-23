@@ -84,6 +84,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "There is no MARC Train service on Christmas or New Years Days.",
+        "url": "https://www.mta.maryland.gov/service-alerts/29795"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "There is no MARC Train service on Christmas or New Years Days.",
+        "url": "https://www.mta.maryland.gov/service-alerts/29795"
+      }
+    ],
     "datedSentencesTimezone": "America/New_York",
     "lineIds": ["11704", "11705", "11706"],
     "rules": [
