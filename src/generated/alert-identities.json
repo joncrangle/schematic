@@ -2842,6 +2842,17 @@
         "bytes": 61740
       }
     },
+    "pullman-transit": {
+      "sourceHash": "438b249f64912784f996de85ecb078af4d71f5621aa096ef683c5b3e753e324b",
+      "generation": "6361959fd508869b1c63c50ff78335656ba15d624c81cb40c109fe510b63f24a",
+      "trips": {
+        "0": {
+          "hash": "cc481c743319ceed024b63a9a09a2dbbce8f2a95ef6cf35b9602560dd894b3ad",
+          "bytes": 1351
+        }
+      },
+      "tripBuckets": 1
+    },
     "quesnel": {
       "sourceHash": "48a928cc4272a02baccc9ebde2fc15a6e49b3faec033cf8b0abb31ac2ad064bf",
       "generation": "2405298d61082c29535c1d0fb6fed67e937522f89fad673f22ed47d6d729dd8e",
