@@ -70,10 +70,11 @@
         "pollIntervalSeconds": 30
       },
       {
-        "kind": "trip_updates",
-        "url": "https://passio3.com/senecanation/passioTransit/gtfs/realtime/tripUpdates",
-        "format": "protobuf",
-        "tripDirectionSource": "static",
+        "kind": "passio_boards",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "format": "json",
+        "userId": "2035",
+        "timeZone": "America/New_York",
         "pollIntervalSeconds": 30
       }
     ]
@@ -128,6 +129,21 @@
       "49829": "C"
     },
     "rules": [
+      {
+        "priority": 200,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "titleIncludes": ["holiday schedule"],
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w*|cancel\\w*|detour\\w*|delay\\w*|until further notice|no service)\\b)(?![\\s\\S]*\\bwill not operate\\b(?! on the following federal holidays))[\\s\\S]*\\bwill not operate on the following federal holidays\\b"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
       {
         "priority": 300,
         "match": {
