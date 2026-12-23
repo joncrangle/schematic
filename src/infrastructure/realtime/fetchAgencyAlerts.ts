@@ -399,18 +399,20 @@ export function fetchAgencyAlerts(
       // Riders see failed and incomplete reads alike: advisories may be missing.
       feedIsStale: readFailed || readIncomplete,
     });
+    const keptOnly = successful.every((feed) => feed.keptOnly) || undefined;
     return yield* validateAgencySnapshot(
       options,
       !readFailed && snapshot.freshness === "stale"
         ? {
             ...snapshot,
+            keptOnly,
             partialRead: true,
             partialCoverage: absenceProvable ? true : undefined,
             emptyBoard: emptyGaps.length > 0 ? true : undefined,
           }
         : nothingPublished
           ? { ...snapshot, emptyBoard: true }
-          : snapshot,
+          : { ...snapshot, keptOnly },
     );
   });
 }

@@ -1125,7 +1125,7 @@ const webAdapter = (
     const attempts =
       source.type === "web" && source.partialOnFailure ? 1 : slowFeedAttempts(ctx.hostingTarget);
     const runtimeUserAgent = source.type === "web" && source.runtimeUserAgent === true;
-    let keptPage = false;
+    let keptPages = 0;
     const keepPage = (page: { readonly feed: DecodedFeed; readonly pageUrls: string[] }) => {
       // An empty page adds nothing, so its failure stays a failure.
       if (page.feed.alerts.length === 0 && page.pageUrls.length === 0) return undefined;
@@ -1133,7 +1133,7 @@ const webAdapter = (
         agencyId: ctx.agencyId,
         sourceType: source.type,
       });
-      keptPage = true;
+      keptPages += 1;
       return page;
     };
     const onReadFailure = ctx.keepFailedPages ? keepPage : undefined;
@@ -1593,7 +1593,8 @@ const webAdapter = (
       alerts: dedupeById(feeds.flatMap((feed) => feed.alerts)),
       partial: partial || truncated || feeds.some((feed) => feed.partial) ? true : undefined,
       // A page that failed to load is a failed fetch, whatever the source covers.
-      stale: partial || keptPage || undefined,
+      stale: partial || keptPages > 0 || undefined,
+      keptOnly: keptPages === feeds.length || undefined,
     };
   });
 

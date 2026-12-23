@@ -19,6 +19,8 @@ import { logger } from "~/infrastructure/logging/logger";
  *   for the 60s stale-on-error grace period. Repeated refreshes fail fast
  *   during the failure cooldown, then retry when it expires. After the grace
  *   period, callers receive the failure even during cooldown.
+ * - A fallback value counts as a failed refresh while an earlier full one is
+ *   within that grace period, and is stored once it ends.
  */
 
 const SNAPSHOT_CACHE_TTL_MS = 15_000;
@@ -49,6 +51,8 @@ export function createSnapshotCache<S>(options: {
   /** Reject repeated refreshes for this duration after a failure. */
   readonly failureTtlMs?: number;
   readonly now?: () => number;
+  /** Marks a value that only stands in for one that could not be read. */
+  readonly isFallback?: (value: S) => boolean;
   readonly refresh: () => Promise<S>;
 }): SnapshotCache<S> {
   const ttlMs = options.ttlMs ?? SNAPSHOT_CACHE_TTL_MS;
@@ -89,9 +93,22 @@ export function createSnapshotCache<S>(options: {
 
   async function runRefresh(generation: number): Promise<S> {
     const isWarmRefresh = holder.value !== null;
+    let retryBy = Infinity;
     try {
       const next = await options.refresh();
       if (holder.generation !== generation) return supersedingRefresh();
+      if (
+        holder.value !== null &&
+        options.isFallback?.(next) &&
+        !options.isFallback(holder.value)
+      ) {
+        const graceEndsAt = (holder.warmRefreshFailedAt ?? nowFn()) + SNAPSHOT_CACHE_STALE_GRACE_MS;
+        if (nowFn() < graceEndsAt) {
+          // No cooldown may outlast the grace period, or callers would get the failure instead.
+          retryBy = graceEndsAt;
+          throw new Error(`${options.label}: nothing could be read`);
+        }
+      }
       holder.value = next;
       holder.receivedAt = nowFn();
       holder.warmRefreshFailedAt = null;
@@ -101,7 +118,7 @@ export function createSnapshotCache<S>(options: {
       if (holder.generation !== generation) return supersedingRefresh();
       const failedAt = nowFn();
       holder.failure = {
-        until: failedAt + failureTtlMs,
+        until: Math.min(failedAt + failureTtlMs, retryBy),
         cause: error,
       };
       if (isWarmRefresh && holder.warmRefreshFailedAt === null) {

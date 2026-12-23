@@ -27,7 +27,7 @@ import type { AgencySnapshot } from "~/agencies/types";
 import { fetchSnapshotViaHttp } from "~/hooks/useAgencySnapshot";
 import { PreviousSnapshotSchema } from "../helpers/previous-snapshot-schema";
 import { createFakeConditionalCache } from "../helpers/fake-conditional-cache";
-import { encodeFeed } from "../helpers/gtfs-rt-binary";
+import { encodeAlertEntity, encodeFeed } from "../helpers/gtfs-rt-binary";
 import { getAgencyById } from "~/agencies";
 import { resetHostingTargetProbeForTesting } from "~/infrastructure/env/hostingTarget";
 import { createServerAgencyRuntime } from "~/services/AgencyRuntimeServer";
@@ -127,17 +127,20 @@ describe("GET /api/snapshot/:agencyId", () => {
 });
 
 describe("a closure only a web page states", () => {
+  const stubHost = (host: string) => {
+    if (host === "cloudflare") {
+      vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
+      vi.stubGlobal("caches", { default: createFakeConditionalCache().cache });
+    }
+    resetHostingTargetProbeForTesting();
+  };
   const page = (day: string) =>
     `<html><body><div id="post"><p>Alerts</p><p>${day}: No service</p></div></body></html>`;
 
   it.each(["self-hosted", "cloudflare"])(
     "outlives failed reads of its page on %s",
     async (host) => {
-      if (host === "cloudflare") {
-        vi.stubGlobal("navigator", { userAgent: "Cloudflare-Workers" });
-        vi.stubGlobal("caches", { default: createFakeConditionalCache().cache });
-      }
-      resetHostingTargetProbeForTesting();
+      stubHost(host);
       const clock = vi.spyOn(Date, "now");
       let html: string | undefined;
       vi.stubGlobal("fetch", async (url: string) => {
@@ -163,7 +166,9 @@ describe("a closure only a web page states", () => {
       expect(await read("2026-12-24T20:00-05:00", page("December 25, 2026"))).toEqual(
         closed("upcoming"),
       );
-      expect(await read("2026-12-25T10:00-05:00")).toEqual(closed("active"));
+      // Later failures find an entry already marked failed, seconds or hours before.
+      for (const at of ["10:00:00", "10:00:05", "10:01:00", "19:00:00"])
+        expect(await read(`2026-12-25T${at}-05:00`)).toEqual(closed("active"));
       // Push evaluation reads without this option, so a kept notice never reaches it.
       const pushed = await createServerAgencyRuntime(getAgencyById("page-only")!).getSnapshot();
       expect(pushed.alerts).toEqual([]);
@@ -182,6 +187,42 @@ describe("a closure only a web page states", () => {
       expect(await read("2026-12-25T21:02-05:00")).toEqual(nothing);
     },
   );
+
+  it("follows the held snapshot when no source loads", async () => {
+    stubHost("cloudflare");
+    const start = Date.parse("2026-12-25T10:00-05:00");
+    const clock = vi.spyOn(Date, "now");
+    const feed = encodeFeed(start / 1000, [
+      encodeAlertEntity({
+        id: "detour",
+        selectors: [{ routeId: "9" }],
+        effect: 4,
+        headline: "Detour",
+      }),
+    ]);
+    let isUp = true;
+    vi.stubGlobal("fetch", async (url: string) => {
+      if (!isUp) return new Response(null, { status: 500 });
+      return new Response(
+        url.endsWith("/alerts") ? new Uint8Array(feed) : page("December 25, 2026"),
+      );
+    });
+    const titlesAfter = async (seconds: number) => {
+      clock.mockReturnValue(start + seconds * 1000);
+      const response = await handleSnapshotGet("page-only");
+      return ((await response.json()) as AgencySnapshot).alerts.map(({ title }) => title).sort();
+    };
+    const closure = "December 25, 2026: No service";
+
+    expect(await titlesAfter(0)).toEqual([closure, "Detour"]);
+    isUp = false;
+    // The grace period runs from the first failure, at 20 seconds, and ends during a cooldown.
+    for (const seconds of [20, 25, 70, 79])
+      expect(await titlesAfter(seconds)).toEqual([closure, "Detour"]);
+    for (const seconds of [80, 100, 3600]) expect(await titlesAfter(seconds)).toEqual([closure]);
+    isUp = true;
+    expect(await titlesAfter(3620)).toEqual([closure, "Detour"]);
+  });
 });
 
 describe("snapshots carrying merged copy scope", () => {
