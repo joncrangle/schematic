@@ -34,6 +34,7 @@ export {
   destinationName,
   parseHeadsign,
   scheduledHeadsignDestination,
+  isTripLabel,
   isUninformativeLoopSign,
   scheduledHeadsignDirection,
   statedCompassLabel,
