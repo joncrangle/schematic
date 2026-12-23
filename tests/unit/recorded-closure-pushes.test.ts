@@ -266,3 +266,25 @@ it("waits while any other severe alert reaches the rider, even one that can't pu
     [0, 1],
   ]);
 });
+
+it("clears a closed day beside a delay across the whole network", async () => {
+  const extra: AgencyAlert = {
+    id: "ice",
+    kind: "delay",
+    severity: "degraded",
+    lifecycle: "active",
+    scope: "network",
+    title: "Expect delays",
+    startsAt: at("2027-01-01T20:00:00Z"),
+    updatedAt: at("2027-01-01T20:00:00Z"),
+  };
+  const { sent, payloads } = await replay([
+    { now: "2027-01-01T17:00:00Z" },
+    { now: "2027-01-02T06:00:00Z", extra },
+  ]);
+  expect(sent).toEqual([
+    [1, 0],
+    [0, 1],
+  ]);
+  expect(payloads.at(-1)!.body).toContain("has ended; delays may remain");
+});
