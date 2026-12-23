@@ -1,0 +1,269 @@
+{
+  "id": "kern-transit",
+  "name": "Kern Transit",
+  "shortName": "Kern Transit",
+  "serviceArea": "Kern County, California",
+  "brandColor": "#25639E",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 35.25,
+      "maxLat": 35.42,
+      "minLon": -119.13,
+      "maxLon": -118.88
+    },
+    {
+      "minLat": 35.41,
+      "maxLat": 35.78,
+      "minLon": -119.34,
+      "maxLon": -118.9
+    },
+    {
+      "minLat": 35.0,
+      "maxLat": 35.78,
+      "minLon": -118.9,
+      "maxLon": -117.64
+    },
+    {
+      "minLat": 34.66,
+      "maxLat": 35.0,
+      "minLon": -118.95,
+      "maxLon": -117.64
+    },
+    {
+      "minLat": 35.06,
+      "maxLat": 35.25,
+      "minLon": -119.47,
+      "maxLon": -118.9
+    }
+  ],
+  "focus": {
+    "lat": 35.378898,
+    "lon": -119.019915
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Transit Center",
+      "lat": 35.3788,
+      "lon": -119.0192
+    },
+    {
+      "name": "Delano",
+      "lat": 35.7681,
+      "lon": -119.2514
+    },
+    {
+      "name": "Lake Isabella",
+      "lat": 35.6282,
+      "lon": -118.4744
+    },
+    {
+      "name": "Mojave",
+      "lat": 35.0526,
+      "lon": -118.1729
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Kern Transit data, via GMV Syncromatics",
+    "url": "https://kerntransit.org/",
+    "license": "Published for Kern Transit by GMV Syncromatics without a key or terms gate. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["7024", "7021", "7016", "7018", "7020", "7026"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Kern Transit GTFS",
+        "url": "https://kern.syncromatics.com/gtfs.zip",
+        "cacheFileName": "kern-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#25639E",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "7016": "110",
+    "7017": "120",
+    "7018": "140",
+    "7019": "130",
+    "7020": "100",
+    "7021": "250",
+    "7022": "227",
+    "7023": "240",
+    "7024": "145",
+    "7025": "230",
+    "7026": "150",
+    "7027": "220"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://kern.syncromatics.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://kern.syncromatics.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://kern.syncromatics.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["100", "110", "120", "130", "140", "145", "150", "250"],
+    "routeLineMap": {
+      "7020": "100",
+      "7016": "110",
+      "7017": "120",
+      "7019": "130",
+      "7018": "140",
+      "7024": "145",
+      "7026": "150",
+      "7021": "250"
+    },
+    "rules": [
+      {
+        "priority": 195,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:system[- ]?wide|service|transit|kern|buses|christmas|thanksgiving|new year|holiday|memorial day|independence day|labor day)\\b.*\\bclosed\\b",
+            "\\bclosed\\b.*\\b(?:christmas|thanksgiving|new year|holiday|memorial day|independence day|labor day)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 58,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": ["\\bclos(?:ed|ures?|ing)\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}
