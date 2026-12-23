@@ -371,7 +371,7 @@ function ratesClosedDays(
 
 /** A delay would hold back the all-clear for a closed day, so only a changed service is one. */
 const closedDaysRating = ({ title, description }: GenericAlert): AlertClassification =>
-  /\b(?:reduced|limited|modified|early|end(?:s|ing)? (?:service )?at|until \d|(?:saturday|sunday|weekend) (?:service|schedule|level))\b/iu.test(
+  /\b(?:reduced|limited|modified|early|end(?:s|ing)? (?:service )?at|until \d|not? [^.;]*\bafter (?:\d[\d:]*(?: ?[ap]\.?m)?|noon)|(?:saturday|sunday|weekend) (?:service|schedule|level))\b/iu.test(
     `${title}\n${description ?? ""}`,
   )
     ? { kind: "delay", severity: "degraded" }
