@@ -19,7 +19,11 @@ import {
   doesAlertMatchSubscription,
   incidentKeyForAlert,
 } from "~/services/notifications/AlertEvaluatorService";
-import { filterStationAlerts, getStationOverallStatus, stationRoutes } from "~/domain/stationAlerts";
+import {
+  filterStationAlerts,
+  getStationOverallStatus,
+  stationRoutes,
+} from "~/domain/stationAlerts";
 import { classifySurfaceAlert } from "~/domain/surface/surfaceAlerts";
 import { decodeGtfsRealtimeSync } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { encodeAlertEntity, encodeFeed } from "../helpers/gtfs-rt-binary";
@@ -122,14 +126,15 @@ describe("a detour onto temporary stops", () => {
     });
   const cards = (alert: ReturnType<typeof detour>) => {
     const [read] = interpretWithStaticStops(alert).alerts;
-    return railSchematic.stations.map((station) =>
-      filterStationAlerts(
-        [read!],
-        station.id,
-        station.name,
-        station.lines,
-        stationRoutes(station, railSchematic.stationIndex),
-      ).length,
+    return railSchematic.stations.map(
+      (station) =>
+        filterStationAlerts(
+          [read!],
+          station.id,
+          station.name,
+          station.lines,
+          stationRoutes(station, railSchematic.stationIndex),
+        ).length,
     );
   };
 
@@ -618,9 +623,15 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     ["Update", "Route 5 will not be running past the terminal."],
     ["Update", "Buses are not running past Sample Station."],
     ["Update", "Buses will not run past the last stop; the line is closed."],
-    ["Update", "Buses will not be running past Dec 24 because service is suspended on Main Street."],
+    [
+      "Update",
+      "Buses will not be running past Dec 24 because service is suspended on Main Street.",
+    ],
     ["Update", "Buses will not be running past the weekend, all service cancelled at Main Street."],
-    ["Update", "Buses will not be running past Oak Street stop. Route 5 will not be running tomorrow."],
+    [
+      "Update",
+      "Buses will not be running past Oak Street stop. Route 5 will not be running tomorrow.",
+    ],
   ])("still raises a loss stated beside or without a denial: %s. %s", (title, description) => {
     expect(rated(title, description)).toMatchObject({
       severity: "severe",
@@ -2752,6 +2763,90 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
   );
 
   it.each([
+    ["12/25: No Service on Christmas Day", "December 25th", "2026-12-25", "upcoming"],
+    ["1/1/27: No Service on New Years Day", "January 1st , 2027", "2027-01-01", "upcoming"],
+    ["11/26: No Service on Thanksgiving Day", "November 26", "2026-11-26", "expired"],
+    ["12/25: No Service on Christmas Day", "December 26th", undefined, "active"],
+    ["12/25: Route 1 detour", "December 25th", undefined, "active"],
+  ] as const)(
+    "reads a numeric holiday title spelled out below: %s, %s",
+    (title, spelled, day, lifecycle) => {
+      const now = Date.parse("2026-12-22T12:00:00-07:00");
+      const published = Date.parse("2026-11-17T12:00:00-07:00");
+      const snapshot = interpretSnapshot(
+        feed(
+          [
+            {
+              id: "holiday",
+              title,
+              description: `The agency will be closed on ${spelled}.`,
+              effect: "NO_SERVICE",
+              startsAt: published,
+              updatedAt: published,
+            },
+          ],
+          now,
+        ),
+        { agencyId: "sample", now, interpretation: { titleDateTimezone: "America/Denver" } },
+      );
+      expect(snapshot.alerts[0]).toMatchObject({
+        lifecycle,
+        startsAt: day ? Date.parse(`${day}T00:00:00-07:00`) : published,
+      });
+    },
+  );
+
+  it.each([
+    [
+      "Service ending early on Christmas Eve",
+      "Service ends at 8:50 p.m. on Thursday, December 24th.",
+      true,
+    ],
+    [
+      "Holiday Closure",
+      "Closed for Christmas Eve, Thursday, December 24. Regular service will resume on December 26.",
+      true,
+    ],
+    ["Holiday closures", "No service December 24, December 25 and January 1.", false],
+    ["Holiday closures", "No service December 24 and 25.", false],
+    ["Holiday closures", "No service December 24-26.", false],
+    ["Holiday closures", "No service December 24 & Christmas Day.", false],
+    ["Holiday Service Changes", "No evening service from December 24 through January 2.", false],
+    ["Holiday Detour Downtown", "Starting December 24, routes detour until further notice.", false],
+    ["Holiday Closure", "Closed December 24. Regular service will resume on January 4.", false],
+    ["Holiday Closure", "Closed December 24 and Friday.", false],
+    ["Holiday Closure", "Closed the week of December 24.", false],
+  ] as const)(
+    "takes a numeric holiday title's day only when the text names no other: %s, %s",
+    (name, description, isDated) => {
+      const now = Date.parse("2026-12-22T12:00:00-07:00");
+      const published = Date.parse("2026-12-11T12:00:00-07:00");
+      const snapshot = interpretSnapshot(
+        feed(
+          [
+            {
+              id: "holiday",
+              title: `12/24: ${name}`,
+              description,
+              effect: "UNKNOWN_EFFECT",
+              startsAt: published,
+              updatedAt: published,
+            },
+          ],
+          now,
+        ),
+        { agencyId: "sample", now, interpretation: { titleDateTimezone: "America/Denver" } },
+      );
+      expect(snapshot.alerts[0]?.startsAt).toBe(
+        isDated ? Date.parse("2026-12-24T00:00:00-07:00") : published,
+      );
+      expect(snapshot.alerts[0]?.endsAt).toBe(
+        isDated ? Date.parse("2026-12-25T00:00:00-07:00") : undefined,
+      );
+    },
+  );
+
+  it.each([
     "Oct. 17-18: Regional line service adjustments",
     "October 17-18, 2026: Regional line service adjustments",
     "17-18 oct. : Ajustements du service régional",
@@ -2935,18 +3030,21 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     ["2026-12-25T00:00:00-05:00", "active", "severe"],
     ["2026-12-25T23:54:59-05:00", "active", "severe"],
     ["2026-12-25T23:55:00-05:00", "expired", "severe"],
-  ] as const)("rates a dated no-service notice on its day alone at %s", (time, lifecycle, severity) => {
-    const snapshot = interpretHoliday(time);
-    expect(snapshot.alerts[0]).toMatchObject({
-      lifecycle,
-      severity,
-      startsAt: Date.parse("2026-12-25T00:00:00-05:00"),
-      endsAt: Date.parse("2026-12-25T23:55:00-05:00"),
-    });
-    expect(deriveLineStatuses(snapshot.alerts, ["R1"])["R1"]?.severity).toBe(
-      lifecycle === "active" ? "severe" : "normal",
-    );
-  });
+  ] as const)(
+    "rates a dated no-service notice on its day alone at %s",
+    (time, lifecycle, severity) => {
+      const snapshot = interpretHoliday(time);
+      expect(snapshot.alerts[0]).toMatchObject({
+        lifecycle,
+        severity,
+        startsAt: Date.parse("2026-12-25T00:00:00-05:00"),
+        endsAt: Date.parse("2026-12-25T23:55:00-05:00"),
+      });
+      expect(deriveLineStatuses(snapshot.alerts, ["R1"])["R1"]?.severity).toBe(
+        lifecycle === "active" ? "severe" : "normal",
+      );
+    },
+  );
 
   it.each<[string, Partial<GenericAlert>]>([
     [
@@ -2982,7 +3080,7 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
   });
 
   // The feed contract requires a start, so an absent one needs a cast.
-  const undated =(record: Omit<GenericAlert, "startsAt" | "updatedAt">) =>
+  const undated = (record: Omit<GenericAlert, "startsAt" | "updatedAt">) =>
     ({ ...record, updatedAt: NOW }) as GenericAlert;
   const interpretTitleDated = (alerts: readonly GenericAlert[]) =>
     interpretSnapshot(feed(alerts), {
