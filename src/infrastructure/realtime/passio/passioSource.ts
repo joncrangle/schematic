@@ -19,6 +19,29 @@ const BOARD_STOPS_PER_REQUEST = 200;
 const SPLIT_BOARD_MAX_REQUESTS = 8;
 /** How many of those requests one read keeps in flight. */
 const SPLIT_BOARD_CONCURRENCY = 3;
+/** A stop board lists this many rows for one stop, whatever the request asks for. */
+const BOARD_ROWS_PER_STOP = 3;
+/**
+ * The publisher refused the eighth request of a burst. A read that asks for single-route boards
+ * sends this many requests at most, its own boards and the two listings included.
+ */
+const ROUTE_BOARD_READ_REQUESTS = 6;
+/** Uncached single-route boards sent to one host within the window, by every read together. */
+const ROUTE_BOARD_BURST = 3;
+const ROUTE_BOARD_BURST_MS = 10_000;
+/** The publisher refuses bursts, so single-route boards are left alone this long after a failure. */
+const ROUTE_BOARD_BACKOFF_MS = 5 * 60_000;
+/** A single-route board is reused this long, which halves what a busy hub asks for. */
+const ROUTE_BOARD_INTERVAL_SECONDS = 60;
+/** Distinct single-route boards one agency asks for in that time, however many cards want them. */
+const ROUTE_BOARD_BUDGET = 12;
+/** A route's row this close to a listed one repeats it under another trip id. */
+const SAME_CALL_SECONDS = 120;
+/** Which reads' rows are added after which: a later rank only fills what the earlier ones lack. */
+const PLAIN_BOARD = 0;
+const ROUTE_FIRST_CALL_BOARD = 1;
+const ROUTE_BOARD = 2;
+const FIRST_CALL_BOARD = 3;
 const identity = Schema.Union([Schema.String, Schema.Number]);
 /** A field some rows don't need arrives as null on some tenants. */
 const optionalIdentity = Schema.optional(Schema.NullOr(identity));
@@ -47,6 +70,38 @@ const isNoVehicles = Schema.is(
 type EtaRow = typeof etaRowSchema.Type;
 /** A refused or unreadable board is left alone for one poll, so callers don't retry into a throttle. */
 const refusedBoards = new WeakMap<BoardFeed, number>();
+/** A failed single-route read pauses those reads alone, so it cannot cost the boards themselves. */
+const refusedRouteBoards = new WeakMap<BoardFeed, number>();
+/** When each single-route board was last asked for. */
+const routeBoardsSent = new WeakMap<BoardFeed, Map<string, number>>();
+/** When each uncached single-route board went to a host; the publisher counts them together. */
+const routeBoardBursts = new Map<string, number[]>();
+/** A board asked for within its cache time is free; a new one must fit both budgets. */
+function routeBoardCost(
+  feed: BoardFeed,
+  key: string,
+  now: number,
+  mayAsk: boolean,
+): "cached" | "new" | "over" {
+  const sent = routeBoardsSent.get(feed) ?? new Map<string, number>();
+  routeBoardsSent.set(feed, sent);
+  for (const [other, at] of sent)
+    if (now - at >= ROUTE_BOARD_INTERVAL_SECONDS * 1000 || now < at) sent.delete(other);
+  if (sent.has(key)) return "cached";
+  const host = new URL(feed.url).host;
+  const burst = (routeBoardBursts.get(host) ?? []).filter(
+    (at) => now - at < ROUTE_BOARD_BURST_MS && now >= at,
+  );
+  if (!mayAsk || sent.size >= ROUTE_BOARD_BUDGET || burst.length >= ROUTE_BOARD_BURST)
+    return "over";
+  sent.set(key, now);
+  routeBoardBursts.set(host, [...burst, now]);
+  return "new";
+}
+/** The route filter takes one of a route's pattern ids, which only this listing gives. */
+const routeListSchema = Schema.Array(
+  Schema.Struct({ myid: identity, groupId: optionalIdentity, outdated: optionalIdentity }),
+);
 function staleRow(row: EtaRow, timeZone: string, now: number): boolean {
   const updated = parseWallClock(row.created, timeZone);
   return (
@@ -128,12 +183,88 @@ type BusTimes = Map<number, number[]>;
 interface BoardCall {
   readonly arrival: ArrivalPrediction;
   readonly wanted: boolean;
-  readonly firstCall: boolean;
+  readonly rank: number;
   /** The same stop, bus and pattern position, whichever read listed it. */
   readonly call: string;
   readonly bus: string;
   readonly position: number;
   readonly time: number;
+}
+/** Static route ids of every listed pattern; a tenant without route groups names it by pattern. */
+async function listedPatterns(
+  feed: BoardFeed,
+  options: VendorOptions,
+): Promise<{ toRoute: Map<string, string>; toPattern: Map<string, string> }> {
+  const body = await readVendorDocument(options, `${feed.url}?getRoutes=1&deviceId=0`, {
+    form: new URLSearchParams({
+      json: JSON.stringify({ systemSelected0: feed.userId, amount: 1 }),
+    }).toString(),
+    interval: 3600,
+  });
+  const listed =
+    body instanceof Object && !Array.isArray(body) ? (body as { all?: unknown }).all : body;
+  const toRoute = new Map<string, string>();
+  const toPattern = new Map<string, string>();
+  // A retired pattern is listed too, so a current one of the same route is preferred.
+  for (const route of [...Schema.decodeUnknownSync(routeListSchema)(listed)].sort(
+    (a, b) => Number(a.outdated ?? 0) - Number(b.outdated ?? 0),
+  )) {
+    const routeId = String(route.groupId ?? route.myid);
+    toRoute.set(String(route.myid), routeId);
+    if (!toPattern.has(routeId)) toPattern.set(routeId, String(route.myid));
+  }
+  return { toRoute, toPattern };
+}
+/** Patterns a bus is on now. A route with no bus has no live departure worth a request. */
+async function runningPatterns(feed: BoardFeed, options: VendorOptions): Promise<string[]> {
+  const { buses } = Schema.decodeUnknownSync(fleetSchema)(
+    await readVendorDocument(options, `${feed.url}?getBuses=1&deviceId=0`, {
+      form: new URLSearchParams({
+        json: JSON.stringify({ s0: Number(feed.userId), sA: 1 }),
+      }).toString(),
+      interval: feed.pollIntervalSeconds ?? 30,
+    }),
+  );
+  return Object.values(buses)
+    .flat()
+    .flatMap((bus) =>
+      bus instanceof Object && "routeId" in bus
+        ? [String((bus as { routeId: unknown }).routeId)]
+        : [],
+    );
+}
+/**
+ * A route's board adds only the calls the boards themselves lack, so what they list never changes.
+ * One trip calls once at a position, however the two reads estimate it.
+ */
+function mergeCalls(calls: readonly BoardCall[]): BoardCall[] {
+  // The two reads can sign one call with different trip ids, so the first-call read replaces it.
+  const firstCallRead = new Set(
+    calls.filter((row) => row.rank === FIRST_CALL_BOARD).map((row) => row.call),
+  );
+  const listed = new Map<string, BoardCall[]>();
+  const kept = new Set<BoardCall>();
+  const keep = (row: BoardCall) => {
+    kept.add(row);
+    listed.set(row.call, [...(listed.get(row.call) ?? []), row]);
+  };
+  for (const row of calls)
+    if (row.rank === FIRST_CALL_BOARD || (row.rank === PLAIN_BOARD && !firstCallRead.has(row.call)))
+      keep(row);
+  for (const rank of [ROUTE_FIRST_CALL_BOARD, ROUTE_BOARD])
+    for (const row of calls) {
+      if (row.rank !== rank) continue;
+      const repeated = listed
+        .get(row.call)
+        ?.some(
+          (other) =>
+            other.rank !== row.rank &&
+            (other.arrival.tripId === row.arrival.tripId ||
+              Math.abs(other.time - row.time) <= SAME_CALL_SECONDS),
+        );
+      if (!repeated) keep(row);
+    }
+  return calls.filter((row) => kept.has(row));
 }
 /** Fills requests in order, keeping each group's stops in one request where they fit. */
 function packStops(groups: readonly (readonly string[])[], size: number): string[][] {
@@ -162,6 +293,8 @@ export async function fetchPassioBoardArrivals(
       readonly requestStopIds?: ReadonlySet<string>;
       /** Each card's stops, which a split board keeps together so a card needs one request. */
       readonly stationStopIds?: readonly (readonly string[])[];
+      /** The routes that can call at each stop; a stop left out may be served by any route. */
+      readonly routesByStop?: ReadonlyMap<string, ReadonlySet<string>>;
     },
 ): Promise<{ arrivals: ArrivalPrediction[]; partial: boolean }> {
   const wanted = options.stopIds ?? new Set<string>();
@@ -187,7 +320,11 @@ export async function fetchPassioBoardArrivals(
     chunks = cut(size);
   }
   const holdingWanted = chunks.filter(holdsWanted);
-  const read = (stops: string[], firstCalls: boolean) => ({ stops, firstCalls });
+  const read = (stops: string[], firstCalls: boolean, pattern?: string) => ({
+    stops,
+    firstCalls,
+    pattern,
+  });
   // A stack shows only beside its neighbour's row, which can sit in a chunk no card asked for.
   // Those chunks come last, so a refusal there cannot cost the cards their own board.
   const neighbours =
@@ -204,6 +341,16 @@ export async function fetchPassioBoardArrivals(
   const interval = (feed.pollIntervalSeconds ?? 30) * 1000;
   const clock = options.now ?? Date.now;
   const callsByRead = new Map<(typeof reads)[number], BoardCall[]>();
+  /** Wanted stops whose board came back full, so it may have left a departure out. */
+  const fullStops = new Set<string>();
+  const routePaused = () => {
+    const refusedAt = refusedRouteBoards.get(feed);
+    return (
+      refusedAt !== undefined &&
+      clock() >= refusedAt &&
+      clock() - refusedAt < ROUTE_BOARD_BACKOFF_MS
+    );
+  };
   let reached = 0,
     boardsRead = 0,
     incomplete = selected.length < reads.length,
@@ -213,7 +360,8 @@ export async function fetchPassioBoardArrivals(
     return refusedAt !== undefined && clock() >= refusedAt && clock() - refusedAt < interval;
   };
   const readBoard = async (selectedRead: (typeof reads)[number]) => {
-    const { stops, firstCalls } = selectedRead;
+    const { stops, firstCalls, pattern } = selectedRead;
+    const full: string[] = [];
     const calls: BoardCall[] = [];
     callsByRead.set(selectedRead, calls);
     let document: Readonly<Record<string, unknown>>;
@@ -226,14 +374,23 @@ export async function fetchPassioBoardArrivals(
         userId: feed.userId,
         // Asking for pattern position 1 lists departures where the plain board omits them.
         ...(firstCalls ? { position: "1" } : {}),
+        // Position 0 filters nothing, but without it a route's board can answer in another shape.
+        ...(pattern ? { routeId: pattern, position: firstCalls ? "1" : "0" } : {}),
       }))
         url.searchParams.set(key, value);
-      const body = await readVendorDocument(options, url.href, { interval: interval / 1000 });
+      const body = await readVendorDocument(options, url.href, {
+        interval: pattern ? ROUTE_BOARD_INTERVAL_SECONDS : interval / 1000,
+      });
       document = Schema.decodeUnknownSync(boardSchema)(body).ETAs;
     } catch (error) {
+      if (pattern) {
+        incomplete = true;
+        refusedRouteBoards.set(feed, clock());
+        return full;
+      }
       cause = error;
       refusedBoards.set(feed, clock());
-      return;
+      return full;
     }
     const now = clock();
     const requested = new Set(stops);
@@ -243,7 +400,11 @@ export async function fetchPassioBoardArrivals(
       // A network with no vehicles answers with a placeholder under a stop id nobody asks for.
       if (!requested.has(stopId)) continue;
       const asksFor = wanted.has(stopId);
-      for (const value of Array.isArray(listed) ? listed : [listed]) {
+      const values = Array.isArray(listed) ? listed : [listed];
+      if (asksFor && values.length >= BOARD_ROWS_PER_STOP) full.push(stopId);
+      for (const value of values) {
+        // A route's board with nothing live answers with untimed-position predictions, not calls.
+        if (pattern && value instanceof Object && Object.hasOwn(value, "solidEta")) continue;
         if (asksFor) rows++;
         try {
           const row = decodeEtaRow(value);
@@ -279,7 +440,13 @@ export async function fetchPassioBoardArrivals(
             // The board signs some trip ids negative; the trip itself is the static one.
             arrival: { ...arrival, tripId: arrival.tripId.replace(/^-/, "") },
             wanted: asksFor,
-            firstCall: firstCalls,
+            rank: pattern
+              ? firstCalls
+                ? ROUTE_FIRST_CALL_BOARD
+                : ROUTE_BOARD
+              : firstCalls
+                ? FIRST_CALL_BOARD
+                : PLAIN_BOARD,
             call: `${stopId}|${bus}|${position}`,
             bus,
             position,
@@ -294,13 +461,101 @@ export async function fetchPassioBoardArrivals(
     }
     if (malformed > 0) incomplete = true;
     // A response with nothing legible for these stops is no read at all.
-    if (rows === 0 || malformed < rows) {
+    if (!pattern && (rows === 0 || malformed < rows)) {
       reached++;
       if (!firstCalls) boardsRead++;
     }
+    if (!pattern) for (const stopId of full) fullStops.add(stopId);
+    return full;
+  };
+  /** A full board is asked for again one route at a time, which shows each route's own rows. */
+  const readRouteBoards = async (): Promise<(typeof reads)[number][]> => {
+    const stopsByRoute = new Map<string, string[]>();
+    for (const stopId of [...fullStops].sort()) {
+      const serving = [...(options.routesByStop?.get(stopId) ?? options.routeIds ?? [])].filter(
+        (routeId) => !options.routeIds?.size || options.routeIds.has(routeId),
+      );
+      // One route's board is the board already read.
+      if (serving.length < 2) continue;
+      for (const routeId of serving)
+        stopsByRoute.set(routeId, [...(stopsByRoute.get(routeId) ?? []), stopId]);
+    }
+    if (stopsByRoute.size === 0) return [];
+    // The route and bus listings are the two requests ahead of the route boards.
+    let budget = Math.floor(options.maxSubrequests ?? 40) - selected.length - 2;
+    let uncached = ROUTE_BOARD_READ_REQUESTS - selected.length - 2;
+    if (refused() || routePaused() || budget < 0) {
+      incomplete = true;
+      return [];
+    }
+    let listing: Awaited<ReturnType<typeof listedPatterns>>;
+    let running: Set<string>;
+    try {
+      listing = await listedPatterns(feed, options);
+      running = new Set(
+        (await runningPatterns(feed, options)).map(
+          (pattern) => listing.toRoute.get(pattern) ?? pattern,
+        ),
+      );
+    } catch {
+      incomplete = true;
+      refusedRouteBoards.set(feed, clock());
+      return [];
+    }
+    // A board can also name a route no bus reports yet.
+    for (const calls of callsByRead.values())
+      for (const row of calls) running.add(row.arrival.routeId);
+    const sent: (typeof reads)[number][] = [];
+    const queue: (typeof reads)[number][] = [];
+    // A route with no row at a full stop is the missing departure, then those listing fewest.
+    const listedCalls = new Map<string, Set<string>>();
+    for (const row of [...callsByRead.values()].flat()) {
+      const at = `${row.arrival.stopId}|${row.arrival.routeId}`;
+      listedCalls.set(at, (listedCalls.get(at) ?? new Set()).add(row.call));
+    }
+    const rowsAt = (routeId: string, stops: readonly string[]) =>
+      stops.map((stopId) => listedCalls.get(`${stopId}|${routeId}`)?.size ?? 0);
+    const fewest = ([a, atA]: [string, string[]], [b, atB]: [string, string[]]) => {
+      const [first, second] = [rowsAt(a, atA), rowsAt(b, atB)];
+      const total = (rows: number[]) => rows.reduce((sum, n) => sum + n, 0);
+      return (
+        Math.min(...first) - Math.min(...second) ||
+        total(first) - total(second) ||
+        a.localeCompare(b)
+      );
+    };
+    for (const [routeId, stops] of [...stopsByRoute].sort(fewest)) {
+      const pattern = listing.toPattern.get(routeId);
+      if (!pattern || !running.has(routeId)) continue;
+      for (let start = 0; start < stops.length; start += size)
+        queue.push(read(stops.slice(start, start + size), false, pattern));
+    }
+    // One at a time: these are the requests that add up to a burst.
+    while (queue.length > 0 && budget > 0 && !refused() && !routePaused()) {
+      const next = queue.shift()!;
+      const key = JSON.stringify(next);
+      // Boards left for a later read, which finds these ones cached and asks for those.
+      const cost = routeBoardCost(feed, key, clock(), uncached > 0);
+      if (cost === "over") {
+        incomplete = true;
+        continue;
+      }
+      if (cost === "new") uncached--;
+      budget--;
+      sent.push(next);
+      const full = await readBoard(next);
+      // A route's own board can fill with arrivals and still leave a waiting departure out.
+      if (feed.readFirstCalls && !next.firstCalls && full.length > 0)
+        queue.push(read(full, true, next.pattern));
+    }
+    if (queue.length > 0) incomplete = true;
+    return sent;
   };
   const concurrency = feed.stopsPerRequest ? SPLIT_BOARD_CONCURRENCY : 1;
-  for (const phase of phases) {
+  let routeReads: (typeof reads)[number][] = [];
+  for (const [index, phase] of phases.entries()) {
+    // Full boards are known once the cards' own reads are in; neighbours come after.
+    if (index === 2 && boardsRead > 0) routeReads = await readRouteBoards();
     const queue = phase.filter((candidate) => selected.includes(candidate));
     // A refusal stops every read not yet sent.
     const work = async () => {
@@ -309,12 +564,12 @@ export async function fetchPassioBoardArrivals(
     await Promise.all(Array.from({ length: Math.min(concurrency, queue.length) }, work));
   }
   // Reads can finish in any order; the rows keep the order they were asked in.
-  const calls = selected.flatMap((selectedRead) => callsByRead.get(selectedRead) ?? []);
+  const calls = [...selected, ...routeReads].flatMap(
+    (selectedRead) => callsByRead.get(selectedRead) ?? [],
+  );
   if (holdingWanted.length > 0 && boardsRead === 0)
     throw new Error("Passio departure boards unavailable", { cause });
-  // The two reads can sign one call with different trip ids, so the first-call read replaces it.
-  const firstCallRead = new Set(calls.filter((row) => row.firstCall).map((row) => row.call));
-  const kept = calls.filter((row) => row.firstCall || !firstCallRead.has(row.call));
+  const kept = mergeCalls(calls);
   const times = new Map<string, BusTimes>();
   for (const row of kept) {
     if (!Number.isInteger(row.position)) continue;

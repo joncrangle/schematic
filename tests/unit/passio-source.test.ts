@@ -374,6 +374,134 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
     expect(read.arrivals.map((call) => [call.tripId, call.routeId])).toEqual([["a", "10"]]);
   });
 
+  describe("a board too full to list every departure", () => {
+    const twoRoutes = {
+      ...schematic,
+      stationIndex: schematic.stationIndex.map((entry) => ({
+        ...entry,
+        departureRouteIds: ["10", "20"],
+      })),
+    };
+    const call = (tripId: string, busId: number, routeGroupId: string, minutes: number) =>
+      boardRow(tripId, depot, minutes, {
+        busId,
+        routeGroupId,
+        ...at(depot, 1),
+      });
+    // Three rows of route 10 fill the depot's board; route 20's bus is left out.
+    const listed = [call("a", 1, "10", 2), call("b", 2, "10", 4), call("c", 3, "10", 6)];
+    const hub =
+      (routeBoards: Record<string, unknown>, running = ["pattern-10", "pattern-20"]) =>
+      (query: URLSearchParams) => {
+        if (query.has("getRoutes"))
+          return [
+            { myid: "pattern-10", groupId: "10" },
+            { myid: "pattern-20", groupId: "20" },
+          ];
+        if (query.has("getBuses")) return { buses: { a: running.map((routeId) => ({ routeId })) } };
+        const route = query.get("routeId");
+        return route ? routeBoards[route] : { ETAs: { [depot]: listed } };
+      };
+    const card = async (board: unknown) => {
+      const { provider, fetch, boardRequests } = setup(board, {}, twoRoutes);
+      const source = provider.createStationsSource!({ fetch, now: () => now });
+      const read = () =>
+        Effect.runPromise(source.fetchByIds({ stationIds: ["loop-depot"] })).then(
+          ([station]) => station!,
+        );
+      const routesAsked = () =>
+        boardRequests().flatMap((url) => url.searchParams.get("routeId") ?? []);
+      return { read, routesAsked };
+    };
+
+    it("lists what each route's own board adds, never one call twice", async () => {
+      const { read } = await card(
+        hub({
+          "pattern-10": {
+            ETAs: {
+              [depot]: [
+                // The same calls, under a re-signed trip id and a re-estimated time.
+                call("other-id", 1, "10", 3),
+                call("b", 2, "10", 9),
+                call("c", 3, "10", 6),
+              ],
+            },
+          },
+          "pattern-20": { ETAs: { [depot]: [call("d", 4, "20", 5)] } },
+        }),
+      );
+      expect(times(await read())).toEqual(
+        [2, 4, 5, 6].map((minutes) => now + minutes * 60000).sort(),
+      );
+    });
+
+    it("asks for missing routes first, three a read, and the rest once those are cached", async () => {
+      const routes = Array.from({ length: 9 }, (_, i) => String(20 + i));
+      const many = {
+        ...schematic,
+        stationIndex: schematic.stationIndex.map((entry) => ({
+          ...entry,
+          departureRouteIds: ["10", ...routes],
+        })),
+      };
+      const asked: string[] = [];
+      let clock = now;
+      const { provider, fetch } = setup(
+        (query: URLSearchParams) => {
+          if (query.has("getRoutes"))
+            return ["10", ...routes].map((id) => ({ myid: `pattern-${id}`, groupId: id }));
+          if (query.has("getBuses"))
+            return { buses: { a: ["10", ...routes].map((id) => ({ routeId: `pattern-${id}` })) } };
+          const route = query.get("routeId");
+          if (!route) return { ETAs: { [depot]: listed } };
+          asked.push(route.replace("pattern-", ""));
+          return { ETAs: { [depot]: [] } };
+        },
+        {},
+        many,
+      );
+      const source = provider.createRealtimeSource!({ fetch, now: () => clock });
+      const manyRoutes = {
+        ...topology,
+        routes: ["10", ...routes].map((routeId) => ({ ...topology.routes[0]!, routeId })),
+      };
+      const readAll = () =>
+        Effect.runPromise(source.fetchRealtime(manyRoutes, { stopIds: new Set([depot]) }));
+      expect((await readAll()).partial).toBe(true);
+      expect(asked).toEqual(routes.slice(0, 3));
+      clock += 30_000;
+      await readAll();
+      // The first three are cached, so the next three are asked for.
+      expect(asked.slice(3)).toEqual(routes.slice(3, 6));
+      // Another card's read this soon would add to the same burst.
+      await readAll();
+      expect(asked).toHaveLength(6);
+    });
+
+    it("asks only for routes a bus is on", async () => {
+      const { read, routesAsked } = await card(
+        hub({ "pattern-10": { ETAs: { [depot]: listed } } }, ["pattern-10"]),
+      );
+      await read();
+      expect(routesAsked()).toEqual(["pattern-10"]);
+    });
+
+    it("keeps the board's departures and stops asking when a route board is refused", async () => {
+      const { read, routesAsked } = await card(
+        hub({ "pattern-20": new Response("<html>Forbidden</html>", { status: 403 }) }),
+      );
+      const station = await read();
+      expect(times(station)).toHaveLength(3);
+      expect(routesAsked()).toEqual(["pattern-20"]);
+    });
+
+    it("asks nothing more for a board with room to spare", async () => {
+      const { read, routesAsked } = await card({ ETAs: { [depot]: listed.slice(0, 2) } });
+      expect(times(await read())).toHaveLength(2);
+      expect(routesAsked()).toEqual([]);
+    });
+  });
+
   describe("a board split into small requests", () => {
     const stopsAsked = (urls: readonly URL[]) =>
       urls.map((url) => url.searchParams.get("stopIds")!.split(","));
