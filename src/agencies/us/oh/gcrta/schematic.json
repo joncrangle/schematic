@@ -1,0 +1,2326 @@
+{
+  "viewBoxWidth": 4420,
+  "viewBoxHeight": 1800,
+  "lines": [
+    {
+      "id": "55",
+      "name": "55 Clifton",
+      "color": "#00796B",
+      "points": [
+        {
+          "x": 250,
+          "y": 1170
+        },
+        {
+          "x": 520,
+          "y": 900
+        },
+        {
+          "x": 520,
+          "y": 500
+        },
+        {
+          "x": 720,
+          "y": 300
+        },
+        {
+          "x": 1660,
+          "y": 300
+        },
+        {
+          "x": 1748,
+          "y": 388
+        },
+        {
+          "x": 1888,
+          "y": 388
+        },
+        {
+          "x": 2000,
+          "y": 500
+        },
+        {
+          "x": 2260,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "name": "22 Lorain",
+      "color": "#B0236E",
+      "points": [
+        {
+          "x": 520,
+          "y": 900
+        },
+        {
+          "x": 640,
+          "y": 1020
+        },
+        {
+          "x": 1120,
+          "y": 1020
+        },
+        {
+          "x": 1408,
+          "y": 732
+        },
+        {
+          "x": 1614,
+          "y": 732
+        },
+        {
+          "x": 1614,
+          "y": 600
+        },
+        {
+          "x": 1814,
+          "y": 400
+        },
+        {
+          "x": 1920,
+          "y": 400
+        },
+        {
+          "x": 2020,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "51",
+      "name": "51 MetroHealth Line",
+      "color": "#19226D",
+      "points": [
+        {
+          "x": 1610,
+          "y": 1640
+        },
+        {
+          "x": 1406,
+          "y": 1640
+        },
+        {
+          "x": 1326,
+          "y": 1560
+        },
+        {
+          "x": 1326,
+          "y": 1400
+        },
+        {
+          "x": 1626,
+          "y": 1100
+        },
+        {
+          "x": 1626,
+          "y": 604
+        },
+        {
+          "x": 1818,
+          "y": 412
+        },
+        {
+          "x": 1924,
+          "y": 412
+        },
+        {
+          "x": 2028,
+          "y": 308
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "HealthLine",
+      "color": "#8A8F94",
+      "points": [
+        {
+          "x": 1900,
+          "y": 400
+        },
+        {
+          "x": 2780,
+          "y": 400
+        },
+        {
+          "x": 2940,
+          "y": 240
+        },
+        {
+          "x": 3100,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "67",
+      "name": "Blue Line",
+      "color": "#15BEF0",
+      "points": [
+        {
+          "x": 1900,
+          "y": 624
+        },
+        {
+          "x": 1972,
+          "y": 624
+        },
+        {
+          "x": 2340,
+          "y": 992
+        },
+        {
+          "x": 2880,
+          "y": 992
+        },
+        {
+          "x": 3348,
+          "y": 1460
+        },
+        {
+          "x": 3970,
+          "y": 1460
+        }
+      ]
+    },
+    {
+      "id": "68",
+      "name": "Green Line",
+      "color": "#8FB73E",
+      "points": [
+        {
+          "x": 1900,
+          "y": 612
+        },
+        {
+          "x": 1976,
+          "y": 612
+        },
+        {
+          "x": 2344,
+          "y": 980
+        },
+        {
+          "x": 4140,
+          "y": 980
+        }
+      ]
+    },
+    {
+      "id": "66",
+      "name": "Red Line",
+      "color": "#D7182A",
+      "points": [
+        {
+          "x": 520,
+          "y": 1320
+        },
+        {
+          "x": 1120,
+          "y": 720
+        },
+        {
+          "x": 1700,
+          "y": 720
+        },
+        {
+          "x": 1820,
+          "y": 600
+        },
+        {
+          "x": 1980,
+          "y": 600
+        },
+        {
+          "x": 2240,
+          "y": 860
+        },
+        {
+          "x": 2480,
+          "y": 860
+        },
+        {
+          "x": 3100,
+          "y": 240
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "airport",
+      "name": "Airport",
+      "x": 520,
+      "y": 1320,
+      "lines": ["66"],
+      "label": {
+        "x": 498,
+        "y": 1340,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "brookpark",
+      "name": "Brookpark",
+      "x": 620,
+      "y": 1220,
+      "lines": ["66"],
+      "label": {
+        "x": 598,
+        "y": 1208,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "puritas-w-150",
+      "name": "Puritas–W 150th",
+      "x": 720,
+      "y": 1120,
+      "lines": ["66"],
+      "label": {
+        "x": 698,
+        "y": 1108,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "north-olmsted-industrial-parkway",
+      "name": "North Olmsted–Industrial Pkwy",
+      "x": 250,
+      "y": 1170,
+      "lines": ["55"],
+      "label": {
+        "x": 250,
+        "y": 1210,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "great-northern",
+      "name": "Great Northern Mall",
+      "x": 340,
+      "y": 1080,
+      "lines": ["55"],
+      "label": {
+        "x": 318,
+        "y": 1068,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lorain-clague",
+      "name": "Lorain & Clague",
+      "x": 430,
+      "y": 990,
+      "lines": ["55"],
+      "label": {
+        "x": 408,
+        "y": 978,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "westgate",
+      "name": "Westgate Transit Center",
+      "x": 520,
+      "y": 900,
+      "lines": ["55", "22"],
+      "label": {
+        "x": 546,
+        "y": 904,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rocky-river",
+      "name": "Rocky River–Detroit & Linda",
+      "x": 520,
+      "y": 680,
+      "lines": ["55"],
+      "label": {
+        "x": 546,
+        "y": 684,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "clifton-granger",
+      "name": "Clifton & Granger",
+      "x": 780,
+      "y": 300,
+      "lines": ["55"],
+      "label": {
+        "x": 780,
+        "y": 272,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "clifton-belle",
+      "name": "Clifton & Belle",
+      "x": 920,
+      "y": 300,
+      "lines": ["55"],
+      "label": {
+        "x": 920,
+        "y": 338,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "clifton-w-117",
+      "name": "Clifton & W 117th",
+      "x": 1060,
+      "y": 300,
+      "lines": ["55"],
+      "label": {
+        "x": 1060,
+        "y": 272,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "clifton-west-blvd",
+      "name": "Clifton & West Blvd",
+      "x": 1200,
+      "y": 300,
+      "lines": ["55"],
+      "label": {
+        "x": 1200,
+        "y": 338,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lorain-wooster",
+      "name": "Lorain & Wooster",
+      "x": 640,
+      "y": 1020,
+      "lines": ["22"],
+      "label": {
+        "x": 640,
+        "y": 1058,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "west-park",
+      "name": "West Park",
+      "x": 820,
+      "y": 1020,
+      "lines": ["66", "22"],
+      "label": {
+        "x": 804,
+        "y": 994,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lorain-w-117",
+      "name": "Lorain & W 117th",
+      "x": 1020,
+      "y": 1020,
+      "lines": ["22"],
+      "label": {
+        "x": 1020,
+        "y": 1058,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "triskett",
+      "name": "Triskett",
+      "x": 920,
+      "y": 920,
+      "lines": ["66"],
+      "label": {
+        "x": 898,
+        "y": 908,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "w-117-madison",
+      "name": "W 117th–Madison",
+      "x": 1020,
+      "y": 820,
+      "lines": ["66"],
+      "label": {
+        "x": 998,
+        "y": 808,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "west-blvd-cudell",
+      "name": "West Blvd–Cudell",
+      "x": 1220,
+      "y": 720,
+      "lines": ["66"],
+      "label": {
+        "x": 1220,
+        "y": 692,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "w-65-lorain",
+      "name": "W 65th–Lorain",
+      "x": 1460,
+      "y": 726,
+      "lines": ["66", "22"],
+      "label": {
+        "x": 1460,
+        "y": 692,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "w-25-ohio-city",
+      "name": "W 25th–Ohio City",
+      "x": 1620,
+      "y": 726,
+      "lines": ["66", "22", "51"],
+      "label": {
+        "x": 1648,
+        "y": 752,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "metrohealth",
+      "name": "MetroHealth",
+      "x": 1626,
+      "y": 880,
+      "lines": ["51"],
+      "label": {
+        "x": 1652,
+        "y": 884,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pearl-broadview",
+      "name": "Pearl & Broadview",
+      "x": 1626,
+      "y": 1080,
+      "lines": ["51"],
+      "label": {
+        "x": 1652,
+        "y": 1084,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pearl-brookpark",
+      "name": "Pearl & Brookpark",
+      "x": 1526,
+      "y": 1200,
+      "lines": ["51"],
+      "label": {
+        "x": 1552,
+        "y": 1204,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pearl-snow",
+      "name": "Pearl & Snow",
+      "x": 1426,
+      "y": 1300,
+      "lines": ["51"],
+      "label": {
+        "x": 1452,
+        "y": 1304,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pearl-stumph",
+      "name": "Pearl & Stumph",
+      "x": 1326,
+      "y": 1440,
+      "lines": ["51"],
+      "label": {
+        "x": 1352,
+        "y": 1444,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tri-c-west",
+      "name": "Tri-C West",
+      "x": 1460,
+      "y": 1640,
+      "lines": ["51"],
+      "label": {
+        "x": 1460,
+        "y": 1612,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "parma-transit-center",
+      "name": "Parma Transit Center",
+      "x": 1610,
+      "y": 1640,
+      "lines": ["51"],
+      "label": {
+        "x": 1636,
+        "y": 1644,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "public-square",
+      "name": "Public Square",
+      "x": 1900,
+      "y": 400,
+      "lines": ["55", "22", "51", "6"],
+      "label": {
+        "x": 1886,
+        "y": 364,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rockwell-e-3",
+      "name": "Rockwell & E 3rd",
+      "x": 2024,
+      "y": 304,
+      "lines": ["22", "51"],
+      "label": {
+        "x": 2050,
+        "y": 308,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tower-city",
+      "name": "Tower City",
+      "x": 1900,
+      "y": 612,
+      "lines": ["66", "67", "68"],
+      "label": {
+        "x": 1900,
+        "y": 576,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "stephanie-tubbs-jones",
+      "name": "Stephanie Tubbs Jones Transit Center",
+      "x": 2260,
+      "y": 500,
+      "lines": ["55"],
+      "label": {
+        "x": 2286,
+        "y": 504,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "euclid-e-9",
+      "name": "E 9th",
+      "x": 2030,
+      "y": 400,
+      "lines": ["6"],
+      "label": {
+        "x": 2030,
+        "y": 438,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "playhouse-square",
+      "name": "Playhouse Square–E 14th",
+      "x": 2140,
+      "y": 400,
+      "lines": ["6"],
+      "label": {
+        "x": 2140,
+        "y": 372,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "euclid-e-19",
+      "name": "E 19th",
+      "x": 2250,
+      "y": 400,
+      "lines": ["6"],
+      "label": {
+        "x": 2250,
+        "y": 438,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "euclid-e-36",
+      "name": "E 36th",
+      "x": 2360,
+      "y": 400,
+      "lines": ["6"],
+      "label": {
+        "x": 2360,
+        "y": 372,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "euclid-e-59",
+      "name": "E 59th",
+      "x": 2470,
+      "y": 400,
+      "lines": ["6"],
+      "label": {
+        "x": 2470,
+        "y": 438,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "euclid-e-79",
+      "name": "E 79th",
+      "x": 2580,
+      "y": 400,
+      "lines": ["6"],
+      "label": {
+        "x": 2580,
+        "y": 372,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cleveland-clinic",
+      "name": "Cleveland Clinic–E 93rd",
+      "x": 2690,
+      "y": 400,
+      "lines": ["6"],
+      "label": {
+        "x": 2690,
+        "y": 438,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "euclid-adelbert",
+      "name": "Euclid & Adelbert",
+      "x": 2840,
+      "y": 340,
+      "lines": ["6"],
+      "label": {
+        "x": 2818,
+        "y": 328,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "euclid-cornell",
+      "name": "Euclid & Cornell",
+      "x": 2910,
+      "y": 270,
+      "lines": ["6"],
+      "label": {
+        "x": 2888,
+        "y": 258,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "tri-c-e-34",
+      "name": "Tri-C–E 34th",
+      "x": 2100,
+      "y": 736,
+      "lines": ["66", "67", "68"],
+      "label": {
+        "x": 2128,
+        "y": 730,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "e-55",
+      "name": "E 55th",
+      "x": 2220,
+      "y": 856,
+      "lines": ["66", "67", "68"],
+      "label": {
+        "x": 2192,
+        "y": 878,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "e-79-grand",
+      "name": "E 79th–Grand",
+      "x": 2400,
+      "y": 860,
+      "lines": ["66"],
+      "label": {
+        "x": 2400,
+        "y": 832,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "e-105-quincy",
+      "name": "E 105th–Quincy",
+      "x": 2620,
+      "y": 720,
+      "lines": ["66"],
+      "label": {
+        "x": 2642,
+        "y": 740,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cedar-university",
+      "name": "Cedar–University",
+      "x": 2740,
+      "y": 600,
+      "lines": ["66"],
+      "label": {
+        "x": 2762,
+        "y": 620,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "little-italy",
+      "name": "Little Italy–University Circle",
+      "x": 2860,
+      "y": 480,
+      "lines": ["66"],
+      "label": {
+        "x": 2882,
+        "y": 500,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "superior",
+      "name": "Superior",
+      "x": 2980,
+      "y": 360,
+      "lines": ["66"],
+      "label": {
+        "x": 3002,
+        "y": 380,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "stokes-windermere",
+      "name": "Stokes–Windermere",
+      "x": 3100,
+      "y": 240,
+      "lines": ["66", "6"],
+      "label": {
+        "x": 3126,
+        "y": 244,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "e-79-hillside",
+      "name": "E 79th–Hillside",
+      "x": 2460,
+      "y": 986,
+      "lines": ["67", "68"],
+      "label": {
+        "x": 2460,
+        "y": 1026,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "woodhill",
+      "name": "Woodhill",
+      "x": 2580,
+      "y": 986,
+      "lines": ["67", "68"],
+      "label": {
+        "x": 2580,
+        "y": 954,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "e-116",
+      "name": "E 116th",
+      "x": 2700,
+      "y": 986,
+      "lines": ["67", "68"],
+      "label": {
+        "x": 2700,
+        "y": 1026,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "shaker-square",
+      "name": "Shaker Square",
+      "x": 2820,
+      "y": 986,
+      "lines": ["67", "68"],
+      "label": {
+        "x": 2820,
+        "y": 954,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "drexmore",
+      "name": "Drexmore",
+      "x": 2960,
+      "y": 1072,
+      "lines": ["67"],
+      "label": {
+        "x": 2982,
+        "y": 1060,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "south-woodland",
+      "name": "South Woodland",
+      "x": 3040,
+      "y": 1152,
+      "lines": ["67"],
+      "label": {
+        "x": 3062,
+        "y": 1140,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "van-aken-southington",
+      "name": "Van Aken & Southington",
+      "x": 3120,
+      "y": 1232,
+      "lines": ["67"],
+      "label": {
+        "x": 3142,
+        "y": 1220,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "onaway",
+      "name": "Onaway",
+      "x": 3200,
+      "y": 1312,
+      "lines": ["67"],
+      "label": {
+        "x": 3222,
+        "y": 1300,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ashby",
+      "name": "Ashby",
+      "x": 3280,
+      "y": 1392,
+      "lines": ["67"],
+      "label": {
+        "x": 3302,
+        "y": 1380,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "van-aken-lee",
+      "name": "Van Aken & Lee",
+      "x": 3420,
+      "y": 1460,
+      "lines": ["67"],
+      "label": {
+        "x": 3420,
+        "y": 1498,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "avalon",
+      "name": "Avalon",
+      "x": 3530,
+      "y": 1460,
+      "lines": ["67"],
+      "label": {
+        "x": 3530,
+        "y": 1432,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kenmore",
+      "name": "Kenmore",
+      "x": 3640,
+      "y": 1460,
+      "lines": ["67"],
+      "label": {
+        "x": 3640,
+        "y": 1498,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lynnfield",
+      "name": "Lynnfield",
+      "x": 3750,
+      "y": 1460,
+      "lines": ["67"],
+      "label": {
+        "x": 3750,
+        "y": 1432,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "farnsleigh",
+      "name": "Farnsleigh",
+      "x": 3860,
+      "y": 1460,
+      "lines": ["67"],
+      "label": {
+        "x": 3860,
+        "y": 1498,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "van-aken-warrensville",
+      "name": "Van Aken & Warrensville",
+      "x": 3970,
+      "y": 1460,
+      "lines": ["67"],
+      "label": {
+        "x": 3996,
+        "y": 1464,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "coventry",
+      "name": "Coventry",
+      "x": 2940,
+      "y": 980,
+      "lines": ["68"],
+      "label": {
+        "x": 2940,
+        "y": 952,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "shaker-southington",
+      "name": "Shaker & Southington",
+      "x": 3060,
+      "y": 980,
+      "lines": ["68"],
+      "label": {
+        "x": 3060,
+        "y": 1018,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "south-park",
+      "name": "South Park",
+      "x": 3180,
+      "y": 980,
+      "lines": ["68"],
+      "label": {
+        "x": 3180,
+        "y": 952,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "shaker-lee",
+      "name": "Shaker & Lee",
+      "x": 3300,
+      "y": 980,
+      "lines": ["68"],
+      "label": {
+        "x": 3300,
+        "y": 1018,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "attleboro",
+      "name": "Attleboro",
+      "x": 3420,
+      "y": 980,
+      "lines": ["68"],
+      "label": {
+        "x": 3420,
+        "y": 952,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eaton",
+      "name": "Eaton",
+      "x": 3540,
+      "y": 980,
+      "lines": ["68"],
+      "label": {
+        "x": 3540,
+        "y": 1018,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "courtland",
+      "name": "Courtland",
+      "x": 3660,
+      "y": 980,
+      "lines": ["68"],
+      "label": {
+        "x": 3660,
+        "y": 952,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "shaker-warrensville",
+      "name": "Shaker & Warrensville",
+      "x": 3780,
+      "y": 980,
+      "lines": ["68"],
+      "label": {
+        "x": 3780,
+        "y": 1018,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "belvoir",
+      "name": "Belvoir",
+      "x": 3900,
+      "y": 980,
+      "lines": ["68"],
+      "label": {
+        "x": 3900,
+        "y": 952,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "west-green-road",
+      "name": "West Green Road",
+      "x": 4020,
+      "y": 980,
+      "lines": ["68"],
+      "label": {
+        "x": 4020,
+        "y": 1018,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "green-road",
+      "name": "Green Road",
+      "x": 4140,
+      "y": 980,
+      "lines": ["68"],
+      "label": {
+        "x": 4166,
+        "y": 984,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "55": [
+      "north-olmsted-industrial-parkway",
+      "great-northern",
+      "lorain-clague",
+      "westgate",
+      "rocky-river",
+      "clifton-granger",
+      "clifton-belle",
+      "clifton-w-117",
+      "clifton-west-blvd",
+      "public-square",
+      "stephanie-tubbs-jones"
+    ],
+    "22": [
+      "westgate",
+      "lorain-wooster",
+      "west-park",
+      "lorain-w-117",
+      "w-65-lorain",
+      "w-25-ohio-city",
+      "public-square",
+      "rockwell-e-3"
+    ],
+    "51": [
+      "parma-transit-center",
+      "tri-c-west",
+      "pearl-stumph",
+      "pearl-snow",
+      "pearl-brookpark",
+      "pearl-broadview",
+      "metrohealth",
+      "w-25-ohio-city",
+      "public-square",
+      "rockwell-e-3"
+    ],
+    "6": [
+      "public-square",
+      "euclid-e-9",
+      "playhouse-square",
+      "euclid-e-19",
+      "euclid-e-36",
+      "euclid-e-59",
+      "euclid-e-79",
+      "cleveland-clinic",
+      "euclid-adelbert",
+      "euclid-cornell",
+      "stokes-windermere"
+    ],
+    "67": [
+      "tower-city",
+      "tri-c-e-34",
+      "e-55",
+      "e-79-hillside",
+      "woodhill",
+      "e-116",
+      "shaker-square",
+      "drexmore",
+      "south-woodland",
+      "van-aken-southington",
+      "onaway",
+      "ashby",
+      "van-aken-lee",
+      "avalon",
+      "kenmore",
+      "lynnfield",
+      "farnsleigh",
+      "van-aken-warrensville"
+    ],
+    "68": [
+      "tower-city",
+      "tri-c-e-34",
+      "e-55",
+      "e-79-hillside",
+      "woodhill",
+      "e-116",
+      "shaker-square",
+      "coventry",
+      "shaker-southington",
+      "south-park",
+      "shaker-lee",
+      "attleboro",
+      "eaton",
+      "courtland",
+      "shaker-warrensville",
+      "belvoir",
+      "west-green-road",
+      "green-road"
+    ],
+    "66": [
+      "airport",
+      "brookpark",
+      "puritas-w-150",
+      "west-park",
+      "triskett",
+      "w-117-madison",
+      "west-blvd-cudell",
+      "w-65-lorain",
+      "w-25-ohio-city",
+      "tower-city",
+      "tri-c-e-34",
+      "e-55",
+      "e-79-grand",
+      "e-105-quincy",
+      "cedar-university",
+      "little-italy",
+      "superior",
+      "stokes-windermere"
+    ]
+  },
+  "stationAliases": {
+    "id:28909": "airport",
+    "id:28900": "airport",
+    "id:28897": "brookpark",
+    "id:28908": "brookpark",
+    "id:28910": "puritas-w-150",
+    "id:28899": "puritas-w-150",
+    "id:09031": "north-olmsted-industrial-parkway",
+    "id:11549": "great-northern",
+    "id:11550": "great-northern",
+    "id:09998": "lorain-clague",
+    "id:09114": "lorain-clague",
+    "id:01218": "westgate",
+    "id:01219": "westgate",
+    "id:09937": "westgate",
+    "id:03404": "rocky-river",
+    "id:03403": "rocky-river",
+    "id:00404": "clifton-granger",
+    "id:03064": "clifton-granger",
+    "id:03050": "clifton-belle",
+    "id:03051": "clifton-belle",
+    "id:03092": "clifton-w-117",
+    "id:03091": "clifton-w-117",
+    "id:03098": "clifton-west-blvd",
+    "id:01915": "clifton-west-blvd",
+    "id:05842": "lorain-wooster",
+    "id:05979": "lorain-wooster",
+    "id:28904": "west-park",
+    "id:14371": "west-park",
+    "id:14374": "west-park",
+    "id:05823": "west-park",
+    "id:28911": "west-park",
+    "id:05853": "lorain-w-117",
+    "id:05854": "lorain-w-117",
+    "id:28907": "triskett",
+    "id:28912": "triskett",
+    "id:28913": "w-117-madison",
+    "id:28906": "w-117-madison",
+    "id:28914": "west-blvd-cudell",
+    "id:28905": "west-blvd-cudell",
+    "id:05950": "w-65-lorain",
+    "id:05949": "w-65-lorain",
+    "id:20864": "w-65-lorain",
+    "id:28903": "w-65-lorain",
+    "id:28902": "w-25-ohio-city",
+    "id:08245": "w-25-ohio-city",
+    "id:00022": "w-25-ohio-city",
+    "id:28901": "w-25-ohio-city",
+    "id:05925": "w-25-ohio-city",
+    "id:08246": "w-25-ohio-city",
+    "id:08254": "metrohealth",
+    "id:08255": "metrohealth",
+    "id:01257": "pearl-broadview",
+    "id:06565": "pearl-broadview",
+    "id:06566": "pearl-brookpark",
+    "id:06568": "pearl-brookpark",
+    "id:06662": "pearl-snow",
+    "id:06661": "pearl-snow",
+    "id:06690": "pearl-stumph",
+    "id:06671": "pearl-stumph",
+    "id:09512": "tri-c-west",
+    "id:01940": "parma-transit-center",
+    "id:01939": "parma-transit-center",
+    "id:50001": "public-square",
+    "id:12527": "public-square",
+    "id:07750": "public-square",
+    "id:07758": "public-square",
+    "id:07749": "public-square",
+    "id:12526": "public-square",
+    "id:07759": "public-square",
+    "id:14412": "rockwell-e-3",
+    "id:28885": "tower-city",
+    "id:29003": "tower-city",
+    "id:28916": "tower-city",
+    "id:29002": "tower-city",
+    "id:14376": "stephanie-tubbs-jones",
+    "id:12530": "euclid-e-9",
+    "id:60002": "euclid-e-9",
+    "id:12531": "playhouse-square",
+    "id:60001": "playhouse-square",
+    "id:12532": "euclid-e-19",
+    "id:12533": "euclid-e-19",
+    "id:12538": "euclid-e-36",
+    "id:12539": "euclid-e-36",
+    "id:12544": "euclid-e-59",
+    "id:12545": "euclid-e-59",
+    "id:12550": "euclid-e-79",
+    "id:12551": "euclid-e-79",
+    "id:12556": "cleveland-clinic",
+    "id:12557": "cleveland-clinic",
+    "id:12565": "euclid-adelbert",
+    "id:12564": "euclid-adelbert",
+    "id:12566": "euclid-cornell",
+    "id:12567": "euclid-cornell",
+    "id:28887": "tri-c-e-34",
+    "id:29005": "tri-c-e-34",
+    "id:29004": "tri-c-e-34",
+    "id:28886": "tri-c-e-34",
+    "id:29007": "e-55",
+    "id:29006": "e-55",
+    "id:30879": "e-55",
+    "id:29025": "e-55",
+    "id:28917": "e-79-grand",
+    "id:28888": "e-79-grand",
+    "id:28889": "e-105-quincy",
+    "id:28918": "e-105-quincy",
+    "id:28919": "cedar-university",
+    "id:28890": "cedar-university",
+    "id:28924": "little-italy",
+    "id:28925": "little-italy",
+    "id:28921": "superior",
+    "id:28926": "superior",
+    "id:28927": "stokes-windermere",
+    "id:12588": "stokes-windermere",
+    "id:28922": "stokes-windermere",
+    "id:10959": "e-79-hillside",
+    "id:28923": "e-79-hillside",
+    "id:08901": "woodhill",
+    "id:10960": "woodhill",
+    "id:10962": "e-116",
+    "id:08924": "e-116",
+    "id:10963": "shaker-square",
+    "id:08925": "shaker-square",
+    "id:10925": "drexmore",
+    "id:08939": "drexmore",
+    "id:08938": "south-woodland",
+    "id:10926": "south-woodland",
+    "id:08937": "van-aken-southington",
+    "id:10927": "van-aken-southington",
+    "id:08936": "onaway",
+    "id:10928": "onaway",
+    "id:08935": "ashby",
+    "id:10929": "ashby",
+    "id:08906": "van-aken-lee",
+    "id:10952": "van-aken-lee",
+    "id:10930": "avalon",
+    "id:08882": "avalon",
+    "id:10931": "kenmore",
+    "id:08883": "kenmore",
+    "id:10953": "lynnfield",
+    "id:08884": "lynnfield",
+    "id:08885": "farnsleigh",
+    "id:10961": "farnsleigh",
+    "id:10933": "van-aken-warrensville",
+    "id:10932": "van-aken-warrensville",
+    "id:08926": "coventry",
+    "id:10954": "coventry",
+    "id:08927": "shaker-southington",
+    "id:10937": "shaker-southington",
+    "id:10936": "south-park",
+    "id:08928": "south-park",
+    "id:10935": "shaker-lee",
+    "id:08905": "shaker-lee",
+    "id:08929": "attleboro",
+    "id:10955": "attleboro",
+    "id:10956": "eaton",
+    "id:08930": "eaton",
+    "id:10957": "courtland",
+    "id:08931": "courtland",
+    "id:08907": "shaker-warrensville",
+    "id:10958": "shaker-warrensville",
+    "id:10934": "belvoir",
+    "id:08932": "belvoir",
+    "id:10965": "west-green-road",
+    "id:08933": "west-green-road",
+    "id:10964": "green-road",
+    "id:08934": "green-road",
+    "E 79 Blue-Green Line Station": "e-79-hillside",
+    "E. 79th Street Blue-Green Line station": "e-79-hillside",
+    "W. 65 - Lorain Station": "w-65-lorain",
+    "W. 65 - Lorain": "w-65-lorain",
+    "West 65th - Lorain": "w-65-lorain",
+    "West 117th - Madison": "w-117-madison",
+    "W. 117 - Madison": "w-117-madison",
+    "Louis Stokes / Windermere": "stokes-windermere",
+    "W. 25 - Ohio City": "w-25-ohio-city",
+    "West 25th - Ohio City": "w-25-ohio-city",
+    "E. 79 - Grand": "e-79-grand",
+    "E. 105 - Quincy": "e-105-quincy",
+    "Puritas - West 150th": "puritas-w-150",
+    "W. 150 - Puritas": "puritas-w-150",
+    "West Boulevard - Cudell": "west-blvd-cudell",
+    "Warrensville - Van Aken": "van-aken-warrensville",
+    "Tri-C Campus District": "tri-c-e-34",
+    "E. 34th - Campus": "tri-c-e-34",
+    "Cleveland Hopkins Airport": "airport",
+    "Tower City - Public Square": "tower-city",
+    "id:place_as": "airport",
+    "id:place_bps": "brookpark",
+    "id:place_pus": "puritas-w-150",
+    "id:place_wps": "west-park",
+    "id:place_wers": "west-park",
+    "id:place_ts": "triskett",
+    "id:place_117s": "w-117-madison",
+    "id:place_98s": "west-blvd-cudell",
+    "id:place_65s": "w-65-lorain",
+    "id:place_w25s": "w-25-ohio-city",
+    "id:place_pusq": "public-square",
+    "id:place_tcc": "tower-city",
+    "id:place_stj": "stephanie-tubbs-jones",
+    "id:place_e34s": "tri-c-e-34",
+    "id:place_e55s": "e-55",
+    "id:place_e79s": "e-79-grand",
+    "id:place_105q": "e-105-quincy",
+    "id:place_ucs": "cedar-university",
+    "id:place_surs": "superior",
+    "id:place_stks": "stokes-windermere",
+    "id:place_xshsq": "shaker-square"
+  },
+  "badges": [
+    {
+      "line": "55",
+      "num": "55",
+      "x": 1420,
+      "y": 334,
+      "color": "#00796B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "22",
+      "num": "22",
+      "x": 740,
+      "y": 1054,
+      "color": "#B0236E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "51",
+      "num": "51",
+      "x": 1660,
+      "y": 990,
+      "color": "#19226D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "HL",
+      "x": 3010,
+      "y": 206,
+      "color": "#8A8F94",
+      "textColor": "#000000"
+    },
+    {
+      "line": "67",
+      "num": "Blue",
+      "x": 3136,
+      "y": 1296,
+      "color": "#15BEF0",
+      "textColor": "#000000"
+    },
+    {
+      "line": "68",
+      "num": "Green",
+      "x": 3380,
+      "y": 1014,
+      "color": "#8FB73E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "66",
+      "num": "Red",
+      "x": 946,
+      "y": 846,
+      "color": "#D7182A",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 4360,
+      "minY": 130,
+      "maxY": 1740
+    },
+    "minZoom": 0.2,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -81.837,
+    "refLonEast": -81.5182,
+    "refXWest": 520,
+    "refXEast": 4140,
+    "refLatNorth": 41.5304,
+    "refLatSouth": 41.4109,
+    "refYNorth": 240,
+    "refYSouth": 1320
+  },
+  "stationIndex": [
+    {
+      "id": "place_as",
+      "schematicId": "airport",
+      "name": "Airport",
+      "lat": 41.410941,
+      "lon": -81.837285,
+      "lines": ["66"],
+      "platformIds": ["28900", "28909"],
+      "departureRouteIds": ["66"]
+    },
+    {
+      "id": "ashby",
+      "schematicId": "ashby",
+      "name": "Ashby",
+      "lat": 41.468585,
+      "lon": -81.572731,
+      "lines": ["67"],
+      "platformIds": ["08935", "10929"],
+      "departureRouteIds": ["67"]
+    },
+    {
+      "id": "attleboro",
+      "schematicId": "attleboro",
+      "name": "Attleboro",
+      "lat": 41.478824,
+      "lon": -81.558149,
+      "lines": ["68"],
+      "platformIds": ["08929", "10955"],
+      "departureRouteIds": ["68"]
+    },
+    {
+      "id": "avalon",
+      "schematicId": "avalon",
+      "name": "Avalon",
+      "lat": 41.466562,
+      "lon": -81.559371,
+      "lines": ["67"],
+      "platformIds": ["08882", "10930"],
+      "departureRouteIds": ["67"]
+    },
+    {
+      "id": "belvoir",
+      "schematicId": "belvoir",
+      "name": "Belvoir",
+      "lat": 41.478553,
+      "lon": -81.527279,
+      "lines": ["68"],
+      "platformIds": ["08932", "10934"],
+      "departureRouteIds": ["68"]
+    },
+    {
+      "id": "place_bps",
+      "schematicId": "brookpark",
+      "name": "Brookpark",
+      "lat": 41.419945,
+      "lon": -81.823599,
+      "lines": ["66"],
+      "platformIds": ["28897", "28908"],
+      "departureRouteIds": ["66"]
+    },
+    {
+      "id": "place_ucs",
+      "schematicId": "cedar-university",
+      "name": "Cedar–University",
+      "lat": 41.4998,
+      "lon": -81.605374,
+      "lines": ["66"],
+      "platformIds": ["28890", "28919"],
+      "departureRouteIds": ["66"]
+    },
+    {
+      "id": "cleveland-clinic",
+      "schematicId": "cleveland-clinic",
+      "name": "Cleveland Clinic–E 93rd",
+      "lat": 41.503432,
+      "lon": -81.621872,
+      "lines": ["6"],
+      "platformIds": ["12556", "12557"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "clifton-belle",
+      "schematicId": "clifton-belle",
+      "name": "Clifton & Belle",
+      "lat": 41.491657,
+      "lon": -81.796764,
+      "lines": ["55"],
+      "platformIds": ["03050", "03051"],
+      "departureRouteIds": ["55"]
+    },
+    {
+      "id": "clifton-granger",
+      "schematicId": "clifton-granger",
+      "name": "Clifton & Granger",
+      "lat": 41.491506,
+      "lon": -81.816733,
+      "lines": ["55"],
+      "platformIds": ["00404", "03064"],
+      "departureRouteIds": ["55"]
+    },
+    {
+      "id": "clifton-w-117",
+      "schematicId": "clifton-w-117",
+      "name": "Clifton & W 117th",
+      "lat": 41.487327,
+      "lon": -81.768227,
+      "lines": ["55"],
+      "platformIds": ["03091", "03092"],
+      "departureRouteIds": ["55"]
+    },
+    {
+      "id": "clifton-west-blvd",
+      "schematicId": "clifton-west-blvd",
+      "name": "Clifton & West Blvd",
+      "lat": 41.484698,
+      "lon": -81.752748,
+      "lines": ["55"],
+      "platformIds": ["01915", "03098"],
+      "departureRouteIds": ["55"]
+    },
+    {
+      "id": "courtland",
+      "schematicId": "courtland",
+      "name": "Courtland",
+      "lat": 41.478468,
+      "lon": -81.54349,
+      "lines": ["68"],
+      "platformIds": ["08931", "10957"],
+      "departureRouteIds": ["68"]
+    },
+    {
+      "id": "coventry",
+      "schematicId": "coventry",
+      "name": "Coventry",
+      "lat": 41.483336,
+      "lon": -81.584694,
+      "lines": ["68"],
+      "platformIds": ["08926", "10954"],
+      "departureRouteIds": ["68"]
+    },
+    {
+      "id": "drexmore",
+      "schematicId": "drexmore",
+      "name": "Drexmore",
+      "lat": 41.482374,
+      "lon": -81.58835,
+      "lines": ["67"],
+      "platformIds": ["08939", "10925"],
+      "departureRouteIds": ["67"]
+    },
+    {
+      "id": "place_105q",
+      "schematicId": "e-105-quincy",
+      "name": "E 105th–Quincy",
+      "lat": 41.493661,
+      "lon": -81.615557,
+      "lines": ["66"],
+      "platformIds": ["28889", "28918"],
+      "departureRouteIds": ["66"]
+    },
+    {
+      "id": "e-116",
+      "schematicId": "e-116",
+      "name": "E 116th",
+      "lat": 41.484092,
+      "lon": -81.60366,
+      "lines": ["67", "68"],
+      "platformIds": ["08924", "10962"],
+      "departureRouteIds": ["67", "68"]
+    },
+    {
+      "id": "euclid-e-19",
+      "schematicId": "euclid-e-19",
+      "name": "E 19th",
+      "lat": 41.501367,
+      "lon": -81.677482,
+      "lines": ["6"],
+      "platformIds": ["12532", "12533"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "euclid-e-36",
+      "schematicId": "euclid-e-36",
+      "name": "E 36th",
+      "lat": 41.502988,
+      "lon": -81.663035,
+      "lines": ["6"],
+      "platformIds": ["12538", "12539"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "euclid-e-59",
+      "schematicId": "euclid-e-59",
+      "name": "E 59th",
+      "lat": 41.504413,
+      "lon": -81.649649,
+      "lines": ["6"],
+      "platformIds": ["12544", "12545"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "euclid-e-79",
+      "schematicId": "euclid-e-79",
+      "name": "E 79th",
+      "lat": 41.503799,
+      "lon": -81.633977,
+      "lines": ["6"],
+      "platformIds": ["12550", "12551"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "e-79-hillside",
+      "schematicId": "e-79-hillside",
+      "name": "E 79th–Hillside",
+      "lat": 41.480678,
+      "lon": -81.633287,
+      "lines": ["67", "68"],
+      "platformIds": ["10959", "28923"],
+      "departureRouteIds": ["67", "68"]
+    },
+    {
+      "id": "euclid-e-9",
+      "schematicId": "euclid-e-9",
+      "name": "E 9th",
+      "lat": 41.500326,
+      "lon": -81.68625,
+      "lines": ["6"],
+      "platformIds": ["12530", "60002"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "eaton",
+      "schematicId": "eaton",
+      "name": "Eaton",
+      "lat": 41.478466,
+      "lon": -81.550063,
+      "lines": ["68"],
+      "platformIds": ["08930", "10956"],
+      "departureRouteIds": ["68"]
+    },
+    {
+      "id": "euclid-adelbert",
+      "schematicId": "euclid-adelbert",
+      "name": "Euclid & Adelbert",
+      "lat": 41.507004,
+      "lon": -81.607963,
+      "lines": ["6"],
+      "platformIds": ["12564", "12565"],
+      "departureRouteIds": ["6", "9"]
+    },
+    {
+      "id": "euclid-cornell",
+      "schematicId": "euclid-cornell",
+      "name": "Euclid & Cornell",
+      "lat": 41.50807,
+      "lon": -81.606657,
+      "lines": ["6"],
+      "platformIds": ["12566", "12567"],
+      "departureRouteIds": ["6", "9"]
+    },
+    {
+      "id": "farnsleigh",
+      "schematicId": "farnsleigh",
+      "name": "Farnsleigh",
+      "lat": 41.466626,
+      "lon": -81.539804,
+      "lines": ["67"],
+      "platformIds": ["08885", "10961"],
+      "departureRouteIds": ["67"]
+    },
+    {
+      "id": "great-northern",
+      "schematicId": "great-northern",
+      "name": "Great Northern Mall",
+      "lat": 41.413714,
+      "lon": -81.911744,
+      "lines": ["55"],
+      "platformIds": ["11549", "11550"],
+      "departureRouteIds": ["55"]
+    },
+    {
+      "id": "green-road",
+      "schematicId": "green-road",
+      "name": "Green Road",
+      "lat": 41.478529,
+      "lon": -81.518187,
+      "lines": ["68"],
+      "platformIds": ["08934", "10964"],
+      "departureRouteIds": ["68"]
+    },
+    {
+      "id": "kenmore",
+      "schematicId": "kenmore",
+      "name": "Kenmore",
+      "lat": 41.466613,
+      "lon": -81.553092,
+      "lines": ["67"],
+      "platformIds": ["08883", "10931"],
+      "departureRouteIds": ["67"]
+    },
+    {
+      "id": "little-italy",
+      "schematicId": "little-italy",
+      "name": "Little Italy–University Circle",
+      "lat": 41.508952,
+      "lon": -81.600465,
+      "lines": ["66"],
+      "platformIds": ["28924", "28925"],
+      "departureRouteIds": ["66"]
+    },
+    {
+      "id": "lorain-clague",
+      "schematicId": "lorain-clague",
+      "name": "Lorain & Clague",
+      "lat": 41.434298,
+      "lon": -81.880244,
+      "lines": ["55"],
+      "platformIds": ["09114", "09998"],
+      "departureRouteIds": ["55"]
+    },
+    {
+      "id": "lorain-w-117",
+      "schematicId": "lorain-w-117",
+      "name": "Lorain & W 117th",
+      "lat": 41.461693,
+      "lon": -81.7692,
+      "lines": ["22"],
+      "platformIds": ["05853", "05854"],
+      "departureRouteIds": ["22"]
+    },
+    {
+      "id": "lorain-wooster",
+      "schematicId": "lorain-wooster",
+      "name": "Lorain & Wooster",
+      "lat": 41.450322,
+      "lon": -81.839976,
+      "lines": ["22"],
+      "platformIds": ["05842", "05979"],
+      "departureRouteIds": ["22"]
+    },
+    {
+      "id": "lynnfield",
+      "schematicId": "lynnfield",
+      "name": "Lynnfield",
+      "lat": 41.466575,
+      "lon": -81.5459,
+      "lines": ["67"],
+      "platformIds": ["08884", "10953"],
+      "departureRouteIds": ["67"]
+    },
+    {
+      "id": "metrohealth",
+      "schematicId": "metrohealth",
+      "name": "MetroHealth",
+      "lat": 41.463401,
+      "lon": -81.700298,
+      "lines": ["51"],
+      "platformIds": ["08254", "08255"],
+      "departureRouteIds": ["51"]
+    },
+    {
+      "id": "09031",
+      "schematicId": "north-olmsted-industrial-parkway",
+      "name": "North Olmsted–Industrial Pkwy",
+      "lat": 41.390896,
+      "lon": -81.961815,
+      "lines": ["55"],
+      "platformIds": ["09031"],
+      "departureRouteIds": ["55"]
+    },
+    {
+      "id": "onaway",
+      "schematicId": "onaway",
+      "name": "Onaway",
+      "lat": 41.472228,
+      "lon": -81.576926,
+      "lines": ["67"],
+      "platformIds": ["08936", "10928"],
+      "departureRouteIds": ["67"]
+    },
+    {
+      "id": "parma-transit-center",
+      "schematicId": "parma-transit-center",
+      "name": "Parma Transit Center",
+      "lat": 41.380324,
+      "lon": -81.74573,
+      "lines": ["51"],
+      "platformIds": ["01939", "01940"],
+      "departureRouteIds": ["45", "51", "83"]
+    },
+    {
+      "id": "pearl-broadview",
+      "schematicId": "pearl-broadview",
+      "name": "Pearl & Broadview",
+      "lat": 41.441959,
+      "lon": -81.704575,
+      "lines": ["51"],
+      "platformIds": ["01257", "06565"],
+      "departureRouteIds": ["51", "53"]
+    },
+    {
+      "id": "pearl-brookpark",
+      "schematicId": "pearl-brookpark",
+      "name": "Pearl & Brookpark",
+      "lat": 41.419091,
+      "lon": -81.727512,
+      "lines": ["51"],
+      "platformIds": ["06566", "06568"],
+      "departureRouteIds": ["51"]
+    },
+    {
+      "id": "pearl-snow",
+      "schematicId": "pearl-snow",
+      "name": "Pearl & Snow",
+      "lat": 41.404191,
+      "lon": -81.744928,
+      "lines": ["51"],
+      "platformIds": ["06661", "06662"],
+      "departureRouteIds": ["51"]
+    },
+    {
+      "id": "pearl-stumph",
+      "schematicId": "pearl-stumph",
+      "name": "Pearl & Stumph",
+      "lat": 41.388944,
+      "lon": -81.763836,
+      "lines": ["51"],
+      "platformIds": ["06671", "06690"],
+      "departureRouteIds": ["51"]
+    },
+    {
+      "id": "playhouse-square",
+      "schematicId": "playhouse-square",
+      "name": "Playhouse Square–E 14th",
+      "lat": 41.500842,
+      "lon": -81.682454,
+      "lines": ["6"],
+      "platformIds": ["12531", "60001"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "public-square",
+      "schematicId": "public-square",
+      "name": "Public Square",
+      "lat": 41.500258,
+      "lon": -81.692693,
+      "lines": ["22", "51", "55", "6"],
+      "platformIds": [
+        "06790",
+        "06793",
+        "07746",
+        "07749",
+        "07750",
+        "07751",
+        "07758",
+        "07759",
+        "08871",
+        "08874",
+        "12526",
+        "12527",
+        "50001",
+        "50017"
+      ],
+      "departureRouteIds": [
+        "1",
+        "11",
+        "14",
+        "15",
+        "19",
+        "22",
+        "25",
+        "251",
+        "26",
+        "3",
+        "39",
+        "4",
+        "45",
+        "51",
+        "53",
+        "55",
+        "6",
+        "71",
+        "77",
+        "8",
+        "9",
+        "90"
+      ]
+    },
+    {
+      "id": "14412",
+      "schematicId": "rockwell-e-3",
+      "name": "Rockwell & E 3rd",
+      "lat": 41.501272,
+      "lon": -81.69252,
+      "lines": ["22", "51"],
+      "platformIds": ["14412"],
+      "departureRouteIds": ["22", "26", "45", "51"]
+    },
+    {
+      "id": "rocky-river",
+      "schematicId": "rocky-river",
+      "name": "Rocky River–Detroit & Linda",
+      "lat": 41.479557,
+      "lon": -81.841007,
+      "lines": ["55"],
+      "platformIds": ["03403", "03404"],
+      "departureRouteIds": ["55"]
+    },
+    {
+      "id": "shaker-lee",
+      "schematicId": "shaker-lee",
+      "name": "Shaker & Lee",
+      "lat": 41.480718,
+      "lon": -81.564285,
+      "lines": ["68"],
+      "platformIds": ["08905", "10935"],
+      "departureRouteIds": ["68"]
+    },
+    {
+      "id": "shaker-southington",
+      "schematicId": "shaker-southington",
+      "name": "Shaker & Southington",
+      "lat": 41.4824,
+      "lon": -81.577313,
+      "lines": ["68"],
+      "platformIds": ["08927", "10937"],
+      "departureRouteIds": ["68"]
+    },
+    {
+      "id": "shaker-warrensville",
+      "schematicId": "shaker-warrensville",
+      "name": "Shaker & Warrensville",
+      "lat": 41.478476,
+      "lon": -81.536771,
+      "lines": ["68"],
+      "platformIds": ["08907", "10958"],
+      "departureRouteIds": ["68"]
+    },
+    {
+      "id": "south-park",
+      "schematicId": "south-park",
+      "name": "South Park",
+      "lat": 41.481683,
+      "lon": -81.571549,
+      "lines": ["68"],
+      "platformIds": ["08928", "10936"],
+      "departureRouteIds": ["68"]
+    },
+    {
+      "id": "south-woodland",
+      "schematicId": "south-woodland",
+      "name": "South Woodland",
+      "lat": 41.478892,
+      "lon": -81.584513,
+      "lines": ["67"],
+      "platformIds": ["08938", "10926"],
+      "departureRouteIds": ["67"]
+    },
+    {
+      "id": "stokes-windermere",
+      "schematicId": "stokes-windermere",
+      "name": "Stokes–Windermere",
+      "lat": 41.530905,
+      "lon": -81.584195,
+      "lines": ["6", "66"],
+      "platformIds": ["12588", "28922", "28927"],
+      "departureRouteIds": ["6", "66"]
+    },
+    {
+      "id": "place_surs",
+      "schematicId": "superior",
+      "name": "Superior",
+      "lat": 41.523076,
+      "lon": -81.592121,
+      "lines": ["66"],
+      "platformIds": ["28921", "28926"],
+      "departureRouteIds": ["66"]
+    },
+    {
+      "id": "09512",
+      "schematicId": "tri-c-west",
+      "name": "Tri-C West",
+      "lat": 41.367125,
+      "lon": -81.764814,
+      "lines": ["51"],
+      "platformIds": ["09512"],
+      "departureRouteIds": ["45", "51", "83", "86"]
+    },
+    {
+      "id": "place_ts",
+      "schematicId": "triskett",
+      "name": "Triskett",
+      "lat": 41.466212,
+      "lon": -81.784977,
+      "lines": ["66"],
+      "platformIds": ["28907", "28912"],
+      "departureRouteIds": ["66"]
+    },
+    {
+      "id": "van-aken-lee",
+      "schematicId": "van-aken-lee",
+      "name": "Van Aken & Lee",
+      "lat": 41.466555,
+      "lon": -81.565428,
+      "lines": ["67"],
+      "platformIds": ["08906", "10952"],
+      "departureRouteIds": ["67"]
+    },
+    {
+      "id": "van-aken-southington",
+      "schematicId": "van-aken-southington",
+      "name": "Van Aken & Southington",
+      "lat": 41.475549,
+      "lon": -81.580667,
+      "lines": ["67"],
+      "platformIds": ["08937", "10927"],
+      "departureRouteIds": ["67"]
+    },
+    {
+      "id": "van-aken-warrensville",
+      "schematicId": "van-aken-warrensville",
+      "name": "Van Aken & Warrensville",
+      "lat": 41.465969,
+      "lon": -81.537991,
+      "lines": ["67"],
+      "platformIds": ["10932", "10933"],
+      "departureRouteIds": ["67"]
+    },
+    {
+      "id": "place_117s",
+      "schematicId": "w-117-madison",
+      "name": "W 117th–Madison",
+      "lat": 41.475866,
+      "lon": -81.768654,
+      "lines": ["66"],
+      "platformIds": ["28906", "28913"],
+      "departureRouteIds": ["66"]
+    },
+    {
+      "id": "w-25-ohio-city",
+      "schematicId": "w-25-ohio-city",
+      "name": "W 25th–Ohio City",
+      "lat": 41.484066,
+      "lon": -81.703176,
+      "lines": ["22", "51", "66"],
+      "platformIds": ["00022", "05925", "08245", "08246", "28901", "28902"],
+      "departureRouteIds": ["22", "25", "45", "51", "66"]
+    },
+    {
+      "id": "w-65-lorain",
+      "schematicId": "w-65-lorain",
+      "name": "W 65th–Lorain",
+      "lat": 41.47466,
+      "lon": -81.729865,
+      "lines": ["22", "66"],
+      "platformIds": ["05949", "05950", "20864", "28903"],
+      "departureRouteIds": ["22", "66"]
+    },
+    {
+      "id": "place_98s",
+      "schematicId": "west-blvd-cudell",
+      "name": "West Blvd–Cudell",
+      "lat": 41.480275,
+      "lon": -81.753276,
+      "lines": ["66"],
+      "platformIds": ["28905", "28914"],
+      "departureRouteIds": ["66"]
+    },
+    {
+      "id": "west-green-road",
+      "schematicId": "west-green-road",
+      "name": "West Green Road",
+      "lat": 41.478523,
+      "lon": -81.520524,
+      "lines": ["68"],
+      "platformIds": ["08933", "10965"],
+      "departureRouteIds": ["68"]
+    },
+    {
+      "id": "place_wps",
+      "schematicId": "west-park",
+      "name": "West Park",
+      "lat": 41.45706,
+      "lon": -81.793056,
+      "lines": ["22", "66"],
+      "platformIds": ["05823", "05825", "14371", "14372", "14374", "28904", "28911"],
+      "departureRouteIds": ["22", "66", "83", "86"]
+    },
+    {
+      "id": "westgate",
+      "schematicId": "westgate",
+      "name": "Westgate Transit Center",
+      "lat": 41.45633,
+      "lon": -81.852895,
+      "lines": ["22", "55"],
+      "platformIds": ["01218", "01219", "09937"],
+      "departureRouteIds": ["22", "25", "26", "55"]
+    },
+    {
+      "id": "woodhill",
+      "schematicId": "woodhill",
+      "name": "Woodhill",
+      "lat": 41.48273,
+      "lon": -81.61852,
+      "lines": ["67", "68"],
+      "platformIds": ["08901", "10960"],
+      "departureRouteIds": ["67", "68"]
+    },
+    {
+      "id": "place_e55s",
+      "schematicId": "e-55",
+      "name": "E 55th",
+      "lat": 41.480502,
+      "lon": -81.651556,
+      "lines": ["66", "67", "68"],
+      "platformIds": ["29006", "29007", "29025", "30879"],
+      "departureRouteIds": ["66", "67", "68"]
+    },
+    {
+      "id": "place_e79s",
+      "schematicId": "e-79-grand",
+      "name": "E 79th–Grand",
+      "lat": 41.485928,
+      "lon": -81.633204,
+      "lines": ["66"],
+      "platformIds": ["28888", "28917"],
+      "departureRouteIds": ["66"]
+    },
+    {
+      "id": "place_pus",
+      "schematicId": "puritas-w-150",
+      "name": "Puritas–W 150th",
+      "lat": 41.441155,
+      "lon": -81.806031,
+      "lines": ["66"],
+      "platformIds": ["28899", "28910"],
+      "departureRouteIds": ["66"]
+    },
+    {
+      "id": "place_xshsq",
+      "schematicId": "shaker-square",
+      "name": "Shaker Square",
+      "lat": 41.483943,
+      "lon": -81.590557,
+      "lines": ["67", "68"],
+      "platformIds": ["06350", "06351", "07185", "07186", "08925", "10963", "14168", "14991"],
+      "departureRouteIds": ["48", "67", "68", "8"]
+    },
+    {
+      "id": "place_stj",
+      "schematicId": "stephanie-tubbs-jones",
+      "name": "Stephanie Tubbs Jones Transit Center",
+      "lat": 41.499964,
+      "lon": -81.675529,
+      "lines": ["55"],
+      "platformIds": ["14376", "14381"],
+      "departureRouteIds": ["251", "55"]
+    },
+    {
+      "id": "place_tcc",
+      "schematicId": "tower-city",
+      "name": "Tower City",
+      "lat": 41.497524,
+      "lon": -81.693986,
+      "lines": ["66", "67", "68"],
+      "platformIds": ["28885", "28916", "29002", "29003"],
+      "departureRouteIds": ["66", "67", "68", "69"]
+    },
+    {
+      "id": "place_e34s",
+      "schematicId": "tri-c-e-34",
+      "name": "Tri-C–E 34th",
+      "lat": 41.486543,
+      "lon": -81.665867,
+      "lines": ["66", "67", "68"],
+      "platformIds": ["28886", "28887", "29004", "29005"],
+      "departureRouteIds": ["66", "67", "68"]
+    }
+  ]
+}

@@ -31,8 +31,197 @@
     ]
   },
   {
-    "id": "laketran-parta-clevelandlouisstokesva",
+    "id": "gcrta-laketran-clevelandclinice93rd",
     "endpoints": [
+      {
+        "agencyId": "gcrta",
+        "stationName": "Cleveland Clinic–E 93rd",
+        "stationId": "cleveland-clinic"
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "E. 89TH @ EUCLID AVE.",
+        "feedStopIds": [
+          "974"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gcrta-laketran-e19th",
+    "endpoints": [
+      {
+        "agencyId": "gcrta",
+        "stationName": "E 19th",
+        "stationId": "euclid-e-19"
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "CHESTER AVE. & E. 19TH ST. (SW CORNER)",
+        "feedStopIds": [
+          "954",
+          "955",
+          "956"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gcrta-laketran-e9th-0f01ff6d0bad",
+    "endpoints": [
+      {
+        "agencyId": "gcrta",
+        "stationName": "E 9th",
+        "stationId": "euclid-e-9"
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "CHESTER AVE. & E. 9TH ST. (NE CORNER)",
+        "feedStopIds": [
+          "937",
+          "938",
+          "939",
+          "944",
+          "945"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gcrta-laketran-e9th-97c0acd8e8d0",
+    "endpoints": [
+      {
+        "agencyId": "gcrta",
+        "stationName": "E 9th",
+        "stationId": "euclid-e-9"
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "CHESTER AVE. & E. 9TH ST. (SOUTH SIDE)",
+        "feedStopIds": [
+          "940",
+          "946",
+          "947",
+          "948"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gcrta-laketran-euclidadelbert",
+    "endpoints": [
+      {
+        "agencyId": "gcrta",
+        "stationName": "Euclid & Adelbert",
+        "stationId": "euclid-adelbert"
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "EUCLID AVE, & ADELBERT RD. STATION",
+        "feedStopIds": [
+          "969"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gcrta-laketran-euclidcornell",
+    "endpoints": [
+      {
+        "agencyId": "gcrta",
+        "stationName": "Euclid & Cornell",
+        "stationId": "euclid-cornell"
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "EUCLID AVE. & CORNELL RD.",
+        "feedStopIds": [
+          "968",
+          "976"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gcrta-laketran-northcoast-25eeeb0509d8",
+    "endpoints": [
+      {
+        "agencyId": "gcrta",
+        "stationName": "NORTH COAST STATION",
+        "feedStopIds": [
+          "28982"
+        ]
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "E. 9TH ST. & RTA NORTH COAST RAPID STATION",
+        "feedStopIds": [
+          "926",
+          "927"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gcrta-laketran-northcoast-873809fb6646",
+    "endpoints": [
+      {
+        "agencyId": "gcrta",
+        "stationName": "NORTH COAST STATION",
+        "feedStopIds": [
+          "08983"
+        ]
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "LAKESIDE AVE. -FEDERAL BUILDING",
+        "feedStopIds": [
+          "922",
+          "923",
+          "924",
+          "925",
+          "928",
+          "929"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gcrta-laketran-parta-clevelandclinice93rd",
+    "endpoints": [
+      {
+        "agencyId": "gcrta",
+        "stationName": "Cleveland Clinic–E 93rd",
+        "stationId": "cleveland-clinic"
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "EUCLID AVE, & 93RD. ST.",
+        "feedStopIds": [
+          "971",
+          "972"
+        ]
+      },
+      {
+        "agencyId": "parta",
+        "stationName": "1060 - EUCLID AND 100TH EB",
+        "feedStopIds": [
+          "138531"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gcrta-laketran-parta-clevelandlouisstokesva",
+    "endpoints": [
+      {
+        "agencyId": "gcrta",
+        "stationName": "E 105TH ST & MAGNOLIA DR",
+        "feedStopIds": [
+          "00362",
+          "03589"
+        ]
+      },
       {
         "agencyId": "laketran",
         "stationName": "VA HOSPITAL & EAST BLVD.",
@@ -45,6 +234,295 @@
         "agencyId": "parta",
         "stationName": "Cleveland Louis Stokes VA",
         "stationId": "cleveland-va"
+      }
+    ]
+  },
+  {
+    "id": "gcrta-laketran-parta-e19th",
+    "endpoints": [
+      {
+        "agencyId": "gcrta",
+        "stationName": "E 19th",
+        "stationId": "euclid-e-19"
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "CHESTER AVE. & E. 21ST. ST. (CSU SW CORNER)",
+        "feedStopIds": [
+          "957",
+          "958"
+        ]
+      },
+      {
+        "agencyId": "parta",
+        "stationName": "582 - CSU on E. 21st",
+        "feedStopIds": [
+          "152280"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gcrta-laketran-parta-playhousesquaree14th",
+    "endpoints": [
+      {
+        "agencyId": "gcrta",
+        "stationName": "Playhouse Square–E 14th",
+        "stationId": "playhouse-square"
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "CHESTER AVE. -GREYHOUND STATION (SOUTH SIDE)",
+        "feedStopIds": [
+          "951",
+          "952",
+          "953"
+        ]
+      },
+      {
+        "agencyId": "parta",
+        "stationName": "1034 - CHESTER AT GREYHOUND EB",
+        "feedStopIds": [
+          "138529"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gcrta-laketran-parta-publicsquare",
+    "endpoints": [
+      {
+        "agencyId": "gcrta",
+        "stationName": "Public Square",
+        "stationId": "public-square"
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "W. 6TH ST. & SUPERIOR AVE.",
+        "feedStopIds": [
+          "906"
+        ]
+      },
+      {
+        "agencyId": "parta",
+        "stationName": "581 - W 6TH & SUPERIOR",
+        "feedStopIds": [
+          "138527"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gcrta-laketran-parta-rockwelle3rd",
+    "endpoints": [
+      {
+        "agencyId": "gcrta",
+        "stationName": "Rockwell & E 3rd",
+        "stationId": "rockwell-e-3"
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "ST. CLAIR AVE. & E. 9TH ST.",
+        "feedStopIds": [
+          "919",
+          "920",
+          "930",
+          "931",
+          "932",
+          "935",
+          "936"
+        ]
+      },
+      {
+        "agencyId": "parta",
+        "stationName": "1062 - ST CLAIR AND 9TH EB",
+        "feedStopIds": [
+          "138528"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gcrta-laketran-playhousesquaree14th",
+    "endpoints": [
+      {
+        "agencyId": "gcrta",
+        "stationName": "Playhouse Square–E 14th",
+        "stationId": "playhouse-square"
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "CHESTER AVE. & E. 13TH ST. (SW CORNER)",
+        "feedStopIds": [
+          "949",
+          "950"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gcrta-laketran-publicsquare-3df8c5c456ea",
+    "endpoints": [
+      {
+        "agencyId": "gcrta",
+        "stationName": "Public Square",
+        "stationId": "public-square"
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "ROCKWELL AVE. & W. MALL DR.",
+        "feedStopIds": [
+          "917",
+          "918"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gcrta-laketran-publicsquare-958a7d84209e",
+    "endpoints": [
+      {
+        "agencyId": "gcrta",
+        "stationName": "Public Square",
+        "stationId": "public-square"
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "St. CLAIR AVE. & W. 3RD ST. (SW CORNER)",
+        "feedStopIds": [
+          "908",
+          "909",
+          "910"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gcrta-laketran-settlerslanding",
+    "endpoints": [
+      {
+        "agencyId": "gcrta",
+        "stationName": "SETTLERS LANDING STATION",
+        "feedStopIds": [
+          "29001"
+        ]
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "W. 9TH ST. & FRANKFORT AVE..",
+        "feedStopIds": [
+          "904",
+          "905"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gcrta-laketran-shoregate",
+    "endpoints": [
+      {
+        "agencyId": "gcrta",
+        "stationName": "SHOREGATE TOWN CTR LAYOVER",
+        "feedStopIds": [
+          "09019"
+        ]
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "Shoregate",
+        "stationId": "shoregate"
+      }
+    ]
+  },
+  {
+    "id": "gcrta-laketran-tower-city",
+    "endpoints": [
+      {
+        "agencyId": "gcrta",
+        "stationName": "Tower City",
+        "stationId": "tower-city"
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "W. 3RD ST. & W. PROSPECT AVE.",
+        "feedStopIds": [
+          "901"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gcrta-laketran-w3rdst-701333e904fc",
+    "endpoints": [
+      {
+        "agencyId": "gcrta",
+        "stationName": "W 3RD ST STATION",
+        "feedStopIds": [
+          "10548"
+        ]
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "W. 3RD ST. & SR. 2",
+        "feedStopIds": [
+          "914"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gcrta-laketran-w3rdst-d7c61be6abce",
+    "endpoints": [
+      {
+        "agencyId": "gcrta",
+        "stationName": "W 3RD ST STATION",
+        "feedStopIds": [
+          "28981"
+        ]
+      },
+      {
+        "agencyId": "laketran",
+        "stationName": "LAKESIDE AVE. & W. 3RD ST. (SW CORNER)",
+        "feedStopIds": [
+          "912",
+          "913",
+          "915",
+          "916"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gcrta-parta-southgatetransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "gcrta",
+        "stationName": "SOUTHGATE TRANSIT CENTER STOP #2",
+        "feedStopIds": [
+          "11598"
+        ]
+      },
+      {
+        "agencyId": "parta",
+        "stationName": "Southgate Transit Center",
+        "stationId": "southgate-transit-center"
+      }
+    ]
+  },
+  {
+    "id": "gcrta-parta-stephanietubbsjonestransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "gcrta",
+        "stationName": "Stephanie Tubbs Jones Transit Center",
+        "stationId": "stephanie-tubbs-jones"
+      },
+      {
+        "agencyId": "parta",
+        "stationName": "1033 - E 21ST AT STEPHANIE TUBBS-JONES SB",
+        "feedStopIds": [
+          "138534"
+        ]
       }
     ]
   },
