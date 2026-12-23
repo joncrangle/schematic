@@ -1,0 +1,116 @@
+{
+  "input": [
+    {
+      "sb": {
+        "nm": "detour",
+        "sbj": "detour subject",
+        "dtl": "Detail of detour",
+        "brf": "Brief",
+        "efct": "Detour",
+        "mod": "20261223 08:00:00",
+        "srvc": [
+          {
+            "rt": "26",
+            "stpid": ""
+          },
+          {
+            "rt": "25",
+            "stpid": ""
+          },
+          {
+            "rt": "26",
+            "stpid": ""
+          }
+        ]
+      }
+    },
+    {
+      "sb": {
+        "nm": "network",
+        "sbj": "network subject",
+        "dtl": "Detail of network",
+        "brf": "Brief",
+        "efct": "Other effect",
+        "mod": "20261223 08:00:00",
+        "srvc": []
+      }
+    },
+    {
+      "sb": {
+        "nm": "stop-only",
+        "sbj": "stop-only subject",
+        "dtl": "Detail of stop-only",
+        "brf": "Brief",
+        "efct": "Other effect",
+        "mod": "20261223 08:00:00",
+        "srvc": [
+          {
+            "rt": "7",
+            "stpid": ""
+          },
+          {
+            "rt": "",
+            "stpid": ""
+          }
+        ]
+      }
+    },
+    {
+      "sb": {
+        "nm": "brief",
+        "sbj": null,
+        "dtl": "",
+        "brf": "Brief",
+        "efct": "Other effect",
+        "mod": null,
+        "srvc": []
+      }
+    },
+    {
+      "sb": {
+        "nm": "broken"
+      }
+    }
+  ],
+  "output": {
+    "alerts": [
+      {
+        "id": "detour|20261223 08:00:00",
+        "title": "detour subject",
+        "description": "Detail of detour",
+        "category": "service",
+        "effect": "DETOUR",
+        "stopScoped": false,
+        "routes": [
+          "26",
+          "25"
+        ]
+      },
+      {
+        "id": "network|20261223 08:00:00",
+        "title": "network subject",
+        "description": "Detail of network",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "stopScoped": false
+      },
+      {
+        "id": "stop-only|20261223 08:00:00",
+        "title": "stop-only subject",
+        "description": "Detail of stop-only",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "stopScoped": false
+      },
+      {
+        "id": "brief|",
+        "title": "brief",
+        "description": "Brief",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "stopScoped": false
+      }
+    ],
+    "partial": true
+  }
+}
