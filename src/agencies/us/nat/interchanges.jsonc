@@ -360,6 +360,28 @@
     ]
   },
   {
+    "id": "amtrak-cats-charlotte",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Charlotte",
+        "stationId": "charlotte"
+      },
+      {
+        "agencyId": "cats",
+        "stationName": "Amtrak Station",
+        "feedStopIds": [
+          "18420",
+          "18430",
+          "18450",
+          "18460",
+          "46698",
+          "60600"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-cdta-flixbus-us-saratogasprings",
     "endpoints": [
       {

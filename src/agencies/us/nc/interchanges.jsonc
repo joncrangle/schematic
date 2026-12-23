@@ -4,6 +4,83 @@
 
 [
   {
+    "id": "cats-flixbus-us-gateway",
+    "endpoints": [
+      {
+        "agencyId": "cats",
+        "stationName": "Gateway Station",
+        "stationId": "gateway",
+        "feedStopIds": [
+          "17670",
+          "45720",
+          "51028",
+          "51030",
+          "59590",
+          "59591",
+          "59660",
+          "59670"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Charlotte",
+        "stationId": "charlotte"
+      }
+    ],
+    "badgeOffsets": {
+      "cats": {
+        "dx": 0,
+        "dy": -28
+      },
+      "flixbus-us": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "cats-rider-transit-concordmillsamctheaters",
+    "endpoints": [
+      {
+        "agencyId": "cats",
+        "stationName": "Concord Mills Mall",
+        "feedStopIds": [
+          "36275"
+        ]
+      },
+      {
+        "agencyId": "rider-transit",
+        "stationName": "Concord Mills AMC Theaters",
+        "stationId": "concord-mills"
+      }
+    ]
+  },
+  {
+    "id": "cats-rider-transit-jwclay",
+    "endpoints": [
+      {
+        "agencyId": "cats",
+        "stationName": "JW Clay",
+        "stationId": "jw-clay"
+      },
+      {
+        "agencyId": "rider-transit",
+        "stationName": "JW Clay LYNX Station",
+        "stationId": "jw-clay"
+      }
+    ],
+    "badgeOffsets": {
+      "cats": {
+        "dx": -57.35,
+        "dy": -28
+      },
+      "rider-transit": {
+        "dx": -53.5,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "chapel-hill-transit-gotriangle-carrboroweaverstmarket-02b447d13888",
     "endpoints": [
       {
