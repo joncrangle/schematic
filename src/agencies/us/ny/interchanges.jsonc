@@ -1560,6 +1560,67 @@
     ]
   },
   {
+    "id": "dutchess-county-transit-metro-north-beacontrain",
+    "endpoints": [
+      {
+        "agencyId": "dutchess-county-transit",
+        "stationName": "Beacon Train Station",
+        "stationId": "beacon-station"
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Beacon",
+        "stationId": "beacon"
+      }
+    ],
+    "badgeOffsets": {
+      "dutchess-county-transit": {
+        "dx": 0,
+        "dy": -28
+      },
+      "metro-north": {
+        "dx": 53.5,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "dutchess-county-transit-metro-north-pawling",
+    "endpoints": [
+      {
+        "agencyId": "dutchess-county-transit",
+        "stationName": "Chamber of Commerce",
+        "feedStopIds": [
+          "169"
+        ]
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Pawling",
+        "feedStopIds": [
+          "98"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dutchess-county-transit-ucat-transithub",
+    "endpoints": [
+      {
+        "agencyId": "dutchess-county-transit",
+        "stationName": "Transit Hub",
+        "stationId": "transit-hub"
+      },
+      {
+        "agencyId": "ucat",
+        "stationName": "Poughkeepsie Main St. & Market St.",
+        "feedStopIds": [
+          "92718"
+        ]
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-metro-north-unionavenue",
     "endpoints": [
       {
