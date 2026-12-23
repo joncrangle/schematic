@@ -1489,6 +1489,15 @@ These run after decoding, for direct and daemon sources alike:
   When a notice gives its own "Effective Date: 12/15/26", a holiday it names
   without a date is the first one after that day, even once the holiday passes.
 
+  A season's schedule may give each day a row, such as "Dec. 25 no service" or
+  "Christmas Day (Friday, December 25) : No Service". A line that opens it must
+  name the agency, so a neighbour's schedule on a shared board adds nothing. List
+  the operator's other names for the whole service in **`closureNames`**, such as
+  "Smithers and District Transit System". A January date with the year just ended
+  is read by its weekday. "No fixed-route service" closes the network even when
+  the next sentence keeps ADA paratransit running. When a feed's period covers
+  only the first of several closed days in a row, the next days are still added.
+
   A notice whose every stated closed day was read carries
   `sourceFields.closedDaysRead: true`. When
   its own wording rates as a suspension on every day, match that field in a rule

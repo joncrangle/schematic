@@ -4058,66 +4058,74 @@
         ]
       }
     },
-    "slo-rta": {
-      "sourceHash": "ce01df5805b8ec21588fc20cd2c2f5ed647a066a28e107b76e00ec634d9ccc1e",
+    "sioux-area-metro": {
+      "sourceHash": "1a50f90b743dfa0854bf9fbdadc36754c18082e6c3403b64c2eed11758ff203e",
       "serviceDates": {
-        "from": "20261220",
-        "to": "20271231"
+        "from": "20240916",
+        "to": "20271214"
       },
       "packs": [
         {
-          "hash": "0ab2dd247105cb872ccb5e3c5b522dab6561c2ea8ff0ea833ce42acf3d126b91",
-          "bytes": 35076
+          "hash": "67bcf6a83574884700064325ee01b62ffc9747a0499e04435f36a7bd8beb6e21",
+          "bytes": 34382
         }
       ],
       "routes": {
-        "21": [
+        "16def091": [
           0
         ],
-        "24": [
+        "551b15f9": [
           0
         ],
-        "27": [
+        "57f73028": [
           0
         ],
-        "28": [
+        "5915bbec": [
           0
         ],
-        "31": [
+        "b5459b45": [
           0
         ],
-        "10N": [
+        "c64d51b7": [
           0
         ],
-        "10S": [
+        "d2853ed2": [
           0
         ],
-        "12N": [
+        "d92a278e": [
           0
         ],
-        "12S": [
+        "fc6b7f07": [
           0
+        ]
+      },
+      "routeAliases": {
+        "Black": [
+          "d92a278e"
         ],
-        "14N": [
-          0
+        "Blue": [
+          "57f73028"
         ],
-        "15N": [
-          0
+        "Gray": [
+          "fc6b7f07"
         ],
-        "15S": [
-          0
+        "Green": [
+          "16def091"
         ],
-        "9N": [
-          0
+        "Orang": [
+          "551b15f9"
         ],
-        "9S": [
-          0
+        "Pink": [
+          "d2853ed2"
         ],
-        "A": [
-          0
+        "Purpl": [
+          "5915bbec"
         ],
-        "B": [
-          0
+        "Red": [
+          "b5459b45"
+        ],
+        "Yello": [
+          "c64d51b7"
         ]
       }
     },
