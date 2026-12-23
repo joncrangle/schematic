@@ -166,7 +166,7 @@
     }
   ],
   "alertInterpretation": {
-    "closureNames": ["RTA"],
+    "closureNames": ["RTA", "New Orleans RTA"],
     "lineIds": ["202", "3", "9", "11", "114A", "1", "8", "55", "12", "46", "47", "48", "49"],
     "rules": [
       {
@@ -187,9 +187,7 @@
           "sourceField": "category",
           "sourceValue": "notice-blocks-unrouted",
           "textPatterns": [
-            "\\ball (?:of )?(?:the )?(?:new orleans )?(?:rta(?:['’]s)? )?(?:(?:(?:(?:bus(?:es)?|streetcars?)(?:,| and| &) (?:streetcars?|bus(?:es)?)(?:,?(?: and| &)? ferr(?:y|ies))?) )?(?:service|services|operations)|(?:(?:bus(?:es)?|streetcars?)(?:,| and| &) (?:streetcars?|bus(?:es)?)(?:,?(?: and| &)? ferr(?:y|ies))?)) (?:(?:(?:(?:is|are|has been|have been|remains?) (?:now |all |currently |temporarily |immediately )*)?(?:suspended|cancell?ed|halted|shut down)|(?:is|are) (?:now |currently )?not (?:running|operating))(?! (?:on|along|between|near|via|past|beyond|across|for|from|to|by|if|unless|except|excluding|other|starting|beginning|tomorrow|at (?!this time|\\d)|in (?!effect|response|anticipation|observance)|effective (?!immediately|today|now))\\b)|will (?:not (?:run|operate|be (?:running|operating))|be (?:suspended|cancell?ed|halted|shut down)) (?:today|tonight|immediately|until further notice|due to|at \\d)(?![^.]{0,80}\\b(?:tomorrow|(?:mon|tues|wednes|thurs|fri|satur|sun)day|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.? \\d)\\b))",
-            "^(?!.*\\b(?:stops?|stations?|terminal|routes? \\d|lines?|detour\\w*|street|ave|avenue)\\b).*(?<!\\b(?:by|of|for|on|other) )\\brta(?:['’]s)? (?:transit )?(?:service|services|operations) (?:(?:(?:(?:is|are|has been|have been|remains?) (?:now |all |currently |temporarily |immediately )*)?(?:suspended|cancell?ed|halted|shut down)|(?:is|are) (?:now |currently )?not (?:running|operating))(?! (?:on|along|between|near|via|past|beyond|across|for|from|to|by|if|unless|except|excluding|other|starting|beginning|tomorrow|at (?!this time|\\d)|in (?!effect|response|anticipation|observance)|effective (?!immediately|today|now))\\b)|will (?:not (?:run|operate|be (?:running|operating))|be (?:suspended|cancell?ed|halted|shut down)) (?:today|tonight|immediately|until further notice|due to|at \\d)(?![^.]{0,80}\\b(?:tomorrow|(?:mon|tues|wednes|thurs|fri|satur|sun)day|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.? \\d)\\b))",
-            "(?<!\\b(?:by|of|for|on) )\\brta has (?:ceased|suspended|shut down) (?:all )?(?:service|operations)(?! (?:on|along|between|near|via|past|beyond|across|for|from|to|by|if|unless|except|excluding|other|starting|beginning|tomorrow|at (?!this time|\\d)|in (?!effect|response|anticipation|observance)|effective (?!immediately|today|now))\\b)"
+            "\\ball (?:of )?(?:the )?(?:new orleans )?(?:rta(?:['’]s)? )?(?:(?:(?:(?:bus(?:es)?|streetcars?)(?:,| and| &) (?:streetcars?|bus(?:es)?)(?:,?(?: and| &)? ferr(?:y|ies))?) )?(?:service|services|operations)|(?:(?:bus(?:es)?|streetcars?)(?:,| and| &) (?:streetcars?|bus(?:es)?)(?:,?(?: and| &)? ferr(?:y|ies))?)) (?:(?:(?:(?:is|are|has been|have been|remains?) (?:now |all |currently |temporarily |immediately )*)?(?:suspended|cancell?ed|halted|shut down)|(?:is|are) (?:now |currently )?not (?:running|operating))(?! (?:on|along|between|near|via|past|beyond|across|for|from|to|by|if|unless|except|excluding|other|starting|beginning|tomorrow|at (?!this time|\\d)|in (?!effect|response|anticipation|observance)|effective (?!immediately|today|now))\\b)|will (?:not (?:run|operate|be (?:running|operating))|be (?:suspended|cancell?ed|halted|shut down)) (?:today|tonight|immediately|until further notice|due to|at \\d)(?![^.]{0,80}\\b(?:tomorrow|(?:mon|tues|wednes|thurs|fri|satur|sun)day|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.? \\d)\\b))"
           ]
         },
         "result": {
