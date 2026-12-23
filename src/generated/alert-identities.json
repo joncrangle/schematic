@@ -1023,6 +1023,21 @@
       },
       "tripBuckets": 2
     },
+    "gotriangle": {
+      "sourceHash": "3b89e524e0fbeb99f8a87e2441d0defd4a76bce1d0aac94a1f94e5cad3f4c9df",
+      "generation": "16c7516e489bdd0b1e4cd6e5855098e2ae4eaac28dd0b59d4201696e3967c545",
+      "trips": {
+        "0": {
+          "hash": "30a64dfabe4915bfa4440cecf351ee106ff28ebc00a4c52684903f11321c0c1a",
+          "bytes": 39255
+        },
+        "1": {
+          "hash": "64854bdc8efe61322c1957ec1e5698996bb648bace030d56905d17498aecaada",
+          "bytes": 38189
+        }
+      },
+      "tripBuckets": 2
+    },
     "gova": {
       "sourceHash": "e08d4030cec6dcda87b9903d1034694e8403e130b7a5fdf45cfbd8812227c631",
       "generation": "2d4a0417c3b0de0bd2a86079d10ff81d9d6fd4f055d91a9edd34ccc8b77196d3",

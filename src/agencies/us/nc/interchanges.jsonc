@@ -4,6 +4,361 @@
 
 [
   {
+    "id": "chapel-hill-transit-gotriangle-carrboroweaverstmarket-02b447d13888",
+    "endpoints": [
+      {
+        "agencyId": "chapel-hill-transit",
+        "stationName": "Carrboro Weaver St Market",
+        "stationId": "carrboro"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "E Main St at Weaver St Realty (EB)",
+        "feedStopIds": [
+          "11998"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chapel-hill-transit-gotriangle-carrboroweaverstmarket-a38b9c34bac8",
+    "endpoints": [
+      {
+        "agencyId": "chapel-hill-transit",
+        "stationName": "Carrboro Weaver St Market",
+        "stationId": "carrboro"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "E Main St at Jade Palace (WB)",
+        "feedStopIds": [
+          "11996"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chapel-hill-transit-gotriangle-franklincolumbia-a5fdda5dd865",
+    "endpoints": [
+      {
+        "agencyId": "chapel-hill-transit",
+        "stationName": "Franklin & Columbia",
+        "stationId": "franklin-columbia"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "E Franklin St at Pickard Ln (WB)",
+        "feedStopIds": [
+          "1471"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chapel-hill-transit-gotriangle-franklincolumbia-dfa1eeb6b99a",
+    "endpoints": [
+      {
+        "agencyId": "chapel-hill-transit",
+        "stationName": "Franklin & Columbia",
+        "stationId": "franklin-columbia"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "S Columbia St at Fraternity Ct (SB)",
+        "feedStopIds": [
+          "1422",
+          "1424"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chapel-hill-transit-gotriangle-franklincolumbia-ec57f74ffbc9",
+    "endpoints": [
+      {
+        "agencyId": "chapel-hill-transit",
+        "stationName": "Franklin & Columbia",
+        "stationId": "franklin-columbia"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "N Columbia St at W Franklin St (SB)",
+        "feedStopIds": [
+          "1421",
+          "1423",
+          "1426",
+          "1469"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chapel-hill-transit-gotriangle-franklincolumbia-f33aa223a7d2",
+    "endpoints": [
+      {
+        "agencyId": "chapel-hill-transit",
+        "stationName": "Franklin & Columbia",
+        "stationId": "franklin-columbia"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "E Franklin St at Planetarium (EB)",
+        "feedStopIds": [
+          "1470"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chapel-hill-transit-gotriangle-franklinsteastgate-0b0f34e2f954",
+    "endpoints": [
+      {
+        "agencyId": "chapel-hill-transit",
+        "stationName": "East Franklin Street at Elliott Road Eastbound",
+        "feedStopIds": [
+          "8554913"
+        ]
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Franklin St & Eastgate",
+        "stationId": "franklin"
+      }
+    ]
+  },
+  {
+    "id": "chapel-hill-transit-gotriangle-franklinsteastgate-32455bba4fb3",
+    "endpoints": [
+      {
+        "agencyId": "chapel-hill-transit",
+        "stationName": "East Franklin Street a Booker Creek",
+        "feedStopIds": [
+          "8554929"
+        ]
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Franklin St & Eastgate",
+        "stationId": "franklin"
+      }
+    ]
+  },
+  {
+    "id": "chapel-hill-transit-gotriangle-franklinsteastgate-4c2d9643cacd",
+    "endpoints": [
+      {
+        "agencyId": "chapel-hill-transit",
+        "stationName": "East Franklin Street at Elliott Road Westbound",
+        "feedStopIds": [
+          "8554930"
+        ]
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Franklin St & Eastgate",
+        "stationId": "franklin"
+      }
+    ]
+  },
+  {
+    "id": "chapel-hill-transit-gotriangle-franklinsteastgate-619604f2412b",
+    "endpoints": [
+      {
+        "agencyId": "chapel-hill-transit",
+        "stationName": "East Franklin Street at Eastgate Shopping",
+        "feedStopIds": [
+          "8554914"
+        ]
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Franklin St & Eastgate",
+        "stationId": "franklin"
+      }
+    ]
+  },
+  {
+    "id": "chapel-hill-transit-gotriangle-fridaycenterparkride",
+    "endpoints": [
+      {
+        "agencyId": "chapel-hill-transit",
+        "stationName": "Friday Center Park & Ride",
+        "stationId": "friday-center"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "NC 54 at Friday Center Dr",
+        "feedStopIds": [
+          "1444",
+          "1445"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chapel-hill-transit-gotriangle-jonesferryparkride",
+    "endpoints": [
+      {
+        "agencyId": "chapel-hill-transit",
+        "stationName": "Jones Ferry Park & Ride",
+        "stationId": "jones-ferry-park-and-ride"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Jones Ferry Park-and-Ride",
+        "feedStopIds": [
+          "12718"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chapel-hill-transit-gotriangle-unchospitals-29a56aee742d",
+    "endpoints": [
+      {
+        "agencyId": "chapel-hill-transit",
+        "stationName": "UNC Hospitals",
+        "stationId": "unc-hospitals",
+        "feedStopIds": [
+          "8508184",
+          "8509024",
+          "8514178",
+          "8515464",
+          "8554875"
+        ]
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "UNC Hospitals",
+        "stationId": "unc",
+        "feedStopIds": [
+          "11442",
+          "12452",
+          "1416",
+          "1427",
+          "1428"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "chapel-hill-transit": {
+        "dx": -82.6,
+        "dy": 0
+      },
+      "gotriangle": {
+        "dx": -51.65,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "chapel-hill-transit-gotriangle-unchospitals-4841c42e8b01",
+    "endpoints": [
+      {
+        "agencyId": "chapel-hill-transit",
+        "stationName": "UNC Hospitals",
+        "stationId": "unc-hospitals"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Pittsboro St at Credit Union (SB)",
+        "feedStopIds": [
+          "1418",
+          "1419",
+          "1425"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "goapex-gotriangle-apexparkride-7c9ca9909a34",
+    "endpoints": [
+      {
+        "agencyId": "goapex",
+        "stationName": "Apex Park & Ride",
+        "stationId": "apex-park-ride"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Hughes St at Williams St (NB)",
+        "feedStopIds": [
+          "1582",
+          "1583"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "goapex-gotriangle-apexparkride-b4d5f1ea1b26",
+    "endpoints": [
+      {
+        "agencyId": "goapex",
+        "stationName": "Apex Park & Ride",
+        "stationId": "apex-park-ride"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "E Williams St at S Hughes St (Park and Ride (SB))",
+        "feedStopIds": [
+          "12827",
+          "12828"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "goapex-gotriangle-apextownhall",
+    "endpoints": [
+      {
+        "agencyId": "goapex",
+        "stationName": "Apex Town Hall",
+        "stationId": "apex-town-hall"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Mason St at Old Mill Village Dr (NB) Apex Town Hal",
+        "feedStopIds": [
+          "1584",
+          "1585"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "goapex-gotriangle-wwilliamshaddonhall-bd65ccacc733",
+    "endpoints": [
+      {
+        "agencyId": "goapex",
+        "stationName": "W Williams & Haddon Hall",
+        "stationId": "haddon-hall"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Williams St (NC55) at Haddon Hall",
+        "feedStopIds": [
+          "2083"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "goapex-gotriangle-wwilliamshaddonhall-e5f8c3dc35a0",
+    "endpoints": [
+      {
+        "agencyId": "goapex",
+        "stationName": "W Williams & Haddon Hall",
+        "stationId": "haddon-hall"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Williams St (NC 55) at Beaver Creek Commons",
+        "feedStopIds": [
+          "1576"
+        ]
+      }
+    ]
+  },
+  {
     "id": "godurham-goraleigh-brier-creek-skyland-ridge",
     "endpoints": [
       {
@@ -18,6 +373,367 @@
         "stationName": "Brier Creek Pkwy at Skyland Ridge Pkwy",
         "feedStopIds": [
           "120"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "godurham-gotriangle-alstonavedupreest-6b29f9ce3a62",
+    "endpoints": [
+      {
+        "agencyId": "godurham",
+        "stationName": "Alston Ave & Dupree St",
+        "stationId": "alston-dupree"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Alston ave at Dupree St (NB)",
+        "feedStopIds": [
+          "12770"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "godurham-gotriangle-alstonavedupreest-dc79cf7c7ec0",
+    "endpoints": [
+      {
+        "agencyId": "godurham",
+        "stationName": "Alston Ave & Dupree St",
+        "stationId": "alston-dupree"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Alston St at Dupree St (SB)",
+        "feedStopIds": [
+          "12769"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "godurham-gotriangle-dukemedicalcenter-4d9f31cf364c",
+    "endpoints": [
+      {
+        "agencyId": "godurham",
+        "stationName": "Erwin Rd at LaSalle St (EB)",
+        "feedStopIds": [
+          "5460"
+        ]
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Duke Medical Center",
+        "stationId": "duke"
+      }
+    ]
+  },
+  {
+    "id": "godurham-gotriangle-dukemedicalcenter-9dca55990b8d",
+    "endpoints": [
+      {
+        "agencyId": "godurham",
+        "stationName": "LaSalle St at Campus Walk Dr (Holly Hill",
+        "feedStopIds": [
+          "5718"
+        ]
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Duke Medical Center",
+        "stationId": "duke"
+      }
+    ]
+  },
+  {
+    "id": "godurham-gotriangle-dukevahospitals",
+    "endpoints": [
+      {
+        "agencyId": "godurham",
+        "stationName": "Duke & VA Hospitals",
+        "stationId": "duke-hospital",
+        "feedStopIds": [
+          "6104"
+        ]
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Duke Medical Center",
+        "stationId": "duke",
+        "feedStopIds": [
+          "11701",
+          "11816",
+          "12616",
+          "12618",
+          "12638",
+          "1560",
+          "1561"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "godurham": {
+        "dx": 0,
+        "dy": 28
+      },
+      "gotriangle": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "godurham-gotriangle-nc55nc54",
+    "endpoints": [
+      {
+        "agencyId": "godurham",
+        "stationName": "NC 55 & NC 54",
+        "stationId": "nc55-nc54"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "NC 54 at NC 55 (WB)",
+        "feedStopIds": [
+          "12156",
+          "12179",
+          "1642",
+          "1645"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "godurham-gotriangle-southpointmall",
+    "endpoints": [
+      {
+        "agencyId": "godurham",
+        "stationName": "Southpoint Mall",
+        "stationId": "southpoint"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Southpoint",
+        "stationId": "southpoint",
+        "feedStopIds": [
+          "12154",
+          "12855"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "godurham": {
+        "dx": -76.6,
+        "dy": 0
+      },
+      "gotriangle": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "godurham-gotriangle-southsquare-b184194fd6f4",
+    "endpoints": [
+      {
+        "agencyId": "godurham",
+        "stationName": "Westgate Dr at South Square (Burger King",
+        "feedStopIds": [
+          "6075"
+        ]
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "South Square",
+        "stationId": "south-square"
+      }
+    ]
+  },
+  {
+    "id": "godurham-gotriangle-southsquare-e09a0470ba95",
+    "endpoints": [
+      {
+        "agencyId": "godurham",
+        "stationName": "University Dr at Westgate Dr (WB)",
+        "feedStopIds": [
+          "5133"
+        ]
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "South Square",
+        "stationId": "south-square"
+      }
+    ]
+  },
+  {
+    "id": "goraleigh-gotriangle-aventferrywesternblvd",
+    "endpoints": [
+      {
+        "agencyId": "goraleigh",
+        "stationName": "Avent Ferry & Western Blvd",
+        "stationId": "avent-ferry-western"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Western Blvd at Morrill Dr (WB)",
+        "feedStopIds": [
+          "1802",
+          "1803"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "goraleigh-gotriangle-goraleigh",
+    "endpoints": [
+      {
+        "agencyId": "goraleigh",
+        "stationName": "GoRaleigh Station",
+        "stationId": "goraleigh-station",
+        "feedStopIds": [
+          "127"
+        ]
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "GoRaleigh Station",
+        "stationId": "goraleigh",
+        "feedStopIds": [
+          "1188",
+          "12651",
+          "2214"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "goraleigh": {
+        "dx": 82.6,
+        "dy": -28
+      },
+      "gotriangle": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "goraleigh-gotriangle-gormanstaventferry",
+    "endpoints": [
+      {
+        "agencyId": "goraleigh",
+        "stationName": "Gorman St & Avent Ferry",
+        "stationId": "avent-ferry-gorman"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Trailwood at Walnut Creek Trail (SB)",
+        "feedStopIds": [
+          "12844",
+          "12845"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "goraleigh-gotriangle-hillsboroughstdixietrail",
+    "endpoints": [
+      {
+        "agencyId": "goraleigh",
+        "stationName": "Hillsborough St & Dixie Trail",
+        "stationId": "hillsborough-dixie"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Hillsborough St at Friendly Dr (EB)",
+        "feedStopIds": [
+          "12218",
+          "12226",
+          "12666"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "goraleigh-gotriangle-meredithcollege",
+    "endpoints": [
+      {
+        "agencyId": "goraleigh",
+        "stationName": "Meredith College",
+        "stationId": "meredith-college",
+        "feedStopIds": [
+          "625"
+        ]
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Meredith College",
+        "stationId": "meredith",
+        "feedStopIds": [
+          "12228",
+          "1853"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "goraleigh": {
+        "dx": 0,
+        "dy": -28
+      },
+      "gotriangle": {
+        "dx": 72.75,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "goraleigh-gotriangle-triangletowncenter",
+    "endpoints": [
+      {
+        "agencyId": "goraleigh",
+        "stationName": "Triangle Town Center",
+        "stationId": "triangle-town-center"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Triangle Town Center P&R",
+        "feedStopIds": [
+          "1381"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "goraleigh-gotriangle-wakemed",
+    "endpoints": [
+      {
+        "agencyId": "goraleigh",
+        "stationName": "WakeMed",
+        "stationId": "wakemed"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "New Bern Ave at Wake Med",
+        "feedStopIds": [
+          "11636",
+          "1957"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "goraleigh-gotriangle-westernblvdjonesfranklin",
+    "endpoints": [
+      {
+        "agencyId": "goraleigh",
+        "stationName": "Western Blvd & Jones Franklin",
+        "stationId": "western-jones-franklin"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Western Blvd at Jones Franklin Rd",
+        "feedStopIds": [
+          "10952",
+          "11833"
         ]
       }
     ]
