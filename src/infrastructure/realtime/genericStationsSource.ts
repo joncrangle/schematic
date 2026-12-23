@@ -588,7 +588,8 @@ function decodeStationDeparturesJson(
     for (const [predictionIndex, minutes] of parseStationDepartureMinutes(
       entry.nextTrains,
     ).entries()) {
-      const predictedTime = baseNow + Math.max(1_000, minutes * 60_000);
+      // A second past each minute keeps a due train in the future and a full minute from the next.
+      const predictedTime = baseNow + minutes * 60_000 + 1_000;
       arrivals.push({
         tripId: `station-${stopId}-${routeId}-${directionId}-${entryIndex}-${predictionIndex}`,
         routeId,

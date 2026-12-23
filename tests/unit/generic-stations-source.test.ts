@@ -734,7 +734,7 @@ describe("generic stations source", () => {
         directionId: 0,
         label: "Northbound",
         generatedLabel: "northbound",
-        times: [1_700_000_300_000],
+        times: [1_700_000_301_000],
       },
     ]);
   });
@@ -860,7 +860,7 @@ describe("generic stations source", () => {
     const [station] = await Effect.runPromise(source.fetchByIds({ stationIds: ["union"] }));
 
     expect(station?.arrivals).toEqual([
-      { directionId: 0, label: "→ Oshawa", times: [1_700_000_300_000], lineId: "LE" },
+      { directionId: 0, label: "→ Oshawa", times: [1_700_000_301_000], lineId: "LE" },
     ]);
   });
 
@@ -1369,8 +1369,8 @@ describe("a metro terminal whose bulk feed lists only arriving trains", () => {
   const arriving = [call("in-1", 3, 9), call("in-2", 8, 9)];
 
   it("lists the operator's own departures once, from the leaving platform alone", async () => {
-    const { rows, boards } = await read("stated", "subway", "4, 9", arriving);
-    expect(rows).toEqual([["Southbound", 4, 9]]);
+    const { rows, boards } = await read("stated", "subway", "0, 1, 9", arriving);
+    expect(rows).toEqual([["Southbound", 0, 1, 9]]);
     expect(boards).toEqual(["https://stated.test/board/leave"]);
   });
 
