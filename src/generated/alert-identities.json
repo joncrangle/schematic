@@ -2167,6 +2167,17 @@
         "bytes": 13765
       }
     },
+    "monterey-park-spirit-bus": {
+      "sourceHash": "b12e3819ff3c88e841d53109fed145d9cd188ecfa6da6bbcba1873b24aadaef5",
+      "generation": "02b76dd21e19d1ec6256731a5e19376c537117c5785b2866b65b51aa9ef134d8",
+      "trips": {
+        "0": {
+          "hash": "0a217b00ff0c3b3cc1796a11f004fdd12ef192678e809ffea4fb38030464b72b",
+          "bytes": 825
+        }
+      },
+      "tripBuckets": 1
+    },
     "monterey-salinas-transit": {
       "sourceHash": "e9ad71aa1948255ea9dd6bc4d4d0eec9a7037edb704d2bd039abb85966c8d6d5",
       "generation": "9d8a56b56fb48c5f19e80ed99f28c81ad7c8c6a541352d6422ab7b8d6d4517d1",
