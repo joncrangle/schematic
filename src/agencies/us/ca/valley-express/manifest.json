@@ -1,0 +1,246 @@
+{
+  "id": "valley-express",
+  "name": "Valley Express",
+  "shortName": "Valley Express",
+  "serviceArea": "Santa Paula, Fillmore and Piru, California",
+  "brandColor": "#0072CE",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 34.33,
+      "maxLat": 34.372,
+      "minLon": -119.098,
+      "maxLon": -119.046
+    },
+    {
+      "minLat": 34.388,
+      "maxLat": 34.42,
+      "minLon": -118.937,
+      "maxLon": -118.78
+    },
+    {
+      "minLat": 34.274,
+      "maxLat": 34.306,
+      "minLon": -118.882,
+      "maxLon": -118.832
+    }
+  ],
+  "focus": {
+    "lat": 34.398078,
+    "lon": -118.914917
+  },
+  "cityPresets": [
+    {
+      "name": "Fillmore Terminal",
+      "lat": 34.398078,
+      "lon": -118.914917
+    },
+    {
+      "name": "Santa Paula City Hall",
+      "lat": 34.352029,
+      "lon": -119.059761
+    },
+    {
+      "name": "Piru Square",
+      "lat": 34.415344,
+      "lon": -118.793519
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Valley Express (Ventura County Transportation Commission), via GMV Syncromatics",
+    "url": "https://www.valleyexpressbus.org/",
+    "license": "Published on GovCBus by GMV Syncromatics without a key or terms gate. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["3638", "6466", "4251", "4252", "3639"],
+  "staticTopology": {
+    "source": "seed",
+    "sourceAgencyIds": ["149"],
+    "feeds": [
+      {
+        "name": "GovCBus shared GTFS, Valley Express operator",
+        "url": "https://govcbus.com/gtfs",
+        "cacheFileName": "govcbus-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0072CE",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "4251": "A",
+    "4252": "B",
+    "3638": "Fillmore",
+    "3639": "Piru",
+    "6466": "Moorpark",
+    "4249": "Rio Vista AM",
+    "4250": "School",
+    "4253": "Rio Vista PM"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://govcbus.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://govcbus.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://govcbus.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["A", "B", "Fillmore", "3639", "Moorpark"],
+    "routeLineMap": {
+      "4251": "A",
+      "4252": "B",
+      "3638": "Fillmore",
+      "3639": "3639",
+      "6466": "Moorpark"
+    },
+    "rules": [
+      {
+        "priority": 195,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:system[- ]?wide|service|transit|valley express|buses|christmas|thanksgiving|new year|holiday|memorial day|independence day|labor day)\\b.*\\bclosed\\b",
+            "\\bclosed\\b.*\\b(?:christmas|thanksgiving|new year|holiday|memorial day|independence day|labor day)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 58,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": ["\\bclos(?:ed|ures?|ing)\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

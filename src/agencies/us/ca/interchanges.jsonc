@@ -3727,5 +3727,130 @@
         "stationId": "csusb"
       }
     ]
+  },
+  {
+    "id": "valley-express-vctc-intercity-communityseniorcenter",
+    "endpoints": [
+      {
+        "agencyId": "valley-express",
+        "stationName": "Community-Senior Center",
+        "stationId": "community-center"
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Santa Paula DMV (Harvard & Steckel)",
+        "feedStopIds": [
+          "9030443"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "valley-express-vctc-intercity-fillmore",
+    "endpoints": [
+      {
+        "agencyId": "valley-express",
+        "stationName": "Fillmore Terminal",
+        "stationId": "fillmore-terminal",
+        "feedStopIds": [
+          "3797672",
+          "3797673",
+          "3797686",
+          "3798032",
+          "3798033",
+          "3799637"
+        ]
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Fillmore",
+        "stationId": "fillmore"
+      }
+    ],
+    "badgeOffsets": {
+      "valley-express": {
+        "dx": -55.5,
+        "dy": 28
+      },
+      "vctc-intercity": {
+        "dx": 92,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "valley-express-vctc-intercity-moorparkcollege",
+    "endpoints": [
+      {
+        "agencyId": "valley-express",
+        "stationName": "Moorpark College",
+        "stationId": "moorpark-college"
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Moorpark College",
+        "stationId": "moorpark-college"
+      }
+    ],
+    "badgeOffsets": {
+      "vctc-intercity": {
+        "dx": 0,
+        "dy": -36
+      },
+      "valley-express": {
+        "dx": 53.5,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "valley-express-vctc-intercity-santapaulacityhall",
+    "endpoints": [
+      {
+        "agencyId": "valley-express",
+        "stationName": "Santa Paula City Hall",
+        "stationId": "santa-paula-city-hall",
+        "feedStopIds": [
+          "3797140",
+          "3797141",
+          "3797483",
+          "3797484",
+          "3797485",
+          "3797490"
+        ]
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Santa Paula",
+        "stationId": "santa-paula"
+      }
+    ],
+    "badgeOffsets": {
+      "valley-express": {
+        "dx": -55.5,
+        "dy": -28
+      },
+      "vctc-intercity": {
+        "dx": -92,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "valley-express-vctc-intercity-santapaulakmart",
+    "endpoints": [
+      {
+        "agencyId": "valley-express",
+        "stationName": "Santa Paula Kmart",
+        "stationId": "kmart"
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Santa Paula Kmart",
+        "feedStopIds": [
+          "4461538"
+        ]
+      }
+    ]
   }
 ]
