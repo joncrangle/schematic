@@ -303,6 +303,7 @@ export interface SchedulePreparationOptions extends PredictionIdentityOptions {
   readonly tripRoutes?: ReadonlyMap<string, import("~/domain/surface/boarding").TripRoute>;
   readonly idNamespace?: string;
   readonly predictionTimeSource?: "static-with-delay";
+  readonly ignoreCalendarRemovals?: true;
   readonly stopIdAliases?: "static-code";
   readonly stopIdOverrides?: Readonly<Record<string, string>>;
   readonly getScheduledStopTimes?: ScheduledStopLookup;
@@ -472,6 +473,10 @@ export function prepareScheduledPredictions(
                 routeId: trip.routeId,
                 stopId: stop.stopId,
                 stopSequence: stop.stopSequence,
+                // Only a stated delay vouches that a removed trip is running.
+                ...(options.ignoreCalendarRemovals && !absolute
+                  ? { ignoreCalendarRemovals: true as const }
+                  : {}),
               });
             }
           }
