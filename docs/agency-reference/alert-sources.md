@@ -1113,6 +1113,12 @@ Prefer it to a new parser for one operator's markup. A selector is one `.class`,
 - **`archiveAfterMinutes`** moves a notice published longer ago to the category
   `notice-blocks-archive`. Use it for a news list with no end dates: old posts stay listed,
   and rules can rate them as information without hiding one that still applies.
+- **`posted`** selects the date on an article's own page, such as `Posted on November 9, 2026` or
+  an ISO stamp.
+  The page must hold exactly one notice and one such date, today or earlier, or the source
+  fails. The notice starts on that date, and Core reads its dates without a year from it, so an
+  article left up at a fixed URL never closes the same holidays again next year. Pair it with
+  `archiveAfterMinutes`. A daemon relay passes on the start alone, so read such a page directly.
 
 Dates come only from a line that is wholly a caption: `Effective 12/25/2026`,
 `Published: Nov 24, 2026`, or `Starts Aug. 9, 2026 at 11:00 am EDT · Ends …`, in the
@@ -1568,6 +1574,11 @@ These run after decoding, for direct and daemon sources alike:
   dated the same way. A row where service runs until noon and is "then closed for the rest of
   the day" closes no whole day, and any other row leaves the list unread.
 
+  A bare list of holidays under "Service is not provided on the following holidays:", or under
+  "Fictional Transit bus services close on the day of the following holidays:" as the notice's
+  first line or title, is dated the same way. It needs at least three holidays. An unknown name, a
+  repeated one, or any other line that isn't a known standing remark leaves the whole list unread.
+
   "Christmas Day (Fri Dec 25): no service except 991." adds a severe part for every line in
   `lineIds` but 991, and never one for the network. The route left running must be one of
   `lineIds`, and no other sentence may name the day. A greeting such as "Attn All FAT
@@ -1603,6 +1614,11 @@ These run after decoding, for direct and daemon sources alike:
   undated lines under it, up to a blank line or a line with a date of its own.
   The weekday must fit the date, and must show which number is the month.
 
+  A notice laid out as two or more parts, each under a bare date such as "December 25", gives each
+  part its date. A part that says "Offices are closed and there is no service", or "No FT Service"
+  by the agency's name, closes that day. "Office Closed - Federal Holiday" closes none, and "No …
+  Service" for one of the `separateServices` is passed over.
+
   These say nothing about whether service runs on a closed day:
 
   - A sentence that closes only the agency's own offices. "Fictional and its
@@ -1616,11 +1632,19 @@ These run after decoding, for direct and daemon sources alike:
   When a notice gives its own "Effective Date: 12/15/26", a holiday it names
   without a date is the first one after that day, even once the holiday passes.
 
+  "Fictional Transit will suspend all bus service, including the Harbor Shuttle, on Thanksgiving
+  Day (November 26) and Christmas Day (December 25)" closes each day it lists. Every holiday needs
+  its own date, and wording that bounds or excepts part of it leaves the sentence unread. In a
+  city's notice, a sentence about garbage collection and the transfer station's days and hours
+  after it say nothing about buses.
+
   A season's schedule may give each day a row, such as "Dec. 25 no service" or
   "Christmas Day (Friday, December 25) : No Service". A line that opens it must
   name the agency, so a neighbour's schedule on a shared board adds nothing. List
   the operator's other names for the whole service in **`closureNames`**, such as
-  "Smithers and District Transit System". A January date with the year just ended
+  "Smithers and District Transit System". Add `the shuttle` only where every route is that
+  shuttle. These names are also passed over in a title, so "Shuttle Closure" reads as "Closure".
+  A January date with the year just ended
   is read by its weekday. "No fixed-route service" closes the network even when
   the next sentence keeps ADA paratransit running. When a feed's period covers
   only the first of several closed days in a row, the next days are still added.

@@ -40,6 +40,8 @@ export interface NoticeBlocks {
   readonly titleRoutes?: true;
   readonly fragment?: true;
   readonly archiveAfterMinutes?: number;
+  /** Holds the date the page's one notice was posted, such as `Posted on November 9, 2026`. */
+  readonly posted?: string;
 }
 
 const CATEGORY = "notice-blocks";
@@ -53,6 +55,8 @@ const EFFECTIVE = /^Effective:?\s+([0-9]{1,2})\/([0-9]{1,2})\/([0-9]{4})$/i;
 const PERIOD = /^Starts\s+(.+?)(?:\s*·\s*Ends\s+(.+))?$/i;
 const STAMP =
   /^([a-z]{3})[a-z]*\.?\s+([0-9]{1,2}),\s*([0-9]{4})(?:\s+at\s+([0-9]{1,2}):([0-9]{2})\s*([ap])m(?:\s+[a-z]{2,5})?)?$/i;
+/** The stamp a site builder leaves for machines, such as `2026-12-16T08:58:35-07:00`. */
+const ISO_STAMP = /^[0-9]{4}(?:-[0-9]{2}){2}T[0-9]{2}(?::[0-9]{2}){2}(?:Z|[+-][0-9]{2}:[0-9]{2})$/;
 /** Fragments state `start | served | end` in Unix seconds ahead of their markup. */
 const FRAGMENT_PERIOD = /^\s*<!--\s*([0-9]{1,11})\s*\|\s*[0-9]+\s*\|\s*([0-9]{1,11})\s*-->/;
 const EXPIRES = /^Expires:?\s+([0-9]{1,2})\/([0-9]{1,2})\/([0-9]{4})$/gim;
@@ -308,6 +312,17 @@ function midnight(day: number, timeZone: string): number | undefined {
   );
 }
 
+/** When the page's one notice was posted. Without it, a date without a year has no safe reading. */
+function postingDate(page: Node, selector: string, now: number, timeZone: string): number {
+  const [date, ...others] = find(page, matcher(selector));
+  const text = date ? plain(date).replace(/^posted(?: on)?:? /i, "") : "";
+  const stamp = ISO_STAMP.test(text) ? Date.parse(text) : NaN;
+  const at = Number.isNaN(stamp) ? instant(text, timeZone) : stamp;
+  if (at === undefined || others.length || at > now)
+    throw new Error("Notice page has no single posting date");
+  return at;
+}
+
 type Period = { startsAt: number; endsAt?: number; publishedAt?: number };
 /** Reads labelled caption lines only. Anything unreadable or repeated leaves the notice open. */
 function period(lines: readonly string[], timeZone: string, now: number): Period {
@@ -430,6 +445,10 @@ export function decodeNoticeBlocks(
   const saysEmpty = (element: Element) => blocks.emptyTexts?.includes(plain(element)) === true;
   const isRoute = blocks.routes === undefined ? undefined : matcher(blocks.routes);
   const matched = new Set(find(document, isBlock));
+  const posted =
+    blocks.posted === undefined ? undefined : postingDate(page, blocks.posted, now, timeZone);
+  if (posted !== undefined && matched.size !== 1)
+    throw new Error("A posting date needs the one notice it dates");
   const nested = new Set([...matched].flatMap((block) => find(block, isBlock).slice(1)));
   const stated = blocks.fragment ? FRAGMENT_PERIOD.exec(html) : null;
   const alerts = new Map<string, GenericAlert>();
@@ -465,6 +484,10 @@ export function decodeNoticeBlocks(
     const wording = bodyLines.length ? bodyLines : lines;
     const listed = isListed ? linePeriod(lines[0] ?? "", timeZone) : undefined;
     const times: Period = listed ?? period(lines, timeZone, now);
+    if (posted !== undefined) {
+      if (times.startsAt === (times.publishedAt ?? 0)) times.startsAt = posted;
+      times.publishedAt = posted;
+    }
     const [from, until] = stated ? [Number(stated[1]) * 1000, Number(stated[2]) * 1000] : [0, 0];
     if (until > from && times.startsAt === 0 && times.endsAt === undefined) {
       times.startsAt = from;
@@ -523,7 +546,8 @@ export function decodeNoticeBlocks(
       stopScoped: false,
       startsAt: times.startsAt,
       ...(times.endsAt === undefined ? {} : { endsAt: times.endsAt }),
-      updatedAt: now,
+      // Dates without a year are read from it, so an old page never means this year's.
+      updatedAt: posted ?? now,
     });
   }
   if (!alerts.size && !isListed && !find(document, saysEmpty).length)
