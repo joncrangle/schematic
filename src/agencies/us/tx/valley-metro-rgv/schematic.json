@@ -1,0 +1,2699 @@
+{
+  "viewBoxWidth": 2500,
+  "viewBoxHeight": 1400,
+  "lines": [
+    {
+      "id": "TL-1",
+      "name": "Route 10",
+      "color": "#9F8BC4",
+      "points": [
+        {
+          "x": 1240,
+          "y": 340
+        },
+        {
+          "x": 1120,
+          "y": 460
+        },
+        {
+          "x": 1040,
+          "y": 540
+        },
+        {
+          "x": 1040,
+          "y": 560
+        },
+        {
+          "x": 1040,
+          "y": 660
+        },
+        {
+          "x": 1040,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "TL-3",
+      "name": "Route 12",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 1520,
+          "y": 860
+        },
+        {
+          "x": 1640,
+          "y": 740
+        },
+        {
+          "x": 1640,
+          "y": 300
+        },
+        {
+          "x": 1520,
+          "y": 420
+        },
+        {
+          "x": 1440,
+          "y": 340
+        },
+        {
+          "x": 1240,
+          "y": 340
+        },
+        {
+          "x": 1120,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "TL-4",
+      "name": "Route 14",
+      "color": "#3D63C9",
+      "points": [
+        {
+          "x": 1120,
+          "y": 460
+        },
+        {
+          "x": 1160,
+          "y": 500
+        },
+        {
+          "x": 1240,
+          "y": 500
+        },
+        {
+          "x": 1240,
+          "y": 580
+        },
+        {
+          "x": 1240,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "TL-45",
+      "name": "Route 15",
+      "color": "#8C8C8C",
+      "points": [
+        {
+          "x": 1120,
+          "y": 240
+        },
+        {
+          "x": 1120,
+          "y": 460
+        },
+        {
+          "x": 1240,
+          "y": 340
+        },
+        {
+          "x": 1360,
+          "y": 460
+        },
+        {
+          "x": 1360,
+          "y": 620
+        },
+        {
+          "x": 1260,
+          "y": 720
+        },
+        {
+          "x": 1160,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "TL-46",
+      "name": "Route 16",
+      "color": "#1726FF",
+      "points": [
+        {
+          "x": 1240,
+          "y": 500
+        },
+        {
+          "x": 1360,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "TL-47",
+      "name": "Route 17",
+      "color": "#00A186",
+      "points": [
+        {
+          "x": 940,
+          "y": 460
+        },
+        {
+          "x": 1120,
+          "y": 460
+        },
+        {
+          "x": 1160,
+          "y": 500
+        },
+        {
+          "x": 1240,
+          "y": 500
+        },
+        {
+          "x": 1240,
+          "y": 580
+        },
+        {
+          "x": 1160,
+          "y": 660
+        },
+        {
+          "x": 1160,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "TL-48",
+      "name": "Route 20",
+      "color": "#735537",
+      "points": [
+        {
+          "x": 820,
+          "y": 600
+        },
+        {
+          "x": 820,
+          "y": 720
+        },
+        {
+          "x": 820,
+          "y": 800
+        },
+        {
+          "x": 940,
+          "y": 800
+        },
+        {
+          "x": 1040,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "TL-8",
+      "name": "Route 21",
+      "color": "#8A2140",
+      "points": [
+        {
+          "x": 540,
+          "y": 940
+        },
+        {
+          "x": 540,
+          "y": 800
+        },
+        {
+          "x": 660,
+          "y": 680
+        },
+        {
+          "x": 660,
+          "y": 640
+        },
+        {
+          "x": 720,
+          "y": 580
+        },
+        {
+          "x": 720,
+          "y": 520
+        },
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 820,
+          "y": 600
+        },
+        {
+          "x": 820,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "TL-9",
+      "name": "Route 30",
+      "color": "#1835C9",
+      "points": [
+        {
+          "x": 1160,
+          "y": 1100
+        },
+        {
+          "x": 1160,
+          "y": 940
+        },
+        {
+          "x": 1160,
+          "y": 840
+        },
+        {
+          "x": 1220,
+          "y": 780
+        },
+        {
+          "x": 1240,
+          "y": 780
+        },
+        {
+          "x": 1180,
+          "y": 720
+        },
+        {
+          "x": 1160,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "TL-49",
+      "name": "Route 31",
+      "color": "#B8B8B8",
+      "points": [
+        {
+          "x": 1040,
+          "y": 800
+        },
+        {
+          "x": 1080,
+          "y": 840
+        },
+        {
+          "x": 1160,
+          "y": 840
+        },
+        {
+          "x": 1180,
+          "y": 860
+        },
+        {
+          "x": 1320,
+          "y": 860
+        },
+        {
+          "x": 1420,
+          "y": 860
+        },
+        {
+          "x": 1520,
+          "y": 860
+        },
+        {
+          "x": 1620,
+          "y": 860
+        },
+        {
+          "x": 1720,
+          "y": 860
+        },
+        {
+          "x": 1820,
+          "y": 760
+        },
+        {
+          "x": 1900,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "TL-11",
+      "name": "Route 32",
+      "color": "#0808FF",
+      "points": [
+        {
+          "x": 1420,
+          "y": 1100
+        },
+        {
+          "x": 1420,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "TL-12",
+      "name": "Route 40",
+      "color": "#6E7072",
+      "points": [
+        {
+          "x": 1900,
+          "y": 760
+        },
+        {
+          "x": 2080,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "TL-50",
+      "name": "Route 41",
+      "color": "#80243D",
+      "points": [
+        {
+          "x": 1900,
+          "y": 760
+        },
+        {
+          "x": 1960,
+          "y": 700
+        },
+        {
+          "x": 2040,
+          "y": 700
+        },
+        {
+          "x": 2040,
+          "y": 600
+        },
+        {
+          "x": 1900,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "TL-14",
+      "name": "Route 42",
+      "color": "#DE070E",
+      "points": [
+        {
+          "x": 1900,
+          "y": 960
+        },
+        {
+          "x": 1900,
+          "y": 860
+        },
+        {
+          "x": 1900,
+          "y": 760
+        },
+        {
+          "x": 1900,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "TL-15",
+      "name": "Route 43",
+      "color": "#70FFF5",
+      "points": [
+        {
+          "x": 1900,
+          "y": 960
+        },
+        {
+          "x": 1800,
+          "y": 1060
+        },
+        {
+          "x": 1800,
+          "y": 1100
+        },
+        {
+          "x": 1900,
+          "y": 1200
+        },
+        {
+          "x": 2000,
+          "y": 1300
+        }
+      ]
+    },
+    {
+      "id": "TL-16",
+      "name": "Route 44",
+      "color": "#B2CFA4",
+      "points": [
+        {
+          "x": 1900,
+          "y": 760
+        },
+        {
+          "x": 1900,
+          "y": 600
+        },
+        {
+          "x": 1820,
+          "y": 520
+        },
+        {
+          "x": 1720,
+          "y": 620
+        },
+        {
+          "x": 1720,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "TL-17",
+      "name": "Route 45",
+      "color": "#3A2BE0",
+      "points": [
+        {
+          "x": 1900,
+          "y": 760
+        },
+        {
+          "x": 1900,
+          "y": 960
+        },
+        {
+          "x": 2000,
+          "y": 1060
+        },
+        {
+          "x": 2100,
+          "y": 1060
+        },
+        {
+          "x": 2120,
+          "y": 1080
+        },
+        {
+          "x": 2120,
+          "y": 1220
+        }
+      ]
+    },
+    {
+      "id": "TL-18",
+      "name": "Route 50",
+      "color": "#FF5A5A",
+      "points": [
+        {
+          "x": 2120,
+          "y": 1220
+        },
+        {
+          "x": 2240,
+          "y": 1220
+        },
+        {
+          "x": 2300,
+          "y": 1160
+        },
+        {
+          "x": 2300,
+          "y": 1100
+        },
+        {
+          "x": 2340,
+          "y": 1060
+        },
+        {
+          "x": 2340,
+          "y": 960
+        },
+        {
+          "x": 2260,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "TL-31",
+      "name": "Route 60",
+      "color": "#1CFF14",
+      "points": [
+        {
+          "x": 320,
+          "y": 800
+        },
+        {
+          "x": 220,
+          "y": 800
+        },
+        {
+          "x": 160,
+          "y": 740
+        },
+        {
+          "x": 80,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "TL-20",
+      "name": "Route 61",
+      "color": "#2DE7FC",
+      "points": [
+        {
+          "x": 320,
+          "y": 800
+        },
+        {
+          "x": 220,
+          "y": 800
+        },
+        {
+          "x": 220,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "TL-21",
+      "name": "Route 62",
+      "color": "#A3246B",
+      "points": [
+        {
+          "x": 320,
+          "y": 800
+        },
+        {
+          "x": 400,
+          "y": 720
+        },
+        {
+          "x": 480,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "TL-22",
+      "name": "Green Line",
+      "color": "#066137",
+      "points": [
+        {
+          "x": 220,
+          "y": 800
+        },
+        {
+          "x": 320,
+          "y": 800
+        },
+        {
+          "x": 440,
+          "y": 800
+        },
+        {
+          "x": 540,
+          "y": 800
+        },
+        {
+          "x": 640,
+          "y": 800
+        },
+        {
+          "x": 820,
+          "y": 800
+        },
+        {
+          "x": 880,
+          "y": 860
+        },
+        {
+          "x": 940,
+          "y": 860
+        },
+        {
+          "x": 980,
+          "y": 900
+        },
+        {
+          "x": 1040,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "TL-36",
+      "name": "Orange Line",
+      "color": "#FF8400",
+      "points": [
+        {
+          "x": 2120,
+          "y": 1220
+        },
+        {
+          "x": 1900,
+          "y": 1000
+        },
+        {
+          "x": 1900,
+          "y": 760
+        },
+        {
+          "x": 1800,
+          "y": 860
+        },
+        {
+          "x": 1520,
+          "y": 860
+        },
+        {
+          "x": 1460,
+          "y": 800
+        },
+        {
+          "x": 1040,
+          "y": 800
+        },
+        {
+          "x": 1120,
+          "y": 720
+        },
+        {
+          "x": 1120,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "TL-38",
+      "name": "Red Line",
+      "color": "#EC1B25",
+      "points": [
+        {
+          "x": 2120,
+          "y": 1220
+        },
+        {
+          "x": 1900,
+          "y": 1000
+        },
+        {
+          "x": 1900,
+          "y": 760
+        },
+        {
+          "x": 1700,
+          "y": 960
+        },
+        {
+          "x": 1660,
+          "y": 960
+        },
+        {
+          "x": 1500,
+          "y": 800
+        },
+        {
+          "x": 1040,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "TL-41",
+      "name": "Blue Line",
+      "color": "#0307F0",
+      "points": [
+        {
+          "x": 2120,
+          "y": 1220
+        },
+        {
+          "x": 2240,
+          "y": 1220
+        },
+        {
+          "x": 2300,
+          "y": 1160
+        },
+        {
+          "x": 2300,
+          "y": 1100
+        },
+        {
+          "x": 2340,
+          "y": 1060
+        },
+        {
+          "x": 2340,
+          "y": 960
+        },
+        {
+          "x": 2260,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "TL-43",
+      "name": "Purple Line",
+      "color": "#A600E8",
+      "points": [
+        {
+          "x": 1520,
+          "y": 860
+        },
+        {
+          "x": 1500,
+          "y": 840
+        },
+        {
+          "x": 1160,
+          "y": 840
+        },
+        {
+          "x": 1100,
+          "y": 900
+        },
+        {
+          "x": 1040,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "TL-51",
+      "name": "Willacy Express",
+      "color": "#870387",
+      "points": [
+        {
+          "x": 1900,
+          "y": 760
+        },
+        {
+          "x": 1900,
+          "y": 400
+        },
+        {
+          "x": 1900,
+          "y": 280
+        },
+        {
+          "x": 1900,
+          "y": 160
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "mcallen",
+      "name": "McAllen Central Station",
+      "x": 1040,
+      "y": 800,
+      "lines": ["TL-1", "TL-48", "TL-49", "TL-36", "TL-38"],
+      "label": {
+        "x": 1054,
+        "y": 786,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "edinburg",
+      "name": "Edinburg Terminal",
+      "x": 1120,
+      "y": 460,
+      "lines": ["TL-1", "TL-3", "TL-4", "TL-45", "TL-47", "TL-36"],
+      "label": {
+        "x": 1136,
+        "y": 450,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "university-plaza",
+      "name": "University Plaza",
+      "x": 1240,
+      "y": 340,
+      "lines": ["TL-1", "TL-3", "TL-45"],
+      "label": {
+        "x": 1258,
+        "y": 330,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "trenton",
+      "name": "Walmart at Trenton",
+      "x": 1040,
+      "y": 560,
+      "lines": ["TL-1"],
+      "label": {
+        "x": 1058,
+        "y": 550,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "doctors-hospital",
+      "name": "Doctors Hospital",
+      "x": 1040,
+      "y": 660,
+      "lines": ["TL-1"],
+      "label": {
+        "x": 1058,
+        "y": 650,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "courthouse",
+      "name": "Hidalgo County Courthouse",
+      "x": 1240,
+      "y": 500,
+      "lines": ["TL-4", "TL-46", "TL-47"],
+      "label": {
+        "x": 1224,
+        "y": 490,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "courthouse-lots",
+      "name": "Courthouse Lots",
+      "x": 1360,
+      "y": 500,
+      "lines": ["TL-46"],
+      "label": {
+        "x": 1360,
+        "y": 532,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "heb-closner",
+      "name": "H-E-B at Closner",
+      "x": 1240,
+      "y": 580,
+      "lines": ["TL-4", "TL-47"],
+      "label": {
+        "x": 1258,
+        "y": 570,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vabl",
+      "name": "UTRGV VABL",
+      "x": 1240,
+      "y": 680,
+      "lines": ["TL-4"],
+      "label": {
+        "x": 1258,
+        "y": 670,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "juniors",
+      "name": "Juniors Supermarket",
+      "x": 1120,
+      "y": 240,
+      "lines": ["TL-45"],
+      "label": {
+        "x": 1138,
+        "y": 230,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "canton",
+      "name": "Walmart on Canton",
+      "x": 1360,
+      "y": 620,
+      "lines": ["TL-45"],
+      "label": {
+        "x": 1378,
+        "y": 610,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "shoppes",
+      "name": "The Shoppes at RGV",
+      "x": 1160,
+      "y": 720,
+      "lines": ["TL-45", "TL-47", "TL-9"],
+      "label": {
+        "x": 1178,
+        "y": 710,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "jackson",
+      "name": "Jackson Road",
+      "x": 940,
+      "y": 460,
+      "lines": ["TL-47"],
+      "label": {
+        "x": 924,
+        "y": 450,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "pharr",
+      "name": "Pharr",
+      "x": 1160,
+      "y": 840,
+      "lines": ["TL-9", "TL-49", "TL-43"],
+      "label": {
+        "x": 1178,
+        "y": 830,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "san-juan",
+      "name": "San Juan Basilica",
+      "x": 1240,
+      "y": 780,
+      "lines": ["TL-9"],
+      "label": {
+        "x": 1258,
+        "y": 770,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "heb-cage",
+      "name": "H-E-B at Cage",
+      "x": 1160,
+      "y": 940,
+      "lines": ["TL-9"],
+      "label": {
+        "x": 1178,
+        "y": 930,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pharr-bridge",
+      "name": "Pharr International Bridge",
+      "x": 1160,
+      "y": 1100,
+      "lines": ["TL-9"],
+      "label": {
+        "x": 1178,
+        "y": 1090,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "alamo",
+      "name": "Alamo",
+      "x": 1320,
+      "y": 860,
+      "lines": ["TL-49"],
+      "label": {
+        "x": 1338,
+        "y": 850,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "donna",
+      "name": "Donna",
+      "x": 1420,
+      "y": 860,
+      "lines": ["TL-49", "TL-11"],
+      "label": {
+        "x": 1438,
+        "y": 850,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "donna-bridge",
+      "name": "Donna Rio Bravo Bridge",
+      "x": 1420,
+      "y": 1100,
+      "lines": ["TL-11"],
+      "label": {
+        "x": 1438,
+        "y": 1090,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mid-valley",
+      "name": "STC Mid Valley Campus",
+      "x": 1520,
+      "y": 860,
+      "lines": ["TL-3", "TL-49", "TL-36", "TL-43"],
+      "label": {
+        "x": 1520,
+        "y": 890,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "elsa",
+      "name": "Elsa",
+      "x": 1520,
+      "y": 420,
+      "lines": ["TL-3"],
+      "label": {
+        "x": 1538,
+        "y": 410,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "la-villa",
+      "name": "La Villa City Hall",
+      "x": 1640,
+      "y": 300,
+      "lines": ["TL-3"],
+      "label": {
+        "x": 1658,
+        "y": 290,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mercedes",
+      "name": "Mercedes",
+      "x": 1620,
+      "y": 860,
+      "lines": ["TL-49"],
+      "label": {
+        "x": 1638,
+        "y": 850,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rgv-outlets",
+      "name": "RGV Outlets",
+      "x": 1660,
+      "y": 960,
+      "lines": ["TL-38"],
+      "label": {
+        "x": 1678,
+        "y": 950,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "la-feria",
+      "name": "La Feria",
+      "x": 1720,
+      "y": 860,
+      "lines": ["TL-49", "TL-16"],
+      "label": {
+        "x": 1738,
+        "y": 850,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "santa-rosa",
+      "name": "Santa Rosa City Hall",
+      "x": 1720,
+      "y": 620,
+      "lines": ["TL-16"],
+      "label": {
+        "x": 1738,
+        "y": 610,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "combes",
+      "name": "Combes City Hall",
+      "x": 1820,
+      "y": 520,
+      "lines": ["TL-16"],
+      "label": {
+        "x": 1838,
+        "y": 510,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harlingen",
+      "name": "Harlingen Terminal",
+      "x": 1900,
+      "y": 760,
+      "lines": ["TL-49", "TL-12", "TL-50", "TL-14", "TL-16", "TL-17", "TL-36", "TL-38", "TL-51"],
+      "label": {
+        "x": 1920,
+        "y": 746,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tstc",
+      "name": "TSTC Harlingen",
+      "x": 1900,
+      "y": 600,
+      "lines": ["TL-50", "TL-14", "TL-16"],
+      "label": {
+        "x": 1918,
+        "y": 590,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lemoyne",
+      "name": "LeMoyne Gardens",
+      "x": 2040,
+      "y": 600,
+      "lines": ["TL-50"],
+      "label": {
+        "x": 2058,
+        "y": 590,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sun-valley",
+      "name": "Sun Valley Mall",
+      "x": 2040,
+      "y": 700,
+      "lines": ["TL-50"],
+      "label": {
+        "x": 2058,
+        "y": 690,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harlingen-medical",
+      "name": "Harlingen Medical Center",
+      "x": 2080,
+      "y": 760,
+      "lines": ["TL-12"],
+      "label": {
+        "x": 2098,
+        "y": 750,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-san-benito",
+      "name": "Walmart San Benito",
+      "x": 1900,
+      "y": 860,
+      "lines": ["TL-14"],
+      "label": {
+        "x": 1918,
+        "y": 850,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "san-benito",
+      "name": "San Benito City Hall",
+      "x": 1900,
+      "y": 960,
+      "lines": ["TL-14", "TL-15", "TL-17"],
+      "label": {
+        "x": 1918,
+        "y": 950,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "los-indios",
+      "name": "Los Indios City Hall",
+      "x": 1800,
+      "y": 1100,
+      "lines": ["TL-15"],
+      "label": {
+        "x": 1818,
+        "y": 1090,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "military-highway",
+      "name": "Military Highway",
+      "x": 1900,
+      "y": 1200,
+      "lines": ["TL-15"],
+      "label": {
+        "x": 1918,
+        "y": 1190,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-brownsville",
+      "name": "Walmart Brownsville",
+      "x": 2000,
+      "y": 1300,
+      "lines": ["TL-15"],
+      "label": {
+        "x": 2018,
+        "y": 1290,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "los-fresnos",
+      "name": "Los Fresnos",
+      "x": 2100,
+      "y": 1060,
+      "lines": ["TL-17"],
+      "label": {
+        "x": 2118,
+        "y": 1050,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "brownsville",
+      "name": "Brownsville Metro Terminals",
+      "x": 2120,
+      "y": 1220,
+      "lines": ["TL-17", "TL-18", "TL-36", "TL-38", "TL-41"],
+      "label": {
+        "x": 2120,
+        "y": 1252,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "airport",
+      "name": "Brownsville Airport",
+      "x": 2240,
+      "y": 1220,
+      "lines": ["TL-18", "TL-41"],
+      "label": {
+        "x": 2258,
+        "y": 1210,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "amfels",
+      "name": "AMFELS",
+      "x": 2300,
+      "y": 1100,
+      "lines": ["TL-18", "TL-41"],
+      "label": {
+        "x": 2318,
+        "y": 1090,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "port-isabel",
+      "name": "Port Isabel",
+      "x": 2340,
+      "y": 960,
+      "lines": ["TL-18", "TL-41"],
+      "label": {
+        "x": 2358,
+        "y": 950,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "laguna-vista",
+      "name": "Laguna Vista",
+      "x": 2260,
+      "y": 880,
+      "lines": ["TL-18", "TL-41"],
+      "label": {
+        "x": 2278,
+        "y": 870,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sebastian",
+      "name": "Sebastian",
+      "x": 1900,
+      "y": 400,
+      "lines": ["TL-51"],
+      "label": {
+        "x": 1918,
+        "y": 390,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lyford",
+      "name": "Lyford City Hall",
+      "x": 1900,
+      "y": 280,
+      "lines": ["TL-51"],
+      "label": {
+        "x": 1918,
+        "y": 270,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "raymondville",
+      "name": "Willacy County Courthouse",
+      "x": 1900,
+      "y": 160,
+      "lines": ["TL-51"],
+      "label": {
+        "x": 1918,
+        "y": 150,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nursing-campus",
+      "name": "STC Nursing & Allied Health",
+      "x": 1040,
+      "y": 900,
+      "lines": ["TL-22", "TL-43"],
+      "label": {
+        "x": 1058,
+        "y": 890,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "stc-pecan",
+      "name": "STC Pecan Campus",
+      "x": 940,
+      "y": 860,
+      "lines": ["TL-22"],
+      "label": {
+        "x": 958,
+        "y": 850,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "workforce",
+      "name": "Workforce Solutions",
+      "x": 940,
+      "y": 800,
+      "lines": ["TL-48"],
+      "label": {
+        "x": 940,
+        "y": 832,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mission",
+      "name": "H-E-B Mission",
+      "x": 820,
+      "y": 800,
+      "lines": ["TL-48", "TL-8", "TL-22"],
+      "label": {
+        "x": 838,
+        "y": 790,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "griffin",
+      "name": "Conway at Griffin Parkway",
+      "x": 820,
+      "y": 720,
+      "lines": ["TL-48"],
+      "label": {
+        "x": 838,
+        "y": 710,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mile-3",
+      "name": "Conway at Mile 3",
+      "x": 820,
+      "y": 600,
+      "lines": ["TL-48", "TL-8"],
+      "label": {
+        "x": 838,
+        "y": 590,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "la-homa",
+      "name": "La Homa Road",
+      "x": 720,
+      "y": 520,
+      "lines": ["TL-8"],
+      "label": {
+        "x": 738,
+        "y": 510,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "penitas",
+      "name": "Pe\u00f1itas Walmart",
+      "x": 660,
+      "y": 640,
+      "lines": ["TL-8"],
+      "label": {
+        "x": 678,
+        "y": 630,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "la-joya",
+      "name": "La Joya Teaching Center",
+      "x": 640,
+      "y": 800,
+      "lines": ["TL-22"],
+      "label": {
+        "x": 658,
+        "y": 790,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sullivan",
+      "name": "Sullivan City",
+      "x": 540,
+      "y": 800,
+      "lines": ["TL-8", "TL-22"],
+      "label": {
+        "x": 558,
+        "y": 790,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "los-ebanos",
+      "name": "Los Ebanos Ferry",
+      "x": 540,
+      "y": 940,
+      "lines": ["TL-8"],
+      "label": {
+        "x": 558,
+        "y": 930,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "alto-bonito",
+      "name": "Alto Bonito",
+      "x": 440,
+      "y": 800,
+      "lines": ["TL-22"],
+      "label": {
+        "x": 458,
+        "y": 790,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rgc",
+      "name": "Rio Grande City Bus Station",
+      "x": 320,
+      "y": 800,
+      "lines": ["TL-31", "TL-20", "TL-21", "TL-22"],
+      "label": {
+        "x": 320,
+        "y": 834,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "stc-starr",
+      "name": "STC Starr County",
+      "x": 220,
+      "y": 800,
+      "lines": ["TL-31", "TL-20", "TL-22"],
+      "label": {
+        "x": 238,
+        "y": 790,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "escobares",
+      "name": "Escobares City Hall",
+      "x": 160,
+      "y": 740,
+      "lines": ["TL-31"],
+      "label": {
+        "x": 160,
+        "y": 724,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "roma",
+      "name": "Roma City Hall",
+      "x": 80,
+      "y": 740,
+      "lines": ["TL-31"],
+      "label": {
+        "x": 80,
+        "y": 772,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "starr-annex",
+      "name": "Starr Courthouse Annex",
+      "x": 220,
+      "y": 920,
+      "lines": ["TL-20"],
+      "label": {
+        "x": 238,
+        "y": 910,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rgc-heb",
+      "name": "Rio Grande City H-E-B",
+      "x": 400,
+      "y": 720,
+      "lines": ["TL-21"],
+      "label": {
+        "x": 418,
+        "y": 710,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gevarez",
+      "name": "Business & Gevarez",
+      "x": 480,
+      "y": 640,
+      "lines": ["TL-21"],
+      "label": {
+        "x": 498,
+        "y": 630,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "TL-1": ["university-plaza", "edinburg", "trenton", "doctors-hospital", "mcallen"],
+    "TL-3": ["mid-valley", "la-villa", "elsa", "university-plaza", "edinburg"],
+    "TL-4": ["edinburg", "courthouse", "heb-closner", "vabl"],
+    "TL-45": ["juniors", "edinburg", "university-plaza", "canton", "shoppes"],
+    "TL-46": ["courthouse", "courthouse-lots"],
+    "TL-47": ["jackson", "edinburg", "courthouse", "heb-closner", "shoppes"],
+    "TL-48": ["mile-3", "griffin", "mission", "workforce", "mcallen"],
+    "TL-8": ["los-ebanos", "sullivan", "penitas", "la-homa", "mile-3", "mission"],
+    "TL-9": ["pharr-bridge", "heb-cage", "pharr", "san-juan", "shoppes"],
+    "TL-49": [
+      "mcallen",
+      "pharr",
+      "alamo",
+      "donna",
+      "mid-valley",
+      "mercedes",
+      "la-feria",
+      "harlingen"
+    ],
+    "TL-11": ["donna-bridge", "donna"],
+    "TL-12": ["harlingen", "harlingen-medical"],
+    "TL-50": ["harlingen", "sun-valley", "lemoyne", "tstc"],
+    "TL-14": ["san-benito", "walmart-san-benito", "harlingen", "tstc"],
+    "TL-15": ["san-benito", "los-indios", "military-highway", "walmart-brownsville"],
+    "TL-16": ["harlingen", "tstc", "combes", "santa-rosa", "la-feria"],
+    "TL-17": ["harlingen", "san-benito", "los-fresnos", "brownsville"],
+    "TL-18": ["brownsville", "airport", "amfels", "port-isabel", "laguna-vista"],
+    "TL-31": ["rgc", "stc-starr", "escobares", "roma"],
+    "TL-20": ["rgc", "stc-starr", "starr-annex"],
+    "TL-21": ["rgc", "rgc-heb", "gevarez"],
+    "TL-22": [
+      "stc-starr",
+      "rgc",
+      "alto-bonito",
+      "sullivan",
+      "la-joya",
+      "mission",
+      "stc-pecan",
+      "nursing-campus"
+    ],
+    "TL-36": ["brownsville", "harlingen", "mid-valley", "mcallen", "edinburg"],
+    "TL-38": ["brownsville", "harlingen", "rgv-outlets", "mcallen"],
+    "TL-41": ["brownsville", "airport", "amfels", "port-isabel", "laguna-vista"],
+    "TL-43": ["mid-valley", "pharr", "nursing-campus"],
+    "TL-51": ["harlingen", "sebastian", "lyford", "raymondville"]
+  },
+  "stationAliases": {
+    "id:TL-6": "mcallen",
+    "id:TL-46": "mcallen",
+    "id:TL-209": "mcallen",
+    "id:TL-220": "mcallen",
+    "id:TL-207": "edinburg",
+    "id:TL-175": "edinburg",
+    "id:TL-21": "edinburg",
+    "id:TL-208": "edinburg",
+    "id:TL-1": "university-plaza",
+    "id:TL-18": "university-plaza",
+    "id:TL-3": "trenton",
+    "id:TL-10": "trenton",
+    "id:TL-4": "doctors-hospital",
+    "id:TL-9": "doctors-hospital",
+    "id:TL-19": "courthouse",
+    "id:TL-181": "courthouse",
+    "id:TL-187": "courthouse",
+    "id:TL-235": "courthouse",
+    "id:TL-237": "courthouse",
+    "id:TL-236": "courthouse-lots",
+    "id:TL-238": "courthouse-lots",
+    "id:TL-23": "heb-closner",
+    "id:TL-27": "heb-closner",
+    "id:TL-24": "vabl",
+    "id:TL-234": "juniors",
+    "id:TL-36": "canton",
+    "id:TL-63": "shoppes",
+    "id:TL-35": "shoppes",
+    "id:TL-177": "jackson",
+    "id:TL-246": "pharr",
+    "id:TL-61": "pharr",
+    "id:TL-229": "pharr",
+    "id:TL-62": "san-juan",
+    "id:TL-58": "heb-cage",
+    "id:TL-56": "pharr-bridge",
+    "id:TL-245": "alamo",
+    "id:TL-244": "donna",
+    "id:TL-71": "donna",
+    "id:TL-72": "donna",
+    "id:TL-70": "donna-bridge",
+    "id:TL-13": "mid-valley",
+    "id:TL-228": "mid-valley",
+    "id:TL-243": "mid-valley",
+    "id:TL-202": "mid-valley",
+    "id:TL-232": "elsa",
+    "id:TL-233": "elsa",
+    "id:TL-15": "la-villa",
+    "id:TL-242": "mercedes",
+    "id:TL-219": "rgv-outlets",
+    "id:TL-65": "la-feria",
+    "id:TL-105": "la-feria",
+    "id:TL-106": "santa-rosa",
+    "id:TL-107": "combes",
+    "id:TL-248": "harlingen",
+    "id:TL-218": "harlingen",
+    "id:TL-206": "harlingen",
+    "id:TL-250": "harlingen",
+    "id:TL-89": "tstc",
+    "id:TL-98": "tstc",
+    "id:TL-108": "tstc",
+    "id:TL-110": "tstc",
+    "id:TL-88": "lemoyne",
+    "id:TL-90": "sun-valley",
+    "id:TL-78": "harlingen-medical",
+    "id:TL-77": "harlingen-medical",
+    "id:TL-247": "harlingen-medical",
+    "id:TL-76": "harlingen-medical",
+    "id:TL-205": "harlingen-medical",
+    "id:TL-95": "walmart-san-benito",
+    "id:TL-249": "walmart-san-benito",
+    "id:TL-92": "san-benito",
+    "id:TL-112": "san-benito",
+    "id:TL-100": "los-indios",
+    "id:TL-103": "military-highway",
+    "id:TL-104": "walmart-brownsville",
+    "id:TL-113": "los-fresnos",
+    "id:TL-114": "los-fresnos",
+    "id:TL-115": "brownsville",
+    "id:TL-116": "brownsville",
+    "id:TL-117": "brownsville",
+    "id:TL-203": "brownsville",
+    "id:TL-204": "brownsville",
+    "id:TL-217": "brownsville",
+    "id:TL-118": "airport",
+    "id:TL-222": "airport",
+    "id:TL-227": "airport",
+    "id:TL-119": "amfels",
+    "id:TL-223": "amfels",
+    "id:TL-226": "amfels",
+    "id:TL-120": "port-isabel",
+    "id:TL-224": "port-isabel",
+    "id:TL-121": "laguna-vista",
+    "id:TL-225": "laguna-vista",
+    "id:TL-251": "sebastian",
+    "id:TL-252": "lyford",
+    "id:TL-253": "raymondville",
+    "id:TL-230": "nursing-campus",
+    "id:TL-143": "stc-pecan",
+    "id:TL-44": "workforce",
+    "id:TL-241": "workforce",
+    "id:TL-142": "mission",
+    "id:TL-147": "mission",
+    "id:TL-47": "mission",
+    "id:TL-240": "mission",
+    "id:TL-239": "griffin",
+    "id:TL-41": "mile-3",
+    "id:TL-48": "mile-3",
+    "id:TL-49": "la-homa",
+    "id:TL-50": "penitas",
+    "id:TL-141": "la-joya",
+    "id:TL-148": "la-joya",
+    "id:TL-140": "sullivan",
+    "id:TL-149": "sullivan",
+    "id:TL-51": "sullivan",
+    "id:TL-53": "los-ebanos",
+    "id:TL-139": "alto-bonito",
+    "id:TL-150": "alto-bonito",
+    "id:TL-197": "rgc",
+    "id:TL-124": "rgc",
+    "id:TL-130": "rgc",
+    "id:TL-138": "rgc",
+    "id:TL-126": "rgc",
+    "id:TL-122": "stc-starr",
+    "id:TL-128": "stc-starr",
+    "id:TL-137": "stc-starr",
+    "id:TL-201": "escobares",
+    "id:TL-123": "roma",
+    "id:TL-129": "starr-annex",
+    "id:TL-131": "rgc-heb",
+    "id:TL-132": "rgc-heb",
+    "id:TL-134": "gevarez",
+    "id:TL-135": "gevarez",
+    "id:TL-136": "gevarez",
+    "id:TL-133": "gevarez"
+  },
+  "stationIndex": [
+    {
+      "id": "TL-245",
+      "schematicId": "alamo",
+      "name": "Alamo",
+      "lat": 26.1838892464,
+      "lon": -98.1235396483,
+      "lines": ["TL-49"],
+      "platformIds": ["TL-245"],
+      "departureRouteIds": ["TL-49"]
+    },
+    {
+      "id": "alto-bonito",
+      "schematicId": "alto-bonito",
+      "name": "Alto Bonito",
+      "lat": 26.306694,
+      "lon": -98.64025,
+      "lines": ["TL-22"],
+      "platformIds": ["TL-139", "TL-150"],
+      "departureRouteIds": ["TL-22", "TL-44"]
+    },
+    {
+      "id": "amfels",
+      "schematicId": "amfels",
+      "name": "AMFELS",
+      "lat": 25.973583,
+      "lon": -97.361722,
+      "lines": ["TL-18", "TL-41"],
+      "platformIds": ["TL-119", "TL-223", "TL-226"],
+      "departureRouteIds": ["TL-18", "TL-41"]
+    },
+    {
+      "id": "airport",
+      "schematicId": "airport",
+      "name": "Brownsville Airport",
+      "lat": 25.906306,
+      "lon": -97.432417,
+      "lines": ["TL-18", "TL-41"],
+      "platformIds": ["TL-118", "TL-222", "TL-227"],
+      "departureRouteIds": ["TL-18", "TL-41", "TL-42"]
+    },
+    {
+      "id": "brownsville",
+      "schematicId": "brownsville",
+      "name": "Brownsville Metro Terminals",
+      "lat": 25.90125,
+      "lon": -97.494389,
+      "lines": ["TL-17", "TL-18", "TL-36", "TL-38", "TL-41"],
+      "platformIds": ["TL-115", "TL-116", "TL-117", "TL-203", "TL-204", "TL-217"],
+      "departureRouteIds": ["TL-17", "TL-18", "TL-36", "TL-38", "TL-39", "TL-41", "TL-42"]
+    },
+    {
+      "id": "gevarez",
+      "schematicId": "gevarez",
+      "name": "Business & Gevarez",
+      "lat": 26.372028,
+      "lon": -98.774222,
+      "lines": ["TL-21"],
+      "platformIds": ["TL-133", "TL-134", "TL-135", "TL-136"],
+      "departureRouteIds": ["TL-21"]
+    },
+    {
+      "id": "TL-107",
+      "schematicId": "combes",
+      "name": "Combes City Hall",
+      "lat": 26.245028,
+      "lon": -97.734417,
+      "lines": ["TL-16"],
+      "platformIds": ["TL-107"],
+      "departureRouteIds": ["TL-16"]
+    },
+    {
+      "id": "TL-239",
+      "schematicId": "griffin",
+      "name": "Conway at Griffin Parkway",
+      "lat": 26.2298691365,
+      "lon": -98.3233266561,
+      "lines": ["TL-48"],
+      "platformIds": ["TL-239"],
+      "departureRouteIds": ["TL-48"]
+    },
+    {
+      "id": "mile-3",
+      "schematicId": "mile-3",
+      "name": "Conway at Mile 3",
+      "lat": 26.259419,
+      "lon": -98.316978,
+      "lines": ["TL-48", "TL-8"],
+      "platformIds": ["TL-41", "TL-48"],
+      "departureRouteIds": ["TL-48", "TL-8"]
+    },
+    {
+      "id": "courthouse-lots",
+      "schematicId": "courthouse-lots",
+      "name": "Courthouse Lots",
+      "lat": 26.2990824113,
+      "lon": -98.1616322537,
+      "lines": ["TL-46"],
+      "platformIds": ["TL-236", "TL-238"],
+      "departureRouteIds": ["TL-46"]
+    },
+    {
+      "id": "doctors-hospital",
+      "schematicId": "doctors-hospital",
+      "name": "Doctors Hospital",
+      "lat": 26.251575,
+      "lon": -98.20307,
+      "lines": ["TL-1"],
+      "platformIds": ["TL-4", "TL-9"],
+      "departureRouteIds": ["TL-1"]
+    },
+    {
+      "id": "donna",
+      "schematicId": "donna",
+      "name": "Donna",
+      "lat": 26.1708209845,
+      "lon": -98.0548316533,
+      "lines": ["TL-11", "TL-49"],
+      "platformIds": ["TL-244", "TL-71", "TL-72"],
+      "departureRouteIds": ["TL-11", "TL-49"]
+    },
+    {
+      "id": "TL-70",
+      "schematicId": "donna-bridge",
+      "name": "Donna Rio Bravo Bridge",
+      "lat": 26.071702,
+      "lon": -98.072054,
+      "lines": ["TL-11"],
+      "platformIds": ["TL-70"],
+      "departureRouteIds": ["TL-11"]
+    },
+    {
+      "id": "edinburg",
+      "schematicId": "edinburg",
+      "name": "Edinburg Terminal",
+      "lat": 26.3023467456,
+      "lon": -98.1682140867,
+      "lines": ["TL-1", "TL-3", "TL-36", "TL-4", "TL-45", "TL-47"],
+      "platformIds": ["TL-175", "TL-207", "TL-208", "TL-21"],
+      "departureRouteIds": ["TL-1", "TL-3", "TL-36", "TL-4", "TL-45", "TL-47"]
+    },
+    {
+      "id": "elsa",
+      "schematicId": "elsa",
+      "name": "Elsa",
+      "lat": 26.2934286473,
+      "lon": -97.9937263802,
+      "lines": ["TL-3"],
+      "platformIds": ["TL-232", "TL-233"],
+      "departureRouteIds": ["TL-3"]
+    },
+    {
+      "id": "TL-201",
+      "schematicId": "escobares",
+      "name": "Escobares City Hall",
+      "lat": 26.4100645494,
+      "lon": -98.959020346,
+      "lines": ["TL-31"],
+      "platformIds": ["TL-201"],
+      "departureRouteIds": ["TL-31"]
+    },
+    {
+      "id": "TL-58",
+      "schematicId": "heb-cage",
+      "name": "H-E-B at Cage",
+      "lat": 26.178796,
+      "lon": -98.186796,
+      "lines": ["TL-9"],
+      "platformIds": ["TL-58"],
+      "departureRouteIds": ["TL-9"]
+    },
+    {
+      "id": "heb-closner",
+      "schematicId": "heb-closner",
+      "name": "H-E-B at Closner",
+      "lat": 26.289743643,
+      "lon": -98.1645319908,
+      "lines": ["TL-4", "TL-47"],
+      "platformIds": ["TL-23", "TL-27"],
+      "departureRouteIds": ["TL-4", "TL-47"]
+    },
+    {
+      "id": "mission",
+      "schematicId": "mission",
+      "name": "H-E-B Mission",
+      "lat": 26.213129,
+      "lon": -98.325136,
+      "lines": ["TL-22", "TL-48", "TL-8"],
+      "platformIds": ["TL-142", "TL-147", "TL-240", "TL-47"],
+      "departureRouteIds": ["TL-22", "TL-44", "TL-48", "TL-8"]
+    },
+    {
+      "id": "harlingen-medical",
+      "schematicId": "harlingen-medical",
+      "name": "Harlingen Medical Center",
+      "lat": 26.173939072,
+      "lon": -97.666244115,
+      "lines": ["TL-12"],
+      "platformIds": ["TL-205", "TL-247", "TL-76", "TL-77", "TL-78"],
+      "departureRouteIds": ["TL-12", "TL-36"]
+    },
+    {
+      "id": "harlingen",
+      "schematicId": "harlingen",
+      "name": "Harlingen Terminal",
+      "lat": 26.202149181,
+      "lon": -97.70972103,
+      "lines": ["TL-12", "TL-14", "TL-16", "TL-17", "TL-36", "TL-38", "TL-49", "TL-50", "TL-51"],
+      "platformIds": ["TL-206", "TL-218", "TL-248", "TL-250"],
+      "departureRouteIds": [
+        "TL-12",
+        "TL-14",
+        "TL-16",
+        "TL-17",
+        "TL-36",
+        "TL-38",
+        "TL-39",
+        "TL-49",
+        "TL-50",
+        "TL-51"
+      ]
+    },
+    {
+      "id": "courthouse",
+      "schematicId": "courthouse",
+      "name": "Hidalgo County Courthouse",
+      "lat": 26.300277483,
+      "lon": -98.1628316131,
+      "lines": ["TL-4", "TL-46", "TL-47"],
+      "platformIds": ["TL-181", "TL-187", "TL-19", "TL-235", "TL-237"],
+      "departureRouteIds": ["TL-4", "TL-46", "TL-47"]
+    },
+    {
+      "id": "TL-177",
+      "schematicId": "jackson",
+      "name": "Jackson Road",
+      "lat": 26.3048450829,
+      "lon": -98.1872223137,
+      "lines": ["TL-47"],
+      "platformIds": ["TL-177"],
+      "departureRouteIds": ["TL-47"]
+    },
+    {
+      "id": "TL-234",
+      "schematicId": "juniors",
+      "name": "Juniors Supermarket",
+      "lat": 26.3372729824,
+      "lon": -98.1571850665,
+      "lines": ["TL-45"],
+      "platformIds": ["TL-234"],
+      "departureRouteIds": ["TL-45"]
+    },
+    {
+      "id": "la-feria",
+      "schematicId": "la-feria",
+      "name": "La Feria",
+      "lat": 26.158667,
+      "lon": -97.823472,
+      "lines": ["TL-16", "TL-49"],
+      "platformIds": ["TL-105", "TL-65"],
+      "departureRouteIds": ["TL-16", "TL-49"]
+    },
+    {
+      "id": "TL-49",
+      "schematicId": "la-homa",
+      "name": "La Homa Road",
+      "lat": 26.320811,
+      "lon": -98.346794,
+      "lines": ["TL-8"],
+      "platformIds": ["TL-49"],
+      "departureRouteIds": ["TL-8"]
+    },
+    {
+      "id": "la-joya",
+      "schematicId": "la-joya",
+      "name": "La Joya Teaching Center",
+      "lat": 26.251194,
+      "lon": -98.475685,
+      "lines": ["TL-22"],
+      "platformIds": ["TL-141", "TL-148"],
+      "departureRouteIds": ["TL-22", "TL-44"]
+    },
+    {
+      "id": "TL-15",
+      "schematicId": "la-villa",
+      "name": "La Villa City Hall",
+      "lat": 26.29615,
+      "lon": -97.928833,
+      "lines": ["TL-3"],
+      "platformIds": ["TL-15"],
+      "departureRouteIds": ["TL-3"]
+    },
+    {
+      "id": "laguna-vista",
+      "schematicId": "laguna-vista",
+      "name": "Laguna Vista",
+      "lat": 26.106694,
+      "lon": -97.297639,
+      "lines": ["TL-18", "TL-41"],
+      "platformIds": ["TL-121", "TL-225"],
+      "departureRouteIds": ["TL-18", "TL-41"]
+    },
+    {
+      "id": "TL-88",
+      "schematicId": "lemoyne",
+      "name": "LeMoyne Gardens",
+      "lat": 26.225467,
+      "lon": -97.673306,
+      "lines": ["TL-50"],
+      "platformIds": ["TL-88"],
+      "departureRouteIds": ["TL-50"]
+    },
+    {
+      "id": "TL-53",
+      "schematicId": "los-ebanos",
+      "name": "Los Ebanos Ferry",
+      "lat": 26.239479,
+      "lon": -98.564814,
+      "lines": ["TL-8"],
+      "platformIds": ["TL-53"],
+      "departureRouteIds": ["TL-8"]
+    },
+    {
+      "id": "los-fresnos",
+      "schematicId": "los-fresnos",
+      "name": "Los Fresnos",
+      "lat": 26.072174,
+      "lon": -97.478803,
+      "lines": ["TL-17"],
+      "platformIds": ["TL-113", "TL-114"],
+      "departureRouteIds": ["TL-17"]
+    },
+    {
+      "id": "TL-100",
+      "schematicId": "los-indios",
+      "name": "Los Indios City Hall",
+      "lat": 26.049611,
+      "lon": -97.743944,
+      "lines": ["TL-15"],
+      "platformIds": ["TL-100"],
+      "departureRouteIds": ["TL-15"]
+    },
+    {
+      "id": "TL-252",
+      "schematicId": "lyford",
+      "name": "Lyford City Hall",
+      "lat": 26.41007,
+      "lon": -97.79119,
+      "lines": ["TL-51"],
+      "platformIds": ["TL-252"],
+      "departureRouteIds": ["TL-51"]
+    },
+    {
+      "id": "mcallen",
+      "schematicId": "mcallen",
+      "name": "McAllen Central Station",
+      "lat": 26.204145324,
+      "lon": -98.236621381,
+      "lines": ["TL-1", "TL-36", "TL-38", "TL-48", "TL-49"],
+      "platformIds": ["TL-209", "TL-220", "TL-46", "TL-6"],
+      "departureRouteIds": ["TL-1", "TL-36", "TL-38", "TL-39", "TL-48", "TL-49"]
+    },
+    {
+      "id": "TL-242",
+      "schematicId": "mercedes",
+      "name": "Mercedes",
+      "lat": 26.1499641413,
+      "lon": -97.9134538116,
+      "lines": ["TL-49"],
+      "platformIds": ["TL-242"],
+      "departureRouteIds": ["TL-49"]
+    },
+    {
+      "id": "TL-103",
+      "schematicId": "military-highway",
+      "name": "Military Highway",
+      "lat": 26.018083,
+      "lon": -97.6085,
+      "lines": ["TL-15"],
+      "platformIds": ["TL-103"],
+      "departureRouteIds": ["TL-15"]
+    },
+    {
+      "id": "TL-50",
+      "schematicId": "penitas",
+      "name": "Pe\u00f1itas Walmart",
+      "lat": 26.243891,
+      "lon": -98.445376,
+      "lines": ["TL-8"],
+      "platformIds": ["TL-50"],
+      "departureRouteIds": ["TL-8"]
+    },
+    {
+      "id": "pharr",
+      "schematicId": "pharr",
+      "name": "Pharr",
+      "lat": 26.193184,
+      "lon": -98.183111,
+      "lines": ["TL-43", "TL-49", "TL-9"],
+      "platformIds": ["TL-229", "TL-246", "TL-61"],
+      "departureRouteIds": ["TL-43", "TL-49", "TL-9"]
+    },
+    {
+      "id": "TL-56",
+      "schematicId": "pharr-bridge",
+      "name": "Pharr International Bridge",
+      "lat": 26.0929609761,
+      "lon": -98.2007272849,
+      "lines": ["TL-9"],
+      "platformIds": ["TL-56"],
+      "departureRouteIds": ["TL-9"]
+    },
+    {
+      "id": "port-isabel",
+      "schematicId": "port-isabel",
+      "name": "Port Isabel",
+      "lat": 26.073649,
+      "lon": -97.225283,
+      "lines": ["TL-18", "TL-41"],
+      "platformIds": ["TL-120", "TL-224"],
+      "departureRouteIds": ["TL-18", "TL-41", "TL-42"]
+    },
+    {
+      "id": "TL-219",
+      "schematicId": "rgv-outlets",
+      "name": "RGV Outlets",
+      "lat": 26.1605648,
+      "lon": -97.8937426,
+      "lines": ["TL-38"],
+      "platformIds": ["TL-219"],
+      "departureRouteIds": ["TL-38", "TL-39"]
+    },
+    {
+      "id": "rgc",
+      "schematicId": "rgc",
+      "name": "Rio Grande City Bus Station",
+      "lat": 26.377789,
+      "lon": -98.817338,
+      "lines": ["TL-20", "TL-21", "TL-22", "TL-31"],
+      "platformIds": ["TL-124", "TL-126", "TL-130", "TL-138", "TL-197"],
+      "departureRouteIds": ["TL-20", "TL-21", "TL-22", "TL-31", "TL-44"]
+    },
+    {
+      "id": "rgc-heb",
+      "schematicId": "rgc-heb",
+      "name": "Rio Grande City H-E-B",
+      "lat": 26.371401,
+      "lon": -98.80112,
+      "lines": ["TL-21"],
+      "platformIds": ["TL-131", "TL-132"],
+      "departureRouteIds": ["TL-21"]
+    },
+    {
+      "id": "TL-123",
+      "schematicId": "roma",
+      "name": "Roma City Hall",
+      "lat": 26.405694,
+      "lon": -99.0185,
+      "lines": ["TL-31"],
+      "platformIds": ["TL-123"],
+      "departureRouteIds": ["TL-31"]
+    },
+    {
+      "id": "san-benito",
+      "schematicId": "san-benito",
+      "name": "San Benito City Hall",
+      "lat": 26.134806,
+      "lon": -97.629333,
+      "lines": ["TL-14", "TL-15", "TL-17"],
+      "platformIds": ["TL-112", "TL-92"],
+      "departureRouteIds": ["TL-14", "TL-17"]
+    },
+    {
+      "id": "TL-62",
+      "schematicId": "san-juan",
+      "name": "San Juan Basilica",
+      "lat": 26.194446,
+      "lon": -98.156408,
+      "lines": ["TL-9"],
+      "platformIds": ["TL-62"],
+      "departureRouteIds": ["TL-9"]
+    },
+    {
+      "id": "TL-106",
+      "schematicId": "santa-rosa",
+      "name": "Santa Rosa City Hall",
+      "lat": 26.257863,
+      "lon": -97.828692,
+      "lines": ["TL-16"],
+      "platformIds": ["TL-106"],
+      "departureRouteIds": ["TL-16"]
+    },
+    {
+      "id": "TL-251",
+      "schematicId": "sebastian",
+      "name": "Sebastian",
+      "lat": 26.342964,
+      "lon": -97.790936,
+      "lines": ["TL-51"],
+      "platformIds": ["TL-251"],
+      "departureRouteIds": ["TL-51"]
+    },
+    {
+      "id": "TL-129",
+      "schematicId": "starr-annex",
+      "name": "Starr Courthouse Annex",
+      "lat": 26.374083,
+      "lon": -98.860056,
+      "lines": ["TL-20"],
+      "platformIds": ["TL-129"],
+      "departureRouteIds": ["TL-20"]
+    },
+    {
+      "id": "mid-valley",
+      "schematicId": "mid-valley",
+      "name": "STC Mid Valley Campus",
+      "lat": 26.160771,
+      "lon": -97.996781,
+      "lines": ["TL-3", "TL-36", "TL-43", "TL-49"],
+      "platformIds": ["TL-13", "TL-202", "TL-228", "TL-243"],
+      "departureRouteIds": ["TL-3", "TL-36", "TL-43", "TL-49"]
+    },
+    {
+      "id": "TL-230",
+      "schematicId": "nursing-campus",
+      "name": "STC Nursing & Allied Health",
+      "lat": 26.18263,
+      "lon": -98.215137,
+      "lines": ["TL-22", "TL-43"],
+      "platformIds": ["TL-230"],
+      "departureRouteIds": ["TL-43", "TL-44"]
+    },
+    {
+      "id": "TL-143",
+      "schematicId": "stc-pecan",
+      "name": "STC Pecan Campus",
+      "lat": 26.218533,
+      "lon": -98.253794,
+      "lines": ["TL-22"],
+      "platformIds": ["TL-143"],
+      "departureRouteIds": ["TL-22", "TL-44"]
+    },
+    {
+      "id": "stc-starr",
+      "schematicId": "stc-starr",
+      "name": "STC Starr County",
+      "lat": 26.386113,
+      "lon": -98.856386,
+      "lines": ["TL-20", "TL-22", "TL-31"],
+      "platformIds": ["TL-122", "TL-128", "TL-137"],
+      "departureRouteIds": ["TL-20", "TL-22", "TL-31", "TL-44"]
+    },
+    {
+      "id": "sullivan",
+      "schematicId": "sullivan",
+      "name": "Sullivan City",
+      "lat": 26.272902,
+      "lon": -98.552861,
+      "lines": ["TL-22", "TL-8"],
+      "platformIds": ["TL-140", "TL-149", "TL-51"],
+      "departureRouteIds": ["TL-22", "TL-44", "TL-8"]
+    },
+    {
+      "id": "TL-90",
+      "schematicId": "sun-valley",
+      "name": "Sun Valley Mall",
+      "lat": 26.200037,
+      "lon": -97.682887,
+      "lines": ["TL-50"],
+      "platformIds": ["TL-90"],
+      "departureRouteIds": ["TL-50"]
+    },
+    {
+      "id": "shoppes",
+      "schematicId": "shoppes",
+      "name": "The Shoppes at RGV",
+      "lat": 26.26502,
+      "lon": -98.166824,
+      "lines": ["TL-45", "TL-47", "TL-9"],
+      "platformIds": ["TL-35", "TL-63"],
+      "departureRouteIds": ["TL-45", "TL-47", "TL-9"]
+    },
+    {
+      "id": "tstc",
+      "schematicId": "tstc",
+      "name": "TSTC Harlingen",
+      "lat": 26.218475,
+      "lon": -97.667111,
+      "lines": ["TL-14", "TL-16", "TL-50"],
+      "platformIds": ["TL-108", "TL-110", "TL-89", "TL-98"],
+      "departureRouteIds": ["TL-14", "TL-16", "TL-17", "TL-50"]
+    },
+    {
+      "id": "university-plaza",
+      "schematicId": "university-plaza",
+      "name": "University Plaza",
+      "lat": 26.300994,
+      "lon": -98.158679,
+      "lines": ["TL-1", "TL-3", "TL-45"],
+      "platformIds": ["TL-1", "TL-18"],
+      "departureRouteIds": ["TL-1", "TL-3", "TL-45"]
+    },
+    {
+      "id": "TL-24",
+      "schematicId": "vabl",
+      "name": "UTRGV VABL",
+      "lat": 26.279066,
+      "lon": -98.168266,
+      "lines": ["TL-4"],
+      "platformIds": ["TL-24"],
+      "departureRouteIds": ["TL-4"]
+    },
+    {
+      "id": "trenton",
+      "schematicId": "trenton",
+      "name": "Walmart at Trenton",
+      "lat": 26.266813,
+      "lon": -98.20282,
+      "lines": ["TL-1"],
+      "platformIds": ["TL-10", "TL-3"],
+      "departureRouteIds": ["TL-1"]
+    },
+    {
+      "id": "TL-104",
+      "schematicId": "walmart-brownsville",
+      "name": "Walmart Brownsville",
+      "lat": 25.977572,
+      "lon": -97.520581,
+      "lines": ["TL-15"],
+      "platformIds": ["TL-104"],
+      "departureRouteIds": ["TL-15"]
+    },
+    {
+      "id": "TL-36",
+      "schematicId": "canton",
+      "name": "Walmart on Canton",
+      "lat": 26.272618,
+      "lon": -98.152565,
+      "lines": ["TL-45"],
+      "platformIds": ["TL-36"],
+      "departureRouteIds": ["TL-45"]
+    },
+    {
+      "id": "walmart-san-benito",
+      "schematicId": "walmart-san-benito",
+      "name": "Walmart San Benito",
+      "lat": 26.1451428731,
+      "lon": -97.6359600662,
+      "lines": ["TL-14"],
+      "platformIds": ["TL-249", "TL-95"],
+      "departureRouteIds": ["TL-14"]
+    },
+    {
+      "id": "TL-253",
+      "schematicId": "raymondville",
+      "name": "Willacy County Courthouse",
+      "lat": 26.482631,
+      "lon": -97.786925,
+      "lines": ["TL-51"],
+      "platformIds": ["TL-253"],
+      "departureRouteIds": ["TL-51"]
+    },
+    {
+      "id": "workforce",
+      "schematicId": "workforce",
+      "name": "Workforce Solutions",
+      "lat": 26.192620324,
+      "lon": -98.2888024648,
+      "lines": ["TL-48"],
+      "platformIds": ["TL-241", "TL-44"],
+      "departureRouteIds": ["TL-48"]
+    }
+  ],
+  "badges": [
+    {
+      "line": "TL-1",
+      "num": "10",
+      "x": 1040,
+      "y": 730,
+      "color": "#9F8BC4",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-3",
+      "num": "12",
+      "x": 1640,
+      "y": 520,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-4",
+      "num": "14",
+      "x": 1240,
+      "y": 630,
+      "color": "#3D63C9",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-45",
+      "num": "15",
+      "x": 1120,
+      "y": 350,
+      "color": "#8C8C8C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-46",
+      "num": "16",
+      "x": 1300,
+      "y": 500,
+      "color": "#1726FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-47",
+      "num": "17",
+      "x": 1030,
+      "y": 460,
+      "color": "#00A186",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-48",
+      "num": "20",
+      "x": 820,
+      "y": 660,
+      "color": "#735537",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-8",
+      "num": "21",
+      "x": 540,
+      "y": 870,
+      "color": "#8A2140",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-9",
+      "num": "30",
+      "x": 1160,
+      "y": 1020,
+      "color": "#1835C9",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-49",
+      "num": "31",
+      "x": 1250,
+      "y": 860,
+      "color": "#B8B8B8",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-11",
+      "num": "32",
+      "x": 1420,
+      "y": 980,
+      "color": "#0808FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-12",
+      "num": "40",
+      "x": 1990,
+      "y": 760,
+      "color": "#6E7072",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-50",
+      "num": "41",
+      "x": 1970,
+      "y": 600,
+      "color": "#80243D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-14",
+      "num": "42",
+      "x": 1900,
+      "y": 680,
+      "color": "#DE070E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-15",
+      "num": "43",
+      "x": 1850,
+      "y": 1010,
+      "color": "#70FFF5",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-16",
+      "num": "44",
+      "x": 1720,
+      "y": 740,
+      "color": "#B2CFA4",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-17",
+      "num": "45",
+      "x": 2120,
+      "y": 1150,
+      "color": "#3A2BE0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-18",
+      "num": "50",
+      "x": 2180,
+      "y": 1220,
+      "color": "#FF5A5A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-31",
+      "num": "60",
+      "x": 270,
+      "y": 800,
+      "color": "#1CFF14",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-20",
+      "num": "61",
+      "x": 220,
+      "y": 860,
+      "color": "#2DE7FC",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-21",
+      "num": "62",
+      "x": 360,
+      "y": 760,
+      "color": "#A3246B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-22",
+      "num": "Green",
+      "x": 730,
+      "y": 800,
+      "color": "#066137",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-36",
+      "num": "Orange",
+      "x": 1660,
+      "y": 860,
+      "color": "#FF8400",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-38",
+      "num": "Red",
+      "x": 1270,
+      "y": 800,
+      "color": "#EC1B25",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-41",
+      "num": "Blue",
+      "x": 2340,
+      "y": 1010,
+      "color": "#0307F0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-43",
+      "num": "Purple",
+      "x": 1130,
+      "y": 870,
+      "color": "#A600E8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-51",
+      "num": "Willacy",
+      "x": 1900,
+      "y": 340,
+      "color": "#870387",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 2480,
+      "minY": 100,
+      "maxY": 1360
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -99.02,
+    "refLonEast": -97.23,
+    "refXWest": 80,
+    "refXEast": 2340,
+    "refLatNorth": 26.48,
+    "refLatSouth": 25.9,
+    "refYNorth": 160,
+    "refYSouth": 1300
+  }
+}
