@@ -15,10 +15,11 @@ export const SURFACE_SCHEMA_STATEMENTS = [
   `CREATE TABLE IF NOT EXISTS routes (agency_id TEXT NOT NULL, id TEXT NOT NULL, short_name TEXT NOT NULL, long_name TEXT NOT NULL, route_type INTEGER NOT NULL, color TEXT NOT NULL DEFAULT '#64748B', text_color TEXT NOT NULL DEFAULT 'FFFFFF', PRIMARY KEY (agency_id, id))`,
   `CREATE TABLE IF NOT EXISTS stops (agency_id TEXT NOT NULL, id TEXT NOT NULL, code TEXT, name TEXT NOT NULL, lat REAL NOT NULL, lon REAL NOT NULL, wheelchair INTEGER NOT NULL DEFAULT 0, parent_station TEXT, routes_json TEXT NOT NULL, PRIMARY KEY (agency_id, id))`,
   `CREATE INDEX IF NOT EXISTS idx_stops_agency_lat_lon ON stops (agency_id, lat, lon)`,
-  `CREATE INDEX IF NOT EXISTS idx_stops_agency_code ON stops (agency_id, code)`,
   `CREATE TABLE IF NOT EXISTS route_shapes (agency_id TEXT NOT NULL, id TEXT NOT NULL, route_id TEXT NOT NULL, direction_id INTEGER NOT NULL, headsign TEXT NOT NULL, polyline TEXT NOT NULL, min_lat REAL NOT NULL, max_lat REAL NOT NULL, min_lon REAL NOT NULL, max_lon REAL NOT NULL, point_count INTEGER NOT NULL, direction_label TEXT, PRIMARY KEY (agency_id, id), FOREIGN KEY (agency_id, route_id) REFERENCES routes(agency_id, id))`,
   `CREATE INDEX IF NOT EXISTS idx_route_shapes_route ON route_shapes (agency_id, route_id, direction_id)`,
-  `CREATE TABLE IF NOT EXISTS route_stops (agency_id TEXT NOT NULL, route_id TEXT NOT NULL, direction_id INTEGER NOT NULL, stop_sequence INTEGER NOT NULL, stop_id TEXT NOT NULL, PRIMARY KEY (agency_id, route_id, direction_id, stop_sequence), FOREIGN KEY (agency_id, route_id) REFERENCES routes(agency_id, id), FOREIGN KEY (agency_id, stop_id) REFERENCES stops(agency_id, id))`,
+  // WITHOUT ROWID saves a billed write per row. Only small rows suit it, and `stops` keeps its
+  // rowid because nearby search reads through a secondary index, which is slower without one.
+  `CREATE TABLE IF NOT EXISTS route_stops (agency_id TEXT NOT NULL, route_id TEXT NOT NULL, direction_id INTEGER NOT NULL, stop_sequence INTEGER NOT NULL, stop_id TEXT NOT NULL, PRIMARY KEY (agency_id, route_id, direction_id, stop_sequence), FOREIGN KEY (agency_id, route_id) REFERENCES routes(agency_id, id), FOREIGN KEY (agency_id, stop_id) REFERENCES stops(agency_id, id)) WITHOUT ROWID`,
   `CREATE INDEX IF NOT EXISTS idx_route_stops_stop ON route_stops (agency_id, stop_id)`,
   // One row per direction group, not one per trip: the trip ids a group owns
   // travel together as a JSON array. D1 charges a written row per index entry,
@@ -39,7 +40,7 @@ export const SURFACE_SCHEMA_STATEMENTS = [
   `CREATE TABLE IF NOT EXISTS route_trip_headsigns (agency_id TEXT NOT NULL, route_id TEXT NOT NULL, headsign TEXT NOT NULL, part INTEGER NOT NULL DEFAULT 0, trip_ids TEXT NOT NULL, PRIMARY KEY (agency_id, route_id, headsign, part), FOREIGN KEY (agency_id, route_id) REFERENCES routes(agency_id, id))`,
   // Additive and opt-in: trips grouped by service so a feed naming only block and start can join them.
   `CREATE TABLE IF NOT EXISTS route_trip_blocks (agency_id TEXT NOT NULL, route_id TEXT NOT NULL, service_id TEXT NOT NULL, part INTEGER NOT NULL DEFAULT 0, calendar TEXT NOT NULL, trips TEXT NOT NULL, PRIMARY KEY (agency_id, route_id, service_id, part), FOREIGN KEY (agency_id, route_id) REFERENCES routes(agency_id, id))`,
-  `CREATE TABLE IF NOT EXISTS stop_routes (agency_id TEXT NOT NULL, stop_id TEXT NOT NULL, route_id TEXT NOT NULL, PRIMARY KEY (agency_id, route_id, stop_id))`,
+  `CREATE TABLE IF NOT EXISTS stop_routes (agency_id TEXT NOT NULL, stop_id TEXT NOT NULL, route_id TEXT NOT NULL, PRIMARY KEY (agency_id, route_id, stop_id)) WITHOUT ROWID`,
   `CREATE TABLE IF NOT EXISTS topology_meta (agency_id TEXT PRIMARY KEY, last_sync INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS seed_topology_meta (agency_id TEXT PRIMARY KEY, feed_hash TEXT NOT NULL, table_hashes_json TEXT NOT NULL)`,
 ];

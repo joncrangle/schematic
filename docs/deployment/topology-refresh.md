@@ -79,6 +79,21 @@ bun scripts/seed.ts --agency=AGENCY_ID --db=remote
 
 Unlike the refresh CLI, `seed.ts` uses normal Wrangler config discovery, not `--config`. It builds a local SQLite projection and can regenerate repository artifacts. Run it in your operator checkout and review those changes. Do not run an all-agency backfill as part of the daily refresh.
 
+### Migrate an existing remote database
+
+`route_stops` and `stop_routes` are stored `WITHOUT ROWID`, which saves one billed write per row. A new database is created that way. One created earlier keeps working and keeps its old cost until you migrate it once:
+
+```sh
+bun scripts/migrate-topology-tables.ts --config=/private/path/topology.json          # plan only
+bun scripts/migrate-topology-tables.ts --config=/private/path/topology.json --apply
+```
+
+- **Deploy first.** Deploy the version that has this script before you migrate. An older Worker rebuilds the `idx_stops_agency_code` index that the migration drops, one billed write per stop.
+- **Time it away from the daily refresh.** A refresh that lands midway is safe: the swap is refused, nothing changes, and the next run copies that agency again. The migration's writes also count toward that UTC day's `--d1-daily-cap`, so the refresh may hold feeds back until the next day.
+- **Reading continues.** Copies are built beside the live tables. One final import checks that they match exactly, swaps both tables and builds one index. D1 answers no other query while an import runs.
+- **Stopping is safe.** Run the same command again; it keeps every agency already copied. `--max-writes` (2,000,000 by default) limits one run, but must cover the swap's index build, one write per `route_stops` row.
+- **Going back.** `--to=rowid --apply` rebuilds the old shape the same way, at about 1.7 times the writes. Reverting the code does not need it, because older versions read either shape.
+
 ## Schedule the CLI with cron, systemd, or a container host
 
 Run daily at 04:00 UTC and serialize executions. Choose one scheduler for each destination. Multiple independent hosts do not share a lock.
