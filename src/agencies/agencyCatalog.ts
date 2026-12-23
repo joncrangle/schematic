@@ -914,6 +914,8 @@ import citibusManifestRaw from "./us/tx/citibus/manifest.json";
 import citibusSchematicRaw from "./us/tx/citibus/schematic.json";
 import sanJoaquinRtdManifestRaw from "./us/ca/san-joaquin-rtd/manifest.json";
 import sanJoaquinRtdSchematicRaw from "./us/ca/san-joaquin-rtd/schematic.json";
+import theRideManifestRaw from "./us/mi/theride/manifest.json";
+import theRideSchematicRaw from "./us/mi/theride/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -1402,4 +1404,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(gojoJonesboroManifestRaw, gojoJonesboroSchematicRaw),
   lazyDefinition(sanJoaquinRtdManifestRaw, sanJoaquinRtdSchematicRaw),
   lazyDefinition(benFranklinTransitManifestRaw, benFranklinTransitSchematicRaw),
+  lazyDefinition(theRideManifestRaw, theRideSchematicRaw),
 ];
