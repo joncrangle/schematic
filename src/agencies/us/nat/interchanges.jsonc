@@ -3778,6 +3778,23 @@
     ]
   },
   {
+    "id": "amtrak-ncrtd-lasvegasamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Las Vegas Amtrak Station",
+        "feedStopIds": [
+          "LSV"
+        ]
+      },
+      {
+        "agencyId": "ncrtd",
+        "stationName": "Las Vegas Transportation Center",
+        "stationId": "las-vegas"
+      }
+    ]
+  },
+  {
     "id": "amtrak-palm-tran-tri-rail-delraybeachamtrak",
     "endpoints": [
       {

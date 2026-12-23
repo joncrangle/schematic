@@ -1,0 +1,849 @@
+{
+  "viewBoxWidth": 1420,
+  "viewBoxHeight": 1060,
+  "lines": [
+    {
+      "id": "341",
+      "name": "TSV Green",
+      "color": "#164C0B",
+      "points": [
+        {
+          "x": 920,
+          "y": 300
+        },
+        {
+          "x": 920,
+          "y": 130
+        },
+        {
+          "x": 980,
+          "y": 70
+        },
+        {
+          "x": 1220,
+          "y": 70
+        }
+      ]
+    },
+    {
+      "id": "305",
+      "name": "Taos Express",
+      "color": "#665D60",
+      "points": [
+        {
+          "x": 920,
+          "y": 130
+        },
+        {
+          "x": 920,
+          "y": 300
+        },
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 600,
+          "y": 820
+        },
+        {
+          "x": 680,
+          "y": 900
+        },
+        {
+          "x": 600,
+          "y": 980
+        }
+      ]
+    },
+    {
+      "id": "300",
+      "name": "Taos",
+      "color": "#CC8B3A",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 920,
+          "y": 300
+        },
+        {
+          "x": 920,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "200",
+      "name": "Santa Fe",
+      "color": "#EEFC7C",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 600,
+          "y": 820
+        },
+        {
+          "x": 680,
+          "y": 900
+        },
+        {
+          "x": 600,
+          "y": 980
+        }
+      ]
+    },
+    {
+      "id": "100",
+      "name": "Riverside",
+      "color": "#FF847C",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 700,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "190",
+      "name": "Chama",
+      "color": "#9CEE82",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 480,
+          "y": 500
+        },
+        {
+          "x": 480,
+          "y": 380
+        },
+        {
+          "x": 360,
+          "y": 260
+        },
+        {
+          "x": 360,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "255",
+      "name": "Mountain Trail",
+      "color": "#2E763A",
+      "points": [
+        {
+          "x": 600,
+          "y": 980
+        },
+        {
+          "x": 680,
+          "y": 900
+        },
+        {
+          "x": 860,
+          "y": 900
+        },
+        {
+          "x": 960,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "810",
+      "name": "Mora",
+      "color": "#F26522",
+      "points": [
+        {
+          "x": 960,
+          "y": 620
+        },
+        {
+          "x": 1100,
+          "y": 760
+        },
+        {
+          "x": 1100,
+          "y": 940
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "chama",
+      "name": "Chama",
+      "x": 360,
+      "y": 120,
+      "lines": ["190"],
+      "label": {
+        "x": 336,
+        "y": 126,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cebolla",
+      "name": "Cebolla",
+      "x": 360,
+      "y": 260,
+      "lines": ["190"],
+      "label": {
+        "x": 336,
+        "y": 266,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "abiquiu",
+      "name": "Abiqui\u00fa",
+      "x": 480,
+      "y": 440,
+      "lines": ["190"],
+      "label": {
+        "x": 456,
+        "y": 446,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fish-pond",
+      "name": "Fish Pond Lane & PoPay Avenue",
+      "x": 600,
+      "y": 500,
+      "lines": ["100"],
+      "label": {
+        "x": 600,
+        "y": 472,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "espanola",
+      "name": "Espa\u00f1ola Transit Center",
+      "x": 600,
+      "y": 620,
+      "lines": ["190", "100", "200", "300", "305"],
+      "label": {
+        "x": 572,
+        "y": 626,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dreamcatcher",
+      "name": "Dreamcatcher Theater",
+      "x": 700,
+      "y": 720,
+      "lines": ["100"],
+      "label": {
+        "x": 724,
+        "y": 736,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "velarde",
+      "name": "Velarde",
+      "x": 680,
+      "y": 540,
+      "lines": ["300"],
+      "label": {
+        "x": 704,
+        "y": 556,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "embudo",
+      "name": "Embudo",
+      "x": 760,
+      "y": 460,
+      "lines": ["300", "305"],
+      "label": {
+        "x": 784,
+        "y": 476,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pilar",
+      "name": "Pilar",
+      "x": 840,
+      "y": 380,
+      "lines": ["300", "305"],
+      "label": {
+        "x": 864,
+        "y": 396,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "paseo-este-es",
+      "name": "Paseo del Pueblo & Este Es",
+      "x": 920,
+      "y": 300,
+      "lines": ["300", "341"],
+      "label": {
+        "x": 948,
+        "y": 306,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "taos-county",
+      "name": "Taos County Administration",
+      "x": 920,
+      "y": 220,
+      "lines": ["300", "305"],
+      "label": {
+        "x": 892,
+        "y": 226,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "loretto",
+      "name": "Loretto Parking Lot",
+      "x": 920,
+      "y": 130,
+      "lines": ["305", "341"],
+      "label": {
+        "x": 892,
+        "y": 136,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "arroyo-seco",
+      "name": "Arroyo Seco",
+      "x": 1070,
+      "y": 70,
+      "lines": ["341"],
+      "label": {
+        "x": 1070,
+        "y": 42,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ski-valley",
+      "name": "Taos Ski Valley",
+      "x": 1220,
+      "y": 70,
+      "lines": ["341"],
+      "label": {
+        "x": 1220,
+        "y": 110,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cities-of-gold",
+      "name": "Cities of Gold Park & Ride",
+      "x": 600,
+      "y": 780,
+      "lines": ["200", "305"],
+      "label": {
+        "x": 576,
+        "y": 786,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sf-downtown",
+      "name": "Downtown Santa Fe",
+      "x": 680,
+      "y": 900,
+      "lines": ["200", "255", "305"],
+      "label": {
+        "x": 648,
+        "y": 904,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "south-capitol",
+      "name": "South Capitol Station",
+      "x": 600,
+      "y": 980,
+      "lines": ["200", "255", "305"],
+      "label": {
+        "x": 576,
+        "y": 986,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ten-thousand-waves",
+      "name": "Ten Thousand Waves",
+      "x": 840,
+      "y": 900,
+      "lines": ["255"],
+      "label": {
+        "x": 840,
+        "y": 938,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ski-santa-fe",
+      "name": "Ski Santa Fe",
+      "x": 960,
+      "y": 800,
+      "lines": ["255"],
+      "label": {
+        "x": 960,
+        "y": 772,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "holman",
+      "name": "Holman",
+      "x": 960,
+      "y": 620,
+      "lines": ["810"],
+      "label": {
+        "x": 960,
+        "y": 592,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mora",
+      "name": "Mora",
+      "x": 1040,
+      "y": 700,
+      "lines": ["810"],
+      "label": {
+        "x": 1064,
+        "y": 696,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sapello",
+      "name": "Sapello",
+      "x": 1100,
+      "y": 800,
+      "lines": ["810"],
+      "label": {
+        "x": 1124,
+        "y": 806,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "las-vegas",
+      "name": "Las Vegas Transportation Center",
+      "x": 1100,
+      "y": 940,
+      "lines": ["810"],
+      "label": {
+        "x": 1100,
+        "y": 978,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "100": ["fish-pond", "espanola", "dreamcatcher"],
+    "190": ["espanola", "abiquiu", "cebolla", "chama"],
+    "200": ["espanola", "cities-of-gold", "sf-downtown", "south-capitol"],
+    "255": ["south-capitol", "sf-downtown", "ten-thousand-waves", "ski-santa-fe"],
+    "300": ["espanola", "velarde", "embudo", "pilar", "paseo-este-es", "taos-county"],
+    "305": [
+      "loretto",
+      "taos-county",
+      "pilar",
+      "embudo",
+      "espanola",
+      "cities-of-gold",
+      "sf-downtown",
+      "south-capitol"
+    ],
+    "341": ["paseo-este-es", "loretto", "arroyo-seco", "ski-valley"],
+    "810": ["holman", "mora", "sapello", "las-vegas"]
+  },
+  "stationAliases": {
+    "id:423": "chama",
+    "id:51": "chama",
+    "id:54": "cebolla",
+    "id:202": "abiquiu",
+    "id:80": "fish-pond",
+    "id:30": "espanola",
+    "id:91": "dreamcatcher",
+    "id:26": "velarde",
+    "id:24": "embudo",
+    "id:23": "embudo",
+    "id:22": "pilar",
+    "id:532": "pilar",
+    "id:414": "paseo-este-es",
+    "id:11": "taos-county",
+    "id:31": "loretto",
+    "id:512": "arroyo-seco",
+    "id:611": "arroyo-seco",
+    "id:514": "ski-valley",
+    "id:129": "cities-of-gold",
+    "id:461": "sf-downtown",
+    "id:999": "sf-downtown",
+    "id:306": "sf-downtown",
+    "id:131": "south-capitol",
+    "id:12": "south-capitol",
+    "id:473": "ten-thousand-waves",
+    "id:474": "ten-thousand-waves",
+    "id:484": "ski-santa-fe",
+    "id:552": "holman",
+    "id:553": "holman",
+    "id:555": "mora",
+    "id:556": "mora",
+    "id:558": "sapello",
+    "id:604": "las-vegas"
+  },
+  "badges": [
+    {
+      "line": "190",
+      "num": "190",
+      "x": 326,
+      "y": 190,
+      "color": "#9CEE82",
+      "textColor": "#000000"
+    },
+    {
+      "line": "100",
+      "num": "100",
+      "x": 566,
+      "y": 556,
+      "color": "#FF847C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "200",
+      "num": "200",
+      "x": 634,
+      "y": 710,
+      "color": "#EEFC7C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "300",
+      "num": "300",
+      "x": 744,
+      "y": 430,
+      "color": "#CC8B3A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "305",
+      "num": "305",
+      "x": 954,
+      "y": 176,
+      "color": "#665D60",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "341",
+      "num": "341",
+      "x": 1140,
+      "y": 104,
+      "color": "#164C0B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "255",
+      "num": "255",
+      "x": 796,
+      "y": 866,
+      "color": "#2E763A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "810",
+      "num": "810",
+      "x": 1134,
+      "y": 866,
+      "color": "#F26522",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 100,
+      "maxX": 1380,
+      "minY": 0,
+      "maxY": 1020
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -106.58,
+    "refLonEast": -105.21,
+    "refXWest": 360,
+    "refXEast": 1100,
+    "refLatNorth": 36.91,
+    "refLatSouth": 35.59,
+    "refYNorth": 120,
+    "refYSouth": 940
+  },
+  "stationIndex": [
+    {
+      "id": "202",
+      "schematicId": "abiquiu",
+      "name": "Abiqui\u00fa",
+      "lat": 36.221643,
+      "lon": -106.238626,
+      "lines": ["190"],
+      "platformIds": ["202"],
+      "departureRouteIds": ["190"]
+    },
+    {
+      "id": "arroyo-seco",
+      "schematicId": "arroyo-seco",
+      "name": "Arroyo Seco",
+      "lat": 36.51704155058,
+      "lon": -105.568907533861,
+      "lines": ["341"],
+      "platformIds": ["512", "611"],
+      "departureRouteIds": ["341"]
+    },
+    {
+      "id": "54",
+      "schematicId": "cebolla",
+      "name": "Cebolla",
+      "lat": 36.539434,
+      "lon": -106.48564,
+      "lines": ["190"],
+      "platformIds": ["54"],
+      "departureRouteIds": ["190"]
+    },
+    {
+      "id": "chama",
+      "schematicId": "chama",
+      "name": "Chama",
+      "lat": 36.90506,
+      "lon": -106.58103,
+      "lines": ["190"],
+      "platformIds": ["423", "51"],
+      "departureRouteIds": ["170", "190"]
+    },
+    {
+      "id": "129",
+      "schematicId": "cities-of-gold",
+      "name": "Cities of Gold Park & Ride",
+      "lat": 35.890306,
+      "lon": -106.018775,
+      "lines": ["200", "305"],
+      "platformIds": ["129"],
+      "departureRouteIds": ["160", "200", "220", "230", "305"]
+    },
+    {
+      "id": "sf-downtown",
+      "schematicId": "sf-downtown",
+      "name": "Downtown Santa Fe",
+      "lat": 35.685066,
+      "lon": -105.946348,
+      "lines": ["200", "255", "305"],
+      "platformIds": ["306", "461", "999"],
+      "departureRouteIds": ["160", "200", "220", "255", "280", "290", "305"]
+    },
+    {
+      "id": "91",
+      "schematicId": "dreamcatcher",
+      "name": "Dreamcatcher Theater",
+      "lat": 35.977739,
+      "lon": -106.043863,
+      "lines": ["100"],
+      "platformIds": ["91"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "embudo",
+      "schematicId": "embudo",
+      "name": "Embudo",
+      "lat": 36.216819,
+      "lon": -105.878867,
+      "lines": ["300", "305"],
+      "platformIds": ["23", "24"],
+      "departureRouteIds": ["300", "305"]
+    },
+    {
+      "id": "30",
+      "schematicId": "espanola",
+      "name": "Espa\u00f1ola Transit Center",
+      "lat": 35.990857,
+      "lon": -106.077827,
+      "lines": ["100", "190", "200", "300", "305"],
+      "platformIds": ["30"],
+      "departureRouteIds": ["100", "110", "150", "160", "190", "200", "300", "305"]
+    },
+    {
+      "id": "80",
+      "schematicId": "fish-pond",
+      "name": "Fish Pond Lane & PoPay Avenue",
+      "lat": 36.053109,
+      "lon": -106.070678,
+      "lines": ["100"],
+      "platformIds": ["80"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "holman",
+      "schematicId": "holman",
+      "name": "Holman",
+      "lat": 36.041274,
+      "lon": -105.384814,
+      "lines": ["810"],
+      "platformIds": ["552", "553"],
+      "departureRouteIds": ["810"]
+    },
+    {
+      "id": "604",
+      "schematicId": "las-vegas",
+      "name": "Las Vegas Transportation Center",
+      "lat": 35.593465,
+      "lon": -105.212771,
+      "lines": ["810"],
+      "platformIds": ["604"],
+      "departureRouteIds": ["810"]
+    },
+    {
+      "id": "31",
+      "schematicId": "loretto",
+      "name": "Loretto Parking Lot",
+      "lat": 36.408848,
+      "lon": -105.575416,
+      "lines": ["305", "341"],
+      "platformIds": ["31"],
+      "departureRouteIds": ["305", "340", "341"]
+    },
+    {
+      "id": "mora",
+      "schematicId": "mora",
+      "name": "Mora",
+      "lat": 35.974624,
+      "lon": -105.331703,
+      "lines": ["810"],
+      "platformIds": ["555", "556"],
+      "departureRouteIds": ["810"]
+    },
+    {
+      "id": "414",
+      "schematicId": "paseo-este-es",
+      "name": "Paseo del Pueblo & Este Es",
+      "lat": 36.37356,
+      "lon": -105.594286,
+      "lines": ["300", "341"],
+      "platformIds": ["414"],
+      "departureRouteIds": ["300", "330", "340", "341"]
+    },
+    {
+      "id": "pilar",
+      "schematicId": "pilar",
+      "name": "Pilar",
+      "lat": 36.26897,
+      "lon": -105.78693,
+      "lines": ["300", "305"],
+      "platformIds": ["22", "532"],
+      "departureRouteIds": ["300", "305"]
+    },
+    {
+      "id": "558",
+      "schematicId": "sapello",
+      "name": "Sapello",
+      "lat": 35.772316,
+      "lon": -105.25341,
+      "lines": ["810"],
+      "platformIds": ["558"],
+      "departureRouteIds": ["810"]
+    },
+    {
+      "id": "484",
+      "schematicId": "ski-santa-fe",
+      "name": "Ski Santa Fe",
+      "lat": 35.796484,
+      "lon": -105.802351,
+      "lines": ["255"],
+      "platformIds": ["484"],
+      "departureRouteIds": ["255"]
+    },
+    {
+      "id": "south-capitol",
+      "schematicId": "south-capitol",
+      "name": "South Capitol Station",
+      "lat": 35.673706,
+      "lon": -105.957343,
+      "lines": ["200", "255", "305"],
+      "platformIds": ["12", "131"],
+      "departureRouteIds": ["160", "200", "220", "255", "280", "290", "305"]
+    },
+    {
+      "id": "11",
+      "schematicId": "taos-county",
+      "name": "Taos County Administration",
+      "lat": 36.397229,
+      "lon": -105.576644,
+      "lines": ["300", "305"],
+      "platformIds": ["11"],
+      "departureRouteIds": ["300", "305", "320", "330", "360", "370"]
+    },
+    {
+      "id": "514",
+      "schematicId": "ski-valley",
+      "name": "Taos Ski Valley",
+      "lat": 36.596276,
+      "lon": -105.449831,
+      "lines": ["341"],
+      "platformIds": ["514"],
+      "departureRouteIds": ["341"]
+    },
+    {
+      "id": "ten-thousand-waves",
+      "schematicId": "ten-thousand-waves",
+      "name": "Ten Thousand Waves",
+      "lat": 35.717507,
+      "lon": -105.888792,
+      "lines": ["255"],
+      "platformIds": ["473", "474"],
+      "departureRouteIds": ["255"]
+    },
+    {
+      "id": "26",
+      "schematicId": "velarde",
+      "name": "Velarde",
+      "lat": 36.171787,
+      "lon": -105.968458,
+      "lines": ["300"],
+      "platformIds": ["26"],
+      "departureRouteIds": ["300"]
+    }
+  ]
+}
