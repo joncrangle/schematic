@@ -76,12 +76,14 @@
     "feeds": [
       {
         "kind": "vehicle_positions",
+        "tripDirectionSource": "static",
         "url": "https://lats.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
         "format": "protobuf",
         "pollIntervalSeconds": 30
       },
       {
         "kind": "trip_updates",
+        "tripDirectionSource": "static",
         "url": "https://lats.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
         "format": "protobuf",
         "stopSequenceZero": "published",
