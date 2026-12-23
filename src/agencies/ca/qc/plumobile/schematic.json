@@ -544,7 +544,26 @@
     "8116 - Grand Théâtre - 1075 rue de l'Amér.-Française": "grand-theatre",
     "1747 - Fleur-de-Lys - Boul. W.-Hamel / rue Fleur-de-Lys": "fleur-de-lys",
     "6639 - Cégep Garneau - 1530 boul. de l'Entente": "cegep-garneau",
-    "1574 - Cégep Garneau - Boul. de l'Entente / av. Marois": "cegep-garneau"
+    "1574 - Cégep Garneau - Boul. de l'Entente / av. Marois": "cegep-garneau",
+    "Av. d'Estimauville / boul. Sainte-Anne": "estimauville",
+    "Avenue d'Estimauville / boul. Sainte-Anne": "estimauville",
+    "Rue Beauregard / rue du Chanoine-Boucher": "beaupre",
+    "Rue Dugal / côte de l'Église": "boischatel",
+    "Cégep Garneau - 1530 boul. de l'Entente": "cegep-garneau",
+    "Cégep Garneau - Boul. de l'Entente / av. Marois": "cegep-garneau",
+    "(P) - Rue du Couvent / Église": "chateau-richer",
+    "Av. Royale / rue Dick": "chateau-richer",
+    "Fleur-de-Lys - Boul. W.-Hamel / rue Fleur-de-Lys": "fleur-de-lys",
+    "Fleur de Lys": "fleur-de-lys",
+    "Grand Théâtre - 1075 rue de l'Amér.-Française": "grand-theatre",
+    "Grand Théâtre - Rue J.-Parizeau / rue de Cl.-Fontaine": "grand-theatre",
+    "Delta Mont-Sainte-Anne": "mont-sainte-anne",
+    "Boul. Beau-Pré / Mont-Sainte-Anne": "mont-sainte-anne",
+    "Av. Royale / rue des Campanules": "saint-ferreol",
+    "(P) - Stationnement caserne de pompiers - Rue des Lupins / rue des Marguerites": "saint-ferreol",
+    "Av. Royale / rue du Sanctuaire": "sainte-anne-de-beaupre",
+    "Station d'Youville - Côte H.-Mercier / rue D'Aiguillon": "youville",
+    "Station d'Youville - Côte H.-Mercier / rue Saint-Joachim": "youville"
   },
   "viewport": {
     "bounds": {
@@ -575,6 +594,7 @@
       "lon": -71.214909,
       "lines": ["DESJ", "FOY"],
       "platformIds": [
+        "zenbus:StopPoint:SP:4700430801043456:LOC",
         "zenbus:StopPoint:SP:4851626970972160:LOC",
         "zenbus:StopPoint:SP:571850010:LOC",
         "zenbus:StopPoint:SP:579200005:LOC"
@@ -595,11 +615,15 @@
       "id": "boischatel",
       "schematicId": "boischatel",
       "name": "Boischatel (rue Dugal)",
-      "lat": 46.893718,
-      "lon": -71.132119,
+      "lat": 46.893749,
+      "lon": -71.132278,
       "lines": ["DESJ", "FOY"],
-      "platformIds": ["zenbus:StopPoint:SP:550580007:LOC", "zenbus:StopPoint:SP:561720010:LOC"],
-      "departureRouteIds": ["DESJ", "FOY"]
+      "platformIds": [
+        "zenbus:StopPoint:SP:252840001:LOC",
+        "zenbus:StopPoint:SP:550580007:LOC",
+        "zenbus:StopPoint:SP:561720010:LOC"
+      ],
+      "departureRouteIds": ["2", "DESJ", "FOY"]
     },
     {
       "id": "cegep-garneau",
@@ -619,7 +643,7 @@
       "schematicId": "chateau-richer",
       "name": "Château-Richer",
       "lat": 46.970466,
-      "lon": -71.018906,
+      "lon": -71.018905,
       "lines": ["DESJ", "FOY"],
       "platformIds": [
         "zenbus:StopPoint:SP:552780005:LOC",
@@ -658,6 +682,7 @@
       "lines": ["FOY"],
       "platformIds": [
         "zenbus:StopPoint:SP:4827843388243968:LOC",
+        "zenbus:StopPoint:SP:4831444483440640:LOC",
         "zenbus:StopPoint:SP:624300038:LOC",
         "zenbus:StopPoint:SP:639540002:LOC"
       ],
@@ -716,10 +741,14 @@
       "id": "saint-ferreol",
       "schematicId": "saint-ferreol",
       "name": "Saint-Ferréol-les-Neiges",
-      "lat": 47.116123,
-      "lon": -70.860314,
+      "lat": 47.116184,
+      "lon": -70.860389,
       "lines": ["360", "DESJ", "FOY"],
-      "platformIds": ["zenbus:StopPoint:SP:577230009:LOC", "zenbus:StopPoint:SP:756020006:LOC"],
+      "platformIds": [
+        "zenbus:StopPoint:SP:4816403877068800:LOC",
+        "zenbus:StopPoint:SP:577230009:LOC",
+        "zenbus:StopPoint:SP:756020006:LOC"
+      ],
       "departureRouteIds": ["360", "DESJ", "FOY"]
     },
     {
@@ -727,7 +756,7 @@
       "schematicId": "sainte-anne-de-beaupre",
       "name": "Sainte-Anne-de-Beaupré",
       "lat": 47.024009,
-      "lon": -70.929902,
+      "lon": -70.929901,
       "lines": ["360", "DESJ", "FOY"],
       "platformIds": ["zenbus:StopPoint:SP:732510001:LOC", "zenbus:StopPoint:SP:756030003:LOC"],
       "departureRouteIds": ["360", "DESJ", "FOY"]
@@ -737,7 +766,7 @@
       "schematicId": "youville",
       "name": "Station d'Youville",
       "lat": 46.812374,
-      "lon": -71.215691,
+      "lon": -71.21569,
       "lines": ["DESJ"],
       "platformIds": [
         "zenbus:StopPoint:SP:4884285902290944:LOC",

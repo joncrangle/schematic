@@ -49,6 +49,30 @@
     ]
   },
   {
+    "id": "sorta-tank-4thatwalnut",
+    "endpoints": [
+      {
+        "agencyId": "sorta",
+        "stationName": "4TH ST & POSTAL AL",
+        "feedStopIds": [
+          "3RDSYCi",
+          "3RDVWALi",
+          "3RDWALi",
+          "4THPOSo",
+          "4THVINo",
+          "5THFOUi",
+          "RivTrCtr",
+          "VIN4THi"
+        ]
+      },
+      {
+        "agencyId": "tank",
+        "stationName": "4th at Walnut",
+        "stationId": "fourth-at-walnut"
+      }
+    ]
+  },
+  {
     "id": "sorta-tank-5thatelm",
     "endpoints": [
       {
@@ -82,12 +106,46 @@
       {
         "agencyId": "sorta",
         "stationName": "Government Square",
-        "stationId": "government-square"
+        "stationId": "government-square",
+        "feedStopIds": [
+          "4THMAIo",
+          "4THSYC",
+          "4THWALo",
+          "5THSYCw",
+          "6THMAI",
+          "6THRUT",
+          "6THSYCi",
+          "BRO4THi",
+          "GSqA",
+          "GSqB",
+          "GSqC",
+          "GSqD",
+          "GSqF",
+          "GSqH",
+          "MAI7MIDo",
+          "SC-02",
+          "SC-03",
+          "SC-17",
+          "SC-18",
+          "SYC4THi",
+          "SYC5THi",
+          "SYC6THi",
+          "VIN6THo"
+        ]
       },
       {
         "agencyId": "tank",
         "stationName": "Government Square",
-        "stationId": "government-square"
+        "stationId": "government-square",
+        "feedStopIds": [
+          "22501221",
+          "402022",
+          "402032",
+          "402040",
+          "412020",
+          "42501030",
+          "439062"
+        ]
       }
     ],
     "badgeOffsets": {
@@ -100,58 +158,5 @@
         "dy": 28
       }
     }
-  },
-  {
-    "id": "sorta-tank-thebanks2ndmain",
-    "endpoints": [
-      {
-        "agencyId": "sorta",
-        "stationName": "4TH ST & WALNUT ST",
-        "feedStopIds": [
-          "3RDSYCi",
-          "3RDVWALi",
-          "3RDWALi",
-          "4THMAIo",
-          "4THPOSo",
-          "4THSYC",
-          "4THVINo",
-          "4THWALo",
-          "5THFOUi",
-          "5THSYCw",
-          "6THMAI",
-          "6THRUT",
-          "GSqA",
-          "GSqB",
-          "GSqC",
-          "GSqD",
-          "GSqF",
-          "GSqH",
-          "RivTrCtr",
-          "SC-01",
-          "SC-02",
-          "SC-03",
-          "SC-18",
-          "SYC4THi",
-          "SYC5THi",
-          "VIN4THi",
-          "VIN6THo"
-        ]
-      },
-      {
-        "agencyId": "tank",
-        "stationName": "4th at Walnut",
-        "stationId": "fourth-at-walnut",
-        "feedStopIds": [
-          "22501221",
-          "401012",
-          "402022",
-          "402032",
-          "402040",
-          "412020",
-          "42501030",
-          "439062"
-        ]
-      }
-    ]
   }
 ]

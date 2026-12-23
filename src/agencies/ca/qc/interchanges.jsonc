@@ -1711,7 +1711,6 @@
         "stationName": "Avenue d'Estimauville",
         "stationId": "estimauville",
         "feedStopIds": [
-          "zenbus:StopPoint:SP:4700430801043456:LOC",
           "zenbus:StopPoint:SP:4851626970972160:LOC",
           "zenbus:StopPoint:SP:571850010:LOC",
           "zenbus:StopPoint:SP:579200005:LOC"
@@ -1774,7 +1773,7 @@
     "endpoints": [
       {
         "agencyId": "plumobile",
-        "stationName": "2519 - Cégep Limoilou - Boul. des Capucins / ch. de la Canardière",
+        "stationName": "Cégep Limoilou - Boul. des Capucins / ch. de la Canardière",
         "feedStopIds": [
           "zenbus:StopPoint:SP:4797403780612096:LOC",
           "zenbus:StopPoint:SP:4886859996987392:LOC",
@@ -1812,7 +1811,7 @@
     "endpoints": [
       {
         "agencyId": "plumobile",
-        "stationName": "1517 - Colline Parlementaire - Boul. R.-Lévesque Est / rue J.-J.-Bertrand",
+        "stationName": "Colline Parlementaire - Boul. R.-Lévesque Est / rue J.-J.-Bertrand",
         "feedStopIds": [
           "zenbus:StopPoint:SP:6005878359588864:LOC"
         ]
@@ -1908,7 +1907,7 @@
     "endpoints": [
       {
         "agencyId": "plumobile",
-        "stationName": "1254 - Croix-Rouge / de la Pte-aux-Lièvres",
+        "stationName": "Croix-Rouge / de la Pte-aux-Lièvres",
         "feedStopIds": [
           "zenbus:StopPoint:SP:4712624204808192:LOC",
           "zenbus:StopPoint:SP:6600643073540096:LOC"
@@ -1926,7 +1925,7 @@
     "endpoints": [
       {
         "agencyId": "plumobile",
-        "stationName": "7002 - Cégep de Sainte-Foy - Rue de la Médecine / ch. des Q.-Bourgeois",
+        "stationName": "Cégep de Sainte-Foy - Rue de la Médecine / ch. des Q.-Bourgeois",
         "feedStopIds": [
           "zenbus:StopPoint:SP:4871885895499776:LOC",
           "zenbus:StopPoint:SP:5967936719159296:LOC"
@@ -1994,7 +1993,7 @@
     "endpoints": [
       {
         "agencyId": "plumobile",
-        "stationName": "7009 - Université Laval - Rue de la Foresterie / rue de la Médecine",
+        "stationName": "Université Laval - Rue de la Foresterie / rue de la Médecine",
         "feedStopIds": [
           "zenbus:StopPoint:SP:6019046259556352:LOC",
           "zenbus:StopPoint:SP:6533109049720832:LOC"
@@ -2043,7 +2042,7 @@
     "endpoints": [
       {
         "agencyId": "plumobile",
-        "stationName": "1472 - Université Laval (PEPS) - Ch. Sainte-Foy / av. du Séminaire",
+        "stationName": "Université Laval (PEPS) - Ch. Sainte-Foy / av. du Séminaire",
         "feedStopIds": [
           "zenbus:StopPoint:SP:5407209142878208:LOC"
         ]
@@ -2067,7 +2066,7 @@
     "endpoints": [
       {
         "agencyId": "plumobile",
-        "stationName": "1413 - Université Laval (PEPS) - Ch. Sainte-Foy / av. du Séminaire",
+        "stationName": "Université Laval (PEPS) - Ch. Sainte-Foy / av. du Séminaire",
         "feedStopIds": [
           "zenbus:StopPoint:SP:554580010:LOC"
         ]
@@ -2130,9 +2129,12 @@
     "endpoints": [
       {
         "agencyId": "plumobile",
-        "stationName": "2558 - Gare-du-Palais - Boul. J.-Lesage / rue de la Gare-du-Palais",
+        "stationName": "Gare-du-Palais - Boul. J.-Lesage / rue de la Gare-du-Palais",
         "feedStopIds": [
-          "zenbus:StopPoint:SP:6010077596090368:LOC"
+          "zenbus:StopPoint:SP:567980009:LOC",
+          "zenbus:StopPoint:SP:579200004:LOC",
+          "zenbus:StopPoint:SP:6010077596090368:LOC",
+          "zenbus:StopPoint:SP:6025058702065664:LOC"
         ]
       },
       {

@@ -111,10 +111,14 @@ export function scheduledHeadsignDirection(
 }
 
 function withoutRoutePrefix(headsign: string | undefined, routeId: string | undefined): string {
-  const text = (headsign?.trim() ?? "").replace(/^\d+[A-Za-z]?\s+/, "");
-  return routeId && text.toLowerCase().startsWith(`${routeId.toLowerCase()} `)
-    ? text.slice(routeId.length).trim()
-    : text;
+  const full = headsign?.trim() ?? "";
+  const text = full.replace(/^\d+[A-Za-z]?\s+/, "");
+  const rest =
+    routeId && text.toLowerCase().startsWith(`${routeId.toLowerCase()} `)
+      ? text.slice(routeId.length).trim()
+      : text;
+  // "M1 - Merced West" separates the route from its destination.
+  return rest === full ? full : rest.replace(/^[-\u2013\u2014:]\s*(?=\S)/, "");
 }
 
 /** The place a static headsign names, or undefined for a route number, bare direction or placeholder. */
