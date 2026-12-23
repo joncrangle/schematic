@@ -753,6 +753,8 @@ One `get_stop_etas` request returns every stop. Core reads it with
 - Rows carry no trip. Each takes the nearest call its route publishes at that
   stop, by the row's `schedule`, within 15 minutes. Untimed calls are
   interpolated. A row with no match keeps its departure but has no destination.
+- A bus takes the direction that serves its `nextStopID`. When both directions or
+  neither do, its position and heading decide.
 
 Each bus is listed once per stop, for its next call there. At a loop's hub that
 is the arrival that ends the current run, so the hub shows the next departure

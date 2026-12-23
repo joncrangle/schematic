@@ -57,6 +57,7 @@ const decodeBus = Schema.decodeUnknownSync(
     lat: Schema.Number.check(Schema.isBetween({ minimum: -90, maximum: 90 })),
     lng: Schema.Number.check(Schema.isBetween({ minimum: -180, maximum: 180 })),
     h: Schema.optional(Schema.Unknown),
+    nextStopID: Schema.optional(Schema.Unknown),
   }),
 );
 type Bus = ReturnType<typeof decodeBus>;
@@ -321,15 +322,30 @@ async function fetchVehicles(
     tracked.map((bus) => bus.routeID),
     (filter?.maxSubrequests ?? Infinity) > (filter?.vehiclesOnly ? 1 : feed.stopIdAliases ? 3 : 2),
   );
+  // Both directions often share a street, where only the next stop tells them apart.
+  const stopIdOf =
+    !feed.stopIdAliases || (filter?.maxSubrequests ?? Infinity) >= 3
+      ? await readStopIds(feed, options).catch(() => undefined)
+      : undefined;
   const vehicles = tracked.flatMap((bus): LiveVehiclePosition[] => {
     const routeId = routeIdOf(bus.routeID) ?? "";
     if (routeId && filter?.routeIds?.size && !filter.routeIds.has(routeId)) return [];
     const bearing = readBearing(bus.h);
+    const nextStopId = stopIdOf?.(String(bus.nextStopID));
+    const serving = routes.filter(
+      (route) => route.routeId === routeId && route.stops.some(({ id }) => id === nextStopId),
+    );
     return [
       {
         vehicleId: bus.equipmentID,
         routeId,
-        directionId: inferVehicleDirectionFromTopology(routes, routeId, bus.lat, bus.lng, bearing),
+        directionId: inferVehicleDirectionFromTopology(
+          serving.length > 0 ? serving : routes,
+          routeId,
+          bus.lat,
+          bus.lng,
+          bearing,
+        ),
         latitude: bus.lat,
         longitude: bus.lng,
         bearing,

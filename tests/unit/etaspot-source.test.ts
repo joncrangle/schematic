@@ -6,7 +6,21 @@ import { createGenericGtfsRealtimeSource } from "~/infrastructure/realtime/gener
 // 11:58 PM in Denver, so a call just after midnight belongs to the next day.
 const now = Date.parse("2027-01-12T06:58:20Z");
 const at = (clock: string) => Date.parse(`2027-01-${clock}:00-07:00`);
-const topology = { agencyId: "sample", generatedAt: now, routes: [] };
+// Both directions run along one street, outbound to stop 12 and back to stop 13.
+const direction = (directionId: number, ...ids: string[]) => ({
+  ...{ routeId: "R5", shortName: "5", longName: "", color: "", textColor: "", polyline: "" },
+  ...{ routeType: "bus" as const, directionId, headsign: "" },
+  stops: ids.map((id, index) => ({
+    id,
+    name: id,
+    lat: 40,
+    lon: -105 + index / 100,
+  })),
+});
+const topology = {
+  ...{ agencyId: "sample", generatedAt: now },
+  routes: [direction(0, "11", "12"), direction(1, "11", "13")],
+};
 
 const row = (stopID: number, equipmentID: string, values: object = {}) => ({
   ...{ stopID, routeID: 5, equipmentID, scheduleNumber: "23:30-A", minutes: 7 },
@@ -55,7 +69,7 @@ function read(board: unknown, vehicles: unknown, maxSubrequests?: number) {
           routeMap: { "5": "R5" },
           routeAbbreviations: { "6N": "R6" },
           stopIdAliases: "static-code",
-          stopIdOverrides: { "7": "11" },
+          stopIdOverrides: { "7": "11", "9": "13" },
         },
       ],
       fetch: (async (input) => {
@@ -135,4 +149,12 @@ it("reports no buses as empty and an unaffordable board as partial", async () =>
     arrivals: [],
     partial: true,
   });
+});
+
+it("faces a bus towards the direction that serves its next stop", async () => {
+  const { vehicles } = await read(
+    board(row(8, "-", onTime)),
+    fleet(bus("out", { nextStopID: 8 }), bus("back", { nextStopID: 9 }), bus("unknown")),
+  );
+  expect(vehicles.map(({ directionId }) => directionId)).toEqual([0, 1, 0]);
 });
