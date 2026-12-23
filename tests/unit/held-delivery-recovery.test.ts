@@ -977,4 +977,147 @@ describe.each<Store>(["memory", "SQL"])("a notice re-sent under another target (
     expect(pushes[2]).toEqual([]);
     expect(outstanding).toBe(0);
   });
+
+  it("starts no deferred all-clear after the run's deadline, and sends it later", async () => {
+    const { pushes } = await run([
+      { notices: [closure] },
+      { notices: [onLine] },
+      { notices: [onLine], deferring: true, overrun: true },
+      { notices: [onLine] },
+    ]);
+
+    expect(pushes.slice(2)).toEqual([["caller"], ["clear 15"]]);
+  });
+
+  it.each([{ reach: "names only routes the rider ignores", routeIds: ["20"], cleared: true }])(
+    "decides a network notice's earlier all-clear when it $reach",
+    async ({ routeIds, cleared }) => {
+      const narrowed = { ...closure, routeIds: ["1"] };
+
+      const { pushes } = await run([
+        { notices: [{ ...closure, ...networkWide }] },
+        { notices: [narrowed] },
+        { notices: [{ ...closure, routeIds }] },
+        { notices: [] },
+      ]);
+
+      expect(pushes[2]!.includes("clear service")).toBe(cleared);
+      expect(pushes.slice(2).flat()).toContain("clear service");
+    },
+  );
+
+  it("says the earlier target resumed once when a sibling ends as the notice moves", async () => {
+    const { pushes, outstanding } = await run([
+      { notices: [closure, detour] },
+      { notices: [onLine] },
+      { notices: [onLine] },
+    ]);
+
+    expect(pushes).toEqual([both, ["alert closure", "clear 15"], []]);
+    expect(outstanding).toBe(1);
+  });
+
+  it("waits while a notice the rider never received may still disrupt its target", async () => {
+    const slow = downgraded(detour);
+
+    const { pushes, texts } = await run([
+      { notices: [closure] },
+      { notices: [onLine] },
+      { notices: [onLine, slow] },
+      { notices: [onLine] },
+    ]);
+
+    expect(pushes.slice(2)).toEqual([[], ["clear 15"]]);
+    expect(texts.at(-1)!.title).toBe("✅ Service Resumed: Route 15");
+  });
+
+  it("keeps a merged copy of a debt an earlier refusal skipped", async () => {
+    const other = notice("other", { routeIds: ["16"] });
+    const moved = [onLine, { ...other, routeIds: ["1"] }];
+    const folded = notice("twin", { title: other.title, routeIds: ["1"] });
+    const follower = {
+      ...subscription,
+      favouriteSurfaceRoutes: [
+        ...subscription.favouriteSurfaceRoutes,
+        { agencyId: "sample", routeId: "16" },
+      ],
+    };
+
+    const { pushes } = await run(
+      [
+        { notices: [closure, other] },
+        { notices: moved },
+        // The first debt's refusal leaves the second one unsent.
+        { notices: [...moved, folded], rejected: true },
+        { notices: [{ ...folded, ...bulletin, routeIds: ["16"] }], lineless: true },
+        { notices: [], lineless: true },
+      ],
+      follower,
+    );
+
+    expect(pushes[3]).toEqual(["clear 15"]);
+    expect(pushes[4]).toEqual(["clear 16"]);
+  });
+
+  it("leaves the owed push of a recipient read only for a debt", async () => {
+    const follower = {
+      ...subscription,
+      favouriteSurfaceRoutes: [
+        ...subscription.favouriteSurfaceRoutes,
+        { agencyId: "sample", routeId: "16" },
+      ],
+    };
+    const first = notice("closure", { routeIds: ["16"] });
+    const moved = { ...first, routeIds: ["1"] };
+    const owed = notice("other", { routeIds: ["15"] });
+
+    const { pushes } = await run(
+      [
+        { notices: [first] },
+        { notices: [moved] },
+        // The line's row ends unheard, leaving only the route's debt outstanding.
+        { notices: [], asleep: true },
+        { notices: [owed], rejected: true },
+        // Read for the debt alone: the owed notice is missing from this complete read.
+        { notices: [], asleep: true },
+        { notices: [downgraded(owed)] },
+      ],
+      follower,
+    );
+
+    expect(pushes.at(-1)).toContain("alert other");
+  });
+});
+
+describe.each<Store>(["memory", "SQL"])("rows left in another language (%s)", (store) => {
+  it("lets its ended incident push again while the route stays disrupted", async () => {
+    const { pushes } = await replay(
+      [
+        { notices: [closure] },
+        { notices: [detour], locale: "fr-CA" },
+        { notices: [closure, detour] },
+      ],
+      { store },
+    );
+
+    expect(pushes).toEqual([["alert closure"], ["alert detour"], both]);
+  });
+});
+
+describe.each<Store>(["memory", "SQL"])("a rejected extra push (%s)", (store) => {
+  const eased = downgraded(closure);
+
+  it.each([
+    {
+      extra: "repeat",
+      reads: [{ notices: [closure] }, { notices: [eased] }, { notices: [closure], rejected: true }],
+      next: ["alert detour", "alert closure"],
+    },
+  ])("after a $extra does not delay the next incident", async ({ reads, next }) => {
+    const { pushes } = await replay([...reads, { notices: [eased, detour], minutes: 1 }], {
+      store,
+    });
+
+    expect(pushes.at(-1)).toEqual(next);
+  });
 });

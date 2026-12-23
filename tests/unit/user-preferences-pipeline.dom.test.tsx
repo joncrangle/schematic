@@ -25,6 +25,8 @@ import {
 } from "~/context/UserPreferencesContext";
 import type { PreferencesStorage } from "~/infrastructure/storage/PreferencesStorage";
 import { MemoryLocalStorage } from "../helpers/fixtures";
+import { PREFERENCES_STORAGE_KEY } from "~/infrastructure/storage/PreferencesStorage";
+import type { UserPreferences } from "~/domain/preferences/UserPreferences";
 
 const syncPushSubscriptionMock = vi.mocked(syncPushSubscription);
 
@@ -106,6 +108,12 @@ afterEach(() => {
   window.localStorage.clear();
   vi.clearAllMocks();
 });
+
+function readPersistedPreferences(): UserPreferences {
+  const raw = window.localStorage.getItem(PREFERENCES_STORAGE_KEY);
+  expect(raw).toBeTruthy();
+  return JSON.parse(raw as string) as UserPreferences;
+}
 
 describe("UserPreferences hydration and optimistic mutations", () => {
   it("keeps optimistic state applied when persistence fails", async () => {
@@ -191,6 +199,48 @@ describe("UserPreferences push and debounce policy", () => {
     expect(syncPushSubscriptionMock.mock.calls[0]?.[0].favouriteLines).toEqual([
       { agencyId: "ttc", lineId: "1" },
     ]);
+  });
+
+  it("persists commute-schedule add, update, and removal transitions", async () => {
+    vi.useFakeTimers();
+    stubActivePushSubscription();
+    const captured: CapturedContext = {};
+    renderPreferencesHarness(captured);
+    await waitForLoaded(captured);
+
+    captured.value?.addCommuteSchedule({
+      id: "cs-1",
+      label: "Morning",
+      enabled: true,
+      days: [1, 2, 3, 4, 5],
+      start: "07:30",
+      end: "09:30",
+    });
+    captured.value?.updateCommuteSchedule("cs-1", { label: "Morning commute" });
+    await flushPersistencePipeline();
+    await vi.advanceTimersByTimeAsync(1000);
+
+    expect(
+      readPersistedPreferences().commuteSchedules.find((schedule) => schedule.id === "cs-1")?.label,
+    ).toBe("Morning commute");
+    expect(
+      syncPushSubscriptionMock.mock.calls[0]?.[0].commuteSchedules.find(
+        (schedule) => schedule.id === "cs-1",
+      )?.label,
+    ).toBe("Morning commute");
+
+    captured.value?.removeCommuteSchedule("cs-1");
+    await flushPersistencePipeline();
+    await vi.advanceTimersByTimeAsync(1000);
+
+    expect(
+      readPersistedPreferences().commuteSchedules.some((schedule) => schedule.id === "cs-1"),
+    ).toBe(false);
+    expect(
+      syncPushSubscriptionMock.mock.calls[1]?.[0].commuteSchedules.some(
+        (schedule) => schedule.id === "cs-1",
+      ),
+    ).toBe(false);
   });
 });
 

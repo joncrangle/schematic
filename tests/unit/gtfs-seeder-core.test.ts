@@ -16,8 +16,10 @@ import {
   matchesAgencyScope,
   escapeSqlValue,
   resolveAgencySqlitePath,
+  resolveSeedD1Target,
   type AgencySeedConfig,
   type GtfsFeedSource,
+  seedAgencySqlite,
 } from "../../scripts/lib/gtfs-seeder-core";
 import { join, resolve } from "node:path";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -390,6 +392,21 @@ ${platformIds.map((id) => `        "${id}"`).join(",\n")}
         rmSync(dataDir, { recursive: true, force: true });
       }
     });
+
+    it("rejects a multi-feed SQLite sync before creating its database when archives are missing", async () => {
+      const config = registerFictionalMultiFeedAgency();
+      const dataDir = useTempDataDir("sync-count-guard");
+      const dbPath = join(dataDir, "nested", "transit.db");
+
+      try {
+        await expect(
+          seedAgencySqlite(config, [Buffer.from("bus archive")], dbPath),
+        ).rejects.toThrow(/archive count.*1.*2|2.*declared feeds/i);
+        expect(existsSync(join(dataDir, "nested"))).toBe(false);
+      } finally {
+        rmSync(dataDir, { recursive: true, force: true });
+      }
+    });
   });
   describe("feed archive cache freshness", () => {
     const feed: GtfsFeedSource = {
@@ -537,6 +554,13 @@ ${platformIds.map((id) => `        "${id}"`).join(",\n")}
       expect(warnings[1]).toContain('"Avenue Station" → a');
       expect(warnings[2]).toContain("x1 (Ghost)");
       expect(warnings[3]).toContain("9");
+    });
+  });
+
+  it("seeds the agency named on the command line", () => {
+    expect(resolveSeedD1Target(["--agency=sample"])).toEqual({
+      agencyId: "sample",
+      bindingName: "DB_TRANSIT",
     });
   });
 });

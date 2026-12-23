@@ -53,6 +53,12 @@ beforeEach(() => {
 });
 
 describe("fetchAgencyAlerts (Core alert-source seam)", () => {
+  const readableAlert = encodeAlertEntity({
+    id: "readable",
+    effect: 1,
+    selectors: [{ routeId: "A" }],
+  });
+
   it("keeps a successfully read empty TransLoc announcements board live on cloudflare", async () => {
     const hostingTarget = "cloudflare";
 
@@ -533,6 +539,11 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
       message: "D1_ERROR: exceeded query time limit",
       failureClass: "d1-limit",
     },
+    {
+      label: "schema failure",
+      message: "D1_ERROR: no such table: routes",
+      failureClass: "storage-schema",
+    },
   ])(
     "logs $label without printing its URL, query, or error text",
     async ({ message, failureClass }) => {
@@ -823,6 +834,134 @@ describe("fetchAgencyAlerts (Core alert-source seam)", () => {
     now += 16 * 60_000 + 1;
     expect((await cycle(["json", "gtfs-rt"])).freshness).toBe("live");
     expect(urls.filter((url) => url.endsWith("slow"))).toHaveLength(3);
+  });
+
+  it.each<{ notice: string; source: AlertSource; body: BodyInit }>([
+    ...[
+      {
+        notice: "RSS notice dated ahead",
+        dates: "<pubDate>Sat, 05 Feb 2028 00:00:00 GMT</pubDate>",
+      },
+      {
+        notice: "RSS notice with an end already past",
+        dates: "<endDate>Mon, 05 Jan 2026 00:00:00 GMT</endDate>",
+      },
+    ].map(({ notice, dates }) => ({
+      notice,
+      source: rssBoardSource,
+      body: rssBoard(
+        `<item><title>Weekend work</title><description>${boardText}</description>${dates}</item>`,
+      ),
+    })),
+  ])(
+    "lets one rule rate an advisory-board $notice severe and systemwide now",
+    async ({ source, body }) => {
+      const snapshot = await readBoard([source], () => new Response(body));
+
+      expect(snapshot.alerts).toEqual([
+        expect.objectContaining({ scope: "network", severity: "severe", lifecycle: "active" }),
+      ]);
+      expect(snapshot.alerts[0]?.startsAt).toBeLessThanOrEqual(NOW);
+      expect(snapshot.alerts[0]?.endsAt).toBeUndefined();
+      expect(snapshot.alerts[0]?.affectedRouteIds ?? []).toEqual([]);
+      expect(snapshot.alerts[0]?.affectedStations ?? []).toEqual([]);
+    },
+  );
+
+  it.each([
+    {
+      order: "with an alert of the wrong wire type",
+      body: encodeFeed(NOW / 1000, [readableAlert, encodeMessage(2, new Uint8Array([0x28, 0x01]))]),
+    },
+  ])(
+    "reads a feed with a dropped entity $order as partial until it recovers",
+    async ({ order, body }) => {
+      const fetchFeed = vi
+        .fn<typeof fetch>()
+        .mockResolvedValueOnce(new Response(new Uint8Array(body), { headers: { ETag: '"a"' } }))
+        .mockResolvedValueOnce(new Response(null, { status: 304 }))
+        .mockResolvedValueOnce(
+          new Response(new Uint8Array(encodeFeed(NOW / 1000, [readableAlert]))),
+        );
+      const { cache } = createFakeConditionalCache();
+      const read = () =>
+        Effect.runPromise(
+          fetchAgencyAlerts({
+            agencyId: "sample",
+            sources: [{ type: "gtfs-rt", url: `https://sample.test/dropped/${order}` }],
+            fetch: fetchFeed,
+            conditionalCache: cache,
+            now: () => NOW,
+            timeZone: "UTC",
+            hostingTarget: "self-hosted",
+          }),
+        );
+
+      for (const snapshot of [await read(), await read()]) {
+        expect(snapshot.freshness).toBe("stale");
+        expect(snapshot.partialRead).toBe(true);
+        expect(snapshot.partialCoverage).toBeUndefined();
+        expect(snapshot.alerts.map((alert) => alert.id)).toEqual(["readable"]);
+      }
+      const recovered = await read();
+      expect(recovered.freshness).toBe("live");
+      expect(recovered.partialRead).toBeUndefined();
+    },
+  );
+
+  it.each([{ includedRouteIds: undefined }])(
+    "rejects another operator's selector from a shared JSON alert feed, include=$includedRouteIds",
+    async ({ includedRouteIds }) => {
+      const body = JSON.stringify({
+        header: { gtfs_realtime_version: "2.0", timestamp: NOW / 1000 },
+        entity: ["operator-a", "operator-b"].map((agencyId) => ({
+          id: agencyId,
+          alert: { effect: 1, informed_entity: [{ agency_id: agencyId, route_id: "A" }] },
+        })),
+      });
+      const snapshot = await Effect.runPromise(
+        fetchAgencyAlerts({
+          agencyId: "sample",
+          sources: [{ type: "gtfs-rt", url: "https://sample.test/shared.json", format: "json" }],
+          sourceAgencyIds: ["operator-a"],
+          includedRouteIds,
+          getSourceAgencyScope: () =>
+            Effect.succeed({ routeIds: new Set(["A"]), stopIds: new Set<string>() }),
+          fetch: vi.fn(async () => new Response(body)),
+          now: () => NOW,
+          timeZone: "UTC",
+          hostingTarget: "self-hosted",
+        }),
+      );
+      expect(snapshot.alerts.map((alert) => alert.id)).toEqual(["operator-a"]);
+    },
+  );
+
+  it("fails honestly when baseUrlSecretName contains a malformed URL", async () => {
+    const sources: AlertSource[] = [
+      {
+        type: "gtfs-rt",
+        url: "https://alerts.example.com/yrt.pb",
+        baseUrlSecretName: "FEED_ALERT_PROXY_BASE_URL",
+      },
+    ];
+
+    const error = await Effect.runPromise(
+      Effect.flip(
+        fetchAgencyAlerts({
+          agencyId: "yrt",
+          sources,
+          fetch: vi.fn() as unknown as typeof fetch,
+          now: () => NOW,
+          timeZone: "America/Toronto",
+          getSecret: (name) =>
+            name === "FEED_ALERT_PROXY_BASE_URL" ? "ht!tp://malformed-url" : undefined,
+        }),
+      ),
+    );
+
+    expect(error.message).toContain("Invalid base URL secret FEED_ALERT_PROXY_BASE_URL");
+    expect(JSON.stringify(error)).not.toContain("ht!tp://malformed-url");
   });
 });
 

@@ -168,6 +168,9 @@ async function replay(
 
 const bodies = (sent: readonly string[]) => sent.map((push) => push.slice(push.indexOf(" / ") + 3));
 
+const allClears = (sent: readonly (readonly string[])[]) =>
+  sent.map((read) => read.filter((push) => push.includes("Service Resumed")).length);
+
 describe("raisesOnly alert rules", () => {
   const raisedCopy = copy("DETOUR", "One stop is out of service.");
   const plainCopy = copy("DETOUR", "Buses detour on Elm Street.");
@@ -181,6 +184,11 @@ describe("raisesOnly alert rules", () => {
 });
 
 describe("rule-raised notification delivery", () => {
+  // Copies that share an upstream ID and cannot merge take ids from their own content, and
+  // which one keeps the original follows the feed's order.
+  const direction = (index: number, description = "One stop is out of service.") =>
+    copy("DETOUR", description, { targets: [{ routeId: "50", directionId: index }] });
+
   it("pushes a suspension that shares its title and route with a raised notice", async () => {
     const { sent } = await replay([[stopNotice], [stopNotice, suspension]]);
 
@@ -388,4 +396,16 @@ describe("rule-raised notification delivery", () => {
       expect(after["raised:sent"]?.absentSince).toBe(NOW);
     });
   });
+
+  it.each([["the same wording", direction(0), direction(1)]])(
+    "sends no second push and no all-clear when copies with %s swap places",
+    async (_, a, b) => {
+      const { sent } = await replay([[a, b], [b, a], [a, b], [b, a], [], []]);
+
+      // The pushes of the first read, nothing while they swap, and one all-clear at the end.
+      expect(sent[0]!.length).toBeGreaterThan(0);
+      expect(sent.slice(1, 4).map((read) => read.length)).toEqual([0, 0, 0]);
+      expect(allClears(sent)).toEqual([0, 0, 0, 0, 1, 0]);
+    },
+  );
 });

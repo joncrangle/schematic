@@ -182,3 +182,14 @@ describe("batched route trip facts", () => {
     expect(getTripFactsForRoutes).toHaveBeenCalledTimes(2);
   });
 });
+
+describe("trip terminals", () => {
+  it("refetches after the memo expires", async () => {
+    vi.useFakeTimers();
+    const { lookups, store } = fakes(true, {}, {}, { a: "end" });
+    await Effect.runPromise(lookups.getTripTerminals("r", ["a"]));
+    vi.advanceTimersByTime(60 * 60 * 1000 + 1);
+    await Effect.runPromise(lookups.getTripTerminals("r", ["a"]));
+    expect(store.getTripTerminals).toHaveBeenCalledTimes(2);
+  });
+});

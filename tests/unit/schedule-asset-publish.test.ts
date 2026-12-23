@@ -175,6 +175,16 @@ describe("marks production as running HEAD only when it does", () => {
     expect(result.status).toBe(0);
     expect(marked()).toBe(result.parent);
   });
+
+  it.each([["runs a commit main does not hold", () => deployments("0123abc"), false]])(
+    "with nothing to publish, when production %s",
+    (_case, live, expected) => {
+      const result = publish({ liveMarker: marker(), live });
+
+      expect(result.status).toBe(expected ? 0 : 1);
+      expect(marked()).toBe(expected ? result.parent : undefined);
+    },
+  );
 });
 
 it("does nothing when no asset changed", () => {

@@ -68,4 +68,12 @@ describe("network station countdowns", () => {
       decodeMappedStationDepartures(invalid, "platformA", mapping, undefined, now),
     ).toThrow();
   });
+
+  it("accepts a recognized empty station and rejects missing identities", () => {
+    expect(decodeMappedStationDepartures(body, "other", mapping, undefined, now)).toEqual([]);
+    expect(() => decodeMappedStationDepartures(body, "absent", mapping, undefined, now)).toThrow();
+    expect(() =>
+      decodeMappedStationDepartures({ stations: [] }, "platformA", mapping, undefined, now),
+    ).toThrow();
+  });
 });

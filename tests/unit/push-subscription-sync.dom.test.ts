@@ -60,4 +60,19 @@ describe("PushSubscriptionSync public interface", () => {
     const third = invoked.mock.calls[2]![2] as SyncPushSubscriptionInput;
     expect(third.policyRevision).toBeGreaterThan(second.policyRevision);
   });
+
+  it("retains in-memory ordering when localStorage is disabled", async () => {
+    Object.defineProperty(window, "localStorage", {
+      configurable: true,
+      get() {
+        throw new Error("disabled");
+      },
+    });
+    await mirrorPushSubscription(payload);
+    await removePushSubscription(payload.endpoint);
+    const revisions = invoked.mock.calls.map(
+      (call) => (call[2] as { policyRevision: number }).policyRevision,
+    );
+    expect(revisions[1]).toBeGreaterThan(revisions[0]!);
+  });
 });

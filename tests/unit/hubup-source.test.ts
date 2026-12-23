@@ -1,5 +1,8 @@
-import { describe, expect, it } from "vitest";
-import { decodeHubupRealtime } from "../../src/infrastructure/realtime/hubup/hubupSource";
+import { describe, expect, it, vi } from "vitest";
+import {
+  decodeHubupRealtime,
+  fetchHubupRealtime,
+} from "../../src/infrastructure/realtime/hubup/hubupSource";
 const now = Date.parse("2026-11-12T15:00:00Z");
 const tails = [
   {
@@ -120,4 +123,25 @@ it("keeps after-midnight revised calls on the live trip's service day", () => {
     overnight,
   );
   expect(data.arrivals[0].predictedTime).toBe(overnight + 390000);
+});
+
+it("does not let another company's fresh tail mask this company's stale feed", async () => {
+  const feed = {
+    kind: "hubup" as const,
+    format: "json" as const,
+    url: "https://hubup.example.test",
+    tailsUrl: "https://tails.example.test/companies",
+    companyTag: "demo",
+    timeZone: "America/Toronto",
+  };
+  const fetch = vi.fn(
+    async () =>
+      new Response(
+        JSON.stringify([
+          { ...tails[0], tail: { ...tails[0].tail, unix: now / 1000 - 600 } },
+          { ...tails[0], company_tag: "OTHER" },
+        ]),
+      ),
+  );
+  await expect(fetchHubupRealtime(feed, { fetch, now: () => now })).rejects.toThrow();
 });

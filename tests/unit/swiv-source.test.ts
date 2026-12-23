@@ -172,4 +172,26 @@ describe("SWIV fetches", () => {
     );
     expect(outcome._tag).toBe("Failure");
   });
+
+  it("fails a stop-scoped snapshot when every board fails, so last departures stay", async () => {
+    const { fetch } = serve((url) =>
+      url.endsWith("/topo/vehicules") ? json(fleet(45.1)) : new Response("", { status: 503 }),
+    );
+    const outcome = await snapshotOf("boards-down", fetch, () => now, {
+      stopIds: new Set(["stop-a"]),
+    });
+    expect(outcome._tag).toBe("Failure");
+  });
+
+  it.each([{ name: "one of the stops", stopIds: ["stop-a", "stop-new"] }])(
+    "marks the read partial when $name has no seeded board",
+    async ({ stopIds }) => {
+      const { fetch } = serve(() => json(board([row(at(14, 12))])));
+      const result = await fetchSwivArrivals(
+        { ...feed, url: "https://swiv-unmapped.example.test/restWS" },
+        { fetch, now: () => now, stopIds: new Set(stopIds) },
+      );
+      expect(result.partial).toBe(true);
+    },
+  );
 });

@@ -221,3 +221,23 @@ it("reads the shared alert copy when this isolate's own alert fetch fails", asyn
     vi.unstubAllGlobals();
   }
 });
+
+it("isolates consumer cancellation from the upstream poll", async () => {
+  let finish!: (response: Response) => void;
+  const upstream = vi.fn(
+    () =>
+      new Promise<Response>((resolve) => {
+        finish = resolve;
+      }),
+  );
+  const fetch = createFeedPollingFetch(feeds, { fetch: upstream, memory: new Map() });
+  const first = new AbortController();
+  const aborted = fetch(feeds[0].url, { signal: first.signal }).catch(() => "aborted");
+  const remaining = fetch(feeds[0].url);
+  await vi.waitFor(() => expect(upstream).toHaveBeenCalledTimes(1));
+  first.abort();
+  finish(new Response("predictions"));
+  expect(await aborted).toBe("aborted");
+  expect(await (await remaining).text()).toBe("predictions");
+  expect(await (await fetch(feeds[0].url)).text()).toBe("predictions");
+});

@@ -111,6 +111,7 @@ describe("matchAlertsForRoute boundary matching and accessibility filtering", ()
     ["a route after one bay and a serial comma", "From Bays 5, and 7 detoured", "7", true],
     ["a letter route before an accented letter", "Détour via Main St", "D", false],
     ["a letter route after another French elision", "Retard d'M ce matin", "M", true],
+    ["a number leading a list with a lettered item", "From Bays 5, 7A and 9", "5", true],
   ])("matches %s correctly: '%s' for route %s -> %s", (...row) => {
     const [, text, routeId, shouldMatch, description = text] = row;
     const alerts = [makeAlert({ title: text, description })];
@@ -149,6 +150,20 @@ describe("matchAlertsForRoute boundary matching and accessibility filtering", ()
     // matchAlertsForSubscribedRoute, the favourite/notification seam.
     const alerts = [makeAlert({ id: "subway-1", affectedRouteIds: ["1"] })];
     expect(matchAlertsForRoute("97", alerts)).toHaveLength(0);
+  });
+
+  it("does not put upcoming work into an active route banner", () => {
+    const matched = matchAlertsForRoute("97", [
+      makeAlert({
+        id: "future-97",
+        kind: "upcoming",
+        lifecycle: "upcoming",
+        affectedRouteIds: ["97"],
+        title: "97 planned diversion",
+      }),
+    ]);
+
+    expect(matched).toEqual([]);
   });
 });
 

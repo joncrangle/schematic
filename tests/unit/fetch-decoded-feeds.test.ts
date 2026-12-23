@@ -410,4 +410,58 @@ describe("fetchDecodedFeeds (conditional fetch)", () => {
     expect(result.usable).toEqual([{ text: "first", at: -1 }]);
     expect(result.firstError).toBeUndefined();
   });
+
+  it.each(["put"] as const)("keeps live feeds usable when cache %s rejects", async (operation) => {
+    const fake = createFakeConditionalCache();
+    vi.spyOn(fake.cache, operation).mockRejectedValue(new Error("cache unavailable"));
+    const fetch = vi.fn(
+      async () => new Response("first", { headers: { ETag: '"one"' } }),
+    ) as unknown as typeof globalThis.fetch;
+    const result = await Effect.runPromise(
+      fetchDecodedFeeds([conditionalTestRequest(() => Effect.succeed(decodedValue("first")))], {
+        fetch,
+        conditionalStore: { cache: fake.cache, now: () => 1_000 },
+      }),
+    );
+    expect(result.usable).toEqual([{ text: "first", at: -1 }]);
+    expect(result.firstError).toBeUndefined();
+  });
+
+  it("updates response staleness on 200 and 304 while preserving decoded source timestamps", async () => {
+    const fake = createFakeConditionalCache();
+    const { fetch } = scriptedUpstream([
+      new Response("first", { headers: { ETag: '"one"' } }),
+      new Response(null, { status: 304, headers: { Warning: '110 proxy "Response is stale"' } }),
+      new Response(null, { status: 304 }),
+    ]);
+    const decode = vi.fn((bytes: Uint8Array) =>
+      Effect.succeed({ text: new TextDecoder().decode(bytes), at: 99, stale: false }),
+    );
+    const request = {
+      url: URL,
+      cacheIdentity: "response-state-v1",
+      decode,
+      mapError: (cause: unknown) => ({ source: URL, message: String(cause) }),
+      onResponse: (value: { text: string; at: number; stale: boolean }, response: Response) => ({
+        ...value,
+        stale: response.headers.has("Warning"),
+      }),
+    };
+    const options = { fetch, conditionalStore: { cache: fake.cache, now: () => 1_000 } };
+    const first = await Effect.runPromise(fetchDecodedFeeds([request], options));
+    expect(first.usable).toEqual([{ text: "first", at: 99, stale: false }]);
+    const second = await Effect.runPromise(fetchDecodedFeeds([request], options));
+    expect(second.usable).toEqual([{ text: "first", at: 99, stale: true }]);
+    const staleCached = await Effect.runPromise(
+      fetchDecodedFeeds([request], { ...options, maxCacheAgeMs: 60_000 }),
+    );
+    expect(staleCached.usable).toEqual(second.usable);
+    const third = await Effect.runPromise(fetchDecodedFeeds([request], options));
+    expect(third.usable).toEqual([{ text: "first", at: 99, stale: false }]);
+    const healthyCached = await Effect.runPromise(
+      fetchDecodedFeeds([request], { ...options, maxCacheAgeMs: 60_000 }),
+    );
+    expect(healthyCached.usable).toEqual(third.usable);
+    expect(decode).toHaveBeenCalledTimes(1);
+  });
 });

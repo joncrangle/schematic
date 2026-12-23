@@ -24,6 +24,7 @@ import type {
 } from "~/domain/surface/realtimeSource";
 import type { AgencySnapshot } from "~/agencies/types";
 import type { RequestScopedEffectCache } from "~/domain/requestScopedEffectCache";
+import { filterNearbyStops } from "~/domain/surface/revalidation";
 import type { StaticSnapshot } from "~/domain/surface/topologySource";
 import type { UiLocale } from "~/domain/locale";
 import { makeAgencyAlert } from "../helpers/fixtures";
@@ -805,6 +806,11 @@ describe("NearbyTransit getRouteTracking direction-label delegation (single reso
     expect(tracking.stops).toEqual([]);
     expect(tracking.vehicles).toEqual([]);
   });
+
+  it("returns Option.none for unknown route", async () => {
+    const result = await getTracking("does-not-exist", 0);
+    expect(Option.isNone(result)).toBe(true);
+  });
 });
 
 describe("NearbyTransit agency-scoped isolation", () => {
@@ -900,4 +906,15 @@ describe("NearbyTransit agency-scoped isolation", () => {
     expect(goResults[0].agencyId).toBe("go");
     expect(goResults[0].arrivals).toEqual([NOW + 120_000]);
   });
+});
+
+it("selects the stops within the radius, nearest first, with the walk to each", () => {
+  const stops = [43.66, 43.655, 43.651].map((lat) => makeStop(String(lat), lat, []));
+
+  const nearby = filterNearbyStops(stops, 43.65, makeStop("rider", 43.65, []).lon, 700);
+
+  expect(nearby).toMatchObject([
+    { stop: { id: "43.651" }, walkingMinutes: 2 },
+    { stop: { id: "43.655" }, walkingMinutes: 7 },
+  ]);
 });

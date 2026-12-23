@@ -851,6 +851,105 @@ describe("generic stations source", () => {
       { directionId: 0, label: "→ Oshawa", times: [1_700_000_300_000], lineId: "LE" },
     ]);
   });
+
+  it("ignores empty TTC next-train values instead of rendering false Due departures", async () => {
+    const now = 1_700_000_000_000;
+    const albion = {
+      id: "16814",
+      schematicId: "albion",
+      name: "Albion",
+      lat: 43.741295,
+      lon: -79.58934,
+      lines: ["6"],
+      platformIds: ["16295", "16296"],
+    } as const;
+    const fetch = vi.fn(async (input: string | URL | Request) => {
+      const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+      const stopCode = url.split("/").at(-1);
+      const direction = stopCode === "16295" ? "0" : "1";
+      const nextTrains = stopCode === "16295" ? "" : "   ";
+      return new Response(
+        JSON.stringify([
+          {
+            line: "6",
+            direction,
+            nextTrains,
+            directionText:
+              direction === "0" ? "Eastbound to Finch West" : "Westbound to Humber College",
+            stopCode,
+          },
+        ]),
+        { status: 200 },
+      );
+    });
+
+    const source = createGenericStationsSource({
+      agencyId: "ttc",
+      stations: [albion],
+      feeds: [
+        {
+          kind: "station_departures",
+          url: "https://example.test/next-train/{stopId}",
+          format: "json",
+          lineIds: ["6"],
+        },
+      ],
+      fetch: fetch as unknown as typeof globalThis.fetch,
+      now: () => now,
+      directionLiterals: { east: "Eastbound", west: "Westbound" },
+      routeType: "subway",
+    });
+
+    const [station] = await Effect.runPromise(source.fetchByIds({ stationIds: ["albion"] }));
+
+    expect(station?.arrivals).toEqual([]);
+  });
+
+  it("lists one visit across two kerbs once and keeps a circuit's later pass", async () => {
+    const source = createGenericStationsSource({
+      agencyId: "ttc",
+      stations: [{ ...unionStation, lines: ["LW"], platformIds: ["UN", "UN-EAST"] }],
+      feeds: [{ kind: "trip_updates", url: "https://example.test/trips", format: "protobuf" }],
+      fetch: vi.fn(async () => {
+        const kerb = (entityId: string, stopId: string, sequence: number, seconds: number) => {
+          const trip = concatBuffers(encodeString(1, "loop-trip"), encodeString(5, "LW"));
+          const arrival = concatBuffers(encodeVarintField(1, 0), encodeVarintField(2, seconds));
+          const update = concatBuffers(
+            encodeVarintField(1, sequence),
+            encodeMessage(2, arrival),
+            encodeString(4, stopId),
+          );
+          return encodeMessage(
+            2,
+            concatBuffers(
+              encodeString(1, entityId),
+              encodeMessage(3, concatBuffers(encodeMessage(1, trip), encodeMessage(2, update))),
+            ),
+          );
+        };
+        const merged = concatBuffers(
+          encodeFeedHeader(1_700_000_000),
+          kerb("west", "UN", 2, 1_700_000_420),
+          kerb("east", "UN-EAST", 1, 1_700_000_300),
+          kerb("return", "UN", 9, 1_700_001_320),
+        );
+        return {
+          ok: true,
+          arrayBuffer: async () =>
+            merged.buffer.slice(merged.byteOffset, merged.byteOffset + merged.byteLength),
+        } as Response;
+      }) as unknown as typeof fetch,
+      now: () => 12_345,
+    });
+
+    const [station] = await Effect.runPromise(
+      source.fetchNearby({ lat: 43.6455, lon: -79.3806, radiusMeters: 500 }),
+    );
+
+    expect(station?.arrivals.flatMap((arrival) => arrival.times)).toEqual([
+      1_700_000_300_000, 1_700_001_320_000,
+    ]);
+  });
 });
 
 describe("station cards on a feed that drops undelayed trips", () => {
@@ -1160,6 +1259,18 @@ describe("trips the timetable lacks", () => {
 
     const [first] = await townRows(
       [townTrip(tripDescriptor("extra", 1), [["main-kerb", 3, 5], end])],
+      { getStopNames },
+    );
+
+    expect(first).toMatchObject(expected);
+    expect(first.minutes[0]).toBe(5);
+  });
+
+  it.each([
+    ["ends at another station", 1, ["uptown-kerb", 9, 20], { label: "→ Uptown Terminal" }],
+  ] as const)("labels a trip that %s", async (_name, relationship, end, expected) => {
+    const [first] = await townRows(
+      [townTrip(tripDescriptor("extra", relationship), [["main-kerb", 3, 5], end])],
       { getStopNames },
     );
 

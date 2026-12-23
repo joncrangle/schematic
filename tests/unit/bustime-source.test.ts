@@ -328,4 +328,18 @@ describe("BusTime JSON", () => {
     });
     expect(result.vehicles).toHaveLength(1);
   });
+
+  it.each([["a stop the reply omits", undefined]])(
+    "keeps a read with %s partial",
+    async (_name, error) => {
+      const result = await Effect.runPromise(
+        jsonSource(() => ({ prd: [call({})], ...(error ? { error: [error] } : {}) })).fetchRealtime(
+          topology,
+          { stopIds: new Set(["P", "Q"]), routeIds: new Set(["R7"]) },
+        ),
+      );
+      expect(result.partial).toBe(true);
+      expect(result.arrivals).toHaveLength(1);
+    },
+  );
 });

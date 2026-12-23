@@ -53,7 +53,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # The three jobs run side by side; the YAML anchors share their setup steps.
+  # The jobs run side by side; the YAML anchors share their setup steps.
   schematic:
     name: Schematic (TypeScript)
     if: github.event.pull_request.draft != true
@@ -145,9 +145,13 @@ jobs:
           bun run check:worker-startup
 
   unit:
-    name: Unit tests
+    name: Unit tests (${{ matrix.shard }}/2)
     if: github.event.pull_request.draft != true
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     steps:
       - *checkout
       - *changes
@@ -156,7 +160,7 @@ jobs:
       - *install
       - *setup-node
       - if: github.event_name != 'pull_request' || steps.changes.outputs.schematic == 'true'
-        run: bun run test
+        run: bun run test --shard=${{ matrix.shard }}/2
 
   integration:
     name: Integration tests

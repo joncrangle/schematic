@@ -114,6 +114,11 @@ describe("resolveCoarseLocation (self-hosted mmdb path)", () => {
   it.each([
     "10.0.0.5",
     "172.16.4.9",
+    "192.168.1.20",
+    "fd00::5",
+    "100.64.0.1",
+    "169.254.7.7",
+    "::ffff:127.0.0.1",
     // CGNAT
     // IPv6 unique-local
   ])("treats %s as a local address and reports why instead of a fix", async (localIp) => {

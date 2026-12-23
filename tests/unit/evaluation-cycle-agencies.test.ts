@@ -298,4 +298,15 @@ describe("runEvaluationCycle multi-agency iteration", () => {
     expect(fixtures.sent[0]?.endpoint).toBe("https://push.example.com/bob");
     expect(fixtures.sent[0]?.data?.alertId).toBe(beta.alert.id);
   });
+
+  it("rejects a snapshot whose agency id does not match its provider", async () => {
+    const alert = makeSevereAlert("wrong-agency-alert", "9", "Wrong agency snapshot");
+    fixtures.providers = [
+      makeProvider("alpha", { snapshotFactory: makeSnapshot("beta", [alert]) }),
+    ];
+    fixtures.seeds.alpha = [makeSub("alice", ["9"], "alpha")];
+
+    await expect(runEvaluationCycle()).rejects.toThrowError(/evaluate-alerts failed/);
+    expect(fixtures.sent).toHaveLength(0);
+  });
 });

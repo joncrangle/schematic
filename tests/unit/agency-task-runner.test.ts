@@ -204,4 +204,41 @@ describe("AgencyTaskRunner public seams", () => {
 
     expect(titles).toHaveLength(1);
   });
+
+  it("debounces repeated credential rejection invalidations across scheduler ticks", async () => {
+    vi.useFakeTimers();
+    const alpha = provider("alpha");
+    const beta = provider("beta");
+    const callbacks = new Map<string, () => void>();
+    let builds = 0;
+    const runner = new AgencyTaskRunner({
+      providers: () => [alpha, beta],
+      getVapidConfig: () => ({
+        publicKey: "public",
+        privateKey: "private",
+        subject: "mailto:test",
+      }),
+      buildStack: vi.fn(async (agency, onUnauthorized) => {
+        builds += 1;
+        callbacks.set(agency.manifest.id, onUnauthorized);
+        return stack();
+      }),
+    });
+
+    await runner.getEvaluationStack(alpha);
+    await runner.getEvaluationStack(beta);
+    callbacks.get("alpha")!();
+    await runner.getEvaluationStack(alpha);
+    callbacks.get("beta")!();
+    vi.setSystemTime(Date.now() + 4 * 60_000);
+    callbacks.get("alpha")!();
+    await runner.getEvaluationStack(alpha);
+
+    expect(builds).toBe(3);
+
+    vi.setSystemTime(Date.now() + 60_000);
+    callbacks.get("alpha")!();
+    await runner.getEvaluationStack(alpha);
+    expect(builds).toBe(4);
+  });
 });
