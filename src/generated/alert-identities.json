@@ -139,6 +139,17 @@
       },
       "tripBuckets": 1
     },
+    "bloomington-transit": {
+      "sourceHash": "eaea430123dd21afbe264daf8c7b96d31389b468b374ae646f76d9ab9c09c48f",
+      "generation": "c3e78563be4aa9afe7feddf4f11a22b1d9bf7c68b67ce33dfb963704f3da2546",
+      "trips": {
+        "0": {
+          "hash": "ec7822f0dfec714e40f4f0f7d577941a51a98da2b45d35faf2e01c6444de1d22",
+          "bytes": 43442
+        }
+      },
+      "tripBuckets": 1
+    },
     "brampton": {
       "sourceHash": "a0c6ad44a6ca56842ba94fb9504301b7d34d8217a6ae4d7d4684a9e8169bab7c",
       "generation": "5b31d640b43a8089b067cfbe57fcbd46c9f7659ae01b71352e32788d55516b4c",

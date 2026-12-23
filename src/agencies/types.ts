@@ -1000,6 +1000,11 @@ const gtfsRtFeedFields = {
   tripDirectionExtension: Schema.optional(TripDirectionExtensionSchema),
   emptyTripUpdates: Schema.optional(Schema.Literal("error")),
   predictionTimeSource: Schema.optional(Schema.Literal("static-with-delay")),
+  /**
+   * The feed reports delays for trips its own calendar removed that day. A delayed trip with no
+   * running calendar then takes its weekly pattern.
+   */
+  ignoreCalendarRemovals: Schema.optional(Schema.Literal(true)),
   stopIdAliases: Schema.optional(Schema.Literal("static-code")),
   /** Published stop ID → static stop ID, for a stop the feed publishes that the static feed omits. */
   stopIdOverrides: Schema.optional(StopIdOverridesSchema),

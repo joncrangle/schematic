@@ -133,6 +133,8 @@ export function createStaticScheduleResolver(options: {
         const defaults = [today, dateId(day)];
         // Every raw route behind a request votes, so only a single active call resolves it.
         const found = new Map<string, (ScheduledStopTime & { boardable?: true })[]>();
+        // Calls on a date the calendar removed, used only when nothing else holds the request.
+        const removed = new Map<string, (ScheduledStopTime & { boardable?: true })[]>();
         // Group reads by pack, so each asset is read once however many routes and trips it serves.
         const groups = new Map<
           string,
@@ -182,6 +184,8 @@ export function createStaticScheduleResolver(options: {
                 const key = scheduledStopKey(request);
                 const matches = found.get(key) ?? [];
                 found.set(key, matches);
+                const fallbacks = removed.get(key) ?? [];
+                removed.set(key, fallbacks);
                 for (const variant of data.variants(route, request.tripId)) {
                   const offset = frequencyOffset(variant, request);
                   if (offset === undefined) continue;
@@ -194,7 +198,15 @@ export function createStaticScheduleResolver(options: {
                   const { first } = variant.timing;
                   const shifted = (time: number) => (variant.base + time + offset) * 1000;
                   for (const date of request.startDate ? [request.startDate] : defaults) {
-                    if (!serviceRunsOn(variant.calendar, date)) continue;
+                    const runs = serviceRunsOn(variant.calendar, date);
+                    if (
+                      !runs &&
+                      !(
+                        request.ignoreCalendarRemovals &&
+                        serviceRunsOn({ ...variant.calendar, exceptions: {} }, date)
+                      )
+                    )
+                      continue;
                     const epoch = epochOf(date);
                     const arrivalTime =
                       call.arrival === null ? undefined : epoch + shifted(call.arrival);
@@ -205,7 +217,7 @@ export function createStaticScheduleResolver(options: {
                       Math.abs((departureTime ?? arrivalTime ?? 0) - now()) > 12 * 3600000
                     )
                       continue;
-                    matches.push({
+                    (runs ? matches : fallbacks).push({
                       stopId: call.stopId,
                       // A drop-off-only call offers no departure, but still places the trip's start.
                       ...(call.pickup ? { arrivalTime, departureTime, boardable: true } : {}),
@@ -220,7 +232,8 @@ export function createStaticScheduleResolver(options: {
         // A partial comparison would pass timetable repeats off as live, so fail and finish loading next time.
         if (deferred > 0) throw new Error("Static schedule packs are still loading");
         return new Map(
-          [...found].flatMap(([key, matches]) => {
+          [...found].flatMap(([key, running]) => {
+            const matches = running.length ? running : (removed.get(key) ?? []);
             const boardable = matches.filter((match) => match.boardable);
             const candidates = boardable.length ? boardable : matches;
             if (candidates.length !== 1) return [];
