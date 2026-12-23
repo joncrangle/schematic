@@ -85,8 +85,11 @@ export async function fetchTripSparkArrivals(
     ...(options.stopIds ?? []),
     ...[...(options.stopIdsByRoute?.values() ?? [])].flatMap((ids) => [...ids]),
   ]);
+  // A feed with no stop_code at all numbers the rider site's stops by stop_id. A feed with
+  // some codes doesn't, so there a stop_id could be another stop's code.
+  const isNumberedById = scope.stopsByCode?.size === 0;
   const jobs = [...requested].flatMap((stopId) => {
-    const code = codes.get(stopId);
+    const code = isNumberedById ? stopId : codes.get(stopId);
     return code && scope.stopIds.has(stopId) ? [{ stopId, code }] : [];
   });
   if (!jobs.length) throw new Error("Missing TripSpark public stop code");
