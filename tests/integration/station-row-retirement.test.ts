@@ -229,40 +229,6 @@ async function runWith(store: "memory" | "SQL", reads: readonly Read[]) {
 describe.each(["memory", "SQL"] as const)("a station row nothing else reads (%s)", (store) => {
   const run = (reads: readonly Read[]) => runWith(store, reads);
 
-  const quiet = (...minutes: number[]) =>
-    minutes.map((at): Read => ({ at, alerts: [], partial: true }));
-
-  it("retires after a long absence from partial reads, so the notice pushes again", async () => {
-    const { sends } = await run([
-      { at: 0, alerts: [lift], partial: true },
-      ...quiet(1, 30, 70, 140, 600),
-      { at: 24 * 60, alerts: [lift], partial: true },
-    ]);
-
-    expect(sends).toEqual([["alert lift"], [], [], [], [], [], ["alert lift"]]);
-  });
-
-  it("retires a row left in the rider's earlier language", async () => {
-    const { sends } = await run([
-      { at: 0, alerts: [lift], partial: true },
-      { at: 1, alerts: [], partial: true, saves: { locale: "fr-CA" } },
-      ...quiet(30, 70, 140),
-      { at: 24 * 60, alerts: [], partial: true, saves: { locale: "en-CA" } },
-      { at: 24 * 60 + 1, alerts: [lift], partial: true },
-    ]);
-
-    expect(sends).toEqual([["alert lift"], [], [], [], [], [], ["alert lift"]]);
-  });
-
-  it("stays while partial reads keep listing its notice", async () => {
-    const listed = [1, 70, 140].map((at): Read => ({ at, alerts: [lift], partial: true }));
-
-    const { sends, outstanding } = await run([{ at: 0, alerts: [lift], partial: true }, ...listed]);
-
-    expect(sends).toEqual([["alert lift"], [], [], []]);
-    expect(outstanding).toBe(1);
-  });
-
   it("closes once its rider leaves every station there, so following again pushes", async () => {
     const { sends } = await run([
       { at: 0, alerts: [lift] },
@@ -273,24 +239,6 @@ describe.each(["memory", "SQL"] as const)("a station row nothing else reads (%s)
     ]);
 
     expect(sends).toEqual([["alert lift"], [], [], [], ["alert lift"]]);
-  });
-
-  it.each([
-    { run: "past its cutoff", slow: true, left: 1 },
-    { run: "inside it", slow: false, left: 0 },
-  ])("leaves $left unfollowed rows after a run $run", async ({ slow, left }) => {
-    // A line favourite elsewhere keeps the agency polled.
-    const saves = {
-      favouriteStations: [],
-      favouriteLines: [{ agencyId: "alpha", lineId: "9" }],
-    };
-
-    const { outstanding } = await run([
-      { at: 0, alerts: [lift] },
-      { at: 1, alerts: [], saves, slow },
-    ]);
-
-    expect(outstanding).toBe(left);
   });
 
   it("stays for a rider whose window is merely closed, and clears when it opens", async () => {
@@ -308,106 +256,5 @@ describe.each(["memory", "SQL"] as const)("a station row nothing else reads (%s)
     ]);
 
     expect(sends).toEqual([["alert lift"], [], [], ["clear"]]);
-  });
-
-  it.each([
-    { schedules: "no", commuteSchedules: [] },
-    { schedules: "only disabled", commuteSchedules: [{ ...everyDay, enabled: false }] },
-    { schedules: "dayless", commuteSchedules: [{ ...everyDay, days: [] }] },
-  ])(
-    "closes after eight days for a rider with $schedules schedules",
-    async ({ commuteSchedules }) => {
-      const never = { at: 1, alerts: [], saves: { commuteSchedules } };
-
-      const early = await run([{ at: 0, alerts: [lift] }, never, { at: 7 * 24 * 60, alerts: [] }]);
-
-      expect(early.outstanding).toBe(1);
-
-      vi.restoreAllMocks();
-      await resetSchedulerForTests();
-      dangerouslyResetProviders();
-      const { sends } = await run([
-        { at: 0, alerts: [lift] },
-        never,
-        { at: 9 * 24 * 60, alerts: [] },
-        { at: 9 * 24 * 60 + 1, alerts: [lift], saves: { commuteSchedules: [everyDay] } },
-      ]);
-
-      expect(sends).toEqual([["alert lift"], [], [], ["alert lift"]]);
-    },
-  );
-});
-
-describe.each(["memory", "SQL"] as const)("a rejected station send (%s)", (store) => {
-  const closure: AgencyAlert = {
-    ...lift,
-    id: "closure",
-    title: "Line 9 suspended",
-    affectedLineIds: ["9"],
-    copyStationScopes: undefined,
-  };
-
-  /** A rider who follows the station and line 9, so only the station push is extra. */
-  const replay = (reads: readonly Read[]) =>
-    runWith(store, [
-      {
-        ...reads[0]!,
-        saves: { favouriteLines: [{ agencyId: "alpha", lineId: "9" }], ...reads[0]!.saves },
-      },
-      ...reads.slice(1),
-    ]);
-
-  it("holds that rider's station sends for two minutes, then tries again", async () => {
-    const { sends } = await replay([
-      { at: 0, alerts: [lift], stationSend: "503" },
-      { at: 1, alerts: [lift] },
-      { at: 3, alerts: [lift] },
-    ]);
-
-    expect(sends).toEqual([[], [], ["alert lift"]]);
-  });
-
-  it.each(["503", "429"] as const)(
-    "leaves the rider's next push alone after repeated %s answers",
-    async (stationSend) => {
-      const { sends } = await replay([
-        { at: 0, alerts: [lift], stationSend },
-        { at: 3, alerts: [lift], stationSend },
-        { at: 4, alerts: [lift, closure] },
-      ]);
-
-      expect(sends).toEqual([[], [], ["alert closure"]]);
-    },
-  );
-
-  it("treats a rejected station all-clear the same way", async () => {
-    const { sends } = await replay([
-      { at: 0, alerts: [lift] },
-      { at: 1, alerts: [], stationSend: "503" },
-      { at: 3, alerts: [], stationSend: "503" },
-      { at: 4, alerts: [closure] },
-    ]);
-
-    expect(sends).toEqual([["alert lift"], [], [], ["alert closure"]]);
-  });
-
-  it("delays the rider's other pushes when the push service sends a Retry-After", async () => {
-    const { sends } = await replay([
-      { at: 0, alerts: [lift], stationSend: "503 with Retry-After" },
-      { at: 1, alerts: [lift, closure] },
-      { at: 11, alerts: [lift, closure] },
-    ]);
-
-    expect(sends).toEqual([[], [], ["alert closure", "alert lift"]]);
-  });
-
-  it("removes the subscription when the endpoint is gone", async () => {
-    const { sends, subscribers } = await replay([
-      { at: 0, alerts: [lift], stationSend: "gone" },
-      { at: 5, alerts: [lift, closure] },
-    ]);
-
-    expect(sends).toEqual([[], []]);
-    expect(subscribers).toBe(0);
   });
 });

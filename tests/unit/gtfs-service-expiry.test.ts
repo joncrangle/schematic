@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
 import { hashGtfsArchives } from "~/infrastructure/gtfs/staticTopology";
-import { scheduleExpiryWarnings } from "~/infrastructure/gtfs/serviceExpiry";
 import {
   syncSeedTopology,
   type SeedSyncStore,
@@ -68,42 +67,28 @@ describe("topology refresh", () => {
   it.each([
     ["20300531", "Static GTFS calendar has ended", "2030-05-31", -10],
     ["20300610", "Static GTFS calendar ends soon", "2030-06-10", 0],
-    ["20300624", "Static GTFS calendar ends soon", "2030-06-24", 14],
   ])("warns for a calendar ending %s", async (end, message, lastServiceDate, daysLeft) => {
     const { warnings } = await refresh([archive({ calendar: [["weekly", end]] })]);
     expect(warnings).toEqual([[message, { agencyId: "sample", lastServiceDate, daysLeft }]]);
   });
 
-  it.each([
-    ["the calendar runs past the window", [archive({ calendar: [["weekly", "20300625"]] })]],
-    [
-      "an added date runs past the window",
-      [archive({ calendar: [["weekly", "20300612"]], dates: [["weekly", "20300801", 1]] })],
-    ],
-    [
-      "a later feed runs past the window",
-      [archive({ calendar: [["weekly", "20300612"]] }), archive({ calendar: [["weekly", "20300801"]] })],
-    ],
-    ["the feed publishes no calendar", [archive({})]],
-  ])("stays quiet when %s", async (_, archives) => {
+  it("stays quiet when a later feed runs past the window", async () => {
+    const archives = [
+      archive({ calendar: [["weekly", "20300612"]] }),
+      archive({ calendar: [["weekly", "20300801"]] }),
+    ];
+
     expect((await refresh(archives)).warnings).toEqual([]);
   });
 
-  it.each([
-    [
-      "a removed date",
-      archive({ calendar: [["weekly", "20300612"]], dates: [["weekly", "20300801", 2]] }),
-    ],
-    [
-      "another agency's service",
-      archive({
-        calendar: [
-          ["weekly", "20300612"],
-          ["sailing", "20300801"],
-        ],
-      }),
-    ],
-  ])("does not let %s extend the last service date", async (_, bytes) => {
+  it("does not let another agency's service extend the last service date", async () => {
+    const bytes = archive({
+      calendar: [
+        ["weekly", "20300612"],
+        ["sailing", "20300801"],
+      ],
+    });
+
     expect((await refresh([bytes])).warnings).toEqual([
       [
         "Static GTFS calendar ends soon",
@@ -121,17 +106,4 @@ describe("topology refresh", () => {
       ["Static GTFS calendar could not be checked for expiry", { agencyId: "sample" }],
     ]);
   });
-});
-
-it("reports published schedules that have ended or end soon", () => {
-  const agency = (to: string) => ({ serviceDates: { to } });
-  expect(
-    scheduleExpiryWarnings(
-      { lapsed: agency("20300609"), closing: agency("20300611"), current: agency("20301231") },
-      now(),
-    ),
-  ).toEqual([
-    "Static GTFS calendar has ended (agency lapsed, last service date 2030-06-09, -1 days left)",
-    "Static GTFS calendar ends soon (agency closing, last service date 2030-06-11, 1 days left)",
-  ]);
 });

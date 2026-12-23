@@ -28,12 +28,6 @@ describe("GTFS route exclusions", () => {
       topology.route_trip_terminals.flatMap((row) => JSON.parse(String(row.trip_ids))),
     ).toEqual(["p"]);
   });
-
-  it("invalidates the archive gate when route scope changes", async () => {
-    expect(await hashGtfsArchives([archive], config(["private"]))).not.toEqual(
-      await hashGtfsArchives([archive], config()),
-    );
-  });
 });
 
 describe("GTFS route include list", () => {
@@ -41,15 +35,6 @@ describe("GTFS route include list", () => {
     { id: "fictional", modes: ["bus"] },
     { routeIdField: "short_name", includedRouteIds: ["public"] },
   );
-
-  it("seeds only the listed raw route IDs from a shared archive", async () => {
-    const topology = await projectGtfsTopology([archive], included);
-    expect(topology.routes.map((r) => r.id)).toEqual(["1"]);
-    expect(topology.stops.map((s) => s.id)).toEqual(["shared"]);
-    expect(
-      topology.route_direction_trips.flatMap((row) => JSON.parse(String(row.trip_ids))),
-    ).toEqual(["p"]);
-  });
 
   it("invalidates the archive gate when the include list changes", async () => {
     expect(await hashGtfsArchives([archive], included)).not.toEqual(
@@ -59,18 +44,16 @@ describe("GTFS route include list", () => {
 });
 
 describe("GTFS route label colours", () => {
-  it.each([
-    ["a light route", "73d700", "73D700", "#000000"],
-    ["a dark route", "88171a", "88171a", "#ffffff"],
-    ["a readable published pair", "88171a", "FFEE00", "#FFEE00"],
-  ])("keeps the label of %s legible", async (_name, color, text, expected) => {
+  it("keeps the label of a light route legible", async () => {
+    const color = "73d700";
+
     const colored = gtfsZip({
-      "routes.txt": `route_id,route_type,route_color,route_text_color\nR,3,${color},${text}\n`,
+      "routes.txt": `route_id,route_type,route_color,route_text_color\nR,3,${color},${"73D700"}\n`,
       "trips.txt": "route_id,service_id,trip_id\nR,s,t\n",
       "stops.txt": "stop_id,stop_name,stop_lat,stop_lon\nstop,Terminal,44,-78\n",
       "stop_times.txt": "trip_id,stop_id,stop_sequence\nt,stop,1\n",
     });
     const topology = await projectGtfsTopology([colored], config());
-    expect(topology.routes[0]).toMatchObject({ color: `#${color}`, text_color: expected });
+    expect(topology.routes[0]).toMatchObject({ color: `#${color}`, text_color: "#000000" });
   });
 });

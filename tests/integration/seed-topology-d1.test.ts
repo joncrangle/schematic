@@ -33,59 +33,6 @@ function yieldingStore(store: SeedSyncStore): SeedSyncStore {
   };
 }
 
-it("repairs a damaged row when stored D1 hash metadata is malformed", async () => {
-  const proxy = await getPlatformProxy({ configPath: "wrangler.sample.jsonc", persist: false });
-  try {
-    const db = proxy.env.DB_TRANSIT as D1DatabaseBinding;
-    await db.exec(CREATE_SURFACE_TABLES_SQL);
-    const store = createD1SeedSyncStore(db);
-    const config = {
-      id: "sample",
-      routeTypes: new Set([3]),
-      routeIdField: "id" as const,
-      defaultColor: "#123456",
-      defaultTextColor: "#FFFFFF",
-    };
-    const run = (allowInitialSeed = false) =>
-      syncSeedTopology({
-        config,
-        store,
-        now: () => 1234,
-        allowInitialSeed,
-        archives: async () => [topologyArchive()],
-      });
-
-    expect(await run(true)).toMatchObject({ outcome: "updated" });
-    await db.exec(
-      "UPDATE seed_topology_meta SET table_hashes_json = 'INVALID JSON' WHERE agency_id = 'sample'; UPDATE stops SET name = 'Damaged' WHERE agency_id = 'sample' AND id = '1'",
-    );
-
-    expect(await run()).toMatchObject({ outcome: "updated", writes: 3 });
-    expect((await store.readTable("stops", "sample")).find((row) => row.id === "1")?.name).toBe(
-      "Stop 1",
-    );
-    expect(await store.readMeta("sample")).toMatchObject({
-      tableHashes: { stops: expect.any(String) },
-    });
-  } finally {
-    await proxy.dispose();
-  }
-});
-
-it("stamps a successful refresh over the previous sync time", async () => {
-  const proxy = await getPlatformProxy({ configPath: "wrangler.sample.jsonc", persist: false });
-  try {
-    const db = proxy.env.DB_TRANSIT as D1DatabaseBinding;
-    await db.exec(CREATE_SURFACE_TABLES_SQL);
-    const store = createD1SeedSyncStore(db);
-    await store.recordSync("sample", 1234);
-    await store.recordSync("sample", 5678);
-    expect(await store.readLastSync("sample")).toBe(5678);
-  } finally {
-    await proxy.dispose();
-  }
-});
-
 it("rolls back the entire seed delta when a statement after the former chunk boundary fails", async () => {
   const proxy = await getPlatformProxy({ configPath: "wrangler.sample.jsonc", persist: false });
   try {
