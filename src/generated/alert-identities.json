@@ -3132,6 +3132,14 @@
         "bytes": 61740
       }
     },
+    "pueblo-transit": {
+      "sourceHash": "556e200e7734007e5141276d76b94aaf84792a507ab091748eb8511851ab4737",
+      "generation": "40bcf61d1d10ab53ca3b4b8501d2c3354dabc49c90ff08f6782eb1ad7ce96652",
+      "scope": {
+        "hash": "4ebff54ef8e3d54a41820f2a00e57cbf0e28f3599cb9f2746e0525203060ef9b",
+        "bytes": 7507
+      }
+    },
     "pullman-transit": {
       "sourceHash": "438b249f64912784f996de85ecb078af4d71f5621aa096ef683c5b3e753e324b",
       "generation": "6361959fd508869b1c63c50ff78335656ba15d624c81cb40c109fe510b63f24a",
