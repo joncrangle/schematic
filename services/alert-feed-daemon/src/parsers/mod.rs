@@ -17,6 +17,7 @@ pub mod news_flash_notices;
 pub mod notice_blocks;
 pub mod notice_list;
 pub mod opencities_notices;
+pub mod opentripplanner_alerts;
 pub mod rider_alert_drawer;
 pub mod route_accordion_alerts;
 pub mod route_alert_cards;

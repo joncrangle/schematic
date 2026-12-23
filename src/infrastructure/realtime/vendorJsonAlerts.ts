@@ -15,6 +15,7 @@ import { normalizeSimplifyTransitAlerts } from "./simplifyTransitAlerts";
 import { normalizeTripshotRiderNotices } from "./tripshotRiderNotices";
 import { normalizeEtaSpotAnnouncements } from "./etaspot/etaspotAnnouncements";
 import { normalizeServiceMessageList } from "./serviceMessageList";
+import { normalizeOpenTripPlannerSubwayAlerts } from "./openTripPlannerAlerts";
 import * as Schema from "effect/Schema";
 import type { JsonAlertParser } from "~/agencies/types";
 
@@ -214,6 +215,8 @@ export function normalizeVendorJsonAlerts(
   if (parser === "tripshot-rider-notices") return normalizeTripshotRiderNotices(payload);
   if (parser === "etaspot-announcements") return normalizeEtaSpotAnnouncements(payload);
   if (parser === "service-message-list") return normalizeServiceMessageList(payload);
+  if (parser === "opentripplanner-subway-alerts")
+    return normalizeOpenTripPlannerSubwayAlerts(payload);
   if (parser === "transloc-messages") {
     const records = Schema.decodeUnknownSync(
       Schema.Array(

@@ -21,7 +21,7 @@ const row = (overrides: object = {}, route = "SAMPLE:10") => ({
     gtfsId: "SAMPLE:T1",
     directionId: "1",
     tripHeadsign: "North",
-    route: { gtfsId: route, shortName: "RED" },
+    route: { gtfsId: route, shortName: "Red" },
   },
   ...overrides,
 });
