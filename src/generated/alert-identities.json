@@ -2811,6 +2811,21 @@
       },
       "tripBuckets": 1
     },
+    "sorta": {
+      "sourceHash": "8859dbb5a78276e96576c799a9e90c7b4a952fc25d3442634bb95eced36bc999",
+      "generation": "370183af7467e216a2459c111b2d2d5f35823f8976a7288f632c97e0f2505b0b",
+      "trips": {
+        "0": {
+          "hash": "89879e31c40400a2c775883b47edda23e41d7b0ec3cb05265f3a61e979e8a003",
+          "bytes": 35256
+        },
+        "1": {
+          "hash": "71c37aee88e62187463d022391f72ec78c491c06d0b19f4551f1d5b0f69ec039",
+          "bytes": 35126
+        }
+      },
+      "tripBuckets": 2
+    },
     "south-bend-transpo": {
       "sourceHash": "64353a288aed783a3352463b2f485358bd265b95fccd8d3fb56558d7d6a54dbc",
       "generation": "ec5d96607f69443d0b9dddc772d9a2249285ee57b9cbe8a020619be3818014e7",
