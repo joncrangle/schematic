@@ -567,6 +567,129 @@
     }
   },
   {
+    "id": "clackamas-connects-sandy-area-metro-main3rdestacada",
+    "endpoints": [
+      {
+        "agencyId": "clackamas-connects",
+        "stationName": "Main & 3rd, Estacada",
+        "stationId": "estacada",
+        "feedStopIds": [
+          "156184",
+          "156185",
+          "156187"
+        ]
+      },
+      {
+        "agencyId": "sandy-area-metro",
+        "stationName": "Estacada City Hall",
+        "stationId": "estacada-city-hall",
+        "feedStopIds": [
+          "123291",
+          "123316",
+          "194783",
+          "225751"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "sandy-area-metro": {
+        "dx": -99.7,
+        "dy": 0
+      },
+      "clackamas-connects": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "clackamas-connects-sandy-area-metro-wilsonville-smart-clackamastowncenter-0dec26f17a2f",
+    "endpoints": [
+      {
+        "agencyId": "clackamas-connects",
+        "stationName": "Clackamas Town Center Mall Southbound",
+        "feedStopIds": [
+          "222999",
+          "223000"
+        ]
+      },
+      {
+        "agencyId": "sandy-area-metro",
+        "stationName": "Clackamas Town Center",
+        "stationId": "clackamas-town-center"
+      },
+      {
+        "agencyId": "wilsonville-smart",
+        "stationName": "Clackamas Town Center Mall",
+        "feedStopIds": [
+          "11867319",
+          "12069096"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clackamas-connects-sandy-area-metro-wilsonville-smart-clackamastowncenter-9c7bdbd8edc8",
+    "endpoints": [
+      {
+        "agencyId": "clackamas-connects",
+        "stationName": "Clackamas Town Center",
+        "stationId": "clackamas-town-center",
+        "feedStopIds": [
+          "126520",
+          "126547"
+        ]
+      },
+      {
+        "agencyId": "sandy-area-metro",
+        "stationName": "Clackamas Town Center",
+        "stationId": "clackamas-town-center"
+      },
+      {
+        "agencyId": "wilsonville-smart",
+        "stationName": "Clackamas Town Center",
+        "stationId": "clackamas-town-center",
+        "feedStopIds": [
+          "11867318",
+          "12066282"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "clackamas-connects": {
+        "dx": 0,
+        "dy": -36
+      },
+      "sandy-area-metro": {
+        "dx": 0,
+        "dy": 28
+      },
+      "wilsonville-smart": {
+        "dx": 0,
+        "dy": 36,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "clackamas-connects-wilsonville-smart-oregoncity",
+    "endpoints": [
+      {
+        "agencyId": "clackamas-connects",
+        "stationName": "McLoughlin & Oregon City Shopping Center Northbound",
+        "feedStopIds": [
+          "126519",
+          "219673"
+        ]
+      },
+      {
+        "agencyId": "wilsonville-smart",
+        "stationName": "Oregon City",
+        "stationId": "oregon-city-shopping-center"
+      }
+    ]
+  },
+  {
     "id": "corvallis-transit-philomath-connection-15thstwesternblvd-760f14c8a42f",
     "endpoints": [
       {
@@ -858,40 +981,5 @@
         "dy": -28
       }
     }
-  },
-  {
-    "id": "sandy-area-metro-wilsonville-smart-clackamastowncenter-1acf1112bb61",
-    "endpoints": [
-      {
-        "agencyId": "sandy-area-metro",
-        "stationName": "Clackamas Town Center Parking Garage",
-        "feedStopIds": [
-          "160646"
-        ]
-      },
-      {
-        "agencyId": "wilsonville-smart",
-        "stationName": "Clackamas Town Center",
-        "stationId": "clackamas-town-center"
-      }
-    ]
-  },
-  {
-    "id": "sandy-area-metro-wilsonville-smart-clackamastowncenter-fd86f7499d98",
-    "endpoints": [
-      {
-        "agencyId": "sandy-area-metro",
-        "stationName": "Clackamas Town Center",
-        "stationId": "clackamas-town-center"
-      },
-      {
-        "agencyId": "wilsonville-smart",
-        "stationName": "Clackamas Town Center Mall",
-        "feedStopIds": [
-          "11867319",
-          "12069096"
-        ]
-      }
-    ]
   }
 ]
