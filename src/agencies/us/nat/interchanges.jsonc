@@ -2593,6 +2593,11 @@
         "agencyId": "community-transit",
         "stationName": "Everett Station",
         "stationId": "everett"
+      },
+      {
+        "agencyId": "island-transit",
+        "stationName": "Everett Station",
+        "stationId": "everett-station"
       }
     ],
     "badgeOffsets": {
@@ -2605,8 +2610,13 @@
         "dy": -28
       },
       "community-transit": {
-        "dx": -83,
-        "dy": -56,
+        "dx": -98,
+        "dy": -68,
+        "layout": "vertical"
+      },
+      "island-transit": {
+        "dx": 77,
+        "dy": -28,
         "layout": "vertical"
       }
     }
@@ -3033,8 +3043,23 @@
         "agencyId": "whatcom-transit",
         "stationName": "Skagit Station",
         "stationId": "skagit-station"
+      },
+      {
+        "agencyId": "island-transit",
+        "stationName": "Skagit Station",
+        "stationId": "skagit-station"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "whatcom-transit": {
+        "dx": 0,
+        "dy": 28
+      },
+      "island-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "amtrak-flixbus-us-wilson",
