@@ -145,6 +145,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | BC Transit Kelowna | [BC Transit Kelowna](<https://www.bctransit.com/kelowna/>) | BC Transit Open Data Terms of Use |
 | Kenosha Area Transit | [Kenosha Area Transit (City of Kenosha), data via GMV Syncromatics](<https://www.kenoshatransit.com/>) | Published by the City of Kenosha through GMV Syncromatics. No explicit open-data licence or terms of reuse were found. |
 | Kern Transit | [Kern Transit data, via GMV Syncromatics](<https://kerntransit.org/>) | Published for Kern Transit by GMV Syncromatics without a key or terms gate. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds. |
+| Key West Transit | [Key West Transit (City of Key West), via Passio Technologies](<https://www.cityofkeywest-fl.gov/595/Schedules-and-Route-Maps>) | Published for Key West Transit through Passio GO. No explicit open-data licence or terms of reuse were found. |
 | Kingston Transit | [City of Kingston Open Data](<https://www.cityofkingston.ca/open-data>) | Open Government Licence – Ontario |
 | BC Transit Kitimat-Stikine | [BC Transit Kitimat-Stikine](<https://www.bctransit.com/terrace/>) | BC Transit Open Data Terms of Use |
 | Kitsap Transit | [Kitsap Transit, KTTracker and SimplifyTransit; static GTFS hosted by Sound Transit OneBusAway](<https://www.kitsaptransit.com/>) | Schedule, live and advisory data published by Kitsap Transit. No explicit open-data licence or reuse terms were found. |

@@ -1705,6 +1705,17 @@
       },
       "tripBuckets": 1
     },
+    "key-west-transit": {
+      "sourceHash": "fa518eb643ada7826a59eb1b34f4a5145c1a2a0ad5d2e5d7cacb970d319a31d8",
+      "generation": "78c16af3734c0491a0fe6c5f3ee48c0b49a5a8098b0762b74178fb15c0b4209d",
+      "trips": {
+        "0": {
+          "hash": "3b0e19fc2ff0e331be0fa4c8337528d44e43234fae83382420cbe479ea3aa968",
+          "bytes": 1474
+        }
+      },
+      "tripBuckets": 1
+    },
     "kingston": {
       "sourceHash": "22d546db4ca40c447a00bd72c2921f5676f010269d7be0f405a67231a61db651",
       "generation": "0422152a0d3637e4afc46e03cd3c6d819f9f1a5a9c02c17061ea5eb3a4a98d79",

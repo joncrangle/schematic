@@ -568,6 +568,8 @@ import boulderHopManifestRaw from "./us/co/boulder-hop/manifest.json";
 import boulderHopSchematicRaw from "./us/co/boulder-hop/schematic.json";
 import clackamasConnectsManifestRaw from "./us/or/clackamas-connects/manifest.json";
 import clackamasConnectsSchematicRaw from "./us/or/clackamas-connects/schematic.json";
+import keyWestTransitManifestRaw from "./us/fl/key-west-transit/manifest.json";
+import keyWestTransitSchematicRaw from "./us/fl/key-west-transit/schematic.json";
 import rtdDenverManifestRaw from "./us/co/rtd-denver/manifest.json";
 import rtdDenverSchematicRaw from "./us/co/rtd-denver/schematic.json";
 import bustangSouthLineManifestRaw from "./us/co/bustang-south-line/manifest.json";
@@ -1114,6 +1116,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(boulderHopManifestRaw, boulderHopSchematicRaw),
   lazyDefinition(clackamasConnectsManifestRaw, clackamasConnectsSchematicRaw),
   lazyDefinition(windhamRegionTransitManifestRaw, windhamRegionTransitSchematicRaw),
+  lazyDefinition(keyWestTransitManifestRaw, keyWestTransitSchematicRaw),
   lazyDefinition(ncrtdManifestRaw, ncrtdSchematicRaw),
   lazyDefinition(hernandoCountyThebusManifestRaw, hernandoCountyThebusSchematicRaw),
   lazyDefinition(yubaSutterTransitManifestRaw, yubaSutterTransitSchematicRaw),
