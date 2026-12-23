@@ -1,0 +1,179 @@
+{
+  "id": "orange-county-transit",
+  "name": "Orange County Public Transportation",
+  "shortName": "Orange County Transit",
+  "serviceArea": "Hillsborough, Mebane and Chapel Hill, North Carolina",
+  "brandColor": "#005BAA",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nc"
+  },
+  "bounds": [
+    {
+      "minLat": 35.975,
+      "maxLat": 36.101,
+      "minLon": -79.275,
+      "maxLon": -79.05
+    }
+  ],
+  "focus": {
+    "lat": 36.0744,
+    "lon": -79.1007
+  },
+  "cityPresets": [
+    {
+      "name": "Library / Margaret Lane",
+      "lat": 36.0744,
+      "lon": -79.1007
+    }
+  ],
+  "popularSurfaceRoutes": ["9057", "9060", "9061", "9403"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Orange County Public Transportation; data via Passio GO",
+    "url": "https://www.orangecountync.gov/3117/Public-Transportation",
+    "license": "Delivered through Passio GO. No explicit transit data licence or reuse refusal was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Orange County Public Transportation GTFS",
+        "url": "https://passio3.com/orangecountync/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "orange-county-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#005BAA",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/orangecountync/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/orangecountync/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/orangecountync/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://www.orangecountync.gov/3117/Public-Transportation",
+      "parser": "notice-blocks",
+      "noticeBlocks": {
+        "block": "[id^=\"divEditor\"]"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900
+    },
+    {
+      "type": "web",
+      "url": "https://www.orangecountync.gov/2088/Public-Announcements",
+      "parser": "notice-blocks",
+      "noticeBlocks": {
+        "block": "[id^=\"divEditor\"]"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["HBL", "HCH", "HOL", "OAC"],
+    "routeLineMap": {
+      "9060": "HBL",
+      "9057": "HCH",
+      "9061": "HOL",
+      "9403": "OAC"
+    },
+    "rules": [
+      {
+        "priority": 650,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus |transit )?services?\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 300,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textIncludes": [
+            "provides many different transportation options",
+            "public hearing will be held",
+            "resume collecting a"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
