@@ -311,6 +311,10 @@ describe("direction axis (agency directionInference policy)", () => {
 });
 
 describe("scheduledHeadsignDestination", () => {
+  it("names no place when only the route noun is left after the route's name", () => {
+    expect(scheduledHeadsignDestination("Orange Route", "Orange")).toBeUndefined();
+  });
+
   it("reads M1 - Merced West on route M1 as Merced West", () => {
     expect(scheduledHeadsignDestination("M1 - Merced West", "M1")).toBe("Merced West");
   });
