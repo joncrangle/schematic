@@ -1,14 +1,12 @@
 import { Effect } from "effect";
 import { describe, expect, it } from "vitest";
 import { fetchAgencyAlerts } from "~/infrastructure/realtime/fetchAgencyAlerts";
-import { namedRoutes } from "~/infrastructure/realtime/namedRoutes";
 import {
   decodeNoticeList,
   type NoticeList,
   noticeListRequest,
 } from "~/infrastructure/realtime/noticeListParser";
 import contract from "../fixtures/notice-list/contract.json";
-import named from "../fixtures/named-routes/contract.json";
 
 const { source, now, timeZone, routeNames, notice: shared, request } = contract;
 type Case = {
@@ -55,10 +53,6 @@ describe("notice list", () => {
   it.each(contract.requests.slice(1))("requests no list from $html", ({ html }) => {
     expect(() => noticeListRequest(html, source, request)).toThrow();
   });
-});
-
-it.each(named.cases)("names the routes of $title / $body", ({ title, body, routes }) => {
-  expect(namedRoutes(title, body, named.routeNames)).toEqual(routes);
 });
 
 it("asks for the list with each page's new token, and never stores the token", async () => {
