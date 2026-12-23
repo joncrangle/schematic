@@ -1446,21 +1446,6 @@ These run after decoding, for direct and daemon sources alike:
   lines, offices and the agency's own route labels don't put a closed day in
   doubt, but a route or service that runs does.
 
-  Some lists are read only as a whole, so one row that doesn't fit leaves the
-  notice unread. "No Service Holidays" must open with a sentence that stops
-  services on the days listed in the table below, and each weekday must fit its
-  date. Rows such as "12/25/2026 Christmas Day - No Service" must make up the whole
-  notice. "Fri, Dec 25, Closed." is read only under "Holiday Schedule:" with
-  another row that states when service ends, since "closed" alone may mean an office.
-  A past row closes nothing but still counts as read, so a manifest can rate
-  a standing list as information.
-
-  When the operator runs a service that isn't on the map, name it in
-  **`separateServices`**, so "The Health Connections to Williams Lake will run as
-  usual" doesn't put the network's closed day in doubt. A source that polls stops
-  and gives no times is read when its targets cover every line and no single stop
-  serves them all.
-
   A notice whose parts each start with a numeric day, such as "12/24 - Buses run
   as normal. 12/25 - Buses do not run.", also adds its closed day. Its title must
   name exactly the same days, as in "Dec. 24 & 25", "12/24-25, 2026" or "New

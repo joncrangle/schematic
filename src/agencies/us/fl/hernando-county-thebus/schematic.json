@@ -1,0 +1,631 @@
+{
+  "viewBoxWidth": 1560,
+  "viewBoxHeight": 940,
+  "lines": [
+    {
+      "id": "5",
+      "name": "Route 5",
+      "color": "#FFFF00",
+      "points": [
+        {
+          "x": 920,
+          "y": 320
+        },
+        {
+          "x": 1400,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Route 7",
+      "color": "#E377C2",
+      "points": [
+        {
+          "x": 920,
+          "y": 320
+        },
+        {
+          "x": 920,
+          "y": 660
+        },
+        {
+          "x": 820,
+          "y": 760
+        },
+        {
+          "x": 680,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Route 10",
+      "color": "#17BECF",
+      "points": [
+        {
+          "x": 680,
+          "y": 760
+        },
+        {
+          "x": 680,
+          "y": 360
+        },
+        {
+          "x": 640,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Route 3",
+      "color": "#9D91BA",
+      "points": [
+        {
+          "x": 1000,
+          "y": 200
+        },
+        {
+          "x": 920,
+          "y": 280
+        },
+        {
+          "x": 920,
+          "y": 320
+        },
+        {
+          "x": 520,
+          "y": 320
+        },
+        {
+          "x": 320,
+          "y": 520
+        },
+        {
+          "x": 200,
+          "y": 640
+        },
+        {
+          "x": 120,
+          "y": 720
+        },
+        {
+          "x": 120,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Route 4",
+      "color": "#1FA008",
+      "points": [
+        {
+          "x": 920,
+          "y": 320
+        },
+        {
+          "x": 920,
+          "y": 560
+        },
+        {
+          "x": 840,
+          "y": 640
+        },
+        {
+          "x": 200,
+          "y": 640
+        },
+        {
+          "x": 200,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Route 8",
+      "color": "#17BECF",
+      "points": [
+        {
+          "x": 200,
+          "y": 640
+        },
+        {
+          "x": 200,
+          "y": 720
+        },
+        {
+          "x": 240,
+          "y": 760
+        },
+        {
+          "x": 680,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2",
+      "color": "#0034E4",
+      "points": [
+        {
+          "x": 640,
+          "y": 320
+        },
+        {
+          "x": 520,
+          "y": 440
+        },
+        {
+          "x": 520,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "Route 1",
+      "color": "#BC3126",
+      "points": [
+        {
+          "x": 520,
+          "y": 520
+        },
+        {
+          "x": 320,
+          "y": 520
+        },
+        {
+          "x": 200,
+          "y": 640
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "walmart-us19",
+      "name": "Walmart US 19 Spring Hill",
+      "x": 200,
+      "y": 640,
+      "lines": ["1", "3", "4", "8"],
+      "label": {
+        "x": 176,
+        "y": 636,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "phsc",
+      "name": "PHSC Spring Hill",
+      "x": 200,
+      "y": 720,
+      "lines": ["4", "8"],
+      "label": {
+        "x": 224,
+        "y": 718,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "emerald",
+      "name": "Emerald Blvd & US 19",
+      "x": 120,
+      "y": 820,
+      "lines": ["3"],
+      "label": {
+        "x": 120,
+        "y": 858,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lakewood",
+      "name": "Lakewood Plaza",
+      "x": 280,
+      "y": 560,
+      "lines": ["1", "3"],
+      "label": {
+        "x": 256,
+        "y": 552,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mariner-commons",
+      "name": "Mariner Commons",
+      "x": 520,
+      "y": 520,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 544,
+        "y": 508,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "spring-hill-hospital",
+      "name": "Spring Hill Hospital",
+      "x": 520,
+      "y": 760,
+      "lines": ["2", "8"],
+      "label": {
+        "x": 520,
+        "y": 798,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "publix-anderson-snow",
+      "name": "Publix Anderson Snow",
+      "x": 680,
+      "y": 760,
+      "lines": ["7", "8", "10"],
+      "label": {
+        "x": 690,
+        "y": 798,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "anderson-snow-park",
+      "name": "Anderson Snow Park",
+      "x": 680,
+      "y": 580,
+      "lines": ["10"],
+      "label": {
+        "x": 704,
+        "y": 584,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-cortez",
+      "name": "Walmart Cortez Blvd",
+      "x": 640,
+      "y": 320,
+      "lines": ["2", "3", "10"],
+      "label": {
+        "x": 640,
+        "y": 292,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-brooksville",
+      "name": "Walmart US 41 Brooksville",
+      "x": 920,
+      "y": 320,
+      "lines": ["3", "4", "5", "7"],
+      "label": {
+        "x": 940,
+        "y": 356,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "city-hall",
+      "name": "Brooksville City Hall",
+      "x": 1000,
+      "y": 200,
+      "lines": ["3"],
+      "label": {
+        "x": 1024,
+        "y": 204,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "flight-path",
+      "name": "Flight Path Dr",
+      "x": 920,
+      "y": 480,
+      "lines": ["4", "7"],
+      "label": {
+        "x": 944,
+        "y": 486,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-distribution",
+      "name": "Walmart Distribution Center",
+      "x": 1160,
+      "y": 320,
+      "lines": ["5"],
+      "label": {
+        "x": 1160,
+        "y": 292,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "us-301",
+      "name": "US 301 & SR 50",
+      "x": 1400,
+      "y": 320,
+      "lines": ["5"],
+      "label": {
+        "x": 1400,
+        "y": 356,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["mariner-commons", "lakewood", "walmart-us19"],
+    "2": ["walmart-cortez", "mariner-commons", "spring-hill-hospital"],
+    "3": [
+      "city-hall",
+      "walmart-brooksville",
+      "walmart-cortez",
+      "lakewood",
+      "walmart-us19",
+      "emerald"
+    ],
+    "4": ["walmart-brooksville", "flight-path", "walmart-us19", "phsc"],
+    "5": ["walmart-brooksville", "walmart-distribution", "us-301"],
+    "7": ["walmart-brooksville", "flight-path", "publix-anderson-snow"],
+    "8": ["walmart-us19", "phsc", "spring-hill-hospital", "publix-anderson-snow"],
+    "10": ["publix-anderson-snow", "anderson-snow-park", "walmart-cortez"]
+  },
+  "stationAliases": {
+    "id:187749": "walmart-us19",
+    "id:187671": "phsc",
+    "id:187649": "emerald",
+    "id:187673": "lakewood",
+    "id:187674": "mariner-commons",
+    "id:187729": "spring-hill-hospital",
+    "id:206768": "publix-anderson-snow",
+    "id:220673": "anderson-snow-park",
+    "id:195305": "walmart-cortez",
+    "id:187654": "walmart-brooksville",
+    "id:187742": "city-hall",
+    "id:187807": "flight-path",
+    "id:195306": "walmart-distribution",
+    "id:195296": "us-301"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 420,
+      "y": 492,
+      "color": "#BC3126",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 492,
+      "y": 620,
+      "color": "#0034E4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 410,
+      "y": 398,
+      "color": "#9D91BA",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 360,
+      "y": 612,
+      "color": "#1FA008",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 1040,
+      "y": 292,
+      "color": "#FFFF00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 880,
+      "y": 740,
+      "color": "#E377C2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 360,
+      "y": 788,
+      "color": "#17BECF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 712,
+      "y": 440,
+      "color": "#17BECF",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1520,
+      "minY": 120,
+      "maxY": 900
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -82.631,
+    "refLonEast": -82.17,
+    "refXWest": 200,
+    "refXEast": 1400,
+    "refLatNorth": 28.557,
+    "refLatSouth": 28.434,
+    "refYNorth": 200,
+    "refYSouth": 760
+  },
+  "stationIndex": [
+    {
+      "id": "220673",
+      "schematicId": "anderson-snow-park",
+      "name": "Anderson Snow Park",
+      "lat": 28.457141,
+      "lon": -82.48579,
+      "lines": ["10"],
+      "platformIds": ["220673"],
+      "departureRouteIds": ["9234"]
+    },
+    {
+      "id": "187742",
+      "schematicId": "city-hall",
+      "name": "Brooksville City Hall",
+      "lat": 28.556716,
+      "lon": -82.388498,
+      "lines": ["3"],
+      "platformIds": ["187742"],
+      "departureRouteIds": ["7400"]
+    },
+    {
+      "id": "187649",
+      "schematicId": "emerald",
+      "name": "Emerald Blvd & US 19",
+      "lat": 28.40039824,
+      "lon": -82.66114094,
+      "lines": ["3"],
+      "platformIds": ["187649"],
+      "departureRouteIds": ["7400"]
+    },
+    {
+      "id": "187807",
+      "schematicId": "flight-path",
+      "name": "Flight Path Dr",
+      "lat": 28.47893978,
+      "lon": -82.46436311,
+      "lines": ["4", "7"],
+      "platformIds": ["187807"],
+      "departureRouteIds": ["7399", "8422"]
+    },
+    {
+      "id": "187673",
+      "schematicId": "lakewood",
+      "name": "Lakewood Plaza",
+      "lat": 28.493558,
+      "lon": -82.599629,
+      "lines": ["1", "3"],
+      "platformIds": ["187673"],
+      "departureRouteIds": ["7400", "7401"]
+    },
+    {
+      "id": "187674",
+      "schematicId": "mariner-commons",
+      "name": "Mariner Commons",
+      "lat": 28.49246,
+      "lon": -82.54071666,
+      "lines": ["1", "2"],
+      "platformIds": ["187674"],
+      "departureRouteIds": ["7398", "7401"]
+    },
+    {
+      "id": "187671",
+      "schematicId": "phsc",
+      "name": "PHSC Spring Hill",
+      "lat": 28.4437273,
+      "lon": -82.6313226,
+      "lines": ["4", "8"],
+      "platformIds": ["187671"],
+      "departureRouteIds": ["7399", "7400", "8424"]
+    },
+    {
+      "id": "206768",
+      "schematicId": "publix-anderson-snow",
+      "name": "Publix Anderson Snow",
+      "lat": 28.434099134,
+      "lon": -82.491556201,
+      "lines": ["10", "7", "8"],
+      "platformIds": ["206768"],
+      "departureRouteIds": ["8422", "8424", "9234"]
+    },
+    {
+      "id": "187729",
+      "schematicId": "spring-hill-hospital",
+      "name": "Spring Hill Hospital",
+      "lat": 28.436941347,
+      "lon": -82.54102917,
+      "lines": ["2", "8"],
+      "platformIds": ["187729"],
+      "departureRouteIds": ["7398", "8424"]
+    },
+    {
+      "id": "195296",
+      "schematicId": "us-301",
+      "name": "US 301 & SR 50",
+      "lat": 28.508179771,
+      "lon": -82.170449411,
+      "lines": ["5"],
+      "platformIds": ["195296"],
+      "departureRouteIds": ["7765"]
+    },
+    {
+      "id": "195305",
+      "schematicId": "walmart-cortez",
+      "name": "Walmart Cortez Blvd",
+      "lat": 28.532398518,
+      "lon": -82.504327218,
+      "lines": ["10", "2", "3"],
+      "platformIds": ["195305"],
+      "departureRouteIds": ["7398", "7400", "9234", "9235"]
+    },
+    {
+      "id": "195306",
+      "schematicId": "walmart-distribution",
+      "name": "Walmart Distribution Center",
+      "lat": 28.502734,
+      "lon": -82.220054,
+      "lines": ["5"],
+      "platformIds": ["195306"],
+      "departureRouteIds": ["7765"]
+    },
+    {
+      "id": "187749",
+      "schematicId": "walmart-us19",
+      "name": "Walmart US 19 Spring Hill",
+      "lat": 28.4576,
+      "lon": -82.631038,
+      "lines": ["1", "3", "4", "8"],
+      "platformIds": ["187749"],
+      "departureRouteIds": ["7399", "7400", "7401", "8210", "8424"]
+    },
+    {
+      "id": "187654",
+      "schematicId": "walmart-brooksville",
+      "name": "Walmart US 41 Brooksville",
+      "lat": 28.535247345,
+      "lon": -82.408308389,
+      "lines": ["3", "4", "5", "7"],
+      "platformIds": ["187654"],
+      "departureRouteIds": ["7399", "7400", "7765", "8422"]
+    }
+  ]
+}

@@ -618,7 +618,7 @@
     {
       "id": "202",
       "schematicId": "abiquiu",
-      "name": "Abiquiú",
+      "name": "Abiqui\u00fa",
       "lat": 36.221643,
       "lon": -106.238626,
       "lines": ["190"],
@@ -698,7 +698,7 @@
     {
       "id": "30",
       "schematicId": "espanola",
-      "name": "Española Transit Center",
+      "name": "Espa\u00f1ola Transit Center",
       "lat": 35.990857,
       "lon": -106.077827,
       "lines": ["100", "190", "200", "300", "305"],
