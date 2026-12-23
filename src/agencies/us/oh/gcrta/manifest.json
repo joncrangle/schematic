@@ -1,0 +1,431 @@
+{
+  "id": "gcrta",
+  "name": "Greater Cleveland Regional Transit Authority",
+  "shortName": "GCRTA",
+  "serviceArea": "Cleveland and Cuyahoga County, Ohio",
+  "brandColor": "#D7182A",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "oh"
+  },
+  "bounds": [
+    {
+      "minLat": 41.4965,
+      "maxLat": 41.504,
+      "minLon": -81.7015,
+      "maxLon": -81.686
+    },
+    {
+      "minLat": 41.4965,
+      "maxLat": 41.504,
+      "minLon": -81.686,
+      "maxLon": -81.669
+    },
+    {
+      "minLat": 41.4935,
+      "maxLat": 41.4965,
+      "minLon": -81.7015,
+      "maxLon": -81.669
+    },
+    {
+      "minLat": 41.504,
+      "maxLat": 41.505,
+      "minLon": -81.701,
+      "maxLon": -81.6945
+    },
+    {
+      "minLat": 41.504,
+      "maxLat": 41.505,
+      "minLon": -81.6945,
+      "maxLon": -81.6882
+    },
+    {
+      "minLat": 41.504,
+      "maxLat": 41.505,
+      "minLon": -81.6862,
+      "maxLon": -81.678
+    },
+    {
+      "minLat": 41.504,
+      "maxLat": 41.505,
+      "minLon": -81.678,
+      "maxLon": -81.67
+    },
+    {
+      "minLat": 41.505,
+      "maxLat": 41.508,
+      "minLon": -81.694,
+      "maxLon": -81.682
+    },
+    {
+      "minLat": 41.505,
+      "maxLat": 41.508,
+      "minLon": -81.682,
+      "maxLon": -81.67
+    },
+    {
+      "minLat": 41.497,
+      "maxLat": 41.508,
+      "minLon": -81.626,
+      "maxLon": -81.6072
+    },
+    {
+      "minLat": 41.5025,
+      "maxLat": 41.508,
+      "minLon": -81.6072,
+      "maxLon": -81.6055
+    },
+    {
+      "minLat": 41.508,
+      "maxLat": 41.519,
+      "minLon": -81.626,
+      "maxLon": -81.605
+    },
+    {
+      "minLat": 41.409,
+      "maxLat": 41.413,
+      "minLon": -81.541,
+      "maxLon": -81.532
+    },
+    {
+      "minLat": 41.413,
+      "maxLat": 41.417,
+      "minLon": -81.541,
+      "maxLon": -81.532
+    },
+    {
+      "minLat": 41.575,
+      "maxLat": 41.63,
+      "minLon": -81.545,
+      "maxLon": -81.4895
+    },
+    {
+      "minLat": 41.27,
+      "maxLat": 41.4191,
+      "minLon": -81.98,
+      "maxLon": -81.39
+    },
+    {
+      "minLat": 41.4191,
+      "maxLat": 41.4199,
+      "minLon": -81.98,
+      "maxLon": -81.8201
+    },
+    {
+      "minLat": 41.4191,
+      "maxLat": 41.4199,
+      "minLon": -81.8192,
+      "maxLon": -81.39
+    },
+    {
+      "minLat": 41.4199,
+      "maxLat": 41.5001,
+      "minLon": -81.98,
+      "maxLon": -81.39
+    },
+    {
+      "minLat": 41.5001,
+      "maxLat": 41.5009,
+      "minLon": -81.98,
+      "maxLon": -81.606772
+    },
+    {
+      "minLat": 41.5001,
+      "maxLat": 41.5009,
+      "minLon": -81.606762,
+      "maxLon": -81.39
+    },
+    {
+      "minLat": 41.5009,
+      "maxLat": 41.50442,
+      "minLon": -81.98,
+      "maxLon": -81.39
+    },
+    {
+      "minLat": 41.50442,
+      "maxLat": 41.5049,
+      "minLon": -81.98,
+      "maxLon": -81.6876
+    },
+    {
+      "minLat": 41.50442,
+      "maxLat": 41.5049,
+      "minLon": -81.6867,
+      "maxLon": -81.39
+    },
+    {
+      "minLat": 41.5049,
+      "maxLat": 41.5054,
+      "minLon": -81.98,
+      "maxLon": -81.39
+    },
+    {
+      "minLat": 41.5054,
+      "maxLat": 41.5062,
+      "minLon": -81.98,
+      "maxLon": -81.6966
+    },
+    {
+      "minLat": 41.5054,
+      "maxLat": 41.5062,
+      "minLon": -81.6957,
+      "maxLon": -81.39
+    },
+    {
+      "minLat": 41.5062,
+      "maxLat": 41.575,
+      "minLon": -81.98,
+      "maxLon": -81.39
+    },
+    {
+      "minLat": 41.575,
+      "maxLat": 41.65,
+      "minLon": -81.6,
+      "maxLon": -81.474
+    }
+  ],
+  "focus": {
+    "lat": 41.4996,
+    "lon": -81.6937
+  },
+  "cityPresets": [
+    {
+      "name": "Tower City",
+      "lat": 41.497153,
+      "lon": -81.693627
+    },
+    {
+      "name": "Stokes–Windermere Station",
+      "lat": 41.530384,
+      "lon": -81.584985
+    },
+    {
+      "name": "Westgate Transit Center",
+      "lat": 41.460947,
+      "lon": -81.854693
+    }
+  ],
+  "popularSurfaceRoutes": ["6", "66", "22", "1", "10", "14", "51", "3", "26", "15", "40", "55"],
+  "modes": ["rail", "bus"],
+  "stationService": [
+    {
+      "routeType": "rail"
+    },
+    {
+      "routeType": "bus"
+    }
+  ],
+  "routeInterpretation": {
+    "routeTypeRules": [
+      {
+        "routeType": "rail",
+        "routeIds": ["66", "67", "68", "69"]
+      }
+    ]
+  },
+  "routeShortNames": {
+    "66": "Red",
+    "67": "Blue",
+    "68": "Green",
+    "69": "Waterfront",
+    "7": "7",
+    "14": "14",
+    "19": "19",
+    "26": "26",
+    "28": "28",
+    "41": "41",
+    "51": "51",
+    "53": "53",
+    "55": "55"
+  },
+  "attribution": {
+    "name": "Greater Cleveland Regional Transit Authority (GCRTA)",
+    "url": "https://www.riderta.com/developers",
+    "license": "Transit data provided by the Greater Cleveland Regional Transit Authority under its Developer’s License Agreement. GCRTA does not endorse this service.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "additionalRouteTypes": [1],
+    "feeds": [
+      {
+        "name": "GCRTA GTFS",
+        "url": "https://www.riderta.com/sites/default/files/gtfs/latest/google_transit.zip",
+        "cacheFileName": "gcrta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#052743",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gtfs-rt.gcrta.vontascloud.com/TMGTFSRealTimeWebService/Vehicle/VehiclePositions.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gtfs-rt.gcrta.vontascloud.com/TMGTFSRealTimeWebService/TripUpdate/TripUpdates.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gtfs-rt.gcrta.vontascloud.com/TMGTFSRealTimeWebService/Alert/Alerts.pb",
+      "format": "protobuf",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "rss",
+      "url": "https://www.riderta.com/feeds/riders-alerts",
+      "expiryPolicy": "feed-presence",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en",
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "routeNames": {
+      "66": ["Red Line"],
+      "67": ["Blue Line", "Blue-Green Line"],
+      "68": ["Green Line", "Blue-Green Line"],
+      "69": ["Waterfront Line"]
+    },
+    "lineIds": ["66", "67", "68", "6", "22", "51", "55"],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus |rail |train |rapid )?service\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)",
+            "\\b(bus|rail) (shuttles?|substitution|bridges?)\\b",
+            "\\breplacement bus(es)?\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 260,
+        "match": {
+          "effects": [
+            "NO_SERVICE",
+            "REDUCED_SERVICE",
+            "DETOUR",
+            "MODIFIED_SERVICE",
+            "OTHER_EFFECT",
+            "UNKNOWN_EFFECT",
+            "STOP_MOVED"
+          ],
+          "textPatterns": [
+            "\\bstation (is|will|will be|has been|remains) (temporarily )?close(d)?\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 210,
+        "match": {
+          "titleIncludes": ["elevator", "escalator"]
+        },
+        "result": {
+          "kind": "accessibility",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 200,
+        "match": {
+          "titleIncludes": ["west entrance closed", "east entrance closed", "entrance closed"]
+        },
+        "result": {
+          "kind": "accessibility",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 190,
+        "match": {
+          "titleIncludes": ["waterfront line service"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 180,
+        "match": {
+          "effects": ["ADDITIONAL_SERVICE"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 90,
+        "match": {
+          "textIncludes": ["reroute", "reroutes", "detour", "detours"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "textPatterns": ["."]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

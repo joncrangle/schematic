@@ -1,6 +1,17 @@
 {
   "hubs": [
     {
+      "id": "gcrta-laketran-tower-city",
+      "endpoints": [
+        { "agencyId": "gcrta", "stationId": "tower-city", "stationName": "Tower City" },
+        {
+          "agencyId": "laketran",
+          "stationName": "W. 3RD ST. & W. PROSPECT AVE.",
+          "feedStopIds": ["901"]
+        }
+      ]
+    },
+    {
       "id": "amtrak-sorta-cincinnati-union-terminal",
       "endpoints": [
         { "agencyId": "sorta", "stationName": "Museum Center", "stationId": "museum-center" },
