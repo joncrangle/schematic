@@ -1,0 +1,17 @@
+{
+  "hubs": [],
+  "exclusions": [
+    {
+      "left": {
+        "agencyId": "hartransit",
+        "stationName": "DMV Outbound",
+        "feedStopIds": ["86044"]
+      },
+      "right": {
+        "agencyId": "norwalk-transit-district",
+        "stationId": "walmart",
+        "stationName": "Walmart"
+      }
+    }
+  ]
+}
