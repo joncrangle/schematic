@@ -147,24 +147,6 @@
           "heading": ["h3"]
         }
       }
-    },
-    {
-      "type": "web",
-      "parser": "notice-blocks",
-      "url": "https://www.valleytransit.com/holiday-closures/",
-      "format": "html",
-      "language": "en",
-      "coverage": "partial",
-      "partialOnFailure": true,
-      "retireWhileFailed": true,
-      "requestTimeoutMs": 8000,
-      "cloudflareMaxCrawlPages": 1,
-      "pollIntervalSeconds": 900,
-      "noticeBlocks": {
-        "block": ".avia_textblock",
-        "wholePage": true,
-        "emptyTexts": ["Valley Transit Scheduled Holiday Closures"]
-      }
     }
   ],
   "alertInterpretation": {
@@ -185,18 +167,6 @@
       "310": "West Loop"
     },
     "rules": [
-      {
-        "priority": 610,
-        "match": {
-          "sourceField": "closedDaysRead",
-          "sourceValue": true,
-          "textPatterns": ["\\bclose on the day of the following holidays\\b"]
-        },
-        "result": {
-          "kind": "information",
-          "severity": "normal"
-        }
-      },
       {
         "priority": 600,
         "raisesOnly": true,
@@ -312,6 +282,13 @@
           "kind": "delay",
           "severity": "degraded"
         }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "Valley Transit bus services close on the day of the following holidays: New Years Day",
+        "url": "https://www.valleytransit.com/holiday-closures/"
       }
     ]
   }
