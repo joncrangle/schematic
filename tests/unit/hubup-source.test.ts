@@ -86,6 +86,22 @@ describe("Hubup revised calls", () => {
       ),
     ).toThrow();
   });
+  it("keeps every bus when one is on a revision the details lack", () => {
+    const unknown = {
+      ...tails[0],
+      user_id: 5,
+      theo_ref: { ...tails[0].theo_ref, rev_trip_id: "new-revision" },
+    };
+    const decoded = decodeHubupRealtime(
+      [...tails, unknown],
+      details,
+      "demo",
+      "America/Toronto",
+      now,
+    );
+    expect(decoded.vehicles).toHaveLength(2);
+    expect(decoded).toMatchObject({ partial: true, arrivals: [{ vehicleId: "4" }] });
+  });
   it("keeps a vehicle with no trip reference without displacing a routed observation", () => {
     const loose = { ...tails[0], theo_ref: null, tail: { ...tails[0].tail, unix: now / 1000 + 1 } };
     const decoded = decodeHubupRealtime(

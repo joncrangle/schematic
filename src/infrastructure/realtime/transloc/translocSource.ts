@@ -1,10 +1,15 @@
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import type { RealtimeFeedConfig } from "~/agencies/types";
-import { RealtimeError, type RealtimeSource } from "~/domain/surface/realtimeSource";
+import {
+  RealtimeError,
+  type RealtimeFetchOptions,
+  type RealtimeSource,
+} from "~/domain/surface/realtimeSource";
 import type { ArrivalPrediction, LiveVehiclePosition } from "~/domain/surface/types";
 import { fetchDecodedFeeds } from "../fetchDecodedFeeds";
 import { createFeedPollingFetch } from "../feedPolling";
+import { readBearing, readRows } from "../vendorRows";
 
 type Feed = Extract<RealtimeFeedConfig, { kind: "transloc" }>;
 interface Options {
@@ -28,14 +33,14 @@ const arrivalsSchema = Schema.Array(
     ),
   }),
 );
-const vehiclesSchema = Schema.Array(
+const decodeVehicle = Schema.decodeUnknownSync(
   Schema.Struct({
     VehicleID: Schema.Number,
     RouteID: Schema.Number,
-    Latitude: Schema.Number,
-    Longitude: Schema.Number,
-    Heading: Schema.Number,
-    GroundSpeed: Schema.Number,
+    Latitude: Schema.Number.check(Schema.isBetween({ minimum: -90, maximum: 90 })),
+    Longitude: Schema.Number.check(Schema.isBetween({ minimum: -180, maximum: 180 })),
+    Heading: Schema.optional(Schema.Unknown),
+    GroundSpeed: Schema.optional(Schema.Unknown),
     Seconds: Schema.Number.check(Schema.isGreaterThanOrEqualTo(0)),
     IsOnRoute: Schema.Boolean,
   }),
@@ -160,6 +165,40 @@ export async function fetchTranslocArrivals(
   }
   return { arrivals, partial: false };
 }
+async function vehicles(feed: Feed, options: Options, filter?: RealtimeFetchOptions) {
+  const { data, observedAt } = await poll(
+    feed,
+    "GetMapVehiclePoints?isPublicMap=true",
+    Schema.Array(Schema.Unknown),
+    options,
+  );
+  const now = (options.now ?? Date.now)();
+  return readRows(data, (row): LiveVehiclePosition | undefined => {
+    const v = decodeVehicle(row);
+    // Vendor epochs can drift by hours; GPS age is anchored to the cached HTTP observation.
+    const timestamp = observedAt - v.Seconds * 1000;
+    const routeId =
+      v.IsOnRoute && feed.routeIds.includes(String(v.RouteID))
+        ? `${feed.idPrefix ?? ""}${v.RouteID}`
+        : "";
+    if (
+      (routeId && filter?.routeIds?.size && !filter.routeIds.has(routeId)) ||
+      now - timestamp > 300_000 ||
+      timestamp > now + 60_000
+    )
+      return undefined;
+    return {
+      vehicleId: String(v.VehicleID),
+      routeId,
+      directionId: 0,
+      latitude: v.Latitude,
+      longitude: v.Longitude,
+      bearing: readBearing(v.Heading),
+      speed: typeof v.GroundSpeed === "number" ? v.GroundSpeed : undefined,
+      timestamp,
+    };
+  });
+}
 export function createTranslocRealtimeSource(
   options: Options & { readonly feed: Feed },
 ): RealtimeSource {
@@ -171,7 +210,7 @@ export function createTranslocRealtimeSource(
           const budget = Math.max(0, Math.floor(filter?.maxSubrequests ?? 40));
           const [positions, predictions] = await Promise.allSettled([
             budget > 1
-              ? poll(feed, "GetMapVehiclePoints?isPublicMap=true", vehiclesSchema, options)
+              ? vehicles(feed, options, filter)
               : Promise.reject(new Error("Vehicle request budget exhausted")),
             fetchTranslocArrivals(feed, {
               ...options,
@@ -179,45 +218,20 @@ export function createTranslocRealtimeSource(
               maxSubrequests: Math.min(1, budget),
             }),
           ]);
+          // Without departures to keep, a lost vehicle list is a failed read, not an empty fleet.
+          if (positions.status === "rejected" && filter?.vehiclesOnly) throw positions.reason;
           if (positions.status === "rejected" && predictions.status === "rejected")
             throw predictions.reason;
           const now = (options.now ?? Date.now)();
-          const vehicles: LiveVehiclePosition[] = [];
-          if (positions.status === "fulfilled")
-            for (const v of positions.value.data) {
-              // Vendor epochs can drift by hours; GPS age is anchored to the cached HTTP observation.
-              const timestamp = positions.value.observedAt - v.Seconds * 1000;
-              const routeId =
-                v.IsOnRoute && feed.routeIds.includes(String(v.RouteID))
-                  ? `${feed.idPrefix ?? ""}${v.RouteID}`
-                  : "";
-              if (
-                (routeId && filter?.routeIds?.size && !filter.routeIds.has(routeId)) ||
-                now - timestamp > 300_000 ||
-                timestamp > now + 60_000 ||
-                Math.abs(v.Latitude) > 90 ||
-                Math.abs(v.Longitude) > 180
-              )
-                continue;
-              vehicles.push({
-                vehicleId: String(v.VehicleID),
-                routeId,
-                directionId: 0,
-                latitude: v.Latitude,
-                longitude: v.Longitude,
-                bearing: v.Heading,
-                speed: v.GroundSpeed,
-                timestamp,
-              });
-            }
           return {
             agencyId: options.agencyId,
             updatedAt: now,
-            vehicles,
+            vehicles: positions.status === "fulfilled" ? positions.value.items : [],
             arrivals: predictions.status === "fulfilled" ? predictions.value.arrivals : [],
             partial:
               positions.status === "rejected" ||
               predictions.status === "rejected" ||
+              positions.value.partial ||
               predictions.value.partial,
           };
         },

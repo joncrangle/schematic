@@ -11,6 +11,7 @@ import {
 import type { RouteTopology } from "~/domain/surface/topologySource";
 import { fetchBusTimeJsonArrivals, fetchBusTimeJsonVehicles } from "./bustimeJson";
 import { pollBusTime, type BusTimeOptions } from "./bustimePoll";
+import { readRows } from "../vendorRows";
 
 type Feed = Extract<RealtimeFeedConfig, { kind: "bustime" }>;
 type XmlFeed = Extract<Feed, { format: "xml" }>;
@@ -60,18 +61,17 @@ async function vehicles(
   options: BusTimeOptions,
   routes: readonly RouteTopology[],
   allowed: ReadonlySet<string>,
-): Promise<LiveVehiclePosition[]> {
+): Promise<{ vehicles: LiveVehiclePosition[]; partial: boolean }> {
   const { document, observedAt } = await poll(feed, "getBusesForRouteAll.jsp?key=", options);
-  if (document.buses === "") return [];
+  if (document.buses === "") return { vehicles: [], partial: false };
   const root = record(document.buses);
   if (root.error !== undefined) throw new Error("BusTime vehicle error");
   const rows = root.bus;
   if (!Array.isArray(rows)) throw new Error("Invalid BusTime vehicle array");
-  const result: LiveVehiclePosition[] = [];
-  for (const value of rows) {
+  const { items, partial } = readRows(rows, (value): LiveVehiclePosition | undefined => {
     const row = record(value),
       routeId = text(row.rt);
-    if (!allowed.has(routeId)) continue;
+    if (!allowed.has(routeId)) return undefined;
     const vehicleId = text(row.id),
       latitude = Number(row.lat),
       longitude = Number(row.lon);
@@ -87,7 +87,7 @@ async function vehicles(
       throw new Error("Invalid BusTime vehicle fix");
     const compass = COMPASS.indexOf(text(row.dn)),
       bearing = compass < 0 ? undefined : compass * 22.5;
-    result.push({
+    return {
       vehicleId,
       routeId,
       latitude,
@@ -95,9 +95,12 @@ async function vehicles(
       bearing,
       directionId: inferVehicleDirectionFromTopology(routes, routeId, latitude, longitude, bearing),
       timestamp: observedAt,
-    });
-  }
-  return [...new Map(result.map((vehicle) => [vehicle.vehicleId, vehicle])).values()];
+    };
+  });
+  return {
+    vehicles: [...new Map(items.map((vehicle) => [vehicle.vehicleId, vehicle])).values()],
+    partial,
+  };
 }
 function requestBudget(maxSubrequests: number | undefined): number {
   return Math.max(0, Math.min(40, Math.floor(maxSubrequests ?? 40)));
@@ -141,7 +144,8 @@ export async function fetchBusTimeArrivals(
   if (feed.format === "json") return fetchBusTimeJsonArrivals(feed, options, routes, jobs, budget);
   const selected = jobs.slice(0, budget);
   const arrivals: ArrivalPrediction[] = [];
-  let failed = 0;
+  let failed = 0,
+    unreadable = false;
   for (let i = 0; i < selected.length; i += 4) {
     const results = await Promise.allSettled(
       selected.slice(i, i + 4).map(async ({ stopId, code, routeIds }) => {
@@ -157,25 +161,25 @@ export async function fetchBusTimeArrivals(
         if (!Array.isArray(rows)) throw new Error("Invalid BusTime prediction array");
         if (rows.length === 0 && text(root.noPredictionMessage) !== "No arrival times")
           throw new Error("Unrecognized empty BusTime board");
-        const found: ArrivalPrediction[] = [];
-        for (const value of rows) {
+        return readRows(rows, (value): ArrivalPrediction | undefined => {
           const row = record(value),
             scheduled = text(row.scheduled);
-          if (scheduled === "true") continue;
+          if (scheduled === "true") return undefined;
           if (scheduled !== "false") throw new Error("Missing BusTime live flag");
           const label = text(row.pt),
-            countdown = /^(\d+) MIN$/u.exec(label),
-            minutes = label === "DUE" ? 0 : countdown ? Number(countdown[1]) : NaN;
+            due = label === "DUE" || label === "APPROACHING",
+            // A delayed row carries no other time, so it cannot be shown as a departure.
+            minutes = due ? 0 : Number(/^(\d+) MINS?$/u.exec(label)?.[1] ?? NaN);
           const routeId = text(row.rn),
             vehicleId = text(row.v);
           if (!Number.isFinite(minutes) || !vehicleId || vehicleId === "SCH")
             throw new Error("Invalid BusTime live countdown");
-          if (!routeIds.includes(routeId)) continue;
+          if (!routeIds.includes(routeId)) return undefined;
           const candidates = routes.filter(
             (route) => route.routeId === routeId && route.stops.some((stop) => stop.id === stopId),
           );
           const directionIds = new Set(candidates.map((route) => route.directionId));
-          found.push({
+          return {
             tripId: `bustime:${routeId}:${vehicleId}`,
             routeId,
             stopId,
@@ -184,23 +188,24 @@ export async function fetchBusTimeArrivals(
             directionInferred: true,
             stopSequence: 0,
             // DUE remains imminent for one poll interval, without advancing on cache hits.
-            predictedTime: observedAt + (label === "DUE" ? 30_000 : minutes * 60_000),
+            predictedTime: observedAt + (due ? 30_000 : minutes * 60_000),
             delaySeconds: 0,
             scheduleRelationship: "SCHEDULED",
             isRealtime: true,
             headsign: text(row.fd) || undefined,
-          });
-        }
-        return found;
+          };
+        });
       }),
     );
     for (const result of results)
-      if (result.status === "fulfilled") arrivals.push(...result.value);
-      else failed++;
+      if (result.status === "fulfilled") {
+        arrivals.push(...result.value.items);
+        unreadable ||= result.value.partial;
+      } else failed++;
   }
   if (selected.length && failed === selected.length)
     throw new Error("All BusTime stop boards failed");
-  return { arrivals, partial: failed > 0 || selected.length < jobs.length };
+  return { arrivals, partial: unreadable || failed > 0 || selected.length < jobs.length };
 }
 export function createBusTimeRealtimeSource(
   options: BusTimeOptions & { readonly feed: Feed },
@@ -232,10 +237,7 @@ export function createBusTimeRealtimeSource(
                   vehicleRequests,
                 )
               : budget > 0
-                ? vehicles(feed, options, topology.routes, allowed).then((found) => ({
-                    vehicles: found,
-                    partial: false,
-                  }))
+                ? vehicles(feed, options, topology.routes, allowed)
                 : Promise.reject(new Error("BusTime vehicle budget exhausted")),
             filter?.vehiclesOnly
               ? Promise.resolve({ arrivals: [], partial: false })
@@ -246,6 +248,8 @@ export function createBusTimeRealtimeSource(
                 ),
           ]);
           const [fixes, calls] = results;
+          // Without departures to keep, a lost vehicle list is a failed read, not an empty fleet.
+          if (fixes.status === "rejected" && filter?.vehiclesOnly) throw fixes.reason;
           if (fixes.status === "rejected" && calls.status === "rejected") throw calls.reason;
           return {
             agencyId: options.agencyId,

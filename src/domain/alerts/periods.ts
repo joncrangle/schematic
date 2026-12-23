@@ -166,7 +166,9 @@ function localClock(timestamp: number, timeZone: string): string {
  */
 export function throughNamedEndDay(period: AlertPeriod, timeZone: string | undefined): AlertPeriod {
   const end = period.endsAt;
-  if (!timeZone || end === undefined || localClock(end, timeZone) !== "00:00:00") return period;
+  // Past this limit a time has no date to read, and formatting it throws.
+  if (!timeZone || end === undefined || end > 8.64e15) return period;
+  if (localClock(end, timeZone) !== "00:00:00") return period;
   const next = end + 86_400_000;
   // A clock change makes the day an hour shorter or longer.
   const clock = localClock(next, timeZone);

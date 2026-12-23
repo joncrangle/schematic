@@ -86,7 +86,7 @@ export function decodeHubupRealtime(
   company: string,
   timeZone: string,
   now: number,
-): { vehicles: LiveVehiclePosition[]; arrivals: ArrivalPrediction[] } {
+): { vehicles: LiveVehiclePosition[]; arrivals: ArrivalPrediction[]; partial: boolean } {
   const tails = Schema.decodeUnknownSync(tailsSchema)(body).filter(
     (row) => row.company_tag.toLowerCase() === company.toLowerCase(),
   );
@@ -99,6 +99,8 @@ export function decodeHubupRealtime(
   );
   const vehicles = new Map<string, LiveVehiclePosition>();
   const arrivals: ArrivalPrediction[] = [];
+  // A bus whose calls cannot be read still shows its position.
+  let unreadable: Error | undefined;
   // Routed observations first, so a newer route-less one never displaces them.
   for (const row of [...tails].sort(
     (a, b) => Number(!!b.theo_ref) - Number(!!a.theo_ref) || b.tail.unix - a.tail.unix,
@@ -126,11 +128,17 @@ export function decodeHubupRealtime(
       (c) => String(c.rev_trip_id) === String(ref.rev_trip_id),
     );
     const next = calls.find((c) => String(c.id) === String(tail.fg_next_rev_stop_time));
-    if (!next) throw new Error("Hubup next revised call is missing");
+    if (!next) {
+      unreadable = new Error("Hubup next revised call is missing");
+      continue;
+    }
     for (const call of calls) {
       if (Number(call.stop_sequence) < Number(next.stop_sequence)) continue;
       const stopId = stops.get(String(call.rev_stop_id));
-      if (!stopId) throw new Error("Hubup revised stop identity is missing");
+      if (!stopId) {
+        unreadable = new Error("Hubup revised stop identity is missing");
+        continue;
+      }
       const predictedTime =
         callTime(call.arrival_time, tail.unix * 1000, timeZone) + tail.fg_lateness * 60000;
       if (predictedTime < now) continue;
@@ -149,7 +157,8 @@ export function decodeHubupRealtime(
       });
     }
   }
-  return { vehicles: [...vehicles.values()], arrivals };
+  if (unreadable && arrivals.length === 0) throw unreadable;
+  return { vehicles: [...vehicles.values()], arrivals, partial: unreadable !== undefined };
 }
 export async function fetchHubupRealtime(
   feed: Feed,
@@ -214,7 +223,7 @@ export async function fetchHubupRealtime(
         (!options.stopIdsByRoute?.get(a.routeId)?.size ||
           options.stopIdsByRoute.get(a.routeId)!.has(a.stopId!)),
     ),
-    partial: incomplete,
+    partial: incomplete || data.partial,
   };
 }
 export async function fetchHubupArrivals(

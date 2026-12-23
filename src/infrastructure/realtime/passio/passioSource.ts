@@ -9,6 +9,7 @@ import {
 import type { ArrivalPrediction, LiveVehiclePosition } from "~/domain/surface/types";
 import { parseWallClock } from "../wallClock";
 import { readVendorDocument, type VendorOptions } from "../vendorDocument";
+import { readBearing, readRows } from "../vendorRows";
 
 type Feed = Extract<RealtimeFeedConfig, { kind: "passio" }>;
 type BoardFeed = Extract<RealtimeFeedConfig, { kind: "passio_boards" }>;
@@ -373,31 +374,29 @@ export async function fetchPassioArrivals(
     partial: failed > 0 || selected.length < requests.length,
   };
 }
-const busSchema = Schema.Struct({
-  buses: Schema.Record(
-    Schema.String,
-    Schema.Array(
-      Schema.Struct({
-        busId: Schema.Number,
-        userId: identity,
-        routeId: identity,
-        tripId: identity,
-        latitude: Schema.String,
-        longitude: Schema.String,
-        calculatedCourse: Schema.String,
-        created: Schema.String,
-        outdated: identity,
-        outOfService: identity,
-      }),
-    ),
-  ),
+const fleetSchema = Schema.Struct({
+  buses: Schema.Record(Schema.String, Schema.Array(Schema.Unknown)),
 });
+const decodeBus = Schema.decodeUnknownSync(
+  Schema.Struct({
+    busId: Schema.Number,
+    userId: identity,
+    routeId: identity,
+    tripId: identity,
+    latitude: Schema.String,
+    longitude: Schema.String,
+    calculatedCourse: Schema.optional(Schema.Unknown),
+    created: Schema.String,
+    outdated: identity,
+    outOfService: identity,
+  }),
+);
 async function vehicles(
   feed: Feed,
   options: VendorOptions,
   filter?: RealtimeFetchOptions,
-): Promise<LiveVehiclePosition[]> {
-  const data = Schema.decodeUnknownSync(busSchema)(
+): Promise<{ vehicles: LiveVehiclePosition[]; partial: boolean }> {
+  const data = Schema.decodeUnknownSync(fleetSchema)(
     await readVendorDocument(options, `${feed.url}?getBuses=1&deviceId=0`, {
       form: new URLSearchParams({
         json: JSON.stringify({ s0: Number(feed.userId), sA: 1 }),
@@ -412,9 +411,12 @@ async function vehicles(
     month: "2-digit",
     day: "2-digit",
   }).format(now);
-  const unique = new Map<string, LiveVehiclePosition>();
-  for (const rows of Object.values(data.buses))
-    for (const row of rows) {
+  const { items, partial } = readRows(
+    Object.values(data.buses).flat(),
+    (value): LiveVehiclePosition | undefined => {
+      // A network with no vehicles lists one placeholder in place of a bus.
+      if (value instanceof Object && Object.hasOwn(value, "-1")) return undefined;
+      const row = decodeBus(value);
       const routeId = feed.routeMap[String(row.routeId)] ?? "";
       if (
         String(row.userId) !== feed.userId ||
@@ -422,11 +424,11 @@ async function vehicles(
         Number(row.outOfService) ||
         (routeId && filter?.routeIds?.size && !filter.routeIds.has(routeId))
       )
-        continue;
+        return undefined;
       const match = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/.exec(row.created);
       if (!match) {
         // An unreadable unassigned row must not fail the routed fleet.
-        if (!routeId) continue;
+        if (!routeId) return undefined;
         throw new Error("Invalid Passio vehicle observation time");
       }
       const hour = (Number(match[1]) % 12) + (match[3] === "PM" ? 12 : 0);
@@ -435,34 +437,37 @@ async function vehicles(
         feed.timeZone,
       );
       if (timestamp > now + 12 * 3600000) timestamp -= 86400000;
-      const latitude = Number(row.latitude),
-        longitude = Number(row.longitude);
+      if (now - timestamp > 180000 || timestamp > now + 60000) return undefined;
+      const latitude = Number(row.latitude.trim() || NaN),
+        longitude = Number(row.longitude.trim() || NaN);
       if (
-        now - timestamp > 180000 ||
-        timestamp > now + 60000 ||
         !Number.isFinite(latitude) ||
         !Number.isFinite(longitude) ||
         Math.abs(latitude) > 90 ||
         Math.abs(longitude) > 180
       )
-        continue;
-      const vehicleId = String(row.busId);
-      const previous = unique.get(vehicleId);
-      const routedOverUnrouted = routeId && previous && !previous.routeId;
-      const newer = previous && previous.timestamp < timestamp && (routeId || !previous.routeId);
-      if (!previous || routedOverUnrouted || newer)
-        unique.set(vehicleId, {
-          vehicleId,
-          tripId: String(row.tripId),
-          routeId,
-          directionId: 0,
-          latitude,
-          longitude,
-          bearing: Number(row.calculatedCourse),
-          timestamp,
-        });
-    }
-  return [...unique.values()];
+        throw new Error("Invalid Passio vehicle position");
+      return {
+        vehicleId: String(row.busId),
+        tripId: String(row.tripId),
+        routeId,
+        directionId: 0,
+        latitude,
+        longitude,
+        bearing: readBearing(row.calculatedCourse),
+        timestamp,
+      };
+    },
+  );
+  const unique = new Map<string, LiveVehiclePosition>();
+  for (const vehicle of items) {
+    const { vehicleId, routeId, timestamp } = vehicle;
+    const previous = unique.get(vehicleId);
+    const routedOverUnrouted = routeId && previous && !previous.routeId;
+    const newer = previous && previous.timestamp < timestamp && (routeId || !previous.routeId);
+    if (!previous || routedOverUnrouted || newer) unique.set(vehicleId, vehicle);
+  }
+  return { vehicles: [...unique.values()], partial };
 }
 export function createPassioRealtimeSource(
   options: VendorOptions & { readonly agencyId: string; readonly feed: Feed },
@@ -484,13 +489,19 @@ export function createPassioRealtimeSource(
                   maxSubrequests: Math.max(0, budget - 1),
                 }),
           ]);
+          // Without departures to keep, a lost vehicle list is a failed read, not an empty fleet.
+          if (v.status === "rejected" && filter?.vehiclesOnly) throw v.reason;
           if (v.status === "rejected" && a.status === "rejected") throw a.reason;
           return {
             agencyId: options.agencyId,
             updatedAt: (options.now ?? Date.now)(),
-            vehicles: v.status === "fulfilled" ? v.value : [],
+            vehicles: v.status === "fulfilled" ? v.value.vehicles : [],
             arrivals: a.status === "fulfilled" ? a.value.arrivals : [],
-            partial: v.status === "rejected" || a.status === "rejected" || a.value.partial,
+            partial:
+              v.status === "rejected" ||
+              a.status === "rejected" ||
+              v.value.partial ||
+              a.value.partial,
           };
         },
         catch: (cause) =>

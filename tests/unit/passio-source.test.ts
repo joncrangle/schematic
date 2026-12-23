@@ -88,6 +88,21 @@ describe("Passio stop reads", () => {
     );
     expect(snapshot.vehicles).toMatchObject([{ vehicleId: "8", routeId: "" }]);
   });
+  it("reads the placeholder for a network with no vehicles as a quiet fleet", async () => {
+    const source = createPassioRealtimeSource({
+      agencyId: "sample",
+      feed: { ...feed, url: "https://passio.example.test/quiet" },
+      now: () => now,
+      fetch: async () => Response.json({ buses: { "-1": [{ "-1": [] }] } }),
+    });
+    const snapshot = await Effect.runPromise(
+      source.fetchRealtime(
+        { agencyId: "sample", generatedAt: now, routes: [] },
+        { vehiclesOnly: true },
+      ),
+    );
+    expect(snapshot).toMatchObject({ vehicles: [], partial: false });
+  });
   it("requests the current stop board across trip patterns and deduplicates responses", async () => {
     const fetch = vi.fn(async (url: string | URL | Request) => {
       const query = new URL(String(url));

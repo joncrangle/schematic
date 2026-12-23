@@ -128,9 +128,12 @@ export function createStaticScheduleResolver(options: {
         const agency = catalog.agencies[agencyId];
         if (!agency) throw new Error("Static schedule generation missing");
         const today = localDateId(now(), timezone);
-        const day = serviceDate(today)!;
-        day.setUTCDate(day.getUTCDate() - 1);
-        const defaults = [today, dateId(day)];
+        // Before midnight an undated trip can already be tomorrow's; the 12-hour window picks the day.
+        const defaults = [0, -1, 1].map((offset) => {
+          const day = serviceDate(today)!;
+          day.setUTCDate(day.getUTCDate() + offset);
+          return dateId(day);
+        });
         // Every raw route behind a request votes, so only a single active call resolves it.
         const found = new Map<string, (ScheduledStopTime & { boardable?: true })[]>();
         // Calls on a date the calendar removed, used only when nothing else holds the request.

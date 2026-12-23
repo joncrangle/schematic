@@ -9,6 +9,7 @@ import {
 } from "~/domain/surface/realtimeSource";
 import type { RouteTopology } from "~/domain/surface/topologySource";
 import { decodeMappedStationDepartures } from "../mappedStationDepartures";
+import { readBearing, readRows } from "../vendorRows";
 import { parseWallClock } from "../wallClock";
 import {
   requestTripSparkJson,
@@ -132,7 +133,7 @@ async function vehicles(
   scope: Omit<SourceAgencyScope, "agencyIds">,
   routes: readonly RouteTopology[],
   filter?: RealtimeFetchOptions,
-): Promise<LiveVehiclePosition[]> {
+): Promise<{ vehicles: LiveVehiclePosition[]; partial: boolean }> {
   const base = record(await requestTripSparkJson(feed, "/RouteMap/GetBaseData/", options, {})),
     keyToId = new Map<string, string>();
   for (const item of rows(base.routes)) {
@@ -142,65 +143,62 @@ async function vehicles(
     if (!key || !text(route.shortName)) throw new Error("Invalid TripSpark route identity");
     if (id && (!filter?.routeIds?.size || filter.routeIds.has(id))) keyToId.set(key, id);
   }
-  if (!keyToId.size) return [];
+  if (!keyToId.size) return { vehicles: [], partial: false };
   const body = new URLSearchParams();
   for (const key of keyToId.keys()) body.append("routeKeys", key);
-  const payload = await requestTripSparkJson(feed, "/RouteMap/GetVehicles/", options, body),
-    found = new Map<string, LiveVehiclePosition>();
-  for (const groupValue of rows(payload)) {
+  const payload = await requestTripSparkJson(feed, "/RouteMap/GetVehicles/", options, body);
+  const fixes = rows(payload).flatMap((groupValue) => {
     const group = record(groupValue),
       id = keyToId.get(text(group.routeKey));
-    if (!id) continue;
-    for (const directionValue of rows(group.vehiclesByDirections))
-      for (const value of rows(record(directionValue).vehicles)) {
-        const vehicle = record(value);
-        if (vehicle.location == null) continue;
-        const location = record(vehicle.location),
-          vehicleId = text(vehicle.key),
-          latitude = Number(location.latitude),
-          longitude = Number(location.longitude),
-          stamp = text(location.lastGpsDate),
-          bearing = Number(location.heading);
-        if (
-          !vehicleId ||
-          !Number.isFinite(latitude) ||
-          !Number.isFinite(longitude) ||
-          Math.abs(latitude) > 90 ||
-          Math.abs(longitude) > 180 ||
-          !stamp
-        )
-          throw new Error("Invalid TripSpark vehicle fix");
-        const timestamp = /(?:Z|[+-]\d{2}:\d{2})$/u.test(stamp)
-          ? Date.parse(stamp)
-          : parseWallClock(stamp.replace("T", " "), feed.vehicleTimeZone);
-        if (!Number.isFinite(timestamp) || timestamp > (options.now ?? Date.now)() + 60_000)
-          throw new Error("Invalid TripSpark GPS timestamp");
-        const directions = new Set(
-          routes.filter((r) => r.routeId === id).map((r) => r.directionId),
-        );
-        const position: LiveVehiclePosition = {
-          vehicleId,
-          routeId: id,
-          latitude,
-          longitude,
-          timestamp,
-          directionId:
-            directions.size === 1
-              ? [...directions][0]
-              : inferVehicleDirectionFromTopology(
-                  routes,
-                  id,
-                  latitude,
-                  longitude,
-                  Number.isFinite(bearing) ? bearing : undefined,
-                ),
-          ...(Number.isFinite(bearing) && bearing >= 0 && bearing <= 360 ? { bearing } : {}),
-        };
-        if (!found.has(vehicleId) || found.get(vehicleId)!.timestamp < timestamp)
-          found.set(vehicleId, position);
-      }
+    return id
+      ? rows(group.vehiclesByDirections)
+          .flatMap((direction) => rows(record(direction).vehicles))
+          .map((value) => ({ id, value }))
+      : [];
+  });
+  const { items, partial } = readRows(fixes, ({ id, value }): LiveVehiclePosition | undefined => {
+    const vehicle = record(value);
+    if (vehicle.location == null) return undefined;
+    const location = record(vehicle.location),
+      vehicleId = text(vehicle.key),
+      latitude = Number(location.latitude ?? NaN),
+      longitude = Number(location.longitude ?? NaN),
+      stamp = text(location.lastGpsDate),
+      bearing = readBearing(location.heading);
+    if (
+      !vehicleId ||
+      !Number.isFinite(latitude) ||
+      !Number.isFinite(longitude) ||
+      Math.abs(latitude) > 90 ||
+      Math.abs(longitude) > 180 ||
+      !stamp
+    )
+      throw new Error("Invalid TripSpark vehicle fix");
+    const timestamp = /(?:Z|[+-]\d{2}:\d{2})$/u.test(stamp)
+      ? Date.parse(stamp)
+      : parseWallClock(stamp.replace("T", " "), feed.vehicleTimeZone);
+    if (!Number.isFinite(timestamp) || timestamp > (options.now ?? Date.now)() + 60_000)
+      throw new Error("Invalid TripSpark GPS timestamp");
+    const directions = new Set(routes.filter((r) => r.routeId === id).map((r) => r.directionId));
+    return {
+      vehicleId,
+      routeId: id,
+      latitude,
+      longitude,
+      timestamp,
+      directionId:
+        directions.size === 1
+          ? [...directions][0]
+          : inferVehicleDirectionFromTopology(routes, id, latitude, longitude, bearing),
+      ...(bearing === undefined ? {} : { bearing }),
+    };
+  });
+  const found = new Map<string, LiveVehiclePosition>();
+  for (const vehicle of items) {
+    const previous = found.get(vehicle.vehicleId);
+    if (!previous || previous.timestamp < vehicle.timestamp) found.set(vehicle.vehicleId, vehicle);
   }
-  return [...found.values()];
+  return { vehicles: [...found.values()], partial };
 }
 export function createTripSparkRealtimeSource(
   options: Options & { readonly feed: TripSparkFeed },
@@ -229,17 +227,20 @@ export function createTripSparkRealtimeSource(
                   topology.routes,
                 ),
           ]);
+          // Without departures to keep, a lost vehicle list is a failed read, not an empty fleet.
+          if (fixes.status === "rejected" && filter?.vehiclesOnly) throw fixes.reason;
           if (fixes.status === "rejected" && calls.status === "rejected")
             throw new Error("TripSpark live source unavailable");
           return {
             agencyId: options.agencyId,
             updatedAt: (options.now ?? Date.now)(),
-            vehicles: fixes.status === "fulfilled" ? fixes.value : [],
+            vehicles: fixes.status === "fulfilled" ? fixes.value.vehicles : [],
             arrivals: calls.status === "fulfilled" ? calls.value.arrivals : [],
             partial:
               fixes.status === "rejected" ||
               calls.status === "rejected" ||
-              (calls.status === "fulfilled" && calls.value.partial),
+              fixes.value.partial ||
+              calls.value.partial,
           };
         },
         catch: (cause) =>
