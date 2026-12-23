@@ -3848,56 +3848,6 @@
   ],
   "invalid": [
     {
-      "name": "flagged alert request that was refused",
-      "parser": "flagged-service-alerts",
-      "payload": {
-        "resultSet": {
-          "errorMessage": {
-            "content": "Invalid request"
-          }
-        }
-      }
-    },
-    {
-      "name": "flagged alert list with nothing readable",
-      "parser": "flagged-service-alerts",
-      "payload": {
-        "resultSet": {
-          "alert": [
-            {
-              "id": 1
-            }
-          ]
-        }
-      }
-    },
-    {
-      "name": "ETA SPOT refusal in place of announcements",
-      "parser": "etaspot-announcements",
-      "payload": {
-        "errors": ["Invalid Token!!"]
-      }
-    },
-    {
-      "name": "ETA SPOT announcements with none readable",
-      "parser": "etaspot-announcements",
-      "payload": {
-        "get_service_announcements": [
-          {
-            "type": "high",
-            "announcements": [
-              {
-                "text": " ",
-                "start": "2026-12-21 02:00:00",
-                "end": "2026-12-26 23:00:00",
-                "source": "Console"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
       "name": "service message list with no readable row",
       "parser": "service-message-list",
       "payload": [

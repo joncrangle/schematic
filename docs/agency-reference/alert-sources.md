@@ -2457,45 +2457,6 @@ TripShot's GTFS-RT alert endpoints don't carry these messages. In particular,
 positions, so it decodes as an alert feed that is always empty. Open the rider
 app before wiring a TripShot alert source.
 
-## BusTime service bulletins
-
-The `bustime-service-bulletins` JSON parser reads the bare array of `sb` records that a Clever
-Devices rider site serves for `getservicebulletins`. A bulletin scopes to the routes in `srvc`;
-one listing none, or an entry without a route, is network-wide. The efct `Detour` reads as a
-detour. No period is stated, so a bulletin applies while listed, and a route-less one that says
-the whole agency won't run on a later day needs `datedSentencesTimezone` or a stated closure.
-A row that can't be read leaves the read partial. A bulletin is identified by its name alone, so an
-edit keeps the same incident; a name listed twice also takes its routes. The daemon has the same
-parser.
-
-## BusTime text bulletins
-
-The `bustime-text-bulletins` web parser is for a Clever Devices tracker that publishes bulletins
-only on its text pages. Declare the `eta.jsp` URL and `routeStops`, one public stop per timetable
-route ID; the route's code is that ID in capitals without spaces. A read takes each route's board,
-then each listed bulletin's page, four requests at a time. Boards are reused for just under 15
-minutes and bulletin pages for six hours. The assembled result is reused for as long as a board is,
-so reads in between decode no page. A partial one is reused for two minutes.
-
-A bulletin takes the routes its page names, or else the routes whose boards list it. `System-Wide`
-is network-wide. A route whose board fails, or no longer names its stop, keeps its last good list and
-leaves the read partial; more than half failing fails the source. A bulletin scoped to one stop
-or direction may not show on the declared stop, so declare `coverage: "partial"`. The daemon has the
-same parser and keeps no last good page.
-
-Its notices push although the source is partial: each pushes to the routes it names, among those in
-`routeStops`, and a system-wide one to every route.
-
-## Peak Transit notices
-
-The `peak-transit-notices` JSON parser reads two answers of the Peak rider API: the notifications
-(`controller=Fcm_notifications&action=since&agency_id=<id>&topic=alerts&error=null&created=0`) and
-the banner (`controller=Agency&action=bannerDetails&agencyID=<id>`). List each as its own source,
-with the same query key as the realtime feed. The banner counts only while `bannerStatus` is 1.
-
-Most notifications carry no display window. One without an end stays listed for 92 days after it was
-posted, which is how far back the rider page asks.
-
 ## Service message lists
 
 The `service-message-list` JSON parser reads a bare array of messages with
@@ -2508,50 +2469,6 @@ and a list with no readable row fails. Messages take the category `service` or
 `accessibility`, apply from `created` with no end, and name trains and stations
 only in prose, so declare interpretation rules and `coverage: "partial"`. The
 daemon has the same parser.
-
-## Downtowner announcements
-
-The `downtowner-announcements` JSON parser reads the `routes_announcements.php` list
-a Downtowner rider map shows. Rows carry a title and an optional message, but
-no dates, routes or stops, so each notice applies to the whole network until it is
-removed. Declare the source `coverage: "partial"`, since operators post most changes
-on their own site.
-
-## ETA SPOT announcements
-
-The `etaspot-announcements` JSON parser reads
-`https://<tenant>.etaspot.net/service.php?service=get_service_announcements`, the
-list an ETA SPOT rider page shows. Use it only for a tenant without the vendor's
-GTFS Realtime export: `alerts.pb` there carries the same announcements with their
-routes. The first line of `text` is the title and the rest is the description.
-`start` and `end` have no zone, so declare
-`timestampMode: "agency-local-wall-clock"`. Routes are named only in prose, so
-declare interpretation rules, and `datedSentencesTimezone` for a closed day
-inside a longer period. A row that can't be read leaves the read partial, a list
-with no readable row fails, and an empty list is quiet. The daemon has the same
-parser.
-
-## OpenTripPlanner alerts
-
-The `opentripplanner-subway-alerts` and `opentripplanner-bus-alerts` JSON parsers
-read an OpenTripPlanner GraphQL `alerts` query, posted with `method: "POST"` and a
-`body` holding the `query`. Each is for an agency that covers one mode of a planner
-carrying several. A row is dropped only when every entity positively names another
-mode: a route, pattern, trip or route type of a known other mode, or a single stop
-of one. A station's `vehicleMode` comes from all its bays and never drops a row. A
-covered route covers its line and stops alone stay on those stops. Anything else,
-such as an agency or an unknown entity or no entity, is network-wide.
-
-The query must ask for `id`, `alertHeaderText`, `alertDescriptionText`,
-`alertEffect`, `effectiveStartDate`, `effectiveEndDate` and `entities` with
-`__typename` and, per type: `shortName` and `mode` on `Route`; `routeType` on
-`RouteType`; `gtfsId`, `name`, `vehicleMode` and `locationType` on `Stop`;
-`route { shortName mode }` on `Pattern`, `StopOnRoute` and `Trip`; and
-`trip { route { shortName mode } }` on `StopOnTrip`. A field left out reads as
-network-wide. Declare a `routeLineMap` where the planner's short names differ
-from the static ones. A headline alone stands in for a missing description.
-GraphQL errors fail the read, and a row that can't be read leaves it partial.
-The daemon has the same parser.
 
 ## Incident messages and component notices
 
