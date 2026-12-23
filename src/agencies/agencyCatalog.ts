@@ -979,24 +979,6 @@ import lewistonTransitManifestRaw from "./us/id/lewiston-transit/manifest.json";
 import lewistonTransitSchematicRaw from "./us/id/lewiston-transit/schematic.json";
 import butlerTransitAuthorityManifestRaw from "./us/pa/butler-transit-authority/manifest.json";
 import butlerTransitAuthoritySchematicRaw from "./us/pa/butler-transit-authority/schematic.json";
-import oleanAreaTransitSystemManifestRaw from "./us/ny/olean-area-transit-system/manifest.json";
-import oleanAreaTransitSystemSchematicRaw from "./us/ny/olean-area-transit-system/schematic.json";
-import detroitDdotManifestRaw from "./us/mi/detroit-ddot/manifest.json";
-import detroitDdotSchematicRaw from "./us/mi/detroit-ddot/schematic.json";
-import citibusManifestRaw from "./us/tx/citibus/manifest.json";
-import citibusSchematicRaw from "./us/tx/citibus/schematic.json";
-import sanJoaquinRtdManifestRaw from "./us/ca/san-joaquin-rtd/manifest.json";
-import sanJoaquinRtdSchematicRaw from "./us/ca/san-joaquin-rtd/schematic.json";
-import theRideManifestRaw from "./us/mi/theride/manifest.json";
-import theRideSchematicRaw from "./us/mi/theride/schematic.json";
-import worcesterWrtaManifestRaw from "./us/ma/worcester-wrta/manifest.json";
-import worcesterWrtaSchematicRaw from "./us/ma/worcester-wrta/schematic.json";
-import suntranManifestRaw from "./us/ut/suntran/manifest.json";
-import suntranSchematicRaw from "./us/ut/suntran/schematic.json";
-import citilinkFortWayneManifestRaw from "./us/in/citilink-fort-wayne/manifest.json";
-import citilinkFortWayneSchematicRaw from "./us/in/citilink-fort-wayne/schematic.json";
-import centroManifestRaw from "./us/ny/centro/manifest.json";
-import centroSchematicRaw from "./us/ny/centro/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1519,4 +1501,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(lewistonTransitManifestRaw, lewistonTransitSchematicRaw),
   lazyDefinition(lakeCharlesTransitManifestRaw, lakeCharlesTransitSchematicRaw),
   lazyDefinition(grandValleyTransitManifestRaw, grandValleyTransitSchematicRaw),
+  lazyDefinition(butlerTransitAuthorityManifestRaw, butlerTransitAuthoritySchematicRaw),
 ];
