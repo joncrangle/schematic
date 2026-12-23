@@ -2368,7 +2368,7 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-rosevilleamtrak",
+    "id": "amtrak-flixbus-us-roseville-transit-rosevilleamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -2382,6 +2382,18 @@
         "stationName": "Roseville Bus Stop",
         "feedStopIds": [
           "77828001-5a2d-4769-8a09-59df7e3025d8"
+        ]
+      },
+      {
+        "agencyId": "roseville-transit",
+        "stationName": "Roseville Amtrak",
+        "stationId": "roseville-amtrak",
+        "feedStopIds": [
+          "53047",
+          "53050",
+          "53052",
+          "53089",
+          "664ea9ce-38ce-493e-9660-ad86331218c7"
         ]
       }
     ]
