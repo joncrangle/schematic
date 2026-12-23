@@ -55,6 +55,31 @@ function snapshotAt(
   );
 }
 
+const recordedAgency = { alertInterpretation: recorded, name: "Fictional County Transit" };
+/** The recorded closure's agency with its only page refusing the server. */
+const failing = (now: string) =>
+  Effect.runPromise(
+    fetchAgencyAlerts({
+      agencyId: "fictional",
+      sources: [
+        {
+          type: "web",
+          url: "https://example.com/news",
+          parser: "notice-blocks",
+          noticeBlocks: { block: ".notice" },
+          coverage: "partial",
+          partialOnFailure: true,
+          retireWhileFailed: true,
+        },
+      ],
+      fetch: (async () => new Response("denied", { status: 403 })) as unknown as typeof fetch,
+      now: () => at(now),
+      timeZone: "America/New_York",
+      manifest: recordedAgency,
+      hostingTarget: "cloudflare",
+    }),
+  );
+
 const read = (
   now: string,
   overrides: Partial<GenericAlert> = {},
@@ -848,6 +873,7 @@ describe("pushes for a split notice", () => {
       alerts: readonly GenericAlert[],
       config?: AlertInterpretationConfig,
     ])[],
+    readAt: (...read: Parameters<typeof snapshotAt>) => unknown = snapshotAt,
   ) {
     let clock = 0;
     const dependencies = Layer.merge(
@@ -866,7 +892,7 @@ describe("pushes for a split notice", () => {
         for (const [now, alerts, config] of reads) {
           clock = at(now);
           const snapshot = Schema.decodeUnknownSync(ServerAgencySnapshotSchema)(
-            snapshotAt(clock, alerts, config),
+            yield* Effect.promise(async () => readAt(clock, alerts, config)),
           );
           const summary = yield* evaluator.evaluateAndDispatch(snapshot, clock);
           sent.push([summary.activePushesSent, summary.clearedPushesSent]);
@@ -896,21 +922,18 @@ describe("pushes for a split notice", () => {
     ]);
   });
 
-  it("pushes a recorded closure once, whether or not its page loads, and clears it once", async () => {
+  it("never pushes a recorded closure while every source fails", async () => {
     expect(
-      await replay([
-        ["2026-12-31T17:00:00Z", [], recorded],
-        ["2027-01-01T06:00:00Z", [], recorded],
-        ["2027-01-01T12:00:00Z", [notice], recorded],
-        ["2027-01-01T17:00:00Z", [], recorded],
-        ["2027-01-02T06:00:00Z", [], recorded],
-      ]),
+      await replay(
+        [
+          ["2026-12-31T17:00:00Z", []],
+          ["2027-01-01T17:00:00Z", []],
+        ],
+        (now) => failing(new Date(now).toISOString()),
+      ),
     ).toEqual([
       [0, 0],
-      [1, 0],
       [0, 0],
-      [0, 0],
-      [0, 1],
     ]);
   });
 
@@ -1430,29 +1453,6 @@ describe("routes that a title stops for a range of days", () => {
 });
 
 describe("closures a manifest records from a page production can't read", () => {
-  const agency = { alertInterpretation: recorded, name: "Fictional County Transit" };
-  const failing = (now: string) =>
-    Effect.runPromise(
-      fetchAgencyAlerts({
-        agencyId: "fictional",
-        sources: [
-          {
-            type: "web",
-            url: "https://example.com/news",
-            parser: "notice-blocks",
-            noticeBlocks: { block: ".notice" },
-            coverage: "partial",
-            partialOnFailure: true,
-            retireWhileFailed: true,
-          },
-        ],
-        fetch: (async () => new Response("denied", { status: 403 })) as unknown as typeof fetch,
-        now: () => at(now),
-        timeZone: "America/New_York",
-        manifest: agency,
-        hostingTarget: "cloudflare",
-      }),
-    );
   const summary = (alerts: readonly { lifecycle: string; severity: string; scope?: string }[]) =>
     alerts.map(({ lifecycle, severity, scope }) => [lifecycle, severity, scope]);
 
@@ -1461,13 +1461,13 @@ describe("closures a manifest records from a page production can't read", () => 
     expect(summary(before.alerts)).toEqual([["upcoming", "normal", "network"]]);
     const onDay = await failing("2027-01-01T05:00:00Z");
     expect(summary(onDay.alerts)).toEqual([["active", "severe", "network"]]);
-    // Stale and partial: it may push, but nothing recovers or retires on this read.
+    // Nothing recovers or retires on this read.
     expect(onDay).toMatchObject({ freshness: "stale", partialRead: true, keptOnly: true });
     expect(onDay.partialCoverage).toBeUndefined();
     await expect(failing("2027-01-02T05:00:00Z")).rejects.toThrow();
   });
 
-  it("joins only a source's own closure of the whole agency that day", () => {
+  it("gives way only to a source's own closure of the whole agency that day", () => {
     const day = { startsAt: at("2027-01-01T05:00:00Z"), endsAt: at("2027-01-02T05:00:00Z") };
     const shown = (overrides: Partial<GenericAlert>) =>
       snapshotAt(
@@ -1478,12 +1478,7 @@ describe("closures a manifest records from a page production can't read", () => 
 
     const [joined, ...others] = shown({});
     expect(others).toEqual([]);
-    expect(joined).toMatchObject({
-      id: DAY,
-      incidentIdentity: { namespace: "stated-closure", value: "2027-01-01" },
-      mergedAlertIds: ["stated-closure#date-2027-01-01"],
-    });
-    expect(joined?.partialSourceOnly).toBeUndefined();
+    expect(joined).toMatchObject({ id: DAY, partialSourceOnly: true });
 
     const route = { title: "Route 5", description: "Route 5 will not run on January 1, 2027." };
     expect(

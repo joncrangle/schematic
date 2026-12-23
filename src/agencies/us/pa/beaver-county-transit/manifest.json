@@ -94,6 +94,7 @@
       "type": "web",
       "parser": "notice-blocks",
       "url": "https://bcta.com/service-alerts/",
+      "runtimeUserAgent": true,
       "language": "en",
       "coverage": "partial",
       "partialOnFailure": true,

@@ -342,16 +342,13 @@ export function fetchAgencyAlerts(
         result.value.alerts.length === 0 &&
         readsEmptyAsStale(result.source));
     // That silence also only leaves a gap, but only beside a source that can push or read in full.
-    // A closure the manifest records for today pushes whatever the sources say.
-    const canPush =
-      recordedClosures.some(({ alert }) => alert.startsAt <= now) ||
-      results.some(
-        (result) =>
-          result.status === "fulfilled" &&
-          (result.source.coverage !== "partial"
-            ? !holdsNothing(result) && !(isPartialOnly(result) && result.value.alerts.length === 0)
-            : publisherRouteIds(result.source) !== undefined && result.value.alerts.length > 0),
-      );
+    const canPush = results.some(
+      (result) =>
+        result.status === "fulfilled" &&
+        (result.source.coverage !== "partial"
+          ? !holdsNothing(result) && !(isPartialOnly(result) && result.value.alerts.length === 0)
+          : publisherRouteIds(result.source) !== undefined && result.value.alerts.length > 0),
+    );
     const emptyGaps = canPush ? unread.filter(holdsNothing) : [];
     // A partly read source holds no push back, so what it did read still pushes.
     const partlyRead = unread.filter((result) => isPartialOnly(result) && !holdsNothing(result));

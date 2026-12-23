@@ -1755,7 +1755,8 @@ These run after decoding, for direct and daemon sources alike:
   `text` and the page's `url`. It shows as upcoming, then as a severe closure on
   its local day, even when every source fails. It only adds to the alerts: the
   page still counts as unread, so alerts stay marked as possibly out of date.
-  When a source reports the same closure, that alert is shown instead. Never use
+  It never pushes, as an unread page can't prove the all-clear. When a source
+  reports the same closure, that alert is shown instead. Never use
   it for a short day, part of the service, or a guess, and check the dates
   against the timetable. `agency:check` rejects malformed or repeated dates and
   warns once all are past.

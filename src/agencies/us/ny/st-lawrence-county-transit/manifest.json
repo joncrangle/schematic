@@ -122,6 +122,7 @@
       "type": "web",
       "parser": "notice-blocks",
       "url": "https://slcnypublictransit.com/",
+      "runtimeUserAgent": true,
       "coverage": "partial",
       "partialOnFailure": true,
       "retireWhileFailed": true,

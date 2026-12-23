@@ -1903,10 +1903,7 @@ export function interpretSnapshot(
   };
 }
 
-/**
- * Adds a closure the manifest records, or marks the alerts that already report it. Those keep
- * their own words and take its identity, so a page that loads only sometimes never pushes twice.
- */
+/** Adds a closure the manifest records, unless an alert already reports it in its own words. */
 function withManifestClosure(
   alerts: readonly GenericAlert[],
   closure: ManifestClosure,
@@ -1920,19 +1917,7 @@ function withManifestClosure(
     const onDay = toAgencyAlert(alert, closure.alert.endsAt - 1, options, stationCandidates);
     return onDay.lifecycle === "active" && onDay.severity === "severe" && onDay.scope === "network";
   };
-  let isReported = false;
-  const marked = alerts.map((alert) => {
-    if (!reports(alert)) return alert;
-    isReported = true;
-    return {
-      ...alert,
-      incidentIdentity: closure.alert.incidentIdentity,
-      // The recorded statement is certain, whatever its own source leaves out.
-      partialSourceOnly: undefined,
-      mergedAlertIds: [...new Set([...(alert.mergedAlertIds ?? []), closure.alert.id])],
-    };
-  });
-  return isReported ? marked : [...alerts, closure.alert];
+  return alerts.some(reports) ? alerts : [...alerts, closure.alert];
 }
 
 /**

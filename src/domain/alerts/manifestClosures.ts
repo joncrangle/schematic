@@ -29,13 +29,13 @@ export function manifestClosures(
         day,
         alert: {
           ...base,
-          // The day alone names the incident, so rewording the entry never pushes it again.
-          incidentIdentity: { namespace: "stated-closure", value: date },
           title: `No service on ${named}.`,
           description: `${text}\n\n[Details](${url})`,
           statedClosure: true,
           effect: "NO_SERVICE",
           agencyWide: true,
+          // Shown only: a push would need an all-clear, which an unread page can't prove.
+          partialSourceOnly: true,
           startsAt: period.startsAt,
           endsAt: period.endsAt,
           activePeriods: [period],
