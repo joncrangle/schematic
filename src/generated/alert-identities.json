@@ -4470,6 +4470,14 @@
       },
       "tripBuckets": 2
     },
+    "theride": {
+      "sourceHash": "7881ab512c35acbd7b491c809d498d054b97e168e18d36beb0f5921949fd4df4",
+      "generation": "7bbfde44e82d682a4b100e95465bf44e908ea951b1c3dec65f4bfa4f4ed8099a",
+      "scope": {
+        "hash": "eaa418964028d32fd1962923ed3aec2624dd255273abe5c10e99467588f6ce44",
+        "bytes": 16105
+      }
+    },
     "thunder-bay": {
       "sourceHash": "d2270db8c2735bb84990c51386d74c00ec81d671c9a30d8d5b0f09626b103057",
       "generation": "22595a3d53bd63d5cfb0929946130f1438e7d18ca1e8322d3eb139c32237ecd9",
