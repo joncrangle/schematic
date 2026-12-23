@@ -1,0 +1,393 @@
+{
+  "input": {
+    "data": {
+      "alerts": [
+        {
+          "id": "line",
+          "alertHeaderText": "Alert line",
+          "alertDescriptionText": "Trains are short-turning.",
+          "alertEffect": "UNKNOWN_EFFECT",
+          "effectiveStartDate": 1798002000,
+          "effectiveEndDate": null,
+          "entities": [
+            {
+              "__typename": "Stop",
+              "gtfsId": "SAMPLE:100",
+              "name": "Central",
+              "vehicleMode": "SUBWAY",
+              "locationType": "STATION"
+            },
+            {
+              "__typename": "Route",
+              "gtfsId": "SAMPLE:1",
+              "shortName": "Green",
+              "mode": "SUBWAY"
+            }
+          ]
+        },
+        {
+          "id": "lift",
+          "alertHeaderText": "Alert lift",
+          "alertDescriptionText": "Trains are short-turning.",
+          "alertEffect": "ACCESSIBILITY_ISSUE",
+          "effectiveStartDate": 1798002000,
+          "effectiveEndDate": 1798005600,
+          "entities": [
+            {
+              "__typename": "Stop",
+              "gtfsId": "SAMPLE:100",
+              "name": "Central",
+              "vehicleMode": "SUBWAY",
+              "locationType": "STATION"
+            }
+          ]
+        },
+        {
+          "id": "station-reporting-bus",
+          "alertHeaderText": "Alert station-reporting-bus",
+          "alertDescriptionText": "Trains are short-turning.",
+          "alertEffect": "UNKNOWN_EFFECT",
+          "effectiveStartDate": 1798002000,
+          "effectiveEndDate": null,
+          "entities": [
+            {
+              "__typename": "Stop",
+              "gtfsId": "SAMPLE:100",
+              "name": "Central",
+              "vehicleMode": "BUS",
+              "locationType": "STATION"
+            }
+          ]
+        },
+        {
+          "id": "null-mode",
+          "alertHeaderText": "Alert null-mode",
+          "alertDescriptionText": "Trains are short-turning.",
+          "alertEffect": "UNKNOWN_EFFECT",
+          "effectiveStartDate": 1798002000,
+          "effectiveEndDate": null,
+          "entities": [
+            {
+              "__typename": "Stop",
+              "gtfsId": "SAMPLE:100",
+              "name": "Central",
+              "vehicleMode": null,
+              "locationType": "STOP"
+            }
+          ]
+        },
+        {
+          "id": "agency",
+          "alertHeaderText": "Alert agency",
+          "alertDescriptionText": "Trains are short-turning.",
+          "alertEffect": "UNKNOWN_EFFECT",
+          "effectiveStartDate": 1798002000,
+          "effectiveEndDate": null,
+          "entities": [
+            {
+              "__typename": "Agency",
+              "gtfsId": "SAMPLE:A",
+              "name": "Sample"
+            }
+          ]
+        },
+        {
+          "id": "unknown",
+          "alertHeaderText": "Alert unknown",
+          "alertDescriptionText": "Trains are short-turning.",
+          "alertEffect": "UNKNOWN_EFFECT",
+          "effectiveStartDate": 1798002000,
+          "effectiveEndDate": null,
+          "entities": [
+            {
+              "__typename": "Unknown",
+              "description": "?"
+            }
+          ]
+        },
+        {
+          "id": "none",
+          "alertHeaderText": "Alert none",
+          "alertDescriptionText": "Trains are short-turning.",
+          "alertEffect": "UNKNOWN_EFFECT",
+          "effectiveStartDate": 1798002000,
+          "effectiveEndDate": null,
+          "entities": []
+        },
+        {
+          "id": "mixed",
+          "alertHeaderText": "Alert mixed",
+          "alertDescriptionText": "Trains are short-turning.",
+          "alertEffect": "UNKNOWN_EFFECT",
+          "effectiveStartDate": 1798002000,
+          "effectiveEndDate": null,
+          "entities": [
+            {
+              "__typename": "Route",
+              "gtfsId": "SAMPLE:1",
+              "shortName": "Green",
+              "mode": "SUBWAY"
+            },
+            {
+              "__typename": "Agency",
+              "gtfsId": "SAMPLE:A",
+              "name": "Sample"
+            }
+          ]
+        },
+        {
+          "id": "trip",
+          "alertHeaderText": "Alert trip",
+          "alertDescriptionText": "Trains are short-turning.",
+          "alertEffect": "UNKNOWN_EFFECT",
+          "effectiveStartDate": 1798002000,
+          "effectiveEndDate": null,
+          "entities": [
+            {
+              "__typename": "Trip",
+              "route": {
+                "shortName": "Gold",
+                "mode": "SUBWAY"
+              }
+            }
+          ]
+        },
+        {
+          "id": "subway-type",
+          "alertHeaderText": "Alert subway-type",
+          "alertDescriptionText": "Trains are short-turning.",
+          "alertEffect": "UNKNOWN_EFFECT",
+          "effectiveStartDate": 1798002000,
+          "effectiveEndDate": null,
+          "entities": [
+            {
+              "__typename": "RouteType",
+              "routeType": 1
+            }
+          ]
+        },
+        {
+          "id": "headline",
+          "alertHeaderText": "Alert headline",
+          "alertDescriptionText": null,
+          "alertEffect": "UNKNOWN_EFFECT",
+          "effectiveStartDate": 1798002000,
+          "effectiveEndDate": null,
+          "entities": []
+        },
+        {
+          "id": "bus-route",
+          "alertHeaderText": "Alert bus-route",
+          "alertDescriptionText": "Trains are short-turning.",
+          "alertEffect": "UNKNOWN_EFFECT",
+          "effectiveStartDate": 1798002000,
+          "effectiveEndDate": null,
+          "entities": [
+            {
+              "__typename": "Route",
+              "gtfsId": "SAMPLE:2",
+              "shortName": "2",
+              "mode": "BUS"
+            }
+          ]
+        },
+        {
+          "id": "bus-stop",
+          "alertHeaderText": "Alert bus-stop",
+          "alertDescriptionText": "Trains are short-turning.",
+          "alertEffect": "UNKNOWN_EFFECT",
+          "effectiveStartDate": 1798002000,
+          "effectiveEndDate": null,
+          "entities": [
+            {
+              "__typename": "Stop",
+              "gtfsId": "SAMPLE:100",
+              "name": "Central",
+              "vehicleMode": "BUS",
+              "locationType": "STOP"
+            }
+          ]
+        },
+        {
+          "id": "bus-type",
+          "alertHeaderText": "Alert bus-type",
+          "alertDescriptionText": "Trains are short-turning.",
+          "alertEffect": "UNKNOWN_EFFECT",
+          "effectiveStartDate": 1798002000,
+          "effectiveEndDate": null,
+          "entities": [
+            {
+              "__typename": "RouteType",
+              "routeType": 3
+            }
+          ]
+        },
+        {
+          "id": "bus-pattern",
+          "alertHeaderText": "Alert bus-pattern",
+          "alertDescriptionText": "Trains are short-turning.",
+          "alertEffect": "UNKNOWN_EFFECT",
+          "effectiveStartDate": 1798002000,
+          "effectiveEndDate": null,
+          "entities": [
+            {
+              "__typename": "Pattern",
+              "code": "p",
+              "route": {
+                "shortName": "2",
+                "mode": "BUS"
+              }
+            }
+          ]
+        },
+        {
+          "id": "neither",
+          "alertHeaderText": null,
+          "alertDescriptionText": " ",
+          "alertEffect": "UNKNOWN_EFFECT",
+          "effectiveStartDate": 1798002000,
+          "effectiveEndDate": null,
+          "entities": []
+        }
+      ]
+    }
+  },
+  "output": {
+    "partial": true,
+    "alerts": [
+      {
+        "description": "Trains are short-turning.",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "start_time": "2026-12-23T05:00:00.000Z",
+        "id": "line",
+        "title": "Alert line",
+        "stopScoped": false,
+        "routes": [
+          "Green"
+        ],
+        "stops": [
+          "Central"
+        ]
+      },
+      {
+        "description": "Trains are short-turning.",
+        "category": "accessibility",
+        "effect": "ACCESSIBILITY_ISSUE",
+        "start_time": "2026-12-23T05:00:00.000Z",
+        "id": "lift",
+        "title": "Alert lift",
+        "expires_at": "2026-12-23T06:00:00.000Z",
+        "stops": [
+          "Central"
+        ],
+        "targets": [
+          {
+            "stopId": "100"
+          }
+        ],
+        "stopScoped": true
+      },
+      {
+        "description": "Trains are short-turning.",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "start_time": "2026-12-23T05:00:00.000Z",
+        "id": "station-reporting-bus",
+        "title": "Alert station-reporting-bus",
+        "stops": [
+          "Central"
+        ],
+        "targets": [
+          {
+            "stopId": "100"
+          }
+        ],
+        "stopScoped": true
+      },
+      {
+        "description": "Trains are short-turning.",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "start_time": "2026-12-23T05:00:00.000Z",
+        "id": "null-mode",
+        "title": "Alert null-mode",
+        "stops": [
+          "Central"
+        ],
+        "targets": [
+          {
+            "stopId": "100"
+          }
+        ],
+        "stopScoped": true
+      },
+      {
+        "description": "Trains are short-turning.",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "start_time": "2026-12-23T05:00:00.000Z",
+        "id": "agency",
+        "title": "Alert agency",
+        "stopScoped": false
+      },
+      {
+        "description": "Trains are short-turning.",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "start_time": "2026-12-23T05:00:00.000Z",
+        "id": "unknown",
+        "title": "Alert unknown",
+        "stopScoped": false
+      },
+      {
+        "description": "Trains are short-turning.",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "start_time": "2026-12-23T05:00:00.000Z",
+        "id": "none",
+        "title": "Alert none",
+        "stopScoped": false
+      },
+      {
+        "description": "Trains are short-turning.",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "start_time": "2026-12-23T05:00:00.000Z",
+        "id": "mixed",
+        "title": "Alert mixed",
+        "stopScoped": false
+      },
+      {
+        "description": "Trains are short-turning.",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "start_time": "2026-12-23T05:00:00.000Z",
+        "id": "trip",
+        "title": "Alert trip",
+        "stopScoped": false,
+        "routes": [
+          "Gold"
+        ]
+      },
+      {
+        "description": "Trains are short-turning.",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "start_time": "2026-12-23T05:00:00.000Z",
+        "id": "subway-type",
+        "title": "Alert subway-type",
+        "stopScoped": false
+      },
+      {
+        "description": "Alert headline",
+        "category": "service",
+        "effect": "UNKNOWN_EFFECT",
+        "start_time": "2026-12-23T05:00:00.000Z",
+        "id": "headline",
+        "title": "Alert headline",
+        "stopScoped": false
+      }
+    ]
+  }
+}
