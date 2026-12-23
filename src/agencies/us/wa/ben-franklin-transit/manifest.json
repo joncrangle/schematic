@@ -1,0 +1,196 @@
+{
+  "id": "ben-franklin-transit",
+  "name": "Ben Franklin Transit",
+  "serviceArea": "Tri-Cities",
+  "shortName": "BFT",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wa"
+  },
+  "bounds": [
+    {
+      "minLat": 46.254112,
+      "maxLat": 46.278686,
+      "minLon": -119.500562,
+      "maxLon": -119.474331
+    },
+    {
+      "minLat": 46.203167,
+      "maxLat": 46.221072,
+      "minLon": -119.79,
+      "maxLon": -119.752293
+    },
+    {
+      "minLat": 46.255958,
+      "maxLat": 46.308011,
+      "minLon": -119.369,
+      "maxLon": -119.330703
+    },
+    {
+      "minLat": 46.175783,
+      "maxLat": 46.228344,
+      "minLon": -119.245807,
+      "maxLon": -119.106039
+    },
+    {
+      "minLat": 46.214327,
+      "maxLat": 46.286775,
+      "minLon": -119.233173,
+      "maxLon": -119.088
+    },
+    {
+      "minLat": 46.214327,
+      "maxLat": 46.286775,
+      "minLon": -119.0799,
+      "maxLon": -119.043622
+    },
+    {
+      "minLat": 46.226033,
+      "maxLat": 46.351986,
+      "minLon": -119.327964,
+      "maxLon": -119.222139
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Ben Franklin Transit",
+    "url": "https://www.bft.org/",
+    "license": "BFT GTFS and MyRide rider site. No explicit reuse terms were found; attribution is provided on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Ben Franklin Transit GTFS",
+        "url": "http://realtime.bft.org/Static/google_transit.zip",
+        "cacheFileName": "ben-franklin-transit-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "tripspark",
+        "format": "json",
+        "url": "https://myride.bft.org",
+        "dateTimezone": "America/Los_Angeles",
+        "vehicleTimeZone": "America/Los_Angeles",
+        "pollIntervalSeconds": 60
+      }
+    ]
+  },
+  "popularSurfaceRoutes": ["1", "2X", "3", "26", "47", "67", "123", "225"],
+  "cityPresets": [
+    {
+      "name": "Three Rivers Transit Center",
+      "lat": 46.222,
+      "lon": -119.2161
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": [
+      "1",
+      "2X",
+      "3",
+      "10",
+      "20",
+      "25",
+      "26",
+      "27X",
+      "40",
+      "41",
+      "42",
+      "47",
+      "48",
+      "50",
+      "60",
+      "61",
+      "64",
+      "64X",
+      "65",
+      "66",
+      "67",
+      "68",
+      "123",
+      "170",
+      "225",
+      "240X"
+    ],
+    "routeNames": {
+      "1": ["1", "Metro Route 1"],
+      "2X": ["2X", "Express 2"],
+      "3": ["3", "Metro Route 3"],
+      "10": ["10", "Route 10"],
+      "20": ["20", "Route 20"],
+      "25": ["25", "Route 25"],
+      "26": ["26", "Route 26"],
+      "27X": ["27X", "Express 27"],
+      "40": ["40", "Route 40"],
+      "41": ["41", "Route 41"],
+      "42": ["42", "Route 42"],
+      "47": ["47", "Route 47"],
+      "48": ["48", "Route 48"],
+      "50": ["50", "Route 50"],
+      "60": ["60", "Route 60"],
+      "61": ["61", "Route 61"],
+      "64": ["64", "Route 64"],
+      "64X": ["64X", "Express 64"],
+      "65": ["65", "Route 65"],
+      "66": ["66", "Route 66"],
+      "67": ["67", "Route 67"],
+      "68": ["68", "Route 68"],
+      "123": ["123", "Route 123"],
+      "170": ["170", "Route 170"],
+      "225": ["225", "Route 225"],
+      "240X": ["240X", "Express 240"]
+    },
+    "routeLineMap": {
+      "3s": "3",
+      "26s": "26",
+      "65s": "65",
+      "68s": "68",
+      "123s": "123"
+    },
+    "rules": [
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas Day – No BFT Service",
+        "url": "https://www.bft.org/calendar/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "New Year’s Day – No BFT Service",
+        "url": "https://www.bft.org/calendar/"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "tripspark-advisories",
+      "url": "https://myride.bft.org",
+      "coverage": "partial",
+      "pollIntervalSeconds": 180
+    }
+  ]
+}

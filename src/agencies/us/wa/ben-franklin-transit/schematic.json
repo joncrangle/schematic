@@ -1,0 +1,1490 @@
+{
+  "viewBoxWidth": 1700,
+  "viewBoxHeight": 1180,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Metro Route 1",
+      "color": "#72BF44",
+      "points": [
+        {
+          "x": 1160,
+          "y": 580
+        },
+        {
+          "x": 960,
+          "y": 780
+        },
+        {
+          "x": 720,
+          "y": 780
+        },
+        {
+          "x": 640,
+          "y": 700
+        },
+        {
+          "x": 640,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "2X",
+      "name": "Express 2",
+      "color": "#F6B11A",
+      "points": [
+        {
+          "x": 1160,
+          "y": 580
+        },
+        {
+          "x": 1160,
+          "y": 420
+        },
+        {
+          "x": 1080,
+          "y": 340
+        },
+        {
+          "x": 994,
+          "y": 454
+        },
+        {
+          "x": 640,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Metro Route 3",
+      "color": "#72BF44",
+      "points": [
+        {
+          "x": 1300,
+          "y": 620
+        },
+        {
+          "x": 1267,
+          "y": 587
+        },
+        {
+          "x": 1160,
+          "y": 580
+        },
+        {
+          "x": 1160,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Route 10",
+      "color": "#007EBE",
+      "points": [
+        {
+          "x": 440,
+          "y": 560
+        },
+        {
+          "x": 373,
+          "y": 493
+        },
+        {
+          "x": 320,
+          "y": 500
+        },
+        {
+          "x": 320,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "Route 20",
+      "color": "#E50E63",
+      "points": [
+        {
+          "x": 640,
+          "y": 440
+        },
+        {
+          "x": 500,
+          "y": 440
+        },
+        {
+          "x": 387,
+          "y": 327
+        },
+        {
+          "x": 320,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "name": "Route 25",
+      "color": "#EF539E",
+      "points": [
+        {
+          "x": 640,
+          "y": 440
+        },
+        {
+          "x": 533,
+          "y": 333
+        },
+        {
+          "x": 500,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "name": "Route 26",
+      "color": "#007EBE",
+      "points": [
+        {
+          "x": 640,
+          "y": 440
+        },
+        {
+          "x": 640,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "27X",
+      "name": "Express 27",
+      "color": "#F6B11A",
+      "points": [
+        {
+          "x": 440,
+          "y": 560
+        },
+        {
+          "x": 507,
+          "y": 507
+        },
+        {
+          "x": 500,
+          "y": 260
+        },
+        {
+          "x": 640,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "name": "Route 40",
+      "color": "#EF539E",
+      "points": [
+        {
+          "x": 720,
+          "y": 780
+        },
+        {
+          "x": 786,
+          "y": 686
+        },
+        {
+          "x": 960,
+          "y": 700
+        },
+        {
+          "x": 1126,
+          "y": 866
+        },
+        {
+          "x": 1160,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "name": "Route 41",
+      "color": "#A54399",
+      "points": [
+        {
+          "x": 1160,
+          "y": 880
+        },
+        {
+          "x": 1040,
+          "y": 1000
+        },
+        {
+          "x": 1040,
+          "y": 1100
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "name": "Route 42",
+      "color": "#007EBE",
+      "points": [
+        {
+          "x": 720,
+          "y": 780
+        },
+        {
+          "x": 740,
+          "y": 800
+        },
+        {
+          "x": 920,
+          "y": 800
+        },
+        {
+          "x": 1000,
+          "y": 880
+        },
+        {
+          "x": 1160,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "47",
+      "name": "Route 47",
+      "color": "#F78E1E",
+      "points": [
+        {
+          "x": 720,
+          "y": 780
+        },
+        {
+          "x": 874,
+          "y": 934
+        },
+        {
+          "x": 860,
+          "y": 1020
+        },
+        {
+          "x": 1014,
+          "y": 894
+        },
+        {
+          "x": 1160,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "48",
+      "name": "Route 48",
+      "color": "#333092",
+      "points": [
+        {
+          "x": 720,
+          "y": 780
+        },
+        {
+          "x": 847,
+          "y": 907
+        },
+        {
+          "x": 920,
+          "y": 900
+        },
+        {
+          "x": 947,
+          "y": 887
+        },
+        {
+          "x": 1160,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "name": "Route 50",
+      "color": "#E50E63",
+      "points": [
+        {
+          "x": 540,
+          "y": 760
+        },
+        {
+          "x": 553,
+          "y": 773
+        },
+        {
+          "x": 720,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "60",
+      "name": "Route 60",
+      "color": "#B68ABE",
+      "points": [
+        {
+          "x": 1160,
+          "y": 580
+        },
+        {
+          "x": 1233,
+          "y": 493
+        },
+        {
+          "x": 1300,
+          "y": 500
+        },
+        {
+          "x": 1480,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "61",
+      "name": "Route 61",
+      "color": "#EF4136",
+      "points": [
+        {
+          "x": 1160,
+          "y": 580
+        },
+        {
+          "x": 1300,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "64",
+      "name": "Route 64",
+      "color": "#EF539E",
+      "points": [
+        {
+          "x": 1160,
+          "y": 580
+        },
+        {
+          "x": 1480,
+          "y": 580
+        },
+        {
+          "x": 1480,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "64X",
+      "name": "Express 64",
+      "color": "#EF539E",
+      "points": [
+        {
+          "x": 1160,
+          "y": 580
+        },
+        {
+          "x": 1480,
+          "y": 580
+        },
+        {
+          "x": 1480,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "65",
+      "name": "Route 65",
+      "color": "#F78E1E",
+      "points": [
+        {
+          "x": 1160,
+          "y": 580
+        },
+        {
+          "x": 1480,
+          "y": 580
+        }
+      ]
+    },
+    {
+      "id": "66",
+      "name": "Route 66",
+      "color": "#4ABFA8",
+      "points": [
+        {
+          "x": 1160,
+          "y": 580
+        },
+        {
+          "x": 853,
+          "y": 273
+        },
+        {
+          "x": 860,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "67",
+      "name": "Route 67",
+      "color": "#0078B8",
+      "points": [
+        {
+          "x": 1160,
+          "y": 580
+        },
+        {
+          "x": 1100,
+          "y": 520
+        },
+        {
+          "x": 1100,
+          "y": 380
+        },
+        {
+          "x": 900,
+          "y": 380
+        },
+        {
+          "x": 1000,
+          "y": 280
+        },
+        {
+          "x": 960,
+          "y": 240
+        },
+        {
+          "x": 860,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "68",
+      "name": "Route 68",
+      "color": "#333092",
+      "points": [
+        {
+          "x": 1160,
+          "y": 580
+        },
+        {
+          "x": 967,
+          "y": 387
+        },
+        {
+          "x": 900,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "123",
+      "name": "Route 123",
+      "color": "#F78E1E",
+      "points": [
+        {
+          "x": 720,
+          "y": 780
+        },
+        {
+          "x": 700,
+          "y": 760
+        },
+        {
+          "x": 540,
+          "y": 760
+        },
+        {
+          "x": 440,
+          "y": 660
+        },
+        {
+          "x": 440,
+          "y": 560
+        },
+        {
+          "x": 560,
+          "y": 440
+        },
+        {
+          "x": 640,
+          "y": 440
+        },
+        {
+          "x": 800,
+          "y": 280
+        },
+        {
+          "x": 800,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "170",
+      "name": "Route 170",
+      "color": "#FFD200",
+      "points": [
+        {
+          "x": 440,
+          "y": 560
+        },
+        {
+          "x": 380,
+          "y": 620
+        },
+        {
+          "x": 240,
+          "y": 620
+        },
+        {
+          "x": 120,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "225",
+      "name": "Route 225",
+      "color": "#EE4D9B",
+      "points": [
+        {
+          "x": 640,
+          "y": 440
+        },
+        {
+          "x": 733,
+          "y": 533
+        },
+        {
+          "x": 880,
+          "y": 540
+        },
+        {
+          "x": 913,
+          "y": 573
+        },
+        {
+          "x": 1160,
+          "y": 580
+        }
+      ]
+    },
+    {
+      "id": "240X",
+      "name": "Express 240",
+      "color": "#F6B11A",
+      "points": [
+        {
+          "x": 640,
+          "y": 440
+        },
+        {
+          "x": 820,
+          "y": 620
+        },
+        {
+          "x": 900,
+          "y": 620
+        },
+        {
+          "x": 1160,
+          "y": 880
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "knight-street",
+      "name": "Knight St Transit Center",
+      "x": 640,
+      "y": 440,
+      "lines": ["1", "2X", "20", "25", "26", "123", "225", "240X"],
+      "label": {
+        "x": 664,
+        "y": 430,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "queensgate",
+      "name": "Queensgate Transit Center",
+      "x": 440,
+      "y": 560,
+      "lines": ["10", "27X", "123", "170"],
+      "label": {
+        "x": 418,
+        "y": 590,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "three-rivers",
+      "name": "Three Rivers Transit Center",
+      "x": 720,
+      "y": 780,
+      "lines": ["1", "40", "42", "47", "48", "50", "123"],
+      "label": {
+        "x": 696,
+        "y": 786,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dayton",
+      "name": "Dayton Transfer Point",
+      "x": 1160,
+      "y": 880,
+      "lines": ["3", "40", "41", "42", "47", "48", "240X"],
+      "label": {
+        "x": 1184,
+        "y": 886,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "22nd-avenue",
+      "name": "22nd Ave Transit Center",
+      "x": 1160,
+      "y": 580,
+      "lines": ["1", "2X", "3", "60", "61", "64", "64X", "65", "66", "67", "68", "225"],
+      "label": {
+        "x": 1184,
+        "y": 556,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pasco-first-nixon",
+      "name": "1st Ave at Nixon",
+      "x": 1300,
+      "y": 620,
+      "lines": ["3"],
+      "label": {
+        "x": 1320,
+        "y": 626,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "west-richland",
+      "name": "West Richland",
+      "x": 320,
+      "y": 320,
+      "lines": ["10", "20"],
+      "label": {
+        "x": 320,
+        "y": 292,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "benton-city",
+      "name": "Benton City",
+      "x": 240,
+      "y": 620,
+      "lines": ["170"],
+      "label": {
+        "x": 222,
+        "y": 610,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "prosser",
+      "name": "Prosser",
+      "x": 120,
+      "y": 740,
+      "lines": ["170"],
+      "label": {
+        "x": 120,
+        "y": 776,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "horn-rapids",
+      "name": "Horn Rapids Rd",
+      "x": 640,
+      "y": 120,
+      "lines": ["26", "27X"],
+      "label": {
+        "x": 640,
+        "y": 92,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "spengler",
+      "name": "Spengler St",
+      "x": 800,
+      "y": 200,
+      "lines": ["123"],
+      "label": {
+        "x": 822,
+        "y": 206,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wright-williams",
+      "name": "Wright Ave",
+      "x": 500,
+      "y": 340,
+      "lines": ["25"],
+      "label": {
+        "x": 482,
+        "y": 346,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "airport",
+      "name": "Tri-Cities Airport",
+      "x": 1160,
+      "y": 420,
+      "lines": ["2X"],
+      "label": {
+        "x": 1184,
+        "y": 426,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sandifur",
+      "name": "Rd 68 & Sandifur",
+      "x": 1000,
+      "y": 280,
+      "lines": ["67"],
+      "label": {
+        "x": 1000,
+        "y": 252,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "aquatic-center",
+      "name": "Rd 108 Aquatic Center",
+      "x": 860,
+      "y": 240,
+      "lines": ["66", "67"],
+      "label": {
+        "x": 838,
+        "y": 246,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "rd-84",
+      "name": "Rd 84 & Sterling",
+      "x": 900,
+      "y": 380,
+      "lines": ["67", "68"],
+      "label": {
+        "x": 880,
+        "y": 368,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "flea-market",
+      "name": "Pasco Flea Market",
+      "x": 1480,
+      "y": 500,
+      "lines": ["60"],
+      "label": {
+        "x": 1480,
+        "y": 472,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tierra-vida",
+      "name": "A St & Tierra Vida",
+      "x": 1480,
+      "y": 580,
+      "lines": ["64", "64X", "65"],
+      "label": {
+        "x": 1504,
+        "y": 586,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lakeview",
+      "name": "Rd 40 E & Lakeview",
+      "x": 1480,
+      "y": 700,
+      "lines": ["64", "64X"],
+      "label": {
+        "x": 1480,
+        "y": 736,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ainsworth",
+      "name": "Ainsworth & 7th",
+      "x": 1300,
+      "y": 720,
+      "lines": ["61"],
+      "label": {
+        "x": 1300,
+        "y": 756,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rainier",
+      "name": "36th Ave & Rainier",
+      "x": 1040,
+      "y": 1100,
+      "lines": ["41"],
+      "label": {
+        "x": 1040,
+        "y": 1136,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ely",
+      "name": "19th Ave & Ely",
+      "x": 860,
+      "y": 1020,
+      "lines": ["47"],
+      "label": {
+        "x": 860,
+        "y": 1056,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "huntington",
+      "name": "10th Ave & Huntington",
+      "x": 920,
+      "y": 900,
+      "lines": ["48"],
+      "label": {
+        "x": 920,
+        "y": 878,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tweedt",
+      "name": "4th Ave & Tweedt",
+      "x": 920,
+      "y": 800,
+      "lines": ["42"],
+      "label": {
+        "x": 920,
+        "y": 832,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kennewick-perry",
+      "name": "Kennewick Ave & Perry",
+      "x": 960,
+      "y": 700,
+      "lines": ["40"],
+      "label": {
+        "x": 960,
+        "y": 672,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gage",
+      "name": "Gage Blvd",
+      "x": 540,
+      "y": 760,
+      "lines": ["50", "123"],
+      "label": {
+        "x": 518,
+        "y": 766,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "1": ["22nd-avenue", "three-rivers", "knight-street"],
+    "2X": ["22nd-avenue", "airport", "knight-street"],
+    "3": ["pasco-first-nixon", "22nd-avenue", "dayton"],
+    "10": ["queensgate", "west-richland"],
+    "20": ["knight-street", "west-richland"],
+    "25": ["knight-street", "wright-williams"],
+    "26": ["knight-street", "horn-rapids"],
+    "27X": ["queensgate", "horn-rapids"],
+    "40": ["three-rivers", "kennewick-perry", "dayton"],
+    "41": ["dayton", "rainier"],
+    "42": ["three-rivers", "tweedt", "dayton"],
+    "47": ["three-rivers", "ely", "dayton"],
+    "48": ["three-rivers", "huntington", "dayton"],
+    "50": ["gage", "three-rivers"],
+    "60": ["22nd-avenue", "flea-market"],
+    "61": ["22nd-avenue", "ainsworth"],
+    "64": ["22nd-avenue", "tierra-vida", "lakeview"],
+    "64X": ["22nd-avenue", "tierra-vida", "lakeview"],
+    "65": ["22nd-avenue", "tierra-vida"],
+    "66": ["22nd-avenue", "aquatic-center"],
+    "67": ["22nd-avenue", "rd-84", "sandifur", "aquatic-center"],
+    "68": ["22nd-avenue", "rd-84"],
+    "123": ["three-rivers", "gage", "queensgate", "knight-street", "spengler"],
+    "170": ["queensgate", "benton-city", "prosser"],
+    "225": ["knight-street", "22nd-avenue"],
+    "240X": ["knight-street", "dayton"]
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 1090,
+      "y": 650,
+      "color": "#72BF44",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2X",
+      "num": "2X",
+      "x": 835,
+      "y": 448,
+      "color": "#F6B11A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 1160,
+      "y": 745,
+      "color": "#72BF44",
+      "textColor": "#000000"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 320,
+      "y": 383,
+      "color": "#007EBE",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "20",
+      "num": "20",
+      "x": 460,
+      "y": 400,
+      "color": "#E50E63",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "25",
+      "num": "25",
+      "x": 592,
+      "y": 392,
+      "color": "#EF539E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "26",
+      "num": "26",
+      "x": 640,
+      "y": 264,
+      "color": "#007EBE",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "27X",
+      "num": "27X",
+      "x": 591,
+      "y": 169,
+      "color": "#F6B11A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "40",
+      "num": "40",
+      "x": 1018,
+      "y": 758,
+      "color": "#EF539E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "41",
+      "num": "41",
+      "x": 1106,
+      "y": 934,
+      "color": "#A54399",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "42",
+      "num": "42",
+      "x": 839,
+      "y": 800,
+      "color": "#007EBE",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "47",
+      "num": "47",
+      "x": 820,
+      "y": 880,
+      "color": "#F78E1E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "48",
+      "num": "48",
+      "x": 764,
+      "y": 824,
+      "color": "#333092",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "50",
+      "num": "50",
+      "x": 628,
+      "y": 776,
+      "color": "#E50E63",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "60",
+      "num": "60",
+      "x": 1399,
+      "y": 500,
+      "color": "#B68ABE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "61",
+      "num": "61",
+      "x": 1251,
+      "y": 671,
+      "color": "#EF4136",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "64",
+      "num": "64",
+      "x": 1272,
+      "y": 580,
+      "color": "#EF539E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "64X",
+      "num": "64X",
+      "x": 1304,
+      "y": 580,
+      "color": "#EF539E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "65",
+      "num": "65",
+      "x": 1336,
+      "y": 580,
+      "color": "#F78E1E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "66",
+      "num": "66",
+      "x": 960,
+      "y": 380,
+      "color": "#4ABFA8",
+      "textColor": "#000000"
+    },
+    {
+      "line": "67",
+      "num": "67",
+      "x": 1030,
+      "y": 380,
+      "color": "#0078B8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "68",
+      "num": "68",
+      "x": 1073,
+      "y": 493,
+      "color": "#333092",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "123",
+      "num": "123",
+      "x": 728,
+      "y": 352,
+      "color": "#F78E1E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "170",
+      "num": "170",
+      "x": 162,
+      "y": 698,
+      "color": "#FFD200",
+      "textColor": "#000000"
+    },
+    {
+      "line": "225",
+      "num": "225",
+      "x": 999,
+      "y": 575,
+      "color": "#EE4D9B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "240X",
+      "num": "240X",
+      "x": 1017,
+      "y": 737,
+      "color": "#F6B11A",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1700,
+      "minY": 0,
+      "maxY": 1180
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -119.8,
+    "refLonEast": -119.04,
+    "refXWest": 120,
+    "refXEast": 1500,
+    "refLatNorth": 46.35,
+    "refLatSouth": 46.175,
+    "refYNorth": 100,
+    "refYSouth": 1100
+  },
+  "stationIndex": [
+    {
+      "id": "KE367",
+      "schematicId": "huntington",
+      "name": "10th Ave & Huntington",
+      "lat": 46.198861,
+      "lon": -119.162636,
+      "lines": ["48"],
+      "platformIds": ["KE367"],
+      "departureRouteIds": ["48"]
+    },
+    {
+      "id": "KE344",
+      "schematicId": "ely",
+      "name": "19th Ave & Ely",
+      "lat": 46.191247,
+      "lon": -119.160728,
+      "lines": ["47"],
+      "platformIds": ["KE344"],
+      "departureRouteIds": ["47"]
+    },
+    {
+      "id": "PA441",
+      "schematicId": "pasco-first-nixon",
+      "name": "1st Ave at Nixon",
+      "lat": 46.236706,
+      "lon": -119.089181,
+      "lines": ["3"],
+      "platformIds": ["PA441"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "PA001",
+      "schematicId": "22nd-avenue",
+      "name": "22nd Ave Transit Center",
+      "lat": 46.2353316685755,
+      "lon": -119.119182623576,
+      "lines": ["1", "225", "2X", "3", "60", "61", "64", "64X", "65", "66", "67", "68"],
+      "platformIds": ["PA001"],
+      "departureRouteIds": [
+        "1",
+        "225",
+        "2X",
+        "3",
+        "3s",
+        "60",
+        "61",
+        "64",
+        "64X",
+        "65",
+        "65s",
+        "66",
+        "67",
+        "68",
+        "68s"
+      ]
+    },
+    {
+      "id": "KE499",
+      "schematicId": "rainier",
+      "name": "36th Ave & Rainier",
+      "lat": 46.176783,
+      "lon": -119.143425,
+      "lines": ["41"],
+      "platformIds": ["KE499"],
+      "departureRouteIds": ["41"]
+    },
+    {
+      "id": "KE232",
+      "schematicId": "tweedt",
+      "name": "4th Ave & Tweedt",
+      "lat": 46.206267,
+      "lon": -119.177836,
+      "lines": ["42"],
+      "platformIds": ["KE232"],
+      "departureRouteIds": ["42"]
+    },
+    {
+      "id": "PA465",
+      "schematicId": "tierra-vida",
+      "name": "A St & Tierra Vida",
+      "lat": 46.226449,
+      "lon": -119.050353,
+      "lines": ["64", "64X", "65"],
+      "platformIds": ["PA465"],
+      "departureRouteIds": ["64", "64X", "65", "65s"]
+    },
+    {
+      "id": "PA532",
+      "schematicId": "ainsworth",
+      "name": "Ainsworth & 7th",
+      "lat": 46.222802,
+      "lon": -119.096559,
+      "lines": ["61"],
+      "platformIds": ["PA532"],
+      "departureRouteIds": ["61"]
+    },
+    {
+      "id": "BE401",
+      "schematicId": "benton-city",
+      "name": "Benton City",
+      "lat": 46.2583028659992,
+      "lon": -119.487450791281,
+      "lines": ["170"],
+      "platformIds": ["BE401"],
+      "departureRouteIds": ["170"]
+    },
+    {
+      "id": "KE003",
+      "schematicId": "dayton",
+      "name": "Dayton Transfer Point",
+      "lat": 46.206262,
+      "lon": -119.122886,
+      "lines": ["240X", "3", "40", "41", "42", "47", "48"],
+      "platformIds": ["KE003"],
+      "departureRouteIds": ["240X", "3", "3s", "40", "41", "42", "47", "48"]
+    },
+    {
+      "id": "RC476",
+      "schematicId": "gage",
+      "name": "Gage Blvd",
+      "lat": 46.227319,
+      "lon": -119.250314,
+      "lines": ["123", "50"],
+      "platformIds": ["RC476"],
+      "departureRouteIds": ["123", "50"]
+    },
+    {
+      "id": "RC230",
+      "schematicId": "horn-rapids",
+      "name": "Horn Rapids Rd",
+      "lat": 46.348364,
+      "lon": -119.276549,
+      "lines": ["26", "27X"],
+      "platformIds": ["RC230"],
+      "departureRouteIds": ["26", "27X"]
+    },
+    {
+      "id": "KE325",
+      "schematicId": "kennewick-perry",
+      "name": "Kennewick Ave & Perry",
+      "lat": 46.20961,
+      "lon": -119.17181,
+      "lines": ["40"],
+      "platformIds": ["KE325"],
+      "departureRouteIds": ["40"]
+    },
+    {
+      "id": "RC001",
+      "schematicId": "knight-street",
+      "name": "Knight St Transit Center",
+      "lat": 46.277109,
+      "lon": -119.278933,
+      "lines": ["1", "123", "20", "225", "240X", "25", "26", "2X"],
+      "platformIds": ["RC001"],
+      "departureRouteIds": ["1", "123", "123s", "20", "225", "240X", "25", "26", "26s", "2X"]
+    },
+    {
+      "id": "PA540",
+      "schematicId": "flea-market",
+      "name": "Pasco Flea Market",
+      "lat": 46.233368,
+      "lon": -119.050212,
+      "lines": ["60"],
+      "platformIds": ["PA540"],
+      "departureRouteIds": ["60"]
+    },
+    {
+      "id": "PR001",
+      "schematicId": "prosser",
+      "name": "Prosser",
+      "lat": 46.2073428158368,
+      "lon": -119.770724759741,
+      "lines": ["170"],
+      "platformIds": ["PR001"],
+      "departureRouteIds": ["170"]
+    },
+    {
+      "id": "RC005",
+      "schematicId": "queensgate",
+      "name": "Queensgate Transit Center",
+      "lat": 46.2531064644027,
+      "lon": -119.300843529728,
+      "lines": ["10", "123", "170", "27X"],
+      "platformIds": ["RC005"],
+      "departureRouteIds": ["10", "123", "123s", "170", "27X"]
+    },
+    {
+      "id": "PA550",
+      "schematicId": "aquatic-center",
+      "name": "Rd 108 Aquatic Center",
+      "lat": 46.275635,
+      "lon": -119.232173,
+      "lines": ["66", "67"],
+      "platformIds": ["PA550"],
+      "departureRouteIds": ["66", "67"]
+    },
+    {
+      "id": "PA487",
+      "schematicId": "lakeview",
+      "name": "Rd 40 E & Lakeview",
+      "lat": 46.215327,
+      "lon": -119.044773,
+      "lines": ["64", "64X"],
+      "platformIds": ["PA487"],
+      "departureRouteIds": ["64", "64X"]
+    },
+    {
+      "id": "PA507",
+      "schematicId": "sandifur",
+      "name": "Rd 68 & Sandifur",
+      "lat": 46.27914,
+      "lon": -119.18711,
+      "lines": ["67"],
+      "platformIds": ["PA507"],
+      "departureRouteIds": ["67"]
+    },
+    {
+      "id": "PA200",
+      "schematicId": "rd-84",
+      "name": "Rd 84 & Sterling",
+      "lat": 46.2595368175038,
+      "lon": -119.2008148448,
+      "lines": ["67", "68"],
+      "platformIds": ["PA200"],
+      "departureRouteIds": ["67", "68", "68s"]
+    },
+    {
+      "id": "RC442",
+      "schematicId": "spengler",
+      "name": "Spengler St",
+      "lat": 46.318486,
+      "lon": -119.281272,
+      "lines": ["123"],
+      "platformIds": ["RC442"],
+      "departureRouteIds": ["123"]
+    },
+    {
+      "id": "KE001",
+      "schematicId": "three-rivers",
+      "name": "Three Rivers Transit Center",
+      "lat": 46.2220051122907,
+      "lon": -119.216113639838,
+      "lines": ["1", "123", "40", "42", "47", "48", "50"],
+      "platformIds": ["KE001"],
+      "departureRouteIds": ["1", "123", "123s", "40", "42", "47", "48", "50"]
+    },
+    {
+      "id": "PA520",
+      "schematicId": "airport",
+      "name": "Tri-Cities Airport",
+      "lat": 46.259577,
+      "lon": -119.116707,
+      "lines": ["2X"],
+      "platformIds": ["PA520"],
+      "departureRouteIds": ["2X"]
+    },
+    {
+      "id": "WR001",
+      "schematicId": "west-richland",
+      "name": "West Richland",
+      "lat": 46.300213,
+      "lon": -119.349181,
+      "lines": ["10", "20"],
+      "platformIds": ["WR001"],
+      "departureRouteIds": ["10", "20"]
+    },
+    {
+      "id": "RC411",
+      "schematicId": "wright-williams",
+      "name": "Wright Ave",
+      "lat": 46.286175,
+      "lon": -119.297617,
+      "lines": ["25"],
+      "platformIds": ["RC411"],
+      "departureRouteIds": ["25"]
+    }
+  ],
+  "stationAliases": {
+    "code:RC001": "knight-street",
+    "code:RC005": "queensgate",
+    "code:KE001": "three-rivers",
+    "code:KE003": "dayton",
+    "code:PA001": "22nd-avenue",
+    "code:PA441": "pasco-first-nixon",
+    "code:WR001": "west-richland",
+    "code:BE401": "benton-city",
+    "code:PR001": "prosser",
+    "code:RC230": "horn-rapids",
+    "code:RC442": "spengler",
+    "code:RC411": "wright-williams",
+    "code:PA520": "airport",
+    "code:PA507": "sandifur",
+    "code:PA550": "aquatic-center",
+    "code:PA200": "rd-84",
+    "code:PA540": "flea-market",
+    "code:PA465": "tierra-vida",
+    "code:PA487": "lakeview",
+    "code:PA532": "ainsworth",
+    "code:KE499": "rainier",
+    "code:KE344": "ely",
+    "code:KE367": "huntington",
+    "code:KE232": "tweedt",
+    "code:KE325": "kennewick-perry",
+    "code:RC476": "gage"
+  }
+}

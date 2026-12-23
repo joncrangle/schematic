@@ -218,6 +218,14 @@
       },
       "tripBuckets": 1
     },
+    "ben-franklin-transit": {
+      "sourceHash": "f19ad6cae33dfa06822f2f5f98eb921e899d0721a3678f341142d8b23fe85d1d",
+      "generation": "2dd2f714642b8a482b50df30875512200c11876fcb548d3be5f21437a76f4353",
+      "scope": {
+        "hash": "1a4cbe491269e9499a040050f105c8fafc50d631e389e23dd1e68d6012fc6b45",
+        "bytes": 16263
+      }
+    },
     "benton-area-transit": {
       "sourceHash": "eed7d80ac6a817c1e9a8c79acd0cb528d87d5283e2bd66801f6cc56924b1a60e",
       "generation": "5458871745cf1f8110699eb5509ae1d10db503ea525cd067883bb351a27254ad",
