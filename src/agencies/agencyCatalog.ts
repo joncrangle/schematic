@@ -644,6 +644,8 @@ import lasCrucesRoadrunnerManifestRaw from "./us/nm/las-cruces-roadrunner/manife
 import lasCrucesRoadrunnerSchematicRaw from "./us/nm/las-cruces-roadrunner/schematic.json";
 import ncrtdManifestRaw from "./us/nm/ncrtd/manifest.json";
 import ncrtdSchematicRaw from "./us/nm/ncrtd/schematic.json";
+import beaverCountyTransitManifestRaw from "./us/pa/beaver-county-transit/manifest.json";
+import beaverCountyTransitSchematicRaw from "./us/pa/beaver-county-transit/schematic.json";
 import parkCityTransitManifestRaw from "./us/ut/park-city-transit/manifest.json";
 import parkCityTransitSchematicRaw from "./us/ut/park-city-transit/schematic.json";
 import rockRegionMetroManifestRaw from "./us/ar/rock-region-metro/manifest.json";
@@ -1108,4 +1110,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(centralTransportationManifestRaw, centralTransportationSchematicRaw),
   lazyDefinition(muskegonAreaTransitManifestRaw, muskegonAreaTransitSchematicRaw),
   lazyDefinition(siouxAreaMetroManifestRaw, siouxAreaMetroSchematicRaw),
+  lazyDefinition(beaverCountyTransitManifestRaw, beaverCountyTransitSchematicRaw),
 ];
