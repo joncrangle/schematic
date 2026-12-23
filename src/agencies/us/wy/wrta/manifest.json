@@ -1,0 +1,197 @@
+{
+  "id": "wrta",
+  "name": "Wind River Transportation Authority",
+  "shortName": "WRTA",
+  "serviceArea": "Riverton, Lander and Fremont County, Wyoming",
+  "brandColor": "#6F91C7",
+  "locale": "en-US",
+  "timezone": "America/Boise",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wy"
+  },
+  "bounds": [
+    {
+      "minLat": 43.012737,
+      "maxLat": 43.035131,
+      "minLon": -108.428904,
+      "maxLon": -108.377042
+    },
+    {
+      "minLat": 42.827713,
+      "maxLat": 42.841855,
+      "minLon": -108.748023,
+      "maxLon": -108.712245
+    },
+    {
+      "minLat": 43.05818,
+      "maxLat": 43.06418,
+      "minLon": -108.46137,
+      "maxLon": -108.45537
+    },
+    {
+      "minLat": 42.887163,
+      "maxLat": 42.893163,
+      "minLon": -108.794972,
+      "maxLon": -108.788972
+    },
+    {
+      "minLat": 42.982085,
+      "maxLat": 42.988085,
+      "minLon": -108.489242,
+      "maxLon": -108.483242
+    },
+    {
+      "minLat": 43.022671,
+      "maxLat": 43.028671,
+      "minLon": -108.778678,
+      "maxLon": -108.772678
+    },
+    {
+      "minLat": 43.000501,
+      "maxLat": 43.006501,
+      "minLon": -108.882584,
+      "maxLon": -108.876584
+    },
+    {
+      "minLat": 42.901032,
+      "maxLat": 42.908599,
+      "minLon": -108.586826,
+      "maxLon": -108.580513
+    },
+    {
+      "minLat": 43.306709,
+      "maxLat": 43.312709,
+      "minLon": -109.196824,
+      "maxLon": -109.190824
+    },
+    {
+      "minLat": 43.522217,
+      "maxLat": 43.528217,
+      "minLon": -109.621651,
+      "maxLon": -109.615651
+    }
+  ],
+  "focus": {
+    "lat": 43.032131,
+    "lon": -108.381023
+  },
+  "cityPresets": [
+    {
+      "name": "Riverton City Hall",
+      "lat": 43.032131,
+      "lon": -108.381023
+    },
+    {
+      "name": "Lander Safeway",
+      "lat": 42.837659,
+      "lon": -108.745023
+    }
+  ],
+  "popularSurfaceRoutes": ["9385", "8170"],
+  "routeShortNames": {
+    "9385": "Blue",
+    "8170": "Yellow",
+    "8088": "Rodeo"
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Wind River Transportation Authority / Fremont County Association of Governments, via Passio Technologies",
+    "url": "https://fcagwy.gov/home/wrta/",
+    "license": "Published for WRTA through Passio GO. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "WRTA GTFS (Passio)",
+        "url": "https://passio3.com/wrta/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "wrta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#6F91C7",
+    "defaultTextColor": "#000000"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/wrta/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/wrta/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/wrta/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["Blue", "Yellow"],
+    "routeLineMap": {
+      "9385": "Blue",
+      "8170": "Yellow"
+    },
+    "datedSentencesTimezone": "America/Boise",
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\bno (\\w+ )?(bus |transit )?service\\b",
+            "\\b(service|services|buses|routes?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour\\w*|re-?rout\\w*|construction|closed|closures?|relocat\\w*|temporar\\w*|delays?|holiday)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
