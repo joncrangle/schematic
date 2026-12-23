@@ -26,6 +26,7 @@ import {
   areaLosses,
   closedHolidays,
   closingCalendar,
+  closureCards,
   holidayDate,
   isBesideService,
   isEarlyDay,
@@ -44,6 +45,7 @@ import {
   splitListedLoss,
   standingList,
   suspendedDays,
+  withDatedWeekdays,
   withLinksApart,
   withPlainDays,
   withoutBulletedLosses,
@@ -223,7 +225,7 @@ function compile() {
     ),
     /** A line with only a weekday and its date, which heads the lines under it. */
     dateHeading: new RegExp(
-      String.raw`^(?<weekday>${WEEKDAY}),? (?:(?<month>\d{1,2})/(?<day>\d{1,2})/(?<year>\d{4}|\d{2})|(?<named>${calendarDay})):?$`,
+      String.raw`^(?<weekday>${WEEKDAY}),? (?:(?<month>\d{1,2})/(?<day>\d{1,2})/(?<year>\d{4}|\d{2})|(?<named>${calendarDay})(?:, (?<holiday>${FIXED_HOLIDAY}|day before christmas))?):?$`,
       "iu",
     ),
     /** A line that heads the times of one holiday, as in "Christmas Eve Schedule - December 24". */
@@ -635,7 +637,7 @@ function isSeparateService(sentence: string, { alertInterpretation }: Agency): b
   return (
     !!names &&
     new RegExp(
-      `^(?:(?:the )?(?:${names}) will (?:run|operate) (?:as usual|on an? (?:${WEEKDAY}|weekend|holiday|regular) schedule(?: from [\\d: apmnoon.\u2013-]+)?)|there will be no service for (?:the )?(?:${names}) on (?:(?!\\b(?:and|or)\\b)[^.!;])+)[.!]?$`,
+      `^(?:(?:the )?(?:${names}) will (?:run|operate) (?:as usual|on an? (?:${WEEKDAY}|weekend|holiday|regular) schedule(?: from [\\d: apmnoon.\u2013-]+)?)|there will be no service for (?:the )?(?:${names}) on (?:(?!\\b(?:and|or)\\b)[^.!;])+|(?:on (?:${WEEKDAY}, )?${MONTH} \\d{1,2}(?:, \\d{4})?,? )?(?:there will be )?no (?:${names}) services?(?: on (?:${WEEKDAY}, )?${MONTH} \\d{1,2}(?:, \\d{4})?)?)[.!]?$`,
       "iu",
     ).test(sentence)
   );
@@ -829,7 +831,13 @@ function headedDay(line: string): string | undefined {
   const schedule = compiled!.scheduleHeading.exec(line)?.groups;
   if (schedule)
     return isHolidaysOwn(schedule.named!, schedule.holiday!) ? schedule.named : undefined;
-  const { weekday, month, day, year, named } = compiled!.dateHeading.exec(line)?.groups ?? {};
+  const { weekday, month, day, year, named, holiday } =
+    compiled!.dateHeading.exec(line)?.groups ?? {};
+  if (
+    holiday &&
+    !isHolidaysOwn(named!, holiday.replace(/^day before christmas$/iu, "christmas eve"))
+  )
+    return undefined;
   if (!weekday || named) return weekday && `${weekday}, ${named}`;
   const dayOf = (monthOfYear: number, date: number) => {
     const at = new Date(Date.UTC((Number(year) % 100) + 2000, monthOfYear - 1, date));
@@ -886,10 +894,18 @@ function withoutDateHeadings(text: string, reference: number): string {
       lines.push(line);
       continue;
     }
+    if (/^\[[^\]]*\]\([^)]*\)$/u.test(bare)) {
+      lines.push(line);
+      continue;
+    }
     // The heading has given its date to the line under it.
     if (isHeading) lines.pop();
     isHeading = false;
-    lines.push(...sentencesOf(line).map((sentence) => onDay(day!, sentence)));
+    lines.push(
+      ...sentencesOf(line.replace(/^\s*[-\u2013\u2022*] /u, "")).map((sentence) =>
+        isBesideService(sentence) ? sentence : onDay(day!, sentence),
+      ),
+    );
   }
   return lines.join("\n");
 }
@@ -1062,7 +1078,10 @@ function sentenceClosures(
   };
   // A title that says more than the text is read as another sentence.
   const title = plain(withoutEmoji(alert.title).replace(/ ?\/ ?alerta de servicio\b/iu, ""));
-  const calendar = closingCalendar(title, text) ?? holidayClosures(title, text, agency, now);
+  const calendar =
+    closingCalendar(title, text) ??
+    holidayClosures(title, text, agency, now) ??
+    closureCards(withoutOwnName(title, agency), text);
   const scheduled = compiled!.holidaySchedules.exec(title)?.groups?.subject;
   const unnamedTitle = withoutClosureNames(title, agency);
   const isTitleRead =
@@ -1101,7 +1120,12 @@ function sentenceClosures(
                               withLinksApart(
                                 withoutRouteCaption(
                                   withoutGreeting(
-                                    calendar ?? withoutSpanishCopy(withoutEmoji(text)),
+                                    calendar ??
+                                      withDatedWeekdays(
+                                        withoutSpanishCopy(withoutEmoji(text)),
+                                        now,
+                                        agency.jurisdiction?.country,
+                                      ),
                                     agency,
                                   ),
                                   agency,

@@ -749,6 +749,21 @@ describe("closed days, however they are written", () => {
       "FAT is now hiring drivers.\nChristmas Eve Schedule - December 24, 2026\nBlue Line 4:00 p.m.\nNote: the 2:30 p.m. departure will NOT operate.\nNo Service on Christmas Day, December 25, 2026",
       ["2026-12-25"],
     ],
+    [
+      "a list over New Year with the year on its last day",
+      "No service on December 25, 26 and January 1 and 2, 2027.",
+      ["2026-12-25", "2026-12-26", "2027-01-01", "2027-01-02"],
+    ],
+    [
+      "the weekdays after a holiday",
+      "Due to the holiday, the buses will stop running at 1:15 on Christmas Eve and we will be closed both Friday and Saturday. Have a Happy and safe Holiday.",
+      ["2026-12-25", "2026-12-26"],
+    ],
+    [
+      "bullets under each day, beside a separate service",
+      "Fictional Area Transit, operated by the City of Harbor, announces their Christmas and New Year's holiday schedule. The schedule is as follows:\nThursday, December 24, 2026, Day Before Christmas\n- No FAT services\n- No RIDE services\nFriday, January 1, 2027\n- No FAT services\n- No RIDE services\nThe Transit Office will be closed December 24 and January 1, so passes will not be available for purchase. Regular office hours will resume on the following Monday at 8:00 a.m.\nMore information on Fictional Area Transit Service is available at 555-0100.\n[example.com](https://example.com/)",
+      ["2026-12-24", "2027-01-01"],
+    ],
   ])("closes only the days stated by %s", (_, text, days) => {
     expect(closed(text)).toEqual(days);
   });
@@ -763,6 +778,22 @@ describe("closed days, however they are written", () => {
     ]);
   });
 
+  const cards =
+    "Thursday, December 24th, 2026\nChristmas Eve Day\nFriday, December 25th, 2026\nChristmas Day";
+
+  it("reads dates over their names under a heading of holiday closures", () => {
+    expect(closed(cards, "2026 Remaining Holiday Closures")).toEqual(["2026-12-24", "2026-12-25"]);
+  });
+
+  it.each([
+    ["Holiday Office Closures", cards],
+    ["2027 Holiday Closures", cards],
+    ["2026 Holiday Closures", cards.replace("Friday", "Saturday")],
+    ["2026 Holiday Closures", cards.replace("Christmas Eve Day", "Limited service")],
+  ])("closes nothing for %s over other rows", (title, text) => {
+    expect(closed(text, title)).toEqual([]);
+  });
+
   it.each([
     "FAT will be closed (no Airporter services) on Friday, Dec. 25, 2026, Christmas Day.",
     "FAT will be closed on Friday, Dec. 25, 2026, New Year's Day.",
@@ -772,6 +803,9 @@ describe("closed days, however they are written", () => {
     "Regular schedule will run through Friday, 01/08/2027. FAT will be closed 12/25/2026.",
     "Affected Routes:\n9\nThere is no service on 12/25/2026.",
     "Dec. 25: No RIDE service.",
+    "Buses will stop running at 1:15 on Christmas Eve and we will be closed both Saturday and Sunday.",
+    "Buses will stop running at 1:15 on Christmas Eve and our office will be closed both Friday and Saturday.",
+    "Thursday, December 24, 2026, Christmas Day\n- No FAT services",
     "No Bus Service: Christmas Day (12/26) & New Years Day (1/1/27).",
     "If snow falls, FAT will not run on these holidays: Good Friday, Memorial Day, Christmas Day",
     "Christmas Eve Schedule - December 23, 2026\nNote: the 2:30 p.m. departure will NOT operate.\nNo Service on Christmas Day, December 25, 2026",
