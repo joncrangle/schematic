@@ -692,6 +692,8 @@ import beaverCountyTransitManifestRaw from "./us/pa/beaver-county-transit/manife
 import beaverCountyTransitSchematicRaw from "./us/pa/beaver-county-transit/schematic.json";
 import scrtdManifestRaw from "./us/nm/scrtd/manifest.json";
 import scrtdSchematicRaw from "./us/nm/scrtd/schematic.json";
+import baywayManifestRaw from "./us/fl/bayway/manifest.json";
+import baywaySchematicRaw from "./us/fl/bayway/schematic.json";
 import parkCityTransitManifestRaw from "./us/ut/park-city-transit/manifest.json";
 import parkCityTransitSchematicRaw from "./us/ut/park-city-transit/schematic.json";
 import rockRegionMetroManifestRaw from "./us/ar/rock-region-metro/manifest.json";
@@ -1249,4 +1251,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(bisManTransitManifestRaw, bisManTransitSchematicRaw),
   lazyDefinition(iuCampusBusManifestRaw, iuCampusBusSchematicRaw),
   lazyDefinition(watertownCitibusManifestRaw, watertownCitibusSchematicRaw),
+  lazyDefinition(baywayManifestRaw, baywaySchematicRaw),
 ];
