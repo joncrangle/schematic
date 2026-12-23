@@ -11,6 +11,7 @@ import type {
 } from "~/agencies/types";
 import { ServerAgencySnapshotSchema } from "~/domain/serverSnapshotSchema";
 import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
+import { manifestClosures } from "~/domain/alerts/manifestClosures";
 import { stableAlertFallbackId } from "~/domain/alerts/stableAlertId";
 import { foldTripStopCopies } from "~/domain/alerts/tripStopCopies";
 import { normalizedNoticeText } from "~/domain/alerts/noticeText";
@@ -166,7 +167,14 @@ export function fetchAgencyAlerts(
     const successful = results.flatMap((result) =>
       result.status === "fulfilled" ? [result.value] : [],
     );
-    if (successful.length === 0) {
+    const isUnread = successful.length === 0;
+    const recordedClosures = manifestClosures(
+      options.manifest?.alertInterpretation?.statedClosures,
+      options.timeZone,
+      options.now(),
+    );
+    // A closure the manifest records still shows when no source loads.
+    if (isUnread && recordedClosures.length === 0) {
       const failure = results.find((result) => result.status === "rejected");
       return yield* Effect.fail(
         failure?.reason ??
@@ -366,6 +374,7 @@ export function fetchAgencyAlerts(
       partlyRead.length > 0;
     // An outage proves no absence unless the failed source says the others still do.
     const absenceProvable =
+      !isUnread &&
       !droppedEntities &&
       emptyGaps.length === 0 &&
       supplements.every(
@@ -388,17 +397,23 @@ export function fetchAgencyAlerts(
         .getSourceAgencyScope()
         .pipe(Effect.catch(() => Effect.succeed(undefined)));
     }
-    const snapshot = interpretSnapshot(combined, {
-      agencyId: options.agencyId,
-      now,
-      knownStopIds: staticScope?.stopIds,
-      manifest: options.manifest,
-      locale,
-      stationIndex: options.stationIndex,
-      schematic: options.schematic,
-      // Riders see failed and incomplete reads alike: advisories may be missing.
-      feedIsStale: readFailed || readIncomplete,
-    });
+    const interpreted = interpretSnapshot(
+      // Without a read there is no receipt time, which would hide the alerts as unavailable.
+      isUnread ? { ...combined, header: { ...combined.header, timestamp: now } } : combined,
+      {
+        agencyId: options.agencyId,
+        now,
+        timeZone: options.timeZone,
+        knownStopIds: staticScope?.stopIds,
+        manifest: options.manifest,
+        locale,
+        stationIndex: options.stationIndex,
+        schematic: options.schematic,
+        // Riders see failed and incomplete reads alike: advisories may be missing.
+        feedIsStale: isUnread || readFailed || readIncomplete,
+      },
+    );
+    const snapshot = isUnread ? { ...interpreted, sourceUpdatedAt: undefined } : interpreted;
     const keptOnly = successful.every((feed) => feed.keptOnly) || undefined;
     return yield* validateAgencySnapshot(
       options,
