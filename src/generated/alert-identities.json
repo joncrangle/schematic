@@ -3219,6 +3219,14 @@
       },
       "tripBuckets": 1
     },
+    "pierce-transit": {
+      "sourceHash": "ffc9022ac97a3fa5dbefba062b7dbfca1494c7a9a97343fb1a05bb2b48393170",
+      "generation": "e9af2261b055041ebffc2ee027d1c1ef149d6f9d99f15d2cf19f9e298e40cb18",
+      "scope": {
+        "hash": "4e6039db99b2af613bae6df7fd1fc8bfc554e09db271ad2270e8c2484ef08185",
+        "bytes": 28914
+      }
+    },
     "pigeon-forge-mass-transit": {
       "sourceHash": "57ea7830fffc8003eabc631dddb24e0f56158b44f4cb1ceb31c4287ffbf4c0cb",
       "generation": "0a33cd74f42c99897d10984bfad5cfeae023068a3f17b118dc0e4a1bc32734bf",

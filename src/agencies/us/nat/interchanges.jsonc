@@ -2636,6 +2636,65 @@
     ]
   },
   {
+    "id": "amtrak-flixbus-us-pierce-transit-st-express-tacoma",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Tacoma",
+        "feedStopIds": [
+          "TAC"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Tacoma (G St & Puyallup Ave)",
+        "feedStopIds": [
+          "a7137a16-4794-48ce-84b9-0b4bd47dd62b"
+        ]
+      },
+      {
+        "agencyId": "pierce-transit",
+        "stationName": "Tacoma Dome Station",
+        "stationId": "tacoma-dome",
+        "feedStopIds": [
+          "1515",
+          "1820",
+          "1821",
+          "1822",
+          "1920",
+          "2271",
+          "2456",
+          "808"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Tacoma Dome Station",
+        "stationId": "tacoma-dome",
+        "feedStopIds": [
+          "pierce:1274",
+          "pierce:1515",
+          "pierce:1701",
+          "pierce:1819",
+          "pierce:1821",
+          "pierce:1920",
+          "pierce:195"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "st-express": {
+        "dx": 94,
+        "dy": 28
+      },
+      "pierce-transit": {
+        "dx": 79,
+        "dy": -36,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
     "id": "amtrak-flixbus-us-pittsfieldamtrak",
     "endpoints": [
       {
@@ -4797,38 +4856,6 @@
           "197090",
           "197091",
           "197092"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-st-express-tacoma",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Tacoma",
-        "feedStopIds": [
-          "TAC"
-        ]
-      },
-      {
-        "agencyId": "st-express",
-        "stationName": "Tacoma Dome Station",
-        "stationId": "tacoma-dome",
-        "feedStopIds": [
-          "pierce:1515",
-          "pierce:1701",
-          "pierce:1819",
-          "pierce:1821",
-          "pierce:1920",
-          "pierce:195"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Tacoma (G St & Puyallup Ave)",
-        "feedStopIds": [
-          "a7137a16-4794-48ce-84b9-0b4bd47dd62b"
         ]
       }
     ]
