@@ -1,0 +1,772 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "100",
+      "name": "100 Bakersfield - Lancaster",
+      "color": "#C97918",
+      "points": [
+        {
+          "x": 700,
+          "y": 480
+        },
+        {
+          "x": 980,
+          "y": 480
+        },
+        {
+          "x": 1220,
+          "y": 720
+        },
+        {
+          "x": 1220,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "110",
+      "name": "110 Delano - Bakersfield",
+      "color": "#1FA345",
+      "points": [
+        {
+          "x": 820,
+          "y": 360
+        },
+        {
+          "x": 720,
+          "y": 360
+        },
+        {
+          "x": 600,
+          "y": 480
+        },
+        {
+          "x": 600,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "120",
+      "name": "120 Taft - Bakersfield",
+      "color": "#B98600",
+      "points": [
+        {
+          "x": 600,
+          "y": 480
+        },
+        {
+          "x": 460,
+          "y": 480
+        },
+        {
+          "x": 260,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "130",
+      "name": "130 Frazier Park - Bakersfield",
+      "color": "#25639E",
+      "points": [
+        {
+          "x": 600,
+          "y": 480
+        },
+        {
+          "x": 600,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "140",
+      "name": "140 Lamont - Bakersfield North",
+      "color": "#570961",
+      "points": [
+        {
+          "x": 600,
+          "y": 480
+        },
+        {
+          "x": 660,
+          "y": 540
+        },
+        {
+          "x": 760,
+          "y": 540
+        },
+        {
+          "x": 820,
+          "y": 480
+        },
+        {
+          "x": 820,
+          "y": 660
+        },
+        {
+          "x": 860,
+          "y": 700
+        },
+        {
+          "x": 960,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "145",
+      "name": "145 Lamont - Bakersfield South",
+      "color": "#F15B49",
+      "points": [
+        {
+          "x": 600,
+          "y": 480
+        },
+        {
+          "x": 600,
+          "y": 580
+        },
+        {
+          "x": 720,
+          "y": 700
+        },
+        {
+          "x": 960,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "150",
+      "name": "150 Lake Isabella - Bakersfield",
+      "color": "#ED1846",
+      "points": [
+        {
+          "x": 700,
+          "y": 480
+        },
+        {
+          "x": 820,
+          "y": 360
+        },
+        {
+          "x": 1000,
+          "y": 180
+        },
+        {
+          "x": 1060,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "250",
+      "name": "250 California City - Lancaster",
+      "color": "#00529C",
+      "points": [
+        {
+          "x": 1220,
+          "y": 900
+        },
+        {
+          "x": 1280,
+          "y": 840
+        },
+        {
+          "x": 1280,
+          "y": 720
+        },
+        {
+          "x": 1360,
+          "y": 640
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown-transit-center",
+      "name": "Downtown Transit Center",
+      "x": 600,
+      "y": 480,
+      "lines": ["110", "120", "130", "140", "145"],
+      "label": {
+        "x": 578,
+        "y": 420,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bakersfield-amtrak",
+      "name": "Bakersfield Amtrak",
+      "x": 700,
+      "y": 480,
+      "lines": ["100", "150"],
+      "label": {
+        "x": 712,
+        "y": 512,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bakersfield-college",
+      "name": "Bakersfield College",
+      "x": 820,
+      "y": 360,
+      "lines": ["110", "150"],
+      "label": {
+        "x": 848,
+        "y": 368,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kern-medical",
+      "name": "Kern Medical",
+      "x": 820,
+      "y": 480,
+      "lines": ["100", "140"],
+      "label": {
+        "x": 844,
+        "y": 452,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mcfarland",
+      "name": "McFarland",
+      "x": 600,
+      "y": 240,
+      "lines": ["110"],
+      "label": {
+        "x": 574,
+        "y": 248,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "delano",
+      "name": "Delano",
+      "x": 600,
+      "y": 120,
+      "lines": ["110"],
+      "terminal": true,
+      "label": {
+        "x": 574,
+        "y": 128,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lake-isabella",
+      "name": "Lake Isabella",
+      "x": 1060,
+      "y": 180,
+      "lines": ["150"],
+      "terminal": true,
+      "label": {
+        "x": 1086,
+        "y": 188,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "stockdale-buena-vista",
+      "name": "Stockdale & Buena Vista",
+      "x": 460,
+      "y": 480,
+      "lines": ["120"],
+      "label": {
+        "x": 460,
+        "y": 450,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "taft",
+      "name": "Taft Transit Center",
+      "x": 260,
+      "y": 680,
+      "lines": ["120"],
+      "terminal": true,
+      "label": {
+        "x": 260,
+        "y": 718,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "valley-plaza",
+      "name": "Valley Plaza",
+      "x": 600,
+      "y": 580,
+      "lines": ["130", "145"],
+      "label": {
+        "x": 574,
+        "y": 588,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mckee-park-ride",
+      "name": "McKee Rd Park & Ride",
+      "x": 600,
+      "y": 680,
+      "lines": ["130"],
+      "label": {
+        "x": 574,
+        "y": 688,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "tejon-outlets",
+      "name": "Tejon Outlets",
+      "x": 600,
+      "y": 780,
+      "lines": ["130"],
+      "label": {
+        "x": 574,
+        "y": 788,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "frazier-park",
+      "name": "Frazier Park Flying J",
+      "x": 600,
+      "y": 900,
+      "lines": ["130"],
+      "terminal": true,
+      "label": {
+        "x": 574,
+        "y": 908,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lamont",
+      "name": "Lamont",
+      "x": 860,
+      "y": 700,
+      "lines": ["140", "145"],
+      "label": {
+        "x": 860,
+        "y": 734,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "arvin",
+      "name": "Arvin",
+      "x": 960,
+      "y": 700,
+      "lines": ["140", "145"],
+      "terminal": true,
+      "label": {
+        "x": 960,
+        "y": 670,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tehachapi",
+      "name": "Tehachapi Park & Ride",
+      "x": 1100,
+      "y": 600,
+      "lines": ["100"],
+      "label": {
+        "x": 1126,
+        "y": 590,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mojave",
+      "name": "Mojave",
+      "x": 1220,
+      "y": 760,
+      "lines": ["100"],
+      "label": {
+        "x": 1196,
+        "y": 768,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lancaster",
+      "name": "Lancaster",
+      "x": 1220,
+      "y": 900,
+      "lines": ["100", "250"],
+      "terminal": true,
+      "label": {
+        "x": 1194,
+        "y": 908,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mojave-hwy-14",
+      "name": "Mojave Hwy 14",
+      "x": 1280,
+      "y": 760,
+      "lines": ["250"],
+      "label": {
+        "x": 1306,
+        "y": 768,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "california-city",
+      "name": "California City",
+      "x": 1360,
+      "y": 640,
+      "lines": ["250"],
+      "terminal": true,
+      "label": {
+        "x": 1360,
+        "y": 610,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "100": ["bakersfield-amtrak", "kern-medical", "tehachapi", "mojave", "lancaster"],
+    "110": ["bakersfield-college", "downtown-transit-center", "mcfarland", "delano"],
+    "120": ["downtown-transit-center", "stockdale-buena-vista", "taft"],
+    "130": [
+      "downtown-transit-center",
+      "valley-plaza",
+      "mckee-park-ride",
+      "tejon-outlets",
+      "frazier-park"
+    ],
+    "140": ["downtown-transit-center", "kern-medical", "lamont", "arvin"],
+    "145": ["downtown-transit-center", "valley-plaza", "lamont", "arvin"],
+    "150": ["bakersfield-amtrak", "bakersfield-college", "lake-isabella"],
+    "250": ["lancaster", "mojave-hwy-14", "california-city"]
+  },
+  "stationAliases": {
+    "id:11876089": "downtown-transit-center",
+    "id:11879493": "bakersfield-amtrak",
+    "id:11876088": "bakersfield-college",
+    "id:11880502": "kern-medical",
+    "id:11880503": "kern-medical",
+    "id:11876095": "mcfarland",
+    "id:11876100": "delano",
+    "id:11895509": "lake-isabella",
+    "id:11879489": "stockdale-buena-vista",
+    "id:11879837": "stockdale-buena-vista",
+    "id:11879486": "taft",
+    "id:11878094": "valley-plaza",
+    "id:11882148": "mckee-park-ride",
+    "id:11882146": "tejon-outlets",
+    "id:11882139": "frazier-park",
+    "id:11882141": "frazier-park",
+    "id:11880484": "lamont",
+    "id:11880915": "lamont",
+    "id:11897564": "lamont",
+    "id:11880474": "arvin",
+    "id:11885161": "tehachapi",
+    "id:11888360": "tehachapi",
+    "id:11885163": "mojave",
+    "id:11885167": "lancaster",
+    "id:11885168": "lancaster",
+    "id:11893942": "mojave-hwy-14",
+    "id:11893946": "california-city"
+  },
+  "badges": [
+    {
+      "line": "100",
+      "num": "100",
+      "x": 960,
+      "y": 446,
+      "color": "#C97918",
+      "textColor": "#000000"
+    },
+    {
+      "line": "110",
+      "num": "110",
+      "x": 634,
+      "y": 190,
+      "color": "#1FA345",
+      "textColor": "#000000"
+    },
+    {
+      "line": "120",
+      "num": "120",
+      "x": 330,
+      "y": 570,
+      "color": "#B98600",
+      "textColor": "#000000"
+    },
+    {
+      "line": "130",
+      "num": "130",
+      "x": 634,
+      "y": 840,
+      "color": "#25639E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "140",
+      "num": "140",
+      "x": 786,
+      "y": 620,
+      "color": "#570961",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "145",
+      "num": "145",
+      "x": 690,
+      "y": 734,
+      "color": "#F15B49",
+      "textColor": "#000000"
+    },
+    {
+      "line": "150",
+      "num": "150",
+      "x": 950,
+      "y": 270,
+      "color": "#ED1846",
+      "textColor": "#000000"
+    },
+    {
+      "line": "250",
+      "num": "250",
+      "x": 1314,
+      "y": 820,
+      "color": "#00529C",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 140,
+      "maxX": 1500,
+      "minY": 60,
+      "maxY": 960
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -119.4605,
+    "refLonEast": -117.959,
+    "refXWest": 260,
+    "refXEast": 1360,
+    "refLatNorth": 35.768,
+    "refLatSouth": 34.696,
+    "refYNorth": 120,
+    "refYSouth": 900
+  },
+  "stationIndex": [
+    {
+      "id": "11880474",
+      "schematicId": "arvin",
+      "name": "Arvin",
+      "lat": 35.209682,
+      "lon": -118.831023,
+      "lines": ["140", "145"],
+      "platformIds": ["11880474"],
+      "departureRouteIds": ["7018", "7024"]
+    },
+    {
+      "id": "11879493",
+      "schematicId": "bakersfield-amtrak",
+      "name": "Bakersfield Amtrak",
+      "lat": 35.372267,
+      "lon": -119.008241,
+      "lines": ["100", "150"],
+      "platformIds": ["11879493"],
+      "departureRouteIds": ["7017", "7019", "7020", "7026"]
+    },
+    {
+      "id": "11876088",
+      "schematicId": "bakersfield-college",
+      "name": "Bakersfield College",
+      "lat": 35.410703,
+      "lon": -118.973816,
+      "lines": ["110", "150"],
+      "platformIds": ["11876088"],
+      "departureRouteIds": ["7016", "7018", "7020", "7026"]
+    },
+    {
+      "id": "11893946",
+      "schematicId": "california-city",
+      "name": "California City",
+      "lat": 35.125828,
+      "lon": -117.958986,
+      "lines": ["250"],
+      "platformIds": ["11893946"],
+      "departureRouteIds": ["7021", "7025"]
+    },
+    {
+      "id": "11876100",
+      "schematicId": "delano",
+      "name": "Delano",
+      "lat": 35.76805,
+      "lon": -119.251404,
+      "lines": ["110"],
+      "platformIds": ["11876100"],
+      "departureRouteIds": ["7016"]
+    },
+    {
+      "id": "11876089",
+      "schematicId": "downtown-transit-center",
+      "name": "Downtown Transit Center",
+      "lat": 35.378764,
+      "lon": -119.01924,
+      "lines": ["110", "120", "130", "140", "145"],
+      "platformIds": ["11876089"],
+      "departureRouteIds": ["7016", "7017", "7018", "7019", "7020", "7024", "7026"]
+    },
+    {
+      "id": "frazier-park",
+      "schematicId": "frazier-park",
+      "name": "Frazier Park Flying J",
+      "lat": 34.817332,
+      "lon": -118.885571,
+      "lines": ["130"],
+      "platformIds": ["11882139", "11882141"],
+      "departureRouteIds": ["7019"]
+    },
+    {
+      "id": "kern-medical",
+      "schematicId": "kern-medical",
+      "name": "Kern Medical",
+      "lat": 35.381542,
+      "lon": -118.969547,
+      "lines": ["100", "140"],
+      "platformIds": ["11880502", "11880503"],
+      "departureRouteIds": ["7018", "7020", "7026"]
+    },
+    {
+      "id": "11895509",
+      "schematicId": "lake-isabella",
+      "name": "Lake Isabella",
+      "lat": 35.628226,
+      "lon": -118.474377,
+      "lines": ["150"],
+      "platformIds": ["11895509"],
+      "departureRouteIds": ["7022", "7026", "7027"]
+    },
+    {
+      "id": "lamont",
+      "schematicId": "lamont",
+      "name": "Lamont",
+      "lat": 35.267208,
+      "lon": -118.914222,
+      "lines": ["140", "145"],
+      "platformIds": ["11880484", "11880915", "11897564"],
+      "departureRouteIds": ["7018", "7024"]
+    },
+    {
+      "id": "lancaster",
+      "schematicId": "lancaster",
+      "name": "Lancaster",
+      "lat": 34.696176,
+      "lon": -118.136466,
+      "lines": ["100", "250"],
+      "platformIds": ["11885167", "11885168"],
+      "departureRouteIds": ["7020", "7021"]
+    },
+    {
+      "id": "11876095",
+      "schematicId": "mcfarland",
+      "name": "McFarland",
+      "lat": 35.674337,
+      "lon": -119.228679,
+      "lines": ["110"],
+      "platformIds": ["11876095"],
+      "departureRouteIds": ["7016"]
+    },
+    {
+      "id": "11882148",
+      "schematicId": "mckee-park-ride",
+      "name": "McKee Rd Park & Ride",
+      "lat": 35.274006,
+      "lon": -119.022453,
+      "lines": ["130"],
+      "platformIds": ["11882148"],
+      "departureRouteIds": ["7019", "7024"]
+    },
+    {
+      "id": "11885163",
+      "schematicId": "mojave",
+      "name": "Mojave",
+      "lat": 35.05256,
+      "lon": -118.172865,
+      "lines": ["100"],
+      "platformIds": ["11885163"],
+      "departureRouteIds": ["7020", "7021", "7023", "7025"]
+    },
+    {
+      "id": "11893942",
+      "schematicId": "mojave-hwy-14",
+      "name": "Mojave Hwy 14",
+      "lat": 35.067252,
+      "lon": -118.174462,
+      "lines": ["250"],
+      "platformIds": ["11893942"],
+      "departureRouteIds": ["7021", "7023"]
+    },
+    {
+      "id": "stockdale-buena-vista",
+      "schematicId": "stockdale-buena-vista",
+      "name": "Stockdale & Buena Vista",
+      "lat": 35.348581,
+      "lon": -119.126325,
+      "lines": ["120"],
+      "platformIds": ["11879489", "11879837"],
+      "departureRouteIds": ["7017"]
+    },
+    {
+      "id": "11879486",
+      "schematicId": "taft",
+      "name": "Taft Transit Center",
+      "lat": 35.139201,
+      "lon": -119.460462,
+      "lines": ["120"],
+      "platformIds": ["11879486"],
+      "departureRouteIds": ["7017"]
+    },
+    {
+      "id": "tehachapi",
+      "schematicId": "tehachapi",
+      "name": "Tehachapi Park & Ride",
+      "lat": 35.132528,
+      "lon": -118.451294,
+      "lines": ["100"],
+      "platformIds": ["11885161", "11888360"],
+      "departureRouteIds": ["7020"]
+    },
+    {
+      "id": "11882146",
+      "schematicId": "tejon-outlets",
+      "name": "Tejon Outlets",
+      "lat": 34.985972,
+      "lon": -118.94151,
+      "lines": ["130"],
+      "platformIds": ["11882146"],
+      "departureRouteIds": ["7019"]
+    },
+    {
+      "id": "11878094",
+      "schematicId": "valley-plaza",
+      "name": "Valley Plaza",
+      "lat": 35.335216,
+      "lon": -119.038843,
+      "lines": ["130", "145"],
+      "platformIds": ["11878094"],
+      "departureRouteIds": ["7016", "7019", "7024"]
+    }
+  ]
+}

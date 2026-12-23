@@ -2137,6 +2137,217 @@
     ]
   },
   {
+    "id": "golden-empire-transit-kern-transit-bakersfieldcollege",
+    "endpoints": [
+      {
+        "agencyId": "golden-empire-transit",
+        "stationName": "Bakersfield College",
+        "stationId": "bakersfield-college"
+      },
+      {
+        "agencyId": "kern-transit",
+        "stationName": "Bakersfield College",
+        "stationId": "bakersfield-college"
+      }
+    ],
+    "badgeOffsets": {
+      "golden-empire-transit": {
+        "dx": 0,
+        "dy": -44
+      },
+      "kern-transit": {
+        "dx": -51.65,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "golden-empire-transit-kern-transit-californiabusinessctr",
+    "endpoints": [
+      {
+        "agencyId": "golden-empire-transit",
+        "stationName": "California & Business Ctr",
+        "stationId": "california-business-center"
+      },
+      {
+        "agencyId": "kern-transit",
+        "stationName": "Stockdale Hwy. at New Stine Rd. (7/11)",
+        "feedStopIds": [
+          "11879491",
+          "11879836"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "golden-empire-transit-kern-transit-csub",
+    "endpoints": [
+      {
+        "agencyId": "golden-empire-transit",
+        "stationName": "CSUB",
+        "stationId": "csub"
+      },
+      {
+        "agencyId": "kern-transit",
+        "stationName": "Cal State University Bakersfield/Transit Center",
+        "feedStopIds": [
+          "11879490"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "golden-empire-transit-kern-transit-downtowntransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "golden-empire-transit",
+        "stationName": "Downtown Transit Center",
+        "stationId": "downtown-transit-center",
+        "feedStopIds": [
+          "1113",
+          "1114",
+          "1115",
+          "1116"
+        ]
+      },
+      {
+        "agencyId": "kern-transit",
+        "stationName": "Downtown Transit Center",
+        "stationId": "downtown-transit-center"
+      }
+    ],
+    "badgeOffsets": {
+      "golden-empire-transit": {
+        "dx": -90.3,
+        "dy": -28
+      },
+      "kern-transit": {
+        "dx": -55.65,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "golden-empire-transit-kern-transit-kernmedical",
+    "endpoints": [
+      {
+        "agencyId": "golden-empire-transit",
+        "stationName": "Kern Medical",
+        "stationId": "kern-medical",
+        "feedStopIds": [
+          "928",
+          "974"
+        ]
+      },
+      {
+        "agencyId": "kern-transit",
+        "stationName": "Kern Medical",
+        "stationId": "kern-medical",
+        "feedStopIds": [
+          "11880502",
+          "11880503",
+          "11880504"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "kern-transit": {
+        "dx": 51.65,
+        "dy": 28
+      },
+      "golden-empire-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "golden-empire-transit-kern-transit-mtvernoncolumbus",
+    "endpoints": [
+      {
+        "agencyId": "golden-empire-transit",
+        "stationName": "Mt Vernon & Columbus",
+        "stationId": "mount-vernon-columbus"
+      },
+      {
+        "agencyId": "kern-transit",
+        "stationName": "Mt. Vernon at Columbus Ave.",
+        "feedStopIds": [
+          "11880500"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "golden-empire-transit-kern-transit-southwesttransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "golden-empire-transit",
+        "stationName": "Southwest Transit Center",
+        "stationId": "southwest-transit-center",
+        "feedStopIds": [
+          "1003",
+          "1067",
+          "1169"
+        ]
+      },
+      {
+        "agencyId": "kern-transit",
+        "stationName": "Valley Plaza",
+        "stationId": "valley-plaza"
+      }
+    ],
+    "badgeOffsets": {
+      "golden-empire-transit": {
+        "dx": -86.3,
+        "dy": 28
+      },
+      "kern-transit": {
+        "dx": -51.65,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "golden-empire-transit-kern-transit-stockdalebuenavista",
+    "endpoints": [
+      {
+        "agencyId": "golden-empire-transit",
+        "stationName": "Stockdale & Buena Vista",
+        "feedStopIds": [
+          "622",
+          "623"
+        ]
+      },
+      {
+        "agencyId": "kern-transit",
+        "stationName": "Stockdale & Buena Vista",
+        "stationId": "stockdale-buena-vista",
+        "feedStopIds": [
+          "11879489",
+          "11879837"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "golden-empire-transit-kern-transit-walmartpanama",
+    "endpoints": [
+      {
+        "agencyId": "golden-empire-transit",
+        "stationName": "Walmart Panama",
+        "stationId": "walmart-panama"
+      },
+      {
+        "agencyId": "kern-transit",
+        "stationName": "Wal-Mart/Panama Ln.",
+        "feedStopIds": [
+          "11882149"
+        ]
+      }
+    ]
+  },
+  {
     "id": "ladot-montebello-bus-lines-artsdistrict",
     "endpoints": [
       {
