@@ -484,6 +484,8 @@ import valleyExpressManifestRaw from "./us/ca/valley-express/manifest.json";
 import valleyExpressSchematicRaw from "./us/ca/valley-express/schematic.json";
 import kananShuttleManifestRaw from "./us/ca/kanan-shuttle/manifest.json";
 import kananShuttleSchematicRaw from "./us/ca/kanan-shuttle/schematic.json";
+import ojaiTrolleyManifestRaw from "./us/ca/ojai-trolley/manifest.json";
+import ojaiTrolleySchematicRaw from "./us/ca/ojai-trolley/schematic.json";
 import highPointTransitManifestRaw from "./us/nc/high-point-transit/manifest.json";
 import highPointTransitSchematicRaw from "./us/nc/high-point-transit/schematic.json";
 import greensboroTransitManifestRaw from "./us/nc/greensboro-transit/manifest.json";
@@ -596,8 +598,6 @@ import citiesAreaTransitManifestRaw from "./us/nd/cities-area-transit/manifest.j
 import citiesAreaTransitSchematicRaw from "./us/nd/cities-area-transit/schematic.json";
 import billingsMetManifestRaw from "./us/mt/billings-met/manifest.json";
 import billingsMetSchematicRaw from "./us/mt/billings-met/schematic.json";
-import mountainLineMissoulaManifestRaw from "./us/mt/mountain-line-missoula/manifest.json";
-import mountainLineMissoulaSchematicRaw from "./us/mt/mountain-line-missoula/schematic.json";
 import philomathConnectionManifestRaw from "./us/or/philomath-connection/manifest.json";
 import philomathConnectionSchematicRaw from "./us/or/philomath-connection/schematic.json";
 import lincolnCountyTransitManifestRaw from "./us/or/lincoln-county-transit/manifest.json";
@@ -680,6 +680,8 @@ import davenportCitibusManifestRaw from "./us/ia/davenport-citibus/manifest.json
 import davenportCitibusSchematicRaw from "./us/ia/davenport-citibus/schematic.json";
 import wausauMetroRideManifestRaw from "./us/wi/wausau-metro-ride/manifest.json";
 import wausauMetroRideSchematicRaw from "./us/wi/wausau-metro-ride/schematic.json";
+import centralTransportationManifestRaw from "./us/wi/central-transportation/manifest.json";
+import centralTransportationSchematicRaw from "./us/wi/central-transportation/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -971,7 +973,6 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(corvallisTransitManifestRaw, corvallisTransitSchematicRaw),
   lazyDefinition(citiesAreaTransitManifestRaw, citiesAreaTransitSchematicRaw),
   lazyDefinition(billingsMetManifestRaw, billingsMetSchematicRaw),
-  lazyDefinition(mountainLineMissoulaManifestRaw, mountainLineMissoulaSchematicRaw),
   lazyDefinition(rftaManifestRaw, rftaSchematicRaw),
   lazyDefinition(philomathConnectionManifestRaw, philomathConnectionSchematicRaw),
   lazyDefinition(yamhillCountyTransitManifestRaw, yamhillCountyTransitSchematicRaw),
@@ -1051,4 +1052,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(altoonaAmtranManifestRaw, altoonaAmtranSchematicRaw),
   lazyDefinition(davenportCitibusManifestRaw, davenportCitibusSchematicRaw),
   lazyDefinition(wausauMetroRideManifestRaw, wausauMetroRideSchematicRaw),
+  lazyDefinition(centralTransportationManifestRaw, centralTransportationSchematicRaw),
 ];
