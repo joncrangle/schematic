@@ -5,11 +5,8 @@
       "lastServiceDate": "20271231"
     },
     "ashcroft": {
-      "pending": {
-        "feedHash": "50fa868c03ff2170cda5d4d03b4e2b5a348445cf4f7bcffca7553a243ba391ce",
-        "effective": "20261223",
-        "estimatedWrites": 4
-      }
+      "feedHash": "036634bdeb91736ad77a564b8078489ca661a497e8fa444db758bdfb2daeca73",
+      "lastServiceDate": "20271231"
     },
     "bart": {
       "feedHash": "420076a726a270cb99b5b93553a54e80317f77e62c9b98a6e6bb491fe6b4f0d5",
