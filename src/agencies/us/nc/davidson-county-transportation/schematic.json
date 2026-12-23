@@ -1,0 +1,576 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 760,
+  "lines": [
+    {
+      "id": "34",
+      "name": "Yellow Route (Saturday)",
+      "color": "#EDED15",
+      "points": [
+        {
+          "x": 1100,
+          "y": 640
+        },
+        {
+          "x": 1140,
+          "y": 600
+        },
+        {
+          "x": 1140,
+          "y": 220
+        },
+        {
+          "x": 1100,
+          "y": 180
+        },
+        {
+          "x": 980,
+          "y": 180
+        },
+        {
+          "x": 860,
+          "y": 300
+        },
+        {
+          "x": 760,
+          "y": 400
+        },
+        {
+          "x": 960,
+          "y": 600
+        },
+        {
+          "x": 1000,
+          "y": 640
+        },
+        {
+          "x": 1100,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "name": "Red Route",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 980,
+          "y": 420
+        },
+        {
+          "x": 1040,
+          "y": 420
+        },
+        {
+          "x": 1100,
+          "y": 480
+        },
+        {
+          "x": 1100,
+          "y": 640
+        },
+        {
+          "x": 1100,
+          "y": 180
+        },
+        {
+          "x": 980,
+          "y": 180
+        },
+        {
+          "x": 860,
+          "y": 300
+        },
+        {
+          "x": 760,
+          "y": 400
+        },
+        {
+          "x": 780,
+          "y": 420
+        },
+        {
+          "x": 980,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "name": "Green Route",
+      "color": "#008000",
+      "points": [
+        {
+          "x": 980,
+          "y": 420
+        },
+        {
+          "x": 900,
+          "y": 420
+        },
+        {
+          "x": 860,
+          "y": 380
+        },
+        {
+          "x": 860,
+          "y": 300
+        },
+        {
+          "x": 620,
+          "y": 300
+        },
+        {
+          "x": 860,
+          "y": 300
+        },
+        {
+          "x": 980,
+          "y": 180
+        },
+        {
+          "x": 1140,
+          "y": 180
+        },
+        {
+          "x": 1180,
+          "y": 220
+        },
+        {
+          "x": 1180,
+          "y": 560
+        },
+        {
+          "x": 1100,
+          "y": 640
+        },
+        {
+          "x": 980,
+          "y": 520
+        },
+        {
+          "x": 980,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "name": "Orange Route",
+      "color": "#FF8000",
+      "points": [
+        {
+          "x": 320,
+          "y": 300
+        },
+        {
+          "x": 620,
+          "y": 300
+        },
+        {
+          "x": 560,
+          "y": 240
+        },
+        {
+          "x": 380,
+          "y": 240
+        },
+        {
+          "x": 320,
+          "y": 300
+        },
+        {
+          "x": 180,
+          "y": 160
+        },
+        {
+          "x": 180,
+          "y": 240
+        },
+        {
+          "x": 240,
+          "y": 300
+        },
+        {
+          "x": 320,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "name": "Blue Route",
+      "color": "#8080FF",
+      "points": [
+        {
+          "x": 320,
+          "y": 300
+        },
+        {
+          "x": 320,
+          "y": 540
+        },
+        {
+          "x": 200,
+          "y": 660
+        },
+        {
+          "x": 120,
+          "y": 660
+        },
+        {
+          "x": 80,
+          "y": 620
+        },
+        {
+          "x": 80,
+          "y": 480
+        },
+        {
+          "x": 260,
+          "y": 300
+        },
+        {
+          "x": 320,
+          "y": 300
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Transportation Center",
+      "x": 320,
+      "y": 300,
+      "lines": ["30", "31"],
+      "label": {
+        "x": 345,
+        "y": 335,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "college",
+      "name": "Davidson Community College",
+      "x": 620,
+      "y": 300,
+      "lines": ["31", "32"],
+      "label": {
+        "x": 620,
+        "y": 335,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "senior-center",
+      "name": "Senior Center",
+      "x": 180,
+      "y": 160,
+      "lines": ["31"],
+      "label": {
+        "x": 180,
+        "y": 130,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart-lowes",
+      "name": "Walmart (Lowes Blvd)",
+      "x": 200,
+      "y": 660,
+      "lines": ["30"],
+      "label": {
+        "x": 200,
+        "y": 695,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lexington-medical",
+      "name": "Lexington Medical Center",
+      "x": 80,
+      "y": 540,
+      "lines": ["30"],
+      "label": {
+        "x": 105,
+        "y": 546,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "community-mart",
+      "name": "Community Mart",
+      "x": 860,
+      "y": 300,
+      "lines": ["32", "33", "34"],
+      "label": {
+        "x": 835,
+        "y": 275,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "thomasville-medical",
+      "name": "Thomasville Medical Center",
+      "x": 760,
+      "y": 400,
+      "lines": ["33", "34"],
+      "label": {
+        "x": 735,
+        "y": 406,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "james-ave",
+      "name": "James Ave Apartments",
+      "x": 980,
+      "y": 180,
+      "lines": ["32", "33", "34"],
+      "label": {
+        "x": 980,
+        "y": 145,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "park-and-ride",
+      "name": "Thomasville Park & Ride",
+      "x": 1100,
+      "y": 180,
+      "lines": ["33"],
+      "label": {
+        "x": 1150,
+        "y": 145,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "admin-building",
+      "name": "County Admin Building",
+      "x": 980,
+      "y": 420,
+      "lines": ["32", "33"],
+      "label": {
+        "x": 955,
+        "y": 455,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart-liberty",
+      "name": "Walmart (Liberty Dr)",
+      "x": 1100,
+      "y": 640,
+      "lines": ["32", "33", "34"],
+      "label": {
+        "x": 1100,
+        "y": 685,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "30": ["transit-center", "walmart-lowes", "lexington-medical"],
+    "31": ["transit-center", "college", "senior-center"],
+    "32": ["admin-building", "community-mart", "college", "james-ave", "walmart-liberty"],
+    "33": [
+      "admin-building",
+      "walmart-liberty",
+      "park-and-ride",
+      "james-ave",
+      "community-mart",
+      "thomasville-medical"
+    ],
+    "34": ["walmart-liberty", "community-mart", "thomasville-medical", "james-ave"]
+  },
+  "stationAliases": {
+    "id:8170051": "transit-center",
+    "id:8170661": "college",
+    "id:8171298": "senior-center",
+    "id:8170064": "walmart-lowes",
+    "id:8170072": "lexington-medical",
+    "id:8170658": "community-mart",
+    "id:8170664": "thomasville-medical",
+    "id:8170670": "james-ave",
+    "id:8171826": "park-and-ride",
+    "id:8170693": "admin-building",
+    "id:8170685": "walmart-liberty"
+  },
+  "badges": [
+    {
+      "line": "30",
+      "num": "30",
+      "x": 285,
+      "y": 480,
+      "color": "#8080FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "31",
+      "num": "31",
+      "x": 460,
+      "y": 205,
+      "color": "#FF8000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "32",
+      "num": "32",
+      "x": 1215,
+      "y": 400,
+      "color": "#008000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "33",
+      "num": "33",
+      "x": 1065,
+      "y": 320,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "34",
+      "num": "34",
+      "x": 870,
+      "y": 545,
+      "color": "#EDED15",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1280,
+      "minY": 60,
+      "maxY": 730
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -80.288,
+    "refLonEast": -80.066,
+    "refXWest": 80,
+    "refXEast": 1100,
+    "refLatNorth": 35.899,
+    "refLatSouth": 35.794,
+    "refYNorth": 160,
+    "refYSouth": 660
+  },
+  "stationIndex": [
+    {
+      "id": "8170658",
+      "schematicId": "community-mart",
+      "name": "Community Mart",
+      "lat": 35.882542,
+      "lon": -80.106228,
+      "lines": ["32", "33", "34"],
+      "platformIds": ["8170658"],
+      "departureRouteIds": ["5930", "5932", "5933"]
+    },
+    {
+      "id": "8170693",
+      "schematicId": "admin-building",
+      "name": "County Admin Building",
+      "lat": 35.877726,
+      "lon": -80.086372,
+      "lines": ["32", "33"],
+      "platformIds": ["8170693"],
+      "departureRouteIds": ["5930", "5932"]
+    },
+    {
+      "id": "8170661",
+      "schematicId": "college",
+      "name": "Davidson Community College",
+      "lat": 35.867077,
+      "lon": -80.182269,
+      "lines": ["31", "32"],
+      "platformIds": ["8170661"],
+      "departureRouteIds": ["5930", "5931"]
+    },
+    {
+      "id": "8170670",
+      "schematicId": "james-ave",
+      "name": "James Ave Apartments",
+      "lat": 35.896553,
+      "lon": -80.095533,
+      "lines": ["32", "33", "34"],
+      "platformIds": ["8170670"],
+      "departureRouteIds": ["5930", "5932", "5933"]
+    },
+    {
+      "id": "8170072",
+      "schematicId": "lexington-medical",
+      "name": "Lexington Medical Center",
+      "lat": 35.803491,
+      "lon": -80.288013,
+      "lines": ["30"],
+      "platformIds": ["8170072"],
+      "departureRouteIds": ["5929"]
+    },
+    {
+      "id": "8171298",
+      "schematicId": "senior-center",
+      "name": "Senior Center",
+      "lat": 35.838559,
+      "lon": -80.271616,
+      "lines": ["31"],
+      "platformIds": ["8171298"],
+      "departureRouteIds": ["5931"]
+    },
+    {
+      "id": "8170664",
+      "schematicId": "thomasville-medical",
+      "name": "Thomasville Medical Center",
+      "lat": 35.880741,
+      "lon": -80.110659,
+      "lines": ["33", "34"],
+      "platformIds": ["8170664"],
+      "departureRouteIds": ["5932", "5933"]
+    },
+    {
+      "id": "8171826",
+      "schematicId": "park-and-ride",
+      "name": "Thomasville Park & Ride",
+      "lat": 35.898547,
+      "lon": -80.091642,
+      "lines": ["33"],
+      "platformIds": ["8171826"],
+      "departureRouteIds": ["5932"]
+    },
+    {
+      "id": "8170051",
+      "schematicId": "transit-center",
+      "name": "Transportation Center",
+      "lat": 35.831634,
+      "lon": -80.242165,
+      "lines": ["30", "31"],
+      "platformIds": ["8170051"],
+      "departureRouteIds": ["5929", "5931"]
+    },
+    {
+      "id": "8170685",
+      "schematicId": "walmart-liberty",
+      "name": "Walmart (Liberty Dr)",
+      "lat": 35.856723,
+      "lon": -80.065902,
+      "lines": ["32", "33", "34"],
+      "platformIds": ["8170685"],
+      "departureRouteIds": ["5930", "5932", "5933"]
+    },
+    {
+      "id": "8170064",
+      "schematicId": "walmart-lowes",
+      "name": "Walmart (Lowes Blvd)",
+      "lat": 35.794214,
+      "lon": -80.26084,
+      "lines": ["30"],
+      "platformIds": ["8170064"],
+      "departureRouteIds": ["5929"]
+    }
+  ]
+}
