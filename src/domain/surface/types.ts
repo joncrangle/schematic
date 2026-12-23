@@ -463,6 +463,8 @@ export interface NearbyStationArrivalGroup {
   readonly times: readonly number[];
   /** Optional line ID representing this direction's service (e.g. "1", "2"). */
   readonly lineId?: string;
+  /** These buses' public number, when several numbers share the drawn line. */
+  readonly routeNumber?: string;
 }
 
 /**

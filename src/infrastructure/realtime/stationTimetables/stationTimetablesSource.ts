@@ -1,3 +1,4 @@
+import type { RouteNameSource } from "../routeNames";
 import type { SchematicStationIndexEntry } from "~/agencies/types";
 import type { RealtimeSource } from "~/domain/surface/realtimeSource";
 import type { StationsSource } from "~/domain/surface/stationsSource";
@@ -73,10 +74,10 @@ export function createStationTimetablesRealtimeSource(options: SourceOptions): R
 }
 
 export function createStationTimetablesStationsSource(
-  options: SourceOptions & {
-    readonly stations: readonly SchematicStationIndexEntry[];
-    readonly routeLineMap?: Readonly<Record<string, string>>;
-  },
+  options: SourceOptions &
+    RouteNameSource & {
+      readonly stations: readonly SchematicStationIndexEntry[];
+    },
 ): StationsSource {
   return createNetworkTrainsStationsSource({
     ...options,

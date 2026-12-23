@@ -150,17 +150,22 @@ export function StationDeparturesSection(props: StationDeparturesSectionProps) {
                       <DirectionArrivalsRow
                         label={presentDirectionLabel(
                           row,
-                          group.arrivals.filter((other) => other.lineId === row.lineId),
+                          group.arrivals.filter(
+                            (other) =>
+                              other.lineId === row.lineId && other.routeNumber === row.routeNumber,
+                          ),
                           t,
                         )}
                         times={row.times}
                         lineId={
                           showGroupHeader() &&
+                          !row.routeNumber &&
                           group.lineIds.length === 1 &&
                           (!row.lineId || row.lineId === group.lineIds[0])
                             ? undefined
                             : row.lineId
                         }
+                        routeNumber={row.routeNumber}
                         agencyId={props.agencyId}
                       />
                     )}

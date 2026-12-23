@@ -170,7 +170,12 @@ export function makeLiveSurfaceTransitLayer(
                   }),
                 { concurrency: 2 },
               );
-              return { agencyId, generatedAt: Date.now(), routes: groups.flat() };
+              return {
+                agencyId,
+                generatedAt: Date.now(),
+                routes: groups.flat(),
+                catalogRouteIds: new Set(allRoutes.map((route) => route.id)),
+              };
             }),
         },
       );

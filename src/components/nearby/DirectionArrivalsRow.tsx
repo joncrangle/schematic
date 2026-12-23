@@ -8,6 +8,7 @@ export interface DirectionArrivalsRowProps {
   readonly label?: string;
   readonly times: readonly number[];
   readonly lineId?: string;
+  readonly routeNumber?: string;
   readonly agencyId?: string;
 }
 
@@ -30,7 +31,11 @@ export function DirectionArrivalsRow(props: DirectionArrivalsRowProps) {
     >
       <div class="flex min-w-0 items-center gap-1.5">
         <Show when={props.lineId}>
-          <LineBadgeCircle lineIds={[props.lineId!]} agencyId={props.agencyId} />
+          <LineBadgeCircle
+            lineIds={[props.lineId!]}
+            routeNumber={props.routeNumber}
+            agencyId={props.agencyId}
+          />
         </Show>
         <Show when={props.label}>
           <span class="min-w-0 flex-1 truncate text-[10.5px] font-bold uppercase tracking-wide text-muted-foreground">
