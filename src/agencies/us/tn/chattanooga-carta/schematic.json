@@ -1,0 +1,1141 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 920,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Alton Park",
+      "color": "#892890",
+      "points": [
+        {
+          "x": 600,
+          "y": 340
+        },
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 520,
+          "y": 680
+        },
+        {
+          "x": 620,
+          "y": 780
+        },
+        {
+          "x": 620,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Eastgate/Hamilton Place",
+      "color": "#00AEEF",
+      "points": [
+        {
+          "x": 600,
+          "y": 340
+        },
+        {
+          "x": 600,
+          "y": 420
+        },
+        {
+          "x": 760,
+          "y": 420
+        },
+        {
+          "x": 840,
+          "y": 500
+        },
+        {
+          "x": 1100,
+          "y": 500
+        },
+        {
+          "x": 1240,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "East Lake",
+      "color": "#00AB4E",
+      "points": [
+        {
+          "x": 600,
+          "y": 340
+        },
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 660,
+          "y": 560
+        },
+        {
+          "x": 860,
+          "y": 560
+        },
+        {
+          "x": 940,
+          "y": 640
+        },
+        {
+          "x": 940,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Avondale/Glenwood",
+      "color": "#2E3092",
+      "points": [
+        {
+          "x": 600,
+          "y": 420
+        },
+        {
+          "x": 600,
+          "y": 340
+        },
+        {
+          "x": 800,
+          "y": 340
+        },
+        {
+          "x": 920,
+          "y": 220
+        },
+        {
+          "x": 920,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "St. Elmo/Incline",
+      "color": "#D88D29",
+      "points": [
+        {
+          "x": 600,
+          "y": 420
+        },
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 520,
+          "y": 580
+        },
+        {
+          "x": 520,
+          "y": 680
+        },
+        {
+          "x": 420,
+          "y": 780
+        },
+        {
+          "x": 420,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "Northgate Mall",
+      "color": "#C6168D",
+      "points": [
+        {
+          "x": 600,
+          "y": 420
+        },
+        {
+          "x": 600,
+          "y": 180
+        },
+        {
+          "x": 700,
+          "y": 80
+        },
+        {
+          "x": 1000,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "Golden Gateway",
+      "color": "#7F78B8",
+      "points": [
+        {
+          "x": 600,
+          "y": 340
+        },
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 480,
+          "y": 500
+        },
+        {
+          "x": 400,
+          "y": 420
+        },
+        {
+          "x": 400,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "name": "Downtown Shuttle",
+      "color": "#EE3C96",
+      "points": [
+        {
+          "x": 600,
+          "y": 180
+        },
+        {
+          "x": 600,
+          "y": 500
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "market-6th",
+      "name": "Market & 6th",
+      "x": 600,
+      "y": 340,
+      "lines": ["1", "4", "9", "10", "16", "21", "33"],
+      "label": {
+        "x": 572,
+        "y": 340,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "market-11th",
+      "name": "Market & 11th",
+      "x": 600,
+      "y": 420,
+      "lines": ["1", "4", "9", "10", "15", "16", "21", "33"],
+      "label": {
+        "x": 572,
+        "y": 420,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "shuttle-park-south",
+      "name": "Shuttle Park South",
+      "x": 600,
+      "y": 500,
+      "lines": ["1", "9", "15", "21", "33"],
+      "label": {
+        "x": 628,
+        "y": 500,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "broad-4th",
+      "name": "Broad & 4th",
+      "x": 600,
+      "y": 260,
+      "lines": ["16", "33"],
+      "label": {
+        "x": 572,
+        "y": 260,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "frazier",
+      "name": "Frazier & Forrest",
+      "x": 600,
+      "y": 180,
+      "lines": ["16", "33"],
+      "label": {
+        "x": 572,
+        "y": 180,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hixson-ozark",
+      "name": "Hixson & Ozark",
+      "x": 740,
+      "y": 80,
+      "lines": ["16"],
+      "label": {
+        "x": 740,
+        "y": 122,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hixson-fairfax",
+      "name": "Hixson & Fairfax",
+      "x": 880,
+      "y": 80,
+      "lines": ["16"],
+      "label": {
+        "x": 880,
+        "y": 122,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "northgate",
+      "name": "Northgate Mall",
+      "x": 1000,
+      "y": 80,
+      "lines": ["16"],
+      "label": {
+        "x": 1028,
+        "y": 80,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "orchard-knob",
+      "name": "Orchard Knob & McCallie",
+      "x": 720,
+      "y": 340,
+      "lines": ["10"],
+      "label": {
+        "x": 720,
+        "y": 382,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "derby-shady",
+      "name": "Derby & Shady",
+      "x": 820,
+      "y": 320,
+      "lines": ["10"],
+      "label": {
+        "x": 848,
+        "y": 320,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dodson-wilcox",
+      "name": "Dodson & Wilcox",
+      "x": 920,
+      "y": 220,
+      "lines": ["10"],
+      "label": {
+        "x": 948,
+        "y": 220,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "stuart-dodson",
+      "name": "Stuart & Dodson",
+      "x": 920,
+      "y": 180,
+      "lines": ["10"],
+      "label": {
+        "x": 948,
+        "y": 180,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "brainerd-seminole",
+      "name": "Brainerd & Seminole",
+      "x": 860,
+      "y": 500,
+      "lines": ["4"],
+      "label": {
+        "x": 864,
+        "y": 470,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "brainerd-brookfield",
+      "name": "Brainerd & Brookfield",
+      "x": 960,
+      "y": 500,
+      "lines": ["4"],
+      "label": {
+        "x": 960,
+        "y": 542,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eastgate",
+      "name": "Eastgate",
+      "x": 1080,
+      "y": 500,
+      "lines": ["4"],
+      "label": {
+        "x": 1080,
+        "y": 470,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lee-perimeter",
+      "name": "Lee Hwy & Perimeter",
+      "x": 1160,
+      "y": 440,
+      "lines": ["4"],
+      "label": {
+        "x": 1188,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hamilton-place",
+      "name": "Hamilton Place",
+      "x": 1240,
+      "y": 360,
+      "lines": ["4"],
+      "label": {
+        "x": 1240,
+        "y": 330,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "main-polk",
+      "name": "Main & Polk",
+      "x": 720,
+      "y": 560,
+      "lines": ["9"],
+      "label": {
+        "x": 720,
+        "y": 602,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "main-kelly",
+      "name": "Main & Kelly",
+      "x": 860,
+      "y": 560,
+      "lines": ["9"],
+      "label": {
+        "x": 860,
+        "y": 602,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dodds-30th",
+      "name": "Dodds & 30th",
+      "x": 940,
+      "y": 700,
+      "lines": ["9"],
+      "label": {
+        "x": 968,
+        "y": 700,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "state-line",
+      "name": "State Line",
+      "x": 940,
+      "y": 860,
+      "lines": ["9"],
+      "label": {
+        "x": 968,
+        "y": 860,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "market-20th",
+      "name": "Market & 20th",
+      "x": 600,
+      "y": 580,
+      "lines": ["1"],
+      "label": {
+        "x": 628,
+        "y": 580,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "broad-33rd",
+      "name": "Broad & 33rd",
+      "x": 520,
+      "y": 680,
+      "lines": ["1", "15"],
+      "label": {
+        "x": 492,
+        "y": 680,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "38th-chandler",
+      "name": "38th & Chandler",
+      "x": 580,
+      "y": 740,
+      "lines": ["1"],
+      "label": {
+        "x": 608,
+        "y": 740,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "halsey-central",
+      "name": "Halsey & Central",
+      "x": 620,
+      "y": 860,
+      "lines": ["1"],
+      "label": {
+        "x": 648,
+        "y": 860,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "broad-20th",
+      "name": "Broad & 20th",
+      "x": 520,
+      "y": 600,
+      "lines": ["15"],
+      "label": {
+        "x": 492,
+        "y": 600,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "st-elmo-42nd",
+      "name": "St. Elmo & 42nd",
+      "x": 440,
+      "y": 760,
+      "lines": ["15"],
+      "label": {
+        "x": 412,
+        "y": 760,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "st-elmo-56th",
+      "name": "St. Elmo & 56th",
+      "x": 420,
+      "y": 860,
+      "lines": ["15"],
+      "label": {
+        "x": 392,
+        "y": 860,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "main-fort",
+      "name": "Main & Fort",
+      "x": 480,
+      "y": 500,
+      "lines": ["21"],
+      "label": {
+        "x": 480,
+        "y": 542,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "boynton-renaissance",
+      "name": "Boynton & Renaissance",
+      "x": 400,
+      "y": 420,
+      "lines": ["21"],
+      "label": {
+        "x": 372,
+        "y": 420,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "golden-gateway",
+      "name": "Golden Gateway",
+      "x": 400,
+      "y": 340,
+      "lines": ["21"],
+      "label": {
+        "x": 372,
+        "y": 340,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": [
+      "market-6th",
+      "market-11th",
+      "shuttle-park-south",
+      "market-20th",
+      "broad-33rd",
+      "38th-chandler",
+      "halsey-central"
+    ],
+    "4": [
+      "market-6th",
+      "market-11th",
+      "brainerd-seminole",
+      "brainerd-brookfield",
+      "eastgate",
+      "lee-perimeter",
+      "hamilton-place"
+    ],
+    "9": [
+      "market-6th",
+      "market-11th",
+      "shuttle-park-south",
+      "main-polk",
+      "main-kelly",
+      "dodds-30th",
+      "state-line"
+    ],
+    "10": [
+      "market-11th",
+      "market-6th",
+      "orchard-knob",
+      "derby-shady",
+      "dodson-wilcox",
+      "stuart-dodson"
+    ],
+    "15": [
+      "market-11th",
+      "shuttle-park-south",
+      "broad-20th",
+      "broad-33rd",
+      "st-elmo-42nd",
+      "st-elmo-56th"
+    ],
+    "16": [
+      "market-11th",
+      "market-6th",
+      "broad-4th",
+      "frazier",
+      "hixson-ozark",
+      "hixson-fairfax",
+      "northgate"
+    ],
+    "21": [
+      "market-6th",
+      "market-11th",
+      "shuttle-park-south",
+      "main-fort",
+      "boynton-renaissance",
+      "golden-gateway"
+    ],
+    "33": ["frazier", "broad-4th", "market-6th", "market-11th", "shuttle-park-south"]
+  },
+  "stationAliases": {
+    "id:1555": "market-6th",
+    "id:2161": "market-6th",
+    "id:2162": "market-6th",
+    "id:2067": "market-6th",
+    "id:999": "market-6th",
+    "id:423": "market-6th",
+    "id:424": "market-6th",
+    "id:488": "market-6th",
+    "id:1963": "market-6th",
+    "id:163": "market-11th",
+    "id:17": "market-11th",
+    "id:2599": "market-11th",
+    "id:2600": "market-11th",
+    "id:143": "shuttle-park-south",
+    "id:1357": "shuttle-park-south",
+    "id:1874": "shuttle-park-south",
+    "id:771": "shuttle-park-south",
+    "id:2196": "broad-4th",
+    "id:1838": "broad-4th",
+    "id:2170": "broad-4th",
+    "id:2000": "frazier",
+    "id:2001": "frazier",
+    "id:533": "hixson-ozark",
+    "id:594": "hixson-ozark",
+    "id:544": "hixson-fairfax",
+    "id:581": "hixson-fairfax",
+    "id:2086": "northgate",
+    "id:2720": "orchard-knob",
+    "id:2727": "orchard-knob",
+    "id:2734": "derby-shady",
+    "id:2740": "derby-shady",
+    "id:2255": "dodson-wilcox",
+    "id:2289": "dodson-wilcox",
+    "id:217": "stuart-dodson",
+    "id:216": "stuart-dodson",
+    "id:2228": "stuart-dodson",
+    "id:834": "brainerd-seminole",
+    "id:975": "brainerd-seminole",
+    "id:845": "brainerd-brookfield",
+    "id:2223": "brainerd-brookfield",
+    "id:1848": "eastgate",
+    "id:1889": "eastgate",
+    "id:881": "lee-perimeter",
+    "id:935": "lee-perimeter",
+    "id:1878": "hamilton-place",
+    "id:1092": "main-polk",
+    "id:1185": "main-polk",
+    "id:1102": "main-kelly",
+    "id:1174": "main-kelly",
+    "id:1123": "dodds-30th",
+    "id:1156": "dodds-30th",
+    "id:1710": "state-line",
+    "id:1247": "state-line",
+    "id:1706": "state-line",
+    "id:1707": "state-line",
+    "id:25": "market-20th",
+    "id:1487": "market-20th",
+    "id:1411": "broad-33rd",
+    "id:124": "broad-33rd",
+    "id:38": "broad-33rd",
+    "id:1978": "broad-33rd",
+    "id:1949": "38th-chandler",
+    "id:108": "38th-chandler",
+    "id:95": "halsey-central",
+    "id:430": "broad-20th",
+    "id:2349": "broad-20th",
+    "id:441": "st-elmo-42nd",
+    "id:2311": "st-elmo-42nd",
+    "id:454": "st-elmo-56th",
+    "id:453": "st-elmo-56th",
+    "id:746": "main-fort",
+    "id:2052": "main-fort",
+    "id:752": "boynton-renaissance",
+    "id:758": "boynton-renaissance",
+    "id:756": "golden-gateway",
+    "id:754": "golden-gateway"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 620,
+      "y": 825,
+      "color": "#892890",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 690,
+      "y": 420,
+      "color": "#00AEEF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 790,
+      "y": 560,
+      "color": "#00AB4E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 660,
+      "y": 340,
+      "color": "#2E3092",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "15",
+      "num": "15",
+      "x": 420,
+      "y": 815,
+      "color": "#D88D29",
+      "textColor": "#000000"
+    },
+    {
+      "line": "16",
+      "num": "16",
+      "x": 655,
+      "y": 125,
+      "color": "#C6168D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "21",
+      "num": "21",
+      "x": 540,
+      "y": 500,
+      "color": "#7F78B8",
+      "textColor": "#000000"
+    },
+    {
+      "line": "33",
+      "num": "33",
+      "x": 600,
+      "y": 220,
+      "color": "#EE3C96",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1400,
+      "minY": 0,
+      "maxY": 920
+    },
+    "minZoom": 0.5,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -85.3323,
+    "refLonEast": -85.1605,
+    "refXWest": 420,
+    "refXEast": 1240,
+    "refLatNorth": 35.1289,
+    "refLatSouth": 34.9868,
+    "refYNorth": 80,
+    "refYSouth": 860
+  },
+  "stationIndex": [
+    {
+      "id": "38th-chandler",
+      "schematicId": "38th-chandler",
+      "name": "38th & Chandler",
+      "lat": 35.00699,
+      "lon": -85.31455,
+      "lines": ["1"],
+      "platformIds": ["108", "1949"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "boynton-renaissance",
+      "schematicId": "boynton-renaissance",
+      "name": "Boynton & Renaissance",
+      "lat": 35.043391,
+      "lon": -85.319115,
+      "lines": ["21"],
+      "platformIds": ["752", "758"],
+      "departureRouteIds": ["21"]
+    },
+    {
+      "id": "brainerd-brookfield",
+      "schematicId": "brainerd-brookfield",
+      "name": "Brainerd & Brookfield",
+      "lat": 35.017769,
+      "lon": -85.238315,
+      "lines": ["4"],
+      "platformIds": ["2223", "845"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "brainerd-seminole",
+      "schematicId": "brainerd-seminole",
+      "name": "Brainerd & Seminole",
+      "lat": 35.02762,
+      "lon": -85.25503,
+      "lines": ["4"],
+      "platformIds": ["834", "975"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "broad-20th",
+      "schematicId": "broad-20th",
+      "name": "Broad & 20th",
+      "lat": 35.033243,
+      "lon": -85.313597,
+      "lines": ["15"],
+      "platformIds": ["2349", "430"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "broad-33rd",
+      "schematicId": "broad-33rd",
+      "name": "Broad & 33rd",
+      "lat": 35.017547,
+      "lon": -85.322245,
+      "lines": ["1", "15"],
+      "platformIds": ["124", "1411", "1978", "38"],
+      "departureRouteIds": ["1", "15"]
+    },
+    {
+      "id": "broad-4th",
+      "schematicId": "broad-4th",
+      "name": "Broad & 4th",
+      "lat": 35.052146,
+      "lon": -85.310833,
+      "lines": ["16", "33"],
+      "platformIds": ["1838", "2170", "2196"],
+      "departureRouteIds": ["16", "2", "33"]
+    },
+    {
+      "id": "derby-shady",
+      "schematicId": "derby-shady",
+      "name": "Derby & Shady",
+      "lat": 35.039361,
+      "lon": -85.263974,
+      "lines": ["10"],
+      "platformIds": ["2734", "2740"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "dodds-30th",
+      "schematicId": "dodds-30th",
+      "name": "Dodds & 30th",
+      "lat": 35.00694,
+      "lon": -85.27838,
+      "lines": ["9"],
+      "platformIds": ["1123", "1156"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "dodson-wilcox",
+      "schematicId": "dodson-wilcox",
+      "name": "Dodson & Wilcox",
+      "lat": 35.052557,
+      "lon": -85.260761,
+      "lines": ["10"],
+      "platformIds": ["2255", "2289"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "eastgate",
+      "schematicId": "eastgate",
+      "name": "Eastgate",
+      "lat": 35.009737,
+      "lon": -85.213427,
+      "lines": ["4"],
+      "platformIds": ["1848", "1889"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "frazier",
+      "schematicId": "frazier",
+      "name": "Frazier & Forrest",
+      "lat": 35.062387,
+      "lon": -85.306661,
+      "lines": ["16", "33"],
+      "platformIds": ["2000", "2001"],
+      "departureRouteIds": ["16", "2", "33"]
+    },
+    {
+      "id": "golden-gateway",
+      "schematicId": "golden-gateway",
+      "name": "Golden Gateway",
+      "lat": 35.046834,
+      "lon": -85.318777,
+      "lines": ["21"],
+      "platformIds": ["754", "756"],
+      "departureRouteIds": ["21"]
+    },
+    {
+      "id": "95",
+      "schematicId": "halsey-central",
+      "name": "Halsey & Central",
+      "lat": 34.98902,
+      "lon": -85.319522,
+      "lines": ["1"],
+      "platformIds": ["95"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "1878",
+      "schematicId": "hamilton-place",
+      "name": "Hamilton Place",
+      "lat": 35.036857,
+      "lon": -85.160485,
+      "lines": ["4"],
+      "platformIds": ["1878"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "hixson-fairfax",
+      "schematicId": "hixson-fairfax",
+      "name": "Hixson & Fairfax",
+      "lat": 35.11213,
+      "lon": -85.26674,
+      "lines": ["16"],
+      "platformIds": ["544", "581"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "hixson-ozark",
+      "schematicId": "hixson-ozark",
+      "name": "Hixson & Ozark",
+      "lat": 35.09407,
+      "lon": -85.28534,
+      "lines": ["16"],
+      "platformIds": ["533", "594"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "lee-perimeter",
+      "schematicId": "lee-perimeter",
+      "name": "Lee Hwy & Perimeter",
+      "lat": 35.030352,
+      "lon": -85.1856,
+      "lines": ["4"],
+      "platformIds": ["881", "935"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "main-fort",
+      "schematicId": "main-fort",
+      "name": "Main & Fort",
+      "lat": 35.038759,
+      "lon": -85.314377,
+      "lines": ["21"],
+      "platformIds": ["2052", "746"],
+      "departureRouteIds": ["21"]
+    },
+    {
+      "id": "main-kelly",
+      "schematicId": "main-kelly",
+      "name": "Main & Kelly",
+      "lat": 35.02462,
+      "lon": -85.27621,
+      "lines": ["9"],
+      "platformIds": ["1102", "1174"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "main-polk",
+      "schematicId": "main-polk",
+      "name": "Main & Polk",
+      "lat": 35.0308,
+      "lon": -85.29341,
+      "lines": ["9"],
+      "platformIds": ["1092", "1185"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "market-11th",
+      "schematicId": "market-11th",
+      "name": "Market & 11th",
+      "lat": 35.043863,
+      "lon": -85.309327,
+      "lines": ["1", "10", "15", "16", "21", "33", "4", "9"],
+      "platformIds": ["163", "17", "2599", "2600"],
+      "departureRouteIds": ["1", "10", "15", "16", "2", "21", "25", "33", "4", "9"]
+    },
+    {
+      "id": "market-20th",
+      "schematicId": "market-20th",
+      "name": "Market & 20th",
+      "lat": 35.03121,
+      "lon": -85.30875,
+      "lines": ["1"],
+      "platformIds": ["1487", "24", "25"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "market-6th",
+      "schematicId": "market-6th",
+      "name": "Market & 6th",
+      "lat": 35.04898,
+      "lon": -85.30956,
+      "lines": ["1", "10", "16", "21", "33", "4", "9"],
+      "platformIds": ["1555", "1963", "2067", "2161", "2162", "423", "424", "488", "999"],
+      "departureRouteIds": ["1", "10", "13", "16", "2", "21", "25", "33", "4", "9"]
+    },
+    {
+      "id": "2086",
+      "schematicId": "northgate",
+      "name": "Northgate Mall",
+      "lat": 35.128858,
+      "lon": -85.240707,
+      "lines": ["16"],
+      "platformIds": ["2086"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "orchard-knob",
+      "schematicId": "orchard-knob",
+      "name": "Orchard Knob & McCallie",
+      "lat": 35.03599,
+      "lon": -85.27455,
+      "lines": ["10"],
+      "platformIds": ["2720", "2727"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "shuttle-park-south",
+      "schematicId": "shuttle-park-south",
+      "name": "Shuttle Park South",
+      "lat": 35.038049,
+      "lon": -85.307505,
+      "lines": ["1", "15", "21", "33", "9"],
+      "platformIds": ["1357", "143", "1874", "771"],
+      "departureRouteIds": ["1", "15", "2", "21", "33", "9"]
+    },
+    {
+      "id": "st-elmo-42nd",
+      "schematicId": "st-elmo-42nd",
+      "name": "St. Elmo & 42nd",
+      "lat": 35.00472,
+      "lon": -85.32878,
+      "lines": ["15"],
+      "platformIds": ["2311", "441"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "st-elmo-56th",
+      "schematicId": "st-elmo-56th",
+      "name": "St. Elmo & 56th",
+      "lat": 34.98692,
+      "lon": -85.33328,
+      "lines": ["15"],
+      "platformIds": ["453", "454"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "state-line",
+      "schematicId": "state-line",
+      "name": "State Line",
+      "lat": 34.98608,
+      "lon": -85.28817,
+      "lines": ["9"],
+      "platformIds": ["1247", "1706", "1707", "1710"],
+      "departureRouteIds": ["13", "9"]
+    },
+    {
+      "id": "stuart-dodson",
+      "schematicId": "stuart-dodson",
+      "name": "Stuart & Dodson",
+      "lat": 35.0707,
+      "lon": -85.250901,
+      "lines": ["10"],
+      "platformIds": ["216", "217", "2228"],
+      "departureRouteIds": ["10"]
+    }
+  ]
+}
