@@ -736,7 +736,7 @@ again.
 A row whose incident ends while a severe network disruption is current waits for
 that disruption to end. A delivery with no line or route also waits while any
 network disruption, degraded included, is current or any severe alert still
-matches the subscriber. A closed day the manifest records waits only for severe
+matches the subscriber. A [closed day](#closed-days) waits only for severe
 notices that reach the subscriber and, on a partial read, for their other
 outstanding pushes. A delay changes its wording alone.
 
@@ -790,12 +790,13 @@ such sources may rate every notice severe, news posts included. They carry
 `publisherRouteIds` is the exception: its notices push, only to those routes. A parser marking one response
 `partial` is not declared coverage: what it read pushes. A source that only dropped
 entities still pushes its readable severe alerts, and so does a merged alert
-with any copy from a complete source.
+with any copy from a complete source. A [closed day](#closed-days) is the other
+exception.
 
 A snapshot carries `partialCoverage` when declared or parser-marked partial
 sources are the only gaps in an otherwise answered read, or every failed source
 declares `retireWhileFailed`. An agency with a declared partial source never reads
-complete, so it sends no all-clear. Its rows are retired instead: `absent_since`
+complete, so it sends no all-clear except a closed day's. Its other rows are retired instead: `absent_since`
 marks the first such read in which neither the incident key nor the upstream ID
 appears among active severe alerts, partial-source copies included. A later such
 read at least an hour after that marks the row `cleared_silent`, and a
@@ -829,6 +830,38 @@ the feed. A notice published again then pushes again, and the held rows keep
 their all-clears, which go out once no published notice reaches their target. A
 notice that stays gone recovers on the next live read, even if it returned under
 a new ID and then moved to another line. A second empty read rewrites nothing.
+
+### Closed days
+
+At an agency that records `statedClosures` or has a source declaring
+`coverage: "partial"`, a day the whole agency is closed pushes on its day, from any
+source. The closure must be recorded, or read from the operator's words by the
+date reader: agency-wide, severe on the network and bounded to one local day. A
+service calendar's `No Service` row for a date counts too. A manifest severe rule, a
+stated effect, an open feed period, a short day, part of the service or another agency's
+closure does not.
+A proxy's last good copy of a partial source never pushes one.
+
+The incident key comes from the date alone (namespace `stated-closure`), so new
+wording, a new ID, a repost or a second source never pushes that day again. A
+complete source's suspension for the same single day shares the key. A row pushed
+earlier that day under the notice's own key moves to the date's key when it is read,
+and so keeps its one all-clear. While a rider holds today's row, no other severe
+network notice ending within a day pushes.
+
+Only the clock ends a closed day. The row is neither held, retired nor cleared
+before its day is over, even when the notice disappears or every source fails, so
+an agency that has only failed reads is still evaluated. The row also keeps, in
+`merged_alert_ids`, each closed day stated right after its own
+(`stated-closure#date-<date>`), so an unread page at midnight cannot end a run of
+closed days early. After the last of them the rider gets one all-clear, which says
+delays may remain when the read is partial.
+
+A notice corrected before its day pushes nothing. One withdrawn during its day sends
+nothing either: a removed page does not prove that service resumed, so the rider
+hears at the end of the day. If a later day of the run is withdrawn once the first has
+pushed, the all-clear still waits for that later day to end. It can be late, never false.
+Rows are recognised for 45 days.
 
 An accepted request has a 60-second TTL. If the device is unreachable until after
 that lifetime, the message may expire despite an `active_sent` ledger row. HTTP

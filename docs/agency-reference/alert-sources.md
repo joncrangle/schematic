@@ -34,7 +34,8 @@ validates and decodes to nothing. Always [verify the count](#verify-a-source-bef
 Set `coverage: "partial"` when declared sources miss known current advisories
 or a source is known to be read incompletely. The snapshot and header then stay
 stale after every refresh, and recovery notifications are blocked. The source's
-own notices are displayed but never pushed. It is not a label for web sources or
+own notices are displayed but never pushed, except a [closed day](../agents/notifications.md#closed-days)
+their words state. It is not a label for web sources or
 for "the operator might post elsewhere". Reconcile current notices first; a
 fully read source covering them should omit the flag.
 
@@ -1172,7 +1173,8 @@ A line holding only `+-`, the text of an expand control, is dropped. Every notic
 `notice-blocks`, so rate that category with rules.
 
 Every read is partial, and the manifest must declare `coverage: "partial"`, so these
-notices never clear, and are displayed but never pushed unless the source declares
+notices never clear, and are displayed but never pushed unless they state a
+[closed day](../agents/notifications.md#closed-days) or the source declares
 [`publisherRouteIds`](#publishers-of-some-routes). A page without a readable block, or
 one without its closing tag, fails. The daemon uses the same parser name, takes the same
 `noticeBlocks` and `routeNames`, and requires `timeZone`, the publisher's own.

@@ -16,7 +16,11 @@ import {
 } from "~/domain/locale";
 import { formatLocaleMessage, getLocaleMessages } from "~/domain/localeMessages";
 import { isPartId } from "~/domain/alerts/datedSentences";
-import { isRecordedClosure } from "~/domain/alerts/manifestClosures";
+import {
+  closedDayId,
+  isRecordedClosure,
+  recordedClosureIdentity,
+} from "~/domain/alerts/manifestClosures";
 import { alertNamedRoutes, alertRunLines } from "~/domain/alerts/runLines";
 import { STATION_SPAN_CONNECTORS } from "~/domain/alerts/rules";
 import {
@@ -92,6 +96,8 @@ import { createPatternCache, matchAlertsForSubscribedRoute } from "~/domain/surf
 import { logger } from "~/infrastructure/logging/logger";
 
 const DELIVERY_CLAIM_LEASE_MS = 30_000;
+// How long a closed day's row keeps its clock, which outlasts any run of days and weekly window.
+const CLOSED_DAY_MEMORY = 45;
 // Short enough that a notice returning each day pushes each time; a duplicate costs less.
 const ABSENT_DELIVERY_RETIREMENT_MS = 60 * 60 * 1000;
 // An unsent push waits longer: closing it loses the push rather than repeating one.
@@ -228,6 +234,8 @@ export interface EvaluationOptions {
   readonly drawnLineNames?: ReadonlyMap<string, string>;
   /** Places stations on lines and routes. Without it, every followed station counts. */
   readonly stationNetwork?: StationNetwork;
+  /** The agency's date, given when its closed days push by date: any read may clear a past one. */
+  readonly closedDayToday?: string;
   /** Closures the manifest records whose day is over, which any read may clear. */
   readonly endedClosures?: readonly NonNullable<AgencyAlert["incidentIdentity"]>[];
   /** Wall-clock time after which this run no longer owns evaluation and starts nothing. */
@@ -422,6 +430,51 @@ function declaredIncidentKey(
 ): string {
   const canonical = JSON.stringify([agencyId.trim(), namespace.trim(), value.trim()]);
   return `v2-${cyrb53(canonical).toString(16)}`;
+}
+
+const dayAfter = (date: string, days = 1) =>
+  new Date(Date.parse(date) + days * 86_400_000).toISOString().slice(0, 10);
+
+/** Which closed day a row was sent for, and whether the clock has ended it. */
+function closedDayRows(snapshot: AgencySnapshot, today: string | undefined) {
+  let dates: Map<string, string> | undefined;
+  const dateOf = (row: Pick<AlertDeliveryRecord, "incidentKey">) => {
+    if (today === undefined) return undefined;
+    dates ??= new Map(
+      Array.from({ length: CLOSED_DAY_MEMORY }, (_, ago) => {
+        const date = dayAfter(today, -ago);
+        return [declaredIncidentKey(snapshot.agencyId, recordedClosureIdentity(date)), date];
+      }),
+    );
+    return dates.get(row.incidentKey);
+  };
+  const stated = new Set(
+    snapshot.alerts.flatMap((alert) =>
+      isRecordedClosure(alert) ? [alert.incidentIdentity!.value] : [],
+    ),
+  );
+  return {
+    dateOf,
+    todayKey: today && declaredIncidentKey(snapshot.agencyId, recordedClosureIdentity(today)),
+    /** Ended once its day, and each closed day known to follow it, is over. */
+    isEnded: (row: AlertDeliveryRecord) => {
+      let last = dateOf(row);
+      if (last === undefined) return false;
+      while (row.mergedAlertIds?.includes(closedDayId(dayAfter(last)))) last = dayAfter(last);
+      return last < today!;
+    },
+    /** Notes the closed days stated right after a row's own, as a later read may miss them. */
+    withRun: <Row extends Pick<AlertDeliveryRecord, "incidentKey" | "mergedAlertIds">>(
+      row: Row,
+      date: string,
+    ): Row => {
+      const ids = new Set(row.mergedAlertIds);
+      const known = ids.size;
+      for (let next = dayAfter(date); stated.has(next); next = dayAfter(next))
+        if (ids.size < MERGED_ALERT_ID_LIMIT) ids.add(closedDayId(next));
+      return ids.size === known ? row : { ...row, mergedAlertIds: [...ids] };
+    },
+  };
 }
 
 export function incidentKeyForAlert(agencyId: string, alert: AgencyAlert): string {
@@ -1361,13 +1414,17 @@ export function createLiveAlertEvaluatorService(
               emit({ stage: "complete", summary, elapsedMs: Date.now() - startedAt });
               return summary;
             };
+            const closedDays = closedDayRows(snapshot, evaluationOptions.closedDayToday);
             const endedClosureKeys = new Set(
               (evaluationOptions.endedClosures ?? []).map((incidentIdentity) =>
                 declaredIncidentKey(snapshot.agencyId, incidentIdentity),
               ),
             );
+            // A whole closed day also waits for the closed days known to follow it.
             const isEndedClosure = (row: AlertDeliveryRecord) =>
-              endedClosureKeys.has(row.incidentKey);
+              closedDays.dateOf(row) === undefined
+                ? endedClosureKeys.has(row.incidentKey)
+                : closedDays.isEnded(row);
             // An empty board from a source that must never be empty proves no end.
             const hasEmptySource = snapshot.emptyBoard === true && snapshot.freshness !== "live";
             const isEmptyBoard = hasEmptySource && snapshot.alerts.length === 0;
@@ -1411,8 +1468,10 @@ export function createLiveAlertEvaluatorService(
               Effect.suspend(() =>
                 repository.updateDeliveryAbsence(
                   deliveryAbsenceUpdates(
-                    // Their all-clear comes from the clock, however late the rider can get it.
-                    deliveries.filter((row) => !isEndedClosure(row)),
+                    // Their all-clear comes from the clock, whatever the sources still list.
+                    deliveries.filter(
+                      (row) => closedDays.dateOf(row) === undefined && !isEndedClosure(row),
+                    ),
                     snapshot,
                     isPartialRead,
                     now,
@@ -1491,8 +1550,7 @@ export function createLiveAlertEvaluatorService(
             // A late push may quote any ongoing notice from a source that can push.
             const mayOweLatePush = snapshot.alerts.some(
               (a) =>
-                (!a.partialSourceOnly || isRecordedClosure(a)) &&
-                (a.lifecycle === "active" || a.lifecycle === "upcoming"),
+                !a.partialSourceOnly && (a.lifecycle === "active" || a.lifecycle === "upcoming"),
             );
             const showsMerge = snapshot.alerts.some((a) => a.mergedAlertIds?.length);
             // Only an agency with drawn stations has station-title rows. They are not
@@ -1541,7 +1599,9 @@ export function createLiveAlertEvaluatorService(
                 ? { ...row, lapsedSince: now }
                 : row;
             const mayClearClosure =
-              isPartialRead && endedClosureKeys.size > 0 && (yield* findOutstandingIds).size > 0;
+              isPartialRead &&
+              closedDays.todayKey !== undefined &&
+              (yield* findOutstandingIds).size > 0;
             // With nothing to send, holding is all an empty board asks.
             if (
               !mayClearClosure &&
@@ -1686,7 +1746,12 @@ export function createLiveAlertEvaluatorService(
               evaluationOptions.stationNetwork?.stationIndex,
               evaluationOptions.routeNaming,
             );
+            // Only the clock ends a day stated as closed, even when its notice is gone.
             const currentSevereIncidentKeys = new Set(severeByKey.keys());
+            if (closedDays.todayKey) currentSevereIncidentKeys.add(closedDays.todayKey);
+            const closuresById = new Map(
+              severeAlerts.filter(isRecordedClosure).map((alert) => [alert.id, alert]),
+            );
             const listedAlerts = listedAlertsById(snapshot.alerts);
 
             // Released, owed and widened rows, saved in one query after dispatch so no
@@ -1725,7 +1790,24 @@ export function createLiveAlertEvaluatorService(
             const deliveriesBySubscription = new Map<string, AlertDeliveryRecord[]>();
             for (const stored of deliveryRows) {
               let delivery = stored;
-              if (stored.status === "active_sent") {
+              // A push sent today for this notice, before its day named it, told the rider.
+              const closure = closuresById.get(stored.alertId);
+              if (
+                closure &&
+                stored.status === "active_sent" &&
+                stored.deliveredAt >= closure.startsAt &&
+                closedDays.dateOf(stored) === undefined
+              )
+                delivery = {
+                  ...stored,
+                  incidentKey: incidentKeyForAlert(snapshot.agencyId, closure),
+                };
+              const closedDate =
+                stored.status === "active_sent" ? closedDays.dateOf(delivery) : undefined;
+              if (closedDate !== undefined) {
+                delivery = closedDays.withRun(delivery, closedDate);
+                if (delivery !== stored) saveLater(delivery);
+              } else if (stored.status === "active_sent") {
                 // Another language's notice can share an incident key without being the same
                 // one, so only the rider's own language widens a row by key.
                 const ownLocale =
@@ -1885,9 +1967,12 @@ export function createLiveAlertEvaluatorService(
                   return [key, titleIncidentKey(key)];
                 }),
             );
+            const endsToday = (alert: AgencyAlert) =>
+              isSevereNetworkDisruption(alert) &&
+              periodsForAlert(alert).every(({ endsAt = Infinity }) => endsAt <= now + 86_400_000);
             /** Incidents already sent to this recipient that must not push again. */
-            const seenKeysFor = (sub: PushSubscriptionRecord) =>
-              new Set(
+            const seenKeysFor = (sub: PushSubscriptionRecord) => {
+              const seen = new Set(
                 (deliveriesBySubscription.get(sub.id) ?? [])
                   .filter(
                     (d) =>
@@ -1899,6 +1984,12 @@ export function createLiveAlertEvaluatorService(
                   )
                   .map((d) => d.incidentKey),
               );
+              // Told the agency is closed today, whichever source still says so.
+              if (closedDays.todayKey && seen.has(closedDays.todayKey))
+                for (const alert of severeAlerts)
+                  if (endsToday(alert)) seen.add(incidentKeyForAlert(snapshot.agencyId, alert));
+              return seen;
+            };
             /**
              * A closure added beside this notice for today, which carries its whole text and so
              * pushes in its place.
@@ -2814,11 +2905,10 @@ export function createLiveAlertEvaluatorService(
                                   lapsedSince,
                                 };
                                 // Every copy listed now, even when the text names none.
-                                const delivery = withListedAlertIds(
-                                  sent,
-                                  listedAlerts,
-                                  severeByKey,
-                                );
+                                const closedDate = closedDays.dateOf(sent);
+                                const delivery = closedDate
+                                  ? closedDays.withRun(sent, closedDate)
+                                  : withListedAlertIds(sent, listedAlerts, severeByKey);
                                 keepReplacedTarget(delivery);
                                 // A trip-only, station or rule-raised row may never send this
                                 // target's all-clear, so its push answers no other notice.

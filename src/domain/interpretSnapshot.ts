@@ -25,6 +25,9 @@ import {
   isRecordedClosure,
   type ManifestClosure,
   manifestClosures,
+  recordedClosureIdentity,
+  onlyDate,
+  statedClosedDate,
   statesClosure,
 } from "~/domain/alerts/manifestClosures";
 import { datedNotices, defaultDatedNotices } from "~/domain/alerts/statedClosures";
@@ -68,7 +71,7 @@ import { alertRunLines, alertTargetRoutes } from "~/domain/alerts/runLines";
 import { riderStationName, type RouteNaming } from "~/domain/riderNames";
 import { segmentEndScopes, segmentSpan, type SegmentSpan } from "~/domain/alerts/segmentSpan";
 import { createPatternCache } from "~/domain/surface/surfaceAlerts";
-import { isNetworkDisruption } from "~/domain/networkAlerts";
+import { isNetworkDisruption, isSevereNetworkDisruption } from "~/domain/networkAlerts";
 
 /** Station names resolve spans' ends, and sequences order the stations between them. */
 export type InterpretationSchematic = Pick<Schematic, "stations" | "stationAliases"> &
@@ -93,6 +96,11 @@ export interface InterpretSnapshotOptions {
   readonly schematic?: InterpretationSchematic;
   /** Zone of the days in `statedClosures`; the manifest's own by default. */
   readonly timeZone?: string;
+  /**
+   * Set when a source declares partial coverage: a closed day its own words state is then an
+   * incident named by its date, except in a last good copy of a partial source.
+   */
+  readonly closedDays?: { readonly outdatedIds: ReadonlySet<string> };
   /** A successfully fetched but partially degraded feed remains stale. */
   readonly feedIsStale?: boolean;
   /** Every stop the static feed lists; a detour widens off its stops only when this is known. */
@@ -1941,8 +1949,17 @@ export function interpretSnapshot(
     finalAlerts,
   );
   for (const { alert } of closures) keptOpen.add(alert.id);
-  const interpretedAlerts = withUniqueIds(withClosures).map((alert) =>
-    toAgencyAlert(alert, now, options, stationCandidates, keptOpen),
+  const interpretedAlerts = withSharedClosedDays(
+    withUniqueIds(withClosures).map((alert) =>
+      withClosedDay(
+        alert,
+        toAgencyAlert(alert, now, options, stationCandidates, keptOpen),
+        closureTimeZone,
+        options,
+      ),
+    ),
+    closureTimeZone,
+    options,
   );
   return {
     agencyId: options.agencyId,
@@ -2025,6 +2042,53 @@ function withManifestClosure(
     return isRecordedClosure(alert) ? alert : { ...alert, incidentIdentity, statedClosure: true };
   });
   return isReported ? marked : [...alerts, closure.alert];
+}
+
+/** Names a closure read from the operator's words by its day, as a recorded one is. */
+function withClosedDay(
+  source: PreparedAlert,
+  alert: AgencyAlert,
+  timeZone: string | undefined,
+  options: InterpretSnapshotOptions,
+): AgencyAlert {
+  if (!options.closedDays || !timeZone || isRecordedClosure(alert)) return alert;
+  if (alert.scope !== "network") return alert;
+  if (alert.lifecycle !== "upcoming" && alert.severity !== "severe") return alert;
+  const { outdatedIds } = options.closedDays;
+  if (
+    alert.partialSourceOnly &&
+    [alert.id, ...(alert.copyIds ?? [])].some((id) => outdatedIds.has(id))
+  )
+    return alert;
+  const isUndeclared = !interpretationConfig(options).datedSentencesTimezone;
+  // A manifest setting may have dated the notice since it was decoded.
+  const { startsAt, endsAt, activePeriods } = alert;
+  const dated = { ...source, startsAt, endsAt, activePeriods };
+  const date = statedClosedDate(dated, timeZone, options.manifest, isUndeclared);
+  return date
+    ? { ...alert, incidentIdentity: recordedClosureIdentity(date), raisedFrom: undefined }
+    : alert;
+}
+
+/** A complete source's suspension for a day another source closes is the same incident. */
+function withSharedClosedDays(
+  alerts: readonly AgencyAlert[],
+  timeZone: string | undefined,
+  options: InterpretSnapshotOptions,
+): readonly AgencyAlert[] {
+  if (!options.closedDays || !timeZone) return alerts;
+  const dates = new Set(
+    alerts.filter(isRecordedClosure).map((alert) => alert.incidentIdentity!.value),
+  );
+  if (dates.size === 0) return alerts;
+  return alerts.map((alert) => {
+    if (isRecordedClosure(alert) || alert.partialSourceOnly) return alert;
+    if (alert.kind !== "suspension" || !isSevereNetworkDisruption(alert)) return alert;
+    const date = onlyDate(alert, timeZone);
+    return date && dates.has(date)
+      ? { ...alert, incidentIdentity: recordedClosureIdentity(date), raisedFrom: undefined }
+      : alert;
+  });
 }
 
 /**
