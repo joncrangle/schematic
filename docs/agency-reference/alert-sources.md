@@ -2240,6 +2240,17 @@ TripShot's GTFS-RT alert endpoints don't carry these messages. In particular,
 positions, so it decodes as an alert feed that is always empty. Open the rider
 app before wiring a TripShot alert source.
 
+## BusTime service bulletins
+
+The `bustime-service-bulletins` JSON parser reads the bare array of `sb` records that a Clever
+Devices rider site serves for `getservicebulletins`. A bulletin scopes to the routes in `srvc`;
+one listing none, or an entry without a route, is network-wide. The efct `Detour` reads as a
+detour. No period is stated, so a bulletin applies while listed, and a route-less one that says
+the whole agency won't run on a later day needs `datedSentencesTimezone` or a stated closure.
+A row that can't be read leaves the read partial. A bulletin is identified by its name alone, so an
+edit keeps the same incident; a name listed twice also takes its routes. The daemon has the same
+parser.
+
 ## Service message lists
 
 The `service-message-list` JSON parser reads a bare array of messages with

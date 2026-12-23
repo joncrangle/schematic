@@ -242,26 +242,27 @@ export function createBusTimeRealtimeSource(
             [...scope.routeIds].filter((id) => !filter?.routeIds?.size || filter.routeIds.has(id)),
           );
           const feed = options.feed,
+            noPositions =
+              feed.format === "html" || (feed.format === "json" && feed.vehiclePositions === false),
             budget = requestBudget(filter?.maxSubrequests),
             // The JSON API batches routes; the XML board serves the whole network at once.
-            vehicleRequests =
-              feed.format === "json"
+            vehicleRequests = noPositions
+              ? 0
+              : feed.format === "json"
                 ? Math.min(budget, Math.ceil(allowed.size / (feed.routesPerRequest ?? 1)))
-                : feed.format === "html"
-                  ? 0
-                  : Math.min(budget, 1);
+                : Math.min(budget, 1);
           const results = await Promise.allSettled([
-            feed.format === "json"
-              ? fetchBusTimeJsonVehicles(
-                  feed,
-                  options,
-                  topology.routes,
-                  [...allowed],
-                  vehicleRequests,
-                )
-              : feed.format === "html"
-                ? // The text pages give no positions.
-                  Promise.resolve({ vehicles: [], partial: false })
+            noPositions
+              ? // The text pages and some proxies give no positions.
+                Promise.resolve({ vehicles: [], partial: false })
+              : feed.format === "json"
+                ? fetchBusTimeJsonVehicles(
+                    feed,
+                    options,
+                    topology.routes,
+                    [...allowed],
+                    vehicleRequests,
+                  )
                 : budget > 0
                   ? vehicles(feed, options, topology.routes, allowed)
                   : Promise.reject(new Error("BusTime vehicle budget exhausted")),
