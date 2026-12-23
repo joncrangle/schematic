@@ -682,6 +682,8 @@ import fresnoAreaExpressManifestRaw from "./us/ca/fresno-area-express/manifest.j
 import fresnoAreaExpressSchematicRaw from "./us/ca/fresno-area-express/schematic.json";
 import reddingAreaBusAuthorityManifestRaw from "./us/ca/redding-area-bus-authority/manifest.json";
 import reddingAreaBusAuthoritySchematicRaw from "./us/ca/redding-area-bus-authority/schematic.json";
+import goldCountryStageManifestRaw from "./us/ca/gold-country-stage/manifest.json";
+import goldCountryStageSchematicRaw from "./us/ca/gold-country-stage/schematic.json";
 import tehamaTraxManifestRaw from "./us/ca/tehama-trax/manifest.json";
 import tehamaTraxSchematicRaw from "./us/ca/tehama-trax/schematic.json";
 import goldenEmpireTransitManifestRaw from "./us/ca/golden-empire-transit/manifest.json";
@@ -1231,6 +1233,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(eauClaireTransitManifestRaw, eauClaireTransitSchematicRaw),
   lazyDefinition(fresnoAreaExpressManifestRaw, fresnoAreaExpressSchematicRaw),
   lazyDefinition(reddingAreaBusAuthorityManifestRaw, reddingAreaBusAuthoritySchematicRaw),
+  lazyDefinition(goldCountryStageManifestRaw, goldCountryStageSchematicRaw),
   lazyDefinition(tehamaTraxManifestRaw, tehamaTraxSchematicRaw),
   lazyDefinition(sartaManifestRaw, sartaSchematicRaw),
   lazyDefinition(tartaManifestRaw, tartaSchematicRaw),

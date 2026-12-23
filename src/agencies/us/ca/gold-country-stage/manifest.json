@@ -1,0 +1,165 @@
+{
+  "id": "gold-country-stage",
+  "name": "Nevada County Connects",
+  "shortName": "Gold Country Stage",
+  "serviceArea": "Grass Valley, Nevada City, Penn Valley and North San Juan, California",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 39.19,
+      "maxLat": 39.282,
+      "minLon": -121.09,
+      "maxLon": -121.0
+    },
+    {
+      "minLat": 38.89,
+      "maxLat": 39.19,
+      "minLon": -121.11,
+      "maxLon": -121.01
+    },
+    {
+      "minLat": 39.185,
+      "maxLat": 39.245,
+      "minLon": -121.215,
+      "maxLon": -121.09
+    },
+    {
+      "minLat": 39.282,
+      "maxLat": 39.385,
+      "minLon": -121.125,
+      "maxLon": -120.99
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Tinloy Transit Center",
+      "lat": 39.2188,
+      "lon": -121.0593
+    },
+    {
+      "name": "Eric Rood Government Center",
+      "lat": 39.2697,
+      "lon": -121.0264
+    },
+    {
+      "name": "Auburn Amtrak Station",
+      "lat": 38.903,
+      "lon": -121.0829
+    }
+  ],
+  "popularSurfaceRoutes": ["14216", "14213", "14214", "14215", "14212"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Nevada County Connects; live data via Swiftly",
+    "url": "https://www.nevadacountyconnects.com/",
+    "license": "No explicit licence or reuse terms were found for this operator's GTFS feed or its Swiftly estimates. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Nevada County Connects GTFS",
+        "url": "https://gtfs.remix.com/nevada_county_connects.zip",
+        "cacheFileName": "gold-country-stage-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/gold-country-stage",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "rss",
+      "url": "https://www.nevadacountyconnects.com/RSSFeed.aspx?ModID=63&CID=Transit-System-Alerts-13",
+      "expiryPolicy": "feed-presence",
+      "coverage": "partial",
+      "language": "en"
+    }
+  ],
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Please be advised that in observance of the Christmas holiday Dec. 25th and New Year's Day Jan. 1st, Nevada County Connects and Nevada County Now services will not run.",
+        "url": "https://www.nevadacountyconnects.com/AlertCenter.aspx?AID=274"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Please be advised that in observance of the Christmas holiday Dec. 25th and New Year's Day Jan. 1st, Nevada County Connects and Nevada County Now services will not run.",
+        "url": "https://www.nevadacountyconnects.com/AlertCenter.aspx?AID=274"
+      }
+    ],
+    "lineIds": ["14216", "14215", "14214", "14213", "14212", "14211", "16672", "14210"],
+    "rules": [
+      {
+        "priority": 630,
+        "match": {
+          "titleIncludes": ["Will Be Closed Dec. 25th and Jan. 1st"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 620,
+        "match": {
+          "textPatterns": [
+            "\\bno (bus |transit )?service\\b",
+            "\\b(services?|buses|routes?)\\b[^.]{0,60}\\b(will not|won['’]t) (be )?(run|running|operate|operating)\\b",
+            "\\b(service|services|buses|routes?)\\b[^.]{0,40}\\b(is|are|be|been) (currently |temporarily )?(closed|suspended|cancell?ed)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "textPatterns": [
+            "\\b(detour\\w*|delay\\w*|closed|closures?|cancell?\\w*|suspend\\w*|snow|chain controls?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 600,
+        "match": {
+          "textPatterns": ["."]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  }
+}

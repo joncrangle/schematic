@@ -1,6 +1,18 @@
 {
   "hubs": [
     {
+      "id": "gold-country-stage-amtrak-auburn",
+      "endpoints": [
+        {
+          "agencyId": "gold-country-stage",
+          "stationId": "auburn",
+          "stationName": "Auburn Amtrak Station",
+          "feedStopIds": ["2558848"]
+        },
+        { "agencyId": "amtrak", "stationName": "Auburn Amtrak", "feedStopIds": ["ARN"] }
+      ]
+    },
+    {
       "id": "gold-coast-transit-amtrak-flixbus-us-oxnard",
       "endpoints": [
         {
