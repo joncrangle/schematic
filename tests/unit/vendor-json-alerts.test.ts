@@ -36,6 +36,29 @@ describe("vendor JSON advisory contracts", () => {
       snapshot.alerts.filter((alert) => alert.severity === "severe" && alert.scope === "route"),
     ).toHaveLength(0);
   });
+  it.each([undefined, [], [{}]])(
+    "never reads a listed closure with entities %j as a network suspension",
+    async (informedEntities) => {
+      const now = Date.parse("2026-10-24T00:00:00Z");
+      const { alerts } = normalizeVendorJsonAlerts(
+        [
+          {
+            id: "a",
+            effect: "NO_SERVICE",
+            headerText: "Stop closure",
+            descriptionText: "The stop at Elm is closed.",
+            informedEntities,
+          },
+        ],
+        "gtfs-alert-list",
+      );
+      const feed = await Effect.runPromise(decodeGenericJsonAlertFeed(alerts, now));
+      const snapshot = interpretSnapshot(feed, { agencyId: "sample", now });
+      expect(snapshot.alerts).toHaveLength(1);
+      expect(snapshot.alerts[0]).toMatchObject({ scope: "network" });
+      expect(snapshot.alerts[0].severity).not.toBe("severe");
+    },
+  );
   it("rejects a JSON request body without POST", () => {
     expect(() =>
       Schema.decodeUnknownSync(AlertSourceSchema)({

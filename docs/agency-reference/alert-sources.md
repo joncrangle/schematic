@@ -1432,7 +1432,6 @@ These run after decoding, for direct and daemon sources alike:
   together with the notice's wording to rate it `delay` and `degraded`. If the
   wording changes so that a day can't be read, the rule stops matching and the
   notice is a suspension again. Exclude any second loss in the rule's pattern.
-
 - **`preserveFeedPeriods: true`** beside `titleDateTimezone` when the machine
   feed's periods are verified impact windows, so date-only web captions can't
   widen them.
@@ -1765,6 +1764,34 @@ JavaScript number, fails the read, as does a struct written as an array. Ids and
 text trim JavaScript whitespace, including a byte order mark. The daemon has the
 same parser, selectable as `simplify-transit-alerts`, and shares the vendor JSON
 contract fixtures.
+
+## Bare alert lists
+
+The `gtfs-alert-list` JSON parser reads a bare array of alerts that borrow
+GTFS-RT's camelCase names but not its JSON mapping: `headerText` and
+`descriptionText` are plain strings, and `activePeriods` holds ISO times ending
+in `Z`. Use `gtfs-rt` with `format: "json"` when the document has a feed header.
+It keeps each `informedEntities` route and stop pair. A route selector beside
+stops keeps the notice route-wide, and a selector naming neither covers the
+operator. Trip selectors are not read. Each period is its own alert, and an
+unrecognised effect becomes `UNKNOWN_EFFECT`.
+
+`NO_SERVICE` on a record naming no route or stop also becomes `UNKNOWN_EFFECT`, so
+a stop closure whose editor forgot the stop never shuts the whole network. Such
+records have the category `gtfs-alert-list-unrouted`. Add a rule on it above any
+that raises wording such as `suspended`, and above that one a severe rule with
+[`wholeServiceStopTimezone`](#interpretation) for real shutdowns. Records naming
+routes but no stop have the category `gtfs-alert-list-routes`, so a rule can rate
+wording that only closes a stop below a route suspension.
+
+A record without text is skipped, and a period that can't be read or ends before
+it starts is left open so the notice applies now. Both mark the read partial, as
+does an empty list, because nothing in the format tells a quiet board from a
+broken export. A list with no readable alert fails. Records with a `deletedAt`
+time are withdrawn. Other fields never reach the snapshot, because such lists can
+name the staff who wrote a notice. The daemon has the same parser and forwards
+the original document, staff fields included, so read a public source directly
+where you can.
 
 ## TripShot rider notices
 
