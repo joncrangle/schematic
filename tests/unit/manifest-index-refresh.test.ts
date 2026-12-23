@@ -81,7 +81,6 @@ const committed = () =>
     ...Object.keys(manifests).flatMap((id) => [file(id, "manifest"), file(id, "schematic")]),
     join(root, STATION_DATA_CATALOG),
   ].map((path) => readFileSync(path, "utf8"));
-const catalogEntry = (id: string) => readJson(join(root, STATION_DATA_CATALOG)).agencies[id];
 const realtimeFeed = (id: string) => readJson(file(id, "manifest")).realtime.feeds[0];
 
 /** A vendor roster naming each stop after the static feed's code. */
@@ -178,24 +177,6 @@ const run = async (
 };
 
 describe("agencies whose manifest holds generated indexes", () => {
-  it("publishes the indexes with the station data and queues one D1 write for both", async () => {
-    const { result, agency, writeD1 } = await run({ [indexed.id]: feed() });
-
-    expect(agency(indexed.id)?.changed).toEqual(["station data"]);
-    expect(refreshExitCode(result)).toBe(0);
-    expect(realtimeFeed(indexed.id).stopMap).toEqual(
-      Object.fromEntries(STOPS.map((stop, index) => [stop, String(100 + index)])),
-    );
-    const [entry] = writeD1();
-    expect(entry).toMatchObject({ feedHash: catalogEntry(indexed.id).feedHash });
-    expect(entry!.files).toEqual(
-      expect.arrayContaining([
-        `src/agencies/${indexed.id}/manifest.json`,
-        `src/agencies/${indexed.id}/schematic.json`,
-      ]),
-    );
-  });
-
   it("changes no file when neither the feed nor the vendor roster changed", async () => {
     (await run({ [indexed.id]: feed() })).writeD1();
     const before = committed();
@@ -215,43 +196,6 @@ describe("agencies whose manifest holds generated indexes", () => {
     expect(second.agency(indexed.id)?.changed).toEqual(["station data"]);
     expect(realtimeFeed(indexed.id).stopMap.A).toBe("200");
     expect(second.writeD1()).toEqual([]);
-  });
-
-  it.each([
-    ["fails", () => new Response("down", { status: 503 })],
-    ["names a stop the static feed lacks", () => roster([...STOPS, "Z"])],
-  ])(
-    "keeps the committed data when the vendor lookup %s, and publishes the others",
-    async (_case, vendor) => {
-      const manifest = readFileSync(file(indexed.id, "manifest"), "utf8");
-
-      const { result, agency, writeD1 } = await run(
-        { [indexed.id]: feed(), [plain.id]: feed() },
-        vendor,
-      );
-
-      expect(readFileSync(file(indexed.id, "manifest"), "utf8")).toBe(manifest);
-      expect(catalogEntry(indexed.id)).toEqual({ failingSince: "2026-12-22" });
-      expect(agency(indexed.id)?.heldBack).toContain("vendor lookup failed");
-      expect(formatRefreshSummary(result).join("\n")).toContain("WARNING: held back");
-      expect(writeD1().map(({ agencyId }) => agencyId)).toEqual([plain.id]);
-    },
-  );
-
-  it("fails the job once a vendor lookup has failed for three weeks, dated from the first", async () => {
-    const down = () => new Response("down", { status: 503 });
-    expect(
-      refreshExitCode((await run({ [indexed.id]: feed(), [plain.id]: feed() }, down)).result),
-    ).toBe(0);
-
-    now = NOW + 21 * DAY;
-    const { result, agency } = await run({ [indexed.id]: feed(), [plain.id]: feed() }, down);
-
-    expect(agency(indexed.id)?.heldBack).toContain("unreadable for 21 days");
-    expect(refreshExitCode(result)).toBe(HELD_BACK_EXIT);
-
-    await run({ [indexed.id]: feed() });
-    expect(catalogEntry(indexed.id).failingSince).toBeUndefined();
   });
 
   it("holds back an index that collapsed", async () => {

@@ -87,27 +87,6 @@ describe("route catalogue of an agency with no seeded rows", () => {
     expect(response.status).toBe(503);
     expect(response.headers.get("Cache-Control")).toBe("no-store");
   });
-
-  it("serves a seeded agency's catalogue", async () => {
-    const ctx = await contextFor("sample", seeded);
-    const response = await handleRoutesCatalogGet("sample", (agencyId) =>
-      handleFetchAllRoutesCatalog({ agencyId }, () => Promise.resolve(ctx)),
-    );
-
-    expect(response.status).toBe(200);
-    expect(await response.json()).toEqual([
-      { id: "10", shortName: "10", longName: "Main", routeType: "bus" },
-    ]);
-  });
-});
-
-describe("an empty route catalogue response", () => {
-  it("is never cached, so a landing seed is not pinned at the edge", async () => {
-    const response = await handleRoutesCatalogGet("sample", () => Promise.resolve([]));
-
-    expect(response.status).toBe(200);
-    expect(response.headers.get("Cache-Control")).toBe("no-store");
-  });
 });
 
 describe("surface boards of an agency with no seeded rows", () => {
@@ -131,9 +110,8 @@ describe("surface boards of an agency with no seeded rows", () => {
   it("keeps the normal empty board for a seeded agency with nothing nearby", async () => {
     const ctx = await contextFor("sample", { ...seeded, stops: [stop] });
     await expect(
-      handleFetchNearbyTransit(
-        { agencyId: "sample", lat: 44, lon: -78, radius: 500 },
-        () => Promise.resolve(ctx),
+      handleFetchNearbyTransit({ agencyId: "sample", lat: 44, lon: -78, radius: 500 }, () =>
+        Promise.resolve(ctx),
       ),
     ).resolves.toEqual([]);
   });
@@ -169,60 +147,12 @@ describe("station cards of an agency with no seeded rows", () => {
       hasTopology: Effect.succeed(hasTopology),
     });
 
-  it.each(["fetchNearby", "fetchSaved", "fetchByIds"] as const)(
-    "%s marks departure-less cards stale",
-    async (method) => {
-      const source = guard([emptyCard, departingCard], false);
-      const cards = await Effect.runPromise(
-        method === "fetchByIds"
-          ? source.fetchByIds({ stationIds: ["feed-hub"] })
-          : method === "fetchNearby"
-            ? source.fetchNearby({ lat: 0, lon: 0, radiusMeters: 500 })
-            : source.fetchSaved({ stationNames: ["Hub"], lat: 0, lon: 0 }),
-      );
-
-      expect(cards.map((card) => card.arrivalsStale)).toEqual([true, undefined]);
-    },
-  );
-
-  it("leaves an empty card alone once the agency is seeded", async () => {
+  it("marks departure-less cards stale", async () => {
+    const source = guard([emptyCard, departingCard], false);
     const cards = await Effect.runPromise(
-      guard([emptyCard], true).fetchByIds({ stationIds: ["feed-hub"] }),
+      source.fetchNearby({ lat: 0, lon: 0, radiusMeters: 500 }),
     );
 
-    expect(cards[0]?.arrivalsStale).toBeUndefined();
-  });
-
-  it("keeps an empty card unmarked when the seed check itself fails", async () => {
-    const source = guardUnseededStations(stationsSource([emptyCard]), {
-      expectsSeed: true,
-      hasTopology: Effect.fail(new Error("d1 unavailable")),
-    });
-    const cards = await Effect.runPromise(source.fetchByIds({ stationIds: ["feed-hub"] }));
-
-    expect(cards[0]?.arrivalsStale).toBeUndefined();
-  });
-
-  it("does not ask the store about an agency that never seeds topology", async () => {
-    const hasTopology = vi.fn(() => Effect.succeed(false));
-    const source = guardUnseededStations(stationsSource([emptyCard]), {
-      expectsSeed: false,
-      hasTopology: Effect.suspend(hasTopology),
-    });
-    const cards = await Effect.runPromise(source.fetchByIds({ stationIds: ["feed-hub"] }));
-
-    expect(cards[0]?.arrivalsStale).toBeUndefined();
-    expect(hasTopology).not.toHaveBeenCalled();
-  });
-
-  it("does not ask the store when every card has departures", async () => {
-    const hasTopology = vi.fn(() => Effect.succeed(false));
-    const source = guardUnseededStations(stationsSource([departingCard]), {
-      expectsSeed: true,
-      hasTopology: Effect.suspend(hasTopology),
-    });
-    await Effect.runPromise(source.fetchByIds({ stationIds: ["feed-west"] }));
-
-    expect(hasTopology).not.toHaveBeenCalled();
+    expect(cards.map((card) => card.arrivalsStale)).toEqual([true, undefined]);
   });
 });

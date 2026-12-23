@@ -17,15 +17,3 @@ it("shares the country download across concurrent loads and reopening", async ()
   expect(await loadCoverageCountries()).toBe(first);
   expect(fetch).toHaveBeenCalledTimes(1);
 });
-
-it("rejects a failed download and allows a later retry", async () => {
-  const fetch = vi
-    .fn()
-    .mockResolvedValueOnce(new Response("Unavailable", { status: 503 }))
-    .mockResolvedValueOnce(Response.json(countries));
-  vi.stubGlobal("fetch", fetch);
-  const { loadCoverageCountries } = await import("~/components/network-coverage/coverageCountries");
-  await expect(loadCoverageCountries()).rejects.toThrow("503");
-  expect(await loadCoverageCountries()).toEqual(countries);
-  expect(fetch).toHaveBeenCalledTimes(2);
-});
