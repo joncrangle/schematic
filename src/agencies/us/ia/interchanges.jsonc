@@ -159,8 +159,8 @@
         "layout": "vertical"
       },
       "cambus": {
-        "dx": 56,
-        "dy": 56,
+        "dx": -56,
+        "dy": -56,
         "layout": "vertical"
       },
       "coralville-transit": {

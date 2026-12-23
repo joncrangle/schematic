@@ -53,20 +53,6 @@ function compile() {
       /\b(?:if|unless|in the event|in case|except|excluding|other than|on weekends|weekdays)\b|\b(?:not|won't)\b.*\bafter \d/u,
     paratransitOnly:
       /\b(?:except|excluding|other than)(?: for)? (?:(?:the|ada|our) )*(?:paratransit|access|dialysis|emergency|essential|medical)\b/u,
-    /** Service on part of a stated day. */
-    partDay: /\b(?:after|before|until|till) (?:\d{1,2}(?::\d{2})? ?[ap]\.?m\b|noon|midnight)/u,
-    /** Something that runs, which a stop of everything leaves nothing to do. */
-    running:
-      /\b(?:operat\w*|run(?:s|ning)?|remains?|follow(?:s|ing)?|provided?) (?:[a-z]+ ){0,3}?(?:normally|as (?:normal|usual|scheduled)|(?:saturday|sunday|holiday|weekend|regular|normal|modified|reduced|limited)(?: level)? (?:service|schedules?|hours|routes?))\b/u,
-    denied: /\b(?:no|not)\b|n't\b/u,
-    /** A place whose closure a "we are closed" may mean instead of the service. */
-    office:
-      /\b(?:offices?|lobby|counters?|city hall|administrat\w+|customer service cent(?:er|re))\b/u,
-    /** Today joined to another day, which would otherwise be the only one read. */
-    todayAnd: new RegExp(
-      String.raw`\b(?:today|tonight),? (?:and|or|&|through|thru) (?:tomorrow|${DATE})`,
-      "u",
-    ),
     date: new RegExp(
       String.raw`(?<lead>\b(?:until|through|thru|to|till|by|resum\w*(?: (?:service|on|regular))*|reopen\w*(?: on)?|starting|beginning|effective|from|starts|since|as of)(?: on)? |- ?)?(?:(?:(?<weekday>${WEEKDAY}),? )?(?<month>${MONTH})\.? (?<day>\d{1,2})(?:st|nd|rd|th)?(?:,? (?<year>\d{4}))?(?<more>(?:(?:,| and|,? &| ?-| through| to) ?\d{1,2}(?!\d|:| ?[ap]\.?m)(?:st|nd|rd|th)?)*)|(?<alone>${WEEKDAY})\b|(?<holiday>christmas|new year'?s) (?<eve>eve|day)\b)`,
       "gu",
@@ -89,20 +75,11 @@ function patternsOf({ name, shortName }: Agency) {
   return found;
 }
 
-/**
- * Whether the days a text names include today, or undefined when it names none that start it.
- * A bare weekday or "tomorrow" is read from the day the text was posted. Given `since`, wording
- * that gives only its end starts on that day.
- */
-function coversToday(
-  text: string,
-  today: number,
-  posted = today,
-  since?: number,
-): boolean | undefined {
+/** Whether the days a text names include today, or undefined when it names none that start it. */
+function coversToday(text: string, today: number): boolean | undefined {
   const starts: number[] = [];
   const ends: number[] = [];
-  let isOpen = /\buntil further notice\b/u.test(text);
+  let isOpen = false;
   for (const { groups } of text.matchAll(compiled!.date)) {
     const { lead = "", weekday: _, month, day, year, more = "", alone, holiday, eve } = groups!;
     const isEnd = /^(?:until|through|thru|to|till|by|resum|reopen|-)/u.test(lead);
@@ -110,9 +87,9 @@ function coversToday(
     let first: number;
     if (alone) {
       const ahead = (WEEKDAYS.findIndex((name) => alone.startsWith(name)) + 7) % 7;
-      const days = (ahead - new Date(posted).getUTCDay() + 7) % 7;
+      const days = (ahead - new Date(today).getUTCDay() + 7) % 7;
       // One that something started on may have just passed.
-      first = posted + (lead && !isEnd && days > 3 ? days - 7 : days) * DAY;
+      first = today + (lead && !isEnd && days > 3 ? days - 7 : days) * DAY;
     } else {
       const named = holiday
         ? holiday === "christmas"
@@ -127,20 +104,15 @@ function coversToday(
         .map((candidate) => Date.parse(`${named[1]} ${named[0]} ${candidate} UTC`))
         .reduce((a, b) => (Math.abs(b - today) < Math.abs(a - today) ? b : a));
     }
-    // Service is back on the day it resumes.
-    if (/^(?:resum|reopen)/u.test(lead)) ends.push(first - DAY);
-    else (isEnd ? ends : starts).push(first);
+    (isEnd ? ends : starts).push(first);
     for (const [joined, number] of more.matchAll(/[^\d]*(\d+)\D*/gu)) {
       const date = new Date(first);
       const other = Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), Number(number));
       (/-|through|to/u.test(joined) ? ends : starts).push(other);
     }
   }
-  const isTodayJoined = compiled!.todayAnd.test(text);
-  if (isTodayJoined) starts.push(posted);
-  if (/\btomorrow\b/u.test(text) && (isTodayJoined || !/\b(?:today|tonight|now)\b/u.test(text)))
-    starts.push(posted + DAY);
-  if (!starts.length && since !== undefined) starts.push(since);
+  if (/\btomorrow\b/u.test(text) && !/\b(?:today|tonight|now)\b/u.test(text))
+    starts.push(today + DAY);
   if (!starts.length) return undefined;
   if (starts.includes(today)) return true;
   const first = Math.min(...starts);
@@ -151,23 +123,17 @@ function coversToday(
  * True when a notice plainly says that everything the agency runs has stopped today. The day is
  * the notice's update, which page readers set to the time of the read. Naming a route, stop,
  * station, trip or detour bounds the statement, and so does any wording this can't place.
- *
- * Given `now`, the day is now's instead, for a notice of any age. A statement without a date then
- * holds on the day it was posted or until further notice, and never beside service that runs.
  */
 export function statesWholeServiceStop(
   alert: GenericAlert,
   timeZone: string,
   agency: Agency = {},
-  now?: number,
 ): boolean {
   // Its closed days are already added beside it.
   if (alert.sourceFields?.closedDaysRead) return false;
   const { whole, bare } = patternsOf(agency);
-  const { part, kind, qualified, paratransitOnly, partDay, running, denied, office, DATE } =
-    compiled!;
-  const today = localDate(now ?? alert.updatedAt, timeZone);
-  const posted = now === undefined ? today : localDate(alert.startsAt || alert.updatedAt, timeZone);
+  const { part, kind, qualified, paratransitOnly, DATE } = compiled!;
+  const today = localDate(alert.updatedAt, timeZone);
   const read = (text: string) =>
     key(text.replace(/\[([^\]]*)\]\([^)]*\)/gu, "")).replace(/[‐‑‒–—]/gu, "-");
   const title = read(alert.title);
@@ -176,38 +142,17 @@ export function statesWholeServiceStop(
   );
   const isBounded = [title, ...lines].some((line) => part.test(line));
   const isTitleBounded = part.test(title) || (kind.test(title) && !whole.test(title));
-  // Service that runs today contradicts a stop of everything.
-  if (
-    now !== undefined &&
-    [title, ...lines].some(
-      (line) =>
-        running.test(line) &&
-        !denied.test(line) &&
-        !/\bparatransit\b/u.test(line) &&
-        coversToday(line, today, posted) !== false,
-    )
-  )
-    return false;
   const isDateAlone = new RegExp(String.raw`^(?:on )?${DATE}(?:,? \d{4})?:?$`, "u");
   return [title, ...lines].some((line, index, all) => {
     const text = RAISE_EXEMPT_CLAUSES.reduce((rest, clause) => rest.replace(clause, " . "), line);
     if (part.test(text) || (qualified.test(text) && !paratransitOnly.test(text))) return false;
-    const stated = whole.exec(text)?.[0];
-    if (!stated && (isBounded || !bare.test(text))) return false;
-    if (now !== undefined) {
-      if (partDay.test(text)) return false;
-      const mayMeanOffice = all.slice(0, index + 1).some((entry) => office.test(entry));
-      if (mayMeanOffice && stated && /\bclosed\b/u.test(stated)) return false;
-    }
+    if (!whole.test(text) && (isBounded || !bare.test(text))) return false;
     if (index > 0 && isTitleBounded) return false;
     const above = all[index - 1];
-    // A day named apart from the statement starts it, and the statement may give the end.
     const days =
-      coversToday(text, today, posted) ??
-      (index > 1 && above && isDateAlone.test(above)
-        ? coversToday(`${above}. ${text}`, today, posted)
-        : undefined) ??
-      coversToday(`${title}. ${text}`, today, posted);
-    return days ?? coversToday(text, today, posted, posted) === true;
+      coversToday(text, today) ??
+      (index > 1 && above && isDateAlone.test(above) ? coversToday(above, today) : undefined) ??
+      coversToday(title, today);
+    return days !== false;
   });
 }

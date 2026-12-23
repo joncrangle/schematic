@@ -836,61 +836,6 @@
       },
       "html": "<!doctype html><html><body><main><div class=\"content\"><p>Route 4 suspended</p></div></main></body></html>",
       "error": true
-    },
-    {
-      "name": "reads headings of several levels, ending a notice at a posting date that never times or titles one",
-      "noticeBlocks": {
-        "block": ".content",
-        "sections": {
-          "heading": [
-            "h1",
-            "h2",
-            "h3"
-          ],
-          "postedDates": true
-        },
-        "titleRoutes": true
-      },
-      "html": "<!doctype html><html><body><main><div class=\"content\"><p>Intro</p><h1>Wednesday, March 10, 2027</h1><h3>ROUTE 4 DETOUR</h3><p><strong>Missed stops:</strong></p><ul><li>Stop #1</li></ul><h2>Detour for Routes 4 and 7</h2><p>Stop #2 is missed.</p><h1>Sunday, March 7, 2027</h1><p>Stop #3 is closed until further notice.</p><h2>Route 7</h2><p>Stop #4 is missed.</p><h1>Monday, March 15, 2027</h1><p>No service.</p></div></main></body></html>",
-      "notices": [
-        {
-          "id": "https://example.test/notices#route-4-detour",
-          "title": "ROUTE 4 DETOUR",
-          "description": "Missed stops:\nStop #1\n[Details](https://example.test/notices)",
-          "routeIds": [
-            "R4"
-          ]
-        },
-        {
-          "id": "https://example.test/notices#detour-for-routes-4-and-7",
-          "title": "Detour for Routes 4 and 7",
-          "description": "Stop #2 is missed.\n[Details](https://example.test/notices)",
-          "routeIds": [
-            "R4",
-            "R7"
-          ]
-        },
-        {
-          "id": "https://example.test/notices#stop-3-is-closed-until-further-notice",
-          "title": "Stop #3 is closed until further notice.",
-          "description": "[Details](https://example.test/notices)",
-          "category": "notice-blocks-unrouted"
-        },
-        {
-          "id": "https://example.test/notices#route-7",
-          "title": "Route 7",
-          "description": "Stop #4 is missed.\n[Details](https://example.test/notices)",
-          "routeIds": [
-            "R7"
-          ]
-        },
-        {
-          "id": "https://example.test/notices#monday-march-15-2027",
-          "title": "Monday, March 15, 2027",
-          "description": "No service.\n[Details](https://example.test/notices)",
-          "category": "notice-blocks-unrouted"
-        }
-      ]
     }
   ]
 }
