@@ -6983,6 +6983,23 @@
     ]
   },
   {
+    "id": "flixbus-us-waco-transit-downtowntransit",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Waco Bus Stop",
+        "feedStopIds": [
+          "55e62a27-f4cb-4b3b-a978-f36921998a14"
+        ]
+      },
+      {
+        "agencyId": "waco-transit",
+        "stationName": "Downtown Transit Terminal",
+        "stationId": "terminal"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-wausau-metro-ride-transitcenter",
     "endpoints": [
       {
