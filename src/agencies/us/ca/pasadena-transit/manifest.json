@@ -117,6 +117,17 @@
     "routeLineMap": { "51s": "51" },
     "rules": [
       {
+        "priority": 510,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:no|not|suspen\\w+|cancel\\w*|clos\\w+)\\b)[\\s\\S]*\\broute \\d+ runs on a (?:saturday|sunday) schedule\\b"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
         "priority": 500,
         "match": { "sourceField": "category", "sourceValue": "Service calendar" },
         "result": { "kind": "suspension", "severity": "severe" }

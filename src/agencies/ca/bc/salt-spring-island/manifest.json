@@ -134,8 +134,21 @@
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/Vancouver",
+    "closureNames": ["Salt Spring Transit"],
     "lineIds": ["1-SSI", "2-SSI", "3-SSI", "4-SSI", "5-SSI", "7-SSI"],
     "rules": [
+      {
+        "priority": 210,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike|detour\\w*)\\b)(?![\\s\\S]*\\bno service (?:to|at|for|along|between|past)\\b)[\\s\\S]*\\bno (?:transit )?service\\b"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
       {
         "priority": 100,
         "match": {

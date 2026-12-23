@@ -118,9 +118,21 @@
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
     "lineIds": ["1", "2", "3", "4", "5", "6", "7", "8"],
     "routeLineMap": { "PK1": "1" },
     "rules": [
+      {
+        "priority": 510,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike|detour\\w*)\\b)[\\s\\S]*\\bcts will be closed to observe\\b"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
       {
         "priority": 500,
         "match": {
