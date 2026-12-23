@@ -689,13 +689,13 @@ describe("useNearbyQueries multi-agency", () => {
     );
   });
 
-  it("uses station-capable providers for saved stations and disables nearby stations without coverage", async () => {
+  it("asks only the selected agency for its saved stations and disables nearby stations without coverage", async () => {
     mockAllProviders.mockReturnValue([
       {
         manifest: { id: "ttc", stationService: { routeType: "subway" }, status: "active" },
       } as unknown as ReturnType<typeof import("../../src/agencies/registry").allProviders>[number],
       {
-        manifest: { id: "go", status: "experimental" },
+        manifest: { id: "go", stationService: { routeType: "rail" }, status: "experimental" },
       } as unknown as ReturnType<typeof import("../../src/agencies/registry").allProviders>[number],
     ] as unknown as ReturnType<typeof import("../../src/agencies/registry").allProviders>);
     const hook = renderHook({
