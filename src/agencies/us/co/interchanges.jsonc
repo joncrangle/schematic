@@ -4,6 +4,276 @@
 
 [
   {
+    "id": "boulder-hop-rtd-denver-29thstreet-59a8af834815",
+    "endpoints": [
+      {
+        "agencyId": "boulder-hop",
+        "stationName": "29th Street",
+        "stationId": "29th-street"
+      },
+      {
+        "agencyId": "rtd-denver",
+        "stationName": "30th St & Walnut St",
+        "feedStopIds": [
+          "10848"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "boulder-hop-rtd-denver-29thstreet-e18ff5a4f899",
+    "endpoints": [
+      {
+        "agencyId": "boulder-hop",
+        "stationName": "29th Street",
+        "stationId": "29th-street"
+      },
+      {
+        "agencyId": "rtd-denver",
+        "stationName": "28th St & Canyon Blvd",
+        "feedStopIds": [
+          "17989",
+          "35215"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "boulder-hop-rtd-denver-9thwalnut-989f625d2df0",
+    "endpoints": [
+      {
+        "agencyId": "boulder-hop",
+        "stationName": "9th & Walnut",
+        "stationId": "9th-walnut"
+      },
+      {
+        "agencyId": "rtd-denver",
+        "stationName": "Canyon Blvd & 9th St",
+        "feedStopIds": [
+          "12669",
+          "12670"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "boulder-hop-rtd-denver-9thwalnut-b57215bb2f8c",
+    "endpoints": [
+      {
+        "agencyId": "boulder-hop",
+        "stationName": "9th & Walnut",
+        "stationId": "9th-walnut"
+      },
+      {
+        "agencyId": "rtd-denver",
+        "stationName": "Canyon Blvd & 11th St",
+        "feedStopIds": [
+          "12662",
+          "12663"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "boulder-hop-rtd-denver-downtownboulder",
+    "endpoints": [
+      {
+        "agencyId": "boulder-hop",
+        "stationName": "Downtown Boulder Station",
+        "stationId": "boulder-station"
+      },
+      {
+        "agencyId": "rtd-denver",
+        "stationName": "Walnut St & 16th St",
+        "feedStopIds": [
+          "19776"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "boulder-hop-rtd-denver-folsomarapahoe-c7df6527931e",
+    "endpoints": [
+      {
+        "agencyId": "boulder-hop",
+        "stationName": "Folsom & Arapahoe",
+        "stationId": "folsom-arapahoe"
+      },
+      {
+        "agencyId": "rtd-denver",
+        "stationName": "Arapahoe Ave & Folsom St",
+        "feedStopIds": [
+          "19386"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "boulder-hop-rtd-denver-folsomarapahoe-d8ea52135dcd",
+    "endpoints": [
+      {
+        "agencyId": "boulder-hop",
+        "stationName": "Folsom & Arapahoe",
+        "stationId": "folsom-arapahoe"
+      },
+      {
+        "agencyId": "rtd-denver",
+        "stationName": "Arapahoe Ave & 23rd St",
+        "feedStopIds": [
+          "12207"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "boulder-hop-rtd-denver-pearlfolsom",
+    "endpoints": [
+      {
+        "agencyId": "boulder-hop",
+        "stationName": "Pearl & Folsom",
+        "stationId": "pearl-folsom"
+      },
+      {
+        "agencyId": "rtd-denver",
+        "stationName": "28th St & Spruce St",
+        "feedStopIds": [
+          "25325",
+          "26095"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "boulder-hop-rtd-denver-transfort-18theuclid",
+    "endpoints": [
+      {
+        "agencyId": "boulder-hop",
+        "stationName": "18th & Euclid",
+        "stationId": "18th-euclid",
+        "feedStopIds": [
+          "161576",
+          "161578",
+          "161580",
+          "161588",
+          "161623",
+          "161626",
+          "161658",
+          "161659",
+          "162477"
+        ]
+      },
+      {
+        "agencyId": "rtd-denver",
+        "stationName": "Broadway & Regent Dr",
+        "feedStopIds": [
+          "12585"
+        ]
+      },
+      {
+        "agencyId": "transfort",
+        "stationName": "18th & Euclid",
+        "feedStopIds": [
+          "909"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "boulder-hop-rtd-denver-transfort-downtownboulder",
+    "endpoints": [
+      {
+        "agencyId": "boulder-hop",
+        "stationName": "Downtown Boulder Station",
+        "stationId": "boulder-station"
+      },
+      {
+        "agencyId": "rtd-denver",
+        "stationName": "Downtown Boulder Station Gate B",
+        "feedStopIds": [
+          "10097",
+          "17985",
+          "18977",
+          "19825",
+          "24591",
+          "26100",
+          "26101",
+          "26102",
+          "26110",
+          "33236",
+          "33557",
+          "34279",
+          "34280",
+          "35518",
+          "35519",
+          "35520",
+          "35521",
+          "35522",
+          "99850",
+          "99852"
+        ]
+      },
+      {
+        "agencyId": "transfort",
+        "stationName": "CANYON & 14TH (DOWNTOWN BOULDER STATION GATE K)",
+        "feedStopIds": [
+          "910",
+          "917"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "boulder-hop-rtd-denver-transfort-junctionplace-6d0ab45ea7ad",
+    "endpoints": [
+      {
+        "agencyId": "boulder-hop",
+        "stationName": "Junction Place",
+        "stationId": "junction-place"
+      },
+      {
+        "agencyId": "rtd-denver",
+        "stationName": "2100 Block 30th St",
+        "feedStopIds": [
+          "10843"
+        ]
+      },
+      {
+        "agencyId": "transfort",
+        "stationName": "PEARL & 30TH (BOULDER JUNCTION)",
+        "feedStopIds": [
+          "937"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "boulder-hop-rtd-denver-transfort-junctionplace-f7a6e12c5e29",
+    "endpoints": [
+      {
+        "agencyId": "boulder-hop",
+        "stationName": "Junction Place",
+        "stationId": "junction-place"
+      },
+      {
+        "agencyId": "rtd-denver",
+        "stationName": "Boulder Junction at Depot Square Station Gate S2",
+        "feedStopIds": [
+          "25116",
+          "34449",
+          "34451",
+          "35398"
+        ]
+      },
+      {
+        "agencyId": "transfort",
+        "stationName": "PEARL & JUNCTION",
+        "feedStopIds": [
+          "916"
+        ]
+      }
+    ]
+  },
+  {
     "id": "bustang-south-line-rtd-denver-colorado",
     "endpoints": [
       {

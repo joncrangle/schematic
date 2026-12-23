@@ -21,6 +21,24 @@
     ]
   },
   {
+    "id": "las-cruces-roadrunner-scrtd-mesilla",
+    "endpoints": [
+      {
+        "agencyId": "las-cruces-roadrunner",
+        "stationName": "Aveniida de Mesilla & Calle de Santiago",
+        "feedStopIds": [
+          "152967",
+          "152969"
+        ]
+      },
+      {
+        "agencyId": "scrtd",
+        "stationName": "Mesilla",
+        "stationId": "mesilla"
+      }
+    ]
+  },
+  {
     "id": "las-cruces-roadrunner-scrtd-mesillavalleymall",
     "endpoints": [
       {
@@ -38,6 +56,45 @@
         "feedStopIds": [
           "209043"
         ]
+      }
+    ]
+  },
+  {
+    "id": "las-cruces-roadrunner-scrtd-nmsu-36436c6fc737",
+    "endpoints": [
+      {
+        "agencyId": "las-cruces-roadrunner",
+        "stationName": "Gregg & Espina (DACC)",
+        "feedStopIds": [
+          "153224",
+          "153226",
+          "153236",
+          "153237",
+          "153240"
+        ]
+      },
+      {
+        "agencyId": "scrtd",
+        "stationName": "NMSU",
+        "stationId": "nmsu"
+      }
+    ]
+  },
+  {
+    "id": "las-cruces-roadrunner-scrtd-nmsu-7e550cd6b4f8",
+    "endpoints": [
+      {
+        "agencyId": "las-cruces-roadrunner",
+        "stationName": "Gerald Thomas",
+        "feedStopIds": [
+          "153183",
+          "153225"
+        ]
+      },
+      {
+        "agencyId": "scrtd",
+        "stationName": "NMSU",
+        "stationId": "nmsu"
       }
     ]
   },
