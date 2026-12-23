@@ -576,6 +576,8 @@ import sartaManifestRaw from "./us/oh/sarta/manifest.json";
 import sartaSchematicRaw from "./us/oh/sarta/schematic.json";
 import tartaManifestRaw from "./us/oh/tarta/manifest.json";
 import tartaSchematicRaw from "./us/oh/tarta/schematic.json";
+import greaterPortlandMetroManifestRaw from "./us/me/greater-portland-metro/manifest.json";
+import greaterPortlandMetroSchematicRaw from "./us/me/greater-portland-metro/schematic.json";
 import partaManifestRaw from "./us/oh/parta/manifest.json";
 import partaSchematicRaw from "./us/oh/parta/schematic.json";
 import tankManifestRaw from "./us/ky/tank/manifest.json";
@@ -946,6 +948,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(tehamaTraxManifestRaw, tehamaTraxSchematicRaw),
   lazyDefinition(sartaManifestRaw, sartaSchematicRaw),
   lazyDefinition(tartaManifestRaw, tartaSchematicRaw),
+  lazyDefinition(greaterPortlandMetroManifestRaw, greaterPortlandMetroSchematicRaw),
   lazyDefinition(laketranManifestRaw, laketranSchematicRaw),
   lazyDefinition(partaManifestRaw, partaSchematicRaw),
   lazyDefinition(tankManifestRaw, tankSchematicRaw),

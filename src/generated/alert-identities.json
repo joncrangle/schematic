@@ -1179,6 +1179,21 @@
       },
       "tripBuckets": 2
     },
+    "greater-portland-metro": {
+      "sourceHash": "dc2863914b7326c5790e7daeb170698b50ce75a16a5f3325ae721d559b817319",
+      "generation": "6903576c3e1c150638d1262344b286ad71cf74875458de6acb1d32fba0e6aacf",
+      "trips": {
+        "0": {
+          "hash": "db419dd4092bee1a29e6510a1feee236218f90698e9bd9a4568ec57851d94afd",
+          "bytes": 49147
+        },
+        "1": {
+          "hash": "f575f1459af0633521af0a5a7abefe80e08fbd3e934d906913ab3fcc57c2fb73",
+          "bytes": 47787
+        }
+      },
+      "tripBuckets": 2
+    },
     "green-bay-metro": {
       "sourceHash": "3cd98521f5b29bd7214819ce41ddd0aa7f1348de22810ad7675b60a99160659c",
       "generation": "e5a4693ecd0c86ca20d5dd922f47a329d2080b141ea670bea05b4977357537e7",
