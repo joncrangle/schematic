@@ -1,0 +1,170 @@
+{
+  "id": "anchorage-people-mover",
+  "name": "Anchorage People Mover",
+  "shortName": "People Mover",
+  "serviceArea": "Anchorage and Eagle River, Alaska",
+  "brandColor": "#005DAA",
+  "locale": "en-US",
+  "timezone": "America/Anchorage",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ak"
+  },
+  "bounds": [
+    {
+      "minLat": 61.104,
+      "maxLat": 61.237,
+      "minLon": -149.984,
+      "maxLon": -149.709
+    },
+    {
+      "minLat": 61.291,
+      "maxLat": 61.333,
+      "minLon": -149.593,
+      "maxLon": -149.566
+    }
+  ],
+  "focus": {
+    "lat": 61.2166,
+    "lon": -149.8968
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Transit Center",
+      "lat": 61.2166,
+      "lon": -149.8968
+    },
+    {
+      "name": "Dimond Transit Center",
+      "lat": 61.1428,
+      "lon": -149.872
+    }
+  ],
+  "popularSurfaceRoutes": ["10", "20", "25", "30", "40", "35"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Data provided courtesy of MOA",
+    "url": "https://www.muni.org/Departments/transit/PeopleMover/Pages/default.aspx",
+    "license": "No explicit open-data licence or reuse terms were found. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "People Mover GTFS",
+        "url": "https://gtfs.muni.org/People_Mover.gtfs.zip",
+        "cacheFileName": "anchorage-people-mover-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#005DAA",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://bustracker.muni.org/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://bustracker.muni.org/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://bustracker.muni.org/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["10", "11", "20", "25", "30", "31", "35", "40", "41", "51", "55", "65", "85", "92"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "route cancelled",
+            "route canceled",
+            "routes cancelled",
+            "routes canceled",
+            "service cancelled",
+            "service canceled",
+            "service is cancelled",
+            "service is canceled",
+            "trips cancelled",
+            "trips canceled",
+            "not running",
+            "will not be running",
+            "not operating",
+            "will not run",
+            "will not operate",
+            "no bus service",
+            "no people mover bus service"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "will not run trips after"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "detour",
+            "detours",
+            "detoured",
+            "reroute",
+            "rerouted",
+            "not being served"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}
