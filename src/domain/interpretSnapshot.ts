@@ -1017,14 +1017,15 @@ function toAgencyAlert(
     (config.noServiceDateTimezone
       ? statedNoServiceDay(alert, config.noServiceDateTimezone)
       : undefined);
+  const impactDays = impactPeriod && (titlePeriod?.days ?? [impactPeriod]);
   const normalizedAlert: PreparedAlert = {
     ...alert,
     ...(impactPeriod
       ? {
           startsAt: impactPeriod.startsAt,
           endsAt: impactPeriod.endsAt,
-          activePeriods: [impactPeriod],
-          impactPeriods: [impactPeriod],
+          activePeriods: impactDays,
+          impactPeriods: impactDays,
         }
       : {}),
     lineId: alert.lineId,
@@ -1068,7 +1069,7 @@ function toAgencyAlert(
   const prepared = [...records.values()].map((source) => {
     const copy = prepareAlertEvidence(source, config, stationCandidates, options);
     const ownDate = readCopyDate(copy);
-    const ownPeriods = ownDate ? { ...ownDate, activePeriods: [ownDate] } : copy;
+    const ownPeriods = ownDate ? { ...ownDate, activePeriods: ownDate.days ?? [ownDate] } : copy;
     return { copy, ownDate, isCurrent: lifecycleFor(ownPeriods, now) === "active" };
   });
   // A planned or ended shown title states nothing live once a current copy dates the notice.
@@ -1487,7 +1488,7 @@ function withCopyPeriods(
 ): PreparedAlert {
   // A merged title date replaced the feed times, which an undated copy still needs.
   const added = copies.flatMap(
-    ({ copy, ownDate }) => ownDate ?? (isTitleDated ? periodsForAlert(copy) : []),
+    ({ copy, ownDate }) => ownDate?.days ?? ownDate ?? (isTitleDated ? periodsForAlert(copy) : []),
   );
   if (added.length === 0) return alert;
   const periods = foldAlertPeriods([...periodsForAlert(alert), ...added]);

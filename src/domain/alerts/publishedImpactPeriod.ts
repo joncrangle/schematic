@@ -25,7 +25,7 @@ export function zonedFormatter(timeZone: string, isTimed = false): Intl.DateTime
 }
 
 /** An unreadable date leaves feed times in charge, so one notice can't fail an agency's read. */
-export function readableDate<T extends Required<AlertPeriod>>(
+export function readableDate<T extends { readonly startsAt: number }>(
   read: () => T | undefined,
 ): T | undefined {
   try {
@@ -37,18 +37,101 @@ export function readableDate<T extends Required<AlertPeriod>>(
   }
 }
 
+/** A stated span, with its days apart when a notice lists several. */
+export type StatedPeriod = AlertPeriod & {
+  readonly startsAt: number;
+  readonly days?: readonly AlertPeriod[];
+};
+
 /** Publication age cannot bound explicitly stated service impacts. */
 export function publishedImpactPeriod(
   alert: GenericAlert,
   timeZone: string,
-): Required<AlertPeriod> | undefined {
+): StatedPeriod | undefined {
   return readableDate(() => statedImpactPeriod(alert, timeZone));
 }
 
-function statedImpactPeriod(
-  alert: GenericAlert,
-  timeZone: string,
-): Required<AlertPeriod> | undefined {
+const NAMED_DAYS: Readonly<Record<string, string>> = {
+  "christmas eve": "December 24",
+  "christmas day": "December 25",
+  "boxing day": "December 26",
+  "new years eve": "December 31",
+  "new years day": "January 1",
+};
+const HOLIDAY_LABEL = String.raw`(?:christmas|boxing|new year['’]?s?)(?: (?:eve|day))?`;
+/** A day joined to the one before it. Wording that the day begins says something new instead. */
+const LISTED_DAY = new RegExp(
+  String.raw`^(?:st|nd|rd|th)?(?:,? \d{4}\b)?(?:,? \(?(?:for )?${HOLIDAY_LABEL}\)?)?(?<join>,? (?:and|or|&|to|through|thru) |, | ?[-–—] ?)(?:on )?(?:(?:${HOLIDAY_LABEL},? \(?)?(?:(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day,? )?(?<dated>[A-Za-z]{3,}\.? \d{1,2}(?:st|nd|rd|th)?\b(?:,? \d{4}\b)?)|(?<bare>\d{1,2})(?:st|nd|rd|th)?(?=[,.;!)]|$| (?:and|or|&|to|through|thru|for|due|because|as|so|in)\b)|(?<named>(?:christmas|boxing|new year['’]?s) (?:eve|day)))(?!\)?,? (?:is|are|was|were|will|has|have|runs?|operates?|(?:our )?(?:regular|normal|full|reduced|modified|limited|saturday|sunday|weekend|holiday) (?:\w+ )?(?:service|schedule|hours))\b|\)? ?:(?!\d))`,
+  "iu",
+);
+const LOSS = /\b(?:no|not|closed|suspend\w*|suspension|cancel\w*)\b|n['’]t\b/iu;
+const RESUMES = /\b(?:resum\w*|return\w*|back to|regular|normal)\b/iu;
+const SENTENCE_END = /(?<=[.!?])(?<!\b[A-Z][a-z]{2,3}\.)\s+|\n+/gu;
+
+interface StatedDays {
+  /** The wording around the days, up to the next day that the same sentence names. */
+  readonly wording: string;
+  /** Calendar days as UTC midnights. */
+  readonly days: readonly number[];
+}
+
+/** The days each match names, with those listed after it; the pattern's first group is a date. */
+function statedDays(description: string, pattern: RegExp, reference: number): StatedDays[] {
+  const text = description.replace(/[^\S\n]+/gu, " ");
+  const read = (caption: string, from: number) =>
+    readableDate(() => calendarCaption(caption.replace(/(\d)(?:st|nd|rd|th)\b/giu, "$1"), from))
+      ?.startsAt;
+  const found: { readonly start: number; readonly end: number; readonly days: number[] }[] = [];
+  for (const match of text.matchAll(new RegExp(pattern, "giu"))) {
+    const first = read(match[1]!, reference);
+    // A day already read as part of a list states nothing more.
+    if (first === undefined || match.index < (found.at(-1)?.end ?? 0)) continue;
+    const days = [first];
+    let end = match.index + match[0].length;
+    const listed = () => LISTED_DAY.exec(text.slice(end).replace(/\n/gu, " "));
+    for (let next = listed(); next; next = listed()) {
+      const { join, dated, bare, named } = next.groups!;
+      const last = days.at(-1)!;
+      const date = new Date(last);
+      const day = bare
+        ? Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), Number(bare))
+        : read(dated ?? NAMED_DAYS[named!.toLowerCase().replace(/['’]/gu, "")]!, last);
+      if (day === undefined || day <= last || day - last > 31 * DAY) break;
+      if (/[-–—]|to|thr/iu.test(join!))
+        for (let between = last + DAY; between < day; between += DAY) days.push(between);
+      days.push(day);
+      end += next[0].length;
+    }
+    found.push({ start: match.index, end, days });
+  }
+  const breaks = [...text.matchAll(SENTENCE_END)].map(({ index }) => index);
+  /** Where the wording between two days stops being about the first one. */
+  const turn = (from: number, to: number) => {
+    const between = text.slice(from, to);
+    const [joint] = [...between.matchAll(/[,;]|\b(?:and|but|while|with)\b/giu)].slice(-1);
+    return joint ? from + joint.index : undefined;
+  };
+  return found.map(({ start, end, days }, index) => {
+    const [before, after] = [found[index - 1], found[index + 1]];
+    let from = breaks.filter((at) => at <= start).at(-1) ?? 0;
+    let to = breaks.find((at) => at >= end) ?? text.length;
+    if (before && before.end > from) from = turn(before.end, start) ?? before.end;
+    if (after && after.start < to) to = turn(end, after.start) ?? after.start;
+    return { wording: text.slice(from, to), days };
+  });
+}
+
+/** Each day kept apart, so service between them never reads as stopped. */
+function periodOf(stated: readonly StatedDays[], timeZone: string): StatedPeriod | undefined {
+  const days = [...new Set(stated.flatMap((item) => item.days))]
+    .sort((a, b) => a - b)
+    .map((day) => zonedPeriod({ startsAt: day, endsAt: day + DAY }, timeZone));
+  if (!days.length) return undefined;
+  const span = { startsAt: days[0]!.startsAt, endsAt: days.at(-1)!.endsAt };
+  return days.length > 1 ? { ...span, days } : span;
+}
+
+function statedImpactPeriod(alert: GenericAlert, timeZone: string): StatedPeriod | undefined {
   if (alert.impactPeriods?.length) return undefined;
   const formatter = zonedFormatter(timeZone);
   const parts = formatter.formatToParts(alert.updatedAt);
@@ -132,21 +215,36 @@ function statedImpactPeriod(
     }
     return { startsAt: midnightInZone(start, timeZone), endsAt: midnightInZone(end, timeZone) };
   }
+  const text = alert.description ?? "";
   if (/\b(?:affected services|service impacts|holiday)\b/iu.test(alert.title)) {
-    const occurrence =
-      /\bwhich occurs on\s+((?:(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+)?[A-Za-z]+\.?\s+\d{1,2}(?:,?\s+\d{4})?)/iu.exec(
-        alert.description ?? "",
-      )?.[1];
-    const period = occurrence ? calendarCaption(occurrence, reference) : undefined;
-    if (period) return zonedPeriod(period, timeZone);
+    const period = periodOf(
+      statedDays(
+        text,
+        /\bwhich occurs on\s+((?:(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+)?[A-Za-z]+\.?\s+\d{1,2}(?:,?\s+\d{4})?)/u,
+        reference,
+      ),
+      timeZone,
+    );
+    if (period) return period;
   }
+  const losses = [
+    /\b(?:transit detour|service detour|service cancellation|cancelled|canceled|suspended)\s+on\s+((?:(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+)?[A-Za-z]+\.?\s+\d{1,2}(?:,?\s+\d{4})?)/u,
+    /\b(?:no\s+(?:[\p{L}'’-]+\s+){0,6}service|not\s+(?:be\s+)?(?:running|operating))\s+on\s+(?:[\p{L}'’-]+,?\s+){0,4}?([A-Za-z]+\.?\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s+\d{4})?)\b/u,
+  ].flatMap((pattern) => statedDays(text, pattern, reference));
   if (/\b(?:holiday|remembrance day)\b/iu.test(alert.title) && /\bservice\b/iu.test(alert.title)) {
-    const occurrence =
-      /\bon\s+(?:[A-Za-z'’-]+\s+Day\s*[-–—]\s*)?((?:(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+)?[A-Za-z]+\.?\s+\d{1,2}(?:,?\s+\d{4})?)/iu.exec(
-        alert.description ?? "",
-      )?.[1];
-    const period = occurrence ? calendarCaption(occurrence, publicationReference) : undefined;
-    if (period) return zonedPeriod(period, timeZone);
+    const dated = statedDays(
+      text,
+      /\bon\s+(?:[A-Za-z'’-]+\s+Day\s*[-–—]\s*)?((?:(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+)?[A-Za-z]+\.?\s+\d{1,2}(?:,?\s+\d{4})?)/u,
+      publicationReference,
+    );
+    // A loss would rate a day with changed or resumed service as stopped too.
+    const lost = [...dated.filter(({ wording }) => LOSS.test(wording)), ...losses];
+    const changed = dated.filter(({ wording }) => !RESUMES.test(wording));
+    const period = periodOf(
+      lost.length ? lost : changed.length ? changed : dated.slice(0, 1),
+      timeZone,
+    );
+    if (period) return period;
   }
   if (/jour du souvenir/iu.test(alert.title)) {
     const occurrence = /\ble\s+(\d{1,2})\s+([\p{L}]+)(?:\s+(\d{4}))?/iu.exec(
@@ -160,23 +258,14 @@ function statedImpactPeriod(
       : undefined;
     if (period) return zonedPeriod(period, timeZone);
   }
-  const serviceOccurrence =
-    /\b(?:transit detour|service detour|service cancellation|cancelled|canceled|suspended)\s+on\s+((?:(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+)?[A-Za-z]+\.?\s+\d{1,2}(?:,?\s+\d{4})?)/iu.exec(
-      alert.description ?? "",
-    )?.[1];
-  const servicePeriod = serviceOccurrence
-    ? calendarCaption(serviceOccurrence, reference)
-    : undefined;
-  if (servicePeriod) return zonedPeriod(servicePeriod, timeZone);
-  const noServiceOccurrence =
-    /\b(?:no\s+(?:[\p{L}'’-]+\s+){0,6}service|not\s+(?:be\s+)?(?:running|operating))\s+on\s+(?:[\p{L}'’-]+,?\s+){0,4}?([A-Za-z]+\.?\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s+\d{4})?)\b(?!\s*(?:and|or|[-–]))/iu.exec(
-      alert.description ?? "",
-    )?.[1];
-  const noServicePeriod = noServiceOccurrence
-    ? calendarCaption(noServiceOccurrence.replace(/(\d{1,2})(?:st|nd|rd|th)\b/giu, "$1"), reference)
-    : undefined;
-  if (noServicePeriod) return zonedPeriod(noServicePeriod, timeZone);
-  return undefined;
+  const period = periodOf(losses, timeZone);
+  const isOpenEnded =
+    /\bnot (?:yet )?(?:been )?resumed\b/iu.test(text) ||
+    losses.some(({ wording }) => /\buntil further notice\b/iu.test(wording));
+  if (!period || !isOpenEnded) return period;
+  // The feed's own end stands unless it falls before the loss.
+  const endsAt = alert.endsAt && alert.endsAt > period.startsAt ? alert.endsAt : undefined;
+  return { startsAt: period.startsAt, endsAt };
 }
 
 const RANGE_DAY = String.raw`(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), ([A-Z][a-z]{2,8})\.? (\d{1,2})`;

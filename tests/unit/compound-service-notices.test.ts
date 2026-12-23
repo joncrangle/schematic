@@ -230,3 +230,30 @@ it.each([
     endsAt: Date.parse("2026-11-12T06:00:00Z"),
   });
 });
+
+it("closes each day a holiday notice lists, and no day between or before them", () => {
+  const posted = Date.parse("2026-12-20T18:00:00Z");
+  const severeOn = (day: string) => {
+    const now = Date.parse(`${day}T18:00:00Z`);
+    return interpretSnapshot(
+      {
+        header: { version: "test", timestamp: now },
+        tripUpdates: [],
+        vehiclePositions: [],
+        alerts: [
+          {
+            id: "holiday",
+            title: "Holiday service",
+            description:
+              "Buses run a Sunday schedule on December 24. There is no service on Dec. 25, 2026 and Jan. 1, 2027.",
+            startsAt: posted,
+            updatedAt: posted,
+          },
+        ],
+      },
+      { agencyId: "sample", now, interpretation: { titleDateTimezone: "America/Regina" } },
+    ).alerts.some(({ lifecycle, severity }) => lifecycle === "active" && severity === "severe");
+  };
+  const days = ["2026-12-24", "2026-12-25", "2026-12-27", "2027-01-01", "2027-01-02"];
+  expect(days.filter(severeOn)).toEqual(["2026-12-25", "2027-01-01"]);
+});
