@@ -1505,6 +1505,14 @@
       },
       "tripBuckets": 1
     },
+    "hazleton-transit": {
+      "sourceHash": "17be3219b1aec62fd07ba023f477791ae9daa7960d0f090f6fbdc646715c8c5b",
+      "generation": "ddd0b9b8bf6c541401de6f0843a1dff512d45530683b86149ac8e4dbdd439157",
+      "scope": {
+        "hash": "b000631a5fb4fafc8af90fe8d40b64a35d1e24f8b4c3d725a62083303e6a306f",
+        "bytes": 1695
+      }
+    },
     "hele-on": {
       "sourceHash": "da0d0a084c462ba17970f755cb297a71ae626f01047953ccc9b3c0a33247433d",
       "generation": "6148fbb7b4dbf665a6f22a67fbfa9c76b908737abe226398be6677f6bddf2078",
