@@ -1984,6 +1984,14 @@
           "180",
           "526"
         ]
+      },
+      {
+        "agencyId": "beaver-county-transit",
+        "stationName": "East Busway",
+        "stationId": "east-busway",
+        "feedStopIds": [
+          "1350"
+        ]
       }
     ],
     "badgeOffsets": {
@@ -1998,7 +2006,12 @@
       },
       "westmoreland-transit": {
         "dx": 0,
-        "dy": -36
+        "dy": -56,
+        "layout": "vertical"
+      },
+      "beaver-county-transit": {
+        "dx": 0,
+        "dy": 28
       }
     }
   },
