@@ -17,6 +17,7 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 | `tmix_anyride`         | Consat/Tmix AnyRide; see [Tmix AnyRide](#tmix-anyride)                                                                 |
 | `fleet_integrations`   | Supplemental live vehicle positions; see [Fleet Integrations](#fleet-integrations)                                     |
 | `transloc`             | Ride Systems JSON tracking; see [TransLoc](#transloc-ride-systems)                                                     |
+| `etaspot`              | ETA SPOT rider service, for tenants without its GTFS-Realtime export; see [ETA SPOT](#eta-spot-rider-service)          |
 | `bustime`              | Clever Devices XML or JSON tracking; see [BusTime](#clever-devices-bustime)                                            |
 | `connexionz`           | Trapeze Connexionz stop countdowns and route positions; see [Connexionz](#connexionz)                                  |
 | `swiftly`              | Swiftly JSON city tracking; see [Swiftly](#swiftly)                                                                    |
@@ -727,6 +728,44 @@ Vehicle fixes come from `GetMapVehiclePoints`. Core anchors the published
 time when the server omits that header. The vendor's vehicle `TimeStamp` can
 be hours ahead of its own server clock. Departure epochs are UTC instants.
 A failed optional vehicle poll keeps departures visible as a partial result.
+
+## ETA SPOT rider service
+
+Most ETA SPOT operators publish GTFS and GTFS-Realtime under
+`https://s3.amazonaws.com/etatransit.gtfs/<tenant>.etaspot.net/`
+(`trip_updates.pb`, `position_updates.pb`, `alerts.pb`). Use those when they
+exist. A tenant whose bucket answers 403 can declare `kind: "etaspot"`,
+`format: "json"`, its `https://<tenant>.etaspot.net/service.php` URL, `timeZone`,
+and `routeMap` from the vendor's route number (`get_routes`) to the static
+route_id.
+
+One `get_stop_etas` request returns every stop. Core reads it with
+`get_vehicles` and applies these rules:
+
+- `equipmentID: "-"` marks a timetable row, which is never listed.
+- A row for a named bus is live when it belongs to the run the bus is on now, or
+  when its `time` differs from its `schedule`. "On Time" rows for a later run
+  only repeat the timetable, and the vendor's GTFS-Realtime export omits them.
+- The service keeps estimating for a bus that has stopped reporting. Rows and
+  positions of a bus silent for more than eight minutes are dropped.
+- If the bus list fails, only rows whose `time` differs from `schedule` stay, and
+  the read is partial.
+- Rows carry no trip. Each takes the nearest call its route publishes at that
+  stop, by the row's `schedule`, within 15 minutes. Untimed calls are
+  interpolated. A row with no match keeps its departure but has no destination.
+
+Each bus is listed once per stop, for its next call there. At a loop's hub that
+is the arrival that ends the current run, so the hub shows the next departure
+only once the bus starts that run.
+
+Stop numbers are static stop_ids on tenants whose GTFS comes from ETA SPOT. When
+they aren't, declare `stopIdAliases: "static-code"` to join `extID` from
+`get_stops` to the static stop code, which costs one hourly request. Check every
+stop with `get_stops`, and list the misses in `stopIdOverrides`, keyed by the
+vendor's stop number. Rows at stops the static feed lacks can't appear on a card.
+
+Some tenants answer `Invalid Token!!` without the key their rider page sends.
+Declare it as `query_param` auth and keep it in a deployment secret.
 
 ## Clever Devices BusTime
 

@@ -1,0 +1,126 @@
+import * as Effect from "effect/Effect";
+import { expect, it } from "vitest";
+import type { ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
+import { createGenericGtfsRealtimeSource } from "~/infrastructure/realtime/genericGtfsRealtimeSource";
+
+// 11:58 PM in Denver, so a call just after midnight belongs to the next day.
+const now = Date.parse("2027-01-12T06:58:20Z");
+const at = (clock: string) => Date.parse(`2027-01-${clock}:00-07:00`);
+const topology = { agencyId: "sample", generatedAt: now, routes: [] };
+
+const row = (stopID: number, equipmentID: string, values: object = {}) => ({
+  ...{ stopID, routeID: 5, equipmentID, scheduleNumber: "23:30-A", minutes: 7 },
+  ...{ time: "12:05AM", schedule: "12:01AM" },
+  ...values,
+});
+const onTime = { time: "12:01AM", minutes: 3 };
+const bus = (equipmentID: string, values: object = {}) => ({
+  ...{ equipmentID, routeID: 5, scheduleNumber: "23:30-A", inService: 1 },
+  ...{ receiveTime: now - 5_000, lat: 40, lng: -105, h: 90 },
+  ...values,
+});
+
+/** Stop 11 is the hub; the vendor numbers it 7. Stop 12 is untimed in the published trip. */
+const getScheduledStopTimes = Object.assign(() => Effect.succeed(new Map()), {
+  tripsBetween: () =>
+    Effect.succeed([
+      {
+        ...{ tripId: "published", routeId: "R5", startsAt: at("12T00:00") },
+        calls: [
+          { sequence: 1, stopId: "11", arrival: -1800, departure: -1800 },
+          { sequence: 2, stopId: "12", arrival: null, departure: null },
+          { sequence: 3, stopId: "13", arrival: 1920, departure: 1920 },
+        ],
+      },
+    ]),
+}) as ScheduledStopLookup;
+
+let sequence = 0;
+function read(board: unknown, vehicles: unknown, maxSubrequests?: number) {
+  return Effect.runPromise(
+    createGenericGtfsRealtimeSource({
+      agencyId: "sample",
+      now: () => now,
+      getScheduledStopTimes,
+      getSourceAgencyScope: () =>
+        Effect.succeed({
+          routeIds: new Set(["R5"]),
+          stopIds: new Set(["11", "12", "13"]),
+          stopsByCode: new Map([["200", ["12"]]]),
+        }),
+      feeds: [
+        {
+          ...{ kind: "etaspot", format: "json", timeZone: "America/Denver" },
+          url: `https://etaspot-${++sequence}.test/service.php`,
+          routeMap: { "5": "R5" },
+          stopIdAliases: "static-code",
+          stopIdOverrides: { "7": "11" },
+        },
+      ],
+      fetch: (async (input) => {
+        const service = new URL(input instanceof Request ? input.url : String(input)).searchParams;
+        const body = {
+          get_stop_etas: board,
+          get_vehicles: vehicles,
+          get_stops: { get_stops: [{ id: 8, extID: "200" }] },
+        }[service.get("service")!];
+        return Response.json(body, { headers: { Date: new Date(now).toUTCString() } });
+      }) as typeof fetch,
+    }).fetchRealtime(topology, maxSubrequests === undefined ? undefined : { maxSubrequests }),
+  );
+}
+const board = (...enRoute: unknown[]) => ({ get_stop_etas: [{ id: 1, enRoute }] });
+const fleet = (...buses: unknown[]) => ({ get_vehicles: buses });
+
+it("lists a bus's current run and carried delays, never the timetable", async () => {
+  const result = await read(
+    board(
+      row(8, "on-time", onTime),
+      row(8, "late"),
+      row(8, "late", {
+        scheduleNumber: "00:30-A",
+        minutes: 38,
+        time: "12:36AM",
+        schedule: "12:32AM",
+      }),
+      row(8, "on-time", { ...onTime, scheduleNumber: "00:30-A" }),
+      row(8, "silent"),
+      row(8, "-", onTime),
+      row(7, "unlisted", { schedule: "11:31PM" }),
+      row(7, "unlisted-on-time", onTime),
+    ),
+    fleet(bus("on-time"), bus("late"), bus("silent", { receiveTime: now - 9 * 60_000 })),
+  );
+  expect(result.partial).toBe(false);
+  expect(result.vehicles.map(({ vehicleId }) => vehicleId)).toEqual(["on-time", "late"]);
+  expect(result.arrivals).toMatchObject([
+    // The untimed call sits halfway between its timepoints, at 12:01.
+    { vehicleId: "on-time", predictedTime: at("12T00:01"), delaySeconds: 0 },
+    { vehicleId: "late", predictedTime: at("12T00:05"), delaySeconds: 240, stopId: "12" },
+    { vehicleId: "late", predictedTime: at("12T00:36"), staticTripId: null },
+    { vehicleId: "unlisted", stopId: "11", staticTripId: "published", stopSequence: 1 },
+  ]);
+  expect(result.arrivals[0]).toMatchObject({ staticTripId: "published", stopSequence: 2 });
+});
+
+it("keeps readable rows beside a malformed one and rejects a board or refusal with none", async () => {
+  const vehicles = fleet(bus("late"));
+  const result = await read(board({ stopID: 8 }, row(8, "late")), vehicles);
+  expect(result).toMatchObject({ partial: true, arrivals: [{ vehicleId: "late" }] });
+  for (const unreadable of [board({ stopID: 8 }), { errors: ["Invalid Token!!"] }])
+    expect(await read(unreadable, vehicles)).toMatchObject({
+      partial: true,
+      vehicles: [{ vehicleId: "late" }],
+      arrivals: [],
+    });
+  await expect(read({ errors: [] }, { errors: [] })).rejects.toThrow();
+});
+
+it("reports no buses as empty and an unaffordable board as partial", async () => {
+  const quiet = board(row(8, "-", onTime));
+  expect(await read(quiet, fleet())).toMatchObject({ arrivals: [], vehicles: [], partial: false });
+  expect(await read(board(row(8, "late")), fleet(bus("late")), 2)).toMatchObject({
+    arrivals: [],
+    partial: true,
+  });
+});

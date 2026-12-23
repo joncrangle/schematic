@@ -8,6 +8,7 @@ import { fetchTripSparkArrivals } from "./tripspark/tripsparkSource";
 import { fetchBusTimeArrivals } from "./bustime/bustimeSource";
 import { fetchConnexionzArrivals } from "./connexionz/connexionzSource";
 import { fetchTranslocArrivals } from "./transloc/translocSource";
+import { fetchEtaSpotArrivals } from "./etaspot/etaspotSource";
 import { fetchSwiftlyArrivals } from "./swiftly/swiftlySource";
 import { feedMatchesScope } from "./feedScope";
 import { prepareScheduledPredictions } from "./scheduledPredictions";
@@ -636,6 +637,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
   const bustime = opts.feeds.find((feed) => feed.kind === "bustime");
   const connexionz = opts.feeds.find((feed) => feed.kind === "connexionz");
   const transloc = opts.feeds.find((feed) => feed.kind === "transloc");
+  const etaspot = opts.feeds.find((feed) => feed.kind === "etaspot");
   const swiftly = opts.feeds.find((feed) => feed.kind === "swiftly");
   const now = opts.now ?? (() => Date.now());
   const stationTripFeeds = opts.feeds.filter(
@@ -705,7 +707,8 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         passio !== undefined ||
         passioBoards !== undefined ||
         hubup !== undefined ||
-        transloc !== undefined
+        transloc !== undefined ||
+        etaspot !== undefined
       ) {
         return {
           byStop: new Map() as StationArrivals,
@@ -1172,6 +1175,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         !hubup &&
         !swiftly &&
         !transloc &&
+        !etaspot &&
         !bustime &&
         !connexionz &&
         !tripspark) ||
@@ -1202,6 +1206,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
             hubup ||
             swiftly ||
             transloc ||
+            etaspot ||
             bustime ||
             connexionz ||
             tripspark
@@ -1244,9 +1249,14 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                             ? fetchConnexionzArrivals(connexionz, arrivalOptions)
                             : transloc
                               ? fetchTranslocArrivals(transloc, arrivalOptions)
-                              : swiv
-                                ? fetchSwivArrivals(swiv, arrivalOptions)
-                                : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
+                              : etaspot
+                                ? fetchEtaSpotArrivals(etaspot, {
+                                    ...arrivalOptions,
+                                    stopIds: new Set(cardStopIds(station)),
+                                  })
+                                : swiv
+                                  ? fetchSwivArrivals(swiv, arrivalOptions)
+                                  : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
             const byStop = new Map<string, ArrivalPrediction[]>();
             for (const arrival of result.arrivals) {
               const rows = byStop.get(arrival.stopId!) ?? [];
