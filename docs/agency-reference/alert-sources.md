@@ -1863,34 +1863,9 @@ These run after decoding, for direct and daemon sources alike:
   the next sentence keeps ADA paratransit running. When a feed's period covers
   only the first of several closed days in a row, the next days are still added.
 
-  "FT and city offices will be closed on December 25" closes only offices, as do shared facilities,
-  lobbies, departments, customer service and ticket counters. It counts as a closure when the notice
-  may also say that service stops on a day that can't be read. "FT and its offices", "FT service and
-  offices" and wording that could mean either, such as "FT and offices" or "FT and customer service",
-  close the network.
-
-  "There will be no bus service" takes the day of the sentence before it when that sentence closes
-  offices or the agency on exactly stated days, as in "Our offices will be closed on December 25.
-  There will be no bus service." It takes none from another line, a range, or a sentence about
-  service running, part of the service or an early end. A loss with its own time or place takes none.
-
-  Numeric days read like named ones, as in "No bus service on 12/25". A United States agency's are
-  month first. Elsewhere a number above 12 in the notice must show the order, and a day that could be
-  either, such as "1/2", stays unread. So does a pair of the agency's own `lineIds` with nothing to
-  show that it is a day. The nearest year is taken, so "1/1" posted in December is next January.
-  "No trips after 8PM on 12/24" closes no day and says nothing of the next one, and a line that only
-  names holidays, as "Labor Day Holiday Closure", is passed over. The agency's name may stand before
-  "bus service", as in "There is no FT bus service on Monday, February 15".
-
   "All service will be suspended December 24 and December 25" and "All buses
   are suspended Christmas Day" close each listed day. An exception, a time or a
   range leaves the sentence unread.
-
-  A day may head its own suspension, as in "Monday, January 18th - FT service will
-  be suspended in honor of Martin Luther King Jr.'s birthday". The weekday must
-  match the date, and only a holiday may follow as the reason. A title naming
-  just a holiday and the stop, as in "MLK Day: Service suspended", casts no doubt
-  when that holiday is one of the days the text closes.
 
   A notice whose every stated closed day was read carries
   `sourceFields.closedDaysRead: true`. When
