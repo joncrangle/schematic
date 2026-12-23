@@ -39,6 +39,14 @@
       },
       "tripBuckets": 1
     },
+    "area-transportation-authority-north-central-pa": {
+      "sourceHash": "5876975b624eae8bd42409e43ef0afa04b5f703b9de742a4fd438b93316dcff3",
+      "generation": "dea74ce0c2e9d278761b9fd1ada5eae37469f4a73ae8e838d02c45dc903ad28a",
+      "scope": {
+        "hash": "4148b7f30cd00b07e1ba98e5364c504a78c876d38b816c207b35a393ebbb888e",
+        "bytes": 3692
+      }
+    },
     "arlington-transit": {
       "sourceHash": "c91bd7eb395b3ad527c02523dd56d599f09a64184591fb7f5450d3c12b77a9ba",
       "generation": "946c41a7f005bb5aa17560c9ed64c64cd942c04980ecf86282ab37d865176602",
