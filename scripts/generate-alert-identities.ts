@@ -30,7 +30,9 @@ export function alertIdentityNeeds(
         (feed) =>
           feed.kind === "bustime" ||
           feed.kind === "tripspark" ||
-          ((feed.kind === "vehicle_positions" || feed.kind === "trip_updates") &&
+          ((feed.kind === "vehicle_positions" ||
+            feed.kind === "trip_updates" ||
+            feed.kind === "etaspot") &&
             feed.stopIdAliases === "static-code"),
       ) ||
       alerts.some(
