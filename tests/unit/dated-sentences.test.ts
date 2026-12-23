@@ -378,6 +378,10 @@ describe("a full closure stated in a notice that can't be split", () => {
         "There will be no transit service on Christmas Day (December 25) or New Year’s Day (January 1).\nOn Boxing Day (December 26), transit will operate on a Sunday service schedule, with an earlier start time of 7 a.m.",
         [DAY_25, DAY_1],
       ],
+      [
+        "Fictional will close early at 6:30 PM on Christmas Eve, 12/24, and be closed on Christmas Day, 12/25. Services will resume on Saturday for normal operating hours.",
+        [DAY_25],
+      ],
     ])("adds each closed day of %j", (description, days) => {
       expect(daysFor(description)).toEqual(days);
     });
@@ -391,6 +395,7 @@ describe("a full closure stated in a notice that can't be split", () => {
     it.each([
       "Fictional will be closed on the following days: Friday, December 25 – New Year's Day",
       "There will be NO FTA service and the FTA Offices will be CLOSED on Christmas Day – Friday, December 25, 2026.\nDecember 25, 2026\nSunday schedule",
+      "The Harbor Station will close early at 6:30 PM on Christmas Eve, 12/24, and be closed on Christmas Day, 12/25.",
     ])("adds nothing for %j", (description) => {
       expect(daysFor(description)).toEqual([]);
     });
