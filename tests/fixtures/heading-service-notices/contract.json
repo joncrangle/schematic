@@ -1775,15 +1775,32 @@
       ]
     },
     {
-      "name": "embedded yearless notices reject an expired publication reference",
-      "html": "<div class=\"fts-jal-single-fb-post\"><div class=\"fts-jal-fb-message\">All routes will end service on November 7 at 6:00 PM.</div></div>",
-      "now": 1799150400000,
-      "publicationReference": {
-        "publicationYear": 2026,
-        "validFrom": "2026-01-01",
-        "validThrough": "2026-12-31"
-      },
-      "error": true
+      "name": "embedded holiday post loses service only on the days it says so",
+      "html": "<div class=\"fts-jal-single-fb-post\"><div class=\"fts-jal-fb-message\">The holiday season is upon us!<br>Thursday Dec 24 – Christmas Eve: \"Saturday Schedule\"<br>Friday Dec 25 – Christmas Day: No service<br>Saturday Dec 26 – Boxing Day: No service<br>Thursday Dec 31 – New Year’s Eve: \"Saturday Schedule\"<br>Friday Jan 1 – New Year’s Day: No service</div></div>",
+      "now": 1798038000000,
+      "timeZone": "America/Halifax",
+      "notices": [
+        {
+          "title": "The holiday season is upon us!",
+          "description": "The holiday season is upon us! Thursday Dec 24 – Christmas Eve: \"Saturday Schedule\" Friday Dec 25 – Christmas Day: No service Saturday Dec 26 – Boxing Day: No service Thursday Dec 31 – New Year’s Eve: \"Saturday Schedule\" Friday Jan 1 – New Year’s Day: No service",
+          "periodStartsAt": 1798171200000,
+          "endsAt": 1798862400000,
+          "activePeriods": [
+            {
+              "startsAt": 1798171200000,
+              "endsAt": 1798257600000
+            },
+            {
+              "startsAt": 1798257600000,
+              "endsAt": 1798344000000
+            },
+            {
+              "startsAt": 1798776000000,
+              "endsAt": 1798862400000
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "bulletin section excludes news cards and normal weather marker",

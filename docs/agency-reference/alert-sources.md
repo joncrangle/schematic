@@ -511,7 +511,8 @@ A yearless update-card archive or social post board declares a
 current. The field marks the board as known to be yearless; its dates record that
 publication and never expire the board. A card takes the latest occurrence of its
 date, because the board lists past posts, and an "until" date earlier in the year
-than its card is next year's. An abandoned board would therefore show old cards again. Card dates
+than its card is next year's. A social post takes the occurrence nearest its
+posting date. An abandoned board would therefore show old cards again. Card dates
 and explicit date ranges use the agency timezone.
 
 Reads heading-led sections inside a page's `main`, for operators mixing
@@ -1800,8 +1801,10 @@ both runtimes. Every parser still needs its Rust equivalent.
 
 `heading-service-notices` also reads Feed Them Social post cards and a
 Service Bulletins section of warning cards. Non-service social posts do not
-become advisories. Explicit closure dates use the notice's publication year,
-or a bounded `publicationReference` for a yearless social post. Stop closure
+become advisories. Yearless closure dates take the occurrence nearest the
+notice's update or posting date. A social post that states several days without
+service or with an early end gets one active period for each, so served days
+between them stay clear. Stop closure
 sentences preserve street abbreviations and exclude replacement stops.
 Direction-suffixed route tokens match aliases declared in `routeNames`.
 

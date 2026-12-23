@@ -298,3 +298,23 @@ it("retires only the older matching route hub relocation when a later restoratio
   expect(result[4].endsAt).toBeUndefined();
   expect(result[5].endsAt).toBeUndefined();
 });
+
+it.each([
+  ["2026-12-24T15:00:00Z", "upcoming", "normal"],
+  ["2026-12-25T15:00:00Z", "active", "severe"],
+  ["2026-12-28T15:00:00Z", "upcoming", "normal"],
+  ["2027-01-01T15:00:00Z", "active", "severe"],
+])("a holiday post read at %s is %s and %s", (at, lifecycle, severity) => {
+  const post = contract.cases.find((entry) => entry.notices?.[0]?.activePeriods)!;
+  const now = Date.parse(at);
+  const feed = decodeHeadingServiceNotices(
+    post.html,
+    "https://example.test/board",
+    now,
+    {},
+    {},
+    post.timeZone,
+  );
+  const snapshot = interpretSnapshot(feed, { agencyId: "sample", now });
+  expect(snapshot.alerts).toMatchObject([{ scope: "network", lifecycle, severity }]);
+});
