@@ -4,7 +4,8 @@ import {
 } from "./headingServiceNoticesParser";
 import { publishedAdvisoryTimestamp } from "./ghdNewsServiceAdvisoriesParser";
 import { decodeMunicipalNews } from "./municipalNews";
-import { parse, serializeOuter, type DefaultTreeAdapterTypes } from "parse5";
+import { serializeOuter, type DefaultTreeAdapterTypes } from "parse5";
+import { parsedPage } from "./parsedPage";
 import { stripHtml } from "./stripHtml";
 import { parseWallClock } from "./wallClock";
 import { formatNoticeText } from "./htmlNoticeText";
@@ -68,7 +69,7 @@ export function decodeLinkedServiceNotices(
 ): { feed: DecodedFeed; pageUrls: string[] } | undefined {
   const municipal = decodeMunicipalNews(html, source, now, timeZone);
   if (municipal) return municipal;
-  const all = elements(parse(html));
+  const all = elements(parsedPage(html));
   const feed: DecodedFeed = {
     header: { version: "linked-service-notices", timestamp: now },
     tripUpdates: [],

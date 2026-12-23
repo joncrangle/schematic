@@ -1,4 +1,5 @@
-import { parse, serializeOuter, type DefaultTreeAdapterTypes } from "parse5";
+import { serializeOuter, type DefaultTreeAdapterTypes } from "parse5";
+import { parsedPage } from "./parsedPage";
 import { stripHtml } from "./stripHtml";
 import { parseWallClock } from "./wallClock";
 import type { DecodedFeed, GenericAlert } from "./gtfsRealtimeDecoder";
@@ -244,7 +245,7 @@ export function embeddedServiceNotices(
   timeZone: string,
   reference?: PublicationReference,
 ): DecodedFeed | undefined {
-  const all = elements(parse(html));
+  const all = elements(parsedPage(html));
   const social = all.filter((n) => hasClass(n, "fts-jal-single-fb-post"));
   const bulletins: Element[] = [];
   let section = "";
