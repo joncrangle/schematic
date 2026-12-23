@@ -4441,7 +4441,7 @@
     }
   },
   {
-    "id": "flixbus-us-golden-empire-transit-bakersfield",
+    "id": "flixbus-us-golden-empire-transit-kern-transit-bakersfield",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
@@ -4455,8 +4455,23 @@
           "632",
           "633"
         ]
+      },
+      {
+        "agencyId": "kern-transit",
+        "stationName": "Bakersfield Amtrak",
+        "stationId": "bakersfield-amtrak"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "kern-transit": {
+        "dx": 0,
+        "dy": -36
+      },
+      "flixbus-us": {
+        "dx": 84.3,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "flixbus-us-golden-empire-transit-mckee",
@@ -4474,6 +4489,11 @@
         "feedStopIds": [
           "1004"
         ]
+      },
+      {
+        "agencyId": "kern-transit",
+        "stationName": "McKee Rd Park & Ride",
+        "stationId": "mckee-park-ride"
       }
     ]
   },
@@ -4624,6 +4644,40 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "flixbus-us-kern-transit-mojave",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Mojave (Carl's Jr.)",
+        "feedStopIds": [
+          "17510f41-25ea-4f88-98d9-2d76b6440ae0"
+        ]
+      },
+      {
+        "agencyId": "kern-transit",
+        "stationName": "Mojave",
+        "stationId": "mojave"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-kern-transit-tehachapiparkride",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Tehachapi (W Tehachapi Blvd)",
+        "feedStopIds": [
+          "11bd962f-350f-4e0d-bce9-d079e14e2386"
+        ]
+      },
+      {
+        "agencyId": "kern-transit",
+        "stationName": "Tehachapi Park & Ride",
+        "stationId": "tehachapi"
+      }
+    ]
   },
   {
     "id": "flixbus-us-kitsap-transit-kingstonferry",
