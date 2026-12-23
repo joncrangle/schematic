@@ -164,6 +164,15 @@ it.each([
   expect(refreshExitCode(result)).toBe(HELD_BACK_EXIT);
 });
 
+it("does not blame this host's network for feeds that arrive broken", async () => {
+  await refresh(both("20261220"));
+  const broken = new TextEncoder().encode("<html>maintenance</html>");
+
+  const result = await refresh({ timetabled: broken, identified: broken });
+
+  expect(refreshExitCode(result)).toBe(0);
+});
+
 /** A feed with `count` trips whose ids are `width` characters long. */
 function manyTrips(count: number, width: number, calls: number): Uint8Array {
   const ids = Array.from({ length: count }, (_, i) => String(i).padStart(width, "t"));

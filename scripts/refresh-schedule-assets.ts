@@ -105,7 +105,7 @@ export interface ScheduleAssetRefresh {
   readonly agencies: readonly AgencyRefresh[];
   /** Agencies whose assets wait on a feed date only D1 can confirm, left out without D1 access. */
   readonly needsD1?: readonly string[];
-  /** Every attempted agency's feed failed, which points at this runner. */
+  /** No attempted agency's feed arrived, which points at this runner. */
   readonly noFeedRead: boolean;
 }
 
@@ -228,6 +228,8 @@ export async function refreshScheduleAssets(
     string,
     { why: string; publisher: boolean; late?: { readonly urgent: boolean } }
   >();
+  /** A feed that arrived, even broken, shows this host's network works. */
+  let hasFeedArrived = false;
   const holdBack = (id: string, why: string, publisher = false) =>
     heldBack.set(id, { why, publisher });
   // Tolerated only for a while: a feed with no calendar would otherwise warn forever.
@@ -309,7 +311,9 @@ export async function refreshScheduleAssets(
       buffers = archives.buffers;
       if (!buffers.length || buffers.length !== config.feeds.length)
         throw new Error("incomplete feed set");
+      hasFeedArrived = true;
     } catch (error) {
+      if (findFeedSourceError(error) instanceof GtfsArchiveError) hasFeedArrived = true;
       // Everything up to here is reading the publisher's feed. Its failure is
       // recorded in this agency's turn, so no other agency's restore undoes it.
       await previous;
@@ -488,7 +492,9 @@ export async function refreshScheduleAssets(
   });
   const attempted = selected.filter((p) => !nextReads.has(p.manifest.id));
   const noFeedRead =
-    attempted.length > 0 && attempted.every((p) => heldBack.get(p.manifest.id)?.publisher);
+    !hasFeedArrived &&
+    attempted.length > 0 &&
+    attempted.every((p) => heldBack.get(p.manifest.id)?.publisher);
   return { agencies, noFeedRead, ...(needsD1.length ? { needsD1 } : {}) };
 }
 
