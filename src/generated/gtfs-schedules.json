@@ -3771,15 +3771,15 @@
       }
     },
     "santa-maria-regional-transit": {
-      "sourceHash": "98d037aefb4779b3cfbb6fc0c7eff4ea2286ed3817e88e0a2050c26ce954c9bd",
+      "sourceHash": "6d6a569e4f814350282204a25d5fedcf7b04d2e03bff2682a9162e67aa533131",
       "serviceDates": {
         "from": "20240527",
         "to": "20280104"
       },
       "packs": [
         {
-          "hash": "7991730e433176151e55c6f68c14b49f43057937a382393ffd46d298ab728760",
-          "bytes": 91680
+          "hash": "310bed9ea87ef53efdccd25682834ea6059bf2da3966c3e85c83d883537c98f7",
+          "bytes": 91870
         }
       ],
       "routes": {

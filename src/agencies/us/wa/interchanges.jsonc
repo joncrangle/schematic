@@ -72,24 +72,6 @@
     ]
   },
   {
-    "id": "community-transit-everett-transit-college",
-    "endpoints": [
-      {
-        "agencyId": "community-transit",
-        "stationName": "N Broadway & Tower St",
-        "feedStopIds": [
-          "1328",
-          "836"
-        ]
-      },
-      {
-        "agencyId": "everett-transit",
-        "stationName": "College Station",
-        "stationId": "college"
-      }
-    ]
-  },
-  {
     "id": "community-transit-everett-transit-island-transit-college",
     "endpoints": [
       {

@@ -3959,6 +3959,25 @@
     ]
   },
   {
+    "id": "amtrak-rutgers-nb-newbrunswickamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "New Brunswick Amtrak Station",
+        "feedStopIds": [
+          "NBK"
+        ]
+      },
+      {
+        "agencyId": "rutgers-nb",
+        "stationName": "HELIX H-1",
+        "feedStopIds": [
+          "48ce8d17-f612-45a7-a239-195cb23fd3c0"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-santa-clarita-transit-burbank",
     "endpoints": [
       {
@@ -4066,6 +4085,25 @@
         "stationName": "Tacoma (G St & Puyallup Ave)",
         "feedStopIds": [
           "a7137a16-4794-48ce-84b9-0b4bd47dd62b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-tarta-toledo",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Toledo",
+        "stationId": "toledo"
+      },
+      {
+        "agencyId": "tarta",
+        "stationName": "Broadway & Newton NW",
+        "feedStopIds": [
+          "1018",
+          "1021",
+          "1022"
         ]
       }
     ]
@@ -6089,52 +6127,6 @@
           "8746557",
           "8760224"
         ]
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-vermont-translines-albany",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Albany",
-        "stationId": "albany",
-        "feedStopIds": [
-          "8ded5e5b-ff83-4422-ad6d-71f3ba213b74",
-          "e610e851-1daf-4fc5-a236-0cb200f82fba"
-        ]
-      },
-      {
-        "agencyId": "vermont-translines",
-        "stationName": "Albany Greyhound Terminal",
-        "stationId": "albany-bus-terminal"
-      }
-    ],
-    "badgeOffsets": {
-      "flixbus-us": {
-        "dx": 76.6,
-        "dy": -28
-      },
-      "vermont-translines": {
-        "dx": 0,
-        "dy": -28
-      }
-    }
-  },
-  {
-    "id": "flixbus-us-vermont-translines-albanyinternationalairport",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Albany International Airport",
-        "feedStopIds": [
-          "cead898a-7afd-4029-baa9-7ce917963586"
-        ]
-      },
-      {
-        "agencyId": "vermont-translines",
-        "stationName": "Albany International Airport",
-        "stationId": "albany-airport"
       }
     ]
   },
