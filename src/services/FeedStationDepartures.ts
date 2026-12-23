@@ -2,6 +2,7 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import type { AgencyProvider } from "~/agencies";
 import { normalizeStationServices } from "~/agencies/types";
+import { closedDayCallTest } from "~/domain/surface/closedDays";
 import { StationsError } from "~/domain/surface/stationsSource";
 import { selectStationTripLookups } from "~/services/stationTripLookups";
 import type { BoardStationArrival } from "~/domain/surface/types";
@@ -69,6 +70,11 @@ export function fetchFeedStationDepartures(
       store
         .getAllRoutes()
         .pipe(Effect.map((all) => new Map(all.map((route) => [route.id, route.shortName]))));
+    const isClosedDayCall = closedDayCallTest(
+      provider.manifest.alertInterpretation?.statedClosures,
+      provider.manifest.timezone,
+      provider.manifest.alertInterpretation?.routeLineMap,
+    );
     const cards = yield* Effect.all(
       routeTypes.map((routeType) => {
         const modeRoutes = routes.filter((route) => route.routeType === routeType);
@@ -111,6 +117,7 @@ export function fetchFeedStationDepartures(
           directionLiterals: provider.manifest.directionLiterals,
           routeInterpretation: provider.manifest.routeInterpretation,
           routeLineMap: provider.manifest.alertInterpretation?.routeLineMap,
+          isClosedDayCall,
           routeShortNames: provider.manifest.routeShortNames,
           getRouteNames,
           staticRouteIdField: provider.staticTopology.routeIdField,
