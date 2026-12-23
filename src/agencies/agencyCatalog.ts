@@ -989,6 +989,8 @@ import detroitDdotManifestRaw from "./us/mi/detroit-ddot/manifest.json";
 import detroitDdotSchematicRaw from "./us/mi/detroit-ddot/schematic.json";
 import citibusManifestRaw from "./us/tx/citibus/manifest.json";
 import citibusSchematicRaw from "./us/tx/citibus/schematic.json";
+import sanJoaquinRtdManifestRaw from "./us/ca/san-joaquin-rtd/manifest.json";
+import sanJoaquinRtdSchematicRaw from "./us/ca/san-joaquin-rtd/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1517,4 +1519,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(murfreesboroTransitManifestRaw, murfreesboroTransitSchematicRaw),
   lazyDefinition(citibusManifestRaw, citibusSchematicRaw),
   lazyDefinition(gojoJonesboroManifestRaw, gojoJonesboroSchematicRaw),
+  lazyDefinition(sanJoaquinRtdManifestRaw, sanJoaquinRtdSchematicRaw),
 ];
