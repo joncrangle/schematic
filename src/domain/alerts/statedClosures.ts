@@ -48,6 +48,7 @@ import {
   splitListedLoss,
   standingList,
   suspendedDays,
+  allServiceSuspended,
   withDatedWeekdays,
   withLinksApart,
   withPlainDays,
@@ -541,7 +542,8 @@ function withoutSuspendedDays(text: string, agency: Agency): string {
       if (!/\bsuspend/iu.test(line)) return [line];
       return sentencesOf(line).flatMap((sentence) => {
         const read = suspendedDays(sentence);
-        return read && isAgencyService(read.subject, agency) ? read.sentences : [sentence];
+        if (read && isAgencyService(read.subject, agency)) return read.sentences;
+        return [allServiceSuspended(sentence) ?? sentence];
       });
     })
     .join("\n");
