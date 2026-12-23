@@ -70,32 +70,70 @@ const isNoVehicles = Schema.is(
 type EtaRow = typeof etaRowSchema.Type;
 /** A refused or unreadable board is left alone for one poll, so callers don't retry into a throttle. */
 const refusedBoards = new WeakMap<BoardFeed, number>();
-/** A failed single-route read pauses those reads alone, so it cannot cost the boards themselves. */
-const refusedRouteBoards = new WeakMap<BoardFeed, number>();
-/** When each single-route board was last asked for. */
-const routeBoardsSent = new WeakMap<BoardFeed, Map<string, number>>();
-/** When each uncached single-route board went to a host; the publisher counts them together. */
-const routeBoardBursts = new Map<string, number[]>();
+/**
+ * What has been asked of one host's single-route boards. The boards themselves are cached at the
+ * edge, so this is kept there too: an isolate that knew only its own reads would spend its budget
+ * on boards already cached and never reach the rest.
+ */
+interface RouteBoardLedger {
+  /** When each board was asked for, by tenant and read. */
+  sent: Record<string, number>;
+  /** When each tenant's route reads last failed, which pauses those reads alone. */
+  refused: Record<string, number>;
+}
+const routeBoardLedgers = new Map<string, RouteBoardLedger>();
+const routeLedgerKey = (host: string) => `https://passio-route-boards.schematic.invalid/v1/${host}`;
+const routeLedgerCache = (): Cache | undefined =>
+  (globalThis as { caches?: { default?: Cache } }).caches?.default;
+const latestTimes = (a: Record<string, number>, b: Record<string, number>) => {
+  const merged = { ...a };
+  for (const [key, at] of Object.entries(b)) merged[key] = Math.max(at, merged[key] ?? at);
+  return merged;
+};
+async function loadRouteLedger(host: string): Promise<RouteBoardLedger> {
+  let shared: Partial<RouteBoardLedger> | undefined;
+  try {
+    shared = (await (await routeLedgerCache()?.match(routeLedgerKey(host)))?.json()) as
+      | Partial<RouteBoardLedger>
+      | undefined;
+  } catch {
+    // Without the edge copy this isolate keeps its own count.
+  }
+  const ledger = routeBoardLedgers.get(host) ?? { sent: {}, refused: {} };
+  ledger.sent = latestTimes(ledger.sent, shared?.sent ?? {});
+  ledger.refused = latestTimes(ledger.refused, shared?.refused ?? {});
+  routeBoardLedgers.set(host, ledger);
+  return ledger;
+}
+async function saveRouteLedger(host: string, ledger: RouteBoardLedger): Promise<void> {
+  try {
+    await routeLedgerCache()?.put(
+      routeLedgerKey(host),
+      new Response(JSON.stringify(ledger), {
+        headers: { "Cache-Control": `public, max-age=${ROUTE_BOARD_BACKOFF_MS / 1000}` },
+      }),
+    );
+  } catch {
+    // A cache write cannot fail a read.
+  }
+}
 /** A board asked for within its cache time is free; a new one must fit both budgets. */
 function routeBoardCost(
-  feed: BoardFeed,
-  key: string,
+  ledger: RouteBoardLedger,
+  tenant: string,
+  read: string,
   now: number,
   mayAsk: boolean,
 ): "cached" | "new" | "over" {
-  const sent = routeBoardsSent.get(feed) ?? new Map<string, number>();
-  routeBoardsSent.set(feed, sent);
-  for (const [other, at] of sent)
-    if (now - at >= ROUTE_BOARD_INTERVAL_SECONDS * 1000 || now < at) sent.delete(other);
-  if (sent.has(key)) return "cached";
-  const host = new URL(feed.url).host;
-  const burst = (routeBoardBursts.get(host) ?? []).filter(
-    (at) => now - at < ROUTE_BOARD_BURST_MS && now >= at,
-  );
-  if (!mayAsk || sent.size >= ROUTE_BOARD_BUDGET || burst.length >= ROUTE_BOARD_BURST)
-    return "over";
-  sent.set(key, now);
-  routeBoardBursts.set(host, [...burst, now]);
+  for (const [key, at] of Object.entries(ledger.sent))
+    if (now - at >= ROUTE_BOARD_INTERVAL_SECONDS * 1000 || now < at) delete ledger.sent[key];
+  const key = `${tenant}|${read}`;
+  if (ledger.sent[key] !== undefined) return "cached";
+  const sent = Object.entries(ledger.sent);
+  const burst = sent.filter(([, at]) => now - at < ROUTE_BOARD_BURST_MS).length;
+  const ours = sent.filter(([other]) => other.startsWith(`${tenant}|`)).length;
+  if (!mayAsk || ours >= ROUTE_BOARD_BUDGET || burst >= ROUTE_BOARD_BURST) return "over";
+  ledger.sent[key] = now;
   return "new";
 }
 /** The route filter takes one of a route's pattern ids, which only this listing gives. */
@@ -343,14 +381,7 @@ export async function fetchPassioBoardArrivals(
   const callsByRead = new Map<(typeof reads)[number], BoardCall[]>();
   /** Wanted stops whose board came back full, so it may have left a departure out. */
   const fullStops = new Set<string>();
-  const routePaused = () => {
-    const refusedAt = refusedRouteBoards.get(feed);
-    return (
-      refusedAt !== undefined &&
-      clock() >= refusedAt &&
-      clock() - refusedAt < ROUTE_BOARD_BACKOFF_MS
-    );
-  };
+  let routeFailed = false;
   let reached = 0,
     boardsRead = 0,
     incomplete = selected.length < reads.length,
@@ -385,7 +416,7 @@ export async function fetchPassioBoardArrivals(
     } catch (error) {
       if (pattern) {
         incomplete = true;
-        refusedRouteBoards.set(feed, clock());
+        routeFailed = true;
         return full;
       }
       cause = error;
@@ -416,11 +447,11 @@ export async function fetchPassioBoardArrivals(
           if (!routeId) throw new Error("Passio row without a route");
           if (asksFor && options.routeIds?.size && !options.routeIds.has(routeId)) {
             // Only a route group is known to name a static route.
-            if (group === null) incomplete = true;
+            if (group === null && !pattern) incomplete = true;
             continue;
           }
           if (staleRow(row, feed.timeZone, now)) {
-            if (asksFor) incomplete = true;
+            if (asksFor && !pattern) incomplete = true;
             continue;
           }
           // The pattern position tells a loop's first call from the arrival that ends it.
@@ -459,7 +490,7 @@ export async function fetchPassioBoardArrivals(
         }
       }
     }
-    if (malformed > 0) incomplete = true;
+    if (malformed > 0 && !pattern) incomplete = true;
     // A response with nothing legible for these stops is no read at all.
     if (!pattern && (rows === 0 || malformed < rows)) {
       reached++;
@@ -484,10 +515,21 @@ export async function fetchPassioBoardArrivals(
     // The route and bus listings are the two requests ahead of the route boards.
     let budget = Math.floor(options.maxSubrequests ?? 40) - selected.length - 2;
     let uncached = ROUTE_BOARD_READ_REQUESTS - selected.length - 2;
-    if (refused() || routePaused() || budget < 0) {
-      incomplete = true;
+    // Choosing not to ask leaves the boards' own listing as it was, so none of these mark it.
+    if (refused() || budget < 0) return [];
+    const host = new URL(feed.url).host;
+    const ledger = await loadRouteLedger(host);
+    const failedAt = ledger.refused[feed.userId];
+    if (
+      failedAt !== undefined &&
+      clock() >= failedAt &&
+      clock() - failedAt < ROUTE_BOARD_BACKOFF_MS
+    )
       return [];
-    }
+    const pause = async () => {
+      ledger.refused[feed.userId] = clock();
+      await saveRouteLedger(host, ledger);
+    };
     let listing: Awaited<ReturnType<typeof listedPatterns>>;
     let running: Set<string>;
     try {
@@ -499,7 +541,7 @@ export async function fetchPassioBoardArrivals(
       );
     } catch {
       incomplete = true;
-      refusedRouteBoards.set(feed, clock());
+      await pause();
       return [];
     }
     // A board can also name a route no bus reports yet.
@@ -531,24 +573,24 @@ export async function fetchPassioBoardArrivals(
         queue.push(read(stops.slice(start, start + size), false, pattern));
     }
     // One at a time: these are the requests that add up to a burst.
-    while (queue.length > 0 && budget > 0 && !refused() && !routePaused()) {
+    while (queue.length > 0 && budget > 0 && !refused() && !routeFailed) {
       const next = queue.shift()!;
-      const key = JSON.stringify(next);
       // Boards left for a later read, which finds these ones cached and asks for those.
-      const cost = routeBoardCost(feed, key, clock(), uncached > 0);
-      if (cost === "over") {
-        incomplete = true;
-        continue;
+      const cost = routeBoardCost(ledger, feed.userId, JSON.stringify(next), clock(), uncached > 0);
+      if (cost === "over") continue;
+      if (cost === "new") {
+        uncached--;
+        // Written before the request, so a read starting meanwhile counts it.
+        await saveRouteLedger(host, ledger);
       }
-      if (cost === "new") uncached--;
       budget--;
       sent.push(next);
       const full = await readBoard(next);
+      if (routeFailed) await pause();
       // A route's own board can fill with arrivals and still leave a waiting departure out.
       if (feed.readFirstCalls && !next.firstCalls && full.length > 0)
         queue.push(read(full, true, next.pattern));
     }
-    if (queue.length > 0) incomplete = true;
     return sent;
   };
   const concurrency = feed.stopsPerRequest ? SPLIT_BOARD_CONCURRENCY : 1;

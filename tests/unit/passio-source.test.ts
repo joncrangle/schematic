@@ -467,7 +467,8 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
       };
       const readAll = () =>
         Effect.runPromise(source.fetchRealtime(manyRoutes, { stopIds: new Set([depot]) }));
-      expect((await readAll()).partial).toBe(true);
+      // Routes left for later leave the board's own listing as current as it was.
+      expect((await readAll()).partial ?? false).toBe(false);
       expect(asked).toEqual(routes.slice(0, 3));
       clock += 30_000;
       await readAll();
@@ -486,13 +487,108 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
       expect(routesAsked()).toEqual(["pattern-10"]);
     });
 
-    it("keeps the board's departures and stops asking when a route board is refused", async () => {
-      const { read, routesAsked } = await card(
+    it("marks the read a route board refused, and no later one while it waits", async () => {
+      const { provider, fetch, boardRequests } = setup(
         hub({ "pattern-20": new Response("<html>Forbidden</html>", { status: 403 }) }),
+        {},
+        twoRoutes,
       );
-      const station = await read();
-      expect(times(station)).toHaveLength(3);
-      expect(routesAsked()).toEqual(["pattern-20"]);
+      const source = provider.createRealtimeSource!({ fetch, now: () => now });
+      const twoServed = {
+        ...topology,
+        routes: ["10", "20"].map((routeId) => ({ ...topology.routes[0]!, routeId })),
+      };
+      const readBoth = () =>
+        Effect.runPromise(source.fetchRealtime(twoServed, { stopIds: new Set([depot]) }));
+      const first = await readBoth();
+      expect([first.partial ?? false, first.arrivals.length]).toEqual([true, 3]);
+      const second = await readBoth();
+      expect([second.partial ?? false, second.arrivals.length]).toEqual([false, 3]);
+      expect(boardRequests().filter((url) => url.searchParams.has("routeId"))).toHaveLength(1);
+    });
+
+    it("adds nothing from a stale route row and leaves the read unmarked", async () => {
+      const { provider, fetch } = setup(
+        hub({
+          "pattern-20": {
+            ETAs: {
+              [depot]: [
+                boardRow("d", depot, 5, {
+                  busId: 4,
+                  routeGroupId: "20",
+                  created: "2026-11-12 09:00:00",
+                }),
+              ],
+            },
+          },
+          "pattern-10": { ETAs: { [depot]: listed } },
+        }),
+        {},
+        twoRoutes,
+      );
+      const source = provider.createRealtimeSource!({ fetch, now: () => now });
+      const read = await Effect.runPromise(
+        source.fetchRealtime(
+          {
+            ...topology,
+            routes: ["10", "20"].map((routeId) => ({ ...topology.routes[0]!, routeId })),
+          },
+          { stopIds: new Set([depot]) },
+        ),
+      );
+      expect([read.partial ?? false, read.arrivals.length]).toEqual([false, 3]);
+    });
+
+    it("carries on from what another isolate asked, through the edge cache", async () => {
+      const stored = new Map<string, Response>();
+      vi.stubGlobal("caches", {
+        default: {
+          match: async (key: string) => stored.get(key)?.clone(),
+          put: async (key: string, response: Response) => void stored.set(key, response.clone()),
+          delete: async (key: string) => stored.delete(key),
+        },
+      });
+      const routes = Array.from({ length: 6 }, (_, i) => String(20 + i));
+      const asked: string[] = [];
+      const fetch = async (input: string | URL | Request) => {
+        const request = new Request(input);
+        const query = new URL(request.url).searchParams;
+        if (query.has("getRoutes"))
+          return Response.json(routes.map((id) => ({ myid: `p${id}`, groupId: id })));
+        if (query.has("getBuses"))
+          return Response.json({ buses: { a: routes.map((id) => ({ routeId: `p${id}` })) } });
+        const route = query.get("routeId");
+        if (route) asked.push(route);
+        return Response.json({ ETAs: { [depot]: route ? [] : listed } });
+      };
+      /** A module of its own, so nothing is remembered but what the edge holds. */
+      const isolate = async (at: number) => {
+        vi.resetModules();
+        const source = await import("../../src/infrastructure/realtime/passio/passioSource");
+        await source.fetchPassioBoardArrivals(
+          {
+            kind: "passio_boards",
+            url: "https://boards-isolates.example.test/board",
+            format: "json",
+            userId: "77",
+            timeZone: "America/Toronto",
+          },
+          {
+            fetch,
+            now: () => at,
+            stopIds: new Set([depot]),
+            routeIds: new Set(["10", ...routes]),
+          },
+        );
+      };
+      try {
+        await isolate(now);
+        await isolate(now + 32_000);
+        expect(asked).toEqual(routes.map((id) => `p${id}`));
+      } finally {
+        vi.unstubAllGlobals();
+        vi.resetModules();
+      }
     });
 
     it("asks nothing more for a board with room to spare", async () => {
