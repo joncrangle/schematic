@@ -1,0 +1,384 @@
+{
+  "viewBoxWidth": 1100,
+  "viewBoxHeight": 1240,
+  "lines": [
+    {
+      "id": "109",
+      "name": "109 LAX - Redondo Beach Pier",
+      "color": "#AC0000",
+      "points": [
+        {
+          "x": 600,
+          "y": 120
+        },
+        {
+          "x": 600,
+          "y": 200
+        },
+        {
+          "x": 520,
+          "y": 280
+        },
+        {
+          "x": 340,
+          "y": 280
+        },
+        {
+          "x": 340,
+          "y": 420
+        },
+        {
+          "x": 240,
+          "y": 520
+        },
+        {
+          "x": 240,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "102",
+      "name": "102 Metro K Line - Palos Verdes Blvd",
+      "color": "#0000FF",
+      "points": [
+        {
+          "x": 720,
+          "y": 380
+        },
+        {
+          "x": 720,
+          "y": 520
+        },
+        {
+          "x": 880,
+          "y": 520
+        },
+        {
+          "x": 820,
+          "y": 580
+        },
+        {
+          "x": 560,
+          "y": 580
+        },
+        {
+          "x": 560,
+          "y": 860
+        },
+        {
+          "x": 500,
+          "y": 920
+        },
+        {
+          "x": 240,
+          "y": 920
+        },
+        {
+          "x": 240,
+          "y": 1100
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "lax-transit-center",
+      "name": "LAX Transit Center",
+      "x": 600,
+      "y": 120,
+      "lines": ["109"],
+      "label": {
+        "x": 628,
+        "y": 128,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "main-holly",
+      "name": "Main St & Holly Ave",
+      "x": 420,
+      "y": 280,
+      "lines": ["109"],
+      "label": {
+        "x": 420,
+        "y": 250,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "plaza-el-segundo",
+      "name": "Plaza El Segundo",
+      "x": 340,
+      "y": 420,
+      "lines": ["109"],
+      "label": {
+        "x": 370,
+        "y": 428,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "manhattan-10th",
+      "name": "Manhattan Ave & 10th St",
+      "x": 240,
+      "y": 600,
+      "lines": ["109"],
+      "label": {
+        "x": 212,
+        "y": 608,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hermosa-8th",
+      "name": "Hermosa Ave & 8th St",
+      "x": 240,
+      "y": 760,
+      "lines": ["109"],
+      "label": {
+        "x": 212,
+        "y": 768,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "redondo-beach-pier",
+      "name": "Redondo Beach Pier",
+      "x": 240,
+      "y": 920,
+      "lines": ["109", "102"],
+      "label": {
+        "x": 212,
+        "y": 928,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "diamond-pch",
+      "name": "Diamond St & PCH",
+      "x": 420,
+      "y": 920,
+      "lines": ["102"],
+      "label": {
+        "x": 420,
+        "y": 956,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "palos-verdes-via-valencia",
+      "name": "Palos Verdes Blvd & Via Valencia",
+      "x": 240,
+      "y": 1100,
+      "lines": ["102"],
+      "label": {
+        "x": 268,
+        "y": 1108,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "redondo-beach-transit-center",
+      "name": "Redondo Beach Transit Center",
+      "x": 880,
+      "y": 520,
+      "lines": ["102"],
+      "label": {
+        "x": 880,
+        "y": 488,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "metro-k-redondo-beach",
+      "name": "Metro K Line Redondo Beach",
+      "x": 720,
+      "y": 380,
+      "lines": ["102"],
+      "label": {
+        "x": 748,
+        "y": 388,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "109": [
+      "lax-transit-center",
+      "main-holly",
+      "plaza-el-segundo",
+      "manhattan-10th",
+      "hermosa-8th",
+      "redondo-beach-pier"
+    ],
+    "102": [
+      "metro-k-redondo-beach",
+      "redondo-beach-transit-center",
+      "diamond-pch",
+      "redondo-beach-pier",
+      "palos-verdes-via-valencia"
+    ]
+  },
+  "stationAliases": {
+    "id:10984489": "lax-transit-center",
+    "id:5726884": "main-holly",
+    "id:5726840": "main-holly",
+    "id:5726893": "plaza-el-segundo",
+    "id:5726832": "plaza-el-segundo",
+    "id:5726904": "manhattan-10th",
+    "id:5726814": "manhattan-10th",
+    "id:5726914": "hermosa-8th",
+    "id:5726805": "hermosa-8th",
+    "id:5726722": "redondo-beach-pier",
+    "id:5726788": "diamond-pch",
+    "id:5726727": "diamond-pch",
+    "id:5726791": "palos-verdes-via-valencia",
+    "id:8318419": "redondo-beach-transit-center",
+    "id:5726763": "metro-k-redondo-beach"
+  },
+  "badges": [
+    {
+      "line": "109",
+      "num": "109",
+      "x": 272,
+      "y": 680,
+      "color": "#AC0000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "102",
+      "num": "102",
+      "x": 594,
+      "y": 720,
+      "color": "#0000FF",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1060,
+      "minY": 20,
+      "maxY": 1220
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -118.4177,
+    "refLonEast": -118.3527,
+    "refXWest": 240,
+    "refXEast": 880,
+    "refLatNorth": 33.9523,
+    "refLatSouth": 33.8165,
+    "refYNorth": 120,
+    "refYSouth": 1100
+  },
+  "stationIndex": [
+    {
+      "id": "diamond-pch",
+      "schematicId": "diamond-pch",
+      "name": "Diamond St & PCH",
+      "lat": 33.84515,
+      "lon": -118.386914,
+      "lines": ["102"],
+      "platformIds": ["5726727", "5726788"],
+      "departureRouteIds": ["4819"]
+    },
+    {
+      "id": "hermosa-8th",
+      "schematicId": "hermosa-8th",
+      "name": "Hermosa Ave & 8th St",
+      "lat": 33.859108,
+      "lon": -118.399065,
+      "lines": ["109"],
+      "platformIds": ["5726805", "5726914"],
+      "departureRouteIds": ["4815"]
+    },
+    {
+      "id": "10984489",
+      "schematicId": "lax-transit-center",
+      "name": "LAX Transit Center",
+      "lat": 33.9523,
+      "lon": -118.377782,
+      "lines": ["109"],
+      "platformIds": ["10984489"],
+      "departureRouteIds": ["4815"]
+    },
+    {
+      "id": "main-holly",
+      "schematicId": "main-holly",
+      "name": "Main St & Holly Ave",
+      "lat": 33.920702,
+      "lon": -118.415842,
+      "lines": ["109"],
+      "platformIds": ["5726840", "5726884"],
+      "departureRouteIds": ["4815"]
+    },
+    {
+      "id": "manhattan-10th",
+      "schematicId": "manhattan-10th",
+      "name": "Manhattan Ave & 10th St",
+      "lat": 33.883495,
+      "lon": -118.409983,
+      "lines": ["109"],
+      "platformIds": ["5726814", "5726904"],
+      "departureRouteIds": ["4815"]
+    },
+    {
+      "id": "5726763",
+      "schematicId": "metro-k-redondo-beach",
+      "name": "Metro K Line Redondo Beach",
+      "lat": 33.89507,
+      "lon": -118.36983,
+      "lines": ["102"],
+      "platformIds": ["5726763"],
+      "departureRouteIds": ["4819"]
+    },
+    {
+      "id": "5726791",
+      "schematicId": "palos-verdes-via-valencia",
+      "name": "Palos Verdes Blvd & Via Valencia",
+      "lat": 33.816544,
+      "lon": -118.38527,
+      "lines": ["102"],
+      "platformIds": ["5726791"],
+      "departureRouteIds": ["4819"]
+    },
+    {
+      "id": "plaza-el-segundo",
+      "schematicId": "plaza-el-segundo",
+      "name": "Plaza El Segundo",
+      "lat": 33.904669,
+      "lon": -118.393907,
+      "lines": ["109"],
+      "platformIds": ["5726832", "5726893"],
+      "departureRouteIds": ["4815"]
+    },
+    {
+      "id": "5726722",
+      "schematicId": "redondo-beach-pier",
+      "name": "Redondo Beach Pier",
+      "lat": 33.838584,
+      "lon": -118.390306,
+      "lines": ["102", "109"],
+      "platformIds": ["5726722"],
+      "departureRouteIds": ["4815", "4819"]
+    },
+    {
+      "id": "8318419",
+      "schematicId": "redondo-beach-transit-center",
+      "name": "Redondo Beach Transit Center",
+      "lat": 33.868022,
+      "lon": -118.356669,
+      "lines": ["102"],
+      "platformIds": ["8318419"],
+      "departureRouteIds": ["4819"]
+    }
+  ]
+}

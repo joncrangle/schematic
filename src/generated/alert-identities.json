@@ -110,6 +110,17 @@
       },
       "tripBuckets": 1
     },
+    "beach-cities-transit": {
+      "sourceHash": "531a94ccdf32727ca187f1350f1304a2a0cece6360a9cd6ccf6ea8aab5251267",
+      "generation": "3f0132ede8db0f31260bdf51b251c9cc2de4d5a599b94eabe0c7d475e29ff3cf",
+      "trips": {
+        "0": {
+          "hash": "b361b08b1bd6032a87bd1ab5952668c1c124292ab912528515cbc90857967a79",
+          "bytes": 8743
+        }
+      },
+      "tripBuckets": 1
+    },
     "bee-line": {
       "sourceHash": "538793b77c4f53df0615b1d127f05549364901d744399d4482612c087905e217",
       "generation": "9d852add8445f0bfa48ad1fd0eaec890190695b04af96d81bd81cf6819dfebf3",
