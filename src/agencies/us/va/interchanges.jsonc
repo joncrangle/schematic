@@ -269,6 +269,62 @@
     }
   },
   {
+    "id": "hrt-suffolk-transit-chesapeakesquare",
+    "endpoints": [
+      {
+        "agencyId": "hrt",
+        "stationName": "PORTSMOUTH & WEST CAPRI CIRCLE",
+        "feedStopIds": [
+          "1609"
+        ]
+      },
+      {
+        "agencyId": "suffolk-transit",
+        "stationName": "Chesapeake Square",
+        "stationId": "chesapeake-square"
+      }
+    ]
+  },
+  {
+    "id": "hrt-suffolk-transit-tidewatercollege",
+    "endpoints": [
+      {
+        "agencyId": "hrt",
+        "stationName": "MISSY ELLIOTT & COLLEGE",
+        "feedStopIds": [
+          "1752",
+          "1753",
+          "5732"
+        ]
+      },
+      {
+        "agencyId": "suffolk-transit",
+        "stationName": "Tidewater College",
+        "stationId": "tidewater-college"
+      }
+    ]
+  },
+  {
+    "id": "hrt-suffolk-transit-victorycrossing",
+    "endpoints": [
+      {
+        "agencyId": "hrt",
+        "stationName": "CAVALIER & MISSY ELLIOTT",
+        "feedStopIds": [
+          "1570",
+          "1588",
+          "1914",
+          "5697"
+        ]
+      },
+      {
+        "agencyId": "suffolk-transit",
+        "stationName": "Victory Crossing",
+        "stationId": "victory-crossing"
+      }
+    ]
+  },
+  {
     "id": "hrt-williamsburg-wata-capitollandingrd-82e60861669a",
     "endpoints": [
       {

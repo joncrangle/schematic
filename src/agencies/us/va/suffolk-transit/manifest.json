@@ -1,0 +1,249 @@
+{
+  "id": "suffolk-transit",
+  "name": "Suffolk Transit",
+  "shortName": "Suffolk Transit",
+  "serviceArea": "Suffolk, Virginia",
+  "brandColor": "#1F4E79",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "va"
+  },
+  "bounds": [
+    {
+      "minLat": 36.705,
+      "maxLat": 36.785,
+      "minLon": -76.75,
+      "maxLon": -76.51
+    },
+    {
+      "minLat": 36.785,
+      "maxLat": 36.9,
+      "minLon": -76.6,
+      "maxLon": -76.455
+    },
+    {
+      "minLat": 36.842,
+      "maxLat": 36.9,
+      "minLon": -76.455,
+      "maxLon": -76.41
+    },
+    {
+      "minLat": 36.785,
+      "maxLat": 36.835,
+      "minLon": -76.75,
+      "maxLon": -76.6
+    },
+    {
+      "minLat": 36.795,
+      "maxLat": 36.825,
+      "minLon": -76.425,
+      "maxLon": -76.345
+    }
+  ],
+  "focus": {
+    "lat": 36.73391,
+    "lon": -76.58105
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Transfer Station",
+      "lat": 36.73391,
+      "lon": -76.58105
+    },
+    {
+      "name": "North Suffolk Library",
+      "lat": 36.85191,
+      "lon": -76.47019
+    }
+  ],
+  "popularSurfaceRoutes": ["GR", "PI", "O", "R", "Y", "PU", "SWC", "SPCR"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Suffolk Transit (City of Suffolk); GTFS and live data by ETA Transit Systems",
+    "url": "https://www.suffolkva.us/429/Suffolk-Transit",
+    "license": "Published by the City of Suffolk without a key or terms gate. No explicit licence or reuse refusal was found. Attributed on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Suffolk Transit GTFS",
+        "url": "https://www.suffolkva.us/DocumentCenter/View/5568/Suffolk-Transit-GTFS?bidId=",
+        "cacheFileName": "suffolk-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F4E79",
+    "defaultTextColor": "#FFFFFF",
+    "routeIdField": "short_name"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "etaspot",
+        "url": "https://suffolktransit.etaspot.net/service.php",
+        "format": "json",
+        "pollIntervalSeconds": 30,
+        "timeZone": "America/New_York",
+        "routeMap": {
+          "1": "PU",
+          "2": "PI",
+          "3": "GR",
+          "4": "O",
+          "5": "R",
+          "6": "Y",
+          "9": "SWC",
+          "10": "SPCR",
+          "11": "CPF"
+        }
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "routeNames": {
+      "PU": ["Purple Route"],
+      "PI": ["Pink Route"],
+      "GR": ["Green Route"],
+      "O": ["Orange Route"],
+      "R": ["Red Route"],
+      "Y": ["Yellow Route"],
+      "SWC": ["Peanut Express"],
+      "SPCR": ["Seaport Express"],
+      "CPF": ["Seaport/Peanut Express Feeder"]
+    },
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": [
+            "\\btrip cancell?ed\\b|\\b\\d{1,2}:\\d{2} ?[ap]\\.?m\\.?\\b[^.]{0,80}\\bdepartures?\\b[^.]{0,80}\\bwill not (?:run|operate)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE", "NO_SERVICE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won\u2019t run",
+            "won\u2019t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "etaspot-announcements",
+      "url": "https://suffolktransit.etaspot.net/service.php?service=get_service_announcements",
+      "language": "en",
+      "timestampMode": "agency-local-wall-clock",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.suffolkva.us/429/Suffolk-Transit",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "pollIntervalSeconds": 600,
+      "noticeBlocks": {
+        "block": "[data-event-i-d]"
+      }
+    }
+  ]
+}

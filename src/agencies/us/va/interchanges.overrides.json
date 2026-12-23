@@ -1,0 +1,34 @@
+{
+  "hubs": [
+    {
+      "id": "hrt-suffolk-transit-chesapeakesquare",
+      "endpoints": [
+        {
+          "agencyId": "hrt",
+          "stationName": "PORTSMOUTH & WEST CAPRI CIRCLE",
+          "feedStopIds": ["1609"]
+        },
+        {
+          "agencyId": "suffolk-transit",
+          "stationName": "Chesapeake Square",
+          "stationId": "chesapeake-square"
+        }
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "left": {
+        "agencyId": "hrt",
+        "stationName": "COLLEGE & LAKE VIEW",
+        "feedStopIds": ["5161", "5162"]
+      },
+      "right": {
+        "agencyId": "suffolk-transit",
+        "stationId": "harbour-view-walmart",
+        "stationName": "Harbour View Walmart"
+      }
+    }
+  ],
+  "isolated": []
+}
