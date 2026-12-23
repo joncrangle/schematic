@@ -24,7 +24,7 @@ import { getDevRequestOrigin } from "~/services/devRequestOrigin";
 import { createServerAgencyRuntime } from "~/services/AgencyRuntimeServer";
 import { getScheduledStopTimes } from "~/services/ScheduleServer";
 import { getAlertIdentityLookups } from "~/services/AlertIdentityServer";
-import { selectStationTripLookups } from "~/services/stationTripLookups";
+import { memoizedStopNames, selectStationTripLookups } from "~/services/stationTripLookups";
 import type { ParsedSavedStationsInput } from "./StationsClient";
 import type { StationDeparturesQuery } from "~/domain/surface/stationsSource";
 import {
@@ -84,11 +84,7 @@ export function buildStationsSourceLayer(
         Effect.flatMap((store) => store.getAllRoutes()),
         Effect.map((routes) => new Map(routes.map((route) => [route.id, route.shortName]))),
       ),
-    getStopNames: (stopIds) =>
-      getStore.pipe(
-        Effect.flatMap((store) => store.getStopsByIds(stopIds)),
-        Effect.map((stops) => new Map(stops.map((stop) => [stop.id, stop.name]))),
-      ),
+    getStopNames: memoizedStopNames(id, getStore),
     fetch: upstreamFetch,
     locale: resolveContentLocale(locale, provider.manifest.locale),
   });

@@ -170,6 +170,12 @@ it.each([
     "Loop",
     true,
   ],
+  [
+    "loops under a sign that is only a number",
+    { patternEnds: ["hub-b", "hub-a"], headsign: "121" },
+    "Loop",
+    true,
+  ],
   ["has no known pattern", {}, "→ Fictional Hub", undefined],
 ] satisfies [string, Partial<TripTerminal>, string, true | undefined][])(
   "labels a hub departure whose trip %s",
@@ -1283,6 +1289,93 @@ describe("trips the timetable lacks", () => {
     expect(first).toMatchObject(expected);
     expect(first.minutes[0]).toBe(5);
   });
+});
+
+it("names trips the feed numbers its own way by their last listed call", async () => {
+  const lookedUp: string[] = [];
+  const rows = await townRows(
+    [
+      townTrip(concatBuffers(encodeString(1, "own-number"), encodeString(5, "4")), [
+        ["main-kerb", 3, 5],
+        ["harbour-kerb", 9, 20],
+      ]),
+    ],
+    {
+      feeds: [
+        {
+          kind: "trip_updates",
+          url: "https://example.test/town-trips",
+          format: "protobuf",
+          tripDirectionExtension: {
+            fieldNumber: 1001,
+            directionFieldNumber: 3,
+            values: { "1": 0 },
+          },
+        },
+      ],
+      getTripTerminals: (_routeId, tripIds) => {
+        lookedUp.push(...tripIds);
+        return Effect.succeed(new Map());
+      },
+      getStopNames: () => Effect.succeed(new Map([["harbour-kerb", "Harbour"]])),
+    },
+  );
+
+  expect(rows).toEqual([{ label: "→ Harbour", minutes: [5] }]);
+  // Each needless lookup is a billed database read.
+  expect(lookedUp).toEqual([]);
+});
+
+it.each([
+  ["a ring", [0, 1, 2, 0], { label: "Loop", isLoop: true }],
+  ["out and back", [0, 1, 2, 1, 0], { label: "", isLoop: undefined }],
+])("labels a TransLoc bus on a line drawn as %s", async (name, corners, expected) => {
+  const now = 1_700_000_000_000;
+  const schematic = makeStationSchematic(["Hub", "Mill", "Quay"], "TL-7");
+  const [line] = schematic.lines;
+  const source = createAgencyProvider({
+    manifest: makeTestManifest({
+      stationService: { routeType: "bus" },
+      realtime: {
+        feeds: [
+          {
+            kind: "transloc",
+            format: "json",
+            url: `https://${name.replaceAll(" ", "-")}.test/JSONPRelay.svc`,
+            routeIds: ["7"],
+            idPrefix: "TL-",
+          },
+        ],
+      },
+    }),
+    schematic: {
+      ...schematic,
+      // The middle corner sits off the straight line, so the ring encloses an area.
+      lines: [
+        { ...line!, points: corners.map((at) => ({ x: at * 40, y: at === 1 ? 90 : at * 10 })) },
+      ],
+      stationIndex: schematic.stationIndex!.map((station, index) => ({
+        ...station,
+        platformIds: [`TL-${index + 1}`],
+      })),
+    },
+  }).createStationsSource!({
+    fetch: (async () =>
+      Response.json([
+        {
+          RouteId: 7,
+          StopId: 1,
+          Times: [{ EstimateTime: `/Date(${now + 60_000})/`, VehicleId: 4 }],
+        },
+      ])) as unknown as typeof fetch,
+    now: () => now,
+  });
+
+  const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
+
+  expect(card!.arrivals).toHaveLength(1);
+  expect(card!.arrivals[0]).toMatchObject({ label: expected.label, times: [now + 60_000] });
+  expect(card!.arrivals[0]!.isLoop).toBe(expected.isLoop);
 });
 
 describe("a detoured trip listed twice", () => {

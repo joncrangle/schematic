@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import * as Effect from "effect/Effect";
 import { createGenericGtfsRealtimeSource } from "~/infrastructure/realtime/genericGtfsRealtimeSource";
+import { createGenericStationsSource } from "~/infrastructure/realtime/genericStationsSource";
 import { fetchTripSparkArrivals } from "~/infrastructure/realtime/tripspark/tripsparkSource";
 const now = Date.parse("2027-01-11T12:00:00Z");
 it("joins public codes, shares the anonymous handshake, and excludes timetable rows", async () => {
@@ -193,4 +194,60 @@ it("asks by stop id without stop codes and reads a zero-padded route number", as
   );
   expect(asked).toMatchObject([{ stopCode: "S1" }]);
   expect(result.arrivals).toMatchObject([{ stopId: "S1", routeId: "7" }]);
+});
+
+it.each([
+  ["Out Bound", { label: "Outbound", generatedLabel: "outbound" }],
+  ["Regular Loop", { label: "Loop", isLoop: true }],
+  ["South / Sud", { label: "Southbound", generatedLabel: "southbound" }],
+  ["Mill Stn.", { label: "→ Mill Stn." }],
+  // The route's own name says nothing about where the bus goes.
+  ["Express", { label: "" }],
+])("labels a departure whose site calls its direction %s", async (directionName, expected) => {
+  const source = createGenericStationsSource({
+    agencyId: "sample",
+    routeType: "bus",
+    now: () => now,
+    stations: [{ id: "S1", name: "Hub", lat: 43, lon: -79, lines: ["7"], platformIds: ["S1"] }],
+    feeds: [
+      {
+        kind: "tripspark",
+        format: "json",
+        url: `https://${directionName.replace(/\W+/g, "-").replace(/-$/, "")}.test`,
+        dateTimezone: "UTC",
+        vehicleTimeZone: "UTC",
+      },
+    ],
+    fetch: (async () =>
+      Response.json({
+        routeStopSchedules: [
+          {
+            routeNumber: "7",
+            routeName: "Express Weekday",
+            directionName,
+            stopTimes: [
+              {
+                tripPointId: "point",
+                estimatedDepartTimeUtc: "2027-01-11T12:03:00Z",
+                isRealtime: true,
+              },
+            ],
+          },
+        ],
+      })) as unknown as typeof fetch,
+    getSourceAgencyScope: () =>
+      Effect.succeed({
+        routeIds: new Set(["7"]),
+        stopIds: new Set(["S1"]),
+        stopsByCode: new Map(),
+      }),
+  });
+  const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["S1"] }));
+  const [row] = card!.arrivals;
+  expect({
+    label: row!.label,
+    ...(row!.generatedLabel ? { generatedLabel: row!.generatedLabel } : {}),
+    ...(row!.isLoop ? { isLoop: row!.isLoop } : {}),
+  }).toEqual(expected);
+  expect(row!.times).toEqual([now + 180_000]);
 });
