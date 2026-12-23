@@ -81,6 +81,30 @@
     }
   },
   {
+    "id": "chapel-hill-transit-flixbus-us-gotriangle-eubanksparkride",
+    "endpoints": [
+      {
+        "agencyId": "chapel-hill-transit",
+        "stationName": "Eubanks Park & Ride",
+        "stationId": "eubanks-park-and-ride"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Chapel Hill, NC",
+        "feedStopIds": [
+          "461b90c4-47ed-4e2a-ba4f-f403a79fb5af"
+        ]
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Eubanks Rd Park-and-Ride",
+        "feedStopIds": [
+          "1467"
+        ]
+      }
+    ]
+  },
+  {
     "id": "chapel-hill-transit-gotriangle-carrboroweaverstmarket-02b447d13888",
     "endpoints": [
       {
@@ -343,6 +367,23 @@
           "1418",
           "1419",
           "1425"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "davidson-county-transportation-flixbus-us-transportationcenter",
+    "endpoints": [
+      {
+        "agencyId": "davidson-county-transportation",
+        "stationName": "Transportation Center",
+        "stationId": "transit-center"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Lexington Davidson Co Trans Term",
+        "feedStopIds": [
+          "7c67c9a4-5eca-46df-9955-1ea613b72d4d"
         ]
       }
     ]

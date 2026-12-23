@@ -866,6 +866,17 @@
       },
       "tripBuckets": 1
     },
+    "davidson-county-transportation": {
+      "sourceHash": "0a957a1f38d35395a19ac95615189e55272b1c75c19c4248e76a6ddd38b841c6",
+      "generation": "694e2cfd484363ae527684e41408c528e18c9538f505c251ef69c36e30845a39",
+      "trips": {
+        "0": {
+          "hash": "ad342145ed9a5f8deca2ca454f7308c19be46b1f9759871a3070eaa758b103b1",
+          "bytes": 432
+        }
+      },
+      "tripBuckets": 1
+    },
     "dawson-creek": {
       "sourceHash": "622e6bbceee6ae479483effe99f641814781574d94b25c7e10a40538f1f62350",
       "generation": "801cd795bc80a93f735b581f544f38e5e9c9de32253be569792a814f9a0982e9",
