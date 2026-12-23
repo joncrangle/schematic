@@ -3893,7 +3893,7 @@
     ]
   },
   {
-    "id": "santa-maria-regional-transit-slo-rta-slogovernmentcenter",
+    "id": "santa-maria-regional-transit-slo-rta-slo-transit-slogovernmentcenter",
     "endpoints": [
       {
         "agencyId": "santa-maria-regional-transit",
@@ -3905,9 +3905,36 @@
       {
         "agencyId": "slo-rta",
         "stationName": "SLO Government Center",
-        "stationId": "government-center"
+        "stationId": "government-center",
+        "feedStopIds": [
+          "388",
+          "452"
+        ]
+      },
+      {
+        "agencyId": "slo-transit",
+        "stationName": "Downtown Transit Center",
+        "stationId": "downtown-transit-center",
+        "feedStopIds": [
+          "138",
+          "159",
+          "4",
+          "55",
+          "56",
+          "92"
+        ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "slo-transit": {
+        "dx": -71.05,
+        "dy": 28
+      },
+      "slo-rta": {
+        "dx": 86.45,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "santa-maria-regional-transit-slo-rta-transitcenter",
@@ -4156,6 +4183,151 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "slo-rta-slo-transit-grandatabbott",
+    "endpoints": [
+      {
+        "agencyId": "slo-rta",
+        "stationName": "Grand & McCollum",
+        "feedStopIds": [
+          "252",
+          "253",
+          "254",
+          "416"
+        ]
+      },
+      {
+        "agencyId": "slo-transit",
+        "stationName": "Grand at Abbott",
+        "stationId": "grand-abbott",
+        "feedStopIds": [
+          "101",
+          "125",
+          "127",
+          "144",
+          "145",
+          "146",
+          "147",
+          "166",
+          "169",
+          "6",
+          "7",
+          "99"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "slo-rta-slo-transit-higueraatmargarita-a9be4fc97507",
+    "endpoints": [
+      {
+        "agencyId": "slo-rta",
+        "stationName": "D M V",
+        "feedStopIds": [
+          "387"
+        ]
+      },
+      {
+        "agencyId": "slo-transit",
+        "stationName": "Higuera at Margarita",
+        "stationId": "higuera-margarita"
+      }
+    ]
+  },
+  {
+    "id": "slo-rta-slo-transit-higueraatmargarita-cd669520936e",
+    "endpoints": [
+      {
+        "agencyId": "slo-rta",
+        "stationName": "D M V",
+        "feedStopIds": [
+          "375",
+          "508",
+          "510"
+        ]
+      },
+      {
+        "agencyId": "slo-transit",
+        "stationName": "Higuera at Margarita",
+        "stationId": "higuera-margarita"
+      }
+    ]
+  },
+  {
+    "id": "slo-rta-slo-transit-higueraatsuburban",
+    "endpoints": [
+      {
+        "agencyId": "slo-rta",
+        "stationName": "Higuera at Suburban",
+        "feedStopIds": [
+          "386",
+          "419"
+        ]
+      },
+      {
+        "agencyId": "slo-transit",
+        "stationName": "Higuera at Suburban",
+        "stationId": "higuera-suburban",
+        "feedStopIds": [
+          "69",
+          "81"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "slo-rta-slo-transit-kennedylibrary-45cab42f9053",
+    "endpoints": [
+      {
+        "agencyId": "slo-rta",
+        "stationName": "Cal Poly Library",
+        "feedStopIds": [
+          "206"
+        ]
+      },
+      {
+        "agencyId": "slo-transit",
+        "stationName": "Kennedy Library",
+        "stationId": "kennedy-library"
+      }
+    ]
+  },
+  {
+    "id": "slo-rta-slo-transit-kennedylibrary-e933a2e9aa83",
+    "endpoints": [
+      {
+        "agencyId": "slo-rta",
+        "stationName": "Cal Poly Library",
+        "feedStopIds": [
+          "207"
+        ]
+      },
+      {
+        "agencyId": "slo-transit",
+        "stationName": "Kennedy Library",
+        "stationId": "kennedy-library"
+      }
+    ]
+  },
+  {
+    "id": "slo-rta-slo-transit-santarosapark",
+    "endpoints": [
+      {
+        "agencyId": "slo-rta",
+        "stationName": "Santa Rosa & Murray",
+        "feedStopIds": [
+          "210",
+          "395",
+          "453"
+        ]
+      },
+      {
+        "agencyId": "slo-transit",
+        "stationName": "Santa Rosa Park",
+        "stationId": "santa-rosa-park"
+      }
+    ]
   },
   {
     "id": "smart-sonoma-county-transit-cotati",
