@@ -1,0 +1,640 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "7",
+      "name": "Route 3",
+      "color": "#0000FF",
+      "points": [
+        {
+          "x": 760,
+          "y": 440
+        },
+        {
+          "x": 320,
+          "y": 440
+        },
+        {
+          "x": 320,
+          "y": 320
+        },
+        {
+          "x": 420,
+          "y": 220
+        },
+        {
+          "x": 520,
+          "y": 220
+        },
+        {
+          "x": 520,
+          "y": 320
+        },
+        {
+          "x": 1040,
+          "y": 320
+        },
+        {
+          "x": 1040,
+          "y": 440
+        },
+        {
+          "x": 760,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Route 4",
+      "color": "#236B7A",
+      "points": [
+        {
+          "x": 760,
+          "y": 440
+        },
+        {
+          "x": 1040,
+          "y": 440
+        },
+        {
+          "x": 1040,
+          "y": 320
+        },
+        {
+          "x": 320,
+          "y": 320
+        },
+        {
+          "x": 320,
+          "y": 520
+        },
+        {
+          "x": 240,
+          "y": 520
+        },
+        {
+          "x": 240,
+          "y": 440
+        },
+        {
+          "x": 760,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Route 2",
+      "color": "#F2559C",
+      "points": [
+        {
+          "x": 760,
+          "y": 440
+        },
+        {
+          "x": 760,
+          "y": 220
+        },
+        {
+          "x": 520,
+          "y": 220
+        },
+        {
+          "x": 520,
+          "y": 680
+        },
+        {
+          "x": 640,
+          "y": 800
+        },
+        {
+          "x": 760,
+          "y": 800
+        },
+        {
+          "x": 760,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Route 1",
+      "color": "#A72051",
+      "points": [
+        {
+          "x": 760,
+          "y": 440
+        },
+        {
+          "x": 760,
+          "y": 130
+        },
+        {
+          "x": 520,
+          "y": 130
+        },
+        {
+          "x": 520,
+          "y": 680
+        },
+        {
+          "x": 640,
+          "y": 800
+        },
+        {
+          "x": 760,
+          "y": 800
+        },
+        {
+          "x": 760,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Route 5",
+      "color": "#FF7415",
+      "points": [
+        {
+          "x": 760,
+          "y": 440
+        },
+        {
+          "x": 760,
+          "y": 620
+        },
+        {
+          "x": 880,
+          "y": 620
+        },
+        {
+          "x": 880,
+          "y": 680
+        },
+        {
+          "x": 140,
+          "y": 680
+        },
+        {
+          "x": 140,
+          "y": 600
+        },
+        {
+          "x": 240,
+          "y": 600
+        },
+        {
+          "x": 400,
+          "y": 440
+        },
+        {
+          "x": 760,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "74397",
+      "name": "ACE Shuttle",
+      "color": "#555555",
+      "points": [
+        {
+          "x": 760,
+          "y": 440
+        },
+        {
+          "x": 720,
+          "y": 400
+        },
+        {
+          "x": 140,
+          "y": 400
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Transit Center",
+      "x": 760,
+      "y": 440,
+      "lines": ["10", "11", "7", "6", "8", "74397"],
+      "label": {
+        "x": 788,
+        "y": 412,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lathrop-ace",
+      "name": "Lathrop ACE",
+      "x": 140,
+      "y": 400,
+      "lines": ["74397"],
+      "label": {
+        "x": 140,
+        "y": 370,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cherry-lane",
+      "name": "Cherry Lane",
+      "x": 520,
+      "y": 440,
+      "lines": ["10", "11", "7", "6", "8"],
+      "label": {
+        "x": 545,
+        "y": 468,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "promenade",
+      "name": "Promenade Shops",
+      "x": 520,
+      "y": 680,
+      "lines": ["10", "11", "8"],
+      "label": {
+        "x": 495,
+        "y": 648,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "main-rina",
+      "name": "Main & Rina",
+      "x": 760,
+      "y": 800,
+      "lines": ["10", "11"],
+      "label": {
+        "x": 760,
+        "y": 835,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mission-ridge",
+      "name": "Mission Ridge",
+      "x": 760,
+      "y": 620,
+      "lines": ["10", "8"],
+      "label": {
+        "x": 735,
+        "y": 595,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "east-union",
+      "name": "East Union High",
+      "x": 520,
+      "y": 130,
+      "lines": ["10"],
+      "label": {
+        "x": 495,
+        "y": 130,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "union-northgate",
+      "name": "Union & Northgate",
+      "x": 520,
+      "y": 220,
+      "lines": ["7", "11"],
+      "label": {
+        "x": 495,
+        "y": 190,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "union-louise",
+      "name": "Union & Louise",
+      "x": 520,
+      "y": 320,
+      "lines": ["10", "11", "7", "6"],
+      "label": {
+        "x": 545,
+        "y": 348,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "louise-airport",
+      "name": "Louise & Airport",
+      "x": 320,
+      "y": 320,
+      "lines": ["7", "6"],
+      "label": {
+        "x": 295,
+        "y": 295,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "louise-empire",
+      "name": "Louise & Empire",
+      "x": 1040,
+      "y": 320,
+      "lines": ["7", "6"],
+      "label": {
+        "x": 1040,
+        "y": 290,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "stadium-center",
+      "name": "Stadium Center",
+      "x": 240,
+      "y": 520,
+      "lines": ["6"],
+      "label": {
+        "x": 215,
+        "y": 520,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "joshua",
+      "name": "Joshua & Woodward",
+      "x": 140,
+      "y": 680,
+      "lines": ["8"],
+      "label": {
+        "x": 140,
+        "y": 715,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "7": [
+      "transit-center",
+      "cherry-lane",
+      "louise-airport",
+      "union-northgate",
+      "union-louise",
+      "louise-empire"
+    ],
+    "6": [
+      "transit-center",
+      "louise-empire",
+      "union-louise",
+      "louise-airport",
+      "stadium-center",
+      "cherry-lane"
+    ],
+    "11": [
+      "transit-center",
+      "union-northgate",
+      "union-louise",
+      "cherry-lane",
+      "promenade",
+      "main-rina"
+    ],
+    "10": [
+      "transit-center",
+      "mission-ridge",
+      "main-rina",
+      "promenade",
+      "cherry-lane",
+      "union-louise",
+      "east-union"
+    ],
+    "8": ["transit-center", "mission-ridge", "promenade", "joshua", "cherry-lane"],
+    "74397": ["transit-center", "lathrop-ace"]
+  },
+  "stationAliases": {
+    "id:3983758": "transit-center",
+    "id:4160680": "lathrop-ace",
+    "id:3983690": "cherry-lane",
+    "id:3983740": "cherry-lane",
+    "id:3983727": "promenade",
+    "id:212": "main-rina",
+    "id:3983728": "mission-ridge",
+    "id:3983697": "east-union",
+    "id:3983694": "union-northgate",
+    "id:4160597": "union-northgate",
+    "id:4147869": "louise-airport",
+    "id:4147898": "louise-airport",
+    "id:4147875": "louise-empire",
+    "id:4160671": "louise-empire",
+    "id:3983693": "union-louise",
+    "id:4160614": "union-louise",
+    "id:4160634": "union-louise",
+    "id:4160685": "union-louise",
+    "id:3983736": "stadium-center",
+    "id:210": "joshua"
+  },
+  "badges": [
+    {
+      "line": "10",
+      "num": "1",
+      "x": 640,
+      "y": 162,
+      "color": "#A72051",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11",
+      "num": "2",
+      "x": 640,
+      "y": 252,
+      "color": "#F2559C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "3",
+      "x": 335,
+      "y": 255,
+      "color": "#0000FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "4",
+      "x": 207,
+      "y": 475,
+      "color": "#236B7A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "5",
+      "x": 400,
+      "y": 712,
+      "color": "#FF7415",
+      "textColor": "#000000"
+    },
+    {
+      "line": "74397",
+      "num": "ACE",
+      "x": 470,
+      "y": 367,
+      "color": "#555555",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1160,
+      "minY": 60,
+      "maxY": 870
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -121.275,
+    "refLonEast": -121.184,
+    "refXWest": 140,
+    "refXEast": 1040,
+    "refLatNorth": 37.827,
+    "refLatSouth": 37.765,
+    "refYNorth": 130,
+    "refYSouth": 800
+  },
+  "stationIndex": [
+    {
+      "id": "cherry-lane",
+      "schematicId": "cherry-lane",
+      "name": "Cherry Lane",
+      "lat": 37.800601959228516,
+      "lon": -121.2311019897461,
+      "lines": ["10", "11", "6", "7", "8"],
+      "platformIds": ["3983690", "3983740"],
+      "departureRouteIds": ["10", "11", "6", "7", "8"]
+    },
+    {
+      "id": "3983697",
+      "schematicId": "east-union",
+      "name": "East Union High",
+      "lat": 37.82032012939453,
+      "lon": -121.23551177978516,
+      "lines": ["10"],
+      "platformIds": ["3983697"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "210",
+      "schematicId": "joshua",
+      "name": "Joshua & Woodward",
+      "lat": 37.77661895751953,
+      "lon": -121.27505493164062,
+      "lines": ["8"],
+      "platformIds": ["210"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "4160680",
+      "schematicId": "lathrop-ace",
+      "name": "Lathrop ACE",
+      "lat": 37.79792785644531,
+      "lon": -121.26387023925781,
+      "lines": ["74397"],
+      "platformIds": ["4160680"],
+      "departureRouteIds": ["74397"]
+    },
+    {
+      "id": "louise-airport",
+      "schematicId": "louise-airport",
+      "name": "Louise & Airport",
+      "lat": 37.81184387207031,
+      "lon": -121.25140380859375,
+      "lines": ["6", "7"],
+      "platformIds": ["4147869", "4147898"],
+      "departureRouteIds": ["6", "7"]
+    },
+    {
+      "id": "louise-empire",
+      "schematicId": "louise-empire",
+      "name": "Louise & Empire",
+      "lat": 37.81276321411133,
+      "lon": -121.19328308105469,
+      "lines": ["6", "7"],
+      "platformIds": ["4147875", "4160671"],
+      "departureRouteIds": ["6", "7"]
+    },
+    {
+      "id": "212",
+      "schematicId": "main-rina",
+      "name": "Main & Rina",
+      "lat": 37.76463317871094,
+      "lon": -121.21581268310547,
+      "lines": ["10", "11"],
+      "platformIds": ["212"],
+      "departureRouteIds": ["10", "11", "74396"]
+    },
+    {
+      "id": "3983728",
+      "schematicId": "mission-ridge",
+      "name": "Mission Ridge",
+      "lat": 37.78694152832031,
+      "lon": -121.2161636352539,
+      "lines": ["10", "8"],
+      "platformIds": ["3983728"],
+      "departureRouteIds": ["10", "8"]
+    },
+    {
+      "id": "3983727",
+      "schematicId": "promenade",
+      "name": "Promenade Shops",
+      "lat": 37.780033111572266,
+      "lon": -121.2304458618164,
+      "lines": ["10", "11", "8"],
+      "platformIds": ["3983727"],
+      "departureRouteIds": ["10", "11", "8"]
+    },
+    {
+      "id": "3983736",
+      "schematicId": "stadium-center",
+      "name": "Stadium Center",
+      "lat": 37.78623580932617,
+      "lon": -121.25765991210938,
+      "lines": ["6"],
+      "platformIds": ["3983736"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "3983758",
+      "schematicId": "transit-center",
+      "name": "Transit Center",
+      "lat": 37.79460906982422,
+      "lon": -121.21476745605469,
+      "lines": ["10", "11", "6", "7", "74397", "8"],
+      "platformIds": ["3983758"],
+      "departureRouteIds": ["10", "11", "6", "7", "74397", "8"]
+    },
+    {
+      "id": "union-louise",
+      "schematicId": "union-louise",
+      "name": "Union & Louise",
+      "lat": 37.812644958496094,
+      "lon": -121.23541259765625,
+      "lines": ["10", "11", "6", "7"],
+      "platformIds": ["3983693", "4160614", "4160634", "4160685"],
+      "departureRouteIds": ["10", "11", "6", "7"]
+    },
+    {
+      "id": "union-northgate",
+      "schematicId": "union-northgate",
+      "name": "Union & Northgate",
+      "lat": 37.81934356689453,
+      "lon": -121.23571014404297,
+      "lines": ["11", "7"],
+      "platformIds": ["3983694", "4160597"],
+      "departureRouteIds": ["11", "7"]
+    }
+  ]
+}
