@@ -3,6 +3,7 @@ import {
   blockTripKey,
   type BlockTrip,
   type BlockTripLookup,
+  type StopNameLookup,
   type TripDirectionLookup,
   type TripRoute,
   type TripRouteLookup,
@@ -90,6 +91,22 @@ function memoizedLookup<V>(
       return resolved;
     }),
   );
+}
+
+const stopNameMemo = new TripMemo<string>();
+
+/** Stop names change only with a reseed, so repeat polls answer them without D1. */
+export function memoizedStopNames(
+  agencyId: string,
+  getStore: Effect.Effect<Pick<SurfaceDataStoreService, "getStopsByIds">, unknown, never>,
+): StopNameLookup {
+  return (stopIds) =>
+    memoizedLookup(stopNameMemo, agencyId, stopIds, (uncached) =>
+      getStore.pipe(
+        Effect.flatMap((store) => store.getStopsByIds(uncached)),
+        Effect.map((stops) => new Map(stops.map((stop) => [stop.id, stop.name]))),
+      ),
+    );
 }
 
 const lastIndexWarning = new Map<string, number>();
