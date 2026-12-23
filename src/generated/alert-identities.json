@@ -2314,6 +2314,14 @@
       },
       "tripBuckets": 1
     },
+    "rabbittransit": {
+      "sourceHash": "f7c1cffe0722e24c3a2f08fcf0ddd700000b575c6bf241b5e04a13c7b977436f",
+      "generation": "6f0da4ead9670d10e5c9f2ff35f09bf3ae8f9be0605420571d1ab3f8ea246d57",
+      "scope": {
+        "hash": "cf31ab996cc2ab5233e39b240ec1852a8b0b5913a785c257d6e474ed52e32374",
+        "bytes": 10582
+      }
+    },
     "razorback-transit": {
       "sourceHash": "252c9326c8b7bccf0db52c132e1950d578aafad11d154b4dbf649a3dc96d60a9",
       "generation": "4000f96e54971a7cac61f1b988274a8efd4f0ddfe39721aa05ce12feabbc2457",
