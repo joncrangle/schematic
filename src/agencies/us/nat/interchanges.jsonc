@@ -2011,13 +2011,17 @@
         "feedStopIds": [
           "1350"
         ]
+      },
+      {
+        "agencyId": "new-castle-area-transit",
+        "stationName": "Pittsburgh Penn Station",
+        "stationId": "penn-station"
       }
     ],
     "badgeOffsets": {
       "flixbus-us": {
-        "dx": -86,
-        "dy": -48,
-        "layout": "vertical"
+        "dx": 0,
+        "dy": -36
       },
       "mmvta": {
         "dx": 0,
@@ -2025,12 +2029,17 @@
       },
       "westmoreland-transit": {
         "dx": 0,
-        "dy": -56,
+        "dy": -68,
         "layout": "vertical"
       },
       "beaver-county-transit": {
         "dx": 0,
         "dy": 28
+      },
+      "new-castle-area-transit": {
+        "dx": 84,
+        "dy": -28,
+        "layout": "vertical"
       }
     }
   },
@@ -5765,6 +5774,23 @@
         "dy": 0
       }
     }
+  },
+  {
+    "id": "flixbus-us-new-castle-area-transit-route422parknride",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "New Castle Park & Ride",
+        "feedStopIds": [
+          "05d755ca-42c5-416d-b87d-a1914cdb8342"
+        ]
+      },
+      {
+        "agencyId": "new-castle-area-transit",
+        "stationName": "Route 422 Park-N-Ride",
+        "stationId": "route-422"
+      }
+    ]
   },
   {
     "id": "flixbus-us-norwalk-transit-district-bridgeport-gbt",
