@@ -1066,10 +1066,15 @@ Prefer it to a new parser for one operator's markup. A selector is one `.class`,
   systemwide.
 - **`sections`** reads a page that lays its notices out as one flat run of headings and
   paragraphs. `block` is then the element that holds the run, and each child that is a
-  `heading` (`h2`, `h3`, `h4`, or `strong` for a paragraph that is wholly bold) starts a
+  `heading` (`h1`, `h2`, `h3`, `h4`, or `strong` for a paragraph that is wholly bold) starts a
   notice that lasts until the next one. Reading stops at the child worded `until`, or whose
   first heading is, such as `EXPIRED SERVICE ALERTS`. Nothing before the first heading is
-  read. Put a heading that only introduces the notices in `emptyTexts`.
+  read. Put a heading that only introduces the notices in `emptyTexts`. `heading` may list
+  several tags, such as `["h1", "h2", "h3"]`, for a page that mixes them. With
+  `postedDates: true`, a heading that is only a date, such as `Friday, December 11, 2026`,
+  says when the notices below it were posted: it ends the notice above and is left out, and
+  wording right under it is a notice of its own that the date doesn't time. A date still to
+  come starts a notice like any other heading.
 - **`titleRoutes: true`** gives a notice without route labels the routes its title names as
   `Route 4` or `Routes 4, 5 and 7`, plus any its wording also names. An unknown route, a range
   or wording such as `all routes` makes it systemwide, with the category

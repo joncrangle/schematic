@@ -155,6 +155,57 @@
       "format": "protobuf",
       "language": "en",
       "coverage": "partial"
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://vvta.org/detours/",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "noticeBlocks": {
+        "block": ".entry-content",
+        "sections": {
+          "heading": ["h1", "h2", "h3"],
+          "postedDates": true
+        },
+        "titleRoutes": true
+      },
+      "routeNames": {
+        "1": ["1"],
+        "2": ["2"],
+        "3": ["3"],
+        "6": ["6"],
+        "15": ["15"],
+        "20": ["20"],
+        "21": ["21"],
+        "22": ["22"],
+        "23": ["23"],
+        "27": ["27"],
+        "28": ["28"],
+        "29": ["29"],
+        "31": ["31"],
+        "32": ["32"],
+        "33": ["33"],
+        "40": ["40"],
+        "41": ["41"],
+        "42": ["42"],
+        "43": ["43"],
+        "47": ["47"],
+        "49": ["49"],
+        "50": ["50"],
+        "52": ["52"],
+        "52S": ["52S"],
+        "53": ["53"],
+        "55": ["55"],
+        "56": ["56"],
+        "64": ["64"],
+        "66": ["66"],
+        "68": ["68"],
+        "111": ["111"],
+        "114": ["114"]
+      }
     }
   ],
   "alertInterpretation": {
@@ -231,6 +282,58 @@
     },
     "rules": [
       {
+        "priority": 320,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "wholeServiceStopTimezone": "America/Los_Angeles"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 310,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 300,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\broutes? [0-9]+s?\\b(?: (?:bus )?service)? (?:is|are|has been|have been|will be) (?:currently |temporarily )?(?:suspended|cancell?ed)\\b",
+            "\\bno (?:bus )?service on routes? [0-9]",
+            "\\broutes? [0-9]+s?\\b (?:will not|won['’]t|is not|are not) (?:be )?(?:run|running|operate|operating)\\b(?! (?:on|via|along|between|to)\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 290,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": ["\\bdetour", "\\bmissed\\b", "\\bclos(?:ed|ure)\\b", "\\bturn around\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
         "priority": 260,
         "match": {
           "effects": ["NO_SERVICE"],
@@ -270,6 +373,7 @@
           "severity": "degraded"
         }
       }
-    ]
+    ],
+    "datedSentencesTimezone": "America/Los_Angeles"
   }
 }

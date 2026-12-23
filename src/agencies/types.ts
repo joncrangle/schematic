@@ -541,6 +541,7 @@ const authoritativeIssue = (source: {
     ? { path: ["authoritative"], issue: "excludes partial coverage" }
     : undefined;
 
+const SectionHeadingSchema = Schema.Literals(["h1", "h2", "h3", "h4", "strong"]);
 /** Where `notice-blocks` finds each notice: `.class`, `[attribute]` or `[attribute^="prefix"]`, then an optional ` > tag`. */
 const BlockSelectorSchema = Schema.String.check(
   Schema.isPattern(/^(?:\.[\w-]+|\[[a-z-]+(?:\^="[^"\\]+")?\])(?: > [a-z][a-z0-9]*)?$/),
@@ -550,7 +551,12 @@ const NoticeBlocksSchema = Schema.Struct({
   /** The block is one flat list: each heading starts a notice, until the heading worded `until`. */
   sections: Schema.optional(
     Schema.Struct({
-      heading: Schema.Literals(["h2", "h3", "h4", "strong"]),
+      heading: Schema.Union([
+        SectionHeadingSchema,
+        Schema.Array(SectionHeadingSchema).check(Schema.isMinLength(1)),
+      ]),
+      /** A heading that is only a date says when the notices below it were posted. */
+      postedDates: Schema.optional(Schema.Literal(true)),
       until: Schema.optional(NonBlankStringSchema),
     }),
   ),
