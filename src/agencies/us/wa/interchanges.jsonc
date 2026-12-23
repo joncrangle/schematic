@@ -630,5 +630,69 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "seattle-streetcar-st-express-terrythomas",
+    "endpoints": [
+      {
+        "agencyId": "seattle-streetcar",
+        "stationName": "Terry & Thomas",
+        "stationId": "terry-thomas"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Fairview Ave N & Thomas St",
+        "feedStopIds": [
+          "pierce:1691"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "seattle-streetcar-st-express-westlake7th",
+    "endpoints": [
+      {
+        "agencyId": "seattle-streetcar",
+        "stationName": "Westlake Hub",
+        "stationId": "westlake-hub",
+        "feedStopIds": [
+          "1619",
+          "26680",
+          "26689"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Stewart St & 9th Ave",
+        "stationId": "stewart-9th",
+        "feedStopIds": [
+          "ct:1908",
+          "ct:1909",
+          "ct:2698",
+          "ct:430",
+          "ct:473",
+          "metro:1050",
+          "metro:760",
+          "metro:905",
+          "metro:940",
+          "metro:950",
+          "pierce:1244",
+          "pierce:1699",
+          "pierce:1984",
+          "pierce:2028",
+          "pierce:475"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "seattle-streetcar": {
+        "dx": 0,
+        "dy": 28
+      },
+      "st-express": {
+        "dx": 0,
+        "dy": -36
+      }
+    }
   }
 ]
