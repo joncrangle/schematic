@@ -1529,6 +1529,17 @@
       },
       "tripBuckets": 1
     },
+    "janesville-transit": {
+      "sourceHash": "4018de0b7036e928d0cdc4fb665e043a7b5983222ade2920aea3a2747bfa23b7",
+      "generation": "58f4667f9f689827a4e3525a1058ff632507e5b3b8f6c87d22689b2d6ac71568",
+      "trips": {
+        "0": {
+          "hash": "a4626c327d8f88a4109e6599d6e7e73f299f2039363da451b2a33c5899903fa0",
+          "bytes": 2552
+        }
+      },
+      "tripBuckets": 1
+    },
     "jta": {
       "sourceHash": "535707e3c99b0be44423821312cf8ff5190cc02be2a535af109a774cf4924624",
       "generation": "4e8b0354b31bc5f9fdcdf78e59ae0e785dbcc3a4d723abd1b9dd9681878292af",

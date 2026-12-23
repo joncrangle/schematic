@@ -1,0 +1,153 @@
+{
+  "id": "janesville-transit",
+  "name": "Janesville Transit",
+  "shortName": "Janesville",
+  "serviceArea": "Janesville, Wisconsin",
+  "brandColor": "#00558C",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wi"
+  },
+  "bounds": [
+    {
+      "minLat": 42.6445,
+      "maxLat": 42.7323,
+      "minLon": -89.0696,
+      "maxLon": -88.9691
+    }
+  ],
+  "focus": {
+    "lat": 42.67977,
+    "lon": -89.022427
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Transfer Center",
+      "lat": 42.67977,
+      "lon": -89.022427
+    }
+  ],
+  "popularSurfaceRoutes": ["7389", "7393", "7394", "7392", "7387", "7390"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Janesville Transit (City of Janesville)",
+    "url": "https://www.janesvillewi.gov/departments-services/neighborhood-and-community-services/janesville-transit",
+    "license": "Published by the City of Janesville. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Janesville Transit GTFS",
+        "url": "https://passio3.com/janesville/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "janesville-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00558C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/janesville/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "passio_boards",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "format": "json",
+        "userId": "5599",
+        "timeZone": "America/Chicago",
+        "readFirstCalls": true,
+        "collapseStackedCalls": true,
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/janesville/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5", "6"],
+    "routeLineMap": {
+      "7389": "1",
+      "7393": "2",
+      "8043": "2",
+      "8044": "2",
+      "7394": "3",
+      "7392": "4",
+      "7387": "5",
+      "7390": "6",
+      "7388": "7",
+      "7391": "8",
+      "7386": "9"
+    },
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus |transit )?services?\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "routeShortNames": {
+    "7389": "1",
+    "7393": "2",
+    "8043": "2",
+    "8044": "2",
+    "7394": "3",
+    "7392": "4",
+    "7387": "5",
+    "7390": "6",
+    "7388": "7",
+    "7391": "8",
+    "7386": "9",
+    "8354": "KS",
+    "8353": "MS",
+    "8351": "NWS",
+    "8352": "PWS",
+    "8284": "RS",
+    "8350": "SWS",
+    "8282": "4S",
+    "8283": "3S"
+  }
+}
