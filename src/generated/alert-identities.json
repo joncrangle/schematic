@@ -2882,6 +2882,14 @@
       },
       "tripBuckets": 1
     },
+    "murfreesboro-transit": {
+      "sourceHash": "e433bfaf174422e84c6dc616b3be519f0baaeeb35ccf57353c3a26d4961200d1",
+      "generation": "e1871404f08dddae0abe65091cc28ad87d06173a2dda05a845b98a317dba7d27",
+      "scope": {
+        "hash": "1b113b82a78318b4c5dd4ab17588f1f491f0b1d822ba3e4c85d9743dc01f04f0",
+        "bytes": 2425
+      }
+    },
     "muskegon-area-transit": {
       "sourceHash": "95120e3e5d817350c0984a5ad91407fe17e090ffa62f2af019bcf2a83fe0e9f6",
       "generation": "d277e78aff1c8afcc5833f84b0daf2d21a9ee716857f1a369ef31e6591cac6df",
