@@ -189,6 +189,20 @@
   "alertInterpretation": {
     "datedSentencesTimezone": "America/Los_Angeles",
     "lineIds": ["C", "P", "X", "Y", "MC", "RP", "SE"],
+    "statedClosures": [
+      {
+        "date": "2026-12-24",
+        "text": "NO AE-F Line on Christmas Eve and New Year's Eve",
+        "url": "https://transportation.stanford.edu/getting-stanford/marguerite/holiday-marguerite-schedule",
+        "routeIds": ["36"]
+      },
+      {
+        "date": "2026-12-31",
+        "text": "NO AE-F Line on Christmas Eve and New Year's Eve",
+        "url": "https://transportation.stanford.edu/getting-stanford/marguerite/holiday-marguerite-schedule",
+        "routeIds": ["36"]
+      }
+    ],
     "rules": [
       {
         "priority": 300,
