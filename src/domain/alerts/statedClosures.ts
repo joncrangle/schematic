@@ -49,9 +49,24 @@ function compile() {
   const ordinal = String.raw`\d{1,2}(?:st|nd|rd|th)`;
   const date = String.raw`(?:${WEEKDAY}|${MONTH}|${HOLIDAY}|christmas|new year|\d{1,2}(?:st|nd|rd|th)?)\b`;
   const calendarDay = String.raw`${MONTH} \d{1,2}(?:st|nd|rd|th)?(?:, \d{4})?`;
+  const officeKind = String.raw`(?:customer (?:service|care)|administrati(?:ve|on)|business)`;
+  const offices = String.raw`(?:(?:${officeKind} )?offices?|${officeKind} (?:cent(?:er|re)s?|counters?))`;
+  const statedDay = String.raw`(?:${FIXED_HOLIDAY}|(?:${WEEKDAY}, )?${calendarDay})(?: \((?:${WEEKDAY}, )?${calendarDay}\))?`;
+  const clock = String.raw`(?:about )?\d{1,2}(?::[\do]{2})? ?[ap](?:m|\.m\.?)`;
   return {
     /** A day with no service, joined to the sentence before it. */
     joinedLoss: /^(?<head>.+?), (?:and )?with (?<loss>no service on .+)$/iu,
+    /** A closed day of the agency's own, joined to another sentence. */
+    joinedClosure: new RegExp(
+      String.raw`^(?<head>.+?),? and (?<loss>(?<subject>.{1,60}?)(?:(?: are| is|'re| will be) closed) (?:on )?${statedDay}(?: and (?:on )?${statedDay})?)$`,
+      "iu",
+    ),
+    /** A place or desk before a joined clause, which its "we" may mean instead of the agency. */
+    place:
+      /\b(?:offices?|lobby|lobbies|counters?|windows?|desks?|kiosks?|booths?|cent(?:er|re)s?|buildings?|facilit(?:y|ies)|headquarters|garages?|depots?|stations?|terminals?|stores?|shops?|outlets?|librar(?:y|ies)|sales?|sold|tickets?|pass(?:es)?|customer|call|phones?|staff)\b/iu,
+    /** Wording before a joined clause that may make it depend on something. */
+    condition:
+      /\b(?:if|unless|when\w*|should|may|might|could|would|whether|pending|tentative\w*|possibl[ey]|in case|provided|depend\w*|until|not|no)\b/iu,
     /** The only wording that may stand before it: a service ending early one day. */
     earlyEnd: new RegExp(
       String.raw`^(?<subject>.+?) (?:will )?(?:end|stop)s?(?: early)? at (?:\d{1,2}(?::\d{2})? ?[ap]\.?m\.?|noon|midnight) on (?:${WEEKDAY}, )?(?:${FIXED_HOLIDAY}|${calendarDay})(?: \((?:${FIXED_HOLIDAY}|(?:${WEEKDAY}, )?${calendarDay})\))?$`,
@@ -148,21 +163,6 @@ function compile() {
       String.raw`^(?:(?<block>\d{1,2}(?:-\d{1,2}){1,3})|(?:\p{L}+ ){1,3}route)(?<place> (?:stops? )?(?:at )?[\p{L}\p{N}.& ]{2,40}?)(?<time>(?: at)? ${clock})?$`,
       "iu",
     ),
-    /** A title that only says what kind of notice this is. */
-    plainTitle: /^(?:no|modified) service$/iu,
-    /** Days that run together within one month. */
-    monthRange: new RegExp(
-      String.raw`\b(?<month>${MONTH}) (?<first>\d{1,2}) ?[-\u2013] ?(?<last>\d{1,2})(?![\d/])`,
-      "giu",
-    ),
-    /** The days a title's holidays span. */
-    titleSpan: new RegExp(
-      String.raw` ${MONTH}\.? \d{1,2}, \d{4} to ${MONTH}\.? \d{1,2}, \d{4}$`,
-      "iu",
-    ),
-    numericDay: new RegExp(String.raw`\b${WEEKDAY},? \d{1,2}/\d{1,2}/(?:\d{4}|\d{2})\b`, "giu"),
-    /** A caption of the last day a notice is posted for. */
-    effectiveUntil: /^effective until (\d{1,2})\/(\d{1,2})\/(\d{4}|\d{2}):$/iu,
     /** A title that only says a holiday's service ends early. */
     earlyTitle: new RegExp(
       String.raw`^(?:${HOLIDAY} )?(?:half ?- ?day )?early service (?:termination|end(?:ing)?)$`,
@@ -173,18 +173,6 @@ function compile() {
       String.raw`^(?<weekday>${WEEKDAY}),? (?:(?<month>\d{1,2})/(?<day>\d{1,2})/(?<year>\d{4}|\d{2})|(?<named>${calendarDay})):?$`,
       "iu",
     ),
-    /** A line that heads the routes running, or not, on one day. */
-    routesHeading: new RegExp(
-      String.raw`^routes \((?:in|not)\)(?: in)? service on (?<weekday>${WEEKDAY}),? (?<named>${calendarDay})$`,
-      "iu",
-    ),
-    /** Offices and a transit centre that close with every service add nothing to the loss. */
-    closedCentre:
-      /(?<=\bservices will not (?:be )?(?:operate|run|operating|running)),? and (?:all |our |the )?offices(?: and the (?:[\p{L}&'-]+ ){0,3}transit cent(?:er|re))? will (?:also )?be closed(?= on )/iu,
-    /** A trailing reason that names no day. */
-    observance: /,? in observance of (?:the )?(?:related )?holidays(?=[.!]?$)/iu,
-    /** A title that only names the agency's holiday schedules. */
-    holidaySchedules: /^(?<subject>.+?) holiday schedules?$/iu,
     /** A date alone, as when a notice was posted. */
     dateAlone: new RegExp(String.raw`^(?<date>${MONTH} \d{1,2}, \d{4})$`, "iu"),
     /** Page furniture and pointers that state nothing about service. */
@@ -283,6 +271,10 @@ function withoutOwnName(title: string, { name, shortName }: Agency): string {
   return own ? title.slice(plain(own).length + 1) : title;
 }
 
+/** True only for the agency's own name, with nothing beside it. */
+const isOwnName = (words: string, { name, shortName }: Agency): boolean =>
+  [name, shortName].some((own) => own && normalizedName(own) === normalizedName(words));
+
 /** True only for wording that covers everything the agency runs. */
 function isWholeService(core: string | undefined, agency: Agency): boolean {
   if (!core) return false;
@@ -315,7 +307,16 @@ function isAgencyService(subject: string, agency: Agency): boolean {
 
 /** Reads a day with no service apart from the agency's early end that it is joined to. */
 function splitJoinedLoss(sentence: string, agency: Agency): readonly string[] {
-  const { joinedLoss, earlyEnd } = compiled!;
+  const { joinedLoss, joinedClosure, condition, place, earlyEnd } = compiled!;
+  const joined = joinedClosure.exec(sentence.replace(/[.!]$/u, ""))?.groups;
+  if (
+    joined &&
+    !condition.test(joined.head!) &&
+    (/^we$/iu.test(joined.subject!)
+      ? !place.test(joined.head!)
+      : isOwnName(joined.subject!, agency))
+  )
+    return [`${joined.head}.`, joined.loss!];
   const { head, loss } = joinedLoss.exec(sentence)?.groups ?? {};
   const subject = head && earlyEnd.exec(head)?.groups?.subject;
   return subject && isAgencyService(subject, agency) ? [`${head}.`, loss!] : [sentence];
@@ -453,12 +454,11 @@ function lateRunEnd(text: string, day: number): number {
 /** True for a sentence that names only the agency's own offices, or that opens or files a notice. */
 function saysNothingOfService(sentence: string, agency: Agency): boolean {
   const { ownOffices, announcement, routesCaption } = compiled!;
-  if (isBesideService(sentence)) return true;
   const bare = plain(sentence).replace(/[.!]$/u, "");
   const owner = ownOffices.exec(bare)?.groups?.owner;
   // "Metro and its offices" also closes what runs, so only the name itself may own them.
   if (owner !== undefined) return !owner || isOwnName(owner.trim().replace(/'s?$/u, ""), agency);
-  const announcer = announcement.exec(bare)?.groups?.subject ?? announcedAgency(sentence);
+  const announcer = announcement.exec(bare)?.groups?.subject;
   if (announcer !== undefined) return isOwnName(announcer, agency);
   const listed = routesCaption.exec(bare)?.groups?.routes?.toUpperCase().split(/[ ,]+/u);
   const lineIds = agency.alertInterpretation?.lineIds ?? [];
@@ -484,52 +484,22 @@ function headedDay(line: string): string | undefined {
   return `${weekday}, ${text}`;
 }
 
-/** True when a day's weekday is the one its date falls on. */
-function fitsItsWeekday(day: string, reference: number): boolean {
-  const date = readableDate(() =>
-    calendarCaption(
-      day.replace(/^\p{L}+, /u, "").replace(/(?<=\d)(?:st|nd|rd|th)/iu, ""),
-      reference,
-    ),
-  );
-  const weekday = date && WEEKDAYS[new Date(date.startsAt).getUTCDay()];
-  return weekday !== undefined && day.toLowerCase().startsWith(weekday);
-}
-
 /** Gives each line under a date heading that date, up to a blank line or one with its own date. */
-function withoutDateHeadings(text: string, reference: number): string {
-  const { aside, dated, routesHeading } = compiled!;
+function withoutDateHeadings(text: string): string {
+  const { aside, dated } = compiled!;
   const lines: string[] = [];
   let day: string | undefined;
-  let section: string | undefined;
-  let isHeading = false;
-  const readHeading = (line: string) => {
-    const headed = headedDay(line);
-    if (headed) return (section = headed);
-    const { weekday, named } = routesHeading.exec(line)?.groups ?? {};
-    if (!weekday || !named) return undefined;
-    const listed = `${weekday}, ${named}`;
-    if (fitsItsWeekday(listed, reference)) return listed;
-    // A mistyped date still names its section's weekday.
-    return section &&
-      key(section).startsWith(`${key(weekday)},`) &&
-      fitsItsWeekday(section, reference)
-      ? section
-      : undefined;
-  };
   for (const line of text.split(/\r?\n/u)) {
     const bare = plain(line);
     const isDated = dated.test(bare.replace(aside, " "));
     if (!day || !bare || isDated) {
-      day = readHeading(bare);
-      isHeading = day !== undefined;
+      day = headedDay(bare);
       lines.push(line);
       continue;
     }
     // The heading has given its date to the line under it.
-    if (isHeading) lines.pop();
-    isHeading = false;
-    lines.push(...sentencesOf(line).map((sentence) => onDay(day!, sentence)));
+    if (headedDay(plain(lines.at(-1) ?? ""))) lines.pop();
+    lines.push(...sentencesOf(line).map((sentence) => `On ${day}, ${sentence}`));
   }
   return lines.join("\n");
 }
@@ -572,17 +542,10 @@ function withoutLastStops(text: string): string {
 function hoursOfAnotherDay(
   body: readonly { readonly sentence: string; readonly isClosure: boolean }[],
   day: number,
-  agency: Agency,
 ): ReadonlySet<number> {
   const { hoursHeading, hoursRow, dated, lossWord, undated } = compiled!;
   const rows = new Set<number>();
   for (const [index, { sentence }] of body.entries()) {
-    const operator = operatingDaysAgency(sentence);
-    if (operator && isOwnName(operator, agency) && !mayQualify(sentence, day))
-      for (let next = index + 1; isOperatingDetail(body[next]?.sentence ?? ""); next++)
-        rows.add(next);
-    if (isEarlyDay(sentence) && !mayQualify(sentence, day))
-      for (let next = index + 1; isLastTrips(body[next]?.sentence ?? ""); next++) rows.add(next);
     const isHeading = hoursHeading.test(sentence);
     if (!isHeading && sentence !== LAST_STOPS) continue;
     // Nothing stops on a closed day, so a closure between them leaves the list to the open one.
@@ -600,23 +563,6 @@ function hoursOfAnotherDay(
     }
   }
   return rows;
-}
-
-/** True for a Spanish sentence that closes the same day. */
-function restatesInSpanish(sentence: string, day: number, agency: Agency): boolean {
-  const spanish = spanishClosedDay(sentence);
-  return (
-    spanish?.day === new Date(day).toISOString().slice(5, 10) &&
-    (spanish.subject === undefined || isOwnName(spanish.subject, agency))
-  );
-}
-
-/** Leaves out the agency's own route labels, such as "25-Saturday", which state no day. */
-function withoutRouteLabels(sentence: string, { alertInterpretation }: Agency): string {
-  const lineIds = alertInterpretation?.lineIds ?? [];
-  return sentence.replace(/\b(\d{1,3})-\p{L}{3,}\b/gu, (label, id: string) =>
-    lineIds.includes(id) ? "route" : label,
-  );
 }
 
 /** The day a notice says it took effect, when that has come. */
@@ -658,11 +604,20 @@ function sentenceClosures(
   const scheduled = compiled!.holidaySchedules.exec(title)?.groups?.subject;
   const isTitleRead =
     key(text).startsWith(key(title)) ||
+    compiled!.earlyTitle.test(title) ||
     isHolidayLabel(title.replace(/\bclos(?:ed|ures?)\b/giu, "holiday"));
-  const listed = withoutDayLists(withoutExceptionList(text)).replace(compiled!.clockStop, "m");
-  const body = sentencesOf(listed)
-    .flatMap((sentence) => splitJoinedLoss(sentence, agency))
-    .map((sentence) => readOne(sentence));
+  const listed = withoutLastStops(
+    withoutDayLists(withoutExceptionList(withoutDateHeadings(text))),
+  ).replace(compiled!.clockStop, "m");
+  const sentences = sentencesOf(listed).flatMap((sentence) => splitJoinedLoss(sentence, agency));
+  const effective = effectiveDay(sentences, publication);
+  const body = sentences.map((sentence) => {
+    const now = readOne(sentence);
+    if (now.reading !== undefined || effective === undefined) return now;
+    // Once its holiday passes, a name alone still means the first one since the notice took effect.
+    const then = readOne(sentence, { since: effective, updated: effective });
+    return then.isClosure ? then : now;
+  });
   const bodyDays = body.flatMap(({ reading, isClosure }) =>
     isClosure && typeof reading === "object" ? reading.days : [],
   );
@@ -699,15 +654,20 @@ function sentenceClosures(
     const subject = compiled!.agencyHeading.exec(plain(sentence))?.groups?.subject;
     return subject !== undefined && namesAgency(subject, agency);
   };
-  const others = read.filter(
-    ({ sentence, reading, isClosure }) =>
-      !isClosure && reading !== "harmless" && !isAgencyHeading(sentence),
-  );
+  const others = read
+    .map((one, index) => ({ ...one, index }))
+    .filter(
+      ({ sentence, reading, isClosure }) =>
+        !isClosure &&
+        reading !== "harmless" &&
+        !isAgencyHeading(sentence) &&
+        !saysNothingOfService(sentence, agency),
+    );
   // Posted days close a notice. Anywhere else a range may be about what follows it.
   const last = body.filter(({ sentence }) => !/^\[[^\]]*\]\([^)]*\)$/u.test(sentence)).at(-1);
   const stated = closures.size;
   for (const day of closures.keys()) {
-    const elsewhere = hoursOfAnotherDay(body, day, agency);
+    const elsewhere = hoursOfAnotherDay(body, day);
     const isDoubted = others.some(
       ({ index, sentence, reading }) =>
         !elsewhere.has(index) &&

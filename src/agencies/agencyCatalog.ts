@@ -86,6 +86,8 @@ import cdtaManifestRaw from "./us/ny/cdta/manifest.json";
 import cdtaSchematicRaw from "./us/ny/cdta/schematic.json";
 import altoonaAmtranManifestRaw from "./us/pa/altoona-amtran/manifest.json";
 import altoonaAmtranSchematicRaw from "./us/pa/altoona-amtran/schematic.json";
+import bloomingtonTransitManifestRaw from "./us/in/bloomington-transit/manifest.json";
+import bloomingtonTransitSchematicRaw from "./us/in/bloomington-transit/schematic.json";
 import indygoManifestRaw from "./us/in/indygo/manifest.json";
 import indygoSchematicRaw from "./us/in/indygo/schematic.json";
 import valleyMetroRoanokeManifestRaw from "./us/va/valley-metro-roanoke/manifest.json";
@@ -486,6 +488,8 @@ import kananShuttleManifestRaw from "./us/ca/kanan-shuttle/manifest.json";
 import kananShuttleSchematicRaw from "./us/ca/kanan-shuttle/schematic.json";
 import ojaiTrolleyManifestRaw from "./us/ca/ojai-trolley/manifest.json";
 import ojaiTrolleySchematicRaw from "./us/ca/ojai-trolley/schematic.json";
+import yolobusManifestRaw from "./us/ca/yolobus/manifest.json";
+import yolobusSchematicRaw from "./us/ca/yolobus/schematic.json";
 import highPointTransitManifestRaw from "./us/nc/high-point-transit/manifest.json";
 import highPointTransitSchematicRaw from "./us/nc/high-point-transit/schematic.json";
 import greensboroTransitManifestRaw from "./us/nc/greensboro-transit/manifest.json";
@@ -682,6 +686,10 @@ import wausauMetroRideManifestRaw from "./us/wi/wausau-metro-ride/manifest.json"
 import wausauMetroRideSchematicRaw from "./us/wi/wausau-metro-ride/schematic.json";
 import centralTransportationManifestRaw from "./us/wi/central-transportation/manifest.json";
 import centralTransportationSchematicRaw from "./us/wi/central-transportation/schematic.json";
+import transfortManifestRaw from "./us/co/transfort/manifest.json";
+import transfortSchematicRaw from "./us/co/transfort/schematic.json";
+import muskegonAreaTransitManifestRaw from "./us/mi/muskegon-area-transit/manifest.json";
+import muskegonAreaTransitSchematicRaw from "./us/mi/muskegon-area-transit/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -914,6 +922,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(vctcIntercityManifestRaw, vctcIntercitySchematicRaw),
   lazyDefinition(valleyExpressManifestRaw, valleyExpressSchematicRaw),
   lazyDefinition(kananShuttleManifestRaw, kananShuttleSchematicRaw),
+  lazyDefinition(yolobusManifestRaw, yolobusSchematicRaw),
   lazyDefinition(highPointTransitManifestRaw, highPointTransitSchematicRaw),
   lazyDefinition(vailManifestRaw, vailSchematicRaw),
   lazyDefinition(riderTransitManifestRaw, riderTransitSchematicRaw),
@@ -1053,4 +1062,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(davenportCitibusManifestRaw, davenportCitibusSchematicRaw),
   lazyDefinition(wausauMetroRideManifestRaw, wausauMetroRideSchematicRaw),
   lazyDefinition(centralTransportationManifestRaw, centralTransportationSchematicRaw),
+  lazyDefinition(transfortManifestRaw, transfortSchematicRaw),
+  lazyDefinition(bloomingtonTransitManifestRaw, bloomingtonTransitSchematicRaw),
+  lazyDefinition(muskegonAreaTransitManifestRaw, muskegonAreaTransitSchematicRaw),
 ];
