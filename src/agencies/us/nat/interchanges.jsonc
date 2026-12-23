@@ -4383,6 +4383,26 @@
     ]
   },
   {
+    "id": "amtrak-stanford-marguerite-fremont",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Fremont",
+        "feedStopIds": [
+          "FMT"
+        ]
+      },
+      {
+        "agencyId": "stanford-marguerite",
+        "stationName": "On Fremont Blvd @ ACE Station",
+        "feedStopIds": [
+          "171",
+          "172"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-tarta-toledo",
     "endpoints": [
       {

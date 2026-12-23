@@ -1,0 +1,278 @@
+{
+  "id": "stanford-marguerite",
+  "name": "Stanford Marguerite Shuttle",
+  "shortName": "Marguerite",
+  "serviceArea": "Stanford and Palo Alto, California",
+  "brandColor": "#8C1515",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 37.4113,
+      "maxLat": 37.4452,
+      "minLon": -122.1826,
+      "maxLon": -122.145
+    },
+    {
+      "minLat": 37.393,
+      "maxLat": 37.4113,
+      "minLon": -122.156,
+      "maxLon": -122.141
+    },
+    {
+      "minLat": 37.4,
+      "maxLat": 37.427,
+      "minLon": -122.145,
+      "maxLon": -122.1074
+    },
+    {
+      "minLat": 37.4165,
+      "maxLat": 37.4345,
+      "minLon": -122.212,
+      "maxLon": -122.1826
+    },
+    {
+      "minLat": 37.4844,
+      "maxLat": 37.486,
+      "minLon": -122.2313,
+      "maxLon": -122.202
+    },
+    {
+      "minLat": 37.446,
+      "maxLat": 37.4475,
+      "minLon": -122.1285,
+      "maxLon": -122.1268
+    },
+    {
+      "minLat": 37.5476,
+      "maxLat": 37.5496,
+      "minLon": -121.9878,
+      "maxLon": -121.9798
+    },
+    {
+      "minLat": 37.5574,
+      "maxLat": 37.558,
+      "minLon": -121.976,
+      "maxLon": -121.975
+    },
+    {
+      "minLat": 37.5584,
+      "maxLat": 37.5592,
+      "minLon": -122.009,
+      "maxLon": -122.0076
+    },
+    {
+      "minLat": 37.5674,
+      "maxLat": 37.568,
+      "minLon": -122.0267,
+      "maxLon": -122.0255
+    },
+    {
+      "minLat": 37.5511,
+      "maxLat": 37.5517,
+      "minLon": -122.0553,
+      "maxLon": -122.0545
+    },
+    {
+      "minLat": 37.4286,
+      "maxLat": 37.4291,
+      "minLon": -122.1418,
+      "maxLon": -122.1412
+    }
+  ],
+  "focus": {
+    "lat": 37.4285,
+    "lon": -122.17
+  },
+  "cityPresets": [
+    {
+      "name": "Palo Alto Transit Center",
+      "lat": 37.4427,
+      "lon": -122.1643
+    },
+    {
+      "name": "Tresidder Union",
+      "lat": 37.4238,
+      "lon": -122.1707
+    }
+  ],
+  "popularSurfaceRoutes": ["C", "P", "X", "Y", "MC", "RP", "SE", "HD"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Stanford Marguerite Shuttle, Stanford Transportation; live data via ETA Transit",
+    "url": "https://transportation.stanford.edu/getting-stanford/marguerite",
+    "license": "No transit data licence or reuse terms were found. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "feeds": [
+      {
+        "name": "Stanford Marguerite GTFS",
+        "url": "https://transportation-forms.stanford.edu/google/google_transit.zip",
+        "cacheFileName": "stanford-marguerite-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#8C1515",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/supublic.etaspot.net/position_updates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/supublic.etaspot.net/trip_updates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "predictionTimeSource": "static-with-delay",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://s3.amazonaws.com/etatransit.gtfs/supublic.etaspot.net/alerts.pb",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "advisoryBoard": true,
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://transportation.stanford.edu/getting-stanford/marguerite/marguerite-schedule-impacts",
+      "format": "html",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "pollIntervalSeconds": 900,
+      "noticeBlocks": {
+        "block": ".su-wysiwyg-text > table > tbody > tr"
+      }
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://transportation.stanford.edu/getting-stanford/marguerite/holiday-marguerite-schedule",
+      "format": "html",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "pollIntervalSeconds": 900,
+      "noticeBlocks": {
+        "block": ".layout__region--main > div"
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "lineIds": ["C", "P", "X", "Y", "MC", "RP", "SE"],
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textIncludes": ["not in service except"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "cancelled",
+            "canceled",
+            "not operating",
+            "not running",
+            "will not run",
+            "will not operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 110,
+        "match": {
+          "textPatterns": [
+            "\\bbus stop #\\d+[^.]*\\b(is )?closed\\b",
+            "\\bclosed\\b[^.]*\\buntil further notice\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textIncludes": ["closed", "temp bus stop"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "sourceField": "advisoryBoard",
+          "sourceValue": true
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  }
+}

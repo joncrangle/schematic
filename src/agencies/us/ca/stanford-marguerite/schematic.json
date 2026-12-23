@@ -1,0 +1,878 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 940,
+  "lines": [
+    {
+      "id": "C",
+      "name": "C Line",
+      "color": "#6DCFF6",
+      "points": [
+        {
+          "x": 180,
+          "y": 210
+        },
+        {
+          "x": 180,
+          "y": 450
+        },
+        {
+          "x": 260,
+          "y": 530
+        },
+        {
+          "x": 590,
+          "y": 530
+        },
+        {
+          "x": 660,
+          "y": 600
+        },
+        {
+          "x": 860,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 660
+        },
+        {
+          "x": 720,
+          "y": 660
+        },
+        {
+          "x": 660,
+          "y": 600
+        },
+        {
+          "x": 590,
+          "y": 530
+        },
+        {
+          "x": 260,
+          "y": 530
+        },
+        {
+          "x": 180,
+          "y": 450
+        },
+        {
+          "x": 180,
+          "y": 210
+        }
+      ]
+    },
+    {
+      "id": "SE",
+      "name": "Shopping Express",
+      "color": "#D174AF",
+      "points": [
+        {
+          "x": 620,
+          "y": 150
+        },
+        {
+          "x": 440,
+          "y": 330
+        },
+        {
+          "x": 440,
+          "y": 490
+        },
+        {
+          "x": 400,
+          "y": 530
+        },
+        {
+          "x": 340,
+          "y": 590
+        },
+        {
+          "x": 340,
+          "y": 630
+        },
+        {
+          "x": 390,
+          "y": 680
+        },
+        {
+          "x": 580,
+          "y": 680
+        },
+        {
+          "x": 660,
+          "y": 600
+        },
+        {
+          "x": 860,
+          "y": 600
+        },
+        {
+          "x": 860,
+          "y": 570
+        },
+        {
+          "x": 920,
+          "y": 510
+        },
+        {
+          "x": 940,
+          "y": 510
+        },
+        {
+          "x": 1010,
+          "y": 580
+        },
+        {
+          "x": 940,
+          "y": 510
+        },
+        {
+          "x": 920,
+          "y": 510
+        },
+        {
+          "x": 860,
+          "y": 570
+        },
+        {
+          "x": 860,
+          "y": 600
+        },
+        {
+          "x": 660,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "RP",
+      "name": "Research Park",
+      "color": "#008579",
+      "points": [
+        {
+          "x": 620,
+          "y": 150
+        },
+        {
+          "x": 920,
+          "y": 450
+        },
+        {
+          "x": 980,
+          "y": 510
+        },
+        {
+          "x": 780,
+          "y": 710
+        },
+        {
+          "x": 780,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "P",
+      "name": "P Line",
+      "color": "#AFDBBD",
+      "points": [
+        {
+          "x": 620,
+          "y": 150
+        },
+        {
+          "x": 620,
+          "y": 390
+        },
+        {
+          "x": 540,
+          "y": 470
+        },
+        {
+          "x": 620,
+          "y": 390
+        },
+        {
+          "x": 620,
+          "y": 150
+        }
+      ]
+    },
+    {
+      "id": "MC",
+      "name": "Medical Center",
+      "color": "#91268F",
+      "points": [
+        {
+          "x": 620,
+          "y": 150
+        },
+        {
+          "x": 440,
+          "y": 330
+        },
+        {
+          "x": 290,
+          "y": 330
+        },
+        {
+          "x": 440,
+          "y": 330
+        },
+        {
+          "x": 620,
+          "y": 150
+        }
+      ]
+    },
+    {
+      "id": "Y",
+      "name": "Y Line",
+      "color": "#ED1C24",
+      "points": [
+        {
+          "x": 620,
+          "y": 150
+        },
+        {
+          "x": 710,
+          "y": 240
+        },
+        {
+          "x": 660,
+          "y": 290
+        },
+        {
+          "x": 660,
+          "y": 600
+        },
+        {
+          "x": 580,
+          "y": 680
+        },
+        {
+          "x": 390,
+          "y": 680
+        },
+        {
+          "x": 340,
+          "y": 630
+        },
+        {
+          "x": 340,
+          "y": 590
+        },
+        {
+          "x": 400,
+          "y": 530
+        },
+        {
+          "x": 440,
+          "y": 490
+        },
+        {
+          "x": 440,
+          "y": 330
+        },
+        {
+          "x": 620,
+          "y": 150
+        }
+      ]
+    },
+    {
+      "id": "X",
+      "name": "X Line",
+      "color": "#ED1C24",
+      "points": [
+        {
+          "x": 620,
+          "y": 150
+        },
+        {
+          "x": 440,
+          "y": 330
+        },
+        {
+          "x": 440,
+          "y": 490
+        },
+        {
+          "x": 400,
+          "y": 530
+        },
+        {
+          "x": 340,
+          "y": 590
+        },
+        {
+          "x": 340,
+          "y": 630
+        },
+        {
+          "x": 390,
+          "y": 680
+        },
+        {
+          "x": 580,
+          "y": 680
+        },
+        {
+          "x": 660,
+          "y": 600
+        },
+        {
+          "x": 660,
+          "y": 290
+        },
+        {
+          "x": 710,
+          "y": 240
+        },
+        {
+          "x": 620,
+          "y": 150
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "palo-alto-transit-center",
+      "name": "Palo Alto Transit Center",
+      "x": 620,
+      "y": 150,
+      "lines": ["X", "Y", "P", "MC", "RP", "SE"],
+      "label": {
+        "x": 646,
+        "y": 146,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "psychiatry",
+      "name": "Quarry Rd at Psychiatry",
+      "x": 440,
+      "y": 330,
+      "lines": ["X", "Y", "MC", "SE"],
+      "label": {
+        "x": 465,
+        "y": 338,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pasteur-500",
+      "name": "500 Pasteur Drive",
+      "x": 290,
+      "y": 330,
+      "lines": ["MC"],
+      "label": {
+        "x": 290,
+        "y": 302,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "vi-palo-alto",
+      "name": "Vi at Palo Alto",
+      "x": 180,
+      "y": 210,
+      "lines": ["C"],
+      "label": {
+        "x": 180,
+        "y": 182,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "stock-farm",
+      "name": "Stock Farm Garage",
+      "x": 220,
+      "y": 490,
+      "lines": ["C"],
+      "label": {
+        "x": 196,
+        "y": 500,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "li-ka-shing",
+      "name": "Li Ka Shing Center",
+      "x": 400,
+      "y": 530,
+      "lines": ["C", "X", "Y", "SE"],
+      "label": {
+        "x": 385,
+        "y": 510,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "main-quad",
+      "name": "Main Quad",
+      "x": 500,
+      "y": 530,
+      "lines": ["C"],
+      "label": {
+        "x": 500,
+        "y": 560,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "campus-oval",
+      "name": "Campus Oval",
+      "x": 540,
+      "y": 470,
+      "lines": ["P"],
+      "label": {
+        "x": 522,
+        "y": 460,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pamf",
+      "name": "El Camino Real at PAMF",
+      "x": 710,
+      "y": 240,
+      "lines": ["X", "Y", "RP"],
+      "label": {
+        "x": 740,
+        "y": 230,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "visitor-center",
+      "name": "Visitor Center",
+      "x": 660,
+      "y": 420,
+      "lines": ["X"],
+      "label": {
+        "x": 684,
+        "y": 425,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tresidder",
+      "name": "Tresidder Union",
+      "x": 480,
+      "y": 680,
+      "lines": ["X", "Y", "SE"],
+      "label": {
+        "x": 480,
+        "y": 716,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "campus-drive-serra",
+      "name": "Campus Dr at Serra St",
+      "x": 660,
+      "y": 600,
+      "lines": ["C", "X", "Y", "SE"],
+      "label": {
+        "x": 678,
+        "y": 570,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "olmsted",
+      "name": "Olmsted Road",
+      "x": 800,
+      "y": 600,
+      "lines": ["C", "SE"],
+      "label": {
+        "x": 760,
+        "y": 632,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "california-ave",
+      "name": "El Camino at California Ave",
+      "x": 940,
+      "y": 510,
+      "lines": ["RP", "SE"],
+      "label": {
+        "x": 1000,
+        "y": 500,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "san-antonio",
+      "name": "San Antonio Shopping Center",
+      "x": 1010,
+      "y": 580,
+      "lines": ["SE"],
+      "label": {
+        "x": 1010,
+        "y": 616,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "deer-creek",
+      "name": "Deer Creek Road",
+      "x": 780,
+      "y": 840,
+      "lines": ["RP"],
+      "label": {
+        "x": 756,
+        "y": 845,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "C": [
+      "vi-palo-alto",
+      "stock-farm",
+      "li-ka-shing",
+      "main-quad",
+      "campus-drive-serra",
+      "olmsted"
+    ],
+    "P": ["palo-alto-transit-center", "campus-oval"],
+    "X": [
+      "palo-alto-transit-center",
+      "psychiatry",
+      "li-ka-shing",
+      "tresidder",
+      "campus-drive-serra",
+      "visitor-center",
+      "pamf"
+    ],
+    "Y": [
+      "palo-alto-transit-center",
+      "pamf",
+      "campus-drive-serra",
+      "tresidder",
+      "li-ka-shing",
+      "psychiatry"
+    ],
+    "MC": ["palo-alto-transit-center", "psychiatry", "pasteur-500"],
+    "RP": ["palo-alto-transit-center", "pamf", "california-ave", "deer-creek"],
+    "SE": [
+      "palo-alto-transit-center",
+      "psychiatry",
+      "li-ka-shing",
+      "tresidder",
+      "campus-drive-serra",
+      "olmsted",
+      "california-ave",
+      "san-antonio"
+    ]
+  },
+  "stationAliases": {
+    "id:55": "palo-alto-transit-center",
+    "id:60": "palo-alto-transit-center",
+    "id:66": "palo-alto-transit-center",
+    "id:117": "palo-alto-transit-center",
+    "id:71": "psychiatry",
+    "id:72": "psychiatry",
+    "id:57": "pasteur-500",
+    "id:326": "pasteur-500",
+    "id:151": "vi-palo-alto",
+    "id:87": "stock-farm",
+    "id:89": "stock-farm",
+    "id:177": "li-ka-shing",
+    "id:178": "li-ka-shing",
+    "id:2": "main-quad",
+    "id:79": "main-quad",
+    "id:95": "main-quad",
+    "id:1": "main-quad",
+    "id:96": "campus-oval",
+    "id:64": "pamf",
+    "id:65": "pamf",
+    "id:8": "visitor-center",
+    "id:27": "tresidder",
+    "id:28": "tresidder",
+    "id:500": "tresidder",
+    "id:501": "tresidder",
+    "id:310": "campus-drive-serra",
+    "id:18": "campus-drive-serra",
+    "id:45": "olmsted",
+    "id:46": "olmsted",
+    "id:126": "california-ave",
+    "id:127": "california-ave",
+    "id:124": "san-antonio",
+    "id:189": "deer-creek"
+  },
+  "badges": [
+    {
+      "line": "C",
+      "num": "C",
+      "x": 148,
+      "y": 310,
+      "color": "#6DCFF6",
+      "textColor": "#000000"
+    },
+    {
+      "line": "P",
+      "num": "P",
+      "x": 588,
+      "y": 270,
+      "color": "#AFDBBD",
+      "textColor": "#000000"
+    },
+    {
+      "line": "MC",
+      "num": "MC",
+      "x": 365,
+      "y": 298,
+      "color": "#91268F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "X",
+      "num": "X",
+      "x": 694,
+      "y": 360,
+      "color": "#ED1C24",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Y",
+      "num": "Y",
+      "x": 307,
+      "y": 615,
+      "color": "#ED1C24",
+      "textColor": "#000000"
+    },
+    {
+      "line": "RP",
+      "num": "RP",
+      "x": 812,
+      "y": 780,
+      "color": "#008579",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "SE",
+      "num": "SE",
+      "x": 962,
+      "y": 565,
+      "color": "#D174AF",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1180,
+      "minY": 10,
+      "maxY": 920
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.1817,
+    "refLonEast": -122.108,
+    "refXWest": 200,
+    "refXEast": 1010,
+    "refLatNorth": 37.4442,
+    "refLatSouth": 37.3942,
+    "refYNorth": 150,
+    "refYSouth": 840
+  },
+  "stationIndex": [
+    {
+      "id": "pasteur-500",
+      "schematicId": "pasteur-500",
+      "name": "500 Pasteur Drive",
+      "lat": 37.43403065,
+      "lon": -122.17756367,
+      "lines": ["MC"],
+      "platformIds": ["326", "57"],
+      "departureRouteIds": ["HD", "MC"]
+    },
+    {
+      "id": "campus-drive-serra",
+      "schematicId": "campus-drive-serra",
+      "name": "Campus Dr at Serra St",
+      "lat": 37.424727,
+      "lon": -122.160236,
+      "lines": ["C", "SE", "X", "Y"],
+      "platformIds": ["18", "310"],
+      "departureRouteIds": ["C", "CL", "SE", "X"]
+    },
+    {
+      "id": "96",
+      "schematicId": "campus-oval",
+      "name": "Campus Oval",
+      "lat": 37.42930603,
+      "lon": -122.16889954,
+      "lines": ["P"],
+      "platformIds": ["96"],
+      "departureRouteIds": ["AE-F", "P"]
+    },
+    {
+      "id": "189",
+      "schematicId": "deer-creek",
+      "name": "Deer Creek Road",
+      "lat": 37.394157,
+      "lon": -122.148697,
+      "lines": ["RP"],
+      "platformIds": ["189"],
+      "departureRouteIds": ["CAX", "RP"]
+    },
+    {
+      "id": "california-ave",
+      "schematicId": "california-ave",
+      "name": "El Camino at California Ave",
+      "lat": 37.425372,
+      "lon": -122.146112,
+      "lines": ["RP", "SE"],
+      "platformIds": ["126", "127"],
+      "departureRouteIds": ["RP", "SE"]
+    },
+    {
+      "id": "pamf",
+      "schematicId": "pamf",
+      "name": "El Camino Real at PAMF",
+      "lat": 37.43905637,
+      "lon": -122.16238547,
+      "lines": ["RP", "X", "Y"],
+      "platformIds": ["64", "65"],
+      "departureRouteIds": ["RP", "X", "XLIM PM", "Y"]
+    },
+    {
+      "id": "li-ka-shing",
+      "schematicId": "li-ka-shing",
+      "name": "Li Ka Shing Center",
+      "lat": 37.43077753,
+      "lon": -122.17634394,
+      "lines": ["C", "SE", "X", "Y"],
+      "platformIds": ["177", "178"],
+      "departureRouteIds": ["1050A", "C", "CL", "SE", "X", "XLIM AM", "Y", "YLIM PM"]
+    },
+    {
+      "id": "main-quad",
+      "schematicId": "main-quad",
+      "name": "Main Quad",
+      "lat": 37.42893212,
+      "lon": -122.16915443,
+      "lines": ["C"],
+      "platformIds": ["1", "2", "79", "95"],
+      "departureRouteIds": ["C", "CL"]
+    },
+    {
+      "id": "olmsted",
+      "schematicId": "olmsted",
+      "name": "Olmsted Road",
+      "lat": 37.428876,
+      "lon": -122.1519,
+      "lines": ["C", "SE"],
+      "platformIds": ["45", "46"],
+      "departureRouteIds": ["C", "CL", "SE"]
+    },
+    {
+      "id": "palo-alto-transit-center",
+      "schematicId": "palo-alto-transit-center",
+      "name": "Palo Alto Transit Center",
+      "lat": 37.44416046,
+      "lon": -122.16645813,
+      "lines": ["MC", "P", "RP", "SE", "X", "Y"],
+      "platformIds": ["117", "55", "60", "66"],
+      "departureRouteIds": [
+        "MC",
+        "P",
+        "RP",
+        "S PM",
+        "SE",
+        "X",
+        "X-EXP",
+        "XLIM AM",
+        "XLIM PM",
+        "Y",
+        "Y-EXP",
+        "YLIM AM",
+        "YLIM PM"
+      ]
+    },
+    {
+      "id": "psychiatry",
+      "schematicId": "psychiatry",
+      "name": "Quarry Rd at Psychiatry",
+      "lat": 37.43877,
+      "lon": -122.17158,
+      "lines": ["MC", "SE", "X", "Y"],
+      "platformIds": ["71", "72"],
+      "departureRouteIds": [
+        "AE-F",
+        "HD",
+        "MC",
+        "S AM",
+        "S PM",
+        "SE",
+        "X",
+        "XLIM AM",
+        "Y",
+        "Y-EXP",
+        "YLIM PM"
+      ]
+    },
+    {
+      "id": "124",
+      "schematicId": "san-antonio",
+      "name": "San Antonio Shopping Center",
+      "lat": 37.40129471,
+      "lon": -122.10810089,
+      "lines": ["SE"],
+      "platformIds": ["124"],
+      "departureRouteIds": ["SE"]
+    },
+    {
+      "id": "stock-farm",
+      "schematicId": "stock-farm",
+      "name": "Stock Farm Garage",
+      "lat": 37.43148,
+      "lon": -122.18121,
+      "lines": ["C"],
+      "platformIds": ["87", "89"],
+      "departureRouteIds": ["AE-F", "C", "CL"]
+    },
+    {
+      "id": "tresidder",
+      "schematicId": "tresidder",
+      "name": "Tresidder Union",
+      "lat": 37.42378618,
+      "lon": -122.17066204,
+      "lines": ["SE", "X", "Y"],
+      "platformIds": ["27", "28", "500", "501"],
+      "departureRouteIds": ["OCA", "SE", "X", "Y", "YLIM AM"]
+    },
+    {
+      "id": "151",
+      "schematicId": "vi-palo-alto",
+      "name": "Vi at Palo Alto",
+      "lat": 37.439731,
+      "lon": -122.175902,
+      "lines": ["C"],
+      "platformIds": ["151"],
+      "departureRouteIds": ["C"]
+    },
+    {
+      "id": "8",
+      "schematicId": "visitor-center",
+      "name": "Visitor Center",
+      "lat": 37.43196016,
+      "lon": -122.16390473,
+      "lines": ["X"],
+      "platformIds": ["8"],
+      "departureRouteIds": ["X", "XLIM PM"]
+    }
+  ]
+}
