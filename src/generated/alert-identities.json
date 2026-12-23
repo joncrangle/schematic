@@ -778,6 +778,17 @@
         "bytes": 23289
       }
     },
+    "columbus-transit": {
+      "sourceHash": "027a125212e7155976bc8d9c37c3abd64d5d99c5b9c3d3648787639906f8eddc",
+      "generation": "47ff179c19cdf62f36d37e6d706a3be37d96b9d591cad88948ee8c8a27855809",
+      "trips": {
+        "0": {
+          "hash": "b792718fd0da8635ccf1e3fed06f1b5824cdc3c1693e9be9af3960c3d9bef042",
+          "bytes": 1080
+        }
+      },
+      "tripBuckets": 1
+    },
     "community-transit": {
       "sourceHash": "57837be85279424574cd5b69b6de5fede486fafc333f9462cbbe4fbb3bf7aee6",
       "generation": "d6789de32105e68150d001accf9437506e3f0a58ae68f8dcbefb213de86f26a5",

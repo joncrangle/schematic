@@ -1,0 +1,900 @@
+{
+  "viewBoxWidth": 1260,
+  "viewBoxHeight": 920,
+  "lines": [
+    {
+      "id": "Blue",
+      "name": "Blue Loop",
+      "color": "#0047BB",
+      "points": [
+        {
+          "x": 580,
+          "y": 500
+        },
+        {
+          "x": 760,
+          "y": 320
+        },
+        {
+          "x": 840,
+          "y": 320
+        },
+        {
+          "x": 840,
+          "y": 200
+        },
+        {
+          "x": 780,
+          "y": 140
+        },
+        {
+          "x": 520,
+          "y": 140
+        },
+        {
+          "x": 460,
+          "y": 200
+        },
+        {
+          "x": 460,
+          "y": 380
+        },
+        {
+          "x": 580,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "Green",
+      "name": "Green Loop",
+      "color": "#509E2F",
+      "points": [
+        {
+          "x": 580,
+          "y": 500
+        },
+        {
+          "x": 580,
+          "y": 320
+        },
+        {
+          "x": 640,
+          "y": 260
+        },
+        {
+          "x": 780,
+          "y": 260
+        },
+        {
+          "x": 840,
+          "y": 320
+        },
+        {
+          "x": 1080,
+          "y": 320
+        },
+        {
+          "x": 1120,
+          "y": 280
+        },
+        {
+          "x": 1120,
+          "y": 180
+        },
+        {
+          "x": 1060,
+          "y": 120
+        },
+        {
+          "x": 980,
+          "y": 120
+        },
+        {
+          "x": 920,
+          "y": 180
+        },
+        {
+          "x": 920,
+          "y": 420
+        },
+        {
+          "x": 840,
+          "y": 500
+        },
+        {
+          "x": 580,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "Orange",
+      "name": "Orange Loop",
+      "color": "#F35000",
+      "points": [
+        {
+          "x": 580,
+          "y": 500
+        },
+        {
+          "x": 580,
+          "y": 560
+        },
+        {
+          "x": 660,
+          "y": 640
+        },
+        {
+          "x": 920,
+          "y": 640
+        },
+        {
+          "x": 1020,
+          "y": 540
+        },
+        {
+          "x": 1020,
+          "y": 420
+        },
+        {
+          "x": 920,
+          "y": 320
+        },
+        {
+          "x": 840,
+          "y": 320
+        },
+        {
+          "x": 840,
+          "y": 500
+        },
+        {
+          "x": 780,
+          "y": 560
+        },
+        {
+          "x": 660,
+          "y": 560
+        },
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 580,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "Purple",
+      "name": "Purple Loop",
+      "color": "#8031A7",
+      "points": [
+        {
+          "x": 580,
+          "y": 500
+        },
+        {
+          "x": 300,
+          "y": 500
+        },
+        {
+          "x": 240,
+          "y": 560
+        },
+        {
+          "x": 240,
+          "y": 600
+        },
+        {
+          "x": 300,
+          "y": 660
+        },
+        {
+          "x": 400,
+          "y": 660
+        },
+        {
+          "x": 460,
+          "y": 600
+        },
+        {
+          "x": 460,
+          "y": 580
+        },
+        {
+          "x": 540,
+          "y": 500
+        },
+        {
+          "x": 580,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "Red",
+      "name": "Red Loop",
+      "color": "#D11737",
+      "points": [
+        {
+          "x": 580,
+          "y": 500
+        },
+        {
+          "x": 580,
+          "y": 700
+        },
+        {
+          "x": 640,
+          "y": 760
+        },
+        {
+          "x": 640,
+          "y": 780
+        },
+        {
+          "x": 580,
+          "y": 840
+        },
+        {
+          "x": 500,
+          "y": 840
+        },
+        {
+          "x": 440,
+          "y": 780
+        },
+        {
+          "x": 440,
+          "y": 740
+        },
+        {
+          "x": 520,
+          "y": 660
+        },
+        {
+          "x": 520,
+          "y": 560
+        },
+        {
+          "x": 580,
+          "y": 500
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-depot",
+      "name": "Columbus Transit Depot",
+      "x": 580,
+      "y": 500,
+      "lines": ["Blue", "Green", "Orange", "Purple", "Red"],
+      "label": {
+        "x": 620,
+        "y": 478,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "nexus-park",
+      "name": "Nexus Park",
+      "x": 840,
+      "y": 320,
+      "lines": ["Blue", "Green", "Orange"],
+      "label": {
+        "x": 816,
+        "y": 350,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hospital",
+      "name": "Regional Hospital",
+      "x": 680,
+      "y": 400,
+      "lines": ["Blue"],
+      "label": {
+        "x": 700,
+        "y": 414,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kroger-central",
+      "name": "Kroger on Central Ave",
+      "x": 840,
+      "y": 220,
+      "lines": ["Blue"],
+      "label": {
+        "x": 816,
+        "y": 225,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ivy-tech",
+      "name": "Ivy Tech",
+      "x": 720,
+      "y": 140,
+      "lines": ["Blue"],
+      "label": {
+        "x": 720,
+        "y": 112,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rocky-ford-washington",
+      "name": "Rocky Ford & Washington",
+      "x": 550,
+      "y": 140,
+      "lines": ["Blue"],
+      "label": {
+        "x": 550,
+        "y": 112,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "victory-lane",
+      "name": "Victory Ln & Indianapolis Rd",
+      "x": 460,
+      "y": 300,
+      "lines": ["Blue"],
+      "label": {
+        "x": 436,
+        "y": 305,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "washington-19th",
+      "name": "Washington & 19th",
+      "x": 580,
+      "y": 350,
+      "lines": ["Green"],
+      "label": {
+        "x": 602,
+        "y": 355,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "eastgate",
+      "name": "Eastgate & Lockerbie",
+      "x": 1120,
+      "y": 230,
+      "lines": ["Green"],
+      "label": {
+        "x": 1144,
+        "y": 235,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "candlelight",
+      "name": "Candlelight Village",
+      "x": 1020,
+      "y": 120,
+      "lines": ["Green"],
+      "label": {
+        "x": 1020,
+        "y": 92,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "california-11th",
+      "name": "California & 11th",
+      "x": 730,
+      "y": 500,
+      "lines": ["Green"],
+      "label": {
+        "x": 730,
+        "y": 530,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "state-love-chapel",
+      "name": "Love Chapel on State",
+      "x": 780,
+      "y": 640,
+      "lines": ["Orange"],
+      "label": {
+        "x": 780,
+        "y": 672,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "east-high",
+      "name": "East High School",
+      "x": 720,
+      "y": 560,
+      "lines": ["Orange"],
+      "label": {
+        "x": 720,
+        "y": 590,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart-whitfield",
+      "name": "Walmart on Whitfield",
+      "x": 970,
+      "y": 590,
+      "lines": ["Orange"],
+      "label": {
+        "x": 994,
+        "y": 605,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "target",
+      "name": "Target on National Rd",
+      "x": 1020,
+      "y": 460,
+      "lines": ["Orange"],
+      "label": {
+        "x": 1044,
+        "y": 465,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "third-sycamore",
+      "name": "3rd & Sycamore",
+      "x": 470,
+      "y": 500,
+      "lines": ["Purple"],
+      "label": {
+        "x": 470,
+        "y": 478,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "carr-hill",
+      "name": "Goodwill on Carr Hill",
+      "x": 340,
+      "y": 500,
+      "lines": ["Purple"],
+      "label": {
+        "x": 340,
+        "y": 478,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "west-hill",
+      "name": "West Hill Shopping Center",
+      "x": 240,
+      "y": 580,
+      "lines": ["Purple"],
+      "label": {
+        "x": 216,
+        "y": 585,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart-merchant",
+      "name": "Walmart on Merchant Mile",
+      "x": 350,
+      "y": 660,
+      "lines": ["Purple"],
+      "label": {
+        "x": 350,
+        "y": 692,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cross-creek",
+      "name": "Cross Creek",
+      "x": 580,
+      "y": 660,
+      "lines": ["Red"],
+      "label": {
+        "x": 604,
+        "y": 665,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "toyota",
+      "name": "Toyota",
+      "x": 610,
+      "y": 810,
+      "lines": ["Red"],
+      "label": {
+        "x": 634,
+        "y": 826,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "south-international",
+      "name": "South International Dr",
+      "x": 540,
+      "y": 840,
+      "lines": ["Red"],
+      "label": {
+        "x": 540,
+        "y": 872,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "shadow-creek",
+      "name": "Shadow Creek",
+      "x": 480,
+      "y": 700,
+      "lines": ["Red"],
+      "label": {
+        "x": 456,
+        "y": 705,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "Blue": [
+      "transit-depot",
+      "hospital",
+      "nexus-park",
+      "kroger-central",
+      "ivy-tech",
+      "rocky-ford-washington",
+      "victory-lane"
+    ],
+    "Green": [
+      "transit-depot",
+      "washington-19th",
+      "nexus-park",
+      "eastgate",
+      "candlelight",
+      "california-11th"
+    ],
+    "Orange": [
+      "transit-depot",
+      "state-love-chapel",
+      "walmart-whitfield",
+      "target",
+      "nexus-park",
+      "east-high"
+    ],
+    "Purple": ["transit-depot", "third-sycamore", "carr-hill", "west-hill", "walmart-merchant"],
+    "Red": ["transit-depot", "cross-creek", "toyota", "south-international", "shadow-creek"]
+  },
+  "stationAliases": {
+    "id:4388701": "transit-depot",
+    "id:4390820": "nexus-park",
+    "id:4390824": "hospital",
+    "id:6709627": "kroger-central",
+    "id:8090130": "ivy-tech",
+    "id:11796902": "rocky-ford-washington",
+    "id:11796905": "victory-lane",
+    "id:4391518": "washington-19th",
+    "id:4391269": "eastgate",
+    "id:4391540": "candlelight",
+    "id:4391542": "candlelight",
+    "id:6709629": "california-11th",
+    "id:6710196": "state-love-chapel",
+    "id:11797935": "east-high",
+    "id:4390070": "east-high",
+    "id:4389768": "walmart-whitfield",
+    "id:11797938": "target",
+    "id:4390075": "third-sycamore",
+    "id:11798316": "carr-hill",
+    "id:11799309": "carr-hill",
+    "id:6710242": "west-hill",
+    "id:4389448": "walmart-merchant",
+    "id:11837996": "cross-creek",
+    "id:11837999": "toyota",
+    "id:11838006": "south-international",
+    "id:11838012": "shadow-creek"
+  },
+  "badges": [
+    {
+      "line": "Blue",
+      "num": "B",
+      "x": 425,
+      "y": 240,
+      "color": "#0047BB",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Green",
+      "num": "G",
+      "x": 956,
+      "y": 250,
+      "color": "#509E2F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Orange",
+      "num": "O",
+      "x": 1056,
+      "y": 540,
+      "color": "#F35000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Purple",
+      "num": "P",
+      "x": 250,
+      "y": 700,
+      "color": "#8031A7",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Red",
+      "num": "R",
+      "x": 410,
+      "y": 800,
+      "color": "#D11737",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1260,
+      "minY": 30,
+      "maxY": 920
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -85.9718,
+    "refLonEast": -85.8667,
+    "refXWest": 240,
+    "refXEast": 1100,
+    "refLatNorth": 39.2483,
+    "refLatSouth": 39.1295,
+    "refYNorth": 80,
+    "refYSouth": 840
+  },
+  "stationIndex": [
+    {
+      "id": "4390075",
+      "schematicId": "third-sycamore",
+      "name": "3rd & Sycamore",
+      "lat": 39.201689,
+      "lon": -85.915614,
+      "lines": ["Purple"],
+      "platformIds": ["4390075"],
+      "departureRouteIds": ["6992", "6993"]
+    },
+    {
+      "id": "6709629",
+      "schematicId": "california-11th",
+      "name": "California & 11th",
+      "lat": 39.209676,
+      "lon": -85.914155,
+      "lines": ["Green"],
+      "platformIds": ["6709629"],
+      "departureRouteIds": ["6991"]
+    },
+    {
+      "id": "candlelight",
+      "schematicId": "candlelight",
+      "name": "Candlelight Village",
+      "lat": 39.237913,
+      "lon": -85.889106,
+      "lines": ["Green"],
+      "platformIds": ["4391540", "4391542"],
+      "departureRouteIds": ["6991"]
+    },
+    {
+      "id": "4388701",
+      "schematicId": "transit-depot",
+      "name": "Columbus Transit Depot",
+      "lat": 39.207681,
+      "lon": -85.925644,
+      "lines": ["Blue", "Green", "Orange", "Purple", "Red"],
+      "platformIds": ["4388701"],
+      "departureRouteIds": ["6990", "6991", "6992", "6993", "7003"]
+    },
+    {
+      "id": "11837996",
+      "schematicId": "cross-creek",
+      "name": "Cross Creek",
+      "lat": 39.171359,
+      "lon": -85.940861,
+      "lines": ["Red"],
+      "platformIds": ["11837996"],
+      "departureRouteIds": ["7003"]
+    },
+    {
+      "id": "east-high",
+      "schematicId": "east-high",
+      "name": "East High School",
+      "lat": 39.197667,
+      "lon": -85.887186,
+      "lines": ["Orange"],
+      "platformIds": ["11797935", "4390070"],
+      "departureRouteIds": ["6992"]
+    },
+    {
+      "id": "4391269",
+      "schematicId": "eastgate",
+      "name": "Eastgate & Lockerbie",
+      "lat": 39.222707,
+      "lon": -85.865886,
+      "lines": ["Green"],
+      "platformIds": ["4391269"],
+      "departureRouteIds": ["6991"]
+    },
+    {
+      "id": "carr-hill",
+      "schematicId": "carr-hill",
+      "name": "Goodwill on Carr Hill",
+      "lat": 39.19865053277063,
+      "lon": -85.94826065889549,
+      "lines": ["Purple"],
+      "platformIds": ["11798316", "11799309"],
+      "departureRouteIds": ["6993"]
+    },
+    {
+      "id": "8090130",
+      "schematicId": "ivy-tech",
+      "name": "Ivy Tech",
+      "lat": 39.248331,
+      "lon": -85.902734,
+      "lines": ["Blue"],
+      "platformIds": ["8090130"],
+      "departureRouteIds": ["6990"]
+    },
+    {
+      "id": "6709627",
+      "schematicId": "kroger-central",
+      "name": "Kroger on Central Ave",
+      "lat": 39.228472,
+      "lon": -85.904033,
+      "lines": ["Blue"],
+      "platformIds": ["6709627"],
+      "departureRouteIds": ["6990"]
+    },
+    {
+      "id": "6710196",
+      "schematicId": "state-love-chapel",
+      "name": "Love Chapel on State",
+      "lat": 39.195222,
+      "lon": -85.899054,
+      "lines": ["Orange"],
+      "platformIds": ["6710196"],
+      "departureRouteIds": ["6992"]
+    },
+    {
+      "id": "4390820",
+      "schematicId": "nexus-park",
+      "name": "Nexus Park",
+      "lat": 39.224928,
+      "lon": -85.897216,
+      "lines": ["Blue", "Green", "Orange"],
+      "platformIds": ["4390820"],
+      "departureRouteIds": ["6990", "6991", "6992"]
+    },
+    {
+      "id": "4390824",
+      "schematicId": "hospital",
+      "name": "Regional Hospital",
+      "lat": 39.215986,
+      "lon": -85.896421,
+      "lines": ["Blue"],
+      "platformIds": ["4390824"],
+      "departureRouteIds": ["6990"]
+    },
+    {
+      "id": "11796902",
+      "schematicId": "rocky-ford-washington",
+      "name": "Rocky Ford & Washington",
+      "lat": 39.237688,
+      "lon": -85.921127,
+      "lines": ["Blue"],
+      "platformIds": ["11796902"],
+      "departureRouteIds": ["6990"]
+    },
+    {
+      "id": "11838012",
+      "schematicId": "shadow-creek",
+      "name": "Shadow Creek",
+      "lat": 39.163883,
+      "lon": -85.940778,
+      "lines": ["Red"],
+      "platformIds": ["11838012"],
+      "departureRouteIds": ["7003"]
+    },
+    {
+      "id": "11838006",
+      "schematicId": "south-international",
+      "name": "South International Dr",
+      "lat": 39.129546,
+      "lon": -85.964023,
+      "lines": ["Red"],
+      "platformIds": ["11838006"],
+      "departureRouteIds": ["7003"]
+    },
+    {
+      "id": "11797938",
+      "schematicId": "target",
+      "name": "Target on National Rd",
+      "lat": 39.218271,
+      "lon": -85.88534,
+      "lines": ["Orange"],
+      "platformIds": ["11797938"],
+      "departureRouteIds": ["6992"]
+    },
+    {
+      "id": "11837999",
+      "schematicId": "toyota",
+      "name": "Toyota",
+      "lat": 39.14888456052401,
+      "lon": -85.9555685495987,
+      "lines": ["Red"],
+      "platformIds": ["11837999"],
+      "departureRouteIds": ["7003"]
+    },
+    {
+      "id": "11796905",
+      "schematicId": "victory-lane",
+      "name": "Victory Ln & Indianapolis Rd",
+      "lat": 39.251655,
+      "lon": -85.940396,
+      "lines": ["Blue"],
+      "platformIds": ["11796905"],
+      "departureRouteIds": ["6990", "7003"]
+    },
+    {
+      "id": "4389448",
+      "schematicId": "walmart-merchant",
+      "name": "Walmart on Merchant Mile",
+      "lat": 39.19637,
+      "lon": -85.94792,
+      "lines": ["Purple"],
+      "platformIds": ["4389448"],
+      "departureRouteIds": ["6993"]
+    },
+    {
+      "id": "4389768",
+      "schematicId": "walmart-whitfield",
+      "name": "Walmart on Whitfield",
+      "lat": 39.206682,
+      "lon": -85.880838,
+      "lines": ["Orange"],
+      "platformIds": ["4389768"],
+      "departureRouteIds": ["6992"]
+    },
+    {
+      "id": "4391518",
+      "schematicId": "washington-19th",
+      "name": "Washington & 19th",
+      "lat": 39.216987,
+      "lon": -85.921373,
+      "lines": ["Green"],
+      "platformIds": ["4391518"],
+      "departureRouteIds": ["6991"]
+    },
+    {
+      "id": "6710242",
+      "schematicId": "west-hill",
+      "name": "West Hill Shopping Center",
+      "lat": 39.200752,
+      "lon": -85.971848,
+      "lines": ["Purple"],
+      "platformIds": ["6710242"],
+      "departureRouteIds": ["6993"]
+    }
+  ]
+}
