@@ -1869,3 +1869,216 @@ describe("a closure naming two of the agency's services", () => {
     },
   );
 });
+
+describe("a closure in a season's schedule of days", () => {
+  const agency = {
+    name: "Harbor Transit Elm Valley",
+    shortName: "Elm Valley",
+    modes: ["bus"],
+    alertInterpretation: { lineIds: ["1", "2"], closureNames: ["Elm and District Transit System"] },
+  } satisfies Pick<AgencyManifest, "name" | "shortName" | "modes" | "alertInterpretation">;
+  const read = (
+    description: string | undefined,
+    title = "Modified Service",
+    overrides: Partial<GenericAlert> = {},
+  ) => {
+    const [whole, ...added] = datedNotices(
+      {
+        ...notice,
+        title,
+        description,
+        effect: "NO_SERVICE",
+        startsAt: at("2026-12-20T17:00:00Z"),
+        endsAt: undefined,
+        updatedAt: at("2026-12-20T17:00:00Z"),
+        ...overrides,
+      },
+      "America/New_York",
+      agency,
+    );
+    return {
+      days: added.map(({ id }) => /#date-(.+)$/u.exec(id)?.[1]),
+      isEveryDayRead: whole!.sourceFields?.closedDaysRead === true,
+      starts: added.map(({ startsAt }) => new Date(startsAt).toISOString()),
+    };
+  };
+  const [CHRISTMAS, BOXING, NEW_YEAR] = ["2026-12-25", "2026-12-26", "2027-01-01"];
+  const season = (rows: string, subject = "Elm and District Transit System") =>
+    `Please be advised that due to the Christmas and New Year's holidays, the ${subject} will be operating on the following schedule:\n${rows}\nHarbor Transit thanks you for your patience and apologizes for any inconvenience this may cause. For information on schedules and to sign up for alerts, please visit Elm Bus Schedules & Route Maps.`;
+
+  it.each<[string, string, string[]]>([
+    [
+      "rows that start with their date",
+      season(
+        "Dec. 24 regular service\nDec. 25 no service\nDec. 26 no service\nDec. 28-30 regular service\nJan. 1 no service",
+      ),
+      [CHRISTMAS, BOXING, NEW_YEAR],
+    ],
+    [
+      "holidays with their date in brackets",
+      season(
+        "Christmas Eve (Thursday, December 24) : Regular Service\nChristmas Day (Friday, December 25) : NO Service\nBoxing Day (Saturday, December 26) : Regular Service",
+      ),
+      [CHRISTMAS],
+    ],
+    [
+      "holidays before their date",
+      "Christmas Eve: Thursday, December 24, Weekend Schedule\nChristmas Day: Friday, December 25, No Service (Customer Service closed)",
+      [CHRISTMAS],
+    ],
+    [
+      "a January date with the year just ended",
+      "Friday, Dec. 25, 2026: Transit: No service\nFriday, Jan. 1, 2026: Transit: No service",
+      [CHRISTMAS, NEW_YEAR],
+    ],
+    [
+      "part of the service on other days",
+      "Regular service on December 22nd, 23rd & 24th. No service on December 25th. Sunday level service in Oakton on December 26th, with no service on any other routes. Regular service from January 2nd on.",
+      [CHRISTMAS],
+    ],
+    [
+      "fixed routes that stop while paratransit runs",
+      "Attention Passengers, there will be no fixed-route service on Friday, Christmas Day, 12/25/26. ADA Paratransit will still operate.",
+      [CHRISTMAS],
+    ],
+    [
+      "hours under both eves",
+      "Christmas Eve and New Years Eve Elm Valley will be on a reduced schedule. We will be running the same hours as Saturday. We will be in operation from 9:15am until 5pm. There will be no 10X service either day. We will be closed on Christmas Day and New Years Day.",
+      [CHRISTMAS, NEW_YEAR],
+    ],
+    [
+      "a service that stays closed",
+      "Please note that all Elm Valley services will end at 8:00 PM on Christmas Eve, Thursday, December 24, 2026. All services will remain closed on Christmas Day, Friday, December 25, 2026.",
+      [CHRISTMAS],
+    ],
+    [
+      "a return after New Year's Day in numbers",
+      "Elm Valley will end service early on New Year's Eve, 12/31/2026. No service will operate on New Year's Day, 1/1/2027. Normal service will resume on Saturday, 1/2/2027.",
+      [NEW_YEAR],
+    ],
+    [
+      "offices beside the buses",
+      "On Thu, Dec 24, Offices are closed. The final buses will leave Elm Street Station at 6:15pm. On Fri, Dec 25, Offices are closed and buses will not run.",
+      [CHRISTMAS],
+    ],
+  ])("reads %s", (_name, description, days) => {
+    expect(read(description)).toMatchObject({ days, isEveryDayRead: true });
+  });
+
+  it.each([
+    // The schedule belongs to a neighbouring system on the same board.
+    season("Dec. 24 regular service\nDec. 25 no service", "Oakton Regional Transit"),
+    // Days or wording that leave the closure in doubt.
+    season("Dec. 25 no service\nDec. 24-26 regular service"),
+    season("Dec. 25 no service on Route 1"),
+    season("Christmas Day (Saturday, December 26) : NO Service"),
+    "Friday, Dec. 25, 2026: Transit: Route 1 has no service",
+    "Saturday, Dec. 25, 2026: Transit: No service",
+    "There will be no fixed-route service on Christmas Day. Dial-a-ride will still operate on Elm Street.",
+    "We will be closed on Christmas Day. ADA Paratransit will still operate.",
+    "We will be closed on Christmas Day. There will be no 10X service either day.",
+    "No Elm Street service on Dec 25, 26 in observation of the Christmas holidays.",
+    "On Fri, Dec 25, Offices are closed and Route 1 buses will not run.",
+    "Route 1 services will remain closed on Christmas Day, Friday, December 25, 2026.",
+  ])("adds nothing for %s", (description) => {
+    expect(read(description)).toMatchObject({ days: [], isEveryDayRead: false });
+  });
+
+  it.each<[string, string[]]>([
+    ["Reduced Hours of Service on Christmas Eve, No Service on Christmas Day", [CHRISTMAS]],
+    ["December 24: Weekend Schedule. December 25: No Service.", [CHRISTMAS]],
+    ["Reduced Hours of Service on Christmas Eve, No Service on Christmas Day on Route 1", []],
+    ["Route 1 Reduced Hours on Christmas Eve, No Service on Christmas Day", []],
+    ["December 24: Weekend Schedule. December 25: No Route 1 Service.", []],
+  ])("reads the title alone: %s", (title, days) => {
+    expect(read(undefined, title).days).toEqual(days);
+  });
+
+  const LAST_BUSES =
+    "Last bus leaves the Depot at 2:00 PM, last Paratransit pickup is 2:15 PM, and last Microtransit pickup is 2:30 PM.";
+  it("reads last trips as the hours of the day named before them", () => {
+    const text = `Holiday Service Hours: Dec. 24 service ends early. ${LAST_BUSES} No service Dec. 25 or Jan. 1.`;
+
+    expect(read(text, `${text.slice(0, 70)}\u2026`)).toMatchObject({
+      days: [CHRISTMAS, NEW_YEAR],
+      isEveryDayRead: true,
+    });
+  });
+
+  it.each([
+    `Dec. 25 service ends early. ${LAST_BUSES} No service Dec. 25 or Jan. 1.`,
+    `No service Dec. 25. ${LAST_BUSES}`,
+    `Dec. 24 service ends early. ${LAST_BUSES.replace("2:30 PM.", "2:30 PM both days.")} No service Dec. 25.`,
+    `Dec. 24 service ends early. ${LAST_BUSES} Route 1 still runs. No service Dec. 25.`,
+  ])("leaves December 25 in doubt beside its own or loose hours: %s", (description) => {
+    const { days, isEveryDayRead } = read(description);
+    expect(days).not.toContain(CHRISTMAS);
+    expect(isEveryDayRead).toBe(false);
+  });
+
+  it("adds the next listed day to a feed period that covers only the first", () => {
+    const period = {
+      startsAt: at("2026-12-25T05:00:00Z"),
+      endsAt: at("2026-12-26T05:00:00Z"),
+      updatedAt: at("2026-12-20T17:00:00Z"),
+    };
+    const listed = "There will be no transit service on Dec 25, 26";
+
+    expect(
+      read(`${listed} in observation of the Christmas holidays.`, "No Service", period).days,
+    ).toEqual([CHRISTMAS, BOXING]);
+    // A day apart from the first stays outside the feed's period.
+    expect(
+      read("No service on December 25. No service on January 1.", "No Service", period).days,
+    ).toEqual([CHRISTMAS]);
+  });
+
+  it("keeps reading a passed holiday that other sentences still date", () => {
+    const text =
+      "Friday, Dec. 25, 2026: Transit: No service\nFriday, Jan. 1, 2027: Transit: No service\n*There will be no transit service on Christmas Day and New Years Day.";
+    const now = at("2027-01-02T17:00:00Z");
+
+    expect(
+      read(text, "Holiday service impacts Dec. 24, 2026 to Jan. 1, 2027", {
+        startsAt: 0,
+        updatedAt: now,
+      }),
+    ).toMatchObject({ days: [CHRISTMAS, NEW_YEAR], isEveryDayRead: true });
+  });
+
+  it.each(["extended to 1 a.m.", "running from 8pm-1am"])(
+    "starts New Year's Day after buses %s",
+    (late) => {
+      expect(
+        read(`Dec. 31 evening service ${late} on routes 22 and 23\nJan. 1 no service`).starts,
+      ).toEqual(["2027-01-01T06:00:00.000Z"]);
+    },
+  );
+});
+
+describe("routes that a title stops for a range of days", () => {
+  const title =
+    "The E1 and E2 routes will not be operating from Monday, Dec. 14, through Tuesday, Dec. 22. The E9 route runs hourly during this period.";
+  const periodOf = (description?: string) => {
+    const [alert] = snapshotAt(
+      at("2026-12-20T17:00:00Z"),
+      [{ ...notice, title, description, effect: undefined, startsAt: 0, endsAt: undefined }],
+      { titleDateTimezone: "America/New_York" },
+    ).alerts;
+    return alert!.endsAt;
+  };
+
+  it("ends the notice with the last day", () => {
+    expect(periodOf("Rides end at 10 p.m. from Monday, Dec. 14, through Tuesday, Dec. 22.")).toBe(
+      at("2026-12-23T05:00:00Z"),
+    );
+  });
+
+  it.each([
+    "Rides end at 10 p.m. from Monday, Dec. 14, through Friday, Jan. 8.",
+    "The E3 route stops on Dec. 30.",
+    "The E3 route stops until further notice.",
+  ])("leaves the notice open beside %s", (description) => {
+    expect(periodOf(description)).toBeUndefined();
+  });
+});

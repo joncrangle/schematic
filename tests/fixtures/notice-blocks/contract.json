@@ -244,7 +244,7 @@
       "error": true
     },
     {
-      "name": "starts a notice on the one day its title and expiry both name, and leaves any wider wording open",
+      "name": "keeps a notice to the one day its title and expiry both name, and leaves any wider wording open",
       "noticeBlocks": {
         "block": ".card"
       },
@@ -254,7 +254,8 @@
           "id": "https://example.test/notices#holiday-3-14-founders-day-no-service",
           "title": "HOLIDAY: 3/14 Founders Day - NO SERVICE",
           "description": "Expires\n3/14/2027\nDescription\nBuses will not run on 3/14, and stations close.\n[Details](https://example.test/notices)",
-          "startsAt": 1805000400000
+          "startsAt": 1805000400000,
+          "endsAt": 1805083200000
         },
         {
           "id": "https://example.test/notices#no-service-through-3-14",

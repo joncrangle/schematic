@@ -102,8 +102,21 @@
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "closureNames": ["SMART trains and shuttles"],
     "lineIds": ["14603"],
     "rules": [
+      {
+        "priority": 630,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike|detour\\w*)\\b)[\\s\\S]*\\bdecember 25[:,] no service\\b"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
       {
         "priority": 620,
         "match": {

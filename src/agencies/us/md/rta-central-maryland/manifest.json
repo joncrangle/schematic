@@ -97,6 +97,7 @@
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
     "lineIds": [
       "301",
       "302",
@@ -113,6 +114,17 @@
       "505"
     ],
     "rules": [
+      {
+        "priority": 630,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike|detour\\w*)\\b)[\\s\\S]*\\bremain closed on christmas day\\b"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
       {
         "priority": 620,
         "match": {
