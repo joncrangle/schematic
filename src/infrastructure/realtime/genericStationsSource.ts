@@ -600,6 +600,7 @@ function decodeStationDeparturesJson(
         scheduleRelationship: "SCHEDULED",
         isRealtime: true,
         rawEntityId: `station-${stopId}|${rawDirection ?? directionId}`,
+        ...(rawDirection ? { directionAuthoritative: true } : {}),
         ...(headsign ? { headsign } : {}),
       });
     }
@@ -1015,15 +1016,26 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     ReturnType<typeof createSwrFeedCache<StationArrivalsState>>
   >();
 
+  const requestedPlatformIds = (
+    feed: Extract<RealtimeFeedConfig, { kind: "station_departures" }>,
+    station: SchematicStationIndexEntry,
+  ): readonly string[] =>
+    feed.departurePlatformIds
+      ? station.platformIds.filter((id) => feed.departurePlatformIds!.includes(id))
+      : station.platformIds;
+
   const feedsForStation = (
     station: SchematicStationIndexEntry,
   ): readonly Extract<RealtimeFeedConfig, { kind: "station_departures" }>[] =>
     stationDepartureFeeds.filter(
       (feed) =>
-        !feed.lineIds?.length ||
-        feed.lineIds.some((feedLineId) =>
-          departureLines(station).some((stationLineId) => routeIdsMatch(feedLineId, stationLineId)),
-        ),
+        requestedPlatformIds(feed, station).length > 0 &&
+        (!feed.lineIds?.length ||
+          feed.lineIds.some((feedLineId) =>
+            departureLines(station).some((stationLineId) =>
+              routeIdsMatch(feedLineId, stationLineId),
+            ),
+          )),
     );
 
   /**
@@ -1077,7 +1089,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     feeds: readonly Extract<RealtimeFeedConfig, { kind: "station_departures" }>[],
   ): Promise<StationArrivalsResult> => {
     const requests = feeds.flatMap((feed) =>
-      station.platformIds.map((stopId) => async () => {
+      requestedPlatformIds(feed, station).map((stopId) => async () => {
         if (feed.responseMapping && feed.method !== "POST")
           return { stopId, predictions: await fetchMappedStationDepartures(opts, feed, stopId) };
         const templateUrl = feed.url;
@@ -1501,6 +1513,23 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
           authoritativeFeedsByStop.set(stopId, [...existing, ...mappedFeeds]);
         }
       });
+      // Where the operator lists what leaves a terminal, the bulk feed's calls there are arrivals
+      // or second copies. An empty or failed board leaves them in place.
+      const listedLinesByStop = new Map<string, Set<string>>();
+      stations.forEach((station, index) => {
+        const board = stationResults[index]?.byStop;
+        const listed = feedsForStation(station)
+          .flatMap((feed) => (feed.departurePlatformIds ? requestedPlatformIds(feed, station) : []))
+          .flatMap((stopId) => board?.get(stopId) ?? [])
+          .filter((prediction) => prediction.predictedTime > now())
+          .map((prediction) => normalizeRouteId(prediction.routeId) ?? prediction.routeId);
+        if (listed.length === 0) return;
+        for (const stopId of cardStopIds(station))
+          listedLinesByStop.set(
+            stopId,
+            new Set([...(listedLinesByStop.get(stopId) ?? []), ...listed]),
+          );
+      });
       const byStop = new Map<string, ArrivalPrediction[]>();
       const staleStationIds = new Set<string>();
       if (tripArrivals.stale) {
@@ -1515,6 +1544,13 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         for (const [stopId, predictions] of result.byStop) {
           for (const prediction of predictions) {
             if (!keepPrediction(prediction.routeId)) continue;
+            if (
+              result === tripArrivals &&
+              listedLinesByStop
+                .get(stopId)
+                ?.has(normalizeRouteId(prediction.routeId) ?? prediction.routeId)
+            )
+              continue;
             if (
               result === tripArrivals &&
               authoritativeFeedsByStop
@@ -1713,8 +1749,15 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     const grouped = new Map<string, DepartureBucket>();
     const turnaroundArrivals = new Map<
       string,
-      { readonly time: number; readonly routeNumber: string | undefined }[]
+      {
+        readonly time: number;
+        readonly routeNumber: string | undefined;
+        /** The timetable says the trip ends here, so any listed row for the line outranks it. */
+        readonly endsByTimetable?: true;
+      }[]
     >();
+    // Metros and trams turn back within minutes; a commuter train or bus may go out of service.
+    const turnsBack = opts.routeType === "subway" || opts.routeType === "streetcar";
 
     const stopKeys = [
       ...cardStopIds(station),
@@ -1753,7 +1796,19 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         continue;
 
       const targetRouteId = normalizedRouteId ?? prediction.routeId;
-      if (terminating.has(prediction)) continue;
+      if (terminating.has(prediction)) {
+        if (turnsBack && getTerminusConfigForRoute(targetRouteId)) {
+          const routeKey = lineId ?? targetRouteId;
+          const times = turnaroundArrivals.get(routeKey) ?? [];
+          times.push({
+            time: prediction.predictedTime,
+            routeNumber: routeNumber(prediction.routeId),
+            endsByTimetable: true,
+          });
+          turnaroundArrivals.set(routeKey, times);
+        }
+        continue;
+      }
       const terminal = prediction.isOnwardTripUnknown ? undefined : terminalOf(prediction);
       const inferenceMode =
         (targetRouteId
@@ -1915,15 +1970,17 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     // trips are present in the feed yet, the terminating arrivals become the departures in
     // the valid departing direction so departures are not lost.
     for (const [id, terminus] of terminusConfigs.entries()) {
-      const hasDepartures = [...grouped.values()].some(
-        (group) =>
-          (!group.lineId || routeIdsMatch(group.lineId, id)) &&
-          group.directionId === terminus.departingDirectionId,
+      const listed = [...grouped.values()].filter(
+        (group) => !group.lineId || routeIdsMatch(group.lineId, id),
+      );
+      const hasDepartures = listed.some(
+        (group) => group.directionId === terminus.departingDirectionId,
       );
       if (!hasDepartures) {
         const routeKey = lineId ?? id;
         const times = turnaroundArrivals.get(routeKey);
-        for (const { time, routeNumber: number } of times ?? []) {
+        for (const { time, routeNumber: number, endsByTimetable } of times ?? []) {
+          if (endsByTimetable && listed.length > 0) continue;
           const key = JSON.stringify([
             id,
             number,

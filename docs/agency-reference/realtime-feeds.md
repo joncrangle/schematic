@@ -364,6 +364,13 @@ aliases skip the cache.
 must contain the literal `{stopId}`. It may declare `lineIds` to scope
 departures to particular schematic lines.
 
+Set `departurePlatformIds` where the bulk trip feed lists a terminal's arriving
+trains but not what leaves next. Core asks the board about those platforms alone, one
+request each, and hides the bulk feed's calls for the same line at that station while
+the board lists trains. If the board is empty or fails, the bulk feed stands. List
+only platforms where the line starts, since a through platform would lose its other
+direction.
+
 For POST, declare `method: "POST"` and a `bodyTemplate` object whose string
 values substitute `{stopId}` and `{date}`. `dateTimezone` picks the local date
 (default UTC). A body requires POST.

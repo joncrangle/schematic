@@ -1249,6 +1249,13 @@ const stationDeparturesFeedSchema = Schema.Struct({
   bodyTemplate: Schema.optional(Schema.Record(NonBlankStringSchema, Schema.String)),
   dateTimezone: Schema.optional(TimeZoneSchema),
   requestStopIdPattern: Schema.optional(IncidentIdentityPatternSchema),
+  /**
+   * Terminal platforms that a line's trips leave from, the only ones this feed asks about. While
+   * one lists trips, the bulk feed's calls for that line at the station stay off the card.
+   */
+  departurePlatformIds: Schema.optional(
+    Schema.Array(NonBlankStringSchema).check(Schema.isMinLength(1)),
+  ),
   emptyBoardIsError: Schema.optional(Schema.Boolean),
   responseMapping: Schema.optional(StationDeparturesResponseMappingSchema),
   requestsPerMinute: Schema.optional(
