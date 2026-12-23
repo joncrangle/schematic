@@ -733,6 +733,40 @@
           "description": "Effective: December 20, 2027 - December 30, 2027\n[Details](https://example.test/notices)"
         }
       ]
+    },
+    {
+      "name": "skips an empty route link, but keeps a notice systemwide when a link it cannot read may name another route",
+      "noticeBlocks": {
+        "block": ".card",
+        "routes": ".card-routes"
+      },
+      "html": "<html><body><main><article class=\"card\"><p class=\"card-routes\"><a href=\"/route/4\">Route 4: Harbor</a><a href=\"/route/7\">Route 7: Mill</a><a href=\"/route/bay\"></a><a href=\"/route/quay\"> &nbsp;<b></b></a></p><h3>Bridge detour</h3><p>Buses skip Elm St.</p></article><article class=\"card\"><p class=\"card-routes\"><a href=\"/route/bay\"></a></p><h3>Network notice</h3><p>Buses skip Elm St.</p></article><article class=\"card\"><p class=\"card-routes\"><a href=\"/route/4\">Route 4: Harbor</a><a href=\"/route/bay\"><img src=\"bay.png\"></a></p><h3>Pictured route</h3><p>Buses skip Elm St.</p></article><article class=\"card\"><p class=\"card-routes\"><a href=\"/route/4\">Route 4: Harbor</a><a href=\"/route/bay\" aria-label=\"Bay Express\"></a></p><h3>Labelled route</h3><p>Buses skip Elm St.</p></article></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#bridge-detour",
+          "title": "Bridge detour",
+          "description": "Route 4: Harbor Route 7: Mill\nBuses skip Elm St.\n[Details](https://example.test/notices)",
+          "routeIds": [
+            "R4",
+            "R7"
+          ]
+        },
+        {
+          "id": "https://example.test/notices#network-notice",
+          "title": "Network notice",
+          "description": "Buses skip Elm St.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#pictured-route",
+          "title": "Pictured route",
+          "description": "Route 4: Harbor\nBuses skip Elm St.\n[Details](https://example.test/notices)"
+        },
+        {
+          "id": "https://example.test/notices#labelled-route",
+          "title": "Labelled route",
+          "description": "Route 4: Harbor\nBuses skip Elm St.\n[Details](https://example.test/notices)"
+        }
+      ]
     }
   ]
 }
