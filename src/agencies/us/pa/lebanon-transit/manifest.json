@@ -1,0 +1,209 @@
+{
+  "id": "lebanon-transit",
+  "name": "Lebanon Transit",
+  "shortName": "Lebanon Transit",
+  "serviceArea": "Lebanon County, Pennsylvania",
+  "brandColor": "#21386E",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "pa"
+  },
+  "bounds": [
+    {
+      "minLat": 40.31,
+      "maxLat": 40.36,
+      "minLon": -76.46,
+      "maxLon": -76.38
+    },
+    {
+      "minLat": 40.26,
+      "maxLat": 40.34,
+      "minLon": -76.68,
+      "maxLon": -76.49
+    },
+    {
+      "minLat": 40.257,
+      "maxLat": 40.272,
+      "minLon": -76.89,
+      "maxLon": -76.87
+    },
+    {
+      "minLat": 40.355,
+      "maxLat": 40.405,
+      "minLon": -76.31,
+      "maxLon": -76.18
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Lebanon Transfer Station",
+      "lat": 40.342069,
+      "lon": -76.422557
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "2", "3", "4", "6", "8", "16", "17"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Lebanon Transit",
+    "url": "https://lebanontransit.org/",
+    "license": "Schedule and real-time data: Lebanon Transit. No explicit licence or reuse terms were found on its feeds or site.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Lebanon Transit GTFS",
+        "url": "https://realtime.lebanontransit.org/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "lebanon-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#21386E",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://realtime.lebanontransit.org/InfoPoint/gtfs-realtime.ashx?type=vehicleposition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://realtime.lebanontransit.org/InfoPoint/gtfs-realtime.ashx?type=tripupdate",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://realtime.lebanontransit.org/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "rss",
+      "url": "https://lebanontransit.org/category/updates-alerts/feed/",
+      "language": "en",
+      "coverage": "partial",
+      "expiryPolicy": "feed-presence",
+      "pollIntervalSeconds": 900,
+      "descriptionField": "content:encoded"
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "6",
+      "7",
+      "8",
+      "10",
+      "14",
+      "16",
+      "17",
+      "22",
+      "81",
+      "88",
+      "110",
+      "140",
+      "160"
+    ],
+    "rules": [
+      {
+        "priority": 700,
+        "match": {
+          "textPatterns": ["\\bholiday schedule change\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "^(?![\\s\\S]*\\bholiday schedule change\\b)[\\s\\S]*\\bno (bus )?service\\b",
+            "\\b(will not|won['’]t) (be )?(run|running|operate|operating)\\b(?!\\s+(?:via|along|through|down)\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 450,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|deviat(e|es|ed|ing|ion|ions)|re-?rout(e|es|ed|ing)|bypass(es|ed|ing)?|(stop|road) closures?)\\b",
+            "\\bstops?\\b[^.]{0,80}\\b(closed|relocated|moved)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 440,
+        "match": {
+          "textPatterns": ["\\bdelay(s|ed)?\\b", "\\bwill end\\b[^.]{0,80}\\bat [0-9]"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  },
+  "routeShortNames": {
+    "1": "1",
+    "2": "2",
+    "3": "3",
+    "4": "4",
+    "6": "6",
+    "7": "7",
+    "8": "8",
+    "10": "10",
+    "14": "14",
+    "16": "16",
+    "17": "17",
+    "22": "A",
+    "81": "B",
+    "88": "88",
+    "110": "10C",
+    "140": "14",
+    "160": "16C"
+  }
+}
