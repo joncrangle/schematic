@@ -1,0 +1,179 @@
+{
+  "id": "cedar-rapids-transit",
+  "name": "Cedar Rapids Transit",
+  "shortName": "CR Transit",
+  "serviceArea": "Cedar Rapids, Marion and Hiawatha, Iowa",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ia"
+  },
+  "bounds": [
+    {
+      "minLat": 41.88,
+      "maxLat": 42.061,
+      "minLon": -91.757,
+      "maxLon": -91.543
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Cedar Rapids Transit (City of Cedar Rapids)",
+    "url": "https://www.cedar-rapids.org/residents/city_buses/index.php",
+    "license": "No explicit reuse terms were found for the published GTFS and TransLoc feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Cedar Rapids Transit GTFS",
+        "url": "https://ridecrt.com/Secure/Admin/Reports/GTFSDownload.aspx",
+        "cacheFileName": "cedar-rapids-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#004B87",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "transloc",
+        "format": "json",
+        "url": "https://ridecrt.com/Services/JSONPRelay.svc",
+        "routeIds": ["87", "41", "42", "44", "43", "70", "63", "49", "50", "51", "52", "53"],
+        "idPrefix": "TL-",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "routeShortNames": {
+    "TL-87": "1",
+    "TL-41": "2",
+    "TL-42": "3",
+    "TL-44": "5",
+    "TL-43": "6",
+    "TL-70": "7",
+    "TL-63": "8",
+    "TL-49": "10",
+    "TL-50": "11",
+    "TL-51": "12",
+    "TL-52": "20",
+    "TL-53": "30"
+  },
+  "popularSurfaceRoutes": ["TL-44", "TL-63", "TL-49", "TL-51", "TL-43", "TL-87"],
+  "cityPresets": [
+    {
+      "name": "Ground Transportation Center",
+      "lat": 41.976,
+      "lon": -91.667
+    },
+    {
+      "name": "Westdale Mall",
+      "lat": 41.953,
+      "lon": -91.717
+    },
+    {
+      "name": "Twixt Town Transfer",
+      "lat": 42.028,
+      "lon": -91.621
+    }
+  ],
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "CR Transit will not have service on the following holidays: New Year's Day Memorial Day Independence Day (4th of July) Labor Day Thanksgiving Day Christmas Day",
+        "url": "https://www.cedar-rapids.org/residents/city_buses/cr_transit_holidays.php"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "CR Transit will not have service on the following holidays: New Year's Day Memorial Day Independence Day (4th of July) Labor Day Thanksgiving Day Christmas Day",
+        "url": "https://www.cedar-rapids.org/residents/city_buses/cr_transit_holidays.php"
+      },
+      {
+        "date": "2027-05-31",
+        "text": "CR Transit will not have service on the following holidays: New Year's Day Memorial Day Independence Day (4th of July) Labor Day Thanksgiving Day Christmas Day",
+        "url": "https://www.cedar-rapids.org/residents/city_buses/cr_transit_holidays.php"
+      },
+      {
+        "date": "2027-07-05",
+        "text": "CR Transit will not have service on the following holidays: New Year's Day Memorial Day Independence Day (4th of July) Labor Day Thanksgiving Day Christmas Day * When a holiday falls on a Sunday, it will be observed on the following Monday.",
+        "url": "https://www.cedar-rapids.org/residents/city_buses/cr_transit_holidays.php"
+      },
+      {
+        "date": "2027-09-06",
+        "text": "CR Transit will not have service on the following holidays: New Year's Day Memorial Day Independence Day (4th of July) Labor Day Thanksgiving Day Christmas Day",
+        "url": "https://www.cedar-rapids.org/residents/city_buses/cr_transit_holidays.php"
+      },
+      {
+        "date": "2027-11-25",
+        "text": "CR Transit will not have service on the following holidays: New Year's Day Memorial Day Independence Day (4th of July) Labor Day Thanksgiving Day Christmas Day",
+        "url": "https://www.cedar-rapids.org/residents/city_buses/cr_transit_holidays.php"
+      },
+      {
+        "date": "2027-12-25",
+        "text": "CR Transit will not have service on the following holidays: New Year's Day Memorial Day Independence Day (4th of July) Labor Day Thanksgiving Day Christmas Day",
+        "url": "https://www.cedar-rapids.org/residents/city_buses/cr_transit_holidays.php"
+      }
+    ],
+    "datedSentencesTimezone": "America/Chicago",
+    "lineIds": [
+      "TL-87",
+      "TL-41",
+      "TL-42",
+      "TL-44",
+      "TL-43",
+      "TL-70",
+      "TL-63",
+      "TL-49",
+      "TL-50",
+      "TL-51",
+      "TL-52",
+      "TL-53"
+    ],
+    "routeNames": {
+      "TL-87": ["Route 1", "Rt. 1", "Rt 1"],
+      "TL-41": ["Route 2", "Rt. 2", "Rt 2"],
+      "TL-42": ["Route 3", "Rt. 3", "Rt 3"],
+      "TL-44": ["Route 5", "Rt. 5", "Rt 5"],
+      "TL-43": ["Route 6", "Rt. 6", "Rt 6"],
+      "TL-70": ["Route 7", "Rt. 7", "Rt 7"],
+      "TL-63": ["Route 8", "Rt. 8", "Rt 8"],
+      "TL-49": ["Route 10", "Rt. 10", "Rt 10"],
+      "TL-50": ["Route 11", "Rt. 11", "Rt 11"],
+      "TL-51": ["Route 12", "Rt. 12", "Rt 12"],
+      "TL-52": ["Route 20", "Rt. 20", "Rt 20"],
+      "TL-53": ["Route 30", "Rt. 30", "Rt 30"]
+    }
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.cedar-rapids.org/residents/city_buses/detours.php",
+      "language": "en",
+      "pollIntervalSeconds": 900,
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "noticeBlocks": {
+        "block": ".post > ul > li"
+      }
+    },
+    {
+      "type": "json",
+      "parser": "transloc-messages",
+      "url": "https://ridecrt.com/Services/JSONPRelay.svc/GetTwitterJSON",
+      "language": "en",
+      "pollIntervalSeconds": 300,
+      "coverage": "partial"
+    }
+  ]
+}
