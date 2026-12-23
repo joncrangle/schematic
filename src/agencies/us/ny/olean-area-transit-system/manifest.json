@@ -1,0 +1,160 @@
+{
+  "id": "olean-area-transit-system",
+  "name": "Olean Area Transit System",
+  "shortName": "OATS",
+  "serviceArea": "Olean and Salamanca, New York",
+  "brandColor": "#1F77B4",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ny"
+  },
+  "bounds": [
+    {
+      "minLat": 42.055,
+      "maxLat": 42.178,
+      "minLon": -78.777,
+      "maxLon": -78.403
+    }
+  ],
+  "focus": {
+    "lat": 42.0836,
+    "lon": -78.4289
+  },
+  "cityPresets": [
+    {
+      "name": "Olean Center Mall",
+      "lat": 42.0836,
+      "lon": -78.4289
+    },
+    {
+      "name": "Salamanca",
+      "lat": 42.1557,
+      "lon": -78.7154
+    }
+  ],
+  "popularSurfaceRoutes": ["51117", "51122", "51535", "51589", "20925", "20926"],
+  "routeShortNames": {
+    "51117": "CITY",
+    "51122": "SAL",
+    "51535": "SAT",
+    "51589": "NITE",
+    "20925": "SBU",
+    "20926": "SBUS"
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Olean Area Transit System; data via Passio GO",
+    "url": "https://www.accessallegany.com/",
+    "license": "Published for the Olean Area Transit System through Passio GO. No explicit transit data licence or reuse refusal was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Olean Area Transit System GTFS",
+        "url": "https://passio3.com/oats/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "olean-area-transit-system-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F77B4",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "passio_boards",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "format": "json",
+        "userId": "2084",
+        "timeZone": "America/New_York",
+        "readFirstCalls": true,
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "url": "https://www.accessallegany.com/transportation-notices-and-updates",
+      "parser": "notice-blocks",
+      "noticeBlocks": {
+        "block": ".dmContent"
+      },
+      "runtimeUserAgent": "named",
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "The Access Allegany and Olean Area Transit systems will not run on Friday, December, 25, 2026.",
+        "url": "https://www.accessallegany.com/holiday-notices"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "The Access Allegany and Olean Area Transit systems will not run on Friday, January, 1, 2027.",
+        "url": "https://www.accessallegany.com/holiday-notices"
+      }
+    ],
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["CITY", "SAL", "SAT", "NITE", "SBU", "SBUS"],
+    "routeLineMap": {
+      "51117": "CITY",
+      "51122": "SAL",
+      "51535": "SAT",
+      "51589": "NITE",
+      "20925": "SBU",
+      "20926": "SBUS"
+    },
+    "rules": [
+      {
+        "priority": 650,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus |transit )?services?\\b",
+            "\\bwill not (run|operate)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

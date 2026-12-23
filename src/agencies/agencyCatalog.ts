@@ -894,6 +894,8 @@ import lewistonTransitManifestRaw from "./us/id/lewiston-transit/manifest.json";
 import lewistonTransitSchematicRaw from "./us/id/lewiston-transit/schematic.json";
 import butlerTransitAuthorityManifestRaw from "./us/pa/butler-transit-authority/manifest.json";
 import butlerTransitAuthoritySchematicRaw from "./us/pa/butler-transit-authority/schematic.json";
+import oleanAreaTransitSystemManifestRaw from "./us/ny/olean-area-transit-system/manifest.json";
+import oleanAreaTransitSystemSchematicRaw from "./us/ny/olean-area-transit-system/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -1372,4 +1374,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(lakeCharlesTransitManifestRaw, lakeCharlesTransitSchematicRaw),
   lazyDefinition(grandValleyTransitManifestRaw, grandValleyTransitSchematicRaw),
   lazyDefinition(butlerTransitAuthorityManifestRaw, butlerTransitAuthoritySchematicRaw),
+  lazyDefinition(oleanAreaTransitSystemManifestRaw, oleanAreaTransitSystemSchematicRaw),
 ];
