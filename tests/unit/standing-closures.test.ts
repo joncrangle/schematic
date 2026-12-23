@@ -690,6 +690,82 @@ describe("closed days, however they are written", () => {
   });
 });
 
+describe("closed days given as numbers, beside the agency's own name", () => {
+  const read = (
+    description: string,
+    days: readonly string[],
+    country = "us",
+    startsAt = "2026-12-18T05:00:00Z",
+  ) =>
+    days.map((day) => {
+      const active = activeAt(
+        `${day}T17:00:00Z`,
+        // A board cuts the text short to make the title.
+        { title: description.slice(0, 100), description, startsAt: at(startsAt) },
+        { ...agency, timezone: "America/New_York", jurisdiction: { country } },
+      );
+      return active.some(({ severity, scope }) => severity === "severe" && scope === "network");
+    });
+  const SEASON = ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2027-01-01"];
+
+  it.each<[string, readonly string[], readonly boolean[], string?]>([
+    [
+      "Christmas Eve & Christmas Day Holiday Closure\nFAT will not run trips after 8PM on 12/24. No bus service on 12/25. Regular service will resume 12/26.",
+      SEASON,
+      [false, false, true, false, false],
+    ],
+    [
+      "New Year\u2019s Eve & New Year\u2019s Day Holiday Closure\nFAT will operate regular service on 12/31. No bus service on 1/1. Regular service will resume 1/2.",
+      ["2026-12-31", "2027-01-01", "2027-01-02"],
+      [false, true, false],
+    ],
+    [
+      "Presidents\u2019 Day Holiday Closure \nThere is no FAT bus service on Monday, February 15. Regular service will resume Tuesday, February 16.",
+      ["2027-02-14", "2027-02-15", "2027-02-16"],
+      [false, true, false],
+      "2027-02-08T05:00:00Z",
+    ],
+    [
+      "Thanksgiving & Day After Thanksgiving Holiday Closure\nThere is no FAT bus service on 11/25 and 11/26. Regular weekend service will resume 11/27.",
+      ["2027-11-24", "2027-11-25", "2027-11-26", "2027-11-27"],
+      [false, true, true, false],
+      "2027-11-15T05:00:00Z",
+    ],
+  ])("closes only the stated days of %s", (text, days, closed, startsAt) => {
+    expect(read(text, days, "us", startsAt)).toEqual(closed);
+  });
+
+  it("takes the order of the numbers from the country, and leaves one that could be either", () => {
+    const closed = (text: string, country: string) =>
+      seasonClosures("Holiday Schedule", text, { ...agency, jurisdiction: { country } }).map(
+        ([day]) => day,
+      );
+    expect(closed("No bus service on 12/25 and 1/1.", "us")).toEqual(["2026-12-25", "2027-01-01"]);
+    expect(closed("No bus service on 25/12.", "ca")).toEqual(["2026-12-25"]);
+    expect(closed("No bus service on 25/12.", "us")).toEqual([]);
+    const second = { ...agency, alertInterpretation: { ...interpretation, lineIds: ["7", "9"] } };
+    const readIn = (country: string) =>
+      seasonClosures("Holiday Schedule", "No bus service on 1/2.", {
+        ...second,
+        jurisdiction: { country },
+      }).map(([day]) => day);
+    expect(readIn("us")).toEqual(["2027-01-02"]);
+    expect(readIn("ca")).toEqual([]);
+  });
+
+  it.each([
+    ["two of its own routes", "No bus service on 1/2."],
+    ["part of the day", "FAT will not run trips after 8PM on 12/25."],
+    ["part of the service", "There is no FAT Express bus service on 12/25."],
+    ["a place", "No bus service on 12/25 to Harbor Point."],
+    ["a return", "Regular service resumes 12/25."],
+    ["a fraction", "No bus service 1/1 mile from the depot."],
+    ["service on the day", "No bus service on 12/25. Route 9 will run on 12/25."],
+  ])("closes no day for %s", (_, text) => {
+    expect(seasonClosures("Holiday Schedule", text)).toEqual([]);
+  });
+});
+
 describe("a holiday that closes some of the operator's areas", () => {
   const NOTICE = [
     "Friday December 25, 2026, Christmas Day",
