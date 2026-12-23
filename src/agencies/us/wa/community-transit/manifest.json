@@ -1,0 +1,323 @@
+{
+  "id": "community-transit",
+  "name": "Community Transit",
+  "serviceArea": "Snohomish County, Washington",
+  "shortName": "CT",
+  "brandColor": "#0070C0",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wa"
+  },
+  "bounds": [
+    {
+      "minLat": 47.756,
+      "maxLat": 47.8100636,
+      "minLon": -122.388,
+      "maxLon": -122.253
+    },
+    {
+      "minLat": 47.8107844,
+      "maxLat": 47.8108538,
+      "minLon": -122.388,
+      "maxLon": -122.253
+    },
+    {
+      "minLat": 47.8100636,
+      "maxLat": 47.8107844,
+      "minLon": -122.388,
+      "maxLon": -122.3835116
+    },
+    {
+      "minLat": 47.8100636,
+      "maxLat": 47.8107844,
+      "minLon": -122.3824384,
+      "maxLon": -122.253
+    },
+    {
+      "minLat": 47.8113062,
+      "maxLat": 47.875,
+      "minLon": -122.388,
+      "maxLon": -122.253
+    },
+    {
+      "minLat": 47.8108538,
+      "maxLat": 47.8113062,
+      "minLon": -122.388,
+      "maxLon": -122.3846394
+    },
+    {
+      "minLat": 47.8108538,
+      "maxLat": 47.8113062,
+      "minLon": -122.3838056,
+      "maxLon": -122.253
+    },
+    {
+      "minLat": 47.758,
+      "maxLat": 47.895,
+      "minLon": -122.278,
+      "maxLon": -122.176
+    },
+    {
+      "minLat": 47.873,
+      "maxLat": 47.9750406,
+      "minLon": -122.312,
+      "maxLon": -122.181
+    },
+    {
+      "minLat": 47.9758734,
+      "maxLat": 48.01,
+      "minLon": -122.312,
+      "maxLon": -122.181
+    },
+    {
+      "minLat": 47.9750406,
+      "maxLat": 47.9758734,
+      "minLon": -122.312,
+      "maxLon": -122.1983963
+    },
+    {
+      "minLat": 47.815,
+      "maxLat": 47.9750406,
+      "minLon": -122.204,
+      "maxLon": -122.072
+    },
+    {
+      "minLat": 47.9758734,
+      "maxLat": 47.995,
+      "minLon": -122.204,
+      "maxLon": -122.072
+    },
+    {
+      "minLat": 47.9750406,
+      "maxLat": 47.9758734,
+      "minLon": -122.1973117,
+      "maxLon": -122.072
+    },
+    {
+      "minLat": 47.962,
+      "maxLat": 48.105,
+      "minLon": -122.155,
+      "maxLon": -121.958
+    },
+    {
+      "minLat": 48.032,
+      "maxLat": 48.157,
+      "minLon": -122.288,
+      "maxLon": -122.108
+    },
+    {
+      "minLat": 48.144,
+      "maxLat": 48.209,
+      "minLon": -122.191,
+      "maxLon": -122.106
+    },
+    {
+      "minLat": 48.146,
+      "maxLat": 48.2422776,
+      "minLon": -122.375,
+      "maxLon": -122.177
+    },
+    {
+      "minLat": 48.2429984,
+      "maxLat": 48.251,
+      "minLon": -122.375,
+      "maxLon": -122.177
+    },
+    {
+      "minLat": 48.2422776,
+      "maxLat": 48.2429984,
+      "minLon": -122.375,
+      "maxLon": -122.3504761
+    },
+    {
+      "minLat": 48.2422776,
+      "maxLat": 48.2429984,
+      "minLon": -122.3493939,
+      "maxLon": -122.177
+    },
+    {
+      "minLat": 48.17,
+      "maxLat": 48.285,
+      "minLon": -122.126,
+      "maxLon": -121.595
+    },
+    {
+      "minLat": 47.835,
+      "maxLat": 47.8572016,
+      "minLon": -122.164,
+      "maxLon": -121.955
+    },
+    {
+      "minLat": 47.8579224,
+      "maxLat": 47.939,
+      "minLon": -122.164,
+      "maxLon": -121.955
+    },
+    {
+      "minLat": 47.8572016,
+      "maxLat": 47.8579224,
+      "minLon": -122.164,
+      "maxLon": -121.9665061
+    },
+    {
+      "minLat": 47.8572016,
+      "maxLat": 47.8579224,
+      "minLon": -121.9654319,
+      "maxLon": -121.955
+    },
+    {
+      "minLat": 47.835,
+      "maxLat": 47.885,
+      "minLon": -121.956,
+      "maxLon": -121.795
+    },
+    {
+      "minLat": 47.841,
+      "maxLat": 47.871,
+      "minLon": -121.801,
+      "maxLon": -121.685
+    },
+    {
+      "minLat": 47.611,
+      "maxLat": 47.615,
+      "minLon": -122.222,
+      "maxLon": -122.139
+    },
+    {
+      "minLat": 47.616,
+      "maxLat": 47.818,
+      "minLon": -122.222,
+      "maxLon": -122.139
+    },
+    {
+      "minLat": 47.615,
+      "maxLat": 47.616,
+      "minLon": -122.222,
+      "maxLon": -122.1955
+    },
+    {
+      "minLat": 47.615,
+      "maxLat": 47.616,
+      "minLon": -122.1942,
+      "maxLon": -122.139
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Lynnwood City Center Station",
+      "lat": 47.815992,
+      "lon": -122.296425
+    },
+    {
+      "name": "Everett Station",
+      "lat": 47.973389,
+      "lon": -122.196882
+    },
+    {
+      "name": "Seaway Transit Center",
+      "lat": 47.930222,
+      "lon": -122.259948
+    },
+    {
+      "name": "Smokey Point Transit Center",
+      "lat": 48.154797,
+      "lon": -122.183646
+    }
+  ],
+  "popularSurfaceRoutes": ["701", "702", "703", "201", "202"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Community Transit",
+    "url": "https://www.communitytransit.org/open-data",
+    "license": "Provided under the Community Transit Open Data terms of use, without warranty.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "sourceAgencyIds": ["29"],
+    "useParentStationNames": true,
+    "feeds": [
+      {
+        "name": "Community Transit GTFS",
+        "url": "https://www.soundtransit.org/GTFS-CT/current.zip",
+        "cacheFileName": "community-transit.zip"
+      }
+    ],
+    "defaultColor": "#0070C0",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "701": "Blue",
+    "702": "Green",
+    "703": "Orange"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://s3.amazonaws.com/commtrans-realtime-prod/vehiclepositions.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://s3.amazonaws.com/commtrans-realtime-prod/tripupdates.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 15
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://s3.amazonaws.com/commtrans-realtime-prod/alerts.pb",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["701", "702", "703", "102", "201", "202", "230", "271"],
+    "rules": [
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "textIncludes": ["snow route", "detour", "reroute"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 1,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

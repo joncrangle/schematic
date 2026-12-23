@@ -1,5 +1,18 @@
 {
-  "exclusions": [],
+  "exclusions": [
+    {
+      "left": {
+        "agencyId": "community-transit",
+        "stationName": "Casino Road",
+        "stationId": "casino-road"
+      },
+      "right": {
+        "agencyId": "everett-transit",
+        "stationName": "E CASINO RD & MERIDIAN AVE - WB",
+        "feedStopIds": ["1157"]
+      }
+    }
+  ],
   "hubs": [
     {
       "id": "intercity-transit-st-express-lakewood-station",
