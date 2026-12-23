@@ -874,6 +874,122 @@
     ]
   },
   {
+    "id": "burbank-bus-ladot-buenavistaolive-3a70c407c18e",
+    "endpoints": [
+      {
+        "agencyId": "burbank-bus",
+        "stationName": "Buena Vista & Olive",
+        "stationId": "buena-vista-olive"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Alameda Ave & Buena Vista St (Westbound)",
+        "feedStopIds": [
+          "485131",
+          "485146"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "burbank-bus-ladot-buenavistaolive-75dab618dd7f",
+    "endpoints": [
+      {
+        "agencyId": "burbank-bus",
+        "stationName": "Buena Vista & Olive",
+        "stationId": "buena-vista-olive"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Buena Vista St & Providence Medical Center (Northbound)",
+        "feedStopIds": [
+          "485132",
+          "485145"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "burbank-bus-ladot-olivehollywoodway-9bc43b879e31",
+    "endpoints": [
+      {
+        "agencyId": "burbank-bus",
+        "stationName": "Olive & Hollywood Way",
+        "stationId": "hollywood-olive"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Olive Ave & Alameda Ave (Westbound)",
+        "feedStopIds": [
+          "485130",
+          "485147"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "burbank-bus-ladot-olivehollywoodway-c64e5d83e9c2",
+    "endpoints": [
+      {
+        "agencyId": "burbank-bus",
+        "stationName": "Olive & Hollywood Way",
+        "stationId": "hollywood-olive"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Olive Ave & Hollywood Way (Eastbound)",
+        "feedStopIds": [
+          "485129",
+          "485148"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "burbank-bus-ladot-riversidepass",
+    "endpoints": [
+      {
+        "agencyId": "burbank-bus",
+        "stationName": "Riverside & Pass",
+        "stationId": "riverside-pass"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Alameda Ave & Pass Ave (Eastbound)",
+        "feedStopIds": [
+          "414301",
+          "414309"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "burbank-bus-ladot-santa-clarita-transit-noho",
+    "endpoints": [
+      {
+        "agencyId": "burbank-bus",
+        "stationName": "NoHo Station",
+        "stationId": "noho"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Metro Orange/Red Station (Southbound)",
+        "feedStopIds": [
+          "414300",
+          "414310",
+          "7798036"
+        ]
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "North Hollywood Bay 14",
+        "feedStopIds": [
+          "936"
+        ]
+      }
+    ]
+  },
+  {
     "id": "calabasas-transit-ladot-agouraroadmetro",
     "endpoints": [
       {
