@@ -308,6 +308,44 @@ describe("agency contract schemas", () => {
     ).toThrow();
   });
 
+  const noticeListPage = {
+    type: "web" as const,
+    parser: "notice-list" as const,
+    url: "https://sample.test/alerts",
+    coverage: "partial" as const,
+    noticeList: {
+      request: { variable: "Alerts", action: "get_alerts" },
+      items: "data",
+      id: "id",
+      title: "title",
+      routes: { items: "routes", label: "name", operator: { field: "agency", ids: ["us"] } },
+      range: "range",
+      omitLinkHosts: ["neighbour.test"],
+      omitPrefixes: ["For the complete list"],
+    },
+    routeNames: { "4": ["4"] },
+    timeZone: "America/Los_Angeles",
+  };
+
+  it("keeps a notice list source's fields through decoding", () => {
+    expect(Schema.decodeUnknownSync(AlertSourceSchema)(noticeListPage)).toEqual(noticeListPage);
+  });
+
+  it.each([
+    { option: "no fields", change: { noticeList: undefined } },
+    { option: "complete coverage", change: { coverage: undefined } },
+    { option: "route labels it cannot map", change: { routeNames: undefined } },
+    {
+      option: "a field it cannot follow",
+      change: { noticeList: { ...noticeListPage.noticeList, items: "data[0]" } },
+    },
+    { option: "fields for another parser", change: { parser: "heading-service-notices" } },
+  ])("rejects a notice list source declaring $option", ({ change }) => {
+    expect(() =>
+      Schema.decodeUnknownSync(AlertSourceSchema)({ ...noticeListPage, ...change }),
+    ).toThrow();
+  });
+
   describe("an authoritative alert source", () => {
     const board = {
       type: "json" as const,

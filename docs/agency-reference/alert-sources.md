@@ -852,6 +852,68 @@ with another kind, so a page can back up a machine feed without hiding impact.
 The surviving copy remembers the dropped ID, so push recovery still sees that
 notice as published.
 
+### `notice-list`
+
+Reads any page backed by a JSON list of notices, from field names the manifest declares:
+
+```json
+{
+  "type": "web",
+  "parser": "notice-list",
+  "url": "https://operator.example/rider-alerts/",
+  "coverage": "partial",
+  "partialOnFailure": true,
+  "retireWhileFailed": true,
+  "routeNames": { "4": ["4"] },
+  "noticeList": {
+    "script": "alerts-data",
+    "items": "scheduledAlerts",
+    "id": "Id",
+    "title": "Title",
+    "description": "Description",
+    "routes": { "items": "Routes" }
+  }
+}
+```
+
+Prefer it to a new parser for one operator's JSON. A field is a name or a dotted path.
+
+- **`script`** is the ID of the page's script element that holds the JSON. Without it, the
+  response is the JSON.
+- **`request`** reads a WordPress page that loads its list by POST: `variable` is the page
+  variable holding `ajaxUrl` and `nonce`, and `action` is the request it makes. The token is
+  the one every visitor gets. It is read afresh on every poll, sent only to the page's own
+  origin and never stored or logged. Don't use this for a page that needs a cookie or session.
+- **`routes`** lists each notice's route labels, with an optional `label` and `direction`
+  field for labels that are objects. Every label must be a name in `routeNames`, or the
+  notice covers the network. On a list that several operators share, `operator` keeps the
+  routes of the given `ids`, and a notice about other operators' routes only is left out.
+- **`start`** and **`end`** are local `YYYYMMDD` or `YYYYMMDD HH:MM` stamps. **`range`** is a
+  period in words instead, such as `From Mar 4 5:00 AM to Mar 9`. Without a year it means this
+  year. An end without a time lasts through its day. A period that can't be read, or that has
+  ended while the notice is still listed, leaves the notice open.
+- **`effect`** is a published label. Only detours, changed or reduced service, moved stops and
+  accessibility issues are kept, because lists that name no stops post stop closures as
+  `No service`. Everything else is `UNKNOWN_EFFECT`, or `defaultEffect: "DETOUR"` on a list of
+  detours.
+- **`link`** is the notice's own page. A notice without routes that links to one of
+  `omitLinkHosts` belongs to that publisher and is left out. **`detailsUrl`** is the rider
+  page when the list comes from somewhere riders can't use.
+- **`omitPrefixes`** leaves out a notice whose wording begins that way because it only sends
+  riders to this list.
+
+A notice without route labels covers the routes its title names as `Route 4` or `Routes 4, 5
+and 7`, plus any its wording also names. An unknown route, a range, or wording such as `all
+routes` makes it cover the network.
+
+One unreadable record is skipped, and the source fails only when no record can be read. Every
+notice sets `stopScoped: false` and has the category `notice-list`, or
+`notice-list-unrouted` when its routes are unknown. When a rule raises wording such as
+`suspended` to a suspension, add a higher-priority rule on `notice-list-unrouted`, so a notice
+about one unknown route never reads as a network-wide suspension. Above that one, add a severe
+rule on the same category with [`wholeServiceStopTimezone`](#interpretation), so a real
+shutdown still does.
+
 ### `opencities-notices`
 
 Reads OpenCities (Granicus) pages through their `#main-content` block, both news
@@ -1113,6 +1175,13 @@ those effects, whatever further effects the source states, and needs another
 predicate beside it. Use `textIncludes` only
 for meaning the source doesn't expose structurally.
 
+`wholeServiceStopTimezone` matches English wording that plainly stops everything the agency
+runs, such as "All bus service is suspended due to snow", "No bus service today" or the
+agency's own name with "will not operate". Wording that names a route, stop, station, trip,
+detour, street or exception never matches. A stated day must include today in that zone, and
+`closedDaysRead` notices are left to their added day. Use it only for page readers, whose
+notices carry the time of the read as their update.
+
 A rule marked `raisesOnly` applies only to a notice the other rules rate below
 severe, so a notice already severe keeps its rating. Use it for broad wording
 that rates notices severe where they would not push otherwise: what it raises is
@@ -1320,7 +1389,8 @@ These run after decoding, for direct and daemon sources alike:
   part of the service, an exception, a range or a wrong weekday adds nothing.
   "There will be no RRTA service and the RRTA offices will be closed on
   Christmas Day – Friday, December 25, 2026" reads as the service alone, and a
-  posting date on its own line says nothing about another day.
+  posting date on its own line says nothing about another day. Neither does a line that
+  introduces dated rows and names the whole agency, such as "Fictional Transit will operate:".
   Neither does a day that another sentence may qualify: one that names that day
   or `both days`, or undated wording about what runs, closes or changes. Where
   an agency also runs other modes, wording about buses alone adds nothing. Each
