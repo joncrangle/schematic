@@ -1632,7 +1632,8 @@ These run after decoding, for direct and daemon sources alike:
 
   A bare list like "Holidays: New Year's Day, Memorial Day and Christmas Day" doesn't say that service
   stops, so it stays unread. When the operator says so elsewhere, declare the list's heading in
-  **`closedHolidaysLabel`**.
+  **`closedHolidaysLabel`**. A heading in the operator's own words, such as "No service
+  provided on:", with one holiday to a line, is read once the label declares it.
 
   A list may also follow "FT public transit buses will not operate on the following federal
   holidays:". "Print Page" above it, and a line giving whom to contact about holiday schedules

@@ -538,17 +538,19 @@ function holidayClosures(title: string, text: string, agency: Agency, now: numbe
       withoutOwnName(title, agency),
     );
   const country = agency.jurisdiction?.country;
+  const label = agency.alertInterpretation?.closedHolidaysLabel;
   // A title that isn't the list's own first line may say which part of the service it is about.
   const isOwnTitle =
     isTitleRead ||
     isHolidayLabel(title) ||
+    (label !== undefined && key(title.replace(/ ?:$/u, "")) === key(label)) ||
     key(text).startsWith(key(title.replace(/\s*(?:\u2026|\.{3})$/u, ""))) ||
     /\b(?:(?:the following|these) holidays:|not (?:operate|run) on ?[-\u2013\u2014:]|^no (?:(?:bus|transit) )?service [-\u2013\u2014] .+ closed)$/iu.test(
       title,
     );
   const listed =
     (isTitleRead ? closedHolidays(text, now, country) : undefined) ??
-    (isOwnTitle ? listedHolidays(title, text, now, country) : undefined);
+    (isOwnTitle ? listedHolidays(title, text, now, country, label) : undefined);
   return listed && isAgencyService(listed.subject, agency)
     ? listed.sentences.join("\n")
     : undefined;

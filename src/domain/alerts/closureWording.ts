@@ -636,6 +636,7 @@ export function listedHolidays(
   text: string,
   now: number,
   country: string | undefined,
+  label?: string,
 ) {
   const { holidayHeading, whenBracket, usualHours, listNote, contactNote, changeNote } =
     listWording();
@@ -643,11 +644,13 @@ export function listedHolidays(
     .split(/\r?\n/u)
     .map((line) => plain(line).replace(LEAD_IN, ""))
     .filter((line) => line && !/^(?:\[[^\]]*\]\([^)]*\)|print page)$/iu.test(line));
+  // The agency's own heading, which may say what stops in words of its own.
+  const isDeclared = (line: string) =>
+    label !== undefined && key(line.replace(/ ?:$/u, "")) === key(label);
+  const isHeading = (line: string) => isDeclared(line) || holidayHeading.test(line);
   const lines =
-    holidayHeading.test(plain(title)) && key(body[0]) !== key(title)
-      ? [plain(title), ...body]
-      : body;
-  const at = lines.findIndex((line) => holidayHeading.test(line));
+    isHeading(plain(title)) && key(body[0]) !== key(title) ? [plain(title), ...body] : body;
+  const at = lines.findIndex(isHeading);
   const isUsual = (sentence: string) => usualHours.test(bareOf(sentence));
   if (at < 0 || !lines.slice(0, at).every((line) => sentencesOf(line).every(isUsual)))
     return undefined;
@@ -678,6 +681,9 @@ export function listedHolidays(
     !notes.every(isNoteLine)
   )
     return undefined;
+  if (isDeclared(lines[at]!)) {
+    return { subject: "services", sentences: days.map((day) => `No service on ${day}.`) };
+  }
   const { subject, what, operator, buses, lost } = holidayHeading.exec(lines[at]!)!.groups!;
   return {
     // Told apart, so an agency that also runs trains isn't closed by its buses.
