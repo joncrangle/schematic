@@ -51,6 +51,8 @@ interface Call {
   readonly later?: Pick<Call, "predicted" | "scheduled" | "delay" | "published">;
   /** First static departure of the trip, seconds from now, when it is not this call. */
   readonly begins?: number;
+  /** The vehicle the trip update names. */
+  readonly vehicle?: string;
 }
 
 const CALLS: readonly Call[] = [
@@ -128,6 +130,7 @@ function tripFeed(calls: readonly Call[]): Uint8Array {
                 ),
               ),
             ]),
+        ...(call.vehicle === undefined ? [] : [encodeMessage(3, encodeString(1, call.vehicle))]),
       );
       return encodeMessage(2, concatBuffers(encodeString(1, trip), encodeMessage(3, update)));
     }),
@@ -348,6 +351,18 @@ describe.each(Object.entries(paths))("schedule-only predictions in %s", (path, d
     expect(outcome).toEqual(
       path === "nearby route departures" ? tripFeedError : { trips: [], stale: true },
     );
+  });
+
+  it("keeps the next on-time trip of a bus whose fix still names its last one", async () => {
+    const next = (vehicle: string, minutes = 10): Scenario["calls"] => [
+      { trip: "tracked", predicted: 120, scheduled: 120 },
+      { trip: "echo", predicted: minutes * 60, scheduled: minutes * 60, vehicle },
+    ];
+    expect((await departures({ calls: next("bus-1") })).trips).toEqual(["echo", "tracked"]);
+    // A bus with no current fix, or one named on a trip far ahead, shows nothing live.
+    expect((await departures({ calls: next("bus-2") })).trips).toEqual(["tracked"]);
+    expect((await departures({ calls: next("bus-1", 45) })).trips).toEqual(["tracked"]);
+    expect((await departures({ calls: next("bus-1"), vehicles: "stale" })).trips).toEqual([]);
   });
 
   it("counts a fix over five minutes old as untracked", async () => {
