@@ -1119,6 +1119,14 @@
   ],
   "exclusions": [
     {
+      "left": { "agencyId": "flixbus-us", "stationName": "Wilkes-Barre (Martz Trailways)" },
+      "right": {
+        "agencyId": "hazleton-transit",
+        "stationId": "intermodal-tc",
+        "stationName": "Wilkes-Barre Intermodal Center"
+      }
+    },
+    {
       "left": { "agencyId": "amtrak", "stationId": "sacramento", "stationName": "Sacramento" },
       "right": { "agencyId": "yuba-sutter-transit", "stationName": "J & 4th St" }
     },

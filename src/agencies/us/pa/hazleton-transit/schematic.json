@@ -1,0 +1,794 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 960,
+  "lines": [
+    {
+      "id": "15",
+      "name": "Wilkes-Barre",
+      "color": "#2BEEC7",
+      "points": [
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 700,
+          "y": 300
+        },
+        {
+          "x": 860,
+          "y": 140
+        },
+        {
+          "x": 1060,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "name": "Freeland",
+      "color": "#2B75EE",
+      "points": [
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 900,
+          "y": 400
+        },
+        {
+          "x": 1040,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "80",
+      "name": "Hazle Marketplace",
+      "color": "#2BC7EE",
+      "points": [
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 820,
+          "y": 480
+        },
+        {
+          "x": 760,
+          "y": 420
+        },
+        {
+          "x": 320,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "70",
+      "name": "West Hazleton",
+      "color": "#2B38EE",
+      "points": [
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 560,
+          "y": 600
+        },
+        {
+          "x": 420,
+          "y": 460
+        },
+        {
+          "x": 420,
+          "y": 420
+        },
+        {
+          "x": 320,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Humboldt",
+      "color": "#EE332A",
+      "points": [
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 260,
+          "y": 600
+        },
+        {
+          "x": 180,
+          "y": 680
+        },
+        {
+          "x": 260,
+          "y": 760
+        },
+        {
+          "x": 520,
+          "y": 760
+        },
+        {
+          "x": 680,
+          "y": 600
+        },
+        {
+          "x": 700,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Tresckow McAdoo",
+      "color": "#EE2B7F",
+      "points": [
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 700,
+          "y": 860
+        },
+        {
+          "x": 600,
+          "y": 860
+        },
+        {
+          "x": 600,
+          "y": 820
+        },
+        {
+          "x": 700,
+          "y": 720
+        },
+        {
+          "x": 700,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "Beaver Meadows-Weatherly",
+      "color": "#55EE2B",
+      "points": [
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 900,
+          "y": 800
+        },
+        {
+          "x": 1040,
+          "y": 800
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "church-street-station",
+      "name": "Church Street Station",
+      "x": 700,
+      "y": 600,
+      "lines": ["5", "10", "15", "20", "40", "70", "80"],
+      "label": {
+        "x": 734,
+        "y": 600,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "rittenhouse-plaza",
+      "name": "Rittenhouse Plaza",
+      "x": 700,
+      "y": 380,
+      "lines": ["15"],
+      "label": {
+        "x": 726,
+        "y": 380,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mt-top",
+      "name": "St. Jude's Parish Mt. Top",
+      "x": 780,
+      "y": 220,
+      "lines": ["15"],
+      "label": {
+        "x": 806,
+        "y": 240,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mohegan-sun",
+      "name": "Mohegan Sun Casino",
+      "x": 920,
+      "y": 140,
+      "lines": ["15"],
+      "label": {
+        "x": 920,
+        "y": 108,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "intermodal-tc",
+      "name": "Wilkes-Barre Intermodal Center",
+      "x": 1060,
+      "y": 140,
+      "lines": ["15"],
+      "label": {
+        "x": 1060,
+        "y": 176,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "church-hill-mall",
+      "name": "Church Hill Mall",
+      "x": 820,
+      "y": 480,
+      "lines": ["40", "80"],
+      "label": {
+        "x": 846,
+        "y": 496,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "drifton",
+      "name": "Drifton",
+      "x": 920,
+      "y": 400,
+      "lines": ["40"],
+      "label": {
+        "x": 920,
+        "y": 368,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "freeland",
+      "name": "Freeland",
+      "x": 1040,
+      "y": 400,
+      "lines": ["40"],
+      "label": {
+        "x": 1040,
+        "y": 434,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "beltway-commons",
+      "name": "Beltway Commons",
+      "x": 560,
+      "y": 420,
+      "lines": ["80"],
+      "label": {
+        "x": 560,
+        "y": 388,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "laurel-mall",
+      "name": "Laurel Mall",
+      "x": 420,
+      "y": 420,
+      "lines": ["70", "80"],
+      "label": {
+        "x": 420,
+        "y": 388,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 320,
+      "y": 420,
+      "lines": ["70", "80"],
+      "label": {
+        "x": 294,
+        "y": 420,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "west-hazleton",
+      "name": "Broad St & Washington Ave",
+      "x": 490,
+      "y": 530,
+      "lines": ["70"],
+      "label": {
+        "x": 464,
+        "y": 544,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "north-park-dr",
+      "name": "North Park Dr",
+      "x": 420,
+      "y": 600,
+      "lines": ["5"],
+      "label": {
+        "x": 420,
+        "y": 634,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "green-mtn-rd",
+      "name": "Green Mountain Rd",
+      "x": 180,
+      "y": 680,
+      "lines": ["5"],
+      "label": {
+        "x": 154,
+        "y": 680,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "x": 340,
+      "y": 760,
+      "lines": ["5"],
+      "label": {
+        "x": 340,
+        "y": 794,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "coordinated-health",
+      "name": "Coordinated Health",
+      "x": 500,
+      "y": 760,
+      "lines": ["5"],
+      "label": {
+        "x": 500,
+        "y": 794,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "jeansville",
+      "name": "Jeansville",
+      "x": 700,
+      "y": 780,
+      "lines": ["10"],
+      "label": {
+        "x": 726,
+        "y": 780,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tresckow",
+      "name": "Tresckow",
+      "x": 700,
+      "y": 860,
+      "lines": ["10"],
+      "label": {
+        "x": 726,
+        "y": 872,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mcadoo",
+      "name": "McAdoo",
+      "x": 600,
+      "y": 860,
+      "lines": ["10"],
+      "label": {
+        "x": 574,
+        "y": 872,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lehigh-valley-hospital",
+      "name": "Lehigh Valley Hospital",
+      "x": 780,
+      "y": 680,
+      "lines": ["20"],
+      "label": {
+        "x": 806,
+        "y": 674,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "beaver-meadows",
+      "name": "Beaver Meadows",
+      "x": 880,
+      "y": 780,
+      "lines": ["20"],
+      "label": {
+        "x": 854,
+        "y": 794,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "weatherly",
+      "name": "Weatherly Post Office",
+      "x": 1040,
+      "y": 800,
+      "lines": ["20"],
+      "label": {
+        "x": 1040,
+        "y": 834,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "15": ["church-street-station", "rittenhouse-plaza", "mt-top", "mohegan-sun", "intermodal-tc"],
+    "40": ["church-street-station", "church-hill-mall", "drifton", "freeland"],
+    "80": [
+      "church-street-station",
+      "church-hill-mall",
+      "beltway-commons",
+      "laurel-mall",
+      "walmart"
+    ],
+    "70": ["church-street-station", "west-hazleton", "laurel-mall", "walmart"],
+    "5": ["church-street-station", "north-park-dr", "green-mtn-rd", "amazon", "coordinated-health"],
+    "10": ["church-street-station", "jeansville", "tresckow", "mcadoo"],
+    "20": ["church-street-station", "lehigh-valley-hospital", "beaver-meadows", "weatherly"]
+  },
+  "badges": [
+    {
+      "line": "15",
+      "num": "15",
+      "x": 734,
+      "y": 320,
+      "color": "#2BEEC7",
+      "textColor": "#000000"
+    },
+    {
+      "line": "40",
+      "num": "40",
+      "x": 990,
+      "y": 365,
+      "color": "#2B75EE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "80",
+      "num": "80",
+      "x": 640,
+      "y": 385,
+      "color": "#2BC7EE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "70",
+      "num": "70",
+      "x": 550,
+      "y": 545,
+      "color": "#2B38EE",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 300,
+      "y": 565,
+      "color": "#EE332A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 666,
+      "y": 800,
+      "color": "#EE2B7F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "20",
+      "num": "20",
+      "x": 960,
+      "y": 835,
+      "color": "#55EE2B",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1220,
+      "minY": 60,
+      "maxY": 920
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -76.104,
+    "refLonEast": -75.812,
+    "refXWest": 180,
+    "refXEast": 1100,
+    "refLatNorth": 41.268,
+    "refLatSouth": 40.901,
+    "refYNorth": 120,
+    "refYSouth": 860
+  },
+  "cornerInsertions": [],
+  "stationAliases": {
+    "id:100": "church-street-station",
+    "id:363": "rittenhouse-plaza",
+    "id:364": "mt-top",
+    "id:374": "mohegan-sun",
+    "id:1": "intermodal-tc",
+    "id:110": "church-hill-mall",
+    "id:139": "drifton",
+    "id:163": "freeland",
+    "id:415": "beltway-commons",
+    "id:114": "laurel-mall",
+    "id:115": "walmart",
+    "id:236": "west-hazleton",
+    "id:347": "north-park-dr",
+    "id:351": "green-mtn-rd",
+    "id:442": "amazon",
+    "id:430": "coordinated-health",
+    "id:104": "jeansville",
+    "id:105": "tresckow",
+    "id:306": "mcadoo",
+    "id:117": "lehigh-valley-hospital",
+    "id:394": "beaver-meadows",
+    "id:126": "weatherly"
+  },
+  "stationIndex": [
+    {
+      "id": "442",
+      "schematicId": "amazon",
+      "name": "Amazon",
+      "lat": 40.921611,
+      "lon": -76.050916,
+      "lines": ["5"],
+      "platformIds": ["442"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "394",
+      "schematicId": "beaver-meadows",
+      "name": "Beaver Meadows",
+      "lat": 40.927778,
+      "lon": -75.908666,
+      "lines": ["20"],
+      "platformIds": ["394"],
+      "departureRouteIds": ["20"]
+    },
+    {
+      "id": "415",
+      "schematicId": "beltway-commons",
+      "name": "Beltway Commons",
+      "lat": 40.990787,
+      "lon": -76.00532,
+      "lines": ["80"],
+      "platformIds": ["415"],
+      "departureRouteIds": ["80"]
+    },
+    {
+      "id": "236",
+      "schematicId": "west-hazleton",
+      "name": "Broad St & Washington Ave",
+      "lat": 40.964622,
+      "lon": -75.997051,
+      "lines": ["70"],
+      "platformIds": ["236"],
+      "departureRouteIds": ["70"]
+    },
+    {
+      "id": "110",
+      "schematicId": "church-hill-mall",
+      "name": "Church Hill Mall",
+      "lat": 40.976477,
+      "lon": -75.977054,
+      "lines": ["40", "80"],
+      "platformIds": ["110"],
+      "departureRouteIds": ["100", "110", "40", "80"]
+    },
+    {
+      "id": "100",
+      "schematicId": "church-street-station",
+      "name": "Church Street Station",
+      "lat": 40.95389,
+      "lon": -75.976641,
+      "lines": ["10", "15", "20", "40", "5", "70", "80"],
+      "platformIds": ["100"],
+      "departureRouteIds": ["10", "100", "110", "15", "20", "40", "5", "50", "70", "80", "90"]
+    },
+    {
+      "id": "430",
+      "schematicId": "coordinated-health",
+      "name": "Coordinated Health",
+      "lat": 40.939167,
+      "lon": -76.02585,
+      "lines": ["5"],
+      "platformIds": ["430"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "139",
+      "schematicId": "drifton",
+      "name": "Drifton",
+      "lat": 41.000054,
+      "lon": -75.90541,
+      "lines": ["40"],
+      "platformIds": ["139"],
+      "departureRouteIds": ["40"]
+    },
+    {
+      "id": "163",
+      "schematicId": "freeland",
+      "name": "Freeland",
+      "lat": 41.017502,
+      "lon": -75.897482,
+      "lines": ["40"],
+      "platformIds": ["163"],
+      "departureRouteIds": ["40"]
+    },
+    {
+      "id": "351",
+      "schematicId": "green-mtn-rd",
+      "name": "Green Mountain Rd",
+      "lat": 40.919821,
+      "lon": -76.077716,
+      "lines": ["5"],
+      "platformIds": ["351"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "104",
+      "schematicId": "jeansville",
+      "name": "Jeansville",
+      "lat": 40.927761,
+      "lon": -75.970821,
+      "lines": ["10"],
+      "platformIds": ["104"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "114",
+      "schematicId": "laurel-mall",
+      "name": "Laurel Mall",
+      "lat": 40.98484,
+      "lon": -76.016405,
+      "lines": ["70", "80"],
+      "platformIds": ["114"],
+      "departureRouteIds": ["100", "110", "70", "80", "90"]
+    },
+    {
+      "id": "117",
+      "schematicId": "lehigh-valley-hospital",
+      "name": "Lehigh Valley Hospital",
+      "lat": 40.949997,
+      "lon": -75.96298,
+      "lines": ["20"],
+      "platformIds": ["117"],
+      "departureRouteIds": ["20"]
+    },
+    {
+      "id": "306",
+      "schematicId": "mcadoo",
+      "name": "McAdoo",
+      "lat": 40.900944,
+      "lon": -76.003982,
+      "lines": ["10"],
+      "platformIds": ["306"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "374",
+      "schematicId": "mohegan-sun",
+      "name": "Mohegan Sun Casino",
+      "lat": 41.268238,
+      "lon": -75.820677,
+      "lines": ["15"],
+      "platformIds": ["374"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "347",
+      "schematicId": "north-park-dr",
+      "name": "North Park Dr",
+      "lat": 40.946921,
+      "lon": -76.048497,
+      "lines": ["5"],
+      "platformIds": ["347"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "363",
+      "schematicId": "rittenhouse-plaza",
+      "name": "Rittenhouse Plaza",
+      "lat": 41.011182,
+      "lon": -75.964726,
+      "lines": ["15"],
+      "platformIds": ["363"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "364",
+      "schematicId": "mt-top",
+      "name": "St. Jude's Parish Mt. Top",
+      "lat": 41.121579,
+      "lon": -75.909179,
+      "lines": ["15"],
+      "platformIds": ["364"],
+      "departureRouteIds": ["15"]
+    },
+    {
+      "id": "105",
+      "schematicId": "tresckow",
+      "name": "Tresckow",
+      "lat": 40.914983,
+      "lon": -75.966676,
+      "lines": ["10"],
+      "platformIds": ["105"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "115",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 40.986773,
+      "lon": -76.01381,
+      "lines": ["70", "80"],
+      "platformIds": ["115"],
+      "departureRouteIds": ["100", "110", "70", "80", "90"]
+    },
+    {
+      "id": "126",
+      "schematicId": "weatherly",
+      "name": "Weatherly Post Office",
+      "lat": 40.941904,
+      "lon": -75.828499,
+      "lines": ["20"],
+      "platformIds": ["126"],
+      "departureRouteIds": ["20"]
+    },
+    {
+      "id": "1",
+      "schematicId": "intermodal-tc",
+      "name": "Wilkes-Barre Intermodal Center",
+      "lat": 41.243965,
+      "lon": -75.882262,
+      "lines": ["15"],
+      "platformIds": ["1"],
+      "departureRouteIds": ["15"]
+    }
+  ]
+}
