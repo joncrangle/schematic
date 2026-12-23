@@ -1,0 +1,109 @@
+{
+  "id": "lake-charles-transit",
+  "name": "Lake Charles Transit",
+  "shortName": "LCT",
+  "serviceArea": "Lake Charles, Louisiana",
+  "brandColor": "#1F4E8C",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": { "country": "us", "region": "la" },
+  "bounds": [{ "minLat": 30.166, "maxLat": 30.274, "minLon": -93.253, "maxLon": -93.152 }],
+  "focus": { "lat": 30.224, "lon": -93.218 },
+  "modes": ["bus"],
+  "stationService": { "routeType": "bus" },
+  "attribution": {
+    "name": "Data: City of Lake Charles Transit and TransitFare",
+    "url": "https://www.cityoflakecharles.com/236/Transit",
+    "license": "The timetable and live stop estimates are published by City of Lake Charles Transit through TransitFare without a key or terms gate. No explicit open-data licence or reuse terms were found.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [{ "name": "Transit Terminal", "lat": 30.224, "lon": -93.218 }],
+  "popularSurfaceRoutes": ["1", "2", "3", "4", "5"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "City of Lake Charles Transit GTFS",
+        "url": "https://files.mobilitydatabase.org/ntd-60023/latest.zip",
+        "cacheFileName": "lake-charles-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F4E8C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "station_departures",
+        "url": "https://america.transitfare.com/api/1/public/realtime/eta/stop/{stopId}/31",
+        "format": "json",
+        "pollIntervalSeconds": 30,
+        "requestsPerMinute": 60,
+        "responseMapping": {
+          "routesPath": "data",
+          "routeIdField": "routeNumber",
+          "departuresField": "$",
+          "timeField": "ETD",
+          "timeFormat": "clock-12h",
+          "timeZone": "America/Chicago",
+          "tripIdField": "tripNumber",
+          "stopSequenceField": "stopSequence",
+          "delaySecondsField": "delaySecs",
+          "realtimeMarkerField": "busNumber",
+          "realtimePresenceField": "ETD"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.cityoflakecharles.com/AlertCenter.aspx",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "pollIntervalSeconds": 600,
+      "noticeBlocks": {
+        "block": "[aria-labelledby^=\"alertHeader_\"]",
+        "emptyTexts": ["There are no active alerts."]
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5"],
+    "statedClosures": [
+      {
+        "date": "2026-12-24",
+        "text": "The City of Lake Charles Transit Division will be closed Dec. 24-25 in observance of the Christmas holiday. Services will resume on Monday, Dec. 28.",
+        "url": "https://www.cityoflakecharles.com/AlertCenter.aspx?AID=City-of-Lake-Charles-Christmas-Holiday-S-4"
+      },
+      {
+        "date": "2026-12-25",
+        "text": "The City of Lake Charles Transit Division will be closed Dec. 24-25 in observance of the Christmas holiday. Services will resume on Monday, Dec. 28.",
+        "url": "https://www.cityoflakecharles.com/AlertCenter.aspx?AID=City-of-Lake-Charles-Christmas-Holiday-S-4"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 300,
+        "match": { "textPatterns": ["^(?![\\s\\S]*\\b(?:transit|bus|buses)\\b)"] },
+        "result": { "kind": "information", "severity": "normal" }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "textIncludes": ["no service", "suspended", "not running", "not operating"]
+        },
+        "result": { "kind": "suspension", "severity": "severe" }
+      },
+      {
+        "priority": 100,
+        "match": { "textPatterns": ["\\b(?:transit|bus|buses)\\b"] },
+        "result": { "kind": "delay", "severity": "degraded" }
+      }
+    ]
+  }
+}

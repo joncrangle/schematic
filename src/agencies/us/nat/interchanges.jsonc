@@ -3927,6 +3927,23 @@
     ]
   },
   {
+    "id": "amtrak-lake-charles-transit-lake-charles",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Lake Charles",
+        "feedStopIds": [
+          "LCH"
+        ]
+      },
+      {
+        "agencyId": "lake-charles-transit",
+        "stationName": "Railroad Avenue",
+        "stationId": "railroad-avenue"
+      }
+    ]
+  },
+  {
     "id": "amtrak-lebanon-transit-rabbittransit-harrisburg",
     "endpoints": [
       {
