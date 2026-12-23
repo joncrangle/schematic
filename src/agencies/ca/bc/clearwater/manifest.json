@@ -153,8 +153,20 @@
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/Vancouver",
     "lineIds": ["1-CLR", "2-CLR", "3-CLR", "10-CLR"],
     "rules": [
+      {
+        "priority": 210,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike|detour\\w*)\\b)[\\s\\S]*\\bno service on these three days\\b"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
       {
         "priority": 100,
         "match": {

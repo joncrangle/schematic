@@ -144,8 +144,20 @@
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/Vancouver",
     "lineIds": ["1-QUE", "2-QUE", "3-QUE"],
     "rules": [
+      {
+        "priority": 210,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike|detour\\w*)\\b)[\\s\\S]*\\bno service for transit or handydart\\b"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
       {
         "priority": 100,
         "match": {

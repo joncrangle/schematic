@@ -78,6 +78,7 @@
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/Edmonton",
     "lineIds": ["TL-10", "TL-11"],
     "routeNames": {
       "TL-10": ["Hourly"],
@@ -86,6 +87,17 @@
     "stopIdPattern": "Stop\\s*#(\\d+)\\s*at\\b",
     "titleDateTimezone": "America/Edmonton",
     "rules": [
+      {
+        "priority": 210,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike|detour\\w*)\\b)[\\s\\S]*\\btransit holiday hours:[\\s\\S]*\\bno service\\b"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
       {
         "priority": 200,
         "match": {
