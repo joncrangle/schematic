@@ -959,6 +959,8 @@ import columbusTransitManifestRaw from "./us/in/columbus-transit/manifest.json";
 import columbusTransitSchematicRaw from "./us/in/columbus-transit/schematic.json";
 import anchoragePeopleMoverManifestRaw from "./us/ak/anchorage-people-mover/manifest.json";
 import anchoragePeopleMoverSchematicRaw from "./us/ak/anchorage-people-mover/schematic.json";
+import marcManifestRaw from "./us/md/marc/manifest.json";
+import marcSchematicRaw from "./us/md/marc/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1471,4 +1473,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(columbusTransitManifestRaw, columbusTransitSchematicRaw),
   lazyDefinition(theJuleManifestRaw, theJuleSchematicRaw),
   lazyDefinition(anchoragePeopleMoverManifestRaw, anchoragePeopleMoverSchematicRaw),
+  lazyDefinition(marcManifestRaw, marcSchematicRaw),
 ];

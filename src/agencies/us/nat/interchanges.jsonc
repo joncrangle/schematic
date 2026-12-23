@@ -4,7 +4,7 @@
 
 [
   {
-    "id": "amtrak-anne-arundel-transit-marc-wmata-rail-newcarrolltonamtrak",
+    "id": "amtrak-anne-arundel-transit-marc-newcarrolltonamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -26,21 +26,12 @@
           "11988",
           "11989"
         ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "New Carrollton",
-        "stationId": "new-carrollton"
       }
     ],
     "badgeOffsets": {
       "marc": {
-        "dx": 138.28,
+        "dx": 84.3,
         "dy": 28
-      },
-      "wmata-rail": {
-        "dx": 0,
-        "dy": -36
       },
       "anne-arundel-transit": {
         "dx": 0,
@@ -2287,6 +2278,38 @@
     }
   },
   {
+    "id": "amtrak-flixbus-us-hartfordamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Hartford Amtrak Station",
+        "feedStopIds": [
+          "HFD"
+        ]
+      },
+      {
+        "agencyId": "marc",
+        "stationName": "Aberdeen",
+        "stationId": "aberdeen",
+        "feedStopIds": [
+          "11977",
+          "12005"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "harford-transit-link": {
+        "dx": 60,
+        "dy": 44,
+        "layout": "vertical"
+      },
+      "marc": {
+        "dx": -84.3,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "amtrak-flixbus-us-high-point-transit-highpoint",
     "endpoints": [
       {
@@ -2520,68 +2543,7 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-marble-valley-regional-transit-tri-valley-transit-vermont-translines-rutland",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Rutland",
-        "feedStopIds": [
-          "RUD"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Rutland Marble Valley Reg Trans Ctr",
-        "feedStopIds": [
-          "2d858147-83cc-4b3c-9567-36353990fb29"
-        ]
-      },
-      {
-        "agencyId": "marble-valley-regional-transit",
-        "stationName": "Rutland Transit Center",
-        "stationId": "transit-center",
-        "feedStopIds": [
-          "2332137",
-          "769893",
-          "769918",
-          "772523",
-          "774840",
-          "819751",
-          "819768",
-          "819769"
-        ]
-      },
-      {
-        "agencyId": "tri-valley-transit",
-        "stationName": "Rutland Transit Center",
-        "stationId": "rutland"
-      },
-      {
-        "agencyId": "vermont-translines",
-        "stationName": "Rutland Transit Center",
-        "stationId": "rutland"
-      }
-    ],
-    "badgeOffsets": {
-      "marble-valley-regional-transit": {
-        "dx": 83,
-        "dy": -56,
-        "layout": "vertical"
-      },
-      "tri-valley-transit": {
-        "dx": -77,
-        "dy": -36,
-        "layout": "vertical"
-      },
-      "vermont-translines": {
-        "dx": -65,
-        "dy": 0,
-        "layout": "vertical"
-      }
-    }
-  },
-  {
-    "id": "amtrak-flixbus-us-marc-vre-wmata-rail-washington",
+    "id": "amtrak-flixbus-us-marc-vre-washington",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -2602,35 +2564,26 @@
         "agencyId": "vre",
         "stationName": "Union Station",
         "stationId": "union-station"
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "Union Station",
-        "stationId": "union-station"
       }
     ],
     "badgeOffsets": {
       "amtrak": {
-        "dx": -75,
-        "dy": -68,
+        "dx": -67,
+        "dy": -28,
         "layout": "vertical"
       },
       "flixbus-us": {
-        "dx": 0,
-        "dy": 36
-      },
-      "marc": {
-        "dx": 0,
-        "dy": 36
+        "dx": 63,
+        "dy": 56,
+        "layout": "vertical"
       },
       "vre": {
         "dx": 0,
         "dy": -36
       },
-      "wmata-rail": {
-        "dx": -65,
-        "dy": -28,
-        "layout": "vertical"
+      "marc": {
+        "dx": 0,
+        "dy": 36
       }
     }
   },
@@ -5152,6 +5105,115 @@
   },
   {
     "id": "amtrak-marc-baltimore",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Baltimore",
+        "stationId": "baltimore"
+      },
+      {
+        "agencyId": "marc",
+        "stationName": "Baltimore Penn Station",
+        "stationId": "penn-station",
+        "feedStopIds": [
+          "11980",
+          "12002"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "amtrak": {
+        "dx": -55.5,
+        "dy": -28
+      },
+      "marc": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "amtrak-marc-bwithurgoodmarshallairport",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Bwi Thurgood Marshall Airport Station",
+        "feedStopIds": [
+          "BWI"
+        ]
+      },
+      {
+        "agencyId": "marc",
+        "stationName": "BWI Marshall Airport",
+        "stationId": "bwi",
+        "feedStopIds": [
+          "11984",
+          "11993"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-marc-harpersferryamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Harpers Ferry Amtrak",
+        "feedStopIds": [
+          "HFY"
+        ]
+      },
+      {
+        "agencyId": "marc",
+        "stationName": "Harpers Ferry",
+        "stationId": "harpers-ferry",
+        "feedStopIds": [
+          "11942",
+          "11974"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-marc-martinsburgamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Martinsburg Amtrak Station",
+        "feedStopIds": [
+          "MRB"
+        ]
+      },
+      {
+        "agencyId": "marc",
+        "stationName": "Martinsburg",
+        "stationId": "martinsburg"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-marc-rockvilleamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Rockville Amtrak",
+        "feedStopIds": [
+          "RKV"
+        ]
+      },
+      {
+        "agencyId": "marc",
+        "stationName": "Rockville",
+        "stationId": "rockville",
+        "feedStopIds": [
+          "11954",
+          "11962"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-metro-north-newhaven",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -8147,157 +8209,7 @@
     ]
   },
   {
-    "id": "flixbus-us-marble-valley-regional-transit-tri-valley-transit-vermont-translines-brandon",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Brandon, VT Bus Stop",
-        "feedStopIds": [
-          "1922df7b-74d6-45f8-b46f-c195071972be"
-        ]
-      },
-      {
-        "agencyId": "marble-valley-regional-transit",
-        "stationName": "Brandon",
-        "stationId": "brandon",
-        "feedStopIds": [
-          "769840",
-          "819775",
-          "840293"
-        ]
-      },
-      {
-        "agencyId": "tri-valley-transit",
-        "stationName": "Brandon",
-        "stationId": "brandon"
-      },
-      {
-        "agencyId": "vermont-translines",
-        "stationName": "Brandon",
-        "stationId": "brandon"
-      }
-    ],
-    "badgeOffsets": {
-      "tri-valley-transit": {
-        "dx": -77,
-        "dy": -36,
-        "layout": "vertical"
-      },
-      "marble-valley-regional-transit": {
-        "dx": -77,
-        "dy": -36,
-        "layout": "vertical"
-      },
-      "vermont-translines": {
-        "dx": -65,
-        "dy": -28,
-        "layout": "vertical"
-      }
-    }
-  },
-  {
-    "id": "flixbus-us-marble-valley-regional-transit-tri-valley-transit-vermont-translines-middlebury",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Middlebury (Middlebury Bus Stop)",
-        "feedStopIds": [
-          "49f63af9-aca1-4ac7-bf15-5b89c877f07d"
-        ]
-      },
-      {
-        "agencyId": "marble-valley-regional-transit",
-        "stationName": "Middlebury",
-        "stationId": "middlebury"
-      },
-      {
-        "agencyId": "tri-valley-transit",
-        "stationName": "Middlebury Academy St",
-        "stationId": "middlebury",
-        "feedStopIds": [
-          "2394624",
-          "2394625",
-          "2394642",
-          "2394653",
-          "771372"
-        ]
-      },
-      {
-        "agencyId": "vermont-translines",
-        "stationName": "Middlebury",
-        "stationId": "middlebury"
-      }
-    ],
-    "badgeOffsets": {
-      "tri-valley-transit": {
-        "dx": -83,
-        "dy": -56,
-        "layout": "vertical"
-      },
-      "marble-valley-regional-transit": {
-        "dx": 77,
-        "dy": -36,
-        "layout": "vertical"
-      },
-      "vermont-translines": {
-        "dx": -65,
-        "dy": -28,
-        "layout": "vertical"
-      }
-    }
-  },
-  {
-    "id": "flixbus-us-marble-valley-regional-transit-vermont-translines-manchester",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Manchester Bus Stop",
-        "feedStopIds": [
-          "c47f0747-d9fc-45b3-a9fa-2c074af6dfd1"
-        ]
-      },
-      {
-        "agencyId": "marble-valley-regional-transit",
-        "stationName": "Chittenden Bank Manchester",
-        "feedStopIds": [
-          "769847",
-          "769899"
-        ]
-      },
-      {
-        "agencyId": "vermont-translines",
-        "stationName": "Manchester",
-        "stationId": "manchester"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-marble-valley-regional-transit-vermont-translines-wallingford",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Wallingford (Cumberland Farms)",
-        "feedStopIds": [
-          "e2033a7b-a8e4-4821-8fbe-8d07a2cfddaa"
-        ]
-      },
-      {
-        "agencyId": "marble-valley-regional-transit",
-        "stationName": "Cumberland Farms Store",
-        "feedStopIds": [
-          "769834",
-          "769853"
-        ]
-      },
-      {
-        "agencyId": "vermont-translines",
-        "stationName": "Wallingford",
-        "stationId": "wallingford"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-marc-wmata-rail-collegepark",
+    "id": "flixbus-us-marc-collegepark",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
@@ -8309,115 +8221,9 @@
       {
         "agencyId": "marc",
         "stationName": "College Park",
-        "stationId": "college-park",
-        "feedStopIds": [
-          "12015",
-          "12018"
-        ]
-      },
-      {
-        "agencyId": "wmata-rail",
-        "stationName": "College Park-U of Md",
-        "stationId": "college-park-u-of-md"
-      }
-    ],
-    "badgeOffsets": {
-      "wmata-rail": {
-        "dx": -55.5,
-        "dy": -28
-      },
-      "marc": {
-        "dx": 72.75,
-        "dy": 0
-      }
-    }
-  },
-  {
-    "id": "flixbus-us-marta-rail-airport",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Atlanta Airport",
-        "feedStopIds": [
-          "9b6b2a4c-3ecb-11ea-8017-02437075395e"
-        ]
-      },
-      {
-        "agencyId": "marta-rail",
-        "stationName": "Airport",
-        "stationId": "airport"
+        "stationId": "college-park"
       }
     ]
-  },
-  {
-    "id": "flixbus-us-marta-rail-civiccenter",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Atlanta Downtown (Civic Center)",
-        "feedStopIds": [
-          "da4142cc-6f13-4e0b-9d4b-f1df1d656624"
-        ]
-      },
-      {
-        "agencyId": "marta-rail",
-        "stationName": "Civic Center",
-        "stationId": "civic-center"
-      },
-      {
-        "agencyId": "marta-bus",
-        "stationName": "CIVIC CENTER STATION - IVAN ALLEN JR BLVD",
-        "feedStopIds": [
-          "213845",
-          "214113",
-          "214115",
-          "900689",
-          "900690",
-          "900723"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-marta-rail-garnett",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Atlanta Bus Station",
-        "stationId": "atlanta",
-        "feedStopIds": [
-          "05d4df58-54a9-4426-be5e-bebef9f22bee"
-        ]
-      },
-      {
-        "agencyId": "marta-rail",
-        "stationName": "Garnett",
-        "stationId": "garnett"
-      },
-      {
-        "agencyId": "marta-bus",
-        "stationName": "TED TURNER DR @ BROTHERTON ST",
-        "feedStopIds": [
-          "101010",
-          "101126",
-          "102074",
-          "102078",
-          "102554",
-          "210568",
-          "211005"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "flixbus-us": {
-        "dx": 0,
-        "dy": -36
-      },
-      "marta-rail": {
-        "dx": -67.05,
-        "dy": 0
-      }
-    }
   },
   {
     "id": "flixbus-us-merced-the-bus-mercedtranspo",
