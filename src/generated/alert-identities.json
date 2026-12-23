@@ -3284,6 +3284,17 @@
       },
       "tripBuckets": 1
     },
+    "slo-transit": {
+      "sourceHash": "7dda20567629562cd0d6aa0816b2a6ba4205dd6a71c34591721bd7ccc1e7371c",
+      "generation": "15f5883e984df3ff096a8d173460eb5e5a2818872fab6dded2350e2fe02464a9",
+      "trips": {
+        "0": {
+          "hash": "a46f66b05fff5412f82db200d6cc7fb81e58b305f82c3302d7c4f6564cbd88cc",
+          "bytes": 7189
+        }
+      },
+      "tripBuckets": 1
+    },
     "smithers": {
       "sourceHash": "79ac7707cab1de9546a1cec6e618800b1975f8c7ab976449d57f3b7dfca56844",
       "generation": "903c82d7a8ee4348e69a8af394df71ecb9acf16e7af5064f0db4bc062bab148d",
