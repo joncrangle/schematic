@@ -1,0 +1,137 @@
+{
+  "id": "jump-around-carson",
+  "name": "Jump Around Carson",
+  "shortName": "JAC",
+  "serviceArea": "Carson City, Nevada",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nv"
+  },
+  "bounds": [
+    {
+      "minLat": 39.114,
+      "maxLat": 39.205,
+      "minLon": -119.795,
+      "maxLon": -119.725
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Carson City Jump Around Carson",
+    "url": "https://www.carsoncity.gov/government/departments-g-z/public-works/transportation/jac-jump-around-carson",
+    "license": "No explicit reuse terms were found for the published GTFS and TransLoc feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Jump Around Carson GTFS",
+        "url": "https://jumparoundcarson.transloc.com/Secure/Admin/Reports/GTFSDownload.aspx",
+        "cacheFileName": "jump-around-carson-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#004B87",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "transloc",
+        "format": "json",
+        "url": "https://jumparoundcarson.transloc.com/Services/JSONPRelay.svc",
+        "routeIds": ["1", "2", "3", "4"],
+        "idPrefix": "TL-",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "routeShortNames": {
+    "TL-1": "1",
+    "TL-2": "2A",
+    "TL-3": "2B",
+    "TL-4": "3"
+  },
+  "popularSurfaceRoutes": ["TL-1", "TL-2", "TL-3", "TL-4"],
+  "cityPresets": [
+    {
+      "name": "Downtown Transfer Center",
+      "lat": 39.168,
+      "lon": -119.766
+    },
+    {
+      "name": "Western Nevada College",
+      "lat": 39.185,
+      "lon": -119.79
+    },
+    {
+      "name": "Airport & U.S. 50",
+      "lat": 39.178,
+      "lon": -119.733
+    }
+  ],
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "JAC observes New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving and Christmas Day, and no service is available.",
+        "url": "https://www.carsoncity.gov/government/departments-g-z/public-works/transportation/jac-jump-around-carson/about-jac"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "JAC observes New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving and Christmas Day, and no service is available.",
+        "url": "https://www.carsoncity.gov/government/departments-g-z/public-works/transportation/jac-jump-around-carson/about-jac"
+      },
+      {
+        "date": "2027-05-31",
+        "text": "JAC observes New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving and Christmas Day, and no service is available.",
+        "url": "https://www.carsoncity.gov/government/departments-g-z/public-works/transportation/jac-jump-around-carson/about-jac"
+      },
+      {
+        "date": "2027-07-05",
+        "text": "JAC observes New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving and Christmas Day, and no service is available.",
+        "url": "https://www.carsoncity.gov/government/departments-g-z/public-works/transportation/jac-jump-around-carson/about-jac"
+      },
+      {
+        "date": "2027-09-06",
+        "text": "JAC observes New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving and Christmas Day, and no service is available.",
+        "url": "https://www.carsoncity.gov/government/departments-g-z/public-works/transportation/jac-jump-around-carson/about-jac"
+      },
+      {
+        "date": "2027-11-25",
+        "text": "JAC observes New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving and Christmas Day, and no service is available.",
+        "url": "https://www.carsoncity.gov/government/departments-g-z/public-works/transportation/jac-jump-around-carson/about-jac"
+      },
+      {
+        "date": "2027-12-25",
+        "text": "JAC observes New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving and Christmas Day, and no service is available.",
+        "url": "https://www.carsoncity.gov/government/departments-g-z/public-works/transportation/jac-jump-around-carson/about-jac"
+      }
+    ],
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "lineIds": ["TL-1", "TL-2", "TL-3", "TL-4"],
+    "routeNames": {
+      "TL-1": ["Route 1"],
+      "TL-2": ["Route 2A"],
+      "TL-3": ["Route 2B"],
+      "TL-4": ["Route 3"]
+    }
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "transloc-messages",
+      "url": "https://jumparoundcarson.transloc.com/Services/JSONPRelay.svc/GetTwitterJSON",
+      "language": "en",
+      "pollIntervalSeconds": 300,
+      "coverage": "partial"
+    }
+  ]
+}
