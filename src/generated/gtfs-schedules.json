@@ -5868,6 +5868,48 @@
         ]
       }
     },
+    "yakima-transit": {
+      "sourceHash": "376925bc8357055472a75a9c8578f28b4d830db67424f5807df3715c247a1057",
+      "serviceDates": {
+        "from": "20250926",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "071d2722ac165a2729692a718b76e2ac53b7ddd1ec1227483d17e97967b0ee5a",
+          "bytes": 28191
+        }
+      ],
+      "routes": {
+        "1": [
+          0
+        ],
+        "2": [
+          0
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          0
+        ],
+        "5": [
+          0
+        ],
+        "6": [
+          0
+        ],
+        "7": [
+          0
+        ],
+        "8": [
+          0
+        ],
+        "9": [
+          0
+        ]
+      }
+    },
     "yamhill-county-transit": {
       "sourceHash": "e3a58cfdf9bf9eee9d079e6920dda1d9683b4864066a5486811629e235b0dc3a",
       "serviceDates": {
