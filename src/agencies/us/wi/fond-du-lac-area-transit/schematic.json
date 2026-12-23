@@ -1,0 +1,1008 @@
+{
+  "viewBoxWidth": 1560,
+  "viewBoxHeight": 1040,
+  "lines": [
+    {
+      "id": "TL-38",
+      "name": "Route 50",
+      "color": "#D60808",
+      "points": [
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 600,
+          "y": 560
+        },
+        {
+          "x": 440,
+          "y": 720
+        },
+        {
+          "x": 440,
+          "y": 900
+        },
+        {
+          "x": 240,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "TL-15",
+      "name": "Route 25",
+      "color": "#72BA5D",
+      "points": [
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 680,
+          "y": 320
+        },
+        {
+          "x": 720,
+          "y": 320
+        },
+        {
+          "x": 880,
+          "y": 160
+        },
+        {
+          "x": 960,
+          "y": 160
+        },
+        {
+          "x": 1080,
+          "y": 280
+        },
+        {
+          "x": 1080,
+          "y": 320
+        },
+        {
+          "x": 1120,
+          "y": 360
+        },
+        {
+          "x": 1220,
+          "y": 360
+        },
+        {
+          "x": 1180,
+          "y": 320
+        },
+        {
+          "x": 900,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "TL-61",
+      "name": "Route 30",
+      "color": "#8A0710",
+      "points": [
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 660,
+          "y": 460
+        },
+        {
+          "x": 820,
+          "y": 460
+        },
+        {
+          "x": 880,
+          "y": 520
+        },
+        {
+          "x": 880,
+          "y": 760
+        },
+        {
+          "x": 840,
+          "y": 800
+        },
+        {
+          "x": 760,
+          "y": 800
+        },
+        {
+          "x": 720,
+          "y": 760
+        },
+        {
+          "x": 720,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "TL-60",
+      "name": "Route 55",
+      "color": "#006611",
+      "points": [
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 360,
+          "y": 500
+        },
+        {
+          "x": 300,
+          "y": 560
+        },
+        {
+          "x": 300,
+          "y": 580
+        },
+        {
+          "x": 200,
+          "y": 480
+        },
+        {
+          "x": 160,
+          "y": 480
+        },
+        {
+          "x": 260,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "TL-12",
+      "name": "Route 60",
+      "color": "#FC3556",
+      "points": [
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 460,
+          "y": 260
+        },
+        {
+          "x": 300,
+          "y": 260
+        },
+        {
+          "x": 340,
+          "y": 220
+        },
+        {
+          "x": 340,
+          "y": 180
+        },
+        {
+          "x": 600,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "TL-16",
+      "name": "Route 65",
+      "color": "#2FEB00",
+      "points": [
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 600,
+          "y": 720
+        },
+        {
+          "x": 680,
+          "y": 800
+        },
+        {
+          "x": 680,
+          "y": 940
+        },
+        {
+          "x": 640,
+          "y": 900
+        },
+        {
+          "x": 640,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "TL-58",
+      "name": "Route 120",
+      "color": "#0031F5",
+      "points": [
+        {
+          "x": 260,
+          "y": 440
+        },
+        {
+          "x": 280,
+          "y": 460
+        },
+        {
+          "x": 420,
+          "y": 460
+        },
+        {
+          "x": 460,
+          "y": 500
+        },
+        {
+          "x": 460,
+          "y": 720
+        },
+        {
+          "x": 600,
+          "y": 580
+        },
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 840,
+          "y": 160
+        },
+        {
+          "x": 960,
+          "y": 160
+        },
+        {
+          "x": 1060,
+          "y": 260
+        },
+        {
+          "x": 1320,
+          "y": 260
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transfer",
+      "name": "Transfer Zone",
+      "x": 600,
+      "y": 400,
+      "lines": ["TL-38", "TL-15", "TL-61", "TL-60", "TL-12", "TL-16", "TL-58"],
+      "label": {
+        "x": 616,
+        "y": 430,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "riverview",
+      "name": "Riverview Apartments",
+      "x": 600,
+      "y": 560,
+      "lines": ["TL-38"],
+      "label": {
+        "x": 584,
+        "y": 566,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hickory-larsen",
+      "name": "Hickory & Larsen",
+      "x": 440,
+      "y": 900,
+      "lines": ["TL-38"],
+      "label": {
+        "x": 458,
+        "y": 890,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "radisson",
+      "name": "Radisson",
+      "x": 240,
+      "y": 700,
+      "lines": ["TL-38"],
+      "label": {
+        "x": 224,
+        "y": 706,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "arndt-park",
+      "name": "Arndt & Park",
+      "x": 720,
+      "y": 320,
+      "lines": ["TL-15"],
+      "label": {
+        "x": 738,
+        "y": 310,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fdl-high",
+      "name": "FDL High School",
+      "x": 960,
+      "y": 160,
+      "lines": ["TL-15", "TL-58"],
+      "label": {
+        "x": 978,
+        "y": 150,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "johnson-country",
+      "name": "Johnson & Country Lane",
+      "x": 1080,
+      "y": 320,
+      "lines": ["TL-15"],
+      "label": {
+        "x": 1080,
+        "y": 304,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "x": 1220,
+      "y": 360,
+      "lines": ["TL-15"],
+      "label": {
+        "x": 1238,
+        "y": 350,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "national-johnson",
+      "name": "National & Johnson",
+      "x": 900,
+      "y": 320,
+      "lines": ["TL-15"],
+      "label": {
+        "x": 900,
+        "y": 350,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "division-reid",
+      "name": "Division & Reid Terrace",
+      "x": 820,
+      "y": 460,
+      "lines": ["TL-61"],
+      "label": {
+        "x": 838,
+        "y": 450,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mequon",
+      "name": "CTH V & Mequon Avenue",
+      "x": 880,
+      "y": 760,
+      "lines": ["TL-61"],
+      "label": {
+        "x": 898,
+        "y": 750,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "martin-pioneer",
+      "name": "Martin Avenue & Pioneer Road",
+      "x": 760,
+      "y": 800,
+      "lines": ["TL-61"],
+      "label": {
+        "x": 778,
+        "y": 790,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "park-9th",
+      "name": "Park & 9th",
+      "x": 720,
+      "y": 600,
+      "lines": ["TL-61"],
+      "label": {
+        "x": 738,
+        "y": 590,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "seymour-forest",
+      "name": "Seymour & Forest",
+      "x": 360,
+      "y": 500,
+      "lines": ["TL-60"],
+      "label": {
+        "x": 346,
+        "y": 488,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "western-peters",
+      "name": "Western & Peters",
+      "x": 300,
+      "y": 580,
+      "lines": ["TL-60"],
+      "label": {
+        "x": 284,
+        "y": 586,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "pioneer-forest",
+      "name": "Pioneer & Forest",
+      "x": 160,
+      "y": 480,
+      "lines": ["TL-60"],
+      "label": {
+        "x": 144,
+        "y": 486,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "pick-n-save",
+      "name": "Pick 'n Save",
+      "x": 260,
+      "y": 380,
+      "lines": ["TL-60"],
+      "label": {
+        "x": 244,
+        "y": 370,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "westnor",
+      "name": "Westnor Apartments",
+      "x": 300,
+      "y": 260,
+      "lines": ["TL-12"],
+      "label": {
+        "x": 284,
+        "y": 266,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "scott-peters",
+      "name": "Scott & Peters",
+      "x": 340,
+      "y": 180,
+      "lines": ["TL-12"],
+      "label": {
+        "x": 358,
+        "y": 170,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "scott-main",
+      "name": "Scott & Main",
+      "x": 600,
+      "y": 180,
+      "lines": ["TL-12"],
+      "label": {
+        "x": 618,
+        "y": 170,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "woodland",
+      "name": "Main & Woodland",
+      "x": 600,
+      "y": 720,
+      "lines": ["TL-16"],
+      "label": {
+        "x": 584,
+        "y": 726,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "society-insurance",
+      "name": "Society Insurance",
+      "x": 680,
+      "y": 940,
+      "lines": ["TL-16"],
+      "label": {
+        "x": 698,
+        "y": 930,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "social-security",
+      "name": "Social Security Office",
+      "x": 640,
+      "y": 860,
+      "lines": ["TL-16"],
+      "label": {
+        "x": 658,
+        "y": 850,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "johnson-pick-n-save",
+      "name": "Johnson Street Pick 'n Save",
+      "x": 260,
+      "y": 440,
+      "lines": ["TL-58"],
+      "label": {
+        "x": 244,
+        "y": 448,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hickory-forest",
+      "name": "Hickory & Forest",
+      "x": 420,
+      "y": 460,
+      "lines": ["TL-58"],
+      "label": {
+        "x": 420,
+        "y": 444,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pioneer-morris",
+      "name": "Pioneer & Morris",
+      "x": 460,
+      "y": 720,
+      "lines": ["TL-58"],
+      "label": {
+        "x": 444,
+        "y": 726,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sms",
+      "name": "SMS High School",
+      "x": 1320,
+      "y": 260,
+      "lines": ["TL-58"],
+      "label": {
+        "x": 1338,
+        "y": 250,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "TL-38": ["transfer", "riverview", "hickory-larsen", "radisson"],
+    "TL-15": [
+      "transfer",
+      "arndt-park",
+      "fdl-high",
+      "johnson-country",
+      "aurora",
+      "national-johnson"
+    ],
+    "TL-61": ["transfer", "division-reid", "mequon", "martin-pioneer", "park-9th"],
+    "TL-60": ["transfer", "seymour-forest", "western-peters", "pioneer-forest", "pick-n-save"],
+    "TL-12": ["transfer", "westnor", "scott-peters", "scott-main"],
+    "TL-16": ["transfer", "woodland", "society-insurance", "social-security"],
+    "TL-58": [
+      "johnson-pick-n-save",
+      "hickory-forest",
+      "pioneer-morris",
+      "transfer",
+      "fdl-high",
+      "sms"
+    ]
+  },
+  "stationAliases": {
+    "id:TL-3": "transfer",
+    "id:TL-27": "riverview",
+    "id:TL-29": "hickory-larsen",
+    "id:TL-30": "radisson",
+    "id:TL-6": "arndt-park",
+    "id:TL-7": "fdl-high",
+    "id:TL-51": "fdl-high",
+    "id:TL-8": "johnson-country",
+    "id:TL-47": "aurora",
+    "id:TL-5": "national-johnson",
+    "id:TL-85": "division-reid",
+    "id:TL-93": "mequon",
+    "id:TL-97": "martin-pioneer",
+    "id:TL-102": "park-9th",
+    "id:TL-57": "seymour-forest",
+    "id:TL-58": "western-peters",
+    "id:TL-59": "pioneer-forest",
+    "id:TL-60": "pick-n-save",
+    "id:TL-33": "westnor",
+    "id:TL-44": "scott-peters",
+    "id:TL-35": "scott-main",
+    "id:TL-176": "woodland",
+    "id:TL-183": "society-insurance",
+    "id:TL-11": "social-security",
+    "id:TL-36": "johnson-pick-n-save",
+    "id:TL-37": "hickory-forest",
+    "id:TL-38": "pioneer-morris",
+    "id:TL-43": "sms"
+  },
+  "stationIndex": [
+    {
+      "id": "TL-6",
+      "schematicId": "arndt-park",
+      "name": "Arndt & Park",
+      "lat": 43.786089,
+      "lon": -88.439153,
+      "lines": ["TL-15"],
+      "platformIds": ["TL-6"],
+      "departureRouteIds": ["TL-15"]
+    },
+    {
+      "id": "TL-47",
+      "schematicId": "aurora",
+      "name": "Aurora",
+      "lat": 43.7824552656,
+      "lon": -88.3984661987,
+      "lines": ["TL-15"],
+      "platformIds": ["TL-47"],
+      "departureRouteIds": ["TL-15"]
+    },
+    {
+      "id": "TL-93",
+      "schematicId": "mequon",
+      "name": "CTH V & Mequon Avenue",
+      "lat": 43.75748,
+      "lon": -88.4219,
+      "lines": ["TL-61"],
+      "platformIds": ["TL-93"],
+      "departureRouteIds": ["TL-61"]
+    },
+    {
+      "id": "TL-85",
+      "schematicId": "division-reid",
+      "name": "Division & Reid Terrace",
+      "lat": 43.7786,
+      "lon": -88.4281,
+      "lines": ["TL-61"],
+      "platformIds": ["TL-85"],
+      "departureRouteIds": ["TL-61"]
+    },
+    {
+      "id": "fdl-high",
+      "schematicId": "fdl-high",
+      "name": "FDL High School",
+      "lat": 43.7943899271,
+      "lon": -88.4159955976,
+      "lines": ["TL-15", "TL-58"],
+      "platformIds": ["TL-51", "TL-7"],
+      "departureRouteIds": ["TL-15", "TL-58", "TL-59"]
+    },
+    {
+      "id": "TL-37",
+      "schematicId": "hickory-forest",
+      "name": "Hickory & Forest",
+      "lat": 43.776746,
+      "lon": -88.461944,
+      "lines": ["TL-58"],
+      "platformIds": ["TL-37"],
+      "departureRouteIds": ["TL-58", "TL-59"]
+    },
+    {
+      "id": "TL-29",
+      "schematicId": "hickory-larsen",
+      "name": "Hickory & Larsen",
+      "lat": 43.7438400616,
+      "lon": -88.4654277563,
+      "lines": ["TL-38"],
+      "platformIds": ["TL-29"],
+      "departureRouteIds": ["TL-38"]
+    },
+    {
+      "id": "TL-8",
+      "schematicId": "johnson-country",
+      "name": "Johnson & Country Lane",
+      "lat": 43.784046,
+      "lon": -88.40672,
+      "lines": ["TL-15"],
+      "platformIds": ["TL-8"],
+      "departureRouteIds": ["TL-15"]
+    },
+    {
+      "id": "TL-36",
+      "schematicId": "johnson-pick-n-save",
+      "name": "Johnson Street Pick 'n Save",
+      "lat": 43.781829,
+      "lon": -88.476076,
+      "lines": ["TL-58"],
+      "platformIds": ["TL-36"],
+      "departureRouteIds": ["TL-58", "TL-59"]
+    },
+    {
+      "id": "TL-176",
+      "schematicId": "woodland",
+      "name": "Main & Woodland",
+      "lat": 43.76125073,
+      "lon": -88.44813052,
+      "lines": ["TL-16"],
+      "platformIds": ["TL-176"],
+      "departureRouteIds": ["TL-16"]
+    },
+    {
+      "id": "TL-97",
+      "schematicId": "martin-pioneer",
+      "name": "Martin Avenue & Pioneer Road",
+      "lat": 43.75478,
+      "lon": -88.4317,
+      "lines": ["TL-61"],
+      "platformIds": ["TL-97"],
+      "departureRouteIds": ["TL-61"]
+    },
+    {
+      "id": "TL-5",
+      "schematicId": "national-johnson",
+      "name": "National & Johnson",
+      "lat": 43.783943,
+      "lon": -88.421777,
+      "lines": ["TL-15"],
+      "platformIds": ["TL-5"],
+      "departureRouteIds": ["TL-15"]
+    },
+    {
+      "id": "TL-102",
+      "schematicId": "park-9th",
+      "name": "Park & 9th",
+      "lat": 43.7689,
+      "lon": -88.439,
+      "lines": ["TL-61"],
+      "platformIds": ["TL-102"],
+      "departureRouteIds": ["TL-61"]
+    },
+    {
+      "id": "TL-60",
+      "schematicId": "pick-n-save",
+      "name": "Pick 'n Save",
+      "lat": 43.78258,
+      "lon": -88.47536,
+      "lines": ["TL-60"],
+      "platformIds": ["TL-60"],
+      "departureRouteIds": ["TL-60"]
+    },
+    {
+      "id": "TL-59",
+      "schematicId": "pioneer-forest",
+      "name": "Pioneer & Forest",
+      "lat": 43.77711,
+      "lon": -88.4819,
+      "lines": ["TL-60"],
+      "platformIds": ["TL-59"],
+      "departureRouteIds": ["TL-60"]
+    },
+    {
+      "id": "TL-38",
+      "schematicId": "pioneer-morris",
+      "name": "Pioneer & Morris",
+      "lat": 43.754217,
+      "lon": -88.457565,
+      "lines": ["TL-58"],
+      "platformIds": ["TL-38"],
+      "departureRouteIds": ["TL-58"]
+    },
+    {
+      "id": "TL-30",
+      "schematicId": "radisson",
+      "name": "Radisson",
+      "lat": 43.7557927126,
+      "lon": -88.4775540233,
+      "lines": ["TL-38"],
+      "platformIds": ["TL-30"],
+      "departureRouteIds": ["TL-38"]
+    },
+    {
+      "id": "TL-27",
+      "schematicId": "riverview",
+      "name": "Riverview Apartments",
+      "lat": 43.773355,
+      "lon": -88.451223,
+      "lines": ["TL-38"],
+      "platformIds": ["TL-27"],
+      "departureRouteIds": ["TL-38"]
+    },
+    {
+      "id": "TL-35",
+      "schematicId": "scott-main",
+      "name": "Scott & Main",
+      "lat": 43.791521,
+      "lon": -88.447126,
+      "lines": ["TL-12"],
+      "platformIds": ["TL-35"],
+      "departureRouteIds": ["TL-12"]
+    },
+    {
+      "id": "TL-44",
+      "schematicId": "scott-peters",
+      "name": "Scott & Peters",
+      "lat": 43.7915981417,
+      "lon": -88.4732884308,
+      "lines": ["TL-12"],
+      "platformIds": ["TL-44"],
+      "departureRouteIds": ["TL-12"]
+    },
+    {
+      "id": "TL-57",
+      "schematicId": "seymour-forest",
+      "name": "Seymour & Forest",
+      "lat": 43.77695,
+      "lon": -88.46681,
+      "lines": ["TL-60"],
+      "platformIds": ["TL-57"],
+      "departureRouteIds": ["TL-60"]
+    },
+    {
+      "id": "TL-43",
+      "schematicId": "sms",
+      "name": "SMS High School",
+      "lat": 43.7865899919,
+      "lon": -88.3851512522,
+      "lines": ["TL-58"],
+      "platformIds": ["TL-43"],
+      "departureRouteIds": ["TL-58", "TL-59"]
+    },
+    {
+      "id": "TL-11",
+      "schematicId": "social-security",
+      "name": "Social Security Office",
+      "lat": 43.744331,
+      "lon": -88.442879,
+      "lines": ["TL-16"],
+      "platformIds": ["TL-11"],
+      "departureRouteIds": ["TL-16"]
+    },
+    {
+      "id": "TL-183",
+      "schematicId": "society-insurance",
+      "name": "Society Insurance",
+      "lat": 43.74229333,
+      "lon": -88.444665,
+      "lines": ["TL-16"],
+      "platformIds": ["TL-183"],
+      "departureRouteIds": ["TL-16"]
+    },
+    {
+      "id": "TL-3",
+      "schematicId": "transfer",
+      "name": "Transfer Zone",
+      "lat": 43.7821549083,
+      "lon": -88.4492227718,
+      "lines": ["TL-12", "TL-15", "TL-16", "TL-38", "TL-58", "TL-60", "TL-61"],
+      "platformIds": ["TL-3"],
+      "departureRouteIds": ["TL-12", "TL-15", "TL-16", "TL-38", "TL-58", "TL-59", "TL-60", "TL-61"]
+    },
+    {
+      "id": "TL-58",
+      "schematicId": "western-peters",
+      "name": "Western & Peters",
+      "lat": 43.773418,
+      "lon": -88.471359,
+      "lines": ["TL-60"],
+      "platformIds": ["TL-58"],
+      "departureRouteIds": ["TL-60"]
+    },
+    {
+      "id": "TL-33",
+      "schematicId": "westnor",
+      "name": "Westnor Apartments",
+      "lat": 43.787592,
+      "lon": -88.471899,
+      "lines": ["TL-12"],
+      "platformIds": ["TL-33"],
+      "departureRouteIds": ["TL-12"]
+    }
+  ],
+  "badges": [
+    {
+      "line": "TL-38",
+      "num": "50",
+      "x": 340,
+      "y": 800,
+      "color": "#D60808",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-15",
+      "num": "25",
+      "x": 1040,
+      "y": 320,
+      "color": "#72BA5D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-61",
+      "num": "30",
+      "x": 880,
+      "y": 640,
+      "color": "#8A0710",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-60",
+      "num": "55",
+      "x": 430,
+      "y": 500,
+      "color": "#006611",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-12",
+      "num": "60",
+      "x": 470,
+      "y": 180,
+      "color": "#FC3556",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-16",
+      "num": "65",
+      "x": 680,
+      "y": 870,
+      "color": "#2FEB00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-58",
+      "num": "120",
+      "x": 1190,
+      "y": 260,
+      "color": "#0031F5",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1540,
+      "minY": 60,
+      "maxY": 1000
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -88.486,
+    "refLonEast": -88.385,
+    "refXWest": 160,
+    "refXEast": 1320,
+    "refLatNorth": 43.797,
+    "refLatSouth": 43.739,
+    "refYNorth": 160,
+    "refYSouth": 940
+  }
+}
