@@ -118,7 +118,8 @@ covers a missing effect:
 
 Above it, add the three [`plainImpact`](#interpretation) rules with the same `sourceField`, so a
 notice that is plainly about fares or an elevator, or that only states a delay, isn't rated as a
-shutdown. Everything else still over-alerts by design. Leave it off a feed whose selectors and effects can be
+shutdown. A `partial` rule may follow them. It is the only reading that gives a board's notice a
+narrower scope. Everything else still over-alerts by design. Leave it off a feed whose selectors and effects can be
 trusted. [Coverage](#agency-level-coverage) and `emptyIsStale` still apply.
 
 ## GTFS-RT sources
@@ -1277,7 +1278,7 @@ words known to be harmless, so unfamiliar wording matches none of them and stays
 
 - any wording that may mean lost service, anywhere, such as `no`, `closed`, `bypass`, `last train`,
   `shuttle` or `resumes`, unless it is only about that elevator, entrance, parking area or office.
-  Closing all entrances, or the only one, closes the station. A long holiday article that says two
+  Closing all entrances, or the only one, closes the station. To these three rules, a long holiday article that says two
   stations will not be served stays severe, whatever else it covers
 - a title with no body, a body that only links elsewhere, or works with no stated effect
 - a notice whose effect is `NO_SERVICE`, other than one about an elevator or escalator
@@ -1286,6 +1287,34 @@ words known to be harmless, so unfamiliar wording matches none of them and stays
 A notice whose effect is a delay or detour never matches `harmless`. Don't add an operator's phrases
 to the reader to lower one notice; add a word only when it is harmless in any notice. A notice
 already pushed as severe sends no all-clear when its rating drops, only once it is no longer listed.
+
+`plainImpact: "partial"` is wider. It matches an English notice in which every sentence is
+recognised and each loss has a plainly stated limit: a named station or line, part of the day, or
+hours added after the regular day. Declare it below the three rules above:
+
+```json
+{
+  "priority": 505,
+  "match": { "plainImpact": "partial" },
+  "result": { "kind": "delay", "severity": "degraded" }
+}
+```
+
+- It reads long articles, so it knows more everyday words. A sentence about fares, parking, cards
+  or calling the police may say `no` or `only`. A sentence saying when or where service runs, or
+  what trains "are" or "will be", must be a form it knows, so "Trains run until noon" stays severe.
+- When every sentence with an impact names schematic stations or lines, the notice is scoped to
+  them, even on an advisory board. Station scope also lists the lines serving those stations. One
+  unknown name, or wording such as `all stations` or `downtown`, keeps the notice network-wide.
+- A station, line or stretch that loses all service stays **severe**, whatever its hours, so its
+  riders still get a push. It is only scoped to that place. If the place isn't a known one, or the
+  notice says anything more about service, the whole notice stays severe and network-wide.
+- Hours count as a normal day's only when they start by 10 am and end at 11 pm or later. Shorter
+  hours, an early last train and any stop of the whole service with hours stay severe.
+- After "Our 1am extended service will be as follows:", a station or line left out loses only those
+  added hours. This lasts to the end of that item or paragraph block.
+
+Read an agency's current notices with the rule before declaring it.
 
 A rule marked `raisesOnly` applies only to a notice the other rules rate below
 severe, so a notice already severe keeps its rating. Use it for broad wording
