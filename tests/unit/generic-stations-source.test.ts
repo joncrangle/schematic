@@ -238,18 +238,6 @@ it.each([
     "Loop",
     true,
   ],
-  [
-    "loops under a sign that names only its route and day",
-    { patternEnds: ["hub-b", "hub-a"], headsign: "Route 7 Weekday Trip" },
-    "Loop",
-    true,
-  ],
-  [
-    "loops under a sign that is only a number",
-    { patternEnds: ["hub-b", "hub-a"], headsign: "121" },
-    "Loop",
-    true,
-  ],
   ["has no known pattern", {}, "→ Fictional Hub", undefined],
   [
     "is signed only by direction",

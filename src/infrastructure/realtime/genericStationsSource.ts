@@ -56,7 +56,6 @@ import {
   isNorthSouthDirectionIdsInverted,
   parseHeadsign,
   scheduledHeadsignDestination,
-  isTripLabel,
   isUninformativeLoopSign,
   scheduledHeadsignDirection,
   type GeneratedBearingLabel,
@@ -1821,12 +1820,9 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     if (!terminal) return undefined;
     const end = stationByStop.get(terminal.stopId);
     if (end && end.id !== station.id) return end.name;
-    if (isUnsignedLoop(terminal, routeId)) return undefined;
-    const headsign = isPlaceless(terminal, routeId)
-      ? undefined
-      : scheduledHeadsignDestination(terminal.headsign, routeId, terminal.routeShortName);
-    if (!end && isUnlabelled && endsUnnamed(terminal, routeId))
-      return stopNames.get(terminal.stopId);
+    if (isUnsignedLoop(terminal)) return undefined;
+    const headsign = scheduledHeadsignDestination(terminal.headsign, routeId);
+    if (!end && isUnlabelled && endsUnnamed(terminal)) return stopNames.get(terminal.stopId);
     if (!end || (headsign && !sameName(headsign, station.name))) return headsign;
     // The trip calls at two of this station's stops, so its last stop is all a blank row can name.
     const isBlank =
@@ -1900,16 +1896,13 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
   ): boolean =>
     end !== undefined && !end.isThisCall && stationByStop.get(end.stopId)?.id === station.id;
   /** A loop whose sign is blank, says nothing, or repeats the name of the station it returns to. */
-  const isUnsignedLoop = (
-    terminal: TripTerminal | undefined,
-    routeId: string | undefined,
-  ): boolean => {
+  const isUnsignedLoop = (terminal: TripTerminal | undefined): boolean => {
     if (!terminal || !closesPattern(terminal)) return false;
     const hub = stationByStop.get(terminal.stopId);
     return (
-      isPlaceless(terminal, routeId) ||
-      isUninformativeLoopSign(terminal.headsign!) ||
-      (hub !== undefined && sameName(terminal.headsign!, hub.name))
+      !terminal.headsign ||
+      isUninformativeLoopSign(terminal.headsign) ||
+      (hub !== undefined && sameName(terminal.headsign, hub.name))
     );
   };
   const staticRouteId = (routeId: string): string => {
@@ -2350,21 +2343,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       if (!isStillDue(prediction, now())) continue;
 
       const targetRouteId = normalizedRouteId ?? prediction.routeId;
-      if (terminating.has(prediction)) {
-        if (turnsBack(targetRouteId) && getTerminusConfigForRoute(targetRouteId)) {
-          const routeKey = lineId ?? targetRouteId;
-          const times = turnaroundArrivals.get(routeKey) ?? [];
-          times.push({
-            time: prediction.predictedTime,
-            isTimetabled: prediction.isTimetabled,
-            isDelayed: prediction.isDelayed,
-            routeNumber: routeNumber(prediction.routeId),
-            endsByTimetable: true,
-          });
-          turnaroundArrivals.set(routeKey, times);
-        }
-        continue;
-      }
+      if (terminating.has(prediction)) continue;
       const terminal = prediction.isOnwardTripUnknown ? undefined : terminalOf(prediction);
       const inferenceMode =
         (targetRouteId

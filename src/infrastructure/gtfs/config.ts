@@ -81,10 +81,7 @@ export function deriveGtfsProjectionConfig(
     ...(topology.ignoreFeedRouteColors ? { ignoreFeedRouteColors: true } : {}),
     ...(topology.useParentStationNames ? { useParentStationNames: true } : {}),
     ...(realtimeFeeds.some(
-      (feed) =>
-        feed.kind === "etaspot" ||
-        feed.kind === "etaspot_boards" ||
-        (feed.kind === "bustime" && "tripJoin" in feed),
+      (feed) => feed.kind === "etaspot" || (feed.kind === "bustime" && "tripJoin" in feed),
     )
       ? { tripBlocks: true }
       : {}),

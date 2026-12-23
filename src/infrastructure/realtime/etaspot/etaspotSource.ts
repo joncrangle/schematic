@@ -1,7 +1,12 @@
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import type { RealtimeFeedConfig } from "~/agencies/types";
-import type { SourceAgencyScopeLookup } from "~/domain/surface/boarding";
+import {
+  blockTripKey,
+  type BlockTrip,
+  type BlockTripLookup,
+  type SourceAgencyScopeLookup,
+} from "~/domain/surface/boarding";
 import {
   RealtimeError,
   type RealtimeFetchOptions,
@@ -21,6 +26,7 @@ export interface EtaSpotOptions extends VendorOptions {
   readonly agencyId: string;
   readonly getScheduledStopTimes?: ScheduledStopLookup;
   readonly getSourceAgencyScope?: SourceAgencyScopeLookup;
+  readonly getTripsByBlockStart?: BlockTripLookup;
 }
 
 const MINUTE_MS = 60_000;
@@ -31,6 +37,8 @@ const MAX_FIX_AGE_MS = 8 * MINUTE_MS;
 const MAX_ROW_LAG_MINUTES = 5;
 /** Published times at most stops are interpolated, by the operator or here, so they differ a little. */
 const MAX_JOIN_OFFSET_MS = 15 * MINUTE_MS;
+/** A longer layover than this leaves the bus's next trip unnamed. */
+const MAX_LAYOVER_MS = 60 * MINUTE_MS;
 /** Stop and route identities change with a schedule import, not between polls. */
 const IDENTITY_INTERVAL_SECONDS = 3600;
 
@@ -44,6 +52,7 @@ const decodeCall = Schema.decodeUnknownSync(
     minutes: Schema.Number,
     time: Schema.String,
     schedule: Schema.String,
+    blockID: Schema.optional(Schema.Unknown),
   }),
 );
 type Call = ReturnType<typeof decodeCall>;
@@ -130,6 +139,7 @@ interface PublishedCall {
   readonly sequence: number;
   readonly time: number;
   readonly isLast: boolean;
+  readonly startsAt: number;
 }
 const callKey = (routeId: string, stopId: string) => JSON.stringify([routeId, stopId]);
 /** The trips' calls by route and stop, with untimed ones spread evenly between timepoints. */
@@ -151,6 +161,7 @@ function indexCalls(trips: readonly ScheduledTrip[], wanted: ReadonlySet<string>
         sequence: call.sequence,
         time: startsAt + (from + (to - from) * share) * 1000,
         isLast: i === calls.length - 1,
+        startsAt,
       };
       const known = index.get(key);
       if (known) known.push(published);
@@ -167,6 +178,56 @@ function nearestCall(calls: readonly PublishedCall[], scheduled: number) {
   for (const call of calls)
     if (offset(call) <= (nearest ? offset(nearest) : MAX_JOIN_OFFSET_MS)) nearest = call;
   return nearest;
+}
+
+/** The vendor sends `0` for a bus without a block. */
+const blockOf = ({ blockID }: Call) => (blockID && blockID !== "0" ? String(blockID) : undefined);
+interface EndingRun {
+  readonly blockId: string;
+  readonly end: PublishedCall;
+}
+const endingRunKey = ({ blockId, end }: EndingRun) =>
+  JSON.stringify([blockId, end.tripId, end.startsAt]);
+/** The trip each ending bus runs next, by `endingRunKey`, where the static block proves it. */
+async function findNextTrips(
+  ending: readonly EndingRun[],
+  trips: readonly ScheduledTrip[],
+  options: EtaSpotOptions,
+): Promise<ReadonlyMap<string, ScheduledTrip>> {
+  const next = new Map<string, ScheduledTrip>();
+  const candidates = ending.map((run) => {
+    const { blockId, end } = run;
+    const { serviceDate } =
+      trips.find(({ tripId, startsAt }) => tripId === end.tripId && startsAt === end.startsAt) ??
+      {};
+    const later = trips.flatMap((trip) => {
+      const departure = trip.calls[0]?.departure;
+      if (typeof departure !== "number" || trip.serviceDate !== serviceDate) return [];
+      if (trip.startsAt + departure * 1000 < end.time) return [];
+      const startSeconds = trip.baseSeconds + departure;
+      return [{ trip, request: { routeId: trip.routeId, blockId, startSeconds, serviceDate } }];
+    });
+    return { run, later: later.sort((a, b) => a.request.startSeconds - b.request.startSeconds) };
+  });
+  const requests = candidates.flatMap(({ later }) => later.map(({ request }) => request));
+  if (requests.length === 0) return next;
+  const blocks = await Effect.runPromise(
+    options.getTripsByBlockStart?.(requests) ??
+      Effect.succeed(new Map<string, BlockTrip>() as ReadonlyMap<string, BlockTrip>),
+  ).catch((cause: unknown) => {
+    logger.warn(`${options.agencyId} next trips could not be read from static blocks`, {
+      agencyId: options.agencyId,
+      cause: String(cause),
+    });
+    return new Map<string, BlockTrip>();
+  });
+  for (const { run, later } of candidates) {
+    const found = later.find(
+      ({ trip, request }) => blocks.get(blockTripKey(request))?.tripId === trip.tripId,
+    );
+    if (found) next.set(endingRunKey(run), found.trip);
+  }
+  return next;
 }
 
 /** The static stop behind each vendor stop number, for a tenant that keeps its own numbering. */
@@ -268,11 +329,18 @@ export async function fetchEtaSpotArrivals(
   const partial = fleet.partial || hasUnreadable || hasUnknownRoute;
   if (live.length === 0) return { arrivals: [], partial };
   const times = live.map(({ scheduled }) => scheduled);
+  const hasBlocks = live.some(({ call }) => blockOf(call));
   const trips = await Effect.runPromise(
     options.getScheduledStopTimes?.tripsBetween?.(
-      [...new Set(live.map(({ routeId }) => routeId))],
+      // A bus can go on to another route.
+      [
+        ...new Set([
+          ...live.map(({ routeId }) => routeId),
+          ...(hasBlocks ? Object.values(feed.routeMap) : []),
+        ]),
+      ],
       Math.min(...times) - MAX_JOIN_OFFSET_MS,
-      Math.max(...times) + MAX_JOIN_OFFSET_MS,
+      Math.max(...times) + (hasBlocks ? MAX_LAYOVER_MS : MAX_JOIN_OFFSET_MS),
     ) ?? Effect.fail(new Error("Static schedule resolver unavailable")),
   ).catch((cause: unknown) => {
     // Departures stay listed without a destination rather than failing with the timetable.
@@ -286,23 +354,71 @@ export async function fetchEtaSpotArrivals(
     trips,
     new Set(live.map(({ routeId, stopId }) => callKey(routeId, stopId))),
   );
-  const arrivals = live.map(({ call, predicted, scheduled, routeId, stopId }) => {
-    const match = nearestCall(published.get(callKey(routeId, stopId)) ?? [], scheduled);
-    return {
-      tripId: `etaspot:${call.equipmentID}:${call.routeID}:${call.scheduleNumber}`,
-      staticTripId: match?.tripId ?? null,
-      routeId,
-      stopId,
-      vehicleId: call.equipmentID,
-      directionId: 0,
-      directionInferred: true,
-      stopSequence: match?.sequence ?? 0,
-      // A whole-minute "0" stays due for the rest of that minute.
-      predictedTime: predicted <= now ? now + MINUTE_MS / 2 : predicted,
-      delaySeconds: (predicted - scheduled) / 1000,
-      scheduleRelationship: "SCHEDULED" as const,
-      isRealtime: true,
-    };
+  const matched = live.map((row) => {
+    const match = nearestCall(published.get(callKey(row.routeId, row.stopId)) ?? [], row.scheduled);
+    const blockId = blockOf(row.call);
+    return { ...row, match, run: match?.isLast && blockId ? { blockId, end: match } : undefined };
+  });
+  const nextTrips = await findNextTrips(
+    matched.flatMap(({ run }) => run ?? []),
+    trips,
+    options,
+  );
+  // A late bus's next run can have a row of its own.
+  const ownRows = new Set(
+    matched.flatMap(({ match, stopId }) =>
+      match && !match.isLast ? [callKey(match.tripId, stopId)] : [],
+    ),
+  );
+  const arrivals = matched.flatMap((row): ArrivalPrediction[] => {
+    const { call, predicted, scheduled, routeId, stopId, match, run } = row;
+    const next = run && nextTrips.get(endingRunKey(run));
+    const start = next?.calls[0];
+    const departs = next && start?.stopId === stopId ? next : undefined;
+    if (departs && start) {
+      const departure = departs.startsAt + (start.departure ?? 0) * 1000;
+      const leaves = Math.max(predicted, departure);
+      if (
+        ownRows.has(callKey(departs.tripId, stopId)) ||
+        (options.routeIds?.size && !options.routeIds.has(departs.routeId))
+      )
+        return [];
+      return [
+        {
+          tripId: `etaspot:${call.equipmentID}:${departs.routeId}:${departs.tripId}`,
+          staticTripId: departs.tripId,
+          routeId: departs.routeId,
+          stopId,
+          vehicleId: call.equipmentID,
+          directionId: 0,
+          directionInferred: true,
+          departureConfirmed: true,
+          stopSequence: start.sequence,
+          predictedTime: leaves <= now ? now + MINUTE_MS / 2 : leaves,
+          delaySeconds: (leaves - departure) / 1000,
+          scheduleRelationship: "SCHEDULED",
+          isRealtime: true,
+        },
+      ];
+    }
+    return [
+      {
+        ...(match?.isLast ? { isOnwardTripUnknown: true } : {}),
+        tripId: `etaspot:${call.equipmentID}:${call.routeID}:${call.scheduleNumber}`,
+        staticTripId: match?.tripId ?? null,
+        routeId,
+        stopId,
+        vehicleId: call.equipmentID,
+        directionId: 0,
+        directionInferred: true,
+        stopSequence: match?.sequence ?? 0,
+        // A whole-minute "0" stays due for the rest of that minute.
+        predictedTime: predicted <= now ? now + MINUTE_MS / 2 : predicted,
+        delaySeconds: (predicted - scheduled) / 1000,
+        scheduleRelationship: "SCHEDULED",
+        isRealtime: true,
+      },
+    ];
   });
   return { arrivals, partial };
 }
