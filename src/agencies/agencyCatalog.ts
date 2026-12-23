@@ -782,6 +782,8 @@ import windhamRegionTransitManifestRaw from "./us/ct/windham-region-transit/mani
 import windhamRegionTransitSchematicRaw from "./us/ct/windham-region-transit/schematic.json";
 import davenportCitibusManifestRaw from "./us/ia/davenport-citibus/manifest.json";
 import davenportCitibusSchematicRaw from "./us/ia/davenport-citibus/schematic.json";
+import bettendorfTransitManifestRaw from "./us/ia/bettendorf-transit/manifest.json";
+import bettendorfTransitSchematicRaw from "./us/ia/bettendorf-transit/schematic.json";
 import transfortManifestRaw from "./us/co/transfort/manifest.json";
 import transfortSchematicRaw from "./us/co/transfort/schematic.json";
 import valleyRegionalTransitManifestRaw from "./us/id/valley-regional-transit/manifest.json";
@@ -1248,6 +1250,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(yubaSutterTransitManifestRaw, yubaSutterTransitSchematicRaw),
   lazyDefinition(altoonaAmtranManifestRaw, altoonaAmtranSchematicRaw),
   lazyDefinition(davenportCitibusManifestRaw, davenportCitibusSchematicRaw),
+  lazyDefinition(bettendorfTransitManifestRaw, bettendorfTransitSchematicRaw),
   lazyDefinition(transfortManifestRaw, transfortSchematicRaw),
   lazyDefinition(bloomingtonTransitManifestRaw, bloomingtonTransitSchematicRaw),
   lazyDefinition(valleyRegionalTransitManifestRaw, valleyRegionalTransitSchematicRaw),
