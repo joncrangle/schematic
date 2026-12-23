@@ -1,0 +1,713 @@
+{
+  "viewBoxWidth": 1760,
+  "viewBoxHeight": 1160,
+  "lines": [
+    {
+      "id": "1",
+      "name": "1 North Broadway",
+      "color": "#FF0F4F",
+      "points": [
+        {
+          "x": 890,
+          "y": 510
+        },
+        {
+          "x": 890,
+          "y": 390
+        },
+        {
+          "x": 890,
+          "y": 130
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "3 Main–Suey",
+      "color": "#35FF26",
+      "points": [
+        {
+          "x": 904,
+          "y": 524
+        },
+        {
+          "x": 1024,
+          "y": 524
+        },
+        {
+          "x": 1124,
+          "y": 424
+        },
+        {
+          "x": 1184,
+          "y": 424
+        },
+        {
+          "x": 1364,
+          "y": 244
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "5 Santa Maria Way",
+      "color": "#2A5E37",
+      "points": [
+        {
+          "x": 894,
+          "y": 514
+        },
+        {
+          "x": 894,
+          "y": 734
+        },
+        {
+          "x": 894,
+          "y": 934
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "6 Orcutt",
+      "color": "#FA4B28",
+      "points": [
+        {
+          "x": 1200,
+          "y": 800
+        },
+        {
+          "x": 1200,
+          "y": 980
+        },
+        {
+          "x": 1140,
+          "y": 1040
+        },
+        {
+          "x": 660,
+          "y": 1040
+        },
+        {
+          "x": 660,
+          "y": 940
+        },
+        {
+          "x": 800,
+          "y": 800
+        },
+        {
+          "x": 1200,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "9 Alvin",
+      "color": "#FF14B9",
+      "points": [
+        {
+          "x": 896,
+          "y": 516
+        },
+        {
+          "x": 896,
+          "y": 396
+        },
+        {
+          "x": 896,
+          "y": 296
+        },
+        {
+          "x": 956,
+          "y": 236
+        },
+        {
+          "x": 1056,
+          "y": 236
+        },
+        {
+          "x": 1356,
+          "y": 236
+        }
+      ]
+    },
+    {
+      "id": "11A",
+      "name": "11 South Broadway",
+      "color": "#AB5513",
+      "points": [
+        {
+          "x": 908,
+          "y": 528
+        },
+        {
+          "x": 908,
+          "y": 408
+        },
+        {
+          "x": 868,
+          "y": 448
+        },
+        {
+          "x": 868,
+          "y": 588
+        },
+        {
+          "x": 948,
+          "y": 668
+        },
+        {
+          "x": 1068,
+          "y": 668
+        },
+        {
+          "x": 1208,
+          "y": 808
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "name": "30 Lompoc",
+      "color": "#140CF7",
+      "points": [
+        {
+          "x": 906,
+          "y": 526
+        },
+        {
+          "x": 966,
+          "y": 586
+        },
+        {
+          "x": 966,
+          "y": 686
+        },
+        {
+          "x": 906,
+          "y": 746
+        },
+        {
+          "x": 786,
+          "y": 746
+        },
+        {
+          "x": 706,
+          "y": 826
+        },
+        {
+          "x": 666,
+          "y": 826
+        },
+        {
+          "x": 446,
+          "y": 1046
+        },
+        {
+          "x": 346,
+          "y": 1046
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "name": "40 Guadalupe Flyer",
+      "color": "#A2856D",
+      "points": [
+        {
+          "x": 902,
+          "y": 522
+        },
+        {
+          "x": 902,
+          "y": 402
+        },
+        {
+          "x": 262,
+          "y": 402
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Transit Center",
+      "x": 900,
+      "y": 520,
+      "lines": ["1", "3", "5", "9", "11A", "30", "40"],
+      "label": {
+        "x": 935,
+        "y": 490,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "town-center-mall",
+      "name": "Town Center Mall",
+      "x": 900,
+      "y": 400,
+      "lines": ["1", "9", "11A", "40"],
+      "label": {
+        "x": 865,
+        "y": 372,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "preisker-park",
+      "name": "Hidden Pines Way at Preisker Park",
+      "x": 900,
+      "y": 140,
+      "lines": ["1"],
+      "label": {
+        "x": 935,
+        "y": 145,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "marian-medical-center",
+      "name": "Marian Regional Medical Center",
+      "x": 1120,
+      "y": 420,
+      "lines": ["3"],
+      "label": {
+        "x": 1155,
+        "y": 450,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "alvin-at-college",
+      "name": "Alvin at College",
+      "x": 1060,
+      "y": 240,
+      "lines": ["9"],
+      "label": {
+        "x": 1060,
+        "y": 208,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "suey-crossing",
+      "name": "Suey Crossing at Merrill Gardens",
+      "x": 1360,
+      "y": 240,
+      "lines": ["3", "9"],
+      "label": {
+        "x": 1360,
+        "y": 208,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "guadalupe-amtrak",
+      "name": "Guadalupe Amtrak Station",
+      "x": 260,
+      "y": 400,
+      "lines": ["40"],
+      "label": {
+        "x": 260,
+        "y": 368,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mccoy-foodmaxx",
+      "name": "McCoy at Foodmaxx",
+      "x": 1060,
+      "y": 660,
+      "lines": ["11A"],
+      "label": {
+        "x": 1095,
+        "y": 660,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bradley-crossroads",
+      "name": "Bradley at Crossroads (Walmart)",
+      "x": 1200,
+      "y": 800,
+      "lines": ["6", "11A"],
+      "label": {
+        "x": 1235,
+        "y": 805,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "government-center",
+      "name": "Government Center",
+      "x": 900,
+      "y": 740,
+      "lines": ["5", "30"],
+      "label": {
+        "x": 865,
+        "y": 740,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "evergreen",
+      "name": "Evergreen Shopping Center",
+      "x": 900,
+      "y": 940,
+      "lines": ["5"],
+      "label": {
+        "x": 935,
+        "y": 948,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rice-ranch-domino",
+      "name": "Rice Ranch Rd at Domino",
+      "x": 1200,
+      "y": 980,
+      "lines": ["6"],
+      "label": {
+        "x": 1235,
+        "y": 988,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "union-valley-california",
+      "name": "Union Valley at California",
+      "x": 660,
+      "y": 1040,
+      "lines": ["6"],
+      "label": {
+        "x": 660,
+        "y": 1088,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "airport",
+      "name": "Santa Maria Public Airport",
+      "x": 660,
+      "y": 820,
+      "lines": ["30"],
+      "label": {
+        "x": 625,
+        "y": 820,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lompoc-transit-hub",
+      "name": "Lompoc Transit Hub",
+      "x": 340,
+      "y": 1040,
+      "lines": ["30"],
+      "label": {
+        "x": 340,
+        "y": 1088,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "1": ["transit-center", "town-center-mall", "preisker-park"],
+    "3": ["transit-center", "marian-medical-center", "suey-crossing"],
+    "5": ["transit-center", "government-center", "evergreen"],
+    "6": ["bradley-crossroads", "rice-ranch-domino", "union-valley-california"],
+    "9": ["transit-center", "town-center-mall", "alvin-at-college", "suey-crossing"],
+    "11A": ["transit-center", "town-center-mall", "mccoy-foodmaxx", "bradley-crossroads"],
+    "30": ["transit-center", "government-center", "airport", "lompoc-transit-hub"],
+    "40": ["transit-center", "town-center-mall", "guadalupe-amtrak"]
+  },
+  "stationAliases": {
+    "id:Route 2 - TC": "transit-center",
+    "id:1b94a7b4-d047-41ba-9476-2df32453a0cf": "marian-medical-center",
+    "id:5b98391b-1b1a-4d7e-8875-65370d625234": "marian-medical-center",
+    "id:6d2f84e8-602b-415d-90aa-2ddcbecbe3c6": "alvin-at-college",
+    "id:ea293bae-2b5b-4683-9e58-6eb99d9f382d": "alvin-at-college",
+    "id:649f2adc-0024-4168-b2ea-d16c488af7fd": "bradley-crossroads",
+    "id:9c56a8ea-c7aa-4f05-a1a4-795e4b4222bd": "bradley-crossroads",
+    "id:TCM East": "town-center-mall",
+    "id:1e6dd07a-ff88-494c-8289-e5b015ba5c23": "suey-crossing",
+    "id:2f32a1ff-12fc-4cf6-9a76-3eab099ed1a6": "government-center",
+    "id:edfbd836-924f-435c-a084-fe1ad449e6f7": "evergreen"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 940,
+      "y": 200,
+      "color": "#FF0F4F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 1310,
+      "y": 330,
+      "color": "#35FF26",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 866,
+      "y": 850,
+      "color": "#2A5E37",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 900,
+      "y": 1074,
+      "color": "#FA4B28",
+      "textColor": "#000000"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 1210,
+      "y": 278,
+      "color": "#FF14B9",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11A",
+      "num": "11",
+      "x": 1130,
+      "y": 693,
+      "color": "#AB5513",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "30",
+      "num": "30",
+      "x": 520,
+      "y": 1000,
+      "color": "#140CF7",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "40",
+      "num": "40",
+      "x": 520,
+      "y": 434,
+      "color": "#A2856D",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1760,
+      "minY": 60,
+      "maxY": 1120
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -120.5736,
+    "refLonEast": -120.4057,
+    "refXWest": 260,
+    "refXEast": 1360,
+    "refLatNorth": 34.986,
+    "refLatSouth": 34.8576,
+    "refYNorth": 140,
+    "refYSouth": 980
+  },
+  "stationIndex": [
+    {
+      "id": "alvin-at-college",
+      "schematicId": "alvin-at-college",
+      "name": "Alvin at College",
+      "lat": 34.960313,
+      "lon": -120.425246,
+      "lines": ["9"],
+      "platformIds": [
+        "6d2f84e8-602b-415d-90aa-2ddcbecbe3c6",
+        "ea293bae-2b5b-4683-9e58-6eb99d9f382d"
+      ],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "bradley-crossroads",
+      "schematicId": "bradley-crossroads",
+      "name": "Bradley at Crossroads (Walmart)",
+      "lat": 34.9194596291647,
+      "lon": -120.421912550106,
+      "lines": ["11A", "6"],
+      "platformIds": [
+        "649f2adc-0024-4168-b2ea-d16c488af7fd",
+        "9c56a8ea-c7aa-4f05-a1a4-795e4b4222bd"
+      ],
+      "departureRouteIds": ["11", "210", "4", "6", "7", "8", "8a7c42f9-51e4-4848-bf88-30c210f149ad"]
+    },
+    {
+      "id": "edfbd836-924f-435c-a084-fe1ad449e6f7",
+      "schematicId": "evergreen",
+      "name": "Evergreen Shopping Center",
+      "lat": 34.89841620048,
+      "lon": -120.4358372788,
+      "lines": ["5"],
+      "platformIds": ["edfbd836-924f-435c-a084-fe1ad449e6f7"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "2f32a1ff-12fc-4cf6-9a76-3eab099ed1a6",
+      "schematicId": "government-center",
+      "name": "Government Center",
+      "lat": 34.92132,
+      "lon": -120.43073,
+      "lines": ["30", "5"],
+      "platformIds": ["2f32a1ff-12fc-4cf6-9a76-3eab099ed1a6"],
+      "departureRouteIds": ["30", "5"]
+    },
+    {
+      "id": "Guadalupe Amtrak Station - 40,41",
+      "schematicId": "guadalupe-amtrak",
+      "name": "Guadalupe Amtrak Station",
+      "lat": 34.962904,
+      "lon": -120.573649,
+      "lines": ["40"],
+      "platformIds": ["Guadalupe Amtrak Station - 40,41"],
+      "departureRouteIds": ["3eda72a2-f014-4ac1-a972-b6d219ce2247", "Guad Route 41"]
+    },
+    {
+      "id": "fe81b118-aa24-4d89-bea5-e1c2269d0761",
+      "schematicId": "preisker-park",
+      "name": "Hidden Pines Way at Preisker Park",
+      "lat": 34.98595,
+      "lon": -120.43747,
+      "lines": ["1"],
+      "platformIds": ["fe81b118-aa24-4d89-bea5-e1c2269d0761"],
+      "departureRouteIds": ["1", "1B"]
+    },
+    {
+      "id": "0cf57293-8198-4eed-afa9-eda5aa7d7f28",
+      "schematicId": "lompoc-transit-hub",
+      "name": "Lompoc Transit Hub",
+      "lat": 34.6373474155904,
+      "lon": -120.459045892181,
+      "lines": ["30"],
+      "platformIds": ["0cf57293-8198-4eed-afa9-eda5aa7d7f28"],
+      "departureRouteIds": ["30"]
+    },
+    {
+      "id": "marian-medical-center",
+      "schematicId": "marian-medical-center",
+      "name": "Marian Regional Medical Center",
+      "lat": 34.9520306929266,
+      "lon": -120.41336051959,
+      "lines": ["3"],
+      "platformIds": [
+        "1b94a7b4-d047-41ba-9476-2df32453a0cf",
+        "5b98391b-1b1a-4d7e-8875-65370d625234"
+      ],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "3ad55252-5435-481b-8ca2-3b72d1a24424",
+      "schematicId": "mccoy-foodmaxx",
+      "name": "McCoy at Foodmaxx",
+      "lat": 34.9165648457825,
+      "lon": -120.434440262566,
+      "lines": ["11A"],
+      "platformIds": ["3ad55252-5435-481b-8ca2-3b72d1a24424"],
+      "departureRouteIds": ["11", "4", "5", "8", "8a7c42f9-51e4-4848-bf88-30c210f149ad"]
+    },
+    {
+      "id": "6fac020d-58c5-49af-96cb-588b21732e88",
+      "schematicId": "rice-ranch-domino",
+      "name": "Rice Ranch Rd at Domino",
+      "lat": 34.8576,
+      "lon": -120.42053,
+      "lines": ["6"],
+      "platformIds": ["6fac020d-58c5-49af-96cb-588b21732e88"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "422cabf5-476f-4f18-a542-f9a615b5d7f7",
+      "schematicId": "airport",
+      "name": "Santa Maria Public Airport",
+      "lat": 34.89971,
+      "lon": -120.44815,
+      "lines": ["30"],
+      "platformIds": ["422cabf5-476f-4f18-a542-f9a615b5d7f7"],
+      "departureRouteIds": ["12X", "30", "Route 14"]
+    },
+    {
+      "id": "1e6dd07a-ff88-494c-8289-e5b015ba5c23",
+      "schematicId": "suey-crossing",
+      "name": "Suey Crossing at Merrill Gardens",
+      "lat": 34.966710988257,
+      "lon": -120.405687012061,
+      "lines": ["3", "9"],
+      "platformIds": ["1e6dd07a-ff88-494c-8289-e5b015ba5c23"],
+      "departureRouteIds": ["13X", "2", "3", "9"]
+    },
+    {
+      "id": "town-center-mall",
+      "schematicId": "town-center-mall",
+      "name": "Town Center Mall",
+      "lat": 34.94997,
+      "lon": -120.43325,
+      "lines": ["1", "11A", "40", "9"],
+      "platformIds": ["TCM East", "fc4b9bbe-7a98-426d-a49f-63fb8a6502e6"],
+      "departureRouteIds": [
+        "1",
+        "11",
+        "1B",
+        "2",
+        "3eda72a2-f014-4ac1-a972-b6d219ce2247",
+        "4",
+        "8a7c42f9-51e4-4848-bf88-30c210f149ad",
+        "9",
+        "Route 14"
+      ]
+    },
+    {
+      "id": "transit-center",
+      "schematicId": "transit-center",
+      "name": "Transit Center",
+      "lat": 34.94613,
+      "lon": -120.43035,
+      "lines": ["1", "11A", "3", "30", "40", "5", "9"],
+      "platformIds": ["120f2635-ec31-435e-a089-225b26965f12", "Route 2 - TC"],
+      "departureRouteIds": [
+        "1",
+        "11",
+        "12X",
+        "13X",
+        "1B",
+        "2",
+        "20",
+        "3",
+        "30",
+        "3eda72a2-f014-4ac1-a972-b6d219ce2247",
+        "4",
+        "5",
+        "7",
+        "8a7c42f9-51e4-4848-bf88-30c210f149ad",
+        "9",
+        "Route 14"
+      ]
+    },
+    {
+      "id": "dc3e997f-423d-44b6-a299-499c79e08de9",
+      "schematicId": "union-valley-california",
+      "name": "Union Valley at California",
+      "lat": 34.879736,
+      "lon": -120.446338,
+      "lines": ["6"],
+      "platformIds": ["dc3e997f-423d-44b6-a299-499c79e08de9"],
+      "departureRouteIds": ["6"]
+    }
+  ]
+}

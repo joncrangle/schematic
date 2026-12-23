@@ -3897,6 +3897,26 @@
     ]
   },
   {
+    "id": "amtrak-santa-maria-regional-transit-guadalupeamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Guadalupe Amtrak Station",
+        "feedStopIds": [
+          "GUA"
+        ]
+      },
+      {
+        "agencyId": "santa-maria-regional-transit",
+        "stationName": "Guadalupe Amtrak Station",
+        "stationId": "guadalupe-amtrak",
+        "feedStopIds": [
+          "Guadalupe Amtrak Station - 40,41"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-south-bend-transpo-elkhartamtrak",
     "endpoints": [
       {
