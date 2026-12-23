@@ -19,7 +19,7 @@ function compile() {
   const observedDay = String.raw`(?:when|if) a holiday falls on a (?:saturday|sunday),? (?:it|the holiday) (?:is usually|may be) observed (?:that monday|(?:either )?on the preceding friday or the following monday)`;
   const clock = String.raw`(?:\d{1,2}(?::\d{2})? ?[ap]\.?m\.?|noon)`;
   const exceptDay = String.raw`${FIXED_HOLIDAY} \(${WEEKDAY},? ${calendarDay}\)`;
-  const noService = String.raw`(?:there (?:will be|is) )?no (?:[\p{L}&'-]+,? ){0,6}services?`;
+  const noService = String.raw`(?:there (?:will be|is|are) )?no (?:[\p{L}&'-]+,? ){0,6}services?`;
   const monthDay = String.raw`${MONTH} \d{1,2}${ordinal}`;
   const day = String.raw`(?:${FIXED_HOLIDAY}|(?:${WEEKDAY},? )?${calendarDay})`;
   // A word that isn't a vehicle, a stop or what runs, so a desk's name can't hide one.
@@ -787,7 +787,7 @@ function compileDayList() {
   const joins = String.raw`(?:${range}|,? (?:and|&) (?:on )?|, )`;
   const plainDay = day((_, words) => words);
   const dayList = String.raw`${plainDay}(?:${joins}${plainDay}){0,7}`;
-  const noService = String.raw`(?:there (?:will be|is) )?no (?:[\p{L}&'-]+,? ){0,6}services?`;
+  const noService = String.raw`(?:there (?:will be|is|are) )?no (?:[\p{L}&'-]+,? ){0,6}services?`;
   return {
     /** Days before a colon, which head the loss after it. A title must confirm numeric ones. */
     heading: new GatedPattern(
@@ -979,7 +979,7 @@ export const withLinksApart = (text: string): string =>
 
 /** True for a sentence that only says which timetable a season has, or what else is out in it. */
 export const isSeasonNote = (sentence: string): boolean =>
-  /^(?!.*\b(?:regular|normal|usual|full)\b)[\p{L} ]{1,60} schedule (?:will )?(?:begins?|starts?|runs?) (?:on |from )?[\p{L}\d/, ]{1,40}? (?:and (?:will )?runs? )?(?:through|thru|until|to) [\p{L}\d/, ]{1,40}$|^there (?:will be|is) no (?:[\p{L}&'-]+ ){1,4}service during th(?:is|at) (?:time|period)$/iu.test(
+  /^(?!.*\b(?:regular|normal|usual|full)\b)[\p{L} ]{1,60} schedule (?:will )?(?:begins?|starts?|runs?) (?:on |from )?[\p{L}\d/, ]{1,40}? (?:and (?:will )?runs? )?(?:through|thru|until|to) [\p{L}\d/, ]{1,40}$|^there (?:will be|is|are) no (?:[\p{L}&'-]+ ){1,4}service during th(?:is|at) (?:time|period)$/iu.test(
     bareOf(sentence),
   );
 

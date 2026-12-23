@@ -98,8 +98,21 @@
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "closureNames": ["CATA"],
     "lineIds": ["55", "57", "70", "72", "71", "22", "43", "31"],
     "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
       {
         "priority": 200,
         "raisesOnly": true,
