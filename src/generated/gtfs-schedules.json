@@ -4061,6 +4061,77 @@
         ]
       }
     },
+    "sioux-area-metro": {
+      "sourceHash": "1a50f90b743dfa0854bf9fbdadc36754c18082e6c3403b64c2eed11758ff203e",
+      "serviceDates": {
+        "from": "20240916",
+        "to": "20271214"
+      },
+      "packs": [
+        {
+          "hash": "67bcf6a83574884700064325ee01b62ffc9747a0499e04435f36a7bd8beb6e21",
+          "bytes": 34382
+        }
+      ],
+      "routes": {
+        "16def091": [
+          0
+        ],
+        "551b15f9": [
+          0
+        ],
+        "57f73028": [
+          0
+        ],
+        "5915bbec": [
+          0
+        ],
+        "b5459b45": [
+          0
+        ],
+        "c64d51b7": [
+          0
+        ],
+        "d2853ed2": [
+          0
+        ],
+        "d92a278e": [
+          0
+        ],
+        "fc6b7f07": [
+          0
+        ]
+      },
+      "routeAliases": {
+        "Black": [
+          "d92a278e"
+        ],
+        "Blue": [
+          "57f73028"
+        ],
+        "Gray": [
+          "fc6b7f07"
+        ],
+        "Green": [
+          "16def091"
+        ],
+        "Orang": [
+          "551b15f9"
+        ],
+        "Pink": [
+          "d2853ed2"
+        ],
+        "Purpl": [
+          "5915bbec"
+        ],
+        "Red": [
+          "b5459b45"
+        ],
+        "Yello": [
+          "c64d51b7"
+        ]
+      }
+    },
     "soltrans": {
       "sourceHash": "07d936a6c0ed1f9bb16958a2a43f3c4c9bbfb91cd011aac3ae81e93a1d56c5fe",
       "serviceDates": {

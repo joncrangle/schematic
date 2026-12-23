@@ -3132,6 +3132,17 @@
       },
       "tripBuckets": 1
     },
+    "sioux-area-metro": {
+      "sourceHash": "1a50f90b743dfa0854bf9fbdadc36754c18082e6c3403b64c2eed11758ff203e",
+      "generation": "7d5047283dce194024e3d6f37262bd63ae0ac11871d176fc7054e2102fdc0a62",
+      "trips": {
+        "0": {
+          "hash": "0a46c947670c6c814eaa8a022a02c1b14013e88fbe95e902bc59fd3e24e95745",
+          "bytes": 19141
+        }
+      },
+      "tripBuckets": 1
+    },
     "smithers": {
       "sourceHash": "79ac7707cab1de9546a1cec6e618800b1975f8c7ab976449d57f3b7dfca56844",
       "generation": "903c82d7a8ee4348e69a8af394df71ecb9acf16e7af5064f0db4bc062bab148d",
