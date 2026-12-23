@@ -1,0 +1,1130 @@
+{
+  "viewBoxWidth": 1480,
+  "viewBoxHeight": 960,
+  "lines": [
+    {
+      "id": "1",
+      "name": "6th Ave/Pacific Ave",
+      "color": "#2F4F9E",
+      "points": [
+        {
+          "x": 300,
+          "y": 360
+        },
+        {
+          "x": 360,
+          "y": 300
+        },
+        {
+          "x": 640,
+          "y": 300
+        },
+        {
+          "x": 700,
+          "y": 360
+        },
+        {
+          "x": 700,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "S 19th St/Bridgeport",
+      "color": "#2F4F9E",
+      "points": [
+        {
+          "x": 700,
+          "y": 240
+        },
+        {
+          "x": 700,
+          "y": 380
+        },
+        {
+          "x": 660,
+          "y": 420
+        },
+        {
+          "x": 360,
+          "y": 420
+        },
+        {
+          "x": 300,
+          "y": 360
+        },
+        {
+          "x": 300,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Lakewood/Tacoma",
+      "color": "#2F4F9E",
+      "points": [
+        {
+          "x": 700,
+          "y": 240
+        },
+        {
+          "x": 700,
+          "y": 380
+        },
+        {
+          "x": 580,
+          "y": 500
+        },
+        {
+          "x": 540,
+          "y": 500
+        },
+        {
+          "x": 460,
+          "y": 580
+        },
+        {
+          "x": 460,
+          "y": 700
+        },
+        {
+          "x": 300,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Lakewood/South Hill",
+      "color": "#2F4F9E",
+      "points": [
+        {
+          "x": 300,
+          "y": 700
+        },
+        {
+          "x": 1280,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "STCL",
+      "name": "Stream Community Line",
+      "color": "#EF8B22",
+      "points": [
+        {
+          "x": 700,
+          "y": 240
+        },
+        {
+          "x": 700,
+          "y": 360
+        },
+        {
+          "x": 740,
+          "y": 400
+        },
+        {
+          "x": 860,
+          "y": 400
+        },
+        {
+          "x": 780,
+          "y": 480
+        },
+        {
+          "x": 700,
+          "y": 480
+        },
+        {
+          "x": 700,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "100",
+      "name": "Gig Harbor",
+      "color": "#5DA832",
+      "points": [
+        {
+          "x": 300,
+          "y": 360
+        },
+        {
+          "x": 300,
+          "y": 320
+        },
+        {
+          "x": 180,
+          "y": 200
+        },
+        {
+          "x": 180,
+          "y": 60
+        }
+      ]
+    },
+    {
+      "id": "202",
+      "name": "S 72nd St",
+      "color": "#5DA832",
+      "points": [
+        {
+          "x": 300,
+          "y": 700
+        },
+        {
+          "x": 420,
+          "y": 580
+        },
+        {
+          "x": 880,
+          "y": 580
+        }
+      ]
+    },
+    {
+      "id": "400",
+      "name": "Puyallup/Downtown Tacoma",
+      "color": "#2F7FD1",
+      "points": [
+        {
+          "x": 700,
+          "y": 240
+        },
+        {
+          "x": 700,
+          "y": 360
+        },
+        {
+          "x": 740,
+          "y": 400
+        },
+        {
+          "x": 980,
+          "y": 400
+        },
+        {
+          "x": 1080,
+          "y": 500
+        },
+        {
+          "x": 1080,
+          "y": 700
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "commerce-st",
+      "name": "Commerce St Station",
+      "x": 700,
+      "y": 240,
+      "lines": ["2", "3", "STCL", "400"],
+      "label": {
+        "x": 728,
+        "y": 240,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pacific-14th",
+      "name": "Pacific & S 14th",
+      "x": 700,
+      "y": 360,
+      "lines": ["1", "3", "STCL", "400"],
+      "label": {
+        "x": 728,
+        "y": 360,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sixth-puget-sound",
+      "name": "6th & Puget Sound",
+      "x": 500,
+      "y": 300,
+      "lines": ["1"],
+      "label": {
+        "x": 500,
+        "y": 272,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tcc",
+      "name": "Tacoma Community College TC",
+      "x": 300,
+      "y": 360,
+      "lines": ["1", "2", "100"],
+      "label": {
+        "x": 272,
+        "y": 360,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "s-19th-j",
+      "name": "S 19th & J",
+      "x": 600,
+      "y": 420,
+      "lines": ["2"],
+      "label": {
+        "x": 600,
+        "y": 392,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "s-19th-stevens",
+      "name": "S 19th & Stevens",
+      "x": 440,
+      "y": 420,
+      "lines": ["2"],
+      "label": {
+        "x": 440,
+        "y": 392,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bridgeport-40th",
+      "name": "Bridgeport & 40th",
+      "x": 300,
+      "y": 480,
+      "lines": ["2"],
+      "label": {
+        "x": 272,
+        "y": 480,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bridgeport-steilacoom",
+      "name": "Bridgeport & Steilacoom",
+      "x": 300,
+      "y": 580,
+      "lines": ["2"],
+      "label": {
+        "x": 272,
+        "y": 580,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lakewood-tc",
+      "name": "Lakewood TC",
+      "x": 300,
+      "y": 700,
+      "lines": ["2", "3", "4", "202"],
+      "label": {
+        "x": 272,
+        "y": 700,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tacoma-mall",
+      "name": "Tacoma Mall TC",
+      "x": 560,
+      "y": 500,
+      "lines": ["3"],
+      "label": {
+        "x": 560,
+        "y": 534,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "s-tacoma-74th",
+      "name": "S Tacoma Way & 74th",
+      "x": 460,
+      "y": 580,
+      "lines": ["3", "202"],
+      "label": {
+        "x": 432,
+        "y": 552,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "s-tacoma-96th",
+      "name": "S Tacoma Way & 96th",
+      "x": 460,
+      "y": 640,
+      "lines": ["3"],
+      "label": {
+        "x": 488,
+        "y": 640,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sr-512",
+      "name": "SR 512 P&R",
+      "x": 460,
+      "y": 700,
+      "lines": ["3", "4"],
+      "label": {
+        "x": 488,
+        "y": 676,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pacific-38th",
+      "name": "Pacific & S 38th",
+      "x": 700,
+      "y": 480,
+      "lines": ["1", "STCL"],
+      "label": {
+        "x": 728,
+        "y": 506,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pacific-72nd",
+      "name": "Pacific & S 72nd",
+      "x": 700,
+      "y": 580,
+      "lines": ["1", "STCL", "202"],
+      "label": {
+        "x": 728,
+        "y": 556,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pacific-112th",
+      "name": "Pacific & S 112th",
+      "x": 700,
+      "y": 700,
+      "lines": ["1", "4", "STCL"],
+      "label": {
+        "x": 728,
+        "y": 676,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pacific-military",
+      "name": "Pacific & Military Rd",
+      "x": 700,
+      "y": 780,
+      "lines": ["1", "STCL"],
+      "label": {
+        "x": 728,
+        "y": 780,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "roy-y",
+      "name": "Roy Y P&R",
+      "x": 700,
+      "y": 840,
+      "lines": ["1", "STCL"],
+      "label": {
+        "x": 728,
+        "y": 840,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "spanaway-tc",
+      "name": "Spanaway TC",
+      "x": 700,
+      "y": 900,
+      "lines": ["1", "STCL"],
+      "label": {
+        "x": 728,
+        "y": 900,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "72nd-st-tc",
+      "name": "72nd St TC",
+      "x": 880,
+      "y": 580,
+      "lines": ["202"],
+      "label": {
+        "x": 908,
+        "y": 580,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tacoma-dome",
+      "name": "Tacoma Dome Station",
+      "x": 860,
+      "y": 400,
+      "lines": ["STCL", "400"],
+      "label": {
+        "x": 870,
+        "y": 436,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "canyon-112th",
+      "name": "112th & Canyon Rd",
+      "x": 900,
+      "y": 700,
+      "lines": ["4"],
+      "label": {
+        "x": 900,
+        "y": 734,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "puyallup",
+      "name": "Puyallup Station",
+      "x": 1080,
+      "y": 540,
+      "lines": ["400"],
+      "label": {
+        "x": 1108,
+        "y": 540,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "south-hill-pr",
+      "name": "South Hill P&R",
+      "x": 1080,
+      "y": 620,
+      "lines": ["400"],
+      "label": {
+        "x": 1108,
+        "y": 620,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "south-hill-mall",
+      "name": "South Hill Mall TC",
+      "x": 1080,
+      "y": 700,
+      "lines": ["4", "400"],
+      "label": {
+        "x": 1080,
+        "y": 734,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pierce-college-puyallup",
+      "name": "Pierce College Puyallup",
+      "x": 1280,
+      "y": 700,
+      "lines": ["4"],
+      "label": {
+        "x": 1280,
+        "y": 734,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pt-fosdick",
+      "name": "Pt Fosdick & 45th",
+      "x": 240,
+      "y": 260,
+      "lines": ["100"],
+      "label": {
+        "x": 212,
+        "y": 260,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kimball-dr",
+      "name": "Kimball Dr P&R",
+      "x": 180,
+      "y": 200,
+      "lines": ["100"],
+      "label": {
+        "x": 208,
+        "y": 200,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "borgen-51st",
+      "name": "Borgen & 51st",
+      "x": 180,
+      "y": 130,
+      "lines": ["100"],
+      "label": {
+        "x": 208,
+        "y": 130,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "purdy",
+      "name": "Purdy P&R",
+      "x": 180,
+      "y": 60,
+      "lines": ["100"],
+      "label": {
+        "x": 208,
+        "y": 60,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": [
+      "tcc",
+      "sixth-puget-sound",
+      "pacific-14th",
+      "pacific-38th",
+      "pacific-72nd",
+      "pacific-112th",
+      "pacific-military",
+      "roy-y",
+      "spanaway-tc"
+    ],
+    "2": [
+      "commerce-st",
+      "s-19th-j",
+      "s-19th-stevens",
+      "tcc",
+      "bridgeport-40th",
+      "bridgeport-steilacoom",
+      "lakewood-tc"
+    ],
+    "3": [
+      "commerce-st",
+      "pacific-14th",
+      "tacoma-mall",
+      "s-tacoma-74th",
+      "s-tacoma-96th",
+      "sr-512",
+      "lakewood-tc"
+    ],
+    "4": [
+      "lakewood-tc",
+      "sr-512",
+      "pacific-112th",
+      "canyon-112th",
+      "south-hill-mall",
+      "pierce-college-puyallup"
+    ],
+    "STCL": [
+      "commerce-st",
+      "pacific-14th",
+      "tacoma-dome",
+      "pacific-38th",
+      "pacific-72nd",
+      "pacific-112th",
+      "pacific-military",
+      "roy-y",
+      "spanaway-tc"
+    ],
+    "100": ["tcc", "pt-fosdick", "kimball-dr", "borgen-51st", "purdy"],
+    "202": ["lakewood-tc", "s-tacoma-74th", "pacific-72nd", "72nd-st-tc"],
+    "400": [
+      "commerce-st",
+      "pacific-14th",
+      "tacoma-dome",
+      "puyallup",
+      "south-hill-pr",
+      "south-hill-mall"
+    ]
+  },
+  "stationAliases": {
+    "id:1777": "commerce-st",
+    "id:1779": "commerce-st",
+    "id:2202": "commerce-st",
+    "id:2203": "commerce-st",
+    "id:1616": "pacific-14th",
+    "id:1617": "pacific-14th",
+    "id:1384": "sixth-puget-sound",
+    "id:1385": "sixth-puget-sound",
+    "id:1275": "tcc",
+    "id:1841": "tcc",
+    "id:1847": "tcc",
+    "id:1848": "tcc",
+    "id:1851": "tcc",
+    "id:933": "s-19th-j",
+    "id:934": "s-19th-j",
+    "id:944": "s-19th-stevens",
+    "id:951": "s-19th-stevens",
+    "id:2102": "bridgeport-40th",
+    "id:2103": "bridgeport-40th",
+    "id:2110": "bridgeport-40th",
+    "id:1381": "bridgeport-steilacoom",
+    "id:2140": "bridgeport-steilacoom",
+    "id:146": "lakewood-tc",
+    "id:1836": "lakewood-tc",
+    "id:1837": "lakewood-tc",
+    "id:2395": "lakewood-tc",
+    "id:1856": "tacoma-mall",
+    "id:2394": "tacoma-mall",
+    "id:1070": "s-tacoma-74th",
+    "id:1114": "s-tacoma-74th",
+    "id:1115": "s-tacoma-74th",
+    "id:2003": "s-tacoma-74th",
+    "id:1080": "s-tacoma-96th",
+    "id:1081": "s-tacoma-96th",
+    "id:1257": "sr-512",
+    "id:1860": "sr-512",
+    "id:1861": "sr-512",
+    "id:1862": "sr-512",
+    "id:558": "pacific-38th",
+    "id:559": "pacific-38th",
+    "id:593": "pacific-72nd",
+    "id:594": "pacific-72nd",
+    "id:1932": "pacific-72nd",
+    "id:1936": "pacific-72nd",
+    "id:1937": "pacific-72nd",
+    "id:1505": "pacific-112th",
+    "id:1682": "pacific-112th",
+    "id:1677": "pacific-112th",
+    "id:1678": "pacific-112th",
+    "id:507": "pacific-military",
+    "id:508": "pacific-military",
+    "id:850": "roy-y",
+    "id:2458": "spanaway-tc",
+    "id:2459": "spanaway-tc",
+    "id:1825": "72nd-st-tc",
+    "id:1515": "tacoma-dome",
+    "id:1820": "tacoma-dome",
+    "id:1821": "tacoma-dome",
+    "id:1822": "tacoma-dome",
+    "id:2189": "canyon-112th",
+    "id:2195": "canyon-112th",
+    "id:1654": "puyallup",
+    "id:1658": "south-hill-pr",
+    "id:1785": "south-hill-pr",
+    "id:744": "south-hill-mall",
+    "id:1828": "south-hill-mall",
+    "id:1830": "south-hill-mall",
+    "id:2215": "pierce-college-puyallup",
+    "id:1359": "pt-fosdick",
+    "id:150": "pt-fosdick",
+    "id:126": "kimball-dr",
+    "id:742": "kimball-dr",
+    "id:1722": "borgen-51st",
+    "id:803": "purdy"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 600,
+      "y": 300,
+      "color": "#2F4F9E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 520,
+      "y": 420,
+      "color": "#2F4F9E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 500,
+      "y": 540,
+      "color": "#2F4F9E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 380,
+      "y": 700,
+      "color": "#2F4F9E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "STCL",
+      "num": "SCL",
+      "x": 780,
+      "y": 480,
+      "color": "#EF8B22",
+      "textColor": "#000000"
+    },
+    {
+      "line": "100",
+      "num": "100",
+      "x": 210,
+      "y": 230,
+      "color": "#5DA832",
+      "textColor": "#000000"
+    },
+    {
+      "line": "202",
+      "num": "202",
+      "x": 580,
+      "y": 580,
+      "color": "#5DA832",
+      "textColor": "#000000"
+    },
+    {
+      "line": "400",
+      "num": "400",
+      "x": 980,
+      "y": 400,
+      "color": "#2F7FD1",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1480,
+      "minY": 0,
+      "maxY": 960
+    },
+    "minZoom": 0.5,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -122.625373,
+    "refLonEast": -122.271706,
+    "refXWest": 180,
+    "refXEast": 1280,
+    "refLatNorth": 47.389867,
+    "refLatSouth": 47.068982,
+    "refYNorth": 60,
+    "refYSouth": 900
+  },
+  "stationIndex": [
+    {
+      "id": "72nd-st-tc",
+      "schematicId": "72nd-st-tc",
+      "name": "72nd St TC",
+      "lat": 47.192616,
+      "lon": -122.410986,
+      "lines": ["202"],
+      "platformIds": ["1825"],
+      "departureRouteIds": ["202"]
+    },
+    {
+      "id": "borgen-51st",
+      "schematicId": "borgen-51st",
+      "name": "Borgen & 51st",
+      "lat": 47.359751,
+      "lon": -122.606001,
+      "lines": ["100"],
+      "platformIds": ["1722"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "bridgeport-40th",
+      "schematicId": "bridgeport-40th",
+      "name": "Bridgeport & 40th",
+      "lat": 47.22029,
+      "lon": -122.537052,
+      "lines": ["2"],
+      "platformIds": ["2102", "2103", "2110"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "bridgeport-steilacoom",
+      "schematicId": "bridgeport-steilacoom",
+      "name": "Bridgeport & Steilacoom",
+      "lat": 47.177046,
+      "lon": -122.518011,
+      "lines": ["2"],
+      "platformIds": ["1381", "2140"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "canyon-112th",
+      "schematicId": "canyon-112th",
+      "name": "112th & Canyon Rd",
+      "lat": 47.154437,
+      "lon": -122.358991,
+      "lines": ["4"],
+      "platformIds": ["2189", "2195"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "commerce-st",
+      "schematicId": "commerce-st",
+      "name": "Commerce St Station",
+      "lat": 47.253717,
+      "lon": -122.439563,
+      "lines": ["2", "3", "400", "STCL"],
+      "platformIds": ["1777", "1779", "2202", "2203"],
+      "departureRouteIds": [
+        "11",
+        "16",
+        "2",
+        "3",
+        "400",
+        "41",
+        "42",
+        "45",
+        "48",
+        "500",
+        "501",
+        "57",
+        "STCL"
+      ]
+    },
+    {
+      "id": "kimball-dr",
+      "schematicId": "kimball-dr",
+      "name": "Kimball Dr P&R",
+      "lat": 47.318185,
+      "lon": -122.586735,
+      "lines": ["100"],
+      "platformIds": ["126", "742"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "lakewood-tc",
+      "schematicId": "lakewood-tc",
+      "name": "Lakewood TC",
+      "lat": 47.165187,
+      "lon": -122.512384,
+      "lines": ["2", "202", "3", "4"],
+      "platformIds": ["146", "1836", "1837", "2395"],
+      "departureRouteIds": ["2", "202", "3", "4"]
+    },
+    {
+      "id": "pacific-112th",
+      "schematicId": "pacific-112th",
+      "name": "Pacific & S 112th",
+      "lat": 47.155079,
+      "lon": -122.434362,
+      "lines": ["1", "4", "STCL"],
+      "platformIds": ["1505", "1677", "1678", "1682"],
+      "departureRouteIds": ["1", "4", "STCL"]
+    },
+    {
+      "id": "pacific-14th",
+      "schematicId": "pacific-14th",
+      "name": "Pacific & S 14th",
+      "lat": 47.250225,
+      "lon": -122.438019,
+      "lines": ["1", "3", "400", "STCL"],
+      "platformIds": ["1616", "1617"],
+      "departureRouteIds": ["1", "3", "400", "41", "42", "500", "501", "STCL"]
+    },
+    {
+      "id": "pacific-38th",
+      "schematicId": "pacific-38th",
+      "name": "Pacific & S 38th",
+      "lat": 47.22347,
+      "lon": -122.433961,
+      "lines": ["1", "STCL"],
+      "platformIds": ["558", "559"],
+      "departureRouteIds": ["1", "STCL"]
+    },
+    {
+      "id": "pacific-72nd",
+      "schematicId": "pacific-72nd",
+      "name": "Pacific & S 72nd",
+      "lat": 47.191914,
+      "lon": -122.434359,
+      "lines": ["1", "202", "STCL"],
+      "platformIds": ["1932", "1936", "1937", "593", "594"],
+      "departureRouteIds": ["1", "202", "STCL"]
+    },
+    {
+      "id": "pacific-military",
+      "schematicId": "pacific-military",
+      "name": "Pacific & Military Rd",
+      "lat": 47.119687,
+      "lon": -122.434797,
+      "lines": ["1", "STCL"],
+      "platformIds": ["507", "508"],
+      "departureRouteIds": ["1", "STCL"]
+    },
+    {
+      "id": "pierce-college-puyallup",
+      "schematicId": "pierce-college-puyallup",
+      "name": "Pierce College Puyallup",
+      "lat": 47.155686,
+      "lon": -122.271706,
+      "lines": ["4"],
+      "platformIds": ["2215"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "pt-fosdick",
+      "schematicId": "pt-fosdick",
+      "name": "Pt Fosdick & 45th",
+      "lat": 47.299584,
+      "lon": -122.579194,
+      "lines": ["100"],
+      "platformIds": ["1359", "150"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "purdy",
+      "schematicId": "purdy",
+      "name": "Purdy P&R",
+      "lat": 47.389867,
+      "lon": -122.625373,
+      "lines": ["100"],
+      "platformIds": ["803"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "puyallup",
+      "schematicId": "puyallup",
+      "name": "Puyallup Station",
+      "lat": 47.192724,
+      "lon": -122.295582,
+      "lines": ["400"],
+      "platformIds": ["1654"],
+      "departureRouteIds": ["400", "402"]
+    },
+    {
+      "id": "roy-y",
+      "schematicId": "roy-y",
+      "name": "Roy Y P&R",
+      "lat": 47.082568,
+      "lon": -122.434757,
+      "lines": ["1", "STCL"],
+      "platformIds": ["850"],
+      "departureRouteIds": ["1", "STCL"]
+    },
+    {
+      "id": "s-19th-j",
+      "schematicId": "s-19th-j",
+      "name": "S 19th & J",
+      "lat": 47.243958,
+      "lon": -122.448803,
+      "lines": ["2"],
+      "platformIds": ["933", "934"],
+      "departureRouteIds": ["2", "57"]
+    },
+    {
+      "id": "s-19th-stevens",
+      "schematicId": "s-19th-stevens",
+      "name": "S 19th & Stevens",
+      "lat": 47.242913,
+      "lon": -122.495564,
+      "lines": ["2"],
+      "platformIds": ["944", "951"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "s-tacoma-74th",
+      "schematicId": "s-tacoma-74th",
+      "name": "S Tacoma Way & 74th",
+      "lat": 47.188207,
+      "lon": -122.483623,
+      "lines": ["202", "3"],
+      "platformIds": ["1070", "1114", "1115", "2003"],
+      "departureRouteIds": ["202", "3"]
+    },
+    {
+      "id": "s-tacoma-96th",
+      "schematicId": "s-tacoma-96th",
+      "name": "S Tacoma Way & 96th",
+      "lat": 47.170818,
+      "lon": -122.483762,
+      "lines": ["3"],
+      "platformIds": ["1080", "1081"],
+      "departureRouteIds": ["3", "48"]
+    },
+    {
+      "id": "sixth-puget-sound",
+      "schematicId": "sixth-puget-sound",
+      "name": "6th & Puget Sound",
+      "lat": 47.255318,
+      "lon": -122.48198,
+      "lines": ["1"],
+      "platformIds": ["1384", "1385"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "south-hill-mall",
+      "schematicId": "south-hill-mall",
+      "name": "South Hill Mall TC",
+      "lat": 47.155393,
+      "lon": -122.299629,
+      "lines": ["4", "400"],
+      "platformIds": ["1828", "1830", "744"],
+      "departureRouteIds": ["4", "400"]
+    },
+    {
+      "id": "south-hill-pr",
+      "schematicId": "south-hill-pr",
+      "name": "South Hill P&R",
+      "lat": 47.161175,
+      "lon": -122.304133,
+      "lines": ["400"],
+      "platformIds": ["1658", "1785"],
+      "departureRouteIds": ["400"]
+    },
+    {
+      "id": "spanaway-tc",
+      "schematicId": "spanaway-tc",
+      "name": "Spanaway TC",
+      "lat": 47.069028,
+      "lon": -122.416627,
+      "lines": ["1", "STCL"],
+      "platformIds": ["2458", "2459"],
+      "departureRouteIds": ["1", "STCL"]
+    },
+    {
+      "id": "sr-512",
+      "schematicId": "sr-512",
+      "name": "SR 512 P&R",
+      "lat": 47.160852,
+      "lon": -122.483554,
+      "lines": ["3", "4"],
+      "platformIds": ["1257", "1860", "1861", "1862"],
+      "departureRouteIds": ["3", "4"]
+    },
+    {
+      "id": "tacoma-dome",
+      "schematicId": "tacoma-dome",
+      "name": "Tacoma Dome Station",
+      "lat": 47.240919,
+      "lon": -122.426177,
+      "lines": ["400", "STCL"],
+      "platformIds": ["1515", "1820", "1821", "1822"],
+      "departureRouteIds": ["400", "41", "500", "501", "STCL"]
+    },
+    {
+      "id": "tacoma-mall",
+      "schematicId": "tacoma-mall",
+      "name": "Tacoma Mall TC",
+      "lat": 47.21385,
+      "lon": -122.469527,
+      "lines": ["3"],
+      "platformIds": ["1856", "2394"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "tcc",
+      "schematicId": "tcc",
+      "name": "Tacoma Community College TC",
+      "lat": 47.243132,
+      "lon": -122.525611,
+      "lines": ["1", "100", "2"],
+      "platformIds": ["1275", "1841", "1847", "1848", "1851"],
+      "departureRouteIds": ["1", "100", "2"]
+    }
+  ]
+}
