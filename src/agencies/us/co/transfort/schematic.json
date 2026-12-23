@@ -1,0 +1,925 @@
+{
+  "viewBoxWidth": 1360,
+  "viewBoxHeight": 1000,
+  "lines": [
+    {
+      "id": "81",
+      "name": "Route 81",
+      "color": "#007FFF",
+      "points": [
+        {
+          "x": 600,
+          "y": 240
+        },
+        {
+          "x": 600,
+          "y": 60
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Route 5",
+      "color": "#FFBF00",
+      "points": [
+        {
+          "x": 600,
+          "y": 240
+        },
+        {
+          "x": 720,
+          "y": 240
+        },
+        {
+          "x": 840,
+          "y": 360
+        },
+        {
+          "x": 840,
+          "y": 640
+        },
+        {
+          "x": 760,
+          "y": 720
+        },
+        {
+          "x": 600,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "Route 16",
+      "color": "#7CB9E8",
+      "points": [
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 1120,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Route 3",
+      "color": "#72A0C1",
+      "points": [
+        {
+          "x": 460,
+          "y": 400
+        },
+        {
+          "x": 180,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2",
+      "color": "#00B5C9",
+      "points": [
+        {
+          "x": 1040,
+          "y": 520
+        },
+        {
+          "x": 300,
+          "y": 520
+        },
+        {
+          "x": 180,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Route 7",
+      "color": "#E32636",
+      "points": [
+        {
+          "x": 460,
+          "y": 400
+        },
+        {
+          "x": 520,
+          "y": 460
+        },
+        {
+          "x": 520,
+          "y": 580
+        },
+        {
+          "x": 580,
+          "y": 640
+        },
+        {
+          "x": 1040,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "name": "Route 19",
+      "color": "#A8BB19",
+      "points": [
+        {
+          "x": 460,
+          "y": 400
+        },
+        {
+          "x": 460,
+          "y": 840
+        },
+        {
+          "x": 520,
+          "y": 900
+        },
+        {
+          "x": 600,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "MAX",
+      "name": "MAX",
+      "color": "#3BB14A",
+      "points": [
+        {
+          "x": 600,
+          "y": 240
+        },
+        {
+          "x": 600,
+          "y": 900
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "poudre-valley",
+      "name": "Poudre Valley Mobile Home Park",
+      "x": 600,
+      "y": 60,
+      "lines": ["81"],
+      "label": {
+        "x": 624,
+        "y": 66,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "conifer-redwood",
+      "name": "Conifer & Redwood",
+      "x": 600,
+      "y": 150,
+      "lines": ["81"],
+      "label": {
+        "x": 624,
+        "y": 156,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "downtown-tc",
+      "name": "Downtown Transit Center",
+      "x": 600,
+      "y": 240,
+      "lines": ["MAX", "5", "81"],
+      "label": {
+        "x": 574,
+        "y": 230,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lincoln-lemay",
+      "name": "Lincoln & Lemay",
+      "x": 750,
+      "y": 270,
+      "lines": ["5"],
+      "label": {
+        "x": 774,
+        "y": 264,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mulberry-station",
+      "name": "Mulberry Station",
+      "x": 600,
+      "y": 320,
+      "lines": ["MAX"],
+      "label": {
+        "x": 576,
+        "y": 326,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "university-station",
+      "name": "University Station",
+      "x": 600,
+      "y": 400,
+      "lines": ["MAX"],
+      "label": {
+        "x": 624,
+        "y": 406,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "csu-tc",
+      "name": "CSU Transit Center",
+      "x": 460,
+      "y": 400,
+      "lines": ["3", "7", "19"],
+      "label": {
+        "x": 460,
+        "y": 366,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "elizabeth-taft-hill",
+      "name": "Elizabeth & Taft Hill",
+      "x": 300,
+      "y": 400,
+      "lines": ["3"],
+      "label": {
+        "x": 300,
+        "y": 370,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "equine-center",
+      "name": "Equine Center",
+      "x": 180,
+      "y": 400,
+      "lines": ["2", "3"],
+      "label": {
+        "x": 156,
+        "y": 406,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lemay-hospital",
+      "name": "Lemay & Poudre Valley Hospital",
+      "x": 840,
+      "y": 410,
+      "lines": ["5"],
+      "label": {
+        "x": 864,
+        "y": 416,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "prospect-taft-hill",
+      "name": "Prospect & Taft Hill",
+      "x": 300,
+      "y": 520,
+      "lines": ["2"],
+      "label": {
+        "x": 300,
+        "y": 492,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "shields-prospect",
+      "name": "Shields & Prospect",
+      "x": 460,
+      "y": 520,
+      "lines": ["2", "19"],
+      "label": {
+        "x": 436,
+        "y": 556,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "prospect-station",
+      "name": "Prospect Station",
+      "x": 600,
+      "y": 520,
+      "lines": ["MAX", "2"],
+      "label": {
+        "x": 624,
+        "y": 500,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "prospect-lemay",
+      "name": "Prospect & Lemay",
+      "x": 840,
+      "y": 520,
+      "lines": ["2", "5"],
+      "label": {
+        "x": 864,
+        "y": 500,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "midpoint",
+      "name": "Prospect Pkwy & Midpoint",
+      "x": 1040,
+      "y": 520,
+      "lines": ["2"],
+      "label": {
+        "x": 1040,
+        "y": 490,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "shields-drake",
+      "name": "Shields & Drake",
+      "x": 460,
+      "y": 640,
+      "lines": ["19"],
+      "label": {
+        "x": 436,
+        "y": 646,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "drake-station",
+      "name": "Drake Station",
+      "x": 600,
+      "y": 640,
+      "lines": ["MAX", "7"],
+      "label": {
+        "x": 624,
+        "y": 672,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "drake-lemay",
+      "name": "Drake & Lemay",
+      "x": 840,
+      "y": 640,
+      "lines": ["5", "7"],
+      "label": {
+        "x": 864,
+        "y": 672,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kansas-limon",
+      "name": "Kansas & Limon",
+      "x": 1040,
+      "y": 640,
+      "lines": ["7"],
+      "label": {
+        "x": 1040,
+        "y": 610,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "swallow-station",
+      "name": "Swallow Station",
+      "x": 600,
+      "y": 720,
+      "lines": ["MAX", "5"],
+      "label": {
+        "x": 576,
+        "y": 712,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "horsetooth-station",
+      "name": "Horsetooth Station",
+      "x": 600,
+      "y": 800,
+      "lines": ["MAX"],
+      "label": {
+        "x": 624,
+        "y": 806,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "shields-horsetooth",
+      "name": "Shields & Horsetooth",
+      "x": 460,
+      "y": 800,
+      "lines": ["19"],
+      "label": {
+        "x": 436,
+        "y": 806,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "south-tc",
+      "name": "South Transit Center",
+      "x": 600,
+      "y": 900,
+      "lines": ["MAX", "16", "19"],
+      "label": {
+        "x": 600,
+        "y": 938,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "harmony-lemay",
+      "name": "Harmony & Lemay",
+      "x": 840,
+      "y": 900,
+      "lines": ["16"],
+      "label": {
+        "x": 840,
+        "y": 938,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "harmony-timberline",
+      "name": "Harmony & Timberline",
+      "x": 970,
+      "y": 900,
+      "lines": ["16"],
+      "label": {
+        "x": 970,
+        "y": 870,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "harmony-tc",
+      "name": "Harmony Transfer Center",
+      "x": 1120,
+      "y": 900,
+      "lines": ["16"],
+      "label": {
+        "x": 1120,
+        "y": 938,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "MAX": [
+      "downtown-tc",
+      "mulberry-station",
+      "university-station",
+      "prospect-station",
+      "drake-station",
+      "swallow-station",
+      "horsetooth-station",
+      "south-tc"
+    ],
+    "2": [
+      "midpoint",
+      "prospect-lemay",
+      "prospect-station",
+      "shields-prospect",
+      "prospect-taft-hill",
+      "equine-center"
+    ],
+    "3": ["csu-tc", "elizabeth-taft-hill", "equine-center"],
+    "5": [
+      "downtown-tc",
+      "lincoln-lemay",
+      "lemay-hospital",
+      "prospect-lemay",
+      "drake-lemay",
+      "swallow-station"
+    ],
+    "7": ["csu-tc", "drake-station", "drake-lemay", "kansas-limon"],
+    "16": ["south-tc", "harmony-lemay", "harmony-timberline", "harmony-tc"],
+    "19": ["csu-tc", "shields-prospect", "shields-drake", "shields-horsetooth", "south-tc"],
+    "81": ["downtown-tc", "conifer-redwood", "poudre-valley"]
+  },
+  "stationAliases": {
+    "id:364": "poudre-valley",
+    "id:828": "conifer-redwood",
+    "id:358": "conifer-redwood",
+    "id:682": "downtown-tc",
+    "id:87": "lincoln-lemay",
+    "id:71": "lincoln-lemay",
+    "id:72": "lincoln-lemay",
+    "id:606": "mulberry-station",
+    "id:601": "mulberry-station",
+    "id:599": "university-station",
+    "id:683": "csu-tc",
+    "id:230": "elizabeth-taft-hill",
+    "id:903": "elizabeth-taft-hill",
+    "id:1029": "equine-center",
+    "id:266": "lemay-hospital",
+    "id:256": "lemay-hospital",
+    "id:203": "prospect-taft-hill",
+    "id:241": "prospect-taft-hill",
+    "id:193": "shields-prospect",
+    "id:222": "shields-prospect",
+    "id:245": "shields-prospect",
+    "id:185": "shields-prospect",
+    "id:598": "prospect-station",
+    "id:505": "prospect-station",
+    "id:1050": "prospect-station",
+    "id:174": "prospect-lemay",
+    "id:267": "prospect-lemay",
+    "id:255": "prospect-lemay",
+    "id:144": "midpoint",
+    "id:197": "shields-drake",
+    "id:182": "shields-drake",
+    "id:339": "shields-drake",
+    "id:596": "drake-station",
+    "id:344": "drake-station",
+    "id:324": "drake-station",
+    "id:270": "drake-lemay",
+    "id:252": "drake-lemay",
+    "id:570": "drake-lemay",
+    "id:575": "drake-lemay",
+    "id:565": "kansas-limon",
+    "id:612": "swallow-station",
+    "id:595": "swallow-station",
+    "id:594": "horsetooth-station",
+    "id:318": "horsetooth-station",
+    "id:201": "shields-horsetooth",
+    "id:179": "shields-horsetooth",
+    "id:280": "shields-horsetooth",
+    "id:684": "south-tc",
+    "id:130": "harmony-lemay",
+    "id:107": "harmony-lemay",
+    "id:126": "harmony-timberline",
+    "id:127": "harmony-timberline",
+    "id:824": "harmony-tc"
+  },
+  "badges": [
+    {
+      "line": "MAX",
+      "num": "MAX",
+      "x": 566,
+      "y": 580,
+      "color": "#3BB14A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 206,
+      "y": 470,
+      "color": "#00B5C9",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 380,
+      "y": 434,
+      "color": "#72A0C1",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 874,
+      "y": 580,
+      "color": "#FFBF00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 720,
+      "y": 674,
+      "color": "#E32636",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "16",
+      "num": "16",
+      "x": 720,
+      "y": 866,
+      "color": "#7CB9E8",
+      "textColor": "#000000"
+    },
+    {
+      "line": "19",
+      "num": "19",
+      "x": 426,
+      "y": 720,
+      "color": "#A8BB19",
+      "textColor": "#000000"
+    },
+    {
+      "line": "81",
+      "num": "81",
+      "x": 566,
+      "y": 100,
+      "color": "#007FFF",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1300,
+      "minY": 20,
+      "maxY": 970
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -105.079,
+    "refLonEast": -105.03,
+    "refXWest": 600,
+    "refXEast": 940,
+    "refLatNorth": 40.59,
+    "refLatSouth": 40.522,
+    "refYNorth": 240,
+    "refYSouth": 900
+  },
+  "stationIndex": [
+    {
+      "id": "conifer-redwood",
+      "schematicId": "conifer-redwood",
+      "name": "Conifer & Redwood",
+      "lat": 40.603207,
+      "lon": -105.068483,
+      "lines": ["81"],
+      "platformIds": ["358", "828"],
+      "departureRouteIds": ["81"]
+    },
+    {
+      "id": "683",
+      "schematicId": "csu-tc",
+      "name": "CSU Transit Center",
+      "lat": 40.575959,
+      "lon": -105.084873,
+      "lines": ["19", "3", "7"],
+      "platformIds": ["683"],
+      "departureRouteIds": ["19", "3", "31", "6", "7", "HORN"]
+    },
+    {
+      "id": "682",
+      "schematicId": "downtown-tc",
+      "name": "Downtown Transit Center",
+      "lat": 40.58992,
+      "lon": -105.0785,
+      "lines": ["5", "81", "MAX"],
+      "platformIds": ["682"],
+      "departureRouteIds": ["14", "18", "5", "8", "81", "9", "MAX"]
+    },
+    {
+      "id": "drake-lemay",
+      "schematicId": "drake-lemay",
+      "name": "Drake & Lemay",
+      "lat": 40.552941,
+      "lon": -105.05789,
+      "lines": ["5", "7"],
+      "platformIds": ["252", "270", "570", "575"],
+      "departureRouteIds": ["5", "7"]
+    },
+    {
+      "id": "drake-station",
+      "schematicId": "drake-station",
+      "name": "Drake Station",
+      "lat": 40.55268,
+      "lon": -105.07883,
+      "lines": ["7", "MAX"],
+      "platformIds": ["324", "344", "596"],
+      "departureRouteIds": ["7", "MAX"]
+    },
+    {
+      "id": "elizabeth-taft-hill",
+      "schematicId": "elizabeth-taft-hill",
+      "name": "Elizabeth & Taft Hill",
+      "lat": 40.574874,
+      "lon": -105.117626,
+      "lines": ["3"],
+      "platformIds": ["230", "903"],
+      "departureRouteIds": ["3", "GOLD"]
+    },
+    {
+      "id": "1029",
+      "schematicId": "equine-center",
+      "name": "Equine Center",
+      "lat": 40.57758,
+      "lon": -105.135206,
+      "lines": ["2", "3"],
+      "platformIds": ["1029"],
+      "departureRouteIds": ["2", "3", "FHS"]
+    },
+    {
+      "id": "harmony-lemay",
+      "schematicId": "harmony-lemay",
+      "name": "Harmony & Lemay",
+      "lat": 40.52348,
+      "lon": -105.06063,
+      "lines": ["16"],
+      "platformIds": ["107", "130"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "harmony-timberline",
+      "schematicId": "harmony-timberline",
+      "name": "Harmony & Timberline",
+      "lat": 40.523448,
+      "lon": -105.03667,
+      "lines": ["16"],
+      "platformIds": ["126", "127"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "824",
+      "schematicId": "harmony-tc",
+      "name": "Harmony Transfer Center",
+      "lat": 40.524206,
+      "lon": -104.996501,
+      "lines": ["16"],
+      "platformIds": ["824"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "horsetooth-station",
+      "schematicId": "horsetooth-station",
+      "name": "Horsetooth Station",
+      "lat": 40.53796,
+      "lon": -105.07859,
+      "lines": ["MAX"],
+      "platformIds": ["318", "594"],
+      "departureRouteIds": ["5", "MAX"]
+    },
+    {
+      "id": "565",
+      "schematicId": "kansas-limon",
+      "name": "Kansas & Limon",
+      "lat": 40.550935,
+      "lon": -105.033562,
+      "lines": ["7"],
+      "platformIds": ["565"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "lemay-hospital",
+      "schematicId": "lemay-hospital",
+      "name": "Lemay & Poudre Valley Hospital",
+      "lat": 40.571627,
+      "lon": -105.057786,
+      "lines": ["5"],
+      "platformIds": ["256", "266"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "lincoln-lemay",
+      "schematicId": "lincoln-lemay",
+      "name": "Lincoln & Lemay",
+      "lat": 40.588659,
+      "lon": -105.059498,
+      "lines": ["5"],
+      "platformIds": ["71", "72", "87"],
+      "departureRouteIds": ["14", "5"]
+    },
+    {
+      "id": "mulberry-station",
+      "schematicId": "mulberry-station",
+      "name": "Mulberry Station",
+      "lat": 40.581814,
+      "lon": -105.07881,
+      "lines": ["MAX"],
+      "platformIds": ["601", "606"],
+      "departureRouteIds": ["MAX"]
+    },
+    {
+      "id": "364",
+      "schematicId": "poudre-valley",
+      "name": "Poudre Valley Mobile Home Park",
+      "lat": 40.615324,
+      "lon": -105.07698,
+      "lines": ["81"],
+      "platformIds": ["364"],
+      "departureRouteIds": ["81"]
+    },
+    {
+      "id": "prospect-lemay",
+      "schematicId": "prospect-lemay",
+      "name": "Prospect & Lemay",
+      "lat": 40.566955,
+      "lon": -105.057077,
+      "lines": ["2", "5"],
+      "platformIds": ["174", "255", "267"],
+      "departureRouteIds": ["18", "2", "5"]
+    },
+    {
+      "id": "prospect-taft-hill",
+      "schematicId": "prospect-taft-hill",
+      "name": "Prospect & Taft Hill",
+      "lat": 40.56759,
+      "lon": -105.11566,
+      "lines": ["2"],
+      "platformIds": ["203", "241"],
+      "departureRouteIds": ["2", "GOLD"]
+    },
+    {
+      "id": "144",
+      "schematicId": "midpoint",
+      "name": "Prospect Pkwy & Midpoint",
+      "lat": 40.56581,
+      "lon": -105.03351,
+      "lines": ["2"],
+      "platformIds": ["144"],
+      "departureRouteIds": ["18", "2"]
+    },
+    {
+      "id": "prospect-station",
+      "schematicId": "prospect-station",
+      "name": "Prospect Station",
+      "lat": 40.56722,
+      "lon": -105.07837,
+      "lines": ["2", "MAX"],
+      "platformIds": ["1050", "505", "598"],
+      "departureRouteIds": ["2", "GOLD", "MAX"]
+    },
+    {
+      "id": "shields-drake",
+      "schematicId": "shields-drake",
+      "name": "Shields & Drake",
+      "lat": 40.55323,
+      "lon": -105.09598,
+      "lines": ["19"],
+      "platformIds": ["182", "197", "339"],
+      "departureRouteIds": ["19", "6", "7"]
+    },
+    {
+      "id": "shields-horsetooth",
+      "schematicId": "shields-horsetooth",
+      "name": "Shields & Horsetooth",
+      "lat": 40.538821,
+      "lon": -105.096026,
+      "lines": ["19"],
+      "platformIds": ["179", "201", "280"],
+      "departureRouteIds": ["19", "6"]
+    },
+    {
+      "id": "shields-prospect",
+      "schematicId": "shields-prospect",
+      "name": "Shields & Prospect",
+      "lat": 40.564433,
+      "lon": -105.095873,
+      "lines": ["19", "2"],
+      "platformIds": ["185", "193", "222", "245"],
+      "departureRouteIds": ["19", "2", "7", "GOLD"]
+    },
+    {
+      "id": "684",
+      "schematicId": "south-tc",
+      "name": "South Transit Center",
+      "lat": 40.518707,
+      "lon": -105.08023,
+      "lines": ["16", "19", "MAX"],
+      "platformIds": ["684"],
+      "departureRouteIds": ["16", "19", "FLEX", "MAX"]
+    },
+    {
+      "id": "swallow-station",
+      "schematicId": "swallow-station",
+      "name": "Swallow Station",
+      "lat": 40.544552,
+      "lon": -105.079816,
+      "lines": ["5", "MAX"],
+      "platformIds": ["595", "612"],
+      "departureRouteIds": ["5", "6", "MAX"]
+    },
+    {
+      "id": "599",
+      "schematicId": "university-station",
+      "name": "University Station",
+      "lat": 40.572966,
+      "lon": -105.078755,
+      "lines": ["MAX"],
+      "platformIds": ["599"],
+      "departureRouteIds": ["MAX"]
+    }
+  ]
+}
