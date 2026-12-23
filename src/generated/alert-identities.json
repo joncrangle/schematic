@@ -2956,6 +2956,14 @@
       },
       "tripBuckets": 1
     },
+    "pottstown-area-rapid-transit": {
+      "sourceHash": "d849fcf483d82ad4e6c78aa25d2525b8659106e72aa45c2a9c5296fcb2836857",
+      "generation": "742f042723870570e34da9337b0217db72b4a2e9c2bc659b70827569cbdfd9d5",
+      "scope": {
+        "hash": "ac8830e6520cd811f9c3a9ac878f2d14473fc47d831dce3868cd701d6525146b",
+        "bytes": 815
+      }
+    },
     "powell-river": {
       "sourceHash": "9caa9f6ad67a28349d3500952c66d881481f2215f2aa3377ab11ec395117eb0a",
       "generation": "3c71bc23543f5bf3db80926be8a14fc70dc0b400b5c04c725882a4c1372d94c6",
