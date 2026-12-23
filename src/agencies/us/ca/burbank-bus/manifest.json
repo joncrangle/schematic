@@ -1,0 +1,227 @@
+{
+  "id": "burbank-bus",
+  "name": "Burbank Bus",
+  "shortName": "Burbank Bus",
+  "serviceArea": "Burbank, California",
+  "brandColor": "#FF6905",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 34.165,
+      "maxLat": 34.2,
+      "minLon": -118.365,
+      "maxLon": -118.305
+    },
+    {
+      "minLat": 34.135,
+      "maxLat": 34.17,
+      "minLon": -118.38,
+      "maxLon": -118.32
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Downtown Burbank Metrolink Station",
+      "lat": 34.178006,
+      "lon": -118.311963
+    },
+    {
+      "name": "NoHo Station",
+      "lat": 34.168905,
+      "lon": -118.375298
+    },
+    {
+      "name": "Hollywood Burbank Airport RITC",
+      "lat": 34.19349,
+      "lon": -118.351302
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Burbank, BurbankBus; GTFS published by GMV Syncromatics",
+    "url": "https://www.burbankca.gov/burbankbus",
+    "license": "Published at rideburbankbus.com without a key or terms gate. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["3163", "3162"],
+  "routeShortNames": {
+    "3162": "Pink",
+    "3163": "Orange"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Burbank Bus GTFS",
+        "url": "https://rideburbankbus.com/gtfs",
+        "cacheFileName": "burbank-bus-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#FF6905",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://rideburbankbus.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://rideburbankbus.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://rideburbankbus.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "lineIds": ["Orange", "Pink"],
+    "routeLineMap": {
+      "3163": "Orange",
+      "3162": "Pink"
+    },
+    "rules": [
+      {
+        "priority": 195,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:system[- ]?wide|service|transit|burbank ?bus|buses|christmas|thanksgiving|new year|holiday|memorial day|independence day|labor day)\\b.*\\bclosed\\b",
+            "\\bclosed\\b.*\\b(?:christmas|thanksgiving|new year|holiday|memorial day|independence day|labor day)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 58,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": ["\\bclos(?:ed|ures?|ing)\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won\u2019t run",
+            "won\u2019t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}
