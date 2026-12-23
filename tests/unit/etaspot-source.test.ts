@@ -211,7 +211,7 @@ it("adds a hub's next departures to the export's, listing each bus once", async 
       ...{ entityId: tripId, tripId, vehicleId, routeId: "R5", stopId, stopSequence: 3 },
       arrivalTimeSec: time / 1000,
     });
-  const readHub = async (...rows: ReturnType<typeof row>[]) => {
+  const readRows = async (...rows: ReturnType<typeof row>[]) => {
     const source = createGenericStationsSource({
       ...{ agencyId: "sample", now: () => now, routeType: "bus" },
       ...{ getScheduledStopTimes, getTripsByBlockStart },
@@ -260,8 +260,10 @@ it("adds a hub's next departures to the export's, listing each bus once", async 
     });
     const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
     expect(card.arrivalsStale).toBeFalsy();
-    return card.arrivals.flatMap(({ times }) => times).sort();
+    return card.arrivals;
   };
+  const readHub = async (...rows: Parameters<typeof readRows>) =>
+    (await readRows(...rows)).flatMap(({ times }) => times).sort();
   const departures = [at("12T00:05"), at("12T00:40")];
   const ending = { minutes: 38, time: "12:36AM", schedule: "12:32AM", blockID: 4 };
   const stuck = row(8, "stuck", { minutes: 30 });
@@ -270,4 +272,8 @@ it("adds a hub's next departures to the export's, listing each bus once", async 
   const start = { minutes: 42, time: "12:40AM", schedule: "12:40AM", scheduleNumber: "00:40-A" };
   expect(await readHub(row(9, "ending", { ...start, blockID: 4 }))).toEqual(departures);
   expect(await readHub(row(9, "ending", { ...start, blockID: 5 }))).toEqual([at("12T00:05")]);
+  // With no next trip to name, the row says the bus goes no further than this hub.
+  expect(await readRows(row(9, "ending", { ...ending, blockID: 0 }))).toContainEqual(
+    expect.objectContaining({ label: "→ Hub", times: [at("12T00:36")] }),
+  );
 });

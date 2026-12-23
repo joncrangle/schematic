@@ -31,6 +31,7 @@ export {
   oppositeDirectionLabel,
 } from "./compass";
 export {
+  bareDirection,
   destinationName,
   parseHeadsign,
   scheduledHeadsignDestination,
@@ -47,6 +48,7 @@ export {
   getRouteDirectionsForRoute,
   enrichRouteDirections,
   getRouteDirections,
+  inferDestination,
   inferRouteHeadsign,
   isNorthSouthDirectionIdsInverted,
   resolveDirectionAxis,

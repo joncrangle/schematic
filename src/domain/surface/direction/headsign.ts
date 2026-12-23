@@ -99,7 +99,9 @@ export function destinationName(text: string): string {
   return text.trim().replace(LEADING_PREPOSITION, "");
 }
 
-const BARE_DIRECTION = /^(?:north|south|east|west|nord|sud|est|ouest)(?:bound)?$/i;
+/** A sign that is only a direction, after at most a route number, as in "Rt 4 Inbound". */
+const BARE_DIRECTION =
+  /^(?:(?:(?:route|rte?)\.?\s*)?\d+[a-z]?(?:\s*[-\u2013\u2014:]\s*|\s+))?((?:north|south|east|west|nord|sud|est|ouest)(?:bound)?|(?:in|out)bound|(?:anti|counter)?[ -]?clockwise)$/i;
 const NOT_IN_SERVICE = /^(?:fin de service|hors service|not in service|out of service)$/i;
 
 const FRENCH_COMPASS: Readonly<Record<string, string>> = {
@@ -108,6 +110,15 @@ const FRENCH_COMPASS: Readonly<Record<string, string>> = {
   est: "east",
   ouest: "west",
 };
+
+/** The direction a sign states when it names no place, as in "Outbound" or "Clockwise", else "". */
+export function bareDirection(sign: string): string {
+  const word = BARE_DIRECTION.exec(sign.trim())?.[1]?.toLowerCase();
+  if (!word) return "";
+  return (
+    directionLabelFor(FRENCH_COMPASS[word] ?? word) || `${word[0]!.toUpperCase()}${word.slice(1)}`
+  );
+}
 
 /** "Route 2/4", "Route D" or "RTE 70A": a designator only, so "Route Mall" stays a place. */
 const ROUTE_NUMBER =
@@ -185,14 +196,14 @@ export function withoutRouteNumber(headsign: string, route: string | undefined):
   return rest!;
 }
 
-/** The compass label of a static headsign that states only a direction, else "". */
+/** The direction of a static headsign that states only a direction, else "". */
 export function scheduledHeadsignDirection(
   headsign: string | undefined,
   routeId: string | undefined,
   routeShortName?: string,
 ): string {
-  const word = withoutRoutePrefix(headsign, routeId, routeShortName).toLowerCase();
-  return directionLabelFor(FRENCH_COMPASS[word] ?? word);
+  const word = withoutRoutePrefix(headsign, routeId, routeShortName);
+  return bareDirection(word) || directionLabelFor(word);
 }
 
 function withoutRoutePrefix(

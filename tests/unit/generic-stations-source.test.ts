@@ -183,6 +183,13 @@ it.each([
     true,
   ],
   ["has no known pattern", {}, "→ Fictional Hub", undefined],
+  [
+    "is signed only by direction",
+    { stopId: "far", headsign: "Outbound" },
+    "→ Fictional Crossing",
+    undefined,
+  ],
+  ["is signed only by direction and ends here", { headsign: "Outbound" }, "Outbound", undefined],
 ] satisfies [string, Partial<TripTerminal>, string, true | undefined][])(
   "labels a hub departure whose trip %s",
   async (_name, facts, label, isLoop) => {
@@ -214,6 +221,7 @@ it.each([
       routeType: "bus",
       getTripTerminals: () =>
         Effect.succeed(new Map([["trip", { stopId: "hub-a", stopSequence: 12, ...facts }]])),
+      getStopNames: () => Effect.succeed(new Map([["far", "Fictional Crossing"]])),
     });
 
     const [result] = await Effect.runPromise(source.fetchByIds({ stationIds: [station.id] }));
