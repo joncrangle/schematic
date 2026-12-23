@@ -972,6 +972,9 @@ calendar day in `dateField`, given as `yyyy-MM-dd` with or without a midnight cl
 A board that publishes no date leaves `dateField` out; the clock is then placed like
 `local-time`, so use it only for a current departure board.
 
+`timeFormat: "epoch-seconds"` reads numeric Unix times in seconds. A row with no time fails the
+read, so name the time field in `realtimePresenceField` when timetable rows omit it.
+
 Some WordPress boards answer only with a token that their public page asks for first, without
 signing in. Declare it in `pageToken` as `{ url, field, headerName }`, where `url` is a JSON
 document on the feed's own origin. Core keeps the token in memory for an hour, asks for a new
