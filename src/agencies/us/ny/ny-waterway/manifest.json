@@ -1,0 +1,457 @@
+{
+  "id": "ny-waterway",
+  "name": "NY Waterway",
+  "shortName": "NY Waterway",
+  "serviceArea": "New York and New Jersey",
+  "brandColor": "#1D5FAC",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ny"
+  },
+  "bounds": [
+    {
+      "minLat": 40.431838,
+      "maxLat": 40.435038,
+      "minLon": -74.080773,
+      "maxLon": -74.076973
+    },
+    {
+      "minLat": 40.713429,
+      "maxLat": 40.716629,
+      "minLon": -74.019675,
+      "maxLon": -74.015875
+    },
+    {
+      "minLat": 40.826334,
+      "maxLat": 40.829534,
+      "minLon": -73.971622,
+      "maxLon": -73.967822
+    },
+    {
+      "minLat": 41.191203,
+      "maxLat": 41.194403,
+      "minLon": -73.959889,
+      "maxLon": -73.956089
+    },
+    {
+      "minLat": 40.750962,
+      "maxLat": 40.754162,
+      "minLon": -74.023775,
+      "maxLon": -74.019975
+    },
+    {
+      "minLat": 40.733927,
+      "maxLat": 40.736327,
+      "minLon": -74.028092,
+      "maxLon": -74.024892
+    },
+    {
+      "minLat": 40.774797,
+      "maxLat": 40.777997,
+      "minLon": -74.011943,
+      "maxLon": -74.008143
+    },
+    {
+      "minLat": 40.709677,
+      "maxLat": 40.712877,
+      "minLon": -74.045338,
+      "maxLon": -74.041538
+    },
+    {
+      "minLat": 40.757116,
+      "maxLat": 40.760316,
+      "minLon": -74.02456,
+      "maxLon": -74.02076
+    },
+    {
+      "minLat": 40.758995,
+      "maxLat": 40.762195,
+      "minLon": -74.005762,
+      "maxLon": -74.001962
+    },
+    {
+      "minLat": 41.155438,
+      "maxLat": 41.158638,
+      "minLon": -73.872915,
+      "maxLon": -73.869915
+    },
+    {
+      "minLat": 40.712236,
+      "maxLat": 40.715436,
+      "minLon": -74.034289,
+      "maxLon": -74.030489
+    },
+    {
+      "minLat": 40.701561,
+      "maxLat": 40.704761,
+      "minLon": -74.008044,
+      "maxLon": -74.004244
+    },
+    {
+      "minLat": 40.6857,
+      "maxLat": 40.6889,
+      "minLon": -74.077124,
+      "maxLon": -74.073324
+    },
+    {
+      "minLat": 40.488083,
+      "maxLat": 40.491283,
+      "minLon": -74.276382,
+      "maxLon": -74.272582
+    }
+  ],
+  "focus": {
+    "lat": 40.74,
+    "lon": -74.02
+  },
+  "cityPresets": [
+    {
+      "name": "Midtown / W. 39th St.",
+      "lat": 40.760595,
+      "lon": -74.003862
+    },
+    {
+      "name": "Brookfield Place",
+      "lat": 40.715029,
+      "lon": -74.017775
+    },
+    {
+      "name": "Hoboken Terminal",
+      "lat": 40.735127,
+      "lon": -74.026492
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "11",
+    "12",
+    "15",
+    "16",
+    "18",
+    "19",
+    "21",
+    "23",
+    "32",
+    "45",
+    "50",
+    "60",
+    "69",
+    "1623"
+  ],
+  "modes": ["ferry"],
+  "stationService": {
+    "routeType": "ferry"
+  },
+  "routeInterpretation": {
+    "routeTypeRules": [
+      {
+        "routeType": "ferry",
+        "routeIds": [
+          "11",
+          "12",
+          "15",
+          "16",
+          "18",
+          "19",
+          "21",
+          "23",
+          "32",
+          "45",
+          "50",
+          "60",
+          "69",
+          "1623"
+        ]
+      }
+    ]
+  },
+  "attribution": {
+    "name": "NY Waterway and Connexionz",
+    "url": "https://www.nywaterway.com/",
+    "license": "Published by NY Waterway and delivered through Connexionz. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "NY Waterway GTFS",
+        "url": "https://nywaterway.connexionz.net/rtt/public/resource/gtfs.zip",
+        "cacheFileName": "ny-waterway-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1D5FAC",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://nywaterway.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/vehicleposition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://nywaterway.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "connexionz_boards",
+        "format": "json",
+        "url": "https://nywaterway.connexionz.net/rtt/public/api/transit",
+        "projectTag": 1,
+        "timeZone": "America/New_York",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "url": "https://nywaterway.connexionz.net/rtt/public/api/transit/ServiceAlert",
+      "parser": "connexionz-service-alerts",
+      "projectTag": 1,
+      "language": "en",
+      "pollIntervalSeconds": 180
+    },
+    {
+      "type": "gtfs-rt",
+      "url": "https://nywaterway.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/alert",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://nywaterway.connexionz.net/rtt/public/ServiceCalendar.aspx",
+      "parser": "connexionz-service-calendar",
+      "routeNames": {
+        "11": ["11"],
+        "12": ["12"],
+        "15": ["15"],
+        "16": ["16"],
+        "18": ["18"],
+        "19": ["19"],
+        "21": ["21"],
+        "23": ["23"],
+        "32": ["32"],
+        "45": ["45"],
+        "50": ["50"],
+        "60": ["60"],
+        "69": ["69"],
+        "1623": ["1623"]
+      },
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 300
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.nywaterway.com/AdvisoriesAlerts.aspx",
+      "format": "html",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900,
+      "noticeBlocks": {
+        "block": ".entry"
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": [
+      "11",
+      "12",
+      "15",
+      "16",
+      "18",
+      "19",
+      "21",
+      "23",
+      "32",
+      "45",
+      "50",
+      "60",
+      "69",
+      "1623"
+    ],
+    "routeNames": {
+      "32": ["Port Liberte Ferry"],
+      "50": ["Haverstraw - Ossining"],
+      "45": ["Liberty Harbor & Paulus Hook - Pier 11"]
+    },
+    "rules": [
+      {
+        "priority": 605,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\bservice will end (january|february|march|april|may|june|july|august|september|october|november|december) \\d{1,2}, \\d{4}\\b"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 505,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "plainImpact": "harmless"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 505,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "plainImpact": "delay"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 505,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "plainImpact": "detour"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\bno (ferry )?service\\b(?!\\s+(to|at|from)\\b)",
+            "\\bsuspen(d|ded|ds|sion)\\b",
+            "\\bcancel(s|led|ed|lations?)?\\b",
+            "\\bout of service\\b",
+            "\\bnot (be )?(operating|running|in service)\\b",
+            "\\b(will not|won['’]?t|does not|doesn['’]?t) (operate|run)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 510,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "textPatterns": ["^(saturday|sunday|weekend|holiday|modified)( schedule| service)? \\("]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "excludeEffects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 400,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(delay(s|ed)?|closed|closures?|relocat\\w*|reduced|weather|mechanical)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 300,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "effects": ["REDUCED_SERVICE", "SIGNIFICANT_DELAYS", "MODIFIED_SERVICE"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
