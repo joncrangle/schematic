@@ -1,0 +1,255 @@
+{
+  "id": "roseville-transit",
+  "name": "Roseville Transit",
+  "serviceArea": "Roseville",
+  "shortName": "Roseville",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 38.7,
+      "maxLat": 38.81,
+      "minLon": -121.38,
+      "maxLon": -121.21
+    },
+    {
+      "minLat": 38.64,
+      "maxLat": 38.65,
+      "minLon": -121.39,
+      "maxLon": -121.38
+    },
+    {
+      "minLat": 38.855,
+      "maxLat": 38.865,
+      "minLon": -121.31,
+      "maxLon": -121.3
+    },
+    {
+      "minLat": 38.57,
+      "maxLat": 38.6,
+      "minLon": -121.51,
+      "maxLon": -121.48
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Roseville (Roseville Transit), data via TripShot",
+    "url": "https://www.roseville.ca.gov/public_works/transit/index.php",
+    "license": "No licence or reuse terms were found for these keyless feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Roseville Transit GTFS (TripShot)",
+        "url": "https://cityofroseville.tripshot.com/v1/gtfs.zip",
+        "cacheFileName": "roseville-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00558C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://cityofroseville.tripshot.com/v1/gtfs/realtime/vehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "tripDirectionSource": "static"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://cityofroseville.tripshot.com/v1/gtfs/realtime/tripUpdate",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "tripDirectionSource": "static",
+        "scheduleOnlyPredictions": "drop"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "tripshot-rider-notices",
+      "url": "https://cityofroseville.tripshot.com/u/riderNotices",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "L",
+      "M",
+      "R",
+      "S",
+      "Rapid Link",
+      "Commuter AM 1",
+      "Commuter AM 2",
+      "Commuter AM 3",
+      "Commuter AM 4",
+      "Commuter AM 5",
+      "Commuter AM 6",
+      "Commuter AM 7",
+      "Commuter AM 8",
+      "Commuter AM 9",
+      "Commuter AM 10",
+      "Commuter AM 11",
+      "Commuter PM 1",
+      "Commuter PM 2",
+      "Commuter PM 3",
+      "Commuter PM 4",
+      "Commuter PM 5",
+      "Commuter PM 6",
+      "Commuter PM 7",
+      "Commuter PM 8",
+      "Commuter PM 9",
+      "Commuter PM 10",
+      "Commuter PM 11"
+    ],
+    "routeLineMap": {
+      "Local Route A": "A",
+      "Local Route B": "B",
+      "Local Route C": "C",
+      "Local Route D": "D",
+      "Local Route E": "E",
+      "Local Route F": "F",
+      "Local Route L": "L",
+      "Local Route M": "M",
+      "Local Route R": "R",
+      "Local Route S": "S",
+      "Rapid Link": "Rapid Link",
+      "Commuter Am 1": "Commuter AM 1",
+      "Commuter AM 2": "Commuter AM 2",
+      "Commuter AM 3": "Commuter AM 3",
+      "Commuter AM 4": "Commuter AM 4",
+      "Commuter AM 5": "Commuter AM 5",
+      "Commuter AM 6": "Commuter AM 6",
+      "Commuter AM 7": "Commuter AM 7",
+      "Commuter AM 8": "Commuter AM 8",
+      "Commuter AM 9": "Commuter AM 9",
+      "Commuter AM 10": "Commuter AM 10",
+      "Commuter AM 11": "Commuter AM 11",
+      "Commuter PM 1": "Commuter PM 1",
+      "Commuter PM 2": "Commuter PM 2",
+      "Commuter PM 3": "Commuter PM 3",
+      "Commuter PM 4": "Commuter PM 4",
+      "Commuter PM 5": "Commuter PM 5",
+      "Commuter PM 6": "Commuter PM 6",
+      "Commuter PM 7": "Commuter PM 7",
+      "Commuter PM 8": "Commuter PM 8",
+      "Commuter PM 9": "Commuter PM 9",
+      "Commuter PM 10": "Commuter PM 10",
+      "Commuter PM 11": "Commuter PM 11"
+    },
+    "rules": [
+      {
+        "priority": 100,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\bno (bus |shuttle )?service\\b",
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\b(cancell?ed|cancellations?)\\b",
+            "\\bnot (be )?(operating|running|in service)\\b",
+            "\\b(will not|won['’]t) (be )?(operat|run|in service)(?![a-z]* (via|on [A-Z]))"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "textIncludes": ["detour"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 20,
+        "match": {
+          "textIncludes": ["Receive push notifications about your trip"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "routeShortNames": {
+    "Commuter PM 10": "PM 10",
+    "Commuter AM 4": "AM 4",
+    "Commuter PM 8": "PM 8",
+    "Commuter PM 9": "PM 9",
+    "Commuter PM 7": "PM 7",
+    "Commuter PM 6": "PM 6",
+    "Commuter PM 5": "PM 5",
+    "Commuter PM 4": "PM 4",
+    "Commuter PM 2": "PM 2",
+    "Commuter AM 5": "AM 5",
+    "Commuter AM 6": "AM 6",
+    "Commuter PM 3": "PM 3",
+    "Commuter AM 2": "AM 2",
+    "Commuter AM 3": "AM 3",
+    "Commuter AM 11": "AM 11",
+    "Commuter AM 10": "AM 10",
+    "Commuter AM 1": "AM 1",
+    "Commuter AM 7": "AM 7",
+    "Commuter AM 8": "AM 8",
+    "Commuter AM 9": "AM 9",
+    "Commuter PM 1": "PM 1",
+    "Commuter PM 11": "PM 11",
+    "Rapid Link": "Rapid Link"
+  },
+  "popularSurfaceRoutes": [
+    "Local Route A",
+    "Local Route B",
+    "Local Route C",
+    "Local Route D",
+    "Local Route L",
+    "Local Route M",
+    "Local Route R",
+    "Rapid Link"
+  ],
+  "cityPresets": [
+    {
+      "name": "Civic Center",
+      "lat": 38.74896,
+      "lon": -121.2841
+    }
+  ]
+}
