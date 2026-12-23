@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { decodeMappedStationDepartures } from "~/infrastructure/realtime/mappedStationDepartures";
+import {
+  decodeMappedStationDepartures,
+  fetchMappedStationDepartures,
+} from "~/infrastructure/realtime/mappedStationDepartures";
 import type { StationDeparturesResponseMapping } from "~/agencies/types";
 
 const now = Date.parse("2026-01-10T12:00:00Z");
@@ -75,5 +78,68 @@ describe("network station countdowns", () => {
     expect(() =>
       decodeMappedStationDepartures({ stations: [] }, "platformA", mapping, undefined, now),
     ).toThrow();
+  });
+});
+
+describe("a board that needs its public page's token", () => {
+  const row = { day: "2026-01-10T00:00:00", at: "12:05 pm", train: "P1", live: true };
+  /** Answers only to the newest token, as the page's own server does. */
+  const board = () => {
+    const seen = { token: 0, reads: 0 };
+    const fetcher = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      if (String(input).endsWith("/token")) {
+        seen.token += 1;
+        return Response.json({ value: `t${seen.token}` });
+      }
+      seen.reads += 1;
+      return new Headers(init?.headers).get("X-Page") === `t${seen.token}`
+        ? Response.json([{ code: "CENTRAL", groups: [{ bound: "outward", calls: [row] }] }])
+        : Response.json({ code: "rest_forbidden" }, { status: 401 });
+    }) as typeof fetch;
+    return { seen, fetcher };
+  };
+  const read = (fetcher: typeof fetch, at: number) =>
+    fetchMappedStationDepartures(
+      { agencyId: "sample", fetch: fetcher, now: () => at },
+      {
+        kind: "station_departures",
+        format: "json",
+        url: "https://board.test/feed",
+        pageToken: { url: "https://board.test/token", field: "value", headerName: "X-Page" },
+        responseMapping: {
+          networkStations: { ...mapping.networkStations!, path: "$" },
+          routesPath: "$",
+          routeIdField: "bound",
+          routeAliases: { outward: "R" },
+          departuresField: "calls",
+          timeField: "at",
+          dateField: "day",
+          timeFormat: "clock-12h",
+          timeZone: "America/New_York",
+          directionField: "bound",
+          directionAliases: { outward: 0 },
+          tripIdField: "train",
+          realtimeField: "live",
+        },
+      },
+      "platformA",
+    );
+
+  it("keeps the token between reads and asks again once it stops working", async () => {
+    const { seen, fetcher } = board();
+    expect(await read(fetcher, now)).toMatchObject([
+      {
+        routeId: "R",
+        tripId: "P1",
+        isRealtime: true,
+        predictedTime: now + 5 * 3_600_000 + 300_000,
+      },
+    ]);
+    await read(fetcher, now + 60_000);
+    expect(seen).toEqual({ token: 1, reads: 2 });
+
+    seen.token += 1;
+    expect(await read(fetcher, now + 120_000)).toHaveLength(1);
+    expect(seen).toEqual({ token: 3, reads: 4 });
   });
 });

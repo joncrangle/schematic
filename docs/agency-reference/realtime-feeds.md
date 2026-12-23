@@ -967,6 +967,15 @@ calendar day in the operator's zone. Use this only for a current departure
 board, not a day-long timetable. Numeric `1` and `0` flags are accepted beside
 booleans. A route-level `terminalField` excludes arrival-only boards.
 
+`responseMapping.timeFormat: "clock-12h"` reads times such as "1:05 pm" in `timeZone` on the
+calendar day in `dateField`, given as `yyyy-MM-dd` with or without a midnight clock.
+
+Some WordPress boards answer only with a token that their public page asks for first, without
+signing in. Declare it in `pageToken` as `{ url, field, headerName }`, where `url` is a JSON
+document on the feed's own origin. Core keeps the token in memory for an hour, asks for a new
+one once when a read with a kept token fails, and never logs it. Don't use it for a token that
+needs a sign-in, a form or a bot challenge.
+
 ## Zenbus publicapp
 
 `zenbus` reads the publicapp protobuf poll, rather than treating it as GTFS-RT.
@@ -1126,5 +1135,6 @@ the message's own `updatedAtField`. Cached reads retain the same absolute time
 and recheck source age. Network messages without train IDs use an observation
 identity scoped to station, route, direction, destination and prediction time,
 so array order cannot impersonate a persistent train. They supply no GPS fixes.
+With `tripIdField`, a prediction keeps the operator's own trip ID instead.
 A URL may use `{timestamp}` for an epoch-millisecond poll bucket when the
 operator's frontend requires a cache-busting query parameter.
