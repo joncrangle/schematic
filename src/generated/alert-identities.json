@@ -1484,6 +1484,14 @@
       },
       "tripBuckets": 2
     },
+    "gojo-jonesboro": {
+      "sourceHash": "550a45908ab1a483c2606a94649d57cfd49d6410d49384e11069095440bf2914",
+      "generation": "da2a02f244fd8b36d9504f93f275113fbb06d8f39599987d71f108c184b307a4",
+      "scope": {
+        "hash": "136b0e40289c0264604d1e5610779d4b2a837da2beafe14d634242da1496625e",
+        "bytes": 1789
+      }
+    },
     "gold-coast-transit": {
       "sourceHash": "87df65acdd79b222100bd34e57ca329c452ea87d253332b4b7bb0b1c192e0492",
       "generation": "ad24f51b70b634d09094ca89441f8637015bfa121c88dd44d155593858fce2cb",
