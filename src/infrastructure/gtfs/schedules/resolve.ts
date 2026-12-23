@@ -19,7 +19,7 @@ import {
   serviceRunsOn,
   type ScheduleCatalog,
 } from "./artifacts";
-import { readSchedulePack, type PackTiming, type PackVariant } from "./pack";
+import { readSchedulePack, type PackCall, type PackTiming, type PackVariant } from "./pack";
 import type { VersionedAssetCache } from "../../staticAssets/versionedAssetCache";
 
 /** GTFS service-day seconds use local noon minus twelve hours, including DST days. */
@@ -84,6 +84,17 @@ function publishedWindow(dates: { from: string; to: string }, timezone: string) 
     first: localMidnight(dates.from, timezone),
     end: localMidnight(dateId(after), timezone),
   };
+}
+
+/**
+ * The call a request names. Some feeds number a stop differently from the timetable, so a sequence
+ * the trip doesn't have falls back to the stop, when the trip calls there only once.
+ */
+function requestedCall(calls: readonly PackCall[], { stopId, stopSequence }: ScheduledStopRequest) {
+  const numbered = calls.find((call) => call.sequence === stopSequence);
+  if (numbered) return !stopId || numbered.stopId === stopId ? numbered : undefined;
+  const atStop = calls.filter((call) => call.stopId === stopId);
+  return atStop.length === 1 ? atStop[0] : undefined;
 }
 
 function frequencyOffset(variant: PackVariant, request: ScheduledStopRequest): number | undefined {
@@ -192,11 +203,7 @@ export function createStaticScheduleResolver(options: {
                 for (const variant of data.variants(route, request.tripId)) {
                   const offset = frequencyOffset(variant, request);
                   if (offset === undefined) continue;
-                  const call = variant.timing.calls.find(
-                    (c) =>
-                      c.sequence === request.stopSequence &&
-                      (!request.stopId || c.stopId === request.stopId),
-                  );
+                  const call = requestedCall(variant.timing.calls, request);
                   if (!call) continue;
                   const { first } = variant.timing;
                   const shifted = (time: number) => (variant.base + time + offset) * 1000;

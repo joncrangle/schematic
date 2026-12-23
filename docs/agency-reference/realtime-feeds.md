@@ -358,6 +358,11 @@ board. Entries aren't split per stop, which would cost one cache call per
 platform. Partial reads and feeds that need the static timetable or stop-code
 aliases skip the cache.
 
+The entry stays for five minutes. After 12 seconds it no longer counts as
+fresh, but a Worker instance whose own read is refused lists it, marked stale,
+because a new instance has no earlier read in memory. A kept call is
+dropped once its time passes, even where the feed has a departure grace.
+
 ## JSON departure boards
 
 `station_departures` reads an agency JSON endpoint. Its URL or body template
@@ -692,18 +697,19 @@ vendor's `Authorization` credential. Agencies on the public rider pages share
 the `FEED_SWIFTLY_PUBLIC_TOKEN` deployment secret. Never
 commit the credential or put it in a browser variable.
 
-Core reads `/info/<agency-key>/routes?verbose=true` hourly to join route IDs,
-literal route short names and stop codes. Keep static route IDs as the canonical
-IDs. Predictions are queried for each requested route/stop pair. Wire documents
-share authenticated polling across the surface and station ports at intervals
-of at least ten seconds. The adapter owns this polling, so the provider factory
-does not wrap it a second time.
+Core reads `/info/<agency-key>/routes?verbose=true` hourly to join route IDs
+and stop codes. Keep static route IDs as the canonical IDs. One predictions
+request names up to 50 stops and returns every route at them, because the
+agencies share one key. Swiftly refuses a whole request with HTTP 400 for one
+stop it no longer knows, so those stops are then asked for one at a time. Wire
+documents share authenticated polling across the surface and station ports at
+intervals of at least ten seconds. The adapter owns this polling, so the
+provider factory does not wrap it a second time.
 
 Surface reads use at most 40 subrequests, including vehicles and the route
-directory, with four concurrent prediction requests. Oversized boards take one
-stop per route before another from the same route, and rotate stop selection
-with the polling interval. Truncated or failed portions are marked partial;
-complete source failure rejects. Targeted stop allowlists restrict the work.
+directory, with four concurrent prediction requests. Truncated or failed
+portions are marked partial; complete source failure rejects. Targeted stop
+allowlists restrict the work.
 
 Only vehicle-derived predictions are live. `scheduleBased: true` rows and
 `_schedBasedVehicle` identifiers are excluded; live rows can omit

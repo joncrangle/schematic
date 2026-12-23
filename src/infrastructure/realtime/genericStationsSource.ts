@@ -40,7 +40,9 @@ import {
   directionSemanticForCanonicalLabel,
   generatedDirectionLabelText,
   isNorthSouthDirectionIdsInverted,
+  parseHeadsign,
   scheduledHeadsignDestination,
+  isTripLabel,
   isUninformativeLoopSign,
   scheduledHeadsignDirection,
   type GeneratedBearingLabel,
@@ -168,7 +170,9 @@ export const STATION_FEED_FAILURE_TTL_MS = STATION_FEED_CACHE_TTL_MS;
 export const STATION_FEED_FETCH_ATTEMPTS = 3;
 export const STATION_FEED_RETRY_DELAY_MS = 100;
 export const STATION_DEPARTURES_CONCURRENCY = 4;
-const STATION_EDGE_CACHE_TTL_SECONDS = Math.ceil(STATION_FEED_CACHE_TTL_MS / 1_000);
+/** How long a complete read stays available to an isolate whose own read is refused. */
+const STATION_LAST_GOOD_TTL_MS = 5 * 60_000;
+const READ_AT_HEADER = "x-schematic-read-at";
 
 type StationArrivals = ReadonlyMap<string, readonly ArrivalPrediction[]>;
 
@@ -417,11 +421,14 @@ async function readEdgeCachedArrivals(
   agencyId: string,
   feeds: readonly RealtimeFeedConfig[],
   stopIds: ReadonlySet<string>,
+  maxAgeMs: number,
 ): Promise<StationArrivals | undefined> {
   const cache = getEdgeCache();
   if (!cache) return undefined;
   const response = await cache.match(await edgeCacheKey(agencyId, feeds, stopIds));
   if (!response) return undefined;
+  const readAt = Number(response.headers.get(READ_AT_HEADER));
+  if (!(Date.now() - readAt < maxAgeMs)) return undefined;
   const entries = (await response.json()) as readonly [string, readonly ArrivalPrediction[]][];
   if (!Array.isArray(entries)) return undefined;
   return new Map(entries);
@@ -439,8 +446,9 @@ async function writeEdgeCachedArrivals(
     await edgeCacheKey(agencyId, feeds, stopIds),
     new Response(JSON.stringify([...arrivals.entries()]), {
       headers: {
-        "Cache-Control": `public, max-age=${STATION_EDGE_CACHE_TTL_SECONDS}`,
+        "Cache-Control": `public, max-age=${STATION_LAST_GOOD_TTL_MS / 1_000}`,
         "Content-Type": "application/json",
+        [READ_AT_HEADER]: String(Date.now()),
       },
     }),
   );
@@ -743,9 +751,12 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     const edgeCached = usesStaticPredictions
       ? undefined
       : yield* Effect.promise(() =>
-          readEdgeCachedArrivals(opts.agencyId, tripFeeds, declaredPlatformIds).catch(
-            () => undefined,
-          ),
+          readEdgeCachedArrivals(
+            opts.agencyId,
+            tripFeeds,
+            declaredPlatformIds,
+            STATION_FEED_CACHE_TTL_MS,
+          ).catch(() => undefined),
         );
     if (edgeCached) {
       return { byStop: edgeCached, stale: false } satisfies StationArrivalsResult;
@@ -972,6 +983,23 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
   });
 
   let arrivalsCache!: ReturnType<typeof createSwrFeedCache<StationArrivalsState>>;
+  // Another isolate's complete read is at least as new as this one's, and a new isolate has none.
+  const lastGoodArrivals = async (): Promise<StationArrivals> => {
+    const kept = await readEdgeCachedArrivals(
+      opts.agencyId,
+      tripFeeds,
+      declaredPlatformIds,
+      STATION_LAST_GOOD_TTL_MS,
+    ).catch(() => undefined);
+    if (!kept) return arrivalsCache.peek().byStop;
+    // An old position can't show a vehicle still waiting, so no kept call outlives its time.
+    return new Map(
+      [...kept].map(([stopId, calls]) => [
+        stopId,
+        calls.map((call) => ({ ...call, departureHold: undefined })),
+      ]),
+    );
+  };
   arrivalsCache = createSwrFeedCache<StationArrivalsState>({
     label: `${opts.agencyId} station trip updates`,
     ttlMs: STATION_FEED_CACHE_TTL_MS,
@@ -981,7 +1009,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     failureTtlMs: STATION_FEED_FAILURE_TTL_MS,
     refresh: async () => {
       const refreshed = await Effect.runPromise(refreshArrivals);
-      const previous = arrivalsCache.peek().byStop;
+      const previous = refreshed.stale ? await lastGoodArrivals() : new Map();
       const retained = refreshed.retains
         ? filterStationArrivals(previous, refreshed.retains)
         : previous;
@@ -1007,10 +1035,9 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     // configured. Keep the last good predictions, or an empty map on the
     // first request, and mark the card honestly.
     Effect.catch(() =>
-      Effect.succeed({
-        byStop: arrivalsCache.peek().byStop,
-        stale: true,
-      } satisfies StationArrivalsResult),
+      Effect.promise(lastGoodArrivals).pipe(
+        Effect.map((byStop) => ({ byStop, stale: true }) satisfies StationArrivalsResult),
+      ),
     ),
   );
 
@@ -1422,6 +1449,24 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       .replace(/[^\p{L}\p{N}]+/gu, " ")
       .trim();
   const sameName = (a: string, b: string) => foldName(a) === foldName(b);
+  /** Every name the operator may sign a route by, to tell its own name from a destination. */
+  const routeNamesFor = (routeId: string | undefined): readonly (string | undefined)[] => [
+    routeId,
+    opts.lineMetadata?.find(({ id }) => id === routeId)?.name,
+  ];
+  /** Whether a trip's static sign gives no destination: it is blank or a trip label, or ends in one. */
+  const isPlaceless = (
+    { headsign: sign, routeShortName }: TripTerminal,
+    routeId: string | undefined,
+  ): boolean => {
+    const names = [routeShortName, ...routeNamesFor(routeId)];
+    // "Fictional Exchange to Route 81" reads as bound for "Route 81".
+    return (
+      !sign?.trim() ||
+      isTripLabel(sign, names) ||
+      isTripLabel(parseHeadsign(sign).destination, names)
+    );
+  };
   /** A trip's end as a rider names it: its terminal station, scheduled headsign, or last stop. */
   const scheduledDestinationFor = (
     terminal: TripTerminal | undefined,
@@ -1434,12 +1479,11 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     const end = stationByStop.get(terminal.stopId);
     if (end && end.id !== station.id) return end.name;
     if (isUnsignedLoop(terminal, routeId)) return undefined;
-    const headsign = scheduledHeadsignDestination(
-      terminal.headsign,
-      routeId,
-      terminal.routeShortName,
-    );
-    if (!end && isUnlabelled && endsUnnamed(terminal)) return stopNames.get(terminal.stopId);
+    const headsign = isPlaceless(terminal, routeId)
+      ? undefined
+      : scheduledHeadsignDestination(terminal.headsign, routeId, terminal.routeShortName);
+    if (!end && isUnlabelled && endsUnnamed(terminal, routeId))
+      return stopNames.get(terminal.stopId);
     if (!end || (headsign && !sameName(headsign, station.name))) return headsign;
     // The trip calls at two of this station's stops, so its last stop is all a blank row can name.
     const isBlank =
@@ -1456,8 +1500,10 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     return first === last && first === hubOf(terminal.stopId);
   };
   /** Whether neither the drawing nor the feed names where the trip goes. */
-  const endsUnnamed = (terminal: TripTerminal): boolean =>
-    !terminal.headsign?.trim() && !stationByStop.has(terminal.stopId) && !closesPattern(terminal);
+  const endsUnnamed = (terminal: TripTerminal, routeId: string | undefined): boolean =>
+    isPlaceless(terminal, routeId) &&
+    !stationByStop.has(terminal.stopId) &&
+    !closesPattern(terminal);
   /** The added trip's last listed stop; naming this station says the trip goes no further. */
   const addedDestinationFor = (
     { addedTripEnd: end }: ArrivalPrediction,
@@ -1483,9 +1529,9 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     if (!terminal || !closesPattern(terminal)) return false;
     const hub = stationByStop.get(terminal.stopId);
     return (
-      !terminal.headsign ||
-      isUninformativeLoopSign(terminal.headsign, routeId, terminal.routeShortName) ||
-      (hub !== undefined && sameName(terminal.headsign, hub.name))
+      isPlaceless(terminal, routeId) ||
+      isUninformativeLoopSign(terminal.headsign!) ||
+      (hub !== undefined && sameName(terminal.headsign!, hub.name))
     );
   };
   const staticRouteId = (routeId: string): string => {
@@ -1641,9 +1687,9 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
           { concurrency: 4 },
         );
       }
-      for (const terminals of terminalsByRoute.values())
+      for (const [routeId, terminals] of terminalsByRoute)
         for (const terminal of terminals.values())
-          if (endsUnnamed(terminal)) unnamedEnds.add(terminal.stopId);
+          if (endsUnnamed(terminal, normalizeRouteId(routeId))) unnamedEnds.add(terminal.stopId);
       // A failed name read leaves rows unlabelled rather than failing the board.
       const stopNames: ReadonlyMap<string, string> =
         unnamedEnds.size > 0 && opts.getStopNames
@@ -1932,7 +1978,11 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       // (both Lakeshore legs read northbound leaving Union). Bucket by
       // headsign so they never merge; labels stay plain unless buckets
       // actually collide.
-      const headsign = prediction.headsign && destinationName(prediction.headsign);
+      const isSignedByRoute =
+        prediction.headsign !== undefined &&
+        isTripLabel(prediction.headsign, routeNamesFor(targetRouteId));
+      const headsign =
+        prediction.headsign && !isSignedByRoute ? destinationName(prediction.headsign) : undefined;
       // A rail trip can end beyond the simplified drawing or turn short.
       const scheduledDestination =
         headsign || (label && opts.routeType !== "rail")
@@ -1948,7 +1998,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         rawDirection === "loop" ||
         (!terminal &&
           (isAddedLoop(prediction, station) ||
-            (prediction.runsWholeLine === true &&
+            ((prediction.runsWholeLine === true || isSignedByRoute) &&
               predLineId !== undefined &&
               opts.ringLineIds?.has(predLineId) === true)));
       const number = routeNumber(prediction.routeId);

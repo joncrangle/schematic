@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import * as Effect from "effect/Effect";
 import { createGenericGtfsRealtimeSource } from "~/infrastructure/realtime/genericGtfsRealtimeSource";
 import { createGenericStationsSource } from "~/infrastructure/realtime/genericStationsSource";
@@ -25,7 +25,10 @@ const topology: StaticSnapshot = {
   ],
 };
 const prediction = { time: now / 1000 + 120, vehicleId: "12", tripId: "t1", departure: true };
-function setup(rows: readonly unknown[] = [prediction]) {
+function setup(
+  rows: readonly unknown[] = [prediction],
+  otherStops: readonly { id: string; code?: number }[] = [],
+) {
   const feed: RealtimeFeedConfig = {
     kind: "swiftly",
     url: `https://vendor.example/real-time/${crypto.randomUUID()}`,
@@ -40,7 +43,7 @@ function setup(rows: readonly unknown[] = [prediction]) {
             {
               id: "r1",
               shortName: "Route A",
-              directions: [{ id: "0", stops: [{ id: "s1", code: 123 }] }],
+              directions: [{ id: "0", stops: [{ id: "s1", code: 123 }, ...otherStops] }],
             },
           ],
         }
@@ -72,7 +75,8 @@ function setup(rows: readonly unknown[] = [prediction]) {
 }
 
 describe("Swiftly JSON through Core ports", () => {
-  it("uses literal route names and stop codes, keeps live estimates, and shares polls", async () => {
+  afterEach(() => vi.useRealTimers());
+  it("uses stop codes, keeps live estimates, and shares polls", async () => {
     const { source, fetch } = setup();
     const result = await Effect.runPromise(source.fetchRealtime(topology));
     expect(result.arrivals).toEqual([
@@ -87,10 +91,33 @@ describe("Swiftly JSON through Core ports", () => {
     expect(
       fetch.mock.calls
         .map(([url]) => String(url))
-        .some((url) => url.includes("route=Route+A&stop=123")),
+        .some((url) => url.includes("predictions?stop=123")),
     ).toBe(true);
     await Effect.runPromise(source.fetchRealtime(topology));
     expect(fetch).toHaveBeenCalledTimes(3);
+  });
+  it("reads every stop of a hub in one request, and each alone once one is refused", async () => {
+    const { source, fetch } = setup([prediction], [{ id: "s2" }, { id: "s3" }]);
+    const respond = fetch.getMockImplementation()!;
+    const asked: (string | null)[] = [];
+    let refusedStop = "";
+    fetch.mockImplementation(async (input, init) => {
+      const stop = new URL(String(input)).searchParams.get("stop");
+      if (stop === null) return respond(input, init);
+      asked.push(stop);
+      return stop.split(",").includes(refusedStop)
+        ? new Response(null, { status: 400 })
+        : respond(input, init);
+    });
+    const read = () =>
+      Effect.runPromise(source.fetchRealtime(topology, { stopIds: new Set(["s1", "s2", "s3"]) }));
+    expect(await read()).toMatchObject({ arrivals: [{ stopId: "s1" }], partial: false });
+    expect(asked).toEqual(["123,s2,s3"]);
+
+    refusedStop = "s3";
+    vi.setSystemTime(now + 11_000);
+    expect(await read()).toMatchObject({ partial: true });
+    expect((await read()).arrivals.map((arrival) => arrival.stopId)).toContain("s1");
   });
   it("excludes schedule-only and final arrival calls", async () => {
     const { source } = setup([
