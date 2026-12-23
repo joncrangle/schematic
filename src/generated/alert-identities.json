@@ -1863,6 +1863,14 @@
         "bytes": 11115
       }
     },
+    "lebanon-transit": {
+      "sourceHash": "428a86a0790c3afb56c3fb7e4d9fafc1bd1aca82dec0b93250a0419731833c8e",
+      "generation": "e4b903e8dfbd6736bafa63f043c44a29cf97b51cfa5a7f11d43e6a53ce64f14d",
+      "scope": {
+        "hash": "e13390e19e324d255c4bd1dc523166f5cc33d9161c415eee9e790ef314dff263",
+        "bytes": 2461
+      }
+    },
     "lethbridge": {
       "sourceHash": "30ced318b3192b619394b422c2eafd188c7761234608adab2b31101f4207cdba",
       "generation": "a78574acd7850afd0e8921aa2b99449809e9e5efac75d38cb7065c513023bb56",
