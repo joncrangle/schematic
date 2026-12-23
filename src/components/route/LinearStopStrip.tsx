@@ -2,6 +2,7 @@ import { createMemo, For, onCleanup, onSettled, Show, untrack } from "solid-js";
 import { cn } from "~/lib/utils";
 import type { RouteTrackingData } from "~/domain/surface/types";
 import { VehicleMarker } from "./VehicleMarker";
+import { keyListById } from "~/lib/keyedList";
 import {
   buildDirectionOptions,
   getRouteDirectionsForRoute,
@@ -39,6 +40,15 @@ export interface LinearStopStripProps {
   /** Reuse the parent card's index when it already derived the same snapshot. */
   readonly vehicleStopIndices?: VehicleStopIndices;
 }
+
+const MARKER_WIDTH_PX = 28;
+const STOP_COLUMN_CONTENT_PX = 104;
+
+/** Overlap that keeps every marker visible inside its own stop's column. */
+const markerOverlapPx = (count: number): number =>
+  count < 2
+    ? 0
+    : Math.max(12, MARKER_WIDTH_PX - (STOP_COLUMN_CONTENT_PX - MARKER_WIDTH_PX) / (count - 1));
 
 export function LinearStopStrip(props: LinearStopStripProps) {
   const i18n = useI18n();
@@ -288,30 +298,44 @@ export function LinearStopStrip(props: LinearStopStripProps) {
 
               // The shared index keeps this bucket lookup O(V) across the
               // entire strip instead of resolving every vehicle per stop.
-              const vehiclesAtStop = () =>
-                activeDirectionVehicles().filter(
-                  (v) => vehicleStopIndices().get(v.vehicleId) === index(),
-                );
+              const vehiclesAtStop = createMemo(() =>
+                keyListById(
+                  activeDirectionVehicles().filter(
+                    (v) => vehicleStopIndices().get(v.vehicleId) === index(),
+                  ),
+                  (v) => v.vehicleId,
+                ),
+              );
 
               return (
                 <div class="relative z-10 flex w-28 shrink-0 flex-col items-center px-1 text-center group">
                   {/* Vehicle markers are omitted for static subway station strips. */}
                   <Show when={showsVehicles()} fallback={<div class="h-0 mb-1" />}>
                     <div class="h-8 flex items-end justify-center mb-1">
-                      {/* Single read, keyed: the checked value is the rendered
-                          value. Reading vehiclesAtStop() twice (once in `when`,
-                          once for `[0]`) can straddle an update pass and
-                          hand VehicleMarker an undefined vehicle, which throws
-                          mid-flush and tears the update. */}
-                      <Show when={vehiclesAtStop()[0]} keyed>
-                        {(vehicle) => (
-                          <VehicleMarker
-                            vehicle={vehicle}
-                            routeShortName={props.tracking.route.shortName}
-                            routeType={props.tracking.route.routeType}
-                          />
+                      {/* Every bus at the stop is drawn. Keyed by vehicle id, so a
+                          refresh keeps the marker and its open details. */}
+                      <For each={vehiclesAtStop().ids}>
+                        {(vehicleId, position) => (
+                          <Show when={vehiclesAtStop().byId.get(vehicleId)}>
+                            {(vehicle) => (
+                              <div
+                                style={{
+                                  "margin-left":
+                                    position() > 0
+                                      ? `-${markerOverlapPx(vehiclesAtStop().ids.length)}px`
+                                      : "0",
+                                }}
+                              >
+                                <VehicleMarker
+                                  vehicle={vehicle()}
+                                  routeShortName={props.tracking.route.shortName}
+                                  routeType={props.tracking.route.routeType}
+                                />
+                              </div>
+                            )}
+                          </Show>
                         )}
-                      </Show>
+                      </For>
                     </div>
                   </Show>
 
