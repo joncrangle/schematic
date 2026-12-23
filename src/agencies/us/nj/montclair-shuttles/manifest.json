@@ -1,0 +1,181 @@
+{
+  "id": "montclair-shuttles",
+  "name": "Montclair State University Shuttles",
+  "shortName": "Montclair State",
+  "serviceArea": "Montclair, Clifton and Bloomfield, New Jersey",
+  "brandColor": "#D1190D",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nj"
+  },
+  "bounds": [
+    {
+      "minLat": 40.795,
+      "maxLat": 40.874,
+      "minLon": -74.21,
+      "maxLon": -74.134
+    }
+  ],
+  "focus": {
+    "lat": 40.86282,
+    "lon": -74.198722
+  },
+  "cityPresets": [
+    {
+      "name": "University Hall",
+      "lat": 40.86282,
+      "lon": -74.198722
+    },
+    {
+      "name": "Red Hawk Parking Deck",
+      "lat": 40.859597,
+      "lon": -74.200383
+    }
+  ],
+  "routeShortNames": {
+    "37523405-bf34-4b44-b92a-fe25fce37f4c": "RH/A",
+    "3038e7d2-4ef9-4f39-a8fd-aedf80cbbb8d": "ACL",
+    "5a1aa0ab-626d-4dbd-abc5-d6d3fb9f9151": "Bloomfield",
+    "5651a58d-a06d-4ae3-a69a-4d939ce1b47e": "1515",
+    "b581a0d3-33fa-41a7-a67a-dcf64c4b1030": "V/T",
+    "296529f1-1b16-4760-bbe9-327ad783cfda": "SS",
+    "3700ee48-bb31-443b-8d9d-2f7560952cc1": "Bay St"
+  },
+  "popularSurfaceRoutes": [
+    "3038e7d2-4ef9-4f39-a8fd-aedf80cbbb8d",
+    "5a1aa0ab-626d-4dbd-abc5-d6d3fb9f9151",
+    "37523405-bf34-4b44-b92a-fe25fce37f4c",
+    "b581a0d3-33fa-41a7-a67a-dcf64c4b1030",
+    "5651a58d-a06d-4ae3-a69a-4d939ce1b47e"
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Montclair State University Shuttle Services; data via TripShot",
+    "url": "https://inside.montclair.edu/administration/university-facilities/shuttle-services",
+    "license": "No licence or data terms were found. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Montclair State GTFS (TripShot)",
+        "url": "https://montclair.tripshot.com/v1/gtfs.zip",
+        "cacheFileName": "montclair-shuttles-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#D1190D",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://montclair.tripshot.com/v1/gtfs/realtime/vehiclePosition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://montclair.tripshot.com/v1/gtfs/realtime/tripUpdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://montclair.tripshot.com/v1/gtfs/realtime/serviceAlert",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "json",
+      "parser": "tripshot-rider-notices",
+      "url": "https://montclair.tripshot.com/u/riderNotices",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["RH/A", "ACL", "Bloomfield", "1515", "V/T", "SS", "Bay St"],
+    "routeLineMap": {
+      "37523405-bf34-4b44-b92a-fe25fce37f4c": "RH/A",
+      "3038e7d2-4ef9-4f39-a8fd-aedf80cbbb8d": "ACL",
+      "5a1aa0ab-626d-4dbd-abc5-d6d3fb9f9151": "Bloomfield",
+      "5651a58d-a06d-4ae3-a69a-4d939ce1b47e": "1515",
+      "b581a0d3-33fa-41a7-a67a-dcf64c4b1030": "V/T",
+      "296529f1-1b16-4760-bbe9-327ad783cfda": "SS",
+      "3700ee48-bb31-443b-8d9d-2f7560952cc1": "Bay St"
+    },
+    "closureNames": ["shuttle services", "the shuttle"],
+    "datedSentencesTimezone": "America/New_York",
+    "rules": [
+      {
+        "priority": 650,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w*|cancel\\w*|until further notice|will not (?:operate|run))\\b)(?![\\s\\S]*\\bno shuttle service\\b(?! december 25, 2026 through january 1, 2027\\b))[\\s\\S]*\\bno shuttle service december 25, 2026 through january 1, 2027\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (\\w+ )?(bus )?service\\b",
+            "\\bwill not (operate|run)\\b(?! (via|on (\\w+ ){0,3}(street|st|avenue|ave|road|rd|drive|dr)\\b))"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|cancell?ed|relocat\\w*|holiday|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

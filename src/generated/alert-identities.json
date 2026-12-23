@@ -2366,6 +2366,17 @@
       },
       "tripBuckets": 1
     },
+    "montclair-shuttles": {
+      "sourceHash": "d00c08ec60f7d8a606a69b63d1869137931e06672b167ad300f97767c91bb14f",
+      "generation": "1beb9cd67477ac2e177d466b260a9558b8e64334288c870a6c1669b9b4b87b18",
+      "trips": {
+        "0": {
+          "hash": "d31f83ad014c49178762991bed17e572d3e35ac8d16a585fb1388650778cbeb4",
+          "bytes": 21500
+        }
+      },
+      "tripBuckets": 1
+    },
     "montebello-bus-lines": {
       "sourceHash": "f10f3f5ff954f459a75eadc94d9d88ac370c7813958f5af02ed0c269c389e3fb",
       "generation": "109e0b1a1994173c123819c16d1be1b09448592eaa8012870946702f65efdd90",

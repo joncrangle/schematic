@@ -792,6 +792,8 @@ import petalumaTransitManifestRaw from "./us/ca/petaluma-transit/manifest.json";
 import petalumaTransitSchematicRaw from "./us/ca/petaluma-transit/schematic.json";
 import route130ConnectionManifestRaw from "./us/nj/route-130-connection/manifest.json";
 import route130ConnectionSchematicRaw from "./us/nj/route-130-connection/schematic.json";
+import montclairShuttlesManifestRaw from "./us/nj/montclair-shuttles/manifest.json";
+import montclairShuttlesSchematicRaw from "./us/nj/montclair-shuttles/schematic.json";
 import tawcManifestRaw from "./us/pa/tawc/manifest.json";
 import tawcSchematicRaw from "./us/pa/tawc/schematic.json";
 import alhambraCommunityTransitManifestRaw from "./us/ca/alhambra-community-transit/manifest.json";
@@ -1233,6 +1235,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(stLawrenceCountyTransitManifestRaw, stLawrenceCountyTransitSchematicRaw),
   lazyDefinition(petalumaTransitManifestRaw, petalumaTransitSchematicRaw),
   lazyDefinition(route130ConnectionManifestRaw, route130ConnectionSchematicRaw),
+  lazyDefinition(montclairShuttlesManifestRaw, montclairShuttlesSchematicRaw),
   lazyDefinition(tawcManifestRaw, tawcSchematicRaw),
   lazyDefinition(alhambraCommunityTransitManifestRaw, alhambraCommunityTransitSchematicRaw),
   lazyDefinition(lakewayTransitManifestRaw, lakewayTransitSchematicRaw),
