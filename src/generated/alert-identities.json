@@ -3568,6 +3568,17 @@
       },
       "tripBuckets": 1
     },
+    "ripta": {
+      "sourceHash": "b1d9488d1aba3670522a075f36b920ee873296dbb90472349173c22ad9a831d7",
+      "generation": "0113821dcafe3dc58943b2fcde7d50c96e8fa8d0d41c357fa67f595966c8e109",
+      "trips": {
+        "0": {
+          "hash": "c12f9580f525d023eb0a3033ea9651a83bbc1b6bcd9903a4818b10193acd04f5",
+          "bytes": 51431
+        }
+      },
+      "tripBuckets": 1
+    },
     "roam": {
       "sourceHash": "6324adf11d0d53e375a181122ec40a1e489d4bd169bf7670251de48656b92128",
       "generation": "25e1cf3c8de9f2de34c22c73e6df6fccac465902e5e542e46c97489417722d57",

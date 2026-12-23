@@ -324,6 +324,7 @@ export const en = {
   Massachusetts: "Massachusetts",
   "South Carolina": "South Carolina",
   Pennsylvania: "Pennsylvania",
+  "Rhode Island": "Rhode Island",
   Maine: "Maine",
   "Service information": "Service information",
   "Close service information": "Close service information",
