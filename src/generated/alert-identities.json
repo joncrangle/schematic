@@ -1377,6 +1377,29 @@
       },
       "tripBuckets": 1
     },
+    "gcrta": {
+      "sourceHash": "e886ca5594adffe6a652cf54cdf848fc5b07e8e80484b3627cb0de08dedaeb4f",
+      "generation": "d8a5338ae85577a4db8ab5b4e898b6d06ed1acfae7af3f3c64cee1465f4ed1c7",
+      "trips": {
+        "0": {
+          "hash": "eff929acb618bfe4ee40c946e87939c31a99d46b28ea4137d065b124b1dbd24a",
+          "bytes": 59188
+        },
+        "1": {
+          "hash": "d7a8da5dd04329b4beab7936096a1c5e3584cb71f951fa34c8061b713aaf87a4",
+          "bytes": 59034
+        },
+        "2": {
+          "hash": "f8d14e96f50336d7a1d8cde5c93dcb228400400e79e7b4ed2828e5e8a806b198",
+          "bytes": 59089
+        },
+        "3": {
+          "hash": "4fc66aefaa53a3a7326282a316463a432cc13bd0f3cddd6bbb2b0a92857d9888",
+          "bytes": 59089
+        }
+      },
+      "tripBuckets": 4
+    },
     "goapex": {
       "sourceHash": "ba5c0a8460f83d5a5f4d1237edd85c301d33d2d3bd588dedd6711664bb986021",
       "generation": "2c5be41b65b32ac4d0cb1cc14fd760450d3e4599f65c122f1279484e85fb6615",

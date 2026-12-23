@@ -5056,6 +5056,70 @@
     }
   },
   {
+    "id": "flixbus-us-gcrta-cedar-university",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Cedar University Circle",
+        "feedStopIds": [
+          "edeafb54-b3d5-463b-92f4-7bffaba0e4a5"
+        ]
+      },
+      {
+        "agencyId": "gcrta",
+        "stationName": "Cedar-University",
+        "stationId": "cedar-university"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-gcrta-cleveland",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Cleveland",
+        "stationId": "cleveland"
+      },
+      {
+        "agencyId": "gcrta",
+        "stationName": "BROOKPARK RD & HENRY FORD BLVD",
+        "feedStopIds": [
+          "02468",
+          "14106"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "gcrta": {
+        "dx": 65.05,
+        "dy": 28
+      },
+      "flixbus-us": {
+        "dx": -57.35,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "flixbus-us-gcrta-cleveland-e-12th",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Cleveland (E 12th St)",
+        "feedStopIds": [
+          "0ba06d5d-5834-43d1-8860-6fded6f6f9e0"
+        ]
+      },
+      {
+        "agencyId": "gcrta",
+        "stationName": "E 12th St & Rockwell Av",
+        "feedStopIds": [
+          "03689"
+        ]
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-golden-empire-transit-kern-transit-bakersfield",
     "endpoints": [
       {

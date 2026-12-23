@@ -1,5 +1,6 @@
 {
   "boardingIdentityAgencyIds": [
+    "gcrta",
     "pittsburgh-regional-transit",
     "macomb-go-west",
     "valley-transit-appleton",
@@ -1048,6 +1049,32 @@
       ]
     },
     {
+      "id": "flixbus-us-gcrta-cleveland-e-12th",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Cleveland (E 12th St)",
+          "feedStopIds": ["0ba06d5d-5834-43d1-8860-6fded6f6f9e0"]
+        },
+        { "agencyId": "gcrta", "stationName": "E 12th St & Rockwell Av", "feedStopIds": ["03689"] }
+      ]
+    },
+    {
+      "id": "flixbus-us-gcrta-cedar-university",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Cedar University Circle",
+          "feedStopIds": ["edeafb54-b3d5-463b-92f4-7bffaba0e4a5"]
+        },
+        {
+          "agencyId": "gcrta",
+          "stationId": "cedar-university",
+          "stationName": "Cedar-University"
+        }
+      ]
+    },
+    {
       "id": "flixbus-us-st-express-seatac",
       "endpoints": [
         {
@@ -1191,6 +1218,10 @@
         "feedStopIds": ["CSN"]
       },
       "right": { "agencyId": "catbus", "stationName": "College Ave. @ Calhoun St." }
+    },
+    {
+      "left": { "agencyId": "flixbus-us", "stationId": "cleveland", "stationName": "Cleveland" },
+      "right": { "agencyId": "gcrta", "stationId": "brookpark", "stationName": "Brookpark" }
     },
     {
       "left": { "agencyId": "flixbus-us", "stationName": "Wilkes-Barre (Martz Trailways)" },
