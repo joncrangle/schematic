@@ -390,4 +390,6 @@ it("reuses a static stop ID only for a feed with its own numbering and no route 
   expect(check(false, "rail")).toThrow(/also a static stop_id/);
   expect(check(true, "bus")).toThrow(/also a static stop_id/);
   expect(check(true, "rail")).not.toThrow();
+  const etaSpot = [{ ...feed, kind: "etaspot" }];
+  expect(() => assertStopIdOverrides(etaSpot, rows, calls("bus"))).not.toThrow();
 });
