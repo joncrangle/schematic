@@ -16,9 +16,11 @@ import {
   decodeMappedStationDepartures,
   fetchMappedStationDepartures,
 } from "./mappedStationDepartures";
-import { resolveTripRoutes } from "./gtfsTripDescriptor";
+import { resolveFeedTrips } from "./scheduledTripJoin";
 import { gtfsRealtimeBytes } from "./gtfsRealtimePascalJson";
 import {
+  staticTripFact,
+  staticTripIdOf,
   terminatingPredictions,
   type TripTerminal,
   type TripTerminalLookup,
@@ -763,15 +765,9 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
               accept: tripFeed.accept,
               decode: (body: Uint8Array) =>
                 Effect.flatMap(gtfsRealtimeBytes(tripFeed, body), (bytes) =>
-                  resolveTripRoutes(
-                    bytes,
-                    opts.getRoutesForTrips,
-                    opts.restrictToSeededTrips ? "static" : tripFeed.tripDirectionSource,
-                    tripFeed.idNamespace,
-                  ).pipe(
+                  resolveFeedTrips(bytes, tripFeed, { ...opts, now }).pipe(
                     // A feed with no decodable entities throws; keep that a typed
                     // feed failure rather than a defect that aborts every feed.
-                    Effect.bindTo("tripRoutes"),
                     Effect.bind("trackedTripIds", () =>
                       dropsScheduleOnlyPredictions(tripFeed)
                         ? trackedTrips.pipe(Effect.map((read) => read.tripIds))
@@ -790,45 +786,47 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                           )
                         : Effect.succeed(undefined),
                     ),
-                    Effect.flatMap(({ tripRoutes, trackedTripIds, vehicleSequences }) =>
-                      prepareScheduledPredictions(bytes, {
-                        ...tripFeed,
-                        trackedTripIds,
-                        vehicleStopSequences: vehicleSequences,
-                        readAt: now(),
-                        stopLocations: tripFeed.completeTripUpdates
-                          ? new Map(
-                              opts.stations.flatMap((station) =>
-                                cardStopIds(station).map((id) => [id, station] as const),
-                              ),
-                            )
-                          : undefined,
-                        routeInterpretation: opts.routeInterpretation,
-                        tripRoutes,
-                        getScheduledStopTimes: opts.getScheduledStopTimes,
-                        getSourceAgencyScope: opts.getSourceAgencyScope,
-                        stopIds: relevantStopIds,
-                      }).pipe(
-                        Effect.flatMap((predictionOptions) =>
-                          Effect.try(() => {
-                            const arrivals = decodeStationTripUpdates(
-                              bytes,
-                              relevantStopIds,
-                              tripRoutes,
-                              predictionOptions,
-                            );
-                            return {
-                              arrivals: opts.restrictToSeededTrips
-                                ? selectSeededTrips(arrivals, tripRoutes)
-                                : arrivals,
-                              graceMs: departureGraceMs(tripFeed),
-                              // Deferred: only a partial read needs a second walk of the feed.
-                              callStatus: () =>
-                                readStationCallStatus(bytes, tripRoutes, predictionOptions),
-                            };
-                          }),
+                    Effect.flatMap(
+                      ({ tripRoutes, staticTripIds, trackedTripIds, vehicleSequences }) =>
+                        prepareScheduledPredictions(bytes, {
+                          ...tripFeed,
+                          trackedTripIds,
+                          vehicleStopSequences: vehicleSequences,
+                          readAt: now(),
+                          stopLocations: tripFeed.completeTripUpdates
+                            ? new Map(
+                                opts.stations.flatMap((station) =>
+                                  cardStopIds(station).map((id) => [id, station] as const),
+                                ),
+                              )
+                            : undefined,
+                          routeInterpretation: opts.routeInterpretation,
+                          tripRoutes,
+                          staticTripIds,
+                          getScheduledStopTimes: opts.getScheduledStopTimes,
+                          getSourceAgencyScope: opts.getSourceAgencyScope,
+                          stopIds: relevantStopIds,
+                        }).pipe(
+                          Effect.flatMap((predictionOptions) =>
+                            Effect.try(() => {
+                              const arrivals = decodeStationTripUpdates(
+                                bytes,
+                                relevantStopIds,
+                                tripRoutes,
+                                predictionOptions,
+                              );
+                              return {
+                                arrivals: opts.restrictToSeededTrips
+                                  ? selectSeededTrips(arrivals, tripRoutes)
+                                  : arrivals,
+                                graceMs: departureGraceMs(tripFeed),
+                                // Deferred: only a partial read needs a second walk of the feed.
+                                callStatus: () =>
+                                  readStationCallStatus(bytes, tripRoutes, predictionOptions),
+                              };
+                            }),
+                          ),
                         ),
-                      ),
                     ),
                   ),
                 ),
@@ -1490,7 +1488,9 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
             const routeId = staticRouteId(prediction.routeId);
             if (!routeId) continue;
             const ids = tripsByRoute.get(routeId) ?? new Set<string>();
-            ids.add(prediction.tripId);
+            const tripId = staticTripIdOf(prediction);
+            if (tripId === undefined) continue;
+            ids.add(tripId);
             tripsByRoute.set(routeId, ids);
           }
         }
@@ -1660,7 +1660,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       .sort((first, second) => first.predictedTime - second.predictedTime);
 
     const terminalOf = (prediction: ArrivalPrediction) =>
-      terminalsByRoute.get(staticRouteId(prediction.routeId))?.get(prediction.tripId);
+      staticTripFact(terminalsByRoute.get(staticRouteId(prediction.routeId)), prediction);
     const terminating = terminatingPredictions(stationPredictions, terminalOf);
 
     for (const prediction of stationPredictions) {
@@ -1698,9 +1698,10 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       // Direction vocabulary resolves via resolveStationDirection (agency directionLiterals
       // override canonical label per word, falling back to routeType direction defaults).
       const rawDirection = prediction.rawEntityId?.split("|").at(-1)?.trim().toLowerCase();
-      const joinedDirection = directionsByRoute
-        .get(staticRouteId(prediction.routeId))
-        ?.get(prediction.tripId);
+      const joinedDirection = staticTripFact(
+        directionsByRoute.get(staticRouteId(prediction.routeId)),
+        prediction,
+      );
       let { directionId, label, generatedLabel, stated } = resolveStationDirection(
         rawDirection,
         joinedDirection ?? prediction.directionId,

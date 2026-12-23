@@ -207,6 +207,8 @@ export interface ArrivalPrediction {
   /** Where a trip the timetable lacks ends, from the full call list such a trip must publish. */
   readonly addedTripEnd?: { readonly stopId: string; readonly isThisCall: boolean };
   readonly tripId: string;
+  /** Set by a feed declaring `tripJoin`; null when no static trip fits. Read `staticTripIdOf`. */
+  readonly staticTripId?: string | null;
   readonly routeId: string;
   readonly directionId: number;
   readonly vehicleId?: string;

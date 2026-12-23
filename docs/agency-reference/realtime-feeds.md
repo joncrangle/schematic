@@ -76,6 +76,19 @@ manifest's direction policy, names the actual destination, and excludes only
 the final call from boarding. Direction and destination are resolved before
 stop filtering. Do not enable this for truncated or rolling prediction windows.
 
+**`tripJoin: "stops-and-time"`** on a `trip_updates` feed whose trip IDs come from
+another export than the static feed. Prefer an official static feed with the live
+IDs when one exists. IDs from a second export can also match unrelated trips by
+chance, so a partial match rate does not prove a join: compare the matched trips'
+routes and times too. Core then ignores the feed's ID for static facts and names
+each trip by route, stop order and nearest scheduled time. The feed must state
+`route_id` and absolute times. It may omit passed or distant calls and renumber
+stops. A trip that fits published trips going to different places stays listed
+without a destination, as does every trip while the timetable is unavailable.
+The feed's ID still ties predictions to vehicles and cancellations, and
+`scheduleOnlyPredictions` still compares by it. Reseed after declaring it, because
+the seed publishes the timetable the join reads.
+
 **`stopIdOverrides`** maps a stop ID a trip feed publishes to the static stop it
 serves, for a stop the static feed omits. Declare one only after a live capture
 shows the stop on trips whose static call at the same sequence, and whose

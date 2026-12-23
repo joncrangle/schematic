@@ -27,6 +27,8 @@ export interface PredictionIdentityOptions {
   readonly tripDirectionExtension?: import("~/agencies/types").TripDirectionExtension;
   readonly idNamespace?: string;
   readonly stopAliases?: ReadonlyMap<string, string>;
+  /** Static trip by feed trip ID, present only for a feed declaring `tripJoin`. */
+  readonly staticTripIds?: ReadonlyMap<string, string>;
   readonly scheduledStops?: ReadonlyMap<string, ScheduledStopTime>;
   /** Present only for a feed that drops unproven trips absent from this set. */
   readonly trackedTripIds?: ReadonlySet<string>;
@@ -46,6 +48,10 @@ const SCHEDULE_ECHO_TOLERANCE_MS = 30_000;
 const TRACKING_LEAD_MS = 30 * 60_000;
 export function statesDelay(stop: ReturnType<typeof readLiveStopUpdate>): boolean {
   return Boolean(stop.arrival?.statedDelaySeconds || stop.departure?.statedDelaySeconds);
+}
+/** Marks a joined feed's trip with its static counterpart, or with null when none fits. */
+export function staticTripField(tripId: string, options: PredictionIdentityOptions) {
+  return options.staticTripIds ? { staticTripId: options.staticTripIds.get(tripId) ?? null } : {};
 }
 export function canonicalFeedStopId(value: string, options: PredictionIdentityOptions): string {
   const id = namespaceFeedId(value, options.idNamespace);
@@ -304,6 +310,37 @@ export interface SchedulePreparationOptions extends PredictionIdentityOptions {
   readonly stopIds?: ReadonlySet<string>;
   readonly routeIds?: ReadonlySet<string>;
 }
+/** Published stop ID → static stop ID, from the feed's declared aliases and overrides. */
+export function readStopAliases(
+  options: Pick<
+    SchedulePreparationOptions,
+    "stopIdAliases" | "stopIdOverrides" | "idNamespace" | "getSourceAgencyScope"
+  >,
+): Effect.Effect<ReadonlyMap<string, string>, unknown> {
+  return Effect.gen(function* () {
+    const stopAliases = new Map<string, string>();
+    if (options.stopIdAliases) {
+      if (!options.getSourceAgencyScope)
+        return yield* Effect.fail(new Error("Stop identity assets unavailable"));
+      const scope = yield* options.getSourceAgencyScope();
+      for (const [code, ids] of scope.stopsByCode ?? []) {
+        const candidates = options.idNamespace
+          ? ids.filter((id) => id.startsWith(options.idNamespace + ":"))
+          : ids;
+        const alias = namespaceFeedId(code, options.idNamespace);
+        if (candidates.length === 1 && !scope.stopIds.has(alias))
+          stopAliases.set(alias, candidates[0]);
+      }
+    }
+    // An explicit override outranks a public stop code that happens to match.
+    for (const [published, stopId] of Object.entries(options.stopIdOverrides ?? {}))
+      stopAliases.set(
+        namespaceFeedId(published, options.idNamespace),
+        namespaceFeedId(stopId, options.idNamespace),
+      );
+    return stopAliases;
+  });
+}
 /** Look up only the calls at requested stops that need the timetable to be judged. */
 export function prepareScheduledPredictions(
   bytes: Uint8Array,
@@ -330,26 +367,7 @@ export function prepareScheduledPredictions(
         },
         catch: (cause) => cause,
       });
-    const stopAliases = new Map<string, string>();
-    if (options.stopIdAliases) {
-      if (!options.getSourceAgencyScope)
-        return yield* Effect.fail(new Error("Stop identity assets unavailable"));
-      const scope = yield* options.getSourceAgencyScope();
-      for (const [code, ids] of scope.stopsByCode ?? []) {
-        const candidates = options.idNamespace
-          ? ids.filter((id) => id.startsWith(options.idNamespace + ":"))
-          : ids;
-        const alias = namespaceFeedId(code, options.idNamespace);
-        if (candidates.length === 1 && !scope.stopIds.has(alias))
-          stopAliases.set(alias, candidates[0]);
-      }
-    }
-    // An explicit override outranks a public stop code that happens to match.
-    for (const [published, stopId] of Object.entries(options.stopIdOverrides ?? {}))
-      stopAliases.set(
-        namespaceFeedId(published, options.idNamespace),
-        namespaceFeedId(stopId, options.idNamespace),
-      );
+    const stopAliases = yield* readStopAliases(options);
     const identity = {
       completeTripUpdates: options.completeTripUpdates,
       stopSequenceZero: options.stopSequenceZero,
@@ -359,6 +377,7 @@ export function prepareScheduledPredictions(
       routeInterpretation: options.routeInterpretation,
       idNamespace: options.idNamespace,
       stopAliases,
+      staticTripIds: options.staticTripIds,
       tripDirectionExtension: options.tripDirectionExtension,
       trackedTripIds: options.trackedTripIds,
       readAt: options.readAt,

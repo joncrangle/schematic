@@ -602,6 +602,35 @@ describe("NearbyTransit inferred-direction collapse", () => {
     expect(collapsedDirectionLabel(southbound)).toBe("Southbound → Fairway Station");
   });
 
+  it("reads a joined prediction's direction from its static trip, not from its own colliding ID", async () => {
+    const stop = makeStop("s1", 43.7, ["7"]);
+    const results = await runNearby(
+      stop,
+      new Map([
+        ["7:0", Option.some(makeDetails(0, [stop], "East End"))],
+        ["7:1", Option.some(makeDetails(1, [stop], "West End"))],
+      ]),
+      [
+        makePrediction("s1", 1, NOW + 300_000, { tripId: "reused", staticTripId: "westward" }),
+        makePrediction("s1", 0, NOW + 600_000, { tripId: "reused-too", staticTripId: null }),
+      ],
+      DIRECTIONED_AGENCY,
+      new Map([
+        ["westward", 1],
+        ["reused", 0],
+        ["reused-too", 1],
+      ]),
+    );
+    const times = results[0]?.directions?.map(({ directionId, arrivals }) => [
+      directionId,
+      arrivals,
+    ]);
+    expect(times).toEqual([
+      [0, [NOW + 600_000]],
+      [1, [NOW + 300_000]],
+    ]);
+  });
+
   it("labels known (non-inferred) destinations with compass context", () => {
     // Rule (a): destination present and NOT inferred -> `{label} → {destination}`.
     const known = {

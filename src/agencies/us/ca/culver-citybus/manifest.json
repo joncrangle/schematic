@@ -96,6 +96,7 @@
       {
         "kind": "trip_updates",
         "url": "https://nextccbus.org/gtfsrt/trips",
+        "tripJoin": "stops-and-time",
         "format": "protobuf",
         "scheduleOnlyPredictions": "drop",
         "stopIdOverrides": {
