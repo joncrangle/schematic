@@ -62,6 +62,11 @@ function compile() {
     /** A place whose closure a "we are closed" may mean instead of the service. */
     office:
       /\b(?:offices?|lobby|counters?|city hall|administrat\w+|customer service cent(?:er|re))\b/u,
+    /** Today joined to another day, which would otherwise be the only one read. */
+    todayAnd: new RegExp(
+      String.raw`\b(?:today|tonight),? (?:and|or|&|through|thru) (?:tomorrow|${DATE})`,
+      "u",
+    ),
     date: new RegExp(
       String.raw`(?<lead>\b(?:until|through|thru|to|till|by|resum\w*(?: (?:service|on|regular))*|reopen\w*(?: on)?|starting|beginning|effective|from|starts|since|as of)(?: on)? |- ?)?(?:(?:(?<weekday>${WEEKDAY}),? )?(?<month>${MONTH})\.? (?<day>\d{1,2})(?:st|nd|rd|th)?(?:,? (?<year>\d{4}))?(?<more>(?:(?:,| and|,? &| ?-| through| to) ?\d{1,2}(?!\d|:| ?[ap]\.?m)(?:st|nd|rd|th)?)*)|(?<alone>${WEEKDAY})\b|(?<holiday>christmas|new year'?s) (?<eve>eve|day)\b)`,
       "gu",
@@ -86,9 +91,15 @@ function patternsOf({ name, shortName }: Agency) {
 
 /**
  * Whether the days a text names include today, or undefined when it names none that start it.
- * A bare weekday or "tomorrow" is read from the day the text was posted.
+ * A bare weekday or "tomorrow" is read from the day the text was posted. Given `since`, wording
+ * that gives only its end starts on that day.
  */
-function coversToday(text: string, today: number, posted = today): boolean | undefined {
+function coversToday(
+  text: string,
+  today: number,
+  posted = today,
+  since?: number,
+): boolean | undefined {
   const starts: number[] = [];
   const ends: number[] = [];
   let isOpen = /\buntil further notice\b/u.test(text);
@@ -116,15 +127,20 @@ function coversToday(text: string, today: number, posted = today): boolean | und
         .map((candidate) => Date.parse(`${named[1]} ${named[0]} ${candidate} UTC`))
         .reduce((a, b) => (Math.abs(b - today) < Math.abs(a - today) ? b : a));
     }
-    (isEnd ? ends : starts).push(first);
+    // Service is back on the day it resumes.
+    if (/^(?:resum|reopen)/u.test(lead)) ends.push(first - DAY);
+    else (isEnd ? ends : starts).push(first);
     for (const [joined, number] of more.matchAll(/[^\d]*(\d+)\D*/gu)) {
       const date = new Date(first);
       const other = Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), Number(number));
       (/-|through|to/u.test(joined) ? ends : starts).push(other);
     }
   }
-  if (/\btomorrow\b/u.test(text) && !/\b(?:today|tonight|now)\b/u.test(text))
+  const isTodayJoined = compiled!.todayAnd.test(text);
+  if (isTodayJoined) starts.push(posted);
+  if (/\btomorrow\b/u.test(text) && (isTodayJoined || !/\b(?:today|tonight|now)\b/u.test(text)))
     starts.push(posted + DAY);
+  if (!starts.length && since !== undefined) starts.push(since);
   if (!starts.length) return undefined;
   if (starts.includes(today)) return true;
   const first = Math.min(...starts);
@@ -185,12 +201,13 @@ export function statesWholeServiceStop(
     }
     if (index > 0 && isTitleBounded) return false;
     const above = all[index - 1];
+    // A day named apart from the statement starts it, and the statement may give the end.
     const days =
       coversToday(text, today, posted) ??
       (index > 1 && above && isDateAlone.test(above)
-        ? coversToday(above, today, posted)
+        ? coversToday(`${above}. ${text}`, today, posted)
         : undefined) ??
-      coversToday(title, today, posted);
-    return days ?? posted === today;
+      coversToday(`${title}. ${text}`, today, posted);
+    return days ?? coversToday(text, today, posted, posted) === true;
   });
 }

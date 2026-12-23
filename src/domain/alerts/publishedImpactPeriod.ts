@@ -73,11 +73,14 @@ interface StatedDays {
   readonly wording: string;
   /** Calendar days as UTC midnights. */
   readonly days: readonly number[];
+  /** A loss with no end, from its first day on. */
+  readonly isOpen: boolean;
 }
 
 /** The days each match names, with those listed after it; the pattern's first group is a date. */
 function statedDays(description: string, pattern: RegExp, reference: number): StatedDays[] {
   const text = description.replace(/[^\S\n]+/gu, " ");
+  const isUnresumed = /\bnot (?:yet )?(?:been )?resumed\b/iu.test(text);
   const read = (caption: string, from: number) =>
     readableDate(() => calendarCaption(caption.replace(/(\d)(?:st|nd|rd|th)\b/giu, "$1"), from))
       ?.startsAt;
@@ -117,17 +120,33 @@ function statedDays(description: string, pattern: RegExp, reference: number): St
     let to = breaks.find((at) => at >= end) ?? text.length;
     if (before && before.end > from) from = turn(before.end, start) ?? before.end;
     if (after && after.start < to) to = turn(end, after.start) ?? after.start;
-    return { wording: text.slice(from, to), days };
+    const wording = text.slice(from, to);
+    const isOpen =
+      /\buntil further notice\b/iu.test(wording) ||
+      (isUnresumed && (LOSS.test(wording) || /\bdetour\b/iu.test(wording)));
+    return { wording, days, isOpen };
   });
 }
 
 /** Each day kept apart, so service between them never reads as stopped. */
-function periodOf(stated: readonly StatedDays[], timeZone: string): StatedPeriod | undefined {
-  const days = [...new Set(stated.flatMap((item) => item.days))]
+function periodOf(
+  stated: readonly StatedDays[],
+  timeZone: string,
+  feedEnd: number | undefined,
+): StatedPeriod | undefined {
+  const openDay = Math.min(...stated.flatMap(({ isOpen, days }) => (isOpen ? [days[0]!] : [])));
+  const days: AlertPeriod[] = [...new Set(stated.flatMap((item) => item.days))]
+    .filter((day) => day < openDay)
     .sort((a, b) => a - b)
     .map((day) => zonedPeriod({ startsAt: day, endsAt: day + DAY }, timeZone));
-  if (!days.length) return undefined;
-  const span = { startsAt: days[0]!.startsAt, endsAt: days.at(-1)!.endsAt };
+  if (Number.isFinite(openDay)) {
+    const startsAt = midnightInZone(openDay, timeZone);
+    // The feed's own end stands unless it falls before the loss.
+    days.push({ startsAt, endsAt: feedEnd && feedEnd > startsAt ? feedEnd : undefined });
+  }
+  const startsAt = days[0]?.startsAt;
+  if (startsAt === undefined) return undefined;
+  const span = { startsAt, endsAt: days.at(-1)!.endsAt };
   return days.length > 1 ? { ...span, days } : span;
 }
 
@@ -224,6 +243,7 @@ function statedImpactPeriod(alert: GenericAlert, timeZone: string): StatedPeriod
         reference,
       ),
       timeZone,
+      alert.endsAt,
     );
     if (period) return period;
   }
@@ -243,6 +263,7 @@ function statedImpactPeriod(alert: GenericAlert, timeZone: string): StatedPeriod
     const period = periodOf(
       lost.length ? lost : changed.length ? changed : dated.slice(0, 1),
       timeZone,
+      alert.endsAt,
     );
     if (period) return period;
   }
@@ -258,14 +279,7 @@ function statedImpactPeriod(alert: GenericAlert, timeZone: string): StatedPeriod
       : undefined;
     if (period) return zonedPeriod(period, timeZone);
   }
-  const period = periodOf(losses, timeZone);
-  const isOpenEnded =
-    /\bnot (?:yet )?(?:been )?resumed\b/iu.test(text) ||
-    losses.some(({ wording }) => /\buntil further notice\b/iu.test(wording));
-  if (!period || !isOpenEnded) return period;
-  // The feed's own end stands unless it falls before the loss.
-  const endsAt = alert.endsAt && alert.endsAt > period.startsAt ? alert.endsAt : undefined;
-  return { startsAt: period.startsAt, endsAt };
+  return periodOf(losses, timeZone, alert.endsAt);
 }
 
 const RANGE_DAY = String.raw`(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), ([A-Z][a-z]{2,8})\.? (\d{1,2})`;

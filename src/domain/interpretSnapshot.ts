@@ -44,6 +44,7 @@ import {
   alertEffectName as effectName,
   STRUCTURED_ALERT_EFFECTS,
   type AlertStopClosurePattern,
+  NO_SERVICE_CHANGE,
   RAISE_EXEMPT_CLAUSES,
 } from "~/domain/alerts/rules";
 import {
@@ -398,12 +399,22 @@ function winningRule(
 
 /** What an alert's rules, effect and wording state, apart from the platforms it selects. */
 function classifyStatement(
-  alert: GenericAlert,
+  source: GenericAlert,
   baselineRules: readonly AlertInterpretationRule[],
   rules: readonly AlertInterpretationRule[],
   structured: AlertClassification | undefined,
   agency?: InterpretSnapshotOptions["manifest"],
 ): AlertClassification {
+  const withoutDenials = (text: string) => text.replace(NO_SERVICE_CHANGE, ".");
+  const alert = {
+    ...source,
+    title: source.title && withoutDenials(source.title),
+    description: source.description && withoutDenials(source.description),
+    sourceTranslations: source.sourceTranslations?.map((translation) => ({
+      ...translation,
+      text: withoutDenials(translation.text),
+    })),
+  };
   const matchingRule = winningRule(alert, rules, agency);
   // A matching manifest rule is an explicit, agency-owned refinement. It
   // therefore wins over the protocol fallback; priority resolves overlaps.

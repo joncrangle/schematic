@@ -1210,6 +1210,8 @@ severe on the days it states. There, wording without a date holds only on the da
 posted or until further notice. Service that runs that day, a stop for part of the day, or a
 closed office leaves the rating alone.
 
+Wording such as "no service changes" or "no service disruptions" never counts as "no service".
+
 `plainImpact` matches an English notice that plainly states one thing, for an agency whose other
 notices all rate severe:
 
