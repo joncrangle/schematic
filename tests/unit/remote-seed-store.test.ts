@@ -106,9 +106,7 @@ const readUsage = (fetch: ReturnType<typeof usage>) =>
 const groups = (...rows: number[]) => ({
   data: {
     viewer: {
-      accounts: [
-        { d1AnalyticsAdaptiveGroups: rows.map((rowsWritten) => ({ sum: { rowsWritten } })) },
-      ],
+      accounts: [{ today: rows.map((rowsWritten) => ({ sum: { rowsWritten } })) }],
     },
   },
   errors: null,
@@ -118,8 +116,8 @@ it("sums today's D1 row writes across every database", async () => {
   const fetch = usage(200, groups(60_000, 4_000));
 
   expect(await readUsage(fetch)).toBe(64_000);
-  const { variables } = JSON.parse(String(fetch.mock.calls[0]![1]!.body));
-  expect(variables).toEqual({ accountTag: "account", date: "2026-12-22" });
+  const { query } = JSON.parse(String(fetch.mock.calls[0]![1]!.body));
+  expect(query).toContain('date_geq: "2026-12-22", date_leq: "2026-12-22"');
 });
 
 it.each([
