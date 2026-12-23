@@ -260,6 +260,16 @@
     "lineIds": ["1-VER", "3-VER", "6-VER", "9-VER", "90-VER", "60-VER"],
     "rules": [
       {
+        "priority": 210,
+        "match": {
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike)\\b)(?![\\s\\S]*\\bno service\\b(?! for route \\d))[\\s\\S]*\\bvernon regional transit will operate on sunday service schedule \\(routes 1-9\\)[^.]*\\bno service for route 90\\b",
+            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike)\\b)[\\s\\S]*\\bplease be advised that due to the christmas holiday season starting \\w+ \\d+, \\d+, shuswap regional transit and handydart will not be operating on the following days:"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
         "priority": 100,
         "match": {
           "effects": ["DETOUR"]

@@ -123,6 +123,17 @@
     },
     "rules": [
       {
+        "priority": 210,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike|detour\\w*)\\b)[\\s\\S]*\\bbuses (?:will|do) not run\\b"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
+      {
         "priority": 200,
         "raisesOnly": true,
         "match": {

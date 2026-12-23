@@ -145,8 +145,21 @@
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/Vancouver",
+    "closureNames": ["Smithers and District Transit System"],
     "lineIds": ["22-SMI", "23-SMI"],
     "rules": [
+      {
+        "priority": 210,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike|detour\\w*)\\b)(?![\\s\\S]*\\bno service (?:to|at|for|along|between|past)\\b)[\\s\\S]*\\bno (?:transit )?service\\b"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
       {
         "priority": 100,
         "match": {

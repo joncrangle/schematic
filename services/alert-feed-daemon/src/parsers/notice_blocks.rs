@@ -432,9 +432,9 @@ fn period(lines: &[&str], zone: Zone, now: i64) -> Period {
     }
 }
 
-/// The start of the one day a notice is about: its title names the day it expires, and
+/// The one day a notice is about: its title names the day it expires, and
 /// nothing in it names another time. Any doubt leaves the notice open.
-fn single_day(title: &str, lines: &[&str], zone: Zone) -> Option<i64> {
+fn single_day(title: &str, lines: &[&str], zone: Zone) -> Option<(i64, i64)> {
     let text = lines.join("\n");
     let mut expires = EXPIRES.captures_iter(&text);
     let (Some(date), None) = (expires.next(), expires.next()) else {
@@ -458,7 +458,10 @@ fn single_day(title: &str, lines: &[&str], zone: Zone) -> Option<i64> {
         return None;
     }
     let date = NaiveDate::from_ymd_opt(day[2].try_into().ok()?, day[0], day[1])?;
-    local(date, 0, 0, zone)
+    Some((
+        local(date, 0, 0, zone)?,
+        local(date.succ_opt()?, 0, 0, zone)?,
+    ))
 }
 
 fn short_title(line: &str) -> String {
@@ -685,8 +688,12 @@ pub fn decode(
             times.starts_at = start;
             times.ends_at = Some(end);
         }
-        if times.starts_at == 0 && times.ends_at.is_none() {
-            times.starts_at = single_day(&title, &lines, zone).unwrap_or(0);
+        if times.starts_at == 0
+            && times.ends_at.is_none()
+            && let Some((start, end)) = single_day(&title, &lines, zone)
+        {
+            times.starts_at = start;
+            times.ends_at = Some(end);
         }
         // A publication date only stands in for a period the notice does not state.
         if is_open(&times) {

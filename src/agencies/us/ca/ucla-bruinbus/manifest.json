@@ -82,6 +82,7 @@
     }
   ],
   "alertInterpretation": {
+    "titleDateTimezone": "America/Los_Angeles",
     "lineIds": ["U1", "U2", "U5"],
     "routeLineMap": {
       "0e10f7df-29e9-4573-aa6d-590e1db92a3e": "U1",

@@ -1811,6 +1811,8 @@ export const AlertInterpretationConfigSchema = Schema.Struct({
    * plainly stated full closure is added beside the unchanged notice on its day.
    */
   datedSentencesTimezone: Schema.optional(TimeZoneSchema),
+  /** Other names the operator's own notices give the whole service, for reading its closures. */
+  closureNames: Schema.optional(NonEmptyStringArraySchema),
   /** Preserve verified machine service windows when title dates are publication captions. */
   preserveFeedPeriods: Schema.optional(Schema.Boolean),
   /** Exact publisher timestamp used to mean an unknown retirement. */
