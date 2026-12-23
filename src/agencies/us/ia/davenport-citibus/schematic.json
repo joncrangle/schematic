@@ -1,0 +1,739 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 860,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Orange",
+      "color": "#F7AD23",
+      "points": [
+        {
+          "x": 560,
+          "y": 640
+        },
+        {
+          "x": 340,
+          "y": 640
+        },
+        {
+          "x": 200,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Teal",
+      "color": "#52D3F7",
+      "points": [
+        {
+          "x": 560,
+          "y": 640
+        },
+        {
+          "x": 700,
+          "y": 640
+        },
+        {
+          "x": 760,
+          "y": 580
+        },
+        {
+          "x": 760,
+          "y": 370
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Yellow",
+      "color": "#FCFC51",
+      "points": [
+        {
+          "x": 560,
+          "y": 640
+        },
+        {
+          "x": 620,
+          "y": 580
+        },
+        {
+          "x": 820,
+          "y": 580
+        },
+        {
+          "x": 880,
+          "y": 520
+        },
+        {
+          "x": 880,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Brown",
+      "color": "#8A7A3A",
+      "points": [
+        {
+          "x": 620,
+          "y": 700
+        },
+        {
+          "x": 560,
+          "y": 640
+        },
+        {
+          "x": 620,
+          "y": 580
+        },
+        {
+          "x": 660,
+          "y": 540
+        },
+        {
+          "x": 700,
+          "y": 540
+        },
+        {
+          "x": 760,
+          "y": 480
+        },
+        {
+          "x": 920,
+          "y": 480
+        },
+        {
+          "x": 960,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Pink",
+      "color": "#F7ABF6",
+      "points": [
+        {
+          "x": 560,
+          "y": 640
+        },
+        {
+          "x": 400,
+          "y": 480
+        },
+        {
+          "x": 400,
+          "y": 140
+        },
+        {
+          "x": 340,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Purple",
+      "color": "#A01ED4",
+      "points": [
+        {
+          "x": 560,
+          "y": 640
+        },
+        {
+          "x": 520,
+          "y": 600
+        },
+        {
+          "x": 300,
+          "y": 600
+        },
+        {
+          "x": 200,
+          "y": 500
+        },
+        {
+          "x": 200,
+          "y": 370
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Magenta",
+      "color": "#E858A5",
+      "points": [
+        {
+          "x": 200,
+          "y": 370
+        },
+        {
+          "x": 840,
+          "y": 370
+        },
+        {
+          "x": 960,
+          "y": 490
+        },
+        {
+          "x": 960,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Green",
+      "color": "#10CC49",
+      "points": [
+        {
+          "x": 200,
+          "y": 370
+        },
+        {
+          "x": 200,
+          "y": 420
+        },
+        {
+          "x": 260,
+          "y": 480
+        },
+        {
+          "x": 920,
+          "y": 480
+        },
+        {
+          "x": 960,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Blue",
+      "color": "#0F45D9",
+      "points": [
+        {
+          "x": 200,
+          "y": 370
+        },
+        {
+          "x": 200,
+          "y": 320
+        },
+        {
+          "x": 260,
+          "y": 260
+        },
+        {
+          "x": 820,
+          "y": 260
+        },
+        {
+          "x": 880,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Red",
+      "color": "#F5112F",
+      "points": [
+        {
+          "x": 560,
+          "y": 640
+        },
+        {
+          "x": 560,
+          "y": 170
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "gtc",
+      "name": "Ground Transportation Center",
+      "x": 560,
+      "y": 640,
+      "lines": ["1", "2", "3", "4", "6", "7", "9"],
+      "label": {
+        "x": 554,
+        "y": 684,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "keota",
+      "name": "Fairmount & Keota",
+      "x": 200,
+      "y": 780,
+      "lines": ["1"],
+      "label": {
+        "x": 200,
+        "y": 816,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "rock-island",
+      "name": "Rock Island",
+      "x": 620,
+      "y": 700,
+      "lines": ["7"],
+      "label": {
+        "x": 644,
+        "y": 706,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "st-ambrose",
+      "name": "St. Ambrose",
+      "x": 560,
+      "y": 480,
+      "lines": ["4", "8"],
+      "label": {
+        "x": 542,
+        "y": 458,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "main-street-hub",
+      "name": "Main Street Hub",
+      "x": 560,
+      "y": 370,
+      "lines": ["4", "10"],
+      "label": {
+        "x": 578,
+        "y": 348,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "53rd-street-hub",
+      "name": "53rd Street Hub",
+      "x": 560,
+      "y": 260,
+      "lines": ["4", "5"],
+      "label": {
+        "x": 578,
+        "y": 238,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "welcome-way",
+      "name": "65th & Welcome Way",
+      "x": 560,
+      "y": 170,
+      "lines": ["4"],
+      "label": {
+        "x": 584,
+        "y": 174,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "53rd-division",
+      "name": "53rd & Division",
+      "x": 400,
+      "y": 260,
+      "lines": ["5", "6"],
+      "label": {
+        "x": 382,
+        "y": 238,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "nw-72nd",
+      "name": "NW Blvd & 72nd",
+      "x": 340,
+      "y": 80,
+      "lines": ["6"],
+      "label": {
+        "x": 316,
+        "y": 84,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "west-walmart",
+      "name": "West Walmart",
+      "x": 200,
+      "y": 370,
+      "lines": ["5", "8", "9", "10"],
+      "label": {
+        "x": 174,
+        "y": 374,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "east-walmart",
+      "name": "East Walmart",
+      "x": 880,
+      "y": 200,
+      "lines": ["3", "5"],
+      "label": {
+        "x": 906,
+        "y": 204,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "rhythm-city-casino",
+      "name": "Rhythm City Casino",
+      "x": 880,
+      "y": 100,
+      "lines": ["3"],
+      "label": {
+        "x": 906,
+        "y": 104,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "spring-st-hub",
+      "name": "Spring St Hub",
+      "x": 760,
+      "y": 370,
+      "lines": ["2", "10"],
+      "label": {
+        "x": 772,
+        "y": 348,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "genesis-east",
+      "name": "Genesis East",
+      "x": 760,
+      "y": 480,
+      "lines": ["2", "7", "8"],
+      "label": {
+        "x": 742,
+        "y": 458,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "burlington-coat-factory",
+      "name": "Burlington Coat Factory",
+      "x": 960,
+      "y": 520,
+      "lines": ["7", "8", "10"],
+      "label": {
+        "x": 960,
+        "y": 560,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["gtc", "keota"],
+    "2": ["gtc", "genesis-east", "spring-st-hub"],
+    "3": ["gtc", "east-walmart", "rhythm-city-casino"],
+    "4": ["gtc", "st-ambrose", "main-street-hub", "53rd-street-hub", "welcome-way"],
+    "5": ["west-walmart", "53rd-division", "53rd-street-hub", "east-walmart"],
+    "6": ["gtc", "53rd-division", "nw-72nd"],
+    "7": ["rock-island", "gtc", "genesis-east", "burlington-coat-factory"],
+    "8": ["west-walmart", "st-ambrose", "genesis-east", "burlington-coat-factory"],
+    "9": ["gtc", "west-walmart"],
+    "10": ["west-walmart", "main-street-hub", "spring-st-hub", "burlington-coat-factory"]
+  },
+  "stationAliases": {
+    "id:4206425": "gtc",
+    "id:4206403": "keota",
+    "id:4206393": "rock-island",
+    "id:4206390": "st-ambrose",
+    "id:4206411": "st-ambrose",
+    "id:4209726": "st-ambrose",
+    "id:4209742": "st-ambrose",
+    "id:4206426": "main-street-hub",
+    "id:4206430": "main-street-hub",
+    "id:4206388": "53rd-street-hub",
+    "id:4206410": "53rd-street-hub",
+    "id:4206409": "welcome-way",
+    "id:4206398": "53rd-division",
+    "id:4206401": "53rd-division",
+    "id:4206406": "53rd-division",
+    "id:4206408": "53rd-division",
+    "id:4206407": "nw-72nd",
+    "id:4206428": "west-walmart",
+    "id:4206414": "east-walmart",
+    "id:4206413": "rhythm-city-casino",
+    "id:4206431": "spring-st-hub",
+    "id:4206417": "genesis-east",
+    "id:4206418": "genesis-east",
+    "id:4206432": "burlington-coat-factory"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 270,
+      "y": 672,
+      "color": "#F7AD23",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 792,
+      "y": 420,
+      "color": "#52D3F7",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 912,
+      "y": 330,
+      "color": "#FCFC51",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 528,
+      "y": 215,
+      "color": "#F5112F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 700,
+      "y": 228,
+      "color": "#0F45D9",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 368,
+      "y": 380,
+      "color": "#F7ABF6",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 890,
+      "y": 448,
+      "color": "#8A7A3A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 330,
+      "y": 512,
+      "color": "#10CC49",
+      "textColor": "#000000"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 330,
+      "y": 632,
+      "color": "#A01ED4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 300,
+      "y": 338,
+      "color": "#E858A5",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1150,
+      "minY": 40,
+      "maxY": 840
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -90.63,
+    "refLonEast": -90.513,
+    "refXWest": 200,
+    "refXEast": 960,
+    "refLatNorth": 41.5946,
+    "refLatSouth": 41.5038,
+    "refYNorth": 80,
+    "refYSouth": 780
+  },
+  "stationIndex": [
+    {
+      "id": "53rd-division",
+      "schematicId": "53rd-division",
+      "name": "53rd & Division",
+      "lat": 41.574607849121094,
+      "lon": -90.60005187988281,
+      "lines": ["5", "6"],
+      "platformIds": ["4206398", "4206401", "4206406", "4206408"],
+      "departureRouteIds": ["76121", "76122"]
+    },
+    {
+      "id": "53rd-street-hub",
+      "schematicId": "53rd-street-hub",
+      "name": "53rd Street Hub",
+      "lat": 41.57396697998047,
+      "lon": -90.56813049316406,
+      "lines": ["4", "5"],
+      "platformIds": ["4206388", "4206410"],
+      "departureRouteIds": ["76122", "76123"]
+    },
+    {
+      "id": "4206409",
+      "schematicId": "welcome-way",
+      "name": "65th & Welcome Way",
+      "lat": 41.585357666015625,
+      "lon": -90.57609558105469,
+      "lines": ["4"],
+      "platformIds": ["4206409"],
+      "departureRouteIds": ["76123"]
+    },
+    {
+      "id": "4206432",
+      "schematicId": "burlington-coat-factory",
+      "name": "Burlington Coat Factory",
+      "lat": 41.53696823120117,
+      "lon": -90.5193099975586,
+      "lines": ["10", "7", "8"],
+      "platformIds": ["4206432"],
+      "departureRouteIds": ["76117", "76119", "76120"]
+    },
+    {
+      "id": "4206414",
+      "schematicId": "east-walmart",
+      "name": "East Walmart",
+      "lat": 41.58184051513672,
+      "lon": -90.52638244628906,
+      "lines": ["3", "5"],
+      "platformIds": ["4206414"],
+      "departureRouteIds": ["76122", "76124"]
+    },
+    {
+      "id": "4206403",
+      "schematicId": "keota",
+      "name": "Fairmount & Keota",
+      "lat": 41.503849029541016,
+      "lon": -90.63008880615234,
+      "lines": ["1"],
+      "platformIds": ["4206403"],
+      "departureRouteIds": ["76126"]
+    },
+    {
+      "id": "genesis-east",
+      "schematicId": "genesis-east",
+      "name": "Genesis East",
+      "lat": 41.54290771484375,
+      "lon": -90.55618286132812,
+      "lines": ["2", "7", "8"],
+      "platformIds": ["4206417", "4206418"],
+      "departureRouteIds": ["76119", "76120", "76125"]
+    },
+    {
+      "id": "4206425",
+      "schematicId": "gtc",
+      "name": "Ground Transportation Center",
+      "lat": 41.52071762084961,
+      "lon": -90.57787322998047,
+      "lines": ["1", "2", "3", "4", "6", "7", "9"],
+      "platformIds": ["4206425"],
+      "departureRouteIds": ["22", "76118", "76120", "76121", "76123", "76124", "76125", "76126"]
+    },
+    {
+      "id": "main-street-hub",
+      "schematicId": "main-street-hub",
+      "name": "Main Street Hub",
+      "lat": 41.55946731567383,
+      "lon": -90.5753402709961,
+      "lines": ["10", "4"],
+      "platformIds": ["4206426", "4206430"],
+      "departureRouteIds": ["22", "76117", "76123"]
+    },
+    {
+      "id": "4206407",
+      "schematicId": "nw-72nd",
+      "name": "NW Blvd & 72nd",
+      "lat": 41.593467712402344,
+      "lon": -90.61277770996094,
+      "lines": ["6"],
+      "platformIds": ["4206407"],
+      "departureRouteIds": ["76121"]
+    },
+    {
+      "id": "4206413",
+      "schematicId": "rhythm-city-casino",
+      "name": "Rhythm City Casino",
+      "lat": 41.59385681152344,
+      "lon": -90.52996826171875,
+      "lines": ["3"],
+      "platformIds": ["4206413"],
+      "departureRouteIds": ["76124"]
+    },
+    {
+      "id": "4206393",
+      "schematicId": "rock-island",
+      "name": "Rock Island",
+      "lat": 41.51130294799805,
+      "lon": -90.57196807861328,
+      "lines": ["7"],
+      "platformIds": ["4206393"],
+      "departureRouteIds": ["22", "76120"]
+    },
+    {
+      "id": "4206431",
+      "schematicId": "spring-st-hub",
+      "name": "Spring St Hub",
+      "lat": 41.5536994934082,
+      "lon": -90.54784393310547,
+      "lines": ["10", "2"],
+      "platformIds": ["4206431"],
+      "departureRouteIds": ["76117", "76125"]
+    },
+    {
+      "id": "st-ambrose",
+      "schematicId": "st-ambrose",
+      "name": "St. Ambrose",
+      "lat": 41.541717529296875,
+      "lon": -90.58268737792969,
+      "lines": ["4", "8"],
+      "platformIds": ["4206390", "4206411", "4209726", "4209742"],
+      "departureRouteIds": ["76119", "76121", "76123"]
+    },
+    {
+      "id": "4206428",
+      "schematicId": "west-walmart",
+      "name": "West Walmart",
+      "lat": 41.558712005615234,
+      "lon": -90.62110900878906,
+      "lines": ["10", "5", "8", "9"],
+      "platformIds": ["4206428"],
+      "departureRouteIds": ["76117", "76118", "76119", "76122"]
+    }
+  ]
+}
