@@ -281,11 +281,95 @@
       "language": "en",
       "defaultEffect": "UNKNOWN_EFFECT",
       "coverage": "partial"
+    },
+    {
+      "type": "web",
+      "parser": "notice-list",
+      "url": "https://www.communitytransit.org/rider-alerts",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "noticeList": {
+        "script": "alerts-data",
+        "items": "scheduledAlerts",
+        "id": "Id",
+        "title": "Title",
+        "description": "Description",
+        "routes": {
+          "items": "Routes"
+        }
+      },
+      "routeNames": {
+        "101": ["101"],
+        "102": ["102"],
+        "103": ["103"],
+        "106": ["106"],
+        "109": ["109"],
+        "111": ["111"],
+        "112": ["112"],
+        "114": ["114"],
+        "117": ["117"],
+        "119": ["119"],
+        "120": ["120"],
+        "121": ["121"],
+        "130": ["130"],
+        "166": ["166"],
+        "201": ["201"],
+        "202": ["202"],
+        "209": ["209"],
+        "220": ["220"],
+        "222": ["222"],
+        "230": ["230"],
+        "240": ["240"],
+        "270": ["270"],
+        "271": ["271"],
+        "280": ["280"],
+        "701": ["701", "Swift Blue"],
+        "702": ["702", "Swift Green"],
+        "703": ["703", "Swift Orange"],
+        "901": ["901"],
+        "903": ["903"],
+        "904": ["904"],
+        "905": ["905"],
+        "907": ["907"],
+        "908": ["908"],
+        "909": ["909"]
+      }
     }
   ],
   "alertInterpretation": {
     "lineIds": ["701", "702", "703", "102", "201", "202", "230", "271"],
     "rules": [
+      {
+        "priority": 250,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-list-unrouted"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-list",
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
       {
         "priority": 100,
         "match": {

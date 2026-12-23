@@ -67,6 +67,8 @@ function compile() {
       /\b(?:operat\w*|runs?|running|(?:re)?open\w*|clos\w+|cancel\w*|suspen\w*|resum\w*|extend\w*|chang\w*|except\w*|unless|however|but|although|instead|only|limited|reduced|modified|regular\w*|normal\w*)\b/iu,
     /** A category that covers every route. */
     allRoutes: /^all routes$/iu,
+    /** A heading over dated rows that covers everything the agency runs. */
+    agencyHeading: /^(?<subject>.+) will (?:operate|run) ?:$/iu,
     /** A caption of the days a notice is posted for. */
     postedRange: /^(\d{1,2}\/\d{1,2}\/\d{2}) ?[-\u2013\u2014] ?(\d{1,2}\/\d{1,2}\/\d{2})$/u,
     allOf: /^all (?<name>.+?) (?:services?|routes|buses)$/iu,
@@ -338,7 +340,14 @@ function sentenceClosures(
     if (isClosure && typeof reading === "object")
       for (const day of reading.days) if (!closures.has(day)) closures.set(day, plain(sentence));
 
-  const others = read.filter(({ reading, isClosure }) => !isClosure && reading !== "harmless");
+  const isAgencyHeading = (sentence: string) => {
+    const subject = compiled!.agencyHeading.exec(plain(sentence))?.groups?.subject;
+    return subject !== undefined && namesAgency(subject, agency);
+  };
+  const others = read.filter(
+    ({ sentence, reading, isClosure }) =>
+      !isClosure && reading !== "harmless" && !isAgencyHeading(sentence),
+  );
   // Posted days close a notice. Anywhere else a range may be about what follows it.
   const last = body.filter(({ sentence }) => !/^\[[^\]]*\]\([^)]*\)$/u.test(sentence)).at(-1);
   const stated = closures.size;

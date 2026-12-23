@@ -1,0 +1,426 @@
+{
+  "source": "https://example.test/alerts",
+  "now": 1799593200000,
+  "timeZone": "America/New_York",
+  "routeNames": { "R4": ["4"], "R7": ["7", "Harbor Line"], "R7X": ["7X"] },
+  "notice": {
+    "effect": "UNKNOWN_EFFECT",
+    "category": "notice-list",
+    "routeIds": [],
+    "stopScoped": false,
+    "startsAt": 0
+  },
+  "cases": [
+    {
+      "name": "reads an embedded list and leaves a notice with an undeclared route network-wide",
+      "noticeList": {
+        "script": "notices-data",
+        "items": "scheduled",
+        "id": "Id",
+        "title": "Title",
+        "description": "Body",
+        "routes": { "items": "Routes" }
+      },
+      "body": "<!doctype html><html><body><script id=\"other-data\">{}</script><script type=\"application/json\" id=\"notices-data\">{\"scheduled\": [{\"Id\": \"a1\", \"Title\": \"Stop 12 closed &amp; moved\", \"Body\": \"<p>Use <b>Elm St</b>.</p><p>Until May</p>\", \"Routes\": [\"4\", \"7x\"]}, {\"Id\": \"a2\", \"Title\": \"Bridge work\", \"Body\": \"<p>Route 4 and others</p>\", \"Routes\": [\"4\", \"99\"]}], \"other\": [{\"Id\": \"z\"}]}</script></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/alerts#a1",
+          "title": "Stop 12 closed & moved",
+          "description": "Use Elm St.\nUntil May\n[Details](https://example.test/alerts)",
+          "routeIds": ["R4", "R7X"]
+        },
+        {
+          "id": "https://example.test/alerts#a2",
+          "title": "Bridge work",
+          "description": "Route 4 and others\n[Details](https://example.test/alerts)",
+          "category": "notice-list-unrouted",
+          "routeIds": []
+        }
+      ]
+    },
+    {
+      "name": "keeps this operator's notices from a shared list, with the effects that state no loss",
+      "noticeList": {
+        "items": "data",
+        "id": "id",
+        "title": "title",
+        "description": "text",
+        "routes": {
+          "items": "routes",
+          "label": "name",
+          "operator": { "field": "agency", "ids": ["us"] }
+        },
+        "range": "range",
+        "effect": "label",
+        "link": "url",
+        "omitLinkHosts": ["neighbour.test"],
+        "omitPrefixes": ["For the complete list"]
+      },
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "title": "Elm St detour",
+            "text": "<p>Buses skip Elm St</p>",
+            "label": "Detour",
+            "range": "From Jan 9 to 11",
+            "url": "https://example.test/elm_(st)",
+            "routes": [
+              { "agency": "us", "name": "4" },
+              { "agency": "them", "name": "88" }
+            ]
+          },
+          {
+            "id": 2,
+            "title": "Their detour",
+            "text": "x",
+            "label": "Detour",
+            "range": "",
+            "url": "",
+            "routes": [{ "agency": "them", "name": "4" }]
+          },
+          {
+            "id": 3,
+            "title": "Their holiday",
+            "text": "x",
+            "label": "No service",
+            "range": "",
+            "url": "https://www.neighbour.test/holiday",
+            "routes": []
+          },
+          {
+            "id": 4,
+            "title": "Stop closed",
+            "text": "Stop 9",
+            "label": "No service",
+            "range": "",
+            "url": "https://www.neighbour.test/stop",
+            "routes": [{ "agency": "us", "name": "7" }]
+          },
+          {
+            "id": 5,
+            "title": "All alerts",
+            "text": "For the complete list, see our site",
+            "label": "Other effect",
+            "range": "",
+            "url": "",
+            "routes": []
+          },
+          {
+            "id": 6,
+            "title": "Route 4 stop moved",
+            "text": "",
+            "label": "Stop moved",
+            "range": "",
+            "url": "javascript:void(0)",
+            "routes": []
+          },
+          {
+            "id": 7,
+            "title": "Service suspended",
+            "text": "",
+            "label": "No service",
+            "range": "",
+            "url": "",
+            "routes": []
+          }
+        ]
+      },
+      "notices": [
+        {
+          "id": "https://example.test/alerts#1",
+          "title": "Elm St detour",
+          "description": "Buses skip Elm St\n[Details](https://example.test/elm_%28st%29)",
+          "routeIds": ["R4"],
+          "effect": "DETOUR",
+          "startsAt": 1799470800000,
+          "endsAt": 1799730000000
+        },
+        {
+          "id": "https://example.test/alerts#4",
+          "title": "Stop closed",
+          "description": "Stop 9\n[Details](https://www.neighbour.test/stop)",
+          "routeIds": ["R7"]
+        },
+        {
+          "id": "https://example.test/alerts#6",
+          "title": "Route 4 stop moved",
+          "description": "[Details](https://example.test/alerts)",
+          "routeIds": ["R4"],
+          "effect": "STOP_MOVED"
+        },
+        {
+          "id": "https://example.test/alerts#7",
+          "title": "Service suspended",
+          "description": "[Details](https://example.test/alerts)",
+          "category": "notice-list-unrouted",
+          "routeIds": []
+        }
+      ]
+    },
+    {
+      "name": "reads local stamps, travel directions and a rider page, and numbers repeated IDs",
+      "noticeList": {
+        "items": "live.detours",
+        "id": "id",
+        "title": "description",
+        "routes": { "items": "routedirection", "label": "rt", "direction": "dir" },
+        "start": "startdate",
+        "end": "enddate",
+        "defaultEffect": "DETOUR",
+        "detailsUrl": "https://example.test/riders"
+      },
+      "body": {
+        "live": {
+          "detours": [
+            {
+              "id": "d",
+              "description": "Ice on Elm",
+              "state": "inactive",
+              "startdate": "20270110 08:00",
+              "enddate": "20270110 20:00",
+              "routedirection": [
+                { "rt": "7X", "dir": "OUT" },
+                { "rt": "7X", "dir": "OUT" },
+                { "rt": "7X", "dir": "IN" }
+              ]
+            },
+            {
+              "id": "d",
+              "description": "Ice on Oak",
+              "startdate": "20270110",
+              "enddate": "20270111",
+              "routedirection": [{ "rt": "4", "dir": "" }]
+            },
+            {
+              "id": "",
+              "description": "Ice on Ash",
+              "startdate": "20271340",
+              "enddate": "soon",
+              "routedirection": []
+            }
+          ]
+        }
+      },
+      "notices": [
+        {
+          "id": "https://example.test/alerts#d",
+          "title": "Ice on Elm",
+          "description": "Route 7X: OUT\nRoute 7X: IN\n[Details](https://example.test/riders)",
+          "effect": "DETOUR",
+          "routeIds": ["R7X"],
+          "startsAt": 1799586000000,
+          "endsAt": 1799629200000
+        },
+        {
+          "id": "https://example.test/alerts#d-2",
+          "title": "Ice on Oak",
+          "description": "[Details](https://example.test/riders)",
+          "effect": "DETOUR",
+          "routeIds": ["R4"],
+          "startsAt": 1799557200000,
+          "endsAt": 1799730000000
+        },
+        {
+          "id": "https://example.test/alerts#Ice on Ash",
+          "title": "Ice on Ash",
+          "description": "[Details](https://example.test/riders)",
+          "effect": "DETOUR",
+          "category": "notice-list-unrouted",
+          "routeIds": []
+        }
+      ]
+    },
+    {
+      "name": "reads worded periods and leaves one it can't trust open",
+      "noticeList": { "items": "data", "id": "id", "title": "title", "range": "range" },
+      "body": {
+        "data": [
+          { "id": "open", "title": "open", "range": "Until further notice" },
+          { "id": "start", "title": "start", "range": "From Mar 4, 2026 5:00 AM" },
+          { "id": "timed", "title": "timed", "range": "From Jan 9 5:00 PM to Jan 12 9:30 PM" },
+          { "id": "days", "title": "days", "range": "From Jan 9 to 11" },
+          { "id": "wraps", "title": "wraps", "range": "From Dec 20 to Feb 3, 2027" },
+          {
+            "id": "until",
+            "title": "until",
+            "range": "From Dec. 30, 2026 12:15 am until Jan. 31, 2027"
+          },
+          { "id": "on", "title": "on", "range": "On Jan 14, from 7:30 AM to 2:30 PM" },
+          { "id": "ended", "title": "ended", "range": "From Jan 2 to Jan 5" },
+          {
+            "id": "reversed",
+            "title": "reversed",
+            "range": "From Jan 9, 2027 5:00 PM to Jan 9, 2027 3:00 PM"
+          },
+          { "id": "unreal", "title": "unreal", "range": "From Feb 30 to Feb 31" },
+          { "id": "words", "title": "words", "range": "Weekdays in January" }
+        ]
+      },
+      "notices": [
+        {
+          "id": "https://example.test/alerts#open",
+          "title": "open",
+          "description": "[Details](https://example.test/alerts)",
+          "category": "notice-list-unrouted",
+          "routeIds": []
+        },
+        {
+          "id": "https://example.test/alerts#start",
+          "title": "start",
+          "description": "[Details](https://example.test/alerts)",
+          "category": "notice-list-unrouted",
+          "routeIds": [],
+          "startsAt": 1772618400000
+        },
+        {
+          "id": "https://example.test/alerts#timed",
+          "title": "timed",
+          "description": "[Details](https://example.test/alerts)",
+          "category": "notice-list-unrouted",
+          "routeIds": [],
+          "startsAt": 1799532000000,
+          "endsAt": 1799807400000
+        },
+        {
+          "id": "https://example.test/alerts#days",
+          "title": "days",
+          "description": "[Details](https://example.test/alerts)",
+          "category": "notice-list-unrouted",
+          "routeIds": [],
+          "startsAt": 1799470800000,
+          "endsAt": 1799730000000
+        },
+        {
+          "id": "https://example.test/alerts#wraps",
+          "title": "wraps",
+          "description": "[Details](https://example.test/alerts)",
+          "category": "notice-list-unrouted",
+          "routeIds": [],
+          "startsAt": 1797742800000,
+          "endsAt": 1801717200000
+        },
+        {
+          "id": "https://example.test/alerts#until",
+          "title": "until",
+          "description": "[Details](https://example.test/alerts)",
+          "category": "notice-list-unrouted",
+          "routeIds": [],
+          "startsAt": 1798607700000,
+          "endsAt": 1801458000000
+        },
+        {
+          "id": "https://example.test/alerts#on",
+          "title": "on",
+          "description": "[Details](https://example.test/alerts)",
+          "category": "notice-list-unrouted",
+          "routeIds": [],
+          "startsAt": 1799929800000,
+          "endsAt": 1799955000000
+        },
+        {
+          "id": "https://example.test/alerts#ended",
+          "title": "ended",
+          "description": "[Details](https://example.test/alerts)",
+          "category": "notice-list-unrouted",
+          "routeIds": [],
+          "startsAt": 1798866000000
+        },
+        {
+          "id": "https://example.test/alerts#reversed",
+          "title": "reversed",
+          "description": "[Details](https://example.test/alerts)",
+          "category": "notice-list-unrouted",
+          "routeIds": []
+        },
+        {
+          "id": "https://example.test/alerts#unreal",
+          "title": "unreal",
+          "description": "[Details](https://example.test/alerts)",
+          "category": "notice-list-unrouted",
+          "routeIds": []
+        },
+        {
+          "id": "https://example.test/alerts#words",
+          "title": "words",
+          "description": "[Details](https://example.test/alerts)",
+          "category": "notice-list-unrouted",
+          "routeIds": []
+        }
+      ]
+    },
+    {
+      "name": "skips an unreadable record without losing the others",
+      "noticeList": {
+        "items": "scheduled",
+        "id": "Id",
+        "title": "Title",
+        "description": "Body",
+        "routes": { "items": "Routes" }
+      },
+      "body": {
+        "scheduled": [
+          null,
+          "x",
+          { "Id": "a" },
+          { "Id": "b", "Body": "<p>Route 7 detour</p><p>Oak St</p>", "Routes": null }
+        ]
+      },
+      "notices": [
+        {
+          "id": "https://example.test/alerts#b",
+          "title": "Route 7 detour",
+          "description": "Oak St\n[Details](https://example.test/alerts)",
+          "routeIds": ["R7"]
+        }
+      ]
+    },
+    {
+      "name": "reads an empty list as no notices",
+      "noticeList": { "items": "data", "id": "id", "title": "title", "range": "range" },
+      "body": { "data": [] },
+      "notices": []
+    },
+    {
+      "name": "fails when no record is readable",
+      "noticeList": { "items": "data", "id": "id", "title": "title", "range": "range" },
+      "body": { "data": [{ "id": "a" }] },
+      "error": true
+    },
+    {
+      "name": "fails when the list is missing",
+      "noticeList": { "items": "data", "id": "id", "title": "title", "range": "range" },
+      "body": { "success": false },
+      "error": true
+    },
+    {
+      "name": "fails when the page lost its script",
+      "noticeList": {
+        "script": "notices-data",
+        "items": "scheduled",
+        "id": "Id",
+        "title": "Title",
+        "description": "Body",
+        "routes": { "items": "Routes" }
+      },
+      "body": "<!doctype html><html><body></body></html>",
+      "error": true
+    }
+  ],
+  "request": { "variable": "Alerts", "action": "get_alerts" },
+  "requests": [
+    {
+      "html": "<script>var Alerts = {\"ajaxUrl\":\"https:\\/\\/example.test\\/ajax.php\",\"nonce\":\"abc123\"};</script>",
+      "url": "https://example.test/ajax.php",
+      "body": "action=get_alerts&nonce=abc123"
+    },
+    {
+      "html": "<script>var Alerts = {\"ajaxUrl\":\"https://elsewhere.test/ajax.php\",\"nonce\":\"abc123\"};</script>"
+    },
+    {
+      "html": "<script>var Alerts = {\"ajaxUrl\":\"https://example.test/ajax.php\",\"nonce\":\"a&b=c\"};</script>"
+    },
+    { "html": "<script>var Alerts = {\"ajaxUrl\":\"https://example.test/ajax.php\"};</script>" },
+    { "html": "<script>var Other = {};</script>" }
+  ]
+}
