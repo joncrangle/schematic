@@ -1,0 +1,247 @@
+{
+  "id": "dekalb-public-transit",
+  "name": "DeKalb Public Transit",
+  "shortName": "DPT",
+  "serviceArea": "DeKalb and Sycamore, Illinois",
+  "brandColor": "#2D6A9F",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "il"
+  },
+  "bounds": [
+    {
+      "minLat": 41.888,
+      "maxLat": 41.97,
+      "minLon": -88.792,
+      "maxLon": -88.706
+    },
+    {
+      "minLat": 41.97,
+      "maxLat": 41.995,
+      "minLon": -88.73,
+      "maxLon": -88.678
+    },
+    {
+      "minLat": 41.886,
+      "maxLat": 41.895,
+      "minLon": -88.47,
+      "maxLon": -88.458
+    }
+  ],
+  "focus": {
+    "lat": 41.93554,
+    "lon": -88.76721
+  },
+  "cityPresets": [
+    {
+      "name": "Holmes Student Center",
+      "lat": 41.93554,
+      "lon": -88.76721
+    },
+    {
+      "name": "Kishwaukee Hospital",
+      "lat": 41.96218,
+      "lon": -88.72241
+    }
+  ],
+  "popularSurfaceRoutes": ["2L", "2R", "10", "16", "17", "18", "19", "12"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of DeKalb Public Transit; GTFS by Trillium, live data by ETA SPOT",
+    "url": "https://www.cityofdekalb.com/1283/DeKalb-Public-Transit",
+    "license": "Published for the City of DeKalb without a key or terms gate. No explicit licence or reuse refusal was found. Attributed on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "DeKalb Public Transit GTFS (Trillium)",
+        "url": "http://data.trilliumtransit.com/gtfs/cityofdekalb-il-us/cityofdekalb-il-us.zip",
+        "cacheFileName": "dekalb-public-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#2D6A9F",
+    "defaultTextColor": "#FFFFFF",
+    "routeIdField": "short_name"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "etaspot",
+        "url": "https://dekalbpublic.etaspot.net/service.php",
+        "format": "json",
+        "pollIntervalSeconds": 30,
+        "timeZone": "America/Chicago",
+        "routeMap": {},
+        "routeAbbreviations": {
+          "2L": "2L",
+          "2R": "2R",
+          "12": "12",
+          "16": "16",
+          "17": "17",
+          "18": "18",
+          "19": "19",
+          "21": "21",
+          "3": "3",
+          "10": "10",
+          "11": "11"
+        },
+        "stopIdAliases": "static-code",
+        "stopIdOverrides": {
+          "820": "2555293",
+          "810": "2555401",
+          "811": "2555397",
+          "808": "2555498",
+          "455": "2555392",
+          "806": "2555448",
+          "819": "3878779",
+          "835": "4249026",
+          "836": "4249027",
+          "690": "2555613",
+          "431": "2555433",
+          "795": "2745330",
+          "818": "4212517"
+        }
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Chicago",
+    "lineIds": ["2L", "2R", "3", "10", "11", "12", "16", "17", "18", "19", "21"],
+    "rules": [
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike|detour\\w*)\\b)[\\s\\S]*\\bdue to the holidays\\b[\\s\\S]*\\bno services? running\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": [
+            "\\btrip cancell?ed\\b|\\b\\d{1,2}:\\d{2} ?[ap]\\.?m\\.?\\b[^.]{0,80}\\bdepartures?\\b[^.]{0,80}\\bwill not (?:run|operate)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE", "NO_SERVICE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "etaspot-announcements",
+      "url": "https://dekalbpublic.etaspot.net/service.php?service=get_service_announcements",
+      "language": "en",
+      "timestampMode": "agency-local-wall-clock",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ]
+}
