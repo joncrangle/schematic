@@ -1831,3 +1831,41 @@ describe("a closure worded with offices, a transit centre and its reason", () =>
     expect(closuresOf(overrides)).toEqual([]);
   });
 });
+
+describe("a closure naming two of the agency's services", () => {
+  const manifest = {
+    name: "Fictional Connect",
+    modes: ["bus" as const],
+    alertInterpretation: dated,
+  };
+  const closedDays = (description: string) =>
+    interpretSnapshot(
+      {
+        header: { version: "2.0", timestamp: at("2026-12-22T17:00:00Z") },
+        tripUpdates: [],
+        vehiclePositions: [],
+        alerts: [{ ...notice, title: description, description, effect: "UNKNOWN_EFFECT" }],
+      },
+      { agencyId: "fictional", now: at("2026-12-22T17:00:00Z"), manifest },
+    ).alerts.filter(({ id }) => id.includes("#date-"));
+
+  it.each(["Fictional Connect or Fictional Access", "Fictional Connect and Fictional Access"])(
+    "reads each day without %s services",
+    (services) => {
+      expect(
+        closedDays(
+          `There will be no ${services} services on Christmas Day (12/25/26) or New Year's Day (1/1/27).`,
+        ),
+      ).toHaveLength(2);
+    },
+  );
+
+  it.each(["Route 5 or Route 6", "Neighbor Transit or Neighbor Access"])(
+    "adds no closure for %s",
+    (services) => {
+      expect(
+        closedDays(`There will be no ${services} services on Christmas Day (12/25/26).`),
+      ).toEqual([]);
+    },
+  );
+});

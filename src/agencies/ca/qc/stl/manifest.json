@@ -207,7 +207,6 @@
       "accept": "*/*"
     }
   ],
-  "lineIds": ["42", "26", "70", "65", "151", "73", "50"],
   "alertInterpretation": {
     "routeLineMap": {
       "12E": "12",

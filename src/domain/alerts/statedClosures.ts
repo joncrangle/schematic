@@ -281,7 +281,9 @@ function isWholeService(core: string | undefined, agency: Agency): boolean {
   const { noService, anyService, closedAgency, subject, everything } = compiled!;
   if (/^we(?:'re| are| will)\b/iu.test(core)) return true;
   const what = noService.exec(core)?.groups?.what;
-  if (what !== undefined) return anyService.test(what) || namesAgency(what, agency);
+  // "No Ours or Theirs service" stops ours, whatever else it names.
+  if (what !== undefined)
+    return anyService.test(what) || what.split(/ or /iu).some((one) => namesAgency(one, agency));
   const closed = closedAgency.exec(core)?.groups?.subject;
   const named = closed ?? subject.exec(core)?.groups?.subject;
   if (named === undefined) return false;
