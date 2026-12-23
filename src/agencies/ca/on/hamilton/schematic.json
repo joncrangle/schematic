@@ -1030,8 +1030,8 @@
       "id": "356044",
       "schematicId": "lime-ridge",
       "name": "Lime Ridge Mall",
-      "lat": 43.2178038,
-      "lon": -79.8633472,
+      "lat": 43.217872,
+      "lon": -79.863404,
       "lines": ["25", "26"],
       "platformIds": ["2009", "2010", "2011", "2012", "356044"],
       "departureRouteIds": ["25", "26", "41", "42", "43", "TC230", "TC300", "TC700", "TC730"]
@@ -1176,8 +1176,8 @@
       "id": "2489",
       "schematicId": "eastgate-square",
       "name": "Eastgate Square",
-      "lat": 43.2287392,
-      "lon": -79.7656178,
+      "lat": 43.228793,
+      "lon": -79.765889,
       "lines": ["01", "10", "55"],
       "platformIds": ["1399", "1400", "1402", "1403", "1405", "2489"],
       "departureRouteIds": [

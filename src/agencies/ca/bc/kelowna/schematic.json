@@ -519,16 +519,7 @@
       "lon": -119.58528,
       "lines": ["97-KEL"],
       "platformIds": ["140007", "140008", "140009", "140010", "140011", "140165"],
-      "departureRouteIds": [
-        "20-KEL",
-        "24-KEL",
-        "25-KEL",
-        "26-KEL",
-        "28-KEL",
-        "29-KEL",
-        "88-KEL",
-        "97-KEL"
-      ]
+      "departureRouteIds": ["20-KEL", "24-KEL", "25-KEL", "26-KEL", "28-KEL", "29-KEL", "97-KEL"]
     },
     {
       "id": "glenmore-union",
@@ -568,7 +559,7 @@
       "lon": -119.47932,
       "lines": ["1-KEL", "8-KEL"],
       "platformIds": ["103028", "103030", "103457"],
-      "departureRouteIds": ["1-KEL", "12-KEL", "4-KEL", "8-KEL", "88-KEL"]
+      "departureRouteIds": ["1-KEL", "12-KEL", "8-KEL"]
     },
     {
       "id": "orchard-park",
@@ -595,7 +586,6 @@
         "12-KEL",
         "19-KEL",
         "3-KEL",
-        "4-KEL",
         "8-KEL",
         "9-KEL",
         "97-KEL",
@@ -629,7 +619,6 @@
         "2-KEL",
         "5-KEL",
         "6-KEL",
-        "88-KEL",
         "9-KEL",
         "97-KEL",
         "98-KEL"
@@ -653,7 +642,7 @@
       "lon": -119.49115,
       "lines": ["1-KEL"],
       "platformIds": ["103016", "103025"],
-      "departureRouteIds": ["1-KEL", "12-KEL", "4-KEL"]
+      "departureRouteIds": ["1-KEL", "12-KEL"]
     },
     {
       "id": "ubco",
@@ -681,7 +670,6 @@
         "25-KEL",
         "26-KEL",
         "28-KEL",
-        "88-KEL",
         "97-KEL"
       ]
     }

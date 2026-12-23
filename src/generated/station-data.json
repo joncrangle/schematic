@@ -152,11 +152,8 @@
       "lastServiceDate": "20270331"
     },
     "ets": {
-      "waiting": {
-        "feedHash": "a6e198d776d9deab93c2090085dcfe71d379fd67334747ba5074170dc622b920",
-        "since": "2026-12-22",
-        "runs": 5
-      }
+      "feedHash": "a6e198d776d9deab93c2090085dcfe71d379fd67334747ba5074170dc622b920",
+      "lastServiceDate": "20270206"
     },
     "exo": {
       "waiting": {
@@ -206,11 +203,8 @@
       "lastServiceDate": "20270102"
     },
     "hamilton": {
-      "waiting": {
-        "feedHash": "460602b583b56a990104168d159a4d12b4dc3143e830303c0935e92c2cae6eed",
-        "since": "2026-12-22",
-        "runs": 5
-      }
+      "feedHash": "460602b583b56a990104168d159a4d12b4dc3143e830303c0935e92c2cae6eed",
+      "lastServiceDate": "20270424"
     },
     "harford-transit-link": {
       "waiting": {
@@ -220,11 +214,8 @@
       }
     },
     "harrisonburg-transit": {
-      "waiting": {
-        "feedHash": "af06063145ac34025625e223c1b28d826bda46da4eeffd92df5011c6890890ac",
-        "since": "2026-12-22",
-        "runs": 5
-      }
+      "feedHash": "af06063145ac34025625e223c1b28d826bda46da4eeffd92df5011c6890890ac",
+      "lastServiceDate": "20270116"
     },
     "iowa-city-transit": {
       "feedHash": "9d874b42434b7524c834215df9b3b76eb1cc8b20e5d386aa5cc5b36547bf4c13",
@@ -235,11 +226,8 @@
       "lastServiceDate": "20270424"
     },
     "kelowna": {
-      "waiting": {
-        "feedHash": "80b81abc56aebbd95e1468b0b2f6c92d8eebe0dbbdc1f5bd70f3b906dff183ff",
-        "since": "2026-12-22",
-        "runs": 5
-      }
+      "feedHash": "83c71cc00e1c9f71530a4ea5ad4c6adf863aa3678977b003b34e79c680534fcc",
+      "lastServiceDate": "20270102"
     },
     "kingston": {
       "feedHash": "22d546db4ca40c447a00bd72c2921f5676f010269d7be0f405a67231a61db651",
@@ -277,11 +265,8 @@
       "lastServiceDate": "20270228"
     },
     "ltc": {
-      "waiting": {
-        "feedHash": "c7cd5e296fde9bdf86508daad59c4eaa059f9aa9856c0f8531d5f20b628c414b",
-        "since": "2026-12-22",
-        "runs": 5
-      }
+      "feedHash": "c7cd5e296fde9bdf86508daad59c4eaa059f9aa9856c0f8531d5f20b628c414b",
+      "lastServiceDate": "20270206"
     },
     "mckinney-avenue-streetcar": {
       "feedHash": "79178c1985a9d3822a3fb94ce7b968bd70beeca7bca3927a740172e250716e99",
@@ -323,11 +308,8 @@
       }
     },
     "nanaimo": {
-      "waiting": {
-        "feedHash": "de8601332f76b76695e6a087f6bd763898fff37682e2e90400f10ee05b525ed8",
-        "since": "2026-12-22",
-        "runs": 5
-      }
+      "feedHash": "5f2ca2c1d00c1c81db274114ec85c498105d5d77c546aca2de3a98f306818a5c",
+      "lastServiceDate": "20270410"
     },
     "north-okanagan": {
       "feedHash": "1444c05cf184c0966698577c91a39a6929e27b38032d204ae49e7d8b626a1a91",
@@ -383,11 +365,8 @@
       "lastServiceDate": "20271231"
     },
     "plumobile": {
-      "waiting": {
-        "feedHash": "f3982724df820e0e4c4f28af65fce96ac1552efa94b377719f3a5d4f50c6a977",
-        "since": "2026-12-22",
-        "runs": 1
-      }
+      "feedHash": "03f0af7be8984710bb82dd4c84f716dc520006f117a2f9d5daa6553a9d2c022e",
+      "lastServiceDate": "20271231"
     },
     "port-alberni": {
       "feedHash": "99c1c4104c1a648fdba0fcaf13943bc0eb3bd240bee0556179a394f14a4e0cb1",
@@ -449,11 +428,8 @@
       }
     },
     "rtd-denver": {
-      "waiting": {
-        "feedHash": "9b6fd2a439113d2be992c8fa0feef6839478c238c2ea65b88fad4f02c731a0fa",
-        "since": "2026-12-22",
-        "runs": 5
-      }
+      "feedHash": "5ecb3dbed175cabbecc4a6ffe2d46511735fd295f9eb75f16ba3b4753ad13506",
+      "lastServiceDate": "20270327"
     },
     "saguenay": {
       "waiting": {
@@ -471,11 +447,8 @@
       "lastServiceDate": "20270430"
     },
     "samtrans": {
-      "waiting": {
-        "feedHash": "206b8a95f2e5ea8c7e7d6a1ab1e2c6bf42b7c6d6a7b2a7c5ac2a9555dcd70091",
-        "since": "2026-12-22",
-        "runs": 5
-      }
+      "feedHash": "206b8a95f2e5ea8c7e7d6a1ab1e2c6bf42b7c6d6a7b2a7c5ac2a9555dcd70091",
+      "lastServiceDate": "20270619"
     },
     "sarnia": {
       "feedHash": "378ba9a7b41ac9825552804b385e6f5e4bdbb3d61c6904ef4a466ca66eac2a75",
@@ -564,7 +537,8 @@
         "feedHash": "9a7a385091fc13c45d64b216d0734430c590517863e0ddd59c1fab59002cb51e",
         "since": "2026-12-22",
         "runs": 2
-      }
+      },
+      "failingSince": "2026-12-23"
     },
     "stratford": {
       "feedHash": "098ea384b1e4c538a4eede05214c8a1181b5258ddee1edbcae82c39f39f5a8a2",
@@ -603,33 +577,24 @@
       "lastServiceDate": "20261231"
     },
     "translink": {
-      "waiting": {
-        "feedHash": "a8a554a8deda5ea891226a193e6f896bec4969cbaa2917bd18f9cd2d80d13714",
-        "since": "2026-12-22",
-        "runs": 5
-      }
+      "feedHash": "d12ae811c2afa8a04723fd6dcfaa27403115f1473b9fcf0051ef3da51296b588",
+      "lastServiceDate": "20270418"
     },
     "ucla-bruinbus": {
       "feedHash": "7cc5164f9e154bfa0ec4c0464145132483b405fdb7da0eb2d1552ef05d4e8279",
       "lastServiceDate": "20270921"
     },
     "victoria": {
-      "waiting": {
-        "feedHash": "0aa51ce67ef7669aca313088d1b7784d7effb2d63b241f3537806c5b149a9073",
-        "since": "2026-12-22",
-        "runs": 5
-      }
+      "feedHash": "67982b111c466bf03e7602bbd48d754b614e51badfdfaa7d11acfb4b4d6b5efa",
+      "lastServiceDate": "20270103"
     },
     "vre": {
       "feedHash": "aaa3ea6359ab609031ea05d3078634114f846eca9e0de272247569444b2e0678",
       "lastServiceDate": "20270321"
     },
     "wego": {
-      "waiting": {
-        "feedHash": "416639df0379dff563673835383e1cf3032d5d8dc11192a866ab486492c39ae6",
-        "since": "2026-12-22",
-        "runs": 5
-      }
+      "feedHash": "416639df0379dff563673835383e1cf3032d5d8dc11192a866ab486492c39ae6",
+      "lastServiceDate": "20270703"
     },
     "west-coast": {
       "feedHash": "8ea63f0d93b6cd0359ecc3dc931ed3586bca2efc45287e0a3988f3f86b89304f",
@@ -660,18 +625,12 @@
       "lastServiceDate": "20271231"
     },
     "winnipeg": {
-      "waiting": {
-        "feedHash": "1c2f06a07e4f5c13398f8d0306be33ee4d14e73249b9aa8f1e7cf3e263d35b47",
-        "since": "2026-12-22",
-        "runs": 6
-      }
+      "feedHash": "1c2f06a07e4f5c13398f8d0306be33ee4d14e73249b9aa8f1e7cf3e263d35b47",
+      "lastServiceDate": "20270410"
     },
     "yrt": {
-      "waiting": {
-        "feedHash": "d2c9455ac620e851f2a407109286122c21fb911920950f78a752b5c5f0998c4f",
-        "since": "2026-12-22",
-        "runs": 5
-      }
+      "feedHash": "d2c9455ac620e851f2a407109286122c21fb911920950f78a752b5c5f0998c4f",
+      "lastServiceDate": "20270102"
     }
   }
 }
