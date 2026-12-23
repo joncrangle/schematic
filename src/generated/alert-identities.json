@@ -419,6 +419,21 @@
         "bytes": 352
       }
     },
+    "butler-transit-authority": {
+      "sourceHash": "baefcad5ee59fea6adece6d93a9997f835e256d15a050fd9814820b8725d8950",
+      "generation": "cb806dc0d91f8132cca3bb27b385c7d85ea93020e2e45e4c9221ccafa0fa8a15",
+      "scope": {
+        "hash": "e1529ad53cdf0adf517216d4766c95935eab72b9cc7121ab4b9741ddb311f6c0",
+        "bytes": 2895
+      },
+      "trips": {
+        "0": {
+          "hash": "b18c7827638ea7d8ec1a2d09eb9351c0767882ab3d545cacc9d81f7d398bf96e",
+          "bytes": 1562
+        }
+      },
+      "tripBuckets": 1
+    },
     "butte-b-line": {
       "sourceHash": "a9a26a53ac22e2bcaeda22a5f78ada287db4a432a56410d742665969979c2988",
       "generation": "0f4d224a2fcd2b55169764631d83801c21d8e86be05c71bfdf7a70f4804dc045",

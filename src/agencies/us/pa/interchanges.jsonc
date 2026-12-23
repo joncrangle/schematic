@@ -186,6 +186,31 @@
     ]
   },
   {
+    "id": "butler-transit-authority-new-castle-area-transit-route528parknride",
+    "endpoints": [
+      {
+        "agencyId": "butler-transit-authority",
+        "stationName": "Route 528 Park N Ride",
+        "stationId": "pnr-528"
+      },
+      {
+        "agencyId": "new-castle-area-transit",
+        "stationName": "Evans City Park-N-Ride",
+        "stationId": "evans-city"
+      }
+    ],
+    "badgeOffsets": {
+      "butler-transit-authority": {
+        "dx": 59.35,
+        "dy": -28
+      },
+      "new-castle-area-transit": {
+        "dx": 49.65,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "camtran-westmoreland-transit-transitcenter",
     "endpoints": [
       {
