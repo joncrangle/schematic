@@ -662,6 +662,12 @@
           "stationId": "pittsburgh",
           "stationName": "Downtown Pittsburgh",
           "feedStopIds": ["180", "526"]
+        },
+        {
+          "agencyId": "beaver-county-transit",
+          "stationId": "east-busway",
+          "stationName": "East Busway",
+          "feedStopIds": ["1350"]
         }
       ]
     },
