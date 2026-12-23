@@ -67,6 +67,9 @@ function clockTime(clock: unknown, timeZone: string, now: number, date?: unknown
 function epochSeconds(value: unknown): number {
   return typeof value === "number" && value > 0 ? value * 1000 : NaN;
 }
+function isCancelled(value: unknown): boolean {
+  return mappedFlag(value) || /^(?:cancell?ed|skipped)$/i.test(String(value));
+}
 function mappedField(value: unknown, path: string | undefined): unknown {
   if (!path) return undefined;
   if (path === "$") return value;
@@ -229,8 +232,8 @@ export function decodeMappedStationDepartures(
       const rawScheduled = mappedField(departure, mapping.scheduledTimeField);
       const scheduled = !mapping.scheduledTimeField
         ? undefined
-        : epochUnitMs
-          ? epochTime(rawScheduled, epochUnitMs)
+        : mapping.timeFormat === "epoch-seconds"
+          ? epochSeconds(rawScheduled)
           : departureTime(
               String(rawScheduled),
               mapping.timeZone,
@@ -268,17 +271,7 @@ export function decodeMappedStationDepartures(
                 : NaN;
       if (!Number.isFinite(predictedTime))
         throw new Error("Invalid absolute station departure timestamp");
-      const rawScheduled = mappedField(departure, mapping.scheduledTimeField);
-      const scheduledTime = !mapping.scheduledTimeField
-        ? predictedTime
-        : mapping.timeFormat === "epoch-seconds"
-          ? epochSeconds(rawScheduled)
-          : departureTime(
-              String(rawScheduled),
-              mapping.timeZone,
-              mapping.timeFormat === "local-time" ? now : undefined,
-            );
-      if (!Number.isFinite(scheduledTime)) throw new Error("Invalid scheduled departure timestamp");
+      const scheduledTime = scheduled ?? predictedTime;
       const departureHeadsign =
         sign && mapping.headsignPattern
           ? (new RegExp(mapping.headsignPattern, "u").exec(sign)?.[1] ?? sign)
@@ -303,11 +296,10 @@ export function decodeMappedStationDepartures(
         isRealtime:
           !isUnpredicted &&
           (mapping.realtimeMarkerField
-            ? isTracked
+            ? trimmedString(mappedField(departure, mapping.realtimeMarkerField)) !== undefined
             : mapping.timeFormat === "countdown-seconds" ||
               mapping.realtimePresenceField !== undefined ||
               mappedFlag(mappedField(departure, mapping.realtimeField))),
-        ...(isTimetabled ? { isTimetabled } : {}),
         rawEntityId: `station-${stopId}-${routeIndex}-${index}|${rawDirection ?? directionId}`,
         ...(departureHeadsign ? { headsign: departureHeadsign } : {}),
       });
