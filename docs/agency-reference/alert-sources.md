@@ -1403,6 +1403,15 @@ These run after decoding, for direct and daemon sources alike:
   with a digit, excluding words that read as a time, range or wider loss. Any
   other wording is scoped as if there were no pattern, so a described span or an
   equipment subject can still bound it.
+  A labelled closure notice stays local too: a title such as
+  `Stop closure Alder Rd Before Birch Cr (4501) is closed for construction`, with
+  every line of the body and its translations a label (`Routes:`, `Location:`,
+  `Date Effective:`, `Direction:`, `Cause:`, `Affected Stops:`), a named stop or
+  the closure's own sentence. If the feed gives the notice no route, the numbers
+  opening each `Routes:` entry become its routes, since a closed stop may already
+  be gone from the static feed. Where public numbers aren't feed route IDs, map
+  them with `routeIdNormalization.aliases`. One unfamiliar line, or a stop ID the
+  pattern doesn't capture, keeps the notice as wide as its selectors.
 - **`inclusiveEndDates: true`** for a GTFS-RT source that ends a period at 00:00
   on the last day its rider page lists. An end at local midnight in the manifest
   `timezone` then lasts through that day, including a one-day period that starts
@@ -1558,6 +1567,7 @@ These run after decoding, for direct and daemon sources alike:
   together with the notice's wording to rate it `delay` and `degraded`. If the
   wording changes so that a day can't be read, the rule stops matching and the
   notice is a suspension again. Exclude any second loss in the rule's pattern.
+
 - **`preserveFeedPeriods: true`** beside `titleDateTimezone` when the machine
   feed's periods are verified impact windows, so date-only web captions can't
   widen them.
