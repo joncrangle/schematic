@@ -18,6 +18,10 @@ const DAYS_OF_WEEK = [
   { day: 0, name: "Sunday" },
 ];
 
+// The server refuses every push setting when a rider goes over either limit.
+const MAX_WINDOWS = 10;
+const MAX_NAME_LENGTH = 100;
+
 interface CommuteScheduleCardProps {
   schedule: CommuteSchedule;
   canDelete: boolean;
@@ -108,6 +112,15 @@ function CommuteScheduleCard(props: CommuteScheduleCardProps) {
     props.onUpdate(props.schedule.id, { days: nextDays });
   };
 
+  // A cleared or half-typed time reads as empty, which would delete the window.
+  const handleTimeChange = (field: "start" | "end", input: HTMLInputElement) => {
+    if (input.value) props.onUpdate(props.schedule.id, { [field]: input.value });
+  };
+
+  const handleTimeBlur = (field: "start" | "end", input: HTMLInputElement) => {
+    if (!input.value) input.value = props.schedule[field];
+  };
+
   return (
     <div class="flex flex-col gap-2.5 rounded-xl border border-border bg-card p-3">
       {/* Header & Toggle */}
@@ -135,6 +148,7 @@ function CommuteScheduleCard(props: CommuteScheduleCardProps) {
                   inputRef = el;
                 }}
                 type="text"
+                maxlength={MAX_NAME_LENGTH}
                 value={draftLabel()}
                 aria-label={t("Edit name for {{name}}", { name: displayLabel() })}
                 onInput={(e) => setDraftLabel(e.currentTarget.value)}
@@ -194,7 +208,8 @@ function CommuteScheduleCard(props: CommuteScheduleCardProps) {
           type="time"
           value={props.schedule.start}
           aria-label={t("{{name}} start time", { name: displayLabel() })}
-          onChange={(e) => props.onUpdate(props.schedule.id, { start: e.currentTarget.value })}
+          onChange={(e) => handleTimeChange("start", e.currentTarget)}
+          onBlur={(e) => handleTimeBlur("start", e.currentTarget)}
           class="rounded border border-border bg-muted px-2 py-0.5 font-mono text-xs text-white outline-none focus:border-info"
         />
         <span>{t("to")}</span>
@@ -202,7 +217,8 @@ function CommuteScheduleCard(props: CommuteScheduleCardProps) {
           type="time"
           value={props.schedule.end}
           aria-label={t("{{name}} end time", { name: displayLabel() })}
-          onChange={(e) => props.onUpdate(props.schedule.id, { end: e.currentTarget.value })}
+          onChange={(e) => handleTimeChange("end", e.currentTarget)}
+          onBlur={(e) => handleTimeBlur("end", e.currentTarget)}
           class="rounded border border-border bg-muted px-2 py-0.5 font-mono text-xs text-white outline-none focus:border-info"
         />
       </div>
@@ -275,10 +291,11 @@ export function CommuteScheduleTab() {
       }
     >
       <div class="flex flex-col gap-3">
-        <For each={preferences.commuteSchedules}>
+        {/* Keyed by id: a rebuilt card drops focus while a rider types a time. */}
+        <For each={preferences.commuteSchedules} keyed={(schedule) => schedule.id}>
           {(schedule) => (
             <CommuteScheduleCard
-              schedule={schedule}
+              schedule={schedule()}
               canDelete={preferences.commuteSchedules.length > 1}
               onUpdate={updateCommuteSchedule}
               onRemove={removeCommuteSchedule}
@@ -287,14 +304,16 @@ export function CommuteScheduleTab() {
         </For>
 
         {/* Add Custom Window Button */}
-        <button
-          type="button"
-          onClick={handleAddWindow}
-          class="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-dashed border-info/40 bg-card py-2.5 text-xs font-semibold text-info transition-colors hover:border-info hover:bg-accent"
-        >
-          <span>+</span>
-          <span>{t("Add Custom Commute Window")}</span>
-        </button>
+        <Show when={preferences.commuteSchedules.length < MAX_WINDOWS}>
+          <button
+            type="button"
+            onClick={handleAddWindow}
+            class="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-dashed border-info/40 bg-card py-2.5 text-xs font-semibold text-info transition-colors hover:border-info hover:bg-accent"
+          >
+            <span>+</span>
+            <span>{t("Add Custom Commute Window")}</span>
+          </button>
+        </Show>
       </div>
     </Show>
   );
