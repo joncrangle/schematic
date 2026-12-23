@@ -116,7 +116,9 @@ covers a missing effect:
 }
 ```
 
-It over-alerts by design. Leave it off a feed whose selectors and effects can be
+Above it, add the three [`plainImpact`](#interpretation) rules with the same `sourceField`, so a
+notice that is plainly about fares or an elevator, or that only states a delay, isn't rated as a
+shutdown. Everything else still over-alerts by design. Leave it off a feed whose selectors and effects can be
 trusted. [Coverage](#agency-level-coverage) and `emptyIsStale` still apply.
 
 ## GTFS-RT sources
@@ -732,7 +734,8 @@ paused, withdrawn, interrupted, replaced, blocked, resumed or terminated. A
 closed stop or road closure beside a detour does not count as lost service; a
 closed route does. Every notice carries the category `Service calendar`. Rate that
 category as a severe suspension with `excludeEffects: ["DETOUR"]` and rate
-`DETOUR` as a degraded detour. This accepts over-alerting, such as a single
+`DETOUR` as a degraded detour, with [`plainImpact`](#interpretation) rules on the
+category above both. This accepts over-alerting, such as a single
 closure on an unfamiliar form of words reading as a severe notice, in exchange
 for not understating a disruption. The daemon requires `timeZone`, accepts the
 same `routeNames` and emits `expires_at` for a stated end.
@@ -929,7 +932,8 @@ advisory written into the page body is never read as clear. Wording is never
 read for route scope, stop scope or impact: each notice sets
 `stopScoped: false`, carries `UNKNOWN_EFFECT` and has the category
 `opencities-notices`. Rate it with a rule matching `sourceField: "category"`;
-rate it severe, since any listed item may report lost service. Only the first
+rate it severe, since any listed item may report lost service, below
+[`plainImpact`](#interpretation) rules for the items that plainly don't. Only the first
 listing page is read, and a listing showing more pages is partial, so declare
 `coverage: "partial"`. A page without its closing tag, content block or title, an
 empty listing, or an item without a title or link fails. The daemon requires
@@ -952,8 +956,9 @@ No wording is read for route scope, stop scope, dates or impact. Every notice
 carries no routes, sends `stopScoped: false`, has no start or end, carries
 `UNKNOWN_EFFECT` and has the category `current-advisory-accordion`. Rate it with
 a rule matching `sourceField: "category"`; rate it severe, since any listed
-notice may report lost service. This accepts over-alerting, such as an old
-detour reading as a severe systemwide notice.
+notice may report lost service, below [`plainImpact`](#interpretation) rules for
+those that plainly don't. This accepts over-alerting, such as an old detour with
+closed stops reading as a severe systemwide notice.
 
 Every read is partial, so declare `coverage: "partial"`. A page without such a
 board, a board with neither a current card nor another notice, a card missing its
@@ -995,7 +1000,8 @@ banner `article.node--type-alert` the list does not already contain. Other
 content in a `.view-alerts` block outside `main`, its header included, also
 becomes a notice. Every notice is network-wide and open ended, with
 `stopScoped: false`, `UNKNOWN_EFFECT` and the category `drupal-alert-list`; no
-route, date or age is read from its text. Rate the category severe.
+route, date or age is read from its text. Rate the category severe, below
+[`plainImpact`](#interpretation) rules.
 
 Only the exact `No current service alerts` sentence reads as a complete empty
 board. Beside it, `main` may hold only a lone page-title `h1` without media, an
@@ -1199,6 +1205,51 @@ detour, street or exception never matches. A stated day must include today in th
 `closedDaysRead` notices are left to their added day. Use it only for page readers, whose
 notices carry the time of the read as their update.
 
+`plainImpact` matches an English notice that plainly states one thing, for an agency whose other
+notices all rate severe:
+
+- `harmless`: fares, parking, hiring, events, a new stop, or one elevator, entrance, parking area
+  or office that is shut.
+- `delay`: a delay, single tracking, or a reduced, modified, holiday or weekend schedule.
+- `detour`: a detour that states no lost stop.
+
+Declare one rule for each, above the agency's severe rules:
+
+```json
+[
+  {
+    "priority": 510,
+    "match": { "plainImpact": "harmless" },
+    "result": { "kind": "information", "severity": "normal" }
+  },
+  {
+    "priority": 510,
+    "match": { "plainImpact": "delay" },
+    "result": { "kind": "delay", "severity": "degraded" }
+  },
+  {
+    "priority": 510,
+    "match": { "plainImpact": "detour" },
+    "result": { "kind": "delay", "severity": "degraded", "serviceChange": "detour" }
+  }
+]
+```
+
+Every sentence of the title and body must be recognised, and a sentence about service may use only
+words known to be harmless, so unfamiliar wording matches none of them and stays severe. So does:
+
+- any wording that may mean lost service, anywhere, such as `no`, `closed`, `bypass`, `last train`,
+  `shuttle` or `resumes`, unless it is only about that elevator, entrance, parking area or office.
+  Closing all entrances, or the only one, closes the station. A long holiday article that says two
+  stations will not be served stays severe, whatever else it covers
+- a title with no body, a body that only links elsewhere, or works with no stated effect
+- a notice whose effect is `NO_SERVICE`, other than one about an elevator or escalator
+- a notice with no English copy, or whose category states a loss
+
+A notice whose effect is a delay or detour never matches `harmless`. Don't add an operator's phrases
+to the reader to lower one notice; add a word only when it is harmless in any notice. A notice
+already pushed as severe sends no all-clear when its rating drops, only once it is no longer listed.
+
 A rule marked `raisesOnly` applies only to a notice the other rules rate below
 severe, so a notice already severe keeps its rating. Use it for broad wording
 that rates notices severe where they would not push otherwise: what it raises is
@@ -1248,7 +1299,8 @@ current cancellations and emergency detours still affect the map.
 Declare `minimumSeverity: "severe"` when an operator's free text can't be
 trusted to rate lower. Every active notice then reads as a severe suspension,
 whatever its wording, effect or closed platforms, so rewording a notice never
-lowers its rating. Rules still supply `serviceChange`,
+lowers its rating. Only a matching [`plainImpact`](#interpretation) rule goes below it, for a notice
+that plainly loses no service. Rules still supply `serviceChange`,
 as does a `DETOUR` effect. Published scope still applies: station notices cap
 line status at degraded, trip-only notices stay capped, and upcoming notices rate
 normal until they start. It over-alerts by design, including information and

@@ -172,6 +172,39 @@
       "117N": "N"
     },
     "minimumSeverity": "severe",
+    "rules": [
+      {
+        "priority": 100,
+        "match": {
+          "plainImpact": "harmless"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "plainImpact": "delay"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "plainImpact": "detour"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ],
     "routeIdNormalization": {
       "caseSensitiveRouteIds": ["AT"]
     }
