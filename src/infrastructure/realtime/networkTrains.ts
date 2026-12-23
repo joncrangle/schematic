@@ -15,6 +15,7 @@ import { calculateHaversineMeters } from "~/domain/map/MapGeometry";
 import { calculateWalkingMinutes } from "~/domain/proximity";
 import { fetchDecodedFeeds, TransportFailure } from "./fetchDecodedFeeds";
 import { createSwrFeedCache } from "./swrFeedCache";
+import { readSharedLineNumbers, type RouteNameSource } from "./routeNames";
 
 /** Every tracked train in one network-wide document, already joined to GTFS identities. */
 export interface NetworkTrainSnapshot {
@@ -288,10 +289,8 @@ export function createNetworkTrainsRealtimeSource(options: SourceOptions): Realt
 }
 
 export function createNetworkTrainsStationsSource(
-  options: SourceOptions & {
-    readonly stations: readonly SchematicStationIndexEntry[];
-    readonly routeLineMap?: Readonly<Record<string, string>>;
-  },
+  options: SourceOptions &
+    RouteNameSource & { readonly stations: readonly SchematicStationIndexEntry[] },
 ): StationsSource {
   const documentsOf = (station: SchematicStationIndexEntry) =>
     options.documents?.forStation(station) ?? [options.feed.url];
@@ -299,7 +298,16 @@ export function createNetworkTrainsStationsSource(
     Effect.tryPromise({
       try: async (): Promise<readonly NearbyStationArrival[]> => {
         if (stations.length === 0) return [];
-        const reads = await readDocuments(options, stations.flatMap(documentsOf));
+        const [reads, routeNumber] = await Promise.all([
+          readDocuments(options, stations.flatMap(documentsOf)),
+          Effect.runPromise(
+            readSharedLineNumbers(
+              options,
+              (routeId) => options.routeLineMap?.[routeId] ?? routeId,
+              options.now ?? Date.now,
+            ),
+          ),
+        ]);
         return stations
           .map((station) => {
             const stationReads = documentsOf(station).map((url) => reads.get(url)!);
@@ -330,17 +338,21 @@ export function createNetworkTrainsStationsSource(
               lon: station.lon,
               distanceMeters,
               walkingMinutes: calculateWalkingMinutes(distanceMeters),
-              arrivals: predictions.map((arrival) => ({
-                directionId: arrival.directionId === 1 ? 1 : 0,
-                label:
-                  options.protocol.label?.(arrival) ??
-                  `Train ${arrival.tripId.split(":")[0]} → ${arrival.headsign}`,
-                // An undrawn route has no line to badge; its row still names the train.
-                lineId:
-                  options.routeLineMap?.[arrival.routeId] ??
-                  (station.lines.includes(arrival.routeId) ? arrival.routeId : undefined),
-                times: [arrival.predictedTime],
-              })),
+              arrivals: predictions.map((arrival) => {
+                const number = routeNumber(arrival.routeId);
+                return {
+                  directionId: arrival.directionId === 1 ? 1 : 0,
+                  label:
+                    options.protocol.label?.(arrival) ??
+                    `Train ${arrival.tripId.split(":")[0]} → ${arrival.headsign}`,
+                  // An undrawn route has no line to badge; its row still names the train.
+                  lineId:
+                    options.routeLineMap?.[arrival.routeId] ??
+                    (station.lines.includes(arrival.routeId) ? arrival.routeId : undefined),
+                  ...(number ? { routeNumber: number } : {}),
+                  times: [arrival.predictedTime],
+                };
+              }),
               arrivalsStale:
                 stale || predictions.some((prediction) => prediction.freshness === "stale")
                   ? true

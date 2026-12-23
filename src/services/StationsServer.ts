@@ -79,6 +79,11 @@ export function buildStationsSourceLayer(
           ),
         ),
       ),
+    getRouteNames: () =>
+      getStore.pipe(
+        Effect.flatMap((store) => store.getAllRoutes()),
+        Effect.map((routes) => new Map(routes.map((route) => [route.id, route.shortName]))),
+      ),
     getStopNames: (stopIds) =>
       getStore.pipe(
         Effect.flatMap((store) => store.getStopsByIds(stopIds)),

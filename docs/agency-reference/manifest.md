@@ -277,6 +277,11 @@ operator running `12A` and `12B` on one corridor drawn as line `12` declares:
 - Always declare `lineIds` beside the map. It's an allowlist: Core drops a mapped
   value outside it, so a typo can't invent a line, and a value naming an undrawn
   line is dropped on purpose.
+- When routes with different public numbers share a line, each departure row shows
+  its own number from the seeded short name and keeps the line's color. An ID that
+  is its own short name counts only when the line uses the same numbers, so an
+  internal ID never shows. Add `routeShortNames` for a number Core can't establish,
+  keyed by the feed's `route_id` when the map sends that straight to the line.
 - Attribution is opt-in. Without `lineIds` or `routeLineMap`, no alert carries a
   line, because a bus numbered `3` is not rail line `3` somewhere else in the app.
 

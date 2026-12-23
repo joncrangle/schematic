@@ -2880,6 +2880,7 @@ export interface RealtimeSourceContext {
 export interface StationsSourceContext {
   readonly getNetworkStopIds?: import("~/domain/surface/boarding").NetworkStopLookup;
   readonly getStopNames?: import("~/domain/surface/boarding").StopNameLookup;
+  readonly getRouteNames?: import("~/domain/surface/boarding").RouteNameLookup;
   readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
   readonly getScheduledStopTimes?: import("~/domain/surface/scheduledStopTimes").ScheduledStopLookup;
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;

@@ -42,6 +42,19 @@ const liveGroups = [
   },
 ];
 
+const sharedLineGroups = [
+  {
+    lineIds: ["901"],
+    arrivals: ["901", "902"].map((routeNumber) => ({
+      directionId: 0 as const,
+      label: "Quay",
+      lineId: "901",
+      routeNumber,
+      times: [Date.now() + 240_000],
+    })),
+  },
+];
+
 const denseUnionGroups = [
   {
     lineIds: ["BR"],
@@ -283,6 +296,13 @@ describe("StationDeparturesSection", () => {
     expect(await screen.findByText("Eastbound")).toBeDefined();
   });
 
+  it("badges each row of a shared line with the buses' own number", async () => {
+    stubFetch(sharedLineGroups);
+    render(() => <StationDeparturesSection agencyId="sample" stationId="quay" />);
+    expect((await screen.findByRole("img", { name: "Line 901" })).textContent).toBe("901");
+    expect(screen.getByRole("img", { name: "Line 902" }).textContent).toBe("902");
+  });
+
   it("marks stale groups as last known while keeping their times", async () => {
     stubFetch([{ ...liveGroups[0], arrivalsStale: true }]);
 
@@ -498,6 +518,15 @@ describe("StationArrivalCard departures fallback", () => {
     ));
 
     expect(await screen.findByText("Eastbound")).toBeDefined();
+  });
+
+  it("badges a shared line's numbers on a card with one line", () => {
+    render(() => (
+      <UserPreferencesProvider storage={createMemoryPreferencesStorage()}>
+        <StationArrivalCard station={{ ...emptyCard(), ...sharedLineGroups[0]! }} />
+      </UserPreferencesProvider>
+    ));
+    expect(screen.getByRole("img", { name: "Line 902" }).textContent).toBe("902");
   });
 
   it("does not fetch fallback departures for a collapsed station card", async () => {

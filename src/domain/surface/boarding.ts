@@ -123,5 +123,8 @@ export type StopNameLookup = (
   stopIds: readonly string[],
 ) => Effect.Effect<ReadonlyMap<string, string>, unknown>;
 
+/** Published short name of every seeded route, by route ID. */
+export type RouteNameLookup = () => Effect.Effect<ReadonlyMap<string, string>, unknown>;
+
 /** Every stop id the agency has seeded. */
 export type NetworkStopLookup = () => Effect.Effect<readonly string[], unknown>;
