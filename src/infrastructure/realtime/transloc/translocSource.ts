@@ -19,18 +19,19 @@ interface Options {
   readonly getSecret?: (name: string) => string | undefined;
   readonly devProxyOrigin?: string;
 }
-const arrivalsSchema = Schema.Array(
+const decodeStopRow = Schema.decodeUnknownSync(
   Schema.Struct({
     RouteId: Schema.Number,
     StopId: Schema.Number,
     RouteStopId: Schema.optional(Schema.Number),
-    Times: Schema.Array(
-      Schema.Struct({
-        EstimateTime: Schema.NullOr(Schema.String),
-        VehicleId: Schema.NullOr(Schema.Number),
-        IsDeparted: Schema.optional(Schema.Boolean),
-      }),
-    ),
+    Times: Schema.Array(Schema.Unknown),
+  }),
+);
+const decodeStopTime = Schema.decodeUnknownSync(
+  Schema.Struct({
+    EstimateTime: Schema.NullOr(Schema.String),
+    VehicleId: Schema.NullOr(Schema.Number),
+    IsDeparted: Schema.optional(Schema.Boolean),
   }),
 );
 const decodeVehicle = Schema.decodeUnknownSync(
@@ -105,65 +106,62 @@ export async function fetchTranslocArrivals(
 ): Promise<{ arrivals: ArrivalPrediction[]; partial: boolean }> {
   if (options.maxSubrequests !== undefined && options.maxSubrequests < 1)
     return { arrivals: [], partial: true };
-  const { data: rows } = await poll(
+  const { data } = await poll(
     feed,
     `GetStopArrivalTimes?routeIds=${feed.routeIds.map(encodeURIComponent).join(",")}&version=2`,
-    arrivalsSchema,
+    Schema.Array(Schema.Unknown),
     options,
   );
+  const stops = readRows(data, (raw) => {
+    const row = decodeStopRow(raw);
+    if (!feed.routeIds.includes(String(row.RouteId))) return { ...row, Times: [], nativeStopId: 0 };
+    const nativeStopId = row[feed.stopIdField ?? "StopId"];
+    if (!Number.isSafeInteger(nativeStopId)) throw new Error("Missing TransLoc stop identity");
+    return { ...row, nativeStopId };
+  });
+  const calls = readRows(
+    stops.items.flatMap((row) => row.Times.map((raw) => ({ row, raw }))),
+    ({ row, raw }) => {
+      const time = decodeStopTime(raw);
+      if (time.IsDeparted || (time.VehicleId ?? 0) <= 0 || time.EstimateTime === null)
+        return undefined;
+      return { row, vehicleId: time.VehicleId, predictedTime: epoch(time.EstimateTime) };
+    },
+  );
+  const partial = stops.partial || calls.partial;
   const now = (options.now ?? Date.now)();
-  if (
-    feed.emptyArrivals === "error" &&
-    !rows.some(
-      (row) =>
-        feed.routeIds.includes(String(row.RouteId)) &&
-        row.Times.some(
-          (time) =>
-            (time.VehicleId ?? 0) > 0 &&
-            time.EstimateTime !== null &&
-            !time.IsDeparted &&
-            epoch(time.EstimateTime) >= now,
-        ),
-    )
-  )
+  const upcoming = calls.items.filter((call) => call.predictedTime >= now);
+  if (feed.emptyArrivals === "error" && upcoming.length === 0)
     throw new Error("TransLoc live estimates unavailable");
   const arrivals: ArrivalPrediction[] = [];
   const seen = new Set<string>();
-  for (const row of rows) {
-    if (!feed.routeIds.includes(String(row.RouteId))) continue;
+  for (const { row, vehicleId, predictedTime } of upcoming) {
     const routeId = `${feed.idPrefix ?? ""}${row.RouteId}`;
-    const nativeStopId = row[feed.stopIdField ?? "StopId"];
-    if (!Number.isSafeInteger(nativeStopId)) throw new Error("Missing TransLoc stop identity");
-    const stopId = `${feed.idPrefix ?? ""}${nativeStopId}`;
-    const stops = options.stopIdsByRoute?.get(routeId) ?? options.stopIds;
+    const stopId = `${feed.idPrefix ?? ""}${row.nativeStopId}`;
+    const wanted = options.stopIdsByRoute?.get(routeId) ?? options.stopIds;
     if (
       (options.routeIds?.size && !options.routeIds.has(routeId)) ||
-      (stops?.size && !stops.has(stopId))
+      (wanted?.size && !wanted.has(stopId))
     )
       continue;
-    for (const time of row.Times) {
-      if (time.IsDeparted || (time.VehicleId ?? 0) <= 0 || time.EstimateTime === null) continue;
-      const predictedTime = epoch(time.EstimateTime);
-      if (predictedTime < now) continue;
-      const identity = JSON.stringify([routeId, stopId, time.VehicleId, predictedTime]);
-      if (seen.has(identity)) continue;
-      seen.add(identity);
-      arrivals.push({
-        tripId: `transloc:${row.RouteId}:${time.VehicleId}`,
-        routeId,
-        stopId,
-        vehicleId: String(time.VehicleId),
-        directionId: 0,
-        directionInferred: true,
-        stopSequence: 0,
-        predictedTime,
-        delaySeconds: 0,
-        scheduleRelationship: "SCHEDULED",
-        isRealtime: true,
-      });
-    }
+    const identity = JSON.stringify([routeId, stopId, vehicleId, predictedTime]);
+    if (seen.has(identity)) continue;
+    seen.add(identity);
+    arrivals.push({
+      tripId: `transloc:${row.RouteId}:${vehicleId}`,
+      routeId,
+      stopId,
+      vehicleId: String(vehicleId),
+      directionId: 0,
+      directionInferred: true,
+      stopSequence: 0,
+      predictedTime,
+      delaySeconds: 0,
+      scheduleRelationship: "SCHEDULED",
+      isRealtime: true,
+    });
   }
-  return { arrivals, partial: false };
+  return { arrivals, partial };
 }
 async function vehicles(feed: Feed, options: Options, filter?: RealtimeFetchOptions) {
   const { data, observedAt } = await poll(
