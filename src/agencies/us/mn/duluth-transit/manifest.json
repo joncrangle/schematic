@@ -1,0 +1,271 @@
+{
+  "id": "duluth-transit",
+  "name": "Duluth Transit Authority",
+  "shortName": "DTA",
+  "serviceArea": "Duluth and Hermantown, Minnesota, and Superior, Wisconsin",
+  "brandColor": "#062F87",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "mn"
+  },
+  "bounds": [
+    {
+      "minLat": 46.6544,
+      "maxLat": 46.6783,
+      "minLon": -92.2288,
+      "maxLon": -92.2242
+    },
+    {
+      "minLat": 46.6616,
+      "maxLat": 46.6819,
+      "minLon": -92.1069,
+      "maxLon": -92.0094
+    },
+    {
+      "minLat": 46.678,
+      "maxLat": 46.7217,
+      "minLon": -92.2287,
+      "maxLon": -92.0175
+    },
+    {
+      "minLat": 46.7182,
+      "maxLat": 46.7608,
+      "minLon": -92.2243,
+      "maxLon": -92.0528
+    },
+    {
+      "minLat": 46.758,
+      "maxLat": 46.8018,
+      "minLon": -92.166,
+      "maxLon": -92.0789
+    },
+    {
+      "minLat": 46.798,
+      "maxLat": 46.8407,
+      "minLon": -92.1864,
+      "maxLon": -92.0076
+    },
+    {
+      "minLat": 46.8382,
+      "maxLat": 46.8574,
+      "minLon": -92.0976,
+      "maxLon": -92.0104
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Duluth Transportation Center",
+      "lat": 46.784,
+      "lon": -92.1
+    },
+    {
+      "name": "UMD Kirby Plaza",
+      "lat": 46.819,
+      "lon": -92.086
+    },
+    {
+      "name": "Superior, Tower Ave",
+      "lat": 46.706,
+      "lon": -92.104
+    }
+  ],
+  "popularSurfaceRoutes": ["101", "102", "103", "106", "108", "110", "112", "210"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "routeShortNames": {
+    "1": "1",
+    "101": "Blue",
+    "102": "Green",
+    "103": "103",
+    "104": "104",
+    "105": "105",
+    "106": "106",
+    "107": "107",
+    "108": "108",
+    "109": "109",
+    "110": "110",
+    "111": "111",
+    "112": "112",
+    "113": "113",
+    "114": "114",
+    "210": "210",
+    "211": "211",
+    "404": "404",
+    "902": "902",
+    "903": "903",
+    "910": "910",
+    "913": "913"
+  },
+  "attribution": {
+    "name": "Duluth Transit Authority",
+    "url": "https://www.duluthtransit.com/home/doing-business/developer-resources/",
+    "license": "Duluth Transit Authority developer terms: a limited, revocable licence to use, reproduce and redistribute DTA data.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "DTA GTFS",
+        "url": "https://duluthtransit.com/gtf/google_transit.zip",
+        "cacheFileName": "duluth-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#062F87",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://duluthtransit.com/gtfsrt/Vehicle/VehiclePositions.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://duluthtransit.com/gtfsrt/TripUpdate/TripUpdates.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 60
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://duluthtransit.com/gtfsrt/Alert/Alerts.pb",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.duluthtransit.com/home/getting-there/service-alerts/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".alert_block"
+      },
+      "pollIntervalSeconds": 600
+    }
+  ],
+  "alertInterpretation": {
+    "rules": [
+      {
+        "priority": 630,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\bsuspends? service on sundays?\\b",
+            "\\bservices on sundays, including paratransit, are suspended\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 620,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\bno (bus |transit )?service\\b",
+            "\\b(service|services|transit|buses|routes?)\\b[^.]{0,40}\\b(is|are|be|been|remain|remains) (currently |temporarily )?(closed|suspended|cancell?ed|not (running|operating))\\b",
+            "\\b(service|services|buses|routes?)\\b[^.]{0,40}\\b(will not|won['’]t) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closing|closures?|relocat\\w*|delay(s|ed)?|disrupt\\w*)\\b",
+            "\\b(reduced|modified|holiday) (service|schedule|hours)\\b",
+            "\\b(service|schedule|route|stop) (changes?|modifications?|updates?)\\b",
+            "\\b(service|buses|routes?) only\\b",
+            "\\b(inclement|severe) weather\\b",
+            "\\bunable to (access|serve)\\b",
+            "\\bcurtail\\w*",
+            "\\b(end(s|ing)?|finish\\w*) (early|earlier)\\b",
+            "\\blast (bus(es)?|trips?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 605,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "effects": ["REDUCED_SERVICE", "SIGNIFICANT_DELAYS", "MODIFIED_SERVICE"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
