@@ -1,0 +1,119 @@
+{
+  "id": "kingsport-area-transit",
+  "name": "Kingsport Area Transit Service",
+  "shortName": "KATS",
+  "serviceArea": "Kingsport, Tennessee",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "tn"
+  },
+  "bounds": [
+    {
+      "minLat": 36.498,
+      "maxLat": 36.585,
+      "minLon": -82.645,
+      "maxLon": -82.485
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Kingsport Area Transit Service (City of Kingsport)",
+    "url": "https://www.kingsporttransit.org/",
+    "license": "No explicit reuse terms were found for the published GTFS and TransLoc feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Kingsport Area Transit GTFS",
+        "url": "https://kats.transloc.com/Secure/Admin/Reports/GTFSDownload.aspx",
+        "cacheFileName": "kingsport-area-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#004B87",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "transloc",
+        "format": "json",
+        "url": "https://kats.transloc.com/Services/JSONPRelay.svc",
+        "routeIds": ["19", "17", "18", "16", "20"],
+        "idPrefix": "TL-",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "routeShortNames": {
+    "TL-19": "1",
+    "TL-17": "2",
+    "TL-18": "3",
+    "TL-16": "4",
+    "TL-20": "5"
+  },
+  "popularSurfaceRoutes": ["TL-19", "TL-17", "TL-18", "TL-16", "TL-20"],
+  "cityPresets": [
+    {
+      "name": "Kingsport Transit Center",
+      "lat": 36.541,
+      "lon": -82.553
+    },
+    {
+      "name": "Walmart Fort Henry Drive",
+      "lat": 36.51,
+      "lon": -82.519
+    },
+    {
+      "name": "Kingsport Pavilion",
+      "lat": 36.552,
+      "lon": -82.494
+    }
+  ],
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-24",
+        "text": "KATS will be closed on the following holidays Christmas Eve: Thursday, December 24th",
+        "url": "https://www.kingsporttransit.org/"
+      },
+      {
+        "date": "2026-12-25",
+        "text": "KATS will be closed on the following holidays Christmas Day: Friday, December 25th",
+        "url": "https://www.kingsporttransit.org/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "KATS will be closed on the following holidays New Year's Day: Friday, January 1, 2027",
+        "url": "https://www.kingsporttransit.org/"
+      }
+    ],
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["TL-19", "TL-17", "TL-18", "TL-16", "TL-20"],
+    "routeNames": {
+      "TL-19": ["Route 1"],
+      "TL-17": ["Route 2"],
+      "TL-18": ["Route 3"],
+      "TL-16": ["Route 4"],
+      "TL-20": ["Route 5"]
+    }
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "transloc-messages",
+      "url": "https://kats.transloc.com/Services/JSONPRelay.svc/GetTwitterJSON",
+      "language": "en",
+      "pollIntervalSeconds": 300,
+      "coverage": "partial"
+    }
+  ]
+}
