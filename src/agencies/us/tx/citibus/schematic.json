@@ -1,0 +1,649 @@
+{
+  "viewBoxWidth": 1600,
+  "viewBoxHeight": 1500,
+  "lines": [
+    {
+      "id": "5",
+      "name": "5 Boston / S. Quaker",
+      "color": "#2563EB",
+      "points": [
+        {
+          "x": 1040,
+          "y": 390
+        },
+        {
+          "x": 840,
+          "y": 390
+        },
+        {
+          "x": 800,
+          "y": 430
+        },
+        {
+          "x": 800,
+          "y": 740
+        },
+        {
+          "x": 720,
+          "y": 820
+        },
+        {
+          "x": 460,
+          "y": 820
+        },
+        {
+          "x": 380,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "9 Ave. Q / S. University",
+      "color": "#33CC00",
+      "points": [
+        {
+          "x": 1040,
+          "y": 390
+        },
+        {
+          "x": 960,
+          "y": 470
+        },
+        {
+          "x": 960,
+          "y": 920
+        },
+        {
+          "x": 920,
+          "y": 960
+        },
+        {
+          "x": 600,
+          "y": 960
+        },
+        {
+          "x": 540,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "name": "34 34th Street",
+      "color": "#7B318A",
+      "points": [
+        {
+          "x": 1040,
+          "y": 390
+        },
+        {
+          "x": 1040,
+          "y": 533
+        },
+        {
+          "x": 1000,
+          "y": 573
+        },
+        {
+          "x": 440,
+          "y": 573
+        },
+        {
+          "x": 400,
+          "y": 613
+        },
+        {
+          "x": 400,
+          "y": 720
+        },
+        {
+          "x": 380,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "025",
+      "name": "025",
+      "color": "#9966FF",
+      "points": [
+        {
+          "x": 380,
+          "y": 740
+        },
+        {
+          "x": 421,
+          "y": 699
+        },
+        {
+          "x": 1080,
+          "y": 699
+        },
+        {
+          "x": 1200,
+          "y": 579
+        },
+        {
+          "x": 1200,
+          "y": 470
+        },
+        {
+          "x": 1120,
+          "y": 390
+        },
+        {
+          "x": 1040,
+          "y": 390
+        }
+      ]
+    },
+    {
+      "id": "205",
+      "name": "205",
+      "color": "#FF66CC",
+      "points": [
+        {
+          "x": 600,
+          "y": 1260
+        },
+        {
+          "x": 600,
+          "y": 420
+        },
+        {
+          "x": 780,
+          "y": 240
+        },
+        {
+          "x": 830,
+          "y": 240
+        },
+        {
+          "x": 900,
+          "y": 310
+        },
+        {
+          "x": 960,
+          "y": 310
+        },
+        {
+          "x": 1040,
+          "y": 390
+        }
+      ]
+    },
+    {
+      "id": "211",
+      "name": "211",
+      "color": "#66FF33",
+      "points": [
+        {
+          "x": 220,
+          "y": 546
+        },
+        {
+          "x": 220,
+          "y": 430
+        },
+        {
+          "x": 340,
+          "y": 310
+        },
+        {
+          "x": 960,
+          "y": 310
+        },
+        {
+          "x": 1040,
+          "y": 390
+        },
+        {
+          "x": 1220,
+          "y": 390
+        },
+        {
+          "x": 1290,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "214",
+      "name": "214",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 220,
+          "y": 546
+        },
+        {
+          "x": 220,
+          "y": 478
+        },
+        {
+          "x": 260,
+          "y": 438
+        },
+        {
+          "x": 992,
+          "y": 438
+        },
+        {
+          "x": 1040,
+          "y": 390
+        },
+        {
+          "x": 1090,
+          "y": 440
+        },
+        {
+          "x": 1352,
+          "y": 440
+        },
+        {
+          "x": 1400,
+          "y": 392
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown-transfer-plaza",
+      "name": "Downtown Transfer Plaza",
+      "x": 1040,
+      "y": 390,
+      "lines": ["5", "9", "34", "025", "205", "211", "214"],
+      "label": {
+        "x": 1110,
+        "y": 250,
+        "anchor": "start",
+        "leader": true
+      }
+    },
+    {
+      "id": "south-plains-mall",
+      "name": "South Plains Mall",
+      "x": 380,
+      "y": 740,
+      "lines": ["5", "34", "025"],
+      "label": {
+        "x": 352,
+        "y": 740,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "costco",
+      "name": "Costco",
+      "x": 220,
+      "y": 546,
+      "lines": ["211", "214"],
+      "label": {
+        "x": 192,
+        "y": 546,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "whataburger",
+      "name": "82nd & Quaker Whataburger",
+      "x": 600,
+      "y": 1260,
+      "lines": ["205"],
+      "label": {
+        "x": 628,
+        "y": 1260,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-south-loop",
+      "name": "Walmart South Loop",
+      "x": 540,
+      "y": 900,
+      "lines": ["9"],
+      "label": {
+        "x": 512,
+        "y": 900,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart-north",
+      "name": "Walmart",
+      "x": 900,
+      "y": 310,
+      "lines": ["205", "211"],
+      "label": {
+        "x": 870,
+        "y": 344,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "34th-boston",
+      "name": "34th & Boston",
+      "x": 720,
+      "y": 573,
+      "lines": ["34"],
+      "label": {
+        "x": 720,
+        "y": 545,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "quaker-66th",
+      "name": "Quaker & 66th",
+      "x": 600,
+      "y": 820,
+      "lines": ["5", "205"],
+      "label": {
+        "x": 572,
+        "y": 856,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "university-81st",
+      "name": "University & 81st",
+      "x": 780,
+      "y": 960,
+      "lines": ["9"],
+      "label": {
+        "x": 780,
+        "y": 992,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dunbar",
+      "name": "Dunbar",
+      "x": 1200,
+      "y": 530,
+      "lines": ["025"],
+      "label": {
+        "x": 1228,
+        "y": 530,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "guava-broadway",
+      "name": "Guava & Broadway",
+      "x": 1352,
+      "y": 440,
+      "lines": ["214"],
+      "label": {
+        "x": 1352,
+        "y": 474,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mlk-broadway",
+      "name": "MLK & Broadway",
+      "x": 1220,
+      "y": 390,
+      "lines": ["211"],
+      "label": {
+        "x": 1220,
+        "y": 356,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "19th-slide",
+      "name": "19th & Slide",
+      "x": 424,
+      "y": 438,
+      "lines": ["214"],
+      "label": {
+        "x": 424,
+        "y": 410,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "5": ["downtown-transfer-plaza", "quaker-66th", "south-plains-mall"],
+    "9": ["downtown-transfer-plaza", "university-81st", "walmart-south-loop"],
+    "34": ["downtown-transfer-plaza", "34th-boston", "south-plains-mall"],
+    "025": ["south-plains-mall", "dunbar", "downtown-transfer-plaza"],
+    "205": ["whataburger", "quaker-66th", "walmart-north", "downtown-transfer-plaza"],
+    "211": ["costco", "walmart-north", "downtown-transfer-plaza", "mlk-broadway"],
+    "214": ["costco", "19th-slide", "downtown-transfer-plaza", "guava-broadway"]
+  },
+  "stationAliases": {
+    "id:19752": "downtown-transfer-plaza",
+    "id:20126": "south-plains-mall",
+    "id:4262698": "south-plains-mall",
+    "id:4262660": "costco",
+    "id:4262674": "whataburger",
+    "id:20169": "walmart-south-loop",
+    "id:4262681": "walmart-north",
+    "id:19606": "34th-boston",
+    "id:2623863": "quaker-66th",
+    "id:4254460": "university-81st",
+    "id:4262692": "dunbar",
+    "id:4262762": "guava-broadway",
+    "id:4262837": "mlk-broadway",
+    "id:19549": "19th-slide"
+  },
+  "badges": [
+    {
+      "line": "5",
+      "num": "5",
+      "x": 766,
+      "y": 640,
+      "color": "#2563EB",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 994,
+      "y": 830,
+      "color": "#33CC00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "34",
+      "num": "34",
+      "x": 880,
+      "y": 541,
+      "color": "#7B318A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "025",
+      "num": "025",
+      "x": 900,
+      "y": 733,
+      "color": "#9966FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "205",
+      "num": "205",
+      "x": 566,
+      "y": 1100,
+      "color": "#FF66CC",
+      "textColor": "#000000"
+    },
+    {
+      "line": "211",
+      "num": "211",
+      "x": 560,
+      "y": 278,
+      "color": "#66FF33",
+      "textColor": "#000000"
+    },
+    {
+      "line": "214",
+      "num": "214",
+      "x": 760,
+      "y": 470,
+      "color": "#FF0000",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 80,
+      "maxX": 1520,
+      "minY": 180,
+      "maxY": 1320
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -101.95,
+    "refLonEast": -101.8,
+    "refXWest": 200,
+    "refXEast": 1400,
+    "refLatNorth": 33.61,
+    "refLatSouth": 33.487,
+    "refYNorth": 150,
+    "refYSouth": 1257
+  },
+  "stationIndex": [
+    {
+      "id": "19549",
+      "schematicId": "19th-slide",
+      "name": "19th & Slide",
+      "lat": 33.57795410035527,
+      "lon": -101.92202429587546,
+      "lines": ["214"],
+      "platformIds": ["19549"],
+      "departureRouteIds": ["77862"]
+    },
+    {
+      "id": "19606",
+      "schematicId": "34th-boston",
+      "name": "34th & Boston",
+      "lat": 33.563208,
+      "lon": -101.875877,
+      "lines": ["34"],
+      "platformIds": ["19606"],
+      "departureRouteIds": ["672"]
+    },
+    {
+      "id": "4262674",
+      "schematicId": "whataburger",
+      "name": "82nd & Quaker Whataburger",
+      "lat": 33.4872777777778,
+      "lon": -101.904116666667,
+      "lines": ["205"],
+      "platformIds": ["4262674"],
+      "departureRouteIds": ["77863"]
+    },
+    {
+      "id": "4262660",
+      "schematicId": "costco",
+      "name": "Costco",
+      "lat": 33.565634,
+      "lon": -101.948541,
+      "lines": ["211", "214"],
+      "platformIds": ["4262660"],
+      "departureRouteIds": ["77862", "77864"]
+    },
+    {
+      "id": "19752",
+      "schematicId": "downtown-transfer-plaza",
+      "name": "Downtown Transfer Plaza",
+      "lat": 33.58435878126059,
+      "lon": -101.84382577740104,
+      "lines": ["025", "205", "211", "214", "34", "5", "9"],
+      "platformIds": ["19752"],
+      "departureRouteIds": ["666", "668", "672", "77862", "77863", "77864", "77865"],
+      "departureStopIds": ["4262656"]
+    },
+    {
+      "id": "4262692",
+      "schematicId": "dunbar",
+      "name": "Dunbar",
+      "lat": 33.570417,
+      "lon": -101.81571,
+      "lines": ["025"],
+      "platformIds": ["4262692"],
+      "departureRouteIds": ["77865"]
+    },
+    {
+      "id": "4262762",
+      "schematicId": "guava-broadway",
+      "name": "Guava & Broadway",
+      "lat": 33.58499913208546,
+      "lon": -101.80103589159492,
+      "lines": ["214"],
+      "platformIds": ["4262762"],
+      "departureRouteIds": ["77862"]
+    },
+    {
+      "id": "4262837",
+      "schematicId": "mlk-broadway",
+      "name": "MLK & Broadway",
+      "lat": 33.585633,
+      "lon": -101.818275,
+      "lines": ["211"],
+      "platformIds": ["4262837"],
+      "departureRouteIds": ["77864", "77865"]
+    },
+    {
+      "id": "2623863",
+      "schematicId": "quaker-66th",
+      "name": "Quaker & 66th",
+      "lat": 33.533781,
+      "lon": -101.907174,
+      "lines": ["205", "5"],
+      "platformIds": ["2623863"],
+      "departureRouteIds": ["666", "77863"]
+    },
+    {
+      "id": "south-plains-mall",
+      "schematicId": "south-plains-mall",
+      "name": "South Plains Mall",
+      "lat": 33.541493,
+      "lon": -101.926746,
+      "lines": ["025", "34", "5"],
+      "platformIds": ["20126", "4262698"],
+      "departureRouteIds": ["666", "672", "77865"]
+    },
+    {
+      "id": "4254460",
+      "schematicId": "university-81st",
+      "name": "University & 81st",
+      "lat": 33.520822,
+      "lon": -101.870323,
+      "lines": ["9"],
+      "platformIds": ["4254460"],
+      "departureRouteIds": ["668"]
+    },
+    {
+      "id": "4262681",
+      "schematicId": "walmart-north",
+      "name": "Walmart",
+      "lat": 33.58992,
+      "lon": -101.856453,
+      "lines": ["205", "211"],
+      "platformIds": ["4262681"],
+      "departureRouteIds": ["77863", "77864"]
+    },
+    {
+      "id": "20169",
+      "schematicId": "walmart-south-loop",
+      "name": "Walmart South Loop",
+      "lat": 33.52871808327748,
+      "lon": -101.90533543068771,
+      "lines": ["9"],
+      "platformIds": ["20169"],
+      "departureRouteIds": ["666", "668"]
+    }
+  ],
+  "departureStopAliases": {
+    "id:4262656": "downtown-transfer-plaza"
+  }
+}

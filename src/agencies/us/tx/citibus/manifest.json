@@ -1,0 +1,141 @@
+{
+  "id": "citibus",
+  "name": "Citibus",
+  "shortName": "Citibus",
+  "serviceArea": "Lubbock, Texas",
+  "brandColor": "#C8102E",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "tx"
+  },
+  "bounds": [
+    {
+      "minLat": 33.482,
+      "maxLat": 33.621,
+      "minLon": -101.954,
+      "maxLon": -101.796
+    }
+  ],
+  "focus": {
+    "lat": 33.58436,
+    "lon": -101.84383
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Data: Citibus (City of Lubbock) and Spare",
+    "url": "https://citibus.com/",
+    "license": "The timetable is published for Citibus through Trillium and live departures through the public Spare transit tracker, both without a key or terms gate. No explicit open-data licence or reuse terms were found.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Transfer Plaza",
+      "lat": 33.58436,
+      "lon": -101.84383
+    }
+  ],
+  "popularSurfaceRoutes": ["666", "668", "672", "77865", "77863", "77864", "77862"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Citibus GTFS",
+        "url": "http://data.trilliumtransit.com/gtfs/lubbock-tx-us/lubbock-tx-us.zip",
+        "cacheFileName": "citibus-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#C8102E",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "666": "5",
+    "668": "9",
+    "672": "34",
+    "77865": "025",
+    "77863": "205",
+    "77864": "211",
+    "77862": "214"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "station_departures",
+        "url": "https://api.us.sparelabs.com/v1/fixedRoute/public/7d762b49-17a7-400a-b4bc-eeb204534a32/transitTracker/departures?stopId={stopId}&limit=100",
+        "format": "json",
+        "pollIntervalSeconds": 30,
+        "requestsPerMinute": 60,
+        "responseMapping": {
+          "routesPath": "departures",
+          "routeIdField": "routeId",
+          "departuresField": "$",
+          "timeField": "predictedTime",
+          "scheduledTimeField": "scheduledTime",
+          "timeFormat": "epoch-seconds",
+          "tripIdField": "tripId",
+          "headsignField": "headsign",
+          "directionField": "directionId",
+          "stopSequenceField": "stopSequence",
+          "delaySecondsField": "delaySeconds",
+          "realtimeMarkerField": "predictedTime",
+          "cancelledField": "status"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://citibus.com/maps-and-schedules",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "pollIntervalSeconds": 900,
+      "noticeBlocks": {
+        "block": ".list__small__text > div"
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["5", "9", "34", "025", "205", "211", "214"],
+    "routeLineMap": {
+      "666": "5",
+      "668": "9",
+      "672": "34",
+      "77865": "025",
+      "77863": "205",
+      "77864": "211",
+      "77862": "214"
+    },
+    "rules": [
+      {
+        "priority": 100,
+        "match": {
+          "textIncludes": ["fixed route"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Citibus does not provide service on Sundays or the following holidays: New Year\u2019s Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, Christmas Day",
+        "url": "https://citibus.com/faqs"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Citibus does not provide service on Sundays or the following holidays: New Year\u2019s Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, Christmas Day",
+        "url": "https://citibus.com/faqs"
+      }
+    ]
+  }
+}
