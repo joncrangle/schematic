@@ -373,6 +373,7 @@ describe("a full closure stated in a notice that can't be split", () => {
         [DAY_25, DAY_1],
       ],
       ["There will be no FTA service on December 25. Have a great season.", [DAY_25]],
+      ["There are no FTA Services on December 25,2026.", [DAY_25]],
       [
         "There will be no transit service on Christmas Day (December 25) or New Year’s Day (January 1).\nOn Boxing Day (December 26), transit will operate on a Sunday service schedule, with an earlier start time of 7 a.m.",
         [DAY_25, DAY_1],
