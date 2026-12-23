@@ -1832,6 +1832,8 @@ export const AlertInterpretationConfigSchema = Schema.Struct({
   closureNames: Schema.optional(NonEmptyStringArraySchema),
   /** Services the operator runs beside this network, whose own sentences never doubt a closure. */
   separateServices: Schema.optional(NonEmptyStringArraySchema),
+  /** The lines in each area that the operator's notices name, such as "Hill Service: No Service". */
+  serviceAreas: Schema.optional(Schema.Record(NonBlankStringSchema, NonEmptyStringArraySchema)),
   /** Preserve verified machine service windows when title dates are publication captions. */
   preserveFeedPeriods: Schema.optional(Schema.Boolean),
   /** Exact publisher timestamp used to mean an unknown retirement. */
