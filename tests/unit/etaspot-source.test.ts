@@ -53,6 +53,7 @@ function read(board: unknown, vehicles: unknown, maxSubrequests?: number) {
           ...{ kind: "etaspot", format: "json", timeZone: "America/Denver" },
           url: `https://etaspot-${++sequence}.test/service.php`,
           routeMap: { "5": "R5" },
+          routeAbbreviations: { "6N": "R6" },
           stopIdAliases: "static-code",
           stopIdOverrides: { "7": "11" },
         },
@@ -62,6 +63,7 @@ function read(board: unknown, vehicles: unknown, maxSubrequests?: number) {
         const body = {
           get_stop_etas: board,
           get_vehicles: vehicles,
+          get_routes: { get_routes: [{ id: 6, abbr: "6N " }] },
           get_stops: { get_stops: [{ id: 8, extID: "200" }] },
         }[service.get("service")!];
         return Response.json(body, { headers: { Date: new Date(now).toUTCString() } });
@@ -114,6 +116,16 @@ it("keeps readable rows beside a malformed one and rejects a board or refusal wi
       arrivals: [],
     });
   await expect(read({ errors: [] }, { errors: [] })).rejects.toThrow();
+});
+
+it("names a running route the manifest does not number", async () => {
+  const seasonal = { routeID: 6 };
+  const result = await read(board(row(8, "late", seasonal)), fleet(bus("late", seasonal)));
+  expect(result).toMatchObject({
+    partial: false,
+    vehicles: [{ routeId: "R6" }],
+    arrivals: [{ routeId: "R6" }],
+  });
 });
 
 it("reports no buses as empty and an unaffordable board as partial", async () => {

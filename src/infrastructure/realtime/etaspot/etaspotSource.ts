@@ -31,8 +31,8 @@ const MAX_FIX_AGE_MS = 8 * MINUTE_MS;
 const MAX_ROW_LAG_MINUTES = 5;
 /** Published times at most stops are interpolated, by the operator or here, so they differ a little. */
 const MAX_JOIN_OFFSET_MS = 15 * MINUTE_MS;
-/** Stop identities change with a schedule import, not between polls. */
-const STOPS_INTERVAL_SECONDS = 3600;
+/** Stop and route identities change with a schedule import, not between polls. */
+const IDENTITY_INTERVAL_SECONDS = 3600;
 
 const identity = Schema.Union([Schema.String, Schema.Number]);
 const decodeCall = Schema.decodeUnknownSync(
@@ -61,6 +61,7 @@ const decodeBus = Schema.decodeUnknownSync(
 );
 type Bus = ReturnType<typeof decodeBus>;
 const decodeStop = Schema.decodeUnknownSync(Schema.Struct({ id: identity, extID: identity }));
+const decodeRoute = Schema.decodeUnknownSync(Schema.Struct({ id: identity, abbr: Schema.String }));
 
 /** Every answer is an object holding one list under the operation's name; a refusal lacks it. */
 async function readList(
@@ -172,7 +173,7 @@ async function readStopIds(feed: Feed, options: EtaSpotOptions) {
   const stopIds = new Map<string, string>();
   if (feed.stopIdAliases) {
     const [{ rows }, aliases] = await Promise.all([
-      readList(feed, options, "get_stops", STOPS_INTERVAL_SECONDS),
+      readList(feed, options, "get_stops", IDENTITY_INTERVAL_SECONDS),
       Effect.runPromise(readStopAliases({ ...options, stopIdAliases: feed.stopIdAliases })),
     ]);
     for (const stop of readRows(rows, decodeStop).items) {
@@ -185,12 +186,38 @@ async function readStopIds(feed: Feed, options: EtaSpotOptions) {
   return (id: string) => stopIds.get(id) ?? (feed.stopIdAliases ? `etaspot:${id}` : id);
 }
 
+/**
+ * The static route behind each vendor route number. The service lists only the routes running this
+ * season, so a number the manifest couldn't learn is looked up by its public abbreviation.
+ */
+async function readRouteIds(
+  feed: Feed,
+  options: EtaSpotOptions,
+  numbers: readonly (string | number)[],
+  canRequest = true,
+): Promise<(id: string | number) => string | undefined> {
+  const named = new Map<string, string>();
+  const { routeAbbreviations } = feed;
+  if (canRequest && routeAbbreviations && numbers.some((id) => !feed.routeMap[String(id)]))
+    try {
+      const { rows } = await readList(feed, options, "get_routes", IDENTITY_INTERVAL_SECONDS);
+      for (const { id, abbr } of readRows(rows, decodeRoute).items) {
+        const routeId = routeAbbreviations[abbr.trim()];
+        if (routeId) named.set(String(id), routeId);
+      }
+    } catch {
+      // Routes stay unknown, which callers report as a partial read.
+    }
+  return (id) => feed.routeMap[String(id)] ?? named.get(String(id));
+}
+
 export async function fetchEtaSpotArrivals(
   feed: Feed,
   options: EtaSpotOptions & RealtimeFetchOptions,
 ): Promise<{ arrivals: ArrivalPrediction[]; partial: boolean }> {
-  if ((options.maxSubrequests ?? Infinity) < (feed.stopIdAliases ? 3 : 2))
-    return { arrivals: [], partial: true };
+  const budget = options.maxSubrequests ?? Infinity;
+  const required = feed.stopIdAliases ? 3 : 2;
+  if (budget < required) return { arrivals: [], partial: true };
   const [board, stopIdOf, fleet] = await Promise.all([
     readList(feed, options, "get_stop_etas"),
     readStopIds(feed, options),
@@ -214,10 +241,16 @@ export async function fetchEtaSpotArrivals(
     const call = decodeCall(row);
     return { call, ...callTimes(call, board.observedAt, observedMinute) };
   });
+  const running = items.filter(({ call }) => isLive(call, buses.get(call.equipmentID), now));
+  const routeIdOf = await readRouteIds(
+    feed,
+    options,
+    running.map(({ call }) => call.routeID),
+    budget > required,
+  );
   let hasUnknownRoute = false;
-  const live = items.flatMap(({ call, predicted, scheduled }) => {
-    if (!isLive(call, buses.get(call.equipmentID), now)) return [];
-    const routeId = feed.routeMap[String(call.routeID)];
+  const live = running.flatMap(({ call, predicted, scheduled }) => {
+    const routeId = routeIdOf(call.routeID);
     if (!routeId) {
       hasUnknownRoute = true;
       return [];
@@ -281,13 +314,16 @@ async function fetchVehicles(
 ): Promise<{ items: LiveVehiclePosition[]; partial: boolean }> {
   const { items, partial } = await readBuses(feed, options);
   const now = (options.now ?? Date.now)();
-  const vehicles = items.flatMap((bus): LiveVehiclePosition[] => {
-    const routeId = feed.routeMap[String(bus.routeID)] ?? "";
-    if (
-      !isTracked(bus, now) ||
-      (routeId && filter?.routeIds?.size && !filter.routeIds.has(routeId))
-    )
-      return [];
+  const tracked = items.filter((bus) => isTracked(bus, now));
+  const routeIdOf = await readRouteIds(
+    feed,
+    options,
+    tracked.map((bus) => bus.routeID),
+    (filter?.maxSubrequests ?? Infinity) > (filter?.vehiclesOnly ? 1 : feed.stopIdAliases ? 3 : 2),
+  );
+  const vehicles = tracked.flatMap((bus): LiveVehiclePosition[] => {
+    const routeId = routeIdOf(bus.routeID) ?? "";
+    if (routeId && filter?.routeIds?.size && !filter.routeIds.has(routeId)) return [];
     const bearing = readBearing(bus.h);
     return [
       {
@@ -312,7 +348,7 @@ export function createEtaSpotRealtimeSource(
     fetchRealtime: (topology, filter) =>
       Effect.tryPromise({
         try: async () => {
-          const budget = Math.floor(filter?.maxSubrequests ?? 3);
+          const budget = Math.floor(filter?.maxSubrequests ?? 4);
           if (budget < 1) throw new Error("ETA SPOT request budget exhausted");
           // Both reads share one poll of the bus list, so it is counted once.
           const [positions, predictions] = await Promise.allSettled([

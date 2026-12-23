@@ -1400,6 +1400,8 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     timeZone: TimeZoneSchema,
     /** ETA SPOT route number to static route_id. */
     routeMap: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+    /** `get_routes` abbreviation to static route_id, for running routes `routeMap` doesn't number. */
+    routeAbbreviations: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
     /** Joins stops by the vendor's `extID` and the static stop code; otherwise numbers are stop_ids. */
     stopIdAliases: Schema.optional(Schema.Literal("static-code")),
     /** ETA SPOT stop number to static stop_id, where the declared join misses or is wrong. */

@@ -764,6 +764,11 @@ they aren't, declare `stopIdAliases: "static-code"` to join `extID` from
 stop with `get_stops`, and list the misses in `stopIdOverrides`, keyed by the
 vendor's stop number. Rows at stops the static feed lacks can't appear on a card.
 
+`get_routes` lists only the routes running this season. If some of the
+operator's routes are missing from it, declare `routeAbbreviations`, from the
+vendor's `abbr` to the static route_id. Core then looks up any running route that
+`routeMap` doesn't number, for one more hourly request.
+
 Some tenants answer `Invalid Token!!` without the key their rider page sends.
 Declare it as `query_param` auth and keep it in a deployment secret.
 
