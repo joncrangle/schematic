@@ -760,6 +760,8 @@ import shenangoValleyShuttleManifestRaw from "./us/pa/shenango-valley-shuttle/ma
 import shenangoValleyShuttleSchematicRaw from "./us/pa/shenango-valley-shuttle/schematic.json";
 import gatlinburgTrolleyManifestRaw from "./us/tn/gatlinburg-trolley/manifest.json";
 import gatlinburgTrolleySchematicRaw from "./us/tn/gatlinburg-trolley/schematic.json";
+import stLawrenceCountyTransitManifestRaw from "./us/ny/st-lawrence-county-transit/manifest.json";
+import stLawrenceCountyTransitSchematicRaw from "./us/ny/st-lawrence-county-transit/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -1171,4 +1173,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(lebanonTransitManifestRaw, lebanonTransitSchematicRaw),
   lazyDefinition(shenangoValleyShuttleManifestRaw, shenangoValleyShuttleSchematicRaw),
   lazyDefinition(gatlinburgTrolleyManifestRaw, gatlinburgTrolleySchematicRaw),
+  lazyDefinition(stLawrenceCountyTransitManifestRaw, stLawrenceCountyTransitSchematicRaw),
 ];

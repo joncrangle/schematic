@@ -3617,6 +3617,17 @@
       },
       "tripBuckets": 2
     },
+    "st-lawrence-county-transit": {
+      "sourceHash": "aae9ee2a6748e90e99fadf9b41e78ef6cf96a7432e18dce2c691fc239a2dab7f",
+      "generation": "8ab762187593b53175056945cc502e21f0621f3e3d461ea5568451600183c08f",
+      "trips": {
+        "0": {
+          "hash": "d05b3ab81e6efccaf347ba94ccbc8ef077c876b7fdc7af23ec2d475bec78b065",
+          "bytes": 1984
+        }
+      },
+      "tripBuckets": 1
+    },
     "stanislaus-regional-transit": {
       "sourceHash": "d937999782f1a49457ecf0928747f865285f8b858f91b98592c7bee2e107af08",
       "generation": "f34531f8e154fc8c07777e96564be0ba5ac5d615636b6f0ea9df4d17e33ffb45",
