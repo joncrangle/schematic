@@ -178,9 +178,10 @@ function spelledDay(numeric: string, holiday: string): string | undefined {
 
 /** True when a named date is the day its holiday falls on, or the holiday moves each year. */
 function isHolidaysOwn(named: string, holiday: string): boolean {
-  const [, month, date] = /^([a-z]{3})[a-z]* (\d{1,2})/iu.exec(named)!;
+  const [, month, date] = /^([a-z]{3})[a-z]*\.? (\d{1,2})/iu.exec(named) ?? [];
+  if (!month) return false;
   const stated = holidayDate(holiday);
-  return !stated || stated === monthDay(MONTHS.indexOf(month!.toLowerCase()) + 1, Number(date));
+  return !stated || stated === monthDay(MONTHS.indexOf(month.toLowerCase()) + 1, Number(date));
 }
 
 /**
@@ -572,7 +573,7 @@ export function withoutDayDetails(text: string): string {
     .join("\n");
 }
 
-const withoutWeekday = (day: string) => day.replace(/^\p{L}+, /u, "");
+const withoutWeekday = (day: string) => day.replace(/^\p{L}+,? (?=\p{L})/u, "");
 const bareOf = (sentence: string) => plain(sentence).replace(/[.!]$/u, "");
 
 /** True for a sentence about desks and phone lines alone, or that only gives advice. */
