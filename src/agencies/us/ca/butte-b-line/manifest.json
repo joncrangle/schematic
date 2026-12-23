@@ -49,8 +49,19 @@
       "lon": -121.8408
     }
   ],
-  "popularSurfaceRoutes": ["15", "14", "5", "9C", "2", "3", "4", "20"],
-  "modes": ["bus"],
+  "popularSurfaceRoutes": [
+    "15",
+    "14",
+    "5",
+    "9C",
+    "2",
+    "3",
+    "4",
+    "20"
+  ],
+  "modes": [
+    "bus"
+  ],
   "stationService": {
     "routeType": "bus"
   },
@@ -111,7 +122,64 @@
       "retireWhileFailed": true,
       "noticeBlocks": {
         "block": ".poc-instance",
-        "body": ".teaser"
+        "body": ".teaser",
+        "titleRoutes": true
+      },
+      "routeNames": {
+        "2": [
+          "2"
+        ],
+        "3": [
+          "3"
+        ],
+        "4": [
+          "4"
+        ],
+        "5": [
+          "5"
+        ],
+        "7": [
+          "7"
+        ],
+        "9C": [
+          "9C"
+        ],
+        "14": [
+          "14"
+        ],
+        "15": [
+          "15"
+        ],
+        "16": [
+          "16"
+        ],
+        "17": [
+          "17"
+        ],
+        "20": [
+          "20"
+        ],
+        "24": [
+          "24"
+        ],
+        "25": [
+          "25"
+        ],
+        "26": [
+          "26"
+        ],
+        "27": [
+          "27"
+        ],
+        "30": [
+          "30"
+        ],
+        "32": [
+          "32"
+        ],
+        "41": [
+          "41"
+        ]
       }
     }
   ],
@@ -139,11 +207,25 @@
     ],
     "rules": [
       {
+        "priority": 260,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "wholeServiceStopTimezone": "America/Los_Angeles"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
         "priority": 210,
         "match": {
           "sourceField": "closedDaysRead",
           "sourceValue": true,
-          "titleIncludes": ["holiday schedules"],
+          "titleIncludes": [
+            "holiday schedules"
+          ],
           "textPatterns": [
             "^(?!.*\\bwill not\\b(?! be operating, and all offices))(?!.*\\b(?:suspen\\w*|cancel\\w*|detour\\w*|reduced|limited|no service|until further notice)\\b).*\\bservices will not be operating\\b.*\\bclosed on friday, december 25th\\b"
           ]
@@ -154,11 +236,31 @@
         }
       },
       {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": [
+            "ACCESSIBILITY_ISSUE",
+            "NO_SERVICE"
+          ],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s?( [a-z0-9]{1,4})? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
         "priority": 100,
         "match": {
-          "sourceField": "category",
-          "sourceValue": "notice-blocks",
-          "titleIncludes": ["service alerts for"]
+          "titleIncludes": [
+            "service alerts for"
+          ]
         },
         "result": {
           "kind": "delay",
@@ -168,22 +270,13 @@
       {
         "priority": 95,
         "match": {
-          "titleIncludes": ["delays during roadwork"]
+          "titleIncludes": [
+            "delays during roadwork"
+          ]
         },
         "result": {
           "kind": "delay",
           "severity": "degraded"
-        }
-      },
-      {
-        "priority": 90,
-        "match": {
-          "sourceField": "category",
-          "sourceValue": "notice-blocks"
-        },
-        "result": {
-          "kind": "information",
-          "severity": "normal"
         }
       }
     ]
