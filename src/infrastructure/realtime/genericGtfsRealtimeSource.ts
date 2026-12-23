@@ -10,6 +10,7 @@ import { createConnexionzRealtimeSource } from "./connexionz/connexionzSource";
 import { createMappedDeparturesSource } from "./mappedStationDepartures";
 import { createTranslocRealtimeSource } from "./transloc/translocSource";
 import { createEtaSpotRealtimeSource } from "./etaspot/etaspotSource";
+import { createOpenTripPlannerRealtimeSource } from "./opentripplanner/opentripplannerSource";
 import { createFleetIntegrationsSource } from "./fleetIntegrations/fleetIntegrationsSource";
 import { createSwiftlyRealtimeSource } from "./swiftly/swiftlySource";
 import { feedMatchesScope } from "./feedScope";
@@ -220,6 +221,8 @@ export function createGenericGtfsRealtimeSource(
     return createTranslocRealtimeSource({ ...opts, feed: networkFeed });
   if (networkFeed?.kind === "etaspot")
     return createEtaSpotRealtimeSource({ ...opts, feed: networkFeed });
+  if (networkFeed?.kind === "opentripplanner")
+    return createOpenTripPlannerRealtimeSource({ ...opts, feed: networkFeed });
   if (networkFeed?.kind === "zenbus")
     return createZenbusRealtimeSource({ ...opts, feed: networkFeed });
   if (networkFeed?.kind === "tsimobile")
