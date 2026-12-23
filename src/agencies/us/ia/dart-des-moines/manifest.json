@@ -1,0 +1,304 @@
+{
+  "id": "dart-des-moines",
+  "name": "DART (Des Moines)",
+  "shortName": "DART",
+  "serviceArea": "Des Moines, Iowa",
+  "brandColor": "#00558C",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ia"
+  },
+  "bounds": [
+    {
+      "minLat": 41.51182,
+      "maxLat": 41.519041,
+      "minLon": -93.625748,
+      "maxLon": -93.606332
+    },
+    {
+      "minLat": 41.514992,
+      "maxLat": 41.51777,
+      "minLon": -93.584165,
+      "maxLon": -93.577845
+    },
+    {
+      "minLat": 41.520056,
+      "maxLat": 41.558604,
+      "minLon": -93.599576,
+      "maxLon": -93.573088
+    },
+    {
+      "minLat": 41.520701,
+      "maxLat": 41.559901,
+      "minLon": -93.637732,
+      "maxLon": -93.600054
+    },
+    {
+      "minLat": 41.526646,
+      "maxLat": 41.558812,
+      "minLon": -93.653941,
+      "maxLon": -93.640063
+    },
+    {
+      "minLat": 41.557533,
+      "maxLat": 41.559473,
+      "minLon": -93.799741,
+      "maxLon": -93.770483
+    },
+    {
+      "minLat": 41.560064,
+      "maxLat": 41.599362,
+      "minLon": -93.799716,
+      "maxLon": -93.76055
+    },
+    {
+      "minLat": 41.560068,
+      "maxLat": 41.599529,
+      "minLon": -93.639624,
+      "maxLon": -93.601798
+    },
+    {
+      "minLat": 41.560587,
+      "maxLat": 41.59841,
+      "minLon": -93.599622,
+      "maxLon": -93.574446
+    },
+    {
+      "minLat": 41.561455,
+      "maxLat": 41.598591,
+      "minLon": -93.678031,
+      "maxLon": -93.640926
+    },
+    {
+      "minLat": 41.564797,
+      "maxLat": 41.590274,
+      "minLon": -93.809417,
+      "maxLon": -93.8001
+    },
+    {
+      "minLat": 41.568167,
+      "maxLat": 41.598928,
+      "minLon": -93.75957,
+      "maxLon": -93.720312
+    },
+    {
+      "minLat": 41.577245,
+      "maxLat": 41.598519,
+      "minLon": -93.719066,
+      "maxLon": -93.681412
+    },
+    {
+      "minLat": 41.600171,
+      "maxLat": 41.629684,
+      "minLon": -93.679114,
+      "maxLon": -93.640222
+    },
+    {
+      "minLat": 41.600183,
+      "maxLat": 41.637029,
+      "minLon": -93.639309,
+      "maxLon": -93.600312
+    },
+    {
+      "minLat": 41.60026,
+      "maxLat": 41.637376,
+      "minLon": -93.719437,
+      "maxLon": -93.680176
+    },
+    {
+      "minLat": 41.600311,
+      "maxLat": 41.627101,
+      "minLon": -93.599675,
+      "maxLon": -93.561122
+    },
+    {
+      "minLat": 41.600315,
+      "maxLat": 41.60059,
+      "minLon": -93.793731,
+      "maxLon": -93.761229
+    },
+    {
+      "minLat": 41.600339,
+      "maxLat": 41.62944,
+      "minLon": -93.756977,
+      "maxLon": -93.720851
+    },
+    {
+      "minLat": 41.600387,
+      "maxLat": 41.638961,
+      "minLon": -93.559839,
+      "maxLon": -93.526677
+    },
+    {
+      "minLat": 41.640447,
+      "maxLat": 41.642052,
+      "minLon": -93.524593,
+      "maxLon": -93.521779
+    },
+    {
+      "minLat": 41.644267,
+      "maxLat": 41.658374,
+      "minLon": -93.515212,
+      "maxLon": -93.503228
+    },
+    {
+      "minLat": 41.648133,
+      "maxLat": 41.678804,
+      "minLon": -93.697878,
+      "maxLon": -93.697513
+    },
+    {
+      "minLat": 41.682628,
+      "maxLat": 41.68764,
+      "minLon": -93.706093,
+      "maxLon": -93.697603
+    },
+    {
+      "minLat": 41.699414,
+      "maxLat": 41.719852,
+      "minLon": -93.621753,
+      "maxLon": -93.612336
+    },
+    {
+      "minLat": 41.702791,
+      "maxLat": 41.717672,
+      "minLon": -93.586655,
+      "maxLon": -93.580982
+    },
+    {
+      "minLat": 41.721478,
+      "maxLat": 41.731957,
+      "minLon": -93.596191,
+      "maxLon": -93.581
+    },
+    {
+      "minLat": 41.724001,
+      "maxLat": 41.732006,
+      "minLon": -93.629516,
+      "maxLon": -93.600525
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "DART Central Station",
+      "lat": 41.5835,
+      "lon": -93.6245
+    }
+  ],
+  "popularSurfaceRoutes": ["3", "2", "4", "9", "6", "7", "5", "12"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus",
+    "livePredictions": false
+  },
+  "attribution": {
+    "name": "Des Moines Area Regional Transit Authority (DART)",
+    "url": "https://www.ridedart.com/developer-resources",
+    "license": "Schedule and realtime data from DART, used under the DART Open Data Policy and Terms of Use. No standard open-data licence was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "DART GTFS",
+        "url": "https://www.ridedart.com/gtfs/data/gtfsdata",
+        "cacheFileName": "dart-des-moines-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00558C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://www.ridedart.com/gtfs/real-time/vehicle-positions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://www.ridedart.com/gtfs/real-time/trip-updates",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://www.ridedart.com/gtfs/real-time/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "pollIntervalSeconds": 120,
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["2", "3", "4", "5", "6", "7", "9", "12"],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(will not|won['\u2019]t) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "effects": ["REDUCED_SERVICE", "SIGNIFICANT_DELAYS", "MODIFIED_SERVICE"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT", "OTHER_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
