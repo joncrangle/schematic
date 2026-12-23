@@ -61,6 +61,7 @@ export const REGION_KEYS: Readonly<Record<string, Readonly<Record<string, PlainT
       sd: "South Dakota",
       mt: "Montana",
       wy: "Wyoming",
+      wv: "West Virginia",
       ky: "Kentucky",
       in: "Indiana",
       ok: "Oklahoma",
