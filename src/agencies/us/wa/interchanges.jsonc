@@ -217,6 +217,280 @@
     ]
   },
   {
+    "id": "community-transit-king-county-metro-auroravillagetransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "Aurora Village Transit Center",
+        "stationId": "aurora-village",
+        "feedStopIds": [
+          "2405",
+          "2742",
+          "2877",
+          "3312",
+          "3313",
+          "37"
+        ]
+      },
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Aurora Village Transit Center",
+        "stationId": "aurora-village-transit-center",
+        "feedStopIds": [
+          "16100",
+          "16103"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "community-transit": {
+        "dx": 57.35,
+        "dy": 0
+      },
+      "king-county-metro": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "community-transit-king-county-metro-shorelinenorth185th",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "Shoreline North/185th Station",
+        "stationId": "shoreline-north"
+      },
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Shoreline North/185th Station",
+        "feedStopIds": [
+          "81243",
+          "81245"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "community-transit-king-county-metro-st-express-bellevuetransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "Bellevue Transit Center",
+        "feedStopIds": [
+          "2860",
+          "355"
+        ]
+      },
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Bellevue Transit Center",
+        "stationId": "bellevue-transit-center",
+        "feedStopIds": [
+          "68003"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Bellevue Transit Center",
+        "stationId": "bellevue-tc",
+        "feedStopIds": [
+          "ct:2860",
+          "ct:3339",
+          "ct:355",
+          "metro:68001",
+          "metro:68003",
+          "metro:68005",
+          "metro:68006",
+          "metro:68007",
+          "metro:69021",
+          "metro:85640",
+          "pierce:1245",
+          "pierce:1564"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "st-express": {
+        "dx": -59.35,
+        "dy": -28
+      },
+      "king-county-metro": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "community-transit-king-county-metro-st-express-bothellparkride",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "Bothell Park & Ride",
+        "feedStopIds": [
+          "1399",
+          "1745",
+          "1746",
+          "2220",
+          "2903",
+          "374"
+        ]
+      },
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Beardslee Blvd & Sunrise Dr",
+        "feedStopIds": [
+          "76222"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Bothell Park & Ride",
+        "stationId": "bothell-pr",
+        "feedStopIds": [
+          "ct:1399",
+          "ct:374",
+          "metro:76222",
+          "metro:76302"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "community-transit-king-county-metro-st-express-ne10thst102ndavene-e0ed0e398507",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "NE 8th St & 102nd Ave NE",
+        "feedStopIds": [
+          "2858",
+          "3467"
+        ]
+      },
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "NE 8th St & 102nd Ave NE",
+        "feedStopIds": [
+          "70608",
+          "85669"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "NE 10th St & 102nd Ave NE",
+        "stationId": "ne-10th-102nd",
+        "feedStopIds": [
+          "ct:2856",
+          "ct:2858",
+          "ct:2914"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "community-transit-king-county-metro-st-express-ne10thst102ndavene-f7992fc9f019",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "NE 10th St & 108th Ave NE",
+        "feedStopIds": [
+          "2914",
+          "3339"
+        ]
+      },
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "NE 8th St & 108th Ave NE",
+        "feedStopIds": [
+          "67610"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "NE 10th St & 102nd Ave NE",
+        "stationId": "ne-10th-102nd"
+      }
+    ]
+  },
+  {
+    "id": "community-transit-king-county-metro-st-express-totemlakefreeway-a6c62b1bfa94",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "Totem Lake Fwy Station",
+        "feedStopIds": [
+          "2851"
+        ]
+      },
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "I-405 & Totem Lake Freeway Station - Bay 1",
+        "feedStopIds": [
+          "82687"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Totem Lake Freeway Station",
+        "stationId": "totem-lake-fwy"
+      }
+    ]
+  },
+  {
+    "id": "community-transit-king-county-metro-st-express-totemlakefreeway-bc307a9ed795",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "Totem Lake Fwy Station",
+        "feedStopIds": [
+          "2850"
+        ]
+      },
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "I-405 & Totem Lake Freeway Station - Bay 2",
+        "feedStopIds": [
+          "82878"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Totem Lake Freeway Station",
+        "stationId": "totem-lake-fwy"
+      }
+    ]
+  },
+  {
+    "id": "community-transit-king-county-metro-st-express-uwbothellcascadiacollege",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "UW Bothell & Cascadia College",
+        "feedStopIds": [
+          "1744",
+          "2229",
+          "372"
+        ]
+      },
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "U Of Washington -- Bothell & Cascadia College",
+        "feedStopIds": [
+          "76305"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "UW Bothell & Cascadia College",
+        "stationId": "uw-bothell",
+        "feedStopIds": [
+          "ct:2229",
+          "metro:76305"
+        ]
+      }
+    ]
+  },
+  {
     "id": "community-transit-st-express-alderwoodmall-2811bf66ddc3",
     "endpoints": [
       {
@@ -323,66 +597,6 @@
     }
   },
   {
-    "id": "community-transit-st-express-bellevuetransitcenter",
-    "endpoints": [
-      {
-        "agencyId": "community-transit",
-        "stationName": "Bellevue Transit Center",
-        "feedStopIds": [
-          "2860",
-          "355"
-        ]
-      },
-      {
-        "agencyId": "st-express",
-        "stationName": "Bellevue Transit Center",
-        "stationId": "bellevue-tc",
-        "feedStopIds": [
-          "ct:2860",
-          "ct:3339",
-          "ct:355",
-          "metro:68001",
-          "metro:68003",
-          "metro:68005",
-          "metro:68006",
-          "metro:68007",
-          "metro:69021",
-          "metro:85640",
-          "pierce:1245",
-          "pierce:1564"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "community-transit-st-express-bothellparkride",
-    "endpoints": [
-      {
-        "agencyId": "community-transit",
-        "stationName": "Bothell Park & Ride",
-        "feedStopIds": [
-          "1399",
-          "1745",
-          "1746",
-          "2220",
-          "2903",
-          "374"
-        ]
-      },
-      {
-        "agencyId": "st-express",
-        "stationName": "Bothell Park & Ride",
-        "stationId": "bothell-pr",
-        "feedStopIds": [
-          "ct:1399",
-          "ct:374",
-          "metro:76222",
-          "metro:76302"
-        ]
-      }
-    ]
-  },
-  {
     "id": "community-transit-st-express-canyonparkparkride",
     "endpoints": [
       {
@@ -458,104 +672,6 @@
         "dy": 0
       }
     }
-  },
-  {
-    "id": "community-transit-st-express-ne10thst102ndavene-00c067f7cea4",
-    "endpoints": [
-      {
-        "agencyId": "community-transit",
-        "stationName": "NE 10th St & 108th Ave NE",
-        "feedStopIds": [
-          "2914",
-          "3339"
-        ]
-      },
-      {
-        "agencyId": "st-express",
-        "stationName": "NE 10th St & 102nd Ave NE",
-        "stationId": "ne-10th-102nd"
-      }
-    ]
-  },
-  {
-    "id": "community-transit-st-express-ne10thst102ndavene-cd4bf85b0265",
-    "endpoints": [
-      {
-        "agencyId": "community-transit",
-        "stationName": "NE 8th St & 102nd Ave NE",
-        "feedStopIds": [
-          "2858",
-          "3467"
-        ]
-      },
-      {
-        "agencyId": "st-express",
-        "stationName": "NE 10th St & 102nd Ave NE",
-        "stationId": "ne-10th-102nd",
-        "feedStopIds": [
-          "ct:2856",
-          "ct:2858",
-          "ct:2914"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "community-transit-st-express-totemlakefreeway-be8db3aeb0c2",
-    "endpoints": [
-      {
-        "agencyId": "community-transit",
-        "stationName": "Totem Lake Fwy Station",
-        "feedStopIds": [
-          "2851"
-        ]
-      },
-      {
-        "agencyId": "st-express",
-        "stationName": "Totem Lake Freeway Station",
-        "stationId": "totem-lake-fwy"
-      }
-    ]
-  },
-  {
-    "id": "community-transit-st-express-totemlakefreeway-d2f77172c119",
-    "endpoints": [
-      {
-        "agencyId": "community-transit",
-        "stationName": "Totem Lake Fwy Station",
-        "feedStopIds": [
-          "2850"
-        ]
-      },
-      {
-        "agencyId": "st-express",
-        "stationName": "Totem Lake Freeway Station",
-        "stationId": "totem-lake-fwy"
-      }
-    ]
-  },
-  {
-    "id": "community-transit-st-express-uwbothellcascadiacollege",
-    "endpoints": [
-      {
-        "agencyId": "community-transit",
-        "stationName": "UW Bothell & Cascadia College",
-        "feedStopIds": [
-          "1744",
-          "2229",
-          "372"
-        ]
-      },
-      {
-        "agencyId": "st-express",
-        "stationName": "UW Bothell & Cascadia College",
-        "stationId": "uw-bothell",
-        "feedStopIds": [
-          "ct:2229",
-          "metro:76305"
-        ]
-      }
-    ]
   },
   {
     "id": "everett-transit-island-transit-college",
@@ -792,8 +908,141 @@
     }
   },
   {
-    "id": "seattle-streetcar-st-express-terrythomas",
+    "id": "king-county-metro-kitsap-transit-pier-50",
     "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Alaskan Way & Columbia St",
+        "feedStopIds": [
+          "1559"
+        ]
+      },
+      {
+        "agencyId": "kitsap-transit",
+        "stationName": "Seattle Pier 50",
+        "stationId": "pier-50"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-seattle-streetcar-12thjackson-1d6064dda827",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "12th Ave S & S Jackson St",
+        "feedStopIds": [
+          "3700"
+        ]
+      },
+      {
+        "agencyId": "seattle-streetcar",
+        "stationName": "12th & Jackson",
+        "stationId": "12th-jackson"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-seattle-streetcar-12thjackson-3fb1b95f5db7",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "S Jackson St & Boren Ave S",
+        "feedStopIds": [
+          "8530"
+        ]
+      },
+      {
+        "agencyId": "seattle-streetcar",
+        "stationName": "12th & Jackson",
+        "stationId": "12th-jackson"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-seattle-streetcar-14thwashington-d7ebec7b972b",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "E Yesler Way & 12th Ave S",
+        "feedStopIds": [
+          "27510"
+        ]
+      },
+      {
+        "agencyId": "seattle-streetcar",
+        "stationName": "14th & Washington",
+        "stationId": "14th-washington"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-seattle-streetcar-14thwashington-e0f359a6c16d",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "E Yesler Way & 14th Ave S",
+        "feedStopIds": [
+          "27520"
+        ]
+      },
+      {
+        "agencyId": "seattle-streetcar",
+        "stationName": "14th & Washington",
+        "stationId": "14th-washington"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-seattle-streetcar-broadwaypikepine",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Broadway & Pike-Pine",
+        "feedStopIds": [
+          "41970",
+          "41980"
+        ]
+      },
+      {
+        "agencyId": "seattle-streetcar",
+        "stationName": "Broadway & Pike-Pine",
+        "stationId": "broadway-pike-pine",
+        "feedStopIds": [
+          "11175",
+          "41970",
+          "41980"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-seattle-streetcar-broadwayterrace",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Broadway & Terrace St",
+        "feedStopIds": [
+          "41904",
+          "41987"
+        ]
+      },
+      {
+        "agencyId": "seattle-streetcar",
+        "stationName": "Broadway & Terrace",
+        "stationId": "broadway-terrace"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-seattle-streetcar-st-express-terrythomas",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Fairview Ave N & Thomas St",
+        "feedStopIds": [
+          "10225"
+        ]
+      },
       {
         "agencyId": "seattle-streetcar",
         "stationName": "Terry & Thomas",
@@ -809,8 +1058,15 @@
     ]
   },
   {
-    "id": "seattle-streetcar-st-express-westlake7th",
+    "id": "king-county-metro-seattle-streetcar-st-express-westlake7th",
     "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Olive Way & 6th Ave",
+        "feedStopIds": [
+          "1040"
+        ]
+      },
       {
         "agencyId": "seattle-streetcar",
         "stationName": "Westlake Hub",
@@ -854,5 +1110,1127 @@
         "dy": -36
       }
     }
+  },
+  {
+    "id": "king-county-metro-seattle-streetcar-westlakemercer",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Westlake & Mercer",
+        "stationId": "westlake-mercer",
+        "feedStopIds": [
+          "26641",
+          "26730"
+        ]
+      },
+      {
+        "agencyId": "seattle-streetcar",
+        "stationName": "Westlake & Mercer",
+        "stationId": "westlake-mercer",
+        "feedStopIds": [
+          "26641",
+          "26645",
+          "26693",
+          "26698",
+          "26701",
+          "26702"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Stewart St & 9th Ave",
+        "stationId": "stewart-9th",
+        "feedStopIds": [
+          "ct:1908",
+          "ct:1909",
+          "ct:430",
+          "ct:473",
+          "ct:476",
+          "metro:1050",
+          "metro:1070",
+          "metro:905",
+          "metro:940",
+          "metro:950",
+          "pierce:1244",
+          "pierce:1698",
+          "pierce:1699",
+          "pierce:1984",
+          "pierce:2028",
+          "pierce:475"
+        ]
+      }
+    ],
+    "excludedPairs": [
+      {
+        "left": {
+          "agencyId": "king-county-metro",
+          "stationName": "Westlake & Mercer",
+          "stationId": "westlake-mercer",
+          "feedStopIds": [
+            "26641",
+            "26730"
+          ]
+        },
+        "right": {
+          "agencyId": "st-express",
+          "stationName": "Stewart St & 9th Ave",
+          "stationId": "stewart-9th",
+          "feedStopIds": [
+            "ct:1908",
+            "ct:1909",
+            "ct:430",
+            "ct:473",
+            "ct:476",
+            "metro:1050",
+            "metro:1070",
+            "metro:905",
+            "metro:940",
+            "metro:950",
+            "pierce:1244",
+            "pierce:1698",
+            "pierce:1699",
+            "pierce:1984",
+            "pierce:2028",
+            "pierce:475"
+          ]
+        }
+      },
+      {
+        "left": {
+          "agencyId": "seattle-streetcar",
+          "stationName": "Westlake & Mercer",
+          "stationId": "westlake-mercer",
+          "feedStopIds": [
+            "26641",
+            "26645",
+            "26693",
+            "26698",
+            "26701",
+            "26702"
+          ]
+        },
+        "right": {
+          "agencyId": "st-express",
+          "stationName": "Stewart St & 9th Ave",
+          "stationId": "stewart-9th",
+          "feedStopIds": [
+            "ct:1908",
+            "ct:1909",
+            "ct:430",
+            "ct:473",
+            "ct:476",
+            "metro:1050",
+            "metro:1070",
+            "metro:905",
+            "metro:940",
+            "metro:950",
+            "pierce:1244",
+            "pierce:1698",
+            "pierce:1699",
+            "pierce:1984",
+            "pierce:2028",
+            "pierce:475"
+          ]
+        }
+      }
+    ],
+    "badgeOffsets": {
+      "king-county-metro": {
+        "dx": -61.75,
+        "dy": -28
+      },
+      "seattle-streetcar": {
+        "dx": 57.35,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "king-county-metro-seattle-streetcar-yeslerbroadway",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Yesler & Broadway",
+        "feedStopIds": [
+          "27420",
+          "27500"
+        ]
+      },
+      {
+        "agencyId": "seattle-streetcar",
+        "stationName": "Yesler & Broadway",
+        "stationId": "yesler-broadway",
+        "feedStopIds": [
+          "27420",
+          "27500",
+          "41904",
+          "41988"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-156thne24th",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "156th & NE 24th",
+        "stationId": "overlake-24th"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "156th Ave NE & NE 28th St",
+        "feedStopIds": [
+          "metro:68786"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-16thsw116th",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "16th & SW 116th",
+        "stationId": "ambaum-116th"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "16th Ave SW & SW 116th St",
+        "feedStopIds": [
+          "pierce:1512",
+          "pierce:1557"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-3rdcolumbia-4de74d136e7a",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "3rd & Columbia",
+        "stationId": "third-columbia"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "3rd Ave & James St",
+        "feedStopIds": [
+          "metro:500",
+          "metro:531",
+          "metro:814",
+          "pierce:2482",
+          "pierce:482"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-3rdcolumbia-bd4eecac867a",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "3rd & Columbia",
+        "stationId": "third-columbia"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "3rd Ave & Marion St",
+        "feedStopIds": [
+          "ct:2702",
+          "metro:480",
+          "metro:810",
+          "pierce:2476",
+          "pierce:481"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-3rdpike-75f21f72d13c",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "3rd & Pike",
+        "stationId": "third-pike"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "3rd Ave & Union St",
+        "feedStopIds": [
+          "ct:2289",
+          "metro:450",
+          "metro:570",
+          "metro:691",
+          "pierce:2413",
+          "pierce:2475",
+          "pierce:2480"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-3rdpike-de022cdcc896",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "3rd & Pike",
+        "stationId": "third-pike"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "4th Ave & Pine St",
+        "feedStopIds": [
+          "ct:2976",
+          "metro:430",
+          "metro:590",
+          "metro:700",
+          "pierce:1493",
+          "pierce:2474",
+          "pierce:2479",
+          "pierce:2486"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-3rdsenecamadison-01f602b8ec69",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "3rd & Seneca–Madison",
+        "stationId": "third-seneca-madison"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "3rd Ave & Madison St",
+        "feedStopIds": [
+          "ct:3468",
+          "metro:548",
+          "metro:660",
+          "pierce:2481",
+          "pierce:2485"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-3rdsenecamadison-c70da4598773",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "3rd & Seneca–Madison",
+        "stationId": "third-seneca-madison"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "5th Ave & Seneca St",
+        "feedStopIds": [
+          "ct:2700",
+          "metro:790",
+          "pierce:1273"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-ambaumsw136th",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Ambaum & SW 136th",
+        "stationId": "ambaum-136th"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Ambaum Blvd SW & SW 136th St",
+        "feedStopIds": [
+          "pierce:1548",
+          "pierce:1555"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-auburn-2c9725b9542e",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "S Division St & 3rd St SE",
+        "feedStopIds": [
+          "81200"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Auburn Station",
+        "stationId": "auburn-station"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-auburn-612c353965fd",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Auburn Transit Center - Bay 3",
+        "feedStopIds": [
+          "57775"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Auburn Station",
+        "stationId": "auburn-station"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-auburn-8e6b79403c48",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Auburn Transit Center - Bay 2",
+        "feedStopIds": [
+          "57773",
+          "57774"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Auburn Station",
+        "stationId": "auburn-station"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-auburn-9a6c9e482499",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Auburn Transit Center - Bay 4",
+        "feedStopIds": [
+          "57776"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Auburn Station",
+        "stationId": "auburn-station"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-bearcreekparkride",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Bear Creek Park And Ride",
+        "feedStopIds": [
+          "81755"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Bear Creek Park & Ride",
+        "stationId": "bear-creek-pr"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-brickyardfreeway-87ec2ca1ba18",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "I-405 Ramp & NE 160th St",
+        "feedStopIds": [
+          "82854"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Brickyard Freeway Station",
+        "stationId": "brickyard-fwy"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-brickyardfreeway-959241fd7f2e",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "I-405 & Juanita Woodinville Way NE",
+        "feedStopIds": [
+          "82700"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Brickyard Freeway Station",
+        "stationId": "brickyard-fwy"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-burientransitcenter-1328875a9fe7",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Burien Transit Center",
+        "stationId": "burien-transit-center"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Burien TC - Bay 5",
+        "feedStopIds": [
+          "pierce:2463"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-burientransitcenter-a6e8a1f0bb0e",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Burien Transit Center",
+        "stationId": "burien-transit-center"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Burien TC - Bay 3",
+        "feedStopIds": [
+          "pierce:2462"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-downtownredmond",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Downtown Redmond Station",
+        "stationId": "downtown-redmond-station",
+        "feedStopIds": [
+          "72476",
+          "72478"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Downtown Redmond Station",
+        "feedStopIds": [
+          "metro:72476",
+          "metro:72478",
+          "metro:72487",
+          "metro:72488"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-federalwaydowntown",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Federal Way Downtown Station",
+        "stationId": "federal-way-downtown",
+        "feedStopIds": [
+          "85538",
+          "85541"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Federal Way Downtown Station",
+        "stationId": "federal-way",
+        "feedStopIds": [
+          "pierce:2438",
+          "pierce:2439",
+          "pierce:2442",
+          "pierce:2443",
+          "pierce:2473"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "st-express": {
+        "dx": 59.35,
+        "dy": 28
+      },
+      "king-county-metro": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "king-county-metro-st-express-issaquahhighlandsparkride",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Issaquah Highlands Park & Ride",
+        "feedStopIds": [
+          "64545",
+          "64561",
+          "64566"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Issaquah Highlands Park & Ride",
+        "stationId": "issaquah-highlands-pr",
+        "feedStopIds": [
+          "metro:64545",
+          "metro:64566"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-issaquahtransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Issaquah Transit Center",
+        "feedStopIds": [
+          "64592",
+          "64593"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Issaquah Transit Center",
+        "stationId": "issaquah-tc",
+        "feedStopIds": [
+          "metro:64555",
+          "metro:64579"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-kenmoreparkride-15234f1092f3",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "NE Bothell Way & Kenmore Park & Ride",
+        "feedStopIds": [
+          "76372"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Kenmore Park & Ride",
+        "stationId": "kenmore-pr"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-kenmoreparkride-ab5d064f7ac1",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "NE Bothell Way & 73rd Ave NE",
+        "feedStopIds": [
+          "76880"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Kenmore Park & Ride",
+        "stationId": "kenmore-pr"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-kentdesmoines",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Kent Des Moines Station",
+        "stationId": "kent-des-moines-station"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "I-5 & Kent - Des Moines Fwy Station",
+        "feedStopIds": [
+          "pierce:1621"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-rainiers7th-1a95dc283c6d",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Rainier & S 7th",
+        "stationId": "rainier-7th"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Rainier Ave S & S 7th St",
+        "feedStopIds": [
+          "metro:59860",
+          "pierce:1163"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-rainiers7th-a0b50d974f49",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Rainier & S 7th",
+        "stationId": "rainier-7th"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Sr 167 & SW 7th St",
+        "feedStopIds": [
+          "metro:59911",
+          "pierce:1264"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-redmondtechnology",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Redmond Technology Station",
+        "stationId": "redmond-technology",
+        "feedStopIds": [
+          "68398",
+          "68498"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Redmond Technology Station",
+        "feedStopIds": [
+          "metro:68398",
+          "metro:68498",
+          "metro:71335",
+          "metro:71336",
+          "metro:71345"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-redmondtransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Redmond Transit Center",
+        "stationId": "redmond-transit-center",
+        "feedStopIds": [
+          "71961",
+          "73227"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Redmond Transit Center",
+        "stationId": "redmond-tc",
+        "feedStopIds": [
+          "metro:71951",
+          "metro:71954",
+          "metro:71960",
+          "metro:73227",
+          "metro:73757",
+          "metro:73758"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "king-county-metro": {
+        "dx": -28,
+        "dy": -28
+      },
+      "st-express": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "king-county-metro-st-express-rentontransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Renton Transit Center",
+        "stationId": "renton-transit-center",
+        "feedStopIds": [
+          "46477",
+          "46478"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Renton Transit Center",
+        "feedStopIds": [
+          "metro:46476",
+          "metro:46479",
+          "pierce:1263",
+          "pierce:1978"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-seatacairports176th-47805b8e0fef",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "SeaTac Airport–S 176th",
+        "stationId": "seatac-176th"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "SeaTac Station",
+        "feedStopIds": [
+          "pierce:762"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-seatacairports176th-4e3233ea7e09",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "SeaTac Airport–S 176th",
+        "stationId": "seatac-176th"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "SeaTac Station",
+        "feedStopIds": [
+          "pierce:1084",
+          "pierce:2470"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-shorelinesouth148th",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Shoreline South/148th Station",
+        "feedStopIds": [
+          "81299",
+          "81301"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Shoreline South/148th Station",
+        "stationId": "shoreline-south"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-sodobuswayroyalbrougham-81783679ed23",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "4th Ave S & S Royal Brougham Way",
+        "feedStopIds": [
+          "30635"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "SODO Busway & Royal Brougham",
+        "stationId": "sodo-busway"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-sodobuswayroyalbrougham-a911d2b32bd6",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "6th Ave S & S Royal Brougham Way",
+        "feedStopIds": [
+          "21765"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "SODO Busway & Royal Brougham",
+        "stationId": "sodo-busway"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-sodobuswayroyalbrougham-c73b989c792a",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "SODO Busway & S Royal Brougham Way",
+        "feedStopIds": [
+          "99271"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "SODO Busway & Royal Brougham",
+        "stationId": "sodo-busway"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-sodobuswayroyalbrougham-e58fd16add9b",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "SODO Busway & S Royal Brougham Way",
+        "feedStopIds": [
+          "99267"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "SODO Busway & Royal Brougham",
+        "stationId": "sodo-busway"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-southbellevue-c0d17cc89e9d",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "South Bellevue Station Bus Plaza - Bay 1",
+        "feedStopIds": [
+          "84263",
+          "84264"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "South Bellevue Station",
+        "stationId": "south-bellevue"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-southbellevue-f7f4d7092cbe",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "South Bellevue Station Bus Plaza - Bay 3",
+        "feedStopIds": [
+          "84292"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "South Bellevue Station",
+        "stationId": "south-bellevue"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-sr520evergreenpointrd",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "SR 520 & Evergreen Point Rd",
+        "feedStopIds": [
+          "71348",
+          "71355"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "SR 520 & Evergreen Point Rd",
+        "stationId": "evergreen-point",
+        "feedStopIds": [
+          "metro:71348",
+          "metro:71355"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-stewartst9thave-7191bcd61bb0",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "E Denny Way & Melrose Ave",
+        "feedStopIds": [
+          "2264"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Stewart St & 9th Ave",
+        "stationId": "stewart-9th"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-stewartst9thave-e31124842ae9",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Stewart St & Yale Ave N",
+        "feedStopIds": [
+          "905"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Stewart St & 9th Ave",
+        "stationId": "stewart-9th"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-thelanding-76167f81783e",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "The Landing",
+        "stationId": "the-landing"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Southport Dr N & Garden Ave N",
+        "feedStopIds": [
+          "metro:45191",
+          "metro:46541",
+          "pierce:1183",
+          "pierce:1246"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-thelanding-9538ff13b870",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "The Landing",
+        "stationId": "the-landing"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Park Ave N & N 8th St",
+        "feedStopIds": [
+          "metro:45219",
+          "metro:46530",
+          "pierce:1179",
+          "pierce:1258"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-tukwilainternationalblvd",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Tukwila International Blvd Station",
+        "stationId": "tukwila-international-boulevard",
+        "feedStopIds": [
+          "60921",
+          "60922",
+          "60923"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Tukwila International Blvd Station",
+        "feedStopIds": [
+          "pierce:2487",
+          "pierce:2488"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-westwoodvillage",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Westwood Village",
+        "stationId": "westwood-village",
+        "feedStopIds": [
+          "22557",
+          "31731",
+          "39983"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Westwood Village",
+        "feedStopIds": [
+          "pierce:1497",
+          "pierce:1597"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-wilburton",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Wilburton",
+        "stationId": "wilburton"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "NE 10th St & 116th Ave NE",
+        "feedStopIds": [
+          "metro:67595",
+          "metro:69028"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-woodinvilleparkride-2a27a6687007",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Woodinville Park And Ride",
+        "feedStopIds": [
+          "75995"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Woodinville Park & Ride",
+        "stationId": "woodinville-pr"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-st-express-woodinvilleparkride-fcc46b4947dc",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Woodinville Park And Ride",
+        "feedStopIds": [
+          "75992"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Woodinville Park & Ride",
+        "stationId": "woodinville-pr"
+      }
+    ]
   }
 ]
