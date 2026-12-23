@@ -1430,6 +1430,29 @@ These run after decoding, for direct and daemon sources alike:
   as a sentence, with or without its dash. Fares described above the list don't stop it, unless they name
   a listed day or say what runs.
 
+  A closed day joined to another sentence, as in "Routes will stop at 3 p.m. on
+  December 24 and we will be closed on Christmas Day.", is read on its own when
+  `we` or the agency by name is closed. Conditional wording before it, such as
+  "if it snows", leaves the sentence whole. So does an office, lobby, sales
+  counter or other place before "and we", as "we" may then mean that place.
+
+  A line with only a weekday and its date, such as "Friday, 12/25/26", dates the
+  undated lines under it, up to a blank line or a line with a date of its own.
+  The weekday must fit the date, and must show which number is the month.
+
+  These say nothing about whether service runs on a closed day:
+
+  - A sentence that closes only the agency's own offices. "Fictional and its
+    offices will be closed" still closes the service, and routes, stations or
+    another agency beside the offices still leave the day unread.
+  - Hours for each route under "The full service schedule is as follows:", or a
+    list of each bus's last stop, after a sentence about another day.
+  - A "Routes Affected:" caption that lists at least three quarters of the
+    manifest's `lineIds`.
+
+  When a notice gives its own "Effective Date: 12/15/26", a holiday it names
+  without a date is the first one after that day, even once the holiday passes.
+
   A notice whose every stated closed day was read carries
   `sourceFields.closedDaysRead: true`. When
   its own wording rates as a suspension on every day, match that field in a rule
