@@ -75,6 +75,7 @@ export interface GenericGtfsRealtimeSourceOptions {
    * exact/default matching.
    */
   readonly routeLineMap?: Readonly<Record<string, string>>;
+  readonly routeShortNames?: Readonly<Record<string, string>>;
 }
 
 type GenericGtfsFeed = Extract<RealtimeFeedConfig, { kind: "vehicle_positions" | "trip_updates" }>;
@@ -107,11 +108,18 @@ function expandRouteFilter(
 
 function normalizeRealtimeRouteId(
   routeId: string,
-  routes: StaticSnapshot["routes"],
-  routeLineMap: Readonly<Record<string, string>> | undefined,
+  topology: StaticSnapshot,
+  opts: Pick<GenericGtfsRealtimeSourceOptions, "routeLineMap" | "routeShortNames">,
 ): string {
-  const translated = translateRawRouteId(routeId, routeLineMap);
-  return canonicalRouteId(translated, routes) ?? translated;
+  const isSeeded = (id: string) =>
+    topology.catalogRouteIds?.has(id) ?? topology.routes.some((route) => route.routeId === id);
+  // A route with its own card keeps its buses, even when the map draws it on another's line.
+  const own = routeId.trim();
+  const named = opts.routeShortNames?.[own];
+  const seeded = [own, named].find((id) => id !== undefined && isSeeded(id));
+  if (seeded) return seeded;
+  const translated = translateRawRouteId(routeId, opts.routeLineMap);
+  return canonicalRouteId(translated, topology.routes) ?? translated;
 }
 
 export function createGenericGtfsRealtimeSource(
@@ -536,13 +544,13 @@ export function createGenericGtfsRealtimeSource(
                   inferTmixCallDirection(
                     {
                       ...call,
-                      line: normalizeRealtimeRouteId(call.line, topology.routes, opts.routeLineMap),
+                      line: normalizeRealtimeRouteId(call.line, topology, opts),
                     },
                     { topology, stopId },
                   ),
                 projectVehicle: (call, position) =>
                   inferDirectionFromBearing(
-                    normalizeRealtimeRouteId(call.line, topology.routes, opts.routeLineMap),
+                    normalizeRealtimeRouteId(call.line, topology, opts),
                     position.bearing,
                     opts.routeInterpretation,
                   ),
@@ -644,11 +652,11 @@ export function createGenericGtfsRealtimeSource(
             : {}),
           vehicles: vehiclePositions.map((vehicle) => ({
             ...vehicle,
-            routeId: normalizeRealtimeRouteId(vehicle.routeId, topology.routes, opts.routeLineMap),
+            routeId: normalizeRealtimeRouteId(vehicle.routeId, topology, opts),
           })),
           arrivals: tripUpdates.map((arrival) => ({
             ...arrival,
-            routeId: normalizeRealtimeRouteId(arrival.routeId, topology.routes, opts.routeLineMap),
+            routeId: normalizeRealtimeRouteId(arrival.routeId, topology, opts),
           })),
         };
         if (snapshot.partial) {

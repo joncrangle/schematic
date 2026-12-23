@@ -1,3 +1,4 @@
+import type { RouteNameSource } from "../routeNames";
 import type { RealtimeFeedConfig, SchematicStationIndexEntry } from "~/agencies/types";
 import {
   createNetworkTrainsRealtimeSource,
@@ -23,10 +24,10 @@ export function createZenbusRealtimeSource(options: Options) {
   return createNetworkTrainsRealtimeSource({ ...options, protocol: protocol(options.feed) });
 }
 export function createZenbusStationsSource(
-  options: Options & {
-    readonly stations: readonly SchematicStationIndexEntry[];
-    readonly routeLineMap?: Readonly<Record<string, string>>;
-  },
+  options: Options &
+    RouteNameSource & {
+      readonly stations: readonly SchematicStationIndexEntry[];
+    },
 ) {
   return createNetworkTrainsStationsSource({ ...options, protocol: protocol(options.feed) });
 }

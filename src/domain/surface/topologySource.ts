@@ -60,6 +60,8 @@ export interface StaticSnapshot {
   readonly agencyId: string;
   readonly generatedAt: number;
   readonly routes: readonly RouteTopology[];
+  /** Every seeded route ID, when `routes` holds only the requested ones. */
+  readonly catalogRouteIds?: ReadonlySet<string>;
 }
 
 /**

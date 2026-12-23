@@ -38,6 +38,8 @@ export function isNumericLineId(lineId: string): boolean {
 
 export interface LineBadgeCircleProps {
   readonly lineIds: readonly string[];
+  /** The buses' own number, drawn in the line's color, when the line stands for several. */
+  readonly routeNumber?: string;
   readonly agencyId?: string;
   readonly hoveredLineId?: () => string | null;
   readonly onHoverLine?: (lineId: string | null) => void;
@@ -46,6 +48,7 @@ export interface LineBadgeCircleProps {
 
 interface SingleBadgeProps {
   readonly lineId: string;
+  readonly routeNumber?: string;
   readonly agencyId?: string;
   readonly isHovered?: boolean;
   readonly onHoverLine?: (lineId: string | null) => void;
@@ -55,13 +58,15 @@ interface SingleBadgeProps {
 function SingleBadge(props: SingleBadgeProps) {
   const { t } = useI18n();
   const agency = () => getAgencyById(props.agencyId ?? "");
-  const shortName = () => agency()?.manifest.routeShortNames?.[props.lineId] ?? props.lineId;
+  const shortName = () =>
+    props.routeNumber ?? agency()?.manifest.routeShortNames?.[props.lineId] ?? props.lineId;
   const line = () => agency()?.light?.lines?.find((l) => l.id === props.lineId);
   const lineColor = () =>
     lineColorFor(props.lineId, getAgencyById(props.agencyId ?? "")?.light?.lines);
   const isNumeric = () => isNumericLineId(shortName());
   const FALLBACK_COLOR = DEFAULT_SURFACE_ROUTE_COLOR;
-  const label = () => line()?.name ?? t("Line {{name}}", { name: shortName() });
+  const label = () =>
+    (props.routeNumber ? undefined : line()?.name) ?? t("Line {{name}}", { name: shortName() });
   const isInteractive = Boolean(props.onToggleLine || props.onHoverLine);
 
   if (isInteractive) {
@@ -128,6 +133,7 @@ export function LineBadgeCircle(props: LineBadgeCircleProps) {
         {(lineId) => (
           <SingleBadge
             lineId={lineId}
+            routeNumber={props.routeNumber}
             agencyId={props.agencyId}
             isHovered={props.hoveredLineId?.() === lineId}
             onHoverLine={props.onHoverLine}

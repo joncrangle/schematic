@@ -71,13 +71,14 @@ import {
   vehicleStopSequences,
 } from "./trackedTrips";
 import { routeIdsMatch } from "~/domain/surface/routeIds";
+import { readSharedLineNumbers, type RouteNameSource } from "./routeNames";
 import { fetchTmixStationArrivals, inferTmixCallDirection } from "./tmix/tmixRealtimeSource";
 import { logger } from "~/infrastructure/logging/logger";
 
 /** Calls of one trip at a station this close together are one visit across its kerbs. */
 const SAME_VISIT_MS = 5 * 60_000;
 
-export interface GenericStationsSourceOptions {
+export interface GenericStationsSourceOptions extends RouteNameSource {
   readonly getScheduledStopTimes?: import("~/domain/surface/scheduledStopTimes").ScheduledStopLookup;
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly restrictToSeededTrips?: boolean;
@@ -1413,6 +1414,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       readonly terminalsByRoute: ReadonlyMap<string, ReadonlyMap<string, TripTerminal>>;
       readonly directionsByRoute: ReadonlyMap<string, ReadonlyMap<string, number>>;
       readonly stopNames: ReadonlyMap<string, string>;
+      readonly routeNumber: (routeId: string) => string | undefined;
       readonly staleStationIds: ReadonlySet<string>;
     },
     StationsError
@@ -1529,11 +1531,13 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         unnamedEnds.size > 0 && opts.getStopNames
           ? yield* opts.getStopNames([...unnamedEnds]).pipe(Effect.orElseSucceed(() => new Map()))
           : new Map();
+      const routeNumber = yield* readSharedLineNumbers(opts, normalizeRouteId, now);
       return {
         byStop,
         terminalsByRoute,
         directionsByRoute,
         stopNames,
+        routeNumber,
         staleStationIds,
       };
     });
@@ -1564,6 +1568,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     terminalsByRoute: ReadonlyMap<string, ReadonlyMap<string, TripTerminal>>,
     directionsByRoute: ReadonlyMap<string, ReadonlyMap<string, number>>,
     stopNames: ReadonlyMap<string, string>,
+    routeNumber: (routeId: string) => string | undefined,
     lineId?: string,
   ): NearbyStationArrival => {
     // Static terminals decide boarding whenever a lookup is supplied, including
@@ -1619,6 +1624,8 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       generatedLabel?: GeneratedBearingLabel;
       directionName: string;
       lineId?: string;
+      /** The buses' own number, when other numbers share the line. */
+      routeNumber?: string;
       headsign?: string;
       times: number[];
       /**
@@ -1635,7 +1642,10 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       loops?: boolean;
     };
     const grouped = new Map<string, DepartureBucket>();
-    const turnaroundArrivals = new Map<string, number[]>();
+    const turnaroundArrivals = new Map<
+      string,
+      { readonly time: number; readonly routeNumber: string | undefined }[]
+    >();
 
     const stopKeys = [
       ...cardStopIds(station),
@@ -1738,7 +1748,10 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         // Stash for turnaround fallback if no departing trips exist in the feed.
         const routeKey = lineId ?? normalizedRouteId ?? prediction.routeId ?? "default";
         const times = turnaroundArrivals.get(routeKey) ?? [];
-        times.push(prediction.predictedTime);
+        times.push({
+          time: prediction.predictedTime,
+          routeNumber: routeNumber(prediction.routeId),
+        });
         turnaroundArrivals.set(routeKey, times);
         continue;
       }
@@ -1793,13 +1806,21 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
           ? ""
           : scheduledHeadsignDirection(terminal?.headsign, targetRouteId);
       const loops = isUnsignedLoop(terminal) || (!terminal && isAddedLoop(prediction, station));
-      const key = `${predLineId ?? ""}:${directionId}:${label}:${headsign ?? scheduledDestination ?? signedDirection}`;
+      const number = routeNumber(prediction.routeId);
+      const key = JSON.stringify([
+        predLineId,
+        number,
+        directionId,
+        label,
+        headsign ?? scheduledDestination ?? signedDirection,
+      ]);
       const group = grouped.get(key) ?? {
         directionId,
         label,
         ...(generatedLabel ? { generatedLabel } : {}),
         directionName: label,
         lineId: predLineId,
+        routeNumber: number,
         headsign,
         times: [],
         directionInferred: prediction.directionInferred === true,
@@ -1825,8 +1846,14 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       if (!hasDepartures) {
         const routeKey = lineId ?? id;
         const times = turnaroundArrivals.get(routeKey);
-        if (times && times.length > 0) {
-          const key = `${id}:${terminus.departingDirectionId}:${terminus.departingLabel}:`;
+        for (const { time, routeNumber: number } of times ?? []) {
+          const key = JSON.stringify([
+            id,
+            number,
+            terminus.departingDirectionId,
+            terminus.departingLabel,
+            "",
+          ]);
           const group = grouped.get(key) ?? {
             directionId: terminus.departingDirectionId,
             label: terminus.departingLabel,
@@ -1835,21 +1862,25 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
               : {}),
             directionName: terminus.departingLabel,
             lineId: id,
+            routeNumber: number,
             times: [],
             // Turnaround buckets reuse schematic topology, which *did* establish
             // the direction, so this is a real direction and not an inference.
             directionInferred: false,
             headsignPreferred: false,
           };
-          group.times.push(...times);
+          group.times.push(time);
           grouped.set(key, group);
         }
       }
     }
-    const familySizes = new Map<string, number>();
+    // Numbers already tell shared-line rows apart, so only differing destinations collide.
+    const familyDestinations = new Map<string, Set<string>>();
     for (const group of grouped.values()) {
       const family = `${group.lineId ?? ""}:${group.directionId}:${group.label}`;
-      familySizes.set(family, (familySizes.get(family) ?? 0) + 1);
+      const destinations = familyDestinations.get(family) ?? new Set();
+      destinations.add(group.headsign ?? group.scheduledDestination ?? group.signedDirection ?? "");
+      familyDestinations.set(family, destinations);
     }
 
     const isTransfer = !lineId && departureLines(station).length > 1;
@@ -1875,7 +1906,8 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
           }
         }
         const collides =
-          (familySizes.get(`${group.lineId ?? ""}:${group.directionId}:${group.label}`) ?? 0) > 1;
+          (familyDestinations.get(`${group.lineId ?? ""}:${group.directionId}:${group.label}`)
+            ?.size ?? 0) > 1;
         // A named destination replaces the direction word outright. Rail
         // headsigns are useful even when they do not split a direction; other
         // modes use them only to distinguish colliding direction buckets.
@@ -1932,7 +1964,9 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
           times: deduped.slice(0, 3),
           directionName: group.directionName,
           lineId: group.lineId,
-          needsLineBadge: terminal !== undefined || isTerminalDeparture,
+          routeNumber: group.routeNumber,
+          needsLineBadge:
+            terminal !== undefined || isTerminalDeparture || group.routeNumber !== undefined,
         };
       })
       .filter((group) => group.times.length > 0)
@@ -1957,6 +1991,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         (isTransfer || group.needsLineBadge || opts.predictionFilter !== undefined)
           ? { lineId: group.lineId }
           : {}),
+        ...(group.routeNumber ? { routeNumber: group.routeNumber } : {}),
       }));
     const distanceMeters = calculateHaversineMeters(lat, lon, station.lat, station.lon);
     return {
@@ -1992,25 +2027,34 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       .map(({ station }) => station);
 
     return getArrivalsForStations(stations).pipe(
-      Effect.map(({ byStop, terminalsByRoute, directionsByRoute, stopNames, staleStationIds }) =>
-        stations.flatMap((station) =>
-          (opts.splitByLine && departureLines(station).length > 0
-            ? departureLines(station)
-            : [undefined]
-          ).map((lineId) =>
-            attach(
-              station,
-              byStop,
-              lat,
-              lon,
-              staleStationIds.has(station.id),
-              terminalsByRoute,
-              directionsByRoute,
-              stopNames,
-              lineId,
+      Effect.map(
+        ({
+          byStop,
+          terminalsByRoute,
+          directionsByRoute,
+          stopNames,
+          routeNumber,
+          staleStationIds,
+        }) =>
+          stations.flatMap((station) =>
+            (opts.splitByLine && departureLines(station).length > 0
+              ? departureLines(station)
+              : [undefined]
+            ).map((lineId) =>
+              attach(
+                station,
+                byStop,
+                lat,
+                lon,
+                staleStationIds.has(station.id),
+                terminalsByRoute,
+                directionsByRoute,
+                stopNames,
+                routeNumber,
+                lineId,
+              ),
             ),
           ),
-        ),
       ),
     );
   };
@@ -2025,27 +2069,36 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       const refLat = lat ?? opts.stations[0]?.lat ?? 0;
       const refLon = lon ?? opts.stations[0]?.lon ?? 0;
       return getArrivalsForStations(stations).pipe(
-        Effect.map(({ byStop, terminalsByRoute, directionsByRoute, stopNames, staleStationIds }) =>
-          stations
-            .flatMap((station) =>
-              (opts.splitByLine && departureLines(station).length > 0
-                ? departureLines(station)
-                : [undefined]
-              ).map((lineId) =>
-                attach(
-                  station,
-                  byStop,
-                  refLat,
-                  refLon,
-                  staleStationIds.has(station.id),
-                  terminalsByRoute,
-                  directionsByRoute,
-                  stopNames,
-                  lineId,
+        Effect.map(
+          ({
+            byStop,
+            terminalsByRoute,
+            directionsByRoute,
+            stopNames,
+            routeNumber,
+            staleStationIds,
+          }) =>
+            stations
+              .flatMap((station) =>
+                (opts.splitByLine && departureLines(station).length > 0
+                  ? departureLines(station)
+                  : [undefined]
+                ).map((lineId) =>
+                  attach(
+                    station,
+                    byStop,
+                    refLat,
+                    refLon,
+                    staleStationIds.has(station.id),
+                    terminalsByRoute,
+                    directionsByRoute,
+                    stopNames,
+                    routeNumber,
+                    lineId,
+                  ),
                 ),
-              ),
-            )
-            .sort((a, b) => a.distanceMeters - b.distanceMeters),
+              )
+              .sort((a, b) => a.distanceMeters - b.distanceMeters),
         ),
       );
     },
@@ -2065,27 +2118,36 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       const refLat = lat ?? opts.stations[0]?.lat ?? 0;
       const refLon = lon ?? opts.stations[0]?.lon ?? 0;
       return getArrivalsForStations(stations).pipe(
-        Effect.map(({ byStop, terminalsByRoute, directionsByRoute, stopNames, staleStationIds }) =>
-          stations
-            .flatMap((station) =>
-              (opts.splitByLine && departureLines(station).length > 0
-                ? departureLines(station)
-                : [undefined]
-              ).map((lineId) =>
-                attach(
-                  station,
-                  byStop,
-                  refLat,
-                  refLon,
-                  staleStationIds.has(station.id),
-                  terminalsByRoute,
-                  directionsByRoute,
-                  stopNames,
-                  lineId,
+        Effect.map(
+          ({
+            byStop,
+            terminalsByRoute,
+            directionsByRoute,
+            stopNames,
+            routeNumber,
+            staleStationIds,
+          }) =>
+            stations
+              .flatMap((station) =>
+                (opts.splitByLine && departureLines(station).length > 0
+                  ? departureLines(station)
+                  : [undefined]
+                ).map((lineId) =>
+                  attach(
+                    station,
+                    byStop,
+                    refLat,
+                    refLon,
+                    staleStationIds.has(station.id),
+                    terminalsByRoute,
+                    directionsByRoute,
+                    stopNames,
+                    routeNumber,
+                    lineId,
+                  ),
                 ),
-              ),
-            )
-            .sort((a, b) => a.distanceMeters - b.distanceMeters),
+              )
+              .sort((a, b) => a.distanceMeters - b.distanceMeters),
         ),
       );
     },

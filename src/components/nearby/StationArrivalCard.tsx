@@ -293,11 +293,14 @@ export function StationArrivalCard(props: StationArrivalCardProps) {
                 <DirectionArrivalsRow
                   label={presentDirectionLabel(
                     group,
-                    props.station.arrivals.filter((row) => row.lineId === group.lineId),
+                    props.station.arrivals.filter(
+                      (row) => row.lineId === group.lineId && row.routeNumber === group.routeNumber,
+                    ),
                     t,
                   )}
                   times={group.times}
-                  lineId={isTransfer() ? group.lineId : undefined}
+                  lineId={isTransfer() || group.routeNumber ? group.lineId : undefined}
+                  routeNumber={group.routeNumber}
                   agencyId={cardAgencyId()}
                 />
               );

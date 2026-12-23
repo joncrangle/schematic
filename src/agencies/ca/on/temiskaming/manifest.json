@@ -77,6 +77,10 @@
     }
   ],
   "popularSurfaceRoutes": ["1", "2"],
+  "routeShortNames": {
+    "1": "1",
+    "2": "2"
+  },
   "alertInterpretation": {
     "lineIds": ["transit"],
     "routeLineMap": {
