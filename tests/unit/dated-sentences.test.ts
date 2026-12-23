@@ -631,7 +631,11 @@ describe("a full closure stated in a notice that can't be split", () => {
         },
       ],
     };
-    const ratings = (now: string, overrides: Partial<GenericAlert>) =>
+    const ratings = (
+      now: string,
+      overrides: Partial<GenericAlert>,
+      agency: Partial<AgencyManifest> = {},
+    ) =>
       interpretSnapshot(
         {
           header: { version: "2.0", timestamp: at(now) },
@@ -655,6 +659,7 @@ describe("a full closure stated in a notice that can't be split", () => {
             name: "Fictional Transit",
             modes: ["bus"],
             alertInterpretation: lowered,
+            ...agency,
           },
         },
       )
@@ -722,6 +727,269 @@ describe("a full closure stated in a notice that can't be split", () => {
       ["a title about one service", { ...listed, title: "Micro Bus Schedule for December 2026" }],
     ])("stays severe with %s", (_name, overrides) => {
       expect(ratings("2026-12-22T17:00:00Z", overrides)).toEqual(["notice severe"]);
+    });
+
+    describe("putting each date on a line of its own", () => {
+      const headed = {
+        title: "Fictional Holiday Schedule",
+        description:
+          "Thursday, 12/24/26\nFictional Fixed Route Service will end at 3 PM\nLast pickups at 3 PM\nGo to www.example.com to see last trip times.\nFriday, 12/25/26\nFictional will be closed.\nSaturday, 12/26/26\nRegular service will resume.\nwww.example.com",
+      };
+      const headedOn = (now: string, from = "", to = "") =>
+        ratings(
+          now,
+          { ...headed, description: headed.description.replace(from, to) },
+          { shortName: "Fictional" },
+        ).sort();
+
+      it.each<[string, string[]]>([
+        ["2026-12-24T17:00:00Z", []],
+        ["2026-12-25T17:00:00Z", ["2026-12-25 severe"]],
+        ["2026-12-26T17:00:00Z", []],
+      ])("suspends only the closed day at %s", (now, days) => {
+        expect(headedOn(now)).toEqual([...days, "notice degraded"]);
+      });
+
+      it("reads a heading that names its month", () => {
+        expect(
+          headedOn("2026-12-25T17:00:00Z", "Friday, 12/25/26", "Friday, December 25, 2026:"),
+        ).toContain("2026-12-25 severe");
+      });
+
+      it.each([
+        ["Friday, 12/25/26", "Thursday, 12/25/26"],
+        ["Friday, 12/25/26", "12/25/26"],
+        ["Friday, 12/25/26", "Friday, 12/25/26 - Saturday, 12/26/26"],
+        ["Friday, 12/25/26\n", "Friday, 12/25/26\n\n"],
+        ["Fictional will be closed.", "Fictional will be closed until noon."],
+        ["Fictional will be closed.", "Fictional offices will be closed."],
+        ["Fictional will be closed.", "Route 5 will be closed."],
+        ["Fictional will be closed.", "Fictional will be closed.\nRoute 5 will operate."],
+        ["Fictional will be closed.", "Fictional will be closed on January 1, 2027."],
+        ["Saturday, 12/26/26\n", "\n"],
+      ])("adds no closed day with %j as %j", (from, to) => {
+        expect(headed.description).toContain(from);
+        for (const day of ["24", "25", "26"])
+          expect(headedOn(`2026-12-${day}T17:00:00Z`, from, to).join()).not.toContain("severe");
+      });
+    });
+
+    describe("pointing to a page for details", () => {
+      const pointed = {
+        title: "HOLIDAY SERVICE",
+        description:
+          "Reduced services on Christmas Eve. No service on Christmas Day. Details: example.org/holidays",
+      };
+
+      it.each<[string, string[]]>([
+        ["2026-12-24T17:00:00Z", ["notice degraded"]],
+        ["2026-12-25T17:00:00Z", ["2026-12-25 severe", "notice degraded"]],
+      ])("suspends only the closed day at %s", (now, expected) => {
+        expect(ratings(now, pointed).sort()).toEqual(expected);
+      });
+
+      it.each<[string, Partial<GenericAlert>]>([
+        ["a title about a route", { title: "ROUTE 5 HOLIDAY SERVICE" }],
+        ["a title about a stop", { title: "HOLIDAY SERVICE AT MAIN STREET STOP" }],
+        ["a title about an office", { title: "HOLIDAY OFFICE SERVICE" }],
+        [
+          "details that name a route",
+          { description: `${pointed.description}\nDetails: Route 5 runs` },
+        ],
+        [
+          "a heading over other wording",
+          { description: pointed.description.replace("Details:", "Both days:") },
+        ],
+      ])("stays severe with %s", (_name, overrides) => {
+        expect(ratings("2026-12-23T17:00:00Z", { ...pointed, ...overrides })).toEqual([
+          "notice severe",
+        ]);
+      });
+    });
+
+    it.each([
+      "The Main Street lobby closes at noon on December 24 and we will be closed on Christmas Day.",
+      "Customer service ends at 3pm on December 24 and we will be closed on Christmas Day.",
+      "Pass sales end at noon on December 24, and we will be closed on Christmas Day.",
+      "Our office is open until noon on December 24 and we will be closed on Christmas Day.",
+      "The maintenance facility closes early on December 24 and we will be closed on Christmas Day.",
+    ])("adds no closed day when we may be a place: %s", (description) => {
+      const title = "Holiday service";
+      const [reading] = datedNotices({ ...board, title, description }, "America/New_York", {
+        name: "Fictional Transit",
+        modes: ["bus"],
+      });
+      expect(reading?.sourceFields?.closedDaysRead).toBeUndefined();
+      expect(ratings("2026-12-25T17:00:00Z", { title, description }).join()).not.toContain("#date");
+      expect(ratings("2026-12-25T17:00:00Z", { title, description })).toHaveLength(1);
+    });
+
+    it("reads days joined to a schedule by the agency's name", () => {
+      const description =
+        "Buses run a Sunday schedule on December 24 and Fictional will be closed on December 25 and January 1.";
+      const agency = { shortName: "Fictional" };
+      const on = (now: string) =>
+        ratings(now, { title: "Holiday service", description }, agency).join();
+      expect(on("2026-12-24T17:00:00Z")).not.toContain("severe");
+      expect(on("2026-12-25T17:00:00Z")).toContain("2026-12-25 severe");
+      expect(on("2027-01-01T17:00:00Z")).toContain("2027-01-01 severe");
+    });
+
+    describe("joining a closed day to an early end", () => {
+      const EARLY =
+        "FICTIONAL WILL END SERVICES EARLY DUE TO THE HOLIDAY, BUS SERVICE ROUTES WILL STOP AT 3PM ON THURSDAY DECEMBER 24TH, 2026";
+      const STOPS =
+        "1-3-1 STOPS AT THE HUB AT 2:54 PM\n4-1 53RD ST. HUB AT 3:15PM\n4-2 MAIN ST HUB\n7-10-1 2ND & OAK AT 3:14PM\nHARBOR ROUTE STOPS AT MAIN ST. HUB AT 3:13PM";
+      const joined = {
+        title: "CHRISTMAS HALF- DAY EARLY SERVICE TERMINATION",
+        description: `${EARLY} AND WE WILL BE CLOSED ON CHRISTMAS DAY.\n${STOPS}\nANY QUESTION, PLEASE CALL US AT 555-010-0151`,
+        effect: "REDUCED_SERVICE",
+        startsAt: at("2026-12-21T16:00:00Z"),
+        // The feed's own period ends before the closed day does.
+        endsAt: at("2026-12-26T02:00:00Z"),
+      };
+      const joinedOn = (now: string, from = "", to = "") =>
+        ratings(
+          now,
+          { ...joined, description: joined.description.replace(from, to) },
+          { shortName: "Fictional" },
+        ).sort();
+
+      it.each<[string, string[]]>([
+        ["2026-12-23T17:00:00Z", ["notice degraded"]],
+        ["2026-12-24T17:00:00Z", ["notice degraded"]],
+        ["2026-12-25T05:00:00Z", ["2026-12-25 severe", "notice degraded"]],
+        ["2026-12-26T04:59:00Z", ["2026-12-25 severe"]],
+        ["2026-12-26T05:00:00Z", []],
+      ])("suspends the whole closed day at %s", (now, expected) => {
+        expect(joinedOn(now)).toEqual(expected);
+      });
+
+      it.each([
+        ["AND WE", "AND FICTIONAL"],
+        ["AND WE", ", AND FICTIONAL TRANSIT"],
+        ["ON CHRISTMAS DAY", "FRIDAY, DECEMBER 25, 2026"],
+      ])("also reads %s as %s", (from, to) => {
+        expect(joinedOn("2026-12-25T17:00:00Z", from, to)).toContain("2026-12-25 severe");
+      });
+
+      it.each([
+        ["AND WE WILL", "AND OUR OFFICES WILL"],
+        ["AND WE WILL", "AND FICTIONAL OFFICES WILL"],
+        ["AND WE WILL", "AND OTHER COUNTY WILL"],
+        ["AND WE WILL", "AND ROUTE 5 WILL"],
+        ["AND WE WILL", "AND WE MAY"],
+        ["CLOSED ON", "CLOSED AT MAIN STREET ON"],
+        ["CHRISTMAS DAY.", "CHRISTMAS DAY IF IT SNOWS."],
+        ["CHRISTMAS DAY.", "CHRISTMAS DAY UNTIL NOON."],
+        ["FICTIONAL WILL END", "IF IT SNOWS, FICTIONAL WILL END"],
+        ["4-2 MAIN ST HUB", "4-2 RUNS ON CHRISTMAS DAY"],
+        ["4-2 MAIN ST HUB", "4-2 ONLY"],
+        ["ANY QUESTION", "ROUTE 5 WILL OPERATE"],
+        ["DECEMBER 24TH", "DECEMBER 25TH"],
+      ])("adds no closed day with %s as %s", (from, to) => {
+        expect(joined.description).toContain(from);
+        expect(joinedOn("2026-12-25T17:00:00Z", from, to)).toEqual(["notice degraded"]);
+      });
+    });
+
+    describe("listing each route's hours on another day", () => {
+      const CAPTION = "Routes Affected: 1 2 4";
+      const HOURS =
+        "The full service schedule is as follows:\nRoute 1 will operate until about 8:15pm, with the last trip leaving Main Street at 7:13pm.\nRoute 2 will operate as scheduled.\nThe Harbor Line will end at 7:45pm.";
+      const OFFICES = "All Fictional offices will be closed on Christmas Day (December 25th).";
+      const EVE =
+        "Riders should note that service on Thursday, December 24th (Christmas Eve) will end earlier than originally scheduled.";
+      const LOSS = "There will be no service on Christmas Day.";
+      const hours = [
+        CAPTION,
+        "Effective Date: 12/15/26",
+        "Fictional announces schedule changes for the 2026 Holiday season.",
+        EVE,
+        HOURS,
+        OFFICES,
+        LOSS,
+      ].join("\n");
+      const agency: Partial<AgencyManifest> = {
+        shortName: "Fictional",
+        alertInterpretation: { ...lowered, lineIds: ["1", "2", "3", "4"] },
+      };
+      const hoursOn = (now: string, description = hours) =>
+        ratings(now, { title: "Holiday Service Update", description }, agency).sort();
+
+      it.each<[string, string[]]>([
+        ["2026-12-23T17:00:00Z", []],
+        ["2026-12-24T17:00:00Z", []],
+        ["2026-12-25T17:00:00Z", ["2026-12-25 severe"]],
+        ["2026-12-26T17:00:00Z", []],
+        ["2027-02-20T17:00:00Z", []],
+      ])("suspends only the closed day at %s", (now, days) => {
+        expect(hoursOn(now)).toEqual([...days, "notice degraded"]);
+      });
+
+      it.each([
+        "Our offices will be closed on Christmas Day.",
+        "Fictional Transit's customer service office will be closed on Friday, December 25.",
+        "The Fictional Transit administrative offices and customer service center are closed on December 25.",
+      ])("reads past %s", (offices) => {
+        expect(hoursOn("2026-12-23T17:00:00Z", hours.replace(OFFICES, offices))).toEqual([
+          "notice degraded",
+        ]);
+      });
+
+      it.each<[string, string, string]>([
+        [
+          "routes and offices",
+          OFFICES,
+          "All Fictional routes and offices will be closed on Christmas Day.",
+        ],
+        [
+          "offices and a route",
+          OFFICES,
+          "All Fictional offices and Route 1 will be closed on Christmas Day.",
+        ],
+        [
+          "another agency's offices",
+          OFFICES,
+          "All Other County offices will be closed on Christmas Day.",
+        ],
+        [
+          "a station's offices",
+          OFFICES,
+          "The bus station offices will be closed on Christmas Day.",
+        ],
+        [
+          "offices with an exception",
+          OFFICES,
+          "Our offices will be closed on Christmas Day except Route 1.",
+        ],
+        ["offices with no end", OFFICES, "Our offices will be closed until further notice."],
+        ["a caption of half the routes", CAPTION, "Routes Affected: 1 2"],
+        ["a route that stops running", "will operate as scheduled", "will not operate"],
+        ["hours that lose trips", "leaving Main Street at 7:13pm", "cancelled"],
+        ["hours that name the closed day", "at 7:13pm", "on Christmas Day"],
+        ["hours for no day", `${EVE}\n`, ""],
+        ["hours for the closed day", EVE, "Christmas Day service is limited."],
+        ["a route after the hours", LOSS, `Route 2 will operate as scheduled.\n${LOSS}`],
+      ])("stays severe with %s", (_name, from, to) => {
+        const changed = hours.replace(from, to);
+        expect(changed).not.toBe(hours);
+        expect(hoursOn("2026-12-23T17:00:00Z", changed)).toEqual(["notice severe"]);
+      });
+
+      it("reads the agency closing with its offices as a closure", () => {
+        const closed = "Fictional and its offices will be closed on Christmas Day.";
+        const description = hours.replace(LOSS, "").replace(OFFICES, closed);
+        expect(hoursOn("2026-12-25T17:00:00Z", description)).toEqual([
+          "2026-12-25 severe",
+          "notice degraded",
+        ]);
+      });
+
+      it("stays severe after an unstated year's holiday", () => {
+        const undatedNotice = hours.replace("Effective Date: 12/15/26\n", "");
+        expect(hoursOn("2026-12-26T17:00:00Z", undatedNotice)).toEqual(["notice severe"]);
+      });
     });
 
     it("stays a warning while a board keeps it long after its days", () => {
