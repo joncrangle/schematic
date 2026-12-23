@@ -288,6 +288,8 @@ export const RealtimeFeedKindSchema = Schema.Union([
   Schema.Literal("downtowner"),
   /** ETA SPOT rider service, for tenants that publish no GTFS-Realtime export. */
   Schema.Literal("etaspot"),
+  /** ETA SPOT rider boards beside its GTFS-Realtime export, which lists only each bus's current trip. */
+  Schema.Literal("etaspot_boards"),
   /** OpenTripPlanner GraphQL stop departures, for operators whose GTFS-RT omits a mode. */
   Schema.Literal("opentripplanner"),
   Schema.Literal("samsara_boards"),
@@ -1302,6 +1304,21 @@ const stationDeparturesFeedSchema = Schema.Struct({
   }),
 );
 
+const etaspotFields = {
+  /** Joins rows to trips the feed's own calendar removed that day, when no running trip fits. */
+  ignoreCalendarRemovals: Schema.optional(Schema.Literal(true)),
+  /** Zone of the date-free clock on each row. */
+  timeZone: TimeZoneSchema,
+  /** ETA SPOT route number to static route_id. */
+  routeMap: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+  /** `get_routes` abbreviation to static route_id, for running routes `routeMap` doesn't number. */
+  routeAbbreviations: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
+  /** What the vendor's `extID` holds: the static stop code or stop_id. Otherwise numbers are stop_ids. */
+  stopIdAliases: Schema.optional(Schema.Literals(["static-code", "static-id"])),
+  /** ETA SPOT stop number to static stop_id, where the declared join misses or is wrong. */
+  stopIdOverrides: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
+};
+
 export const RealtimeFeedConfigSchema = Schema.Union([
   Schema.Struct({
     ...realtimeFeedCommonFields,
@@ -1542,18 +1559,16 @@ export const RealtimeFeedConfigSchema = Schema.Union([
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...unsupportedAcceptField,
+    ...etaspotFields,
     kind: Schema.Literal("etaspot"),
     format: Schema.Literal("json"),
-    /** Zone of the date-free clock on each row. */
-    timeZone: TimeZoneSchema,
-    /** ETA SPOT route number to static route_id. */
-    routeMap: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
-    /** `get_routes` abbreviation to static route_id, for running routes `routeMap` doesn't number. */
-    routeAbbreviations: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
-    /** Joins stops by the vendor's `extID` and the static stop code; otherwise numbers are stop_ids. */
-    stopIdAliases: Schema.optional(Schema.Literal("static-code")),
-    /** ETA SPOT stop number to static stop_id, where the declared join misses or is wrong. */
-    stopIdOverrides: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
+  }),
+  Schema.Struct({
+    ...realtimeFeedCommonFields,
+    ...unsupportedAcceptField,
+    ...etaspotFields,
+    kind: Schema.Literal("etaspot_boards"),
+    format: Schema.Literal("json"),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,

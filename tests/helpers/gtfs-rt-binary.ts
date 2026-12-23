@@ -102,6 +102,7 @@ export function encodeFeedHeader(timestampSec: number): Uint8Array {
 export function encodeSubwayTripUpdateEntity(options: {
   entityId: string;
   tripId?: string;
+  vehicleId?: string;
   routeId?: string;
   stopSequence?: number;
   stopId: string;
@@ -137,6 +138,9 @@ export function encodeSubwayTripUpdateEntity(options: {
   const tripUpdateContent = concatBuffers(
     encodeMessage(1, tripDesc),
     encodeMessage(2, stopTimeUpdate),
+    ...(options.vehicleId === undefined
+      ? []
+      : [encodeMessage(3, encodeString(1, options.vehicleId))]),
   );
 
   return encodeMessage(

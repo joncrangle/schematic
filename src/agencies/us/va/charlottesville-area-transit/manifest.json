@@ -75,6 +75,41 @@
         "predictionTimeSource": "static-with-delay",
         "tripDirectionSource": "static",
         "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "etaspot_boards",
+        "url": "https://catpublic.etaspot.net/service.php",
+        "format": "json",
+        "pollIntervalSeconds": 30,
+        "timeZone": "America/New_York",
+        "routeMap": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6",
+          "7": "7",
+          "8": "8",
+          "9": "9",
+          "10": "10",
+          "11": "11",
+          "12": "Trolley"
+        },
+        "routeAbbreviations": {
+          "1": "1",
+          "10": "10",
+          "11": "11",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6",
+          "7": "7",
+          "8": "8",
+          "9": "9",
+          "T": "Trolley"
+        }
       }
     ]
   },

@@ -76,6 +76,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
         feed.kind !== "transloc" &&
         feed.kind !== "downtowner" &&
         feed.kind !== "etaspot" &&
+        feed.kind !== "etaspot_boards" &&
         feed.kind !== "opentripplanner" &&
         feed.kind !== "bustime" &&
         feed.kind !== "connexionz" &&
@@ -154,6 +155,13 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
     !realtimeFeeds.some((feed) => feed.kind === "trip_updates")
   ) {
     throw new Error(`Agency "${manifest.id}": connexionz_boards only adds to trip_updates`);
+  }
+
+  if (
+    realtimeFeeds.some((feed) => feed.kind === "etaspot_boards") &&
+    !realtimeFeeds.some((feed) => feed.kind === "trip_updates")
+  ) {
+    throw new Error(`Agency "${manifest.id}": etaspot_boards only adds to trip_updates`);
   }
 
   // A shared feed may only contribute trips proven to belong to the seeded routes.
