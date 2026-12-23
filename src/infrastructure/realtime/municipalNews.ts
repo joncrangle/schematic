@@ -1,4 +1,5 @@
-import { parse, serializeOuter, type DefaultTreeAdapterTypes } from "parse5";
+import { serializeOuter, type DefaultTreeAdapterTypes } from "parse5";
+import { parsedPage } from "./parsedPage";
 import { stripHtml } from "./stripHtml";
 import { formatNoticeText } from "./htmlNoticeText";
 import { parseWallClock } from "./wallClock";
@@ -76,7 +77,7 @@ export function decodeMunicipalNews(
   now: number,
   timeZone: string,
 ): { feed: DecodedFeed; pageUrls: string[] } | undefined {
-  const all = allElements(parse(html));
+  const all = allElements(parsedPage(html));
   const feed: DecodedFeed = {
     header: { version: "municipal-news", timestamp: now },
     tripUpdates: [],

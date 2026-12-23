@@ -1,4 +1,5 @@
-import { parse, serializeOuter, type DefaultTreeAdapterTypes } from "parse5";
+import { serializeOuter, type DefaultTreeAdapterTypes } from "parse5";
+import { parsedPage } from "./parsedPage";
 import { stripHtml } from "./stripHtml";
 import { publishedAdvisoryTimestamp } from "./ghdNewsServiceAdvisoriesParser";
 import type { DecodedFeed } from "./gtfsRealtimeDecoder";
@@ -17,7 +18,7 @@ export function transitNoticeBoard(
     if ("tagName" in node) elements.push(node);
     if ("childNodes" in node) node.childNodes.forEach(walk);
   }
-  walk(parse(html));
+  walk(parsedPage(html));
   const hasClass = (node: Element, name: string) =>
     node.attrs.some((a) => a.name === "class" && a.value.split(/\s/u).includes(name));
   const rows = elements.filter((n) => hasClass(n, "paragraph--type--transit-service-notice"));

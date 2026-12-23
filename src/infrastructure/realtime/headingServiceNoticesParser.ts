@@ -4,6 +4,7 @@ import { transitNoticeBoard } from "./transitNoticeBoard";
 import { componentServiceStatus } from "./componentServiceStatus";
 import { stableAlertFallbackId } from "~/domain/alerts/stableAlertId";
 import { parse, serializeOuter, type DefaultTreeAdapterTypes } from "parse5";
+import { parsedPage, sharingParsedPages } from "./parsedPage";
 import { stripHtml } from "./stripHtml";
 import { formatNoticeText } from "./htmlNoticeText";
 import {
@@ -122,21 +123,23 @@ export function decodeHeadingServiceNotices(
       noticeSections,
       noticeSectionWrappers,
     );
-  const linked = decodeLinkedServiceNotices(html, source, now, timeZone, routeNames, stopNames);
-  if (linked) {
-    if (linked.pageUrls.length) throw new Error("Service updates require their detail pages");
-    return linked.feed;
-  }
-  return decodeHeadingServiceNoticeBody(
-    html,
-    source,
-    now,
-    routeNames,
-    stopNames,
-    timeZone,
-    publicationReference,
-    clearStatementNames,
-  );
+  return sharingParsedPages(() => {
+    const linked = decodeLinkedServiceNotices(html, source, now, timeZone, routeNames, stopNames);
+    if (linked) {
+      if (linked.pageUrls.length) throw new Error("Service updates require their detail pages");
+      return linked.feed;
+    }
+    return decodeHeadingServiceNoticeBody(
+      html,
+      source,
+      now,
+      routeNames,
+      stopNames,
+      timeZone,
+      publicationReference,
+      clearStatementNames,
+    );
+  });
 }
 
 /** An obfuscated address only resolves in the publisher's page scripts. */
@@ -299,7 +302,7 @@ export function decodeHeadingServiceNoticeBody(
   publicationReference?: PublicationReference,
   clearStatementNames: readonly string[] = [],
 ): DecodedFeed {
-  return flagPublishedStopLabels(
+  const board = sharingParsedPages(() =>
     decodeNoticeBoard(
       html,
       source,
@@ -310,8 +313,8 @@ export function decodeHeadingServiceNoticeBody(
       publicationReference,
       clearStatementNames,
     ),
-    stopNames,
   );
+  return flagPublishedStopLabels(board, stopNames);
 }
 
 function decodeNoticeBoard(
@@ -374,7 +377,7 @@ function decodeNoticeBoard(
   // Every decoder reads the main region, so a page cut before its end is incomplete.
   if (!/<main[\s>]/iu.test(markup) || !MAIN_END.test(markup))
     throw new Error("Missing main service content");
-  const document = parse(markup);
+  const document = parsedPage(markup);
   const archive = decodeUpdateCards(
     document,
     source,
@@ -660,7 +663,7 @@ function decodeRouteHeadingArticles(
       updatedAt: now,
     });
   }
-  walk(parse(html));
+  walk(parsedPage(html));
   if (alerts.length && unrecognizedArticle) throw new Error("Incomplete route article board");
   return alerts.length
     ? {
@@ -1176,7 +1179,7 @@ function decodePublishedArticle(
 
 /** AEM components bound notices independently of navigation and explanatory accordions. */
 function componentNotices(html: string): string | undefined {
-  const document = parse(html);
+  const document = parsedPage(html);
   const elements: DefaultTreeAdapterTypes.Element[] = [];
   const walk = (node: Node) => {
     if ("tagName" in node) elements.push(node);
@@ -1320,7 +1323,7 @@ function disclosureAccordionNotices(html: string): string | undefined {
     if ("tagName" in node) found.push(node);
     if ("childNodes" in node) node.childNodes.forEach((child) => visit(child, found));
   };
-  visit(parse(html), elements);
+  visit(parsedPage(html), elements);
   const attr = (node: Element, name: string) => node.attrs.find((a) => a.name === name)?.value;
   const hasClass = (node: Element, name: string) =>
     (attr(node, "class") ?? "").split(/\s+/u).includes(name);
@@ -1377,7 +1380,7 @@ function accordionGroupNotices(html: string): string | undefined {
     if ("tagName" in node) found.push(node);
     if ("childNodes" in node) node.childNodes.forEach((child) => visit(child, found));
   };
-  visit(parse(html), elements);
+  visit(parsedPage(html), elements);
   const hasClass = (node: Element, name: string) =>
     (node.attrs.find((a) => a.name === "class")?.value ?? "").split(/\s+/u).includes(name);
   const plain = (node: Node) => stripHtml(serializeOuter(node)).replace(/\s+/gu, " ").trim();
@@ -1440,7 +1443,7 @@ function accordionNotices(html: string): string | undefined {
     if ("tagName" in node) found.push(node);
     if ("childNodes" in node) node.childNodes.forEach((child) => visit(child, found));
   };
-  visit(parse(html), elements);
+  visit(parsedPage(html), elements);
   const hasClass = (node: DefaultTreeAdapterTypes.Element, name: string) =>
     node.attrs
       .find((attr) => attr.name === "class")
