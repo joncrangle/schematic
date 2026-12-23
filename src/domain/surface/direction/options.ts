@@ -8,7 +8,7 @@ import {
   oppositeDirectionLabel,
 } from "./compass";
 import { decodePolyline } from "~/domain/map/MapGeometry";
-import { parseHeadsign, statedCompassLabel } from "./headsign";
+import { destinationName, parseHeadsign, statedCompassLabel } from "./headsign";
 import { isLoopPattern, type PatternStop } from "./loop";
 import type {
   DirectionAxis,
@@ -312,7 +312,9 @@ export function buildDirectionLabels(
     // through the same path.
     const headsign = detailsByDir.get(dirId)?.shape.headsign ?? "";
     const parsed = parseHeadsign(headsign);
-    const destination = parsed.destination || inferDestination(headsign, routeShortName);
+    const destination = destinationName(
+      parsed.destination || inferDestination(headsign, routeShortName),
+    );
     // Three sources for the direction, in order of how directly the operator
     // stated it. A bearing in the headsign is their own words. Failing that the
     // shape's own geometry is: a shape runs first point to last point in the

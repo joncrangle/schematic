@@ -29,6 +29,7 @@ import * as Effect from "effect/Effect";
 
 import { calculateHaversineMeters } from "~/domain/map/MapGeometry";
 import {
+  destinationName,
   directionIdForLabel,
   directionLabelFor,
   directionSemanticForCanonicalLabel,
@@ -1794,7 +1795,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       // (both Lakeshore legs read northbound leaving Union). Bucket by
       // headsign so they never merge; labels stay plain unless buckets
       // actually collide.
-      const headsign = prediction.headsign;
+      const headsign = prediction.headsign && destinationName(prediction.headsign);
       // A rail trip can end beyond the simplified drawing or turn short.
       const scheduledDestination =
         headsign || (label && opts.routeType !== "rail")

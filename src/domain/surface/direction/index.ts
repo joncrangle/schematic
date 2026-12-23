@@ -31,6 +31,7 @@ export {
   oppositeDirectionLabel,
 } from "./compass";
 export {
+  destinationName,
   parseHeadsign,
   scheduledHeadsignDestination,
   scheduledHeadsignDirection,
