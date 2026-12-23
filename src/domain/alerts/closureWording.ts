@@ -683,6 +683,9 @@ export function listedHolidays(
     !notes.every(isNoteLine)
   )
     return undefined;
+  if (isDeclared(lines[at]!)) {
+    return { subject: "services", sentences: days.map((day) => `No service on ${day}.`) };
+  }
   const { subject, what, operator, buses, lost } = holidayHeading.exec(lines[at]!)!.groups!;
   return {
     // Told apart, so an agency that also runs trains isn't closed by its buses.
