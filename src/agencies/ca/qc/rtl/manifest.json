@@ -137,7 +137,6 @@
       "stopIdAliases": "static-code"
     }
   ],
-  "lineIds": ["901", "8", "73", "21", "61", "4", "88"],
   "alertInterpretation": {
     "preserveFeedPeriods": true,
     "rules": [

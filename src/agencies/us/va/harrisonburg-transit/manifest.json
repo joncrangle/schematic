@@ -92,23 +92,25 @@
       }
     ]
   },
-  "coverage": "partial",
   "alerts": [
     {
       "type": "json",
       "parser": "infopoint-public-messages",
       "url": "https://harrisonburgtransit.rideralerts.com/myStop/rest/PublicMessages/GetAllMessages",
-      "language": "en"
+      "language": "en",
+      "coverage": "partial"
     },
     {
       "type": "gtfs-rt",
       "url": "https://harrisonburgtransit.rideralerts.com/myStop/GTFS-Realtime.ashx?Type=Alert",
       "format": "protobuf",
       "language": "en",
-      "defaultEffect": "UNKNOWN_EFFECT"
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial"
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
     "lineIds": ["1", "2", "3", "4", "5", "6", "ICS"],
     "routeLineMap": {
       "10": "ICS",
