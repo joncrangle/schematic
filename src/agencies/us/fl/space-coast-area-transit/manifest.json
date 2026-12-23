@@ -1,0 +1,276 @@
+{
+  "id": "space-coast-area-transit",
+  "name": "Space Coast Area Transit",
+  "shortName": "SCAT",
+  "serviceArea": "Brevard County, Florida",
+  "brandColor": "#007BC0",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "fl"
+  },
+  "bounds": [
+    {
+      "minLat": 27.945,
+      "maxLat": 28.172,
+      "minLon": -80.74,
+      "maxLon": -80.564
+    },
+    {
+      "minLat": 28.172,
+      "maxLat": 28.291,
+      "minLon": -80.746,
+      "maxLon": -80.587
+    },
+    {
+      "minLat": 28.291,
+      "maxLat": 28.47,
+      "minLon": -80.836,
+      "maxLon": -80.6
+    },
+    {
+      "minLat": 28.47,
+      "maxLat": 28.758,
+      "minLon": -80.877,
+      "maxLon": -80.764
+    }
+  ],
+  "focus": {
+    "lat": 28.355,
+    "lon": -80.7445
+  },
+  "cityPresets": [
+    {
+      "name": "Transit Center Cocoa",
+      "lat": 28.35473,
+      "lon": -80.74452
+    },
+    {
+      "name": "Melbourne Square Mall",
+      "lat": 28.08118,
+      "lon": -80.65338
+    },
+    {
+      "name": "Titus Landing",
+      "lat": 28.58615,
+      "lon": -80.80596
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "4", "9", "29", "21", "25", "6", "22"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Space Coast Area Transit (Brevard County); data via ETA Transit Systems",
+    "url": "https://www.321transit.com/",
+    "license": "The operator says it openly shares its GTFS data. No explicit data licence or reuse refusal was found. Attributed on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Space Coast Area Transit GTFS",
+        "url": "https://321transit.etaspot.net/service.php?service=get_gtfs",
+        "cacheFileName": "space-coast-area-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#007BC0",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "etaspot",
+        "url": "https://321transit.etaspot.net/service.php",
+        "format": "json",
+        "pollIntervalSeconds": 30,
+        "timeZone": "America/New_York",
+        "routeMap": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6",
+          "7": "7",
+          "8": "8",
+          "9": "9",
+          "20": "20",
+          "21": "21",
+          "22": "22",
+          "23": "23",
+          "24": "24",
+          "25": "25",
+          "27": "27",
+          "28": "28",
+          "29": "29",
+          "36": "10",
+          "37": "11",
+          "38": "30",
+          "39": "26A",
+          "40": "40"
+        }
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "rules": [
+      {
+        "priority": 400,
+        "match": {
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspend|suspended|suspension|cancell?ed|not (?:be )?(?:running|operating)|will not (?:run|operate))\\b)(?![\\s\\S]*(?<!(?:december 25(?:th)?|january 1(?:st)?)\\s*[,:–-]?\\s*)\\bno service\\b)[\\s\\S]*\\b(?:december 25(?:th)?|january 1(?:st)?)\\s*[,:–-]?\\s*no service\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": [
+            "\\btrip cancell?ed\\b|\\b\\d{1,2}:\\d{2} ?[ap]\\.?m\\.?\\b[^.]{0,80}\\bdepartures?\\b[^.]{0,80}\\bwill not (?:run|operate)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE", "NO_SERVICE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Friday, December 25th – No Service",
+        "url": "https://www.321transit.com/fixed-route-holiday-schedule"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Friday, January 1st – No Service",
+        "url": "https://www.321transit.com/fixed-route-holiday-schedule"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "etaspot-announcements",
+      "url": "https://321transit.etaspot.net/service.php?service=get_service_announcements",
+      "language": "en",
+      "timestampMode": "agency-local-wall-clock",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.321transit.com/",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "pollIntervalSeconds": 600,
+      "noticeBlocks": {
+        "block": "[id^=\"topnotifications\"]",
+        "body": ".sr-only",
+        "wholePage": true
+      }
+    }
+  ]
+}
