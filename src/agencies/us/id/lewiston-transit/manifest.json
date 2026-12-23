@@ -1,0 +1,157 @@
+{
+  "id": "lewiston-transit",
+  "name": "Lewiston Transit and Asotin County PTBA",
+  "shortName": "Valley Transit",
+  "serviceArea": "Lewiston, Idaho and Asotin County, Washington",
+  "brandColor": "#125C91",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "id"
+  },
+  "bounds": [
+    {
+      "minLat": 46.33,
+      "maxLat": 46.43,
+      "minLon": -117.09,
+      "maxLon": -116.96
+    }
+  ],
+  "focus": {
+    "lat": 46.42,
+    "lon": -117.02
+  },
+  "cityPresets": [],
+  "popularSurfaceRoutes": ["6715", "6717", "6714", "6718", "6716", "6719", "6712", "6713"],
+  "routeShortNames": {
+    "6715": "B1",
+    "6717": "B2",
+    "6714": "R1",
+    "6718": "R2",
+    "6716": "G1",
+    "6719": "G2",
+    "6712": "E",
+    "6713": "W"
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Lewiston Transit System and Asotin County PTBA; data via Passio GO",
+    "url": "https://ridethevalley.org/",
+    "license": "Published by Lewiston Transit and Asotin County PTBA through Passio GO. No explicit transit data licence or reuse refusal was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Lewiston Transit and Asotin County PTBA GTFS",
+        "url": "https://passio3.com/lewiston/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "lewiston-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#125C91",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "passio_boards",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "format": "json",
+        "userId": "4939",
+        "timeZone": "America/Los_Angeles",
+        "readFirstCalls": true,
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "url": "https://ridethevalley.org/service-alerts/",
+      "parser": "notice-blocks",
+      "noticeBlocks": {
+        "block": ".fl-post-feed-post"
+      },
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "All bus services will be closed on Friday, December 25, for the Christmas Holiday. They will also be closed the following Friday, January 1, 2027, for the New Year Holiday.",
+        "url": "https://ridethevalley.org/service-alerts/"
+      }
+    ],
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "lineIds": ["B1", "B2", "R1", "R2", "G1", "G2", "E", "W"],
+    "routeLineMap": {
+      "6715": "B1",
+      "6717": "B2",
+      "6714": "R1",
+      "6718": "R2",
+      "6716": "G1",
+      "6719": "G2",
+      "6712": "E",
+      "6713": "W"
+    },
+    "rules": [
+      {
+        "priority": 650,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus |transit )?services?\\b",
+            "\\bwill not (run|operate)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": ["^youth 18 and under ride free"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
