@@ -1,0 +1,214 @@
+{
+  "id": "gotriangle",
+  "name": "GoTriangle",
+  "shortName": "GoTriangle",
+  "serviceArea": "Raleigh, Durham, Chapel Hill and the Research Triangle, North Carolina",
+  "brandColor": "#A20F15",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nc"
+  },
+  "bounds": [
+    {
+      "minLat": 35.62,
+      "maxLat": 36.11,
+      "minLon": -79.29,
+      "maxLon": -78.28
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Regional Transit Center",
+      "lat": 35.874227,
+      "lon": -78.8379
+    },
+    {
+      "name": "Raleigh Union Station",
+      "lat": 35.778472,
+      "lon": -78.646468
+    },
+    {
+      "name": "Durham Station",
+      "lat": 35.995843,
+      "lon": -78.905206
+    }
+  ],
+  "popularSurfaceRoutes": ["3629", "3630", "3631", "3633", "3635", "3637"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "GoTriangle (Research Triangle Regional Public Transportation Authority)",
+    "url": "https://gotriangle.org/developer-resources/",
+    "license": "GoTriangle publishes its GTFS and GTFS-RT feeds publicly. No explicit reuse licence or terms were found. Attributed on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "GoTriangle GTFS",
+        "url": "https://gotriangle.org/gtfs",
+        "cacheFileName": "gotriangle-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#A20F15",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "3629": "100",
+    "3630": "300",
+    "3631": "305",
+    "3632": "310",
+    "3633": "400",
+    "3634": "405",
+    "3635": "700",
+    "3636": "705",
+    "3637": "800",
+    "3638": "805",
+    "3639": "CRX",
+    "3640": "DRX",
+    "3641": "ODX",
+    "3642": "RDU",
+    "3643": "WRX",
+    "3644": "ZWX",
+    "3645": "420",
+    "3646": "311"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gotriangle.tripsparkhost.com/gtfs/Realtime/GTFS_VehiclePositions.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gotriangle.tripsparkhost.com/gtfs/Realtime/GTFS_TripUpdates.pb",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gotriangle.tripsparkhost.com/gtfs/Realtime/GTFS_ServiceAlerts.pb",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial",
+      "defaultEffect": "UNKNOWN_EFFECT"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": [
+      "3629",
+      "3630",
+      "3631",
+      "3632",
+      "3646",
+      "3633",
+      "3634",
+      "3645",
+      "3635",
+      "3636",
+      "3637",
+      "3638",
+      "3639",
+      "3640",
+      "3641",
+      "3642",
+      "3643",
+      "3644"
+    ],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['’]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
