@@ -1,0 +1,857 @@
+{
+  "viewBoxWidth": 1600,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "100",
+      "name": "West Manchester / Carlisle Road",
+      "color": "#8B0000",
+      "points": [
+        {
+          "x": 720,
+          "y": 620
+        },
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 540,
+          "y": 560
+        },
+        {
+          "x": 440,
+          "y": 560
+        },
+        {
+          "x": 320,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "101",
+      "name": "East York / Pleasant Acres",
+      "color": "#002060",
+      "points": [
+        {
+          "x": 720,
+          "y": 620
+        },
+        {
+          "x": 780,
+          "y": 620
+        },
+        {
+          "x": 880,
+          "y": 520
+        },
+        {
+          "x": 1080,
+          "y": 520
+        },
+        {
+          "x": 1180,
+          "y": 420
+        },
+        {
+          "x": 1400,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "200",
+      "name": "North George Street",
+      "color": "#FF7F50",
+      "points": [
+        {
+          "x": 720,
+          "y": 620
+        },
+        {
+          "x": 720,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "id": "300",
+      "name": "Roosevelt Avenue / UPMC",
+      "color": "#006400",
+      "points": [
+        {
+          "x": 720,
+          "y": 620
+        },
+        {
+          "x": 640,
+          "y": 620
+        },
+        {
+          "x": 520,
+          "y": 500
+        },
+        {
+          "x": 520,
+          "y": 420
+        },
+        {
+          "x": 460,
+          "y": 360
+        },
+        {
+          "x": 380,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "501",
+      "name": "Mount Rose Avenue",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 720,
+          "y": 620
+        },
+        {
+          "x": 1100,
+          "y": 620
+        },
+        {
+          "x": 1280,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "800",
+      "name": "York Hospital",
+      "color": "#A45E00",
+      "points": [
+        {
+          "x": 720,
+          "y": 620
+        },
+        {
+          "x": 760,
+          "y": 660
+        },
+        {
+          "x": 760,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "1000",
+      "name": "South Queen Street",
+      "color": "#3F3F3F",
+      "points": [
+        {
+          "x": 720,
+          "y": 620
+        },
+        {
+          "x": 800,
+          "y": 620
+        },
+        {
+          "x": 900,
+          "y": 720
+        },
+        {
+          "x": 900,
+          "y": 760
+        },
+        {
+          "x": 1100,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "1600",
+      "name": "Hanover",
+      "color": "#C71585",
+      "points": [
+        {
+          "x": 720,
+          "y": 620
+        },
+        {
+          "x": 640,
+          "y": 620
+        },
+        {
+          "x": 600,
+          "y": 660
+        },
+        {
+          "x": 520,
+          "y": 660
+        },
+        {
+          "x": 240,
+          "y": 940
+        }
+      ]
+    },
+    {
+      "id": "8300",
+      "name": "York to Harrisburg",
+      "color": "#8500AA",
+      "points": [
+        {
+          "x": 720,
+          "y": 620
+        },
+        {
+          "x": 840,
+          "y": 500
+        },
+        {
+          "x": 840,
+          "y": 260
+        },
+        {
+          "x": 680,
+          "y": 100
+        },
+        {
+          "x": 300,
+          "y": 100
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "york-transfer-center",
+      "name": "York Transfer Center",
+      "x": 720,
+      "y": 620,
+      "lines": ["100", "101", "200", "300", "501", "800", "1000", "1600", "8300"],
+      "label": {
+        "x": 708,
+        "y": 562,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "delco-center",
+      "name": "Delco Center",
+      "x": 440,
+      "y": 560,
+      "lines": ["100"],
+      "label": {
+        "x": 440,
+        "y": 534,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "west-manchester",
+      "name": "West Manchester Town Center",
+      "x": 320,
+      "y": 560,
+      "lines": ["100"],
+      "label": {
+        "x": 295,
+        "y": 566,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "east-york-walmart",
+      "name": "East York Walmart",
+      "x": 1080,
+      "y": 520,
+      "lines": ["101"],
+      "label": {
+        "x": 1080,
+        "y": 552,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "galleria",
+      "name": "Galleria Mall",
+      "x": 1180,
+      "y": 420,
+      "lines": ["101"],
+      "label": {
+        "x": 1155,
+        "y": 416,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "pleasant-acres",
+      "name": "Pleasant Acres",
+      "x": 1400,
+      "y": 420,
+      "lines": ["101"],
+      "label": {
+        "x": 1400,
+        "y": 390,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "crossroads",
+      "name": "Crossroads Shopping Center",
+      "x": 720,
+      "y": 340,
+      "lines": ["200"],
+      "label": {
+        "x": 695,
+        "y": 346,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "northwest-plaza",
+      "name": "Northwest Plaza",
+      "x": 520,
+      "y": 420,
+      "lines": ["300"],
+      "label": {
+        "x": 545,
+        "y": 426,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "upmc-hospital",
+      "name": "UPMC Hospital",
+      "x": 380,
+      "y": 360,
+      "lines": ["300"],
+      "label": {
+        "x": 355,
+        "y": 366,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "greensprings",
+      "name": "Greensprings Plaza",
+      "x": 1100,
+      "y": 620,
+      "lines": ["501"],
+      "label": {
+        "x": 1100,
+        "y": 652,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "haines-road",
+      "name": "Haines Rd",
+      "x": 1280,
+      "y": 620,
+      "lines": ["501"],
+      "label": {
+        "x": 1305,
+        "y": 626,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "york-hospital",
+      "name": "York Hospital",
+      "x": 760,
+      "y": 800,
+      "lines": ["800"],
+      "label": {
+        "x": 735,
+        "y": 806,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "psu-york",
+      "name": "Penn State York",
+      "x": 900,
+      "y": 740,
+      "lines": ["1000"],
+      "label": {
+        "x": 925,
+        "y": 746,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "queensgate",
+      "name": "Queensgate",
+      "x": 1020,
+      "y": 880,
+      "lines": ["1000"],
+      "label": {
+        "x": 1045,
+        "y": 886,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "south-york-plaza",
+      "name": "South York Plaza",
+      "x": 1100,
+      "y": 960,
+      "lines": ["1000"],
+      "label": {
+        "x": 1100,
+        "y": 992,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "thomasville",
+      "name": "Thomasville",
+      "x": 440,
+      "y": 740,
+      "lines": ["1600"],
+      "label": {
+        "x": 465,
+        "y": 750,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hanover",
+      "name": "Hanover",
+      "x": 240,
+      "y": 940,
+      "lines": ["1600"],
+      "label": {
+        "x": 240,
+        "y": 972,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "emigsville",
+      "name": "Emigsville Park & Ride",
+      "x": 840,
+      "y": 360,
+      "lines": ["8300"],
+      "label": {
+        "x": 865,
+        "y": 366,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "yocumtown",
+      "name": "Yocumtown Park & Ride",
+      "x": 760,
+      "y": 180,
+      "lines": ["8300"],
+      "label": {
+        "x": 785,
+        "y": 184,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harrisburg-market-5th",
+      "name": "Harrisburg Market & 5th",
+      "x": 520,
+      "y": 100,
+      "lines": ["8300"],
+      "label": {
+        "x": 520,
+        "y": 70,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "harrisburg-hacc",
+      "name": "Harrisburg HACC",
+      "x": 300,
+      "y": 100,
+      "lines": ["8300"],
+      "label": {
+        "x": 300,
+        "y": 132,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "100",
+      "num": "1W",
+      "x": 380,
+      "y": 530,
+      "color": "#8B0000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "101",
+      "num": "1E",
+      "x": 1300,
+      "y": 390,
+      "color": "#002060",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "200",
+      "num": "2N",
+      "x": 680,
+      "y": 420,
+      "color": "#FF7F50",
+      "textColor": "#000000"
+    },
+    {
+      "line": "300",
+      "num": "3N",
+      "x": 480,
+      "y": 460,
+      "color": "#006400",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "501",
+      "num": "5E",
+      "x": 1190,
+      "y": 590,
+      "color": "#FF0000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "800",
+      "num": "8S",
+      "x": 800,
+      "y": 760,
+      "color": "#A45E00",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1000",
+      "num": "10S",
+      "x": 990,
+      "y": 800,
+      "color": "#3F3F3F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1600",
+      "num": "16",
+      "x": 350,
+      "y": 790,
+      "color": "#C71585",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8300",
+      "num": "83N",
+      "x": 890,
+      "y": 290,
+      "color": "#8500AA",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 100,
+      "maxX": 1540,
+      "minY": 40,
+      "maxY": 1040
+    },
+    "minZoom": 0.6,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -76.98,
+    "refLonEast": -76.65,
+    "refXWest": 240,
+    "refXEast": 1400,
+    "refLatNorth": 40.01,
+    "refLatSouth": 39.8,
+    "refYNorth": 340,
+    "refYSouth": 940
+  },
+  "sequences": {
+    "100": ["york-transfer-center", "delco-center", "west-manchester"],
+    "101": ["york-transfer-center", "east-york-walmart", "galleria", "pleasant-acres"],
+    "200": ["york-transfer-center", "crossroads"],
+    "300": ["york-transfer-center", "northwest-plaza", "upmc-hospital"],
+    "501": ["york-transfer-center", "greensprings", "haines-road"],
+    "800": ["york-transfer-center", "york-hospital"],
+    "1000": ["york-transfer-center", "psu-york", "queensgate", "south-york-plaza"],
+    "1600": ["york-transfer-center", "thomasville", "hanover"],
+    "8300": [
+      "york-transfer-center",
+      "emigsville",
+      "yocumtown",
+      "harrisburg-market-5th",
+      "harrisburg-hacc"
+    ]
+  },
+  "stationAliases": {
+    "id:86": "york-transfer-center",
+    "id:35": "delco-center",
+    "id:59": "west-manchester",
+    "id:229": "east-york-walmart",
+    "id:1": "galleria",
+    "id:232": "pleasant-acres",
+    "id:60": "crossroads",
+    "id:214": "northwest-plaza",
+    "id:322": "upmc-hospital",
+    "id:195": "greensprings",
+    "id:496": "greensprings",
+    "id:196": "haines-road",
+    "id:205": "york-hospital",
+    "id:955": "psu-york",
+    "id:82": "queensgate",
+    "id:74": "south-york-plaza",
+    "id:69": "thomasville",
+    "id:206": "thomasville",
+    "id:37": "hanover",
+    "id:996": "emigsville",
+    "id:210": "yocumtown",
+    "id:806": "harrisburg-market-5th",
+    "id:1044": "harrisburg-market-5th",
+    "id:1047": "harrisburg-hacc"
+  },
+  "stationIndex": [
+    {
+      "id": "60",
+      "schematicId": "crossroads",
+      "name": "Crossroads Shopping Center",
+      "lat": 39.98573259,
+      "lon": -76.739775,
+      "lines": ["200"],
+      "platformIds": ["60"],
+      "departureRouteIds": ["200"]
+    },
+    {
+      "id": "35",
+      "schematicId": "delco-center",
+      "name": "Delco Center",
+      "lat": 39.9657787868,
+      "lon": -76.7666064398,
+      "lines": ["100"],
+      "platformIds": ["35"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "229",
+      "schematicId": "east-york-walmart",
+      "name": "East York Walmart",
+      "lat": 39.97861513,
+      "lon": -76.67341728,
+      "lines": ["101"],
+      "platformIds": ["229"],
+      "departureRouteIds": ["101", "1200"]
+    },
+    {
+      "id": "996",
+      "schematicId": "emigsville",
+      "name": "Emigsville Park & Ride",
+      "lat": 40.02127946,
+      "lon": -76.74146368,
+      "lines": ["8300"],
+      "platformIds": ["996"],
+      "departureRouteIds": ["8300"]
+    },
+    {
+      "id": "1",
+      "schematicId": "galleria",
+      "name": "Galleria Mall",
+      "lat": 39.98934087,
+      "lon": -76.6740906,
+      "lines": ["101"],
+      "platformIds": ["1"],
+      "departureRouteIds": ["101"]
+    },
+    {
+      "id": "greensprings",
+      "schematicId": "greensprings",
+      "name": "Greensprings Plaza",
+      "lat": 39.95590836,
+      "lon": -76.68013147,
+      "lines": ["501"],
+      "platformIds": ["195", "496"],
+      "departureRouteIds": ["501"]
+    },
+    {
+      "id": "196",
+      "schematicId": "haines-road",
+      "name": "Haines Rd",
+      "lat": 39.959727,
+      "lon": -76.683279,
+      "lines": ["501"],
+      "platformIds": ["196"],
+      "departureRouteIds": ["501"]
+    },
+    {
+      "id": "37",
+      "schematicId": "hanover",
+      "name": "Hanover",
+      "lat": 39.7998818218,
+      "lon": -76.9814683783,
+      "lines": ["1600"],
+      "platformIds": ["37"],
+      "departureRouteIds": ["1600", "2000", "2001", "2200", "7999"]
+    },
+    {
+      "id": "1047",
+      "schematicId": "harrisburg-hacc",
+      "name": "Harrisburg HACC",
+      "lat": 40.29388372,
+      "lon": -76.88466257,
+      "lines": ["8300"],
+      "platformIds": ["1047"],
+      "departureRouteIds": ["7500", "8300"]
+    },
+    {
+      "id": "harrisburg-market-5th",
+      "schematicId": "harrisburg-market-5th",
+      "name": "Harrisburg Market & 5th",
+      "lat": 40.2602069,
+      "lon": -76.88129068,
+      "lines": ["8300"],
+      "platformIds": ["1044", "806"],
+      "departureRouteIds": ["7500", "8300"]
+    },
+    {
+      "id": "214",
+      "schematicId": "northwest-plaza",
+      "name": "Northwest Plaza",
+      "lat": 39.980323,
+      "lon": -76.754466,
+      "lines": ["300"],
+      "platformIds": ["214"],
+      "departureRouteIds": ["300"]
+    },
+    {
+      "id": "955",
+      "schematicId": "psu-york",
+      "name": "Penn State York",
+      "lat": 39.9513389425,
+      "lon": -76.7048602868,
+      "lines": ["1000"],
+      "platformIds": ["955"],
+      "departureRouteIds": ["1000"]
+    },
+    {
+      "id": "232",
+      "schematicId": "pleasant-acres",
+      "name": "Pleasant Acres",
+      "lat": 39.9888284,
+      "lon": -76.65016713,
+      "lines": ["101"],
+      "platformIds": ["232"],
+      "departureRouteIds": ["101"]
+    },
+    {
+      "id": "82",
+      "schematicId": "queensgate",
+      "name": "Queensgate",
+      "lat": 39.94112317,
+      "lon": -76.69266132,
+      "lines": ["1000"],
+      "platformIds": ["82"],
+      "departureRouteIds": ["1000"]
+    },
+    {
+      "id": "74",
+      "schematicId": "south-york-plaza",
+      "name": "South York Plaza",
+      "lat": 39.93402264,
+      "lon": -76.68234462,
+      "lines": ["1000"],
+      "platformIds": ["74"],
+      "departureRouteIds": ["1000"]
+    },
+    {
+      "id": "thomasville",
+      "schematicId": "thomasville",
+      "name": "Thomasville",
+      "lat": 39.92845675,
+      "lon": -76.85345111,
+      "lines": ["1600"],
+      "platformIds": ["206", "69"],
+      "departureRouteIds": ["1600"]
+    },
+    {
+      "id": "322",
+      "schematicId": "upmc-hospital",
+      "name": "UPMC Hospital",
+      "lat": 39.9822262844,
+      "lon": -76.7681616872,
+      "lines": ["300"],
+      "platformIds": ["322"],
+      "departureRouteIds": ["1300", "300"]
+    },
+    {
+      "id": "59",
+      "schematicId": "west-manchester",
+      "name": "West Manchester Town Center",
+      "lat": 39.966913,
+      "lon": -76.772934,
+      "lines": ["100"],
+      "platformIds": ["59"],
+      "departureRouteIds": ["100", "1300"]
+    },
+    {
+      "id": "210",
+      "schematicId": "yocumtown",
+      "name": "Yocumtown Park & Ride",
+      "lat": 40.14770762,
+      "lon": -76.81582168,
+      "lines": ["8300"],
+      "platformIds": ["210"],
+      "departureRouteIds": ["8300"]
+    },
+    {
+      "id": "205",
+      "schematicId": "york-hospital",
+      "name": "York Hospital",
+      "lat": 39.946187,
+      "lon": -76.718866,
+      "lines": ["800"],
+      "platformIds": ["205"],
+      "departureRouteIds": ["3200", "800", "900"]
+    },
+    {
+      "id": "86",
+      "schematicId": "york-transfer-center",
+      "name": "York Transfer Center",
+      "lat": 39.959945,
+      "lon": -76.731524,
+      "lines": ["100", "1000", "101", "1600", "200", "300", "501", "800", "8300"],
+      "platformIds": ["86"],
+      "departureRouteIds": [
+        "100",
+        "1000",
+        "101",
+        "1600",
+        "200",
+        "300",
+        "3300",
+        "400",
+        "500",
+        "501",
+        "600",
+        "800",
+        "8300",
+        "8500",
+        "900"
+      ]
+    }
+  ]
+}
