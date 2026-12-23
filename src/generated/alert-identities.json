@@ -1936,6 +1936,17 @@
       },
       "tripBuckets": 4
     },
+    "macomb-go-west": {
+      "sourceHash": "544a17da56d3ac6059f1abd8af12a42bf2ae41afeb2369203d06469fa94d15c7",
+      "generation": "018eb3370b3d72be621d10767b58394cf84fac825e194329c285b8bec81b18d4",
+      "trips": {
+        "0": {
+          "hash": "5ffd700c143d92c2cb943c7b4a3825e9260f17d67f92550571a50e55ccbb2434",
+          "bytes": 2727
+        }
+      },
+      "tripBuckets": 1
+    },
     "madison-county-transit": {
       "sourceHash": "6f43f576a8f5a4526622df0c49f83480fcf215ae3e5126231773351c9460f661",
       "generation": "2940ae73306709c6bc745b04d7b4009ef7333211155b41573cd0853477a270a4",

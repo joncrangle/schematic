@@ -1,0 +1,756 @@
+{
+  "viewBoxWidth": 1320,
+  "viewBoxHeight": 880,
+  "lines": [
+    {
+      "id": "15",
+      "name": "15 City Brown",
+      "color": "#804000",
+      "points": [
+        {
+          "x": 1140,
+          "y": 460
+        },
+        {
+          "x": 880,
+          "y": 460
+        },
+        {
+          "x": 750,
+          "y": 330
+        },
+        {
+          "x": 640,
+          "y": 330
+        },
+        {
+          "x": 640,
+          "y": 200
+        },
+        {
+          "x": 486,
+          "y": 200
+        },
+        {
+          "x": 426,
+          "y": 260
+        },
+        {
+          "x": 426,
+          "y": 446
+        },
+        {
+          "x": 440,
+          "y": 460
+        },
+        {
+          "x": 640,
+          "y": 460
+        },
+        {
+          "x": 880,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "16 City Maroon",
+      "color": "#800000",
+      "points": [
+        {
+          "x": 1140,
+          "y": 474
+        },
+        {
+          "x": 894,
+          "y": 474
+        },
+        {
+          "x": 880,
+          "y": 460
+        },
+        {
+          "x": 820,
+          "y": 520
+        },
+        {
+          "x": 240,
+          "y": 520
+        },
+        {
+          "x": 240,
+          "y": 200
+        },
+        {
+          "x": 366,
+          "y": 200
+        },
+        {
+          "x": 426,
+          "y": 260
+        },
+        {
+          "x": 426,
+          "y": 446
+        },
+        {
+          "x": 440,
+          "y": 460
+        },
+        {
+          "x": 640,
+          "y": 460
+        },
+        {
+          "x": 640,
+          "y": 200
+        },
+        {
+          "x": 690,
+          "y": 200
+        },
+        {
+          "x": 880,
+          "y": 390
+        },
+        {
+          "x": 880,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "18C",
+      "name": "18 City Central",
+      "color": "#2E7D4F",
+      "points": [
+        {
+          "x": 880,
+          "y": 460
+        },
+        {
+          "x": 880,
+          "y": 600
+        },
+        {
+          "x": 820,
+          "y": 660
+        },
+        {
+          "x": 300,
+          "y": 660
+        },
+        {
+          "x": 240,
+          "y": 600
+        },
+        {
+          "x": 240,
+          "y": 520
+        },
+        {
+          "x": 266,
+          "y": 546
+        },
+        {
+          "x": 814,
+          "y": 546
+        },
+        {
+          "x": 880,
+          "y": 480
+        },
+        {
+          "x": 880,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "18S",
+      "name": "18 City South",
+      "color": "#47A95F",
+      "points": [
+        {
+          "x": 894,
+          "y": 460
+        },
+        {
+          "x": 894,
+          "y": 606
+        },
+        {
+          "x": 840,
+          "y": 660
+        },
+        {
+          "x": 760,
+          "y": 660
+        },
+        {
+          "x": 700,
+          "y": 720
+        },
+        {
+          "x": 760,
+          "y": 780
+        },
+        {
+          "x": 880,
+          "y": 780
+        },
+        {
+          "x": 940,
+          "y": 720
+        },
+        {
+          "x": 940,
+          "y": 520
+        },
+        {
+          "x": 894,
+          "y": 474
+        },
+        {
+          "x": 894,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "3 Blue Carousel",
+      "color": "#0000FF",
+      "points": [
+        {
+          "x": 226,
+          "y": 520
+        },
+        {
+          "x": 226,
+          "y": 200
+        },
+        {
+          "x": 240,
+          "y": 186
+        },
+        {
+          "x": 406,
+          "y": 186
+        },
+        {
+          "x": 454,
+          "y": 234
+        },
+        {
+          "x": 454,
+          "y": 330
+        },
+        {
+          "x": 440,
+          "y": 330
+        },
+        {
+          "x": 406,
+          "y": 364
+        },
+        {
+          "x": 406,
+          "y": 500
+        },
+        {
+          "x": 386,
+          "y": 520
+        },
+        {
+          "x": 226,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "10 Amtrak",
+      "color": "#353131",
+      "points": [
+        {
+          "x": 880,
+          "y": 446
+        },
+        {
+          "x": 654,
+          "y": 446
+        },
+        {
+          "x": 640,
+          "y": 460
+        },
+        {
+          "x": 440,
+          "y": 460
+        },
+        {
+          "x": 440,
+          "y": 200
+        },
+        {
+          "x": 454,
+          "y": 186
+        },
+        {
+          "x": 590,
+          "y": 186
+        },
+        {
+          "x": 640,
+          "y": 236
+        },
+        {
+          "x": 640,
+          "y": 446
+        },
+        {
+          "x": 654,
+          "y": 446
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "1 Leatherneck Express",
+      "color": "#800080",
+      "points": [
+        {
+          "x": 640,
+          "y": 214
+        },
+        {
+          "x": 454,
+          "y": 214
+        },
+        {
+          "x": 440,
+          "y": 200
+        },
+        {
+          "x": 454,
+          "y": 214
+        },
+        {
+          "x": 454,
+          "y": 460
+        },
+        {
+          "x": 440,
+          "y": 460
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "wigwam-university",
+      "name": "University & Wigwam Hollow",
+      "x": 233,
+      "y": 193,
+      "lines": ["3", "16"],
+      "label": {
+        "x": 233,
+        "y": 155,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "waggoner-hall",
+      "name": "Waggoner Hall",
+      "x": 440,
+      "y": 200,
+      "lines": ["1", "10"],
+      "label": {
+        "x": 440,
+        "y": 155,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "university-services",
+      "name": "University Services Building",
+      "x": 640,
+      "y": 200,
+      "lines": ["1", "15", "16"],
+      "label": {
+        "x": 680,
+        "y": 162,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "malpass-library",
+      "name": "Malpass Library",
+      "x": 440,
+      "y": 330,
+      "lines": ["1", "3", "10"],
+      "label": {
+        "x": 392,
+        "y": 335,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "north-quad",
+      "name": "North Quad",
+      "x": 640,
+      "y": 330,
+      "lines": ["10", "15", "16"],
+      "label": {
+        "x": 612,
+        "y": 335,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "olson-hall",
+      "name": "Olson Hall",
+      "x": 440,
+      "y": 460,
+      "lines": ["1", "10", "15", "16"],
+      "label": {
+        "x": 440,
+        "y": 500,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "charles-adams",
+      "name": "Charles & Adams",
+      "x": 640,
+      "y": 460,
+      "lines": ["10", "15", "16"],
+      "label": {
+        "x": 640,
+        "y": 500,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "city-center",
+      "name": "City Center",
+      "x": 887,
+      "y": 460,
+      "lines": ["10", "15", "16", "18C", "18S"],
+      "label": {
+        "x": 975,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 1140,
+      "y": 467,
+      "lines": ["15", "16"],
+      "label": {
+        "x": 1140,
+        "y": 510,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "aspen-court",
+      "name": "Aspen Court",
+      "x": 233,
+      "y": 526,
+      "lines": ["3", "16", "18C"],
+      "label": {
+        "x": 195,
+        "y": 531,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "spoon-river",
+      "name": "Spoon River College",
+      "x": 820,
+      "y": 660,
+      "lines": ["18C", "18S"],
+      "label": {
+        "x": 780,
+        "y": 625,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mdh",
+      "name": "McDonough District Hospital",
+      "x": 820,
+      "y": 780,
+      "lines": ["18S"],
+      "label": {
+        "x": 820,
+        "y": 825,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "15": [
+      "walmart",
+      "city-center",
+      "north-quad",
+      "university-services",
+      "olson-hall",
+      "charles-adams"
+    ],
+    "16": [
+      "walmart",
+      "city-center",
+      "aspen-court",
+      "wigwam-university",
+      "olson-hall",
+      "charles-adams",
+      "north-quad",
+      "university-services"
+    ],
+    "18C": ["city-center", "spoon-river", "aspen-court"],
+    "18S": ["city-center", "spoon-river", "mdh"],
+    "3": ["aspen-court", "wigwam-university", "malpass-library"],
+    "10": [
+      "city-center",
+      "charles-adams",
+      "olson-hall",
+      "malpass-library",
+      "waggoner-hall",
+      "north-quad"
+    ],
+    "1": ["university-services", "waggoner-hall", "malpass-library", "olson-hall"]
+  },
+  "stationAliases": {
+    "id:217415": "city-center",
+    "id:217464": "walmart",
+    "id:217465": "walmart",
+    "id:217382": "aspen-court",
+    "id:217481": "aspen-court",
+    "id:217506": "aspen-court",
+    "id:217395": "wigwam-university",
+    "id:217396": "wigwam-university",
+    "id:217555": "wigwam-university",
+    "id:217485": "wigwam-university",
+    "id:217402": "olson-hall",
+    "id:217433": "olson-hall",
+    "id:217410": "charles-adams",
+    "id:217419": "charles-adams",
+    "id:217436": "charles-adams",
+    "id:217406": "north-quad",
+    "id:217424": "north-quad",
+    "id:217425": "university-services",
+    "id:217489": "university-services",
+    "id:217403": "waggoner-hall",
+    "id:217392": "malpass-library",
+    "id:217500": "spoon-river",
+    "id:217512": "mdh",
+    "id:217513": "mdh"
+  },
+  "badges": [
+    {
+      "line": "15",
+      "num": "15",
+      "x": 1085,
+      "y": 428,
+      "color": "#804000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "16",
+      "num": "16",
+      "x": 1085,
+      "y": 506,
+      "color": "#800000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "18C",
+      "num": "18C",
+      "x": 520,
+      "y": 692,
+      "color": "#2E7D4F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "18S",
+      "num": "18S",
+      "x": 972,
+      "y": 640,
+      "color": "#47A95F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 194,
+      "y": 330,
+      "color": "#0000FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 760,
+      "y": 414,
+      "color": "#353131",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1",
+      "num": "1",
+      "x": 540,
+      "y": 246,
+      "color": "#800080",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 80,
+      "maxX": 1200,
+      "minY": 110,
+      "maxY": 850
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -90.6948,
+    "refLonEast": -90.6418,
+    "refXWest": 233,
+    "refXEast": 1140,
+    "refLatNorth": 40.4721,
+    "refLatSouth": 40.4469,
+    "refYNorth": 200,
+    "refYSouth": 780
+  },
+  "stationIndex": [
+    {
+      "id": "aspen-court",
+      "schematicId": "aspen-court",
+      "name": "Aspen Court",
+      "lat": 40.457699,
+      "lon": -90.693581,
+      "lines": ["16", "18C", "3"],
+      "platformIds": ["217382", "217481", "217506"],
+      "departureRouteIds": ["8966", "8969", "8972", "8975"]
+    },
+    {
+      "id": "charles-adams",
+      "schematicId": "charles-adams",
+      "name": "Charles & Adams",
+      "lat": 40.462536733,
+      "lon": -90.678276822,
+      "lines": ["10", "15", "16"],
+      "platformIds": ["217410", "217419", "217436"],
+      "departureRouteIds": ["8964", "8966", "8968", "8969", "8973", "8976", "8977"]
+    },
+    {
+      "id": "217415",
+      "schematicId": "city-center",
+      "name": "City Center",
+      "lat": 40.461971,
+      "lon": -90.669637,
+      "lines": ["10", "15", "16", "18C", "18S"],
+      "platformIds": ["217415"],
+      "departureRouteIds": ["8964", "8966", "8969", "8971", "8972", "8973", "8976"]
+    },
+    {
+      "id": "217392",
+      "schematicId": "malpass-library",
+      "name": "Malpass Library",
+      "lat": 40.468186,
+      "lon": -90.68743,
+      "lines": ["1", "10", "3"],
+      "platformIds": ["217392"],
+      "departureRouteIds": ["8964", "8966", "8967", "8973", "8975", "8977"]
+    },
+    {
+      "id": "mdh",
+      "schematicId": "mdh",
+      "name": "McDonough District Hospital",
+      "lat": 40.446875,
+      "lon": -90.664105,
+      "lines": ["18S"],
+      "platformIds": ["217512", "217513"],
+      "departureRouteIds": ["8971"]
+    },
+    {
+      "id": "north-quad",
+      "schematicId": "north-quad",
+      "name": "North Quad",
+      "lat": 40.470901,
+      "lon": -90.677917,
+      "lines": ["10", "15", "16"],
+      "platformIds": ["217406", "217424"],
+      "departureRouteIds": ["8964", "8966", "8968", "8969", "8973", "8976", "8977"]
+    },
+    {
+      "id": "olson-hall",
+      "schematicId": "olson-hall",
+      "name": "Olson Hall",
+      "lat": 40.462771,
+      "lon": -90.686846,
+      "lines": ["1", "10", "15", "16"],
+      "platformIds": ["217402", "217433"],
+      "departureRouteIds": ["8964", "8966", "8967", "8968", "8969", "8973", "8976", "8977"]
+    },
+    {
+      "id": "217500",
+      "schematicId": "spoon-river",
+      "name": "Spoon River College",
+      "lat": 40.457062,
+      "lon": -90.674888,
+      "lines": ["18C", "18S"],
+      "platformIds": ["217500"],
+      "departureRouteIds": ["8966", "8971", "8972"]
+    },
+    {
+      "id": "wigwam-university",
+      "schematicId": "wigwam-university",
+      "name": "University & Wigwam Hollow",
+      "lat": 40.470231,
+      "lon": -90.69134,
+      "lines": ["16", "3"],
+      "platformIds": ["217395", "217396", "217485", "217555"],
+      "departureRouteIds": ["8966", "8968", "8969", "8975", "8977"]
+    },
+    {
+      "id": "university-services",
+      "schematicId": "university-services",
+      "name": "University Services Building",
+      "lat": 40.472984,
+      "lon": -90.67373,
+      "lines": ["1", "15", "16"],
+      "platformIds": ["217425", "217489"],
+      "departureRouteIds": ["8967", "8969", "8976"]
+    },
+    {
+      "id": "217403",
+      "schematicId": "waggoner-hall",
+      "name": "Waggoner Hall",
+      "lat": 40.47210104,
+      "lon": -90.687346519,
+      "lines": ["1", "10"],
+      "platformIds": ["217403"],
+      "departureRouteIds": ["8964", "8966", "8967", "8968", "8973", "8977"]
+    },
+    {
+      "id": "walmart",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 40.460525,
+      "lon": -90.641812,
+      "lines": ["15", "16"],
+      "platformIds": ["217464", "217465"],
+      "departureRouteIds": ["8966", "8969", "8976"]
+    }
+  ]
+}
