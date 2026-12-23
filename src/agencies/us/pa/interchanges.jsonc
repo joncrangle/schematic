@@ -4,6 +4,69 @@
 
 [
   {
+    "id": "altoona-amtran-amtrak-flixbus-us-transitcenter",
+    "endpoints": [
+      {
+        "agencyId": "altoona-amtran",
+        "stationName": "Transit Center",
+        "stationId": "transit-center",
+        "feedStopIds": [
+          "143",
+          "144",
+          "145",
+          "146",
+          "183",
+          "223",
+          "224",
+          "225",
+          "227",
+          "231",
+          "29",
+          "416"
+        ]
+      },
+      {
+        "agencyId": "amtrak",
+        "stationName": "Altoona Amtrak Station",
+        "feedStopIds": [
+          "ALT"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Altoona Bus Station",
+        "feedStopIds": [
+          "97c22f12-ce37-4444-b47f-92fe273faf90"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "altoona-amtran-camtran-loganvalleymall",
+    "endpoints": [
+      {
+        "agencyId": "altoona-amtran",
+        "stationName": "Logan Valley Mall",
+        "stationId": "logan-valley-mall",
+        "feedStopIds": [
+          "262",
+          "312",
+          "57",
+          "58",
+          "682",
+          "761"
+        ]
+      },
+      {
+        "agencyId": "camtran",
+        "stationName": "Logan Valley Mall",
+        "feedStopIds": [
+          "2048"
+        ]
+      }
+    ]
+  },
+  {
     "id": "camtran-westmoreland-transit-transitcenter",
     "endpoints": [
       {

@@ -12,6 +12,14 @@
       },
       "tripBuckets": 1
     },
+    "altoona-amtran": {
+      "sourceHash": "9abae8e5b7bcb3b3f759657235e07cae9da97261bc5d47d1ced2a07c34edece6",
+      "generation": "38ed9e551829f25e625c0f817301cb0612a86941dfa8370efbaee072bc850861",
+      "scope": {
+        "hash": "5a3ec8e1bb57d22765e9759187f999efff0292aaf8d80dac522d0f60cb3f5326",
+        "bytes": 7255
+      }
+    },
     "amtrak": {
       "sourceHash": "33e825351710bcbe3604ac63eebece461f38a3030e42f592c22fd4afe27f64ea",
       "generation": "3701263b2066c94c4d4aac77b1833bcd240436848735a14d6f449bd886bd528d",

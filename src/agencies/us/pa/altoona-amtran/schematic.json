@@ -1,0 +1,612 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 960,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Crosstown",
+      "color": "#0070C0",
+      "points": [
+        {
+          "x": 500,
+          "y": 420
+        },
+        {
+          "x": 440,
+          "y": 360
+        },
+        {
+          "x": 440,
+          "y": 190
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Flash",
+      "color": "#FF00E0",
+      "points": [
+        {
+          "x": 500,
+          "y": 420
+        },
+        {
+          "x": 580,
+          "y": 340
+        },
+        {
+          "x": 580,
+          "y": 240
+        },
+        {
+          "x": 530,
+          "y": 190
+        },
+        {
+          "x": 440,
+          "y": 190
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Plank Road",
+      "color": "#8B5A2B",
+      "points": [
+        {
+          "x": 500,
+          "y": 420
+        },
+        {
+          "x": 450,
+          "y": 470
+        },
+        {
+          "x": 450,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Greenwood",
+      "color": "#2E8B2E",
+      "points": [
+        {
+          "x": 500,
+          "y": 420
+        },
+        {
+          "x": 660,
+          "y": 420
+        },
+        {
+          "x": 720,
+          "y": 360
+        },
+        {
+          "x": 840,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Juniata",
+      "color": "#7B3FBF",
+      "points": [
+        {
+          "x": 500,
+          "y": 420
+        },
+        {
+          "x": 580,
+          "y": 340
+        },
+        {
+          "x": 580,
+          "y": 300
+        },
+        {
+          "x": 700,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Hollidaysburg",
+      "color": "#00AA00",
+      "points": [
+        {
+          "x": 560,
+          "y": 830
+        },
+        {
+          "x": 420,
+          "y": 830
+        },
+        {
+          "x": 360,
+          "y": 770
+        },
+        {
+          "x": 360,
+          "y": 740
+        },
+        {
+          "x": 380,
+          "y": 720
+        },
+        {
+          "x": 500,
+          "y": 720
+        },
+        {
+          "x": 450,
+          "y": 670
+        },
+        {
+          "x": 450,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Lakemont",
+      "color": "#A0285C",
+      "points": [
+        {
+          "x": 500,
+          "y": 420
+        },
+        {
+          "x": 600,
+          "y": 520
+        },
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 500,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "name": "Northern Blair",
+      "color": "#0007DB",
+      "points": [
+        {
+          "x": 840,
+          "y": 240
+        },
+        {
+          "x": 940,
+          "y": 140
+        },
+        {
+          "x": 980,
+          "y": 100
+        },
+        {
+          "x": 1080,
+          "y": 100
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Transit Center",
+      "x": 500,
+      "y": 420,
+      "lines": ["1", "3", "4", "6", "7", "9"],
+      "label": {
+        "x": 468,
+        "y": 420,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "penn-state-altoona",
+      "name": "Penn State Altoona",
+      "x": 440,
+      "y": 190,
+      "lines": ["1", "3"],
+      "label": {
+        "x": 440,
+        "y": 155,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "martins-chestnut",
+      "name": "Martins Chestnut",
+      "x": 580,
+      "y": 300,
+      "lines": ["3", "7"],
+      "label": {
+        "x": 555,
+        "y": 302,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "juniata",
+      "name": "Juniata",
+      "x": 700,
+      "y": 180,
+      "lines": ["7"],
+      "label": {
+        "x": 700,
+        "y": 145,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "greenwood-center",
+      "name": "Greenwood Center",
+      "x": 720,
+      "y": 360,
+      "lines": ["6"],
+      "label": {
+        "x": 745,
+        "y": 375,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bellmeade",
+      "name": "Martins Bellmeade",
+      "x": 840,
+      "y": 240,
+      "lines": ["6", "17"],
+      "label": {
+        "x": 868,
+        "y": 250,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bellwood",
+      "name": "Bellwood",
+      "x": 940,
+      "y": 140,
+      "lines": ["17"],
+      "label": {
+        "x": 915,
+        "y": 132,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "tyrone",
+      "name": "Tyrone",
+      "x": 1080,
+      "y": 100,
+      "lines": ["17"],
+      "label": {
+        "x": 1080,
+        "y": 65,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "logan-valley-mall",
+      "name": "Logan Valley Mall",
+      "x": 450,
+      "y": 640,
+      "lines": ["4", "8"],
+      "label": {
+        "x": 422,
+        "y": 640,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ball-park",
+      "name": "Ball Park",
+      "x": 600,
+      "y": 620,
+      "lines": ["9"],
+      "label": {
+        "x": 625,
+        "y": 620,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 500,
+      "y": 720,
+      "lines": ["8", "9"],
+      "label": {
+        "x": 500,
+        "y": 752,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "va-home",
+      "name": "VA Home",
+      "x": 360,
+      "y": 755,
+      "lines": ["8"],
+      "label": {
+        "x": 335,
+        "y": 755,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "court-house",
+      "name": "Court House",
+      "x": 560,
+      "y": 830,
+      "lines": ["8"],
+      "label": {
+        "x": 588,
+        "y": 830,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["transit-center", "penn-state-altoona"],
+    "3": ["transit-center", "martins-chestnut", "penn-state-altoona"],
+    "4": ["transit-center", "logan-valley-mall"],
+    "6": ["transit-center", "greenwood-center", "bellmeade"],
+    "7": ["transit-center", "martins-chestnut", "juniata"],
+    "8": ["court-house", "va-home", "walmart", "logan-valley-mall"],
+    "9": ["transit-center", "ball-park", "walmart"],
+    "17": ["bellmeade", "bellwood", "tyrone"]
+  },
+  "stationAliases": {
+    "id:29": "transit-center",
+    "id:206": "penn-state-altoona",
+    "id:176": "martins-chestnut",
+    "id:6": "juniata",
+    "id:292": "greenwood-center",
+    "id:285": "bellmeade",
+    "id:700": "bellwood",
+    "id:712": "tyrone",
+    "id:713": "tyrone",
+    "id:714": "tyrone",
+    "id:58": "logan-valley-mall",
+    "id:465": "ball-park",
+    "id:314": "walmart",
+    "id:318": "va-home",
+    "id:337": "court-house"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 408,
+      "y": 270,
+      "color": "#0070C0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 548,
+      "y": 235,
+      "color": "#FF00E0",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 418,
+      "y": 540,
+      "color": "#8B5A2B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 802,
+      "y": 322,
+      "color": "#2E8B2E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 665,
+      "y": 259,
+      "color": "#7B3FBF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 482,
+      "y": 797,
+      "color": "#00AA00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 633,
+      "y": 570,
+      "color": "#A0285C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "17",
+      "num": "17",
+      "x": 1030,
+      "y": 133,
+      "color": "#0007DB",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 200,
+      "maxX": 1140,
+      "minY": 20,
+      "maxY": 940
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -78.445,
+    "refLonEast": -78.237,
+    "refXWest": 300,
+    "refXEast": 1080,
+    "refLatNorth": 40.68,
+    "refLatSouth": 40.428,
+    "refYNorth": 100,
+    "refYSouth": 830
+  },
+  "stationIndex": [
+    {
+      "id": "465",
+      "schematicId": "ball-park",
+      "name": "Ball Park",
+      "lat": 40.47185,
+      "lon": -78.392816,
+      "lines": ["9"],
+      "platformIds": ["465"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "700",
+      "schematicId": "bellwood",
+      "name": "Bellwood",
+      "lat": 40.593734,
+      "lon": -78.331228,
+      "lines": ["17"],
+      "platformIds": ["700"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "337",
+      "schematicId": "court-house",
+      "name": "Court House",
+      "lat": 40.430072,
+      "lon": -78.392167,
+      "lines": ["8"],
+      "platformIds": ["337"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "292",
+      "schematicId": "greenwood-center",
+      "name": "Greenwood Center",
+      "lat": 40.533812,
+      "lon": -78.35953,
+      "lines": ["6"],
+      "platformIds": ["292"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "6",
+      "schematicId": "juniata",
+      "name": "Juniata",
+      "lat": 40.551161,
+      "lon": -78.371881,
+      "lines": ["7"],
+      "platformIds": ["6"],
+      "departureRouteIds": ["11", "7"]
+    },
+    {
+      "id": "58",
+      "schematicId": "logan-valley-mall",
+      "name": "Logan Valley Mall",
+      "lat": 40.469243,
+      "lon": -78.409581,
+      "lines": ["4", "8"],
+      "platformIds": ["58"],
+      "departureRouteIds": ["1", "12", "4", "5", "8", "9"]
+    },
+    {
+      "id": "285",
+      "schematicId": "bellmeade",
+      "name": "Martins Bellmeade",
+      "lat": 40.56315,
+      "lon": -78.340446,
+      "lines": ["17", "6"],
+      "platformIds": ["285"],
+      "departureRouteIds": ["17", "6"]
+    },
+    {
+      "id": "176",
+      "schematicId": "martins-chestnut",
+      "name": "Martins Chestnut",
+      "lat": 40.527377,
+      "lon": -78.391714,
+      "lines": ["3", "7"],
+      "platformIds": ["176"],
+      "departureRouteIds": ["14", "3", "5", "7"]
+    },
+    {
+      "id": "206",
+      "schematicId": "penn-state-altoona",
+      "name": "Penn State Altoona",
+      "lat": 40.54056,
+      "lon": -78.406495,
+      "lines": ["1", "3"],
+      "platformIds": ["206"],
+      "departureRouteIds": ["1", "14", "15", "3", "5"]
+    },
+    {
+      "id": "29",
+      "schematicId": "transit-center",
+      "name": "Transit Center",
+      "lat": 40.514025,
+      "lon": -78.402403,
+      "lines": ["1", "3", "4", "6", "7", "9"],
+      "platformIds": ["29"],
+      "departureRouteIds": ["1", "11", "12", "14", "2", "3", "4", "5", "6", "7", "9"]
+    },
+    {
+      "id": "tyrone",
+      "schematicId": "tyrone",
+      "name": "Tyrone",
+      "lat": 40.671563,
+      "lon": -78.237786,
+      "lines": ["17"],
+      "platformIds": ["712", "713", "714"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "318",
+      "schematicId": "va-home",
+      "name": "VA Home",
+      "lat": 40.445023,
+      "lon": -78.417201,
+      "lines": ["8"],
+      "platformIds": ["318"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "314",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 40.456086,
+      "lon": -78.406249,
+      "lines": ["8", "9"],
+      "platformIds": ["314"],
+      "departureRouteIds": ["1", "12", "5", "8", "9"]
+    }
+  ]
+}

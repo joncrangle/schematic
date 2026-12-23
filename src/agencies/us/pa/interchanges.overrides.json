@@ -19,6 +19,18 @@
   "exclusions": [
     {
       "left": {
+        "agencyId": "altoona-amtran",
+        "stationName": "Washington Ave. & 9th St.",
+        "feedStopIds": ["711"]
+      },
+      "right": {
+        "agencyId": "amtrak",
+        "stationName": "Tyrone Amtrak",
+        "feedStopIds": ["TYR"]
+      }
+    },
+    {
+      "left": {
         "agencyId": "mmvta",
         "stationName": "Smithfield St",
         "stationId": "smithfield-street"

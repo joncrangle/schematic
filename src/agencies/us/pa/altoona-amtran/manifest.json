@@ -1,0 +1,184 @@
+{
+  "id": "altoona-amtran",
+  "name": "Amtran",
+  "shortName": "Amtran",
+  "serviceArea": "Altoona and Blair County, Pennsylvania",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "bounds": [
+    {
+      "minLat": 40.424,
+      "maxLat": 40.605,
+      "minLon": -78.449,
+      "maxLon": -78.31
+    },
+    {
+      "minLat": 40.605,
+      "maxLat": 40.685,
+      "minLon": -78.305,
+      "maxLon": -78.232
+    }
+  ],
+  "focus": {
+    "lat": 40.514025,
+    "lon": -78.402403
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Amtran (Altoona, PA); data via Avail InfoPoint",
+    "url": "https://www.amtran.org/mystop",
+    "license": "Published by Amtran through its Avail InfoPoint service. No explicit terms for reuse of its GTFS or real-time feeds were verified. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "pa"
+  },
+  "cityPresets": [
+    {
+      "name": "Transit Center",
+      "lat": 40.514025,
+      "lon": -78.402403
+    },
+    {
+      "name": "Penn State Altoona",
+      "lat": 40.541,
+      "lon": -78.406
+    },
+    {
+      "name": "Logan Valley Mall",
+      "lat": 40.469,
+      "lon": -78.41
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "3", "5", "4", "6", "7", "8", "9"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Amtran GTFS",
+        "url": "https://amtran.rideralerts.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "altoona-amtran.zip"
+      }
+    ],
+    "defaultColor": "#0070C0",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://amtran.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://amtran.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://amtran.rideralerts.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["1", "3", "4", "6", "7", "8", "9", "17"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['\u2019]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
