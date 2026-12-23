@@ -1,6 +1,7 @@
 import { Effect, Layer, Schema } from "effect";
 import { describe, expect, it } from "vitest";
 import type { AgencyManifest, AlertInterpretationConfig } from "~/agencies/types";
+import { datedNotices } from "~/domain/alerts/statedClosures";
 import { interpretSnapshot } from "~/domain/interpretSnapshot";
 import type { PushSubscriptionRecord } from "~/domain/notifications/types";
 import { ServerAgencySnapshotSchema } from "~/domain/serverSnapshotSchema";
@@ -994,6 +995,72 @@ describe("a full closure stated in a notice that can't be split", () => {
       expect(addedDays({ ...card, title, description: labelled, updatedAt, ...overrides })).toEqual(
         [],
       );
+    });
+  });
+
+  describe("whose title gives the days its parts start with", () => {
+    const EVE = "12/24: Route A until 1:30 PM; no Route B service";
+    const christmas = {
+      title: "Fictional Tranist - 12/24-25, 2026",
+      description: `${EVE}\n12/25: No Service`,
+    };
+    const newYear = {
+      title: "Fictional Tranist - New Years Eve & Day",
+      description: "12/31: Service ends at 3:30PM\n01/01: No service",
+    };
+    const read = (overrides: Partial<GenericAlert>) =>
+      datedNotices(
+        { ...board, effect: undefined, updatedAt: at("2026-12-22T17:00:00Z"), ...overrides },
+        "America/New_York",
+        { name: "Fictional Trolley", modes: ["bus"] },
+      );
+    const days = (parts: ReturnType<typeof read>) =>
+      parts.flatMap(({ id }) => id.split("#date-")[1] ?? []);
+
+    it.each<[string, Partial<GenericAlert>, string[]]>([
+      ["a numeric span", christmas, ["2026-12-25"]],
+      [
+        "the agency's own name",
+        { ...christmas, title: "Fictional Trolley - 12/24 & 25" },
+        ["2026-12-25"],
+      ],
+      ["an eve and its day", newYear, ["2027-01-01"]],
+    ])("reads every closed day under %s", (_name, overrides, closed) => {
+      const parts = read(overrides);
+      expect(days(parts)).toEqual(closed);
+      expect(parts[0]!.sourceFields?.closedDaysRead).toBe(true);
+    });
+
+    it.each<[string, Partial<GenericAlert>]>([
+      ["a longer span", { ...christmas, title: "Fictional Tranist - 12/24-26, 2026" }],
+      ["another year", { ...christmas, title: "Fictional Tranist - 12/24-25, 2025" }],
+      ["a route's title", { ...christmas, title: "Route 5 - 12/24-25, 2026" }],
+      ["one route's loss", { ...christmas, description: `${EVE}\n12/25: No Route B Service` }],
+      [
+        "a later exception",
+        { ...christmas, description: `${christmas.description}\nRoute A runs.` },
+      ],
+      [
+        "numbers that could be either order",
+        {
+          title: "Fictional Tranist - 1/2-3",
+          description: "1/2: Service ends at 3:30PM\n1/3: No service",
+        },
+      ],
+    ])("leaves a notice with %s as published", (_name, overrides) => {
+      const parts = read(overrides);
+      expect(days(parts)).toEqual([]);
+      expect(parts[0]!.sourceFields?.closedDaysRead).toBeUndefined();
+    });
+
+    it.each([
+      "12/24: No service after 1:30 PM",
+      "12/24: Closed at noon",
+      "12/24: Route A until noon. Buses won\u2019t run later",
+    ])("adds the closed day but doesn't vouch for the rest with %s", (eve) => {
+      const parts = read({ ...christmas, description: `${eve}\n12/25: No Service` });
+      expect(days(parts)).toEqual(["2026-12-25"]);
+      expect(parts[0]!.sourceFields?.closedDaysRead).toBeUndefined();
     });
   });
 

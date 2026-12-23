@@ -50,6 +50,16 @@ function compile() {
       String.raw`\b(?<month>${MONTH})\.? (?<dates>\d{1,2}(?:(?: ?(?:&|,|and) ?)\d{1,2})*)(?![\d/]| ?[-\u2013\u2014])`,
       "giu",
     ),
+    /** Numeric days in a title, where a dash joins the first and last of them. */
+    titleNumericDays:
+      /(?<![\d/])(?<month>\d{1,2})\/(?<dates>\d{1,2}(?: ?(?:&|,|and|[-\u2013\u2014]) ?\d{1,2}(?![\d/]))*)(?:, (?<year>\d{4}))?(?![\d/])/giu,
+    titleHolidays: new RegExp(String.raw`\b${FIXED_HOLIDAY}\b`, "giu"),
+    /** One holiday's eve and day named together, as in "New Years Eve & Day". */
+    eveAndDay: /\b(?<holiday>christmas|new year'?s) eve (?:&|and) day\b/giu,
+    /** Wording that a labelled day may lose service, unless only named routes or offices do. */
+    lossWord:
+      /\b(?:no|not|never|none|without|\w+n't|clos\w*|suspen\w*|cancel\w*|ceas\w*|halt\w*)\b/iu,
+    routeLoss: /^no routes? [\p{L}\p{N}]{1,4}(?:(?:,| &| and) [\p{L}\p{N}]{1,4})* service$/iu,
     officeClause:
       /^(?:(?:all|our|the) )?(?:offices?|csc|customer service(?: cent(?:er|re)s?)?)(?: ?(?:&|and) ?(?:offices?|csc|customer service(?: cent(?:er|re)s?)?))*(?: (?:are|will be))? closed$/iu,
     lossClause: /^(?:all )?(?:buses|bus service|service) (?:do|does|will) not (?:run|operate)$/iu,
@@ -363,7 +373,12 @@ function sentenceClosures(
   };
   const heading = isTitleRead ? undefined : readTitle();
   // A heading that names part of the service bounds everything under it.
-  if (heading && !heading.isClosure && part.test(title))
+  if (
+    heading &&
+    !heading.isClosure &&
+    part.test(title) &&
+    !namesAgency(titledDays(title).heading, agency)
+  )
     return { closures: new Map(), isDoubted: true };
   const read = [...body, ...(heading ? [heading] : [])];
   const closures = new Map<number, string>();
@@ -398,18 +413,52 @@ function sentenceClosures(
   return { closures, isDoubted: closures.size < stated };
 }
 
+/** The days a title names, each once, and the title without them. */
+function titledDays(title: string) {
+  const { titleDays, titleNumericDays, titleHolidays, eveAndDay } = compiled!;
+  const days: { readonly day: string; readonly year?: number }[] = [];
+  let isMonthNamed = false;
+  const heading = plain(title)
+    .replace(eveAndDay, "$<holiday> eve $<holiday> day")
+    .replace(titleDays, (...match) => {
+      const { month, dates } = match.at(-1) as { month: string; dates: string };
+      const index = new Date(`${month.slice(0, 3)} 1, 2000 UTC`).getUTCMonth() + 1;
+      for (const date of dates.match(/\d+/gu)!) days.push({ day: `${index}-${Number(date)}` });
+      isMonthNamed = true;
+      return " ";
+    })
+    .replace(titleNumericDays, (...match) => {
+      const { month, dates, year } = match.at(-1) as Record<"month" | "dates" | "year", string>;
+      for (const span of dates.split(/&|,|and/iu)) {
+        const [first, last = first] = span.match(/\d+/gu)!.map(Number);
+        for (let date = first!; date <= last!; date++)
+          days.push({ day: `${Number(month)}-${date}`, year: year ? Number(year) : undefined });
+      }
+      return " ";
+    })
+    .replace(titleHolidays, (name) => {
+      const [month, date] = holidayDate(name)!.split("-").map(Number);
+      days.push({ day: `${month}-${date}` });
+      isMonthNamed = true;
+      return " ";
+    })
+    .replace(/[\s:&-]+$/u, "");
+  return { days, isMonthNamed, heading };
+}
+
 /**
- * Closures in a notice whose parts each start with a numeric day. The title must spell out the
- * same days with their month, as nothing else shows which number is the month.
+ * Closures in a notice whose parts each start with a numeric day. The title must name the same
+ * days. A month or holiday it spells out, or a number above 12, shows which number is the month.
  */
 function labelledClosures(
   alert: GenericAlert,
   text: string,
   { updated }: Publication,
   agency: Agency,
-): ReadonlyMap<number, string> {
-  const none = new Map<number, string>();
-  const { label, labelled, joined, titleDays, officeClause, lossClause, everyDay } = compiled!;
+): { readonly closures: ReadonlyMap<number, string>; readonly isDoubted: boolean } {
+  const none = { closures: new Map<number, string>(), isDoubted: false };
+  const { label, labelled, joined, officeClause, lossClause, lossWord, routeLoss, everyDay } =
+    compiled!;
   const pieces = text.split(label);
   const parts = pieces.flatMap((piece) => {
     const [, month, date, body] = labelled.exec(piece) ?? [];
@@ -419,32 +468,27 @@ function labelledClosures(
   if (parts.length === 0 || pieces.length > parts.length + 1) return none;
   if (pieces.slice(0, -1).some((piece) => joined.test(piece))) return none;
 
-  const monthDay = (month: number, date: number) => `${month}-${date}`;
-  const titled = [...plain(alert.title).matchAll(titleDays)].flatMap(({ groups }) => {
-    const month = new Date(`${groups!.month!.slice(0, 3)} 1, 2000 UTC`).getUTCMonth() + 1;
-    return groups!.dates!.match(/\d+/gu)!.map((date) => monthDay(month, Number(date)));
-  });
-  const stated = parts.map(({ month, date }) => monthDay(Number(month), Number(date)));
+  const { days: titled, isMonthNamed, heading } = titledDays(alert.title);
+  const stated = parts.map(({ month, date }) => `${Number(month)}-${Number(date)}`);
   if (
     new Set(stated).size !== stated.length ||
-    new Set(titled).size !== stated.length ||
-    titled.some((day) => !stated.includes(day))
+    new Set(titled.map(({ day }) => day)).size !== stated.length ||
+    titled.some(({ day }) => !stated.includes(day)) ||
+    !(isMonthNamed || parts.some(({ date }) => Number(date) > 12))
   )
     return none;
-  const heading = plain(alert.title)
-    .replace(titleDays, " ")
-    .replace(/[\s:]+$/u, "");
+  const isHeadingQualifying = (day: number) =>
+    !namesAgency(heading, agency) && (everyDay.test(heading) || mayQualify(heading, day));
 
   const closures = new Map<number, string>();
+  let isDoubted = false;
   for (const [index, { month, date, body }] of parts.entries()) {
-    const day = nearestDay(Number(month), Number(date), updated);
-    if (day === undefined) continue;
     const [first, ...rest] = sentencesOf(body);
     const clauses = (first ?? "").replace(/[.!]$/u, "").split(/, (?:and )?|; /u);
     const losses = clauses.filter((clause) => !officeClause.test(clause));
     const isClosed =
       losses.length > 0 &&
-      losses.every((clause) => lossClause.test(clause) || compiled!.noService.test(clause)) &&
+      losses.every((clause) => lossClause.test(clause) || isWholeService(clause, agency)) &&
       !(agency.modes?.some((mode) => mode !== "bus") && /\bbus(?:es)?\b/iu.test(first!));
     // Another part's sentences are about its own day unless they say otherwise.
     const elsewhere = parts.flatMap((part, other) =>
@@ -452,16 +496,25 @@ function labelledClosures(
         ? []
         : sentencesOf(part.body).map((sentence) => `${part.month}/${part.date} ${sentence}`),
     );
+    const day = nearestDay(Number(month), Number(date), updated);
+    const year = titled.find((title) => title.day === stated[index])?.year;
     if (
       isClosed &&
-      !everyDay.test(heading) &&
-      ![heading, ...sentencesOf(preamble), ...rest, ...elsewhere].some((sentence) =>
+      day !== undefined &&
+      (year === undefined || year === new Date(day).getUTCFullYear()) &&
+      !isHeadingQualifying(day) &&
+      ![...sentencesOf(preamble), ...rest, ...elsewhere].some((sentence) =>
         mayQualify(sentence, day),
       )
     )
       closures.set(day, `${month}/${date} - ${first}`);
+    else if (
+      isClosed ||
+      [...losses, ...rest].some((clause) => lossWord.test(plain(clause)) && !routeLoss.test(clause))
+    )
+      isDoubted = true;
   }
-  return closures;
+  return { closures, isDoubted };
 }
 
 /** The nearest such calendar day, undefined when it doesn't exist or isn't near. */
@@ -515,10 +568,8 @@ function addedClosures(
     Boolean(alert.routeIds?.length || alert.lineId) ||
     alert.targets?.some((target) => target.routeId) === true;
   const stated = sentenceClosures(alert, text, publication, agency);
-  const closures = new Map([
-    ...labelledClosures(alert, text, publication, agency),
-    ...stated.closures,
-  ]);
+  const labelled = labelledClosures(alert, text, publication, agency);
+  const closures = new Map([...labelled.closures, ...stated.closures]);
   const added = [...closures].flatMap(([day, sentence]): DatedPart[] => {
     const wholeDay = dayPeriod(alert, day, timeZone);
     // A board that keeps old notices would otherwise list last year's closures.
@@ -548,7 +599,7 @@ function addedClosures(
       },
     ];
   });
-  return { added, isEveryDayRead: stated.closures.size > 0 && !stated.isDoubted };
+  return { added, isEveryDayRead: closures.size > 0 && !stated.isDoubted && !labelled.isDoubted };
 }
 
 /** A date without a year is the one nearest the notice's update, within the feed's period. */

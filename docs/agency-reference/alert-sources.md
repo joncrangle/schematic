@@ -1411,9 +1411,12 @@ These run after decoding, for direct and daemon sources alike:
 
   A notice whose parts each start with a numeric day, such as "12/24 - Buses run
   as normal. 12/25 - Buses do not run.", also adds its closed day. Its title must
-  spell out exactly the same days, as in "Dec. 24 & 25", and they must be within
-  45 days of the notice's update. The closed day's own part may only say that
-  nothing runs and that offices close.
+  name exactly the same days, as in "Dec. 24 & 25", "12/24-25, 2026" or "New
+  Year's Eve & Day", and they must be within 45 days of the notice's update.
+  With numbers alone, one of the days must be above 12 to show which number is
+  the month. The closed day's own part may only say that nothing runs and that
+  offices close. Another part that may also lose service, other than on named
+  routes, leaves `closedDaysRead` unset.
 
   A day with no service joined to an early end, as in "Services end at 7 p.m.
   on Christmas Eve (December 24), with no service on Christmas Day (December
