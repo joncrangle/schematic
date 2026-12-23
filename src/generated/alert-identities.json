@@ -464,6 +464,17 @@
         "bytes": 8624
       }
     },
+    "canby-area-transit": {
+      "sourceHash": "2c6a0abbdae52338e27d6566825611e4052327ebd6b01f5af81fc11f939c252e",
+      "generation": "ce69f5cff62da32022bf0abe01c94ce9ca8d20978ace4ac6738be219ea7a297d",
+      "trips": {
+        "0": {
+          "hash": "2a71c7fb9dbd3b0e320676aa3f7a25c91bab91c6d5ba9f5c5b956e3a56d5aff0",
+          "bytes": 2103
+        }
+      },
+      "tripBuckets": 1
+    },
     "cape-girardeau-transit": {
       "sourceHash": "3ad47c568607421dd8fa4cef07f0dee539e72cb3b0d46c02680d6e039b52a856",
       "generation": "ec5da3d88295fa9006e4da7a7fea2c626e82d2cc9ff9159e9c835df8d951156f",

@@ -352,6 +352,89 @@
     ]
   },
   {
+    "id": "canby-area-transit-cherriots-woodburn",
+    "endpoints": [
+      {
+        "agencyId": "canby-area-transit",
+        "stationName": "Woodburn",
+        "stationId": "woodburn"
+      },
+      {
+        "agencyId": "cherriots",
+        "stationName": "Woodburn Bi-Mart - 1700 Mt Hood Ave",
+        "feedStopIds": [
+          "1460"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "canby-area-transit-clackamas-connects-oregoncitytransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "canby-area-transit",
+        "stationName": "Oregon City Transit Center",
+        "stationId": "oregon-city-tc"
+      },
+      {
+        "agencyId": "clackamas-connects",
+        "stationName": "Oregon City Transit Center",
+        "stationId": "oregon-city-transit-center",
+        "feedStopIds": [
+          "126461",
+          "219674"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "clackamas-connects": {
+        "dx": 51.65,
+        "dy": -28
+      },
+      "canby-area-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "canby-area-transit-wilsonville-smart-canbytransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "canby-area-transit",
+        "stationName": "Canby Transit Center",
+        "stationId": "canby-tc",
+        "feedStopIds": [
+          "132786",
+          "132787",
+          "132805",
+          "132828",
+          "132857"
+        ]
+      },
+      {
+        "agencyId": "wilsonville-smart",
+        "stationName": "Canby Transit Center",
+        "stationId": "canby-transit-center",
+        "feedStopIds": [
+          "6600644",
+          "6600645",
+          "6600823"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "canby-area-transit": {
+        "dx": -59.35,
+        "dy": -28
+      },
+      "wilsonville-smart": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "cascades-east-transit-flixbus-us-hawthorne",
     "endpoints": [
       {
