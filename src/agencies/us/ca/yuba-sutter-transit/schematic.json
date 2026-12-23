@@ -1,0 +1,905 @@
+{
+  "viewBoxWidth": 1360,
+  "viewBoxHeight": 1080,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Route 1",
+      "color": "#00604C",
+      "points": [
+        {
+          "x": 200,
+          "y": 500
+        },
+        {
+          "x": 260,
+          "y": 440
+        },
+        {
+          "x": 320,
+          "y": 500
+        },
+        {
+          "x": 660,
+          "y": 500
+        },
+        {
+          "x": 760,
+          "y": 600
+        },
+        {
+          "x": 880,
+          "y": 720
+        },
+        {
+          "x": 1200,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2",
+      "color": "#9A4C36",
+      "points": [
+        {
+          "x": 200,
+          "y": 500
+        },
+        {
+          "x": 200,
+          "y": 380
+        },
+        {
+          "x": 440,
+          "y": 380
+        },
+        {
+          "x": 480,
+          "y": 340
+        },
+        {
+          "x": 480,
+          "y": 680
+        },
+        {
+          "x": 400,
+          "y": 760
+        },
+        {
+          "x": 320,
+          "y": 680
+        },
+        {
+          "x": 320,
+          "y": 620
+        },
+        {
+          "x": 200,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Route 3",
+      "color": "#BB0000",
+      "points": [
+        {
+          "x": 1200,
+          "y": 720
+        },
+        {
+          "x": 880,
+          "y": 720
+        },
+        {
+          "x": 880,
+          "y": 980
+        },
+        {
+          "x": 1000,
+          "y": 980
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Route 4",
+      "color": "#FF692F",
+      "points": [
+        {
+          "x": 940,
+          "y": 780
+        },
+        {
+          "x": 760,
+          "y": 600
+        },
+        {
+          "x": 660,
+          "y": 500
+        },
+        {
+          "x": 660,
+          "y": 300
+        },
+        {
+          "x": 820,
+          "y": 300
+        },
+        {
+          "x": 820,
+          "y": 540
+        },
+        {
+          "x": 760,
+          "y": 600
+        },
+        {
+          "x": 940,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Route 5",
+      "color": "#FFD759",
+      "points": [
+        {
+          "x": 200,
+          "y": 500
+        },
+        {
+          "x": 260,
+          "y": 440
+        },
+        {
+          "x": 200,
+          "y": 500
+        },
+        {
+          "x": 200,
+          "y": 760
+        },
+        {
+          "x": 400,
+          "y": 760
+        },
+        {
+          "x": 480,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Route 6",
+      "color": "#2A6F8F",
+      "points": [
+        {
+          "x": 1200,
+          "y": 720
+        },
+        {
+          "x": 880,
+          "y": 720
+        },
+        {
+          "x": 1120,
+          "y": 720
+        },
+        {
+          "x": 1120,
+          "y": 860
+        },
+        {
+          "x": 1200,
+          "y": 860
+        },
+        {
+          "x": 1200,
+          "y": 720
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "walton-terminal",
+      "name": "Walton Terminal",
+      "x": 200,
+      "y": 500,
+      "lines": ["1", "2", "5"],
+      "label": {
+        "x": 172,
+        "y": 500,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "harter-walmart",
+      "name": "Harter Pkwy & Walmart",
+      "x": 260,
+      "y": 440,
+      "lines": ["1", "5"],
+      "label": {
+        "x": 285,
+        "y": 430,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "forbes-gray",
+      "name": "Forbes & Gray",
+      "x": 330,
+      "y": 500,
+      "lines": ["1"],
+      "label": {
+        "x": 345,
+        "y": 535,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "alturas-shasta",
+      "name": "Alturas & Shasta",
+      "x": 480,
+      "y": 500,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 462,
+        "y": 472,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "government-center",
+      "name": "Gov't Center",
+      "x": 660,
+      "y": 500,
+      "lines": ["1", "4"],
+      "label": {
+        "x": 635,
+        "y": 468,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "d-2nd",
+      "name": "D & 2nd",
+      "x": 760,
+      "y": 600,
+      "lines": ["1", "4"],
+      "label": {
+        "x": 735,
+        "y": 612,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "north-beale-walmart",
+      "name": "N Beale Transit Center",
+      "x": 880,
+      "y": 720,
+      "lines": ["1", "3", "4", "6"],
+      "label": {
+        "x": 895,
+        "y": 692,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "yuba-college",
+      "name": "Yuba College",
+      "x": 1200,
+      "y": 720,
+      "lines": ["1", "3", "6"],
+      "label": {
+        "x": 1200,
+        "y": 688,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "peach-tree-clinic",
+      "name": "Peach Tree Clinic",
+      "x": 940,
+      "y": 780,
+      "lines": ["4"],
+      "label": {
+        "x": 965,
+        "y": 790,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "e-18th",
+      "name": "E 18th St",
+      "x": 660,
+      "y": 340,
+      "lines": ["4"],
+      "label": {
+        "x": 635,
+        "y": 340,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hansen-e-22nd",
+      "name": "Hansen & E 22nd",
+      "x": 820,
+      "y": 300,
+      "lines": ["4"],
+      "label": {
+        "x": 845,
+        "y": 300,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "chestnut-olivehurst",
+      "name": "Chestnut & Olivehurst",
+      "x": 880,
+      "y": 860,
+      "lines": ["3"],
+      "label": {
+        "x": 855,
+        "y": 860,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mcgowan-ardmore",
+      "name": "McGowan & Ardmore",
+      "x": 880,
+      "y": 980,
+      "lines": ["3"],
+      "label": {
+        "x": 855,
+        "y": 980,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "evelyn-martel",
+      "name": "Evelyn & Martel",
+      "x": 1000,
+      "y": 980,
+      "lines": ["3"],
+      "label": {
+        "x": 1025,
+        "y": 980,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "edgewater-rupert",
+      "name": "Edgewater & Rupert",
+      "x": 1120,
+      "y": 860,
+      "lines": ["6"],
+      "label": {
+        "x": 1120,
+        "y": 895,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "senior-center",
+      "name": "YC Senior Center",
+      "x": 330,
+      "y": 380,
+      "lines": ["2"],
+      "label": {
+        "x": 330,
+        "y": 350,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "behavioral-health",
+      "name": "Behavioral Health",
+      "x": 480,
+      "y": 340,
+      "lines": ["2"],
+      "label": {
+        "x": 480,
+        "y": 308,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilbur-franklin",
+      "name": "Wilbur & Franklin",
+      "x": 480,
+      "y": 640,
+      "lines": ["2"],
+      "label": {
+        "x": 505,
+        "y": 640,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lincoln-railroad",
+      "name": "Lincoln & Railroad",
+      "x": 400,
+      "y": 760,
+      "lines": ["2", "5"],
+      "label": {
+        "x": 385,
+        "y": 795,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "franklin-clark",
+      "name": "Franklin & Clark",
+      "x": 320,
+      "y": 640,
+      "lines": ["2"],
+      "label": {
+        "x": 345,
+        "y": 640,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "franklin-winco",
+      "name": "Franklin & WinCo",
+      "x": 200,
+      "y": 620,
+      "lines": ["5"],
+      "label": {
+        "x": 175,
+        "y": 620,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walton-lincoln",
+      "name": "Walton & Lincoln",
+      "x": 200,
+      "y": 760,
+      "lines": ["5"],
+      "label": {
+        "x": 175,
+        "y": 760,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bogue-garden",
+      "name": "Bogue & Garden",
+      "x": 480,
+      "y": 840,
+      "lines": ["5"],
+      "label": {
+        "x": 480,
+        "y": 875,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": [
+      "walton-terminal",
+      "harter-walmart",
+      "forbes-gray",
+      "alturas-shasta",
+      "government-center",
+      "d-2nd",
+      "north-beale-walmart",
+      "yuba-college"
+    ],
+    "2": [
+      "walton-terminal",
+      "senior-center",
+      "behavioral-health",
+      "alturas-shasta",
+      "wilbur-franklin",
+      "lincoln-railroad",
+      "franklin-clark"
+    ],
+    "3": [
+      "yuba-college",
+      "north-beale-walmart",
+      "chestnut-olivehurst",
+      "mcgowan-ardmore",
+      "evelyn-martel"
+    ],
+    "4": [
+      "peach-tree-clinic",
+      "north-beale-walmart",
+      "d-2nd",
+      "government-center",
+      "e-18th",
+      "hansen-e-22nd"
+    ],
+    "5": [
+      "harter-walmart",
+      "walton-terminal",
+      "franklin-winco",
+      "walton-lincoln",
+      "lincoln-railroad",
+      "bogue-garden"
+    ],
+    "6": ["yuba-college", "north-beale-walmart", "edgewater-rupert"]
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 580,
+      "y": 532,
+      "color": "#00604C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 264,
+      "y": 350,
+      "color": "#9A4C36",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 912,
+      "y": 920,
+      "color": "#BB0000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 740,
+      "y": 332,
+      "color": "#FF692F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 290,
+      "y": 728,
+      "color": "#FFD759",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 1232,
+      "y": 790,
+      "color": "#2A6F8F",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1330,
+      "minY": 250,
+      "maxY": 1030
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -121.6441,
+    "refLonEast": -121.5377,
+    "refXWest": 200,
+    "refXEast": 1200,
+    "refLatNorth": 39.1599,
+    "refLatSouth": 39.0772,
+    "refYNorth": 300,
+    "refYSouth": 980
+  },
+  "stationIndex": [
+    {
+      "id": "206113",
+      "schematicId": "alturas-shasta",
+      "name": "Alturas & Shasta",
+      "lat": 39.141669205,
+      "lon": -121.616383195,
+      "lines": ["1", "2"],
+      "platformIds": ["206113"],
+      "departureRouteIds": ["8356", "8357", "8360", "8368", "8670"]
+    },
+    {
+      "id": "206191",
+      "schematicId": "behavioral-health",
+      "name": "Behavioral Health",
+      "lat": 39.155244086,
+      "lon": -121.618427062,
+      "lines": ["2"],
+      "platformIds": ["206191"],
+      "departureRouteIds": ["8356", "8368"]
+    },
+    {
+      "id": "206169",
+      "schematicId": "bogue-garden",
+      "name": "Bogue & Garden",
+      "lat": 39.100821312,
+      "lon": -121.616211534,
+      "lines": ["5"],
+      "platformIds": ["206169"],
+      "departureRouteIds": ["8367"]
+    },
+    {
+      "id": "chestnut-olivehurst",
+      "schematicId": "chestnut-olivehurst",
+      "name": "Chestnut & Olivehurst",
+      "lat": 39.100681412,
+      "lon": -121.55152729,
+      "lines": ["3"],
+      "platformIds": ["206314", "206315"],
+      "departureRouteIds": ["8365", "8669"]
+    },
+    {
+      "id": "206352",
+      "schematicId": "d-2nd",
+      "name": "D & 2nd",
+      "lat": 39.136986322,
+      "lon": -121.588659883,
+      "lines": ["1", "4"],
+      "platformIds": ["206352"],
+      "departureRouteIds": ["8357", "8363", "8364", "8670"]
+    },
+    {
+      "id": "e-18th",
+      "schematicId": "e-18th",
+      "name": "E 18th St",
+      "lat": 39.155015067,
+      "lon": -121.587788165,
+      "lines": ["4"],
+      "platformIds": ["206231", "206232"],
+      "departureRouteIds": ["8363", "8364"]
+    },
+    {
+      "id": "206302",
+      "schematicId": "edgewater-rupert",
+      "name": "Edgewater & Rupert",
+      "lat": 39.115496401,
+      "lon": -121.554150581,
+      "lines": ["6"],
+      "platformIds": ["206302"],
+      "departureRouteIds": ["8362"]
+    },
+    {
+      "id": "206368",
+      "schematicId": "evelyn-martel",
+      "name": "Evelyn & Martel",
+      "lat": 39.078708211,
+      "lon": -121.537239254,
+      "lines": ["3"],
+      "platformIds": ["206368"],
+      "departureRouteIds": ["8365", "8669"]
+    },
+    {
+      "id": "forbes-gray",
+      "schematicId": "forbes-gray",
+      "name": "Forbes & Gray",
+      "lat": 39.137928749,
+      "lon": -121.629348993,
+      "lines": ["1"],
+      "platformIds": ["206103", "206104"],
+      "departureRouteIds": ["8357", "8670"]
+    },
+    {
+      "id": "franklin-clark",
+      "schematicId": "franklin-clark",
+      "name": "Franklin & Clark",
+      "lat": 39.127284626,
+      "lon": -121.625162065,
+      "lines": ["2"],
+      "platformIds": ["206137", "206138"],
+      "departureRouteIds": ["8356", "8368"]
+    },
+    {
+      "id": "franklin-winco",
+      "schematicId": "franklin-winco",
+      "name": "Franklin & WinCo",
+      "lat": 39.127440679,
+      "lon": -121.637435853,
+      "lines": ["5"],
+      "platformIds": ["206151", "206152"],
+      "departureRouteIds": ["8367"]
+    },
+    {
+      "id": "government-center",
+      "schematicId": "government-center",
+      "name": "Gov't Center",
+      "lat": 39.143655852,
+      "lon": -121.597320735,
+      "lines": ["1", "4"],
+      "platformIds": ["206204", "206356", "206370", "208784"],
+      "departureRouteIds": [
+        "8357",
+        "8359",
+        "8360",
+        "8363",
+        "8364",
+        "8366",
+        "8661",
+        "8662",
+        "8663",
+        "8664",
+        "8665",
+        "8666",
+        "8667",
+        "8668",
+        "8670",
+        "9547"
+      ]
+    },
+    {
+      "id": "hansen-e-22nd",
+      "schematicId": "hansen-e-22nd",
+      "name": "Hansen & E 22nd",
+      "lat": 39.159886009,
+      "lon": -121.566604078,
+      "lines": ["4"],
+      "platformIds": ["206249", "206369"],
+      "departureRouteIds": ["8363", "8364"]
+    },
+    {
+      "id": "206090",
+      "schematicId": "harter-walmart",
+      "name": "Harter Pkwy & Walmart",
+      "lat": 39.1444921,
+      "lon": -121.655285954,
+      "lines": ["1", "5"],
+      "platformIds": ["206090"],
+      "departureRouteIds": ["8367", "8670"]
+    },
+    {
+      "id": "lincoln-railroad",
+      "schematicId": "lincoln-railroad",
+      "name": "Lincoln & Railroad",
+      "lat": 39.112491285,
+      "lon": -121.622528136,
+      "lines": ["2", "5"],
+      "platformIds": ["206132", "206133"],
+      "departureRouteIds": ["8356", "8367", "8368"]
+    },
+    {
+      "id": "mcgowan-ardmore",
+      "schematicId": "mcgowan-ardmore",
+      "name": "McGowan & Ardmore",
+      "lat": 39.077094529,
+      "lon": -121.549513042,
+      "lines": ["3"],
+      "platformIds": ["206328", "206329"],
+      "departureRouteIds": ["8365", "8669"]
+    },
+    {
+      "id": "north-beale-walmart",
+      "schematicId": "north-beale-walmart",
+      "name": "N Beale Transit Center",
+      "lat": 39.125488948,
+      "lon": -121.573615372,
+      "lines": ["1", "3", "4", "6"],
+      "platformIds": ["206254", "206255"],
+      "departureRouteIds": ["8357", "8362", "8363", "8364", "8365", "8669", "8670"]
+    },
+    {
+      "id": "206256",
+      "schematicId": "peach-tree-clinic",
+      "name": "Peach Tree Clinic",
+      "lat": 39.12021817,
+      "lon": -121.566821337,
+      "lines": ["4"],
+      "platformIds": ["206256"],
+      "departureRouteIds": ["8363", "8364"]
+    },
+    {
+      "id": "206161",
+      "schematicId": "walton-lincoln",
+      "name": "Walton & Lincoln",
+      "lat": 39.112842998,
+      "lon": -121.643752456,
+      "lines": ["5"],
+      "platformIds": ["206161"],
+      "departureRouteIds": ["8367"]
+    },
+    {
+      "id": "walton-terminal",
+      "schematicId": "walton-terminal",
+      "name": "Walton Terminal",
+      "lat": 39.139124124,
+      "lon": -121.644104912,
+      "lines": ["1", "2", "5"],
+      "platformIds": ["206353", "206357", "206359"],
+      "departureRouteIds": [
+        "8356",
+        "8357",
+        "8366",
+        "8367",
+        "8368",
+        "8664",
+        "8665",
+        "8666",
+        "8667",
+        "8668",
+        "8670"
+      ]
+    },
+    {
+      "id": "wilbur-franklin",
+      "schematicId": "wilbur-franklin",
+      "name": "Wilbur & Franklin",
+      "lat": 39.130555431,
+      "lon": -121.611332595,
+      "lines": ["2"],
+      "platformIds": ["206120", "206121"],
+      "departureRouteIds": ["8356", "8368"]
+    },
+    {
+      "id": "206180",
+      "schematicId": "senior-center",
+      "name": "YC Senior Center",
+      "lat": 39.144063576,
+      "lon": -121.628691852,
+      "lines": ["2"],
+      "platformIds": ["206180"],
+      "departureRouteIds": ["8356", "8368"]
+    },
+    {
+      "id": "206265",
+      "schematicId": "yuba-college",
+      "name": "Yuba College",
+      "lat": 39.126923,
+      "lon": -121.537674,
+      "lines": ["1", "3", "6"],
+      "platformIds": ["206265"],
+      "departureRouteIds": ["8357", "8362", "8365", "8669", "8670"]
+    }
+  ],
+  "stationAliases": {
+    "id:206353": "walton-terminal",
+    "id:206357": "walton-terminal",
+    "id:206359": "walton-terminal",
+    "id:206090": "harter-walmart",
+    "id:206103": "forbes-gray",
+    "id:206104": "forbes-gray",
+    "id:206113": "alturas-shasta",
+    "id:206204": "government-center",
+    "id:206370": "government-center",
+    "id:208784": "government-center",
+    "id:206356": "government-center",
+    "id:206352": "d-2nd",
+    "id:206254": "north-beale-walmart",
+    "id:206255": "north-beale-walmart",
+    "id:206265": "yuba-college",
+    "id:206256": "peach-tree-clinic",
+    "id:206231": "e-18th",
+    "id:206232": "e-18th",
+    "id:206249": "hansen-e-22nd",
+    "id:206369": "hansen-e-22nd",
+    "id:206314": "chestnut-olivehurst",
+    "id:206315": "chestnut-olivehurst",
+    "id:206328": "mcgowan-ardmore",
+    "id:206329": "mcgowan-ardmore",
+    "id:206368": "evelyn-martel",
+    "id:206302": "edgewater-rupert",
+    "id:206180": "senior-center",
+    "id:206191": "behavioral-health",
+    "id:206120": "wilbur-franklin",
+    "id:206121": "wilbur-franklin",
+    "id:206132": "lincoln-railroad",
+    "id:206133": "lincoln-railroad",
+    "id:206137": "franklin-clark",
+    "id:206138": "franklin-clark",
+    "id:206151": "franklin-winco",
+    "id:206152": "franklin-winco",
+    "id:206161": "walton-lincoln",
+    "id:206169": "bogue-garden"
+  }
+}

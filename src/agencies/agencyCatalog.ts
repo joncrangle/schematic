@@ -688,6 +688,8 @@ import westmorelandTransitManifestRaw from "./us/pa/westmoreland-transit/manifes
 import westmorelandTransitSchematicRaw from "./us/pa/westmoreland-transit/schematic.json";
 import crawfordAreaTransitManifestRaw from "./us/pa/crawford-area-transit/manifest.json";
 import crawfordAreaTransitSchematicRaw from "./us/pa/crawford-area-transit/schematic.json";
+import yubaSutterTransitManifestRaw from "./us/ca/yuba-sutter-transit/manifest.json";
+import yubaSutterTransitSchematicRaw from "./us/ca/yuba-sutter-transit/schematic.json";
 import hartransitManifestRaw from "./us/ct/hartransit/manifest.json";
 import hartransitSchematicRaw from "./us/ct/hartransit/schematic.json";
 import davenportCitibusManifestRaw from "./us/ia/davenport-citibus/manifest.json";
@@ -1075,6 +1077,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(hartransitManifestRaw, hartransitSchematicRaw),
   lazyDefinition(ncrtdManifestRaw, ncrtdSchematicRaw),
   lazyDefinition(hernandoCountyThebusManifestRaw, hernandoCountyThebusSchematicRaw),
+  lazyDefinition(yubaSutterTransitManifestRaw, yubaSutterTransitSchematicRaw),
   lazyDefinition(altoonaAmtranManifestRaw, altoonaAmtranSchematicRaw),
   lazyDefinition(davenportCitibusManifestRaw, davenportCitibusSchematicRaw),
   lazyDefinition(wausauMetroRideManifestRaw, wausauMetroRideSchematicRaw),
