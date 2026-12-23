@@ -4,6 +4,180 @@
 
 [
   {
+    "id": "alhambra-community-transit-foothill-transit-montebello-bus-lines-monterey-park-spirit-bus-calstatelametrolink",
+    "endpoints": [
+      {
+        "agencyId": "alhambra-community-transit",
+        "stationName": "Cal State LA Metrolink",
+        "stationId": "csula-station"
+      },
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Cal State LA W",
+        "feedStopIds": [
+          "896-a1",
+          "896-a2",
+          "897-a1",
+          "897-a2"
+        ]
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Cal State LA",
+        "stationId": "cal-state-la"
+      },
+      {
+        "agencyId": "monterey-park-spirit-bus",
+        "stationName": "Cal State LA",
+        "stationId": "csula",
+        "feedStopIds": [
+          "132740",
+          "158943"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "alhambra-community-transit": {
+        "dx": 0,
+        "dy": -28
+      },
+      "montebello-bus-lines": {
+        "dx": 0,
+        "dy": -28
+      },
+      "monterey-park-spirit-bus": {
+        "dx": -50,
+        "dy": 0,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "alhambra-community-transit-montebello-bus-lines-garfieldgarvey",
+    "endpoints": [
+      {
+        "agencyId": "alhambra-community-transit",
+        "stationName": "Hellman Ave / Baltimore Ave",
+        "feedStopIds": [
+          "208731"
+        ]
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Garfield & Garvey",
+        "stationId": "garfield-and-garvey"
+      }
+    ]
+  },
+  {
+    "id": "alhambra-community-transit-montebello-bus-lines-mainstchapelave-05693d3f6219",
+    "endpoints": [
+      {
+        "agencyId": "alhambra-community-transit",
+        "stationName": "Main St & Chapel Ave",
+        "stationId": "main-chapel"
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Garfield/Main",
+        "feedStopIds": [
+          "30109",
+          "3020"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alhambra-community-transit-montebello-bus-lines-mainstchapelave-62bf4cac8681",
+    "endpoints": [
+      {
+        "agencyId": "alhambra-community-transit",
+        "stationName": "Main St & Chapel Ave",
+        "stationId": "main-chapel"
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Garfield/Bay State",
+        "feedStopIds": [
+          "30105",
+          "3022"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alhambra-community-transit-montebello-bus-lines-mainstchapelave-6c13ca5971ff",
+    "endpoints": [
+      {
+        "agencyId": "alhambra-community-transit",
+        "stationName": "Main St & Chapel Ave",
+        "stationId": "main-chapel"
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Garfield/Woodward",
+        "feedStopIds": [
+          "30111",
+          "3018"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alhambra-community-transit-montebello-bus-lines-valleyblvdgarfieldave-349dfb4c4dbc",
+    "endpoints": [
+      {
+        "agencyId": "alhambra-community-transit",
+        "stationName": "Valley Blvd & Garfield Ave",
+        "stationId": "valley-garfield"
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Garfield/Valley",
+        "feedStopIds": [
+          "3036"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alhambra-community-transit-montebello-bus-lines-valleyblvdgarfieldave-9b47a97ef9dc",
+    "endpoints": [
+      {
+        "agencyId": "alhambra-community-transit",
+        "stationName": "Valley Blvd & Garfield Ave",
+        "stationId": "valley-garfield"
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Garfield/Valley BL",
+        "feedStopIds": [
+          "3038",
+          "3091",
+          "3093"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alhambra-community-transit-montebello-bus-lines-valleyblvdgarfieldave-f2393df50824",
+    "endpoints": [
+      {
+        "agencyId": "alhambra-community-transit",
+        "stationName": "Valley Blvd & Garfield Ave",
+        "stationId": "valley-garfield"
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Garfield/Shorb",
+        "feedStopIds": [
+          "3034",
+          "3095"
+        ]
+      }
+    ]
+  },
+  {
     "id": "bart-flixbus-us-soltrans-elcerritodelnorte",
     "endpoints": [
       {
@@ -2244,45 +2418,6 @@
         ]
       }
     ]
-  },
-  {
-    "id": "foothill-transit-montebello-bus-lines-monterey-park-spirit-bus-calstatela",
-    "endpoints": [
-      {
-        "agencyId": "foothill-transit",
-        "stationName": "Cal State LA W",
-        "feedStopIds": [
-          "896-a1",
-          "896-a2",
-          "897-a1",
-          "897-a2"
-        ]
-      },
-      {
-        "agencyId": "montebello-bus-lines",
-        "stationName": "Cal State LA",
-        "stationId": "cal-state-la"
-      },
-      {
-        "agencyId": "monterey-park-spirit-bus",
-        "stationName": "Cal State LA",
-        "stationId": "csula",
-        "feedStopIds": [
-          "132740",
-          "158943"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "montebello-bus-lines": {
-        "dx": -76.6,
-        "dy": 0
-      },
-      "monterey-park-spirit-bus": {
-        "dx": -49.65,
-        "dy": 0
-      }
-    }
   },
   {
     "id": "foothill-transit-montebello-bus-lines-norwalk-transit-system-ca-beverlynorwalk",
