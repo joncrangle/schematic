@@ -765,6 +765,11 @@ describe("closed days, however they are written", () => {
       ["2026-12-25", "2027-01-01"],
     ],
     [
+      "a break and the weekday beside it",
+      "Please note: There will be no service on Fridays or from Saturday, December 26, through New Year's Eve, December 31.",
+      ["2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01"],
+    ],
+    [
       "a loss that lists what it includes",
       "Fictional Area Transit (FAT) will observe the following service schedule for the Christmas holiday:\nChristmas Eve \u2013 Thursday, December 24, 2026\nRegularly scheduled transit service on all routes.\nFare-free service all day on Route 9 and RIDE.\nChristmas Day \u2013 Friday, December 25, 2026\nNo transit service will be provided, including Route 9 and RIDE.\nFAT wishes everyone a Merry Christmas and a safe and happy holiday season!",
       ["2026-12-25"],
@@ -819,6 +824,12 @@ describe("closed days, however they are written", () => {
     expect(closed(text, title)).toEqual([]);
   });
 
+  it("reads the holidays listed under what stops on them", () => {
+    const holidays = "New Year\u2019s Day\nMemorial Day\nChristmas";
+    expect(closed(holidays, "FAT does not operate on -")).toEqual(["2026-12-25", "2027-01-01"]);
+    expect(closed(holidays, "FAT Route 9 does not operate on -")).toEqual([]);
+  });
+
   it("reads a bare list of holidays as closed only for an agency that declares its label", () => {
     const holidays =
       "Holidays: New Years Eve, New Year\u2019s Day, Memorial Day, Thanksgiving, Thanksgiving Friday and Christmas Day and Eve.";
@@ -839,6 +850,7 @@ describe("closed days, however they are written", () => {
     "Regular schedule will run through Friday, 01/08/2027. FAT will be closed 12/25/2026.",
     "Affected Routes:\n9\nThere is no service on 12/25/2026.",
     "Dec. 25: No RIDE service.",
+    "There will be no service from December 25.",
     "FAT will be closed on the following dates: - Thursday, December 24 Christmas Eve - Friday, December 25 Christmas Day until noon",
     "Christmas Day \u2013 Friday, December 25, 2026\nNo transit service will be provided, including Route 9 but not Route 1.",
     "Buses will stop running at 1:15 on Christmas Eve and we will be closed both Saturday and Sunday.",
