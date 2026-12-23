@@ -21,6 +21,23 @@
     ]
   },
   {
+    "id": "dekalb-public-transit-flixbus-us-locustnormal",
+    "endpoints": [
+      {
+        "agencyId": "dekalb-public-transit",
+        "stationName": "Locust & Normal",
+        "stationId": "locust-normal"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Dekalb (Northern Illinois University)",
+        "feedStopIds": [
+          "62b75e48-9a89-4a37-93ee-36d2920e21cc"
+        ]
+      }
+    ]
+  },
+  {
     "id": "madison-county-transit-metro-stl-8thpine",
     "endpoints": [
       {

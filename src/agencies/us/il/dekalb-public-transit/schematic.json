@@ -1,0 +1,1120 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 920,
+  "lines": [
+    {
+      "id": "10",
+      "name": "Route 10",
+      "color": "#411778",
+      "points": [
+        {
+          "x": 480,
+          "y": 460
+        },
+        {
+          "x": 440,
+          "y": 420
+        },
+        {
+          "x": 280,
+          "y": 420
+        },
+        {
+          "x": 240,
+          "y": 380
+        },
+        {
+          "x": 240,
+          "y": 260
+        },
+        {
+          "x": 400,
+          "y": 260
+        },
+        {
+          "x": 480,
+          "y": 340
+        },
+        {
+          "x": 480,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "2L",
+      "name": "Route 2L",
+      "color": "#357D01",
+      "points": [
+        {
+          "x": 480,
+          "y": 460
+        },
+        {
+          "x": 120,
+          "y": 460
+        },
+        {
+          "x": 120,
+          "y": 480
+        },
+        {
+          "x": 240,
+          "y": 600
+        },
+        {
+          "x": 360,
+          "y": 600
+        },
+        {
+          "x": 440,
+          "y": 520
+        },
+        {
+          "x": 560,
+          "y": 520
+        },
+        {
+          "x": 600,
+          "y": 480
+        },
+        {
+          "x": 600,
+          "y": 460
+        },
+        {
+          "x": 480,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "name": "Route 18",
+      "color": "#F2B611",
+      "points": [
+        {
+          "x": 360,
+          "y": 460
+        },
+        {
+          "x": 480,
+          "y": 340
+        },
+        {
+          "x": 480,
+          "y": 220
+        },
+        {
+          "x": 540,
+          "y": 160
+        },
+        {
+          "x": 800,
+          "y": 160
+        },
+        {
+          "x": 940,
+          "y": 300
+        },
+        {
+          "x": 1080,
+          "y": 300
+        },
+        {
+          "x": 1140,
+          "y": 240
+        },
+        {
+          "x": 1060,
+          "y": 160
+        },
+        {
+          "x": 1020,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "name": "Route 19",
+      "color": "#F26711",
+      "points": [
+        {
+          "x": 360,
+          "y": 460
+        },
+        {
+          "x": 480,
+          "y": 340
+        },
+        {
+          "x": 640,
+          "y": 340
+        },
+        {
+          "x": 720,
+          "y": 420
+        },
+        {
+          "x": 720,
+          "y": 480
+        },
+        {
+          "x": 640,
+          "y": 560
+        },
+        {
+          "x": 960,
+          "y": 560
+        },
+        {
+          "x": 960,
+          "y": 600
+        },
+        {
+          "x": 880,
+          "y": 680
+        },
+        {
+          "x": 880,
+          "y": 740
+        },
+        {
+          "x": 960,
+          "y": 820
+        },
+        {
+          "x": 480,
+          "y": 820
+        },
+        {
+          "x": 360,
+          "y": 700
+        },
+        {
+          "x": 360,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "Route 16",
+      "color": "#B545DE",
+      "points": [
+        {
+          "x": 480,
+          "y": 560
+        },
+        {
+          "x": 760,
+          "y": 560
+        },
+        {
+          "x": 760,
+          "y": 700
+        },
+        {
+          "x": 360,
+          "y": 700
+        },
+        {
+          "x": 360,
+          "y": 600
+        },
+        {
+          "x": 400,
+          "y": 560
+        },
+        {
+          "x": 480,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "name": "Route 17",
+      "color": "#2075C9",
+      "points": [
+        {
+          "x": 480,
+          "y": 460
+        },
+        {
+          "x": 440,
+          "y": 500
+        },
+        {
+          "x": 420,
+          "y": 500
+        },
+        {
+          "x": 360,
+          "y": 560
+        },
+        {
+          "x": 360,
+          "y": 600
+        },
+        {
+          "x": 400,
+          "y": 560
+        },
+        {
+          "x": 760,
+          "y": 560
+        },
+        {
+          "x": 1020,
+          "y": 300
+        },
+        {
+          "x": 1020,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Route 12",
+      "color": "#2D9CCC",
+      "points": [
+        {
+          "x": 480,
+          "y": 560
+        },
+        {
+          "x": 1200,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "Route 21",
+      "color": "#0C3F9C",
+      "points": [
+        {
+          "x": 1260,
+          "y": 60
+        },
+        {
+          "x": 1140,
+          "y": 60
+        },
+        {
+          "x": 1040,
+          "y": 160
+        },
+        {
+          "x": 1020,
+          "y": 160
+        },
+        {
+          "x": 1020,
+          "y": 300
+        },
+        {
+          "x": 1080,
+          "y": 300
+        },
+        {
+          "x": 1140,
+          "y": 240
+        },
+        {
+          "x": 1140,
+          "y": 60
+        },
+        {
+          "x": 1260,
+          "y": 60
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "holmes-student-center",
+      "name": "Holmes Student Center",
+      "x": 480,
+      "y": 460,
+      "lines": ["10", "2L", "17"],
+      "label": {
+        "x": 504,
+        "y": 434,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dusable",
+      "name": "DuSable Hall",
+      "x": 360,
+      "y": 460,
+      "lines": ["2L", "18", "19"],
+      "label": {
+        "x": 340,
+        "y": 434,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "stevenson",
+      "name": "Stevenson Towers",
+      "x": 240,
+      "y": 460,
+      "lines": ["2L"],
+      "label": {
+        "x": 240,
+        "y": 502,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "northern-view",
+      "name": "Northern View",
+      "x": 120,
+      "y": 460,
+      "lines": ["2L"],
+      "label": {
+        "x": 120,
+        "y": 430,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "regent-eco-park",
+      "name": "Regent & Eco Park",
+      "x": 240,
+      "y": 360,
+      "lines": ["10"],
+      "label": {
+        "x": 212,
+        "y": 360,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "twombly-edens-gate",
+      "name": "Twombly & Eden's Gate",
+      "x": 240,
+      "y": 260,
+      "lines": ["10"],
+      "label": {
+        "x": 212,
+        "y": 260,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ridge-normal",
+      "name": "Ridge & Normal",
+      "x": 480,
+      "y": 340,
+      "lines": ["10", "18", "19"],
+      "label": {
+        "x": 504,
+        "y": 314,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "barsema-hall",
+      "name": "Barsema Hall",
+      "x": 600,
+      "y": 460,
+      "lines": ["2L"],
+      "label": {
+        "x": 628,
+        "y": 460,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "locust-normal",
+      "name": "Locust & Normal",
+      "x": 480,
+      "y": 560,
+      "lines": ["16", "12"],
+      "label": {
+        "x": 480,
+        "y": 602,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lincoln-pearl",
+      "name": "Lincoln & Pearl",
+      "x": 640,
+      "y": 560,
+      "lines": ["19", "16", "17", "12"],
+      "label": {
+        "x": 640,
+        "y": 602,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "downtown-dekalb",
+      "name": "Locust & 2nd",
+      "x": 760,
+      "y": 560,
+      "lines": ["19", "16", "17", "12"],
+      "label": {
+        "x": 784,
+        "y": 592,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pleasant-10th",
+      "name": "Pleasant & 10th",
+      "x": 960,
+      "y": 560,
+      "lines": ["19", "12"],
+      "label": {
+        "x": 960,
+        "y": 530,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "elburn-metra",
+      "name": "Elburn Metra",
+      "x": 1200,
+      "y": 560,
+      "lines": ["12"],
+      "label": {
+        "x": 1200,
+        "y": 530,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lincoln-annie-glidden",
+      "name": "Lincoln & Annie Glidden",
+      "x": 360,
+      "y": 600,
+      "lines": ["2L", "16", "17"],
+      "label": {
+        "x": 338,
+        "y": 632,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "annie-glidden-malta",
+      "name": "Annie Glidden & Malta",
+      "x": 360,
+      "y": 700,
+      "lines": ["19", "16"],
+      "label": {
+        "x": 332,
+        "y": 700,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "taylor-4th",
+      "name": "Taylor & 4th",
+      "x": 760,
+      "y": 700,
+      "lines": ["16"],
+      "label": {
+        "x": 760,
+        "y": 742,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "target-distribution",
+      "name": "Target Distribution",
+      "x": 880,
+      "y": 700,
+      "lines": ["19"],
+      "label": {
+        "x": 908,
+        "y": 700,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gurler-peace",
+      "name": "Gurler & Peace",
+      "x": 960,
+      "y": 820,
+      "lines": ["19"],
+      "label": {
+        "x": 988,
+        "y": 820,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "manning-4th",
+      "name": "Manning & 4th",
+      "x": 700,
+      "y": 820,
+      "lines": ["19"],
+      "label": {
+        "x": 700,
+        "y": 790,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dresser-annie-glidden",
+      "name": "Dresser & Annie Glidden",
+      "x": 540,
+      "y": 160,
+      "lines": ["18"],
+      "label": {
+        "x": 540,
+        "y": 130,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dekalb-high-school",
+      "name": "DeKalb High School",
+      "x": 760,
+      "y": 160,
+      "lines": ["18"],
+      "label": {
+        "x": 760,
+        "y": 130,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Sycamore Road Walmart",
+      "x": 1020,
+      "y": 300,
+      "lines": ["18", "17", "21"],
+      "label": {
+        "x": 1044,
+        "y": 328,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kishwaukee-hospital",
+      "name": "Kishwaukee Hospital",
+      "x": 1020,
+      "y": 160,
+      "lines": ["18", "17", "21"],
+      "label": {
+        "x": 992,
+        "y": 160,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "northwestern-medicine",
+      "name": "Dosen & Gateway",
+      "x": 1140,
+      "y": 240,
+      "lines": ["18", "21"],
+      "label": {
+        "x": 1168,
+        "y": 240,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "menards",
+      "name": "Menards",
+      "x": 1140,
+      "y": 160,
+      "lines": ["21"],
+      "label": {
+        "x": 1168,
+        "y": 160,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sycamore-civic",
+      "name": "Civic Apartments",
+      "x": 1140,
+      "y": 60,
+      "lines": ["21"],
+      "label": {
+        "x": 1140,
+        "y": 30,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "county-jail",
+      "name": "DeKalb County Jail",
+      "x": 1260,
+      "y": 60,
+      "lines": ["21"],
+      "label": {
+        "x": 1260,
+        "y": 102,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "10": ["holmes-student-center", "regent-eco-park", "twombly-edens-gate", "ridge-normal"],
+    "2L": [
+      "holmes-student-center",
+      "dusable",
+      "stevenson",
+      "northern-view",
+      "lincoln-annie-glidden",
+      "barsema-hall"
+    ],
+    "18": [
+      "dusable",
+      "ridge-normal",
+      "dresser-annie-glidden",
+      "dekalb-high-school",
+      "walmart",
+      "northwestern-medicine",
+      "kishwaukee-hospital"
+    ],
+    "19": [
+      "dusable",
+      "ridge-normal",
+      "lincoln-pearl",
+      "downtown-dekalb",
+      "pleasant-10th",
+      "target-distribution",
+      "gurler-peace",
+      "manning-4th",
+      "annie-glidden-malta"
+    ],
+    "16": [
+      "locust-normal",
+      "lincoln-pearl",
+      "downtown-dekalb",
+      "taylor-4th",
+      "annie-glidden-malta",
+      "lincoln-annie-glidden"
+    ],
+    "17": [
+      "holmes-student-center",
+      "lincoln-annie-glidden",
+      "lincoln-pearl",
+      "downtown-dekalb",
+      "walmart",
+      "kishwaukee-hospital"
+    ],
+    "12": ["locust-normal", "lincoln-pearl", "downtown-dekalb", "pleasant-10th", "elburn-metra"],
+    "21": [
+      "county-jail",
+      "sycamore-civic",
+      "kishwaukee-hospital",
+      "walmart",
+      "northwestern-medicine",
+      "menards"
+    ]
+  },
+  "stationAliases": {
+    "id:2555326": "holmes-student-center",
+    "id:2555433": "holmes-student-center",
+    "id:2555434": "holmes-student-center",
+    "id:4212514": "holmes-student-center",
+    "id:3878779": "dusable",
+    "id:2555293": "dusable",
+    "id:2555336": "stevenson",
+    "id:2555335": "stevenson",
+    "id:2555596": "northern-view",
+    "id:2555587": "regent-eco-park",
+    "id:2555297": "twombly-edens-gate",
+    "id:2555366": "ridge-normal",
+    "id:2555364": "ridge-normal",
+    "id:2555517": "barsema-hall",
+    "id:4212515": "locust-normal",
+    "id:2555408": "lincoln-pearl",
+    "id:2555389": "lincoln-pearl",
+    "id:2555380": "downtown-dekalb",
+    "id:2555387": "downtown-dekalb",
+    "id:2574538": "pleasant-10th",
+    "id:3878776": "pleasant-10th",
+    "id:2555468": "elburn-metra",
+    "id:2555401": "lincoln-annie-glidden",
+    "id:2555392": "lincoln-annie-glidden",
+    "id:2555349": "annie-glidden-malta",
+    "id:2555308": "taylor-4th",
+    "id:2574532": "target-distribution",
+    "id:4212519": "gurler-peace",
+    "id:2752325": "manning-4th",
+    "id:2555634": "dresser-annie-glidden",
+    "id:2555477": "dekalb-high-school",
+    "id:2555478": "dekalb-high-school",
+    "id:2555636": "walmart",
+    "id:2555416": "kishwaukee-hospital",
+    "id:2555414": "kishwaukee-hospital",
+    "id:2555481": "northwestern-medicine",
+    "id:4251942": "menards",
+    "id:2555462": "sycamore-civic",
+    "id:4251940": "county-jail"
+  },
+  "badges": [
+    {
+      "line": "10",
+      "num": "10",
+      "x": 320,
+      "y": 390,
+      "color": "#411778",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2L",
+      "num": "2L",
+      "x": 150,
+      "y": 558,
+      "color": "#357D01",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "18",
+      "num": "18",
+      "x": 650,
+      "y": 128,
+      "color": "#F2B611",
+      "textColor": "#000000"
+    },
+    {
+      "line": "19",
+      "num": "19",
+      "x": 740,
+      "y": 384,
+      "color": "#F26711",
+      "textColor": "#000000"
+    },
+    {
+      "line": "16",
+      "num": "16",
+      "x": 560,
+      "y": 732,
+      "color": "#B545DE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "17",
+      "num": "17",
+      "x": 866,
+      "y": 410,
+      "color": "#2075C9",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 1080,
+      "y": 592,
+      "color": "#2D9CCC",
+      "textColor": "#000000"
+    },
+    {
+      "line": "21",
+      "num": "21",
+      "x": 1210,
+      "y": 28,
+      "color": "#0C3F9C",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1400,
+      "minY": 0,
+      "maxY": 900
+    },
+    "minZoom": 0.5,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -88.7881,
+    "refLonEast": -88.7219,
+    "refXWest": 120,
+    "refXEast": 1020,
+    "refLatNorth": 41.9622,
+    "refLatSouth": 41.8927,
+    "refYNorth": 160,
+    "refYSouth": 820
+  },
+  "stationIndex": [
+    {
+      "id": "2555349",
+      "schematicId": "annie-glidden-malta",
+      "name": "Annie Glidden & Malta",
+      "lat": 41.9194984436,
+      "lon": -88.7750778198,
+      "lines": ["16", "19"],
+      "platformIds": ["2555349"],
+      "departureRouteIds": ["11", "16", "19"]
+    },
+    {
+      "id": "2555517",
+      "schematicId": "barsema-hall",
+      "name": "Barsema Hall",
+      "lat": 41.9397694704056,
+      "lon": -88.7610176837747,
+      "lines": ["2L"],
+      "platformIds": ["2555517"],
+      "departureRouteIds": ["11", "2L", "2R"]
+    },
+    {
+      "id": "2555462",
+      "schematicId": "sycamore-civic",
+      "name": "Civic Apartments",
+      "lat": 41.9881183980536,
+      "lon": -88.6925108468198,
+      "lines": ["21"],
+      "platformIds": ["2555462"],
+      "departureRouteIds": ["21"]
+    },
+    {
+      "id": "4251940",
+      "schematicId": "county-jail",
+      "name": "DeKalb County Jail",
+      "lat": 41.98966464613076,
+      "lon": -88.68283084505975,
+      "lines": ["21"],
+      "platformIds": ["4251940"],
+      "departureRouteIds": ["21"]
+    },
+    {
+      "id": "dekalb-high-school",
+      "schematicId": "dekalb-high-school",
+      "name": "DeKalb High School",
+      "lat": 41.9524654176898,
+      "lon": -88.756299,
+      "lines": ["18"],
+      "platformIds": ["2555477", "2555478"],
+      "departureRouteIds": ["18"]
+    },
+    {
+      "id": "2555481",
+      "schematicId": "northwestern-medicine",
+      "name": "Dosen & Gateway",
+      "lat": 41.96032965693044,
+      "lon": -88.71374177149703,
+      "lines": ["18", "21"],
+      "platformIds": ["2555481"],
+      "departureRouteIds": ["18", "21"]
+    },
+    {
+      "id": "2555634",
+      "schematicId": "dresser-annie-glidden",
+      "name": "Dresser & Annie Glidden",
+      "lat": 41.9559363684979,
+      "lon": -88.7711255435934,
+      "lines": ["18"],
+      "platformIds": ["2555634"],
+      "departureRouteIds": ["18"]
+    },
+    {
+      "id": "dusable",
+      "schematicId": "dusable",
+      "name": "DuSable Hall",
+      "lat": 41.934708965172,
+      "lon": -88.7705081752851,
+      "lines": ["18", "19", "2L"],
+      "platformIds": ["2555293", "3878779"],
+      "departureRouteIds": ["18", "19", "2L", "2R"]
+    },
+    {
+      "id": "2555468",
+      "schematicId": "elburn-metra",
+      "name": "Elburn Metra",
+      "lat": 41.8905359658401,
+      "lon": -88.464325984766,
+      "lines": ["12"],
+      "platformIds": ["2555468"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "4212519",
+      "schematicId": "gurler-peace",
+      "name": "Gurler & Peace",
+      "lat": 41.89270419488457,
+      "lon": -88.72438085489631,
+      "lines": ["19"],
+      "platformIds": ["4212519"],
+      "departureRouteIds": ["19"]
+    },
+    {
+      "id": "holmes-student-center",
+      "schematicId": "holmes-student-center",
+      "name": "Holmes Student Center",
+      "lat": 41.9355397019552,
+      "lon": -88.7672056245556,
+      "lines": ["10", "17", "2L"],
+      "platformIds": ["2555326", "2555433", "2555434", "4212514"],
+      "departureRouteIds": ["10", "11", "17", "2L", "2R", "3"]
+    },
+    {
+      "id": "kishwaukee-hospital",
+      "schematicId": "kishwaukee-hospital",
+      "name": "Kishwaukee Hospital",
+      "lat": 41.962523,
+      "lon": -88.722844,
+      "lines": ["17", "18", "21"],
+      "platformIds": ["2555414", "2555416"],
+      "departureRouteIds": ["17", "18", "21"]
+    },
+    {
+      "id": "lincoln-annie-glidden",
+      "schematicId": "lincoln-annie-glidden",
+      "name": "Lincoln & Annie Glidden",
+      "lat": 41.93114603018057,
+      "lon": -88.77132361894678,
+      "lines": ["16", "17", "2L"],
+      "platformIds": ["2555392", "2555401"],
+      "departureRouteIds": ["16", "17", "2L", "2R"]
+    },
+    {
+      "id": "lincoln-pearl",
+      "schematicId": "lincoln-pearl",
+      "name": "Lincoln & Pearl",
+      "lat": 41.93098751139661,
+      "lon": -88.75789865627239,
+      "lines": ["12", "16", "17", "19"],
+      "platformIds": ["2555389", "2555408"],
+      "departureRouteIds": ["11", "12", "16", "17", "19"]
+    },
+    {
+      "id": "downtown-dekalb",
+      "schematicId": "downtown-dekalb",
+      "name": "Locust & 2nd",
+      "lat": 41.93133465124919,
+      "lon": -88.75233037961677,
+      "lines": ["12", "16", "17", "19"],
+      "platformIds": ["2555380", "2555387"],
+      "departureRouteIds": ["11", "12", "16", "17", "19"]
+    },
+    {
+      "id": "4212515",
+      "schematicId": "locust-normal",
+      "name": "Locust & Normal",
+      "lat": 41.93278023503498,
+      "lon": -88.76670874778017,
+      "lines": ["12", "16"],
+      "platformIds": ["4212515"],
+      "departureRouteIds": ["12", "16"]
+    },
+    {
+      "id": "2752325",
+      "schematicId": "manning-4th",
+      "name": "Manning & 4th",
+      "lat": 41.90442999442527,
+      "lon": -88.75337896254744,
+      "lines": ["19"],
+      "platformIds": ["2752325"],
+      "departureRouteIds": ["19"]
+    },
+    {
+      "id": "4251942",
+      "schematicId": "menards",
+      "name": "Menards",
+      "lat": 41.970629212,
+      "lon": -88.713785544,
+      "lines": ["21"],
+      "platformIds": ["4251942"],
+      "departureRouteIds": ["21"]
+    },
+    {
+      "id": "2555596",
+      "schematicId": "northern-view",
+      "name": "Northern View",
+      "lat": 41.9397773743,
+      "lon": -88.7881164551,
+      "lines": ["2L"],
+      "platformIds": ["2555596"],
+      "departureRouteIds": ["11", "2L", "2R"]
+    },
+    {
+      "id": "pleasant-10th",
+      "schematicId": "pleasant-10th",
+      "name": "Pleasant & 10th",
+      "lat": 41.9328702163891,
+      "lon": -88.7415618194656,
+      "lines": ["12", "19"],
+      "platformIds": ["2574538", "3878776"],
+      "departureRouteIds": ["12", "19"]
+    },
+    {
+      "id": "2555587",
+      "schematicId": "regent-eco-park",
+      "name": "Regent & Eco Park",
+      "lat": 41.94190625809247,
+      "lon": -88.77891247393178,
+      "lines": ["10"],
+      "platformIds": ["2555587"],
+      "departureRouteIds": ["10", "11"]
+    },
+    {
+      "id": "ridge-normal",
+      "schematicId": "ridge-normal",
+      "name": "Ridge & Normal",
+      "lat": 41.9484730792394,
+      "lon": -88.7659200003569,
+      "lines": ["10", "18", "19"],
+      "platformIds": ["2555364", "2555366"],
+      "departureRouteIds": ["10", "11", "18", "19"]
+    },
+    {
+      "id": "stevenson",
+      "schematicId": "stevenson",
+      "name": "Stevenson Towers",
+      "lat": 41.9378009106391,
+      "lon": -88.7800510592341,
+      "lines": ["2L"],
+      "platformIds": ["2555335", "2555336"],
+      "departureRouteIds": ["11", "2L", "2R"]
+    },
+    {
+      "id": "2555636",
+      "schematicId": "walmart",
+      "name": "Sycamore Road Walmart",
+      "lat": 41.949837,
+      "lon": -88.72192,
+      "lines": ["17", "18", "21"],
+      "platformIds": ["2555636"],
+      "departureRouteIds": ["17", "18", "21"]
+    },
+    {
+      "id": "2574532",
+      "schematicId": "target-distribution",
+      "name": "Target Distribution",
+      "lat": 41.912642,
+      "lon": -88.740731,
+      "lines": ["19"],
+      "platformIds": ["2574532"],
+      "departureRouteIds": ["19"]
+    },
+    {
+      "id": "2555308",
+      "schematicId": "taylor-4th",
+      "name": "Taylor & 4th",
+      "lat": 41.92194982,
+      "lon": -88.75202715,
+      "lines": ["16"],
+      "platformIds": ["2555308"],
+      "departureRouteIds": ["11", "16"]
+    },
+    {
+      "id": "2555297",
+      "schematicId": "twombly-edens-gate",
+      "name": "Twombly & Eden's Gate",
+      "lat": 41.9509811401,
+      "lon": -88.7805175781,
+      "lines": ["10"],
+      "platformIds": ["2555297"],
+      "departureRouteIds": ["10", "11"]
+    }
+  ]
+}

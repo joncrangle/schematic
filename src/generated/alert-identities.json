@@ -1020,6 +1020,14 @@
       },
       "tripBuckets": 1
     },
+    "dekalb-public-transit": {
+      "sourceHash": "0b4ce25eba5453d83e47369d9eb1a0b324b9a6d80ff9519b2ab7b07ebf71a579",
+      "generation": "51183af999e252425a16e1b204c22bbfecc6fd47a85b467adecc4aaa07ef6091",
+      "scope": {
+        "hash": "a5df4b757534fc053388e4233a1ac2909dd963a614e01493eee39c6f9c7df7de",
+        "bytes": 3978
+      }
+    },
     "drt": {
       "sourceHash": "b912a4b60c1f745dc469833ba32fc1c885da34643ca7125d460feb82c20453ed",
       "generation": "f20e67f4731d231a98b612226879c1964f5a830b704e612a02a46ac62596b666",
