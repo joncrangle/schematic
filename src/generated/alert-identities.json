@@ -1699,6 +1699,21 @@
       },
       "tripBuckets": 2
     },
+    "maple-grove-transit": {
+      "sourceHash": "fef1826752360af2db2b7e6249028770d643d90480e298b2a55f06bd99c9a361",
+      "generation": "53e6078fefb663095f2986e2755d88edd69105581777108df7095d17664f7a63",
+      "scope": {
+        "hash": "92d37a67413e245eb9e7a3f5a1e32b6f63c70493d4cb35daf9811e5541ef26fb",
+        "bytes": 806
+      },
+      "trips": {
+        "0": {
+          "hash": "57d96f93e3e0a46e11b08b7cc04c132125c2bcbfdead879b8ba02dbdbe64e2aa",
+          "bytes": 921
+        }
+      },
+      "tripBuckets": 1
+    },
     "maui-bus": {
       "sourceHash": "3c48f1a79b65cb3a1185173a1632f11f03404c1be731c36e40a7a2c0a5cfd62a",
       "generation": "de174d007f65299400d374a4693ac19d2dcd5cd1808bd6743bc9fdd364b07fee",

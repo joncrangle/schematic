@@ -1,0 +1,1248 @@
+{
+  "viewBoxWidth": 2300,
+  "viewBoxHeight": 1300,
+  "lines": [
+    {
+      "id": "789",
+      "name": "789",
+      "color": "#00695C",
+      "points": [
+        {
+          "x": 220,
+          "y": 300
+        },
+        {
+          "x": 320,
+          "y": 200
+        },
+        {
+          "x": 1680,
+          "y": 200
+        },
+        {
+          "x": 1760,
+          "y": 280
+        },
+        {
+          "x": 1760,
+          "y": 780
+        },
+        {
+          "x": 1980,
+          "y": 780
+        },
+        {
+          "x": 1980,
+          "y": 300
+        },
+        {
+          "x": 1880,
+          "y": 200
+        },
+        {
+          "x": 320,
+          "y": 200
+        },
+        {
+          "x": 220,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "784",
+      "name": "784",
+      "color": "#00695C",
+      "points": [
+        {
+          "x": 220,
+          "y": 300
+        },
+        {
+          "x": 220,
+          "y": 540
+        },
+        {
+          "x": 300,
+          "y": 620
+        },
+        {
+          "x": 480,
+          "y": 620
+        },
+        {
+          "x": 1200,
+          "y": 620
+        },
+        {
+          "x": 1200,
+          "y": 840
+        },
+        {
+          "x": 1120,
+          "y": 920
+        },
+        {
+          "x": 590,
+          "y": 920
+        },
+        {
+          "x": 1120,
+          "y": 920
+        },
+        {
+          "x": 1200,
+          "y": 840
+        },
+        {
+          "x": 1200,
+          "y": 620
+        },
+        {
+          "x": 480,
+          "y": 620
+        },
+        {
+          "x": 300,
+          "y": 620
+        },
+        {
+          "x": 220,
+          "y": 540
+        },
+        {
+          "x": 220,
+          "y": 300
+        },
+        {
+          "x": 460,
+          "y": 300
+        },
+        {
+          "x": 580,
+          "y": 420
+        },
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 1400,
+          "y": 500
+        },
+        {
+          "x": 1400,
+          "y": 1040
+        },
+        {
+          "x": 350,
+          "y": 1040
+        }
+      ]
+    },
+    {
+      "id": "785",
+      "name": "785",
+      "color": "#00695C",
+      "points": [
+        {
+          "x": 220,
+          "y": 80
+        },
+        {
+          "x": 260,
+          "y": 120
+        },
+        {
+          "x": 260,
+          "y": 580
+        },
+        {
+          "x": 300,
+          "y": 620
+        },
+        {
+          "x": 480,
+          "y": 620
+        },
+        {
+          "x": 480,
+          "y": 1100
+        },
+        {
+          "x": 700,
+          "y": 1220
+        },
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 580,
+          "y": 420
+        },
+        {
+          "x": 490,
+          "y": 330
+        },
+        {
+          "x": 260,
+          "y": 330
+        }
+      ]
+    },
+    {
+      "id": "781",
+      "name": "781",
+      "color": "#00695C",
+      "points": [
+        {
+          "x": 220,
+          "y": 80
+        },
+        {
+          "x": 220,
+          "y": 300
+        },
+        {
+          "x": 220,
+          "y": 540
+        },
+        {
+          "x": 300,
+          "y": 620
+        },
+        {
+          "x": 480,
+          "y": 620
+        },
+        {
+          "x": 480,
+          "y": 1100
+        },
+        {
+          "x": 700,
+          "y": 1220
+        },
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 580,
+          "y": 420
+        },
+        {
+          "x": 460,
+          "y": 300
+        },
+        {
+          "x": 220,
+          "y": 300
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "parkway",
+      "name": "Parkway Station & P&R",
+      "x": 220,
+      "y": 80,
+      "lines": ["781", "785"],
+      "label": {
+        "x": 248,
+        "y": 85,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "maple-grove",
+      "name": "Maple Grove Transit Station",
+      "x": 220,
+      "y": 300,
+      "lines": ["781", "784", "789"],
+      "label": {
+        "x": 192,
+        "y": 305,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "4th-hennepin",
+      "name": "4th St N & Hennepin Ave",
+      "x": 300,
+      "y": 620,
+      "lines": ["781", "784", "785"],
+      "label": {
+        "x": 272,
+        "y": 625,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "4th-marquette",
+      "name": "4th St S & Marquette Ave",
+      "x": 480,
+      "y": 620,
+      "lines": ["781", "784", "785"],
+      "label": {
+        "x": 455,
+        "y": 658,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "marquette-6th",
+      "name": "Marquette Ave & 6th St (D)",
+      "x": 480,
+      "y": 860,
+      "lines": ["781", "785"],
+      "label": {
+        "x": 452,
+        "y": 865,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "marquette-8th",
+      "name": "Marquette Ave & 8th St (D)",
+      "x": 480,
+      "y": 980,
+      "lines": ["781", "785"],
+      "label": {
+        "x": 452,
+        "y": 985,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "marquette-10th",
+      "name": "Marquette Ave & 10th St (D)",
+      "x": 480,
+      "y": 1100,
+      "lines": ["781", "785"],
+      "label": {
+        "x": 452,
+        "y": 1105,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "16th-1st",
+      "name": "16th St & 1st Ave",
+      "x": 700,
+      "y": 1220,
+      "lines": ["781", "785"],
+      "label": {
+        "x": 672,
+        "y": 1225,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "2nd-10th",
+      "name": "2nd Ave S & 10th St (H)",
+      "x": 700,
+      "y": 1100,
+      "lines": ["781", "785"],
+      "label": {
+        "x": 672,
+        "y": 1105,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "2nd-8th",
+      "name": "2nd Ave S & 8th St (H)",
+      "x": 700,
+      "y": 980,
+      "lines": ["781", "785"],
+      "label": {
+        "x": 672,
+        "y": 985,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "2nd-6th",
+      "name": "2nd Ave S & 6th St (H)",
+      "x": 700,
+      "y": 860,
+      "lines": ["781", "785"],
+      "label": {
+        "x": 672,
+        "y": 865,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "2nd-4th",
+      "name": "2nd Ave S & 4th St (H)",
+      "x": 700,
+      "y": 740,
+      "lines": ["781", "785"],
+      "label": {
+        "x": 672,
+        "y": 745,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "3rd-marquette",
+      "name": "3rd St S & Marquette Ave",
+      "x": 700,
+      "y": 500,
+      "lines": ["781", "784", "785"],
+      "label": {
+        "x": 712,
+        "y": 538,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "3rd-hennepin",
+      "name": "3rd St S & Hennepin Ave",
+      "x": 580,
+      "y": 420,
+      "lines": ["781", "784", "785"],
+      "label": {
+        "x": 606,
+        "y": 412,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "4th-2nd",
+      "name": "4th St S & 2nd Ave",
+      "x": 880,
+      "y": 620,
+      "lines": ["784"],
+      "label": {
+        "x": 880,
+        "y": 590,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "4th-4th",
+      "name": "4th St S & 4th Ave S",
+      "x": 1040,
+      "y": 620,
+      "lines": ["784"],
+      "label": {
+        "x": 1040,
+        "y": 658,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "4th-portland",
+      "name": "4th St S & Portland Ave",
+      "x": 1200,
+      "y": 620,
+      "lines": ["784"],
+      "label": {
+        "x": 1200,
+        "y": 590,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "portland-6th",
+      "name": "Portland Ave S & 6th St",
+      "x": 1200,
+      "y": 780,
+      "lines": ["784"],
+      "label": {
+        "x": 1172,
+        "y": 785,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "7th-5th",
+      "name": "7th St S & 5th Ave S",
+      "x": 1060,
+      "y": 920,
+      "lines": ["784"],
+      "label": {
+        "x": 1060,
+        "y": 890,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "7th-3rd",
+      "name": "7th St & 3rd/4th Ave",
+      "x": 880,
+      "y": 920,
+      "lines": ["784"],
+      "label": {
+        "x": 880,
+        "y": 955,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "7th-2nd",
+      "name": "7th St S & 3rd Ave",
+      "x": 590,
+      "y": 920,
+      "lines": ["784"],
+      "label": {
+        "x": 590,
+        "y": 900,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ramp-a",
+      "name": "Ramp A / 7th St Transit Center",
+      "x": 350,
+      "y": 1040,
+      "lines": ["784"],
+      "label": {
+        "x": 322,
+        "y": 1045,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "8th-marquette",
+      "name": "8th St S & Marquette Ave",
+      "x": 590,
+      "y": 1040,
+      "lines": ["784"],
+      "label": {
+        "x": 590,
+        "y": 1072,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "8th-3rd",
+      "name": "8th St & 3rd/4th Ave",
+      "x": 880,
+      "y": 1040,
+      "lines": ["784"],
+      "label": {
+        "x": 880,
+        "y": 1075,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "8th-5th",
+      "name": "8th St S & 5th Ave S",
+      "x": 1060,
+      "y": 1040,
+      "lines": ["784"],
+      "label": {
+        "x": 1060,
+        "y": 1012,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "park-7th",
+      "name": "Park Ave & 7th St S",
+      "x": 1400,
+      "y": 1040,
+      "lines": ["784"],
+      "label": {
+        "x": 1428,
+        "y": 1045,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "park-5th",
+      "name": "Park Ave & 5th St S",
+      "x": 1400,
+      "y": 900,
+      "lines": ["784"],
+      "label": {
+        "x": 1428,
+        "y": 905,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "3rd-portland",
+      "name": "3rd St S & Portland Ave",
+      "x": 1400,
+      "y": 500,
+      "lines": ["784"],
+      "label": {
+        "x": 1428,
+        "y": 505,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "3rd-4th",
+      "name": "3rd St S & 4th Ave S",
+      "x": 980,
+      "y": 500,
+      "lines": ["784"],
+      "label": {
+        "x": 980,
+        "y": 470,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lot-37",
+      "name": "5th St SE & Lot 37",
+      "x": 1980,
+      "y": 300,
+      "lines": ["789"],
+      "label": {
+        "x": 2008,
+        "y": 305,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "oak-4th",
+      "name": "Oak St SE & 4th St SE",
+      "x": 1980,
+      "y": 420,
+      "lines": ["789"],
+      "label": {
+        "x": 2008,
+        "y": 425,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "oak-washington",
+      "name": "Oak St SE & Washington Ave",
+      "x": 1980,
+      "y": 540,
+      "lines": ["789"],
+      "label": {
+        "x": 2008,
+        "y": 545,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "coffman-outbound",
+      "name": "Coffman Union (to Maple Grove)",
+      "x": 1980,
+      "y": 660,
+      "lines": ["789"],
+      "label": {
+        "x": 2008,
+        "y": 665,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "willey",
+      "name": "Willey Hall",
+      "x": 1980,
+      "y": 780,
+      "lines": ["789"],
+      "label": {
+        "x": 2008,
+        "y": 785,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "anderson",
+      "name": "Anderson Hall",
+      "x": 1760,
+      "y": 780,
+      "lines": ["789"],
+      "label": {
+        "x": 1732,
+        "y": 785,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "coffman",
+      "name": "Coffman Union",
+      "x": 1760,
+      "y": 660,
+      "lines": ["789"],
+      "label": {
+        "x": 1732,
+        "y": 665,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "oak-university",
+      "name": "Oak St SE & University Ave",
+      "x": 1760,
+      "y": 420,
+      "lines": ["789"],
+      "label": {
+        "x": 1732,
+        "y": 425,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "781": [
+      "maple-grove",
+      "4th-hennepin",
+      "4th-marquette",
+      "marquette-6th",
+      "marquette-8th",
+      "marquette-10th"
+    ],
+    "784": [
+      "maple-grove",
+      "4th-hennepin",
+      "4th-marquette",
+      "4th-2nd",
+      "4th-4th",
+      "4th-portland",
+      "portland-6th",
+      "7th-5th",
+      "7th-3rd",
+      "7th-2nd"
+    ],
+    "785": [
+      "parkway",
+      "4th-hennepin",
+      "4th-marquette",
+      "marquette-6th",
+      "marquette-8th",
+      "marquette-10th"
+    ],
+    "789": ["maple-grove", "anderson", "coffman", "oak-university"]
+  },
+  "branchSequences": {
+    "781": [
+      [
+        "16th-1st",
+        "2nd-10th",
+        "2nd-8th",
+        "2nd-6th",
+        "2nd-4th",
+        "3rd-marquette",
+        "3rd-hennepin",
+        "maple-grove",
+        "parkway"
+      ],
+      [
+        "maple-grove",
+        "4th-hennepin",
+        "4th-marquette",
+        "marquette-6th",
+        "marquette-8th",
+        "marquette-10th",
+        "16th-1st"
+      ]
+    ],
+    "784": [
+      [
+        "ramp-a",
+        "8th-marquette",
+        "8th-3rd",
+        "8th-5th",
+        "park-7th",
+        "park-5th",
+        "3rd-portland",
+        "3rd-4th",
+        "3rd-marquette",
+        "3rd-hennepin",
+        "maple-grove"
+      ]
+    ],
+    "785": [
+      [
+        "16th-1st",
+        "2nd-10th",
+        "2nd-8th",
+        "2nd-6th",
+        "2nd-4th",
+        "3rd-marquette",
+        "3rd-hennepin",
+        "parkway"
+      ]
+    ],
+    "789": [["lot-37", "oak-4th", "oak-washington", "coffman-outbound", "willey", "maple-grove"]]
+  },
+  "stationAliases": {
+    "code:53537": "parkway",
+    "code:51442": "maple-grove",
+    "code:17859": "4th-hennepin",
+    "code:17861": "4th-marquette",
+    "code:53303": "marquette-6th",
+    "code:53304": "marquette-8th",
+    "code:53305": "marquette-10th",
+    "code:53218": "16th-1st",
+    "code:53319": "2nd-10th",
+    "code:53320": "2nd-8th",
+    "code:53321": "2nd-6th",
+    "code:53322": "2nd-4th",
+    "code:52832": "3rd-marquette",
+    "code:17959": "3rd-hennepin",
+    "code:44062": "4th-2nd",
+    "code:17863": "4th-4th",
+    "code:17864": "4th-portland",
+    "code:49407": "portland-6th",
+    "code:17899": "7th-5th",
+    "code:17900": "7th-3rd",
+    "code:17901": "7th-2nd",
+    "code:17905": "ramp-a",
+    "code:17908": "8th-marquette",
+    "code:17910": "8th-3rd",
+    "code:17911": "8th-5th",
+    "code:57206": "park-7th",
+    "code:49542": "park-5th",
+    "code:57207": "3rd-portland",
+    "code:41383": "3rd-4th",
+    "code:16153": "lot-37",
+    "code:49884": "oak-4th",
+    "code:41248": "oak-washington",
+    "code:13207": "coffman-outbound",
+    "code:13211": "willey",
+    "code:13223": "anderson",
+    "code:13209": "coffman",
+    "code:41243": "oak-university"
+  },
+  "badges": [
+    {
+      "line": "781",
+      "num": "781",
+      "x": 700,
+      "y": 1160,
+      "color": "#00695C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "784",
+      "num": "784",
+      "x": 1300,
+      "y": 500,
+      "color": "#00695C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "785",
+      "num": "785",
+      "x": 260,
+      "y": 190,
+      "color": "#00695C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "789",
+      "num": "789",
+      "x": 1000,
+      "y": 200,
+      "color": "#00695C",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 2260,
+      "minY": 20,
+      "maxY": 1280
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -93.277805,
+    "refLonEast": -93.226535,
+    "refXWest": 300,
+    "refXEast": 1980,
+    "refLatNorth": 44.981216,
+    "refLatSouth": 44.967059,
+    "refYNorth": 420,
+    "refYSouth": 1220
+  },
+  "stationIndex": [
+    {
+      "id": "53218",
+      "schematicId": "16th-1st",
+      "name": "16th St & 1st Ave",
+      "lat": 44.967059,
+      "lon": -93.274239,
+      "lines": ["781", "785"],
+      "platformIds": ["53218"],
+      "departureRouteIds": ["781", "785"]
+    },
+    {
+      "id": "53319",
+      "schematicId": "2nd-10th",
+      "name": "2nd Ave S & 10th St (H)",
+      "lat": 44.972629,
+      "lon": -93.271973,
+      "lines": ["781", "785"],
+      "platformIds": ["53319"],
+      "departureRouteIds": ["781", "785"]
+    },
+    {
+      "id": "53322",
+      "schematicId": "2nd-4th",
+      "name": "2nd Ave S & 4th St (H)",
+      "lat": 44.97849,
+      "lon": -93.267026,
+      "lines": ["781", "785"],
+      "platformIds": ["53322"],
+      "departureRouteIds": ["781", "785"]
+    },
+    {
+      "id": "53321",
+      "schematicId": "2nd-6th",
+      "name": "2nd Ave S & 6th St (H)",
+      "lat": 44.976558,
+      "lon": -93.268727,
+      "lines": ["781", "785"],
+      "platformIds": ["53321"],
+      "departureRouteIds": ["781", "785"]
+    },
+    {
+      "id": "53320",
+      "schematicId": "2nd-8th",
+      "name": "2nd Ave S & 8th St (H)",
+      "lat": 44.974603,
+      "lon": -93.270378,
+      "lines": ["781", "785"],
+      "platformIds": ["53320"],
+      "departureRouteIds": ["781", "785"]
+    },
+    {
+      "id": "41383",
+      "schematicId": "3rd-4th",
+      "name": "3rd St S & 4th Ave S",
+      "lat": 44.978398,
+      "lon": -93.263297,
+      "lines": ["784"],
+      "platformIds": ["41383"],
+      "departureRouteIds": ["784"]
+    },
+    {
+      "id": "17959",
+      "schematicId": "3rd-hennepin",
+      "name": "3rd St S & Hennepin Ave",
+      "lat": 44.981216,
+      "lon": -93.269893,
+      "lines": ["781", "784", "785"],
+      "platformIds": ["17959"],
+      "departureRouteIds": ["781", "784", "785"]
+    },
+    {
+      "id": "52832",
+      "schematicId": "3rd-marquette",
+      "name": "3rd St S & Marquette Ave",
+      "lat": 44.980106,
+      "lon": -93.267224,
+      "lines": ["781", "784", "785"],
+      "platformIds": ["52832"],
+      "departureRouteIds": ["781", "784", "785"]
+    },
+    {
+      "id": "57207",
+      "schematicId": "3rd-portland",
+      "name": "3rd St S & Portland Ave",
+      "lat": 44.977273,
+      "lon": -93.26068,
+      "lines": ["784"],
+      "platformIds": ["57207"],
+      "departureRouteIds": ["784"]
+    },
+    {
+      "id": "17859",
+      "schematicId": "4th-hennepin",
+      "name": "4th St N & Hennepin Ave",
+      "lat": 44.980492,
+      "lon": -93.271627,
+      "lines": ["781", "784", "785"],
+      "platformIds": ["17859"],
+      "departureRouteIds": ["781", "784", "785"]
+    },
+    {
+      "id": "44062",
+      "schematicId": "4th-2nd",
+      "name": "4th St S & 2nd Ave",
+      "lat": 44.978335,
+      "lon": -93.266594,
+      "lines": ["784"],
+      "platformIds": ["44062"],
+      "departureRouteIds": ["784"]
+    },
+    {
+      "id": "17863",
+      "schematicId": "4th-4th",
+      "name": "4th St S & 4th Ave S",
+      "lat": 44.977262,
+      "lon": -93.264014,
+      "lines": ["784"],
+      "platformIds": ["17863"],
+      "departureRouteIds": ["784"]
+    },
+    {
+      "id": "17861",
+      "schematicId": "4th-marquette",
+      "name": "4th St S & Marquette Ave",
+      "lat": 44.979258,
+      "lon": -93.268715,
+      "lines": ["781", "784", "785"],
+      "platformIds": ["17861"],
+      "departureRouteIds": ["781", "784", "785"]
+    },
+    {
+      "id": "17864",
+      "schematicId": "4th-portland",
+      "name": "4th St S & Portland Ave",
+      "lat": 44.976388,
+      "lon": -93.261929,
+      "lines": ["784"],
+      "platformIds": ["17864"],
+      "departureRouteIds": ["784"]
+    },
+    {
+      "id": "16153",
+      "schematicId": "lot-37",
+      "name": "5th St SE & Lot 37",
+      "lat": 44.979251,
+      "lon": -93.229626,
+      "lines": ["789"],
+      "platformIds": ["16153"],
+      "departureRouteIds": ["789"]
+    },
+    {
+      "id": "17900",
+      "schematicId": "7th-3rd",
+      "name": "7th St & 3rd/4th Ave",
+      "lat": 44.974976,
+      "lon": -93.2675,
+      "lines": ["784"],
+      "platformIds": ["17900"],
+      "departureRouteIds": ["784"]
+    },
+    {
+      "id": "17901",
+      "schematicId": "7th-2nd",
+      "name": "7th St S & 3rd Ave",
+      "lat": 44.975642,
+      "lon": -93.269091,
+      "lines": ["784"],
+      "platformIds": ["17901"],
+      "departureRouteIds": ["784"]
+    },
+    {
+      "id": "17899",
+      "schematicId": "7th-5th",
+      "name": "7th St S & 5th Ave S",
+      "lat": 44.973989,
+      "lon": -93.265298,
+      "lines": ["784"],
+      "platformIds": ["17899"],
+      "departureRouteIds": ["784"]
+    },
+    {
+      "id": "17910",
+      "schematicId": "8th-3rd",
+      "name": "8th St & 3rd/4th Ave",
+      "lat": 44.973814,
+      "lon": -93.268283,
+      "lines": ["784"],
+      "platformIds": ["17910"],
+      "departureRouteIds": ["784"]
+    },
+    {
+      "id": "17911",
+      "schematicId": "8th-5th",
+      "name": "8th St S & 5th Ave S",
+      "lat": 44.973111,
+      "lon": -93.266523,
+      "lines": ["784"],
+      "platformIds": ["17911"],
+      "departureRouteIds": ["784"]
+    },
+    {
+      "id": "17908",
+      "schematicId": "8th-marquette",
+      "name": "8th St S & Marquette Ave",
+      "lat": 44.97499,
+      "lon": -93.271085,
+      "lines": ["784"],
+      "platformIds": ["17908"],
+      "departureRouteIds": ["784"]
+    },
+    {
+      "id": "13223",
+      "schematicId": "anderson",
+      "name": "Anderson Hall",
+      "lat": 44.972421,
+      "lon": -93.242843,
+      "lines": ["789"],
+      "platformIds": ["13223"],
+      "departureRouteIds": ["789"]
+    },
+    {
+      "id": "13209",
+      "schematicId": "coffman",
+      "name": "Coffman Union",
+      "lat": 44.973532,
+      "lon": -93.235085,
+      "lines": ["789"],
+      "platformIds": ["13209"],
+      "departureRouteIds": ["789"]
+    },
+    {
+      "id": "13207",
+      "schematicId": "coffman-outbound",
+      "name": "Coffman Union (to Maple Grove)",
+      "lat": 44.973746,
+      "lon": -93.235586,
+      "lines": ["789"],
+      "platformIds": ["13207"],
+      "departureRouteIds": ["789"]
+    },
+    {
+      "id": "51442",
+      "schematicId": "maple-grove",
+      "name": "Maple Grove Transit Station",
+      "lat": 45.091409,
+      "lon": -93.436758,
+      "lines": ["781", "784", "789"],
+      "platformIds": ["51442"],
+      "departureRouteIds": ["781", "784", "789"]
+    },
+    {
+      "id": "53305",
+      "schematicId": "marquette-10th",
+      "name": "Marquette Ave & 10th St (D)",
+      "lat": 44.973577,
+      "lon": -93.273311,
+      "lines": ["781", "785"],
+      "platformIds": ["53305"],
+      "departureRouteIds": ["781", "785"]
+    },
+    {
+      "id": "53303",
+      "schematicId": "marquette-6th",
+      "name": "Marquette Ave & 6th St (D)",
+      "lat": 44.977433,
+      "lon": -93.270051,
+      "lines": ["781", "785"],
+      "platformIds": ["53303"],
+      "departureRouteIds": ["781", "785"]
+    },
+    {
+      "id": "53304",
+      "schematicId": "marquette-8th",
+      "name": "Marquette Ave & 8th St (D)",
+      "lat": 44.975498,
+      "lon": -93.271686,
+      "lines": ["781", "785"],
+      "platformIds": ["53304"],
+      "departureRouteIds": ["781", "785"]
+    },
+    {
+      "id": "49884",
+      "schematicId": "oak-4th",
+      "name": "Oak St SE & 4th St SE",
+      "lat": 44.977326,
+      "lon": -93.226995,
+      "lines": ["789"],
+      "platformIds": ["49884"],
+      "departureRouteIds": ["789"]
+    },
+    {
+      "id": "41243",
+      "schematicId": "oak-university",
+      "name": "Oak St SE & University Ave",
+      "lat": 44.97535,
+      "lon": -93.226535,
+      "lines": ["789"],
+      "platformIds": ["41243"],
+      "departureRouteIds": ["789"]
+    },
+    {
+      "id": "41248",
+      "schematicId": "oak-washington",
+      "name": "Oak St SE & Washington Ave",
+      "lat": 44.973889,
+      "lon": -93.227228,
+      "lines": ["789"],
+      "platformIds": ["41248"],
+      "departureRouteIds": ["789"]
+    },
+    {
+      "id": "49542",
+      "schematicId": "park-5th",
+      "name": "Park Ave & 5th St S",
+      "lat": 44.974626,
+      "lon": -93.261109,
+      "lines": ["784"],
+      "platformIds": ["49542"],
+      "departureRouteIds": ["784"]
+    },
+    {
+      "id": "57206",
+      "schematicId": "park-7th",
+      "name": "Park Ave & 7th St S",
+      "lat": 44.972757,
+      "lon": -93.262738,
+      "lines": ["784"],
+      "platformIds": ["57206"],
+      "departureRouteIds": ["784"]
+    },
+    {
+      "id": "53537",
+      "schematicId": "parkway",
+      "name": "Parkway Station & P&R",
+      "lat": 45.13244,
+      "lon": -93.476007,
+      "lines": ["781", "785"],
+      "platformIds": ["53537"],
+      "departureRouteIds": ["781", "785"]
+    },
+    {
+      "id": "49407",
+      "schematicId": "portland-6th",
+      "name": "Portland Ave S & 6th St",
+      "lat": 44.974555,
+      "lon": -93.263243,
+      "lines": ["784"],
+      "platformIds": ["49407"],
+      "departureRouteIds": ["784"]
+    },
+    {
+      "id": "17905",
+      "schematicId": "ramp-a",
+      "name": "Ramp A / 7th St Transit Center",
+      "lat": 44.97807,
+      "lon": -93.277804,
+      "lines": ["784"],
+      "platformIds": ["17905"],
+      "departureRouteIds": ["784"]
+    },
+    {
+      "id": "13211",
+      "schematicId": "willey",
+      "name": "Willey Hall",
+      "lat": 44.972534,
+      "lon": -93.243642,
+      "lines": ["789"],
+      "platformIds": ["13211"],
+      "departureRouteIds": ["789"]
+    }
+  ]
+}
