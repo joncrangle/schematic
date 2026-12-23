@@ -1184,7 +1184,9 @@ export const StationDeparturesResponseMappingSchema = Schema.Struct({
   ),
   routeAliases: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
   directionAliases: Schema.optional(Schema.Record(NonBlankStringSchema, Schema.Literals([0, 1]))),
-  timeFormat: Schema.optional(Schema.Literals(["countdown-seconds", "local-time"])),
+  timeFormat: Schema.optional(Schema.Literals(["countdown-seconds", "local-time", "clock-12h"])),
+  /** The calendar day of a `clock-12h` time, as `yyyy-MM-dd` with or without a midnight clock. */
+  dateField: Schema.optional(NonBlankStringSchema),
   updatedAtField: Schema.optional(NonBlankStringSchema),
   maxAgeSeconds: Schema.optional(PositiveFiniteNumberSchema),
   realtimeOnly: Schema.optional(Schema.Boolean),
@@ -1216,6 +1218,17 @@ const stationDeparturesFeedSchema = Schema.Struct({
   ...unsupportedAcceptField,
   kind: Schema.Literal("station_departures"),
   headers: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
+  /**
+   * The short-lived token that the operator's public page gives every anonymous visitor: a JSON
+   * document on the feed's own origin, the field that holds it and the header that carries it.
+   */
+  pageToken: Schema.optional(
+    Schema.Struct({
+      url: HttpUrlSchema,
+      field: NonBlankStringSchema,
+      headerName: NonBlankStringSchema,
+    }),
+  ),
   method: Schema.optional(Schema.Union([Schema.Literal("GET"), Schema.Literal("POST")])),
   bodyTemplate: Schema.optional(Schema.Record(NonBlankStringSchema, Schema.String)),
   dateTimezone: Schema.optional(TimeZoneSchema),
@@ -1232,6 +1245,15 @@ const stationDeparturesFeedSchema = Schema.Struct({
     }
     if (feed.requestsPerMinute && !feed.pollIntervalSeconds)
       return { path: ["requestsPerMinute"], issue: "requires pollIntervalSeconds" };
+    if (feed.pageToken && new URL(feed.pageToken.url).origin !== new URL(feed.url).origin)
+      return { path: ["pageToken", "url"], issue: "must share the feed's origin" };
+    if (feed.pageToken && !feed.responseMapping)
+      return { path: ["pageToken"], issue: "requires responseMapping" };
+    const { timeFormat, timeZone, dateField } = feed.responseMapping ?? {};
+    if ((timeFormat === "clock-12h") !== (dateField !== undefined))
+      return { path: ["responseMapping", "dateField"], issue: "is for clock-12h times only" };
+    if (timeFormat === "clock-12h" && !timeZone)
+      return { path: ["responseMapping", "timeZone"], issue: "is required by clock-12h times" };
     if (feed.bodyTemplate && feed.method !== "POST") {
       return { path: ["bodyTemplate"], issue: "requires POST" };
     }
