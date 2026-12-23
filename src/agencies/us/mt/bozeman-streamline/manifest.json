@@ -1,0 +1,213 @@
+{
+  "id": "bozeman-streamline",
+  "name": "Streamline",
+  "shortName": "Streamline",
+  "serviceArea": "Bozeman and Belgrade, Montana",
+  "brandColor": "#274BAC",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "mt"
+  },
+  "bounds": [
+    {
+      "minLat": 45.66,
+      "maxLat": 45.79,
+      "minLon": -111.19,
+      "maxLon": -111.0
+    },
+    {
+      "minLat": 45.81,
+      "maxLat": 45.825,
+      "minLon": -110.905,
+      "maxLon": -110.888
+    }
+  ],
+  "focus": {
+    "lat": 45.6802,
+    "lon": -111.036
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Transfer Station",
+      "lat": 45.6802,
+      "lon": -111.036
+    },
+    {
+      "name": "MSU Strand Union",
+      "lat": 45.666,
+      "lon": -111.048
+    }
+  ],
+  "routeShortNames": {
+    "6856": "Shuttle",
+    "6853": "Goldline",
+    "6969": "Bridger Bowl"
+  },
+  "popularSurfaceRoutes": ["6850", "6852", "6853", "6854", "6855", "6856", "6969"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "HRDC District IX / Streamline Transit, data via GMV Syncromatics",
+    "url": "https://streamlinebus.com/",
+    "license": "Feeds offered through the operator's data portal. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Streamline GTFS (Syncromatics)",
+        "url": "https://ridestreamline.com/gtfs",
+        "cacheFileName": "bozeman-streamline-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#274BAC",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://ridestreamline.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://ridestreamline.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://ridestreamline.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://streamlinebus.com/rider-info/detours-delays/",
+      "format": "html",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "pollIntervalSeconds": 900,
+      "noticeBlocks": {
+        "block": ".elementor-widget-text-editor > div",
+        "sections": {
+          "heading": ["h3"]
+        }
+      }
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://streamlinebus.com/rider-info/",
+      "format": "html",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "pollIntervalSeconds": 900,
+      "noticeBlocks": {
+        "block": "[id^=\"elementor-tab-content-2144\"]"
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Denver",
+    "lineIds": ["Blue", "Purple", "Gold", "Brown", "Pink", "Shuttle"],
+    "routeLineMap": {
+      "6850": "Blue",
+      "6852": "Purple",
+      "6853": "Gold",
+      "6854": "Brown",
+      "6855": "Pink",
+      "6856": "Shuttle"
+    },
+    "rules": [
+      {
+        "priority": 710,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": ["\\bnot provided on the following holidays\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 700,
+        "match": {
+          "textPatterns": ["\\bhalf[- ]hour service\\b(?!.*\\ball (bus )?service\\b)"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus )?service\\b",
+            "\\bwill not (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|moved|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
