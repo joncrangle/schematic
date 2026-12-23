@@ -1,0 +1,568 @@
+{
+  "viewBoxWidth": 1100,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Fairhaven–Downtown",
+      "color": "#E5BFA1",
+      "points": [
+        {
+          "x": 500,
+          "y": 380
+        },
+        {
+          "x": 340,
+          "y": 380
+        },
+        {
+          "x": 220,
+          "y": 500
+        },
+        {
+          "x": 220,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Airport/Cordata–Downtown",
+      "color": "#D7DF23",
+      "points": [
+        {
+          "x": 500,
+          "y": 380
+        },
+        {
+          "x": 440,
+          "y": 320
+        },
+        {
+          "x": 320,
+          "y": 320
+        },
+        {
+          "x": 260,
+          "y": 260
+        },
+        {
+          "x": 260,
+          "y": 180
+        },
+        {
+          "x": 320,
+          "y": 120
+        },
+        {
+          "x": 500,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Samish/Fairhaven",
+      "color": "#0000FF",
+      "points": [
+        {
+          "x": 500,
+          "y": 380
+        },
+        {
+          "x": 560,
+          "y": 440
+        },
+        {
+          "x": 560,
+          "y": 660
+        },
+        {
+          "x": 520,
+          "y": 700
+        },
+        {
+          "x": 260,
+          "y": 700
+        },
+        {
+          "x": 220,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Samish/WWU",
+      "color": "#0000FF",
+      "points": [
+        {
+          "x": 500,
+          "y": 380
+        },
+        {
+          "x": 560,
+          "y": 440
+        },
+        {
+          "x": 560,
+          "y": 520
+        },
+        {
+          "x": 520,
+          "y": 560
+        },
+        {
+          "x": 450,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Fairhaven via WWU",
+      "color": "#009FC3",
+      "points": [
+        {
+          "x": 500,
+          "y": 380
+        },
+        {
+          "x": 450,
+          "y": 430
+        },
+        {
+          "x": 450,
+          "y": 600
+        },
+        {
+          "x": 390,
+          "y": 660
+        },
+        {
+          "x": 220,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "Cordata/WCC",
+      "color": "#F58220",
+      "points": [
+        {
+          "x": 500,
+          "y": 380
+        },
+        {
+          "x": 500,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "190",
+      "name": "Lincoln St",
+      "color": "#0095DA",
+      "points": [
+        {
+          "x": 500,
+          "y": 380
+        },
+        {
+          "x": 500,
+          "y": 510
+        },
+        {
+          "x": 450,
+          "y": 560
+        },
+        {
+          "x": 660,
+          "y": 560
+        },
+        {
+          "x": 740,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "80X",
+      "name": "Mount Vernon–Bellingham",
+      "color": "#B86964",
+      "points": [
+        {
+          "x": 500,
+          "y": 380
+        },
+        {
+          "x": 580,
+          "y": 380
+        },
+        {
+          "x": 660,
+          "y": 460
+        },
+        {
+          "x": 660,
+          "y": 820
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "bellingham-station",
+      "name": "Bellingham Station",
+      "x": 500,
+      "y": 380,
+      "lines": ["1", "3", "5", "7", "14", "15", "190", "80X"],
+      "label": {
+        "x": 522,
+        "y": 352,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fairhaven",
+      "name": "Fairhaven Transportation Center",
+      "x": 220,
+      "y": 660,
+      "lines": ["1", "5", "14"],
+      "label": {
+        "x": 198,
+        "y": 665,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "airport",
+      "name": "Bellingham Airport",
+      "x": 260,
+      "y": 180,
+      "lines": ["3"],
+      "label": {
+        "x": 238,
+        "y": 185,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cordata-station",
+      "name": "Cordata Station",
+      "x": 500,
+      "y": 120,
+      "lines": ["3", "15"],
+      "label": {
+        "x": 522,
+        "y": 125,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bellis-fair",
+      "name": "Bellis Fair Mall",
+      "x": 500,
+      "y": 200,
+      "lines": ["15"],
+      "label": {
+        "x": 522,
+        "y": 205,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wwu-rec-center",
+      "name": "WWU Rec Center",
+      "x": 450,
+      "y": 560,
+      "lines": ["7", "14", "190"],
+      "label": {
+        "x": 428,
+        "y": 550,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lincoln-creek",
+      "name": "Lincoln Creek Park & Ride",
+      "x": 660,
+      "y": 560,
+      "lines": ["190", "80X"],
+      "label": {
+        "x": 682,
+        "y": 590,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lincoln-lakeway",
+      "name": "Lincoln St at Lakeway Dr",
+      "x": 740,
+      "y": 480,
+      "lines": ["190"],
+      "label": {
+        "x": 762,
+        "y": 485,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "skagit-station",
+      "name": "Skagit Station",
+      "x": 660,
+      "y": 820,
+      "lines": ["80X"],
+      "label": {
+        "x": 682,
+        "y": 825,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["bellingham-station", "fairhaven"],
+    "3": ["bellingham-station", "airport", "cordata-station"],
+    "5": ["bellingham-station", "fairhaven"],
+    "7": ["bellingham-station", "wwu-rec-center"],
+    "14": ["bellingham-station", "wwu-rec-center", "fairhaven"],
+    "15": ["bellingham-station", "bellis-fair", "cordata-station"],
+    "190": ["bellingham-station", "wwu-rec-center", "lincoln-creek", "lincoln-lakeway"],
+    "80X": ["bellingham-station", "lincoln-creek", "skagit-station"]
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 250,
+      "y": 440,
+      "color": "#E5BFA1",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 228,
+      "y": 250,
+      "color": "#D7DF23",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 390,
+      "y": 732,
+      "color": "#0000FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 592,
+      "y": 500,
+      "color": "#0000FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 320,
+      "y": 628,
+      "color": "#009FC3",
+      "textColor": "#000000"
+    },
+    {
+      "line": "15",
+      "num": "15",
+      "x": 468,
+      "y": 260,
+      "color": "#F58220",
+      "textColor": "#000000"
+    },
+    {
+      "line": "190",
+      "num": "190",
+      "x": 610,
+      "y": 592,
+      "color": "#0095DA",
+      "textColor": "#000000"
+    },
+    {
+      "line": "80X",
+      "num": "80X",
+      "x": 692,
+      "y": 700,
+      "color": "#B86964",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1100,
+      "minY": 40,
+      "maxY": 880
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.522,
+    "refLonEast": -122.462,
+    "refXWest": 260,
+    "refXEast": 740,
+    "refLatNorth": 48.793,
+    "refLatSouth": 48.72,
+    "refYNorth": 120,
+    "refYSouth": 660
+  },
+  "stationAliases": {
+    "id:1": "bellingham-station",
+    "id:92": "fairhaven",
+    "id:741": "airport",
+    "id:796": "cordata-station",
+    "id:868": "bellis-fair",
+    "id:869": "bellis-fair",
+    "id:86": "wwu-rec-center",
+    "id:88": "wwu-rec-center",
+    "id:81": "lincoln-creek",
+    "id:45": "lincoln-lakeway",
+    "id:46": "lincoln-lakeway",
+    "id:83": "skagit-station"
+  },
+  "stationIndex": [
+    {
+      "id": "airport",
+      "schematicId": "airport",
+      "name": "Bellingham Airport",
+      "lat": 48.786109,
+      "lon": -122.521842,
+      "lines": ["3"],
+      "platformIds": ["741", "999"],
+      "departureRouteIds": ["3", "50"]
+    },
+    {
+      "id": "1",
+      "schematicId": "bellingham-station",
+      "name": "Bellingham Station",
+      "lat": 48.75039,
+      "lon": -122.475612,
+      "lines": ["1", "14", "15", "190", "3", "5", "7", "80X"],
+      "platformIds": ["1"],
+      "departureRouteIds": [
+        "1",
+        "10",
+        "14",
+        "15",
+        "190",
+        "190S",
+        "232",
+        "3",
+        "331",
+        "47",
+        "49",
+        "5",
+        "512",
+        "525",
+        "533",
+        "540",
+        "6",
+        "7",
+        "72X",
+        "75",
+        "80X",
+        "9"
+      ]
+    },
+    {
+      "id": "bellis-fair",
+      "schematicId": "bellis-fair",
+      "name": "Bellis Fair Mall",
+      "lat": 48.787738,
+      "lon": -122.488511,
+      "lines": ["15"],
+      "platformIds": ["868", "869"],
+      "departureRouteIds": ["15", "331"]
+    },
+    {
+      "id": "796",
+      "schematicId": "cordata-station",
+      "name": "Cordata Station",
+      "lat": 48.792916,
+      "lon": -122.491074,
+      "lines": ["15", "3"],
+      "platformIds": ["796"],
+      "departureRouteIds": [
+        "15",
+        "18",
+        "232",
+        "24",
+        "26",
+        "27",
+        "29",
+        "3",
+        "331",
+        "45",
+        "48",
+        "50",
+        "71X"
+      ]
+    },
+    {
+      "id": "92",
+      "schematicId": "fairhaven",
+      "name": "Fairhaven Transportation Center",
+      "lat": 48.720356,
+      "lon": -122.51069,
+      "lines": ["1", "14", "5"],
+      "platformIds": ["92"],
+      "departureRouteIds": ["1", "14", "5"]
+    },
+    {
+      "id": "81",
+      "schematicId": "lincoln-creek",
+      "name": "Lincoln Creek Park & Ride",
+      "lat": 48.734558,
+      "lon": -122.46602,
+      "lines": ["190", "80X"],
+      "platformIds": ["81"],
+      "departureRouteIds": ["190", "190S", "533", "80X"]
+    },
+    {
+      "id": "lincoln-lakeway",
+      "schematicId": "lincoln-lakeway",
+      "name": "Lincoln St at Lakeway Dr",
+      "lat": 48.743614,
+      "lon": -122.46244,
+      "lines": ["190"],
+      "platformIds": ["45", "46"],
+      "departureRouteIds": ["190", "190S", "533"]
+    },
+    {
+      "id": "83",
+      "schematicId": "skagit-station",
+      "name": "Skagit Station",
+      "lat": 48.418167,
+      "lon": -122.33413,
+      "lines": ["80X"],
+      "platformIds": ["83"],
+      "departureRouteIds": ["80X"]
+    },
+    {
+      "id": "wwu-rec-center",
+      "schematicId": "wwu-rec-center",
+      "name": "WWU Rec Center",
+      "lat": 48.730423,
+      "lon": -122.489106,
+      "lines": ["14", "190", "7"],
+      "platformIds": ["86", "88"],
+      "departureRouteIds": ["14", "14S", "190", "190S", "7", "97", "98"]
+    }
+  ]
+}
