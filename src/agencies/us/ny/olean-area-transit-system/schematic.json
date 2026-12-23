@@ -1,0 +1,828 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "CITY",
+      "name": "City Loop",
+      "color": "#1F77B4",
+      "points": [
+        {
+          "x": 1060,
+          "y": 440
+        },
+        {
+          "x": 1180,
+          "y": 560
+        },
+        {
+          "x": 1200,
+          "y": 560
+        },
+        {
+          "x": 1320,
+          "y": 440
+        },
+        {
+          "x": 1320,
+          "y": 320
+        },
+        {
+          "x": 1240,
+          "y": 240
+        },
+        {
+          "x": 1200,
+          "y": 280
+        },
+        {
+          "x": 1200,
+          "y": 360
+        },
+        {
+          "x": 1120,
+          "y": 360
+        },
+        {
+          "x": 1060,
+          "y": 300
+        },
+        {
+          "x": 1060,
+          "y": 280
+        },
+        {
+          "x": 940,
+          "y": 280
+        },
+        {
+          "x": 880,
+          "y": 340
+        },
+        {
+          "x": 880,
+          "y": 440
+        },
+        {
+          "x": 1060,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "SAL",
+      "name": "Olean-Salamanca",
+      "color": "#9E9E9E",
+      "points": [
+        {
+          "x": 1240,
+          "y": 240
+        },
+        {
+          "x": 1200,
+          "y": 280
+        },
+        {
+          "x": 1200,
+          "y": 360
+        },
+        {
+          "x": 1240,
+          "y": 360
+        },
+        {
+          "x": 1320,
+          "y": 440
+        },
+        {
+          "x": 1200,
+          "y": 560
+        },
+        {
+          "x": 1060,
+          "y": 420
+        },
+        {
+          "x": 1060,
+          "y": 280
+        },
+        {
+          "x": 940,
+          "y": 280
+        },
+        {
+          "x": 880,
+          "y": 340
+        },
+        {
+          "x": 880,
+          "y": 440
+        },
+        {
+          "x": 800,
+          "y": 360
+        },
+        {
+          "x": 600,
+          "y": 360
+        },
+        {
+          "x": 520,
+          "y": 440
+        },
+        {
+          "x": 400,
+          "y": 440
+        },
+        {
+          "x": 280,
+          "y": 440
+        },
+        {
+          "x": 180,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "SAT",
+      "name": "Olean-Salamanca Sat",
+      "color": "#BCBD22",
+      "points": [
+        {
+          "x": 1240,
+          "y": 240
+        },
+        {
+          "x": 1200,
+          "y": 280
+        },
+        {
+          "x": 1200,
+          "y": 360
+        },
+        {
+          "x": 1240,
+          "y": 360
+        },
+        {
+          "x": 1320,
+          "y": 440
+        },
+        {
+          "x": 1200,
+          "y": 560
+        },
+        {
+          "x": 1060,
+          "y": 420
+        },
+        {
+          "x": 1060,
+          "y": 280
+        },
+        {
+          "x": 940,
+          "y": 280
+        },
+        {
+          "x": 880,
+          "y": 340
+        },
+        {
+          "x": 880,
+          "y": 440
+        },
+        {
+          "x": 800,
+          "y": 360
+        },
+        {
+          "x": 600,
+          "y": 360
+        },
+        {
+          "x": 520,
+          "y": 440
+        },
+        {
+          "x": 400,
+          "y": 440
+        },
+        {
+          "x": 280,
+          "y": 440
+        },
+        {
+          "x": 180,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "NITE",
+      "name": "SBU Late Night",
+      "color": "#756BB1",
+      "points": [
+        {
+          "x": 880,
+          "y": 700
+        },
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 720,
+          "y": 620
+        },
+        {
+          "x": 720,
+          "y": 440
+        },
+        {
+          "x": 800,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "SBU",
+      "name": "SBU Shuttle",
+      "color": "#756BB1",
+      "points": [
+        {
+          "x": 720,
+          "y": 620
+        },
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 880,
+          "y": 700
+        },
+        {
+          "x": 940,
+          "y": 640
+        },
+        {
+          "x": 940,
+          "y": 500
+        },
+        {
+          "x": 880,
+          "y": 440
+        },
+        {
+          "x": 800,
+          "y": 360
+        },
+        {
+          "x": 720,
+          "y": 440
+        },
+        {
+          "x": 720,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "SBUS",
+      "name": "SBU Shuttle Sat",
+      "color": "#756BB1",
+      "points": [
+        {
+          "x": 720,
+          "y": 620
+        },
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 880,
+          "y": 700
+        },
+        {
+          "x": 940,
+          "y": 640
+        },
+        {
+          "x": 940,
+          "y": 500
+        },
+        {
+          "x": 880,
+          "y": 440
+        },
+        {
+          "x": 800,
+          "y": 360
+        },
+        {
+          "x": 720,
+          "y": 440
+        },
+        {
+          "x": 720,
+          "y": 620
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "ogh-omg",
+      "name": "Olean General Hospital / OMG",
+      "x": 1240,
+      "y": 240,
+      "lines": ["CITY", "SAL", "SAT"],
+      "label": {
+        "x": 1240,
+        "y": 210,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "olean-center-mall",
+      "name": "Olean Center Mall",
+      "x": 1200,
+      "y": 360,
+      "lines": ["CITY", "SAL", "SAT"],
+      "label": {
+        "x": 1200,
+        "y": 400,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "aspen-towers",
+      "name": "Aspen Towers",
+      "x": 1320,
+      "y": 440,
+      "lines": ["CITY", "SAL", "SAT"],
+      "label": {
+        "x": 1332,
+        "y": 476,
+        "anchor": "start"
+      },
+      "terminal": false
+    },
+    {
+      "id": "s-union-greene",
+      "name": "S Union & Greene",
+      "x": 1200,
+      "y": 560,
+      "lines": ["CITY", "SAL"],
+      "label": {
+        "x": 1200,
+        "y": 600,
+        "anchor": "middle"
+      },
+      "terminal": false
+    },
+    {
+      "id": "15th-street-housing",
+      "name": "15th Street Housing",
+      "x": 1060,
+      "y": 440,
+      "lines": ["CITY"],
+      "label": {
+        "x": 1048,
+        "y": 476,
+        "anchor": "end"
+      },
+      "terminal": false
+    },
+    {
+      "id": "catt-co",
+      "name": "Cattaraugus County Building",
+      "x": 1060,
+      "y": 280,
+      "lines": ["CITY", "SAL"],
+      "label": {
+        "x": 1060,
+        "y": 250,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 880,
+      "y": 440,
+      "lines": ["CITY", "SAL", "SAT", "SBU", "SBUS"],
+      "label": {
+        "x": 855,
+        "y": 445,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "five-star-bank",
+      "name": "Five Star Bank",
+      "x": 800,
+      "y": 360,
+      "lines": ["SAL", "SAT", "NITE", "SBU", "SBUS"],
+      "label": {
+        "x": 800,
+        "y": 330,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rons-smoke-shop",
+      "name": "Rons Smoke Shop",
+      "x": 600,
+      "y": 360,
+      "lines": ["SAL", "SAT"],
+      "label": {
+        "x": 600,
+        "y": 330,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mm-junction",
+      "name": "M&M Junction",
+      "x": 520,
+      "y": 440,
+      "lines": ["SAL", "SAT"],
+      "label": {
+        "x": 520,
+        "y": 480,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "salamanca-senior-center",
+      "name": "Salamanca Senior Center",
+      "x": 400,
+      "y": 440,
+      "lines": ["SAL", "SAT"],
+      "label": {
+        "x": 400,
+        "y": 480,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "seneca-bingo",
+      "name": "Seneca Bingo",
+      "x": 280,
+      "y": 440,
+      "lines": ["SAL", "SAT"],
+      "label": {
+        "x": 280,
+        "y": 410,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "seneca-casino",
+      "name": "Seneca Casino",
+      "x": 180,
+      "y": 440,
+      "lines": ["SAL", "SAT"],
+      "label": {
+        "x": 180,
+        "y": 480,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "shay-loughlen",
+      "name": "Shay-Loughlen Hall",
+      "x": 720,
+      "y": 620,
+      "lines": ["NITE", "SBU", "SBUS"],
+      "label": {
+        "x": 695,
+        "y": 625,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "garden-apartments",
+      "name": "Garden Apartments",
+      "x": 800,
+      "y": 700,
+      "lines": ["NITE", "SBU", "SBUS"],
+      "label": {
+        "x": 800,
+        "y": 740,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "townhouse",
+      "name": "Townhouses",
+      "x": 880,
+      "y": 700,
+      "lines": ["NITE", "SBU", "SBUS"],
+      "label": {
+        "x": 892,
+        "y": 736,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "CITY": [
+      "15th-street-housing",
+      "s-union-greene",
+      "aspen-towers",
+      "ogh-omg",
+      "olean-center-mall",
+      "catt-co",
+      "walmart"
+    ],
+    "SAL": [
+      "ogh-omg",
+      "olean-center-mall",
+      "aspen-towers",
+      "s-union-greene",
+      "catt-co",
+      "walmart",
+      "five-star-bank",
+      "rons-smoke-shop",
+      "mm-junction",
+      "salamanca-senior-center",
+      "seneca-bingo",
+      "seneca-casino"
+    ],
+    "SAT": [
+      "ogh-omg",
+      "olean-center-mall",
+      "aspen-towers",
+      "walmart",
+      "five-star-bank",
+      "rons-smoke-shop",
+      "mm-junction",
+      "salamanca-senior-center",
+      "seneca-bingo",
+      "seneca-casino"
+    ],
+    "NITE": ["townhouse", "garden-apartments", "shay-loughlen", "five-star-bank"],
+    "SBU": ["shay-loughlen", "garden-apartments", "townhouse", "walmart", "five-star-bank"],
+    "SBUS": ["shay-loughlen", "garden-apartments", "townhouse", "walmart", "five-star-bank"]
+  },
+  "badges": [
+    {
+      "line": "CITY",
+      "num": "CITY",
+      "x": 1352,
+      "y": 370,
+      "color": "#1F77B4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "SAL",
+      "num": "SAL",
+      "x": 470,
+      "y": 408,
+      "color": "#9E9E9E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "SAT",
+      "num": "SAT",
+      "x": 340,
+      "y": 408,
+      "color": "#BCBD22",
+      "textColor": "#000000"
+    },
+    {
+      "line": "NITE",
+      "num": "NITE",
+      "x": 688,
+      "y": 530,
+      "color": "#756BB1",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "SBU",
+      "num": "SBU",
+      "x": 972,
+      "y": 570,
+      "color": "#756BB1",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "SBUS",
+      "num": "SBUS",
+      "x": 972,
+      "y": 620,
+      "color": "#756BB1",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 80,
+      "maxX": 1420,
+      "minY": 140,
+      "maxY": 800
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -78.767,
+    "refLonEast": -78.413,
+    "refXWest": 180,
+    "refXEast": 1320,
+    "refLatNorth": 42.168,
+    "refLatSouth": 42.065,
+    "refYNorth": 200,
+    "refYSouth": 700
+  },
+  "cornerInsertions": [],
+  "stationAliases": {
+    "id:45594": "ogh-omg",
+    "id:45603": "ogh-omg",
+    "id:45596": "ogh-omg",
+    "id:45595": "olean-center-mall",
+    "id:45554": "aspen-towers",
+    "id:45609": "s-union-greene",
+    "id:45538": "15th-street-housing",
+    "id:45559": "catt-co",
+    "id:45560": "catt-co",
+    "id:45630": "walmart",
+    "id:45573": "five-star-bank",
+    "id:45608": "rons-smoke-shop",
+    "id:47050": "mm-junction",
+    "id:45613": "salamanca-senior-center",
+    "id:45616": "seneca-bingo",
+    "id:47054": "seneca-casino",
+    "id:45619": "shay-loughlen",
+    "id:45576": "garden-apartments",
+    "id:45624": "townhouse"
+  },
+  "stationIndex": [
+    {
+      "id": "45538",
+      "schematicId": "15th-street-housing",
+      "name": "15th Street Housing",
+      "lat": 42.082466269,
+      "lon": -78.448330318,
+      "lines": ["CITY"],
+      "platformIds": ["45538"],
+      "departureRouteIds": ["51117"]
+    },
+    {
+      "id": "45554",
+      "schematicId": "aspen-towers",
+      "name": "Aspen Towers",
+      "lat": 42.082030684,
+      "lon": -78.421003032,
+      "lines": ["CITY", "SAL", "SAT"],
+      "platformIds": ["45554"],
+      "departureRouteIds": ["51117", "51122", "51535"]
+    },
+    {
+      "id": "catt-co",
+      "schematicId": "catt-co",
+      "name": "Cattaraugus County Building",
+      "lat": 42.0874,
+      "lon": -78.4496,
+      "lines": ["CITY", "SAL"],
+      "platformIds": ["45559", "45560"],
+      "departureRouteIds": ["51117", "51122"]
+    },
+    {
+      "id": "45573",
+      "schematicId": "five-star-bank",
+      "name": "Five Star Bank",
+      "lat": 42.091315,
+      "lon": -78.495805,
+      "lines": ["NITE", "SAL", "SAT", "SBU", "SBUS"],
+      "platformIds": ["45573"],
+      "departureRouteIds": ["20925", "20926", "51122", "51535", "51589"]
+    },
+    {
+      "id": "45576",
+      "schematicId": "garden-apartments",
+      "name": "Garden Apartments",
+      "lat": 42.076047,
+      "lon": -78.478972,
+      "lines": ["NITE", "SBU", "SBUS"],
+      "platformIds": ["45576"],
+      "departureRouteIds": ["20925", "20926", "51117", "51589"]
+    },
+    {
+      "id": "47050",
+      "schematicId": "mm-junction",
+      "name": "M&M Junction",
+      "lat": 42.09244504,
+      "lon": -78.628662101,
+      "lines": ["SAL", "SAT"],
+      "platformIds": ["47050"],
+      "departureRouteIds": ["51122", "51535"]
+    },
+    {
+      "id": "45595",
+      "schematicId": "olean-center-mall",
+      "name": "Olean Center Mall",
+      "lat": 42.083607571,
+      "lon": -78.428928877,
+      "lines": ["CITY", "SAL", "SAT"],
+      "platformIds": ["45595"],
+      "departureRouteIds": ["51117", "51122", "51535"]
+    },
+    {
+      "id": "ogh-omg",
+      "schematicId": "ogh-omg",
+      "name": "Olean General Hospital / OMG",
+      "lat": 42.090165076,
+      "lon": -78.427188228,
+      "lines": ["CITY", "SAL", "SAT"],
+      "platformIds": ["45594", "45596", "45603"],
+      "departureRouteIds": ["51117", "51122", "51535"]
+    },
+    {
+      "id": "45608",
+      "schematicId": "rons-smoke-shop",
+      "name": "Rons Smoke Shop",
+      "lat": 42.096119824,
+      "lon": -78.579889271,
+      "lines": ["SAL", "SAT"],
+      "platformIds": ["45608"],
+      "departureRouteIds": ["51122", "51535"]
+    },
+    {
+      "id": "45609",
+      "schematicId": "s-union-greene",
+      "name": "S Union & Greene",
+      "lat": 42.073467328,
+      "lon": -78.429737257,
+      "lines": ["CITY", "SAL"],
+      "platformIds": ["45609"],
+      "departureRouteIds": ["51117", "51122"]
+    },
+    {
+      "id": "45613",
+      "schematicId": "salamanca-senior-center",
+      "name": "Salamanca Senior Center",
+      "lat": 42.1557,
+      "lon": -78.7154,
+      "lines": ["SAL", "SAT"],
+      "platformIds": ["45613"],
+      "departureRouteIds": ["51122", "51535"]
+    },
+    {
+      "id": "45616",
+      "schematicId": "seneca-bingo",
+      "name": "Seneca Bingo",
+      "lat": 42.159708,
+      "lon": -78.745018,
+      "lines": ["SAL", "SAT"],
+      "platformIds": ["45616"],
+      "departureRouteIds": ["51122", "51535"]
+    },
+    {
+      "id": "47054",
+      "schematicId": "seneca-casino",
+      "name": "Seneca Casino",
+      "lat": 42.152061896,
+      "lon": -78.751535274,
+      "lines": ["SAL", "SAT"],
+      "platformIds": ["47054"],
+      "departureRouteIds": ["51122", "51535"]
+    },
+    {
+      "id": "45619",
+      "schematicId": "shay-loughlen",
+      "name": "Shay-Loughlen Hall",
+      "lat": 42.081821,
+      "lon": -78.483757,
+      "lines": ["NITE", "SBU", "SBUS"],
+      "platformIds": ["45619"],
+      "departureRouteIds": ["20925", "20926", "51589"]
+    },
+    {
+      "id": "45624",
+      "schematicId": "townhouse",
+      "name": "Townhouses",
+      "lat": 42.07518,
+      "lon": -78.47652,
+      "lines": ["NITE", "SBU", "SBUS"],
+      "platformIds": ["45624"],
+      "departureRouteIds": ["20925", "20926", "51589"]
+    },
+    {
+      "id": "45630",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 42.07904,
+      "lon": -78.46881,
+      "lines": ["CITY", "SAL", "SAT", "SBU", "SBUS"],
+      "platformIds": ["45630"],
+      "departureRouteIds": ["20925", "20926", "51117", "51122", "51535"]
+    }
+  ]
+}
