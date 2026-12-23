@@ -874,6 +874,7 @@ describe("pushes for a split notice", () => {
       alerts: readonly GenericAlert[],
       config?: AlertInterpretationConfig,
     ])[],
+    readAt: typeof snapshotAt = snapshotAt,
   ) {
     let clock = 0;
     const dependencies = Layer.merge(
@@ -892,7 +893,7 @@ describe("pushes for a split notice", () => {
         for (const [now, alerts, config] of reads) {
           clock = at(now);
           const snapshot = Schema.decodeUnknownSync(ServerAgencySnapshotSchema)(
-            snapshotAt(clock, alerts, config),
+            readAt(clock, alerts, config),
           );
           const summary = yield* evaluator.evaluateAndDispatch(snapshot, clock);
           sent.push([summary.activePushesSent, summary.clearedPushesSent]);
@@ -920,6 +921,64 @@ describe("pushes for a split notice", () => {
       [0, 1],
       [0, 0],
     ]);
+  });
+
+  it.each([
+    [
+      "none was sent before",
+      "2026-12-20T00:00:00Z",
+      ["0/0", "0/0", "1/0", "0/0", "0/1", "1/0", "0/1"],
+    ],
+    // The early push holds its all-clear until the notice ends.
+    [
+      "one was sent early",
+      "2026-12-23T12:00:00Z",
+      ["1/0", "0/0", "1/0", "0/0", "0/0", "1/0", "0/1"],
+    ],
+    [
+      "one was sent that day",
+      "2026-12-25T12:00:00Z",
+      ["1/0", "0/0", "0/0", "0/0", "0/0", "1/0", "0/1"],
+    ],
+  ])("pushes each default closed day once when %s", async (_name, deployed, expected) => {
+    const alert = {
+      ...notice,
+      title: "Holiday service",
+      description: "There will be no service on December 25 and January 1.",
+      effect: "NO_SERVICE",
+      endsAt: at("2027-01-02T05:00:00Z"),
+    };
+    const manifest = {
+      name: "Fictional County Transit",
+      timezone: "America/New_York",
+      modes: ["bus"],
+    } as unknown as AgencyManifest;
+    const deployedAt = at(deployed);
+    const readAt = (now: number, alerts: readonly GenericAlert[]) =>
+      interpretSnapshot(
+        {
+          header: { version: "2.0", timestamp: now },
+          tripUpdates: [],
+          vehiclePositions: [],
+          alerts: [...alerts],
+        },
+        { agencyId: "fictional", now, ...(now < deployedAt ? {} : { manifest }) },
+      );
+
+    const sent = await replay(
+      [
+        ["2026-12-22T17:00:00Z", [alert]],
+        ["2026-12-23T17:00:00Z", [alert]],
+        ["2026-12-25T06:00:00Z", [alert]],
+        ["2026-12-25T17:00:00Z", [alert]],
+        ["2026-12-26T17:00:00Z", [alert]],
+        ["2027-01-01T17:00:00Z", [alert]],
+        ["2027-01-02T17:00:00Z", [alert]],
+      ],
+      readAt,
+    );
+
+    expect(sent.map((counts) => counts.join("/"))).toEqual(expected);
   });
 
   it("holds the all-clear of a push sent before one sentence's two days were read", async () => {
@@ -1469,5 +1528,82 @@ describe("closures a manifest records from a page production can't read", () => 
     expect(
       shown({ ...route, ...day, effect: "NO_SERVICE", agencyWide: undefined }).map(({ id }) => id),
     ).toEqual([DAY, "stated-closure#date-2027-01-01"]);
+  });
+});
+
+describe("an agency that declares no dating", () => {
+  const manifest = {
+    id: "fictional",
+    name: "Fictional County Transit",
+    shortName: "FCT",
+    timezone: "America/New_York",
+    modes: ["bus"],
+  } as unknown as AgencyManifest;
+  const closed: GenericAlert = {
+    ...notice,
+    title: "No FCT Services on December 25, 2026",
+    description: "There are no FCT Services on December 25,2026.",
+    effect: "NO_SERVICE",
+  };
+  const readAt = (now: number, alerts: readonly GenericAlert[]) =>
+    interpretSnapshot(
+      {
+        header: { version: "2.0", timestamp: now },
+        tripUpdates: [],
+        vehiclePositions: [],
+        alerts: [...alerts],
+      },
+      { agencyId: "fictional", now, manifest, timeZone: "America/New_York" },
+    );
+  const severeOn = (overrides: Partial<GenericAlert>) =>
+    ["2026-12-23", "2026-12-25", "2026-12-26"].map((day) =>
+      readAt(at(`${day}T17:00:00Z`), [{ ...closed, ...overrides }]).alerts.flatMap((alert) =>
+        alert.lifecycle === "active" && alert.severity === "severe" ? [alert.id] : [],
+      ),
+    );
+  const day = ["holiday#date-2026-12-25"];
+  const whole = ["holiday"];
+
+  it.each<[string, Partial<GenericAlert>, string[][]]>([
+    ["a closure posted ahead", {}, [[], day, []]],
+    [
+      "a page that only names the holiday",
+      {
+        title: "No Service on Christmas Day",
+        description: "No service on Christmas Day.",
+        startsAt: 0,
+        endsAt: undefined,
+        updatedAt: at("2026-12-26T17:00:00Z"),
+      },
+      [[], day, []],
+    ],
+    [
+      "a second loss",
+      { description: `${closed.description} Route 5 is suspended until further notice.` },
+      [whole, whole, whole],
+    ],
+    [
+      "a date that doesn't fit its weekday",
+      {
+        title: "Holiday service",
+        description: "There is no service on Monday, December 25, 2026.",
+      },
+      [whole, whole, whole],
+    ],
+    [
+      "another operator's days on a shared feed",
+      {
+        title: "Harbor Trolley - 12/24-25, 2026",
+        description: "12/24: Regular service\n12/25: No Service",
+      },
+      [whole, whole, whole],
+    ],
+    [
+      "a feed period of the closed day alone",
+      { startsAt: at("2026-12-25T05:00:00Z"), endsAt: at("2026-12-26T04:59:00Z") },
+      [[], whole, []],
+    ],
+  ])("rates %s", (_name, overrides, expected) => {
+    expect(severeOn(overrides)).toEqual(expected);
   });
 });
