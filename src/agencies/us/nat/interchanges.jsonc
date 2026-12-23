@@ -6711,6 +6711,23 @@
     ]
   },
   {
+    "id": "flixbus-us-the-jule-intermodal",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Dubuque Bus Station",
+        "feedStopIds": [
+          "39ad86f7-d764-4e21-9a5b-1a3c71de0145"
+        ]
+      },
+      {
+        "agencyId": "the-jule",
+        "stationName": "Intermodal Transfer",
+        "stationId": "intermodal"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-transfort-downtowntransitcenter",
     "endpoints": [
       {

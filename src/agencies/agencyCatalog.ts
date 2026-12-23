@@ -198,6 +198,8 @@ import brandonManifestRaw from "./ca/mb/brandon/manifest.json";
 import brandonSchematicRaw from "./ca/mb/brandon/schematic.json";
 import lethbridgeManifestRaw from "./ca/ab/lethbridge/manifest.json";
 import lethbridgeSchematicRaw from "./ca/ab/lethbridge/schematic.json";
+import theJuleManifestRaw from "./us/ia/the-jule/manifest.json";
+import theJuleSchematicRaw from "./us/ia/the-jule/schematic.json";
 import puebloTransitManifestRaw from "./us/co/pueblo-transit/manifest.json";
 import puebloTransitSchematicRaw from "./us/co/pueblo-transit/schematic.json";
 import codiacManifestRaw from "./ca/nb/codiac/manifest.json";
@@ -1306,4 +1308,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(stanfordMargueriteManifestRaw, stanfordMargueriteSchematicRaw),
   lazyDefinition(puebloTransitManifestRaw, puebloTransitSchematicRaw),
   lazyDefinition(columbusTransitManifestRaw, columbusTransitSchematicRaw),
+  lazyDefinition(theJuleManifestRaw, theJuleSchematicRaw),
 ];
