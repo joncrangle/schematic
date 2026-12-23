@@ -108,7 +108,10 @@
       "retireWhileFailed": true,
       "language": "en",
       "noticeBlocks": {
-        "block": ".alert_item"
+        "block": ".alert_item",
+        "emptyTexts": [
+          "HOLIDAY SERVICE ALERT: 12/25 Christmas Day - NO SERVICE ; STATIONS CLOSED Expires 12/25/2026 Cause Holiday Effect No Service Description MetroLink will not provide service on 12/25, and both Denver Avenue and Midtown Stations will be closed. For pass purchases, visit participating QuikTrip locations or use the GoPass app."
+        ]
       },
       "requestTimeoutMs": 8000,
       "cloudflareMaxCrawlPages": 1,
@@ -116,6 +119,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "MetroLink will not provide service on 12/25, and both Denver Avenue and Midtown Stations will be closed.",
+        "url": "https://www.metrolinkok.org/service-alerts/"
+      }
+    ],
     "lineIds": [
       "110",
       "114",

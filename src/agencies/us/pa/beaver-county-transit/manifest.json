@@ -119,6 +119,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "BCTA will be closed on December 25, 2026 & January 1, 2027 in observance of Christmas & New Year's Day.",
+        "url": "https://bcta.rideralerts.com/InfoPoint/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "BCTA will be closed on December 25, 2026 & January 1, 2027 in observance of Christmas & New Year's Day.",
+        "url": "https://bcta.rideralerts.com/InfoPoint/"
+      }
+    ],
     "datedSentencesTimezone": "America/New_York",
     "lineIds": ["1", "2", "3", "4", "5"],
     "rules": [

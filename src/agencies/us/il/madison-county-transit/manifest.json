@@ -149,6 +149,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "No Service on Christmas Day and New Years Day",
+        "url": "https://mct.org/bus-schedules/"
+      }
+    ],
     "datedSentencesTimezone": "America/Chicago",
     "lineIds": ["1", "07", "6", "4", "05", "2", "18", "19"],
     "routeLineMap": {
