@@ -1,0 +1,169 @@
+{
+  "id": "appalcart",
+  "name": "AppalCART",
+  "shortName": "AppalCART",
+  "serviceArea": "Boone and Watauga County, North Carolina",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nc"
+  },
+  "bounds": [
+    {
+      "minLat": 36.192,
+      "maxLat": 36.233,
+      "minLon": -81.723,
+      "maxLon": -81.634
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "ASU College St Station",
+      "lat": 36.215,
+      "lon": -81.679
+    },
+    {
+      "name": "Boone Mall",
+      "lat": 36.203,
+      "lon": -81.666
+    },
+    {
+      "name": "AppalCART",
+      "lat": 36.228,
+      "lon": -81.719
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "routeShortNames": {
+    "2": "W",
+    "3": "B",
+    "4": "E",
+    "5": "G",
+    "8": "O",
+    "9": "PK",
+    "11": "P",
+    "13": "S",
+    "14": "GY",
+    "31": "R",
+    "32": "GR",
+    "10": "POP",
+    "29": "T",
+    "30": "M",
+    "16": "NOPOP",
+    "17": "NOG",
+    "18": "NOE",
+    "21_": "G1",
+    "22_": "GY1",
+    "27_": "POP1",
+    "24_": "R1",
+    "35": "NOO",
+    "37": "GDO",
+    "26_": "GR1"
+  },
+  "attribution": {
+    "name": "AppalCART / ETA Transit",
+    "url": "https://www.appalcart.com/",
+    "license": "No explicit licence or reuse terms were found for these keyless feeds. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "AppalCART GTFS",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/appalcart.etaspot.net/gtfs.zip",
+        "cacheFileName": "appalcart-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#58595B",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/appalcart.etaspot.net/position_updates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/appalcart.etaspot.net/trip_updates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "predictionTimeSource": "static-with-delay",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://s3.amazonaws.com/etatransit.gtfs/appalcart.etaspot.net/alerts.pb",
+      "format": "protobuf",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "rss",
+      "url": "https://www.appalcart.com/blog-feed.xml",
+      "expiryPolicy": "feed-presence",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["31", "10", "8", "32", "11", "29", "30", "4"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\bno (?:bus )?service\\b",
+            "\\b(?:service|buses|routes?) (?:is|are|has been|have been|will be) (?:suspended|cancell?ed)\\b",
+            "\\bnot (?:be )?(?:operating|running)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "textIncludes": ["detour", "reroute"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "textPatterns": ["\\b(?:will be closed|limited schedule|delay(?:s|ed)?|cancell?ed)\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "popularSurfaceRoutes": ["31", "10", "8", "32", "11", "29", "30", "4"]
+}
