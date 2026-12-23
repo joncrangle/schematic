@@ -90,6 +90,12 @@ function compile() {
       String.raw`^(?<head>(?:reduced|limited|modified) (?:hours(?: of service)?|service|schedule) on ${statedDay}),(?: and)? (?<loss>no service on ${statedDay})$`,
       "iu",
     ),
+    /** A day without service between the evening it stops and the day it is back. */
+    stopBetween: new GatedPattern(
+      / service at .*, there will be no /iu,
+      String.raw`^(?<head>we will (?:be stopping|stop) service at ${clock} on (?:${WEEKDAY},? )?${calendarDay}), there will be no services? (?:running )?on (?<day>(?:${WEEKDAY},? )?${calendarDay})(?: and (?<resume>we will resume service on ${WEEKDAY}(?: at ${clock})?))?$`,
+      "iu",
+    ),
     /** A closed day of the agency's own, joined to another sentence. */
     joinedClosure: new GatedPattern(
       / and .* closed /iu,
@@ -749,6 +755,14 @@ function coversEveryLine({ targets }: GenericAlert, { alertInterpretation }: Age
 /** Reads a day with no service apart from the agency's early end that it is joined to. */
 function splitJoinedLoss(sentence: string, agency: Agency): readonly string[] {
   const { joinedLoss, joinedClosure, shortHours, condition, place, earlyEnd } = compiled!;
+  const stop = compiled!.stopBetween.exec(sentence.replace(/[.!]$/u, ""))?.groups;
+  // The evening comes last, so the last trips that follow are read as its hours.
+  if (stop)
+    return [
+      `There will be no service on ${stop.day}.`,
+      ...(stop.resume ? [`${stop.resume}.`] : []),
+      `${stop.head}.`,
+    ];
   const joined = joinedClosure.exec(sentence.replace(/[.!]$/u, ""))?.groups;
   if (
     joined &&

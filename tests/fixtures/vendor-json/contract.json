@@ -1,6 +1,82 @@
 {
   "valid": [
     {
+      "name": "ETA SPOT announcements beside an unreadable time and group",
+      "parser": "etaspot-announcements",
+      "payload": {
+        "get_service_announcements": [
+          {
+            "type": "high",
+            "announcements": [
+              {
+                "text": "Fictional Transit: no service on Friday, December 25th. ",
+                "start": "2026-12-21 02:00:00",
+                "end": "2026-12-26 23:00:00",
+                "source": "Console",
+                "cause": "Holiday",
+                "effect": "Reduced service"
+              }
+            ]
+          },
+          {
+            "type": "normal",
+            "announcements": [
+              {
+                "text": "\r\nRoute 7 detour\r\nUse the stop on Main.\r\n",
+                "start": "2026-12-01 05:00:00",
+                "end": "2026-12-31 23:55:00",
+                "source": "Console"
+              },
+              {
+                "text": "Snow plan",
+                "start": "2026-02-30 05:00:00",
+                "end": "2026-12-31 23:55:00",
+                "source": "Console"
+              }
+            ]
+          },
+          {
+            "type": "normal"
+          }
+        ]
+      },
+      "expected": {
+        "alerts": [
+          {
+            "title": "Fictional Transit: no service on Friday, December 25th.",
+            "effect": "UNKNOWN_EFFECT",
+            "stopScoped": false,
+            "activePeriod": {
+              "start": "2026-12-21T02:00:00.000Z",
+              "end": "2026-12-26T23:00:00.000Z"
+            }
+          },
+          {
+            "title": "Route 7 detour",
+            "description": "Use the stop on Main.",
+            "effect": "UNKNOWN_EFFECT",
+            "stopScoped": false,
+            "activePeriod": {
+              "start": "2026-12-01T05:00:00.000Z",
+              "end": "2026-12-31T23:55:00.000Z"
+            }
+          }
+        ],
+        "partial": true
+      }
+    },
+    {
+      "name": "ETA SPOT with no announcements",
+      "parser": "etaspot-announcements",
+      "payload": {
+        "get_service_announcements": []
+      },
+      "expected": {
+        "alerts": [],
+        "partial": false
+      }
+    },
+    {
       "name": "a listed service loss naming no route or stop is a warning, not a structured loss",
       "parser": "gtfs-alert-list",
       "payload": [
@@ -3119,6 +3195,32 @@
     }
   ],
   "invalid": [
+    {
+      "name": "ETA SPOT refusal in place of announcements",
+      "parser": "etaspot-announcements",
+      "payload": {
+        "errors": ["Invalid Token!!"]
+      }
+    },
+    {
+      "name": "ETA SPOT announcements with none readable",
+      "parser": "etaspot-announcements",
+      "payload": {
+        "get_service_announcements": [
+          {
+            "type": "high",
+            "announcements": [
+              {
+                "text": " ",
+                "start": "2026-12-21 02:00:00",
+                "end": "2026-12-26 23:00:00",
+                "source": "Console"
+              }
+            ]
+          }
+        ]
+      }
+    },
     {
       "name": "service message list with no readable row",
       "parser": "service-message-list",
