@@ -22,7 +22,8 @@
     "dash-alexandria",
     "jta",
     "rider-transit",
-    "metro-stl"
+    "metro-stl",
+    "santa-maria-regional-transit"
   ],
   "hubs": [
     {
@@ -1042,6 +1043,14 @@
     }
   ],
   "exclusions": [
+    {
+      "left": { "agencyId": "flixbus-us", "stationName": "Santa Maria (IHOP)" },
+      "right": {
+        "agencyId": "santa-maria-regional-transit",
+        "stationId": "marian-medical-center",
+        "stationName": "Marian Regional Medical Center"
+      }
+    },
     {
       "left": { "agencyId": "flixbus-us", "stationId": "eugene", "stationName": "Eugene" },
       "right": {

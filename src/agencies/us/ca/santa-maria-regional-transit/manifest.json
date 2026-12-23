@@ -1,0 +1,197 @@
+{
+  "id": "santa-maria-regional-transit",
+  "name": "Santa Maria Regional Transit",
+  "serviceArea": "Santa Maria",
+  "shortName": "SMRT",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 34.83,
+      "maxLat": 34.99,
+      "minLon": -120.5,
+      "maxLon": -120.39
+    },
+    {
+      "minLat": 34.95,
+      "maxLat": 34.98,
+      "minLon": -120.6,
+      "maxLon": -120.56
+    },
+    {
+      "minLat": 34.59,
+      "maxLat": 34.76,
+      "minLon": -120.53,
+      "maxLon": -120.06
+    },
+    {
+      "minLat": 35.27,
+      "maxLat": 35.3,
+      "minLon": -120.68,
+      "maxLon": -120.64
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Santa Maria (Santa Maria Regional Transit), data via TripShot",
+    "url": "https://www.cityofsantamaria.org/services/departments/department-of-public-works/santa-maria-regional-transit",
+    "license": "No licence or reuse terms were found for these keyless feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Santa Maria Regional Transit GTFS (TripShot)",
+        "url": "https://smrt.tripshot.com/v1/gtfs.zip",
+        "cacheFileName": "santa-maria-regional-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0F4C81",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://smrt.tripshot.com/v1/gtfs/realtime/vehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "tripDirectionSource": "static"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://smrt.tripshot.com/v1/gtfs/realtime/tripUpdate",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "tripDirectionSource": "static",
+        "scheduleOnlyPredictions": "drop"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "tripshot-rider-notices",
+      "url": "https://smrt.tripshot.com/u/riderNotices",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": [
+      "1",
+      "1B",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "11A",
+      "11B",
+      "12X",
+      "13X",
+      "14",
+      "20",
+      "30",
+      "40",
+      "41",
+      "210"
+    ],
+    "routeLineMap": {
+      "1": "1",
+      "1B": "1B",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "9": "9",
+      "8a7c42f9-51e4-4848-bf88-30c210f149ad": "11A",
+      "11": "11B",
+      "12X": "12X",
+      "13X": "13X",
+      "Route 14": "14",
+      "20": "20",
+      "30": "30",
+      "3eda72a2-f014-4ac1-a972-b6d219ce2247": "40",
+      "Guad Route 41": "41",
+      "210": "210"
+    },
+    "rules": [
+      {
+        "priority": 100,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\bno (bus |shuttle )?service\\b",
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\b(cancell?ed|cancellations?)\\b",
+            "\\bnot (be )?(operating|running|in service)\\b",
+            "\\b(will not|won['’]t) (be )?(operat|run|in service)(?![a-z]* (via|on [A-Z]))"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "textIncludes": ["detour"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "routeShortNames": {
+    "11A": "11"
+  },
+  "popularSurfaceRoutes": [
+    "1",
+    "3",
+    "5",
+    "6",
+    "9",
+    "8a7c42f9-51e4-4848-bf88-30c210f149ad",
+    "30",
+    "3eda72a2-f014-4ac1-a972-b6d219ce2247"
+  ],
+  "cityPresets": [
+    {
+      "name": "Transit Center",
+      "lat": 34.94613,
+      "lon": -120.43035
+    }
+  ]
+}
