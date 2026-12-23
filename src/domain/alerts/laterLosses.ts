@@ -258,7 +258,7 @@ export function besideLaterLosses(
   compiled ??= compile();
   const { present, loss, observance, aside, time, label, replaced, observed, unchanged } = compiled;
   const { heading, bareLoss, departure, day } = compiled;
-  const texts = [alert, ...(alert.mergedWording ?? [])].flatMap(({ title, description }) =>
+  const texts = [alert, ...(alert.mergedWording ?? [])].flatMap(({ title = "", description }) =>
     // Some boards cut the text short to make the title.
     description && key(description).startsWith(key(title.replace(/\s*(?:…|\.{3})$/u, "")))
       ? [description]
