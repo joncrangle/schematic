@@ -114,6 +114,17 @@
       },
       "tripBuckets": 1
     },
+    "asheville-art": {
+      "sourceHash": "d82975e5f1b980af4d7bcd316634c0d7d71fe9b4683b1f58d550dcea35336270",
+      "generation": "2e0b000764303e0b507a56421c67dd7915228c214b0321c4ae370ad55d08c211",
+      "trips": {
+        "0": {
+          "hash": "4e03e09212cd68a7c0a54363216a08e2256d46e5c3886fc87de831362333e8cf",
+          "bytes": 46723
+        }
+      },
+      "tripBuckets": 1
+    },
     "athens-clarke-county-transit": {
       "sourceHash": "2dafce16cb5b88bd16df920218915cd920f278539d36c0a4b2f2d2e2f90472a7",
       "generation": "ead0c11d95ce517a5c0da641cac3821639d2b441aa7307c508c9910ee297af3e",

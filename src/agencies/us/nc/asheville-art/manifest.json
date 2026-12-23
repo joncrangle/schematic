@@ -1,0 +1,233 @@
+{
+  "id": "asheville-art",
+  "name": "Asheville Rides Transit (ART)",
+  "shortName": "ART",
+  "serviceArea": "Asheville, North Carolina",
+  "brandColor": "#00639A",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nc"
+  },
+  "bounds": [
+    {
+      "minLat": 35.52,
+      "maxLat": 35.65,
+      "minLon": -82.64,
+      "maxLon": -82.48
+    },
+    {
+      "minLat": 35.42,
+      "maxLat": 35.52,
+      "minLon": -82.56,
+      "maxLon": -82.505
+    },
+    {
+      "minLat": 35.575,
+      "maxLat": 35.625,
+      "minLon": -82.48,
+      "maxLon": -82.31
+    }
+  ],
+  "focus": {
+    "lat": 35.593,
+    "lon": -82.5557
+  },
+  "cityPresets": [
+    {
+      "name": "ART Station",
+      "lat": 35.593,
+      "lon": -82.5557
+    },
+    {
+      "name": "Asheville Mall",
+      "lat": 35.583,
+      "lon": -82.525
+    },
+    {
+      "name": "UNC Asheville",
+      "lat": 35.616,
+      "lon": -82.565
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "1131",
+    "1132",
+    "1139",
+    "1140",
+    "15144",
+    "1137",
+    "1135",
+    "1134",
+    "1136",
+    "1138",
+    "1507",
+    "5338",
+    "1508",
+    "15146",
+    "15145",
+    "1133",
+    "15110",
+    "15111"
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Asheville Rides Transit (City of Asheville); GTFS by Trillium",
+    "url": "https://www.ridetheart.com/",
+    "license": "Published for the City of Asheville without a key or terms gate. No explicit licence or reuse refusal was found. Attributed on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Asheville Rides Transit GTFS (Trillium)",
+        "url": "https://data.trilliumtransit.com/gtfs/asheville-nc-us/asheville-nc-us.zip",
+        "cacheFileName": "asheville-art-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00639A",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://art-realtime-api.ashevillenc.gov/vehiclepositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://art-realtime-api.ashevillenc.gov/tripupdates",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["1131", "1132", "1134", "1135", "1137", "1139", "1140", "15144"],
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": [
+            "\\btrip cancell?ed\\b|\\b\\d{1,2}:\\d{2} ?[ap]\\.?m\\.?\\b[^.]{0,80}\\bdepartures?\\b[^.]{0,80}\\bwill not (?:run|operate)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE", "NO_SERVICE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ],
+    "closureNames": ["The Art System and the Transit Station", "ART System"]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://art-realtime-api.ashevillenc.gov/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial",
+      "emptyIsStale": true,
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "pollIntervalSeconds": 120
+    }
+  ]
+}
