@@ -1,0 +1,203 @@
+{
+  "id": "hartransit",
+  "name": "HARTransit",
+  "shortName": "HARTransit",
+  "serviceArea": "Danbury, Connecticut",
+  "brandColor": "#0B3D91",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ct"
+  },
+  "bounds": [
+    {
+      "minLat": 41.335,
+      "maxLat": 41.485,
+      "minLon": -73.53,
+      "maxLon": -73.375
+    },
+    {
+      "minLat": 41.485,
+      "maxLat": 41.61,
+      "minLon": -73.445,
+      "maxLon": -73.39
+    },
+    {
+      "minLat": 41.199,
+      "maxLat": 41.335,
+      "minLon": -73.49,
+      "maxLon": -73.42
+    },
+    {
+      "minLat": 41.262,
+      "maxLat": 41.299,
+      "minLon": -73.679,
+      "maxLon": -73.49
+    },
+    {
+      "minLat": 41.385,
+      "maxLat": 41.47,
+      "minLon": -73.63,
+      "maxLon": -73.53
+    }
+  ],
+  "focus": {
+    "lat": 41.3965,
+    "lon": -73.456
+  },
+  "cityPresets": [
+    {
+      "name": "Pulse Point",
+      "lat": 41.3965,
+      "lon": -73.45597
+    },
+    {
+      "name": "Danbury Fair Mall",
+      "lat": 41.38098,
+      "lon": -73.48154
+    }
+  ],
+  "routeShortNames": {
+    "3169": "9",
+    "3170": "17",
+    "3172": "14",
+    "3173": "16",
+    "3261": "7 Link",
+    "3262": "12",
+    "6210": "7B",
+    "6312": "8",
+    "6383": "10"
+  },
+  "popularSurfaceRoutes": ["3168", "3165", "3164", "3167", "3160", "3161", "3166", "3261"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "HARTransit via Passio Technologies",
+    "url": "https://www.hartransit.com",
+    "license": "Published for HARTransit through Passio GO. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "HARTransit GTFS (Passio)",
+        "url": "https://passio3.com/hart/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "hartransit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0B3D91",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/hart/passioTransit/gtfs/realtime/vehiclePositions.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/hart/passioTransit/gtfs/realtime/tripUpdates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/hart/passioTransit/gtfs/realtime/serviceAlerts.pb",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://www.hartransit.com/alerts/all",
+      "format": "html",
+      "parser": "notice-blocks",
+      "noticeBlocks": {
+        "block": ".views-row",
+        "emptyTexts": ["Sorry, there are no alerts at this time."]
+      },
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 300
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5", "6", "7", "7L"],
+    "routeLineMap": {
+      "3160": "1",
+      "3164": "2",
+      "3165": "3",
+      "3166": "4",
+      "3161": "5",
+      "3167": "6",
+      "3168": "7",
+      "3261": "7L",
+      "6210": "7"
+    },
+    "rules": [
+      {
+        "priority": 700,
+        "match": {
+          "textPatterns": ["follow hartransit on facebook", "service alerts sent directly to you"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus )?service\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|reduced (holiday )?(schedule|service)|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

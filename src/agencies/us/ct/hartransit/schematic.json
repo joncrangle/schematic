@@ -1,0 +1,846 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 1140,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Route 1",
+      "color": "#0773E0",
+      "points": [
+        {
+          "x": 600,
+          "y": 560
+        },
+        {
+          "x": 440,
+          "y": 400
+        },
+        {
+          "x": 340,
+          "y": 400
+        },
+        {
+          "x": 340,
+          "y": 290
+        },
+        {
+          "x": 500,
+          "y": 290
+        },
+        {
+          "x": 560,
+          "y": 350
+        },
+        {
+          "x": 560,
+          "y": 520
+        },
+        {
+          "x": 600,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2",
+      "color": "#CC359A",
+      "points": [
+        {
+          "x": 600,
+          "y": 560
+        },
+        {
+          "x": 760,
+          "y": 560
+        },
+        {
+          "x": 860,
+          "y": 460
+        },
+        {
+          "x": 980,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Route 3",
+      "color": "#FE8A1C",
+      "points": [
+        {
+          "x": 600,
+          "y": 560
+        },
+        {
+          "x": 140,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Route 5",
+      "color": "#B07337",
+      "points": [
+        {
+          "x": 600,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 660
+        },
+        {
+          "x": 880,
+          "y": 660
+        },
+        {
+          "x": 940,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Route 6",
+      "color": "#744998",
+      "points": [
+        {
+          "x": 600,
+          "y": 560
+        },
+        {
+          "x": 520,
+          "y": 640
+        },
+        {
+          "x": 340,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "7L",
+      "name": "7 Link",
+      "color": "#B2D235",
+      "points": [
+        {
+          "x": 600,
+          "y": 560
+        },
+        {
+          "x": 520,
+          "y": 640
+        },
+        {
+          "x": 460,
+          "y": 640
+        },
+        {
+          "x": 460,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Route 7",
+      "color": "#74B037",
+      "points": [
+        {
+          "x": 600,
+          "y": 560
+        },
+        {
+          "x": 720,
+          "y": 440
+        },
+        {
+          "x": 720,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Route 4",
+      "color": "#FE1C1E",
+      "points": [
+        {
+          "x": 600,
+          "y": 560
+        },
+        {
+          "x": 720,
+          "y": 440
+        },
+        {
+          "x": 720,
+          "y": 270
+        },
+        {
+          "x": 640,
+          "y": 190
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "pulse-point",
+      "name": "Pulse Point",
+      "x": 600,
+      "y": 560,
+      "lines": ["1", "2", "3", "4", "5", "6", "7", "7L"],
+      "label": {
+        "x": 634,
+        "y": 524,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "danbury-high-school",
+      "name": "Danbury High School",
+      "x": 340,
+      "y": 400,
+      "lines": ["1"],
+      "label": {
+        "x": 312,
+        "y": 404,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "town-park",
+      "name": "Town Park",
+      "x": 450,
+      "y": 290,
+      "lines": ["1"],
+      "label": {
+        "x": 450,
+        "y": 262,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "danbury-hospital",
+      "name": "Danbury Hospital",
+      "x": 560,
+      "y": 420,
+      "lines": ["1"],
+      "label": {
+        "x": 586,
+        "y": 424,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "stew-leonards",
+      "name": "Stew Leonard's",
+      "x": 720,
+      "y": 360,
+      "lines": ["4", "7"],
+      "label": {
+        "x": 748,
+        "y": 364,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "shoprite-brookfield",
+      "name": "ShopRite Plaza",
+      "x": 720,
+      "y": 270,
+      "lines": ["4", "7"],
+      "label": {
+        "x": 748,
+        "y": 274,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ymca",
+      "name": "Regional YMCA",
+      "x": 640,
+      "y": 190,
+      "lines": ["4"],
+      "label": {
+        "x": 612,
+        "y": 194,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "new-milford-high-school",
+      "name": "New Milford High School",
+      "x": 720,
+      "y": 170,
+      "lines": ["7"],
+      "label": {
+        "x": 748,
+        "y": 174,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "medical-center",
+      "name": "New Milford Medical Center",
+      "x": 720,
+      "y": 80,
+      "lines": ["7"],
+      "label": {
+        "x": 748,
+        "y": 84,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "berkshire-plaza",
+      "name": "Berkshire Shopping Plaza",
+      "x": 860,
+      "y": 460,
+      "lines": ["2"],
+      "label": {
+        "x": 860,
+        "y": 496,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "big-y",
+      "name": "Big Y Stony Hill",
+      "x": 980,
+      "y": 460,
+      "lines": ["2"],
+      "label": {
+        "x": 1006,
+        "y": 464,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mill-ridge",
+      "name": "Mill Ridge",
+      "x": 440,
+      "y": 560,
+      "lines": ["3"],
+      "label": {
+        "x": 440,
+        "y": 530,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "exit-2",
+      "name": "Exit 2 Park & Ride",
+      "x": 270,
+      "y": 560,
+      "lines": ["3"],
+      "label": {
+        "x": 270,
+        "y": 530,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "brewster",
+      "name": "Brewster Village",
+      "x": 140,
+      "y": 560,
+      "lines": ["3"],
+      "label": {
+        "x": 140,
+        "y": 596,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bethel-center",
+      "name": "Bethel Center",
+      "x": 800,
+      "y": 660,
+      "lines": ["5"],
+      "label": {
+        "x": 800,
+        "y": 696,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "reynolds-ridge",
+      "name": "Reynolds Ridge",
+      "x": 940,
+      "y": 600,
+      "lines": ["5"],
+      "label": {
+        "x": 966,
+        "y": 604,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "danbury-fair-mall",
+      "name": "Danbury Fair Mall",
+      "x": 460,
+      "y": 640,
+      "lines": ["6", "7L"],
+      "label": {
+        "x": 488,
+        "y": 670,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "danbury-square-mall",
+      "name": "Danbury Square Mall",
+      "x": 340,
+      "y": 640,
+      "lines": ["6"],
+      "label": {
+        "x": 340,
+        "y": 676,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "branchville",
+      "name": "Branchville",
+      "x": 460,
+      "y": 760,
+      "lines": ["7L"],
+      "label": {
+        "x": 488,
+        "y": 764,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cannondale",
+      "name": "Cannondale",
+      "x": 460,
+      "y": 840,
+      "lines": ["7L"],
+      "label": {
+        "x": 488,
+        "y": 844,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wilton-center",
+      "name": "Wilton Center",
+      "x": 460,
+      "y": 920,
+      "lines": ["7L"],
+      "label": {
+        "x": 488,
+        "y": 924,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wheels-hub",
+      "name": "Norwalk WHEELS Hub",
+      "x": 460,
+      "y": 1000,
+      "lines": ["7L"],
+      "label": {
+        "x": 488,
+        "y": 1004,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["pulse-point", "danbury-high-school", "town-park", "danbury-hospital"],
+    "2": ["pulse-point", "berkshire-plaza", "big-y"],
+    "3": ["pulse-point", "mill-ridge", "exit-2", "brewster"],
+    "4": ["pulse-point", "stew-leonards", "shoprite-brookfield", "ymca"],
+    "5": ["pulse-point", "bethel-center", "reynolds-ridge"],
+    "6": ["pulse-point", "danbury-fair-mall", "danbury-square-mall"],
+    "7": [
+      "pulse-point",
+      "stew-leonards",
+      "shoprite-brookfield",
+      "new-milford-high-school",
+      "medical-center"
+    ],
+    "7L": [
+      "pulse-point",
+      "danbury-fair-mall",
+      "branchville",
+      "cannondale",
+      "wilton-center",
+      "wheels-hub"
+    ]
+  },
+  "stationAliases": {
+    "id:74163": "pulse-point",
+    "id:74217": "danbury-high-school",
+    "id:74206": "town-park",
+    "id:74186": "danbury-hospital",
+    "id:74211": "danbury-hospital",
+    "id:74374": "stew-leonards",
+    "id:74375": "stew-leonards",
+    "id:74382": "shoprite-brookfield",
+    "id:74388": "ymca",
+    "id:74657": "new-milford-high-school",
+    "id:74633": "medical-center",
+    "id:74634": "medical-center",
+    "id:74248": "berkshire-plaza",
+    "id:74249": "berkshire-plaza",
+    "id:74250": "berkshire-plaza",
+    "id:74269": "big-y",
+    "id:74317": "mill-ridge",
+    "id:74321": "mill-ridge",
+    "id:74333": "exit-2",
+    "id:74334": "exit-2",
+    "id:74340": "brewster",
+    "id:74457": "bethel-center",
+    "id:74458": "bethel-center",
+    "id:74463": "bethel-center",
+    "id:74474": "reynolds-ridge",
+    "id:74531": "danbury-fair-mall",
+    "id:74532": "danbury-square-mall",
+    "id:74696": "branchville",
+    "id:74709": "branchville",
+    "id:74698": "cannondale",
+    "id:74707": "cannondale",
+    "id:74700": "wilton-center",
+    "id:74705": "wilton-center",
+    "id:74703": "wheels-hub"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 392,
+      "y": 258,
+      "color": "#0773E0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 920,
+      "y": 428,
+      "color": "#CC359A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 205,
+      "y": 596,
+      "color": "#FE8A1C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 654,
+      "y": 246,
+      "color": "#FE1C1E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 736,
+      "y": 696,
+      "color": "#B07337",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 396,
+      "y": 608,
+      "color": "#744998",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 752,
+      "y": 124,
+      "color": "#74B037",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7L",
+      "num": "7L",
+      "x": 426,
+      "y": 880,
+      "color": "#B2D235",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1140,
+      "minY": 30,
+      "maxY": 1130
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -73.62,
+    "refLonEast": -73.38,
+    "refXWest": 140,
+    "refXEast": 980,
+    "refLatNorth": 41.6068,
+    "refLatSouth": 41.1189,
+    "refYNorth": 80,
+    "refYSouth": 1000
+  },
+  "stationIndex": [
+    {
+      "id": "berkshire-plaza",
+      "schematicId": "berkshire-plaza",
+      "name": "Berkshire Shopping Plaza",
+      "lat": 41.405554186,
+      "lon": -73.41693178,
+      "lines": ["2"],
+      "platformIds": ["74248", "74249", "74250"],
+      "departureRouteIds": ["3164", "3170"]
+    },
+    {
+      "id": "bethel-center",
+      "schematicId": "bethel-center",
+      "name": "Bethel Center",
+      "lat": 41.372145808,
+      "lon": -73.414023733,
+      "lines": ["5"],
+      "platformIds": ["74457", "74458", "74463"],
+      "departureRouteIds": ["3161"]
+    },
+    {
+      "id": "74269",
+      "schematicId": "big-y",
+      "name": "Big Y Stony Hill",
+      "lat": 41.413507625,
+      "lon": -73.379386521,
+      "lines": ["2"],
+      "platformIds": ["74269"],
+      "departureRouteIds": ["3164"]
+    },
+    {
+      "id": "branchville",
+      "schematicId": "branchville",
+      "name": "Branchville",
+      "lat": 41.26751934,
+      "lon": -73.441820317,
+      "lines": ["7L"],
+      "platformIds": ["74696", "74709"],
+      "departureRouteIds": ["3261"]
+    },
+    {
+      "id": "74340",
+      "schematicId": "brewster",
+      "name": "Brewster Village",
+      "lat": 41.394684121,
+      "lon": -73.619672811,
+      "lines": ["3"],
+      "platformIds": ["74340"],
+      "departureRouteIds": ["3165", "3262"]
+    },
+    {
+      "id": "cannondale",
+      "schematicId": "cannondale",
+      "name": "Cannondale",
+      "lat": 41.218110557,
+      "lon": -73.428426007,
+      "lines": ["7L"],
+      "platformIds": ["74698", "74707"],
+      "departureRouteIds": ["3261"]
+    },
+    {
+      "id": "74531",
+      "schematicId": "danbury-fair-mall",
+      "name": "Danbury Fair Mall",
+      "lat": 41.380980179,
+      "lon": -73.481537261,
+      "lines": ["6", "7L"],
+      "platformIds": ["74531"],
+      "departureRouteIds": ["3167", "3261", "3262", "6312"]
+    },
+    {
+      "id": "74217",
+      "schematicId": "danbury-high-school",
+      "name": "Danbury High School",
+      "lat": 41.415312,
+      "lon": -73.469844,
+      "lines": ["1"],
+      "platformIds": ["74217"],
+      "departureRouteIds": ["3160"]
+    },
+    {
+      "id": "danbury-hospital",
+      "schematicId": "danbury-hospital",
+      "name": "Danbury Hospital",
+      "lat": 41.406346178,
+      "lon": -73.445892263,
+      "lines": ["1"],
+      "platformIds": ["74186", "74211"],
+      "departureRouteIds": ["3160", "6383"]
+    },
+    {
+      "id": "74532",
+      "schematicId": "danbury-square-mall",
+      "name": "Danbury Square Mall",
+      "lat": 41.376486304,
+      "lon": -73.487332205,
+      "lines": ["6"],
+      "platformIds": ["74532"],
+      "departureRouteIds": ["3167", "3262", "6312"]
+    },
+    {
+      "id": "exit-2",
+      "schematicId": "exit-2",
+      "name": "Exit 2 Park & Ride",
+      "lat": 41.391609392,
+      "lon": -73.520298448,
+      "lines": ["3"],
+      "platformIds": ["74333", "74334"],
+      "departureRouteIds": ["3165", "3262", "6312"]
+    },
+    {
+      "id": "mill-ridge",
+      "schematicId": "mill-ridge",
+      "name": "Mill Ridge",
+      "lat": 41.388424,
+      "lon": -73.480181,
+      "lines": ["3"],
+      "platformIds": ["74317", "74321"],
+      "departureRouteIds": ["3165", "3167"]
+    },
+    {
+      "id": "74657",
+      "schematicId": "new-milford-high-school",
+      "name": "New Milford High School",
+      "lat": 41.526781823,
+      "lon": -73.423535007,
+      "lines": ["7"],
+      "platformIds": ["74657"],
+      "departureRouteIds": ["3168", "3169"]
+    },
+    {
+      "id": "medical-center",
+      "schematicId": "medical-center",
+      "name": "New Milford Medical Center",
+      "lat": 41.606836204,
+      "lon": -73.403052666,
+      "lines": ["7"],
+      "platformIds": ["74633", "74634"],
+      "departureRouteIds": ["3168", "3169"]
+    },
+    {
+      "id": "74703",
+      "schematicId": "wheels-hub",
+      "name": "Norwalk WHEELS Hub",
+      "lat": 41.118856643,
+      "lon": -73.414211606,
+      "lines": ["7L"],
+      "platformIds": ["74703"],
+      "departureRouteIds": ["3261"]
+    },
+    {
+      "id": "74163",
+      "schematicId": "pulse-point",
+      "name": "Pulse Point",
+      "lat": 41.396496605,
+      "lon": -73.455972641,
+      "lines": ["1", "2", "3", "4", "5", "6", "7", "7L"],
+      "platformIds": ["74163"],
+      "departureRouteIds": [
+        "3160",
+        "3161",
+        "3164",
+        "3165",
+        "3166",
+        "3167",
+        "3168",
+        "3169",
+        "3170",
+        "3261",
+        "3262",
+        "6210",
+        "6312",
+        "6383"
+      ]
+    },
+    {
+      "id": "74388",
+      "schematicId": "ymca",
+      "name": "Regional YMCA",
+      "lat": 41.452610816,
+      "lon": -73.403807904,
+      "lines": ["4"],
+      "platformIds": ["74388"],
+      "departureRouteIds": ["3166"]
+    },
+    {
+      "id": "74474",
+      "schematicId": "reynolds-ridge",
+      "name": "Reynolds Ridge",
+      "lat": 41.38222995,
+      "lon": -73.396907729,
+      "lines": ["5"],
+      "platformIds": ["74474"],
+      "departureRouteIds": ["3161"]
+    },
+    {
+      "id": "74382",
+      "schematicId": "shoprite-brookfield",
+      "name": "ShopRite Plaza",
+      "lat": 41.437634,
+      "lon": -73.406338,
+      "lines": ["4", "7"],
+      "platformIds": ["74382"],
+      "departureRouteIds": ["3166", "3168", "3169", "6210"]
+    },
+    {
+      "id": "stew-leonards",
+      "schematicId": "stew-leonards",
+      "name": "Stew Leonard's",
+      "lat": 41.426671,
+      "lon": -73.417699,
+      "lines": ["4", "7"],
+      "platformIds": ["74374", "74375"],
+      "departureRouteIds": ["3166", "3168", "3169", "6210"]
+    },
+    {
+      "id": "74206",
+      "schematicId": "town-park",
+      "name": "Town Park",
+      "lat": 41.424263,
+      "lon": -73.451021,
+      "lines": ["1"],
+      "platformIds": ["74206"],
+      "departureRouteIds": ["3160"]
+    },
+    {
+      "id": "wilton-center",
+      "schematicId": "wilton-center",
+      "name": "Wilton Center",
+      "lat": 41.195633362,
+      "lon": -73.432875102,
+      "lines": ["7L"],
+      "platformIds": ["74700", "74705"],
+      "departureRouteIds": ["3261"]
+    }
+  ]
+}
