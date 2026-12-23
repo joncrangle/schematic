@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
   decodeMappedStationDepartures,
   fetchMappedStationDepartures,
@@ -81,88 +81,6 @@ describe("network station countdowns", () => {
   });
 });
 
-describe("a board that publishes clock times without a date", () => {
-  it("places them near the read and skips a call with an empty bus number", () => {
-    const at = Date.parse("2026-01-10T23:30:00-05:00");
-    const arrivals = decodeMappedStationDepartures(
-      [
-        { route: "R", at: "12:05 am", bus: "942" },
-        { route: "R", at: "12:20 am", bus: "" },
-      ],
-      "stop",
-      {
-        routesPath: "$",
-        routeIdField: "route",
-        departuresField: "$",
-        timeField: "at",
-        timeFormat: "clock-12h",
-        timeZone: "America/New_York",
-        realtimePresenceField: "bus",
-      },
-      undefined,
-      at,
-    );
-    expect(arrivals).toMatchObject([{ predictedTime: at + 35 * 60_000, isRealtime: true }]);
-  });
-});
-
-describe("a board that publishes epoch seconds", () => {
-  it("reads predicted and scheduled times and skips a timetable row", () => {
-    const at = Date.parse("2026-01-10T12:00:00Z");
-    const seconds = at / 1000;
-    const arrivals = decodeMappedStationDepartures(
-      [
-        { route: "R", predicted: seconds + 300, scheduled: seconds + 240 },
-        { route: "R", predicted: null, scheduled: seconds + 900 },
-      ],
-      "stop",
-      {
-        routesPath: "$",
-        routeIdField: "route",
-        departuresField: "$",
-        timeField: "predicted",
-        scheduledTimeField: "scheduled",
-        timeFormat: "epoch-seconds",
-        realtimePresenceField: "predicted",
-      },
-      undefined,
-      at,
-    );
-    expect(arrivals).toMatchObject([{ predictedTime: at + 300_000, delaySeconds: 60 }]);
-  });
-});
-
-describe("a board that is the only departure source", () => {
-  it("keeps timetable calls, marks the predicted one live and drops a canceled one", () => {
-    const at = Date.parse("2026-01-10T12:00:00Z");
-    const seconds = at / 1000;
-    const arrivals = decodeMappedStationDepartures(
-      [
-        { route: "R", predicted: seconds + 300, scheduled: seconds + 240, status: "late" },
-        { route: "R", predicted: null, scheduled: seconds + 900, status: "scheduled" },
-        { route: "R", predicted: null, scheduled: seconds + 1200, status: "canceled" },
-      ],
-      "stop",
-      {
-        routesPath: "$",
-        routeIdField: "route",
-        departuresField: "$",
-        timeField: "predicted",
-        scheduledTimeField: "scheduled",
-        timeFormat: "epoch-seconds",
-        realtimeMarkerField: "predicted",
-        cancelledField: "status",
-      },
-      undefined,
-      at,
-    );
-    expect(arrivals).toMatchObject([
-      { predictedTime: at + 300_000, isRealtime: true },
-      { predictedTime: at + 900_000, isRealtime: false },
-    ]);
-  });
-});
-
 describe("a board that needs its public page's token", () => {
   const row = { day: "2026-01-10T00:00:00", at: "12:05 pm", train: "P1", live: true };
   /** Answers only to the newest token, as the page's own server does. */
@@ -224,45 +142,4 @@ describe("a board that needs its public page's token", () => {
     expect(await read(fetcher, now + 120_000)).toHaveLength(1);
     expect(seen).toEqual({ token: 3, reads: 4 });
   });
-});
-
-it("waits once for a host that answers no stop, then asks again after half a minute", async () => {
-  vi.useFakeTimers();
-  try {
-    const upstream = vi.fn(
-      (_url: string, init?: RequestInit) =>
-        new Promise<Response>((_, reject) =>
-          init?.signal?.addEventListener("abort", () => reject(init.signal!.reason)),
-        ),
-    );
-    const read = (stopId: string) =>
-      fetchMappedStationDepartures(
-        { agencyId: "sample", fetch: upstream as unknown as typeof fetch, now: () => Date.now() },
-        {
-          kind: "station_departures",
-          format: "json",
-          url: "https://silent.test/stop?id={stopId}",
-          responseMapping: {
-            routesPath: "$",
-            routeIdField: "route",
-            departuresField: "$",
-            timeField: "at",
-          },
-        },
-        stopId,
-      );
-    const first = expect(read("one")).rejects.toThrow("Timed out");
-    await vi.advanceTimersByTimeAsync(8_000);
-    await first;
-    await expect(read("two")).rejects.toThrow("did not answer");
-    expect(upstream).toHaveBeenCalledTimes(1);
-
-    await vi.advanceTimersByTimeAsync(30_000);
-    const later = expect(read("three")).rejects.toThrow("Timed out");
-    await vi.advanceTimersByTimeAsync(8_000);
-    await later;
-    expect(upstream).toHaveBeenCalledTimes(2);
-  } finally {
-    vi.useRealTimers();
-  }
 });

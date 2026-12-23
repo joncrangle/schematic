@@ -52,27 +52,14 @@ function departureTime(value: string, timeZone?: string, localTimeNow?: number):
     throw new Error("Departure timestamp requires an offset or declared time zone");
   return Date.parse(value);
 }
-/** Reads "1:05 pm" on the day its row gives, or else on the day nearest the read. */
-function clockTime(clock: unknown, timeZone: string, now: number, date?: unknown): number {
+/** Reads "1:05 pm" on the day its row gives. */
+function clockTime(date: unknown, clock: unknown, timeZone: string): number {
+  const day = /^(\d{4}-\d{2}-\d{2})(?:T00:00:00)?$/.exec(String(date))?.[1];
   const [, hour, minute, half] =
     /^(1[0-2]|0?[1-9]):([0-5]\d) ?([ap])\.?m\.?$/i.exec(String(clock)) ?? [];
-  if (!hour) throw new Error("Invalid departure clock time");
+  if (!day || !hour) throw new Error("Invalid departure clock time");
   const hours = (Number(hour) % 12) + (half!.toLowerCase() === "p" ? 12 : 0);
-  const time = `${String(hours).padStart(2, "0")}:${minute}:00`;
-  if (date === undefined) return departureTime(time, timeZone, now);
-  const day = /^(\d{4}-\d{2}-\d{2})(?:T00:00:00)?$/.exec(String(date))?.[1];
-  if (!day) throw new Error("Invalid departure clock date");
-  return parseWallClock(`${day} ${time}`, timeZone);
-}
-const EPOCH_UNIT_MS: Partial<Record<string, number>> = {
-  "epoch-seconds": 1000,
-  "epoch-milliseconds": 1,
-};
-function epochTime(value: unknown, unitMs: number): number {
-  return typeof value === "number" && value > 0 ? value * unitMs : NaN;
-}
-function isCancelled(value: unknown): boolean {
-  return mappedFlag(value) || /^(?:cancell?ed|skipped)$/i.test(String(value));
+  return parseWallClock(`${day} ${String(hours).padStart(2, "0")}:${minute}:00`, timeZone);
 }
 function mappedField(value: unknown, path: string | undefined): unknown {
   if (!path) return undefined;
@@ -255,24 +242,15 @@ export function decodeMappedStationDepartures(
             updatedAt !== undefined
             ? updatedAt + time * 1000
             : NaN
-          : epochUnitMs
-            ? epochTime(rawTime, epochUnitMs)
-            : mapping.timeFormat === "clock-12h"
-              ? clockTime(
-                  rawTime,
-                  mapping.timeZone!,
-                  now,
-                  mapping.dateField
-                    ? (mappedField(departure, mapping.dateField) ?? null)
-                    : undefined,
+          : mapping.timeFormat === "clock-12h"
+            ? clockTime(mappedField(departure, mapping.dateField), rawTime, mapping.timeZone!)
+            : typeof time === "string"
+              ? departureTime(
+                  time,
+                  mapping.timeZone,
+                  mapping.timeFormat === "local-time" ? now : undefined,
                 )
-              : typeof time === "string"
-                ? departureTime(
-                    time,
-                    mapping.timeZone,
-                    mapping.timeFormat === "local-time" ? now : undefined,
-                  )
-                : NaN;
+              : NaN;
       if (!Number.isFinite(predictedTime))
         throw new Error("Invalid absolute station departure timestamp");
       const scheduledTime = scheduled ?? predictedTime;
@@ -325,13 +303,6 @@ interface CachedRead {
 }
 const reads = new WeakMap<typeof fetch, Map<string, CachedRead>>();
 
-/** A board asks for many stops, so a host that answers none is waited on once, not per batch. */
-const HOST_SILENCE_MS = 30_000;
-const hosts = new WeakMap<
-  typeof fetch,
-  Map<string, { readonly answeredAt: number; readonly silentUntil: number }>
->();
-
 /** WordPress nonces last at least twelve hours, so an hour-old one still works. */
 const PAGE_TOKEN_MS = 60 * 60 * 1000;
 /** Held in memory alone and never logged. */
@@ -375,21 +346,6 @@ async function withPageToken<Value>(
   const value = await read({ ...feed.headers, [headerName]: token });
   tokens.set(url, { expiresAt: now + PAGE_TOKEN_MS, token });
   return value;
-}
-
-function requestedStopId(feed: MappedFeed, stopId: string): string {
-  const id = feed.requestStopIdPattern
-    ? new RegExp(feed.requestStopIdPattern, "u").exec(stopId)?.[1]
-    : stopId;
-  if (!id) throw new Error("Stop does not match request identity pattern");
-  return id;
-}
-
-/** A board that reads the same for a stop with no buses left and for one the publisher dropped. */
-export class EmptyBoardError extends Error {
-  constructor() {
-    super("Empty departure board cannot establish service");
-  }
 }
 
 /** Station and surface callers share one bounded read for each stop and credential. */
