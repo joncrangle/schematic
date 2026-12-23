@@ -1,0 +1,842 @@
+{
+  "viewBoxWidth": 1600,
+  "viewBoxHeight": 1120,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Eastside",
+      "color": "#38A800",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 1220,
+          "y": 600
+        },
+        {
+          "x": 1320,
+          "y": 500
+        },
+        {
+          "x": 1220,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Irving",
+      "color": "#229DF1",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 720,
+          "y": 520
+        },
+        {
+          "x": 420,
+          "y": 520
+        },
+        {
+          "x": 720,
+          "y": 520
+        },
+        {
+          "x": 800,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Pueblo Mall",
+      "color": "#D8A100",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 160
+        },
+        {
+          "x": 880,
+          "y": 80
+        },
+        {
+          "x": 800,
+          "y": 160
+        },
+        {
+          "x": 800,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Highland Park",
+      "color": "#19337C",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 420,
+          "y": 600
+        },
+        {
+          "x": 300,
+          "y": 720
+        },
+        {
+          "x": 220,
+          "y": 720
+        },
+        {
+          "x": 300,
+          "y": 720
+        },
+        {
+          "x": 420,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Highway 50 West",
+      "color": "#D0091A",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 400
+        },
+        {
+          "x": 520,
+          "y": 120
+        },
+        {
+          "x": 400,
+          "y": 120
+        },
+        {
+          "x": 520,
+          "y": 120
+        },
+        {
+          "x": 800,
+          "y": 400
+        },
+        {
+          "x": 800,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "University",
+      "color": "#CFB7E6",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 880,
+          "y": 520
+        },
+        {
+          "x": 1040,
+          "y": 520
+        },
+        {
+          "x": 1100,
+          "y": 460
+        },
+        {
+          "x": 1100,
+          "y": 200
+        },
+        {
+          "x": 1200,
+          "y": 100
+        },
+        {
+          "x": 1100,
+          "y": 200
+        },
+        {
+          "x": 1100,
+          "y": 460
+        },
+        {
+          "x": 1040,
+          "y": 520
+        },
+        {
+          "x": 880,
+          "y": 520
+        },
+        {
+          "x": 800,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Red Creek Ride",
+      "color": "#B1353F",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 900,
+          "y": 700
+        },
+        {
+          "x": 900,
+          "y": 780
+        },
+        {
+          "x": 840,
+          "y": 840
+        },
+        {
+          "x": 420,
+          "y": 840
+        },
+        {
+          "x": 840,
+          "y": 840
+        },
+        {
+          "x": 900,
+          "y": 780
+        },
+        {
+          "x": 900,
+          "y": 700
+        },
+        {
+          "x": 800,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Lake Ave",
+      "color": "#5C9A4B",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 780
+        },
+        {
+          "x": 640,
+          "y": 940
+        },
+        {
+          "x": 640,
+          "y": 1040
+        },
+        {
+          "x": 500,
+          "y": 1040
+        },
+        {
+          "x": 640,
+          "y": 1040
+        },
+        {
+          "x": 640,
+          "y": 940
+        },
+        {
+          "x": 800,
+          "y": 780
+        },
+        {
+          "x": 800,
+          "y": 600
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Transit Center",
+      "x": 800,
+      "y": 600,
+      "lines": ["1", "3", "6", "7", "8", "9", "11", "12"],
+      "label": {
+        "x": 776,
+        "y": 656,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fourth-fountain",
+      "name": "4th & Fountain",
+      "x": 1020,
+      "y": 600,
+      "lines": ["1"],
+      "label": {
+        "x": 1020,
+        "y": 638,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eighth-amarillo",
+      "name": "8th & Amarillo",
+      "x": 1320,
+      "y": 500,
+      "lines": ["1"],
+      "label": {
+        "x": 1320,
+        "y": 468,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "eighth-fountain",
+      "name": "8th & Fountain",
+      "x": 960,
+      "y": 520,
+      "lines": ["9"],
+      "label": {
+        "x": 960,
+        "y": 488,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "barkman-library",
+      "name": "Barkman Library",
+      "x": 1100,
+      "y": 340,
+      "lines": ["9"],
+      "label": {
+        "x": 1126,
+        "y": 346,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "csu-pueblo",
+      "name": "CSU Pueblo",
+      "x": 1200,
+      "y": 100,
+      "lines": ["9"],
+      "label": {
+        "x": 1226,
+        "y": 106,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "parkview",
+      "name": "Parkview Medical",
+      "x": 800,
+      "y": 440,
+      "lines": ["6", "8"],
+      "label": {
+        "x": 826,
+        "y": 446,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "elizabeth-29th",
+      "name": "29th & Elizabeth",
+      "x": 800,
+      "y": 300,
+      "lines": ["6"],
+      "label": {
+        "x": 826,
+        "y": 306,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pueblo-crossing",
+      "name": "Pueblo Crossing",
+      "x": 880,
+      "y": 80,
+      "lines": ["6"],
+      "label": {
+        "x": 906,
+        "y": 86,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "park-west",
+      "name": "Park West Medical",
+      "x": 400,
+      "y": 120,
+      "lines": ["8"],
+      "label": {
+        "x": 374,
+        "y": 126,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cmhip",
+      "name": "CMHIP",
+      "x": 580,
+      "y": 520,
+      "lines": ["3"],
+      "label": {
+        "x": 580,
+        "y": 488,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "graham",
+      "name": "13th & Graham",
+      "x": 420,
+      "y": 520,
+      "lines": ["3"],
+      "label": {
+        "x": 394,
+        "y": 526,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pueblo-community-college",
+      "name": "Pueblo Community College",
+      "x": 540,
+      "y": 600,
+      "lines": ["7"],
+      "label": {
+        "x": 540,
+        "y": 638,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "northern-walmart",
+      "name": "Northern Walmart",
+      "x": 220,
+      "y": 720,
+      "lines": ["7"],
+      "label": {
+        "x": 220,
+        "y": 758,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pecos-center",
+      "name": "Pecos Community Center",
+      "x": 900,
+      "y": 740,
+      "lines": ["11"],
+      "label": {
+        "x": 926,
+        "y": 746,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "prairie-walgreens",
+      "name": "Prairie Walgreens",
+      "x": 420,
+      "y": 840,
+      "lines": ["11"],
+      "label": {
+        "x": 420,
+        "y": 878,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "abriendo-library",
+      "name": "Abriendo Library",
+      "x": 800,
+      "y": 740,
+      "lines": ["12"],
+      "label": {
+        "x": 774,
+        "y": 746,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "st-mary-corwin",
+      "name": "St. Mary-Corwin",
+      "x": 640,
+      "y": 980,
+      "lines": ["12"],
+      "label": {
+        "x": 666,
+        "y": 986,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "granada",
+      "name": "2828 Granada",
+      "x": 500,
+      "y": 1040,
+      "lines": ["12"],
+      "label": {
+        "x": 474,
+        "y": 1046,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["transit-center", "fourth-fountain", "eighth-amarillo"],
+    "9": ["transit-center", "eighth-fountain", "barkman-library", "csu-pueblo"],
+    "6": ["transit-center", "parkview", "elizabeth-29th", "pueblo-crossing"],
+    "8": ["transit-center", "parkview", "park-west"],
+    "3": ["transit-center", "cmhip", "graham"],
+    "7": ["transit-center", "pueblo-community-college", "northern-walmart"],
+    "11": ["transit-center", "pecos-center", "prairie-walgreens"],
+    "12": ["transit-center", "abriendo-library", "st-mary-corwin", "granada"]
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 1150,
+      "y": 568,
+      "color": "#38A800",
+      "textColor": "#000000"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 1132,
+      "y": 240,
+      "color": "#CFB7E6",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 832,
+      "y": 210,
+      "color": "#D8A100",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 620,
+      "y": 186,
+      "color": "#D0091A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 500,
+      "y": 488,
+      "color": "#229DF1",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 330,
+      "y": 656,
+      "color": "#19337C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 620,
+      "y": 872,
+      "color": "#B1353F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 672,
+      "y": 1010,
+      "color": "#5C9A4B",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1600,
+      "minY": 0,
+      "maxY": 1120
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -104.662,
+    "refLonEast": -104.564,
+    "refXWest": 220,
+    "refXEast": 1320,
+    "refLatNorth": 38.332,
+    "refLatSouth": 38.218,
+    "refYNorth": 80,
+    "refYSouth": 1040
+  },
+  "stationIndex": [
+    {
+      "id": "3460741",
+      "schematicId": "graham",
+      "name": "13th & Graham",
+      "lat": 38.27885863,
+      "lon": -104.6406444,
+      "lines": ["3"],
+      "platformIds": ["3460741"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "3460853",
+      "schematicId": "granada",
+      "name": "2828 Granada",
+      "lat": 38.21844054,
+      "lon": -104.644549,
+      "lines": ["12"],
+      "platformIds": ["3460853"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "3460997",
+      "schematicId": "elizabeth-29th",
+      "name": "29th & Elizabeth",
+      "lat": 38.29818712,
+      "lon": -104.616325,
+      "lines": ["6"],
+      "platformIds": ["3460997"],
+      "departureRouteIds": ["6", "8"]
+    },
+    {
+      "id": "3460883",
+      "schematicId": "fourth-fountain",
+      "name": "4th & Fountain",
+      "lat": 38.27079974,
+      "lon": -104.5979507,
+      "lines": ["1"],
+      "platformIds": ["3460883"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "3460872",
+      "schematicId": "eighth-amarillo",
+      "name": "8th & Amarillo",
+      "lat": 38.27560297,
+      "lon": -104.5650622,
+      "lines": ["1"],
+      "platformIds": ["3460872"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "3460750",
+      "schematicId": "eighth-fountain",
+      "name": "8th & Fountain",
+      "lat": 38.27464831,
+      "lon": -104.5984738,
+      "lines": ["9"],
+      "platformIds": ["3460750"],
+      "departureRouteIds": ["1", "10", "13", "9"]
+    },
+    {
+      "id": "3460983",
+      "schematicId": "abriendo-library",
+      "name": "Abriendo Library",
+      "lat": 38.25952714,
+      "lon": -104.6216994,
+      "lines": ["12"],
+      "platformIds": ["3460983"],
+      "departureRouteIds": ["12", "4"]
+    },
+    {
+      "id": "3460921",
+      "schematicId": "barkman-library",
+      "name": "Barkman Library",
+      "lat": 38.29012099,
+      "lon": -104.5953373,
+      "lines": ["9"],
+      "platformIds": ["3460921"],
+      "departureRouteIds": ["10", "13"]
+    },
+    {
+      "id": "3460690",
+      "schematicId": "cmhip",
+      "name": "CMHIP",
+      "lat": 38.28247269,
+      "lon": -104.627815,
+      "lines": ["3"],
+      "platformIds": ["3460690"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "4251949",
+      "schematicId": "csu-pueblo",
+      "name": "CSU Pueblo",
+      "lat": 38.313114,
+      "lon": -104.57905,
+      "lines": ["9"],
+      "platformIds": ["4251949"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "3460949",
+      "schematicId": "northern-walmart",
+      "name": "Northern Walmart",
+      "lat": 38.23412386,
+      "lon": -104.662227,
+      "lines": ["7"],
+      "platformIds": ["3460949"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "3460912",
+      "schematicId": "park-west",
+      "name": "Park West Medical",
+      "lat": 38.31037166,
+      "lon": -104.658461,
+      "lines": ["8"],
+      "platformIds": ["3460912"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "parkview",
+      "schematicId": "parkview",
+      "name": "Parkview Medical",
+      "lat": 38.282038,
+      "lon": -104.611725,
+      "lines": ["6", "8"],
+      "platformIds": ["3460828", "3460992"],
+      "departureRouteIds": ["6", "8"]
+    },
+    {
+      "id": "3460962",
+      "schematicId": "pecos-center",
+      "name": "Pecos Community Center",
+      "lat": 38.23839376,
+      "lon": -104.5856145,
+      "lines": ["11"],
+      "platformIds": ["3460962"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "3460974",
+      "schematicId": "prairie-walgreens",
+      "name": "Prairie Walgreens",
+      "lat": 38.24390947,
+      "lon": -104.6452578,
+      "lines": ["11"],
+      "platformIds": ["3460974"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "3460934",
+      "schematicId": "pueblo-community-college",
+      "name": "Pueblo Community College",
+      "lat": 38.26211088,
+      "lon": -104.637122,
+      "lines": ["7"],
+      "platformIds": ["3460934"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "3461009",
+      "schematicId": "pueblo-crossing",
+      "name": "Pueblo Crossing",
+      "lat": 38.33220087,
+      "lon": -104.6225918,
+      "lines": ["6"],
+      "platformIds": ["3461009"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "3460866",
+      "schematicId": "st-mary-corwin",
+      "name": "St. Mary-Corwin",
+      "lat": 38.23278325,
+      "lon": -104.6251114,
+      "lines": ["12"],
+      "platformIds": ["3460866"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "3460986",
+      "schematicId": "transit-center",
+      "name": "Transit Center",
+      "lat": 38.26871737,
+      "lon": -104.61063,
+      "lines": ["1", "11", "12", "3", "6", "7", "8", "9"],
+      "platformIds": ["3460986"],
+      "departureRouteIds": ["1", "10", "11", "12", "13", "2", "3", "4", "5", "6", "7", "8", "9"]
+    }
+  ],
+  "stationAliases": {
+    "code:5000": "transit-center",
+    "code:5201": "fourth-fountain",
+    "code:5213": "eighth-amarillo",
+    "code:5225": "eighth-fountain",
+    "code:5256": "barkman-library",
+    "code:6209": "csu-pueblo",
+    "code:5134": "parkview",
+    "code:5133": "parkview",
+    "code:6105": "elizabeth-29th",
+    "code:7105": "pueblo-crossing",
+    "code:6150": "park-west",
+    "code:5138": "cmhip",
+    "code:5142": "graham",
+    "code:4880": "pueblo-community-college",
+    "code:4574": "northern-walmart",
+    "code:4903": "pecos-center",
+    "code:4689": "prairie-walgreens",
+    "code:4925": "abriendo-library",
+    "code:4759": "st-mary-corwin",
+    "code:4491": "granada"
+  }
+}
