@@ -682,6 +682,8 @@ import beeLineManifestRaw from "./us/ny/bee-line/manifest.json";
 import beeLineSchematicRaw from "./us/ny/bee-line/schematic.json";
 import westmorelandTransitManifestRaw from "./us/pa/westmoreland-transit/manifest.json";
 import westmorelandTransitSchematicRaw from "./us/pa/westmoreland-transit/schematic.json";
+import crawfordAreaTransitManifestRaw from "./us/pa/crawford-area-transit/manifest.json";
+import crawfordAreaTransitSchematicRaw from "./us/pa/crawford-area-transit/schematic.json";
 import hartransitManifestRaw from "./us/ct/hartransit/manifest.json";
 import hartransitSchematicRaw from "./us/ct/hartransit/schematic.json";
 import davenportCitibusManifestRaw from "./us/ia/davenport-citibus/manifest.json";
@@ -1063,6 +1065,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(cdtaManifestRaw, cdtaSchematicRaw),
   lazyDefinition(duluthTransitManifestRaw, duluthTransitSchematicRaw),
   lazyDefinition(westmorelandTransitManifestRaw, westmorelandTransitSchematicRaw),
+  lazyDefinition(crawfordAreaTransitManifestRaw, crawfordAreaTransitSchematicRaw),
   lazyDefinition(hartransitManifestRaw, hartransitSchematicRaw),
   lazyDefinition(ncrtdManifestRaw, ncrtdSchematicRaw),
   lazyDefinition(hernandoCountyThebusManifestRaw, hernandoCountyThebusSchematicRaw),

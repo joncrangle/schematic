@@ -721,6 +721,14 @@
       },
       "tripBuckets": 1
     },
+    "crawford-area-transit": {
+      "sourceHash": "637ce4f418f3e517ad235a70e402c4b582394bbd22b9c1dcfe28e79516b40b96",
+      "generation": "9359612508564e6a1d124639e21e30709f9cdf13c5cdbf26fd4d31e0c892309a",
+      "scope": {
+        "hash": "8da4a192abd5f7fdc2b8f54c2d8d9a94f5651c3b9eff13dd2e563b42070906f3",
+        "bytes": 3946
+      }
+    },
     "creston-valley": {
       "sourceHash": "3153738eb0b84d744431f852d15bc87e72f2444412a2220b1d64b4ddf41a899f",
       "generation": "1f3bbbc068dd1877f4431a2c9ff5bba98247b53e6e1c0f35dee18ddd3a527528",
