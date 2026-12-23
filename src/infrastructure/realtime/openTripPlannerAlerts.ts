@@ -1,17 +1,26 @@
 import * as Schema from "effect/Schema";
 
+const Text = Schema.optional(Schema.NullOr(Schema.String));
+const RouteRef = Schema.Struct({ mode: Text, shortName: Text });
+const StopRef = Schema.Struct({
+  gtfsId: Text,
+  name: Text,
+  vehicleMode: Text,
+  locationType: Text,
+});
+/** One member of the `AlertEntity` union, with the fields each type is asked for. */
 const Entity = Schema.Struct({
   __typename: Schema.String,
-  gtfsId: Schema.optional(Schema.String),
-  name: Schema.optional(Schema.String),
-  shortName: Schema.optional(Schema.NullOr(Schema.String)),
-  mode: Schema.optional(Schema.NullOr(Schema.String)),
-  vehicleMode: Schema.optional(Schema.NullOr(Schema.String)),
+  ...StopRef.fields,
+  ...RouteRef.fields,
+  routeType: Schema.optional(Schema.NullOr(Schema.Int)),
+  route: Schema.optional(Schema.NullOr(RouteRef)),
+  trip: Schema.optional(Schema.NullOr(Schema.Struct({ route: RouteRef }))),
 });
 const Row = Schema.Struct({
   id: Schema.String,
   alertHeaderText: Schema.NullOr(Schema.String),
-  alertDescriptionText: Schema.String,
+  alertDescriptionText: Schema.NullOr(Schema.String),
   alertEffect: Schema.NullOr(Schema.String),
   effectiveStartDate: Schema.NullOr(Schema.Int),
   effectiveEndDate: Schema.NullOr(Schema.Int),
@@ -23,13 +32,57 @@ const Document = Schema.Struct({
   data: Schema.Struct({ alerts: Schema.Array(Schema.Unknown) }),
 });
 
+/** GTFS route types that are known not to be a subway, basic and extended. */
+const isOtherRouteType = (type: number) =>
+  [0, 2, 3, 4, 5, 6, 7, 11, 12].includes(type) ||
+  (type >= 200 && type < 300) ||
+  (type >= 700 && type < 1000);
+
+type Scope = { route: string } | { stop: typeof StopRef.Type } | "network" | "other";
+
+function routeScope(route: typeof RouteRef.Type | null | undefined): Scope {
+  if (!route?.mode) return "network";
+  if (route.mode !== "SUBWAY") return "other";
+  return route.shortName ? { route: route.shortName } : "network";
+}
+
+function stopScope(stop: typeof StopRef.Type | null | undefined): Scope {
+  if (!stop) return "network";
+  // A station's mode is drawn from all its bays, so a subway station can report BUS.
+  if (stop.vehicleMode && stop.vehicleMode !== "SUBWAY" && stop.locationType !== "STATION")
+    return "other";
+  return stop.gtfsId && stop.name ? { stop } : "network";
+}
+
+/** What one entity says the alert covers. Anything it doesn't say plainly is the whole network. */
+function scopeOf(entity: typeof Entity.Type): Scope {
+  switch (entity.__typename) {
+    case "Route":
+      return routeScope(entity);
+    case "Stop":
+      return stopScope(entity);
+    case "Pattern":
+    case "StopOnRoute":
+    case "Trip":
+      return routeScope(entity.route);
+    case "StopOnTrip":
+      return routeScope(entity.trip?.route);
+    case "RouteType":
+      return typeof entity.routeType === "number" && isOtherRouteType(entity.routeType)
+        ? "other"
+        : "network";
+    default:
+      return "network";
+  }
+}
+
 const instant = (seconds: number) => new Date(seconds * 1000).toISOString();
 /** Planner ids are `FEED:id`; the part after the feed is the static one. */
 const staticId = (id: string) => id.slice(id.indexOf(":") + 1);
 
 /**
  * Reads an OpenTripPlanner `alerts` query for a subway operator that shares its planner with
- * buses. A row is kept when it names a subway line or station, or names nothing. A row that
+ * buses. A row is dropped only when every entity positively names another mode. A row that
  * can't be read leaves the read partial.
  */
 export function normalizeOpenTripPlannerSubwayAlerts(payload: unknown) {
@@ -41,32 +94,28 @@ export function normalizeOpenTripPlannerSubwayAlerts(payload: unknown) {
   const alerts = rows.flatMap((value) => {
     const decoded = decodeRow(value);
     const row = decoded._tag === "Some" ? decoded.value : undefined;
-    const description = row?.alertDescriptionText.trim();
+    const header = row?.alertHeaderText?.trim();
+    const description = row?.alertDescriptionText?.trim() || header;
     if (!row || !description) {
       unread++;
       return [];
     }
-    const { entities } = row;
-    if (
-      entities.length &&
-      !entities.some((entity) => entity.mode === "SUBWAY" || entity.vehicleMode === "SUBWAY")
-    )
-      return [];
-    const routes = entities.flatMap((entity) =>
-      entity.__typename === "Route" && entity.mode === "SUBWAY" && entity.shortName
-        ? [entity.shortName]
-        : [],
-    );
-    const stops = entities.flatMap((entity) =>
-      entity.__typename === "Stop" && entity.gtfsId && entity.name ? [entity] : [],
-    );
+    const scopes = row.entities.map(scopeOf);
+    if (scopes.length && scopes.every((scope) => scope === "other")) return [];
+    const isNetwork = !scopes.length || scopes.includes("network");
+    const routes = isNetwork
+      ? []
+      : [...new Set(scopes.flatMap((s) => (typeof s === "object" && "route" in s ? s.route : [])))];
+    const stops = isNetwork
+      ? []
+      : scopes.flatMap((s) => (typeof s === "object" && "stop" in s ? [s.stop] : []));
     const isAccess = row.alertEffect === "ACCESSIBILITY_ISSUE";
     // An alert that names a line covers it; only one naming stations alone is held to them.
     const stopScoped = !routes.length && stops.length > 0;
     return [
       {
         id: row.id,
-        title: row.alertHeaderText?.trim() || description,
+        title: header || description,
         description,
         category: isAccess ? "accessibility" : "service",
         effect: row.alertEffect ?? "UNKNOWN_EFFECT",

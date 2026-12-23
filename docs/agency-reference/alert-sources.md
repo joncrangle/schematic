@@ -2231,15 +2231,23 @@ parser.
 
 The `opentripplanner-subway-alerts` JSON parser reads an OpenTripPlanner GraphQL
 `alerts` query, posted with `method: "POST"` and a `body` holding the `query`. It
-is for a subway operator whose planner also carries its buses: a row is kept when
-one of its entities is a subway route or station, or when it names none. The
-query must ask for `id`, `alertHeaderText`, `alertDescriptionText`,
+is for a subway operator whose planner also carries its buses. A row is dropped
+only when every entity positively names another mode: a route, pattern, trip or
+route type of a known non-subway mode, or a single non-subway stop. A station's
+`vehicleMode` comes from all its bays and never drops a row. A subway route
+covers its line and stops alone stay on those stops. Anything else, such as an
+agency or an unknown entity or no entity, is network-wide.
+
+The query must ask for `id`, `alertHeaderText`, `alertDescriptionText`,
 `alertEffect`, `effectiveStartDate`, `effectiveEndDate` and `entities` with
-`__typename`, `gtfsId`, `name`, `shortName`, `mode` and `vehicleMode`. A named
-route covers the line, so declare a `routeLineMap` where its short names differ
-from the static ones. Alerts naming only stations stay on those stations. GraphQL
-errors fail the read, and a row that can't be read leaves it partial. The daemon
-has the same parser.
+`__typename` and, per type: `shortName` and `mode` on `Route`; `routeType` on
+`RouteType`; `gtfsId`, `name`, `vehicleMode` and `locationType` on `Stop`;
+`route { shortName mode }` on `Pattern`, `StopOnRoute` and `Trip`; and
+`trip { route { shortName mode } }` on `StopOnTrip`. A field left out reads as
+network-wide. Declare a `routeLineMap` where the planner's short names differ
+from the static ones. A headline alone stands in for a missing description.
+GraphQL errors fail the read, and a row that can't be read leaves it partial.
+The daemon has the same parser.
 
 ## Incident messages and component notices
 
