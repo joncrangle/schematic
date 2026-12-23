@@ -765,6 +765,37 @@
     }
   },
   {
+    "id": "amtrak-detroit-ddot-detroit",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Detroit",
+        "feedStopIds": [
+          "DET"
+        ]
+      },
+      {
+        "agencyId": "detroit-ddot",
+        "stationName": "Woodward & Baltimore",
+        "feedStopIds": [
+          "153",
+          "2002",
+          "2003",
+          "2005",
+          "2303",
+          "4823",
+          "4881",
+          "5436",
+          "5452",
+          "5462",
+          "5464",
+          "5653",
+          "96"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-dutchess-county-transit-metro-north-ucat-via-poughkeepsieamtrak",
     "endpoints": [
       {
@@ -2634,65 +2665,6 @@
         ]
       }
     ]
-  },
-  {
-    "id": "amtrak-flixbus-us-pierce-transit-st-express-tacoma",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Tacoma",
-        "feedStopIds": [
-          "TAC"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Tacoma (G St & Puyallup Ave)",
-        "feedStopIds": [
-          "a7137a16-4794-48ce-84b9-0b4bd47dd62b"
-        ]
-      },
-      {
-        "agencyId": "pierce-transit",
-        "stationName": "Tacoma Dome Station",
-        "stationId": "tacoma-dome",
-        "feedStopIds": [
-          "1515",
-          "1820",
-          "1821",
-          "1822",
-          "1920",
-          "2271",
-          "2456",
-          "808"
-        ]
-      },
-      {
-        "agencyId": "st-express",
-        "stationName": "Tacoma Dome Station",
-        "stationId": "tacoma-dome",
-        "feedStopIds": [
-          "pierce:1274",
-          "pierce:1515",
-          "pierce:1701",
-          "pierce:1819",
-          "pierce:1821",
-          "pierce:1920",
-          "pierce:195"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "st-express": {
-        "dx": 94,
-        "dy": 28
-      },
-      "pierce-transit": {
-        "dx": 79,
-        "dy": -36,
-        "layout": "vertical"
-      }
-    }
   },
   {
     "id": "amtrak-flixbus-us-pittsfieldamtrak",
@@ -4861,6 +4833,64 @@
     ]
   },
   {
+    "id": "amtrak-st-express-tacoma",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Tacoma",
+        "feedStopIds": [
+          "TAC"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Tacoma Dome Station",
+        "stationId": "tacoma-dome",
+        "feedStopIds": [
+          "pierce:1515",
+          "pierce:1701",
+          "pierce:1819",
+          "pierce:1821",
+          "pierce:1920",
+          "pierce:195"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Tacoma (G St & Puyallup Ave)",
+        "feedStopIds": [
+          "a7137a16-4794-48ce-84b9-0b4bd47dd62b"
+        ]
+      },
+      {
+        "agencyId": "pierce-transit",
+        "stationName": "Tacoma Dome Station",
+        "stationId": "tacoma-dome",
+        "feedStopIds": [
+          "1515",
+          "1820",
+          "1821",
+          "1822",
+          "1920",
+          "2271",
+          "2456",
+          "808"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "st-express": {
+        "dx": 94,
+        "dy": 28
+      },
+      "pierce-transit": {
+        "dx": 79,
+        "dy": -36,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
     "id": "amtrak-stanford-marguerite-fremont",
     "endpoints": [
       {
@@ -5615,6 +5645,23 @@
         "feedStopIds": [
           "03689"
         ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-gojo-jonesboro-regionaltransfer",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Jonesboro (JET Transfer Station)",
+        "feedStopIds": [
+          "689969d1-585c-49d1-9965-bc000b6fe951"
+        ]
+      },
+      {
+        "agencyId": "gojo-jonesboro",
+        "stationName": "Regional Transfer Station",
+        "stationId": "regional-transfer-station"
       }
     ]
   },
