@@ -1044,6 +1044,18 @@
   ],
   "exclusions": [
     {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationId": "minneapolis",
+        "stationName": "Minneapolis"
+      },
+      "right": {
+        "agencyId": "maple-grove-transit",
+        "stationId": "4th-hennepin",
+        "stationName": "4th St N & Hennepin Ave"
+      }
+    },
+    {
       "left": { "agencyId": "flixbus-us", "stationName": "Santa Maria (IHOP)" },
       "right": {
         "agencyId": "santa-maria-regional-transit",
