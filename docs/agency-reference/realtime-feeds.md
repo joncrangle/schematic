@@ -18,6 +18,7 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 | `fleet_integrations`   | Supplemental live vehicle positions; see [Fleet Integrations](#fleet-integrations)                                     |
 | `transloc`             | Ride Systems JSON tracking; see [TransLoc](#transloc-ride-systems)                                                     |
 | `etaspot`              | ETA SPOT rider service, for tenants without its GTFS-Realtime export; see [ETA SPOT](#eta-spot-rider-service)          |
+| `opentripplanner`      | OpenTripPlanner GraphQL stop departures; see [OpenTripPlanner](#opentripplanner)                                       |
 | `bustime`              | Clever Devices XML or JSON tracking; see [BusTime](#clever-devices-bustime)                                            |
 | `connexionz`           | Trapeze Connexionz stop countdowns and route positions; see [Connexionz](#connexionz)                                  |
 | `connexionz_boards`    | Connexionz stop countdowns beside GTFS-RT; see [boards beside GTFS-RT](#connexionz-boards-beside-gtfs-rt)              |
@@ -723,6 +724,18 @@ The route view frames the declared service area so moving vehicles stay in view,
 and explicitly states that stop predictions are unavailable. Failed reads show
 unavailable status, or last-known positions marked stale after a previous success. Services with real stop predictions should use
 those feeds instead.
+
+## OpenTripPlanner
+
+Declare `kind: "opentripplanner"`, `format: "json"`, the GraphQL `url`, the
+`feedId` the planner puts before static ids, and the static `routeIds` to show.
+Declare `routeIdField: "short_name"` when the static ids come from route short
+names. Core posts each station's stop ids to `stops(ids:)` and reads upcoming boarding
+calls. Stop and route ids must be the static ones; trip ids need not be. Rows
+with `realtime: false` show as scheduled. The feed gives no vehicle positions.
+
+GraphQL errors, a changed shape, or a request whose stops are all unknown fail
+the read rather than showing an empty board.
 
 ## TransLoc Ride Systems
 

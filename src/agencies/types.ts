@@ -286,6 +286,8 @@ export const RealtimeFeedKindSchema = Schema.Union([
   Schema.Literal("transloc"),
   /** ETA SPOT rider service, for tenants that publish no GTFS-Realtime export. */
   Schema.Literal("etaspot"),
+  /** OpenTripPlanner GraphQL stop departures, for operators whose GTFS-RT omits a mode. */
+  Schema.Literal("opentripplanner"),
   Schema.Literal("samsara_boards"),
   Schema.Literal("cityway"),
   /** Cadavl SWIV rider JSON: one vehicle document and per-stop boards. */
@@ -1429,6 +1431,17 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     stopIdAliases: Schema.optional(Schema.Literal("static-code")),
     /** ETA SPOT stop number to static stop_id, where the declared join misses or is wrong. */
     stopIdOverrides: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
+  }),
+  Schema.Struct({
+    ...realtimeFeedCommonFields,
+    ...unsupportedAcceptField,
+    kind: Schema.Literal("opentripplanner"),
+    format: Schema.Literal("json"),
+    /** Prefix the planner puts before every static id, as in `FEED:123`. */
+    feedId: NonBlankStringSchema,
+    /** Matches `routeIds` to the route's short name, for a feed that renumbers its ids. */
+    routeIdField: Schema.optional(Schema.Literal("short_name")),
+    routeIds: NonEmptyStringArraySchema,
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,
