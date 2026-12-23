@@ -755,6 +755,11 @@ describe("closed days, however they are written", () => {
       ["2026-12-25", "2026-12-26", "2027-01-01", "2027-01-02"],
     ],
     [
+      "a labelled list with the day after a holiday",
+      "Holiday Schedules: FAT does not operate on the following holidays: New Year's Day, Martin Luther King Jr. Day, Memorial Day, Thanksgiving Day and the day after Thanksgiving, and Christmas Day.",
+      ["2026-12-25", "2027-01-01"],
+    ],
+    [
       "the weekdays after a holiday",
       "Due to the holiday, the buses will stop running at 1:15 on Christmas Eve and we will be closed both Friday and Saturday. Have a Happy and safe Holiday.",
       ["2026-12-25", "2026-12-26"],
@@ -783,6 +788,19 @@ describe("closed days, however they are written", () => {
 
   it("reads dates over their names under a heading of holiday closures", () => {
     expect(closed(cards, "2026 Remaining Holiday Closures")).toEqual(["2026-12-24", "2026-12-25"]);
+  });
+
+  it("reads a bare list of holidays as closed only for an agency that declares its label", () => {
+    const holidays =
+      "Holidays: New Years Eve, New Year\u2019s Day, Memorial Day, Thanksgiving, Thanksgiving Friday and Christmas Day and Eve.";
+    expect(closed("[Details](https://example.test/)", holidays)).toEqual([]);
+    const labelled = {
+      ...agency,
+      alertInterpretation: { ...interpretation, closedHolidaysLabel: "Holidays" },
+    };
+    expect(
+      seasonClosures(holidays, "[Details](https://example.test/)", labelled).map(([day]) => day),
+    ).toEqual(["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"]);
   });
 
   it.each([

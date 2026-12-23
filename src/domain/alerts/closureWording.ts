@@ -78,7 +78,7 @@ function compile() {
       "iu",
     ),
     standingList: new RegExp(
-      String.raw`^(?<subject>.{1,60}?) (?:does|do|will) not (?:operate|run|provide service) on (?:(?:these|the following) holidays: )?(?<list>[\p{L}\d' ,&-]+)$`,
+      String.raw`^(?:holiday schedules?: )?(?<subject>.{1,60}?) (?:does|do|will) not (?:operate|run|provide service) on (?:(?:these|the following) holidays: )?(?<list>[\p{L}\d' ,&-]+)$`,
       "iu",
     ),
     observedOn: /\bholiday falls on a (saturday|sunday)\b/giu,
@@ -476,6 +476,10 @@ const LISTED_HOLIDAYS: readonly (readonly [
           ? nthWeekday(year, 9, 1, 2)
           : undefined,
   ],
+  [
+    /^(?:(?:the )?day after thanksgiving(?: day)?|thanksgiving friday)$/iu,
+    (year, country) => (country === "us" ? nthWeekday(year, 10, 4, 4) + DAY : undefined),
+  ],
   [/^christmas eve$/iu, (year) => Date.UTC(year, 11, 24)],
   [/^christmas(?: day)?$/iu, (year) => Date.UTC(year, 11, 25)],
   [/^boxing day$/iu, (year) => Date.UTC(year, 11, 26)],
@@ -525,7 +529,9 @@ function nearestHoliday(name: string, now: number, country: string | undefined) 
 export function standingList(sentence: string, now: number, country: string | undefined) {
   const { subject, list } = wording().standingList.exec(bareOf(sentence))?.groups ?? {};
   if (!subject || !list) return undefined;
-  const listed = list.split(/,? (?:and|or|&) |, /iu);
+  const listed = list
+    .replace(/\bchristmas day (?:and|&) eve\b/iu, "Christmas Day, Christmas Eve")
+    .split(/,? (?:and|or|&) |, /iu);
   // A day that only ends early isn't closed.
   const early = / - service will end (?:\d{1,2} (?:hours?|minutes) )?early$/iu;
   const names = listed.filter((name) => !early.test(name));

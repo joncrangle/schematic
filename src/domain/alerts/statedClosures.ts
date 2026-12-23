@@ -447,7 +447,13 @@ function withoutStandingLists(text: string, agency: Agency, now: number): string
   return text
     .split(/\r?\n/u)
     .flatMap((line) => {
-      const bare = plain(line);
+      // The full stop of "Jr." would end the sentence.
+      const stated = plain(line).replace(/\bjr\. (?=day\b)/giu, "Jr ");
+      const label = agency.alertInterpretation?.closedHolidaysLabel;
+      const bare =
+        label && key(stated).startsWith(`${key(label)}: `)
+          ? `${agency.name} does not operate on the following holidays${stated.slice(label.length)}`
+          : stated;
       if (!/\b(?:do(?:es)?|will) not (?:operate|run|provide)\b/iu.test(bare)) return [line];
       const sentences = sentencesOf(bare);
       const lists = sentences.map((sentence) => {

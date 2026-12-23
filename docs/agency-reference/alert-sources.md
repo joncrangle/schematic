@@ -1620,6 +1620,10 @@ These run after decoding, for direct and daemon sources alike:
   early". Undated lines under a heading like "Christmas Eve Schedule - December 24, 2026" are about
   that day, up to the next dated line.
 
+  A bare list like "Holidays: New Year's Day, Memorial Day and Christmas Day" doesn't say that service
+  stops, so it stays unread. When the operator says so elsewhere, declare the list's heading in
+  **`closedHolidaysLabel`**.
+
   Weekdays right after a named holiday take its dates, as in "stop running at 1:15 on Christmas Eve
   and we will be closed both Friday and Saturday". Under a title like "2026 Remaining Holiday
   Closures", rows of a full date over the name of its day close each date. One row of any other kind
