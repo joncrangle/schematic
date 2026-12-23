@@ -10,6 +10,8 @@ export interface VendorOptions {
   readonly now?: () => number;
   readonly devProxyOrigin?: string;
   readonly getSecret?: (name: string) => string | undefined;
+  /** Null skips the shared edge copy, whose two calls a read of many documents can't afford. */
+  readonly edgeCache?: null;
 }
 /** Cache dynamic vendor requests with the same byte limits and failure policy as declared feeds. */
 export async function readVendorDocument(

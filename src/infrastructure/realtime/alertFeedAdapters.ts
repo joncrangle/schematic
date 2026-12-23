@@ -1,5 +1,6 @@
 import { decodeZenbusAlerts } from "./zenbus/zenbusAlerts";
 import { decodeLinkedServiceNotices } from "./linkedServiceNotices";
+import { fetchInfoWebNotices } from "./infoweb/infowebNotices";
 import { fetchTripSparkAdvisories } from "./tripspark/tripsparkAdvisories";
 import { decodeStopClosureTable } from "./stopClosureTableParser";
 import { decodeCalendarPostingAdvisories } from "./calendarPostingAdvisoriesParser";
@@ -629,6 +630,30 @@ const jsonAdapter = (
         ),
       ),
     );
+  }
+  if (source.parser === "infoweb-notices") {
+    if (!ctx.fetch) return Effect.fail(alertError(ctx, url, "InfoWeb transport unavailable"));
+    const fetch = ctx.fetch;
+    return Effect.gen(function* () {
+      const scope = ctx.getSourceAgencyScope
+        ? yield* ctx.getSourceAgencyScope().pipe(Effect.catch(() => Effect.succeed(undefined)))
+        : undefined;
+      const notices = yield* Effect.tryPromise(() =>
+        fetchInfoWebNotices({
+          fetch,
+          now: ctx.now,
+          origin: url,
+          timeZone: ctx.timeZone,
+          pollIntervalSeconds: source.pollIntervalSeconds,
+          boardStopIds: source.boardStopIds,
+          routesByShortName: scope?.routesByShortName,
+        }),
+      );
+      return yield* decodeGenericJsonAlertFeed(notices, ctx.now(), {
+        language: source.language ?? ctx.agencyLocale ?? ctx.locale,
+        sourceScope: url,
+      });
+    }).pipe(Effect.mapError((cause) => alertError(ctx, url, "InfoWeb notices unavailable", cause)));
   }
   if (source.parser === "i3-service-status") {
     // A board republished every fifteen minutes is current past the ten-minute default.

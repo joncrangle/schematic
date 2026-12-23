@@ -421,6 +421,33 @@ The daemon parser of the same name requires `timeZone`, `projectTag`, and
 `routeIds`, the static route IDs. It serves generic notices with `expires_at`, so a manifest reads its relay with
 `generic-alert-feed`.
 
+## InfoWeb notices
+
+The `infoweb-notices` JSON parser reads the notices of a
+[TripSpark InfoWeb planner](realtime-feeds.md#tripspark-infoweb-planners). `url` is the planner's
+origin:
+
+```json
+{
+  "type": "json",
+  "parser": "infoweb-notices",
+  "url": "https://planner.example.org",
+  "coverage": "partial"
+}
+```
+
+Core asks for `GetRouteNStopRemarks`, the list a rider's Alerts panel shows. Notices keep the
+planner's start, end and routes. A notice naming a route the static feed lacks is systemwide.
+
+Some planners answer that call with no list and attach remarks to stop boards instead. For those,
+set `boardStopIds` to a few planner stops whose boards together list every line. Each stop is one
+request in a budget of 50, so choose hubs, use at most 15, and check the cover again when routes
+change. Remarks about other stops alone are missed, so set `coverage: "partial"`. The read fails
+when any board does.
+
+Every notice carries the category `infoweb-notices`. Only detours have an effect, so rate other
+wording with manifest rules.
+
 ## RSS sources
 
 RSS entries expire by publication age and must declare `maxAgeMinutes`. A
