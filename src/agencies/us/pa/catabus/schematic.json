@@ -1,0 +1,1079 @@
+{
+  "viewBoxWidth": 1600,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "55",
+      "name": "Blue Loop",
+      "color": "#2F55FF",
+      "points": [
+        {
+          "x": 900,
+          "y": 580
+        },
+        {
+          "x": 900,
+          "y": 720
+        },
+        {
+          "x": 760,
+          "y": 720
+        },
+        {
+          "x": 620,
+          "y": 720
+        },
+        {
+          "x": 620,
+          "y": 580
+        },
+        {
+          "x": 680,
+          "y": 520
+        },
+        {
+          "x": 1040,
+          "y": 520
+        },
+        {
+          "x": 1100,
+          "y": 580
+        },
+        {
+          "x": 900,
+          "y": 580
+        }
+      ]
+    },
+    {
+      "id": "57",
+      "name": "White Loop",
+      "color": "#D1D5DB",
+      "points": [
+        {
+          "x": 1000,
+          "y": 820
+        },
+        {
+          "x": 1100,
+          "y": 820
+        },
+        {
+          "x": 1160,
+          "y": 760
+        },
+        {
+          "x": 1160,
+          "y": 500
+        },
+        {
+          "x": 1100,
+          "y": 440
+        },
+        {
+          "x": 900,
+          "y": 440
+        },
+        {
+          "x": 680,
+          "y": 440
+        },
+        {
+          "x": 620,
+          "y": 500
+        },
+        {
+          "x": 620,
+          "y": 580
+        },
+        {
+          "x": 560,
+          "y": 640
+        },
+        {
+          "x": 560,
+          "y": 760
+        },
+        {
+          "x": 620,
+          "y": 820
+        },
+        {
+          "x": 720,
+          "y": 820
+        },
+        {
+          "x": 1000,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "name": "Waupelani Drive",
+      "color": "#FF99CC",
+      "points": [
+        {
+          "x": 360,
+          "y": 960
+        },
+        {
+          "x": 500,
+          "y": 960
+        },
+        {
+          "x": 520,
+          "y": 960
+        },
+        {
+          "x": 620,
+          "y": 860
+        },
+        {
+          "x": 620,
+          "y": 720
+        },
+        {
+          "x": 620,
+          "y": 580
+        }
+      ]
+    },
+    {
+      "id": "70",
+      "name": "College Avenue Connector",
+      "color": "#3B3BC4",
+      "points": [
+        {
+          "x": 720,
+          "y": 820
+        },
+        {
+          "x": 1000,
+          "y": 820
+        },
+        {
+          "x": 1180,
+          "y": 820
+        },
+        {
+          "x": 1280,
+          "y": 720
+        },
+        {
+          "x": 1400,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "71",
+      "name": "Atherton Street Connector",
+      "color": "#00B050",
+      "points": [
+        {
+          "x": 1100,
+          "y": 960
+        },
+        {
+          "x": 920,
+          "y": 960
+        },
+        {
+          "x": 820,
+          "y": 860
+        },
+        {
+          "x": 820,
+          "y": 760
+        },
+        {
+          "x": 780,
+          "y": 720
+        },
+        {
+          "x": 760,
+          "y": 720
+        },
+        {
+          "x": 620,
+          "y": 720
+        },
+        {
+          "x": 560,
+          "y": 720
+        },
+        {
+          "x": 480,
+          "y": 640
+        },
+        {
+          "x": 480,
+          "y": 440
+        },
+        {
+          "x": 380,
+          "y": 340
+        },
+        {
+          "x": 380,
+          "y": 240
+        },
+        {
+          "x": 300,
+          "y": 160
+        },
+        {
+          "x": 200,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "name": "Martin Street / Aaron Drive",
+      "color": "#00B0F0",
+      "points": [
+        {
+          "x": 620,
+          "y": 580
+        },
+        {
+          "x": 900,
+          "y": 580
+        },
+        {
+          "x": 900,
+          "y": 720
+        },
+        {
+          "x": 760,
+          "y": 720
+        },
+        {
+          "x": 620,
+          "y": 720
+        },
+        {
+          "x": 560,
+          "y": 720
+        },
+        {
+          "x": 480,
+          "y": 640
+        },
+        {
+          "x": 480,
+          "y": 440
+        },
+        {
+          "x": 340,
+          "y": 440
+        },
+        {
+          "x": 300,
+          "y": 400
+        },
+        {
+          "x": 300,
+          "y": 320
+        },
+        {
+          "x": 380,
+          "y": 240
+        },
+        {
+          "x": 480,
+          "y": 140
+        },
+        {
+          "x": 500,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "43",
+      "name": "Vairo Boulevard",
+      "color": "#FF6600",
+      "points": [
+        {
+          "x": 620,
+          "y": 580
+        },
+        {
+          "x": 900,
+          "y": 580
+        },
+        {
+          "x": 900,
+          "y": 720
+        },
+        {
+          "x": 760,
+          "y": 720
+        },
+        {
+          "x": 620,
+          "y": 720
+        },
+        {
+          "x": 560,
+          "y": 720
+        },
+        {
+          "x": 480,
+          "y": 640
+        },
+        {
+          "x": 480,
+          "y": 440
+        },
+        {
+          "x": 480,
+          "y": 320
+        },
+        {
+          "x": 560,
+          "y": 240
+        },
+        {
+          "x": 560,
+          "y": 200
+        },
+        {
+          "x": 500,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "72",
+      "name": "Toftrees",
+      "color": "#9966FF",
+      "points": [
+        {
+          "x": 760,
+          "y": 720
+        },
+        {
+          "x": 900,
+          "y": 720
+        },
+        {
+          "x": 900,
+          "y": 580
+        },
+        {
+          "x": 900,
+          "y": 440
+        },
+        {
+          "x": 900,
+          "y": 360
+        },
+        {
+          "x": 900,
+          "y": 200
+        },
+        {
+          "x": 840,
+          "y": 140
+        },
+        {
+          "x": 500,
+          "y": 140
+        },
+        {
+          "x": 480,
+          "y": 140
+        },
+        {
+          "x": 380,
+          "y": 240
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "college-allen",
+      "name": "College Ave & Allen St",
+      "x": 760,
+      "y": 720,
+      "lines": ["22", "43", "55", "71", "72"],
+      "label": {
+        "x": 775,
+        "y": 694,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walker-building",
+      "name": "Walker Building",
+      "x": 620,
+      "y": 720,
+      "lines": ["22", "31", "43", "55", "71"],
+      "label": {
+        "x": 640,
+        "y": 694,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pattee",
+      "name": "Pattee Transit Center",
+      "x": 620,
+      "y": 580,
+      "lines": ["22", "31", "43", "55", "57"],
+      "label": {
+        "x": 636,
+        "y": 614,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "atherton-hall",
+      "name": "Atherton Hall",
+      "x": 900,
+      "y": 720,
+      "lines": ["22", "43", "55", "72"],
+      "label": {
+        "x": 925,
+        "y": 752,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "shortlidge",
+      "name": "Shortlidge Rd",
+      "x": 900,
+      "y": 580,
+      "lines": ["22", "43", "55", "72"],
+      "label": {
+        "x": 925,
+        "y": 615,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "east-halls",
+      "name": "East Halls",
+      "x": 900,
+      "y": 440,
+      "lines": ["57", "72"],
+      "label": {
+        "x": 925,
+        "y": 412,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "stadium-west",
+      "name": "Stadium West Lot",
+      "x": 900,
+      "y": 360,
+      "lines": ["72"],
+      "label": {
+        "x": 925,
+        "y": 365,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "jordan-center",
+      "name": "Bryce Jordan Center",
+      "x": 1040,
+      "y": 520,
+      "lines": ["55"],
+      "label": {
+        "x": 1040,
+        "y": 494,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "meridian",
+      "name": "The Meridian",
+      "x": 1160,
+      "y": 620,
+      "lines": ["57"],
+      "label": {
+        "x": 1188,
+        "y": 626,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "calder-commons",
+      "name": "Calder Commons",
+      "x": 1000,
+      "y": 820,
+      "lines": ["57", "70"],
+      "label": {
+        "x": 1000,
+        "y": 852,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "schlow-library",
+      "name": "Schlow Library",
+      "x": 720,
+      "y": 820,
+      "lines": ["57", "70"],
+      "label": {
+        "x": 720,
+        "y": 852,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "nittany-mall",
+      "name": "Nittany Mall",
+      "x": 1400,
+      "y": 720,
+      "lines": ["70"],
+      "label": {
+        "x": 1400,
+        "y": 690,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "rolling-ridge",
+      "name": "Hills Plaza",
+      "x": 1100,
+      "y": 960,
+      "lines": ["71"],
+      "label": {
+        "x": 1128,
+        "y": 966,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "yards-old-state",
+      "name": "Yards at Old State",
+      "x": 500,
+      "y": 960,
+      "lines": ["31"],
+      "label": {
+        "x": 500,
+        "y": 992,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "research-drive",
+      "name": "CATA Research Drive",
+      "x": 360,
+      "y": 960,
+      "lines": ["31"],
+      "label": {
+        "x": 360,
+        "y": 930,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "atherton-cvs",
+      "name": "N Atherton at CVS",
+      "x": 480,
+      "y": 440,
+      "lines": ["22", "43", "71"],
+      "label": {
+        "x": 505,
+        "y": 446,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "park-forest",
+      "name": "Park Forest",
+      "x": 300,
+      "y": 320,
+      "lines": ["22"],
+      "label": {
+        "x": 275,
+        "y": 326,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "vairo-village",
+      "name": "Vairo Village",
+      "x": 560,
+      "y": 240,
+      "lines": ["43"],
+      "label": {
+        "x": 585,
+        "y": 246,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "trader-joes",
+      "name": "Trader Joe's Plaza",
+      "x": 380,
+      "y": 240,
+      "lines": ["22", "71", "72"],
+      "label": {
+        "x": 352,
+        "y": 232,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "colonnade",
+      "name": "Colonnade at Target",
+      "x": 500,
+      "y": 140,
+      "lines": ["22", "43", "72"],
+      "label": {
+        "x": 500,
+        "y": 108,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lowes",
+      "name": "Lowes Center",
+      "x": 200,
+      "y": 160,
+      "lines": ["71"],
+      "label": {
+        "x": 200,
+        "y": 128,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "toftrees-station",
+      "name": "Toftrees at The Station",
+      "x": 900,
+      "y": 200,
+      "lines": ["72"],
+      "label": {
+        "x": 925,
+        "y": 205,
+        "anchor": "start"
+      }
+    }
+  ],
+  "badges": [
+    {
+      "line": "55",
+      "num": "BL",
+      "x": 1080,
+      "y": 610,
+      "color": "#2F55FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "57",
+      "num": "WL",
+      "x": 1195,
+      "y": 540,
+      "color": "#D1D5DB",
+      "textColor": "#000000"
+    },
+    {
+      "line": "31",
+      "num": "R",
+      "x": 585,
+      "y": 940,
+      "color": "#FF99CC",
+      "textColor": "#000000"
+    },
+    {
+      "line": "70",
+      "num": "CC",
+      "x": 1340,
+      "y": 755,
+      "color": "#3B3BC4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "71",
+      "num": "AC",
+      "x": 960,
+      "y": 995,
+      "color": "#00B050",
+      "textColor": "#000000"
+    },
+    {
+      "line": "22",
+      "num": "N",
+      "x": 265,
+      "y": 385,
+      "color": "#00B0F0",
+      "textColor": "#000000"
+    },
+    {
+      "line": "43",
+      "num": "V",
+      "x": 600,
+      "y": 200,
+      "color": "#FF6600",
+      "textColor": "#000000"
+    },
+    {
+      "line": "72",
+      "num": "H",
+      "x": 700,
+      "y": 172,
+      "color": "#9966FF",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1500,
+      "minY": 60,
+      "maxY": 1040
+    },
+    "minZoom": 0.6,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -77.92,
+    "refLonEast": -77.8,
+    "refXWest": 200,
+    "refXEast": 1400,
+    "refLatNorth": 40.835,
+    "refLatSouth": 40.762,
+    "refYNorth": 140,
+    "refYSouth": 960
+  },
+  "sequences": {
+    "55": [
+      "shortlidge",
+      "atherton-hall",
+      "college-allen",
+      "walker-building",
+      "pattee",
+      "jordan-center"
+    ],
+    "57": ["schlow-library", "calder-commons", "meridian", "east-halls", "pattee"],
+    "31": ["research-drive", "yards-old-state", "walker-building", "pattee"],
+    "70": ["schlow-library", "calder-commons", "nittany-mall"],
+    "71": [
+      "rolling-ridge",
+      "college-allen",
+      "walker-building",
+      "atherton-cvs",
+      "trader-joes",
+      "lowes"
+    ],
+    "22": [
+      "pattee",
+      "shortlidge",
+      "atherton-hall",
+      "college-allen",
+      "walker-building",
+      "atherton-cvs",
+      "park-forest",
+      "trader-joes",
+      "colonnade"
+    ],
+    "43": [
+      "pattee",
+      "shortlidge",
+      "atherton-hall",
+      "college-allen",
+      "walker-building",
+      "atherton-cvs",
+      "vairo-village",
+      "colonnade"
+    ],
+    "72": [
+      "college-allen",
+      "atherton-hall",
+      "shortlidge",
+      "east-halls",
+      "stadium-west",
+      "toftrees-station",
+      "colonnade",
+      "trader-joes"
+    ]
+  },
+  "stationAliases": {
+    "id:1": "college-allen",
+    "id:285": "walker-building",
+    "id:4": "pattee",
+    "id:357": "pattee",
+    "id:52": "atherton-hall",
+    "id:54": "shortlidge",
+    "id:55": "shortlidge",
+    "id:154": "east-halls",
+    "id:155": "east-halls",
+    "id:355": "stadium-west",
+    "id:287": "jordan-center",
+    "id:569": "jordan-center",
+    "id:281": "jordan-center",
+    "id:563": "meridian",
+    "id:564": "calder-commons",
+    "id:361": "schlow-library",
+    "id:165": "nittany-mall",
+    "id:320": "nittany-mall",
+    "id:386": "rolling-ridge",
+    "id:867": "yards-old-state",
+    "id:400": "research-drive",
+    "id:8": "atherton-cvs",
+    "id:15": "park-forest",
+    "id:16": "park-forest",
+    "id:503": "vairo-village",
+    "id:507": "vairo-village",
+    "id:497": "trader-joes",
+    "id:249": "colonnade",
+    "id:250": "colonnade",
+    "id:470": "lowes",
+    "id:9": "toftrees-station",
+    "id:251": "toftrees-station"
+  },
+  "stationIndex": [
+    {
+      "id": "52",
+      "schematicId": "atherton-hall",
+      "name": "Atherton Hall",
+      "lat": 40.797195,
+      "lon": -77.858063,
+      "lines": ["22", "43", "55", "72"],
+      "platformIds": ["52"],
+      "departureRouteIds": ["22", "25", "31", "43", "46", "55", "70", "72", "98"]
+    },
+    {
+      "id": "jordan-center",
+      "schematicId": "jordan-center",
+      "name": "Bryce Jordan Center",
+      "lat": 40.8111015565,
+      "lon": -77.8527997319,
+      "lines": ["55"],
+      "platformIds": ["281", "287", "569"],
+      "departureRouteIds": ["40", "51", "55", "72"]
+    },
+    {
+      "id": "564",
+      "schematicId": "calder-commons",
+      "name": "Calder Commons",
+      "lat": 40.79886,
+      "lon": -77.85297,
+      "lines": ["57", "70"],
+      "platformIds": ["564"],
+      "departureRouteIds": ["57", "70"]
+    },
+    {
+      "id": "400",
+      "schematicId": "research-drive",
+      "name": "CATA Research Drive",
+      "lat": 40.762135,
+      "lon": -77.875632,
+      "lines": ["31"],
+      "platformIds": ["400"],
+      "departureRouteIds": ["31", "70"]
+    },
+    {
+      "id": "1",
+      "schematicId": "college-allen",
+      "name": "College Ave & Allen St",
+      "lat": 40.794559,
+      "lon": -77.861549,
+      "lines": ["22", "43", "55", "71", "72"],
+      "platformIds": ["1"],
+      "departureRouteIds": ["22", "25", "31", "34", "43", "46", "55", "70", "71", "72", "98"]
+    },
+    {
+      "id": "colonnade",
+      "schematicId": "colonnade",
+      "name": "Colonnade at Target",
+      "lat": 40.8116210301,
+      "lon": -77.9053267755,
+      "lines": ["22", "43", "72"],
+      "platformIds": ["249", "250"],
+      "departureRouteIds": ["22", "43", "72"]
+    },
+    {
+      "id": "east-halls",
+      "schematicId": "east-halls",
+      "name": "East Halls",
+      "lat": 40.807,
+      "lon": -77.859,
+      "lines": ["57", "72"],
+      "platformIds": ["154", "155"],
+      "departureRouteIds": ["25", "47", "51", "57", "72"]
+    },
+    {
+      "id": "386",
+      "schematicId": "rolling-ridge",
+      "name": "Hills Plaza",
+      "lat": 40.786432,
+      "lon": -77.829181,
+      "lines": ["71"],
+      "platformIds": ["386"],
+      "departureRouteIds": ["71"]
+    },
+    {
+      "id": "470",
+      "schematicId": "lowes",
+      "name": "Lowes Center",
+      "lat": 40.810817,
+      "lon": -77.923776,
+      "lines": ["71"],
+      "platformIds": ["470"],
+      "departureRouteIds": ["71"]
+    },
+    {
+      "id": "8",
+      "schematicId": "atherton-cvs",
+      "name": "N Atherton at CVS",
+      "lat": 40.801405,
+      "lon": -77.879826,
+      "lines": ["22", "43", "71"],
+      "platformIds": ["8"],
+      "departureRouteIds": ["22", "43", "46", "71"]
+    },
+    {
+      "id": "nittany-mall",
+      "schematicId": "nittany-mall",
+      "name": "Nittany Mall",
+      "lat": 40.83367,
+      "lon": -77.80072,
+      "lines": ["70"],
+      "platformIds": ["165", "320"],
+      "departureRouteIds": ["70"]
+    },
+    {
+      "id": "park-forest",
+      "schematicId": "park-forest",
+      "name": "Park Forest",
+      "lat": 40.804315,
+      "lon": -77.895921,
+      "lines": ["22"],
+      "platformIds": ["15", "16"],
+      "departureRouteIds": ["22", "25", "42"]
+    },
+    {
+      "id": "pattee",
+      "schematicId": "pattee",
+      "name": "Pattee Transit Center",
+      "lat": 40.79739,
+      "lon": -77.86752,
+      "lines": ["22", "31", "43", "55", "57"],
+      "platformIds": ["357", "4"],
+      "departureRouteIds": [
+        "22",
+        "31",
+        "33",
+        "40",
+        "42",
+        "43",
+        "44",
+        "46",
+        "47",
+        "51",
+        "55",
+        "57",
+        "72"
+      ]
+    },
+    {
+      "id": "361",
+      "schematicId": "schlow-library",
+      "name": "Schlow Library",
+      "lat": 40.793662,
+      "lon": -77.859912,
+      "lines": ["57", "70"],
+      "platformIds": ["361"],
+      "departureRouteIds": ["57", "70", "71"]
+    },
+    {
+      "id": "shortlidge",
+      "schematicId": "shortlidge",
+      "name": "Shortlidge Rd",
+      "lat": 40.79905,
+      "lon": -77.858991,
+      "lines": ["22", "43", "55", "72"],
+      "platformIds": ["54", "55"],
+      "departureRouteIds": ["22", "25", "31", "43", "46", "55", "72", "98"]
+    },
+    {
+      "id": "355",
+      "schematicId": "stadium-west",
+      "name": "Stadium West Lot",
+      "lat": 40.81015,
+      "lon": -77.85595,
+      "lines": ["72"],
+      "platformIds": ["355"],
+      "departureRouteIds": ["25", "40", "47", "51", "72"]
+    },
+    {
+      "id": "563",
+      "schematicId": "meridian",
+      "name": "The Meridian",
+      "lat": 40.80123,
+      "lon": -77.85152,
+      "lines": ["57"],
+      "platformIds": ["563"],
+      "departureRouteIds": ["57"]
+    },
+    {
+      "id": "toftrees-station",
+      "schematicId": "toftrees-station",
+      "name": "Toftrees at The Station",
+      "lat": 40.8231888366,
+      "lon": -77.8838663031,
+      "lines": ["72"],
+      "platformIds": ["251", "9"],
+      "departureRouteIds": ["25", "40", "72"]
+    },
+    {
+      "id": "497",
+      "schematicId": "trader-joes",
+      "name": "Trader Joe's Plaza",
+      "lat": 40.809584,
+      "lon": -77.902198,
+      "lines": ["22", "71", "72"],
+      "platformIds": ["497"],
+      "departureRouteIds": ["22", "42", "71", "72"]
+    },
+    {
+      "id": "vairo-village",
+      "schematicId": "vairo-village",
+      "name": "Vairo Village",
+      "lat": 40.816269,
+      "lon": -77.887268,
+      "lines": ["43"],
+      "platformIds": ["503", "507"],
+      "departureRouteIds": ["25", "43"]
+    },
+    {
+      "id": "285",
+      "schematicId": "walker-building",
+      "name": "Walker Building",
+      "lat": 40.79267,
+      "lon": -77.86681,
+      "lines": ["22", "31", "43", "55", "71"],
+      "platformIds": ["285"],
+      "departureRouteIds": ["22", "31", "33", "43", "46", "55", "71", "72"]
+    },
+    {
+      "id": "867",
+      "schematicId": "yards-old-state",
+      "name": "Yards at Old State",
+      "lat": 40.7677268597,
+      "lon": -77.8590667116,
+      "lines": ["31"],
+      "platformIds": ["867"],
+      "departureRouteIds": ["31", "33", "34"]
+    }
+  ]
+}

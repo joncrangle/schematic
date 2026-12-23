@@ -390,6 +390,14 @@
       },
       "tripBuckets": 4
     },
+    "catabus": {
+      "sourceHash": "89ed0fe2e2d89b2684ca8240a37e14fe74ab3eda8691138804e2f95e5ece51db",
+      "generation": "b49797f1f8c243bf314136db9771a68b1fed5a91a81f15cd9ef286b7ca8638ef",
+      "scope": {
+        "hash": "6e6d8fee3880cf3dcfc92db1c0798522e15067df930461090e85d55358d00a26",
+        "bytes": 4737
+      }
+    },
     "champaign-urbana-mtd": {
       "sourceHash": "d94f0f6df51f4179ce946c8efb47dea69206b3d711192633e5f13b058f6261ee",
       "generation": "179dfa353eaa42a9f181f8efce22c0a0044717733ad7e116182bae37d7279cf5",
