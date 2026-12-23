@@ -27,5 +27,93 @@
         "dy": -36
       }
     }
+  },
+  {
+    "id": "cecil-transit-harford-transit-link-foodlionperryville-5bdb1b74b928",
+    "endpoints": [
+      {
+        "agencyId": "cecil-transit",
+        "stationName": "Rt 40 - PVL Food Lion",
+        "feedStopIds": [
+          "194916",
+          "194990"
+        ]
+      },
+      {
+        "agencyId": "harford-transit-link",
+        "stationName": "Food Lion (Perryville)",
+        "stationId": "food-lion-perryville"
+      }
+    ]
+  },
+  {
+    "id": "cecil-transit-harford-transit-link-foodlionperryville-89844a3a9a95",
+    "endpoints": [
+      {
+        "agencyId": "cecil-transit",
+        "stationName": "Rt 40 - After Coudon Blvd",
+        "feedStopIds": [
+          "194951",
+          "194968"
+        ]
+      },
+      {
+        "agencyId": "harford-transit-link",
+        "stationName": "Food Lion (Perryville)",
+        "stationId": "food-lion-perryville"
+      }
+    ]
+  },
+  {
+    "id": "cecil-transit-harford-transit-link-perrypoint",
+    "endpoints": [
+      {
+        "agencyId": "cecil-transit",
+        "stationName": "Perry Point",
+        "stationId": "perry-point"
+      },
+      {
+        "agencyId": "harford-transit-link",
+        "stationName": "Perry Point VA - Intake/Admissions Stop (Seventh St & Boiler Rd)",
+        "feedStopIds": [
+          "160825"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cecil-transit-harford-transit-link-perryvillemarc",
+    "endpoints": [
+      {
+        "agencyId": "cecil-transit",
+        "stationName": "Perryville MARC",
+        "stationId": "perryville-marc",
+        "feedStopIds": [
+          "194952",
+          "194953",
+          "194992"
+        ]
+      },
+      {
+        "agencyId": "harford-transit-link",
+        "stationName": "Perryville Train Station",
+        "stationId": "perryville-train-station",
+        "feedStopIds": [
+          "160831",
+          "160832",
+          "160833"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "cecil-transit": {
+        "dx": 0,
+        "dy": 28
+      },
+      "harford-transit-link": {
+        "dx": -88.15,
+        "dy": 0
+      }
+    }
   }
 ]

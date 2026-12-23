@@ -662,6 +662,8 @@ import mtaFlintManifestRaw from "./us/mi/mta-flint/manifest.json";
 import mtaFlintSchematicRaw from "./us/mi/mta-flint/schematic.json";
 import waveTransitManifestRaw from "./us/nc/wave-transit/manifest.json";
 import waveTransitSchematicRaw from "./us/nc/wave-transit/schematic.json";
+import appleCountryManifestRaw from "./us/nc/apple-country/manifest.json";
+import appleCountrySchematicRaw from "./us/nc/apple-country/schematic.json";
 import hrtManifestRaw from "./us/va/hrt/manifest.json";
 import hrtSchematicRaw from "./us/va/hrt/schematic.json";
 import southBendTranspoManifestRaw from "./us/in/south-bend-transpo/manifest.json";
@@ -682,6 +684,8 @@ import citylinkEdmondManifestRaw from "./us/ok/citylink-edmond/manifest.json";
 import citylinkEdmondSchematicRaw from "./us/ok/citylink-edmond/schematic.json";
 import harfordTransitLinkManifestRaw from "./us/md/harford-transit-link/manifest.json";
 import harfordTransitLinkSchematicRaw from "./us/md/harford-transit-link/schematic.json";
+import cecilTransitManifestRaw from "./us/md/cecil-transit/manifest.json";
+import cecilTransitSchematicRaw from "./us/md/cecil-transit/schematic.json";
 import greenBayMetroManifestRaw from "./us/wi/green-bay-metro/manifest.json";
 import greenBayMetroSchematicRaw from "./us/wi/green-bay-metro/schematic.json";
 import williamsburgWataManifestRaw from "./us/va/williamsburg-wata/manifest.json";
@@ -1083,11 +1087,13 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(mtaFlintManifestRaw, mtaFlintSchematicRaw),
   lazyDefinition(theRapidManifestRaw, theRapidSchematicRaw),
   lazyDefinition(waveTransitManifestRaw, waveTransitSchematicRaw),
+  lazyDefinition(appleCountryManifestRaw, appleCountrySchematicRaw),
   lazyDefinition(hrtManifestRaw, hrtSchematicRaw),
   lazyDefinition(southBendTranspoManifestRaw, southBendTranspoSchematicRaw),
   lazyDefinition(rockRegionMetroManifestRaw, rockRegionMetroSchematicRaw),
   lazyDefinition(citylinkEdmondManifestRaw, citylinkEdmondSchematicRaw),
   lazyDefinition(harfordTransitLinkManifestRaw, harfordTransitLinkSchematicRaw),
+  lazyDefinition(cecilTransitManifestRaw, cecilTransitSchematicRaw),
   lazyDefinition(greenBayMetroManifestRaw, greenBayMetroSchematicRaw),
   lazyDefinition(williamsburgWataManifestRaw, williamsburgWataSchematicRaw),
   lazyDefinition(anneArundelTransitManifestRaw, anneArundelTransitSchematicRaw),

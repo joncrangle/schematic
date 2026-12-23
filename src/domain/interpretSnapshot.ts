@@ -416,6 +416,16 @@ function classifyStatement(
   structured: AlertClassification | undefined,
   context: RuleContext,
 ): AlertClassification {
+  const withoutDenials = (text: string) => text.replace(NO_SERVICE_CHANGE, ".");
+  const alert = {
+    ...source,
+    title: source.title && withoutDenials(source.title),
+    description: source.description && withoutDenials(source.description),
+    sourceTranslations: source.sourceTranslations?.map((translation) => ({
+      ...translation,
+      text: withoutDenials(translation.text),
+    })),
+  };
   const matchingRule = winningRule(alert, rules, context);
   // A matching manifest rule is an explicit, agency-owned refinement. It
   // therefore wins over the protocol fallback; priority resolves overlaps.
