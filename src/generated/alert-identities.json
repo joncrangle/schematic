@@ -1974,6 +1974,14 @@
       },
       "tripBuckets": 1
     },
+    "kayak-public-transit": {
+      "sourceHash": "a99fbe268859cf9b2e07bd7f486a66ed5528bbae0d5cde5626e9c4cf6fc12e56",
+      "generation": "e84d648558c4635dce5dd181580267da6522e84b3e8cd453ddc3ff5933ab581d",
+      "scope": {
+        "hash": "d380152d135deea257fe0e41fecbbefe137165da5584a78e51670907bc087d9e",
+        "bytes": 1921
+      }
+    },
     "kelowna": {
       "sourceHash": "83c71cc00e1c9f71530a4ea5ad4c6adf863aa3678977b003b34e79c680534fcc",
       "generation": "d24f404e7fc49b58cb015659a13c4decc719860cd86b6008a23b00972c3cc786",

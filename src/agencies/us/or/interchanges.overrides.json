@@ -210,6 +210,116 @@
           "feedStopIds": ["2d706bd8-47cd-4ead-a3ae-a48ce9992251"]
         }
       ]
+    },
+    {
+      "id": "flixbus-us-kayak-public-transit-la-grande",
+      "endpoints": [
+        {
+          "agencyId": "kayak-public-transit",
+          "stationId": "la-grande-hub",
+          "stationName": "La Grande Transit Hub"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "La Grande Bus Station",
+          "feedStopIds": ["1e6e4e25-e311-47fd-92cf-c4829424d136"]
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-kayak-public-transit-boardman",
+      "endpoints": [
+        {
+          "agencyId": "kayak-public-transit",
+          "stationId": "boardman-sinclair",
+          "stationName": "Boardman Sinclair"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Boardman (Sinclair Station)",
+          "feedStopIds": ["a15030cb-ba04-4cc2-b1ea-d3e4e111a0bb"]
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-kayak-public-transit-valley-transit-walla-walla-transitcenter",
+      "endpoints": [
+        {
+          "agencyId": "kayak-public-transit",
+          "stationId": "walla-walla-transfer-center",
+          "stationName": "Walla Walla Transfer Center"
+        },
+        {
+          "agencyId": "valley-transit-walla-walla",
+          "stationId": "transit-center",
+          "stationName": "Transit Center"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Walla Walla Valley Transit Center",
+          "feedStopIds": ["d562b80d-2f32-458e-ab33-f23aa05c80c9"]
+        }
+      ]
+    },
+    {
+      "id": "kayak-public-transit-valley-transit-walla-walla-walmart",
+      "endpoints": [
+        {
+          "agencyId": "kayak-public-transit",
+          "stationId": "college-place-walmart",
+          "stationName": "College Place Walmart"
+        },
+        {
+          "agencyId": "valley-transit-walla-walla",
+          "stationId": "walmart",
+          "stationName": "Walmart"
+        }
+      ]
+    },
+    {
+      "id": "grant-county-people-mover-kayak-public-transit-milton-freewater",
+      "endpoints": [
+        {
+          "agencyId": "grant-county-people-mover",
+          "stationId": "milton-freewater",
+          "stationName": "Milton-Freewater"
+        },
+        {
+          "agencyId": "kayak-public-transit",
+          "stationId": "mf-true-value",
+          "stationName": "Milton-Freewater True Value"
+        }
+      ]
+    },
+    {
+      "id": "grant-county-people-mover-kayak-public-transit-pendleton-walmart",
+      "endpoints": [
+        {
+          "agencyId": "grant-county-people-mover",
+          "stationId": "pendleton-walmart",
+          "stationName": "Pendleton Walmart"
+        },
+        {
+          "agencyId": "kayak-public-transit",
+          "stationId": "pendleton-walmart",
+          "stationName": "Pendleton Walmart"
+        }
+      ]
+    },
+    {
+      "id": "grant-county-people-mover-kayak-public-transit-pilot-rock",
+      "endpoints": [
+        {
+          "agencyId": "grant-county-people-mover",
+          "stationId": "pilot-rock",
+          "stationName": "Pilot Rock"
+        },
+        {
+          "agencyId": "kayak-public-transit",
+          "stationId": "pilot-rock",
+          "stationName": "Pilot Rock"
+        }
+      ]
     }
   ],
   "exclusions": [
