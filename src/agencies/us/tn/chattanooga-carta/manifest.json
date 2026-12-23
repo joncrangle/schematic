@@ -1,0 +1,254 @@
+{
+  "id": "chattanooga-carta",
+  "name": "Chattanooga Area Regional Transportation Authority (CARTA)",
+  "shortName": "CARTA",
+  "serviceArea": "Chattanooga, Tennessee",
+  "brandColor": "#4383C1",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "tn"
+  },
+  "bounds": [
+    {
+      "minLat": 34.98,
+      "maxLat": 35.085,
+      "minLon": -85.34,
+      "maxLon": -85.225
+    },
+    {
+      "minLat": 34.995,
+      "maxLat": 35.085,
+      "minLon": -85.225,
+      "maxLon": -85.12
+    },
+    {
+      "minLat": 35.085,
+      "maxLat": 35.145,
+      "minLon": -85.3,
+      "maxLon": -85.225
+    }
+  ],
+  "focus": {
+    "lat": 35.04898,
+    "lon": -85.30956
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Chattanooga",
+      "lat": 35.04898,
+      "lon": -85.30956
+    },
+    {
+      "name": "North Shore",
+      "lat": 35.06243,
+      "lon": -85.30658
+    },
+    {
+      "name": "Hamilton Place",
+      "lat": 35.03686,
+      "lon": -85.16049
+    },
+    {
+      "name": "Northgate Mall",
+      "lat": 35.12886,
+      "lon": -85.24071
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "33",
+    "4",
+    "21",
+    "1",
+    "9",
+    "10",
+    "16",
+    "15",
+    "2",
+    "14",
+    "13",
+    "25",
+    "14N"
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Chattanooga Area Regional Transportation Authority (CARTA)",
+    "url": "https://www.gocarta.org/about/developers-center/",
+    "license": "GTFS published for developers and public bus tracker pages, without a key or terms gate. No explicit licence or reuse refusal was found. Attributed on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "CARTA GTFS",
+        "url": "https://raw.githubusercontent.com/gocarta/gtfs/refs/heads/master/gtfs_current.zip",
+        "cacheFileName": "chattanooga-carta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#4383C1",
+    "defaultTextColor": "#000000",
+    "routeIdField": "short_name"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "bustime",
+        "format": "html",
+        "url": "https://bustracker.gocarta.org/bustime/wireless/html",
+        "timeZone": "America/New_York",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "There will be no CARTA services on Christmas Day, Friday, December 25th.",
+        "url": "https://www.gocarta.org/news/christmas-holiday-schedule/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "HOLIDAY SERVICE: Route not in service on New Year’s Day, Easter, Independence Day, Labor Day, Thanksgiving Day and Christmas Day.",
+        "url": "https://www.gocarta.org/routes-schedules/rt-4-eastgate-hamilton-place/"
+      }
+    ],
+    "datedSentencesTimezone": "America/New_York",
+    "closureNames": ["CARTA"],
+    "lineIds": ["1", "4", "9", "10", "15", "16", "21", "33"],
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": [
+            "\\btrip cancell?ed\\b|\\b\\d{1,2}:\\d{2} ?[ap]\\.?m\\.?\\b[^.]{0,80}\\bdepartures?\\b[^.]{0,80}\\bwill not (?:run|operate)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE", "NO_SERVICE"],
+          "textIncludes": [
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "rss",
+      "url": "https://www.gocarta.org/feed/",
+      "language": "en",
+      "coverage": "partial",
+      "maxAgeMinutes": 20160,
+      "runtimeUserAgent": "named",
+      "pollIntervalSeconds": 300
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.gocarta.org/detours/",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "cloudflareMaxCrawlPages": 1,
+      "runtimeUserAgent": "named",
+      "pollIntervalSeconds": 600,
+      "noticeBlocks": {
+        "block": ".entry-content"
+      }
+    }
+  ]
+}

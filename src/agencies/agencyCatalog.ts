@@ -838,6 +838,8 @@ import lebanonTransitManifestRaw from "./us/pa/lebanon-transit/manifest.json";
 import lebanonTransitSchematicRaw from "./us/pa/lebanon-transit/schematic.json";
 import shenangoValleyShuttleManifestRaw from "./us/pa/shenango-valley-shuttle/manifest.json";
 import shenangoValleyShuttleSchematicRaw from "./us/pa/shenango-valley-shuttle/schematic.json";
+import chattanoogaCartaManifestRaw from "./us/tn/chattanooga-carta/manifest.json";
+import chattanoogaCartaSchematicRaw from "./us/tn/chattanooga-carta/schematic.json";
 import gatlinburgTrolleyManifestRaw from "./us/tn/gatlinburg-trolley/manifest.json";
 import gatlinburgTrolleySchematicRaw from "./us/tn/gatlinburg-trolley/schematic.json";
 import stLawrenceCountyTransitManifestRaw from "./us/ny/st-lawrence-county-transit/manifest.json";
@@ -1323,6 +1325,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(sloTransitManifestRaw, sloTransitSchematicRaw),
   lazyDefinition(lebanonTransitManifestRaw, lebanonTransitSchematicRaw),
   lazyDefinition(shenangoValleyShuttleManifestRaw, shenangoValleyShuttleSchematicRaw),
+  lazyDefinition(chattanoogaCartaManifestRaw, chattanoogaCartaSchematicRaw),
   lazyDefinition(gatlinburgTrolleyManifestRaw, gatlinburgTrolleySchematicRaw),
   lazyDefinition(stLawrenceCountyTransitManifestRaw, stLawrenceCountyTransitSchematicRaw),
   lazyDefinition(petalumaTransitManifestRaw, petalumaTransitSchematicRaw),
