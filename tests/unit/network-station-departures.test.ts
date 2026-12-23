@@ -81,6 +81,31 @@ describe("network station countdowns", () => {
   });
 });
 
+describe("a board that publishes clock times without a date", () => {
+  it("places them near the read and skips a call with an empty bus number", () => {
+    const at = Date.parse("2026-01-10T23:30:00-05:00");
+    const arrivals = decodeMappedStationDepartures(
+      [
+        { route: "R", at: "12:05 am", bus: "942" },
+        { route: "R", at: "12:20 am", bus: "" },
+      ],
+      "stop",
+      {
+        routesPath: "$",
+        routeIdField: "route",
+        departuresField: "$",
+        timeField: "at",
+        timeFormat: "clock-12h",
+        timeZone: "America/New_York",
+        realtimePresenceField: "bus",
+      },
+      undefined,
+      at,
+    );
+    expect(arrivals).toMatchObject([{ predictedTime: at + 35 * 60_000, isRealtime: true }]);
+  });
+});
+
 describe("a board that needs its public page's token", () => {
   const row = { day: "2026-01-10T00:00:00", at: "12:05 pm", train: "P1", live: true };
   /** Answers only to the newest token, as the page's own server does. */
