@@ -1,0 +1,1699 @@
+{
+  "viewBoxWidth": 2231,
+  "viewBoxHeight": 1632,
+  "lines": [
+    {
+      "id": "TL-1",
+      "name": "Green 1",
+      "color": "#2BA117",
+      "points": [
+        {
+          "x": 1800,
+          "y": 120
+        },
+        {
+          "x": 1940,
+          "y": 260
+        },
+        {
+          "x": 2000,
+          "y": 260
+        },
+        {
+          "x": 2040,
+          "y": 300
+        },
+        {
+          "x": 2040,
+          "y": 500
+        },
+        {
+          "x": 1980,
+          "y": 560
+        },
+        {
+          "x": 1960,
+          "y": 560
+        },
+        {
+          "x": 1820,
+          "y": 560
+        },
+        {
+          "x": 1840,
+          "y": 580
+        },
+        {
+          "x": 1840,
+          "y": 720
+        },
+        {
+          "x": 1760,
+          "y": 800
+        },
+        {
+          "x": 1760,
+          "y": 1120
+        },
+        {
+          "x": 1780,
+          "y": 1140
+        },
+        {
+          "x": 1780,
+          "y": 1340
+        },
+        {
+          "x": 1740,
+          "y": 1300
+        },
+        {
+          "x": 1460,
+          "y": 1300
+        },
+        {
+          "x": 1400,
+          "y": 1240
+        },
+        {
+          "x": 1140,
+          "y": 1240
+        },
+        {
+          "x": 1100,
+          "y": 1200
+        },
+        {
+          "x": 960,
+          "y": 1200
+        },
+        {
+          "x": 840,
+          "y": 1320
+        },
+        {
+          "x": 840,
+          "y": 1480
+        },
+        {
+          "x": 900,
+          "y": 1540
+        },
+        {
+          "x": 900,
+          "y": 1560
+        },
+        {
+          "x": 820,
+          "y": 1480
+        },
+        {
+          "x": 760,
+          "y": 1480
+        },
+        {
+          "x": 840,
+          "y": 1400
+        },
+        {
+          "x": 840,
+          "y": 1340
+        },
+        {
+          "x": 880,
+          "y": 1300
+        },
+        {
+          "x": 880,
+          "y": 1180
+        },
+        {
+          "x": 880,
+          "y": 1000
+        },
+        {
+          "x": 880,
+          "y": 800
+        },
+        {
+          "x": 980,
+          "y": 700
+        },
+        {
+          "x": 1040,
+          "y": 700
+        },
+        {
+          "x": 1060,
+          "y": 680
+        },
+        {
+          "x": 1140,
+          "y": 680
+        },
+        {
+          "x": 1220,
+          "y": 600
+        },
+        {
+          "x": 1540,
+          "y": 600
+        },
+        {
+          "x": 1620,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "TL-2",
+      "name": "Green 2",
+      "color": "#1B6B0F",
+      "points": [
+        {
+          "x": 1800,
+          "y": 120
+        },
+        {
+          "x": 1940,
+          "y": 260
+        },
+        {
+          "x": 2000,
+          "y": 260
+        },
+        {
+          "x": 2040,
+          "y": 300
+        },
+        {
+          "x": 2040,
+          "y": 500
+        },
+        {
+          "x": 1980,
+          "y": 560
+        },
+        {
+          "x": 1960,
+          "y": 560
+        },
+        {
+          "x": 1820,
+          "y": 560
+        },
+        {
+          "x": 1780,
+          "y": 600
+        },
+        {
+          "x": 1620,
+          "y": 600
+        },
+        {
+          "x": 1540,
+          "y": 600
+        },
+        {
+          "x": 1460,
+          "y": 680
+        },
+        {
+          "x": 1140,
+          "y": 680
+        },
+        {
+          "x": 1120,
+          "y": 700
+        },
+        {
+          "x": 1040,
+          "y": 700
+        },
+        {
+          "x": 940,
+          "y": 800
+        },
+        {
+          "x": 880,
+          "y": 800
+        },
+        {
+          "x": 880,
+          "y": 1000
+        },
+        {
+          "x": 880,
+          "y": 1180
+        },
+        {
+          "x": 840,
+          "y": 1220
+        },
+        {
+          "x": 840,
+          "y": 1340
+        },
+        {
+          "x": 760,
+          "y": 1420
+        },
+        {
+          "x": 760,
+          "y": 1480
+        },
+        {
+          "x": 840,
+          "y": 1560
+        },
+        {
+          "x": 900,
+          "y": 1560
+        },
+        {
+          "x": 840,
+          "y": 1500
+        },
+        {
+          "x": 840,
+          "y": 1480
+        },
+        {
+          "x": 960,
+          "y": 1360
+        },
+        {
+          "x": 960,
+          "y": 1200
+        },
+        {
+          "x": 1000,
+          "y": 1240
+        },
+        {
+          "x": 1140,
+          "y": 1240
+        },
+        {
+          "x": 1200,
+          "y": 1300
+        },
+        {
+          "x": 1460,
+          "y": 1300
+        },
+        {
+          "x": 1640,
+          "y": 1120
+        },
+        {
+          "x": 1760,
+          "y": 1120
+        },
+        {
+          "x": 1840,
+          "y": 1040
+        },
+        {
+          "x": 1840,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "TL-6",
+      "name": "Gold 1",
+      "color": "#F0DA1D",
+      "points": [
+        {
+          "x": 1800,
+          "y": 120
+        },
+        {
+          "x": 1780,
+          "y": 140
+        },
+        {
+          "x": 1620,
+          "y": 140
+        },
+        {
+          "x": 1540,
+          "y": 220
+        },
+        {
+          "x": 1540,
+          "y": 280
+        },
+        {
+          "x": 1720,
+          "y": 460
+        },
+        {
+          "x": 1720,
+          "y": 480
+        },
+        {
+          "x": 1800,
+          "y": 560
+        },
+        {
+          "x": 1820,
+          "y": 560
+        },
+        {
+          "x": 1640,
+          "y": 740
+        },
+        {
+          "x": 1560,
+          "y": 740
+        },
+        {
+          "x": 1400,
+          "y": 900
+        },
+        {
+          "x": 1280,
+          "y": 900
+        },
+        {
+          "x": 1140,
+          "y": 1040
+        },
+        {
+          "x": 1020,
+          "y": 1040
+        },
+        {
+          "x": 960,
+          "y": 1100
+        },
+        {
+          "x": 960,
+          "y": 1200
+        },
+        {
+          "x": 840,
+          "y": 1320
+        },
+        {
+          "x": 840,
+          "y": 1480
+        },
+        {
+          "x": 900,
+          "y": 1540
+        },
+        {
+          "x": 900,
+          "y": 1560
+        },
+        {
+          "x": 820,
+          "y": 1480
+        },
+        {
+          "x": 760,
+          "y": 1480
+        },
+        {
+          "x": 840,
+          "y": 1400
+        },
+        {
+          "x": 840,
+          "y": 1340
+        },
+        {
+          "x": 540,
+          "y": 1040
+        },
+        {
+          "x": 540,
+          "y": 1020
+        },
+        {
+          "x": 520,
+          "y": 1000
+        },
+        {
+          "x": 260,
+          "y": 1000
+        },
+        {
+          "x": 240,
+          "y": 980
+        },
+        {
+          "x": 240,
+          "y": 880
+        },
+        {
+          "x": 360,
+          "y": 760
+        },
+        {
+          "x": 400,
+          "y": 760
+        },
+        {
+          "x": 460,
+          "y": 820
+        },
+        {
+          "x": 640,
+          "y": 820
+        },
+        {
+          "x": 700,
+          "y": 760
+        },
+        {
+          "x": 960,
+          "y": 760
+        },
+        {
+          "x": 1040,
+          "y": 680
+        },
+        {
+          "x": 1140,
+          "y": 680
+        },
+        {
+          "x": 1220,
+          "y": 600
+        },
+        {
+          "x": 1540,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "TL-7",
+      "name": "Gold 2",
+      "color": "#B89B00",
+      "points": [
+        {
+          "x": 1800,
+          "y": 120
+        },
+        {
+          "x": 1780,
+          "y": 140
+        },
+        {
+          "x": 1620,
+          "y": 140
+        },
+        {
+          "x": 1540,
+          "y": 220
+        },
+        {
+          "x": 1540,
+          "y": 280
+        },
+        {
+          "x": 1540,
+          "y": 600
+        },
+        {
+          "x": 1460,
+          "y": 680
+        },
+        {
+          "x": 1140,
+          "y": 680
+        },
+        {
+          "x": 1060,
+          "y": 760
+        },
+        {
+          "x": 960,
+          "y": 760
+        },
+        {
+          "x": 920,
+          "y": 800
+        },
+        {
+          "x": 880,
+          "y": 800
+        },
+        {
+          "x": 860,
+          "y": 820
+        },
+        {
+          "x": 640,
+          "y": 820
+        },
+        {
+          "x": 580,
+          "y": 760
+        },
+        {
+          "x": 400,
+          "y": 760
+        },
+        {
+          "x": 280,
+          "y": 880
+        },
+        {
+          "x": 240,
+          "y": 880
+        },
+        {
+          "x": 260,
+          "y": 900
+        },
+        {
+          "x": 260,
+          "y": 1000
+        },
+        {
+          "x": 280,
+          "y": 1020
+        },
+        {
+          "x": 540,
+          "y": 1020
+        },
+        {
+          "x": 640,
+          "y": 1120
+        },
+        {
+          "x": 720,
+          "y": 1120
+        },
+        {
+          "x": 780,
+          "y": 1180
+        },
+        {
+          "x": 780,
+          "y": 1260
+        },
+        {
+          "x": 840,
+          "y": 1320
+        },
+        {
+          "x": 840,
+          "y": 1340
+        },
+        {
+          "x": 760,
+          "y": 1420
+        },
+        {
+          "x": 760,
+          "y": 1480
+        },
+        {
+          "x": 840,
+          "y": 1560
+        },
+        {
+          "x": 900,
+          "y": 1560
+        },
+        {
+          "x": 840,
+          "y": 1500
+        },
+        {
+          "x": 840,
+          "y": 1480
+        },
+        {
+          "x": 960,
+          "y": 1360
+        },
+        {
+          "x": 960,
+          "y": 1200
+        },
+        {
+          "x": 1020,
+          "y": 1140
+        },
+        {
+          "x": 1020,
+          "y": 1040
+        },
+        {
+          "x": 1160,
+          "y": 900
+        },
+        {
+          "x": 1280,
+          "y": 900
+        },
+        {
+          "x": 1440,
+          "y": 740
+        },
+        {
+          "x": 1560,
+          "y": 740
+        },
+        {
+          "x": 1720,
+          "y": 580
+        },
+        {
+          "x": 1720,
+          "y": 480
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "vienna",
+      "name": "Vienna Metro",
+      "x": 1800,
+      "y": 120,
+      "lines": ["TL-1", "TL-2", "TL-6", "TL-7"],
+      "label": {
+        "x": 1816,
+        "y": 125,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nutley-hermosa",
+      "name": "Nutley & Hermosa",
+      "x": 2000,
+      "y": 260,
+      "lines": ["TL-1", "TL-2"],
+      "label": {
+        "x": 2016,
+        "y": 265,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nutley-barrick",
+      "name": "Nutley & Barrick",
+      "x": 2040,
+      "y": 500,
+      "lines": ["TL-1", "TL-2"],
+      "label": {
+        "x": 2056,
+        "y": 505,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "arlington-stonehurst",
+      "name": "Arlington Blvd & Stonehurst",
+      "x": 1960,
+      "y": 560,
+      "lines": ["TL-1", "TL-2"],
+      "label": {
+        "x": 1976,
+        "y": 565,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fairfax-pickett",
+      "name": "Fairfax Blvd & Pickett",
+      "x": 1820,
+      "y": 560,
+      "lines": ["TL-1", "TL-2", "TL-6"],
+      "label": {
+        "x": 1804,
+        "y": 565,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "pickett-thaiss",
+      "name": "Pickett Rd & Thaiss Park",
+      "x": 1840,
+      "y": 720,
+      "lines": ["TL-1", "TL-2"],
+      "label": {
+        "x": 1856,
+        "y": 725,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pickett-colonial",
+      "name": "Pickett Rd & Colonial",
+      "x": 1760,
+      "y": 1120,
+      "lines": ["TL-1", "TL-2"],
+      "label": {
+        "x": 1776,
+        "y": 1125,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pickett-main",
+      "name": "Main & Pickett",
+      "x": 1780,
+      "y": 1340,
+      "lines": ["TL-1"],
+      "label": {
+        "x": 1796,
+        "y": 1345,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-maple",
+      "name": "Main & Maple",
+      "x": 1460,
+      "y": 1300,
+      "lines": ["TL-1", "TL-2"],
+      "label": {
+        "x": 1476,
+        "y": 1305,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-roberts",
+      "name": "Main & Roberts",
+      "x": 1140,
+      "y": 1240,
+      "lines": ["TL-1", "TL-2"],
+      "label": {
+        "x": 1156,
+        "y": 1245,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "university-main",
+      "name": "University Dr & Main",
+      "x": 960,
+      "y": 1200,
+      "lines": ["TL-1", "TL-2", "TL-6", "TL-7"],
+      "label": {
+        "x": 976,
+        "y": 1205,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "george-mason-school",
+      "name": "George Mason Blvd & School",
+      "x": 840,
+      "y": 1480,
+      "lines": ["TL-1", "TL-2", "TL-6", "TL-7"],
+      "label": {
+        "x": 856,
+        "y": 1485,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rappahannock-patriot",
+      "name": "Rappahannock Ln & Patriot Circle",
+      "x": 900,
+      "y": 1560,
+      "lines": ["TL-1", "TL-2", "TL-6", "TL-7"],
+      "label": {
+        "x": 916,
+        "y": 1565,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "chain-bridge-school",
+      "name": "Chain Bridge & School",
+      "x": 760,
+      "y": 1480,
+      "lines": ["TL-1", "TL-2", "TL-6", "TL-7"],
+      "label": {
+        "x": 744,
+        "y": 1485,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "chain-bridge-armstrong",
+      "name": "Chain Bridge & Armstrong",
+      "x": 840,
+      "y": 1340,
+      "lines": ["TL-1", "TL-2", "TL-6", "TL-7"],
+      "label": {
+        "x": 856,
+        "y": 1345,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "chain-bridge-main",
+      "name": "Chain Bridge & Main",
+      "x": 880,
+      "y": 1180,
+      "lines": ["TL-1", "TL-2"],
+      "label": {
+        "x": 896,
+        "y": 1185,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "chain-bridge-kenmore",
+      "name": "Chain Bridge & Kenmore",
+      "x": 880,
+      "y": 1000,
+      "lines": ["TL-1", "TL-2"],
+      "label": {
+        "x": 896,
+        "y": 1005,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "chain-bridge-fairfax",
+      "name": "Chain Bridge & Fairfax Blvd",
+      "x": 880,
+      "y": 800,
+      "lines": ["TL-1", "TL-2", "TL-7"],
+      "label": {
+        "x": 896,
+        "y": 805,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "eaton-office-park",
+      "name": "Eaton Place",
+      "x": 1040,
+      "y": 700,
+      "lines": ["TL-1", "TL-2"],
+      "label": {
+        "x": 1056,
+        "y": 705,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fairfax-10201",
+      "name": "Fairfax Blvd 10201",
+      "x": 1140,
+      "y": 680,
+      "lines": ["TL-1", "TL-2", "TL-6", "TL-7"],
+      "label": {
+        "x": 1156,
+        "y": 685,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fairfax-draper",
+      "name": "Fairfax Blvd & Draper",
+      "x": 1540,
+      "y": 600,
+      "lines": ["TL-1", "TL-2", "TL-6", "TL-7"],
+      "label": {
+        "x": 1524,
+        "y": 605,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fairfax-spring",
+      "name": "Fairfax Blvd & Spring",
+      "x": 1620,
+      "y": 600,
+      "lines": ["TL-1", "TL-2"],
+      "label": {
+        "x": 1636,
+        "y": 605,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "country-creek",
+      "name": "Country Creek",
+      "x": 1620,
+      "y": 140,
+      "lines": ["TL-6", "TL-7"],
+      "label": {
+        "x": 1636,
+        "y": 145,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "blake-five-oaks",
+      "name": "Blake Ln & Five Oaks",
+      "x": 1540,
+      "y": 280,
+      "lines": ["TL-6", "TL-7"],
+      "label": {
+        "x": 1556,
+        "y": 285,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "blake-loop",
+      "name": "Blake Ln Loop",
+      "x": 1720,
+      "y": 480,
+      "lines": ["TL-6", "TL-7"],
+      "label": {
+        "x": 1736,
+        "y": 485,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "blenheim-great-oak",
+      "name": "Blenheim & Great Oak",
+      "x": 1560,
+      "y": 740,
+      "lines": ["TL-6", "TL-7"],
+      "label": {
+        "x": 1576,
+        "y": 745,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "blenheim-heritage",
+      "name": "Blenheim & Heritage",
+      "x": 1280,
+      "y": 900,
+      "lines": ["TL-6", "TL-7"],
+      "label": {
+        "x": 1296,
+        "y": 905,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "layton-hall",
+      "name": "Layton Hall Dr",
+      "x": 1020,
+      "y": 1040,
+      "lines": ["TL-6", "TL-7"],
+      "label": {
+        "x": 1036,
+        "y": 1045,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fairfax-university",
+      "name": "Fairfax Blvd & University Dr",
+      "x": 960,
+      "y": 760,
+      "lines": ["TL-6", "TL-7"],
+      "label": {
+        "x": 976,
+        "y": 765,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "warwick-meredith",
+      "name": "Warwick & Meredith",
+      "x": 640,
+      "y": 820,
+      "lines": ["TL-6", "TL-7"],
+      "label": {
+        "x": 656,
+        "y": 825,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "warwick-bevan",
+      "name": "Warwick & Bevan",
+      "x": 400,
+      "y": 760,
+      "lines": ["TL-6", "TL-7"],
+      "label": {
+        "x": 416,
+        "y": 765,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "jermantown-fairfax",
+      "name": "Jermantown & Fairfax Blvd",
+      "x": 240,
+      "y": 880,
+      "lines": ["TL-6", "TL-7"],
+      "label": {
+        "x": 256,
+        "y": 885,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-jermantown",
+      "name": "Main & Jermantown",
+      "x": 260,
+      "y": 1000,
+      "lines": ["TL-6", "TL-7"],
+      "label": {
+        "x": 276,
+        "y": 1005,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-hallman",
+      "name": "Main & Hallman",
+      "x": 540,
+      "y": 1020,
+      "lines": ["TL-6", "TL-7"],
+      "label": {
+        "x": 556,
+        "y": 1025,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "judicial-main",
+      "name": "Judicial Dr & Main",
+      "x": 720,
+      "y": 1120,
+      "lines": ["TL-7"],
+      "label": {
+        "x": 736,
+        "y": 1125,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "judicial-courthouse",
+      "name": "Judicial Dr & Court House",
+      "x": 780,
+      "y": 1260,
+      "lines": ["TL-7"],
+      "label": {
+        "x": 796,
+        "y": 1265,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "TL-1": [
+      "vienna",
+      "nutley-hermosa",
+      "nutley-barrick",
+      "arlington-stonehurst",
+      "fairfax-pickett",
+      "pickett-thaiss",
+      "pickett-colonial",
+      "pickett-main",
+      "main-maple",
+      "main-roberts",
+      "university-main",
+      "george-mason-school",
+      "rappahannock-patriot",
+      "chain-bridge-school",
+      "chain-bridge-armstrong",
+      "chain-bridge-main",
+      "chain-bridge-kenmore",
+      "chain-bridge-fairfax",
+      "eaton-office-park",
+      "fairfax-10201",
+      "fairfax-draper",
+      "fairfax-spring"
+    ],
+    "TL-2": [
+      "vienna",
+      "nutley-hermosa",
+      "nutley-barrick",
+      "arlington-stonehurst",
+      "fairfax-pickett",
+      "fairfax-spring",
+      "fairfax-draper",
+      "fairfax-10201",
+      "eaton-office-park",
+      "chain-bridge-fairfax",
+      "chain-bridge-kenmore",
+      "chain-bridge-main",
+      "chain-bridge-armstrong",
+      "chain-bridge-school",
+      "rappahannock-patriot",
+      "george-mason-school",
+      "university-main",
+      "main-roberts",
+      "main-maple",
+      "pickett-colonial",
+      "pickett-thaiss"
+    ],
+    "TL-6": [
+      "vienna",
+      "country-creek",
+      "blake-five-oaks",
+      "blake-loop",
+      "fairfax-pickett",
+      "blenheim-great-oak",
+      "blenheim-heritage",
+      "layton-hall",
+      "university-main",
+      "george-mason-school",
+      "rappahannock-patriot",
+      "chain-bridge-school",
+      "chain-bridge-armstrong",
+      "main-hallman",
+      "main-jermantown",
+      "jermantown-fairfax",
+      "warwick-bevan",
+      "warwick-meredith",
+      "fairfax-university",
+      "fairfax-10201",
+      "fairfax-draper"
+    ],
+    "TL-7": [
+      "vienna",
+      "country-creek",
+      "blake-five-oaks",
+      "fairfax-draper",
+      "fairfax-10201",
+      "fairfax-university",
+      "chain-bridge-fairfax",
+      "warwick-meredith",
+      "warwick-bevan",
+      "jermantown-fairfax",
+      "main-jermantown",
+      "main-hallman",
+      "judicial-main",
+      "judicial-courthouse",
+      "chain-bridge-armstrong",
+      "chain-bridge-school",
+      "rappahannock-patriot",
+      "george-mason-school",
+      "university-main",
+      "layton-hall",
+      "blenheim-heritage",
+      "blenheim-great-oak",
+      "blake-loop"
+    ]
+  },
+  "stationAliases": {
+    "id:TL-1": "vienna",
+    "id:TL-60": "vienna",
+    "id:TL-106": "vienna",
+    "id:TL-157": "vienna",
+    "id:TL-2": "nutley-hermosa",
+    "id:TL-4": "nutley-barrick",
+    "id:TL-57": "nutley-barrick",
+    "id:TL-5": "arlington-stonehurst",
+    "id:TL-56": "arlington-stonehurst",
+    "id:TL-6": "fairfax-pickett",
+    "id:TL-55": "fairfax-pickett",
+    "id:TL-9": "pickett-thaiss",
+    "id:TL-103": "pickett-thaiss",
+    "id:TL-13": "pickett-colonial",
+    "id:TL-99": "pickett-colonial",
+    "id:TL-16": "pickett-main",
+    "id:TL-19": "main-maple",
+    "id:TL-94": "main-maple",
+    "id:TL-23": "main-roberts",
+    "id:TL-90": "main-roberts",
+    "id:TL-26": "university-main",
+    "id:TL-86": "university-main",
+    "id:TL-30": "george-mason-school",
+    "id:TL-82": "george-mason-school",
+    "id:TL-31": "rappahannock-patriot",
+    "id:TL-33": "chain-bridge-school",
+    "id:TL-80": "chain-bridge-school",
+    "id:TL-36": "chain-bridge-armstrong",
+    "id:TL-77": "chain-bridge-armstrong",
+    "id:TL-39": "chain-bridge-main",
+    "id:TL-75": "chain-bridge-main",
+    "id:TL-41": "chain-bridge-kenmore",
+    "id:TL-74": "chain-bridge-kenmore",
+    "id:TL-43": "chain-bridge-fairfax",
+    "id:TL-72": "chain-bridge-fairfax",
+    "id:TL-163": "chain-bridge-fairfax",
+    "id:TL-47": "eaton-office-park",
+    "id:TL-68": "eaton-office-park",
+    "id:TL-48": "fairfax-10201",
+    "id:TL-67": "fairfax-10201",
+    "id:TL-52": "fairfax-draper",
+    "id:TL-63": "fairfax-draper",
+    "id:TL-150": "fairfax-draper",
+    "id:TL-160": "fairfax-draper",
+    "id:TL-53": "fairfax-spring",
+    "id:TL-62": "fairfax-spring",
+    "id:TL-107": "country-creek",
+    "id:TL-156": "country-creek",
+    "id:TL-108": "blake-five-oaks",
+    "id:TL-155": "blake-five-oaks",
+    "id:TL-111": "blake-loop",
+    "id:TL-198": "blake-loop",
+    "id:TL-115": "blenheim-great-oak",
+    "id:TL-194": "blenheim-great-oak",
+    "id:TL-119": "blenheim-heritage",
+    "id:TL-190": "blenheim-heritage",
+    "id:TL-200": "layton-hall",
+    "id:TL-204": "layton-hall",
+    "id:TL-147": "fairfax-university",
+    "id:TL-162": "fairfax-university",
+    "id:TL-143": "warwick-meredith",
+    "id:TL-166": "warwick-meredith",
+    "id:TL-141": "warwick-bevan",
+    "id:TL-168": "warwick-bevan",
+    "id:TL-135": "jermantown-fairfax",
+    "id:TL-173": "jermantown-fairfax",
+    "id:TL-132": "main-jermantown",
+    "id:TL-176": "main-jermantown",
+    "id:TL-129": "main-hallman",
+    "id:TL-180": "main-hallman",
+    "id:TL-183": "judicial-main",
+    "id:TL-186": "judicial-courthouse"
+  },
+  "stationIndex": [
+    {
+      "id": "arlington-stonehurst",
+      "schematicId": "arlington-stonehurst",
+      "name": "Arlington Blvd & Stonehurst",
+      "lat": 38.865148034,
+      "lon": -77.264986589,
+      "lines": ["TL-1", "TL-2"],
+      "platformIds": ["TL-5", "TL-56"],
+      "departureRouteIds": ["TL-1", "TL-2"]
+    },
+    {
+      "id": "blake-five-oaks",
+      "schematicId": "blake-five-oaks",
+      "name": "Blake Ln & Five Oaks",
+      "lat": 38.873474,
+      "lon": -77.281803,
+      "lines": ["TL-6", "TL-7"],
+      "platformIds": ["TL-108", "TL-155"],
+      "departureRouteIds": ["TL-6", "TL-7"]
+    },
+    {
+      "id": "blake-loop",
+      "schematicId": "blake-loop",
+      "name": "Blake Ln Loop",
+      "lat": 38.867685,
+      "lon": -77.274857,
+      "lines": ["TL-6", "TL-7"],
+      "platformIds": ["TL-111", "TL-198"],
+      "departureRouteIds": ["TL-6", "TL-7"]
+    },
+    {
+      "id": "blenheim-great-oak",
+      "schematicId": "blenheim-great-oak",
+      "name": "Blenheim & Great Oak",
+      "lat": 38.859974,
+      "lon": -77.281372,
+      "lines": ["TL-6", "TL-7"],
+      "platformIds": ["TL-115", "TL-194"],
+      "departureRouteIds": ["TL-6", "TL-7"]
+    },
+    {
+      "id": "blenheim-heritage",
+      "schematicId": "blenheim-heritage",
+      "name": "Blenheim & Heritage",
+      "lat": 38.854861,
+      "lon": -77.292349,
+      "lines": ["TL-6", "TL-7"],
+      "platformIds": ["TL-119", "TL-190"],
+      "departureRouteIds": ["TL-6", "TL-7"]
+    },
+    {
+      "id": "chain-bridge-armstrong",
+      "schematicId": "chain-bridge-armstrong",
+      "name": "Chain Bridge & Armstrong",
+      "lat": 38.841694,
+      "lon": -77.309447,
+      "lines": ["TL-1", "TL-2", "TL-6", "TL-7"],
+      "platformIds": ["TL-36", "TL-77"],
+      "departureRouteIds": ["TL-1", "TL-2", "TL-6", "TL-7"]
+    },
+    {
+      "id": "chain-bridge-fairfax",
+      "schematicId": "chain-bridge-fairfax",
+      "name": "Chain Bridge & Fairfax Blvd",
+      "lat": 38.8584323796,
+      "lon": -77.3072838049,
+      "lines": ["TL-1", "TL-2", "TL-7"],
+      "platformIds": ["TL-163", "TL-43", "TL-72"],
+      "departureRouteIds": ["TL-1", "TL-2", "TL-7"]
+    },
+    {
+      "id": "chain-bridge-kenmore",
+      "schematicId": "chain-bridge-kenmore",
+      "name": "Chain Bridge & Kenmore",
+      "lat": 38.8515932893,
+      "lon": -77.3076689828,
+      "lines": ["TL-1", "TL-2"],
+      "platformIds": ["TL-41", "TL-74"],
+      "departureRouteIds": ["TL-1", "TL-2"]
+    },
+    {
+      "id": "chain-bridge-main",
+      "schematicId": "chain-bridge-main",
+      "name": "Chain Bridge & Main",
+      "lat": 38.846014466,
+      "lon": -77.306657627,
+      "lines": ["TL-1", "TL-2"],
+      "platformIds": ["TL-39", "TL-75"],
+      "departureRouteIds": ["TL-1", "TL-2"]
+    },
+    {
+      "id": "chain-bridge-school",
+      "schematicId": "chain-bridge-school",
+      "name": "Chain Bridge & School",
+      "lat": 38.837344,
+      "lon": -77.312049,
+      "lines": ["TL-1", "TL-2", "TL-6", "TL-7"],
+      "platformIds": ["TL-33", "TL-80"],
+      "departureRouteIds": ["TL-1", "TL-2", "TL-6", "TL-7"]
+    },
+    {
+      "id": "country-creek",
+      "schematicId": "country-creek",
+      "name": "Country Creek",
+      "lat": 38.8782723396,
+      "lon": -77.2783746706,
+      "lines": ["TL-6", "TL-7"],
+      "platformIds": ["TL-107", "TL-156"],
+      "departureRouteIds": ["TL-6", "TL-7"]
+    },
+    {
+      "id": "eaton-office-park",
+      "schematicId": "eaton-office-park",
+      "name": "Eaton Place",
+      "lat": 38.8609513433,
+      "lon": -77.3020086356,
+      "lines": ["TL-1", "TL-2"],
+      "platformIds": ["TL-47", "TL-68"],
+      "departureRouteIds": ["TL-1", "TL-2"]
+    },
+    {
+      "id": "fairfax-draper",
+      "schematicId": "fairfax-draper",
+      "name": "Fairfax Blvd & Draper",
+      "lat": 38.8645,
+      "lon": -77.2813,
+      "lines": ["TL-1", "TL-2", "TL-6", "TL-7"],
+      "platformIds": ["TL-150", "TL-160", "TL-52", "TL-63"],
+      "departureRouteIds": ["TL-1", "TL-2", "TL-6", "TL-7"]
+    },
+    {
+      "id": "fairfax-pickett",
+      "schematicId": "fairfax-pickett",
+      "name": "Fairfax Blvd & Pickett",
+      "lat": 38.8648,
+      "lon": -77.2716,
+      "lines": ["TL-1", "TL-2", "TL-6"],
+      "platformIds": ["TL-55", "TL-6"],
+      "departureRouteIds": ["TL-1", "TL-2", "TL-6"]
+    },
+    {
+      "id": "fairfax-spring",
+      "schematicId": "fairfax-spring",
+      "name": "Fairfax Blvd & Spring",
+      "lat": 38.8640631691,
+      "lon": -77.2790212712,
+      "lines": ["TL-1", "TL-2"],
+      "platformIds": ["TL-53", "TL-62"],
+      "departureRouteIds": ["TL-1", "TL-2"]
+    },
+    {
+      "id": "fairfax-university",
+      "schematicId": "fairfax-university",
+      "name": "Fairfax Blvd & University Dr",
+      "lat": 38.859499,
+      "lon": -77.303914,
+      "lines": ["TL-6", "TL-7"],
+      "platformIds": ["TL-147", "TL-162"],
+      "departureRouteIds": ["TL-6", "TL-7"]
+    },
+    {
+      "id": "fairfax-10201",
+      "schematicId": "fairfax-10201",
+      "name": "Fairfax Blvd 10201",
+      "lat": 38.8612986352,
+      "lon": -77.2974291779,
+      "lines": ["TL-1", "TL-2", "TL-6", "TL-7"],
+      "platformIds": ["TL-48", "TL-67"],
+      "departureRouteIds": ["TL-1", "TL-2", "TL-6", "TL-7"]
+    },
+    {
+      "id": "george-mason-school",
+      "schematicId": "george-mason-school",
+      "name": "George Mason Blvd & School",
+      "lat": 38.8375,
+      "lon": -77.3091,
+      "lines": ["TL-1", "TL-2", "TL-6", "TL-7"],
+      "platformIds": ["TL-30", "TL-82"],
+      "departureRouteIds": ["TL-1", "TL-2", "TL-6", "TL-7"]
+    },
+    {
+      "id": "jermantown-fairfax",
+      "schematicId": "jermantown-fairfax",
+      "name": "Jermantown & Fairfax Blvd",
+      "lat": 38.855507,
+      "lon": -77.332528,
+      "lines": ["TL-6", "TL-7"],
+      "platformIds": ["TL-135", "TL-173"],
+      "departureRouteIds": ["TL-6", "TL-7"]
+    },
+    {
+      "id": "TL-186",
+      "schematicId": "judicial-courthouse",
+      "name": "Judicial Dr & Court House",
+      "lat": 38.8435564049,
+      "lon": -77.3113436736,
+      "lines": ["TL-7"],
+      "platformIds": ["TL-186"],
+      "departureRouteIds": ["TL-7"]
+    },
+    {
+      "id": "TL-183",
+      "schematicId": "judicial-main",
+      "name": "Judicial Dr & Main",
+      "lat": 38.8481416443,
+      "lon": -77.3140170847,
+      "lines": ["TL-7"],
+      "platformIds": ["TL-183"],
+      "departureRouteIds": ["TL-7"]
+    },
+    {
+      "id": "layton-hall",
+      "schematicId": "layton-hall",
+      "name": "Layton Hall Dr",
+      "lat": 38.850896,
+      "lon": -77.302598,
+      "lines": ["TL-6", "TL-7"],
+      "platformIds": ["TL-200", "TL-204"],
+      "departureRouteIds": ["TL-6", "TL-7"]
+    },
+    {
+      "id": "main-hallman",
+      "schematicId": "main-hallman",
+      "name": "Main & Hallman",
+      "lat": 38.851471,
+      "lon": -77.320723,
+      "lines": ["TL-6", "TL-7"],
+      "platformIds": ["TL-129", "TL-180"],
+      "departureRouteIds": ["TL-6", "TL-7"]
+    },
+    {
+      "id": "main-jermantown",
+      "schematicId": "main-jermantown",
+      "name": "Main & Jermantown",
+      "lat": 38.851921,
+      "lon": -77.331682,
+      "lines": ["TL-6", "TL-7"],
+      "platformIds": ["TL-132", "TL-176"],
+      "departureRouteIds": ["TL-6", "TL-7"]
+    },
+    {
+      "id": "main-maple",
+      "schematicId": "main-maple",
+      "name": "Main & Maple",
+      "lat": 38.842974931,
+      "lon": -77.2847,
+      "lines": ["TL-1", "TL-2"],
+      "platformIds": ["TL-19", "TL-94"],
+      "departureRouteIds": ["TL-1", "TL-2"]
+    },
+    {
+      "id": "TL-16",
+      "schematicId": "pickett-main",
+      "name": "Main & Pickett",
+      "lat": 38.8414,
+      "lon": -77.2728,
+      "lines": ["TL-1"],
+      "platformIds": ["TL-16"],
+      "departureRouteIds": ["TL-1"]
+    },
+    {
+      "id": "main-roberts",
+      "schematicId": "main-roberts",
+      "name": "Main & Roberts",
+      "lat": 38.8445417808,
+      "lon": -77.2971731779,
+      "lines": ["TL-1", "TL-2"],
+      "platformIds": ["TL-23", "TL-90"],
+      "departureRouteIds": ["TL-1", "TL-2"]
+    },
+    {
+      "id": "nutley-barrick",
+      "schematicId": "nutley-barrick",
+      "name": "Nutley & Barrick",
+      "lat": 38.867,
+      "lon": -77.2624,
+      "lines": ["TL-1", "TL-2"],
+      "platformIds": ["TL-4", "TL-57"],
+      "departureRouteIds": ["TL-1", "TL-2"]
+    },
+    {
+      "id": "TL-2",
+      "schematicId": "nutley-hermosa",
+      "name": "Nutley & Hermosa",
+      "lat": 38.8740327355,
+      "lon": -77.2640596442,
+      "lines": ["TL-1", "TL-2"],
+      "platformIds": ["TL-2"],
+      "departureRouteIds": ["TL-1", "TL-2"]
+    },
+    {
+      "id": "pickett-colonial",
+      "schematicId": "pickett-colonial",
+      "name": "Pickett Rd & Colonial",
+      "lat": 38.8484297114,
+      "lon": -77.2732514921,
+      "lines": ["TL-1", "TL-2"],
+      "platformIds": ["TL-13", "TL-99"],
+      "departureRouteIds": ["TL-1", "TL-2"]
+    },
+    {
+      "id": "pickett-thaiss",
+      "schematicId": "pickett-thaiss",
+      "name": "Pickett Rd & Thaiss Park",
+      "lat": 38.8605435829,
+      "lon": -77.2703806012,
+      "lines": ["TL-1", "TL-2"],
+      "platformIds": ["TL-103", "TL-9"],
+      "departureRouteIds": ["TL-1", "TL-2"]
+    },
+    {
+      "id": "TL-31",
+      "schematicId": "rappahannock-patriot",
+      "name": "Rappahannock Ln & Patriot Circle",
+      "lat": 38.834623,
+      "lon": -77.30696,
+      "lines": ["TL-1", "TL-2", "TL-6", "TL-7"],
+      "platformIds": ["TL-31"],
+      "departureRouteIds": ["TL-1", "TL-2", "TL-6", "TL-7"]
+    },
+    {
+      "id": "university-main",
+      "schematicId": "university-main",
+      "name": "University Dr & Main",
+      "lat": 38.846065,
+      "lon": -77.305322,
+      "lines": ["TL-1", "TL-2", "TL-6", "TL-7"],
+      "platformIds": ["TL-26", "TL-86"],
+      "departureRouteIds": ["TL-1", "TL-2", "TL-6", "TL-7"]
+    },
+    {
+      "id": "vienna",
+      "schematicId": "vienna",
+      "name": "Vienna Metro",
+      "lat": 38.878403,
+      "lon": -77.271848,
+      "lines": ["TL-1", "TL-2", "TL-6", "TL-7"],
+      "platformIds": ["TL-1", "TL-106", "TL-157", "TL-60"],
+      "departureRouteIds": ["TL-1", "TL-2", "TL-6", "TL-7"]
+    },
+    {
+      "id": "warwick-bevan",
+      "schematicId": "warwick-bevan",
+      "name": "Warwick & Bevan",
+      "lat": 38.8592568355,
+      "lon": -77.3261283178,
+      "lines": ["TL-6", "TL-7"],
+      "platformIds": ["TL-141", "TL-168"],
+      "departureRouteIds": ["TL-6", "TL-7"]
+    },
+    {
+      "id": "warwick-meredith",
+      "schematicId": "warwick-meredith",
+      "name": "Warwick & Meredith",
+      "lat": 38.857201606,
+      "lon": -77.3173475509,
+      "lines": ["TL-6", "TL-7"],
+      "platformIds": ["TL-143", "TL-166"],
+      "departureRouteIds": ["TL-6", "TL-7"]
+    }
+  ],
+  "badges": [
+    {
+      "line": "TL-1",
+      "num": "GN1",
+      "x": 1760,
+      "y": 960,
+      "color": "#2BA117",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-2",
+      "num": "GN2",
+      "x": 1300,
+      "y": 680,
+      "color": "#1B6B0F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-6",
+      "num": "GD1",
+      "x": 1380,
+      "y": 600,
+      "color": "#F0DA1D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-7",
+      "num": "GD2",
+      "x": 1540,
+      "y": 440,
+      "color": "#B89B00",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 188,
+      "maxX": 2211,
+      "minY": 68,
+      "maxY": 1612
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -77.332617,
+    "refLonEast": -77.29357977777778,
+    "refXWest": 240,
+    "refXEast": 1240,
+    "refLatNorth": 38.878570499999995,
+    "refLatSouth": 38.84818088280625,
+    "refYNorth": 120,
+    "refYSouth": 1120
+  }
+}
