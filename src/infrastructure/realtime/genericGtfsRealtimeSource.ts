@@ -25,6 +25,7 @@ import {
   keepsSkippedOrigin,
   trackedFixMaxAgeMs,
   trackedTripIds,
+  trackedVehicleIds,
   vehicleStopSequences,
 } from "./trackedTrips";
 import { departureGraceMs, withDepartureHold } from "~/domain/surface/departureHold";
@@ -305,7 +306,10 @@ export function createGenericGtfsRealtimeSource(
     feed: GenericGtfsFeed,
     label: string,
     options?: RealtimeFetchOptions,
-    trackedTrips?: Effect.Effect<ReadonlySet<string>>,
+    trackedTrips?: Effect.Effect<{
+      readonly tripIds: ReadonlySet<string>;
+      readonly vehicleIds: ReadonlySet<string>;
+    }>,
     vehicleSequences?: Effect.Effect<ReadonlyMap<string, number>>,
   ) => ({
     url: feed.url,
@@ -320,7 +324,7 @@ export function createGenericGtfsRealtimeSource(
           now,
           routeIds: expandRouteFilter(options?.routeIds, opts.routeLineMap),
         }).pipe(
-          Effect.bind("trackedTripIds", () =>
+          Effect.bind("tracked", () =>
             trackedTrips && dropsScheduleOnlyPredictions(feed)
               ? trackedTrips
               : Effect.succeed(undefined),
@@ -330,10 +334,11 @@ export function createGenericGtfsRealtimeSource(
               ? vehicleSequences
               : Effect.succeed(undefined),
           ),
-          Effect.flatMap(({ tripRoutes, staticTripIds, trackedTripIds, vehicleSequencesRead }) =>
+          Effect.flatMap(({ tripRoutes, staticTripIds, tracked, vehicleSequencesRead }) =>
             prepareScheduledPredictions(bytes, {
               ...feed,
-              trackedTripIds,
+              trackedTripIds: tracked?.tripIds,
+              trackedVehicleIds: tracked?.vehicleIds,
               vehicleStopSequences: vehicleSequencesRead,
               readAt: now(),
               stopLocations: opts.stopLocations,
@@ -440,13 +445,14 @@ export function createGenericGtfsRealtimeSource(
           ),
         );
         const trackedTrips = readVehicles.pipe(
-          Effect.map(({ usable }) =>
-            trackedTripIds(
-              usable.flatMap((feed) => feed.vehiclePositions),
-              now(),
-              trackedFixMaxAgeMs(tripFeeds),
-            ),
-          ),
+          Effect.map(({ usable }) => {
+            const vehicles = usable.flatMap((feed) => feed.vehiclePositions);
+            const maxAgeMs = trackedFixMaxAgeMs(tripFeeds);
+            return {
+              tripIds: trackedTripIds(vehicles, now(), maxAgeMs),
+              vehicleIds: trackedVehicleIds(vehicles, now(), maxAgeMs),
+            };
+          }),
         );
 
         const vehicleSequences = readVehicles.pipe(
