@@ -11820,26 +11820,6 @@
     ]
   },
   {
-    "id": "mta-bus-mta-subway-wtccortlandt",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "VESEY ST/WEST ST",
-        "feedStopIds": [
-          "903013"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "WTC Cortlandt",
-        "feedStopIds": [
-          "138N",
-          "138S"
-        ]
-      }
-    ]
-  },
-  {
     "id": "mta-bus-mta-subway-yorkst",
     "endpoints": [
       {
@@ -12327,5 +12307,159 @@
         "layout": "vertical"
       }
     }
+  },
+  {
+    "id": "olean-area-transit-system-seneca-transit-lrjhealthcenter",
+    "endpoints": [
+      {
+        "agencyId": "olean-area-transit-system",
+        "stationName": "SA Admin Bldg",
+        "feedStopIds": [
+          "45588",
+          "45610"
+        ]
+      },
+      {
+        "agencyId": "seneca-transit",
+        "stationName": "Seneca Allegany Admin Building",
+        "stationId": "admin-building",
+        "feedStopIds": [
+          "164934",
+          "164939",
+          "38636",
+          "38637"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "olean-area-transit-system-seneca-transit-parkview",
+    "endpoints": [
+      {
+        "agencyId": "olean-area-transit-system",
+        "stationName": "Sanders Parkview",
+        "feedStopIds": [
+          "45582",
+          "47052"
+        ]
+      },
+      {
+        "agencyId": "seneca-transit",
+        "stationName": "Parkview",
+        "stationId": "parkview"
+      }
+    ]
+  },
+  {
+    "id": "olean-area-transit-system-seneca-transit-salamancaseniorcenter",
+    "endpoints": [
+      {
+        "agencyId": "olean-area-transit-system",
+        "stationName": "Salamanca Senior Center",
+        "stationId": "salamanca-senior-center"
+      },
+      {
+        "agencyId": "seneca-transit",
+        "stationName": "Rite Aid",
+        "stationId": "rite-aid"
+      }
+    ],
+    "badgeOffsets": {
+      "olean-area-transit-system": {
+        "dx": 0,
+        "dy": 36
+      },
+      "seneca-transit": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "olean-area-transit-system-seneca-transit-savealot",
+    "endpoints": [
+      {
+        "agencyId": "olean-area-transit-system",
+        "stationName": "44 Seneca",
+        "feedStopIds": [
+          "47051"
+        ]
+      },
+      {
+        "agencyId": "seneca-transit",
+        "stationName": "Save-A-Lot",
+        "stationId": "save-a-lot"
+      }
+    ]
+  },
+  {
+    "id": "olean-area-transit-system-seneca-transit-senecaalleganycommunitycenter",
+    "endpoints": [
+      {
+        "agencyId": "olean-area-transit-system",
+        "stationName": "SNI Comm Ctr",
+        "feedStopIds": [
+          "45620"
+        ]
+      },
+      {
+        "agencyId": "seneca-transit",
+        "stationName": "Seneca Allegany Community Center",
+        "stationId": "community-center"
+      }
+    ]
+  },
+  {
+    "id": "olean-area-transit-system-seneca-transit-senecabingo",
+    "endpoints": [
+      {
+        "agencyId": "olean-area-transit-system",
+        "stationName": "Seneca Bingo",
+        "stationId": "seneca-bingo",
+        "feedStopIds": [
+          "45616",
+          "45617",
+          "47053"
+        ]
+      },
+      {
+        "agencyId": "seneca-transit",
+        "stationName": "Seneca One Stop - Salamanca",
+        "stationId": "one-stop-salamanca",
+        "feedStopIds": [
+          "38633",
+          "38634",
+          "38648",
+          "40819"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "olean-area-transit-system": {
+        "dx": 0,
+        "dy": -36
+      },
+      "seneca-transit": {
+        "dx": 0,
+        "dy": 36
+      }
+    }
+  },
+  {
+    "id": "olean-area-transit-system-seneca-transit-sullivanhollow",
+    "endpoints": [
+      {
+        "agencyId": "olean-area-transit-system",
+        "stationName": "Sullivans Hollow",
+        "feedStopIds": [
+          "45622"
+        ]
+      },
+      {
+        "agencyId": "seneca-transit",
+        "stationName": "Sullivan Hollow",
+        "stationId": "sullivan-hollow"
+      }
+    ]
   }
 ]
