@@ -185,6 +185,7 @@
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
     "lineIds": ["212", "228", "301", "307", "390", "400", "401", "402", "500"],
     "routeLineMap": {
       "403": "400",

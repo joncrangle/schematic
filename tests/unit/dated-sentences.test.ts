@@ -1613,3 +1613,180 @@ describe("pushes for a split notice", () => {
     );
   });
 });
+
+describe("a closure under a label, a heading or a list of days", () => {
+  const agency = {
+    name: "Harbor RiverLink",
+    modes: ["bus"],
+    alertInterpretation: { lineIds: ["5", "25"] },
+  } satisfies Pick<AgencyManifest, "name" | "modes" | "alertInterpretation">;
+  const closedDays = (
+    description: string,
+    title = "Holiday service",
+    overrides: Partial<GenericAlert> = {},
+  ) =>
+    datedNotices(
+      {
+        ...notice,
+        title,
+        description,
+        effect: undefined,
+        startsAt: 0,
+        endsAt: undefined,
+        updatedAt: at("2026-12-18T17:00:00Z"),
+        ...overrides,
+      },
+      "America/New_York",
+      agency,
+    ).flatMap(({ id }) => /#date-(.+)$/u.exec(id)?.[1] ?? []);
+  const CHRISTMAS = "2026-12-25";
+  const BOXING = "2026-12-26";
+  const NEW_YEAR = "2027-01-01";
+
+  it.each<[string, string, string[]]>([
+    [
+      "a spelled day label",
+      "Please be advised of the following changes to Harbor RiverLink services during the holiday season:\nChristmas Eve \u2013 Thursday, December 24, 2026: Transit service will end early at 9:00 p.m.\nChristmas Day \u2013 Friday, December 25, 2026: No transit service.\nBoxing Day \u2013 Saturday, December 26, 2026: Sunday service schedule.",
+      [CHRISTMAS],
+    ],
+    [
+      "a numeric day label among others",
+      "Christmas Eve New Years Eve - (Thursday 12/24 12/31): Buses will operate on a normal schedule. Christmas Day - (Friday 12/25): No Harbor RiverLink services will operate. Administrative offices and Ferry Street Ticket Window will be closed. New Years Day - (Friday 1/1): Harbor RiverLink will operate on a Sunday schedule.",
+      [CHRISTMAS],
+    ],
+    [
+      "a label alone over its line",
+      "Christmas Day - Friday December 25th\nNo Service at all\nSaturday December 26th\nOperating on a Saturday Schedule",
+      [CHRISTMAS],
+    ],
+    [
+      "route lists under a heading whose date is mistyped",
+      "Christmas Day - Friday December 25th\nNo Service at all\nSaturday December 26th\nOperating on a Saturday Schedule\nRoutes (IN) service on Saturday December 25\n201 Elm\nRoutes (NOT) in service on Saturday December 26\n205 Oak",
+      [CHRISTMAS],
+    ],
+    [
+      "a bullet for each day",
+      "Harbor RiverLink will operate a limited holiday service schedule on December 24, 26, and 28. Routes Operating: 5, and 25. - Bus service begins at 7:00 AM. - Last trips depart at 7:00 PM. No bus or paratransit service on: - Friday, December 25 (Christmas Day) - Sunday, December 27 Please plan your trips accordingly.",
+      [CHRISTMAS, "2026-12-27"],
+    ],
+    [
+      "days that share a month and a year",
+      "No service on Dec. 25 & 26, 2026, and on Jan. 1, 2027.\nEarly closure on Dec. 24.\nView early closure schedule.",
+      [CHRISTMAS, BOXING, NEW_YEAR],
+    ],
+    [
+      "a one-word brand among its other services",
+      "RiverLink, RiverLift, & CountyLink will not provide service on Christmas Day or New Year's Day. Have a great season.",
+      [CHRISTMAS, NEW_YEAR],
+    ],
+    [
+      "all services closed without a verb",
+      "All RiverLink services closed Friday DEC 25 and Friday JAN 1. Regular service on Christmas Eve and New Years Eve.",
+      [CHRISTMAS, NEW_YEAR],
+    ],
+    [
+      "every mode named",
+      "There will be no bus, paratransit, streetcar or microtransit service in operation Friday, Dec. 25 in observance of Christmas Day.\nThe post Holiday Alert appeared first on Harbor RiverLink.",
+      [CHRISTMAS],
+    ],
+    [
+      "early ends and desks beside it",
+      "Harbor RiverLink will not operate service on Christmas Day, Dec. 25. Our Customer Service Office, Call Center, and Administrative Office will be closed.\nOn Christmas Eve, Dec. 24, bus service will end at 5:00 PM. Trips that start before 5:00 PM will be completed. Routes 119, 181, and 238 will not operate.",
+      [CHRISTMAS],
+    ],
+    [
+      "a route label with a weekday",
+      "On Thursday, December 24th, buses will be operating a Saturday route and schedule (25-Saturday) ending at 6:00 pm. There will be no service on Friday, December 25th in observance of the holiday.",
+      [CHRISTMAS],
+    ],
+    [
+      "a Spanish copy of the same day",
+      "Christmas Day - (Friday 12/25): No Harbor RiverLink services will operate. Navidad - (viernes 25/12): No habra servicio de Harbor RiverLink.",
+      [CHRISTMAS],
+    ],
+  ])("reads %s", (_name, description, days) => {
+    expect(closedDays(description)).toEqual(days);
+  });
+
+  it.each([
+    // The label or its line covers less than the whole service, or no certain day.
+    "Christmas Day \u2013 Friday, December 25, 2026: No transit service on Route 5.",
+    "Christmas Day \u2013 Friday, December 25, 2026: No evening service.",
+    "Christmas Day \u2013 Saturday, December 26, 2026: No transit service.",
+    "Christmas Day - (Friday 12/26): No transit service.",
+    "Christmas Day - (Friday 12/25): No transit service. Route 5 will operate.",
+    "Christmas Day - (Friday 12/25): No Harbor Ferry services will operate.",
+    "Routes (NOT) in service on Friday December 25\n205 Oak\n209 Elm",
+    "Christmas Day - Friday December 25th\nNo Service at all\nRoutes (IN) service on Friday December 25\n201 Elm",
+    // Lists that qualify a day or lose only part of the service.
+    "No Route 5 service on: - Friday, December 25 (Christmas Day) - Sunday, December 27",
+    "No bus service on: - Friday, December 25 (Christmas Day) until noon",
+    "No bus service on: - Friday, December 25 (Christmas Day) except Route 5",
+    "No bus service on: - Friday, December 25 (Christmas Day) Except Route 5",
+    "No evening service on Dec. 25 & 26, 2026, and on Jan. 1, 2027.",
+    // Names of another operator, a route or a place.
+    "CountyLink and Valley Transit will not provide service on Christmas Day. Have a great season.",
+    "RiverLink, Route 5, will not provide service on Christmas Day. Have a great season.",
+    "RiverLink, Elm Street Station, will be closed on Christmas Day. Have a great season.",
+    "RiverLink Customer Center closed Christmas Day. Have a great season.",
+    "All CountyLink services closed Friday DEC 25. Have a great season.",
+    "There will be no paratransit, streetcar or microtransit service on Friday, Dec. 25. Have a great season.",
+    "There will be no bus, express or evening service on Friday, Dec. 25. Have a great season.",
+    // Something still runs.
+    "No service on December 25. The Elm Street bus will run at the ticket office.",
+    "No service on December 25. Navidad - (viernes 25/12): No habra servicio de Valley Transit.",
+    "No service on December 25. Routes operating: 5, and 25.",
+    "On December 25, bus service will end at 5:00 PM. Routes 119, and 181 will not operate.",
+    "Our ticket window and call center will be closed on Friday, December 25.",
+  ])("adds nothing for %s", (description) => {
+    expect(closedDays(description)).toEqual([]);
+  });
+
+  it.each<[string, string, string[]]>([
+    [
+      "Harbor RiverLink Closed Christmas Day",
+      "Harbor RiverLink will be closed on Friday, December 25th, for the Christmas Day holiday. Normal operations will resume on Monday, December 28th.",
+      [CHRISTMAS],
+    ],
+    ["Friday, Dec. 25 Service Alert", "There will be no bus service Friday, Dec. 25.", [CHRISTMAS]],
+    [
+      "Harbor RiverLink Holiday Service: Service ends at 5:00 PM on Christmas Eve. Harbor RiverLink will not operate service on Christmas Day.",
+      "Harbor RiverLink will not operate service on Christmas Day, Dec. 25.",
+      [CHRISTMAS],
+    ],
+    [
+      "2026 Holiday closings - County Closed with No Transit Service",
+      "Labor Day 9/7/26\nChristmas Eve & Day 12/24/26 and 12/25/26\n[Details](https://www.example.com/news)",
+      ["2026-12-24", CHRISTMAS],
+    ],
+    // The heading or a row covers less than every day without service.
+    ["2026 Holiday closings - County offices", "Christmas Day 12/25/26", []],
+    ["2026 Holiday closings - Route 5 No Transit Service", "Christmas Day 12/25/26", []],
+    [
+      "2026 Holiday closings - County Closed with No Transit Service",
+      "Christmas Day 12/25/26\nOffices reopen at noon",
+      [],
+    ],
+    ["Route 5 Closed Christmas Day", "No service on December 25.", []],
+  ])("reads the title %s with its text", (title, description, days) => {
+    expect(closedDays(description, title)).toEqual(days);
+  });
+
+  it("starts a closed day once late service from the eve has ended", () => {
+    const parts = datedNotices(
+      {
+        ...notice,
+        title: "Holiday service",
+        description:
+          "No service on Jan. 1, 2027.\nSpecial free New Year\u2019s Eve service from 5:30 p.m. until 2 a.m. on the following routes: 5 and 25.",
+        effect: undefined,
+      },
+      "America/New_York",
+      agency,
+    );
+
+    expect(parts.find(({ id }) => id.endsWith("#date-2027-01-01"))?.startsAt).toBe(
+      at("2027-01-01T07:00:00Z"),
+    );
+  });
+});

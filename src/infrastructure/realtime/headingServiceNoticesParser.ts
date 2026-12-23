@@ -952,8 +952,11 @@ function decodeRouteListArticle(
   };
 }
 
-/** Extracts only an explicit date range, excluding nearby historical or planned dates. */
-function articleDateRange(text: string): string | undefined {
+/**
+ * Extracts only an explicit date range, excluding nearby historical or planned dates.
+ * Days listed after "service on" each get a range, so the days between them stay clear.
+ */
+function articleDateRanges(text: string, publicationYear: number): readonly string[] {
   const tokens = text.split(/\s+/u);
   const months = new Set([
     "january",
@@ -981,23 +984,46 @@ function articleDateRange(text: string): string | undefined {
     "nov",
     "dec",
   ]);
+  const monthNumbers = new Map(
+    ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"].map(
+      (name, index) => [name, index + 1],
+    ),
+  );
   const month = (index: number) =>
     months.has((tokens[index] ?? "").toLowerCase().replace(/\.$/u, ""));
   const day = (index: number) => /^\d{1,2}[,.]?$/u.test(tokens[index] ?? "");
   const year = (index: number) => /^\d{4}[,.]?$/u.test(tokens[index] ?? "");
+  const listedDay = (index: number) => {
+    const start = /^(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?$/iu.test(
+      tokens[index] ?? "",
+    )
+      ? index + 1
+      : index;
+    if (!month(start) || !day(start + 1)) return undefined;
+    const end = start + (year(start + 2) ? 3 : 2);
+    return { date: tokens.slice(start, end).join(" ").replace(/[,.]$/u, ""), start, end };
+  };
   for (let index = 0; index < tokens.length; index++) {
     if (tokens[index].toLowerCase() !== "on" || tokens[index - 1]?.toLowerCase() !== "service")
       continue;
-    let start = index + 1;
-    if (
-      /^(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?$/iu.test(tokens[start] ?? "")
-    )
-      start++;
-    if (!month(start) || !day(start + 1)) continue;
-    let end = start + 2;
-    if (year(end)) end++;
-    const date = tokens.slice(start, end).join(" ").replace(/[,.]$/u, "");
-    return `from ${date} to ${date}`;
+    const ranges: string[] = [];
+    let listed = listedDay(index + 1);
+    let listYear = publicationYear;
+    let previousMonth = 0;
+    while (listed) {
+      const stated = /\b\d{4}$/u.exec(listed.date)?.[0];
+      const monthNumber = monthNumbers.get(tokens[listed.start].toLowerCase().slice(0, 3)) ?? 0;
+      // A list that runs from December to January crosses into the next year.
+      if (stated) listYear = Number(stated);
+      else if (monthNumber < previousMonth) listYear++;
+      previousMonth = monthNumber;
+      const date = stated ? listed.date : `${listed.date}, ${listYear}`;
+      ranges.push(`from ${date} to ${date}`);
+      const isJoined = /^(?:and|&)$/iu.test(tokens[listed.end] ?? "");
+      if (!isJoined && !tokens[listed.end - 1].endsWith(",")) break;
+      listed = listedDay(listed.end + (isJoined ? 1 : 0));
+    }
+    if (ranges.length > 0) return ranges;
   }
   for (let index = 0; index < tokens.length; index++) {
     if (tokens[index].toLowerCase() !== "from" || !month(index + 1) || !day(index + 2)) continue;
@@ -1006,9 +1032,9 @@ function articleDateRange(text: string): string | undefined {
     if (tokens[end]?.toLowerCase() !== "to" || !month(end + 1) || !day(end + 2)) continue;
     end += 3;
     if (year(end)) end++;
-    return tokens.slice(index, end).join(" ");
+    return [tokens.slice(index, end).join(" ")];
   }
-  return undefined;
+  return [];
 }
 
 /** Govstack news details have a dated meta section followed by one article body. */
@@ -1067,12 +1093,14 @@ function decodePublishedArticle(
   const description = paragraphs.join("\n");
   if (!title || !hasNoticeText(`${title} ${description}`))
     throw new Error("Article is not a service notice");
-  const periodText = paragraphs.map(articleDateRange).find((text) => text !== undefined);
-  if (!periodText) throw new Error("Article has no stated retirement");
-  const period = publishedAdvisoryPeriod(
-    periodText,
-    stripHtml(serializeOuter(publication)),
-    timeZone,
+  const publicationText = stripHtml(serializeOuter(publication));
+  const publicationYear = Number(/\b(\d{4})\b/u.exec(publicationText)?.[1]);
+  const periodTexts = paragraphs
+    .map((text) => articleDateRanges(text, publicationYear))
+    .find((texts) => texts.length > 0);
+  if (!periodTexts) throw new Error("Article has no stated retirement");
+  const periods = periodTexts.map((text) =>
+    publishedAdvisoryPeriod(text, publicationText, timeZone),
   );
   const stations = Object.entries(stopNames)
     .filter(([, names]) =>
@@ -1088,28 +1116,24 @@ function decodePublishedArticle(
     header: { version: "heading-service-notices", timestamp: now },
     tripUpdates: [],
     vehiclePositions: [],
-    alerts: [
-      {
-        id: `${source}#${period.startsAt}-${title}`,
-        title,
-        description,
-        startsAt: period.startsAt,
-        endsAt: period.endsAt,
-        updatedAt: now,
-        routeIds: Object.entries(routeNames)
-          .filter(([, names]) =>
-            names.some((name) => hasWholeToken(`${title} ${description}`, name)),
-          )
-          .map(([id]) => id)
-          .sort(),
-        ...(Object.keys(stopNames).length
-          ? {
-              affectedStations: stations,
-              targets: stations.map((stopId) => ({ stopId })),
-            }
-          : {}),
-      },
-    ],
+    alerts: periods.map((period) => ({
+      id: `${source}#${period.startsAt}-${title}`,
+      title,
+      description,
+      startsAt: period.startsAt,
+      endsAt: period.endsAt,
+      updatedAt: now,
+      routeIds: Object.entries(routeNames)
+        .filter(([, names]) => names.some((name) => hasWholeToken(`${title} ${description}`, name)))
+        .map(([id]) => id)
+        .sort(),
+      ...(Object.keys(stopNames).length
+        ? {
+            affectedStations: stations,
+            targets: stations.map((stopId) => ({ stopId })),
+          }
+        : {}),
+    })),
   };
 }
 

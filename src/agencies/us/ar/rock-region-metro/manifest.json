@@ -113,6 +113,7 @@
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/Chicago",
     "lineIds": ["3", "5", "10", "13", "14", "22", "23", "BL"],
     "routeNames": {
       "BL": ["METRO Streetcar Service Alert"]
