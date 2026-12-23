@@ -1,0 +1,583 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 820,
+  "lines": [
+    {
+      "id": "1",
+      "name": "North South Loop",
+      "color": "#0080FF",
+      "points": [
+        {
+          "x": 660,
+          "y": 380
+        },
+        {
+          "x": 720,
+          "y": 380
+        },
+        {
+          "x": 720,
+          "y": 100
+        },
+        {
+          "x": 660,
+          "y": 100
+        },
+        {
+          "x": 600,
+          "y": 160
+        },
+        {
+          "x": 600,
+          "y": 320
+        },
+        {
+          "x": 660,
+          "y": 380
+        },
+        {
+          "x": 580,
+          "y": 380
+        },
+        {
+          "x": 500,
+          "y": 460
+        },
+        {
+          "x": 580,
+          "y": 460
+        },
+        {
+          "x": 580,
+          "y": 380
+        },
+        {
+          "x": 660,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Sheffield Loop",
+      "color": "#00FF00",
+      "points": [
+        {
+          "x": 660,
+          "y": 380
+        },
+        {
+          "x": 720,
+          "y": 380
+        },
+        {
+          "x": 1040,
+          "y": 700
+        },
+        {
+          "x": 720,
+          "y": 380
+        },
+        {
+          "x": 660,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Youngsville Loop",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 660,
+          "y": 380
+        },
+        {
+          "x": 180,
+          "y": 380
+        },
+        {
+          "x": 100,
+          "y": 460
+        },
+        {
+          "x": 180,
+          "y": 380
+        },
+        {
+          "x": 660,
+          "y": 380
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "TAWC Transit Center",
+      "x": 660,
+      "y": 380,
+      "lines": ["1", "2", "3"],
+      "label": {
+        "x": 660,
+        "y": 416,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "conewango-towers",
+      "name": "Conewango Towers",
+      "x": 720,
+      "y": 380,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 744,
+        "y": 376,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "conewango-apartments",
+      "name": "Conewango Apartments",
+      "x": 720,
+      "y": 240,
+      "lines": ["1"],
+      "label": {
+        "x": 744,
+        "y": 246,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "va-clinic",
+      "name": "VA Clinic",
+      "x": 660,
+      "y": 100,
+      "lines": ["1"],
+      "label": {
+        "x": 660,
+        "y": 74,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 600,
+      "y": 180,
+      "lines": ["1"],
+      "label": {
+        "x": 576,
+        "y": 186,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "state-hospital",
+      "name": "Warren State Hospital",
+      "x": 600,
+      "y": 270,
+      "lines": ["1"],
+      "label": {
+        "x": 576,
+        "y": 276,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "general-hospital",
+      "name": "Warren General Hospital",
+      "x": 580,
+      "y": 380,
+      "lines": ["1", "3"],
+      "label": {
+        "x": 580,
+        "y": 354,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pleasant-drive",
+      "name": "Pleasant Drive",
+      "x": 500,
+      "y": 460,
+      "lines": ["1"],
+      "label": {
+        "x": 500,
+        "y": 496,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "glade",
+      "name": "Glade",
+      "x": 790,
+      "y": 450,
+      "lines": ["2"],
+      "label": {
+        "x": 814,
+        "y": 446,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "clarendon",
+      "name": "Clarendon",
+      "x": 860,
+      "y": 520,
+      "lines": ["2"],
+      "label": {
+        "x": 884,
+        "y": 516,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tiona",
+      "name": "Tiona",
+      "x": 930,
+      "y": 590,
+      "lines": ["2"],
+      "label": {
+        "x": 954,
+        "y": 586,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sheffield",
+      "name": "Sheffield",
+      "x": 1040,
+      "y": 700,
+      "lines": ["2"],
+      "label": {
+        "x": 1040,
+        "y": 740,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "days-inn",
+      "name": "Days Inn",
+      "x": 450,
+      "y": 380,
+      "lines": ["3"],
+      "label": {
+        "x": 450,
+        "y": 354,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "irvine",
+      "name": "Irvine",
+      "x": 360,
+      "y": 380,
+      "lines": ["3"],
+      "label": {
+        "x": 360,
+        "y": 354,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rouse-manor",
+      "name": "Rouse Manor",
+      "x": 270,
+      "y": 380,
+      "lines": ["3"],
+      "label": {
+        "x": 270,
+        "y": 416,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "youngsville",
+      "name": "Youngsville",
+      "x": 180,
+      "y": 380,
+      "lines": ["3"],
+      "label": {
+        "x": 180,
+        "y": 354,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pleasant-valley",
+      "name": "Pleasant Valley",
+      "x": 100,
+      "y": 460,
+      "lines": ["3"],
+      "label": {
+        "x": 100,
+        "y": 496,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "1": [
+      "transit-center",
+      "conewango-towers",
+      "conewango-apartments",
+      "va-clinic",
+      "walmart",
+      "state-hospital",
+      "general-hospital",
+      "pleasant-drive"
+    ],
+    "2": ["transit-center", "conewango-towers", "glade", "clarendon", "tiona", "sheffield"],
+    "3": [
+      "transit-center",
+      "general-hospital",
+      "days-inn",
+      "irvine",
+      "rouse-manor",
+      "youngsville",
+      "pleasant-valley"
+    ]
+  },
+  "stationAliases": {
+    "id:100": "transit-center",
+    "id:101": "conewango-towers",
+    "id:111": "conewango-apartments",
+    "id:162": "va-clinic",
+    "id:163": "walmart",
+    "id:164": "state-hospital",
+    "id:103": "general-hospital",
+    "id:144": "pleasant-drive",
+    "id:120": "glade",
+    "id:107": "clarendon",
+    "id:108": "clarendon",
+    "id:160": "tiona",
+    "id:161": "tiona",
+    "id:155": "sheffield",
+    "id:118": "days-inn",
+    "id:123": "irvine",
+    "id:124": "irvine",
+    "id:147": "rouse-manor",
+    "id:165": "youngsville",
+    "id:145": "pleasant-valley"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 660,
+      "y": 240,
+      "color": "#0080FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 1000,
+      "y": 620,
+      "color": "#00FF00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 420,
+      "y": 416,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1180,
+      "minY": 40,
+      "maxY": 780
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -79.362,
+    "refLonEast": -79.03,
+    "refXWest": 100,
+    "refXEast": 1040,
+    "refLatNorth": 41.906,
+    "refLatSouth": 41.698,
+    "refYNorth": 100,
+    "refYSouth": 700
+  },
+  "stationIndex": [
+    {
+      "id": "clarendon",
+      "schematicId": "clarendon",
+      "name": "Clarendon",
+      "lat": 41.78008,
+      "lon": -79.093476,
+      "lines": ["2"],
+      "platformIds": ["107", "108"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "conewango-apartments",
+      "schematicId": "conewango-apartments",
+      "name": "Conewango Apartments",
+      "lat": 41.868809,
+      "lon": -79.147543,
+      "lines": ["1"],
+      "platformIds": ["110", "111"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "101",
+      "schematicId": "conewango-towers",
+      "name": "Conewango Towers",
+      "lat": 41.841953,
+      "lon": -79.139826,
+      "lines": ["1", "2"],
+      "platformIds": ["101"],
+      "departureRouteIds": ["1", "2"]
+    },
+    {
+      "id": "118",
+      "schematicId": "days-inn",
+      "name": "Days Inn",
+      "lat": 41.836443,
+      "lon": -79.169458,
+      "lines": ["3"],
+      "platformIds": ["118"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "120",
+      "schematicId": "glade",
+      "name": "Glade",
+      "lat": 41.827433,
+      "lon": -79.120785,
+      "lines": ["2"],
+      "platformIds": ["120"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "irvine",
+      "schematicId": "irvine",
+      "name": "Irvine",
+      "lat": 41.839984,
+      "lon": -79.268306,
+      "lines": ["3"],
+      "platformIds": ["123", "124"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "144",
+      "schematicId": "pleasant-drive",
+      "name": "Pleasant Drive",
+      "lat": 41.831374,
+      "lon": -79.181485,
+      "lines": ["1"],
+      "platformIds": ["144"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "145",
+      "schematicId": "pleasant-valley",
+      "name": "Pleasant Valley",
+      "lat": 41.840511,
+      "lon": -79.361824,
+      "lines": ["3"],
+      "platformIds": ["145"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "147",
+      "schematicId": "rouse-manor",
+      "name": "Rouse Manor",
+      "lat": 41.844309,
+      "lon": -79.300834,
+      "lines": ["3"],
+      "platformIds": ["147"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "155",
+      "schematicId": "sheffield",
+      "name": "Sheffield",
+      "lat": 41.702469,
+      "lon": -79.034734,
+      "lines": ["2"],
+      "platformIds": ["155"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "100",
+      "schematicId": "transit-center",
+      "name": "TAWC Transit Center",
+      "lat": 41.842214,
+      "lon": -79.145337,
+      "lines": ["1", "2", "3"],
+      "platformIds": ["100"],
+      "departureRouteIds": ["1", "2", "3"]
+    },
+    {
+      "id": "tiona",
+      "schematicId": "tiona",
+      "name": "Tiona",
+      "lat": 41.747107,
+      "lon": -79.06804,
+      "lines": ["2"],
+      "platformIds": ["160", "161"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "162",
+      "schematicId": "va-clinic",
+      "name": "VA Clinic",
+      "lat": 41.905399,
+      "lon": -79.152822,
+      "lines": ["1"],
+      "platformIds": ["162"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "163",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 41.88191,
+      "lon": -79.151968,
+      "lines": ["1"],
+      "platformIds": ["163"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "103",
+      "schematicId": "general-hospital",
+      "name": "Warren General Hospital",
+      "lat": 41.843796,
+      "lon": -79.154654,
+      "lines": ["1", "3"],
+      "platformIds": ["103"],
+      "departureRouteIds": ["1", "3"]
+    },
+    {
+      "id": "164",
+      "schematicId": "state-hospital",
+      "name": "Warren State Hospital",
+      "lat": 41.879516,
+      "lon": -79.1476,
+      "lines": ["1"],
+      "platformIds": ["164"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "165",
+      "schematicId": "youngsville",
+      "name": "Youngsville",
+      "lat": 41.849768,
+      "lon": -79.324089,
+      "lines": ["3"],
+      "platformIds": ["165"],
+      "departureRouteIds": ["3"]
+    }
+  ]
+}
