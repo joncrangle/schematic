@@ -1436,6 +1436,17 @@
       },
       "tripBuckets": 1
     },
+    "kern-transit": {
+      "sourceHash": "36741805740bbde40de1994ff4de3597ed3b03bc248e531295c21702fec9e6cf",
+      "generation": "67bb98263701686ea74a99ae0a1df800f1e94377c93a1695732da992cf0d29c5",
+      "trips": {
+        "0": {
+          "hash": "e235741061f06427fdfc54b8b8e452743f1c8db6804209b3d1015d51632f138e",
+          "bytes": 7445
+        }
+      },
+      "tripBuckets": 1
+    },
     "kingston": {
       "sourceHash": "22d546db4ca40c447a00bd72c2921f5676f010269d7be0f405a67231a61db651",
       "generation": "0422152a0d3637e4afc46e03cd3c6d819f9f1a5a9c02c17061ea5eb3a4a98d79",
