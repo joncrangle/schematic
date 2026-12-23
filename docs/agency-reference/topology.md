@@ -360,7 +360,8 @@ A GTFS-RT feed may publish live delays without absolute event times. Opt into
 `predictionTimeSource: "static-with-delay"` on that trip feed.
 
 Core joins an explicitly delayed live event to its trip, stop sequence, and
-service calendar. The join needs the trip's route, so a feed that omits
+service calendar. When the timetable's trip has no such sequence, the stop decides,
+provided the trip calls there once. The join needs the trip's route, so a feed that omits
 `route_id` also declares `tripDirectionSource: "static"`. Calendar exceptions and overlapping board generations remain
 separate. GTFS times after midnight stay on their service day. Absolute live
 times take priority; a trip's `start_time` never becomes a prediction by itself.
