@@ -95,15 +95,27 @@
       {
         "agencyId": "el-paso-eta",
         "stationName": "Westside Transfer Center",
-        "stationId": "westside-transfer-center-bay-a-remcon-cir-behind-walmart"
+        "stationId": "westside-transfer-center-bay-a-remcon-cir-behind-walmart",
+        "feedStopIds": [
+          "151422",
+          "151911"
+        ]
       },
       {
         "agencyId": "scrtd",
-        "stationName": "Westside TC",
-        "feedStopIds": [
-          "209165"
-        ]
+        "stationName": "Westside Transfer Center",
+        "stationId": "westside"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "el-paso-eta": {
+        "dx": -57.35,
+        "dy": 0
+      },
+      "scrtd": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   }
 ]

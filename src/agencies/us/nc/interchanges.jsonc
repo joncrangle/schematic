@@ -81,30 +81,6 @@
     }
   },
   {
-    "id": "chapel-hill-transit-flixbus-us-gotriangle-eubanksparkride",
-    "endpoints": [
-      {
-        "agencyId": "chapel-hill-transit",
-        "stationName": "Eubanks Park & Ride",
-        "stationId": "eubanks-park-and-ride"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Chapel Hill, NC",
-        "feedStopIds": [
-          "461b90c4-47ed-4e2a-ba4f-f403a79fb5af"
-        ]
-      },
-      {
-        "agencyId": "gotriangle",
-        "stationName": "Eubanks Rd Park-and-Ride",
-        "feedStopIds": [
-          "1467"
-        ]
-      }
-    ]
-  },
-  {
     "id": "chapel-hill-transit-gotriangle-carrboroweaverstmarket-02b447d13888",
     "endpoints": [
       {
@@ -169,26 +145,6 @@
         "feedStopIds": [
           "1422",
           "1424"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "chapel-hill-transit-gotriangle-franklincolumbia-ec57f74ffbc9",
-    "endpoints": [
-      {
-        "agencyId": "chapel-hill-transit",
-        "stationName": "Franklin & Columbia",
-        "stationId": "franklin-columbia"
-      },
-      {
-        "agencyId": "gotriangle",
-        "stationName": "N Columbia St at W Franklin St (SB)",
-        "feedStopIds": [
-          "1421",
-          "1423",
-          "1426",
-          "1469"
         ]
       }
     ]
@@ -314,7 +270,62 @@
     ]
   },
   {
-    "id": "chapel-hill-transit-gotriangle-unchospitals-29a56aee742d",
+    "id": "chapel-hill-transit-gotriangle-orange-county-transit-franklincolumbia",
+    "endpoints": [
+      {
+        "agencyId": "chapel-hill-transit",
+        "stationName": "Franklin & Columbia",
+        "stationId": "franklin-columbia"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "N Columbia St at W Franklin St (SB)",
+        "feedStopIds": [
+          "1421",
+          "1423",
+          "1426",
+          "1469"
+        ]
+      },
+      {
+        "agencyId": "orange-county-transit",
+        "stationName": "Columbia Street/ Franklin Street",
+        "feedStopIds": [
+          "218505",
+          "218508"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chapel-hill-transit-gotriangle-orange-county-transit-unchospitals-5917602d7060",
+    "endpoints": [
+      {
+        "agencyId": "chapel-hill-transit",
+        "stationName": "UNC Hospitals",
+        "stationId": "unc-hospitals"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "S Columbia St at Sitterson Hall (NB)",
+        "feedStopIds": [
+          "1418",
+          "1419",
+          "1425"
+        ]
+      },
+      {
+        "agencyId": "orange-county-transit",
+        "stationName": "Sitterson Hall/ S Columbia St",
+        "feedStopIds": [
+          "218519",
+          "218537"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chapel-hill-transit-gotriangle-orange-county-transit-unchospitals-f16792ef0f9a",
     "endpoints": [
       {
         "agencyId": "chapel-hill-transit",
@@ -339,35 +350,46 @@
           "1427",
           "1428"
         ]
+      },
+      {
+        "agencyId": "orange-county-transit",
+        "stationName": "UNC Hospital at Manning Drive",
+        "stationId": "unc-manning"
       }
     ],
     "badgeOffsets": {
       "chapel-hill-transit": {
-        "dx": -82.6,
-        "dy": 0
+        "dx": -125,
+        "dy": -56,
+        "layout": "vertical"
       },
       "gotriangle": {
-        "dx": -51.65,
-        "dy": 0
+        "dx": -121,
+        "dy": -28,
+        "layout": "vertical"
+      },
+      "orange-county-transit": {
+        "dx": 77,
+        "dy": -36,
+        "layout": "vertical"
       }
     }
   },
   {
-    "id": "chapel-hill-transit-gotriangle-unchospitals-4841c42e8b01",
+    "id": "chapel-hill-transit-orange-county-transit-seymourcenter",
     "endpoints": [
       {
         "agencyId": "chapel-hill-transit",
-        "stationName": "UNC Hospitals",
-        "stationId": "unc-hospitals"
+        "stationName": "Southern Human Services Southbound",
+        "feedStopIds": [
+          "8555540",
+          "8555542"
+        ]
       },
       {
-        "agencyId": "gotriangle",
-        "stationName": "Pittsboro St at Credit Union (SB)",
-        "feedStopIds": [
-          "1418",
-          "1419",
-          "1425"
-        ]
+        "agencyId": "orange-county-transit",
+        "stationName": "Seymour Center",
+        "stationId": "seymour-center"
       }
     ]
   },
@@ -853,6 +875,160 @@
           "10952",
           "11833"
         ]
+      }
+    ]
+  },
+  {
+    "id": "gotriangle-orange-county-transit-churtonstpolice",
+    "endpoints": [
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Churton St at King St (SB)",
+        "feedStopIds": [
+          "1488"
+        ]
+      },
+      {
+        "agencyId": "orange-county-transit",
+        "stationName": "Churton St / Police Station",
+        "stationId": "churton-police"
+      }
+    ]
+  },
+  {
+    "id": "gotriangle-orange-county-transit-durhamtechoccampus",
+    "endpoints": [
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Durham Tech OCC Park-and-Ride (SB)",
+        "feedStopIds": [
+          "11869"
+        ]
+      },
+      {
+        "agencyId": "orange-county-transit",
+        "stationName": "Durham Tech OC Campus",
+        "stationId": "durham-tech-campus"
+      }
+    ]
+  },
+  {
+    "id": "gotriangle-orange-county-transit-durhamtechparkandride",
+    "endpoints": [
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Durham Tech OCC Park-and-Ride (NB)",
+        "feedStopIds": [
+          "1483"
+        ]
+      },
+      {
+        "agencyId": "orange-county-transit",
+        "stationName": "Durham Tech Park-and-Ride",
+        "stationId": "durham-tech-pr"
+      }
+    ]
+  },
+  {
+    "id": "gotriangle-orange-county-transit-eflandcheekscommunitycenter",
+    "endpoints": [
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Efland-Cheeks Community Center",
+        "feedStopIds": [
+          "11836"
+        ]
+      },
+      {
+        "agencyId": "orange-county-transit",
+        "stationName": "Efland-Cheeks Community Center",
+        "stationId": "efland"
+      }
+    ]
+  },
+  {
+    "id": "gotriangle-orange-county-transit-librarymargaretln",
+    "endpoints": [
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Churton St at Nash & Kollack St (NB)",
+        "feedStopIds": [
+          "1487"
+        ]
+      },
+      {
+        "agencyId": "orange-county-transit",
+        "stationName": "Library / Margaret Ln",
+        "stationId": "library"
+      }
+    ]
+  },
+  {
+    "id": "gotriangle-orange-county-transit-mebanecityhall",
+    "endpoints": [
+      {
+        "agencyId": "gotriangle",
+        "stationName": "E Washington St at S 5th St (Mebane City Hall)",
+        "feedStopIds": [
+          "11837"
+        ]
+      },
+      {
+        "agencyId": "orange-county-transit",
+        "stationName": "Mebane City Hall",
+        "stationId": "mebane-city-hall"
+      }
+    ]
+  },
+  {
+    "id": "gotriangle-orange-county-transit-mebaneconehealthparkride",
+    "endpoints": [
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Mebane Cone Health Park-and-Ride",
+        "feedStopIds": [
+          "11838"
+        ]
+      },
+      {
+        "agencyId": "orange-county-transit",
+        "stationName": "Mebane Cone Health Park & Ride",
+        "stationId": "mebane-pr"
+      }
+    ]
+  },
+  {
+    "id": "gotriangle-orange-county-transit-raineystus70",
+    "endpoints": [
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Cornelius St (US 70) at Rainey Rd",
+        "feedStopIds": [
+          "11449",
+          "1486"
+        ]
+      },
+      {
+        "agencyId": "orange-county-transit",
+        "stationName": "Rainey St / US-70",
+        "stationId": "rainey-us70"
+      }
+    ]
+  },
+  {
+    "id": "gotriangle-orange-county-transit-unchospitalhillsborough",
+    "endpoints": [
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Waterstone Dr at UNC Health Care - Hillsborough Ca",
+        "feedStopIds": [
+          "11993"
+        ]
+      },
+      {
+        "agencyId": "orange-county-transit",
+        "stationName": "UNC Hospital Hillsborough",
+        "stationId": "unc-hillsborough"
       }
     ]
   },

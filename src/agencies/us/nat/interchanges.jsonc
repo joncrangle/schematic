@@ -820,25 +820,6 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-altoonaamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Altoona Amtrak Station",
-        "feedStopIds": [
-          "ALT"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Altoona Bus Station",
-        "feedStopIds": [
-          "97c22f12-ce37-4444-b47f-92fe273faf90"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-flixbus-us-anaheim",
     "endpoints": [
       {
@@ -5419,16 +5400,29 @@
       {
         "agencyId": "las-cruces-roadrunner",
         "stationName": "MVITT",
-        "stationId": "mvitt"
+        "stationId": "mvitt",
+        "feedStopIds": [
+          "153072",
+          "153089"
+        ]
       },
       {
         "agencyId": "scrtd",
-        "stationName": "Las Cruces MVITT",
-        "feedStopIds": [
-          "209072"
-        ]
+        "stationName": "Mesilla Valley Intermodal Terminal",
+        "stationId": "mvitt"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "las-cruces-roadrunner": {
+        "dx": -63,
+        "dy": 44,
+        "layout": "vertical"
+      },
+      "scrtd": {
+        "dx": -78.6,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "flixbus-us-lincoln-county-transit-chinookwindscasino",
@@ -5793,6 +5787,23 @@
     ]
   },
   {
+    "id": "flixbus-us-new-river-transit-bigtransfercenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Beckley Intermodal Parking Garage",
+        "feedStopIds": [
+          "59bfb1a9-f4a9-4c77-a7db-80be61bb9357"
+        ]
+      },
+      {
+        "agencyId": "new-river-transit",
+        "stationName": "BIG Transfer Center",
+        "stationId": "big-transfer"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-norwalk-transit-district-bridgeport-gbt",
     "endpoints": [
       {
@@ -6060,8 +6071,28 @@
           "331615",
           "331616"
         ]
+      },
+      {
+        "agencyId": "presidio-go",
+        "stationName": "Beale & Mission",
+        "stationId": "beale-mission",
+        "feedStopIds": [
+          "5296569",
+          "839326",
+          "8894813"
+        ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "presidio-go": {
+        "dx": 0,
+        "dy": 28
+      },
+      "samtrans": {
+        "dx": -80.45,
+        "dy": 0
+      }
+    }
   },
   {
     "id": "flixbus-us-sarta-cornerstonetransitcenter",
@@ -6112,6 +6143,23 @@
         "agencyId": "seattle-streetcar",
         "stationName": "Broadway & Terrace",
         "stationId": "broadway-terrace"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-seneca-transit-savealot",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Salamanca (Dudley Hotel)",
+        "feedStopIds": [
+          "170846a7-f431-49c0-be5d-5fb570219229"
+        ]
+      },
+      {
+        "agencyId": "seneca-transit",
+        "stationName": "Save-A-Lot",
+        "stationId": "save-a-lot"
       }
     ]
   },
@@ -6260,6 +6308,91 @@
         "feedStopIds": [
           "pierce:1776"
         ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-st-lawrence-county-transit-cantonvillagepark",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Canton",
+        "feedStopIds": [
+          "7f9bb266-aabe-4f37-9c38-425c52dc9c4a"
+        ]
+      },
+      {
+        "agencyId": "st-lawrence-county-transit",
+        "stationName": "Canton Village Park",
+        "stationId": "canton"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-st-lawrence-county-transit-gouverneur",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Gouverneur",
+        "feedStopIds": [
+          "13cd9724-8cf4-4d32-8724-a53bd5295a33"
+        ]
+      },
+      {
+        "agencyId": "st-lawrence-county-transit",
+        "stationName": "Gouverneur",
+        "stationId": "gouverneur"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-st-lawrence-county-transit-potsdam",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Potsdam",
+        "feedStopIds": [
+          "444c800b-2223-433c-be46-c0b072aef977"
+        ]
+      },
+      {
+        "agencyId": "st-lawrence-county-transit",
+        "stationName": "Potsdam",
+        "stationId": "potsdam"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-start-bus-albertsons",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Jackson (Albertsons)",
+        "feedStopIds": [
+          "41b894fe-81a3-4418-b6bd-7579852e3aee"
+        ]
+      },
+      {
+        "agencyId": "start-bus",
+        "stationName": "Albertsons",
+        "stationId": "albertsons"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-start-bus-alpine",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Alpine (KJ's Gas Station)",
+        "feedStopIds": [
+          "da2d77b5-8378-4650-bc74-4cbc14204096"
+        ]
+      },
+      {
+        "agencyId": "start-bus",
+        "stationName": "Alpine",
+        "stationId": "alpine"
       }
     ]
   },
@@ -6762,6 +6895,23 @@
     ]
   },
   {
+    "id": "flixbus-us-wausau-metro-ride-transitcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Wausau Transit Center",
+        "feedStopIds": [
+          "6fcc12a8-c7a7-4b9c-823d-f51606bbff4d"
+        ]
+      },
+      {
+        "agencyId": "wausau-metro-ride",
+        "stationName": "Transit Center",
+        "stationId": "transit-center"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-wave-transit-forden",
     "endpoints": [
       {
@@ -6864,6 +7014,23 @@
         "agencyId": "winston-salem-transit",
         "stationName": "Transit Center",
         "stationId": "transit-center"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-woodlands-express-downtownhouston",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Downtown Houston (Gray St.)",
+        "feedStopIds": [
+          "0edad38b-8446-40ef-bab2-2e268e21dd84"
+        ]
+      },
+      {
+        "agencyId": "woodlands-express",
+        "stationName": "Downtown Houston",
+        "stationId": "downtown"
       }
     ]
   },

@@ -101,6 +101,23 @@
     ]
   },
   {
+    "id": "area-transportation-authority-north-central-pa-indigo-punxsytransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "area-transportation-authority-north-central-pa",
+        "stationName": "Punxsy Transit Center",
+        "stationId": "punxsy"
+      },
+      {
+        "agencyId": "indigo",
+        "stationName": "ATA Transit Center",
+        "feedStopIds": [
+          "396"
+        ]
+      }
+    ]
+  },
+  {
     "id": "camtran-westmoreland-transit-transitcenter",
     "endpoints": [
       {
@@ -250,6 +267,23 @@
         "dy": 28
       }
     }
+  },
+  {
+    "id": "crawford-area-transit-flixbus-us-downtownmall",
+    "endpoints": [
+      {
+        "agencyId": "crawford-area-transit",
+        "stationName": "Downtown Mall",
+        "stationId": "downtown"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Meadville (Quick Mart)",
+        "feedStopIds": [
+          "f8ea23a8-1658-405c-a2f2-644605853e57"
+        ]
+      }
+    ]
   },
   {
     "id": "emta-flixbus-us-intermodaltransitcenter",
