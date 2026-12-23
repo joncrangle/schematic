@@ -5092,6 +5092,21 @@
       },
       "tripBuckets": 1
     },
+    "yakima-transit": {
+      "sourceHash": "376925bc8357055472a75a9c8578f28b4d830db67424f5807df3715c247a1057",
+      "generation": "5c139cee4b54c4ca131136dc3f249838198ad1104086e07784414cf339cf4b8a",
+      "scope": {
+        "hash": "f4774433b62c2a1570892b4cf043ac65645c9b5254c48e82a2121d0197111f3f",
+        "bytes": 6684
+      },
+      "trips": {
+        "0": {
+          "hash": "f3510edb2648d38f8f3edd1eafefdd9b108230f92ae11082b6b82b1127e9b711",
+          "bytes": 2122
+        }
+      },
+      "tripBuckets": 1
+    },
     "yamhill-county-transit": {
       "sourceHash": "e3a58cfdf9bf9eee9d079e6920dda1d9683b4864066a5486811629e235b0dc3a",
       "generation": "8a27b604e254d3303a2d63c971fa83d34526771413fed5f408fb8ba6bd2548fb",
