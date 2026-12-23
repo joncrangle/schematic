@@ -193,6 +193,36 @@
         ]
       }
     },
+    "ashland-bus-system": {
+      "sourceHash": "dcb530a240b6452fa69f744e0b14f7a829e98d14177353eaf0e12674376288f3",
+      "serviceDates": {
+        "from": "20250101",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "7460c1e71a3fb875394288d67a7ec7874ccb2a0a2194d10e4337acfe046afcd1",
+          "bytes": 11124
+        }
+      ],
+      "routes": {
+        "8871": [
+          0
+        ],
+        "8872": [
+          0
+        ],
+        "8873": [
+          0
+        ],
+        "8874": [
+          0
+        ],
+        "8875": [
+          0
+        ]
+      }
+    },
     "avon-transit": {
       "sourceHash": "d7c81b196aab40b0d85c9c44341d3606276ef822c834d176bf39374fa0153133",
       "serviceDates": {
