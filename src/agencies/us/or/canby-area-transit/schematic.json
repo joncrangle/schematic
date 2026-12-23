@@ -1,0 +1,405 @@
+{
+  "viewBoxWidth": 1100,
+  "viewBoxHeight": 860,
+  "lines": [
+    {
+      "id": "99X",
+      "name": "99X",
+      "color": "#A55194",
+      "points": [
+        {
+          "x": 160,
+          "y": 760
+        },
+        {
+          "x": 520,
+          "y": 400
+        },
+        {
+          "x": 820,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "LOOP",
+      "name": "Canby Loop",
+      "color": "#1F77B4",
+      "points": [
+        {
+          "x": 520,
+          "y": 400
+        },
+        {
+          "x": 520,
+          "y": 240
+        },
+        {
+          "x": 600,
+          "y": 240
+        },
+        {
+          "x": 600,
+          "y": 360
+        },
+        {
+          "x": 760,
+          "y": 360
+        },
+        {
+          "x": 760,
+          "y": 500
+        },
+        {
+          "x": 340,
+          "y": 500
+        },
+        {
+          "x": 340,
+          "y": 400
+        },
+        {
+          "x": 520,
+          "y": 400
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "woodburn",
+      "name": "Woodburn",
+      "x": 160,
+      "y": 760,
+      "lines": ["99X"],
+      "terminal": true,
+      "label": {
+        "x": 188,
+        "y": 768,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hubbard",
+      "name": "Hubbard",
+      "x": 260,
+      "y": 660,
+      "lines": ["99X"],
+      "label": {
+        "x": 288,
+        "y": 668,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "x": 360,
+      "y": 560,
+      "lines": ["99X"],
+      "label": {
+        "x": 388,
+        "y": 568,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "canby-tc",
+      "name": "Canby Transit Center",
+      "x": 520,
+      "y": 400,
+      "lines": ["99X", "LOOP"],
+      "label": {
+        "x": 545,
+        "y": 432,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "new-era-road",
+      "name": "New Era Road",
+      "x": 720,
+      "y": 200,
+      "lines": ["99X"],
+      "label": {
+        "x": 748,
+        "y": 208,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "oregon-city-tc",
+      "name": "Oregon City Transit Center",
+      "x": 820,
+      "y": 100,
+      "lines": ["99X"],
+      "terminal": true,
+      "label": {
+        "x": 848,
+        "y": 106,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ivy-10th",
+      "name": "N Ivy & NE 10th",
+      "x": 520,
+      "y": 240,
+      "lines": ["LOOP"],
+      "label": {
+        "x": 492,
+        "y": 246,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "territorial-redwood",
+      "name": "Territorial & Redwood",
+      "x": 600,
+      "y": 240,
+      "lines": ["LOOP"],
+      "label": {
+        "x": 600,
+        "y": 206,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sequoia-parkway",
+      "name": "Sequoia Parkway",
+      "x": 760,
+      "y": 430,
+      "lines": ["LOOP"],
+      "label": {
+        "x": 788,
+        "y": 436,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "township-ivy",
+      "name": "Township & Ivy",
+      "x": 560,
+      "y": 500,
+      "lines": ["LOOP"],
+      "label": {
+        "x": 560,
+        "y": 540,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "canby-high-school",
+      "name": "Canby High School",
+      "x": 340,
+      "y": 500,
+      "lines": ["LOOP"],
+      "label": {
+        "x": 312,
+        "y": 506,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "wait-park",
+      "name": "Wait Park",
+      "x": 340,
+      "y": 400,
+      "lines": ["LOOP"],
+      "label": {
+        "x": 312,
+        "y": 406,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "99X": ["woodburn", "hubbard", "aurora", "canby-tc", "new-era-road", "oregon-city-tc"],
+    "LOOP": [
+      "canby-tc",
+      "ivy-10th",
+      "territorial-redwood",
+      "sequoia-parkway",
+      "township-ivy",
+      "canby-high-school",
+      "wait-park"
+    ]
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1090,
+      "minY": 50,
+      "maxY": 810
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.8389,
+    "refLonEast": -122.6044,
+    "refXWest": 160,
+    "refXEast": 820,
+    "refLatNorth": 45.3599,
+    "refLatSouth": 45.1524,
+    "refYNorth": 100,
+    "refYSouth": 760
+  },
+  "badges": [
+    {
+      "line": "99X",
+      "num": "99X",
+      "x": 186,
+      "y": 686,
+      "color": "#A55194",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "LOOP",
+      "num": "Loop",
+      "x": 680,
+      "y": 534,
+      "color": "#1F77B4",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "stationAliases": {
+    "id:223037": "woodburn",
+    "id:132814": "hubbard",
+    "id:132818": "hubbard",
+    "id:132809": "aurora",
+    "id:132823": "aurora",
+    "id:132786": "canby-tc",
+    "id:132791": "new-era-road",
+    "id:132801": "new-era-road",
+    "id:132797": "oregon-city-tc",
+    "id:132829": "ivy-10th",
+    "id:220511": "territorial-redwood",
+    "id:132838": "sequoia-parkway",
+    "id:132845": "township-ivy",
+    "id:132852": "canby-high-school",
+    "id:132857": "wait-park"
+  },
+  "stationIndex": [
+    {
+      "id": "aurora",
+      "schematicId": "aurora",
+      "name": "Aurora",
+      "lat": 45.2321188,
+      "lon": -122.7550332,
+      "lines": ["99X"],
+      "platformIds": ["132809", "132823"],
+      "departureRouteIds": ["9437", "9438"]
+    },
+    {
+      "id": "132852",
+      "schematicId": "canby-high-school",
+      "name": "Canby High School",
+      "lat": 45.258494896,
+      "lon": -122.69897,
+      "lines": ["LOOP"],
+      "platformIds": ["132852"],
+      "departureRouteIds": ["9435"]
+    },
+    {
+      "id": "132786",
+      "schematicId": "canby-tc",
+      "name": "Canby Transit Center",
+      "lat": 45.263216445,
+      "lon": -122.691576865,
+      "lines": ["99X", "LOOP"],
+      "platformIds": ["132786"],
+      "departureRouteIds": ["9434", "9435", "9436", "9437", "9438"]
+    },
+    {
+      "id": "hubbard",
+      "schematicId": "hubbard",
+      "name": "Hubbard",
+      "lat": 45.179019072,
+      "lon": -122.807119291,
+      "lines": ["99X"],
+      "platformIds": ["132814", "132818"],
+      "departureRouteIds": ["9437", "9438"]
+    },
+    {
+      "id": "132829",
+      "schematicId": "ivy-10th",
+      "name": "N Ivy & NE 10th",
+      "lat": 45.27003,
+      "lon": -122.695289272,
+      "lines": ["LOOP"],
+      "platformIds": ["132829"],
+      "departureRouteIds": ["9435"]
+    },
+    {
+      "id": "new-era-road",
+      "schematicId": "new-era-road",
+      "name": "New Era Road",
+      "lat": 45.287247166,
+      "lon": -122.656637684,
+      "lines": ["99X"],
+      "platformIds": ["132791", "132801"],
+      "departureRouteIds": ["9434", "9436"]
+    },
+    {
+      "id": "132797",
+      "schematicId": "oregon-city-tc",
+      "name": "Oregon City Transit Center",
+      "lat": 45.359886173,
+      "lon": -122.604379177,
+      "lines": ["99X"],
+      "platformIds": ["132797"],
+      "departureRouteIds": ["9434", "9436"]
+    },
+    {
+      "id": "132838",
+      "schematicId": "sequoia-parkway",
+      "name": "Sequoia Parkway",
+      "lat": 45.26438,
+      "lon": -122.67361,
+      "lines": ["LOOP"],
+      "platformIds": ["132838"],
+      "departureRouteIds": ["9435"]
+    },
+    {
+      "id": "220511",
+      "schematicId": "territorial-redwood",
+      "name": "Territorial & Redwood",
+      "lat": 45.279483629,
+      "lon": -122.676736273,
+      "lines": ["LOOP"],
+      "platformIds": ["220511"],
+      "departureRouteIds": ["9435"]
+    },
+    {
+      "id": "132845",
+      "schematicId": "township-ivy",
+      "name": "Township & Ivy",
+      "lat": 45.25951,
+      "lon": -122.68944,
+      "lines": ["LOOP"],
+      "platformIds": ["132845"],
+      "departureRouteIds": ["9435"]
+    },
+    {
+      "id": "132857",
+      "schematicId": "wait-park",
+      "name": "Wait Park",
+      "lat": 45.263682449,
+      "lon": -122.695518542,
+      "lines": ["LOOP"],
+      "platformIds": ["132857"],
+      "departureRouteIds": ["9435"]
+    },
+    {
+      "id": "223037",
+      "schematicId": "woodburn",
+      "name": "Woodburn",
+      "lat": 45.152402974,
+      "lon": -122.838942244,
+      "lines": ["99X"],
+      "platformIds": ["223037"],
+      "departureRouteIds": ["9437", "9438"]
+    }
+  ]
+}
