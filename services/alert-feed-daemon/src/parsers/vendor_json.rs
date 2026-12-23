@@ -325,6 +325,9 @@ pub fn normalize(payload: Value, parser: &str) -> Result<Value, io::Error> {
     if parser == "hubup-service-alerts" {
         return super::hubup_alerts::normalize(payload);
     }
+    if parser == "gtfs-alert-list" {
+        return super::gtfs_alert_list::normalize(&payload);
+    }
     if parser == "simplify-transit-alerts" {
         return super::simplify_transit_alerts::normalize(payload);
     }

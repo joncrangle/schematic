@@ -1,6 +1,394 @@
 {
   "valid": [
     {
+      "name": "a listed service loss naming no route or stop is a warning, not a structured loss",
+      "parser": "gtfs-alert-list",
+      "payload": [
+        {
+          "id": "e1",
+          "effect": "NO_SERVICE",
+          "headerText": "Stop closure"
+        },
+        {
+          "id": "e2",
+          "effect": "NO_SERVICE",
+          "headerText": "Stop closure",
+          "informedEntities": []
+        },
+        {
+          "id": "e3",
+          "effect": "NO_SERVICE",
+          "headerText": "Stop closure",
+          "informedEntities": [
+            {
+              "routeId": "1"
+            },
+            {
+              "routeId": " ",
+              "stopId": null
+            }
+          ]
+        },
+        {
+          "id": "e4",
+          "effect": "NO_SERVICE",
+          "headerText": "Route 1 closed",
+          "informedEntities": [
+            {
+              "routeId": "1"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "e1",
+            "title": "Stop closure",
+            "effect": "UNKNOWN_EFFECT",
+            "category": "gtfs-alert-list-unrouted",
+            "routes": [],
+            "targets": [],
+            "activePeriod": {}
+          },
+          {
+            "id": "e2",
+            "title": "Stop closure",
+            "effect": "UNKNOWN_EFFECT",
+            "category": "gtfs-alert-list-unrouted",
+            "routes": [],
+            "targets": [],
+            "activePeriod": {}
+          },
+          {
+            "id": "e3",
+            "title": "Stop closure",
+            "effect": "UNKNOWN_EFFECT",
+            "category": "gtfs-alert-list-unrouted",
+            "routes": [],
+            "targets": [],
+            "activePeriod": {}
+          },
+          {
+            "id": "e4",
+            "title": "Route 1 closed",
+            "effect": "NO_SERVICE",
+            "category": "gtfs-alert-list-routes",
+            "routes": ["1"],
+            "targets": [
+              {
+                "routeId": "1"
+              }
+            ],
+            "activePeriod": {}
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "listed stop closure keeps its route and stop pairs and drops staff details",
+      "parser": "gtfs-alert-list",
+      "payload": [
+        {
+          "id": "a1",
+          "userEmail": "writer@example.test",
+          "userFullname": "Sample Writer",
+          "deletedAt": null,
+          "effect": "NO_SERVICE",
+          "headerText": " Stop Closure on Routes 1 and 2 ",
+          "descriptionText": "Stop 11 will be closed.\n\nUse stop 12.",
+          "activePeriods": [
+            {
+              "start": "2026-10-14T09:00:00.000Z",
+              "end": "2026-10-15T01:30:00.000Z"
+            }
+          ],
+          "informedEntities": [
+            {
+              "routeId": "1",
+              "stopId": "11"
+            },
+            {
+              "routeId": "2",
+              "stopId": "11"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "a1",
+            "title": "Stop Closure on Routes 1 and 2",
+            "description": "Stop 11 will be closed.\n\nUse stop 12.",
+            "effect": "NO_SERVICE",
+            "routes": ["1", "2"],
+            "targets": [
+              {
+                "routeId": "1",
+                "stopId": "11"
+              },
+              {
+                "routeId": "2",
+                "stopId": "11"
+              }
+            ],
+            "activePeriod": {
+              "start": "2026-10-14T09:00:00.000Z",
+              "end": "2026-10-15T01:30:00.000Z"
+            }
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a route selector beside stops keeps a listed alert route-wide",
+      "parser": "gtfs-alert-list",
+      "payload": [
+        {
+          "id": 7,
+          "effect": "DETOUR",
+          "headerText": "Detour on Route 1",
+          "activePeriods": [
+            {
+              "start": "2026-10-14T09:00:00.000Z",
+              "end": null
+            }
+          ],
+          "informedEntities": [
+            {
+              "routeId": 1
+            },
+            {
+              "routeId": "1",
+              "stopId": "11"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "7",
+            "title": "Detour on Route 1",
+            "effect": "DETOUR",
+            "routes": ["1"],
+            "targets": [
+              {
+                "routeId": "1"
+              },
+              {
+                "routeId": "1",
+                "stopId": "11"
+              }
+            ],
+            "stopScoped": false,
+            "activePeriod": {
+              "start": "2026-10-14T09:00:00.000Z"
+            }
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "a listed selector naming no route or stop covers the operator",
+      "parser": "gtfs-alert-list",
+      "payload": [
+        {
+          "id": "a3",
+          "effect": "SOMETHING_NEW",
+          "headerText": "",
+          "descriptionText": "Snow routes in effect\nExpect delays.",
+          "activePeriods": [],
+          "informedEntities": [
+            {
+              "agencyId": "sample"
+            },
+            {
+              "routeId": "1"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "a3",
+            "title": "Snow routes in effect",
+            "description": "Snow routes in effect\nExpect delays.",
+            "effect": "UNKNOWN_EFFECT",
+            "routes": [],
+            "targets": [],
+            "activePeriod": {},
+            "category": "gtfs-alert-list-unrouted"
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "each listed period is its own alert",
+      "parser": "gtfs-alert-list",
+      "payload": [
+        {
+          "id": "a4",
+          "effect": "REDUCED_SERVICE",
+          "headerText": "Fewer trips",
+          "activePeriods": [
+            {
+              "start": "2026-10-14T09:00:00.000Z",
+              "end": "2026-10-15T01:30:00.000Z"
+            },
+            {
+              "start": "2026-10-21T09:00:00Z"
+            }
+          ],
+          "informedEntities": [
+            {
+              "routeId": "1"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "a4:0",
+            "title": "Fewer trips",
+            "effect": "REDUCED_SERVICE",
+            "routes": ["1"],
+            "targets": [
+              {
+                "routeId": "1"
+              }
+            ],
+            "activePeriod": {
+              "start": "2026-10-14T09:00:00.000Z",
+              "end": "2026-10-15T01:30:00.000Z"
+            },
+            "category": "gtfs-alert-list-routes"
+          },
+          {
+            "id": "a4:1",
+            "title": "Fewer trips",
+            "effect": "REDUCED_SERVICE",
+            "routes": ["1"],
+            "targets": [
+              {
+                "routeId": "1"
+              }
+            ],
+            "activePeriod": {
+              "start": "2026-10-21T09:00:00Z"
+            },
+            "category": "gtfs-alert-list-routes"
+          }
+        ],
+        "partial": false
+      }
+    },
+    {
+      "name": "an unreadable listed period applies now and one bad record hides no other",
+      "parser": "gtfs-alert-list",
+      "payload": [
+        {
+          "id": "b1",
+          "headerText": " "
+        },
+        "noise",
+        {
+          "id": "b2",
+          "effect": "DETOUR",
+          "headerText": "Reversed",
+          "activePeriods": [
+            {
+              "start": "2026-10-15T01:30:00.000Z",
+              "end": "2026-10-14T09:00:00.000Z"
+            }
+          ],
+          "informedEntities": [
+            {
+              "routeId": "1"
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "effect": "DETOUR",
+          "headerText": "Impossible date",
+          "activePeriods": [
+            {
+              "start": "2026-02-30T00:00:00Z",
+              "end": "2026-10-15T01:30:00.000Z"
+            }
+          ],
+          "informedEntities": [
+            {
+              "routeId": "1"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "b2",
+            "title": "Reversed",
+            "effect": "DETOUR",
+            "routes": ["1"],
+            "targets": [
+              {
+                "routeId": "1"
+              }
+            ],
+            "activePeriod": {},
+            "category": "gtfs-alert-list-routes"
+          },
+          {
+            "id": "b3",
+            "title": "Impossible date",
+            "effect": "DETOUR",
+            "routes": ["1"],
+            "targets": [
+              {
+                "routeId": "1"
+              }
+            ],
+            "activePeriod": {},
+            "category": "gtfs-alert-list-routes"
+          }
+        ],
+        "partial": true
+      }
+    },
+    {
+      "name": "a withdrawn listed alert is not shown",
+      "parser": "gtfs-alert-list",
+      "payload": [
+        {
+          "id": "c1",
+          "headerText": "Old",
+          "deletedAt": "2026-10-14T09:00:00.000Z"
+        }
+      ],
+      "expected": {
+        "alerts": [],
+        "partial": false
+      }
+    },
+    {
+      "name": "an empty alert list cannot prove a quiet board",
+      "parser": "gtfs-alert-list",
+      "payload": [],
+      "expected": {
+        "alerts": [],
+        "partial": true
+      }
+    },
+    {
       "name": "rider notice leads with its first line",
       "parser": "tripshot-rider-notices",
       "payload": {
@@ -29,7 +417,12 @@
       "name": "one-line rider notice has no description",
       "parser": "tripshot-rider-notices",
       "payload": {
-        "riderNotices": [{ "riderNoticeId": "notice-2", "message": "No service on Friday" }]
+        "riderNotices": [
+          {
+            "riderNoticeId": "notice-2",
+            "message": "No service on Friday"
+          }
+        ]
       },
       "expected": {
         "alerts": [
@@ -46,7 +439,9 @@
     {
       "name": "empty rider notices are a quiet board",
       "parser": "tripshot-rider-notices",
-      "payload": { "riderNotices": [] },
+      "payload": {
+        "riderNotices": []
+      },
       "expected": {
         "alerts": [],
         "partial": false
@@ -2567,17 +2962,17 @@
       "parser": "simplify-transit-alerts",
       "payload": [
         {
-          "uuid": "\ufeffb\u00a0",
+          "uuid": "﻿b ",
           "header_text": [
             {
               "id": 1,
-              "text": "\u3000Closed\ufeff",
+              "text": "　Closed﻿",
               "language": "en"
             }
           ],
           "informed_entity": [
             {
-              "route_id": "\ufeff",
+              "route_id": "﻿",
               "stop_id": " S1 "
             }
           ],
@@ -2650,6 +3045,23 @@
   ],
   "invalid": [
     {
+      "name": "alert list replaced by an object",
+      "parser": "gtfs-alert-list",
+      "payload": {
+        "error": "unavailable"
+      }
+    },
+    {
+      "name": "alert list without a readable alert",
+      "parser": "gtfs-alert-list",
+      "payload": [
+        {
+          "id": "d1"
+        },
+        null
+      ]
+    },
+    {
       "name": "rider notice envelope missing",
       "parser": "tripshot-rider-notices",
       "payload": {}
@@ -2657,12 +3069,25 @@
     {
       "name": "rider notice with a blank message",
       "parser": "tripshot-rider-notices",
-      "payload": { "riderNotices": [{ "riderNoticeId": "notice-1", "message": " \n " }] }
+      "payload": {
+        "riderNotices": [
+          {
+            "riderNoticeId": "notice-1",
+            "message": " \n "
+          }
+        ]
+      }
     },
     {
       "name": "rider notice without an id",
       "parser": "tripshot-rider-notices",
-      "payload": { "riderNotices": [{ "message": "Detour" }] }
+      "payload": {
+        "riderNotices": [
+          {
+            "message": "Detour"
+          }
+        ]
+      }
     },
     {
       "name": "malformed broadcast",
@@ -3559,7 +3984,7 @@
           "header_text": [
             {
               "id": 1,
-              "text": "\ufeff",
+              "text": "﻿",
               "language": "en"
             }
           ],

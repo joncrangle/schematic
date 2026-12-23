@@ -115,6 +115,14 @@
   },
   "alerts": [
     {
+      "type": "json",
+      "parser": "gtfs-alert-list",
+      "url": "https://data.texas.gov/download/9zu9-jwr2/application%2Foctet-stream",
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
       "type": "web",
       "parser": "notice-blocks",
       "url": "https://www.capmetro.org/alerts",
@@ -130,6 +138,44 @@
     "lineIds": ["550", "801", "803", "800", "837", "300", "20"],
     "rules": [
       {
+        "priority": 260,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "gtfs-alert-list-unrouted",
+          "wholeServiceStopTimezone": "America/Chicago"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 255,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "gtfs-alert-list-unrouted"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 95,
+        "match": {
+          "effects": ["NO_SERVICE"],
+          "sourceField": "category",
+          "sourceValue": "gtfs-alert-list-routes",
+          "textPatterns": [
+            "^(?!.*\\b(all|every|entire|whole|suspen\\w*|cancel\\w*|discontinu\\w*|eliminat\\w*|shut\\w*|end of service|out of service|no (bus |transit )?(service|buses|trips)|(not|won['’]t|no longer) (be )?(in service|run|running|operate|operating)|routes? (?:(?!stop)[^.])*closed)\\b).*(\\bstop closure\\b|\\b(stop|station)\\b[^.]*\\bclosed\\b)"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
         "priority": 100,
         "match": {
           "sourceField": "category",
@@ -142,6 +188,29 @@
         "result": {
           "kind": "suspension",
           "severity": "severe"
+        }
+      },
+      {
+        "priority": 90,
+        "match": {
+          "effects": ["DETOUR"],
+          "textIncludes": ["all regular stops will be served"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 80,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
         }
       },
       {
