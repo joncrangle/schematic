@@ -820,6 +820,25 @@
     ]
   },
   {
+    "id": "amtrak-flixbus-us-altoonaamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Altoona Amtrak Station",
+        "feedStopIds": [
+          "ALT"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Altoona Bus Station",
+        "feedStopIds": [
+          "97c22f12-ce37-4444-b47f-92fe273faf90"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-anaheim",
     "endpoints": [
       {
@@ -5315,7 +5334,7 @@
     ]
   },
   {
-    "id": "flixbus-us-las-cruces-roadrunner-mvitt",
+    "id": "flixbus-us-las-cruces-roadrunner-scrtd-mvitt",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
@@ -5328,6 +5347,13 @@
         "agencyId": "las-cruces-roadrunner",
         "stationName": "MVITT",
         "stationId": "mvitt"
+      },
+      {
+        "agencyId": "scrtd",
+        "stationName": "Las Cruces MVITT",
+        "feedStopIds": [
+          "209072"
+        ]
       }
     ]
   },
