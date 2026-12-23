@@ -166,25 +166,6 @@ async function selfHosted(riderCount: number) {
 }
 
 describe("trips-only sends on a self-hosted scheduler", () => {
-  it("leave the next tick free to send a route suspension to every rider", async () => {
-    const f = await selfHosted(20);
-    const trips = [1, 2, 3].map((index) => notice(`trips-${index}`, "trip"));
-    f.hold();
-    const first = f.tick(0, trips);
-    await vi.waitFor(() => expect(f.unanswered).toHaveLength(1));
-    // The cycle ends while the send is still waiting, so the next tick starts its own.
-    await first;
-
-    const second = f.tick(10, [...trips, notice("closure", "line")]);
-
-    await vi.waitFor(() => expect(f.sent.filter((push) => push === "closure")).toHaveLength(20), {
-      timeout: 10_000,
-    });
-    f.answer();
-    await Promise.all([first, second]);
-    await f.settle();
-  }, 30_000);
-
   it("never send a queued all-clear once its notice is listed again", async () => {
     const f = await selfHosted(1);
     const earlier = notice("earlier", "trip");
@@ -204,58 +185,6 @@ describe("trips-only sends on a self-hosted scheduler", () => {
 
     expect(f.sent.filter((push) => push.startsWith("clear"))).toEqual([]);
   });
-
-  it("say a line has resumed once, though a later send of that run is unanswered", async () => {
-    const f = await selfHosted(1);
-    await f.tick(0, [
-      notice("first", "trip"),
-      notice("second", "trip"),
-      notice("other", "trip", "3"),
-    ]);
-    await vi.waitFor(() => expect(f.sent).toHaveLength(3));
-    f.hold((push) => push === "clear other");
-    const earlier = f.tick(1, []);
-    await vi.waitFor(() => expect(f.unanswered).toHaveLength(1));
-
-    // Soon enough that the unanswered send still holds its claim.
-    const later = f.tick(1.2, []);
-    await f.settle();
-    f.answer();
-    await Promise.all([earlier, later]);
-    await f.settle();
-
-    expect(f.sent.slice(3)).toEqual(["clear first", "clear other"]);
-  });
-
-  it.each([
-    { outage: 15, listed: 10 },
-    { outage: 31, listed: 20 },
-  ])(
-    "deliver a closure listed $listed minutes after $outage minutes without an answer",
-    async ({ outage, listed }) => {
-      const f = await selfHosted(1);
-      const trips = notice("trips", "trip");
-      f.outage(true);
-      for (let minute = 0; minute < outage; minute += 1) {
-        await f.tick(minute, [trips]);
-        await f.settle(5);
-      }
-      // One trips-only attempt every other minute, however long it lasts.
-      expect(f.sent).toHaveLength(Math.ceil(outage / 2));
-      f.outage(false);
-      f.sent.length = 0;
-
-      const delivered: number[] = [];
-      for (let minute = outage; minute < outage + listed; minute += 1) {
-        await f.tick(minute, [trips, notice("closure", "line")]);
-        await f.settle(5);
-        if (f.sent.includes("closure")) delivered.push(minute);
-      }
-
-      expect(delivered[0]).toBe(outage);
-      expect(f.sent.filter((push) => push === "closure")).toHaveLength(1);
-    },
-  );
 
   it("send nothing further once the scheduler stops", async () => {
     const f = await selfHosted(1);

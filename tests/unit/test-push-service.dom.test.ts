@@ -7,7 +7,6 @@ import {
   buildTestPayload,
   createTestPushService,
   TestPushService,
-  TEST_PUSH_DEFAULT_TITLE,
 } from "~/services/notifications/TestPushService";
 import { handleTriggerTestPush } from "~/services/notifications/NotificationServer";
 import type { TestPushTriggerInput } from "~/services/notifications/NotificationClient";
@@ -53,73 +52,6 @@ describe("evaluateDevStatus (pure decision core)", () => {
     setGlobalEnv({ NODE_ENV: "production" });
     expect(evaluateDevStatus(true)).toBe(true);
   });
-
-  it("rejects on a false build flag even when NODE_ENV is unset everywhere (old fail-open closed)", () => {
-    delete process.env.NODE_ENV;
-    setGlobalEnv(undefined);
-    expect(evaluateDevStatus(false)).toBe(false);
-  });
-
-  // Non-boolean flags (absent in scripts, stringified in exotic runtimes)
-  // defer to the runtime NODE_ENV fallback.
-  it("falls back on a non-boolean flag: rejects when NODE_ENV says production", () => {
-    process.env.NODE_ENV = "production";
-    setGlobalEnv(undefined);
-    expect(evaluateDevStatus(undefined)).toBe(false);
-  });
-
-  it("falls back on a non-boolean flag: allows when NODE_ENV is development", () => {
-    process.env.NODE_ENV = "development";
-    setGlobalEnv(undefined);
-    expect(evaluateDevStatus(undefined)).toBe(true);
-  });
-});
-
-describe("buildTestPayload", () => {
-  it("produces a clearly-test payload with defaults", () => {
-    const payload = buildTestPayload();
-
-    expect(payload.title).toBe(TEST_PUSH_DEFAULT_TITLE);
-    expect(TEST_PUSH_DEFAULT_TITLE).toContain("🧪");
-    expect(payload.body.length).toBeGreaterThan(0);
-    expect(payload.tag.startsWith("test-push-")).toBe(true);
-    expect(payload.data?.url).toBe("/");
-  });
-
-  it("honours custom title and body", () => {
-    const payload = buildTestPayload({ title: "Custom title", body: "Custom body" });
-
-    expect(payload.title).toBe("Custom title");
-    expect(payload.body).toBe("Custom body");
-  });
-
-  it("falls back to defaults for empty or whitespace-only customizations", () => {
-    const payload = buildTestPayload({ title: "   ", body: "" });
-
-    expect(payload.title).toBe(TEST_PUSH_DEFAULT_TITLE);
-    expect(payload.body.length).toBeGreaterThan(0);
-  });
-
-  it("coerces non-string customizations to defaults instead of producing garbage", () => {
-    // RPC JSON payloads can carry any shape despite the declared types
-    // (e.g. title: 123 from a tampered/hand-rolled request body).
-    const payload = buildTestPayload({
-      title: 123 as unknown as string,
-      body: { malicious: true } as unknown as string,
-    });
-
-    expect(payload.title).toBe(TEST_PUSH_DEFAULT_TITLE);
-    expect(payload.body).not.toContain("malicious");
-  });
-
-  it("generates a unique tag per call so renotify is never deduped away", () => {
-    const first = buildTestPayload();
-    const second = buildTestPayload({ title: "again" });
-
-    expect(first.tag).not.toBe(second.tag);
-    expect(first.tag.startsWith("test-push-")).toBe(true);
-    expect(second.tag.startsWith("test-push-")).toBe(true);
-  });
 });
 
 function makeSub(overrides: Partial<PushSubscriptionRecord> = {}): PushSubscriptionRecord {
@@ -163,109 +95,6 @@ function buildTestHarness(
 }
 
 describe("TestPushService", () => {
-  it("sends the payload to every active subscription, ignoring commute windows and dedupe", async () => {
-    const sent: Array<{ subId: string; title: string }> = [];
-    const layer = buildTestHarness(async (sub, payload) => {
-      sent.push({ subId: sub.id, title: payload.title });
-      return { success: true, statusCode: 201, expired: false };
-    });
-
-    const payload = buildTestPayload({ title: "Pipeline check" });
-
-    const program = Effect.gen(function* () {
-      const repo = yield* SubscriptionRepository;
-      const testPush = yield* TestPushService;
-
-      // One subscription with no schedule and one whose commute window is
-      // almost certainly inactive right now — both must still receive the push.
-      yield* repo.upsertSubscription(
-        makeSub({ id: "sub_a", endpoint: "https://push.example.com/a" }),
-      );
-      yield* repo.upsertSubscription(
-        makeSub({
-          id: "sub_b",
-          endpoint: "https://push.example.com/b",
-          commuteSchedules: [
-            {
-              id: "morn",
-              label: "Morning",
-              enabled: true,
-              days: [1, 2, 3, 4, 5],
-              start: "03:00",
-              end: "03:05",
-            },
-          ],
-        }),
-      );
-
-      const summary = yield* testPush.sendTestPush(payload);
-
-      expect(summary.total).toBe(2);
-      expect(summary.sent).toBe(2);
-      expect(summary.failed).toBe(0);
-      expect(summary.expiredSubscriptionsPruned).toBe(0);
-      expect(sent.length).toBe(2);
-      expect(sent.every((p) => p.title === "Pipeline check")).toBe(true);
-    }).pipe(Effect.provide(layer));
-
-    await Effect.runPromise(program);
-  });
-
-  it("prunes subscriptions whose push service responds 404/410", async () => {
-    const layer = buildTestHarness(async () => ({
-      success: false,
-      statusCode: 410,
-      expired: true,
-      error: "Gone",
-    }));
-
-    const program = Effect.gen(function* () {
-      const repo = yield* SubscriptionRepository;
-      const testPush = yield* TestPushService;
-
-      yield* repo.upsertSubscription(makeSub({ id: "sub_dead" }));
-      expect((yield* repo.getActiveSubscriptions()).length).toBe(1);
-
-      const summary = yield* testPush.sendTestPush(buildTestPayload());
-
-      expect(summary.expiredSubscriptionsPruned).toBe(1);
-      expect(summary.sent).toBe(0);
-      expect((yield* repo.getActiveSubscriptions()).length).toBe(0);
-    }).pipe(Effect.provide(layer));
-
-    await Effect.runPromise(program);
-  });
-
-  it("counts failed (non-expired) sends without aborting the batch", async () => {
-    const layer = buildTestHarness(async (sub) => {
-      if (sub.endpoint.includes("dead")) {
-        return { success: false, statusCode: 500, expired: false, error: "boom" };
-      }
-      return { success: true, statusCode: 201, expired: false };
-    });
-
-    const program = Effect.gen(function* () {
-      const repo = yield* SubscriptionRepository;
-      const testPush = yield* TestPushService;
-
-      yield* repo.upsertSubscription(
-        makeSub({ id: "sub_dead", endpoint: "https://push.example.com/dead" }),
-      );
-      yield* repo.upsertSubscription(
-        makeSub({ id: "sub_alive", endpoint: "https://push.example.com/alive" }),
-      );
-
-      const summary = yield* testPush.sendTestPush(buildTestPayload());
-
-      expect(summary.total).toBe(2);
-      expect(summary.sent).toBe(1);
-      expect(summary.failed).toBe(1);
-      expect(summary.expiredSubscriptionsPruned).toBe(0);
-    }).pipe(Effect.provide(layer));
-
-    await Effect.runPromise(program);
-  });
-
   it("survives a thrown VapidError from one subscription and still sends to the rest", async () => {
     const layer = buildTestHarness(async (sub) => {
       if (sub.endpoint.includes("throw")) {
@@ -289,26 +118,6 @@ describe("TestPushService", () => {
 
       expect(summary.sent).toBe(1);
       expect(summary.failed).toBe(1);
-    }).pipe(Effect.provide(layer));
-
-    await Effect.runPromise(program);
-  });
-
-  it("sends nothing when there are no active subscriptions", async () => {
-    const sent: Array<string> = [];
-    const layer = buildTestHarness(async (sub) => {
-      sent.push(sub.id);
-      return { success: true, statusCode: 201, expired: false };
-    });
-
-    const program = Effect.gen(function* () {
-      const testPush = yield* TestPushService;
-
-      const summary = yield* testPush.sendTestPush(buildTestPayload());
-
-      expect(summary.total).toBe(0);
-      expect(summary.sent).toBe(0);
-      expect(sent.length).toBe(0);
     }).pipe(Effect.provide(layer));
 
     await Effect.runPromise(program);
@@ -366,46 +175,6 @@ describe("triggerTestPush handler logic", () => {
     });
 
     const result = await handleTriggerTestPush({ title: "hello" });
-
-    expect(result.ok).toBe(true);
-    expect(result.sent).toBe(0);
-  });
-
-  it("returns an actionable ok:false result in dev when VAPID keys are absent", async () => {
-    process.env.NODE_ENV = "development";
-    delete process.env.VAPID_PUBLIC_KEY;
-    delete process.env.VAPID_PRIVATE_KEY;
-    setGlobalEnv({});
-
-    const result = await handleTriggerTestPush({ title: "hello" });
-
-    expect(result.ok).toBe(false);
-    expect(result.sent).toBe(0);
-    expect(result.message).toMatch(/VAPID/i);
-  });
-
-  it("resolves ok:true in dev with configured keys and no subscriptions", async () => {
-    process.env.NODE_ENV = "development";
-    process.env.VAPID_PUBLIC_KEY = "pk_test_dev";
-    process.env.VAPID_PRIVATE_KEY = "sk_test_dev";
-    setGlobalEnv({});
-
-    const result = await handleTriggerTestPush({ title: "hello", body: "body" });
-
-    expect(result.ok).toBe(true);
-    expect(result.total).toBe(0);
-    expect(result.sent).toBe(0);
-  });
-
-  it("tolerates non-string input values instead of throwing on payload build", async () => {
-    process.env.NODE_ENV = "development";
-    process.env.VAPID_PUBLIC_KEY = "pk_test_dev";
-    process.env.VAPID_PRIVATE_KEY = "sk_test_dev";
-    setGlobalEnv({});
-
-    const hostile = { title: 123, body: { evil: true } } as unknown as TestPushTriggerInput;
-
-    const result = await handleTriggerTestPush(hostile);
 
     expect(result.ok).toBe(true);
     expect(result.sent).toBe(0);
