@@ -118,6 +118,19 @@
     },
     "rules": [
       {
+        "priority": 200,
+        "match": {
+          "titleIncludes": ["winter holiday schedule"],
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:park and ride|express)\\b[^.]*\\b(?:reduced|limited|modified|holiday schedule|suspen\\w*|cancel\\w*|delay\\w*|detour\\w*)\\b)(?![\\s\\S]*\\bpark and ride buses will not run\\b(?! on thursday, december 24, and friday, december 25, 2026, and friday, january 1, 2027\\b))[\\s\\S]*\\bpark and ride buses will not run on thursday, december 24, and friday, december 25, 2026, and friday, january 1, 2027\\b"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
         "priority": 600,
         "raisesOnly": true,
         "match": {
