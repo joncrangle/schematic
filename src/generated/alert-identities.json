@@ -641,6 +641,17 @@
       },
       "tripBuckets": 1
     },
+    "citylink-north": {
+      "sourceHash": "df233dbec757b273724807f111e0ba35d017028bc0c6ee5797205da5b84bb4c1",
+      "generation": "72b8bdf506eebdfe24eff9eb69190527ad5352b33ae1d76e96f3f2ab5a0b8e37",
+      "trips": {
+        "0": {
+          "hash": "49d3318f4335b5973f1f8e778338bd5d66afe64347cc5243242d939198e502d1",
+          "bytes": 682
+        }
+      },
+      "tripBuckets": 1
+    },
     "clackamas-connects": {
       "sourceHash": "da6a7f48e45a1f02d904df9e92936c7eadfeda0ea781f849c70bd14676929238",
       "generation": "d636ed89133c61b40aff5dd76a15bff0bcbf685218f5c02d68aadc773226cc4e",
