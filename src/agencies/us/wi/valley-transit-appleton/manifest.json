@@ -1,0 +1,193 @@
+{
+  "id": "valley-transit-appleton",
+  "name": "Valley Transit (Appleton)",
+  "shortName": "Valley Transit",
+  "serviceArea": "Appleton, Neenah, Menasha and the Fox Cities, Wisconsin",
+  "brandColor": "#005596",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wi"
+  },
+  "bounds": [
+    {
+      "minLat": 44.229,
+      "maxLat": 44.32,
+      "minLon": -88.48,
+      "maxLon": -88.345
+    },
+    {
+      "minLat": 44.154,
+      "maxLat": 44.229,
+      "minLon": -88.497,
+      "maxLon": -88.345
+    },
+    {
+      "minLat": 44.229,
+      "maxLat": 44.3,
+      "minLon": -88.497,
+      "maxLon": -88.48
+    },
+    {
+      "minLat": 44.245,
+      "maxLat": 44.298,
+      "minLon": -88.345,
+      "maxLon": -88.265
+    }
+  ],
+  "focus": {
+    "lat": 44.2633,
+    "lon": -88.4055
+  },
+  "cityPresets": [
+    {
+      "name": "Appleton Transit Center",
+      "lat": 44.2633,
+      "lon": -88.4055
+    },
+    {
+      "name": "Neenah Transit Center",
+      "lat": 44.185,
+      "lon": -88.461
+    }
+  ],
+  "popularSurfaceRoutes": ["6087", "6093", "6099", "6088", "6089", "6092", "6094", "6098"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Valley Transit (City of Appleton), data via GMV Syncromatics",
+    "url": "https://ridemyvalleytransit.com/",
+    "license": "Published by Valley Transit through GMV Syncromatics. The operator's site terms reserve content rights; no explicit open-data licence or terms of reuse were found for the feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Valley Transit GTFS",
+        "url": "https://ridemyvalleytransit.com/gtfs.zip",
+        "cacheFileName": "valley-transit-appleton-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#005596",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://ridemyvalleytransit.com/gtfs-rt/VehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://ridemyvalleytransit.com/gtfs-rt/TripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30,
+        "stopSequenceZero": "published"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://ridemyvalleytransit.com/gtfs-rt/Alerts",
+      "format": "protobuf",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://ridemyvalleytransit.com/announcements",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "noticeBlocks": {
+        "block": ".css-1oi2j8c"
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Chicago",
+    "lineIds": [
+      "1",
+      "12",
+      "15",
+      "19",
+      "2",
+      "20",
+      "3",
+      "30",
+      "31",
+      "32",
+      "4",
+      "41",
+      "5",
+      "6",
+      "9",
+      "11",
+      "16",
+      "8",
+      "80",
+      "70 AM",
+      "84 AM",
+      "70 PM",
+      "84 PM",
+      "85 PM"
+    ],
+    "routeLineMap": {
+      "6087": "1",
+      "6088": "12",
+      "6089": "15",
+      "6090": "19",
+      "6091": "2",
+      "6092": "20",
+      "6093": "3",
+      "6094": "30",
+      "6095": "31",
+      "6096": "32",
+      "6097": "4",
+      "6098": "41",
+      "6099": "5",
+      "6100": "6",
+      "6101": "9",
+      "6103": "11",
+      "6104": "16",
+      "6105": "8",
+      "6109": "80",
+      "6110": "70 AM",
+      "6111": "84 AM",
+      "6112": "70 PM",
+      "6113": "84 PM",
+      "6114": "85 PM"
+    },
+    "rules": [
+      {
+        "priority": 210,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^no service on christmas day or new year['\\u2019]s day all routes all valley transit services will not operate on \\w+, december 25, \\d{4}, or \\w+, january 1, \\d{4}, in observance of christmas day and new year['\\u2019]s day\\. (?!.*\\b(?:no|not|suspen\\w*|cancel\\w*|clos\\w*)\\b)"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
