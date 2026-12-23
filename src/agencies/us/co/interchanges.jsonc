@@ -331,5 +331,184 @@
         "dy": 0
       }
     }
+  },
+  {
+    "id": "loveland-transit-flixbus-us-centerra",
+    "endpoints": [
+      {
+        "agencyId": "loveland-transit",
+        "stationName": "Centerra Mobility Hub",
+        "stationId": "centerra-hub"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Loveland Park & Ride",
+        "feedStopIds": [
+          "fc26dedd-692c-4b38-a0b8-8c5b39ad1149"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "loveland-transit-transfort-65thhwy287walmart-7d69d871f6c5",
+    "endpoints": [
+      {
+        "agencyId": "loveland-transit",
+        "stationName": "65th & Hwy 287 (Walmart)",
+        "stationId": "walmart-65th"
+      },
+      {
+        "agencyId": "transfort",
+        "stationName": "65TH & US 287",
+        "feedStopIds": [
+          "463"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "loveland-transit-transfort-65thhwy287walmart-f29400457ff3",
+    "endpoints": [
+      {
+        "agencyId": "loveland-transit",
+        "stationName": "65th & Hwy 287 (Walmart)",
+        "stationId": "walmart-65th"
+      },
+      {
+        "agencyId": "transfort",
+        "stationName": "US 287 & 65TH",
+        "feedStopIds": [
+          "438"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "loveland-transit-transfort-fortcollinssouthtransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "loveland-transit",
+        "stationName": "Fort Collins South Transit Center",
+        "stationId": "fort-collins-stc"
+      },
+      {
+        "agencyId": "transfort",
+        "stationName": "South Transit Center",
+        "stationId": "south-tc"
+      }
+    ],
+    "badgeOffsets": {
+      "transfort": {
+        "dx": 55.5,
+        "dy": -28
+      },
+      "loveland-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "loveland-transit-transfort-hwy287carpenter-66b7bdeb565f",
+    "endpoints": [
+      {
+        "agencyId": "loveland-transit",
+        "stationName": "Hwy 287 & Carpenter",
+        "stationId": "hwy287-carpenter"
+      },
+      {
+        "agencyId": "transfort",
+        "stationName": "US 287 & CARPENTER",
+        "feedStopIds": [
+          "449"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "loveland-transit-transfort-hwy287carpenter-c63d86ba0744",
+    "endpoints": [
+      {
+        "agencyId": "loveland-transit",
+        "stationName": "Hwy 287 & Carpenter",
+        "stationId": "hwy287-carpenter"
+      },
+      {
+        "agencyId": "transfort",
+        "stationName": "US 287 & CARPENTER (S OF)",
+        "feedStopIds": [
+          "681"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "loveland-transit-transfort-hwy287trilby-786e9711e0cb",
+    "endpoints": [
+      {
+        "agencyId": "loveland-transit",
+        "stationName": "Hwy 287 & Trilby",
+        "stationId": "hwy287-trilby"
+      },
+      {
+        "agencyId": "transfort",
+        "stationName": "COLLEGE & TRILBY",
+        "feedStopIds": [
+          "441"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "loveland-transit-transfort-hwy287trilby-ca686b18337c",
+    "endpoints": [
+      {
+        "agencyId": "loveland-transit",
+        "stationName": "Hwy 287 & Trilby",
+        "stationId": "hwy287-trilby"
+      },
+      {
+        "agencyId": "transfort",
+        "stationName": "COLLEGE & TRILBY",
+        "feedStopIds": [
+          "448"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "loveland-transit-transfort-lincoln402",
+    "endpoints": [
+      {
+        "agencyId": "loveland-transit",
+        "stationName": "Lincoln & 402",
+        "stationId": "lincoln-402"
+      },
+      {
+        "agencyId": "transfort",
+        "stationName": "US 287 & 14TH",
+        "feedStopIds": [
+          "457",
+          "864"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "loveland-transit-transfort-lovelandtransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "loveland-transit",
+        "stationName": "Loveland Transit Center",
+        "stationId": "loveland-transit-center"
+      },
+      {
+        "agencyId": "transfort",
+        "stationName": "LOVELAND NORTH TRANSIT CENTER (NTC)",
+        "feedStopIds": [
+          "1035"
+        ]
+      }
+    ]
   }
 ]

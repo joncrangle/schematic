@@ -1,6 +1,46 @@
 {
-  "hubs": [],
-  "exclusions": [],
+  "hubs": [
+    {
+      "id": "loveland-transit-flixbus-us-centerra",
+      "endpoints": [
+        {
+          "agencyId": "loveland-transit",
+          "stationId": "centerra-hub",
+          "stationName": "Centerra Mobility Hub"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Loveland Park & Ride"
+        }
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "left": {
+        "agencyId": "loveland-transit",
+        "stationId": "south-transfer",
+        "stationName": "South Transfer Point"
+      },
+      "right": {
+        "agencyId": "transfort",
+        "stationName": "CLEVELAND & 8TH",
+        "feedStopIds": ["456"]
+      }
+    },
+    {
+      "left": {
+        "agencyId": "loveland-transit",
+        "stationId": "south-transfer",
+        "stationName": "South Transfer Point"
+      },
+      "right": {
+        "agencyId": "transfort",
+        "stationName": "LINCOLN & 8TH",
+        "feedStopIds": ["431"]
+      }
+    }
+  ],
   "isolated": [
     {
       "agencyId": "bustang-south-line",
