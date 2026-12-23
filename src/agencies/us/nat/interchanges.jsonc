@@ -3789,7 +3789,7 @@
     ]
   },
   {
-    "id": "amtrak-metro-north-via-poughkeepsieamtrak",
+    "id": "amtrak-metro-north-ucat-via-poughkeepsieamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -3804,13 +3804,28 @@
         "stationId": "poughkeepsie"
       },
       {
+        "agencyId": "ucat",
+        "stationName": "Poughkeepsie Train Station",
+        "stationId": "poughkeepsie-train-station"
+      },
+      {
         "agencyId": "via",
         "stationName": "Poughkeepsie",
         "feedStopIds": [
           "240"
         ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "ucat": {
+        "dx": 82.45,
+        "dy": 0
+      },
+      "metro-north": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "amtrak-metro-stl-kirkwoodamtrak",
@@ -6308,6 +6323,57 @@
         "agencyId": "tri-rail",
         "stationName": "Sheridan Street",
         "stationId": "sheridan-street"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-ucat-newpaltz",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "New Paltz (Trailways Bus Term)",
+        "feedStopIds": [
+          "816bf285-5f59-4bbb-ba96-91459997a216"
+        ]
+      },
+      {
+        "agencyId": "ucat",
+        "stationName": "New Paltz",
+        "stationId": "new-paltz"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-ucat-phoenicia",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Phoenicia (Phoenicia Supply)",
+        "feedStopIds": [
+          "5dc3d462-fe3e-4922-b7d9-84c6eff6d977"
+        ]
+      },
+      {
+        "agencyId": "ucat",
+        "stationName": "Phoenicia",
+        "stationId": "phoenicia"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-ucat-rosendaleparkride",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Rosendale (Trt Bicycle)",
+        "feedStopIds": [
+          "0dc96347-013b-49e9-87df-88b3310275f5"
+        ]
+      },
+      {
+        "agencyId": "ucat",
+        "stationName": "Rosendale Park & Ride",
+        "stationId": "rosendale"
       }
     ]
   },
