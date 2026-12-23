@@ -82,7 +82,12 @@ export function stationsFromSeededTables(
     }
   >();
   const stopsTable = tables.find((table) => table.table === "stops");
-  for (const row of stopsTable?.rows ?? []) {
+  // A station takes its first platform's name, and D1 returns rows in no fixed order.
+  const stopRows = [...(stopsTable?.rows ?? [])].sort((first, second) => {
+    const [left, right] = [String(first.id ?? ""), String(second.id ?? "")];
+    return left < right ? -1 : left > right ? 1 : 0;
+  });
+  for (const row of stopRows) {
     const id = String(row.id ?? "");
     const routeIds = parseRouteIds(row.routes_json);
     if (!id || !routeIds.some((routeId) => routes.has(routeId))) continue;
