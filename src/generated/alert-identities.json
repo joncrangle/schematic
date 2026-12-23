@@ -199,6 +199,17 @@
       },
       "tripBuckets": 1
     },
+    "bis-man-transit": {
+      "sourceHash": "3d21f63b0a889dcf876be13a37a5e80e46c382dcb0926200d2836d3e5e6443ae",
+      "generation": "c2f703797dc73e304e85d36a6b5f7030886e0c6f3fe15fd837f9ceaf712d82f8",
+      "trips": {
+        "0": {
+          "hash": "6e1fac3be730ea9e074b8dd8d052f36b90b3f05ef50fcda610fd6bc0a89a9c8a",
+          "bytes": 3558
+        }
+      },
+      "tripBuckets": 1
+    },
     "bloomington-transit": {
       "sourceHash": "eaea430123dd21afbe264daf8c7b96d31389b468b374ae646f76d9ab9c09c48f",
       "generation": "c3e78563be4aa9afe7feddf4f11a22b1d9bf7c68b67ce33dfb963704f3da2546",
