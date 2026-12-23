@@ -1,0 +1,857 @@
+{
+  "viewBoxWidth": 1360,
+  "viewBoxHeight": 940,
+  "lines": [
+    {
+      "id": "Blue",
+      "name": "Blue",
+      "color": "#0910F1",
+      "points": [
+        {
+          "x": 600,
+          "y": 440
+        },
+        {
+          "x": 1200,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "Orange",
+      "name": "Orange",
+      "color": "#FF7F0E",
+      "points": [
+        {
+          "x": 1200,
+          "y": 440
+        },
+        {
+          "x": 1200,
+          "y": 240
+        },
+        {
+          "x": 1120,
+          "y": 240
+        },
+        {
+          "x": 1120,
+          "y": 360
+        },
+        {
+          "x": 1200,
+          "y": 440
+        },
+        {
+          "x": 1200,
+          "y": 640
+        },
+        {
+          "x": 1080,
+          "y": 640
+        },
+        {
+          "x": 1080,
+          "y": 560
+        },
+        {
+          "x": 1200,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "Green",
+      "name": "Green",
+      "color": "#2CA02C",
+      "points": [
+        {
+          "x": 500,
+          "y": 140
+        },
+        {
+          "x": 600,
+          "y": 240
+        },
+        {
+          "x": 840,
+          "y": 240
+        },
+        {
+          "x": 600,
+          "y": 240
+        },
+        {
+          "x": 600,
+          "y": 520
+        },
+        {
+          "x": 420,
+          "y": 700
+        },
+        {
+          "x": 320,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "Red",
+      "name": "Red",
+      "color": "#D62728",
+      "points": [
+        {
+          "x": 600,
+          "y": 440
+        },
+        {
+          "x": 600,
+          "y": 640
+        },
+        {
+          "x": 970,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "Yellow",
+      "name": "Yellow",
+      "color": "#F5ED05",
+      "points": [
+        {
+          "x": 600,
+          "y": 440
+        },
+        {
+          "x": 600,
+          "y": 520
+        },
+        {
+          "x": 420,
+          "y": 700
+        },
+        {
+          "x": 420,
+          "y": 860
+        },
+        {
+          "x": 420,
+          "y": 700
+        },
+        {
+          "x": 320,
+          "y": 700
+        },
+        {
+          "x": 200,
+          "y": 820
+        },
+        {
+          "x": 80,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "id": "Purple",
+      "name": "Purple",
+      "color": "#8905F5",
+      "points": [
+        {
+          "x": 200,
+          "y": 820
+        },
+        {
+          "x": 320,
+          "y": 700
+        },
+        {
+          "x": 200,
+          "y": 580
+        },
+        {
+          "x": 80,
+          "y": 460
+        },
+        {
+          "x": 80,
+          "y": 320
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "tc",
+      "name": "Downtown Transfer Center",
+      "x": 600,
+      "y": 440,
+      "lines": ["Blue", "Green", "Red", "Yellow"],
+      "label": {
+        "x": 582,
+        "y": 420,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mckinley",
+      "name": "2nd & McKinley",
+      "x": 700,
+      "y": 440,
+      "lines": ["Blue"],
+      "label": {
+        "x": 700,
+        "y": 412,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "albertsons",
+      "name": "2nd & Pennsylvania",
+      "x": 850,
+      "y": 440,
+      "lines": ["Blue"],
+      "label": {
+        "x": 850,
+        "y": 478,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "forest",
+      "name": "2nd & Forest Dr",
+      "x": 970,
+      "y": 440,
+      "lines": ["Blue"],
+      "label": {
+        "x": 970,
+        "y": 412,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart-east",
+      "name": "Walmart East",
+      "x": 1200,
+      "y": 440,
+      "lines": ["Blue", "Orange"],
+      "label": {
+        "x": 1225,
+        "y": 445,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "copper",
+      "name": "Copper & Park Lane",
+      "x": 1160,
+      "y": 240,
+      "lines": ["Orange"],
+      "label": {
+        "x": 1160,
+        "y": 212,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "community-center",
+      "name": "Community Center",
+      "x": 1120,
+      "y": 320,
+      "lines": ["Orange"],
+      "label": {
+        "x": 1095,
+        "y": 325,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "newport",
+      "name": "2nd & Newport",
+      "x": 1200,
+      "y": 560,
+      "lines": ["Orange"],
+      "label": {
+        "x": 1225,
+        "y": 565,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "blackmore",
+      "name": "5000 Blackmore",
+      "x": 1140,
+      "y": 640,
+      "lines": ["Orange"],
+      "label": {
+        "x": 1140,
+        "y": 678,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cwcc",
+      "name": "1430 Wilkins Circle",
+      "x": 500,
+      "y": 140,
+      "lines": ["Green"],
+      "label": {
+        "x": 475,
+        "y": 145,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "k-elma",
+      "name": "K St & Elma",
+      "x": 840,
+      "y": 240,
+      "lines": ["Green"],
+      "label": {
+        "x": 865,
+        "y": 245,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "n-center",
+      "name": "N Center St",
+      "x": 600,
+      "y": 320,
+      "lines": ["Green"],
+      "label": {
+        "x": 575,
+        "y": 325,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cy-albertsons",
+      "name": "CY Ave Albertson's",
+      "x": 500,
+      "y": 620,
+      "lines": ["Green", "Yellow"],
+      "label": {
+        "x": 482,
+        "y": 600,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kit-carson",
+      "name": "Kit Carson",
+      "x": 320,
+      "y": 700,
+      "lines": ["Green", "Yellow", "Purple"],
+      "label": {
+        "x": 320,
+        "y": 738,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ace",
+      "name": "CY Ave Ace Hardware",
+      "x": 420,
+      "y": 700,
+      "lines": ["Yellow"],
+      "label": {
+        "x": 438,
+        "y": 728,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sunrise",
+      "name": "Sunrise Center",
+      "x": 420,
+      "y": 860,
+      "lines": ["Yellow"],
+      "label": {
+        "x": 445,
+        "y": 865,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-west",
+      "name": "Walmart West",
+      "x": 200,
+      "y": 820,
+      "lines": ["Yellow", "Purple"],
+      "label": {
+        "x": 200,
+        "y": 858,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "paradise",
+      "name": "Paradise Dr & Honeysuckle",
+      "x": 80,
+      "y": 820,
+      "lines": ["Yellow"],
+      "label": {
+        "x": 80,
+        "y": 792,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "library",
+      "name": "Town Hall & Library",
+      "x": 200,
+      "y": 580,
+      "lines": ["Purple"],
+      "label": {
+        "x": 225,
+        "y": 585,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "poison-spider",
+      "name": "3rd & Poison Spider",
+      "x": 80,
+      "y": 460,
+      "lines": ["Purple"],
+      "label": {
+        "x": 105,
+        "y": 465,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mountain-view",
+      "name": "Mountain View School",
+      "x": 80,
+      "y": 320,
+      "lines": ["Purple"],
+      "label": {
+        "x": 80,
+        "y": 292,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "college",
+      "name": "Casper College",
+      "x": 600,
+      "y": 580,
+      "lines": ["Red"],
+      "label": {
+        "x": 625,
+        "y": 585,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mckinley-15",
+      "name": "15th & McKinley",
+      "x": 700,
+      "y": 640,
+      "lines": ["Red"],
+      "label": {
+        "x": 700,
+        "y": 678,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "melrose",
+      "name": "12th & Melrose",
+      "x": 820,
+      "y": 640,
+      "lines": ["Red"],
+      "label": {
+        "x": 820,
+        "y": 612,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bretton",
+      "name": "15th & Bretton",
+      "x": 970,
+      "y": 640,
+      "lines": ["Red"],
+      "label": {
+        "x": 970,
+        "y": 678,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "Blue": ["tc", "mckinley", "albertsons", "forest", "walmart-east"],
+    "Orange": ["walmart-east", "copper", "community-center", "newport", "blackmore"],
+    "Green": ["cwcc", "k-elma", "n-center", "tc", "cy-albertsons", "kit-carson"],
+    "Red": ["tc", "college", "mckinley-15", "melrose", "bretton"],
+    "Yellow": ["tc", "cy-albertsons", "ace", "sunrise", "kit-carson", "walmart-west", "paradise"],
+    "Purple": ["walmart-west", "kit-carson", "library", "poison-spider", "mountain-view"]
+  },
+  "badges": [
+    {
+      "line": "Blue",
+      "num": "B",
+      "x": 1080,
+      "y": 408,
+      "color": "#0910F1",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Orange",
+      "num": "O",
+      "x": 1232,
+      "y": 310,
+      "color": "#FF7F0E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Green",
+      "num": "G",
+      "x": 720,
+      "y": 208,
+      "color": "#2CA02C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Red",
+      "num": "R",
+      "x": 890,
+      "y": 672,
+      "color": "#D62728",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Yellow",
+      "num": "Y",
+      "x": 388,
+      "y": 790,
+      "color": "#F5ED05",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Purple",
+      "num": "P",
+      "x": 48,
+      "y": 390,
+      "color": "#8905F5",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1340,
+      "minY": 60,
+      "maxY": 920
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -106.3209,
+    "refLonEast": -106.2659,
+    "refXWest": 600,
+    "refXEast": 1200,
+    "refLatNorth": 42.867,
+    "refLatSouth": 42.8187,
+    "refYNorth": 140,
+    "refYSouth": 820
+  },
+  "stationIndex": [
+    {
+      "id": "melrose",
+      "schematicId": "melrose",
+      "name": "12th & Melrose",
+      "lat": 42.83874011,
+      "lon": -106.3088204,
+      "lines": ["Red"],
+      "platformIds": ["153606", "154970"],
+      "departureRouteIds": ["5563", "6581"]
+    },
+    {
+      "id": "153591",
+      "schematicId": "cwcc",
+      "name": "1430 Wilkins Circle",
+      "lat": 42.86701157,
+      "lon": -106.3417631,
+      "lines": ["Green"],
+      "platformIds": ["153591"],
+      "departureRouteIds": ["5562", "6580"]
+    },
+    {
+      "id": "153613",
+      "schematicId": "bretton",
+      "name": "15th & Bretton",
+      "lat": 42.83566512,
+      "lon": -106.2754489,
+      "lines": ["Red"],
+      "platformIds": ["153613"],
+      "departureRouteIds": ["5563", "6581"]
+    },
+    {
+      "id": "mckinley-15",
+      "schematicId": "mckinley-15",
+      "name": "15th & McKinley",
+      "lat": 42.83465506,
+      "lon": -106.3122944,
+      "lines": ["Red"],
+      "platformIds": ["153605", "154971"],
+      "departureRouteIds": ["5563", "6581"]
+    },
+    {
+      "id": "forest",
+      "schematicId": "forest",
+      "name": "2nd & Forest Dr",
+      "lat": 42.84875192,
+      "lon": -106.281141,
+      "lines": ["Blue"],
+      "platformIds": ["153576", "154972"],
+      "departureRouteIds": ["5560", "6580"]
+    },
+    {
+      "id": "mckinley",
+      "schematicId": "mckinley",
+      "name": "2nd & McKinley",
+      "lat": 42.84862042,
+      "lon": -106.3131698,
+      "lines": ["Blue"],
+      "platformIds": ["153571", "153575"],
+      "departureRouteIds": ["5560", "6580"]
+    },
+    {
+      "id": "153668",
+      "schematicId": "newport",
+      "name": "2nd & Newport",
+      "lat": 42.84538246,
+      "lon": -106.2526574,
+      "lines": ["Orange"],
+      "platformIds": ["153668"],
+      "departureRouteIds": ["5561"]
+    },
+    {
+      "id": "albertsons",
+      "schematicId": "albertsons",
+      "name": "2nd & Pennsylvania",
+      "lat": 42.848628769,
+      "lon": -106.292812938,
+      "lines": ["Blue"],
+      "platformIds": ["153572", "154909"],
+      "departureRouteIds": ["5560", "6580"]
+    },
+    {
+      "id": "153636",
+      "schematicId": "poison-spider",
+      "name": "3rd & Poison Spider",
+      "lat": 42.84595322,
+      "lon": -106.3902743,
+      "lines": ["Purple"],
+      "platformIds": ["153636"],
+      "departureRouteIds": ["5565"]
+    },
+    {
+      "id": "153669",
+      "schematicId": "blackmore",
+      "name": "5000 Blackmore",
+      "lat": 42.84121492,
+      "lon": -106.258816,
+      "lines": ["Orange"],
+      "platformIds": ["153669"],
+      "departureRouteIds": ["5561"]
+    },
+    {
+      "id": "153612",
+      "schematicId": "college",
+      "name": "Casper College",
+      "lat": 42.8339594,
+      "lon": -106.3239876,
+      "lines": ["Red"],
+      "platformIds": ["153612"],
+      "departureRouteIds": ["5563", "6581"]
+    },
+    {
+      "id": "153660",
+      "schematicId": "community-center",
+      "name": "Community Center",
+      "lat": 42.85938485,
+      "lon": -106.2702101,
+      "lines": ["Orange"],
+      "platformIds": ["153660"],
+      "departureRouteIds": ["5561"]
+    },
+    {
+      "id": "153662",
+      "schematicId": "copper",
+      "name": "Copper & Park Lane",
+      "lat": 42.86350929,
+      "lon": -106.2746106,
+      "lines": ["Orange"],
+      "platformIds": ["153662"],
+      "departureRouteIds": ["5561"]
+    },
+    {
+      "id": "153623",
+      "schematicId": "ace",
+      "name": "CY Ave Ace Hardware",
+      "lat": 42.83245336,
+      "lon": -106.3404741,
+      "lines": ["Yellow"],
+      "platformIds": ["153623"],
+      "departureRouteIds": ["5564", "6581"]
+    },
+    {
+      "id": "153586",
+      "schematicId": "cy-albertsons",
+      "name": "CY Ave Albertson's",
+      "lat": 42.83392676,
+      "lon": -106.3393688,
+      "lines": ["Green", "Yellow"],
+      "platformIds": ["153586"],
+      "departureRouteIds": ["5562", "5564", "6580", "6581"]
+    },
+    {
+      "id": "153680",
+      "schematicId": "tc",
+      "name": "Downtown Transfer Center",
+      "lat": 42.848011279,
+      "lon": -106.320945618,
+      "lines": ["Blue", "Green", "Red", "Yellow"],
+      "platformIds": ["153680"],
+      "departureRouteIds": ["5560", "5562", "5563", "5564", "6580", "6581"]
+    },
+    {
+      "id": "153599",
+      "schematicId": "k-elma",
+      "name": "K St & Elma",
+      "lat": 42.86090776,
+      "lon": -106.3083873,
+      "lines": ["Green"],
+      "platformIds": ["153599"],
+      "departureRouteIds": ["5562", "6580"]
+    },
+    {
+      "id": "153604",
+      "schematicId": "kit-carson",
+      "name": "Kit Carson",
+      "lat": 42.82981288,
+      "lon": -106.3532105,
+      "lines": ["Green", "Purple", "Yellow"],
+      "platformIds": ["153604"],
+      "departureRouteIds": ["5562", "5564", "5565", "6580", "6581"]
+    },
+    {
+      "id": "153635",
+      "schematicId": "mountain-view",
+      "name": "Mountain View School",
+      "lat": 42.85251969,
+      "lon": -106.3896101,
+      "lines": ["Purple"],
+      "platformIds": ["153635"],
+      "departureRouteIds": ["5565"]
+    },
+    {
+      "id": "n-center",
+      "schematicId": "n-center",
+      "name": "N Center St",
+      "lat": 42.85597674,
+      "lon": -106.3250486,
+      "lines": ["Green"],
+      "platformIds": ["153593", "153595"],
+      "departureRouteIds": ["5562", "6580"]
+    },
+    {
+      "id": "153632",
+      "schematicId": "paradise",
+      "name": "Paradise Dr & Honeysuckle",
+      "lat": 42.81866467,
+      "lon": -106.3958056,
+      "lines": ["Yellow"],
+      "platformIds": ["153632"],
+      "departureRouteIds": ["5564", "6581"]
+    },
+    {
+      "id": "153627",
+      "schematicId": "sunrise",
+      "name": "Sunrise Center",
+      "lat": 42.8096199,
+      "lon": -106.3444827,
+      "lines": ["Yellow"],
+      "platformIds": ["153627"],
+      "departureRouteIds": ["5564", "6581"]
+    },
+    {
+      "id": "153640",
+      "schematicId": "library",
+      "name": "Town Hall & Library",
+      "lat": 42.84117928,
+      "lon": -106.3716701,
+      "lines": ["Purple"],
+      "platformIds": ["153640"],
+      "departureRouteIds": ["5565"]
+    },
+    {
+      "id": "153682",
+      "schematicId": "walmart-east",
+      "name": "Walmart East",
+      "lat": 42.850823554,
+      "lon": -106.26585132,
+      "lines": ["Blue", "Orange"],
+      "platformIds": ["153682"],
+      "departureRouteIds": ["5560", "5561", "6580"]
+    },
+    {
+      "id": "153681",
+      "schematicId": "walmart-west",
+      "name": "Walmart West",
+      "lat": 42.817941742,
+      "lon": -106.374839373,
+      "lines": ["Purple", "Yellow"],
+      "platformIds": ["153681"],
+      "departureRouteIds": ["5564", "5565", "6581"]
+    }
+  ],
+  "stationAliases": {
+    "id:153680": "tc",
+    "id:153571": "mckinley",
+    "id:153575": "mckinley",
+    "id:153572": "albertsons",
+    "id:154909": "albertsons",
+    "id:153576": "forest",
+    "id:154972": "forest",
+    "id:153682": "walmart-east",
+    "id:153662": "copper",
+    "id:153660": "community-center",
+    "id:153668": "newport",
+    "id:153669": "blackmore",
+    "id:153591": "cwcc",
+    "id:153599": "k-elma",
+    "id:153595": "n-center",
+    "id:153593": "n-center",
+    "id:153586": "cy-albertsons",
+    "id:153604": "kit-carson",
+    "id:153623": "ace",
+    "id:153627": "sunrise",
+    "id:153681": "walmart-west",
+    "id:153632": "paradise",
+    "id:153640": "library",
+    "id:153636": "poison-spider",
+    "id:153635": "mountain-view",
+    "id:153612": "college",
+    "id:154971": "mckinley-15",
+    "id:153605": "mckinley-15",
+    "id:154970": "melrose",
+    "id:153606": "melrose",
+    "id:153613": "bretton"
+  }
+}
