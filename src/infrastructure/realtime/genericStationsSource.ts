@@ -651,6 +651,18 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
   const swiv = opts.feeds.find((feed) => feed.kind === "cadavl_swiv");
   const passio = opts.feeds.find((feed) => feed.kind === "passio");
   const passioBoards = opts.feeds.find((feed) => feed.kind === "passio_boards");
+  // Two cards can share a stop, so a stop's routes are those of every card holding it.
+  const passioRoutesByStop = new Map<string, Set<string>>();
+  if (passioBoards)
+    for (const station of opts.stations)
+      for (const stopId of station.departureRouteIds ? cardStopIds(station) : [])
+        passioRoutesByStop.set(
+          stopId,
+          new Set([
+            ...(passioRoutesByStop.get(stopId) ?? []),
+            ...(station.departureRouteIds ?? []),
+          ]),
+        );
   const hubup = opts.feeds.find((feed) => feed.kind === "hubup");
   const tripspark = opts.feeds.find((feed) => feed.kind === "tripspark");
   const infoweb = opts.feeds.find((feed) => feed.kind === "infoweb");
@@ -1311,6 +1323,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                         ...arrivalOptions,
                         stopIds: new Set(cardStopIds(station)),
                         stationStopIds: opts.stations.map(cardStopIds),
+                        routesByStop: passioRoutesByStop,
                         // Every card asks for the same stops, so they share one upstream read.
                         requestStopIds: new Set([
                           ...opts.stations.flatMap(cardStopIds),

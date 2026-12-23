@@ -281,6 +281,10 @@ export function createGenericGtfsRealtimeSource(
     const stopIds = options?.stopIds?.size
       ? options.stopIds
       : new Set(topology.routes.flatMap((route) => route.stops.map((stop) => stop.id)));
+    const routesByStop = new Map<string, Set<string>>();
+    for (const route of topology.routes)
+      for (const stop of route.stops)
+        routesByStop.set(stop.id, (routesByStop.get(stop.id) ?? new Set()).add(route.routeId));
     return Effect.tryPromise({
       try: () =>
         Promise.all(
@@ -293,6 +297,7 @@ export function createGenericGtfsRealtimeSource(
               routeIds,
               stopIds,
               requestStopIds,
+              routesByStop,
             }),
           ),
         ),
