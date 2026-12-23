@@ -1,0 +1,365 @@
+{
+  "id": "dutchess-county-transit",
+  "name": "Dutchess County Public Transit",
+  "shortName": "DCPT",
+  "serviceArea": "Dutchess County, New York",
+  "brandColor": "#0051A0",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ny"
+  },
+  "bounds": [
+    {
+      "minLat": 41.48,
+      "maxLat": 41.53,
+      "minLon": -73.991,
+      "maxLon": -73.885
+    },
+    {
+      "minLat": 41.53,
+      "maxLat": 41.58,
+      "minLon": -73.969,
+      "maxLon": -73.577
+    },
+    {
+      "minLat": 41.58,
+      "maxLat": 41.63,
+      "minLon": -73.936,
+      "maxLon": -73.568
+    },
+    {
+      "minLat": 41.63,
+      "maxLat": 41.68,
+      "minLon": -73.938,
+      "maxLon": -73.56
+    },
+    {
+      "minLat": 41.68,
+      "maxLat": 41.73,
+      "minLon": -73.945,
+      "maxLon": -73.834
+    },
+    {
+      "minLat": 41.73,
+      "maxLat": 41.78,
+      "minLon": -73.938,
+      "maxLon": -73.694
+    },
+    {
+      "minLat": 41.78,
+      "maxLat": 41.83,
+      "minLon": -73.943,
+      "maxLon": -73.69
+    },
+    {
+      "minLat": 41.83,
+      "maxLat": 41.88,
+      "minLon": -73.94,
+      "maxLon": -73.91
+    },
+    {
+      "minLat": 41.88,
+      "maxLat": 41.93,
+      "minLon": -73.919,
+      "maxLon": -73.903
+    },
+    {
+      "minLat": 41.93,
+      "maxLat": 41.98,
+      "minLon": -73.917,
+      "maxLon": -73.888
+    },
+    {
+      "minLat": 41.98,
+      "maxLat": 42.03,
+      "minLon": -73.915,
+      "maxLon": -73.87
+    },
+    {
+      "minLat": 42.03,
+      "maxLat": 42.08,
+      "minLon": -73.917,
+      "maxLon": -73.894
+    }
+  ],
+  "focus": {
+    "lat": 41.70475,
+    "lon": -73.92848
+  },
+  "cityPresets": [
+    {
+      "name": "Poughkeepsie Transit Hub",
+      "lat": 41.70475,
+      "lon": -73.92848
+    },
+    {
+      "name": "Beacon Train Station",
+      "lat": 41.50571,
+      "lon": -73.98462
+    }
+  ],
+  "popularSurfaceRoutes": ["15", "26", "53", "135_53", "35", "50", "31", "1"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Dutchess County Public Transit; data via ETA SPOT",
+    "url": "https://www.dutchessny.gov/Departments/Public-Transit/Public-Transit.htm",
+    "license": "Published by Dutchess County without a key or terms gate. No explicit open-data licence or reuse refusal was found. Attributed on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Dutchess County Public Transit GTFS",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/dutchesscounty.etaspot.net/gtfs.zip",
+        "cacheFileName": "dutchess-county-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0051A0",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "142": "A EXP",
+    "15": "A",
+    "22": "A",
+    "26": "B",
+    "28": "B",
+    "31": "C",
+    "33": "D",
+    "35": "E",
+    "139_35": "E",
+    "43": "F",
+    "1": "G",
+    "138_45": "G",
+    "48": "J",
+    "50": "K",
+    "53": "L",
+    "135_53": "L",
+    "52": "L",
+    "56": "M",
+    "60": "P"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "etaspot",
+        "url": "https://dutchesscounty.etaspot.net/service.php",
+        "format": "json",
+        "pollIntervalSeconds": 30,
+        "timeZone": "America/New_York",
+        "routeMap": {
+          "142": "142",
+          "15": "15",
+          "22": "22",
+          "26": "26",
+          "28": "28",
+          "31": "31",
+          "143": "31",
+          "33": "33",
+          "35": "35",
+          "139": "139_35",
+          "43": "43",
+          "1": "1",
+          "45": "1",
+          "138": "138_45",
+          "48": "48",
+          "146": "48",
+          "50": "50",
+          "53": "53",
+          "135": "135_53",
+          "52": "52",
+          "56": "56",
+          "60": "60",
+          "147": "60"
+        },
+        "routeAbbreviations": {
+          "A EXP": "142",
+          "A  MS": "15",
+          "A SUN": "22",
+          "B MS": "26",
+          "B SUN": "28",
+          "C": "31",
+          "D": "33",
+          "E MS": "35",
+          "E SUN": "139_35",
+          "F": "43",
+          "G MS": "1",
+          "G MS1": "138_45",
+          "J MS": "48",
+          "K MS": "50",
+          "L SMS": "53",
+          "L AMS": "135_53",
+          "L SN": "52",
+          "M MF": "56",
+          "P MF": "60"
+        },
+        "stopIdOverrides": {
+          "273": "357",
+          "355": "346"
+        }
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["AX", "A", "B", "C", "D", "E", "F", "G", "J", "K", "L", "M", "P"],
+    "routeLineMap": {
+      "142": "AX",
+      "15": "A",
+      "22": "A",
+      "26": "B",
+      "28": "B",
+      "31": "C",
+      "33": "D",
+      "35": "E",
+      "139_35": "E",
+      "43": "F",
+      "1": "G",
+      "138_45": "G",
+      "48": "J",
+      "50": "K",
+      "53": "L",
+      "135_53": "L",
+      "52": "L",
+      "56": "M",
+      "60": "P"
+    },
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": [
+            "\\btrip cancell?ed\\b|\\b\\d{1,2}:\\d{2} ?[ap]\\.?m\\.?\\b[^.]{0,80}\\bdepartures?\\b[^.]{0,80}\\bwill not (?:run|operate)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE", "NO_SERVICE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won\u2019t run",
+            "won\u2019t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://s3.amazonaws.com/etatransit.gtfs/dutchesscounty.etaspot.net/alerts.pb",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "language": "en",
+      "pollIntervalSeconds": 120,
+      "coverage": "partial"
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.dutchessny.gov/Departments/Public-Transit/Public-Alerts-Transit.htm",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "pollIntervalSeconds": 600,
+      "noticeBlocks": {
+        "block": ".bull",
+        "sections": {
+          "heading": "strong"
+        }
+      }
+    }
+  ]
+}

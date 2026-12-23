@@ -746,6 +746,56 @@
     }
   },
   {
+    "id": "amtrak-dutchess-county-transit-metro-north-ucat-via-poughkeepsieamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Poughkeepsie Amtrak Station",
+        "feedStopIds": [
+          "POU"
+        ]
+      },
+      {
+        "agencyId": "dutchess-county-transit",
+        "stationName": "Poughkeepsie Train Station",
+        "stationId": "train-station"
+      },
+      {
+        "agencyId": "metro-north",
+        "stationName": "Poughkeepsie",
+        "stationId": "poughkeepsie"
+      },
+      {
+        "agencyId": "ucat",
+        "stationName": "Poughkeepsie Train Station",
+        "stationId": "poughkeepsie-train-station"
+      },
+      {
+        "agencyId": "via",
+        "stationName": "Poughkeepsie",
+        "feedStopIds": [
+          "240"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "dutchess-county-transit": {
+        "dx": 0,
+        "dy": 56,
+        "layout": "vertical"
+      },
+      "ucat": {
+        "dx": 82,
+        "dy": -48,
+        "layout": "vertical"
+      },
+      "metro-north": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "amtrak-emta-erieamtrak",
     "endpoints": [
       {
@@ -3874,45 +3924,6 @@
         "stationId": "stamford"
       }
     ]
-  },
-  {
-    "id": "amtrak-metro-north-ucat-via-poughkeepsieamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Poughkeepsie Amtrak Station",
-        "feedStopIds": [
-          "POU"
-        ]
-      },
-      {
-        "agencyId": "metro-north",
-        "stationName": "Poughkeepsie",
-        "stationId": "poughkeepsie"
-      },
-      {
-        "agencyId": "ucat",
-        "stationName": "Poughkeepsie Train Station",
-        "stationId": "poughkeepsie-train-station"
-      },
-      {
-        "agencyId": "via",
-        "stationName": "Poughkeepsie",
-        "feedStopIds": [
-          "240"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "ucat": {
-        "dx": 82.45,
-        "dy": 0
-      },
-      "metro-north": {
-        "dx": 0,
-        "dy": -28
-      }
-    }
   },
   {
     "id": "amtrak-metro-stl-kirkwoodamtrak",
