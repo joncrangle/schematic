@@ -74,11 +74,70 @@
       "url": "https://realtime.indygo.net/InfoPoint/rest/PublicMessages/GetAllMessages",
       "language": "en",
       "coverage": "partial"
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.indygo.net/plan-your-trip/rider-alerts/",
+      "requestTimeoutMs": 8000,
+      "noticeBlocks": {
+        "block": ".rc-layout-content",
+        "sections": {
+          "heading": "strong",
+          "until": "Public Messages"
+        },
+        "titleRoutes": true
+      },
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "routeNames": {
+        "10": ["10"],
+        "11": ["11"],
+        "13": ["13"],
+        "15": ["15"],
+        "16": ["16"],
+        "19": ["19"],
+        "2": ["2"],
+        "21": ["21"],
+        "24": ["24"],
+        "25": ["25"],
+        "26": ["26"],
+        "28": ["28"],
+        "29": ["29"],
+        "3": ["3"],
+        "30": ["30"],
+        "31": ["31"],
+        "34": ["34"],
+        "37": ["37"],
+        "38": ["38"],
+        "5": ["5"],
+        "56": ["56"],
+        "6": ["6"],
+        "7": ["7"],
+        "8": ["8"],
+        "82": ["82"],
+        "87": ["87"],
+        "90": ["90", "Red Line"],
+        "92": ["92", "Purple Line"]
+      }
     }
   ],
   "alertInterpretation": {
     "lineIds": ["8", "10", "34", "38", "90", "92"],
     "rules": [
+      {
+        "priority": 250,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      },
       {
         "priority": 200,
         "raisesOnly": true,
@@ -88,7 +147,7 @@
             "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
             "\\bno (bus )?service\\b",
             "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
-            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b"
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b"
           ]
         },
         "result": {
@@ -122,7 +181,7 @@
           "excludeEffects": ["NO_SERVICE"],
           "textPatterns": [
             "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
-            "\\b(cannot|can['\u2019]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\b(cannot|can['’]?t|unable to|not able to) (access|serve|service)\\b",
             "\\bproceed to\\b"
           ]
         },

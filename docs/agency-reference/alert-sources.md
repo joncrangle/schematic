@@ -1064,6 +1064,17 @@ Prefer it to a new parser for one operator's markup. A selector is one `.class`,
   and a notice left with no label stays systemwide. Declare it only where the operator's tags are
   complete: Humboldt's news tags name fewer routes than the text does, so its notices stay
   systemwide.
+- **`sections`** reads a page that lays its notices out as one flat run of headings and
+  paragraphs. `block` is then the element that holds the run, and each child that is a
+  `heading` (`h2`, `h3`, `h4`, or `strong` for a paragraph that is wholly bold) starts a
+  notice that lasts until the next one. Reading stops at the child worded `until`, or whose
+  first heading is, such as `EXPIRED SERVICE ALERTS`. Nothing before the first heading is
+  read. Put a heading that only introduces the notices in `emptyTexts`.
+- **`titleRoutes: true`** gives a notice without route labels the routes its title names as
+  `Route 4` or `Routes 4, 5 and 7`, plus any its wording also names. An unknown route, a range
+  or wording such as `all routes` makes it systemwide, with the category
+  `notice-blocks-unrouted`. Add a rule on that category above any rule that raises wording
+  such as `suspended`, so it never reads as a network-wide suspension.
 - **`fragment: true`** reads a bare HTML fragment, such as a Drupal `site_alert`
   response. Its leading `<!-- start | served | end -->` comment, in Unix seconds, sets the
   period.
