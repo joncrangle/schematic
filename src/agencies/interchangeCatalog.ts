@@ -22,6 +22,7 @@ import ohio from "./us/oh/interchanges.jsonc";
 import virginia from "./us/va/interchanges.jsonc";
 import maryland from "./us/md/interchanges.jsonc";
 import arkansas from "./us/ar/interchanges.jsonc";
+import alaska from "./us/ak/interchanges.jsonc";
 import colorado from "./us/co/interchanges.jsonc";
 import connecticut from "./us/ct/interchanges.jsonc";
 import minnesota from "./us/mn/interchanges.jsonc";
@@ -63,6 +64,7 @@ export const interchangeCatalog: readonly {
   { regionPath: "us/va", hubs: virginia },
   { regionPath: "us/md", hubs: maryland },
   { regionPath: "us/ar", hubs: arkansas },
+  { regionPath: "us/ak", hubs: alaska },
   { regionPath: "us/pa", hubs: pennsylvania },
   { regionPath: "us/co", hubs: colorado },
   { regionPath: "us/ct", hubs: connecticut },
