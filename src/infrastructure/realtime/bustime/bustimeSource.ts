@@ -61,21 +61,6 @@ function pollBoard(
       decodeTextBoard(new TextDecoder().decode(bytes), observedAt, feed.timeZone),
   );
 }
-/** The tracker's code for each timetable route, in both directions. */
-function routeCodes(feed: Feed, routeIds: Iterable<string>) {
-  const codes = new Map<string, string>(),
-    ids = new Map<string, string>();
-  for (const id of routeIds) {
-    const code =
-      "routeCodes" in feed && feed.routeCodes === "compact"
-        ? id.replace(/\s+/gu, "").toUpperCase()
-        : id;
-    if (ids.has(code)) throw new Error("BusTime route code is ambiguous");
-    codes.set(id, code);
-    ids.set(code, id);
-  }
-  return { code: (id: string) => codes.get(id) ?? id, routeId: (code: string) => ids.get(code) };
-}
 const COMPASS = [
   "N",
   "NNE",
@@ -189,12 +174,7 @@ export async function fetchBusTimeArrivals(
   for (let i = 0; i < selected.length; i += 4) {
     const results = await Promise.allSettled(
       selected.slice(i, i + 4).map(async ({ stopId, code, routeIds }) => {
-        const { document, observedAt } = await pollBoard(
-          feed,
-          code,
-          routeIds.map(codeOf.code),
-          options,
-        );
+        const { document, observedAt } = await pollBoard(feed, code, routeIds, options);
         const root = record(document.stop);
         if (root.error !== undefined || text(root.id) !== code)
           throw new Error("Invalid BusTime stop board");
@@ -275,19 +255,21 @@ export function createBusTimeRealtimeSource(
               ? 0
               : feed.format === "json"
                 ? Math.min(budget, Math.ceil(allowed.size / (feed.routesPerRequest ?? 1)))
-                : Math.min(budget, 1);
+                : feed.format === "html"
+                  ? 0
+                  : Math.min(budget, 1);
           const results = await Promise.allSettled([
-            noPositions
-              ? // The text pages and some proxies give no positions.
-                Promise.resolve({ vehicles: [], partial: false })
-              : feed.format === "json"
-                ? fetchBusTimeJsonVehicles(
-                    feed,
-                    options,
-                    topology.routes,
-                    [...allowed],
-                    vehicleRequests,
-                  )
+            feed.format === "json"
+              ? fetchBusTimeJsonVehicles(
+                  feed,
+                  options,
+                  topology.routes,
+                  [...allowed],
+                  vehicleRequests,
+                )
+              : feed.format === "html"
+                ? // The text pages give no positions.
+                  Promise.resolve({ vehicles: [], partial: false })
                 : budget > 0
                   ? vehicles(feed, options, topology.routes, allowed)
                   : Promise.reject(new Error("BusTime vehicle budget exhausted")),

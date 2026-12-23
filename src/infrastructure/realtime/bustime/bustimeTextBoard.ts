@@ -1,6 +1,8 @@
 import { stripHtml } from "../stripHtml";
 
 const MAX_CLOCK_GAP_MINUTES = 5;
+/** Longer waits than any bus is tracked for. */
+const TRACKED_MINUTES = 90;
 
 /** Minutes between the page's own clock and the read, whichever side of midnight they fall. */
 function clockGap(clock: string | undefined, at: number, timeZone: string): number {
@@ -23,7 +25,7 @@ const text = (html: string) => stripHtml(html).replace(/\s+/gu, " ").trim();
 
 /**
  * One line of the board, as the XML board's `pre`. A line that doesn't read has no live flag. The
- * day's last bus says so instead of `SCH`, or after its number once it is tracked.
+ * day's last bus is marked as that instead of as live or scheduled, so only a far one is scheduled.
  */
 function departure(html: string) {
   // The route is in `strong` and the destination after it, up to the countdown's own `strong`.
@@ -39,8 +41,10 @@ function departure(html: string) {
     note = "",
   } = /^(?:(?<hours>\d+) H ?)?(?:(?<minutes>\d+) MINS?)?(?<note>.*)$/u.exec(line)?.groups ?? {};
   const wait = hours || minutes ? Number(hours ?? 0) * 60 + Number(minutes ?? 0) : undefined;
-  const vehicle = /\(Vehicle ([^\s)]+)[^)]*\)/u.exec(note)?.[1];
-  const isScheduled = /\bSCH\b|\(Last vehicle for route\)/iu.test(note);
+  const vehicle = /\(Vehicle ([^)]+)\)/u.exec(note)?.[1];
+  const isScheduled =
+    /\bSCH\b/u.test(note) ||
+    (/\(Last vehicle for route\)/iu.test(note) && (wait ?? 0) > TRACKED_MINUTES);
   return {
     rn: route.replace(/^#/u, ""),
     fd: destination.replace(/^To /u, ""),

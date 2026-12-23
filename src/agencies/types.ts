@@ -1695,6 +1695,15 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     /** Zone of the page's own clock, which shows that its countdowns are current. */
     timeZone: TimeZoneSchema,
   }),
+  /** The text pages at `/bustime/wireless/html`, for a tenant that serves riders neither feed. */
+  Schema.Struct({
+    ...realtimeFeedCommonFields,
+    ...unsupportedAcceptField,
+    kind: Schema.Literal("bustime"),
+    format: Schema.Literal("html"),
+    /** Zone of the page's own clock, which shows that its countdowns are current. */
+    timeZone: TimeZoneSchema,
+  }),
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...unsupportedAcceptField,

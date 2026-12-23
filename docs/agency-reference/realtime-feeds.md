@@ -19,7 +19,7 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 | `transloc`             | Ride Systems JSON tracking; see [TransLoc](#transloc-ride-systems)                                                     |
 | `etaspot`              | ETA SPOT rider service, for tenants without its GTFS-Realtime export; see [ETA SPOT](#eta-spot-rider-service)          |
 | `opentripplanner`      | OpenTripPlanner GraphQL stop departures; see [OpenTripPlanner](#opentripplanner)                                       |
-| `bustime`              | Clever Devices XML or JSON tracking; see [BusTime](#clever-devices-bustime)                                            |
+| `bustime`              | Clever Devices XML, JSON or text-page tracking; see [BusTime](#clever-devices-bustime)                                 |
 | `connexionz`           | Trapeze Connexionz stop countdowns and route positions; see [Connexionz](#connexionz)                                  |
 | `connexionz_boards`    | Connexionz stop countdowns beside GTFS-RT; see [boards beside GTFS-RT](#connexionz-boards-beside-gtfs-rt)              |
 | `infoweb`              | TripSpark (Trapeze) InfoWeb stop boards; see [InfoWeb planners](#tripspark-infoweb-planners)                           |
@@ -1037,19 +1037,15 @@ observation, then expires. Vehicle positions use the document observation time b
 public format has no GPS fix timestamp. Native block IDs are not GTFS trip IDs;
 Core uses synthetic vehicle/route identities and topology-based directions.
 
-A tracker may code a route differently from its timetable, such as `SY54` for short name `Sy 54`.
-Declare `routeCodes: "compact"` there, which compares the route ID in capitals without spaces, and
-set `staticTopology.routeIdField` to `short_name`. Two routes with one code fail the read.
-
 ### BusTime text pages
 
 Declare `format: "html"`, the public `/bustime/wireless/html` base URL and `timeZone` for a tenant
 that serves neither feed to riders. Core reads `eta.jsp` for selected stops only, by the same public
 stop codes. A departure with a vehicle number is live, and one marked `SCH` is left to the
-timetable. The day's last bus says `(Last vehicle for route)` instead of `SCH`, or after its number
-once it is tracked, as in `(Vehicle 151 - Last vehicle for route)`. The page must name the stop that
-was asked for, and its clock must be within five minutes of the read, so a stuck page fails instead
-of showing old countdowns.
+timetable. The day's last bus carries `(Last vehicle for route)` instead of either mark. It is left
+to the timetable too, but within 90 minutes it also marks the read partial, as it may be live. The
+page must name the stop that was asked for, and its clock must be within five minutes of the read,
+so a stuck page fails instead of showing old countdowns.
 
 The page prints route labels, so set `staticTopology.routeIdField` to `short_name`. It gives a
 destination but no direction, trip or vehicle position. Riders see the destination it prints.

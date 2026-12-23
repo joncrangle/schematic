@@ -23,7 +23,7 @@ export interface BusTimeOptions extends PollOptions {
 export async function pollBusTime<T>(
   feed: Extract<RealtimeFeedConfig, { kind: "bustime" | "route_stop_etas" }>,
   url: string,
-  options: PollOptions,
+  options: BusTimeOptions,
   decode: (bytes: Uint8Array, observedAt: number) => T,
 ): Promise<{ document: T; observedAt: number }> {
   const now = options.now ?? Date.now;
