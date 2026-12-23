@@ -11,9 +11,7 @@
                 "direction": {
                   "name": "Outbound"
                 },
-                "serviceInterruptionKeys": [
-                  "A"
-                ],
+                "serviceInterruptionKeys": ["A"],
                 "upcomingServiceInterruptionKeys": []
               }
             ]
@@ -38,9 +36,7 @@
           "title": "Route 7 stop closure",
           "friendlyUrl": "stop-closure",
           "publishDateUtc": "2027-01-10T12:00:00Z",
-          "routes": [
-            "7"
-          ],
+          "routes": ["7"],
           "affectsAllRoutes": false
         }
       ],
@@ -54,12 +50,8 @@
           "description": "The following bus stops will be closed:\nOak (ID: P0042)",
           "start_time": "2027-01-10T12:00:00Z",
           "expires_at": "2027-01-12T12:00:00Z",
-          "routes": [
-            "7"
-          ],
-          "stops": [
-            "Stop P0042"
-          ],
+          "routes": ["7"],
+          "stops": ["Stop P0042"],
           "targets": [
             {
               "routeId": "7",
@@ -76,9 +68,7 @@
           "title": "Route 7 stop closure",
           "description": "Stop #1042 is closed. Catch bus at stop #1043.",
           "publishDateUtc": "2027-01-10T12:00:00Z",
-          "routes": [
-            "7"
-          ],
+          "routes": ["7"],
           "affectsAllRoutes": false,
           "targets": [
             {
@@ -87,9 +77,7 @@
               "stopCode": "1042"
             }
           ],
-          "stops": [
-            "Stop 1042"
-          ],
+          "stops": ["Stop 1042"],
           "stopScoped": true,
           "effect": "NO_SERVICE"
         }
@@ -106,9 +94,7 @@
                 "direction": {
                   "name": "Outbound"
                 },
-                "serviceInterruptionKeys": [
-                  "A"
-                ],
+                "serviceInterruptionKeys": ["A"],
                 "upcomingServiceInterruptionKeys": []
               }
             ]
@@ -133,9 +119,7 @@
           "title": "Route 7 stop closure",
           "friendlyUrl": "stop-closure",
           "publishDateUtc": "2027-01-10T12:00:00Z",
-          "routes": [
-            "7"
-          ],
+          "routes": ["7"],
           "affectsAllRoutes": false
         }
       ],
@@ -155,9 +139,7 @@
                 "direction": {
                   "name": "Outbound"
                 },
-                "serviceInterruptionKeys": [
-                  "A"
-                ],
+                "serviceInterruptionKeys": ["A"],
                 "upcomingServiceInterruptionKeys": []
               }
             ]
@@ -181,9 +163,7 @@
                 "direction": {
                   "name": "Outbound"
                 },
-                "serviceInterruptionKeys": [
-                  "A"
-                ],
+                "serviceInterruptionKeys": ["A"],
                 "upcomingServiceInterruptionKeys": []
               }
             ]
@@ -211,12 +191,8 @@
           "description": "Les arrêts d’autobus suivants seront hors service pendant la durée de l’interruption:\nOak (ID: P0042)",
           "start_time": "2027-01-10T12:00:00Z",
           "expires_at": "2027-01-12T12:00:00Z",
-          "routes": [
-            "7"
-          ],
-          "stops": [
-            "Stop P0042"
-          ],
+          "routes": ["7"],
+          "stops": ["Stop P0042"],
           "targets": [
             {
               "routeId": "7",
@@ -241,9 +217,7 @@
                 "direction": {
                   "name": "Outbound"
                 },
-                "serviceInterruptionKeys": [
-                  "A"
-                ],
+                "serviceInterruptionKeys": ["A"],
                 "upcomingServiceInterruptionKeys": []
               }
             ]
@@ -271,9 +245,7 @@
           "description": "Use the diversion.",
           "start_time": "2027-01-10T12:00:00Z",
           "expires_at": "2027-01-12T12:00:00Z",
-          "routes": [
-            "7"
-          ],
+          "routes": ["7"],
           "targets": [
             {
               "routeId": "7",
@@ -297,9 +269,7 @@
           "title": "Fermeture des arrêts",
           "friendlyUrl": "stop-closure",
           "publishDateUtc": "2027-01-10T12:00:00Z",
-          "routes": [
-            "7"
-          ],
+          "routes": ["7"],
           "affectsAllRoutes": false
         }
       ],
@@ -312,9 +282,7 @@
           "title": "Fermeture des arrêts",
           "description": "Arrêt #1042 fermé. Utilisez l’arrêt #1043.",
           "publishDateUtc": "2027-01-10T12:00:00Z",
-          "routes": [
-            "7"
-          ],
+          "routes": ["7"],
           "affectsAllRoutes": false,
           "targets": [
             {
@@ -323,9 +291,89 @@
               "stopCode": "1042"
             }
           ],
-          "stops": [
-            "Stop 1042"
+          "stops": ["Stop 1042"],
+          "stopScoped": true,
+          "effect": "NO_SERVICE"
+        }
+      ]
+    },
+    {
+      "name": "reads a board with no upcoming interruption list",
+      "base": {
+        "routes": [
+          {
+            "shortName": "7",
+            "directionList": [
+              {
+                "direction": {
+                  "name": "Outbound"
+                },
+                "serviceInterruptionKeys": ["A"],
+                "upcomingServiceInterruptionKeys": []
+              }
+            ]
+          }
+        ],
+        "serviceInterruptions": [
+          {
+            "key": "A",
+            "name": "Road works",
+            "description": "<div>The following bus stops will be closed:<ul><li>Oak (ID: P0042)</li></ul></div>",
+            "startDateUtc": "2027-01-10T12:00:00Z",
+            "endDateUtc": "2027-01-12T12:00:00Z",
+            "dailyStartTime": "00:00:00",
+            "dailyEndTime": "23:59:59"
+          }
+        ]
+      },
+      "news": [
+        {
+          "newsId": 8,
+          "title": "Route 7 stop closure",
+          "friendlyUrl": "stop-closure",
+          "publishDateUtc": "2027-01-10T12:00:00Z",
+          "routes": ["7"],
+          "affectsAllRoutes": false
+        }
+      ],
+      "details": {
+        "8": "<div class=\"form-title\">Route 7 stop closure</div><div class=\"note-editable\"><p>Stop #1042 is closed. Catch bus at stop #1043.</p></div>"
+      },
+      "expected": [
+        {
+          "id": "interruption:A",
+          "title": "Road works",
+          "description": "The following bus stops will be closed:\nOak (ID: P0042)",
+          "start_time": "2027-01-10T12:00:00Z",
+          "expires_at": "2027-01-12T12:00:00Z",
+          "routes": ["7"],
+          "stops": ["Stop P0042"],
+          "targets": [
+            {
+              "routeId": "7",
+              "directionText": "Outbound",
+              "stopId": "Stop P0042",
+              "stopCode": "P0042"
+            }
           ],
+          "stopScoped": true,
+          "effect": "NO_SERVICE"
+        },
+        {
+          "id": "news:8",
+          "title": "Route 7 stop closure",
+          "description": "Stop #1042 is closed. Catch bus at stop #1043.",
+          "publishDateUtc": "2027-01-10T12:00:00Z",
+          "routes": ["7"],
+          "affectsAllRoutes": false,
+          "targets": [
+            {
+              "routeId": "7",
+              "stopId": "Stop 1042",
+              "stopCode": "1042"
+            }
+          ],
+          "stops": ["Stop 1042"],
           "stopScoped": true,
           "effect": "NO_SERVICE"
         }

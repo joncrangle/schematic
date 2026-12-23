@@ -79,7 +79,11 @@ export function decodeTripSparkAdvisories(
   const base = record(baseInput),
     routes = rows(base.routes).map(record),
     current = rows(base.serviceInterruptions),
-    upcoming = rows(base.upcomingServiceInterruptions),
+    // Some sites send no upcoming list at all; their current list is still required.
+    upcoming =
+      base.upcomingServiceInterruptions === undefined
+        ? []
+        : rows(base.upcomingServiceInterruptions),
     interruptions = [...current, ...upcoming].map(record);
   const selectors = new Map<string, { routeId: string; directionText?: string }[]>();
   for (const route of routes) {
