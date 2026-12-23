@@ -1640,6 +1640,13 @@ These run after decoding, for direct and daemon sources alike:
   holidays:". "Print Page" above it, and a line giving whom to contact about holiday schedules
   below it, are passed over.
 
+  "NO BUS SERVICE – Customer Service Center Closed" over rows such as "Memorial Day (Last Monday in
+  May)" is such a list too. A bracket that names another month leaves it unread.
+
+  "In observance of the Christmas and New Year's Day holidays, there will be no service on" a list of
+  dates is read by the dates when they are the holidays it names, even beside a mistyped weekday. A
+  Spanish copy of the same holidays and dates, in the text or after a "/" in the title, adds nothing.
+
   Rows such as "Good Friday | March 26, 2027" under "FT runs regular hours Monday through Friday,
   except on the following holidays." close each date, when the line names the agency exactly.
   Only the table is read, so the rest of a schedules page puts no day in doubt. A row with a

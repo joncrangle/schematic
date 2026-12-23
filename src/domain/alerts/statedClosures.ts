@@ -33,6 +33,8 @@ import {
   holidayDate,
   isBesideService,
   isEarlyDay,
+  isHolidayLine,
+  isOffices,
   isHolidaysOwn,
   isLastTrips,
   isOperatingDetail,
@@ -40,14 +42,20 @@ import {
   listedHolidays,
   lossExcept,
   mayBeObserved,
+  mayStopService,
   namesDay,
+  numericDays,
+  officeSharer,
   onDay,
   operatingDaysAgency,
+  partDaySubject,
+  serviceWithOffices,
   spanishClosedDay,
   splitClosedDays,
   splitListedLoss,
   standingList,
   suspendedDays,
+  allServiceSuspended,
   withDatedWeekdays,
   withLinksApart,
   withPlainDays,
@@ -57,6 +65,9 @@ import {
   withoutDayLabels,
   withoutJoinedDays,
   withoutSpanishCopy,
+  withoutSpanishTitle,
+  withClosedDaysCarried,
+  withObservedDays,
   withoutWasteLines,
 } from "./closureWording";
 import { GatedPattern } from "./gatedPattern";
@@ -78,6 +89,7 @@ function compile() {
   const statedDay = String.raw`(?:${FIXED_HOLIDAY}|(?:${WEEKDAY}, )?${calendarDay})(?: \((?:${WEEKDAY}, )?${calendarDay}\))?`;
   const hours = String.raw`\d{1,2}(?::\d{2})? ?[ap]\.?m\.?`;
   const period = String.raw`${MONTH} \d{1,2} ?[-\u2013\u2014] ?(?:${MONTH} )?\d{1,2}, \d{4}`;
+  const namedDay = String.raw`(?:${statedDay}|${FIXED_HOLIDAY}, (?:${calendarDay}|\d{1,2}/\d{1,2}))`;
   const clock = String.raw`(?:about )?\d{1,2}(?::[\do]{2})? ?[ap](?:m|\.m\.?)`;
   return {
     /** A day with no service, joined to the sentence before it. */
@@ -86,6 +98,18 @@ function compile() {
     shortHours: new GatedPattern(
       /^(?:reduced|limited|modified) /iu,
       String.raw`^(?<head>(?:reduced|limited|modified) (?:hours(?: of service)?|service|schedule) on ${statedDay}),(?: and)? (?<loss>no service on ${statedDay})$`,
+      "iu",
+    ),
+    /** A day without service between the evening it stops and the day it is back. */
+    stopBetween: new GatedPattern(
+      / service at .*, there will be no /iu,
+      String.raw`^(?<head>we will (?:be stopping|stop) service at ${clock} on (?:${WEEKDAY},? )?${calendarDay}), there will be no services? (?:running )?on (?<day>(?:${WEEKDAY},? )?${calendarDay})(?: and (?<resume>we will resume service on ${WEEKDAY}(?: at ${clock})?))?$`,
+      "iu",
+    ),
+    /** The whole service closing early on one day, then for all of the next, as one subject does. */
+    earlyThenClosed: new GatedPattern(
+      / clos(?:e|es|ing) .* closed /iu,
+      String.raw`^(?<subject>.+?) (?:will (?:close|be closing)|closes?)(?: early)? at (?<time>${hours}|noon) on (?<eve>${namedDay}),? and (?:will )?be closed (?:all day )?on (?<day>${namedDay})$`,
       "iu",
     ),
     /** A closed day of the agency's own, joined to another sentence. */
@@ -322,6 +346,11 @@ function compile() {
       /^(?<subject>.+) will not (?:(?:be )?(?:operate|run|operating|running)|(?:operate|provide) (?:(?:bus|transit|public) )?service)$/iu,
     everything:
       /^(?:we|(?:the )?buses|(?:all )?(?:bus|transit) services?|all (?:(?:bus|transit) )?(?:routes|services?|buses))$/iu,
+    /** A time that bounds only its own day, as in "no trips after 8 p.m. on December 24". */
+    dayTime: new RegExp(
+      String.raw`\b(?:after|before) (?:about )?(?:\d{1,2}(?::\d{2})? ?[ap](?:\.m\.|m\b)|noon\b)(?= (?:on )?(?:(?:${WEEKDAY}|${MONTH}|${HOLIDAY})\b|\d{1,2}/\d))`,
+      "giu",
+    ),
     /** Links, phone numbers, clock times and greetings, whose words and digits state no day. */
     aside: new RegExp(
       [
@@ -420,6 +449,16 @@ function withoutOwnName(title: string, { name, shortName }: Agency): string {
   return own ? title.slice(plain(own).length + 1) : title;
 }
 
+/** Leaves out the agency's name set before a title by a bar, as in "FT | No service Christmas Day". */
+function withoutOwnLabel(title: string, agency: Agency): string {
+  const named = plain(title);
+  const rest = withoutOwnName(named, agency);
+  return rest !== named && rest.startsWith("| ") ? rest.slice(2) : named;
+}
+
+/** What an agency's name may stand before, as in "no Fictional Transit bus service". */
+const ownBuses = /(?<=\S) (?:bus services?|bus ?$|buses$|services$)/iu;
+
 /** True only for wording that covers everything the agency runs. */
 function isWholeService(core: string | undefined, agency: Agency): boolean {
   if (!core) return false;
@@ -430,12 +469,55 @@ function isWholeService(core: string | undefined, agency: Agency): boolean {
   const what = noService.exec(core)?.groups?.what;
   // "No Ours or Theirs service" stops ours, whatever else it names.
   if (what !== undefined)
-    return anyService.test(what) || what.split(/ or /iu).some((one) => namesAgency(one, agency));
+    return (
+      anyService.test(what) ||
+      what.split(/ or /iu).some((one) => namesAgency(one.replace(ownBuses, ""), agency))
+    );
   const closed = closedAgency.exec(core)?.groups?.subject;
+  const service = closed && serviceWithOffices(closed);
+  if (
+    service &&
+    (everything.test(service) || namesAgency(service.replace(/ (?:bus )?services?$/iu, ""), agency))
+  )
+    return true;
   const named = closed ?? subject.exec(core)?.groups?.subject;
   if (named === undefined) return false;
   const all = compiled!.allOf.exec(named)?.groups?.name;
-  return everything.test(named) || namesAgency(all ?? named, agency);
+  return everything.test(named) || namesAgency(all ?? named.replace(ownBuses, ""), agency);
+}
+
+/** True when only offices close, which the agency shares with its city. */
+function closesSharedOffices(core: string | undefined, agency: Agency): boolean {
+  const closed = core && compiled!.closedAgency.exec(core)?.groups?.subject;
+  const sharer = closed && officeSharer(closed);
+  return !!sharer && !isOwnName(closed, agency) && namesAgency(sharer, agency);
+}
+
+/** True when a sentence closes only offices, whoever's they are, so it says nothing of service. */
+function closesOffices(core: string | undefined, agency: Agency): boolean {
+  const closed = core && compiled!.closedAgency.exec(core)?.groups?.subject;
+  return !!closed && isOffices(withoutOwnName(plain(closed).replace(/^the /iu, ""), agency));
+}
+
+/** The days a sentence closes offices or everything the agency runs, and nothing in between. */
+function wholeClosedDays(
+  sentence: string,
+  publication: Publication,
+  agency: Agency,
+  now: number,
+): readonly number[] {
+  const { conditional, range } = compiled!;
+  if (conditional.test(sentence) || range.test(sentence)) return [];
+  const read = splitClosedDays(sentence, now).map((one) => {
+    const closed = readSentence(one, publication, ["closed"]);
+    if (typeof closed !== "object") return [];
+    const isClosing =
+      closesOffices(closed.core, agency) ||
+      closesSharedOffices(closed.core, agency) ||
+      isWholeService(closed.core, agency);
+    return isClosing ? closed.days : [];
+  });
+  return read.every((days) => days.length > 0) ? read.flat() : [];
 }
 
 /** True when the words name the agency's whole service, and no route, stop, day type or place. */
@@ -526,7 +608,8 @@ function withoutSuspendedDays(text: string, agency: Agency): string {
       if (!/\bsuspend/iu.test(line)) return [line];
       return sentencesOf(line).flatMap((sentence) => {
         const read = suspendedDays(sentence);
-        return read && isAgencyService(read.subject, agency) ? read.sentences : [sentence];
+        if (read && isAgencyService(read.subject, agency)) return read.sentences;
+        return [allServiceSuspended(sentence) ?? sentence];
       });
     })
     .join("\n");
@@ -539,17 +622,19 @@ function holidayClosures(title: string, text: string, agency: Agency, now: numbe
       withoutOwnName(title, agency),
     );
   const country = agency.jurisdiction?.country;
+  const label = agency.alertInterpretation?.closedHolidaysLabel;
   // A title that isn't the list's own first line may say which part of the service it is about.
   const isOwnTitle =
     isTitleRead ||
     isHolidayLabel(title) ||
+    (label !== undefined && key(title.replace(/ ?:$/u, "")) === key(label)) ||
     key(text).startsWith(key(title.replace(/\s*(?:\u2026|\.{3})$/u, ""))) ||
-    /\b(?:(?:the following|these) holidays:|not (?:operate|run) on ?[-\u2013\u2014:])$/iu.test(
+    /\b(?:(?:the following|these) holidays:|not (?:operate|run) on ?[-\u2013\u2014:]|^no (?:(?:bus|transit) )?service [-\u2013\u2014] .+ closed)$/iu.test(
       title,
     );
   const listed =
     (isTitleRead ? closedHolidays(text, now, country) : undefined) ??
-    (isOwnTitle ? listedHolidays(title, text, now, country) : undefined);
+    (isOwnTitle ? listedHolidays(title, text, now, country, label) : undefined);
   return listed && isAgencyService(listed.subject, agency)
     ? listed.sentences.join("\n")
     : undefined;
@@ -740,10 +825,26 @@ function coversEveryLine({ targets }: GenericAlert, { alertInterpretation }: Age
 /** Reads a day with no service apart from the agency's early end that it is joined to. */
 function splitJoinedLoss(sentence: string, agency: Agency): readonly string[] {
   const { joinedLoss, joinedClosure, shortHours, condition, place, earlyEnd } = compiled!;
+  const stop = compiled!.stopBetween.exec(sentence.replace(/[.!]$/u, ""))?.groups;
+  // The evening comes last, so the last trips that follow are read as its hours.
+  if (stop)
+    return [
+      `There will be no service on ${stop.day}.`,
+      ...(stop.resume ? [`${stop.resume}.`] : []),
+      `${stop.head}.`,
+    ];
+  const early = compiled!.earlyThenClosed.exec(sentence.replace(/[.!]$/u, ""))?.groups;
+  if (early && (isOwnName(early.subject!, agency) || isAgencyService(early.subject!, agency)))
+    return [
+      `${early.subject} will end early at ${early.time} on ${early.eve}.`,
+      `${early.subject} will be closed on ${early.day}.`,
+    ];
   const joined = joinedClosure.exec(sentence.replace(/[.!]$/u, ""))?.groups;
   if (
     joined &&
     !condition.test(joined.head!) &&
+    // "City offices and Metro" close as one, so the offices are no sentence of their own.
+    !isOffices(joined.head!) &&
     (/^we$/iu.test(joined.subject!)
       ? !place.test(joined.head!)
       : isOwnName(joined.subject!, agency))
@@ -763,7 +864,9 @@ function mayQualify(sentence: string, day: number): boolean {
   const { pointer, allRoutes, twoEves, schedule } = compiled!;
   const { numericDay, monthRange } = compiled!;
   const date = new Date(day);
-  const whole = plain(sentence.replace(aside, " ").replace(/[.!]$/u, ""))
+  const whole = plain(
+    sentence.replace(compiled!.dayTime, " ").replace(aside, " ").replace(/[.!]$/u, ""),
+  )
     .replace(numericDay, (named) => headedDay(named) ?? named)
     // Days that run together say nothing of one outside them.
     .replace(monthRange, (span, ...match) => {
@@ -888,7 +991,7 @@ function lateRunEnd(text: string, day: number): number {
 /** True for a sentence that names only the agency's own offices, or that opens or files a notice. */
 function saysNothingOfService(sentence: string, agency: Agency): boolean {
   const { ownOffices, announcement, routesCaption } = compiled!;
-  if (isBesideService(sentence) || isSeasonNote(sentence)) return true;
+  if (isBesideService(sentence) || isSeasonNote(sentence) || isHolidayLine(sentence)) return true;
   const bare = plain(sentence).replace(/[.!]$/u, "");
   const owner = ownOffices.exec(bare)?.groups?.owner;
   // "Metro and its offices" also closes what runs, so only the name itself may own them.
@@ -1151,6 +1254,8 @@ function sentenceClosures(
   readonly isOnlyLoss: boolean;
 } {
   const { part } = compiled!;
+  /** Service may stop on a day that doesn't read, so offices closing still count as a closure. */
+  let mayCloseMore = false;
   const readOne = (sentence: string, reference = publication) => {
     const bare = sentence
       .replace(compiled!.dashedHoliday, "$<holiday>, ")
@@ -1165,7 +1270,9 @@ function sentenceClosures(
       (reading.kind === "closed" || reading.kind === "loss") &&
       !compiled!.conditional.test(sentence) &&
       isWholeService(reading.core, agency);
-    return { sentence, reading, isClosure };
+    if (!isClosure || mayCloseMore || !closesSharedOffices(reading.core, agency))
+      return { sentence, reading, isClosure, isSharedOffice: false };
+    return { sentence, reading: "harmless" as const, isClosure: false, isSharedOffice: true };
   };
   /** Gives each day its own sentence, unless one of them doesn't read or they are out of order. */
   const splitDays = (sentence: string): readonly string[] => {
@@ -1179,10 +1286,13 @@ function sentenceClosures(
     return days.length === split.length && isInOrder ? split : [sentence];
   };
   // A title that says more than the text is read as another sentence.
-  const title = plain(
-    withPlainDates(withoutEmoji(alert.title)).replace(
-      / ?\/ ?alerta de servicio\b| (?:&|and) fare-free (?:travel|service|rides)$/iu,
-      "",
+  const title = withoutSpanishTitle(
+    withoutOwnLabel(
+      withPlainDates(withoutEmoji(alert.title)).replace(
+        / ?\/ ?alerta de servicio\b| (?:&|and) fare-free (?:travel|service|rides)$/iu,
+        "",
+      ),
+      agency,
     ),
   );
   const calendar =
@@ -1213,6 +1323,16 @@ function sentenceClosures(
         .join(" ")
         .replace(/\bclos(?:ed|ures?)\b/giu, "holiday"),
     );
+  const named = numericDays(
+    `${title}\n${text}`,
+    agency.jurisdiction?.country,
+    agency.alertInterpretation?.lineIds,
+  );
+  const carried = withClosedDaysCarried(
+    text,
+    (loss) => isWholeService(loss, agency),
+    (sentence) => wholeClosedDays(named(sentence), publication, agency, now),
+  );
   const listed = withoutLastStops(
     withoutDayLists(
       withoutExceptionList(
@@ -1232,7 +1352,7 @@ function sentenceClosures(
                                   withoutGreeting(
                                     calendar ??
                                       withDatedWeekdays(
-                                        withoutSpanishCopy(withoutEmoji(text)),
+                                        withObservedDays(withoutSpanishCopy(withoutEmoji(carried))),
                                         now,
                                         agency.jurisdiction?.country,
                                       ),
@@ -1262,10 +1382,37 @@ function sentenceClosures(
       ),
     ),
   ).replace(compiled!.clockStop, "m");
-  const sentences = sentencesOf(listed)
-    .flatMap((sentence) => splitJoinedLoss(sentence, agency))
-    .flatMap(splitListedLoss)
-    .flatMap(splitDays);
+  const split = (sentence: string) =>
+    splitJoinedLoss(sentence, agency).flatMap(splitListedLoss).flatMap(splitDays);
+  /** Numeric days are spelled out only where that closes a day, as other readers take them bare. */
+  const withNamedDays = (sentence: string): readonly string[] => {
+    const written = split(sentence);
+    const spelled = named(sentence);
+    if (spelled === sentence || written.some((one) => typeof readOne(one).reading === "object"))
+      return written;
+    const read = split(spelled);
+    return read.some((one) => {
+      const { reading, isClosure, isSharedOffice } = readOne(one);
+      return (
+        isClosure ||
+        isSharedOffice ||
+        (typeof reading === "object" && closesOffices(reading.core, agency))
+      );
+    })
+      ? read
+      : written;
+  };
+  const sentencesRead = () => sentencesOf(listed).flatMap(withNamedDays);
+  let sentences = sentencesRead();
+  mayCloseMore = [title, ...sentences].some(
+    (sentence) =>
+      mayStopService(sentence) &&
+      !withNamedDays(sentence).some((one) => {
+        const { reading, isClosure } = readOne(one);
+        return isClosure || reading === "harmless";
+      }),
+  );
+  if (mayCloseMore) sentences = sentencesRead();
   const effective = effectiveDay(sentences, publication);
   const firstRead = sentences.map((sentence) => {
     const now = readOne(sentence);
@@ -1292,13 +1439,15 @@ function sentenceClosures(
   const headings =
     isTitleRead || (isUndeclared && restatesClosure(title, bodyDays, agency))
       ? []
-      : sentencesOf(withPlainDays(title, "")).map((sentence) => reread(readOne(sentence)));
+      : sentencesOf(withPlainDays(title, ""))
+          .flatMap(withNamedDays)
+          .map((sentence) => reread(readOne(sentence)));
   // A shared feed's other operators head their notices with names that don't read.
   if (isUndeclared && headings.some(({ reading }) => reading === undefined))
     return { closures: new Map(), isDoubted: true, isOnlyLoss: false };
   // A heading that names part of the service bounds everything under it.
   if (
-    headings.some(({ isClosure }) => !isClosure) &&
+    headings.some(({ isClosure, isSharedOffice }) => !isClosure && !isSharedOffice) &&
     part.test(title) &&
     !namesAgency(titledDays(title).heading, agency)
   )
@@ -1309,6 +1458,9 @@ function sentenceClosures(
     if (isClosure && typeof reading === "object")
       for (const day of reading.days) if (!closures.has(day)) closures.set(day, plain(sentence));
 
+  // A weekday beside its own numeric date names no other day, but a range is told by its numbers.
+  const withOwnDates = (sentence: string) =>
+    compiled!.range.test(sentence) ? sentence : named(sentence);
   const isAgencyHeading = (sentence: string) => {
     const subject = compiled!.agencyHeading.exec(plain(sentence))?.groups?.subject;
     return subject !== undefined && namesAgency(subject, agency);
@@ -1319,6 +1471,7 @@ function sentenceClosures(
       ({ sentence, reading, isClosure }) =>
         !isClosure &&
         reading !== "harmless" &&
+        !(typeof reading === "object" && closesOffices(reading.core, agency)) &&
         !isAgencyHeading(sentence) &&
         !saysNothingOfService(sentence, agency) &&
         !isSeparateService(sentence, agency),
@@ -1339,7 +1492,7 @@ function sentenceClosures(
           reading.days.includes(day)
         ) &&
         !restatesInSpanish(sentence, day, agency) &&
-        mayQualify(withoutRouteLabels(sentence, agency), day),
+        mayQualify(withoutRouteLabels(withOwnDates(sentence), agency), day),
     );
     if (isDoubted) closures.delete(day);
   }
@@ -1352,9 +1505,16 @@ function sentenceClosures(
           (reading.kind === "spanishLoss" && reading.days.every((day) => closures.has(day))))
       ) &&
       ![...closures.keys()].some((day) => restatesInSpanish(sentence, day, agency)) &&
+      !endsServiceEarly(named(sentence), agency) &&
       compiled!.otherLoss.test(plain(sentence)),
   );
   return { closures, isDoubted: closures.size < stated, isOnlyLoss };
+}
+
+/** True when the agency's service ends early on one named day, which closes no whole one. */
+function endsServiceEarly(sentence: string, agency: Agency): boolean {
+  const subject = partDaySubject(sentence);
+  return subject !== undefined && (!subject || isAgencyService(subject, agency));
 }
 
 /** True for a title that only says nothing runs on days the text itself closes. */
@@ -1459,7 +1619,9 @@ function labelledClosures(
   for (const [index, { month, date, body }] of parts.entries()) {
     const [first, ...rest] = sentencesOf(body);
     const clauses = (first ?? "").replace(/[.!]$/u, "").split(/, (?:and )?|; /u);
-    const losses = clauses.filter((clause) => !officeClause.test(clause));
+    const losses = clauses.filter(
+      (clause) => !officeClause.test(clause) && !closesSharedOffices(clause, agency),
+    );
     const isClosed =
       losses.length > 0 &&
       losses.every((clause) => lossClause.test(clause) || isWholeService(clause, agency)) &&
