@@ -11323,6 +11323,11 @@
     "id": "flixbus-us-neo-transit-neotransithub",
     "endpoints": [
       {
+        "agencyId": "kayak-public-transit",
+        "stationName": "La Grande Transit Hub",
+        "stationId": "la-grande-hub"
+      },
+      {
         "agencyId": "flixbus-us",
         "stationName": "La Grande Bus Station",
         "feedStopIds": [
@@ -11334,7 +11339,17 @@
         "stationName": "NEO Transit Hub",
         "stationId": "transit-hub"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "neo-transit": {
+        "dx": 0,
+        "dy": 36
+      },
+      "kayak-public-transit": {
+        "dx": -80.45,
+        "dy": 0
+      }
+    }
   },
   {
     "id": "flixbus-us-new-castle-area-transit-route422parknride",
@@ -13109,23 +13124,6 @@
           "8746557",
           "8760224"
         ]
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-valley-transit-walla-walla-transitcenter",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Walla Walla Valley Transit Center",
-        "feedStopIds": [
-          "d562b80d-2f32-458e-ab33-f23aa05c80c9"
-        ]
-      },
-      {
-        "agencyId": "valley-transit-walla-walla",
-        "stationName": "Transit Center",
-        "stationId": "transit-center"
       }
     ]
   },
