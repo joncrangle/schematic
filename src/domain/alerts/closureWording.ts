@@ -315,7 +315,7 @@ export function withPlainDays(text: string, title: string): string {
 }
 
 const LEAD_IN =
-  /^(?:attention (?:passengers|riders|customers), |please (?:be advised|note) that )/iu;
+  /^(?:attention (?:passengers|riders|customers), |please (?:be advised|note) that |please note: )/iu;
 const withoutDeskNote = (words: string) =>
   words.replace(/(?<=\bno service) \(customer service closed\)(?=[.!]?$)/iu, "");
 
@@ -643,10 +643,10 @@ export function listedHolidays(
     !notes.every((line) => sentencesOf(line).every(isNote))
   )
     return undefined;
-  const { subject, what } = holidayHeading.exec(lines[at]!)!.groups!;
+  const { subject, what, operator } = holidayHeading.exec(lines[at]!)!.groups!;
   return {
     // Told apart, so an agency that also runs trains isn't closed by its buses.
-    subject: `${subject ?? ""} ${/^bus/iu.test(what!) ? "buses" : "services"}`.trim(),
+    subject: operator ?? `${subject ?? ""} ${/^bus/iu.test(what!) ? "buses" : "services"}`.trim(),
     sentences: days.map((day) => `No service on ${day}.`),
   };
 }
@@ -654,7 +654,7 @@ export function listedHolidays(
 function compileLists() {
   return {
     holidayHeading:
-      /^(?:(?<subject>.{1,60}?) )??(?<what>(?:(?:bus|transit) )?services?) (?:(?:is|are|will be) not (?:provided|available|offered)|will not be (?:provided|available|offered)|(?:(?:is|are|will be) )?closed?)(?: on)?(?: the day of)? (?:the following|these) holidays:$/iu,
+      /^(?:(?<subject>.{1,60}?) )??(?<what>(?:(?:bus|transit) )?services?) (?:(?:is|are|will be) not (?:provided|available|offered)|will not be (?:provided|available|offered)|(?:(?:is|are|will be) )?closed?)(?: on)?(?: the day of)? (?:the following|these) holidays:$|^(?<operator>.{1,60}?) (?:does|do|will) not (?:operate|run) on(?: (?:the following|these) holidays)? ?[-\u2013\u2014:]$/iu,
     /** An opening remark on the days service usually runs, which holidays are the exceptions to. */
     usualHours: new RegExp(
       String.raw`^(?:[\p{L}&' -]{1,60} runs ${WEEKDAY} (?:through|to) ${WEEKDAY}(?: with modified weekend service)?|please refer to the maps and schedules page for the exact hours of service on each route)$`,
@@ -687,7 +687,7 @@ function compileDayList() {
   // A day may give its own holiday before or after its date, and share the month before it.
   const day = (group: (name: string, words: string) => string) =>
     String.raw`(?:${group("before", holiday)}(?:,? | ?\())?(?:${group("weekday", WEEKDAY)},? )?(?:${group("month", MONTH)} ${group("date", String.raw`\d{1,2}`)}(?:st|nd|rd|th)?(?:,? ${group("year", String.raw`\d{4}`)})?|${group("numeric", String.raw`\d{1,2}/\d{1,2}(?:/(?:\d{4}|\d{2}))?`)}|${group("short", String.raw`\d{1,2}`)}(?:st|nd|rd|th)?(?:, ${group("shortYear", String.raw`\d{4}`)})?)(?![\d/])\)?(?: ?\(${group("inBrackets", holiday)}\)|, ${group("after", holiday)})?`;
-  const range = String.raw`(?: ?[-\u2013\u2014] ?| (?:through|thru) )`;
+  const range = String.raw`(?: ?[-\u2013\u2014] ?|,? (?:through|thru) )`;
   const joins = String.raw`(?:${range}|,? (?:and|&) (?:on )?|, )`;
   const plainDay = day((_, words) => words);
   const dayList = String.raw`${plainDay}(?:${joins}${plainDay}){0,7}`;
@@ -699,7 +699,7 @@ function compileDayList() {
       "iu",
     ),
     list: new RegExp(
-      String.raw`^(?:as a reminder, |in observance of (?:the )?(?:${holiday}|holidays?)(?: holiday)?, )?(?<loss>${noService}|[^.;:()\d]{1,80}? (?:closed|will not (?:be )?(?:operate|run|operating|running)))(?: \(no (?<services>[^()]{1,100}) services?\))?(?: on|:)? (?<days>${dayList})(?:,? (?:per the holiday schedule|(?:for|in observance of) the holidays?))?[.!]?$`,
+      String.raw`^(?:as a reminder, |in observance of (?:the )?(?:${holiday}|holidays?)(?: holiday)?, )?(?<loss>${noService}|[^.;:()\d]{1,80}? (?:closed|will not (?:be )?(?:operate|run|operating|running)))(?: \(no (?<services>[^()]{1,100}) services?\))?(?: on|:)?(?: (?<weekly>${WEEKDAY})s (?:and|or))?(?<from> from)? (?<days>${dayList})(?:,? (?:per the holiday schedule|(?:for|in observance of) the holidays?))?[.!]?$`,
       "iu",
     ),
     day: new RegExp(`(?<join>${joins})?${day((name, words) => `(?<${name}>${words})`)}`, "giu"),
@@ -718,9 +718,9 @@ const MAX_CLOSED_RANGE = 16;
  * names, beside their holidays, or as a range. A day that contradicts its holiday, or numbers that
  * don't show which is the month, leave the sentence as it is.
  */
-export function splitClosedDays(sentence: string): readonly string[] {
+export function splitClosedDays(sentence: string, now: number): readonly string[] {
   const { heading, list, day, isRange, everyRoute } = (compiledDayList ??= compileDayList());
-  const { loss, services, days } =
+  const { loss, services, days, weekly, from } =
     list.exec(sentence.replace(heading, "$<loss> on $<days>"))?.groups ?? {};
   // A bracket that names only a side service may be all that closes.
   if (!loss || !days || (services && !everyRoute.test(services))) return [sentence];
@@ -769,6 +769,34 @@ export function splitClosedDays(sentence: string): readonly string[] {
     if (groups.shortYear)
       for (const before of read) if (before.month === month) before.year ??= next.year;
     read.push(next);
+  }
+  const ranges = listed.filter(({ join }) => join && isRange.test(join)).length;
+  // "From" one day alone gives no end.
+  if ((from || weekly) && (ranges !== 1 || listed.length !== 2)) return [sentence];
+  if (weekly) {
+    // A weekday beside a break stays closed on each side of it. Later ones are left unsaid.
+    const [first, last] = [read[0]!, read.at(-1)!];
+    const year = new Date(now).getUTCFullYear();
+    const start = [year - 1, year, year + 1]
+      .map((candidate) => Date.UTC(first.year ?? candidate, first.month - 1, first.date))
+      .reduce((a, b) => (Math.abs(b - now) < Math.abs(a - now) ? b : a));
+    const end = start + (read.length - 1) * DAY;
+    const isStated = last.date === new Date(end).getUTCDate();
+    if (!isStated) return [sentence];
+    const weekday = WEEKDAYS.findIndex((name) => weekly.toLowerCase().startsWith(name));
+    const on = (at: number) => {
+      const day = new Date(at);
+      return {
+        month: day.getUTCMonth() + 1,
+        date: day.getUTCDate(),
+        year: day.getUTCFullYear(),
+        weekday: undefined,
+      };
+    };
+    const before = ((new Date(start).getUTCDay() - weekday + 6) % 7) + 1;
+    const after = ((weekday - new Date(end).getUTCDay() + 6) % 7) + 1;
+    read.unshift(on(start - before * DAY));
+    read.push(on(end + after * DAY));
   }
   return read.map(
     ({ month, date, year, weekday }) =>
