@@ -325,7 +325,11 @@ export function useNearbyQueries(
     if (currentInput.favouriteStationNames.length === 0) {
       return { items: [], errors: [], failed: false };
     }
-    return fanOut("saved-stations", currentContext.stationProviderIds, async (id) => {
+    // The names belong to the selected agency, so no other agency is asked for them.
+    const agencyIds = currentContext.stationProviderIds.filter(
+      (id) => id === currentInput.selectedAgencyId,
+    );
+    return fanOut("saved-stations", agencyIds, async (id) => {
       const data = await fetchSavedStations({
         agencyId: id,
         stationNames: [...currentInput.favouriteStationNames],
