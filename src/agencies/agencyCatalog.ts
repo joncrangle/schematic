@@ -606,6 +606,8 @@ import citiesAreaTransitManifestRaw from "./us/nd/cities-area-transit/manifest.j
 import citiesAreaTransitSchematicRaw from "./us/nd/cities-area-transit/schematic.json";
 import billingsMetManifestRaw from "./us/mt/billings-met/manifest.json";
 import billingsMetSchematicRaw from "./us/mt/billings-met/schematic.json";
+import mountainLineMissoulaManifestRaw from "./us/mt/mountain-line-missoula/manifest.json";
+import mountainLineMissoulaSchematicRaw from "./us/mt/mountain-line-missoula/schematic.json";
 import philomathConnectionManifestRaw from "./us/or/philomath-connection/manifest.json";
 import philomathConnectionSchematicRaw from "./us/or/philomath-connection/schematic.json";
 import lincolnCountyTransitManifestRaw from "./us/or/lincoln-county-transit/manifest.json";
@@ -992,6 +994,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(corvallisTransitManifestRaw, corvallisTransitSchematicRaw),
   lazyDefinition(citiesAreaTransitManifestRaw, citiesAreaTransitSchematicRaw),
   lazyDefinition(billingsMetManifestRaw, billingsMetSchematicRaw),
+  lazyDefinition(mountainLineMissoulaManifestRaw, mountainLineMissoulaSchematicRaw),
   lazyDefinition(rftaManifestRaw, rftaSchematicRaw),
   lazyDefinition(philomathConnectionManifestRaw, philomathConnectionSchematicRaw),
   lazyDefinition(yamhillCountyTransitManifestRaw, yamhillCountyTransitSchematicRaw),
