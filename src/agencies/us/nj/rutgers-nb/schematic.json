@@ -1,0 +1,1145 @@
+{
+  "viewBoxWidth": 1840,
+  "viewBoxHeight": 1200,
+  "lines": [
+    {
+      "id": "A",
+      "name": "A College Avenue–Busch",
+      "color": "#F820FE",
+      "points": [
+        {
+          "x": 623,
+          "y": 603
+        },
+        {
+          "x": 623,
+          "y": 763
+        },
+        {
+          "x": 783,
+          "y": 603
+        },
+        {
+          "x": 883,
+          "y": 603
+        },
+        {
+          "x": 743,
+          "y": 463
+        },
+        {
+          "x": 243,
+          "y": 463
+        },
+        {
+          "x": 243,
+          "y": 343
+        },
+        {
+          "x": 443,
+          "y": 343
+        },
+        {
+          "x": 603,
+          "y": 183
+        },
+        {
+          "x": 603,
+          "y": 303
+        },
+        {
+          "x": 603,
+          "y": 583
+        },
+        {
+          "x": 623,
+          "y": 603
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "B Livingston–Busch",
+      "color": "#F9CE23",
+      "points": [
+        {
+          "x": 1508,
+          "y": 188
+        },
+        {
+          "x": 1508,
+          "y": 328
+        },
+        {
+          "x": 1408,
+          "y": 428
+        },
+        {
+          "x": 328,
+          "y": 428
+        },
+        {
+          "x": 248,
+          "y": 348
+        },
+        {
+          "x": 248,
+          "y": 188
+        },
+        {
+          "x": 608,
+          "y": 188
+        },
+        {
+          "x": 1268,
+          "y": 188
+        },
+        {
+          "x": 1508,
+          "y": 188
+        }
+      ]
+    },
+    {
+      "id": "H",
+      "name": "H College Avenue–Busch",
+      "color": "#0000FF",
+      "points": [
+        {
+          "x": 613,
+          "y": 193
+        },
+        {
+          "x": 253,
+          "y": 193
+        },
+        {
+          "x": 253,
+          "y": 353
+        },
+        {
+          "x": 253,
+          "y": 473
+        },
+        {
+          "x": 253,
+          "y": 533
+        },
+        {
+          "x": 333,
+          "y": 613
+        },
+        {
+          "x": 633,
+          "y": 613
+        },
+        {
+          "x": 633,
+          "y": 773
+        },
+        {
+          "x": 793,
+          "y": 613
+        },
+        {
+          "x": 893,
+          "y": 613
+        },
+        {
+          "x": 613,
+          "y": 333
+        },
+        {
+          "x": 613,
+          "y": 313
+        },
+        {
+          "x": 613,
+          "y": 193
+        }
+      ]
+    },
+    {
+      "id": "LX",
+      "name": "LX College Avenue–Livingston",
+      "color": "#CB99FE",
+      "points": [
+        {
+          "x": 1518,
+          "y": 198
+        },
+        {
+          "x": 1518,
+          "y": 338
+        },
+        {
+          "x": 1518,
+          "y": 498
+        },
+        {
+          "x": 1398,
+          "y": 618
+        },
+        {
+          "x": 898,
+          "y": 618
+        },
+        {
+          "x": 638,
+          "y": 618
+        },
+        {
+          "x": 638,
+          "y": 778
+        },
+        {
+          "x": 798,
+          "y": 618
+        },
+        {
+          "x": 898,
+          "y": 618
+        },
+        {
+          "x": 1278,
+          "y": 238
+        },
+        {
+          "x": 1278,
+          "y": 198
+        },
+        {
+          "x": 1518,
+          "y": 198
+        }
+      ]
+    },
+    {
+      "id": "EE",
+      "name": "EE College Avenue–Cook/Douglass",
+      "color": "#F6851C",
+      "points": [
+        {
+          "x": 643,
+          "y": 623
+        },
+        {
+          "x": 643,
+          "y": 783
+        },
+        {
+          "x": 643,
+          "y": 863
+        },
+        {
+          "x": 703,
+          "y": 923
+        },
+        {
+          "x": 843,
+          "y": 1063
+        },
+        {
+          "x": 1003,
+          "y": 1063
+        },
+        {
+          "x": 1183,
+          "y": 1063
+        },
+        {
+          "x": 1343,
+          "y": 1063
+        },
+        {
+          "x": 1343,
+          "y": 923
+        },
+        {
+          "x": 903,
+          "y": 923
+        },
+        {
+          "x": 703,
+          "y": 923
+        },
+        {
+          "x": 903,
+          "y": 723
+        },
+        {
+          "x": 903,
+          "y": 623
+        },
+        {
+          "x": 643,
+          "y": 623
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "name": "F Cook/Douglass–College Avenue",
+      "color": "#F42717",
+      "points": [
+        {
+          "x": 848,
+          "y": 1068
+        },
+        {
+          "x": 1008,
+          "y": 1068
+        },
+        {
+          "x": 908,
+          "y": 968
+        },
+        {
+          "x": 908,
+          "y": 928
+        },
+        {
+          "x": 908,
+          "y": 628
+        },
+        {
+          "x": 808,
+          "y": 628
+        },
+        {
+          "x": 648,
+          "y": 788
+        },
+        {
+          "x": 648,
+          "y": 868
+        },
+        {
+          "x": 848,
+          "y": 1068
+        }
+      ]
+    },
+    {
+      "id": "REXB",
+      "name": "REXB Cook/Douglass–Busch",
+      "color": "#620833",
+      "points": [
+        {
+          "x": 853,
+          "y": 1073
+        },
+        {
+          "x": 1013,
+          "y": 1073
+        },
+        {
+          "x": 913,
+          "y": 973
+        },
+        {
+          "x": 913,
+          "y": 933
+        },
+        {
+          "x": 913,
+          "y": 733
+        },
+        {
+          "x": 633,
+          "y": 453
+        },
+        {
+          "x": 353,
+          "y": 453
+        },
+        {
+          "x": 273,
+          "y": 373
+        },
+        {
+          "x": 273,
+          "y": 213
+        }
+      ]
+    },
+    {
+      "id": "REXL",
+      "name": "REXL Cook/Douglass–Livingston",
+      "color": "#75B0FD",
+      "points": [
+        {
+          "x": 858,
+          "y": 1078
+        },
+        {
+          "x": 1018,
+          "y": 1078
+        },
+        {
+          "x": 918,
+          "y": 978
+        },
+        {
+          "x": 918,
+          "y": 938
+        },
+        {
+          "x": 1298,
+          "y": 558
+        },
+        {
+          "x": 1298,
+          "y": 218
+        },
+        {
+          "x": 1538,
+          "y": 218
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "college-avenue-student-center",
+      "name": "College Avenue Student Center",
+      "x": 640,
+      "y": 620,
+      "lines": ["A", "H", "LX", "EE"],
+      "label": {
+        "x": 605,
+        "y": 590,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "the-yard",
+      "name": "The Yard",
+      "x": 640,
+      "y": 780,
+      "lines": ["A", "H", "LX", "EE", "F"],
+      "label": {
+        "x": 605,
+        "y": 780,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "student-activities-center",
+      "name": "Student Activities Center",
+      "x": 900,
+      "y": 620,
+      "lines": ["A", "H", "LX", "EE", "F"],
+      "label": {
+        "x": 925,
+        "y": 668,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "socam-apts",
+      "name": "SoCam Apts",
+      "x": 700,
+      "y": 920,
+      "lines": ["EE"],
+      "label": {
+        "x": 665,
+        "y": 920,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "red-oak-lane",
+      "name": "Red Oak Lane",
+      "x": 840,
+      "y": 1060,
+      "lines": ["EE", "F", "REXB", "REXL"],
+      "label": {
+        "x": 840,
+        "y": 1108,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lipman-hall",
+      "name": "Lipman Hall",
+      "x": 1000,
+      "y": 1060,
+      "lines": ["EE", "F", "REXB", "REXL"],
+      "label": {
+        "x": 1000,
+        "y": 1108,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "biel-road",
+      "name": "Biel Road",
+      "x": 1180,
+      "y": 1060,
+      "lines": ["EE"],
+      "label": {
+        "x": 1180,
+        "y": 1108,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "henderson",
+      "name": "Henderson",
+      "x": 1340,
+      "y": 1060,
+      "lines": ["EE"],
+      "label": {
+        "x": 1375,
+        "y": 1068,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gibbons",
+      "name": "Gibbons",
+      "x": 1340,
+      "y": 920,
+      "lines": ["EE"],
+      "label": {
+        "x": 1375,
+        "y": 920,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "college-hall",
+      "name": "College Hall",
+      "x": 900,
+      "y": 920,
+      "lines": ["EE", "F", "REXB", "REXL"],
+      "label": {
+        "x": 865,
+        "y": 892,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "stadium-west-lot",
+      "name": "Stadium West Lot",
+      "x": 260,
+      "y": 480,
+      "lines": ["A", "H"],
+      "label": {
+        "x": 225,
+        "y": 490,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hill-center",
+      "name": "Hill Center",
+      "x": 260,
+      "y": 360,
+      "lines": ["A", "B", "H", "REXB"],
+      "label": {
+        "x": 225,
+        "y": 360,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "allison-road-classrooms",
+      "name": "Allison Road Classrooms",
+      "x": 260,
+      "y": 200,
+      "lines": ["B", "H", "REXB"],
+      "label": {
+        "x": 260,
+        "y": 158,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "science-building",
+      "name": "Science Building",
+      "x": 460,
+      "y": 360,
+      "lines": ["A"],
+      "label": {
+        "x": 490,
+        "y": 390,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "busch-student-center",
+      "name": "Busch Student Center",
+      "x": 620,
+      "y": 200,
+      "lines": ["A", "B", "H"],
+      "label": {
+        "x": 650,
+        "y": 158,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "werblin",
+      "name": "Werblin Recreation Center",
+      "x": 620,
+      "y": 320,
+      "lines": ["A", "H"],
+      "label": {
+        "x": 655,
+        "y": 325,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "livingston-plaza",
+      "name": "Livingston Plaza",
+      "x": 1280,
+      "y": 200,
+      "lines": ["B", "LX", "REXL"],
+      "label": {
+        "x": 1270,
+        "y": 158,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "livingston-student-center",
+      "name": "Livingston Student Center",
+      "x": 1520,
+      "y": 200,
+      "lines": ["B", "LX", "REXL"],
+      "label": {
+        "x": 1530,
+        "y": 158,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "quads",
+      "name": "Quads",
+      "x": 1520,
+      "y": 340,
+      "lines": ["B", "LX"],
+      "label": {
+        "x": 1555,
+        "y": 340,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "A": [
+      "college-avenue-student-center",
+      "the-yard",
+      "student-activities-center",
+      "stadium-west-lot",
+      "hill-center",
+      "science-building",
+      "busch-student-center",
+      "werblin"
+    ],
+    "B": [
+      "livingston-student-center",
+      "quads",
+      "hill-center",
+      "allison-road-classrooms",
+      "busch-student-center",
+      "livingston-plaza"
+    ],
+    "H": [
+      "busch-student-center",
+      "allison-road-classrooms",
+      "hill-center",
+      "stadium-west-lot",
+      "college-avenue-student-center",
+      "the-yard",
+      "student-activities-center",
+      "werblin"
+    ],
+    "LX": [
+      "livingston-student-center",
+      "quads",
+      "college-avenue-student-center",
+      "the-yard",
+      "student-activities-center",
+      "livingston-plaza"
+    ],
+    "EE": [
+      "college-avenue-student-center",
+      "the-yard",
+      "socam-apts",
+      "red-oak-lane",
+      "lipman-hall",
+      "biel-road",
+      "henderson",
+      "gibbons",
+      "college-hall",
+      "student-activities-center"
+    ],
+    "F": ["red-oak-lane", "lipman-hall", "college-hall", "student-activities-center", "the-yard"],
+    "REXB": [
+      "red-oak-lane",
+      "lipman-hall",
+      "college-hall",
+      "hill-center",
+      "allison-road-classrooms"
+    ],
+    "REXL": [
+      "red-oak-lane",
+      "lipman-hall",
+      "college-hall",
+      "livingston-plaza",
+      "livingston-student-center"
+    ]
+  },
+  "stationAliases": {
+    "id:10075": "socam-apts",
+    "id:62662": "socam-apts",
+    "id:10038": "student-activities-center",
+    "id:12913": "student-activities-center",
+    "id:10034": "hill-center",
+    "id:21050": "hill-center"
+  },
+  "badges": [
+    {
+      "line": "A",
+      "num": "A",
+      "x": 450,
+      "y": 510,
+      "color": "#F820FE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "B",
+      "num": "B",
+      "x": 1100,
+      "y": 394,
+      "color": "#F9CE23",
+      "textColor": "#000000"
+    },
+    {
+      "line": "H",
+      "num": "H",
+      "x": 243,
+      "y": 578,
+      "color": "#0000FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "LX",
+      "num": "LX",
+      "x": 1470,
+      "y": 560,
+      "color": "#CB99FE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "EE",
+      "num": "EE",
+      "x": 1430,
+      "y": 990,
+      "color": "#F6851C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "F",
+      "num": "F",
+      "x": 760,
+      "y": 1010,
+      "color": "#F42717",
+      "textColor": "#000000"
+    },
+    {
+      "line": "REXB",
+      "num": "REXB",
+      "x": 750,
+      "y": 540,
+      "color": "#620833",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "REXL",
+      "num": "REXL",
+      "x": 1130,
+      "y": 745,
+      "color": "#75B0FD",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1840,
+      "minY": 80,
+      "maxY": 1140
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -74.4663,
+    "refLonEast": -74.4305,
+    "refXWest": 260,
+    "refXEast": 1520,
+    "refLatNorth": 40.524,
+    "refLatSouth": 40.481,
+    "refYNorth": 200,
+    "refYSouth": 1060
+  },
+  "stationIndex": [
+    {
+      "id": "10039",
+      "schematicId": "allison-road-classrooms",
+      "name": "Allison Road Classrooms",
+      "lat": 40.52356,
+      "lon": -74.465190671,
+      "lines": ["B", "H", "REXB"],
+      "platformIds": ["10039"],
+      "departureRouteIds": [
+        "04aa6cae-352d-4154-890b-633740a0d961",
+        "1c513d0c-c587-4edf-974c-1a808183a5a2",
+        "26436",
+        "2b5fc7b2-1159-4503-9def-02857c82dc1d",
+        "37199",
+        "a4fa7e7a-fc16-4fb3-a5ec-beae20ff9c9a",
+        "efdf2950-f3a4-454b-ac42-40555810df1e"
+      ]
+    },
+    {
+      "id": "10042",
+      "schematicId": "biel-road",
+      "name": "Biel Road",
+      "lat": 40.48,
+      "lon": -74.432522,
+      "lines": ["EE"],
+      "platformIds": ["10042"],
+      "departureRouteIds": [
+        "26435",
+        "26436",
+        "37199",
+        "a4fa7e7a-fc16-4fb3-a5ec-beae20ff9c9a",
+        "c7a34252-1353-4900-ac1d-57142cf25e28",
+        "c8a11841-7cef-41d9-b855-f147a848ed43"
+      ]
+    },
+    {
+      "id": "10052",
+      "schematicId": "busch-student-center",
+      "name": "Busch Student Center",
+      "lat": 40.523795537,
+      "lon": -74.458255043,
+      "lines": ["A", "B", "H"],
+      "platformIds": ["10052"],
+      "departureRouteIds": [
+        "1c513d0c-c587-4edf-974c-1a808183a5a2",
+        "26435",
+        "26436",
+        "37199",
+        "4a25575a-d177-4368-9772-edaf03819a55",
+        "a4fa7e7a-fc16-4fb3-a5ec-beae20ff9c9a",
+        "b021f781-c4bc-42c4-b011-07ceff1c5eb3",
+        "c8a11841-7cef-41d9-b855-f147a848ed43",
+        "efdf2950-f3a4-454b-ac42-40555810df1e"
+      ]
+    },
+    {
+      "id": "10035",
+      "schematicId": "college-avenue-student-center",
+      "name": "College Avenue Student Center",
+      "lat": 40.503664735,
+      "lon": -74.452402128,
+      "lines": ["A", "EE", "H", "LX"],
+      "platformIds": ["10035"],
+      "departureRouteIds": [
+        "1c513d0c-c587-4edf-974c-1a808183a5a2",
+        "26435",
+        "26436",
+        "37199",
+        "4a25575a-d177-4368-9772-edaf03819a55",
+        "a4fa7e7a-fc16-4fb3-a5ec-beae20ff9c9a",
+        "c7a34252-1353-4900-ac1d-57142cf25e28",
+        "c8a11841-7cef-41d9-b855-f147a848ed43",
+        "dfe55715-c70e-4130-bbae-dfbe92fa3493"
+      ]
+    },
+    {
+      "id": "10036",
+      "schematicId": "college-hall",
+      "name": "College Hall",
+      "lat": 40.485509,
+      "lon": -74.437198,
+      "lines": ["EE", "F", "REXB", "REXL"],
+      "platformIds": ["10036"],
+      "departureRouteIds": [
+        "06cfd880-6679-441c-92aa-1ab57f84214c",
+        "26435",
+        "26436",
+        "2b5fc7b2-1159-4503-9def-02857c82dc1d",
+        "37199",
+        "a4fa7e7a-fc16-4fb3-a5ec-beae20ff9c9a",
+        "c7a34252-1353-4900-ac1d-57142cf25e28",
+        "c8a11841-7cef-41d9-b855-f147a848ed43",
+        "cb2fd9cf-c40d-4e1b-ad56-bf6f01ee8532"
+      ]
+    },
+    {
+      "id": "10061",
+      "schematicId": "gibbons",
+      "name": "Gibbons",
+      "lat": 40.48523,
+      "lon": -74.43194,
+      "lines": ["EE"],
+      "platformIds": ["10061"],
+      "departureRouteIds": [
+        "26435",
+        "26436",
+        "37199",
+        "a4fa7e7a-fc16-4fb3-a5ec-beae20ff9c9a",
+        "c7a34252-1353-4900-ac1d-57142cf25e28",
+        "c8a11841-7cef-41d9-b855-f147a848ed43"
+      ]
+    },
+    {
+      "id": "10026",
+      "schematicId": "henderson",
+      "name": "Henderson",
+      "lat": 40.48095,
+      "lon": -74.42872,
+      "lines": ["EE"],
+      "platformIds": ["10026"],
+      "departureRouteIds": [
+        "26435",
+        "26436",
+        "37199",
+        "a4fa7e7a-fc16-4fb3-a5ec-beae20ff9c9a",
+        "c7a34252-1353-4900-ac1d-57142cf25e28",
+        "c8a11841-7cef-41d9-b855-f147a848ed43"
+      ]
+    },
+    {
+      "id": "hill-center",
+      "schematicId": "hill-center",
+      "name": "Hill Center",
+      "lat": 40.521919278,
+      "lon": -74.463297682,
+      "lines": ["A", "B", "H", "REXB"],
+      "platformIds": ["10034", "21050"],
+      "departureRouteIds": [
+        "04aa6cae-352d-4154-890b-633740a0d961",
+        "1c513d0c-c587-4edf-974c-1a808183a5a2",
+        "26435",
+        "26436",
+        "2b5fc7b2-1159-4503-9def-02857c82dc1d",
+        "4a25575a-d177-4368-9772-edaf03819a55",
+        "a4fa7e7a-fc16-4fb3-a5ec-beae20ff9c9a",
+        "b021f781-c4bc-42c4-b011-07ceff1c5eb3",
+        "c8a11841-7cef-41d9-b855-f147a848ed43",
+        "efdf2950-f3a4-454b-ac42-40555810df1e"
+      ]
+    },
+    {
+      "id": "10059",
+      "schematicId": "lipman-hall",
+      "name": "Lipman Hall",
+      "lat": 40.481294,
+      "lon": -74.436266,
+      "lines": ["EE", "F", "REXB", "REXL"],
+      "platformIds": ["10059"],
+      "departureRouteIds": [
+        "06cfd880-6679-441c-92aa-1ab57f84214c",
+        "26435",
+        "26436",
+        "2b5fc7b2-1159-4503-9def-02857c82dc1d",
+        "37199",
+        "a4fa7e7a-fc16-4fb3-a5ec-beae20ff9c9a",
+        "c7a34252-1353-4900-ac1d-57142cf25e28",
+        "c8a11841-7cef-41d9-b855-f147a848ed43",
+        "cb2fd9cf-c40d-4e1b-ad56-bf6f01ee8532"
+      ]
+    },
+    {
+      "id": "10071",
+      "schematicId": "livingston-plaza",
+      "name": "Livingston Plaza",
+      "lat": 40.525106,
+      "lon": -74.438584,
+      "lines": ["B", "LX", "REXL"],
+      "platformIds": ["10071"],
+      "departureRouteIds": [
+        "06cfd880-6679-441c-92aa-1ab57f84214c",
+        "26435",
+        "26436",
+        "37199",
+        "a4fa7e7a-fc16-4fb3-a5ec-beae20ff9c9a",
+        "c8a11841-7cef-41d9-b855-f147a848ed43",
+        "dfe55715-c70e-4130-bbae-dfbe92fa3493",
+        "efdf2950-f3a4-454b-ac42-40555810df1e"
+      ]
+    },
+    {
+      "id": "10029",
+      "schematicId": "livingston-student-center",
+      "name": "Livingston Student Center",
+      "lat": 40.524,
+      "lon": -74.43663,
+      "lines": ["B", "LX", "REXL"],
+      "platformIds": ["10029"],
+      "departureRouteIds": [
+        "06cfd880-6679-441c-92aa-1ab57f84214c",
+        "26435",
+        "26436",
+        "37199",
+        "a4fa7e7a-fc16-4fb3-a5ec-beae20ff9c9a",
+        "b021f781-c4bc-42c4-b011-07ceff1c5eb3",
+        "c8a11841-7cef-41d9-b855-f147a848ed43",
+        "dfe55715-c70e-4130-bbae-dfbe92fa3493",
+        "efdf2950-f3a4-454b-ac42-40555810df1e"
+      ]
+    },
+    {
+      "id": "10065",
+      "schematicId": "quads",
+      "name": "Quads",
+      "lat": 40.519863,
+      "lon": -74.433567,
+      "lines": ["B", "LX"],
+      "platformIds": ["10065"],
+      "departureRouteIds": [
+        "26435",
+        "26436",
+        "37199",
+        "a4fa7e7a-fc16-4fb3-a5ec-beae20ff9c9a",
+        "b021f781-c4bc-42c4-b011-07ceff1c5eb3",
+        "c8a11841-7cef-41d9-b855-f147a848ed43",
+        "dfe55715-c70e-4130-bbae-dfbe92fa3493",
+        "efdf2950-f3a4-454b-ac42-40555810df1e"
+      ]
+    },
+    {
+      "id": "10037",
+      "schematicId": "red-oak-lane",
+      "name": "Red Oak Lane",
+      "lat": 40.48298694,
+      "lon": -74.437534636,
+      "lines": ["EE", "F", "REXB", "REXL"],
+      "platformIds": ["10037"],
+      "departureRouteIds": [
+        "06cfd880-6679-441c-92aa-1ab57f84214c",
+        "26435",
+        "26436",
+        "2b5fc7b2-1159-4503-9def-02857c82dc1d",
+        "37199",
+        "a4fa7e7a-fc16-4fb3-a5ec-beae20ff9c9a",
+        "c7a34252-1353-4900-ac1d-57142cf25e28",
+        "c8a11841-7cef-41d9-b855-f147a848ed43",
+        "cb2fd9cf-c40d-4e1b-ad56-bf6f01ee8532"
+      ]
+    },
+    {
+      "id": "10041",
+      "schematicId": "science-building",
+      "name": "Science Building",
+      "lat": 40.523938,
+      "lon": -74.464221,
+      "lines": ["A"],
+      "platformIds": ["10041"],
+      "departureRouteIds": [
+        "26435",
+        "37199",
+        "4a25575a-d177-4368-9772-edaf03819a55",
+        "b021f781-c4bc-42c4-b011-07ceff1c5eb3",
+        "c8a11841-7cef-41d9-b855-f147a848ed43"
+      ]
+    },
+    {
+      "id": "socam-apts",
+      "schematicId": "socam-apts",
+      "name": "SoCam Apts",
+      "lat": 40.491856,
+      "lon": -74.443093,
+      "lines": ["EE"],
+      "platformIds": ["10075", "62662"],
+      "departureRouteIds": [
+        "26435",
+        "26436",
+        "37199",
+        "a4fa7e7a-fc16-4fb3-a5ec-beae20ff9c9a",
+        "c7a34252-1353-4900-ac1d-57142cf25e28",
+        "c8a11841-7cef-41d9-b855-f147a848ed43"
+      ]
+    },
+    {
+      "id": "10060",
+      "schematicId": "stadium-west-lot",
+      "name": "Stadium West Lot",
+      "lat": 40.514556942,
+      "lon": -74.466148593,
+      "lines": ["A", "H"],
+      "platformIds": ["10060"],
+      "departureRouteIds": [
+        "04aa6cae-352d-4154-890b-633740a0d961",
+        "1c513d0c-c587-4edf-974c-1a808183a5a2",
+        "4a25575a-d177-4368-9772-edaf03819a55",
+        "b021f781-c4bc-42c4-b011-07ceff1c5eb3"
+      ]
+    },
+    {
+      "id": "student-activities-center",
+      "schematicId": "student-activities-center",
+      "name": "Student Activities Center",
+      "lat": 40.503910197,
+      "lon": -74.448819271,
+      "lines": ["A", "EE", "F", "H", "LX"],
+      "platformIds": ["10038", "12913"],
+      "departureRouteIds": [
+        "1c513d0c-c587-4edf-974c-1a808183a5a2",
+        "26435",
+        "26436",
+        "37199",
+        "4a25575a-d177-4368-9772-edaf03819a55",
+        "a4fa7e7a-fc16-4fb3-a5ec-beae20ff9c9a",
+        "c7a34252-1353-4900-ac1d-57142cf25e28",
+        "c8a11841-7cef-41d9-b855-f147a848ed43",
+        "cb2fd9cf-c40d-4e1b-ad56-bf6f01ee8532",
+        "dfe55715-c70e-4130-bbae-dfbe92fa3493"
+      ]
+    },
+    {
+      "id": "27767",
+      "schematicId": "the-yard",
+      "name": "The Yard",
+      "lat": 40.49957,
+      "lon": -74.44824,
+      "lines": ["A", "EE", "F", "H", "LX"],
+      "platformIds": ["27767"],
+      "departureRouteIds": [
+        "1c513d0c-c587-4edf-974c-1a808183a5a2",
+        "26435",
+        "26436",
+        "37199",
+        "4a25575a-d177-4368-9772-edaf03819a55",
+        "4fa901df-3f68-4a01-8b38-5b4181937a94",
+        "a4fa7e7a-fc16-4fb3-a5ec-beae20ff9c9a",
+        "c7a34252-1353-4900-ac1d-57142cf25e28",
+        "c8a11841-7cef-41d9-b855-f147a848ed43",
+        "cb2fd9cf-c40d-4e1b-ad56-bf6f01ee8532",
+        "dfe55715-c70e-4130-bbae-dfbe92fa3493"
+      ]
+    },
+    {
+      "id": "10089",
+      "schematicId": "werblin",
+      "name": "Werblin Recreation Center",
+      "lat": 40.518637,
+      "lon": -74.459854,
+      "lines": ["A", "H"],
+      "platformIds": ["10089"],
+      "departureRouteIds": [
+        "1c513d0c-c587-4edf-974c-1a808183a5a2",
+        "4a25575a-d177-4368-9772-edaf03819a55"
+      ]
+    }
+  ]
+}

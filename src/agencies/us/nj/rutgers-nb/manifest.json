@@ -1,0 +1,214 @@
+{
+  "id": "rutgers-nb",
+  "name": "Rutgers–New Brunswick Campus Buses",
+  "serviceArea": "New Brunswick–Piscataway",
+  "shortName": "Rutgers",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nj"
+  },
+  "bounds": [
+    {
+      "minLat": 40.49857,
+      "maxLat": 40.505249,
+      "minLon": -74.453402,
+      "maxLon": -74.44724
+    },
+    {
+      "minLat": 40.479,
+      "maxLat": 40.494242,
+      "minLon": -74.444093,
+      "maxLon": -74.42772
+    },
+    {
+      "minLat": 40.510126,
+      "maxLat": 40.526106,
+      "minLon": -74.47382,
+      "maxLon": -74.4296
+    },
+    {
+      "minLat": 40.496084,
+      "maxLat": 40.496284,
+      "minLon": -74.44664,
+      "maxLon": -74.44644
+    },
+    {
+      "minLat": 40.546828,
+      "maxLat": 40.548828,
+      "minLon": -74.48168,
+      "maxLon": -74.47968
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Rutgers University Department of Transportation Services, data via TripShot",
+    "url": "https://ipo.rutgers.edu/transportation/buses/nb",
+    "license": "No licence or reuse terms were found for these keyless feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Rutgers GTFS (TripShot)",
+        "url": "https://rutgers.tripshot.com/v1/gtfs.zip",
+        "cacheFileName": "rutgers-nb-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#CC0033",
+    "defaultTextColor": "#FFFFFF",
+    "excludedRouteIds": [
+      "4063",
+      "4088",
+      "4056",
+      "4098",
+      "41231",
+      "0d6b5d0b-73c7-46bf-9a0b-8278554819af"
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://rutgers.tripshot.com/v1/gtfs/realtime/vehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "tripDirectionSource": "static"
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://rutgers.tripshot.com/v1/gtfs/realtime/tripUpdate",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "tripDirectionSource": "static",
+        "scheduleOnlyPredictions": "drop"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "tripshot-rider-notices",
+      "url": "https://rutgers.tripshot.com/u/riderNotices",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://ipo.rutgers.edu/transportation/buses/nb",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".carousel-item > div",
+        "title": ".parking-alert-header",
+        "body": ".parking-alert-body"
+      },
+      "pollIntervalSeconds": 600
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["A", "B", "H", "LX", "EE", "F", "REXB", "REXL"],
+    "routeLineMap": {
+      "4a25575a-d177-4368-9772-edaf03819a55": "A",
+      "efdf2950-f3a4-454b-ac42-40555810df1e": "B",
+      "1c513d0c-c587-4edf-974c-1a808183a5a2": "H",
+      "dfe55715-c70e-4130-bbae-dfbe92fa3493": "LX",
+      "c7a34252-1353-4900-ac1d-57142cf25e28": "EE",
+      "cb2fd9cf-c40d-4e1b-ad56-bf6f01ee8532": "F",
+      "2b5fc7b2-1159-4503-9def-02857c82dc1d": "REXB",
+      "06cfd880-6679-441c-92aa-1ab57f84214c": "REXL"
+    },
+    "rules": [
+      {
+        "priority": 100,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\bno (bus |shuttle )?service\\b",
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\b(cancell?ed|cancellations?)\\b",
+            "\\bnot (be )?(operating|running|in service)\\b",
+            "\\b(will not|won['’]t) (be )?(operat|run|in service)(?![a-z]* (via|on [A-Z]))"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "textIncludes": ["detour"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 30,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(delay\\w*|closed|closing|closures?|relocat\\w*|holiday|winter break|(special|modified|reduced) [a-z ]{0,12}schedule)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 20,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "popularSurfaceRoutes": [
+    "4a25575a-d177-4368-9772-edaf03819a55",
+    "efdf2950-f3a4-454b-ac42-40555810df1e",
+    "1c513d0c-c587-4edf-974c-1a808183a5a2",
+    "dfe55715-c70e-4130-bbae-dfbe92fa3493",
+    "c7a34252-1353-4900-ac1d-57142cf25e28",
+    "cb2fd9cf-c40d-4e1b-ad56-bf6f01ee8532",
+    "2b5fc7b2-1159-4503-9def-02857c82dc1d",
+    "06cfd880-6679-441c-92aa-1ab57f84214c"
+  ],
+  "cityPresets": [
+    {
+      "name": "College Avenue Student Center",
+      "lat": 40.503665,
+      "lon": -74.452402
+    }
+  ]
+}
