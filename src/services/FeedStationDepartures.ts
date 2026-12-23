@@ -138,7 +138,11 @@ export function fetchFeedStationDepartures(
             (feed) =>
               feed.kind === "connexionz" ||
               feed.kind === "connexionz_boards" ||
+              feed.kind === "etaspot" ||
+              feed.kind === "etaspot_boards" ||
               feed.kind === "infoweb" ||
+              feed.kind === "arrival_pages" ||
+              feed.kind === "route_stop_etas" ||
               dropsScheduleOnlyPredictions(feed),
           )
             ? { getScheduledStopTimes: dependencies.getScheduledStopTimes }

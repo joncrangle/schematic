@@ -2,7 +2,8 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import type { VendorOptions } from "../vendorDocument";
 import { parseWallClock } from "../wallClock";
-import { boardRequest, callInfoWeb, localInstant } from "./infowebHttp";
+import { localInstant } from "../boardClock";
+import { boardRequest, callInfoWeb } from "./infowebHttp";
 
 /** Marks every notice so interpretation rules can address this source alone. */
 const CATEGORY = "infoweb-notices";

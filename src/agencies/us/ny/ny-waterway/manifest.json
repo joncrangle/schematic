@@ -258,7 +258,6 @@
       "type": "web",
       "parser": "notice-blocks",
       "url": "https://www.nywaterway.com/AdvisoriesAlerts.aspx",
-      "format": "html",
       "language": "en",
       "coverage": "partial",
       "partialOnFailure": true,

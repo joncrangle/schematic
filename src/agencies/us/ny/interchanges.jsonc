@@ -12890,6 +12890,143 @@
     ]
   },
   {
+    "id": "mta-bus-nice-bellnorthern-6097e7b0e6b0",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "NORTHERN BLVD/BELL BLVD",
+        "feedStopIds": [
+          "500877"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Bell & Northern",
+        "stationId": "bell-northern"
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-nice-bellnorthern-d2c29f2a118e",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "NORTHERN BLVD/BELL BLVD",
+        "feedStopIds": [
+          "500907"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Bell & Northern",
+        "stationId": "bell-northern"
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-nice-marathonnorthern-9b285728785b",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "NORTHERN BLVD/MARATHON PKWY",
+        "feedStopIds": [
+          "500889"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Marathon & Northern",
+        "stationId": "marathon-northern"
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-nice-marathonnorthern-df1dba738f48",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "NORTHERN BLVD/MARATHON PKWY",
+        "feedStopIds": [
+          "500896"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Marathon & Northern",
+        "stationId": "marathon-northern"
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-nice-springfieldhillside-059062609c12",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "SPRINGFIELD BLVD/HILLSIDE AVE",
+        "feedStopIds": [
+          "804228"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Springfield & Hillside",
+        "stationId": "springfield-hillside"
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-nice-springfieldhillside-0d1b0593b0e2",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "HILLSIDE AV/SPRINGFIELD BLVD",
+        "feedStopIds": [
+          "500026"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Springfield & Hillside",
+        "stationId": "springfield-hillside"
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-nice-springfieldmerrick-26632a2d0d42",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "MERRICK BLVD/RIDGEDALE AV",
+        "feedStopIds": [
+          "500587"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Springfield & Merrick",
+        "stationId": "springfield-merrick"
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-nice-springfieldmerrick-8487c6f5d979",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "MERRICK BLVD/SPRINGFIELD BLVD",
+        "feedStopIds": [
+          "500551",
+          "500586"
+        ]
+      },
+      {
+        "agencyId": "nice",
+        "stationName": "Springfield & Merrick",
+        "stationId": "springfield-merrick"
+      }
+    ]
+  },
+  {
     "id": "mta-bus-ny-waterway-brookfieldplace",
     "endpoints": [
       {
@@ -13207,6 +13344,48 @@
         "agencyId": "path",
         "stationName": "World Trade Center",
         "stationId": "world-trade-center"
+      }
+    ]
+  },
+  {
+    "id": "nice-suffolk-county-transit-farmingdalestatecollege",
+    "endpoints": [
+      {
+        "agencyId": "nice",
+        "stationName": "Farmingdale State College",
+        "stationId": "farmingdale-state"
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Farmingdale State College",
+        "stationId": "farmingdale-state"
+      }
+    ],
+    "badgeOffsets": {
+      "nice": {
+        "dx": 49.65,
+        "dy": 0
+      },
+      "suffolk-county-transit": {
+        "dx": 68.9,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "nice-suffolk-county-transit-waltwhitmanshops",
+    "endpoints": [
+      {
+        "agencyId": "nice",
+        "stationName": "Walt Whitman Bus Term",
+        "feedStopIds": [
+          "9101"
+        ]
+      },
+      {
+        "agencyId": "suffolk-county-transit",
+        "stationName": "Walt Whitman Shops",
+        "stationId": "walt-whitman"
       }
     ]
   },

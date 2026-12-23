@@ -111,62 +111,14 @@ const FRENCH_COMPASS: Readonly<Record<string, string>> = {
   ouest: "west",
 };
 
-/** The direction a sign states when it names no place, as in "Outbound" or "Clockwise", else "". */
-export function bareDirection(sign: string): string {
-  const word = BARE_DIRECTION.exec(sign.trim())?.[1]?.toLowerCase();
-  if (!word) return "";
-  return (
-    directionLabelFor(FRENCH_COMPASS[word] ?? word) || `${word[0]!.toUpperCase()}${word.slice(1)}`
-  );
-}
-
-/** "Route 2/4", "Route D" or "RTE 70A": a designator only, so "Route Mall" stays a place. */
-const ROUTE_NUMBER =
-  /^(?:route|rte?)\b\.?\s*(?:\d+[a-z]{0,2}|[a-z])(?:\/(?:\d+[a-z]{0,2}|[a-z]))*(?![\p{L}\p{N}])/iu;
-/** "Avenues to/from Transit Center & Mall" names both ends of the route, so not where this bus is going. */
-const BOTH_ENDS = /\bto\s*\/\s*fro?m\b/iu;
-/** Words for a kind of trip or the days it runs, with the years feeds version them by. */
-const TRIP_WORDS =
-  /(?<![\p{L}\p{N}])(?:route|line|trip|run|service|regular|full|weekdays?|weekends?|daily|(?:mon|tues|wednes|thurs|fri|satur|sun)days?|mwf|morning|afternoon|evening|night|am|pm|(?:in|out)bound|20\d\d)(?![\p{L}\p{N}])/giu;
-
-/**
- * Whether a sign says only which route, day or kind of trip this is, as in "Route 1 Weekday Trip".
- * A bare name or direction is left to the callers, since a route can be named after its terminal.
- */
-export function isTripLabel(sign: string, routeNames: readonly (string | undefined)[]): boolean {
-  const text = sign.replaceAll("_", " ").trim();
-  if (/^(?:in|out)bound$/iu.test(text)) return false;
-  const isOnlyTripWords = (rest: string) => {
-    const left = rest.trim().replace(ROUTE_NUMBER, " ").replace(TRIP_WORDS, " ");
-    return left !== text && !/[\p{L}\p{N}]/u.test(left);
-  };
-  return (
-    BOTH_ENDS.test(text) ||
-    isOnlyTripWords(text) ||
-    routeNames.some((routeName) => {
-      const name = routeName?.replace(/\s+(?:route|line)$/iu, "");
-      if (!name) return false;
-      const at = text.toLowerCase().indexOf(name.toLowerCase());
-      const [before, after] = [text.slice(0, at), text.slice(at + name.length)];
-      const others = `${before} ${after}`.replace(/(?:in|out)bound/giu, " ");
-      // The name must stand alone beside a word for a trip: "Outbound-Fairview" is bound for Fairview.
-      // So is "Route 1 Fairview", on a route named after where it goes.
-      const isNumberThenName = !after.trim() && !before.replace(ROUTE_NUMBER, "").trim();
-      return (
-        at >= 0 &&
-        !(before && isNumberThenName) &&
-        !/[\p{L}\p{N}]$/u.test(before) &&
-        !/^[\p{L}\p{N}]/u.test(after) &&
-        /[\p{L}\p{N}]/u.test(others) &&
-        isOnlyTripWords(others)
-      );
-    })
-  );
-}
+const BARE_ROUTE_NOUN = /^(?:route|line)$/iu;
 
 /** Whether a loop's sign is only "Inbound", its own route, as in "Route_4", or a sign code. */
-export function isUninformativeLoopSign(headsign: string): boolean {
-  return /^(?:(?:in|out)bound|route[ _]\w{1,4}|\d+)$/iu.test(headsign.trim());
+export function isUninformativeLoopSign(headsign: string, routeId?: string): boolean {
+  return (
+    /^(?:(?:in|out)bound|route[ _]\w{1,4}|\d+)$/iu.test(headsign.trim()) ||
+    BARE_ROUTE_NOUN.test(withoutRoutePrefix(headsign, routeId))
+  );
 }
 
 /** Words that make the number before them part of a place's name, as in "8 Mile" or "36 St". */
@@ -237,6 +189,6 @@ export function scheduledHeadsignDestination(
     return undefined;
   if (routeId && text.toLowerCase() === routeId.toLowerCase()) return undefined;
   // What "Orange Route" leaves once the route's own name is taken off it.
-  if (isTripLabel(text, [routeId])) return undefined;
+  if (BARE_ROUTE_NOUN.test(text)) return undefined;
   return destinationName(text);
 }

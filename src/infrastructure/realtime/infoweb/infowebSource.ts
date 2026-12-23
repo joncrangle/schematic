@@ -1,31 +1,22 @@
-import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import type { RealtimeFeedConfig } from "~/agencies/types";
-import type { SourceAgencyScopeLookup } from "~/domain/surface/boarding";
+import type { RealtimeFetchOptions } from "~/domain/surface/realtimeSource";
+import { nearestInstant } from "../boardClock";
 import {
-  RealtimeError,
-  type RealtimeFetchOptions,
-  type RealtimeSource,
-} from "~/domain/surface/realtimeSource";
-import type { ScheduledCall, ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
-import type { ArrivalPrediction } from "~/domain/surface/types";
-import type { VendorOptions } from "../vendorDocument";
+  createStopBoardRealtimeSource,
+  fetchStopBoardArrivals,
+  type BoardEstimate,
+  type BoardNames,
+  type StopBoardOptions,
+  type StopBoardVendor,
+} from "../stopBoards";
 import { readRows } from "../vendorRows";
-import { boardRequest, callInfoWeb, CONCURRENCY, nearestInstant } from "./infowebHttp";
+import { boardRequest, callInfoWeb } from "./infowebHttp";
 
 type Feed = Extract<RealtimeFeedConfig, { kind: "infoweb" }>;
-interface Options extends VendorOptions {
-  readonly agencyId: string;
-  readonly getScheduledStopTimes?: ScheduledStopLookup;
-  readonly getSourceAgencyScope?: SourceAgencyScopeLookup;
-}
 
-/** Each board can cost a fetch plus two edge-cache calls. */
-const MAX_BOARDS_PER_READ = 14;
 /** Far more rows than a stop has live, so a busy one is never cut short. */
 const MAX_ROWS = 100;
-/** Timetables print whole minutes, while planners may keep the seconds. */
-const SAME_CALL_MS = 60_000;
 const CANCELLED = 4;
 
 const identity = Schema.Union([Schema.String, Schema.Number]);
@@ -63,17 +54,6 @@ const Row = Schema.Struct({
   ),
 });
 
-interface Estimate {
-  readonly stopId: string;
-  /** Every static route with the row's short name. */
-  readonly routeIds: readonly string[];
-  readonly tripId: string;
-  readonly scheduled: number;
-  readonly predicted: number;
-  readonly vehicleId?: string;
-  readonly destination?: string;
-}
-
 /** "3 Downtown Tacoma (Pierce Transit)" names the line and operator around the destination. */
 function destinationOf(sign: string | undefined, line: string): string | undefined {
   const text = sign?.replace(/\s*\([^()]*\)\s*$/u, "").trim() ?? "";
@@ -82,14 +62,11 @@ function destinationOf(sign: string | undefined, line: string): string | undefin
 
 async function readBoard(
   feed: Feed,
-  options: Options,
+  options: StopBoardOptions,
   stopId: string,
   plannerId: string,
-  names: {
-    readonly routesByShortName?: ReadonlyMap<string, readonly string[]>;
-    readonly stopsByCode?: ReadonlyMap<string, readonly string[]>;
-  },
-): Promise<{ items: Estimate[]; partial: boolean }> {
+  names: BoardNames,
+): Promise<{ items: BoardEstimate[]; partial: boolean }> {
   const board = await callInfoWeb(
     options,
     feed.url,
@@ -110,7 +87,7 @@ async function readBoard(
     throw new Error("InfoWeb board has no departures list");
   }
   const now = (options.now ?? Date.now)();
-  return readRows(stop.StopTimesOutput, (value): Estimate | undefined => {
+  return readRows(stop.StopTimesOutput, (value): BoardEstimate | undefined => {
     const row = Schema.decodeUnknownSync(Row)(value);
     // A planner that renumbered its stops would answer with another stop's buses.
     if (!names.stopsByCode?.get(String(row.StopPublicId))?.includes(stopId))
@@ -135,139 +112,19 @@ async function readBoard(
   });
 }
 
-/** The published call a row names, by its own trip where the planner uses the feed's trip IDs. */
-function callOf(estimate: Estimate, calls: readonly ScheduledCall[]): ScheduledCall | undefined {
-  const same = calls.filter(
-    (call) =>
-      call.stopId === estimate.stopId &&
-      estimate.routeIds.includes(call.routeId) &&
-      Math.abs(call.time - estimate.scheduled) < SAME_CALL_MS,
-  );
-  return (
-    same.find((call) => call.tripId === estimate.tripId) ??
-    // A trip that ends as another leaves must not hide the one leaving.
-    same.find((call) => call.boardable) ??
-    same[0]
-  );
-}
+const vendor = (feed: Feed, options: StopBoardOptions): StopBoardVendor => ({
+  kind: feed.kind,
+  stopIds: feed.stopIds,
+  readBoard: (stopId, plannerId, names) => readBoard(feed, options, stopId, plannerId, names),
+});
 
-export async function fetchInfoWebArrivals(
+export const fetchInfoWebArrivals = (
   feed: Feed,
-  options: Options & RealtimeFetchOptions,
-): Promise<{ arrivals: ArrivalPrediction[]; partial: boolean }> {
-  const requested = [
-    ...new Set([
-      ...(options.stopIds ?? []),
-      ...[...(options.stopIdsByRoute?.values() ?? [])].flatMap((ids) => [...ids]),
-    ]),
-  ]
-    .flatMap((stopId) => {
-      const plannerId = feed.stopIds ? feed.stopIds[stopId] : stopId;
-      return plannerId === undefined ? [] : [{ stopId, plannerId }];
-    })
-    .sort((a, b) => a.stopId.localeCompare(b.stopId));
-  if (!requested.length) return { arrivals: [], partial: false };
-  const selected = requested.slice(
-    0,
-    Math.max(0, Math.min(MAX_BOARDS_PER_READ, Math.floor(options.maxSubrequests ?? Infinity))),
-  );
-  const lookup = options.getScheduledStopTimes?.callsAt;
-  if (!options.getSourceAgencyScope || !lookup)
-    throw new Error("InfoWeb static identities unavailable");
-  const names = await Effect.runPromise(options.getSourceAgencyScope());
-  const estimates: Estimate[] = [];
-  let partial = selected.length < requested.length,
-    failed = 0,
-    cause: unknown;
-  for (let i = 0; i < selected.length; i += CONCURRENCY) {
-    const results = await Promise.allSettled(
-      selected
-        .slice(i, i + CONCURRENCY)
-        .map(({ stopId, plannerId }) => readBoard(feed, options, stopId, plannerId, names)),
-    );
-    for (const result of results)
-      if (result.status === "fulfilled") {
-        estimates.push(...result.value.items);
-        partial ||= result.value.partial;
-      } else {
-        partial = true;
-        failed++;
-        cause = result.reason;
-      }
-  }
-  if (selected.length && failed === selected.length)
-    throw new Error("InfoWeb departure boards unavailable", { cause });
-  const isWanted = (routeId: string, stopId: string) =>
-    (!options.routeIds?.size || options.routeIds.has(routeId)) &&
-    (options.stopIdsByRoute?.get(routeId)?.has(stopId) ?? true);
-  const wanted = estimates.filter(({ routeIds, stopId }) =>
-    routeIds.some((routeId) => isWanted(routeId, stopId)),
-  );
-  if (!wanted.length) return { arrivals: [], partial };
-  const calls = await Effect.runPromise(
-    lookup(
-      [...new Set(wanted.flatMap(({ routeIds }) => routeIds))],
-      new Set(wanted.map(({ stopId }) => stopId)),
-    ),
-  );
-  const arrivals = wanted.flatMap((estimate): ArrivalPrediction[] => {
-    const call = callOf(estimate, calls);
-    if (call && !call.boardable) return [];
-    const { stopId, routeIds } = estimate;
-    // An unmatched bus on a shared short name goes to a route that serves the stop.
-    const routeId =
-      call?.routeId ??
-      routeIds.find((id) =>
-        calls.some((entry) => entry.boardable && entry.routeId === id && entry.stopId === stopId),
-      ) ??
-      routeIds.find((id) => isWanted(id, stopId))!;
-    if (!isWanted(routeId, stopId)) return [];
-    return [
-      {
-        tripId: call?.tripId ?? `infoweb:${estimate.tripId}`,
-        routeId,
-        stopId,
-        directionId: 0,
-        directionInferred: true,
-        ...(estimate.vehicleId ? { vehicleId: estimate.vehicleId } : {}),
-        stopSequence: call?.stopSequence ?? 0,
-        predictedTime: estimate.predicted,
-        delaySeconds: (estimate.predicted - estimate.scheduled) / 1000,
-        scheduleRelationship: "SCHEDULED",
-        isRealtime: true,
-        // Without a trip to name the destination, the bus's own sign does.
-        ...(call || !estimate.destination ? {} : { headsign: estimate.destination }),
-      },
-    ];
-  });
-  return { arrivals, partial };
-}
+  options: StopBoardOptions & RealtimeFetchOptions,
+) => fetchStopBoardArrivals(vendor(feed, options), options);
 
-/** A planner gives a position only for each bus on a board, so the fleet has none. */
-export function createInfoWebRealtimeSource(
-  options: Options & { readonly feed: Feed },
-): RealtimeSource {
-  return {
-    fetchRealtime: (_topology, filter) =>
-      Effect.tryPromise({
-        try: async () => {
-          const { arrivals, partial } = filter?.vehiclesOnly
-            ? { arrivals: [], partial: false }
-            : await fetchInfoWebArrivals(options.feed, { ...options, ...filter });
-          return {
-            agencyId: options.agencyId,
-            updatedAt: (options.now ?? Date.now)(),
-            vehicles: [],
-            arrivals,
-            partial,
-          };
-        },
-        catch: (cause) =>
-          new RealtimeError({
-            agencyId: options.agencyId,
-            message: "InfoWeb realtime unavailable",
-            cause,
-          }),
-      }),
-  };
-}
+export const createInfoWebRealtimeSource = ({
+  feed,
+  ...options
+}: StopBoardOptions & { readonly feed: Feed }) =>
+  createStopBoardRealtimeSource(vendor(feed, options), options);

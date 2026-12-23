@@ -25,6 +25,8 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 | `connexionz`           | Trapeze Connexionz stop countdowns and route positions; see [Connexionz](#connexionz)                                  |
 | `connexionz_boards`    | Connexionz stop countdowns beside GTFS-RT; see [boards beside GTFS-RT](#connexionz-boards-beside-gtfs-rt)              |
 | `infoweb`              | TripSpark (Trapeze) InfoWeb stop boards; see [InfoWeb planners](#tripspark-infoweb-planners)                           |
+| `arrival_pages`        | One HTML arrivals page per stop; see [arrival pages](#arrival-pages)                                                   |
+| `route_stop_etas`      | One JSON estimate per route and stop; see [route and stop estimates](#route-and-stop-estimates)                        |
 | `swiftly`              | Swiftly JSON city tracking; see [Swiftly](#swiftly)                                                                    |
 | `tsimobile`            | Network-wide JSON train tracking; see [TSI mobile](#tsi-mobile)                                                        |
 | `train_map`            | Encrypted network-wide train map; see [train map](#train-map)                                                          |
@@ -1075,6 +1077,54 @@ vendor's `abbr` to the static route_id. Core then looks up any running route tha
 Some tenants answer `Invalid Token!!` without the key their rider page sends.
 Declare it as `query_param` auth and keep it in a deployment secret.
 
+### ETA SPOT boards beside the export
+
+The export lists only the trip each bus is running now. A bus due at a hub is
+exported as an arrival that ends there, so on 2026-12-23 hubs showed empty boards
+while more than 15 buses ran. Declare `etaspot_boards` beside `vehicle_positions`
+and `trip_updates` to add what the rider boards know. It takes the same fields as
+`etaspot`:
+
+```json
+{
+  "kind": "etaspot_boards",
+  "format": "json",
+  "url": "https://tenant.etaspot.net/service.php",
+  "timeZone": "America/Denver",
+  "routeMap": { "18": "76125" },
+  "routeAbbreviations": { "2": "76125" },
+  "stopIdAliases": "static-id",
+  "pollIntervalSeconds": 30
+}
+```
+
+Keep the export: it can list buses the rider service leaves out. Core applies the
+rules above, and also:
+
+- An exported departure always stands. A board row for the same bus at the same
+  stop, or for the same trip, is dropped.
+- An on-time row for a later run is added only at the stop where that trip starts,
+  within an hour, and only when the static block proves the bus runs it. This finds
+  the next departure when a bus ends one trip and starts the next at another stop.
+- An arrival is dropped when the block proves the bus next leaves from another stop.
+- One bus's outdated estimates are skipped. The read is partial only when every
+  row is outdated.
+
+Other on-time rows for later runs stay off the board, so a stop can list fewer
+departures than the rider page.
+
+On these tenants `extID` in `get_stops` is the static stop_id. Declare
+`stopIdAliases: "static-id"` when it differs from the vendor's own `id`. If the
+static calendar removes days on which buses still run, repeat the trip feed's
+`ignoreCalendarRemovals: true` here.
+
+A read costs one `get_stop_etas` request naming the stops it wants, one
+`get_vehicles`, and `get_stops` once an hour when `stopIdAliases` is declared. Every
+station card asks for the same stops, so they share the first two for one poll
+interval. More than 250 stops are read as the unfiltered board. Reseed the agency
+after declaring the kind, because hub departures need `route_trip_blocks`. Until
+then they show as arrivals without a destination.
+
 ## TripSpark InfoWeb planners
 
 Declare `kind: "infoweb"` for a trip planner whose page posts to `/InfoWeb`, once called Trapeze
@@ -1106,6 +1156,59 @@ ones, map them with `stopIds`. `GetLines` and then `GetLineDirectionDetails`, bo
 shows its timetable only. No fleet positions are published.
 
 For its notices, see [InfoWeb notices](alert-sources.md#infoweb-notices).
+
+## Arrival pages
+
+Declare `kind: "arrival_pages"` for a rider site that serves one HTML page of arrivals per stop, with
+a trip ID and scheduled time in each row's title. `url` is the page and `timeZone` the zone of its
+times. Stops are asked for by their static `stop_id`:
+
+```json
+{
+  "kind": "arrival_pages",
+  "format": "html",
+  "url": "https://bus.example.org/busstop",
+  "timeZone": "America/New_York",
+  "pollIntervalSeconds": 30
+}
+```
+
+A read costs one request per stop, at most 14. A row is live when its icon says "Bus is reporting".
+"Bus is not reporting" marks a timetable time, which is left to the timetable. Live rows join
+published calls as [InfoWeb](#tripspark-infoweb-planners) rows do, and need a current static feed for
+the same reason. Times are whole minutes, so a bus still listed stays due for one more poll interval. A page must name the stop it was asked for, but an unknown stop and a quiet one both
+say "No current prediction", so check that `stop_id`s still match after a static release. No fleet
+positions are published.
+
+## Route and stop estimates
+
+Declare `kind: "route_stop_etas"` for an operator's own service that answers for one route at one stop
+with the next few times and no trip:
+
+```json
+{
+  "kind": "route_stop_etas",
+  "format": "json",
+  "url": "https://bus.example.org/getjsondata.aspx",
+  "timeZone": "America/New_York",
+  "pollIntervalSeconds": 30
+}
+```
+
+Core asks `<url>?getData=getETA&route_id=…&stop_id=…` with static IDs. An entry reads `8 mins|R`,
+`DUE|R` or `8:22 PM|R` when it is live. `S` marks a timetable time, which is left to the timetable.
+
+A read costs one request per route and stop, so only pairs with a published call from 90 minutes ago to
+75 minutes ahead are asked for, nearest first, at most 28. A read that leaves any out is partial. The
+feed therefore needs a current static feed, and a bus over 90 minutes late may be missed. Check the most
+pairs a hub reaches in one read before adding an agency, as each is a fetch.
+
+The service ignores direction and lists buses that end at the stop too. A live time is compared with
+the published calls it could be, from 30 minutes before it to 10 after. When all of them only end there
+it is dropped, but each of those calls explains one bus only. Any further live time is kept, as it may
+be a very late departure. When some do, or they go to different places, the bus names each destination it may have, such as
+`Depot or Mall`. Otherwise it takes the nearest trip. An answer must name the stop it was asked for. No fleet
+positions are published.
 
 ## Clever Devices BusTime
 

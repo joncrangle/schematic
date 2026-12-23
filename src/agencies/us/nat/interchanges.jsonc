@@ -4582,27 +4582,6 @@
     ]
   },
   {
-    "id": "amtrak-grand-valley-transit-grandjunctionamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Grand Junction Amtrak Station",
-        "feedStopIds": [
-          "GJT"
-        ]
-      },
-      {
-        "agencyId": "grand-valley-transit",
-        "stationName": "Pitkin Ave west of 2nd Street",
-        "feedStopIds": [
-          "S178",
-          "S533",
-          "S534"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-grtc-richmondva",
     "endpoints": [
       {
@@ -8816,6 +8795,23 @@
     ]
   },
   {
+    "id": "flixbus-us-omaha-metro-16thjackson",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Omaha, NE",
+        "feedStopIds": [
+          "fc587db1-8a24-4a73-a825-91da7d2e3081"
+        ]
+      },
+      {
+        "agencyId": "omaha-metro",
+        "stationName": "16th & Jackson",
+        "stationId": "16th-jackson"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-palm-tran-port-st-lucie-park-and-ride",
     "endpoints": [
       {
@@ -9344,6 +9340,96 @@
     ]
   },
   {
+    "id": "flixbus-us-scrtd-sun-metro-elpaso",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "El Paso",
+        "stationId": "el-paso"
+      },
+      {
+        "agencyId": "scrtd",
+        "stationName": "Downtown Transfer Center",
+        "stationId": "downtown-el-paso"
+      },
+      {
+        "agencyId": "sun-metro",
+        "stationName": "Downtown Transit Center",
+        "stationId": "downtown-tc",
+        "feedStopIds": [
+          "1318",
+          "3997",
+          "3998",
+          "3999",
+          "4000",
+          "4001",
+          "4002",
+          "4003",
+          "4004",
+          "4007",
+          "4010",
+          "4011",
+          "4012",
+          "4279",
+          "4321"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "sun-metro": {
+        "dx": 0,
+        "dy": 44
+      },
+      "flixbus-us": {
+        "dx": 0,
+        "dy": -28
+      },
+      "scrtd": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "flixbus-us-sf-bay-ferry-soltrans-vallejotransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Vallejo Transit Center",
+        "feedStopIds": [
+          "f1c6978c-caba-4485-a80b-1fdd5d7e9d4a"
+        ]
+      },
+      {
+        "agencyId": "sf-bay-ferry",
+        "stationName": "Vallejo",
+        "stationId": "vallejo"
+      },
+      {
+        "agencyId": "soltrans",
+        "stationName": "Vallejo Transit Center",
+        "stationId": "vallejo-transit-center",
+        "feedStopIds": [
+          "311",
+          "312",
+          "477",
+          "575",
+          "576"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "soltrans": {
+        "dx": 79.3,
+        "dy": -28
+      },
+      "sf-bay-ferry": {
+        "dx": -68.9,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "flixbus-us-shore-transit-umes",
     "endpoints": [
       {
@@ -9850,6 +9936,41 @@
         "stationId": "transportation-center",
         "feedStopIds": [
           "6592187"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-valley-metro-44th-washington",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Phoenix Sky Harbor Airport/44th Street Station",
+        "feedStopIds": [
+          "50707e2e-100c-4b1e-bdee-946217f16d9f"
+        ]
+      },
+      {
+        "agencyId": "valley-metro",
+        "stationName": "44th St & Washington (PHX Sky Train)",
+        "stationId": "44th-washington"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-valley-metro-phoenix",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Phoenix",
+        "stationId": "phoenix"
+      },
+      {
+        "agencyId": "valley-metro",
+        "stationName": "Buckeye Rd & 24th St",
+        "feedStopIds": [
+          "223",
+          "5511"
         ]
       }
     ]
