@@ -424,6 +424,8 @@ import mcatManifestRaw from "./us/fl/mcat/manifest.json";
 import mcatSchematicRaw from "./us/fl/mcat/schematic.json";
 import triRailManifestRaw from "./us/fl/tri-rail/manifest.json";
 import triRailSchematicRaw from "./us/fl/tri-rail/schematic.json";
+import janesvilleTransitManifestRaw from "./us/wi/janesville-transit/manifest.json";
+import janesvilleTransitSchematicRaw from "./us/wi/janesville-transit/schematic.json";
 import beloitTransitManifestRaw from "./us/wi/beloit-transit/manifest.json";
 import beloitTransitSchematicRaw from "./us/wi/beloit-transit/schematic.json";
 import conchoValleyTransitManifestRaw from "./us/tx/concho-valley-transit/manifest.json";
@@ -951,6 +953,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(cambusManifestRaw, cambusSchematicRaw),
   lazyDefinition(cyrideManifestRaw, cyrideSchematicRaw),
   lazyDefinition(beloitTransitManifestRaw, beloitTransitSchematicRaw),
+  lazyDefinition(janesvilleTransitManifestRaw, janesvilleTransitSchematicRaw),
   lazyDefinition(conchoValleyTransitManifestRaw, conchoValleyTransitSchematicRaw),
   lazyDefinition(capmetroManifestRaw, capmetroSchematicRaw),
   lazyDefinition(catsManifestRaw, catsSchematicRaw),

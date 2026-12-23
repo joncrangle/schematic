@@ -4,6 +4,161 @@
 
 [
   {
+    "id": "beloit-transit-janesville-transit-beloittransfercenter",
+    "endpoints": [
+      {
+        "agencyId": "beloit-transit",
+        "stationName": "Beloit Transfer Center",
+        "stationId": "beloit-transfer-center"
+      },
+      {
+        "agencyId": "janesville-transit",
+        "stationName": "Beloit Transfer Center",
+        "stationId": "beloit"
+      }
+    ],
+    "badgeOffsets": {
+      "beloit-transit": {
+        "dx": 0,
+        "dy": 44
+      },
+      "janesville-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "beloit-transit-janesville-transit-blackhawktechnicalcollege",
+    "endpoints": [
+      {
+        "agencyId": "beloit-transit",
+        "stationName": "Blackhawk Technical College",
+        "feedStopIds": [
+          "146461"
+        ]
+      },
+      {
+        "agencyId": "janesville-transit",
+        "stationName": "Blackhawk Technical College",
+        "stationId": "blackhawk"
+      }
+    ]
+  },
+  {
+    "id": "beloit-transit-janesville-transit-downtowntransfercenter",
+    "endpoints": [
+      {
+        "agencyId": "beloit-transit",
+        "stationName": "Downtown Transfer Center",
+        "feedStopIds": [
+          "146472"
+        ]
+      },
+      {
+        "agencyId": "janesville-transit",
+        "stationName": "Downtown Transfer Center",
+        "stationId": "downtown",
+        "feedStopIds": [
+          "187128",
+          "187129",
+          "187184",
+          "187283",
+          "187335",
+          "187371",
+          "187372",
+          "187402",
+          "187410"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "beloit-transit-janesville-transit-riversideandeclipse-301627e11013",
+    "endpoints": [
+      {
+        "agencyId": "beloit-transit",
+        "stationName": "Riverside and Eclipse",
+        "stationId": "eclipse-riverside"
+      },
+      {
+        "agencyId": "janesville-transit",
+        "stationName": "Riverside Dr / Eclipse Blvd",
+        "feedStopIds": [
+          "187314"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "beloit-transit-janesville-transit-riversideandeclipse-427d04ecc4f9",
+    "endpoints": [
+      {
+        "agencyId": "beloit-transit",
+        "stationName": "Riverside and Eclipse",
+        "stationId": "eclipse-riverside"
+      },
+      {
+        "agencyId": "janesville-transit",
+        "stationName": "Riverside Park",
+        "feedStopIds": [
+          "187367"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "beloit-transit-janesville-transit-rockcountyresourcecenter",
+    "endpoints": [
+      {
+        "agencyId": "beloit-transit",
+        "stationName": "Rock County Human Services (Job Center)",
+        "feedStopIds": [
+          "198589"
+        ]
+      },
+      {
+        "agencyId": "janesville-transit",
+        "stationName": "Rock County Resource Center",
+        "stationId": "resource-center"
+      }
+    ]
+  },
+  {
+    "id": "beloit-transit-janesville-transit-wstateoakhill-298b1ddc2394",
+    "endpoints": [
+      {
+        "agencyId": "beloit-transit",
+        "stationName": "W State St & S Oakhill Ave (WI School for the Blind and Visually Impaired)",
+        "feedStopIds": [
+          "198226"
+        ]
+      },
+      {
+        "agencyId": "janesville-transit",
+        "stationName": "W State / Oakhill",
+        "stationId": "school-blind"
+      }
+    ]
+  },
+  {
+    "id": "beloit-transit-janesville-transit-wstateoakhill-c94ccac5a5bf",
+    "endpoints": [
+      {
+        "agencyId": "beloit-transit",
+        "stationName": "W State St & S Oakhill (WI School for the Blind and Visually Impaired)",
+        "feedStopIds": [
+          "198214"
+        ]
+      },
+      {
+        "agencyId": "janesville-transit",
+        "stationName": "W State / Oakhill",
+        "stationId": "school-blind"
+      }
+    ]
+  },
+  {
     "id": "ryde-racine-amtrak-sturtevant",
     "endpoints": [
       {

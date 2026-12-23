@@ -1,6 +1,21 @@
 {
   "hubs": [
     {
+      "id": "beloit-transit-janesville-transit-downtowntransfercenter",
+      "endpoints": [
+        {
+          "agencyId": "beloit-transit",
+          "stationName": "Downtown Transfer Center",
+          "feedStopIds": ["146472"]
+        },
+        {
+          "agencyId": "janesville-transit",
+          "stationName": "Downtown Transfer Center",
+          "stationId": "downtown"
+        }
+      ]
+    },
+    {
       "id": "ryde-racine-amtrak-sturtevant",
       "endpoints": [
         {
