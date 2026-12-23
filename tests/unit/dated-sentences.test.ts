@@ -140,7 +140,7 @@ it("rates each day of a two-day holiday notice on its own at 2026-12-31T05:00:00
 });
 
 it("leaves the notice whole for an agency that has not opted in", () => {
-  expect(read("2026-12-22T17:00:00Z", {}, {})).toEqual([["holiday", "active", "severe"]]);
+  expect(read("2026-12-31T17:00:00Z", {}, {})).toEqual([["holiday", "active", "severe"]]);
 });
 
 describe("a board whose title is the notice's own text", () => {
@@ -545,7 +545,7 @@ describe("a full closure stated in a notice that can't be split", () => {
       ],
       ["a title about one service", { ...listed, title: "Micro Bus Schedule for December 2026" }],
     ])("stays severe with %s", (_name, overrides) => {
-      expect(ratings("2026-12-22T17:00:00Z", overrides)).toEqual(["notice severe"]);
+      expect(ratings("2026-12-25T17:00:00Z", overrides)).toEqual(["notice severe"]);
     });
 
     describe("pointing to a page for details", () => {
@@ -1023,12 +1023,15 @@ describe("pushes for a split notice", () => {
     expect(sent.map((counts) => counts.join("/"))).toEqual(expected);
   });
 
+  /** A window from the feed keeps a notice of later days severe, so its push is sent early. */
+  const inForce = { startsAt: notice.startsAt, endsAt: notice.endsAt };
+
   it("holds the all-clear of a push sent before one sentence's two days were read", async () => {
     const both = { ...notice, description: "No service on December 25 and January 1." };
 
     expect(
       await replay([
-        ["2026-12-22T17:00:00Z", [both], {}],
+        ["2026-12-22T17:00:00Z", [{ ...both, impactPeriods: [inForce] }], {}],
         ["2026-12-23T17:00:00Z", [both]],
         ["2026-12-25T17:00:00Z", [both]],
         ["2026-12-26T17:00:00Z", [both]],
@@ -1068,7 +1071,7 @@ describe("pushes for a split notice", () => {
     const split = { ...config, ...dated };
     expect(
       await replay([
-        ["2026-12-22T17:00:00Z", [alert], config],
+        ["2026-12-22T17:00:00Z", [{ ...alert, impactPeriods: [inForce] }], config],
         ["2026-12-22T18:00:00Z", [alert], split],
         ["2026-12-31T17:00:00Z", [alert], split],
         ["2027-01-01T06:00:00Z", [alert], split],
@@ -1141,12 +1144,12 @@ describe("pushes for a split notice", () => {
     ) => replay(days.map((now) => [now, [alert], { ...config, ...dated }] as const));
 
     it.each<[string, GenericAlert, AlertInterpretationConfig]>([["a rule", closed, severeRule]])(
-      "still pushes each closed day after a push for a notice %s rates severe",
+      "pushes on each closed day alone for a notice %s rates severe",
       async (_name, alert, config) => {
         const sent = await pushes(week, alert, config);
 
-        expect(sent.map(([active]) => active)).toEqual([1, 1, 0, 0, 0, 1, 0, 0]);
-        // The notice stays severe, so nothing reads as clear while it does.
+        expect(sent.map(([active]) => active)).toEqual([0, 1, 0, 0, 0, 1, 0, 0]);
+        // The notice is severe again after the first, so nothing reads as clear while it does.
         expect(sent.map(([, cleared]) => cleared)).toEqual([0, 0, 0, 0, 0, 0, 0, 0]);
       },
     );
@@ -1645,7 +1648,7 @@ describe("an agency that declares no dating", () => {
         title: "Harbor Trolley - 12/24-25, 2026",
         description: "12/24: Regular service\n12/25: No Service",
       },
-      [whole, whole, whole],
+      [[], whole, whole],
     ],
     [
       "a feed period of the closed day alone",
@@ -1654,5 +1657,177 @@ describe("an agency that declares no dating", () => {
     ],
   ])("rates %s", (_name, overrides, expected) => {
     expect(severeOn(overrides)).toEqual(expected);
+  });
+});
+
+describe("a network-wide notice about days still ahead", () => {
+  /** Rates the loss wording severe on every day, as operators' rules and feeds do. */
+  const raised: AlertInterpretationConfig = {
+    rules: [
+      {
+        raisesOnly: true,
+        match: { textPatterns: ["\\b(?:no service|closed|suspended|will not (?:be )?run)"] },
+        result: { kind: "suspension", severity: "severe" },
+      },
+    ],
+  };
+  const posted: GenericAlert = {
+    id: "ahead",
+    title: "Holiday Schedule",
+    effect: "UNKNOWN_EFFECT",
+    startsAt: at("2026-12-15T17:00:00Z"),
+    updatedAt: at("2026-12-15T17:00:00Z"),
+  };
+  const ratedOn = (
+    days: readonly string[],
+    overrides: Partial<GenericAlert>,
+    timezone = "America/New_York",
+  ) =>
+    days.map((day) => {
+      const now = at(day.includes("T") ? day : `${day}T17:00:00Z`);
+      const { alerts } = interpretSnapshot(
+        {
+          header: { version: "2.0", timestamp: now },
+          tripUpdates: [],
+          vehiclePositions: [],
+          alerts: [{ ...posted, ...overrides }],
+        },
+        {
+          agencyId: "fictional",
+          now,
+          interpretation: raised,
+          manifest: {
+            name: "Fictional County Transit",
+            modes: ["bus"],
+            timezone,
+            jurisdiction: { country: "US" },
+            alertInterpretation: raised,
+          } as unknown as AgencyManifest,
+        },
+      );
+      const active = alerts.filter(({ lifecycle }) => lifecycle === "active");
+      expect(active.map(({ id }) => id)).toContain("ahead");
+      return active.some(({ severity, scope }) => severity === "severe" && scope === "network")
+        ? "severe"
+        : active.find(({ id }) => id === "ahead")!.severity;
+    });
+
+  it.each<[string, Partial<GenericAlert>, Record<string, string>]>([
+    [
+      "closed holidays after early ends",
+      {
+        description:
+          "UCAT bus service will end early on Thursday, December 24 (Christmas Eve) and Thursday, December 31 (New Year's Eve). As a reminder, there is no service on Friday, December 25 (Christmas Day) and Friday, January 1, 2027 (New Years Day) per the holiday schedule.",
+      },
+      {
+        "2026-12-23": "degraded",
+        "2026-12-25": "severe",
+        "2026-12-26": "degraded",
+        "2027-01-01": "severe",
+        "2027-01-02": "degraded",
+      },
+    ],
+    [
+      "one route on a day",
+      {
+        title: "INDUSTRIAL ROUTE WILL NOT RUN ON 12.24.2026",
+        description: "OUR INDUSTRIAL ROUTE WILL NOT RUN ON DECEMBER 24TH, 2026.",
+      },
+      { "2026-12-23": "degraded", "2026-12-24": "severe", "2026-12-25": "severe" },
+    ],
+    [
+      "a row for each day of an effect already in force",
+      {
+        description: "Thursday, Dec. 24: Weekend/Holiday schedule / Friday, Dec. 25: No service",
+        effect: "NO_SERVICE",
+      },
+      { "2026-12-23": "degraded", "2026-12-25": "severe", "2026-12-26": "severe" },
+    ],
+    [
+      "routes over a range",
+      { title: "Route 37/48/85 No Service from December 23rd - January 3rd" },
+      {
+        "2026-12-22": "degraded",
+        "2026-12-23": "severe",
+        "2026-12-28": "severe",
+        "2027-01-03": "severe",
+        "2027-01-04": "severe",
+      },
+    ],
+    [
+      "numeric days in a row",
+      {
+        description:
+          "SLC Public Transit will not be running the transit routes or the college routes on 12/24/2026, 12/25/2026 01/01/2027 in observance of the holidays.",
+      },
+      {
+        "2026-12-23": "degraded",
+        "2026-12-24": "severe",
+        "2026-12-25": "severe",
+        "2026-12-26": "severe",
+        "2027-01-01": "severe",
+        "2027-01-02": "severe",
+      },
+    ],
+  ])("rates %s severe only from its day", (_name, overrides, expected) => {
+    const days = Object.keys(expected);
+    expect(ratedOn(days, overrides)).toEqual(Object.values(expected));
+  });
+
+  it("suspends the network on Christmas alone when routes stop early the day before", () => {
+    const description =
+      "BUS SERVICE ROUTES WILL STOP AT 3PM ON THURSDAY DECEMBER 24TH, 2026 AND WE WILL BE CLOSED ON CHRISTMAS DAY.";
+    const [before, christmas, after] = ratedOn(["2026-12-23", "2026-12-25", "2026-12-26"], {
+      description,
+    });
+    expect(before).not.toBe("severe");
+    expect(christmas).toBe("severe");
+    expect(after).not.toBe("severe");
+  });
+
+  it("turns severe at midnight in the agency's own zone", () => {
+    const description = "Our Harbor route will not run on December 25.";
+    expect(
+      ratedOn(["2026-12-25T06:59:00Z", "2026-12-25T07:00:00Z"], { description }, "America/Phoenix"),
+    ).toEqual(["degraded", "severe"]);
+  });
+
+  it.each([
+    ["an undated loss beside it", "Route 5 is suspended. No service on December 28."],
+    ["an undated loss joined to it", "Service is suspended and we will be closed on December 28."],
+    ["a loss until further notice", "No service on December 28 until further notice."],
+    ["a loss from today", "No service today and December 28."],
+    ["a loss from a day on", "No service on December 28 and beyond."],
+    ["a loss until a day", "Service is suspended until December 28."],
+    ["a loss since a passed day", "Service is suspended since December 20 and on December 28."],
+    ["a range around today", "No service December 22 through December 28."],
+    ["a listed day that is today", "No service December 23 and 28."],
+    ["a listed day that has passed", "Our Harbor route will not run on December 21 and 28."],
+    ["every other day", "No service except on December 28."],
+    ["a day tied to something else", "Service is suspended due to the parade on December 28."],
+    ["a mistyped weekday", "There is no service on Friday, December 28."],
+    ["a weekday alone", "No service Monday or on December 28."],
+    ["a holiday without a fixed date", "No service on Thanksgiving and December 28."],
+    ["a condition", "There may be no service on December 28."],
+    [
+      "an early end without a day",
+      "Service will end early. Our Harbor route will not run on December 28.",
+    ],
+    ["weather", "Winter storm: no service on December 28."],
+    ["a strike", "No service on December 28 because of a strike."],
+    ["an emergency", "No service on December 28. Call for emergency trips."],
+  ])("stays severe for %s", (_name, description) => {
+    expect(ratedOn(["2026-12-23"], { title: "Notice", description })).toEqual(["severe"]);
+  });
+
+  it("stays severe for an undated loss that only a translation states", () => {
+    expect(
+      ratedOn(["2026-12-23"], {
+        description: "No service on December 28.",
+        sourceTranslations: [
+          { field: "description", language: "fr", text: "Le service est suspendu." },
+        ],
+      }),
+    ).toEqual(["severe"]);
   });
 });

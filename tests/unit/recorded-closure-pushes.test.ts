@@ -472,8 +472,11 @@ describe("a closed day a partial source states", () => {
           source: { type: "json", url, parser: "generic-alert-feed", coverage: "partial" },
         },
       );
-      // What keeps it from pushing is not how it is rated.
       expect(snapshots[0]!.alerts).toContainEqual(
+        expect.objectContaining({ scope: "network", lifecycle: "active" }),
+      );
+      // What keeps it from pushing is not how it is rated, as one of its days rates severe.
+      expect(snapshots.flatMap(({ alerts }) => alerts)).toContainEqual(
         expect.objectContaining({ severity: "severe", scope: "network", lifecycle: "active" }),
       );
       expect(sent).toEqual([
