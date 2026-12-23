@@ -3994,6 +3994,17 @@
         }
       },
       "tripBuckets": 1
+    },
+    "yolobus": {
+      "sourceHash": "89a01a0501dc747b45da48573220ce9c34d781aa7af58ede4c5a0f40434b15fc",
+      "generation": "9939f8775bac73b0f9dd2ed8b64205a03e5edc7a8e32715b79db674a1c4c1771",
+      "trips": {
+        "0": {
+          "hash": "2f3a6388ece31a6228118ae1b4c56862b90b95e9ffd15f48c7f08cccc6064e6f",
+          "bytes": 22308
+        }
+      },
+      "tripBuckets": 1
     }
   }
 }

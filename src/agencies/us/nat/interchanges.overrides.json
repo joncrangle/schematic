@@ -1113,6 +1113,30 @@
   "exclusions": [
     {
       "left": {
+        "agencyId": "redding-area-bus-authority",
+        "stationId": "sacramento",
+        "stationName": "Sacramento Valley Station"
+      },
+      "right": {
+        "agencyId": "yolobus",
+        "stationId": "downtown-sacramento",
+        "stationName": "Downtown Sacramento"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationId": "sacramento",
+        "stationName": "Sacramento"
+      },
+      "right": {
+        "agencyId": "yolobus",
+        "stationId": "downtown-sacramento",
+        "stationName": "Downtown Sacramento"
+      }
+    },
+    {
+      "left": {
         "agencyId": "flixbus-us",
         "stationId": "minneapolis",
         "stationName": "Minneapolis"
