@@ -1751,6 +1751,15 @@ These run after decoding, for direct and daemon sources alike:
   wording changes so that a day can't be read, the rule stops matching and the
   notice is a suspension again. Exclude any second loss in the rule's pattern.
 
+  An agency without `datedSentencesTimezone` gets this reading of closed days by default, in the
+  manifest's `timezone`. The notice is never split there. When its closed days are certain and
+  inside the feed's period, and it states no other loss, it reads as information on its other days,
+  or as a delay when it also describes reduced or shorter service. Otherwise it keeps its rating.
+  The first closed day keeps the notice's title, so a push already sent that day isn't repeated.
+  A notice under another operator's name closes nothing. A date that `titleDateTimezone` or
+  `noServiceDateTimezone` reads comes first, and a `closedDaysRead` rule replaces the default
+  rating. With `datedSentencesTimezone` set, any matching manifest rule does.
+
 - **`statedClosures`** for full-day closures of the whole agency that the
   operator states, with a definite date or named holiday, on a page production
   can't read. Each entry has a `date` (`YYYY-MM-DD`), the operator's exact
