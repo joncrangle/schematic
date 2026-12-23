@@ -1,0 +1,191 @@
+{
+  "id": "butte-b-line",
+  "name": "Butte Regional Transit",
+  "shortName": "B-Line",
+  "serviceArea": "Butte County, California",
+  "brandColor": "#1F5C3A",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 39.69,
+      "maxLat": 39.8,
+      "minLon": -121.9,
+      "maxLon": -121.775
+    },
+    {
+      "minLat": 39.735,
+      "maxLat": 39.825,
+      "minLon": -121.655,
+      "maxLon": -121.57
+    },
+    {
+      "minLat": 39.455,
+      "maxLat": 39.545,
+      "minLon": -121.6,
+      "maxLon": -121.5
+    },
+    {
+      "minLat": 39.355,
+      "maxLat": 39.43,
+      "minLon": -121.725,
+      "maxLon": -121.675
+    }
+  ],
+  "focus": {
+    "lat": 39.7286,
+    "lon": -121.8408
+  },
+  "cityPresets": [
+    {
+      "name": "Chico Transit Center",
+      "lat": 39.7286,
+      "lon": -121.8408
+    }
+  ],
+  "popularSurfaceRoutes": ["15", "14", "5", "9C", "2", "3", "4", "20"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Butte Regional Transit (B-Line) / BCAG",
+    "url": "https://www.blinetransit.com/",
+    "license": "No explicit terms for reuse of these feeds were found. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "B-Line GTFS",
+        "url": "https://planmyride.blinetransit.com/gtfsrealtime/google_transit.zip",
+        "cacheFileName": "butte-b-line-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F5C3A",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://planmyride.blinetransit.com/gtfsrealtime/GTFS_VehiclePositions.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://planmyride.blinetransit.com/gtfsrealtime/GTFS_TripUpdates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30,
+        "stopSequenceZero": "published"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://planmyride.blinetransit.com/gtfsrealtime/GTFS_ServiceAlerts.pb",
+      "format": "protobuf",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.blinetransit.com/service-alerts",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "noticeBlocks": {
+        "block": ".poc-instance",
+        "body": ".teaser"
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "lineIds": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "7",
+      "9C",
+      "14",
+      "15",
+      "16",
+      "17",
+      "20",
+      "24",
+      "25",
+      "26",
+      "27",
+      "30",
+      "32",
+      "41"
+    ],
+    "rules": [
+      {
+        "priority": 210,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "titleIncludes": ["holiday schedules"],
+          "textPatterns": [
+            "^(?!.*\\bwill not\\b(?! be operating, and all offices))(?!.*\\b(?:suspen\\w*|cancel\\w*|detour\\w*|reduced|limited|no service|until further notice)\\b).*\\bservices will not be operating\\b.*\\bclosed on friday, december 25th\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "titleIncludes": ["service alerts for"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 95,
+        "match": {
+          "titleIncludes": ["delays during roadwork"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 90,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  }
+}

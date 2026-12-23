@@ -1,0 +1,743 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "2",
+      "name": "Mangrove",
+      "color": "#C71585",
+      "points": [
+        {
+          "x": 360,
+          "y": 300
+        },
+        {
+          "x": 360,
+          "y": 90
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "First / East",
+      "color": "#9ACD32",
+      "points": [
+        {
+          "x": 360,
+          "y": 300
+        },
+        {
+          "x": 460,
+          "y": 200
+        },
+        {
+          "x": 430,
+          "y": 170
+        },
+        {
+          "x": 360,
+          "y": 170
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "name": "Esplanade / Lassen",
+      "color": "#1B8A3A",
+      "points": [
+        {
+          "x": 360,
+          "y": 300
+        },
+        {
+          "x": 290,
+          "y": 230
+        },
+        {
+          "x": 290,
+          "y": 160
+        },
+        {
+          "x": 360,
+          "y": 90
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "Esplanade / SR 99",
+      "color": "#FFD700",
+      "points": [
+        {
+          "x": 360,
+          "y": 300
+        },
+        {
+          "x": 260,
+          "y": 300
+        },
+        {
+          "x": 180,
+          "y": 220
+        },
+        {
+          "x": 180,
+          "y": 90
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "E. 8th Street",
+      "color": "#CD5C5C",
+      "points": [
+        {
+          "x": 360,
+          "y": 300
+        },
+        {
+          "x": 540,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Park / Forest / MLK",
+      "color": "#DC143C",
+      "points": [
+        {
+          "x": 360,
+          "y": 300
+        },
+        {
+          "x": 420,
+          "y": 360
+        },
+        {
+          "x": 480,
+          "y": 360
+        },
+        {
+          "x": 540,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "name": "Magalia - Chico",
+      "color": "#4169E1",
+      "points": [
+        {
+          "x": 360,
+          "y": 300
+        },
+        {
+          "x": 540,
+          "y": 300
+        },
+        {
+          "x": 640,
+          "y": 300
+        },
+        {
+          "x": 760,
+          "y": 180
+        },
+        {
+          "x": 860,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "Chico - Oroville",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 360,
+          "y": 300
+        },
+        {
+          "x": 540,
+          "y": 300
+        },
+        {
+          "x": 640,
+          "y": 400
+        },
+        {
+          "x": 640,
+          "y": 540
+        },
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 760,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "name": "Thermalito",
+      "color": "#228B22",
+      "points": [
+        {
+          "x": 760,
+          "y": 600
+        },
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 640,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "name": "Olive Highway",
+      "color": "#9370DB",
+      "points": [
+        {
+          "x": 760,
+          "y": 600
+        },
+        {
+          "x": 960,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "name": "Oroville - Biggs",
+      "color": "#FFA500",
+      "points": [
+        {
+          "x": 760,
+          "y": 600
+        },
+        {
+          "x": 760,
+          "y": 660
+        },
+        {
+          "x": 700,
+          "y": 720
+        },
+        {
+          "x": 440,
+          "y": 720
+        },
+        {
+          "x": 330,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "name": "Gridley - Chico",
+      "color": "#A0561F",
+      "points": [
+        {
+          "x": 360,
+          "y": 300
+        },
+        {
+          "x": 360,
+          "y": 640
+        },
+        {
+          "x": 440,
+          "y": 720
+        },
+        {
+          "x": 330,
+          "y": 720
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Chico Transit Center",
+      "x": 360,
+      "y": 300,
+      "lines": ["2", "4", "15", "16", "5", "14", "41", "20", "32"],
+      "label": {
+        "x": 338,
+        "y": 332,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "north-valley-plaza",
+      "name": "North Valley Plaza",
+      "x": 360,
+      "y": 170,
+      "lines": ["2", "4"],
+      "label": {
+        "x": 372,
+        "y": 152,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ceres-lassen",
+      "name": "Ceres & Lassen",
+      "x": 360,
+      "y": 90,
+      "lines": ["2", "15"],
+      "label": {
+        "x": 360,
+        "y": 62,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "esplanade-99",
+      "name": "Esplanade & Hwy 99",
+      "x": 180,
+      "y": 90,
+      "lines": ["16"],
+      "label": {
+        "x": 180,
+        "y": 62,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pleasant-valley-hs",
+      "name": "Pleasant Valley HS",
+      "x": 460,
+      "y": 200,
+      "lines": ["4"],
+      "label": {
+        "x": 482,
+        "y": 196,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "forest-transfer",
+      "name": "Forest Transfer",
+      "x": 540,
+      "y": 300,
+      "lines": ["5", "14", "41", "20"],
+      "label": {
+        "x": 548,
+        "y": 278,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "paradise",
+      "name": "Paradise Transit Center",
+      "x": 760,
+      "y": 180,
+      "lines": ["41"],
+      "label": {
+        "x": 784,
+        "y": 192,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lakeridge",
+      "name": "Magalia",
+      "x": 860,
+      "y": 80,
+      "lines": ["41"],
+      "label": {
+        "x": 884,
+        "y": 84,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "county-center",
+      "name": "County Center",
+      "x": 640,
+      "y": 540,
+      "lines": ["20", "24"],
+      "label": {
+        "x": 616,
+        "y": 536,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "oroville",
+      "name": "Oroville Transit Center",
+      "x": 760,
+      "y": 600,
+      "lines": ["20", "24", "26", "30"],
+      "label": {
+        "x": 760,
+        "y": 570,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "oroville-hospital",
+      "name": "Oroville Hospital",
+      "x": 860,
+      "y": 600,
+      "lines": ["26"],
+      "label": {
+        "x": 860,
+        "y": 628,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gold-country-casino",
+      "name": "Gold Country Casino",
+      "x": 960,
+      "y": 600,
+      "lines": ["26"],
+      "label": {
+        "x": 960,
+        "y": 570,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "gridley",
+      "name": "Gridley",
+      "x": 440,
+      "y": 720,
+      "lines": ["30", "32"],
+      "label": {
+        "x": 440,
+        "y": 750,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "biggs",
+      "name": "Biggs",
+      "x": 330,
+      "y": 720,
+      "lines": ["30", "32"],
+      "label": {
+        "x": 308,
+        "y": 724,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "2": ["transit-center", "north-valley-plaza", "ceres-lassen"],
+    "4": ["transit-center", "pleasant-valley-hs", "north-valley-plaza"],
+    "15": ["transit-center", "ceres-lassen"],
+    "16": ["transit-center", "esplanade-99"],
+    "5": ["transit-center", "forest-transfer"],
+    "14": ["transit-center", "forest-transfer"],
+    "41": ["transit-center", "forest-transfer", "paradise", "lakeridge"],
+    "20": ["transit-center", "forest-transfer", "county-center", "oroville"],
+    "24": ["oroville", "county-center"],
+    "26": ["oroville", "oroville-hospital", "gold-country-casino"],
+    "30": ["oroville", "gridley", "biggs"],
+    "32": ["transit-center", "gridley", "biggs"]
+  },
+  "stationAliases": {
+    "id:397": "transit-center",
+    "id:398": "transit-center",
+    "id:327": "transit-center",
+    "id:85": "north-valley-plaza",
+    "id:403": "ceres-lassen",
+    "id:453": "ceres-lassen",
+    "id:337": "esplanade-99",
+    "id:243": "pleasant-valley-hs",
+    "id:293": "forest-transfer",
+    "id:296": "forest-transfer",
+    "id:444": "paradise",
+    "id:614": "lakeridge",
+    "id:39": "county-center",
+    "id:52": "oroville",
+    "id:66": "oroville-hospital",
+    "id:479": "gold-country-casino",
+    "id:523": "gridley",
+    "id:503": "biggs"
+  },
+  "badges": [
+    {
+      "line": "2",
+      "num": "2",
+      "x": 360,
+      "y": 230,
+      "color": "#C71585",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 415,
+      "y": 245,
+      "color": "#9ACD32",
+      "textColor": "#000000"
+    },
+    {
+      "line": "15",
+      "num": "15",
+      "x": 290,
+      "y": 195,
+      "color": "#1B8A3A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "16",
+      "num": "16",
+      "x": 180,
+      "y": 160,
+      "color": "#FFD700",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 470,
+      "y": 300,
+      "color": "#CD5C5C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 450,
+      "y": 360,
+      "color": "#DC143C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "41",
+      "num": "41",
+      "x": 700,
+      "y": 240,
+      "color": "#4169E1",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "20",
+      "num": "20",
+      "x": 640,
+      "y": 470,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "24",
+      "num": "24",
+      "x": 670,
+      "y": 570,
+      "color": "#228B22",
+      "textColor": "#000000"
+    },
+    {
+      "line": "26",
+      "num": "26",
+      "x": 910,
+      "y": 600,
+      "color": "#9370DB",
+      "textColor": "#000000"
+    },
+    {
+      "line": "30",
+      "num": "30",
+      "x": 600,
+      "y": 720,
+      "color": "#FFA500",
+      "textColor": "#000000"
+    },
+    {
+      "line": "32",
+      "num": "32",
+      "x": 360,
+      "y": 480,
+      "color": "#A0561F",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 100,
+      "maxX": 1100,
+      "minY": 20,
+      "maxY": 800
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -121.9,
+    "refLonEast": -121.5,
+    "refXWest": 150,
+    "refXEast": 950,
+    "refLatNorth": 39.82,
+    "refLatSouth": 39.36,
+    "refYNorth": 80,
+    "refYSouth": 760
+  },
+  "stationIndex": [
+    {
+      "id": "503",
+      "schematicId": "biggs",
+      "name": "Biggs",
+      "lat": 39.4138407357836,
+      "lon": -121.710922223981,
+      "lines": ["30", "32"],
+      "platformIds": ["503"],
+      "departureRouteIds": ["30", "32"]
+    },
+    {
+      "id": "ceres-lassen",
+      "schematicId": "ceres-lassen",
+      "name": "Ceres & Lassen",
+      "lat": 39.7726049883726,
+      "lon": -121.838194390428,
+      "lines": ["15", "2"],
+      "platformIds": ["403", "453", "588"],
+      "departureRouteIds": ["15", "2", "7"]
+    },
+    {
+      "id": "transit-center",
+      "schematicId": "transit-center",
+      "name": "Chico Transit Center",
+      "lat": 39.728985561668,
+      "lon": -121.842084934836,
+      "lines": ["14", "15", "16", "2", "20", "32", "4", "41", "5"],
+      "platformIds": ["327", "397", "398"],
+      "departureRouteIds": ["14", "15", "16", "17", "2", "20", "3", "32", "4", "41", "5"]
+    },
+    {
+      "id": "39",
+      "schematicId": "county-center",
+      "name": "County Center",
+      "lat": 39.5256566718612,
+      "lon": -121.571175102662,
+      "lines": ["20", "24"],
+      "platformIds": ["39"],
+      "departureRouteIds": ["20", "24"]
+    },
+    {
+      "id": "337",
+      "schematicId": "esplanade-99",
+      "name": "Esplanade & Hwy 99",
+      "lat": 39.7928959007797,
+      "lon": -121.898691618365,
+      "lines": ["16"],
+      "platformIds": ["337"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "forest-transfer",
+      "schematicId": "forest-transfer",
+      "name": "Forest Transfer",
+      "lat": 39.7231302990395,
+      "lon": -121.801398503864,
+      "lines": ["14", "20", "41", "5"],
+      "platformIds": ["293", "296"],
+      "departureRouteIds": ["14", "17", "20", "41", "5"]
+    },
+    {
+      "id": "479",
+      "schematicId": "gold-country-casino",
+      "name": "Gold Country Casino",
+      "lat": 39.504155,
+      "lon": -121.505815,
+      "lines": ["26"],
+      "platformIds": ["479"],
+      "departureRouteIds": ["26"]
+    },
+    {
+      "id": "523",
+      "schematicId": "gridley",
+      "name": "Gridley",
+      "lat": 39.3669932703372,
+      "lon": -121.688693415445,
+      "lines": ["30", "32"],
+      "platformIds": ["523"],
+      "departureRouteIds": ["30", "32"]
+    },
+    {
+      "id": "614",
+      "schematicId": "lakeridge",
+      "name": "Magalia",
+      "lat": 39.8144836613228,
+      "lon": -121.590960418639,
+      "lines": ["41"],
+      "platformIds": ["614"],
+      "departureRouteIds": ["41"]
+    },
+    {
+      "id": "north-valley-plaza",
+      "schematicId": "north-valley-plaza",
+      "name": "North Valley Plaza",
+      "lat": 39.758000359416,
+      "lon": -121.847275009589,
+      "lines": ["2", "4"],
+      "platformIds": ["85", "94"],
+      "departureRouteIds": ["2", "3", "4"]
+    },
+    {
+      "id": "66",
+      "schematicId": "oroville-hospital",
+      "name": "Oroville Hospital",
+      "lat": 39.5044323506613,
+      "lon": -121.541917564983,
+      "lines": ["26"],
+      "platformIds": ["66"],
+      "departureRouteIds": ["26", "30"]
+    },
+    {
+      "id": "52",
+      "schematicId": "oroville",
+      "name": "Oroville Transit Center",
+      "lat": 39.5065901879424,
+      "lon": -121.54836291363,
+      "lines": ["20", "24", "26", "30"],
+      "platformIds": ["52"],
+      "departureRouteIds": ["20", "24", "25", "26", "27", "30"]
+    },
+    {
+      "id": "444",
+      "schematicId": "paradise",
+      "name": "Paradise Transit Center",
+      "lat": 39.7533909832164,
+      "lon": -121.624243068891,
+      "lines": ["41"],
+      "platformIds": ["444"],
+      "departureRouteIds": ["41"]
+    },
+    {
+      "id": "pleasant-valley-hs",
+      "schematicId": "pleasant-valley-hs",
+      "name": "Pleasant Valley HS",
+      "lat": 39.7611412263597,
+      "lon": -121.815925348754,
+      "lines": ["4"],
+      "platformIds": ["102", "243"],
+      "departureRouteIds": ["4", "7"]
+    }
+  ]
+}

@@ -1790,3 +1790,44 @@ describe("a closure under a label, a heading or a list of days", () => {
     );
   });
 });
+
+describe("a closure worded with offices, a transit centre and its reason", () => {
+  const manifest = {
+    name: "Fictional Regional Transit",
+    shortName: "F-Line",
+    modes: ["bus" as const],
+    alertInterpretation: dated,
+  };
+  const text =
+    "Happy Holidays! All F-Line services will not be operating, and all offices and the Sampletown Transit Center will be closed on Friday, December 25th, and Friday, January 1st, 2027, in observance of the related holidays.";
+  const closuresOf = (overrides: Partial<GenericAlert>) =>
+    interpretSnapshot(
+      {
+        header: { version: "2.0", timestamp: at("2026-12-22T17:00:00Z") },
+        tripUpdates: [],
+        vehiclePositions: [],
+        alerts: [
+          {
+            ...notice,
+            title: "F-Line Holiday Schedules",
+            description: text,
+            effect: "NO_SERVICE",
+            ...overrides,
+          },
+        ],
+      },
+      { agencyId: "fictional", now: at("2026-12-22T17:00:00Z"), manifest },
+    ).alerts.filter(({ id }) => id.includes("#date-"));
+
+  it("adds a closure for each stated day", () => {
+    expect(closuresOf({})).toHaveLength(2);
+  });
+
+  it.each([
+    ["another publisher's title", { title: "Other Line Holiday Schedules" }],
+    ["a route's title", { title: "Route 5 Holiday Schedules" }],
+    ["one route", { description: text.replace("All F-Line services", "Route 5 services") }],
+  ])("adds none for %s", (_, overrides) => {
+    expect(closuresOf(overrides)).toEqual([]);
+  });
+});

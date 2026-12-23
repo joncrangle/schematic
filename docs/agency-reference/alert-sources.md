@@ -1391,6 +1391,11 @@ These run after decoding, for direct and daemon sources alike:
   add a rule if the agency's rules don't already rate its wording as a
   suspension.
 
+  Beside a closure, Core also reads past offices and a transit centre closing
+  "on" the same days as all services, a closing "in observance of the holidays",
+  and a title that only names the agency's holiday schedules, even when its name
+  holds a word such as `Line`.
+
   When the notice stays whole, Core adds a suspension beside it for each day on
   which one sentence plainly closes the whole service, such as "We are closed
   only on December 25th and January 1, 2027." The notice itself never changes.
