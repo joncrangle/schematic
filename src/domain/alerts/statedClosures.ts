@@ -145,7 +145,7 @@ function compile() {
       /^(?:(?:all|our|the) )?(?:offices?|csc|customer service(?: cent(?:er|re)s?)?)(?: ?(?:&|and) ?(?:offices?|csc|customer service(?: cent(?:er|re)s?)?))*(?: (?:are|will be))? closed$/iu,
     lossClause: /^(?:all )?(?:buses|bus service|service) (?:do|does|will) not (?:run|operate)$/iu,
     noService:
-      /^(?:there (?:will be|is) )?no (?<what>(?:[\p{L}&'-]+,? )*)services?(?: (?:at all|in operation|will (?:operate|run)))?$/iu,
+      /^(?:there (?:will be|is|are) )?no (?<what>(?:[\p{L}&'-]+,? )*)services?(?: (?:at all|in operation|will (?:operate|run)))?$/iu,
     /** Service of no kind, or of the agency's buses along with every other kind it names. */
     anyService:
       /^(?:(?:(?:bus|public|transit) ){0,2}|fixed-route (?:bus )?|(?:bus|transit)(?:(?:,|,? (?:and|or)) (?:paratransit|handydart|streetcar|trolley|microtransit|on-demand|dial-a-ride))+ )$/iu,
@@ -188,10 +188,10 @@ function compile() {
     ),
     /** Offices that close along with the service add nothing to its loss. */
     closedOffices:
-      /(?<=^there (?:will be|is) no (?:[\p{L}&'-]+ ){0,4}service),? and (?:(?:the|our) )?(?:[\p{L}&'-]+ ){0,3}offices? will (?:also )?be closed(?= on )/iu,
+      /(?<=^there (?:will be|is|are) no (?:[\p{L}&'-]+ ){0,4}service),? and (?:(?:the|our) )?(?:[\p{L}&'-]+ ){0,3}offices? will (?:also )?be closed(?= on )/iu,
     /** Offices that close beside a loss whose days come first. */
     officesClosed:
-      /(?<=\bthere (?:will be|is) no (?:(?:bus|transit|public) ){0,2}service),? and (?:(?:all|our|the) )?administrative offices (?:are|will be) closed(?=[.!]?$)/iu,
+      /(?<=\bthere (?:will be|is|are) no (?:(?:bus|transit|public) ){0,2}service),? and (?:(?:all|our|the) )?administrative offices (?:are|will be) closed(?=[.!]?$)/iu,
     /** Offices alone, checked against the agency's own name, on days they give or none. */
     ownOffices: new GatedPattern(
       / (?:will be|are) closed\b/iu,
@@ -279,7 +279,7 @@ function compile() {
     ),
     /** The whole of what a dated section says when nothing runs, with or without the offices. */
     sectionLoss:
-      /^(?:(?:(?:all|our|the) )?(?:administrative )?offices? (?:is|are|will be) closed and )?there (?:is|will be) (?<loss>no (?:(?:bus|transit) )?service)$/iu,
+      /^(?:(?:(?:all|our|the) )?(?:administrative )?offices? (?:is|are|will be) closed and )?there (?:is|are|will be) (?<loss>no (?:(?:bus|transit) )?service)$/iu,
     sectionOffice:
       /^(?:(?:all|our|the) )?(?:administrative )?offices? (?:(?:is|are|will be) )?closed(?: ?[-\u2013\u2014] ?(?:federal |state )?holiday)?$/iu,
     /** A line that heads the routes running, or not, on one day. */

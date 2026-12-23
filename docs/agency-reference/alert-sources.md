@@ -455,8 +455,10 @@ active while published. An item's own expiry date wins under either policy.
 A `web` source sends a browser `User-Agent`. Set `runtimeUserAgent: true` only
 when a live capture shows the publisher's firewall refusing it: Core then sets
 no `User-Agent` and no navigation headers. The runtime's default applies, and
-Workers may send no `User-Agent` at all. The daemon can set `request.headers`
-per feed instead.
+Workers may send no `User-Agent` at all. If the publisher also refuses an empty
+name but accepts our own, set `runtimeUserAgent: "named"` to send
+`Schematic/1.0`. Never use another client's name. The daemon can set
+`request.headers` per feed instead.
 
 On `web`, an unset `maxAgeMinutes` means postings never age out. Omit it for
 notices that stay valid while published.
@@ -1762,11 +1764,15 @@ These run after decoding, for direct and daemon sources alike:
   `text` and the page's `url`. It shows as upcoming, then as a severe closure on
   its local day, even when every source fails. It only adds to the alerts: the
   page still counts as unread, so alerts stay marked as possibly out of date.
-  It never pushes, as an unread page can't prove the all-clear. When a source
-  reports the same closure, that alert is shown instead. Never use
-  it for a short day, part of the service, or a guess, and check the dates
-  against the timetable. `agency:check` rejects malformed or repeated dates and
-  warns once all are past.
+  When a source reports the same closure, that alert is shown instead. Each
+  date pushes once on its day. After the last of consecutive dates, one
+  all-clear is sent by the clock, even while every source fails, once nothing
+  else severe reaches the rider. If the sources are unread, it says delays may
+  remain. Never use it for a short day, part of the service, or a guess, and
+  check the dates against the timetable. Keep each date for two weeks after it
+  passes, as removing it sooner can lose the all-clear of a rider whose commute
+  window opens later. `agency:check` rejects malformed or repeated dates and
+  warns two weeks after the last.
 
 - **`preserveFeedPeriods: true`** beside `titleDateTimezone` when the machine
   feed's periods are verified impact windows, so date-only web captions can't
@@ -2055,8 +2061,8 @@ The Rust daemon supports the same parser, with `timeZone` and optional
 The `heading-service-notices` adapter also follows municipal news templates
 with `d-flex-comm` or `news-list__item` cards. It follows lazy monthly archives and reads candidate articles before
 classifying transit content. A missing article or truncated crawl is stale.
-Web sources may set `requestTimeoutMs` from 1 to 10,000 for an accessible but
-slow publisher; the default remains two seconds per page. Rouyn-Noranda and
+Web and RSS sources may set `requestTimeoutMs` from 1 to 10,000 for an
+accessible but slow publisher; the default remains two seconds per request. Rouyn-Noranda and
 Saint-Hyacinthe use direct web sources, verified from deployed Cloudflare.
 Explicit leading reopening updates supersede the archived incident prose.
 Unresolved notices have no invented publication-age expiry. The daemon bounds

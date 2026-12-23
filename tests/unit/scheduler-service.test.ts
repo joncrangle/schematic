@@ -97,11 +97,13 @@ import {
   dangerouslyRegisterProvider,
   dangerouslyResetProviders,
 } from "~/agencies/registry";
-import type { AgencyProvider, AgencySnapshot } from "~/agencies/types";
+import type { AgencyAlert, AgencyProvider, AgencySnapshot } from "~/agencies/types";
+import { recordedClosureIdentity } from "~/domain/alerts/manifestClosures";
 import { agencyTaskRunner } from "~/services/AgencyTaskRunner";
 import {
   AlertEvaluatorService,
   createLiveAlertEvaluatorService,
+  incidentKeyForAlert,
   type EvaluationSummary,
 } from "~/services/notifications/AlertEvaluatorService";
 import { buildSpoofSnapshot } from "~/services/notifications/DevAlertSpoof";
@@ -678,6 +680,8 @@ describe("Workers recipients holding only an earlier target's debt", () => {
     readonly feed?: "failing" | "silent";
     /** Each debt's recipient is also owed a push their feed no longer lists. */
     readonly owed?: boolean;
+    /** The debts' manifests record a closure that ended yesterday, whose push was sent. */
+    readonly closed?: boolean;
   }
 
   /** One scheduled Workers run on a seeded SQL ledger, at its real query budget. */
@@ -700,6 +704,7 @@ describe("Workers recipients holding only an earlier target's debt", () => {
     sendMs,
     feed,
     owed = false,
+    closed = false,
   }: Tick) {
     dangerouslyResetProviders();
     clearServerEnvChannels(vapidVarNames);
@@ -721,6 +726,7 @@ describe("Workers recipients holding only an earlier target's debt", () => {
     if (clock !== undefined) vi.spyOn(Date, "now").mockReturnValue(clock);
     if (sendMs !== undefined) vi.useFakeTimers({ toFake: ["Date"] });
     const now = Date.now();
+    const closedDate = new Date(now - 24 * hour).toISOString().slice(0, 10);
     const numbered = (prefix: string, count: number) =>
       Array.from({ length: count }, (_, index) => `${prefix}${String(index).padStart(2, "0")}`);
     const pushing = numbered("a-push", pushers);
@@ -770,7 +776,19 @@ describe("Workers recipients holding only an earlier target's debt", () => {
       );
       const isPartial = agencyId === "c-absent" || (isDebt && partial);
       dangerouslyRegisterProvider({
-        ...makeTestProvider({ id: agencyId }),
+        ...makeTestProvider({
+          id: agencyId,
+          ...(isDebt && closed
+            ? {
+                timezone: "UTC",
+                alertInterpretation: {
+                  statedClosures: [
+                    { date: closedDate, text: "No service.", url: "https://example.com/news" },
+                  ],
+                },
+              }
+            : {}),
+        }),
         snapshot: {
           get: async () => {
             feeds.set(agencyId, (feeds.get(agencyId) ?? 0) + 1);
@@ -828,6 +846,19 @@ describe("Workers recipients holding only an earlier target's debt", () => {
           incidentKey: "v1-owed",
           status: "push_owed",
           deliveredAt: now - hour,
+        }),
+      );
+    if (closed)
+      await Effect.runPromise(
+        repository.recordDelivery({
+          ...row,
+          id: "closed",
+          agencyId: "b-debt00",
+          subscriptionId: "b-debt00",
+          alertId: "closed",
+          incidentKey: incidentKeyForAlert("b-debt00", {
+            incidentIdentity: recordedClosureIdentity(closedDate),
+          } as AgencyAlert),
         }),
       );
     const pushed: string[] = [];
@@ -911,6 +942,12 @@ describe("Workers recipients holding only an earlier target's debt", () => {
     const result = await tick({ feed: "failing" });
 
     expect(result.debtFeedReads).toBe(1);
+  });
+
+  it("sends a recorded closure's all-clear while its agency's read fails", async () => {
+    const result = await tick({ feed: "failing", closed: true, debt: false, debtWindow: true });
+
+    expect(result.others.pushed).toEqual(["b-debt00"]);
   });
 
   it("still closes a French rider's notice missing from partial reads once other work leaves queries", async () => {

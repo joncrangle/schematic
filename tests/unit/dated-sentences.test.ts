@@ -373,6 +373,7 @@ describe("a full closure stated in a notice that can't be split", () => {
         [DAY_25, DAY_1],
       ],
       ["There will be no FTA service on December 25. Have a great season.", [DAY_25]],
+      ["There are no FTA Services on December 25,2026.", [DAY_25]],
       [
         "There will be no transit service on Christmas Day (December 25) or New Year’s Day (January 1).\nOn Boxing Day (December 26), transit will operate on a Sunday service schedule, with an earlier start time of 7 a.m.",
         [DAY_25, DAY_1],
@@ -873,7 +874,6 @@ describe("pushes for a split notice", () => {
       alerts: readonly GenericAlert[],
       config?: AlertInterpretationConfig,
     ])[],
-    readAt: (...read: Parameters<typeof snapshotAt>) => unknown = snapshotAt,
   ) {
     let clock = 0;
     const dependencies = Layer.merge(
@@ -892,7 +892,7 @@ describe("pushes for a split notice", () => {
         for (const [now, alerts, config] of reads) {
           clock = at(now);
           const snapshot = Schema.decodeUnknownSync(ServerAgencySnapshotSchema)(
-            yield* Effect.promise(async () => readAt(clock, alerts, config)),
+            snapshotAt(clock, alerts, config),
           );
           const summary = yield* evaluator.evaluateAndDispatch(snapshot, clock);
           sent.push([summary.activePushesSent, summary.clearedPushesSent]);
@@ -918,21 +918,6 @@ describe("pushes for a split notice", () => {
       [1, 0],
       [0, 0],
       [0, 1],
-      [0, 0],
-    ]);
-  });
-
-  it("never pushes a recorded closure while every source fails", async () => {
-    expect(
-      await replay(
-        [
-          ["2026-12-31T17:00:00Z", []],
-          ["2027-01-01T17:00:00Z", []],
-        ],
-        (now) => failing(new Date(now).toISOString()),
-      ),
-    ).toEqual([
-      [0, 0],
       [0, 0],
     ]);
   });

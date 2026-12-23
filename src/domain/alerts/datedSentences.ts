@@ -65,7 +65,7 @@ function compile() {
   const why = String.raw`(?:,? (?:for|in observance of|in recognition of|in honou?r of) (?:the )?${HOLIDAY}(?: holiday)?)?`;
   // A word that bounds or widens a date in the subject leaves the sentence unread.
   const subject = String.raw`(?:(?!(?:until|through|thru|from|after|before|starting|beginning|effective|since|except|unless|currently|now|today|also|while|no|not)\b)[\p{L}\p{N}&'/-]+ ){1,6}`;
-  const loss = String.raw`(?:(?:there (?:will be|is) )?no (?:(?:regular|bus|transit|public) ){0,2}service|${subject}will not (?:be )?(?:operate|run|operating|running))`;
+  const loss = String.raw`(?:(?:there (?:will be|is|are) )?no (?:(?:regular|bus|transit|public) ){0,2}services?|${subject}will not (?:be )?(?:operate|run|operating|running))`;
   const change = String.raw`${subject}will (?:be )?(?:operate|run|follow|operating|running|following) (?:on )?(?:an? |its |the )?(?:(?:regular|modified|reduced|limited) )?(?:saturday|sunday|weekend|holiday|modified|reduced|limited)(?: level)? (?:service|schedule|hours)`;
   const startsWithDay = new RegExp(`^(?:on |${WEEKDAY}|${MONTH}|${HOLIDAY})`, "iu");
   const statesDay = /\d|christmas|new year/iu;
@@ -87,7 +87,7 @@ function compile() {
   ];
   // Long enough for an agency named together with another.
   const named = subject.replace("]+ )", "]+,? )").replace("{1,6}", "{1,8}");
-  const lostService = String.raw`(?:(?:there (?:will be|is) )?no (?:[\p{L}&'-]+,? ){0,6}services?(?: (?:at all|in operation|will (?:operate|run)))?|${named}will not (?:(?:be )?(?:operate|run|operating|running)|(?:operate|provide) (?:(?:bus|transit|public) )?service))`;
+  const lostService = String.raw`(?:(?:there (?:will be|is|are) )?no (?:[\p{L}&'-]+,? ){0,6}services?(?: (?:at all|in operation|will (?:operate|run)))?|${named}will not (?:(?:be )?(?:operate|run|operating|running)|(?:operate|provide) (?:(?:bus|transit|public) )?service))`;
   const closedAgency = String.raw`(?:we(?: are|'re| will be) (?:only )?closed(?: only)?|${named}(?:(?:will be|is|are) )?closed)`;
   const spanishDay = (n: number) =>
     String.raw`(?:el )?(?:(?:dia de )?(?<holiday${n}>navidad|ano nuevo)(?:,? | ?\( ?))?(?:(?<weekday${n}>${SPANISH_WEEKDAYS.join("|")}),? )?(?<day${n}>\d{1,2}) de (?<month${n}>${Object.keys(SPANISH_MONTHS).join("|")})(?: del? (?<year${n}>\d{4}))?(?: ?\))?`;
@@ -322,9 +322,13 @@ export function readableText(alert: GenericAlert): string | undefined {
   if (effect && !SPLIT_EFFECTS.has(effect)) return undefined;
   // Another language or a spoken copy may say more than the sentences read here.
   const known = new Set([key(alert.title), key(alert.description)]);
-  return alert.sourceTranslations?.some((translation) => !known.has(key(translation.text)))
-    ? undefined
-    : alert.description?.trim() || alert.title;
+  if (alert.sourceTranslations?.some((translation) => !known.has(key(translation.text))))
+    return undefined;
+  // "December 25,2026"
+  return (alert.description?.trim() || alert.title).replace(
+    new RegExp(String.raw`\b(${MONTH}\.? \d{1,2}),(?=20\d{2}\b)`, "giu"),
+    "$1, ",
+  );
 }
 
 /** True when a title only labels a holiday notice, so it says nothing of its own. */

@@ -21,6 +21,9 @@ import {
   coldPollingSubrequestsForCycle,
 } from "~/services/notifications/cycleBudget";
 
+/** How long a stated closure should stay in its manifest after its day. */
+const CLOSURE_KEPT_DAYS = 14;
+
 const USAGE = `Usage: bun run agency:check [agency-id ...]
 
 Checks registered Agency Modules without contacting feeds, databases, or Cloudflare.
@@ -143,9 +146,13 @@ export function checkAgencyProvider(provider: AgencyProvider): AgencyCheckReport
   if (closures.length > 0 && !provider.alerts?.length) {
     record("stated-closures", "statedClosures need an alert source to show beside");
   }
-  const today = new Date().toLocaleDateString("en-CA", { timeZone: provider.manifest.timezone });
-  if (closures.length > 0 && closures.every(({ date }) => date < today)) {
-    warn("stated-closures", "every statedClosures date is past; remove them or add new ones");
+  // A rider with a later commute window still needs an ended date for its all-clear.
+  const removable = new Date(Date.now() - CLOSURE_KEPT_DAYS * 86_400_000).toLocaleDateString(
+    "en-CA",
+    { timeZone: provider.manifest.timezone },
+  );
+  if (closures.length > 0 && closures.every(({ date }) => date < removable)) {
+    warn("stated-closures", "every statedClosures date is long past; remove them or add new ones");
   }
 
   if (provider.schematic) {
