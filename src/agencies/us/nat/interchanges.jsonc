@@ -225,6 +225,27 @@
     }
   },
   {
+    "id": "amtrak-butte-b-line-chicoamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Chico Amtrak",
+        "feedStopIds": [
+          "CIC"
+        ]
+      },
+      {
+        "agencyId": "butte-b-line",
+        "stationName": "Ivy & 5th St",
+        "feedStopIds": [
+          "174",
+          "324",
+          "433"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-caltrain-santaclaraamtrak",
     "endpoints": [
       {
@@ -934,25 +955,6 @@
         "dy": -28
       }
     }
-  },
-  {
-    "id": "amtrak-flixbus-us-brunswickamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Brunswick Amtrak Station",
-        "feedStopIds": [
-          "BRK"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Brunswick Station (Maine)",
-        "feedStopIds": [
-          "90d4741b-f590-4f4d-8d41-1a56218f0f31"
-        ]
-      }
-    ]
   },
   {
     "id": "amtrak-flixbus-us-carbondale",
@@ -6083,6 +6085,40 @@
         "agencyId": "tcat",
         "stationName": "Ithaca Commons",
         "stationId": "ithaca-commons"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-transfort-downtowntransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Ft Collins Downtown (E)",
+        "feedStopIds": [
+          "de657f9a-9f77-4d12-a960-067fb0b5d22c"
+        ]
+      },
+      {
+        "agencyId": "transfort",
+        "stationName": "Downtown Transit Center",
+        "stationId": "downtown-tc"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-transfort-harmonytransfercenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Harmony Transfer Centre",
+        "feedStopIds": [
+          "a487e4e5-26a8-4073-a68d-d3868a835a15"
+        ]
+      },
+      {
+        "agencyId": "transfort",
+        "stationName": "Harmony Transfer Center",
+        "stationId": "harmony-tc"
       }
     ]
   },
