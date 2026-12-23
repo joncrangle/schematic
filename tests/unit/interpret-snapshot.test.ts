@@ -4609,6 +4609,112 @@ it("uses declared stop identity extraction for an unstructured boarding closure"
   });
 });
 
+describe("a labelled stop closure published without selectors", () => {
+  const title = "Stop closure Alder Rd Before Birch Cr (4501) is closed for construction";
+  const lines = [
+    "Stop Closure Notice",
+    "Routes: 12 Harbour View Outbound",
+    "Date Effective: Thursday, November 19, 2026 18:22",
+    "Location: Alder Rd Before Birch Cr (4501)",
+    "Cause: Stop Closed Construction",
+    "Affected Stops:",
+    "Alder Rd Before Birch Cr (4501)",
+  ];
+  const sentence =
+    "12 Harbour View Outbound Alder Rd Before Birch Cr (4501) stop is closed for Construction";
+  const read = (...records: Partial<GenericAlert>[]) =>
+    interpretSnapshot(
+      feed(
+        records.map((record) => ({
+          id: "closure",
+          title,
+          description: lines.join("\n"),
+          startsAt: NOW - 1_000,
+          updatedAt: NOW,
+          ...record,
+        })),
+      ),
+      {
+        agencyId: "metro",
+        now: NOW,
+        interpretation: {
+          stopIdPattern:
+            "\\((\\d+)\\)(?:(?= is closed for )|(?<=\\nAffected Stops:[^:]*)(?=\\n|$))",
+          rules: [
+            {
+              match: { textIncludes: ["closed", "suspended"] },
+              result: { kind: "suspension", severity: "severe" },
+            },
+          ],
+        },
+      },
+    ).alerts;
+  const translated = (text: string): Partial<GenericAlert> => ({
+    sourceTranslations: [{ field: "description", text, language: "en" }],
+  });
+
+  it.each<[string, Partial<GenericAlert>, string[], string[]]>([
+    ["its labels", {}, ["12"], ["4501"]],
+    ["a second description", translated(sentence), ["12"], ["4501"]],
+    [
+      "several routes and stops",
+      {
+        description: [...lines, "Terminal Bay 5 (4502)"]
+          .join("\n")
+          .replace("Routes: 12 Harbour View Outbound", "Routes affected: 9A, 9B"),
+      },
+      ["9A", "9B"],
+      ["4501", "4502"],
+    ],
+    ["a title alone", { description: undefined }, [], ["4501"]],
+  ])("stays at the closed stops and their routes, read from %s", (_, record, routes, stops) => {
+    const [alert, ...others] = read(record);
+
+    expect(others).toEqual([]);
+    expect(alert).toMatchObject({ scope: "station", severity: "severe" });
+    expect(alert?.affectedRouteIds ?? []).toEqual(routes);
+    expect(alert?.affectedStations?.map((station) => station.stationName)).toEqual(stops);
+  });
+
+  it.each<[string, Partial<GenericAlert>]>([
+    ["an added sentence", { description: [...lines, "All routes suspended"].join("\n") }],
+    ["an unfamiliar line", { description: [...lines, "Expect no buses tonight"].join("\n") }],
+    [
+      "its route label",
+      { description: lines.join("\n").replace("12 Harbour View Outbound", "All Routes") },
+    ],
+    ["its cause", { description: lines.join("\n").replace("Stop Closed Construction", "Strike") }],
+    ["its title", { title: `${title}. Service suspended` }],
+    ["a second description", translated(`${sentence}. Route 12 is suspended`)],
+    [
+      "a stop the pattern missed",
+      {
+        description: lines
+          .join("\n")
+          .replace("Location: Alder Rd", "Location: Cedar Rd (4503)\nAlder Rd"),
+      },
+    ],
+  ])("stays network-wide when %s says more than the closure", (_, record) => {
+    expect(read(record)).toMatchObject([{ scope: "network", severity: "severe" }]);
+  });
+
+  it("keeps a route's own suspension on the route", () => {
+    const description = [...lines, "Route 12 is suspended"].join("\n");
+
+    expect(read({ description, routeIds: ["12"] })).toMatchObject([
+      { scope: "route", severity: "severe", affectedRouteIds: ["12"] },
+    ]);
+  });
+
+  it("widens when a merged copy states a wider loss", () => {
+    const [alert, ...others] = read({}, { description: "All routes suspended" });
+
+    expect(others).toEqual([]);
+    expect(alert).toMatchObject({ scope: "network", severity: "severe" });
+    expect(alert?.affectedRouteIds).toBeUndefined();
+  });
+});
+
 it("reconciles an untimed equipment notice with its precise machine incident", () => {
   const title = "October 19 - November 6: North Station elevator temporarily closed";
   const body = "The elevator at North Station is closed for maintenance.";
