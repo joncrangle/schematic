@@ -12,7 +12,7 @@ type Element = DefaultTreeAdapterTypes.Element;
 type Parent = DefaultTreeAdapterTypes.ParentNode;
 
 /** A class or attribute, optionally narrowed to its direct children of one tag. */
-const BLOCK_SELECTOR = /^(?:\.([\w-]+)|\[([a-z-]+)(?:\^="([^"\\]+)")?\])(?: > ([a-z][a-z0-9]*))?$/;
+const BLOCK_SELECTOR = /^(?:\.([\w-]+)|\[([a-z-]+)(?:\^="([^"\\]+)")?\])((?: > [a-z][a-z0-9]*)*)$/;
 
 type SectionHeading = "h1" | "h2" | "h3" | "h4" | "strong";
 
@@ -88,14 +88,20 @@ const attr = (node: Element, name: string) =>
 function matcher(selector: string): (element: Element) => boolean {
   const match = BLOCK_SELECTOR.exec(selector);
   if (!match) throw new Error("Unsupported notice block selector");
-  const [, name, attribute, prefix = "", child] = match;
+  const [, name, attribute, prefix = "", path = ""] = match;
+  const steps = path.split(" > ").slice(1).reverse();
   const isNamed = (element: Element) =>
     name === undefined
       ? element.attrs.some((entry) => entry.name === attribute && entry.value.startsWith(prefix))
       : attr(element, "class").split(CLASS_SPACE).includes(name);
-  if (child === undefined) return isNamed;
-  return ({ tagName, parentNode }) =>
-    tagName === child && !!parentNode && "tagName" in parentNode && isNamed(parentNode);
+  return (element) => {
+    let node: Element = element;
+    for (const tag of steps) {
+      if (node.tagName !== tag || !node.parentNode || !("tagName" in node.parentNode)) return false;
+      node = node.parentNode;
+    }
+    return isNamed(node);
+  };
 }
 const plain = (node: Element) => plainText(node).replace(/\s+/gu, " ").trim();
 /** An editor's leftover link names nothing; a picture or a spoken name may be a route we can't read. */
