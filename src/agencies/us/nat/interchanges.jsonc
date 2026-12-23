@@ -3585,6 +3585,26 @@
     ]
   },
   {
+    "id": "amtrak-macomb-go-west-macombamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Macomb Amtrak Station",
+        "feedStopIds": [
+          "MAC"
+        ]
+      },
+      {
+        "agencyId": "macomb-go-west",
+        "stationName": "City Center",
+        "stationId": "city-center",
+        "feedStopIds": [
+          "217415"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-madison-county-transit-altonamtrak",
     "endpoints": [
       {
