@@ -268,10 +268,15 @@ async function cancelResponseBody(response: Response): Promise<void> {
   }
 }
 
-function responseTooLarge(response: Response, url: string, auth: FeedAuth | undefined) {
+function responseTooLarge(
+  response: Response,
+  url: string,
+  auth: FeedAuth | undefined,
+  maxBytes: number,
+) {
   return new TransportFailure({
     status: response.status,
-    message: `Response body exceeded ${DEFAULT_MAX_FEED_RESPONSE_BYTES} bytes fetching ${redactFeedUrl(url, auth)}`,
+    message: `Response body exceeded ${maxBytes} bytes fetching ${redactFeedUrl(url, auth)}`,
     retryable: false,
   });
 }
@@ -280,23 +285,21 @@ export async function readResponseBody(
   response: Response,
   url: string,
   auth: FeedAuth | undefined,
+  maxBytes: number = DEFAULT_MAX_FEED_RESPONSE_BYTES,
 ): Promise<Uint8Array> {
   const contentLength = response.headers?.get("Content-Length");
   if (contentLength != null && /^\d+$/u.test(contentLength)) {
     const advertisedBytes = Number(contentLength);
-    if (
-      Number.isSafeInteger(advertisedBytes) &&
-      advertisedBytes > DEFAULT_MAX_FEED_RESPONSE_BYTES
-    ) {
+    if (Number.isSafeInteger(advertisedBytes) && advertisedBytes > maxBytes) {
       await cancelResponseBody(response);
-      throw responseTooLarge(response, url, auth);
+      throw responseTooLarge(response, url, auth, maxBytes);
     }
   }
 
   if (!response.body) {
     const bytes = new Uint8Array(await response.arrayBuffer());
-    if (bytes.byteLength > DEFAULT_MAX_FEED_RESPONSE_BYTES) {
-      throw responseTooLarge(response, url, auth);
+    if (bytes.byteLength > maxBytes) {
+      throw responseTooLarge(response, url, auth, maxBytes);
     }
     return bytes;
   }
@@ -309,13 +312,13 @@ export async function readResponseBody(
       const { done, value } = await reader.read();
       if (done) break;
       totalBytes += value.byteLength;
-      if (totalBytes > DEFAULT_MAX_FEED_RESPONSE_BYTES) {
+      if (totalBytes > maxBytes) {
         try {
           await reader.cancel();
         } catch {
           // The size limit still applies when an upstream stream cannot cancel.
         }
-        throw responseTooLarge(response, url, auth);
+        throw responseTooLarge(response, url, auth, maxBytes);
       }
       chunks.push(value);
     }
