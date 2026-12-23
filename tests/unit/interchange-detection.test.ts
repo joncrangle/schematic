@@ -1684,11 +1684,10 @@ describe("duplicate hub overrides across region files", () => {
     ).not.toThrow();
   });
 
-  it("only warns for a repeat inside a single region file", () => {
-    const warn = vi.fn();
-    rejectDuplicateOverrideHubs([region("ca/on", hub("first"), hub("second"))], warn);
-    expect(warn).toHaveBeenCalledTimes(1);
-    expect(warn.mock.calls[0]![0]).toMatch(/Duplicate hub override for one station/);
+  it("rejects a repeat inside a single region file", () => {
+    expect(() =>
+      rejectDuplicateOverrideHubs([region("ca/on", hub("first"), hub("second"))]),
+    ).toThrow(/"first" in ca\/on and "second" in ca\/on/);
   });
 });
 
@@ -1702,5 +1701,5 @@ it("finds no station declared twice across the registered region override files"
     }));
 
   expect(regions.length).toBeGreaterThan(1);
-  expect(() => rejectDuplicateOverrideHubs(regions, () => undefined)).not.toThrow();
+  expect(() => rejectDuplicateOverrideHubs(regions)).not.toThrow();
 });
