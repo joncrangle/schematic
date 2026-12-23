@@ -132,10 +132,13 @@ pub fn decode(
         }
         for direction in rows(&route["directionList"])? {
             let name = text(&direction["direction"]["name"]);
-            for key in rows(&direction["serviceInterruptionKeys"])?
-                .iter()
-                .chain(rows(&direction["upcomingServiceInterruptionKeys"])?)
-            {
+            for key in rows(&direction["serviceInterruptionKeys"])?.iter().chain(
+                // A board without the upcoming list has no keys into it either.
+                match direction.get("upcomingServiceInterruptionKeys") {
+                    None if base.get("upcomingServiceInterruptions").is_none() => &[] as &[Value],
+                    _ => rows(&direction["upcomingServiceInterruptionKeys"])?.as_slice(),
+                },
+            ) {
                 let mut target = json!({"routeId":route_id});
                 if !name.is_empty() {
                     target["directionText"] = json!(name)

@@ -308,8 +308,7 @@
                 "direction": {
                   "name": "Outbound"
                 },
-                "serviceInterruptionKeys": ["A"],
-                "upcomingServiceInterruptionKeys": []
+                "serviceInterruptionKeys": ["A"]
               }
             ]
           }
@@ -378,6 +377,50 @@
           "effect": "NO_SERVICE"
         }
       ]
+    },
+    {
+      "name": "rejects missing upcoming keys when the board sends an upcoming list",
+      "base": {
+        "routes": [
+          {
+            "shortName": "7",
+            "directionList": [
+              {
+                "direction": {
+                  "name": "Outbound"
+                },
+                "serviceInterruptionKeys": ["A"]
+              }
+            ]
+          }
+        ],
+        "serviceInterruptions": [
+          {
+            "key": "A",
+            "name": "Road works",
+            "description": "<div>The following bus stops will be closed:<ul><li>Oak (ID: P0042)</li></ul></div>",
+            "startDateUtc": "2027-01-10T12:00:00Z",
+            "endDateUtc": "2027-01-12T12:00:00Z",
+            "dailyStartTime": "00:00:00",
+            "dailyEndTime": "23:59:59"
+          }
+        ],
+        "upcomingServiceInterruptions": []
+      },
+      "news": [
+        {
+          "newsId": 8,
+          "title": "Route 7 stop closure",
+          "friendlyUrl": "stop-closure",
+          "publishDateUtc": "2027-01-10T12:00:00Z",
+          "routes": ["7"],
+          "affectsAllRoutes": false
+        }
+      ],
+      "details": {
+        "8": "<div class=\"form-title\">Route 7 stop closure</div><div class=\"note-editable\"><p>Stop #1042 is closed. Catch bus at stop #1043.</p></div>"
+      },
+      "error": true
     }
   ]
 }

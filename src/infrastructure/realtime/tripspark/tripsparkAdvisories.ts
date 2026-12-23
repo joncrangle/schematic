@@ -93,7 +93,11 @@ export function decodeTripSparkAdvisories(
       const name = text(record(direction.direction).name);
       for (const key of [
         ...rows(direction.serviceInterruptionKeys),
-        ...rows(direction.upcomingServiceInterruptionKeys),
+        // A board without the upcoming list has no keys into it either.
+        ...(base.upcomingServiceInterruptions === undefined &&
+        direction.upcomingServiceInterruptionKeys === undefined
+          ? []
+          : rows(direction.upcomingServiceInterruptionKeys)),
       ]) {
         const k = String(key),
           list = selectors.get(k) ?? [];
