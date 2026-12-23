@@ -334,6 +334,9 @@ pub fn normalize(payload: Value, parser: &str) -> Result<Value, io::Error> {
     if parser == "tripshot-rider-notices" {
         return super::tripshot_rider_notices::normalize(&payload);
     }
+    if parser == "service-message-list" {
+        return super::service_message_list::normalize(&payload);
+    }
     if parser == "transloc-messages" {
         #[derive(Deserialize)]
         struct Message {

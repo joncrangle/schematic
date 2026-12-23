@@ -414,6 +414,81 @@
       }
     },
     {
+      "name": "service messages by caption, heading or whole text, with one unreadable row",
+      "parser": "service-message-list",
+      "payload": [
+        {
+          "created": "2026-12-11T18:46:58.803282Z",
+          "modified": "2026-12-11T18:46:58.803282Z",
+          "active": true,
+          "train": null,
+          "alert_heading": null,
+          "alert_body": "General Message:  WEEKEND/HOLIDAY SCHEDULE: Trains run a weekend schedule on Thursday, Dec. 24."
+        },
+        {
+          "created": "2026-12-12T08:00:00Z",
+          "modified": "2026-12-12T08:00:00Z",
+          "active": true,
+          "train": null,
+          "alert_heading": "Train 16",
+          "alert_body": "Delayed: 20 minutes."
+        },
+        {
+          "created": "2026-12-13T08:00:00Z",
+          "modified": "2026-12-13T08:00:00Z",
+          "active": true,
+          "train": null,
+          "ada_heading": null,
+          "ada_message": "Note: the elevator is out of service."
+        },
+        {
+          "created": "2026-12-14T08:00:00Z",
+          "modified": "2026-12-14T08:00:00Z",
+          "active": false,
+          "train": null,
+          "alert_body": "Withdrawn"
+        },
+        {
+          "created": "2026-12-15T08:00:00Z",
+          "modified": "2026-12-15T08:00:00Z",
+          "active": true,
+          "train": null,
+          "alert_body": null
+        }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "2026-12-11T18:46:58.803282Z",
+            "title": "WEEKEND/HOLIDAY SCHEDULE",
+            "posted_at": "2026-12-11T18:46:58.803282Z",
+            "category": "service",
+            "effect": "UNKNOWN_EFFECT",
+            "stopScoped": false,
+            "description": "Trains run a weekend schedule on Thursday, Dec. 24."
+          },
+          {
+            "id": "2026-12-12T08:00:00Z",
+            "title": "Train 16",
+            "posted_at": "2026-12-12T08:00:00Z",
+            "category": "service",
+            "effect": "UNKNOWN_EFFECT",
+            "stopScoped": false,
+            "description": "Delayed: 20 minutes."
+          },
+          {
+            "id": "2026-12-13T08:00:00Z",
+            "title": "Note: the elevator is out of service.",
+            "posted_at": "2026-12-13T08:00:00Z",
+            "category": "accessibility",
+            "effect": "UNKNOWN_EFFECT",
+            "stopScoped": false
+          }
+        ],
+        "partial": true
+      }
+    },
+    {
       "name": "one-line rider notice has no description",
       "parser": "tripshot-rider-notices",
       "payload": {
@@ -3044,6 +3119,17 @@
     }
   ],
   "invalid": [
+    {
+      "name": "service message list with no readable row",
+      "parser": "service-message-list",
+      "payload": [
+        {
+          "created": "yesterday",
+          "active": true,
+          "alert_body": "Delay"
+        }
+      ]
+    },
     {
       "name": "alert list replaced by an object",
       "parser": "gtfs-alert-list",

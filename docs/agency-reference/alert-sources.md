@@ -2130,6 +2130,19 @@ TripShot's GTFS-RT alert endpoints don't carry these messages. In particular,
 positions, so it decodes as an alert feed that is always empty. Open the rider
 app before wiring a TripShot alert source.
 
+## Service message lists
+
+The `service-message-list` JSON parser reads a bare array of messages with
+`created`, `active` and either `alert_body` or `ada_message`, as South Shore
+Line's site caches for its status banner. `alert_heading` or `ada_heading` is
+the title. Without one, a caption in capitals before the first colon is, as in
+`WEEKEND/HOLIDAY SCHEDULE: SSL operates…`, or else the whole message. An
+inactive message is left out. A row that can't be read leaves the read partial,
+and a list with no readable row fails. Messages take the category `service` or
+`accessibility`, apply from `created` with no end, and name trains and stations
+only in prose, so declare interpretation rules and `coverage: "partial"`. The
+daemon has the same parser.
+
 ## Incident messages and component notices
 
 `everbridge-messages` reads timestamped incident arrays with `ebid`,
