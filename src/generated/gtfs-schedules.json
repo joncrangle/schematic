@@ -2487,6 +2487,51 @@
         ]
       }
     },
+    "loveland-transit": {
+      "sourceHash": "9dfe2ea6875684749f6f00132c07a572934b9379cb0a7cae1a2df279fdbd8f8e",
+      "serviceDates": {
+        "from": "20260817",
+        "to": "20270815"
+      },
+      "packs": [
+        {
+          "hash": "0a8d22a554b4617040c0f72d101aae7f1f8f7d588584ea75520965f0b5963f9e",
+          "bytes": 11464
+        }
+      ],
+      "routes": {
+        "1": [
+          0
+        ],
+        "2": [
+          0
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          0
+        ],
+        "5": [
+          0
+        ],
+        "6": [
+          0
+        ],
+        "7": [
+          0
+        ],
+        "7c": [
+          0
+        ],
+        "7j": [
+          0
+        ],
+        "LINC": [
+          0
+        ]
+      }
+    },
     "manteca-transit": {
       "sourceHash": "03c4c29985d9783db1f1b1ef2534dc69377bfad19343b9211cf8bd144146bb8b",
       "serviceDates": {

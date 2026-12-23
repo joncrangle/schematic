@@ -1,0 +1,236 @@
+{
+  "id": "loveland-transit",
+  "name": "City of Loveland Transit (COLT)",
+  "shortName": "COLT",
+  "serviceArea": "Loveland, Colorado",
+  "brandColor": "#0156A3",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "co"
+  },
+  "bounds": [
+    {
+      "minLat": 40.374,
+      "maxLat": 40.473,
+      "minLon": -105.136,
+      "maxLon": -104.965
+    },
+    {
+      "minLat": 40.473,
+      "maxLat": 40.484,
+      "minLon": -105.0,
+      "maxLon": -104.977
+    },
+    {
+      "minLat": 40.473,
+      "maxLat": 40.523,
+      "minLon": -105.084,
+      "maxLon": -105.074
+    }
+  ],
+  "focus": {
+    "lat": 40.43004,
+    "lon": -105.07932
+  },
+  "cityPresets": [
+    {
+      "name": "Loveland Transit Center",
+      "lat": 40.43004,
+      "lon": -105.07932
+    },
+    {
+      "name": "South Transfer Point",
+      "lat": 40.3997,
+      "lon": -105.0742
+    },
+    {
+      "name": "Centerra Loveland Mobility Hub",
+      "lat": 40.423,
+      "lon": -104.9942
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "3", "2", "LINC", "4", "5", "6", "7", "7c", "7j"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Loveland Transit (COLT); predictions by ETA SPOT",
+    "url": "https://www.lovgov.org/services/public-works/bus-service",
+    "license": "Published by the City of Loveland without a key or terms gate. No explicit licence or reuse refusal was found. Attributed on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "City of Loveland Transit GTFS",
+        "url": "https://www.lovgov.org/home/showpublisheddocument/63601",
+        "cacheFileName": "loveland-transit-gtfs.zip",
+        "requestProfile": "browser-navigation"
+      }
+    ],
+    "defaultColor": "#0156A3",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "etaspot",
+        "url": "https://coltpublic.etaspot.net/service.php",
+        "format": "json",
+        "pollIntervalSeconds": 30,
+        "timeZone": "America/Denver",
+        "routeMap": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6",
+          "7": "7c",
+          "8": "7",
+          "9": "LINC",
+          "10": "7j"
+        }
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Denver",
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": [
+            "\\btrip cancell?ed\\b|\\b\\d{1,2}:\\d{2} ?[ap]\\.?m\\.?\\b[^.]{0,80}\\bdepartures?\\b[^.]{0,80}\\bwill not (?:run|operate)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE", "NO_SERVICE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Holiday Closures\nFixed route and Paratransit do not operate on Sundays. Service is also not available on the following holidays:\n\nNew Years Day\nMemorial Day\n4th of July\nLabor Day\nThanksgiving Day\nChristmas Day",
+        "url": "https://www.lovgov.org/services/public-works/bus-service"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Holiday Closures\nFixed route and Paratransit do not operate on Sundays. Service is also not available on the following holidays:\n\nNew Years Day\nMemorial Day\n4th of July\nLabor Day\nThanksgiving Day\nChristmas Day",
+        "url": "https://www.lovgov.org/services/public-works/bus-service"
+      },
+      {
+        "date": "2027-05-31",
+        "text": "Holiday Closures\nFixed route and Paratransit do not operate on Sundays. Service is also not available on the following holidays:\n\nNew Years Day\nMemorial Day\n4th of July\nLabor Day\nThanksgiving Day\nChristmas Day",
+        "url": "https://www.lovgov.org/services/public-works/bus-service"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "etaspot-announcements",
+      "url": "https://coltpublic.etaspot.net/service.php?service=get_service_announcements",
+      "language": "en",
+      "timestampMode": "agency-local-wall-clock",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ]
+}
