@@ -50,6 +50,17 @@
       },
       "tripBuckets": 1
     },
+    "apple-country": {
+      "sourceHash": "ef662f0459ead76fda6c96f6ad0ae2e1849995a66fe7662f61f27ad4db660dd0",
+      "generation": "c41083e92681c8ccf80adf3bc7306245b7406cc516a3d479f4477bb00ead917d",
+      "trips": {
+        "0": {
+          "hash": "ee70808a71a6054b53e0354c272644066881e9b1f39107cb66b725880da94c4b",
+          "bytes": 285
+        }
+      },
+      "tripBuckets": 1
+    },
     "area-transportation-authority-north-central-pa": {
       "sourceHash": "5876975b624eae8bd42409e43ef0afa04b5f703b9de742a4fd438b93316dcff3",
       "generation": "dea74ce0c2e9d278761b9fd1ada5eae37469f4a73ae8e838d02c45dc903ad28a",
