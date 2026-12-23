@@ -20,21 +20,20 @@ const SPLIT_BOARD_MAX_REQUESTS = 8;
 /** How many of those requests one read keeps in flight. */
 const SPLIT_BOARD_CONCURRENCY = 3;
 const identity = Schema.Union([Schema.String, Schema.Number]);
+/** A field some rows don't need arrives as null on some tenants. */
+const optionalIdentity = Schema.optional(Schema.NullOr(identity));
 const etaRowSchema = Schema.Struct({
   busId: Schema.Number,
   tripId: identity,
-  routeId: identity,
-  routeGroupId: Schema.optional(identity),
+  routeId: optionalIdentity,
+  routeGroupId: optionalIdentity,
   etaUtc: Schema.Number,
-  etaR: Schema.optional(identity),
+  etaR: optionalIdentity,
   created: Schema.String,
   outdated: identity,
   OOS: identity,
-  error: Schema.Unknown,
-  theStop: Schema.Struct({ stopId: identity, position: Schema.optional(identity) }),
-});
-const etaSchema = Schema.Struct({
-  ETAs: Schema.Record(Schema.String, Schema.Array(etaRowSchema)),
+  error: Schema.optional(Schema.Unknown),
+  theStop: Schema.Struct({ stopId: identity, position: optionalIdentity }),
 });
 /** Board rows are decoded one at a time, so one malformed row cannot blank every stop. */
 const boardSchema = Schema.Struct({
@@ -85,22 +84,41 @@ const distinctArrivals = (arrivals: readonly ArrivalPrediction[]) => [
     arrivals.map((a) => [JSON.stringify([a.tripId, a.stopId, a.predictedTime]), a]),
   ).values(),
 ];
+/** Reads each row alone. A board with rows and none that reads is no board. */
+function readEtas(
+  body: unknown,
+  routeMap: Readonly<Record<string, string>>,
+  timeZone: string,
+  now: number,
+): { arrivals: ArrivalPrediction[]; unusable: number } {
+  const arrivals: ArrivalPrediction[] = [];
+  let rows = 0,
+    malformed = 0,
+    unusable = 0,
+    cause: unknown;
+  for (const [stopId, listed] of Object.entries(Schema.decodeUnknownSync(boardSchema)(body).ETAs))
+    for (const value of Array.isArray(listed) ? listed : [listed]) {
+      rows++;
+      try {
+        const row = decodeEtaRow(value);
+        const routeId = routeMap[String(row.routeId)];
+        if (!routeId || row.error != null || staleRow(row, timeZone, now)) unusable++;
+        else if (row.etaUtc * 1000 >= now) arrivals.push(toArrival(row, routeId, stopId, 0));
+      } catch (error) {
+        malformed++;
+        cause = error;
+      }
+    }
+  if (rows > 0 && malformed === rows) throw new Error("Passio board unreadable", { cause });
+  return { arrivals: distinctArrivals(arrivals), unusable: unusable + malformed };
+}
 export function decodePassioEtas(
   body: unknown,
   routeMap: Readonly<Record<string, string>>,
   timeZone: string,
   now: number,
 ): ArrivalPrediction[] {
-  const data = Schema.decodeUnknownSync(etaSchema)(body);
-  const arrivals: ArrivalPrediction[] = [];
-  for (const [stopId, rows] of Object.entries(data.ETAs))
-    for (const row of rows) {
-      const routeId = routeMap[String(row.routeId)];
-      if (!routeId || row.error != null || staleRow(row, timeZone, now) || row.etaUtc * 1000 < now)
-        continue;
-      arrivals.push(toArrival(row, routeId, stopId, 0));
-    }
-  return distinctArrivals(arrivals);
+  return readEtas(body, routeMap, timeZone, now).arrivals;
 }
 /** Times this close at adjacent pattern positions are one estimate printed twice. */
 const STACKED_SECONDS = 2;
@@ -231,15 +249,21 @@ export async function fetchPassioBoardArrivals(
           const row = decodeEtaRow(value);
           // The board prints no time for this row, so it lists no departure.
           if (row.etaR === "") continue;
-          const routeId = row.routeGroupId === undefined ? "" : String(row.routeGroupId);
-          if (asksFor && routeId && options.routeIds?.size && !options.routeIds.has(routeId))
+          // A tenant without route groups sends null and names the static route itself.
+          const group = row.routeGroupId;
+          const routeId = String((group === null ? row.routeId : group) ?? "");
+          if (!routeId) throw new Error("Passio row without a route");
+          if (asksFor && options.routeIds?.size && !options.routeIds.has(routeId)) {
+            // Only a route group is known to name a static route.
+            if (group === null) incomplete = true;
             continue;
-          if (!routeId || staleRow(row, feed.timeZone, now)) {
+          }
+          if (staleRow(row, feed.timeZone, now)) {
             if (asksFor) incomplete = true;
             continue;
           }
           // The pattern position tells a loop's first call from the arrival that ends it.
-          const position = Number(row.theStop.position);
+          const position = Number(row.theStop.position ?? NaN);
           if (asksFor && row.etaUtc * 1000 < now - interval) continue;
           // A bus the board still lists as arriving stays due, or a dwelling bus would vanish.
           const due = Math.max(row.etaUtc * 1000, now + interval);
@@ -350,20 +374,11 @@ export async function fetchPassioArrivals(
       const data = {
         ETAs: placeholder === undefined || isNoVehicles(placeholder) ? listed : { placeholder },
       };
-      const decoded = Schema.decodeUnknownSync(etaSchema)(data);
       const now = (options.now ?? Date.now)();
-      const unusable = Object.values(decoded.ETAs)
-        .flat()
-        .some(
-          (row) =>
-            !feed.routeMap[String(row.routeId)] ||
-            row.error != null ||
-            staleRow(row, feed.timeZone, now),
-        );
-      const predictions = decodePassioEtas(data, feed.routeMap, feed.timeZone, now);
-      if (unusable) failed++;
+      const read = readEtas(data, feed.routeMap, feed.timeZone, now);
+      if (read.unusable > 0) failed++;
       arrivals.push(
-        ...predictions.filter(
+        ...read.arrivals.filter(
           (a) =>
             a.stopId === request &&
             (!options.routeIds?.size || options.routeIds.has(a.routeId)) &&

@@ -465,6 +465,8 @@ often.
 The feed declares the board `url`, the tenant's `userId` (the GTFS `agency_id`
 on the tenants checked) and `timeZone`. No pattern map is needed: each row's
 `routeGroupId` is the static `route_id`, and its `tripId` joins static trips.
+A tenant without route groups sends `null`, and the row's `routeId` is used. A row
+of such a tenant on a route the card doesn't list marks the read partial.
 The boards sign some trip IDs negative; Core drops the sign, which leaves the
 static trip on the same route and stop position.
 
