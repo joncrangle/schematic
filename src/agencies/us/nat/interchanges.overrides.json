@@ -36,6 +36,26 @@
   ],
   "hubs": [
     {
+      "id": "flixbus-us-neo-transit-neotransithub",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "La Grande Bus Station",
+          "feedStopIds": ["1e6e4e25-e311-47fd-92cf-c4829424d136"]
+        },
+        {
+          "agencyId": "kayak-public-transit",
+          "stationId": "la-grande-hub",
+          "stationName": "La Grande Transit Hub"
+        },
+        { "agencyId": "neo-transit", "stationId": "transit-hub", "stationName": "NEO Transit Hub" }
+      ],
+      "badgeOffsets": {
+        "kayak-public-transit": { "dx": -80.45, "dy": 0 },
+        "neo-transit": { "dx": 0, "dy": 36 }
+      }
+    },
+    {
       "id": "amtrak-frta-pvta-northampton",
       "endpoints": [
         { "agencyId": "amtrak", "stationName": "Northampton", "feedStopIds": ["NHT"] },

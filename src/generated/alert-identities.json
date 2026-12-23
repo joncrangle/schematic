@@ -3265,6 +3265,14 @@
       },
       "tripBuckets": 1
     },
+    "kayak-public-transit": {
+      "sourceHash": "a99fbe268859cf9b2e07bd7f486a66ed5528bbae0d5cde5626e9c4cf6fc12e56",
+      "generation": "e84d648558c4635dce5dd181580267da6522e84b3e8cd453ddc3ff5933ab581d",
+      "scope": {
+        "hash": "d380152d135deea257fe0e41fecbbefe137165da5584a78e51670907bc087d9e",
+        "bytes": 1921
+      }
+    },
     "kelowna": {
       "sourceHash": "5500bf7af93f9554f4f641e9820254eb06140df3b01b9225af7ea075f6a7941e",
       "generation": "d1c910fae9ded20898a88907589f3528432a415b60b5d9531f5917c3d25dfd42",
