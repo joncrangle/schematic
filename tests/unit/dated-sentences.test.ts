@@ -662,6 +662,11 @@ describe("a full closure stated in a notice that can't be split", () => {
   it.each<[string, string[]]>([
     ["There will be no service on Friday, December 25. Have a great season.", ["2026-12-25"]],
     ["We will be closed on Christmas Day. Have a great season.", ["2026-12-25"]],
+    [
+      "No service Christmas Day or New Year's Day. Service ends early both eves @6pm. See specifics: https://www.example.com/no-service-christmas-day/",
+      ["2026-12-25", "2027-01-01"],
+    ],
+    ["No service on Christmas Day. See specifics: Route 5 runs.", []],
     ["No service on Christmas Day or New Year's Day.", ["2026-12-25", "2027-01-01"]],
     ["We're closed on January 1. Merry Christmas and Happy New Year!", ["2027-01-01"]],
     ["On December 25, 2026, we will be closed. Call 555-010-5525.", ["2026-12-25"]],
