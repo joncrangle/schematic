@@ -1,0 +1,421 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 620,
+  "lines": [
+    {
+      "id": "IH",
+      "name": "Island Hopper",
+      "color": "#73B85B",
+      "points": [
+        {
+          "x": 720,
+          "y": 180
+        },
+        {
+          "x": 720,
+          "y": 400
+        },
+        {
+          "x": 660,
+          "y": 460
+        },
+        {
+          "x": 260,
+          "y": 460
+        },
+        {
+          "x": 260,
+          "y": 300
+        },
+        {
+          "x": 720,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "LKS",
+      "name": "Lower Keys Shuttle",
+      "color": "#E377C2",
+      "points": [
+        {
+          "x": 200,
+          "y": 214
+        },
+        {
+          "x": 248,
+          "y": 214
+        },
+        {
+          "x": 320,
+          "y": 286
+        },
+        {
+          "x": 820,
+          "y": 286
+        },
+        {
+          "x": 856,
+          "y": 250
+        },
+        {
+          "x": 1080,
+          "y": 250
+        },
+        {
+          "x": 1140,
+          "y": 190
+        },
+        {
+          "x": 1320,
+          "y": 190
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "whitehead-eaton",
+      "name": "Whitehead & Eaton",
+      "x": 200,
+      "y": 214,
+      "lines": ["LKS"],
+      "label": {
+        "x": 200,
+        "y": 180,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "truman-white",
+      "name": "Truman & White",
+      "x": 360,
+      "y": 293,
+      "lines": ["LKS", "IH"],
+      "label": {
+        "x": 360,
+        "y": 258,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "n-roosevelt-key-plaza",
+      "name": "Key Plaza",
+      "x": 540,
+      "y": 293,
+      "lines": ["LKS", "IH"],
+      "label": {
+        "x": 540,
+        "y": 338,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "us1-3rd-street",
+      "name": "US1 & 3rd Street",
+      "x": 720,
+      "y": 293,
+      "lines": ["LKS", "IH"],
+      "label": {
+        "x": 748,
+        "y": 328,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "college-florida-keys",
+      "name": "College of the Florida Keys",
+      "x": 720,
+      "y": 180,
+      "lines": ["IH"],
+      "label": {
+        "x": 720,
+        "y": 146,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "key-west-airport",
+      "name": "Key West Airport",
+      "x": 580,
+      "y": 460,
+      "lines": ["IH"],
+      "label": {
+        "x": 580,
+        "y": 500,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "higgs-beach",
+      "name": "Higgs Beach",
+      "x": 400,
+      "y": 460,
+      "lines": ["IH"],
+      "label": {
+        "x": 400,
+        "y": 500,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "whitehead-greene",
+      "name": "Whitehead & Greene",
+      "x": 260,
+      "y": 380,
+      "lines": ["IH"],
+      "label": {
+        "x": 232,
+        "y": 385,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sugarloaf-key",
+      "name": "Sugarloaf Key",
+      "x": 940,
+      "y": 250,
+      "lines": ["LKS"],
+      "label": {
+        "x": 940,
+        "y": 290,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "big-pine-key",
+      "name": "Big Pine Key",
+      "x": 1070,
+      "y": 250,
+      "lines": ["LKS"],
+      "label": {
+        "x": 1070,
+        "y": 216,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "marathon-home-depot",
+      "name": "Marathon Home Depot",
+      "x": 1200,
+      "y": 190,
+      "lines": ["LKS"],
+      "label": {
+        "x": 1200,
+        "y": 230,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "marathon-holiday-inn",
+      "name": "Marathon Holiday Inn",
+      "x": 1320,
+      "y": 190,
+      "lines": ["LKS"],
+      "label": {
+        "x": 1320,
+        "y": 156,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "IH": [
+      "college-florida-keys",
+      "us1-3rd-street",
+      "key-west-airport",
+      "higgs-beach",
+      "whitehead-greene",
+      "truman-white",
+      "n-roosevelt-key-plaza"
+    ],
+    "LKS": [
+      "whitehead-eaton",
+      "truman-white",
+      "n-roosevelt-key-plaza",
+      "us1-3rd-street",
+      "sugarloaf-key",
+      "big-pine-key",
+      "marathon-home-depot",
+      "marathon-holiday-inn"
+    ]
+  },
+  "stationAliases": {
+    "id:157388": "whitehead-eaton",
+    "id:157460": "truman-white",
+    "id:157453": "truman-white",
+    "id:157465": "n-roosevelt-key-plaza",
+    "id:157482": "us1-3rd-street",
+    "id:157390": "college-florida-keys",
+    "id:198762": "key-west-airport",
+    "id:227405": "higgs-beach",
+    "id:227408": "whitehead-greene",
+    "id:227426": "whitehead-greene",
+    "id:157450": "sugarloaf-key",
+    "id:157418": "sugarloaf-key",
+    "id:157423": "big-pine-key",
+    "id:157441": "big-pine-key",
+    "id:157402": "marathon-home-depot",
+    "id:157394": "marathon-holiday-inn"
+  },
+  "badges": [
+    {
+      "line": "IH",
+      "num": "IH",
+      "x": 320,
+      "y": 492,
+      "color": "#73B85B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "LKS",
+      "num": "LKS",
+      "x": 870,
+      "y": 214,
+      "color": "#E377C2",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 70,
+      "maxX": 1400,
+      "minY": 110,
+      "maxY": 530
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -81.8047,
+    "refLonEast": -81.019,
+    "refXWest": 200,
+    "refXEast": 1320,
+    "refLatNorth": 24.7323,
+    "refLatSouth": 24.5526,
+    "refYNorth": 190,
+    "refYSouth": 460
+  },
+  "stationIndex": [
+    {
+      "id": "big-pine-key",
+      "schematicId": "big-pine-key",
+      "name": "Big Pine Key",
+      "lat": 24.669572,
+      "lon": -81.357625,
+      "lines": ["LKS"],
+      "platformIds": ["157423", "157441"],
+      "departureRouteIds": ["5918"]
+    },
+    {
+      "id": "157390",
+      "schematicId": "college-florida-keys",
+      "name": "College of the Florida Keys",
+      "lat": 24.581593,
+      "lon": -81.743742,
+      "lines": ["IH"],
+      "platformIds": ["157390"],
+      "departureRouteIds": ["5918", "9636"]
+    },
+    {
+      "id": "227405",
+      "schematicId": "higgs-beach",
+      "name": "Higgs Beach",
+      "lat": 24.5476022,
+      "lon": -81.7870964,
+      "lines": ["IH"],
+      "platformIds": ["227405"],
+      "departureRouteIds": ["9636"]
+    },
+    {
+      "id": "157465",
+      "schematicId": "n-roosevelt-key-plaza",
+      "name": "Key Plaza",
+      "lat": 24.566962,
+      "lon": -81.770822,
+      "lines": ["IH", "LKS"],
+      "platformIds": ["157465"],
+      "departureRouteIds": ["5918", "9636"]
+    },
+    {
+      "id": "198762",
+      "schematicId": "key-west-airport",
+      "name": "Key West Airport",
+      "lat": 24.5525987,
+      "lon": -81.755698,
+      "lines": ["IH"],
+      "platformIds": ["198762"],
+      "departureRouteIds": ["9636"]
+    },
+    {
+      "id": "157394",
+      "schematicId": "marathon-holiday-inn",
+      "name": "Marathon Holiday Inn",
+      "lat": 24.732257,
+      "lon": -81.018977,
+      "lines": ["LKS"],
+      "platformIds": ["157394"],
+      "departureRouteIds": ["5918"]
+    },
+    {
+      "id": "157402",
+      "schematicId": "marathon-home-depot",
+      "name": "Marathon Home Depot",
+      "lat": 24.71365,
+      "lon": -81.08496,
+      "lines": ["LKS"],
+      "platformIds": ["157402"],
+      "departureRouteIds": ["5918"]
+    },
+    {
+      "id": "sugarloaf-key",
+      "schematicId": "sugarloaf-key",
+      "name": "Sugarloaf Key",
+      "lat": 24.657894,
+      "lon": -81.52975,
+      "lines": ["LKS"],
+      "platformIds": ["157418", "157450"],
+      "departureRouteIds": ["5918"]
+    },
+    {
+      "id": "truman-white",
+      "schematicId": "truman-white",
+      "name": "Truman & White",
+      "lat": 24.55634,
+      "lon": -81.790967,
+      "lines": ["IH", "LKS"],
+      "platformIds": ["157453", "157460"],
+      "departureRouteIds": ["5918", "9636"]
+    },
+    {
+      "id": "157482",
+      "schematicId": "us1-3rd-street",
+      "name": "US1 & 3rd Street",
+      "lat": 24.574123,
+      "lon": -81.738442,
+      "lines": ["IH", "LKS"],
+      "platformIds": ["157482"],
+      "departureRouteIds": ["5918", "9636"]
+    },
+    {
+      "id": "157388",
+      "schematicId": "whitehead-eaton",
+      "name": "Whitehead & Eaton",
+      "lat": 24.556112,
+      "lon": -81.804727,
+      "lines": ["LKS"],
+      "platformIds": ["157388"],
+      "departureRouteIds": ["5918"]
+    },
+    {
+      "id": "whitehead-greene",
+      "schematicId": "whitehead-greene",
+      "name": "Whitehead & Greene",
+      "lat": 24.5583401,
+      "lon": -81.806241,
+      "lines": ["IH"],
+      "platformIds": ["227408", "227426"],
+      "departureRouteIds": ["9636"]
+    }
+  ]
+}
