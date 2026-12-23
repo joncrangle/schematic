@@ -1,0 +1,139 @@
+{
+  "id": "waco-transit",
+  "name": "Waco Transit",
+  "shortName": "Waco Transit",
+  "serviceArea": "Waco, Texas",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "tx"
+  },
+  "bounds": [
+    {
+      "minLat": 31.458,
+      "maxLat": 31.644,
+      "minLon": -97.222,
+      "maxLon": -97.082
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Waco Transit System (City of Waco)",
+    "url": "https://www.waco-texas.com/Departments/Transit-System",
+    "license": "No explicit reuse terms were found for the published GTFS and TransLoc feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Waco Transit GTFS",
+        "url": "https://wacotransit.transloc.com/Secure/Admin/Reports/GTFSDownload.aspx",
+        "cacheFileName": "waco-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#004B87",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "transloc",
+        "format": "json",
+        "url": "https://wacotransit.transloc.com/Services/JSONPRelay.svc",
+        "routeIds": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "8",
+          "9",
+          "10",
+          "23",
+          "24",
+          "25",
+          "32",
+          "36",
+          "44",
+          "45",
+          "46",
+          "47",
+          "56"
+        ],
+        "idPrefix": "TL-",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "routeShortNames": {
+    "TL-2": "1",
+    "TL-3": "2",
+    "TL-4": "3",
+    "TL-5": "4",
+    "TL-6": "5",
+    "TL-32": "6",
+    "TL-8": "7 Odd",
+    "TL-9": "7 Even",
+    "TL-10": "8",
+    "TL-56": "9",
+    "TL-44": "10",
+    "TL-36": "La Salle",
+    "TL-23": "Event 1",
+    "TL-24": "Event 2",
+    "TL-25": "Event 3",
+    "TL-45": "Pre Game",
+    "TL-46": "Post Game",
+    "TL-47": "Heritage"
+  },
+  "popularSurfaceRoutes": ["TL-32", "TL-56", "TL-8", "TL-2", "TL-5", "TL-6"],
+  "cityPresets": [
+    {
+      "name": "Downtown Transit Terminal",
+      "lat": 31.5519,
+      "lon": -97.1327
+    },
+    {
+      "name": "TSTC Campus",
+      "lat": 31.6398,
+      "lon": -97.0877
+    },
+    {
+      "name": "Ascension Providence",
+      "lat": 31.5159,
+      "lon": -97.1994
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Chicago",
+    "lineIds": ["TL-2", "TL-5", "TL-6", "TL-8", "TL-32", "TL-56"],
+    "routeNames": {
+      "TL-2": ["Route 1"],
+      "TL-3": ["Route 2"],
+      "TL-4": ["Route 3"],
+      "TL-5": ["Route 4"],
+      "TL-6": ["Route 5"],
+      "TL-32": ["Route 6"],
+      "TL-8": ["Route 7"],
+      "TL-10": ["Route 8"],
+      "TL-56": ["Route 9"],
+      "TL-44": ["Route 10"]
+    }
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "transloc-messages",
+      "url": "https://wacotransit.transloc.com/Services/JSONPRelay.svc/GetTwitterJSON",
+      "language": "en",
+      "pollIntervalSeconds": 300,
+      "coverage": "partial"
+    }
+  ]
+}
