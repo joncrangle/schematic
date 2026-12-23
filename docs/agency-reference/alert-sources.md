@@ -494,7 +494,9 @@ labelled fields.
 `Detour`, `Alternative stops`/`Stops missed`/`Stops`/`Stop`. A colon alone
 doesn't make a label (Milton's `Route 9A:` is prose). A label with nothing after
 it adopts the lines beneath, which is where YRT puts a bare `Detour:`. Dates
-accept abbreviated months and inherit the posting year when none is stated.
+accept abbreviated months. A yearless `When` date takes the occurrence nearest
+the posting date, whatever weekday it names, and a lone return to service takes
+the first one from the posting day on.
 
 The GHD crawler also follows same-origin articles titled `affected services`
 within its page ceiling and replaces their summaries with the dated article
@@ -1811,7 +1813,10 @@ Direction-suffixed route tokens match aliases declared in `routeNames`.
 A board with `data-alerts-type` cards links same-origin detail pages. The detail
 page's `body-blocks`, `affected-lines`, and `date-published` fields preserve copy,
 route chips, closed-stop IDs and labelled French service dates. General notices
-can omit the route list. The crawl shares the ten-page ceiling and stale-on-
+can omit the route list. A yearless date in these pages, or in a municipal
+article, belongs to the next year when its month is over half a year behind the
+posting's. An end without a clock includes its day, and an unreadable date
+leaves that end of the period open. The crawl shares the ten-page ceiling and stale-on-
 incomplete behavior of other web sources. Set `cloudflareMaxCrawlPages` when
 the complete verified board needs more than the default three pages. Both the
 index contract and detail fixtures run against TypeScript and Rust.

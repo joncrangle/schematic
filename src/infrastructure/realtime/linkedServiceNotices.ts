@@ -19,31 +19,43 @@ function elements(node: Node): Element[] {
 const attr = (n: Element, key: string) => n.attrs.find((a) => a.name === key)?.value;
 const hasClass = (n: Element, key: string) => attr(n, "class")?.split(/\s+/u).includes(key);
 const plain = (n: Node) => stripHtml(serializeOuter(n)).replace(/\s+/gu, " ").trim();
-function serviceTime(text: string, year: string, zone: string): number | undefined {
+const MONTHS = [
+  "janvier",
+  "février",
+  "mars",
+  "avril",
+  "mai",
+  "juin",
+  "juillet",
+  "août",
+  "septembre",
+  "octobre",
+  "novembre",
+  "décembre",
+];
+const monthIn = (text: string) =>
+  MONTHS.findIndex((name) => new RegExp(`\\d\\s*(?:er)?\\s+${name}`, "iu").test(text));
+/** Prose can follow a date, as in "Date de fin : 28 mars Un service spécial". */
+const leadingDate = (value: string | undefined) =>
+  /^.*?\d{1,2}(?:er)?\s+\p{L}+(?:\s+20\d{2})?(?:\s*,?\s*\d{1,2}\s*h(?:\s*\d{2})?)?/iu.exec(
+    value ?? "",
+  )?.[0] ?? value;
+/** An unreadable date is unknown, which leaves that end of the period open. */
+function serviceTime(text: string, year: string, zone: string, isEnd = false): number | undefined {
   if (/indéterminée?|nouvel ordre/iu.test(text)) return undefined;
   const m =
-    /^(\d{1,2})\s+(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)(?:\s+(20\d{2}))?\s*,?\s*(?:(\d{1,2})\s*h\s*(\d{2})?)?$/iu.exec(
+    /^(\d{1,2})(?:er)?\s+(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)(?:\s+(20\d{2}))?\s*,?\s*(?:(\d{1,2})\s*h\s*(\d{2})?)?$/iu.exec(
       text.trim().replace(/^(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\s+/iu, ""),
     );
-  if (!m) throw new Error("Unreadable linked advisory period");
-  const months = [
-    "janvier",
-    "février",
-    "mars",
-    "avril",
-    "mai",
-    "juin",
-    "juillet",
-    "août",
-    "septembre",
-    "octobre",
-    "novembre",
-    "décembre",
-  ];
-  return parseWallClock(
-    `${m[3] ?? year}-${String(months.indexOf(m[2].toLowerCase()) + 1).padStart(2, "0")}-${m[1].padStart(2, "0")} ${String(m[4] ?? 0).padStart(2, "0")}:${m[5] ?? "00"}:00`,
-    zone,
-  );
+  if (!m) return undefined;
+  const day = `${m[3] ?? year}-${String(MONTHS.indexOf(m[2].toLowerCase()) + 1).padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+  // An end without a clock includes its day.
+  if (isEnd && !m[4]) {
+    parseWallClock(`${day} 00:00:00`, zone);
+    const next = new Date(Date.parse(day) + 86400000).toISOString().slice(0, 10);
+    return parseWallClock(`${next} 00:00:00`, zone);
+  }
+  return parseWallClock(`${day} ${String(m[4] ?? 0).padStart(2, "0")}:${m[5] ?? "00"}:00`, zone);
 }
 /** Linked cards declare scope; their detail page owns wording, closure targets and periods. */
 export function decodeLinkedServiceNotices(
@@ -202,10 +214,18 @@ export function decodeLinkedServiceNotices(
       ...(routeId ? { routeId } : {}),
     })),
   );
-  const start = /Début\s*:\s*(.*?)(?=\s+Fin\s*:|\s+Raison\s*:|\s+Arrêts|$)/iu.exec(text)?.[1];
-  const end = /Fin\s*:\s*(.*?)(?=\s+Raison\s*:|\s+Arrêts|$)/iu.exec(text)?.[1];
-  let startsAt = start ? (serviceTime(start, year, timeZone) ?? 0) : 0;
-  let endsAt = end ? serviceTime(end, year, timeZone) : undefined;
+  const start = leadingDate(
+    /Début\s*:\s*(.*?)(?=(?:\s+Date de)?\s+Fin\s*:|\s+Raison\s*:|\s+Arrêts|$)/iu.exec(text)?.[1],
+  );
+  const end = leadingDate(/Fin\s*:\s*(.*?)(?=\s+Raison\s*:|\s+Arrêts|$)/iu.exec(text)?.[1]);
+  const postedMonth = monthIn(plain(publication));
+  // A yearless month over half a year behind the posting's is next year's.
+  const yearOf = (value: string) => {
+    const month = monthIn(value);
+    return Number(year) + Number(month >= 0 && postedMonth - month > 6);
+  };
+  let startsAt = start ? (serviceTime(start, String(yearOf(start)), timeZone) ?? 0) : 0;
+  let endsAt = end ? serviceTime(end, String(yearOf(end)), timeZone, true) : undefined;
   const dateSection = all.find((n) => hasClass(n, "date-section"));
   const range =
     dateSection &&
@@ -224,7 +244,17 @@ export function decodeLinkedServiceNotices(
       .slice(0, 10);
     endsAt = parseWallClock(`${nextDate} 00:00:00`, timeZone);
   }
-  if (endsAt !== undefined && endsAt < startsAt) throw new Error("Reversed linked advisory period");
+  if (endsAt !== undefined && endsAt < startsAt) {
+    const isYearless = (value: string | undefined): value is string =>
+      value !== undefined && !/\b20\d{2}\b/u.test(value);
+    // Posted in January, "28 décembre" to "8 janvier" began last year.
+    if (isYearless(start) && monthIn(start) - postedMonth > 6)
+      startsAt = serviceTime(start, String(yearOf(start) - 1), timeZone) ?? 0;
+    else
+      endsAt = isYearless(end)
+        ? serviceTime(end, String(yearOf(end) + 1), timeZone, true)
+        : undefined;
+  }
   return {
     feed: {
       ...feed,

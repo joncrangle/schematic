@@ -1157,13 +1157,15 @@ pub fn build_gtfs_entity_at(
             .get("when")
             .map(|s| s.as_str())
             .filter(|s| !s.trim().is_empty());
-        let anchor = item
+        let posted = item
             .posting_date
             .as_deref()
-            .and_then(|date| parse_posted_at(date, time_zone, year_in_zone(now, time_zone)))
-            .unwrap_or(now);
-        let default_year = year_in_zone(anchor, time_zone);
-        let mut period = parse_period_lexical(stated_when, time_zone, default_year);
+            .and_then(|date| parse_posted_at(date, time_zone, year_in_zone(now, time_zone)));
+        let anchor = posted.unwrap_or(now);
+        let mut period = match stated_when {
+            Some(when) => labeled_period(when, time_zone, posted, now),
+            None => vec![TimeRange::default()],
+        };
         let range = &mut period[0];
         if range.start.is_none() {
             range.start = Some(anchor.max(0) as u64);
@@ -1311,8 +1313,8 @@ fn accordion_routes_and_period(
         .chain(texts.first())
         .find(|line| !extract_dates(line, NEAREST_YEAR_PROBE).is_empty());
     let mut period = match stated.copied() {
-        Some(line) => accordion_period(line, time_zone, now),
-        None => parse_period_lexical(None, time_zone, year_in_zone(now, time_zone)),
+        Some(line) => accordion_period(line, time_zone, start_year_for(line, now, time_zone, true)),
+        None => vec![TimeRange::default()],
     };
     let range = &mut period[0];
     if range.start.is_none() {
@@ -1331,7 +1333,7 @@ const NEAREST_YEAR_PROBE: i32 = 2000;
 /// years whose date matches a stated weekday when the prose supplies one. The
 /// source has no posting date or year, so a date with neither weekday nor year
 /// remains ambiguous. The TypeScript `startYearFor` reads the same rule.
-fn start_year_for(line: &str, now: i64, time_zone: &Zone) -> i32 {
+fn start_year_for(line: &str, now: i64, time_zone: &Zone, trusts_weekday: bool) -> i32 {
     let current = year_in_zone(now, time_zone);
     let Some(first) = extract_dates(line, NEAREST_YEAR_PROBE).first().copied() else {
         return current;
@@ -1339,7 +1341,9 @@ fn start_year_for(line: &str, now: i64, time_zone: &Zone) -> i32 {
     if first.year() != NEAREST_YEAR_PROBE {
         return first.year();
     }
-    let weekday = weekday_before_first_date(line, first);
+    let weekday = trusts_weekday
+        .then(|| weekday_before_first_date(line, first))
+        .flatten();
     let valid_candidates = (current - 7..=current + 7)
         .filter_map(|year| {
             let date = chrono::NaiveDate::from_ymd_opt(year, first.month(), first.day())?;
@@ -1399,16 +1403,37 @@ fn weekday_before_first_date(line: &str, first: chrono::NaiveDate) -> Option<chr
 
 /// A period read with the start's year, whose yearless end is the first
 /// occurrence on or after the start: "December 28 to January 4" ends next year.
-fn accordion_period(line: &str, time_zone: &Zone, now: i64) -> Vec<TimeRange> {
-    let year = start_year_for(line, now, time_zone);
+fn accordion_period(line: &str, time_zone: &Zone, year: i32) -> Vec<TimeRange> {
     let mut period = parse_period_lexical(Some(line), time_zone, year);
     let range = &mut period[0];
     if let (Some(start), Some(end)) = (range.start, range.end)
         && end < start
     {
         range.end = parse_period_lexical(Some(line), time_zone, year + 1)[0].end;
+        let stated_year = regex::Regex::new(r"\b20\d{2}\b").unwrap();
+        // "December 28 to January 8, 2027" lends its one year to both dates.
+        if range.end.is_some_and(|end| end < start) && stated_year.find_iter(line).count() == 1 {
+            let yearless = stated_year.replace(line, "");
+            range.start = parse_period_lexical(Some(&yearless), time_zone, year - 1)[0].start;
+        }
     }
     period
+}
+
+/// A `When` field read against its posting date, which outweighs a mistyped
+/// weekday. A lone retirement is the first occurrence from the posting day on.
+fn labeled_period(when: &str, time_zone: &Zone, posted: Option<i64>, now: i64) -> Vec<TimeRange> {
+    let year = start_year_for(when, posted.unwrap_or(now), time_zone, false);
+    let period = accordion_period(when, time_zone, year);
+    let is_past = period[0].start.is_none()
+        && posted
+            .zip(period[0].end)
+            .is_some_and(|(posted, end)| (end as i64) < posted - 86_400);
+    if is_past {
+        parse_period_lexical(Some(when), time_zone, year + 1)
+    } else {
+        period
+    }
 }
 
 /// Whether a token ends its sentence, which stops a plural route phrase from
@@ -2007,15 +2032,15 @@ mod tests {
             .expect("fixed instant")
             .timestamp();
         assert_eq!(
-            start_year_for("Beginning Monday, October 5", now, &Zone::TORONTO),
+            start_year_for("Beginning Monday, October 5", now, &Zone::TORONTO, true),
             2026
         );
         assert_eq!(
-            start_year_for("Beginning Tuesday, November 3", now, &Zone::TORONTO),
+            start_year_for("Beginning Tuesday, November 3", now, &Zone::TORONTO, true),
             2026
         );
         assert_eq!(
-            start_year_for("Beginning November 3", now, &Zone::TORONTO),
+            start_year_for("Beginning November 3", now, &Zone::TORONTO, true),
             2027,
             "without a year or weekday, the nearest occurrence is the only available heuristic"
         );

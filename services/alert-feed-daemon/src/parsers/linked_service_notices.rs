@@ -45,31 +45,45 @@ pub fn index_urls(html: &str, source: &str) -> Result<Option<Vec<String>>, io::E
     }
     Ok(Some(urls))
 }
-fn service_time(text: &str, year: i32, zone: &Zone) -> Result<Option<i64>, io::Error> {
+const MONTHS: [&str; 12] = [
+    "janvier",
+    "février",
+    "mars",
+    "avril",
+    "mai",
+    "juin",
+    "juillet",
+    "août",
+    "septembre",
+    "octobre",
+    "novembre",
+    "décembre",
+];
+fn month_in(text: &str) -> Option<i32> {
+    MONTHS
+        .iter()
+        .position(|name| rx(&format!(r"(?i)\d\s*(?:er)?\s+{name}")).is_match(text))
+        .map(|month| month as i32)
+}
+/// An unreadable date is unknown, which leaves that end of the period open.
+fn service_time(
+    text: &str,
+    year: i32,
+    zone: &Zone,
+    is_end: bool,
+) -> Result<Option<i64>, io::Error> {
     if rx("(?i)indéterminée?|nouvel ordre").is_match(text) {
         return Ok(None);
     }
     let re = rx(
-        r"(?i)^(\d{1,2})\s+(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)(?:\s+(20\d{2}))?\s*,?\s*(?:(\d{1,2})\s*h\s*(\d{2})?)?$",
+        r"(?i)^(\d{1,2})(?:er)?\s+(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)(?:\s+(20\d{2}))?\s*,?\s*(?:(\d{1,2})\s*h\s*(\d{2})?)?$",
     );
     let cleaned = rx(r"(?i)^(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\s+")
         .replace(text.trim(), "");
-    let c = re.captures(&cleaned).ok_or_else(invalid)?;
-    let months = [
-        "janvier",
-        "février",
-        "mars",
-        "avril",
-        "mai",
-        "juin",
-        "juillet",
-        "août",
-        "septembre",
-        "octobre",
-        "novembre",
-        "décembre",
-    ];
-    let month = months
+    let Some(c) = re.captures(&cleaned) else {
+        return Ok(None);
+    };
+    let month = MONTHS
         .iter()
         .position(|m| *m == c[2].to_lowercase())
         .unwrap()
@@ -79,7 +93,13 @@ fn service_time(text: &str, year: i32, zone: &Zone) -> Result<Option<i64>, io::E
             .and_then(|v| v.as_str().parse().ok())
             .unwrap_or(default)
     };
-    let date = NaiveDate::from_ymd_opt(number(3, year as u32) as i32, month as u32, number(1, 0))
+    let mut day =
+        NaiveDate::from_ymd_opt(number(3, year as u32) as i32, month as u32, number(1, 0));
+    // An end without a clock includes its day.
+    if is_end && c.get(4).is_none() {
+        day = day.and_then(|day| day.succ_opt());
+    }
+    let date = day
         .and_then(|d| d.and_hms_opt(number(4, 0), number(5, 0), 0))
         .ok_or_else(invalid)?;
     Ok(Some(
@@ -184,8 +204,9 @@ pub fn decode_detail(
         .collect::<Vec<_>>()
         .join(" ");
     let text = plain(body);
-    let year = rx(r"\b20\d{2}\b")
-        .find(&plain(publication))
+    let published = plain(publication);
+    let year: i32 = rx(r"\b20\d{2}\b")
+        .find(&published)
         .and_then(|m| m.as_str().parse().ok())
         .ok_or_else(invalid)?;
     if description.is_empty() {
@@ -235,22 +256,45 @@ pub fn decode_detail(
             }
         })
         .collect();
+    // Prose can follow a date, as in "Date de fin : 28 mars Un service spécial".
+    let leading_date =
+        rx(r"(?i)^.*?\d{1,2}(?:er)?\s+\p{L}+(?:\s+20\d{2})?(?:\s*,?\s*\d{1,2}\s*h(?:\s*\d{2})?)?");
     let extract = |label: &str, following: &str| {
         let r = rx(&format!(r"(?i){label}\s*:\s*(.*)"));
         r.captures(&text).map(|c| {
-            let tail = c[1].to_owned();
-            rx(following)
-                .find(&tail)
-                .map_or_else(|| tail.clone(), |m| tail[..m.start()].to_owned())
+            let tail = &c[1];
+            let value = rx(following)
+                .find(tail)
+                .map_or(tail, |m| &tail[..m.start()]);
+            leading_date
+                .find(value)
+                .map_or(value, |m| m.as_str())
+                .to_owned()
         })
     };
-    let mut start = extract("Début", r"(?i)\s+(?:Fin|Raison)\s*:|\s+Arrêts")
-        .map(|v| service_time(&v, year, zone))
+    let posted_month = month_in(&published);
+    // How many months a stated date is ahead of the posting, by calendar month alone.
+    let ahead = |value: &str| {
+        month_in(value)
+            .zip(posted_month)
+            .map_or(0, |(month, posted)| month - posted)
+    };
+    // A yearless month over half a year behind the posting's is next year's.
+    let year_of = |value: &str| year + i32::from(ahead(value) < -6);
+    let stated_start = extract(
+        "Début",
+        r"(?i)(?:\s+Date de)?\s+Fin\s*:|\s+Raison\s*:|\s+Arrêts",
+    );
+    let stated_end = extract("Fin", r"(?i)\s+Raison\s*:|\s+Arrêts");
+    let mut start = stated_start
+        .as_deref()
+        .map(|v| service_time(v, year_of(v), zone, false))
         .transpose()?
         .flatten()
         .unwrap_or(0);
-    let mut end = extract("Fin", r"(?i)\s+Raison\s*:|\s+Arrêts")
-        .map(|v| service_time(&v, year, zone))
+    let mut end = stated_end
+        .as_deref()
+        .map(|v| service_time(v, year_of(v), zone, true))
         .transpose()?
         .flatten();
     if start == 0
@@ -263,12 +307,14 @@ pub fn decode_detail(
             &format!("{} {} {}", &range[1], &range[3], &range[4]),
             year,
             zone,
+            false,
         )?
         .ok_or_else(invalid)?;
         let last = service_time(
             &format!("{} {} {}", &range[2], &range[3], &range[4]),
             year,
             zone,
+            false,
         )?
         .ok_or_else(invalid)?;
         let next = chrono::DateTime::from_timestamp_millis(last)
@@ -287,7 +333,20 @@ pub fn decode_detail(
         );
     }
     if end.is_some_and(|end| end < start) {
-        return Err(invalid());
+        let yearless = |v: &&str| !rx(r"\b20\d{2}\b").is_match(v);
+        // Posted in January, "28 décembre" to "8 janvier" began last year.
+        if let Some(v) = stated_start
+            .as_deref()
+            .filter(yearless)
+            .filter(|v| ahead(v) > 6)
+        {
+            start = service_time(v, year_of(v) - 1, zone, false)?.unwrap_or(0);
+        } else {
+            end = match stated_end.as_deref().filter(yearless) {
+                Some(v) => service_time(v, year_of(v) + 1, zone, true)?,
+                None => None,
+            };
+        }
     }
     let mut notice = json!({"id":source,"title":title,"description":description,"routes":routes,"start_time":iso(start)});
     if let Some(end) = end {

@@ -370,10 +370,17 @@
       ]
     },
     {
-      "name": "rejects an ambiguous year-crossing article period",
+      "name": "ends a year-crossing article period in the next year",
       "html": "<main><h1>Bridge access closure</h1><section class=\"gs-news-details-meta\"><span class=\"gs-news-details-date\">Nov 05, 2024</span></section><section class=\"usn_cmp_text\"><div class=\"text\"><p>Construction from December 20 to January 5.</p><h2>Road closures</h2><p>Use <a href=\"/detour.pdf\">the detour map</a>.</p></div></section><section class=\"usn_cmp_reusablecomponents\"><p>Subscribe to our newsletter.</p></section></main>",
       "timeZone": "America/Toronto",
-      "error": true
+      "notices": [
+        {
+          "title": "Bridge access closure",
+          "description": "Construction from December 20 to January 5.\nRoad closures\nUse [the detour map](https://example.test/detour.pdf).",
+          "startsAt": 1734670800000,
+          "endsAt": 1736139599000
+        }
+      ]
     },
     {
       "name": "does not borrow an unrelated publication date",
@@ -1946,6 +1953,20 @@
           "description": "Eligible riders travel free.",
           "periodStartsAt": 1793854800000,
           "endsAt": 1794459600000
+        }
+      ]
+    },
+    {
+      "name": "linked yearless winter period ends in the year after its posting",
+      "html": "<main><h1>Service d’hiver</h1><div class=\"body-blocks\"><p>Date de début : 21 décembre Date de fin : 28 mars Un service spécial sera offert du 21 décembre au 3 janvier</p></div><div class=\"date-published\">Publié le 14 décembre 2026</div></main>",
+      "timeZone": "America/Toronto",
+      "notices": [
+        {
+          "id": "https://example.test/board",
+          "title": "Service d’hiver",
+          "description": "Date de début : 21 décembre Date de fin : 28 mars Un service spécial sera offert du 21 décembre au 3 janvier",
+          "periodStartsAt": 1797829200000,
+          "endsAt": 1806292800000
         }
       ]
     },

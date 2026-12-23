@@ -1371,7 +1371,7 @@ fn labelled_notice_period(
 
 /// Extracts only an explicit date range. Days listed after "service on" each get a range,
 /// so the days between them stay clear.
-fn article_date_ranges(text: &str, publication_year: i32) -> Vec<String> {
+fn article_date_ranges(text: &str, posted: chrono::NaiveDate) -> Vec<String> {
     let tokens: Vec<_> = text.split_whitespace().collect();
     let month = |index: usize| {
         tokens.get(index).is_some_and(|token| {
@@ -1443,8 +1443,9 @@ fn article_date_ranges(text: &str, publication_year: i32) -> Vec<String> {
         }
         let mut ranges = Vec::new();
         let mut listed = listed_day(index + 1);
-        let mut list_year = publication_year;
-        let mut previous_month = None;
+        let mut list_year = posted.year();
+        // January, posted in December, is next year's.
+        let mut previous_month = (posted.month0() as usize).checked_sub(6);
         while let Some((start, end)) = listed {
             let date = tokens[start..end].join(" ");
             let date = date.trim_end_matches([',', '.']);
@@ -1496,7 +1497,28 @@ fn article_date_ranges(text: &str, publication_year: i32) -> Vec<String> {
         if digits(end, 4, 4) {
             end += 1;
         }
-        return vec![tokens[index..end].join(" ")];
+        let stated = |at: usize| {
+            let number = |at: usize| tokens[at].trim_end_matches([',', '.']).parse::<i32>().ok();
+            let month = month_number(tokens[at]).map_or(0, |month| month as i32 + 1);
+            let year = digits(at + 2, 4, 4).then(|| number(at + 2)).flatten();
+            (tokens[at], month, number(at + 1).unwrap_or(0), year)
+        };
+        let (first_name, first_month, first_day, first_year) = stated(index + 1);
+        let last_at = end - 2 - usize::from(digits(end - 1, 4, 4));
+        let (last_name, last_month, last_day, last_year) = stated(last_at);
+        let crossing = i32::from((last_month, last_day) < (first_month, first_day));
+        let ahead = first_month - posted.month() as i32;
+        let start_year = first_year.unwrap_or(match last_year {
+            Some(year) => year - crossing,
+            None if ahead < -6 => posted.year() + 1,
+            // A range posted after it began in December started last year.
+            None if crossing == 1 && ahead > 6 => posted.year() - 1,
+            None => posted.year(),
+        });
+        let end_year = last_year.unwrap_or(start_year + crossing);
+        return vec![format!(
+            "from {first_name} {first_day}, {start_year} to {last_name} {last_day}, {end_year}"
+        )];
     }
     Vec::new()
 }
@@ -1829,8 +1851,9 @@ fn decode_route_list_article(
             .as_ref()
             .and_then(|m| m.get(3))
             .map_or(start, |m| m.as_str());
+        let stated = article_date_ranges(&format!("from {start} to {end}"), posted);
         let period = crate::util::time::parse_period_lexical(
-            Some(&format!("from {start} to {end}")),
+            stated.first().map(String::as_str),
             time_zone,
             posted.year(),
         );
@@ -1931,7 +1954,7 @@ fn decode_published_article(
         .map_err(|_| io::Error::other("Invalid article publication date"))?;
     let period_texts = paragraphs
         .iter()
-        .map(|line| article_date_ranges(line, posted.year()))
+        .map(|line| article_date_ranges(line, posted))
         .find(|ranges| !ranges.is_empty())
         .ok_or_else(|| io::Error::other("Article has no stated retirement"))?;
     let routes: Vec<_> = route_names

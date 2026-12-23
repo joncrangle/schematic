@@ -649,7 +649,7 @@ describe("GHD Digital advisory parity", () => {
     expect(retirement[0]!.endsAt).toBe(Date.UTC(2027, 0, 1, 4, 59, 59));
   });
 
-  it("keeps the posting year when the agency's date crosses UTC New Year", async () => {
+  it("reads January, posted on December 31, as the next day's year", async () => {
     const html = `<li class="gs-feed-list-item"><a class="gs-feed-list-title" href="/news/year-boundary">Route 58</a><p class="gs-feed-list-description">When: January 2</p><span class="gs-feed-list-date">December 31</span></li>`;
     const feed = await decodeGhdNewsServiceAdvisories({
       html,
@@ -658,7 +658,7 @@ describe("GHD Digital advisory parity", () => {
     });
 
     expect(feed.alerts[0]?.updatedAt).toBe(Date.UTC(2025, 11, 31, 5));
-    expect(feed.alerts[0]?.startsAt).toBe(Date.UTC(2025, 0, 2, 5));
+    expect(feed.alerts[0]?.startsAt).toBe(Date.UTC(2026, 0, 2, 5));
   });
 
   it("keeps prose numbers out of the route list", async () => {
