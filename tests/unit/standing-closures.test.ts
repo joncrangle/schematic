@@ -508,7 +508,11 @@ describe("a notice laid out as one part under each bare date", () => {
 });
 
 /** The days in the holiday season with a closure, each with the lines it reaches. */
-const seasonClosures = (title: string, description: string, manifest = agency) =>
+const seasonClosures = (
+  title: string,
+  description: string,
+  manifest: Partial<AgencyManifest> = agency,
+) =>
   ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-02"].flatMap(
     (day) =>
       closuresAt(`${day}T17:00:00Z`, { title, description }, manifest).map(
@@ -795,6 +799,59 @@ describe("an agency named beside offices that close", () => {
 
   it("takes shared offices as a closure when the title says that service stops", () => {
     expect(closed(OFFICES, "No service")).toEqual(["2026-12-25"]);
+  });
+});
+
+describe("a loss without a day, after a sentence that closes one", () => {
+  const OFFICES = "FAT and city offices will be closed on December 25.";
+  const LOSS = "There will be no bus service.";
+  const closed = (text: string, manifest?: Partial<AgencyManifest>) =>
+    seasonClosures("Holiday Schedule", text, manifest).map(([day]) => day);
+
+  it.each([
+    ["shared offices", `${OFFICES} ${LOSS}`],
+    ["its own offices", `Our offices will be closed on Christmas Day. ${LOSS}`],
+    ["the city's offices", `City offices will be closed on 12/25. ${LOSS}`],
+    ["the agency", `FAT will be closed on Friday, December 25, 2026. ${LOSS}`],
+    ["a loss that points back", `${OFFICES} Buses will not run that day.`],
+    ["a return the day after", `${OFFICES} ${LOSS} Service resumes December 26.`],
+  ])("takes the day of %s", (_, text) => {
+    expect(closed(text)).toEqual(["2026-12-25"]);
+  });
+
+  it("takes both days", () => {
+    const text = `Our offices will be closed on December 25 and January 1. ${LOSS}`;
+    expect(closed(text)).toEqual(["2026-12-25", "2027-01-01"]);
+  });
+
+  it("closes an agency named after its city's offices", () => {
+    expect(closed("City offices and FAT will be closed on December 25.")).toEqual(["2026-12-25"]);
+  });
+
+  it.each([
+    ["service running", `${OFFICES} Buses will run a regular schedule. ${LOSS}`],
+    ["service running after it", `${OFFICES} ${LOSS} Buses will run a regular schedule.`],
+    ["an early finish", `${OFFICES} Service ends at 6 p.m. on December 24. ${LOSS}`],
+    ["another day", `${OFFICES} Offices reopen December 26. ${LOSS}`],
+    ["a route", `${OFFICES} Route 5 will not run. ${LOSS}`],
+    ["a new line", `${OFFICES}\n${LOSS}`],
+    ["a heading", `${OFFICES}\nWeekends\n${LOSS}`],
+    ["an open day", `FAT will run on December 25. ${LOSS}`],
+    ["a closed route", `Route 5 will be closed on December 25. ${LOSS}`],
+    ["a closed stop", `The transit center will be closed on December 25. ${LOSS}`],
+    ["another agency", `Harbor Transit will be closed on December 25. ${LOSS}`],
+    ["a range", `FAT and city offices will be closed December 25 through January 1. ${LOSS}`],
+    ["part of the day", `${OFFICES} There will be no bus service after 6 p.m.`],
+    ["a place", `${OFFICES} There will be no bus service at the transit center.`],
+    ["one route's loss", `${OFFICES} There will be no bus service on Route 5.`],
+    ["other days", `${OFFICES} There will be no bus service on Sundays.`],
+    ["a condition", `${OFFICES} If it snows, there will be no bus service.`],
+  ])("carries no day across %s", (_, text) => {
+    expect(closed(text)).toEqual([]);
+  });
+
+  it("keeps an agency with trains open when only its buses stop", () => {
+    expect(closed(`${OFFICES} ${LOSS}`, { ...agency, modes: ["rail", "bus"] })).toEqual([]);
   });
 });
 
