@@ -13,6 +13,7 @@ import {
 import { normalizeRenderedAdvisoryBoard } from "./renderedAdvisoryBoard";
 import { normalizeSimplifyTransitAlerts } from "./simplifyTransitAlerts";
 import { normalizeTripshotRiderNotices } from "./tripshotRiderNotices";
+import { normalizeServiceMessageList } from "./serviceMessageList";
 import * as Schema from "effect/Schema";
 import type { JsonAlertParser } from "~/agencies/types";
 
@@ -210,6 +211,7 @@ export function normalizeVendorJsonAlerts(
   if (parser === "gtfs-alert-list") return normalizeGtfsAlertList(payload);
   if (parser === "simplify-transit-alerts") return normalizeSimplifyTransitAlerts(payload);
   if (parser === "tripshot-rider-notices") return normalizeTripshotRiderNotices(payload);
+  if (parser === "service-message-list") return normalizeServiceMessageList(payload);
   if (parser === "transloc-messages") {
     const records = Schema.decodeUnknownSync(
       Schema.Array(
