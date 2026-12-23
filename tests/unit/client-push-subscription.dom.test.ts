@@ -358,18 +358,42 @@ describe("Client Push Subscription Helpers & Lifecycle", () => {
       vi.unstubAllGlobals();
     });
 
-    it("is a no-op when there is no live subscription", async () => {
+    it("subscribes again after a repair lost the subscription, unless the rider turned push off", async () => {
       stubPushGlobalsGranted();
       localStorage.setItem(STORED_VAPID_KEY_STORAGE_KEY, SERVER_KEY_A);
       getVapidKeyMock.mockResolvedValue({ configured: true, publicKey: SERVER_KEY_B });
-      setupServiceWorkerWorld({ subscription: null });
+      const { registration, subscribe } = setupServiceWorkerWorld({
+        subscription: makeFakeSubscription(),
+      });
+      subscribe.mockImplementationOnce(() => {
+        throw new Error("push service unreachable");
+      });
 
-      const status = await checkAndHealPushSubscription(makePrefs());
+      expect(await checkAndHealPushSubscription(makePrefs())).toBe("failed");
+      registration.pushManager.getSubscription.mockResolvedValue(null);
+      expect(await checkAndHealPushSubscription(makePrefs())).toBe("healed");
+      expect(syncMock).toHaveBeenCalledTimes(1);
 
-      expect(status).toBe("not-needed");
-      expect(getVapidKeyMock).not.toHaveBeenCalled();
-      expect(syncMock).not.toHaveBeenCalled();
-      vi.unstubAllGlobals();
+      await unsubscribeFromPush();
+      subscribe.mockClear();
+      expect(await checkAndHealPushSubscription(makePrefs())).toBe("not-needed");
+      expect(subscribe).not.toHaveBeenCalled();
+    });
+
+    it("does not subscribe a rider who turns push off during a repair", async () => {
+      stubPushGlobalsGranted();
+      localStorage.setItem(STORED_VAPID_KEY_STORAGE_KEY, SERVER_KEY_A);
+      getVapidKeyMock.mockResolvedValue({ configured: true, publicKey: SERVER_KEY_B });
+      const stale = makeFakeSubscription();
+      stale.unsubscribe.mockImplementationOnce(async () => {
+        await unsubscribeFromPush();
+      });
+      const { subscribe } = setupServiceWorkerWorld({ subscription: stale });
+
+      await checkAndHealPushSubscription(makePrefs());
+
+      expect(subscribe).not.toHaveBeenCalled();
+      expect(getStoredVapidKey()).toBeNull();
     });
 
     it("skips healing when the last attempt was less than six hours ago", async () => {

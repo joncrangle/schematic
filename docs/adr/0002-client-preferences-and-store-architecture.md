@@ -57,7 +57,10 @@ Push health checks
 wait for preference hydration so key rotation cannot provision default favourites
 or commute windows over the saved policy. The provider reconciles an existing
 browser subscription after hydration and when connectivity returns, without
-requesting notification permission or creating a subscription. Its preference
+requesting notification permission. The stored push key records that the rider
+wants pushes. If a repair removed the subscription and could not replace it, the
+next check subscribes again. Turning push off, or finding notification permission
+withdrawn, clears that key first, so no repair subscribes that rider. Its preference
 mirrors and proactive/reactive healing share one queue. Healing reads the latest
 preferences at registration, then the provider mirrors current policy after it
 finishes. Failed mirrors receive up to three retries at five-second intervals.
