@@ -1,0 +1,464 @@
+{
+  "id": "ncrtd",
+  "name": "North Central RTD Blue Bus",
+  "shortName": "Blue Bus",
+  "serviceArea": "Espa\u00f1ola, Santa Fe and Taos, New Mexico",
+  "brandColor": "#1F4696",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nm"
+  },
+  "bounds": [
+    {
+      "minLat": 35.9504,
+      "maxLat": 36.0975,
+      "minLon": -106.1412,
+      "maxLon": -106.0348
+    },
+    {
+      "minLat": 36.2772,
+      "maxLat": 36.404,
+      "minLon": -105.6564,
+      "maxLon": -105.5706
+    },
+    {
+      "minLat": 35.6519,
+      "maxLat": 35.8207,
+      "minLon": -105.9929,
+      "maxLon": -105.9267
+    },
+    {
+      "minLat": 36.3975,
+      "maxLat": 36.5465,
+      "minLon": -105.6009,
+      "maxLon": -105.5411
+    },
+    {
+      "minLat": 35.9827,
+      "maxLat": 36.0128,
+      "minLon": -106.0148,
+      "maxLon": -105.8649
+    },
+    {
+      "minLat": 36.0907,
+      "maxLat": 36.1778,
+      "minLon": -106.05,
+      "maxLon": -105.9625
+    },
+    {
+      "minLat": 35.8754,
+      "maxLat": 35.9112,
+      "minLon": -106.138,
+      "maxLon": -106.0051
+    },
+    {
+      "minLat": 36.9029,
+      "maxLat": 36.9526,
+      "minLon": -107.0125,
+      "maxLon": -106.9274
+    },
+    {
+      "minLat": 36.1571,
+      "maxLat": 36.2057,
+      "minLon": -105.7429,
+      "maxLon": -105.6124
+    },
+    {
+      "minLat": 36.6925,
+      "maxLat": 36.8498,
+      "minLon": -105.618,
+      "maxLon": -105.5792
+    },
+    {
+      "minLat": 35.4849,
+      "maxLat": 35.6412,
+      "minLon": -106.0724,
+      "maxLon": -106.0071
+    },
+    {
+      "minLat": 35.7038,
+      "maxLat": 35.7374,
+      "minLon": -105.9049,
+      "maxLon": -105.8313
+    },
+    {
+      "minLat": 36.1173,
+      "maxLat": 36.1807,
+      "minLon": -106.2143,
+      "maxLon": -106.1528
+    },
+    {
+      "minLat": 36.8612,
+      "maxLat": 36.9111,
+      "minLon": -106.6196,
+      "maxLon": -106.5725
+    },
+    {
+      "minLat": 35.8709,
+      "maxLat": 35.8901,
+      "minLon": -106.3254,
+      "maxLon": -106.2739
+    },
+    {
+      "minLat": 36.1936,
+      "maxLat": 36.2276,
+      "minLon": -106.3261,
+      "maxLon": -106.2326
+    },
+    {
+      "minLat": 36.4272,
+      "maxLat": 36.5652,
+      "minLon": -105.7759,
+      "maxLon": -105.7296
+    },
+    {
+      "minLat": 35.59345,
+      "maxLat": 35.6299,
+      "minLon": -105.2581,
+      "maxLon": -105.204
+    },
+    {
+      "minLat": 36.693,
+      "maxLat": 36.7555,
+      "minLon": -106.5779,
+      "maxLon": -106.5456
+    },
+    {
+      "minLat": 36.619,
+      "maxLat": 36.6581,
+      "minLon": -105.9736,
+      "maxLon": -105.9049
+    },
+    {
+      "minLat": 36.5273,
+      "maxLat": 36.6529,
+      "minLon": -105.673,
+      "maxLon": -105.6321
+    },
+    {
+      "minLat": 35.9686,
+      "maxLat": 36.0473,
+      "minLon": -105.3908,
+      "maxLon": -105.3257
+    },
+    {
+      "minLat": 35.7712,
+      "maxLat": 36.0492,
+      "minLon": -105.8173,
+      "maxLon": -105.7964
+    },
+    {
+      "minLat": 36.7016,
+      "maxLat": 36.7171,
+      "minLon": -105.4173,
+      "maxLon": -105.4002
+    },
+    {
+      "minLat": 36.588,
+      "maxLat": 36.6028,
+      "minLon": -105.4881,
+      "maxLon": -105.4438
+    },
+    {
+      "minLat": 36.1907,
+      "maxLat": 36.2228,
+      "minLon": -105.9165,
+      "maxLon": -105.8727
+    },
+    {
+      "minLat": 36.3074,
+      "maxLat": 36.5454,
+      "minLon": -106.4976,
+      "maxLon": -106.4757
+    },
+    {
+      "minLat": 35.7663,
+      "maxLat": 35.9487,
+      "minLon": -105.2594,
+      "maxLon": -105.243
+    },
+    {
+      "minLat": 35.3898,
+      "maxLat": 35.4018,
+      "minLon": -105.9527,
+      "maxLon": -105.9406
+    },
+    {
+      "minLat": 36.2481,
+      "maxLat": 36.2603,
+      "minLon": -106.4164,
+      "maxLon": -106.404
+    },
+    {
+      "minLat": 36.2627,
+      "maxLat": 36.275,
+      "minLon": -105.7943,
+      "maxLon": -105.7809
+    },
+    {
+      "minLat": 35.5311,
+      "maxLat": 35.5445,
+      "minLon": -105.9154,
+      "maxLon": -105.8841
+    },
+    {
+      "minLat": 36.1035,
+      "maxLat": 36.1371,
+      "minLon": -105.7788,
+      "maxLon": -105.7526
+    },
+    {
+      "minLat": 36.3583,
+      "maxLat": 36.371,
+      "minLon": -105.8142,
+      "maxLon": -105.7325
+    },
+    {
+      "minLat": 35.3997,
+      "maxLat": 35.4405,
+      "minLon": -106.1584,
+      "maxLon": -106.1152
+    },
+    {
+      "minLat": 36.973,
+      "maxLat": 36.985,
+      "minLon": -105.5378,
+      "maxLon": -105.5258
+    },
+    {
+      "minLat": 35.0569,
+      "maxLat": 35.0689,
+      "minLon": -106.1931,
+      "maxLon": -106.1811
+    },
+    {
+      "minLat": 34.9943,
+      "maxLat": 35.0063,
+      "minLon": -106.0322,
+      "maxLon": -106.0202
+    },
+    {
+      "minLat": 35.1418,
+      "maxLat": 35.1538,
+      "minLon": -105.9855,
+      "maxLon": -105.9735
+    },
+    {
+      "minLat": 36.7031,
+      "maxLat": 36.7151,
+      "minLon": -107.9852,
+      "maxLon": -107.9732
+    },
+    {
+      "minLat": 36.7336,
+      "maxLat": 36.7456,
+      "minLon": -108.186,
+      "maxLon": -108.174
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Espa\u00f1ola Transit Center",
+      "lat": 35.990857,
+      "lon": -106.077827
+    },
+    {
+      "name": "South Capitol Station, Santa Fe",
+      "lat": 35.673627,
+      "lon": -105.957307
+    },
+    {
+      "name": "Taos County Administration Building",
+      "lat": 36.397229,
+      "lon": -105.576644
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "North Central Regional Transit District",
+    "url": "https://www.ncrtd.org/services/gtfs-feed",
+    "license": "Published free of charge by the North Central Regional Transit District for rider applications, without warranty. Schematic is not endorsed by the District.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["100", "200", "300", "305", "255", "190", "340", "341"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "NCRTD GTFS",
+        "url": "https://bluebustracker.availtec.com/InfoPoint/GTFS-Zip.ashx",
+        "cacheFileName": "ncrtd-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F4696",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://bluebustracker.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://bluebustracker.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://bluebustracker.availtec.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial"
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.ncrtd.org/",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "pollIntervalSeconds": 900,
+      "noticeBlocks": {
+        "block": ".et_pb_toggle",
+        "title": ".et_pb_toggle_title",
+        "body": ".et_pb_toggle_content",
+        "titleRoutes": true
+      },
+      "routeNames": {
+        "100": ["100", "Route 100"],
+        "110": ["110", "Route 110"],
+        "150": ["150", "Route 150"],
+        "160": ["160", "Route 160"],
+        "170": ["170", "Route 170"],
+        "190": ["190", "Route 190"],
+        "200": ["200", "Route 200"],
+        "220": ["220", "Route 220"],
+        "230": ["230", "Route 230"],
+        "255": ["255", "Route 255"],
+        "275": ["275", "Route 275"],
+        "280": ["280", "Route 280"],
+        "290": ["290", "Route 290"],
+        "300": ["300", "Route 300"],
+        "305": ["305", "Route 305"],
+        "310": ["310", "Route 310"],
+        "320": ["320", "Route 320"],
+        "330": ["330", "Route 330"],
+        "340": ["340", "Route 340"],
+        "341": ["341", "Route 341"],
+        "360": ["360", "Route 360"],
+        "370": ["370", "Route 370"],
+        "810": ["810", "Route 810"]
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Denver",
+    "lineIds": ["100", "190", "200", "255", "300", "305", "341", "810"],
+    "rules": [
+      {
+        "priority": 260,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "wholeServiceStopTimezone": "America/Denver"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "^(?![\\s\\S]*myblue)[\\s\\S]*?\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "^(?![\\s\\S]*myblue)[\\s\\S]*?\\bno (bus )?service\\b",
+            "^(?![\\s\\S]*myblue)[\\s\\S]*?\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "^(?![\\s\\S]*myblue)[\\s\\S]*?\\b(?<!all other routes )(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": ["\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
