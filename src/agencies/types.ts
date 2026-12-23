@@ -560,6 +560,14 @@ const NoticeBlocksSchema = Schema.Struct({
       until: Schema.optional(NonBlankStringSchema),
     }),
   ),
+  /** The line above a list of `December 25, 2026: …` lines, the only wording to read. */
+  datedLines: Schema.optional(NonBlankStringSchema),
+  /** The URL is an index, linking each month's page as `December 2026` and these words. */
+  monthLink: Schema.optional(NonBlankStringSchema),
+  /** The URL is a listing that cuts notices short, so each block's title links to the page to read. */
+  detailPages: Schema.optional(Schema.Literal(true)),
+  /** Also reads what stands outside the page's main content. */
+  wholePage: Schema.optional(Schema.Literal(true)),
   /** Defaults to the block's first heading, then its first line. */
   title: Schema.optional(BlockSelectorSchema),
   /** The notice's wording, for a block that also repeats it as an excerpt. */
