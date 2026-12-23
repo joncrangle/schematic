@@ -4,6 +4,39 @@
 
 [
   {
+    "id": "anne-arundel-transit-marc-odentonmarc",
+    "endpoints": [
+      {
+        "agencyId": "anne-arundel-transit",
+        "stationName": "Odenton MARC",
+        "stationId": "odenton-marc",
+        "feedStopIds": [
+          "136312",
+          "136384"
+        ]
+      },
+      {
+        "agencyId": "marc",
+        "stationName": "Odenton",
+        "stationId": "odenton",
+        "feedStopIds": [
+          "11985",
+          "11992"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "anne-arundel-transit": {
+        "dx": -55.5,
+        "dy": 28
+      },
+      "marc": {
+        "dx": -84.3,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "anne-arundel-transit-rta-central-maryland-arundelmillsmall",
     "endpoints": [
       {
@@ -65,24 +98,7 @@
     ]
   },
   {
-    "id": "cecil-transit-harford-transit-link-perrypoint",
-    "endpoints": [
-      {
-        "agencyId": "cecil-transit",
-        "stationName": "Perry Point",
-        "stationId": "perry-point"
-      },
-      {
-        "agencyId": "harford-transit-link",
-        "stationName": "Perry Point VA - Intake/Admissions Stop (Seventh St & Boiler Rd)",
-        "feedStopIds": [
-          "160825"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "cecil-transit-harford-transit-link-perryvillemarc",
+    "id": "cecil-transit-harford-transit-link-marc-perryvillemarc",
     "endpoints": [
       {
         "agencyId": "cecil-transit",
@@ -103,6 +119,11 @@
           "160832",
           "160833"
         ]
+      },
+      {
+        "agencyId": "marc",
+        "stationName": "Perryville",
+        "stationId": "perryville"
       }
     ],
     "badgeOffsets": {
@@ -111,9 +132,260 @@
         "dy": 28
       },
       "harford-transit-link": {
-        "dx": -88.15,
-        "dy": 0
+        "dx": -88,
+        "dy": -28,
+        "layout": "vertical"
+      },
+      "marc": {
+        "dx": 0,
+        "dy": -28
       }
     }
+  },
+  {
+    "id": "cecil-transit-harford-transit-link-perrypoint",
+    "endpoints": [
+      {
+        "agencyId": "cecil-transit",
+        "stationName": "Perry Point",
+        "stationId": "perry-point"
+      },
+      {
+        "agencyId": "harford-transit-link",
+        "stationName": "Perry Point VA - Intake/Admissions Stop (Seventh St & Boiler Rd)",
+        "feedStopIds": [
+          "160825"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "frederick-transit-marc-brunswick",
+    "endpoints": [
+      {
+        "agencyId": "frederick-transit",
+        "stationName": "Brunswick Square Corner",
+        "feedStopIds": [
+          "163171"
+        ]
+      },
+      {
+        "agencyId": "marc",
+        "stationName": "Brunswick",
+        "stationId": "brunswick"
+      }
+    ]
+  },
+  {
+    "id": "frederick-transit-marc-monocacymarc",
+    "endpoints": [
+      {
+        "agencyId": "frederick-transit",
+        "stationName": "Monocacy MARC",
+        "stationId": "monocacy-marc",
+        "feedStopIds": [
+          "162857",
+          "163069"
+        ]
+      },
+      {
+        "agencyId": "marc",
+        "stationName": "Monocacy",
+        "stationId": "monocacy",
+        "feedStopIds": [
+          "11945",
+          "11971"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "marc": {
+        "dx": -65.05,
+        "dy": -28
+      },
+      "frederick-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "frederick-transit-marc-pointofrocks",
+    "endpoints": [
+      {
+        "agencyId": "frederick-transit",
+        "stationName": "Point of Rocks MARC Train Station",
+        "feedStopIds": [
+          "163126"
+        ]
+      },
+      {
+        "agencyId": "marc",
+        "stationName": "Point of Rocks",
+        "stationId": "point-of-rocks"
+      }
+    ]
+  },
+  {
+    "id": "harford-transit-link-marc-edgewoodtrain",
+    "endpoints": [
+      {
+        "agencyId": "harford-transit-link",
+        "stationName": "Edgewood Train Station",
+        "stationId": "edgewood-train-station",
+        "feedStopIds": [
+          "160717",
+          "160807",
+          "180918"
+        ]
+      },
+      {
+        "agencyId": "marc",
+        "stationName": "Edgewood",
+        "stationId": "edgewood",
+        "feedStopIds": [
+          "11978",
+          "12004"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "harford-transit-link": {
+        "dx": 55.5,
+        "dy": -28
+      },
+      "marc": {
+        "dx": -84.3,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "marc-rta-central-maryland-dorsey",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Dorsey",
+        "stationId": "dorsey"
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Dorsey MARC Station",
+        "feedStopIds": [
+          "2560817"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marc-rta-central-maryland-greenbelt",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Greenbelt",
+        "stationId": "greenbelt",
+        "feedStopIds": [
+          "12014",
+          "12019"
+        ]
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Greenbelt Metro",
+        "stationId": "greenbelt"
+      }
+    ],
+    "badgeOffsets": {
+      "marc": {
+        "dx": -115.1,
+        "dy": -28
+      },
+      "rta-central-maryland": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "marc-rta-central-maryland-laurel",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Laurel",
+        "stationId": "laurel"
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "2nd St / Main St",
+        "feedStopIds": [
+          "2560919",
+          "2560920",
+          "2561215"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marc-rta-central-maryland-laurelpark",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Laurel Park",
+        "stationId": "laurel-park"
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Laurel Race Track",
+        "feedStopIds": [
+          "4160729"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marc-rta-central-maryland-muirkirk",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Muirkirk",
+        "stationId": "muirkirk",
+        "feedStopIds": [
+          "12013",
+          "12020"
+        ]
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Muirkirk MARC",
+        "stationId": "marc"
+      }
+    ],
+    "badgeOffsets": {
+      "marc": {
+        "dx": -115.1,
+        "dy": -28
+      },
+      "rta-central-maryland": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "marc-rta-central-maryland-savage",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Savage",
+        "stationId": "savage"
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Savage MARC Station",
+        "feedStopIds": [
+          "2560905"
+        ]
+      }
+    ]
   }
 ]

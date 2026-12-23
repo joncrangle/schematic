@@ -2332,6 +2332,21 @@
       },
       "tripBuckets": 1
     },
+    "marc": {
+      "sourceHash": "319b25bb50862433118bbc9c1d2fa113e5e5e6d4b3d6a1f0f8d2f14075968fc6",
+      "generation": "bb8b883a33bcf5b09791acce522a4325f77f202eaba3a57fe139019fe6d98b18",
+      "scope": {
+        "hash": "99f3a091d2437ce5dece3460a9e37bba786a194d21a4ec23232ed9f358e6d1ec",
+        "bytes": 1549
+      },
+      "trips": {
+        "0": {
+          "hash": "8a8bf7f9dee94527d46eda638be0f3d76be110465c23003760ba38579894f520",
+          "bytes": 2224
+        }
+      },
+      "tripBuckets": 1
+    },
     "maui-bus": {
       "sourceHash": "3c48f1a79b65cb3a1185173a1632f11f03404c1be731c36e40a7a2c0a5cfd62a",
       "generation": "de174d007f65299400d374a4693ac19d2dcd5cd1808bd6743bc9fdd364b07fee",

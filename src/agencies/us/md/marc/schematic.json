@@ -1,0 +1,1230 @@
+{
+  "viewBoxWidth": 2200,
+  "viewBoxHeight": 1620,
+  "lines": [
+    {
+      "id": "11704",
+      "name": "Brunswick Line",
+      "color": "#0095D9",
+      "points": [
+        {
+          "x": 1120,
+          "y": 1500
+        },
+        {
+          "x": 352,
+          "y": 732
+        },
+        {
+          "x": 432,
+          "y": 652
+        },
+        {
+          "x": 512,
+          "y": 572
+        },
+        {
+          "x": 432,
+          "y": 652
+        },
+        {
+          "x": 352,
+          "y": 732
+        },
+        {
+          "x": 96,
+          "y": 476
+        }
+      ]
+    },
+    {
+      "id": "11705",
+      "name": "Penn Line",
+      "color": "#1C2168",
+      "points": [
+        {
+          "x": 1120,
+          "y": 1500
+        },
+        {
+          "x": 1220,
+          "y": 1400
+        },
+        {
+          "x": 1440,
+          "y": 1180
+        },
+        {
+          "x": 1560,
+          "y": 1060
+        },
+        {
+          "x": 1560,
+          "y": 620
+        },
+        {
+          "x": 1600,
+          "y": 580
+        },
+        {
+          "x": 1780,
+          "y": 580
+        },
+        {
+          "x": 2050,
+          "y": 310
+        }
+      ]
+    },
+    {
+      "id": "11706",
+      "name": "Camden Line",
+      "color": "#F26A21",
+      "points": [
+        {
+          "x": 1120,
+          "y": 1500
+        },
+        {
+          "x": 1120,
+          "y": 1220
+        },
+        {
+          "x": 1632,
+          "y": 708
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "union-station",
+      "name": "Washington Union Station",
+      "x": 1120,
+      "y": 1500,
+      "lines": ["11704", "11705", "11706"],
+      "label": {
+        "x": 1120,
+        "y": 1554,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "silver-spring",
+      "name": "Silver Spring",
+      "x": 1056,
+      "y": 1436,
+      "lines": ["11704"],
+      "label": {
+        "x": 1030,
+        "y": 1442,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kensington",
+      "name": "Kensington",
+      "x": 992,
+      "y": 1372,
+      "lines": ["11704"],
+      "label": {
+        "x": 966,
+        "y": 1378,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "garrett-park",
+      "name": "Garrett Park",
+      "x": 928,
+      "y": 1308,
+      "lines": ["11704"],
+      "label": {
+        "x": 902,
+        "y": 1314,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "rockville",
+      "name": "Rockville",
+      "x": 864,
+      "y": 1244,
+      "lines": ["11704"],
+      "label": {
+        "x": 838,
+        "y": 1250,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "washington-grove",
+      "name": "Washington Grove",
+      "x": 800,
+      "y": 1180,
+      "lines": ["11704"],
+      "label": {
+        "x": 774,
+        "y": 1186,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "gaithersburg",
+      "name": "Gaithersburg",
+      "x": 736,
+      "y": 1116,
+      "lines": ["11704"],
+      "label": {
+        "x": 710,
+        "y": 1122,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "metropolitan-grove",
+      "name": "Metropolitan Grove",
+      "x": 672,
+      "y": 1052,
+      "lines": ["11704"],
+      "label": {
+        "x": 646,
+        "y": 1058,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "germantown",
+      "name": "Germantown",
+      "x": 608,
+      "y": 988,
+      "lines": ["11704"],
+      "label": {
+        "x": 582,
+        "y": 994,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "boyds",
+      "name": "Boyds",
+      "x": 544,
+      "y": 924,
+      "lines": ["11704"],
+      "label": {
+        "x": 518,
+        "y": 930,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "barnesville",
+      "name": "Barnesville",
+      "x": 480,
+      "y": 860,
+      "lines": ["11704"],
+      "label": {
+        "x": 454,
+        "y": 866,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dickerson",
+      "name": "Dickerson",
+      "x": 416,
+      "y": 796,
+      "lines": ["11704"],
+      "label": {
+        "x": 390,
+        "y": 802,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "point-of-rocks",
+      "name": "Point of Rocks",
+      "x": 352,
+      "y": 732,
+      "lines": ["11704"],
+      "label": {
+        "x": 326,
+        "y": 738,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "brunswick",
+      "name": "Brunswick",
+      "x": 288,
+      "y": 668,
+      "lines": ["11704"],
+      "label": {
+        "x": 262,
+        "y": 674,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "harpers-ferry",
+      "name": "Harpers Ferry",
+      "x": 224,
+      "y": 604,
+      "lines": ["11704"],
+      "label": {
+        "x": 198,
+        "y": 610,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "duffields",
+      "name": "Duffields",
+      "x": 160,
+      "y": 540,
+      "lines": ["11704"],
+      "label": {
+        "x": 134,
+        "y": 546,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "martinsburg",
+      "name": "Martinsburg",
+      "x": 96,
+      "y": 476,
+      "lines": ["11704"],
+      "label": {
+        "x": 70,
+        "y": 482,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "monocacy",
+      "name": "Monocacy",
+      "x": 432,
+      "y": 652,
+      "lines": ["11704"],
+      "label": {
+        "x": 458,
+        "y": 658,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "frederick",
+      "name": "Frederick",
+      "x": 512,
+      "y": 572,
+      "lines": ["11704"],
+      "label": {
+        "x": 538,
+        "y": 578,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "riverdale",
+      "name": "Riverdale",
+      "x": 1120,
+      "y": 1380,
+      "lines": ["11706"],
+      "label": {
+        "x": 1094,
+        "y": 1386,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "college-park",
+      "name": "College Park",
+      "x": 1120,
+      "y": 1300,
+      "lines": ["11706"],
+      "label": {
+        "x": 1094,
+        "y": 1306,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "greenbelt",
+      "name": "Greenbelt",
+      "x": 1120,
+      "y": 1220,
+      "lines": ["11706"],
+      "label": {
+        "x": 1094,
+        "y": 1226,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "muirkirk",
+      "name": "Muirkirk",
+      "x": 1184,
+      "y": 1156,
+      "lines": ["11706"],
+      "label": {
+        "x": 1158,
+        "y": 1162,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "laurel",
+      "name": "Laurel",
+      "x": 1248,
+      "y": 1092,
+      "lines": ["11706"],
+      "label": {
+        "x": 1222,
+        "y": 1098,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "laurel-park",
+      "name": "Laurel Park",
+      "x": 1312,
+      "y": 1028,
+      "lines": ["11706"],
+      "label": {
+        "x": 1286,
+        "y": 1034,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "savage",
+      "name": "Savage",
+      "x": 1376,
+      "y": 964,
+      "lines": ["11706"],
+      "label": {
+        "x": 1350,
+        "y": 970,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "jessup",
+      "name": "Jessup",
+      "x": 1440,
+      "y": 900,
+      "lines": ["11706"],
+      "label": {
+        "x": 1414,
+        "y": 906,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dorsey",
+      "name": "Dorsey",
+      "x": 1504,
+      "y": 836,
+      "lines": ["11706"],
+      "label": {
+        "x": 1478,
+        "y": 842,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "st-denis",
+      "name": "St. Denis",
+      "x": 1568,
+      "y": 772,
+      "lines": ["11706"],
+      "label": {
+        "x": 1542,
+        "y": 778,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "camden-station",
+      "name": "Baltimore Camden Station",
+      "x": 1632,
+      "y": 708,
+      "lines": ["11706"],
+      "label": {
+        "x": 1658,
+        "y": 714,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "new-carrollton",
+      "name": "New Carrollton",
+      "x": 1200,
+      "y": 1420,
+      "lines": ["11705"],
+      "label": {
+        "x": 1226,
+        "y": 1426,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "seabrook",
+      "name": "Seabrook",
+      "x": 1280,
+      "y": 1340,
+      "lines": ["11705"],
+      "label": {
+        "x": 1306,
+        "y": 1346,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bowie-state",
+      "name": "Bowie State University",
+      "x": 1360,
+      "y": 1260,
+      "lines": ["11705"],
+      "label": {
+        "x": 1386,
+        "y": 1266,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "odenton",
+      "name": "Odenton",
+      "x": 1440,
+      "y": 1180,
+      "lines": ["11705"],
+      "label": {
+        "x": 1466,
+        "y": 1186,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bwi",
+      "name": "BWI Marshall Airport",
+      "x": 1560,
+      "y": 1040,
+      "lines": ["11705"],
+      "label": {
+        "x": 1586,
+        "y": 1046,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "halethorpe",
+      "name": "Halethorpe",
+      "x": 1560,
+      "y": 900,
+      "lines": ["11705"],
+      "label": {
+        "x": 1586,
+        "y": 906,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "west-baltimore",
+      "name": "West Baltimore",
+      "x": 1560,
+      "y": 660,
+      "lines": ["11705"],
+      "label": {
+        "x": 1534,
+        "y": 666,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "penn-station",
+      "name": "Baltimore Penn Station",
+      "x": 1660,
+      "y": 580,
+      "lines": ["11705"],
+      "label": {
+        "x": 1660,
+        "y": 548,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "martin-state-airport",
+      "name": "Martin State Airport",
+      "x": 1780,
+      "y": 580,
+      "lines": ["11705"],
+      "label": {
+        "x": 1790,
+        "y": 622,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "edgewood",
+      "name": "Edgewood",
+      "x": 1870,
+      "y": 490,
+      "lines": ["11705"],
+      "label": {
+        "x": 1896,
+        "y": 496,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "aberdeen",
+      "name": "Aberdeen",
+      "x": 1960,
+      "y": 400,
+      "lines": ["11705"],
+      "label": {
+        "x": 1986,
+        "y": 406,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "perryville",
+      "name": "Perryville",
+      "x": 2050,
+      "y": 310,
+      "lines": ["11705"],
+      "label": {
+        "x": 2076,
+        "y": 316,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "11704": [
+      "union-station",
+      "silver-spring",
+      "kensington",
+      "garrett-park",
+      "rockville",
+      "washington-grove",
+      "gaithersburg",
+      "metropolitan-grove",
+      "germantown",
+      "boyds",
+      "barnesville",
+      "dickerson",
+      "point-of-rocks",
+      "brunswick",
+      "harpers-ferry",
+      "duffields",
+      "martinsburg"
+    ],
+    "11705": [
+      "union-station",
+      "new-carrollton",
+      "seabrook",
+      "bowie-state",
+      "odenton",
+      "bwi",
+      "halethorpe",
+      "west-baltimore",
+      "penn-station",
+      "martin-state-airport",
+      "edgewood",
+      "aberdeen",
+      "perryville"
+    ],
+    "11706": [
+      "union-station",
+      "riverdale",
+      "college-park",
+      "greenbelt",
+      "muirkirk",
+      "laurel",
+      "laurel-park",
+      "savage",
+      "jessup",
+      "dorsey",
+      "st-denis",
+      "camden-station"
+    ]
+  },
+  "branchSequences": {
+    "11704": [
+      [
+        "union-station",
+        "silver-spring",
+        "kensington",
+        "garrett-park",
+        "rockville",
+        "washington-grove",
+        "gaithersburg",
+        "metropolitan-grove",
+        "germantown",
+        "boyds",
+        "barnesville",
+        "dickerson",
+        "point-of-rocks",
+        "monocacy",
+        "frederick"
+      ]
+    ]
+  },
+  "stationAliases": {
+    "id:11958": "union-station",
+    "id:11957": "silver-spring",
+    "id:11959": "silver-spring",
+    "id:11956": "kensington",
+    "id:11960": "kensington",
+    "id:11955": "garrett-park",
+    "id:11961": "garrett-park",
+    "id:11954": "rockville",
+    "id:11962": "rockville",
+    "id:11953": "washington-grove",
+    "id:11963": "washington-grove",
+    "id:11952": "gaithersburg",
+    "id:11964": "gaithersburg",
+    "id:11951": "metropolitan-grove",
+    "id:11965": "metropolitan-grove",
+    "id:11950": "germantown",
+    "id:11966": "germantown",
+    "id:11949": "boyds",
+    "id:11967": "boyds",
+    "id:11948": "barnesville",
+    "id:11968": "barnesville",
+    "id:11947": "dickerson",
+    "id:11969": "dickerson",
+    "id:11946": "point-of-rocks",
+    "id:11970": "point-of-rocks",
+    "id:11943": "brunswick",
+    "id:11973": "brunswick",
+    "id:11942": "harpers-ferry",
+    "id:11974": "harpers-ferry",
+    "id:11941": "duffields",
+    "id:11975": "duffields",
+    "id:11940": "martinsburg",
+    "id:11945": "monocacy",
+    "id:11971": "monocacy",
+    "id:11944": "frederick",
+    "id:11972": "frederick",
+    "id:12016": "riverdale",
+    "id:12017": "riverdale",
+    "id:12015": "college-park",
+    "id:12018": "college-park",
+    "id:12014": "greenbelt",
+    "id:12019": "greenbelt",
+    "id:12013": "muirkirk",
+    "id:12020": "muirkirk",
+    "id:12012": "laurel",
+    "id:12021": "laurel",
+    "id:12011": "laurel-park",
+    "id:12010": "savage",
+    "id:12023": "savage",
+    "id:12009": "jessup",
+    "id:12024": "jessup",
+    "id:12008": "dorsey",
+    "id:12025": "dorsey",
+    "id:12007": "st-denis",
+    "id:12026": "st-denis",
+    "id:12006": "camden-station",
+    "id:11988": "new-carrollton",
+    "id:11989": "new-carrollton",
+    "id:11987": "seabrook",
+    "id:11990": "seabrook",
+    "id:11986": "bowie-state",
+    "id:11991": "bowie-state",
+    "id:11985": "odenton",
+    "id:11992": "odenton",
+    "id:11984": "bwi",
+    "id:11993": "bwi",
+    "id:11982": "halethorpe",
+    "id:11994": "halethorpe",
+    "id:11981": "west-baltimore",
+    "id:11995": "west-baltimore",
+    "id:11980": "penn-station",
+    "id:12002": "penn-station",
+    "id:11979": "martin-state-airport",
+    "id:12003": "martin-state-airport",
+    "id:11978": "edgewood",
+    "id:12004": "edgewood",
+    "id:11977": "aberdeen",
+    "id:12005": "aberdeen",
+    "id:11976": "perryville"
+  },
+  "badges": [
+    {
+      "line": "11704",
+      "num": "B",
+      "x": 312,
+      "y": 756,
+      "color": "#0095D9",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11705",
+      "num": "P",
+      "x": 1526,
+      "y": 800,
+      "color": "#1C2168",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11706",
+      "num": "C",
+      "x": 1420,
+      "y": 960,
+      "color": "#F26A21",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 2200,
+      "minY": 200,
+      "maxY": 1600
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -77.960739,
+    "refLonEast": -76.073792,
+    "refXWest": 96,
+    "refXEast": 2050,
+    "refLatNorth": 39.558112,
+    "refLatSouth": 38.899036,
+    "refYNorth": 310,
+    "refYSouth": 1500
+  },
+  "stationIndex": [
+    {
+      "id": "aberdeen",
+      "schematicId": "aberdeen",
+      "name": "Aberdeen",
+      "lat": 39.508557,
+      "lon": -76.163024,
+      "lines": ["11705"],
+      "platformIds": ["11977", "12005"],
+      "departureRouteIds": ["11705"]
+    },
+    {
+      "id": "12006",
+      "schematicId": "camden-station",
+      "name": "Baltimore Camden Station",
+      "lat": 39.283157,
+      "lon": -76.619527,
+      "lines": ["11706"],
+      "platformIds": ["12006"],
+      "departureRouteIds": ["11704", "11706"]
+    },
+    {
+      "id": "penn-station",
+      "schematicId": "penn-station",
+      "name": "Baltimore Penn Station",
+      "lat": 39.307198,
+      "lon": -76.615715,
+      "lines": ["11705"],
+      "platformIds": ["11980", "12002"],
+      "departureRouteIds": ["11705"]
+    },
+    {
+      "id": "barnesville",
+      "schematicId": "barnesville",
+      "name": "Barnesville",
+      "lat": 39.209769,
+      "lon": -77.382615,
+      "lines": ["11704"],
+      "platformIds": ["11948", "11968"],
+      "departureRouteIds": ["11704"]
+    },
+    {
+      "id": "bowie-state",
+      "schematicId": "bowie-state",
+      "name": "Bowie State University",
+      "lat": 39.017732,
+      "lon": -76.765097,
+      "lines": ["11705"],
+      "platformIds": ["11986", "11991"],
+      "departureRouteIds": ["11705"]
+    },
+    {
+      "id": "boyds",
+      "schematicId": "boyds",
+      "name": "Boyds",
+      "lat": 39.184205,
+      "lon": -77.314338,
+      "lines": ["11704"],
+      "platformIds": ["11949", "11967"],
+      "departureRouteIds": ["11704"]
+    },
+    {
+      "id": "brunswick",
+      "schematicId": "brunswick",
+      "name": "Brunswick",
+      "lat": 39.312002,
+      "lon": -77.627908,
+      "lines": ["11704"],
+      "platformIds": ["11943", "11973"],
+      "departureRouteIds": ["11704"]
+    },
+    {
+      "id": "bwi",
+      "schematicId": "bwi",
+      "name": "BWI Marshall Airport",
+      "lat": 39.19228,
+      "lon": -76.694726,
+      "lines": ["11705"],
+      "platformIds": ["11984", "11993"],
+      "departureRouteIds": ["11705"]
+    },
+    {
+      "id": "college-park",
+      "schematicId": "college-park",
+      "name": "College Park",
+      "lat": 38.977999,
+      "lon": -76.92879,
+      "lines": ["11706"],
+      "platformIds": ["12015", "12018"],
+      "departureRouteIds": ["11704", "11706"]
+    },
+    {
+      "id": "dickerson",
+      "schematicId": "dickerson",
+      "name": "Dickerson",
+      "lat": 39.219981,
+      "lon": -77.422041,
+      "lines": ["11704"],
+      "platformIds": ["11947", "11969"],
+      "departureRouteIds": ["11704"]
+    },
+    {
+      "id": "dorsey",
+      "schematicId": "dorsey",
+      "name": "Dorsey",
+      "lat": 39.181314,
+      "lon": -76.745299,
+      "lines": ["11706"],
+      "platformIds": ["12008", "12025"],
+      "departureRouteIds": ["11706"]
+    },
+    {
+      "id": "duffields",
+      "schematicId": "duffields",
+      "name": "Duffields",
+      "lat": 39.362055,
+      "lon": -77.828072,
+      "lines": ["11704"],
+      "platformIds": ["11941", "11975"],
+      "departureRouteIds": ["11704"]
+    },
+    {
+      "id": "edgewood",
+      "schematicId": "edgewood",
+      "name": "Edgewood",
+      "lat": 39.415988,
+      "lon": -76.292763,
+      "lines": ["11705"],
+      "platformIds": ["11978", "12004"],
+      "departureRouteIds": ["11705"]
+    },
+    {
+      "id": "frederick",
+      "schematicId": "frederick",
+      "name": "Frederick",
+      "lat": 39.411687,
+      "lon": -77.40515,
+      "lines": ["11704"],
+      "platformIds": ["11944", "11972"],
+      "departureRouteIds": ["11704"]
+    },
+    {
+      "id": "gaithersburg",
+      "schematicId": "gaithersburg",
+      "name": "Gaithersburg",
+      "lat": 39.141491,
+      "lon": -77.192736,
+      "lines": ["11704"],
+      "platformIds": ["11952", "11964"],
+      "departureRouteIds": ["11704"]
+    },
+    {
+      "id": "garrett-park",
+      "schematicId": "garrett-park",
+      "name": "Garrett Park",
+      "lat": 39.039009,
+      "lon": -77.093597,
+      "lines": ["11704"],
+      "platformIds": ["11955", "11961"],
+      "departureRouteIds": ["11704"]
+    },
+    {
+      "id": "germantown",
+      "schematicId": "germantown",
+      "name": "Germantown",
+      "lat": 39.17336,
+      "lon": -77.270606,
+      "lines": ["11704"],
+      "platformIds": ["11950", "11966"],
+      "departureRouteIds": ["11704"]
+    },
+    {
+      "id": "greenbelt",
+      "schematicId": "greenbelt",
+      "name": "Greenbelt",
+      "lat": 39.010054,
+      "lon": -76.912672,
+      "lines": ["11706"],
+      "platformIds": ["12014", "12019"],
+      "departureRouteIds": ["11706"]
+    },
+    {
+      "id": "halethorpe",
+      "schematicId": "halethorpe",
+      "name": "Halethorpe",
+      "lat": 39.236824,
+      "lon": -76.691476,
+      "lines": ["11705"],
+      "platformIds": ["11982", "11994"],
+      "departureRouteIds": ["11705"]
+    },
+    {
+      "id": "harpers-ferry",
+      "schematicId": "harpers-ferry",
+      "name": "Harpers Ferry",
+      "lat": 39.324633,
+      "lon": -77.731283,
+      "lines": ["11704"],
+      "platformIds": ["11942", "11974"],
+      "departureRouteIds": ["11704"]
+    },
+    {
+      "id": "jessup",
+      "schematicId": "jessup",
+      "name": "Jessup",
+      "lat": 39.151561,
+      "lon": -76.776402,
+      "lines": ["11706"],
+      "platformIds": ["12009", "12024"],
+      "departureRouteIds": ["11706"]
+    },
+    {
+      "id": "kensington",
+      "schematicId": "kensington",
+      "name": "Kensington",
+      "lat": 39.026822,
+      "lon": -77.071741,
+      "lines": ["11704"],
+      "platformIds": ["11956", "11960"],
+      "departureRouteIds": ["11704"]
+    },
+    {
+      "id": "laurel",
+      "schematicId": "laurel",
+      "name": "Laurel",
+      "lat": 39.102201,
+      "lon": -76.841864,
+      "lines": ["11706"],
+      "platformIds": ["12012", "12021"],
+      "departureRouteIds": ["11704", "11706"]
+    },
+    {
+      "id": "12011",
+      "schematicId": "laurel-park",
+      "name": "Laurel Park",
+      "lat": 39.105772,
+      "lon": -76.833944,
+      "lines": ["11706"],
+      "platformIds": ["12011"],
+      "departureRouteIds": ["11706"]
+    },
+    {
+      "id": "martin-state-airport",
+      "schematicId": "martin-state-airport",
+      "name": "Martin State Airport",
+      "lat": 39.33844,
+      "lon": -76.419345,
+      "lines": ["11705"],
+      "platformIds": ["11979", "12003"],
+      "departureRouteIds": ["11705"]
+    },
+    {
+      "id": "11940",
+      "schematicId": "martinsburg",
+      "name": "Martinsburg",
+      "lat": 39.458534,
+      "lon": -77.960739,
+      "lines": ["11704"],
+      "platformIds": ["11940"],
+      "departureRouteIds": ["11704"]
+    },
+    {
+      "id": "metropolitan-grove",
+      "schematicId": "metropolitan-grove",
+      "name": "Metropolitan Grove",
+      "lat": 39.149744,
+      "lon": -77.226701,
+      "lines": ["11704"],
+      "platformIds": ["11951", "11965"],
+      "departureRouteIds": ["11704"]
+    },
+    {
+      "id": "monocacy",
+      "schematicId": "monocacy",
+      "name": "Monocacy",
+      "lat": 39.382593,
+      "lon": -77.39444,
+      "lines": ["11704"],
+      "platformIds": ["11945", "11971"],
+      "departureRouteIds": ["11704"]
+    },
+    {
+      "id": "muirkirk",
+      "schematicId": "muirkirk",
+      "name": "Muirkirk",
+      "lat": 39.062711,
+      "lon": -76.884428,
+      "lines": ["11706"],
+      "platformIds": ["12013", "12020"],
+      "departureRouteIds": ["11706"]
+    },
+    {
+      "id": "new-carrollton",
+      "schematicId": "new-carrollton",
+      "name": "New Carrollton",
+      "lat": 38.947966,
+      "lon": -76.872491,
+      "lines": ["11705"],
+      "platformIds": ["11988", "11989"],
+      "departureRouteIds": ["11705"]
+    },
+    {
+      "id": "odenton",
+      "schematicId": "odenton",
+      "name": "Odenton",
+      "lat": 39.086896,
+      "lon": -76.706191,
+      "lines": ["11705"],
+      "platformIds": ["11985", "11992"],
+      "departureRouteIds": ["11705"]
+    },
+    {
+      "id": "11976",
+      "schematicId": "perryville",
+      "name": "Perryville",
+      "lat": 39.558112,
+      "lon": -76.073792,
+      "lines": ["11705"],
+      "platformIds": ["11976"],
+      "departureRouteIds": ["11705"]
+    },
+    {
+      "id": "point-of-rocks",
+      "schematicId": "point-of-rocks",
+      "name": "Point of Rocks",
+      "lat": 39.273486,
+      "lon": -77.533735,
+      "lines": ["11704"],
+      "platformIds": ["11946", "11970"],
+      "departureRouteIds": ["11704"]
+    },
+    {
+      "id": "riverdale",
+      "schematicId": "riverdale",
+      "name": "Riverdale",
+      "lat": 38.962997,
+      "lon": -76.935023,
+      "lines": ["11706"],
+      "platformIds": ["12016", "12017"],
+      "departureRouteIds": ["11706"]
+    },
+    {
+      "id": "rockville",
+      "schematicId": "rockville",
+      "name": "Rockville",
+      "lat": 39.084231,
+      "lon": -77.145973,
+      "lines": ["11704"],
+      "platformIds": ["11954", "11962"],
+      "departureRouteIds": ["11704"]
+    },
+    {
+      "id": "savage",
+      "schematicId": "savage",
+      "name": "Savage",
+      "lat": 39.122927,
+      "lon": -76.796374,
+      "lines": ["11706"],
+      "platformIds": ["12010", "12023"],
+      "departureRouteIds": ["11706"]
+    },
+    {
+      "id": "seabrook",
+      "schematicId": "seabrook",
+      "name": "Seabrook",
+      "lat": 38.973334,
+      "lon": -76.843124,
+      "lines": ["11705"],
+      "platformIds": ["11987", "11990"],
+      "departureRouteIds": ["11705"]
+    },
+    {
+      "id": "silver-spring",
+      "schematicId": "silver-spring",
+      "name": "Silver Spring",
+      "lat": 38.992721,
+      "lon": -77.030304,
+      "lines": ["11704"],
+      "platformIds": ["11957", "11959"],
+      "departureRouteIds": ["11704"]
+    },
+    {
+      "id": "st-denis",
+      "schematicId": "st-denis",
+      "name": "St. Denis",
+      "lat": 39.224439,
+      "lon": -76.703854,
+      "lines": ["11706"],
+      "platformIds": ["12007", "12026"],
+      "departureRouteIds": ["11706"]
+    },
+    {
+      "id": "washington-grove",
+      "schematicId": "washington-grove",
+      "name": "Washington Grove",
+      "lat": 39.136383,
+      "lon": -77.177721,
+      "lines": ["11704"],
+      "platformIds": ["11953", "11963"],
+      "departureRouteIds": ["11704"]
+    },
+    {
+      "id": "11958",
+      "schematicId": "union-station",
+      "name": "Washington Union Station",
+      "lat": 38.899036,
+      "lon": -77.006795,
+      "lines": ["11704", "11705", "11706"],
+      "platformIds": ["11958"],
+      "departureRouteIds": ["11704", "11705", "11706"]
+    },
+    {
+      "id": "west-baltimore",
+      "schematicId": "west-baltimore",
+      "name": "West Baltimore",
+      "lat": 39.293351,
+      "lon": -76.653375,
+      "lines": ["11705"],
+      "platformIds": ["11981", "11995"],
+      "departureRouteIds": ["11705"]
+    }
+  ]
+}
