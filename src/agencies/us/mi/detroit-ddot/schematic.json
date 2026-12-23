@@ -1,0 +1,1092 @@
+{
+  "viewBoxWidth": 1480,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "2",
+      "name": "2 Michigan",
+      "color": "#E4572E",
+      "points": [
+        {
+          "x": 800,
+          "y": 800
+        },
+        {
+          "x": 560,
+          "y": 800
+        },
+        {
+          "x": 400,
+          "y": 800
+        },
+        {
+          "x": 200,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "3 Grand River",
+      "color": "#2E86AB",
+      "points": [
+        {
+          "x": 800,
+          "y": 800
+        },
+        {
+          "x": 760,
+          "y": 760
+        },
+        {
+          "x": 660,
+          "y": 660
+        },
+        {
+          "x": 420,
+          "y": 420
+        },
+        {
+          "x": 200,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "4 Woodward",
+      "color": "#6A4C93",
+      "points": [
+        {
+          "x": 800,
+          "y": 800
+        },
+        {
+          "x": 800,
+          "y": 660
+        },
+        {
+          "x": 800,
+          "y": 540
+        },
+        {
+          "x": 800,
+          "y": 300
+        },
+        {
+          "x": 800,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "5 Van Dyke-Lafayette",
+      "color": "#1B998B",
+      "points": [
+        {
+          "x": 800,
+          "y": 800
+        },
+        {
+          "x": 960,
+          "y": 800
+        },
+        {
+          "x": 1040,
+          "y": 720
+        },
+        {
+          "x": 1040,
+          "y": 660
+        },
+        {
+          "x": 1040,
+          "y": 300
+        },
+        {
+          "x": 1040,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "6 Gratiot",
+      "color": "#C1121F",
+      "points": [
+        {
+          "x": 800,
+          "y": 800
+        },
+        {
+          "x": 860,
+          "y": 800
+        },
+        {
+          "x": 980,
+          "y": 680
+        },
+        {
+          "x": 1200,
+          "y": 460
+        },
+        {
+          "x": 1200,
+          "y": 300
+        },
+        {
+          "x": 1340,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "7 Seven Mile",
+      "color": "#F4A259",
+      "points": [
+        {
+          "x": 200,
+          "y": 300
+        },
+        {
+          "x": 420,
+          "y": 300
+        },
+        {
+          "x": 640,
+          "y": 300
+        },
+        {
+          "x": 800,
+          "y": 300
+        },
+        {
+          "x": 1040,
+          "y": 300
+        },
+        {
+          "x": 1200,
+          "y": 300
+        },
+        {
+          "x": 1240,
+          "y": 300
+        },
+        {
+          "x": 1360,
+          "y": 420
+        },
+        {
+          "x": 1360,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "8 Warren",
+      "color": "#3A7D44",
+      "points": [
+        {
+          "x": 80,
+          "y": 660
+        },
+        {
+          "x": 280,
+          "y": 660
+        },
+        {
+          "x": 440,
+          "y": 660
+        },
+        {
+          "x": 660,
+          "y": 660
+        },
+        {
+          "x": 800,
+          "y": 660
+        },
+        {
+          "x": 1040,
+          "y": 660
+        },
+        {
+          "x": 1200,
+          "y": 660
+        },
+        {
+          "x": 1360,
+          "y": 500
+        },
+        {
+          "x": 1360,
+          "y": 500
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "rosa-parks",
+      "name": "Rosa Parks Transit Center",
+      "x": 800,
+      "y": 800,
+      "lines": ["2", "3", "4", "5", "6"],
+      "label": {
+        "x": 800,
+        "y": 826,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "michigan-livernois",
+      "name": "Michigan & Livernois",
+      "x": 560,
+      "y": 800,
+      "lines": ["2"],
+      "label": {
+        "x": 560,
+        "y": 826,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "michigan-miller",
+      "name": "Michigan & Miller",
+      "x": 400,
+      "y": 800,
+      "lines": ["2"],
+      "label": {
+        "x": 400,
+        "y": 826,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fairlane",
+      "name": "Fairlane Town Center",
+      "x": 200,
+      "y": 800,
+      "lines": ["2"],
+      "label": {
+        "x": 200,
+        "y": 826,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "warren-23810",
+      "name": "Warren & 23810 W",
+      "x": 80,
+      "y": 660,
+      "lines": ["8"],
+      "label": {
+        "x": 80,
+        "y": 686,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "warren-greenfield",
+      "name": "Warren & Greenfield",
+      "x": 280,
+      "y": 660,
+      "lines": ["8"],
+      "label": {
+        "x": 280,
+        "y": 686,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "warren-wyoming",
+      "name": "Warren & Wyoming",
+      "x": 440,
+      "y": 660,
+      "lines": ["8"],
+      "label": {
+        "x": 440,
+        "y": 686,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "warren-grand-river",
+      "name": "Warren & Grand River",
+      "x": 660,
+      "y": 660,
+      "lines": ["3", "8"],
+      "label": {
+        "x": 672,
+        "y": 646,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "warren-woodward",
+      "name": "Warren & Woodward",
+      "x": 800,
+      "y": 660,
+      "lines": ["4", "8"],
+      "label": {
+        "x": 812,
+        "y": 646,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "warren-van-dyke",
+      "name": "Warren & Van Dyke",
+      "x": 1040,
+      "y": 660,
+      "lines": ["5", "8"],
+      "label": {
+        "x": 1052,
+        "y": 686,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "moross-mack",
+      "name": "Moross & Mack",
+      "x": 1360,
+      "y": 500,
+      "lines": ["7", "8"],
+      "label": {
+        "x": 1376,
+        "y": 505,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "grand-river-greenfield",
+      "name": "Grand River & Greenfield",
+      "x": 420,
+      "y": 420,
+      "lines": ["3"],
+      "label": {
+        "x": 406,
+        "y": 425,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "grandview",
+      "name": "Grandview & Grand River",
+      "x": 200,
+      "y": 200,
+      "lines": ["3"],
+      "label": {
+        "x": 186,
+        "y": 205,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "woodward-boston",
+      "name": "Woodward & Boston",
+      "x": 800,
+      "y": 540,
+      "lines": ["4"],
+      "label": {
+        "x": 814,
+        "y": 545,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "woodward-7-mile",
+      "name": "Woodward & 7 Mile",
+      "x": 800,
+      "y": 300,
+      "lines": ["4", "7"],
+      "label": {
+        "x": 812,
+        "y": 286,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "jason-hargrove",
+      "name": "Jason Hargrove Transit Center",
+      "x": 800,
+      "y": 160,
+      "lines": ["4"],
+      "label": {
+        "x": 800,
+        "y": 144,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "meijer-old-redford",
+      "name": "Meijer Old Redford",
+      "x": 200,
+      "y": 300,
+      "lines": ["7"],
+      "label": {
+        "x": 200,
+        "y": 326,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "7-mile-greenfield",
+      "name": "7 Mile & Greenfield",
+      "x": 420,
+      "y": 300,
+      "lines": ["7"],
+      "label": {
+        "x": 420,
+        "y": 284,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "7-mile-livernois",
+      "name": "7 Mile & Livernois",
+      "x": 640,
+      "y": 300,
+      "lines": ["7"],
+      "label": {
+        "x": 640,
+        "y": 284,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "van-dyke-7-mile",
+      "name": "Van Dyke & 7 Mile",
+      "x": 1040,
+      "y": 300,
+      "lines": ["5", "7"],
+      "label": {
+        "x": 1052,
+        "y": 286,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gratiot-7-mile",
+      "name": "Gratiot & 7 Mile",
+      "x": 1200,
+      "y": 300,
+      "lines": ["6", "7"],
+      "label": {
+        "x": 1188,
+        "y": 286,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bel-air",
+      "name": "8 Mile & Bel Air Center",
+      "x": 1040,
+      "y": 160,
+      "lines": ["5"],
+      "label": {
+        "x": 1040,
+        "y": 144,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "gratiot-8-mile",
+      "name": "Gratiot & 8 Mile",
+      "x": 1340,
+      "y": 160,
+      "lines": ["6"],
+      "label": {
+        "x": 1340,
+        "y": 144,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "gratiot-grand-blvd",
+      "name": "Gratiot & E Grand Blvd",
+      "x": 980,
+      "y": 680,
+      "lines": ["6"],
+      "label": {
+        "x": 968,
+        "y": 676,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "2": ["rosa-parks", "michigan-livernois", "michigan-miller", "fairlane"],
+    "3": ["rosa-parks", "warren-grand-river", "grand-river-greenfield", "grandview"],
+    "4": ["rosa-parks", "warren-woodward", "woodward-boston", "woodward-7-mile", "jason-hargrove"],
+    "5": ["rosa-parks", "warren-van-dyke", "van-dyke-7-mile", "bel-air"],
+    "6": ["rosa-parks", "gratiot-grand-blvd", "gratiot-7-mile", "gratiot-8-mile"],
+    "7": [
+      "meijer-old-redford",
+      "7-mile-greenfield",
+      "7-mile-livernois",
+      "woodward-7-mile",
+      "van-dyke-7-mile",
+      "gratiot-7-mile",
+      "moross-mack"
+    ],
+    "8": [
+      "warren-23810",
+      "warren-greenfield",
+      "warren-wyoming",
+      "warren-grand-river",
+      "warren-woodward",
+      "warren-van-dyke",
+      "moross-mack"
+    ]
+  },
+  "stationAliases": {
+    "id:531": "rosa-parks",
+    "id:5020": "rosa-parks",
+    "id:5230": "rosa-parks",
+    "id:869": "rosa-parks",
+    "id:872": "rosa-parks",
+    "id:15": "rosa-parks",
+    "id:23": "rosa-parks",
+    "id:3454": "rosa-parks",
+    "id:254": "rosa-parks",
+    "id:5675": "rosa-parks",
+    "id:805": "rosa-parks",
+    "id:3560": "rosa-parks",
+    "id:5248": "rosa-parks",
+    "id:871": "rosa-parks",
+    "id:3651": "michigan-livernois",
+    "id:3614": "michigan-livernois",
+    "id:1102": "michigan-livernois",
+    "id:5338": "michigan-miller",
+    "id:5336": "michigan-miller",
+    "id:5335": "michigan-miller",
+    "id:5337": "michigan-miller",
+    "id:2086": "fairlane",
+    "id:3755": "warren-23810",
+    "id:9": "warren-23810",
+    "id:3829": "warren-greenfield",
+    "id:60": "warren-greenfield",
+    "id:3826": "warren-greenfield",
+    "id:177": "warren-wyoming",
+    "id:2392": "warren-wyoming",
+    "id:178": "warren-wyoming",
+    "id:3566": "warren-grand-river",
+    "id:3191": "warren-grand-river",
+    "id:3571": "warren-grand-river",
+    "id:2016": "warren-grand-river",
+    "id:3567": "warren-grand-river",
+    "id:3619": "warren-grand-river",
+    "id:3743": "warren-grand-river",
+    "id:3955": "warren-grand-river",
+    "id:847": "warren-grand-river",
+    "id:817": "warren-grand-river",
+    "id:57": "warren-grand-river",
+    "id:5660": "warren-grand-river",
+    "id:854": "warren-woodward",
+    "id:856": "warren-woodward",
+    "id:2045": "warren-woodward",
+    "id:56": "warren-woodward",
+    "id:2044": "warren-woodward",
+    "id:5213": "warren-van-dyke",
+    "id:4586": "warren-van-dyke",
+    "id:3317": "warren-van-dyke",
+    "id:1001": "warren-van-dyke",
+    "id:1002": "warren-van-dyke",
+    "id:4679": "warren-van-dyke",
+    "id:1000": "warren-van-dyke",
+    "id:5192": "warren-van-dyke",
+    "id:49": "warren-van-dyke",
+    "id:1005": "warren-van-dyke",
+    "id:1004": "warren-van-dyke",
+    "id:998": "warren-van-dyke",
+    "id:999": "warren-van-dyke",
+    "id:55": "warren-van-dyke",
+    "id:997": "warren-van-dyke",
+    "id:314": "moross-mack",
+    "id:329": "moross-mack",
+    "id:331": "moross-mack",
+    "id:2065": "grand-river-greenfield",
+    "id:1990": "grand-river-greenfield",
+    "id:3494": "grand-river-greenfield",
+    "id:3457": "grandview",
+    "id:3458": "grandview",
+    "id:152": "grandview",
+    "id:575": "woodward-boston",
+    "id:566": "woodward-boston",
+    "id:557": "woodward-boston",
+    "id:549": "woodward-boston",
+    "id:5325": "woodward-7-mile",
+    "id:207": "woodward-7-mile",
+    "id:2732": "woodward-7-mile",
+    "id:2711": "woodward-7-mile",
+    "id:2712": "woodward-7-mile",
+    "id:325": "woodward-7-mile",
+    "id:5666": "jason-hargrove",
+    "id:3582": "meijer-old-redford",
+    "id:2071": "meijer-old-redford",
+    "id:6": "meijer-old-redford",
+    "id:2665": "7-mile-greenfield",
+    "id:2666": "7-mile-greenfield",
+    "id:272": "7-mile-greenfield",
+    "id:2667": "7-mile-greenfield",
+    "id:166": "7-mile-livernois",
+    "id:2701": "7-mile-livernois",
+    "id:2705": "7-mile-livernois",
+    "id:2704": "7-mile-livernois",
+    "id:173": "7-mile-livernois",
+    "id:527": "van-dyke-7-mile",
+    "id:2857": "van-dyke-7-mile",
+    "id:2789": "van-dyke-7-mile",
+    "id:2858": "van-dyke-7-mile",
+    "id:2791": "van-dyke-7-mile",
+    "id:2788": "van-dyke-7-mile",
+    "id:4626": "van-dyke-7-mile",
+    "id:247": "van-dyke-7-mile",
+    "id:216": "van-dyke-7-mile",
+    "id:217": "van-dyke-7-mile",
+    "id:2777": "van-dyke-7-mile",
+    "id:2776": "van-dyke-7-mile",
+    "id:218": "van-dyke-7-mile",
+    "id:962": "gratiot-7-mile",
+    "id:963": "gratiot-7-mile",
+    "id:3383": "gratiot-7-mile",
+    "id:959": "gratiot-7-mile",
+    "id:3361": "gratiot-7-mile",
+    "id:5402": "gratiot-7-mile",
+    "id:2806": "gratiot-7-mile",
+    "id:2805": "gratiot-7-mile",
+    "id:375": "gratiot-7-mile",
+    "id:2804": "gratiot-7-mile",
+    "id:5403": "gratiot-7-mile",
+    "id:369": "gratiot-7-mile",
+    "id:405": "bel-air",
+    "id:5107": "bel-air",
+    "id:3375": "gratiot-8-mile",
+    "id:972": "gratiot-8-mile",
+    "id:1204": "gratiot-grand-blvd"
+  },
+  "badges": [
+    {
+      "line": "2",
+      "num": "2",
+      "x": 140,
+      "y": 800,
+      "color": "#E4572E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 160,
+      "y": 160,
+      "color": "#2E86AB",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 800,
+      "y": 100,
+      "color": "#6A4C93",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 1040,
+      "y": 100,
+      "color": "#1B998B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 1390,
+      "y": 120,
+      "color": "#C1121F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 140,
+      "y": 300,
+      "color": "#F4A259",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 30,
+      "y": 660,
+      "color": "#3A7D44",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1480,
+      "minY": 0,
+      "maxY": 900
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -83.285,
+    "refLonEast": -82.912,
+    "refXWest": 200,
+    "refXEast": 1360,
+    "refLatNorth": 42.449,
+    "refLatSouth": 42.318,
+    "refYNorth": 160,
+    "refYSouth": 800
+  },
+  "stationIndex": [
+    {
+      "id": "7-mile-greenfield",
+      "schematicId": "7-mile-greenfield",
+      "name": "7 Mile & Greenfield",
+      "lat": 42.430455,
+      "lon": -83.204492,
+      "lines": ["7"],
+      "platformIds": ["2665", "2666", "2667", "272", "273"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "7-mile-livernois",
+      "schematicId": "7-mile-livernois",
+      "name": "7 Mile & Livernois",
+      "lat": 42.431541,
+      "lon": -83.141035,
+      "lines": ["7"],
+      "platformIds": ["166", "173", "2701", "2704", "2705"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "bel-air",
+      "schematicId": "bel-air",
+      "name": "8 Mile & Bel Air Center",
+      "lat": 42.448203,
+      "lon": -83.018705,
+      "lines": ["5"],
+      "platformIds": ["405", "5107"],
+      "departureRouteIds": ["13", "17", "5"]
+    },
+    {
+      "id": "2086",
+      "schematicId": "fairlane",
+      "name": "Fairlane Town Center",
+      "lat": 42.318255,
+      "lon": -83.219664,
+      "lines": ["2"],
+      "platformIds": ["2086"],
+      "departureRouteIds": ["10", "2", "46", "60"]
+    },
+    {
+      "id": "grand-river-greenfield",
+      "schematicId": "grand-river-greenfield",
+      "name": "Grand River & Greenfield",
+      "lat": 42.392371,
+      "lon": -83.197846,
+      "lines": ["3"],
+      "platformIds": ["1990", "2065", "3494"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "grandview",
+      "schematicId": "grandview",
+      "name": "Grandview & Grand River",
+      "lat": 42.428098,
+      "lon": -83.285378,
+      "lines": ["3"],
+      "platformIds": ["152", "3457", "3458"],
+      "departureRouteIds": ["17", "3"]
+    },
+    {
+      "id": "gratiot-7-mile",
+      "schematicId": "gratiot-7-mile",
+      "name": "Gratiot & 7 Mile",
+      "lat": 42.434893,
+      "lon": -82.982148,
+      "lines": ["6", "7"],
+      "platformIds": [
+        "2804",
+        "2805",
+        "2806",
+        "3361",
+        "3383",
+        "369",
+        "375",
+        "5402",
+        "5403",
+        "959",
+        "962",
+        "963"
+      ],
+      "departureRouteIds": ["6", "68", "7"]
+    },
+    {
+      "id": "gratiot-8-mile",
+      "schematicId": "gratiot-8-mile",
+      "name": "Gratiot & 8 Mile",
+      "lat": 42.449338,
+      "lon": -82.968511,
+      "lines": ["6"],
+      "platformIds": ["3375", "972"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "1204",
+      "schematicId": "gratiot-grand-blvd",
+      "name": "Gratiot & E Grand Blvd",
+      "lat": 42.372618,
+      "lon": -83.019028,
+      "lines": ["6"],
+      "platformIds": ["1204"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "5666",
+      "schematicId": "jason-hargrove",
+      "name": "Jason Hargrove Transit Center",
+      "lat": 42.444807,
+      "lon": -83.116808,
+      "lines": ["4"],
+      "platformIds": ["5666"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "meijer-old-redford",
+      "schematicId": "meijer-old-redford",
+      "name": "Meijer Old Redford",
+      "lat": 42.414517,
+      "lon": -83.252319,
+      "lines": ["7"],
+      "platformIds": ["2071", "3582", "6"],
+      "departureRouteIds": ["16", "3", "32", "7"]
+    },
+    {
+      "id": "michigan-livernois",
+      "schematicId": "michigan-livernois",
+      "name": "Michigan & Livernois",
+      "lat": 42.331286,
+      "lon": -83.118775,
+      "lines": ["2"],
+      "platformIds": ["1102", "3614", "3651"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "michigan-miller",
+      "schematicId": "michigan-miller",
+      "name": "Michigan & Miller",
+      "lat": 42.324058,
+      "lon": -83.169016,
+      "lines": ["2"],
+      "platformIds": ["5335", "5336", "5337", "5338"],
+      "departureRouteIds": ["1", "2"]
+    },
+    {
+      "id": "moross-mack",
+      "schematicId": "moross-mack",
+      "name": "Moross & Mack",
+      "lat": 42.418425,
+      "lon": -82.914728,
+      "lines": ["7", "8"],
+      "platformIds": ["314", "329", "330", "331", "4279"],
+      "departureRouteIds": ["17", "31", "32", "67", "7", "8"]
+    },
+    {
+      "id": "rosa-parks",
+      "schematicId": "rosa-parks",
+      "name": "Rosa Parks Transit Center",
+      "lat": 42.330963,
+      "lon": -83.050669,
+      "lines": ["2", "3", "4", "5", "6"],
+      "platformIds": [
+        "15",
+        "23",
+        "254",
+        "3454",
+        "3560",
+        "5020",
+        "5230",
+        "5248",
+        "531",
+        "5675",
+        "805",
+        "869",
+        "871",
+        "872"
+      ],
+      "departureRouteIds": [
+        "1",
+        "16",
+        "18",
+        "19",
+        "2",
+        "23",
+        "27",
+        "29",
+        "3",
+        "31",
+        "4",
+        "40",
+        "5",
+        "52",
+        "6",
+        "67",
+        "9"
+      ]
+    },
+    {
+      "id": "van-dyke-7-mile",
+      "schematicId": "van-dyke-7-mile",
+      "name": "Van Dyke & 7 Mile",
+      "lat": 42.433926,
+      "lon": -83.023049,
+      "lines": ["5", "7"],
+      "platformIds": [
+        "216",
+        "217",
+        "218",
+        "247",
+        "2776",
+        "2777",
+        "2788",
+        "2789",
+        "2791",
+        "2857",
+        "2858",
+        "4626",
+        "527"
+      ],
+      "departureRouteIds": ["32", "5", "7"]
+    },
+    {
+      "id": "warren-23810",
+      "schematicId": "warren-23810",
+      "name": "Warren & 23810 W",
+      "lat": 42.341615,
+      "lon": -83.270459,
+      "lines": ["8"],
+      "platformIds": ["3755", "9"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "warren-grand-river",
+      "schematicId": "warren-grand-river",
+      "name": "Warren & Grand River",
+      "lat": 42.348395,
+      "lon": -83.088874,
+      "lines": ["3", "8"],
+      "platformIds": [
+        "2016",
+        "255",
+        "256",
+        "3191",
+        "3566",
+        "3567",
+        "3571",
+        "3619",
+        "3743",
+        "3955",
+        "5660",
+        "57",
+        "817",
+        "847"
+      ],
+      "departureRouteIds": ["3", "8"]
+    },
+    {
+      "id": "warren-greenfield",
+      "schematicId": "warren-greenfield",
+      "name": "Warren & Greenfield",
+      "lat": 42.343523,
+      "lon": -83.199544,
+      "lines": ["8"],
+      "platformIds": ["3826", "3829", "40", "60"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "warren-van-dyke",
+      "schematicId": "warren-van-dyke",
+      "name": "Warren & Van Dyke",
+      "lat": 42.377743,
+      "lon": -83.013784,
+      "lines": ["5", "8"],
+      "platformIds": [
+        "1000",
+        "1001",
+        "1002",
+        "1004",
+        "1005",
+        "3317",
+        "4586",
+        "4679",
+        "49",
+        "5192",
+        "5213",
+        "55",
+        "997",
+        "998",
+        "999"
+      ],
+      "departureRouteIds": ["5", "8"]
+    },
+    {
+      "id": "warren-woodward",
+      "schematicId": "warren-woodward",
+      "name": "Warren & Woodward",
+      "lat": 42.356156,
+      "lon": -83.065746,
+      "lines": ["4", "8"],
+      "platformIds": ["2044", "2045", "46", "56", "854", "856"],
+      "departureRouteIds": ["4", "8"]
+    },
+    {
+      "id": "warren-wyoming",
+      "schematicId": "warren-wyoming",
+      "name": "Warren & Wyoming",
+      "lat": 42.344373,
+      "lon": -83.157515,
+      "lines": ["8"],
+      "platformIds": ["177", "178", "2392"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "woodward-7-mile",
+      "schematicId": "woodward-7-mile",
+      "name": "Woodward & 7 Mile",
+      "lat": 42.432052,
+      "lon": -83.126702,
+      "lines": ["4", "7"],
+      "platformIds": ["207", "2711", "2712", "2714", "2715", "2732", "325", "5325"],
+      "departureRouteIds": ["4", "7"]
+    },
+    {
+      "id": "woodward-boston",
+      "schematicId": "woodward-boston",
+      "name": "Woodward & Boston",
+      "lat": 42.386676,
+      "lon": -83.084172,
+      "lines": ["4"],
+      "platformIds": ["549", "557", "566", "575"],
+      "departureRouteIds": ["4"]
+    }
+  ]
+}
