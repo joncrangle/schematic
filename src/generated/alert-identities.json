@@ -490,6 +490,17 @@
       },
       "tripBuckets": 1
     },
+    "casper-area-transit": {
+      "sourceHash": "22947425bb36c7e0c525c8d1133ea31ecab3a5e913d7dd79c78d258dcff287c2",
+      "generation": "0552045b64fc4765c244475cf234dea8ce34860062c80e8854aa42d216e62cb1",
+      "trips": {
+        "0": {
+          "hash": "f0edbcb8c3cc8e53af19fe50ed1bad85a5028e1de1ba7e5b1d4b5fbbcd9bdfd3",
+          "bytes": 2824
+        }
+      },
+      "tripBuckets": 1
+    },
     "cata": {
       "sourceHash": "a425b663f8b3fb3a6b8497ba151a79b96407e29b35e7f524629ee387f807c775",
       "generation": "d5d71932387e56c737b0ec8696393a6c7f1fd1362f9f9434f62316b503e50b03",
