@@ -222,6 +222,25 @@ it("reads the shared alert copy when this isolate's own alert fetch fails", asyn
   }
 });
 
+it("polls again when the poll it would join can no longer finish", async () => {
+  let now = 0;
+  const upstream = vi
+    .fn()
+    // Workers never settles a fetch once the request that started it has ended.
+    .mockReturnValueOnce(new Promise<Response>(() => {}))
+    .mockResolvedValueOnce(new Response("recovered"));
+  const fetch = createFeedPollingFetch(feeds, {
+    fetch: upstream,
+    now: () => now,
+    memory: new Map(),
+    edgeCache: null,
+  });
+  const url = feeds[0]!.url;
+  await expect(fetch(url, { signal: AbortSignal.abort() })).rejects.toThrow();
+  now = 9_000;
+  expect(await (await fetch(url)).text()).toBe("recovered");
+});
+
 it("isolates consumer cancellation from the upstream poll", async () => {
   let finish!: (response: Response) => void;
   const upstream = vi.fn(

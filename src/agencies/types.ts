@@ -2726,6 +2726,8 @@ export const GenericDecodedFeedSchema = Schema.Struct({
    * last good copy. Such a read is never merely partial.
    */
   stale: Schema.optional(Schema.Boolean),
+  /** Nothing here loaded: every page is its last good read. */
+  keptOnly: Schema.optional(Schema.Boolean),
   /** A board that is never empty read empty and was not otherwise partial or stale. Set per response. */
   emptyOnly: Schema.optional(Schema.Boolean),
   /**
@@ -2926,6 +2928,8 @@ export function snapshotSchema(alert: typeof AgencyAlertSchema) {
      * recovers or retires on that board's silence, and a returning notice is new.
      */
     emptyBoard: Schema.optional(Schema.Boolean),
+    /** Set when no source loaded, so only pages kept from an earlier read answered. */
+    keptOnly: Schema.optional(Schema.Boolean),
     alerts: Schema.Array(alert),
     /** Wire form of each alert's copy scopes, in a key that older pages ignore. */
     copyStationScopes: Schema.optional(
@@ -3029,6 +3033,7 @@ export interface ProviderRuntimeContext {
   readonly alertHostLimiter?: HostConcurrencyLimiter;
   readonly requestCache?: RequestScopedEffectCache;
   readonly alertSourceTypes?: readonly AlertSource["type"][];
+  readonly keepFailedAlertPages?: boolean;
   readonly fetch: typeof fetch;
   readonly now: () => number;
   readonly locale?: UiLocale;

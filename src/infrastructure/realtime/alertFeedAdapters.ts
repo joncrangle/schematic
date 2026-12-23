@@ -152,6 +152,8 @@ export interface AlertFeedContext {
   readonly hostingTarget?: HostingTarget | undefined;
   /** Reuse recent observations outside this cadence, fetching on cache misses. */
   readonly sourceTypes?: readonly AlertSource["type"][];
+  /** Show an unreadable page's last good notices. Only for riders: push evaluation never sets it. */
+  readonly keepFailedPages?: boolean;
   readonly requestCache?: RequestScopedEffectCache;
   /** Per-invocation AnyRide stop-poll allowance assigned to this source. */
   readonly anyRideStopBudget?: number;
@@ -1123,6 +1125,18 @@ const webAdapter = (
     const attempts =
       source.type === "web" && source.partialOnFailure ? 1 : slowFeedAttempts(ctx.hostingTarget);
     const runtimeUserAgent = source.type === "web" && source.runtimeUserAgent === true;
+    let keptPages = 0;
+    const keepPage = (page: { readonly feed: DecodedFeed; readonly pageUrls: string[] }) => {
+      // An empty page adds nothing, so its failure stays a failure.
+      if (page.feed.alerts.length === 0 && page.pageUrls.length === 0) return undefined;
+      logger.warn(`${ctx.agencyId} advisory page unreadable; showing its last good read`, {
+        agencyId: ctx.agencyId,
+        sourceType: source.type,
+      });
+      keptPages += 1;
+      return page;
+    };
+    const onReadFailure = ctx.keepFailedPages ? keepPage : undefined;
     const firstPageResult = yield* fetchOneAlertFeed<{
       readonly feed: DecodedFeed;
       readonly pageUrls: string[];
@@ -1141,6 +1155,7 @@ const webAdapter = (
         source.type === "web" &&
         (source.noticeList?.request !== undefined || source.noticeBlocks?.monthLink !== undefined),
       validateCached: isDecodedPage,
+      onReadFailure,
       attempts,
       onNotModified: (cached, reusedAt) => ({
         feed: refreshReusedFeed(cached.feed, reusedAt),
@@ -1508,6 +1523,7 @@ const webAdapter = (
             ),
             runtimeUserAgent,
             validateCached: isDecodedPage,
+            onReadFailure,
             attempts,
             onNotModified: (cached, reusedAt) => ({
               feed: refreshReusedFeed(cached.feed, reusedAt),
@@ -1577,7 +1593,8 @@ const webAdapter = (
       alerts: dedupeById(feeds.flatMap((feed) => feed.alerts)),
       partial: partial || truncated || feeds.some((feed) => feed.partial) ? true : undefined,
       // A page that failed to load is a failed fetch, whatever the source covers.
-      stale: partial || undefined,
+      stale: partial || keptPages > 0 || undefined,
+      keptOnly: keptPages === feeds.length || undefined,
     };
   });
 

@@ -32,6 +32,7 @@ function providerSnapshotGetter(agencyId: string): SnapshotGetter {
     if (!provider) throw new UnknownAgencyError(agencyId);
     const snapshot = await createServerAgencyRuntime(provider, {
       locale,
+      keepFailedAlertPages: true,
     }).getSnapshot();
     return snapshot;
   };
@@ -60,6 +61,7 @@ function getSnapshotCache(agencyId: string, locale: UiLocale): SnapshotCache<Age
   if (!cache) {
     cache = createSnapshotCache<AgencySnapshot>({
       label: `SnapshotClient:${agencyId}:${locale}`,
+      isFallback: (snapshot) => snapshot.keptOnly === true,
       refresh: async () => {
         const injected = contextGettersByAgencyLocale.get(key);
         return injected
