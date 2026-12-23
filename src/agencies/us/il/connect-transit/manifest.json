@@ -1,0 +1,413 @@
+{
+  "id": "connect-transit",
+  "name": "Connect Transit",
+  "shortName": "Connect",
+  "serviceArea": "Bloomington-Normal, Illinois",
+  "brandColor": "#0071CA",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "il"
+  },
+  "bounds": [
+    {
+      "minLat": 40.44,
+      "maxLat": 40.545,
+      "minLon": -89.065,
+      "maxLon": -88.9
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Uptown Station",
+      "lat": 40.508097,
+      "lon": -88.985738
+    },
+    {
+      "name": "Downtown Bloomington",
+      "lat": 40.4786,
+      "lon": -88.9941
+    },
+    {
+      "name": "Heartland Community College",
+      "lat": 40.5335,
+      "lon": -89.0155
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Connect Transit data, via GMV Syncromatics",
+    "url": "https://connect-transit.com/",
+    "license": "Published by Connect Transit through GMV Syncromatics without a key or terms gate. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["1885", "1895", "5861", "1851", "1814", "1897"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Connect Transit GTFS",
+        "url": "https://rideconnecttransit.com/gtfs",
+        "cacheFileName": "connect-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0071CA",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "1813": "BL",
+    "1814": "RD",
+    "1815": "OG",
+    "1816": "GD",
+    "1848": "PR",
+    "1849": "AQ",
+    "1851": "YW",
+    "1852": "TN",
+    "1885": "GN",
+    "1886": "BN",
+    "1895": "LM",
+    "1897": "PK",
+    "2701": "SV",
+    "5861": "SPH",
+    "6895": "MNT"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://rideconnecttransit.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://rideconnecttransit.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://rideconnecttransit.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://connect-transit.com/rider-alerts",
+      "coverage": "partial",
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".rider-alert-item",
+        "title": ".rider-alert-heading",
+        "routes": ".rider-alert-heading"
+      },
+      "routeNames": {
+        "1813": [
+          "Blue Route - 1 Alert",
+          "Blue Route - 1 Alerts",
+          "Blue Route - 2 Alerts",
+          "Blue Route - 3 Alerts",
+          "Blue Route - 4 Alerts",
+          "Blue Route - 5 Alerts",
+          "Blue Route - 6 Alerts"
+        ],
+        "1814": [
+          "Red Route - 1 Alert",
+          "Red Route - 1 Alerts",
+          "Red Route - 2 Alerts",
+          "Red Route - 3 Alerts",
+          "Red Route - 4 Alerts",
+          "Red Route - 5 Alerts",
+          "Red Route - 6 Alerts"
+        ],
+        "1815": [
+          "Orange Route - 1 Alert",
+          "Orange Route - 1 Alerts",
+          "Orange Route - 2 Alerts",
+          "Orange Route - 3 Alerts",
+          "Orange Route - 4 Alerts",
+          "Orange Route - 5 Alerts",
+          "Orange Route - 6 Alerts"
+        ],
+        "1816": [
+          "Gold Route - 1 Alert",
+          "Gold Route - 1 Alerts",
+          "Gold Route - 2 Alerts",
+          "Gold Route - 3 Alerts",
+          "Gold Route - 4 Alerts",
+          "Gold Route - 5 Alerts",
+          "Gold Route - 6 Alerts"
+        ],
+        "1848": [
+          "Purple Route - 1 Alert",
+          "Purple Route - 1 Alerts",
+          "Purple Route - 2 Alerts",
+          "Purple Route - 3 Alerts",
+          "Purple Route - 4 Alerts",
+          "Purple Route - 5 Alerts",
+          "Purple Route - 6 Alerts"
+        ],
+        "1849": [
+          "Aqua Route - 1 Alert",
+          "Aqua Route - 1 Alerts",
+          "Aqua Route - 2 Alerts",
+          "Aqua Route - 3 Alerts",
+          "Aqua Route - 4 Alerts",
+          "Aqua Route - 5 Alerts",
+          "Aqua Route - 6 Alerts"
+        ],
+        "1851": [
+          "Yellow Route - 1 Alert",
+          "Yellow Route - 1 Alerts",
+          "Yellow Route - 2 Alerts",
+          "Yellow Route - 3 Alerts",
+          "Yellow Route - 4 Alerts",
+          "Yellow Route - 5 Alerts",
+          "Yellow Route - 6 Alerts"
+        ],
+        "1852": [
+          "Tan Route - 1 Alert",
+          "Tan Route - 1 Alerts",
+          "Tan Route - 2 Alerts",
+          "Tan Route - 3 Alerts",
+          "Tan Route - 4 Alerts",
+          "Tan Route - 5 Alerts",
+          "Tan Route - 6 Alerts"
+        ],
+        "1885": [
+          "Green Route - 1 Alert",
+          "Green Route - 1 Alerts",
+          "Green Route - 2 Alerts",
+          "Green Route - 3 Alerts",
+          "Green Route - 4 Alerts",
+          "Green Route - 5 Alerts",
+          "Green Route - 6 Alerts"
+        ],
+        "1886": [
+          "Brown Route - 1 Alert",
+          "Brown Route - 1 Alerts",
+          "Brown Route - 2 Alerts",
+          "Brown Route - 3 Alerts",
+          "Brown Route - 4 Alerts",
+          "Brown Route - 5 Alerts",
+          "Brown Route - 6 Alerts"
+        ],
+        "1895": [
+          "Lime Route - 1 Alert",
+          "Lime Route - 1 Alerts",
+          "Lime Route - 2 Alerts",
+          "Lime Route - 3 Alerts",
+          "Lime Route - 4 Alerts",
+          "Lime Route - 5 Alerts",
+          "Lime Route - 6 Alerts"
+        ],
+        "1897": [
+          "Pink Route - 1 Alert",
+          "Pink Route - 1 Alerts",
+          "Pink Route - 2 Alerts",
+          "Pink Route - 3 Alerts",
+          "Pink Route - 4 Alerts",
+          "Pink Route - 5 Alerts",
+          "Pink Route - 6 Alerts"
+        ],
+        "2701": [
+          "Silver Route - 1 Alert",
+          "Silver Route - 1 Alerts",
+          "Silver Route - 2 Alerts",
+          "Silver Route - 3 Alerts",
+          "Silver Route - 4 Alerts",
+          "Silver Route - 5 Alerts",
+          "Silver Route - 6 Alerts"
+        ],
+        "5861": [
+          "Sapphire Route - 1 Alert",
+          "Sapphire Route - 1 Alerts",
+          "Sapphire Route - 2 Alerts",
+          "Sapphire Route - 3 Alerts",
+          "Sapphire Route - 4 Alerts",
+          "Sapphire Route - 5 Alerts",
+          "Sapphire Route - 6 Alerts"
+        ],
+        "6895": [
+          "Mint Route - 1 Alert",
+          "Mint Route - 1 Alerts",
+          "Mint Route - 2 Alerts",
+          "Mint Route - 3 Alerts",
+          "Mint Route - 4 Alerts",
+          "Mint Route - 5 Alerts",
+          "Mint Route - 6 Alerts"
+        ]
+      },
+      "requestTimeoutMs": 8000,
+      "pollIntervalSeconds": 600
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["GN", "LM", "SPH", "RD", "PK", "YW", "BL", "AQ"],
+    "routeLineMap": {
+      "1885": "GN",
+      "1895": "LM",
+      "5861": "SPH",
+      "1814": "RD",
+      "1897": "PK",
+      "1851": "YW",
+      "1813": "BL",
+      "1849": "AQ"
+    },
+    "rules": [
+      {
+        "priority": 195,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:system[- ]?wide|service|transit|connect|buses|christmas|thanksgiving|new year|holiday|memorial day|independence day|labor day)\\b.*\\bclosed\\b",
+            "\\bclosed\\b.*\\b(?:christmas|thanksgiving|new year|holiday|memorial day|independence day|labor day)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 58,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": ["\\bclos(?:ed|ures?|ing)\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 52,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": ["\\bdetour(?:ing)?\\b", "\\bmissed stops?\\b", "\\bstops? missed\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 61,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["running late"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
