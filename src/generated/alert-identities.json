@@ -1374,6 +1374,21 @@
       },
       "tripBuckets": 2
     },
+    "gold-coast-transit": {
+      "sourceHash": "87df65acdd79b222100bd34e57ca329c452ea87d253332b4b7bb0b1c192e0492",
+      "generation": "ad24f51b70b634d09094ca89441f8637015bfa121c88dd44d155593858fce2cb",
+      "scope": {
+        "hash": "a42780e0145f10ad01e9fa97e7ecbb85105d58750973d753beefdedef50cbb18",
+        "bytes": 13236
+      },
+      "trips": {
+        "0": {
+          "hash": "97af06ae15fc228049252103a4b751bd5ccf3fe653794e7b7bdf8ee0cb929661",
+          "bytes": 12929
+        }
+      },
+      "tripBuckets": 1
+    },
     "golden-empire-transit": {
       "sourceHash": "a1db29f139a14dfb0f6e6518abb260c2ba70b79b7945ba90fa60d844d8a4e384",
       "generation": "315b587a02621ab8f84120d3c1c289815e05708a5e72e2701f291f64af0e770d",

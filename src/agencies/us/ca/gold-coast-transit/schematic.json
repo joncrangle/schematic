@@ -1,0 +1,848 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 1520,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Route 1",
+      "color": "#6666FF",
+      "points": [
+        {
+          "x": 900,
+          "y": 1000
+        },
+        {
+          "x": 900,
+          "y": 1120
+        },
+        {
+          "x": 900,
+          "y": 1220
+        },
+        {
+          "x": 900,
+          "y": 1220
+        },
+        {
+          "x": 780,
+          "y": 1340
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2",
+      "color": "#C9B400",
+      "points": [
+        {
+          "x": 900,
+          "y": 1000
+        },
+        {
+          "x": 1000,
+          "y": 1000
+        },
+        {
+          "x": 1100,
+          "y": 1000
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "name": "Route 17",
+      "color": "#3333FF",
+      "points": [
+        {
+          "x": 900,
+          "y": 840
+        },
+        {
+          "x": 1040,
+          "y": 840
+        },
+        {
+          "x": 1100,
+          "y": 900
+        },
+        {
+          "x": 1100,
+          "y": 880
+        },
+        {
+          "x": 1100,
+          "y": 1000
+        },
+        {
+          "x": 1100,
+          "y": 1120
+        },
+        {
+          "x": 1100,
+          "y": 1240
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "Route 21",
+      "color": "#8F5BD6",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 720,
+          "y": 600
+        },
+        {
+          "x": 720,
+          "y": 900
+        },
+        {
+          "x": 720,
+          "y": 1120
+        },
+        {
+          "x": 900,
+          "y": 1120
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Route 10",
+      "color": "#009933",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 720,
+          "y": 600
+        },
+        {
+          "x": 880,
+          "y": 600
+        },
+        {
+          "x": 1000,
+          "y": 600
+        },
+        {
+          "x": 1120,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "Route 16",
+      "color": "#3F5FE0",
+      "points": [
+        {
+          "x": 600,
+          "y": 180
+        },
+        {
+          "x": 480,
+          "y": 300
+        },
+        {
+          "x": 360,
+          "y": 420
+        },
+        {
+          "x": 360,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Route 6",
+      "color": "#FF0033",
+      "points": [
+        {
+          "x": 360,
+          "y": 420
+        },
+        {
+          "x": 360,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 720,
+          "y": 600
+        },
+        {
+          "x": 900,
+          "y": 780
+        },
+        {
+          "x": 900,
+          "y": 840
+        },
+        {
+          "x": 900,
+          "y": 1000
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "oxnard-transit-center",
+      "name": "Oxnard Transit Center",
+      "x": 900,
+      "y": 1000,
+      "lines": ["1", "2", "6"],
+      "label": {
+        "x": 875,
+        "y": 1000,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "c-street-transfer-center",
+      "name": "C Street Transfer Center",
+      "x": 900,
+      "y": 1120,
+      "lines": ["1", "21"],
+      "label": {
+        "x": 925,
+        "y": 1150,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "saviers-and-bard",
+      "name": "Saviers & Bard",
+      "x": 900,
+      "y": 1220,
+      "lines": ["1"],
+      "label": {
+        "x": 925,
+        "y": 1220,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "port-hueneme",
+      "name": "Port Hueneme",
+      "x": 780,
+      "y": 1340,
+      "lines": ["1"],
+      "label": {
+        "x": 755,
+        "y": 1340,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "colonia-multi-service-center",
+      "name": "Multi-Service Center",
+      "x": 1000,
+      "y": 1000,
+      "lines": ["2"],
+      "label": {
+        "x": 1000,
+        "y": 970,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rose-and-camino-del-sol",
+      "name": "Rose & Camino del Sol",
+      "x": 1100,
+      "y": 1000,
+      "lines": ["2", "17"],
+      "label": {
+        "x": 1125,
+        "y": 1000,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rose-and-gonzales",
+      "name": "Rose & Gonzales",
+      "x": 1100,
+      "y": 880,
+      "lines": ["17"],
+      "label": {
+        "x": 1125,
+        "y": 880,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rose-and-channel-islands",
+      "name": "Rose & Channel Islands",
+      "x": 1100,
+      "y": 1120,
+      "lines": ["17"],
+      "label": {
+        "x": 1125,
+        "y": 1120,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "oxnard-college",
+      "name": "Oxnard College",
+      "x": 1100,
+      "y": 1240,
+      "lines": ["17"],
+      "label": {
+        "x": 1100,
+        "y": 1272,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "esplanade",
+      "name": "Esplanade",
+      "x": 900,
+      "y": 840,
+      "lines": ["6", "17"],
+      "label": {
+        "x": 875,
+        "y": 840,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ventura-transit-center",
+      "name": "Pacific View Mall",
+      "x": 600,
+      "y": 600,
+      "lines": ["6", "10", "16", "21"],
+      "label": {
+        "x": 600,
+        "y": 632,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "telegraph-and-victoria",
+      "name": "Telegraph & Victoria",
+      "x": 720,
+      "y": 600,
+      "lines": ["6", "10", "21"],
+      "label": {
+        "x": 720,
+        "y": 570,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "telegraph-and-saticoy",
+      "name": "Telegraph & Saticoy",
+      "x": 880,
+      "y": 600,
+      "lines": ["10"],
+      "label": {
+        "x": 880,
+        "y": 570,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wells-center",
+      "name": "Wells Center",
+      "x": 1000,
+      "y": 600,
+      "lines": ["10"],
+      "label": {
+        "x": 1000,
+        "y": 632,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "saticoy",
+      "name": "Saticoy",
+      "x": 1120,
+      "y": 600,
+      "lines": ["10"],
+      "label": {
+        "x": 1120,
+        "y": 570,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "victoria-and-gonzales",
+      "name": "Victoria & Gonzales",
+      "x": 720,
+      "y": 900,
+      "lines": ["21"],
+      "label": {
+        "x": 695,
+        "y": 900,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "downtown-ventura",
+      "name": "Downtown Ventura",
+      "x": 360,
+      "y": 600,
+      "lines": ["6", "16"],
+      "label": {
+        "x": 360,
+        "y": 632,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ventura-ave-and-willet",
+      "name": "Ventura Ave & Willet",
+      "x": 360,
+      "y": 420,
+      "lines": ["6", "16"],
+      "label": {
+        "x": 335,
+        "y": 420,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "oak-view",
+      "name": "Oak View",
+      "x": 480,
+      "y": 300,
+      "lines": ["16"],
+      "label": {
+        "x": 455,
+        "y": 300,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ojai-park-and-ride",
+      "name": "Ojai Park & Ride",
+      "x": 600,
+      "y": 180,
+      "lines": ["16"],
+      "label": {
+        "x": 600,
+        "y": 150,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 835,
+      "y": 1310,
+      "color": "#6666FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 950,
+      "y": 1035,
+      "color": "#C9B400",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 850,
+      "y": 700,
+      "color": "#FF0033",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 1060,
+      "y": 635,
+      "color": "#009933",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "16",
+      "num": "16",
+      "x": 568,
+      "y": 252,
+      "color": "#3F5FE0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "17",
+      "num": "17",
+      "x": 1135,
+      "y": 1190,
+      "color": "#3333FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "21",
+      "num": "21",
+      "x": 685,
+      "y": 780,
+      "color": "#8F5BD6",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "1": ["oxnard-transit-center", "c-street-transfer-center", "saviers-and-bard", "port-hueneme"],
+    "2": ["oxnard-transit-center", "colonia-multi-service-center", "rose-and-camino-del-sol"],
+    "17": [
+      "esplanade",
+      "rose-and-gonzales",
+      "rose-and-camino-del-sol",
+      "rose-and-channel-islands",
+      "oxnard-college"
+    ],
+    "21": [
+      "ventura-transit-center",
+      "telegraph-and-victoria",
+      "victoria-and-gonzales",
+      "c-street-transfer-center"
+    ],
+    "10": [
+      "ventura-transit-center",
+      "telegraph-and-victoria",
+      "telegraph-and-saticoy",
+      "wells-center",
+      "saticoy"
+    ],
+    "16": [
+      "ojai-park-and-ride",
+      "oak-view",
+      "ventura-ave-and-willet",
+      "downtown-ventura",
+      "ventura-transit-center"
+    ],
+    "6": [
+      "ventura-ave-and-willet",
+      "downtown-ventura",
+      "ventura-transit-center",
+      "telegraph-and-victoria",
+      "esplanade",
+      "oxnard-transit-center"
+    ]
+  },
+  "stationAliases": {
+    "id:3284140": "c-street-transfer-center",
+    "id:3284157": "rose-and-channel-islands",
+    "id:3284169": "c-street-transfer-center",
+    "id:3284400": "oxnard-transit-center",
+    "id:3284408": "colonia-multi-service-center",
+    "id:3284409": "rose-and-camino-del-sol",
+    "id:3284410": "rose-and-camino-del-sol",
+    "id:3285288": "oak-view",
+    "id:3286116": "ojai-park-and-ride",
+    "id:3286126": "oak-view",
+    "id:3286127": "oak-view",
+    "id:3286144": "ventura-ave-and-willet",
+    "id:3286145": "ventura-ave-and-willet",
+    "id:3286157": "downtown-ventura",
+    "id:3286158": "downtown-ventura",
+    "id:3286159": "downtown-ventura",
+    "id:3286916": "ventura-transit-center",
+    "id:3286922": "downtown-ventura",
+    "id:3286923": "downtown-ventura",
+    "id:3286924": "downtown-ventura",
+    "id:3286925": "downtown-ventura",
+    "id:3286939": "ventura-ave-and-willet",
+    "id:3286940": "ventura-ave-and-willet",
+    "id:3287405": "telegraph-and-victoria",
+    "id:3287406": "telegraph-and-victoria",
+    "id:3287704": "saticoy",
+    "id:3287711": "wells-center",
+    "id:3287712": "wells-center",
+    "id:3287714": "telegraph-and-saticoy",
+    "id:3287721": "telegraph-and-victoria",
+    "id:3287722": "telegraph-and-victoria",
+    "id:3288282": "telegraph-and-victoria",
+    "id:3289697": "saviers-and-bard",
+    "id:3289710": "port-hueneme",
+    "id:3289721": "saviers-and-bard",
+    "id:3290214": "saviers-and-bard",
+    "id:3290225": "port-hueneme",
+    "id:3290623": "oxnard-college",
+    "id:3290626": "rose-and-channel-islands",
+    "id:3290633": "rose-and-camino-del-sol",
+    "id:3290635": "rose-and-gonzales",
+    "id:3290911": "esplanade",
+    "id:3290912": "esplanade",
+    "id:3291210": "esplanade",
+    "id:3291510": "esplanade",
+    "id:3291517": "rose-and-gonzales",
+    "id:3291523": "rose-and-channel-islands",
+    "id:3291524": "rose-and-channel-islands",
+    "id:3294104": "victoria-and-gonzales",
+    "id:3294490": "victoria-and-gonzales",
+    "id:3298312": "ventura-ave-and-willet",
+    "id:3299406": "oxnard-college",
+    "id:3354356": "c-street-transfer-center",
+    "id:5884945": "downtown-ventura",
+    "id:5884946": "downtown-ventura",
+    "id:5884947": "downtown-ventura",
+    "id:5884953": "downtown-ventura",
+    "id:5884955": "downtown-ventura",
+    "id:5946106": "telegraph-and-saticoy",
+    "id:7962335": "downtown-ventura",
+    "id:7962337": "downtown-ventura"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 180,
+      "maxX": 1300,
+      "minY": 10,
+      "maxY": 1510
+    },
+    "minZoom": 0.6,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -119.2497,
+    "refLonEast": -119.1573,
+    "refXWest": 600,
+    "refXEast": 1100,
+    "refLatNorth": 34.4482,
+    "refLatSouth": 34.1478,
+    "refYNorth": 180,
+    "refYSouth": 1340
+  },
+  "stationIndex": [
+    {
+      "id": "c-street-transfer-center",
+      "schematicId": "c-street-transfer-center",
+      "name": "C Street Transfer Center",
+      "lat": 34.175711,
+      "lon": -119.181136,
+      "lines": ["1", "21"],
+      "platformIds": ["3284140", "3284169", "3354356"],
+      "departureRouteIds": ["3385", "3394", "3398", "3399", "3407", "3408"]
+    },
+    {
+      "id": "downtown-ventura",
+      "schematicId": "downtown-ventura",
+      "name": "Downtown Ventura",
+      "lat": 34.278173,
+      "lon": -119.29887,
+      "lines": ["16", "6"],
+      "platformIds": [
+        "3286157",
+        "3286158",
+        "3286159",
+        "3286922",
+        "3286923",
+        "3286924",
+        "3286925",
+        "5884945",
+        "5884946",
+        "5884947",
+        "5884953",
+        "5884955",
+        "7962335",
+        "7962337"
+      ],
+      "departureRouteIds": ["3397", "3404", "3407"]
+    },
+    {
+      "id": "esplanade",
+      "schematicId": "esplanade",
+      "name": "Esplanade",
+      "lat": 34.233131,
+      "lon": -119.178517,
+      "lines": ["17", "6"],
+      "platformIds": ["3290911", "3290912", "3291210", "3291510"],
+      "departureRouteIds": ["3397", "3403", "3405", "4940"]
+    },
+    {
+      "id": "3284408",
+      "schematicId": "colonia-multi-service-center",
+      "name": "Multi-Service Center",
+      "lat": 34.207051,
+      "lon": -119.163386,
+      "lines": ["2"],
+      "platformIds": ["3284408"],
+      "departureRouteIds": ["3393"]
+    },
+    {
+      "id": "oak-view",
+      "schematicId": "oak-view",
+      "name": "Oak View",
+      "lat": 34.400396,
+      "lon": -119.299671,
+      "lines": ["16"],
+      "platformIds": ["3285288", "3286126", "3286127"],
+      "departureRouteIds": ["3404"]
+    },
+    {
+      "id": "3286116",
+      "schematicId": "ojai-park-and-ride",
+      "name": "Ojai Park & Ride",
+      "lat": 34.448188,
+      "lon": -119.241745,
+      "lines": ["16"],
+      "platformIds": ["3286116"],
+      "departureRouteIds": ["3404"]
+    },
+    {
+      "id": "oxnard-college",
+      "schematicId": "oxnard-college",
+      "name": "Oxnard College",
+      "lat": 34.162816,
+      "lon": -119.157421,
+      "lines": ["17"],
+      "platformIds": ["3290623", "3299406"],
+      "departureRouteIds": ["3399", "3405", "4940"]
+    },
+    {
+      "id": "3284400",
+      "schematicId": "oxnard-transit-center",
+      "name": "Oxnard Transit Center",
+      "lat": 34.199543,
+      "lon": -119.176664,
+      "lines": ["1", "2", "6"],
+      "platformIds": ["3284400"],
+      "departureRouteIds": ["3385", "3393", "3394", "3395", "3396", "3397", "3399", "3406", "3407"]
+    },
+    {
+      "id": "3286916",
+      "schematicId": "ventura-transit-center",
+      "name": "Pacific View Mall",
+      "lat": 34.272453,
+      "lon": -119.249679,
+      "lines": ["10", "16", "21", "6"],
+      "platformIds": ["3286916"],
+      "departureRouteIds": ["3397", "3401", "3402", "3404", "3407", "3408"]
+    },
+    {
+      "id": "port-hueneme",
+      "schematicId": "port-hueneme",
+      "name": "Port Hueneme",
+      "lat": 34.147846,
+      "lon": -119.19593,
+      "lines": ["1"],
+      "platformIds": ["3289710", "3290225"],
+      "departureRouteIds": ["3385"]
+    },
+    {
+      "id": "rose-and-camino-del-sol",
+      "schematicId": "rose-and-camino-del-sol",
+      "name": "Rose & Camino del Sol",
+      "lat": 34.205784,
+      "lon": -119.159907,
+      "lines": ["17", "2"],
+      "platformIds": ["3284409", "3284410", "3290633"],
+      "departureRouteIds": ["3393", "3395", "3405", "3407"]
+    },
+    {
+      "id": "rose-and-channel-islands",
+      "schematicId": "rose-and-channel-islands",
+      "name": "Rose & Channel Islands",
+      "lat": 34.174115,
+      "lon": -119.159905,
+      "lines": ["17"],
+      "platformIds": ["3284157", "3290626", "3291523", "3291524"],
+      "departureRouteIds": ["3394", "3399", "3405"]
+    },
+    {
+      "id": "rose-and-gonzales",
+      "schematicId": "rose-and-gonzales",
+      "name": "Rose & Gonzales",
+      "lat": 34.21769,
+      "lon": -119.15815,
+      "lines": ["17"],
+      "platformIds": ["3290635", "3291517"],
+      "departureRouteIds": ["3395", "3403", "3405", "3407"]
+    },
+    {
+      "id": "3287704",
+      "schematicId": "saticoy",
+      "name": "Saticoy",
+      "lat": 34.287949,
+      "lon": -119.151298,
+      "lines": ["10"],
+      "platformIds": ["3287704"],
+      "departureRouteIds": ["3401"]
+    },
+    {
+      "id": "saviers-and-bard",
+      "schematicId": "saviers-and-bard",
+      "name": "Saviers & Bard",
+      "lat": 34.160688,
+      "lon": -119.177864,
+      "lines": ["1"],
+      "platformIds": ["3289697", "3289721", "3290214"],
+      "departureRouteIds": ["3385", "3398", "3399"]
+    },
+    {
+      "id": "telegraph-and-saticoy",
+      "schematicId": "telegraph-and-saticoy",
+      "name": "Telegraph & Saticoy",
+      "lat": 34.291307,
+      "lon": -119.167786,
+      "lines": ["10"],
+      "platformIds": ["3287714", "5946106"],
+      "departureRouteIds": ["3401"]
+    },
+    {
+      "id": "telegraph-and-victoria",
+      "schematicId": "telegraph-and-victoria",
+      "name": "Telegraph & Victoria",
+      "lat": 34.277597,
+      "lon": -119.218247,
+      "lines": ["10", "21", "6"],
+      "platformIds": ["3287405", "3287406", "3287721", "3287722", "3288282"],
+      "departureRouteIds": ["3397", "3401", "3408"]
+    },
+    {
+      "id": "ventura-ave-and-willet",
+      "schematicId": "ventura-ave-and-willet",
+      "name": "Ventura Ave & Willet",
+      "lat": 34.308879,
+      "lon": -119.292564,
+      "lines": ["16", "6"],
+      "platformIds": ["3286144", "3286145", "3286939", "3286940", "3298312"],
+      "departureRouteIds": ["3397", "3404", "3407"]
+    },
+    {
+      "id": "victoria-and-gonzales",
+      "schematicId": "victoria-and-gonzales",
+      "name": "Victoria & Gonzales",
+      "lat": 34.218841,
+      "lon": -119.221375,
+      "lines": ["21"],
+      "platformIds": ["3294104", "3294490"],
+      "departureRouteIds": ["3408"]
+    },
+    {
+      "id": "wells-center",
+      "schematicId": "wells-center",
+      "name": "Wells Center",
+      "lat": 34.292215,
+      "lon": -119.158466,
+      "lines": ["10"],
+      "platformIds": ["3287711", "3287712"],
+      "departureRouteIds": ["3401", "3402"]
+    }
+  ]
+}

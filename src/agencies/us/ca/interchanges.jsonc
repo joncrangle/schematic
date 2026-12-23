@@ -2736,6 +2736,414 @@
     ]
   },
   {
+    "id": "gold-coast-transit-amtrak-flixbus-us-oxnard",
+    "endpoints": [
+      {
+        "agencyId": "gold-coast-transit",
+        "stationName": "Oxnard Transit Center",
+        "stationId": "oxnard-transit-center",
+        "feedStopIds": [
+          "3284400"
+        ]
+      },
+      {
+        "agencyId": "amtrak",
+        "stationName": "Oxnard",
+        "feedStopIds": [
+          "OXN"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Oxnard Bus Stop",
+        "feedStopIds": [
+          "51f1022d-af3a-4202-9b1c-47e7d1a8469c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gold-coast-transit-ojai-trolley-ojaiparkride",
+    "endpoints": [
+      {
+        "agencyId": "gold-coast-transit",
+        "stationName": "Ojai Park & Ride",
+        "stationId": "ojai-park-and-ride"
+      },
+      {
+        "agencyId": "ojai-trolley",
+        "stationName": "Arcade Plaza",
+        "stationId": "arcade-plaza",
+        "feedStopIds": [
+          "3676533",
+          "3679162",
+          "3679163"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "gold-coast-transit": {
+        "dx": 84.3,
+        "dy": 0
+      },
+      "ojai-trolley": {
+        "dx": -53.5,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "gold-coast-transit-ojai-trolley-redhorseplaza",
+    "endpoints": [
+      {
+        "agencyId": "gold-coast-transit",
+        "stationName": "Hwy 33 & Villanova",
+        "feedStopIds": [
+          "3285294"
+        ]
+      },
+      {
+        "agencyId": "ojai-trolley",
+        "stationName": "Red Horse Plaza",
+        "stationId": "red-horse-plaza"
+      }
+    ]
+  },
+  {
+    "id": "gold-coast-transit-ojai-trolley-woodlandhwy33",
+    "endpoints": [
+      {
+        "agencyId": "gold-coast-transit",
+        "stationName": "Hwy 33 & Woodland",
+        "feedStopIds": [
+          "3285293",
+          "3286121"
+        ]
+      },
+      {
+        "agencyId": "ojai-trolley",
+        "stationName": "Woodland & Hwy 33",
+        "stationId": "woodland-hwy-33"
+      }
+    ]
+  },
+  {
+    "id": "gold-coast-transit-ojai-trolley-ymemorialgardenvons",
+    "endpoints": [
+      {
+        "agencyId": "gold-coast-transit",
+        "stationName": "HWY 150 & HWY 33",
+        "feedStopIds": [
+          "3285298",
+          "3286118"
+        ]
+      },
+      {
+        "agencyId": "ojai-trolley",
+        "stationName": "Y Memorial Garden / Vons",
+        "stationId": "y-memorial-vons"
+      }
+    ]
+  },
+  {
+    "id": "gold-coast-transit-vctc-intercity-downtownventura-b56545e5b5e0",
+    "endpoints": [
+      {
+        "agencyId": "gold-coast-transit",
+        "stationName": "Downtown Ventura",
+        "stationId": "downtown-ventura"
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Santa Clara and Oak WB (Downtown Ventura)",
+        "feedStopIds": [
+          "4480426"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gold-coast-transit-vctc-intercity-downtownventura-b74d389ff592",
+    "endpoints": [
+      {
+        "agencyId": "gold-coast-transit",
+        "stationName": "Downtown Ventura",
+        "stationId": "downtown-ventura"
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Ventura Pier",
+        "feedStopIds": [
+          "4441049"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gold-coast-transit-vctc-intercity-downtownventura-c687b9d85839",
+    "endpoints": [
+      {
+        "agencyId": "gold-coast-transit",
+        "stationName": "Downtown Ventura",
+        "stationId": "downtown-ventura"
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Santa Clara and Oak EB (Downtown Ventura)",
+        "feedStopIds": [
+          "4481681"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gold-coast-transit-vctc-intercity-esplanade",
+    "endpoints": [
+      {
+        "agencyId": "gold-coast-transit",
+        "stationName": "Esplanade",
+        "stationId": "esplanade",
+        "feedStopIds": [
+          "3290911",
+          "3290912",
+          "3291210",
+          "3291510",
+          "3298320"
+        ]
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Esplanade Mall",
+        "stationId": "esplanade",
+        "feedStopIds": [
+          "4438840",
+          "4439892"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "vctc-intercity": {
+        "dx": -55.5,
+        "dy": 0
+      },
+      "gold-coast-transit": {
+        "dx": -55.5,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "gold-coast-transit-vctc-intercity-governmentcenter-2c5b1061d55f",
+    "endpoints": [
+      {
+        "agencyId": "gold-coast-transit",
+        "stationName": "Victoria & Telephone",
+        "feedStopIds": [
+          "3294496"
+        ]
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Government Center",
+        "stationId": "government-center"
+      }
+    ]
+  },
+  {
+    "id": "gold-coast-transit-vctc-intercity-governmentcenter-5c265ca80d39",
+    "endpoints": [
+      {
+        "agencyId": "gold-coast-transit",
+        "stationName": "Telephone & Hill (Westbound)",
+        "feedStopIds": [
+          "3288010",
+          "3289190"
+        ]
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Government Center",
+        "stationId": "government-center"
+      }
+    ]
+  },
+  {
+    "id": "gold-coast-transit-vctc-intercity-governmentcenter-65146273f147",
+    "endpoints": [
+      {
+        "agencyId": "gold-coast-transit",
+        "stationName": "Telephone & Victoria (After)",
+        "feedStopIds": [
+          "3288008"
+        ]
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Government Center",
+        "stationId": "government-center"
+      }
+    ]
+  },
+  {
+    "id": "gold-coast-transit-vctc-intercity-governmentcenter-ca8333ce6936",
+    "endpoints": [
+      {
+        "agencyId": "gold-coast-transit",
+        "stationName": "Telephone & Victoria (Before) (Westbound)",
+        "feedStopIds": [
+          "3288009",
+          "3289191"
+        ]
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Government Center",
+        "stationId": "government-center"
+      }
+    ]
+  },
+  {
+    "id": "gold-coast-transit-vctc-intercity-governmentcenter-fc83994cc2d9",
+    "endpoints": [
+      {
+        "agencyId": "gold-coast-transit",
+        "stationName": "Victoria & Telephone (Southbound)",
+        "feedStopIds": [
+          "3288007",
+          "3289192",
+          "3294849"
+        ]
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Government Center",
+        "stationId": "government-center"
+      }
+    ]
+  },
+  {
+    "id": "gold-coast-transit-vctc-intercity-pacificviewmall",
+    "endpoints": [
+      {
+        "agencyId": "gold-coast-transit",
+        "stationName": "Pacific View Mall",
+        "stationId": "ventura-transit-center",
+        "feedStopIds": [
+          "3286916",
+          "3293039",
+          "3297651"
+        ]
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Ventura Transit Center",
+        "stationId": "ventura-transit-center"
+      }
+    ],
+    "badgeOffsets": {
+      "vctc-intercity": {
+        "dx": -59.5,
+        "dy": -28
+      },
+      "gold-coast-transit": {
+        "dx": 0,
+        "dy": -44
+      }
+    }
+  },
+  {
+    "id": "gold-coast-transit-vctc-intercity-telegraphvictoria-644bc82e892d",
+    "endpoints": [
+      {
+        "agencyId": "gold-coast-transit",
+        "stationName": "Telegraph & Victoria",
+        "stationId": "telegraph-and-victoria"
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Buena High School (NW Telegraph/Wake Forest)",
+        "feedStopIds": [
+          "8364711"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gold-coast-transit-vctc-intercity-telegraphvictoria-bab030a5d43f",
+    "endpoints": [
+      {
+        "agencyId": "gold-coast-transit",
+        "stationName": "Telegraph & Victoria",
+        "stationId": "telegraph-and-victoria"
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Buena High School",
+        "feedStopIds": [
+          "8360152"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gold-coast-transit-vctc-intercity-venturacollege-a521babcf91c",
+    "endpoints": [
+      {
+        "agencyId": "gold-coast-transit",
+        "stationName": "Telegraph & Estates (Eastbound)",
+        "feedStopIds": [
+          "3287401",
+          "3287725"
+        ]
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Ventura College",
+        "stationId": "ventura-college"
+      }
+    ]
+  },
+  {
+    "id": "gold-coast-transit-vctc-intercity-venturacollege-e64d63cd8b1a",
+    "endpoints": [
+      {
+        "agencyId": "gold-coast-transit",
+        "stationName": "Telegraph & Estates",
+        "feedStopIds": [
+          "3287399",
+          "3287400",
+          "3287726"
+        ]
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Ventura College",
+        "stationId": "ventura-college"
+      }
+    ]
+  },
+  {
+    "id": "gold-coast-transit-vctc-intercity-wellscenter",
+    "endpoints": [
+      {
+        "agencyId": "gold-coast-transit",
+        "stationName": "Wells Center",
+        "stationId": "wells-center",
+        "feedStopIds": [
+          "3287711",
+          "3287712"
+        ]
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Wells Center",
+        "feedStopIds": [
+          "4461539"
+        ]
+      }
+    ]
+  },
+  {
     "id": "golden-empire-transit-kern-transit-bakersfieldcollege",
     "endpoints": [
       {
