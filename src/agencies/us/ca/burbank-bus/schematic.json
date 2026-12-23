@@ -1,0 +1,525 @@
+{
+  "viewBoxWidth": 900,
+  "viewBoxHeight": 960,
+  "lines": [
+    {
+      "id": "Orange",
+      "name": "North Hollywood to Airport",
+      "color": "#FF6905",
+      "points": [
+        {
+          "x": 100,
+          "y": 400
+        },
+        {
+          "x": 540,
+          "y": 400
+        },
+        {
+          "x": 540,
+          "y": 140
+        },
+        {
+          "x": 340,
+          "y": 140
+        },
+        {
+          "x": 340,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "Pink",
+      "name": "Pink Route",
+      "color": "#FF47C8",
+      "points": [
+        {
+          "x": 700,
+          "y": 500
+        },
+        {
+          "x": 420,
+          "y": 780
+        },
+        {
+          "x": 240,
+          "y": 780
+        },
+        {
+          "x": 180,
+          "y": 840
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "noho",
+      "name": "NoHo Station",
+      "x": 100,
+      "y": 400,
+      "lines": ["Orange"],
+      "label": {
+        "x": 100,
+        "y": 445,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pass",
+      "name": "Burbank & Pass",
+      "x": 220,
+      "y": 400,
+      "lines": ["Orange"],
+      "label": {
+        "x": 220,
+        "y": 375,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hollywood-burbank",
+      "name": "Burbank & Hollywood",
+      "x": 340,
+      "y": 400,
+      "lines": ["Orange"],
+      "label": {
+        "x": 340,
+        "y": 445,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "buena-vista-burbank",
+      "name": "Burbank & Buena Vista",
+      "x": 540,
+      "y": 400,
+      "lines": ["Orange"],
+      "label": {
+        "x": 565,
+        "y": 405,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "buena-vista-victory",
+      "name": "Buena Vista & Victory",
+      "x": 540,
+      "y": 280,
+      "lines": ["Orange"],
+      "label": {
+        "x": 565,
+        "y": 285,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "empire",
+      "name": "Empire & Buena Vista",
+      "x": 540,
+      "y": 140,
+      "lines": ["Orange"],
+      "label": {
+        "x": 565,
+        "y": 145,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "airport",
+      "name": "Hollywood Burbank Airport",
+      "x": 340,
+      "y": 140,
+      "lines": ["Orange"],
+      "label": {
+        "x": 340,
+        "y": 110,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hollywood-victory",
+      "name": "Hollywood & Victory",
+      "x": 340,
+      "y": 280,
+      "lines": ["Orange"],
+      "label": {
+        "x": 315,
+        "y": 285,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "metrolink",
+      "name": "Downtown Burbank Metrolink",
+      "x": 700,
+      "y": 500,
+      "lines": ["Pink"],
+      "label": {
+        "x": 700,
+        "y": 470,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "olive-victory",
+      "name": "Olive & Victory",
+      "x": 650,
+      "y": 550,
+      "lines": ["Pink"],
+      "label": {
+        "x": 675,
+        "y": 560,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "olive-verdugo",
+      "name": "Olive & Verdugo",
+      "x": 590,
+      "y": 610,
+      "lines": ["Pink"],
+      "label": {
+        "x": 615,
+        "y": 620,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "buena-vista-olive",
+      "name": "Buena Vista & Olive",
+      "x": 530,
+      "y": 670,
+      "lines": ["Pink"],
+      "label": {
+        "x": 555,
+        "y": 680,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "alameda-bob-hope",
+      "name": "Alameda & Bob Hope",
+      "x": 470,
+      "y": 730,
+      "lines": ["Pink"],
+      "label": {
+        "x": 495,
+        "y": 740,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hollywood-olive",
+      "name": "Olive & Hollywood Way",
+      "x": 420,
+      "y": 780,
+      "lines": ["Pink"],
+      "label": {
+        "x": 445,
+        "y": 795,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "riverside-pass",
+      "name": "Riverside & Pass",
+      "x": 300,
+      "y": 780,
+      "lines": ["Pink"],
+      "label": {
+        "x": 300,
+        "y": 825,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "universal",
+      "name": "Universal/Studio City",
+      "x": 180,
+      "y": 840,
+      "lines": ["Pink"],
+      "label": {
+        "x": 180,
+        "y": 885,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "Orange": [
+      "noho",
+      "pass",
+      "hollywood-burbank",
+      "buena-vista-burbank",
+      "buena-vista-victory",
+      "empire",
+      "airport",
+      "hollywood-victory"
+    ],
+    "Pink": [
+      "metrolink",
+      "olive-victory",
+      "olive-verdugo",
+      "buena-vista-olive",
+      "alameda-bob-hope",
+      "hollywood-olive",
+      "riverside-pass",
+      "universal"
+    ]
+  },
+  "stationAliases": {
+    "id:3068903": "noho",
+    "id:3068904": "pass",
+    "id:3068905": "pass",
+    "id:3145709": "hollywood-burbank",
+    "id:3068906": "hollywood-burbank",
+    "id:3068907": "buena-vista-burbank",
+    "id:3068908": "buena-vista-burbank",
+    "id:3068909": "buena-vista-victory",
+    "id:3068910": "buena-vista-victory",
+    "id:3068911": "empire",
+    "id:3067456": "empire",
+    "id:3067457": "empire",
+    "id:3067458": "airport",
+    "id:3068912": "airport",
+    "id:3068913": "airport",
+    "id:3068914": "hollywood-victory",
+    "id:3068915": "hollywood-victory",
+    "id:3068916": "hollywood-victory",
+    "id:3068917": "hollywood-burbank",
+    "id:3068918": "pass",
+    "id:3068919": "pass",
+    "id:3067453": "metrolink",
+    "id:3068080": "olive-victory",
+    "id:3068081": "olive-victory",
+    "id:3068082": "olive-verdugo",
+    "id:3068083": "olive-verdugo",
+    "id:3068085": "olive-verdugo",
+    "id:3068086": "buena-vista-olive",
+    "id:3068087": "buena-vista-olive",
+    "id:3068088": "alameda-bob-hope",
+    "id:3068089": "hollywood-olive",
+    "id:3068092": "hollywood-olive",
+    "id:5625330": "riverside-pass",
+    "id:5625331": "riverside-pass",
+    "id:5625332": "universal",
+    "id:5625333": "riverside-pass",
+    "id:5625334": "riverside-pass",
+    "id:5625335": "hollywood-olive",
+    "id:5625336": "hollywood-olive",
+    "id:5625513": "alameda-bob-hope",
+    "id:3068099": "buena-vista-olive",
+    "id:3068100": "buena-vista-olive",
+    "id:3068101": "buena-vista-olive",
+    "id:3068103": "olive-verdugo",
+    "id:3068104": "olive-verdugo",
+    "id:3068105": "olive-victory",
+    "id:3068106": "olive-victory"
+  },
+  "badges": [
+    {
+      "line": "Orange",
+      "num": "Orange",
+      "x": 200,
+      "y": 340,
+      "color": "#FF6905",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Pink",
+      "num": "Pink",
+      "x": 790,
+      "y": 505,
+      "color": "#FF47C8",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 900,
+      "minY": 0,
+      "maxY": 910
+    },
+    "minZoom": 0.5,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -118.375298,
+    "refLonEast": -118.311963,
+    "refXWest": 100,
+    "refXEast": 700,
+    "refLatNorth": 34.19349,
+    "refLatSouth": 34.138588,
+    "refYNorth": 140,
+    "refYSouth": 840
+  },
+  "stationIndex": [
+    {
+      "id": "alameda-bob-hope",
+      "schematicId": "alameda-bob-hope",
+      "name": "Alameda & Bob Hope",
+      "lat": 34.156814,
+      "lon": -118.332632,
+      "lines": ["Pink"],
+      "platformIds": ["3068088", "5625513"],
+      "departureRouteIds": ["3162"]
+    },
+    {
+      "id": "buena-vista-olive",
+      "schematicId": "buena-vista-olive",
+      "name": "Buena Vista & Olive",
+      "lat": 34.160739,
+      "lon": -118.329489,
+      "lines": ["Pink"],
+      "platformIds": ["3068086", "3068087", "3068099", "3068100", "3068101"],
+      "departureRouteIds": ["3162"]
+    },
+    {
+      "id": "buena-vista-victory",
+      "schematicId": "buena-vista-victory",
+      "name": "Buena Vista & Victory",
+      "lat": 34.184355,
+      "lon": -118.338257,
+      "lines": ["Orange"],
+      "platformIds": ["3068909", "3068910"],
+      "departureRouteIds": ["3163"]
+    },
+    {
+      "id": "buena-vista-burbank",
+      "schematicId": "buena-vista-burbank",
+      "name": "Burbank & Buena Vista",
+      "lat": 34.177768,
+      "lon": -118.34081600000002,
+      "lines": ["Orange"],
+      "platformIds": ["3068907", "3068908"],
+      "departureRouteIds": ["3163"]
+    },
+    {
+      "id": "hollywood-burbank",
+      "schematicId": "hollywood-burbank",
+      "name": "Burbank & Hollywood",
+      "lat": 34.176587,
+      "lon": -118.344376,
+      "lines": ["Orange"],
+      "platformIds": ["3068906", "3068917", "3145709"],
+      "departureRouteIds": ["3163"]
+    },
+    {
+      "id": "pass",
+      "schematicId": "pass",
+      "name": "Burbank & Pass",
+      "lat": 34.172425,
+      "lon": -118.35677599999995,
+      "lines": ["Orange"],
+      "platformIds": ["3068904", "3068905", "3068918", "3068919"],
+      "departureRouteIds": ["3163"]
+    },
+    {
+      "id": "3067453",
+      "schematicId": "metrolink",
+      "name": "Downtown Burbank Metrolink",
+      "lat": 34.17800603511685,
+      "lon": -118.31196317427444,
+      "lines": ["Pink"],
+      "platformIds": ["3067453"],
+      "departureRouteIds": ["3162"]
+    },
+    {
+      "id": "empire",
+      "schematicId": "empire",
+      "name": "Empire & Buena Vista",
+      "lat": 34.192016,
+      "lon": -118.34218099999998,
+      "lines": ["Orange"],
+      "platformIds": ["3067456", "3067457", "3068911"],
+      "departureRouteIds": ["3163"]
+    },
+    {
+      "id": "hollywood-victory",
+      "schematicId": "hollywood-victory",
+      "name": "Hollywood & Victory",
+      "lat": 34.188549,
+      "lon": -118.34918700000004,
+      "lines": ["Orange"],
+      "platformIds": ["3068914", "3068915", "3068916"],
+      "departureRouteIds": ["3163"]
+    },
+    {
+      "id": "airport",
+      "schematicId": "airport",
+      "name": "Hollywood Burbank Airport",
+      "lat": 34.195688,
+      "lon": -118.34482300000002,
+      "lines": ["Orange"],
+      "platformIds": ["3067458", "3068912", "3068913"],
+      "departureRouteIds": ["3163"]
+    },
+    {
+      "id": "3068903",
+      "schematicId": "noho",
+      "name": "NoHo Station",
+      "lat": 34.168905,
+      "lon": -118.375298,
+      "lines": ["Orange"],
+      "platformIds": ["3068903"],
+      "departureRouteIds": ["3163"]
+    },
+    {
+      "id": "hollywood-olive",
+      "schematicId": "hollywood-olive",
+      "name": "Olive & Hollywood Way",
+      "lat": 34.154501,
+      "lon": -118.336695,
+      "lines": ["Pink"],
+      "platformIds": ["3068089", "3068092", "5625335", "5625336"],
+      "departureRouteIds": ["3162"]
+    },
+    {
+      "id": "olive-verdugo",
+      "schematicId": "olive-verdugo",
+      "name": "Olive & Verdugo",
+      "lat": 34.170329,
+      "lon": -118.319999,
+      "lines": ["Pink"],
+      "platformIds": ["3068082", "3068083", "3068085", "3068103", "3068104"],
+      "departureRouteIds": ["3162"]
+    },
+    {
+      "id": "olive-victory",
+      "schematicId": "olive-victory",
+      "name": "Olive & Victory",
+      "lat": 34.175802,
+      "lon": -118.314231,
+      "lines": ["Pink"],
+      "platformIds": ["3068080", "3068081", "3068105", "3068106"],
+      "departureRouteIds": ["3162"]
+    },
+    {
+      "id": "riverside-pass",
+      "schematicId": "riverside-pass",
+      "name": "Riverside & Pass",
+      "lat": 34.152139,
+      "lon": -118.344338,
+      "lines": ["Pink"],
+      "platformIds": ["5625330", "5625331", "5625333", "5625334"],
+      "departureRouteIds": ["3162"]
+    },
+    {
+      "id": "5625332",
+      "schematicId": "universal",
+      "name": "Universal/Studio City",
+      "lat": 34.138588,
+      "lon": -118.363289,
+      "lines": ["Pink"],
+      "platformIds": ["5625332"],
+      "departureRouteIds": ["3162"]
+    }
+  ]
+}
