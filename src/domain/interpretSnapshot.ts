@@ -1316,7 +1316,9 @@ function toAgencyAlert(
     rules: readonly AlertInterpretationRule[],
   ): boolean => {
     const timeZone = options.timeZone ?? options.manifest?.timezone;
-    if (scope !== "network" || source.statedClosure || !timeZone) return false;
+    // A stop or stretch may close for longer than the days its notice names.
+    if (scope === "station" || scope === "segment") return false;
+    if (source.statedClosure || !timeZone) return false;
     // A feed's own impact window outranks the days its text names.
     if (source.impactPeriods?.length || config.minimumSeverity === "severe") return false;
     if (!besideLosses.has(source))
@@ -1347,9 +1349,11 @@ function toAgencyAlert(
     );
     const shownReading: AlertClassification = isShownStale
       ? { kind: "information", severity: "normal" }
-      : scope === "trip"
-        ? capTripScope(classified, normalizedAlert)
-        : rateToday(normalizedAlert, classified, rules);
+      : rateToday(
+          normalizedAlert,
+          scope === "trip" ? capTripScope(classified, normalizedAlert) : classified,
+          rules,
+        );
     // Each copy is also read alone, and a worse one rates the whole notice.
     const copies = prepared.map(({ copy, ownDate, isCurrent }) => {
       // Targets alone show no open platforms, so one heading's copies share the merged list.
@@ -1378,10 +1382,11 @@ function toAgencyAlert(
         ALERT_LANGUAGE_DATA.baselineRules,
         rules,
       );
-      const reading =
-        scope === "trip" || copy.tripScoped
-          ? capTripScope(read, copy)
-          : rateToday(copy, read, rules);
+      const reading = rateToday(
+        copy,
+        scope === "trip" || copy.tripScoped ? capTripScope(read, copy) : read,
+        rules,
+      );
       return { copy, reading, splitsSelection, ownDate, isCurrent };
     });
     // A planned or ended copy rates nothing, or it would silence all-clears for no live closure.
