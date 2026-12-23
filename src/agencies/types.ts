@@ -1508,20 +1508,6 @@ const stationDeparturesFeedSchema = Schema.Struct({
     if (feed.pageToken && !feed.responseMapping)
       return { path: ["pageToken"], issue: "requires responseMapping" };
     const { timeFormat, timeZone, dateField } = feed.responseMapping ?? {};
-    if (
-      feed.addsToTripFeed &&
-      (feed.method === "POST" || !timeZone || !feed.responseMapping?.tripIdField)
-    )
-      return {
-        path: ["addsToTripFeed"],
-        issue: "requires GET and a responseMapping with timeZone and tripIdField",
-      };
-    const { cancellations } = feed.addsToTripFeed ?? {};
-    if (cancellations && new URL(cancellations.url).origin !== new URL(feed.url).origin)
-      return {
-        path: ["addsToTripFeed", "cancellations", "url"],
-        issue: "must share the feed's origin",
-      };
     if (feed.responseMapping?.untrackedPattern && !feed.responseMapping.realtimeMarkerField)
       return {
         path: ["responseMapping", "untrackedPattern"],
