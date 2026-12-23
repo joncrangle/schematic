@@ -1,0 +1,572 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 820,
+  "lines": [
+    {
+      "id": "2",
+      "name": "Route 2",
+      "color": "#26BA95",
+      "points": [
+        {
+          "x": 600,
+          "y": 120
+        },
+        {
+          "x": 720,
+          "y": 240
+        },
+        {
+          "x": 720,
+          "y": 280
+        },
+        {
+          "x": 800,
+          "y": 360
+        },
+        {
+          "x": 800,
+          "y": 400
+        },
+        {
+          "x": 840,
+          "y": 360
+        },
+        {
+          "x": 1040,
+          "y": 360
+        },
+        {
+          "x": 1120,
+          "y": 280
+        },
+        {
+          "x": 1120,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Route 3",
+      "color": "#E6550D",
+      "points": [
+        {
+          "x": 120,
+          "y": 400
+        },
+        {
+          "x": 440,
+          "y": 400
+        },
+        {
+          "x": 480,
+          "y": 360
+        },
+        {
+          "x": 480,
+          "y": 160
+        },
+        {
+          "x": 520,
+          "y": 120
+        },
+        {
+          "x": 600,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Route 4",
+      "color": "#E377C2",
+      "points": [
+        {
+          "x": 400,
+          "y": 680
+        },
+        {
+          "x": 400,
+          "y": 440
+        },
+        {
+          "x": 440,
+          "y": 400
+        },
+        {
+          "x": 760,
+          "y": 400
+        },
+        {
+          "x": 800,
+          "y": 400
+        },
+        {
+          "x": 800,
+          "y": 560
+        },
+        {
+          "x": 680,
+          "y": 680
+        },
+        {
+          "x": 400,
+          "y": 680
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "tumwater-square",
+      "name": "Tumwater Square",
+      "x": 600,
+      "y": 120,
+      "lines": ["2", "3"],
+      "label": {
+        "x": 628,
+        "y": 118,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tumwater-capital",
+      "name": "Tumwater - Capital",
+      "x": 660,
+      "y": 180,
+      "lines": ["2"],
+      "label": {
+        "x": 685,
+        "y": 180,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "whistle-stop",
+      "name": "Whistle Stop Grocery",
+      "x": 720,
+      "y": 260,
+      "lines": ["2"],
+      "label": {
+        "x": 745,
+        "y": 265,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "park-avenue",
+      "name": "Park Avenue",
+      "x": 800,
+      "y": 360,
+      "lines": ["2"],
+      "label": {
+        "x": 825,
+        "y": 335,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tenino",
+      "name": "McArthur & 5th St",
+      "x": 800,
+      "y": 400,
+      "lines": ["2", "4"],
+      "label": {
+        "x": 825,
+        "y": 430,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rainier",
+      "name": "Rainier",
+      "x": 960,
+      "y": 360,
+      "lines": ["2"],
+      "label": {
+        "x": 960,
+        "y": 335,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "yelm",
+      "name": "Yelm - Hwy 507 - 3rd Ave",
+      "x": 1120,
+      "y": 240,
+      "lines": ["2"],
+      "label": {
+        "x": 1120,
+        "y": 210,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "scott-lake",
+      "name": "Scott Lake Grocery",
+      "x": 480,
+      "y": 200,
+      "lines": ["3"],
+      "label": {
+        "x": 455,
+        "y": 205,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "maytown",
+      "name": "Maytown Rd & Case Rd SW",
+      "x": 480,
+      "y": 300,
+      "lines": ["3"],
+      "label": {
+        "x": 455,
+        "y": 305,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "grand-mound",
+      "name": "Grand Mound Park & Ride",
+      "x": 440,
+      "y": 400,
+      "lines": ["3", "4"],
+      "label": {
+        "x": 465,
+        "y": 430,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rochester",
+      "name": "Rochester - Mercantile",
+      "x": 300,
+      "y": 400,
+      "lines": ["3"],
+      "label": {
+        "x": 300,
+        "y": 375,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lucky-eagle",
+      "name": "Lucky Eagle Casino",
+      "x": 200,
+      "y": 400,
+      "lines": ["3"],
+      "label": {
+        "x": 200,
+        "y": 435,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "chehalis-tribal",
+      "name": "Chehalis Tribal Center",
+      "x": 120,
+      "y": 400,
+      "lines": ["3"],
+      "label": {
+        "x": 60,
+        "y": 370,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mellen",
+      "name": "Centralia Mellen St Station",
+      "x": 400,
+      "y": 680,
+      "lines": ["4"],
+      "label": {
+        "x": 400,
+        "y": 715,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "college",
+      "name": "Centralia College",
+      "x": 540,
+      "y": 680,
+      "lines": ["4"],
+      "label": {
+        "x": 540,
+        "y": 650,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pearl-hansen",
+      "name": "Centralia Pearl St & Hansen St",
+      "x": 680,
+      "y": 680,
+      "lines": ["4"],
+      "label": {
+        "x": 680,
+        "y": 715,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bucoda",
+      "name": "Bucoda",
+      "x": 800,
+      "y": 520,
+      "lines": ["4"],
+      "label": {
+        "x": 825,
+        "y": 525,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "2": [
+      "tumwater-square",
+      "tumwater-capital",
+      "whistle-stop",
+      "park-avenue",
+      "tenino",
+      "rainier",
+      "yelm"
+    ],
+    "3": [
+      "chehalis-tribal",
+      "lucky-eagle",
+      "rochester",
+      "grand-mound",
+      "maytown",
+      "scott-lake",
+      "tumwater-square"
+    ],
+    "4": ["mellen", "grand-mound", "tenino", "bucoda", "pearl-hansen", "college"]
+  },
+  "stationAliases": {
+    "Rainer - Rochester": "rainier",
+    "Rainier - Binghampton": "rainier",
+    "Rochester - R.O.O.F.": "rochester"
+  },
+  "badges": [
+    {
+      "line": "2",
+      "num": "2",
+      "x": 1040,
+      "y": 400,
+      "color": "#26BA95",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 520,
+      "y": 200,
+      "color": "#E6550D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 340,
+      "y": 560,
+      "color": "#E377C2",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1220,
+      "minY": 60,
+      "maxY": 740
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -123.171,
+    "refLonEast": -122.6046,
+    "refXWest": 120,
+    "refXEast": 1120,
+    "refLatNorth": 47.0179,
+    "refLatSouth": 46.7108,
+    "refYNorth": 120,
+    "refYSouth": 680
+  },
+  "stationIndex": [
+    {
+      "id": "163206",
+      "schematicId": "bucoda",
+      "name": "Bucoda",
+      "lat": 46.79966194,
+      "lon": -122.868468216,
+      "lines": ["4"],
+      "platformIds": ["163206"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "218637",
+      "schematicId": "college",
+      "name": "Centralia College",
+      "lat": 46.71460706,
+      "lon": -122.9616211,
+      "lines": ["4"],
+      "platformIds": ["218637"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "163203",
+      "schematicId": "mellen",
+      "name": "Centralia Mellen St Station",
+      "lat": 46.710775859,
+      "lon": -122.976397168,
+      "lines": ["4"],
+      "platformIds": ["163203"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "163204",
+      "schematicId": "pearl-hansen",
+      "name": "Centralia Pearl St & Hansen St",
+      "lat": 46.721498044,
+      "lon": -122.953682422,
+      "lines": ["4"],
+      "platformIds": ["163204"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "163205",
+      "schematicId": "chehalis-tribal",
+      "name": "Chehalis Tribal Center",
+      "lat": 46.811291852,
+      "lon": -123.171026254,
+      "lines": ["3"],
+      "platformIds": ["163205"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "163214",
+      "schematicId": "grand-mound",
+      "name": "Grand Mound Park & Ride",
+      "lat": 46.803416666,
+      "lon": -123.003741051,
+      "lines": ["3", "4"],
+      "platformIds": ["163214"],
+      "departureRouteIds": ["3", "4"]
+    },
+    {
+      "id": "163221",
+      "schematicId": "lucky-eagle",
+      "name": "Lucky Eagle Casino",
+      "lat": 46.81518645,
+      "lon": -123.153840998,
+      "lines": ["3"],
+      "platformIds": ["163221"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "163222",
+      "schematicId": "maytown",
+      "name": "Maytown Rd & Case Rd SW",
+      "lat": 46.898097332,
+      "lon": -122.96540421,
+      "lines": ["3"],
+      "platformIds": ["163222"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "191146",
+      "schematicId": "tenino",
+      "name": "McArthur & 5th St",
+      "lat": 46.853031,
+      "lon": -122.856905,
+      "lines": ["2", "4"],
+      "platformIds": ["191146"],
+      "departureRouteIds": ["2", "4"]
+    },
+    {
+      "id": "191147",
+      "schematicId": "park-avenue",
+      "name": "Park Avenue",
+      "lat": 46.855976,
+      "lon": -122.851163,
+      "lines": ["2"],
+      "platformIds": ["191147"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "rainier",
+      "schematicId": "rainier",
+      "name": "Rainier",
+      "lat": 46.887734561,
+      "lon": -122.691512138,
+      "lines": ["2"],
+      "platformIds": ["163225", "163226"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "rochester",
+      "schematicId": "rochester",
+      "name": "Rochester - Mercantile",
+      "lat": 46.82170317,
+      "lon": -123.096112851,
+      "lines": ["3"],
+      "platformIds": ["163227", "163228"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "163232",
+      "schematicId": "scott-lake",
+      "name": "Scott Lake Grocery",
+      "lat": 46.9233401,
+      "lon": -122.943150001,
+      "lines": ["3"],
+      "platformIds": ["163232"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "163237",
+      "schematicId": "tumwater-capital",
+      "name": "Tumwater - Capital",
+      "lat": 46.984809571,
+      "lon": -122.906587691,
+      "lines": ["2"],
+      "platformIds": ["163237"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "163239",
+      "schematicId": "tumwater-square",
+      "name": "Tumwater Square",
+      "lat": 47.017869943,
+      "lon": -122.898811473,
+      "lines": ["2", "3"],
+      "platformIds": ["163239"],
+      "departureRouteIds": ["2", "3"]
+    },
+    {
+      "id": "163244",
+      "schematicId": "whistle-stop",
+      "name": "Whistle Stop Grocery",
+      "lat": 46.902780226,
+      "lon": -122.858232822,
+      "lines": ["2"],
+      "platformIds": ["163244"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "163245",
+      "schematicId": "yelm",
+      "name": "Yelm - Hwy 507 - 3rd Ave",
+      "lat": 46.940796161,
+      "lon": -122.604583731,
+      "lines": ["2"],
+      "platformIds": ["163245"],
+      "departureRouteIds": ["2"]
+    }
+  ]
+}

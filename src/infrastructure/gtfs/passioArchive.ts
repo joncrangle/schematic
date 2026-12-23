@@ -15,7 +15,7 @@ const topologySchema = Schema.Struct({
     Schema.String,
     Schema.Array(Schema.Array(Schema.Struct({ lat: Schema.String, lng: Schema.String }))),
   ),
-  routeShortNames: Schema.Record(Schema.String, Schema.String),
+  routeShortNames: Schema.Record(Schema.String, Schema.NullOr(Schema.String)),
 });
 const csv = (rows: readonly (readonly (string | number)[])[]) =>
   rows.map((row) => row.map((v) => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\n") +
@@ -33,7 +33,10 @@ export function decodePassioTopology(body: unknown) {
     a.localeCompare(b),
   )) {
     const [name, color, , ...patternStops] = values;
-    const shortName = data.routeShortNames[pattern];
+    // Tenants without short names number their routes in the name, as in "Route 4".
+    const shortName =
+      data.routeShortNames[pattern] ??
+      (typeof name === "string" ? name.replace(/^Route\s+/i, "") : undefined);
     if (typeof name !== "string" || typeof color !== "string" || !shortName || !patternStops.length)
       throw new Error("Invalid Passio route pattern");
     const routeId = shortName.split(/\s+/)[0];

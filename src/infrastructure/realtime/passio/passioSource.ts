@@ -41,6 +41,10 @@ const boardSchema = Schema.Struct({
   ETAs: Schema.Record(Schema.String, Schema.Unknown),
 });
 const decodeEtaRow = Schema.decodeUnknownSync(etaRowSchema);
+/** A network with nothing running answers every stop with this row, under stop "0000". */
+const isNoVehicles = Schema.is(
+  Schema.Tuple([Schema.Struct({ eta: Schema.Literal("no vehicles") })]),
+);
 type EtaRow = typeof etaRowSchema.Type;
 /** A refused or unreadable board is left alone for one poll, so callers don't retry into a throttle. */
 const refusedBoards = new WeakMap<BoardFeed, number>();
@@ -339,9 +343,13 @@ export async function fetchPassioArrivals(
         userId: feed.userId,
       }))
         url.searchParams.set(key, value);
-      const data = await readVendorDocument(options, url.href, {
+      const body = await readVendorDocument(options, url.href, {
         interval: feed.pollIntervalSeconds ?? 30,
       });
+      const { "0000": placeholder, ...listed } = Schema.decodeUnknownSync(boardSchema)(body).ETAs;
+      const data = {
+        ETAs: placeholder === undefined || isNoVehicles(placeholder) ? listed : { placeholder },
+      };
       const decoded = Schema.decodeUnknownSync(etaSchema)(data);
       const now = (options.now ?? Date.now)();
       const unusable = Object.values(decoded.ETAs)
