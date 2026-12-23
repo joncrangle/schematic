@@ -3762,6 +3762,17 @@
       },
       "tripBuckets": 1
     },
+    "south-shore-line": {
+      "sourceHash": "60d8f56d25225c65e9b6ed0aea7930d681cc578e3640b793e2409758c510601f",
+      "generation": "8f9e433be50c2f0f0705ec58af5321e0266c4f7ce58b7605a4d1b1b5df6dfe95",
+      "trips": {
+        "0": {
+          "hash": "f6f2d69a2736d9bc8b24eb67a1108429e10080be0ec75fda2115479a681e5fb1",
+          "bytes": 995
+        }
+      },
+      "tripBuckets": 1
+    },
     "southwest-transit": {
       "sourceHash": "5e5b8c1b912b8946710d642daef0550b0b038cb7ebb7a42fa253fc402917fed0",
       "generation": "2564484e915ee91b764a0a4bb35db7f3f557652d919aa91b2b430b0b3e874c10",

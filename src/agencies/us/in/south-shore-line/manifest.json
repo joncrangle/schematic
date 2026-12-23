@@ -1,0 +1,252 @@
+{
+  "id": "south-shore-line",
+  "name": "South Shore Line",
+  "shortName": "SSL",
+  "serviceArea": "Chicago to South Bend, Illinois and Indiana",
+  "brandColor": "#F6931C",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "in"
+  },
+  "bounds": [
+    {
+      "minLat": 41.859,
+      "maxLat": 41.894,
+      "minLon": -87.633,
+      "maxLon": -87.611
+    },
+    {
+      "minLat": 41.77,
+      "maxLat": 41.803,
+      "minLon": -87.601,
+      "maxLon": -87.578
+    },
+    {
+      "minLat": 41.588,
+      "maxLat": 41.656,
+      "minLon": -87.553,
+      "maxLon": -87.258
+    },
+    {
+      "minLat": 41.514,
+      "maxLat": 41.591,
+      "minLon": -87.529,
+      "maxLon": -87.508
+    },
+    {
+      "minLat": 41.607,
+      "maxLat": 41.723,
+      "minLon": -87.197,
+      "maxLon": -86.858
+    },
+    {
+      "minLat": 41.691,
+      "maxLat": 41.719,
+      "minLon": -86.548,
+      "maxLon": -86.301
+    }
+  ],
+  "focus": {
+    "lat": 41.6047,
+    "lon": -87.3379
+  },
+  "cityPresets": [
+    {
+      "name": "Millennium Station",
+      "lat": 41.884167,
+      "lon": -87.623055
+    },
+    {
+      "name": "Gary Metro Center",
+      "lat": 41.604729,
+      "lon": -87.337921
+    },
+    {
+      "name": "South Bend Airport",
+      "lat": 41.70076,
+      "lon": -86.310951
+    }
+  ],
+  "popularSurfaceRoutes": ["so_shore", "mo_co"],
+  "routeShortNames": {
+    "so_shore": "LC",
+    "mo_co": "MC"
+  },
+  "modes": ["rail"],
+  "stationService": {
+    "routeType": "rail"
+  },
+  "attribution": {
+    "name": "South Shore Line (NICTD), data via ETA Transit Systems",
+    "url": "https://www.mysouthshoreline.com/",
+    "license": "No explicit licence or reuse terms were found for the South Shore Line feeds published by ETA Transit Systems. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "South Shore Line GTFS",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/southshore.etaspot.net/gtfs.zip",
+        "cacheFileName": "south-shore-line-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#F6931C",
+    "defaultTextColor": "#000000"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/southshore.etaspot.net/position_updates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/southshore.etaspot.net/trip_updates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "predictionTimeSource": "static-with-delay",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://s3.amazonaws.com/etatransit.gtfs/southshore.etaspot.net/alerts.pb",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "language": "en",
+      "pollIntervalSeconds": 120,
+      "coverage": "partial"
+    },
+    {
+      "type": "json",
+      "parser": "service-message-list",
+      "url": "https://mysouthshoreline.com/wp-content/uploads/alerts-cache/service_updates_cache.json",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "json",
+      "parser": "service-message-list",
+      "url": "https://mysouthshoreline.com/wp-content/uploads/alerts-cache/ada_cache.json",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Chicago",
+    "lineIds": ["so_shore", "mo_co"],
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "accessibility"
+        },
+        "result": {
+          "kind": "accessibility",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 56,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["weekend/holiday schedule", "construction impacts"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "route cancelled",
+            "route canceled",
+            "routes cancelled",
+            "routes canceled",
+            "service cancelled",
+            "service canceled",
+            "service is cancelled",
+            "service is canceled",
+            "not running",
+            "will not be running",
+            "not operating",
+            "will not run",
+            "will not operate",
+            "services closed",
+            "service closed"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["reduced service", "hourly service"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["cancelled", "canceled", "cancellation", "delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

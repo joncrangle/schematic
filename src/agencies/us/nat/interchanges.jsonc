@@ -6285,6 +6285,23 @@
     ]
   },
   {
+    "id": "flixbus-us-south-shore-line-garymetrocenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Gary Bus Station",
+        "feedStopIds": [
+          "6f4d9d85-877f-4452-bc80-65d5441215dc"
+        ]
+      },
+      {
+        "agencyId": "south-shore-line",
+        "stationName": "Gary Metro Center",
+        "stationId": "gary-metro-center"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-spokane-transit-airport",
     "endpoints": [
       {
