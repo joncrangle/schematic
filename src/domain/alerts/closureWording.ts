@@ -1649,6 +1649,8 @@ function compileOffices() {
       String.raw`^(?<name>.+?)(?: (?:and|&)|(?:, ${owner})+,? (?:and|&)) ${owner} ${places}$`,
       "iu",
     ),
+    /** Offices alone, whoever's they are. */
+    alone: new RegExp(String.raw`^(?:(?:its|our|the|all) ){0,2}(?:${owner} )?${places}$`, "iu"),
     /** What runs, closed together with offices, as "Metro service and offices". */
     withService: new RegExp(
       String.raw`^(?<service>.+? services?) (?:and|&) (?:(?:its|our|the|all) ){0,2}(?:${owner} )?${places}$`,
@@ -1666,9 +1668,49 @@ const officeWording = () => (compiledOffices ??= compileOffices());
 export const officeSharer = (subject: string): string | undefined =>
   officeWording().shared.exec(plain(subject))?.groups?.name;
 
+/** True when the words name offices and nothing that runs. */
+export const isOffices = (subject: string): boolean => officeWording().alone.test(plain(subject));
+
 /** The service that closes along with offices. */
 export const serviceWithOffices = (subject: string): string | undefined =>
   officeWording().withService.exec(plain(subject))?.groups?.service;
+
+const undatedLoss =
+  /^(?<loss>(?:there (?:will be|is|are) )?no (?:[\p{L}&'-]+ ){0,6}services?|(?:[\p{L}&'-]+ ){1,6}will not (?:be )?(?:operate|run|operating|running))(?:,? (?:on )?(?:(?<one>(?:that|this) day)|(?:those|these|both) (?:two )?(?:days|dates|holidays)))?[.!]?$/iu;
+
+/**
+ * Gives a loss without a day the days its paragraph's last sentence closes, as in "Our offices
+ * will be closed on December 25. There will be no bus service." A loss with a time, place or day
+ * of its own keeps its words, as does one on another line.
+ */
+export function withClosedDaysCarried(
+  text: string,
+  isWholeLoss: (loss: string) => boolean,
+  closedDays: (sentence: string) => readonly number[],
+): string {
+  if (!/[.!][ \t]+\S[^.!\n]*\b(?:services?|not)\b/iu.test(text)) return text;
+  return text
+    .split("\n")
+    .map((line) => {
+      if (!/\bclosed\b.*[.!]\s.*\bno/iu.test(line)) return line;
+      const sentences = sentencesOf(line);
+      const read = sentences.flatMap((sentence, index) => {
+        const { loss, one } = undatedLoss.exec(sentence)?.groups ?? {};
+        const before = sentences[index - 1];
+        if (!loss || !before || !isWholeLoss(loss)) return [sentence];
+        const days = closedDays(before);
+        const isSameCount =
+          loss === sentence.replace(/[.!]$/u, "") || !!one === (days.length === 1);
+        if (days.length === 0 || !isSameCount) return [sentence];
+        return days.map((day) => {
+          const date = new Date(day);
+          return `${loss} on ${monthName(date.getUTCMonth() + 1)} ${date.getUTCDate()}, ${date.getUTCFullYear()}.`;
+        });
+      });
+      return read.every((sentence, index) => sentence === sentences[index]) ? line : read.join(" ");
+    })
+    .join("\n");
+}
 
 /** True when a sentence may say that service stops, whatever else it says. */
 export const mayStopService = (sentence: string): boolean => {
