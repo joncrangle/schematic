@@ -256,7 +256,8 @@ function ruleMatches(
     }
   }
 
-  const { wholeServiceStopTimezone, plainImpact } = rule.match;
+  const { wholeServiceStopTimezone, outdatedTimezone, plainImpact } = rule.match;
+  if (outdatedTimezone && !isOutdatedNotice(alert, outdatedTimezone)) return false;
   if (plainImpact && plainImpactOf(alert, agency) !== plainImpact) return false;
   if (wholeServiceStopTimezone && !statesWholeServiceStop(alert, wholeServiceStopTimezone, agency))
     return false;
@@ -408,6 +409,16 @@ function classifyStatement(
   structured: AlertClassification | undefined,
   agency?: InterpretSnapshotOptions["manifest"],
 ): AlertClassification {
+  const withoutDenials = (text: string) => text.replace(NO_SERVICE_CHANGE, ".");
+  const alert = {
+    ...source,
+    title: source.title && withoutDenials(source.title),
+    description: source.description && withoutDenials(source.description),
+    sourceTranslations: source.sourceTranslations?.map((translation) => ({
+      ...translation,
+      text: withoutDenials(translation.text),
+    })),
+  };
   const matchingRule = winningRule(alert, rules, agency);
   // A matching manifest rule is an explicit, agency-owned refinement. It
   // therefore wins over the protocol fallback; priority resolves overlaps.

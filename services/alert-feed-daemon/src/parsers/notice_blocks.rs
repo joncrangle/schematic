@@ -20,6 +20,8 @@ use std::{
 
 const CATEGORY: &str = "notice-blocks";
 const TITLE_LIMIT: usize = 120;
+/// Matches the ten pages that a self-hosted reader allows, one of them the listing.
+const MAX_DETAIL_PAGES: usize = 9;
 
 static SELECTOR: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(
@@ -82,6 +84,16 @@ static DATE_LINE: LazyLock<Regex> = LazyLock::new(|| {
     .unwrap()
 });
 
+/// A line about its own day or days, such as `November 26-27, 2026: No service`.
+static DATED_LINE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)^([a-z]{3,9}\.?) ([0-9]{1,2})(?: ?[-–—] ?([0-9]{1,2}))?, ([0-9]{4}): \S")
+        .unwrap()
+});
+
+static DAY_LINE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]{0,6}\.? [0-9]{1,2}(?:[^0-9:][^:]*)?: \S").unwrap()
+});
+
 #[derive(Clone, Copy, Debug, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum SectionHeading {
@@ -124,6 +136,16 @@ pub struct Sections {
 pub struct NoticeBlocks {
     pub block: String,
     pub sections: Option<Sections>,
+    /// The line above a list of `December 25, 2026: …` lines, the only wording to read.
+    pub dated_lines: Option<String>,
+    /// The URL is an index, linking each month's page as `December 2026` and these words.
+    pub month_link: Option<String>,
+    /// The URL is a listing that cuts notices short, so each block's title links to the page to read.
+    #[serde(default)]
+    pub detail_pages: bool,
+    /// Also reads what stands outside the page's main content.
+    #[serde(default)]
+    pub whole_page: bool,
     pub title: Option<String>,
     pub body: Option<String>,
     #[serde(default)]
@@ -148,7 +170,12 @@ impl NoticeBlocks {
         .into_iter()
         .flatten()
         .all(|selector| SELECTOR.is_match(selector))
-            && self.empty_texts.iter().all(|text| !text.trim().is_empty())
+            && self
+                .empty_texts
+                .iter()
+                .chain(&self.dated_lines)
+                .chain(&self.month_link)
+                .all(|text| !text.trim().is_empty())
             && self.sections.as_ref().is_none_or(|sections| {
                 !sections.heading.as_slice().is_empty()
                     && sections
@@ -320,6 +347,131 @@ fn sectioned(document: &Html, block: &str, sections: &Sections, zone: Zone, now:
         .iter()
         .map(|section| format!("<div {SECTION}>{section}</div>"))
         .collect()
+}
+
+/// The local days that a dated line is about, through the end of the last one.
+fn line_period(line: &str, zone: Zone) -> Option<(i64, i64)> {
+    let date = DATED_LINE.captures(line)?;
+    let last = date.get(3).map_or(&date[2], |last| last.as_str());
+    let start = instant(&format!("{} {}, {}", &date[1], &date[2], &date[4]), zone)?;
+    let last = instant(&format!("{} {last}, {}", &date[1], &date[4]), zone)?;
+    let next = zone
+        .timestamp_millis_opt(last)
+        .single()?
+        .date_naive()
+        .succ_opt()?;
+    let end = local(next, 0, 0, zone)?;
+    (end > start).then_some((start, end))
+}
+
+/// Puts each dated line under the one `heading` in its own block, up to the next bold line.
+fn dated_lines(document: &Html, block: &str, heading: &str) -> Option<String> {
+    let lines_of = |element: ElementRef<'_>| -> Vec<String> {
+        strip_html(&element.html())
+            .split('\n')
+            .filter(|line| !line.is_empty())
+            .map(str::to_owned)
+            .collect()
+    };
+    let mut lists: Vec<Vec<String>> = Vec::new();
+    for block in matching(document.root_element(), block) {
+        let headings: BTreeSet<String> = find(block, |element| {
+            is_title(element) || matches!(element.value().name(), "strong" | "b")
+        })
+        .into_iter()
+        .flat_map(lines_of)
+        .collect();
+        let lines = lines_of(block);
+        for index in (0..lines.len()).filter(|index| lines[*index] == heading) {
+            lists.push(
+                lines[index + 1..]
+                    .iter()
+                    .take_while(|line| !headings.contains(*line) || DAY_LINE.is_match(line))
+                    .filter(|line| DAY_LINE.is_match(line))
+                    .cloned()
+                    .collect(),
+            );
+        }
+    }
+    let [list] = lists.as_slice() else {
+        return None;
+    };
+    Some(
+        list.iter()
+            .map(|line| line.replace('&', "&amp;").replace('<', "&lt;"))
+            .map(|line| format!("<div {SECTION}>{line}</div>"))
+            .collect(),
+    )
+}
+
+/// Finds the current month's page. Another month's page would miss or misstate today.
+fn month_page(html: &str, source: &str, zone: Zone, words: &str, now: i64) -> Option<String> {
+    if !is_complete(html) {
+        return None;
+    }
+    let month = zone.timestamp_millis_opt(now).single()?.format("%B %Y");
+    let name = format!("{month} {words}").to_lowercase();
+    let document = Html::parse_document(html);
+    let pages: BTreeSet<Option<String>> = find(document.root_element(), |element| {
+        element.value().name() == "a"
+    })
+    .into_iter()
+    .filter(|anchor| {
+        let text = plain(*anchor).to_lowercase();
+        text == name || text == format!("{name}s")
+    })
+    .map(|anchor| {
+        web_link(anchor.value().attr("href").unwrap_or_default(), source)
+            .map(|link| link.split('#').next().unwrap_or_default().to_owned())
+    })
+    .collect();
+    let mut pages = pages.into_iter();
+    let (Some(Some(page)), None) = (pages.next(), pages.next()) else {
+        return None;
+    };
+    let origin = |url: &str| reqwest::Url::parse(url).ok().map(|url| url.origin());
+    (origin(&page) == origin(source) && page != source).then_some(page)
+}
+
+/// Finds the page of every notice a listing holds. One without its own page can't be read whole.
+fn detail_pages(html: &str, source: &str, blocks: &NoticeBlocks) -> Option<Vec<String>> {
+    if !is_complete(html) {
+        return None;
+    }
+    let content = if blocks.whole_page {
+        html
+    } else {
+        main_content(html)
+    };
+    let document = Html::parse_document(content);
+    let listed = matching(document.root_element(), &blocks.block);
+    if listed.is_empty() {
+        return None;
+    }
+    let origin = |url: &str| reqwest::Url::parse(url).ok().map(|url| url.origin());
+    let mut pages: Vec<String> = Vec::new();
+    for block in listed {
+        if blocks.empty_texts.contains(&plain(block)) {
+            continue;
+        }
+        let titles = match &blocks.title {
+            Some(selector) => matching(block, selector),
+            None => find(block, is_title),
+        };
+        let anchor = titles.into_iter().find_map(|title| {
+            find(title, |element| element.value().name() == "a")
+                .first()
+                .copied()
+        })?;
+        let link = web_link(anchor.value().attr("href").unwrap_or_default(), source)?;
+        if origin(&link) != origin(source) {
+            return None;
+        }
+        if !pages.contains(&link) {
+            pages.push(link);
+        }
+    }
+    Some(pages)
 }
 
 fn is_title(element: ElementRef<'_>) -> bool {
@@ -548,10 +700,20 @@ pub fn decode(
     if !complete {
         return Err(invalid("Truncated notice page"));
     }
-    let mut document = Html::parse_document(&block_lines(main_content(html)));
+    let content = if blocks.whole_page {
+        html
+    } else {
+        main_content(html)
+    };
+    let mut document = Html::parse_document(&block_lines(content));
     drop_inert(&mut document);
     let mut selector = blocks.block.clone();
-    if let Some(sections) = &blocks.sections {
+    if let Some(heading) = &blocks.dated_lines {
+        let lines = dated_lines(&document, &blocks.block, heading)
+            .ok_or_else(|| invalid("Dated lines need their one heading"))?;
+        document = Html::parse_document(&lines);
+        selector = format!("[{SECTION}]");
+    } else if let Some(sections) = &blocks.sections {
         document = Html::parse_document(&sectioned(&document, &blocks.block, sections, zone, now));
         selector = format!("[{SECTION}]");
     }
@@ -663,7 +825,18 @@ pub fn decode(
             links.push(format!("[Details]({source})"));
         }
         description.append(&mut links);
-        let mut times = period(&lines, zone, now);
+        let listed = blocks
+            .dated_lines
+            .as_ref()
+            .and_then(|_| line_period(lines.first()?, zone));
+        let mut times = match listed {
+            Some((start, end)) => Period {
+                starts_at: start,
+                ends_at: Some(end),
+                published_at: None,
+            },
+            None => period(&lines, zone, now),
+        };
         if let Some((from, until)) = stated
             && times.starts_at == 0
             && times.ends_at.is_none()
@@ -756,7 +929,10 @@ pub fn decode(
         }
         alerts.push(alert);
     }
-    if alerts.is_empty() && find(document.root_element(), says_empty).is_empty() {
+    if alerts.is_empty()
+        && blocks.dated_lines.is_none()
+        && find(document.root_element(), says_empty).is_empty()
+    {
         return Err(invalid("No notice blocks; recovery is unconfirmed"));
     }
     alerts.reverse();
@@ -770,10 +946,28 @@ pub async fn scrape(
     blocks: &NoticeBlocks,
     route_names: &RouteNames,
 ) -> Result<ScrapeOutcome, Box<dyn Error + Send + Sync>> {
-    let html = String::from_utf8(client.download(url, 8 * 1024 * 1024).await?.to_vec())?;
     let now = chrono::Utc::now().timestamp_millis();
-    let alerts = decode(&html, url, zone, blocks, route_names, now)
-        .map_err(|_| crate::upstream::Failure::Decode)?;
+    let mut html = String::from_utf8(client.download(url, 8 * 1024 * 1024).await?.to_vec())?;
+    let mut page = url.to_owned();
+    if let Some(words) = &blocks.month_link {
+        page = month_page(&html, url, zone, words, now).ok_or(crate::upstream::Failure::Decode)?;
+        html = String::from_utf8(client.download(&page, 8 * 1024 * 1024).await?.to_vec())?;
+    }
+    let alerts = if blocks.detail_pages {
+        let mut alerts = Vec::new();
+        let pages = detail_pages(&html, url, blocks).ok_or(crate::upstream::Failure::Decode)?;
+        for page in pages.into_iter().take(MAX_DETAIL_PAGES) {
+            let html = String::from_utf8(client.download(&page, 8 * 1024 * 1024).await?.to_vec())?;
+            match decode(&html, &page, zone, blocks, route_names, now) {
+                Ok(Value::Array(mut read)) => alerts.append(&mut read),
+                _ => return Err(crate::upstream::Failure::Decode.into()),
+            }
+        }
+        Value::Array(alerts)
+    } else {
+        decode(&html, &page, zone, blocks, route_names, now)
+            .map_err(|_| crate::upstream::Failure::Decode)?
+    };
     Ok(ScrapeOutcome {
         bytes: Bytes::from(serde_json::to_vec(&alerts)?),
         partial: true,
@@ -835,6 +1029,50 @@ mod tests {
                 })
                 .collect();
             assert_eq!(result.unwrap(), json!(expected), "{}", entry["name"]);
+        }
+    }
+
+    #[test]
+    fn test_finds_the_shared_month_pages() {
+        let contract: Value = serde_json::from_str(include_str!(
+            "../../../../tests/fixtures/notice-blocks/contract.json"
+        ))
+        .unwrap();
+        for entry in contract["monthPages"].as_array().unwrap() {
+            let page = super::month_page(
+                entry["html"].as_str().unwrap(),
+                contract["source"].as_str().unwrap(),
+                contract["timeZone"].as_str().unwrap().parse().unwrap(),
+                contract["monthLink"].as_str().unwrap(),
+                entry
+                    .get("now")
+                    .unwrap_or(&contract["now"])
+                    .as_i64()
+                    .unwrap(),
+            );
+            assert_eq!(page.as_deref(), entry["page"].as_str(), "{}", entry["name"]);
+        }
+    }
+
+    #[test]
+    fn test_finds_the_shared_detail_pages() {
+        let contract: Value = serde_json::from_str(include_str!(
+            "../../../../tests/fixtures/notice-blocks/contract.json"
+        ))
+        .unwrap();
+        for entry in contract["detailPages"].as_array().unwrap() {
+            let blocks = serde_json::from_value(entry["noticeBlocks"].clone()).unwrap();
+            let pages = super::detail_pages(
+                entry["html"].as_str().unwrap(),
+                contract["source"].as_str().unwrap(),
+                &blocks,
+            );
+            assert_eq!(
+                pages.map(|pages| json!(pages)),
+                entry.get("pages").cloned(),
+                "{}",
+                entry["name"]
+            );
         }
     }
 

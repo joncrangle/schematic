@@ -967,8 +967,8 @@ carries no routes, sends `stopScoped: false`, has no start or end, carries
 `UNKNOWN_EFFECT` and has the category `current-advisory-accordion`. Rate it with
 a rule matching `sourceField: "category"`; rate it severe, since any listed
 notice may report lost service, below [`plainImpact`](#interpretation) rules for
-those that plainly don't. This accepts over-alerting, such as an old detour with
-closed stops reading as a severe systemwide notice.
+those that plainly don't, and below an [`outdatedTimezone`](#interpretation) rule when the
+board keeps years-old advisories.
 
 Every read is partial, so declare `coverage: "partial"`. A page without such a
 board, a board with neither a current card nor another notice, a card missing its
@@ -1091,6 +1091,19 @@ Prefer it to a new parser for one operator's markup. A selector is one `.class`,
   says when the notices below it were posted: it ends the notice above and is left out, and
   wording right under it is a notice of its own that the date doesn't time. A date still to
   come starts a notice like any other heading.
+- **`datedLines`** names the line above a list such as `December 25, 2026: No service` or
+  `November 26-27, 2026: …`, in a block that also holds unrelated wording. Each such line
+  becomes a notice for its own days, up to the next heading or wholly bold line. A line whose
+  day can't be read stays open. Nothing else in the block is read. No list reads as partial with no notice. A
+  missing or repeated heading fails.
+- **`monthLink`** says that `url` is an index of monthly pages, for a publisher whose page
+  moves each month. With `"Rider Alert"`, the parser follows the same-site link named
+  `December 2026 Rider Alert`, or `Alerts`, for the current month in the source's time zone.
+  Without exactly one such page the source fails, and never reads another month's.
+- **`detailPages: true`** says that `url` is a listing that cuts its notices short. Each
+  `block`'s title must link to a page on the same site, where the same `block` holds the whole
+  notice. A listed notice without its own page fails the source. The crawl's page limits apply.
+- **`wholePage: true`** also reads what stands outside `<main>`, such as a banner after it.
 - **`titleRoutes: true`** gives a notice without route labels the routes its title names as
   `Route 4` or `Routes 4, 5 and 7`, plus any its wording also names. An unknown route, a range
   or wording such as `all routes` makes it systemwide, with the category
@@ -1214,6 +1227,20 @@ agency's own name with "will not operate". Wording that names a route, stop, sta
 detour, street or exception never matches. A stated day must include today in that zone, and
 `closedDaysRead` notices are left to their added day. Use it only for page readers, whose
 notices carry the time of the read as their update.
+
+Core reads the same wording for every agency with a `timezone` and rates a network-scope notice
+severe on the days it states. There, wording without a date holds only on the day the notice was
+posted or until further notice. Service that runs that day, a stop for part of the day, or a
+closed office leaves the rating alone.
+
+Wording such as "no service changes" or "no service disruptions" never counts as "no service".
+
+`outdatedTimezone` matches a notice whose posting date and every day it names are more than 45 days
+before the read, in that zone, for a board that never takes old news down. A notice without a date,
+or with a year or season still ahead, doesn't match. Give it an information result above the
+board's severe rule. Core still rates a whole-service stop severe while its wording holds, however
+old the notice. Use it only for page readers, whose notices carry the time of the read as their
+update.
 
 `plainImpact` matches an English notice that plainly states one thing, for an agency whose other
 notices all rate severe:
@@ -1429,7 +1456,9 @@ These run after decoding, for direct and daemon sources alike:
 - **`titleDateTimezone`** for feeds whose periods describe publication, not
   impact. Core reads a leading dated title, a full date caption after `|` or
   `:`, an explicit weekend title, a holiday's `which occurs on <date>`, or a
-  `transit detour on <date>` clause. A holiday title that leads with numbers,
+  `transit detour on <date>` clause. Days listed together, such as "December 25
+  and January 1", each apply alone, and a holiday notice that states a loss
+  covers only the lost days. "Until further notice" keeps a loss open from its date. A holiday title that leads with numbers,
   such as "12/25: No Service on Christmas Day", is read when the text spells
   out the same month and day and names no other day or span, bar the posting
   date and regular service resuming within two days. Single dates last the local service day;
@@ -1518,6 +1547,22 @@ These run after decoding, for direct and daemon sources alike:
   usual" doesn't put the network's closed day in doubt. A source that polls stops
   and gives no times is read when its targets cover every line and no single stop
   serves them all.
+
+  A year's list without dates, such as "Fictional Transit does not operate on Memorial Day,
+  Labor Day or Christmas.", closes the nearest day of each holiday. It must name the whole
+  agency and at least three holidays that Core knows, one of them Memorial Day, Labor Day or
+  Thanksgiving, so a season's notice isn't taken for a yearly one. Only the holiday's own
+  date closes, never a day it may be observed on. The manifest's `jurisdiction.country`
+  decides when Thanksgiving is.
+
+  Rows such as "Christmas Day - CLOSED" under "FAT will be closed the following dates:" are
+  dated the same way. A row where service runs until noon and is "then closed for the rest of
+  the day" closes no whole day, and any other row leaves the list unread.
+
+  "Christmas Day (Fri Dec 25): no service except 991." adds a severe part for every line in
+  `lineIds` but 991, and never one for the network. The route left running must be one of
+  `lineIds`, and no other sentence may name the day. A greeting such as "Attn All FAT
+  Passengers:" is passed over, unless it is to a route's or another agency's riders.
 
   A notice whose parts each start with a numeric day, such as "12/24 - Buses run
   as normal. 12/25 - Buses do not run.", also adds its closed day. Its title must

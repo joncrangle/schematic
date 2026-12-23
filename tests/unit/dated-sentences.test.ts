@@ -2269,3 +2269,16 @@ describe("closed days listed in tables, rows and short schedules", () => {
     );
   });
 });
+
+it.each([
+  "Christmas Day (Fri Dec 25): No service.",
+  "Christmas Day (Fri Dec. 25): No service.",
+  "Christmas Day (Friday, December 25): No service.",
+])("closes only the day that %s labels", (description) => {
+  const closed = (now: string) =>
+    read(now, { title: "Holiday service", description, effect: "UNKNOWN_EFFECT" }).filter(
+      ([id, lifecycle]) => id?.includes("#date-") && lifecycle === "active",
+    );
+  expect(closed("2026-12-25T17:00:00Z")).toEqual([["holiday#date-2026-12-25", "active", "severe"]]);
+  expect(closed("2026-12-24T17:00:00Z")).toEqual([]);
+});
