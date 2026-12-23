@@ -4160,6 +4160,23 @@
     ]
   },
   {
+    "id": "amtrak-route-130-connection-trenton",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Trenton",
+        "feedStopIds": [
+          "TRE"
+        ]
+      },
+      {
+        "agencyId": "route-130-connection",
+        "stationName": "Trenton Transit Center",
+        "stationId": "trenton-transit-center"
+      }
+    ]
+  },
+  {
     "id": "amtrak-rutgers-nb-newbrunswickamtrak",
     "endpoints": [
       {

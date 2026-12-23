@@ -1,0 +1,143 @@
+{
+  "id": "route-130-connection",
+  "name": "Route 130 Connection",
+  "shortName": "Route 130",
+  "serviceArea": "Trenton, Hamilton, East Windsor and Cranbury",
+  "brandColor": "#359429",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nj"
+  },
+  "bounds": [
+    {
+      "minLat": 40.19,
+      "maxLat": 40.394,
+      "minLon": -74.7,
+      "maxLon": -74.446
+    }
+  ],
+  "focus": {
+    "lat": 40.2774,
+    "lon": -74.5311
+  },
+  "cityPresets": [
+    {
+      "name": "East Windsor Town Center",
+      "lat": 40.2774,
+      "lon": -74.5311
+    },
+    {
+      "name": "Hamilton Marketplace",
+      "lat": 40.1965,
+      "lon": -74.6383
+    }
+  ],
+  "routeShortNames": {
+    "11c0e9f7-280c-4431-b6ab-74f9674b0ffa": "130"
+  },
+  "popularSurfaceRoutes": ["11c0e9f7-280c-4431-b6ab-74f9674b0ffa"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Mercer County Route 130 Connection, data via TripShot",
+    "url": "https://www.mercercounty.org/departments/one-stop-career-center/route-130-connection",
+    "license": "Published through TripShot. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Route 130 Connection GTFS (TripShot)",
+        "url": "https://route130connection.tripshot.com/v1/gtfs.zip",
+        "cacheFileName": "route-130-connection-gtfs.zip"
+      }
+    ],
+    "includedRouteIds": ["11c0e9f7-280c-4431-b6ab-74f9674b0ffa"],
+    "defaultColor": "#359429",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://route130connection.tripshot.com/v1/gtfs/realtime/vehiclePosition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://route130connection.tripshot.com/v1/gtfs/realtime/tripUpdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://route130connection.tripshot.com/v1/gtfs/realtime/serviceAlert",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["130"],
+    "routeLineMap": {
+      "11c0e9f7-280c-4431-b6ab-74f9674b0ffa": "130"
+    },
+    "closureNames": ["Route 130 Connection"],
+    "datedSentencesTimezone": "America/New_York",
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (\\w+ )?(bus )?service\\b",
+            "\\bwill not (operate|run)\\b(?! (via|on (\\w+ ){0,3}(street|st|avenue|ave|road|rd|drive|dr)\\b))"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|cancell?ed|relocat\\w*|holiday|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
