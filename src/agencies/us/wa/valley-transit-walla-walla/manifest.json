@@ -1,0 +1,310 @@
+{
+  "id": "valley-transit-walla-walla",
+  "name": "Valley Transit",
+  "shortName": "Valley Transit",
+  "serviceArea": "Walla Walla and College Place, Washington",
+  "brandColor": "#009933",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wa"
+  },
+  "bounds": [
+    {
+      "minLat": 46.02,
+      "maxLat": 46.095,
+      "minLon": -118.41,
+      "maxLon": -118.265
+    }
+  ],
+  "focus": {
+    "lat": 46.066,
+    "lon": -118.342
+  },
+  "cityPresets": [
+    {
+      "name": "Walla Walla Transit Center",
+      "lat": 46.066,
+      "lon": -118.342
+    },
+    {
+      "name": "Walmart",
+      "lat": 46.034,
+      "lon": -118.383
+    }
+  ],
+  "routeShortNames": {
+    "300": "East Loop",
+    "310": "West Loop"
+  },
+  "popularSurfaceRoutes": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "300", "310"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Data: Valley Transit (Walla Walla), delivered through Connexionz",
+    "url": "https://www.valleytransit.com/",
+    "license": "No open-data licence or terms of reuse were found for the GTFS and real-time feeds, so attribution is best-effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Valley Transit GTFS",
+        "url": "https://itransitnw.com/rtt/public/resource/gtfs.zip",
+        "cacheFileName": "valley-transit-walla-walla-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#009933",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://itransitnw.com/rtt/public/utility/gtfsrealtime.aspx/vehicleposition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://itransitnw.com/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "url": "https://itransitnw.com/rtt/public/api/transit/ServiceAlert",
+      "parser": "connexionz-service-alerts",
+      "projectTag": 1,
+      "language": "en",
+      "pollIntervalSeconds": 180
+    },
+    {
+      "type": "gtfs-rt",
+      "url": "https://itransitnw.com/rtt/public/utility/gtfsrealtime.aspx/alert",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://itransitnw.com/rtt/public/ServiceCalendar.aspx",
+      "parser": "connexionz-service-calendar",
+      "routeNames": {
+        "1": ["1"],
+        "2": ["2"],
+        "3": ["3"],
+        "4": ["4"],
+        "5": ["5"],
+        "6": ["6"],
+        "7": ["7"],
+        "8": ["8"],
+        "9": ["9"],
+        "15": ["15"],
+        "300": ["300"],
+        "310": ["310"]
+      },
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 300
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.valleytransit.com/rider-info/",
+      "format": "html",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "requestTimeoutMs": 8000,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900,
+      "noticeBlocks": {
+        "block": ".avia_textblock",
+        "sections": {
+          "heading": ["h3"]
+        }
+      }
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.valleytransit.com/holiday-closures/",
+      "format": "html",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "requestTimeoutMs": 8000,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900,
+      "noticeBlocks": {
+        "block": ".avia_textblock",
+        "wholePage": true,
+        "emptyTexts": ["Valley Transit Scheduled Holiday Closures"]
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "wholeServiceStopTimezone": "America/Los_Angeles",
+    "lineIds": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "East Loop", "West Loop"],
+    "routeLineMap": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "9": "9",
+      "300": "East Loop",
+      "310": "West Loop"
+    },
+    "rules": [
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": ["\\bclose on the day of the following holidays\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus )?service\\b",
+            "\\bwill not (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 505,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "plainImpact": "harmless"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 505,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "plainImpact": "delay"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 505,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "plainImpact": "detour"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "excludeEffects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 400,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|deviat\\w*|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|moved|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "DETOUR"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 5,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 5,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "connexionz-service-alerts"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

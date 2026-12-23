@@ -538,6 +538,8 @@ import seattleStreetcarManifestRaw from "./us/wa/seattle-streetcar/manifest.json
 import seattleStreetcarSchematicRaw from "./us/wa/seattle-streetcar/schematic.json";
 import spokaneTransitManifestRaw from "./us/wa/spokane-transit/manifest.json";
 import spokaneTransitSchematicRaw from "./us/wa/spokane-transit/schematic.json";
+import valleyTransitWallaWallaManifestRaw from "./us/wa/valley-transit-walla-walla/manifest.json";
+import valleyTransitWallaWallaSchematicRaw from "./us/wa/valley-transit-walla-walla/schematic.json";
 import stExpressManifestRaw from "./us/wa/st-express/manifest.json";
 import stExpressSchematicRaw from "./us/wa/st-express/schematic.json";
 import communityTransitManifestRaw from "./us/wa/community-transit/manifest.json";
@@ -1071,6 +1073,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(stExpressManifestRaw, stExpressSchematicRaw),
   lazyDefinition(communityTransitManifestRaw, communityTransitSchematicRaw),
   lazyDefinition(spokaneTransitManifestRaw, spokaneTransitSchematicRaw),
+  lazyDefinition(valleyTransitWallaWallaManifestRaw, valleyTransitWallaWallaSchematicRaw),
   lazyDefinition(metrolinkTulsaManifestRaw, metrolinkTulsaSchematicRaw),
   lazyDefinition(intercityTransitManifestRaw, intercityTransitSchematicRaw),
   lazyDefinition(seattleStreetcarManifestRaw, seattleStreetcarSchematicRaw),
