@@ -1,0 +1,226 @@
+{
+  "id": "mountain-transit",
+  "name": "Mountain Transit",
+  "shortName": "Mountain Transit",
+  "serviceArea": "Big Bear Valley and Lake Arrowhead, California",
+  "brandColor": "#334EA1",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 34.2284,
+      "maxLat": 34.2723,
+      "minLon": -116.9601,
+      "maxLon": -116.7909
+    },
+    {
+      "minLat": 34.1949,
+      "maxLat": 34.2745,
+      "minLon": -117.306,
+      "maxLon": -117.03
+    },
+    {
+      "minLat": 34.12,
+      "maxLat": 34.17,
+      "minLon": -117.29,
+      "maxLon": -117.19
+    }
+  ],
+  "focus": {
+    "lat": 34.2402,
+    "lon": -116.91
+  },
+  "cityPresets": [
+    {
+      "name": "Big Bear Village",
+      "lat": 34.2402,
+      "lon": -116.91
+    },
+    {
+      "name": "Arrowhead Village",
+      "lat": 34.251,
+      "lon": -117.19
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Mountain Transit (GTFS via GMV Syncromatics)",
+    "url": "https://mountaintransit.org/developers-gtfs-data/",
+    "license": "Published by Mountain Transit with GTFS terms and guidelines; the data is provided without warranties. No explicit open-data licence was found.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["6304", "6305", "6306", "6308", "6301", "6302", "6303"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Mountain Transit GTFS",
+        "url": "https://mountaintransit.syncromatics.com/gtfs",
+        "cacheFileName": "mountain-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#334EA1",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://mountaintransit.syncromatics.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://mountaintransit.syncromatics.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://mountaintransit.syncromatics.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.mountaintransit.org/alerts/",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "pollIntervalSeconds": 900,
+      "noticeBlocks": {
+        "block": ".alert_item",
+        "wholePage": true
+      },
+      "runtimeUserAgent": true
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "serviceAreas": {
+      "RIM": ["2", "4", "6"],
+      "Big Bear": ["5", "Red", "Blue", "Gold"]
+    },
+    "lineIds": ["2", "4", "5", "6", "Red", "Blue", "Gold"],
+    "routeLineMap": {
+      "6308": "2",
+      "6301": "4",
+      "6302": "5",
+      "6303": "6",
+      "6304": "Red",
+      "6305": "Blue",
+      "6306": "Gold"
+    },
+    "rules": [
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "route cancelled",
+            "route canceled",
+            "routes cancelled",
+            "routes canceled",
+            "service cancelled",
+            "service canceled",
+            "service is cancelled",
+            "service is canceled",
+            "not running",
+            "will not be running",
+            "not operating",
+            "will not run",
+            "will not operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["cancelled", "canceled", "cancellation", "delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

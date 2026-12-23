@@ -2071,6 +2071,45 @@
     }
   },
   {
+    "id": "amtrak-flixbus-us-mountain-transit-victor-valley-transit-sanbernardino",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "San Bernardino",
+        "feedStopIds": [
+          "SNB"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "San Bernardino Depot",
+        "feedStopIds": [
+          "d66ff6ec-3e78-4d55-be80-05c303d33105"
+        ]
+      },
+      {
+        "agencyId": "mountain-transit",
+        "stationName": "Santa Fe Depot",
+        "stationId": "santa-fe-depot"
+      },
+      {
+        "agencyId": "victor-valley-transit",
+        "stationName": "San Bernardino Transit Center",
+        "stationId": "sb-transit"
+      }
+    ],
+    "badgeOffsets": {
+      "mountain-transit": {
+        "dx": 0,
+        "dy": 36
+      },
+      "victor-valley-transit": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
     "id": "amtrak-flixbus-us-mvta-stpaulminneapolis",
     "endpoints": [
       {
@@ -3061,30 +3100,6 @@
         "dy": 28
       }
     }
-  },
-  {
-    "id": "amtrak-flixbus-us-victor-valley-transit-sanbernardino",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "San Bernardino",
-        "feedStopIds": [
-          "SNB"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "San Bernardino Depot",
-        "feedStopIds": [
-          "d66ff6ec-3e78-4d55-be80-05c303d33105"
-        ]
-      },
-      {
-        "agencyId": "victor-valley-transit",
-        "stationName": "San Bernardino Transit Center",
-        "stationId": "sb-transit"
-      }
-    ]
   },
   {
     "id": "amtrak-flixbus-us-vre-washington",
@@ -5546,6 +5561,48 @@
     ]
   },
   {
+    "id": "flixbus-us-mountain-transit-sunline-transit-victor-valley-transit-sbtransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "San Bernardino Downtown Transit Center",
+        "feedStopIds": [
+          "211dd3c5-6b7b-4fec-9d51-ca64cadecb59"
+        ]
+      },
+      {
+        "agencyId": "mountain-transit",
+        "stationName": "SB Transit Center",
+        "stationId": "sb-transit-center"
+      },
+      {
+        "agencyId": "sunline-transit",
+        "stationName": "San Bernardino Transit Center",
+        "stationId": "san-bernardino"
+      },
+      {
+        "agencyId": "victor-valley-transit",
+        "stationName": "San Bernardino Transit Center",
+        "stationId": "sb-transit"
+      }
+    ],
+    "badgeOffsets": {
+      "mountain-transit": {
+        "dx": 0,
+        "dy": -48,
+        "layout": "vertical"
+      },
+      "sunline-transit": {
+        "dx": -28,
+        "dy": 28
+      },
+      "victor-valley-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "flixbus-us-mta-bus-mta-subway-175st",
     "endpoints": [
       {
@@ -6166,38 +6223,6 @@
         ]
       }
     ]
-  },
-  {
-    "id": "flixbus-us-sunline-transit-victor-valley-transit-sanbernardinotransitcenter",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "San Bernardino Downtown Transit Center",
-        "feedStopIds": [
-          "211dd3c5-6b7b-4fec-9d51-ca64cadecb59"
-        ]
-      },
-      {
-        "agencyId": "sunline-transit",
-        "stationName": "San Bernardino Transit Center",
-        "stationId": "san-bernardino"
-      },
-      {
-        "agencyId": "victor-valley-transit",
-        "stationName": "San Bernardino Transit Center",
-        "stationId": "sb-transit"
-      }
-    ],
-    "badgeOffsets": {
-      "sunline-transit": {
-        "dx": 0,
-        "dy": 28
-      },
-      "victor-valley-transit": {
-        "dx": 0,
-        "dy": 28
-      }
-    }
   },
   {
     "id": "flixbus-us-tank-covingtontransitcenter",

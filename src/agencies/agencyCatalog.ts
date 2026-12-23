@@ -612,6 +612,8 @@ import davidsonCountyTransportationManifestRaw from "./us/nc/davidson-county-tra
 import davidsonCountyTransportationSchematicRaw from "./us/nc/davidson-county-transportation/schematic.json";
 import pullmanTransitManifestRaw from "./us/wa/pullman-transit/manifest.json";
 import pullmanTransitSchematicRaw from "./us/wa/pullman-transit/schematic.json";
+import mountainTransitManifestRaw from "./us/ca/mountain-transit/manifest.json";
+import mountainTransitSchematicRaw from "./us/ca/mountain-transit/schematic.json";
 import laketranManifestRaw from "./us/oh/laketran/manifest.json";
 import laketranSchematicRaw from "./us/oh/laketran/schematic.json";
 import cyrideManifestRaw from "./us/ia/cyride/manifest.json";
@@ -1033,6 +1035,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(cambusManifestRaw, cambusSchematicRaw),
   lazyDefinition(davidsonCountyTransportationManifestRaw, davidsonCountyTransportationSchematicRaw),
   lazyDefinition(pullmanTransitManifestRaw, pullmanTransitSchematicRaw),
+  lazyDefinition(mountainTransitManifestRaw, mountainTransitSchematicRaw),
   lazyDefinition(cyrideManifestRaw, cyrideSchematicRaw),
   lazyDefinition(beloitTransitManifestRaw, beloitTransitSchematicRaw),
   lazyDefinition(janesvilleTransitManifestRaw, janesvilleTransitSchematicRaw),
