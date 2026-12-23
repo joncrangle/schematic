@@ -1069,6 +1069,50 @@
     {
       "left": { "agencyId": "amtrak", "stationName": "Stanwood Amtrak", "feedStopIds": ["STW"] },
       "right": {
+        "agencyId": "island-transit",
+        "stationName": "Frontier Bank",
+        "feedStopIds": ["178273"]
+      }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationName": "Stanwood Amtrak", "feedStopIds": ["STW"] },
+      "right": {
+        "agencyId": "island-transit",
+        "stationName": "Pioneer Hwy at Les Schwab",
+        "feedStopIds": ["178307"]
+      }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationName": "Stanwood Amtrak", "feedStopIds": ["STW"] },
+      "right": {
+        "agencyId": "island-transit",
+        "stationName": "Pioneer Hwy at North Star Cold Storage",
+        "feedStopIds": ["178267"]
+      }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationName": "Stanwood Amtrak", "feedStopIds": ["STW"] },
+      "right": {
+        "agencyId": "island-transit",
+        "stationName": "Viking Village",
+        "feedStopIds": ["178272"]
+      }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationName": "Stanwood Amtrak", "feedStopIds": ["STW"] },
+      "right": {
+        "agencyId": "island-transit",
+        "stationName": "271st St NW & 88th Ave NW",
+        "feedStopIds": ["178139"]
+      }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationName": "Stanwood Amtrak", "feedStopIds": ["STW"] },
+      "right": { "agencyId": "island-transit", "stationId": "stanwood", "stationName": "Stanwood" }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationName": "Stanwood Amtrak", "feedStopIds": ["STW"] },
+      "right": {
         "agencyId": "community-transit",
         "stationName": "88th Ave NW & 270th St NW",
         "feedStopIds": ["791"]

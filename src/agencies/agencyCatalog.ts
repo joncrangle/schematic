@@ -62,6 +62,8 @@ import rabbittransitManifestRaw from "./us/pa/rabbittransit/manifest.json";
 import rabbittransitSchematicRaw from "./us/pa/rabbittransit/schematic.json";
 import whatcomTransitManifestRaw from "./us/wa/whatcom-transit/manifest.json";
 import whatcomTransitSchematicRaw from "./us/wa/whatcom-transit/schematic.json";
+import islandTransitManifestRaw from "./us/wa/island-transit/manifest.json";
+import islandTransitSchematicRaw from "./us/wa/island-transit/schematic.json";
 import montebelloBusLinesManifestRaw from "./us/ca/montebello-bus-lines/manifest.json";
 import montebelloBusLinesSchematicRaw from "./us/ca/montebello-bus-lines/schematic.json";
 import norwalkTransitSystemCaManifestRaw from "./us/ca/norwalk-transit-system-ca/manifest.json";
@@ -959,6 +961,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(catabusManifestRaw, catabusSchematicRaw),
   lazyDefinition(rabbittransitManifestRaw, rabbittransitSchematicRaw),
   lazyDefinition(whatcomTransitManifestRaw, whatcomTransitSchematicRaw),
+  lazyDefinition(islandTransitManifestRaw, islandTransitSchematicRaw),
   lazyDefinition(montebelloBusLinesManifestRaw, montebelloBusLinesSchematicRaw),
   lazyDefinition(norwalkTransitSystemCaManifestRaw, norwalkTransitSystemCaSchematicRaw),
   lazyDefinition(kauaiBusManifestRaw, kauaiBusSchematicRaw),

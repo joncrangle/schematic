@@ -1,0 +1,251 @@
+{
+  "id": "island-transit",
+  "name": "Island Transit",
+  "shortName": "Island Transit",
+  "serviceArea": "Whidbey and Camano Islands, Washington",
+  "brandColor": "#00558C",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wa"
+  },
+  "bounds": [
+    {
+      "minLat": 47.9231,
+      "maxLat": 48.394,
+      "minLon": -122.753,
+      "maxLon": -122.3414
+    },
+    {
+      "minLat": 48.0001,
+      "maxLat": 48.24255,
+      "minLon": -122.5466,
+      "maxLon": -122.3461
+    },
+    {
+      "minLat": 48.242700000000006,
+      "maxLat": 48.2687,
+      "minLon": -122.5466,
+      "maxLon": -122.3461
+    },
+    {
+      "minLat": 48.24255,
+      "maxLat": 48.242700000000006,
+      "minLon": -122.5466,
+      "maxLon": -122.35
+    },
+    {
+      "minLat": 48.24255,
+      "maxLat": 48.242700000000006,
+      "minLon": -122.3498,
+      "maxLon": -122.3461
+    },
+    {
+      "minLat": 48.41826,
+      "maxLat": 48.4184,
+      "minLon": -122.33425,
+      "maxLon": -122.33405
+    },
+    {
+      "minLat": 48.4615,
+      "maxLat": 48.4635,
+      "minLon": -122.5825,
+      "maxLon": -122.5675
+    }
+  ],
+  "focus": {
+    "lat": 48.287553,
+    "lon": -122.649
+  },
+  "modes": ["bus"],
+  "routeShortNames": {
+    "9431": "NAS AM",
+    "9432": "NAS PM",
+    "9430": "NAS Wknd",
+    "9404": "1",
+    "7918": "6",
+    "7922": "60",
+    "7923": "58",
+    "7919": "411W",
+    "7913": "3C",
+    "7915": "411C",
+    "7916": "412",
+    "7920": "2",
+    "7924": "4",
+    "7914": "2C",
+    "6737": "1C",
+    "6743": "9",
+    "6744": "10"
+  },
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Island Transit",
+    "url": "https://www.islandtransit.org/",
+    "license": "Published by Island Transit. No explicit terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "cityPresets": [
+    {
+      "name": "Harbor Station",
+      "lat": 48.287553,
+      "lon": -122.649
+    },
+    {
+      "name": "Clinton Ferry Terminal",
+      "lat": 47.975038,
+      "lon": -122.35002
+    },
+    {
+      "name": "Terry's Corner",
+      "lat": 48.242531,
+      "lon": -122.45475
+    }
+  ],
+  "popularSurfaceRoutes": ["9404", "7918", "7922", "7923", "7919", "7913", "7915", "7916"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Island Transit (Passio GTFS)",
+        "url": "https://passio3.com/islandtransit/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "island-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00558C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/islandtransit/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "passio_boards",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "format": "json",
+        "userId": "5245",
+        "timeZone": "America/Los_Angeles",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/islandtransit/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "json",
+      "url": "https://api.prod.simplifytransit.com/public/alerts/islandtransit",
+      "parser": "simplify-transit-alerts",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["9404", "7918", "7922", "7923", "7919", "7913", "7915", "7916"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

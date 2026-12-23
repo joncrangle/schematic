@@ -1,0 +1,581 @@
+{
+  "viewBoxWidth": 1100,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "9404",
+      "name": "Route 1",
+      "color": "#6F59E0",
+      "points": [
+        {
+          "x": 240,
+          "y": 300
+        },
+        {
+          "x": 240,
+          "y": 500
+        },
+        {
+          "x": 380,
+          "y": 640
+        },
+        {
+          "x": 500,
+          "y": 760
+        },
+        {
+          "x": 620,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "7918",
+      "name": "Route 6",
+      "color": "#F06C0B",
+      "points": [
+        {
+          "x": 232,
+          "y": 300
+        },
+        {
+          "x": 232,
+          "y": 448
+        },
+        {
+          "x": 160,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "7922",
+      "name": "Route 60",
+      "color": "#1C1CEC",
+      "points": [
+        {
+          "x": 620,
+          "y": 760
+        },
+        {
+          "x": 620,
+          "y": 680
+        },
+        {
+          "x": 580,
+          "y": 640
+        },
+        {
+          "x": 380,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "7923",
+      "name": "Route 58",
+      "color": "#9F67BB",
+      "points": [
+        {
+          "x": 620,
+          "y": 760
+        },
+        {
+          "x": 560,
+          "y": 820
+        },
+        {
+          "x": 460,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "id": "7919",
+      "name": "Route 411W",
+      "color": "#B9C7BA",
+      "points": [
+        {
+          "x": 240,
+          "y": 300
+        },
+        {
+          "x": 240,
+          "y": 220
+        },
+        {
+          "x": 360,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "7915",
+      "name": "Route 411C",
+      "color": "#B9C7BA",
+      "points": [
+        {
+          "x": 520,
+          "y": 300
+        },
+        {
+          "x": 680,
+          "y": 300
+        },
+        {
+          "x": 760,
+          "y": 220
+        },
+        {
+          "x": 760,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "7913",
+      "name": "Route 3C",
+      "color": "#34C8FC",
+      "points": [
+        {
+          "x": 520,
+          "y": 308
+        },
+        {
+          "x": 680,
+          "y": 308
+        }
+      ]
+    },
+    {
+      "id": "7916",
+      "name": "Route 412",
+      "color": "#F98B10",
+      "points": [
+        {
+          "x": 520,
+          "y": 292
+        },
+        {
+          "x": 680,
+          "y": 292
+        },
+        {
+          "x": 860,
+          "y": 472
+        },
+        {
+          "x": 860,
+          "y": 480
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "march-point",
+      "name": "March Point",
+      "x": 360,
+      "y": 100,
+      "lines": ["7919"],
+      "label": {
+        "x": 382,
+        "y": 105,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "harbor-station",
+      "name": "Harbor Station",
+      "x": 240,
+      "y": 300,
+      "lines": ["9404", "7918", "7919"],
+      "label": {
+        "x": 214,
+        "y": 290,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "coupeville",
+      "name": "Coupeville",
+      "x": 240,
+      "y": 440,
+      "lines": ["9404", "7918"],
+      "label": {
+        "x": 262,
+        "y": 445,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "coupeville-ferry",
+      "name": "Coupeville Ferry",
+      "x": 160,
+      "y": 520,
+      "lines": ["7918"],
+      "label": {
+        "x": 160,
+        "y": 548,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "freeland",
+      "name": "Freeland",
+      "x": 380,
+      "y": 640,
+      "lines": ["9404", "7922"],
+      "label": {
+        "x": 358,
+        "y": 668,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "langley",
+      "name": "Langley",
+      "x": 560,
+      "y": 640,
+      "lines": ["7922"],
+      "label": {
+        "x": 560,
+        "y": 620,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "clinton-ferry",
+      "name": "Clinton Ferry",
+      "x": 620,
+      "y": 760,
+      "lines": ["9404", "7922", "7923"],
+      "label": {
+        "x": 642,
+        "y": 765,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "scatchet-head",
+      "name": "Scatchet Head",
+      "x": 460,
+      "y": 820,
+      "lines": ["7923"],
+      "label": {
+        "x": 438,
+        "y": 825,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "terrys-corner",
+      "name": "Terry's Corner",
+      "x": 520,
+      "y": 300,
+      "lines": ["7913", "7915", "7916"],
+      "label": {
+        "x": 498,
+        "y": 305,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "stanwood",
+      "name": "Stanwood",
+      "x": 680,
+      "y": 300,
+      "lines": ["7913", "7915", "7916"],
+      "label": {
+        "x": 668,
+        "y": 340,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "skagit-station",
+      "name": "Skagit Station",
+      "x": 760,
+      "y": 180,
+      "lines": ["7915"],
+      "label": {
+        "x": 782,
+        "y": 185,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "everett-station",
+      "name": "Everett Station",
+      "x": 860,
+      "y": 480,
+      "lines": ["7916"],
+      "label": {
+        "x": 860,
+        "y": 508,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "9404": ["harbor-station", "coupeville", "freeland", "clinton-ferry"],
+    "7918": ["harbor-station", "coupeville", "coupeville-ferry"],
+    "7922": ["clinton-ferry", "langley", "freeland"],
+    "7923": ["clinton-ferry", "scatchet-head"],
+    "7919": ["harbor-station", "march-point"],
+    "7913": ["terrys-corner", "stanwood"],
+    "7915": ["terrys-corner", "stanwood", "skagit-station"],
+    "7916": ["terrys-corner", "stanwood", "everett-station"]
+  },
+  "badges": [
+    {
+      "line": "9404",
+      "num": "1",
+      "x": 418,
+      "y": 722,
+      "color": "#6F59E0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7918",
+      "num": "6",
+      "x": 168,
+      "y": 478,
+      "color": "#F06C0B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7922",
+      "num": "60",
+      "x": 470,
+      "y": 610,
+      "color": "#1C1CEC",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7923",
+      "num": "58",
+      "x": 500,
+      "y": 790,
+      "color": "#9F67BB",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7919",
+      "num": "411W",
+      "x": 270,
+      "y": 142,
+      "color": "#B9C7BA",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7913",
+      "num": "3C",
+      "x": 598,
+      "y": 342,
+      "color": "#34C8FC",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7915",
+      "num": "411C",
+      "x": 696,
+      "y": 240,
+      "color": "#B9C7BA",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7916",
+      "num": "412",
+      "x": 744,
+      "y": 412,
+      "color": "#F98B10",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1100,
+      "minY": 40,
+      "maxY": 880
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.649,
+    "refLonEast": -122.1975,
+    "refXWest": 240,
+    "refXEast": 860,
+    "refLatNorth": 48.463,
+    "refLatSouth": 47.975,
+    "refYNorth": 100,
+    "refYSouth": 760
+  },
+  "stationAliases": {
+    "id:197263": "march-point",
+    "id:178398": "harbor-station",
+    "id:197250": "coupeville",
+    "id:197234": "coupeville",
+    "id:178163": "coupeville",
+    "id:178134": "coupeville-ferry",
+    "id:178249": "freeland",
+    "id:197237": "freeland",
+    "id:178417": "freeland",
+    "id:178251": "freeland",
+    "id:178169": "langley",
+    "id:178170": "langley",
+    "id:178388": "langley",
+    "id:178409": "clinton-ferry",
+    "id:197717": "scatchet-head",
+    "id:178376": "terrys-corner",
+    "id:178160": "stanwood",
+    "id:178283": "stanwood",
+    "id:178271": "stanwood",
+    "id:178371": "skagit-station",
+    "id:178258": "everett-station"
+  },
+  "stationIndex": [
+    {
+      "id": "178409",
+      "schematicId": "clinton-ferry",
+      "name": "Clinton Ferry",
+      "lat": 47.975038,
+      "lon": -122.350027,
+      "lines": ["7922", "7923", "9404"],
+      "platformIds": ["178409"],
+      "departureRouteIds": ["7922", "7923", "9404"]
+    },
+    {
+      "id": "coupeville",
+      "schematicId": "coupeville",
+      "name": "Coupeville",
+      "lat": 48.206785964,
+      "lon": -122.68543869,
+      "lines": ["7918", "9404"],
+      "platformIds": ["178163", "197234", "197250"],
+      "departureRouteIds": ["7918", "9404"]
+    },
+    {
+      "id": "178134",
+      "schematicId": "coupeville-ferry",
+      "name": "Coupeville Ferry",
+      "lat": 48.160092,
+      "lon": -122.673411,
+      "lines": ["7918"],
+      "platformIds": ["178134"],
+      "departureRouteIds": ["7918"]
+    },
+    {
+      "id": "178258",
+      "schematicId": "everett-station",
+      "name": "Everett Station",
+      "lat": 47.974884,
+      "lon": -122.197508,
+      "lines": ["7916"],
+      "platformIds": ["178258"],
+      "departureRouteIds": ["7916"]
+    },
+    {
+      "id": "freeland",
+      "schematicId": "freeland",
+      "name": "Freeland",
+      "lat": 48.009642,
+      "lon": -122.525673,
+      "lines": ["7922", "9404"],
+      "platformIds": ["178249", "178251", "178417", "197237"],
+      "departureRouteIds": ["7922", "9404"]
+    },
+    {
+      "id": "178398",
+      "schematicId": "harbor-station",
+      "name": "Harbor Station",
+      "lat": 48.287553,
+      "lon": -122.649007,
+      "lines": ["7918", "7919", "9404"],
+      "platformIds": ["178398"],
+      "departureRouteIds": [
+        "6743",
+        "6744",
+        "7918",
+        "7919",
+        "7920",
+        "7924",
+        "9404",
+        "9430",
+        "9431",
+        "9432"
+      ]
+    },
+    {
+      "id": "langley",
+      "schematicId": "langley",
+      "name": "Langley",
+      "lat": 48.040005,
+      "lon": -122.40837,
+      "lines": ["7922"],
+      "platformIds": ["178169", "178170", "178388"],
+      "departureRouteIds": ["7922"]
+    },
+    {
+      "id": "197263",
+      "schematicId": "march-point",
+      "name": "March Point",
+      "lat": 48.463003,
+      "lon": -122.567859,
+      "lines": ["7919"],
+      "platformIds": ["197263"],
+      "departureRouteIds": ["7919"]
+    },
+    {
+      "id": "197717",
+      "schematicId": "scatchet-head",
+      "name": "Scatchet Head",
+      "lat": 47.92802757,
+      "lon": -122.41789488,
+      "lines": ["7923"],
+      "platformIds": ["197717"],
+      "departureRouteIds": ["7923"]
+    },
+    {
+      "id": "178371",
+      "schematicId": "skagit-station",
+      "name": "Skagit Station",
+      "lat": 48.418358,
+      "lon": -122.33418,
+      "lines": ["7915"],
+      "platformIds": ["178371"],
+      "departureRouteIds": ["7915"]
+    },
+    {
+      "id": "stanwood",
+      "schematicId": "stanwood",
+      "name": "Stanwood",
+      "lat": 48.23925989,
+      "lon": -122.348823835,
+      "lines": ["7913", "7915", "7916"],
+      "platformIds": ["178160", "178271", "178283"],
+      "departureRouteIds": ["7913", "7915", "7916"]
+    },
+    {
+      "id": "178376",
+      "schematicId": "terrys-corner",
+      "name": "Terry's Corner",
+      "lat": 48.242531,
+      "lon": -122.454759,
+      "lines": ["7913", "7915", "7916"],
+      "platformIds": ["178376"],
+      "departureRouteIds": ["6737", "7913", "7914", "7915", "7916"]
+    }
+  ]
+}

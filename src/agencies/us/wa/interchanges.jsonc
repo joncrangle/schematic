@@ -90,6 +90,32 @@
     ]
   },
   {
+    "id": "community-transit-everett-transit-island-transit-college",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "N Broadway & Tower St",
+        "feedStopIds": [
+          "1328",
+          "836"
+        ]
+      },
+      {
+        "agencyId": "everett-transit",
+        "stationName": "College Station",
+        "stationId": "college"
+      },
+      {
+        "agencyId": "island-transit",
+        "stationName": "EVCC Tower & Broadway",
+        "feedStopIds": [
+          "178259",
+          "178260"
+        ]
+      }
+    ]
+  },
+  {
     "id": "community-transit-everett-transit-mukilteo",
     "endpoints": [
       {
@@ -149,6 +175,62 @@
           "ct:1765",
           "ct:394"
         ]
+      }
+    ]
+  },
+  {
+    "id": "community-transit-island-transit-stanwood-0ed7b174d759",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "72nd Ave NW & 265th St NW",
+        "feedStopIds": [
+          "1244",
+          "1245",
+          "760"
+        ]
+      },
+      {
+        "agencyId": "island-transit",
+        "stationName": "Stanwood",
+        "stationId": "stanwood"
+      }
+    ]
+  },
+  {
+    "id": "community-transit-island-transit-stanwood-dc5880ba5408",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "88th Ave NW & 270th St NW",
+        "feedStopIds": [
+          "2550",
+          "334",
+          "791"
+        ]
+      },
+      {
+        "agencyId": "island-transit",
+        "stationName": "Stanwood",
+        "stationId": "stanwood"
+      }
+    ]
+  },
+  {
+    "id": "community-transit-island-transit-stanwood-f428d5c1392b",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "Stanwood Downtown Park & Ride",
+        "feedStopIds": [
+          "1711",
+          "332"
+        ]
+      },
+      {
+        "agencyId": "island-transit",
+        "stationName": "Stanwood",
+        "stationId": "stanwood"
       }
     ]
   },
@@ -489,6 +571,24 @@
         "feedStopIds": [
           "ct:2229",
           "metro:76305"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "everett-transit-island-transit-college",
+    "endpoints": [
+      {
+        "agencyId": "everett-transit",
+        "stationName": "College Station",
+        "stationId": "college"
+      },
+      {
+        "agencyId": "island-transit",
+        "stationName": "Broadway & 10th St - NB",
+        "feedStopIds": [
+          "218445",
+          "218470"
         ]
       }
     ]
