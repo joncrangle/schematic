@@ -1,0 +1,813 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 940,
+  "lines": [
+    {
+      "id": "GOLD",
+      "name": "Ski Hill Road Gold",
+      "color": "#E79D29",
+      "points": [
+        {
+          "x": 760,
+          "y": 480
+        },
+        {
+          "x": 200,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "GREEN",
+      "name": "Hwy 9 and Vista Verde",
+      "color": "#1D7D43",
+      "points": [
+        {
+          "x": 760,
+          "y": 480
+        },
+        {
+          "x": 760,
+          "y": 280
+        },
+        {
+          "x": 840,
+          "y": 200
+        },
+        {
+          "x": 920,
+          "y": 200
+        },
+        {
+          "x": 820,
+          "y": 100
+        },
+        {
+          "x": 660,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "RED",
+      "name": "Free Skier Parking",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 760,
+          "y": 480
+        },
+        {
+          "x": 700,
+          "y": 420
+        },
+        {
+          "x": 700,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "PURPLE",
+      "name": "Purple Route",
+      "color": "#6C3B9F",
+      "points": [
+        {
+          "x": 760,
+          "y": 480
+        },
+        {
+          "x": 760,
+          "y": 340
+        },
+        {
+          "x": 1020,
+          "y": 340
+        },
+        {
+          "x": 1080,
+          "y": 400
+        },
+        {
+          "x": 1000,
+          "y": 480
+        },
+        {
+          "x": 760,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "GRAY",
+      "name": "Town Loop",
+      "color": "#4D5258",
+      "points": [
+        {
+          "x": 560,
+          "y": 260
+        },
+        {
+          "x": 680,
+          "y": 260
+        },
+        {
+          "x": 760,
+          "y": 340
+        },
+        {
+          "x": 760,
+          "y": 480
+        },
+        {
+          "x": 580,
+          "y": 480
+        },
+        {
+          "x": 520,
+          "y": 540
+        },
+        {
+          "x": 520,
+          "y": 620
+        },
+        {
+          "x": 580,
+          "y": 680
+        },
+        {
+          "x": 1000,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "TROLLEY",
+      "name": "Main Street Trolley",
+      "color": "#FFA32B",
+      "points": [
+        {
+          "x": 760,
+          "y": 480
+        },
+        {
+          "x": 960,
+          "y": 680
+        },
+        {
+          "x": 1000,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "UWM",
+      "name": "Silver Route",
+      "color": "#AFB9B7",
+      "points": [
+        {
+          "x": 640,
+          "y": 820
+        },
+        {
+          "x": 720,
+          "y": 820
+        },
+        {
+          "x": 860,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "ICE",
+      "name": "Ice Arena Express",
+      "color": "#FF36DD",
+      "points": [
+        {
+          "x": 520,
+          "y": 600
+        },
+        {
+          "x": 520,
+          "y": 620
+        },
+        {
+          "x": 580,
+          "y": 680
+        },
+        {
+          "x": 1000,
+          "y": 680
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "breckenridge-station",
+      "name": "Breckenridge Station",
+      "x": 760,
+      "y": 480,
+      "lines": ["GOLD", "GREEN", "RED", "PURPLE", "GRAY", "TROLLEY"],
+      "terminal": true,
+      "label": {
+        "x": 736,
+        "y": 522,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "rec-center",
+      "name": "Rec Center",
+      "x": 760,
+      "y": 340,
+      "lines": ["GREEN", "PURPLE", "GRAY"],
+      "label": {
+        "x": 782,
+        "y": 316,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "continental-court",
+      "name": "Continental Court",
+      "x": 560,
+      "y": 260,
+      "lines": ["GRAY"],
+      "terminal": true,
+      "label": {
+        "x": 536,
+        "y": 266,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mccain-parking",
+      "name": "McCain Parking",
+      "x": 700,
+      "y": 200,
+      "lines": ["RED"],
+      "terminal": true,
+      "label": {
+        "x": 676,
+        "y": 206,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "golf-course",
+      "name": "Golf Course",
+      "x": 920,
+      "y": 200,
+      "lines": ["GREEN"],
+      "label": {
+        "x": 946,
+        "y": 206,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cbs",
+      "name": "CBS",
+      "x": 820,
+      "y": 100,
+      "lines": ["GREEN"],
+      "label": {
+        "x": 820,
+        "y": 70,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "vista-verde",
+      "name": "Vista Verde",
+      "x": 660,
+      "y": 100,
+      "lines": ["GREEN"],
+      "terminal": true,
+      "label": {
+        "x": 636,
+        "y": 106,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "french-creek",
+      "name": "French Creek",
+      "x": 900,
+      "y": 340,
+      "lines": ["PURPLE"],
+      "label": {
+        "x": 900,
+        "y": 310,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "union-mill",
+      "name": "Union Mill",
+      "x": 1080,
+      "y": 400,
+      "lines": ["PURPLE"],
+      "label": {
+        "x": 1108,
+        "y": 406,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "french-wellington",
+      "name": "French & Wellington",
+      "x": 920,
+      "y": 480,
+      "lines": ["PURPLE"],
+      "label": {
+        "x": 920,
+        "y": 452,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "river-mountain-lodge",
+      "name": "River Mountain Lodge",
+      "x": 580,
+      "y": 480,
+      "lines": ["GOLD", "GRAY"],
+      "label": {
+        "x": 580,
+        "y": 452,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gold-camp",
+      "name": "Gold Camp",
+      "x": 420,
+      "y": 480,
+      "lines": ["GOLD"],
+      "label": {
+        "x": 420,
+        "y": 450,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "peak-7",
+      "name": "Peak 7",
+      "x": 320,
+      "y": 480,
+      "lines": ["GOLD"],
+      "label": {
+        "x": 320,
+        "y": 516,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "peak-8",
+      "name": "Peak 8",
+      "x": 200,
+      "y": 480,
+      "lines": ["GOLD"],
+      "terminal": true,
+      "label": {
+        "x": 200,
+        "y": 450,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "beaver-run",
+      "name": "Beaver Run",
+      "x": 520,
+      "y": 600,
+      "lines": ["GRAY", "ICE"],
+      "terminal": true,
+      "label": {
+        "x": 496,
+        "y": 606,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "main-street-station",
+      "name": "Main Street Station",
+      "x": 740,
+      "y": 680,
+      "lines": ["GRAY", "ICE"],
+      "label": {
+        "x": 740,
+        "y": 720,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mill-run",
+      "name": "Mill Run",
+      "x": 860,
+      "y": 680,
+      "lines": ["GRAY", "UWM", "ICE"],
+      "label": {
+        "x": 880,
+        "y": 720,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ice-arena",
+      "name": "Ice Arena",
+      "x": 1000,
+      "y": 680,
+      "lines": ["GRAY", "TROLLEY", "ICE"],
+      "terminal": true,
+      "label": {
+        "x": 1026,
+        "y": 686,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-jefferson",
+      "name": "Main & Jefferson",
+      "x": 860,
+      "y": 580,
+      "lines": ["TROLLEY"],
+      "label": {
+        "x": 888,
+        "y": 586,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "white-cloud",
+      "name": "White Cloud",
+      "x": 640,
+      "y": 820,
+      "lines": ["UWM"],
+      "terminal": true,
+      "label": {
+        "x": 616,
+        "y": 826,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "GOLD": ["breckenridge-station", "river-mountain-lodge", "gold-camp", "peak-7", "peak-8"],
+    "GREEN": ["breckenridge-station", "rec-center", "golf-course", "cbs", "vista-verde"],
+    "RED": ["breckenridge-station", "mccain-parking"],
+    "PURPLE": [
+      "breckenridge-station",
+      "rec-center",
+      "french-creek",
+      "union-mill",
+      "french-wellington"
+    ],
+    "GRAY": [
+      "continental-court",
+      "rec-center",
+      "breckenridge-station",
+      "river-mountain-lodge",
+      "beaver-run",
+      "main-street-station",
+      "mill-run",
+      "ice-arena"
+    ],
+    "TROLLEY": ["breckenridge-station", "main-jefferson", "ice-arena"],
+    "UWM": ["white-cloud", "mill-run"],
+    "ICE": ["beaver-run", "main-street-station", "mill-run", "ice-arena"]
+  },
+  "stationAliases": {
+    "id:8097776": "breckenridge-station",
+    "id:2678819": "breckenridge-station",
+    "id:2679363": "breckenridge-station",
+    "id:3063937": "breckenridge-station",
+    "id:2678822": "rec-center",
+    "id:2678832": "rec-center",
+    "id:10654537": "rec-center",
+    "id:9430653": "continental-court",
+    "id:11531961": "mccain-parking",
+    "id:8256749": "cbs",
+    "id:8097774": "golf-course",
+    "id:8296500": "vista-verde",
+    "id:10654536": "vista-verde",
+    "id:2680283": "french-creek",
+    "id:2680514": "french-creek",
+    "id:2680286": "union-mill",
+    "id:2679118": "french-wellington",
+    "id:2680291": "french-wellington",
+    "id:3006728": "river-mountain-lodge",
+    "id:5993307": "river-mountain-lodge",
+    "id:3065127": "river-mountain-lodge",
+    "id:2680087": "gold-camp",
+    "id:2680090": "gold-camp",
+    "id:3064820": "gold-camp",
+    "id:3064823": "gold-camp",
+    "id:2680088": "peak-7",
+    "id:3064821": "peak-7",
+    "id:2680089": "peak-8",
+    "id:3064822": "peak-8",
+    "id:2680519": "beaver-run",
+    "id:3063716": "beaver-run",
+    "id:2679102": "beaver-run",
+    "id:2678907": "main-street-station",
+    "id:3063742": "main-street-station",
+    "id:2679104": "mill-run",
+    "id:4253417": "mill-run",
+    "id:2678909": "ice-arena",
+    "id:3063744": "ice-arena",
+    "id:3063745": "ice-arena",
+    "id:2678906": "main-jefferson",
+    "id:2678912": "main-jefferson",
+    "id:3095242": "white-cloud"
+  },
+  "badges": [
+    {
+      "line": "GOLD",
+      "num": "Gold",
+      "x": 370,
+      "y": 514,
+      "color": "#E79D29",
+      "textColor": "#000000"
+    },
+    {
+      "line": "GREEN",
+      "num": "Green",
+      "x": 740,
+      "y": 134,
+      "color": "#1D7D43",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "RED",
+      "num": "Red",
+      "x": 668,
+      "y": 330,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "PURPLE",
+      "num": "Purple",
+      "x": 1000,
+      "y": 374,
+      "color": "#6C3B9F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "GRAY",
+      "num": "Gray",
+      "x": 620,
+      "y": 292,
+      "color": "#4D5258",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TROLLEY",
+      "num": "Trolley",
+      "x": 930,
+      "y": 610,
+      "color": "#FFA32B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "UWM",
+      "num": "UWM",
+      "x": 800,
+      "y": 780,
+      "color": "#AFB9B7",
+      "textColor": "#000000"
+    },
+    {
+      "line": "ICE",
+      "num": "Ice",
+      "x": 490,
+      "y": 660,
+      "color": "#FF36DD",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 80,
+      "maxX": 1220,
+      "minY": 40,
+      "maxY": 920
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -106.0668,
+    "refLonEast": -106.0197,
+    "refXWest": 200,
+    "refXEast": 1080,
+    "refLatNorth": 39.5324,
+    "refLatSouth": 39.4642,
+    "refYNorth": 100,
+    "refYSouth": 820
+  },
+  "stationIndex": [
+    {
+      "id": "beaver-run",
+      "schematicId": "beaver-run",
+      "name": "Beaver Run",
+      "lat": 39.474044,
+      "lon": -106.051394,
+      "lines": ["GRAY", "ICE"],
+      "platformIds": ["2679102", "2680519", "3063716"],
+      "departureRouteIds": ["3500", "6296"]
+    },
+    {
+      "id": "breckenridge-station",
+      "schematicId": "breckenridge-station",
+      "name": "Breckenridge Station",
+      "lat": 39.484795,
+      "lon": -106.048086,
+      "lines": ["GOLD", "GRAY", "GREEN", "PURPLE", "RED", "TROLLEY"],
+      "platformIds": ["2678819", "2679363", "3063937", "8097776"],
+      "departureRouteIds": ["2561", "2563", "2564", "2658", "3160", "3500", "5900", "6297"]
+    },
+    {
+      "id": "8256749",
+      "schematicId": "cbs",
+      "name": "CBS",
+      "lat": 39.529451,
+      "lon": -106.047055,
+      "lines": ["GREEN"],
+      "platformIds": ["8256749"],
+      "departureRouteIds": ["5900"]
+    },
+    {
+      "id": "9430653",
+      "schematicId": "continental-court",
+      "name": "Continental Court",
+      "lat": 39.515807,
+      "lon": -106.053009,
+      "lines": ["GRAY"],
+      "platformIds": ["9430653"],
+      "departureRouteIds": ["3500"]
+    },
+    {
+      "id": "french-wellington",
+      "schematicId": "french-wellington",
+      "name": "French & Wellington",
+      "lat": 39.483383,
+      "lon": -106.04415,
+      "lines": ["PURPLE"],
+      "platformIds": ["2679118", "2680291"],
+      "departureRouteIds": ["2564", "2658"]
+    },
+    {
+      "id": "french-creek",
+      "schematicId": "french-creek",
+      "name": "French Creek",
+      "lat": 39.490165,
+      "lon": -106.037456,
+      "lines": ["PURPLE"],
+      "platformIds": ["2680283", "2680514"],
+      "departureRouteIds": ["2564", "2658"]
+    },
+    {
+      "id": "gold-camp",
+      "schematicId": "gold-camp",
+      "name": "Gold Camp",
+      "lat": 39.48179,
+      "lon": -106.060107,
+      "lines": ["GOLD"],
+      "platformIds": ["2680087", "2680090", "3064820", "3064823"],
+      "departureRouteIds": ["2563", "6297"]
+    },
+    {
+      "id": "8097774",
+      "schematicId": "golf-course",
+      "name": "Golf Course",
+      "lat": 39.524681240629214,
+      "lon": -106.03382463558196,
+      "lines": ["GREEN"],
+      "platformIds": ["8097774"],
+      "departureRouteIds": ["5900"]
+    },
+    {
+      "id": "ice-arena",
+      "schematicId": "ice-arena",
+      "name": "Ice Arena",
+      "lat": 39.472849,
+      "lon": -106.038017,
+      "lines": ["GRAY", "ICE", "TROLLEY"],
+      "platformIds": ["2678909", "3063744", "3063745"],
+      "departureRouteIds": ["2561", "3500", "6296"]
+    },
+    {
+      "id": "main-jefferson",
+      "schematicId": "main-jefferson",
+      "name": "Main & Jefferson",
+      "lat": 39.478408,
+      "lon": -106.045452,
+      "lines": ["TROLLEY"],
+      "platformIds": ["2678906", "2678912"],
+      "departureRouteIds": ["2561"]
+    },
+    {
+      "id": "main-street-station",
+      "schematicId": "main-street-station",
+      "name": "Main Street Station",
+      "lat": 39.476382,
+      "lon": -106.044746,
+      "lines": ["GRAY", "ICE"],
+      "platformIds": ["2678907", "3063742"],
+      "departureRouteIds": ["3500", "6296"]
+    },
+    {
+      "id": "11531961",
+      "schematicId": "mccain-parking",
+      "name": "McCain Parking",
+      "lat": 39.52276284533346,
+      "lon": -106.04854945171904,
+      "lines": ["RED"],
+      "platformIds": ["11531961"],
+      "departureRouteIds": ["3160"]
+    },
+    {
+      "id": "mill-run",
+      "schematicId": "mill-run",
+      "name": "Mill Run",
+      "lat": 39.472687,
+      "lon": -106.044749,
+      "lines": ["GRAY", "ICE", "UWM"],
+      "platformIds": ["2679104", "4253417"],
+      "departureRouteIds": ["3500", "5188"]
+    },
+    {
+      "id": "peak-7",
+      "schematicId": "peak-7",
+      "name": "Peak 7",
+      "lat": 39.485458,
+      "lon": -106.066407,
+      "lines": ["GOLD"],
+      "platformIds": ["2680088", "3064821"],
+      "departureRouteIds": ["2563", "6297"]
+    },
+    {
+      "id": "peak-8",
+      "schematicId": "peak-8",
+      "name": "Peak 8",
+      "lat": 39.481581,
+      "lon": -106.06681,
+      "lines": ["GOLD"],
+      "platformIds": ["2680089", "3064822"],
+      "departureRouteIds": ["2563", "6297"]
+    },
+    {
+      "id": "rec-center",
+      "schematicId": "rec-center",
+      "name": "Rec Center",
+      "lat": 39.495654,
+      "lon": -106.045946,
+      "lines": ["GRAY", "GREEN", "PURPLE"],
+      "platformIds": ["10654537", "2678822", "2678832"],
+      "departureRouteIds": ["2564", "2658", "3500", "5900"]
+    },
+    {
+      "id": "river-mountain-lodge",
+      "schematicId": "river-mountain-lodge",
+      "name": "River Mountain Lodge",
+      "lat": 39.481418,
+      "lon": -106.048118,
+      "lines": ["GOLD", "GRAY"],
+      "platformIds": ["3006728", "3065127", "5993307"],
+      "departureRouteIds": ["2563", "3500", "6297"]
+    },
+    {
+      "id": "2680286",
+      "schematicId": "union-mill",
+      "name": "Union Mill",
+      "lat": 39.483242,
+      "lon": -106.023746,
+      "lines": ["PURPLE"],
+      "platformIds": ["2680286"],
+      "departureRouteIds": ["2564", "2658"]
+    },
+    {
+      "id": "vista-verde",
+      "schematicId": "vista-verde",
+      "name": "Vista Verde",
+      "lat": 39.52501906891327,
+      "lon": -106.04951628836058,
+      "lines": ["GREEN"],
+      "platformIds": ["10654536", "8296500"],
+      "departureRouteIds": ["5900"]
+    },
+    {
+      "id": "3095242",
+      "schematicId": "white-cloud",
+      "name": "White Cloud",
+      "lat": 39.464215,
+      "lon": -106.049041,
+      "lines": ["UWM"],
+      "platformIds": ["3095242"],
+      "departureRouteIds": ["5188"]
+    }
+  ]
+}

@@ -248,6 +248,17 @@
         "bytes": 4392
       }
     },
+    "breck-free-ride": {
+      "sourceHash": "2bcba78ca1a56cfff1efe56d0fd6a3eb140dd6d185aca68b6a0fc4b119f5d588",
+      "generation": "dfa3a4119fc2b4a74b84d5e9cf62a54a42271dc19523e5e600e88d09d1e28843",
+      "trips": {
+        "0": {
+          "hash": "669668ee2211afa1e703790ce49d5ba9c24f2ea8f9fd0c3416f5175ae139feb5",
+          "bytes": 5372
+        }
+      },
+      "tripBuckets": 1
+    },
     "burlington": {
       "sourceHash": "53ceb8a21ad0c9ef540fbdd5faa512029add924c65b0dfc8c8c58315c1aac636",
       "generation": "45dd46f17b251e4ae43270362a1f11000399f8b433d0119515502f36b204582e",
