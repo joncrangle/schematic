@@ -1,0 +1,180 @@
+{
+  "id": "seneca-transit",
+  "name": "Seneca Transit System",
+  "shortName": "Seneca Transit",
+  "serviceArea": "Allegany and Cattaraugus Territories, New York",
+  "brandColor": "#1F77B4",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ny"
+  },
+  "bounds": [
+    {
+      "minLat": 42.3,
+      "maxLat": 42.6,
+      "minLon": -79.13,
+      "maxLon": -78.85
+    },
+    {
+      "minLat": 42.04,
+      "maxLat": 42.27,
+      "minLon": -78.92,
+      "maxLon": -78.65
+    }
+  ],
+  "focus": {
+    "lat": 42.5704,
+    "lon": -79.1008
+  },
+  "cityPresets": [
+    {
+      "name": "Seneca One Stop, Irving",
+      "lat": 42.5704,
+      "lon": -79.1008
+    }
+  ],
+  "popularSurfaceRoutes": ["49796", "49824", "49829"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Seneca Transit System, Seneca Nation; data via Passio GO",
+    "url": "https://senecatransit.com/",
+    "license": "Published by Seneca Transit System through Passio GO. No explicit transit data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Seneca Transit System GTFS",
+        "url": "https://passio3.com/senecanation/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "seneca-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F77B4",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/senecanation/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "passio_boards",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "format": "json",
+        "userId": "2035",
+        "timeZone": "America/New_York",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/senecanation/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://senecatransit.com/holiday-schedule/",
+      "parser": "notice-blocks",
+      "noticeBlocks": {
+        "block": ".post-content"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900
+    },
+    {
+      "type": "web",
+      "url": "https://senecatransit.com/delays-announcements/",
+      "parser": "notice-blocks",
+      "noticeBlocks": {
+        "block": ".fusion-post-medium",
+        "title": ".entry-title"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["M", "C"],
+    "routeLineMap": {
+      "49796": "M",
+      "49824": "M",
+      "49829": "C"
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "titleIncludes": ["holiday schedule"],
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w*|cancel\\w*|detour\\w*|delay\\w*|until further notice|no service)\\b)(?![\\s\\S]*\\bwill not operate\\b(?! on the following federal holidays))[\\s\\S]*\\bwill not operate on the following federal holidays\\b"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 300,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textIncludes": ["community meeting", "federal financial assistance"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "routeShortNames": {
+    "49796": "IRV-STB",
+    "49824": "STB-IRV",
+    "49829": "CIRC",
+    "48865": "Z1 SAT",
+    "14602": "Z1 WKD",
+    "14611": "Z2 SAT",
+    "14616": "Z2 WKD"
+  }
+}
