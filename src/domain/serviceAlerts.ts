@@ -29,7 +29,7 @@ export interface AlertBadge {
 export interface ServiceAlert {
   id: string;
   lineId?: string;
-  scope: "line" | "station" | "systemwide";
+  scope: "line" | "station" | "trip" | "systemwide";
   badges: readonly AlertBadge[];
   title: string;
   description: string;
@@ -92,6 +92,7 @@ export interface ServiceAlertPresentation {
   readonly line?: (lineId: string) => string;
   readonly accessibility?: string;
   readonly systemwide?: string;
+  readonly certainTrips?: string;
   readonly affectedStops?: string;
   readonly stopClosure?: string;
   readonly serviceAlert?: string;
@@ -120,6 +121,11 @@ function lineIdForAlert(alert: AgencyAlert): string | undefined {
   // metadata, not a genuine line attribution for the alert heading.
   if (alert.kind === "accessibility") return undefined;
   return alert.affectedLineIds?.[0] ?? alert.affectedRouteIds?.[0];
+}
+
+/** Trips on no known route. One still severe also states a wider loss, so it stays systemwide. */
+function isUnplacedTripNotice(alert: AgencyAlert): boolean {
+  return alert.scope === "trip" && !lineIdForAlert(alert) && alert.severity !== "severe";
 }
 
 function cleanAlertTitle(title: string | undefined): string {
@@ -177,6 +183,7 @@ function upcomingSegment(alert: AgencyAlert, presentation: ServiceAlertPresentat
   if (alert.scope === "station" || alertStationReferences(alert).length > 0) {
     return presentation.affectedStops ?? "Affected stops";
   }
+  if (isUnplacedTripNotice(alert)) return presentation.certainTrips ?? "Certain trips";
   // A route or line notice is not network-wide, so its chip stands alone.
   const attributed =
     alert.affectedLineIds?.length || alert.affectedRouteIds?.length || alert.targets?.length;
@@ -249,7 +256,13 @@ export function toServiceAlerts(
     return {
       id: alert.id,
       lineId,
-      scope: lineId ? "line" : alert.scope === "station" ? "station" : "systemwide",
+      scope: lineId
+        ? "line"
+        : alert.scope === "station"
+          ? "station"
+          : isUnplacedTripNotice(alert)
+            ? "trip"
+            : "systemwide",
       badges: alertBadges(
         alert,
         schematic,
@@ -257,7 +270,9 @@ export function toServiceAlerts(
           ? (presentation.accessibility ?? "Accessibility")
           : alert.scope === "station"
             ? (presentation.affectedStops ?? "Affected stops")
-            : (presentation.systemwide ?? "Systemwide"),
+            : isUnplacedTripNotice(alert)
+              ? (presentation.certainTrips ?? "Certain trips")
+              : (presentation.systemwide ?? "Systemwide"),
         presentation,
       ),
       title,
