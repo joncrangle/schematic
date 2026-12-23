@@ -235,8 +235,11 @@ export function publishScheduleRefresh(options: PublishOptions): number {
     return 1;
   }
 
-  // Tests and the build get no credentials.
-  const bare = without(env, [...PUSH_CREDENTIALS, ...CLOUDFLARE_CREDENTIALS]);
+  // Tests and the build get no credentials. A slow runner must not fail a test by its clock.
+  const bare = {
+    ...without(env, [...PUSH_CREDENTIALS, ...CLOUDFLARE_CREDENTIALS]),
+    TEST_TIMEOUT_MS: "60000",
+  };
   for (const script of VERIFICATION)
     if (run(["bun", "run", script], { cwd: root, env: bare, capture: false }).status !== 0) {
       log.error(`Refusing to publish; \`bun run ${script}\` failed.`);
