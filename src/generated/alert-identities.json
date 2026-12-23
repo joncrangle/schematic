@@ -3894,6 +3894,17 @@
       },
       "tripBuckets": 1
     },
+    "stanford-marguerite": {
+      "sourceHash": "a33c379e3dc3bd65502bbdddcb75148fe70a55872adaeb6c132d591b6b4facc5",
+      "generation": "6b805a869520165a75d086a063946b7778c22bc9939b0ddf3b574d8457da7cfc",
+      "trips": {
+        "0": {
+          "hash": "5224208430ee5c8b9a9f3f7685ab2047283618c1d60408998acdecf9e0393354",
+          "bytes": 12115
+        }
+      },
+      "tripBuckets": 1
+    },
     "stanislaus-regional-transit": {
       "sourceHash": "d937999782f1a49457ecf0928747f865285f8b858f91b98592c7bee2e107af08",
       "generation": "f34531f8e154fc8c07777e96564be0ba5ac5d615636b6f0ea9df4d17e33ffb45",

@@ -63,18 +63,30 @@ export interface AliasCandidate {
 
 /**
  * A published stop ID the static feed also has would be silently remapped away from its own stop,
- * and an override with no static target would drop its departures.
+ * and an override with no static target would drop its departures. A feed with `ownStopNumbering`
+ * may reuse one, unless a route serves both stops and so could call at either.
  */
 export function assertStopIdOverrides(
   feeds: readonly object[],
   rows: readonly GtfsStopRow[],
+  stopRoutes: readonly { readonly stop_id?: unknown; readonly route_id?: unknown }[] = [],
 ): void {
   const stopIds = new Set(rows.map((row) => row.stopId));
+  const routesByStop = new Map<string, Set<string>>();
+  for (const row of stopRoutes) {
+    const routes = routesByStop.get(String(row.stop_id)) ?? new Set<string>();
+    routes.add(String(row.route_id));
+    routesByStop.set(String(row.stop_id), routes);
+  }
+  const sharesRoute = (left: string, right: string) =>
+    [...(routesByStop.get(left) ?? [])].some((route) => routesByStop.get(right)?.has(route));
   for (const feed of feeds) {
-    const overrides = (feed as { readonly stopIdOverrides?: Readonly<Record<string, string>> })
-      .stopIdOverrides;
-    for (const [published, target] of Object.entries(overrides ?? {})) {
-      if (stopIds.has(published))
+    const { stopIdOverrides, ownStopNumbering } = feed as {
+      readonly stopIdOverrides?: Readonly<Record<string, string>>;
+      readonly ownStopNumbering?: true;
+    };
+    for (const [published, target] of Object.entries(stopIdOverrides ?? {})) {
+      if (stopIds.has(published) && (!ownStopNumbering || sharesRoute(published, target)))
         throw new Error(
           `[seed:station-index] stopIdOverrides key "${published}" is also a static stop_id`,
         );

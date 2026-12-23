@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Schematic } from "~/agencies/types";
 import {
+  assertStopIdOverrides,
   buildSubwayStationIndex,
   mergeStationIndex,
   parseGtfsRouteIds,
@@ -366,4 +367,27 @@ other,30,Elsewhere,41,-74,0,
   it("fails the seed when code:99 matches no feed stop", () => {
     expect(() => build({ ["code:99"]: "hub" })).toThrow(/must match exactly one feed stop/);
   });
+});
+
+it("reuses a static stop ID only for a feed with its own numbering and no route at both stops", () => {
+  const stop = { stopName: "Stop", stopLat: 0, stopLon: 0, locationType: 0, parentStation: null };
+  const rows = [
+    { ...stop, stopId: "6" },
+    { ...stop, stopId: "9006" },
+  ];
+  const calls = (rail: string) => [
+    { stop_id: "6", route_id: "bus" },
+    { stop_id: "9006", route_id: rail },
+  ];
+  const feed = { stopIdOverrides: { "6": "9006" } };
+  const check = (ownStopNumbering: boolean, rail: string) => () =>
+    assertStopIdOverrides(
+      [{ ...feed, ...(ownStopNumbering && { ownStopNumbering }) }],
+      rows,
+      calls(rail),
+    );
+
+  expect(check(false, "rail")).toThrow(/also a static stop_id/);
+  expect(check(true, "bus")).toThrow(/also a static stop_id/);
+  expect(check(true, "rail")).not.toThrow();
 });

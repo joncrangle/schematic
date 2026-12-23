@@ -102,6 +102,13 @@ the seed fails when the published ID exists in the static feed or the target
 doesn't. An explicit override outranks a `stopIdAliases` match for the same ID. A trip's alert selectors
 name stops separately and are not remapped.
 
+**`ownStopNumbering: true`** beside `stopIdOverrides` is for a trip feed that
+numbers stops its own way, such as a rail feed whose old station numbers the
+static feed now gives to bus stops. An overridden ID may then also be a static
+stop, because this feed never means that stop. Declare it only when the feed
+carries no trip that calls there. The seed still fails when one route serves both
+stops. Other feeds keep reading the ID as published.
+
 **`stopSequenceZero: "published"`** for a verified `trip_updates` feed that
 writes `stop_sequence` 0 on a trip's first call. Core otherwise reads 0 as no
 sequence, which hides the departure when a loop trip starts and ends at the same

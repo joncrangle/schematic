@@ -820,6 +820,8 @@ import simiValleyTransitManifestRaw from "./us/ca/simi-valley-transit/manifest.j
 import simiValleyTransitSchematicRaw from "./us/ca/simi-valley-transit/schematic.json";
 import goldCoastTransitManifestRaw from "./us/ca/gold-coast-transit/manifest.json";
 import goldCoastTransitSchematicRaw from "./us/ca/gold-coast-transit/schematic.json";
+import stanfordMargueriteManifestRaw from "./us/ca/stanford-marguerite/manifest.json";
+import stanfordMargueriteSchematicRaw from "./us/ca/stanford-marguerite/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -1261,4 +1263,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(baywayManifestRaw, baywaySchematicRaw),
   lazyDefinition(simiValleyTransitManifestRaw, simiValleyTransitSchematicRaw),
   lazyDefinition(goldCoastTransitManifestRaw, goldCoastTransitSchematicRaw),
+  lazyDefinition(stanfordMargueriteManifestRaw, stanfordMargueriteSchematicRaw),
 ];
