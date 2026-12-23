@@ -202,46 +202,6 @@
         }
       },
       {
-        "priority": 620,
-        "match": {
-          "sourceField": "category",
-          "sourceValue": "notice-blocks",
-          "textPatterns": [
-            "\\bno (trolley|bus|transit)( [a-z]+)? service\\b",
-            "\\b(trolley|trolleys|transit service|buses)\\b[^.]{0,60}\\b(will not|won['\u2019]t) (be )?(run|running|operate|operating)\\b",
-            "\\b(trolley|trolleys|transit service|trolley service)\\b[^.]{0,60}\\b(closed|suspended|cancell?ed|not (run|running|operating))\\b",
-            "\\b(suspend\\w*|cancel\\w*)\\b[^.]{0,40}\\btrolley"
-          ]
-        },
-        "result": {
-          "kind": "suspension",
-          "severity": "severe"
-        }
-      },
-      {
-        "priority": 610,
-        "match": {
-          "sourceField": "category",
-          "sourceValue": "notice-blocks",
-          "textPatterns": ["\\btrolle?y"]
-        },
-        "result": {
-          "kind": "delay",
-          "severity": "degraded"
-        }
-      },
-      {
-        "priority": 605,
-        "match": {
-          "sourceField": "category",
-          "sourceValue": "notice-blocks"
-        },
-        "result": {
-          "kind": "information",
-          "severity": "normal"
-        }
-      },
-      {
         "priority": 100,
         "match": {
           "effects": ["DETOUR"]

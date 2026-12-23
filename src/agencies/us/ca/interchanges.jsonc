@@ -38,7 +38,7 @@
     ],
     "badgeOffsets": {
       "alhambra-community-transit": {
-        "dx": 0,
+        "dx": 28,
         "dy": -28
       },
       "montebello-bus-lines": {
@@ -2831,6 +2831,78 @@
     ]
   },
   {
+    "id": "kanan-shuttle-ladot-canwoodst-a0855851dc8e",
+    "endpoints": [
+      {
+        "agencyId": "kanan-shuttle",
+        "stationName": "Canwood St",
+        "stationId": "canwood"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Kanan Rd & Canwood St (Eastbound)",
+        "feedStopIds": [
+          "414174",
+          "485084",
+          "485096"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kanan-shuttle-ladot-canwoodst-ea5f701069c5",
+    "endpoints": [
+      {
+        "agencyId": "kanan-shuttle",
+        "stationName": "Canwood St",
+        "stationId": "canwood"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Kanan Rd & Canwood Rd.",
+        "feedStopIds": [
+          "423996"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kanan-shuttle-ladot-roadsidedrkananrd",
+    "endpoints": [
+      {
+        "agencyId": "kanan-shuttle",
+        "stationName": "Roadside Dr & Kanan Rd",
+        "stationId": "roadside"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Kanan Park & Ride (Eastbound)",
+        "feedStopIds": [
+          "485243",
+          "485279"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kanan-shuttle-ladot-thousandoaksblvd",
+    "endpoints": [
+      {
+        "agencyId": "kanan-shuttle",
+        "stationName": "Thousand Oaks Blvd",
+        "stationId": "thousand-oaks-blvd"
+      },
+      {
+        "agencyId": "ladot",
+        "stationName": "Thousand Oaks Blvd & Kanan Rd (Eastbound)",
+        "feedStopIds": [
+          "422343",
+          "422344"
+        ]
+      }
+    ]
+  },
+  {
     "id": "ladot-montebello-bus-lines-artsdistrict",
     "endpoints": [
       {
@@ -3410,6 +3482,40 @@
         "agencyId": "west-hollywood-cityline",
         "stationName": "San Vicente/Beverly",
         "stationId": "san-vicente-beverly"
+      }
+    ]
+  },
+  {
+    "id": "manteca-transit-stanislaus-regional-transit-lathropace",
+    "endpoints": [
+      {
+        "agencyId": "manteca-transit",
+        "stationName": "Lathrop ACE",
+        "stationId": "lathrop-ace"
+      },
+      {
+        "agencyId": "stanislaus-regional-transit",
+        "stationName": "ACE Lathrop Station",
+        "feedStopIds": [
+          "803"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "manteca-transit-stanislaus-regional-transit-transitcenter",
+    "endpoints": [
+      {
+        "agencyId": "manteca-transit",
+        "stationName": "Transit Center",
+        "stationId": "transit-center"
+      },
+      {
+        "agencyId": "stanislaus-regional-transit",
+        "stationName": "Manteca Transit Center",
+        "feedStopIds": [
+          "905"
+        ]
       }
     ]
   },
