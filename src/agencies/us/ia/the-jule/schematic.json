@@ -1,0 +1,718 @@
+{
+  "viewBoxWidth": 1600,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "X",
+      "name": "Express",
+      "color": "#000000",
+      "points": [
+        {
+          "x": 1300,
+          "y": 600
+        },
+        {
+          "x": 1220,
+          "y": 520
+        },
+        {
+          "x": 380,
+          "y": 520
+        },
+        {
+          "x": 300,
+          "y": 600
+        },
+        {
+          "x": 380,
+          "y": 520
+        },
+        {
+          "x": 1220,
+          "y": 520
+        },
+        {
+          "x": 1300,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "PNK",
+      "name": "Pink",
+      "color": "#FF33CC",
+      "points": [
+        {
+          "x": 1300,
+          "y": 600
+        },
+        {
+          "x": 1300,
+          "y": 440
+        },
+        {
+          "x": 1440,
+          "y": 300
+        },
+        {
+          "x": 1440,
+          "y": 720
+        },
+        {
+          "x": 1420,
+          "y": 720
+        },
+        {
+          "x": 1300,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "GRN",
+      "name": "Green",
+      "color": "#98E600",
+      "points": [
+        {
+          "x": 1300,
+          "y": 600
+        },
+        {
+          "x": 1100,
+          "y": 400
+        },
+        {
+          "x": 1100,
+          "y": 220
+        },
+        {
+          "x": 1220,
+          "y": 220
+        },
+        {
+          "x": 1220,
+          "y": 520
+        },
+        {
+          "x": 1300,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "ORG",
+      "name": "Orange",
+      "color": "#E69800",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 360
+        },
+        {
+          "x": 1060,
+          "y": 360
+        },
+        {
+          "x": 1300,
+          "y": 600
+        },
+        {
+          "x": 1060,
+          "y": 360
+        },
+        {
+          "x": 800,
+          "y": 360
+        },
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 900
+        },
+        {
+          "x": 800,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "BLE",
+      "name": "Blue",
+      "color": "#005CE6",
+      "points": [
+        {
+          "x": 1300,
+          "y": 600
+        },
+        {
+          "x": 1180,
+          "y": 720
+        },
+        {
+          "x": 920,
+          "y": 720
+        },
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 1300,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "GRY",
+      "name": "Grey",
+      "color": "#4E4E4E",
+      "points": [
+        {
+          "x": 800,
+          "y": 600
+        },
+        {
+          "x": 620,
+          "y": 420
+        },
+        {
+          "x": 420,
+          "y": 420
+        },
+        {
+          "x": 300,
+          "y": 540
+        },
+        {
+          "x": 300,
+          "y": 600
+        },
+        {
+          "x": 420,
+          "y": 720
+        },
+        {
+          "x": 680,
+          "y": 720
+        },
+        {
+          "x": 800,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "BRN",
+      "name": "Brown",
+      "color": "#6B5432",
+      "points": [
+        {
+          "x": 300,
+          "y": 600
+        },
+        {
+          "x": 180,
+          "y": 480
+        },
+        {
+          "x": 180,
+          "y": 300
+        },
+        {
+          "x": 120,
+          "y": 300
+        },
+        {
+          "x": 120,
+          "y": 600
+        },
+        {
+          "x": 300,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "PPL",
+      "name": "Purple",
+      "color": "#DF73FF",
+      "points": [
+        {
+          "x": 300,
+          "y": 600
+        },
+        {
+          "x": 180,
+          "y": 720
+        },
+        {
+          "x": 180,
+          "y": 960
+        },
+        {
+          "x": 300,
+          "y": 960
+        },
+        {
+          "x": 300,
+          "y": 600
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "intermodal",
+      "name": "Intermodal Transfer",
+      "x": 1300,
+      "y": 600,
+      "lines": ["X", "PNK", "GRN", "ORG", "BLE"],
+      "label": {
+        "x": 1228,
+        "y": 646,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "jfk-circle",
+      "name": "JFK Circle Transfer",
+      "x": 300,
+      "y": 600,
+      "lines": ["X", "GRY", "BRN", "PPL"],
+      "label": {
+        "x": 336,
+        "y": 606,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "midtown",
+      "name": "Midtown Transfer",
+      "x": 800,
+      "y": 600,
+      "lines": ["ORG", "BLE", "GRY"],
+      "label": {
+        "x": 830,
+        "y": 576,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "asbury-hy-vee",
+      "name": "Asbury Hy-Vee",
+      "x": 180,
+      "y": 360,
+      "lines": ["BRN"],
+      "label": {
+        "x": 206,
+        "y": 366,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kennedy-mall",
+      "name": "Kennedy Mall",
+      "x": 180,
+      "y": 780,
+      "lines": ["PPL"],
+      "label": {
+        "x": 206,
+        "y": 786,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 180,
+      "y": 960,
+      "lines": ["PPL"],
+      "label": {
+        "x": 180,
+        "y": 998,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "chaney-asbury",
+      "name": "Chaney & Asbury",
+      "x": 520,
+      "y": 420,
+      "lines": ["GRY"],
+      "label": {
+        "x": 520,
+        "y": 388,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "university-of-dubuque",
+      "name": "University of Dubuque",
+      "x": 560,
+      "y": 720,
+      "lines": ["GRY"],
+      "label": {
+        "x": 560,
+        "y": 756,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "clarke-university",
+      "name": "Clarke University",
+      "x": 920,
+      "y": 360,
+      "lines": ["ORG"],
+      "label": {
+        "x": 920,
+        "y": 328,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "plaza-20",
+      "name": "Plaza 20",
+      "x": 800,
+      "y": 880,
+      "lines": ["ORG"],
+      "label": {
+        "x": 826,
+        "y": 886,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mercy",
+      "name": "Mercy Hospital",
+      "x": 1040,
+      "y": 720,
+      "lines": ["BLE"],
+      "label": {
+        "x": 1040,
+        "y": 756,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "central-kaufmann",
+      "name": "Central & Kaufmann",
+      "x": 1100,
+      "y": 300,
+      "lines": ["GRN"],
+      "label": {
+        "x": 1074,
+        "y": 306,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "rhomberg-fengler",
+      "name": "Rhomberg & Fengler",
+      "x": 1440,
+      "y": 300,
+      "lines": ["PNK"],
+      "label": {
+        "x": 1440,
+        "y": 268,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "q-casino",
+      "name": "Q Casino",
+      "x": 1440,
+      "y": 640,
+      "lines": ["PNK"],
+      "label": {
+        "x": 1414,
+        "y": 646,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "X": ["intermodal", "jfk-circle"],
+    "PNK": ["intermodal", "rhomberg-fengler", "q-casino"],
+    "GRN": ["intermodal", "central-kaufmann"],
+    "ORG": ["midtown", "clarke-university", "intermodal", "plaza-20"],
+    "BLE": ["intermodal", "mercy", "midtown"],
+    "GRY": ["midtown", "chaney-asbury", "jfk-circle", "university-of-dubuque"],
+    "BRN": ["jfk-circle", "asbury-hy-vee"],
+    "PPL": ["jfk-circle", "kennedy-mall", "walmart"]
+  },
+  "badges": [
+    {
+      "line": "X",
+      "num": "X",
+      "x": 620,
+      "y": 490,
+      "color": "#000000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "PNK",
+      "num": "PNK",
+      "x": 1482,
+      "y": 480,
+      "color": "#FF33CC",
+      "textColor": "#000000"
+    },
+    {
+      "line": "GRN",
+      "num": "GRN",
+      "x": 1254,
+      "y": 300,
+      "color": "#98E600",
+      "textColor": "#000000"
+    },
+    {
+      "line": "ORG",
+      "num": "ORG",
+      "x": 1000,
+      "y": 328,
+      "color": "#E69800",
+      "textColor": "#000000"
+    },
+    {
+      "line": "BLE",
+      "num": "BLE",
+      "x": 1150,
+      "y": 754,
+      "color": "#005CE6",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "GRY",
+      "num": "GRY",
+      "x": 398,
+      "y": 386,
+      "color": "#4E4E4E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "BRN",
+      "num": "BRN",
+      "x": 86,
+      "y": 450,
+      "color": "#6B5432",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "PPL",
+      "num": "PPL",
+      "x": 146,
+      "y": 880,
+      "color": "#DF73FF",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1600,
+      "minY": 0,
+      "maxY": 1100
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -90.722622,
+    "refLonEast": -90.661429,
+    "refXWest": 300,
+    "refXEast": 1300,
+    "refLatNorth": 42.516,
+    "refLatSouth": 42.488,
+    "refYNorth": 300,
+    "refYSouth": 960
+  },
+  "stationIndex": [
+    {
+      "id": "5008",
+      "schematicId": "asbury-hy-vee",
+      "name": "Asbury Hy-Vee",
+      "lat": 42.517148,
+      "lon": -90.743965,
+      "lines": ["BRN"],
+      "platformIds": ["5008"],
+      "departureRouteIds": ["BRN", "S.BRN"]
+    },
+    {
+      "id": "2068",
+      "schematicId": "central-kaufmann",
+      "name": "Central & Kaufmann",
+      "lat": 42.512898,
+      "lon": -90.671008,
+      "lines": ["GRN"],
+      "platformIds": ["2068"],
+      "departureRouteIds": ["AME", "GRN", "PMC", "PPL.L", "S.GRN"]
+    },
+    {
+      "id": "4035",
+      "schematicId": "chaney-asbury",
+      "name": "Chaney & Asbury",
+      "lat": 42.508137,
+      "lon": -90.707421,
+      "lines": ["GRY"],
+      "platformIds": ["4035"],
+      "departureRouteIds": ["GRY", "S.O-G"]
+    },
+    {
+      "id": "3016",
+      "schematicId": "clarke-university",
+      "name": "Clarke University",
+      "lat": 42.509759,
+      "lon": -90.691255,
+      "lines": ["ORG"],
+      "platformIds": ["3016"],
+      "departureRouteIds": ["ORG"]
+    },
+    {
+      "id": "9999",
+      "schematicId": "intermodal",
+      "name": "Intermodal Transfer",
+      "lat": 42.504367,
+      "lon": -90.661429,
+      "lines": ["BLE", "GRN", "ORG", "PNK", "X"],
+      "platformIds": ["9999"],
+      "departureRouteIds": [
+        "AME",
+        "BLE",
+        "BRN.L",
+        "GRN",
+        "ORG",
+        "PMC",
+        "PNK",
+        "S.GRN",
+        "S.O-G",
+        "S.P-B",
+        "X"
+      ]
+    },
+    {
+      "id": "5001",
+      "schematicId": "jfk-circle",
+      "name": "JFK Circle Transfer",
+      "lat": 42.506051,
+      "lon": -90.722622,
+      "lines": ["BRN", "GRY", "PPL", "X"],
+      "platformIds": ["5001"],
+      "departureRouteIds": [
+        "AMW",
+        "BRN",
+        "BRN.L",
+        "GRY",
+        "PMC",
+        "PPL",
+        "PPL.L",
+        "S.BRN",
+        "S.O-G",
+        "S.PPL",
+        "X"
+      ]
+    },
+    {
+      "id": "5026",
+      "schematicId": "kennedy-mall",
+      "name": "Kennedy Mall",
+      "lat": 42.495786,
+      "lon": -90.723771,
+      "lines": ["PPL"],
+      "platformIds": ["5026"],
+      "departureRouteIds": ["PPL", "S.PPL"]
+    },
+    {
+      "id": "3048",
+      "schematicId": "mercy",
+      "name": "Mercy Hospital",
+      "lat": 42.492807,
+      "lon": -90.674385,
+      "lines": ["BLE"],
+      "platformIds": ["3048"],
+      "departureRouteIds": ["BLE", "S.P-B"]
+    },
+    {
+      "id": "4001",
+      "schematicId": "midtown",
+      "name": "Midtown Transfer",
+      "lat": 42.499126,
+      "lon": -90.688138,
+      "lines": ["BLE", "GRY", "ORG"],
+      "platformIds": ["4001"],
+      "departureRouteIds": ["AME", "AMW", "BLE", "GRY", "ORG", "S.O-G", "S.P-B"]
+    },
+    {
+      "id": "4004",
+      "schematicId": "plaza-20",
+      "name": "Plaza 20",
+      "lat": 42.489942,
+      "lon": -90.701798,
+      "lines": ["ORG"],
+      "platformIds": ["4004"],
+      "departureRouteIds": ["ORG"]
+    },
+    {
+      "id": "2072",
+      "schematicId": "q-casino",
+      "name": "Q Casino",
+      "lat": 42.517248,
+      "lon": -90.644738,
+      "lines": ["PNK"],
+      "platformIds": ["2072"],
+      "departureRouteIds": ["PNK", "S.P-B"]
+    },
+    {
+      "id": "2005",
+      "schematicId": "rhomberg-fengler",
+      "name": "Rhomberg & Fengler",
+      "lat": 42.520291,
+      "lon": -90.659507,
+      "lines": ["PNK"],
+      "platformIds": ["2005"],
+      "departureRouteIds": ["AME", "PNK", "PPL.L", "S.P-B"]
+    },
+    {
+      "id": "4029",
+      "schematicId": "university-of-dubuque",
+      "name": "University of Dubuque",
+      "lat": 42.498392,
+      "lon": -90.691792,
+      "lines": ["GRY"],
+      "platformIds": ["4029"],
+      "departureRouteIds": ["AMW", "BRN.L", "GRY", "S.O-G"]
+    },
+    {
+      "id": "5022",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 42.487969,
+      "lon": -90.735765,
+      "lines": ["PPL"],
+      "platformIds": ["5022"],
+      "departureRouteIds": ["PPL", "S.PPL"]
+    }
+  ],
+  "stationAliases": {
+    "code:9999": "intermodal",
+    "code:5001": "jfk-circle",
+    "code:4001": "midtown",
+    "code:5008": "asbury-hy-vee",
+    "code:5026": "kennedy-mall",
+    "code:5022": "walmart",
+    "code:4035": "chaney-asbury",
+    "code:4029": "university-of-dubuque",
+    "code:3016": "clarke-university",
+    "code:4004": "plaza-20",
+    "code:3048": "mercy",
+    "code:2068": "central-kaufmann",
+    "code:2005": "rhomberg-fengler",
+    "code:2072": "q-casino"
+  }
+}

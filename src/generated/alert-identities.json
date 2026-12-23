@@ -4215,6 +4215,14 @@
         "bytes": 10031
       }
     },
+    "the-jule": {
+      "sourceHash": "f63d00f7173b7a89cc3c9458382f232239ff38dfcb40b81e5b4daf8a34f5b2f1",
+      "generation": "382fb8290bf975eeb65bc10ef43f739ca3b0f45f13d17ee2ce3ccb642582948d",
+      "scope": {
+        "hash": "d225420c96fae3790ded33695e3cc4f4e1241e88e3cb82bb2912952be66569c0",
+        "bytes": 4701
+      }
+    },
     "the-rapid": {
       "sourceHash": "f631fb8e54640bd61674b8fb262759f3004cd23388f50d04aaf69f3cde17c577",
       "generation": "98ef4f35d32de9e292786f77fd84d8b7900a3f4b32747a43418628b02dd1f5db",
