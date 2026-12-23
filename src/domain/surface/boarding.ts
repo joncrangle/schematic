@@ -87,6 +87,7 @@ export function isTerminatingPrediction(
   prediction: ArrivalPrediction,
   terminal: TripTerminal | undefined,
 ): boolean {
+  if (prediction.isOnwardTripUnknown) return false;
   if (prediction.isTerminalCall !== undefined) return prediction.isTerminalCall;
   if (prediction.departureConfirmed === true) return false;
   if (!terminal || terminal.stopId !== prediction.stopId) return false;
