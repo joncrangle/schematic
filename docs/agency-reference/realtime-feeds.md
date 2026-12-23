@@ -500,6 +500,15 @@ static trip on the same route and stop position.
   card stop set, and nearby and saved reads all ask for every seeded stop, so
   riders share reads within a poll. Passio publishes no rate limit, and a burst
   of reads has returned HTML, so never fan out one request per stop.
+- **`stopsPerRequest`** splits a slow tenant's board into small requests. Some
+  tenants answer in time that grows with the stops holding live rows: on
+  2026-12-22 Island Transit took 4 to 5 seconds for its 21 card stops, about 1
+  second for one station's stops, and more than the 8-second read limit for 200
+  seeded stops. A station's stops stay in one request, so a card needs one small
+  read. Up to three requests run at once, and a refusal stops the ones not yet
+  sent. A read that would need more than eight requests takes larger ones
+  instead. Leave it out for tenants that answer 200 stops quickly, because it
+  raises the request count.
 
 The sole-feed `passio` kind remains for tenants without GTFS: it maps patterns by
 hand and also reads vehicles from Passio.

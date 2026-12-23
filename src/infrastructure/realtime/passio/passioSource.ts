@@ -14,6 +14,10 @@ type Feed = Extract<RealtimeFeedConfig, { kind: "passio" }>;
 type BoardFeed = Extract<RealtimeFeedConfig, { kind: "passio_boards" }>;
 /** One request answers many stops; keeping them together spares the publisher a burst. */
 const BOARD_STOPS_PER_REQUEST = 200;
+/** A feed that splits its board still keeps one read to this many plain requests. */
+const SPLIT_BOARD_MAX_REQUESTS = 8;
+/** How many of those requests one read keeps in flight. */
+const SPLIT_BOARD_CONCURRENCY = 3;
 const identity = Schema.Union([Schema.String, Schema.Number]);
 const etaRowSchema = Schema.Struct({
   busId: Schema.Number,
@@ -108,23 +112,58 @@ interface BoardCall {
   readonly position: number;
   readonly time: number;
 }
+/** Fills requests in order, keeping each group's stops in one request where they fit. */
+function packStops(groups: readonly (readonly string[])[], size: number): string[][] {
+  const chunks: string[][] = [];
+  const seen = new Set<string>();
+  for (const group of groups) {
+    const stops = [...new Set(group)].filter((stopId) => !seen.has(stopId));
+    for (const stopId of stops) seen.add(stopId);
+    for (let start = 0; start < stops.length; start += size) {
+      const part = stops.slice(start, start + size);
+      const last = chunks.at(-1);
+      if (last && last.length + part.length <= size) last.push(...part);
+      else chunks.push(part);
+    }
+  }
+  return chunks;
+}
 /**
  * Departures as the operator's boards print them: a row with a time counts, whatever notice it
  * carries, and routes join the static feed by the board's route group.
  */
 export async function fetchPassioBoardArrivals(
   feed: BoardFeed,
-  options: VendorOptions & RealtimeFetchOptions & { readonly requestStopIds?: ReadonlySet<string> },
+  options: VendorOptions &
+    RealtimeFetchOptions & {
+      readonly requestStopIds?: ReadonlySet<string>;
+      /** Each card's stops, which a split board keeps together so a card needs one request. */
+      readonly stationStopIds?: readonly (readonly string[])[];
+    },
 ): Promise<{ arrivals: ArrivalPrediction[]; partial: boolean }> {
   const wanted = options.stopIds ?? new Set<string>();
   const asked = [...new Set([...(options.requestStopIds ?? []), ...wanted])].sort();
+  const holdsWanted = (stops: readonly string[]) => stops.some((stopId) => wanted.has(stopId));
   // Chunks are cut from the whole request set so their URLs match across callers.
-  const chunks = Array.from(
-    { length: Math.ceil(asked.length / BOARD_STOPS_PER_REQUEST) },
-    (_, index) =>
-      asked.slice(index * BOARD_STOPS_PER_REQUEST, (index + 1) * BOARD_STOPS_PER_REQUEST),
-  );
-  const holdingWanted = chunks.filter((stops) => stops.some((stopId) => wanted.has(stopId)));
+  const cut = (size: number) =>
+    packStops(
+      [
+        ...(feed.stopsPerRequest ? (options.stationStopIds ?? []) : []),
+        ...asked.map((stopId) => [stopId]),
+      ],
+      size,
+    );
+  let size = feed.stopsPerRequest ?? BOARD_STOPS_PER_REQUEST;
+  let chunks = cut(size);
+  // A read of many scattered stops takes larger chunks instead of a burst of small ones.
+  while (
+    size < BOARD_STOPS_PER_REQUEST &&
+    chunks.filter(holdsWanted).length > SPLIT_BOARD_MAX_REQUESTS
+  ) {
+    size = Math.min(size * 2, BOARD_STOPS_PER_REQUEST);
+    chunks = cut(size);
+  }
+  const holdingWanted = chunks.filter(holdsWanted);
   const read = (stops: string[], firstCalls: boolean) => ({ stops, firstCalls });
   // A stack shows only beside its neighbour's row, which can sit in a chunk no card asked for.
   // Those chunks come last, so a refusal there cannot cost the cards their own board.
@@ -132,22 +171,28 @@ export async function fetchPassioBoardArrivals(
     feed.collapseStackedCalls && holdingWanted.length > 0
       ? chunks.filter((stops) => !holdingWanted.includes(stops))
       : [];
-  const reads = [
-    ...holdingWanted.map((stops) => read(stops, false)),
-    ...(feed.readFirstCalls ? holdingWanted.map((stops) => read(stops, true)) : []),
-    ...neighbours.map((stops) => read(stops, false)),
+  const phases = [
+    holdingWanted.map((stops) => read(stops, false)),
+    feed.readFirstCalls ? holdingWanted.map((stops) => read(stops, true)) : [],
+    neighbours.map((stops) => read(stops, false)),
   ];
+  const reads = phases.flat();
   const selected = reads.slice(0, Math.max(0, Math.floor(options.maxSubrequests ?? 40)));
   const interval = (feed.pollIntervalSeconds ?? 30) * 1000;
   const clock = options.now ?? Date.now;
-  const calls: BoardCall[] = [];
+  const callsByRead = new Map<(typeof reads)[number], BoardCall[]>();
   let reached = 0,
     boardsRead = 0,
     incomplete = selected.length < reads.length,
     cause: unknown;
-  for (const { stops, firstCalls } of selected) {
+  const refused = () => {
     const refusedAt = refusedBoards.get(feed);
-    if (refusedAt !== undefined && clock() >= refusedAt && clock() - refusedAt < interval) break;
+    return refusedAt !== undefined && clock() >= refusedAt && clock() - refusedAt < interval;
+  };
+  const readBoard = async (selectedRead: (typeof reads)[number]) => {
+    const { stops, firstCalls } = selectedRead;
+    const calls: BoardCall[] = [];
+    callsByRead.set(selectedRead, calls);
     let document: Readonly<Record<string, unknown>>;
     try {
       const url = new URL(feed.url);
@@ -165,7 +210,7 @@ export async function fetchPassioBoardArrivals(
     } catch (error) {
       cause = error;
       refusedBoards.set(feed, clock());
-      continue;
+      return;
     }
     const now = clock();
     const requested = new Set(stops);
@@ -224,7 +269,18 @@ export async function fetchPassioBoardArrivals(
       reached++;
       if (!firstCalls) boardsRead++;
     }
+  };
+  const concurrency = feed.stopsPerRequest ? SPLIT_BOARD_CONCURRENCY : 1;
+  for (const phase of phases) {
+    const queue = phase.filter((candidate) => selected.includes(candidate));
+    // A refusal stops every read not yet sent.
+    const work = async () => {
+      while (queue.length > 0 && !refused()) await readBoard(queue.shift()!);
+    };
+    await Promise.all(Array.from({ length: Math.min(concurrency, queue.length) }, work));
   }
+  // Reads can finish in any order; the rows keep the order they were asked in.
+  const calls = selected.flatMap((selectedRead) => callsByRead.get(selectedRead) ?? []);
   if (holdingWanted.length > 0 && boardsRead === 0)
     throw new Error("Passio departure boards unavailable", { cause });
   // The two reads can sign one call with different trip ids, so the first-call read replaces it.

@@ -1221,6 +1221,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                     ? fetchPassioBoardArrivals(passioBoards, {
                         ...arrivalOptions,
                         stopIds: new Set(cardStopIds(station)),
+                        stationStopIds: opts.stations.map(cardStopIds),
                         // Every card asks for the same stops, so they share one upstream read.
                         requestStopIds: new Set([
                           ...opts.stations.flatMap(cardStopIds),
