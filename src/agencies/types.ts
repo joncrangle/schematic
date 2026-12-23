@@ -1346,7 +1346,10 @@ export const StationDeparturesResponseMappingSchema = Schema.Struct({
   routeAliases: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
   directionAliases: Schema.optional(Schema.Record(NonBlankStringSchema, Schema.Literals([0, 1]))),
   timeFormat: Schema.optional(Schema.Literals(["countdown-seconds", "local-time", "clock-12h"])),
-  /** The calendar day of a `clock-12h` time, as `yyyy-MM-dd` with or without a midnight clock. */
+  /**
+   * The calendar day of a `clock-12h` time, as `yyyy-MM-dd` with or without a midnight clock.
+   * Without it the clock is placed near the time of the read, like `local-time`.
+   */
   dateField: Schema.optional(NonBlankStringSchema),
   updatedAtField: Schema.optional(NonBlankStringSchema),
   maxAgeSeconds: Schema.optional(PositiveFiniteNumberSchema),
@@ -1481,7 +1484,7 @@ const stationDeparturesFeedSchema = Schema.Struct({
     if (feed.pageToken && !feed.responseMapping)
       return { path: ["pageToken"], issue: "requires responseMapping" };
     const { timeFormat, timeZone, dateField } = feed.responseMapping ?? {};
-    if ((timeFormat === "clock-12h") !== (dateField !== undefined))
+    if (dateField !== undefined && timeFormat !== "clock-12h")
       return { path: ["responseMapping", "dateField"], issue: "is for clock-12h times only" };
     if (timeFormat === "clock-12h" && !timeZone)
       return { path: ["responseMapping", "timeZone"], issue: "is required by clock-12h times" };

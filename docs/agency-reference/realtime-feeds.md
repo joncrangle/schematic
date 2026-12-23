@@ -527,27 +527,7 @@ read each call first, then the route; direction also falls back to the document.
 `directionPattern` extracts a 0/1 direction from its first capture group when a
 vendor encodes it inside a variant ID. Boolean cancellation fields accept both
 JSON booleans and the strings `"true"` / `"false"`. `realtimePresenceField` requires
-a live marker such as an assigned bus ID; calls without it are excluded. An empty string counts as absent. Where the board is the only departure source, that
-hides timetable calls: name the marker in `realtimeMarkerField` instead, which keeps every call
-and marks only those holding it as live. Where a board fills the marker for untracked calls too,
-`untrackedPattern` matches those values, and station cards show their times dashed as scheduled.
-A marker that is `true` or `false` is matched as that word. A trip listed live at one kerb and
-untracked at another shows once, live: by its ID, or where the board names no trip, by pairing the
-closest calls of one route, direction and destination. A call with no `timeField` takes its
-`scheduledTimeField` time and is never live. `cancelledField` also drops the words `canceled`,
-`cancelled` and `skipped`.
-
-Where one request can name several stops, declare `stopBatch`. `{stopId}` then takes up to
-`maxStops` comma-separated IDs, so a hub costs one request. The answer must be one flat list:
-set `departuresField: "$"`, name each row's stop in `stopField`, and point `answeredPath` and
-`answeredField` at the publisher's list of the stops it answered for. A stop missing from that
-list counts as unread: its last board stays up as stale. An answer with no list at all is a
-refusal, which one unknown stop can cause. Core splits the request to find that stop, shows the
-rest, and leaves it out for an hour. The station stays stale meanwhile, so reseed or exclude
-stops the publisher doesn't know. Put `{stopId}` in the path; the edge cache only recognizes path
-placeholders.
-
-`timeFormat` accepts `epoch-seconds` and `epoch-milliseconds`.
+a live marker such as an assigned bus ID; calls without it are excluded. An empty string counts as absent.
 
 GET mappings also serve surface departures through requested stop allowlists.
 They never sweep an entire route or network. `requestsPerMinute` limits actual
@@ -1239,6 +1219,8 @@ booleans. A route-level `terminalField` excludes arrival-only boards.
 
 `responseMapping.timeFormat: "clock-12h"` reads times such as "1:05 pm" in `timeZone` on the
 calendar day in `dateField`, given as `yyyy-MM-dd` with or without a midnight clock.
+A board that publishes no date leaves `dateField` out; the clock is then placed like
+`local-time`, so use it only for a current departure board.
 
 Some WordPress boards answer only with a token that their public page asks for first, without
 signing in. Declare it in `pageToken` as `{ url, field, headerName }`, where `url` is a JSON
