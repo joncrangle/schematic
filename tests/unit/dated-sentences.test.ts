@@ -1303,6 +1303,13 @@ describe("a closure in a season's schedule of days", () => {
     });
   });
 
+  it("reads a closed day between the evening service stops and the day it is back", () => {
+    const text =
+      "Please be advised: Due to the holidays, service will be significantly adjusted. We will be stopping service at 6 PM on Thursday December 24th, there will be no services running on Friday December 25th and we will resume service on Saturday at 1:00 AM. The LAST HARBOR is leaving 3:42 PM and will DEPART from HARBOR at 4:30 PM.";
+    expect(read(text)).toMatchObject({ days: [CHRISTMAS], isEveryDayRead: true });
+    expect(read(`${text} Route 1 still runs.`).isEveryDayRead).toBe(false);
+  });
+
   it.each([
     `Dec. 24 service ends early. ${LAST_BUSES.replace("2:30 PM.", "2:30 PM both days.")} No service Dec. 25.`,
     `Dec. 24 service ends early. ${LAST_BUSES} Route 1 still runs. No service Dec. 25.`,
