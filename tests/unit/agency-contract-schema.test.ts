@@ -301,6 +301,14 @@ describe("agency contract schemas", () => {
     { option: "route labels it cannot map", change: { routeNames: undefined } },
     { option: "an unknown time zone", change: { timeZone: "Coast/Elm" } },
     { option: "a compound selector", change: { noticeBlocks: { block: "div .card" } } },
+    {
+      option: "titles it cannot map to routes",
+      change: { noticeBlocks: { block: ".list", titleRoutes: true }, routeNames: undefined },
+    },
+    {
+      option: "a list split at an unsupported heading",
+      change: { noticeBlocks: { block: ".list", sections: { heading: "p" } } },
+    },
     { option: "selectors for another parser", change: { parser: "heading-service-notices" } },
   ])("rejects a notice block source declaring $option", ({ change }) => {
     expect(() =>
