@@ -1,0 +1,967 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 920,
+  "lines": [
+    {
+      "id": "Rt1",
+      "name": "Route 1",
+      "color": "#336699",
+      "points": [
+        {
+          "x": 680,
+          "y": 440
+        },
+        {
+          "x": 680,
+          "y": 660
+        },
+        {
+          "x": 760,
+          "y": 740
+        },
+        {
+          "x": 960,
+          "y": 740
+        },
+        {
+          "x": 960,
+          "y": 760
+        },
+        {
+          "x": 900,
+          "y": 820
+        },
+        {
+          "x": 720,
+          "y": 820
+        },
+        {
+          "x": 680,
+          "y": 780
+        },
+        {
+          "x": 680,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "Rt2",
+      "name": "Route 2",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 680,
+          "y": 440
+        },
+        {
+          "x": 440,
+          "y": 440
+        },
+        {
+          "x": 360,
+          "y": 360
+        },
+        {
+          "x": 240,
+          "y": 360
+        },
+        {
+          "x": 160,
+          "y": 440
+        },
+        {
+          "x": 160,
+          "y": 520
+        },
+        {
+          "x": 200,
+          "y": 560
+        },
+        {
+          "x": 280,
+          "y": 560
+        },
+        {
+          "x": 360,
+          "y": 480
+        },
+        {
+          "x": 400,
+          "y": 480
+        },
+        {
+          "x": 440,
+          "y": 440
+        },
+        {
+          "x": 680,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "Rt3",
+      "name": "Route 3",
+      "color": "#339933",
+      "points": [
+        {
+          "x": 680,
+          "y": 440
+        },
+        {
+          "x": 520,
+          "y": 600
+        },
+        {
+          "x": 520,
+          "y": 680
+        },
+        {
+          "x": 440,
+          "y": 760
+        },
+        {
+          "x": 440,
+          "y": 840
+        },
+        {
+          "x": 400,
+          "y": 800
+        },
+        {
+          "x": 400,
+          "y": 480
+        },
+        {
+          "x": 440,
+          "y": 440
+        },
+        {
+          "x": 680,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "Rt4",
+      "name": "Route 4",
+      "color": "#993399",
+      "points": [
+        {
+          "x": 680,
+          "y": 440
+        },
+        {
+          "x": 760,
+          "y": 360
+        },
+        {
+          "x": 760,
+          "y": 320
+        },
+        {
+          "x": 720,
+          "y": 280
+        },
+        {
+          "x": 720,
+          "y": 200
+        },
+        {
+          "x": 760,
+          "y": 160
+        },
+        {
+          "x": 960,
+          "y": 160
+        },
+        {
+          "x": 960,
+          "y": 100
+        },
+        {
+          "x": 920,
+          "y": 60
+        },
+        {
+          "x": 540,
+          "y": 60
+        },
+        {
+          "x": 500,
+          "y": 100
+        },
+        {
+          "x": 500,
+          "y": 200
+        },
+        {
+          "x": 620,
+          "y": 320
+        },
+        {
+          "x": 620,
+          "y": 380
+        },
+        {
+          "x": 680,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "Rt5",
+      "name": "Route 5",
+      "color": "#A49901",
+      "points": [
+        {
+          "x": 680,
+          "y": 440
+        },
+        {
+          "x": 680,
+          "y": 540
+        },
+        {
+          "x": 960,
+          "y": 540
+        },
+        {
+          "x": 960,
+          "y": 660
+        },
+        {
+          "x": 880,
+          "y": 740
+        },
+        {
+          "x": 1080,
+          "y": 540
+        },
+        {
+          "x": 1260,
+          "y": 540
+        },
+        {
+          "x": 680,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "Rt6",
+      "name": "Route 6",
+      "color": "#FF9543",
+      "points": [
+        {
+          "x": 680,
+          "y": 440
+        },
+        {
+          "x": 440,
+          "y": 440
+        },
+        {
+          "x": 400,
+          "y": 480
+        },
+        {
+          "x": 360,
+          "y": 480
+        },
+        {
+          "x": 280,
+          "y": 560
+        },
+        {
+          "x": 280,
+          "y": 680
+        },
+        {
+          "x": 360,
+          "y": 760
+        },
+        {
+          "x": 440,
+          "y": 760
+        },
+        {
+          "x": 440,
+          "y": 840
+        },
+        {
+          "x": 440,
+          "y": 760
+        },
+        {
+          "x": 520,
+          "y": 680
+        },
+        {
+          "x": 520,
+          "y": 600
+        },
+        {
+          "x": 680,
+          "y": 440
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "butterfield",
+      "name": "Butterfield Transit Center",
+      "x": 680,
+      "y": 440,
+      "lines": ["Rt1", "Rt2", "Rt3", "Rt4", "Rt5", "Rt6"],
+      "label": {
+        "x": 708,
+        "y": 446,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sheppard-library",
+      "name": "Sheppard Memorial Library",
+      "x": 680,
+      "y": 540,
+      "lines": ["Rt1", "Rt5"],
+      "label": {
+        "x": 708,
+        "y": 518,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "evans-target",
+      "name": "Evans St at Target",
+      "x": 680,
+      "y": 700,
+      "lines": ["Rt1"],
+      "label": {
+        "x": 652,
+        "y": 700,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "greenville-mall",
+      "name": "Greenville Mall",
+      "x": 880,
+      "y": 740,
+      "lines": ["Rt1", "Rt5"],
+      "label": {
+        "x": 870,
+        "y": 782,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "charles-food-lion",
+      "name": "Charles Blvd Food Lion",
+      "x": 800,
+      "y": 820,
+      "lines": ["Rt1"],
+      "label": {
+        "x": 800,
+        "y": 862,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "contentnea",
+      "name": "W. 5th & Contentnea",
+      "x": 560,
+      "y": 440,
+      "lines": ["Rt2", "Rt3", "Rt6"],
+      "label": {
+        "x": 560,
+        "y": 410,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "va-clinic",
+      "name": "VA Clinic",
+      "x": 360,
+      "y": 360,
+      "lines": ["Rt2"],
+      "label": {
+        "x": 360,
+        "y": 330,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gateway-walmart",
+      "name": "Gateway Dr Walmart",
+      "x": 160,
+      "y": 440,
+      "lines": ["Rt2"],
+      "label": {
+        "x": 188,
+        "y": 430,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bethesda",
+      "name": "Bethesda & Bowman Gray",
+      "x": 280,
+      "y": 560,
+      "lines": ["Rt2", "Rt6"],
+      "label": {
+        "x": 252,
+        "y": 594,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ecu-health",
+      "name": "ECU Health Medical Center",
+      "x": 360,
+      "y": 480,
+      "lines": ["Rt2", "Rt6"],
+      "label": {
+        "x": 340,
+        "y": 458,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "memorial-moye",
+      "name": "Memorial & Moye",
+      "x": 400,
+      "y": 620,
+      "lines": ["Rt3"],
+      "label": {
+        "x": 380,
+        "y": 620,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hooker-arlington",
+      "name": "Hooker & Arlington",
+      "x": 520,
+      "y": 600,
+      "lines": ["Rt3", "Rt6"],
+      "label": {
+        "x": 548,
+        "y": 620,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hooker-walmart",
+      "name": "Hooker Rd Walmart",
+      "x": 520,
+      "y": 680,
+      "lines": ["Rt3", "Rt6"],
+      "label": {
+        "x": 548,
+        "y": 680,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mall-dr",
+      "name": "Mall Dr & Greenville Blvd",
+      "x": 440,
+      "y": 760,
+      "lines": ["Rt3", "Rt6"],
+      "label": {
+        "x": 468,
+        "y": 770,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pitt-cc",
+      "name": "Pitt Community College",
+      "x": 440,
+      "y": 840,
+      "lines": ["Rt3", "Rt6"],
+      "label": {
+        "x": 468,
+        "y": 850,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "university-towers",
+      "name": "University Towers",
+      "x": 760,
+      "y": 360,
+      "lines": ["Rt4"],
+      "label": {
+        "x": 788,
+        "y": 360,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "town-commons",
+      "name": "Town Commons",
+      "x": 720,
+      "y": 260,
+      "lines": ["Rt4"],
+      "label": {
+        "x": 748,
+        "y": 260,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "social-services",
+      "name": "Social Services",
+      "x": 960,
+      "y": 140,
+      "lines": ["Rt4"],
+      "label": {
+        "x": 988,
+        "y": 140,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ecvc",
+      "name": "Greene St at ECVC",
+      "x": 760,
+      "y": 60,
+      "lines": ["Rt4"],
+      "label": {
+        "x": 760,
+        "y": 102,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "easy-food-lion",
+      "name": "Easy St Food Lion",
+      "x": 560,
+      "y": 60,
+      "lines": ["Rt4"],
+      "label": {
+        "x": 560,
+        "y": 102,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "college-hill",
+      "name": "10th & College Hill",
+      "x": 820,
+      "y": 540,
+      "lines": ["Rt5"],
+      "label": {
+        "x": 820,
+        "y": 582,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eastgate",
+      "name": "Mosley Dr Food Lion",
+      "x": 1080,
+      "y": 540,
+      "lines": ["Rt5"],
+      "label": {
+        "x": 1080,
+        "y": 510,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart-hardee",
+      "name": "Walmart at Hardee Crossing",
+      "x": 1260,
+      "y": 540,
+      "lines": ["Rt5"],
+      "label": {
+        "x": 1260,
+        "y": 582,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "Rt1": [
+      "butterfield",
+      "sheppard-library",
+      "evans-target",
+      "greenville-mall",
+      "charles-food-lion"
+    ],
+    "Rt2": ["butterfield", "contentnea", "va-clinic", "gateway-walmart", "bethesda", "ecu-health"],
+    "Rt3": [
+      "butterfield",
+      "hooker-arlington",
+      "hooker-walmart",
+      "mall-dr",
+      "pitt-cc",
+      "memorial-moye",
+      "contentnea"
+    ],
+    "Rt4": [
+      "butterfield",
+      "university-towers",
+      "town-commons",
+      "social-services",
+      "ecvc",
+      "easy-food-lion"
+    ],
+    "Rt5": [
+      "butterfield",
+      "sheppard-library",
+      "college-hill",
+      "greenville-mall",
+      "eastgate",
+      "walmart-hardee"
+    ],
+    "Rt6": [
+      "butterfield",
+      "contentnea",
+      "ecu-health",
+      "bethesda",
+      "mall-dr",
+      "pitt-cc",
+      "hooker-walmart",
+      "hooker-arlington"
+    ]
+  },
+  "stationAliases": {
+    "id:71007": "butterfield",
+    "id:60006": "sheppard-library",
+    "id:31160": "evans-target",
+    "id:31065": "greenville-mall",
+    "id:31100": "charles-food-lion",
+    "id:32215": "contentnea",
+    "id:36010": "contentnea",
+    "id:32050": "va-clinic",
+    "id:32095": "gateway-walmart",
+    "id:36050": "bethesda",
+    "id:32815": "ecu-health",
+    "id:36035": "ecu-health",
+    "id:33201": "memorial-moye",
+    "id:33050": "hooker-arlington",
+    "id:36150": "hooker-arlington",
+    "id:33080": "hooker-walmart",
+    "id:36130": "hooker-walmart",
+    "id:36095": "mall-dr",
+    "id:33130": "pitt-cc",
+    "id:31235": "university-towers",
+    "id:32230": "town-commons",
+    "id:34055": "social-services",
+    "id:34075": "ecvc",
+    "id:34105": "easy-food-lion",
+    "id:35025": "college-hill",
+    "id:10055": "college-hill",
+    "id:35110": "eastgate",
+    "id:10020": "walmart-hardee"
+  },
+  "badges": [
+    {
+      "line": "Rt1",
+      "num": "1",
+      "x": 720,
+      "y": 780,
+      "color": "#336699",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Rt2",
+      "num": "2",
+      "x": 240,
+      "y": 360,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Rt3",
+      "num": "3",
+      "x": 400,
+      "y": 540,
+      "color": "#339933",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Rt4",
+      "num": "4",
+      "x": 860,
+      "y": 60,
+      "color": "#993399",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Rt5",
+      "num": "5",
+      "x": 1180,
+      "y": 540,
+      "color": "#A49901",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Rt6",
+      "num": "6",
+      "x": 280,
+      "y": 640,
+      "color": "#FF9543",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1400,
+      "minY": 0,
+      "maxY": 920
+    },
+    "minZoom": 0.5,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -77.4317,
+    "refLonEast": -77.3089,
+    "refXWest": 160,
+    "refXEast": 1260,
+    "refLatNorth": 35.6468,
+    "refLatSouth": 35.5497,
+    "refYNorth": 60,
+    "refYSouth": 840
+  },
+  "stationIndex": [
+    {
+      "id": "college-hill",
+      "schematicId": "college-hill",
+      "name": "10th & College Hill",
+      "lat": 35.60396194458008,
+      "lon": -77.36164093017578,
+      "lines": ["Rt5"],
+      "platformIds": ["10055", "35025"],
+      "departureRouteIds": ["Rt5"]
+    },
+    {
+      "id": "36050",
+      "schematicId": "bethesda",
+      "name": "Bethesda & Bowman Gray",
+      "lat": 35.60511016845703,
+      "lon": -77.41783142089844,
+      "lines": ["Rt2", "Rt6"],
+      "platformIds": ["36050"],
+      "departureRouteIds": ["Rt2", "Rt6"]
+    },
+    {
+      "id": "71007",
+      "schematicId": "butterfield",
+      "name": "Butterfield Transit Center",
+      "lat": 35.610469818115234,
+      "lon": -77.37712097167969,
+      "lines": ["Rt1", "Rt2", "Rt3", "Rt4", "Rt5", "Rt6"],
+      "platformIds": ["71007"],
+      "departureRouteIds": ["Rt1", "Rt2", "Rt3", "Rt4", "Rt5", "Rt6"]
+    },
+    {
+      "id": "31100",
+      "schematicId": "charles-food-lion",
+      "name": "Charles Blvd Food Lion",
+      "lat": 35.56958770751953,
+      "lon": -77.35203552246094,
+      "lines": ["Rt1"],
+      "platformIds": ["31100"],
+      "departureRouteIds": ["Rt1"]
+    },
+    {
+      "id": "34105",
+      "schematicId": "easy-food-lion",
+      "name": "Easy St Food Lion",
+      "lat": 35.651737213134766,
+      "lon": -77.36940002441406,
+      "lines": ["Rt4"],
+      "platformIds": ["34105"],
+      "departureRouteIds": ["Rt4"]
+    },
+    {
+      "id": "ecu-health",
+      "schematicId": "ecu-health",
+      "name": "ECU Health Medical Center",
+      "lat": 35.605323791503906,
+      "lon": -77.40463256835938,
+      "lines": ["Rt2", "Rt6"],
+      "platformIds": ["32815", "36035"],
+      "departureRouteIds": ["Rt2", "Rt6"]
+    },
+    {
+      "id": "31160",
+      "schematicId": "evans-target",
+      "name": "Evans St at Target",
+      "lat": 35.579898834228516,
+      "lon": -77.38121795654297,
+      "lines": ["Rt1"],
+      "platformIds": ["31160"],
+      "departureRouteIds": ["Rt1"]
+    },
+    {
+      "id": "32095",
+      "schematicId": "gateway-walmart",
+      "name": "Gateway Dr Walmart",
+      "lat": 35.606170654296875,
+      "lon": -77.43168640136719,
+      "lines": ["Rt2"],
+      "platformIds": ["32095"],
+      "departureRouteIds": ["Rt2"]
+    },
+    {
+      "id": "34075",
+      "schematicId": "ecvc",
+      "name": "Greene St at ECVC",
+      "lat": 35.6468391418457,
+      "lon": -77.36659240722656,
+      "lines": ["Rt4"],
+      "platformIds": ["34075"],
+      "departureRouteIds": ["Rt4"]
+    },
+    {
+      "id": "31065",
+      "schematicId": "greenville-mall",
+      "name": "Greenville Mall",
+      "lat": 35.585960388183594,
+      "lon": -77.36524963378906,
+      "lines": ["Rt1", "Rt5"],
+      "platformIds": ["31065"],
+      "departureRouteIds": ["Rt1", "Rt5"]
+    },
+    {
+      "id": "hooker-arlington",
+      "schematicId": "hooker-arlington",
+      "name": "Hooker & Arlington",
+      "lat": 35.592952728271484,
+      "lon": -77.39005279541016,
+      "lines": ["Rt3", "Rt6"],
+      "platformIds": ["33050", "36150"],
+      "departureRouteIds": ["Rt3", "Rt6"]
+    },
+    {
+      "id": "hooker-walmart",
+      "schematicId": "hooker-walmart",
+      "name": "Hooker Rd Walmart",
+      "lat": 35.577518463134766,
+      "lon": -77.39036560058594,
+      "lines": ["Rt3", "Rt6"],
+      "platformIds": ["33080", "36130"],
+      "departureRouteIds": ["Rt3", "Rt6"]
+    },
+    {
+      "id": "36095",
+      "schematicId": "mall-dr",
+      "name": "Mall Dr & Greenville Blvd",
+      "lat": 35.5709114074707,
+      "lon": -77.40553283691406,
+      "lines": ["Rt3", "Rt6"],
+      "platformIds": ["36095"],
+      "departureRouteIds": ["Rt3", "Rt6"]
+    },
+    {
+      "id": "33201",
+      "schematicId": "memorial-moye",
+      "name": "Memorial & Moye",
+      "lat": 35.602909088134766,
+      "lon": -77.3962631225586,
+      "lines": ["Rt3"],
+      "platformIds": ["33201"],
+      "departureRouteIds": ["Rt3"]
+    },
+    {
+      "id": "35110",
+      "schematicId": "eastgate",
+      "name": "Mosley Dr Food Lion",
+      "lat": 35.59831237792969,
+      "lon": -77.33485412597656,
+      "lines": ["Rt5"],
+      "platformIds": ["35110"],
+      "departureRouteIds": ["Rt5"]
+    },
+    {
+      "id": "33130",
+      "schematicId": "pitt-cc",
+      "name": "Pitt Community College",
+      "lat": 35.549705505371094,
+      "lon": -77.40853118896484,
+      "lines": ["Rt3", "Rt6"],
+      "platformIds": ["33130"],
+      "departureRouteIds": ["Rt3", "Rt6"]
+    },
+    {
+      "id": "60006",
+      "schematicId": "sheppard-library",
+      "name": "Sheppard Memorial Library",
+      "lat": 35.60968780517578,
+      "lon": -77.37472534179688,
+      "lines": ["Rt1", "Rt5"],
+      "platformIds": ["60006"],
+      "departureRouteIds": ["Rt1", "Rt5"]
+    },
+    {
+      "id": "34055",
+      "schematicId": "social-services",
+      "name": "Social Services",
+      "lat": 35.63750076293945,
+      "lon": -77.36306762695312,
+      "lines": ["Rt4"],
+      "platformIds": ["34055"],
+      "departureRouteIds": ["Rt4"]
+    },
+    {
+      "id": "32230",
+      "schematicId": "town-commons",
+      "name": "Town Commons",
+      "lat": 35.61513137817383,
+      "lon": -77.37092590332031,
+      "lines": ["Rt4"],
+      "platformIds": ["32230"],
+      "departureRouteIds": ["Rt4"]
+    },
+    {
+      "id": "31235",
+      "schematicId": "university-towers",
+      "name": "University Towers",
+      "lat": 35.61239242553711,
+      "lon": -77.36822509765625,
+      "lines": ["Rt4"],
+      "platformIds": ["31235"],
+      "departureRouteIds": ["Rt4"]
+    },
+    {
+      "id": "32050",
+      "schematicId": "va-clinic",
+      "name": "VA Clinic",
+      "lat": 35.616451263427734,
+      "lon": -77.40022277832031,
+      "lines": ["Rt2"],
+      "platformIds": ["32050"],
+      "departureRouteIds": ["Rt2"]
+    },
+    {
+      "id": "contentnea",
+      "schematicId": "contentnea",
+      "name": "W. 5th & Contentnea",
+      "lat": 35.612239837646484,
+      "lon": -77.38179016113281,
+      "lines": ["Rt2", "Rt3", "Rt6"],
+      "platformIds": ["32215", "36010"],
+      "departureRouteIds": ["Rt2", "Rt3", "Rt6"]
+    },
+    {
+      "id": "10020",
+      "schematicId": "walmart-hardee",
+      "name": "Walmart at Hardee Crossing",
+      "lat": 35.58094024658203,
+      "lon": -77.3088607788086,
+      "lines": ["Rt5"],
+      "platformIds": ["10020"],
+      "departureRouteIds": ["Rt5"]
+    }
+  ]
+}
