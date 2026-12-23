@@ -140,6 +140,13 @@ const SLOW_LEASE_WAITS_MS: readonly number[] = [
 ];
 /** A waiting claim lasts this long past its next attempt, then lapses with its run. */
 const LEASE_CLAIM_GRACE_MS = 10_000;
+/**
+ * How long before a commute window opens its agencies are polled again, so the first run
+ * inside it finds recent pages. A slow page is read only on its own tick, one of which
+ * falls within a full slow interval.
+ */
+const FAST_POLL_LEAD_MS = 5 * 60_000;
+const SLOW_POLL_LEAD_MS = 15 * 60_000;
 /** Bound one cursor page while reserving room for ledger and outcome queries. */
 const WORKER_RECIPIENT_PAGE_SIZE = 50;
 
@@ -644,6 +651,8 @@ function runEvaluationCycleEffect(
         const subscriptions = yield* repository.getActiveSubscriptions();
         const targetIds = new Map<string, Set<string>>();
         const outstandingIdsByAgency = new Map<string, Set<string>>();
+        // Agencies whose rows a poll may change though it selects no recipient.
+        const heldAgencies = new Set<string>();
         const debtOnlyTargets: OutstandingDeliveryTarget[] = [];
         const raisedOnlyTargets: OutstandingDeliveryTarget[] = [];
         // Recipients held only by trips-only rows young enough to wait for a spare place.
@@ -655,6 +664,8 @@ function runEvaluationCycleEffect(
         };
         if (subscriptions.length > 0) {
           for (const target of yield* repository.getOutstandingDeliveryTargets()) {
+            heldAgencies.add(target.agencyId);
+            if (target.isStationRows) continue;
             // A debt alone takes no poll, page place or ledger read before other work is done.
             // The same goes for a rule-raised notice's row, and the two may share a recipient.
             if (target.raisedOnly) raisedOnlyTargets.push(target);
@@ -758,8 +769,28 @@ function runEvaluationCycleEffect(
                 0,
                 providers.findIndex((provider) => provider.manifest.id === firstRecipientAgency),
               );
-        const pollAgencyIds = [...targetIds.keys()].filter((agencyId) =>
-          providersById.has(agencyId),
+        // With every follower's window closed and no row held, a read could change nothing.
+        const leadMs =
+          options.cron === SLOW_ALERT_EVALUATION_CRON ? SLOW_POLL_LEAD_MS : FAST_POLL_LEAD_MS;
+        const polledAgencies = new Set([
+          ...heldAgencies,
+          ...candidates.map(({ agencyId }) => agencyId),
+          ...subscriptions
+            .filter((subscription) =>
+              subscription.commuteSchedules.some((schedule) =>
+                isScheduleActive(schedule, subscription.timezone, now + leadMs),
+              ),
+            )
+            .flatMap((subscription) =>
+              [
+                ...subscription.favouriteLines,
+                ...subscription.favouriteStations,
+                ...subscription.favouriteSurfaceRoutes,
+              ].map((favourite) => favourite.agencyId),
+            ),
+        ]);
+        const pollAgencyIds = [...targetIds.keys()].filter(
+          (agencyId) => providersById.has(agencyId) && polledAgencies.has(agencyId),
         );
         const subscriptionsByAgency = new Map<string, readonly PushSubscriptionRecord[]>(
           pollAgencyIds.map((agencyId) => [agencyId, []]),
@@ -1215,8 +1246,8 @@ export interface EvaluationCycleOptions {
   readonly onAggregate?: AgencyJobAggregatePolicy;
   /**
    * Agencies without a runtime-active source of these types are skipped
-   * without fetching. On Workers, agencies must also have current favourites
-   * or outstanding accepted incidents; commute windows do not gate polling.
+   * without fetching. On Workers, agencies must also have an outstanding row, or a
+   * current favourite whose commute window is open or about to open.
    * Selected types are polled and recent cached observations of
    * the other types complete the snapshot. Cache misses fetch normally.
    */

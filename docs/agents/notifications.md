@@ -109,18 +109,23 @@ Workers use `DB_NOTIFICATIONS`; local Miniflare and self-hosted
 See [ADR-0009](../adr/0009-two-database-storage-topology.md) and the
 [subscription schema](../../src/infrastructure/storage/subscriptionSchema.ts).
 Workers read validated subscriptions once per invocation before polling. They
-select agencies referenced by current favourites or outstanding `active_sent`
-incidents, then evaluate only current-window favourites and outstanding
+select agencies with a current favourite whose commute window is open, or opens
+within five minutes (15 on the slow cadence), or with outstanding `active_sent`
+rows, then evaluate only current-window favourites and outstanding
 recovery recipients for each agency. Self-hosted evaluation applies the same
 recipient prefilter while continuing to poll every registered agency.
-Commute windows do not restrict this selection: a removed favourite still needs
+Commute windows never restrict outstanding rows: a removed favourite still needs
 a complete live snapshot to record silent recovery. A recipient whose only
 outstanding rows in an agency are debt rows is the exception: those rows add no
 agency, locale, recipient place or ledger read to a Worker run. With no validated
 subscriptions, no feeds are fetched. Repository read errors fail the invocation.
-Current favourites with a closed commute window still keep their agency in the
-Worker polling set, but do not incur delivery-history reads until their window
-opens or they have an outstanding delivery.
+Current favourites with a closed commute window incur no delivery-history reads
+until their window opens or they have an outstanding delivery, and alone they do
+not keep their agency polled. Any `active_sent` row does, station-title rows
+included, because a partial read retires those without selecting a recipient. A
+followed agency with a debt or rule-raised row stays polled too. `push_owed` rows
+do not: nothing reads them until their rider's window opens or another row is
+outstanding, and the daily cleanup closes them by age.
 
 Workers persist one recipient cursor per scheduled cadence in the notification
 database. A bounded page of at most 50 candidates starts at that cursor, and
