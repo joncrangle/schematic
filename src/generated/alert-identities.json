@@ -2851,6 +2851,21 @@
       },
       "tripBuckets": 1
     },
+    "seattle-streetcar": {
+      "sourceHash": "5bdba396469fbba764bb88acb507c7cfb3fea71ee706776d420b7d75c9a5fc2e",
+      "generation": "afe5040c6c49cbd4a495baeee1ee8fd7573c945ad2770f32e1446bd618f5625d",
+      "scope": {
+        "hash": "cac995a0fa16f0a4c3ba3c502bee3ce553925043c5451c427b718f497c4b28d6",
+        "bytes": 661
+      },
+      "trips": {
+        "0": {
+          "hash": "8b61ae1e4a4234868aa1783856914cd46d07474cb20ece41d70abfadd036a3d2",
+          "bytes": 8479
+        }
+      },
+      "tripBuckets": 1
+    },
     "sherbrooke": {
       "sourceHash": "d1194285aca61d75418b85825907160ca884f5bb0a70a957f65316489e3771e1",
       "generation": "92eed813057654e6911d157b3cb529a4572f4a475bd0a33cb8af174b215bde1a",
