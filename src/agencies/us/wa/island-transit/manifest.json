@@ -132,6 +132,7 @@
         "url": "https://www.passiogo.com/mapGetData.php",
         "format": "json",
         "userId": "5245",
+        "stopsPerRequest": 6,
         "timeZone": "America/Los_Angeles",
         "pollIntervalSeconds": 30
       }

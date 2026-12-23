@@ -182,7 +182,12 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
   let hosts = 0;
   function setup(
     board: unknown,
-    options: { readFirstCalls?: boolean; collapseStackedCalls?: boolean } = {},
+    options: {
+      readFirstCalls?: boolean;
+      collapseStackedCalls?: boolean;
+      stopsPerRequest?: number;
+    } = {},
+    drawing: Parameters<typeof makeTestProvider>[1] = schematic,
   ) {
     const host = `https://boards-${++hosts}.example.test`;
     const provider = makeTestProvider(
@@ -203,12 +208,12 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
           ],
         },
       },
-      schematic,
+      drawing,
     );
     const fetch = vi.fn(async (input: string | URL | Request) => {
       const url = new URL(input instanceof Request ? input.url : input);
       if (url.pathname === "/vehicles") return new Response(new Uint8Array(vehicles));
-      const body = typeof board === "function" ? board(url.searchParams) : board;
+      const body = typeof board === "function" ? await board(url.searchParams) : board;
       return body instanceof Response
         ? body.clone()
         : new Response(typeof body === "string" ? body : JSON.stringify(body));
@@ -517,6 +522,93 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
     const { provider, fetch } = setup({ ETAs: { [market]: [boardRow("-41", market, 6)] } });
     const read = await readStop(provider.createRealtimeSource!({ fetch, now: () => now }), market);
     expect(read.arrivals.map((call) => call.tripId)).toEqual(["41"]);
+  });
+
+  describe("a board split into small requests", () => {
+    const stopsAsked = (urls: readonly URL[]) =>
+      urls.map((url) => url.searchParams.get("stopIds")!.split(","));
+    /** Answers every asked stop, after the reads already sent have been counted. */
+    const slowBoard = () => {
+      const seen = { inFlight: 0, most: 0 };
+      const board = async (query: URLSearchParams) => {
+        seen.most = Math.max(seen.most, ++seen.inFlight);
+        await new Promise((resolve) => setTimeout(resolve, 2));
+        seen.inFlight--;
+        const stops = query.get("stopIds")!.split(",");
+        return { ETAs: Object.fromEntries(stops.map((id) => [id, [boardRow("a", id, 6)]])) };
+      };
+      return { seen, board };
+    };
+    const network = Array.from({ length: 400 }, (_, i) => `stop-${String(i).padStart(3, "0")}`);
+    const networkSource = (
+      provider: ReturnType<typeof makeTestProvider>,
+      fetch: typeof globalThis.fetch,
+    ) =>
+      provider.createRealtimeSource!({
+        fetch,
+        now: () => now,
+        getNetworkStopIds: () => Effect.succeed(network),
+      });
+    const readStops = (
+      source: ReturnType<typeof networkSource>,
+      stopIds: readonly string[],
+      maxSubrequests?: number,
+    ) =>
+      Effect.runPromise(
+        source.fetchRealtime(topology, { stopIds: new Set(stopIds), maxSubrequests }),
+      );
+
+    it("reads one card with one request that keeps all its stops together", async () => {
+      const { board } = slowBoard();
+      const drawing = {
+        ...schematic,
+        stationIndex: schematic.stationIndex.map((entry, index) => ({
+          ...entry,
+          // Sorted by id, the two cards' stops would interleave.
+          departureStopIds: index === 0 ? ["bay-1", "bay-3"] : ["bay-2", "bay-4"],
+        })),
+      };
+      const { provider, fetch, boardRequests } = setup(board, { stopsPerRequest: 3 }, drawing);
+      const source = provider.createStationsSource!({ fetch, now: () => now });
+      const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["market"] }));
+      expect(times(card!)).not.toHaveLength(0);
+      expect(stopsAsked(boardRequests())).toEqual([[market, "bay-2", "bay-4"]]);
+    });
+
+    it("reads only the chunks holding the asked stops, a few at a time", async () => {
+      const { seen, board } = slowBoard();
+      const { provider, fetch, boardRequests } = setup(board, { stopsPerRequest: 4 });
+      const wanted = [0, 40, 80, 120, 160].map((index) => network[index]!);
+      const read = await readStops(networkSource(provider, fetch), wanted);
+      expect(read.arrivals.map((call) => call.stopId)).toEqual(wanted);
+      expect(read.partial).toBeUndefined();
+      expect(boardRequests()).toHaveLength(5);
+      expect(seen.most).toBe(3);
+    });
+
+    it("takes larger chunks for a read of the whole network, so it never bursts", async () => {
+      const { board } = slowBoard();
+      const { provider, fetch, boardRequests } = setup(board, { stopsPerRequest: 4 });
+      const read = await readStops(networkSource(provider, fetch), network);
+      expect(read.arrivals).toHaveLength(network.length);
+      expect(boardRequests().length).toBeLessThanOrEqual(8);
+    });
+
+    it("sends nothing more once a request is refused", async () => {
+      const { provider, fetch, boardRequests } = setup("<html></html>", { stopsPerRequest: 4 });
+      const wanted = [0, 40, 80, 120, 160, 200].map((index) => network[index]!);
+      const source = networkSource(provider, fetch);
+      await expect(readStops(source, wanted)).rejects.toThrow(/Passio departure boards/);
+      await expect(readStops(source, wanted)).rejects.toThrow();
+      expect(boardRequests()).toHaveLength(3);
+    });
+
+    it("marks a read cut short by its request budget partial", async () => {
+      const { board } = slowBoard();
+      const { provider, fetch, boardRequests } = setup(board, { stopsPerRequest: 4 });
+      const read = await readStops(networkSource(provider, fetch), [network[0]!, network[40]!], 1);
+      expect([read.partial, read.arrivals.length, boardRequests().length]).toEqual([true, 1, 1]);
+    });
   });
 
   it("rejects trip predictions declared beside the board", () => {
