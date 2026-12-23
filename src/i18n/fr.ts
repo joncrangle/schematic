@@ -328,6 +328,7 @@ export const fr: Record<TranslationKey, TranslationEntry> = {
   Massachusetts: "Massachusetts",
   "South Carolina": "Caroline du Sud",
   Pennsylvania: "Pennsylvanie",
+  "Rhode Island": "Rhode Island",
   Maine: "Maine",
   "Service information": "Information sur le service",
   "Close service information": "Fermer l’information sur le service",
