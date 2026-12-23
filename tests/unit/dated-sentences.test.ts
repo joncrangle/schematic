@@ -141,7 +141,6 @@ describe("a notice that is not plain", () => {
   const loss = "There will be no service on New Year's Day, Friday, January 1, 2027.";
   it.each<[string, Partial<GenericAlert>]>([
     ["has a sentence without a date", { description: `${loss} There is no service today.` }],
-    ["states a range", { description: "There will be no service on January 1 - 3, 2027." }],
     ["runs until a date", { description: "There is no service until January 1, 2027." }],
     ["starts from a date", { description: "Starting January 1, 2027, there will be no service." }],
     ["names the wrong weekday", { description: "No service on Monday, January 1, 2027." }],
@@ -293,8 +292,6 @@ describe("a holiday notice posted days ahead", () => {
       "There will be no service on Christmas Day, 12/26/26.",
       "There will be no service on Christmas Day, 25/12/26.",
       "There will be no service on Christmas Day Thursday 12/25/26.",
-      "There will be no service on 12/25/26.",
-      "There will be no service on Christmas Day, 12/25/26 - 12/27/26.",
       "There will be no service on January 1 and December 25.",
       `${inObservance} There is no service today.`,
     ].map((description): [string, Partial<GenericAlert>] => [description, { description }]),
@@ -1179,8 +1176,6 @@ describe("a full closure stated in a notice that can't be split", () => {
     "In observance of the Christmas and New Year's Day holidays, there will be no service on Thursday, December 25, 2026 and Friday, January 1, 2027.",
     "There will be no service on Thursday, December 25, 2026 and Friday, January 1, 2027. Thank you.",
     "We are closed on Thursday, December 25. Have a great season.",
-    "We are closed December 25 - 27. Have a great season.",
-    "We are closed December 24 through December 26. Have a great season.",
     "We are closed until December 25. Have a great season.",
     "We are closed after December 25. Have a great season.",
     "Starting December 25 we are closed. Have a great season.",

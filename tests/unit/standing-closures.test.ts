@@ -682,3 +682,97 @@ describe("a notice laid out as one part under each bare date", () => {
     expect(closed(text, "Calendar", beside)).toEqual([]);
   });
 });
+
+/** The days in the holiday season with a closure, each with the lines it reaches. */
+const seasonClosures = (title: string, description: string, manifest = agency) =>
+  ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-01-02"].flatMap(
+    (day) =>
+      closuresAt(`${day}T17:00:00Z`, { title, description }, manifest).map(
+        ({ severity, affectedRouteIds }) => [day, severity, affectedRouteIds ?? "network"],
+      ),
+  );
+
+describe("closed days, however they are written", () => {
+  const closed = (text: string) =>
+    seasonClosures("Holiday Schedule", text).map(([day, severity, reach]) => {
+      expect([severity, reach]).toEqual(["severe", "network"]);
+      return day;
+    });
+
+  it.each([
+    [
+      "holidays after their dates, and what stops in brackets",
+      "FAT will be CLOSED (no fixed-route, Dial-A-Ride or Airporter services) on Friday, Dec. 25, 2026, Christmas Day, and Friday, Jan. 1, 2027, New Year's Day. Regular Core Service resumes Saturday, Dec. 26 and Saturday, Jan 2.",
+      ["2026-12-25", "2027-01-01"],
+    ],
+    [
+      "a range of numeric dates in a season's own schedule",
+      "Break Schedule will begin Thursday, 12/10/2026 and run through Friday, 01/08/2027. Schedules can be found at https://example.test/maps FAT will be closed 12/24/2026 -12/25/2026 and 01/01/2027. A very limited schedule will be in effect on 12/26 (Green and only one Red route will operate.). There will be no Night Owl service during this time.",
+      ["2026-12-24", "2026-12-25", "2027-01-01"],
+    ],
+    [
+      "holidays in brackets beside an early end",
+      "FAT bus service will end early on Thursday, December 24 (Christmas Eve) and Thursday, December 31 (New Years Eve). Please refer to the table below for specific route information.\nAffected Routes:\n12 9\nAs a reminder, there is no service on Friday, December 25 (Christmas Day) and Friday, January 1, 2027 (New Years Day) per the holiday schedule.",
+      ["2026-12-25", "2027-01-01"],
+    ],
+    [
+      "one numeric date",
+      "Happy New Year Fictional! In observance of the holiday, there will be no service on Fri, 1/1/27. Thank you.",
+      ["2027-01-01"],
+    ],
+    [
+      "a range over the new year",
+      "We are closed December 31 - January 2 for the holidays.",
+      ["2026-12-31", "2027-01-01", "2027-01-02"],
+    ],
+  ])("closes only the days stated by %s", (_, text, days) => {
+    expect(closed(text)).toEqual(days);
+  });
+
+  it.each([
+    "FAT will be closed (no Airporter services) on Friday, Dec. 25, 2026, Christmas Day.",
+    "FAT will be closed on Friday, Dec. 25, 2026, New Year's Day.",
+    "FAT will be closed 12/24/2026 - 1/31/2027.",
+    "FAT will be closed 01/02/2027.",
+    "If snow falls, FAT will be closed December 24 and 25.",
+    "Regular schedule will run through Friday, 01/08/2027. FAT will be closed 12/25/2026.",
+    "Affected Routes:\n9\nThere is no service on 12/25/2026.",
+  ])("closes nothing for %s", (text) => {
+    expect(closed(text)).toEqual([]);
+  });
+});
+
+describe("a holiday that closes some of the operator's areas", () => {
+  const NOTICE = [
+    "Friday December 25, 2026, Christmas Day",
+    "ROUTE:",
+    "Entire service area",
+    "Fictional Area Transit will operate as follows:",
+    "LAKE Service: Operating Hours 6:00AM \u2013 9:48PM runs Hourly",
+    "(Lake Route 5 does not run on holidays)",
+    "HILL Service: No Service",
+    "(Hill Route 6 and Route 4 do not run on holidays)",
+  ].join("\n");
+  const manifest = {
+    ...agency,
+    alertInterpretation: {
+      ...interpretation,
+      lineIds: ["2", "4", "5", "6", "Red"],
+      routeLineMap: {},
+      serviceAreas: { Hill: ["2", "4", "6"], Lake: ["5", "Red"] },
+    },
+  };
+  const closed = (text: string) => seasonClosures("2026 CHRISTMAS DAY", text, manifest);
+
+  it("closes the area's lines and the routes named, on the day alone", () => {
+    expect(closed(NOTICE)).toEqual([["2026-12-25", "severe", ["2", "4", "6", "5"]]]);
+  });
+
+  it.each([
+    ["an unknown area", NOTICE.replace("HILL", "DESERT")],
+    ["a route outside its area", NOTICE.replace("Lake Route 5", "Lake Route 2")],
+    ["another line about the day", `${NOTICE}\nRoute 2 will run a limited schedule`],
+  ])("closes nothing for %s", (_, text) => {
+    expect(closed(text)).toEqual([]);
+  });
+});

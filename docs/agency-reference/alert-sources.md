@@ -1604,6 +1604,26 @@ These run after decoding, for direct and daemon sources alike:
   `lineIds`, and no other sentence may name the day. A greeting such as "Attn All FAT
   Passengers:" is passed over, unless it is to a route's or another agency's riders.
 
+  A stated loss may list up to eight days or ranges, each written in words or as "12/24/2026",
+  with its weekday and with its holiday before or after it. "FAT will be closed 12/24/2026 -
+  12/25/2026 and 01/01/2027" closes three days. A range closes every day in it, up to 16 in all.
+  The whole sentence stays unread when a weekday or holiday doesn't fit its date, the days are out
+  of order, or no numeric date shows which number is the month.
+
+  What stops may stand in brackets, as in "CLOSED (no fixed-route or Dial-A-Ride services)", when
+  it names fixed routes, buses or transit. A bracket that names only another service leaves the
+  sentence unread.
+
+  These don't put a closed day in doubt: a schedule's season, such as "Break Schedule will begin
+  12/10/2026 and run through 01/08/2027", unless it is the regular one; "There will be no Night Owl
+  service during this time"; and an "Affected Routes:" caption over at least three quarters of the
+  manifest's `lineIds`.
+
+  **`serviceAreas`** lists the lines in each area an operator's notices name. Under a line such
+  as "Friday December 25, 2026, Christmas Day", "HILL Service: No Service" then adds a severe part
+  for that area's lines, and "(Lake Route 5 does not run on holidays)" adds Route 5. An unknown
+  area or route, or another line that may be about service that day, leaves the notice unread.
+
   A notice whose parts each start with a numeric day, such as "12/24 - Buses run
   as normal. 12/25 - Buses do not run.", also adds its closed day. Its title must
   name exactly the same days, as in "Dec. 24 & 25", "12/24-25, 2026" or "New
