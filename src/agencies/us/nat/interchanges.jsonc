@@ -283,6 +283,47 @@
     ]
   },
   {
+    "id": "amtrak-burbank-bus-burbankamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Burbank Amtrak",
+        "feedStopIds": [
+          "BUR"
+        ]
+      },
+      {
+        "agencyId": "burbank-bus",
+        "stationName": "Hollywood Burbank Airport",
+        "stationId": "airport"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-burbank-bus-santa-clarita-transit-burbank",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Burbank",
+        "feedStopIds": [
+          "BBK"
+        ]
+      },
+      {
+        "agencyId": "burbank-bus",
+        "stationName": "Downtown Burbank Metrolink",
+        "stationId": "metrolink"
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "Nth Front St & West Magnolia Blvd",
+        "feedStopIds": [
+          "61"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-butte-b-line-chicoamtrak",
     "endpoints": [
       {
@@ -5844,25 +5885,6 @@
         "stationId": "new-brunswick",
         "feedStopIds": [
           "177405"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-santa-barbara-mtd-goletaamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Goleta Amtrak",
-        "feedStopIds": [
-          "GTA"
-        ]
-      },
-      {
-        "agencyId": "santa-barbara-mtd",
-        "stationName": "Amtrak Goleta",
-        "feedStopIds": [
-          "1175"
         ]
       }
     ]
