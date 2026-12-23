@@ -2177,6 +2177,20 @@ and a list with no readable row fails. Messages take the category `service` or
 only in prose, so declare interpretation rules and `coverage: "partial"`. The
 daemon has the same parser.
 
+## ETA SPOT announcements
+
+The `etaspot-announcements` JSON parser reads
+`https://<tenant>.etaspot.net/service.php?service=get_service_announcements`, the
+list an ETA SPOT rider page shows. Use it only for a tenant without the vendor's
+GTFS Realtime export: `alerts.pb` there carries the same announcements with their
+routes. The first line of `text` is the title and the rest is the description.
+`start` and `end` have no zone, so declare
+`timestampMode: "agency-local-wall-clock"`. Routes are named only in prose, so
+declare interpretation rules, and `datedSentencesTimezone` for a closed day
+inside a longer period. A row that can't be read leaves the read partial, a list
+with no readable row fails, and an empty list is quiet. The daemon has the same
+parser.
+
 ## Incident messages and component notices
 
 `everbridge-messages` reads timestamped incident arrays with `ebid`,
