@@ -489,6 +489,7 @@ const LISTED_HOLIDAYS: readonly (readonly [
   [/^(?:martin luther king|mlk)(?: jr)? day$/iu, (year) => nthWeekday(year, 0, 1, 3)],
   [/^president(?:s'?|'s) day$/iu, (year) => nthWeekday(year, 1, 1, 3)],
   [/^good friday$/iu, (year) => easter(year) - 2 * DAY],
+  [/^easter day$/iu, easter],
   // The last Monday of May is the one after the 24th.
   [/^memorial day$/iu, (year) => weekdayFrom(year, 4, 25, 1)],
   [/^juneteenth$/iu, (year) => Date.UTC(year, 5, 19)],
@@ -678,6 +679,39 @@ export function listedHolidays(
       `${subject ?? ""} ${/^bus/iu.test(what!) ? "buses" : "services"}`.trim(),
     sentences: days.map((day) => `No service on ${day}.`),
   };
+}
+
+/**
+ * Reads a standing table headed "Holiday | Demand Response | Fixed Route", of which only the
+ * fixed-route column is about the buses. An unknown holiday, value or line leaves it all unread.
+ */
+export function fixedRouteTable(
+  title: string,
+  text: string,
+  now: number,
+  country: string | undefined,
+) {
+  if (!/^holiday demand response fixed route$/iu.test(plain(title))) return undefined;
+  const rows = text
+    .split(/\r?\n/u)
+    .map(plain)
+    .filter((line) => line && !/^\[[^\]]*\]\([^)]*\)$/u.test(line))
+    .map((line) => {
+      const { holiday, service } =
+        /^(?<holiday>.+?) (?:open|closed) (?<service>full service|reduced service|closed)$/iu.exec(
+          line,
+        )?.groups ?? {};
+      const date = holiday && nearestHoliday(holiday, now, country);
+      return date ? { date, service: service!.toLowerCase() } : undefined;
+    });
+  const daysOf = (service: string) =>
+    rows.flatMap((row) => (row!.service === service ? [Date.parse(`${row!.date} UTC`)] : []));
+  // A holiday listed twice may state two different services.
+  return rows.length === 0 ||
+    new Set(rows.map((row) => row?.date)).size !== rows.length ||
+    rows.includes(undefined)
+    ? undefined
+    : { closed: daysOf("closed"), reduced: daysOf("reduced service") };
 }
 
 function compileLists() {

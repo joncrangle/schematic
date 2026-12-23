@@ -1636,6 +1636,11 @@ These run after decoding, for direct and daemon sources alike:
   Only the table is read, so the rest of a schedules page puts no day in doubt. A row with a
   "|" that isn't a known holiday and a full date leaves the whole table unread.
 
+  A standing table headed "Holiday | Demand Response | Fixed Route" is read by its fixed-route
+  column alone, on the days within 45 days: "Closed" closes the network, "Reduced Service" adds a
+  delay and "Full Service" adds nothing. An unknown holiday, value or line leaves the whole table
+  unread, without `closedDaysRead`.
+
   A weekday named beside a break, as in "no service on Sundays or from December 25 through January 1",
   also closes the last one before the break and the first one after it. Later ones aren't added, since
   the notice may outlast its season. "From December 25" alone gives no end, so it stays unread.
