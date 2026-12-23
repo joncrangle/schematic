@@ -23,8 +23,6 @@ import {
 } from "~/domain/alerts/publishedImpactPeriod";
 import { datedNotices } from "~/domain/alerts/statedClosures";
 import { statesWholeServiceStop } from "~/domain/alerts/wholeServiceStop";
-import { isOutdatedNotice } from "~/domain/alerts/outdatedNotice";
-import { plainImpactOf } from "~/domain/alerts/plainImpact";
 import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
 import { normalizedNoticeText } from "~/domain/alerts/noticeText";
 import {
@@ -254,9 +252,7 @@ function ruleMatches(
     }
   }
 
-  const { wholeServiceStopTimezone, outdatedTimezone, plainImpact } = rule.match;
-  if (outdatedTimezone && !isOutdatedNotice(alert, outdatedTimezone)) return false;
-  if (plainImpact && plainImpactOf(alert, agency) !== plainImpact) return false;
+  const { wholeServiceStopTimezone } = rule.match;
   if (wholeServiceStopTimezone && !statesWholeServiceStop(alert, wholeServiceStopTimezone, agency))
     return false;
   if (!titleIncludes?.length && !textIncludes?.length && !textPatterns?.length) return true;
@@ -407,17 +403,10 @@ function classifyStatement(
   structured: AlertClassification | undefined,
   agency?: InterpretSnapshotOptions["manifest"],
 ): AlertClassification {
-  const withoutDenials = (text: string) => text.replace(NO_SERVICE_CHANGE, ".");
-  const alert = {
-    ...source,
-    title: source.title && withoutDenials(source.title),
-    description: source.description && withoutDenials(source.description),
-    sourceTranslations: source.sourceTranslations?.map((translation) => ({
-      ...translation,
-      text: withoutDenials(translation.text),
-    })),
-  };
-  const matchingRule = winningRule(alert, rules, agency);
+  const matchingRule = rules
+    .map((rule, index) => ({ rule, index }))
+    .filter(({ rule }) => ruleMatches(alert, rule, agency))
+    .sort((a, b) => (b.rule.priority ?? 0) - (a.rule.priority ?? 0) || a.index - b.index)[0]?.rule;
   // A matching manifest rule is an explicit, agency-owned refinement. It
   // therefore wins over the protocol fallback; priority resolves overlaps.
   if (matchingRule) return matchingRule.result;

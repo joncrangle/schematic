@@ -1076,15 +1076,10 @@ Prefer it to a new parser for one operator's markup. A selector is one `.class`,
   systemwide.
 - **`sections`** reads a page that lays its notices out as one flat run of headings and
   paragraphs. `block` is then the element that holds the run, and each child that is a
-  `heading` (`h1`, `h2`, `h3`, `h4`, or `strong` for a paragraph that is wholly bold) starts a
+  `heading` (`h2`, `h3`, `h4`, or `strong` for a paragraph that is wholly bold) starts a
   notice that lasts until the next one. Reading stops at the child worded `until`, or whose
   first heading is, such as `EXPIRED SERVICE ALERTS`. Nothing before the first heading is
-  read. Put a heading that only introduces the notices in `emptyTexts`. `heading` may list
-  several tags, such as `["h1", "h2", "h3"]`, for a page that mixes them. With
-  `postedDates: true`, a heading that is only a date, such as `Friday, December 11, 2026`,
-  says when the notices below it were posted: it ends the notice above and is left out, and
-  wording right under it is a notice of its own that the date doesn't time. A date still to
-  come starts a notice like any other heading.
+  read. Put a heading that only introduces the notices in `emptyTexts`.
 - **`titleRoutes: true`** gives a notice without route labels the routes its title names as
   `Route 4` or `Routes 4, 5 and 7`, plus any its wording also names. An unknown route, a range
   or wording such as `all routes` makes it systemwide, with the category
@@ -1208,65 +1203,6 @@ agency's own name with "will not operate". Wording that names a route, stop, sta
 detour, street or exception never matches. A stated day must include today in that zone, and
 `closedDaysRead` notices are left to their added day. Use it only for page readers, whose
 notices carry the time of the read as their update.
-
-Core reads the same wording for every agency with a `timezone` and rates a network-scope notice
-severe on the days it states. There, wording without a date holds only on the day the notice was
-posted or until further notice. Service that runs that day, a stop for part of the day, or a
-closed office leaves the rating alone.
-
-Wording such as "no service changes" or "no service disruptions" never counts as "no service".
-
-`outdatedTimezone` matches a notice whose posting date and every day it names are more than 45 days
-before the read, in that zone, for a board that never takes old news down. A notice without a date,
-or with a year or season still ahead, doesn't match. Give it an information result above the
-board's severe rule. Core still rates a whole-service stop severe while its wording holds, however
-old the notice. Use it only for page readers, whose notices carry the time of the read as their
-update.
-
-`plainImpact` matches an English notice that plainly states one thing, for an agency whose other
-notices all rate severe:
-
-- `harmless`: fares, parking, hiring, events, a new stop, or one elevator, entrance, parking area
-  or office that is shut.
-- `delay`: a delay, single tracking, or a reduced, modified, holiday or weekend schedule.
-- `detour`: a detour that states no lost stop.
-
-Declare one rule for each, above the agency's severe rules:
-
-```json
-[
-  {
-    "priority": 510,
-    "match": { "plainImpact": "harmless" },
-    "result": { "kind": "information", "severity": "normal" }
-  },
-  {
-    "priority": 510,
-    "match": { "plainImpact": "delay" },
-    "result": { "kind": "delay", "severity": "degraded" }
-  },
-  {
-    "priority": 510,
-    "match": { "plainImpact": "detour" },
-    "result": { "kind": "delay", "severity": "degraded", "serviceChange": "detour" }
-  }
-]
-```
-
-Every sentence of the title and body must be recognised, and a sentence about service may use only
-words known to be harmless, so unfamiliar wording matches none of them and stays severe. So does:
-
-- any wording that may mean lost service, anywhere, such as `no`, `closed`, `bypass`, `last train`,
-  `shuttle` or `resumes`, unless it is only about that elevator, entrance, parking area or office.
-  Closing all entrances, or the only one, closes the station. A long holiday article that says two
-  stations will not be served stays severe, whatever else it covers
-- a title with no body, a body that only links elsewhere, or works with no stated effect
-- a notice whose effect is `NO_SERVICE`, other than one about an elevator or escalator
-- a notice with no English copy, or whose category states a loss
-
-A notice whose effect is a delay or detour never matches `harmless`. Don't add an operator's phrases
-to the reader to lower one notice; add a word only when it is harmless in any notice. A notice
-already pushed as severe sends no all-clear when its rating drops, only once it is no longer listed.
 
 A rule marked `raisesOnly` applies only to a notice the other rules rate below
 severe, so a notice already severe keeps its rating. Use it for broad wording
@@ -1528,6 +1464,12 @@ These run after decoding, for direct and daemon sources alike:
   the month. The closed day's own part may only say that nothing runs and that
   offices close. Another part that may also lose service, other than on named
   routes, leaves `closedDaysRead` unset.
+
+  A day with no service joined to an early end, as in "Services end at 7 p.m.
+  on Christmas Eve (December 24), with no service on Christmas Day (December
+  25).", is read as a sentence of its own. The early end must be the whole
+  service's: the agency by name, or all services, routes or buses. After a
+  route, stop, day type or place, the sentence stays whole.
 
   A day with no service joined to an early end, as in "Services end at 7 p.m.
   on Christmas Eve (December 24), with no service on Christmas Day (December

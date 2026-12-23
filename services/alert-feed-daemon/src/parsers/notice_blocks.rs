@@ -74,48 +74,20 @@ static MORE: LazyLock<Regex> =
 /// The icon text of an expand and collapse control, which says nothing about the notice.
 static TOGGLE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^\+ ?[-−–—]$").unwrap());
 
-/// A whole date with its year, such as `Friday, December 11, 2026`.
-static DATE_LINE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(
-        r"(?i)^(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,? )?([a-z]{3,9}\.? [0-9]{1,2})(?:st|nd|rd|th)?,? ([0-9]{4})$",
-    )
-    .unwrap()
-});
-
 #[derive(Clone, Copy, Debug, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum SectionHeading {
-    H1,
     H2,
     H3,
     H4,
     Strong,
 }
 
-#[derive(Clone, Debug, Deserialize)]
-#[serde(untagged)]
-pub enum SectionHeadings {
-    One(SectionHeading),
-    Any(Vec<SectionHeading>),
-}
-
-impl SectionHeadings {
-    fn as_slice(&self) -> &[SectionHeading] {
-        match self {
-            Self::One(heading) => std::slice::from_ref(heading),
-            Self::Any(headings) => headings,
-        }
-    }
-}
-
 /// The block is one flat list, and each of its headings starts a notice.
 #[derive(Clone, Debug, Deserialize)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[serde(deny_unknown_fields)]
 pub struct Sections {
-    pub heading: SectionHeadings,
-    /// A heading that is only a date says when the notices below it were posted.
-    #[serde(default)]
-    pub posted_dates: bool,
+    pub heading: SectionHeading,
     pub until: Option<String>,
 }
 
@@ -149,13 +121,11 @@ impl NoticeBlocks {
         .flatten()
         .all(|selector| SELECTOR.is_match(selector))
             && self.empty_texts.iter().all(|text| !text.trim().is_empty())
-            && self.sections.as_ref().is_none_or(|sections| {
-                !sections.heading.as_slice().is_empty()
-                    && sections
-                        .until
-                        .as_ref()
-                        .is_none_or(|until| !until.trim().is_empty())
-            })
+            && self
+                .sections
+                .as_ref()
+                .and_then(|sections| sections.until.as_ref())
+                .is_none_or(|until| !until.trim().is_empty())
     }
 }
 
@@ -250,34 +220,22 @@ fn drop_inert(document: &mut Html) {
 const SECTION: &str = "data-notice-section";
 
 /// Wraps each heading of a flat list, with everything up to the next one, in its own block.
-fn sectioned(document: &Html, block: &str, sections: &Sections, zone: Zone, now: i64) -> String {
-    // A date still to come is the day a notice is about, not the day it was posted.
-    let is_posted = |element: ElementRef<'_>| {
-        DATE_LINE
-            .captures(&plain(element))
-            .and_then(|date| instant(&format!("{}, {}", &date[1], &date[2]), zone))
-            .is_some_and(|day| day <= now)
-    };
+fn sectioned(document: &Html, block: &str, sections: &Sections) -> String {
     let is_heading = |element: ElementRef<'_>| {
         let text = plain(element);
         let name = element.value().name();
         !text.is_empty()
-            && sections
-                .heading
-                .as_slice()
-                .iter()
-                .any(|heading| match heading {
-                    SectionHeading::H1 => name == "h1",
-                    SectionHeading::H2 => name == "h2",
-                    SectionHeading::H3 => name == "h3",
-                    SectionHeading::H4 => name == "h4",
-                    SectionHeading::Strong => {
-                        name == "p"
-                            && find(element, |inner| inner.value().name() == "strong")
-                                .first()
-                                .is_some_and(|bold| plain(*bold) == text)
-                    }
-                })
+            && match sections.heading {
+                SectionHeading::H2 => name == "h2",
+                SectionHeading::H3 => name == "h3",
+                SectionHeading::H4 => name == "h4",
+                SectionHeading::Strong => {
+                    name == "p"
+                        && find(element, |inner| inner.value().name() == "strong")
+                            .first()
+                            .is_some_and(|bold| plain(*bold) == text)
+                }
+            }
     };
     let ends = |element: ElementRef<'_>| {
         sections.until.as_ref().is_some_and(|until| {
@@ -300,10 +258,6 @@ fn sectioned(document: &Html, block: &str, sections: &Sections, zone: Zone, now:
             if element.is_some_and(is_heading) {
                 wrapped.push(String::new());
                 is_open = true;
-                // Wording right under the date is a notice, which the date would wrongly time.
-                if sections.posted_dates && element.is_some_and(is_posted) {
-                    continue;
-                }
             }
             let Some(section) = wrapped.last_mut().filter(|_| is_open) else {
                 continue;
@@ -552,7 +506,7 @@ pub fn decode(
     drop_inert(&mut document);
     let mut selector = blocks.block.clone();
     if let Some(sections) = &blocks.sections {
-        document = Html::parse_document(&sectioned(&document, &blocks.block, sections, zone, now));
+        document = Html::parse_document(&sectioned(&document, &blocks.block, sections));
         selector = format!("[{SECTION}]");
     }
     let matched = matching(document.root_element(), &selector);

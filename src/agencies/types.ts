@@ -551,12 +551,7 @@ const NoticeBlocksSchema = Schema.Struct({
   /** The block is one flat list: each heading starts a notice, until the heading worded `until`. */
   sections: Schema.optional(
     Schema.Struct({
-      heading: Schema.Union([
-        SectionHeadingSchema,
-        Schema.Array(SectionHeadingSchema).check(Schema.isMinLength(1)),
-      ]),
-      /** A heading that is only a date says when the notices below it were posted. */
-      postedDates: Schema.optional(Schema.Literal(true)),
+      heading: Schema.Literals(["h2", "h3", "h4", "strong"]),
       until: Schema.optional(NonBlankStringSchema),
     }),
   ),
@@ -1775,16 +1770,6 @@ export const AlertInterpretationRuleSchema = Schema.Struct({
      * reader's notices, whose update time is the time of the read.
      */
     wholeServiceStopTimezone: Schema.optional(TimeZoneSchema),
-    /**
-     * Matches a notice whose posting date and every named day are long past in this zone. For a
-     * page reader's notices, whose update time is the time of the read.
-     */
-    outdatedTimezone: Schema.optional(TimeZoneSchema),
-    /**
-     * Matches a notice whose every sentence is plainly this and nothing that may be lost service.
-     * For agencies whose other notices all rate severe.
-     */
-    plainImpact: Schema.optional(Schema.Literals(["harmless", "delay", "detour"])),
   }),
   result: Schema.Struct({
     kind: AlertKindSchema,
@@ -1799,8 +1784,6 @@ export const AlertInterpretationRuleSchema = Schema.Struct({
       (effects?.length ?? 0) > 0 ||
       sourceField !== undefined ||
       rule.match.wholeServiceStopTimezone !== undefined ||
-      rule.match.outdatedTimezone !== undefined ||
-      rule.match.plainImpact !== undefined ||
       (textIncludes?.length ?? 0) > 0 ||
       (titleIncludes?.length ?? 0) > 0 ||
       (textPatterns?.length ?? 0) > 0;
