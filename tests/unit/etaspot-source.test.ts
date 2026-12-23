@@ -1,8 +1,14 @@
 import * as Effect from "effect/Effect";
 import { expect, it } from "vitest";
 import type { ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
-import { blockTripKey, terminatingPredictions } from "~/domain/surface/boarding";
+import {
+  blockTripKey,
+  terminatingPredictions,
+  type BlockTripLookup,
+} from "~/domain/surface/boarding";
 import { createGenericGtfsRealtimeSource } from "~/infrastructure/realtime/genericGtfsRealtimeSource";
+import { createGenericStationsSource } from "~/infrastructure/realtime/genericStationsSource";
+import { encodeFeed, encodeSubwayTripUpdateEntity } from "../helpers/gtfs-rt-binary";
 
 // 11:58 PM in Denver, so a call just after midnight belongs to the next day.
 const now = Date.parse("2027-01-12T06:58:20Z");
@@ -59,6 +65,18 @@ const getScheduledStopTimes = Object.assign(() => Effect.succeed(new Map()), {
     ]),
 }) as ScheduledStopLookup;
 
+const getTripsByBlockStart: BlockTripLookup = (requests) =>
+  Effect.succeed(
+    new Map(
+      requests
+        .filter(
+          ({ blockId, startSeconds, serviceDate }) =>
+            [blockId, startSeconds, serviceDate].join() === "4,2400,20270112",
+        )
+        .map((request) => [blockTripKey(request), { tripId: "next", directionId: 1 }]),
+    ),
+  );
+
 let sequence = 0;
 function read(board: unknown, vehicles: unknown, maxSubrequests?: number) {
   return Effect.runPromise(
@@ -66,17 +84,7 @@ function read(board: unknown, vehicles: unknown, maxSubrequests?: number) {
       agencyId: "sample",
       now: () => now,
       getScheduledStopTimes,
-      getTripsByBlockStart: (requests) =>
-        Effect.succeed(
-          new Map(
-            requests
-              .filter(
-                ({ blockId, startSeconds, serviceDate }) =>
-                  [blockId, startSeconds, serviceDate].join() === "4,2400,20270112",
-              )
-              .map((request) => [blockTripKey(request), { tripId: "next", directionId: 1 }]),
-          ),
-        ),
+      getTripsByBlockStart,
       getSourceAgencyScope: () =>
         Effect.succeed({
           routeIds: new Set(["R5"]),
@@ -195,4 +203,71 @@ it("keeps a bus ending its run at the hub, named only when its block proves the 
   ]);
   const end = { stopId: "13", stopSequence: 3 };
   expect(terminatingPredictions(arrivals, () => end).size).toBe(0);
+});
+
+it("adds a hub's next departures to the export's, listing each bus once", async () => {
+  const exported = (tripId: string, vehicleId: string, stopId: string, time: number) =>
+    encodeSubwayTripUpdateEntity({
+      ...{ entityId: tripId, tripId, vehicleId, routeId: "R5", stopId, stopSequence: 3 },
+      arrivalTimeSec: time / 1000,
+    });
+  const readHub = async (...rows: ReturnType<typeof row>[]) => {
+    const source = createGenericStationsSource({
+      ...{ agencyId: "sample", now: () => now, routeType: "bus" },
+      ...{ getScheduledStopTimes, getTripsByBlockStart },
+      getTripTerminals: () =>
+        Effect.succeed(
+          new Map([
+            ["published", { stopId: "13", stopSequence: 3 }],
+            ["next", { stopId: "11", stopSequence: 2 }],
+          ]),
+        ),
+      stations: [
+        {
+          ...{ id: "hub", name: "Hub", lat: 40, lon: -105, lines: ["R5"] },
+          platformIds: ["12", "13"],
+        },
+      ],
+      feeds: [
+        { kind: "trip_updates", format: "protobuf", url: "https://export.test/trips.pb" },
+        {
+          ...{ kind: "etaspot_boards", format: "json", timeZone: "America/Denver" },
+          url: `https://etaspot-${++sequence}.test/service.php`,
+          routeMap: { "5": "R5" },
+          stopIdAliases: "static-id",
+        },
+      ],
+      fetch: (async (input) => {
+        const url = new URL(input instanceof Request ? input.url : String(input));
+        if (url.hostname === "export.test")
+          return new Response(
+            new Uint8Array(
+              encodeFeed(now / 1000, [
+                exported("published", "ending", "13", at("12T00:36")),
+                // Added since the seed, so only the bus number ties it to its board row.
+                exported("unseeded", "held", "12", at("12T00:05")),
+              ]),
+            ),
+          );
+        const wanted = url.searchParams.get("stopIDs")?.split(",");
+        const body = {
+          get_stop_etas: board(...rows.filter(({ stopID }) => wanted?.includes(String(stopID)))),
+          get_vehicles: fleet(...["ending", "held", "stuck"].map((id) => bus(id))),
+          get_stops: { get_stops: [8, 9, 10].map((id) => ({ id, extID: String(id + 4) })) },
+        }[url.searchParams.get("service")!];
+        return Response.json(body, { headers: { Date: new Date(now).toUTCString() } });
+      }) as typeof fetch,
+    });
+    const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
+    expect(card.arrivalsStale).toBeFalsy();
+    return card.arrivals.flatMap(({ times }) => times).sort();
+  };
+  const departures = [at("12T00:05"), at("12T00:40")];
+  const ending = { minutes: 38, time: "12:36AM", schedule: "12:32AM", blockID: 4 };
+  const stuck = row(8, "stuck", { minutes: 30 });
+  expect(await readHub(row(9, "ending", ending), row(8, "held"), stuck)).toEqual(departures);
+  // Its last trip can also end at another stop, leaving only an on-time row where the next starts.
+  const start = { minutes: 42, time: "12:40AM", schedule: "12:40AM", scheduleNumber: "00:40-A" };
+  expect(await readHub(row(9, "ending", { ...start, blockID: 4 }))).toEqual(departures);
+  expect(await readHub(row(9, "ending", { ...start, blockID: 5 }))).toEqual([at("12T00:05")]);
 });

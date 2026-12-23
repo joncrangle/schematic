@@ -36,7 +36,9 @@
       "lon": -90.62111
     }
   ],
-  "routeShortNames": { "22": "IR" },
+  "routeShortNames": {
+    "22": "IR"
+  },
   "popularSurfaceRoutes": ["76123", "76117", "76119", "76122", "76120", "76125", "76126", "76124"],
   "modes": ["bus"],
   "stationService": {
@@ -76,6 +78,40 @@
         "tripDirectionSource": "static",
         "predictionTimeSource": "static-with-delay",
         "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "etaspot_boards",
+        "url": "https://citibuspublic.etaspot.net/service.php",
+        "format": "json",
+        "pollIntervalSeconds": 30,
+        "timeZone": "America/Chicago",
+        "routeMap": {
+          "20": "76126",
+          "18": "76125",
+          "16": "76124",
+          "14": "76123",
+          "12": "76122",
+          "10": "76121",
+          "8": "76120",
+          "6": "76119",
+          "4": "76118",
+          "2": "76117",
+          "22": "22"
+        },
+        "routeAbbreviations": {
+          "IR": "22",
+          "10": "76117",
+          "9": "76118",
+          "8": "76119",
+          "7": "76120",
+          "6": "76121",
+          "5": "76122",
+          "4": "76123",
+          "3": "76124",
+          "2": "76125",
+          "1": "76126"
+        },
+        "stopIdAliases": "static-id"
       }
     ]
   },

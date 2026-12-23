@@ -589,6 +589,14 @@ it("lists the trips running between two instants, whichever service day they bel
     ["P", at("00:50")],
     ["Q", at("01:20")],
   ]);
+  // A feed can keep running trips its calendar removed that day.
+  const holiday = await lookupFor(route, "2026-10-26T12:00:00Z");
+  const removed = (ignore?: true) => {
+    const day = (clock: string) => Date.parse(`2026-10-26T${clock}:00-04:00`);
+    return Effect.runPromise(holiday.tripsBetween!(["R"], day("06:00"), day("06:30"), ignore));
+  };
+  expect(await removed()).toEqual([]);
+  expect(await removed(true)).toMatchObject([{ tripId: "morning", isRemoved: true }]);
 });
 
 /** One route and trip per service id, on calendars that end where each row says. */

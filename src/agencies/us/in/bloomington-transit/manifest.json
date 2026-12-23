@@ -86,6 +86,46 @@
         "predictionTimeSource": "static-with-delay",
         "ignoreCalendarRemovals": true,
         "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "etaspot_boards",
+        "url": "https://bloomingtontransit.etaspot.net/service.php",
+        "ignoreCalendarRemovals": true,
+        "format": "json",
+        "pollIntervalSeconds": 30,
+        "timeZone": "America/New_York",
+        "routeMap": {
+          "1": "1",
+          "6": "2S",
+          "9": "2W",
+          "15": "3E",
+          "13": "4S",
+          "4": "4W",
+          "5": "5",
+          "10": "6-1",
+          "7": "7",
+          "8": "9-1",
+          "11": "11",
+          "3": "122928"
+        },
+        "routeAbbreviations": {
+          "1": "1",
+          "11": "11",
+          "12": "12",
+          "16": "122928",
+          "14": "14",
+          "2S": "2S",
+          "2W": "2W",
+          "3": "3E",
+          "4S": "4S",
+          "4W": "4W",
+          "5": "5",
+          "6": "6-1",
+          "7": "7",
+          "9": "9-1",
+          "9L": "9L"
+        },
+        "stopIdAliases": "static-id"
       }
     ]
   },

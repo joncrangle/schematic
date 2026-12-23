@@ -59,6 +59,8 @@ export interface BlockTripRequest {
   readonly startSeconds: number;
   /** Service date as `yyyyMMdd`. */
   readonly serviceDate: string;
+  /** Reads the weekly pattern alone, for a trip whose date the calendar removed. */
+  readonly ignoreCalendarRemovals?: true;
 }
 export interface BlockTrip {
   readonly tripId: string;
