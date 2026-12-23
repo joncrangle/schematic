@@ -904,6 +904,8 @@ import oleanAreaTransitSystemManifestRaw from "./us/ny/olean-area-transit-system
 import oleanAreaTransitSystemSchematicRaw from "./us/ny/olean-area-transit-system/schematic.json";
 import detroitDdotManifestRaw from "./us/mi/detroit-ddot/manifest.json";
 import detroitDdotSchematicRaw from "./us/mi/detroit-ddot/schematic.json";
+import citibusManifestRaw from "./us/tx/citibus/manifest.json";
+import citibusSchematicRaw from "./us/tx/citibus/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -1387,4 +1389,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(oleanAreaTransitSystemManifestRaw, oleanAreaTransitSystemSchematicRaw),
   lazyDefinition(detroitDdotManifestRaw, detroitDdotSchematicRaw),
   lazyDefinition(murfreesboroTransitManifestRaw, murfreesboroTransitSchematicRaw),
+  lazyDefinition(citibusManifestRaw, citibusSchematicRaw),
 ];

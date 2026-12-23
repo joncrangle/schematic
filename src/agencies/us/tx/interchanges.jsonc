@@ -38,6 +38,23 @@
     ]
   },
   {
+    "id": "citibus-flixbus-us-downtowntransferplaza",
+    "endpoints": [
+      {
+        "agencyId": "citibus",
+        "stationName": "Downtown Transfer Plaza",
+        "stationId": "downtown-transfer-plaza"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Lubbock Citibus DT Transfer Plaza",
+        "feedStopIds": [
+          "9ff30d53-eb2f-48f4-a952-1e815b3bc425"
+        ]
+      }
+    ]
+  },
+  {
     "id": "concho-valley-transit-flixbus-us-sanangelotransitcenter",
     "endpoints": [
       {
