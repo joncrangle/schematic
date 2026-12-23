@@ -49,6 +49,32 @@ it("still lists a bus when the stops after it can't be read", async () => {
   });
 });
 
+it("marks the board partial when no later stop shows which line a bus is running", async () => {
+  expect(await readHub({ "8": {}, "13": 3, "14": {} })).toMatchObject({
+    partial: true,
+    arrivals: [{ stopId: "HUB", vehicleId: "4" }],
+  });
+});
+
+it("holds a due bus for its minute only, and lists both laps of one bus", async () => {
+  const board = (stop: string, age: number, ...minutes: number[]) => ({
+    etas: { [stop]: { etas: minutes.map((avg) => ({ avg, bus_id: 4, route: 1 })) } },
+    calculation_time: now / 1000 - age,
+  });
+  const after = board("8", 0, 2, 22, 42);
+  const read = (age: number) =>
+    readHub({ "8": after, "13": board("13", age, 40, 0, 20), "14": {} });
+  const due = await read(30);
+  expect(due.partial).toBe(false);
+  expect(due.arrivals.map(({ predictedTime }) => predictedTime)).toEqual([
+    now + 30_000,
+    now + 1_170_000,
+    now + 2_370_000,
+  ]);
+  expect(new Set(due.arrivals.map(({ tripId }) => tripId)).size).toBe(3);
+  expect((await read(240)).arrivals).toHaveLength(2);
+});
+
 it("reads a stop with no bus due, but refuses a board that has stopped updating", async () => {
   expect(await readHub({ "8": {}, "13": {}, "14": {} })).toEqual({ arrivals: [], partial: false });
   const stale = { etas: { "13": { etas: [] } }, calculation_time: now / 1000 - 600 };

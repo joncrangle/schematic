@@ -19,6 +19,8 @@ const MAX_REQUESTS_PER_READ = 14;
 const MAX_AGE_MS = 5 * 60_000;
 /** Boards are timed apart and in whole minutes, so a later stop can read slightly earlier. */
 const NEXT_STOP_SLACK_MS = 90_000;
+/** A whole-minute estimate stays due until its minute is over. */
+const DUE_MS = 60_000;
 
 const decodeBoard = Schema.decodeUnknownSync(
   Schema.Struct({
@@ -87,16 +89,19 @@ async function readBoard(feed: Feed, options: Options, stop: string): Promise<Bo
   return { estimates: items, partial };
 }
 
-/** The static route a bus serves at a stop, or undefined for one this feed doesn't map. */
+/**
+ * The static route a bus serves at a stop, or undefined for one this feed doesn't map.
+ * `guessed` means two lines share the stop and no later stop shows which one the bus is running.
+ */
 function routeAt(
   feed: Feed,
   stop: string,
   { busId, route, time }: Estimate,
   boards: ReadonlyMap<string, Board>,
-): string | undefined {
-  if (!feed.sharedLoop?.routeIds.includes(route)) return feed.routeIds[route];
+): { readonly routeId?: string; readonly guessed?: true } {
+  if (!feed.sharedLoop?.routeIds.includes(route)) return { routeId: feed.routeIds[route] };
   const line = feed.sharedLoop.stopRoutes[stop];
-  if (line === undefined || typeof line === "string") return line;
+  if (line === undefined || typeof line === "string") return { routeId: line };
   // The stop a bus reaches soonest after this one shows which line it is running here.
   const next = Object.entries(line)
     .flatMap(([nextStop, routeId]) =>
@@ -105,8 +110,8 @@ function routeAt(
         .map((other) => ({ routeId, time: other.time })),
     )
     .sort((a, b) => a.time - b.time)[0];
-  // A bus still calls here when its next stop can't be read, so it is listed either way.
-  return next?.routeId ?? Object.values(line)[0];
+  // The bus still calls here, so it is listed either way.
+  return next ? { routeId: next.routeId } : { routeId: Object.values(line)[0], guessed: true };
 }
 
 export async function fetchDowntownerArrivals(
@@ -137,9 +142,19 @@ export async function fetchDowntownerArrivals(
   if (failure && !stops.some(([stop]) => boards.has(stop)))
     throw new Error("Downtowner departure boards unavailable", failure);
   const now = (options.now ?? Date.now)();
-  const arrivals = stops.flatMap(([stop, stopId]) =>
-    (boards.get(stop)?.estimates ?? []).flatMap((estimate): ArrivalPrediction[] => {
-      const routeId = routeAt(feed, stop, estimate, boards);
+  let guessed = false;
+  const arrivals = stops.flatMap(([stop, stopId]) => {
+    const visits = new Map<string, number>();
+    const estimates = [...(boards.get(stop)?.estimates ?? [])].sort((a, b) => a.time - b.time);
+    return estimates.flatMap((estimate): ArrivalPrediction[] => {
+      // A bus listed for two laps needs an id for each, or one replaces the other.
+      const bus = `downtowner:${estimate.route}:${estimate.busId}`;
+      const visit = (visits.get(bus) ?? 0) + 1;
+      visits.set(bus, visit);
+      if (now - estimate.time >= DUE_MS) return [];
+      const named = routeAt(feed, stop, estimate, boards);
+      const { routeId } = named;
+      guessed ||= named.guessed === true;
       if (
         routeId === undefined ||
         (options.routeIds?.size && !options.routeIds.has(routeId)) ||
@@ -149,7 +164,7 @@ export async function fetchDowntownerArrivals(
       const sign = feed.destinations?.[estimate.route];
       return [
         {
-          tripId: `downtowner:${estimate.route}:${estimate.busId}`,
+          tripId: visit === 1 ? bus : `${bus}:${visit}`,
           routeId,
           stopId,
           vehicleId: estimate.busId,
@@ -158,18 +173,18 @@ export async function fetchDowntownerArrivals(
           ...(sign && sign.stopId !== stopId ? { headsign: sign.name } : {}),
           runsWholeLine: true,
           stopSequence: 0,
-          // A whole-minute "0" stays due for the rest of that minute.
           predictedTime: estimate.time < now ? now + 30_000 : estimate.time,
           delaySeconds: 0,
           scheduleRelationship: "SCHEDULED",
           isRealtime: true,
         },
       ];
-    }),
-  );
+    });
+  });
   return {
     arrivals,
     partial:
+      guessed ||
       failure !== undefined ||
       polled.length < wanted.length ||
       [...boards.values()].some((board) => board.partial),
