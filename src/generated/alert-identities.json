@@ -2148,6 +2148,17 @@
       },
       "tripBuckets": 1
     },
+    "mountain-line-missoula": {
+      "sourceHash": "1013a1c31394a4b3dafd9b20692f48ef74dcc366068b456de1d4277ccc17f555",
+      "generation": "9e61f329bc76a1db6646a7a3ee4476eb99165e9dbba30512a7e8a8a8d4272a52",
+      "trips": {
+        "0": {
+          "hash": "a25d4ddaa6450a96b6825d2ef6b88304d271cd432252e3d2f523b41771e7620b",
+          "bytes": 10701
+        }
+      },
+      "tripBuckets": 1
+    },
     "mta-bus": {
       "sourceHash": "28e46cecc1a1697d8e6d996affca3323e5d8094e2d1d2668b91b57eab44b3c86",
       "generation": "80239af88e7c3460dc2febaa00b0586f0870069956dbac5432d2b4a12777fcb9",

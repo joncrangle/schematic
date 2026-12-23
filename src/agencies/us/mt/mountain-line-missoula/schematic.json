@@ -1,0 +1,550 @@
+{
+  "viewBoxWidth": 1140,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "12",
+      "name": "Route 12",
+      "color": "#507255",
+      "points": [
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 668,
+          "y": 468
+        },
+        {
+          "x": 668,
+          "y": 660
+        },
+        {
+          "x": 520,
+          "y": 808
+        },
+        {
+          "x": 420,
+          "y": 808
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2",
+      "color": "#C5308E",
+      "points": [
+        {
+          "x": 600,
+          "y": 388
+        },
+        {
+          "x": 520,
+          "y": 388
+        },
+        {
+          "x": 392,
+          "y": 260
+        },
+        {
+          "x": 330,
+          "y": 260
+        },
+        {
+          "x": 300,
+          "y": 290
+        },
+        {
+          "x": 300,
+          "y": 468
+        },
+        {
+          "x": 432,
+          "y": 600
+        },
+        {
+          "x": 440,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Route 11",
+      "color": "#8D3616",
+      "points": [
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 420,
+          "y": 400
+        },
+        {
+          "x": 330,
+          "y": 310
+        },
+        {
+          "x": 330,
+          "y": 260
+        },
+        {
+          "x": 250,
+          "y": 180
+        },
+        {
+          "x": 180,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Route 9",
+      "color": "#4376D1",
+      "points": [
+        {
+          "x": 600,
+          "y": 412
+        },
+        {
+          "x": 360,
+          "y": 412
+        },
+        {
+          "x": 240,
+          "y": 532
+        },
+        {
+          "x": 240,
+          "y": 604
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Route 4",
+      "color": "#CA2B38",
+      "points": [
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 1000,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Route 7",
+      "color": "#7E4894",
+      "points": [
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 440,
+          "y": 560
+        },
+        {
+          "x": 440,
+          "y": 600
+        },
+        {
+          "x": 300,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "Route 1",
+      "color": "#4A6670",
+      "points": [
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 660,
+          "y": 460
+        },
+        {
+          "x": 660,
+          "y": 540
+        },
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 440,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Route 6",
+      "color": "#F08F2D",
+      "points": [
+        {
+          "x": 596,
+          "y": 400
+        },
+        {
+          "x": 596,
+          "y": 608
+        },
+        {
+          "x": 240,
+          "y": 608
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transfer-center",
+      "name": "Mountain Line Transfer Center",
+      "x": 600,
+      "y": 400,
+      "lines": ["1", "2", "4", "6", "7", "9", "11", "12"],
+      "label": {
+        "x": 628,
+        "y": 368,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "university",
+      "name": "University of Montana",
+      "x": 664,
+      "y": 520,
+      "lines": ["1", "12"],
+      "label": {
+        "x": 696,
+        "y": 526,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "southgate-mall",
+      "name": "Southgate Mall",
+      "x": 440,
+      "y": 604,
+      "lines": ["1", "2", "6", "7"],
+      "label": {
+        "x": 468,
+        "y": 646,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "state-office",
+      "name": "State Office Complex",
+      "x": 330,
+      "y": 260,
+      "lines": ["2", "11"],
+      "label": {
+        "x": 358,
+        "y": 232,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "airport",
+      "name": "Missoula Airport",
+      "x": 180,
+      "y": 180,
+      "lines": ["11"],
+      "label": {
+        "x": 180,
+        "y": 145,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "community-medical",
+      "name": "Community Medical Center",
+      "x": 240,
+      "y": 606,
+      "lines": ["6", "9"],
+      "label": {
+        "x": 240,
+        "y": 648,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 300,
+      "y": 740,
+      "lines": ["7"],
+      "label": {
+        "x": 300,
+        "y": 775,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "gharrett",
+      "name": "55th & Gharrett",
+      "x": 420,
+      "y": 808,
+      "lines": ["12"],
+      "label": {
+        "x": 392,
+        "y": 814,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "missoula-college",
+      "name": "Missoula College",
+      "x": 760,
+      "y": 400,
+      "lines": ["4"],
+      "label": {
+        "x": 760,
+        "y": 435,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bonner",
+      "name": "Bonner Post Office",
+      "x": 1000,
+      "y": 400,
+      "lines": ["4"],
+      "label": {
+        "x": 1000,
+        "y": 435,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["transfer-center", "university", "southgate-mall"],
+    "2": ["transfer-center", "state-office", "southgate-mall"],
+    "4": ["transfer-center", "missoula-college", "bonner"],
+    "6": ["transfer-center", "southgate-mall", "community-medical"],
+    "7": ["transfer-center", "southgate-mall", "walmart"],
+    "9": ["transfer-center", "community-medical"],
+    "11": ["transfer-center", "state-office", "airport"],
+    "12": ["transfer-center", "university", "gharrett"]
+  },
+  "stationAliases": {
+    "id:497": "transfer-center",
+    "id:42": "university",
+    "id:6": "university",
+    "id:46": "southgate-mall",
+    "id:71": "southgate-mall",
+    "id:38": "state-office",
+    "id:40": "state-office",
+    "id:495": "airport",
+    "id:668": "community-medical",
+    "id:736": "walmart",
+    "id:628": "gharrett",
+    "id:630": "missoula-college",
+    "id:607": "bonner"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 530,
+      "y": 578,
+      "color": "#4A6670",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 268,
+      "y": 380,
+      "color": "#C5308E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 880,
+      "y": 368,
+      "color": "#CA2B38",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 340,
+      "y": 576,
+      "color": "#F08F2D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 348,
+      "y": 728,
+      "color": "#7E4894",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 206,
+      "y": 560,
+      "color": "#4376D1",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 256,
+      "y": 226,
+      "color": "#8D3616",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 702,
+      "y": 620,
+      "color": "#507255",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 100,
+      "maxX": 1100,
+      "minY": 110,
+      "maxY": 850
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -114.083,
+    "refLonEast": -113.865,
+    "refXWest": 180,
+    "refXEast": 1000,
+    "refLatNorth": 46.919,
+    "refLatSouth": 46.82,
+    "refYNorth": 180,
+    "refYSouth": 808
+  },
+  "stationIndex": [
+    {
+      "id": "628",
+      "schematicId": "gharrett",
+      "name": "55th & Gharrett",
+      "lat": 46.82043,
+      "lon": -114.043034,
+      "lines": ["12"],
+      "platformIds": ["628"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "607",
+      "schematicId": "bonner",
+      "name": "Bonner Post Office",
+      "lat": 46.872798,
+      "lon": -113.865247,
+      "lines": ["4"],
+      "platformIds": ["607"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "668",
+      "schematicId": "community-medical",
+      "name": "Community Medical Center",
+      "lat": 46.846877,
+      "lon": -114.047625,
+      "lines": ["6", "9"],
+      "platformIds": ["668"],
+      "departureRouteIds": ["6", "9"]
+    },
+    {
+      "id": "495",
+      "schematicId": "airport",
+      "name": "Missoula Airport",
+      "lat": 46.919071,
+      "lon": -114.083309,
+      "lines": ["11"],
+      "platformIds": ["495"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "630",
+      "schematicId": "missoula-college",
+      "name": "Missoula College",
+      "lat": 46.865249,
+      "lon": -113.974982,
+      "lines": ["4"],
+      "platformIds": ["630"],
+      "departureRouteIds": ["4", "Short"]
+    },
+    {
+      "id": "497",
+      "schematicId": "transfer-center",
+      "name": "Mountain Line Transfer Center",
+      "lat": 46.873798,
+      "lon": -113.995609,
+      "lines": ["1", "11", "12", "2", "4", "6", "7", "9"],
+      "platformIds": ["497"],
+      "departureRouteIds": ["1", "10", "11", "12", "14", "2", "3", "4", "5", "6", "7", "9", "Short"]
+    },
+    {
+      "id": "southgate-mall",
+      "schematicId": "southgate-mall",
+      "name": "Southgate Mall",
+      "lat": 46.846751,
+      "lon": -114.02658,
+      "lines": ["1", "2", "6", "7"],
+      "platformIds": ["46", "71"],
+      "departureRouteIds": ["1", "2", "6", "7"]
+    },
+    {
+      "id": "state-office",
+      "schematicId": "state-office",
+      "name": "State Office Complex",
+      "lat": 46.887077,
+      "lon": -114.030199,
+      "lines": ["11", "2"],
+      "platformIds": ["38", "40"],
+      "departureRouteIds": ["11", "2"]
+    },
+    {
+      "id": "university",
+      "schematicId": "university",
+      "name": "University of Montana",
+      "lat": 46.860284,
+      "lon": -113.989357,
+      "lines": ["1", "12"],
+      "platformIds": ["42", "6"],
+      "departureRouteIds": ["1", "12"]
+    },
+    {
+      "id": "736",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 46.832276,
+      "lon": -114.046515,
+      "lines": ["7"],
+      "platformIds": ["736"],
+      "departureRouteIds": ["7"]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "mountain-line-missoula",
+  "name": "Mountain Line",
+  "shortName": "Mountain Line",
+  "serviceArea": "Missoula and Bonner, Montana",
+  "brandColor": "#2A5C9A",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "mt"
+  },
+  "bounds": [
+    {
+      "minLat": 46.815,
+      "maxLat": 46.93,
+      "minLon": -114.095,
+      "maxLon": -113.93
+    },
+    {
+      "minLat": 46.84,
+      "maxLat": 46.93,
+      "minLon": -113.95,
+      "maxLon": -113.86
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Mountain Line Transfer Center",
+      "lat": 46.874,
+      "lon": -113.996
+    },
+    {
+      "name": "Southgate Mall",
+      "lat": 46.847,
+      "lon": -114.026
+    },
+    {
+      "name": "Missoula Airport",
+      "lat": 46.919,
+      "lon": -114.083
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "2", "4", "6", "7", "9", "11", "12"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Missoula Urban Transportation District (Mountain Line)",
+    "url": "https://mountainline.com/about/data-portal/",
+    "license": "Data provided by the Missoula Urban Transportation District. No explicit data licence was found for the published GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Mountain Line GTFS",
+        "url": "https://mountainline.com/files/MUTD_GTFS.zip",
+        "cacheFileName": "mountain-line-missoula-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#2A5C9A",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://bt.mountainline.com/gtfsrt/vehicles",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://bt.mountainline.com/gtfsrt/trips",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://bt.mountainline.com/gtfsrt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "rss",
+      "url": "https://mountainline.com/category/rider-alerts/feed/",
+      "expiryPolicy": "feed-presence",
+      "feedCapacity": 10,
+      "descriptionField": "content:encoded",
+      "routeIdsFromTitle": true,
+      "language": "en",
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Denver",
+    "titleDateTimezone": "America/Denver",
+    "lineIds": ["1", "2", "4", "6", "7", "9", "11", "12"],
+    "rules": [
+      {
+        "priority": 100,
+        "match": {
+          "textPatterns": ["\\bending service at\\b", "\\bservice ending early\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
