@@ -3634,6 +3634,21 @@
       },
       "tripBuckets": 1
     },
+    "valley-express": {
+      "sourceHash": "13fbea10edc2bcb9f18390570ac895b84f4dcdaa311a40973ee8e10ac21f467e",
+      "generation": "48d83f2ab87da5dfb76e484a279c138699dc865c2c1022a6c9685c919a196c0d",
+      "scope": {
+        "hash": "353871f0d9f407600603ba2a555e537b6d48fcec37183f9c7d37008d70aca13d",
+        "bytes": 2335
+      },
+      "trips": {
+        "0": {
+          "hash": "f07a811431a6ad151118ee0b87f2b19018bcb3621f58976cee700fce24c61be5",
+          "bytes": 1385
+        }
+      },
+      "tripBuckets": 1
+    },
     "valley-metro-roanoke": {
       "sourceHash": "80c97243184923822630f04445f4ed38dcfd603fa0fb54761913192c9ff17574",
       "generation": "679e096996919d3d0417790dcb3b0bb1bef523da39dd865adb59239945417b2d",
