@@ -71,6 +71,21 @@
       ]
     },
     {
+      "id": "flixbus-us-votran-daytonabeach",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Daytona Beach",
+          "feedStopIds": ["9b6abe76-3ecb-11ea-8017-02437075395e"]
+        },
+        {
+          "agencyId": "votran",
+          "stationName": "TANGER OUTLET MALL",
+          "feedStopIds": ["3104"]
+        }
+      ]
+    },
+    {
       "id": "flixbus-us-lanta-lvia",
       "endpoints": [
         {
