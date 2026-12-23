@@ -52,6 +52,8 @@ const MEDIA = new Set(["img", "iframe", "video", "object", "embed", "picture", "
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 const PUBLISHED = /^Published:?\s+(.+)$/i;
 const EFFECTIVE = /^Effective:?\s+([0-9]{1,2})\/([0-9]{1,2})\/([0-9]{4})$/i;
+/** A sentence that brings the whole service back, unlike a route's or a detour's. */
+const SERVICE_RESUMES = /(?:^|[.!?] )(?:(?:regular|normal|all|bus) )?service (?:will )?resumes? /i;
 const PERIOD = /^Starts\s+(.+?)(?:\s*·\s*Ends\s+(.+))?$/i;
 const STAMP =
   /^([a-z]{3})[a-z]*\.?\s+([0-9]{1,2}),\s*([0-9]{4})(?:\s+at\s+([0-9]{1,2}):([0-9]{2})\s*([ap])m(?:\s+[a-z]{2,5})?)?$/i;
@@ -510,6 +512,19 @@ export function decodeNoticeBlocks(
     }
     if (times.startsAt === 0 && times.endsAt === undefined)
       Object.assign(times, singleDay(title, lines, timeZone));
+    // An `Effective` day only starts a notice. One that says when service resumes also ends.
+    if (
+      times.endsAt === undefined &&
+      lines.some((line) => EFFECTIVE.test(line)) &&
+      wording.some((line) => SERVICE_RESUMES.test(line))
+    ) {
+      const stated = wording.filter((line) => !EFFECTIVE.test(line) && !PUBLISHED.test(line));
+      const days = statedDays(title, stated, times.publishedAt ?? now, timeZone);
+      const first = days && midnight(days.first, timeZone);
+      const endsAt = days && midnight(days.last + DAY, timeZone);
+      if (first !== undefined && endsAt !== undefined && first >= times.startsAt)
+        times.endsAt = endsAt;
+    }
     // A publication date only stands in for a period the notice does not state.
     if (isOpen()) {
       const stated = wording.filter((line) => !PUBLISHED.test(line));
