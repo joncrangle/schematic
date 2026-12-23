@@ -1301,6 +1301,70 @@
   "exclusions": [
     {
       "left": {
+        "agencyId": "detroit-ddot",
+        "stationName": "Fort & Third",
+        "feedStopIds": ["3448", "3449"]
+      },
+      "right": { "agencyId": "flixbus-us", "stationId": "detroit", "stationName": "Detroit" }
+    },
+    {
+      "left": {
+        "agencyId": "detroit-ddot",
+        "stationName": "Fort & Cabacier",
+        "feedStopIds": ["3443", "3444"]
+      },
+      "right": { "agencyId": "flixbus-us", "stationId": "detroit", "stationName": "Detroit" }
+    },
+    {
+      "left": {
+        "agencyId": "detroit-ddot",
+        "stationName": "Fort & Fifth",
+        "feedStopIds": ["3446", "3447"]
+      },
+      "right": { "agencyId": "flixbus-us", "stationId": "detroit", "stationName": "Detroit" }
+    },
+    {
+      "left": {
+        "agencyId": "detroit-ddot",
+        "stationName": "Fort & Sixth",
+        "feedStopIds": ["3445"]
+      },
+      "right": { "agencyId": "flixbus-us", "stationId": "detroit", "stationName": "Detroit" }
+    },
+    {
+      "left": {
+        "agencyId": "detroit-ddot",
+        "stationName": "Lafayette & Eighth",
+        "feedStopIds": ["1570"]
+      },
+      "right": { "agencyId": "flixbus-us", "stationId": "detroit", "stationName": "Detroit" }
+    },
+    {
+      "left": {
+        "agencyId": "detroit-ddot",
+        "stationName": "Lafayette & Fifth",
+        "feedStopIds": ["1574"]
+      },
+      "right": { "agencyId": "flixbus-us", "stationId": "detroit", "stationName": "Detroit" }
+    },
+    {
+      "left": {
+        "agencyId": "detroit-ddot",
+        "stationName": "Lafayette & Sixth",
+        "feedStopIds": ["1572", "1573"]
+      },
+      "right": { "agencyId": "flixbus-us", "stationId": "detroit", "stationName": "Detroit" }
+    },
+    {
+      "left": {
+        "agencyId": "detroit-ddot",
+        "stationName": "Lafayette & Third",
+        "feedStopIds": ["1576", "1577"]
+      },
+      "right": { "agencyId": "flixbus-us", "stationId": "detroit", "stationName": "Detroit" }
+    },
+    {
+      "left": {
         "agencyId": "metro-transit-minneapolis",
         "stationId": "second-washington",
         "stationName": "2nd & Washington"

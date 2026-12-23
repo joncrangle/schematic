@@ -1,0 +1,248 @@
+{
+  "id": "detroit-ddot",
+  "name": "Detroit Department of Transportation",
+  "shortName": "DDOT",
+  "serviceArea": "Detroit, Michigan",
+  "brandColor": "#004445",
+  "locale": "en-US",
+  "timezone": "America/Detroit",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "mi"
+  },
+  "bounds": [
+    {
+      "minLat": 42.3426,
+      "maxLat": 42.475,
+      "minLon": -83.335,
+      "maxLon": -82.91
+    },
+    {
+      "minLat": 42.2595,
+      "maxLat": 42.3426,
+      "minLon": -83.335,
+      "maxLon": -83.0865
+    },
+    {
+      "minLat": 42.314,
+      "maxLat": 42.3426,
+      "minLon": -83.0865,
+      "maxLon": -83.064
+    },
+    {
+      "minLat": 42.3201,
+      "maxLat": 42.3426,
+      "minLon": -83.064,
+      "maxLon": -83.039
+    },
+    {
+      "minLat": 42.3252,
+      "maxLat": 42.3426,
+      "minLon": -83.039,
+      "maxLon": -83.02
+    },
+    {
+      "minLat": 42.3301,
+      "maxLat": 42.3426,
+      "minLon": -83.02,
+      "maxLon": -82.961
+    },
+    {
+      "minLat": 42.3352,
+      "maxLat": 42.3426,
+      "minLon": -82.961,
+      "maxLon": -82.949
+    }
+  ],
+  "focus": {
+    "lat": 42.3325,
+    "lon": -83.0515
+  },
+  "cityPresets": [
+    {
+      "name": "Rosa Parks Transit Center",
+      "lat": 42.3332,
+      "lon": -83.0525
+    },
+    {
+      "name": "Jason Hargrove Transit Center",
+      "lat": 42.445,
+      "lon": -83.117
+    }
+  ],
+  "popularSurfaceRoutes": ["2", "3", "4", "5", "6", "7", "8"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Detroit Department of Transportation (DDOT)",
+    "url": "https://detroitmi.gov/departments/detroit-department-transportation",
+    "license": "Static GTFS published by the City of Detroit and departures from the anonymous endpoints of the city's ddot.info rider site. No reuse terms were found for either and no refusal of reuse was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "DDOT GTFS",
+        "url": "https://detroitmi.gov/Portals/0/docs/deptoftransportation/pdfs/ddot_gtfs.zip",
+        "cacheFileName": "detroit-ddot-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#004445",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "station_departures",
+        "format": "json",
+        "url": "https://ddot.info/.netlify/functions/stop?stopId={stopId}",
+        "pollIntervalSeconds": 30,
+        "responseMapping": {
+          "routesPath": "arrivals",
+          "routeIdField": "routeId",
+          "departuresField": "$",
+          "timeField": "time",
+          "timeFormat": "epoch-seconds",
+          "directionField": "directionId",
+          "tripIdField": "tripId"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "url": "https://detroitmi.gov/departments/detroit-department-transportation/route-updates",
+      "parser": "notice-blocks",
+      "noticeBlocks": {
+        "block": ".field--name-description"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "requestTimeoutMs": 8000,
+      "cloudflareMaxCrawlPages": 1,
+      "runtimeUserAgent": "named",
+      "pollIntervalSeconds": 900
+    },
+    {
+      "type": "web",
+      "url": "https://detroitmi.gov/departments/detroit-department-transportation",
+      "parser": "notice-blocks",
+      "noticeBlocks": {
+        "block": ".dt-yellow"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "requestTimeoutMs": 8000,
+      "cloudflareMaxCrawlPages": 1,
+      "runtimeUserAgent": "named",
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Detroit",
+    "lineIds": ["2", "3", "4", "5", "6", "7", "8"],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus )?service (today|until further notice)\\b",
+            "\\b(will not (be )?(run|running|operate|operating)|not (running|operating)) (today|tonight|until further notice)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "excludeEffects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 450,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(detour\\w*|re-?rout\\w*|construction|closed|closures?|not be able to (service|serve))\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 400,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "MODIFIED_SERVICE"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
