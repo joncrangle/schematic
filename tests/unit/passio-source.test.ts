@@ -86,6 +86,16 @@ describe("Passio stop reads", () => {
     ).rejects.toThrow();
   });
 
+  it("reads only a placeholder that says no vehicles as an empty board", async () => {
+    const board = (eta: string) =>
+      fetchPassioArrivals(
+        { ...feed, url: `https://passio.example.test/${encodeURIComponent(eta)}` },
+        { fetch: async () => Response.json({ ETAs: { "0000": [{ eta }] } }), now: () => now },
+      );
+    await expect(board("no vehicles")).resolves.toEqual({ arrivals: [], partial: false });
+    await expect(board("error")).rejects.toThrow();
+  });
+
   it("reads the placeholder for a network with no vehicles as a quiet fleet", async () => {
     const source = createPassioRealtimeSource({
       agencyId: "sample",

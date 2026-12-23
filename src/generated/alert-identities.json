@@ -3381,6 +3381,17 @@
       },
       "tripBuckets": 16
     },
+    "ruraltransit-thurston": {
+      "sourceHash": "67939be31ff8c0e4f4b9b427f2aa1fe763a4b2ec3343c795951f950da97c61b9",
+      "generation": "f4facc97c860324fa7e27b7eb804de76e43bf7f02e18966a649ea2eaef9e74d6",
+      "trips": {
+        "0": {
+          "hash": "45a8caa93e84dc674bc94c805f80afa08a99fd8cfed867ec77a6bf281f3a1556",
+          "bytes": 125
+        }
+      },
+      "tripBuckets": 1
+    },
     "rvta": {
       "sourceHash": "18091e6e469de9deddb916ceb1aa3aef8394fc739f3b916b5fcd2e3a70d2d715",
       "generation": "ac276843cd9e1dc0c50c6969c8f7f822b47f5fdd660dce61e81718ec1b832729",

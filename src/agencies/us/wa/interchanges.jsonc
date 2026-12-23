@@ -650,6 +650,84 @@
     }
   },
   {
+    "id": "intercity-transit-ruraltransit-thurston-tumwatercapital",
+    "endpoints": [
+      {
+        "agencyId": "intercity-transit",
+        "stationName": "Capitol Blvd at Tumwater Blvd [nb]",
+        "feedStopIds": [
+          "1109",
+          "62",
+          "77",
+          "78",
+          "879",
+          "939",
+          "996",
+          "997"
+        ]
+      },
+      {
+        "agencyId": "ruraltransit-thurston",
+        "stationName": "Tumwater - Capital",
+        "stationId": "tumwater-capital"
+      }
+    ]
+  },
+  {
+    "id": "intercity-transit-ruraltransit-thurston-tumwatersquare",
+    "endpoints": [
+      {
+        "agencyId": "intercity-transit",
+        "stationName": "Tumwater Square",
+        "stationId": "tumwater-square",
+        "feedStopIds": [
+          "10",
+          "109",
+          "150",
+          "48",
+          "49",
+          "81",
+          "893"
+        ]
+      },
+      {
+        "agencyId": "ruraltransit-thurston",
+        "stationName": "Tumwater Square",
+        "stationId": "tumwater-square"
+      }
+    ],
+    "badgeOffsets": {
+      "intercity-transit": {
+        "dx": -86.3,
+        "dy": -28
+      },
+      "ruraltransit-thurston": {
+        "dx": 0,
+        "dy": -36
+      }
+    }
+  },
+  {
+    "id": "intercity-transit-ruraltransit-thurston-yelmhwy5073rdave",
+    "endpoints": [
+      {
+        "agencyId": "intercity-transit",
+        "stationName": "Yelm Ave at 3rd St [eb]",
+        "feedStopIds": [
+          "741",
+          "788",
+          "812",
+          "920"
+        ]
+      },
+      {
+        "agencyId": "ruraltransit-thurston",
+        "stationName": "Yelm - Hwy 507 - 3rd Ave",
+        "stationId": "yelm"
+      }
+    ]
+  },
+  {
     "id": "intercity-transit-st-express-lakewood-station",
     "endpoints": [
       {
