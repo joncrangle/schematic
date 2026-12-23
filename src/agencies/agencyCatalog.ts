@@ -582,6 +582,8 @@ import clackamasConnectsManifestRaw from "./us/or/clackamas-connects/manifest.js
 import clackamasConnectsSchematicRaw from "./us/or/clackamas-connects/schematic.json";
 import citylinkNorthManifestRaw from "./us/id/citylink-north/manifest.json";
 import citylinkNorthSchematicRaw from "./us/id/citylink-north/schematic.json";
+import canbyAreaTransitManifestRaw from "./us/or/canby-area-transit/manifest.json";
+import canbyAreaTransitSchematicRaw from "./us/or/canby-area-transit/schematic.json";
 import keyWestTransitManifestRaw from "./us/fl/key-west-transit/manifest.json";
 import keyWestTransitSchematicRaw from "./us/fl/key-west-transit/schematic.json";
 import rtdDenverManifestRaw from "./us/co/rtd-denver/manifest.json";
@@ -1185,6 +1187,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(windhamRegionTransitManifestRaw, windhamRegionTransitSchematicRaw),
   lazyDefinition(keyWestTransitManifestRaw, keyWestTransitSchematicRaw),
   lazyDefinition(citylinkNorthManifestRaw, citylinkNorthSchematicRaw),
+  lazyDefinition(canbyAreaTransitManifestRaw, canbyAreaTransitSchematicRaw),
   lazyDefinition(ncrtdManifestRaw, ncrtdSchematicRaw),
   lazyDefinition(scrtdManifestRaw, scrtdSchematicRaw),
   lazyDefinition(hernandoCountyThebusManifestRaw, hernandoCountyThebusSchematicRaw),

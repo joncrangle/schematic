@@ -132,7 +132,19 @@
       ]
     }
   ],
-  "exclusions": [],
+  "exclusions": [
+    {
+      "left": {
+        "agencyId": "canby-area-transit",
+        "stationId": "canby-high-school",
+        "stationName": "Canby High School"
+      },
+      "right": {
+        "agencyId": "wilsonville-smart",
+        "stationName": "2nd Ave & Cedar"
+      }
+    }
+  ],
   "isolated": [
     {
       "agencyId": "philomath-connection",
