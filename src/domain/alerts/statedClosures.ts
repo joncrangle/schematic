@@ -29,6 +29,7 @@ import {
   holidayDate,
   isBesideService,
   isEarlyDay,
+  isHolidaysOwn,
   isLastTrips,
   isOperatingDetail,
   isSeasonNote,
@@ -47,8 +48,10 @@ import {
   withPlainDays,
   withoutBulletedLosses,
   withoutDayDetails,
+  withoutEmoji,
   withoutDayLabels,
   withoutJoinedDays,
+  withoutSpanishCopy,
   withoutWasteLines,
 } from "./closureWording";
 import { periodsForAlert } from "./periods";
@@ -132,7 +135,7 @@ function compile() {
       /^(?:there (?:will be|is) )?no (?<what>(?:[\p{L}&'-]+,? )*)services?(?: (?:at all|in operation|will (?:operate|run)))?$/iu,
     /** Service of no kind, or of the agency's buses along with every other kind it names. */
     anyService:
-      /^(?:(?:(?:bus|public|transit) ){0,2}|fixed-route |(?:bus|transit)(?:(?:,|,? (?:and|or)) (?:paratransit|handydart|streetcar|trolley|microtransit|on-demand|dial-a-ride))+ )$/iu,
+      /^(?:(?:(?:bus|public|transit) ){0,2}|fixed-route (?:bus )?|(?:bus|transit)(?:(?:,|,? (?:and|or)) (?:paratransit|handydart|streetcar|trolley|microtransit|on-demand|dial-a-ride))+ )$/iu,
     closedAgency: /^(?<subject>.+?) (?:(?:will be|is|are) )?closed$/iu,
     /** A brand written as one word, which stands for the agency without its city. */
     brand: /(?<= )\p{Lu}\p{Ll}+\p{Lu}\p{L}*$/u,
@@ -183,7 +186,7 @@ function compile() {
       /^(?<subject>.+) announces (?:schedule|service) changes for the (?:\d{4} )?holidays?(?: season)?$/iu,
     /** A caption of the routes a notice is posted under. */
     routesCaption:
-      /^routes? affected: (?<routes>[\p{L}\p{N}]{1,4}(?:(?:, ?| )[\p{L}\p{N}]{1,4})*)$/iu,
+      /^routes?(?: affected)?: (?<routes>[\p{L}\p{N}]{1,4}(?:(?:, ?| & | )[\p{L}\p{N}]{1,4})*)$/iu,
     /** A caption of the day a notice took effect. */
     effectiveDate: /^effective date: (\d{1,2})\/(\d{1,2})\/(\d{4}|\d{2})$/iu,
     /** A heading over each route's hours on the day named before it. */
@@ -223,6 +226,11 @@ function compile() {
       String.raw`^(?<weekday>${WEEKDAY}),? (?:(?<month>\d{1,2})/(?<day>\d{1,2})/(?<year>\d{4}|\d{2})|(?<named>${calendarDay})):?$`,
       "iu",
     ),
+    /** A line that heads the times of one holiday, as in "Christmas Eve Schedule - December 24". */
+    scheduleHeading: new RegExp(
+      String.raw`^(?<holiday>${FIXED_HOLIDAY}) (?:service )?(?:schedule|hours) ?[-\u2013\u2014:] ?(?<named>${calendarDay})$`,
+      "iu",
+    ),
     /** A line with only a date, which heads its lines when the notice has more than one. */
     bareDate: new RegExp(
       String.raw`^(?<day>${MONTH}\.? \d{1,2}(?:st|nd|rd|th)?(?:, \d{4})?):?$`,
@@ -249,7 +257,7 @@ function compile() {
     dateAlone: new RegExp(String.raw`^(?<date>${MONTH} \d{1,2}, \d{4})$`, "iu"),
     /** Page furniture and pointers that state nothing about service. */
     pointer:
-      /^(?:close (?:banner|alert|notice|message)|if you have any questions,? please (?:contact|call) [\p{L} ]+(?: at)?|please (?:find|see|view|refer to) the (?:[\p{L}]+ )?(?:schedules?|tables?) below(?: for [\p{L} ]{1,40} information)?|(?:(?:please )?see (?:the )?)?(?:specifics|(?:more )?details)(?: at)? ?:?|view the (?:[\p{L}]+ ){1,5}below for the last departure times? of each route that is ending service early)$/iu,
+      /^(?:close (?:banner|alert|notice|message)|if you have any questions,? please (?:contact|call) [\p{L} ]+(?: at)?|please (?:find|see|view|refer to) the (?:[\p{L}]+ )?(?:schedules?|tables?) below(?: for [\p{L} ]{1,40} information)?|(?:for )?more information ?:?|(?:(?:please )?see (?:the )?)?(?:specifics|(?:more )?details)(?: at)? ?:?|view the (?:[\p{L}]+ ){1,5}below for the last departure times? of each route that is ending service early)$/iu,
     /** Two eves named in short, with both dates beside them. */
     twoEves:
       /\bchristmas (?:and|&) (?=new year'?s eve ?\( ?december 24(?:th)?,? (?:and|&) (?:december )?31(?:st)? ?\))/giu,
@@ -438,11 +446,18 @@ function withoutStandingLists(text: string, agency: Agency, now: number): string
     .split(/\r?\n/u)
     .flatMap((line) => {
       const bare = plain(line);
-      if (!/\bdo(?:es)? not (?:operate|run|provide)\b/iu.test(bare)) return [line];
-      return sentencesOf(bare).flatMap((sentence) => {
+      if (!/\b(?:do(?:es)?|will) not (?:operate|run|provide)\b/iu.test(bare)) return [line];
+      const sentences = sentencesOf(bare);
+      const lists = sentences.map((sentence) => {
         const listed = standingList(sentence, now, agency.jurisdiction?.country);
-        return listed && isAgencyService(listed.subject, agency) ? listed.sentences : [sentence];
+        return listed &&
+          !compiled!.conditional.test(sentence) &&
+          isAgencyService(listed.subject, agency)
+          ? listed.sentences
+          : undefined;
       });
+      if (!lists.some(Boolean)) return [line];
+      return sentences.flatMap((sentence, index) => lists[index] ?? [sentence]);
     })
     .join("\n");
 }
@@ -620,7 +635,7 @@ function isSeparateService(sentence: string, { alertInterpretation }: Agency): b
   return (
     !!names &&
     new RegExp(
-      `^(?:(?:the )?(?:${names}) will (?:run|operate) as usual|there will be no service for (?:the )?(?:${names}) on (?:(?!\\b(?:and|or)\\b)[^.!;])+)[.!]?$`,
+      `^(?:(?:the )?(?:${names}) will (?:run|operate) (?:as usual|on an? (?:${WEEKDAY}|weekend|holiday|regular) schedule(?: from [\\d: apmnoon.\u2013-]+)?)|there will be no service for (?:the )?(?:${names}) on (?:(?!\\b(?:and|or)\\b)[^.!;])+)[.!]?$`,
       "iu",
     ).test(sentence)
   );
@@ -757,7 +772,14 @@ function isPostedOver(sentence: string, day: number): boolean {
 /** True for a caption that keeps a notice posted through the closed day. */
 function isPostedUntil(sentence: string, day: number): boolean {
   const [, month, date, year] = compiled!.effectiveUntil.exec(sentence) ?? [];
-  return !!year && Date.UTC((Number(year) % 100) + 2000, Number(month) - 1, Number(date)) >= day;
+  return (
+    !!year &&
+    Date.UTC(
+      year.length > 2 ? Number(year) : Number(year) + 2000,
+      Number(month) - 1,
+      Number(date),
+    ) >= day
+  );
 }
 
 /** When buses the day before run past midnight, the closure starts once they stop. */
@@ -792,7 +814,10 @@ function saysNothingOfService(sentence: string, agency: Agency): boolean {
   if (owner !== undefined) return !owner || isOwnName(owner.trim().replace(/'s?$/u, ""), agency);
   const announcer = announcement.exec(bare)?.groups?.subject ?? announcedAgency(sentence);
   if (announcer !== undefined) return isOwnName(announcer, agency);
-  const listed = routesCaption.exec(bare)?.groups?.routes?.toUpperCase().split(/[ ,]+/u);
+  const listed = routesCaption
+    .exec(bare)
+    ?.groups?.routes?.toUpperCase()
+    .split(/[ ,&]+/u);
   const lineIds = agency.alertInterpretation?.lineIds ?? [];
   if (!listed || lineIds.length === 0) return false;
   // A caption of only some routes may be all that a closure below it reaches.
@@ -801,6 +826,9 @@ function saysNothingOfService(sentence: string, agency: Agency): boolean {
 
 /** The day a heading gives, spelled out. Undefined when either number could be the month. */
 function headedDay(line: string): string | undefined {
+  const schedule = compiled!.scheduleHeading.exec(line)?.groups;
+  if (schedule)
+    return isHolidaysOwn(schedule.named!, schedule.holiday!) ? schedule.named : undefined;
   const { weekday, month, day, year, named } = compiled!.dateHeading.exec(line)?.groups ?? {};
   if (!weekday || named) return weekday && `${weekday}, ${named}`;
   const dayOf = (monthOfYear: number, date: number) => {
@@ -1033,7 +1061,7 @@ function sentenceClosures(
     return days.length === split.length && isInOrder ? split : [sentence];
   };
   // A title that says more than the text is read as another sentence.
-  const title = plain(alert.title);
+  const title = plain(withoutEmoji(alert.title).replace(/ ?\/ ?alerta de servicio\b/iu, ""));
   const calendar = closingCalendar(title, text) ?? holidayClosures(title, text, agency, now);
   const scheduled = compiled!.holidaySchedules.exec(title)?.groups?.subject;
   const unnamedTitle = withoutClosureNames(title, agency);
@@ -1072,7 +1100,10 @@ function sentenceClosures(
                             withoutBareDates(
                               withLinksApart(
                                 withoutRouteCaption(
-                                  withoutGreeting(calendar ?? text, agency),
+                                  withoutGreeting(
+                                    calendar ?? withoutSpanishCopy(withoutEmoji(text)),
+                                    agency,
+                                  ),
                                   agency,
                                 ),
                               ),
@@ -1319,13 +1350,21 @@ export function datedNotices(
   return [asRead({ ...alert, ...(sourceCopies ? { sourceCopies } : {}) }), ...added];
 }
 
+/** The notice's words, which are in its title alone when only a link stands under it. */
+function closureText(alert: GenericAlert): string | undefined {
+  const text = readableText(alert);
+  return text && /^\[[^\]]*\]\([^)]*\)$/u.test(text) && !/(?:\u2026|\.{3})$/u.test(alert.title)
+    ? alert.title
+    : text;
+}
+
 function addedClosures(
   alert: GenericAlert,
   timeZone: string,
   agency: Agency,
   now: number,
 ): { readonly added: readonly DatedPart[]; readonly isEveryDayRead: boolean } {
-  const text = readableText(alert);
+  const text = closureText(alert);
   // A notice about trips, stops or equipment never closes the whole service.
   if (
     text === undefined ||
