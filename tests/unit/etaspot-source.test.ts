@@ -1,6 +1,7 @@
 import * as Effect from "effect/Effect";
 import { expect, it } from "vitest";
 import type { ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
+import { blockTripKey, terminatingPredictions } from "~/domain/surface/boarding";
 import { createGenericGtfsRealtimeSource } from "~/infrastructure/realtime/genericGtfsRealtimeSource";
 
 // 11:58 PM in Denver, so a call just after midnight belongs to the next day.
@@ -34,16 +35,25 @@ const bus = (equipmentID: string, values: object = {}) => ({
   ...values,
 });
 
+const day = (baseSeconds: number) => ({ serviceDate: "20270112", baseSeconds });
 /** Stop 11 is the hub; the vendor numbers it 7. Stop 12 is untimed in the published trip. */
 const getScheduledStopTimes = Object.assign(() => Effect.succeed(new Map()), {
   tripsBetween: () =>
     Effect.succeed([
       {
-        ...{ tripId: "published", routeId: "R5", startsAt: at("12T00:00") },
+        ...{ tripId: "published", routeId: "R5", startsAt: at("12T00:00"), ...day(0) },
         calls: [
           { sequence: 1, stopId: "11", arrival: -1800, departure: -1800 },
           { sequence: 2, stopId: "12", arrival: null, departure: null },
           { sequence: 3, stopId: "13", arrival: 1920, departure: 1920 },
+        ],
+      },
+      {
+        // Each trip's calls count from its own start.
+        ...{ tripId: "next", routeId: "R5", startsAt: at("12T00:40"), ...day(2400) },
+        calls: [
+          { sequence: 1, stopId: "13", arrival: 0, departure: 0 },
+          { sequence: 2, stopId: "11", arrival: 1800, departure: 1800 },
         ],
       },
     ]),
@@ -56,6 +66,17 @@ function read(board: unknown, vehicles: unknown, maxSubrequests?: number) {
       agencyId: "sample",
       now: () => now,
       getScheduledStopTimes,
+      getTripsByBlockStart: (requests) =>
+        Effect.succeed(
+          new Map(
+            requests
+              .filter(
+                ({ blockId, startSeconds, serviceDate }) =>
+                  [blockId, startSeconds, serviceDate].join() === "4,2400,20270112",
+              )
+              .map((request) => [blockTripKey(request), { tripId: "next", directionId: 1 }]),
+          ),
+        ),
       getSourceAgencyScope: () =>
         Effect.succeed({
           routeIds: new Set(["R5"]),
@@ -157,4 +178,21 @@ it("faces a bus towards the direction that serves its next stop", async () => {
     fleet(bus("out", { nextStopID: 8 }), bus("back", { nextStopID: 9 }), bus("unknown")),
   );
   expect(vehicles.map(({ directionId }) => directionId)).toEqual([0, 1, 0]);
+});
+
+it("keeps a bus ending its run at the hub, named only when its block proves the next trip", async () => {
+  const ending = { stopID: 9, minutes: 38, time: "12:36AM", schedule: "12:32AM" };
+  const { arrivals } = await read(
+    board(
+      row(9, "proven", { ...ending, blockID: 4 }),
+      row(9, "unproven", { ...ending, blockID: 0 }),
+    ),
+    fleet(bus("proven"), bus("unproven")),
+  );
+  expect(arrivals).toMatchObject([
+    { vehicleId: "proven", staticTripId: "next", predictedTime: at("12T00:40"), delaySeconds: 0 },
+    { vehicleId: "unproven", predictedTime: at("12T00:36"), isOnwardTripUnknown: true },
+  ]);
+  const end = { stopId: "13", stopSequence: 3 };
+  expect(terminatingPredictions(arrivals, () => end).size).toBe(0);
 });

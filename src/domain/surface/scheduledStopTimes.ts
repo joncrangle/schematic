@@ -34,6 +34,10 @@ export interface ScheduledTrip {
   readonly routeId: string;
   /** Epoch ms that the calls' seconds count from. */
   readonly startsAt: number;
+  /** `YYYYMMDD`. */
+  readonly serviceDate: string;
+  /** GTFS seconds into the service day at `startsAt`. */
+  readonly baseSeconds: number;
   /** Shared between trips that keep the same times, so identity marks an equal pattern. */
   readonly calls: readonly {
     readonly sequence: number;

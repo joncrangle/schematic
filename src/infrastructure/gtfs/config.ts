@@ -80,7 +80,9 @@ export function deriveGtfsProjectionConfig(
     defaultTextColor: topology.defaultTextColor || "#FFFFFF",
     ...(topology.ignoreFeedRouteColors ? { ignoreFeedRouteColors: true } : {}),
     ...(topology.useParentStationNames ? { useParentStationNames: true } : {}),
-    ...(realtimeFeeds.some((feed) => feed.kind === "bustime" && "tripJoin" in feed)
+    ...(realtimeFeeds.some(
+      (feed) => feed.kind === "etaspot" || (feed.kind === "bustime" && "tripJoin" in feed),
+    )
       ? { tripBlocks: true }
       : {}),
   } satisfies GtfsProjectionConfig;
