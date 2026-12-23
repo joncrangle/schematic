@@ -4750,6 +4750,91 @@
     }
   },
   {
+    "id": "simi-valley-transit-valley-express-vctc-intercity-moorparkcollege",
+    "endpoints": [
+      {
+        "agencyId": "simi-valley-transit",
+        "stationName": "Moorpark College",
+        "stationId": "moorpark-college"
+      },
+      {
+        "agencyId": "valley-express",
+        "stationName": "Moorpark College",
+        "stationId": "moorpark-college"
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Moorpark College",
+        "stationId": "moorpark-college"
+      }
+    ],
+    "badgeOffsets": {
+      "vctc-intercity": {
+        "dx": 0,
+        "dy": -36
+      },
+      "valley-express": {
+        "dx": 53.5,
+        "dy": 0
+      },
+      "simi-valley-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "simi-valley-transit-vctc-intercity-civiccenter",
+    "endpoints": [
+      {
+        "agencyId": "simi-valley-transit",
+        "stationName": "Civic Center",
+        "stationId": "civic-center"
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Simi Valley Civic Center - SE",
+        "feedStopIds": [
+          "4477569",
+          "4479474"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "simi-valley-transit-vctc-intercity-simitowncenter",
+    "endpoints": [
+      {
+        "agencyId": "simi-valley-transit",
+        "stationName": "Simi Town Center",
+        "stationId": "simi-town-center",
+        "feedStopIds": [
+          "3735975",
+          "5644085"
+        ]
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Simi Town Center",
+        "stationId": "simi-town-center",
+        "feedStopIds": [
+          "4466918",
+          "4477570"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "vctc-intercity": {
+        "dx": 0,
+        "dy": 36
+      },
+      "simi-valley-transit": {
+        "dx": -53.5,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "slo-rta-slo-transit-grandatabbott",
     "endpoints": [
       {
@@ -5063,31 +5148,6 @@
       },
       "vctc-intercity": {
         "dx": 92,
-        "dy": 0
-      }
-    }
-  },
-  {
-    "id": "valley-express-vctc-intercity-moorparkcollege",
-    "endpoints": [
-      {
-        "agencyId": "valley-express",
-        "stationName": "Moorpark College",
-        "stationId": "moorpark-college"
-      },
-      {
-        "agencyId": "vctc-intercity",
-        "stationName": "Moorpark College",
-        "stationId": "moorpark-college"
-      }
-    ],
-    "badgeOffsets": {
-      "vctc-intercity": {
-        "dx": 0,
-        "dy": -36
-      },
-      "valley-express": {
-        "dx": 53.5,
         "dy": 0
       }
     }
