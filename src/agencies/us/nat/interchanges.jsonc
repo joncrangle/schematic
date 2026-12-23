@@ -3766,6 +3766,27 @@
     ]
   },
   {
+    "id": "amtrak-grand-valley-transit-grandjunctionamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Grand Junction Amtrak Station",
+        "feedStopIds": [
+          "GJT"
+        ]
+      },
+      {
+        "agencyId": "grand-valley-transit",
+        "stationName": "Pitkin Ave west of 2nd Street",
+        "feedStopIds": [
+          "S178",
+          "S533",
+          "S534"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-grtc-richmondva",
     "endpoints": [
       {
@@ -6793,6 +6814,48 @@
     ]
   },
   {
+    "id": "flixbus-us-olean-area-transit-system-oleancentermall",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Olean (Delaware Park Center)",
+        "feedStopIds": [
+          "3f932677-0bef-4134-ba2b-b9d364f9ca9a"
+        ]
+      },
+      {
+        "agencyId": "olean-area-transit-system",
+        "stationName": "Olean Center Mall",
+        "stationId": "olean-center-mall"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-olean-area-transit-system-seneca-transit-savealot",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Salamanca (Dudley Hotel)",
+        "feedStopIds": [
+          "170846a7-f431-49c0-be5d-5fb570219229"
+        ]
+      },
+      {
+        "agencyId": "olean-area-transit-system",
+        "stationName": "Sav-A-Lot",
+        "feedStopIds": [
+          "45583",
+          "45614"
+        ]
+      },
+      {
+        "agencyId": "seneca-transit",
+        "stationName": "Save-A-Lot",
+        "stationId": "save-a-lot"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-palm-tran-port-st-lucie-park-and-ride",
     "endpoints": [
       {
@@ -7114,23 +7177,6 @@
         "agencyId": "sarta",
         "stationName": "Cornerstone Transit Center",
         "stationId": "cornerstone"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-seneca-transit-savealot",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Salamanca (Dudley Hotel)",
-        "feedStopIds": [
-          "170846a7-f431-49c0-be5d-5fb570219229"
-        ]
-      },
-      {
-        "agencyId": "seneca-transit",
-        "stationName": "Save-A-Lot",
-        "stationId": "save-a-lot"
       }
     ]
   },
@@ -7607,6 +7653,74 @@
         "feedStopIds": [
           "6592187"
         ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-valley-metro-rgv-brownsvillemetroterminals",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Brownsville Bus Station",
+        "feedStopIds": [
+          "200f1803-e3d8-4466-874f-d123cafb82a4"
+        ]
+      },
+      {
+        "agencyId": "valley-metro-rgv",
+        "stationName": "Brownsville Metro Terminals",
+        "stationId": "brownsville"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-valley-metro-rgv-harlingen",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Harlingen Bus Station",
+        "feedStopIds": [
+          "1556c308-2c66-489e-b9b3-9b1f656129f2"
+        ]
+      },
+      {
+        "agencyId": "valley-metro-rgv",
+        "stationName": "Harlingen Terminal",
+        "stationId": "harlingen"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-valley-metro-rgv-mcallencentral",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Mcallen Bus Station",
+        "feedStopIds": [
+          "6d44c14b-6952-4ad1-9710-c54fef7a5f87"
+        ]
+      },
+      {
+        "agencyId": "valley-metro-rgv",
+        "stationName": "McAllen Central Station",
+        "stationId": "mcallen"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-valley-metro-rgv-starrcourthouseannex",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Rio Grande City (Stripes)",
+        "feedStopIds": [
+          "576ae8ed-117f-4548-81eb-a598efade0b4"
+        ]
+      },
+      {
+        "agencyId": "valley-metro-rgv",
+        "stationName": "Starr Courthouse Annex",
+        "stationId": "starr-annex"
       }
     ]
   },
