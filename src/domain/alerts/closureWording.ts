@@ -637,7 +637,8 @@ export function listedHolidays(
   now: number,
   country: string | undefined,
 ) {
-  const { holidayHeading, usualHours, listNote, contactNote, changeNote } = listWording();
+  const { holidayHeading, whenBracket, usualHours, listNote, contactNote, changeNote } =
+    listWording();
   const body = text
     .split(/\r?\n/u)
     .map((line) => plain(line).replace(LEAD_IN, ""))
@@ -663,7 +664,13 @@ export function listedHolidays(
   const end = rest.findIndex(isNoteLine);
   const rows = end < 0 ? rest : rest.slice(0, end);
   const notes = end < 0 ? [] : rest.slice(end);
-  const days = rows.map((name) => nearestHoliday(name, now, country));
+  const days = rows.map((row) => {
+    // "Memorial Day (Last Monday in May)" says when the holiday is, which must be its own month.
+    const { name = row, month, fixedMonth } = whenBracket.exec(row)?.groups ?? {};
+    const stated = month ?? fixedMonth;
+    const day = nearestHoliday(name, now, country);
+    return !stated || key(day).startsWith(stated.slice(0, 3).toLowerCase()) ? day : undefined;
+  });
   if (
     days.length < 3 ||
     days.includes(undefined) ||
@@ -671,12 +678,12 @@ export function listedHolidays(
     !notes.every(isNoteLine)
   )
     return undefined;
-  const { subject, what, operator, buses } = holidayHeading.exec(lines[at]!)!.groups!;
+  const { subject, what, operator, buses, lost } = holidayHeading.exec(lines[at]!)!.groups!;
   return {
     // Told apart, so an agency that also runs trains isn't closed by its buses.
     subject:
       (operator && `${operator}${buses ? " buses" : ""}`) ??
-      `${subject ?? ""} ${/^bus/iu.test(what!) ? "buses" : "services"}`.trim(),
+      `${subject ?? ""} ${/^bus/iu.test(what ?? lost!) ? "buses" : "services"}`.trim(),
     sentences: days.map((day) => `No service on ${day}.`),
   };
 }
@@ -726,7 +733,11 @@ function compileLists() {
       "iu",
     ),
     holidayHeading:
-      /^(?:(?<subject>.{1,60}?) )??(?<what>(?:(?:bus|transit) )?services?) (?:(?:is|are|will be) not (?:provided|available|offered)|will not be (?:provided|available|offered)|(?:(?:is|are|will be) )?closed?)(?: on)?(?: the day of)? (?:the following|these) holidays:$|^(?<operator>.{1,60}?)(?<buses> public transit buses)? (?:does|do|will) not (?:operate|run) on(?: (?:the following|these)(?: federal)? holidays)? ?[-\u2013\u2014:]$/iu,
+      /^(?:(?<subject>.{1,60}?) )??(?<what>(?:(?:bus|transit) )?services?) (?:(?:is|are|will be) not (?:provided|available|offered)|will not be (?:provided|available|offered)|(?:(?:is|are|will be) )?closed?)(?: on)?(?: the day of)? (?:the following|these) holidays:$|^(?<operator>.{1,60}?)(?<buses> public transit buses)? (?:does|do|will) not (?:operate|run) on(?: (?:the following|these)(?: federal)? holidays)? ?[-\u2013\u2014:]$|^no (?<lost>(?:(?:bus|transit) )?service) [-\u2013\u2014] customer service cent(?:er|re) closed$/iu,
+    whenBracket: new RegExp(
+      String.raw`^(?<name>[^()]+?) \((?:(?:last|\d(?:st|nd|rd|th)) ${WEEKDAY} (?:in|of) (?<month>${MONTH})|(?<fixedMonth>${MONTH}) \d{1,2}(?:st|nd|rd|th)?)\)$`,
+      "iu",
+    ),
     /** An opening remark on the days service usually runs, which holidays are the exceptions to. */
     usualHours: new GatedPattern(
       / runs |^please refer to /iu,
@@ -972,6 +983,98 @@ export function withoutSpanishCopy(text: string): string {
     ? english!.replace(/^\s*\[[^\]]*\]\s*/u, "")
     : text;
 }
+
+const SPANISH_HOLIDAYS: readonly (readonly [name: RegExp, day: string])[] = [
+  [/\bnavidad\b/u, "12-25"],
+  [/\bano nuevo\b/u, "01-01"],
+];
+const spanishHolidays = (text: string) =>
+  SPANISH_HOLIDAYS.flatMap(([name, day]) => (name.test(text) ? [day] : []));
+const isSameDays = (days: readonly string[], others: readonly string[]) =>
+  days.length > 0 && days.length === others.length && days.every((one) => others.includes(one));
+
+/**
+ * Reads "In observance of the Christmas and New Year's Day holidays, there will be no service on
+ * Thursday, December 25, 2026 and Friday, January 1, 2027." by its dates alone. The holidays it
+ * names confirm them, so a mistyped weekday costs no closed day. A Spanish copy of the same days
+ * is left out.
+ */
+export function withObservedDays(text: string): string {
+  if (!/^\s*in observance of /imu.test(text)) return text;
+  const { observedLoss, observedDay, spanishLoss, spanishDate } = observedWording();
+  const sentences = text.split(/(?<=\.)\s+|[\r\n]+/u).filter((sentence) => sentence.trim());
+  const read = sentences.map((sentence) => {
+    const { holidays, loss, days } = observedLoss.exec(bareOf(sentence))?.groups ?? {};
+    if (!holidays || !loss || !days) return undefined;
+    const named = holidays.split(/,? (?:and|&) |, /iu).map((name) => holidayDate(name) ?? "");
+    const dates = [...days.matchAll(observedDay)].map(({ groups }) => groups!);
+    const stated = dates.map(({ month, date }) =>
+      monthDay(MONTHS.indexOf(month!.slice(0, 3).toLowerCase()) + 1, Number(date)),
+    );
+    if (!isSameDays(named, stated)) return undefined;
+    const written = dates.map(
+      ({ month, date, year }) => `${month} ${date}${year ? `, ${year}` : ""}`,
+    );
+    return {
+      sentence: `${loss[0]!.toUpperCase()}${loss.slice(1)} ${written.join(" and ")}.`,
+      days: stated,
+    };
+  });
+  const closed = read.flatMap((one) => one?.days ?? []);
+  if (closed.length === 0) return text;
+  return sentences
+    .flatMap((sentence, index) => {
+      if (read[index]) return [read[index].sentence];
+      const spanish = bareOf(sentence).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+      const { days } = spanishLoss.exec(spanish)?.groups ?? {};
+      const dates = [...(days ?? "").matchAll(spanishDate)].map(({ groups }) =>
+        monthDay(SPANISH_MONTHS.indexOf(groups!.month!.slice(0, 3)) + 1, Number(groups!.date)),
+      );
+      return isSameDays(dates, closed) && isSameDays(spanishHolidays(spanish), closed)
+        ? []
+        : [sentence];
+    })
+    .join("\n");
+}
+
+/** Leaves out the Spanish half of a title such as "No service Christmas Day/ No hay servicio el Dia de Navidad". */
+export function withoutSpanishTitle(title: string): string {
+  const [, english, spanish] =
+    /^([^/]+?) ?\/ ?(no hay servicio (?:(?:y|el|dia|de|navidad|ano|nuevo)(?: |$))+)$/iu.exec(
+      title.normalize("NFD").replace(/\p{M}/gu, ""),
+    ) ?? [];
+  if (!english || !spanish) return title;
+  const { holidayName } = observedWording();
+  const named = [...english.matchAll(holidayName)].map(([name]) => holidayDate(name)!);
+  return isSameDays(spanishHolidays(spanish.toLowerCase()), named) ? english : title;
+}
+
+function compileObserved() {
+  const list = (one: string) => String.raw`${one}(?:(?:,? (?:and|&) |, )${one})*`;
+  const observed = String.raw`(?:${FIXED_HOLIDAY}|christmas|new year'?s)`;
+  const date = String.raw`(?:${WEEKDAY},? )?${MONTH} \d{1,2}(?:st|nd|rd|th)?(?:,? \d{4})?`;
+  const spanishDate = String.raw`(?:el )?(?:(?:lunes|martes|miercoles|jueves|viernes|sabado|domingo),? )?\d{1,2} de (?:${SPANISH_MONTHS.join("|")})[a-z]*(?: del? \d{4})?`;
+  return {
+    observedLoss: new GatedPattern(
+      /^in observance of /iu,
+      String.raw`^in observance of (?:the )?(?<holidays>${list(observed)})(?: holidays?)?, (?<loss>there will be no (?:(?:bus|transit) )?service on) (?<days>${list(date)})$`,
+      "iu",
+    ),
+    observedDay: new RegExp(
+      String.raw`(?<month>${MONTH}) (?<date>\d{1,2})(?:st|nd|rd|th)?(?:,? (?<year>\d{4}))?`,
+      "giu",
+    ),
+    holidayName: new RegExp(FIXED_HOLIDAY, "giu"),
+    // Its last date may leave out the year.
+    spanishLoss: new RegExp(
+      String.raw`^en observan\p{L}* de\p{L}*(?: los)? festivos de [\p{L} ]+, no habra servicio(?: de (?:autobus(?:es)?|transporte))? (?<days>${spanishDate}(?: y ${spanishDate})*)$`,
+      "iu",
+    ),
+    spanishDate: /(?<date>\d{1,2}) de (?<month>[a-z]+)/gu,
+  };
+}
+let compiledObserved: ReturnType<typeof compileObserved> | undefined;
+const observedWording = () => (compiledObserved ??= compileObserved());
 
 /** Ends a sentence after a link, which has no full stop of its own. */
 export const withLinksApart = (text: string): string =>
