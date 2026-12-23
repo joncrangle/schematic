@@ -4198,6 +4198,46 @@
     ]
   },
   {
+    "id": "amtrak-valley-express-vctc-intercity-moorparkamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Moorpark Amtrak",
+        "feedStopIds": [
+          "MPK"
+        ]
+      },
+      {
+        "agencyId": "valley-express",
+        "stationName": "Moorpark Metrolink",
+        "stationId": "moorpark-metrolink",
+        "feedStopIds": [
+          "9764632",
+          "9765205"
+        ]
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Moorpark Station",
+        "stationId": "moorpark",
+        "feedStopIds": [
+          "4466117",
+          "4466920"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "vctc-intercity": {
+        "dx": -94,
+        "dy": -28
+      },
+      "valley-express": {
+        "dx": 53.5,
+        "dy": 28
+      }
+    }
+  },
+  {
     "id": "amtrak-valley-metro-roanoke-roanoke",
     "endpoints": [
       {
@@ -4237,27 +4277,6 @@
         "agencyId": "vctc-intercity",
         "stationName": "Camarillo Metrolink",
         "stationId": "camarillo"
-      }
-    ]
-  },
-  {
-    "id": "amtrak-vctc-intercity-moorparkamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Moorpark Amtrak",
-        "feedStopIds": [
-          "MPK"
-        ]
-      },
-      {
-        "agencyId": "vctc-intercity",
-        "stationName": "Moorpark Station",
-        "stationId": "moorpark",
-        "feedStopIds": [
-          "4466117",
-          "4466920"
-        ]
       }
     ]
   },
