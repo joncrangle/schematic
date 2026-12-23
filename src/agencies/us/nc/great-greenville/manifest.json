@@ -1,0 +1,356 @@
+{
+  "id": "great-greenville",
+  "name": "Greenville Area Transit (GREAT)",
+  "shortName": "GREAT",
+  "serviceArea": "Greenville, North Carolina",
+  "brandColor": "#336699",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nc"
+  },
+  "bounds": [
+    {
+      "minLat": 35.545,
+      "maxLat": 35.625,
+      "minLon": -77.438,
+      "maxLon": -77.305
+    },
+    {
+      "minLat": 35.625,
+      "maxLat": 35.668,
+      "minLon": -77.42,
+      "maxLon": -77.33
+    }
+  ],
+  "focus": {
+    "lat": 35.61047,
+    "lon": -77.37712
+  },
+  "cityPresets": [
+    {
+      "name": "Butterfield Transit Center",
+      "lat": 35.61047,
+      "lon": -77.37712
+    },
+    {
+      "name": "Greenville Mall",
+      "lat": 35.58596,
+      "lon": -77.36525
+    }
+  ],
+  "popularSurfaceRoutes": ["Rt4", "Rt6", "Rt1", "Rt2", "Rt3", "Rt5"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Greenville Area Transit, City of Greenville NC; data via ETA SPOT",
+    "url": "https://www.greenvillenc.gov/644/GREAT-Bus-Transit-System",
+    "license": "Published for the City of Greenville without a key or terms gate. No explicit open-data licence or reuse refusal was found. Attributed on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Greenville Area Transit GTFS",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/great.etaspot.net/gtfs.zip",
+        "cacheFileName": "great-greenville-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#336699",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "Rt1": "1",
+    "Rt2": "2",
+    "Rt3": "3",
+    "Rt4": "4",
+    "Rt5": "5",
+    "Rt6": "6"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "etaspot",
+        "url": "https://great.etaspot.net/service.php",
+        "format": "json",
+        "pollIntervalSeconds": 30,
+        "timeZone": "America/New_York",
+        "routeMap": {
+          "1": "Rt1",
+          "2": "Rt2",
+          "3": "Rt3",
+          "4": "Rt4",
+          "5": "Rt5",
+          "6": "Rt6"
+        },
+        "stopIdOverrides": {
+          "2": "32815",
+          "254": "36050",
+          "256": "36055",
+          "8": "33020",
+          "10": "33025",
+          "12": "33030",
+          "16": "33040",
+          "18": "33045",
+          "20": "33050",
+          "22": "33055",
+          "24": "33060",
+          "26": "33065",
+          "28": "33070",
+          "30": "33075",
+          "32": "33080",
+          "34": "33085",
+          "36": "33090",
+          "54": "33140",
+          "56": "33145",
+          "58": "33150",
+          "60": "33155",
+          "62": "33160",
+          "64": "33170",
+          "68": "33180",
+          "72": "33190",
+          "74": "33195",
+          "78": "33201",
+          "80": "33205",
+          "82": "33210",
+          "84": "33215",
+          "86": "33220",
+          "274": "36095",
+          "276": "36100",
+          "40": "33105",
+          "42": "33110",
+          "50": "33130",
+          "38": "33095",
+          "88": "34005",
+          "90": "34010",
+          "92": "34015",
+          "94": "34020",
+          "96": "34025",
+          "98": "34030",
+          "100": "34035",
+          "102": "34040",
+          "104": "34045",
+          "106": "34050",
+          "108": "34055",
+          "110": "34060",
+          "112": "34065",
+          "114": "34070",
+          "120": "34080",
+          "122": "34085",
+          "124": "34090",
+          "126": "34095",
+          "128": "34100",
+          "130": "34105",
+          "132": "34110",
+          "134": "34115",
+          "136": "34120",
+          "138": "34125",
+          "140": "34130",
+          "142": "34135",
+          "144": "34140",
+          "146": "34145",
+          "148": "34150",
+          "150": "34155",
+          "152": "34160",
+          "156": "34170",
+          "160": "34180",
+          "116": "34075",
+          "118": "34077",
+          "154": "34165",
+          "164": "35010",
+          "166": "35015",
+          "168": "35020",
+          "170": "35025",
+          "172": "35030",
+          "174": "35035",
+          "176": "35040",
+          "178": "35045",
+          "180": "35050",
+          "182": "35055",
+          "184": "35060",
+          "186": "35065",
+          "188": "35070",
+          "190": "35075",
+          "192": "35080",
+          "196": "35090",
+          "198": "35095",
+          "200": "35100",
+          "202": "35105",
+          "204": "35110",
+          "206": "35115",
+          "208": "35117",
+          "210": "35120",
+          "212": "35125",
+          "214": "35130",
+          "218": "35140",
+          "222": "35150",
+          "224": "35155",
+          "228": "35165",
+          "232": "35175",
+          "234": "35180",
+          "238": "36010",
+          "240": "36015",
+          "242": "36020",
+          "244": "36025",
+          "246": "36030",
+          "248": "36035",
+          "250": "36040",
+          "252": "36045",
+          "260": "36060",
+          "262": "36065",
+          "264": "36070",
+          "266": "36075",
+          "268": "36080",
+          "270": "36085",
+          "272": "36090",
+          "280": "36110",
+          "284": "36120",
+          "286": "36125",
+          "288": "36130",
+          "290": "36135",
+          "294": "36145",
+          "296": "36147",
+          "298": "36150",
+          "300": "36155",
+          "302": "36160",
+          "306": "36170",
+          "308": "36175",
+          "70": "33187",
+          "282": "36115"
+        }
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["Rt1", "Rt2", "Rt3", "Rt4", "Rt5", "Rt6"],
+    "routeLineMap": {
+      "Rt1": "Rt1",
+      "Rt2": "Rt2",
+      "Rt3": "Rt3",
+      "Rt4": "Rt4",
+      "Rt5": "Rt5",
+      "Rt6": "Rt6"
+    },
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": [
+            "\\btrip cancell?ed\\b|\\b\\d{1,2}:\\d{2} ?[ap]\\.?m\\.?\\b[^.]{0,80}\\bdepartures?\\b[^.]{0,80}\\bwill not (?:run|operate)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE", "NO_SERVICE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won\u2019t run",
+            "won\u2019t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://s3.amazonaws.com/etatransit.gtfs/great.etaspot.net/alerts.pb",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "language": "en",
+      "pollIntervalSeconds": 120,
+      "coverage": "partial"
+    }
+  ]
+}
