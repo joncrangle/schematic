@@ -2302,6 +2302,14 @@
       },
       "tripBuckets": 4
     },
+    "ncrtd": {
+      "sourceHash": "a2b9986e85359324fee193e6b2bff11554d27aa7b15c12397b0dbb232a78498a",
+      "generation": "de5cbd06796c5b5fa0d3870ff92cb284d02da05455f1b2ca4984635f564bc884",
+      "scope": {
+        "hash": "7f5cfeb3e566b58e82e27cb40e735dfeae9a9088865d0a25c23ff887abe62281",
+        "bytes": 5700
+      }
+    },
     "north-okanagan": {
       "sourceHash": "43f028a60974de2a1ad75647f7552619c7e30eac14afc3b094525f95a36110af",
       "generation": "8184699c75f6a3a85a5695b422c6bb31c9550944bff3645b214a78efa306cbf9",

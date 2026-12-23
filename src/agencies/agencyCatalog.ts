@@ -620,6 +620,8 @@ import southBendTranspoManifestRaw from "./us/in/south-bend-transpo/manifest.jso
 import southBendTranspoSchematicRaw from "./us/in/south-bend-transpo/schematic.json";
 import lasCrucesRoadrunnerManifestRaw from "./us/nm/las-cruces-roadrunner/manifest.json";
 import lasCrucesRoadrunnerSchematicRaw from "./us/nm/las-cruces-roadrunner/schematic.json";
+import ncrtdManifestRaw from "./us/nm/ncrtd/manifest.json";
+import ncrtdSchematicRaw from "./us/nm/ncrtd/schematic.json";
 import parkCityTransitManifestRaw from "./us/ut/park-city-transit/manifest.json";
 import parkCityTransitSchematicRaw from "./us/ut/park-city-transit/schematic.json";
 import rockRegionMetroManifestRaw from "./us/ar/rock-region-metro/manifest.json";
@@ -1052,6 +1054,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(duluthTransitManifestRaw, duluthTransitSchematicRaw),
   lazyDefinition(westmorelandTransitManifestRaw, westmorelandTransitSchematicRaw),
   lazyDefinition(hartransitManifestRaw, hartransitSchematicRaw),
+  lazyDefinition(ncrtdManifestRaw, ncrtdSchematicRaw),
   lazyDefinition(altoonaAmtranManifestRaw, altoonaAmtranSchematicRaw),
   lazyDefinition(davenportCitibusManifestRaw, davenportCitibusSchematicRaw),
   lazyDefinition(wausauMetroRideManifestRaw, wausauMetroRideSchematicRaw),
