@@ -1,0 +1,711 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "3",
+      "name": "3 Heights",
+      "color": "#B85C00",
+      "points": [
+        {
+          "x": 700,
+          "y": 620
+        },
+        {
+          "x": 700,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "6 Dallas",
+      "color": "#F5822C",
+      "points": [
+        {
+          "x": 700,
+          "y": 620
+        },
+        {
+          "x": 680,
+          "y": 620
+        },
+        {
+          "x": 600,
+          "y": 540
+        },
+        {
+          "x": 360,
+          "y": 300
+        },
+        {
+          "x": 360,
+          "y": 240
+        },
+        {
+          "x": 300,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "7 Luzerne Shopping Center - Walmart",
+      "color": "#2276A9",
+      "points": [
+        {
+          "x": 612,
+          "y": 380
+        },
+        {
+          "x": 612,
+          "y": 540
+        },
+        {
+          "x": 692,
+          "y": 632
+        },
+        {
+          "x": 760,
+          "y": 632
+        },
+        {
+          "x": 848,
+          "y": 720
+        },
+        {
+          "x": 940,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "10 Wyoming Valley Mall",
+      "color": "#8E44AD",
+      "points": [
+        {
+          "x": 700,
+          "y": 620
+        },
+        {
+          "x": 766,
+          "y": 560
+        },
+        {
+          "x": 940,
+          "y": 560
+        },
+        {
+          "x": 1100,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "11 W Pittston / Pittston",
+      "color": "#D81B60",
+      "points": [
+        {
+          "x": 700,
+          "y": 608
+        },
+        {
+          "x": 668,
+          "y": 608
+        },
+        {
+          "x": 600,
+          "y": 540
+        },
+        {
+          "x": 600,
+          "y": 460
+        },
+        {
+          "x": 760,
+          "y": 300
+        },
+        {
+          "x": 960,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "12 Edwardsville - Plymouth",
+      "color": "#00A0B0",
+      "points": [
+        {
+          "x": 700,
+          "y": 628
+        },
+        {
+          "x": 688,
+          "y": 628
+        },
+        {
+          "x": 600,
+          "y": 540
+        },
+        {
+          "x": 520,
+          "y": 620
+        },
+        {
+          "x": 360,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "14 Nanticoke - LCCC",
+      "color": "#ED1225",
+      "points": [
+        {
+          "x": 700,
+          "y": 620
+        },
+        {
+          "x": 680,
+          "y": 640
+        },
+        {
+          "x": 660,
+          "y": 640
+        },
+        {
+          "x": 440,
+          "y": 860
+        },
+        {
+          "x": 340,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "name": "17 Scranton Transit Center",
+      "color": "#009A4F",
+      "points": [
+        {
+          "x": 700,
+          "y": 608
+        },
+        {
+          "x": 760,
+          "y": 548
+        },
+        {
+          "x": 940,
+          "y": 548
+        },
+        {
+          "x": 1040,
+          "y": 448
+        },
+        {
+          "x": 1040,
+          "y": 400
+        },
+        {
+          "x": 1120,
+          "y": 320
+        },
+        {
+          "x": 1220,
+          "y": 220
+        },
+        {
+          "x": 1220,
+          "y": 160
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "intermodal",
+      "name": "Intermodal Transit Center",
+      "x": 700,
+      "y": 620,
+      "lines": ["3", "6", "7", "10", "11", "12", "14", "17"],
+      "label": {
+        "x": 672,
+        "y": 626,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "kingston",
+      "name": "Kingston (Market & Gates)",
+      "x": 600,
+      "y": 540,
+      "lines": ["6", "7", "11", "12"],
+      "label": {
+        "x": 578,
+        "y": 530,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "luzerne-shopping-center",
+      "name": "Luzerne Shopping Center",
+      "x": 612,
+      "y": 380,
+      "lines": ["7"],
+      "label": {
+        "x": 612,
+        "y": 356,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "dallas",
+      "name": "Dallas",
+      "x": 360,
+      "y": 240,
+      "lines": ["6"],
+      "label": {
+        "x": 340,
+        "y": 244,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "misericordia",
+      "name": "Misericordia",
+      "x": 300,
+      "y": 180,
+      "lines": ["6"],
+      "label": {
+        "x": 300,
+        "y": 158,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pittston",
+      "name": "Pittston Main & Broad",
+      "x": 960,
+      "y": 300,
+      "lines": ["11"],
+      "label": {
+        "x": 960,
+        "y": 276,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-wilkes-barre",
+      "name": "Walmart Wilkes-Barre",
+      "x": 940,
+      "y": 720,
+      "lines": ["7"],
+      "label": {
+        "x": 940,
+        "y": 756,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wyoming-valley-mall",
+      "name": "Wyoming Valley Mall",
+      "x": 940,
+      "y": 554,
+      "lines": ["10", "17"],
+      "label": {
+        "x": 940,
+        "y": 594,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "timber-ridge",
+      "name": "Timber Ridge",
+      "x": 1100,
+      "y": 560,
+      "lines": ["10"],
+      "label": {
+        "x": 1100,
+        "y": 596,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-pittston",
+      "name": "Walmart Pittston",
+      "x": 1120,
+      "y": 320,
+      "lines": ["17"],
+      "label": {
+        "x": 1142,
+        "y": 328,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "scranton",
+      "name": "Scranton Transit Center",
+      "x": 1220,
+      "y": 160,
+      "lines": ["17"],
+      "label": {
+        "x": 1198,
+        "y": 164,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "plymouth",
+      "name": "Plymouth",
+      "x": 360,
+      "y": 620,
+      "lines": ["12"],
+      "label": {
+        "x": 360,
+        "y": 656,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "nanticoke",
+      "name": "Nanticoke",
+      "x": 440,
+      "y": 860,
+      "lines": ["14"],
+      "label": {
+        "x": 418,
+        "y": 864,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lccc",
+      "name": "Luzerne County Community College",
+      "x": 340,
+      "y": 960,
+      "lines": ["14"],
+      "label": {
+        "x": 340,
+        "y": 996,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "aldi-union-center",
+      "name": "Aldi - Union Center",
+      "x": 700,
+      "y": 840,
+      "lines": ["3"],
+      "label": {
+        "x": 700,
+        "y": 876,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "3": ["intermodal", "aldi-union-center"],
+    "6": ["intermodal", "kingston", "dallas", "misericordia"],
+    "7": ["luzerne-shopping-center", "kingston", "intermodal", "walmart-wilkes-barre"],
+    "10": ["intermodal", "wyoming-valley-mall", "timber-ridge"],
+    "11": ["intermodal", "kingston", "pittston"],
+    "12": ["intermodal", "kingston", "plymouth"],
+    "14": ["intermodal", "nanticoke", "lccc"],
+    "17": ["intermodal", "wyoming-valley-mall", "walmart-pittston", "scranton"]
+  },
+  "stationAliases": {
+    "id:1": "intermodal",
+    "id:1717": "kingston",
+    "id:1718": "kingston",
+    "id:1183": "luzerne-shopping-center",
+    "id:1124": "dallas",
+    "id:1131": "misericordia",
+    "id:1729": "pittston",
+    "id:1701": "walmart-wilkes-barre",
+    "id:1620": "wyoming-valley-mall",
+    "id:1604": "wyoming-valley-mall",
+    "id:1212": "timber-ridge",
+    "id:1678": "walmart-pittston",
+    "id:1511": "scranton",
+    "id:1305": "plymouth",
+    "id:1642": "nanticoke",
+    "id:1643": "lccc",
+    "id:1073": "aldi-union-center"
+  },
+  "badges": [
+    {
+      "line": "3",
+      "num": "3",
+      "x": 728,
+      "y": 780,
+      "color": "#B85C00",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 430,
+      "y": 340,
+      "color": "#F5822C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 884,
+      "y": 690,
+      "color": "#2276A9",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 1030,
+      "y": 592,
+      "color": "#8E44AD",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 820,
+      "y": 268,
+      "color": "#D81B60",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 450,
+      "y": 590,
+      "color": "#00A0B0",
+      "textColor": "#000000"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 540,
+      "y": 790,
+      "color": "#ED1225",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "17",
+      "num": "17",
+      "x": 1190,
+      "y": 224,
+      "color": "#009A4F",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 140,
+      "maxX": 1340,
+      "minY": 100,
+      "maxY": 1080
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -75.993,
+    "refLonEast": -75.671,
+    "refXWest": 300,
+    "refXEast": 1220,
+    "refLatNorth": 41.41,
+    "refLatSouth": 41.195,
+    "refYNorth": 160,
+    "refYSouth": 960
+  },
+  "stationIndex": [
+    {
+      "id": "1073",
+      "schematicId": "aldi-union-center",
+      "name": "Aldi - Union Center",
+      "lat": 41.225071,
+      "lon": -75.880035,
+      "lines": ["3"],
+      "platformIds": ["1073"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "1124",
+      "schematicId": "dallas",
+      "name": "Dallas",
+      "lat": 41.3336534056,
+      "lon": -75.9565646171,
+      "lines": ["6"],
+      "platformIds": ["1124"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "1",
+      "schematicId": "intermodal",
+      "name": "Intermodal Transit Center",
+      "lat": 41.243965,
+      "lon": -75.882263,
+      "lines": ["10", "11", "12", "14", "17", "3", "6", "7"],
+      "platformIds": ["1"],
+      "departureRouteIds": [
+        "1",
+        "10",
+        "1011",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "2",
+        "20",
+        "2011",
+        "22",
+        "3",
+        "5",
+        "6",
+        "7",
+        "8"
+      ]
+    },
+    {
+      "id": "kingston",
+      "schematicId": "kingston",
+      "name": "Kingston (Market & Gates)",
+      "lat": 41.255871,
+      "lon": -75.891708,
+      "lines": ["11", "12", "6", "7"],
+      "platformIds": ["1717", "1718"],
+      "departureRouteIds": ["11", "12", "6", "7"]
+    },
+    {
+      "id": "1643",
+      "schematicId": "lccc",
+      "name": "Luzerne County Community College",
+      "lat": 41.1949069353,
+      "lon": -75.9929381515,
+      "lines": ["14"],
+      "platformIds": ["1643"],
+      "departureRouteIds": ["14", "15"]
+    },
+    {
+      "id": "1183",
+      "schematicId": "luzerne-shopping-center",
+      "name": "Luzerne Shopping Center",
+      "lat": 41.281647,
+      "lon": -75.897118,
+      "lines": ["7"],
+      "platformIds": ["1183"],
+      "departureRouteIds": ["7", "8"]
+    },
+    {
+      "id": "1131",
+      "schematicId": "misericordia",
+      "name": "Misericordia",
+      "lat": 41.3454152737,
+      "lon": -75.9721655048,
+      "lines": ["6"],
+      "platformIds": ["1131"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "1642",
+      "schematicId": "nanticoke",
+      "name": "Nanticoke",
+      "lat": 41.1966492553,
+      "lon": -75.9999924024,
+      "lines": ["14"],
+      "platformIds": ["1642"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "1729",
+      "schematicId": "pittston",
+      "name": "Pittston Main & Broad",
+      "lat": 41.322517,
+      "lon": -75.790527,
+      "lines": ["11"],
+      "platformIds": ["1729"],
+      "departureRouteIds": ["11", "20"]
+    },
+    {
+      "id": "1305",
+      "schematicId": "plymouth",
+      "name": "Plymouth",
+      "lat": 41.242714,
+      "lon": -75.938454,
+      "lines": ["12"],
+      "platformIds": ["1305"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "1511",
+      "schematicId": "scranton",
+      "name": "Scranton Transit Center",
+      "lat": 41.41021,
+      "lon": -75.67057,
+      "lines": ["17"],
+      "platformIds": ["1511"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "1212",
+      "schematicId": "timber-ridge",
+      "name": "Timber Ridge",
+      "lat": 41.2477249583,
+      "lon": -75.8235185018,
+      "lines": ["10"],
+      "platformIds": ["1212"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "1678",
+      "schematicId": "walmart-pittston",
+      "name": "Walmart Pittston",
+      "lat": 41.314903,
+      "lon": -75.759285,
+      "lines": ["17"],
+      "platformIds": ["1678"],
+      "departureRouteIds": ["17"]
+    },
+    {
+      "id": "1701",
+      "schematicId": "walmart-wilkes-barre",
+      "name": "Walmart Wilkes-Barre",
+      "lat": 41.237907,
+      "lon": -75.858231,
+      "lines": ["7"],
+      "platformIds": ["1701"],
+      "departureRouteIds": ["18", "7"]
+    },
+    {
+      "id": "wyoming-valley-mall",
+      "schematicId": "wyoming-valley-mall",
+      "name": "Wyoming Valley Mall",
+      "lat": 41.250519,
+      "lon": -75.846581,
+      "lines": ["10", "17"],
+      "platformIds": ["1604", "1620"],
+      "departureRouteIds": ["10", "17", "18", "19"]
+    }
+  ]
+}

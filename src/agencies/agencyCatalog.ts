@@ -46,6 +46,8 @@ import camtranManifestRaw from "./us/pa/camtran/manifest.json";
 import camtranSchematicRaw from "./us/pa/camtran/schematic.json";
 import coltsManifestRaw from "./us/pa/colts/manifest.json";
 import coltsSchematicRaw from "./us/pa/colts/schematic.json";
+import lctaManifestRaw from "./us/pa/lcta/manifest.json";
+import lctaSchematicRaw from "./us/pa/lcta/schematic.json";
 import redRoseTransitManifestRaw from "./us/pa/red-rose-transit/manifest.json";
 import redRoseTransitSchematicRaw from "./us/pa/red-rose-transit/schematic.json";
 import rvtaManifestRaw from "./us/pa/rvta/manifest.json";
@@ -872,6 +874,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(mmvtaManifestRaw, mmvtaSchematicRaw),
   lazyDefinition(camtranManifestRaw, camtranSchematicRaw),
   lazyDefinition(coltsManifestRaw, coltsSchematicRaw),
+  lazyDefinition(lctaManifestRaw, lctaSchematicRaw),
   lazyDefinition(redRoseTransitManifestRaw, redRoseTransitSchematicRaw),
   lazyDefinition(metroStlManifestRaw, metroStlSchematicRaw),
   lazyDefinition(tarcManifestRaw, tarcSchematicRaw),
