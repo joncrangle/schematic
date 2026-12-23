@@ -1,0 +1,166 @@
+{
+  "id": "cecil-transit",
+  "name": "Cecil Transit",
+  "shortName": "Cecil Transit",
+  "serviceArea": "Cecil County, Maryland",
+  "brandColor": "#214089",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "md"
+  },
+  "bounds": [
+    {
+      "minLat": 39.548,
+      "maxLat": 39.685,
+      "minLon": -76.079,
+      "maxLon": -75.742
+    }
+  ],
+  "focus": {
+    "lat": 42.67977,
+    "lon": -89.022427
+  },
+  "cityPresets": [
+    {
+      "name": "Elkton Station",
+      "lat": 39.6106,
+      "lon": -75.8323
+    }
+  ],
+  "popularSurfaceRoutes": ["7731", "7732", "7733"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Cecil Transit, Cecil County, Maryland; data via Passio GO",
+    "url": "https://www.cecilcountymd.gov/299/Cecil-Transit",
+    "license": "Published by Cecil County and delivered through Passio GO. No explicit transit data licence or reuse refusal was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Cecil Transit GTFS",
+        "url": "https://passio3.com/cecil/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "cecil-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#214089",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/cecil/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "passio_boards",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "format": "json",
+        "userId": "6135",
+        "timeZone": "America/New_York",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/cecil/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://www.cecilcountymd.gov/299/Cecil-Transit",
+      "parser": "notice-blocks",
+      "noticeBlocks": {
+        "block": ".fr-view",
+        "title": ".subhead1"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["XC", "GC", "New"],
+    "routeLineMap": {
+      "7731": "XC",
+      "7732": "GC",
+      "7733": "New"
+    },
+    "rules": [
+      {
+        "priority": 700,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textIncludes": ["mission statement"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 650,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus |transit )?services?\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "routeShortNames": {
+    "7731": "XC",
+    "7732": "GC",
+    "7733": "New"
+  }
+}

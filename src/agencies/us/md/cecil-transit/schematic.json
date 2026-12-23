@@ -1,0 +1,501 @@
+{
+  "viewBoxWidth": 1600,
+  "viewBoxHeight": 860,
+  "lines": [
+    {
+      "id": "XC",
+      "name": "Cross-County Connection",
+      "color": "#214089",
+      "points": [
+        {
+          "x": 160,
+          "y": 680
+        },
+        {
+          "x": 240,
+          "y": 600
+        },
+        {
+          "x": 560,
+          "y": 600
+        },
+        {
+          "x": 660,
+          "y": 500
+        },
+        {
+          "x": 760,
+          "y": 600
+        },
+        {
+          "x": 1060,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "GC",
+      "name": "Glasgow Connection",
+      "color": "#F51414",
+      "points": [
+        {
+          "x": 960,
+          "y": 600
+        },
+        {
+          "x": 960,
+          "y": 700
+        },
+        {
+          "x": 1060,
+          "y": 600
+        },
+        {
+          "x": 1320,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "New",
+      "name": "Newark",
+      "color": "#752491",
+      "points": [
+        {
+          "x": 1180,
+          "y": 600
+        },
+        {
+          "x": 1320,
+          "y": 600
+        },
+        {
+          "x": 1320,
+          "y": 200
+        },
+        {
+          "x": 1160,
+          "y": 200
+        },
+        {
+          "x": 960,
+          "y": 400
+        },
+        {
+          "x": 960,
+          "y": 600
+        },
+        {
+          "x": 1180,
+          "y": 600
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "perry-point",
+      "name": "Perry Point",
+      "x": 160,
+      "y": 680,
+      "lines": ["XC"],
+      "label": {
+        "x": 160,
+        "y": 714,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "perryville-marc",
+      "name": "Perryville MARC",
+      "x": 240,
+      "y": 600,
+      "lines": ["XC"],
+      "label": {
+        "x": 240,
+        "y": 570,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "charlestown",
+      "name": "Charlestown Crossing",
+      "x": 420,
+      "y": 600,
+      "lines": ["XC"],
+      "label": {
+        "x": 420,
+        "y": 634,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "north-east",
+      "name": "North East Walmart",
+      "x": 560,
+      "y": 600,
+      "lines": ["XC"],
+      "label": {
+        "x": 560,
+        "y": 634,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cecil-college",
+      "name": "Cecil College",
+      "x": 660,
+      "y": 500,
+      "lines": ["XC"],
+      "label": {
+        "x": 660,
+        "y": 468,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "golden-kay",
+      "name": "Golden Kay Apts",
+      "x": 860,
+      "y": 600,
+      "lines": ["XC"],
+      "label": {
+        "x": 860,
+        "y": 634,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "elkton-station",
+      "name": "Elkton Station",
+      "x": 960,
+      "y": 600,
+      "lines": ["XC", "GC", "New"],
+      "label": {
+        "x": 935,
+        "y": 572,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "judy-center",
+      "name": "Judy Center",
+      "x": 960,
+      "y": 700,
+      "lines": ["GC"],
+      "label": {
+        "x": 960,
+        "y": 734,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "big-elk-mall",
+      "name": "Big Elk Mall",
+      "x": 1060,
+      "y": 600,
+      "lines": ["XC", "GC", "New"],
+      "label": {
+        "x": 1074,
+        "y": 636,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "chesapeake-blvd",
+      "name": "200 Chesapeake Blvd",
+      "x": 1180,
+      "y": 600,
+      "lines": ["GC", "New"],
+      "label": {
+        "x": 1180,
+        "y": 570,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "peoples-plaza",
+      "name": "Peoples Plaza",
+      "x": 1320,
+      "y": 600,
+      "lines": ["GC", "New"],
+      "label": {
+        "x": 1346,
+        "y": 600,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "newark-de-rail",
+      "name": "Newark DE Rail Station",
+      "x": 1320,
+      "y": 340,
+      "lines": ["New"],
+      "label": {
+        "x": 1346,
+        "y": 340,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "newark-hub",
+      "name": "Newark Transit Hub",
+      "x": 1320,
+      "y": 200,
+      "lines": ["New"],
+      "label": {
+        "x": 1346,
+        "y": 200,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "suburban-plaza",
+      "name": "Suburban Plaza",
+      "x": 1100,
+      "y": 260,
+      "lines": ["New"],
+      "label": {
+        "x": 1074,
+        "y": 250,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "XC": [
+      "perry-point",
+      "perryville-marc",
+      "charlestown",
+      "north-east",
+      "cecil-college",
+      "golden-kay",
+      "elkton-station",
+      "big-elk-mall"
+    ],
+    "GC": ["elkton-station", "judy-center", "big-elk-mall", "chesapeake-blvd", "peoples-plaza"],
+    "New": [
+      "chesapeake-blvd",
+      "peoples-plaza",
+      "newark-de-rail",
+      "newark-hub",
+      "suburban-plaza",
+      "elkton-station",
+      "big-elk-mall"
+    ]
+  },
+  "badges": [
+    {
+      "line": "XC",
+      "num": "XC",
+      "x": 320,
+      "y": 565,
+      "color": "#214089",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "GC",
+      "num": "GC",
+      "x": 1250,
+      "y": 635,
+      "color": "#F51414",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "New",
+      "num": "New",
+      "x": 1240,
+      "y": 165,
+      "color": "#752491",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1540,
+      "minY": 120,
+      "maxY": 790
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -76.0775,
+    "refLonEast": -75.7435,
+    "refXWest": 160,
+    "refXEast": 1320,
+    "refLatNorth": 39.6832,
+    "refLatSouth": 39.55,
+    "refYNorth": 200,
+    "refYSouth": 700
+  },
+  "cornerInsertions": [],
+  "stationAliases": {
+    "id:194950": "perry-point",
+    "id:194952": "perryville-marc",
+    "id:194972": "charlestown",
+    "id:194977": "charlestown",
+    "id:194946": "north-east",
+    "id:194995": "north-east",
+    "id:194902": "cecil-college",
+    "id:194918": "golden-kay",
+    "id:194919": "golden-kay",
+    "id:194903": "elkton-station",
+    "id:194991": "elkton-station",
+    "id:194931": "judy-center",
+    "id:194894": "big-elk-mall",
+    "id:194890": "chesapeake-blvd",
+    "id:194905": "chesapeake-blvd",
+    "id:194949": "peoples-plaza",
+    "id:194943": "newark-de-rail",
+    "id:194944": "newark-hub",
+    "id:194989": "suburban-plaza"
+  },
+  "stationIndex": [
+    {
+      "id": "chesapeake-blvd",
+      "schematicId": "chesapeake-blvd",
+      "name": "200 Chesapeake Blvd",
+      "lat": 39.597078486,
+      "lon": -75.785022065,
+      "lines": ["GC", "New"],
+      "platformIds": ["194890", "194905"],
+      "departureRouteIds": ["7732", "7733"]
+    },
+    {
+      "id": "194894",
+      "schematicId": "big-elk-mall",
+      "name": "Big Elk Mall",
+      "lat": 39.601275,
+      "lon": -75.825919,
+      "lines": ["GC", "New", "XC"],
+      "platformIds": ["194894"],
+      "departureRouteIds": ["7731", "7732", "7733"]
+    },
+    {
+      "id": "194902",
+      "schematicId": "cecil-college",
+      "name": "Cecil College",
+      "lat": 39.640996958,
+      "lon": -75.95706833,
+      "lines": ["XC"],
+      "platformIds": ["194902"],
+      "departureRouteIds": ["7731"]
+    },
+    {
+      "id": "charlestown",
+      "schematicId": "charlestown",
+      "name": "Charlestown Crossing",
+      "lat": 39.596395902,
+      "lon": -75.979859757,
+      "lines": ["XC"],
+      "platformIds": ["194972", "194977"],
+      "departureRouteIds": ["7731"]
+    },
+    {
+      "id": "elkton-station",
+      "schematicId": "elkton-station",
+      "name": "Elkton Station",
+      "lat": 39.610621,
+      "lon": -75.832381,
+      "lines": ["GC", "New", "XC"],
+      "platformIds": ["194903", "194991"],
+      "departureRouteIds": ["7731", "7732", "7733"]
+    },
+    {
+      "id": "golden-kay",
+      "schematicId": "golden-kay",
+      "name": "Golden Kay Apts",
+      "lat": 39.608187,
+      "lon": -75.874986,
+      "lines": ["XC"],
+      "platformIds": ["194918", "194919"],
+      "departureRouteIds": ["7731"]
+    },
+    {
+      "id": "194931",
+      "schematicId": "judy-center",
+      "name": "Judy Center",
+      "lat": 39.602775,
+      "lon": -75.845001,
+      "lines": ["GC"],
+      "platformIds": ["194931"],
+      "departureRouteIds": ["7732"]
+    },
+    {
+      "id": "194943",
+      "schematicId": "newark-de-rail",
+      "name": "Newark DE Rail Station",
+      "lat": 39.666531945,
+      "lon": -75.752620047,
+      "lines": ["New"],
+      "platformIds": ["194943"],
+      "departureRouteIds": ["7733"]
+    },
+    {
+      "id": "194944",
+      "schematicId": "newark-hub",
+      "name": "Newark Transit Hub",
+      "lat": 39.682407353,
+      "lon": -75.743525914,
+      "lines": ["New"],
+      "platformIds": ["194944"],
+      "departureRouteIds": ["7733"]
+    },
+    {
+      "id": "north-east",
+      "schematicId": "north-east",
+      "name": "North East Walmart",
+      "lat": 39.609237913,
+      "lon": -75.950747187,
+      "lines": ["XC"],
+      "platformIds": ["194946", "194995"],
+      "departureRouteIds": ["7731"]
+    },
+    {
+      "id": "194949",
+      "schematicId": "peoples-plaza",
+      "name": "Peoples Plaza",
+      "lat": 39.602733,
+      "lon": -75.746028542,
+      "lines": ["GC", "New"],
+      "platformIds": ["194949"],
+      "departureRouteIds": ["7732", "7733"]
+    },
+    {
+      "id": "194950",
+      "schematicId": "perry-point",
+      "name": "Perry Point",
+      "lat": 39.549997,
+      "lon": -76.063418,
+      "lines": ["XC"],
+      "platformIds": ["194950"],
+      "departureRouteIds": ["7731"]
+    },
+    {
+      "id": "194952",
+      "schematicId": "perryville-marc",
+      "name": "Perryville MARC",
+      "lat": 39.558895,
+      "lon": -76.073741,
+      "lines": ["XC"],
+      "platformIds": ["194952"],
+      "departureRouteIds": ["7731"]
+    },
+    {
+      "id": "194989",
+      "schematicId": "suburban-plaza",
+      "name": "Suburban Plaza",
+      "lat": 39.667417638,
+      "lon": -75.774115217,
+      "lines": ["New"],
+      "platformIds": ["194989"],
+      "departureRouteIds": ["7733"]
+    }
+  ]
+}
