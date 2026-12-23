@@ -277,6 +277,17 @@ describe("direction axis (agency directionInference policy)", () => {
     [43.71, -79.4],
   ]);
 
+  it.each([
+    ["Outbound", "Northbound"],
+    ["Ouest", "Westbound"],
+    ["Clockwise", "Clockwise"],
+  ])("names no destination for a sign that is only %s", (headsign, label) => {
+    const result = buildDirectionLabels(
+      new Map([[0, { shape: { headsign, polyline: northward } }]]),
+    );
+    expect(result[0]).toMatchObject({ label, destination: "" });
+  });
+
   it("names an unsigned pattern that starts and ends at bays of one hub a loop", () => {
     const first = patternStop("a", 43.7, "hub");
     const last = patternStop("b", 43.701, "hub");
