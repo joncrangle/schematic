@@ -114,6 +114,7 @@ export interface GenericStationsSourceOptions extends RouteNameSource {
   readonly routeType?: SurfaceRouteType;
   readonly splitByLine?: boolean;
   readonly livePredictions?: boolean;
+  readonly turnaroundLineIds?: readonly string[];
   readonly lineMetadata?: readonly LineMetadata[];
   /**
    * Ordered schematic station ids per line, for terminus detection. A trip
@@ -1919,7 +1920,10 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       }[]
     >();
     // Metros and trams turn back within minutes; a commuter train or bus may go out of service.
-    const turnsBack = opts.routeType === "subway" || opts.routeType === "streetcar";
+    const turnsBack = (routeId: string | undefined) =>
+      opts.routeType === "subway" ||
+      opts.routeType === "streetcar" ||
+      opts.turnaroundLineIds?.some((line) => routeIdsMatch(routeId, line)) === true;
 
     const stopKeys = [
       ...cardStopIds(station),
@@ -1959,7 +1963,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
 
       const targetRouteId = normalizedRouteId ?? prediction.routeId;
       if (terminating.has(prediction)) {
-        if (turnsBack && getTerminusConfigForRoute(targetRouteId)) {
+        if (turnsBack(targetRouteId) && getTerminusConfigForRoute(targetRouteId)) {
           const routeKey = lineId ?? targetRouteId;
           const times = turnaroundArrivals.get(routeKey) ?? [];
           times.push({

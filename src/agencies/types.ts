@@ -169,6 +169,12 @@ export const StationServiceConfigSchema = Schema.Struct({
    * tracked departures appear instead of reading an empty board as no service.
    */
   livePredictions: Schema.optional(Schema.Boolean),
+  /**
+   * Lines whose arriving vehicles were seen to leave again from the same
+   * terminal, in a mode where Core does not assume it. An arrival there stands
+   * in for a departure while the line lists none.
+   */
+  turnaroundLineIds: Schema.optional(Schema.NonEmptyArray(Schema.String)),
 });
 export type StationServiceConfig = Schema.Schema.Type<typeof StationServiceConfigSchema>;
 
