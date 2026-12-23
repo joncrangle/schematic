@@ -1,0 +1,236 @@
+{
+  "id": "slo-transit",
+  "name": "SLO Transit",
+  "shortName": "SLO Transit",
+  "serviceArea": "San Luis Obispo, California",
+  "brandColor": "#3C62AE",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 35.23,
+      "maxLat": 35.31,
+      "minLon": -120.715,
+      "maxLon": -120.625
+    },
+    {
+      "minLat": 35.23,
+      "maxLat": 35.2815,
+      "minLon": -120.71,
+      "maxLon": -120.63
+    },
+    {
+      "minLat": 35.2845,
+      "maxLat": 35.31,
+      "minLon": -120.71,
+      "maxLon": -120.63
+    },
+    {
+      "minLat": 35.2815,
+      "maxLat": 35.2845,
+      "minLon": -120.71,
+      "maxLon": -120.664
+    },
+    {
+      "minLat": 35.2815,
+      "maxLat": 35.2845,
+      "minLon": -120.66,
+      "maxLon": -120.63
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Kennedy Library, Cal Poly",
+      "lat": 35.302233,
+      "lon": -120.663178
+    }
+  ],
+  "popularSurfaceRoutes": ["1A", "1B", "2A", "2B", "3A", "3B", "4A", "4B"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of San Luis Obispo (SLO Transit) and Connexionz Ltd",
+    "url": "https://www.slocity.org/government/department-directory/public-works/slo-transit",
+    "license": "Data from the City of San Luis Obispo Transit, published by Connexionz Ltd. No explicit open-data licence was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "SLO Transit GTFS",
+        "url": "https://slocity.connexionz.net/rtt/public/resource/gtfs.zip",
+        "cacheFileName": "slo-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#3C62AE",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "connexionz",
+        "format": "json",
+        "url": "https://slocity.connexionz.net/rtt/public/api/transit",
+        "projectTag": 1,
+        "timeZone": "America/Los_Angeles",
+        "routeNames": {
+          "1A": "Johnson/Tank Farm/Airport",
+          "1B": "Broad/Airport/Johnson",
+          "2A": "Higuera/LOVR/Madonna",
+          "2B": "Madonna/LOVR/Higuera",
+          "3A": "Promenade/LOVR/Cal Poly",
+          "3B": "Cal Poly/LOVR/Amtrak",
+          "4A": "Monterey/Foothill/Cal Poly",
+          "4B": "Cal Poly/Ramona/Monterey",
+          "TR": "Old SLO Trolley",
+          "6X": "6 Express",
+          "HT": "Highland Tripper",
+          "LT": "Laguna Tripper"
+        },
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://slocity.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/alert",
+      "format": "protobuf",
+      "coverage": "partial"
+    },
+    {
+      "type": "web",
+      "url": "https://slocity.connexionz.net/rtt/public/ServiceCalendar.aspx",
+      "parser": "connexionz-service-calendar",
+      "cloudflareMaxCrawlPages": 1,
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1A", "1B", "2A", "2B", "3A", "3B", "4A", "4B"],
+    "rules": [
+      {
+        "priority": 430,
+        "match": {
+          "textPatterns": [
+            "\\buse (an )?alternat(e|ive) (bus )?stops?\\b",
+            "\\btransit cent(er|re)\\b[^.]{0,40}\\bclosed\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus )?service (today|until further notice)\\b",
+            "\\broutes? [0-9]+[ABab]?\\b[^.]{0,60}\\b(is|are|has been|have been|will be) (currently |temporarily )?(suspended|cancell?ed|not (running|operating|in service))\\b",
+            "\\b(will not (be )?(run|running|operate|operating)|not (running|operating)) (today|tonight|until further notice)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 510,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "textPatterns": [
+            "\\bservice amendment for [0-9/ -]+: (saturday|sunday|holiday|weekend)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "excludeEffects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 450,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|bypass(es|ed|ing)?|(stop|road) closures?)\\b",
+            "\\b(will not|won['’]t|unable to|cannot) (be able to )?(serve|service|stop)\\b",
+            "\\bstops?\\b[^.]{0,60}\\b(closed|relocated|moved)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 440,
+        "match": {
+          "textPatterns": ["\\bdelay(s|ed)?\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "effects": ["REDUCED_SERVICE", "SIGNIFICANT_DELAYS", "MODIFIED_SERVICE"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

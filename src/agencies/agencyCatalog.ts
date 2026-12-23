@@ -728,6 +728,8 @@ import muskegonAreaTransitManifestRaw from "./us/mi/muskegon-area-transit/manife
 import muskegonAreaTransitSchematicRaw from "./us/mi/muskegon-area-transit/schematic.json";
 import macombGoWestManifestRaw from "./us/il/macomb-go-west/manifest.json";
 import macombGoWestSchematicRaw from "./us/il/macomb-go-west/schematic.json";
+import sloTransitManifestRaw from "./us/ca/slo-transit/manifest.json";
+import sloTransitSchematicRaw from "./us/ca/slo-transit/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -1123,4 +1125,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(siouxAreaMetroManifestRaw, siouxAreaMetroSchematicRaw),
   lazyDefinition(beaverCountyTransitManifestRaw, beaverCountyTransitSchematicRaw),
   lazyDefinition(macombGoWestManifestRaw, macombGoWestSchematicRaw),
+  lazyDefinition(sloTransitManifestRaw, sloTransitSchematicRaw),
 ];
