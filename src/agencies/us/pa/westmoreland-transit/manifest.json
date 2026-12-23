@@ -1,0 +1,310 @@
+{
+  "id": "westmoreland-transit",
+  "name": "Westmoreland Transit",
+  "shortName": "Westmoreland",
+  "serviceArea": "Westmoreland County, Pennsylvania",
+  "brandColor": "#002868",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "pa"
+  },
+  "bounds": [
+    {
+      "minLat": 40.0919,
+      "maxLat": 40.1152,
+      "minLon": -79.6037,
+      "maxLon": -79.5655
+    },
+    {
+      "minLat": 40.1201,
+      "maxLat": 40.1828,
+      "minLon": -79.5603,
+      "maxLon": -79.5273
+    },
+    {
+      "minLat": 40.1795,
+      "maxLat": 40.2473,
+      "minLon": -79.613,
+      "maxLon": -79.5637
+    },
+    {
+      "minLat": 40.1973,
+      "maxLat": 40.241,
+      "minLon": -79.5235,
+      "maxLon": -79.4938
+    },
+    {
+      "minLat": 40.2415,
+      "maxLat": 40.2707,
+      "minLon": -79.2956,
+      "maxLon": -79.1873
+    },
+    {
+      "minLat": 40.262,
+      "maxLat": 40.3453,
+      "minLon": -79.6325,
+      "maxLon": -79.4881
+    },
+    {
+      "minLat": 40.2623,
+      "maxLat": 40.3417,
+      "minLon": -79.7563,
+      "maxLon": -79.636
+    },
+    {
+      "minLat": 40.2697,
+      "maxLat": 40.2987,
+      "minLon": -79.4812,
+      "maxLon": -79.3778
+    },
+    {
+      "minLat": 40.2909,
+      "maxLat": 40.3413,
+      "minLon": -79.395,
+      "maxLon": -79.296
+    },
+    {
+      "minLat": 40.2973,
+      "maxLat": 40.3004,
+      "minLon": -79.1571,
+      "maxLon": -79.1538
+    },
+    {
+      "minLat": 40.278,
+      "maxLat": 40.388,
+      "minLon": -78.984,
+      "maxLon": -78.866
+    },
+    {
+      "minLat": 40.3445,
+      "maxLat": 40.3854,
+      "minLon": -79.8248,
+      "maxLon": -79.7648
+    },
+    {
+      "minLat": 40.3548,
+      "maxLat": 40.3852,
+      "minLon": -79.1081,
+      "maxLon": -79.0698
+    },
+    {
+      "minLat": 40.3573,
+      "maxLat": 40.385,
+      "minLon": -79.5758,
+      "maxLon": -79.5699
+    },
+    {
+      "minLat": 40.3942,
+      "maxLat": 40.4213,
+      "minLon": -79.8518,
+      "maxLon": -79.8371
+    },
+    {
+      "minLat": 40.3995,
+      "maxLat": 40.4244,
+      "minLon": -79.0291,
+      "maxLon": -79.0184
+    },
+    {
+      "minLat": 40.409,
+      "maxLat": 40.4299,
+      "minLon": -79.6995,
+      "maxLon": -79.5691
+    },
+    {
+      "minLat": 40.4341,
+      "maxLat": 40.4589,
+      "minLon": -80.0063,
+      "maxLon": -79.8698
+    },
+    {
+      "minLat": 40.442,
+      "maxLat": 40.5564,
+      "minLon": -79.6045,
+      "maxLon": -79.5803
+    },
+    {
+      "minLat": 40.511,
+      "maxLat": 40.5321,
+      "minLon": -79.5249,
+      "maxLon": -79.4629
+    },
+    {
+      "minLat": 40.5313,
+      "maxLat": 40.5563,
+      "minLon": -79.6985,
+      "maxLon": -79.643
+    },
+    {
+      "minLat": 40.5551,
+      "maxLat": 40.6049,
+      "minLon": -79.8049,
+      "maxLon": -79.7013
+    },
+    {
+      "minLat": 40.5609,
+      "maxLat": 40.6069,
+      "minLon": -79.5815,
+      "maxLon": -79.5602
+    },
+    {
+      "minLat": 40.5996,
+      "maxLat": 40.6185,
+      "minLon": -79.6727,
+      "maxLon": -79.5838
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Greensburg Transit Center",
+      "lat": 40.302718,
+      "lon": -79.547159
+    }
+  ],
+  "popularSurfaceRoutes": ["4", "9", "1", "2", "8", "5", "6", "12"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Westmoreland Transit Authority",
+    "url": "https://www.westmorelandtransit.com/",
+    "license": "Schedule and real-time data: Westmoreland Transit Authority. No explicit licence or reuse terms were found on its feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Westmoreland Transit GTFS",
+        "url": "https://wcta.rideralerts.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "westmoreland-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#002868",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://wcta.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://wcta.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://wcta.rideralerts.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["1", "2", "4", "8", "9", "12", "14"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+(?:via|along|through|down)\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['\u2019]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "routeShortNames": {
+    "1": "1F",
+    "2": "2F",
+    "3": "3F",
+    "144": "14F"
+  }
+}

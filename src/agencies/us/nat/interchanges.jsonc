@@ -242,7 +242,7 @@
     ]
   },
   {
-    "id": "amtrak-camtran-flixbus-us-johnstownamtrak",
+    "id": "amtrak-camtran-flixbus-us-westmoreland-transit-johnstownamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -275,6 +275,13 @@
         "stationName": "Johnstown Bus Stop",
         "feedStopIds": [
           "0097384c-0597-4d05-80e0-f4a48dba9470"
+        ]
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "Washington St + Johns St",
+        "feedStopIds": [
+          "1108"
         ]
       }
     ]
@@ -381,7 +388,7 @@
     "endpoints": [
       {
         "agencyId": "amtrak",
-        "stationName": "Albany\u2013Rensselaer",
+        "stationName": "Albany–Rensselaer",
         "stationId": "albany-rensselaer"
       },
       {
@@ -966,7 +973,7 @@
     "endpoints": [
       {
         "agencyId": "amtrak",
-        "stationName": "Champaign\u2013Urbana",
+        "stationName": "Champaign–Urbana",
         "stationId": "champaign-urbana"
       },
       {
@@ -1953,14 +1960,28 @@
         "feedStopIds": [
           "2171"
         ]
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "Downtown Pittsburgh",
+        "stationId": "pittsburgh",
+        "feedStopIds": [
+          "180",
+          "526"
+        ]
       }
     ],
     "badgeOffsets": {
       "flixbus-us": {
-        "dx": -59.35,
-        "dy": -28
+        "dx": -86,
+        "dy": -48,
+        "layout": "vertical"
       },
       "mmvta": {
+        "dx": 0,
+        "dy": -36
+      },
+      "westmoreland-transit": {
         "dx": 0,
         "dy": -36
       }
@@ -2007,7 +2028,7 @@
     "endpoints": [
       {
         "agencyId": "amtrak",
-        "stationName": "St. Paul\u2013Minneapolis",
+        "stationName": "St. Paul–Minneapolis",
         "stationId": "st-paul-minneapolis"
       },
       {
@@ -3028,6 +3049,33 @@
         "stationName": "Wells Transportation Center",
         "feedStopIds": [
           "65d906db-6f4c-4c90-9967-d17f94da4e1d"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-westmoreland-transit-greensburg",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Greensburg Amtrak",
+        "feedStopIds": [
+          "GNB"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Greensburg Westmoreland Transit Ctr",
+        "feedStopIds": [
+          "04ee9ae8-6cda-4981-ab0f-71599991b8cd"
+        ]
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "Greensburg Transit Center",
+        "stationId": "greensburg",
+        "feedStopIds": [
+          "1"
         ]
       }
     ]
@@ -4172,12 +4220,12 @@
     "endpoints": [
       {
         "agencyId": "amtrak",
-        "stationName": "Buffalo\u2013Depew",
+        "stationName": "Buffalo–Depew",
         "stationId": "buffalo-depew"
       },
       {
         "agencyId": "via",
-        "stationName": "Buffalo\u2013Depew",
+        "stationName": "Buffalo–Depew",
         "feedStopIds": [
           "357"
         ]
@@ -4376,6 +4424,26 @@
         "agencyId": "vre",
         "stationName": "Quantico",
         "stationId": "quantico"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-westmoreland-transit-latrobe",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Latrobe Amtrak",
+        "feedStopIds": [
+          "LAB"
+        ]
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "Latrobe",
+        "stationId": "latrobe",
+        "feedStopIds": [
+          "936"
+        ]
       }
     ]
   },
@@ -6287,6 +6355,26 @@
         "feedStopIds": [
           "LAF5AEN",
           "LAF5AWN"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-westmoreland-transit-latrobeairport",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Latrobe Arnold Palmer Reg Airport",
+        "feedStopIds": [
+          "6b643574-bf7d-4d0d-a30c-9dfb455b2b55"
+        ]
+      },
+      {
+        "agencyId": "westmoreland-transit",
+        "stationName": "Arnold Palmer Airport",
+        "stationId": "airport",
+        "feedStopIds": [
+          "200"
         ]
       }
     ]

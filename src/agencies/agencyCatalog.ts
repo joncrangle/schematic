@@ -642,6 +642,8 @@ import nycFerryManifestRaw from "./us/ny/nyc-ferry/manifest.json";
 import nycFerrySchematicRaw from "./us/ny/nyc-ferry/schematic.json";
 import beeLineManifestRaw from "./us/ny/bee-line/manifest.json";
 import beeLineSchematicRaw from "./us/ny/bee-line/schematic.json";
+import westmorelandTransitManifestRaw from "./us/pa/westmoreland-transit/manifest.json";
+import westmorelandTransitSchematicRaw from "./us/pa/westmoreland-transit/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -994,4 +996,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(citrusConnectionManifestRaw, citrusConnectionSchematicRaw),
   lazyDefinition(cdtaManifestRaw, cdtaSchematicRaw),
   lazyDefinition(duluthTransitManifestRaw, duluthTransitSchematicRaw),
+  lazyDefinition(westmorelandTransitManifestRaw, westmorelandTransitSchematicRaw),
 ];
