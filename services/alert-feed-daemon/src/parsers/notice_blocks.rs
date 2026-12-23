@@ -25,7 +25,7 @@ const MAX_DETAIL_PAGES: usize = 9;
 
 static SELECTOR: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(
-        r#"^(?:\.([A-Za-z0-9_-]+)|\[([a-z-]+)(?:\^="([^"\\]+)")?\])(?: > ([a-z][a-z0-9]*))?$"#,
+        r#"^(?:\.([A-Za-z0-9_-]+)|\[([a-z-]+)(?:\^="([^"\\]+)")?\])((?: > [a-z][a-z0-9]*)*)$"#,
     )
     .unwrap()
 });
@@ -219,15 +219,22 @@ fn matching<'a>(root: ElementRef<'a>, selector: &str) -> Vec<ElementRef<'a>> {
             .is_some_and(|value| value.starts_with(parts.get(3).map_or("", |m| m.as_str()))),
         _ => false,
     };
-    find(root, |element| match parts.get(4) {
-        None => is_named(element),
-        Some(tag) => {
-            element.value().name() == tag.as_str()
-                && element
-                    .parent()
-                    .and_then(ElementRef::wrap)
-                    .is_some_and(is_named)
-        }
+    let steps: Vec<&str> = parts
+        .get(4)
+        .map_or("", |path| path.as_str())
+        .split(" > ")
+        .skip(1)
+        .collect();
+    find(root, |element| {
+        steps
+            .iter()
+            .rev()
+            .try_fold(element, |node, tag| {
+                (node.value().name() == *tag)
+                    .then(|| node.parent().and_then(ElementRef::wrap))
+                    .flatten()
+            })
+            .is_some_and(is_named)
     })
 }
 

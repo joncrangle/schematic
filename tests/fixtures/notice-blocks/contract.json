@@ -290,6 +290,20 @@
       ]
     },
     {
+      "name": "reads list items several steps below a named block",
+      "noticeBlocks": {
+        "block": ".hours > ul > li"
+      },
+      "html": "<!doctype html><html><head><title>Hours</title></head><body><main><div class=\"hours\"><ul><li>No service on Sunday.</li></ul><p>Call us.</p></div><ul><li>Elsewhere.</li></ul></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#no-service-on-sunday",
+          "title": "No service on Sunday.",
+          "description": "[Details](https://example.test/notices)"
+        }
+      ]
+    },
+    {
       "name": "reads the direct children of a list whose items carry no class, and skips a text that says there is no notice",
       "noticeBlocks": {
         "block": ".Board > li",
