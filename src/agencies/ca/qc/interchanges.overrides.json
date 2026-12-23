@@ -225,7 +225,7 @@
       "endpoints": [
         {
           "agencyId": "plumobile",
-          "stationName": "2558 - Gare-du-Palais - Boul. J.-Lesage / rue de la Gare-du-Palais",
+          "stationName": "Gare-du-Palais - Boul. J.-Lesage / rue de la Gare-du-Palais",
           "feedStopIds": [
             "zenbus:StopPoint:SP:567980009:LOC",
             "zenbus:StopPoint:SP:579200004:LOC",
