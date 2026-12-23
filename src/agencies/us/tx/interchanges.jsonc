@@ -4,6 +4,40 @@
 
 [
   {
+    "id": "capmetro-flixbus-us-airportabia",
+    "endpoints": [
+      {
+        "agencyId": "capmetro",
+        "stationName": "Airport (ABIA)",
+        "stationId": "airport"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Austin (ABI Airport)",
+        "feedStopIds": [
+          "5a482843-d444-448e-851e-e7eb5bdcfa50"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "capmetro-flixbus-us-southcongresstransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "capmetro",
+        "stationName": "South Congress Transit Center",
+        "stationId": "south-congress"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Austin South Congress",
+        "feedStopIds": [
+          "583913e1-e9b2-4165-a513-f68d5c0cf288"
+        ]
+      }
+    ]
+  },
+  {
     "id": "concho-valley-transit-flixbus-us-sanangelotransitcenter",
     "endpoints": [
       {
