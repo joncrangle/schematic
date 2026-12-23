@@ -906,7 +906,7 @@ export async function compileStaticStationIndex(
       })()
     : rows;
   const artifact = compileStationIndexArtifact(schematic, selectedRows);
-  assertStopIdOverrides(provider.realtime?.feeds ?? [], rows);
+  assertStopIdOverrides(provider.realtime?.feeds ?? [], rows, options.topology.stop_routes);
   // A network document can predict every rail station, including stations
   // omitted from the simplified drawing. Keep those in the geographic index
   // with feed identity only; they do not become schematic navigation targets.
