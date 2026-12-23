@@ -1,0 +1,242 @@
+{
+  "id": "woodlands-express",
+  "name": "The Woodlands Express",
+  "shortName": "Woodlands Express Park and Ride",
+  "serviceArea": "The Woodlands and Houston, Texas",
+  "brandColor": "#578C63",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "tx"
+  },
+  "bounds": [
+    {
+      "minLat": 30.11,
+      "maxLat": 30.2,
+      "minLon": -95.57,
+      "maxLon": -95.445
+    }
+  ],
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/woodlandsx/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://www.thewoodlandstownship-tx.gov/Township-News/2026-Press-Releases/December/121626-Winter-Holiday-Schedule",
+      "parser": "notice-blocks",
+      "noticeBlocks": {
+        "block": ".content-main-container"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900,
+      "runtimeUserAgent": true
+    },
+    {
+      "type": "web",
+      "url": "https://www.woodlandstransit.com/Explore-More/Alerts",
+      "parser": "notice-blocks",
+      "noticeBlocks": {
+        "block": ".main-container"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900,
+      "runtimeUserAgent": true
+    },
+    {
+      "type": "web",
+      "url": "https://www.woodlandstransit.com/Express/Schedules",
+      "parser": "notice-blocks",
+      "noticeBlocks": {
+        "block": ".oc-wysiwyg-container"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900,
+      "runtimeUserAgent": true
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Chicago",
+    "lineIds": ["RF", "SR", "SD", "EC"],
+    "routeLineMap": {
+      "7834": "RF",
+      "7836": "RF",
+      "7839": "RF",
+      "7842": "RF",
+      "7843": "RF",
+      "7844": "RF",
+      "7845": "RF",
+      "7853": "RF",
+      "7854": "RF",
+      "7857": "RF",
+      "8858": "RF",
+      "8862": "RF",
+      "9160": "RF",
+      "7837": "SR",
+      "7841": "SR",
+      "7850": "SR",
+      "7851": "SR",
+      "7852": "SR",
+      "7856": "SR",
+      "8755": "SR",
+      "8861": "SR",
+      "7835": "SD",
+      "7840": "SD",
+      "7846": "SD",
+      "7847": "SD",
+      "7848": "SD",
+      "7855": "SD",
+      "8759": "SD",
+      "8856": "SD",
+      "8857": "SD",
+      "8859": "SD",
+      "8864": "SD",
+      "7838": "EC",
+      "7849": "EC"
+    },
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 300,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textIncludes": ["there are no active alerts at this time", "overall system map"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "routeShortNames": {
+    "7836": "DT-ALL",
+    "7839": "GP-RF",
+    "7840": "GP-SD",
+    "7841": "GP-SR",
+    "7843": "RF-GP",
+    "7844": "RF-TMC",
+    "7845": "RF-TMCX",
+    "7847": "SD-GP",
+    "7848": "SD-TMC",
+    "7851": "SR-GP",
+    "7852": "SR-TMC",
+    "7853": "TMC-RFX",
+    "7854": "TMC-RF",
+    "7855": "TMC-SD",
+    "7856": "TMC-SR",
+    "7857": "TMC-ALL",
+    "8686": "DTRCAM1",
+    "8754": "DTRCAM2",
+    "8755": "DT-SR",
+    "8758": "TMCRCAM3",
+    "8759": "DT-SD",
+    "8856": "SD-TMC PM",
+    "8857": "GP PM",
+    "8858": "RF-DT PM",
+    "8859": "SD-DT PM",
+    "8861": "SR-DT PM",
+    "8862": "TMC-RF AM",
+    "8864": "GP-SD AM",
+    "9160": "DT-ALL 2"
+  },
+  "focus": {
+    "lat": 30.1928,
+    "lon": -95.4749
+  },
+  "cityPresets": [
+    {
+      "name": "Research Forest Park & Ride",
+      "lat": 30.1928,
+      "lon": -95.4749
+    }
+  ],
+  "popularSurfaceRoutes": ["7842", "7834", "7846", "7850"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "The Woodlands Express (The Woodlands Township) data via Passio Technologies",
+    "url": "https://www.woodlandstransit.com/Express",
+    "license": "Delivered through Passio GO. No data licence was found; the Township website notice reserves rights in website material and does not mention the feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "The Woodlands Express GTFS",
+        "url": "https://passio3.com/woodlandsx/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "woodlands-express-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#578C63",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/woodlandsx/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "passio_boards",
+        "url": "https://www.passiogo.com/mapGetData.php",
+        "format": "json",
+        "userId": "6282",
+        "timeZone": "America/Chicago",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  }
+}
