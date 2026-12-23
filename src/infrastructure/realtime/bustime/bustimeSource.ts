@@ -11,10 +11,12 @@ import {
 import type { RouteTopology } from "~/domain/surface/topologySource";
 import { fetchBusTimeJsonArrivals, fetchBusTimeJsonVehicles } from "./bustimeJson";
 import { pollBusTime, type BusTimeOptions } from "./bustimePoll";
+import { decodeTextBoard } from "./bustimeTextBoard";
 import { readRows } from "../vendorRows";
 
 type Feed = Extract<RealtimeFeedConfig, { kind: "bustime" }>;
 type XmlFeed = Extract<Feed, { format: "xml" }>;
+type TextFeed = Extract<Feed, { format: "html" }>;
 type RecordValue = Record<string, unknown>;
 const parser = new XMLParser({
   parseTagValue: false,
@@ -37,6 +39,27 @@ function xml(bytes: Uint8Array): RecordValue {
 }
 function poll(feed: XmlFeed, path: string, options: BusTimeOptions) {
   return pollBusTime(feed, `${feed.url.replace(/\/+$/u, "")}/${path}`, options, xml);
+}
+function pollBoard(
+  feed: XmlFeed | TextFeed,
+  code: string,
+  routeIds: readonly string[],
+  options: BusTimeOptions,
+) {
+  const stop = encodeURIComponent(code);
+  if (feed.format === "xml")
+    return poll(
+      feed,
+      `getStopPredictions.jsp?stop=${stop}&route=${routeIds.map(encodeURIComponent).join(",")}&key=`,
+      options,
+    );
+  return pollBusTime(
+    feed,
+    `${feed.url.replace(/\/+$/u, "")}/eta.jsp?route=---&direction=---&stop=---&findstop=on&id=${stop}`,
+    options,
+    (bytes, observedAt): RecordValue =>
+      decodeTextBoard(new TextDecoder().decode(bytes), observedAt, feed.timeZone),
+  );
 }
 const COMPASS = [
   "N",
@@ -149,11 +172,7 @@ export async function fetchBusTimeArrivals(
   for (let i = 0; i < selected.length; i += 4) {
     const results = await Promise.allSettled(
       selected.slice(i, i + 4).map(async ({ stopId, code, routeIds }) => {
-        const { document, observedAt } = await poll(
-          feed,
-          `getStopPredictions.jsp?stop=${encodeURIComponent(code)}&route=${routeIds.map(encodeURIComponent).join(",")}&key=`,
-          options,
-        );
+        const { document, observedAt } = await pollBoard(feed, code, routeIds, options);
         const root = record(document.stop);
         if (root.error !== undefined || text(root.id) !== code)
           throw new Error("Invalid BusTime stop board");
@@ -226,7 +245,9 @@ export function createBusTimeRealtimeSource(
             vehicleRequests =
               feed.format === "json"
                 ? Math.min(budget, Math.ceil(allowed.size / (feed.routesPerRequest ?? 1)))
-                : Math.min(budget, 1);
+                : feed.format === "html"
+                  ? 0
+                  : Math.min(budget, 1);
           const results = await Promise.allSettled([
             feed.format === "json"
               ? fetchBusTimeJsonVehicles(
@@ -236,9 +257,12 @@ export function createBusTimeRealtimeSource(
                   [...allowed],
                   vehicleRequests,
                 )
-              : budget > 0
-                ? vehicles(feed, options, topology.routes, allowed)
-                : Promise.reject(new Error("BusTime vehicle budget exhausted")),
+              : feed.format === "html"
+                ? // The text pages give no positions.
+                  Promise.resolve({ vehicles: [], partial: false })
+                : budget > 0
+                  ? vehicles(feed, options, topology.routes, allowed)
+                  : Promise.reject(new Error("BusTime vehicle budget exhausted")),
             filter?.vehiclesOnly
               ? Promise.resolve({ arrivals: [], partial: false })
               : fetchBusTimeArrivals(
