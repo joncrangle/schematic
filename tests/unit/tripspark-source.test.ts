@@ -150,3 +150,46 @@ it("keeps the readable departures of a stop board and fails one with none", asyn
   });
   await expect(read("unreadable", [bad])).rejects.toThrow("All TripSpark stop boards failed");
 });
+
+it("asks by stop id at a feed that publishes no stop codes", async () => {
+  const asked: unknown[] = [];
+  const result = await fetchTripSparkArrivals(
+    {
+      kind: "tripspark",
+      format: "json",
+      url: "https://numbered-by-id.test",
+      dateTimezone: "UTC",
+      vehicleTimeZone: "UTC",
+    },
+    {
+      agencyId: "sample",
+      now: () => now,
+      stopIds: new Set(["S1"]),
+      fetch: async (_input, init) => {
+        asked.push(JSON.parse(String(init?.body)));
+        return Response.json({
+          routeStopSchedules: [
+            {
+              routeNumber: "7",
+              stopTimes: [
+                {
+                  tripPointId: "point",
+                  estimatedDepartTimeUtc: "2027-01-11T12:03:00Z",
+                  isRealtime: true,
+                },
+              ],
+            },
+          ],
+        });
+      },
+      getSourceAgencyScope: () =>
+        Effect.succeed({
+          routeIds: new Set(["7"]),
+          stopIds: new Set(["S1"]),
+          stopsByCode: new Map(),
+        }),
+    },
+  );
+  expect(asked).toMatchObject([{ stopCode: "S1" }]);
+  expect(result.arrivals).toMatchObject([{ stopId: "S1" }]);
+});
