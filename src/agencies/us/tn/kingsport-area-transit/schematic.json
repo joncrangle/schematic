@@ -1,0 +1,1088 @@
+{
+  "viewBoxWidth": 1420,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "TL-19",
+      "name": "Route 1",
+      "color": "#91C955",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 440,
+          "y": 340
+        },
+        {
+          "x": 440,
+          "y": 180
+        },
+        {
+          "x": 360,
+          "y": 100
+        },
+        {
+          "x": 300,
+          "y": 100
+        },
+        {
+          "x": 240,
+          "y": 160
+        },
+        {
+          "x": 240,
+          "y": 320
+        },
+        {
+          "x": 160,
+          "y": 400
+        },
+        {
+          "x": 100,
+          "y": 400
+        },
+        {
+          "x": 60,
+          "y": 440
+        },
+        {
+          "x": 60,
+          "y": 500
+        },
+        {
+          "x": 100,
+          "y": 540
+        },
+        {
+          "x": 560,
+          "y": 540
+        },
+        {
+          "x": 600,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "TL-16",
+      "name": "Route 4",
+      "color": "#F6D42C",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 200
+        },
+        {
+          "x": 660,
+          "y": 140
+        },
+        {
+          "x": 1240,
+          "y": 140
+        },
+        {
+          "x": 1300,
+          "y": 200
+        },
+        {
+          "x": 1300,
+          "y": 260
+        },
+        {
+          "x": 1240,
+          "y": 320
+        },
+        {
+          "x": 740,
+          "y": 320
+        },
+        {
+          "x": 600,
+          "y": 460
+        },
+        {
+          "x": 600,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "TL-18",
+      "name": "Route 3",
+      "color": "#EF4741",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 680,
+          "y": 580
+        },
+        {
+          "x": 940,
+          "y": 580
+        },
+        {
+          "x": 1100,
+          "y": 420
+        },
+        {
+          "x": 1100,
+          "y": 140
+        },
+        {
+          "x": 1100,
+          "y": 120
+        },
+        {
+          "x": 1160,
+          "y": 60
+        }
+      ]
+    },
+    {
+      "id": "TL-17",
+      "name": "Route 2",
+      "color": "#4DC8EE",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 660,
+          "y": 680
+        },
+        {
+          "x": 820,
+          "y": 680
+        },
+        {
+          "x": 920,
+          "y": 580
+        },
+        {
+          "x": 1080,
+          "y": 740
+        },
+        {
+          "x": 1080,
+          "y": 940
+        },
+        {
+          "x": 1020,
+          "y": 1000
+        },
+        {
+          "x": 940,
+          "y": 1000
+        },
+        {
+          "x": 880,
+          "y": 940
+        },
+        {
+          "x": 880,
+          "y": 820
+        },
+        {
+          "x": 740,
+          "y": 680
+        },
+        {
+          "x": 660,
+          "y": 680
+        },
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 600,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "TL-20",
+      "name": "Route 5",
+      "color": "#873BB3",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 1240,
+          "y": 500
+        },
+        {
+          "x": 1300,
+          "y": 560
+        },
+        {
+          "x": 1300,
+          "y": 940
+        },
+        {
+          "x": 1240,
+          "y": 1000
+        },
+        {
+          "x": 1080,
+          "y": 1000
+        },
+        {
+          "x": 1050,
+          "y": 970
+        },
+        {
+          "x": 1020,
+          "y": 1000
+        },
+        {
+          "x": 300,
+          "y": 1000
+        },
+        {
+          "x": 240,
+          "y": 940
+        },
+        {
+          "x": 240,
+          "y": 820
+        },
+        {
+          "x": 300,
+          "y": 760
+        },
+        {
+          "x": 540,
+          "y": 760
+        },
+        {
+          "x": 600,
+          "y": 700
+        },
+        {
+          "x": 600,
+          "y": 500
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Kingsport Transit Center",
+      "x": 600,
+      "y": 500,
+      "lines": ["TL-19", "TL-16", "TL-18", "TL-17", "TL-20"],
+      "label": {
+        "x": 578,
+        "y": 488,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hospital",
+      "name": "Holston Valley Hospital",
+      "x": 520,
+      "y": 420,
+      "lines": ["TL-19"],
+      "label": {
+        "x": 502,
+        "y": 424,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "virgil",
+      "name": "Virgil Ave",
+      "x": 330,
+      "y": 100,
+      "lines": ["TL-19"],
+      "label": {
+        "x": 330,
+        "y": 78,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "midfield",
+      "name": "Midfield Market",
+      "x": 240,
+      "y": 240,
+      "lines": ["TL-19"],
+      "label": {
+        "x": 218,
+        "y": 240,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart-west",
+      "name": "Walmart West Stone Dr",
+      "x": 160,
+      "y": 400,
+      "lines": ["TL-19"],
+      "label": {
+        "x": 160,
+        "y": 378,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "allandale",
+      "name": "Allandale",
+      "x": 60,
+      "y": 470,
+      "lines": ["TL-19"],
+      "label": {
+        "x": 78,
+        "y": 470,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "west-main",
+      "name": "West Main St",
+      "x": 380,
+      "y": 540,
+      "lines": ["TL-19"],
+      "label": {
+        "x": 380,
+        "y": 574,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "boone",
+      "name": "Boone St",
+      "x": 600,
+      "y": 320,
+      "lines": ["TL-16"],
+      "label": {
+        "x": 620,
+        "y": 320,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "e-stone",
+      "name": "East Stone Dr",
+      "x": 860,
+      "y": 140,
+      "lines": ["TL-16"],
+      "label": {
+        "x": 860,
+        "y": 116,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "u-haul",
+      "name": "U-Haul Transfer",
+      "x": 1100,
+      "y": 140,
+      "lines": ["TL-16", "TL-18"],
+      "label": {
+        "x": 1084,
+        "y": 118,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "pavilion",
+      "name": "Kingsport Pavilion",
+      "x": 1300,
+      "y": 230,
+      "lines": ["TL-16"],
+      "label": {
+        "x": 1278,
+        "y": 230,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bridgewater",
+      "name": "Bridgewater",
+      "x": 1100,
+      "y": 320,
+      "lines": ["TL-16"],
+      "label": {
+        "x": 1056,
+        "y": 352,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bloomingdale",
+      "name": "Bloomingdale Pike",
+      "x": 860,
+      "y": 320,
+      "lines": ["TL-16"],
+      "label": {
+        "x": 860,
+        "y": 354,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "w-sullivan",
+      "name": "West Sullivan St",
+      "x": 660,
+      "y": 400,
+      "lines": ["TL-16"],
+      "label": {
+        "x": 678,
+        "y": 410,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "indian-path",
+      "name": "Indian Path Hospital",
+      "x": 1160,
+      "y": 60,
+      "lines": ["TL-18"],
+      "label": {
+        "x": 1182,
+        "y": 60,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "e-sevier",
+      "name": "E Sevier & Lamont",
+      "x": 840,
+      "y": 580,
+      "lines": ["TL-18"],
+      "label": {
+        "x": 840,
+        "y": 556,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "food-city",
+      "name": "Food City Eastman Rd",
+      "x": 920,
+      "y": 580,
+      "lines": ["TL-18", "TL-17"],
+      "label": {
+        "x": 944,
+        "y": 576,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "senior-center",
+      "name": "Senior Center",
+      "x": 740,
+      "y": 680,
+      "lines": ["TL-17"],
+      "label": {
+        "x": 740,
+        "y": 714,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "e-center-summer",
+      "name": "E Center & Summer",
+      "x": 600,
+      "y": 580,
+      "lines": ["TL-17", "TL-20"],
+      "label": {
+        "x": 580,
+        "y": 588,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dobyns-bennett",
+      "name": "Dobyns-Bennett",
+      "x": 980,
+      "y": 640,
+      "lines": ["TL-17"],
+      "label": {
+        "x": 1002,
+        "y": 640,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart Fort Henry Dr",
+      "x": 1050,
+      "y": 970,
+      "lines": ["TL-17", "TL-20"],
+      "label": {
+        "x": 1030,
+        "y": 956,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "thornton",
+      "name": "Thornton & Stratford",
+      "x": 960,
+      "y": 1000,
+      "lines": ["TL-17", "TL-20"],
+      "label": {
+        "x": 960,
+        "y": 1036,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "e-center",
+      "name": "E Center & Crescent",
+      "x": 840,
+      "y": 500,
+      "lines": ["TL-20"],
+      "label": {
+        "x": 840,
+        "y": 476,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kiwanis",
+      "name": "Kiwanis Towers",
+      "x": 1100,
+      "y": 500,
+      "lines": ["TL-20"],
+      "label": {
+        "x": 1100,
+        "y": 476,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ft-henry-mall",
+      "name": "Fort Henry Mall",
+      "x": 1300,
+      "y": 700,
+      "lines": ["TL-20"],
+      "label": {
+        "x": 1278,
+        "y": 700,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "southgate",
+      "name": "Southgate",
+      "x": 520,
+      "y": 1000,
+      "lines": ["TL-20"],
+      "label": {
+        "x": 520,
+        "y": 1036,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "meadowview",
+      "name": "Meadowview",
+      "x": 240,
+      "y": 880,
+      "lines": ["TL-20"],
+      "label": {
+        "x": 262,
+        "y": 880,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "v-o-dobbins",
+      "name": "V.O. Dobbins Center",
+      "x": 600,
+      "y": 700,
+      "lines": ["TL-20"],
+      "label": {
+        "x": 580,
+        "y": 696,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "TL-19": [
+      "transit-center",
+      "hospital",
+      "virgil",
+      "midfield",
+      "walmart-west",
+      "allandale",
+      "west-main"
+    ],
+    "TL-16": [
+      "transit-center",
+      "boone",
+      "e-stone",
+      "u-haul",
+      "pavilion",
+      "bridgewater",
+      "bloomingdale",
+      "w-sullivan"
+    ],
+    "TL-18": ["transit-center", "e-sevier", "food-city", "u-haul", "indian-path"],
+    "TL-17": [
+      "transit-center",
+      "e-center-summer",
+      "senior-center",
+      "food-city",
+      "dobyns-bennett",
+      "walmart",
+      "thornton"
+    ],
+    "TL-20": [
+      "transit-center",
+      "e-center-summer",
+      "e-center",
+      "kiwanis",
+      "ft-henry-mall",
+      "thornton",
+      "walmart",
+      "southgate",
+      "meadowview",
+      "v-o-dobbins"
+    ]
+  },
+  "stationAliases": {
+    "id:TL-1": "transit-center",
+    "id:TL-2": "hospital",
+    "id:TL-46": "hospital",
+    "id:TL-47": "hospital",
+    "id:TL-54": "virgil",
+    "id:TL-55": "virgil",
+    "id:TL-56": "virgil",
+    "id:TL-4": "midfield",
+    "id:TL-57": "midfield",
+    "id:TL-58": "midfield",
+    "id:TL-369": "walmart-west",
+    "id:TL-304": "allandale",
+    "id:TL-305": "allandale",
+    "id:TL-7": "allandale",
+    "id:TL-88": "west-main",
+    "id:TL-175": "boone",
+    "id:TL-176": "boone",
+    "id:TL-177": "boone",
+    "id:TL-186": "e-stone",
+    "id:TL-346": "e-stone",
+    "id:TL-188": "e-stone",
+    "id:TL-184": "e-stone",
+    "id:TL-20": "u-haul",
+    "id:TL-425": "pavilion",
+    "id:TL-426": "pavilion",
+    "id:TL-428": "bridgewater",
+    "id:TL-429": "bridgewater",
+    "id:TL-330": "bridgewater",
+    "id:TL-439": "bloomingdale",
+    "id:TL-440": "bloomingdale",
+    "id:TL-437": "bloomingdale",
+    "id:TL-445": "w-sullivan",
+    "id:TL-444": "w-sullivan",
+    "id:TL-443": "w-sullivan",
+    "id:TL-328": "indian-path",
+    "id:TL-400": "indian-path",
+    "id:TL-401": "indian-path",
+    "id:TL-399": "e-sevier",
+    "id:TL-144": "e-sevier",
+    "id:TL-142": "e-sevier",
+    "id:TL-412": "e-sevier",
+    "id:TL-12": "food-city",
+    "id:TL-388": "food-city",
+    "id:TL-10": "senior-center",
+    "id:TL-391": "senior-center",
+    "id:TL-102": "e-center-summer",
+    "id:TL-103": "e-center-summer",
+    "id:TL-389": "dobyns-bennett",
+    "id:TL-390": "dobyns-bennett",
+    "id:TL-106": "dobyns-bennett",
+    "id:TL-14": "walmart",
+    "id:TL-353": "walmart",
+    "id:TL-376": "thornton",
+    "id:TL-377": "thornton",
+    "id:TL-378": "thornton",
+    "id:TL-379": "thornton",
+    "id:TL-380": "thornton",
+    "id:TL-258": "e-center",
+    "id:TL-446": "e-center",
+    "id:TL-447": "e-center",
+    "id:TL-451": "kiwanis",
+    "id:TL-452": "kiwanis",
+    "id:TL-454": "ft-henry-mall",
+    "id:TL-455": "ft-henry-mall",
+    "id:TL-456": "ft-henry-mall",
+    "id:TL-467": "southgate",
+    "id:TL-468": "southgate",
+    "id:TL-469": "southgate",
+    "id:TL-470": "meadowview",
+    "id:TL-471": "meadowview",
+    "id:TL-472": "meadowview",
+    "id:TL-473": "meadowview",
+    "id:TL-479": "v-o-dobbins",
+    "id:TL-480": "v-o-dobbins",
+    "id:TL-481": "v-o-dobbins",
+    "id:TL-318": "v-o-dobbins"
+  },
+  "stationIndex": [
+    {
+      "id": "allandale",
+      "schematicId": "allandale",
+      "name": "Allandale",
+      "lat": 36.55180634,
+      "lon": -82.63100527,
+      "lines": ["TL-19"],
+      "platformIds": ["TL-304", "TL-305", "TL-7"],
+      "departureRouteIds": ["TL-19"]
+    },
+    {
+      "id": "bloomingdale",
+      "schematicId": "bloomingdale",
+      "name": "Bloomingdale Pike",
+      "lat": 36.5608671,
+      "lon": -82.545573,
+      "lines": ["TL-16"],
+      "platformIds": ["TL-437", "TL-439", "TL-440"],
+      "departureRouteIds": ["TL-16"]
+    },
+    {
+      "id": "boone",
+      "schematicId": "boone",
+      "name": "Boone St",
+      "lat": 36.54760694,
+      "lon": -82.55533009,
+      "lines": ["TL-16"],
+      "platformIds": ["TL-175", "TL-176", "TL-177"],
+      "departureRouteIds": ["TL-16"]
+    },
+    {
+      "id": "bridgewater",
+      "schematicId": "bridgewater",
+      "name": "Bridgewater",
+      "lat": 36.55197397,
+      "lon": -82.52176255,
+      "lines": ["TL-16"],
+      "platformIds": ["TL-330", "TL-428", "TL-429"],
+      "departureRouteIds": ["TL-16"]
+    },
+    {
+      "id": "dobyns-bennett",
+      "schematicId": "dobyns-bennett",
+      "name": "Dobyns-Bennett",
+      "lat": 36.535925,
+      "lon": -82.531293,
+      "lines": ["TL-17"],
+      "platformIds": ["TL-106", "TL-389", "TL-390"],
+      "departureRouteIds": ["TL-17"]
+    },
+    {
+      "id": "e-center",
+      "schematicId": "e-center",
+      "name": "E Center & Crescent",
+      "lat": 36.539203,
+      "lon": -82.533716,
+      "lines": ["TL-20"],
+      "platformIds": ["TL-258", "TL-446", "TL-447"],
+      "departureRouteIds": ["TL-20"]
+    },
+    {
+      "id": "e-center-summer",
+      "schematicId": "e-center-summer",
+      "name": "E Center & Summer",
+      "lat": 36.540727,
+      "lon": -82.540043,
+      "lines": ["TL-17", "TL-20"],
+      "platformIds": ["TL-102", "TL-103"],
+      "departureRouteIds": ["TL-17", "TL-20"]
+    },
+    {
+      "id": "e-sevier",
+      "schematicId": "e-sevier",
+      "name": "E Sevier & Lamont",
+      "lat": 36.5383128797,
+      "lon": -82.5449127607,
+      "lines": ["TL-18"],
+      "platformIds": ["TL-142", "TL-144", "TL-399", "TL-412"],
+      "departureRouteIds": ["TL-18"]
+    },
+    {
+      "id": "e-stone",
+      "schematicId": "e-stone",
+      "name": "East Stone Dr",
+      "lat": 36.558371,
+      "lon": -82.542724,
+      "lines": ["TL-16"],
+      "platformIds": ["TL-184", "TL-186", "TL-188", "TL-346"],
+      "departureRouteIds": ["TL-16"]
+    },
+    {
+      "id": "food-city",
+      "schematicId": "food-city",
+      "name": "Food City Eastman Rd",
+      "lat": 36.53066312,
+      "lon": -82.52880728,
+      "lines": ["TL-17", "TL-18"],
+      "platformIds": ["TL-12", "TL-388"],
+      "departureRouteIds": ["TL-17", "TL-18"]
+    },
+    {
+      "id": "ft-henry-mall",
+      "schematicId": "ft-henry-mall",
+      "name": "Fort Henry Mall",
+      "lat": 36.52918799,
+      "lon": -82.52179967,
+      "lines": ["TL-20"],
+      "platformIds": ["TL-454", "TL-455", "TL-456"],
+      "departureRouteIds": ["TL-20"]
+    },
+    {
+      "id": "hospital",
+      "schematicId": "hospital",
+      "name": "Holston Valley Hospital",
+      "lat": 36.552822,
+      "lon": -82.553716,
+      "lines": ["TL-19"],
+      "platformIds": ["TL-2", "TL-46", "TL-47"],
+      "departureRouteIds": ["TL-19"]
+    },
+    {
+      "id": "indian-path",
+      "schematicId": "indian-path",
+      "name": "Indian Path Hospital",
+      "lat": 36.55266345,
+      "lon": -82.51475394,
+      "lines": ["TL-18"],
+      "platformIds": ["TL-328", "TL-400", "TL-401"],
+      "departureRouteIds": ["TL-18"]
+    },
+    {
+      "id": "pavilion",
+      "schematicId": "pavilion",
+      "name": "Kingsport Pavilion",
+      "lat": 36.5518647,
+      "lon": -82.49359774,
+      "lines": ["TL-16"],
+      "platformIds": ["TL-425", "TL-426"],
+      "departureRouteIds": ["TL-16"]
+    },
+    {
+      "id": "TL-1",
+      "schematicId": "transit-center",
+      "name": "Kingsport Transit Center",
+      "lat": 36.54053188,
+      "lon": -82.55311898,
+      "lines": ["TL-16", "TL-17", "TL-18", "TL-19", "TL-20"],
+      "platformIds": ["TL-1"],
+      "departureRouteIds": ["TL-16", "TL-17", "TL-18", "TL-19", "TL-20"]
+    },
+    {
+      "id": "kiwanis",
+      "schematicId": "kiwanis",
+      "name": "Kiwanis Towers",
+      "lat": 36.53532524,
+      "lon": -82.51690507,
+      "lines": ["TL-20"],
+      "platformIds": ["TL-451", "TL-452"],
+      "departureRouteIds": ["TL-20"]
+    },
+    {
+      "id": "meadowview",
+      "schematicId": "meadowview",
+      "name": "Meadowview",
+      "lat": 36.50882556,
+      "lon": -82.56004572,
+      "lines": ["TL-20"],
+      "platformIds": ["TL-470", "TL-471", "TL-472", "TL-473"],
+      "departureRouteIds": ["TL-20"]
+    },
+    {
+      "id": "midfield",
+      "schematicId": "midfield",
+      "name": "Midfield Market",
+      "lat": 36.570316,
+      "lon": -82.57942,
+      "lines": ["TL-19"],
+      "platformIds": ["TL-4", "TL-57", "TL-58"],
+      "departureRouteIds": ["TL-19"]
+    },
+    {
+      "id": "senior-center",
+      "schematicId": "senior-center",
+      "name": "Senior Center",
+      "lat": 36.543185,
+      "lon": -82.544544,
+      "lines": ["TL-17"],
+      "platformIds": ["TL-10", "TL-391"],
+      "departureRouteIds": ["TL-17"]
+    },
+    {
+      "id": "southgate",
+      "schematicId": "southgate",
+      "name": "Southgate",
+      "lat": 36.50681195,
+      "lon": -82.55430043,
+      "lines": ["TL-20"],
+      "platformIds": ["TL-467", "TL-468", "TL-469"],
+      "departureRouteIds": ["TL-20"]
+    },
+    {
+      "id": "thornton",
+      "schematicId": "thornton",
+      "name": "Thornton & Stratford",
+      "lat": 36.51135219,
+      "lon": -82.51661941,
+      "lines": ["TL-17", "TL-20"],
+      "platformIds": ["TL-376", "TL-377", "TL-378", "TL-379", "TL-380"],
+      "departureRouteIds": ["TL-17", "TL-20"]
+    },
+    {
+      "id": "TL-20",
+      "schematicId": "u-haul",
+      "name": "U-Haul Transfer",
+      "lat": 36.544651,
+      "lon": -82.515094,
+      "lines": ["TL-16", "TL-18"],
+      "platformIds": ["TL-20"],
+      "departureRouteIds": ["TL-16", "TL-18"]
+    },
+    {
+      "id": "v-o-dobbins",
+      "schematicId": "v-o-dobbins",
+      "name": "V.O. Dobbins Center",
+      "lat": 36.53766567,
+      "lon": -82.54992843,
+      "lines": ["TL-20"],
+      "platformIds": ["TL-318", "TL-479", "TL-480", "TL-481"],
+      "departureRouteIds": ["TL-20"]
+    },
+    {
+      "id": "virgil",
+      "schematicId": "virgil",
+      "name": "Virgil Ave",
+      "lat": 36.575915,
+      "lon": -82.567915,
+      "lines": ["TL-19"],
+      "platformIds": ["TL-54", "TL-55", "TL-56"],
+      "departureRouteIds": ["TL-19"]
+    },
+    {
+      "id": "walmart",
+      "schematicId": "walmart",
+      "name": "Walmart Fort Henry Dr",
+      "lat": 36.509548,
+      "lon": -82.518996,
+      "lines": ["TL-17", "TL-20"],
+      "platformIds": ["TL-14", "TL-353"],
+      "departureRouteIds": ["TL-17", "TL-20"]
+    },
+    {
+      "id": "TL-369",
+      "schematicId": "walmart-west",
+      "name": "Walmart West Stone Dr",
+      "lat": 36.55679488,
+      "lon": -82.6023134,
+      "lines": ["TL-19"],
+      "platformIds": ["TL-369"],
+      "departureRouteIds": ["TL-19"]
+    },
+    {
+      "id": "TL-88",
+      "schematicId": "west-main",
+      "name": "West Main St",
+      "lat": 36.545214,
+      "lon": -82.562229,
+      "lines": ["TL-19"],
+      "platformIds": ["TL-88"],
+      "departureRouteIds": ["TL-19"]
+    },
+    {
+      "id": "w-sullivan",
+      "schematicId": "w-sullivan",
+      "name": "West Sullivan St",
+      "lat": 36.55144954,
+      "lon": -82.56082039,
+      "lines": ["TL-16"],
+      "platformIds": ["TL-443", "TL-444", "TL-445"],
+      "departureRouteIds": ["TL-16"]
+    }
+  ],
+  "badges": [
+    {
+      "line": "TL-19",
+      "num": "1",
+      "x": 180,
+      "y": 590,
+      "color": "#91C955",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-16",
+      "num": "4",
+      "x": 960,
+      "y": 360,
+      "color": "#F6D42C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-18",
+      "num": "3",
+      "x": 1060,
+      "y": 520,
+      "color": "#EF4741",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-17",
+      "num": "2",
+      "x": 1140,
+      "y": 830,
+      "color": "#4DC8EE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-20",
+      "num": "5",
+      "x": 380,
+      "y": 720,
+      "color": "#873BB3",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1400,
+      "minY": 20,
+      "maxY": 1080
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -82.636,
+    "refLonEast": -82.494,
+    "refXWest": 60,
+    "refXEast": 1300,
+    "refLatNorth": 36.576,
+    "refLatSouth": 36.507,
+    "refYNorth": 100,
+    "refYSouth": 1000
+  }
+}
