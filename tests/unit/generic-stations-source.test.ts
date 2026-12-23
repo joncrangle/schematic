@@ -1086,29 +1086,27 @@ describe("a board that lists its timetable on a day the operator is closed", () 
   it("drops them from route stops", async () => {
     const stops = [{ id: stopId, name: "Hub", lat: 43.5, lon: -79.5 }];
     const { arrivals } = await Effect.runPromise(
-      provider()
-        .createRealtimeSource(context)
-        .fetchRealtime(
-          {
-            agencyId: "sample",
-            generatedAt: now,
-            routes: [
-              {
-                routeId: "A",
-                shortName: "A",
-                longName: "A",
-                color: "000000",
-                textColor: "FFFFFF",
-                routeType: "bus",
-                polyline: "",
-                directionId: 0,
-                headsign: "",
-                stops,
-              },
-            ],
-          },
-          { stopIds: new Set([stopId]) },
-        ),
+      provider().createRealtimeSource!(context).fetchRealtime(
+        {
+          agencyId: "sample",
+          generatedAt: now,
+          routes: [
+            {
+              routeId: "A",
+              shortName: "A",
+              longName: "A",
+              color: "000000",
+              textColor: "FFFFFF",
+              routeType: "bus",
+              polyline: "",
+              directionId: 0,
+              headsign: "",
+              stops,
+            },
+          ],
+        },
+        { stopIds: new Set([stopId]) },
+      ),
     );
     expect(arrivals.map(({ predictedTime }) => predictedTime)).toEqual(open);
   });
