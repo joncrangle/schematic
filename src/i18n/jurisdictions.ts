@@ -71,7 +71,6 @@ export const REGION_KEYS: Readonly<Record<string, Readonly<Record<string, PlainT
       az: "Arizona",
       hi: "Hawaii",
       me: "Maine",
-      id: "Idaho",
     },
   };
 

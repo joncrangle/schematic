@@ -19,7 +19,12 @@ type SectionHeading = "h1" | "h2" | "h3" | "h4" | "strong";
 export interface NoticeBlocks {
   readonly block: string;
   /** The block is one flat list, and each of its headings starts a notice. */
-  readonly sections?: { readonly heading: "h2" | "h3" | "h4" | "strong"; readonly until?: string };
+  readonly sections?: {
+    readonly heading: SectionHeading | readonly SectionHeading[];
+    /** A heading that is only a date says when the notices below it were posted. */
+    readonly postedDates?: true;
+    readonly until?: string;
+  };
   readonly title?: string;
   readonly body?: string;
   readonly emptyTexts?: readonly string[];
@@ -93,11 +98,15 @@ const SECTION = "data-notice-section";
 function sectioned(
   document: Node,
   isBlock: (element: Element) => boolean,
-  { heading, until }: NonNullable<NoticeBlocks["sections"]>,
+  { heading, postedDates, until }: NonNullable<NoticeBlocks["sections"]>,
+  now: number,
+  timeZone: string,
 ): string {
+  const headings: readonly string[] = typeof heading === "string" ? [heading] : heading;
   const isHeading = (node: Node) => {
     if (!("tagName" in node) || !plain(node)) return false;
-    if (heading !== "strong") return node.tagName === heading;
+    if (headings.includes(node.tagName)) return true;
+    if (!headings.includes("strong")) return false;
     const [bold] = find(node, ({ tagName }) => tagName === "strong");
     return node.tagName === "p" && !!bold && plain(bold) === plain(node);
   };
@@ -108,12 +117,22 @@ function sectioned(
       find(node, ({ tagName }) => /^h[1-6]$/.test(tagName))
         .map(plain)
         .find(Boolean) === until);
+  /** A date still to come is the day a notice is about, not the day it was posted. */
+  const isPosted = (node: Node) => {
+    const date = "tagName" in node ? DATE_LINE.exec(plain(node)) : null;
+    const day = date ? instant(`${date[1]}, ${date[2]}`, timeZone) : undefined;
+    return day !== undefined && day <= now;
+  };
   const sections: string[][] = [];
   for (const block of find(document, isBlock)) {
     let current: string[] | undefined;
     for (const child of block.childNodes) {
       if (ends(child)) break;
-      if (isHeading(child)) sections.push((current = []));
+      if (isHeading(child)) {
+        sections.push((current = []));
+        // Wording right under the date is a notice, which the date would wrongly time.
+        if (postedDates && isPosted(child)) continue;
+      }
       current?.push(serializeOuter(child));
     }
   }
@@ -282,7 +301,9 @@ export function decodeNoticeBlocks(
   const page = parse(blockLines(mainContent(html)));
   dropInert(page);
   const { sections } = blocks;
-  const document = sections ? parse(sectioned(page, matcher(blocks.block), sections)) : page;
+  const document = sections
+    ? parse(sectioned(page, matcher(blocks.block), sections, now, timeZone))
+    : page;
   const isBlock = matcher(sections ? `[${SECTION}]` : blocks.block);
   const isTitle = blocks.title === undefined ? undefined : matcher(blocks.title);
   const isBody = blocks.body === undefined ? undefined : matcher(blocks.body);

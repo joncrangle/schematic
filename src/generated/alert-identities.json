@@ -2270,6 +2270,21 @@
       },
       "tripBuckets": 1
     },
+    "muskegon-area-transit": {
+      "sourceHash": "95120e3e5d817350c0984a5ad91407fe17e090ffa62f2af019bcf2a83fe0e9f6",
+      "generation": "d277e78aff1c8afcc5833f84b0daf2d21a9ee716857f1a369ef31e6591cac6df",
+      "scope": {
+        "hash": "27281cb29a205160f9d78aa0753f906ebbb07b41e8a0b6e6340773e331173dc3",
+        "bytes": 4982
+      },
+      "trips": {
+        "0": {
+          "hash": "0dadc139009e177155f2e7c229ca6dc7c0a2bbb40002ed736fa0f3b371243776",
+          "bytes": 1145
+        }
+      },
+      "tripBuckets": 1
+    },
     "mvta": {
       "sourceHash": "31aee52fc1b1d48ccae75391d80fe4a8c047d5d724b8c5ad81a151ff279b1271",
       "generation": "880546c5262903398994d3673d07036800843cfbb4f06a1a742afcd20e1afc79",
@@ -3543,6 +3558,21 @@
     "transfort": {
       "sourceHash": "4de687d25271589603451fe897406490b6a98f245001e6497c5a95afc6d57faf",
       "generation": "eb66fbb16de40bd1596c66af64a72325f1ae9e631238a778e296730420b746a3",
+      "trips": {
+        "0": {
+          "hash": "9a600e8c9ddc2111aa27b1a02436d14ee6041af657f8fe9d6c8f91d2785fc536",
+          "bytes": 52790
+        },
+        "1": {
+          "hash": "22b11da9b4fc0db0abd319602787d3b0e454c8011cd1ee1d4281acbfcded1798",
+          "bytes": 51747
+        }
+      },
+      "tripBuckets": 2
+    },
+    "translink": {
+      "sourceHash": "a8a554a8deda5ea891226a193e6f896bec4969cbaa2917bd18f9cd2d80d13714",
+      "generation": "2c7d55bcecc14dc9662cb39bdff5b0201280165eec2d36699ce199aa1e6c8c21",
       "trips": {
         "0": {
           "hash": "9a600e8c9ddc2111aa27b1a02436d14ee6041af657f8fe9d6c8f91d2785fc536",
