@@ -102,6 +102,7 @@
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
     "lineIds": ["R10", "10", "15", "20", "25", "30", "40", "50"],
     "routeLineMap": {
       "11": "R10",
