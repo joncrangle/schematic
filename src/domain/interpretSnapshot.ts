@@ -109,6 +109,8 @@ interface AlertClassification {
   readonly kind: AlertKind;
   readonly severity: Severity;
   readonly serviceChange?: AlertServiceChange;
+  /** The kind enough unplaced trips would have had if severe; it still holds all-clears. */
+  readonly unplacedLoss?: AlertKind;
 }
 
 function normalizeText(value: string): string {
@@ -849,12 +851,34 @@ function wordingOf({ title, description, mergedWording }: PreparedAlert): AlertW
   return [{ title, description }, ...(mergedWording ?? [])];
 }
 
-/** Whether any copy's sentence says every route or the whole system loses service. */
-function statesNetworkLoss(alert: PreparedAlert): boolean {
-  const texts = [
+/** Every published text of a notice, merged copies and translations included. */
+function statedTexts(alert: PreparedAlert): string[] {
+  return [
     ...wordingOf(alert).flatMap(({ title, description }) => [title, description ?? ""]),
     ...(alert.sourceTranslations ?? []).map((translation) => translation.text),
   ].filter((text) => text && !isPlaceholderTitle(text, false));
+}
+
+const sentencesOf = (text: string): string[] =>
+  text.split(/[.!?;](?=\s|$)|[\r\n\u2028\u2029]/u).map(normalizeText);
+
+/** Whether a sentence says a route or service, rather than some of its trips, is lost. */
+function statesRouteLoss(alert: PreparedAlert): boolean {
+  const patterns = ALERT_LANGUAGE_DATA.networkLossPatterns;
+  return statedTexts(alert)
+    .flatMap(sentencesOf)
+    .filter((sentence) => !patterns.some(({ tripSubject }) => tripSubject.test(sentence)))
+    .some((sentence) =>
+      patterns.some(
+        ({ routeSubject, loss, exempt }) =>
+          routeSubject.test(sentence) && loss.test(sentence.replace(exempt, " ")),
+      ),
+    );
+}
+
+/** Whether any copy's sentence says every route or the whole system loses service. */
+function statesNetworkLoss(alert: PreparedAlert): boolean {
+  const texts = statedTexts(alert);
   // Other words anywhere in the notice may qualify a denial, so every text must be one.
   const onlyDenials = texts
     .map(normalizeText)
@@ -863,8 +887,7 @@ function statesNetworkLoss(alert: PreparedAlert): boolean {
     );
   if (onlyDenials) return false;
   return texts
-    .flatMap((text) => text.split(/[.!?;](?=\s|$)|[\r\n\u2028\u2029]/u))
-    .map(normalizeText)
+    .flatMap(sentencesOf)
     .some((sentence) =>
       ALERT_LANGUAGE_DATA.networkLossPatterns.some(
         ({ subject, loss, exempt }) =>
@@ -974,20 +997,28 @@ function companionImpact(
 /**
  * One or two cancelled departures are not a suspended route, so a trip-scoped
  * verdict stays below suspension and severe until enough trips could share a
- * route. This is the one place the cap lives; line status only needs its station
+ * route. Trips on no known route prove no lost route, however many they are,
+ * unless the notice's own text states a wider loss. This is the one place the cap lives; line status only needs its station
  * and segment cap.
  */
 function capTripScope(
   classification: AlertClassification,
-  { tripIds, routeIds }: Pick<GenericAlert, "tripIds" | "routeIds">,
+  alert: PreparedAlert,
 ): AlertClassification {
+  const { tripIds, routeIds, lineId } = alert;
   // Trips aren't paired with routes here, so give one route every trip the others can spare.
   const otherRoutes = Math.max((routeIds?.length ?? 0) - 1, 0);
-  if (new Set(tripIds).size - otherRoutes >= ROUTE_LOSS_TRIP_COUNT) return classification;
+  const mayLoseRoute = new Set(tripIds).size - otherRoutes >= ROUTE_LOSS_TRIP_COUNT;
+  const isPlaced = Boolean(routeIds?.length || lineId);
+  if (mayLoseRoute && (isPlaced || statesNetworkLoss(alert) || statesRouteLoss(alert)))
+    return classification;
   return {
     ...classification,
     kind: classification.kind === "suspension" ? "information" : classification.kind,
     severity: classification.severity === "severe" ? "degraded" : classification.severity,
+    ...(mayLoseRoute && classification.severity === "severe"
+      ? { unplacedLoss: classification.kind }
+      : {}),
   };
 }
 
@@ -1215,7 +1246,7 @@ function toAgencyAlert(
     // A split selection can rate a copy below how it reads alone.
     .filter(
       ({ reading, splitsSelection, isCurrent }) =>
-        isCurrent && (reading.severity === "severe" || splitsSelection),
+        isCurrent && (reading.severity === "severe" || reading.unplacedLoss || splitsSelection),
     )
     .map(({ copy }) => readAlone(copy));
   const severeCopies = severeCopyEvidence(severeReadings);
@@ -1437,8 +1468,16 @@ function toAgencyAlert(
       ),
     ]),
   ]);
+  // Its trips may be on the route a pushed notice named, so an all-clear still waits for it.
+  const unplacedLoss =
+    shownReading.unplacedLoss && scope === "trip" && !severeCopies
+      ? severeCopyEvidence([
+          { ...interpreted, kind: shownReading.unplacedLoss, severity: "severe" },
+        ])
+      : undefined;
   return {
     ...interpreted,
+    ...(unplacedLoss ? { severeCopies: unplacedLoss } : {}),
     ...(copyStationScopes ? { copyStationScopes } : {}),
     ...(wholeRouteIds.length > 0 ? { wholeRouteIds } : {}),
   };
@@ -1476,7 +1515,10 @@ function unboundedCopyRoutes(
 
 function severeCopyEvidence(readings: readonly AgencyAlert[]): AgencyAlert["severeCopies"] {
   const evidence = readings
-    .filter((reading) => reading.severity === "severe" && reading.lifecycle === "active")
+    .filter((reading) => reading.lifecycle === "active")
+    .flatMap((reading) =>
+      reading.severity === "severe" ? [reading] : (reading.severeCopies ?? []),
+    )
     .map((reading) => ({
       kind: reading.kind,
       scope: reading.scope,

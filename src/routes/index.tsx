@@ -198,6 +198,7 @@ function HomeContent(props: HomeProps) {
     line: (lineId: string) => t("Line {{name}}", { name: lineId }),
     accessibility: t("Accessibility"),
     systemwide: t("Systemwide"),
+    certainTrips: t("Certain trips"),
     affectedStops: t("Affected stops"),
     stopClosure: t("Stop closure"),
     serviceAlert: t("Service alert"),

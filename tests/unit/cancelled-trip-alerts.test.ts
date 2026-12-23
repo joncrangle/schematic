@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { AgencyAlert, AlertInterpretationConfig, AlertSource } from "~/agencies/types";
 import { deriveLineStatuses, interpretSnapshot } from "~/domain/interpretSnapshot";
 import { ServerAgencySnapshotSchema } from "~/domain/serverSnapshotSchema";
+import { toServiceAlerts } from "~/domain/serviceAlerts";
 import { toWireSnapshot } from "~/domain/snapshotWire";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import type { PushSubscriptionRecord } from "~/domain/notifications/types";
@@ -216,12 +217,37 @@ describe("notices that name only cancelled trips", () => {
     expect(await pushedRoutes(snapshot)).toEqual([["A"]]);
   });
 
-  it("rates unresolved trips severe without pushing a route they may not name", async () => {
-    const snapshot = await read(trips("unknown", 3));
+  it.each([
+    { headline: undefined },
+    { headline: "Cancelled" },
+    { headline: "Route 9 departures at 15:22 and 16:22 are cancelled" },
+    { headline: "Départs annulés sur la ligne 9" },
+  ])("keeps many unresolved trips capped under '$headline'", async ({ headline }) => {
+    const snapshot = await readNotices([
+      { id: "notice", headline, selectors: trips("unknown", 40), effect: NO_SERVICE },
+    ]);
 
-    expect(snapshot.alerts).toMatchObject([suspended]);
+    expect(snapshot.alerts).toMatchObject([capped]);
     expect(snapshot.alerts[0]!.affectedRouteIds).toBeUndefined();
     expect(await pushedRoutes(snapshot)).toEqual([[]]);
+    expect(toServiceAlerts(snapshot.alerts)).toMatchObject([
+      { scope: "trip", severity: "degraded", badges: [{ name: "Certain trips" }] },
+    ]);
+    expect(toWireSnapshot(snapshot).alerts[0]).not.toHaveProperty("severeCopies");
+  });
+
+  it.each([
+    "All routes suspended",
+    "Transit service has been halted",
+    "Route 9 is suspended until 6 pm",
+    "Route 9 will not run today",
+    "La ligne 9 est suspendue",
+  ])("keeps unresolved trips severe when the notice says '%s'", async (headline) => {
+    const snapshot = await readNotices([
+      { id: "notice", headline, selectors: trips("unknown", 3), effect: NO_SERVICE },
+    ]);
+
+    expect(snapshot.alerts).toMatchObject([suspended]);
   });
 
   it.each([
@@ -343,7 +369,7 @@ describe("a pushed trip notice that shrinks or leaves", () => {
     },
   };
 
-  describe.each(Object.keys(unresolved))("beside a severe notice resolving to %s", (name) => {
+  describe.each(Object.keys(unresolved))("beside three cancelled trips resolving to %s", (name) => {
     const beside = unresolved[name]!;
 
     it.each([
