@@ -646,6 +646,8 @@ import beeLineManifestRaw from "./us/ny/bee-line/manifest.json";
 import beeLineSchematicRaw from "./us/ny/bee-line/schematic.json";
 import westmorelandTransitManifestRaw from "./us/pa/westmoreland-transit/manifest.json";
 import westmorelandTransitSchematicRaw from "./us/pa/westmoreland-transit/schematic.json";
+import hartransitManifestRaw from "./us/ct/hartransit/manifest.json";
+import hartransitSchematicRaw from "./us/ct/hartransit/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -1000,4 +1002,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(cdtaManifestRaw, cdtaSchematicRaw),
   lazyDefinition(duluthTransitManifestRaw, duluthTransitSchematicRaw),
   lazyDefinition(westmorelandTransitManifestRaw, westmorelandTransitSchematicRaw),
+  lazyDefinition(hartransitManifestRaw, hartransitSchematicRaw),
 ];
