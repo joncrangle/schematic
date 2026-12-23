@@ -376,6 +376,34 @@
           "endsAt": 0
         }
       ]
+    },
+    {
+      "file": "year-end-feed-list.html",
+      "maxAgeMinutes": 20160,
+      "alerts": [
+        {
+          "id": "/news/posts/year-end-detour/",
+          "title": "Detour - Route 407",
+          "routeIds": [
+            "407"
+          ],
+          "stopIds": [],
+          "effect": null,
+          "startsAt": 1798459200000,
+          "endsAt": 1799452800000
+        },
+        {
+          "id": "/news/posts/stop-closure/",
+          "title": "Stop Closure - Route 58",
+          "routeIds": [
+            "58"
+          ],
+          "stopIds": [],
+          "effect": null,
+          "startsAt": 1797829200000,
+          "endsAt": 1814414399000
+        }
+      ]
     }
   ],
   "accordionClocks": {

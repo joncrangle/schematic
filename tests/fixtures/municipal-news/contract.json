@@ -114,6 +114,23 @@
       "source": "https://example.test/communiques/2026-11-10/transit",
       "pageUrls": [],
       "alerts": []
+    },
+    {
+      "name": "a yearless closure into January ends in the next year",
+      "html": "<h1>Fermeture du 24 décembre au 3 janvier</h1><div class=\"CommuniquesWrap\"><p>Le transport en commun subit des retards.</p></div>",
+      "source": "https://example.test/communiques/2026-12-18/transit",
+      "pageUrls": [],
+      "alerts": [
+        {
+          "id": "https://example.test/communiques/2026-12-18/transit",
+          "title": "Fermeture du 24 décembre au 3 janvier",
+          "description": "Le transport en commun subit des retards.",
+          "startsAt": 1797570000000,
+          "endsAt": 1799038800000,
+          "routeIds": [],
+          "updatedAt": 1794416400000
+        }
+      ]
     }
   ]
 }

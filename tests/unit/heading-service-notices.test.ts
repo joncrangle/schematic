@@ -26,6 +26,7 @@ type Case = {
     stopScoped?: boolean;
     updatedAt?: number;
     endsAt?: number;
+    activePeriods?: { startsAt?: number; endsAt?: number }[];
     routeIds?: string[];
     affectedStations?: string[];
     targets?: { stopId?: string; routeId?: string; directionText?: string }[];
@@ -298,16 +299,22 @@ it("retires only the older matching route hub relocation when a later restoratio
   expect(result[5].endsAt).toBeUndefined();
 });
 
-it("refuses an update archive after its date reference expires", () => {
-  expect(() =>
-    decodeHeadingServiceNotices(
-      '<main><div class="service-update"><h4>October 19 3:51pm</h4><p>East Stop is closed until further notice.</p></div></main>',
-      "https://example.test/board",
-      Date.parse("2026-12-01T12:00:00Z"),
-      {},
-      {},
-      "America/Edmonton",
-      { publicationYear: 2026, validFrom: "2026-09-30", validThrough: "2026-11-30" },
-    ),
-  ).toThrow();
+it.each([
+  ["2026-12-24T15:00:00Z", "upcoming", "normal"],
+  ["2026-12-25T15:00:00Z", "active", "severe"],
+  ["2026-12-28T15:00:00Z", "upcoming", "normal"],
+  ["2027-01-01T15:00:00Z", "active", "severe"],
+])("a holiday post read at %s is %s and %s", (at, lifecycle, severity) => {
+  const post = contract.cases.find((entry) => entry.notices?.[0]?.activePeriods)!;
+  const now = Date.parse(at);
+  const feed = decodeHeadingServiceNotices(
+    post.html,
+    "https://example.test/board",
+    now,
+    {},
+    {},
+    post.timeZone,
+  );
+  const snapshot = interpretSnapshot(feed, { agencyId: "sample", now });
+  expect(snapshot.alerts).toMatchObject([{ scope: "network", lifecycle, severity }]);
 });

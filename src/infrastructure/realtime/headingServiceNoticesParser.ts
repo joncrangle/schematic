@@ -725,8 +725,36 @@ function decodeUpdateCards(
     day: "2-digit",
   }).formatToParts(new Date(now));
   const localDate = `${localParts.find((part) => part.type === "year")?.value}-${localParts.find((part) => part.type === "month")?.value}-${localParts.find((part) => part.type === "day")?.value}`;
-  if (localDate < publicationReference.validFrom || localDate > publicationReference.validThrough)
-    throw new Error("Verified publication reference is outside its validity window");
+  const months = [
+    "january",
+    "february",
+    "march",
+    "april",
+    "may",
+    "june",
+    "july",
+    "august",
+    "september",
+    "october",
+    "november",
+    "december",
+  ];
+  /** The first year from `from` in which a stated month and day exists and fits. */
+  const yearOf = (
+    text: string,
+    from: number,
+    step: 1 | -1,
+    fits: (day: number) => boolean,
+  ): number => {
+    const [name, day] = text.toLowerCase().split(/\s+/u);
+    const month = name.length < 3 ? -1 : months.findIndex((full) => full.startsWith(name));
+    // Eight years always span a February 29.
+    for (let year = from; month >= 0 && Math.abs(year - from) <= 8; year += step) {
+      const at = Date.UTC(year, month, Number(day));
+      if (new Date(at).getUTCMonth() === month && fits(at)) return year;
+    }
+    return from;
+  };
   const alerts = cards.flatMap((card) => {
     const headings: Node[] = [],
       paragraphs: Node[] = [];
@@ -741,25 +769,16 @@ function decodeUpdateCards(
     const description = paragraphs
       .map((p) => formatNoticeText(p, source).replace(/\s+/gu, " ").trim())
       .join("\n");
-    const months = [
-      "january",
-      "february",
-      "march",
-      "april",
-      "may",
-      "june",
-      "july",
-      "august",
-      "september",
-      "october",
-      "november",
-      "december",
-    ];
     const [month, day] = (date?.[1] ?? "").toLowerCase().split(" ");
     const monthIndex = months.indexOf(month);
-    const calendarDate = new Date(
-      Date.UTC(publicationReference.publicationYear, monthIndex, Number(day)),
+    // The board lists past posts, so a yearless card is its latest occurrence.
+    const cardYear = yearOf(
+      date?.[1] ?? "",
+      Number(localDate.slice(0, 4)),
+      -1,
+      (at) => at <= Date.parse(localDate),
     );
+    const calendarDate = new Date(Date.UTC(cardYear, monthIndex, Number(day)));
     if (
       !date ||
       !description ||
@@ -774,23 +793,25 @@ function decodeUpdateCards(
     const publicationAt = publishedAdvisoryTimestamp(
       date[1],
       `${date[2]}:${date[3]}${date[4]}`,
-      publicationReference.publicationYear,
+      cardYear,
       timeZone,
     );
     const eventStart =
       /\b(?:today,?\s+)?([A-Za-z]+\s+\d{1,2}),?\s+from\s+(\d{1,2}:\d{2}\s*[ap]\.?(?:m\.?)?)/iu.exec(
         description,
       );
+    const eventYear = eventStart
+      ? yearOf(eventStart[1], cardYear, 1, (at) => at >= calendarDate.getTime() - 183 * 86400000)
+      : cardYear;
     const startsAt = eventStart
-      ? publishedAdvisoryTimestamp(
-          eventStart[1],
-          eventStart[2],
-          publicationReference.publicationYear,
-          timeZone,
-        )
+      ? publishedAdvisoryTimestamp(eventStart[1], eventStart[2], eventYear, timeZone)
       : publicationAt;
-    const publication = `${date[1]}, ${publicationReference.publicationYear}`;
+    const publication = `${date[1]}, ${cardYear}`;
     const until = /\buntil\s+([A-Za-z]+\s+\d{1,2})\b/iu.exec(description)?.[1];
+    // "Until January 4" on a December card is next year's.
+    const endYear = until
+      ? yearOf(until, cardYear, 1, (at) => at >= calendarDate.getTime())
+      : eventYear;
     const endClock =
       /\buntil\s+(\d{1,2}:\d{2}\s*[ap]\.?m\.?)(?=\s|[,!?]|$)/iu.exec(description)?.[1] ??
       /\bfrom\s+\d{1,2}:\d{2}\s*[ap]\.?m\.?(?:\s|,)[^!?]{0,100}?\bto\s+(\d{1,2}:\d{2}\s*[ap]\.?m\.?)(?=\s|[,!?]|$)/iu.exec(
@@ -807,15 +828,10 @@ function decodeUpdateCards(
     const endDateText = until ?? eventStart?.[1] ?? date[1];
     const endsAt =
       endClock && !/\bapproximately\b/iu.test(description)
-        ? publishedAdvisoryTimestamp(
-            endDateText,
-            endClock,
-            publicationReference.publicationYear,
-            timeZone,
-          )
+        ? publishedAdvisoryTimestamp(endDateText, endClock, endYear, timeZone)
         : endDate && !/\bapproximately\b/iu.test(description)
           ? publishedAdvisoryPeriod(
-              `from ${endDate}, ${publicationReference.publicationYear} to ${endDate}, ${publicationReference.publicationYear}`,
+              `from ${endDate}, ${until ? endYear : cardYear} to ${endDate}, ${until ? endYear : cardYear}`,
               publication,
               timeZone,
             ).endsAt
@@ -927,7 +943,7 @@ function decodeRouteListArticle(
     const start = range?.[1] ?? single?.[1];
     if (!start) throw new Error("Article notice lacks a readable start date");
     const period = publishedAdvisoryPeriod(
-      `from ${start} to ${range?.[3] ?? start}`,
+      articleDateRanges(`from ${start} to ${range?.[3] ?? start}`, publication)[0] ?? "",
       publication,
       timeZone,
     );
@@ -956,7 +972,8 @@ function decodeRouteListArticle(
  * Extracts only an explicit date range, excluding nearby historical or planned dates.
  * Days listed after "service on" each get a range, so the days between them stay clear.
  */
-function articleDateRanges(text: string, publicationYear: number): readonly string[] {
+function articleDateRanges(text: string, publication: string): readonly string[] {
+  const publicationYear = Number(/\b(\d{4})\b/u.exec(publication)?.[1]);
   const tokens = text.split(/\s+/u);
   const months = new Set([
     "january",
@@ -989,6 +1006,13 @@ function articleDateRanges(text: string, publicationYear: number): readonly stri
       (name, index) => [name, index + 1],
     ),
   );
+  const publicationMonth =
+    publication
+      .split(/[^a-z]+/iu)
+      .map((word) => monthNumbers.get(word.toLowerCase().slice(0, 3)))
+      .find((found) => found !== undefined) ?? 0;
+  const monthNumber = (index: number) =>
+    monthNumbers.get(tokens[index].toLowerCase().slice(0, 3)) ?? 0;
   const month = (index: number) =>
     months.has((tokens[index] ?? "").toLowerCase().replace(/\.$/u, ""));
   const day = (index: number) => /^\d{1,2}[,.]?$/u.test(tokens[index] ?? "");
@@ -1009,14 +1033,15 @@ function articleDateRanges(text: string, publicationYear: number): readonly stri
     const ranges: string[] = [];
     let listed = listedDay(index + 1);
     let listYear = publicationYear;
-    let previousMonth = 0;
+    // January, posted in December, is next year's.
+    let previousMonth = publicationMonth - 6;
     while (listed) {
       const stated = /\b\d{4}$/u.exec(listed.date)?.[0];
-      const monthNumber = monthNumbers.get(tokens[listed.start].toLowerCase().slice(0, 3)) ?? 0;
+      const listedMonth = monthNumber(listed.start);
       // A list that runs from December to January crosses into the next year.
       if (stated) listYear = Number(stated);
-      else if (monthNumber < previousMonth) listYear++;
-      previousMonth = monthNumber;
+      else if (listedMonth < previousMonth) listYear++;
+      previousMonth = listedMonth;
       const date = stated ? listed.date : `${listed.date}, ${listYear}`;
       ranges.push(`from ${date} to ${date}`);
       const isJoined = /^(?:and|&)$/iu.test(tokens[listed.end] ?? "");
@@ -1030,9 +1055,22 @@ function articleDateRanges(text: string, publicationYear: number): readonly stri
     let end = index + 3;
     if (year(end)) end++;
     if (tokens[end]?.toLowerCase() !== "to" || !month(end + 1) || !day(end + 2)) continue;
-    end += 3;
-    if (year(end)) end++;
-    return [tokens.slice(index, end).join(" ")];
+    const [first, last] = [index + 1, end + 1].map((at) => ({
+      text: `${tokens[at]} ${Number.parseInt(tokens[at + 1], 10)}`,
+      month: monthNumber(at),
+      order: monthNumber(at) * 100 + Number.parseInt(tokens[at + 1], 10),
+      year: year(at + 2) ? Number.parseInt(tokens[at + 2], 10) : undefined,
+    }));
+    const crossing = Number(last.order < first.order);
+    // A range posted after it began in December started last year.
+    const began = crossing && first.month - publicationMonth > 6 ? -1 : 0;
+    const startYear =
+      first.year ??
+      (last.year === undefined
+        ? publicationYear + (first.month < publicationMonth - 6 ? 1 : began)
+        : last.year - crossing);
+    const endYear = last.year ?? startYear + crossing;
+    return [`from ${first.text}, ${startYear} to ${last.text}, ${endYear}`];
   }
   return [];
 }
@@ -1094,9 +1132,8 @@ function decodePublishedArticle(
   if (!title || !hasNoticeText(`${title} ${description}`))
     throw new Error("Article is not a service notice");
   const publicationText = stripHtml(serializeOuter(publication));
-  const publicationYear = Number(/\b(\d{4})\b/u.exec(publicationText)?.[1]);
   const periodTexts = paragraphs
-    .map((text) => articleDateRanges(text, publicationYear))
+    .map((text) => articleDateRanges(text, publicationText))
     .find((texts) => texts.length > 0);
   if (!periodTexts) throw new Error("Article has no stated retirement");
   const periods = periodTexts.map((text) =>

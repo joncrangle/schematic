@@ -102,7 +102,7 @@ describe("decodeRssAlertFeed HTML stripping", () => {
     expect(french.alerts[0]?.incidentIdentity).toEqual(english.alerts[0]?.incidentIdentity);
   });
 
-  it("uses declared category route metadata before title fallback, including leading route titles", () => {
+  it("reads declared category routes and leading route titles", () => {
     const xml = `<rss><channel>
       <item><title>Detour: 42 East</title><category>Detours</category><category>routes-42, 43</category></item>
       <item><title>44B Central : Cancelled trip</title></item>
@@ -116,6 +116,30 @@ describe("decodeRssAlertFeed HTML stripping", () => {
     expect(feed.alerts.map((alert) => alert.routeIds)).toEqual([["42", "43"], ["44B"]]);
     expect(feed.alerts[0]?.sourceFields).toMatchObject({ rssCategory: "Detours" });
   });
+
+  it("joins the routes a title names to an incomplete route category", () => {
+    const xml = `<rss><channel>
+      <item><title>Detour: Routes 57, 61, 62, 63, 74, 75, 87 during nightly Kichi Zībī Mīkan closures</title><category>routes-57, 61, 62, 63, 87</category></item>
+      <item><title>Routes 10 &amp; 12 detour</title></item>
+      <item><title>Routes 5, 6, and 7 detour</title></item>
+      <item><title>24 December service changes: all routes</title></item>
+      <item><title>12 Juniper: Cancelled trip</title></item>
+    </channel></rss>`;
+    const feed = decodeRssAlertFeed(xml, {
+      now: NOW,
+      expiryPolicy: "feed-presence",
+      routeCategoryPrefix: "routes-",
+      routeIdsFromTitle: true,
+    });
+    expect(feed.alerts.map((alert) => alert.routeIds)).toEqual([
+      ["57", "61", "62", "63", "87", "74", "75"],
+      ["10", "12"],
+      ["5", "6", "7"],
+      undefined,
+      ["12"],
+    ]);
+  });
+
   it("attributes only explicit route and line lists in titles when requested", () => {
     const feed = decodeRssAlertFeed(
       rssItem(

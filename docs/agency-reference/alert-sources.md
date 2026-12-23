@@ -425,10 +425,11 @@ active while published. An item's own expiry date wins under either policy.
 - **`routeCategoryPrefix`** (such as `"routes-"`) pulls route IDs from matching
   categories. The first ordinary category becomes `sourceFields.rssCategory`
   for interpretation rules.
-- **`routeIdsFromTitle: true`** falls back to explicit numeric `Route`,
+- **`routeIdsFromTitle: true`** adds the routes in explicit numeric `Route`,
   `Routes`, `Line`, or `Lines` lists in the title, or a leading route number
   followed by a destination and colon. It never scans descriptions for road
-  numbers, dates, or stop codes. Category routes win.
+  numbers, dates, or stop codes. These join any category routes, since either
+  list can be incomplete.
 - **`incidentIdentityPattern`** links translated articles with a shared
   identifier. Declare it on every variant: a valid expression of at most 256
   characters with exactly one capture group. Core extracts the capture from the
@@ -494,7 +495,9 @@ labelled fields.
 `Detour`, `Alternative stops`/`Stops missed`/`Stops`/`Stop`. A colon alone
 doesn't make a label (Milton's `Route 9A:` is prose). A label with nothing after
 it adopts the lines beneath, which is where YRT puts a bare `Detour:`. Dates
-accept abbreviated months and inherit the posting year when none is stated.
+accept abbreviated months. A yearless `When` date takes the occurrence nearest
+the posting date, whatever weekday it names, and a lone return to service takes
+the first one from the posting day on.
 
 The GHD crawler also follows same-origin articles titled `affected services`
 within its page ceiling and replaces their summaries with the dated article
@@ -506,13 +509,14 @@ pages in `tests/fixtures/ghd-news/`. After changing either side, run
 
 ### `heading-service-notices`
 
-Yearless update-card archives require a `publicationReference` with a fixed
-`publicationYear`, `validFrom`, and `validThrough`. Set it only when a dated,
-authoritative publication establishes the archive edition. The parser uses that
-year for every card and rejects the board outside the declared validity window;
-it never assigns the polling year. Refresh the reference when new dated evidence
-establishes a new edition. This keeps old yearless incidents from returning in a
-later year. Card dates and explicit date ranges use the agency timezone.
+A yearless update-card archive or social post board declares a
+`publicationReference` once a dated, authoritative publication shows it is
+current. The field marks the board as known to be yearless; its dates record that
+publication and never expire the board. A card takes the latest occurrence of its
+date, because the board lists past posts, and an "until" date earlier in the year
+than its card is next year's. A social post takes the occurrence nearest its
+posting date. An abandoned board would therefore show old cards again. Card dates
+and explicit date ranges use the agency timezone.
 
 Reads heading-led sections inside a page's `main`, for operators mixing
 schedules and advisories on one page. It keeps sections about a detour, closure,
@@ -1807,15 +1811,20 @@ both runtimes. Every parser still needs its Rust equivalent.
 
 `heading-service-notices` also reads Feed Them Social post cards and a
 Service Bulletins section of warning cards. Non-service social posts do not
-become advisories. Explicit closure dates use the notice's publication year,
-or a bounded `publicationReference` for a yearless social post. Stop closure
+become advisories. Yearless closure dates take the occurrence nearest the
+notice's update or posting date. A social post that states several days without
+service or with an early end gets one active period for each, so served days
+between them stay clear. Stop closure
 sentences preserve street abbreviations and exclude replacement stops.
 Direction-suffixed route tokens match aliases declared in `routeNames`.
 
 A board with `data-alerts-type` cards links same-origin detail pages. The detail
 page's `body-blocks`, `affected-lines`, and `date-published` fields preserve copy,
 route chips, closed-stop IDs and labelled French service dates. General notices
-can omit the route list. The crawl shares the ten-page ceiling and stale-on-
+can omit the route list. A yearless date in these pages, or in a municipal
+article, belongs to the next year when its month is over half a year behind the
+posting's. An end without a clock includes its day, and an unreadable date
+leaves that end of the period open. The crawl shares the ten-page ceiling and stale-on-
 incomplete behavior of other web sources. Set `cloudflareMaxCrawlPages` when
 the complete verified board needs more than the default three pages. Both the
 index contract and detail fixtures run against TypeScript and Rust.

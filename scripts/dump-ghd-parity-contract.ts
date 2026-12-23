@@ -43,6 +43,7 @@ const MAX_AGE_MINUTES: Readonly<Record<string, number | null>> = {
   "drt-feed-list-page2.html": 20_160,
   "thunderbay-anchored-accordion.html": null,
   "dated-news-headlines.html": null,
+  "year-end-feed-list.html": 20_160,
 };
 
 /**
