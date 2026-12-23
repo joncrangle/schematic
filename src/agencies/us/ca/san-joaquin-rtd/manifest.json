@@ -1,0 +1,227 @@
+{
+  "id": "san-joaquin-rtd",
+  "name": "San Joaquin Regional Transit District",
+  "shortName": "San Joaquin RTD",
+  "serviceArea": "Stockton and San Joaquin County, California",
+  "brandColor": "#872434",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 37.86,
+      "maxLat": 38.06,
+      "minLon": -121.38,
+      "maxLon": -121.21
+    },
+    {
+      "minLat": 38.09,
+      "maxLat": 38.16,
+      "minLon": -121.31,
+      "maxLon": -121.24
+    },
+    {
+      "minLat": 37.71,
+      "maxLat": 37.77,
+      "minLon": -121.47,
+      "maxLon": -121.37
+    }
+  ],
+  "focus": {
+    "lat": 37.955,
+    "lon": -121.286
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Transit Center",
+      "lat": 37.955,
+      "lon": -121.286
+    },
+    {
+      "name": "Tracy Transit Station",
+      "lat": 37.734,
+      "lon": -121.4254
+    },
+    {
+      "name": "Lodi Transit Station",
+      "lat": 38.1328,
+      "lon": -121.2718
+    }
+  ],
+  "popularSurfaceRoutes": ["40", "43", "44", "90", "93", "510", "525"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Route and schedule data provided by permission of San Joaquin RTD",
+    "url": "https://sanjoaquinrtd.com/",
+    "license": "San Joaquin RTD terms of use: a limited, revocable licence to use, reproduce and redistribute published service information with the legend \"Route and schedule data provided by permission of San Joaquin RTD\".",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "San Joaquin RTD GTFS",
+        "url": "http://sjrtd.com/RTD-GTFS/RTD-GTFS.zip",
+        "cacheFileName": "san-joaquin-rtd-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#872434",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "station_departures",
+        "format": "json",
+        "url": "https://now.sjrtd.com/api/stops/realtime?stopIds={stopId}",
+        "pollIntervalSeconds": 30,
+        "responseMapping": {
+          "routesPath": "0.predictions",
+          "routeIdField": "routeId",
+          "departuresField": "$",
+          "timeField": "time",
+          "timeFormat": "epoch-seconds",
+          "directionField": "directionId",
+          "headsignField": "headsign",
+          "tripIdField": "tripId",
+          "realtimeField": "isRealtime",
+          "delaySecondsField": "delay"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "url": "https://sanjoaquinrtd.com/rider-alerts/",
+      "parser": "notice-blocks",
+      "noticeBlocks": {
+        "block": ".fusion-post-medium-alternate"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "requestTimeoutMs": 8000,
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "lineIds": ["40", "43", "44", "90", "93", "510", "525", "555"],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas Day 12/25/2026 Friday No Service",
+        "url": "https://sanjoaquinrtd.com/holiday-service-calendar/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "New Year’s Day 1/1/2027 Friday No Service",
+        "url": "https://sanjoaquinrtd.com/holiday-service-calendar/"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus )?service (today|until further notice)\\b",
+            "\\b(will not (be )?(run|running|operate|operating)|not (running|operating)) (today|tonight|until further notice)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "excludeEffects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 450,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(detour\\w*|re-?rout\\w*|construction|closed|closures?|not be able to (service|serve))\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 400,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "MODIFIED_SERVICE"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
