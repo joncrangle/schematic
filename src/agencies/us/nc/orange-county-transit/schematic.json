@@ -1,0 +1,788 @@
+{
+  "viewBoxWidth": 1520,
+  "viewBoxHeight": 940,
+  "lines": [
+    {
+      "id": "HBL",
+      "name": "Hillsborough Blue Loop",
+      "color": "#005BAA",
+      "points": [
+        {
+          "x": 820,
+          "y": 400
+        },
+        {
+          "x": 820,
+          "y": 460
+        },
+        {
+          "x": 760,
+          "y": 520
+        },
+        {
+          "x": 620,
+          "y": 520
+        },
+        {
+          "x": 560,
+          "y": 580
+        },
+        {
+          "x": 680,
+          "y": 700
+        },
+        {
+          "x": 1100,
+          "y": 700
+        },
+        {
+          "x": 980,
+          "y": 580
+        },
+        {
+          "x": 980,
+          "y": 460
+        },
+        {
+          "x": 920,
+          "y": 400
+        },
+        {
+          "x": 820,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "OAC",
+      "name": "Orange-Alamance Connector",
+      "color": "#393B79",
+      "points": [
+        {
+          "x": 100,
+          "y": 420
+        },
+        {
+          "x": 100,
+          "y": 540
+        },
+        {
+          "x": 160,
+          "y": 600
+        },
+        {
+          "x": 1100,
+          "y": 600
+        },
+        {
+          "x": 1020,
+          "y": 520
+        },
+        {
+          "x": 760,
+          "y": 520
+        },
+        {
+          "x": 760,
+          "y": 340
+        },
+        {
+          "x": 800,
+          "y": 300
+        },
+        {
+          "x": 1060,
+          "y": 300
+        },
+        {
+          "x": 1100,
+          "y": 260
+        },
+        {
+          "x": 520,
+          "y": 260
+        },
+        {
+          "x": 140,
+          "y": 260
+        },
+        {
+          "x": 100,
+          "y": 300
+        },
+        {
+          "x": 100,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "HOL",
+      "name": "Hillsborough Orange Loop",
+      "color": "#E05200",
+      "points": [
+        {
+          "x": 820,
+          "y": 140
+        },
+        {
+          "x": 700,
+          "y": 140
+        },
+        {
+          "x": 640,
+          "y": 200
+        },
+        {
+          "x": 640,
+          "y": 340
+        },
+        {
+          "x": 700,
+          "y": 400
+        },
+        {
+          "x": 920,
+          "y": 400
+        },
+        {
+          "x": 980,
+          "y": 460
+        },
+        {
+          "x": 1040,
+          "y": 460
+        },
+        {
+          "x": 1100,
+          "y": 400
+        },
+        {
+          "x": 1100,
+          "y": 220
+        },
+        {
+          "x": 1060,
+          "y": 220
+        },
+        {
+          "x": 860,
+          "y": 220
+        },
+        {
+          "x": 820,
+          "y": 260
+        },
+        {
+          "x": 820,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "HCH",
+      "name": "Hillsborough to Chapel Hill",
+      "color": "#AD0101",
+      "points": [
+        {
+          "x": 520,
+          "y": 260
+        },
+        {
+          "x": 820,
+          "y": 260
+        },
+        {
+          "x": 820,
+          "y": 280
+        },
+        {
+          "x": 760,
+          "y": 340
+        },
+        {
+          "x": 1040,
+          "y": 340
+        },
+        {
+          "x": 1100,
+          "y": 400
+        },
+        {
+          "x": 1100,
+          "y": 720
+        },
+        {
+          "x": 1260,
+          "y": 880
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "dnj",
+      "name": "Rainey St / DNJ Community Center",
+      "x": 820,
+      "y": 140,
+      "lines": ["HOL"],
+      "label": {
+        "x": 848,
+        "y": 145,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "west-village",
+      "name": "West Village Apts",
+      "x": 640,
+      "y": 260,
+      "lines": ["HOL"],
+      "label": {
+        "x": 626,
+        "y": 234,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "health-department",
+      "name": "Orange County Health Department",
+      "x": 700,
+      "y": 400,
+      "lines": ["HOL"],
+      "label": {
+        "x": 686,
+        "y": 426,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "library",
+      "name": "Library / Margaret Ln",
+      "x": 820,
+      "y": 400,
+      "lines": ["HBL", "HOL"],
+      "label": {
+        "x": 836,
+        "y": 382,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "north-campus",
+      "name": "Hillsborough North Campus",
+      "x": 520,
+      "y": 260,
+      "lines": ["HCH", "OAC"],
+      "terminal": true,
+      "label": {
+        "x": 520,
+        "y": 292,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rainey-us70",
+      "name": "Rainey St / US-70",
+      "x": 820,
+      "y": 260,
+      "lines": ["HCH", "HOL", "OAC"],
+      "label": {
+        "x": 842,
+        "y": 284,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "food-lion",
+      "name": "Food Lion / US 70",
+      "x": 1100,
+      "y": 260,
+      "lines": ["HOL", "OAC"],
+      "label": {
+        "x": 1128,
+        "y": 265,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "churton-police",
+      "name": "Churton St / Police Station",
+      "x": 760,
+      "y": 340,
+      "lines": ["HCH", "OAC"],
+      "label": {
+        "x": 736,
+        "y": 345,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sportsplex",
+      "name": "Triangle Sportsplex",
+      "x": 1100,
+      "y": 400,
+      "lines": ["HCH", "HOL"],
+      "label": {
+        "x": 1128,
+        "y": 405,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 980,
+      "y": 460,
+      "lines": ["HBL", "HOL"],
+      "label": {
+        "x": 962,
+        "y": 446,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "social-services",
+      "name": "Orange County Social Services",
+      "x": 760,
+      "y": 520,
+      "lines": ["HBL", "OAC"],
+      "label": {
+        "x": 744,
+        "y": 502,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "patriots-pointe",
+      "name": "Patriots Pointe",
+      "x": 620,
+      "y": 520,
+      "lines": ["HBL"],
+      "label": {
+        "x": 620,
+        "y": 554,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "durham-tech-pr",
+      "name": "Durham Tech Park-and-Ride",
+      "x": 1100,
+      "y": 600,
+      "lines": ["HCH", "OAC"],
+      "label": {
+        "x": 1128,
+        "y": 605,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "unc-hillsborough",
+      "name": "UNC Hospital Hillsborough",
+      "x": 1100,
+      "y": 700,
+      "lines": ["HBL", "HCH"],
+      "label": {
+        "x": 1128,
+        "y": 705,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "durham-tech-campus",
+      "name": "Durham Tech OC Campus",
+      "x": 880,
+      "y": 700,
+      "lines": ["HBL"],
+      "label": {
+        "x": 880,
+        "y": 736,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "seymour-center",
+      "name": "Seymour Center",
+      "x": 1180,
+      "y": 800,
+      "lines": ["HCH"],
+      "label": {
+        "x": 1156,
+        "y": 812,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "unc-manning",
+      "name": "UNC Hospital at Manning Drive",
+      "x": 1260,
+      "y": 880,
+      "lines": ["HCH"],
+      "terminal": true,
+      "label": {
+        "x": 1236,
+        "y": 894,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "efland",
+      "name": "Efland-Cheeks Community Center",
+      "x": 340,
+      "y": 260,
+      "lines": ["OAC"],
+      "label": {
+        "x": 340,
+        "y": 296,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mebane-city-hall",
+      "name": "Mebane City Hall",
+      "x": 140,
+      "y": 260,
+      "lines": ["OAC"],
+      "label": {
+        "x": 140,
+        "y": 234,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mebane-pr",
+      "name": "Mebane Cone Health Park & Ride",
+      "x": 100,
+      "y": 420,
+      "lines": ["OAC"],
+      "label": {
+        "x": 124,
+        "y": 425,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "HBL": [
+      "library",
+      "social-services",
+      "patriots-pointe",
+      "durham-tech-campus",
+      "unc-hillsborough",
+      "walmart"
+    ],
+    "HCH": [
+      "north-campus",
+      "rainey-us70",
+      "churton-police",
+      "sportsplex",
+      "durham-tech-pr",
+      "unc-hillsborough",
+      "seymour-center",
+      "unc-manning"
+    ],
+    "HOL": [
+      "dnj",
+      "west-village",
+      "health-department",
+      "library",
+      "walmart",
+      "sportsplex",
+      "food-lion",
+      "rainey-us70"
+    ],
+    "OAC": [
+      "mebane-pr",
+      "durham-tech-pr",
+      "social-services",
+      "churton-police",
+      "food-lion",
+      "rainey-us70",
+      "north-campus",
+      "efland",
+      "mebane-city-hall"
+    ]
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1430,
+      "minY": 80,
+      "maxY": 930
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -79.2699,
+    "refLonEast": -79.0503,
+    "refXWest": 100,
+    "refXEast": 1260,
+    "refLatNorth": 36.0956,
+    "refLatSouth": 35.903,
+    "refYNorth": 140,
+    "refYSouth": 880
+  },
+  "badges": [
+    {
+      "line": "HBL",
+      "num": "HBL",
+      "x": 620,
+      "y": 686,
+      "color": "#005BAA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "HOL",
+      "num": "HOL",
+      "x": 604,
+      "y": 176,
+      "color": "#E05200",
+      "textColor": "#000000"
+    },
+    {
+      "line": "HCH",
+      "num": "HCH",
+      "x": 1150,
+      "y": 744,
+      "color": "#AD0101",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "OAC",
+      "num": "OAC",
+      "x": 240,
+      "y": 226,
+      "color": "#393B79",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "stationAliases": {
+    "id:218524": "dnj",
+    "id:218510": "west-village",
+    "id:218542": "health-department",
+    "id:218553": "library",
+    "id:218536": "north-campus",
+    "id:223012": "north-campus",
+    "id:218503": "rainey-us70",
+    "id:218509": "rainey-us70",
+    "id:223011": "food-lion",
+    "id:218511": "food-lion",
+    "id:218525": "churton-police",
+    "id:218496": "sportsplex",
+    "id:218521": "walmart",
+    "id:218523": "social-services",
+    "id:218520": "patriots-pointe",
+    "id:218516": "durham-tech-pr",
+    "id:218541": "unc-hillsborough",
+    "id:218555": "durham-tech-campus",
+    "id:218512": "seymour-center",
+    "id:218501": "unc-manning",
+    "id:218549": "efland",
+    "id:218539": "mebane-city-hall",
+    "id:218529": "mebane-pr"
+  },
+  "stationIndex": [
+    {
+      "id": "218525",
+      "schematicId": "churton-police",
+      "name": "Churton St / Police Station",
+      "lat": 36.076419,
+      "lon": -79.099552,
+      "lines": ["HCH", "OAC"],
+      "platformIds": ["218525"],
+      "departureRouteIds": ["9057", "9403"]
+    },
+    {
+      "id": "218555",
+      "schematicId": "durham-tech-campus",
+      "name": "Durham Tech OC Campus",
+      "lat": 36.0409735,
+      "lon": -79.0923349,
+      "lines": ["HBL"],
+      "platformIds": ["218555"],
+      "departureRouteIds": ["9060"]
+    },
+    {
+      "id": "218516",
+      "schematicId": "durham-tech-pr",
+      "name": "Durham Tech Park-and-Ride",
+      "lat": 36.0406727,
+      "lon": -79.0918493,
+      "lines": ["HCH", "OAC"],
+      "platformIds": ["218516"],
+      "departureRouteIds": ["9057", "9403"]
+    },
+    {
+      "id": "218549",
+      "schematicId": "efland",
+      "name": "Efland-Cheeks Community Center",
+      "lat": 36.083878605,
+      "lon": -79.191169309,
+      "lines": ["OAC"],
+      "platformIds": ["218549"],
+      "departureRouteIds": ["9403"]
+    },
+    {
+      "id": "food-lion",
+      "schematicId": "food-lion",
+      "name": "Food Lion / US 70",
+      "lat": 36.0834036,
+      "lon": -79.0811529,
+      "lines": ["HOL", "OAC"],
+      "platformIds": ["218511", "223011"],
+      "departureRouteIds": ["9061", "9403"]
+    },
+    {
+      "id": "north-campus",
+      "schematicId": "north-campus",
+      "name": "Hillsborough North Campus",
+      "lat": 36.0844204,
+      "lon": -79.1233824,
+      "lines": ["HCH", "OAC"],
+      "platformIds": ["218536", "223012"],
+      "departureRouteIds": ["9057", "9403"]
+    },
+    {
+      "id": "218553",
+      "schematicId": "library",
+      "name": "Library / Margaret Ln",
+      "lat": 36.0744356,
+      "lon": -79.1006653,
+      "lines": ["HBL", "HOL"],
+      "platformIds": ["218553"],
+      "departureRouteIds": ["9060", "9061"]
+    },
+    {
+      "id": "218539",
+      "schematicId": "mebane-city-hall",
+      "name": "Mebane City Hall",
+      "lat": 36.095597,
+      "lon": -79.267286,
+      "lines": ["OAC"],
+      "platformIds": ["218539"],
+      "departureRouteIds": ["9403"]
+    },
+    {
+      "id": "218529",
+      "schematicId": "mebane-pr",
+      "name": "Mebane Cone Health Park & Ride",
+      "lat": 36.074612,
+      "lon": -79.269913,
+      "lines": ["OAC"],
+      "platformIds": ["218529"],
+      "departureRouteIds": ["9403"]
+    },
+    {
+      "id": "218542",
+      "schematicId": "health-department",
+      "name": "Orange County Health Department",
+      "lat": 36.0769173,
+      "lon": -79.1058217,
+      "lines": ["HOL"],
+      "platformIds": ["218542"],
+      "departureRouteIds": ["9061"]
+    },
+    {
+      "id": "218523",
+      "schematicId": "social-services",
+      "name": "Orange County Social Services",
+      "lat": 36.0597405,
+      "lon": -79.1059602,
+      "lines": ["HBL", "OAC"],
+      "platformIds": ["218523"],
+      "departureRouteIds": ["9060", "9403"]
+    },
+    {
+      "id": "218520",
+      "schematicId": "patriots-pointe",
+      "name": "Patriots Pointe",
+      "lat": 36.0568448,
+      "lon": -79.1160568,
+      "lines": ["HBL"],
+      "platformIds": ["218520"],
+      "departureRouteIds": ["9060"]
+    },
+    {
+      "id": "218524",
+      "schematicId": "dnj",
+      "name": "Rainey St / DNJ Community Center",
+      "lat": 36.093798,
+      "lon": -79.1110352,
+      "lines": ["HOL"],
+      "platformIds": ["218524"],
+      "departureRouteIds": ["9061"]
+    },
+    {
+      "id": "rainey-us70",
+      "schematicId": "rainey-us70",
+      "name": "Rainey St / US-70",
+      "lat": 36.0872622,
+      "lon": -79.1086924,
+      "lines": ["HCH", "HOL", "OAC"],
+      "platformIds": ["218503", "218509"],
+      "departureRouteIds": ["9057", "9061", "9403"]
+    },
+    {
+      "id": "218512",
+      "schematicId": "seymour-center",
+      "name": "Seymour Center",
+      "lat": 35.9502791,
+      "lon": -79.0637563,
+      "lines": ["HCH"],
+      "platformIds": ["218512"],
+      "departureRouteIds": ["9057"]
+    },
+    {
+      "id": "218496",
+      "schematicId": "sportsplex",
+      "name": "Triangle Sportsplex",
+      "lat": 36.0616251,
+      "lon": -79.0770267,
+      "lines": ["HCH", "HOL"],
+      "platformIds": ["218496"],
+      "departureRouteIds": ["9057", "9061"]
+    },
+    {
+      "id": "218501",
+      "schematicId": "unc-manning",
+      "name": "UNC Hospital at Manning Drive",
+      "lat": 35.902986,
+      "lon": -79.050315,
+      "lines": ["HCH"],
+      "platformIds": ["218501"],
+      "departureRouteIds": ["9057"]
+    },
+    {
+      "id": "218541",
+      "schematicId": "unc-hillsborough",
+      "name": "UNC Hospital Hillsborough",
+      "lat": 36.0380609,
+      "lon": -79.0898851,
+      "lines": ["HBL", "HCH"],
+      "platformIds": ["218541"],
+      "departureRouteIds": ["9057", "9060"]
+    },
+    {
+      "id": "218521",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 36.0553394,
+      "lon": -79.0855651,
+      "lines": ["HBL", "HOL"],
+      "platformIds": ["218521"],
+      "departureRouteIds": ["9060", "9061"]
+    },
+    {
+      "id": "218510",
+      "schematicId": "west-village",
+      "name": "West Village Apts",
+      "lat": 36.0877237,
+      "lon": -79.1179122,
+      "lines": ["HOL"],
+      "platformIds": ["218510"],
+      "departureRouteIds": ["9061"]
+    }
+  ]
+}
