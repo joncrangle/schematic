@@ -546,6 +546,13 @@ const BlockSelectorSchema = Schema.String.check(
 );
 const NoticeBlocksSchema = Schema.Struct({
   block: BlockSelectorSchema,
+  /** The block is one flat list: each heading starts a notice, until the heading worded `until`. */
+  sections: Schema.optional(
+    Schema.Struct({
+      heading: Schema.Literals(["h2", "h3", "h4", "strong"]),
+      until: Schema.optional(NonBlankStringSchema),
+    }),
+  ),
   /** Defaults to the block's first heading, then its first line. */
   title: Schema.optional(BlockSelectorSchema),
   /** The notice's wording, for a block that also repeats it as an excerpt. */
@@ -554,6 +561,8 @@ const NoticeBlocksSchema = Schema.Struct({
   emptyTexts: Schema.optional(NonEmptyStringArraySchema),
   /** Published route labels, resolved through `routeNames`. */
   routes: Schema.optional(BlockSelectorSchema),
+  /** Reads `Route N` from the title of a notice without labels. */
+  titleRoutes: Schema.optional(Schema.Literal(true)),
   /** The response is a bare fragment, led by a `start | served | end` comment. */
   fragment: Schema.optional(Schema.Literal(true)),
   /** Moves notices published longer ago to the `notice-blocks-archive` category. */
@@ -862,6 +871,8 @@ export const AlertSourceSchema = Schema.Union([
         return { path: ["noticeList", "routes"], issue: "requires routeNames" };
       if (source.noticeBlocks?.routes !== undefined && source.routeNames === undefined)
         return { path: ["noticeBlocks", "routes"], issue: "requires routeNames" };
+      if (source.noticeBlocks?.titleRoutes && source.routeNames === undefined)
+        return { path: ["noticeBlocks", "titleRoutes"], issue: "requires routeNames" };
       if (
         source.routeNames !== undefined &&
         ![

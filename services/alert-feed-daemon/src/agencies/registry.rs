@@ -826,6 +826,11 @@ pub fn parse_registry_config_with_secrets(
                                             "noticeBlocks routes requires routeNames".into()
                                         );
                                     }
+                                    if blocks.title_routes && route_names.is_empty() {
+                                        return Err(
+                                            "noticeBlocks titleRoutes requires routeNames".into()
+                                        );
+                                    }
                                     ConfiguredParser::NoticeBlocks {
                                         time_zone: Zone::from_str(&zone)
                                             .map_err(|_| "invalid timeZone")?,
@@ -1529,6 +1534,10 @@ mod tests {
             (r#""timeZone":"America/New_York","#, ""),
             (r#","routeNames":{"4":["Route 4"]}"#, ""),
             (r#"".card""#, r#""div .card""#),
+            (
+                r#""routes":".routes"}"#,
+                r#""routes":".routes","sections":{"heading":"p"}}"#,
+            ),
             ("notice-blocks", "elementor-accordion-notices"),
         ] {
             let invalid = valid.replace(from, to);

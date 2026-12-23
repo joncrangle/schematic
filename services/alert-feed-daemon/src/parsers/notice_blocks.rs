@@ -1,4 +1,5 @@
 //! Twin of `noticeBlocksParser.ts` for repeated notice blocks named by selector.
+use super::named_routes::named_routes;
 use super::news_flash_notices::{is_complete, rfc3339};
 use super::stated_days::{captioned_days, stated_days};
 use super::strip_html::{collapse_line, strip_html};
@@ -73,15 +74,35 @@ static MORE: LazyLock<Regex> =
 /// The icon text of an expand and collapse control, which says nothing about the notice.
 static TOGGLE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^\+ ?[-−–—]$").unwrap());
 
+#[derive(Clone, Copy, Debug, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum SectionHeading {
+    H2,
+    H3,
+    H4,
+    Strong,
+}
+
+/// The block is one flat list, and each of its headings starts a notice.
+#[derive(Clone, Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Sections {
+    pub heading: SectionHeading,
+    pub until: Option<String>,
+}
+
 #[derive(Clone, Debug, Default, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct NoticeBlocks {
     pub block: String,
+    pub sections: Option<Sections>,
     pub title: Option<String>,
     pub body: Option<String>,
     #[serde(default)]
     pub empty_texts: Vec<String>,
     pub routes: Option<String>,
+    #[serde(default)]
+    pub title_routes: bool,
     #[serde(default)]
     pub fragment: bool,
     pub archive_after_minutes: Option<u32>,
@@ -100,6 +121,11 @@ impl NoticeBlocks {
         .flatten()
         .all(|selector| SELECTOR.is_match(selector))
             && self.empty_texts.iter().all(|text| !text.trim().is_empty())
+            && self
+                .sections
+                .as_ref()
+                .and_then(|sections| sections.until.as_ref())
+                .is_none_or(|until| !until.trim().is_empty())
     }
 }
 
@@ -189,6 +215,72 @@ fn drop_inert(document: &mut Html) {
             node.detach();
         }
     }
+}
+
+const SECTION: &str = "data-notice-section";
+
+/// Wraps each heading of a flat list, with everything up to the next one, in its own block.
+fn sectioned(document: &Html, block: &str, sections: &Sections) -> String {
+    let is_heading = |element: ElementRef<'_>| {
+        let text = plain(element);
+        let name = element.value().name();
+        !text.is_empty()
+            && match sections.heading {
+                SectionHeading::H2 => name == "h2",
+                SectionHeading::H3 => name == "h3",
+                SectionHeading::H4 => name == "h4",
+                SectionHeading::Strong => {
+                    name == "p"
+                        && find(element, |inner| inner.value().name() == "strong")
+                            .first()
+                            .is_some_and(|bold| plain(*bold) == text)
+                }
+            }
+    };
+    let ends = |element: ElementRef<'_>| {
+        sections.until.as_ref().is_some_and(|until| {
+            plain(element) == *until
+                || find(element, is_title)
+                    .into_iter()
+                    .map(plain)
+                    .find(|heading| !heading.is_empty())
+                    .is_some_and(|heading| heading == *until)
+        })
+    };
+    let mut wrapped: Vec<String> = Vec::new();
+    for list in matching(document.root_element(), block) {
+        let mut is_open = false;
+        for child in list.children() {
+            let element = ElementRef::wrap(child);
+            if element.is_some_and(ends) {
+                break;
+            }
+            if element.is_some_and(is_heading) {
+                wrapped.push(String::new());
+                is_open = true;
+            }
+            let Some(section) = wrapped.last_mut().filter(|_| is_open) else {
+                continue;
+            };
+            if let Some(element) = element {
+                section.push_str(&element.html());
+            } else if let Some(text) = child.value().as_text() {
+                let text = text.replace('&', "&amp;").replace('<', "&lt;");
+                section.push_str(&text);
+            }
+        }
+    }
+    wrapped
+        .iter()
+        .map(|section| format!("<div {SECTION}>{section}</div>"))
+        .collect()
+}
+
+fn is_title(element: ElementRef<'_>) -> bool {
+    matches!(
+        element.value().name(),
+        "h1" | "h2" | "h3" | "h4" | "h5" | "h6"
+    )
 }
 
 /// Site builders inline most of a page as scripts, so only the main content is parsed.
@@ -409,10 +501,15 @@ pub fn decode(
     }
     let mut document = Html::parse_document(&block_lines(main_content(html)));
     drop_inert(&mut document);
-    let matched = matching(document.root_element(), &blocks.block);
+    let mut selector = blocks.block.clone();
+    if let Some(sections) = &blocks.sections {
+        document = Html::parse_document(&sectioned(&document, &blocks.block, sections));
+        selector = format!("[{SECTION}]");
+    }
+    let matched = matching(document.root_element(), &selector);
     let nested: Vec<_> = matched
         .iter()
-        .flat_map(|block| matching(*block, &blocks.block).into_iter().skip(1))
+        .flat_map(|block| matching(*block, &selector).into_iter().skip(1))
         .map(|block| block.id())
         .collect();
     let says_empty = |element: ElementRef<'_>| {
@@ -446,12 +543,7 @@ pub fn decode(
             .collect();
         let headings = match &blocks.title {
             Some(selector) => matching(block, selector),
-            None => find(block, |element| {
-                matches!(
-                    element.value().name(),
-                    "h1" | "h2" | "h3" | "h4" | "h5" | "h6"
-                )
-            }),
+            None => find(block, is_title),
         };
         // An image-only notice still lists, pointing the rider at the page.
         let title = headings
@@ -582,13 +674,27 @@ pub fn decode(
             .filter(|label| !is_blank(*label))
             .map(plain)
             .collect();
+        let routes = if blocks.title_routes && labels.is_empty() {
+            named_routes(&title, &wording.join("\n"), route_names)
+                .into_iter()
+                .collect()
+        } else {
+            scope(&labels, route_names)
+        };
+        let suffix = if archived {
+            "-archive"
+        } else if blocks.title_routes && routes.is_empty() {
+            "-unrouted"
+        } else {
+            ""
+        };
         let mut alert = json!({
             "id": id,
             "title": title,
             "description": description.join("\n"),
             "effect": "UNKNOWN_EFFECT",
-            "category": if archived { format!("{CATEGORY}-archive") } else { CATEGORY.to_owned() },
-            "routes": scope(&labels, route_names),
+            "category": format!("{CATEGORY}{suffix}"),
+            "routes": routes,
             "stopScoped": false,
             "start_time": rfc3339(times.starts_at),
         });
