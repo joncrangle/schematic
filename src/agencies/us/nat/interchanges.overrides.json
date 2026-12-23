@@ -1016,6 +1016,38 @@
       }
     },
     {
+      "left": { "agencyId": "amtrak", "stationName": "Stanwood Amtrak", "feedStopIds": ["STW"] },
+      "right": {
+        "agencyId": "community-transit",
+        "stationName": "88th Ave NW & 270th St NW",
+        "feedStopIds": ["791"]
+      }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationName": "Stanwood Amtrak", "feedStopIds": ["STW"] },
+      "right": {
+        "agencyId": "community-transit",
+        "stationName": "Stanwood Downtown Park & Ride",
+        "feedStopIds": ["1711", "332"]
+      }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationName": "Stanwood Amtrak", "feedStopIds": ["STW"] },
+      "right": {
+        "agencyId": "community-transit",
+        "stationName": "271st St NW & 90th Ave NW",
+        "feedStopIds": ["334", "791"]
+      }
+    },
+    {
+      "left": { "agencyId": "amtrak", "stationName": "Stanwood Amtrak", "feedStopIds": ["STW"] },
+      "right": {
+        "agencyId": "community-transit",
+        "stationName": "271st St NW & 88th Ave NW",
+        "feedStopIds": ["2550", "334", "791"]
+      }
+    },
+    {
       "left": { "agencyId": "flixbus-us", "stationName": "Vail (Eco Transit)" },
       "right": {
         "agencyId": "vail",

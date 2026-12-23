@@ -4,6 +4,496 @@
 
 [
   {
+    "id": "community-transit-everett-transit-4thavew128thst",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "Mariner Park & Ride",
+        "stationId": "mariner",
+        "feedStopIds": [
+          "1553",
+          "2103",
+          "2104",
+          "2105",
+          "2106",
+          "3023",
+          "3042"
+        ]
+      },
+      {
+        "agencyId": "everett-transit",
+        "stationName": "Mariner Park & Ride",
+        "stationId": "mariner"
+      }
+    ],
+    "badgeOffsets": {
+      "community-transit": {
+        "dx": -47.8,
+        "dy": 0
+      },
+      "everett-transit": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "community-transit-everett-transit-colbyave41stst-3f5323299117",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "41st St SB Station",
+        "feedStopIds": [
+          "2820"
+        ]
+      },
+      {
+        "agencyId": "everett-transit",
+        "stationName": "Colby Ave & 41st St",
+        "stationId": "colby-41st"
+      }
+    ]
+  },
+  {
+    "id": "community-transit-everett-transit-colbyave41stst-5a23f6516a61",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "40th St NB Station",
+        "feedStopIds": [
+          "2819"
+        ]
+      },
+      {
+        "agencyId": "everett-transit",
+        "stationName": "Colby Ave & 41st St",
+        "stationId": "colby-41st"
+      }
+    ]
+  },
+  {
+    "id": "community-transit-everett-transit-college",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "N Broadway & Tower St",
+        "feedStopIds": [
+          "1328",
+          "836"
+        ]
+      },
+      {
+        "agencyId": "everett-transit",
+        "stationName": "College Station",
+        "stationId": "college"
+      }
+    ]
+  },
+  {
+    "id": "community-transit-everett-transit-mukilteo",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "Mukilteo Ferry Terminal Bay 1",
+        "feedStopIds": [
+          "3264",
+          "3274",
+          "3275"
+        ]
+      },
+      {
+        "agencyId": "everett-transit",
+        "stationName": "Mukilteo Station",
+        "stationId": "mukilteo"
+      }
+    ]
+  },
+  {
+    "id": "community-transit-everett-transit-painefield",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "Paine Field Passenger Terminal",
+        "feedStopIds": [
+          "3444",
+          "3445"
+        ]
+      },
+      {
+        "agencyId": "everett-transit",
+        "stationName": "Paine Field Terminal",
+        "stationId": "paine-field"
+      }
+    ]
+  },
+  {
+    "id": "community-transit-everett-transit-st-express-casinoroad",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "Casino Road",
+        "stationId": "casino-road"
+      },
+      {
+        "agencyId": "everett-transit",
+        "stationName": "EVERGREEN WAY & 86TH - NB",
+        "feedStopIds": [
+          "983",
+          "999"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "W Casino Rd & Evergreen Way",
+        "feedStopIds": [
+          "ct:1765",
+          "ct:394"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "community-transit-st-express-alderwoodmall-2811bf66ddc3",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "Alderwood Mall Pkwy & 184th St SW",
+        "feedStopIds": [
+          "1303"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Alderwood Mall",
+        "stationId": "alderwood-mall"
+      }
+    ]
+  },
+  {
+    "id": "community-transit-st-express-alderwoodmall-3b9926d37068",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "Alderwood Mall Pkwy & 184th St SW",
+        "feedStopIds": [
+          "2431",
+          "2433"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Alderwood Mall",
+        "stationId": "alderwood-mall"
+      }
+    ]
+  },
+  {
+    "id": "community-transit-st-express-alderwoodmall-5a0cbc12ee95",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "Alderwood Mall Pkwy & Beech Rd",
+        "feedStopIds": [
+          "814"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Alderwood Mall",
+        "stationId": "alderwood-mall"
+      }
+    ]
+  },
+  {
+    "id": "community-transit-st-express-alderwoodmall-85eb32cbae73",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "Alderwood Mall Pkwy & Beech Rd",
+        "feedStopIds": [
+          "1305",
+          "1742",
+          "370"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Alderwood Mall",
+        "stationId": "alderwood-mall"
+      }
+    ]
+  },
+  {
+    "id": "community-transit-st-express-ashwayparkride",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "Ash Way Park & Ride",
+        "stationId": "ash-way",
+        "feedStopIds": [
+          "2131",
+          "2162",
+          "2163",
+          "2169",
+          "2454",
+          "2455",
+          "2981",
+          "3239"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Ash Way Park & Ride",
+        "stationId": "ash-way-pr"
+      }
+    ],
+    "badgeOffsets": {
+      "community-transit": {
+        "dx": 78.6,
+        "dy": -28
+      },
+      "st-express": {
+        "dx": -45.8,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "community-transit-st-express-bellevuetransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "Bellevue Transit Center",
+        "feedStopIds": [
+          "2860",
+          "355"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Bellevue Transit Center",
+        "stationId": "bellevue-tc",
+        "feedStopIds": [
+          "ct:2860",
+          "ct:3339",
+          "ct:355",
+          "metro:68001",
+          "metro:68003",
+          "metro:68005",
+          "metro:68006",
+          "metro:68007",
+          "metro:69021",
+          "metro:85640",
+          "pierce:1245",
+          "pierce:1564"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "community-transit-st-express-bothellparkride",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "Bothell Park & Ride",
+        "feedStopIds": [
+          "1399",
+          "1745",
+          "1746",
+          "2220",
+          "2903",
+          "374"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Bothell Park & Ride",
+        "stationId": "bothell-pr",
+        "feedStopIds": [
+          "ct:1399",
+          "ct:374",
+          "metro:76222",
+          "metro:76302"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "community-transit-st-express-canyonparkparkride",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "Canyon Park Park & Ride",
+        "stationId": "canyon-park",
+        "feedStopIds": [
+          "1680",
+          "2135",
+          "303",
+          "3035"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Canyon Park Park & Ride",
+        "stationId": "canyon-park-pr"
+      }
+    ],
+    "badgeOffsets": {
+      "community-transit": {
+        "dx": -76.6,
+        "dy": 0
+      },
+      "st-express": {
+        "dx": 45.8,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "community-transit-st-express-lynnwoodcitycenter",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "Lynnwood City Center Station",
+        "stationId": "lynnwood",
+        "feedStopIds": [
+          "1637",
+          "2035",
+          "2107",
+          "2108",
+          "2109",
+          "2110",
+          "2115",
+          "2116",
+          "2117",
+          "2119",
+          "2120",
+          "2167",
+          "2168",
+          "2171",
+          "2543",
+          "257",
+          "3227",
+          "3244",
+          "3311"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Lynnwood City Center Station",
+        "stationId": "lynnwood-city-center"
+      }
+    ],
+    "badgeOffsets": {
+      "community-transit": {
+        "dx": -82.6,
+        "dy": -28
+      },
+      "st-express": {
+        "dx": -47.8,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "community-transit-st-express-ne10thst102ndavene-00c067f7cea4",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "NE 10th St & 108th Ave NE",
+        "feedStopIds": [
+          "2914",
+          "3339"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "NE 10th St & 102nd Ave NE",
+        "stationId": "ne-10th-102nd"
+      }
+    ]
+  },
+  {
+    "id": "community-transit-st-express-ne10thst102ndavene-cd4bf85b0265",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "NE 8th St & 102nd Ave NE",
+        "feedStopIds": [
+          "2858",
+          "3467"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "NE 10th St & 102nd Ave NE",
+        "stationId": "ne-10th-102nd",
+        "feedStopIds": [
+          "ct:2856",
+          "ct:2858",
+          "ct:2914"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "community-transit-st-express-totemlakefreeway-be8db3aeb0c2",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "Totem Lake Fwy Station",
+        "feedStopIds": [
+          "2851"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Totem Lake Freeway Station",
+        "stationId": "totem-lake-fwy"
+      }
+    ]
+  },
+  {
+    "id": "community-transit-st-express-totemlakefreeway-d2f77172c119",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "Totem Lake Fwy Station",
+        "feedStopIds": [
+          "2850"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Totem Lake Freeway Station",
+        "stationId": "totem-lake-fwy"
+      }
+    ]
+  },
+  {
+    "id": "community-transit-st-express-uwbothellcascadiacollege",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "UW Bothell & Cascadia College",
+        "feedStopIds": [
+          "1744",
+          "2229",
+          "372"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "UW Bothell & Cascadia College",
+        "stationId": "uw-bothell",
+        "feedStopIds": [
+          "ct:2229",
+          "metro:76305"
+        ]
+      }
+    ]
+  },
+  {
     "id": "everett-transit-st-express-seawaytransitcenter",
     "endpoints": [
       {
@@ -22,8 +512,23 @@
           "ct:3186",
           "ct:3190"
         ]
+      },
+      {
+        "agencyId": "community-transit",
+        "stationName": "Seaway Transit Center",
+        "stationId": "seaway"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "everett-transit": {
+        "dx": -47.8,
+        "dy": -28
+      },
+      "community-transit": {
+        "dx": 28,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "everett-transit-st-express-southeverettfreeway",
@@ -41,6 +546,14 @@
         "agencyId": "st-express",
         "stationName": "South Everett Freeway Station",
         "stationId": "south-everett-fwy"
+      },
+      {
+        "agencyId": "community-transit",
+        "stationName": "South Everett Fwy Station",
+        "feedStopIds": [
+          "2868",
+          "3343"
+        ]
       }
     ],
     "badgeOffsets": {
