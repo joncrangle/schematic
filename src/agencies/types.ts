@@ -1911,7 +1911,7 @@ export const AlertInterpretationRuleSchema = Schema.Struct({
 );
 export type AlertInterpretationRule = Schema.Schema.Type<typeof AlertInterpretationRuleSchema>;
 
-/** A day the operator's own page says the whole agency has no service. */
+/** A day the operator's own page says the agency, or some of its routes, has no service. */
 const StatedClosureSchema = Schema.Struct({
   /** Local calendar day, `YYYY-MM-DD`. */
   date: Schema.String.check(
@@ -1926,6 +1926,8 @@ const StatedClosureSchema = Schema.Struct({
   text: NonBlankStringSchema,
   /** The page that says so. */
   url: HttpUrlSchema,
+  /** The static route ids that don't run, when the rest of the agency does. */
+  routeIds: Schema.optional(NonEmptyStringArraySchema),
 });
 
 /** Declarative Core alert interpretation and attribution policy for a manifest. */
@@ -1940,8 +1942,8 @@ export const AlertInterpretationConfigSchema = Schema.Struct({
    */
   datedSentencesTimezone: Schema.optional(TimeZoneSchema),
   /**
-   * Full-day closures of the whole agency that the operator states on a page production can't
-   * read, or in definite wording the reader can't parse. They only add to the alerts: an
+   * Full-day closures of the whole agency, or of named routes, that the operator states on a page
+   * production can't read, or in definite wording the reader can't parse. They only add to the alerts: an
    * unread page still counts as unread.
    */
   statedClosures: Schema.optional(
@@ -1950,7 +1952,7 @@ export const AlertInterpretationConfigSchema = Schema.Struct({
       Schema.makeFilter((closures) =>
         duplicateIssue(
           [],
-          closures.map(({ date }) => date),
+          closures.map(({ date, routeIds }) => [date, ...(routeIds ?? [])].join(" ")),
         ),
       ),
     ),

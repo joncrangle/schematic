@@ -288,3 +288,23 @@ it("clears a closed day beside a delay across the whole network", async () => {
   ]);
   expect(payloads.at(-1)!.body).toContain("has ended; delays may remain");
 });
+
+it("closes only the named routes, and ends them apart from a whole closure that day", () => {
+  const partial = {
+    ...manifest,
+    alertInterpretation: {
+      statedClosures: [
+        closure("2026-12-24"),
+        { ...closure("2026-12-24"), text: "No Route 9 buses.", routeIds: ["9"] },
+      ],
+    },
+  };
+  const open = recordedClosureSnapshot(partial, undefined, at("2026-12-24T17:00:00Z"));
+  expect(open?.alerts.map(({ scope, affectedRouteIds }) => [scope, affectedRouteIds])).toEqual([
+    ["network", undefined],
+    ["route", ["9"]],
+  ]);
+  expect(
+    endedClosureIdentities(partial, at("2026-12-26T17:00:00Z")).map(({ value }) => value),
+  ).toEqual(["2026-12-24", "2026-12-24 9"]);
+});

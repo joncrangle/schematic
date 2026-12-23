@@ -1812,7 +1812,9 @@ These run after decoding, for direct and daemon sources alike:
   all-clear is sent by the clock, even while every source fails, once nothing
   else severe reaches the rider. If the sources are unread, it says delays may
   remain. Never use it for a short day, part of the service, or a guess, and
-  check the dates against the timetable. Keep each date for two weeks after it
+  check the dates against the timetable. When the operator says some routes don't
+  run that day and the rest do, list their static route ids in `routeIds`: the
+  closure then reaches those routes alone. Keep each date for two weeks after it
   passes, as removing it sooner can lose the all-clear of a rider whose commute
   window opens later. `agency:check` rejects malformed or repeated dates and
   warns two weeks after the last.
