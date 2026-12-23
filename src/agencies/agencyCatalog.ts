@@ -72,6 +72,8 @@ import tcatManifestRaw from "./us/ny/tcat/manifest.json";
 import tcatSchematicRaw from "./us/ny/tcat/schematic.json";
 import dartDesMoinesManifestRaw from "./us/ia/dart-des-moines/manifest.json";
 import dartDesMoinesSchematicRaw from "./us/ia/dart-des-moines/schematic.json";
+import cdtaManifestRaw from "./us/ny/cdta/manifest.json";
+import cdtaSchematicRaw from "./us/ny/cdta/schematic.json";
 import indygoManifestRaw from "./us/in/indygo/manifest.json";
 import indygoSchematicRaw from "./us/in/indygo/schematic.json";
 import valleyMetroRoanokeManifestRaw from "./us/va/valley-metro-roanoke/manifest.json";
@@ -958,4 +960,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(dartDesMoinesManifestRaw, dartDesMoinesSchematicRaw),
   lazyDefinition(gotriangleManifestRaw, gotriangleSchematicRaw),
   lazyDefinition(votranManifestRaw, votranSchematicRaw),
+  lazyDefinition(cdtaManifestRaw, cdtaSchematicRaw),
 ];
