@@ -150,6 +150,17 @@
       },
       "tripBuckets": 1
     },
+    "boulder-hop": {
+      "sourceHash": "cb4cb9c071a38d23ba6185de0db11e0874ddee60bb386b1233d1f33bc5e144ec",
+      "generation": "96139f0b66d85bcf98f6977bc86cd741a03189d2f78d9aa926a02ba523e02fed",
+      "trips": {
+        "0": {
+          "hash": "a732b241d7ac02e52aa5ad98976fa544039963c5cf19b0f88c4e9f4d79fbb009",
+          "bytes": 3944
+        }
+      },
+      "tripBuckets": 1
+    },
     "brampton": {
       "sourceHash": "a0c6ad44a6ca56842ba94fb9504301b7d34d8217a6ae4d7d4684a9e8169bab7c",
       "generation": "5b31d640b43a8089b067cfbe57fcbd46c9f7659ae01b71352e32788d55516b4c",
