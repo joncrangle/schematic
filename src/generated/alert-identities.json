@@ -458,6 +458,17 @@
       },
       "tripBuckets": 1
     },
+    "charlottesville-area-transit": {
+      "sourceHash": "4546f6fbf12a1ac047873b8044a02fd8bd994b04f59bda0e14f4360a9efe57a0",
+      "generation": "23004c1399837896348995567a257f992d0ef3494ae7ad61111cc08d90e9425e",
+      "trips": {
+        "0": {
+          "hash": "9bbc41e831f107c12001afb82ae9ff0c920f2f92d7cb81292b992670cb728663",
+          "bytes": 8161
+        }
+      },
+      "tripBuckets": 1
+    },
     "cherriots": {
       "sourceHash": "fa659b84de9cc7f5ce08d7e6b9c36692de06469f365f9bd74250c51d37534f9e",
       "generation": "9154dd099453cde95739d9a37013154d832476163bec4e169d802f192a0c3b97",

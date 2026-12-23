@@ -1048,6 +1048,16 @@
         ]
       },
       {
+        "agencyId": "charlottesville-area-transit",
+        "stationName": "Union Station (W Main St)",
+        "stationId": "union-station",
+        "feedStopIds": [
+          "11091",
+          "11101",
+          "11186"
+        ]
+      },
+      {
         "agencyId": "flixbus-us",
         "stationName": "Charlottesville Union Station",
         "feedStopIds": [

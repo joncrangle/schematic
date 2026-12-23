@@ -30,7 +30,17 @@ type Agency = Partial<Pick<AgencyManifest, "name" | "shortName" | "modes">>;
 function compile() {
   const ordinal = String.raw`\d{1,2}(?:st|nd|rd|th)`;
   const date = String.raw`(?:${WEEKDAY}|${MONTH}|${HOLIDAY}|christmas|new year|\d{1,2}(?:st|nd|rd|th)?)\b`;
+  const calendarDay = String.raw`${MONTH} \d{1,2}(?:st|nd|rd|th)?(?:, \d{4})?`;
   return {
+    /** A day with no service, joined to the sentence before it. */
+    joinedLoss: /^(?<head>.+?), (?:and )?with (?<loss>no service on .+)$/iu,
+    /** The only wording that may stand before it: a service ending early one day. */
+    earlyEnd: new RegExp(
+      String.raw`^(?<subject>.+?) (?:will )?(?:end|stop)s?(?: early)? at (?:\d{1,2}(?::\d{2})? ?[ap]\.?m\.?|noon|midnight) on (?:${WEEKDAY}, )?(?:${FIXED_HOLIDAY}|${calendarDay})(?: \((?:${FIXED_HOLIDAY}|(?:${WEEKDAY}, )?${calendarDay})\))?$`,
+      "iu",
+    ),
+    /** A clock time's full stop that the next word shows ends no sentence. */
+    clockStop: /(?<=\d ?[ap])\.m\.(?= on )/giu,
     /** A part of a notice that starts with its own day, as in "12/25 - Buses do not run." */
     label: /(?<!\S)(?=\d{1,2}\/\d{1,2} ?[-\u2013\u2014:] )/u,
     labelled: /^(\d{1,2})\/(\d{1,2}) ?[-\u2013\u2014:] ((?!\d)[^]*)$/u,
@@ -172,6 +182,26 @@ function isWholeService(core: string | undefined, agency: Agency): boolean {
   return everything.test(named) || namesAgency(all ?? named, agency);
 }
 
+/** True when the words name the agency's whole service, and no route, stop, day type or place. */
+function isAgencyService(subject: string, agency: Agency): boolean {
+  const { part, everything } = compiled!;
+  // "Fixed-route" describes the agency's buses and names no route.
+  const bare = subject.replace(/ fixed[- ]route\b/giu, "");
+  if (part.test(bare) || /\d/u.test(bare)) return false;
+  if (agency.modes?.some((mode) => mode !== "bus") && /\bbus(?:es)?\b/iu.test(bare)) return false;
+  if (everything.test(subject) || /^(?:all )?services?$/iu.test(subject)) return true;
+  const named = bare.replace(/ (?:services?|routes|buses)$/iu, "").replace(/^all /iu, "");
+  return namesAgency(named, agency);
+}
+
+/** Reads a day with no service apart from the agency's early end that it is joined to. */
+function splitJoinedLoss(sentence: string, agency: Agency): readonly string[] {
+  const { joinedLoss, earlyEnd } = compiled!;
+  const { head, loss } = joinedLoss.exec(sentence)?.groups ?? {};
+  const subject = head && earlyEnd.exec(head)?.groups?.subject;
+  return subject && isAgencyService(subject, agency) ? [`${head}.`, loss!] : [sentence];
+}
+
 /** The day a holiday's name states, undefined for one that moves each year. */
 function holidayDate(name: string): string | undefined {
   const text = name.toLowerCase().replace("'", "");
@@ -310,9 +340,10 @@ function sentenceClosures(
   const isTitleRead =
     key(text).startsWith(key(title)) ||
     isHolidayLabel(title.replace(/\bclos(?:ed|ures?)\b/giu, "holiday"));
-  const body = sentencesOf(withoutDayLists(withoutExceptionList(text))).map((sentence) =>
-    readOne(sentence),
-  );
+  const listed = withoutDayLists(withoutExceptionList(text)).replace(compiled!.clockStop, "m");
+  const body = sentencesOf(listed)
+    .flatMap((sentence) => splitJoinedLoss(sentence, agency))
+    .map((sentence) => readOne(sentence));
   const bodyDays = body.flatMap(({ reading, isClosure }) =>
     isClosure && typeof reading === "object" ? reading.days : [],
   );
