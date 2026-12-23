@@ -3905,24 +3905,24 @@
       "tripBuckets": 1
     },
     "valley-regional-transit": {
-      "sourceHash": "d728b612a230545467dc68caa428985bfefaa9f2d737dbd1cbb3849b65c78211",
-      "generation": "f9544bec3bf18037c365419486966174cd55487c7d97dad57b5d97b19e105b89",
+      "sourceHash": "65d68bd17a10b77b62c0b6decedba6b5110e59852de87b65f674be5848541ae6",
+      "generation": "15d92193770ddd7b98e7c4041c13d5dd548f602d0804f467c90a73fef7cbade2",
       "trips": {
         "0": {
-          "hash": "9e93b8389e80fd142cc2041d0b97728bfeaa38cb5c67f116b8d3fe80a3df22a1",
-          "bytes": 40132
+          "hash": "47d4550fa12c53c01b3a815b9dbfee1b86ede336829fa8c46f419da4ab574118",
+          "bytes": 40136
         },
         "1": {
-          "hash": "cabf801b1df181827e93d55f2f7c87483b5c36a6c221502d84d1b8089a342ee5",
-          "bytes": 39623
+          "hash": "7062ea8be3227142f340f6ea6e15ff9cc364bd465e0f0e7cd98d2397504ab4d8",
+          "bytes": 39627
         },
         "2": {
-          "hash": "0e3dc97b7cbc00cefc0b7a2e9e613c34bdb41fadc20fc017e63039913d5a5f92",
-          "bytes": 42715
+          "hash": "08d3f7d10aab6449f0a631fbb8fb3da79b479ad0b4eab8d2da3ca060a1938ed9",
+          "bytes": 42719
         },
         "3": {
-          "hash": "2b948eb4e623eadc4f247bced582fcbee90d3739cfde17286c341691e12aca10",
-          "bytes": 41831
+          "hash": "4d806997d638f04536f28f55038ca0995be9613b8b654699e2198b75d5d01bd8",
+          "bytes": 41835
         }
       },
       "tripBuckets": 4

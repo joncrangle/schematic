@@ -5,6 +5,10 @@ import { agencySchematicsPlugin } from "./scripts/lib/agency-schematics-vite-plu
 
 const domTestFiles = ["tests/unit/**/*.dom.test.{ts,tsx}"];
 
+// The scheduled refresh runs these on a slow machine, where a 5-second test can take longer.
+const timeoutMs = Number(process.env.TEST_TIMEOUT_MS) || undefined;
+const timeouts = timeoutMs ? { testTimeout: timeoutMs, hookTimeout: timeoutMs } : {};
+
 export default defineConfig({
   resolve: {
     tsconfigPaths: true,
@@ -17,6 +21,7 @@ export default defineConfig({
   },
   plugins: [jsoncPlugin(), agencySchematicsPlugin({ trimClientManifests: false }), solidPlugin({ refresh: false })],
   test: {
+    ...timeouts,
     environment: "happy-dom",
     fsModuleCache: true,
     globals: true,
@@ -28,6 +33,7 @@ export default defineConfig({
     projects: [
       {
         test: {
+          ...timeouts,
           name: "unit-node",
           include: ["tests/unit/**/*.test.{ts,tsx}"],
           exclude: domTestFiles,
@@ -36,6 +42,7 @@ export default defineConfig({
       },
       {
         test: {
+          ...timeouts,
           name: "unit-dom",
           include: domTestFiles,
           environment: "happy-dom",
