@@ -1,0 +1,157 @@
+{
+  "id": "tawc",
+  "name": "Transit Authority of Warren County",
+  "shortName": "TAWC",
+  "serviceArea": "Warren County, Pennsylvania",
+  "brandColor": "#0080FF",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "pa"
+  },
+  "bounds": [
+    {
+      "minLat": 41.81,
+      "maxLat": 41.915,
+      "minLon": -79.2,
+      "maxLon": -79.09
+    },
+    {
+      "minLat": 41.825,
+      "maxLat": 41.865,
+      "minLon": -79.375,
+      "maxLon": -79.2
+    },
+    {
+      "minLat": 41.69,
+      "maxLat": 41.81,
+      "minLon": -79.11,
+      "maxLon": -79.02
+    }
+  ],
+  "focus": {
+    "lat": 41.8422,
+    "lon": -79.1453
+  },
+  "cityPresets": [
+    {
+      "name": "TAWC Transit Center",
+      "lat": 41.8422,
+      "lon": -79.1453
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "2", "3"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Transit Authority of Warren County (TAWC)",
+    "url": "https://www.tawcbus.com/",
+    "license": "Schedule and real-time data: Transit Authority of Warren County (TAWC). No explicit licence or reuse terms were found on its feeds or site.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "TAWC GTFS",
+        "url": "https://tawc.rideralerts.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "tawc-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0080FF",
+    "defaultTextColor": "#000000"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://tawc.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://tawc.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "stopSequenceZero": "published"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://tawc.rideralerts.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["1", "2", "3"],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(will not|won['\u2019]t) (be )?(run|running|operate|operating)\\b(?!\\s+(?:via|along|through|down)\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 450,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|deviat(e|es|ed|ing|ion|ions)|re-?rout(e|es|ed|ing)|bypass(es|ed|ing)?|(stop|road) closures?)\\b",
+            "\\bstops?\\b[^.]{0,80}\\b(closed|relocated|moved)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 440,
+        "match": {
+          "textPatterns": ["\\bdelay(s|ed)?\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  },
+  "routeShortNames": {
+    "1": "1",
+    "2": "2",
+    "3": "3"
+  }
+}
