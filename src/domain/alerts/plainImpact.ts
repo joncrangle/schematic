@@ -31,7 +31,7 @@ function compile() {
   const parking = String.raw`parking (?:lots?|garages?|areas?|structures?|decks?|spaces?)`;
   // One entrance only, as closing them all closes the station.
   const entrance = String.raw`(?<!\b(?:all|only|every|both|each|sole)\b[^,;:]{0,40})entrance`;
-  const facility = String.raw`(?:elevators?|escalators?|stairways?|staircases?|${entrance}|${parking}|${office}|restrooms?)`;
+  const facility = String.raw`(?:elevators?|escalators?|stairways?|staircases?|${entrance}|${parking}|${office}|(?:rest|bath|wash)rooms?|toilets?|lavator(?:y|ies))`;
   // Where it is. A joined subject, or anything that runs, may be what the state is about.
   const place = String.raw`(?:(?: (?:at|in|near|on|to|for|from|inside|that|which|serving)) (?:(?!(?:or|but|as|while|so|is|are|was|has|have|will|be|${runs})\b)(?!(?<!\d(?:st|nd|rd|th) )and\b(?! [\w/]+ (?:directions?|streets?|st|ave)\b))(?=\S*[\w&])[\w&./'#()-]+ ){1,24}| )`;
   const state = String.raw`(?:(?:is|are|will|be|been|has|have|remains?|remain|to|now|both|currently|temporarily) )*(?:closed?|closing|out of (?:service|order)|unavailable|not (?:working|available|in service|operating)|inoperable|down|offline)\b(?: to (?:the public|customers|riders))?`;
