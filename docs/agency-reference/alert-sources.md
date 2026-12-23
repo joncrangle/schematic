@@ -1074,7 +1074,8 @@ Prefer it to a new parser for one operator's markup. A selector is one `.class`,
   `Route 4` or `Routes 4, 5 and 7`, plus any its wording also names. An unknown route, a range
   or wording such as `all routes` makes it systemwide, with the category
   `notice-blocks-unrouted`. Add a rule on that category above any rule that raises wording
-  such as `suspended`, so it never reads as a network-wide suspension.
+  such as `suspended`, so it never reads as a network-wide suspension. Above that one, add
+  a severe rule with [`wholeServiceStopTimezone`](#interpretation) for real shutdowns.
 - **`fragment: true`** reads a bare HTML fragment, such as a Drupal `site_alert`
   response. Its leading `<!-- start | served | end -->` comment, in Unix seconds, sets the
   period.

@@ -213,6 +213,18 @@
     "lineIds": ["1", "2", "101", "104", "106", "108", "220"],
     "rules": [
       {
+        "priority": 260,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "wholeServiceStopTimezone": "America/New_York"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
         "priority": 250,
         "match": {
           "sourceField": "category",
