@@ -1,0 +1,713 @@
+{
+  "viewBoxWidth": 1180,
+  "viewBoxHeight": 920,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Green Loop",
+      "color": "#569C07",
+      "points": [
+        {
+          "x": 360,
+          "y": 480
+        },
+        {
+          "x": 360,
+          "y": 420
+        },
+        {
+          "x": 300,
+          "y": 360
+        },
+        {
+          "x": 120,
+          "y": 360
+        },
+        {
+          "x": 120,
+          "y": 120
+        },
+        {
+          "x": 440,
+          "y": 120
+        },
+        {
+          "x": 440,
+          "y": 400
+        },
+        {
+          "x": 360,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Blue Loop",
+      "color": "#0D76AE",
+      "points": [
+        {
+          "x": 360,
+          "y": 480
+        },
+        {
+          "x": 360,
+          "y": 540
+        },
+        {
+          "x": 440,
+          "y": 620
+        },
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 660,
+          "y": 560
+        },
+        {
+          "x": 520,
+          "y": 560
+        },
+        {
+          "x": 520,
+          "y": 420
+        },
+        {
+          "x": 480,
+          "y": 420
+        },
+        {
+          "x": 420,
+          "y": 480
+        },
+        {
+          "x": 360,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Red Loop",
+      "color": "#D62728",
+      "points": [
+        {
+          "x": 360,
+          "y": 480
+        },
+        {
+          "x": 280,
+          "y": 560
+        },
+        {
+          "x": 280,
+          "y": 740
+        },
+        {
+          "x": 200,
+          "y": 740
+        },
+        {
+          "x": 200,
+          "y": 840
+        },
+        {
+          "x": 940,
+          "y": 840
+        },
+        {
+          "x": 980,
+          "y": 800
+        },
+        {
+          "x": 940,
+          "y": 760
+        },
+        {
+          "x": 760,
+          "y": 760
+        },
+        {
+          "x": 760,
+          "y": 700
+        },
+        {
+          "x": 420,
+          "y": 700
+        },
+        {
+          "x": 380,
+          "y": 740
+        },
+        {
+          "x": 340,
+          "y": 740
+        },
+        {
+          "x": 280,
+          "y": 680
+        },
+        {
+          "x": 280,
+          "y": 560
+        },
+        {
+          "x": 360,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Yellow Loop",
+      "color": "#FBF323",
+      "points": [
+        {
+          "x": 360,
+          "y": 480
+        },
+        {
+          "x": 880,
+          "y": 480
+        },
+        {
+          "x": 880,
+          "y": 380
+        },
+        {
+          "x": 1040,
+          "y": 380
+        },
+        {
+          "x": 1040,
+          "y": 480
+        },
+        {
+          "x": 940,
+          "y": 480
+        },
+        {
+          "x": 940,
+          "y": 760
+        },
+        {
+          "x": 980,
+          "y": 800
+        },
+        {
+          "x": 1040,
+          "y": 740
+        },
+        {
+          "x": 1040,
+          "y": 480
+        },
+        {
+          "x": 360,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Orange Loop",
+      "color": "#FF7F0E",
+      "points": [
+        {
+          "x": 360,
+          "y": 480
+        },
+        {
+          "x": 520,
+          "y": 480
+        },
+        {
+          "x": 520,
+          "y": 380
+        },
+        {
+          "x": 620,
+          "y": 280
+        },
+        {
+          "x": 760,
+          "y": 140
+        },
+        {
+          "x": 620,
+          "y": 280
+        },
+        {
+          "x": 320,
+          "y": 280
+        },
+        {
+          "x": 280,
+          "y": 320
+        },
+        {
+          "x": 280,
+          "y": 440
+        },
+        {
+          "x": 320,
+          "y": 480
+        },
+        {
+          "x": 360,
+          "y": 480
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transfer-center",
+      "name": "Downtown Transfer Center",
+      "x": 360,
+      "y": 480,
+      "lines": ["1", "2", "3", "4", "8"],
+      "label": {
+        "x": 382,
+        "y": 524,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "johns-west",
+      "name": "John's & West",
+      "x": 220,
+      "y": 120,
+      "lines": ["1"],
+      "label": {
+        "x": 220,
+        "y": 90,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "spash",
+      "name": "SPASH",
+      "x": 360,
+      "y": 120,
+      "lines": ["1"],
+      "label": {
+        "x": 360,
+        "y": 90,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "festival-foods",
+      "name": "Festival Foods",
+      "x": 440,
+      "y": 200,
+      "lines": ["1"],
+      "label": {
+        "x": 466,
+        "y": 204,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hi-rise",
+      "name": "Hi Rise Apartments",
+      "x": 440,
+      "y": 310,
+      "lines": ["1"],
+      "label": {
+        "x": 466,
+        "y": 314,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "church-rice",
+      "name": "Rice & Church",
+      "x": 440,
+      "y": 620,
+      "lines": ["2"],
+      "label": {
+        "x": 440,
+        "y": 656,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "metro-market",
+      "name": "Metro Market",
+      "x": 580,
+      "y": 560,
+      "lines": ["2"],
+      "label": {
+        "x": 580,
+        "y": 592,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "aspirus-hospital",
+      "name": "Aspirus Hospital",
+      "x": 520,
+      "y": 420,
+      "lines": ["2", "8"],
+      "label": {
+        "x": 546,
+        "y": 436,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "adrc",
+      "name": "ADRC",
+      "x": 280,
+      "y": 590,
+      "lines": ["3"],
+      "label": {
+        "x": 256,
+        "y": 594,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fireside",
+      "name": "Fireside Apartments",
+      "x": 200,
+      "y": 810,
+      "lines": ["3"],
+      "label": {
+        "x": 174,
+        "y": 814,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 980,
+      "y": 800,
+      "lines": ["3", "4"],
+      "label": {
+        "x": 980,
+        "y": 848,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walgreens",
+      "name": "Walgreens",
+      "x": 280,
+      "y": 660,
+      "lines": ["3"],
+      "label": {
+        "x": 256,
+        "y": 664,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "target",
+      "name": "Target",
+      "x": 760,
+      "y": 480,
+      "lines": ["4"],
+      "label": {
+        "x": 760,
+        "y": 516,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "aldi",
+      "name": "Aldi",
+      "x": 960,
+      "y": 380,
+      "lines": ["4"],
+      "label": {
+        "x": 960,
+        "y": 350,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "marshfield-clinic",
+      "name": "Marshfield Clinic",
+      "x": 760,
+      "y": 140,
+      "lines": ["8"],
+      "label": {
+        "x": 786,
+        "y": 144,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "maria-union",
+      "name": "Maria & Union",
+      "x": 385,
+      "y": 280,
+      "lines": ["8"],
+      "label": {
+        "x": 385,
+        "y": 250,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "1": ["transfer-center", "johns-west", "spash", "festival-foods", "hi-rise"],
+    "2": ["transfer-center", "church-rice", "metro-market", "aspirus-hospital"],
+    "3": ["transfer-center", "adrc", "fireside", "walmart", "walgreens"],
+    "4": ["transfer-center", "target", "aldi", "walmart"],
+    "8": ["transfer-center", "aspirus-hospital", "marshfield-clinic", "maria-union"]
+  },
+  "stationAliases": {
+    "id:83658": "transfer-center",
+    "id:186626": "johns-west",
+    "id:83889": "spash",
+    "id:83800": "festival-foods",
+    "id:83884": "hi-rise",
+    "id:83666": "church-rice",
+    "id:83683": "metro-market",
+    "id:83691": "aspirus-hospital",
+    "id:83692": "aspirus-hospital",
+    "id:83693": "aspirus-hospital",
+    "id:152406": "adrc",
+    "id:83741": "adrc",
+    "id:83714": "fireside",
+    "id:83821": "walmart",
+    "id:83733": "walgreens",
+    "id:154275": "walgreens",
+    "id:83812": "target",
+    "id:83838": "aldi",
+    "id:152403": "marshfield-clinic",
+    "id:186671": "maria-union"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 88,
+      "y": 240,
+      "color": "#569C07",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 520,
+      "y": 652,
+      "color": "#0D76AE",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 560,
+      "y": 872,
+      "color": "#D62728",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 660,
+      "y": 510,
+      "color": "#FBF323",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 700,
+      "y": 248,
+      "color": "#FF7F0E",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1120,
+      "minY": 50,
+      "maxY": 890
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -89.595,
+    "refLonEast": -89.499,
+    "refXWest": 120,
+    "refXEast": 1040,
+    "refLatNorth": 44.5428,
+    "refLatSouth": 44.4915,
+    "refYNorth": 100,
+    "refYSouth": 840
+  },
+  "stationIndex": [
+    {
+      "id": "adrc",
+      "schematicId": "adrc",
+      "name": "ADRC",
+      "lat": 44.518919894,
+      "lon": -89.582434241,
+      "lines": ["3"],
+      "platformIds": ["152406", "83741"],
+      "departureRouteIds": ["5466"]
+    },
+    {
+      "id": "83838",
+      "schematicId": "aldi",
+      "name": "Aldi",
+      "lat": 44.524898273,
+      "lon": -89.506153968,
+      "lines": ["4"],
+      "platformIds": ["83838"],
+      "departureRouteIds": ["5496"]
+    },
+    {
+      "id": "aspirus-hospital",
+      "schematicId": "aspirus-hospital",
+      "name": "Aspirus Hospital",
+      "lat": 44.527069101,
+      "lon": -89.567969979,
+      "lines": ["2", "8"],
+      "platformIds": ["83691", "83692", "83693"],
+      "departureRouteIds": ["3018", "5465"]
+    },
+    {
+      "id": "83658",
+      "schematicId": "transfer-center",
+      "name": "Downtown Transfer Center",
+      "lat": 44.523815515,
+      "lon": -89.582352799,
+      "lines": ["1", "2", "3", "4", "8"],
+      "platformIds": ["83658"],
+      "departureRouteIds": ["3013", "3018", "5465", "5466", "5496", "7329"]
+    },
+    {
+      "id": "83800",
+      "schematicId": "festival-foods",
+      "name": "Festival Foods",
+      "lat": 44.536403431,
+      "lon": -89.57704969,
+      "lines": ["1"],
+      "platformIds": ["83800"],
+      "departureRouteIds": ["7329"]
+    },
+    {
+      "id": "83714",
+      "schematicId": "fireside",
+      "name": "Fireside Apartments",
+      "lat": 44.494113304,
+      "lon": -89.579787974,
+      "lines": ["3"],
+      "platformIds": ["83714"],
+      "departureRouteIds": ["5466"]
+    },
+    {
+      "id": "83884",
+      "schematicId": "hi-rise",
+      "name": "Hi Rise Apartments",
+      "lat": 44.525333387,
+      "lon": -89.579791143,
+      "lines": ["1"],
+      "platformIds": ["83884"],
+      "departureRouteIds": ["7329"]
+    },
+    {
+      "id": "186626",
+      "schematicId": "johns-west",
+      "name": "John's & West",
+      "lat": 44.539444687,
+      "lon": -89.588147347,
+      "lines": ["1"],
+      "platformIds": ["186626"],
+      "departureRouteIds": ["7329"]
+    },
+    {
+      "id": "186671",
+      "schematicId": "maria-union",
+      "name": "Maria & Union",
+      "lat": 44.534012904,
+      "lon": -89.579336782,
+      "lines": ["8"],
+      "platformIds": ["186671"],
+      "departureRouteIds": ["5465"]
+    },
+    {
+      "id": "152403",
+      "schematicId": "marshfield-clinic",
+      "name": "Marshfield Clinic",
+      "lat": 44.542822474,
+      "lon": -89.54362484,
+      "lines": ["8"],
+      "platformIds": ["152403"],
+      "departureRouteIds": ["5465"]
+    },
+    {
+      "id": "83683",
+      "schematicId": "metro-market",
+      "name": "Metro Market",
+      "lat": 44.520622985,
+      "lon": -89.555386506,
+      "lines": ["2"],
+      "platformIds": ["83683"],
+      "departureRouteIds": ["3018"]
+    },
+    {
+      "id": "83666",
+      "schematicId": "church-rice",
+      "name": "Rice & Church",
+      "lat": 44.508206218,
+      "lon": -89.568895413,
+      "lines": ["2"],
+      "platformIds": ["83666"],
+      "departureRouteIds": ["3018"]
+    },
+    {
+      "id": "83889",
+      "schematicId": "spash",
+      "name": "SPASH",
+      "lat": 44.541025265,
+      "lon": -89.581556294,
+      "lines": ["1"],
+      "platformIds": ["83889"],
+      "departureRouteIds": ["3013", "7329"]
+    },
+    {
+      "id": "83812",
+      "schematicId": "target",
+      "name": "Target",
+      "lat": 44.524446637,
+      "lon": -89.522630073,
+      "lines": ["4"],
+      "platformIds": ["83812"],
+      "departureRouteIds": ["5496"]
+    },
+    {
+      "id": "walgreens",
+      "schematicId": "walgreens",
+      "name": "Walgreens",
+      "lat": 44.501387595,
+      "lon": -89.565198366,
+      "lines": ["3"],
+      "platformIds": ["154275", "83733"],
+      "departureRouteIds": ["5466"]
+    },
+    {
+      "id": "83821",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 44.491986662,
+      "lon": -89.510528138,
+      "lines": ["3", "4"],
+      "platformIds": ["83821"],
+      "departureRouteIds": ["5466", "5496"]
+    }
+  ]
+}

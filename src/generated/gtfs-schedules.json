@@ -58,66 +58,6 @@
         ]
       }
     },
-    "bloomington-transit": {
-      "sourceHash": "aa97d3ec44e249bed4453d5bfe42d3f877e634f119890eeee2e8936ed3a458e3",
-      "serviceDates": {
-        "from": "20260823",
-        "to": "20271222"
-      },
-      "packs": [
-        {
-          "hash": "af7ea59a0bcf9d85f85967fa5b22563b2413cb40667b1e4b7399ed0016f48c99",
-          "bytes": 87748
-        }
-      ],
-      "routes": {
-        "1": [
-          0
-        ],
-        "5": [
-          0
-        ],
-        "7": [
-          0
-        ],
-        "11": [
-          0
-        ],
-        "12": [
-          0
-        ],
-        "14": [
-          0
-        ],
-        "122928": [
-          0
-        ],
-        "2S": [
-          0
-        ],
-        "2W": [
-          0
-        ],
-        "3E": [
-          0
-        ],
-        "4S": [
-          0
-        ],
-        "4W": [
-          0
-        ],
-        "6-1": [
-          0
-        ],
-        "9-1": [
-          0
-        ],
-        "9L": [
-          0
-        ]
-      }
-    },
     "cape-girardeau-transit": {
       "sourceHash": "671392fcb71570db06dee28b2e16aaecbf0f02a64a2109a3148a0f55bb623511",
       "serviceDates": {
