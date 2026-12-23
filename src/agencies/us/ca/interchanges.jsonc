@@ -2772,6 +2772,31 @@
     ]
   },
   {
+    "id": "merced-the-bus-stanislaus-regional-transit-turlocktranspo",
+    "endpoints": [
+      {
+        "agencyId": "merced-the-bus",
+        "stationName": "Turlock Transpo",
+        "stationId": "turlock-transpo"
+      },
+      {
+        "agencyId": "stanislaus-regional-transit",
+        "stationName": "Turlock Transit Center",
+        "stationId": "turlock"
+      }
+    ],
+    "badgeOffsets": {
+      "merced-the-bus": {
+        "dx": -57.35,
+        "dy": 0
+      },
+      "stanislaus-regional-transit": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
     "id": "montebello-bus-lines-norwalk-transit-system-ca-adelfasantagertrudes",
     "endpoints": [
       {
