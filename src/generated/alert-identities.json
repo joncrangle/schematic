@@ -398,6 +398,29 @@
         "bytes": 4737
       }
     },
+    "cats": {
+      "sourceHash": "2e22e60286744c2e194e7f8e93b1b17bd23c5f9e25a75e348d4324f930522384",
+      "generation": "6c987bba8c097e139335bb72ceafc2a7443426d1f9579366bd86485ab70615b5",
+      "trips": {
+        "0": {
+          "hash": "b8ff2db0bae45b42d40893a2b07c0d1d68fd146c0fbb6cdc860d15c40efb3c1b",
+          "bytes": 41222
+        },
+        "1": {
+          "hash": "3023c62645435c9f7beab1472d494ac96f33e68a50b6c0f9f6a9e0f0fd3d0a6b",
+          "bytes": 40963
+        },
+        "2": {
+          "hash": "fb86ad649a8221b8d7c60147ead3243f00b20f8c7c4e71103f79f72ee750e2f5",
+          "bytes": 41401
+        },
+        "3": {
+          "hash": "949ce60a6246b2c7c7fafd20740b045287e395cbf69788e4bcb7e4d581ea922c",
+          "bytes": 41144
+        }
+      },
+      "tripBuckets": 4
+    },
     "champaign-urbana-mtd": {
       "sourceHash": "d94f0f6df51f4179ce946c8efb47dea69206b3d711192633e5f13b058f6261ee",
       "generation": "179dfa353eaa42a9f181f8efce22c0a0044717733ad7e116182bae37d7279cf5",
