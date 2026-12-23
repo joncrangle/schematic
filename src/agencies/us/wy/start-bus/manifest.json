@@ -1,0 +1,177 @@
+{
+  "id": "start-bus",
+  "name": "START Bus",
+  "shortName": "START",
+  "serviceArea": "Jackson Hole, Teton Valley and Star Valley",
+  "brandColor": "#00688F",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wy"
+  },
+  "bounds": [
+    {
+      "minLat": 43.0295,
+      "maxLat": 43.4807,
+      "minLon": -111.0182,
+      "maxLon": -110.729
+    },
+    {
+      "minLat": 43.4573,
+      "maxLat": 43.4828,
+      "minLon": -110.814,
+      "maxLon": -110.7542
+    },
+    {
+      "minLat": 43.4692,
+      "maxLat": 43.7233,
+      "minLon": -111.1141,
+      "maxLon": -110.7497
+    },
+    {
+      "minLat": 43.4692,
+      "maxLat": 43.5884,
+      "minLon": -110.8493,
+      "maxLon": -110.749
+    },
+    {
+      "minLat": 43.4692,
+      "maxLat": 43.5884,
+      "minLon": -110.8494,
+      "maxLon": -110.7643
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Miller Park",
+      "lat": 43.4799,
+      "lon": -110.7657
+    },
+    {
+      "name": "Teton Village",
+      "lat": 43.5874,
+      "lon": -110.8274
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "START Bus (Town of Jackson), via its public GTFS and GTFS-RT feeds",
+    "url": "https://jacksonwy.gov/698/START-Bus",
+    "license": "Published without a key or terms gate. No explicit open-data licence or reuse terms were found. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["TOS", "TVL", "TVX", "SVC", "TVC"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "START Bus GTFS",
+        "url": "https://gtfs.start.cadavl.com/START/GTFS/GTFS_START.zip",
+        "cacheFileName": "start-bus-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00688F",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gtfsrt.start.cadavl.com/ProfilGtfsRt2_0RSProducer-START/VehiclePosition.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gtfsrt.start.cadavl.com/ProfilGtfsRt2_0RSProducer-START/TripUpdate.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gtfsrt.start.cadavl.com/ProfilGtfsRt2_0RSProducer-START/Alert.pb",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "placeholderHeaders": ["Message"],
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://jacksonwy.gov/AlertCenter.aspx",
+      "noticeBlocks": {
+        "block": ".alert"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["TOS", "TVL", "TVX", "SVC", "TVC"],
+    "rules": [
+      {
+        "priority": 260,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "wholeServiceStopTimezone": "America/Denver"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 150,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 120,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "^(?![\\s\\S]*\\btrips?\\b)[\\s\\S]*\\b(suspend(s|ed|ing)?|suspensions?|cancell?ed|no (bus |commuter )?service)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
