@@ -3997,6 +3997,31 @@
     ]
   },
   {
+    "id": "presidio-go-soltrans-embarcaderobart",
+    "endpoints": [
+      {
+        "agencyId": "presidio-go",
+        "stationName": "Embarcadero BART",
+        "stationId": "embarcadero"
+      },
+      {
+        "agencyId": "soltrans",
+        "stationName": "SF Ferry Building",
+        "stationId": "sf-ferry-building"
+      }
+    ],
+    "badgeOffsets": {
+      "soltrans": {
+        "dx": -80.45,
+        "dy": 0
+      },
+      "presidio-go": {
+        "dx": 68.9,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "redding-area-bus-authority-tehama-trax-andersonwalmart",
     "endpoints": [
       {
