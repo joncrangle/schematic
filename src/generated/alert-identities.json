@@ -628,6 +628,17 @@
       },
       "tripBuckets": 1
     },
+    "dart-des-moines": {
+      "sourceHash": "9e7749eb6f87bb1ffeaab08dabb1065e6ee29c5ee8dfe2bd6e9793b065d91afb",
+      "generation": "b7ebe747e3c7240eae879b840415c17cc0fe98e09067300b415d883add6253b0",
+      "trips": {
+        "0": {
+          "hash": "84e816c59a9e383683a26764dbe58c4c010b24aee5d54dc85d2fee4bc44fb360",
+          "bytes": 19881
+        }
+      },
+      "tripBuckets": 1
+    },
     "dash-alexandria": {
       "sourceHash": "18f21cd7b78cfd916b86ff7bed9fb098b09faf4a3b1e73ef2b7f16c5a9ee2032",
       "generation": "bac8c86397fe1b6c4d7ea3ab74a8ff4930132a57f3b7cdd992dc91799d89108c",
