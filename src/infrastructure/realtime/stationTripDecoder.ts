@@ -4,6 +4,7 @@ import {
   placeholderOrigin,
   placeholderOriginPrediction,
   isScheduleOnlyTrip,
+  staticTripField,
   type PredictionIdentityOptions,
 } from "./scheduledPredictions";
 import { completeTripPattern } from "./completeTripPattern";
@@ -206,6 +207,7 @@ function decodeTripUpdate(
       continue;
     arrivals.push({
       tripId: normalizedTripId,
+      ...staticTripField(normalizedTripId, options),
       routeId: normalizedRouteId,
       directionId: resolvedDirectionId,
       stopSequence: stop.stopSequence || (complete ? index + 1 : 0),

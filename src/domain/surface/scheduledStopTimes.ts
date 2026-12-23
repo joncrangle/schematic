@@ -26,6 +26,20 @@ export interface ScheduledCall {
   /** False for a trip's last call and for drop-off-only calls. */
   readonly boardable: boolean;
 }
+/** One published trip on one service day, for feeds whose trip IDs the static feed lacks. */
+export interface ScheduledTrip {
+  readonly tripId: string;
+  readonly routeId: string;
+  /** Epoch ms that the calls' seconds count from. */
+  readonly startsAt: number;
+  /** Shared between trips that keep the same times, so identity marks an equal pattern. */
+  readonly calls: readonly {
+    readonly sequence: number;
+    readonly stopId: string;
+    readonly arrival: number | null;
+    readonly departure: number | null;
+  }[];
+}
 export interface ScheduledStopLookup {
   (
     requests: readonly ScheduledStopRequest[],
@@ -35,6 +49,12 @@ export interface ScheduledStopLookup {
     routeIds: readonly string[],
     stopIds: ReadonlySet<string>,
   ) => Effect.Effect<readonly ScheduledCall[], unknown>;
+  /** The routes' trips running at some point between the two instants. */
+  readonly tripsBetween?: (
+    routeIds: readonly string[],
+    from: number,
+    to: number,
+  ) => Effect.Effect<readonly ScheduledTrip[], unknown>;
   /**
    * False once no published calendar reaches a call's service date. Without a start date, the
    * matched scheduled time places an after-midnight call on its trip's service day.

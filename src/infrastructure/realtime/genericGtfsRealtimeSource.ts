@@ -15,7 +15,7 @@ import { feedMatchesScope } from "./feedScope";
 import { prepareScheduledPredictions } from "./scheduledPredictions";
 import { selectSeededTrips } from "./seededTripScope";
 import type { TripRouteLookup } from "~/domain/surface/boarding";
-import { resolveTripRoutes } from "./gtfsTripDescriptor";
+import { resolveFeedTrips } from "./scheduledTripJoin";
 import * as Effect from "effect/Effect";
 import { decodeGtfsRealtimeFeed } from "./gtfsRealtimeDecoder";
 import { gtfsRealtimeBytes } from "./gtfsRealtimePascalJson";
@@ -315,13 +315,11 @@ export function createGenericGtfsRealtimeSource(
     accept: feed.accept,
     decode: (body: Uint8Array) =>
       Effect.flatMap(gtfsRealtimeBytes(feed, body), (bytes) =>
-        resolveTripRoutes(
-          bytes,
-          opts.getRoutesForTrips,
-          opts.restrictToSeededTrips ? "static" : feed.tripDirectionSource,
-          feed.idNamespace,
-        ).pipe(
-          Effect.bindTo("tripRoutes"),
+        resolveFeedTrips(bytes, feed, {
+          ...opts,
+          now,
+          routeIds: expandRouteFilter(options?.routeIds, opts.routeLineMap),
+        }).pipe(
           Effect.bind("trackedTripIds", () =>
             trackedTrips && dropsScheduleOnlyPredictions(feed)
               ? trackedTrips
@@ -332,7 +330,7 @@ export function createGenericGtfsRealtimeSource(
               ? vehicleSequences
               : Effect.succeed(undefined),
           ),
-          Effect.flatMap(({ tripRoutes, trackedTripIds, vehicleSequencesRead }) =>
+          Effect.flatMap(({ tripRoutes, staticTripIds, trackedTripIds, vehicleSequencesRead }) =>
             prepareScheduledPredictions(bytes, {
               ...feed,
               trackedTripIds,
@@ -341,6 +339,7 @@ export function createGenericGtfsRealtimeSource(
               stopLocations: opts.stopLocations,
               routeInterpretation: opts.routeInterpretation,
               tripRoutes,
+              staticTripIds,
               getScheduledStopTimes: opts.getScheduledStopTimes,
               getSourceAgencyScope: opts.getSourceAgencyScope,
               stopIds: options?.stopIds,

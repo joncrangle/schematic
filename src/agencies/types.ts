@@ -1446,6 +1446,11 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      */
     skippedOriginIsPlaceholder: Schema.optional(Schema.Literal(true)),
     /**
+     * For a feed whose trip IDs come from another export than the static feed: names each
+     * trip's static counterpart by route, stop order and time, and ignores ID matches. Opt-in.
+     */
+    tripJoin: Schema.optional(Schema.Literal("stops-and-time")),
+    /**
      * With `drop`, a trip outside the published schedule dates needs a tracked vehicle, a
      * stated delay or a feed-published offset. It hides unproven live trips too. Opt-in.
      */
@@ -2424,6 +2429,7 @@ export type Schematic = Schema.Schema.Type<typeof SchematicSchema>;
 export const GenericArrivalPredictionSchema = Schema.Struct({
   isTerminalCall: Schema.optional(Schema.Boolean),
   tripId: NonBlankStringSchema,
+  staticTripId: Schema.optional(Schema.NullOr(NonBlankStringSchema)),
   routeId: NonBlankStringSchema,
   directionId: FiniteNumberSchema,
   vehicleId: Schema.optional(NonBlankStringSchema),

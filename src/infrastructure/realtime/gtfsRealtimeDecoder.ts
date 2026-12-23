@@ -6,6 +6,7 @@ import {
   isScheduleOnlyTrip,
   canonicalFeedStopId,
   type PredictionIdentityOptions,
+  staticTripField,
 } from "./scheduledPredictions";
 import { completeTripPattern } from "./completeTripPattern";
 import { namespaceFeedId } from "../gtfs/feedIdentity";
@@ -397,6 +398,7 @@ function decodeTripUpdate(
     ) {
       outArrivals.push({
         tripId: normalizedTripId,
+        ...staticTripField(normalizedTripId, options),
         routeId: normalizedRouteId,
         directionId: resolvedDirectionId,
         vehicleId: normalizedVehicleId,
