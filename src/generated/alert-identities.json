@@ -4243,6 +4243,21 @@
       },
       "tripBuckets": 1
     },
+    "windham-region-transit": {
+      "sourceHash": "343f972b5e7188d415698a4c47ab835f5910fdaa407b5b1c8c588a80a09e29da",
+      "generation": "6d1d66ff018d44fe596f0959cf5a52caad007727a5674c6ec5e39d01b525d3e9",
+      "scope": {
+        "hash": "f4c0b09ba0bd8f8a70eb295f0c242a9d16bf6feaee01194219ac1d7bed6535fa",
+        "bytes": 3035
+      },
+      "trips": {
+        "0": {
+          "hash": "f221be4aa8e92f5ecc9655ad0bcf3640da10ffccb61ee52e09bca83f0705923d",
+          "bytes": 1561
+        }
+      },
+      "tripBuckets": 1
+    },
     "winston-salem-transit": {
       "sourceHash": "80dc7cb44a09e9d96256c2f767edbb4f43126980bab10a19e98ce2fffd1193b5",
       "generation": "26a20b57e6ebcfcbd78ab718d6727017e6dac4dbfdacdb3db9c7a051d9b64637",
