@@ -280,6 +280,27 @@
     ]
   },
   {
+    "id": "amtrak-capmetro-austin",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Austin",
+        "stationId": "austin"
+      },
+      {
+        "agencyId": "capmetro",
+        "stationName": "5Th/Baylor",
+        "feedStopIds": [
+          "1971",
+          "2106",
+          "2321",
+          "4082",
+          "4083"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-carta-flixbus-us-charlestonsc",
     "endpoints": [
       {
