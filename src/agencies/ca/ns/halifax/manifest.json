@@ -285,7 +285,7 @@
   ],
   "alertInterpretation": {
     "lineIds": ["1", "2", "3", "4", "5", "8", "29"],
-    "stopIdPattern": "\\((\\d+)\\) Stop Closure(?=\\n|$)",
+    "stopIdPattern": "\\((\\d+)\\)(?: Stop Closure(?=\\n|$)|(?= is closed for )|(?<=\\nAffected Stops:[^:]*)(?=\\n|$))",
     "rules": [
       {
         "priority": 200,
