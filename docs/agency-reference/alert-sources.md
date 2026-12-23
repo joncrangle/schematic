@@ -1064,7 +1064,8 @@ rows or a banner, from selectors the manifest declares:
 
 Prefer it to a new parser for one operator's markup. A selector is one `.class`, one
 `[attribute]`, or one `[attribute^="prefix"]` for markup whose classes are generated. Add
-` > tag`, as in `.Accordion > li`, to select that element's direct children instead.
+` > tag`, as in `.Accordion > li`, to select that element's direct children instead. More steps,
+as in `.description > ul > li`, go deeper.
 
 - **`block`** holds one whole notice. Every block becomes a notice, whatever its wording,
   so a slide about hiring shows as one too. Rate unrelated blocks as information.
