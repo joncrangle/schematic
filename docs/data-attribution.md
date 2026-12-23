@@ -264,6 +264,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | BC Transit Prince George | [BC Transit Prince George](<https://www.bctransit.com/prince-george/>) | BC Transit Open Data Terms of Use |
 | BC Transit Prince Rupert | [BC Transit Prince Rupert](<https://www.bctransit.com/prince-rupert/>) | BC Transit Open Data Terms of Use |
 | Pinellas Suncoast Transit Authority | [Pinellas Suncoast Transit Authority (PSTA)](<https://psta.net/>) | No explicit reuse terms were found for PSTA's static GTFS, rider predictions, or detour notices. |
+| Pueblo Transit | [Pueblo Transit, City of Pueblo](<https://www.pueblo.us/105/Transit>) | City of Pueblo GTFS and MyRide rider site. No explicit data licence was found; attribution is provided on a best-effort basis. |
 | Pullman Transit | [Data provided by Pullman Transit via GMV Syncromatics](<https://www.pullman-wa.gov/services/transit/index.php>) | Published for Pullman Transit by GMV Syncromatics without a key or terms gate. No explicit open-data licence or reuse terms were found. |
 | BC Transit Quesnel | [BC Transit Quesnel](<https://www.bctransit.com/quesnel/>) | BC Transit Open Data Terms of Use |
 | rabbittransit | [rabbittransit (Susquehanna Regional Transportation Authority)](<https://www.rabbittransit.org/>) | Route and schedule data: rabbittransit, via its public GTFS and GTFS-Realtime feeds. No explicit terms for reuse were found. |

@@ -6079,6 +6079,23 @@
     ]
   },
   {
+    "id": "flixbus-us-pueblo-transit-transitcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Pueblo Transit",
+        "feedStopIds": [
+          "bd9d6dbe-f924-4ec0-8b49-fc56d09d2f70"
+        ]
+      },
+      {
+        "agencyId": "pueblo-transit",
+        "stationName": "Transit Center",
+        "stationId": "transit-center"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-redding-area-bus-authority-canbytransfercenter",
     "endpoints": [
       {
