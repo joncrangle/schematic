@@ -111,6 +111,20 @@ function read(
   });
 }
 
+/** The host's route numbers wanted here, each with its static route id. */
+function hostRoutes(feed: Feed, wanted?: ReadonlySet<string>): ReadonlyMap<string, string> {
+  return new Map(
+    Object.keys(feed.routeNames)
+      .map((number) => [number, feed.routeIds?.[number] ?? number] as const)
+      .filter(([, routeId]) => !wanted?.size || wanted.has(routeId)),
+  );
+}
+
+/** The tag of a static stop's board. A feed that maps its stops has none for the others. */
+function tagOf(feed: Feed | BoardFeed, stopId: string): string | undefined {
+  return feed.kind === "connexionz" && feed.stopTags ? feed.stopTags[stopId] : stopId;
+}
+
 interface Estimate {
   readonly stopId: string;
   readonly routeId: string;
@@ -123,15 +137,19 @@ async function readBoard(
   feed: Feed | BoardFeed,
   options: VendorOptions,
   stopId: string,
-  serves: (routeId: string) => boolean,
+  routeOf: (number: string) => string | undefined,
 ): Promise<Estimate[]> {
-  const body = await read(feed, options, "PlatformET", new URLSearchParams({ Tag: stopId }));
+  const tag = tagOf(feed, stopId);
+  if (tag === undefined) return [];
+  const body = await read(feed, options, "PlatformET", new URLSearchParams({ Tag: tag }));
   const document = Schema.decodeUnknownSync(boardSchema)(body);
-  if (String(document.Tag) !== stopId) throw new Error("Connexionz board stop mismatch");
+  if (String(document.Tag) !== tag) throw new Error("Connexionz board stop mismatch");
   const created = createdAt(document.Created, feed.timeZone, (options.now ?? Date.now)());
   return document.Projects.filter((project) => project.Tag === feed.projectTag).flatMap((project) =>
-    project.Routes.filter((route) => serves(route.No)).flatMap((route) =>
-      route.Destinations.flatMap((destination) =>
+    project.Routes.flatMap((route) => {
+      const routeId = routeOf(route.No);
+      if (routeId === undefined) return [];
+      return route.Destinations.flatMap((destination) =>
         destination.Trips.flatMap(({ ET }) => {
           // A trip without an estimate is a timetable entry, not a live departure.
           if (ET === null) return [];
@@ -139,14 +157,14 @@ async function readBoard(
           return [
             {
               stopId,
-              routeId: route.No,
+              routeId,
               time: created + ET * 60_000,
               destination: destination.Name.trim(),
             },
           ];
         }),
-      ),
-    ),
+      );
+    }),
   );
 }
 
@@ -154,14 +172,14 @@ async function readBoards(
   feed: Feed | BoardFeed,
   options: VendorOptions,
   stopIds: readonly string[],
-  serves: (routeId: string) => boolean,
+  routeOf: (number: string) => string | undefined,
 ): Promise<{ estimates: Estimate[]; failed: number }> {
   const estimates: Estimate[] = [];
   let failed = 0,
     cause: unknown;
   for (let i = 0; i < stopIds.length; i += CONCURRENCY) {
     const results = await Promise.allSettled(
-      stopIds.slice(i, i + CONCURRENCY).map((stopId) => readBoard(feed, options, stopId, serves)),
+      stopIds.slice(i, i + CONCURRENCY).map((stopId) => readBoard(feed, options, stopId, routeOf)),
     );
     for (const result of results)
       if (result.status === "fulfilled") estimates.push(...result.value);
@@ -224,11 +242,8 @@ export async function fetchConnexionzArrivals(
   feed: Feed,
   options: ConnexionzOptions & RealtimeFetchOptions,
 ): Promise<{ arrivals: ArrivalPrediction[]; partial: boolean }> {
-  const routeIds = new Set(
-    Object.keys(feed.routeNames).filter(
-      (id) => !options.routeIds?.size || options.routeIds.has(id),
-    ),
-  );
+  const routes = hostRoutes(feed, options.routeIds);
+  const routeIds = new Set(routes.values());
   const requested = [
     ...new Set(
       options.stopIds ??
@@ -236,13 +251,17 @@ export async function fetchConnexionzArrivals(
           routeIds.has(routeId) ? [...ids] : [],
         ),
     ),
-  ].sort();
+  ]
+    .filter((stopId) => tagOf(feed, stopId) !== undefined)
+    .sort();
   if (!requested.length || !routeIds.size) return { arrivals: [], partial: false };
   const selected = requested.slice(
     0,
     Math.max(0, Math.min(MAX_REQUESTS_PER_READ, Math.floor(options.maxSubrequests ?? Infinity))),
   );
-  const { estimates, failed } = await readBoards(feed, options, selected, (id) => routeIds.has(id));
+  const { estimates, failed } = await readBoards(feed, options, selected, (number) =>
+    routes.get(number),
+  );
   const partial = failed > 0 || selected.length < requested.length;
   if (!estimates.length) return { arrivals: [], partial };
   // Without the published calls a loop's ending arrival would read as a departure.
@@ -283,11 +302,8 @@ export async function fetchConnexionzBoardCalls(
       Math.min(MAX_BOARDS_BESIDE_TRIP_UPDATES, Math.floor(options.maxSubrequests ?? Infinity)),
     ),
   );
-  const { estimates, failed } = await readBoards(
-    feed,
-    options,
-    selected,
-    (id) => !options.routeIds?.size || options.routeIds.has(id),
+  const { estimates, failed } = await readBoards(feed, options, selected, (id) =>
+    !options.routeIds?.size || options.routeIds.has(id) ? id : undefined,
   );
   // A stop past the cap keeps its trip updates, so only a failed board leaves the read short.
   const partial = failed > 0;
@@ -398,6 +414,7 @@ function addedCalls(
 async function fetchRouteVehicles(
   feed: Feed,
   options: ConnexionzOptions,
+  number: string,
   routeId: string,
   routes: readonly RouteTopology[],
 ): Promise<LiveVehiclePosition[]> {
@@ -407,8 +424,8 @@ async function fetchRouteVehicles(
     "RoutePosition",
     new URLSearchParams({
       ProjectTag: String(feed.projectTag),
-      No: routeId,
-      Name: feed.routeNames[routeId]!,
+      No: number,
+      Name: feed.routeNames[number]!,
     }),
   );
   const document = Schema.decodeUnknownSync(positionsSchema)(body);
@@ -422,7 +439,7 @@ async function fetchRouteVehicles(
     return {
       // No bus number is published; the running trip is the only stable identity.
       vehicleId: String(tag),
-      tripId: String(tag),
+      ...(feed.stopTags ? {} : { tripId: String(tag) }),
       routeId,
       directionId: inferVehicleDirectionFromTopology(
         routes,
@@ -446,9 +463,7 @@ export function createConnexionzRealtimeSource(
       Effect.tryPromise({
         try: async () => {
           const { feed } = options;
-          const routeIds = Object.keys(feed.routeNames).filter(
-            (id) => !filter?.routeIds?.size || filter.routeIds.has(id),
-          );
+          const routes = [...hostRoutes(feed, filter?.routeIds)];
           const budget = Math.max(
             0,
             Math.min(MAX_REQUESTS_PER_READ, Math.floor(filter?.maxSubrequests ?? Infinity)),
@@ -459,17 +474,19 @@ export function createConnexionzRealtimeSource(
               : new Set(topology.routes.flatMap((route) => route.stops.map(({ id }) => id)));
           const stops =
             stopIds ??
-            new Set(routeIds.flatMap((id) => [...(filter?.stopIdsByRoute?.get(id) ?? [])]));
+            new Set(routes.flatMap(([, id]) => [...(filter?.stopIdsByRoute?.get(id) ?? [])]));
           // Positions take what the boards leave, but never more than half from them.
           const boards = filter?.vehiclesOnly
             ? 0
-            : Math.min(stops.size, Math.max(budget - routeIds.length, Math.floor(budget / 2)));
-          const polled = routeIds.slice(0, budget - boards);
-          if (routeIds.length && !polled.length)
+            : Math.min(stops.size, Math.max(budget - routes.length, Math.floor(budget / 2)));
+          const polled = routes.slice(0, budget - boards);
+          if (routes.length && !polled.length)
             throw new Error("Connexionz vehicle budget exhausted");
           const [fixes, calls] = await Promise.all([
             Promise.allSettled(
-              polled.map((routeId) => fetchRouteVehicles(feed, options, routeId, topology.routes)),
+              polled.map(([number, routeId]) =>
+                fetchRouteVehicles(feed, options, number, routeId, topology.routes),
+              ),
             ),
             (filter?.vehiclesOnly
               ? Promise.resolve({ arrivals: [], partial: false })
@@ -497,7 +514,7 @@ export function createConnexionzRealtimeSource(
             arrivals: calls.ok ? calls.value.arrivals : [],
             partial:
               failedFixes.length > 0 ||
-              polled.length < routeIds.length ||
+              polled.length < routes.length ||
               !calls.ok ||
               calls.value.partial,
           };

@@ -186,6 +186,50 @@ describe("Connexionz platform departures", () => {
   );
 });
 
+describe("Connexionz host with its own numbering", () => {
+  const requests: string[] = [];
+  const read = (stops: readonly string[]) =>
+    Effect.runPromise(
+      createGenericGtfsRealtimeSource({
+        agencyId: "sample",
+        feeds: [
+          {
+            ...feed(),
+            routeNames: { ROCK: "rocket", TRIP: "tripper" },
+            routeIds: { ROCK: "LP", TRIP: "LP" },
+            stopTags: { mid: "452" },
+          },
+        ],
+        now: () => now,
+        getScheduledStopTimes: schedule(),
+        fetch: fetcher((url) => {
+          requests.push(url.searchParams.get("Tag") ?? url.searchParams.get("No")!);
+          return url.pathname.endsWith("/RoutePosition")
+            ? {
+                created: "12:18 PM",
+                trips:
+                  url.searchParams.get("Name") === "rocket"
+                    ? [{ tag: 713, pos: { x: -13734197, y: -5549272 } }]
+                    : [],
+              }
+            : board("452", [{ ET: 9 }], { route: "TRIP" });
+        }),
+      }).fetchRealtime(topology, { stopIds: new Set(stops), routeIds: new Set(["LP"]) }),
+    );
+
+  it("reads boards and positions under the host's ids and reports static ones", async () => {
+    const result = await read(["mid", "unlisted"]);
+    expect(requests.sort()).toEqual(["452", "ROCK", "TRIP"]);
+    expect(result.partial).toBe(false);
+    expect(result.arrivals).toEqual([
+      expect.objectContaining({ tripId: "noon", routeId: "LP", stopId: "mid" }),
+    ]);
+    // The host's trip tag could equal the id of some other static trip.
+    expect(result.vehicles).toEqual([expect.objectContaining({ vehicleId: "713", routeId: "LP" })]);
+    expect(result.vehicles[0]).not.toHaveProperty("tripId");
+  });
+});
+
 describe("Connexionz boards beside trip updates", () => {
   const listedCall = (tripId: string, time: string, stopSequence: number): ArrivalPrediction => ({
     tripId,

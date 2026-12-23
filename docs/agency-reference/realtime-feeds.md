@@ -859,8 +859,8 @@ Verify the join against a live capture before declaring it.
 
 Declare `kind: "connexionz"` for a Trapeze Connexionz host. `url` is its
 `api/transit` base, `projectTag` the operator's project on a host several
-operators share, and `routeNames` maps each static route ID to the route name
-the host publishes:
+operators share, and `routeNames` maps each route number (`No`) to the route
+name the host publishes:
 
 ```json
 {
@@ -876,7 +876,7 @@ the host publishes:
 Departures are read from `PlatformET?Tag=<stop_id>`, one request per stop. A read
 makes at most 14 requests, stop boards and route positions together, so a wider
 read is partial. Before declaring the feed, check
-that the tags are the static stop IDs and `No` the static route IDs. Estimates
+that the tags are the static stop IDs and `No` the static route IDs, or map them. Estimates
 are minutes after the document's local `Created` clock and name no trip. Each
 joins the nearest scheduled call of its route at that stop, which needs the
 published timetable, and an estimate matching a trip's last call is dropped so a
@@ -885,6 +885,20 @@ loop's ending arrival never reads as a departure.
 Vehicles come from `RoutePosition`, one request per route. A position's `tag` is
 the running trip's static `trip_id`, and no bus number is published. Documents
 older than five minutes are rejected.
+
+When the published GTFS comes from another vendor, the host's numbering differs.
+Map it with `routeIds`, the host's `No` to static route ID, and `stopTags`,
+static stop ID to platform tag. Several numbers may share one static route:
+
+```json
+"routeIds": { "101": "12495" },
+"stopTags": { "2506730": "495" }
+```
+
+Take each pair from the host's `MapData`, and confirm it by position and by a
+published stop code or name, never by the nearest platform alone. A stop left out
+of `stopTags` is never requested and shows its timetable only. With `stopTags`,
+a position's `tag` is the host's own trip number, so vehicles carry no trip ID.
 
 ### Connexionz boards beside GTFS-RT
 
