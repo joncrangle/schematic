@@ -109,9 +109,14 @@ const FRENCH_COMPASS: Readonly<Record<string, string>> = {
   ouest: "west",
 };
 
+const BARE_ROUTE_NOUN = /^(?:route|line)$/iu;
+
 /** Whether a loop's sign is only "Inbound", its own route, as in "Route_4", or a sign code. */
-export function isUninformativeLoopSign(headsign: string): boolean {
-  return /^(?:(?:in|out)bound|route[ _]\w{1,4}|\d+)$/iu.test(headsign.trim());
+export function isUninformativeLoopSign(headsign: string, routeId?: string): boolean {
+  return (
+    /^(?:(?:in|out)bound|route[ _]\w{1,4}|\d+)$/iu.test(headsign.trim()) ||
+    BARE_ROUTE_NOUN.test(withoutRoutePrefix(headsign, routeId))
+  );
 }
 
 /** The compass label of a static headsign that states only a direction, else "". */
@@ -144,5 +149,7 @@ export function scheduledHeadsignDestination(
   if (!text || /^\d+$/.test(text) || BARE_DIRECTION.test(text) || NOT_IN_SERVICE.test(text))
     return undefined;
   if (routeId && text.toLowerCase() === routeId.toLowerCase()) return undefined;
+  // What "Orange Route" leaves once the route's own name is taken off it.
+  if (BARE_ROUTE_NOUN.test(text)) return undefined;
   return destinationName(text);
 }
