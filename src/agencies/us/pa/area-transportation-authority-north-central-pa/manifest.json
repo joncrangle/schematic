@@ -1,0 +1,360 @@
+{
+  "id": "area-transportation-authority-north-central-pa",
+  "name": "Area Transportation Authority of North Central PA",
+  "shortName": "ATA",
+  "serviceArea": "North Central Pennsylvania",
+  "brandColor": "#253C8C",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "pa"
+  },
+  "bounds": [
+    {
+      "minLat": 40.997,
+      "maxLat": 41.038,
+      "minLon": -78.476,
+      "maxLon": -78.396
+    },
+    {
+      "minLat": 41.929,
+      "maxLat": 41.982,
+      "minLon": -78.674,
+      "maxLon": -78.608
+    },
+    {
+      "minLat": 41.103,
+      "maxLat": 41.148,
+      "minLon": -78.815,
+      "maxLon": -78.725
+    },
+    {
+      "minLat": 40.926,
+      "maxLat": 40.963,
+      "minLon": -79.002,
+      "maxLon": -78.959
+    },
+    {
+      "minLat": 41.389,
+      "maxLat": 41.459,
+      "minLon": -78.593,
+      "maxLon": -78.516
+    },
+    {
+      "minLat": 41.186,
+      "maxLat": 41.217,
+      "minLon": -79.397,
+      "maxLon": -79.373
+    },
+    {
+      "minLat": 41.402,
+      "maxLat": 41.43,
+      "minLon": -78.749,
+      "maxLon": -78.702
+    },
+    {
+      "minLat": 41.085,
+      "maxLat": 41.102,
+      "minLon": -78.895,
+      "maxLon": -78.878
+    },
+    {
+      "minLat": 41.507,
+      "maxLat": 41.515,
+      "minLon": -78.247,
+      "maxLon": -78.222
+    },
+    {
+      "minLat": 41.658,
+      "maxLat": 41.669,
+      "minLon": -78.814,
+      "maxLon": -78.801
+    },
+    {
+      "minLat": 41.793,
+      "maxLat": 41.813,
+      "minLon": -78.467,
+      "maxLon": -78.433
+    },
+    {
+      "minLat": 40.963,
+      "maxLat": 40.987,
+      "minLon": -78.534,
+      "maxLon": -78.517
+    },
+    {
+      "minLat": 41.265,
+      "maxLat": 41.278,
+      "minLon": -78.5,
+      "maxLon": -78.495
+    },
+    {
+      "minLat": 41.801,
+      "maxLat": 41.805,
+      "minLon": -78.7,
+      "maxLon": -78.695
+    },
+    {
+      "minLat": 41.415,
+      "maxLat": 41.419,
+      "minLon": -78.657,
+      "maxLon": -78.653
+    },
+    {
+      "minLat": 41.87,
+      "maxLat": 41.874,
+      "minLon": -78.66,
+      "maxLon": -78.656
+    },
+    {
+      "minLat": 41.705,
+      "maxLat": 41.709,
+      "minLon": -78.697,
+      "maxLon": -78.693
+    },
+    {
+      "minLat": 41.831,
+      "maxLat": 41.835,
+      "minLon": -78.589,
+      "maxLon": -78.585
+    },
+    {
+      "minLat": 41.048,
+      "maxLat": 41.052,
+      "minLon": -78.825,
+      "maxLon": -78.821
+    },
+    {
+      "minLat": 40.967,
+      "maxLat": 40.971,
+      "minLon": -78.872,
+      "maxLon": -78.868
+    },
+    {
+      "minLat": 41.247,
+      "maxLat": 41.251,
+      "minLon": -78.797,
+      "maxLon": -78.793
+    },
+    {
+      "minLat": 41.093,
+      "maxLat": 41.097,
+      "minLon": -78.841,
+      "maxLon": -78.837
+    },
+    {
+      "minLat": 41.052,
+      "maxLat": 41.056,
+      "minLon": -78.72,
+      "maxLon": -78.716
+    },
+    {
+      "minLat": 40.962,
+      "maxLat": 40.966,
+      "minLon": -78.612,
+      "maxLon": -78.608
+    }
+  ],
+  "focus": {
+    "lat": 41.12,
+    "lon": -78.75
+  },
+  "cityPresets": [
+    {
+      "name": "ATA Transit Center, St. Marys",
+      "lat": 41.4291,
+      "lon": -78.5575
+    },
+    {
+      "name": "St. Michaels Terrace Transit Center, DuBois",
+      "lat": 41.11976,
+      "lon": -78.76358
+    },
+    {
+      "name": "Clearfield County Courthouse",
+      "lat": 41.02217,
+      "lon": -78.43808
+    }
+  ],
+  "popularSurfaceRoutes": ["8100", "8400", "6100", "6110", "3100", "3110", "5110", "7102"],
+  "routeShortNames": {
+    "2100": "EMXP",
+    "2110": "FRST",
+    "3110": "BFDB",
+    "3112": "BFDW",
+    "3140": "BDSP",
+    "3500": "MCC",
+    "5110": "PUXS",
+    "5500": "RVBW",
+    "6110": "CLFR",
+    "6121": "MTMD",
+    "6131": "CLFW",
+    "6400": "VEXP"
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Area Transportation Authority of North Central Pennsylvania (ATA)",
+    "url": "https://www.rideata.com/",
+    "license": "Published by ATA through its Avail myStop service. No explicit terms for reuse of its GTFS or real-time feeds were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "ATA GTFS",
+        "url": "https://rideata.rideralerts.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "ata-north-central-pa-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#253C8C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://rideata.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://rideata.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://rideata.rideralerts.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["BFDR", "RWXP", "PWCL", "DUFB", "DUFR", "PXDB", "MTLP", "CLFB"],
+    "routeLineMap": {
+      "3100": "BFDR",
+      "1300": "RWXP",
+      "7102": "PWCL",
+      "8100": "DUFB",
+      "8400": "DUFR",
+      "5100": "PXDB",
+      "6120": "MTLP",
+      "6100": "CLFB"
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "route cancelled",
+            "route canceled",
+            "routes cancelled",
+            "routes canceled",
+            "service cancelled",
+            "service canceled",
+            "service is cancelled",
+            "service is canceled",
+            "not running",
+            "will not be running",
+            "not operating",
+            "will not run",
+            "will not operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["cancelled", "canceled", "cancellation", "delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 45,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["unable to access", "modified schedule", "closed", "closure"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
