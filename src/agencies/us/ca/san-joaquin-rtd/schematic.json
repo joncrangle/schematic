@@ -1,0 +1,797 @@
+{
+  "viewBoxWidth": 1100,
+  "viewBoxHeight": 1000,
+  "lines": [
+    {
+      "id": "40",
+      "name": "40 Metro Express Pacific",
+      "color": "#872434",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 440,
+          "y": 460
+        },
+        {
+          "x": 440,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "43",
+      "name": "43 Metro Express Hammer",
+      "color": "#6A4C93",
+      "points": [
+        {
+          "x": 200,
+          "y": 320
+        },
+        {
+          "x": 440,
+          "y": 320
+        },
+        {
+          "x": 520,
+          "y": 320
+        },
+        {
+          "x": 840,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "44",
+      "name": "44 Airport",
+      "color": "#2E86AB",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 700,
+          "y": 720
+        },
+        {
+          "x": 820,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "90",
+      "name": "90 Tracy",
+      "color": "#3A7D44",
+      "points": [
+        {
+          "x": 300,
+          "y": 940
+        },
+        {
+          "x": 300,
+          "y": 860
+        },
+        {
+          "x": 440,
+          "y": 720
+        },
+        {
+          "x": 440,
+          "y": 600
+        },
+        {
+          "x": 440,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "93",
+      "name": "93 Lodi",
+      "color": "#1B998B",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 520,
+          "y": 320
+        },
+        {
+          "x": 520,
+          "y": 220
+        },
+        {
+          "x": 520,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "510",
+      "name": "510 French Camp",
+      "color": "#EF4135",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 600,
+          "y": 760
+        },
+        {
+          "x": 600,
+          "y": 820
+        },
+        {
+          "x": 560,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "525",
+      "name": "525 Main",
+      "color": "#BA9DCA",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 760,
+          "y": 620
+        },
+        {
+          "x": 920,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "555",
+      "name": "555 MLK",
+      "color": "#629080",
+      "points": [
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 520,
+          "y": 700
+        },
+        {
+          "x": 520,
+          "y": 820
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown",
+      "name": "Downtown Transit Center",
+      "x": 600,
+      "y": 620,
+      "lines": ["40", "44", "93", "510", "525", "555"],
+      "label": {
+        "x": 614,
+        "y": 625,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mall-transfer",
+      "name": "Mall Transfer",
+      "x": 440,
+      "y": 460,
+      "lines": ["40", "90"],
+      "label": {
+        "x": 426,
+        "y": 465,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hammer-transfer",
+      "name": "Hammer Transfer Station",
+      "x": 440,
+      "y": 320,
+      "lines": ["40", "43"],
+      "label": {
+        "x": 426,
+        "y": 325,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mariners-hammer",
+      "name": "Mariners & Hammer",
+      "x": 200,
+      "y": 320,
+      "lines": ["43"],
+      "label": {
+        "x": 200,
+        "y": 304,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hammer-el-dorado",
+      "name": "Hammer & El Dorado",
+      "x": 520,
+      "y": 320,
+      "lines": ["43", "93"],
+      "label": {
+        "x": 534,
+        "y": 325,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hammer-holman",
+      "name": "Hammer & Holman",
+      "x": 840,
+      "y": 320,
+      "lines": ["43"],
+      "label": {
+        "x": 840,
+        "y": 304,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lodi",
+      "name": "Lodi Transit Station",
+      "x": 520,
+      "y": 100,
+      "lines": ["93"],
+      "label": {
+        "x": 534,
+        "y": 105,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "west-lane-morada",
+      "name": "West Lane & Morada",
+      "x": 520,
+      "y": 220,
+      "lines": ["93"],
+      "label": {
+        "x": 534,
+        "y": 225,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "el-dorado-alpine",
+      "name": "El Dorado & Alpine",
+      "x": 600,
+      "y": 500,
+      "lines": ["93"],
+      "label": {
+        "x": 614,
+        "y": 505,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tracy",
+      "name": "Tracy Transit Station",
+      "x": 300,
+      "y": 940,
+      "lines": ["90"],
+      "label": {
+        "x": 314,
+        "y": 945,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "county-hospital",
+      "name": "SJ County Hospital",
+      "x": 440,
+      "y": 720,
+      "lines": ["90"],
+      "label": {
+        "x": 426,
+        "y": 725,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "el-dorado-fremont",
+      "name": "El Dorado & Fremont",
+      "x": 440,
+      "y": 600,
+      "lines": ["90"],
+      "label": {
+        "x": 426,
+        "y": 605,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mathews-canilis",
+      "name": "Mathews & Canlis",
+      "x": 560,
+      "y": 860,
+      "lines": ["510"],
+      "label": {
+        "x": 574,
+        "y": 865,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "clayton-harvey",
+      "name": "Clayton & Harvey",
+      "x": 600,
+      "y": 760,
+      "lines": ["510"],
+      "label": {
+        "x": 586,
+        "y": 765,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "uts",
+      "name": "Union Transfer Station",
+      "x": 700,
+      "y": 720,
+      "lines": ["44"],
+      "label": {
+        "x": 714,
+        "y": 725,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "boeing",
+      "name": "99 Frontage & Boeing",
+      "x": 820,
+      "y": 840,
+      "lines": ["44"],
+      "label": {
+        "x": 834,
+        "y": 845,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "main-filbert",
+      "name": "Main & Filbert",
+      "x": 760,
+      "y": 620,
+      "lines": ["525"],
+      "label": {
+        "x": 760,
+        "y": 646,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "main-gertrude",
+      "name": "Main & Gertrude",
+      "x": 920,
+      "y": 620,
+      "lines": ["525"],
+      "label": {
+        "x": 920,
+        "y": 646,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mlk-el-dorado",
+      "name": "MLK & El Dorado",
+      "x": 520,
+      "y": 700,
+      "lines": ["555"],
+      "label": {
+        "x": 506,
+        "y": 705,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "carolyn-weston",
+      "name": "Carolyn Weston & Manthey",
+      "x": 520,
+      "y": 820,
+      "lines": ["555"],
+      "label": {
+        "x": 506,
+        "y": 825,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "40": ["downtown", "mall-transfer", "hammer-transfer"],
+    "43": ["mariners-hammer", "hammer-transfer", "hammer-el-dorado", "hammer-holman"],
+    "44": ["downtown", "uts", "boeing"],
+    "90": ["tracy", "county-hospital", "el-dorado-fremont", "mall-transfer"],
+    "93": ["downtown", "el-dorado-alpine", "hammer-el-dorado", "west-lane-morada", "lodi"],
+    "510": ["downtown", "clayton-harvey", "mathews-canilis"],
+    "525": ["downtown", "main-filbert", "main-gertrude"],
+    "555": ["downtown", "mlk-el-dorado", "carolyn-weston"]
+  },
+  "stationAliases": {
+    "id:7258": "downtown",
+    "id:7025": "downtown",
+    "id:7003": "downtown",
+    "id:3058": "downtown",
+    "id:7017": "downtown",
+    "id:7009": "mall-transfer",
+    "id:7068": "mall-transfer",
+    "id:7021": "mall-transfer",
+    "id:7165": "hammer-transfer",
+    "id:7162": "mariners-hammer",
+    "id:3978": "hammer-el-dorado",
+    "id:4003": "hammer-el-dorado",
+    "id:7083": "hammer-holman",
+    "id:3318": "hammer-holman",
+    "id:7205": "lodi",
+    "id:4209": "west-lane-morada",
+    "id:3563": "el-dorado-alpine",
+    "id:3600": "el-dorado-alpine",
+    "id:7850": "tracy",
+    "id:7014": "county-hospital",
+    "id:3835": "county-hospital",
+    "id:3555": "el-dorado-fremont",
+    "id:3259": "el-dorado-fremont",
+    "id:3605": "el-dorado-fremont",
+    "id:7023": "mathews-canilis",
+    "id:7034": "clayton-harvey",
+    "id:3077": "clayton-harvey",
+    "id:3128": "clayton-harvey",
+    "id:7026": "clayton-harvey",
+    "id:4284": "uts",
+    "id:4261": "boeing",
+    "id:3686": "main-filbert",
+    "id:7150": "main-filbert",
+    "id:7149": "main-filbert",
+    "id:7151": "main-gertrude",
+    "id:7148": "main-gertrude",
+    "id:4189": "mlk-el-dorado",
+    "id:3385": "mlk-el-dorado",
+    "id:3394": "mlk-el-dorado",
+    "id:3070": "carolyn-weston",
+    "id:7708": "carolyn-weston"
+  },
+  "badges": [
+    {
+      "line": "40",
+      "num": "40",
+      "x": 440,
+      "y": 270,
+      "color": "#872434",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "43",
+      "num": "43",
+      "x": 140,
+      "y": 320,
+      "color": "#6A4C93",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "44",
+      "num": "44",
+      "x": 860,
+      "y": 880,
+      "color": "#2E86AB",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "90",
+      "num": "90",
+      "x": 240,
+      "y": 940,
+      "color": "#3A7D44",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "93",
+      "num": "93",
+      "x": 520,
+      "y": 50,
+      "color": "#1B998B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "510",
+      "num": "510",
+      "x": 560,
+      "y": 920,
+      "color": "#EF4135",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "525",
+      "num": "525",
+      "x": 980,
+      "y": 620,
+      "color": "#BA9DCA",
+      "textColor": "#000000"
+    },
+    {
+      "line": "555",
+      "num": "555",
+      "x": 460,
+      "y": 860,
+      "color": "#629080",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1100,
+      "minY": 0,
+      "maxY": 1000
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -121.425,
+    "refLonEast": -121.226,
+    "refXWest": 200,
+    "refXEast": 920,
+    "refLatNorth": 38.133,
+    "refLatSouth": 37.734,
+    "refYNorth": 100,
+    "refYSouth": 940
+  },
+  "stationIndex": [
+    {
+      "id": "4261",
+      "schematicId": "boeing",
+      "name": "99 Frontage & Boeing",
+      "lat": 37.9104211,
+      "lon": -121.2255571,
+      "lines": ["44"],
+      "platformIds": ["4261"],
+      "departureRouteIds": ["385", "44"]
+    },
+    {
+      "id": "carolyn-weston",
+      "schematicId": "carolyn-weston",
+      "name": "Carolyn Weston & Manthey",
+      "lat": 37.912417,
+      "lon": -121.2939391,
+      "lines": ["555"],
+      "platformIds": ["3070", "7708"],
+      "departureRouteIds": ["555", "797", "90"]
+    },
+    {
+      "id": "clayton-harvey",
+      "schematicId": "clayton-harvey",
+      "name": "Clayton & Harvey",
+      "lat": 37.9109958,
+      "lon": -121.2772455,
+      "lines": ["510"],
+      "platformIds": ["3077", "3128", "7026", "7034"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "downtown",
+      "schematicId": "downtown",
+      "name": "Downtown Transit Center",
+      "lat": 37.9537506,
+      "lon": -121.2874241,
+      "lines": ["40", "44", "510", "525", "555", "93"],
+      "platformIds": ["3058", "7003", "7017", "7025", "7258"],
+      "departureRouteIds": [
+        "315",
+        "360",
+        "375",
+        "385",
+        "390",
+        "4",
+        "40",
+        "44",
+        "47",
+        "510",
+        "515",
+        "525",
+        "540",
+        "545",
+        "555",
+        "576",
+        "580",
+        "93"
+      ]
+    },
+    {
+      "id": "el-dorado-alpine",
+      "schematicId": "el-dorado-alpine",
+      "name": "El Dorado & Alpine",
+      "lat": 37.9805621,
+      "lon": -121.2994241,
+      "lines": ["93"],
+      "platformIds": ["3563", "3600"],
+      "departureRouteIds": ["793", "90", "91", "93"]
+    },
+    {
+      "id": "el-dorado-fremont",
+      "schematicId": "el-dorado-fremont",
+      "name": "El Dorado & Fremont",
+      "lat": 37.9559621,
+      "lon": -121.292163,
+      "lines": ["90"],
+      "platformIds": ["3259", "3555", "3605"],
+      "departureRouteIds": ["4", "545", "793", "90", "91", "93"]
+    },
+    {
+      "id": "hammer-el-dorado",
+      "schematicId": "hammer-el-dorado",
+      "name": "Hammer & El Dorado",
+      "lat": 38.0210713,
+      "lon": -121.315605,
+      "lines": ["43", "93"],
+      "platformIds": ["3978", "4003"],
+      "departureRouteIds": ["340", "43", "566", "793", "93"]
+    },
+    {
+      "id": "hammer-holman",
+      "schematicId": "hammer-holman",
+      "name": "Hammer & Holman",
+      "lat": 38.021001,
+      "lon": -121.2709428,
+      "lines": ["43"],
+      "platformIds": ["3318", "7083"],
+      "departureRouteIds": ["340", "345", "360", "375", "43", "571", "6"]
+    },
+    {
+      "id": "7165",
+      "schematicId": "hammer-transfer",
+      "name": "Hammer Transfer Station",
+      "lat": 38.0206428,
+      "lon": -121.323518,
+      "lines": ["40", "43"],
+      "platformIds": ["7165"],
+      "departureRouteIds": ["163", "2", "340", "40", "43", "540", "566", "793", "93"]
+    },
+    {
+      "id": "7205",
+      "schematicId": "lodi",
+      "name": "Lodi Transit Station",
+      "lat": 38.132793,
+      "lon": -121.2717548,
+      "lines": ["93"],
+      "platformIds": ["7205"],
+      "departureRouteIds": ["793", "93"]
+    },
+    {
+      "id": "main-filbert",
+      "schematicId": "main-filbert",
+      "name": "Main & Filbert",
+      "lat": 37.95503,
+      "lon": -121.2541666,
+      "lines": ["525"],
+      "platformIds": ["3686", "7149", "7150"],
+      "departureRouteIds": ["525"]
+    },
+    {
+      "id": "main-gertrude",
+      "schematicId": "main-gertrude",
+      "name": "Main & Gertrude",
+      "lat": 37.9543773,
+      "lon": -121.2329215,
+      "lines": ["525"],
+      "platformIds": ["7148", "7151"],
+      "departureRouteIds": ["380", "385", "390", "525"]
+    },
+    {
+      "id": "mall-transfer",
+      "schematicId": "mall-transfer",
+      "name": "Mall Transfer",
+      "lat": 37.99716,
+      "lon": -121.31483,
+      "lines": ["40", "90"],
+      "platformIds": ["7009", "7021", "7068"],
+      "departureRouteIds": ["345", "378", "40", "540", "545", "571", "578", "90", "91", "93"]
+    },
+    {
+      "id": "7162",
+      "schematicId": "mariners-hammer",
+      "name": "Mariners & Hammer",
+      "lat": 38.0206285,
+      "lon": -121.3613608,
+      "lines": ["43"],
+      "platformIds": ["7162"],
+      "departureRouteIds": ["43"]
+    },
+    {
+      "id": "7023",
+      "schematicId": "mathews-canilis",
+      "name": "Mathews & Canlis",
+      "lat": 37.8826391,
+      "lon": -121.2970611,
+      "lines": ["510"],
+      "platformIds": ["7023"],
+      "departureRouteIds": ["510"]
+    },
+    {
+      "id": "mlk-el-dorado",
+      "schematicId": "mlk-el-dorado",
+      "name": "MLK & El Dorado",
+      "lat": 37.939442,
+      "lon": -121.2837793,
+      "lines": ["555"],
+      "platformIds": ["3385", "3394", "4189"],
+      "departureRouteIds": ["315", "49", "555"]
+    },
+    {
+      "id": "county-hospital",
+      "schematicId": "county-hospital",
+      "name": "SJ County Hospital",
+      "lat": 37.8875006,
+      "lon": -121.2833973,
+      "lines": ["90"],
+      "platformIds": ["3835", "7014"],
+      "departureRouteIds": ["510", "797", "90"]
+    },
+    {
+      "id": "7850",
+      "schematicId": "tracy",
+      "name": "Tracy Transit Station",
+      "lat": 37.7340601,
+      "lon": -121.4253768,
+      "lines": ["90"],
+      "platformIds": ["7850"],
+      "departureRouteIds": ["150", "797", "90", "97"]
+    },
+    {
+      "id": "4284",
+      "schematicId": "uts",
+      "name": "Union Transfer Station",
+      "lat": 37.9394105,
+      "lon": -121.2721173,
+      "lines": ["44"],
+      "platformIds": ["4284"],
+      "departureRouteIds": ["44", "49"]
+    },
+    {
+      "id": "4209",
+      "schematicId": "west-lane-morada",
+      "name": "West Lane & Morada",
+      "lat": 38.0363401,
+      "lon": -121.2948238,
+      "lines": ["93"],
+      "platformIds": ["4209"],
+      "departureRouteIds": ["793", "93"]
+    }
+  ]
+}
