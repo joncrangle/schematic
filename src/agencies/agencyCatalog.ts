@@ -446,6 +446,8 @@ import waukeshaMetroManifestRaw from "./us/wi/waukesha-metro/manifest.json";
 import waukeshaMetroSchematicRaw from "./us/wi/waukesha-metro/schematic.json";
 import valleyTransitAppletonManifestRaw from "./us/wi/valley-transit-appleton/manifest.json";
 import valleyTransitAppletonSchematicRaw from "./us/wi/valley-transit-appleton/schematic.json";
+import mantecaTransitManifestRaw from "./us/ca/manteca-transit/manifest.json";
+import mantecaTransitSchematicRaw from "./us/ca/manteca-transit/schematic.json";
 import mercedTheBusManifestRaw from "./us/ca/merced-the-bus/manifest.json";
 import mercedTheBusSchematicRaw from "./us/ca/merced-the-bus/schematic.json";
 import eauClaireTransitManifestRaw from "./us/wi/eau-claire-transit/manifest.json";
@@ -1038,6 +1040,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(kenoshaAreaTransitManifestRaw, kenoshaAreaTransitSchematicRaw),
   lazyDefinition(waukeshaMetroManifestRaw, waukeshaMetroSchematicRaw),
   lazyDefinition(valleyTransitAppletonManifestRaw, valleyTransitAppletonSchematicRaw),
+  lazyDefinition(mantecaTransitManifestRaw, mantecaTransitSchematicRaw),
   lazyDefinition(mercedTheBusManifestRaw, mercedTheBusSchematicRaw),
   lazyDefinition(eauClaireTransitManifestRaw, eauClaireTransitSchematicRaw),
   lazyDefinition(fresnoAreaExpressManifestRaw, fresnoAreaExpressSchematicRaw),
