@@ -163,6 +163,43 @@
     "lineIds": ["41", "42", "45", "55", "75", "77", "87"],
     "rules": [
       {
+        "priority": 20,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "dated-alert-paragraphs",
+          "plainImpact": "harmless"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 20,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "dated-alert-paragraphs",
+          "plainImpact": "delay"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 20,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "dated-alert-paragraphs",
+          "plainImpact": "detour"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
         "priority": 200,
         "raisesOnly": true,
         "match": {

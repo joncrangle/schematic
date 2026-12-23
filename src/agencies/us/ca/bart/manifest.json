@@ -102,6 +102,43 @@
     },
     "rules": [
       {
+        "priority": 510,
+        "match": {
+          "sourceField": "advisoryBoard",
+          "sourceValue": true,
+          "plainImpact": "harmless"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 510,
+        "match": {
+          "sourceField": "advisoryBoard",
+          "sourceValue": true,
+          "plainImpact": "delay"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 510,
+        "match": {
+          "sourceField": "advisoryBoard",
+          "sourceValue": true,
+          "plainImpact": "detour"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
         "priority": 500,
         "match": {
           "sourceField": "advisoryBoard",

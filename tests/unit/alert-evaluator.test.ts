@@ -3911,6 +3911,39 @@ describe("notification recovery regressions", () => {
     });
   });
 
+  it.each(["normal", "degraded"] as const)(
+    "sends no all-clear while a pushed notice is listed as %s",
+    async (severity) => {
+      const { sent, layer } = evaluatorHarness();
+      // The same notice, rated lower by a changed rule rather than by its publisher.
+      const lowered: AgencyAlert = { ...lineASuspension, kind: "information", severity };
+      const read = (alerts: AgencyAlert[]): AgencySnapshot => ({ ...emptyLiveSnapshot, alerts });
+
+      const sentAfter = await Effect.runPromise(
+        Effect.gen(function* () {
+          const repo = yield* SubscriptionRepository;
+          const evaluator = yield* AlertEvaluatorService;
+          yield* repo.upsertSubscription(freshSubscription("rider"));
+          const counts: number[] = [];
+          for (const [tick, alerts] of [
+            [lineASuspension],
+            [lowered],
+            [lowered],
+            [lineASuspension],
+            [],
+          ].entries()) {
+            yield* evaluator.evaluateAndDispatch(read(alerts), now + tick * 60_000);
+            counts.push(sent.length);
+          }
+          return counts;
+        }).pipe(Effect.provide(layer)),
+      );
+
+      // It pushes again if it turns severe, and clears once it is gone.
+      expect(sentAfter).toEqual([1, 1, 1, 2, 3]);
+    },
+  );
+
   it("leaves other agencies' recovery to their own rules", async () => {
     const { layer } = evaluatorHarness();
     const lesser: AgencyAlert = {

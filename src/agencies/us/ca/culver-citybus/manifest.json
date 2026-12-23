@@ -139,6 +139,43 @@
     "lineIds": ["1", "2", "3", "4", "6", "7"],
     "rules": [
       {
+        "priority": 310,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "opencities-notices",
+          "plainImpact": "harmless"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 310,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "opencities-notices",
+          "plainImpact": "delay"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 310,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "opencities-notices",
+          "plainImpact": "detour"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
         "priority": 300,
         "match": {
           "sourceField": "category",
