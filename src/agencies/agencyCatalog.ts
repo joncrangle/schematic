@@ -977,6 +977,8 @@ import butlerTransitAuthorityManifestRaw from "./us/pa/butler-transit-authority/
 import butlerTransitAuthoritySchematicRaw from "./us/pa/butler-transit-authority/schematic.json";
 import oleanAreaTransitSystemManifestRaw from "./us/ny/olean-area-transit-system/manifest.json";
 import oleanAreaTransitSystemSchematicRaw from "./us/ny/olean-area-transit-system/schematic.json";
+import detroitDdotManifestRaw from "./us/mi/detroit-ddot/manifest.json";
+import detroitDdotSchematicRaw from "./us/mi/detroit-ddot/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1499,4 +1501,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(grandValleyTransitManifestRaw, grandValleyTransitSchematicRaw),
   lazyDefinition(butlerTransitAuthorityManifestRaw, butlerTransitAuthoritySchematicRaw),
   lazyDefinition(oleanAreaTransitSystemManifestRaw, oleanAreaTransitSystemSchematicRaw),
+  lazyDefinition(detroitDdotManifestRaw, detroitDdotSchematicRaw),
 ];
