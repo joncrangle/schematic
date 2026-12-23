@@ -75,6 +75,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
         feed.kind !== "transloc" &&
         feed.kind !== "bustime" &&
         feed.kind !== "connexionz" &&
+        feed.kind !== "connexionz_boards" &&
         feed.kind !== "tripspark" &&
         feed.kind !== "zenbus" &&
         feed.kind !== "tsimobile" &&
@@ -128,6 +129,13 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
     )
   ) {
     throw new Error(`Agency "${manifest.id}": passio_boards replaces trip prediction feeds`);
+  }
+
+  if (
+    realtimeFeeds.some((feed) => feed.kind === "connexionz_boards") &&
+    !realtimeFeeds.some((feed) => feed.kind === "trip_updates")
+  ) {
+    throw new Error(`Agency "${manifest.id}": connexionz_boards only adds to trip_updates`);
   }
 
   // A shared feed may only contribute trips proven to belong to the seeded routes.
@@ -229,6 +237,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
               restrictToSeededTrips,
               feedSharedWithOtherAgencies: staticTopology.sourceAgencyIds !== undefined,
               getRoutesForTrips: ctx.getRoutesForTrips,
+              getTripTerminals: ctx.getTripTerminals,
               getTripsByBlockStart: ctx.getTripsByBlockStart,
               getScheduledStopTimes: ctx.getScheduledStopTimes,
               getSourceAgencyScope: ctx.getSourceAgencyScope,

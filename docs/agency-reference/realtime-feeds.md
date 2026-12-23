@@ -19,6 +19,7 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 | `transloc`             | Ride Systems JSON tracking; see [TransLoc](#transloc-ride-systems)                                                     |
 | `bustime`              | Clever Devices XML or JSON tracking; see [BusTime](#clever-devices-bustime)                                            |
 | `connexionz`           | Trapeze Connexionz stop countdowns and route positions; see [Connexionz](#connexionz)                                  |
+| `connexionz_boards`    | Connexionz stop countdowns beside GTFS-RT; see [boards beside GTFS-RT](#connexionz-boards-beside-gtfs-rt)              |
 | `swiftly`              | Swiftly JSON city tracking; see [Swiftly](#swiftly)                                                                    |
 | `tsimobile`            | Network-wide JSON train tracking; see [TSI mobile](#tsi-mobile)                                                        |
 | `train_map`            | Encrypted network-wide train map; see [train map](#train-map)                                                          |
@@ -805,6 +806,48 @@ loop's ending arrival never reads as a departure.
 Vehicles come from `RoutePosition`, one request per route. A position's `tag` is
 the running trip's static `trip_id`, and no bus number is published. Documents
 older than five minutes are rejected.
+
+### Connexionz boards beside GTFS-RT
+
+A Connexionz `gtfsrealtime.aspx/tripupdate` feed lists only the call a bus has
+just made, its next call, and the first call of each trip it is assigned within
+the hour. On 2026-12-23 all 16 hosts checked listed one or two calls per trip, so
+a stop further along showed nothing until the bus was almost there. Declare
+`connexionz_boards` beside `vehicle_positions` and `trip_updates` to fill in the
+rest. It takes the same `url`, `projectTag` and `timeZone` as `connexionz`, and
+the seed publishes the timetable it reads:
+
+```json
+{
+  "kind": "connexionz_boards",
+  "format": "json",
+  "url": "https://operator.example/rtt/public/api/transit",
+  "projectTag": 1,
+  "timeZone": "America/Denver",
+  "pollIntervalSeconds": 30
+}
+```
+
+Use both sources, never the boards alone. A board times the bus's arrival, so at
+the stop where a trip starts it runs early by the layover, and it drops a bus
+already waiting there. Core therefore:
+
+- keeps every call the trip feed lists, and drops the board row for the same bus;
+- shows a trip's first call from the boards only before its scheduled start, at
+  that start or later if the bus is running late;
+- otherwise adds each board row, matched to a trip by route, sign and time. The
+  board's destination is the static `trip_headsign`.
+
+At a mid-route stop where buses wait for the timetable, a board row shows when the
+bus pulls in, not when it leaves. On 2026-12-23 a Golden Empire bus shown for
+08:17 at Downtown Transit Center arrived at 08:16 and waited toward its 08:30
+departure. Trip updates then list it as due while it waits. Core leaves the time
+alone: moving it to the timetable would show a bus running early too late.
+
+Vehicles and alerts still come from GTFS-RT. A card costs one request per stop
+it covers, shared for one poll interval, and a wider read asks for at most 12
+stops. Stops past that keep their trip updates. A failed board marks the read
+partial. An operator whose every stop starts or ends a trip gains nothing here.
 
 ## Countdown boards and signed queries
 

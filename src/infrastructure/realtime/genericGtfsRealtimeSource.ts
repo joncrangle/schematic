@@ -6,7 +6,10 @@ import { createHubupRealtimeSource } from "./hubup/hubupSource";
 import { createZenbusRealtimeSource } from "./zenbus/zenbusSource";
 import { createTripSparkRealtimeSource } from "./tripspark/tripsparkSource";
 import { createBusTimeRealtimeSource } from "./bustime/bustimeSource";
-import { createConnexionzRealtimeSource } from "./connexionz/connexionzSource";
+import {
+  createConnexionzRealtimeSource,
+  fetchConnexionzBoardCalls,
+} from "./connexionz/connexionzSource";
 import { createMappedDeparturesSource } from "./mappedStationDepartures";
 import { createTranslocRealtimeSource } from "./transloc/translocSource";
 import { createFleetIntegrationsSource } from "./fleetIntegrations/fleetIntegrationsSource";
@@ -61,6 +64,7 @@ export interface GenericGtfsRealtimeSourceOptions {
   /** Other operators publish in the same feed, so a route-less vehicle's owner is unknown. */
   readonly feedSharedWithOtherAgencies?: boolean;
   readonly getRoutesForTrips?: TripRouteLookup;
+  readonly getTripTerminals?: import("~/domain/surface/boarding").TripTerminalLookup;
   readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
   readonly agencyId: string;
   readonly feeds: readonly RealtimeFeedConfig[];
@@ -245,6 +249,7 @@ export function createGenericGtfsRealtimeSource(
   const nextBusFeeds = findFeeds(opts.feeds, "nextbus");
   const tmixFeeds = findFeeds(opts.feeds, "tmix_anyride");
   const boardFeeds = findFeeds(opts.feeds, "passio_boards");
+  const connexionzBoards = findFeeds(opts.feeds, "connexionz_boards")[0];
 
   const networkStopIds: Effect.Effect<readonly string[]> =
     opts.getNetworkStopIds?.().pipe(Effect.orElseSucceed(() => [])) ?? Effect.succeed([]);
@@ -648,6 +653,21 @@ export function createGenericGtfsRealtimeSource(
           );
         }
 
+        const boardCallsExit =
+          connexionzBoards && options?.stopIds?.size && !options.vehiclesOnly
+            ? yield* Effect.exit(
+                Effect.tryPromise(() =>
+                  fetchConnexionzBoardCalls(connexionzBoards, {
+                    ...opts,
+                    ...options,
+                    listed: tripUpdates,
+                  }),
+                ),
+              )
+            : undefined;
+        const boardCalls = boardCallsExit?._tag === "Success" ? boardCallsExit.value : undefined;
+        const boardCallsIncomplete =
+          boardCallsExit?._tag === "Failure" || boardCalls?.partial === true;
         // Echo filtering needs vehicles even when the caller asked only for arrivals.
         const vehicleReadFailed =
           vehicleError !== undefined &&
@@ -660,6 +680,7 @@ export function createGenericGtfsRealtimeSource(
           nextBusExit?._tag === "Failure" ||
           tmixExit?._tag === "Failure" ||
           boardIncomplete ||
+          boardCallsIncomplete ||
           tmixSnapshot?.partial === true
             ? { partial: true as const }
             : {}),
@@ -667,7 +688,7 @@ export function createGenericGtfsRealtimeSource(
             ...vehicle,
             routeId: normalizeRealtimeRouteId(vehicle.routeId, topology, opts),
           })),
-          arrivals: tripUpdates.map((arrival) => ({
+          arrivals: [...tripUpdates, ...(boardCalls?.arrivals ?? [])].map((arrival) => ({
             ...arrival,
             routeId: normalizeRealtimeRouteId(arrival.routeId, topology, opts),
           })),
@@ -680,7 +701,7 @@ export function createGenericGtfsRealtimeSource(
             nextBusFailed: nextBusExit?._tag === "Failure",
             tmixFailed: tmixExit?._tag === "Failure",
             tmixPartial: tmixSnapshot?.partial === true,
-            boardIncomplete,
+            boardIncomplete: boardIncomplete || boardCallsIncomplete,
           });
         }
         return snapshot;

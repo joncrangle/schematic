@@ -6,7 +6,7 @@ import { fetchHubupArrivals } from "./hubup/hubupSource";
 import { createZenbusStationsSource } from "./zenbus/zenbusSource";
 import { fetchTripSparkArrivals } from "./tripspark/tripsparkSource";
 import { fetchBusTimeArrivals } from "./bustime/bustimeSource";
-import { fetchConnexionzArrivals } from "./connexionz/connexionzSource";
+import { fetchConnexionzArrivals, fetchConnexionzBoardCalls } from "./connexionz/connexionzSource";
 import { fetchTranslocArrivals } from "./transloc/translocSource";
 import { fetchSwiftlyArrivals } from "./swiftly/swiftlySource";
 import { feedMatchesScope } from "./feedScope";
@@ -636,6 +636,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
   const tripspark = opts.feeds.find((feed) => feed.kind === "tripspark");
   const bustime = opts.feeds.find((feed) => feed.kind === "bustime");
   const connexionz = opts.feeds.find((feed) => feed.kind === "connexionz");
+  const connexionzBoards = opts.feeds.find((feed) => feed.kind === "connexionz_boards");
   const transloc = opts.feeds.find((feed) => feed.kind === "transloc");
   const swiftly = opts.feeds.find((feed) => feed.kind === "swiftly");
   const now = opts.now ?? (() => Date.now());
@@ -1195,6 +1196,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         !transloc &&
         !bustime &&
         !connexionz &&
+        !connexionzBoards &&
         !tripspark) ||
       station.platformIds.length === 0
     ) {
@@ -1225,6 +1227,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
             transloc ||
             bustime ||
             connexionz ||
+            connexionzBoards ||
             tripspark
           ) {
             const arrivalOptions = {
@@ -1263,11 +1266,19 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                           ? fetchBusTimeArrivals(bustime, arrivalOptions)
                           : connexionz
                             ? fetchConnexionzArrivals(connexionz, arrivalOptions)
-                            : transloc
-                              ? fetchTranslocArrivals(transloc, arrivalOptions)
-                              : swiv
-                                ? fetchSwivArrivals(swiv, arrivalOptions)
-                                : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
+                            : connexionzBoards
+                              ? fetchConnexionzBoardCalls(connexionzBoards, {
+                                  ...arrivalOptions,
+                                  stopIds: new Set(cardStopIds(station)),
+                                  listed: [
+                                    ...(await Effect.runPromise(getArrivals)).byStop.values(),
+                                  ].flat(),
+                                })
+                              : transloc
+                                ? fetchTranslocArrivals(transloc, arrivalOptions)
+                                : swiv
+                                  ? fetchSwivArrivals(swiv, arrivalOptions)
+                                  : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
             const byStop = new Map<string, ArrivalPrediction[]>();
             for (const arrival of result.arrivals) {
               const rows = byStop.get(arrival.stopId!) ?? [];

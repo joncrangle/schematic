@@ -115,8 +115,13 @@ export function fetchFeedStationDepartures(
           getRouteNames,
           staticRouteIdField: provider.staticTopology.routeIdField,
           ...tripLookups,
-          // Only echo filtering reads the timetable here; delay-only feeds are not joined.
-          ...(provider.realtime?.feeds.some(dropsScheduleOnlyPredictions)
+          // Only echo filtering and vendor boards read the timetable; delay-only feeds are not joined.
+          ...(provider.realtime?.feeds.some(
+            (feed) =>
+              feed.kind === "connexionz" ||
+              feed.kind === "connexionz_boards" ||
+              dropsScheduleOnlyPredictions(feed),
+          )
             ? { getScheduledStopTimes: dependencies.getScheduledStopTimes }
             : {}),
         });
