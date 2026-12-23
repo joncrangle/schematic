@@ -265,6 +265,7 @@ describe("toUpcomingClosures", () => {
       "Woodbine to Broadview",
     ],
     ["has no endpoints", {}, "Transit Network"],
+    ["names only trips on no known route", { scope: "trip" }, "Certain trips"],
   ] as const)("%s -> segment '%s'", (_label, overrides, expectedSegment) => {
     const [closure] = formatClosures([
       makeAgencyAlert({ lifecycle: "upcoming", title: "Track work", ...overrides }),

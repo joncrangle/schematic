@@ -410,6 +410,7 @@ export const en = {
   "Line {{id}}": "Line {{id}}",
   "Planned Work": "Planned Work",
   Systemwide: "Systemwide",
+  "Certain trips": "Certain trips",
   "Starts {{time}}": "Starts {{time}}",
   "Planned Service Adjustment": "Planned Service Adjustment",
   "{{from}} to {{to}}": "{{from}} to {{to}}",

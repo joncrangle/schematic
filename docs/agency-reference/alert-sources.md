@@ -206,6 +206,12 @@ severe and pushes to the alert's routes. The alert doesn't pair its trips with i
 routes, so Core assumes each other route holds only one trip and gives the rest to
 one route. A two-and-two split therefore lifts the cap for both routes.
 
+When no trip resolves to a route, the cap stays however many trips the notice lists,
+and its chip reads "Certain trips". It lifts only when a sentence of the notice says a
+route, a service or the network is lost without speaking of trips or departures. A
+notice capped this way still holds back all-clears, since its trips may run on the
+route a rider was told about.
+
 **Merging.** A description-less `NO_SERVICE` twin of a placeholder-titled text
 alert folds into it only when period and full scope match, and lends its effect.
 Similar text across a feed and a page isn't enough; those stay separate unless a
