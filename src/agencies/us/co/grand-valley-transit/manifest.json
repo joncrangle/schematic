@@ -1,0 +1,136 @@
+{
+  "id": "grand-valley-transit",
+  "name": "Grand Valley Transit",
+  "serviceArea": "Grand Junction",
+  "shortName": "GVT",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "co"
+  },
+  "bounds": [
+    {
+      "minLat": 39.0209,
+      "maxLat": 39.1744,
+      "minLon": -108.7484,
+      "maxLon": -108.3384
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Grand Valley Transit (Mesa County)",
+    "url": "https://www.mesacounty.us/gvt/routes-and-schedules",
+    "license": "Mesa County GTFS and GVT MyRide rider site. No explicit data licence was found; attribution is provided on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "feeds": [
+      {
+        "name": "GVT GTFS",
+        "url": "https://emap.mesacounty.us/datadownload/Google_Transit_Feed/google_transit.zip",
+        "cacheFileName": "grand-valley-transit-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "tripspark",
+        "format": "json",
+        "url": "https://gvt.mytransit.live",
+        "dateTimezone": "America/Denver",
+        "vehicleTimeZone": "UTC",
+        "pollIntervalSeconds": 60,
+        "sessionTokenArgument": 3
+      }
+    ]
+  },
+  "popularSurfaceRoutes": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+  "cityPresets": [
+    {
+      "name": "Downtown Transfer",
+      "lat": 39.063212,
+      "lon": -108.563595
+    },
+    {
+      "name": "West Transfer",
+      "lat": 39.092954,
+      "lon": -108.597854
+    },
+    {
+      "name": "Clifton Transfer",
+      "lat": 39.086015,
+      "lon": -108.459892
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+    "routeNames": {
+      "1": ["1", "01", "Route 1", "Airport"],
+      "2": ["2", "02", "Route 2", "Patterson"],
+      "3": ["3", "03", "Route 3", "Orchard Avenue"],
+      "4": ["4", "04", "Route 4", "Palisade"],
+      "5": ["5", "05", "Route 5", "Midtown-Downtown"],
+      "6": ["6", "06", "Route 6", "Orchard Mesa"],
+      "7": ["7", "07", "Route 7", "College Connector"],
+      "8": ["8", "08", "Route 8", "Fruita"],
+      "9": ["9", "09", "Route 9", "North Avenue"],
+      "10": ["10", "R10", "Route 10", "Clifton"],
+      "11": ["11", "R11", "Route 11", "North Avenue Corridor"],
+      "12": ["12", "R12", "Route 12", "Midtown-West"]
+    },
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Holiday closures: Christmas Day",
+        "url": "https://www.mesacounty.us/gvt/routes-and-schedules"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Holiday closures: New Year's Day",
+        "url": "https://www.mesacounty.us/gvt/routes-and-schedules"
+      }
+    ],
+    "routeLineMap": {
+      "01": "1",
+      "02": "2",
+      "03": "3",
+      "04": "4",
+      "05": "5",
+      "06": "6",
+      "07": "7",
+      "08": "8",
+      "09": "9"
+    },
+    "rules": [
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "tripspark-advisories",
+      "url": "https://gvt.mytransit.live",
+      "coverage": "partial",
+      "pollIntervalSeconds": 180,
+      "sessionTokenArgument": 3
+    }
+  ]
+}

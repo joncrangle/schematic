@@ -1,0 +1,955 @@
+{
+  "viewBoxWidth": 1800,
+  "viewBoxHeight": 960,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Airport",
+      "color": "#F28100",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 680,
+          "y": 680
+        },
+        {
+          "x": 680,
+          "y": 220
+        },
+        {
+          "x": 760,
+          "y": 140
+        },
+        {
+          "x": 940,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Patterson",
+      "color": "#005CE6",
+      "points": [
+        {
+          "x": 500,
+          "y": 400
+        },
+        {
+          "x": 500,
+          "y": 360
+        },
+        {
+          "x": 580,
+          "y": 280
+        },
+        {
+          "x": 1340,
+          "y": 280
+        },
+        {
+          "x": 1400,
+          "y": 340
+        },
+        {
+          "x": 1400,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Orchard Avenue",
+      "color": "#66CCC5",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 660,
+          "y": 660
+        },
+        {
+          "x": 660,
+          "y": 420
+        },
+        {
+          "x": 720,
+          "y": 360
+        },
+        {
+          "x": 1340,
+          "y": 360
+        },
+        {
+          "x": 1400,
+          "y": 420
+        },
+        {
+          "x": 1400,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Palisade",
+      "color": "#A800E6",
+      "points": [
+        {
+          "x": 1400,
+          "y": 500
+        },
+        {
+          "x": 1460,
+          "y": 500
+        },
+        {
+          "x": 1560,
+          "y": 400
+        },
+        {
+          "x": 1660,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Midtown-Downtown",
+      "color": "#FF3838",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 760,
+          "y": 500
+        },
+        {
+          "x": 1160,
+          "y": 500
+        },
+        {
+          "x": 1240,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Orchard Mesa",
+      "color": "#005CE6",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 760
+        },
+        {
+          "x": 760,
+          "y": 820
+        },
+        {
+          "x": 1100,
+          "y": 820
+        },
+        {
+          "x": 1160,
+          "y": 760
+        },
+        {
+          "x": 1160,
+          "y": 500
+        },
+        {
+          "x": 1240,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "College Connector",
+      "color": "#A800E6",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 640,
+          "y": 640
+        },
+        {
+          "x": 640,
+          "y": 380
+        },
+        {
+          "x": 580,
+          "y": 320
+        },
+        {
+          "x": 440,
+          "y": 320
+        },
+        {
+          "x": 440,
+          "y": 340
+        },
+        {
+          "x": 500,
+          "y": 400
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Fruita",
+      "color": "#FF3838",
+      "points": [
+        {
+          "x": 500,
+          "y": 400
+        },
+        {
+          "x": 420,
+          "y": 400
+        },
+        {
+          "x": 180,
+          "y": 160
+        },
+        {
+          "x": 100,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "North Avenue",
+      "color": "#996600",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 740,
+          "y": 700
+        },
+        {
+          "x": 840,
+          "y": 600
+        },
+        {
+          "x": 940,
+          "y": 600
+        },
+        {
+          "x": 1020,
+          "y": 520
+        },
+        {
+          "x": 1380,
+          "y": 520
+        },
+        {
+          "x": 1400,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Clifton",
+      "color": "#F28100",
+      "points": [
+        {
+          "x": 1400,
+          "y": 500
+        },
+        {
+          "x": 1400,
+          "y": 600
+        },
+        {
+          "x": 1320,
+          "y": 680
+        },
+        {
+          "x": 1280,
+          "y": 680
+        },
+        {
+          "x": 1160,
+          "y": 560
+        },
+        {
+          "x": 1160,
+          "y": 500
+        },
+        {
+          "x": 1240,
+          "y": 420
+        },
+        {
+          "x": 1320,
+          "y": 420
+        },
+        {
+          "x": 1400,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "North Avenue Corridor",
+      "color": "#4CE600",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 580,
+          "y": 700
+        },
+        {
+          "x": 500,
+          "y": 620
+        },
+        {
+          "x": 500,
+          "y": 400
+        },
+        {
+          "x": 440,
+          "y": 460
+        },
+        {
+          "x": 400,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Midtown-West",
+      "color": "#66CCC5",
+      "points": [
+        {
+          "x": 500,
+          "y": 400
+        },
+        {
+          "x": 560,
+          "y": 400
+        },
+        {
+          "x": 640,
+          "y": 480
+        },
+        {
+          "x": 1100,
+          "y": 480
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown",
+      "name": "Downtown Transfer",
+      "x": 700,
+      "y": 700,
+      "lines": ["1", "3", "5", "6", "7", "9", "11"],
+      "label": {
+        "x": 724,
+        "y": 734,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "clifton",
+      "name": "Clifton Transfer",
+      "x": 1400,
+      "y": 500,
+      "lines": ["2", "3", "4", "9", "10"],
+      "label": {
+        "x": 1422,
+        "y": 548,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "west",
+      "name": "West Transfer",
+      "x": 500,
+      "y": 400,
+      "lines": ["2", "7", "8", "11", "12"],
+      "label": {
+        "x": 476,
+        "y": 378,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "horizon-drive",
+      "name": "Horizon Drive",
+      "x": 860,
+      "y": 140,
+      "lines": ["1"],
+      "label": {
+        "x": 860,
+        "y": 110,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "st-marys",
+      "name": "St. Mary's Hospital",
+      "x": 860,
+      "y": 280,
+      "lines": ["2"],
+      "label": {
+        "x": 860,
+        "y": 256,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "coronado-plaza",
+      "name": "Coronado Plaza",
+      "x": 1260,
+      "y": 360,
+      "lines": ["3"],
+      "label": {
+        "x": 1260,
+        "y": 338,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "palisade-high",
+      "name": "Palisade High School",
+      "x": 1660,
+      "y": 400,
+      "lines": ["4"],
+      "label": {
+        "x": 1660,
+        "y": 368,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "stocker-stadium",
+      "name": "Stocker Stadium",
+      "x": 880,
+      "y": 500,
+      "lines": ["5", "12"],
+      "label": {
+        "x": 880,
+        "y": 458,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "north-ave-walmart",
+      "name": "North Ave Walmart",
+      "x": 1040,
+      "y": 500,
+      "lines": ["5", "9", "12"],
+      "label": {
+        "x": 1066,
+        "y": 588,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "career-center",
+      "name": "Career Center",
+      "x": 1160,
+      "y": 500,
+      "lines": ["5", "6", "9", "10"],
+      "label": {
+        "x": 1184,
+        "y": 558,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "community-services",
+      "name": "Community Services",
+      "x": 1240,
+      "y": 420,
+      "lines": ["5", "6", "10"],
+      "label": {
+        "x": 1220,
+        "y": 404,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "linden-point",
+      "name": "Linden Point",
+      "x": 900,
+      "y": 820,
+      "lines": ["6"],
+      "label": {
+        "x": 900,
+        "y": 856,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "goodwill",
+      "name": "Goodwill",
+      "x": 540,
+      "y": 320,
+      "lines": ["7"],
+      "label": {
+        "x": 566,
+        "y": 348,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fruita-high",
+      "name": "Fruita High School",
+      "x": 260,
+      "y": 240,
+      "lines": ["8"],
+      "label": {
+        "x": 284,
+        "y": 234,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fruita-city-market",
+      "name": "Fruita City Market",
+      "x": 100,
+      "y": 160,
+      "lines": ["8"],
+      "label": {
+        "x": 100,
+        "y": 128,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "d-half-road",
+      "name": "D ½ & 31 Road",
+      "x": 1300,
+      "y": 680,
+      "lines": ["10"],
+      "label": {
+        "x": 1300,
+        "y": 716,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rimrock-walmart",
+      "name": "Rimrock Walmart",
+      "x": 540,
+      "y": 660,
+      "lines": ["11"],
+      "label": {
+        "x": 516,
+        "y": 674,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mesa-mall",
+      "name": "Mesa Mall",
+      "x": 400,
+      "y": 500,
+      "lines": ["11"],
+      "label": {
+        "x": 400,
+        "y": 536,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "grand-avenue",
+      "name": "Grand Ave R-5",
+      "x": 900,
+      "y": 600,
+      "lines": ["9"],
+      "label": {
+        "x": 900,
+        "y": 636,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "1": ["downtown", "horizon-drive"],
+    "2": ["clifton", "st-marys", "west"],
+    "3": ["downtown", "clifton", "coronado-plaza"],
+    "4": ["clifton", "palisade-high"],
+    "5": [
+      "downtown",
+      "stocker-stadium",
+      "north-ave-walmart",
+      "career-center",
+      "community-services"
+    ],
+    "6": ["downtown", "career-center", "community-services", "linden-point"],
+    "7": ["downtown", "goodwill", "west"],
+    "8": ["west", "fruita-high", "fruita-city-market"],
+    "9": ["downtown", "grand-avenue", "north-ave-walmart", "career-center", "clifton"],
+    "10": ["clifton", "career-center", "community-services", "d-half-road"],
+    "11": ["downtown", "rimrock-walmart", "west", "mesa-mall"],
+    "12": ["west", "stocker-stadium", "north-ave-walmart"]
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 975,
+      "y": 140,
+      "color": "#F28100",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 1120,
+      "y": 280,
+      "color": "#005CE6",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 1040,
+      "y": 360,
+      "color": "#66CCC5",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 1520,
+      "y": 440,
+      "color": "#A800E6",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 950,
+      "y": 500,
+      "color": "#FF3838",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 1040,
+      "y": 820,
+      "color": "#005CE6",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 640,
+      "y": 550,
+      "color": "#A800E6",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 340,
+      "y": 320,
+      "color": "#FF3838",
+      "textColor": "#000000"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 1320,
+      "y": 520,
+      "color": "#996600",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 1400,
+      "y": 630,
+      "color": "#F28100",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 500,
+      "y": 540,
+      "color": "#4CE600",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 780,
+      "y": 480,
+      "color": "#66CCC5",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1800,
+      "minY": 0,
+      "maxY": 960
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -108.734,
+    "refLonEast": -108.459,
+    "refXWest": 100,
+    "refXEast": 1400,
+    "refLatNorth": 39.1578,
+    "refLatSouth": 39.0453,
+    "refYNorth": 160,
+    "refYSouth": 820
+  },
+  "stationIndex": [
+    {
+      "id": "S90",
+      "schematicId": "career-center",
+      "name": "Career Center",
+      "lat": 39.07720986,
+      "lon": -108.50876328,
+      "lines": ["10", "5", "6", "9"],
+      "platformIds": ["S90"],
+      "departureRouteIds": ["10", "5", "6", "9"]
+    },
+    {
+      "id": "S82",
+      "schematicId": "clifton",
+      "name": "Clifton Transfer",
+      "lat": 39.08601498,
+      "lon": -108.45989249,
+      "lines": ["10", "2", "3", "4", "9"],
+      "platformIds": ["S82"],
+      "departureRouteIds": ["10", "2", "3", "4", "9"]
+    },
+    {
+      "id": "S93",
+      "schematicId": "community-services",
+      "name": "Community Services",
+      "lat": 39.07893646,
+      "lon": -108.50568834,
+      "lines": ["10", "5", "6"],
+      "platformIds": ["S93"],
+      "departureRouteIds": ["10", "5", "6"]
+    },
+    {
+      "id": "S20",
+      "schematicId": "coronado-plaza",
+      "name": "Coronado Plaza",
+      "lat": 39.08591844,
+      "lon": -108.46188607,
+      "lines": ["3"],
+      "platformIds": ["S20"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "S57",
+      "schematicId": "d-half-road",
+      "name": "D ½ & 31 Road",
+      "lat": 39.0700166,
+      "lon": -108.47898333,
+      "lines": ["10"],
+      "platformIds": ["S57"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "S87",
+      "schematicId": "downtown",
+      "name": "Downtown Transfer",
+      "lat": 39.06321162,
+      "lon": -108.56359512,
+      "lines": ["1", "11", "3", "5", "6", "7", "9"],
+      "platformIds": ["S87"],
+      "departureRouteIds": ["1", "11", "3", "5", "6", "7", "9"]
+    },
+    {
+      "id": "S50",
+      "schematicId": "fruita-city-market",
+      "name": "Fruita City Market",
+      "lat": 39.15784414,
+      "lon": -108.73488958,
+      "lines": ["8"],
+      "platformIds": ["S50"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "S298",
+      "schematicId": "fruita-high",
+      "name": "Fruita High School",
+      "lat": 39.14803194,
+      "lon": -108.7184383,
+      "lines": ["8"],
+      "platformIds": ["S298"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "S212",
+      "schematicId": "goodwill",
+      "name": "Goodwill",
+      "lat": 39.09552364,
+      "lon": -108.59804517,
+      "lines": ["7"],
+      "platformIds": ["S212"],
+      "departureRouteIds": ["7"]
+    },
+    {
+      "id": "S198",
+      "schematicId": "grand-avenue",
+      "name": "Grand Ave R-5",
+      "lat": 39.07006763,
+      "lon": -108.53893845,
+      "lines": ["9"],
+      "platformIds": ["S198"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "S280",
+      "schematicId": "horizon-drive",
+      "name": "Horizon Drive",
+      "lat": 39.10207286,
+      "lon": -108.5513757,
+      "lines": ["1"],
+      "platformIds": ["S280"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "S277",
+      "schematicId": "linden-point",
+      "name": "Linden Point",
+      "lat": 39.04534928,
+      "lon": -108.55687526,
+      "lines": ["6"],
+      "platformIds": ["S277"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "S284",
+      "schematicId": "mesa-mall",
+      "name": "Mesa Mall",
+      "lat": 39.09046621,
+      "lon": -108.60207835,
+      "lines": ["11"],
+      "platformIds": ["S284"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "S124",
+      "schematicId": "north-ave-walmart",
+      "name": "North Ave Walmart",
+      "lat": 39.07718422,
+      "lon": -108.51929432,
+      "lines": ["12", "5", "9"],
+      "platformIds": ["S124"],
+      "departureRouteIds": ["12", "5", "9"]
+    },
+    {
+      "id": "S322",
+      "schematicId": "palisade-high",
+      "name": "Palisade High School",
+      "lat": 39.10563962,
+      "lon": -108.36932634,
+      "lines": ["4"],
+      "platformIds": ["S322"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "S274",
+      "schematicId": "rimrock-walmart",
+      "name": "Rimrock Walmart",
+      "lat": 39.07852673,
+      "lon": -108.5803906,
+      "lines": ["11"],
+      "platformIds": ["S274"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "S383",
+      "schematicId": "st-marys",
+      "name": "St. Mary's Hospital",
+      "lat": 39.09197096,
+      "lon": -108.56217564,
+      "lines": ["2"],
+      "platformIds": ["S383"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "S183",
+      "schematicId": "stocker-stadium",
+      "name": "Stocker Stadium",
+      "lat": 39.0772592,
+      "lon": -108.55029656,
+      "lines": ["12", "5"],
+      "platformIds": ["S183"],
+      "departureRouteIds": ["12", "5"]
+    },
+    {
+      "id": "S478",
+      "schematicId": "west",
+      "name": "West Transfer",
+      "lat": 39.09295413,
+      "lon": -108.59785487,
+      "lines": ["11", "12", "2", "7", "8"],
+      "platformIds": ["S478"],
+      "departureRouteIds": ["11", "12", "2", "7", "8"]
+    }
+  ],
+  "stationAliases": {
+    "id:S87": "downtown",
+    "id:S82": "clifton",
+    "id:S478": "west",
+    "id:S280": "horizon-drive",
+    "id:S383": "st-marys",
+    "id:S20": "coronado-plaza",
+    "id:S322": "palisade-high",
+    "id:S183": "stocker-stadium",
+    "id:S124": "north-ave-walmart",
+    "id:S90": "career-center",
+    "id:S93": "community-services",
+    "id:S277": "linden-point",
+    "id:S212": "goodwill",
+    "id:S298": "fruita-high",
+    "id:S50": "fruita-city-market",
+    "id:S57": "d-half-road",
+    "id:S274": "rimrock-walmart",
+    "id:S284": "mesa-mall",
+    "id:S198": "grand-avenue"
+  }
+}
