@@ -2058,6 +2058,62 @@
     }
   },
   {
+    "id": "amtrak-flixbus-us-metro-transit-minneapolis-mvta-union-depot",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "St. Paul–Minneapolis",
+        "stationId": "st-paul-minneapolis"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Saint Paul Union Depot",
+        "feedStopIds": [
+          "3bf10258-fb9b-4199-a778-89e03bdbb65b"
+        ]
+      },
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "Union Depot",
+        "stationId": "union-depot",
+        "feedStopIds": [
+          "56018",
+          "56026",
+          "56099",
+          "57419",
+          "57420"
+        ]
+      },
+      {
+        "agencyId": "mvta",
+        "stationName": "St Paul Union Depot",
+        "stationId": "union-depot",
+        "feedStopIds": [
+          "11839",
+          "56099",
+          "56100"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "metro-transit-minneapolis": {
+        "dx": 0,
+        "dy": -48,
+        "layout": "vertical"
+      },
+      "amtrak": {
+        "dx": -88,
+        "dy": 36,
+        "layout": "vertical"
+      },
+      "mvta": {
+        "dx": -88,
+        "dy": 0,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
     "id": "amtrak-flixbus-us-milwaukee",
     "endpoints": [
       {
@@ -2242,43 +2298,6 @@
       "victor-valley-transit": {
         "dx": 0,
         "dy": 28
-      }
-    }
-  },
-  {
-    "id": "amtrak-flixbus-us-mvta-stpaulminneapolis",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "St. Paul–Minneapolis",
-        "stationId": "st-paul-minneapolis"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Saint Paul Union Depot",
-        "feedStopIds": [
-          "3bf10258-fb9b-4199-a778-89e03bdbb65b"
-        ]
-      },
-      {
-        "agencyId": "mvta",
-        "stationName": "St Paul Union Depot",
-        "stationId": "union-depot",
-        "feedStopIds": [
-          "11839",
-          "56099",
-          "56100"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "amtrak": {
-        "dx": 53.5,
-        "dy": -28
-      },
-      "mvta": {
-        "dx": -61.2,
-        "dy": 0
       }
     }
   },
@@ -3799,7 +3818,7 @@
     "endpoints": [
       {
         "agencyId": "amtrak",
-        "stationName": "Chatsworth",
+        "stationName": "Chatsworth Station",
         "feedStopIds": [
           "CWT"
         ]
@@ -6012,6 +6031,155 @@
     ]
   },
   {
+    "id": "flixbus-us-metro-transit-minneapolis-95th-ave",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Blaine 95th Park & Ride",
+        "feedStopIds": [
+          "6a566d8d-fa99-4084-a93f-fd0144035d88"
+        ]
+      },
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "95th Ave P&R & Shelter",
+        "feedStopIds": [
+          "53435"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-metro-transit-minneapolis-bus-station",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Minneapolis Bus Station",
+        "stationId": "minneapolis",
+        "feedStopIds": [
+          "912aa3f4-c241-46e3-9978-0f07fc6d1290"
+        ]
+      },
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "5th St Transit Center Gate A",
+        "feedStopIds": [
+          "17857"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-metro-transit-minneapolis-mvta-burnsvilletransit",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Burnsville Transit Station",
+        "feedStopIds": [
+          "ba1738f0-4771-4ad7-8aa3-6667d12c014f"
+        ]
+      },
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "Burnsville Heart of the City",
+        "stationId": "burnsville-heart"
+      },
+      {
+        "agencyId": "mvta",
+        "stationName": "Burnsville Transit Station",
+        "stationId": "burnsville",
+        "feedStopIds": [
+          "30064",
+          "31928",
+          "31929",
+          "31930"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "mvta": {
+        "dx": 90.15,
+        "dy": 28
+      },
+      "metro-transit-minneapolis": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "flixbus-us-metro-transit-minneapolis-mvta-southwest-transit-airport1",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Minneapolis St Paul Airport",
+        "feedStopIds": [
+          "fc4988d1-b6d1-4185-8d79-f3a985b5bc3b"
+        ]
+      },
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "Airport Terminal 1",
+        "stationId": "terminal-1",
+        "feedStopIds": [
+          "51419",
+          "51434"
+        ]
+      },
+      {
+        "agencyId": "mvta",
+        "stationName": "MSP Terminal 1",
+        "stationId": "msp"
+      },
+      {
+        "agencyId": "southwest-transit",
+        "stationName": "MSP Terminal 1",
+        "stationId": "msp-terminal-1"
+      }
+    ],
+    "badgeOffsets": {
+      "metro-transit-minneapolis": {
+        "dx": -73,
+        "dy": -28,
+        "layout": "vertical"
+      },
+      "mvta": {
+        "dx": 88,
+        "dy": 0,
+        "layout": "vertical"
+      },
+      "southwest-transit": {
+        "dx": 88,
+        "dy": 0,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "flixbus-us-metro-transit-minneapolis-mvta-vamedicalcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Minneapolis VA Health Care",
+        "feedStopIds": [
+          "9eef6d14-01e0-4c35-a985-69946aca23e5"
+        ]
+      },
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "VA Medical Center",
+        "stationId": "va-medical-center"
+      },
+      {
+        "agencyId": "mvta",
+        "stationName": "VA Medical Center at Visitors Entrance",
+        "feedStopIds": [
+          "4558"
+        ]
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-meva-robert-b-kennedy-transfer-center",
     "endpoints": [
       {
@@ -6162,61 +6330,6 @@
       "mta-bus": {
         "dx": 28,
         "dy": -28
-      }
-    }
-  },
-  {
-    "id": "flixbus-us-mvta-burnsvilletransit",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Burnsville Transit Station",
-        "feedStopIds": [
-          "ba1738f0-4771-4ad7-8aa3-6667d12c014f"
-        ]
-      },
-      {
-        "agencyId": "mvta",
-        "stationName": "Burnsville Transit Station",
-        "stationId": "burnsville",
-        "feedStopIds": [
-          "30064",
-          "31928",
-          "31929",
-          "31930"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-mvta-southwest-transit-msp1",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Minneapolis St Paul Airport",
-        "feedStopIds": [
-          "fc4988d1-b6d1-4185-8d79-f3a985b5bc3b"
-        ]
-      },
-      {
-        "agencyId": "mvta",
-        "stationName": "MSP Terminal 1",
-        "stationId": "msp"
-      },
-      {
-        "agencyId": "southwest-transit",
-        "stationName": "MSP Terminal 1",
-        "stationId": "msp-terminal-1"
-      }
-    ],
-    "badgeOffsets": {
-      "mvta": {
-        "dx": 72.75,
-        "dy": 0
-      },
-      "southwest-transit": {
-        "dx": 53.5,
-        "dy": 0
       }
     }
   },

@@ -38,6 +38,81 @@
     ]
   },
   {
+    "id": "maple-grove-transit-metro-transit-minneapolis-16thst1stave",
+    "endpoints": [
+      {
+        "agencyId": "maple-grove-transit",
+        "stationName": "16th St & 1st Ave",
+        "stationId": "16th-1st"
+      },
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "16th St E & 3rd Ave S",
+        "feedStopIds": [
+          "53462",
+          "53463"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "maple-grove-transit-metro-transit-minneapolis-mvta-plymouth-metrolink-southwest-transit-willeyhall",
+    "endpoints": [
+      {
+        "agencyId": "maple-grove-transit",
+        "stationName": "Willey Hall",
+        "stationId": "willey",
+        "feedStopIds": [
+          "13211",
+          "13223"
+        ]
+      },
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "West Bank",
+        "stationId": "west-bank",
+        "feedStopIds": [
+          "56001",
+          "56043"
+        ]
+      },
+      {
+        "agencyId": "mvta",
+        "stationName": "Washington Ave & Willey Hall",
+        "feedStopIds": [
+          "13211",
+          "13223"
+        ]
+      },
+      {
+        "agencyId": "plymouth-metrolink",
+        "stationName": "Washington Ave & Willey Hall",
+        "feedStopIds": [
+          "13211",
+          "13223"
+        ]
+      },
+      {
+        "agencyId": "southwest-transit",
+        "stationName": "Washington Ave & Willey Hall",
+        "feedStopIds": [
+          "13211",
+          "13223"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "maple-grove-transit": {
+        "dx": 0,
+        "dy": 28
+      },
+      "metro-transit-minneapolis": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
     "id": "maple-grove-transit-mvta-oakstse4thstse",
     "endpoints": [
       {
@@ -49,7 +124,13 @@
         "agencyId": "mvta",
         "stationName": "Oak St at 4 St / 5 St SE",
         "feedStopIds": [
-          "16154",
+          "49884"
+        ]
+      },
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "Oak St SE & 4th St SE",
+        "feedStopIds": [
           "49884"
         ]
       }
@@ -67,7 +148,6 @@
         "agencyId": "mvta",
         "stationName": "2 Av S at 10 St S NE corner",
         "feedStopIds": [
-          "19335",
           "53307"
         ]
       },
@@ -84,8 +164,23 @@
         "feedStopIds": [
           "53311"
         ]
+      },
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "2nd & 11th",
+        "stationId": "second-11th"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "maple-grove-transit": {
+        "dx": 90.15,
+        "dy": 0
+      },
+      "metro-transit-minneapolis": {
+        "dx": -80.45,
+        "dy": 0
+      }
+    }
   },
   {
     "id": "maple-grove-transit-mvta-plymouth-metrolink-southwest-transit-2ndaves8thsth",
@@ -111,6 +206,13 @@
       },
       {
         "agencyId": "southwest-transit",
+        "stationName": "2nd Ave S & 9th St - Stop Group F",
+        "feedStopIds": [
+          "53312"
+        ]
+      },
+      {
+        "agencyId": "metro-transit-minneapolis",
         "stationName": "2nd Ave S & 9th St - Stop Group F",
         "feedStopIds": [
           "53312"
@@ -167,23 +269,98 @@
           "53302",
           "57012"
         ]
+      },
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "2nd & Washington",
+        "stationId": "second-washington",
+        "feedStopIds": [
+          "19260",
+          "53297"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Minneapolis",
+        "stationId": "minneapolis"
+      }
+    ],
+    "excludedPairs": [
+      {
+        "left": {
+          "agencyId": "metro-transit-minneapolis",
+          "stationName": "2nd & Washington",
+          "stationId": "second-washington",
+          "feedStopIds": [
+            "19260",
+            "53297"
+          ]
+        },
+        "right": {
+          "agencyId": "flixbus-us",
+          "stationName": "Minneapolis",
+          "stationId": "minneapolis"
+        }
+      },
+      {
+        "left": {
+          "agencyId": "mvta",
+          "stationName": "Gateway Ramp",
+          "stationId": "gateway",
+          "feedStopIds": [
+            "17863",
+            "19301",
+            "41383",
+            "57207"
+          ]
+        },
+        "right": {
+          "agencyId": "flixbus-us",
+          "stationName": "Minneapolis",
+          "stationId": "minneapolis"
+        }
+      },
+      {
+        "left": {
+          "agencyId": "plymouth-metrolink",
+          "stationName": "Downtown Minneapolis",
+          "stationId": "gateway",
+          "feedStopIds": [
+            "19260",
+            "53287",
+            "53288"
+          ]
+        },
+        "right": {
+          "agencyId": "flixbus-us",
+          "stationName": "Minneapolis",
+          "stationId": "minneapolis"
+        }
       }
     ],
     "badgeOffsets": {
       "plymouth-metrolink": {
         "dx": 0,
-        "dy": -68,
+        "dy": -80,
         "layout": "vertical"
       },
       "southwest-transit": {
-        "dx": 0,
-        "dy": -56,
+        "dx": -285.75,
+        "dy": -28
+      },
+      "metro-transit-minneapolis": {
+        "dx": -80,
+        "dy": -28,
         "layout": "vertical"
       },
       "maple-grove-transit": {
-        "dx": 73,
-        "dy": 28,
+        "dx": 0,
+        "dy": 72,
         "layout": "vertical"
+      },
+      "flixbus-us": {
+        "dx": 0,
+        "dy": -28
       },
       "mvta": {
         "dx": 0,
@@ -203,26 +380,28 @@
         "agencyId": "mvta",
         "stationName": "12 St S at Nicollet Mall SE corner",
         "feedStopIds": [
-          "19334",
-          "53301"
+          "19334"
         ]
       },
       {
         "agencyId": "plymouth-metrolink",
         "stationName": "11th St S & La Salle Ave S",
         "feedStopIds": [
-          "19329",
-          "19334",
-          "53291"
+          "19329"
         ]
       },
       {
         "agencyId": "southwest-transit",
         "stationName": "11th St S & La Salle Ave S",
         "feedStopIds": [
-          "19329",
-          "19334",
-          "53305"
+          "19329"
+        ]
+      },
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "11th St S & La Salle Ave S",
+        "feedStopIds": [
+          "19329"
         ]
       }
     ]
@@ -255,6 +434,13 @@
         "feedStopIds": [
           "53304"
         ]
+      },
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "Marquette Ave & 8th St - Stop Group A",
+        "feedStopIds": [
+          "53290"
+        ]
       }
     ]
   },
@@ -274,8 +460,7 @@
         "agencyId": "mvta",
         "stationName": "Oak St SE at University Av SE SE corner",
         "feedStopIds": [
-          "41243",
-          "41248"
+          "41243"
         ]
       },
       {
@@ -294,6 +479,13 @@
         "feedStopIds": [
           "52826",
           "53766"
+        ]
+      },
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "Oak St SE & University Ave SE",
+        "feedStopIds": [
+          "41243"
         ]
       }
     ],
@@ -316,38 +508,6 @@
     }
   },
   {
-    "id": "maple-grove-transit-mvta-plymouth-metrolink-southwest-transit-willeyhall",
-    "endpoints": [
-      {
-        "agencyId": "maple-grove-transit",
-        "stationName": "Willey Hall",
-        "stationId": "willey"
-      },
-      {
-        "agencyId": "mvta",
-        "stationName": "Washington Ave & Willey Hall",
-        "feedStopIds": [
-          "13211",
-          "13223"
-        ]
-      },
-      {
-        "agencyId": "plymouth-metrolink",
-        "stationName": "Washington Ave & Willey Hall",
-        "feedStopIds": [
-          "13211"
-        ]
-      },
-      {
-        "agencyId": "southwest-transit",
-        "stationName": "Washington Ave & Willey Hall",
-        "feedStopIds": [
-          "13211"
-        ]
-      }
-    ]
-  },
-  {
     "id": "maple-grove-transit-plymouth-metrolink-7thsts3rdave",
     "endpoints": [
       {
@@ -360,6 +520,13 @@
         "stationName": "2nd Ave S & 7th St - Stop Group F",
         "feedStopIds": [
           "53313"
+        ]
+      },
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "7th St S & 3rd Ave / 2nd Ave S",
+        "feedStopIds": [
+          "17901"
         ]
       }
     ]
@@ -385,6 +552,13 @@
         "feedStopIds": [
           "13223"
         ]
+      },
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "Washington Ave & Anderson Hall",
+        "feedStopIds": [
+          "13223"
+        ]
       }
     ]
   },
@@ -402,12 +576,322 @@
         "feedStopIds": [
           "18007"
         ]
+      },
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "7th St S & 5th Ave S",
+        "feedStopIds": [
+          "17899"
+        ]
       }
     ]
   },
   {
-    "id": "mvta-southwest-transit-i35wlakestreet",
+    "id": "metro-transit-minneapolis-mvta-46thst",
     "endpoints": [
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "46th St",
+        "stationId": "forty-sixth-blue"
+      },
+      {
+        "agencyId": "mvta",
+        "stationName": "46th St Station Gate J",
+        "feedStopIds": [
+          "51552"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metro-transit-minneapolis-mvta-5throbert",
+    "endpoints": [
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "5th & Robert",
+        "stationId": "robert-5th"
+      },
+      {
+        "agencyId": "mvta",
+        "stationName": "6th St at Jackson St NE Corner",
+        "feedStopIds": [
+          "11858"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metro-transit-minneapolis-mvta-applevalleytransit",
+    "endpoints": [
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "Apple Valley Transit Station",
+        "stationId": "apple-valley",
+        "feedStopIds": [
+          "56979",
+          "56980"
+        ]
+      },
+      {
+        "agencyId": "mvta",
+        "stationName": "Apple Valley",
+        "stationId": "apple-valley",
+        "feedStopIds": [
+          "31512",
+          "53429",
+          "53431"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "mvta": {
+        "dx": 94.15,
+        "dy": 28
+      },
+      "metro-transit-minneapolis": {
+        "dx": -53.5,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "metro-transit-minneapolis-mvta-burnsvillepkwy",
+    "endpoints": [
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "Burnsville Pkwy",
+        "stationId": "burnsville-pkwy"
+      },
+      {
+        "agencyId": "mvta",
+        "stationName": "Burnsville Pkwy at Travelers Trl NE corn",
+        "feedStopIds": [
+          "30182",
+          "30183",
+          "30198",
+          "30199",
+          "30200",
+          "30367",
+          "30394",
+          "31903"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metro-transit-minneapolis-mvta-cedargrove",
+    "endpoints": [
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "Cedar Grove",
+        "stationId": "cedar-grove",
+        "feedStopIds": [
+          "56510",
+          "56511"
+        ]
+      },
+      {
+        "agencyId": "mvta",
+        "stationName": "Cedar Grove",
+        "stationId": "cedar-grove"
+      }
+    ],
+    "badgeOffsets": {
+      "mvta": {
+        "dx": 90.15,
+        "dy": -28
+      },
+      "metro-transit-minneapolis": {
+        "dx": -53.5,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "metro-transit-minneapolis-mvta-central-b89e92e3693b",
+    "endpoints": [
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "Central",
+        "stationId": "central"
+      },
+      {
+        "agencyId": "mvta",
+        "stationName": "5th St at Minnesota St SE Corner",
+        "feedStopIds": [
+          "49397"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metro-transit-minneapolis-mvta-central-e313e0742439",
+    "endpoints": [
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "Central",
+        "stationId": "central"
+      },
+      {
+        "agencyId": "mvta",
+        "stationName": "6th St & Minnesota St",
+        "feedStopIds": [
+          "52097"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metro-transit-minneapolis-mvta-central-fb4a3d685e3b",
+    "endpoints": [
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "Central",
+        "stationId": "central"
+      },
+      {
+        "agencyId": "mvta",
+        "stationName": "5th St at Wabasha St/Cedar St S Corner",
+        "feedStopIds": [
+          "48302"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metro-transit-minneapolis-mvta-i35w98th",
+    "endpoints": [
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "I-35W & 98th",
+        "stationId": "ninety-eighth"
+      },
+      {
+        "agencyId": "mvta",
+        "stationName": "I-35W & 98th Street Station Gate E",
+        "feedStopIds": [
+          "51825"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metro-transit-minneapolis-mvta-plymouth-metrolink-southwest-transit-hennepinspruce",
+    "endpoints": [
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "Hennepin & Spruce",
+        "stationId": "hennepin-spruce"
+      },
+      {
+        "agencyId": "mvta",
+        "stationName": "12 St S at Yale PL NW corner",
+        "feedStopIds": [
+          "19332",
+          "19333"
+        ]
+      },
+      {
+        "agencyId": "plymouth-metrolink",
+        "stationName": "12th St S & Hennepin Ave S",
+        "feedStopIds": [
+          "19332",
+          "19333"
+        ]
+      },
+      {
+        "agencyId": "southwest-transit",
+        "stationName": "12th St S & Hennepin Ave S",
+        "feedStopIds": [
+          "19332",
+          "19333"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metro-transit-minneapolis-mvta-ricepark",
+    "endpoints": [
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "Rice Park",
+        "stationId": "rice-park"
+      },
+      {
+        "agencyId": "mvta",
+        "stationName": "6th St at Washington St/W 7th St N corne",
+        "feedStopIds": [
+          "11862",
+          "3264"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metro-transit-minneapolis-mvta-smith5th-49b1a5b80a32",
+    "endpoints": [
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "Smith & 5th",
+        "stationId": "smith-5th"
+      },
+      {
+        "agencyId": "mvta",
+        "stationName": "Smith Ave & 5th St W",
+        "feedStopIds": [
+          "52758"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metro-transit-minneapolis-mvta-smith5th-60ef92f4945c",
+    "endpoints": [
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "Smith & 5th",
+        "stationId": "smith-5th"
+      },
+      {
+        "agencyId": "mvta",
+        "stationName": "5th St & 7th St W SE Corner",
+        "feedStopIds": [
+          "11834"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metro-transit-minneapolis-mvta-smith5th-63be9daa0795",
+    "endpoints": [
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "Smith & 5th",
+        "stationId": "smith-5th"
+      },
+      {
+        "agencyId": "mvta",
+        "stationName": "Smith Ave & 5th St",
+        "feedStopIds": [
+          "52759"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metro-transit-minneapolis-mvta-southwest-transit-lakei35w",
+    "endpoints": [
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "Lake & I-35W",
+        "stationId": "lake-35w",
+        "feedStopIds": [
+          "16855",
+          "16857",
+          "17780",
+          "17781"
+        ]
+      },
       {
         "agencyId": "mvta",
         "stationName": "I-35W & Lake Street",
@@ -429,18 +913,34 @@
     ],
     "badgeOffsets": {
       "southwest-transit": {
-        "dx": 55.5,
-        "dy": 28
+        "dx": 90,
+        "dy": 28,
+        "layout": "vertical"
+      },
+      "metro-transit-minneapolis": {
+        "dx": 0,
+        "dy": 36
       },
       "mvta": {
-        "dx": -74.75,
-        "dy": 0
+        "dx": -90,
+        "dy": -28,
+        "layout": "vertical"
       }
     }
   },
   {
-    "id": "mvta-southwest-transit-mallofamerica",
+    "id": "metro-transit-minneapolis-mvta-southwest-transit-mallofamerica",
     "endpoints": [
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "Mall of America",
+        "stationId": "mall-of-america",
+        "feedStopIds": [
+          "51405",
+          "56873",
+          "56874"
+        ]
+      },
       {
         "agencyId": "mvta",
         "stationName": "Mall of America",
@@ -453,12 +953,192 @@
       }
     ],
     "badgeOffsets": {
+      "metro-transit-minneapolis": {
+        "dx": 0,
+        "dy": -48,
+        "layout": "vertical"
+      },
       "mvta": {
-        "dx": -74.75,
+        "dx": 0,
+        "dy": -36
+      },
+      "southwest-transit": {
+        "dx": 28,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "metro-transit-minneapolis-plymouth-metrolink-45thavennathanln-3872f5655115",
+    "endpoints": [
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "45th Ave N & Nathan Lane",
+        "feedStopIds": [
+          "42896"
+        ]
+      },
+      {
+        "agencyId": "plymouth-metrolink",
+        "stationName": "45th Ave N & Nathan Ln",
+        "stationId": "nathan-45th"
+      }
+    ]
+  },
+  {
+    "id": "metro-transit-minneapolis-plymouth-metrolink-45thavennathanln-3c54131fb95e",
+    "endpoints": [
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "45th Ave N & Nathan Lane",
+        "feedStopIds": [
+          "42993"
+        ]
+      },
+      {
+        "agencyId": "plymouth-metrolink",
+        "stationName": "45th Ave N & Nathan Ln",
+        "stationId": "nathan-45th"
+      }
+    ]
+  },
+  {
+    "id": "metro-transit-minneapolis-southwest-transit-airport2",
+    "endpoints": [
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "Airport Terminal 2",
+        "stationId": "terminal-2",
+        "feedStopIds": [
+          "51420",
+          "51435"
+        ]
+      },
+      {
+        "agencyId": "southwest-transit",
+        "stationName": "MSP Terminal 2",
+        "stationId": "msp-terminal-2"
+      }
+    ],
+    "badgeOffsets": {
+      "metro-transit-minneapolis": {
+        "dx": -72.75,
+        "dy": -28
+      },
+      "southwest-transit": {
+        "dx": -88.15,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "metro-transit-minneapolis-southwest-transit-americanchicago",
+    "endpoints": [
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "American & Chicago",
+        "stationId": "american-chicago",
+        "feedStopIds": [
+          "47447",
+          "56920"
+        ]
+      },
+      {
+        "agencyId": "southwest-transit",
+        "stationName": "American & Chicago",
+        "stationId": "american-chicago",
+        "feedStopIds": [
+          "47447",
+          "56920"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "metro-transit-minneapolis": {
+        "dx": 0,
+        "dy": -28
+      },
+      "southwest-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "metro-transit-minneapolis-southwest-transit-knox76th",
+    "endpoints": [
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "Knox & 76th",
+        "stationId": "knox-76th",
+        "feedStopIds": [
+          "56828",
+          "56832"
+        ]
+      },
+      {
+        "agencyId": "southwest-transit",
+        "stationName": "Knox & 76th St",
+        "stationId": "knox-76th",
+        "feedStopIds": [
+          "56828",
+          "56832"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "metro-transit-minneapolis": {
+        "dx": -72.75,
+        "dy": 0
+      },
+      "southwest-transit": {
+        "dx": -88.15,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "metro-transit-minneapolis-southwest-transit-knoxamerican",
+    "endpoints": [
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "Knox & American",
+        "stationId": "knox-american"
+      },
+      {
+        "agencyId": "southwest-transit",
+        "stationName": "American Blvd & Morgan Circle",
+        "feedStopIds": [
+          "41215",
+          "41218"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metro-transit-minneapolis-southwest-transit-southdaletransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "Southdale Transit Center",
+        "stationId": "southdale",
+        "feedStopIds": [
+          "53703"
+        ]
+      },
+      {
+        "agencyId": "southwest-transit",
+        "stationName": "Southdale Transit Center",
+        "stationId": "southdale"
+      }
+    ],
+    "badgeOffsets": {
+      "metro-transit-minneapolis": {
+        "dx": 0,
         "dy": 28
       },
       "southwest-transit": {
-        "dx": -53.5,
+        "dx": 0,
         "dy": -28
       }
     }
@@ -497,8 +1177,21 @@
         "agencyId": "mvta",
         "stationName": "Washington Ave & Coffman Union South",
         "feedStopIds": [
-          "13207",
           "13209"
+        ]
+      },
+      {
+        "agencyId": "metro-transit-minneapolis",
+        "stationName": "Washington Ave & Coffman Union",
+        "feedStopIds": [
+          "13207"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Minneapolis (Univ of Minnesota)",
+        "feedStopIds": [
+          "c7906a11-eeb9-4181-8e6e-8a14c2403ae7"
         ]
       }
     ],
@@ -515,6 +1208,10 @@
         "dx": -73,
         "dy": -36,
         "layout": "vertical"
+      },
+      "metro-transit-minneapolis": {
+        "dx": 0,
+        "dy": -28
       }
     }
   },

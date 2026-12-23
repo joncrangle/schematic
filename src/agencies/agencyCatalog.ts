@@ -114,6 +114,8 @@ import gotriangleManifestRaw from "./us/nc/gotriangle/manifest.json";
 import gotriangleSchematicRaw from "./us/nc/gotriangle/schematic.json";
 import duluthTransitManifestRaw from "./us/mn/duluth-transit/manifest.json";
 import duluthTransitSchematicRaw from "./us/mn/duluth-transit/schematic.json";
+import metroTransitMinneapolisManifestRaw from "./us/mn/metro-transit-minneapolis/manifest.json";
+import metroTransitMinneapolisSchematicRaw from "./us/mn/metro-transit-minneapolis/schematic.json";
 import mvtaManifestRaw from "./us/mn/mvta/manifest.json";
 import mvtaSchematicRaw from "./us/mn/mvta/schematic.json";
 import lantaManifestRaw from "./us/pa/lanta/manifest.json";
@@ -1252,6 +1254,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(valleyMetroRoanokeManifestRaw, valleyMetroRoanokeSchematicRaw),
   lazyDefinition(suffolkTransitManifestRaw, suffolkTransitSchematicRaw),
   lazyDefinition(charlottesvilleAreaTransitManifestRaw, charlottesvilleAreaTransitSchematicRaw),
+  lazyDefinition(metroTransitMinneapolisManifestRaw, metroTransitMinneapolisSchematicRaw),
   lazyDefinition(mvtaManifestRaw, mvtaSchematicRaw),
   lazyDefinition(lantaManifestRaw, lantaSchematicRaw),
   lazyDefinition(gcrtaManifestRaw, gcrtaSchematicRaw),

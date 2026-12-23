@@ -2410,6 +2410,33 @@
       },
       "tripBuckets": 2
     },
+    "metro-transit-minneapolis": {
+      "sourceHash": "3cb67c6eda885fb9b98ede00a1850830999eef31260c44b26879d2a1c680a8de",
+      "generation": "a7f18c29bc71a77481539aef59a2ed03be66f9b9d73df47f6545bfd1f904ff26",
+      "scope": {
+        "hash": "8246ed8c34c9c41bcf07c2ce50aede55b3b00bea69937f7e3a6dfc8d61fa5937",
+        "bytes": 136651
+      },
+      "trips": {
+        "0": {
+          "hash": "15716a934c8ebb4e36b5db5b8e6b76efa1871d151ba809c0510e7828d0a61a69",
+          "bytes": 49141
+        },
+        "1": {
+          "hash": "f72971d049f5aaf92721fcb7f2ec974cb5f390221a0381dca363185834dac56b",
+          "bytes": 48959
+        },
+        "2": {
+          "hash": "543dcb49b3683a997d31cdf9ddfb218a8ac572244e3423b08ff87214b97eba82",
+          "bytes": 50110
+        },
+        "3": {
+          "hash": "3944d520cc5e04f90adaa2d85eb661107a4cf5a2d4f5fef4a6296069e8cbc490",
+          "bytes": 49291
+        }
+      },
+      "tripBuckets": 4
+    },
     "metrolink-tulsa": {
       "sourceHash": "f35800043e20ada00f1d4ab111111dd9494f5c2142be526300d95d908cdefec6",
       "generation": "de3a0a572bd6849e5c3202c04d340b4cac44b4f17907674daf6ecc0e132a409b",
