@@ -185,6 +185,21 @@
         }
       },
       {
+        "priority": 210,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?!.*\\b(?:suspen\\w+|cancel\\w*|not|cannot|clos\\w+)\\b)(?!.*n['\u2019]t\\b)(?!.*\\bno (?:bus )?service\\b(?! (?:on )?(?:[a-z]+day,? )?(?:december|january) \\d)).*\\bno service\\b",
+            "^(?!.*\\b(?:suspen\\w+|cancel\\w*|cannot|clos\\w+|no)\\b)(?!.*n['\u2019]t\\b)(?!.*\\bnot\\b.*\\bnot\\b).*\\bwill not (?:run|operate) on (?:christmas|new year|thanksgiving|[a-z]+day,|december \\d|january \\d)"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
         "priority": 200,
         "raisesOnly": true,
         "match": {
@@ -264,6 +279,7 @@
           "severity": "degraded"
         }
       }
-    ]
+    ],
+    "datedSentencesTimezone": "America/New_York"
   }
 }
