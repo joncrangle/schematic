@@ -351,6 +351,43 @@
     ]
   },
   {
+    "id": "amtrak-community-transit-flixbus-us-edmonds",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Edmonds Station",
+        "feedStopIds": [
+          "EDM"
+        ]
+      },
+      {
+        "agencyId": "community-transit",
+        "stationName": "Edmonds Station",
+        "stationId": "edmonds-station",
+        "feedStopIds": [
+          "1094",
+          "1435",
+          "1436",
+          "1778",
+          "2727",
+          "2915",
+          "2916",
+          "2918",
+          "408",
+          "609"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Edmonds Train Station",
+        "feedStopIds": [
+          "5abcc6f6-d74a-4e00-a590-8c1a9be54c77",
+          "60306df2-9d98-446d-af38-8687b8624275"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-connect-transit-bloomingtonnormal",
     "endpoints": [
       {
@@ -924,26 +961,6 @@
         "stationName": "Detroit Lakes (Amtrak)",
         "feedStopIds": [
           "7180d78c-a1ae-493b-a503-7999857cdcb1"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-flixbus-us-edmonds",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Edmonds",
-        "feedStopIds": [
-          "EDM"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Edmonds Train Station",
-        "feedStopIds": [
-          "5abcc6f6-d74a-4e00-a590-8c1a9be54c77",
-          "60306df2-9d98-446d-af38-8687b8624275"
         ]
       }
     ]
@@ -2404,6 +2421,11 @@
         "agencyId": "st-express",
         "stationName": "Everett Station",
         "stationId": "everett-station"
+      },
+      {
+        "agencyId": "community-transit",
+        "stationName": "Everett Station",
+        "stationId": "everett"
       }
     ],
     "badgeOffsets": {
@@ -2414,6 +2436,11 @@
       "st-express": {
         "dx": 0,
         "dy": -28
+      },
+      "community-transit": {
+        "dx": -83,
+        "dy": -56,
+        "layout": "vertical"
       }
     }
   },

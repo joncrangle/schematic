@@ -503,6 +503,49 @@
         "bytes": 23289
       }
     },
+    "community-transit": {
+      "sourceHash": "57837be85279424574cd5b69b6de5fede486fafc333f9462cbbe4fbb3bf7aee6",
+      "generation": "d6789de32105e68150d001accf9437506e3f0a58ae68f8dcbefb213de86f26a5",
+      "scope": {
+        "hash": "3fa17df8020ab2d01ad0a47ad0a87d1da81f823a55e1d396de3b3c7368a244c8",
+        "bytes": 26018
+      },
+      "trips": {
+        "0": {
+          "hash": "ff027aaeb0c2501f0b81a29cb0521d857a4435c2c67f03c6ab49aa5605f79dbf",
+          "bytes": 53222
+        },
+        "1": {
+          "hash": "f85b7ec5db0afff26e91a2360dfb7d8a8345ac3ca455b05f3754d35fa4525533",
+          "bytes": 51655
+        },
+        "2": {
+          "hash": "a5e100e334888b5afd82e3290ac1e40aaa5a662d398808b548f3577391b2eb6f",
+          "bytes": 49710
+        },
+        "3": {
+          "hash": "f701db26b97aecedf14c0f33ea3b2feb0fa6bda61bd10d3e0dd6f9ad163e21cf",
+          "bytes": 50558
+        },
+        "4": {
+          "hash": "b720e8cd6557b1df29b10e56b2c2f401beeb37f3dbca2459d94cdf1ceec6e95a",
+          "bytes": 50000
+        },
+        "5": {
+          "hash": "c7d68a538cdf705a87c5ff52a950f121b4ca1b500f413ecec42283615348681d",
+          "bytes": 52059
+        },
+        "6": {
+          "hash": "57ab76687a0944782bc04c212933e324feb5f72aa9bdde0cafd53c4634a9ced7",
+          "bytes": 50277
+        },
+        "7": {
+          "hash": "d211ea5de891f1214065223b1372d5d0319c05383fa0b2e9603df127362eac45",
+          "bytes": 50434
+        }
+      },
+      "tripBuckets": 8
+    },
     "comox-valley": {
       "sourceHash": "0f96e6bd462aedf0fb65b40f9318600eb57d00bafa10426adc7cf7898be07446",
       "generation": "030acdd4ace778ea4d7a66f1f3cc83ddc527e9a50fb7fc237ea57190724ed101",

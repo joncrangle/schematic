@@ -1,0 +1,1070 @@
+{
+  "viewBoxWidth": 1700,
+  "viewBoxHeight": 1520,
+  "lines": [
+    {
+      "id": "701",
+      "name": "Swift Blue",
+      "color": "#006CFF",
+      "points": [
+        {
+          "x": 760,
+          "y": 620
+        },
+        {
+          "x": 500,
+          "y": 880
+        },
+        {
+          "x": 440,
+          "y": 940
+        },
+        {
+          "x": 440,
+          "y": 1440
+        }
+      ]
+    },
+    {
+      "id": "702",
+      "name": "Swift Green",
+      "color": "#00AA00",
+      "points": [
+        {
+          "x": 380,
+          "y": 760
+        },
+        {
+          "x": 500,
+          "y": 880
+        },
+        {
+          "x": 960,
+          "y": 880
+        },
+        {
+          "x": 960,
+          "y": 1340
+        }
+      ]
+    },
+    {
+      "id": "703",
+      "name": "Swift Orange",
+      "color": "#F24C21",
+      "points": [
+        {
+          "x": 260,
+          "y": 1100
+        },
+        {
+          "x": 660,
+          "y": 1100
+        },
+        {
+          "x": 760,
+          "y": 1000
+        },
+        {
+          "x": 960,
+          "y": 1000
+        },
+        {
+          "x": 960,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "102",
+      "name": "102 Edmonds – Lynnwood",
+      "color": "#5B6770",
+      "points": [
+        {
+          "x": 660,
+          "y": 1100
+        },
+        {
+          "x": 560,
+          "y": 1200
+        },
+        {
+          "x": 140,
+          "y": 1200
+        }
+      ]
+    },
+    {
+      "id": "201",
+      "name": "201 Smokey Point – Lynnwood",
+      "color": "#7B3FA0",
+      "points": [
+        {
+          "x": 660,
+          "y": 1100
+        },
+        {
+          "x": 760,
+          "y": 1000
+        },
+        {
+          "x": 760,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "202",
+      "name": "202 Smokey Point – Lynnwood",
+      "color": "#A61E6E",
+      "points": [
+        {
+          "x": 660,
+          "y": 1100
+        },
+        {
+          "x": 760,
+          "y": 1000
+        },
+        {
+          "x": 760,
+          "y": 320
+        },
+        {
+          "x": 860,
+          "y": 220
+        },
+        {
+          "x": 760,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "230",
+      "name": "230 Smokey Point – Darrington",
+      "color": "#7A5C1E",
+      "points": [
+        {
+          "x": 760,
+          "y": 120
+        },
+        {
+          "x": 1440,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "271",
+      "name": "271 Gold Bar – Everett",
+      "color": "#00707A",
+      "points": [
+        {
+          "x": 760,
+          "y": 620
+        },
+        {
+          "x": 1040,
+          "y": 620
+        },
+        {
+          "x": 1220,
+          "y": 800
+        },
+        {
+          "x": 1520,
+          "y": 800
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "edmonds-station",
+      "name": "Edmonds Station",
+      "x": 140,
+      "y": 1200,
+      "lines": ["102"],
+      "label": {
+        "x": 112,
+        "y": 1205,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "edmonds-park-and-ride",
+      "name": "Edmonds Park & Ride",
+      "x": 300,
+      "y": 1200,
+      "lines": ["102"],
+      "label": {
+        "x": 300,
+        "y": 1238,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "edmonds-college",
+      "name": "Edmonds College",
+      "x": 260,
+      "y": 1100,
+      "lines": ["703"],
+      "label": {
+        "x": 232,
+        "y": 1105,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hwy-99-196th",
+      "name": "Hwy 99 & 196th St SW",
+      "x": 440,
+      "y": 1100,
+      "lines": ["701", "703"],
+      "label": {
+        "x": 412,
+        "y": 1068,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lynnwood",
+      "name": "Lynnwood City Center Station",
+      "x": 660,
+      "y": 1100,
+      "lines": ["703", "102", "201", "202"],
+      "label": {
+        "x": 690,
+        "y": 1125,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ash-way",
+      "name": "Ash Way Park & Ride",
+      "x": 760,
+      "y": 1000,
+      "lines": ["703", "201", "202"],
+      "label": {
+        "x": 732,
+        "y": 976,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mariner",
+      "name": "Mariner Park & Ride",
+      "x": 760,
+      "y": 780,
+      "lines": ["201", "202"],
+      "label": {
+        "x": 788,
+        "y": 772,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "everett",
+      "name": "Everett Station",
+      "x": 760,
+      "y": 620,
+      "lines": ["701", "201", "202", "271"],
+      "label": {
+        "x": 732,
+        "y": 605,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "casino-road",
+      "name": "Casino Road",
+      "x": 620,
+      "y": 760,
+      "lines": ["701"],
+      "label": {
+        "x": 592,
+        "y": 750,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "airport-road",
+      "name": "Airport Road & Hwy 99",
+      "x": 500,
+      "y": 880,
+      "lines": ["701", "702"],
+      "label": {
+        "x": 472,
+        "y": 900,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "148th-street",
+      "name": "148th St SW & Hwy 99",
+      "x": 440,
+      "y": 980,
+      "lines": ["701"],
+      "label": {
+        "x": 412,
+        "y": 985,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "216th-street",
+      "name": "216th St SW & Hwy 99",
+      "x": 440,
+      "y": 1270,
+      "lines": ["701"],
+      "label": {
+        "x": 412,
+        "y": 1275,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "aurora-village",
+      "name": "Aurora Village Transit Center",
+      "x": 440,
+      "y": 1350,
+      "lines": ["701"],
+      "label": {
+        "x": 412,
+        "y": 1355,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "shoreline-north",
+      "name": "Shoreline North/185th Station",
+      "x": 440,
+      "y": 1440,
+      "lines": ["701"],
+      "label": {
+        "x": 412,
+        "y": 1445,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "seaway",
+      "name": "Seaway Transit Center",
+      "x": 380,
+      "y": 760,
+      "lines": ["702"],
+      "label": {
+        "x": 352,
+        "y": 745,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "4th-avenue-west",
+      "name": "4th Ave W & 128th St",
+      "x": 640,
+      "y": 880,
+      "lines": ["702"],
+      "label": {
+        "x": 640,
+        "y": 918,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "trillium",
+      "name": "Trillium Blvd",
+      "x": 960,
+      "y": 880,
+      "lines": ["702", "703"],
+      "label": {
+        "x": 990,
+        "y": 885,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mccollum",
+      "name": "McCollum Park Park & Ride",
+      "x": 960,
+      "y": 760,
+      "lines": ["703"],
+      "label": {
+        "x": 960,
+        "y": 730,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "164th-street",
+      "name": "164th St SE",
+      "x": 960,
+      "y": 1000,
+      "lines": ["702", "703"],
+      "label": {
+        "x": 990,
+        "y": 1005,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "canyon-park",
+      "name": "Canyon Park Park & Ride",
+      "x": 960,
+      "y": 1340,
+      "lines": ["702"],
+      "label": {
+        "x": 960,
+        "y": 1378,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "state-grove",
+      "name": "State Ave & Grove St",
+      "x": 760,
+      "y": 420,
+      "lines": ["201", "202"],
+      "label": {
+        "x": 732,
+        "y": 425,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "state-100th",
+      "name": "State Ave & 100th St NE",
+      "x": 760,
+      "y": 320,
+      "lines": ["201", "202"],
+      "label": {
+        "x": 732,
+        "y": 325,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "51st-152nd",
+      "name": "51st Ave NE & 152nd St NE",
+      "x": 860,
+      "y": 220,
+      "lines": ["202"],
+      "label": {
+        "x": 890,
+        "y": 225,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "smokey-point",
+      "name": "Smokey Point Transit Center",
+      "x": 760,
+      "y": 120,
+      "lines": ["201", "202", "230"],
+      "label": {
+        "x": 760,
+        "y": 85,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "arlington",
+      "name": "Arlington",
+      "x": 1040,
+      "y": 120,
+      "lines": ["230"],
+      "label": {
+        "x": 1040,
+        "y": 155,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "darrington",
+      "name": "Darrington",
+      "x": 1440,
+      "y": 120,
+      "lines": ["230"],
+      "label": {
+        "x": 1440,
+        "y": 85,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "snohomish",
+      "name": "Snohomish, 2nd St & Ave A",
+      "x": 1130,
+      "y": 710,
+      "lines": ["271"],
+      "label": {
+        "x": 1158,
+        "y": 695,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "monroe",
+      "name": "Monroe Park & Ride",
+      "x": 1260,
+      "y": 800,
+      "lines": ["271"],
+      "label": {
+        "x": 1260,
+        "y": 838,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sultan",
+      "name": "Sultan Park & Ride",
+      "x": 1390,
+      "y": 800,
+      "lines": ["271"],
+      "label": {
+        "x": 1390,
+        "y": 765,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gold-bar",
+      "name": "Gold Bar",
+      "x": 1520,
+      "y": 800,
+      "lines": ["271"],
+      "label": {
+        "x": 1520,
+        "y": 838,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "701": [
+      "everett",
+      "casino-road",
+      "airport-road",
+      "148th-street",
+      "hwy-99-196th",
+      "216th-street",
+      "aurora-village",
+      "shoreline-north"
+    ],
+    "702": ["seaway", "airport-road", "4th-avenue-west", "trillium", "164th-street", "canyon-park"],
+    "703": [
+      "edmonds-college",
+      "hwy-99-196th",
+      "lynnwood",
+      "ash-way",
+      "164th-street",
+      "trillium",
+      "mccollum"
+    ],
+    "102": ["lynnwood", "edmonds-park-and-ride", "edmonds-station"],
+    "201": [
+      "lynnwood",
+      "ash-way",
+      "mariner",
+      "everett",
+      "state-grove",
+      "state-100th",
+      "smokey-point"
+    ],
+    "202": [
+      "lynnwood",
+      "ash-way",
+      "mariner",
+      "everett",
+      "state-grove",
+      "state-100th",
+      "51st-152nd",
+      "smokey-point"
+    ],
+    "230": ["smokey-point", "arlington", "darrington"],
+    "271": ["everett", "snohomish", "monroe", "sultan", "gold-bar"]
+  },
+  "stationAliases": {
+    "code:2764": "hwy-99-196th",
+    "code:3247": "hwy-99-196th",
+    "code:3246": "hwy-99-196th",
+    "code:3225": "hwy-99-196th",
+    "code:2838": "everett",
+    "code:2861": "everett",
+    "code:2795": "casino-road",
+    "code:2796": "casino-road",
+    "code:2781": "airport-road",
+    "code:2782": "airport-road",
+    "code:3021": "airport-road",
+    "code:3040": "airport-road",
+    "code:2777": "148th-street",
+    "code:2778": "148th-street",
+    "code:2753": "216th-street",
+    "code:2754": "216th-street",
+    "code:3042": "4th-avenue-west",
+    "code:3023": "4th-avenue-west",
+    "code:3046": "trillium",
+    "code:3027": "trillium",
+    "code:3048": "164th-street",
+    "code:3029": "164th-street",
+    "code:1528": "state-grove",
+    "code:1033": "state-grove",
+    "code:1522": "state-100th",
+    "code:2690": "state-100th",
+    "code:1444": "state-100th",
+    "code:950": "state-100th",
+    "code:3368": "51st-152nd",
+    "code:3359": "51st-152nd",
+    "code:2418": "arlington",
+    "code:834": "arlington",
+    "code:2864": "darrington",
+    "code:1629": "snohomish",
+    "code:241": "snohomish",
+    "code:570": "gold-bar"
+  },
+  "badges": [
+    {
+      "line": "701",
+      "num": "Blue",
+      "x": 474,
+      "y": 1150,
+      "color": "#006CFF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "702",
+      "num": "Green",
+      "x": 560,
+      "y": 846,
+      "color": "#00AA00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "703",
+      "num": "Orn",
+      "x": 340,
+      "y": 1136,
+      "color": "#F24C21",
+      "textColor": "#000000"
+    },
+    {
+      "line": "102",
+      "num": "102",
+      "x": 220,
+      "y": 1232,
+      "color": "#5B6770",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "201",
+      "num": "201",
+      "x": 794,
+      "y": 520,
+      "color": "#7B3FA0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "202",
+      "num": "202",
+      "x": 726,
+      "y": 520,
+      "color": "#A61E6E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "230",
+      "num": "230",
+      "x": 1240,
+      "y": 154,
+      "color": "#7A5C1E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "271",
+      "num": "271",
+      "x": 900,
+      "y": 654,
+      "color": "#00707A",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1640,
+      "minY": 0,
+      "maxY": 1490
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.3832,
+    "refLonEast": -121.6895,
+    "refXWest": 140,
+    "refXEast": 1520,
+    "refLatNorth": 48.2541,
+    "refLatSouth": 47.7642,
+    "refYNorth": 120,
+    "refYSouth": 1440
+  },
+  "stationIndex": [
+    {
+      "id": "148th-street",
+      "schematicId": "148th-street",
+      "name": "148th St SW & Hwy 99",
+      "lat": 47.863931,
+      "lon": -122.281933,
+      "lines": ["701"],
+      "platformIds": ["2777", "2778"],
+      "departureRouteIds": ["701"]
+    },
+    {
+      "id": "164th-street",
+      "schematicId": "164th-street",
+      "name": "164th St SE",
+      "lat": 47.85005,
+      "lon": -122.217486,
+      "lines": ["702", "703"],
+      "platformIds": ["3029", "3048"],
+      "departureRouteIds": ["702", "703"]
+    },
+    {
+      "id": "216th-street",
+      "schematicId": "216th-street",
+      "name": "216th St SW & Hwy 99",
+      "lat": 47.803553,
+      "lon": -122.328686,
+      "lines": ["701"],
+      "platformIds": ["2753", "2754"],
+      "departureRouteIds": ["701"]
+    },
+    {
+      "id": "4th-avenue-west",
+      "schematicId": "4th-avenue-west",
+      "name": "4th Ave W & 128th St",
+      "lat": 47.882028,
+      "lon": -122.239319,
+      "lines": ["702"],
+      "platformIds": ["3023", "3042"],
+      "departureRouteIds": ["702"]
+    },
+    {
+      "id": "51st-152nd",
+      "schematicId": "51st-152nd",
+      "name": "51st Ave NE & 152nd St NE",
+      "lat": 48.134097,
+      "lon": -122.161974,
+      "lines": ["202"],
+      "platformIds": ["3359", "3368"],
+      "departureRouteIds": ["202"]
+    },
+    {
+      "id": "airport-road",
+      "schematicId": "airport-road",
+      "name": "Airport Road & Hwy 99",
+      "lat": 47.889588,
+      "lon": -122.258009,
+      "lines": ["701", "702"],
+      "platformIds": ["2781", "2782", "3021", "3040"],
+      "departureRouteIds": ["701", "702"]
+    },
+    {
+      "id": "arlington",
+      "schematicId": "arlington",
+      "name": "Arlington",
+      "lat": 48.199142,
+      "lon": -122.125306,
+      "lines": ["230"],
+      "platformIds": ["2418", "834"],
+      "departureRouteIds": ["220", "230"]
+    },
+    {
+      "id": "awypr",
+      "schematicId": "ash-way",
+      "name": "Ash Way Park & Ride",
+      "lat": 47.852744,
+      "lon": -122.258759,
+      "lines": ["201", "202", "703"],
+      "platformIds": ["2131", "2162", "2163", "2981", "3239"],
+      "departureRouteIds": ["109", "112", "119", "121", "166", "201", "202", "703"]
+    },
+    {
+      "id": "avtc",
+      "schematicId": "aurora-village",
+      "name": "Aurora Village Transit Center",
+      "lat": 47.774171,
+      "lon": -122.340638,
+      "lines": ["701"],
+      "platformIds": ["2742", "2877", "3312", "3313"],
+      "departureRouteIds": ["101", "114", "130", "701"]
+    },
+    {
+      "id": "cpkpr",
+      "schematicId": "canyon-park",
+      "name": "Canyon Park Park & Ride",
+      "lat": 47.793737,
+      "lon": -122.211773,
+      "lines": ["702"],
+      "platformIds": ["2135", "3035"],
+      "departureRouteIds": ["106", "120", "121", "702"]
+    },
+    {
+      "id": "casino-road",
+      "schematicId": "casino-road",
+      "name": "Casino Road",
+      "lat": 47.921193,
+      "lon": -122.228516,
+      "lines": ["701"],
+      "platformIds": ["2795", "2796"],
+      "departureRouteIds": ["701"]
+    },
+    {
+      "id": "2864",
+      "schematicId": "darrington",
+      "name": "Darrington",
+      "lat": 48.249829,
+      "lon": -121.603885,
+      "lines": ["230"],
+      "platformIds": ["2864"],
+      "departureRouteIds": ["230"]
+    },
+    {
+      "id": "edmcol",
+      "schematicId": "edmonds-college",
+      "name": "Edmonds College",
+      "lat": 47.816567,
+      "lon": -122.325074,
+      "lines": ["703"],
+      "platformIds": ["2125", "3222", "3316"],
+      "departureRouteIds": ["114", "703"]
+    },
+    {
+      "id": "edmpr",
+      "schematicId": "edmonds-park-and-ride",
+      "name": "Edmonds Park & Ride",
+      "lat": 47.805681,
+      "lon": -122.330284,
+      "lines": ["102"],
+      "platformIds": ["1242", "763"],
+      "departureRouteIds": ["102"]
+    },
+    {
+      "id": "edmst",
+      "schematicId": "edmonds-station",
+      "name": "Edmonds Station",
+      "lat": 47.812162,
+      "lon": -122.382928,
+      "lines": ["102"],
+      "platformIds": ["1436", "2915", "2916", "2918"],
+      "departureRouteIds": ["102", "130", "166", "909"]
+    },
+    {
+      "id": "evtst",
+      "schematicId": "everett",
+      "name": "Everett Station",
+      "lat": 47.97451,
+      "lon": -122.197388,
+      "lines": ["201", "202", "271", "701"],
+      "platformIds": [
+        "2341",
+        "2342",
+        "2343",
+        "2344",
+        "2367",
+        "2838",
+        "2861",
+        "2886",
+        "2887",
+        "3219",
+        "3466"
+      ],
+      "departureRouteIds": ["201", "202", "270", "271", "280", "701", "907"]
+    },
+    {
+      "id": "570",
+      "schematicId": "gold-bar",
+      "name": "Gold Bar",
+      "lat": 47.857779,
+      "lon": -121.701767,
+      "lines": ["271"],
+      "platformIds": ["570"],
+      "departureRouteIds": ["270", "271"]
+    },
+    {
+      "id": "hwy-99-196th",
+      "schematicId": "hwy-99-196th",
+      "name": "Hwy 99 & 196th St SW",
+      "lat": 47.820787,
+      "lon": -122.315656,
+      "lines": ["701", "703"],
+      "platformIds": ["2764", "3225", "3246", "3247"],
+      "departureRouteIds": ["701", "703"]
+    },
+    {
+      "id": "lccst",
+      "schematicId": "lynnwood",
+      "name": "Lynnwood City Center Station",
+      "lat": 47.815992,
+      "lon": -122.296425,
+      "lines": ["102", "201", "202", "703"],
+      "platformIds": [
+        "2035",
+        "2107",
+        "2108",
+        "2109",
+        "2110",
+        "2115",
+        "2116",
+        "2117",
+        "2119",
+        "2120",
+        "2167",
+        "2168",
+        "2543",
+        "3227",
+        "3244",
+        "3311"
+      ],
+      "departureRouteIds": [
+        "102",
+        "103",
+        "112",
+        "114",
+        "117",
+        "120",
+        "130",
+        "166",
+        "201",
+        "202",
+        "703",
+        "901",
+        "903",
+        "904",
+        "905"
+      ]
+    },
+    {
+      "id": "marpr",
+      "schematicId": "mariner",
+      "name": "Mariner Park & Ride",
+      "lat": 47.880001,
+      "lon": -122.238632,
+      "lines": ["201", "202"],
+      "platformIds": ["2103", "2104", "2105", "2106"],
+      "departureRouteIds": ["101", "106", "109", "201", "202"]
+    },
+    {
+      "id": "mcppr",
+      "schematicId": "mccollum",
+      "name": "McCollum Park Park & Ride",
+      "lat": 47.879457,
+      "lon": -122.220638,
+      "lines": ["703"],
+      "platformIds": ["169", "2091", "3224"],
+      "departureRouteIds": ["106", "109", "703", "901"]
+    },
+    {
+      "id": "monpr",
+      "schematicId": "monroe",
+      "name": "Monroe Park & Ride",
+      "lat": 47.868181,
+      "lon": -121.995769,
+      "lines": ["271"],
+      "platformIds": ["1928"],
+      "departureRouteIds": ["270", "271", "908"]
+    },
+    {
+      "id": "seaway",
+      "schematicId": "seaway",
+      "name": "Seaway Transit Center",
+      "lat": 47.930222,
+      "lon": -122.259948,
+      "lines": ["702"],
+      "platformIds": ["3017", "3138", "3184", "3185"],
+      "departureRouteIds": ["103", "702", "907"]
+    },
+    {
+      "id": "185i5",
+      "schematicId": "shoreline-north",
+      "name": "Shoreline North/185th Station",
+      "lat": 47.763984,
+      "lon": -122.322315,
+      "lines": ["701"],
+      "platformIds": ["3267", "3382"],
+      "departureRouteIds": ["701"]
+    },
+    {
+      "id": "sptc",
+      "schematicId": "smokey-point",
+      "name": "Smokey Point Transit Center",
+      "lat": 48.154797,
+      "lon": -122.183646,
+      "lines": ["201", "202", "230"],
+      "platformIds": ["1449", "1594", "1847", "2058", "2460", "486"],
+      "departureRouteIds": ["201", "202", "209", "220", "230", "240", "905", "907"]
+    },
+    {
+      "id": "snohomish",
+      "schematicId": "snohomish",
+      "name": "Snohomish, 2nd St & Ave A",
+      "lat": 47.912965,
+      "lon": -122.093744,
+      "lines": ["271"],
+      "platformIds": ["1629", "241"],
+      "departureRouteIds": ["270", "271", "908"]
+    },
+    {
+      "id": "state-100th",
+      "schematicId": "state-100th",
+      "name": "State Ave & 100th St NE",
+      "lat": 48.086515,
+      "lon": -122.170817,
+      "lines": ["201", "202"],
+      "platformIds": ["1444", "1522", "2690", "950"],
+      "departureRouteIds": ["201", "202"]
+    },
+    {
+      "id": "state-grove",
+      "schematicId": "state-grove",
+      "name": "State Ave & Grove St",
+      "lat": 48.061892,
+      "lon": -122.176752,
+      "lines": ["201", "202"],
+      "platformIds": ["1033", "1528"],
+      "departureRouteIds": ["201", "202", "222"]
+    },
+    {
+      "id": "sulpr",
+      "schematicId": "sultan",
+      "name": "Sultan Park & Ride",
+      "lat": 47.863703,
+      "lon": -121.802124,
+      "lines": ["271"],
+      "platformIds": ["1929", "548"],
+      "departureRouteIds": ["270", "271"]
+    },
+    {
+      "id": "trillium",
+      "schematicId": "trillium",
+      "name": "Trillium Blvd",
+      "lat": 47.871586,
+      "lon": -122.21708,
+      "lines": ["702", "703"],
+      "platformIds": ["3027", "3046"],
+      "departureRouteIds": ["702", "703"]
+    }
+  ]
+}
