@@ -79,9 +79,9 @@ function compile() {
     new RegExp(`^(?<core>${core}),? ${eitherDay(joins)}${reason}$`, "iu"),
   ];
   // Long enough for an agency named together with another.
-  const named = subject.replace("]+ )", "]+,? )").replace("{1,6}", "{1,8}");
-  const lostService = String.raw`(?:(?:there (?:will be|is) )?no (?:[\p{L}&'-]+,? ){0,6}services?(?: (?:at all|in operation|will (?:operate|run)))?|${named}will not (?:(?:be )?(?:operate|run|operating|running)|(?:operate|provide) (?:(?:bus|transit|public) )?service))`;
-  const closedAgency = String.raw`(?:we(?: are|'re| will be) (?:only )?closed(?: only)?|${named}(?:(?:will be|is|are) )?closed)`;
+  const named = subject.replace("{1,6}", "{1,8}");
+  const lostService = String.raw`(?:(?:there (?:will be|is) )?no (?:[\p{L}&'-]+ ){0,4}service|${named}will not (?:(?:be )?(?:operate|run|operating|running)|provide (?:(?:bus|transit|public) )?service))`;
+  const closedAgency = String.raw`(?:we(?: are|'re| will be) (?:only )?closed(?: only)?|${named}will be closed)`;
   const spanishDay = (n: number) =>
     String.raw`(?:el )?(?:(?:dia de )?(?<holiday${n}>navidad|ano nuevo)(?:,? | ?\( ?))?(?:(?<weekday${n}>${SPANISH_WEEKDAYS.join("|")}),? )?(?<day${n}>\d{1,2}) de (?<month${n}>${Object.keys(SPANISH_MONTHS).join("|")})(?: del? (?<year${n}>\d{4}))?(?: ?\))?`;
   const office = String.raw`(?:customer (?:service|care)|administrati(?:ve|on)|business) (?:cent(?:er|re)s?|offices?|counters?)`;

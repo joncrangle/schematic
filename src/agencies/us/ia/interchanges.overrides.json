@@ -96,6 +96,21 @@
           "stationName": "UI Main Hospital"
         }
       ]
+    },
+    {
+      "id": "davenport-citibus-flixbus-us-gtc",
+      "endpoints": [
+        {
+          "agencyId": "davenport-citibus",
+          "stationId": "gtc",
+          "stationName": "Ground Transportation Center"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Davenport (Ground Transportation)",
+          "feedStopIds": ["f969a31c-1a36-405e-aca7-27a1386c8166"]
+        }
+      ]
     }
   ],
   "exclusions": [

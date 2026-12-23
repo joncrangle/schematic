@@ -86,8 +86,6 @@ import cdtaManifestRaw from "./us/ny/cdta/manifest.json";
 import cdtaSchematicRaw from "./us/ny/cdta/schematic.json";
 import altoonaAmtranManifestRaw from "./us/pa/altoona-amtran/manifest.json";
 import altoonaAmtranSchematicRaw from "./us/pa/altoona-amtran/schematic.json";
-import bloomingtonTransitManifestRaw from "./us/in/bloomington-transit/manifest.json";
-import bloomingtonTransitSchematicRaw from "./us/in/bloomington-transit/schematic.json";
 import indygoManifestRaw from "./us/in/indygo/manifest.json";
 import indygoSchematicRaw from "./us/in/indygo/schematic.json";
 import valleyMetroRoanokeManifestRaw from "./us/va/valley-metro-roanoke/manifest.json";
@@ -680,10 +678,8 @@ import hartransitManifestRaw from "./us/ct/hartransit/manifest.json";
 import hartransitSchematicRaw from "./us/ct/hartransit/schematic.json";
 import davenportCitibusManifestRaw from "./us/ia/davenport-citibus/manifest.json";
 import davenportCitibusSchematicRaw from "./us/ia/davenport-citibus/schematic.json";
-import transfortManifestRaw from "./us/co/transfort/manifest.json";
-import transfortSchematicRaw from "./us/co/transfort/schematic.json";
-import valleyRegionalTransitManifestRaw from "./us/id/valley-regional-transit/manifest.json";
-import valleyRegionalTransitSchematicRaw from "./us/id/valley-regional-transit/schematic.json";
+import wausauMetroRideManifestRaw from "./us/wi/wausau-metro-ride/manifest.json";
+import wausauMetroRideSchematicRaw from "./us/wi/wausau-metro-ride/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -1052,10 +1048,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(duluthTransitManifestRaw, duluthTransitSchematicRaw),
   lazyDefinition(westmorelandTransitManifestRaw, westmorelandTransitSchematicRaw),
   lazyDefinition(hartransitManifestRaw, hartransitSchematicRaw),
-  lazyDefinition(ncrtdManifestRaw, ncrtdSchematicRaw),
   lazyDefinition(altoonaAmtranManifestRaw, altoonaAmtranSchematicRaw),
   lazyDefinition(davenportCitibusManifestRaw, davenportCitibusSchematicRaw),
-  lazyDefinition(transfortManifestRaw, transfortSchematicRaw),
-  lazyDefinition(bloomingtonTransitManifestRaw, bloomingtonTransitSchematicRaw),
-  lazyDefinition(valleyRegionalTransitManifestRaw, valleyRegionalTransitSchematicRaw),
+  lazyDefinition(wausauMetroRideManifestRaw, wausauMetroRideSchematicRaw),
 ];

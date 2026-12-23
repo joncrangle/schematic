@@ -1,0 +1,122 @@
+{
+  "id": "wausau-metro-ride",
+  "name": "Wausau Metro Ride",
+  "shortName": "Metro Ride",
+  "serviceArea": "Wausau, Wisconsin",
+  "brandColor": "#1D4F91",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wi"
+  },
+  "bounds": [
+    {
+      "minLat": 44.9307,
+      "maxLat": 45.003,
+      "minLon": -89.7047,
+      "maxLon": -89.5986
+    }
+  ],
+  "focus": {
+    "lat": 44.95934,
+    "lon": -89.62456
+  },
+  "cityPresets": [
+    {
+      "name": "Transit Center",
+      "lat": 44.95934,
+      "lon": -89.62456
+    },
+    {
+      "name": "Northcentral Technical College",
+      "lat": 44.9863,
+      "lon": -89.6474
+    }
+  ],
+  "routeShortNames": {
+    "7163": "A",
+    "7164": "B",
+    "7165": "D",
+    "7166": "G",
+    "7167": "H",
+    "7168": "I",
+    "7169": "J",
+    "7170": "X1",
+    "7171": "X2",
+    "7172": "X3",
+    "7173": "X4",
+    "7174": "X5",
+    "7176": "X6",
+    "7177": "X7",
+    "7178": "X9",
+    "7179": "NVI",
+    "7180": "Grocery"
+  },
+  "popularSurfaceRoutes": ["7163", "7164", "7165", "7166", "7167", "7168", "7169", "7178"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Wausau Metro Ride (City of Wausau), data via GMV Syncromatics",
+    "url": "https://wausaumetroride.com/gtfs",
+    "license": "Published for the City of Wausau through GMV Syncromatics. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Wausau Metro Ride GTFS",
+        "url": "https://wausaumetroride.com/gtfs",
+        "cacheFileName": "wausau-metro-ride-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1D4F91",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://wausaumetroride.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://wausaumetroride.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://wausaumetroride.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["A", "B", "D", "G", "H", "I", "J"],
+    "routeLineMap": {
+      "7163": "A",
+      "7164": "B",
+      "7165": "D",
+      "7166": "G",
+      "7167": "H",
+      "7168": "I",
+      "7169": "J"
+    }
+  }
+}

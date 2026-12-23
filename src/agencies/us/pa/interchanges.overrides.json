@@ -19,30 +19,6 @@
   "exclusions": [
     {
       "left": {
-        "agencyId": "colts",
-        "stationName": "WALMART PITTSI",
-        "feedStopIds": ["2841"]
-      },
-      "right": {
-        "agencyId": "lcta",
-        "stationName": "Walmart Pittston",
-        "stationId": "walmart-pittston"
-      }
-    },
-    {
-      "left": {
-        "agencyId": "colts",
-        "stationName": "WALMART PITTS O",
-        "feedStopIds": ["2840"]
-      },
-      "right": {
-        "agencyId": "lcta",
-        "stationName": "Walmart Pittston",
-        "stationId": "walmart-pittston"
-      }
-    },
-    {
-      "left": {
         "agencyId": "altoona-amtran",
         "stationName": "Washington Ave. & 9th St.",
         "feedStopIds": ["711"]
