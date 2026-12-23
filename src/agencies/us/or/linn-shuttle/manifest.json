@@ -128,7 +128,18 @@
     }
   ],
   "alertInterpretation": {
-    "datedSentencesTimezone": "America/Los_Angeles",
+    "statedClosures": [
+      {
+        "date": "2026-12-24",
+        "text": "The Linn Shuttle and Sweet Home Transportation will not be running on Christmas Eve and Christmas Day.",
+        "url": "https://linnshuttle.com/"
+      },
+      {
+        "date": "2026-12-25",
+        "text": "The Linn Shuttle and Sweet Home Transportation will not be running on Christmas Eve and Christmas Day.",
+        "url": "https://linnshuttle.com/"
+      }
+    ],
     "lineIds": ["429", "1123", "1441"],
     "rules": [
       {
