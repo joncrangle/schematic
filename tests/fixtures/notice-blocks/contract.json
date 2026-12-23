@@ -1128,6 +1128,28 @@
           "updatedAt": 1802188715000
         }
       ]
+    },
+    {
+      "name": "ends a captioned closure when service resumes, but not when one route does",
+      "noticeBlocks": {
+        "block": ".card"
+      },
+      "html": "<!doctype html><html><head><title>Board</title></head><body><ul><li class=\"card\"><h1>Holiday closure</h1><p>Effective 03/25/2027</p><p>Fictional Transit will be closed on Thursday, March 25th.</p><p>Service will resume as usual on Friday, March 26th.</p></li><li class=\"card\"><h1>Holiday schedule</h1><p>Effective 03/18/2027</p><p>Fictional Transit will be closed on Thursday, March 18th.</p><p>Route 4 service will resume on Friday, March 19th.</p></li></ul></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#holiday-closure",
+          "title": "Holiday closure",
+          "description": "Effective 03/25/2027\nFictional Transit will be closed on Thursday, March 25th.\nService will resume as usual on Friday, March 26th.\n[Details](https://example.test/notices)",
+          "startsAt": 1805947200000,
+          "endsAt": 1806033600000
+        },
+        {
+          "id": "https://example.test/notices#holiday-schedule",
+          "title": "Holiday schedule",
+          "description": "Effective 03/18/2027\nFictional Transit will be closed on Thursday, March 18th.\nRoute 4 service will resume on Friday, March 19th.\n[Details](https://example.test/notices)",
+          "startsAt": 1805342400000
+        }
+      ]
     }
   ],
   "monthLink": "Rider Alert",

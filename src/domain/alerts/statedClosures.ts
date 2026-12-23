@@ -28,6 +28,7 @@ import {
   closingCalendar,
   closureCards,
   exceptedHolidays,
+  fixedRouteTable,
   holidayDate,
   isBesideService,
   isEarlyDay,
@@ -1501,7 +1502,23 @@ function addedClosures(
     timeZone,
   );
   const hasRoutes = namesRoutes(alert);
-  const stated = sentenceClosures(alert, text, publication, agency, now);
+  const table = fixedRouteTable(plain(alert.title), text, now, agency.jurisdiction?.country);
+  const { updated: today } = publicationOf({ ...alert, updatedAt: now }, timeZone);
+  // A standing table lists the whole year, so only its near days are stated.
+  const tabled = (days: readonly number[], what: string) =>
+    days
+      .filter((day) => Math.abs(day - today) <= NEAR)
+      .map((day) => {
+        const date = new Date(day).toLocaleDateString("en-US", {
+          dateStyle: "long",
+          timeZone: "UTC",
+        });
+        return [day, `${what} service on ${date}.`] as const;
+      });
+  const reduced = new Map(table && tabled(table.reduced, "Reduced"));
+  const stated = table
+    ? { closures: new Map([...tabled(table.closed, "No"), ...reduced]), isDoubted: false }
+    : sentenceClosures(alert, text, publication, agency, now);
   const labelled = labelledClosures(alert, text, publication, agency);
   const partial = new Map([
     ...closuresExcept(alert, text, publication, agency),
@@ -1546,9 +1563,9 @@ function addedClosures(
         title: sentence,
         description: sentence,
         noticeText: text,
-        statedClosure: true,
+        statedClosure: reduced.has(day) ? undefined : true,
         sourceTranslations: undefined,
-        effect: "NO_SERVICE",
+        effect: reduced.has(day) ? "REDUCED_SERVICE" : "NO_SERVICE",
         agencyWide: hasRoutes || routeIds ? undefined : true,
         ...(routeIds ? { routeIds, targets: undefined } : {}),
         startsAt: period.startsAt,
@@ -1558,7 +1575,7 @@ function addedClosures(
       },
     ];
   });
-  const { updated: today } = publicationOf({ ...alert, updatedAt: now }, timeZone);
+  if (table) return { added, isEveryDayRead: true };
   const isEveryDayRead =
     closures.size > 0 &&
     !stated.isDoubted &&
