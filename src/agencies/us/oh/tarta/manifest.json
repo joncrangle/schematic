@@ -1,0 +1,214 @@
+{
+  "id": "tarta",
+  "name": "Toledo Area Regional Transit Authority",
+  "shortName": "TARTA",
+  "serviceArea": "Toledo and Lucas County, Ohio",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "oh"
+  },
+  "bounds": [
+    {
+      "minLat": 41.585,
+      "maxLat": 41.731,
+      "minLon": -83.72,
+      "maxLon": -83.458
+    },
+    {
+      "minLat": 41.544,
+      "maxLat": 41.585,
+      "minLon": -83.6,
+      "maxLon": -83.56
+    }
+  ],
+  "focus": {
+    "lat": 41.65655,
+    "lon": -83.53238
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown Transit Hub",
+      "lat": 41.65655,
+      "lon": -83.53238
+    },
+    {
+      "name": "Franklin Park Mall",
+      "lat": 41.69411,
+      "lon": -83.63721
+    },
+    {
+      "name": "Meijer Alexis",
+      "lat": 41.72201,
+      "lon": -83.5112
+    },
+    {
+      "name": "Walmart Central",
+      "lat": 41.67457,
+      "lon": -83.68237
+    }
+  ],
+  "popularSurfaceRoutes": ["0200", "0500", "1900", "3100", "1000", "3200", "1700", "2000"],
+  "routeShortNames": {
+    "0200": "2",
+    "0300": "3",
+    "0500": "5",
+    "1000": "10",
+    "1200": "12",
+    "1500": "15",
+    "1600": "16",
+    "1700": "17",
+    "1800": "18",
+    "1900": "19",
+    "2000": "20",
+    "2200": "22",
+    "2600": "26",
+    "2700": "27",
+    "3100": "31",
+    "3200": "32",
+    "3300": "33",
+    "3400": "34"
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Toledo Area Regional Transit Authority (TARTA), data via ETA Transit Systems",
+    "url": "https://www.tarta.com/",
+    "license": "Published by ETA Transit Systems for TARTA. No explicit open-data licence or reuse terms were found for the GTFS and GTFS-RT files. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "TARTA GTFS",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/tarta.etaspot.net/gtfs.zip",
+        "cacheFileName": "tarta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#134AFF",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/tarta.etaspot.net/position_updates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/tarta.etaspot.net/trip_updates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "predictionTimeSource": "static-with-delay",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://s3.amazonaws.com/etatransit.gtfs/tarta.etaspot.net/alerts.pb",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": [
+      "0200",
+      "0300",
+      "0500",
+      "1000",
+      "1200",
+      "1500",
+      "1600",
+      "1700",
+      "1800",
+      "1900",
+      "2000",
+      "2200",
+      "2600",
+      "2700",
+      "3100",
+      "3200",
+      "3300",
+      "3400"
+    ],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "route cancelled",
+            "route canceled",
+            "routes cancelled",
+            "routes canceled",
+            "service cancelled",
+            "service canceled",
+            "service is cancelled",
+            "service is canceled",
+            "not running",
+            "will not be running",
+            "not operating",
+            "will not run",
+            "will not operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["cancelled", "canceled", "cancellation", "delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}
