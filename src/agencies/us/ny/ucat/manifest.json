@@ -213,6 +213,18 @@
   "alertInterpretation": {
     "datedSentencesTimezone": "America/New_York",
     "lineIds": ["KPL", "KS", "E", "UPL", "Z", "X", "BLUE", "YEL"],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "As a reminder, there is no service on Friday, December 25 (Christmas Day) and Friday, January 1, 2027 (New Years Day) per the holiday schedule.",
+        "url": "https://ucat.ulstercountyny.gov/service-alerts/2026/12/2026-holiday-schedule/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "As a reminder, there is no service on Friday, December 25 (Christmas Day) and Friday, January 1, 2027 (New Years Day) per the holiday schedule.",
+        "url": "https://ucat.ulstercountyny.gov/service-alerts/2026/12/2026-holiday-schedule/"
+      }
+    ],
     "routeLineMap": {
       "3846": "KPL",
       "4069": "KPL",
@@ -235,9 +247,9 @@
       {
         "priority": 610,
         "match": {
-          "sourceField": "closedDaysRead",
-          "sourceValue": true,
-          "textPatterns": ["\\bservice will end early\\b"]
+          "textPatterns": [
+            "\\bservice will end early on thursday, december 24 \\(christmas eve\\) and thursday, december 31\\b"
+          ]
         },
         "result": {
           "kind": "delay",

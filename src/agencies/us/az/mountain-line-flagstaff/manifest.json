@@ -113,7 +113,26 @@
       "6270": ["Route 66"],
       "6712": ["Route 8"]
     },
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Friday, Dec. 25: No service",
+        "url": "https://mountainline.syncromatics.com/gtfs-rt/alerts"
+      }
+    ],
     "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": [
+            "\\bthursday, dec\\. 24: weekend/holiday schedule friday, dec\\. 25: no service\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
       {
         "priority": 50,
         "match": {

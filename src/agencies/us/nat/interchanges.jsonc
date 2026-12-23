@@ -777,7 +777,18 @@
       {
         "agencyId": "dutchess-county-transit",
         "stationName": "Poughkeepsie Train Station",
-        "stationId": "train-station"
+        "stationId": "train-station",
+        "feedStopIds": [
+          "2",
+          "289",
+          "3",
+          "371",
+          "378",
+          "379",
+          "380",
+          "395",
+          "84"
+        ]
       },
       {
         "agencyId": "metro-north",
@@ -5617,6 +5628,23 @@
     }
   },
   {
+    "id": "flixbus-us-great-greenville-butterfieldtransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Greenville GK Butterfield Trans Ctr",
+        "feedStopIds": [
+          "1d755cf8-fab3-4fe8-894e-0e5b1c5b6cde"
+        ]
+      },
+      {
+        "agencyId": "great-greenville",
+        "stationName": "Butterfield Transit Center",
+        "stationId": "butterfield"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-green-bay-metro-transitcenter",
     "endpoints": [
       {
@@ -6211,6 +6239,23 @@
         "agencyId": "lorain-county-transit",
         "stationName": "Community Center",
         "stationId": "community-center"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-lower-anthracite-transit-weisymca",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Sunbury Bus Stop",
+        "feedStopIds": [
+          "0419d373-a5ed-4d2e-83ce-5e71ec77c580"
+        ]
+      },
+      {
+        "agencyId": "lower-anthracite-transit",
+        "stationName": "Weis / YMCA",
+        "stationId": "weis-ymca"
       }
     ]
   },
@@ -7353,7 +7398,7 @@
     ]
   },
   {
-    "id": "flixbus-us-the-jule-intermodal",
+    "id": "flixbus-us-the-jule-intermodaltransfer",
     "endpoints": [
       {
         "agencyId": "flixbus-us",

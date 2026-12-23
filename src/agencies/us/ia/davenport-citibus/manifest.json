@@ -106,7 +106,36 @@
       "76117": "10"
     },
     "datedSentencesTimezone": "America/Chicago",
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "BUS SERVICE ROUTES WILL STOP AT 3PM ON THURSDAY DECEMBER 24TH, 2026 AND WE WILL BE CLOSED ON CHRISTMAS DAY.",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/citibuspublic.etaspot.net/alerts.pb"
+      }
+    ],
     "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": ["\\bour industrial route will not run on december 24th\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": [
+            "\\bwill stop at 3pm on thursday december 24th, 2026 and we will be closed on christmas day\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
       {
         "priority": 200,
         "raisesOnly": true,
