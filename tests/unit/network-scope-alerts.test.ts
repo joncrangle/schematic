@@ -298,11 +298,11 @@ describe("network-scope push delivery", () => {
       tick.map(({ payload }) => payload.data?.alertId),
     );
 
-  it("silences a line's all-clear that a network suspension covers", async () => {
+  it("keeps a line's all-clear until a network suspension ends", async () => {
     expect(await pushedAlerts(interpret(onLine), interpret(suspension), interpret())).toEqual([
       ["local"],
       ["storm"],
-      ["storm"],
+      ["local", "storm"],
     ]);
   });
 

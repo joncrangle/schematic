@@ -548,8 +548,9 @@ A complete live read holds a delivered row, sending no all-clear and keeping it
   windows recovers. A merged upcoming notice always holds, because its windows
   cannot be told apart. A row sharing an incident key with a held row, or with a
   row whose upstream ID is still severe, is held with it.
-- A severe or held notice still reaches the row's line or route, and no other
-  outstanding row for that target can send the all-clear. A held network-scope
+- A severe or held notice still reaches the row's line or route. The row waits
+  itself, whichever other rows are outstanding for that target, because their
+  notices may move, ease or end unheard first. A held network-scope
   notice reaches every target. So does a severe or held trip-only notice, or a
   severe copy of one, with a trip on no known route, whether or not its other
   trips resolved, because nothing rules the target out. A row with no line or
@@ -681,8 +682,8 @@ the same ID, therefore delays the all-clear until it is removed or ends.
 
 A held row records `lapsed_since`. It no longer suppresses a push, so a notice
 that turns severe again notifies again, under the same or a new upstream ID. A
-held row also keeps its all-clear through a closed commute window and through the
-disruptions that silence other rows, and sends it afterwards.
+held row also keeps its all-clear through a closed commute window and through
+network disruptions, and sends it afterwards.
 
 A severe push that backoff, a rejection, a refused claim or an exhausted query
 budget kept from a recipient inside the commute window is recorded as
@@ -695,7 +696,8 @@ the notice's current wording if that still reaches the recipient's line, route
 or favourites, and otherwise only names the target. Such a late push is
 recorded as held, and its claim is refused if the incident was delivered since
 it became owed. The row closes as `cleared_silent` once the incident is
-delivered, the rider receives newer wording of that notice, the favourite is
+delivered, the rider receives newer wording of that notice, the rider has, for
+the same line or route, the notice that now lists it as merged, the favourite is
 removed, or the notice leaves a complete read. A partial read closes it only
 when the notice is missing and the row is at least a day old, and never while an
 `emptyIsStale` feed reads empty. A recipient with
@@ -719,14 +721,19 @@ retried.
 
 Other rows are recorded `cleared_silent` inside a commute window. A row closes
 that way while a severe or held notice reaches its line or route and another
-outstanding row for the target, such as the second notice on a route, will send
-the all-clear. Rows for one target that end together send one all-clear and close
-the rest. One all-clear also closes every row with its incident key. A row that
-was never held is silenced when its incident ends while a severe network
-disruption is current, if it is in the recipient's language. A delivery with no
-line or route is also silenced while any network disruption, degraded included,
-is current or any severe alert still matches the subscriber. A silenced row gets
-no later all-clear, and a recurrence pushes again.
+ended row already waits to send the target's all-clear. A row whose own notice is
+still severe or held never stands in for it, and a trips-only or station row
+stands in only for its own kind. Rows for one target that end together send one
+all-clear and close the rest. One all-clear also closes every row with its
+incident key. A silenced row gets no later all-clear, and a recurrence pushes
+again.
+
+A row whose incident ends while a severe network disruption is current waits for
+that disruption to end. A delivery with no line or route also waits while any
+network disruption, degraded included, is current or any severe alert still
+matches the subscriber. A closed day the manifest records waits only for severe
+notices that reach the subscriber and, on a partial read, for their other
+outstanding pushes. A delay changes its wording alone.
 
 A row in the recipient's previous language that has left the severe set, but that
 a severe notice keeps for its target, is recorded as held instead. A row with no
