@@ -1,0 +1,593 @@
+{
+  "viewBoxWidth": 1600,
+  "viewBoxHeight": 1040,
+  "lines": [
+    {
+      "id": "3629",
+      "name": "100",
+      "color": "#A20F15",
+      "points": [
+        {
+          "x": 850,
+          "y": 420
+        },
+        {
+          "x": 1110,
+          "y": 680
+        },
+        {
+          "x": 1150,
+          "y": 680
+        },
+        {
+          "x": 1360,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "3630",
+      "name": "300",
+      "color": "#A5E5D9",
+      "points": [
+        {
+          "x": 1150,
+          "y": 680
+        },
+        {
+          "x": 1134,
+          "y": 696
+        },
+        {
+          "x": 1040,
+          "y": 696
+        },
+        {
+          "x": 976,
+          "y": 760
+        },
+        {
+          "x": 880,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "3631",
+      "name": "305",
+      "color": "#007D78",
+      "points": [
+        {
+          "x": 1150,
+          "y": 680
+        },
+        {
+          "x": 1150,
+          "y": 700
+        },
+        {
+          "x": 1030,
+          "y": 820
+        },
+        {
+          "x": 900,
+          "y": 820
+        },
+        {
+          "x": 820,
+          "y": 820
+        },
+        {
+          "x": 770,
+          "y": 870
+        },
+        {
+          "x": 700,
+          "y": 940
+        }
+      ]
+    },
+    {
+      "id": "3633",
+      "name": "400",
+      "color": "#77297D",
+      "points": [
+        {
+          "x": 650,
+          "y": 140
+        },
+        {
+          "x": 520,
+          "y": 140
+        },
+        {
+          "x": 420,
+          "y": 240
+        },
+        {
+          "x": 300,
+          "y": 360
+        },
+        {
+          "x": 230,
+          "y": 430
+        }
+      ]
+    },
+    {
+      "id": "3635",
+      "name": "700",
+      "color": "#ED218A",
+      "points": [
+        {
+          "x": 650,
+          "y": 140
+        },
+        {
+          "x": 650,
+          "y": 220
+        },
+        {
+          "x": 850,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "3637",
+      "name": "800",
+      "color": "#00A94F",
+      "points": [
+        {
+          "x": 850,
+          "y": 420
+        },
+        {
+          "x": 780,
+          "y": 490
+        },
+        {
+          "x": 520,
+          "y": 490
+        },
+        {
+          "x": 344,
+          "y": 490
+        },
+        {
+          "x": 284,
+          "y": 430
+        },
+        {
+          "x": 230,
+          "y": 430
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "durham",
+      "name": "Durham Station",
+      "x": 650,
+      "y": 140,
+      "lines": ["3633", "3635"],
+      "terminal": true,
+      "label": {
+        "x": 650,
+        "y": 106,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "duke",
+      "name": "Duke Medical Center",
+      "x": 520,
+      "y": 140,
+      "lines": ["3633"],
+      "label": {
+        "x": 534,
+        "y": 188,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "south-square",
+      "name": "South Square",
+      "x": 420,
+      "y": 240,
+      "lines": ["3633"],
+      "label": {
+        "x": 386,
+        "y": 246,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "franklin",
+      "name": "Franklin St & Eastgate",
+      "x": 300,
+      "y": 360,
+      "lines": ["3633"],
+      "label": {
+        "x": 266,
+        "y": 366,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "unc",
+      "name": "UNC Hospitals",
+      "x": 230,
+      "y": 430,
+      "lines": ["3633", "3637"],
+      "terminal": true,
+      "label": {
+        "x": 230,
+        "y": 478,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "southpoint",
+      "name": "Southpoint",
+      "x": 520,
+      "y": 490,
+      "lines": ["3637"],
+      "label": {
+        "x": 520,
+        "y": 536,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rtc",
+      "name": "Regional Transit Center",
+      "x": 850,
+      "y": 420,
+      "lines": ["3629", "3635", "3637"],
+      "terminal": true,
+      "label": {
+        "x": 884,
+        "y": 426,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "meredith",
+      "name": "Meredith College",
+      "x": 1000,
+      "y": 570,
+      "lines": ["3629"],
+      "label": {
+        "x": 1034,
+        "y": 576,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "union",
+      "name": "Raleigh Union Station",
+      "x": 1150,
+      "y": 680,
+      "lines": ["3629", "3630", "3631"],
+      "label": {
+        "x": 1180,
+        "y": 722,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "goraleigh",
+      "name": "GoRaleigh Station",
+      "x": 1360,
+      "y": 680,
+      "lines": ["3629"],
+      "terminal": true,
+      "label": {
+        "x": 1360,
+        "y": 726,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cary",
+      "name": "Cary Depot",
+      "x": 880,
+      "y": 760,
+      "lines": ["3630"],
+      "terminal": true,
+      "label": {
+        "x": 846,
+        "y": 766,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lake-pine",
+      "name": "Lake Pine Plaza",
+      "x": 900,
+      "y": 820,
+      "lines": ["3631"],
+      "label": {
+        "x": 900,
+        "y": 866,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "apex",
+      "name": "Apex",
+      "x": 770,
+      "y": 870,
+      "lines": ["3631"],
+      "label": {
+        "x": 736,
+        "y": 876,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "holly-springs",
+      "name": "Holly Springs",
+      "x": 700,
+      "y": 940,
+      "lines": ["3631"],
+      "terminal": true,
+      "label": {
+        "x": 666,
+        "y": 946,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "3629": ["rtc", "meredith", "union", "goraleigh"],
+    "3630": ["union", "cary"],
+    "3631": ["union", "lake-pine", "apex", "holly-springs"],
+    "3633": ["durham", "duke", "south-square", "franklin", "unc"],
+    "3635": ["durham", "rtc"],
+    "3637": ["rtc", "southpoint", "unc"]
+  },
+  "stationAliases": {
+    "id:12805": "durham",
+    "id:12733": "durham",
+    "id:12616": "duke",
+    "id:1560": "duke",
+    "id:1561": "duke",
+    "id:12618": "duke",
+    "id:1068": "south-square",
+    "id:12608": "south-square",
+    "id:1500": "franklin",
+    "id:1502": "franklin",
+    "id:1501": "franklin",
+    "id:1499": "franklin",
+    "id:1428": "unc",
+    "id:12154": "southpoint",
+    "id:12855": "southpoint",
+    "id:1733": "rtc",
+    "id:12228": "meredith",
+    "id:1853": "meredith",
+    "id:12720": "union",
+    "id:12724": "union",
+    "id:12705": "union",
+    "id:2214": "goraleigh",
+    "id:1718": "cary",
+    "id:1594": "lake-pine",
+    "id:12148": "apex",
+    "id:12136": "apex",
+    "id:12687": "holly-springs"
+  },
+  "badges": [
+    {
+      "line": "3629",
+      "num": "100",
+      "x": 1094,
+      "y": 612,
+      "color": "#A20F15",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3630",
+      "num": "300",
+      "x": 960,
+      "y": 726,
+      "color": "#A5E5D9",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3631",
+      "num": "305",
+      "x": 1100,
+      "y": 782,
+      "color": "#007D78",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3633",
+      "num": "400",
+      "x": 398,
+      "y": 196,
+      "color": "#77297D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3635",
+      "num": "700",
+      "x": 786,
+      "y": 308,
+      "color": "#ED218A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3637",
+      "num": "800",
+      "x": 660,
+      "y": 524,
+      "color": "#00A94F",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 130,
+      "maxX": 1560,
+      "minY": 50,
+      "maxY": 1030
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -79.052,
+    "refLonEast": -78.639,
+    "refXWest": 230,
+    "refXEast": 1360,
+    "refLatNorth": 35.996,
+    "refLatSouth": 35.652,
+    "refYNorth": 140,
+    "refYSouth": 940
+  },
+  "stationIndex": [
+    {
+      "id": "apex",
+      "schematicId": "apex",
+      "name": "Apex",
+      "lat": 35.669635,
+      "lon": -78.836741,
+      "lines": ["3631"],
+      "platformIds": ["12136", "12148"],
+      "departureRouteIds": ["3631", "3646"]
+    },
+    {
+      "id": "1718",
+      "schematicId": "cary",
+      "name": "Cary Depot",
+      "lat": 35.788181,
+      "lon": -78.781819,
+      "lines": ["3630"],
+      "platformIds": ["1718"],
+      "departureRouteIds": ["3630", "3632"]
+    },
+    {
+      "id": "duke",
+      "schematicId": "duke",
+      "name": "Duke Medical Center",
+      "lat": 36.00798,
+      "lon": -78.945586,
+      "lines": ["3633"],
+      "platformIds": ["12616", "12618", "1560", "1561"],
+      "departureRouteIds": ["3633", "3634"]
+    },
+    {
+      "id": "durham",
+      "schematicId": "durham",
+      "name": "Durham Station",
+      "lat": 35.996339,
+      "lon": -78.907641,
+      "lines": ["3633", "3635"],
+      "platformIds": ["12733", "12805"],
+      "departureRouteIds": ["3633", "3634", "3635", "3636", "3640", "3641"]
+    },
+    {
+      "id": "franklin",
+      "schematicId": "franklin",
+      "name": "Franklin St & Eastgate",
+      "lat": 35.934751,
+      "lon": -79.029877,
+      "lines": ["3633"],
+      "platformIds": ["1499", "1500", "1501", "1502"],
+      "departureRouteIds": ["3633", "3634"]
+    },
+    {
+      "id": "2214",
+      "schematicId": "goraleigh",
+      "name": "GoRaleigh Station",
+      "lat": 35.77775,
+      "lon": -78.636704,
+      "lines": ["3629"],
+      "platformIds": ["2214"],
+      "departureRouteIds": ["3629"]
+    },
+    {
+      "id": "12687",
+      "schematicId": "holly-springs",
+      "name": "Holly Springs",
+      "lat": 35.632754,
+      "lon": -78.832196,
+      "lines": ["3631"],
+      "platformIds": ["12687"],
+      "departureRouteIds": ["3631"]
+    },
+    {
+      "id": "1594",
+      "schematicId": "lake-pine",
+      "name": "Lake Pine Plaza",
+      "lat": 35.745055,
+      "lon": -78.823615,
+      "lines": ["3631"],
+      "platformIds": ["1594"],
+      "departureRouteIds": ["3631"]
+    },
+    {
+      "id": "meredith",
+      "schematicId": "meredith",
+      "name": "Meredith College",
+      "lat": 35.794378,
+      "lon": -78.688472,
+      "lines": ["3629"],
+      "platformIds": ["12228", "1853"],
+      "departureRouteIds": ["3629", "3639", "3640"]
+    },
+    {
+      "id": "union",
+      "schematicId": "union",
+      "name": "Raleigh Union Station",
+      "lat": 35.777538,
+      "lon": -78.646168,
+      "lines": ["3629", "3630", "3631"],
+      "platformIds": ["12705", "12720", "12724"],
+      "departureRouteIds": ["3629", "3630", "3631", "3639", "3640", "3643", "3644"]
+    },
+    {
+      "id": "1733",
+      "schematicId": "rtc",
+      "name": "Regional Transit Center",
+      "lat": 35.874227,
+      "lon": -78.8379,
+      "lines": ["3629", "3635", "3637"],
+      "platformIds": ["1733"],
+      "departureRouteIds": ["3629", "3632", "3635", "3636", "3637", "3642", "3646"]
+    },
+    {
+      "id": "south-square",
+      "schematicId": "south-square",
+      "name": "South Square",
+      "lat": 35.966156,
+      "lon": -78.961103,
+      "lines": ["3633"],
+      "platformIds": ["1068", "12608"],
+      "departureRouteIds": ["3633", "3634"]
+    },
+    {
+      "id": "southpoint",
+      "schematicId": "southpoint",
+      "name": "Southpoint",
+      "lat": 35.903619,
+      "lon": -78.946711,
+      "lines": ["3637"],
+      "platformIds": ["12154", "12855"],
+      "departureRouteIds": ["3637", "3638"]
+    },
+    {
+      "id": "1428",
+      "schematicId": "unc",
+      "name": "UNC Hospitals",
+      "lat": 35.903536,
+      "lon": -79.051829,
+      "lines": ["3633", "3637"],
+      "platformIds": ["1428"],
+      "departureRouteIds": ["3633", "3637", "3638", "3645"]
+    }
+  ]
+}

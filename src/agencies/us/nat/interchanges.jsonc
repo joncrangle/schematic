@@ -1162,8 +1162,28 @@
           "7013",
           "7014"
         ]
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Durham Station",
+        "stationId": "durham",
+        "feedStopIds": [
+          "12184",
+          "12733",
+          "12805"
+        ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "godurham": {
+        "dx": -82.6,
+        "dy": 28
+      },
+      "gotriangle": {
+        "dx": 70.9,
+        "dy": 0
+      }
+    }
   },
   {
     "id": "amtrak-flixbus-us-greenfieldamtrak",
@@ -2892,6 +2912,46 @@
         "feedStopIds": [
           "909"
         ]
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Raleigh Union Station",
+        "stationId": "union",
+        "feedStopIds": [
+          "12705",
+          "12720",
+          "12723",
+          "12724",
+          "12731",
+          "12763"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "goraleigh": {
+        "dx": -28,
+        "dy": -28
+      },
+      "gotriangle": {
+        "dx": 74.75,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "amtrak-gotriangle-cary",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Cary",
+        "feedStopIds": [
+          "CYN"
+        ]
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Cary Depot",
+        "stationId": "cary"
       }
     ]
   },
@@ -4042,6 +4102,13 @@
         "agencyId": "chapel-hill-transit",
         "stationName": "Eubanks Park & Ride",
         "stationId": "eubanks-park-and-ride"
+      },
+      {
+        "agencyId": "gotriangle",
+        "stationName": "Eubanks Rd Park-and-Ride",
+        "feedStopIds": [
+          "1467"
+        ]
       }
     ]
   },
