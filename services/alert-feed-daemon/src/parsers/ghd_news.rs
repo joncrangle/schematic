@@ -328,7 +328,7 @@ pub async fn scrape_ghd_feed(
             Ok(items) => items,
             Err(_) => {
                 match decode_impact_article(&text, &url, &config) {
-                    Ok(entity) => article_entities.push(entity),
+                    Ok(entities) => article_entities.extend(entities),
                     Err(_) => {
                         eprintln!("[ghd] advisory subpage unsupported");
                         partial = true;
@@ -441,7 +441,7 @@ fn decode_impact_article(
     html: &str,
     url: &str,
     config: &GhdScrapeConfig<'_>,
-) -> Result<FeedEntity, Box<dyn std::error::Error + Send + Sync>> {
+) -> Result<Vec<FeedEntity>, Box<dyn std::error::Error + Send + Sync>> {
     if !html.contains("gs-news-details-meta") {
         return Err(crate::upstream::Failure::Decode.into());
     }
@@ -452,7 +452,17 @@ fn decode_impact_article(
         &Default::default(),
         config.time_zone,
     )?;
-    let notice = &notices[0];
+    notices
+        .as_array()
+        .ok_or(crate::upstream::Failure::Decode)?
+        .iter()
+        .map(impact_entity)
+        .collect()
+}
+
+fn impact_entity(
+    notice: &serde_json::Value,
+) -> Result<FeedEntity, Box<dyn std::error::Error + Send + Sync>> {
     let title = notice["title"]
         .as_str()
         .ok_or(crate::upstream::Failure::Decode)?;

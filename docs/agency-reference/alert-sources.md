@@ -1415,6 +1415,15 @@ These run after decoding, for direct and daemon sources alike:
   closed day pushes at most once. A notice that is itself severe doesn't push
   separately on that day.
 
+  Core also reads a day stated apart from its closure: a holiday label with its
+  own date ("Christmas Day - (Friday 12/25): No service"), a date heading, a
+  bullet for each day, days that share a month or year ("Dec. 25 & 26, 2026, and
+  on Jan. 1, 2027"), and a table titled as a year's holiday closings with no
+  transit service. A label whose holiday and date differ is ignored. A one-word
+  brand such as "RiverLink" stands for "Harbor RiverLink". Ticket windows, phone
+  lines, offices and the agency's own route labels don't put a closed day in
+  doubt, but a route or service that runs does.
+
   A notice whose parts each start with a numeric day, such as "12/24 - Buses run
   as normal. 12/25 - Buses do not run.", also adds its closed day. Its title must
   name exactly the same days, as in "Dec. 24 & 25", "12/24-25, 2026" or "New

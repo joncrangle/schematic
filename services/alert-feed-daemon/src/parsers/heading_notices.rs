@@ -755,7 +755,7 @@ fn decode_notice_board(
     if let Some(article) =
         decode_published_article(main, source, route_names, stop_names, time_zone)?
     {
-        return Ok(json!([article]));
+        return Ok(article);
     }
     struct Section {
         title: String,
@@ -1369,7 +1369,9 @@ fn labelled_notice_period(
     Ok(Some((starts_at, ends_at)))
 }
 
-fn article_date_range(text: &str) -> Option<String> {
+/// Extracts only an explicit date range. Days listed after "service on" each get a range,
+/// so the days between them stay clear.
+fn article_date_ranges(text: &str, publication_year: i32) -> Vec<String> {
     let tokens: Vec<_> = text.split_whitespace().collect();
     let month = |index: usize| {
         tokens.get(index).is_some_and(|token| {
@@ -1408,31 +1410,68 @@ fn article_date_range(text: &str) -> Option<String> {
             (min..=max).contains(&number.len()) && number.bytes().all(|b| b.is_ascii_digit())
         })
     };
+    let listed_day = |index: usize| {
+        let start = index
+            + usize::from(tokens.get(index).is_some_and(|t| {
+                matches!(
+                    t.trim_end_matches(',').to_ascii_lowercase().as_str(),
+                    "monday"
+                        | "tuesday"
+                        | "wednesday"
+                        | "thursday"
+                        | "friday"
+                        | "saturday"
+                        | "sunday"
+                )
+            }));
+        (month(start) && digits(start + 1, 1, 2))
+            .then(|| (start, start + 2 + usize::from(digits(start + 2, 4, 4))))
+    };
+    let month_number = |token: &str| {
+        let name = token.to_ascii_lowercase();
+        [
+            "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec",
+        ]
+        .iter()
+        .position(|month| name.starts_with(month))
+    };
     for index in 1..tokens.len() {
         if !tokens[index].eq_ignore_ascii_case("on")
             || !tokens[index - 1].eq_ignore_ascii_case("service")
         {
             continue;
         }
-        let mut start = index + 1;
-        if tokens.get(start).is_some_and(|t| {
-            matches!(
-                t.trim_end_matches(',').to_ascii_lowercase().as_str(),
-                "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday"
-            )
-        }) {
-            start += 1;
+        let mut ranges = Vec::new();
+        let mut listed = listed_day(index + 1);
+        let mut list_year = publication_year;
+        let mut previous_month = None;
+        while let Some((start, end)) = listed {
+            let date = tokens[start..end].join(" ");
+            let date = date.trim_end_matches([',', '.']);
+            let month_number = month_number(tokens[start]);
+            // A list that runs from December to January crosses into the next year.
+            let date = if end - start == 3 {
+                list_year = date[date.len() - 4..].parse().unwrap_or(list_year);
+                date.to_string()
+            } else {
+                if month_number < previous_month {
+                    list_year += 1;
+                }
+                format!("{date}, {list_year}")
+            };
+            previous_month = month_number;
+            ranges.push(format!("from {date} to {date}"));
+            let joined = tokens
+                .get(end)
+                .is_some_and(|t| t.eq_ignore_ascii_case("and") || *t == "&");
+            if !joined && !tokens[end - 1].ends_with(',') {
+                break;
+            }
+            listed = listed_day(end + usize::from(joined));
         }
-        if !month(start) || !digits(start + 1, 1, 2) {
-            continue;
+        if !ranges.is_empty() {
+            return ranges;
         }
-        let mut end = start + 2;
-        if digits(end, 4, 4) {
-            end += 1;
-        }
-        let date = tokens[start..end].join(" ");
-        let date = date.trim_end_matches([',', '.']);
-        return Some(format!("from {date} to {date}"));
     }
     for index in 0..tokens.len() {
         if !tokens[index].eq_ignore_ascii_case("from")
@@ -1457,9 +1496,9 @@ fn article_date_range(text: &str) -> Option<String> {
         if digits(end, 4, 4) {
             end += 1;
         }
-        return Some(tokens[index..end].join(" "));
+        return vec![tokens[index..end].join(" ")];
     }
-    None
+    Vec::new()
 }
 
 fn decode_update_cards(
@@ -1869,27 +1908,17 @@ fn decode_published_article(
     if title.is_empty() || !has_notice_text(&format!("{title} {description}")) {
         return Err(io::Error::other("Article is not a service notice"));
     }
-    let period_text = paragraphs
-        .iter()
-        .find_map(|line| article_date_range(line))
-        .ok_or_else(|| io::Error::other("Article has no stated retirement"))?;
     let date_text = strip_html(&publication.html());
     let posted = chrono::NaiveDate::parse_from_str(&date_text, "%b %d, %Y")
         .or_else(|_| chrono::NaiveDate::parse_from_str(&date_text, "%B %d, %Y"))
         .or_else(|_| chrono::NaiveDate::parse_from_str(&date_text, "%A, %B %d, %Y"))
         .or_else(|_| chrono::NaiveDate::parse_from_str(&date_text, "%A, %b %d, %Y"))
         .map_err(|_| io::Error::other("Invalid article publication date"))?;
-    let period =
-        crate::util::time::parse_period_lexical(Some(&period_text), time_zone, posted.year());
-    let start = period[0]
-        .start
-        .ok_or_else(|| io::Error::other("Article requires a stated period"))?;
-    let end = period[0]
-        .end
-        .ok_or_else(|| io::Error::other("Article requires a stated retirement"))?;
-    if end < start {
-        return Err(io::Error::other("Article period ends before it starts"));
-    }
+    let period_texts = paragraphs
+        .iter()
+        .map(|line| article_date_ranges(line, posted.year()))
+        .find(|ranges| !ranges.is_empty())
+        .ok_or_else(|| io::Error::other("Article has no stated retirement"))?;
     let routes: Vec<_> = route_names
         .iter()
         .filter(|(_, names)| {
@@ -1899,31 +1928,46 @@ fn decode_published_article(
         })
         .map(|(id, _)| id.clone())
         .collect();
-    let mut notice = json!({"id": format!("{source}#{}-{title}", start * 1000), "title": title, "description": description, "routes": routes,
+    let mut notices = Vec::new();
+    for period_text in &period_texts {
+        let period =
+            crate::util::time::parse_period_lexical(Some(period_text), time_zone, posted.year());
+        let start = period[0]
+            .start
+            .ok_or_else(|| io::Error::other("Article requires a stated period"))?;
+        let end = period[0]
+            .end
+            .ok_or_else(|| io::Error::other("Article requires a stated retirement"))?;
+        if end < start {
+            return Err(io::Error::other("Article period ends before it starts"));
+        }
+        let mut notice = json!({"id": format!("{source}#{}-{title}", start * 1000), "title": title, "description": description, "routes": routes,
       "start_time": chrono::DateTime::from_timestamp(start as i64, 0).unwrap().to_rfc3339_opts(chrono::SecondsFormat::Secs, true),
       "expires_at": chrono::DateTime::from_timestamp(end as i64, 0).unwrap().to_rfc3339_opts(chrono::SecondsFormat::Secs, true)});
-    if !stop_names.is_empty() {
-        let stations: Vec<_> = stop_names
-            .iter()
-            .filter(|(_, names)| {
-                names.iter().any(|name| {
-                    has_whole_token(&title, name)
-                        || ["Station", "Terminal"]
-                            .iter()
-                            .any(|kind| has_whole_token(&description, &format!("{name} {kind}")))
-                })
-            })
-            .map(|(id, _)| id.clone())
-            .collect();
-        notice["stops"] = json!(stations);
-        notice["targets"] = json!(
-            stations
+        if !stop_names.is_empty() {
+            let stations: Vec<_> = stop_names
                 .iter()
-                .map(|stop| json!({"stopId": stop}))
-                .collect::<Vec<_>>()
-        );
+                .filter(|(_, names)| {
+                    names.iter().any(|name| {
+                        has_whole_token(&title, name)
+                            || ["Station", "Terminal"].iter().any(|kind| {
+                                has_whole_token(&description, &format!("{name} {kind}"))
+                            })
+                    })
+                })
+                .map(|(id, _)| id.clone())
+                .collect();
+            notice["stops"] = json!(stations);
+            notice["targets"] = json!(
+                stations
+                    .iter()
+                    .map(|stop| json!({"stopId": stop}))
+                    .collect::<Vec<_>>()
+            );
+        }
+        notices.push(notice);
     }
-    Ok(Some(notice))
+    Ok(Some(json!(notices)))
 }
 
 pub async fn scrape(

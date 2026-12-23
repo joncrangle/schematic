@@ -103,11 +103,13 @@
       "partialOnFailure": true,
       "retireWhileFailed": true,
       "noticeBlocks": {
-        "block": ".two-thirds"
+        "block": ".two-thirds",
+        "sections": { "heading": "h3" }
       }
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/Chicago",
     "lineIds": ["1", "2", "8", "10", "11", "14", "20", "23"],
     "rules": [
       {

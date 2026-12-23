@@ -395,6 +395,31 @@
       "timeZone": "America/Toronto"
     },
     {
+      "name": "gives each listed day without service its own period across the new year",
+      "html": "<main><h1>Heritage Day affected services</h1><section class=\"gs-news-details-meta\"><span class=\"gs-news-details-date\">Thursday, December 17, 2026</span></section><section class=\"usn_cmp_text\"><h2>City Transit</h2><p>There will be no City Transit service on December 25, Saturday, December 26, and January 1. The gym closes on December 31.</p></section><footer>Subscribe</footer></main>",
+      "notices": [
+        {
+          "title": "Heritage Day affected services",
+          "description": "City Transit\nThere will be no City Transit service on December 25, Saturday, December 26, and January 1. The gym closes on December 31.",
+          "startsAt": 1798174800000,
+          "endsAt": 1798261199000
+        },
+        {
+          "title": "Heritage Day affected services",
+          "description": "City Transit\nThere will be no City Transit service on December 25, Saturday, December 26, and January 1. The gym closes on December 31.",
+          "startsAt": 1798261200000,
+          "endsAt": 1798347599000
+        },
+        {
+          "title": "Heritage Day affected services",
+          "description": "City Transit\nThere will be no City Transit service on December 25, Saturday, December 26, and January 1. The gym closes on December 31.",
+          "startsAt": 1798779600000,
+          "endsAt": 1798865999000
+        }
+      ],
+      "timeZone": "America/Toronto"
+    },
+    {
       "name": "bounds AEM closure components and excludes FAQ prose",
       "html": "<div class=\"maincontentparct\"><div class=\"text parbase\"><h3>Oct 24-25: East to Central closure</h3><p>Affected routes: Blue Line</p><p>Replacement buses between East and Central.</p><p><a href=\"/shuttle.pdf\">Shuttle map</a></p></div><div class=\"accordion\"><h3>Why closures?</h3><p>Closures maintain the railway.</p></div></div>",
       "routeNames": {
