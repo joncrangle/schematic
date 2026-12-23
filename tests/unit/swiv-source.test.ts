@@ -1,10 +1,12 @@
 import * as Effect from "effect/Effect";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { buildSwivIndex } from "../../src/infrastructure/gtfs/swivIndex";
 import {
   createSwivRealtimeSource,
   decodeSwivBoard,
   fetchSwivArrivals,
 } from "../../src/infrastructure/realtime/cadavlSwiv/swivSource";
+import { gtfsZip } from "../helpers/gtfsArchive";
 
 // 2026-03-02 14:00 in America/Chicago (CST, UTC-6).
 const now = Date.parse("2026-03-02T20:00:00Z");
@@ -194,4 +196,27 @@ describe("SWIV fetches", () => {
       expect(result.partial).toBe(true);
     },
   );
+});
+
+describe("SWIV seed index", () => {
+  it("reads a topology larger than the live feed limit", async () => {
+    const archive = gtfsZip({
+      "stops.txt": "stop_id,stop_code\nstop-a,10\n",
+      "routes.txt": "route_id\nR1\n",
+      "trips.txt": "trip_id\n",
+      "stop_times.txt": "trip_id\n",
+    });
+    const topology = JSON.stringify({
+      topo: [
+        {
+          ligne: [{ idLigne: 7, mnemo: "R1" }],
+          pointArret: [{ idPointArret: 101, stopCode: "10" }],
+          libelleCE: "x".repeat(9 * 1024 * 1024),
+        },
+      ],
+    });
+    await expect(
+      buildSwivIndex(feed, [archive], async () => new Response(topology)),
+    ).resolves.toEqual({ stopMap: { "stop-a": "101" }, lineMap: { "7": "R1" } });
+  });
 });
