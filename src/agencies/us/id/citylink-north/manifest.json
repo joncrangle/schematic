@@ -1,0 +1,135 @@
+{
+  "id": "citylink-north",
+  "name": "Kootenai County Citylink North",
+  "shortName": "Citylink North",
+  "serviceArea": "Coeur d'Alene, Post Falls and Hayden, Idaho",
+  "brandColor": "#008EF4",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "id"
+  },
+  "bounds": [
+    {
+      "minLat": 47.66,
+      "maxLat": 47.76,
+      "minLon": -116.96,
+      "maxLon": -116.74
+    }
+  ],
+  "focus": {
+    "lat": 47.6998,
+    "lon": -116.8156
+  },
+  "cityPresets": [
+    {
+      "name": "Riverstone Transit Center",
+      "lat": 47.699765,
+      "lon": -116.815565
+    }
+  ],
+  "popularSurfaceRoutes": ["5676", "5677", "5678"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Kootenai County Citylink North, via Passio Technologies",
+    "url": "https://www.kcgov.us/486/Transit-Services",
+    "license": "Published for Citylink North through Passio GO. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Citylink North GTFS (Passio)",
+        "url": "https://passio3.com/kootenai/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "citylink-north-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#008EF4",
+    "defaultTextColor": "#000000"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/kootenai/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/kootenai/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/kootenai/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["A", "B", "C"],
+    "routeLineMap": {
+      "5676": "A",
+      "5677": "B",
+      "5678": "C"
+    },
+    "titleDateTimezone": "America/Los_Angeles",
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\bno (\\w+ )?(bus |transit )?service\\b",
+            "\\b(service|services|buses|routes?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour\\w*|re-?rout\\w*|construction|closed|closures?|relocat\\w*|temporar\\w*|delays?|holiday)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
