@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
+import { AgencyManifestConfigSchema } from "~/agencies/types";
 import { agencyCatalog } from "~/agencies/agencyCatalog";
 import { interchangeCatalog } from "~/agencies/interchangeCatalog";
 
@@ -114,6 +115,17 @@ describe("agency module shape", () => {
       .filter((id) => (seen.has(id) ? true : (seen.add(id), false)));
 
     expect(duplicates).toEqual([]);
+  });
+
+  it("declares no top-level manifest key that decoding would ignore", () => {
+    const known = new Set(Object.keys(AgencyManifestConfigSchema.fields));
+    const ignored = moduleDirs.flatMap((dir) =>
+      Object.keys(JSON.parse(readFileSync(join(dir.abs, "manifest.json"), "utf8")) as object)
+        .filter((key) => !known.has(key))
+        .map((key) => `${dir.rel}: ${key}`),
+    );
+
+    expect(ignored).toEqual([]);
   });
 
   it("holds no files outside a module or a region", () => {
