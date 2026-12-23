@@ -5111,6 +5111,23 @@
     ]
   },
   {
+    "id": "flixbus-us-key-west-transit-keywestairport",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Key West Airport",
+        "feedStopIds": [
+          "03c83ef9-b7e6-41db-a001-c10bad972c27"
+        ]
+      },
+      {
+        "agencyId": "key-west-transit",
+        "stationName": "Key West Airport",
+        "stationId": "key-west-airport"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-kitsap-transit-kingstonferry",
     "endpoints": [
       {
