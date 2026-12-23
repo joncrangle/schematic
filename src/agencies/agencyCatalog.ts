@@ -480,6 +480,8 @@ import kananShuttleManifestRaw from "./us/ca/kanan-shuttle/manifest.json";
 import kananShuttleSchematicRaw from "./us/ca/kanan-shuttle/schematic.json";
 import ojaiTrolleyManifestRaw from "./us/ca/ojai-trolley/manifest.json";
 import ojaiTrolleySchematicRaw from "./us/ca/ojai-trolley/schematic.json";
+import yolobusManifestRaw from "./us/ca/yolobus/manifest.json";
+import yolobusSchematicRaw from "./us/ca/yolobus/schematic.json";
 import highPointTransitManifestRaw from "./us/nc/high-point-transit/manifest.json";
 import highPointTransitSchematicRaw from "./us/nc/high-point-transit/schematic.json";
 import greensboroTransitManifestRaw from "./us/nc/greensboro-transit/manifest.json";
@@ -900,6 +902,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(vctcIntercityManifestRaw, vctcIntercitySchematicRaw),
   lazyDefinition(valleyExpressManifestRaw, valleyExpressSchematicRaw),
   lazyDefinition(kananShuttleManifestRaw, kananShuttleSchematicRaw),
+  lazyDefinition(yolobusManifestRaw, yolobusSchematicRaw),
   lazyDefinition(highPointTransitManifestRaw, highPointTransitSchematicRaw),
   lazyDefinition(vailManifestRaw, vailSchematicRaw),
   lazyDefinition(riderTransitManifestRaw, riderTransitSchematicRaw),

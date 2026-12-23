@@ -3340,6 +3340,75 @@
     }
   },
   {
+    "id": "redding-area-bus-authority-yolobus-sacramentoairport",
+    "endpoints": [
+      {
+        "agencyId": "redding-area-bus-authority",
+        "stationName": "Sacramento Airport",
+        "stationId": "smf",
+        "feedStopIds": [
+          "5503",
+          "5504"
+        ]
+      },
+      {
+        "agencyId": "yolobus",
+        "stationName": "Sacramento Airport",
+        "stationId": "sac-airport",
+        "feedStopIds": [
+          "23492",
+          "23493"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "yolobus": {
+        "dx": 0,
+        "dy": 36
+      },
+      "redding-area-bus-authority": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "roseville-transit-yolobus-downtownsacramento-aa94eb0342cb",
+    "endpoints": [
+      {
+        "agencyId": "roseville-transit",
+        "stationName": "8th & Capitol",
+        "feedStopIds": [
+          "53019",
+          "53029"
+        ]
+      },
+      {
+        "agencyId": "yolobus",
+        "stationName": "Downtown Sacramento",
+        "stationId": "downtown-sacramento"
+      }
+    ]
+  },
+  {
+    "id": "roseville-transit-yolobus-downtownsacramento-d304498f099e",
+    "endpoints": [
+      {
+        "agencyId": "roseville-transit",
+        "stationName": "8th & K",
+        "feedStopIds": [
+          "53020",
+          "53021"
+        ]
+      },
+      {
+        "agencyId": "yolobus",
+        "stationName": "Downtown Sacramento",
+        "stationId": "downtown-sacramento"
+      }
+    ]
+  },
+  {
     "id": "santa-rosa-citybus-smart-santarosadowntownsmart",
     "endpoints": [
       {

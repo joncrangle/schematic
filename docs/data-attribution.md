@@ -326,6 +326,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | Winston-Salem Transit Authority | [Winston-Salem Transit Authority, data via GMV Syncromatics](<https://www.wstransit.com/>) | Published by the Winston-Salem Transit Authority through GMV Syncromatics without a key or terms gate. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds. |
 | Yamhill County Transit | [Yamhill County Transit Area (YCT, operated by Transdev)](<https://ycbus.org/>) | Published by Yamhill County Transit Area and delivered through Connexionz. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds. |
 | Yellowknife Transit | [City of Yellowknife / PassioGO](<https://www.yellowknife.ca/transit/routes-and-schedules>) | No explicit reuse terms were found for the published transit data. |
+| Yolobus | [Yolo County Transportation District (Yolobus)](<https://yolobus.com/gtfs/>) | Data provided by Yolo County Transportation District. No explicit reuse licence was found for the published GTFS and real-time feeds. |
 | York Region Transit | [York Region Transit Open Data](<https://www.yrt.ca/about-yrt/open-data/>) | YRT Open Data Licence Agreement |
 
 Source links and licence labels are declared in each registered agency's `manifest.attribution`. Consult the linked source for its full terms.
