@@ -115,5 +115,41 @@
         ]
       }
     ]
+  },
+  {
+    "id": "scrtd-sun-metro-mccombsus54",
+    "endpoints": [
+      {
+        "agencyId": "scrtd",
+        "stationName": "McCombs & US 54",
+        "stationId": "northgate"
+      },
+      {
+        "agencyId": "sun-metro",
+        "stationName": "Northgate TC",
+        "stationId": "northgate-tc",
+        "feedStopIds": [
+          "4191",
+          "4302",
+          "4303",
+          "4304",
+          "4305",
+          "4306",
+          "4307",
+          "4308",
+          "4650"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "scrtd": {
+        "dx": 72.75,
+        "dy": -28
+      },
+      "sun-metro": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   }
 ]

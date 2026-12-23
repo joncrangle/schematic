@@ -1,0 +1,230 @@
+{
+  "id": "sun-metro",
+  "name": "Sun Metro",
+  "shortName": "Sun Metro",
+  "serviceArea": "El Paso, Texas",
+  "brandColor": "#009EDC",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "tx"
+  },
+  "bounds": [
+    {
+      "minLat": 31.65,
+      "maxLat": 31.94,
+      "minLon": -106.62,
+      "maxLon": -106.23
+    }
+  ],
+  "focus": {
+    "lat": 31.7537,
+    "lon": -106.4889
+  },
+  "cityPresets": [
+    {
+      "name": "Downtown El Paso",
+      "lat": 31.7537,
+      "lon": -106.4889
+    },
+    {
+      "name": "Five Points",
+      "lat": 31.7833,
+      "lon": -106.4622
+    },
+    {
+      "name": "Eastside",
+      "lat": 31.78,
+      "lon": -106.3845
+    },
+    {
+      "name": "Mission Valley",
+      "lat": 31.6925,
+      "lon": -106.3285
+    }
+  ],
+  "popularSurfaceRoutes": ["59", "205", "60", "206", "207", "07", "500", "208", "53", "14", "35"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Sun Metro (City of El Paso)",
+    "url": "https://sunmetro.net/",
+    "license": "GTFS and trip planner published by Sun Metro without a key or terms gate. No explicit licence or reuse refusal was found. Attributed on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Sun Metro GTFS",
+        "url": "https://transit.sunmetro.net/google_transit/google_transit.zip",
+        "cacheFileName": "sun-metro-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#009EDC",
+    "defaultTextColor": "#000000",
+    "routeIdField": "short_name"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "infoweb",
+        "format": "json",
+        "url": "https://go.sunmetro.net",
+        "timeZone": "America/Denver",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Denver",
+    "lineIds": ["205", "206", "207", "208", "500", "59", "60", "14"],
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": [
+            "\\btrip cancell?ed\\b|\\b\\d{1,2}:\\d{2} ?[ap]\\.?m\\.?\\b[^.]{0,80}\\bdepartures?\\b[^.]{0,80}\\bwill not (?:run|operate)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE", "NO_SERVICE"],
+          "textIncludes": [
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 65,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 64,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\bstops? (?:is |are |will be )?(?:temporarily )?clos(?:ed|ure|ures)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infoweb-notices",
+      "url": "https://go.sunmetro.net",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 300,
+      "boardStopIds": [
+        "251",
+        "130",
+        "320",
+        "1231",
+        "2985",
+        "3991",
+        "671",
+        "1128",
+        "2200",
+        "78",
+        "80",
+        "82",
+        "137",
+        "315",
+        "668"
+      ]
+    }
+  ]
+}
