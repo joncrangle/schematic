@@ -680,6 +680,8 @@ import transfortManifestRaw from "./us/co/transfort/manifest.json";
 import transfortSchematicRaw from "./us/co/transfort/schematic.json";
 import muskegonAreaTransitManifestRaw from "./us/mi/muskegon-area-transit/manifest.json";
 import muskegonAreaTransitSchematicRaw from "./us/mi/muskegon-area-transit/schematic.json";
+import valleyRegionalTransitManifestRaw from "./us/id/valley-regional-transit/manifest.json";
+import valleyRegionalTransitSchematicRaw from "./us/id/valley-regional-transit/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -1051,4 +1053,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(transfortManifestRaw, transfortSchematicRaw),
   lazyDefinition(bloomingtonTransitManifestRaw, bloomingtonTransitSchematicRaw),
   lazyDefinition(muskegonAreaTransitManifestRaw, muskegonAreaTransitSchematicRaw),
+  lazyDefinition(valleyRegionalTransitManifestRaw, valleyRegionalTransitSchematicRaw),
 ];

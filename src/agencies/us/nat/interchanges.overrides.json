@@ -1138,6 +1138,18 @@
     {
       "left": {
         "agencyId": "flixbus-us",
+        "stationName": "Boise Airport",
+        "feedStopIds": ["e6006498-7498-428e-b01d-6314abe49472"]
+      },
+      "right": {
+        "agencyId": "valley-regional-transit",
+        "stationName": "Boise Airport",
+        "stationId": "airport"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
         "stationId": "minneapolis",
         "stationName": "Minneapolis"
       },

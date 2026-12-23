@@ -1,0 +1,744 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "2",
+      "name": "2 Broadway",
+      "color": "#253C80",
+      "points": [
+        {
+          "x": 1150,
+          "y": 400
+        },
+        {
+          "x": 1230,
+          "y": 480
+        },
+        {
+          "x": 1230,
+          "y": 730
+        },
+        {
+          "x": 1180,
+          "y": 780
+        },
+        {
+          "x": 1000,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "3 Vista",
+      "color": "#76C043",
+      "points": [
+        {
+          "x": 1150,
+          "y": 400
+        },
+        {
+          "x": 1110,
+          "y": 440
+        },
+        {
+          "x": 1110,
+          "y": 700
+        },
+        {
+          "x": 1030,
+          "y": 780
+        },
+        {
+          "x": 1000,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "7 Fairview",
+      "color": "#76C043",
+      "points": [
+        {
+          "x": 1150,
+          "y": 400
+        },
+        {
+          "x": 1080,
+          "y": 330
+        },
+        {
+          "x": 920,
+          "y": 330
+        },
+        {
+          "x": 850,
+          "y": 400
+        },
+        {
+          "x": 850,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "9 State Street",
+      "color": "#76C043",
+      "points": [
+        {
+          "x": 1150,
+          "y": 400
+        },
+        {
+          "x": 1150,
+          "y": 300
+        },
+        {
+          "x": 1010,
+          "y": 160
+        },
+        {
+          "x": 800,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "20 Orchard",
+      "color": "#253C80",
+      "points": [
+        {
+          "x": 1000,
+          "y": 780
+        },
+        {
+          "x": 920,
+          "y": 700
+        },
+        {
+          "x": 920,
+          "y": 290
+        },
+        {
+          "x": 970,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "name": "40 Caldwell-Boise Express",
+      "color": "#A54499",
+      "points": [
+        {
+          "x": 180,
+          "y": 420
+        },
+        {
+          "x": 180,
+          "y": 540
+        },
+        {
+          "x": 340,
+          "y": 700
+        },
+        {
+          "x": 960,
+          "y": 700
+        },
+        {
+          "x": 1060,
+          "y": 600
+        },
+        {
+          "x": 1060,
+          "y": 480
+        },
+        {
+          "x": 1140,
+          "y": 400
+        },
+        {
+          "x": 1150,
+          "y": 400
+        },
+        {
+          "x": 1150,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "name": "42 Happy Day-Towne Square",
+      "color": "#253C80",
+      "points": [
+        {
+          "x": 180,
+          "y": 420
+        },
+        {
+          "x": 380,
+          "y": 620
+        },
+        {
+          "x": 420,
+          "y": 620
+        },
+        {
+          "x": 520,
+          "y": 520
+        },
+        {
+          "x": 780,
+          "y": 520
+        },
+        {
+          "x": 840,
+          "y": 460
+        },
+        {
+          "x": 850,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "45",
+      "name": "45 Boise State-CWI",
+      "color": "#A54499",
+      "points": [
+        {
+          "x": 480,
+          "y": 420
+        },
+        {
+          "x": 520,
+          "y": 460
+        },
+        {
+          "x": 520,
+          "y": 520
+        },
+        {
+          "x": 620,
+          "y": 520
+        },
+        {
+          "x": 720,
+          "y": 420
+        },
+        {
+          "x": 780,
+          "y": 360
+        },
+        {
+          "x": 820,
+          "y": 360
+        },
+        {
+          "x": 850,
+          "y": 390
+        },
+        {
+          "x": 850,
+          "y": 460
+        },
+        {
+          "x": 950,
+          "y": 560
+        },
+        {
+          "x": 1150,
+          "y": 560
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "happy-day",
+      "name": "Happy Day Transit Center",
+      "x": 180,
+      "y": 420,
+      "lines": ["40", "42"],
+      "label": {
+        "x": 180,
+        "y": 396,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "linder",
+      "name": "Overland & Linder",
+      "x": 700,
+      "y": 700,
+      "lines": ["40"],
+      "label": {
+        "x": 700,
+        "y": 730,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "nampa",
+      "name": "Nampa (16th Ave N)",
+      "x": 400,
+      "y": 620,
+      "lines": ["42"],
+      "label": {
+        "x": 400,
+        "y": 652,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cwi",
+      "name": "College of Western Idaho",
+      "x": 480,
+      "y": 420,
+      "lines": ["45"],
+      "label": {
+        "x": 480,
+        "y": 396,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "idaho-center",
+      "name": "Idaho Center Blvd",
+      "x": 520,
+      "y": 520,
+      "lines": ["42", "45"],
+      "label": {
+        "x": 498,
+        "y": 516,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ten-mile",
+      "name": "Ten Mile Rd",
+      "x": 620,
+      "y": 520,
+      "lines": ["42", "45"],
+      "label": {
+        "x": 620,
+        "y": 552,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "meridian",
+      "name": "Meridian (Pine & Main)",
+      "x": 720,
+      "y": 420,
+      "lines": ["45"],
+      "label": {
+        "x": 702,
+        "y": 412,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "towne-square",
+      "name": "Towne Square Mall",
+      "x": 850,
+      "y": 460,
+      "lines": ["7", "42", "45"],
+      "label": {
+        "x": 830,
+        "y": 450,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "orchard-fairview",
+      "name": "Orchard & Fairview",
+      "x": 920,
+      "y": 330,
+      "lines": ["7", "20"],
+      "label": {
+        "x": 904,
+        "y": 318,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "shasta",
+      "name": "36th & Shasta",
+      "x": 970,
+      "y": 240,
+      "lines": ["20"],
+      "label": {
+        "x": 990,
+        "y": 246,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "gary",
+      "name": "Gary & State",
+      "x": 800,
+      "y": 160,
+      "lines": ["9"],
+      "label": {
+        "x": 780,
+        "y": 166,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "main-street",
+      "name": "Main Street Station",
+      "x": 1150,
+      "y": 400,
+      "lines": ["2", "3", "7", "9", "40"],
+      "label": {
+        "x": 1172,
+        "y": 400,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "university-joyce",
+      "name": "University & Joyce",
+      "x": 1150,
+      "y": 560,
+      "lines": ["40", "45"],
+      "label": {
+        "x": 1150,
+        "y": 592,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "vista-overland",
+      "name": "Vista & Overland",
+      "x": 1110,
+      "y": 640,
+      "lines": ["3"],
+      "label": {
+        "x": 1126,
+        "y": 648,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "boise-avenue",
+      "name": "Boise Ave & Apple",
+      "x": 1230,
+      "y": 660,
+      "lines": ["2"],
+      "label": {
+        "x": 1250,
+        "y": 666,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "airport",
+      "name": "Boise Airport",
+      "x": 1000,
+      "y": 780,
+      "lines": ["2", "3", "20"],
+      "label": {
+        "x": 1000,
+        "y": 816,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "2": ["main-street", "boise-avenue", "airport"],
+    "3": ["main-street", "vista-overland", "airport"],
+    "7": ["main-street", "orchard-fairview", "towne-square"],
+    "9": ["main-street", "gary"],
+    "20": ["airport", "orchard-fairview", "shasta"],
+    "40": ["happy-day", "linder", "main-street", "university-joyce"],
+    "42": ["happy-day", "nampa", "idaho-center", "ten-mile", "towne-square"],
+    "45": ["cwi", "idaho-center", "ten-mile", "meridian", "towne-square", "university-joyce"]
+  },
+  "stationAliases": {
+    "id:CC000": "happy-day",
+    "id:AM047": "linder",
+    "id:CN071": "nampa",
+    "id:CN015": "cwi",
+    "id:CN093": "idaho-center",
+    "id:AM017": "ten-mile",
+    "id:AM016": "ten-mile",
+    "id:AM007": "meridian",
+    "id:AB001": "towne-square",
+    "id:AB593": "orchard-fairview",
+    "id:AB396": "orchard-fairview",
+    "id:AB068": "shasta",
+    "id:AB129": "gary",
+    "id:AB000": "main-street",
+    "id:AB437": "main-street",
+    "id:AB554": "university-joyce",
+    "id:AB555": "university-joyce",
+    "id:AB301": "vista-overland",
+    "id:AB013": "boise-avenue",
+    "id:AB002": "airport"
+  },
+  "badges": [
+    {
+      "line": "2",
+      "num": "2",
+      "x": 1230,
+      "y": 590,
+      "color": "#253C80",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 1110,
+      "y": 540,
+      "color": "#76C043",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 1010,
+      "y": 330,
+      "color": "#76C043",
+      "textColor": "#000000"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 900,
+      "y": 160,
+      "color": "#76C043",
+      "textColor": "#000000"
+    },
+    {
+      "line": "20",
+      "num": "20",
+      "x": 920,
+      "y": 560,
+      "color": "#253C80",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "40",
+      "num": "40",
+      "x": 440,
+      "y": 700,
+      "color": "#A54499",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "42",
+      "num": "42",
+      "x": 270,
+      "y": 510,
+      "color": "#253C80",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "45",
+      "num": "45",
+      "x": 980,
+      "y": 560,
+      "color": "#A54499",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 30,
+      "maxX": 1420,
+      "minY": 80,
+      "maxY": 860
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -116.635,
+    "refLonEast": -116.204,
+    "refXWest": 180,
+    "refXEast": 1150,
+    "refLatNorth": 43.669,
+    "refLatSouth": 43.569,
+    "refYNorth": 160,
+    "refYSouth": 780
+  },
+  "stationIndex": [
+    {
+      "id": "AB068",
+      "schematicId": "shasta",
+      "name": "36th & Shasta",
+      "lat": 43.653594970703125,
+      "lon": -116.23320007324219,
+      "lines": ["20"],
+      "platformIds": ["AB068"],
+      "departureRouteIds": ["10", "20"]
+    },
+    {
+      "id": "AB002",
+      "schematicId": "airport",
+      "name": "Boise Airport",
+      "lat": 43.56894302368164,
+      "lon": -116.22061157226562,
+      "lines": ["2", "20", "3"],
+      "platformIds": ["AB002"],
+      "departureRouteIds": ["2", "20", "3"]
+    },
+    {
+      "id": "AB013",
+      "schematicId": "boise-avenue",
+      "name": "Boise Ave & Apple",
+      "lat": 43.57817459106445,
+      "lon": -116.17289733886719,
+      "lines": ["2"],
+      "platformIds": ["AB013"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "CN015",
+      "schematicId": "cwi",
+      "name": "College of Western Idaho",
+      "lat": 43.61484146118164,
+      "lon": -116.50657653808594,
+      "lines": ["45"],
+      "platformIds": ["CN015"],
+      "departureRouteIds": ["42", "45"]
+    },
+    {
+      "id": "AB129",
+      "schematicId": "gary",
+      "name": "Gary & State",
+      "lat": 43.66941452026367,
+      "lon": -116.27885437011719,
+      "lines": ["9"],
+      "platformIds": ["AB129"],
+      "departureRouteIds": ["21", "9"]
+    },
+    {
+      "id": "CC000",
+      "schematicId": "happy-day",
+      "name": "Happy Day Transit Center",
+      "lat": 43.62781524658203,
+      "lon": -116.63491821289062,
+      "lines": ["40", "42"],
+      "platformIds": ["CC000"],
+      "departureRouteIds": ["40", "42"]
+    },
+    {
+      "id": "CN093",
+      "schematicId": "idaho-center",
+      "name": "Idaho Center Blvd",
+      "lat": 43.60874557495117,
+      "lon": -116.51335906982422,
+      "lines": ["42", "45"],
+      "platformIds": ["CN093"],
+      "departureRouteIds": ["42", "45"]
+    },
+    {
+      "id": "main-street",
+      "schematicId": "main-street",
+      "name": "Main Street Station",
+      "lat": 43.615177154541016,
+      "lon": -116.20355224609375,
+      "lines": ["2", "3", "40", "7", "9"],
+      "platformIds": ["AB000", "AB437"],
+      "departureRouteIds": ["10", "16", "17", "2", "29", "3", "4", "40", "5", "51", "7", "8", "9"]
+    },
+    {
+      "id": "AM007",
+      "schematicId": "meridian",
+      "name": "Meridian (Pine & Main)",
+      "lat": 43.61189651489258,
+      "lon": -116.39230346679688,
+      "lines": ["45"],
+      "platformIds": ["AM007"],
+      "departureRouteIds": ["45"]
+    },
+    {
+      "id": "CN071",
+      "schematicId": "nampa",
+      "name": "Nampa (16th Ave N)",
+      "lat": 43.58210372924805,
+      "lon": -116.54747009277344,
+      "lines": ["42"],
+      "platformIds": ["CN071"],
+      "departureRouteIds": ["42"]
+    },
+    {
+      "id": "orchard-fairview",
+      "schematicId": "orchard-fairview",
+      "name": "Orchard & Fairview",
+      "lat": 43.61909103393555,
+      "lon": -116.24300384521484,
+      "lines": ["20", "7"],
+      "platformIds": ["AB396", "AB593"],
+      "departureRouteIds": ["20", "7"]
+    },
+    {
+      "id": "AM047",
+      "schematicId": "linder",
+      "name": "Overland & Linder",
+      "lat": 43.589996337890625,
+      "lon": -116.41316986083984,
+      "lines": ["40"],
+      "platformIds": ["AM047"],
+      "departureRouteIds": ["40", "42"]
+    },
+    {
+      "id": "ten-mile",
+      "schematicId": "ten-mile",
+      "name": "Ten Mile Rd",
+      "lat": 43.59902572631836,
+      "lon": -116.4338150024414,
+      "lines": ["42", "45"],
+      "platformIds": ["AM016", "AM017"],
+      "departureRouteIds": ["42", "45"]
+    },
+    {
+      "id": "AB001",
+      "schematicId": "towne-square",
+      "name": "Towne Square Mall",
+      "lat": 43.61064910888672,
+      "lon": -116.27652740478516,
+      "lines": ["42", "45", "7"],
+      "platformIds": ["AB001"],
+      "departureRouteIds": ["21", "24", "28", "29", "4", "42", "45", "5", "7"]
+    },
+    {
+      "id": "university-joyce",
+      "schematicId": "university-joyce",
+      "name": "University & Joyce",
+      "lat": 43.60324478149414,
+      "lon": -116.20513916015625,
+      "lines": ["40", "45"],
+      "platformIds": ["AB554", "AB555"],
+      "departureRouteIds": ["29", "40", "45"]
+    },
+    {
+      "id": "AB301",
+      "schematicId": "vista-overland",
+      "name": "Vista & Overland",
+      "lat": 43.59010696411133,
+      "lon": -116.21385192871094,
+      "lines": ["3"],
+      "platformIds": ["AB301"],
+      "departureRouteIds": ["3"]
+    }
+  ]
+}
