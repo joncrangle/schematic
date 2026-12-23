@@ -1,0 +1,701 @@
+{
+  "viewBoxWidth": 1450,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Route 1 White",
+      "color": "#969696",
+      "points": [
+        {
+          "x": 700,
+          "y": 640
+        },
+        {
+          "x": 1040,
+          "y": 300
+        },
+        {
+          "x": 1180,
+          "y": 300
+        },
+        {
+          "x": 1180,
+          "y": 520
+        },
+        {
+          "x": 960,
+          "y": 740
+        },
+        {
+          "x": 700,
+          "y": 740
+        },
+        {
+          "x": 300,
+          "y": 740
+        },
+        {
+          "x": 300,
+          "y": 640
+        },
+        {
+          "x": 700,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2 Red",
+      "color": "#D62728",
+      "points": [
+        {
+          "x": 700,
+          "y": 640
+        },
+        {
+          "x": 600,
+          "y": 540
+        },
+        {
+          "x": 700,
+          "y": 540
+        },
+        {
+          "x": 700,
+          "y": 880
+        },
+        {
+          "x": 820,
+          "y": 1000
+        },
+        {
+          "x": 1120,
+          "y": 1000
+        },
+        {
+          "x": 1200,
+          "y": 920
+        },
+        {
+          "x": 1200,
+          "y": 880
+        },
+        {
+          "x": 1120,
+          "y": 800
+        },
+        {
+          "x": 760,
+          "y": 800
+        },
+        {
+          "x": 700,
+          "y": 740
+        },
+        {
+          "x": 700,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Route 3 Blue",
+      "color": "#1F77B4",
+      "points": [
+        {
+          "x": 700,
+          "y": 640
+        },
+        {
+          "x": 700,
+          "y": 440
+        },
+        {
+          "x": 360,
+          "y": 100
+        },
+        {
+          "x": 200,
+          "y": 100
+        },
+        {
+          "x": 200,
+          "y": 40
+        },
+        {
+          "x": 720,
+          "y": 40
+        },
+        {
+          "x": 780,
+          "y": 100
+        },
+        {
+          "x": 780,
+          "y": 480
+        },
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 740
+        },
+        {
+          "x": 700,
+          "y": 640
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transfer-station",
+      "name": "Transfer Station",
+      "x": 700,
+      "y": 640,
+      "lines": ["1", "2", "3"],
+      "label": {
+        "x": 728,
+        "y": 662,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-st-2nd-ave",
+      "name": "2nd Ave & Main St",
+      "x": 700,
+      "y": 740,
+      "lines": ["1", "2", "3"],
+      "label": {
+        "x": 672,
+        "y": 778,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "metro-pcs",
+      "name": "Metro PCS",
+      "x": 900,
+      "y": 440,
+      "lines": ["1"],
+      "label": {
+        "x": 875,
+        "y": 420,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "blue-ridge-chs",
+      "name": "Blue Ridge High School",
+      "x": 1040,
+      "y": 300,
+      "lines": ["1"],
+      "label": {
+        "x": 1040,
+        "y": 268,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 1180,
+      "y": 300,
+      "lines": ["1"],
+      "label": {
+        "x": 1208,
+        "y": 300,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lowes",
+      "name": "Lowe's",
+      "x": 1060,
+      "y": 640,
+      "lines": ["1"],
+      "label": {
+        "x": 1086,
+        "y": 654,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "laurel-park-ingles",
+      "name": "Laurel Park Ingles",
+      "x": 300,
+      "y": 740,
+      "lines": ["1"],
+      "label": {
+        "x": 300,
+        "y": 775,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ymca",
+      "name": "Henderson County YMCA",
+      "x": 500,
+      "y": 640,
+      "lines": ["1"],
+      "label": {
+        "x": 500,
+        "y": 608,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pardee-hospital",
+      "name": "Pardee Hospital",
+      "x": 600,
+      "y": 540,
+      "lines": ["2"],
+      "label": {
+        "x": 576,
+        "y": 540,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "publix",
+      "name": "Publix",
+      "x": 700,
+      "y": 880,
+      "lines": ["2"],
+      "label": {
+        "x": 674,
+        "y": 890,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "highland-lake-ingles",
+      "name": "Highland Lake Ingles",
+      "x": 900,
+      "y": 1000,
+      "lines": ["2"],
+      "label": {
+        "x": 900,
+        "y": 1038,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "upward-rd-mcdonalds",
+      "name": "Upward Rd McDonald's",
+      "x": 1120,
+      "y": 1000,
+      "lines": ["2"],
+      "label": {
+        "x": 1120,
+        "y": 1038,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "brcc",
+      "name": "Blue Ridge Community College",
+      "x": 1200,
+      "y": 880,
+      "lines": ["2"],
+      "label": {
+        "x": 1222,
+        "y": 868,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "county-dhs",
+      "name": "Henderson County DHS",
+      "x": 960,
+      "y": 800,
+      "lines": ["2"],
+      "label": {
+        "x": 960,
+        "y": 838,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "patton-park",
+      "name": "Patton Park",
+      "x": 620,
+      "y": 360,
+      "lines": ["3"],
+      "label": {
+        "x": 594,
+        "y": 372,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mountain-home",
+      "name": "Mountain Home",
+      "x": 520,
+      "y": 260,
+      "lines": ["3"],
+      "label": {
+        "x": 494,
+        "y": 272,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "adventhealth",
+      "name": "AdventHealth",
+      "x": 420,
+      "y": 160,
+      "lines": ["3"],
+      "label": {
+        "x": 394,
+        "y": 172,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "airport",
+      "name": "Asheville Airport",
+      "x": 200,
+      "y": 100,
+      "lines": ["3"],
+      "label": {
+        "x": 172,
+        "y": 100,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fletcher-library",
+      "name": "Fletcher Library",
+      "x": 500,
+      "y": 40,
+      "lines": ["3"],
+      "label": {
+        "x": 500,
+        "y": 74,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "blue-ridge-commons",
+      "name": "Blue Ridge Commons",
+      "x": 780,
+      "y": 300,
+      "lines": ["3"],
+      "label": {
+        "x": 806,
+        "y": 300,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "1": [
+      "transfer-station",
+      "metro-pcs",
+      "blue-ridge-chs",
+      "walmart",
+      "lowes",
+      "main-st-2nd-ave",
+      "laurel-park-ingles",
+      "ymca"
+    ],
+    "2": [
+      "transfer-station",
+      "pardee-hospital",
+      "main-st-2nd-ave",
+      "publix",
+      "highland-lake-ingles",
+      "upward-rd-mcdonalds",
+      "brcc",
+      "county-dhs"
+    ],
+    "3": [
+      "transfer-station",
+      "patton-park",
+      "mountain-home",
+      "adventhealth",
+      "airport",
+      "fletcher-library",
+      "blue-ridge-commons",
+      "main-st-2nd-ave"
+    ]
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 1214,
+      "y": 410,
+      "color": "#969696",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 1010,
+      "y": 1034,
+      "color": "#D62728",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 746,
+      "y": 200,
+      "color": "#1F77B4",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1430,
+      "minY": 0,
+      "maxY": 1070
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -82.537,
+    "refLonEast": -82.409,
+    "refXWest": 200,
+    "refXEast": 1200,
+    "refLatNorth": 35.437,
+    "refLatSouth": 35.291,
+    "refYNorth": 80,
+    "refYSouth": 1000
+  },
+  "cornerInsertions": [],
+  "stationIndex": [
+    {
+      "id": "103",
+      "schematicId": "blue-ridge-commons",
+      "name": "Blue Ridge Commons",
+      "lat": 35.340448,
+      "lon": -82.475143,
+      "lines": ["3"],
+      "platformIds": ["103"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "90",
+      "schematicId": "fletcher-library",
+      "name": "Fletcher Library",
+      "lat": 35.435188,
+      "lon": -82.502258,
+      "lines": ["3"],
+      "platformIds": ["90"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "68",
+      "schematicId": "county-dhs",
+      "name": "Henderson County DHS",
+      "lat": 35.302724,
+      "lon": -82.441667,
+      "lines": ["2"],
+      "platformIds": ["68"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "35",
+      "schematicId": "ymca",
+      "name": "Henderson County YMCA",
+      "lat": 35.318743,
+      "lon": -82.470768,
+      "lines": ["1"],
+      "platformIds": ["35"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "74",
+      "schematicId": "patton-park",
+      "name": "Patton Park",
+      "lat": 35.332484,
+      "lon": -82.469458,
+      "lines": ["3"],
+      "platformIds": ["74"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "47",
+      "schematicId": "publix",
+      "name": "Publix",
+      "lat": 35.304854,
+      "lon": -82.458176,
+      "lines": ["2"],
+      "platformIds": ["47"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "1",
+      "schematicId": "transfer-station",
+      "name": "Transfer Station",
+      "lat": 35.316942,
+      "lon": -82.457773,
+      "lines": ["1", "2", "3"],
+      "platformIds": ["1"],
+      "departureRouteIds": ["1", "2", "3"]
+    },
+    {
+      "id": "main-st-2nd-ave",
+      "schematicId": "main-st-2nd-ave",
+      "name": "2nd Ave & Main St",
+      "lat": 35.314925,
+      "lon": -82.459427,
+      "lines": ["1", "2", "3"],
+      "platformIds": ["107", "27"],
+      "departureRouteIds": ["1", "2", "3"]
+    },
+    {
+      "id": "84",
+      "schematicId": "adventhealth",
+      "name": "AdventHealth",
+      "lat": 35.392246,
+      "lon": -82.488048,
+      "lines": ["3"],
+      "platformIds": ["84"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "88",
+      "schematicId": "airport",
+      "name": "Asheville Airport",
+      "lat": 35.437409,
+      "lon": -82.537115,
+      "lines": ["3"],
+      "platformIds": ["88"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "65",
+      "schematicId": "brcc",
+      "name": "Blue Ridge Community College",
+      "lat": 35.306757,
+      "lon": -82.4258,
+      "lines": ["2"],
+      "platformIds": ["65"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "15",
+      "schematicId": "blue-ridge-chs",
+      "name": "Blue Ridge High School",
+      "lat": 35.350253,
+      "lon": -82.431535,
+      "lines": ["1"],
+      "platformIds": ["15"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "55",
+      "schematicId": "highland-lake-ingles",
+      "name": "Highland Lake Ingles",
+      "lat": 35.290775,
+      "lon": -82.428282,
+      "lines": ["2"],
+      "platformIds": ["55"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "33",
+      "schematicId": "laurel-park-ingles",
+      "name": "Laurel Park Ingles",
+      "lat": 35.322152,
+      "lon": -82.490501,
+      "lines": ["1"],
+      "platformIds": ["33"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "22",
+      "schematicId": "lowes",
+      "name": "Lowe's",
+      "lat": 35.329342,
+      "lon": -82.449921,
+      "lines": ["1"],
+      "platformIds": ["22"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "7",
+      "schematicId": "metro-pcs",
+      "name": "Metro PCS",
+      "lat": 35.337298,
+      "lon": -82.444768,
+      "lines": ["1"],
+      "platformIds": ["7"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "82",
+      "schematicId": "mountain-home",
+      "name": "Mountain Home",
+      "lat": 35.371842,
+      "lon": -82.493711,
+      "lines": ["3"],
+      "platformIds": ["82"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "42",
+      "schematicId": "pardee-hospital",
+      "name": "Pardee Hospital",
+      "lat": 35.32093,
+      "lon": -82.468223,
+      "lines": ["2"],
+      "platformIds": ["42"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "62",
+      "schematicId": "upward-rd-mcdonalds",
+      "name": "Upward Rd McDonald's",
+      "lat": 35.296452,
+      "lon": -82.40901,
+      "lines": ["2"],
+      "platformIds": ["62"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "17",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 35.34882,
+      "lon": -82.436577,
+      "lines": ["1"],
+      "platformIds": ["17"],
+      "departureRouteIds": ["1"]
+    }
+  ],
+  "stationAliases": {
+    "id:1": "transfer-station",
+    "id:27": "main-st-2nd-ave",
+    "id:107": "main-st-2nd-ave",
+    "id:7": "metro-pcs",
+    "id:15": "blue-ridge-chs",
+    "id:17": "walmart",
+    "id:22": "lowes",
+    "id:33": "laurel-park-ingles",
+    "id:35": "ymca",
+    "id:42": "pardee-hospital",
+    "id:47": "publix",
+    "id:55": "highland-lake-ingles",
+    "id:62": "upward-rd-mcdonalds",
+    "id:65": "brcc",
+    "id:68": "county-dhs",
+    "id:74": "patton-park",
+    "id:82": "mountain-home",
+    "id:84": "adventhealth",
+    "id:88": "airport",
+    "id:90": "fletcher-library",
+    "id:103": "blue-ridge-commons"
+  }
+}
