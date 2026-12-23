@@ -1242,8 +1242,12 @@ for meaning the source doesn't expose structurally.
 
 `wholeServiceStopTimezone` matches English wording that plainly stops everything the agency
 runs, such as "All bus service is suspended due to snow", "No bus service today" or the
-agency's own name with "will not operate". Wording that names a route, stop, station, trip,
-detour, street or exception never matches. A stated day must include today in that zone, and
+agency's own name with "will not operate". It also takes the agency's `closureNames`, so
+"There will be no RTA service on Friday" reads where riders say "RTA". Those names may be
+ordinary words, so they count only where a statement could begin, which leaves out "Harbor
+RTA" and "some RTA service". A statement that gives a place after its date, or is about buses
+alone at an agency with other modes, doesn't count either. Wording that names a route, stop,
+station, trip, detour, street or exception never matches. A stated day must include today in that zone, and
 `closedDaysRead` notices are left to their added day. Use it only for page readers, whose
 notices carry the time of the read as their update.
 
@@ -1751,7 +1755,8 @@ These run after decoding, for direct and daemon sources alike:
   name the agency, so a neighbour's schedule on a shared board adds nothing. List
   the operator's other names for the whole service in **`closureNames`**, such as
   "Smithers and District Transit System". Add `the shuttle` only where every route is that
-  shuttle. These names are also passed over in a title, so "Shuttle Closure" reads as "Closure".
+  shuttle. These names are also passed over in a title, so "Shuttle Closure" reads as "Closure",
+  and `wholeServiceStopTimezone` reads them as the agency's own.
   A January date with the year just ended
   is read by its weekday. "No fixed-route service" closes the network even when
   the next sentence keeps ADA paratransit running. When a feed's period covers
