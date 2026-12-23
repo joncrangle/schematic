@@ -293,6 +293,17 @@
   "exclusions": [
     {
       "left": {
+        "agencyId": "petaluma-transit",
+        "stationName": "N McDowell Blvd at Rand St Post Off"
+      },
+      "right": {
+        "agencyId": "smart",
+        "stationId": "petaluma-north",
+        "stationName": "Petaluma North"
+      }
+    },
+    {
+      "left": {
         "agencyId": "beach-cities-transit",
         "stationId": "redondo-beach-pier",
         "stationName": "Redondo Beach Pier"
