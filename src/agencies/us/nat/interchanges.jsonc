@@ -2571,6 +2571,11 @@
           "38d4ba95-db96-4de5-b38b-0d060f0a9fb7",
           "d1f398e6-34e1-4e0f-98f7-f23551ed8d81"
         ]
+      },
+      {
+        "agencyId": "ben-franklin-transit",
+        "stationName": "1st Ave at Nixon",
+        "stationId": "pasco-first-nixon"
       }
     ]
   },
