@@ -57,7 +57,7 @@ function compile() {
     ),
     /** Rows under this heading are the exceptions to the wording above it. */
     exceptionList: new RegExp(
-      String.raw`^(?<before>[^]*?)^(?:please )?(?:note )?the following holiday (?:service )?(?:schedule )?exceptions:[ \t]*\n(?<rows>(?:[-*\u2022][ \t]*(?:${WEEKDAY},? )?${MONTH} \d{1,2}(?:st|nd|rd|th)?(?:, \d{4})? ?\| ?[^\n|]+(?:\n|$))+)`,
+      String.raw`^(?<before>[^]*?)^(?:please )?(?:note )?the following holiday (?:service )?(?:schedule )?exceptions:[ \t]*\n(?<rows>(?:(?:[-*\u2022][ \t]*)?(?:${WEEKDAY},? )?${MONTH} \d{1,2}(?:st|nd|rd|th)?(?:, \d{4})? ?\| ?[^\n|]+(?:\n|$))+)`,
       "imu",
     ),
     /** Wording about what a ride costs. */
@@ -70,9 +70,19 @@ function compile() {
     /** A caption of the days a notice is posted for. */
     postedRange: /^(\d{1,2}\/\d{1,2}\/\d{2}) ?[-\u2013\u2014] ?(\d{1,2}\/\d{1,2}\/\d{2})$/u,
     allOf: /^all (?<name>.+?) (?:services?|routes|buses)$/iu,
+    /** A named holiday set off by a dash from its own weekday and date. */
+    dashedHoliday: new RegExp(
+      String.raw`\b(?<holiday>${FIXED_HOLIDAY}) [-\u2013\u2014] (?=${WEEKDAY}, ${MONTH} \d)`,
+      "giu",
+    ),
+    /** Offices that close along with the service add nothing to its loss. */
+    closedOffices:
+      /(?<=^there (?:will be|is) no (?:[\p{L}&'-]+ ){0,4}service),? and (?:(?:the|our) )?(?:[\p{L}&'-]+ ){0,3}offices? will (?:also )?be closed(?= on )/iu,
+    /** A date alone, as when a notice was posted. */
+    dateAlone: new RegExp(String.raw`^(?<date>${MONTH} \d{1,2}, \d{4})$`, "iu"),
     /** Page furniture and pointers that state nothing about service. */
     pointer:
-      /^(?:close (?:banner|alert|notice|message)|if you have any questions,? please (?:contact|call) [\p{L} ]+(?: at)?|please (?:find|see|view) the (?:[\p{L}]+ )?schedules? below|(?:please )?see (?:the )?(?:specifics|(?:more )?details)(?: at)? ?:?)$/iu,
+      /^(?:close (?:banner|alert|notice|message)|if you have any questions,? please (?:contact|call) [\p{L} ]+(?: at)?|please (?:find|see|view) the (?:[\p{L}]+ )?schedules? below|(?:please )?see (?:the )?(?:specifics|(?:more )?details)(?: at)? ?:?|view the (?:[\p{L}]+ ){1,5}below for the last departure times? of each route that is ending service early)$/iu,
     /** Two eves named in short, with both dates beside them. */
     twoEves:
       /\bchristmas (?:and|&) (?=new year'?s eve ?\( ?december 24(?:th)?,? (?:and|&) (?:december )?31(?:st)? ?\))/giu,
@@ -178,6 +188,8 @@ function mayQualify(sentence: string, day: number): boolean {
   const { pointer, allRoutes, twoEves, schedule } = compiled!;
   const whole = plain(sentence.replace(aside, " ").replace(/[.!]$/u, ""));
   if (pointer.test(whole) || allRoutes.test(whole)) return false;
+  const alone = compiled!.dateAlone.exec(whole)?.groups?.date;
+  if (alone && Date.parse(`${alone} UTC`) !== day) return false;
   const eves = whole.replace(twoEves, "Christmas Eve and ");
   const withoutSchedule = eves.replace(schedule, " ");
   const text = dated.test(withoutSchedule) ? withoutSchedule : eves;
@@ -282,7 +294,10 @@ function sentenceClosures(
 ): { readonly closures: ReadonlyMap<number, string>; readonly isDoubted: boolean } {
   const { part } = compiled!;
   const readOne = (sentence: string, reference = publication) => {
-    const closed = readSentence(sentence, reference, ["closed"]);
+    const bare = sentence
+      .replace(compiled!.dashedHoliday, "$<holiday>, ")
+      .replace(compiled!.closedOffices, "");
+    const closed = readSentence(bare, reference, ["closed"]);
     const reading = typeof closed === "object" ? closed : readSentence(sentence, reference);
     const isClosure =
       typeof reading === "object" &&
@@ -319,10 +334,9 @@ function sentenceClosures(
     return { closures: new Map(), isDoubted: true };
   const read = [...body, ...(heading ? [heading] : [])];
   const closures = new Map<number, string>();
-  for (const { reading, isClosure } of read)
+  for (const { sentence, reading, isClosure } of read)
     if (isClosure && typeof reading === "object")
-      for (const day of reading.days)
-        if (!closures.has(day)) closures.set(day, plain(reading.text));
+      for (const day of reading.days) if (!closures.has(day)) closures.set(day, plain(sentence));
 
   const others = read.filter(({ reading, isClosure }) => !isClosure && reading !== "harmless");
   // Posted days close a notice. Anywhere else a range may be about what follows it.
