@@ -157,23 +157,6 @@
     ]
   },
   {
-    "id": "cedar-rapids-transit-flixbus-us-twixttowntransfer",
-    "endpoints": [
-      {
-        "agencyId": "cedar-rapids-transit",
-        "stationName": "Twixt Town Transfer",
-        "stationId": "twixt"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Cedar Rapids (Lindale Mall)",
-        "feedStopIds": [
-          "11375202-a0ff-4b60-a400-2ef7f4af97cf"
-        ]
-      }
-    ]
-  },
-  {
     "id": "coralville-transit-iowa-city-transit-carverhawkeyearena",
     "endpoints": [
       {
