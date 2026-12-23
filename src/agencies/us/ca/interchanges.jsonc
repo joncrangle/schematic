@@ -3409,6 +3409,87 @@
     ]
   },
   {
+    "id": "santa-maria-regional-transit-slo-rta-marianregionalmedicalcenter-7c81862bc9d1",
+    "endpoints": [
+      {
+        "agencyId": "santa-maria-regional-transit",
+        "stationName": "Marian Regional Medical Center",
+        "stationId": "marian-medical-center"
+      },
+      {
+        "agencyId": "slo-rta",
+        "stationName": "Marian Medical Center",
+        "feedStopIds": [
+          "381",
+          "545"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "santa-maria-regional-transit-slo-rta-marianregionalmedicalcenter-d3980e8dfdef",
+    "endpoints": [
+      {
+        "agencyId": "santa-maria-regional-transit",
+        "stationName": "Marian Regional Medical Center",
+        "stationId": "marian-medical-center"
+      },
+      {
+        "agencyId": "slo-rta",
+        "stationName": "Cypress & Nicholson",
+        "feedStopIds": [
+          "380"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "santa-maria-regional-transit-slo-rta-slogovernmentcenter",
+    "endpoints": [
+      {
+        "agencyId": "santa-maria-regional-transit",
+        "stationName": "Downtown San Luis Obispo Transit Center",
+        "feedStopIds": [
+          "SLO Transit Center"
+        ]
+      },
+      {
+        "agencyId": "slo-rta",
+        "stationName": "SLO Government Center",
+        "stationId": "government-center"
+      }
+    ]
+  },
+  {
+    "id": "santa-maria-regional-transit-slo-rta-transitcenter",
+    "endpoints": [
+      {
+        "agencyId": "santa-maria-regional-transit",
+        "stationName": "Transit Center",
+        "stationId": "transit-center",
+        "feedStopIds": [
+          "120f2635-ec31-435e-a089-225b26965f12",
+          "Route 2 - TC"
+        ]
+      },
+      {
+        "agencyId": "slo-rta",
+        "stationName": "Santa Maria Transit Center",
+        "stationId": "santa-maria"
+      }
+    ],
+    "badgeOffsets": {
+      "santa-maria-regional-transit": {
+        "dx": 71.05,
+        "dy": -28
+      },
+      "slo-rta": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "santa-rosa-citybus-smart-santarosadowntownsmart",
     "endpoints": [
       {

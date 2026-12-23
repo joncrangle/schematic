@@ -68,24 +68,6 @@ async function rate(...notice: Parameters<typeof read>) {
   return `${alert?.severity} ${alert?.serviceChange ?? alert?.kind}`;
 }
 
-it.each([
-  ["Effective Feb. 11, 2022 until further notice: Route 5 will not serve some stops.", "normal"],
-  ["Effective Feb. 11, 2022, extended to January 8, 2027: Route 5 is not running.", "severe"],
-  ["Route 5 will not serve stops 1/2 mile from the bridge.", "severe"],
-])("rates %j %s on a board that keeps old news", async (text, severity) => {
-  const [alert] = await read("Bridge repairs", text, {
-    rules: [
-      {
-        priority: 510,
-        match: { outdatedTimezone: timeZone },
-        result: { kind: "information", severity: "normal" },
-      },
-      ...catchAll.rules!,
-    ],
-  });
-  expect(alert?.severity).toBe(severity);
-});
-
 /** How an agency with a severe floor shows one GTFS-RT notice. */
 async function interpret(
   effect: string,

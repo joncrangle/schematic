@@ -2088,3 +2088,184 @@ describe("routes that a title stops for a range of days", () => {
     expect(periodOf(description)).toBeUndefined();
   });
 });
+
+describe("closed days listed in tables, rows and short schedules", () => {
+  const agency = {
+    name: "Fictional County Transit",
+    modes: ["bus"],
+    alertInterpretation: {
+      lineIds: ["1", "2"],
+      closureNames: ["Regular Route"],
+      separateServices: ["Harbor Connector to Oakton"],
+    },
+  } satisfies Pick<AgencyManifest, "name" | "modes" | "alertInterpretation">;
+  const read = (
+    title: string,
+    description?: string,
+    overrides: Partial<GenericAlert> = {},
+    now?: number,
+  ) => {
+    const [whole, ...added] = datedNotices(
+      {
+        ...notice,
+        title,
+        description,
+        effect: undefined,
+        startsAt: 0,
+        endsAt: undefined,
+        updatedAt: at("2026-12-22T17:00:00Z"),
+        ...overrides,
+      },
+      "America/New_York",
+      agency,
+      now,
+    );
+    return {
+      days: added.map(({ id }) => /#date-(.+)$/u.exec(id)?.[1]),
+      isEveryDayRead: whole!.sourceFields?.closedDaysRead === true,
+    };
+  };
+  const nothing = { days: [], isEveryDayRead: false };
+  const [EVE, CHRISTMAS, BOXING, NEW_YEAR] = [
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26",
+    "2027-01-01",
+  ];
+  const LINK = "\n[Details](https://www.example.com/holidays)";
+  const table = (
+    rows: string,
+    opening = "Services will NOT be provided on holidays listed on the table below:",
+  ) => `${opening}\nHoliday Date\n${rows}${LINK}`;
+  const eves = "Christmas Eve Thursday, December 24, 2026\nChristmas Day Friday, December 25, 2026";
+
+  it("reads a table of holidays without service", () => {
+    const rows = `New Year's Day (Observed) Thursday, January 01, 2026\nMartin Luther King Jr. Day Monday, January 19, 2026\nIndependence Day Saturday, July 4, 2026\n${eves}`;
+    expect(read("No Service Holidays", table(rows))).toEqual({
+      days: [EVE, CHRISTMAS],
+      isEveryDayRead: true,
+    });
+  });
+
+  it.each([
+    ["No Service Holidays", table(eves, "Offices will be closed on holidays listed below:")],
+    [
+      "No Service Holidays",
+      table(eves, "Route 5 services will not be provided on holidays listed on the table below:"),
+    ],
+    [
+      "No Service Holidays",
+      table(eves, "Office services will not be provided on holidays listed on the table below:"),
+    ],
+    ["No Service Holidays", table(eves, "Services may change on holidays listed below:")],
+    ["Office Holidays", table(eves)],
+    ["Route 5 No Service Holidays", table(eves)],
+    // A weekday or a holiday that doesn't fit its date.
+    ["No Service Holidays", table("Christmas Day Thursday, December 25, 2026")],
+    ["No Service Holidays", table("Christmas Day Thursday, December 24, 2026")],
+    ["No Service Holidays", table(`${eves}\nRoute 5 runs on every holiday`)],
+    ["No Service Holidays", table("Christmas Eve (offices only) Thursday, December 24, 2026")],
+  ])("adds nothing for the table %s: %s", (title, description) => {
+    expect(read(title, description)).toEqual(nothing);
+  });
+
+  it.each<[string, string, string[]]>([
+    ["12/25/2026 Christmas Day - No Service", LINK, [CHRISTMAS]],
+    // Past rows are read, but close nothing now.
+    ["07/04/2026 Independence Day - No Service", `09/07/2026 Labor Day - No Service${LINK}`, []],
+    ["01/01/2026 New Year's Day - No Service", LINK, []],
+  ])("reads the row %s", (title, description, days) => {
+    expect(read(title, description.trim())).toEqual({ days, isEveryDayRead: true });
+  });
+
+  it.each([
+    ["12/25/2026 Christmas Day - Offices Closed", undefined],
+    ["12/25/2026 Christmas Day - No Service on Route 5", undefined],
+    ["12/24/2026 Christmas Day - No Service", undefined],
+    ["05/09/2026 Labor Day - No Service", undefined],
+    ["12/25/2026 Christmas Day - No Service", "Route 5 will run"],
+  ])("leaves the row %s with %s unread", (title, description) => {
+    expect(read(title, description)).toEqual(nothing);
+  });
+
+  it("reads closed days between the days a schedule ends early", () => {
+    const text =
+      "Holiday Schedule:\nThurs, Dec 24, Service ends at 5:15 pm.\nFri, Dec 25, Closed.\nThurs, Dec 31, Service ends at 5:15 pm.\nFri, Jan 1, Closed.";
+    expect(read(text.slice(0, 90), text)).toEqual({
+      days: [CHRISTMAS, NEW_YEAR],
+      isEveryDayRead: true,
+    });
+  });
+
+  it.each([
+    // Without service hours beside it, "closed" may be an office.
+    "Holiday Schedule:\nFri, Dec 25, Closed.\nFri, Jan 1, Closed.",
+    "Office Holiday Schedule:\nThurs, Dec 24, Service ends at 5:15 pm.\nFri, Dec 25, Closed.",
+    "Holiday Schedule:\nThurs, Dec 24, Office closes at 5:15 pm.\nFri, Dec 25, Closed.",
+    "Holiday Schedule:\nThurs, Dec 24, Service ends at 5:15 pm.\nThurs, Dec 25, Closed.",
+    "Holiday Schedule:\nThurs, Dec 24, Service ends at 5:15 pm.\nFri, Dec 25, Closed.\nLobby hours vary.",
+  ])("adds nothing for the schedule %s", (text) => {
+    expect(read(text, text)).toEqual(nothing);
+  });
+
+  it.each<[string, string, string[]]>([
+    [
+      "an observed holiday",
+      "Please be advised that due to the upcoming holidays we have three stats.\nChristmas Day the 25th, Boxing Day which will be observed Dec 28th and New Year's Day on January 1. There will be no service on these three days.\nRegular transit service will run Dec 29, 30, 31 and full regular services will resume on January 4th.",
+      [CHRISTMAS, "2026-12-28", NEW_YEAR],
+    ],
+    [
+      "two days before their loss",
+      "Friday December 25, 2026 and Saturday December 26, 2026 there will be no service for Transit or Handydart, as it is a stat holiday",
+      [CHRISTMAS, BOXING],
+    ],
+    [
+      "rows under holiday hours",
+      "Transit holiday hours:\nDecember 24 , hourly service only 7:00 a.m - 3:44 p.m\nNo express or dial-a-bus\nDecember 25-26 no service\nJanuary 1st No service",
+      [CHRISTMAS, BOXING, NEW_YEAR],
+    ],
+    [
+      "the operator's own name for its network",
+      "There will be no service for Regular Route on Christmas Day December 25 2026!!\nThere will be no service for the Harbor Connector to Oakton on Christmas Day December 25 2026!!",
+      [CHRISTMAS],
+    ],
+    [
+      "a separate service that runs",
+      "There will be no Regular Route on New Years Day January 1st 2027!!\nThe Harbor Connector to Oakton will run as usual!!",
+      [NEW_YEAR],
+    ],
+  ])("reads %s", (_name, description, days) => {
+    expect(read("No Service", description)).toEqual({ days, isEveryDayRead: true });
+  });
+
+  it.each([
+    // The count or a date doesn't fit its holidays.
+    "Christmas Day the 25th and New Year's Day on January 1. There will be no service on these three days.",
+    "Christmas Day the 26th and New Year's Day on January 1. There will be no service on these two days.",
+    "Friday December 25, 2026 and Saturday December 26, 2026 there will be no service for Route 5, as it is a stat holiday",
+    "Route 5 holiday hours:\nDecember 25-26 no service",
+    "Transit holiday hours:\nDecember 25-26 no service on Route 5",
+    "There will be no Route 5 on New Years Day January 1st 2027!!",
+    // Another service that runs may be part of the network.
+    "There will be no Regular Route on New Years Day January 1st 2027!!\nThe Oakton Shuttle will run as usual!!",
+  ])("adds nothing for %s", (description) => {
+    expect(read("No Service", description)).toEqual(nothing);
+  });
+
+  it("reads a notice without times that every stop of the network shows", () => {
+    const text =
+      "Service ends at 6:30 p.m. on Dec. 24th. No service on Dec. 25th, Dec. 26th or Jan. 1st.";
+    const now = at("2026-12-22T17:00:00Z");
+    const polled = (...targets: { routeId: string; stopId: string }[]) =>
+      read(text, undefined, { updatedAt: 0, targets, routeIds: ["1", "2"] }, now);
+    expect(polled({ routeId: "1", stopId: "north" }, { routeId: "2", stopId: "south" })).toEqual({
+      days: [CHRISTMAS, BOXING, NEW_YEAR],
+      isEveryDayRead: true,
+    });
+    // One line, or one stop that every line serves, may be all that closes.
+    expect(polled({ routeId: "1", stopId: "north" })).toEqual(nothing);
+    expect(polled({ routeId: "1", stopId: "hub" }, { routeId: "2", stopId: "hub" })).toEqual(
+      nothing,
+    );
+  });
+});

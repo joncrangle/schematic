@@ -721,6 +721,14 @@
       },
       "tripBuckets": 1
     },
+    "crawford-area-transit": {
+      "sourceHash": "637ce4f418f3e517ad235a70e402c4b582394bbd22b9c1dcfe28e79516b40b96",
+      "generation": "9359612508564e6a1d124639e21e30709f9cdf13c5cdbf26fd4d31e0c892309a",
+      "scope": {
+        "hash": "8da4a192abd5f7fdc2b8f54c2d8d9a94f5651c3b9eff13dd2e563b42070906f3",
+        "bytes": 3946
+      }
+    },
     "creston-valley": {
       "sourceHash": "3153738eb0b84d744431f852d15bc87e72f2444412a2220b1d64b4ddf41a899f",
       "generation": "1f3bbbc068dd1877f4431a2c9ff5bba98247b53e6e1c0f35dee18ddd3a527528",
@@ -3157,6 +3165,17 @@
         "0": {
           "hash": "0a46c947670c6c814eaa8a022a02c1b14013e88fbe95e902bc59fd3e24e95745",
           "bytes": 19141
+        }
+      },
+      "tripBuckets": 1
+    },
+    "slo-rta": {
+      "sourceHash": "ce01df5805b8ec21588fc20cd2c2f5ed647a066a28e107b76e00ec634d9ccc1e",
+      "generation": "406c18c2dfbfaa7b8fcd6e50e56ffc17a4fe5b0576dbd0367e5f8b3b6cf548bb",
+      "trips": {
+        "0": {
+          "hash": "fb6ac30b20824366e4e12c29d1449073ab5e3ed99a427560b662894a3fdbf0b3",
+          "bytes": 2594
         }
       },
       "tripBuckets": 1

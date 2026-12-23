@@ -169,24 +169,6 @@
     "lineIds": ["101", "151", "171", "306", "401", "402", "322", "901"],
     "rules": [
       {
-        "priority": 511,
-        "match": {
-          "sourceField": "category",
-          "sourceValue": "current-advisory-accordion",
-          "outdatedTimezone": "America/New_York"
-        },
-        "result": { "kind": "information", "severity": "normal" }
-      },
-      {
-        "priority": 505,
-        "match": {
-          "sourceField": "category",
-          "sourceValue": "current-advisory-accordion",
-          "textPatterns": ["\\broute \\d+ will detour\\b"]
-        },
-        "result": { "kind": "delay", "severity": "degraded", "serviceChange": "detour" }
-      },
-      {
         "priority": 510,
         "match": {
           "plainImpact": "harmless"
