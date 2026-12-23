@@ -71,6 +71,7 @@
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/Moncton",
     "lineIds": ["50", "51", "62", "64", "81", "93", "96"],
     "titleDateTimezone": "America/Moncton",
     "routeNames": {
