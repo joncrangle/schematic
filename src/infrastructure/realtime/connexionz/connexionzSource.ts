@@ -354,12 +354,14 @@ function addedCalls(
   now: number,
 ): ArrivalPrediction[] {
   const known = new Set(calls.map((call) => signs.get(call.tripId)));
+  const starts = new Set(calls.filter((call) => call.first).map((call) => call.tripId));
   // A sign the timetable never shows here was reworded since the seed, so it rules out no trip.
   const goesTo = (tripId: string | undefined, { destination }: Estimate) => {
     const sign = tripId === undefined ? undefined : signs.get(tripId);
-    return !sign || sign === destination || !known.has(destination);
+    if (!sign || sign === destination || !known.has(destination)) return true;
+    // Past its start, a board drops the calls already made: "A → B → C" reads "C" at B.
+    return !starts.has(tripId!) && sign.endsWith(`→ ${destination}`);
   };
-  const starts = new Set(calls.filter((call) => call.first).map((call) => call.tripId));
   const taken = new Set(listed.map(staticTripIdOf));
   const open = new Set(rows);
   for (const call of listed) {
