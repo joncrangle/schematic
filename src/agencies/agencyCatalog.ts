@@ -658,6 +658,8 @@ import ncrtdManifestRaw from "./us/nm/ncrtd/manifest.json";
 import ncrtdSchematicRaw from "./us/nm/ncrtd/schematic.json";
 import beaverCountyTransitManifestRaw from "./us/pa/beaver-county-transit/manifest.json";
 import beaverCountyTransitSchematicRaw from "./us/pa/beaver-county-transit/schematic.json";
+import scrtdManifestRaw from "./us/nm/scrtd/manifest.json";
+import scrtdSchematicRaw from "./us/nm/scrtd/schematic.json";
 import parkCityTransitManifestRaw from "./us/ut/park-city-transit/manifest.json";
 import parkCityTransitSchematicRaw from "./us/ut/park-city-transit/schematic.json";
 import rockRegionMetroManifestRaw from "./us/ar/rock-region-metro/manifest.json";
@@ -1129,6 +1131,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(windhamRegionTransitManifestRaw, windhamRegionTransitSchematicRaw),
   lazyDefinition(keyWestTransitManifestRaw, keyWestTransitSchematicRaw),
   lazyDefinition(ncrtdManifestRaw, ncrtdSchematicRaw),
+  lazyDefinition(scrtdManifestRaw, scrtdSchematicRaw),
   lazyDefinition(hernandoCountyThebusManifestRaw, hernandoCountyThebusSchematicRaw),
   lazyDefinition(yubaSutterTransitManifestRaw, yubaSutterTransitSchematicRaw),
   lazyDefinition(altoonaAmtranManifestRaw, altoonaAmtranSchematicRaw),

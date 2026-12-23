@@ -3277,6 +3277,17 @@
       },
       "tripBuckets": 1
     },
+    "scrtd": {
+      "sourceHash": "fb3013639d5f163401b827966eea7d1c085989e9bc72da083db4c596baff3255",
+      "generation": "098dfcaf65df2809825bcd9f0b65489e6d6f4cc716090060166c840c680499ad",
+      "trips": {
+        "0": {
+          "hash": "eb50d6ed94b9708fdf617b6dc7b661c1bb5f4b6795149926579f93935c42af62",
+          "bytes": 2519
+        }
+      },
+      "tripBuckets": 1
+    },
     "seattle-streetcar": {
       "sourceHash": "5bdba396469fbba764bb88acb507c7cfb3fea71ee706776d420b7d75c9a5fc2e",
       "generation": "afe5040c6c49cbd4a495baeee1ee8fd7573c945ad2770f32e1446bd618f5625d",

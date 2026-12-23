@@ -1,0 +1,300 @@
+{
+  "id": "scrtd",
+  "name": "South Central Regional Transit District",
+  "shortName": "SCRTD",
+  "serviceArea": "Doña Ana and Sierra Counties, New Mexico",
+  "brandColor": "#0B5394",
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nm"
+  },
+  "bounds": [
+    {
+      "minLat": 31.745,
+      "maxLat": 33.19,
+      "minLon": -107.33,
+      "maxLon": -106.36
+    },
+    {
+      "minLat": 33.11,
+      "maxLat": 33.19,
+      "minLon": -107.33,
+      "maxLon": -107.2
+    },
+    {
+      "minLat": 32.84,
+      "maxLat": 32.86,
+      "minLon": -107.33,
+      "maxLon": -107.31
+    },
+    {
+      "minLat": 32.66,
+      "maxLat": 32.68,
+      "minLon": -107.175,
+      "maxLon": -107.06
+    },
+    {
+      "minLat": 32.48,
+      "maxLat": 32.5,
+      "minLon": -106.915,
+      "maxLon": -106.895
+    },
+    {
+      "minLat": 32.3665,
+      "maxLat": 32.4,
+      "minLon": -106.835,
+      "maxLon": -106.8005
+    },
+    {
+      "minLat": 32.392,
+      "maxLat": 32.41,
+      "minLon": -106.655,
+      "maxLon": -106.64
+    },
+    {
+      "minLat": 32.06,
+      "maxLat": 32.2705,
+      "minLon": -106.73,
+      "maxLon": -106.6
+    },
+    {
+      "minLat": 31.87,
+      "maxLat": 31.945,
+      "minLon": -106.43,
+      "maxLon": -106.395
+    },
+    {
+      "minLat": 31.79,
+      "maxLat": 31.82,
+      "minLon": -106.605,
+      "maxLon": -106.54
+    },
+    {
+      "minLat": 31.945,
+      "maxLat": 31.955,
+      "minLon": -106.665,
+      "maxLon": -106.655
+    },
+    {
+      "minLat": 31.995,
+      "maxLat": 32.01,
+      "minLon": -106.66,
+      "maxLon": -106.625
+    },
+    {
+      "minLat": 32.018,
+      "maxLat": 32.05,
+      "minLon": -106.45,
+      "maxLon": -106.36
+    }
+  ],
+  "focus": {
+    "lat": 32.009,
+    "lon": -106.607
+  },
+  "cityPresets": [
+    {
+      "name": "Anthony Transfer Station",
+      "lat": 32.009,
+      "lon": -106.607
+    },
+    {
+      "name": "Sunland Park City Hall",
+      "lat": 31.796,
+      "lon": -106.556
+    }
+  ],
+  "routeShortNames": {
+    "8645": "Blue",
+    "8644": "Copper",
+    "8641": "Green",
+    "8746": "Magenta",
+    "8639": "Purple",
+    "8638": "Red",
+    "8643": "Silver",
+    "8640": "Turquoise",
+    "8642": "Yellow"
+  },
+  "popularSurfaceRoutes": ["8642", "8639", "8638", "8643", "8644", "8640", "8641", "8645"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "South Central Regional Transit District (SCRTD), data via Passio Technologies",
+    "url": "https://scrtd.org/",
+    "license": "Published for SCRTD through Passio GO. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "SCRTD GTFS (Passio)",
+        "url": "https://passio3.com/scrtd/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "scrtd-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0B5394",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/scrtd/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/scrtd/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/scrtd/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://scrtd.org/2026/12/09/holiday-service/",
+      "format": "html",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "pollIntervalSeconds": 900,
+      "noticeBlocks": {
+        "block": ".scrtd-holiday-page",
+        "body": ".scrtd-holiday-note",
+        "posted": ".updated",
+        "archiveAfterMinutes": 43200
+      }
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://scrtd.org/routesschedules/",
+      "format": "html",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "pollIntervalSeconds": 900,
+      "noticeBlocks": {
+        "block": ".edn-mulitple-text-content",
+        "wholePage": true
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Denver",
+    "lineIds": [
+      "Blue",
+      "Copper",
+      "Green",
+      "Magenta",
+      "Purple",
+      "Red",
+      "Silver",
+      "Turquoise",
+      "Yellow"
+    ],
+    "routeLineMap": {
+      "8645": "Blue",
+      "8644": "Copper",
+      "8641": "Green",
+      "8746": "Magenta",
+      "8639": "Purple",
+      "8638": "Red",
+      "8643": "Silver",
+      "8640": "Turquoise",
+      "8642": "Yellow"
+    },
+    "rules": [
+      {
+        "priority": 620,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-archive"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus )?service\\b",
+            "\\bwill not (run|operate)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|unavailable|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
