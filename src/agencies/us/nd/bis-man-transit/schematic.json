@@ -1,0 +1,674 @@
+{
+  "viewBoxWidth": 1280,
+  "viewBoxHeight": 1040,
+  "lines": [
+    {
+      "id": "6",
+      "name": "6 Purple",
+      "color": "#9467BD",
+      "points": [
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 260,
+          "y": 600
+        },
+        {
+          "x": 180,
+          "y": 520
+        },
+        {
+          "x": 180,
+          "y": 380
+        },
+        {
+          "x": 260,
+          "y": 380
+        },
+        {
+          "x": 340,
+          "y": 460
+        },
+        {
+          "x": 520,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "2 Blue",
+      "color": "#1F77B4",
+      "points": [
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 640,
+          "y": 660
+        },
+        {
+          "x": 580,
+          "y": 660
+        },
+        {
+          "x": 520,
+          "y": 600
+        },
+        {
+          "x": 520,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "4 Red",
+      "color": "#D62728",
+      "points": [
+        {
+          "x": 520,
+          "y": 460
+        },
+        {
+          "x": 520,
+          "y": 300
+        },
+        {
+          "x": 640,
+          "y": 180
+        },
+        {
+          "x": 980,
+          "y": 180
+        },
+        {
+          "x": 1040,
+          "y": 240
+        },
+        {
+          "x": 980,
+          "y": 300
+        },
+        {
+          "x": 820,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "1 Black",
+      "color": "#000000",
+      "points": [
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 700,
+          "y": 420
+        },
+        {
+          "x": 820,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "5 Orange",
+      "color": "#FF7F0E",
+      "points": [
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 940,
+          "y": 700
+        },
+        {
+          "x": 1060,
+          "y": 580
+        },
+        {
+          "x": 1000,
+          "y": 520
+        },
+        {
+          "x": 780,
+          "y": 520
+        },
+        {
+          "x": 700,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "3 Green",
+      "color": "#2CA02C",
+      "points": [
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 800,
+          "y": 940
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "front-avenue",
+      "name": "Front Avenue",
+      "x": 700,
+      "y": 600,
+      "lines": ["1", "2", "3", "5", "6"],
+      "label": {
+        "x": 676,
+        "y": 572,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "state-capitol",
+      "name": "State Capitol",
+      "x": 700,
+      "y": 480,
+      "lines": ["1"],
+      "label": {
+        "x": 676,
+        "y": 486,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mapleton-avenue",
+      "name": "Mapleton Avenue",
+      "x": 820,
+      "y": 300,
+      "lines": ["1", "4"],
+      "terminal": true,
+      "label": {
+        "x": 840,
+        "y": 336,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "family-fare-south",
+      "name": "Family Fare South",
+      "x": 640,
+      "y": 660,
+      "lines": ["2"],
+      "label": {
+        "x": 640,
+        "y": 698,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bismarck-state-college",
+      "name": "Bismarck State College",
+      "x": 520,
+      "y": 460,
+      "lines": ["2", "4", "6"],
+      "label": {
+        "x": 496,
+        "y": 436,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "pinehurst",
+      "name": "Pinehurst Shopping Center",
+      "x": 520,
+      "y": 300,
+      "lines": ["4"],
+      "label": {
+        "x": 496,
+        "y": 306,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "social-security",
+      "name": "Social Security Building",
+      "x": 660,
+      "y": 180,
+      "lines": ["4"],
+      "label": {
+        "x": 660,
+        "y": 146,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "north-walmart",
+      "name": "North Walmart",
+      "x": 860,
+      "y": 180,
+      "lines": ["4"],
+      "label": {
+        "x": 860,
+        "y": 146,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "family-fare-east",
+      "name": "Family Fare East",
+      "x": 1040,
+      "y": 240,
+      "lines": ["4"],
+      "label": {
+        "x": 1064,
+        "y": 246,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bis-man-transit-center",
+      "name": "Bis-Man Transit Center",
+      "x": 1060,
+      "y": 580,
+      "lines": ["5"],
+      "label": {
+        "x": 1084,
+        "y": 586,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bismarck-high-school",
+      "name": "Bismarck High School",
+      "x": 880,
+      "y": 520,
+      "lines": ["5"],
+      "label": {
+        "x": 880,
+        "y": 486,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "south-walmart",
+      "name": "South Walmart",
+      "x": 800,
+      "y": 700,
+      "lines": ["3", "5"],
+      "label": {
+        "x": 826,
+        "y": 736,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "united-tribes",
+      "name": "United Tribes Technical College",
+      "x": 800,
+      "y": 840,
+      "lines": ["3"],
+      "label": {
+        "x": 824,
+        "y": 846,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "university-of-mary",
+      "name": "University of Mary",
+      "x": 800,
+      "y": 940,
+      "lines": ["3"],
+      "terminal": true,
+      "label": {
+        "x": 824,
+        "y": 946,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "raging-rivers",
+      "name": "Raging Rivers Water Park",
+      "x": 360,
+      "y": 600,
+      "lines": ["6"],
+      "label": {
+        "x": 360,
+        "y": 638,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mandan-walmart",
+      "name": "Mandan Walmart",
+      "x": 180,
+      "y": 380,
+      "lines": ["6"],
+      "label": {
+        "x": 180,
+        "y": 346,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sanford-mandan",
+      "name": "Sanford Mandan",
+      "x": 340,
+      "y": 460,
+      "lines": ["6"],
+      "label": {
+        "x": 340,
+        "y": 496,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "1": ["front-avenue", "state-capitol", "mapleton-avenue"],
+    "2": ["front-avenue", "family-fare-south", "bismarck-state-college"],
+    "3": ["front-avenue", "south-walmart", "united-tribes", "university-of-mary"],
+    "4": [
+      "bismarck-state-college",
+      "pinehurst",
+      "social-security",
+      "north-walmart",
+      "family-fare-east",
+      "mapleton-avenue"
+    ],
+    "5": ["front-avenue", "south-walmart", "bis-man-transit-center", "bismarck-high-school"],
+    "6": [
+      "front-avenue",
+      "raging-rivers",
+      "mandan-walmart",
+      "sanford-mandan",
+      "bismarck-state-college"
+    ]
+  },
+  "stationAliases": {
+    "id:154476": "front-avenue",
+    "id:154483": "state-capitol",
+    "id:154225": "state-capitol",
+    "id:154477": "mapleton-avenue",
+    "id:154486": "family-fare-south",
+    "id:154478": "bismarck-state-college",
+    "id:154243": "pinehurst",
+    "id:154501": "pinehurst",
+    "id:154244": "social-security",
+    "id:154502": "social-security",
+    "id:154245": "north-walmart",
+    "id:154503": "north-walmart",
+    "id:154246": "family-fare-east",
+    "id:156888": "family-fare-east",
+    "id:154480": "bis-man-transit-center",
+    "id:154500": "bismarck-high-school",
+    "id:154237": "south-walmart",
+    "id:154493": "united-tribes",
+    "id:154481": "university-of-mary",
+    "id:154509": "raging-rivers",
+    "id:154251": "raging-rivers",
+    "id:154506": "mandan-walmart",
+    "id:154248": "mandan-walmart",
+    "id:154505": "sanford-mandan",
+    "id:154247": "sanford-mandan"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 734,
+      "y": 420,
+      "color": "#000000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 488,
+      "y": 540,
+      "color": "#1F77B4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 768,
+      "y": 780,
+      "color": "#2CA02C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 920,
+      "y": 148,
+      "color": "#D62728",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 1062,
+      "y": 678,
+      "color": "#FF7F0E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 440,
+      "y": 568,
+      "color": "#9467BD",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 80,
+      "maxX": 1250,
+      "minY": 100,
+      "maxY": 990
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -100.9044,
+    "refLonEast": -100.7292,
+    "refXWest": 180,
+    "refXEast": 1060,
+    "refLatNorth": 46.8562,
+    "refLatSouth": 46.7254,
+    "refYNorth": 180,
+    "refYSouth": 940
+  },
+  "stationIndex": [
+    {
+      "id": "154480",
+      "schematicId": "bis-man-transit-center",
+      "name": "Bis-Man Transit Center",
+      "lat": 46.81007,
+      "lon": -100.73369,
+      "lines": ["5"],
+      "platformIds": ["154480"],
+      "departureRouteIds": ["5611"]
+    },
+    {
+      "id": "154500",
+      "schematicId": "bismarck-high-school",
+      "name": "Bismarck High School",
+      "lat": 46.811702043,
+      "lon": -100.780422,
+      "lines": ["5"],
+      "platformIds": ["154500"],
+      "departureRouteIds": ["5611"]
+    },
+    {
+      "id": "154478",
+      "schematicId": "bismarck-state-college",
+      "name": "Bismarck State College",
+      "lat": 46.822290002,
+      "lon": -100.814872468,
+      "lines": ["2", "4", "6"],
+      "platformIds": ["154478"],
+      "departureRouteIds": ["5607", "5610", "5612"]
+    },
+    {
+      "id": "family-fare-east",
+      "schematicId": "family-fare-east",
+      "name": "Family Fare East",
+      "lat": 46.840761678,
+      "lon": -100.72917111,
+      "lines": ["4"],
+      "platformIds": ["154246", "156888"],
+      "departureRouteIds": ["5612"]
+    },
+    {
+      "id": "154486",
+      "schematicId": "family-fare-south",
+      "name": "Family Fare South",
+      "lat": 46.796737,
+      "lon": -100.794378,
+      "lines": ["2"],
+      "platformIds": ["154486"],
+      "departureRouteIds": ["5610"]
+    },
+    {
+      "id": "154476",
+      "schematicId": "front-avenue",
+      "name": "Front Avenue",
+      "lat": 46.804008644,
+      "lon": -100.783448096,
+      "lines": ["1", "2", "3", "5", "6"],
+      "platformIds": ["154476"],
+      "departureRouteIds": ["5607", "5608", "5609", "5610", "5611"]
+    },
+    {
+      "id": "mandan-walmart",
+      "schematicId": "mandan-walmart",
+      "name": "Mandan Walmart",
+      "lat": 46.845243015,
+      "lon": -100.904133881,
+      "lines": ["6"],
+      "platformIds": ["154248", "154506"],
+      "departureRouteIds": ["5607"]
+    },
+    {
+      "id": "154477",
+      "schematicId": "mapleton-avenue",
+      "name": "Mapleton Avenue",
+      "lat": 46.83982661,
+      "lon": -100.771161458,
+      "lines": ["1", "4"],
+      "platformIds": ["154477"],
+      "departureRouteIds": ["5608", "5612"]
+    },
+    {
+      "id": "north-walmart",
+      "schematicId": "north-walmart",
+      "name": "North Walmart",
+      "lat": 46.856074633,
+      "lon": -100.768743271,
+      "lines": ["4"],
+      "platformIds": ["154245", "154503"],
+      "departureRouteIds": ["5612"]
+    },
+    {
+      "id": "pinehurst",
+      "schematicId": "pinehurst",
+      "name": "Pinehurst Shopping Center",
+      "lat": 46.832710763,
+      "lon": -100.810697831,
+      "lines": ["4"],
+      "platformIds": ["154243", "154501"],
+      "departureRouteIds": ["5612"]
+    },
+    {
+      "id": "raging-rivers",
+      "schematicId": "raging-rivers",
+      "name": "Raging Rivers Water Park",
+      "lat": 46.802202591,
+      "lon": -100.829673525,
+      "lines": ["6"],
+      "platformIds": ["154251", "154509"],
+      "departureRouteIds": ["5607"]
+    },
+    {
+      "id": "sanford-mandan",
+      "schematicId": "sanford-mandan",
+      "name": "Sanford Mandan",
+      "lat": 46.829213192,
+      "lon": -100.870568542,
+      "lines": ["6"],
+      "platformIds": ["154247", "154505"],
+      "departureRouteIds": ["5607"]
+    },
+    {
+      "id": "social-security",
+      "schematicId": "social-security",
+      "name": "Social Security Building",
+      "lat": 46.852456953,
+      "lon": -100.787323983,
+      "lines": ["4"],
+      "platformIds": ["154244", "154502"],
+      "departureRouteIds": ["5612"]
+    },
+    {
+      "id": "154237",
+      "schematicId": "south-walmart",
+      "name": "South Walmart",
+      "lat": 46.79158,
+      "lon": -100.752199898,
+      "lines": ["3", "5"],
+      "platformIds": ["154237"],
+      "departureRouteIds": ["5609", "5611"]
+    },
+    {
+      "id": "state-capitol",
+      "schematicId": "state-capitol",
+      "name": "State Capitol",
+      "lat": 46.820002743,
+      "lon": -100.777580593,
+      "lines": ["1"],
+      "platformIds": ["154225", "154483"],
+      "departureRouteIds": ["5608"]
+    },
+    {
+      "id": "154493",
+      "schematicId": "united-tribes",
+      "name": "United Tribes Technical College",
+      "lat": 46.766831237,
+      "lon": -100.753853564,
+      "lines": ["3"],
+      "platformIds": ["154493"],
+      "departureRouteIds": ["5609"]
+    },
+    {
+      "id": "154481",
+      "schematicId": "university-of-mary",
+      "name": "University of Mary",
+      "lat": 46.725424032,
+      "lon": -100.752503898,
+      "lines": ["3"],
+      "platformIds": ["154481"],
+      "departureRouteIds": ["5609"]
+    }
+  ]
+}

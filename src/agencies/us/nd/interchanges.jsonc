@@ -4,6 +4,23 @@
 
 [
   {
+    "id": "bis-man-transit-flixbus-us-bismantransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "bis-man-transit",
+        "stationName": "Bis-Man Transit Center",
+        "stationId": "bis-man-transit-center"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Bismarck Mandan Transit Center",
+        "feedStopIds": [
+          "55f9eca3-99e2-4c67-bb4d-7b99bdfa1c70"
+        ]
+      }
+    ]
+  },
+  {
     "id": "cities-area-transit-flixbus-us-memorialunion",
     "endpoints": [
       {

@@ -790,6 +790,8 @@ import lakewayTransitManifestRaw from "./us/tn/lakeway-transit/manifest.json";
 import lakewayTransitSchematicRaw from "./us/tn/lakeway-transit/schematic.json";
 import newRiverTransitManifestRaw from "./us/wv/new-river-transit/manifest.json";
 import newRiverTransitSchematicRaw from "./us/wv/new-river-transit/schematic.json";
+import bisManTransitManifestRaw from "./us/nd/bis-man-transit/manifest.json";
+import bisManTransitSchematicRaw from "./us/nd/bis-man-transit/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -1216,4 +1218,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(alhambraCommunityTransitManifestRaw, alhambraCommunityTransitSchematicRaw),
   lazyDefinition(lakewayTransitManifestRaw, lakewayTransitSchematicRaw),
   lazyDefinition(newRiverTransitManifestRaw, newRiverTransitSchematicRaw),
+  lazyDefinition(bisManTransitManifestRaw, bisManTransitSchematicRaw),
 ];

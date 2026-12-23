@@ -1,0 +1,207 @@
+{
+  "id": "bis-man-transit",
+  "name": "Bis-Man Transit",
+  "shortName": "CAT",
+  "serviceArea": "Bismarck and Mandan",
+  "brandColor": "#1F4E79",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nd"
+  },
+  "bounds": [
+    {
+      "minLat": 46.72,
+      "maxLat": 46.862,
+      "minLon": -100.91,
+      "maxLon": -100.723
+    }
+  ],
+  "focus": {
+    "lat": 46.804,
+    "lon": -100.7834
+  },
+  "cityPresets": [
+    {
+      "name": "Front Avenue",
+      "lat": 46.804,
+      "lon": -100.7834
+    },
+    {
+      "name": "Bismarck State College",
+      "lat": 46.8223,
+      "lon": -100.8149
+    }
+  ],
+  "popularSurfaceRoutes": ["5608", "5610", "5609", "5612", "5611", "5607"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Bis-Man Transit (CAT), data via Passio GO",
+    "url": "https://bismantransit.com/",
+    "license": "Published through Passio GO. No licence specific to the feeds was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Bis-Man Transit GTFS (Passio)",
+        "url": "https://passio3.com/bisman/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "bis-man-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F4E79",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/bisman/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/bisman/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/bisman/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "pollIntervalSeconds": 600,
+      "url": "https://bismantransit.com/route-changes/",
+      "noticeBlocks": {
+        "block": ".the_list_wrap",
+        "emptyTexts": [
+          "Route: no. 1 Black Changes to Service: NONE",
+          "Route: no. 2 Blue Changes to Service: NONE",
+          "Route: no. 3 Green Changes to Service: NONE",
+          "Route: no. 4 Red Changes to Service: NONE",
+          "Route: no. 5 Orange Changes to Service: NONE",
+          "Route: no. 6 Purple Changes to Service: NONE",
+          "See below for a more detailed photo of the current detours."
+        ]
+      }
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "pollIntervalSeconds": 600,
+      "url": "https://bismantransit.com/days-hours/",
+      "noticeBlocks": {
+        "block": ".the_list_item_desc > ul > li"
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5", "6"],
+    "routeLineMap": {
+      "5608": "1",
+      "5610": "2",
+      "5609": "3",
+      "5612": "4",
+      "5611": "5",
+      "5607": "6"
+    },
+    "closureNames": ["CAT", "The CAT"],
+    "datedSentencesTimezone": "America/Chicago",
+    "rules": [
+      {
+        "priority": 660,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": ["\\bdoes not provide services on six holidays\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 650,
+        "match": {
+          "textPatterns": [
+            "^the cat provides service to bismarck and mandan through 6 routes",
+            "same hours as paratransit holiday service hours",
+            "^if there is a detour along any cat bus route",
+            "^service changes\\W+details\\b.{0,60}\\bnotice.blocks\\s*$",
+            "^cat bus services are not available on sundays"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (\\w+ )?(bus )?service\\b",
+            "\\bwill not (operate|run)\\b(?! (via|on (\\w+ ){0,3}(street|st|avenue|ave|road|rd|drive|dr)\\b))"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|cancell?ed|relocat\\w*|holiday|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
