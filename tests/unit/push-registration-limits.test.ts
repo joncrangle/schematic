@@ -98,6 +98,16 @@ describe.each([
       { "x-forwarded-for": "203.0.113.9:5678" },
       { "x-forwarded-for": "::ffff:203.0.113.9" },
     ],
+    [
+      "unparseable forwarded addresses",
+      { "x-forwarded-for": "unknown-1" },
+      { "x-forwarded-for": "unknown-2" },
+    ],
+    [
+      "addresses in one IPv6 /64",
+      { "x-forwarded-for": "2001:db8:1:2::10" },
+      { "x-forwarded-for": "[2001:0db8:0001:0002:ffff::1]:443" },
+    ],
   ])("limits %s together", async (_label, first, second) => {
     await register(request(first));
     await register(request(second));
@@ -115,6 +125,15 @@ describe.each([
     await expect(
       handleSyncPushSubscription({ ...stored, policyRevision: 2 }, from("203.0.113.1")),
     ).resolves.toEqual({ success: true });
+  });
+
+  it("keys on cf-connecting-ip rather than forwarded hops on Workers", async () => {
+    const workers = (ip: string) =>
+      request({ "cf-connecting-ip": ip, "x-forwarded-for": "203.0.113.5" }, true);
+    await register(workers("192.0.2.1"));
+    await register(workers("192.0.2.1"));
+
+    await expect(register(workers("192.0.2.2"))).resolves.toEqual({ success: true });
   });
 });
 

@@ -309,3 +309,21 @@ it("fails when every attempted agency's feed fails", async () => {
     expect.objectContaining({ failedAgencyIds: [], sourceFailedAgencyIds: due }),
   );
 });
+
+it.each([["a network failure", unreachable]])(
+  "warns and succeeds on %s while the stored topology is recent",
+  async (_, failure) => {
+    const { exitCode, log, due } = await cycle({ age: 21, failing: "first", failure });
+
+    expect(exitCode).toBe(0);
+    expect(log.error).not.toHaveBeenCalled();
+    expect(log.warn).toHaveBeenCalledWith(
+      expect.stringContaining("publisher feed failed"),
+      expect.objectContaining({
+        agencyId: due[0],
+        reason: expect.stringContaining("network request failed"),
+      }),
+    );
+    expect(JSON.stringify(log.warn.mock.calls)).not.toContain("private");
+  },
+);

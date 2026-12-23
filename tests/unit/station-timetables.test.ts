@@ -140,6 +140,21 @@ describe("station timetables decoder", () => {
 
     expect(snapshot.arrivals).toHaveLength(1);
   });
+
+  it.each([
+    ["an estimate older than an hour", estimated(30, 61)],
+    ["a departure already made", estimated(-1)],
+  ])("skips %s", (_case, deviation) => {
+    const snapshot = decode({
+      rides: [
+        ride("r1", [
+          { stop: "owned", city: "Lakeside, ON", departure: { scheduled: at(28), deviation } },
+        ]),
+      ],
+    });
+
+    expect(snapshot.arrivals).toEqual([]);
+  });
 });
 
 describe("station timetables source", () => {
@@ -433,5 +448,35 @@ describe("station timetable archive", () => {
         now,
       }),
     ).rejects.toThrow("HTTP 503");
+  });
+
+  it("keeps a line that next runs six days from now", async () => {
+    const sixDays = 6 * 24 * 60;
+    const weekly = ride("weekly", [
+      { stop: "a", city: "Lakeside, ON", departure: { scheduled: at(sixDays) } },
+      { stop: "c", city: "Far Point, ON", departure: { scheduled: at(sixDays + 60) } },
+    ]);
+    const bytes = await buildStationTimetableArchive({
+      feed: {
+        url: URL_TEMPLATE,
+        stationTimetables: {
+          stations: ["hub-a"],
+          cityRegions: ["ON"],
+          timeZone: "America/Toronto",
+        },
+      },
+      // Like the live API: 36 hours at most, and only rides inside the window.
+      fetch: vi.fn(async (input: RequestInfo | URL) => {
+        const query = new URL(String(input)).searchParams;
+        const from = Date.parse(query.get("from")!);
+        const to = Date.parse(query.get("to")!);
+        if (to - from > 36 * 3_600_000) return new Response("too long", { status: 400 });
+        const departure = now + sixDays * 60_000;
+        return Response.json({ rides: from <= departure && departure < to ? [weekly] : [] });
+      }) as typeof fetch,
+      now,
+    });
+
+    expect(await rows(bytes, "stops.txt", "stop_id")).toEqual(["a", "c"]);
   });
 });

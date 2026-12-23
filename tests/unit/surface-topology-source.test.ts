@@ -4,6 +4,7 @@ import { TopologyError } from "~/domain/surface/topologySource";
 import { createD1TopologySource } from "~/infrastructure/storage/surfaceStore/topology";
 import type { D1DatabaseBinding } from "~/infrastructure/storage/RuntimeBindings";
 import { GTFS_MAX_ARCHIVE_BYTES } from "~/infrastructure/gtfs/archive";
+import { createMemoryD1 } from "../helpers/memoryD1";
 
 describe("TopologySource (Core seam, D1)", () => {
   it("D1TopologySource propagates DB failure as TopologyError with agencyId (honest channel)", async () => {
@@ -79,5 +80,21 @@ describe("TopologySource (Core seam, D1)", () => {
     expect(cancel).toHaveBeenCalledTimes(1);
     expect(body.locked).toBe(false);
     expect(batch).not.toHaveBeenCalled();
+  });
+
+  it("refreshes a NextBus agency from the vendor under its own tag", async () => {
+    const d1 = await createMemoryD1();
+    const fetch = vi.fn(async (_url: RequestInfo | URL) => new Response(null, { status: 503 }));
+    const source = createD1TopologySource({
+      d1,
+      agencyId: "sample",
+      nextbusSlug: "smp",
+      fetch,
+      fallbackBounds: { minLat: 43, maxLat: 44, minLon: -80, maxLon: -79 },
+    });
+
+    await Effect.runPromiseExit(source.syncTopology());
+
+    expect(String(fetch.mock.calls[0]?.[0])).toContain("a=smp&");
   });
 });

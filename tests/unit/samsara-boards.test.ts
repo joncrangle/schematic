@@ -218,3 +218,81 @@ it("retains healthy route jobs when a neighboring job has an unknown shape", asy
   expect(result.arrivals.map((a) => a.tripId)).toEqual(["7"]);
   expect(result.partial).toBe(true);
 });
+
+it("renews an anonymous session once after a CSRF rejection", async () => {
+  const mock = transport("session-renewal", [routedJob, terminalJob], true);
+  const result = await fetchSamsaraBoards(mock.feed, {
+    fetch: mock.fetch,
+    now: () => now,
+    stopIds: new Set(["s"]),
+  });
+  expect(result.arrivals).toHaveLength(1);
+  expect(mock.sessions()).toBe(2);
+  expect(mock.queries()).toBe(2);
+  expect(mock.cookies()).toEqual(["session=2"]);
+});
+
+it("joins the requested station to its public tracker and shares polls across callers", async () => {
+  const csrfHeaders: (string | null)[] = [];
+  const fetch = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
+    const url = String(input);
+    if (url.includes("/auth/csrf"))
+      return new Response(JSON.stringify({ csrf_token: "anonymous-fixture" }), {
+        headers: { "Set-Cookie": "session=fictional; HttpOnly" },
+      });
+    if (url.endsWith("/r/graphql")) {
+      csrfHeaders.push(new Headers(init?.headers).get("X-Csrf-Token"));
+      return new Response(
+        JSON.stringify({
+          data: {
+            dispatchJobFleetViewerToken: {
+              job,
+              dispatchRoute: {
+                dispatchJobsV2: [
+                  { job: { ...job, destinationLat: 50, destinationLng: -95 } },
+                  { job: { ...job, id: 8, destinationLat: 51, destinationLng: -95 } },
+                ],
+              },
+              routeIsComplete: false,
+            },
+          },
+        }),
+      );
+    }
+    return new Response(
+      JSON.stringify({
+        etas: [
+          {
+            id: "7",
+            attributes: {
+              samaraRouteName: "East - West",
+              stopName: "Central",
+              stopPosition: "middle",
+              state: "en route",
+              actualRouteStartTime: new Date(now - 3600000).toISOString(),
+              scheduledRouteEndTime: new Date(now + 3600000).toISOString(),
+              liveSharingUrl: "https://tracker.example.test/o/12/fleet/viewer/job/public-fixture",
+              vehicleName: "bus-1",
+              vehicleLocation: {
+                latitude: 50,
+                longitude: -95,
+                timestamp: new Date(now - 10000).toISOString(),
+              },
+            },
+          },
+        ],
+      }),
+    );
+  });
+  const options = { fetch, now: () => now, stopIds: new Set(["s"]) };
+  const first = await fetchSamsaraBoards(feed, options);
+  expect(first).toMatchObject({
+    arrivals: [{ stopId: "s", routeId: "East - West", isRealtime: true }],
+    vehicles: [{ vehicleId: "bus-1", routeId: "East - West" }],
+    partial: false,
+  });
+  expect(await fetchSamsaraBoards(feed, options)).toEqual(first);
+  expect(fetch).toHaveBeenCalledTimes(3);
+  expect(csrfHeaders).toEqual(["anonymous-fixture"]);
+  expect(new URL(String(fetch.mock.calls[0][0])).searchParams.get("stationName")).toBe("Central");
+});

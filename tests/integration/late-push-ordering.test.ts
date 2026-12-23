@@ -302,6 +302,49 @@ describe.skipIf(!DatabaseSync)("late pushes within a Workers query budget", () =
     expect(new Set(sends.flat()).size).toBe(31);
     expect(sends.flat()).toHaveLength(31);
   });
+
+  it("counts a late push and an all-clear in the agency's evaluation summary", async () => {
+    const late = slowdown("slow");
+    const ended = closure("ended");
+    const { sends, diagnostics } = await run(
+      { alpha: [late], beta: [closure("closure")] },
+      [
+        rider("alpha-owed", ["alpha"]),
+        rider("alpha-ended", ["alpha"]),
+        rider("beta-rider", ["beta"]),
+      ],
+      [{ subscriptionId: "alpha-owed", agencyId: "alpha", alert: late }],
+      1,
+      [{ subscriptionId: "alpha-ended", agencyId: "alpha", alert: ended }],
+    );
+
+    expect(sends[0]).toEqual(["beta-rider closure", "alpha-ended ended", "alpha-owed slow"]);
+    const complete = (agencyId: string) =>
+      diagnostics.find((event) => event.stage === "complete" && event.agencyId === agencyId);
+    expect(complete("alpha")?.summary).toEqual({
+      activeAlertsEvaluated: 0,
+      subscriptionsChecked: 2,
+      activePushesSent: 1,
+      clearedPushesSent: 1,
+      expiredSubscriptionsPruned: 0,
+      rejectedSubscriptionsPruned: 0,
+    });
+    expect(complete("beta")?.summary).toMatchObject({
+      activePushesSent: 1,
+      subscriptionsChecked: 1,
+    });
+    // Late pushes follow every agency's current alert, and each summary follows its own.
+    const order = diagnostics
+      .filter((event) => event.stage === "push" || event.stage === "complete")
+      .map((event) => `${event.agencyId} ${event.stage} ${event.alertId ?? ""}`.trim());
+    expect(order).toEqual([
+      "beta push closure",
+      "alpha push ended",
+      "alpha push slow",
+      "alpha complete",
+      "beta complete",
+    ]);
+  });
 });
 
 // The sweeps run hundreds of reads, so wall time tracks machine load rather than behaviour.
@@ -516,5 +559,35 @@ describe.skipIf(!DatabaseSync)("a query held for a ledger write", { timeout: 30_
         lost.kept += Number(kept);
       }
     expect(lost.lending).toBeLessThanOrEqual(lost.kept);
+  });
+
+  it("keeps the query that guards an owed push", async () => {
+    const early = rider("early", ["alpha"]);
+    const slow = slowdown("slow");
+    const geometry = (limit: number, lending: boolean): Geometry => ({
+      limit,
+      lending,
+      alpha: {
+        alerts: [slow],
+        riders: [early],
+        seeds: [
+          {
+            subscriptionId: early.id,
+            agencyId: "alpha",
+            alertId: `owed:${incidentKeyForAlert("alpha", slow)}:slow`,
+            incidentKey: incidentKeyForAlert("alpha", slow),
+            status: "push_owed",
+            lineId: "1",
+          },
+        ],
+      },
+      beta: { alerts: [closure("closure")], riders: [rider("later", ["beta"])] },
+    });
+    for (const limit of limits) {
+      const lent = await read(geometry(limit, true));
+      const kept = await read(geometry(limit, false));
+      expect(lent.ledger, `limit ${limit}`).toEqual(kept.ledger);
+      expect(lent.sent, `limit ${limit}`).toEqual(kept.sent);
+    }
   });
 });

@@ -379,6 +379,15 @@ describe("an undated list of the holidays without service", () => {
       { id: "notice", severity: "degraded" },
     ]);
   });
+
+  it.each([["a holiday that isn't known", answer([...HOLIDAYS, "Founders Day"])]])(
+    "reads none of the list for %s",
+    (_, notice) => {
+      expect(activeAt("2026-12-25T17:00:00Z", notice)).toMatchObject([
+        { id: "notice", severity: "degraded" },
+      ]);
+    },
+  );
 });
 
 describe("a printed page's holiday list with a contact line under it", () => {
@@ -553,6 +562,16 @@ describe("closed days, however they are written", () => {
       "Fictional Area Transit, operated by the City of Harbor, announces their Christmas and New Year's holiday schedule. The schedule is as follows:\nThursday, December 24, 2026, Day Before Christmas\n- No FAT services\n- No RIDE services\nFriday, January 1, 2027\n- No FAT services\n- No RIDE services\nThe Transit Office will be closed December 24 and January 1, so passes will not be available for purchase. Regular office hours will resume on the following Monday at 8:00 a.m.\nMore information on Fictional Area Transit Service is available at 555-0100.\n[example.com](https://example.com/)",
       ["2026-12-24", "2027-01-01"],
     ],
+    [
+      "a list of holidays with one that only ends early",
+      "Routes: 1, 2 & 9\nEffective until 12/31/2100:\nFAT will not run on these holidays: New Year's Day, MLK Jr. Day, Good Friday, Memorial Day, Christmas Eve - Service will end 1 hour early, Christmas Day",
+      ["2026-12-25", "2027-01-01"],
+    ],
+    [
+      "a line under another day's timetable",
+      "FAT is now hiring drivers.\nChristmas Eve Schedule - December 24, 2026\nBlue Line 4:00 p.m.\nNote: the 2:30 p.m. departure will NOT operate.\nNo Service on Christmas Day, December 25, 2026",
+      ["2026-12-25"],
+    ],
   ])("closes only the days stated by %s", (_, text, days) => {
     expect(closed(text)).toEqual(days);
   });
@@ -614,6 +633,7 @@ describe("closed days, however they are written", () => {
     "Buses will stop running at 1:15 on Christmas Eve and we will be closed both Saturday and Sunday.",
     "Buses will stop running at 1:15 on Christmas Eve and our office will be closed both Friday and Saturday.",
     "Thursday, December 24, 2026, Christmas Day\n- No FAT services",
+    "FAT will be closed 12/24/2026 - 1/31/2027.",
   ])("closes nothing for %s", (text) => {
     expect(closed(text)).toEqual([]);
   });
@@ -649,5 +669,43 @@ describe("a holiday that closes some of the operator's areas", () => {
     const text = NOTICE.replace("Lake Route 5", "Lake Route 2");
 
     expect(closed(text)).toEqual([]);
+  });
+
+  it.each([["another line about the day", `${NOTICE}\nRoute 2 will run a limited schedule`]])(
+    "closes nothing for %s",
+    (_, text) => {
+      expect(closed(text)).toEqual([]);
+    },
+  );
+});
+
+describe("holidays that leave one route running", () => {
+  const EXCEPT = "Christmas Day (Fri Dec 25) and New Year's Day (Fri Jan 1): no service except 9.";
+
+  const seasonal = (sentence: string) => ({
+    title: "Winter break service Dec 19 – Jan 18",
+    description: `FAT Christmas Break service: br br Weekdays Dec 21 Jan 15: Loop 1 only, 7 AM 7 PM. br br ${sentence} br br Route 2 does not run after 6 PM. Merry Christmas!`,
+    startsAt: at("2026-12-19T05:00:00Z"),
+    endsAt: at("2027-01-19T05:00:00Z"),
+  });
+
+  it.each([
+    ["a weekday that doesn't fit", seasonal(EXCEPT.replace("Fri Dec 25", "Thu Dec 25"))],
+    ["service on the holiday", seasonal(`${EXCEPT} br br Christmas Day: Loop 1 only.`)],
+  ])("stops nothing for %s", (_, notice) => {
+    expect(closuresAt("2026-12-25T17:00:00Z", notice)).toEqual([]);
+  });
+
+  it.each(["2026-12-25"])("stops every other route on %s", (day) => {
+    const [notice, closure, ...rest] = activeAt(`${day}T17:00:00Z`, seasonal(EXCEPT));
+    expect(rest).toEqual([]);
+    expect(notice).toMatchObject({ id: "notice", severity: "normal" });
+    expect(closure).toMatchObject({
+      id: `notice#date-${day}`,
+      kind: "suspension",
+      severity: "severe",
+    });
+    expect(closure?.scope).not.toBe("network");
+    expect([...(closure?.affectedRouteIds ?? [])].sort()).toEqual(["101", "102", "2"]);
   });
 });

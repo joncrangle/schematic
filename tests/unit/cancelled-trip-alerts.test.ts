@@ -162,6 +162,23 @@ describe("notices that name only cancelled trips", () => {
 
     expect(await pushedRoutes(...reads)).toEqual([[], ["A"], []]);
   });
+
+  it.each([{ headline: undefined }])(
+    "keeps many unresolved trips capped under '$headline'",
+    async ({ headline }) => {
+      const snapshot = await readNotices([
+        { id: "notice", headline, selectors: trips("unknown", 40), effect: NO_SERVICE },
+      ]);
+
+      expect(snapshot.alerts).toMatchObject([capped]);
+      expect(snapshot.alerts[0]!.affectedRouteIds).toBeUndefined();
+      expect(await pushedRoutes(snapshot)).toEqual([[]]);
+      expect(toServiceAlerts(snapshot.alerts)).toMatchObject([
+        { scope: "trip", severity: "degraded", badges: [{ name: "Certain trips" }] },
+      ]);
+      expect(toWireSnapshot(snapshot).alerts[0]).not.toHaveProperty("severeCopies");
+    },
+  );
 });
 
 describe("a pushed trip notice that shrinks or leaves", () => {

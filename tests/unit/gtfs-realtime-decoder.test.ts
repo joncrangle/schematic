@@ -544,6 +544,53 @@ describe("gtfsRealtimeDecoder (Core, D1)", () => {
       expect(decoded.droppedEntities).toBeUndefined();
     });
   });
+
+  it("filters trip and vehicle entities to requested routes before materializing them", async () => {
+    const feed = encodeFeed(1700000000, [
+      encodeSubwayTripUpdateEntity({
+        entityId: "trip-keep",
+        routeId: "501",
+        stopId: "stop-keep",
+        arrivalTimeSec: 1700000300,
+      }),
+      encodeSubwayTripUpdateEntity({
+        entityId: "trip-drop",
+        routeId: "504",
+        stopId: "stop-drop",
+        arrivalTimeSec: 1700000360,
+      }),
+      encodeSubwayTripUpdateEntity({
+        entityId: "trip-stop-drop",
+        routeId: "501",
+        stopId: "stop-drop",
+        arrivalTimeSec: 1700000420,
+      }),
+      encodeSurfaceVehiclePositionEntity({
+        entityId: "vehicle-keep",
+        tripId: "trip-keep",
+        routeId: "501",
+        latitude: 43.65,
+        longitude: -79.38,
+      }),
+      encodeSurfaceVehiclePositionEntity({
+        entityId: "vehicle-drop",
+        tripId: "trip-drop",
+        routeId: "504",
+        latitude: 43.65,
+        longitude: -79.38,
+      }),
+    ]);
+
+    const decoded = await Effect.runPromise(
+      decodeGtfsRealtimeFeed(feed, {
+        routeIds: new Set(["501"]),
+        stopIds: new Set(["stop-keep"]),
+      }),
+    );
+
+    expect(decoded.tripUpdates.map((arrival) => arrival.routeId)).toEqual(["501"]);
+    expect(decoded.vehiclePositions.map((vehicle) => vehicle.routeId)).toEqual(["501"]);
+  });
 });
 
 describe("gtfsRealtimeDecoder stop headsign and inferred direction (surface fuse contract)", () => {
@@ -662,6 +709,19 @@ describe("gtfsRealtimeDecoder duplicate vehicle fixes (collapse-by-trip)", () =>
     );
 
     expect(vehicleIds(decoded)).toEqual(["7100931", "7102931"]);
+  });
+
+  it("keeps the freshest fix of a trip", () => {
+    const decoded = decodeGtfsRealtimeSync(
+      feedOf([
+        fix("7100931", "t1:svc", 1_900_000_000),
+        fix("7102931", "t1:svc", 1_900_000_004, -79.38059),
+        fix("7100200", "t2:svc", 1_900_000_001, -79.39),
+      ]),
+      { duplicateVehicleFixes: "collapse-by-trip" },
+    );
+
+    expect(vehicleIds(decoded)).toEqual(["7102931", "7100200"]);
   });
 });
 

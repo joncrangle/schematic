@@ -338,6 +338,17 @@ describe("locationLadder — browser permissions integration & race conditions",
     expect(harness.ladder.status()).toBe("granted");
     expect(harness.ladder.effectiveFix().source).toBe("gps");
   });
+
+  it.each(["denied"])("ignores a pending GPS result after location is %s", (transition) => {
+    const harness = makeLadder();
+    harness.ladder.request();
+    if (transition === "clear") harness.ladder.clearLocation();
+    else harness.ladder.markPermissionDenied();
+    harness.succeedGps();
+    expect(harness.ladder.status()).toBe(transition === "clear" ? "idle" : "denied");
+    expect(harness.ladder.effectiveFix()).toEqual({ fix: null, source: "default" });
+    expect(harness.storage.peek(STORAGE_KEY_COORDS)).toBeNull();
+  });
 });
 
 describe("locationLadder — dispose", () => {

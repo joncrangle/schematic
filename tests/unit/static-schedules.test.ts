@@ -363,6 +363,20 @@ it.each([
     unmatched,
     true,
   ],
+  [
+    "the day before the first date",
+    { from: "20260601", to: "20261231" },
+    "2026-05-31T16:00:00Z",
+    unmatched,
+    false,
+  ],
+  [
+    "the hour after midnight when clocks fall back next day",
+    { from: "20260101", to: "20261031" },
+    "2026-11-01T04:30:00Z",
+    unmatched,
+    false,
+  ],
 ])("judges %s by its service day", async (_, board, predicted, call, expected) => {
   expect(await shown({ ...board, predicted, ...call })).toBe(expected);
 });
@@ -605,4 +619,100 @@ it("drops service that has ended and keeps what can still run", async () => {
   const current = pruneEndedService(compiled, NIGHT_RUN);
 
   expect([...current.keys()]).toEqual(["extra", "lastNight", "later"]);
+});
+
+it.each([-90])(
+  "joins only explicit live delays (%s seconds) through both departure paths and resolves unique stop codes before filtering",
+  async (delay) => {
+    const event = encodeMessage(3, encodeSignedVarintField(1, delay));
+    const stop = concatBuffers(encodeVarintField(1, 1), event, encodeString(4, "CODE"));
+    const descriptor = concatBuffers(
+      encodeString(1, "T"),
+      encodeString(5, "R"),
+      encodeString(3, "20261025"),
+    );
+    // Deliberately put the descriptor after the stop update.
+    const bytes = encodeFeed(1800000000, [
+      encodeMessage(
+        2,
+        concatBuffers(
+          encodeString(1, "E"),
+          encodeMessage(3, concatBuffers(encodeMessage(2, stop), encodeMessage(1, descriptor))),
+        ),
+      ),
+    ]);
+    const expected = Date.parse("2026-10-25T14:00:00Z");
+    const options = await Effect.runPromise(
+      prepareScheduledPredictions(bytes, {
+        predictionTimeSource: "static-with-delay",
+        stopIdAliases: "static-code",
+        stopIds: new Set(["P"]),
+        getSourceAgencyScope: () =>
+          Effect.succeed({
+            routeIds: new Set(["R"]),
+            stopIds: new Set(["P"]),
+            stopsByCode: new Map([
+              ["CODE", ["P"]],
+              ["AMB", ["A", "B"]],
+            ]),
+          }),
+        getScheduledStopTimes: (requests) => {
+          expect(requests).toEqual([
+            expect.objectContaining({
+              tripId: "T",
+              routeId: "R",
+              stopId: "P",
+              startDate: "20261025",
+              stopSequence: 1,
+            }),
+          ]);
+          return Effect.succeed(
+            new Map(
+              requests.map((request) => [
+                scheduledStopKey(request),
+                { stopId: "P", departureTime: expected },
+              ]),
+            ),
+          );
+        },
+      }),
+    );
+    const general = decodeGtfsRealtimeSync(bytes, {
+      ...options,
+      stopIds: new Set(["P"]),
+    }).tripUpdates;
+    const station = decodeStationTripUpdates(bytes, new Set(["P"]), undefined, options);
+    expect(general).toHaveLength(1);
+    expect(station).toHaveLength(1);
+    expect(general[0]).toMatchObject({
+      stopId: "P",
+      predictedTime: expected + delay * 1000,
+      delaySeconds: delay,
+      isRealtime: true,
+    });
+    expect(station[0]).toMatchObject({
+      stopId: "P",
+      predictedTime: expected + delay * 1000,
+      delaySeconds: delay,
+      isRealtime: true,
+    });
+    expect(decodeStationTripUpdates(bytes, new Set(["P"]))).toEqual([]);
+  },
+);
+
+it("reads a removed date's weekly pattern only for a request that asks for it", async () => {
+  const route = (await compileGtfsSchedules([gtfsZip(files)])).get("R")!;
+  const lookup = await lookupFor(route, "2026-10-26T20:00:00Z");
+  const request = {
+    tripId: "T",
+    routeId: "R",
+    stopId: "P",
+    stopSequence: 1,
+    startDate: "20261026",
+  };
+  const live = { ...request, ignoreCalendarRemovals: true as const };
+  expect((await Effect.runPromise(lookup([request]))).size).toBe(0);
+  expect((await Effect.runPromise(lookup([live]))).get(scheduledStopKey(live))?.departureTime).toBe(
+    Date.parse("2026-10-27T05:01:00Z"),
+  );
 });

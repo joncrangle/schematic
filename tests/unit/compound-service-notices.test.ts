@@ -117,3 +117,61 @@ it("dates holiday service using its published year: The following routes will op
     endsAt: Date.parse("2026-11-12T06:00:00Z"),
   });
 });
+
+it.each([
+  "Vous prévoyez de prendre l’autobus le 11 novembre? Les circuits suivants seront en service.",
+])("dates holiday service using its published year: %s", async (description) => {
+  const { publishedImpactPeriod } = await import("~/domain/alerts/publishedImpactPeriod");
+  expect(
+    publishedImpactPeriod(
+      {
+        ...bulletin,
+        title: description.startsWith("Vous")
+          ? "Service de transport le jour du Souvenir"
+          : "Remembrance Day Service",
+        description,
+        startsAt: Date.parse("2026-11-02T12:00:00Z"),
+        updatedAt: Date.parse("2027-11-01T12:00:00Z"),
+      },
+      "America/Regina",
+    ),
+  ).toEqual({
+    startsAt: Date.parse("2026-11-11T06:00:00Z"),
+    endsAt: Date.parse("2026-11-12T06:00:00Z"),
+  });
+});
+
+it.each([
+  [
+    "Buses run a Sunday schedule on December 24. There is no service on Dec. 25, 2026 and Jan. 1, 2027.",
+    ["2026-12-25", "2027-01-01"],
+  ],
+  [
+    "Route 5 is suspended on December 25 until further notice.",
+    ["2026-12-25", "2026-12-27", "2027-01-01", "2027-01-02"],
+  ],
+])("closes only the days a holiday notice states: %s", (description, expected) => {
+  const posted = Date.parse("2026-12-20T18:00:00Z");
+  const severeOn = (day: string) => {
+    const now = Date.parse(`${day}T18:00:00Z`);
+    return interpretSnapshot(
+      {
+        header: { version: "test", timestamp: now },
+        tripUpdates: [],
+        vehiclePositions: [],
+        alerts: [
+          {
+            id: "holiday",
+            title: "Holiday service",
+            description,
+            startsAt: posted,
+            updatedAt: posted,
+          },
+        ],
+      },
+      { agencyId: "sample", now, interpretation: { titleDateTimezone: "America/Regina" } },
+    ).alerts.some(({ lifecycle, severity }) => lifecycle === "active" && severity === "severe");
+  };
+  const days = ["2026-12-24", "2026-12-25", "2026-12-27", "2027-01-01", "2027-01-02"];
+  expect(days.filter(severeOn)).toEqual(expected);
+});

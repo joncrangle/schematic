@@ -223,4 +223,26 @@ describe("useAgencySnapshot freshness semantics", () => {
     resolveFrench({ ...frenchSnapshot, agencyId: "sample" });
     await waitFor(() => expect(api.snapshot()?.alerts[0]?.title).toBe("Titre français"));
   });
+
+  it("retries a transient transport failure before surfacing the snapshot error", async () => {
+    let attempts = 0;
+    const transport = vi.fn(async (input: RequestInfo | URL) => {
+      attempts += 1;
+      if (attempts === 1) throw new TypeError("Failed to fetch");
+      expect(String(input)).toBe("/api/snapshot/sample?locale=en-CA");
+      return jsonResponse(goodSnapshot());
+    });
+    vi.stubGlobal("fetch", transport);
+
+    // Keep the retry assertion separate from the short polling cadence used by
+    // the freshness tests; otherwise a scheduled third poll can race the
+    // assertion after the transport retry has already succeeded.
+    const api = mountSnapshotHook(60_000);
+
+    await waitFor(() => expect(api.snapshot()?.agencyId).toBe("sample"));
+    // Transient transport failure retries inside the fetch layer: at least
+    // the failed attempt plus the retry reach the transport.
+    expect(transport.mock.calls.length).toBeGreaterThanOrEqual(2);
+    expect(api.error()).toBeNull();
+  });
 });

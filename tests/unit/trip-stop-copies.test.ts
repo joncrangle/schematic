@@ -181,6 +181,16 @@ describe("a folded notice after interpretation", () => {
     expect(doesAlertMatchSubscription(alert, stationRider, "sample").matches).toBe(true);
     expect(toWireSnapshot(snapshot).alerts[0]).not.toHaveProperty("copyIds");
   });
+
+  it("never rates milder than one of its copies", async () => {
+    // One platform of two reads as a partial closure; both together would read as normal.
+    const quiet = { headline: "The 9:03 bus on route 41 leaves from the street", effect: 7 };
+    const snapshot = await Effect.runPromise(
+      read([entity("a", "C1", quiet), entity("b", "C2", quiet)]),
+    );
+
+    expect(snapshot.alerts.map(({ severity }) => severity)).toContain("degraded");
+  });
 });
 
 /** What the rider receives as each read, ten minutes apart, is evaluated. */

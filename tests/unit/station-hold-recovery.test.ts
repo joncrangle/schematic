@@ -598,6 +598,28 @@ describe.each(["memory", "SQL"] as const)(
 
       expect(pushes).toEqual([["alert lift"], [], [], ["alert line"]]);
     });
+
+    it("sends one all-clear for two station pushes on one line", async () => {
+      const escalator = { ...lift("Quay"), id: "stairs", title: "Sample Quay escalator closed" };
+
+      const pushes = await run(
+        [{ notices: [lift("Quay"), escalator] }, { notices: [] }, { notices: [] }],
+        following("Quay"),
+      );
+
+      expect(pushes).toEqual([["alert lift", "alert stairs"], ["clear R2"], []]);
+    });
+
+    it("never holds another notice's all-clear", async () => {
+      const everywhere = { id: "network", title: "All service suspended", routeIds: [] };
+
+      const pushes = await run(
+        [{ notices: [everywhere, lift("Quay")] }, { notices: [eased(lift("Quay"))] }],
+        following("Quay"),
+      );
+
+      expect(pushes).toEqual([["alert lift", "alert network"], ["clear service"]]);
+    });
   },
 );
 
@@ -744,5 +766,26 @@ describe.each(["memory", "SQL"] as const)("a station inside a closed segment (%s
 
       expect(pushes).toEqual([[], ["alert segment"], ["clear 15"]]);
     });
+  });
+
+  it.each([
+    {
+      span: "naming no route, from a station on the map to an end off it",
+      notice: {
+        ...segment,
+        routeIds: undefined,
+        fromStationId: "Sample Park",
+        toStationId: "Loop",
+      },
+      clear: "clear R2",
+    },
+  ])("pushes a span $span to a follower it may reach", async ({ notice, clear }) => {
+    const pushes = await replay([{ notices: [notice] }, { notices: [] }], {
+      rider: stationRider,
+      schematic: drawn,
+      store,
+    });
+
+    expect(pushes).toEqual([["alert segment"], [clear]]);
   });
 });

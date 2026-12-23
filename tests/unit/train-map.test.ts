@@ -157,6 +157,25 @@ describe("train map", () => {
       "Invalid train origin departure",
     );
   });
+
+  it("keeps only future estimated departures the train has not already made", async () => {
+    const snapshot = await decode([
+      train("7", {
+        Station0: call("CEN", {
+          schdep: "07/01/2026 09:00:00",
+          estdep: "07/01/2026 09:02:00",
+          postdep: "07/01/2026 09:02:00",
+        }),
+        Station1: call("NTH", {
+          schdep: "07/01/2026 12:00:00",
+          schcmnt: "Canceled",
+        }),
+        Station2: call("NTH", { schdep: "07/01/2026 12:30:00" }),
+      }),
+    ]);
+
+    expect(snapshot.arrivals).toEqual([]);
+  });
 });
 
 describe("train map GTFS index", () => {
