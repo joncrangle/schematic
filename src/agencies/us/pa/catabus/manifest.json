@@ -1,0 +1,185 @@
+{
+  "id": "catabus",
+  "name": "Centre Area Transportation Authority",
+  "shortName": "CATABUS",
+  "serviceArea": "State College and Centre Region, Pennsylvania",
+  "brandColor": "#00529B",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "pa"
+  },
+  "bounds": [
+    {
+      "minLat": 40.755,
+      "maxLat": 40.845,
+      "minLon": -77.932,
+      "maxLon": -77.795
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "E College Ave & S Allen St",
+      "lat": 40.794559,
+      "lon": -77.861549
+    }
+  ],
+  "popularSurfaceRoutes": ["55", "57", "70", "72", "71", "22", "43", "31"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "routeShortNames": {
+    "22": "N",
+    "25": "NV",
+    "26": "HV",
+    "31": "R",
+    "33": "RC",
+    "34": "RP",
+    "40": "HU",
+    "42": "NE",
+    "43": "V",
+    "44": "VE",
+    "46": "W",
+    "47": "WE",
+    "51": "RL",
+    "55": "BL",
+    "57": "WL",
+    "70": "CC",
+    "71": "AC",
+    "72": "H",
+    "98": "UP"
+  },
+  "attribution": {
+    "name": "Centre Area Transportation Authority (CATA / CATABUS)",
+    "url": "https://catabus.com/services-schedules/catabus/system-map/",
+    "license": "Route and schedule data: Centre Area Transportation Authority (CATA / CATABUS), State College, PA, via its public GTFS and GTFS-Realtime feeds. No explicit terms for reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "CATABUS GTFS",
+        "url": "https://realtime.catabus.com/InfoPoint/GTFS-Zip.ashx",
+        "cacheFileName": "catabus-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00529B",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://realtime.catabus.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://realtime.catabus.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://realtime.catabus.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["55", "57", "70", "72", "71", "22", "43", "31"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['\u2019]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
