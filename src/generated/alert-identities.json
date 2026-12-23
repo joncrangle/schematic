@@ -143,6 +143,17 @@
       },
       "tripBuckets": 1
     },
+    "bayway": {
+      "sourceHash": "eb41ce722268cd71b2e1792bb9b70b4464a6bb333ea8947c4c52e0b58f46ee3e",
+      "generation": "50e57723d026365abeb011191276acacd986745bf6048c670827ebbde9863771",
+      "trips": {
+        "0": {
+          "hash": "9db509bde0379126884a2e90ae77755085772cb24a455529401904affb46949a",
+          "bytes": 2002
+        }
+      },
+      "tripBuckets": 1
+    },
     "beach-cities-transit": {
       "sourceHash": "531a94ccdf32727ca187f1350f1304a2a0cece6360a9cd6ccf6ea8aab5251267",
       "generation": "3f0132ede8db0f31260bdf51b251c9cc2de4d5a599b94eabe0c7d475e29ff3cf",
