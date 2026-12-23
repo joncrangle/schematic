@@ -2,7 +2,7 @@ type RouteNames = Readonly<Record<string, readonly string[]>>;
 
 // Text is lower-cased with ASCII dashes and quotes, so the Rust twin shares every pattern verbatim.
 const LIST = "([0-9]+[a-z]?(?: ?(?:,(?: ?(?:and|&))?|and|&|/|\\+) ?[0-9]+[a-z]?)*)";
-const MENTION = new RegExp(`\\b(?:(?:all|any|every|each) )?routes? #?${LIST}\\b`, "g");
+const MENTION = new RegExp(`\\b(?:(?:all|any|every|each) )?routes?:? #?${LIST}\\b`, "g");
 /** A list that runs on names a route this reader can't. */
 const RUNS_ON = /^(?: ?[&/+] ?[a-z0-9]|-[a-z0-9]| (?:and|or) | ?(?:-|to|through|thru) ?[0-9])/;
 const EVERY_ROUTE =

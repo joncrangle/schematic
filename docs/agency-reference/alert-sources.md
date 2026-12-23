@@ -1144,7 +1144,7 @@ as in `.description > ul > li`, go deeper.
   notice. A listed notice without its own page fails the source. The crawl's page limits apply.
 - **`wholePage: true`** also reads what stands outside `<main>`, such as a banner after it.
 - **`titleRoutes: true`** gives a notice without route labels the routes its title names as
-  `Route 4` or `Routes 4, 5 and 7`, plus any its wording also names. An unknown route, a range
+  `Route 4`, `Routes: 4, 5` or `Routes 4, 5 and 7`, plus any its wording also names. An unknown route, a range
   or wording such as `all routes` makes it systemwide, with the category
   `notice-blocks-unrouted`. Add a rule on that category above any rule that raises wording
   such as `suspended`, so it never reads as a network-wide suspension. Above that one, add
