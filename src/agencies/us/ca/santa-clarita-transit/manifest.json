@@ -57,6 +57,14 @@
         "tripDirectionSource": "static",
         "scheduleOnlyPredictions": "drop",
         "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "connexionz_boards",
+        "format": "json",
+        "url": "https://apps.santaclaritatransit.com/rtt/public/api/transit",
+        "projectTag": 1,
+        "timeZone": "America/Los_Angeles",
+        "pollIntervalSeconds": 30
       }
     ]
   },
