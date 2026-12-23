@@ -1,0 +1,182 @@
+{
+  "id": "davidson-county-transportation",
+  "name": "Davidson County Transportation (DC Rides)",
+  "shortName": "DC Rides",
+  "serviceArea": "Lexington and Thomasville, North Carolina",
+  "brandColor": "#008000",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nc"
+  },
+  "bounds": [
+    {
+      "minLat": 35.79,
+      "maxLat": 35.902,
+      "minLon": -80.292,
+      "maxLon": -80.062
+    }
+  ],
+  "focus": {
+    "lat": 35.832,
+    "lon": -80.242
+  },
+  "cityPresets": [
+    {
+      "name": "Transportation Center",
+      "lat": 35.832,
+      "lon": -80.242
+    },
+    {
+      "name": "Thomasville",
+      "lat": 35.878,
+      "lon": -80.086
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Davidson County Transportation System data, via GMV Syncromatics",
+    "url": "https://www.co.davidson.nc.us/258/Transportation",
+    "license": "Published through GMV Syncromatics without a key or terms gate. No explicit open-data licence or reuse terms were found.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["5929", "5931", "5930", "5932", "5933"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "DC Rides GTFS",
+        "url": "https://dcridestracker.com/gtfs",
+        "cacheFileName": "davidson-county-transportation-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#008000",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://dcridestracker.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://dcridestracker.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://dcridestracker.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["30", "31", "32", "33", "34"],
+    "routeLineMap": {
+      "5929": "30",
+      "5931": "31",
+      "5930": "32",
+      "5932": "33",
+      "5933": "34"
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "route cancelled",
+            "route canceled",
+            "routes cancelled",
+            "routes canceled",
+            "service cancelled",
+            "service canceled",
+            "service is cancelled",
+            "service is canceled",
+            "not running",
+            "will not be running",
+            "not operating",
+            "will not run",
+            "will not operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["cancelled", "canceled", "cancellation", "delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}
