@@ -1,0 +1,483 @@
+{
+  "id": "king-county-metro",
+  "name": "King County Metro",
+  "shortName": "Metro",
+  "serviceArea": "Seattle and King County, Washington",
+  "brandColor": "#006633",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wa"
+  },
+  "bounds": [
+    {
+      "minLat": 47.66,
+      "maxLat": 47.7875,
+      "minLon": -122.42,
+      "maxLon": -122.08
+    },
+    {
+      "minLat": 47.756,
+      "maxLat": 47.777,
+      "minLon": -122.42,
+      "maxLon": -122.25
+    },
+    {
+      "minLat": 47.66,
+      "maxLat": 47.756,
+      "minLon": -122.42,
+      "maxLon": -122.25
+    },
+    {
+      "minLat": 47.5,
+      "maxLat": 47.66,
+      "minLon": -122.42,
+      "maxLon": -122.25
+    },
+    {
+      "minLat": 47.6105,
+      "maxLat": 47.615,
+      "minLon": -122.205,
+      "maxLon": -122.18
+    },
+    {
+      "minLat": 47.615,
+      "maxLat": 47.616,
+      "minLon": -122.205,
+      "maxLon": -122.1955
+    },
+    {
+      "minLat": 47.615,
+      "maxLat": 47.616,
+      "minLon": -122.1942,
+      "maxLon": -122.18
+    },
+    {
+      "minLat": 47.615,
+      "maxLat": 47.616,
+      "minLon": -122.1955,
+      "maxLon": -122.1942
+    },
+    {
+      "minLat": 47.616,
+      "maxLat": 47.625,
+      "minLon": -122.205,
+      "maxLon": -122.18
+    },
+    {
+      "minLat": 47.5,
+      "maxLat": 47.616,
+      "minLon": -122.25,
+      "maxLon": -122.08
+    },
+    {
+      "minLat": 47.616,
+      "maxLat": 47.7,
+      "minLon": -122.25,
+      "maxLon": -122.08
+    },
+    {
+      "minLat": 47.7,
+      "maxLat": 47.777,
+      "minLon": -122.25,
+      "maxLon": -122.08
+    },
+    {
+      "minLat": 47.5,
+      "maxLat": 47.777,
+      "minLon": -122.08,
+      "maxLon": -121.93
+    },
+    {
+      "minLat": 47.27,
+      "maxLat": 47.5,
+      "minLon": -122.42,
+      "maxLon": -122.2
+    },
+    {
+      "minLat": 47.27,
+      "maxLat": 47.5,
+      "minLon": -122.2,
+      "maxLon": -121.93
+    },
+    {
+      "minLat": 47.32,
+      "maxLat": 47.52,
+      "minLon": -122.53,
+      "maxLon": -122.42
+    },
+    {
+      "minLat": 47.39,
+      "maxLat": 47.490845,
+      "minLon": -121.93,
+      "maxLon": -121.75
+    },
+    {
+      "minLat": 47.491445,
+      "maxLat": 47.63,
+      "minLon": -121.93,
+      "maxLon": -121.75
+    },
+    {
+      "minLat": 47.490845,
+      "maxLat": 47.491445,
+      "minLon": -121.93,
+      "maxLon": -121.795855
+    },
+    {
+      "minLat": 47.490845,
+      "maxLat": 47.491445,
+      "minLon": -121.795255,
+      "maxLon": -121.75
+    },
+    {
+      "minLat": 47.63,
+      "maxLat": 47.777,
+      "minLon": -121.93,
+      "maxLon": -121.85
+    },
+    {
+      "minLat": 47.777,
+      "maxLat": 47.857262,
+      "minLon": -122.02,
+      "maxLon": -121.9
+    },
+    {
+      "minLat": 47.857862,
+      "maxLat": 47.875,
+      "minLon": -122.02,
+      "maxLon": -121.9
+    },
+    {
+      "minLat": 47.857262,
+      "maxLat": 47.857862,
+      "minLon": -122.02,
+      "maxLon": -121.966269
+    },
+    {
+      "minLat": 47.857262,
+      "maxLat": 47.857862,
+      "minLon": -121.965669,
+      "maxLon": -121.9
+    },
+    {
+      "minLat": 47.18,
+      "maxLat": 47.27,
+      "minLon": -122.15,
+      "maxLon": -121.95
+    },
+    {
+      "minLat": 47.25,
+      "maxLat": 47.35,
+      "minLon": -122.42,
+      "maxLon": -122.23
+    }
+  ],
+  "focus": {
+    "lat": 47.6091,
+    "lon": -122.3372
+  },
+  "cityPresets": [
+    {
+      "name": "3rd & Pike",
+      "lat": 47.609642,
+      "lon": -122.337585
+    },
+    {
+      "name": "Bellevue Transit Center",
+      "lat": 47.615505,
+      "lon": -122.195358
+    },
+    {
+      "name": "Burien Transit Center",
+      "lat": 47.469692,
+      "lon": -122.337288
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "100512",
+    "102548",
+    "102576",
+    "102581",
+    "102615",
+    "102619",
+    "102745",
+    "102736",
+    "100263",
+    "102574",
+    "100210",
+    "100224",
+    "100275"
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "routeShortNames": {
+    "100001": "1",
+    "100089": "2",
+    "100173": "3",
+    "100219": "4",
+    "100229": "5",
+    "100263": "7",
+    "100275": "8",
+    "100289": "9",
+    "100002": "10",
+    "100009": "11",
+    "100018": "12",
+    "100028": "13",
+    "100039": "14",
+    "100062": "17",
+    "100101": "21",
+    "100111": "22",
+    "100132": "24",
+    "100161": "27",
+    "100169": "28",
+    "100184": "31",
+    "100193": "32",
+    "100194": "33",
+    "100210": "36",
+    "102574": "40",
+    "100223": "43",
+    "100224": "44",
+    "100225": "45",
+    "100228": "48",
+    "100447": "49",
+    "100230": "50",
+    "100242": "56",
+    "100246": "57",
+    "100249": "60",
+    "102747": "61",
+    "100252": "62",
+    "100254": "65",
+    "100259": "67",
+    "100264": "70",
+    "102768": "72",
+    "100269": "75",
+    "100271": "77",
+    "102732": "79",
+    "100003": "101",
+    "100487": "102",
+    "100004": "105",
+    "100005": "106",
+    "100006": "107",
+    "100011": "111",
+    "100012": "113",
+    "100016": "118",
+    "100017": "119",
+    "100020": "121",
+    "100023": "124",
+    "100024": "125",
+    "100026": "128",
+    "100030": "131",
+    "100031": "132",
+    "100042": "148",
+    "100045": "150",
+    "100048": "153",
+    "100489": "156",
+    "102720": "160",
+    "102719": "161",
+    "100057": "164",
+    "100058": "166",
+    "100060": "168",
+    "100072": "181",
+    "100073": "182",
+    "100074": "183",
+    "102718": "184",
+    "102757": "187",
+    "100495": "193",
+    "102755": "203",
+    "102652": "204",
+    "102769": "215",
+    "100459": "218",
+    "102764": "220",
+    "102753": "222",
+    "102752": "223",
+    "102653": "224",
+    "102701": "225",
+    "102552": "226",
+    "102705": "230",
+    "102703": "231",
+    "102702": "239",
+    "100133": "240",
+    "100136": "245",
+    "102756": "249",
+    "102704": "250",
+    "100146": "255",
+    "102754": "256",
+    "100160": "269",
+    "102766": "270",
+    "100177": "303",
+    "102729": "322",
+    "100196": "331",
+    "102746": "333",
+    "100202": "345",
+    "100203": "346",
+    "100205": "348",
+    "102744": "365",
+    "102634": "630",
+    "102636": "631",
+    "102647": "635",
+    "100272": "773",
+    "100481": "775",
+    "102765": "902",
+    "100292": "903",
+    "102593": "906",
+    "102561": "907",
+    "100297": "914",
+    "102557": "915",
+    "100300": "917",
+    "100496": "930",
+    "102558": "931",
+    "100336": "973",
+    "100337": "975",
+    "100473": "981",
+    "100341": "982",
+    "100344": "986",
+    "100345": "987",
+    "100346": "988",
+    "100347": "989",
+    "100512": "A",
+    "102548": "B",
+    "102576": "C",
+    "102581": "D",
+    "102698": "Duvall-Monroe Shuttle",
+    "102615": "E",
+    "7994": "Easy Loop",
+    "102619": "F",
+    "102745": "G",
+    "102736": "H",
+    "102699": "Valley Shuttle"
+  },
+  "attribution": {
+    "name": "King County Metro",
+    "url": "https://kingcounty.gov/en/dept/metro/rider-tools/mobile-and-web-apps#developer-resources",
+    "license": "Transit scheduling, geographic, and real-time data provided by permission of King County",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "sourceAgencyIds": ["1"],
+    "feeds": [
+      {
+        "name": "King County Metro GTFS",
+        "url": "https://metro.kingcounty.gov/GTFS/google_transit.zip",
+        "cacheFileName": "king-county-metro-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#006633",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://s3.amazonaws.com/kcm-alerts-realtime-prod/vehiclepositions.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://s3.amazonaws.com/kcm-alerts-realtime-prod/tripupdates.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://s3.amazonaws.com/kcm-alerts-realtime-prod/alerts.pb",
+      "format": "protobuf",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["100512", "102548", "102576", "102581", "102615", "102619", "102745", "102736"],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus |rapidride )?service\\b",
+            "^(?![\\s\\S]*\\b(trips?|elevators?|escalators?)\\b)[\\s\\S]*\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 270,
+        "match": {
+          "textPatterns": ["\\btrip\\b.*\\bis restored and operating\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 260,
+        "match": {
+          "effects": ["NO_SERVICE"],
+          "textPatterns": ["\\btrips? .*\\b(cancelled|canceled|not operating)\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 200,
+        "match": {
+          "titleIncludes": ["elevator", "elevators", "escalator", "escalators"]
+        },
+        "result": {
+          "kind": "accessibility",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "textPatterns": ["."]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

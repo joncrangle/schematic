@@ -1,0 +1,2378 @@
+{
+  "viewBoxWidth": 2900,
+  "viewBoxHeight": 3620,
+  "lines": [
+    {
+      "id": "102581",
+      "name": "RapidRide D Line",
+      "color": "#8E44AD",
+      "points": [
+        {
+          "x": 1082,
+          "y": 1740
+        },
+        {
+          "x": 1082,
+          "y": 1140
+        },
+        {
+          "x": 800,
+          "y": 858
+        },
+        {
+          "x": 800,
+          "y": 400
+        },
+        {
+          "x": 880,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "102615",
+      "name": "RapidRide E Line",
+      "color": "#1E7B34",
+      "points": [
+        {
+          "x": 1094,
+          "y": 1740
+        },
+        {
+          "x": 1094,
+          "y": 200
+        },
+        {
+          "x": 1174,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "102576",
+      "name": "RapidRide C Line",
+      "color": "#C75B00",
+      "points": [
+        {
+          "x": 1346,
+          "y": 1000
+        },
+        {
+          "x": 1106,
+          "y": 1240
+        },
+        {
+          "x": 1106,
+          "y": 1666
+        },
+        {
+          "x": 360,
+          "y": 1666
+        },
+        {
+          "x": 260,
+          "y": 1766
+        },
+        {
+          "x": 260,
+          "y": 2120
+        },
+        {
+          "x": 340,
+          "y": 2200
+        },
+        {
+          "x": 660,
+          "y": 2200
+        }
+      ]
+    },
+    {
+      "id": "102736",
+      "name": "RapidRide H Line",
+      "color": "#0B6FB8",
+      "points": [
+        {
+          "x": 1118,
+          "y": 1300
+        },
+        {
+          "x": 1118,
+          "y": 1678
+        },
+        {
+          "x": 740,
+          "y": 1678
+        },
+        {
+          "x": 660,
+          "y": 1758
+        },
+        {
+          "x": 660,
+          "y": 2260
+        },
+        {
+          "x": 760,
+          "y": 2360
+        },
+        {
+          "x": 760,
+          "y": 2660
+        }
+      ]
+    },
+    {
+      "id": "102745",
+      "name": "RapidRide G Line",
+      "color": "#00857C",
+      "points": [
+        {
+          "x": 860,
+          "y": 1500
+        },
+        {
+          "x": 1180,
+          "y": 1500
+        },
+        {
+          "x": 1720,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "102619",
+      "name": "RapidRide F Line",
+      "color": "#5D4037",
+      "points": [
+        {
+          "x": 760,
+          "y": 2660
+        },
+        {
+          "x": 1380,
+          "y": 2660
+        },
+        {
+          "x": 1640,
+          "y": 2400
+        }
+      ]
+    },
+    {
+      "id": "100512",
+      "name": "RapidRide A Line",
+      "color": "#9C182F",
+      "points": [
+        {
+          "x": 1060,
+          "y": 2660
+        },
+        {
+          "x": 1060,
+          "y": 3480
+        }
+      ]
+    },
+    {
+      "id": "102548",
+      "name": "RapidRide B Line",
+      "color": "#B0236E",
+      "points": [
+        {
+          "x": 1900,
+          "y": 1600
+        },
+        {
+          "x": 2200,
+          "y": 1600
+        },
+        {
+          "x": 2300,
+          "y": 1500
+        },
+        {
+          "x": 2300,
+          "y": 1220
+        },
+        {
+          "x": 2220,
+          "y": 1140
+        },
+        {
+          "x": 2220,
+          "y": 900
+        },
+        {
+          "x": 2320,
+          "y": 800
+        },
+        {
+          "x": 2540,
+          "y": 800
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "belltown",
+      "name": "Belltown–3rd & Bell",
+      "x": 1088,
+      "y": 1200,
+      "lines": ["102581", "102615"],
+      "label": {
+        "x": 1062,
+        "y": 1204,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "third-virginia",
+      "name": "3rd & Virginia",
+      "x": 1100,
+      "y": 1300,
+      "lines": ["102576", "102581", "102615", "102736"],
+      "label": {
+        "x": 1064,
+        "y": 1304,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "third-pike",
+      "name": "3rd & Pike",
+      "x": 1100,
+      "y": 1400,
+      "lines": ["102576", "102581", "102615", "102736"],
+      "label": {
+        "x": 1064,
+        "y": 1404,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "third-seneca-madison",
+      "name": "3rd & Seneca–Madison",
+      "x": 1100,
+      "y": 1500,
+      "lines": ["102576", "102581", "102615", "102736", "102745"],
+      "label": {
+        "x": 1062,
+        "y": 1520,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "third-columbia",
+      "name": "3rd & Columbia",
+      "x": 1100,
+      "y": 1600,
+      "lines": ["102576", "102581", "102615", "102736"],
+      "label": {
+        "x": 1064,
+        "y": 1604,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "pioneer-square",
+      "name": "Pioneer Square–Prefontaine",
+      "x": 1088,
+      "y": 1740,
+      "lines": ["102581", "102615"],
+      "label": {
+        "x": 1118,
+        "y": 1744,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "uptown",
+      "name": "Uptown–Queen Anne & Mercer",
+      "x": 960,
+      "y": 1018,
+      "lines": ["102581"],
+      "label": {
+        "x": 938,
+        "y": 1034,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "elliott-prospect",
+      "name": "Elliott & Prospect",
+      "x": 880,
+      "y": 938,
+      "lines": ["102581"],
+      "label": {
+        "x": 858,
+        "y": 954,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "interbay-dravus",
+      "name": "Interbay–Dravus",
+      "x": 800,
+      "y": 800,
+      "lines": ["102581"],
+      "label": {
+        "x": 774,
+        "y": 804,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ballard-market",
+      "name": "Ballard–Market",
+      "x": 800,
+      "y": 690,
+      "lines": ["102581"],
+      "label": {
+        "x": 774,
+        "y": 694,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fifteenth-65th",
+      "name": "15th & NW 65th",
+      "x": 800,
+      "y": 600,
+      "lines": ["102581"],
+      "label": {
+        "x": 774,
+        "y": 604,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fifteenth-85th",
+      "name": "15th & NW 85th",
+      "x": 800,
+      "y": 500,
+      "lines": ["102581"],
+      "label": {
+        "x": 774,
+        "y": 504,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "holman-mary",
+      "name": "Holman & Mary",
+      "x": 800,
+      "y": 420,
+      "lines": ["102581"],
+      "label": {
+        "x": 774,
+        "y": 424,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "crown-hill",
+      "name": "NW 100th & 7th",
+      "x": 880,
+      "y": 320,
+      "lines": ["102581"],
+      "label": {
+        "x": 880,
+        "y": 292,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "denny-7th",
+      "name": "7th & Denny",
+      "x": 1094,
+      "y": 1080,
+      "lines": ["102615"],
+      "label": {
+        "x": 1120,
+        "y": 1084,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "aurora-galer",
+      "name": "Aurora & Galer",
+      "x": 1094,
+      "y": 980,
+      "lines": ["102615"],
+      "label": {
+        "x": 1120,
+        "y": 984,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "aurora-46th",
+      "name": "Aurora & N 46th",
+      "x": 1094,
+      "y": 880,
+      "lines": ["102615"],
+      "label": {
+        "x": 1120,
+        "y": 884,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "aurora-76th",
+      "name": "Aurora & N 76th",
+      "x": 1094,
+      "y": 780,
+      "lines": ["102615"],
+      "label": {
+        "x": 1120,
+        "y": 784,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "aurora-85th",
+      "name": "Aurora & N 85th",
+      "x": 1094,
+      "y": 680,
+      "lines": ["102615"],
+      "label": {
+        "x": 1120,
+        "y": 684,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "aurora-northgate-way",
+      "name": "Aurora & Northgate Way",
+      "x": 1094,
+      "y": 580,
+      "lines": ["102615"],
+      "label": {
+        "x": 1120,
+        "y": 584,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "aurora-130th",
+      "name": "Aurora & N 130th",
+      "x": 1094,
+      "y": 460,
+      "lines": ["102615"],
+      "label": {
+        "x": 1120,
+        "y": 464,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "aurora-155th",
+      "name": "Aurora & N 155th",
+      "x": 1094,
+      "y": 360,
+      "lines": ["102615"],
+      "label": {
+        "x": 1120,
+        "y": 364,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "aurora-185th",
+      "name": "Aurora & N 185th",
+      "x": 1094,
+      "y": 260,
+      "lines": ["102615"],
+      "label": {
+        "x": 1120,
+        "y": 264,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "aurora-village-transit-center",
+      "name": "Aurora Village Transit Center",
+      "x": 1174,
+      "y": 120,
+      "lines": ["102615"],
+      "label": {
+        "x": 1200,
+        "y": 124,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "westlake-denny",
+      "name": "Westlake & Denny",
+      "x": 1186,
+      "y": 1160,
+      "lines": ["102576"],
+      "label": {
+        "x": 1208,
+        "y": 1180,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "westlake-mercer",
+      "name": "Westlake & Mercer",
+      "x": 1266,
+      "y": 1080,
+      "lines": ["102576"],
+      "label": {
+        "x": 1288,
+        "y": 1100,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "south-lake-union",
+      "name": "South Lake Union–Fairview & Valley",
+      "x": 1346,
+      "y": 1000,
+      "lines": ["102576"],
+      "label": {
+        "x": 1372,
+        "y": 1004,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "alaskan-jackson",
+      "name": "Alaskan Way & Jackson",
+      "x": 960,
+      "y": 1672,
+      "lines": ["102576", "102736"],
+      "label": {
+        "x": 960,
+        "y": 1712,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "avalon-35th",
+      "name": "35th & Avalon",
+      "x": 500,
+      "y": 1666,
+      "lines": ["102576"],
+      "label": {
+        "x": 500,
+        "y": 1638,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "alaska-junction",
+      "name": "Alaska Junction",
+      "x": 340,
+      "y": 1686,
+      "lines": ["102576"],
+      "label": {
+        "x": 318,
+        "y": 1674,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "california-findlay",
+      "name": "California & Findlay",
+      "x": 260,
+      "y": 1820,
+      "lines": ["102576"],
+      "label": {
+        "x": 234,
+        "y": 1824,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fauntleroy-myrtle",
+      "name": "Fauntleroy & Myrtle",
+      "x": 260,
+      "y": 2000,
+      "lines": ["102576"],
+      "label": {
+        "x": 234,
+        "y": 2004,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fauntleroy-barton",
+      "name": "Fauntleroy & Barton",
+      "x": 260,
+      "y": 2100,
+      "lines": ["102576"],
+      "label": {
+        "x": 234,
+        "y": 2104,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "barton-35th",
+      "name": "Barton & 35th",
+      "x": 460,
+      "y": 2200,
+      "lines": ["102576"],
+      "label": {
+        "x": 460,
+        "y": 2238,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "westwood-village",
+      "name": "Westwood Village",
+      "x": 660,
+      "y": 2200,
+      "lines": ["102576", "102736"],
+      "label": {
+        "x": 686,
+        "y": 2204,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "delridge-andover",
+      "name": "Delridge & Andover",
+      "x": 660,
+      "y": 1820,
+      "lines": ["102736"],
+      "label": {
+        "x": 686,
+        "y": 1824,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "delridge-findlay",
+      "name": "Delridge & Findlay",
+      "x": 660,
+      "y": 1940,
+      "lines": ["102736"],
+      "label": {
+        "x": 686,
+        "y": 1944,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "delridge-holden",
+      "name": "Delridge & Holden",
+      "x": 660,
+      "y": 2070,
+      "lines": ["102736"],
+      "label": {
+        "x": 686,
+        "y": 2074,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "white-center",
+      "name": "White Center",
+      "x": 760,
+      "y": 2400,
+      "lines": ["102736"],
+      "label": {
+        "x": 786,
+        "y": 2404,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ambaum-116th",
+      "name": "16th & SW 116th",
+      "x": 760,
+      "y": 2490,
+      "lines": ["102736"],
+      "label": {
+        "x": 786,
+        "y": 2494,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ambaum-136th",
+      "name": "Ambaum & SW 136th",
+      "x": 760,
+      "y": 2580,
+      "lines": ["102736"],
+      "label": {
+        "x": 786,
+        "y": 2584,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "burien-transit-center",
+      "name": "Burien Transit Center",
+      "x": 760,
+      "y": 2660,
+      "lines": ["102736", "102619"],
+      "label": {
+        "x": 732,
+        "y": 2664,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "des-moines-memorial",
+      "name": "156th & Des Moines Memorial",
+      "x": 910,
+      "y": 2660,
+      "lines": ["102619"],
+      "label": {
+        "x": 910,
+        "y": 2698,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tukwila-international-boulevard",
+      "name": "Tukwila International Blvd Station",
+      "x": 1060,
+      "y": 2660,
+      "lines": ["102619", "100512"],
+      "label": {
+        "x": 1060,
+        "y": 2632,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "southcenter",
+      "name": "Southcenter",
+      "x": 1200,
+      "y": 2660,
+      "lines": ["102619"],
+      "label": {
+        "x": 1200,
+        "y": 2698,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tukwila-station",
+      "name": "Tukwila Station",
+      "x": 1320,
+      "y": 2660,
+      "lines": ["102619"],
+      "label": {
+        "x": 1320,
+        "y": 2632,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rainier-7th",
+      "name": "Rainier & S 7th",
+      "x": 1450,
+      "y": 2590,
+      "lines": ["102619"],
+      "label": {
+        "x": 1472,
+        "y": 2610,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "renton-transit-center",
+      "name": "Renton Transit Center",
+      "x": 1540,
+      "y": 2500,
+      "lines": ["102619"],
+      "label": {
+        "x": 1562,
+        "y": 2520,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "the-landing",
+      "name": "The Landing",
+      "x": 1640,
+      "y": 2400,
+      "lines": ["102619"],
+      "label": {
+        "x": 1666,
+        "y": 2404,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "seatac-176th",
+      "name": "SeaTac Airport–S 176th",
+      "x": 1060,
+      "y": 2770,
+      "lines": ["100512"],
+      "label": {
+        "x": 1086,
+        "y": 2774,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "angle-lake-200th",
+      "name": "Angle Lake–S 200th",
+      "x": 1060,
+      "y": 2870,
+      "lines": ["100512"],
+      "label": {
+        "x": 1086,
+        "y": 2874,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kent-des-moines-station",
+      "name": "Kent Des Moines Station",
+      "x": 1060,
+      "y": 2970,
+      "lines": ["100512"],
+      "label": {
+        "x": 1086,
+        "y": 2974,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pacific-hwy-260th",
+      "name": "Pacific Hwy & S 260th",
+      "x": 1060,
+      "y": 3070,
+      "lines": ["100512"],
+      "label": {
+        "x": 1086,
+        "y": 3074,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pacific-hwy-272nd",
+      "name": "Pacific Hwy & S 272nd",
+      "x": 1060,
+      "y": 3170,
+      "lines": ["100512"],
+      "label": {
+        "x": 1086,
+        "y": 3174,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pacific-hwy-288th",
+      "name": "Pacific Hwy & S 288th",
+      "x": 1060,
+      "y": 3270,
+      "lines": ["100512"],
+      "label": {
+        "x": 1086,
+        "y": 3274,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pacific-hwy-312th",
+      "name": "Pacific Hwy & S 312th",
+      "x": 1060,
+      "y": 3370,
+      "lines": ["100512"],
+      "label": {
+        "x": 1086,
+        "y": 3374,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "federal-way-downtown",
+      "name": "Federal Way Downtown Station",
+      "x": 1060,
+      "y": 3480,
+      "lines": ["100512"],
+      "label": {
+        "x": 1086,
+        "y": 3484,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "first-spring",
+      "name": "1st & Spring",
+      "x": 860,
+      "y": 1500,
+      "lines": ["102745"],
+      "label": {
+        "x": 834,
+        "y": 1504,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "first-hill-terry",
+      "name": "First Hill–Terry",
+      "x": 1260,
+      "y": 1420,
+      "lines": ["102745"],
+      "label": {
+        "x": 1282,
+        "y": 1440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "madison-boylston",
+      "name": "Madison & Boylston",
+      "x": 1350,
+      "y": 1330,
+      "lines": ["102745"],
+      "label": {
+        "x": 1372,
+        "y": 1350,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "madison-12th",
+      "name": "Madison & 12th",
+      "x": 1440,
+      "y": 1240,
+      "lines": ["102745"],
+      "label": {
+        "x": 1462,
+        "y": 1260,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "madison-17th",
+      "name": "Madison & 17th",
+      "x": 1530,
+      "y": 1150,
+      "lines": ["102745"],
+      "label": {
+        "x": 1552,
+        "y": 1170,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "madison-22nd",
+      "name": "Madison & 22nd",
+      "x": 1620,
+      "y": 1060,
+      "lines": ["102745"],
+      "label": {
+        "x": 1642,
+        "y": 1080,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "madison-valley",
+      "name": "Madison Valley",
+      "x": 1720,
+      "y": 960,
+      "lines": ["102745"],
+      "label": {
+        "x": 1746,
+        "y": 964,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bellevue-transit-center",
+      "name": "Bellevue Transit Center",
+      "x": 1900,
+      "y": 1600,
+      "lines": ["102548"],
+      "label": {
+        "x": 1900,
+        "y": 1572,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wilburton",
+      "name": "Wilburton",
+      "x": 2020,
+      "y": 1600,
+      "lines": ["102548"],
+      "label": {
+        "x": 2020,
+        "y": 1638,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eighth-140th",
+      "name": "NE 8th & 140th",
+      "x": 2150,
+      "y": 1600,
+      "lines": ["102548"],
+      "label": {
+        "x": 2150,
+        "y": 1572,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "crossroads",
+      "name": "Crossroads",
+      "x": 2300,
+      "y": 1460,
+      "lines": ["102548"],
+      "label": {
+        "x": 2326,
+        "y": 1464,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "overlake-24th",
+      "name": "156th & NE 24th",
+      "x": 2300,
+      "y": 1360,
+      "lines": ["102548"],
+      "label": {
+        "x": 2326,
+        "y": 1364,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "redmond-technology",
+      "name": "Redmond Technology Station",
+      "x": 2300,
+      "y": 1260,
+      "lines": ["102548"],
+      "label": {
+        "x": 2326,
+        "y": 1264,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fifty-first-148th",
+      "name": "148th & NE 51st",
+      "x": 2220,
+      "y": 1080,
+      "lines": ["102548"],
+      "label": {
+        "x": 2246,
+        "y": 1084,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "redmond-way-148th",
+      "name": "148th & Redmond Way",
+      "x": 2220,
+      "y": 970,
+      "lines": ["102548"],
+      "label": {
+        "x": 2246,
+        "y": 974,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "redmond-transit-center",
+      "name": "Redmond Transit Center",
+      "x": 2400,
+      "y": 800,
+      "lines": ["102548"],
+      "label": {
+        "x": 2400,
+        "y": 838,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "downtown-redmond-station",
+      "name": "Downtown Redmond Station",
+      "x": 2540,
+      "y": 800,
+      "lines": ["102548"],
+      "label": {
+        "x": 2540,
+        "y": 772,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "102581": [
+      "pioneer-square",
+      "third-columbia",
+      "third-seneca-madison",
+      "third-pike",
+      "third-virginia",
+      "belltown",
+      "uptown",
+      "elliott-prospect",
+      "interbay-dravus",
+      "ballard-market",
+      "fifteenth-65th",
+      "fifteenth-85th",
+      "holman-mary",
+      "crown-hill"
+    ],
+    "102615": [
+      "pioneer-square",
+      "third-columbia",
+      "third-seneca-madison",
+      "third-pike",
+      "third-virginia",
+      "belltown",
+      "denny-7th",
+      "aurora-galer",
+      "aurora-46th",
+      "aurora-76th",
+      "aurora-85th",
+      "aurora-northgate-way",
+      "aurora-130th",
+      "aurora-155th",
+      "aurora-185th",
+      "aurora-village-transit-center"
+    ],
+    "102576": [
+      "south-lake-union",
+      "westlake-mercer",
+      "westlake-denny",
+      "third-virginia",
+      "third-pike",
+      "third-seneca-madison",
+      "third-columbia",
+      "alaskan-jackson",
+      "avalon-35th",
+      "alaska-junction",
+      "california-findlay",
+      "fauntleroy-myrtle",
+      "fauntleroy-barton",
+      "barton-35th",
+      "westwood-village"
+    ],
+    "102736": [
+      "third-virginia",
+      "third-pike",
+      "third-seneca-madison",
+      "third-columbia",
+      "alaskan-jackson",
+      "delridge-andover",
+      "delridge-findlay",
+      "delridge-holden",
+      "westwood-village",
+      "white-center",
+      "ambaum-116th",
+      "ambaum-136th",
+      "burien-transit-center"
+    ],
+    "102745": [
+      "first-spring",
+      "third-seneca-madison",
+      "first-hill-terry",
+      "madison-boylston",
+      "madison-12th",
+      "madison-17th",
+      "madison-22nd",
+      "madison-valley"
+    ],
+    "102619": [
+      "burien-transit-center",
+      "des-moines-memorial",
+      "tukwila-international-boulevard",
+      "southcenter",
+      "tukwila-station",
+      "rainier-7th",
+      "renton-transit-center",
+      "the-landing"
+    ],
+    "100512": [
+      "tukwila-international-boulevard",
+      "seatac-176th",
+      "angle-lake-200th",
+      "kent-des-moines-station",
+      "pacific-hwy-260th",
+      "pacific-hwy-272nd",
+      "pacific-hwy-288th",
+      "pacific-hwy-312th",
+      "federal-way-downtown"
+    ],
+    "102548": [
+      "bellevue-transit-center",
+      "wilburton",
+      "eighth-140th",
+      "crossroads",
+      "overlake-24th",
+      "redmond-technology",
+      "fifty-first-148th",
+      "redmond-way-148th",
+      "redmond-transit-center",
+      "downtown-redmond-station"
+    ]
+  },
+  "stationAliases": {
+    "id:605": "belltown",
+    "id:400": "belltown",
+    "id:600": "third-virginia",
+    "id:420": "third-virginia",
+    "id:433": "third-pike",
+    "id:431": "third-pike",
+    "id:570": "third-pike",
+    "id:575": "third-pike",
+    "id:548": "third-seneca-madison",
+    "id:558": "third-seneca-madison",
+    "id:101": "third-seneca-madison",
+    "id:468": "third-seneca-madison",
+    "id:129": "third-seneca-madison",
+    "id:539": "third-columbia",
+    "id:490": "third-columbia",
+    "id:538": "third-columbia",
+    "id:481": "third-columbia",
+    "id:1610": "pioneer-square",
+    "id:625": "pioneer-square",
+    "id:1710": "pioneer-square",
+    "id:2370": "uptown",
+    "id:2672": "uptown",
+    "id:13890": "elliott-prospect",
+    "id:14070": "elliott-prospect",
+    "id:14170": "interbay-dravus",
+    "id:13800": "interbay-dravus",
+    "id:13721": "ballard-market",
+    "id:14230": "ballard-market",
+    "id:13670": "fifteenth-65th",
+    "id:14280": "fifteenth-65th",
+    "id:13600": "fifteenth-85th",
+    "id:14360": "fifteenth-85th",
+    "id:40049": "holman-mary",
+    "id:40050": "holman-mary",
+    "id:28680": "crown-hill",
+    "id:6236": "denny-7th",
+    "id:6176": "denny-7th",
+    "id:6300": "aurora-galer",
+    "id:6100": "aurora-galer",
+    "id:75408": "aurora-46th",
+    "id:75409": "aurora-46th",
+    "id:7690": "aurora-76th",
+    "id:7200": "aurora-76th",
+    "id:7730": "aurora-85th",
+    "id:7160": "aurora-85th",
+    "id:7080": "aurora-northgate-way",
+    "id:7810": "aurora-northgate-way",
+    "id:7000": "aurora-130th",
+    "id:7900": "aurora-130th",
+    "id:75840": "aurora-155th",
+    "id:75800": "aurora-155th",
+    "id:75740": "aurora-185th",
+    "id:75901": "aurora-185th",
+    "id:16103": "aurora-village-transit-center",
+    "id:16100": "aurora-village-transit-center",
+    "id:26690": "westlake-denny",
+    "id:26665": "westlake-denny",
+    "id:26641": "westlake-mercer",
+    "id:26730": "westlake-mercer",
+    "id:10325": "south-lake-union",
+    "id:10328": "south-lake-union",
+    "id:1562": "alaskan-jackson",
+    "id:1561": "alaskan-jackson",
+    "id:22820": "avalon-35th",
+    "id:22830": "avalon-35th",
+    "id:20041": "alaska-junction",
+    "id:19862": "alaska-junction",
+    "id:20090": "california-findlay",
+    "id:19830": "california-findlay",
+    "id:20170": "fauntleroy-myrtle",
+    "id:19750": "fauntleroy-myrtle",
+    "id:20250": "fauntleroy-barton",
+    "id:19670": "fauntleroy-barton",
+    "id:22553": "barton-35th",
+    "id:31765": "barton-35th",
+    "id:39983": "westwood-village",
+    "id:31731": "westwood-village",
+    "id:22557": "westwood-village",
+    "id:21620": "delridge-andover",
+    "id:21990": "delridge-andover",
+    "id:22074": "delridge-findlay",
+    "id:22075": "delridge-findlay",
+    "id:36300": "delridge-holden",
+    "id:22158": "delridge-holden",
+    "id:39431": "white-center",
+    "id:52030": "white-center",
+    "id:52140": "ambaum-116th",
+    "id:51581": "ambaum-116th",
+    "id:51471": "ambaum-136th",
+    "id:52240": "ambaum-136th",
+    "id:52306": "burien-transit-center",
+    "id:52304": "burien-transit-center",
+    "id:52303": "burien-transit-center",
+    "id:50145": "des-moines-memorial",
+    "id:49290": "des-moines-memorial",
+    "id:60923": "tukwila-international-boulevard",
+    "id:60922": "tukwila-international-boulevard",
+    "id:60921": "tukwila-international-boulevard",
+    "id:59310": "southcenter",
+    "id:59314": "southcenter",
+    "id:59881": "tukwila-station",
+    "id:59882": "tukwila-station",
+    "id:59860": "rainier-7th",
+    "id:55926": "rainier-7th",
+    "id:46477": "renton-transit-center",
+    "id:46478": "renton-transit-center",
+    "id:46504": "the-landing",
+    "id:46505": "the-landing",
+    "id:60900": "seatac-176th",
+    "id:61080": "seatac-176th",
+    "id:60850": "angle-lake-200th",
+    "id:61120": "angle-lake-200th",
+    "id:50479": "kent-des-moines-station",
+    "id:42961": "kent-des-moines-station",
+    "id:61220": "pacific-hwy-260th",
+    "id:60760": "pacific-hwy-260th",
+    "id:60750": "pacific-hwy-272nd",
+    "id:61240": "pacific-hwy-272nd",
+    "id:61270": "pacific-hwy-288th",
+    "id:60720": "pacific-hwy-288th",
+    "id:61310": "pacific-hwy-312th",
+    "id:60670": "pacific-hwy-312th",
+    "id:85541": "federal-way-downtown",
+    "id:85538": "federal-way-downtown",
+    "id:100": "first-spring",
+    "id:126": "first-hill-terry",
+    "id:104": "first-hill-terry",
+    "id:105": "madison-boylston",
+    "id:125": "madison-boylston",
+    "id:124": "madison-12th",
+    "id:106": "madison-12th",
+    "id:123": "madison-17th",
+    "id:107": "madison-17th",
+    "id:122": "madison-22nd",
+    "id:108": "madison-22nd",
+    "id:111": "madison-valley",
+    "id:120": "madison-valley",
+    "id:68003": "bellevue-transit-center",
+    "id:68083": "wilburton",
+    "id:68085": "wilburton",
+    "id:68150": "eighth-140th",
+    "id:67520": "eighth-140th",
+    "id:68750": "crossroads",
+    "id:68438": "crossroads",
+    "id:68788": "overlake-24th",
+    "id:68390": "overlake-24th",
+    "id:68398": "redmond-technology",
+    "id:68498": "redmond-technology",
+    "id:73240": "fifty-first-148th",
+    "id:73350": "fifty-first-148th",
+    "id:73110": "redmond-way-148th",
+    "id:73410": "redmond-way-148th",
+    "id:73227": "redmond-transit-center",
+    "id:71961": "redmond-transit-center",
+    "id:72478": "downtown-redmond-station",
+    "id:72476": "downtown-redmond-station"
+  },
+  "badges": [
+    {
+      "line": "102581",
+      "num": "D",
+      "x": 834,
+      "y": 560,
+      "color": "#8E44AD",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "102615",
+      "num": "E",
+      "x": 1128,
+      "y": 510,
+      "color": "#1E7B34",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "102576",
+      "num": "C",
+      "x": 226,
+      "y": 1920,
+      "color": "#C75B00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "102736",
+      "num": "H",
+      "x": 626,
+      "y": 2020,
+      "color": "#0B6FB8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "102745",
+      "num": "G",
+      "x": 1461,
+      "y": 1171,
+      "color": "#00857C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "102619",
+      "num": "F",
+      "x": 830,
+      "y": 2626,
+      "color": "#5D4037",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "100512",
+      "num": "A",
+      "x": 1094,
+      "y": 3130,
+      "color": "#9C182F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "102548",
+      "num": "B",
+      "x": 2080,
+      "y": 1634,
+      "color": "#B0236E",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 2860,
+      "minY": 50,
+      "maxY": 3570
+    },
+    "minZoom": 0.2,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.387383,
+    "refLonEast": -122.119255,
+    "refXWest": 340,
+    "refXEast": 2540,
+    "refLatNorth": 47.7745,
+    "refLatSouth": 47.31645,
+    "refYNorth": 120,
+    "refYSouth": 3480
+  },
+  "stationIndex": [
+    {
+      "id": "fifty-first-148th",
+      "schematicId": "fifty-first-148th",
+      "name": "148th & NE 51st",
+      "lat": 47.6546593,
+      "lon": -122.143463,
+      "lines": ["102548"],
+      "platformIds": ["73240", "73350"],
+      "departureRouteIds": ["100136", "102548", "102701", "102752"]
+    },
+    {
+      "id": "redmond-way-148th",
+      "schematicId": "redmond-way-148th",
+      "name": "148th & Redmond Way",
+      "lat": 47.6742859,
+      "lon": -122.143211,
+      "lines": ["102548"],
+      "platformIds": ["73110", "73410"],
+      "departureRouteIds": ["102548"]
+    },
+    {
+      "id": "des-moines-memorial",
+      "schematicId": "des-moines-memorial",
+      "name": "156th & Des Moines Memorial",
+      "lat": 47.463356,
+      "lon": -122.323997,
+      "lines": ["102619"],
+      "platformIds": ["49290", "50145"],
+      "departureRouteIds": ["102619", "102719"]
+    },
+    {
+      "id": "overlake-24th",
+      "schematicId": "overlake-24th",
+      "name": "156th & NE 24th",
+      "lat": 47.6307793,
+      "lon": -122.132446,
+      "lines": ["102548"],
+      "platformIds": ["68390", "68788"],
+      "departureRouteIds": ["100136", "102548", "102552"]
+    },
+    {
+      "id": "fifteenth-65th",
+      "schematicId": "fifteenth-65th",
+      "name": "15th & NW 65th",
+      "lat": 47.6760826,
+      "lon": -122.376686,
+      "lines": ["102581"],
+      "platformIds": ["13670", "14280"],
+      "departureRouteIds": ["102581"]
+    },
+    {
+      "id": "fifteenth-85th",
+      "schematicId": "fifteenth-85th",
+      "name": "15th & NW 85th",
+      "lat": 47.6901588,
+      "lon": -122.376915,
+      "lines": ["102581"],
+      "platformIds": ["13600", "14360"],
+      "departureRouteIds": ["102574", "102581"]
+    },
+    {
+      "id": "ambaum-116th",
+      "schematicId": "ambaum-116th",
+      "name": "16th & SW 116th",
+      "lat": 47.4995804,
+      "lon": -122.355103,
+      "lines": ["102736"],
+      "platformIds": ["51581", "52140"],
+      "departureRouteIds": ["102736"]
+    },
+    {
+      "id": "100",
+      "schematicId": "first-spring",
+      "name": "1st & Spring",
+      "lat": 47.6051369,
+      "lon": -122.336533,
+      "lines": ["102745"],
+      "platformIds": ["100"],
+      "departureRouteIds": ["102745"]
+    },
+    {
+      "id": "avalon-35th",
+      "schematicId": "avalon-35th",
+      "name": "35th & Avalon",
+      "lat": 47.5635681,
+      "lon": -122.376099,
+      "lines": ["102576"],
+      "platformIds": ["22820", "22830"],
+      "departureRouteIds": ["100101", "100230", "100272", "102576"]
+    },
+    {
+      "id": "third-columbia",
+      "schematicId": "third-columbia",
+      "name": "3rd & Columbia",
+      "lat": 47.6042633,
+      "lon": -122.332901,
+      "lines": ["102576", "102581", "102615", "102736"],
+      "platformIds": ["481", "490", "538", "539"],
+      "departureRouteIds": [
+        "100001",
+        "100012",
+        "100020",
+        "100023",
+        "100024",
+        "100028",
+        "100030",
+        "100031",
+        "100039",
+        "100089",
+        "100101",
+        "100132",
+        "100161",
+        "100173",
+        "100194",
+        "100210",
+        "100219",
+        "100242",
+        "100246",
+        "100263",
+        "100264",
+        "102576",
+        "102581",
+        "102615",
+        "102736"
+      ]
+    },
+    {
+      "id": "third-pike",
+      "schematicId": "third-pike",
+      "name": "3rd & Pike",
+      "lat": 47.6097908,
+      "lon": -122.337959,
+      "lines": ["102576", "102581", "102615", "102736"],
+      "platformIds": ["431", "433", "570", "575"],
+      "departureRouteIds": [
+        "100001",
+        "100012",
+        "100020",
+        "100023",
+        "100024",
+        "100028",
+        "100030",
+        "100031",
+        "100039",
+        "100062",
+        "100089",
+        "100101",
+        "100132",
+        "100161",
+        "100169",
+        "100173",
+        "100194",
+        "100210",
+        "100219",
+        "100229",
+        "100242",
+        "100246",
+        "100252",
+        "100263",
+        "100264",
+        "102574",
+        "102576",
+        "102581",
+        "102615",
+        "102736"
+      ]
+    },
+    {
+      "id": "third-seneca-madison",
+      "schematicId": "third-seneca-madison",
+      "name": "3rd & Seneca–Madison",
+      "lat": 47.6061363,
+      "lon": -122.334969,
+      "lines": ["102576", "102581", "102615", "102736", "102745"],
+      "platformIds": ["101", "129", "468", "548", "558"],
+      "departureRouteIds": [
+        "100001",
+        "100012",
+        "100020",
+        "100023",
+        "100024",
+        "100028",
+        "100030",
+        "100031",
+        "100039",
+        "100062",
+        "100089",
+        "100101",
+        "100132",
+        "100161",
+        "100169",
+        "100173",
+        "100194",
+        "100210",
+        "100219",
+        "100229",
+        "100242",
+        "100246",
+        "100252",
+        "100263",
+        "100264",
+        "102574",
+        "102576",
+        "102581",
+        "102615",
+        "102736",
+        "102745"
+      ]
+    },
+    {
+      "id": "third-virginia",
+      "schematicId": "third-virginia",
+      "name": "3rd & Virginia",
+      "lat": 47.6124382,
+      "lon": -122.34111,
+      "lines": ["102576", "102581", "102615", "102736"],
+      "platformIds": ["420", "600"],
+      "departureRouteIds": [
+        "100001",
+        "100012",
+        "100020",
+        "100023",
+        "100028",
+        "100030",
+        "100031",
+        "100039",
+        "100062",
+        "100089",
+        "100101",
+        "100132",
+        "100161",
+        "100169",
+        "100173",
+        "100194",
+        "100219",
+        "100229",
+        "100242",
+        "100246",
+        "100252",
+        "102574",
+        "102576",
+        "102581",
+        "102615",
+        "102736"
+      ]
+    },
+    {
+      "id": "denny-7th",
+      "schematicId": "denny-7th",
+      "name": "7th & Denny",
+      "lat": 47.6210556,
+      "lon": -122.343842,
+      "lines": ["102615"],
+      "platformIds": ["6176", "6236"],
+      "departureRouteIds": ["100169", "100229", "102615"]
+    },
+    {
+      "id": "alaska-junction",
+      "schematicId": "alaska-junction",
+      "name": "Alaska Junction",
+      "lat": 47.5610542,
+      "lon": -122.386871,
+      "lines": ["102576"],
+      "platformIds": ["19862", "20041"],
+      "departureRouteIds": ["102576"]
+    },
+    {
+      "id": "alaskan-jackson",
+      "schematicId": "alaskan-jackson",
+      "name": "Alaskan Way & Jackson",
+      "lat": 47.5997009,
+      "lon": -122.335556,
+      "lines": ["102576", "102736"],
+      "platformIds": ["1561", "1562"],
+      "departureRouteIds": [
+        "100012",
+        "100020",
+        "100024",
+        "100101",
+        "100242",
+        "100246",
+        "102576",
+        "102736"
+      ]
+    },
+    {
+      "id": "ambaum-136th",
+      "schematicId": "ambaum-136th",
+      "name": "Ambaum & SW 136th",
+      "lat": 47.4809685,
+      "lon": -122.348145,
+      "lines": ["102736"],
+      "platformIds": ["51471", "52240"],
+      "departureRouteIds": ["102736"]
+    },
+    {
+      "id": "angle-lake-200th",
+      "schematicId": "angle-lake-200th",
+      "name": "Angle Lake–S 200th",
+      "lat": 47.423378,
+      "lon": -122.296074,
+      "lines": ["100512"],
+      "platformIds": ["60850", "61120"],
+      "departureRouteIds": ["100512"]
+    },
+    {
+      "id": "aurora-galer",
+      "schematicId": "aurora-galer",
+      "name": "Aurora & Galer",
+      "lat": 47.6321678,
+      "lon": -122.343666,
+      "lines": ["102615"],
+      "platformIds": ["6100", "6300"],
+      "departureRouteIds": ["100169", "100229", "102615"]
+    },
+    {
+      "id": "aurora-130th",
+      "schematicId": "aurora-130th",
+      "name": "Aurora & N 130th",
+      "lat": 47.7229614,
+      "lon": -122.345078,
+      "lines": ["102615"],
+      "platformIds": ["7000", "7900"],
+      "departureRouteIds": ["102615"]
+    },
+    {
+      "id": "aurora-155th",
+      "schematicId": "aurora-155th",
+      "name": "Aurora & N 155th",
+      "lat": 47.7408867,
+      "lon": -122.345497,
+      "lines": ["102615"],
+      "platformIds": ["75800", "75840"],
+      "departureRouteIds": ["102615"]
+    },
+    {
+      "id": "aurora-185th",
+      "schematicId": "aurora-185th",
+      "name": "Aurora & N 185th",
+      "lat": 47.7628479,
+      "lon": -122.346184,
+      "lines": ["102615"],
+      "platformIds": ["75740", "75901"],
+      "departureRouteIds": ["102615"]
+    },
+    {
+      "id": "aurora-46th",
+      "schematicId": "aurora-46th",
+      "name": "Aurora & N 46th",
+      "lat": 47.6616707,
+      "lon": -122.347488,
+      "lines": ["102615"],
+      "platformIds": ["75408", "75409"],
+      "departureRouteIds": ["102615"]
+    },
+    {
+      "id": "aurora-76th",
+      "schematicId": "aurora-76th",
+      "name": "Aurora & N 76th",
+      "lat": 47.6841507,
+      "lon": -122.34465,
+      "lines": ["102615"],
+      "platformIds": ["7200", "7690"],
+      "departureRouteIds": ["102615"]
+    },
+    {
+      "id": "aurora-85th",
+      "schematicId": "aurora-85th",
+      "name": "Aurora & N 85th",
+      "lat": 47.6898766,
+      "lon": -122.344681,
+      "lines": ["102615"],
+      "platformIds": ["7160", "7730"],
+      "departureRouteIds": ["102615"]
+    },
+    {
+      "id": "aurora-northgate-way",
+      "schematicId": "aurora-northgate-way",
+      "name": "Aurora & Northgate Way",
+      "lat": 47.7046356,
+      "lon": -122.344856,
+      "lines": ["102615"],
+      "platformIds": ["7080", "7810"],
+      "departureRouteIds": ["102615"]
+    },
+    {
+      "id": "aurora-village-transit-center",
+      "schematicId": "aurora-village-transit-center",
+      "name": "Aurora Village Transit Center",
+      "lat": 47.7742424,
+      "lon": -122.342407,
+      "lines": ["102615"],
+      "platformIds": ["16100", "16103"],
+      "departureRouteIds": ["100177", "100196", "102615"]
+    },
+    {
+      "id": "ballard-market",
+      "schematicId": "ballard-market",
+      "name": "Ballard–Market",
+      "lat": 47.6689072,
+      "lon": -122.376312,
+      "lines": ["102581"],
+      "platformIds": ["13721", "14230"],
+      "departureRouteIds": ["102581"]
+    },
+    {
+      "id": "barton-35th",
+      "schematicId": "barton-35th",
+      "name": "Barton & 35th",
+      "lat": 47.5209999,
+      "lon": -122.376358,
+      "lines": ["102576"],
+      "platformIds": ["22553", "31765"],
+      "departureRouteIds": ["100101", "102576"]
+    },
+    {
+      "id": "68003",
+      "schematicId": "bellevue-transit-center",
+      "name": "Bellevue Transit Center",
+      "lat": 47.6155052,
+      "lon": -122.195358,
+      "lines": ["102548"],
+      "platformIds": ["68003"],
+      "departureRouteIds": ["102548"]
+    },
+    {
+      "id": "belltown",
+      "schematicId": "belltown",
+      "name": "Belltown–3rd & Bell",
+      "lat": 47.6142998,
+      "lon": -122.344269,
+      "lines": ["102581", "102615"],
+      "platformIds": ["400", "605"],
+      "departureRouteIds": [
+        "100001",
+        "100012",
+        "100020",
+        "100023",
+        "100028",
+        "100030",
+        "100031",
+        "100039",
+        "100062",
+        "100089",
+        "100101",
+        "100132",
+        "100161",
+        "100169",
+        "100173",
+        "100194",
+        "100219",
+        "100229",
+        "100242",
+        "100246",
+        "102581",
+        "102615"
+      ]
+    },
+    {
+      "id": "burien-transit-center",
+      "schematicId": "burien-transit-center",
+      "name": "Burien Transit Center",
+      "lat": 47.4701042,
+      "lon": -122.337067,
+      "lines": ["102619", "102736"],
+      "platformIds": ["52303", "52304", "52306"],
+      "departureRouteIds": ["100030", "100031", "100058", "102619", "102719", "102736"]
+    },
+    {
+      "id": "california-findlay",
+      "schematicId": "california-findlay",
+      "name": "California & Findlay",
+      "lat": 47.5523682,
+      "lon": -122.386932,
+      "lines": ["102576"],
+      "platformIds": ["19830", "20090"],
+      "departureRouteIds": ["100026", "100111", "100272", "102576"]
+    },
+    {
+      "id": "crossroads",
+      "schematicId": "crossroads",
+      "name": "Crossroads",
+      "lat": 47.6183395,
+      "lon": -122.132507,
+      "lines": ["102548"],
+      "platformIds": ["68438", "68750"],
+      "departureRouteIds": ["100136", "102548"]
+    },
+    {
+      "id": "delridge-andover",
+      "schematicId": "delridge-andover",
+      "name": "Delridge & Andover",
+      "lat": 47.5679398,
+      "lon": -122.36319,
+      "lines": ["102736"],
+      "platformIds": ["21620", "21990"],
+      "departureRouteIds": ["100024", "100230", "102736"]
+    },
+    {
+      "id": "delridge-findlay",
+      "schematicId": "delridge-findlay",
+      "name": "Delridge & Findlay",
+      "lat": 47.5521736,
+      "lon": -122.362885,
+      "lines": ["102736"],
+      "platformIds": ["22074", "22075"],
+      "departureRouteIds": ["102736"]
+    },
+    {
+      "id": "delridge-holden",
+      "schematicId": "delridge-holden",
+      "name": "Delridge & Holden",
+      "lat": 47.5333824,
+      "lon": -122.360535,
+      "lines": ["102736"],
+      "platformIds": ["22158", "36300"],
+      "departureRouteIds": ["102736"]
+    },
+    {
+      "id": "downtown-redmond-station",
+      "schematicId": "downtown-redmond-station",
+      "name": "Downtown Redmond Station",
+      "lat": 47.6722298,
+      "lon": -122.121292,
+      "lines": ["102548"],
+      "platformIds": ["72476", "72478"],
+      "departureRouteIds": ["102548", "102752"]
+    },
+    {
+      "id": "elliott-prospect",
+      "schematicId": "elliott-prospect",
+      "name": "Elliott & Prospect",
+      "lat": 47.6291351,
+      "lon": -122.371849,
+      "lines": ["102581"],
+      "platformIds": ["13890", "14070"],
+      "departureRouteIds": ["100062", "100132", "100193", "100194", "102581"]
+    },
+    {
+      "id": "fauntleroy-barton",
+      "schematicId": "fauntleroy-barton",
+      "name": "Fauntleroy & Barton",
+      "lat": 47.5231781,
+      "lon": -122.392899,
+      "lines": ["102576"],
+      "platformIds": ["19670", "20250"],
+      "departureRouteIds": ["102576"]
+    },
+    {
+      "id": "fauntleroy-myrtle",
+      "schematicId": "fauntleroy-myrtle",
+      "name": "Fauntleroy & Myrtle",
+      "lat": 47.5398674,
+      "lon": -122.390511,
+      "lines": ["102576"],
+      "platformIds": ["19750", "20170"],
+      "departureRouteIds": ["102576"]
+    },
+    {
+      "id": "federal-way-downtown",
+      "schematicId": "federal-way-downtown",
+      "name": "Federal Way Downtown Station",
+      "lat": 47.3166771,
+      "lon": -122.303558,
+      "lines": ["100512"],
+      "platformIds": ["85538", "85541"],
+      "departureRouteIds": ["100074", "100495", "100512", "102765"]
+    },
+    {
+      "id": "first-hill-terry",
+      "schematicId": "first-hill-terry",
+      "name": "First Hill–Terry",
+      "lat": 47.6089478,
+      "lon": -122.325897,
+      "lines": ["102745"],
+      "platformIds": ["104", "126"],
+      "departureRouteIds": ["102745"]
+    },
+    {
+      "id": "holman-mary",
+      "schematicId": "holman-mary",
+      "name": "Holman & Mary",
+      "lat": 47.6945457,
+      "lon": -122.375755,
+      "lines": ["102581"],
+      "platformIds": ["40049", "40050"],
+      "departureRouteIds": ["102574", "102581"]
+    },
+    {
+      "id": "interbay-dravus",
+      "schematicId": "interbay-dravus",
+      "name": "Interbay–Dravus",
+      "lat": 47.6480637,
+      "lon": -122.376877,
+      "lines": ["102581"],
+      "platformIds": ["13800", "14170"],
+      "departureRouteIds": ["100193", "102581"]
+    },
+    {
+      "id": "kent-des-moines-station",
+      "schematicId": "kent-des-moines-station",
+      "name": "Kent Des Moines Station",
+      "lat": 47.3898811,
+      "lon": -122.295448,
+      "lines": ["100512"],
+      "platformIds": ["42961", "50479"],
+      "departureRouteIds": ["100512"]
+    },
+    {
+      "id": "madison-12th",
+      "schematicId": "madison-12th",
+      "name": "Madison & 12th",
+      "lat": 47.6131248,
+      "lon": -122.31588,
+      "lines": ["102745"],
+      "platformIds": ["106", "124"],
+      "departureRouteIds": ["102745"]
+    },
+    {
+      "id": "madison-17th",
+      "schematicId": "madison-17th",
+      "name": "Madison & 17th",
+      "lat": 47.615696,
+      "lon": -122.309723,
+      "lines": ["102745"],
+      "platformIds": ["107", "123"],
+      "departureRouteIds": ["100018", "102745"]
+    },
+    {
+      "id": "madison-22nd",
+      "schematicId": "madison-22nd",
+      "name": "Madison & 22nd",
+      "lat": 47.6181297,
+      "lon": -122.30394,
+      "lines": ["102745"],
+      "platformIds": ["108", "122"],
+      "departureRouteIds": ["102745"]
+    },
+    {
+      "id": "madison-boylston",
+      "schematicId": "madison-boylston",
+      "name": "Madison & Boylston",
+      "lat": 47.6103554,
+      "lon": -122.322517,
+      "lines": ["102745"],
+      "platformIds": ["105", "125"],
+      "departureRouteIds": ["102745"]
+    },
+    {
+      "id": "madison-valley",
+      "schematicId": "madison-valley",
+      "name": "Madison Valley",
+      "lat": 47.6226578,
+      "lon": -122.297264,
+      "lines": ["102745"],
+      "platformIds": ["111", "120"],
+      "departureRouteIds": ["100009", "100275", "100346", "102745"]
+    },
+    {
+      "id": "eighth-140th",
+      "schematicId": "eighth-140th",
+      "name": "NE 8th & 140th",
+      "lat": 47.6172295,
+      "lon": -122.154457,
+      "lines": ["102548"],
+      "platformIds": ["67520", "68150"],
+      "departureRouteIds": ["102548"]
+    },
+    {
+      "id": "28680",
+      "schematicId": "crown-hill",
+      "name": "NW 100th & 7th",
+      "lat": 47.7026215,
+      "lon": -122.363472,
+      "lines": ["102581"],
+      "platformIds": ["28680"],
+      "departureRouteIds": ["100169", "102581"]
+    },
+    {
+      "id": "pacific-hwy-260th",
+      "schematicId": "pacific-hwy-260th",
+      "name": "Pacific Hwy & S 260th",
+      "lat": 47.3694801,
+      "lon": -122.303177,
+      "lines": ["100512"],
+      "platformIds": ["60760", "61220"],
+      "departureRouteIds": ["100512"]
+    },
+    {
+      "id": "pacific-hwy-272nd",
+      "schematicId": "pacific-hwy-272nd",
+      "name": "Pacific Hwy & S 272nd",
+      "lat": 47.3590355,
+      "lon": -122.308624,
+      "lines": ["100512"],
+      "platformIds": ["60750", "61240"],
+      "departureRouteIds": ["100512"]
+    },
+    {
+      "id": "pacific-hwy-288th",
+      "schematicId": "pacific-hwy-288th",
+      "name": "Pacific Hwy & S 288th",
+      "lat": 47.3438835,
+      "lon": -122.312111,
+      "lines": ["100512"],
+      "platformIds": ["60720", "61270"],
+      "departureRouteIds": ["100512"]
+    },
+    {
+      "id": "pacific-hwy-312th",
+      "schematicId": "pacific-hwy-312th",
+      "name": "Pacific Hwy & S 312th",
+      "lat": 47.3228073,
+      "lon": -122.313179,
+      "lines": ["100512"],
+      "platformIds": ["60670", "61310"],
+      "departureRouteIds": ["100512"]
+    },
+    {
+      "id": "pioneer-square",
+      "schematicId": "pioneer-square",
+      "name": "Pioneer Square–Prefontaine",
+      "lat": 47.6016579,
+      "lon": -122.329941,
+      "lines": ["102581", "102615"],
+      "platformIds": ["1610", "1710", "625"],
+      "departureRouteIds": [
+        "100001",
+        "100028",
+        "100039",
+        "100089",
+        "100173",
+        "100210",
+        "100219",
+        "100263",
+        "100264",
+        "102581",
+        "102615"
+      ]
+    },
+    {
+      "id": "rainier-7th",
+      "schematicId": "rainier-7th",
+      "name": "Rainier & S 7th",
+      "lat": 47.4738312,
+      "lon": -122.217186,
+      "lines": ["102619"],
+      "platformIds": ["55926", "59860"],
+      "departureRouteIds": ["100487", "102619", "102720"]
+    },
+    {
+      "id": "redmond-technology",
+      "schematicId": "redmond-technology",
+      "name": "Redmond Technology Station",
+      "lat": 47.6447792,
+      "lon": -122.132393,
+      "lines": ["102548"],
+      "platformIds": ["68398", "68498"],
+      "departureRouteIds": ["100136", "102548"]
+    },
+    {
+      "id": "redmond-transit-center",
+      "schematicId": "redmond-transit-center",
+      "name": "Redmond Transit Center",
+      "lat": 47.6767311,
+      "lon": -122.12513,
+      "lines": ["102548"],
+      "platformIds": ["71961", "73227"],
+      "departureRouteIds": ["100496", "102548", "102704", "102752"]
+    },
+    {
+      "id": "renton-transit-center",
+      "schematicId": "renton-transit-center",
+      "name": "Renton Transit Center",
+      "lat": 47.4807777,
+      "lon": -122.208549,
+      "lines": ["102619"],
+      "platformIds": ["46477", "46478"],
+      "departureRouteIds": ["100006", "100042", "100133", "102619"]
+    },
+    {
+      "id": "seatac-176th",
+      "schematicId": "seatac-176th",
+      "name": "SeaTac Airport–S 176th",
+      "lat": 47.445816,
+      "lon": -122.296127,
+      "lines": ["100512"],
+      "platformIds": ["60900", "61080"],
+      "departureRouteIds": ["100512", "102719"]
+    },
+    {
+      "id": "south-lake-union",
+      "schematicId": "south-lake-union",
+      "name": "South Lake Union–Fairview & Valley",
+      "lat": 47.6266136,
+      "lon": -122.33345,
+      "lines": ["102576"],
+      "platformIds": ["10325", "10328"],
+      "departureRouteIds": ["100264", "102576"]
+    },
+    {
+      "id": "southcenter",
+      "schematicId": "southcenter",
+      "name": "Southcenter",
+      "lat": 47.4577522,
+      "lon": -122.254478,
+      "lines": ["102619"],
+      "platformIds": ["59310", "59314"],
+      "departureRouteIds": ["102619"]
+    },
+    {
+      "id": "the-landing",
+      "schematicId": "the-landing",
+      "name": "The Landing",
+      "lat": 47.4981575,
+      "lon": -122.200905,
+      "lines": ["102619"],
+      "platformIds": ["46504", "46505"],
+      "departureRouteIds": ["102619"]
+    },
+    {
+      "id": "tukwila-international-boulevard",
+      "schematicId": "tukwila-international-boulevard",
+      "name": "Tukwila International Blvd Station",
+      "lat": 47.4642067,
+      "lon": -122.288452,
+      "lines": ["100512", "102619"],
+      "platformIds": ["60921", "60922", "60923"],
+      "departureRouteIds": ["100023", "100026", "100512", "102619"]
+    },
+    {
+      "id": "tukwila-station",
+      "schematicId": "tukwila-station",
+      "name": "Tukwila Station",
+      "lat": 47.4608307,
+      "lon": -122.240807,
+      "lines": ["102619"],
+      "platformIds": ["59881", "59882"],
+      "departureRouteIds": ["102593", "102619"]
+    },
+    {
+      "id": "uptown",
+      "schematicId": "uptown",
+      "name": "Uptown–Queen Anne & Mercer",
+      "lat": 47.624649,
+      "lon": -122.356552,
+      "lines": ["102581"],
+      "platformIds": ["2370", "2672"],
+      "departureRouteIds": ["100001", "100028", "100089", "100193", "100275", "102581"]
+    },
+    {
+      "id": "westlake-denny",
+      "schematicId": "westlake-denny",
+      "name": "Westlake & Denny",
+      "lat": 47.617794,
+      "lon": -122.338463,
+      "lines": ["102576"],
+      "platformIds": ["26665", "26690"],
+      "departureRouteIds": ["102574", "102576"]
+    },
+    {
+      "id": "westlake-mercer",
+      "schematicId": "westlake-mercer",
+      "name": "Westlake & Mercer",
+      "lat": 47.6241531,
+      "lon": -122.338547,
+      "lines": ["102576"],
+      "platformIds": ["26641", "26730"],
+      "departureRouteIds": ["102574", "102576"]
+    },
+    {
+      "id": "westwood-village",
+      "schematicId": "westwood-village",
+      "name": "Westwood Village",
+      "lat": 47.5209618,
+      "lon": -122.367355,
+      "lines": ["102576", "102736"],
+      "platformIds": ["22557", "31731", "39983"],
+      "departureRouteIds": ["100101", "100111", "100345", "102576", "102736"]
+    },
+    {
+      "id": "white-center",
+      "schematicId": "white-center",
+      "name": "White Center",
+      "lat": 47.5168991,
+      "lon": -122.353928,
+      "lines": ["102736"],
+      "platformIds": ["39431", "52030"],
+      "departureRouteIds": ["102736"]
+    },
+    {
+      "id": "wilburton",
+      "schematicId": "wilburton",
+      "name": "Wilburton",
+      "lat": 47.617363,
+      "lon": -122.183884,
+      "lines": ["102548"],
+      "platformIds": ["68083", "68085"],
+      "departureRouteIds": ["102548"]
+    }
+  ]
+}
