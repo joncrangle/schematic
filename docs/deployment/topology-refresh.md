@@ -139,7 +139,7 @@ workflow files, not these settings.
 | Kind | Name | Value |
 | --- | --- | --- |
 | Variable | `TOPOLOGY_RUNNER_LABEL` | An online container-capable runner's label, such as `ubuntu-latest` |
-| Secret | `CLOUDFLARE_API_TOKEN` | An API token with D1 edit access to the target Cloudflare account. The asset job also needs Account Analytics read, to read the day's D1 writes; Workers Scripts edit; and Zone Workers Routes edit for configured routes |
+| Secret | `CLOUDFLARE_API_TOKEN` | An API token with D1 edit access to the target Cloudflare account. The asset job also needs Account Analytics read, to read the day's D1 writes and the account's monthly usage; Workers Scripts edit; and Zone Workers Routes edit for configured routes |
 | Secret | `CLOUDFLARE_ACCOUNT_ID` | The account ID that owns the transit database |
 | Secret | `TOPOLOGY_WRANGLER_CONFIG` | The plain JSON configuration above, with the existing transit database's name and UUID substituted. The asset job also uses it for station data |
 | Secret | `DEPLOY_WRANGLER_CONFIG` | Asset job: your whole private `wrangler.jsonc`, as used by `bun run deploy`. Update it whenever that file changes |
@@ -288,6 +288,20 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    failed Wrangler command twice and refuses a
    write larger than the one its run admitted. A failed write is retried by
    the next nightly run, which finds D1 still on the older feed hash.
+
+6. `scripts/check-cloudflare-usage.ts` then prints one line each for Workers CPU
+   time, Workers requests, D1 rows written and D1 rows read across the account:
+   the last 24 whole hours, the calendar month to date (UTC), the projected
+   month, and the share of the Workers Paid allowance. The projection is the
+   month to date plus the last 24 hours' rate for the days left, so one heavy
+   seeding day can raise it for a night. A projection past 80%, or a metric
+   printed as `UNREAD`, fails the job in its final step, after the refresh,
+   deploy and D1 write. A Workers spending limit does not cover D1, so for D1
+   rows this check is the only guard besides a budget alert. The analytics
+   dataset counts requests that ran the Worker. Cloudflare also bills cache hits
+   and static files as requests while the Worker cache is on, so read that total
+   under Billing → Billable Usage. A billing period that starts mid-month
+   differs from the calendar month.
 
 `.forgejo/workflows/station-data-refresh.yml` repeats this job hourly from
 07:00 to 11:00 UTC, in the same concurrency group, for agencies that are

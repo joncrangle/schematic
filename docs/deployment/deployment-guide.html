@@ -726,6 +726,16 @@
         stops anything.
       </p>
       <p>
+        <strong>The spending limit does not cover D1.</strong> Rows read and written past the
+        allowance are billed without a cap, so watch them separately. The supplied Forgejo job
+        prints CPU time, requests, D1 rows written and D1 rows read every night, and fails after
+        its other work when a projection passes 80% of the
+        <a href="https://developers.cloudflare.com/workers/platform/pricing/">included amount</a>.
+        To run the same check elsewhere, set <code>CLOUDFLARE_API_TOKEN</code> (with Account
+        Analytics read) and <code>CLOUDFLARE_ACCOUNT_ID</code>, then run
+        <code>bun scripts/check-cloudflare-usage.ts</code>.
+      </p>
+      <p>
         Static assets and edge-cache hits use no CPU time, but with <code>cache.enabled</code> each
         one is billed as a request. <code>public/_headers</code> therefore lets browsers keep hashed
         assets for a year instead of rechecking them on every visit. The app bounds other requests in

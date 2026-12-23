@@ -147,8 +147,28 @@ jobs:
             --config="$config_dir/wrangler.json" \
             --station-data="$STATION_DATA" \
             --live-marker="$STATION_DATA/live-commit"
+      - name: Report Cloudflare usage against the plan
+        # Runs last, even after a failure, and never fails itself: a warning or
+        # an unread metric fails the job in the final step instead.
+        if: ${{ always() }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set +x
+          if ! (
+            . scripts/clean-cloudflare-secrets.sh
+            timeout 120 bun scripts/check-cloudflare-usage.ts
+          ); then
+            echo "USAGE_ALERT=true" >> "$GITHUB_ENV"
+          fi
       - name: Fail if a hold-back needs action
         if: ${{ env.HELD_BACK == 'true' }}
         run: |
           echo "A hold-back needs action; see the held back lists from the regeneration step." >&2
+          exit 1
+      - name: Fail if Cloudflare usage needs attention
+        if: ${{ always() && env.USAGE_ALERT == 'true' }}
+        run: |
+          echo "Cloudflare usage is projected past 80% of the plan, or could not be read; see the usage step." >&2
           exit 1

@@ -52,7 +52,7 @@ const REASON_LIMIT = 300;
 const SECRET_ENV_NAME = /TOKEN|SECRET|PASSWORD|KEY|ACCOUNT_ID|EMAIL|WRANGLER_CONFIG/i;
 
 /** Applied before truncation, so a cut cannot leave part of a secret unmatched. */
-function redact(text: string, env: NodeJS.ProcessEnv): string {
+function redact(text: string, env: Readonly<Record<string, string | undefined>>): string {
   const known = Object.entries(env)
     .flatMap(([name, value]) =>
       SECRET_ENV_NAME.test(name) && value && value.length >= 8 ? [value] : [],
@@ -130,31 +130,38 @@ export function renderSeedStatement(statement: SeedStatement): string {
   return sql + ";";
 }
 
-const D1_WRITES_QUERY = `query D1Writes($accountTag: string!, $date: Date!) {
-  viewer {
-    accounts(filter: { accountTag: $accountTag }) {
-      d1AnalyticsAdaptiveGroups(limit: 10000, filter: { date_geq: $date, date_leq: $date }) {
-        sum { rowsWritten }
-      }
-    }
-  }
-}`;
-
-/**
- * Rows every D1 database in the account has written since 00:00 UTC, when the
- * free plan's daily write allowance resets. Read from the GraphQL analytics
- * API, which needs Account Analytics read on the token. Anything but a clean
- * answer throws, and so does an account-wide zero: notifications alone write
- * thousands of rows a day, so a zero means the token cannot see the data.
- */
-export async function readD1RowsWrittenToday(options: {
+export interface UsageCredentials {
   readonly apiToken: string | undefined;
   readonly accountId: string | undefined;
   readonly now?: number;
   readonly fetch?: typeof globalThis.fetch;
-}): Promise<number> {
+}
+
+const USAGE_ROW_LIMIT = 10_000;
+
+/**
+ * Sums one account-wide field per named filter from the Cloudflare GraphQL
+ * analytics API, which needs Account Analytics read on the token. Anything but
+ * a clean answer throws, and so does a zero: the crons and notifications use
+ * every metric around the clock, so a zero means the token cannot see the data.
+ */
+export async function readAccountUsage<Window extends string>(
+  options: UsageCredentials,
+  metric: { readonly label: string; readonly dataset: string; readonly field: string },
+  windows: Readonly<Record<Window, Readonly<Record<string, string>>>>,
+): Promise<Record<Window, number>> {
+  const { label, dataset, field } = metric;
   if (!options.apiToken || !options.accountId)
-    throw new Error("CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are needed to read D1 usage");
+    throw new Error(
+      `CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are needed to read ${label} usage`,
+    );
+  const names = Object.keys(windows) as Window[];
+  const nodes = names.map((name) => {
+    const filter = Object.entries<string>(windows[name])
+      .map(([key, value]) => `${key}: ${JSON.stringify(value)}`)
+      .join(", ");
+    return `${name}: ${dataset}(limit: ${USAGE_ROW_LIMIT}, filter: { ${filter} }) { sum { ${field} } }`;
+  });
   const response = await (options.fetch ?? globalThis.fetch)(
     "https://api.cloudflare.com/client/v4/graphql",
     {
@@ -164,36 +171,54 @@ export async function readD1RowsWrittenToday(options: {
         "content-type": "application/json",
       },
       body: JSON.stringify({
-        query: D1_WRITES_QUERY,
-        variables: {
-          accountTag: options.accountId,
-          date: new Date(options.now ?? Date.now()).toISOString().slice(0, 10),
-        },
+        query: `query Usage($accountTag: string!) {
+  viewer { accounts(filter: { accountTag: $accountTag }) { ${nodes.join(" ")} } }
+}`,
+        variables: { accountTag: options.accountId },
       }),
       signal: AbortSignal.timeout(30_000),
     },
   );
-  if (!response.ok) throw new Error(`D1 usage query returned HTTP ${response.status}`);
+  if (!response.ok) throw new Error(`${label} usage query returned HTTP ${response.status}`);
   const body = (await response.json()) as {
     data?: {
-      viewer?: {
-        accounts?: { d1AnalyticsAdaptiveGroups?: { sum?: { rowsWritten?: unknown } }[] }[];
-      };
+      viewer?: { accounts?: Record<string, { sum?: Record<string, unknown> }[]>[] };
     } | null;
-    errors?: unknown[] | null;
+    errors?: { message?: unknown }[] | null;
   };
-  if (body.errors?.length) throw new Error(`D1 usage query returned ${body.errors.length} errors`);
-  const groups = body.data?.viewer?.accounts?.[0]?.d1AnalyticsAdaptiveGroups;
-  if (!Array.isArray(groups)) throw new Error("D1 usage query returned no data");
-  let total = 0;
-  for (const group of groups) {
-    const rows = group.sum?.rowsWritten;
-    if (typeof rows !== "number" || !Number.isFinite(rows) || rows < 0)
-      throw new Error("D1 usage query returned an unreadable row count");
-    total += rows;
+  if (body.errors?.length) {
+    const secrets = { ACCOUNT_ID: options.accountId, API_TOKEN: options.apiToken };
+    const reason = redact(String(body.errors[0]?.message ?? ""), secrets).slice(0, REASON_LIMIT);
+    throw new Error(`${label} usage query returned ${body.errors.length} errors: ${reason}`);
   }
-  if (total === 0) throw new Error("D1 usage query reported no writes at all");
-  return total;
+  const account = body.data?.viewer?.accounts?.[0];
+  const totals = names.map((name) => {
+    const groups = account?.[name];
+    if (!Array.isArray(groups)) throw new Error(`${label} usage query returned no data`);
+    if (groups.length >= USAGE_ROW_LIMIT)
+      throw new Error(`${label} usage query returned a truncated answer`);
+    let total = 0;
+    for (const group of groups) {
+      const value = group.sum?.[field];
+      if (typeof value !== "number" || !Number.isFinite(value) || value < 0)
+        throw new Error(`${label} usage query returned an unreadable count`);
+      total += value;
+    }
+    if (total === 0) throw new Error(`${label} usage query reported no usage at all`);
+    return [name, total] as const;
+  });
+  return Object.fromEntries(totals) as Record<Window, number>;
+}
+
+/** Rows every D1 database in the account has written since 00:00 UTC. */
+export async function readD1RowsWrittenToday(options: UsageCredentials): Promise<number> {
+  const date = new Date(options.now ?? Date.now()).toISOString().slice(0, 10);
+  const { today } = await readAccountUsage(
+    options,
+    { label: "D1", dataset: "d1AnalyticsAdaptiveGroups", field: "rowsWritten" },
+    { today: { date_geq: date, date_leq: date } },
+  );
+  return today;
 }
 
 /** D1 bills a write per row and per index entry the statement touches. */
