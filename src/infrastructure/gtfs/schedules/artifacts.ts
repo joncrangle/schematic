@@ -87,6 +87,7 @@ export function readsStaticSchedules(feed: RealtimeFeedConfig): boolean {
     feed.kind === "connexionz" ||
     feed.kind === "infoweb" ||
     feed.kind === "etaspot" ||
+    feed.kind === "etaspot_boards" ||
     feed.kind === "connexionz_boards" ||
     (feed.kind === "trip_updates" &&
       (feed.predictionTimeSource === "static-with-delay" ||

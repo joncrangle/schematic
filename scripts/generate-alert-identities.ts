@@ -33,7 +33,8 @@ export function alertIdentityNeeds(
           feed.kind === "infoweb" ||
           ((feed.kind === "vehicle_positions" ||
             feed.kind === "trip_updates" ||
-            feed.kind === "etaspot") &&
+            feed.kind === "etaspot" ||
+            feed.kind === "etaspot_boards") &&
             feed.stopIdAliases === "static-code"),
       ) ||
       alerts.some(

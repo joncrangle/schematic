@@ -245,6 +245,55 @@
         "predictionTimeSource": "static-with-delay",
         "tripDirectionSource": "static",
         "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "etaspot_boards",
+        "url": "https://valleyregionaltransit.etaspot.net/service.php",
+        "format": "json",
+        "pollIntervalSeconds": 30,
+        "timeZone": "America/Boise",
+        "routeMap": {
+          "2": "2",
+          "3": "3",
+          "52": "4",
+          "5": "5",
+          "7": "7",
+          "8": "8",
+          "9": "9",
+          "10": "10",
+          "49": "16",
+          "17": "17",
+          "20": "20",
+          "21": "21",
+          "24": "24",
+          "50": "28",
+          "29": "29",
+          "1": "40",
+          "42": "42",
+          "45": "45"
+        },
+        "routeAbbreviations": {
+          "10": "10",
+          "16": "16",
+          "17": "17",
+          "2": "2",
+          "20": "20",
+          "21": "21",
+          "24": "24",
+          "28": "28",
+          "29": "29",
+          "3": "3",
+          "4": "4",
+          "40": "40",
+          "42": "42",
+          "45": "45",
+          "5": "5",
+          "GAME": "51",
+          "7": "7",
+          "8": "8",
+          "9": "9"
+        },
+        "stopIdAliases": "static-id"
       }
     ]
   },
@@ -271,7 +320,10 @@
             "^(?:holiday service )+(?:reduced services on christmas eve\\. no service on christmas day\\. details: \\S+ ?)+$"
           ]
         },
-        "result": { "kind": "delay", "severity": "degraded" }
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
       }
     ]
   }

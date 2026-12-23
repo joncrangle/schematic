@@ -12,7 +12,8 @@ export type BusTimeJsonFeed = Extract<RealtimeFeedConfig, { kind: "bustime"; for
 
 type RecordValue = Record<string, unknown>;
 const QUIET_STOP_MESSAGES = new Set(["No arrival times", "No service scheduled"]);
-const QUIET_ROUTE_MESSAGE = "No data found for parameter";
+/** A route with no buses, or a stop with nothing due, though an unknown stop reads the same. */
+const NO_DATA_MESSAGE = "No data found for parameter";
 /** Dynamic actions after which the bus no longer serves the call: cancelled and expressed past. */
 const UNSERVED_ACTIONS = new Set([1, 4]);
 const DISCHARGE_ONLY_FLAG = 2;
@@ -125,7 +126,7 @@ export async function fetchBusTimeJsonVehicles(
       options,
       (bytes) => envelope(bytes, "vehicle"),
     );
-    if (document.errors.some((error) => !text(error.rt) || text(error.msg) !== QUIET_ROUTE_MESSAGE))
+    if (document.errors.some((error) => !text(error.rt) || text(error.msg) !== NO_DATA_MESSAGE))
       throw new Error("BusTime vehicle error");
     return readRows(document.rows, (value) => {
       const row = record(value),
@@ -217,7 +218,11 @@ export async function fetchBusTimeJsonArrivals(
     for (const error of document.errors) {
       const code = text(error.stpid);
       if (!byCode.has(code)) throw new Error("BusTime prediction error");
-      (QUIET_STOP_MESSAGES.has(text(error.msg)) ? answered : rejected).add(code);
+      // Requested stops come from the static feed, so beside another stop's calls it is quiet.
+      const quiet =
+        QUIET_STOP_MESSAGES.has(text(error.msg)) ||
+        (text(error.msg) === NO_DATA_MESSAGE && document.rows.length > 0);
+      (quiet ? answered : rejected).add(code);
     }
     let incomplete = false;
     const calls = document.rows.map(record).flatMap((row) => {

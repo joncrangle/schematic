@@ -10,7 +10,7 @@ import { fetchBusTimeArrivals } from "./bustime/bustimeSource";
 import { fetchConnexionzArrivals, fetchConnexionzBoardCalls } from "./connexionz/connexionzSource";
 import { fetchTranslocArrivals } from "./transloc/translocSource";
 import { fetchDowntownerArrivals } from "./downtowner/downtownerSource";
-import { fetchEtaSpotArrivals } from "./etaspot/etaspotSource";
+import { fetchEtaSpotArrivals, fetchEtaSpotBoardCalls } from "./etaspot/etaspotSource";
 import { fetchOpenTripPlannerArrivals } from "./opentripplanner/opentripplannerSource";
 import { fetchSwiftlyArrivals } from "./swiftly/swiftlySource";
 import { feedMatchesScope } from "./feedScope";
@@ -651,6 +651,18 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
   const swiv = opts.feeds.find((feed) => feed.kind === "cadavl_swiv");
   const passio = opts.feeds.find((feed) => feed.kind === "passio");
   const passioBoards = opts.feeds.find((feed) => feed.kind === "passio_boards");
+  // Two cards can share a stop, so a stop's routes are those of every card holding it.
+  const passioRoutesByStop = new Map<string, Set<string>>();
+  if (passioBoards)
+    for (const station of opts.stations)
+      for (const stopId of station.departureRouteIds ? cardStopIds(station) : [])
+        passioRoutesByStop.set(
+          stopId,
+          new Set([
+            ...(passioRoutesByStop.get(stopId) ?? []),
+            ...(station.departureRouteIds ?? []),
+          ]),
+        );
   const hubup = opts.feeds.find((feed) => feed.kind === "hubup");
   const tripspark = opts.feeds.find((feed) => feed.kind === "tripspark");
   const infoweb = opts.feeds.find((feed) => feed.kind === "infoweb");
@@ -660,6 +672,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
   const transloc = opts.feeds.find((feed) => feed.kind === "transloc");
   const downtowner = opts.feeds.find((feed) => feed.kind === "downtowner");
   const etaspot = opts.feeds.find((feed) => feed.kind === "etaspot");
+  const etaspotBoards = opts.feeds.find((feed) => feed.kind === "etaspot_boards");
   const openTripPlanner = opts.feeds.find((feed) => feed.kind === "opentripplanner");
   const swiftly = opts.feeds.find((feed) => feed.kind === "swiftly");
   const now = opts.now ?? (() => Date.now());
@@ -1253,6 +1266,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         !transloc &&
         !downtowner &&
         !etaspot &&
+        !etaspotBoards &&
         !openTripPlanner &&
         !bustime &&
         !connexionz &&
@@ -1288,6 +1302,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
             transloc ||
             downtowner ||
             etaspot ||
+            etaspotBoards ||
             openTripPlanner ||
             bustime ||
             connexionz ||
@@ -1311,6 +1326,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                         ...arrivalOptions,
                         stopIds: new Set(cardStopIds(station)),
                         stationStopIds: opts.stations.map(cardStopIds),
+                        routesByStop: passioRoutesByStop,
                         // Every card asks for the same stops, so they share one upstream read.
                         requestStopIds: new Set([
                           ...opts.stations.flatMap(cardStopIds),
@@ -1353,14 +1369,27 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                                           ...arrivalOptions,
                                           stopIds: new Set(cardStopIds(station)),
                                         })
-                                      : openTripPlanner
-                                        ? fetchOpenTripPlannerArrivals(openTripPlanner, {
+                                      : etaspotBoards
+                                        ? fetchEtaSpotBoardCalls(etaspotBoards, {
                                             ...arrivalOptions,
                                             stopIds: new Set(cardStopIds(station)),
+                                            requestStopIds: new Set(
+                                              opts.stations.flatMap(cardStopIds),
+                                            ),
+                                            listed: [
+                                              ...(
+                                                await Effect.runPromise(getArrivals)
+                                              ).byStop.values(),
+                                            ].flat(),
                                           })
-                                        : swiv
-                                          ? fetchSwivArrivals(swiv, arrivalOptions)
-                                          : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
+                                        : openTripPlanner
+                                          ? fetchOpenTripPlannerArrivals(openTripPlanner, {
+                                              ...arrivalOptions,
+                                              stopIds: new Set(cardStopIds(station)),
+                                            })
+                                          : swiv
+                                            ? fetchSwivArrivals(swiv, arrivalOptions)
+                                            : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
             const byStop = new Map<string, ArrivalPrediction[]>();
             for (const arrival of result.arrivals) {
               const rows = byStop.get(arrival.stopId!) ?? [];

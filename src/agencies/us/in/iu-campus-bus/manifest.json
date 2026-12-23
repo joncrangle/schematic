@@ -91,6 +91,33 @@
         "tripDirectionSource": "static",
         "predictionTimeSource": "static-with-delay",
         "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "etaspot_boards",
+        "url": "https://iucbs.etaspot.net/service.php",
+        "format": "json",
+        "pollIntervalSeconds": 30,
+        "timeZone": "America/Indiana/Indianapolis",
+        "routeMap": {
+          "7": "7",
+          "2": "2",
+          "8": "8",
+          "10": "10",
+          "25": "25",
+          "34": "34",
+          "35": "35_",
+          "33": "33"
+        },
+        "routeAbbreviations": {
+          "E": "10",
+          "W": "2",
+          "EM": "25",
+          "Shtle": "33",
+          "FD": "34",
+          "WD": "35_",
+          "F": "7",
+          "B": "8"
+        }
       }
     ]
   },

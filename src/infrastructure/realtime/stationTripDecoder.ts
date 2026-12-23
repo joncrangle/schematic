@@ -120,6 +120,18 @@ function decodeEntity(
     decodeTripUpdate(update, entityId, arrivals, relevantStopIds, tripRoutes, options);
 }
 
+function readVehicleId(reader: ProtobufReader, options: PredictionIdentityOptions) {
+  let vehicleId: string | undefined;
+  while (reader.hasMore()) {
+    const tag = reader.readTag();
+    if (!tag) break;
+    if (tag[0] === 1 && tag[1] === 2)
+      vehicleId = namespaceFeedId(reader.readString(), options.idNamespace).trim();
+    else reader.skip(tag[1]);
+  }
+  return vehicleId || undefined;
+}
+
 function readTripUpdate(
   reader: ProtobufReader,
   entityId: string,
@@ -128,6 +140,7 @@ function readTripUpdate(
 ) {
   let tripId = entityId;
   let routeId = "";
+  let vehicleId: string | undefined;
   let directionId: number | undefined;
   let canceled = false;
   const stopUpdates: ReturnType<typeof readLiveStopUpdate>[] = [];
@@ -152,11 +165,13 @@ function readTripUpdate(
     } else if (fieldNum === 2 && wireType === 2) {
       const stopUpdate = readLiveStopUpdate(reader.readSubReader(), options);
       if (stopUpdate) stopUpdates.push(stopUpdate);
+    } else if (fieldNum === 3 && wireType === 2) {
+      vehicleId = readVehicleId(reader.readSubReader(), options);
     } else {
       reader.skip(wireType);
     }
   }
-  return { tripId, routeId, directionId, canceled, stopUpdates, descriptor };
+  return { tripId, routeId, vehicleId, directionId, canceled, stopUpdates, descriptor };
 }
 
 function decodeTripUpdate(
@@ -167,12 +182,8 @@ function decodeTripUpdate(
   tripRoutes?: ReadonlyMap<string, TripRoute>,
   options: PredictionIdentityOptions = {},
 ): void {
-  const { tripId, routeId, directionId, canceled, stopUpdates, descriptor } = readTripUpdate(
-    reader,
-    entityId,
-    tripRoutes,
-    options,
-  );
+  const { tripId, routeId, vehicleId, directionId, canceled, stopUpdates, descriptor } =
+    readTripUpdate(reader, entityId, tripRoutes, options);
 
   const normalizedTripId = tripId.trim();
   const normalizedRouteId = routeId.trim();
@@ -212,6 +223,7 @@ function decodeTripUpdate(
       tripId: normalizedTripId,
       ...(listsOwnTrips ? { staticTripId: null } : staticTripField(normalizedTripId, options)),
       routeId: normalizedRouteId,
+      ...(vehicleId ? { vehicleId } : {}),
       directionId: resolvedDirectionId,
       stopSequence: stop.stopSequence || (complete ? index + 1 : 0),
       ...(complete ? { isTerminalCall: index === stopUpdates.length - 1 } : {}),

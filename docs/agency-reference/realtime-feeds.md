@@ -19,6 +19,7 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 | `transloc`             | Ride Systems JSON tracking; see [TransLoc](#transloc-ride-systems)                                                     |
 | `downtowner`           | Downtowner rider maps; see [Downtowner](#downtowner-rider-maps)                                                        |
 | `etaspot`              | ETA SPOT rider service, for tenants without its GTFS-Realtime export; see [ETA SPOT](#eta-spot-rider-service)          |
+| `etaspot_boards`       | ETA SPOT rider boards beside GTFS-RT; see [boards beside the export](#eta-spot-boards-beside-the-export)               |
 | `opentripplanner`      | OpenTripPlanner GraphQL stop departures; see [OpenTripPlanner](#opentripplanner)                                       |
 | `bustime`              | Clever Devices XML, JSON or text-page tracking; see [BusTime](#clever-devices-bustime)                                 |
 | `connexionz`           | Trapeze Connexionz stop countdowns and route positions; see [Connexionz](#connexionz)                                  |
@@ -516,9 +517,26 @@ static trip on the same route and stop position.
   challenge page, say) or holds no legible row for the asked stops is no read.
   If no request succeeds the source fails, so cards keep their last departures
   as stale. After a failed request the board is left alone for one poll.
-- Boards list at most three buses per stop, so a busy hub can show fewer
-  departures than trip predictions would. A stop whose three rows are all
-  arrivals ending a trip, or rows without a time, shows no departures.
+- Boards list at most three rows per stop, whatever the request asks for. When a
+  wanted stop's board is full and more than one route serves it, each of those
+  routes with a bus on it is asked for alone (`routeId` with `position=0`), which
+  gives that route three rows of its own. The `routeId` filter takes a pattern ID
+  from `getRoutes`; `getBuses` says which patterns are running.
+- A route's board only adds calls. A call the boards already list, matched by
+  stop, bus, route and position, keeps their row when the trip is the same or the
+  times are within two minutes.
+- The publisher answers a burst with HTTP 403: it refused the eighth request of a
+  read every time. So route boards go one at a time and are reused for a minute.
+  A read that asks for them sends at most 6 requests in all, which leaves 3 route
+  boards, or 2 where first calls are also read. One isolate sends the publisher at
+  most 3 uncached ones in 10 seconds, and at most 12 distinct ones a minute for
+  each agency. Routes with no row at the full stop go first, then those with
+  fewest, and a later read asks for the rest. After a failed one they are left
+  alone for five minutes, while the plain boards are still read. A route left
+  unasked for any of these reasons marks the read partial.
+- Recovery is not complete. A route's board is capped at three rows too, a route
+  with no bus on it yet is not asked, and a stop whose rows are all without a
+  time shows no departures.
 - **`readFirstCalls: true`** also asks the same stops for `position=1`, which
   lists each pattern's first call, and that row replaces the plain read's row for
   the same bus, stop and position. Declare it when a loop hub's capped board
@@ -816,7 +834,8 @@ soonest. List only the first stop after each branch, since each costs a request.
 Most ETA SPOT operators publish GTFS and GTFS-Realtime under
 `https://s3.amazonaws.com/etatransit.gtfs/<tenant>.etaspot.net/`
 (`trip_updates.pb`, `position_updates.pb`, `alerts.pb`). Use those when they
-exist. A tenant whose bucket answers 403 can declare `kind: "etaspot"`,
+exist, with [the rider boards beside them](#eta-spot-boards-beside-the-export).
+A tenant whose bucket answers 403 can declare `kind: "etaspot"`,
 `format: "json"`, its `https://<tenant>.etaspot.net/service.php` URL, `timeZone`,
 and `routeMap` from the vendor's route number (`get_routes`) to the static
 route_id.
@@ -850,7 +869,8 @@ a row that matches its trip's last call in one of two ways:
   `block_id`, or the next trip starts at another stop: the arrival stays on the
   board without a destination, so a hub never looks empty while buses run.
 
-The seed fills `route_trip_blocks` for every `etaspot` agency whose feed has blocks.
+The seed fills `route_trip_blocks` for every `etaspot` and `etaspot_boards` agency whose feed has
+blocks.
 
 Stop numbers are static stop_ids on tenants whose GTFS comes from ETA SPOT. When
 they aren't, declare `stopIdAliases: "static-code"` to join `extID` from
@@ -866,6 +886,54 @@ vendor's `abbr` to the static route_id. Core then looks up any running route tha
 
 Some tenants answer `Invalid Token!!` without the key their rider page sends.
 Declare it as `query_param` auth and keep it in a deployment secret.
+
+### ETA SPOT boards beside the export
+
+The export lists only the trip each bus is running now. A bus due at a hub is
+exported as an arrival that ends there, so on 2026-12-23 hubs showed empty boards
+while more than 15 buses ran. Declare `etaspot_boards` beside `vehicle_positions`
+and `trip_updates` to add what the rider boards know. It takes the same fields as
+`etaspot`:
+
+```json
+{
+  "kind": "etaspot_boards",
+  "format": "json",
+  "url": "https://tenant.etaspot.net/service.php",
+  "timeZone": "America/Denver",
+  "routeMap": { "18": "76125" },
+  "routeAbbreviations": { "2": "76125" },
+  "stopIdAliases": "static-id",
+  "pollIntervalSeconds": 30
+}
+```
+
+Keep the export: it can list buses the rider service leaves out. Core applies the
+rules above, and also:
+
+- An exported departure always stands. A board row for the same bus at the same
+  stop, or for the same trip, is dropped.
+- An on-time row for a later run is added only at the stop where that trip starts,
+  within an hour, and only when the static block proves the bus runs it. This finds
+  the next departure when a bus ends one trip and starts the next at another stop.
+- An arrival is dropped when the block proves the bus next leaves from another stop.
+- One bus's outdated estimates are skipped. The read is partial only when every
+  row is outdated.
+
+Other on-time rows for later runs stay off the board, so a stop can list fewer
+departures than the rider page.
+
+On these tenants `extID` in `get_stops` is the static stop_id. Declare
+`stopIdAliases: "static-id"` when it differs from the vendor's own `id`. If the
+static calendar removes days on which buses still run, repeat the trip feed's
+`ignoreCalendarRemovals: true` here.
+
+A read costs one `get_stop_etas` request naming the stops it wants, one
+`get_vehicles`, and `get_stops` once an hour when `stopIdAliases` is declared. Every
+station card asks for the same stops, so they share the first two for one poll
+interval. More than 250 stops are read as the unfiltered board. Reseed the agency
+after declaring the kind, because hub departures need `route_trip_blocks`. Until
+then they show as arrivals without a destination.
 
 ## TripSpark InfoWeb planners
 
@@ -945,7 +1013,9 @@ cancelled, expressed and discharge-only rows are excluded. Delayed rows (`dly`,
 or a `DLY` countdown) and five-minute-old rows are excluded and mark the read
 partial. A repeated fall-back local time reads as the instant nearest the
 response.
-`No arrival times` and `No service scheduled` are quiet stops; any other stop
+`No arrival times` and `No service scheduled` are quiet stops. So is
+`No data found for parameter` when another stop in the same response has calls, since every
+requested stop is in the static feed; alone, it also means an unknown stop. Any other stop
 error, or a stop the response omits, marks the read partial.
 
 `tripJoin: "block-start"` joins `tablockid` and `stst` to the static `block_id`

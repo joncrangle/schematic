@@ -68,6 +68,7 @@ export function networkDocumentFeed(feed: RealtimeFeedConfig): NetworkDocumentFe
     case "tmix_anyride":
     case "passio_boards":
     case "connexionz_boards":
+    case "etaspot_boards":
       return undefined;
     default: {
       const unsupported: never = feed;

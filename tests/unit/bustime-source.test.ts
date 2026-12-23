@@ -238,6 +238,19 @@ describe("BusTime JSON", () => {
   const oneStop = { stopIds: new Set(["P"]), routeIds: new Set(["R7"]) };
 
   it.each([
+    ["beside another stop's calls", [call({})], false],
+    ["with no stop answering", [], true],
+  ])("reads a stop with no data %s", async (_name, prd, partial) => {
+    const read = jsonSource((url) =>
+      url.searchParams.get("action") === "getvehicles"
+        ? { vehicle: [] }
+        : { prd, error: [{ stpid: "0043", msg: "No data found for parameter" }] },
+    ).fetchRealtime(topology, { stopIds: new Set(["P", "Q"]), routeIds: new Set(["R7"]) });
+    const result = await Effect.runPromise(read.pipe(Effect.orElseSucceed(() => undefined)));
+    expect(result?.partial ?? true).toBe(partial);
+  });
+
+  it.each([
     ["no block fields", { tablockid: "" }],
     ["a delay flag", { dly: true }],
   ])("drops a prediction with %s and keeps the read partial", async (_name, overrides) => {

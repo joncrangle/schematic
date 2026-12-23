@@ -96,6 +96,36 @@
         "tripDirectionSource": "static",
         "predictionTimeSource": "static-with-delay",
         "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "etaspot_boards",
+        "url": "https://siouxareametro.etaspot.net/service.php",
+        "format": "json",
+        "pollIntervalSeconds": 30,
+        "timeZone": "America/Chicago",
+        "routeMap": {
+          "3": "Blue",
+          "2": "Orang",
+          "1": "Green",
+          "7": "Pink",
+          "4": "Purpl",
+          "5": "Red",
+          "6": "Yello",
+          "8": "Black",
+          "9": "Gray"
+        },
+        "routeAbbreviations": {
+          "Black": "Black",
+          "Blue": "Blue",
+          "Gray": "Gray",
+          "Green": "Green",
+          "Orang": "Orang",
+          "Pink": "Pink",
+          "Purpl": "Purpl",
+          "Red": "Red",
+          "Yello": "Yello"
+        },
+        "stopIdAliases": "static-id"
       }
     ]
   },

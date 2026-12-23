@@ -14,7 +14,7 @@ import {
 import { createMappedDeparturesSource } from "./mappedStationDepartures";
 import { createTranslocRealtimeSource } from "./transloc/translocSource";
 import { createDowntownerRealtimeSource } from "./downtowner/downtownerSource";
-import { createEtaSpotRealtimeSource } from "./etaspot/etaspotSource";
+import { createEtaSpotRealtimeSource, fetchEtaSpotBoardCalls } from "./etaspot/etaspotSource";
 import { createOpenTripPlannerRealtimeSource } from "./opentripplanner/opentripplannerSource";
 import { createFleetIntegrationsSource } from "./fleetIntegrations/fleetIntegrationsSource";
 import { createSwiftlyRealtimeSource } from "./swiftly/swiftlySource";
@@ -263,6 +263,8 @@ export function createGenericGtfsRealtimeSource(
   const boardFeeds = findFeeds(opts.feeds, "passio_boards");
   const connexionzBoards = findFeeds(opts.feeds, "connexionz_boards")[0];
 
+  const etaspotBoards = findFeeds(opts.feeds, "etaspot_boards")[0];
+
   const networkStopIds: Effect.Effect<readonly string[]> =
     opts.getNetworkStopIds?.().pipe(Effect.orElseSucceed(() => [])) ?? Effect.succeed([]);
 
@@ -281,6 +283,10 @@ export function createGenericGtfsRealtimeSource(
     const stopIds = options?.stopIds?.size
       ? options.stopIds
       : new Set(topology.routes.flatMap((route) => route.stops.map((stop) => stop.id)));
+    const routesByStop = new Map<string, Set<string>>();
+    for (const route of topology.routes)
+      for (const stop of route.stops)
+        routesByStop.set(stop.id, (routesByStop.get(stop.id) ?? new Set()).add(route.routeId));
     return Effect.tryPromise({
       try: () =>
         Promise.all(
@@ -293,6 +299,7 @@ export function createGenericGtfsRealtimeSource(
               routeIds,
               stopIds,
               requestStopIds,
+              routesByStop,
             }),
           ),
         ),
@@ -665,16 +672,19 @@ export function createGenericGtfsRealtimeSource(
           );
         }
 
+        const boardStopIds = options?.vehiclesOnly ? undefined : options?.stopIds;
         const boardCallsExit =
-          connexionzBoards && options?.stopIds?.size && !options.vehiclesOnly
+          (connexionzBoards || etaspotBoards) && boardStopIds?.size
             ? yield* Effect.exit(
-                Effect.tryPromise(() =>
-                  fetchConnexionzBoardCalls(connexionzBoards, {
-                    ...opts,
-                    ...options,
-                    listed: tripUpdates,
-                  }),
-                ),
+                Effect.tryPromise(() => {
+                  const read = { ...opts, ...options, listed: tripUpdates };
+                  return connexionzBoards
+                    ? fetchConnexionzBoardCalls(connexionzBoards, read)
+                    : fetchEtaSpotBoardCalls(etaspotBoards!, {
+                        ...read,
+                        requestStopIds: boardStopIds,
+                      });
+                }),
               )
             : undefined;
         const boardCalls = boardCallsExit?._tag === "Success" ? boardCallsExit.value : undefined;

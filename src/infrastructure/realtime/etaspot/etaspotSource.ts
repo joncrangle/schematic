@@ -3,7 +3,9 @@ import * as Schema from "effect/Schema";
 import type { RealtimeFeedConfig } from "~/agencies/types";
 import {
   blockTripKey,
+  staticTripIdOf,
   type BlockTrip,
+  type BlockTripRequest,
   type BlockTripLookup,
   type SourceAgencyScopeLookup,
 } from "~/domain/surface/boarding";
@@ -22,6 +24,7 @@ import { readVendorDocument, type VendorOptions } from "../vendorDocument";
 import { readBearing, readRows } from "../vendorRows";
 
 type Feed = Extract<RealtimeFeedConfig, { kind: "etaspot" }>;
+type BoardFeed = Extract<RealtimeFeedConfig, { kind: "etaspot_boards" }>;
 export interface EtaSpotOptions extends VendorOptions {
   readonly agencyId: string;
   readonly getScheduledStopTimes?: ScheduledStopLookup;
@@ -39,6 +42,10 @@ const MAX_ROW_LAG_MINUTES = 5;
 const MAX_JOIN_OFFSET_MS = 15 * MINUTE_MS;
 /** A longer layover than this leaves the bus's next trip unnamed. */
 const MAX_LAYOVER_MS = 60 * MINUTE_MS;
+/** An export and a board that name one bus at one stop further apart than this mean two visits. */
+const MAX_SAME_VISIT_MS = 10 * MINUTE_MS;
+/** A longer list than this costs less as the unfiltered board, and keeps the address short. */
+const MAX_REQUESTED_STOPS = 250;
 /** Stop and route identities change with a schedule import, not between polls. */
 const IDENTITY_INTERVAL_SECONDS = 3600;
 
@@ -75,13 +82,15 @@ const decodeRoute = Schema.decodeUnknownSync(Schema.Struct({ id: identity, abbr:
 
 /** Every answer is an object holding one list under the operation's name; a refusal lacks it. */
 async function readList(
-  feed: Feed,
+  feed: Feed | BoardFeed,
   options: EtaSpotOptions,
   service: string,
   interval = feed.pollIntervalSeconds ?? 30,
+  stopNumbers: readonly string[] = [],
 ) {
   const url = new URL(feed.url);
   url.searchParams.set("service", service);
+  if (stopNumbers.length > 0) url.searchParams.set("stopIDs", stopNumbers.join(","));
   let observedAt = Number.NaN;
   const body = await readVendorDocument(options, url.href, {
     interval,
@@ -97,7 +106,7 @@ async function readList(
   };
 }
 
-async function readBuses(feed: Feed, options: EtaSpotOptions) {
+async function readBuses(feed: Feed | BoardFeed, options: EtaSpotOptions) {
   return readRows((await readList(feed, options, "get_vehicles")).rows, decodeBus);
 }
 const isTracked = (bus: Bus, now: number) =>
@@ -108,13 +117,15 @@ function clockMinutes(value: string): number {
   if (!match) throw new Error("Invalid ETA SPOT time");
   return (Number(match[1]) % 12) * 60 + Number(match[2]) + (match[3] === "PM" ? 720 : 0);
 }
-/** Rows state a local clock without a date; the countdown beside it says which day is meant. */
+/**
+ * Rows state a local clock without a date; the countdown beside it says which day is meant.
+ * Undefined when the two disagree, as they do for an estimate made long before it was sent.
+ */
 function callTimes(call: Call, observedAt: number, observedMinute: number) {
   const shown = clockMinutes(call.time);
   const ahead = shown - observedMinute;
   const minutes = ahead + DAY_MINUTES * Math.round((call.minutes - ahead) / DAY_MINUTES);
-  if (Math.abs(minutes - call.minutes) > MAX_ROW_LAG_MINUTES)
-    throw new Error("Stale ETA SPOT estimate");
+  if (Math.abs(minutes - call.minutes) > MAX_ROW_LAG_MINUTES) return undefined;
   const early = clockMinutes(call.schedule) - shown;
   const predicted = Math.floor(observedAt / MINUTE_MS + minutes) * MINUTE_MS;
   return {
@@ -134,18 +145,29 @@ function isLive(call: Call, bus: Bus | undefined, now: number): boolean {
   return isCurrentRun || call.time !== call.schedule;
 }
 
+/**
+ * Whether a bus due to run a later trip is close enough to it to be worth proving. On the boards
+ * alone the trip's own stops say nothing more than the timetable, so only its start is.
+ */
+const mayStartSoon = (call: Call, bus: Bus | undefined, predicted: number, now: number) =>
+  bus !== undefined &&
+  isTracked(bus, now) &&
+  blockOf(call) !== undefined &&
+  predicted - now <= MAX_LAYOVER_MS;
+
 interface PublishedCall {
-  readonly tripId: string;
+  readonly trip: ScheduledTrip;
   readonly sequence: number;
   readonly time: number;
+  readonly isFirst: boolean;
   readonly isLast: boolean;
-  readonly startsAt: number;
 }
 const callKey = (routeId: string, stopId: string) => JSON.stringify([routeId, stopId]);
 /** The trips' calls by route and stop, with untimed ones spread evenly between timepoints. */
 function indexCalls(trips: readonly ScheduledTrip[], wanted: ReadonlySet<string>) {
   const index = new Map<string, PublishedCall[]>();
-  for (const { tripId, routeId, startsAt, calls } of trips) {
+  for (const trip of trips) {
+    const { routeId, startsAt, calls } = trip;
     const times = calls.map((call) => call.departure ?? call.arrival);
     let before = -1;
     calls.forEach((call, i) => {
@@ -157,11 +179,11 @@ function indexCalls(trips: readonly ScheduledTrip[], wanted: ReadonlySet<string>
       const share = after === before ? 0 : (i - before) / (after - before);
       const key = callKey(routeId, call.stopId);
       const published = {
-        tripId,
+        trip,
         sequence: call.sequence,
         time: startsAt + (from + (to - from) * share) * 1000,
+        isFirst: i === 0,
         isLast: i === calls.length - 1,
-        startsAt,
       };
       const known = index.get(key);
       if (known) known.push(published);
@@ -175,8 +197,16 @@ function nearestCall(calls: readonly PublishedCall[], scheduled: number) {
   const offset = (call: PublishedCall) =>
     Math.abs(call.time - scheduled) + (call.isLast ? MINUTE_MS : 0);
   let nearest: PublishedCall | undefined;
-  for (const call of calls)
-    if (offset(call) <= (nearest ? offset(nearest) : MAX_JOIN_OFFSET_MS)) nearest = call;
+  // A trip the calendar removed that day explains a row only when no running one does.
+  for (const isRemoved of [undefined, true] as const) {
+    for (const call of calls)
+      if (
+        call.trip.isRemoved === isRemoved &&
+        offset(call) <= (nearest ? offset(nearest) : MAX_JOIN_OFFSET_MS)
+      )
+        nearest = call;
+    if (nearest) break;
+  }
   return nearest;
 }
 
@@ -187,31 +217,49 @@ interface EndingRun {
   readonly end: PublishedCall;
 }
 const endingRunKey = ({ blockId, end }: EndingRun) =>
-  JSON.stringify([blockId, end.tripId, end.startsAt]);
-/** The trip each ending bus runs next, by `endingRunKey`, where the static block proves it. */
-async function findNextTrips(
+  JSON.stringify([blockId, end.trip.tripId, end.trip.startsAt]);
+/** Asks which trip the block starts at this one's first departure. */
+function startRequest(trip: ScheduledTrip, blockId: string): BlockTripRequest | undefined {
+  const departure = trip.calls[0]?.departure;
+  if (typeof departure !== "number") return undefined;
+  return {
+    routeId: trip.routeId,
+    blockId,
+    serviceDate: trip.serviceDate,
+    startSeconds: trip.baseSeconds + departure,
+    ...(trip.isRemoved ? { ignoreCalendarRemovals: true } : {}),
+  };
+}
+/**
+ * The trip each ending bus runs next, by `endingRunKey`, where the static block proves it, and
+ * whether the block proves that a bus starts a trip.
+ */
+async function readBlockTrips(
   ending: readonly EndingRun[],
+  starting: readonly BlockTripRequest[],
   trips: readonly ScheduledTrip[],
   options: EtaSpotOptions,
-): Promise<ReadonlyMap<string, ScheduledTrip>> {
+) {
   const next = new Map<string, ScheduledTrip>();
   const candidates = ending.map((run) => {
     const { blockId, end } = run;
-    const { serviceDate } =
-      trips.find(({ tripId, startsAt }) => tripId === end.tripId && startsAt === end.startsAt) ??
-      {};
     const later = trips.flatMap((trip) => {
-      const departure = trip.calls[0]?.departure;
-      if (typeof departure !== "number" || trip.serviceDate !== serviceDate) return [];
-      if (trip.startsAt + departure * 1000 < end.time) return [];
-      const startSeconds = trip.baseSeconds + departure;
-      return [{ trip, request: { routeId: trip.routeId, blockId, startSeconds, serviceDate } }];
+      const request = startRequest(trip, blockId);
+      if (!request || trip.serviceDate !== end.trip.serviceDate) return [];
+      if (trip.startsAt + (request.startSeconds - trip.baseSeconds) * 1000 < end.time) return [];
+      return [{ trip, request }];
     });
     return { run, later: later.sort((a, b) => a.request.startSeconds - b.request.startSeconds) };
   });
-  const requests = candidates.flatMap(({ later }) => later.map(({ request }) => request));
-  if (requests.length === 0) return next;
-  const blocks = await Effect.runPromise(
+  const requests = [
+    ...starting,
+    ...candidates.flatMap(({ later }) => later.map(({ request }) => request)),
+  ];
+  const starts = (trip: ScheduledTrip, request: BlockTripRequest) =>
+    blocks.get(blockTripKey(request))?.tripId === trip.tripId;
+  let blocks: ReadonlyMap<string, BlockTrip> = new Map();
+  if (requests.length === 0) return { next, starts };
+  blocks = await Effect.runPromise(
     options.getTripsByBlockStart?.(requests) ??
       Effect.succeed(new Map<string, BlockTrip>() as ReadonlyMap<string, BlockTrip>),
   ).catch((cause: unknown) => {
@@ -222,30 +270,40 @@ async function findNextTrips(
     return new Map<string, BlockTrip>();
   });
   for (const { run, later } of candidates) {
-    const found = later.find(
-      ({ trip, request }) => blocks.get(blockTripKey(request))?.tripId === trip.tripId,
-    );
+    const found = later.find(({ trip, request }) => starts(trip, request));
     if (found) next.set(endingRunKey(run), found.trip);
   }
-  return next;
+  return { next, starts };
 }
 
 /** The static stop behind each vendor stop number, for a tenant that keeps its own numbering. */
-async function readStopIds(feed: Feed, options: EtaSpotOptions) {
+async function readStopIds(feed: Feed | BoardFeed, options: EtaSpotOptions) {
   const stopIds = new Map<string, string>();
-  if (feed.stopIdAliases) {
+  const { stopIdAliases } = feed;
+  if (stopIdAliases) {
     const [{ rows }, aliases] = await Promise.all([
       readList(feed, options, "get_stops", IDENTITY_INTERVAL_SECONDS),
-      Effect.runPromise(readStopAliases({ ...options, stopIdAliases: feed.stopIdAliases })),
+      stopIdAliases === "static-id"
+        ? undefined
+        : Effect.runPromise(readStopAliases({ ...options, stopIdAliases })),
     ]);
     for (const stop of readRows(rows, decodeStop).items) {
-      const stopId = aliases.get(String(stop.extID));
+      const stopId = aliases ? aliases.get(String(stop.extID)) : String(stop.extID);
       if (stopId) stopIds.set(String(stop.id), stopId);
     }
   }
   for (const [id, stopId] of Object.entries(feed.stopIdOverrides ?? {})) stopIds.set(id, stopId);
   // A vendor number that names no static stop must not pass for one that happens to match.
-  return (id: string) => stopIds.get(id) ?? (feed.stopIdAliases ? `etaspot:${id}` : id);
+  const stopIdOf = (id: string) => stopIds.get(id) ?? (stopIdAliases ? `etaspot:${id}` : id);
+  /** The vendor's numbers for the static stops, sorted so equal sets share one request. */
+  const numbersOf = (wanted: ReadonlySet<string>) =>
+    [
+      ...new Set([
+        ...[...stopIds].flatMap(([id, stopId]) => (wanted.has(stopId) ? [id] : [])),
+        ...(stopIdAliases ? [] : [...wanted].filter((id) => stopIdOf(id) === id)),
+      ]),
+    ].sort();
+  return { stopIdOf, numbersOf };
 }
 
 /**
@@ -253,7 +311,7 @@ async function readStopIds(feed: Feed, options: EtaSpotOptions) {
  * season, so a number the manifest couldn't learn is looked up by its public abbreviation.
  */
 async function readRouteIds(
-  feed: Feed,
+  feed: Feed | BoardFeed,
   options: EtaSpotOptions,
   numbers: readonly (string | number)[],
   canRequest = true,
@@ -273,16 +331,71 @@ async function readRouteIds(
   return (id) => feed.routeMap[String(id)] ?? named.get(String(id));
 }
 
-export async function fetchEtaSpotArrivals(
+const isSameCall = (listed: ArrivalPrediction, call: PublishedCall) =>
+  staticTripIdOf(listed) === call.trip.tripId && listed.stopSequence === call.sequence;
+/** The export's coming calls, by bus and by trip. A call already made covers no later one. */
+function indexListed(calls: readonly ArrivalPrediction[], now: number) {
+  const coming = calls.filter((call) => call.predictedTime > now);
+  const trips = new Set(
+    coming.map((call) => callKey(staticTripIdOf(call) ?? call.tripId, call.stopId ?? "")),
+  );
+  return {
+    departs: (tripId: string, stopId: string) => trips.has(callKey(tripId, stopId)),
+    visitOf(vehicleId: string, stopId: string, time: number) {
+      const apart = (call: ArrivalPrediction) => Math.abs(call.predictedTime - time);
+      return coming
+        .filter((call) => call.vehicleId === vehicleId && call.stopId === stopId)
+        .filter((call) => apart(call) <= MAX_SAME_VISIT_MS)
+        .sort((a, b) => apart(a) - apart(b))[0];
+    },
+  };
+}
+
+export function fetchEtaSpotArrivals(
   feed: Feed,
   options: EtaSpotOptions & RealtimeFetchOptions,
+): Promise<{ arrivals: ArrivalPrediction[]; partial: boolean }> {
+  return readArrivals(feed, options);
+}
+
+interface BoardRead {
+  /** Every stop the request names, so cards that ask for the same ones share it. */
+  readonly requestStopIds: ReadonlySet<string>;
+  /** Every current trip-update call at the wanted stops. */
+  readonly listed: readonly ArrivalPrediction[];
+}
+
+/**
+ * Departures the rider boards add to the vendor's GTFS-Realtime export, which lists only the trip
+ * each bus is running now. A bus due at a hub is exported as an arrival that ends there, so its
+ * next departure is on the boards alone. An exported departure always stands.
+ */
+export function fetchEtaSpotBoardCalls(
+  feed: BoardFeed,
+  options: EtaSpotOptions & RealtimeFetchOptions & BoardRead,
+): Promise<{ arrivals: ArrivalPrediction[]; partial: boolean }> {
+  return readArrivals(feed, options, options);
+}
+
+async function readArrivals(
+  feed: Feed | BoardFeed,
+  options: EtaSpotOptions & RealtimeFetchOptions,
+  beside?: BoardRead,
 ): Promise<{ arrivals: ArrivalPrediction[]; partial: boolean }> {
   const budget = options.maxSubrequests ?? Infinity;
   const required = feed.stopIdAliases ? 3 : 2;
   if (budget < required) return { arrivals: [], partial: true };
-  const [board, stopIdOf, fleet] = await Promise.all([
-    readList(feed, options, "get_stop_etas"),
-    readStopIds(feed, options),
+  const stops = readStopIds(feed, options);
+  const readBoard = async () => {
+    if (!beside) return readList(feed, options, "get_stop_etas");
+    const numbers = (await stops).numbersOf(beside.requestStopIds);
+    if (numbers.length === 0) return { rows: [], observedAt: (options.now ?? Date.now)() };
+    const requested = numbers.length > MAX_REQUESTED_STOPS ? [] : numbers;
+    return readList(feed, options, "get_stop_etas", undefined, requested);
+  };
+  const [board, { stopIdOf }, fleet] = await Promise.all([
+    readBoard(),
+    stops,
     // Without the bus list, only estimates that differ from the timetable are known to be live.
     readBuses(feed, options).catch(() => ({ items: [] as Bus[], partial: true })),
   ]);
@@ -299,11 +412,23 @@ export async function fetchEtaSpotArrivals(
     const enRoute = (stop as { enRoute?: unknown } | null)?.enRoute;
     return Array.isArray(enRoute) ? (enRoute as unknown[]) : [stop];
   });
+  let hasStale = false;
   const { items, partial: hasUnreadable } = readRows(listed, (row) => {
     const call = decodeCall(row);
-    return { call, ...callTimes(call, board.observedAt, observedMinute) };
+    const times = callTimes(call, board.observedAt, observedMinute);
+    if (times) return { call, ...times };
+    // Beside the export one bus's old estimates cost nothing, but a whole board of them is stuck.
+    if (!beside) throw new Error("Stale ETA SPOT estimate");
+    hasStale = true;
+    return undefined;
   });
-  const running = items.filter(({ call }) => isLive(call, buses.get(call.equipmentID), now));
+  const running = items.flatMap((item) => {
+    const bus = buses.get(item.call.equipmentID);
+    if (isLive(item.call, bus, now)) return [{ ...item, needsProof: false }];
+    // The export carries the bus's current run, so its next start is all that is missing.
+    const isStart = beside && mayStartSoon(item.call, bus, item.predicted, now);
+    return isStart ? [{ ...item, needsProof: true }] : [];
+  });
   const routeIdOf = await readRouteIds(
     feed,
     options,
@@ -311,7 +436,7 @@ export async function fetchEtaSpotArrivals(
     budget > required,
   );
   let hasUnknownRoute = false;
-  const live = running.flatMap(({ call, predicted, scheduled }) => {
+  const live = running.flatMap(({ call, predicted, scheduled, needsProof }) => {
     const routeId = routeIdOf(call.routeID);
     if (!routeId) {
       hasUnknownRoute = true;
@@ -324,9 +449,10 @@ export async function fetchEtaSpotArrivals(
       (stops?.size && !stops.has(stopId))
     )
       return [];
-    return [{ call, predicted, scheduled, routeId, stopId }];
+    return [{ call, predicted, scheduled, needsProof, routeId, stopId }];
   });
-  const partial = fleet.partial || hasUnreadable || hasUnknownRoute;
+  const isStuck = hasStale && items.length === 0;
+  const partial = fleet.partial || hasUnreadable || hasUnknownRoute || isStuck;
   if (live.length === 0) return { arrivals: [], partial };
   const times = live.map(({ scheduled }) => scheduled);
   const hasBlocks = live.some(({ call }) => blockOf(call));
@@ -341,6 +467,7 @@ export async function fetchEtaSpotArrivals(
       ],
       Math.min(...times) - MAX_JOIN_OFFSET_MS,
       Math.max(...times) + (hasBlocks ? MAX_LAYOVER_MS : MAX_JOIN_OFFSET_MS),
+      feed.ignoreCalendarRemovals,
     ) ?? Effect.fail(new Error("Static schedule resolver unavailable")),
   ).catch((cause: unknown) => {
     // Departures stay listed without a destination rather than failing with the timetable.
@@ -354,25 +481,48 @@ export async function fetchEtaSpotArrivals(
     trips,
     new Set(live.map(({ routeId, stopId }) => callKey(routeId, stopId))),
   );
-  const matched = live.map((row) => {
-    const match = nearestCall(published.get(callKey(row.routeId, row.stopId)) ?? [], row.scheduled);
+  const exported = indexListed(beside?.listed ?? [], now);
+  const joined = live.flatMap((row) => {
+    const calls = published.get(callKey(row.routeId, row.stopId)) ?? [];
+    // The export names the trip a bus is on, which a row can only guess from its time.
+    // A start is not that trip, even while the export still shows the bus arriving here.
+    const visit = row.needsProof
+      ? undefined
+      : exported.visitOf(row.call.equipmentID, row.stopId, row.predicted);
+    const visited = visit && calls.filter((call) => isSameCall(visit, call));
+    const match = nearestCall(visited?.length ? visited : calls, row.scheduled);
+    if (visit && !(visited?.length && match?.isLast)) return [];
+    if (match && !match.isLast && exported.departs(match.trip.tripId, row.stopId)) return [];
     const blockId = blockOf(row.call);
-    return { ...row, match, run: match?.isLast && blockId ? { blockId, end: match } : undefined };
+    const start = row.needsProof && match?.isFirst && blockId && startRequest(match.trip, blockId);
+    if (row.needsProof && !start) return [];
+    return [
+      {
+        ...row,
+        match,
+        start: start || undefined,
+        run: match?.isLast && blockId ? { blockId, end: match } : undefined,
+      },
+    ];
   });
-  const nextTrips = await findNextTrips(
-    matched.flatMap(({ run }) => run ?? []),
+  const blocks = await readBlockTrips(
+    joined.flatMap(({ run }) => run ?? []),
+    joined.flatMap(({ start }) => start ?? []),
     trips,
     options,
+  );
+  const matched = joined.filter(
+    ({ match, start }) => !start || (match && blocks.starts(match.trip, start)),
   );
   // A late bus's next run can have a row of its own.
   const ownRows = new Set(
     matched.flatMap(({ match, stopId }) =>
-      match && !match.isLast ? [callKey(match.tripId, stopId)] : [],
+      match && !match.isLast ? [callKey(match.trip.tripId, stopId)] : [],
     ),
   );
   const arrivals = matched.flatMap((row): ArrivalPrediction[] => {
     const { call, predicted, scheduled, routeId, stopId, match, run } = row;
-    const next = run && nextTrips.get(endingRunKey(run));
+    const next = run && blocks.next.get(endingRunKey(run));
     const start = next?.calls[0];
     const departs = next && start?.stopId === stopId ? next : undefined;
     if (departs && start) {
@@ -380,6 +530,7 @@ export async function fetchEtaSpotArrivals(
       const leaves = Math.max(predicted, departure);
       if (
         ownRows.has(callKey(departs.tripId, stopId)) ||
+        exported.departs(departs.tripId, stopId) ||
         (options.routeIds?.size && !options.routeIds.has(departs.routeId))
       )
         return [];
@@ -401,11 +552,13 @@ export async function fetchEtaSpotArrivals(
         },
       ];
     }
+    // The bus is known to leave from another stop, whose own row says when.
+    if (beside && next && !departs) return [];
     return [
       {
         ...(match?.isLast ? { isOnwardTripUnknown: true } : {}),
         tripId: `etaspot:${call.equipmentID}:${call.routeID}:${call.scheduleNumber}`,
-        staticTripId: match?.tripId ?? null,
+        staticTripId: match?.trip.tripId ?? null,
         routeId,
         stopId,
         vehicleId: call.equipmentID,
@@ -441,7 +594,10 @@ async function fetchVehicles(
   // Both directions often share a street, where only the next stop tells them apart.
   const stopIdOf =
     !feed.stopIdAliases || (filter?.maxSubrequests ?? Infinity) >= 3
-      ? await readStopIds(feed, options).catch(() => undefined)
+      ? await readStopIds(feed, options).then(
+          (stops) => stops.stopIdOf,
+          () => undefined,
+        )
       : undefined;
   const vehicles = tracked.flatMap((bus): LiveVehiclePosition[] => {
     const routeId = routeIdOf(bus.routeID) ?? "";

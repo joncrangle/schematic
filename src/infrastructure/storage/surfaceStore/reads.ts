@@ -307,7 +307,13 @@ export function makeD1Reads(db: D1DatabaseBinding, opts?: D1ReadsOptions) {
           (row) =>
             row.route_id === request.routeId &&
             row.block_start === blockStart(request) &&
-            serviceRunsOn(JSON.parse(row.calendar) as ServiceCalendar, request.serviceDate),
+            serviceRunsOn(
+              {
+                ...(JSON.parse(row.calendar) as ServiceCalendar),
+                ...(request.ignoreCalendarRemovals ? { exceptions: {} } : {}),
+              },
+              request.serviceDate,
+            ),
         );
         if (matches.length === 1)
           trips.set(blockTripKey(request), {
