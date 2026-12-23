@@ -5042,6 +5042,23 @@
     ]
   },
   {
+    "id": "flixbus-us-hazleton-transit-churchstreet",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Hazleton (Hazleton Public Transit)",
+        "feedStopIds": [
+          "677c98d7-adf6-43ab-9e8c-2d16c670f96d"
+        ]
+      },
+      {
+        "agencyId": "hazleton-transit",
+        "stationName": "Church Street Station",
+        "stationId": "church-street-station"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-indygo-indianapolisairport",
     "endpoints": [
       {

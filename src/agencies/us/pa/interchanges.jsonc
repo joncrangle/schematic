@@ -185,6 +185,30 @@
     }
   },
   {
+    "id": "colts-hazleton-transit-lcta-mohegansuncasino",
+    "endpoints": [
+      {
+        "agencyId": "colts",
+        "stationName": "MOHEGAN SUN",
+        "feedStopIds": [
+          "2175"
+        ]
+      },
+      {
+        "agencyId": "hazleton-transit",
+        "stationName": "Mohegan Sun Casino",
+        "stationId": "mohegan-sun"
+      },
+      {
+        "agencyId": "lcta",
+        "stationName": "Mohegan Pennsylvania",
+        "feedStopIds": [
+          "1601"
+        ]
+      }
+    ]
+  },
+  {
     "id": "colts-lcta-pittston",
     "endpoints": [
       {
@@ -241,6 +265,55 @@
         "feedStopIds": [
           "4726acaa-9ffa-445e-903b-2166eb84bdaa"
         ]
+      }
+    ]
+  },
+  {
+    "id": "hazleton-transit-lcta-wilkesbarreintermodalcenter",
+    "endpoints": [
+      {
+        "agencyId": "hazleton-transit",
+        "stationName": "Wilkes-Barre Intermodal Center",
+        "stationId": "intermodal-tc"
+      },
+      {
+        "agencyId": "lcta",
+        "stationName": "Intermodal Transit Center",
+        "stationId": "intermodal",
+        "feedStopIds": [
+          "1",
+          "1602",
+          "1603",
+          "1697",
+          "1744"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "lcta": {
+        "dx": 55.65,
+        "dy": 28
+      },
+      "hazleton-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "hazleton-transit-lcta-wyomingvalleymall",
+    "endpoints": [
+      {
+        "agencyId": "hazleton-transit",
+        "stationName": "Mohegan Sun at Pocono Downs",
+        "feedStopIds": [
+          "371"
+        ]
+      },
+      {
+        "agencyId": "lcta",
+        "stationName": "Wyoming Valley Mall",
+        "stationId": "wyoming-valley-mall"
       }
     ]
   },
