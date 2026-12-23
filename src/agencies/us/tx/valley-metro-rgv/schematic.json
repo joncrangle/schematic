@@ -2170,7 +2170,7 @@
     {
       "id": "TL-50",
       "schematicId": "penitas",
-      "name": "Peñitas Walmart",
+      "name": "Pe\u00f1itas Walmart",
       "lat": 26.243891,
       "lon": -98.445376,
       "lines": ["TL-8"],
