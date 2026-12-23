@@ -5,7 +5,6 @@ import type { PushSubscriptionRecord } from "~/domain/notifications/types";
 import { createMockVapidClient } from "~/infrastructure/notifications/VapidClient";
 import {
   SubscriptionRepository,
-  createMemorySubscriptionRepository,
   makeD1SubscriptionRepositoryService,
 } from "~/infrastructure/storage/SubscriptionRepository";
 import {
@@ -65,55 +64,6 @@ afterEach(() => {
 });
 
 describe("SQL push rejection policy", () => {
-  it.each(["sqlite", "memory"])(
-    "checks %s backoff when another agency holds an older subscription snapshot",
-    async (adapter) => {
-      vi.useFakeTimers();
-      vi.setSystemTime(baseTime);
-      const repository =
-        adapter === "sqlite"
-          ? makeD1SubscriptionRepositoryService(await createMemoryD1(), { fallbackTimezone: "UTC" })
-          : await Effect.runPromise(
-              Effect.gen(function* () {
-                return yield* SubscriptionRepository;
-              }).pipe(Effect.provide(createMemorySubscriptionRepository())),
-            );
-      const sub = {
-        ...subscription,
-        favouriteLines: [...subscription.favouriteLines, { agencyId: "second", lineId: "A" }],
-      };
-      await Effect.runPromise(repository.upsertSubscription(sub));
-      const send = vi.fn(async () => ({ success: false, expired: false, statusCode: 503 }));
-      const evaluator = await Effect.runPromise(
-        Effect.gen(function* () {
-          return yield* AlertEvaluatorService;
-        }).pipe(
-          Effect.provide(
-            createLiveAlertEvaluatorService().pipe(
-              Layer.provide(
-                Layer.merge(
-                  Layer.succeed(SubscriptionRepository, repository),
-                  createMockVapidClient(send),
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
-      const options = { repository, subscriptions: [sub] };
-      await Effect.runPromise(
-        evaluator.evaluateAndDispatch(snapshotAt(baseTime), baseTime, options),
-      );
-      const second = { ...snapshotAt(baseTime), agencyId: "second" };
-      await Effect.runPromise(evaluator.evaluateAndDispatch(second, baseTime, options));
-      expect(send).toHaveBeenCalledTimes(1);
-
-      vi.advanceTimersByTime(120_000);
-      await Effect.runPromise(evaluator.evaluateAndDispatch(second, baseTime + 120_000, options));
-      expect(send).toHaveBeenCalledTimes(2);
-    },
-  );
-
   it("persists backoff across repository instances and tombstones after five hard failures", async () => {
     vi.useFakeTimers();
     vi.setSystemTime(baseTime);

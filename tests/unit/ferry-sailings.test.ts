@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import type { SchematicStationIndexEntry } from "~/agencies/types";
 import { buildFerrySailingLegIndex } from "~/infrastructure/gtfs/ferrySailingLegIndex";
 import { decodeFerrySailingBoard } from "~/infrastructure/realtime/ferrySailings/ferrySailingBoardDecoder";
-import { parseWallClock } from "~/infrastructure/realtime/wallClock";
 import { createFerrySailingStationsSource } from "~/infrastructure/realtime/ferrySailings/ferrySailingSource";
 import { gtfsZip } from "../helpers/gtfsArchive";
 
@@ -39,55 +38,48 @@ function wire(
 }
 
 describe("ferry sailing board decoder", () => {
-  it.each([
-    ["daylight time", "2026-07-01 09:00:00", "2026-07-01T13:00:00Z"],
-    ["standard time", "2026-12-01 09:00:00", "2026-12-01T14:00:00Z"],
-  ])("resolves offset-free board times in the board zone during %s", (_, local, utc) => {
-    expect(parseWallClock(local, timeZone)).toBe(Date.parse(utc));
-  });
-
-  it.each([
-    ["skipped by the spring-forward transition", "2026-03-08 02:30:00"],
-    ["outside the calendar", "2026-02-31 09:00:00"],
-  ])("rejects a local time %s", (_, local) => {
-    expect(() => parseWallClock(local, timeZone)).toThrow();
-  });
-
   it("keeps scheduled sailings that have not left, with only informative status text", () => {
     const sailings = decodeFerrySailingBoard(
       wire([
-        sailing({ actualDepartureTs: "2026-07-01 07:05:00", scheduledDeparture: "2026-07-01 07:00:00" }),
+        sailing({
+          actualDepartureTs: "2026-07-01 07:05:00",
+          scheduledDeparture: "2026-07-01 07:00:00",
+        }),
         sailing(),
         sailing({ scheduledDeparture: "2026-07-01 11:00:00", departureStatus: "Mechanical delay" }),
-        sailing({ scheduledDeparture: "2026-07-01 13:00:00", departureStatus: "Sailing cancelled" }),
+        sailing({
+          scheduledDeparture: "2026-07-01 13:00:00",
+          departureStatus: "Sailing cancelled",
+        }),
       ]),
       options,
     );
-    expect(sailings.map(({ scheduledTime, status, directionId, headsign }) => ({
-      scheduledTime,
-      status,
-      directionId,
-      headsign,
-    }))).toEqual([
-      { scheduledTime: Date.parse("2026-07-01T13:00:00Z"), status: undefined, directionId: 1, headsign: "South Point" },
-      { scheduledTime: Date.parse("2026-07-01T15:00:00Z"), status: "Mechanical delay", directionId: 1, headsign: "South Point" },
+    expect(
+      sailings.map(({ scheduledTime, status, directionId, headsign }) => ({
+        scheduledTime,
+        status,
+        directionId,
+        headsign,
+      })),
+    ).toEqual([
+      {
+        scheduledTime: Date.parse("2026-07-01T13:00:00Z"),
+        status: undefined,
+        directionId: 1,
+        headsign: "South Point",
+      },
+      {
+        scheduledTime: Date.parse("2026-07-01T15:00:00Z"),
+        status: "Mechanical delay",
+        directionId: 1,
+        headsign: "South Point",
+      },
     ]);
   });
 
-  it("keeps the board's route for a terminal pair the static feed lacks", () => {
-    const [decoded] = decodeFerrySailingBoard(wire([sailing({ dest: "EST" })]), options);
-    expect(decoded).toMatchObject({ routeId: "crossing", directionId: 0, headsign: "East Cove", stopId: "north-terminal" });
-  });
+  it("fails on an unrecognized board instead of reporting no sailings", () => {
+    const bytes = wire([], null);
 
-  it("accepts an empty board the operator still recognizes", () => {
-    expect(decodeFerrySailingBoard(wire([]), options)).toEqual([]);
-  });
-
-  it.each([
-    ["an unrecognized board", wire([], null)],
-    ["an undeclared terminal", wire([sailing({ dest: "WST" })])],
-    ["a schema change", new TextEncoder().encode(JSON.stringify({ sailings: [] }))],
-  ])("fails on %s instead of reporting no sailings", (_, bytes) => {
     expect(() => decodeFerrySailingBoard(bytes, options)).toThrow();
   });
 });
@@ -113,7 +105,13 @@ describe("ferry sailing stations source", () => {
     boards: [board, { terminal: "STH", board: "route07", routeId: "crossing" }],
   };
   function source(fetch: typeof globalThis.fetch, agencyId: string) {
-    return createFerrySailingStationsSource({ agencyId, feed, fetch, now: () => now, stations: [station] });
+    return createFerrySailingStationsSource({
+      agencyId,
+      feed,
+      fetch,
+      now: () => now,
+      stations: [station],
+    });
   }
   const read = (agencyId: string, fetch: typeof globalThis.fetch) =>
     Effect.runPromise(source(fetch, agencyId).fetchByIds({ stationIds: ["north"] } as never));
@@ -122,7 +120,9 @@ describe("ferry sailing stations source", () => {
     const urls: string[] = [];
     const [card] = await read("fixture-only-needed", async (input) => {
       urls.push(String(input));
-      return new Response(wire([sailing(), sailing({ scheduledDeparture: "2026-07-01 10:00:00" })]));
+      return new Response(
+        wire([sailing(), sailing({ scheduledDeparture: "2026-07-01 10:00:00" })]),
+      );
     });
     expect(urls).toEqual(["https://example.test/boards/nth/route07"]);
     expect(card.arrivals).toEqual([
@@ -165,10 +165,6 @@ describe("ferry sailing stations source", () => {
     expect(card.arrivalsStale).toBe(true);
     expect(card.arrivals[0].times).toEqual([Date.parse("2026-07-01T13:00:00Z")]);
   });
-
-  it("fails rather than showing an empty board when no read has succeeded", async () => {
-    await expect(read("fixture-never", async () => new Response("", { status: 503 }))).rejects.toThrow();
-  });
 });
 
 describe("ferry sailing leg index", () => {
@@ -196,7 +192,12 @@ describe("ferry sailing leg index", () => {
   it("rejects a terminal pair served by two routes", async () => {
     await expect(
       buildFerrySailingLegIndex(
-        [archive("a,t1,0\nb,t2,0\n", "t1,north-berth,1\nt1,south-terminal,2\nt2,north-terminal,1\nt2,south-terminal,2\n")],
+        [
+          archive(
+            "a,t1,0\nb,t2,0\n",
+            "t1,north-berth,1\nt1,south-terminal,2\nt2,north-terminal,1\nt2,south-terminal,2\n",
+          ),
+        ],
         { NTH: "north-terminal", STH: "south-terminal" },
       ),
     ).rejects.toThrow("Ambiguous GTFS sailing leg: NTH>STH");

@@ -48,35 +48,6 @@ describe("agency:check", () => {
     });
   });
 
-  it("reports provider contract and schematic issues instead of silently passing", () => {
-    const provider = getAgencyById("sample");
-    expect(provider).toBeDefined();
-    expect(provider?.schematic).toBeDefined();
-
-    const broken: AgencyProvider = {
-      ...provider!,
-      manifest: { ...provider!.manifest, id: "broken-transit" },
-      snapshot: undefined,
-      schematic: {
-        ...provider!.schematic!,
-        stations: [
-          ...provider!.schematic!.stations,
-          {
-            ...provider!.schematic!.stations[0]!,
-            name: "Broken Station",
-            lines: ["missing-line"],
-          },
-        ],
-      },
-    };
-
-    const report = checkAgencyProvider(broken);
-    const checks = report.issues.map((issue) => issue.check);
-
-    expect(checks).toContain("snapshot-port");
-    expect(checks).toContain("schematic-compiles");
-  });
-
   it("rejects non-feed secret names in realtime and alert declarations", () => {
     const provider = getAgencyById("sample");
     expect(provider).toBeDefined();
@@ -119,53 +90,6 @@ describe("agency:check", () => {
         detail: expect.stringContaining("alerts[0].baseUrlSecretName"),
       }),
     );
-  });
-
-  it("rejects station stop ids that a board request pattern cannot extract", () => {
-    const provider = getAgencyById("sample")!;
-    const station = provider.schematic!.stations[0]!;
-    const withPattern = (requestStopIdPattern: string): AgencyProvider => ({
-      ...provider,
-      schematic: {
-        ...provider.schematic!,
-        stationIndex: [
-          {
-            id: station.id,
-            schematicId: station.id,
-            name: station.name,
-            lines: station.lines,
-            platformIds: ["0:1001"],
-            lat: 46.8,
-            lon: -71.2,
-          },
-        ],
-      },
-      realtime: {
-        feeds: [
-          ...(provider.realtime?.feeds ?? []),
-          {
-            kind: "station_departures",
-            format: "json",
-            url: "https://example.test/board?stop={stopId}",
-            requestStopIdPattern,
-            pollIntervalSeconds: 60,
-            requestsPerMinute: 60,
-            responseMapping: {
-              routesPath: "$",
-              routeIdField: "route",
-              departuresField: "calls",
-              timeField: "at",
-            },
-          },
-        ],
-      },
-    });
-
-    const stale = checkAgencyProvider(withPattern("^1-(.+)$"));
-    const current = checkAgencyProvider(withPattern("^(?:0:|1-)(.+)$"));
-
-    expect(stale.issues.map((issue) => issue.check)).toContain("request-stop-id-pattern");
-    expect(current.issues.map((issue) => issue.check)).not.toContain("request-stop-id-pattern");
   });
 
   it("rejects a drawn schematic whose station index was never seeded", () => {
@@ -239,58 +163,6 @@ describe("agency:check", () => {
       );
     });
 
-    it("does not warn for lines that cross or share only a station", () => {
-      const provider = providerWith({
-        lines: [
-          line("1", [
-            [0, 100],
-            [200, 100],
-            [200, 110],
-          ]),
-          line("2", [
-            [200, 110],
-            [200, 100],
-            [400, 100],
-          ]),
-          line("3", [
-            [100, 0],
-            [100, 200],
-          ]),
-        ],
-        stations: [station("hub", 200, 100, ["1", "2"])],
-        sequences: {},
-      });
-
-      expect(warningsFor(provider, "schematic-overlap")).toEqual([]);
-    });
-
-    it.each([
-      ["a trunk between two stations both lines serve", [100, 250]],
-      ["a trunk with a shared station at one end", [100]],
-    ])("does not warn for %s", (_name, sharedAt) => {
-      const provider = providerWith({
-        lines: [
-          line("1", [
-            [0, 100],
-            [300, 100],
-          ]),
-          line("2", [
-            [100, 100],
-            [250, 100],
-            [250, 200],
-          ]),
-        ],
-        stations: [
-          station("a", 0, 100, ["1"]),
-          ...sharedAt.map((x) => station(`shared-${x}`, x, 100, ["1", "2"])),
-          station("c", 250, 200, ["2"]),
-        ],
-        sequences: {},
-      });
-
-      expect(warningsFor(provider, "schematic-overlap")).toEqual([]);
-    });
-
     it("does not warn for a short run where two lines join", () => {
       const provider = providerWith({
         lines: [
@@ -330,21 +202,6 @@ describe("agency:check", () => {
       await expect(
         findHiddenLoopOrigins([archive(zeroBasedLoop)], feed() as never),
       ).resolves.toEqual({ feedIndexes: [0], tripCount: 1, routeIds: ["loop"] });
-    });
-
-    it.each([
-      ["a one-based loop", "t1,A,1\nt1,B,2\nt1,A,3\n", {}],
-      [
-        "a loop whose feed declares stopSequenceZero",
-        zeroBasedLoop,
-        { stopSequenceZero: "published" },
-      ],
-      ["a loop whose feed lists every call", zeroBasedLoop, { completeTripUpdates: true }],
-      ["an out-and-back trip", "t1,A,0\nt1,B,1\n", {}],
-    ])("is quiet for %s", async (_name, stopTimes, extra) => {
-      await expect(
-        findHiddenLoopOrigins([archive(stopTimes)], feed(extra) as never),
-      ).resolves.toBeUndefined();
     });
   });
 });

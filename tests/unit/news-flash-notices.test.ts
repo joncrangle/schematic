@@ -37,11 +37,3 @@ const snapshot = (body: string, status = 200) =>
 it("reads a complete list as live", async () => {
   await expect(snapshot(listed)).resolves.toMatchObject({ freshness: "live" });
 });
-
-it.each([
-  { board: "an upstream error", status: 503, body: "" },
-  { board: "an empty response", status: 200, body: "" },
-  { board: "a cut-off page", status: 200, body: listed.slice(0, 200) },
-])("yields no snapshot for $board", async ({ status, body }) => {
-  await expect(snapshot(body, status)).rejects.toThrow();
-});

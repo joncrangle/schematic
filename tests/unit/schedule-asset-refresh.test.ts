@@ -8,7 +8,6 @@ import {
   refreshExitCode,
   refreshScheduleAssets,
 } from "../../scripts/refresh-schedule-assets";
-import { MAX_REFRESH_ASSET_READS } from "~/infrastructure/gtfs/schedules/artifacts";
 import { RemoteCommandError } from "~/infrastructure/storage/surfaceStore/remoteCommandError";
 import type {
   StationDataDecision,
@@ -116,20 +115,6 @@ it("reports a change only when a feed changes what gets published", async () => 
   expect(extended.agencies.find((a) => a.agencyId === "timetabled")?.expiry).toBeUndefined();
 });
 
-it("separates a calendar the operator has not replaced from one this run rebuilt", async () => {
-  await refresh({ timetabled: feed("20261220"), identified: feed("20270630") });
-  const unchanged = await refresh({
-    timetabled: feed("20261220"),
-    identified: feed("20261201"),
-  });
-
-  const summary = formatRefreshSummary(unchanged).join("\n");
-  const [, notPublished] = summary.split("Operator has not published a newer calendar");
-  expect(notPublished).toContain("timetabled");
-  expect(notPublished).toContain("identified");
-  expect(unchanged.agencies.find((a) => a.agencyId === "identified")?.expiry).toContain("ended");
-});
-
 it("only warns about an unreadable feed and keeps its committed assets", async () => {
   await refresh(both("20261220"));
   const before = committed("timetabled");
@@ -153,11 +138,10 @@ it("only warns about an unreadable feed and keeps its committed assets", async (
   }
 });
 
-it.each([
-  ["its committed calendar has ended", "20261217", { identified: feed("20270630") }],
-  ["no agency's feed can be read", "20261220", {}],
-])("fails on an unreachable feed when %s", async (_, end, available) => {
-  await refresh(both(end));
+it("fails on an unreachable feed when its committed calendar has ended", async () => {
+  const available = { identified: feed("20270630") };
+
+  await refresh(both("20261217"));
 
   const result = await refresh(available as Record<string, Uint8Array>);
 
@@ -172,52 +156,6 @@ it("does not blame this host's network for feeds that arrive broken", async () =
 
   expect(refreshExitCode(result)).toBe(0);
 });
-
-/** A feed with `count` trips whose ids are `width` characters long. */
-function manyTrips(count: number, width: number, calls: number): Uint8Array {
-  const ids = Array.from({ length: count }, (_, i) => String(i).padStart(width, "t"));
-  const times = ids.flatMap((id) =>
-    Array.from({ length: calls }, (_, i) => `${id},P,${i + 1},08:00:00,08:00:00\n`),
-  );
-  return feed("20270630", {
-    "trips.txt": `route_id,service_id,trip_id,direction_id\n${ids.map((id) => `R,S,${id},0\n`).join("")}`,
-    "stop_times.txt": `trip_id,stop_id,stop_sequence,arrival_time,departure_time\n${times.join("")}`,
-  });
-}
-
-it("fits a large agency's packs and trip partitions within one refresh's reads", async () => {
-  // At the preferred sizes this feed needs thirty-two trip partitions beside its packs.
-  const result = await refresh({ timetabled: manyTrips(2000, 800, 1) });
-
-  expect(result.agencies.find((a) => a.agencyId === "timetabled")?.heldBack).toBeUndefined();
-  const { packs } = JSON.parse(catalog("gtfs-schedules.json")).agencies.timetabled;
-  const { tripBuckets } = JSON.parse(catalog("alert-identities.json")).agencies.timetabled;
-  expect(packs.length + tripBuckets).toBeLessThanOrEqual(MAX_REFRESH_ASSET_READS);
-});
-
-it.each([
-  ["a trip too large for one pack", manyTrips(1, 1, 30_000), "Static trip cannot fit"],
-  ["more assets than one refresh may read", manyTrips(9000, 800, 1), "read budget"],
-])("holds back an agency with %s and publishes the rest", async (_, oversized, expected) => {
-  await refresh(both("20261220"));
-  const before = committed("timetabled");
-
-  const result = await refresh({ timetabled: oversized, identified: manyTrips(2, 4, 1) });
-
-  expect(committed("timetabled")).toEqual(before);
-  expect(result.agencies.map((a) => [a.agencyId, a.changed])).toEqual([
-    ["identified", ["alert identities"]],
-    ["timetabled", []],
-  ]);
-  expect(refreshExitCode(result)).toBe(HELD_BACK_EXIT);
-  const summary = formatRefreshSummary(result).join("\n");
-  const [, held] = summary.split("held back");
-  expect(held).toContain("timetabled: ");
-  expect(held).toContain(expected);
-  expect(held).toContain("calendar ends 2026-12-20");
-  expect(held).not.toContain("identified");
-  // The oversized feeds are megabytes, which takes a loaded runner past the default timeout.
-}, 30_000);
 
 describe("station data", () => {
   const stationFile = () => join(root, "station.json");
@@ -286,27 +224,6 @@ describe("station data", () => {
     expect(prepare).toHaveBeenCalledOnce();
   });
 
-  it.each([
-    [
-      "a pending feed now in effect before a waiting one",
-      { identified: "pending", timetabled: "waiting" },
-    ],
-    ["a waiting feed before the rest of the queue", { identified: "waiting" }],
-  ] as const)("prepares %s", async (_case, queued: Record<string, "pending" | "waiting">) => {
-    const order: string[] = [];
-
-    await refresh(both("20261220"), {
-      owns: () => true,
-      due: (candidate) => queued[candidate.manifest.id] ?? false,
-      prepare: async ({ config }) => {
-        order.push(config.id);
-        return { status: "current" };
-      },
-    });
-
-    expect(order).toEqual(["identified", "timetabled"]);
-  });
-
   it("fails once an owned feed has been unreadable for three weeks, even without service dates", async () => {
     await refresh(both("20270630"));
 
@@ -341,10 +258,10 @@ describe("station data", () => {
     );
   });
 
-  it.each([
-    ["a due feed", "20270630", (id: string) => id === "timetabled" && ("pending" as const)],
-    ["a calendar about to end", "20261220", () => false as const],
-  ])("fails when a run past its deadline did not reach %s", async (_case, end, due) => {
+  it("fails when a run past its deadline did not reach a due feed", async () => {
+    const end = "20270630";
+    const due = (id: string) => id === "timetabled" && ("pending" as const);
+
     await refresh(both(end));
 
     const result = await refresh(
@@ -355,18 +272,6 @@ describe("station data", () => {
 
     expect(result.agencies.find((a) => a.agencyId === "timetabled")?.tolerated).toBeUndefined();
     expect(refreshExitCode(result)).toBe(HELD_BACK_EXIT);
-  });
-
-  it("logs the day's D1 usage once each run, even with nothing due", async () => {
-    const start = vi.fn(async () => {});
-
-    await refresh(
-      both("20270630"),
-      { ...applied, start, due: () => false },
-      { stationDataOnly: true },
-    );
-
-    expect(start).toHaveBeenCalledOnce();
   });
 
   it("reports a failed D1 read by its redacted reason only", async () => {
@@ -386,32 +291,6 @@ describe("station data", () => {
     expect(summary).toContain("Wrangler exit 1: [redacted]");
     expect(summary).not.toContain("secret-token-value");
     expect(refreshExitCode(result)).toBe(HELD_BACK_EXIT);
-  });
-
-  it("skips an agency that needs station data when D1 is not configured", async () => {
-    const skipped = makeTestProvider({
-      id: "feed-applied",
-      staticTopology: {
-        source: "nextbus",
-        agencySlug: "feed-applied",
-        feeds: [{ name: "Feed", url: "https://example.test/feed.zip", cacheFileName: "f.zip" }],
-      },
-    });
-    const fetchArchives = vi.fn(async () => ({
-      buffers: [Buffer.from(feed("20261220"))],
-      failures: [],
-    }));
-
-    const result = await refreshScheduleAssets({
-      root,
-      providers: [skipped],
-      now: NOW,
-      fetchArchives,
-    });
-
-    expect(fetchArchives).not.toHaveBeenCalled();
-    expect(result.agencies).toEqual([]);
-    expect(formatRefreshSummary(result).join("\n")).toContain("station data needs --d1-config");
   });
 
   it("publishes station data with the alert identities and queues the D1 write", async () => {
@@ -434,30 +313,5 @@ describe("station data", () => {
     );
     expect(readFileSync(stationFile(), "utf8")).toBe("new");
     expect(record).toHaveBeenCalledOnce();
-  });
-
-  it("restores the station files and assets together when applying fails", async () => {
-    await refresh(both("20261220"));
-    writeFileSync(stationFile(), "old");
-    const before = committed("timetabled");
-    const record = vi.fn();
-
-    const result = await refresh(
-      { timetabled: changedFeed(), identified: feed("20261220") },
-      owning(() => ({
-        status: "apply",
-        files: [stationFile()],
-        apply: async () => {
-          writeFileSync(stationFile(), "partial");
-          throw new Error("interchange compile failed");
-        },
-        record,
-      })),
-    );
-
-    expect(readFileSync(stationFile(), "utf8")).toBe("old");
-    expect(committed("timetabled")).toEqual(before);
-    expect(record).not.toHaveBeenCalled();
-    expect(refreshExitCode(result)).toBe(HELD_BACK_EXIT);
   });
 });

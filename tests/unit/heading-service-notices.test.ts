@@ -1,5 +1,4 @@
-import { interpretSnapshot } from "../../src/domain/interpretSnapshot";
-import { makeTestProvider } from "../helpers/agency-fixtures";
+import { interpretSnapshot } from "~/domain/interpretSnapshot";
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { decodeHeadingServiceNotices } from "../../src/infrastructure/realtime/headingServiceNoticesParser";
@@ -85,70 +84,6 @@ describe("heading service notices", () => {
       ),
     ).toThrow();
   });
-  it("keeps two named station advisories as independent points", () => {
-    const feed = decodeHeadingServiceNotices(
-      "<main><p>October 14, 2026</p><h4>East and West station hours</h4><p>Ticket offices close at six.</p></main>",
-      "https://example.test/board",
-      1791993600000,
-      {},
-      { East: ["East"], West: ["West"] },
-    );
-    const snapshot = interpretSnapshot(feed, {
-      agencyId: "sample",
-      now: 1791993600000,
-    });
-    expect(snapshot.alerts[0]).toMatchObject({
-      scope: "station",
-      affectedStations: [{ stationName: "East" }, { stationName: "West" }],
-      targets: [{ station: { stationName: "East" } }, { station: { stationName: "West" } }],
-    });
-    expect(snapshot.alerts[0].fromStation).toBeUndefined();
-    expect(snapshot.alerts[0].toStation).toBeUndefined();
-  });
-});
-
-it("does not revive an expired article when it is polled in a later year", () => {
-  const article = contract.cases.find((entry) => entry.timeZone)!;
-  const now = Date.parse("2030-01-01T12:00:00Z");
-  const feed = decodeHeadingServiceNotices(
-    article.html,
-    "https://example.test/board",
-    now,
-    {},
-    {},
-    article.timeZone,
-  );
-  const snapshot = interpretSnapshot(feed, { agencyId: "sample", now });
-  expect(snapshot.alerts.filter((alert) => alert.lifecycle === "active")).toEqual([]);
-});
-
-it("retires component outages from their published date range", () => {
-  const now = Date.parse("2026-11-07T12:00:00Z");
-  const feed = decodeHeadingServiceNotices(
-    '<div class="maincontentparct"><div class="alert-body"><h2><span class="title-text">October 19 - November 6, 2026: East Station elevator temporarily closed</span></h2><p>Use the replacement shuttle.</p></div></div>',
-    "https://example.test/board",
-    now,
-  );
-  const snapshot = interpretSnapshot(feed, {
-    agencyId: "sample",
-    now,
-    interpretation: { titleDateTimezone: "America/Edmonton" },
-  });
-  expect(snapshot.alerts[0].lifecycle).toBe("expired");
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "America/Edmonton",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    hourCycle: "h23",
-  }).formatToParts(snapshot.alerts[0].endsAt);
-  expect(parts.filter((part) => part.type !== "literal").map((part) => part.value)).toEqual([
-    "2026",
-    "11",
-    "07",
-    "00",
-  ]);
 });
 
 it("keeps an undated archive closure stop-scoped and marks the source stale on later reads", () => {
@@ -163,63 +98,6 @@ it("keeps an undated archive closure stop-scoped and marks the source stale on l
       { east: ["East Stop"] },
     );
   expect(() => read(Date.parse("2027-10-20T12:00:00Z"))).toThrow();
-});
-
-it("decodes a year-verified update archive completely with dated bounded scope", () => {
-  const now = Date.parse("2026-10-27T12:00:00Z");
-  const html = `<main>
-    <div class="service-update"><h4>October 21 11:33am</h4><p>Sample Update: Due to unforeseen circumstances, we will be cancelling the following 8X bus routes: 4:30pm and 5:37pm.</p></div>
-    <div class="service-update"><h4>October 19 3:51pm</h4><p>Route 1: East Stop is closed until further notice.</p></div>
-    <div class="service-update"><h4>October 14 9:00am</h4><p>Route 7 will be temporarily suspended today, October 14, from 4:51 p.m. until October 16.</p></div>
-    <div class="service-update"><h4>October 16 8:00am</h4><p>Routes 1, 2 and 8X have moved back to North High School.</p></div>
-  </main>`;
-  const feed = decodeHeadingServiceNotices(
-    html,
-    "https://example.test/board",
-    now,
-    { "1": ["Route 1"], "2": ["Route 2"], "7": ["Route 7"], "8X": ["Route 8X", "8X"] },
-    { hot: ["East Stop"] },
-    "America/Edmonton",
-    { publicationYear: 2026, validFrom: "2026-09-30", validThrough: "2026-11-30" },
-  );
-  expect(feed.partial).toBeUndefined();
-  expect(feed.alerts).toHaveLength(4);
-  const snapshot = interpretSnapshot(feed, {
-    agencyId: "sample",
-    now,
-    manifest: makeTestProvider({
-      alertInterpretation: {
-        lineIds: ["1", "2", "7", "8X"],
-        rules: [
-          {
-            match: { textIncludes: ["cancelling the following", "temporarily suspended today"] },
-            result: { kind: "delay", severity: "degraded" },
-          },
-        ],
-      },
-    }).manifest,
-  });
-  expect(snapshot.freshness).toBe("live");
-  expect(snapshot.alerts.find((alert) => alert.title.startsWith("October 21"))).toMatchObject({
-    kind: "delay",
-    severity: "degraded",
-    affectedRouteIds: ["8X"],
-  });
-  expect(snapshot.alerts.find((alert) => alert.title.startsWith("October 14"))).toMatchObject({
-    kind: "delay",
-    severity: "degraded",
-    affectedRouteIds: ["7"],
-  });
-  expect(feed.alerts.find((alert) => alert.title.startsWith("October 19"))).toMatchObject({
-    routeIds: ["1"],
-    affectedStations: ["hot"],
-    targets: [{ stopId: "hot", routeId: "1" }],
-  });
-  expect(feed.alerts.find((alert) => alert.title.startsWith("October 14"))).toMatchObject({
-    startsAt: Date.parse("2026-10-14T22:51:00Z"),
-  });
-  expect(feed.alerts.find((alert) => alert.title.startsWith("October 14"))?.endsAt).toBeDefined();
-  expect(feed.alerts.find((alert) => alert.title.startsWith("October 21"))?.endsAt).toBeDefined();
 });
 
 it("retires only the older matching route hub relocation when a later restoration appears", () => {

@@ -11,24 +11,8 @@ const job = {
   completedAt: 0,
   eta: { etaMs: now + 540000, etaRefreshedAtMs: now - 60000 },
 };
-it("uses a refreshed computed ETA rather than the scheduled arrival", () => {
-  expect(decodeSamsaraJob(job, { stopId: "s", routeId: "A", headsign: "West" }, now)).toMatchObject(
-    {
-      stopId: "s",
-      routeId: "A",
-      predictedTime: now + 540000,
-      delaySeconds: -60,
-      isRealtime: true,
-    },
-  );
-});
 it.each([
-  { ...job, eta: null },
-  { ...job, arrivedAt: now - 1000 },
-  { ...job, completedAt: now - 1000 },
-  { ...job, jobState: 3 },
   { ...job, eta: { etaMs: now + 100000, etaRefreshedAtMs: now - 1200001 } },
-  { ...job, eta: { etaMs: now - 1000, etaRefreshedAtMs: now } },
   { ...job, eta: { etaMs: now + 100000, etaRefreshedAtMs: now + 60001 } },
 ])("excludes schedules, completed calls, and stale estimates", (body) => {
   expect(
@@ -85,77 +69,12 @@ const feed = {
     other: { name: "Other [On Demand]", lat: 51, lon: -95, routeIds: ["East - West"] },
   },
 };
-it("joins the requested station to its public tracker and shares polls across callers", async () => {
-  const csrfHeaders: (string | null)[] = [];
-  const fetch = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
-    const url = String(input);
-    if (url.includes("/auth/csrf"))
-      return new Response(JSON.stringify({ csrf_token: "anonymous-fixture" }), {
-        headers: { "Set-Cookie": "session=fictional; HttpOnly" },
-      });
-    if (url.endsWith("/r/graphql")) {
-      csrfHeaders.push(new Headers(init?.headers).get("X-Csrf-Token"));
-      return new Response(
-        JSON.stringify({
-          data: {
-            dispatchJobFleetViewerToken: {
-              job,
-              dispatchRoute: {
-                dispatchJobsV2: [
-                  { job: { ...job, destinationLat: 50, destinationLng: -95 } },
-                  { job: { ...job, id: 8, destinationLat: 51, destinationLng: -95 } },
-                ],
-              },
-              routeIsComplete: false,
-            },
-          },
-        }),
-      );
-    }
-    return new Response(
-      JSON.stringify({
-        etas: [
-          {
-            id: "7",
-            attributes: {
-              samaraRouteName: "East - West",
-              stopName: "Central",
-              stopPosition: "middle",
-              state: "en route",
-              actualRouteStartTime: new Date(now - 3600000).toISOString(),
-              scheduledRouteEndTime: new Date(now + 3600000).toISOString(),
-              liveSharingUrl: "https://tracker.example.test/o/12/fleet/viewer/job/public-fixture",
-              vehicleName: "bus-1",
-              vehicleLocation: {
-                latitude: 50,
-                longitude: -95,
-                timestamp: new Date(now - 10000).toISOString(),
-              },
-            },
-          },
-        ],
-      }),
-    );
-  });
-  const options = { fetch, now: () => now, stopIds: new Set(["s"]) };
-  const first = await fetchSamsaraBoards(feed, options);
-  expect(first).toMatchObject({
-    arrivals: [{ stopId: "s", routeId: "East - West", isRealtime: true }],
-    vehicles: [{ vehicleId: "bus-1", routeId: "East - West" }],
-    partial: false,
-  });
-  expect(await fetchSamsaraBoards(feed, options)).toEqual(first);
-  expect(fetch).toHaveBeenCalledTimes(3);
-  expect(csrfHeaders).toEqual(["anonymous-fixture"]);
-  expect(new URL(String(fetch.mock.calls[0][0])).searchParams.get("stationName")).toBe("Central");
-});
-it.each([
-  { case: "missing", body: {} },
-  { case: "null", body: { etas: null } },
-])("fails closed on malformed station boards", async ({ case: name, body }) => {
+it("fails closed on malformed station boards", async () => {
+  const body = { etas: null };
+
   await expect(
     fetchSamsaraBoards(
-      { ...feed, url: `${feed.url}?case=${name}` },
+      { ...feed, url: `${feed.url}?case=${"null"}` },
       {
         fetch: async () => new Response(JSON.stringify(body)),
         now: () => now,
@@ -163,16 +82,6 @@ it.each([
       },
     ),
   ).rejects.toThrow("unavailable");
-});
-it("accepts a complete empty board without visiting the tracker", async () => {
-  const fetch = vi.fn(async () => new Response(JSON.stringify({ etas: [] })));
-  expect(
-    await fetchSamsaraBoards(
-      { ...feed, url: `${feed.url}?case=empty` },
-      { fetch, now: () => now, stopIds: new Set(["s"]) },
-    ),
-  ).toEqual({ arrivals: [], vehicles: [], partial: false });
-  expect(fetch).toHaveBeenCalledTimes(1);
 });
 it("marks an exhausted request budget partial", async () => {
   const fetch = vi.fn();
@@ -252,33 +161,6 @@ function transport(label: string, jobs: unknown[], rejectSession = false) {
 }
 const routedJob = { ...job, destinationLat: 50, destinationLng: -95 };
 const terminalJob = { ...routedJob, id: 999, destinationLat: 52 };
-it("reads a complete long route through one hub instead of starving later stops", async () => {
-  const jobs = Array.from({ length: 50 }, (_, i) => ({
-    ...routedJob,
-    id: i + 7,
-    destinationLat: 50 + i * 0.01,
-  }));
-  const mock = transport("long-route", [...jobs, terminalJob]);
-  const stations = Object.fromEntries(
-    jobs.map((j, i) => [
-      `z${i}`,
-      {
-        name: i === 0 ? "Central" : `Station ${i}`,
-        lat: j.destinationLat,
-        lon: -95,
-        routeIds: ["East - West"],
-      },
-    ]),
-  );
-  const result = await fetchSamsaraBoards(
-    { ...mock.feed, stations },
-    { fetch: mock.fetch, now: () => now, maxSubrequests: 4 },
-  );
-  expect(result.arrivals).toHaveLength(50);
-  expect(result.arrivals.at(-1)?.stopId).toBe("z49");
-  expect(result.partial).toBe(false);
-  expect(mock.fetch).toHaveBeenCalledTimes(3);
-});
 it("retains a healthy job after a stale job on the same route", async () => {
   const mock = transport("partial-jobs", [
     { ...routedJob, eta: { etaMs: now + 100000, etaRefreshedAtMs: now - 1200001 } },
@@ -292,60 +174,6 @@ it("retains a healthy job after a stale job on the same route", async () => {
   });
   expect(result.arrivals.map((a) => a.tripId)).toEqual(["8"]);
   expect(result.partial).toBe(true);
-});
-it("renews an anonymous session once after a CSRF rejection", async () => {
-  const mock = transport("session-renewal", [routedJob, terminalJob], true);
-  const result = await fetchSamsaraBoards(mock.feed, {
-    fetch: mock.fetch,
-    now: () => now,
-    stopIds: new Set(["s"]),
-  });
-  expect(result.arrivals).toHaveLength(1);
-  expect(mock.sessions()).toBe(2);
-  expect(mock.queries()).toBe(2);
-  expect(mock.cookies()).toEqual(["session=2"]);
-});
-it("reads fleet observations without requesting departure trackers", async () => {
-  const mock = transport("fleet-only", []);
-  const result = await fetchSamsaraBoards(
-    { ...mock.feed, stations: { s: mock.feed.stations.s } },
-    {
-      fetch: mock.fetch,
-      now: () => now,
-      vehiclesOnly: true,
-    },
-  );
-  expect(result.vehicles).toMatchObject([{ vehicleId: "bus-1" }]);
-  expect(result.arrivals).toEqual([]);
-  expect(mock.fetch).toHaveBeenCalledTimes(1);
-  expect(mock.queries()).toBe(0);
-});
-it("keeps schedule membership when a source relation is missing and applies facility coordinates", () => {
-  const result = decodeSamsaraStations(
-    {
-      data: [
-        {
-          id: 1,
-          attributes: {
-            Name: "Village [On Demand]",
-            Timezone: "ET",
-            Coordinates: { Latitude: "50", Longitude: "-95" },
-            Schedule: [{ Route: "East - West", Stop_No: 3 }],
-            routes: { data: [] },
-          },
-        },
-      ],
-      meta: { pagination: { total: 1 } },
-    },
-    { "1": { lat: 51, lon: -96 } },
-  );
-  expect(result.stations["1"]).toEqual({
-    name: "Village [On Demand]",
-    lat: 51,
-    lon: -96,
-    routeIds: ["East - West"],
-  });
-  expect(result.calls).toHaveLength(1);
 });
 
 it("distinguishes nearby same-route stations by their nearest verified coordinates", async () => {

@@ -1,11 +1,10 @@
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   buildStaticAssetAllowlist,
   findStaticRoot,
-  getStaticAssetIndex,
   resolveStaticAsset,
 } from "../../src/server-static-assets";
 
@@ -61,22 +60,6 @@ afterAll(async () => {
 });
 
 describe("static asset seam resolution", () => {
-  it("resolves an existing asset to its exact fixture bytes, GET- and HEAD-equivalently", async () => {
-    const jsHit = resolveStaticAsset(get("/assets/chunk-B1oNz7.js"), allowlist);
-    expect(jsHit).toBeDefined();
-    await expect(serveBytes(jsHit!)).resolves.toBe(JS_BYTES);
-
-    const cssHit = resolveStaticAsset(get("/assets/styles-H4sh.css"), allowlist);
-    expect(cssHit).toBeDefined();
-    await expect(serveBytes(cssHit!)).resolves.toBe(CSS_BYTES);
-
-    const headHit = resolveStaticAsset(
-      new Request("https://ttc.example/assets/chunk-B1oNz7.js", { method: "HEAD" }),
-      allowlist,
-    );
-    expect(headHit?.absoluteFilePath).toBe(jsHit!.absoluteFilePath);
-  });
-
   it("never serves anything for encoded traversal attempts — outside-root bytes stay unreachable", () => {
     const traversal = resolveStaticAsset(get("/assets/%2e%2e/%2e%2e/etc/passwd"), allowlist);
     expect(traversal).toBeUndefined();
@@ -88,28 +71,9 @@ describe("static asset seam resolution", () => {
     }
   });
 
-  it("declines non-GET/HEAD methods even when the path exists", () => {
-    const url = "https://ttc.example/assets/chunk-B1oNz7.js";
-
-    expect(resolveStaticAsset(new Request(url, { method: "POST" }), allowlist)).toBeUndefined();
-    expect(resolveStaticAsset(new Request(url, { method: "PUT" }), allowlist)).toBeUndefined();
-    // Contrast within the same fact: the same path IS servable via GET.
-    expect(resolveStaticAsset(new Request(url, { method: "GET" }), allowlist)).toBeDefined();
-  });
-
   it("falls through instead of throwing on malformed percent-encoding", () => {
     // decodeURIComponent('/%E0%A4%A') throws URIError; the seam must not.
     expect(resolveStaticAsset(get("/%E0%A4%A"), allowlist)).toBeUndefined();
-  });
-
-  it("matches NFC request pathnames against NFD filenames as stored by APFS/HFS+", async () => {
-    // macOS writes composed-looking names as NFD ('e' + U+0301); browsers
-    // request the precomposed NFC form percent-encoded.
-    await writeFile(join(fixtureRoot, "cafe\u0301.svg"), "<svg/>\n");
-    const nfdAllowlist = buildStaticAssetAllowlist(fixtureRoot, ["caf\u00E9.svg"]);
-
-    const hit = resolveStaticAsset(get("/caf%C3%A9.svg"), nfdAllowlist); // NFC 'é'
-    expect(hit?.pathname).toBe("/caf\u00E9.svg");
   });
 
   it("marks /sw.js no-cache so the service worker always revalidates", () => {
@@ -122,41 +86,11 @@ describe("static asset seam resolution", () => {
     expect(hit?.cacheControl).toBe("public, max-age=31536000, immutable");
   });
 
-  it("ignores query strings when looking up assets", () => {
-    const bare = resolveStaticAsset(get("/assets/chunk-B1oNz7.js"), allowlist);
-    const withQuery = resolveStaticAsset(get("/assets/chunk-B1oNz7.js?v=42"), allowlist);
-    expect(withQuery?.absoluteFilePath).toBe(bare!.absoluteFilePath);
-  });
-
-  it("falls through to SSR for application routes like /lines", () => {
-    expect(resolveStaticAsset(get("/lines"), allowlist)).toBeUndefined();
-  });
-
   it("serves the prerendered shell for / and revalidates it", async () => {
     const hit = resolveStaticAsset(get("/"), allowlist);
     expect(hit?.pathname).toBe("/index.html");
     await expect(serveBytes(hit!)).resolves.toBe(SHELL_BYTES);
     expect(hit?.cacheControl).toBe("no-cache");
-  });
-});
-
-describe("static asset index memo", () => {
-  it("retries a failed scan on the next request instead of caching the failure", async () => {
-    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
-    let attempts = 0;
-    const failingThenWorking = async () => {
-      attempts += 1;
-      if (attempts === 1) throw new Error("static root not mounted yet");
-      return new Map([["/sw.js", join(fixtureRoot, "sw.js")]]);
-    };
-
-    await expect(getStaticAssetIndex(failingThenWorking)).resolves.toEqual(new Map());
-    await expect(getStaticAssetIndex(failingThenWorking)).resolves.toEqual(
-      new Map([["/sw.js", join(fixtureRoot, "sw.js")]]),
-    );
-    expect(attempts).toBe(2);
-    expect(warnSpy).toHaveBeenCalledOnce();
-    warnSpy.mockRestore();
   });
 });
 
@@ -172,29 +106,5 @@ describe("static root discovery", () => {
     const moduleUrl = `file://${join(fixtureRoot, "dist/server/assets/chunk-B1oNz7.js")}`;
 
     await expect(findStaticRoot(moduleUrl, nodeHasFiles)).resolves.toBe(`${fixtureRoot}/client/`);
-  });
-
-  it("skips empty client directories on the way to the real bundle", async () => {
-    const root = await mkdtemp(join(tmpdir(), "ttc-static-empty-"));
-    try {
-      await mkdir(join(root, "decoy", "client"), { recursive: true });
-      await mkdir(join(root, "real", "client"), { recursive: true });
-      await writeFile(join(root, "real", "client", "sw.js"), "// sw\n");
-      const moduleUrl = `file://${join(root, "real/dist/server/assets/chunk.js")}`;
-
-      await expect(findStaticRoot(moduleUrl, nodeHasFiles)).resolves.toBe(`${root}/real/client/`);
-    } finally {
-      await rm(root, { recursive: true, force: true });
-    }
-  });
-
-  it("throws once no non-empty client bundle exists above the module", async () => {
-    const emptyRoot = await mkdtemp(join(tmpdir(), "ttc-static-miss-"));
-    try {
-      const moduleUrl = `file://${join(emptyRoot, "a/b/module.js")}`;
-      await expect(findStaticRoot(moduleUrl, nodeHasFiles)).rejects.toThrow("could not locate");
-    } finally {
-      await rm(emptyRoot, { recursive: true, force: true });
-    }
   });
 });

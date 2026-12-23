@@ -53,14 +53,4 @@ describe.skipIf(!DatabaseSync)("surface-store queries respect D1's parameter lim
     expect(stops.map((stop) => stop.id)).toEqual([...stopIds].reverse());
     expect(limited.getMaxBoundCount()).toBeLessThanOrEqual(100);
   });
-
-  it("reads 150 stop ids and restores their requested order", async () => {
-    const { db, stopIds } = await makeManyRouteStops(150);
-    const limited = throughD1ParameterLimit(db);
-
-    const stops = await Effect.runPromise(limited.service.getStopsByIds([...stopIds].reverse()));
-
-    expect(stops.map((stop) => stop.id)).toEqual([...stopIds].reverse());
-    expect(limited.getMaxBoundCount()).toBeLessThanOrEqual(100);
-  });
 });

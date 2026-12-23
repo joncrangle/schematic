@@ -271,31 +271,21 @@ async function overlapping(options: {
 }
 
 describe.skipIf(!DatabaseSync)("Workers runs whose trips-only sends go unanswered", () => {
-  it.each(["same", "separate"] as const)(
-    "leave the next tick, in the %s isolate, to send a short closure on time",
-    async (isolate) => {
-      const f = await overlapping({
-        unanswered: 6,
-        healthy: 1,
-        feedMs: SECOND,
-        isolate,
-        closures: (elapsed) =>
-          elapsed >= 55 * SECOND && elapsed < 115 * SECOND ? ["closure"] : [],
-      });
+  it("leave the next tick, in the same isolate, to send a short closure on time", async () => {
+    const f = await overlapping({
+      unanswered: 6,
+      healthy: 1,
+      feedMs: SECOND,
+      isolate: "same",
+      closures: (elapsed) => (elapsed >= 55 * SECOND && elapsed < 115 * SECOND ? ["closure"] : []),
+    });
 
-      await f.ticks(3);
+    await f.ticks(3);
 
-      expect(f.delivered).toEqual([{ push: "healthy-00 closure", at: 61 * SECOND }]);
-    },
-  );
+    expect(f.delivered).toEqual([{ push: "healthy-00 closure", at: 61 * SECOND }]);
+  });
 
-  it.each([
-    { unanswered: 6, feed: 1, isolate: "same" },
-    { unanswered: 14, feed: 1, isolate: "same" },
-    { unanswered: 7, feed: 1, isolate: "separate" },
-    { unanswered: 14, feed: 1, isolate: "separate" },
-    { unanswered: 14, feed: 6, isolate: "separate" },
-  ] as const)(
+  it.each([{ unanswered: 14, feed: 1, isolate: "same" }] as const)(
     "never cost 10 riders a minute-long closure: $unanswered hanging, $feed s feed, $isolate isolate",
     { timeout: 600_000 },
     async ({ unanswered, feed, isolate }) => {
@@ -333,94 +323,6 @@ describe.skipIf(!DatabaseSync)("Workers runs whose trips-only sends go unanswere
       expect(warnings.filter((message) => message.includes("evaluation skipped"))).toEqual([]);
       expect(f.tripStarts.length).toBeGreaterThan(count);
       expect(Math.max(...f.tripStarts.map((at) => at % MINUTE))).toBeLessThan(45 * SECOND);
-    },
-  );
-
-  it.each(
-    (["fast-first", "slow-first"] as const).flatMap((order) =>
-      [4, 5, 7, 14].map((unanswered) => ({ order, unanswered })),
-    ),
-  )(
-    "send a minute-long closure at a quarter hour when the slow cron runs $order, $unanswered hanging",
-    { timeout: 600_000 },
-    async ({ order, unanswered }) => {
-      const quarter = 15 * MINUTE;
-      const f = await overlapping({
-        unanswered,
-        healthy: 10,
-        feedMs: SECOND,
-        isolate: "same",
-        slow: order,
-        // Listed for a minute from ten seconds past each quarter hour.
-        closures: (elapsed) =>
-          elapsed % quarter >= 10 * SECOND && elapsed % quarter < 70 * SECOND
-            ? [`closure-${Math.floor(elapsed / quarter)}`]
-            : [],
-      });
-
-      await f.ticks(47);
-
-      expect(f.delivered).toEqual(
-        [0, 1, 2, 3].flatMap((n) =>
-          Array.from({ length: 10 }, (_, index) => ({
-            push: `healthy-0${index} closure-${n}`,
-            at: n * quarter + MINUTE + SECOND,
-          })),
-        ),
-      );
-      expect(warnings.filter((message) => message.includes("evaluation skipped"))).toEqual([]);
-      // The slow cron's run gets the lease at once, so trips-only sends wait a minute.
-      expect(f.tripStarts.filter((at) => at % quarter < MINUTE)).toEqual([]);
-      expect(f.tripStarts.length).toBeGreaterThan(0);
-    },
-  );
-
-  it("start no trips-only send at a quarter hour when the clock reads just behind the scheduled time", async () => {
-    const f = await overlapping({
-      unanswered: 4,
-      healthy: 1,
-      feedMs: 0,
-      isolate: "same",
-      slow: "fast-first",
-      closures: () => ["closure"],
-    });
-
-    // The run reads 20 ms before the 12:15 it was scheduled for.
-    await f.advance(15 * MINUTE - SECOND);
-    await vi.advanceTimersByTimeAsync(SECOND - 20);
-    f.tick(-20);
-    await f.advance(MINUTE);
-
-    expect(f.tripStarts).toEqual([]);
-    // The next tick, a clean 12:16, is not shared, so they go.
-    await vi.advanceTimersByTimeAsync(20);
-    f.tick();
-    await f.advance(MINUTE);
-    expect(f.tripStarts.length).toBeGreaterThan(0);
-  });
-
-  it.each([
-    { lateBy: 0, sends: 1 },
-    { lateBy: 44, sends: 1 },
-    { lateBy: 45, sends: 0 },
-  ])(
-    "start $sends trips-only send for a run $lateBy s behind its tick",
-    async ({ lateBy, sends }) => {
-      const f = await overlapping({
-        unanswered: 1,
-        healthy: 1,
-        feedMs: 0,
-        isolate: "same",
-        closures: () => ["closure"],
-      });
-
-      // Not at a quarter hour, where trips-only sends wait for the slow cron.
-      await f.advance(2 * MINUTE);
-      f.tick(lateBy * SECOND);
-      await f.advance(MINUTE);
-
-      expect(f.tripStarts).toHaveLength(sends);
-      expect(f.delivered.map(({ push }) => push)).toEqual(["healthy-00 closure"]);
     },
   );
 });

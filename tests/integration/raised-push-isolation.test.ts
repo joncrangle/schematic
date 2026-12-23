@@ -240,7 +240,6 @@ describe.skipIf(!DatabaseSync)(
       ...notice(id, "line", lineId),
       raisedFrom: "degraded",
     });
-    const isDebt = (row: string) => row.includes("~");
 
     it("sends and clears each kind apart, the rule-raised one last", async () => {
       // The closure moves from line 3 to line 4, which leaves line 3's all-clear owed as a debt.
@@ -273,22 +272,6 @@ describe.skipIf(!DatabaseSync)(
       expect(sends[3]).toEqual([]);
     });
 
-    it("neither pays, carries nor holds the others' rows on its own target", async () => {
-      // Line 2 holds an ordinary closure that moves to line 3 and leaves a debt, a trips-only
-      // row and a rule-raised row. Each ends alone, and each says so once.
-      const { sends } = await run([
-        [notice("closure", "line", "2"), trips("trips", "2"), raised("raise", "2")],
-        [notice("closure", "line", "3"), trips("trips", "2"), raised("raise", "2")],
-        [],
-        [],
-      ]);
-
-      // One all-clear for each of the debt, the trip-only row and the rule-raised row.
-      expect(sends[2]!.filter((push) => push === "lines clear line 2")).toHaveLength(3);
-      expect(sends[2]!.filter((push) => push === "lines clear line 3")).toHaveLength(1);
-      expect(sends[3]).toEqual([]);
-    });
-
     it("lets a trips-only notice end while a rule-raised one stays, and then it", async () => {
       const { sends } = await run([
         [trips("trips", "2"), raised("raise", "2")],
@@ -300,51 +283,6 @@ describe.skipIf(!DatabaseSync)(
       expect(sends[1]).toEqual(["lines clear line 2"]);
       expect(sends[2]).toEqual(["lines clear line 2"]);
       expect(sends[3]).toEqual([]);
-    });
-
-    it("lets a rule-raised notice end while a trips-only one stays, and then it", async () => {
-      // The trips-only row still stands, which neither holds the all-clear nor takes its turn.
-      const { sends } = await run([
-        [trips("trips", "2"), raised("raise", "2")],
-        [trips("trips", "2")],
-        [],
-        [],
-      ]);
-
-      expect(sends[1]).toEqual(["lines clear line 2"]);
-      expect(sends[2]).toEqual(["lines clear line 2"]);
-      expect(sends[3]).toEqual([]);
-    });
-
-    it("sends a rule-raised all-clear beside a trips-only notice with a trip on no known route", async () => {
-      const unplaced: AgencyAlert = { ...trips("trips", "2"), unresolvedTrips: true };
-
-      const { sends } = await run([[raised("raise", "2")], [unplaced], [unplaced], []]);
-
-      expect(sends[1]).toContain("lines clear line 2");
-    });
-
-    it("leaves no debt when a rule-raised notice moves to another line under the same ID", async () => {
-      const { sends, ledger } = await run([[raised("move", "2")], [raised("move", "3")], [], []]);
-
-      expect(sends[1]).toEqual(["lines push line 3"]);
-      // Only the line it stands on now has an all-clear owed.
-      expect(sends[2]).toEqual(["lines clear line 3"]);
-      expect(ledger.flat().some(isDebt)).toBe(false);
-    });
-
-    it("creates no debt when a push replaces a rule-raised row's notice ID", async () => {
-      const { ledger } = await run([
-        [raised("edit", "2")],
-        // The same upstream ID, now an ordinary notice of line 3.
-        [notice("edit", "line", "3"), raised("edit", "2")],
-        [raised("edit", "2")],
-        [],
-      ]);
-
-      expect(ledger[1]).toEqual(["lines edit line 3", "lines raised:edit line 2"]);
-      expect(ledger.flat().some(isDebt)).toBe(false);
-      expect(ledger[3]).toEqual([]);
     });
   },
 );

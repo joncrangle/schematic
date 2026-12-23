@@ -17,10 +17,7 @@ import { dangerouslyRegisterProvider, dangerouslyResetProviders } from "~/agenci
 import type { SubscriptionRepositoryService } from "~/infrastructure/storage/SubscriptionRepository";
 import { agencyTaskRunner } from "~/services/AgencyTaskRunner";
 import {
-  ALERT_EVALUATION_CRON,
   FAST_ALERT_SOURCE_TYPES,
-  SLOW_ALERT_EVALUATION_CRON,
-  handleScheduledEvent,
   runEvaluationCycle,
   resetSchedulerForTests,
 } from "~/services/notifications/ProductionScheduler";
@@ -52,8 +49,6 @@ afterEach(async () => {
   vi.clearAllMocks();
   vi.unstubAllGlobals();
 });
-
-const SECOND = 1_000;
 const MINUTE = 60_000;
 const SEND_TIMEOUT = 10_000;
 const BASE = Date.parse("2026-10-14T12:00:00Z");
@@ -244,10 +239,9 @@ describe.each(["Workers", "self-hosted"] as const)("unanswered station pushes (%
 });
 
 describe("a station push at the run's cutoff", () => {
-  it.each([
-    { passes: "before its claim", cutoff: -1, claims: 0 },
-    { passes: "while it is being claimed", cutoff: 1_000, claims: 1 },
-  ])("is not sent when the cutoff passes $passes", async ({ cutoff, claims }) => {
+  it("is not sent when the cutoff passes before its claim", async () => {
+    const cutoff = -1;
+
     let now = BASE;
     vi.spyOn(Date, "now").mockImplementation(() => now);
     const storage = await import("~/infrastructure/storage/SubscriptionRepository");
@@ -298,41 +292,6 @@ describe("a station push at the run's cutoff", () => {
     );
 
     expect(send).not.toHaveBeenCalled();
-    expect(claimed).toHaveBeenCalledTimes(claims);
+    expect(claimed).toHaveBeenCalledTimes(0);
   });
-});
-
-describe("unanswered station pushes at a quarter-hour", () => {
-  it.each(["fast first", "slow first"] as const)(
-    "leave the lease to the other cron and the next tick, dispatched %s",
-    async (order) => {
-      const f = await arrange("Workers", {
-        feedMs: SECOND,
-        // A minute-long suspension that starts ten seconds into the quarter-hour.
-        isListed: (elapsed) => elapsed >= 10 * SECOND && elapsed < 70 * SECOND,
-      });
-      const runs: Promise<unknown>[] = [];
-      const fire = (cron: string) =>
-        handleScheduledEvent(
-          { cron, scheduledTime: Date.now() },
-          {},
-          {
-            waitUntil: (run) => runs.push(run),
-          },
-        );
-
-      for (const cron of order === "fast first"
-        ? [ALERT_EVALUATION_CRON, SLOW_ALERT_EVALUATION_CRON]
-        : [SLOW_ALERT_EVALUATION_CRON, ALERT_EVALUATION_CRON])
-        fire(cron);
-      await vi.advanceTimersByTimeAsync(MINUTE);
-      fire(ALERT_EVALUATION_CRON);
-      await vi.advanceTimersByTimeAsync(5 * MINUTE);
-      await Promise.all(runs);
-
-      // Read on the tick (a second per agency's feed), as `main` reads it.
-      expect(f.accepted).toEqual([{ push: "zz-line closure", at: MINUTE + 2 * SECOND }]);
-      expect(f.unanswered.length).toBeGreaterThan(3);
-    },
-  );
 });

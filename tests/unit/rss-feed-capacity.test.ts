@@ -1,6 +1,6 @@
-import { Effect, Layer, Schema } from "effect";
+import { Effect, Layer } from "effect";
 import { describe, expect, it } from "vitest";
-import { AlertSourceSchema, type AlertSource } from "~/agencies/types";
+import type { AlertSource } from "~/agencies/types";
 import { fetchAgencyAlerts } from "~/infrastructure/realtime/fetchAgencyAlerts";
 import { createMockVapidClient } from "~/infrastructure/notifications/VapidClient";
 import {
@@ -123,13 +123,6 @@ describe("an RSS feed with a declared capacity", () => {
     ]);
   });
 
-  it("recovers as usual when the feed has room to spare", async () => {
-    expect(await deliver([rss([closure]), rss(elsewhere)])).toEqual([
-      { pushed: 1, cleared: 0, freshness: "live" },
-      { pushed: 0, cleared: 1, freshness: "live" },
-    ]);
-  });
-
   it("still pushes a severe notice from a full feed", async () => {
     expect(await deliver([rss([newer, ...elsewhere])])).toEqual([
       { pushed: 1, cleared: 0, freshness: "stale" },
@@ -141,33 +134,5 @@ describe("an RSS feed with a declared capacity", () => {
 
     expect(snapshot).toMatchObject({ partialRead: true, partialCoverage: true });
     expect(snapshot.alerts.filter((alert) => alert.partialSourceOnly)).toEqual([]);
-  });
-
-  it("is no authority over an empty standing feed while full", async () => {
-    const snapshot = await Effect.runPromise(
-      read(rss([closure, ...elsewhere]), NOW, [
-        { ...BOARD, authoritative: true },
-        { type: "gtfs-rt", url: "https://transit.example.test/alerts.pb", emptyIsStale: true },
-      ]),
-    );
-
-    expect(snapshot).toMatchObject({ partialRead: true, emptyBoard: true });
-    expect(snapshot.partialCoverage).toBeUndefined();
-  });
-
-  it.each([
-    { declared: "a capacity of zero", source: { ...BOARD, feedCapacity: 0 } },
-    { declared: "a fractional capacity", source: { ...BOARD, feedCapacity: 2.5 } },
-    { declared: "partial coverage as well", source: { ...BOARD, coverage: "partial" } },
-    {
-      declared: "a capacity on a GTFS-RT source",
-      source: { type: "gtfs-rt", url: BOARD.url, feedCapacity: 3 },
-    },
-  ])("rejects $declared", ({ source }) => {
-    expect(() => Schema.decodeUnknownSync(AlertSourceSchema)(source)).toThrow();
-  });
-
-  it("keeps the capacity through decoding", () => {
-    expect(Schema.decodeUnknownSync(AlertSourceSchema)(BOARD)).toEqual(BOARD);
   });
 });

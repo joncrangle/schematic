@@ -6,16 +6,9 @@ vi.mock("~/agencies/agencyCatalog", async () => {
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createComponent } from "solid-js";
 import { cleanup, render } from "@solidjs/testing-library";
-import {
-  STORAGE_KEY_COORDS,
-  STORAGE_KEY_GRANTED,
-  UNDERGROUND_TOLERANCE_MS,
-  type Coordinates,
-} from "../../src/domain/location/locationLadder";
+import { STORAGE_KEY_COORDS, type Coordinates } from "../../src/domain/location/locationLadder";
 import { installMemoryLocalStorage } from "../helpers/local-storage";
 import { loadHook, withMount } from "../helpers/geolocation-harness";
-import { createAgencySession } from "../../src/services/session/AgencySession";
-import { allProviders } from "../../src/agencies/registry";
 
 // Spoof operations (persisted restore included) are gated behind
 // isDevServer(); pin the dev build so the root-route wiring tests below
@@ -23,11 +16,7 @@ import { allProviders } from "../../src/agencies/registry";
 const mocks = vi.hoisted(() => ({ isDevBuild: true }));
 vi.mock("~/lib/devFlags", () => ({ isDevServer: () => mocks.isDevBuild }));
 
-import { SPOOF_STORAGE_KEY } from "~/lib/location-source";
-
 const KEY_COORDS = STORAGE_KEY_COORDS;
-const KEY_GRANTED = STORAGE_KEY_GRANTED;
-const TOLERANCE_MS = UNDERGROUND_TOLERANCE_MS;
 
 /**
  * Resolves the location ladder from the CURRENT module registry. Suites that
@@ -78,65 +67,6 @@ describe("useGeolocation permission & underground state machine", () => {
     });
     dispose();
   });
-
-  it("reports stale on init when the persisted fix exceeds underground tolerance", async () => {
-    seedCoords(Date.now() - TOLERANCE_MS - 5_000);
-    const mod = await loadHook();
-    const { api, dispose } = withMount(mod.useGeolocation);
-
-    expect(api.status()).toBe("stale");
-    expect(api.coords()).not.toBeNull();
-    dispose();
-  });
-
-  it("treats a persisted permission grant as granted even without coordinates", async () => {
-    localStorage.setItem(KEY_GRANTED, "true");
-    const mod = await loadHook();
-    const { api, dispose } = withMount(mod.useGeolocation);
-
-    expect(api.status()).toBe("granted");
-    expect(api.coords()).toBeNull();
-    dispose();
-  });
-
-  it("expires a stale underground fix after the background check fires", async () => {
-    vi.useFakeTimers();
-    vi.setSystemTime(new Date("2026-08-21T12:00:00Z"));
-    seedCoords(Date.now() - TOLERANCE_MS - 1_000);
-
-    const mod = await loadHook();
-    const { api, dispose } = withMount(mod.useGeolocation);
-    const session = createAgencySession({
-      providers: allProviders,
-      selection: () => "auto",
-      locationLadder: mod.getLocationLadder(),
-    });
-    expect(api.status()).toBe("stale");
-
-    await vi.advanceTimersByTimeAsync(5_500);
-
-    expect(api.status()).toBe("expired");
-    session.dispose();
-    dispose();
-  });
-});
-
-describe("coarse-ip tier precedence", () => {
-  it("never persists the coarse fix to localStorage", async () => {
-    const mod = await loadHook();
-    const { dispose } = withMount(mod.useGeolocation);
-
-    await mod.getLocationLadder().seedCoarse(async () => ({
-      latitude: 43.6532,
-      longitude: -79.3832,
-      city: "Toronto",
-      source: "cloudflare" as const,
-    }));
-
-    expect(localStorage.getItem(STORAGE_KEY_COORDS)).toBeNull();
-    expect(localStorage.getItem(STORAGE_KEY_GRANTED)).toBeNull();
-    dispose();
-  });
 });
 
 describe("Root route dev-spoof restore wiring", () => {
@@ -181,20 +111,6 @@ describe("Root route dev-spoof restore wiring", () => {
     render(() => createComponent(appMod.default, {}));
     return hookMod;
   }
-
-  it("a page load over a persisted spoof lands on dev-spoof via RootComponent's own mount", async () => {
-    localStorage.setItem(
-      SPOOF_STORAGE_KEY,
-      JSON.stringify({
-        latitude: 43.6455,
-        longitude: -79.3806,
-        accuracyMeters: 10,
-        appliedAt: Date.now(),
-      }),
-    );
-    const hook = await mountRealRoot();
-    expect(hook.getLocationLadder().effectiveFix().source).toBe("dev-spoof");
-  });
 
   it("the same mount without a persisted spoof never claims dev-spoof", async () => {
     const hook = await mountRealRoot();

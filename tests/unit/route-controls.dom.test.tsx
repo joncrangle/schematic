@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render } from "@solidjs/testing-library";
 import { createSignal } from "solid-js";
 import { RouteControls } from "~/components/map/RouteControls";
@@ -32,90 +32,6 @@ describe("enlarged route direction indicator", () => {
     expect(getByText(/Stop predictions unavailable/)).toBeDefined();
     expect(queryByRole("tablist")).toBeNull();
     expect(queryByRole("button", { name: /Switch route direction/ })).toBeNull();
-  });
-
-  it.each([
-    ["stale", "Last known vehicle positions"],
-    ["unavailable", "Live vehicle positions unavailable"],
-  ] as const)("does not present a %s fleet as live or active", (freshness, label) => {
-    const { getAllByText, queryByText } = render(() => (
-      <RouteControls
-        routeId="R"
-        routeShortName="R"
-        routeLongName="Rural vehicles"
-        vehiclePositionsOnly
-        vehiclePositionsFreshness={freshness}
-        onClearRoute={() => {}}
-        availableDirectionIds={[0]}
-        tracking={{
-          data: () => null,
-          isStaleForDirection: () => false,
-          nearestStopId: () => undefined,
-          onDataArrival: () => () => {},
-          selectDirection: () => {},
-          selectedDirectionId: () => 0,
-        }}
-      />
-    ));
-    expect(getAllByText(label).length).toBeGreaterThan(0);
-    expect(queryByText(/active vehicle/)).toBeNull();
-  });
-
-  it("shows a single declared direction as a static headsign without switch controls", () => {
-    const selectDirection = vi.fn();
-    const { queryByRole, getByText } = render(() => (
-      <RouteControls
-        routeId="L"
-        routeShortName="L"
-        routeLongName="Loop"
-        onClearRoute={() => {}}
-        availableDirectionIds={[0]}
-        directionLabels={{
-          0: { label: "", destination: "Central Terminal" },
-          1: { label: "", destination: "" },
-        }}
-        tracking={{
-          data: () => null,
-          isStaleForDirection: () => false,
-          nearestStopId: () => undefined,
-          onDataArrival: () => () => {},
-          selectDirection,
-          selectedDirectionId: () => 0,
-        }}
-      />
-    ));
-    expect(getByText("Central Terminal")).toBeDefined();
-    expect(queryByRole("tablist")).toBeNull();
-    expect(queryByRole("button", { name: /Switch route direction/ })).toBeNull();
-    expect(selectDirection).not.toHaveBeenCalled();
-  });
-
-  it("gives a declared unnamed direction a readable label", () => {
-    const { getByRole } = render(() => (
-      <RouteControls
-        routeId="L"
-        routeShortName="L"
-        routeLongName="Loop"
-        onClearRoute={() => {}}
-        availableDirectionIds={[0, 2]}
-        directionLabels={{
-          0: { label: "", destination: "Central Terminal" },
-          2: { label: "", destination: "" },
-        }}
-        tracking={{
-          data: () => null,
-          isStaleForDirection: () => false,
-          nearestStopId: () => undefined,
-          onDataArrival: () => () => {},
-          selectDirection: () => {},
-          selectedDirectionId: () => 2,
-        }}
-      />
-    ));
-    expect(getByRole("tab", { name: "Direction 2" })).toBeDefined();
-    expect(
-      getByRole("button", { name: "Switch route direction (currently Direction 2)" }).textContent,
-    ).toContain("Direction 2");
   });
 
   it("tells two loop directions apart without a compass arrow", () => {

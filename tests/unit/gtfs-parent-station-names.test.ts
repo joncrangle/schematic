@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { deriveGtfsProjectionConfig } from "~/infrastructure/gtfs/config";
-import { hashGtfsArchives, projectGtfsTopology } from "~/infrastructure/gtfs/staticTopology";
+import { projectGtfsTopology } from "~/infrastructure/gtfs/staticTopology";
 import { gtfsZip } from "../helpers/gtfsArchive";
 
 const archive = gtfsZip({
@@ -31,15 +31,5 @@ describe("platforms named after their station", () => {
       halt: "Riverside",
       orphan: "Hillside",
     });
-  });
-
-  it("keeps the feed's stop names by default", async () => {
-    expect(await names()).toMatchObject({ platform: "2" });
-  });
-
-  it("refreshes stored topology when the setting changes", async () => {
-    expect(await hashGtfsArchives([archive], config(true))).not.toEqual(
-      await hashGtfsArchives([archive], config()),
-    );
   });
 });

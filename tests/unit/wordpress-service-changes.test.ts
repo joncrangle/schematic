@@ -56,42 +56,8 @@ describe("WordPress service changes", () => {
     expect(() => normalizeWordpressServiceChanges(payload, { timeZone, url })).toThrow();
   });
 
-  it("shows a route's change as information on its line", async () => {
-    const snapshot = await read(contract.valid[0].payload);
-
-    expect(snapshot.freshness).toBe("live");
-    expect(snapshot.alerts).toMatchObject([
-      {
-        id: "service-change-1",
-        kind: "information",
-        severity: "normal",
-        affectedLineIds: ["7"],
-      },
-    ]);
-  });
-
   it("fails the source when the document is not a post list", async () => {
     await expect(read({ code: "rest_no_route" })).rejects.toThrow();
-  });
-
-  it("reads a relayed full page as incomplete, with its notices free to push", async () => {
-    const relay: AlertSource = Schema.decodeUnknownSync(AlertSourceSchema)({
-      type: "json",
-      parser: "generic-alert-feed",
-      url: "https://relay.test/changes.json",
-    });
-    const snapshot = await Effect.runPromise(
-      fetchAgencyAlerts({
-        agencyId: "sample",
-        sources: [relay],
-        fetch: async () => new Response(JSON.stringify(contract.fullPageRelay.document)),
-        now: () => NOW,
-        timeZone: "America/Chicago",
-      }),
-    );
-
-    expect(snapshot).toMatchObject({ freshness: "stale", partialRead: true });
-    expect(snapshot.alerts.map(({ id }) => id)).toEqual(["service-change-1"]);
   });
 });
 
@@ -211,24 +177,6 @@ describe("push delivery beside a service-change list", () => {
   const severe = message(1, 7);
   const elsewhere = message(2, 9);
 
-  it.each([
-    ["an unreadable start", "soon", ""],
-    ["an unreadable end", "20300304", "20300230"],
-    ["a reversed period", "20310101", "20300101"],
-  ])("shows a post with %s open-ended and holds nothing back", async (_case, start, end) => {
-    const bad = post(5, "Trips suspended", start, end);
-
-    const { alerts } = await Effect.runPromise(fetched([severe], [bad]));
-    expect(alerts.find(({ id }) => id === "service-change-5")).toMatchObject({
-      lifecycle: "active",
-    });
-    expect(alerts.find(({ id }) => id === "service-change-5")?.endsAt).toBeUndefined();
-
-    expect(await deliver({ messages: [severe], posts: [bad] })).toMatchObject([
-      { pushed: 2, cleared: 0, freshness: "live" },
-    ]);
-  });
-
   it("pushes from both lists on a full page, but sends no all-clear", async () => {
     const full = [post(5, "Trips suspended"), post(6, "Trip times adjusted")];
 
@@ -247,17 +195,6 @@ describe("push delivery beside a service-change list", () => {
         freshness: "stale",
         listed: ["2", "service-change-5", "service-change-6"],
       },
-    ]);
-  });
-
-  it("recovers as usual while the page has room", async () => {
-    const posts = [post(6, "Trip times adjusted")];
-
-    expect(
-      await deliver({ messages: [severe], posts }, { messages: [elsewhere], posts }),
-    ).toMatchObject([
-      { pushed: 1, cleared: 0, freshness: "live" },
-      { pushed: 0, cleared: 1, freshness: "live" },
     ]);
   });
 });

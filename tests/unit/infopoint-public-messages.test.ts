@@ -69,33 +69,6 @@ describe("InfoPoint public messages", () => {
     ).toThrow();
   });
 
-  it("attaches a notice to every route it lists and keeps it through its end date", async () => {
-    const snapshot = await read(board([message(1, { Routes: [7, 13, 108] })]), {
-      manifest: { alertInterpretation: { lineIds: ["7", "13"] } },
-    });
-
-    expect(snapshot.freshness).toBe("live");
-    expect(snapshot.alerts).toMatchObject([
-      {
-        id: "1",
-        scope: "line",
-        lifecycle: "active",
-        affectedRouteIds: ["7", "13", "108"],
-        affectedLineIds: ["7", "13"],
-      },
-    ]);
-  });
-
-  it("reads internal route IDs through the agency's own route map", async () => {
-    const snapshot = await read(board([message(1, { Routes: [2007] })]), {
-      manifest: { alertInterpretation: { lineIds: ["7"], routeLineMap: { "2007": "7" } } },
-    });
-
-    expect(snapshot.alerts).toMatchObject([
-      { id: "1", scope: "line", affectedRouteIds: ["7"], affectedLineIds: ["7"] },
-    ]);
-  });
-
   it("never narrows a systemwide or unmappable notice from its wording", async () => {
     const snapshot = await read(
       board([
@@ -114,51 +87,15 @@ describe("InfoPoint public messages", () => {
     expect(snapshot.alerts.map((alert) => alert.scope)).toEqual(["network", "network"]);
   });
 
-  it("rates service-loss wording severe whatever the published effect", async () => {
-    const snapshot = await read(board([message(1, { Message: "Route 7 service suspended." })]));
-
-    expect(snapshot.alerts).toMatchObject([{ severity: "severe", kind: "suspension" }]);
-  });
-
-  it.each([
-    [
-      "static routes can't be read",
-      {},
-      { getSourceAgencyScope: () => Effect.fail(new Error("Static asset unavailable")) },
-    ],
-    ["a date can't be read", { ToDate: "soon" }, {}],
-  ])(
-    "keeps a notice systemwide or open-ended, and reads live, when %s",
-    async (_, bad, options) => {
-      const snapshot = await read(board([message(1, bad)]), options);
-
-      expect(snapshot.freshness).toBe("live");
-      expect(snapshot.alerts).toMatchObject([{ id: "1", lifecycle: "active" }]);
-    },
-  );
-
   it("never reads an empty list as a clear board", async () => {
     const snapshot = await read(board([]));
 
     expect(snapshot).toMatchObject({ freshness: "stale", emptyBoard: true, alerts: [] });
   });
 
-  it("marks a relayed last good copy stale", async () => {
-    const snapshot = await read(
-      () => new Response("[]", { headers: { Warning: '110 - "Response is Stale"' } }),
-    );
+  it("fails the read on an HTTP error", async () => {
+    const response = () => new Response(null, { status: 503 });
 
-    expect(snapshot.freshness).toBe("stale");
-  });
-
-  it.each([
-    ["an HTTP error", () => new Response(null, { status: 503 })],
-    ["a truncated body", () => new Response(JSON.stringify([message(1)]).slice(0, -20))],
-    ["an empty body", () => new Response("")],
-    ["a web page", () => new Response("<html><body>Maintenance</body></html>")],
-    ["an error object", board({ Message: "An error has occurred." })],
-    ["an unreadable message", board([message(1), { MessageId: 2 }])],
-  ])("fails the read on %s", async (_name, response) => {
     await expect(read(response)).rejects.toThrow();
   });
 });

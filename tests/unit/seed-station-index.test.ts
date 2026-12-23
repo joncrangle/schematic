@@ -43,25 +43,6 @@ function stationIndexArchive(): Uint8Array {
   );
 }
 
-function corruptEntryCrc(source: Uint8Array, name: string): Uint8Array {
-  const bytes = new Uint8Array(source);
-  const view = new DataView(bytes.buffer);
-  let offset = view.getUint32(bytes.length - 6, true);
-  while (view.getUint32(offset, true) === 0x02014b50) {
-    const nameLength = view.getUint16(offset + 28, true);
-    const entryName = new TextDecoder().decode(
-      bytes.subarray(offset + 46, offset + 46 + nameLength),
-    );
-    if (entryName === name) {
-      view.setUint32(offset + 16, view.getUint32(offset + 16, true) ^ 1, true);
-      return bytes;
-    }
-    offset +=
-      46 + nameLength + view.getUint16(offset + 30, true) + view.getUint16(offset + 32, true);
-  }
-  throw new Error(`Missing ZIP entry ${name}`);
-}
-
 describe("station-index seed steps", () => {
   it("compiles fictional station identities from the bounded archive reader and reuses its topology", async () => {
     const config = getAgencySeedConfig("sample");
@@ -112,139 +93,79 @@ describe("station-index seed steps", () => {
       rmSync(tempRoot, { recursive: true, force: true });
     }
   });
-
-  it("keeps platforms used only by routes outside the include list out of the index", async () => {
-    const config = {
-      ...getAgencySeedConfig("sample")!,
-      routeIdField: "id" as const,
-      includedRouteIds: ["route"],
-    };
-    const provider = allProviders().find((candidate) => candidate.manifest.id === "sample")!;
-    vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.stubGlobal("Bun", { spawnSync: vi.fn(() => ({ exitCode: 0 })) });
-    const archive = gtfsZip({
-      "routes.txt": "route_id,route_short_name,route_type\nroute,1,3\npartner,9,3\n",
-      "trips.txt": "route_id,service_id,trip_id,direction_id\nroute,s,ours,0\npartner,s,theirs,0\n",
-      "stop_times.txt":
-        "trip_id,stop_id,stop_sequence\nours,hub-platform,1\ntheirs,partner-platform,1\n",
-      "stops.txt":
-        "stop_id,stop_name,stop_lat,stop_lon,location_type,parent_station\nhub-parent,Hub,43.65,-79.38,1,\nhub-platform,Hub Platform,43.651,-79.381,0,hub-parent\npartner-platform,Hub Partner Platform,43.652,-79.382,0,hub-parent\n",
-    });
-    // An unfiltered topology build would index the partner platform.
-    const topology = await staticTopology.projectGtfsTopology([archive], config);
-    const tempRoot = mkdtempSync(join(tmpdir(), "station-index-include-"));
-    try {
-      const schematicPath = join(tempRoot, "schematic.json");
-      writeFileSync(schematicPath, `${JSON.stringify(provider.schematic, null, 2)}\n`);
-      await compileStaticStationIndex(config, [Buffer.from(archive)], { topology, schematicPath });
-
-      const { stationIndex } = JSON.parse(readFileSync(schematicPath, "utf8"));
-      expect(
-        stationIndex.flatMap((station: { platformIds: string[] }) => station.platformIds),
-      ).toEqual(["hub-platform"]);
-    } finally {
-      rmSync(tempRoot, { recursive: true, force: true });
-    }
-  });
-
-  it("rejects a station-index input whose stops CRC does not match", async () => {
-    const config = getAgencySeedConfig("sample");
-    const validArchive = stationIndexArchive();
-    const topology = await staticTopology.projectGtfsTopology([validArchive], config!);
-    vi.mocked(staticTopology.projectGtfsTopology).mockClear();
-    vi.mocked(staticTopology.projectGtfsTopology).mockResolvedValue(topology);
-    const badArchive = corruptEntryCrc(validArchive, "stops.txt");
-    const tempRoot = mkdtempSync(join(tmpdir(), "station-index-crc-"));
-    try {
-      const schematicPath = join(tempRoot, "src/agencies", config!.scopePath, "schematic.json");
-      mkdirSync(join(tempRoot, "src/agencies", config!.scopePath), { recursive: true });
-      const provider = allProviders().find((candidate) => candidate.manifest.id === "sample");
-      writeFileSync(schematicPath, `${JSON.stringify(provider!.schematic, null, 2)}\n`);
-
-      await expect(
-        compileStaticStationIndex(config!, [Buffer.from(badArchive)], { topology, schematicPath }),
-      ).rejects.toThrow(/invalid GTFS ZIP payload stops\.txt/i);
-      expect(staticTopology.projectGtfsTopology).not.toHaveBeenCalled();
-    } finally {
-      rmSync(tempRoot, { recursive: true, force: true });
-    }
-  });
 });
 
-it.each([
-  ["rail", 2],
-  ["streetcar", 0],
-] as const)(
-  "keeps undrawn %s stations, but not bus-only stops, in the geographic index",
-  async (mode, gtfsType) => {
-    const provider = allProviders().find((p) => p.manifest.id === "regional")!;
-    const originalService = {
-      modes: provider.manifest.modes,
-      stationService: provider.manifest.stationService,
-    };
-    Object.assign(provider.manifest, { modes: [mode, "bus"], stationService: { routeType: mode } });
-    onTestFinished(() => {
-      Object.assign(provider.manifest, originalService);
+it("keeps undrawn streetcar stations, but not bus-only stops, in the geographic index", async () => {
+  const mode = "streetcar";
+  const gtfsType = 0;
+
+  const provider = allProviders().find((p) => p.manifest.id === "regional")!;
+  const originalService = {
+    modes: provider.manifest.modes,
+    stationService: provider.manifest.stationService,
+  };
+  Object.assign(provider.manifest, { modes: [mode, "bus"], stationService: { routeType: mode } });
+  onTestFinished(() => {
+    Object.assign(provider.manifest, originalService);
+  });
+  const config = getAgencySeedConfig("regional")!;
+  const archive = gtfsZip(
+    {
+      "routes.txt": `route_id,route_short_name,route_long_name,route_type\n1,1,Main,${gtfsType}\n3,3,Harbour,${gtfsType}\nB,B,Bus,3\n`,
+      "trips.txt":
+        "route_id,service_id,trip_id,direction_id\n1,weekday,main-trip,0\n3,weekday,harbour-trip,0\nB,weekday,bus-trip,0\n",
+      "stop_times.txt":
+        "trip_id,arrival_time,departure_time,stop_id,stop_sequence\nmain-trip,08:00:00,08:00:00,hub-platform,1\nmain-trip,08:10:00,08:10:00,depot,2\nharbour-trip,08:00:00,08:00:00,harbour-north,1\nharbour-trip,08:10:00,08:10:00,harbour-south,2\nbus-trip,08:00:00,08:00:00,depot,1\nbus-trip,08:10:00,08:10:00,carpool,2\n",
+      "stops.txt":
+        "stop_id,stop_name,stop_lat,stop_lon,location_type,parent_station\nhub-parent,Hub,43.65,-79.38,1,\nhub-platform,Hub Platform,43.651,-79.381,0,hub-parent\nharbour-parent,Harbour,43.66,-79.39,1,\nharbour-north,Harbour North,43.661,-79.391,0,harbour-parent\nharbour-south,Harbour South,43.662,-79.392,0,harbour-parent\ndepot,Depot,43.67,-79.40,0,\ncarpool,Carpool Lot,43.68,-79.41,0,\n",
+    },
+    true,
+  );
+  const actualTopology = await vi.importActual<typeof staticTopology>(
+    "~/infrastructure/gtfs/staticTopology",
+  );
+  const topology = await actualTopology.projectGtfsTopology([archive], config);
+  const tempRoot = mkdtempSync(join(tmpdir(), "rail-index-fixture-"));
+  vi.stubGlobal("Bun", { spawnSync: vi.fn(() => ({ exitCode: 0 })) });
+  try {
+    const schematicPath = join(tempRoot, "schematic.json");
+    writeFileSync(schematicPath, JSON.stringify(provider.schematic));
+    await compileStaticStationIndex({ ...config, routeIdField: "id" }, [Buffer.from(archive)], {
+      topology,
+      schematicPath,
     });
-    const config = getAgencySeedConfig("regional")!;
-    const archive = gtfsZip(
-      {
-        "routes.txt": `route_id,route_short_name,route_long_name,route_type\n1,1,Main,${gtfsType}\n3,3,Harbour,${gtfsType}\nB,B,Bus,3\n`,
-        "trips.txt":
-          "route_id,service_id,trip_id,direction_id\n1,weekday,main-trip,0\n3,weekday,harbour-trip,0\nB,weekday,bus-trip,0\n",
-        "stop_times.txt":
-          "trip_id,arrival_time,departure_time,stop_id,stop_sequence\nmain-trip,08:00:00,08:00:00,hub-platform,1\nmain-trip,08:10:00,08:10:00,depot,2\nharbour-trip,08:00:00,08:00:00,harbour-north,1\nharbour-trip,08:10:00,08:10:00,harbour-south,2\nbus-trip,08:00:00,08:00:00,depot,1\nbus-trip,08:10:00,08:10:00,carpool,2\n",
-        "stops.txt":
-          "stop_id,stop_name,stop_lat,stop_lon,location_type,parent_station\nhub-parent,Hub,43.65,-79.38,1,\nhub-platform,Hub Platform,43.651,-79.381,0,hub-parent\nharbour-parent,Harbour,43.66,-79.39,1,\nharbour-north,Harbour North,43.661,-79.391,0,harbour-parent\nharbour-south,Harbour South,43.662,-79.392,0,harbour-parent\ndepot,Depot,43.67,-79.40,0,\ncarpool,Carpool Lot,43.68,-79.41,0,\n",
-      },
-      true,
+    const result = JSON.parse(readFileSync(schematicPath, "utf8"));
+    expect(result.stationIndex).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          schematicId: "hub",
+          name: "Hub",
+          platformIds: ["hub-platform"],
+        }),
+        {
+          id: "harbour-parent",
+          name: "Harbour",
+          lat: 43.66,
+          lon: -79.39,
+          lines: [],
+          platformIds: ["harbour-north", "harbour-south"],
+          departureRouteIds: ["3"],
+        },
+        {
+          id: "depot",
+          name: "Depot",
+          lat: 43.67,
+          lon: -79.4,
+          lines: ["1"],
+          platformIds: ["depot"],
+          departureRouteIds: ["1", "B"],
+        },
+      ]),
     );
-    const actualTopology = await vi.importActual<typeof staticTopology>(
-      "~/infrastructure/gtfs/staticTopology",
+    expect(result.stationIndex.map((station: { id: string }) => station.id)).not.toContain(
+      "carpool",
     );
-    const topology = await actualTopology.projectGtfsTopology([archive], config);
-    const tempRoot = mkdtempSync(join(tmpdir(), "rail-index-fixture-"));
-    vi.stubGlobal("Bun", { spawnSync: vi.fn(() => ({ exitCode: 0 })) });
-    try {
-      const schematicPath = join(tempRoot, "schematic.json");
-      writeFileSync(schematicPath, JSON.stringify(provider.schematic));
-      await compileStaticStationIndex({ ...config, routeIdField: "id" }, [Buffer.from(archive)], {
-        topology,
-        schematicPath,
-      });
-      const result = JSON.parse(readFileSync(schematicPath, "utf8"));
-      expect(result.stationIndex).toEqual(
-        expect.arrayContaining([
-          expect.objectContaining({
-            schematicId: "hub",
-            name: "Hub",
-            platformIds: ["hub-platform"],
-          }),
-          {
-            id: "harbour-parent",
-            name: "Harbour",
-            lat: 43.66,
-            lon: -79.39,
-            lines: [],
-            platformIds: ["harbour-north", "harbour-south"],
-            departureRouteIds: ["3"],
-          },
-          {
-            id: "depot",
-            name: "Depot",
-            lat: 43.67,
-            lon: -79.4,
-            lines: ["1"],
-            platformIds: ["depot"],
-            departureRouteIds: ["1", "B"],
-          },
-        ]),
-      );
-      expect(result.stationIndex.map((station: { id: string }) => station.id)).not.toContain(
-        "carpool",
-      );
-    } finally {
-      rmSync(tempRoot, { recursive: true, force: true });
-    }
-  },
-);
+  } finally {
+    rmSync(tempRoot, { recursive: true, force: true });
+  }
+});

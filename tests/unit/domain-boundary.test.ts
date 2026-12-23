@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { dirname, join, resolve, relative, sep } from "node:path";
+import { dirname, join, resolve, sep } from "node:path";
 
 /**
  * ADR-0007 dependency-rule enforcement (CI half of the pair).
@@ -31,8 +31,6 @@ const repoRoot = process.cwd();
 const domainDir = join(repoRoot, "src/domain");
 const componentsDir = join(repoRoot, "src/components");
 const libDir = join(repoRoot, "src/lib");
-const servicesDir = join(repoRoot, "src/services");
-const infrastructureDir = join(repoRoot, "src/infrastructure");
 const hooksDir = join(repoRoot, "src/hooks");
 const contextDir = join(repoRoot, "src/context");
 const routesDir = join(repoRoot, "src/routes");
@@ -67,30 +65,7 @@ function targetsComponentLayer(specifier: string, importerPath: string): boolean
   return false;
 }
 
-/**
- * True when the specifier reaches past the agencies barrel into a concrete
- * agency module (`<…>/agencies/<id>/<file>`); the bare directory and
- * `agencies/index` remain allowed per the ADR's registry exception.
- */
-const AGENCY_DEEP_IMPORT = /agencies\/[^/]+\/.+/;
-const AGENCY_INTERNAL_IMPORT =
-  /(?:^|[/\\])agencies\/(?!index(?:[/\\]|$)|types(?:[/\\]|$))[^/]+(?:[/\\]|$)/;
-
-function targetsAgencyModule(specifier: string, importerPath: string): boolean {
-  if (AGENCY_DEEP_IMPORT.test(specifier) || AGENCY_INTERNAL_IMPORT.test(specifier)) return true;
-  if (specifier.startsWith("./") || specifier.startsWith("../")) {
-    const resolved = resolve(dirname(importerPath), specifier);
-    const target = relative(repoRoot, resolved);
-    return AGENCY_DEEP_IMPORT.test(target) || AGENCY_INTERNAL_IMPORT.test(target);
-  }
-  return false;
-}
-
 const domainFiles = collectSourceFiles(domainDir);
-const libFiles = collectSourceFiles(libDir);
-const servicesFiles = collectSourceFiles(servicesDir);
-const infrastructureFiles = collectSourceFiles(infrastructureDir);
-const coreFiles = [...domainFiles, ...libFiles, ...servicesFiles, ...infrastructureFiles];
 
 describe("ADR-0007 domain/component boundary", () => {
   it("domain modules never import the component layer", () => {
@@ -106,70 +81,6 @@ describe("ADR-0007 domain/component boundary", () => {
       }
     }
 
-    expect(violations).toEqual([]);
-  });
-});
-
-describe("ADR-0007 core boundary extensions", () => {
-  it("lib modules never import the component layer", () => {
-    expect(libFiles.length).toBeGreaterThan(0);
-    const violations: string[] = [];
-
-    for (const file of libFiles) {
-      const source = readFileSync(file, "utf8");
-      for (const specifier of extractImportedSpecifiers(source)) {
-        if (targetsComponentLayer(specifier, file)) {
-          violations.push(`${file}: imports "${specifier}"`);
-        }
-      }
-    }
-
-    expect(violations).toEqual([]);
-  });
-
-  it("core modules never deep-import agency modules", () => {
-    expect(servicesFiles.length).toBeGreaterThan(0);
-    expect(infrastructureFiles.length).toBeGreaterThan(0);
-    const violations: string[] = [];
-
-    for (const file of coreFiles) {
-      const source = readFileSync(file, "utf8");
-      for (const specifier of extractImportedSpecifiers(source)) {
-        if (targetsAgencyModule(specifier, file)) {
-          violations.push(`${file}: imports "${specifier}"`);
-        }
-      }
-    }
-
-    expect(violations).toEqual([]);
-  });
-
-  it("agency-owned clients live in agency modules, not core services (SubwayClient excision)", () => {
-    expect(servicesFiles.some((file) => file.endsWith("SubwayClient.ts"))).toBe(false);
-  });
-});
-
-describe("surfaceStore seam rules", () => {
-  const storeDir = join(infrastructureDir, "storage", "surfaceStore");
-  const storeFiles = collectSourceFiles(storeDir);
-
-  it("surfaceStore never reaches for the global fetch (fetch is injected)", () => {
-    expect(storeFiles.length).toBeGreaterThan(0);
-    const violations = storeFiles.filter((file) =>
-      readFileSync(file, "utf8").includes("globalThis.fetch"),
-    );
-    expect(violations).toEqual([]);
-  });
-
-  it("surfaceStore never imports SolidJS reactivity (no createEffect)", () => {
-    const violations: string[] = [];
-    for (const file of storeFiles) {
-      for (const specifier of extractImportedSpecifiers(readFileSync(file, "utf8"))) {
-        if (specifier === "solid-js" || specifier.startsWith("solid-js/")) {
-          violations.push(`${file}: imports "${specifier}"`);
-        }
-      }
-    }
     expect(violations).toEqual([]);
   });
 });

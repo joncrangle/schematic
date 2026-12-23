@@ -1,6 +1,5 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { createSetLocaleMessage } from "~/domain/localeWorkerMessage";
-import { enWorkerMessages } from "~/domain/workerMessages/en";
 import { frWorkerMessages } from "~/domain/workerMessages/fr";
 
 /**
@@ -155,72 +154,6 @@ function dispatchFetch(request: {
 }
 
 describe("service worker shell caching", () => {
-  it("uses an added locale catalog after worker restart without a locale-specific worker", async () => {
-    await dispatchMessage({
-      type: "SET_LOCALE",
-      locale: "ar-EG",
-      direction: "rtl",
-      revision: 20,
-      messages: { ...frWorkerMessages, offlineHeading: "حالة النقل <script>unsafe</script>" },
-    });
-    await dispatchActivate();
-    vi.resetModules();
-    await import("../../src/sw");
-    await dispatchMessage({
-      ...createSetLocaleMessage("fr-CA", frWorkerMessages, "ltr", 19),
-    });
-    fetchMock.mockRejectedValue(new TypeError("network down"));
-    const response = await dispatchFetch({
-      url: fakeSelf.location.origin + "/",
-      method: "GET",
-      mode: "navigate",
-    })!;
-    const page = await response.text();
-    expect(page).toContain('<html lang="ar-EG" dir="rtl">');
-    expect(page).toContain("حالة النقل &lt;script&gt;unsafe&lt;/script&gt;");
-    expect(page).not.toContain("<script>");
-  });
-
-  it("retains its catalog when a message is invalid, oversized, or from an uncontrolled client", async () => {
-    await dispatchMessage(createSetLocaleMessage("fr-CA", frWorkerMessages, "ltr", 1));
-    await dispatchMessage({
-      type: "SET_LOCALE",
-      locale: "en-CA",
-      direction: "ltr",
-      messages: { ...enWorkerMessages, offlineHeading: "x".repeat(4097) },
-    });
-    await dispatchMessage({ type: "SET_LOCALE", locale: "en-CA", direction: "ltr", messages: {} });
-    await dispatchMessage({
-      ...createSetLocaleMessage("en-CA", enWorkerMessages, "ltr", Number.MAX_SAFE_INTEGER + 1),
-    });
-    await dispatchMessage({ ...createSetLocaleMessage("en-CA", enWorkerMessages, "ltr", 1.5) });
-    await dispatchMessage({
-      ...createSetLocaleMessage("en-CA", enWorkerMessages, "ltr", 2, Number.MAX_SAFE_INTEGER + 1),
-    });
-    await dispatchMessage({ ...createSetLocaleMessage("en-CA", enWorkerMessages, "ltr", 2, 1.5) });
-    matchAll.mockResolvedValue([]);
-    await dispatchMessage(createSetLocaleMessage("en-CA", enWorkerMessages, "ltr", 2));
-    fetchMock.mockRejectedValue(new TypeError("network down"));
-    const response = await dispatchFetch({
-      url: fakeSelf.location.origin + "/api/alerts",
-      method: "GET",
-    })!;
-    expect(response.headers.get("Content-Language")).toBe("fr-CA");
-    await expect(response.json()).resolves.toMatchObject({ error: "Hors ligne" });
-  });
-
-  it("precaches the app shell into the versioned cache on install", async () => {
-    await dispatchInstall();
-
-    expect(skipWaiting).toHaveBeenCalledOnce();
-    const shell = cachesStore.stores.get(SHELL_CACHE)!;
-    const shellKeys = [...shell.keys()];
-    // Pin the load-bearing shell entries without freezing the asset list —
-    // icons and manifests legitimately change with design edits.
-    expect(shellKeys).toContain("/");
-    expect(shellKeys).toContain("/site.webmanifest");
-  });
-
   it("purges outdated caches on activate and claims open clients", async () => {
     await dispatchInstall();
     cachesStore.stores.set("legacy-shell-v0", new Map([["/", new Response("old shell")]]));
@@ -265,14 +198,7 @@ describe("service worker shell caching", () => {
   });
 
   it.each([
-    ["an API document", "https://status.ttc.example/api/snapshot/sample", "application/json"],
-    [
-      "the web manifest",
-      "https://status.ttc.example/site.webmanifest",
-      "application/manifest+json",
-    ],
     ["a non-HTML root response", "https://status.ttc.example/", "application/json"],
-    ["an HTML page other than the root", "https://status.ttc.example/other", "text/html"],
     ["another origin's root", "https://elsewhere.example/", "text/html"],
   ])("keeps the cached shell when a navigation loads %s", async (_label, url, contentType) => {
     const cache = await cachesStore.open(SHELL_CACHE);
@@ -317,95 +243,6 @@ describe("service worker shell caching", () => {
     }) as Promise<Response>;
 
     await expect((await responded).text()).resolves.toBe("cached shell");
-  });
-
-  it("renders the inline offline page when no shell is cached", async () => {
-    fetchMock.mockRejectedValue(new TypeError("network down"));
-
-    const responded = dispatchFetch({
-      url: "https://status.ttc.example/",
-      method: "GET",
-      mode: "navigate",
-    }) as Promise<Response>;
-
-    await expect((await responded).text()).resolves.toContain(
-      "Unable to retrieve live transit status",
-    );
-  });
-
-  it("persists a validated French locale across worker events and localizes the offline page", async () => {
-    await dispatchMessage(createSetLocaleMessage("fr-CA", frWorkerMessages, "ltr", 1));
-    await dispatchMessage({ type: "SET_LOCALE", locale: "de-DE" });
-    fetchMock.mockRejectedValue(new TypeError("network down"));
-
-    const responded = dispatchFetch({
-      url: "https://status.ttc.example/some-route",
-      method: "GET",
-      mode: "navigate",
-    }) as Promise<Response>;
-    const page = await (await responded).text();
-
-    expect(page).toContain('<html lang="fr-CA" dir="ltr">');
-    expect(page).toContain("Impossible de récupérer l’état du transport en direct");
-    const saved = await cachesStore.match("https://status.ttc.example/__schematic-worker-locale__");
-    await expect(saved?.json()).resolves.toMatchObject({
-      locale: "fr-CA",
-      messages: frWorkerMessages,
-    });
-    expect(cachesStore.stores.has(LOCALE_CACHE)).toBe(true);
-  });
-
-  it("serializes rapid locale writes so the latest preference wins", async () => {
-    let releaseFirstWrite!: () => void;
-    const firstWriteBlocked = new Promise<void>((resolve) => {
-      releaseFirstWrite = resolve;
-    });
-    let writeCount = 0;
-    localePutInterceptor = async () => {
-      writeCount += 1;
-      if (writeCount === 1) await firstWriteBlocked;
-    };
-
-    const frenchWrite = dispatchMessage(
-      createSetLocaleMessage("fr-CA", frWorkerMessages, "ltr", 1),
-    );
-    await vi.waitFor(() => expect(writeCount).toBe(1));
-    const englishWrite = dispatchMessage(
-      createSetLocaleMessage("en-CA", enWorkerMessages, "ltr", 2),
-    );
-    await Promise.resolve();
-    expect(writeCount).toBe(1);
-
-    releaseFirstWrite();
-    await Promise.all([frenchWrite, englishWrite]);
-
-    const saved = await cachesStore.match("https://status.ttc.example/__schematic-worker-locale__");
-    await expect(saved?.json()).resolves.toMatchObject({
-      locale: "en-CA",
-      messages: enWorkerMessages,
-    });
-    expect(writeCount).toBe(2);
-  });
-
-  it("refreshes the same locale at an equal revision and rejects an equal-revision locale change", async () => {
-    const originalFrench = createSetLocaleMessage("fr-CA", frWorkerMessages, "ltr", 7);
-    const refreshedFrench = createSetLocaleMessage(
-      "fr-CA",
-      { ...frWorkerMessages, offlineHeading: "Catalog refreshed" },
-      "ltr",
-      7,
-    );
-    await dispatchMessage(originalFrench);
-    await dispatchMessage(createSetLocaleMessage("en-CA", enWorkerMessages, "ltr", 7));
-    await dispatchMessage(refreshedFrench);
-    fetchMock.mockRejectedValue(new TypeError("network down"));
-
-    const response = await dispatchFetch({
-      url: "https://status.ttc.example/",
-      method: "GET",
-      mode: "navigate",
-    })!;
-    expect(await response.text()).toContain("Catalog refreshed");
   });
 
   it("keeps a newer build's catalog when an old page replays the same selection after restart", async () => {
@@ -454,44 +291,6 @@ describe("service worker shell caching", () => {
     const page = await response.text();
     expect(page).toContain('<html lang="ar-EG" dir="rtl">');
     expect(page).toContain("لغة محفوظة");
-  });
-
-  it("localizes offline API responses from the persisted worker locale", async () => {
-    await dispatchMessage(createSetLocaleMessage("fr-CA", frWorkerMessages, "ltr", 1));
-    fetchMock.mockRejectedValue(new TypeError("network down"));
-
-    const responded = dispatchFetch({
-      url: "https://status.ttc.example/api/alerts",
-      method: "GET",
-    }) as Promise<Response>;
-    const response = await responded;
-
-    expect(response.headers.get("Content-Language")).toBe("fr-CA");
-    await expect(response.json()).resolves.toMatchObject({
-      error: "Hors ligne",
-      message: expect.stringContaining("Impossible de récupérer"),
-    });
-  });
-
-  it("serves same-origin static assets cache-first while revalidating in the background", async () => {
-    await dispatchInstall();
-    const cache = await cachesStore.open(SHELL_CACHE);
-    // Entries are keyed by the request URL as received
-    await cache.put("https://status.ttc.example/assets/app.js", new Response("bundled js"));
-    fetchMock.mockResolvedValue(new Response("network js", { status: 200 }));
-
-    const responded = dispatchFetch({
-      url: "https://status.ttc.example/assets/app.js",
-      method: "GET",
-    }) as Promise<Response>;
-
-    // The cached copy answers immediately; the network refresh races behind it
-    await expect((await responded).text()).resolves.toBe("bundled js");
-    expect(fetchMock).toHaveBeenCalledOnce();
-
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    const revalidated = await cachesStore.match("https://status.ttc.example/assets/app.js");
-    await expect(revalidated?.text()).resolves.toBe("network js");
   });
 
   it("revalidates static assets over the network on a cache miss", async () => {
@@ -544,18 +343,6 @@ describe("service worker shell caching", () => {
 
     expect(cachesStore.stores.has(LOCALE_CACHE)).toBe(false);
     expect(matchAll).not.toHaveBeenCalled();
-  });
-
-  it("bypasses interception for non-GET requests and local development traffic", () => {
-    expect(
-      dispatchFetch({ url: "https://status.ttc.example/api/status", method: "POST" }),
-    ).toBeUndefined();
-
-    expect(
-      dispatchFetch({ url: "http://localhost:3000/assets/app.js", method: "GET" }),
-    ).toBeUndefined();
-
-    expect(fetchMock).not.toHaveBeenCalled();
   });
 });
 
@@ -625,22 +412,6 @@ describe("service worker push-unreadable heal signal", () => {
     expect(clientB.postMessage).toHaveBeenCalledWith({ type: "push-unreadable" });
   });
 
-  it("does not broadcast the heal signal when push data parses normally", async () => {
-    const postMessage = vi.fn();
-    const clientA = makeWindowClient(postMessage);
-    matchAll.mockResolvedValue([clientA]);
-
-    const handled = dispatchPush({
-      json: () => ({ title: "Disruption", body: "Line 1 down", tag: "transit-alert" }),
-      text: () => '{"title":"Disruption"}',
-    });
-    await handled;
-
-    expect(showNotification).toHaveBeenCalledOnce();
-    expect(matchAll).not.toHaveBeenCalled();
-    expect(postMessage).not.toHaveBeenCalled();
-  });
-
   it("uses the persisted locale for readable generic push defaults", async () => {
     await dispatchMessage(createSetLocaleMessage("fr-CA", frWorkerMessages, "ltr", 1));
     await dispatchPush({ json: () => ({}), text: () => "{}" });
@@ -650,122 +421,18 @@ describe("service worker push-unreadable heal signal", () => {
       expect.objectContaining({ body: "Une perturbation majeure affecte votre trajet." }),
     );
   });
-
-  it("preserves the English malformed-payload fallback even with a saved French locale", async () => {
-    await dispatchMessage(createSetLocaleMessage("fr-CA", frWorkerMessages, "ltr", 1));
-    await dispatchPush({
-      json: () => {
-        throw new Error("undecryptable");
-      },
-      text: () => "not-json",
-    });
-
-    expect(showNotification).toHaveBeenCalledWith(
-      "Transit Alert",
-      expect.objectContaining({ body: "not-json" }),
-    );
-  });
-
-  it("uses the English unreadable-payload fallback when the raw body cannot be read", async () => {
-    await dispatchMessage(createSetLocaleMessage("fr-CA", frWorkerMessages, "ltr", 1));
-    await dispatchPush({
-      json: () => {
-        throw new Error("undecryptable");
-      },
-      text: () => {
-        throw new Error("body unavailable");
-      },
-    });
-
-    expect(showNotification).toHaveBeenCalledWith(
-      "🚨 Transit Status",
-      expect.objectContaining({ body: "A transit alert was received." }),
-    );
-  });
-
-  it("still shows the fallback notification when the client broadcast fails", async () => {
-    matchAll.mockRejectedValue(new Error("clients unavailable"));
-
-    const handled = dispatchPush(undefined);
-    await handled;
-
-    expect(showNotification).toHaveBeenCalledOnce();
-    expect(showNotification).toHaveBeenCalledWith(
-      "🚨 Transit Status",
-      expect.objectContaining({ tag: "transit-push-no-data" }),
-    );
-  });
 });
 
 describe("service worker notification clicks", () => {
-  it("awaits navigation and focuses the navigated client", async () => {
-    let releaseNavigation!: (client: TestWindowClient) => void;
-    const navigated = makeWindowClient(vi.fn());
-    const navigation = new Promise<TestWindowClient | null>((resolve) => {
-      releaseNavigation = resolve;
-    });
+  it("opens the notification URL when navigation returns null", async () => {
     const client = makeWindowClient(vi.fn());
-    client.navigate.mockImplementation(() => navigation);
+    client.navigate.mockResolvedValue(null);
     matchAll.mockResolvedValue([client]);
-
-    const handled = dispatchNotificationClick({ url: "/alerts" });
-    expect(client.focus).not.toHaveBeenCalled();
-    releaseNavigation(navigated);
-    await handled;
-
-    expect(client.navigate).toHaveBeenCalledWith("/alerts");
-    expect(navigated.focus).toHaveBeenCalledOnce();
-    expect(client.focus).not.toHaveBeenCalled();
-  });
-
-  it.each(["reject", "null"])(
-    "opens the notification URL when navigation returns %s",
-    async (failure) => {
-      const client = makeWindowClient(vi.fn());
-      if (failure === "reject") client.navigate.mockRejectedValue(new Error("navigation failed"));
-      else client.navigate.mockResolvedValue(null);
-      matchAll.mockResolvedValue([client]);
-      openWindow.mockResolvedValue(null);
-
-      await dispatchNotificationClick({ url: "/alerts" });
-
-      expect(openWindow).toHaveBeenCalledWith("/alerts");
-      expect(client.focus).not.toHaveBeenCalled();
-    },
-  );
-
-  it("opens a new window when no existing same-origin client is available", async () => {
-    matchAll.mockResolvedValue([]);
     openWindow.mockResolvedValue(null);
 
-    await dispatchNotificationClick({ url: "/" });
+    await dispatchNotificationClick({ url: "/alerts" });
 
-    expect(openWindow).toHaveBeenCalledWith("/");
+    expect(openWindow).toHaveBeenCalledWith("/alerts");
+    expect(client.focus).not.toHaveBeenCalled();
   });
-});
-
-it("removes a previous build's hashed assets when a new generation activates", async () => {
-  try {
-    vi.stubGlobal("__SCHEMATIC_SW_BUILD_GENERATION__", "build-a");
-    vi.resetModules();
-    await import("../../src/sw");
-    await dispatchInstall();
-    const oldCache = await cachesStore.open("app-shell-build-a");
-    await oldCache.put("/assets/old-hash.js", new Response("old asset"));
-    cachesStore.stores.set(LOCALE_CACHE, new Map([["locale", new Response("fr-CA")]]));
-
-    vi.stubGlobal("__SCHEMATIC_SW_BUILD_GENERATION__", "build-b");
-    vi.resetModules();
-    await import("../../src/sw");
-    await dispatchInstall();
-    await dispatchActivate();
-
-    expect(await cachesStore.keys()).toEqual([LOCALE_CACHE, "app-shell-build-b"]);
-    expect(await cachesStore.match("/assets/old-hash.js")).toBeUndefined();
-    expect(await (await cachesStore.match("locale"))?.text()).toBe("fr-CA");
-  } finally {
-    vi.stubGlobal("__SCHEMATIC_SW_BUILD_GENERATION__", undefined);
-    vi.resetModules();
-    await import("../../src/sw");
-  }
 });

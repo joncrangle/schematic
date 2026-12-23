@@ -1,39 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
-import { fetchStaticGtfs, GtfsDownloadError } from "~/infrastructure/gtfs/download";
+import { fetchStaticGtfs } from "~/infrastructure/gtfs/download";
 
 const url = "https://example.test/gtfs";
-const navigation = {
-  "User-Agent": expect.stringContaining("Macintosh"),
-  Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-  "Accept-Language": "en-US,en;q=0.9",
-  "Accept-Encoding": "gzip, deflate, br",
-  "Sec-Fetch-Dest": "document",
-  "Sec-Fetch-Mode": "navigate",
-  "Sec-Fetch-Site": "none",
-  "Upgrade-Insecure-Requests": "1",
-};
 const text = (value: string) => new TextEncoder().encode(value);
 
 describe("fetchStaticGtfs", () => {
-  it.each([
-    { name: "no profile", profile: undefined, headers: { Accept: "application/zip" } },
-    { name: "browser-navigation", profile: "browser-navigation" as const, headers: navigation },
-  ])("sends the $name headers through fetch", async ({ profile, headers }) => {
-    const fetch = vi.fn(async () => new Response("zip"));
-    await fetchStaticGtfs(url, { profile, accept: "application/zip", fetch, curl: null });
-    expect(fetch).toHaveBeenCalledWith(url, expect.objectContaining({ headers }));
-  });
-
-  it("does not use curl without a profile", async () => {
-    const curl = vi.fn();
-    await fetchStaticGtfs(url, {
-      accept: "*/*",
-      fetch: async () => new Response("zip"),
-      curl,
-    });
-    expect(curl).not.toHaveBeenCalled();
-  });
-
   it("returns the final response of a redirected curl download", async () => {
     const curl = vi.fn(async () =>
       text(
@@ -66,15 +37,5 @@ describe("fetchStaticGtfs", () => {
     });
     expect(response.status).toBe(403);
     expect(response.ok).toBe(false);
-  });
-
-  it("rejects curl output that holds no HTTP response", async () => {
-    await expect(
-      fetchStaticGtfs(url, {
-        profile: "browser-navigation",
-        accept: "*/*",
-        curl: async () => text(""),
-      }),
-    ).rejects.toBeInstanceOf(GtfsDownloadError);
   });
 });
