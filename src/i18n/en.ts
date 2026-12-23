@@ -311,6 +311,7 @@ export const en = {
   Oregon: "Oregon",
   Arizona: "Arizona",
   Hawaii: "Hawaii",
+  Idaho: "Idaho",
   Washington: "Washington",
   Kentucky: "Kentucky",
   Oklahoma: "Oklahoma",

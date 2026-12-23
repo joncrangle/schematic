@@ -3735,6 +3735,29 @@
       },
       "tripBuckets": 1
     },
+    "valley-regional-transit": {
+      "sourceHash": "d728b612a230545467dc68caa428985bfefaa9f2d737dbd1cbb3849b65c78211",
+      "generation": "f9544bec3bf18037c365419486966174cd55487c7d97dad57b5d97b19e105b89",
+      "trips": {
+        "0": {
+          "hash": "9e93b8389e80fd142cc2041d0b97728bfeaa38cb5c67f116b8d3fe80a3df22a1",
+          "bytes": 40132
+        },
+        "1": {
+          "hash": "cabf801b1df181827e93d55f2f7c87483b5c36a6c221502d84d1b8089a342ee5",
+          "bytes": 39623
+        },
+        "2": {
+          "hash": "0e3dc97b7cbc00cefc0b7a2e9e613c34bdb41fadc20fc017e63039913d5a5f92",
+          "bytes": 42715
+        },
+        "3": {
+          "hash": "2b948eb4e623eadc4f247bced582fcbee90d3739cfde17286c341691e12aca10",
+          "bytes": 41831
+        }
+      },
+      "tripBuckets": 4
+    },
     "valley-transit-appleton": {
       "sourceHash": "cf0feba4cf5301ef33695a1b403d5730c2a6e4480d2ac08a7efa918f130640a6",
       "generation": "90ad7789641fcdb05bf6a4ae21b6f25e408a8096dae318772cc039c69e26670e",
