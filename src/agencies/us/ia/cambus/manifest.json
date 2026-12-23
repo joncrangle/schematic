@@ -1,0 +1,404 @@
+{
+  "id": "cambus",
+  "name": "CAMBUS",
+  "shortName": "CAMBUS",
+  "serviceArea": "University of Iowa campus, Iowa City, Iowa",
+  "brandColor": "#B58A00",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ia"
+  },
+  "bounds": [
+    {
+      "minLat": 41.65555,
+      "maxLat": 41.65663,
+      "minLon": -91.56948,
+      "maxLon": -91.56403
+    },
+    {
+      "minLat": 41.65558,
+      "maxLat": 41.65618,
+      "minLon": -91.55971,
+      "maxLon": -91.55911
+    },
+    {
+      "minLat": 41.65653,
+      "maxLat": 41.65885,
+      "minLon": -91.54778,
+      "maxLon": -91.5435
+    },
+    {
+      "minLat": 41.65661,
+      "maxLat": 41.65721,
+      "minLon": -91.57278,
+      "maxLon": -91.57218
+    },
+    {
+      "minLat": 41.65669,
+      "maxLat": 41.65729,
+      "minLon": -91.5543,
+      "maxLon": -91.5537
+    },
+    {
+      "minLat": 41.65908,
+      "maxLat": 41.66045,
+      "minLon": -91.53805,
+      "maxLon": -91.53571
+    },
+    {
+      "minLat": 41.65936,
+      "maxLat": 41.66016,
+      "minLon": -91.55226,
+      "maxLon": -91.55144
+    },
+    {
+      "minLat": 41.65968,
+      "maxLat": 41.66029,
+      "minLon": -91.57805,
+      "maxLon": -91.57602
+    },
+    {
+      "minLat": 41.66071,
+      "maxLat": 41.66402,
+      "minLon": -91.53495,
+      "maxLon": -91.5343
+    },
+    {
+      "minLat": 41.66077,
+      "maxLat": 41.66312,
+      "minLon": -91.56133,
+      "maxLon": -91.55515
+    },
+    {
+      "minLat": 41.66093,
+      "maxLat": 41.66287,
+      "minLon": -91.5408,
+      "maxLon": -91.53528
+    },
+    {
+      "minLat": 41.66125,
+      "maxLat": 41.66315,
+      "minLon": -91.5835,
+      "maxLon": -91.58017
+    },
+    {
+      "minLat": 41.66205,
+      "maxLat": 41.66268,
+      "minLon": -91.54919,
+      "maxLon": -91.54804
+    },
+    {
+      "minLat": 41.66217,
+      "maxLat": 41.66374,
+      "minLon": -91.54858,
+      "maxLon": -91.5432
+    },
+    {
+      "minLat": 41.6626,
+      "maxLat": 41.66394,
+      "minLon": -91.55418,
+      "maxLon": -91.54862
+    },
+    {
+      "minLat": 41.66412,
+      "maxLat": 41.66615,
+      "minLon": -91.5787,
+      "maxLon": -91.57367
+    },
+    {
+      "minLat": 41.66455,
+      "maxLat": 41.66925,
+      "minLon": -91.54141,
+      "maxLon": -91.53892
+    },
+    {
+      "minLat": 41.66541,
+      "maxLat": 41.66843,
+      "minLon": -91.5349,
+      "maxLon": -91.53269
+    },
+    {
+      "minLat": 41.66749,
+      "maxLat": 41.66992,
+      "minLon": -91.56785,
+      "maxLon": -91.56486
+    },
+    {
+      "minLat": 41.67043,
+      "maxLat": 41.67159,
+      "minLon": -91.53858,
+      "maxLon": -91.53435
+    },
+    {
+      "minLat": 41.6766,
+      "maxLat": 41.6772,
+      "minLon": -91.53229,
+      "maxLon": -91.53169
+    },
+    {
+      "minLat": 41.68102,
+      "maxLat": 41.68233,
+      "minLon": -91.56622,
+      "maxLon": -91.56527
+    },
+    {
+      "minLat": 41.69265,
+      "maxLat": 41.69327,
+      "minLon": -91.56866,
+      "maxLon": -91.56794
+    },
+    {
+      "minLat": 41.69304,
+      "maxLat": 41.69382,
+      "minLon": -91.5767,
+      "maxLon": -91.5704
+    },
+    {
+      "minLat": 41.69465,
+      "maxLat": 41.69644,
+      "minLon": -91.58347,
+      "maxLon": -91.58023
+    },
+    {
+      "minLat": 41.69493,
+      "maxLat": 41.69568,
+      "minLon": -91.58677,
+      "maxLon": -91.58607
+    },
+    {
+      "minLat": 41.69607,
+      "maxLat": 41.6989,
+      "minLon": -91.59139,
+      "maxLon": -91.58896
+    },
+    {
+      "minLat": 41.6982,
+      "maxLat": 41.70048,
+      "minLon": -91.58656,
+      "maxLon": -91.58461
+    },
+    {
+      "minLat": 41.70403,
+      "maxLat": 41.70482,
+      "minLon": -91.58879,
+      "maxLon": -91.58789
+    },
+    {
+      "minLat": 41.70435,
+      "maxLat": 41.70874,
+      "minLon": -91.59758,
+      "maxLon": -91.59665
+    },
+    {
+      "minLat": 41.70593,
+      "maxLat": 41.70849,
+      "minLon": -91.60513,
+      "maxLon": -91.60118
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Downtown Interchange",
+      "lat": 41.660148,
+      "lon": -91.53601
+    },
+    {
+      "name": "Research Park",
+      "lat": 41.708442,
+      "lon": -91.597279
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "University of Iowa CAMBUS, data via GMV Syncromatics",
+    "url": "https://transportation.uiowa.edu/cambus",
+    "license": "No explicit licence or reuse terms were found for these keyless feeds.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["5474", "5473", "2370", "2373", "2433", "2432", "2368"],
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "CAMBUS GTFS",
+        "url": "https://cambus.syncromatics.com/gtfs",
+        "cacheFileName": "cambus-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#B58A00",
+    "defaultTextColor": "#000000"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://cambus.syncromatics.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://cambus.syncromatics.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://cambus.syncromatics.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://transportation.uiowa.edu/cambus/alerts",
+      "coverage": "partial",
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".views-row"
+      },
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "requestTimeoutMs": 8000,
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Chicago",
+    "lineIds": ["31", "32", "34", "35", "36", "41", "42", "43", "51", "52", "53", "54"],
+    "routeLineMap": {
+      "2369": "31",
+      "5474": "31",
+      "5598": "31",
+      "2332": "32",
+      "5473": "32",
+      "5599": "32",
+      "2370": "34",
+      "2365": "35",
+      "2366": "36",
+      "2373": "41",
+      "2433": "42",
+      "2372": "43",
+      "2432": "51",
+      "2368": "52",
+      "2379": "53",
+      "2377": "54"
+    },
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won\u2019t run",
+            "won\u2019t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 65,
+        "match": {
+          "textIncludes": ["buses do not run"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

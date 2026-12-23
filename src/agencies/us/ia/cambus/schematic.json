@@ -1,0 +1,599 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 880,
+  "lines": [
+    {
+      "id": "31",
+      "name": "Red Route",
+      "color": "#FF0303",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 680,
+          "y": 420
+        },
+        {
+          "x": 740,
+          "y": 420
+        },
+        {
+          "x": 860,
+          "y": 300
+        },
+        {
+          "x": 940,
+          "y": 220
+        },
+        {
+          "x": 1040,
+          "y": 220
+        },
+        {
+          "x": 1040,
+          "y": 460
+        },
+        {
+          "x": 1000,
+          "y": 500
+        },
+        {
+          "x": 920,
+          "y": 580
+        },
+        {
+          "x": 680,
+          "y": 580
+        },
+        {
+          "x": 600,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "name": "Blue Route",
+      "color": "#002AFF",
+      "points": [
+        {
+          "x": 600,
+          "y": 514
+        },
+        {
+          "x": 680,
+          "y": 434
+        },
+        {
+          "x": 740,
+          "y": 434
+        },
+        {
+          "x": 874,
+          "y": 300
+        },
+        {
+          "x": 940,
+          "y": 234
+        },
+        {
+          "x": 1026,
+          "y": 234
+        },
+        {
+          "x": 1026,
+          "y": 460
+        },
+        {
+          "x": 1000,
+          "y": 486
+        },
+        {
+          "x": 920,
+          "y": 566
+        },
+        {
+          "x": 680,
+          "y": 566
+        },
+        {
+          "x": 600,
+          "y": 514
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "name": "Research Park",
+      "color": "#E04403",
+      "points": [
+        {
+          "x": 700,
+          "y": 420
+        },
+        {
+          "x": 700,
+          "y": 220
+        },
+        {
+          "x": 620,
+          "y": 140
+        },
+        {
+          "x": 200,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "name": "Hawk Lot-Hospital",
+      "color": "#00A497",
+      "points": [
+        {
+          "x": 160,
+          "y": 500
+        },
+        {
+          "x": 600,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "name": "Hawkeye-Pentacrest",
+      "color": "#0762C8",
+      "points": [
+        {
+          "x": 160,
+          "y": 500
+        },
+        {
+          "x": 300,
+          "y": 360
+        },
+        {
+          "x": 640,
+          "y": 360
+        },
+        {
+          "x": 700,
+          "y": 420
+        },
+        {
+          "x": 760,
+          "y": 480
+        },
+        {
+          "x": 980,
+          "y": 480
+        },
+        {
+          "x": 1000,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "51",
+      "name": "Hospital-Finkbine/Arena",
+      "color": "#00B800",
+      "points": [
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 520,
+          "y": 580
+        },
+        {
+          "x": 300,
+          "y": 580
+        },
+        {
+          "x": 380,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "52",
+      "name": "Finkbine-Pentacrest",
+      "color": "#00C65E",
+      "points": [
+        {
+          "x": 1000,
+          "y": 500
+        },
+        {
+          "x": 920,
+          "y": 520
+        },
+        {
+          "x": 780,
+          "y": 520
+        },
+        {
+          "x": 700,
+          "y": 440
+        },
+        {
+          "x": 520,
+          "y": 440
+        },
+        {
+          "x": 380,
+          "y": 580
+        },
+        {
+          "x": 300,
+          "y": 580
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown",
+      "name": "Downtown Interchange",
+      "x": 1000,
+      "y": 500,
+      "lines": ["31", "32", "42", "52"],
+      "label": {
+        "x": 1064,
+        "y": 506,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wctc",
+      "name": "West Campus Transit Center",
+      "x": 600,
+      "y": 500,
+      "lines": ["31", "32", "41", "51"],
+      "label": {
+        "x": 600,
+        "y": 626,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "health-sciences",
+      "name": "Health Sciences / VA",
+      "x": 700,
+      "y": 420,
+      "lines": ["31", "32", "34", "42", "52"],
+      "label": {
+        "x": 766,
+        "y": 458,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hancher",
+      "name": "Hancher",
+      "x": 860,
+      "y": 300,
+      "lines": ["31", "32"],
+      "label": {
+        "x": 834,
+        "y": 296,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mayflower",
+      "name": "Mayflower Hall",
+      "x": 1040,
+      "y": 220,
+      "lines": ["31", "32"],
+      "label": {
+        "x": 1040,
+        "y": 184,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "research-park",
+      "name": "Kirkwood / Research Park",
+      "x": 200,
+      "y": 140,
+      "lines": ["34"],
+      "label": {
+        "x": 200,
+        "y": 108,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "carver",
+      "name": "Carver Hawkeye Arena",
+      "x": 520,
+      "y": 440,
+      "lines": ["52"],
+      "label": {
+        "x": 494,
+        "y": 446,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "arena",
+      "name": "Arena Lots",
+      "x": 380,
+      "y": 500,
+      "lines": ["41", "51"],
+      "label": {
+        "x": 360,
+        "y": 476,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "finkbine",
+      "name": "Finkbine Lots",
+      "x": 300,
+      "y": 580,
+      "lines": ["51", "52"],
+      "label": {
+        "x": 300,
+        "y": 618,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hawk-lot",
+      "name": "Hawk Lot",
+      "x": 160,
+      "y": 500,
+      "lines": ["41", "42"],
+      "label": {
+        "x": 160,
+        "y": 536,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "aspire",
+      "name": "Aspire",
+      "x": 300,
+      "y": 360,
+      "lines": ["42"],
+      "label": {
+        "x": 280,
+        "y": 346,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "31": ["wctc", "health-sciences", "hancher", "mayflower", "downtown"],
+    "32": ["wctc", "health-sciences", "hancher", "mayflower", "downtown"],
+    "34": ["health-sciences", "research-park"],
+    "41": ["hawk-lot", "arena", "wctc"],
+    "42": ["hawk-lot", "aspire", "health-sciences", "downtown"],
+    "51": ["wctc", "finkbine", "arena"],
+    "52": ["downtown", "health-sciences", "carver", "finkbine"]
+  },
+  "stationAliases": {
+    "id:3076295": "wctc",
+    "id:3077220": "wctc",
+    "id:10439048": "health-sciences",
+    "id:10439047": "health-sciences",
+    "id:2533941": "health-sciences",
+    "id:2529505": "downtown",
+    "id:2534000": "hancher",
+    "id:2534005": "hancher",
+    "id:2534003": "hancher",
+    "id:2533960": "mayflower",
+    "id:10879065": "research-park",
+    "id:2533988": "carver",
+    "id:2533981": "arena",
+    "id:2533982": "arena",
+    "id:2533983": "arena",
+    "id:2533984": "finkbine",
+    "id:2533985": "finkbine",
+    "id:2533986": "finkbine",
+    "id:5306451": "hawk-lot",
+    "id:2563594": "aspire"
+  },
+  "badges": [
+    {
+      "line": "31",
+      "num": "31",
+      "x": 1076,
+      "y": 340,
+      "color": "#FF0303",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "32",
+      "num": "32",
+      "x": 990,
+      "y": 340,
+      "color": "#002AFF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "34",
+      "num": "34",
+      "x": 420,
+      "y": 172,
+      "color": "#E04403",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "41",
+      "num": "41",
+      "x": 240,
+      "y": 468,
+      "color": "#00A497",
+      "textColor": "#000000"
+    },
+    {
+      "line": "42",
+      "num": "42",
+      "x": 460,
+      "y": 328,
+      "color": "#0762C8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "51",
+      "num": "51",
+      "x": 440,
+      "y": 614,
+      "color": "#00B800",
+      "textColor": "#000000"
+    },
+    {
+      "line": "52",
+      "num": "52",
+      "x": 600,
+      "y": 408,
+      "color": "#00C65E",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 80,
+      "maxX": 1240,
+      "minY": 60,
+      "maxY": 660
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -91.5832,
+    "refLonEast": -91.536,
+    "refXWest": 160,
+    "refXEast": 1000,
+    "refLatNorth": 41.7084,
+    "refLatSouth": 41.6601,
+    "refYNorth": 140,
+    "refYSouth": 500
+  },
+  "stationIndex": [
+    {
+      "id": "arena",
+      "schematicId": "arena",
+      "name": "Arena Lots",
+      "lat": 41.662379,
+      "lon": -91.555479,
+      "lines": ["41", "51"],
+      "platformIds": ["2533981", "2533982", "2533983"],
+      "departureRouteIds": ["2368", "2373", "2379", "2432"]
+    },
+    {
+      "id": "2563594",
+      "schematicId": "aspire",
+      "name": "Aspire",
+      "lat": 41.665846,
+      "lon": -91.573974,
+      "lines": ["42"],
+      "platformIds": ["2563594"],
+      "departureRouteIds": ["2433"]
+    },
+    {
+      "id": "2533988",
+      "schematicId": "carver",
+      "name": "Carver Hawkeye Arena",
+      "lat": 41.663635,
+      "lon": -91.553702,
+      "lines": ["52"],
+      "platformIds": ["2533988"],
+      "departureRouteIds": ["2368", "2379", "2433", "5473"]
+    },
+    {
+      "id": "2529505",
+      "schematicId": "downtown",
+      "name": "Downtown Interchange",
+      "lat": 41.660148,
+      "lon": -91.53601,
+      "lines": ["31", "32", "42", "52"],
+      "platformIds": ["2529505"],
+      "departureRouteIds": ["2368", "2433", "5474"]
+    },
+    {
+      "id": "finkbine",
+      "schematicId": "finkbine",
+      "name": "Finkbine Lots",
+      "lat": 41.662822,
+      "lon": -91.558787,
+      "lines": ["51", "52"],
+      "platformIds": ["2533984", "2533985", "2533986"],
+      "departureRouteIds": ["2368", "2379", "2432"]
+    },
+    {
+      "id": "hancher",
+      "schematicId": "hancher",
+      "name": "Hancher",
+      "lat": 41.671226,
+      "lon": -91.538204,
+      "lines": ["31", "32"],
+      "platformIds": ["2534000", "2534003", "2534005"],
+      "departureRouteIds": ["5473", "5474"]
+    },
+    {
+      "id": "5306451",
+      "schematicId": "hawk-lot",
+      "name": "Hawk Lot",
+      "lat": 41.662847,
+      "lon": -91.583203,
+      "lines": ["41", "42"],
+      "platformIds": ["5306451"],
+      "departureRouteIds": ["2373", "2433"]
+    },
+    {
+      "id": "health-sciences",
+      "schematicId": "health-sciences",
+      "name": "Health Sciences / VA",
+      "lat": 41.662386,
+      "lon": -91.548729,
+      "lines": ["31", "32", "34", "42", "52"],
+      "platformIds": ["10439047", "10439048", "2533941"],
+      "departureRouteIds": ["2368", "2370", "2379", "2433", "5473"]
+    },
+    {
+      "id": "10879065",
+      "schematicId": "research-park",
+      "name": "Kirkwood / Research Park",
+      "lat": 41.708442,
+      "lon": -91.597279,
+      "lines": ["34"],
+      "platformIds": ["10879065"],
+      "departureRouteIds": ["2370"]
+    },
+    {
+      "id": "2533960",
+      "schematicId": "mayflower",
+      "name": "Mayflower Hall",
+      "lat": 41.676897,
+      "lon": -91.531995,
+      "lines": ["31", "32"],
+      "platformIds": ["2533960"],
+      "departureRouteIds": ["5473", "5474"]
+    },
+    {
+      "id": "wctc",
+      "schematicId": "wctc",
+      "name": "West Campus Transit Center",
+      "lat": 41.659661,
+      "lon": -91.551744,
+      "lines": ["31", "32", "41", "51"],
+      "platformIds": ["3076295", "3077220"],
+      "departureRouteIds": ["2373", "2432", "5473", "5474"]
+    }
+  ]
+}

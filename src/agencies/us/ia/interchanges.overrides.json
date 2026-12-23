@@ -1,5 +1,127 @@
 {
-  "boardingIdentityAgencyIds": ["coralville-transit", "iowa-city-transit"],
-  "hubs": [],
-  "exclusions": []
+  "boardingIdentityAgencyIds": ["cambus", "coralville-transit", "iowa-city-transit"],
+  "hubs": [
+    {
+      "id": "coralville-transit-iowa-city-transit-carverhawkeyearena",
+      "endpoints": [
+        {
+          "agencyId": "cambus",
+          "stationId": "carver",
+          "stationName": "Carver Hawkeye Arena",
+          "feedStopIds": ["2533988"]
+        },
+        {
+          "agencyId": "coralville-transit",
+          "stationId": "carver-hawkeye-arena",
+          "stationName": "Carver Hawkeye Arena"
+        },
+        {
+          "agencyId": "iowa-city-transit",
+          "stationName": "Elliot St @ Carver Hawkeye Arena",
+          "feedStopIds": ["2570391"]
+        }
+      ]
+    },
+    {
+      "id": "coralville-transit-iowa-city-transit-downtowninterchange",
+      "endpoints": [
+        {
+          "agencyId": "cambus",
+          "stationId": "downtown",
+          "stationName": "Downtown Interchange",
+          "feedStopIds": ["2529505"]
+        },
+        {
+          "agencyId": "coralville-transit",
+          "stationId": "downtown-interchange",
+          "stationName": "Downtown Interchange",
+          "feedStopIds": ["2533754"]
+        },
+        {
+          "agencyId": "iowa-city-transit",
+          "stationId": "downtown-interchange",
+          "stationName": "Downtown Interchange",
+          "feedStopIds": ["2534044", "2534045"]
+        }
+      ]
+    },
+    {
+      "id": "coralville-transit-iowa-city-transit-vahospital",
+      "endpoints": [
+        {
+          "agencyId": "cambus",
+          "stationId": "health-sciences",
+          "stationName": "Health Sciences / VA",
+          "feedStopIds": ["2533941"]
+        },
+        {
+          "agencyId": "coralville-transit",
+          "stationId": "va-hospital",
+          "stationName": "VA Hospital"
+        },
+        {
+          "agencyId": "iowa-city-transit",
+          "stationName": "Newton Rd @ VA Hospital",
+          "feedStopIds": ["2534049", "2534050"]
+        }
+      ]
+    },
+    {
+      "id": "cambus-iowa-city-transit-merf",
+      "endpoints": [
+        {
+          "agencyId": "cambus",
+          "stationName": "MERF",
+          "feedStopIds": ["2533943"]
+        },
+        {
+          "agencyId": "iowa-city-transit",
+          "stationName": "Newton Rd @ MERF",
+          "feedStopIds": ["2534051"]
+        }
+      ]
+    },
+    {
+      "id": "cambus-iowa-city-transit-uimainhospital",
+      "endpoints": [
+        {
+          "agencyId": "cambus",
+          "stationId": "wctc",
+          "stationName": "West Campus Transit Center",
+          "feedStopIds": ["3076295", "3077220"]
+        },
+        {
+          "agencyId": "iowa-city-transit",
+          "stationId": "ui-main-hospital",
+          "stationName": "UI Main Hospital"
+        }
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "left": {
+        "agencyId": "cambus",
+        "stationName": "MERF",
+        "feedStopIds": ["2533943"]
+      },
+      "right": {
+        "agencyId": "coralville-transit",
+        "stationId": "va-hospital",
+        "stationName": "VA Hospital"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "iowa-city-transit",
+        "stationName": "Newton Rd @ MERF",
+        "feedStopIds": ["2534051"]
+      },
+      "right": {
+        "agencyId": "coralville-transit",
+        "stationId": "va-hospital",
+        "stationName": "VA Hospital"
+      }
+    }
+  ]
 }
