@@ -5090,6 +5090,23 @@
     ]
   },
   {
+    "id": "flixbus-us-maple-grove-transit-maplegrovetransit",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Maple Grove Transit Station",
+        "feedStopIds": [
+          "17eb90c5-c802-4b64-b3bb-1b3e4d472977"
+        ]
+      },
+      {
+        "agencyId": "maple-grove-transit",
+        "stationName": "Maple Grove Transit Station",
+        "stationId": "maple-grove"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-merced-the-bus-mercedtranspo",
     "endpoints": [
       {
