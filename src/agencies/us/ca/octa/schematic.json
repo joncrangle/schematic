@@ -1,0 +1,1423 @@
+{
+  "viewBoxWidth": 1700,
+  "viewBoxHeight": 1980,
+  "lines": [
+    {
+      "id": "50",
+      "name": "Long Beach – Orange",
+      "color": "#00AFF2",
+      "points": [
+        {
+          "x": 80,
+          "y": 560
+        },
+        {
+          "x": 190,
+          "y": 450
+        },
+        {
+          "x": 1200,
+          "y": 450
+        },
+        {
+          "x": 1300,
+          "y": 350
+        }
+      ]
+    },
+    {
+      "id": "64",
+      "name": "Huntington Beach – Tustin",
+      "color": "#00AFF2",
+      "points": [
+        {
+          "x": 240,
+          "y": 820
+        },
+        {
+          "x": 300,
+          "y": 760
+        },
+        {
+          "x": 1340,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "57",
+      "name": "Brea – Newport Beach",
+      "color": "#00AFF2",
+      "points": [
+        {
+          "x": 880,
+          "y": 60
+        },
+        {
+          "x": 880,
+          "y": 1080
+        },
+        {
+          "x": 980,
+          "y": 1180
+        },
+        {
+          "x": 980,
+          "y": 1320
+        }
+      ]
+    },
+    {
+      "id": "529",
+      "name": "Rapid Fullerton – Huntington Beach",
+      "color": "#00AFF2",
+      "points": [
+        {
+          "x": 380,
+          "y": 180
+        },
+        {
+          "x": 300,
+          "y": 260
+        },
+        {
+          "x": 300,
+          "y": 760
+        },
+        {
+          "x": 240,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "id": "553",
+      "name": "Rapid Anaheim – Costa Mesa",
+      "color": "#00AFF2",
+      "points": [
+        {
+          "x": 632,
+          "y": 370
+        },
+        {
+          "x": 632,
+          "y": 438
+        },
+        {
+          "x": 1048,
+          "y": 438
+        },
+        {
+          "x": 1120,
+          "y": 510
+        },
+        {
+          "x": 1120,
+          "y": 960
+        },
+        {
+          "x": 1070,
+          "y": 1010
+        },
+        {
+          "x": 880,
+          "y": 1010
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "Long Beach – San Clemente",
+      "color": "#00AFF2",
+      "points": [
+        {
+          "x": 80,
+          "y": 560
+        },
+        {
+          "x": 80,
+          "y": 920
+        },
+        {
+          "x": 480,
+          "y": 1320
+        },
+        {
+          "x": 980,
+          "y": 1320
+        },
+        {
+          "x": 1540,
+          "y": 1880
+        }
+      ]
+    },
+    {
+      "id": "543",
+      "name": "Rapid Fullerton – Santa Ana",
+      "color": "#F48221",
+      "points": [
+        {
+          "x": 620,
+          "y": 160
+        },
+        {
+          "x": 620,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "560",
+      "name": "Rapid Long Beach – Santa Ana",
+      "color": "#F48221",
+      "points": [
+        {
+          "x": 160,
+          "y": 640
+        },
+        {
+          "x": 1120,
+          "y": 640
+        },
+        {
+          "x": 1190,
+          "y": 710
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "fullerton-pr",
+      "name": "Fullerton Park & Ride",
+      "x": 380,
+      "y": 180,
+      "lines": ["529"],
+      "label": {
+        "x": 380,
+        "y": 150,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "beach-lincoln",
+      "name": "Beach & Lincoln",
+      "x": 300,
+      "y": 290,
+      "lines": ["529"],
+      "label": {
+        "x": 328,
+        "y": 290,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "beach-katella",
+      "name": "Beach & Katella",
+      "x": 300,
+      "y": 450,
+      "lines": ["529", "50"],
+      "label": {
+        "x": 328,
+        "y": 430,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "beach-westminster",
+      "name": "Beach & Westminster",
+      "x": 300,
+      "y": 640,
+      "lines": ["529", "560"],
+      "label": {
+        "x": 328,
+        "y": 620,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "beach-bolsa",
+      "name": "Beach & Bolsa",
+      "x": 300,
+      "y": 760,
+      "lines": ["529", "64"],
+      "label": {
+        "x": 328,
+        "y": 740,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "goldenwest-tc",
+      "name": "Goldenwest Transit Center",
+      "x": 240,
+      "y": 820,
+      "lines": ["529", "64"],
+      "label": {
+        "x": 268,
+        "y": 832,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fullerton-tc",
+      "name": "Fullerton Transit Center",
+      "x": 620,
+      "y": 160,
+      "lines": ["543"],
+      "label": {
+        "x": 620,
+        "y": 130,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "harbor-lincoln",
+      "name": "Harbor & Lincoln",
+      "x": 620,
+      "y": 290,
+      "lines": ["543"],
+      "label": {
+        "x": 648,
+        "y": 290,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "disneyland",
+      "name": "Disneyland Resort",
+      "x": 620,
+      "y": 370,
+      "lines": ["543", "553"],
+      "label": {
+        "x": 592,
+        "y": 370,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "harbor-katella",
+      "name": "Harbor & Katella",
+      "x": 620,
+      "y": 450,
+      "lines": ["543", "553", "50"],
+      "label": {
+        "x": 648,
+        "y": 478,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harbor-westminster",
+      "name": "Harbor & Westminster",
+      "x": 620,
+      "y": 640,
+      "lines": ["543", "560"],
+      "label": {
+        "x": 648,
+        "y": 620,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harbor-1st",
+      "name": "Harbor & 1st",
+      "x": 620,
+      "y": 760,
+      "lines": ["543", "64"],
+      "label": {
+        "x": 648,
+        "y": 740,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harbor-macarthur",
+      "name": "Harbor & MacArthur",
+      "x": 620,
+      "y": 960,
+      "lines": ["543"],
+      "label": {
+        "x": 648,
+        "y": 960,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "brea-mall",
+      "name": "Brea Mall",
+      "x": 880,
+      "y": 60,
+      "lines": ["57"],
+      "label": {
+        "x": 908,
+        "y": 60,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "csuf",
+      "name": "Cal State Fullerton",
+      "x": 880,
+      "y": 140,
+      "lines": ["57"],
+      "label": {
+        "x": 908,
+        "y": 140,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "state-college-lincoln",
+      "name": "State College & Lincoln",
+      "x": 880,
+      "y": 290,
+      "lines": ["57"],
+      "label": {
+        "x": 908,
+        "y": 290,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "state-college-katella",
+      "name": "State College & Katella",
+      "x": 880,
+      "y": 450,
+      "lines": ["553", "57", "50"],
+      "label": {
+        "x": 870,
+        "y": 420,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "artic",
+      "name": "ARTIC",
+      "x": 1000,
+      "y": 450,
+      "lines": ["553", "50"],
+      "label": {
+        "x": 1000,
+        "y": 484,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "the-city",
+      "name": "The City & Chapman",
+      "x": 880,
+      "y": 540,
+      "lines": ["57"],
+      "label": {
+        "x": 908,
+        "y": 540,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bristol-17th",
+      "name": "Bristol & 17th",
+      "x": 880,
+      "y": 640,
+      "lines": ["560", "57"],
+      "label": {
+        "x": 908,
+        "y": 620,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bristol-1st",
+      "name": "Bristol & 1st",
+      "x": 880,
+      "y": 760,
+      "lines": ["57", "64"],
+      "label": {
+        "x": 908,
+        "y": 740,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "south-coast",
+      "name": "South Coast Metro",
+      "x": 880,
+      "y": 1010,
+      "lines": ["553", "57"],
+      "label": {
+        "x": 852,
+        "y": 1010,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "jamboree-university",
+      "name": "Jamboree & University",
+      "x": 980,
+      "y": 1200,
+      "lines": ["57"],
+      "label": {
+        "x": 1008,
+        "y": 1200,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "newport-tc",
+      "name": "Newport Transit Center",
+      "x": 980,
+      "y": 1320,
+      "lines": ["57", "1"],
+      "label": {
+        "x": 1008,
+        "y": 1308,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "main-17th",
+      "name": "Main & 17th",
+      "x": 1120,
+      "y": 640,
+      "lines": ["553", "560"],
+      "label": {
+        "x": 1148,
+        "y": 620,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-1st",
+      "name": "Main & 1st",
+      "x": 1120,
+      "y": 760,
+      "lines": ["553", "64"],
+      "label": {
+        "x": 1148,
+        "y": 740,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-macarthur",
+      "name": "Main & MacArthur",
+      "x": 1120,
+      "y": 960,
+      "lines": ["553"],
+      "label": {
+        "x": 1148,
+        "y": 960,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "santa-ana-depot",
+      "name": "Santa Ana Depot",
+      "x": 1190,
+      "y": 710,
+      "lines": ["560"],
+      "label": {
+        "x": 1218,
+        "y": 710,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "1st-centennial",
+      "name": "1st & Centennial",
+      "x": 1340,
+      "y": 760,
+      "lines": ["64"],
+      "label": {
+        "x": 1368,
+        "y": 760,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "main-locust",
+      "name": "Main & Locust",
+      "x": 160,
+      "y": 640,
+      "lines": ["560"],
+      "label": {
+        "x": 160,
+        "y": 676,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "katella-glassell",
+      "name": "Katella & Glassell",
+      "x": 1200,
+      "y": 450,
+      "lines": ["50"],
+      "label": {
+        "x": 1228,
+        "y": 458,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "village-orange",
+      "name": "Village at Orange",
+      "x": 1300,
+      "y": 350,
+      "lines": ["50"],
+      "label": {
+        "x": 1328,
+        "y": 350,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "7th-channel",
+      "name": "7th & Channel",
+      "x": 80,
+      "y": 560,
+      "lines": ["50", "1"],
+      "label": {
+        "x": 110,
+        "y": 570,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pch-warner",
+      "name": "PCH & Warner",
+      "x": 80,
+      "y": 920,
+      "lines": ["1"],
+      "label": {
+        "x": 108,
+        "y": 920,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pch-main-hb",
+      "name": "Huntington Beach Pier",
+      "x": 320,
+      "y": 1160,
+      "lines": ["1"],
+      "label": {
+        "x": 348,
+        "y": 1160,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "coast-superior",
+      "name": "Coast & Superior",
+      "x": 640,
+      "y": 1320,
+      "lines": ["1"],
+      "label": {
+        "x": 640,
+        "y": 1290,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "laguna-beach",
+      "name": "Laguna Beach",
+      "x": 1140,
+      "y": 1480,
+      "lines": ["1"],
+      "label": {
+        "x": 1168,
+        "y": 1480,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pch-crown-valley",
+      "name": "PCH & Crown Valley",
+      "x": 1280,
+      "y": 1620,
+      "lines": ["1"],
+      "label": {
+        "x": 1308,
+        "y": 1620,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dana-point",
+      "name": "Dana Point",
+      "x": 1360,
+      "y": 1700,
+      "lines": ["1"],
+      "label": {
+        "x": 1388,
+        "y": 1700,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "san-clemente",
+      "name": "San Clemente (Pico)",
+      "x": 1450,
+      "y": 1790,
+      "lines": ["1"],
+      "label": {
+        "x": 1478,
+        "y": 1790,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "santa-margarita",
+      "name": "San Clemente (Santa Margarita)",
+      "x": 1540,
+      "y": 1880,
+      "lines": ["1"],
+      "label": {
+        "x": 1512,
+        "y": 1880,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "529": [
+      "fullerton-pr",
+      "beach-lincoln",
+      "beach-katella",
+      "beach-westminster",
+      "beach-bolsa",
+      "goldenwest-tc"
+    ],
+    "543": [
+      "fullerton-tc",
+      "harbor-lincoln",
+      "disneyland",
+      "harbor-katella",
+      "harbor-westminster",
+      "harbor-1st",
+      "harbor-macarthur"
+    ],
+    "553": [
+      "disneyland",
+      "harbor-katella",
+      "state-college-katella",
+      "artic",
+      "main-17th",
+      "main-1st",
+      "main-macarthur",
+      "south-coast"
+    ],
+    "560": [
+      "main-locust",
+      "beach-westminster",
+      "harbor-westminster",
+      "bristol-17th",
+      "main-17th",
+      "santa-ana-depot"
+    ],
+    "57": [
+      "brea-mall",
+      "csuf",
+      "state-college-lincoln",
+      "state-college-katella",
+      "the-city",
+      "bristol-17th",
+      "bristol-1st",
+      "south-coast",
+      "jamboree-university",
+      "newport-tc"
+    ],
+    "64": [
+      "goldenwest-tc",
+      "beach-bolsa",
+      "harbor-1st",
+      "bristol-1st",
+      "main-1st",
+      "1st-centennial"
+    ],
+    "50": [
+      "7th-channel",
+      "beach-katella",
+      "harbor-katella",
+      "state-college-katella",
+      "artic",
+      "katella-glassell",
+      "village-orange"
+    ],
+    "1": [
+      "7th-channel",
+      "pch-warner",
+      "pch-main-hb",
+      "coast-superior",
+      "newport-tc",
+      "laguna-beach",
+      "pch-crown-valley",
+      "dana-point",
+      "san-clemente",
+      "santa-margarita"
+    ]
+  },
+  "stationAliases": {
+    "id:1969": "fullerton-pr",
+    "id:1970": "fullerton-pr",
+    "id:1971": "fullerton-pr",
+    "id:1972": "fullerton-pr",
+    "id:1973": "fullerton-pr",
+    "id:1974": "fullerton-pr",
+    "id:1975": "fullerton-pr",
+    "id:1976": "fullerton-pr",
+    "id:0110": "beach-lincoln",
+    "id:0111": "beach-lincoln",
+    "id:7101": "beach-katella",
+    "id:7108": "beach-katella",
+    "id:7127": "beach-katella",
+    "id:7133": "beach-katella",
+    "id:7329": "beach-westminster",
+    "id:7334": "beach-westminster",
+    "id:7514": "beach-westminster",
+    "id:7523": "beach-westminster",
+    "id:5294": "beach-bolsa",
+    "id:7325": "beach-bolsa",
+    "id:7338": "beach-bolsa",
+    "id:7343": "beach-bolsa",
+    "id:3087": "goldenwest-tc",
+    "id:3088": "goldenwest-tc",
+    "id:3089": "goldenwest-tc",
+    "id:3090": "goldenwest-tc",
+    "id:3091": "goldenwest-tc",
+    "id:3092": "goldenwest-tc",
+    "id:3093": "goldenwest-tc",
+    "id:3094": "goldenwest-tc",
+    "id:3095": "goldenwest-tc",
+    "id:3096": "goldenwest-tc",
+    "id:1958": "fullerton-tc",
+    "id:1960": "fullerton-tc",
+    "id:1961": "fullerton-tc",
+    "id:1962": "fullerton-tc",
+    "id:1963": "fullerton-tc",
+    "id:8442": "fullerton-tc",
+    "id:0225": "harbor-lincoln",
+    "id:0240": "harbor-lincoln",
+    "id:0247": "disneyland",
+    "id:0218": "disneyland",
+    "id:8669": "disneyland",
+    "id:0216": "harbor-katella",
+    "id:0250": "harbor-katella",
+    "id:0268": "harbor-katella",
+    "id:0283": "harbor-katella",
+    "id:2535": "harbor-westminster",
+    "id:5895": "harbor-westminster",
+    "id:6416": "harbor-westminster",
+    "id:6417": "harbor-westminster",
+    "id:5947": "harbor-1st",
+    "id:5997": "harbor-1st",
+    "id:6412": "harbor-1st",
+    "id:6421": "harbor-1st",
+    "id:6404": "harbor-macarthur",
+    "id:6474": "harbor-macarthur",
+    "id:1030": "brea-mall",
+    "id:1932": "csuf",
+    "id:1945": "csuf",
+    "id:0658": "state-college-lincoln",
+    "id:0670": "state-college-lincoln",
+    "id:0273": "state-college-katella",
+    "id:0278": "state-college-katella",
+    "id:0645": "state-college-katella",
+    "id:0682": "state-college-katella",
+    "id:8361": "artic",
+    "id:8362": "artic",
+    "id:8363": "artic",
+    "id:8364": "artic",
+    "id:8365": "artic",
+    "id:8366": "artic",
+    "id:5603": "the-city",
+    "id:5606": "the-city",
+    "id:5902": "bristol-17th",
+    "id:5934": "bristol-17th",
+    "id:6057": "bristol-17th",
+    "id:6068": "bristol-17th",
+    "id:5957": "bristol-1st",
+    "id:5987": "bristol-1st",
+    "id:6052": "bristol-1st",
+    "id:6073": "bristol-1st",
+    "id:6035": "south-coast",
+    "id:6091": "south-coast",
+    "id:6715": "south-coast",
+    "id:5000": "jamboree-university",
+    "id:5007": "jamboree-university",
+    "id:5103": "newport-tc",
+    "id:5104": "newport-tc",
+    "id:5105": "newport-tc",
+    "id:5106": "newport-tc",
+    "id:5107": "newport-tc",
+    "id:5108": "newport-tc",
+    "id:5109": "newport-tc",
+    "id:5908": "main-17th",
+    "id:5928": "main-17th",
+    "id:6504": "main-17th",
+    "id:6513": "main-17th",
+    "id:5964": "main-1st",
+    "id:5981": "main-1st",
+    "id:6498": "main-1st",
+    "id:6521": "main-1st",
+    "id:6462": "main-macarthur",
+    "id:6479": "main-macarthur",
+    "id:6800": "santa-ana-depot",
+    "id:6802": "santa-ana-depot",
+    "id:6803": "santa-ana-depot",
+    "id:6804": "santa-ana-depot",
+    "id:7157": "1st-centennial",
+    "id:7468": "main-locust",
+    "id:5443": "katella-glassell",
+    "id:5452": "katella-glassell",
+    "id:5639": "village-orange",
+    "id:5640": "village-orange",
+    "id:4022": "7th-channel",
+    "id:4056": "7th-channel",
+    "id:2987": "pch-warner",
+    "id:8681": "pch-warner",
+    "id:2980": "pch-main-hb",
+    "id:3000": "pch-main-hb",
+    "id:3001": "pch-main-hb",
+    "id:2979": "pch-main-hb",
+    "id:2981": "pch-main-hb",
+    "id:4964": "coast-superior",
+    "id:4928": "coast-superior",
+    "id:3816": "laguna-beach",
+    "id:8584": "laguna-beach",
+    "id:1511": "pch-crown-valley",
+    "id:1513": "pch-crown-valley",
+    "id:1501": "dana-point",
+    "id:1518": "dana-point",
+    "id:1517": "dana-point",
+    "id:6949": "san-clemente",
+    "id:6951": "san-clemente",
+    "id:6927": "santa-margarita",
+    "id:6897": "santa-margarita"
+  },
+  "badges": [
+    {
+      "line": "529",
+      "num": "529",
+      "x": 268,
+      "y": 370,
+      "color": "#00AFF2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "543",
+      "num": "543",
+      "x": 588,
+      "y": 700,
+      "color": "#F48221",
+      "textColor": "#000000"
+    },
+    {
+      "line": "553",
+      "num": "553",
+      "x": 1152,
+      "y": 860,
+      "color": "#00AFF2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "560",
+      "num": "560",
+      "x": 590,
+      "y": 608,
+      "color": "#F48221",
+      "textColor": "#000000"
+    },
+    {
+      "line": "57",
+      "num": "57",
+      "x": 848,
+      "y": 220,
+      "color": "#00AFF2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "64",
+      "num": "64",
+      "x": 590,
+      "y": 792,
+      "color": "#00AFF2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "50",
+      "num": "50",
+      "x": 590,
+      "y": 418,
+      "color": "#00AFF2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1",
+      "num": "1",
+      "x": 48,
+      "y": 740,
+      "color": "#00AFF2",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1700,
+      "minY": 0,
+      "maxY": 1980
+    },
+    "minZoom": 0.5,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -117.992951,
+    "refLonEast": -117.867225,
+    "refXWest": 300,
+    "refXEast": 1120,
+    "refLatNorth": 33.915522,
+    "refLatSouth": 33.614813,
+    "refYNorth": 60,
+    "refYSouth": 1320
+  },
+  "stationIndex": [
+    {
+      "id": "1st-centennial",
+      "schematicId": "1st-centennial",
+      "name": "1st & Centennial",
+      "lat": 33.74558,
+      "lon": -117.818375,
+      "lines": ["64"],
+      "platformIds": ["7156", "7157", "7158", "7160"],
+      "departureRouteIds": ["60", "64", "71", "79"]
+    },
+    {
+      "id": "7th-channel",
+      "schematicId": "7th-channel",
+      "name": "7th & Channel",
+      "lat": 33.77514,
+      "lon": -118.116833,
+      "lines": ["1", "50"],
+      "platformIds": ["4022", "4056"],
+      "departureRouteIds": ["1", "50", "60"]
+    },
+    {
+      "id": "artic",
+      "schematicId": "artic",
+      "name": "ARTIC",
+      "lat": 33.803892,
+      "lon": -117.877791,
+      "lines": ["50", "553"],
+      "platformIds": ["8361", "8362", "8363", "8364", "8365", "8366"],
+      "departureRouteIds": ["50", "53", "553"]
+    },
+    {
+      "id": "beach-bolsa",
+      "schematicId": "beach-bolsa",
+      "name": "Beach & Bolsa",
+      "lat": 33.744746,
+      "lon": -117.988898,
+      "lines": ["529", "64"],
+      "platformIds": ["5294", "7325", "7338", "7343"],
+      "departureRouteIds": ["29", "29A", "529", "64"]
+    },
+    {
+      "id": "beach-katella",
+      "schematicId": "beach-katella",
+      "name": "Beach & Katella",
+      "lat": 33.803371,
+      "lon": -117.992951,
+      "lines": ["50", "529"],
+      "platformIds": ["7101", "7108", "7127", "7133"],
+      "departureRouteIds": ["29", "29A", "50", "529"]
+    },
+    {
+      "id": "beach-lincoln",
+      "schematicId": "beach-lincoln",
+      "name": "Beach & Lincoln",
+      "lat": 33.833044,
+      "lon": -117.993345,
+      "lines": ["529"],
+      "platformIds": ["0110", "0111"],
+      "departureRouteIds": ["29", "29A", "42A", "529"]
+    },
+    {
+      "id": "beach-westminster",
+      "schematicId": "beach-westminster",
+      "name": "Beach & Westminster",
+      "lat": 33.759929,
+      "lon": -117.989482,
+      "lines": ["529", "560"],
+      "platformIds": ["7329", "7334", "7514", "7523"],
+      "departureRouteIds": ["29", "29A", "529", "560", "60"]
+    },
+    {
+      "id": "1030",
+      "schematicId": "brea-mall",
+      "name": "Brea Mall",
+      "lat": 33.915522,
+      "lon": -117.883635,
+      "lines": ["57"],
+      "platformIds": ["1030"],
+      "departureRouteIds": ["129", "143", "57", "59"]
+    },
+    {
+      "id": "bristol-17th",
+      "schematicId": "bristol-17th",
+      "name": "Bristol & 17th",
+      "lat": 33.759874,
+      "lon": -117.884511,
+      "lines": ["560", "57"],
+      "platformIds": ["5902", "5934", "6057", "6068"],
+      "departureRouteIds": ["150", "151", "560", "57", "60"]
+    },
+    {
+      "id": "bristol-1st",
+      "schematicId": "bristol-1st",
+      "name": "Bristol & 1st",
+      "lat": 33.745307,
+      "lon": -117.884806,
+      "lines": ["57", "64"],
+      "platformIds": ["5957", "5987", "6052", "6073"],
+      "departureRouteIds": ["57", "64"]
+    },
+    {
+      "id": "csuf",
+      "schematicId": "csuf",
+      "name": "Cal State Fullerton",
+      "lat": 33.878049,
+      "lon": -117.889575,
+      "lines": ["57"],
+      "platformIds": ["1932", "1945"],
+      "departureRouteIds": ["123", "26", "57"]
+    },
+    {
+      "id": "coast-superior",
+      "schematicId": "coast-superior",
+      "name": "Coast & Superior",
+      "lat": 33.622346,
+      "lon": -117.93809,
+      "lines": ["1"],
+      "platformIds": ["4928", "4964"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "dana-point",
+      "schematicId": "dana-point",
+      "name": "Dana Point",
+      "lat": 33.464888,
+      "lon": -117.68662,
+      "lines": ["1"],
+      "platformIds": ["1501", "1517", "1518"],
+      "departureRouteIds": ["1", "90", "91"]
+    },
+    {
+      "id": "disneyland",
+      "schematicId": "disneyland",
+      "name": "Disneyland Resort",
+      "lat": 33.809882,
+      "lon": -117.915211,
+      "lines": ["543", "553"],
+      "platformIds": ["0218", "0247", "8669"],
+      "departureRouteIds": ["43", "543", "553", "83"]
+    },
+    {
+      "id": "fullerton-pr",
+      "schematicId": "fullerton-pr",
+      "name": "Fullerton Park & Ride",
+      "lat": 33.858464,
+      "lon": -117.979224,
+      "lines": ["529"],
+      "platformIds": ["1969", "1970", "1971", "1972", "1973", "1974", "1975", "1976"],
+      "departureRouteIds": ["25", "26", "33", "35", "529", "83"]
+    },
+    {
+      "id": "fullerton-tc",
+      "schematicId": "fullerton-tc",
+      "name": "Fullerton Transit Center",
+      "lat": 33.869406,
+      "lon": -117.921751,
+      "lines": ["543"],
+      "platformIds": ["1958", "1960", "1961", "1962", "1963", "8442"],
+      "departureRouteIds": ["123", "143", "26", "43", "47", "543"]
+    },
+    {
+      "id": "goldenwest-tc",
+      "schematicId": "goldenwest-tc",
+      "name": "Goldenwest Transit Center",
+      "lat": 33.734653,
+      "lon": -117.999402,
+      "lines": ["529", "64"],
+      "platformIds": [
+        "3087",
+        "3088",
+        "3089",
+        "3090",
+        "3091",
+        "3092",
+        "3093",
+        "3094",
+        "3095",
+        "3096"
+      ],
+      "departureRouteIds": ["123", "529", "64", "66", "70"]
+    },
+    {
+      "id": "harbor-1st",
+      "schematicId": "harbor-1st",
+      "name": "Harbor & 1st",
+      "lat": 33.745018,
+      "lon": -117.919565,
+      "lines": ["543", "64"],
+      "platformIds": ["5947", "5997", "6412", "6421"],
+      "departureRouteIds": ["43", "543", "64"]
+    },
+    {
+      "id": "harbor-katella",
+      "schematicId": "harbor-katella",
+      "name": "Harbor & Katella",
+      "lat": 33.803834,
+      "lon": -117.91514,
+      "lines": ["50", "543", "553"],
+      "platformIds": ["0216", "0250", "0268", "0283"],
+      "departureRouteIds": ["43", "50", "543", "553", "83"]
+    },
+    {
+      "id": "harbor-lincoln",
+      "schematicId": "harbor-lincoln",
+      "name": "Harbor & Lincoln",
+      "lat": 33.833612,
+      "lon": -117.919177,
+      "lines": ["543"],
+      "platformIds": ["0225", "0240"],
+      "departureRouteIds": ["43", "543"]
+    },
+    {
+      "id": "harbor-macarthur",
+      "schematicId": "harbor-macarthur",
+      "name": "Harbor & MacArthur",
+      "lat": 33.702992,
+      "lon": -117.919459,
+      "lines": ["543"],
+      "platformIds": ["6404", "6474"],
+      "departureRouteIds": ["43", "543", "76"]
+    },
+    {
+      "id": "harbor-westminster",
+      "schematicId": "harbor-westminster",
+      "name": "Harbor & Westminster",
+      "lat": 33.759933,
+      "lon": -117.921458,
+      "lines": ["543", "560"],
+      "platformIds": ["2535", "5895", "6416", "6417"],
+      "departureRouteIds": ["43", "543", "560", "60"]
+    },
+    {
+      "id": "pch-main-hb",
+      "schematicId": "pch-main-hb",
+      "name": "Huntington Beach Pier",
+      "lat": 33.655754,
+      "lon": -117.999821,
+      "lines": ["1"],
+      "platformIds": ["2979", "2980", "2981", "3000", "3001"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "jamboree-university",
+      "schematicId": "jamboree-university",
+      "name": "Jamboree & University",
+      "lat": 33.648568,
+      "lon": -117.866398,
+      "lines": ["57"],
+      "platformIds": ["5000", "5007"],
+      "departureRouteIds": ["57"]
+    },
+    {
+      "id": "katella-glassell",
+      "schematicId": "katella-glassell",
+      "name": "Katella & Glassell",
+      "lat": 33.80894,
+      "lon": -117.852542,
+      "lines": ["50"],
+      "platformIds": ["5443", "5452"],
+      "departureRouteIds": ["50"]
+    },
+    {
+      "id": "laguna-beach",
+      "schematicId": "laguna-beach",
+      "name": "Laguna Beach",
+      "lat": 33.541735,
+      "lon": -117.782905,
+      "lines": ["1"],
+      "platformIds": ["3816", "8584"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "main-17th",
+      "schematicId": "main-17th",
+      "name": "Main & 17th",
+      "lat": 33.759859,
+      "lon": -117.867106,
+      "lines": ["553", "560"],
+      "platformIds": ["5908", "5928", "6504", "6513"],
+      "departureRouteIds": ["53", "553", "560", "60", "83"]
+    },
+    {
+      "id": "main-1st",
+      "schematicId": "main-1st",
+      "name": "Main & 1st",
+      "lat": 33.745342,
+      "lon": -117.867225,
+      "lines": ["553", "64"],
+      "platformIds": ["5964", "5981", "6498", "6521"],
+      "departureRouteIds": ["53", "55", "553", "64"]
+    },
+    {
+      "id": "7468",
+      "schematicId": "main-locust",
+      "name": "Main & Locust",
+      "lat": 33.755419,
+      "lon": -118.005225,
+      "lines": ["560"],
+      "platformIds": ["7468"],
+      "departureRouteIds": ["560", "60"]
+    },
+    {
+      "id": "main-macarthur",
+      "schematicId": "main-macarthur",
+      "name": "Main & MacArthur",
+      "lat": 33.685502,
+      "lon": -117.855766,
+      "lines": ["553"],
+      "platformIds": ["3462", "3484", "6462", "6479", "6540"],
+      "departureRouteIds": ["472", "53", "55", "553", "76", "86"]
+    },
+    {
+      "id": "newport-tc",
+      "schematicId": "newport-tc",
+      "name": "Newport Transit Center",
+      "lat": 33.614813,
+      "lon": -117.867932,
+      "lines": ["1", "57"],
+      "platformIds": ["5103", "5104", "5105", "5106", "5107", "5108", "5109"],
+      "departureRouteIds": ["1", "55", "57", "79"]
+    },
+    {
+      "id": "pch-crown-valley",
+      "schematicId": "pch-crown-valley",
+      "name": "PCH & Crown Valley",
+      "lat": 33.487316,
+      "lon": -117.727602,
+      "lines": ["1"],
+      "platformIds": ["1511", "1513"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "pch-warner",
+      "schematicId": "pch-warner",
+      "name": "PCH & Warner",
+      "lat": 33.71242,
+      "lon": -118.06389,
+      "lines": ["1"],
+      "platformIds": ["2987", "8681"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "san-clemente",
+      "schematicId": "san-clemente",
+      "name": "San Clemente (Pico)",
+      "lat": 33.432791,
+      "lon": -117.632487,
+      "lines": ["1"],
+      "platformIds": ["6949", "6951"],
+      "departureRouteIds": ["1", "91"]
+    },
+    {
+      "id": "santa-margarita",
+      "schematicId": "santa-margarita",
+      "name": "San Clemente (Santa Margarita)",
+      "lat": 33.396269,
+      "lon": -117.594588,
+      "lines": ["1"],
+      "platformIds": ["6897", "6927"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "santa-ana-depot",
+      "schematicId": "santa-ana-depot",
+      "name": "Santa Ana Depot",
+      "lat": 33.75085,
+      "lon": -117.856243,
+      "lines": ["560"],
+      "platformIds": ["6800", "6802", "6803", "6804"],
+      "departureRouteIds": ["560", "59", "862"]
+    },
+    {
+      "id": "south-coast",
+      "schematicId": "south-coast",
+      "name": "South Coast Metro",
+      "lat": 33.694701,
+      "lon": -117.885274,
+      "lines": ["553", "57"],
+      "platformIds": ["6035", "6091", "6715"],
+      "departureRouteIds": ["150", "55", "553", "57", "86"]
+    },
+    {
+      "id": "state-college-katella",
+      "schematicId": "state-college-katella",
+      "name": "State College & Katella",
+      "lat": 33.803194,
+      "lon": -117.888712,
+      "lines": ["50", "553", "57"],
+      "platformIds": ["0273", "0278", "0645", "0682"],
+      "departureRouteIds": ["50", "553", "57"]
+    },
+    {
+      "id": "state-college-lincoln",
+      "schematicId": "state-college-lincoln",
+      "name": "State College & Lincoln",
+      "lat": 33.840434,
+      "lon": -117.889107,
+      "lines": ["57"],
+      "platformIds": ["0658", "0670"],
+      "departureRouteIds": ["57"]
+    },
+    {
+      "id": "the-city",
+      "schematicId": "the-city",
+      "name": "The City & Chapman",
+      "lat": 33.789201,
+      "lon": -117.890715,
+      "lines": ["57"],
+      "platformIds": ["5603", "5606"],
+      "departureRouteIds": ["47", "57"]
+    },
+    {
+      "id": "village-orange",
+      "schematicId": "village-orange",
+      "name": "Village at Orange",
+      "lat": 33.826778,
+      "lon": -117.836296,
+      "lines": ["50"],
+      "platformIds": ["5639", "5640"],
+      "departureRouteIds": ["167", "46", "50", "71"]
+    }
+  ]
+}
