@@ -166,6 +166,14 @@
         "format": "json",
         "lineIds": ["5", "6"],
         "pollIntervalSeconds": 15
+      },
+      {
+        "kind": "station_departures",
+        "url": "https://ntas.ttc.ca/api/ntas/get-next-train-time/{stopId}",
+        "format": "json",
+        "lineIds": ["1", "2", "4"],
+        "departurePlatformIds": ["14111", "15663", "13785", "13865", "13862", "14109"],
+        "pollIntervalSeconds": 15
       }
     ]
   },
