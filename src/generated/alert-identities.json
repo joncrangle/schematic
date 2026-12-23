@@ -121,6 +121,14 @@
       },
       "tripBuckets": 1
     },
+    "beaver-county-transit": {
+      "sourceHash": "378daf8271c0ff378a60d4491859ed837bece8234ab2aecf4c24f7f05e2bd133",
+      "generation": "ee101f840ce5bbd16621b4accdeaaf5177ef14e43493eed216ba94e4032f0c51",
+      "scope": {
+        "hash": "ab43a9aa6d6cc01516525cd96fc0ca40d55d3d2cf6a0c8ae2991b93e5b21ad02",
+        "bytes": 4004
+      }
+    },
     "bee-line": {
       "sourceHash": "538793b77c4f53df0615b1d127f05549364901d744399d4482612c087905e217",
       "generation": "9d852add8445f0bfa48ad1fd0eaec890190695b04af96d81bd81cf6819dfebf3",
