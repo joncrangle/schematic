@@ -1,0 +1,292 @@
+{
+  "id": "sunrail",
+  "name": "SunRail",
+  "shortName": "SunRail",
+  "serviceArea": "Volusia, Seminole, Orange and Osceola counties, Florida",
+  "brandColor": "#004964",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "fl"
+  },
+  "bounds": [
+    {
+      "minLat": 28.24,
+      "maxLat": 28.36,
+      "minLon": -81.5,
+      "maxLon": -81.37
+    },
+    {
+      "minLat": 28.36,
+      "maxLat": 28.68,
+      "minLon": -81.4,
+      "maxLon": -81.33
+    },
+    {
+      "minLat": 28.68,
+      "maxLat": 28.87,
+      "minLon": -81.36,
+      "maxLon": -81.28
+    },
+    {
+      "minLat": 28.87,
+      "maxLat": 29.04,
+      "minLon": -81.37,
+      "maxLon": -81.29
+    }
+  ],
+  "focus": {
+    "lat": 28.548551,
+    "lon": -81.380865
+  },
+  "cityPresets": [
+    {
+      "name": "LYNX Central Station",
+      "lat": 28.548551,
+      "lon": -81.380865
+    },
+    {
+      "name": "Winter Park",
+      "lat": 28.597456,
+      "lon": -81.351667
+    },
+    {
+      "name": "Kissimmee",
+      "lat": 28.293801,
+      "lon": -81.404142
+    },
+    {
+      "name": "DeLand",
+      "lat": 29.01783,
+      "lon": -81.35266
+    }
+  ],
+  "popularSurfaceRoutes": ["1"],
+  "modes": ["rail"],
+  "stationService": {
+    "routeType": "rail"
+  },
+  "attribution": {
+    "name": "SunRail (Florida Department of Transportation)",
+    "url": "https://sunrail.com/",
+    "license": "Schedule and live data: Florida Department of Transportation (SunRail). No explicit data licence was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "SunRail GTFS",
+        "url": "https://corporate.sunrail.com/gtfs/google_transit.zip",
+        "cacheFileName": "sunrail-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#004964",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "1": "SunRail"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "station_departures",
+        "format": "json",
+        "url": "https://sunrail.com/wp-json/sunrail/v1/station_feed",
+        "pollIntervalSeconds": 30,
+        "pageToken": {
+          "url": "https://sunrail.com/wp-json/sunrail/v1/nonce",
+          "field": "nonce",
+          "headerName": "X-WP-Nonce"
+        },
+        "responseMapping": {
+          "networkStations": {
+            "path": "$",
+            "idField": "Id",
+            "groupsField": "Directions",
+            "stopCodes": {
+              "2": "2",
+              "3": "3",
+              "4": "4",
+              "5": "5",
+              "6": "6",
+              "7": "7",
+              "8": "8",
+              "9": "9",
+              "14": "14",
+              "15": "15",
+              "16": "16",
+              "17": "17",
+              "21": "21",
+              "22": "22",
+              "23": "23",
+              "24": "24",
+              "25": "25"
+            }
+          },
+          "routesPath": "$",
+          "routeIdField": "Direction",
+          "routeAliases": {
+            "N": "1",
+            "S": "1"
+          },
+          "departuresField": "StopTimes",
+          "timeField": "ArrivalTime",
+          "dateField": "ArrivalDate",
+          "timeFormat": "clock-12h",
+          "timeZone": "America/New_York",
+          "directionField": "Direction",
+          "directionAliases": {
+            "N": 0,
+            "S": 1
+          },
+          "tripIdField": "TripId",
+          "realtimeField": "RealtimeFlag"
+        }
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "closedHolidaysLabel": "Weekdays & Holidays",
+    "lineIds": ["1"],
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": [
+            "\\btrip cancell?ed\\b|\\b\\d{1,2}:\\d{2} ?[ap]\\.?m\\.?\\b[^.]{0,80}\\bdepartures?\\b[^.]{0,80}\\bwill not (?:run|operate)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE", "NO_SERVICE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://sunrail.com/maps-schedules/southbound-schedule/",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "cloudflareMaxCrawlPages": 1,
+      "runtimeUserAgent": "named",
+      "pollIntervalSeconds": 600,
+      "noticeBlocks": {
+        "block": ".layout-pattern-d > div > div",
+        "body": ".wp-block-columns"
+      }
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://sunrail.com/riding-sunrail/service-campaigns/",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "cloudflareMaxCrawlPages": 1,
+      "runtimeUserAgent": "named",
+      "pollIntervalSeconds": 600,
+      "noticeBlocks": {
+        "block": ".type-page"
+      }
+    }
+  ]
+}
