@@ -225,6 +225,47 @@
     }
   },
   {
+    "id": "amtrak-burbank-bus-burbankamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Burbank Amtrak",
+        "feedStopIds": [
+          "BUR"
+        ]
+      },
+      {
+        "agencyId": "burbank-bus",
+        "stationName": "Hollywood Burbank Airport",
+        "stationId": "airport"
+      }
+    ]
+  },
+  {
+    "id": "amtrak-burbank-bus-santa-clarita-transit-burbank",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Burbank",
+        "feedStopIds": [
+          "BBK"
+        ]
+      },
+      {
+        "agencyId": "burbank-bus",
+        "stationName": "Downtown Burbank Metrolink",
+        "stationId": "metrolink"
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "Nth Front St & West Magnolia Blvd",
+        "feedStopIds": [
+          "61"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-butte-b-line-chicoamtrak",
     "endpoints": [
       {
@@ -4181,25 +4222,6 @@
         "stationName": "HELIX H-1",
         "feedStopIds": [
           "48ce8d17-f612-45a7-a239-195cb23fd3c0"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-santa-clarita-transit-burbank",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Burbank",
-        "feedStopIds": [
-          "BBK"
-        ]
-      },
-      {
-        "agencyId": "santa-clarita-transit",
-        "stationName": "Nth Front St & West Magnolia Blvd",
-        "feedStopIds": [
-          "61"
         ]
       }
     ]
