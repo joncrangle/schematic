@@ -136,6 +136,7 @@ describe("a notice that is plainly harmless", () => {
     ["We're hiring", "Now hiring. Join our team at the career fair."],
     ["Elevator out of service at Orchard Station", "Can't enter station: Take the east elevator."],
     ["New stop", "Stops 12 & 14 at Vine St are open for service by Route 5."],
+    ["Transit Alert", "Train 103 bathroom out of service."],
   ])("reads as information: %s", async (title, text) => {
     expect(await rate(title, text)).toBe("normal information");
   });
@@ -146,6 +147,8 @@ describe("a notice that may be lost service", () => {
     ["No trains Sunday", "New fares start January 1."],
     ["New fares start January 1", "https://elm.example.com/fares"],
     ["Fares", "New fares start January 1. Drivers walk off the job Sunday."],
+    ["Transit Alert", "Train 103 is out of service."],
+    ["Transit Alert", "Train 103 bathroom out of service. Train 105 will not run."],
   ])("stays severe: %s / %s", async (title, text) => {
     expect(await rate(title, text)).toBe("severe suspension");
   });
