@@ -387,7 +387,10 @@ export async function projectGtfsTopology(
     shapeKey: string;
     headsign: string;
   }> = [];
-  const canonicalTrips = new Map<string, { routeId: string; directionId: number }>();
+  const canonicalTrips = new Map<
+    string,
+    { routeId: string; directionId: number; source: number }
+  >();
   const selectedShapes = new Set<string>();
   for (const group of resolved.values()) {
     let best: [string, ShapeFrequency] | undefined;
@@ -506,6 +509,13 @@ export async function projectGtfsTopology(
     }
   }
 
+  // A route in several archives takes its stops from the last, as its shape does.
+  // Merging them by sequence would mix two timetables in one list.
+  const stopListSources = new Map<string, number>();
+  for (const { routeId, directionId, source } of canonicalTrips.values()) {
+    const key = JSON.stringify([routeId, directionId]);
+    stopListSources.set(key, Math.max(source, stopListSources.get(key) ?? 0));
+  }
   const terminalByTrip = new Map<string, { stopId: string; sequence: number }>();
   const membership = new Map<string, Set<string>>();
   const routeStops = new Map<string, GtfsRow>();
@@ -530,7 +540,10 @@ export async function projectGtfsTopology(
         if (!terminal || sequence > terminal.sequence)
           terminalByTrip.set(tripKey, { stopId, sequence });
         const trip = canonicalTrips.get(tripKey);
-        if (trip) {
+        if (
+          trip &&
+          stopListSources.get(JSON.stringify([trip.routeId, trip.directionId])) === source
+        ) {
           routeStops.set(JSON.stringify([trip.routeId, trip.directionId, sequence]), {
             agency_id: config.id,
             route_id: trip.routeId,

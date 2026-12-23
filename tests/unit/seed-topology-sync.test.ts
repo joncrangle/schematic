@@ -544,7 +544,7 @@ it("multi-archive projection keeps route folding, first route/stop and last chil
       store,
       allowInitialSeed: true,
     }),
-  ).toMatchObject({ outcome: "updated", writes: 16 });
+  ).toMatchObject({ outcome: "updated", writes: 14 });
   const statements = vi.mocked(store.commit).mock.calls[0][0];
   expect(statements.find((s) => s.sql.startsWith("INSERT INTO routes"))?.values).toEqual([
     "sample",
@@ -556,13 +556,10 @@ it("multi-archive projection keeps route folding, first route/stop and last chil
     "#FFFFFF",
   ]);
   expect(statements.filter((s) => s.sql.startsWith("INSERT INTO stops"))).toHaveLength(3);
-  expect(statements.find((s) => s.sql.startsWith("INSERT INTO route_stops"))?.values).toEqual([
-    "sample",
-    "10",
-    0,
-    1,
-    "2",
-  ]);
+  // The first archive's trip has three stops; none may stay behind the last archive's one.
+  expect(
+    statements.filter((s) => s.sql.startsWith("INSERT INTO route_stops")).map((s) => s.values),
+  ).toEqual([["sample", "10", 0, 1, "2"]]);
   expect(statements.find((s) => s.sql.startsWith("INSERT INTO route_shapes"))?.values).toEqual(
     expect.arrayContaining(["South - Main", 45, 46, -77, -76, "Southbound"]),
   );
