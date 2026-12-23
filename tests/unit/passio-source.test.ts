@@ -86,6 +86,17 @@ describe("Passio stop reads", () => {
     ).rejects.toThrow();
   });
 
+  it("keeps the legible rows of a stop beside an unreadable one", async () => {
+    const read = await fetchPassioArrivals(
+      { ...feed, url: "https://passio.example.test/mixed" },
+      {
+        fetch: async () => Response.json({ ETAs: { s: [{ eta: "soon" }, row] } }),
+        now: () => now,
+      },
+    );
+    expect([read.partial, read.arrivals.map((call) => call.tripId)]).toEqual([true, ["t"]]);
+  });
+
   it("reads only a placeholder that says no vehicles as an empty board", async () => {
     const board = (eta: string) =>
       fetchPassioArrivals(
@@ -344,6 +355,23 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
     });
     const read = await readStop(provider.createRealtimeSource!({ fetch, now: () => now }), market);
     expect([read.partial, read.arrivals.map((call) => call.tripId)]).toEqual([true, ["a"]]);
+  });
+
+  it("joins by the row's own route for a tenant without route groups", async () => {
+    const { provider, fetch } = setup({
+      ETAs: {
+        [market]: [
+          boardRow("a", market, 6, {
+            routeGroupId: null,
+            routeId: "10",
+            etaR: null,
+            theStop: { stopId: market, position: null },
+          }),
+        ],
+      },
+    });
+    const read = await readStop(provider.createRealtimeSource!({ fetch, now: () => now }), market);
+    expect(read.arrivals.map((call) => [call.tripId, call.routeId])).toEqual([["a", "10"]]);
   });
 
   describe("a board split into small requests", () => {
