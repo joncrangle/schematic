@@ -816,6 +816,8 @@ import iuCampusBusManifestRaw from "./us/in/iu-campus-bus/manifest.json";
 import iuCampusBusSchematicRaw from "./us/in/iu-campus-bus/schematic.json";
 import watertownCitibusManifestRaw from "./us/ny/watertown-citibus/manifest.json";
 import watertownCitibusSchematicRaw from "./us/ny/watertown-citibus/schematic.json";
+import simiValleyTransitManifestRaw from "./us/ca/simi-valley-transit/manifest.json";
+import simiValleyTransitSchematicRaw from "./us/ca/simi-valley-transit/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -1255,4 +1257,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(iuCampusBusManifestRaw, iuCampusBusSchematicRaw),
   lazyDefinition(watertownCitibusManifestRaw, watertownCitibusSchematicRaw),
   lazyDefinition(baywayManifestRaw, baywaySchematicRaw),
+  lazyDefinition(simiValleyTransitManifestRaw, simiValleyTransitSchematicRaw),
 ];
