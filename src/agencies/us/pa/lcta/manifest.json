@@ -1,0 +1,260 @@
+{
+  "id": "lcta",
+  "name": "Luzerne County Transportation Authority",
+  "shortName": "LCTA",
+  "serviceArea": "Luzerne County, Pennsylvania",
+  "brandColor": "#04619D",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "pa"
+  },
+  "bounds": [
+    {
+      "minLat": 41.1916,
+      "maxLat": 41.346,
+      "minLon": -76.0044,
+      "maxLon": -75.8637
+    },
+    {
+      "minLat": 41.2359,
+      "maxLat": 41.3279,
+      "minLon": -75.8821,
+      "maxLon": -75.7887
+    },
+    {
+      "minLat": 41.2886,
+      "maxLat": 41.3081,
+      "minLon": -75.7846,
+      "maxLon": -75.7624
+    },
+    {
+      "minLat": 41.3143,
+      "maxLat": 41.3219,
+      "minLon": -75.7629,
+      "maxLon": -75.7587
+    },
+    {
+      "minLat": 41.3187,
+      "maxLat": 41.32,
+      "minLon": -75.7699,
+      "maxLon": -75.7504
+    },
+    {
+      "minLat": 41.3201,
+      "maxLat": 41.3225,
+      "minLon": -75.7865,
+      "maxLon": -75.7816
+    },
+    {
+      "minLat": 41.3212,
+      "maxLat": 41.3242,
+      "minLon": -75.7491,
+      "maxLon": -75.746
+    },
+    {
+      "minLat": 41.3262,
+      "maxLat": 41.3274,
+      "minLon": -75.7462,
+      "maxLon": -75.745
+    },
+    {
+      "minLat": 41.328,
+      "maxLat": 41.3532,
+      "minLon": -75.7889,
+      "maxLon": -75.7577
+    },
+    {
+      "minLat": 41.3343,
+      "maxLat": 41.3355,
+      "minLon": -75.7444,
+      "maxLon": -75.7432
+    },
+    {
+      "minLat": 41.3371,
+      "maxLat": 41.3383,
+      "minLon": -75.7427,
+      "maxLon": -75.7415
+    },
+    {
+      "minLat": 41.3584,
+      "maxLat": 41.3596,
+      "minLon": -75.7491,
+      "maxLon": -75.7479
+    },
+    {
+      "minLat": 41.3604,
+      "maxLat": 41.364,
+      "minLon": -75.743,
+      "maxLon": -75.7415
+    },
+    {
+      "minLat": 41.3654,
+      "maxLat": 41.3737,
+      "minLon": -75.7403,
+      "maxLon": -75.7344
+    },
+    {
+      "minLat": 41.366,
+      "maxLat": 41.456,
+      "minLon": -75.716,
+      "maxLon": -75.626
+    },
+    {
+      "minLat": 41.366,
+      "maxLat": 41.456,
+      "minLon": -75.716,
+      "maxLon": -75.626
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Intermodal Transit Center, Wilkes-Barre",
+      "lat": 41.243965,
+      "lon": -75.882263
+    }
+  ],
+  "popularSurfaceRoutes": ["10", "18", "3", "14", "7", "12", "11", "6"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Luzerne County Transportation Authority (LCTA), via its Availtec InfoPoint feed",
+    "url": "https://www.lctabus.com/",
+    "license": "Real-time and schedule data: Luzerne County Transportation Authority. No open licence was found on its feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "LCTA GTFS",
+        "url": "https://realtimelctabus.availtec.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "lcta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#04619D",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://realtimelctabus.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://realtimelctabus.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://realtimelctabus.availtec.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["3", "6", "7", "10", "11", "12", "14", "17"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+(?:via|along|through|down)\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['\u2019]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "routeShortNames": {
+    "1011": "T-101",
+    "2011": "T-201"
+  }
+}
