@@ -75,6 +75,17 @@
       ]
     },
     {
+      "id": "amtrak-lake-charles-transit-lake-charles",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationName": "Lake Charles", "feedStopIds": ["LCH"] },
+        {
+          "agencyId": "lake-charles-transit",
+          "stationId": "railroad-avenue",
+          "stationName": "Railroad Avenue"
+        }
+      ]
+    },
+    {
       "id": "amtrak-flixbus-us-charlottesville",
       "endpoints": [
         { "agencyId": "amtrak", "stationName": "Charlottesville", "feedStopIds": ["CVS"] },
