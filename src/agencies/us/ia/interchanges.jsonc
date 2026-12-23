@@ -4,12 +4,105 @@
 
 [
   {
+    "id": "cambus-coralville-transit-1stavehighway6",
+    "endpoints": [
+      {
+        "agencyId": "cambus",
+        "stationName": "Clear Creek",
+        "feedStopIds": [
+          "2533959"
+        ]
+      },
+      {
+        "agencyId": "coralville-transit",
+        "stationName": "1st Ave & Highway 6",
+        "stationId": "first-ave-highway-6"
+      }
+    ]
+  },
+  {
+    "id": "cambus-iowa-city-transit-merf",
+    "endpoints": [
+      {
+        "agencyId": "cambus",
+        "stationName": "MERF",
+        "feedStopIds": [
+          "2533943"
+        ]
+      },
+      {
+        "agencyId": "iowa-city-transit",
+        "stationName": "Newton Rd @ MERF",
+        "feedStopIds": [
+          "2534051"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cambus-iowa-city-transit-uimainhospital",
+    "endpoints": [
+      {
+        "agencyId": "cambus",
+        "stationName": "West Campus Transit Center",
+        "stationId": "wctc",
+        "feedStopIds": [
+          "3076295",
+          "3077220"
+        ]
+      },
+      {
+        "agencyId": "iowa-city-transit",
+        "stationName": "UI Main Hospital",
+        "stationId": "ui-main-hospital"
+      }
+    ],
+    "badgeOffsets": {
+      "cambus": {
+        "dx": -55.65,
+        "dy": 28
+      },
+      "iowa-city-transit": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "cambus-iowa-city-transit-westwindsdrmelroseave",
+    "endpoints": [
+      {
+        "agencyId": "cambus",
+        "stationName": "Sports Medicine Clinic North",
+        "feedStopIds": [
+          "2534031"
+        ]
+      },
+      {
+        "agencyId": "iowa-city-transit",
+        "stationName": "Westwinds Dr & Melrose Ave",
+        "stationId": "westwinds-melrose"
+      }
+    ]
+  },
+  {
     "id": "coralville-transit-iowa-city-transit-carverhawkeyearena",
     "endpoints": [
       {
+        "agencyId": "cambus",
+        "stationName": "Carver Hawkeye Arena",
+        "stationId": "carver",
+        "feedStopIds": [
+          "2533988"
+        ]
+      },
+      {
         "agencyId": "coralville-transit",
         "stationName": "Carver Hawkeye Arena",
-        "stationId": "carver-hawkeye-arena"
+        "stationId": "carver-hawkeye-arena",
+        "feedStopIds": [
+          "2533760"
+        ]
       },
       {
         "agencyId": "iowa-city-transit",
@@ -18,11 +111,29 @@
           "2570391"
         ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "coralville-transit": {
+        "dx": 0,
+        "dy": 44
+      },
+      "cambus": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "coralville-transit-iowa-city-transit-downtowninterchange",
     "endpoints": [
+      {
+        "agencyId": "cambus",
+        "stationName": "Downtown Interchange",
+        "stationId": "downtown",
+        "feedStopIds": [
+          "2529505"
+        ]
+      },
       {
         "agencyId": "coralville-transit",
         "stationName": "Downtown Interchange",
@@ -43,13 +154,19 @@
     ],
     "badgeOffsets": {
       "iowa-city-transit": {
-        "dx": 56,
-        "dy": -44,
+        "dx": 67,
+        "dy": -56,
+        "layout": "vertical"
+      },
+      "cambus": {
+        "dx": -56,
+        "dy": -56,
         "layout": "vertical"
       },
       "coralville-transit": {
         "dx": 0,
-        "dy": 44
+        "dy": 56,
+        "layout": "vertical"
       }
     }
   },
@@ -57,9 +174,20 @@
     "id": "coralville-transit-iowa-city-transit-vahospital",
     "endpoints": [
       {
+        "agencyId": "cambus",
+        "stationName": "Health Sciences / VA",
+        "stationId": "health-sciences",
+        "feedStopIds": [
+          "2533941"
+        ]
+      },
+      {
         "agencyId": "coralville-transit",
         "stationName": "VA Hospital",
-        "stationId": "va-hospital"
+        "stationId": "va-hospital",
+        "feedStopIds": [
+          "2533763"
+        ]
       },
       {
         "agencyId": "iowa-city-transit",
@@ -69,7 +197,18 @@
           "2534050"
         ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "cambus": {
+        "dx": -56,
+        "dy": -44,
+        "layout": "vertical"
+      },
+      "coralville-transit": {
+        "dx": 0,
+        "dy": -44
+      }
+    }
   },
   {
     "id": "cyride-flixbus-us-welchknapp",
