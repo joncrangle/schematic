@@ -311,6 +311,17 @@
       },
       "tripBuckets": 16
     },
+    "cambus": {
+      "sourceHash": "1daa77e5d1ab7e3e5f867af0ef2a4df0779f49127c30d6fe60a1e61e71b41d86",
+      "generation": "ecc9537d9b09efe80f8a3372d5d74de779fb6bfc7b9707c7ddcc6e6d419189d4",
+      "trips": {
+        "0": {
+          "hash": "4930c6be1496fab8748a24e0e278caf5863f7963225ca14bf9c499928971be93",
+          "bytes": 3429
+        }
+      },
+      "tripBuckets": 1
+    },
     "campbell-river": {
       "sourceHash": "863f220224aa545909fac5178b9b4d3cb877ef1024b3939c82a4c95b5eaa75af",
       "generation": "c80cd4cc698249ff028bafb666686b59f5d0f861f3fe7df78f8cbddc16a5389c",
