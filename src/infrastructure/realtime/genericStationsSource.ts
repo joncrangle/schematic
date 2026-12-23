@@ -8,6 +8,8 @@ import { fetchTripSparkArrivals } from "./tripspark/tripsparkSource";
 import { fetchBusTimeArrivals } from "./bustime/bustimeSource";
 import { fetchConnexionzArrivals, fetchConnexionzBoardCalls } from "./connexionz/connexionzSource";
 import { fetchTranslocArrivals } from "./transloc/translocSource";
+import { fetchEtaSpotArrivals } from "./etaspot/etaspotSource";
+import { fetchOpenTripPlannerArrivals } from "./opentripplanner/opentripplannerSource";
 import { fetchSwiftlyArrivals } from "./swiftly/swiftlySource";
 import { feedMatchesScope } from "./feedScope";
 import { prepareScheduledPredictions } from "./scheduledPredictions";
@@ -38,6 +40,7 @@ import {
   generatedDirectionLabelText,
   isNorthSouthDirectionIdsInverted,
   scheduledHeadsignDestination,
+  isUninformativeLoopSign,
   scheduledHeadsignDirection,
   type GeneratedBearingLabel,
 } from "~/domain/surface/direction";
@@ -638,6 +641,8 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
   const connexionz = opts.feeds.find((feed) => feed.kind === "connexionz");
   const connexionzBoards = opts.feeds.find((feed) => feed.kind === "connexionz_boards");
   const transloc = opts.feeds.find((feed) => feed.kind === "transloc");
+  const etaspot = opts.feeds.find((feed) => feed.kind === "etaspot");
+  const openTripPlanner = opts.feeds.find((feed) => feed.kind === "opentripplanner");
   const swiftly = opts.feeds.find((feed) => feed.kind === "swiftly");
   const now = opts.now ?? (() => Date.now());
   const stationTripFeeds = opts.feeds.filter(
@@ -707,7 +712,9 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         passio !== undefined ||
         passioBoards !== undefined ||
         hubup !== undefined ||
-        transloc !== undefined
+        transloc !== undefined ||
+        etaspot !== undefined ||
+        openTripPlanner !== undefined
       ) {
         return {
           byStop: new Map() as StationArrivals,
@@ -1194,6 +1201,8 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         !hubup &&
         !swiftly &&
         !transloc &&
+        !etaspot &&
+        !openTripPlanner &&
         !bustime &&
         !connexionz &&
         !connexionzBoards &&
@@ -1225,6 +1234,8 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
             hubup ||
             swiftly ||
             transloc ||
+            etaspot ||
+            openTripPlanner ||
             bustime ||
             connexionz ||
             connexionzBoards ||
@@ -1276,9 +1287,19 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                                 })
                               : transloc
                                 ? fetchTranslocArrivals(transloc, arrivalOptions)
-                                : swiv
-                                  ? fetchSwivArrivals(swiv, arrivalOptions)
-                                  : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
+                                : etaspot
+                                  ? fetchEtaSpotArrivals(etaspot, {
+                                      ...arrivalOptions,
+                                      stopIds: new Set(cardStopIds(station)),
+                                    })
+                                  : openTripPlanner
+                                    ? fetchOpenTripPlannerArrivals(openTripPlanner, {
+                                        ...arrivalOptions,
+                                        stopIds: new Set(cardStopIds(station)),
+                                      })
+                                    : swiv
+                                      ? fetchSwivArrivals(swiv, arrivalOptions)
+                                      : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
             const byStop = new Map<string, ArrivalPrediction[]>();
             for (const arrival of result.arrivals) {
               const rows = byStop.get(arrival.stopId!) ?? [];
@@ -1388,6 +1409,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     if (!terminal) return undefined;
     const end = stationByStop.get(terminal.stopId);
     if (end && end.id !== station.id) return end.name;
+    if (isUnsignedLoop(terminal)) return undefined;
     const headsign = scheduledHeadsignDestination(terminal.headsign, routeId);
     if (!end && isUnlabelled && endsUnnamed(terminal)) return stopNames.get(terminal.stopId);
     if (!end || (headsign && !sameName(headsign, station.name))) return headsign;
@@ -1423,11 +1445,15 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     station: SchematicStationIndexEntry,
   ): boolean =>
     end !== undefined && !end.isThisCall && stationByStop.get(end.stopId)?.id === station.id;
-  /** A loop whose sign is blank or only repeats the name of the station it returns to. */
+  /** A loop whose sign is blank, says nothing, or repeats the name of the station it returns to. */
   const isUnsignedLoop = (terminal: TripTerminal | undefined): boolean => {
     if (!terminal || !closesPattern(terminal)) return false;
     const hub = stationByStop.get(terminal.stopId);
-    return !terminal.headsign || (hub !== undefined && sameName(terminal.headsign, hub.name));
+    return (
+      !terminal.headsign ||
+      isUninformativeLoopSign(terminal.headsign) ||
+      (hub !== undefined && sameName(terminal.headsign, hub.name))
+    );
   };
   const staticRouteId = (routeId: string): string => {
     if (canonicalDepartureRouteIds.has(routeId)) return routeId;
@@ -1719,7 +1745,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
 
       const targetRouteId = normalizedRouteId ?? prediction.routeId;
       if (terminating.has(prediction)) continue;
-      const terminal = terminalOf(prediction);
+      const terminal = prediction.isOnwardTripUnknown ? undefined : terminalOf(prediction);
       const inferenceMode =
         (targetRouteId
           ? opts.routeInterpretation?.directionInference?.routeOverrides?.[targetRouteId]

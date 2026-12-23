@@ -284,6 +284,8 @@ export const RealtimeFeedKindSchema = Schema.Union([
   Schema.Literal("train_map"),
   Schema.Literal("swiftly"),
   Schema.Literal("transloc"),
+  /** ETA SPOT rider service, for tenants that publish no GTFS-Realtime export. */
+  Schema.Literal("etaspot"),
   Schema.Literal("samsara_boards"),
   Schema.Literal("cityway"),
   /** Cadavl SWIV rider JSON: one vehicle document and per-stop boards. */
@@ -1407,6 +1409,22 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     format: Schema.Literal("json"),
     idPrefix: Schema.optional(Schema.String),
     routeIds: NonEmptyStringArraySchema,
+  }),
+  Schema.Struct({
+    ...realtimeFeedCommonFields,
+    ...unsupportedAcceptField,
+    kind: Schema.Literal("etaspot"),
+    format: Schema.Literal("json"),
+    /** Zone of the date-free clock on each row. */
+    timeZone: TimeZoneSchema,
+    /** ETA SPOT route number to static route_id. */
+    routeMap: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+    /** `get_routes` abbreviation to static route_id, for running routes `routeMap` doesn't number. */
+    routeAbbreviations: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
+    /** Joins stops by the vendor's `extID` and the static stop code; otherwise numbers are stop_ids. */
+    stopIdAliases: Schema.optional(Schema.Literal("static-code")),
+    /** ETA SPOT stop number to static stop_id, where the declared join misses or is wrong. */
+    stopIdOverrides: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,
