@@ -1317,6 +1317,9 @@ These run after decoding, for direct and daemon sources alike:
   day before runs until an hour after midnight, the closure starts then. A
   closure more than 45 days old isn't added. `No regular service`,
   part of the service, an exception, a range or a wrong weekday adds nothing.
+  "There will be no RRTA service and the RRTA offices will be closed on
+  Christmas Day – Friday, December 25, 2026" reads as the service alone, and a
+  posting date on its own line says nothing about another day.
   Neither does a day that another sentence may qualify: one that names that day
   or `both days`, or undated wording about what runs, closes or changes. Where
   an agency also runs other modes, wording about buses alone adds nothing. Each
@@ -1331,7 +1334,7 @@ These run after decoding, for direct and daemon sources alike:
 
   Under a line such as "Note the following holiday service schedule
   exceptions:", each row such as "- Friday, December 25th | No Service" is read
-  as a sentence. Fares described above the list don't stop it, unless they name
+  as a sentence, with or without its dash. Fares described above the list don't stop it, unless they name
   a listed day or say what runs.
 
   A notice whose every stated closed day was read carries
