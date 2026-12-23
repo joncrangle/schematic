@@ -6,7 +6,12 @@ import { fetchAgencyAlerts } from "~/infrastructure/realtime/fetchAgencyAlerts";
 const timeZone = "America/New_York";
 const category = "notice-list-unrouted";
 /** How a page notice whose routes are unknown is rated, read through the real decoder. */
-async function rate(title: string, text = "", now = "2026-12-23T17:00:00Z") {
+async function rate(
+  title: string,
+  text = "",
+  now = "2026-12-23T17:00:00Z",
+  modes: readonly ("bus" | "ferry")[] = ["bus"],
+) {
   const snapshot = await Effect.runPromise(
     fetchAgencyAlerts({
       agencyId: "fictional",
@@ -27,8 +32,9 @@ async function rate(title: string, text = "", now = "2026-12-23T17:00:00Z") {
       manifest: {
         name: "Elm Transit",
         shortName: "GoElm",
-        modes: ["bus"],
+        modes: [...modes],
         alertInterpretation: {
+          closureNames: ["ETA"],
           datedSentencesTimezone: timeZone,
           rules: [
             {
@@ -103,10 +109,24 @@ it.each([
 it.each([
   ["GoElm will not operate on Friday, December 25, 2026."],
   ["December 25\nNo bus service"],
+  ["All ETA service will be suspended on December 25"],
+  ["There will be no ETA service on Friday"],
 ])("closes only the stated day of %j", async (text) => {
   const days = ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26"];
   const ratings = await Promise.all(
     days.map((day) => rate("Holiday Hours", text.replaceAll("\n", "<br>"), `${day}T17:00:00Z`)),
   );
   expect(ratings).toEqual(["degraded", "degraded", "severe", "degraded"]);
+});
+
+it.each([
+  ["ETA ferry service will be suspended on December 25"],
+  ["ETA paratransit will not operate on December 25"],
+  ["ETA offices will be closed on December 25"],
+  ["There will be no ETA service on Route 12 on Friday"],
+  ["There will be no ETA service on Friday between Elm and Oak"],
+  ["Harbor ETA will not operate on December 25"],
+  ["All ETA buses will be suspended on December 25"],
+])("never reads %j as everything an agency with ferries runs", async (title) => {
+  expect(await rate(title, "", "2026-12-25T17:00:00Z", ["bus", "ferry"])).toBe("degraded");
 });
