@@ -634,6 +634,15 @@ describe("closed days, however they are written", () => {
     expect(closed(text.replaceAll("25", "26"), title)).toEqual([]);
   });
 
+  it("reads holidays one to a line under the declared heading", () => {
+    const title = "No service provided on:";
+    const text = `New Year\u2019s Day\nEaster Day\nChristmas Day`;
+    expect(closed(text, title)).toEqual([]);
+    expect(
+      seasonClosures(title, text, labelled("No service provided on")).map(([day]) => day),
+    ).toEqual(["2026-12-25", "2027-01-01"]);
+  });
+
   it("reads a bare list of holidays as closed only for an agency that declares its label", () => {
     const holidays =
       "Holidays: New Years Eve, New Year\u2019s Day, Memorial Day, Thanksgiving, Thanksgiving Friday and Christmas Day and Eve.";
