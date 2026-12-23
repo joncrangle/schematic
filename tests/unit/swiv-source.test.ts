@@ -1,5 +1,4 @@
 import * as Effect from "effect/Effect";
-import { strToU8, zipSync } from "fflate";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { buildSwivIndex } from "../../src/infrastructure/gtfs/swivIndex";
 import {
@@ -7,6 +6,7 @@ import {
   decodeSwivBoard,
   fetchSwivArrivals,
 } from "../../src/infrastructure/realtime/cadavlSwiv/swivSource";
+import { gtfsZip } from "../helpers/gtfsArchive";
 
 // 2026-03-02 14:00 in America/Chicago (CST, UTC-6).
 const now = Date.parse("2026-03-02T20:00:00Z");
@@ -200,11 +200,11 @@ describe("SWIV fetches", () => {
 
 describe("SWIV seed index", () => {
   it("reads a topology larger than the live feed limit", async () => {
-    const archive = zipSync({
-      "stops.txt": strToU8("stop_id,stop_code\nstop-a,10\n"),
-      "routes.txt": strToU8("route_id\nR1\n"),
-      "trips.txt": strToU8("trip_id\n"),
-      "stop_times.txt": strToU8("trip_id\n"),
+    const archive = gtfsZip({
+      "stops.txt": "stop_id,stop_code\nstop-a,10\n",
+      "routes.txt": "route_id\nR1\n",
+      "trips.txt": "trip_id\n",
+      "stop_times.txt": "trip_id\n",
     });
     const topology = JSON.stringify({
       topo: [
