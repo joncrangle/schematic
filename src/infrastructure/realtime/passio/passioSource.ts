@@ -21,14 +21,20 @@ const SPLIT_BOARD_MAX_REQUESTS = 8;
 const SPLIT_BOARD_CONCURRENCY = 3;
 /** A stop board lists this many rows for one stop, whatever the request asks for. */
 const BOARD_ROWS_PER_STOP = 3;
-/** Single-route boards one read may ask for to recover the rows a full board leaves out. */
-const ROUTE_BOARD_MAX_REQUESTS = 16;
+/**
+ * The publisher refused the eighth request of a burst. A read that asks for single-route boards
+ * sends this many requests at most, its own boards and the two listings included.
+ */
+const ROUTE_BOARD_READ_REQUESTS = 6;
+/** Uncached single-route boards sent to one host within the window, by every read together. */
+const ROUTE_BOARD_BURST = 3;
+const ROUTE_BOARD_BURST_MS = 10_000;
 /** The publisher refuses bursts, so single-route boards are left alone this long after a failure. */
 const ROUTE_BOARD_BACKOFF_MS = 5 * 60_000;
 /** A single-route board is reused this long, which halves what a busy hub asks for. */
 const ROUTE_BOARD_INTERVAL_SECONDS = 60;
 /** Distinct single-route boards one agency asks for in that time, however many cards want them. */
-const ROUTE_BOARD_BUDGET = 30;
+const ROUTE_BOARD_BUDGET = 12;
 /** A route's row this close to a listed one repeats it under another trip id. */
 const SAME_CALL_SECONDS = 120;
 /** Which reads' rows are added after which: a later rank only fills what the earlier ones lack. */
@@ -68,16 +74,29 @@ const refusedBoards = new WeakMap<BoardFeed, number>();
 const refusedRouteBoards = new WeakMap<BoardFeed, number>();
 /** When each single-route board was last asked for. */
 const routeBoardsSent = new WeakMap<BoardFeed, Map<string, number>>();
-/** Whether the agency's budget covers this board; asking again within its cache time is free. */
-function spendRouteBoard(feed: BoardFeed, key: string, now: number): boolean {
+/** When each uncached single-route board went to a host; the publisher counts them together. */
+const routeBoardBursts = new Map<string, number[]>();
+/** A board asked for within its cache time is free; a new one must fit both budgets. */
+function routeBoardCost(
+  feed: BoardFeed,
+  key: string,
+  now: number,
+  mayAsk: boolean,
+): "cached" | "new" | "over" {
   const sent = routeBoardsSent.get(feed) ?? new Map<string, number>();
   routeBoardsSent.set(feed, sent);
   for (const [other, at] of sent)
     if (now - at >= ROUTE_BOARD_INTERVAL_SECONDS * 1000 || now < at) sent.delete(other);
-  if (sent.has(key)) return true;
-  if (sent.size >= ROUTE_BOARD_BUDGET) return false;
+  if (sent.has(key)) return "cached";
+  const host = new URL(feed.url).host;
+  const burst = (routeBoardBursts.get(host) ?? []).filter(
+    (at) => now - at < ROUTE_BOARD_BURST_MS && now >= at,
+  );
+  if (!mayAsk || sent.size >= ROUTE_BOARD_BUDGET || burst.length >= ROUTE_BOARD_BURST)
+    return "over";
   sent.set(key, now);
-  return true;
+  routeBoardBursts.set(host, [...burst, now]);
+  return "new";
 }
 /** The route filter takes one of a route's pattern ids, which only this listing gives. */
 const routeListSchema = Schema.Array(
@@ -463,10 +482,8 @@ export async function fetchPassioBoardArrivals(
     }
     if (stopsByRoute.size === 0) return [];
     // The route and bus listings are the two requests ahead of the route boards.
-    let budget = Math.min(
-      ROUTE_BOARD_MAX_REQUESTS,
-      Math.floor(options.maxSubrequests ?? 40) - selected.length - 2,
-    );
+    let budget = Math.floor(options.maxSubrequests ?? 40) - selected.length - 2;
+    let uncached = ROUTE_BOARD_READ_REQUESTS - selected.length - 2;
     if (refused() || routePaused() || budget < 0) {
       incomplete = true;
       return [];
@@ -490,7 +507,24 @@ export async function fetchPassioBoardArrivals(
       for (const row of calls) running.add(row.arrival.routeId);
     const sent: (typeof reads)[number][] = [];
     const queue: (typeof reads)[number][] = [];
-    for (const [routeId, stops] of [...stopsByRoute].sort(([a], [b]) => a.localeCompare(b))) {
+    // A route with no row at a full stop is the missing departure, then those listing fewest.
+    const listedCalls = new Map<string, Set<string>>();
+    for (const row of [...callsByRead.values()].flat()) {
+      const at = `${row.arrival.stopId}|${row.arrival.routeId}`;
+      listedCalls.set(at, (listedCalls.get(at) ?? new Set()).add(row.call));
+    }
+    const rowsAt = (routeId: string, stops: readonly string[]) =>
+      stops.map((stopId) => listedCalls.get(`${stopId}|${routeId}`)?.size ?? 0);
+    const fewest = ([a, atA]: [string, string[]], [b, atB]: [string, string[]]) => {
+      const [first, second] = [rowsAt(a, atA), rowsAt(b, atB)];
+      const total = (rows: number[]) => rows.reduce((sum, n) => sum + n, 0);
+      return (
+        Math.min(...first) - Math.min(...second) ||
+        total(first) - total(second) ||
+        a.localeCompare(b)
+      );
+    };
+    for (const [routeId, stops] of [...stopsByRoute].sort(fewest)) {
       const pattern = listing.toPattern.get(routeId);
       if (!pattern || !running.has(routeId)) continue;
       for (let start = 0; start < stops.length; start += size)
@@ -498,12 +532,16 @@ export async function fetchPassioBoardArrivals(
     }
     // One at a time: these are the requests that add up to a burst.
     while (queue.length > 0 && budget > 0 && !refused() && !routePaused()) {
-      budget--;
       const next = queue.shift()!;
-      if (!spendRouteBoard(feed, JSON.stringify(next), clock())) {
+      const key = JSON.stringify(next);
+      // Boards left for a later read, which finds these ones cached and asks for those.
+      const cost = routeBoardCost(feed, key, clock(), uncached > 0);
+      if (cost === "over") {
         incomplete = true;
         continue;
       }
+      if (cost === "new") uncached--;
+      budget--;
       sent.push(next);
       const full = await readBoard(next);
       // A route's own board can fill with arrivals and still leave a waiting departure out.

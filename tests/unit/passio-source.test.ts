@@ -435,6 +435,49 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
       );
     });
 
+    it("asks for missing routes first, three a read, and the rest once those are cached", async () => {
+      const routes = Array.from({ length: 9 }, (_, i) => String(20 + i));
+      const many = {
+        ...schematic,
+        stationIndex: schematic.stationIndex.map((entry) => ({
+          ...entry,
+          departureRouteIds: ["10", ...routes],
+        })),
+      };
+      const asked: string[] = [];
+      let clock = now;
+      const { provider, fetch } = setup(
+        (query: URLSearchParams) => {
+          if (query.has("getRoutes"))
+            return ["10", ...routes].map((id) => ({ myid: `pattern-${id}`, groupId: id }));
+          if (query.has("getBuses"))
+            return { buses: { a: ["10", ...routes].map((id) => ({ routeId: `pattern-${id}` })) } };
+          const route = query.get("routeId");
+          if (!route) return { ETAs: { [depot]: listed } };
+          asked.push(route.replace("pattern-", ""));
+          return { ETAs: { [depot]: [] } };
+        },
+        {},
+        many,
+      );
+      const source = provider.createRealtimeSource!({ fetch, now: () => clock });
+      const manyRoutes = {
+        ...topology,
+        routes: ["10", ...routes].map((routeId) => ({ ...topology.routes[0]!, routeId })),
+      };
+      const readAll = () =>
+        Effect.runPromise(source.fetchRealtime(manyRoutes, { stopIds: new Set([depot]) }));
+      expect((await readAll()).partial).toBe(true);
+      expect(asked).toEqual(routes.slice(0, 3));
+      clock += 30_000;
+      await readAll();
+      // The first three are cached, so the next three are asked for.
+      expect(asked.slice(3)).toEqual(routes.slice(3, 6));
+      // Another card's read this soon would add to the same burst.
+      await readAll();
+      expect(asked).toHaveLength(6);
+    });
+
     it("asks only for routes a bus is on", async () => {
       const { read, routesAsked } = await card(
         hub({ "pattern-10": { ETAs: { [depot]: listed } } }, ["pattern-10"]),
@@ -445,11 +488,11 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
 
     it("keeps the board's departures and stops asking when a route board is refused", async () => {
       const { read, routesAsked } = await card(
-        hub({ "pattern-10": new Response("<html>Forbidden</html>", { status: 403 }) }),
+        hub({ "pattern-20": new Response("<html>Forbidden</html>", { status: 403 }) }),
       );
       const station = await read();
       expect(times(station)).toHaveLength(3);
-      expect(routesAsked()).toEqual(["pattern-10"]);
+      expect(routesAsked()).toEqual(["pattern-20"]);
     });
 
     it("asks nothing more for a board with room to spare", async () => {

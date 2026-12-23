@@ -524,11 +524,15 @@ static trip on the same route and stop position.
 - A route's board only adds calls. A call the boards already list, matched by
   stop, bus, route and position, keeps their row when the trip is the same or the
   times are within two minutes.
-- The publisher answers a burst with HTTP 403, so route boards go one at a time,
-  are reused for a minute, and number at most 16 a read and 30 distinct boards a
-  minute for each agency in each isolate. After a failed one they are left alone
-  for five minutes, while the plain boards are still read. A route left unasked
-  for any of these reasons marks the read partial.
+- The publisher answers a burst with HTTP 403: it refused the eighth request of a
+  read every time. So route boards go one at a time and are reused for a minute.
+  A read that asks for them sends at most 6 requests in all, which leaves 3 route
+  boards, or 2 where first calls are also read. One isolate sends the publisher at
+  most 3 uncached ones in 10 seconds, and at most 12 distinct ones a minute for
+  each agency. Routes with no row at the full stop go first, then those with
+  fewest, and a later read asks for the rest. After a failed one they are left
+  alone for five minutes, while the plain boards are still read. A route left
+  unasked for any of these reasons marks the read partial.
 - Recovery is not complete. A route's board is capped at three rows too, a route
   with no bus on it yet is not asked, and a stop whose rows are all without a
   time shows no departures.
