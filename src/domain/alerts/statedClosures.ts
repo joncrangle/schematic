@@ -174,6 +174,13 @@ function compile() {
       String.raw`^routes \((?:in|not)\)(?: in)? service on (?<weekday>${WEEKDAY}),? (?<named>${calendarDay})$`,
       "iu",
     ),
+    /** Offices and a transit centre that close with every service add nothing to the loss. */
+    closedCentre:
+      /(?<=\bservices will not (?:be )?(?:operate|run|operating|running)),? and (?:all |our |the )?offices(?: and the (?:[\p{L}&'-]+ ){0,3}transit cent(?:er|re))? will (?:also )?be closed(?= on )/iu,
+    /** A trailing reason that names no day. */
+    observance: /,? in observance of (?:the )?(?:related )?holidays(?=[.!]?$)/iu,
+    /** A title that only names the agency's holiday schedules. */
+    holidaySchedules: /^(?<subject>.+?) holiday schedules?$/iu,
     /** A date alone, as when a notice was posted. */
     dateAlone: new RegExp(String.raw`^(?<date>${MONTH} \d{1,2}, \d{4})$`, "iu"),
     /** Page furniture and pointers that state nothing about service. */
@@ -604,7 +611,9 @@ function sentenceClosures(
   const readOne = (sentence: string, reference = publication) => {
     const bare = sentence
       .replace(compiled!.dashedHoliday, "$<holiday>, ")
-      .replace(compiled!.closedOffices, "");
+      .replace(compiled!.closedOffices, "")
+      .replace(compiled!.closedCentre, "")
+      .replace(compiled!.observance, "");
     const closed = readSentence(bare, reference, ["closed"]);
     const reading = typeof closed === "object" ? closed : readSentence(sentence, reference);
     const isClosure =
@@ -616,9 +625,11 @@ function sentenceClosures(
   // A title that says more than the text is read as another sentence.
   const title = plain(alert.title);
   const calendar = closingCalendar(title, text);
+  const scheduled = compiled!.holidaySchedules.exec(title)?.groups?.subject;
   const isTitleRead =
     calendar !== undefined ||
     key(text).startsWith(key(title)) ||
+    (scheduled !== undefined && namesAgency(scheduled, agency)) ||
     compiled!.earlyTitle.test(title) ||
     isHolidayLabel(withoutOwnName(titledDays(title).heading, agency)) ||
     isHolidayLabel(
