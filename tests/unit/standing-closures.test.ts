@@ -693,8 +693,12 @@ const seasonClosures = (title: string, description: string, manifest = agency) =
   );
 
 describe("closed days, however they are written", () => {
-  const closed = (text: string) =>
-    seasonClosures("Holiday Schedule", text).map(([day, severity, reach]) => {
+  const manifest = {
+    ...agency,
+    alertInterpretation: { ...interpretation, separateServices: ["RIDE"] },
+  };
+  const closed = (text: string, title = "Holiday Schedule") =>
+    seasonClosures(title, text, manifest).map(([day, severity, reach]) => {
       expect([severity, reach]).toEqual(["severe", "network"]);
       return day;
     });
@@ -725,8 +729,23 @@ describe("closed days, however they are written", () => {
       "We are closed December 31 - January 2 for the holidays.",
       ["2026-12-31", "2027-01-01", "2027-01-02"],
     ],
+    [
+      "headings beside a separate service, over a Spanish copy",
+      "[EN ESPA\u00d1OL ABAJO]\n\ud83d\udcc5 Thurs., Dec. 24: No fixed-route bus service. \ud83d\ude90 RIDE will operate on a Sunday schedule from 9 AM\u20136 PM.\n\ud83c\udf85 Fri., Dec. 25 & \ud83c\udf89 Fri., Jan. 1: \u26d4 NO FICTIONAL AREA TRANSIT OR RIDE SERVICE.\nMore information: example.com\n------------\njueves, 24 de dic.: No habr\u00e1 servicio.\nviernes, 25 de dic. y viernes, 1 de ene.: No habr\u00e1 servicio.",
+      ["2026-12-24", "2026-12-25", "2027-01-01"],
+    ],
   ])("closes only the days stated by %s", (_, text, days) => {
     expect(closed(text)).toEqual(days);
+  });
+
+  it("reads a title that has only a link under it", () => {
+    const title =
+      "Please note that there will be no services on December 24th, 25th and January 1st.";
+    expect(closed("[Details](https://example.test/)", title)).toEqual([
+      "2026-12-24",
+      "2026-12-25",
+      "2027-01-01",
+    ]);
   });
 
   it.each([
@@ -737,6 +756,8 @@ describe("closed days, however they are written", () => {
     "If snow falls, FAT will be closed December 24 and 25.",
     "Regular schedule will run through Friday, 01/08/2027. FAT will be closed 12/25/2026.",
     "Affected Routes:\n9\nThere is no service on 12/25/2026.",
+    "Dec. 25: No RIDE service.",
+    "[EN ESPA\u00d1OL ABAJO]\nDec. 25: No bus service.\n------------\n24 de dic.: No habr\u00e1 servicio.",
   ])("closes nothing for %s", (text) => {
     expect(closed(text)).toEqual([]);
   });

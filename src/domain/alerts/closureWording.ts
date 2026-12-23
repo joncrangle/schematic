@@ -639,9 +639,16 @@ function compileDayList() {
   const range = String.raw`(?: ?[-\u2013\u2014] ?| (?:through|thru) )`;
   const joins = String.raw`(?:${range}|,? (?:and|&) (?:on )?|, )`;
   const plainDay = day((_, words) => words);
+  const dayList = String.raw`${plainDay}(?:${joins}${plainDay}){0,7}`;
+  const noService = String.raw`(?:there (?:will be|is) )?no (?:[\p{L}&'-]+,? ){0,6}services?`;
   return {
+    /** Days before a colon, which head the loss after it. A title must confirm numeric ones. */
+    heading: new RegExp(
+      String.raw`^(?!\d{1,2}/)(?<days>${dayList}): (?<loss>${noService})(?=[.!]?$)`,
+      "iu",
+    ),
     list: new RegExp(
-      String.raw`^(?:as a reminder, |in observance of (?:the )?(?:${holiday}|holidays?)(?: holiday)?, )?(?<loss>(?:there (?:will be|is) )?no (?:[\p{L}&'-]+,? ){0,6}services?|[^.;:()\d]{1,80}? (?:closed|will not (?:be )?(?:operate|run|operating|running)))(?: \(no (?<services>[^()]{1,100}) services?\))?(?: on)? (?<days>${plainDay}(?:${joins}${plainDay}){0,7})(?:,? (?:per the holiday schedule|(?:for|in observance of) the holidays?))?[.!]?$`,
+      String.raw`^(?:as a reminder, |in observance of (?:the )?(?:${holiday}|holidays?)(?: holiday)?, )?(?<loss>${noService}|[^.;:()\d]{1,80}? (?:closed|will not (?:be )?(?:operate|run|operating|running)))(?: \(no (?<services>[^()]{1,100}) services?\))?(?: on)? (?<days>${dayList})(?:,? (?:per the holiday schedule|(?:for|in observance of) the holidays?))?[.!]?$`,
       "iu",
     ),
     day: new RegExp(`(?<join>${joins})?${day((name, words) => `(?<${name}>${words})`)}`, "giu"),
@@ -661,8 +668,9 @@ const MAX_CLOSED_RANGE = 16;
  * don't show which is the month, leave the sentence as it is.
  */
 export function splitClosedDays(sentence: string): readonly string[] {
-  const { list, day, isRange, everyRoute } = (compiledDayList ??= compileDayList());
-  const { loss, services, days } = list.exec(sentence)?.groups ?? {};
+  const { heading, list, day, isRange, everyRoute } = (compiledDayList ??= compileDayList());
+  const { loss, services, days } =
+    list.exec(sentence.replace(heading, "$<loss> on $<days>"))?.groups ?? {};
   // A bracket that names only a side service may be all that closes.
   if (!loss || !days || (services && !everyRoute.test(services))) return [sentence];
   const listed = [...days.matchAll(day)].map(({ groups }) => groups as Groups);
@@ -745,6 +753,48 @@ function daysBetween(
 
 const isOn = (weekday: string, year: number, month: number, date: number): boolean =>
   fallsOn(weekday, `${monthName(month)} ${date}, ${year < 100 ? 2000 + year : year}`);
+
+/** Leaves out pictographs, which operators put before a day or a loss. */
+export const withoutEmoji = (text: string): string =>
+  text.replace(/(?:\p{Extended_Pictographic}|\u200d|\ufe0f)+[ \t]*/gu, "");
+
+const SPANISH_MONTHS = [
+  "ene",
+  "feb",
+  "mar",
+  "abr",
+  "may",
+  "jun",
+  "jul",
+  "ago",
+  "sep",
+  "oct",
+  "nov",
+  "dic",
+];
+
+/**
+ * Leaves out the Spanish copy that a notice says stands below its English, under a dashed line.
+ * One that names other days may say more, so it stays.
+ */
+export function withoutSpanishCopy(text: string): string {
+  const parts = text.split(/^[ \t]*-{5,}[ \t]*$/mu);
+  const [english, spanish] = parts;
+  if (parts.length !== 2 || !/^\[en español abajo\]/iu.test(english!.trim())) return text;
+  const spanishDays = [...spanish!.matchAll(/(\d{1,2}) de (\p{L}{3})/giu)].map(([, date, month]) =>
+    monthDay(SPANISH_MONTHS.indexOf(month!.toLowerCase()) + 1, Number(date)),
+  );
+  const englishDays = [
+    ...english!.matchAll(new RegExp(String.raw`\b(${MONTH})\.? (\d{1,2})`, "giu")),
+  ].map(([, month, date]) =>
+    monthDay(MONTHS.indexOf(month!.slice(0, 3).toLowerCase()) + 1, Number(date)),
+  );
+  const isSame = (days: readonly string[], others: readonly string[]) =>
+    days.length > 0 && days.every((one) => others.includes(one));
+  return isSame(spanishDays, englishDays) && isSame(englishDays, spanishDays)
+    ? english!.replace(/^\s*\[[^\]]*\]\s*/u, "")
+    : text;
+}
 
 /** Ends a sentence after a link, which has no full stop of its own. */
 export const withLinksApart = (text: string): string =>

@@ -47,8 +47,10 @@ import {
   withPlainDays,
   withoutBulletedLosses,
   withoutDayDetails,
+  withoutEmoji,
   withoutDayLabels,
   withoutJoinedDays,
+  withoutSpanishCopy,
   withoutWasteLines,
 } from "./closureWording";
 import { periodsForAlert } from "./periods";
@@ -132,7 +134,7 @@ function compile() {
       /^(?:there (?:will be|is) )?no (?<what>(?:[\p{L}&'-]+,? )*)services?(?: (?:at all|in operation|will (?:operate|run)))?$/iu,
     /** Service of no kind, or of the agency's buses along with every other kind it names. */
     anyService:
-      /^(?:(?:(?:bus|public|transit) ){0,2}|fixed-route |(?:bus|transit)(?:(?:,|,? (?:and|or)) (?:paratransit|handydart|streetcar|trolley|microtransit|on-demand|dial-a-ride))+ )$/iu,
+      /^(?:(?:(?:bus|public|transit) ){0,2}|fixed-route (?:bus )?|(?:bus|transit)(?:(?:,|,? (?:and|or)) (?:paratransit|handydart|streetcar|trolley|microtransit|on-demand|dial-a-ride))+ )$/iu,
     closedAgency: /^(?<subject>.+?) (?:(?:will be|is|are) )?closed$/iu,
     /** A brand written as one word, which stands for the agency without its city. */
     brand: /(?<= )\p{Lu}\p{Ll}+\p{Lu}\p{L}*$/u,
@@ -249,7 +251,7 @@ function compile() {
     dateAlone: new RegExp(String.raw`^(?<date>${MONTH} \d{1,2}, \d{4})$`, "iu"),
     /** Page furniture and pointers that state nothing about service. */
     pointer:
-      /^(?:close (?:banner|alert|notice|message)|if you have any questions,? please (?:contact|call) [\p{L} ]+(?: at)?|please (?:find|see|view|refer to) the (?:[\p{L}]+ )?(?:schedules?|tables?) below(?: for [\p{L} ]{1,40} information)?|(?:(?:please )?see (?:the )?)?(?:specifics|(?:more )?details)(?: at)? ?:?|view the (?:[\p{L}]+ ){1,5}below for the last departure times? of each route that is ending service early)$/iu,
+      /^(?:close (?:banner|alert|notice|message)|if you have any questions,? please (?:contact|call) [\p{L} ]+(?: at)?|please (?:find|see|view|refer to) the (?:[\p{L}]+ )?(?:schedules?|tables?) below(?: for [\p{L} ]{1,40} information)?|(?:for )?more information ?:?|(?:(?:please )?see (?:the )?)?(?:specifics|(?:more )?details)(?: at)? ?:?|view the (?:[\p{L}]+ ){1,5}below for the last departure times? of each route that is ending service early)$/iu,
     /** Two eves named in short, with both dates beside them. */
     twoEves:
       /\bchristmas (?:and|&) (?=new year'?s eve ?\( ?december 24(?:th)?,? (?:and|&) (?:december )?31(?:st)? ?\))/giu,
@@ -620,7 +622,7 @@ function isSeparateService(sentence: string, { alertInterpretation }: Agency): b
   return (
     !!names &&
     new RegExp(
-      `^(?:(?:the )?(?:${names}) will (?:run|operate) as usual|there will be no service for (?:the )?(?:${names}) on (?:(?!\\b(?:and|or)\\b)[^.!;])+)[.!]?$`,
+      `^(?:(?:the )?(?:${names}) will (?:run|operate) (?:as usual|on an? (?:${WEEKDAY}|weekend|holiday|regular) schedule(?: from [\\d: apmnoon.\u2013-]+)?)|there will be no service for (?:the )?(?:${names}) on (?:(?!\\b(?:and|or)\\b)[^.!;])+)[.!]?$`,
       "iu",
     ).test(sentence)
   );
@@ -1033,7 +1035,7 @@ function sentenceClosures(
     return days.length === split.length && isInOrder ? split : [sentence];
   };
   // A title that says more than the text is read as another sentence.
-  const title = plain(alert.title);
+  const title = plain(withoutEmoji(alert.title).replace(/ ?\/ ?alerta de servicio\b/iu, ""));
   const calendar = closingCalendar(title, text) ?? holidayClosures(title, text, agency, now);
   const scheduled = compiled!.holidaySchedules.exec(title)?.groups?.subject;
   const unnamedTitle = withoutClosureNames(title, agency);
@@ -1072,7 +1074,10 @@ function sentenceClosures(
                             withoutBareDates(
                               withLinksApart(
                                 withoutRouteCaption(
-                                  withoutGreeting(calendar ?? text, agency),
+                                  withoutGreeting(
+                                    calendar ?? withoutSpanishCopy(withoutEmoji(text)),
+                                    agency,
+                                  ),
                                   agency,
                                 ),
                               ),
@@ -1319,13 +1324,21 @@ export function datedNotices(
   return [asRead({ ...alert, ...(sourceCopies ? { sourceCopies } : {}) }), ...added];
 }
 
+/** The notice's words, which are in its title alone when only a link stands under it. */
+function closureText(alert: GenericAlert): string | undefined {
+  const text = readableText(alert);
+  return text && /^\[[^\]]*\]\([^)]*\)$/u.test(text) && !/(?:\u2026|\.{3})$/u.test(alert.title)
+    ? alert.title
+    : text;
+}
+
 function addedClosures(
   alert: GenericAlert,
   timeZone: string,
   agency: Agency,
   now: number,
 ): { readonly added: readonly DatedPart[]; readonly isEveryDayRead: boolean } {
-  const text = readableText(alert);
+  const text = closureText(alert);
   // A notice about trips, stops or equipment never closes the whole service.
   if (
     text === undefined ||
