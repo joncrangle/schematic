@@ -95,6 +95,7 @@
     {
       "type": "rss",
       "url": "https://taketrax.com/feed/",
+      "requestTimeoutMs": 6000,
       "maxAgeMinutes": 43200,
       "coverage": "partial",
       "language": "en"

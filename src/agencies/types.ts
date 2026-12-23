@@ -493,6 +493,13 @@ const alertSourceCommonFields = {
   feedCapacity: Schema.optional(Schema.Never),
 };
 
+const requestTimeoutField = {
+  /** Deadline for each request to an accessible but slow publisher. */
+  requestTimeoutMs: Schema.optional(
+    Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 10_000 })),
+  ),
+};
+
 const gtfsRtAlertFields = {
   /** Enrich matching incidents; retain unmatched entities with effect-based fallback wording. */
   entityOnly: Schema.optional(Schema.Boolean),
@@ -749,6 +756,7 @@ export const AlertSourceSchema = Schema.Union([
     ...alertSourceCommonFields,
     ...unsupportedAcceptField,
     type: Schema.Literal("rss"),
+    ...requestTimeoutField,
     url: HttpUrlSchema,
     /** RSS has no standard alert expiry, so each source declares its policy. */
     maxAgeMinutes: Schema.optional(RssMaxAgeMinutesSchema),
@@ -797,14 +805,14 @@ export const AlertSourceSchema = Schema.Union([
     type: Schema.Literal("web"),
     /** Opt-in compatibility for legacy folded HTTP response headers on self-hosted runtimes. */
     allowLegacyResponseHeaders: Schema.optional(Schema.Boolean),
-    /** Deadline for an individual page from an accessible but slow publisher. */
-    requestTimeoutMs: Schema.optional(
-      Schema.Int.check(Schema.isBetween({ minimum: 1, maximum: 10_000 })),
-    ),
+    ...requestTimeoutField,
     url: HttpUrlSchema,
     parser: WebAlertParserSchema,
-    /** Claim no browser User-Agent, for a firewall that refuses one. */
-    runtimeUserAgent: Schema.optional(Schema.Boolean),
+    /**
+     * Claim no browser User-Agent, for a firewall that refuses one. `named` sends Schematic's
+     * own name, for one that also refuses an empty name.
+     */
+    runtimeUserAgent: Schema.optional(Schema.Union([Schema.Boolean, Schema.Literal("named")])),
     /** Drop notices another source publishes with the same wording, period and routes. */
     omitRepublishedNotices: Schema.optional(Schema.Boolean),
     /** Operator-published route names used by heading-led and service announcement boards. */
