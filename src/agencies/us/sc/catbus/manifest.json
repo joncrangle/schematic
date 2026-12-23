@@ -1,0 +1,168 @@
+{
+  "id": "catbus",
+  "name": "Clemson Area Transit",
+  "shortName": "CATbus",
+  "serviceArea": "Clemson, Central and Pendleton, South Carolina",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "sc"
+  },
+  "bounds": [
+    {
+      "minLat": 34.622,
+      "maxLat": 34.728,
+      "minLon": -82.868,
+      "maxLon": -82.761
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Clemson Area Transit (CATbus)",
+    "url": "https://catbus.transloc.com/",
+    "license": "No explicit reuse terms were found for the published GTFS and TransLoc feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "CATbus GTFS",
+        "url": "https://catbus.transloc.com/Secure/Admin/Reports/GTFSDownload.aspx",
+        "cacheFileName": "catbus-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#F66733",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "transloc",
+        "format": "json",
+        "url": "https://catbus.transloc.com/Services/JSONPRelay.svc",
+        "routeIds": [
+          "3",
+          "8",
+          "12",
+          "16",
+          "17",
+          "23",
+          "24",
+          "26",
+          "27",
+          "58",
+          "59",
+          "60",
+          "62",
+          "63",
+          "64",
+          "65",
+          "67",
+          "68",
+          "69",
+          "70",
+          "71",
+          "72",
+          "73",
+          "74",
+          "75",
+          "76",
+          "77",
+          "78"
+        ],
+        "idPrefix": "TL-",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "routeShortNames": {
+    "TL-3": "Red",
+    "TL-8": "Central",
+    "TL-23": "Pier",
+    "TL-24": "Pier DT",
+    "TL-68": "Pendleton",
+    "TL-69": "Gold",
+    "TL-70": "Pier AM",
+    "TL-64": "CCRC",
+    "TL-17": "Events",
+    "TL-26": "Football",
+    "TL-27": "RV Park"
+  },
+  "popularSurfaceRoutes": ["TL-3", "TL-68", "TL-8", "TL-69", "TL-23"],
+  "cityPresets": [
+    {
+      "name": "Hendrix Center",
+      "lat": 34.6796,
+      "lon": -82.8304
+    },
+    {
+      "name": "Downtown Clemson",
+      "lat": 34.6833,
+      "lon": -82.8376
+    },
+    {
+      "name": "Downtown Pendleton",
+      "lat": 34.6513,
+      "lon": -82.7839
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["TL-3", "TL-8", "TL-23", "TL-68", "TL-69"],
+    "routeNames": {
+      "TL-3": ["Red"],
+      "TL-8": ["Central"],
+      "TL-23": ["Flats/Pier", "Pier"],
+      "TL-68": ["Pendleton"],
+      "TL-69": ["Gold"]
+    },
+    "statedClosures": [
+      {
+        "date": "2026-12-24",
+        "text": "This is a friendly reminder of CATbus observed holidays and services will be fully suspended on Christmas Eve, Christmas Day, and New Year's Day which are Thursday December 24th, Friday 25th and Friday January 1st.",
+        "url": "https://catbus.transloc.com/"
+      },
+      {
+        "date": "2026-12-25",
+        "text": "This is a friendly reminder of CATbus observed holidays and services will be fully suspended on Christmas Eve, Christmas Day, and New Year's Day which are Thursday December 24th, Friday 25th and Friday January 1st.",
+        "url": "https://catbus.transloc.com/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "This is a friendly reminder of CATbus observed holidays and services will be fully suspended on Christmas Eve, Christmas Day, and New Year's Day which are Thursday December 24th, Friday 25th and Friday January 1st.",
+        "url": "https://catbus.transloc.com/"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 200,
+        "match": {
+          "textPatterns": [
+            "^(?:\\s*this is a friendly reminder of catbus observed holidays and services will be fully suspended on christmas eve, christmas day, and new year's day which are thursday december 24th, friday 25th and friday january 1st\\.(?:\\s+on behalf of the entire catbus team, we wish you a safe and enjoyable holiday season\\.)?)+\\s*$"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "transloc-messages",
+      "url": "https://catbus.transloc.com/Services/JSONPRelay.svc/GetTwitterJSON",
+      "language": "en",
+      "pollIntervalSeconds": 300,
+      "coverage": "partial"
+    }
+  ]
+}
