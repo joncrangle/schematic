@@ -142,6 +142,12 @@ export function decodeRssAlertFeed(
         ),
       ),
     ];
+    // Either list can be incomplete, so a route named in either is affected.
+    const known = new Set(categoryRoutes.map((route) => route.toUpperCase()));
+    const titleRoutes = routeIdsFromTitle
+      ? titleRouteIds(title).filter((route) => !known.has(route))
+      : [];
+    const routeIds = [...categoryRoutes, ...titleRoutes];
     const category = categories.find((category) => !routeCategories.includes(category));
     const id =
       guid ??
@@ -162,12 +168,7 @@ export function decodeRssAlertFeed(
         incidentIdentity,
         title,
         description,
-        routeIds:
-          categoryRoutes.length > 0
-            ? categoryRoutes
-            : routeIdsFromTitle
-              ? titleRouteIds(title)
-              : undefined,
+        routeIds: routeIds.length > 0 ? routeIds : undefined,
         category,
         sourceFields: category ? { rssCategory: category } : undefined,
         sourceTranslations: language
@@ -277,17 +278,21 @@ function assertFeedDocument(document: unknown): void {
 }
 
 /** Read only explicit lists, never incidental road numbers, dates, or stop codes. */
-function titleRouteIds(title: string): readonly string[] | undefined {
+function titleRouteIds(title: string): readonly string[] {
   const routeIds = new Set<string>();
   const lists =
-    /\b(?:routes?|lines?|circuits?|itin[eé]raires?)\s+(\d{1,3}[a-z]?\b(?:\s*(?:,|\/|\band\b|\bet\b)\s*\d{1,3}[a-z]?\b)*)/gi;
+    /\b(?:routes?|lines?|circuits?|itin[eé]raires?)\s+(\d{1,3}[a-z]?\b(?:\s*(?:,\s*(?:&|and\b|et\b)|[,/&+]|\band\b|\bet\b)\s*\d{1,3}[a-z]?\b)*)/gi;
   for (const match of title.matchAll(lists)) {
     for (const token of match[1]!.matchAll(/\d{1,3}[a-z]?\b/gi))
       routeIds.add(token[0].toUpperCase());
   }
-  const leading = /^(\d{1,3}[a-z]?)\s+[^:]+:/i.exec(title);
+  // "24 December service changes:" leads with a date.
+  const leading =
+    /^(\d{1,3}[a-z]?)\s+(?!(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec|janvier|f[ée]vrier|mars|avril|mai|juin|juillet|ao[ûu]t|septembre|octobre|novembre|d[ée]cembre|janv|f[ée]vr?|avr|juil|d[ée]c)(?![\p{L}\d]))[^:]+:/iu.exec(
+      title,
+    );
   if (leading) routeIds.add(leading[1]!.toUpperCase());
-  return routeIds.size > 0 ? [...routeIds] : undefined;
+  return [...routeIds];
 }
 
 function collectEntries(value: unknown): XmlRecord[] {

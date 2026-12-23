@@ -425,10 +425,11 @@ active while published. An item's own expiry date wins under either policy.
 - **`routeCategoryPrefix`** (such as `"routes-"`) pulls route IDs from matching
   categories. The first ordinary category becomes `sourceFields.rssCategory`
   for interpretation rules.
-- **`routeIdsFromTitle: true`** falls back to explicit numeric `Route`,
+- **`routeIdsFromTitle: true`** adds the routes in explicit numeric `Route`,
   `Routes`, `Line`, or `Lines` lists in the title, or a leading route number
   followed by a destination and colon. It never scans descriptions for road
-  numbers, dates, or stop codes. Category routes win.
+  numbers, dates, or stop codes. These join any category routes, since either
+  list can be incomplete.
 - **`incidentIdentityPattern`** links translated articles with a shared
   identifier. Declare it on every variant: a valid expression of at most 256
   characters with exactly one capture group. Core extracts the capture from the
