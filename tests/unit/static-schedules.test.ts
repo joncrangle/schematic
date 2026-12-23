@@ -716,3 +716,26 @@ it("reads a removed date's weekly pattern only for a request that asks for it", 
     Date.parse("2026-10-27T05:01:00Z"),
   );
 });
+
+it("finds a call by its stop when the timetable skips the feed's sequence", async () => {
+  const route = (
+    await compileGtfsSchedules([
+      gtfsZip({
+        ...files,
+        "stop_times.txt": `${files["stop_times.txt"]}T,Hub,3,25:10:00,25:15:00\nT,Loop,4,25:20:00,25:20:00\nT,Loop,6,25:30:00,25:30:00\n`,
+      }),
+    ])
+  ).get("R")!;
+  const lookup = await lookupFor(route, "2026-10-25T20:00:00Z");
+  const call = (stopId: string, stopSequence: number) => ({
+    tripId: "T",
+    routeId: "R",
+    stopId,
+    stopSequence,
+    startDate: "20261025",
+  });
+  const hub = call("Hub", 2);
+  const result = await Effect.runPromise(lookup([hub, call("Loop", 5), call("Hub", 4)]));
+  expect([...result.keys()]).toEqual([scheduledStopKey(hub)]);
+  expect(result.get(scheduledStopKey(hub))?.departureTime).toBe(Date.parse("2026-10-26T05:15:00Z"));
+});
