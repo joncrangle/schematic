@@ -1,0 +1,201 @@
+{
+  "id": "indigo",
+  "name": "Indiana County Transit Authority",
+  "shortName": "IndiGO",
+  "serviceArea": "Indiana County, Pennsylvania",
+  "brandColor": "#1F5C3A",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "pa"
+  },
+  "bounds": [
+    {
+      "minLat": 40.4278,
+      "maxLat": 40.6494,
+      "minLon": -79.2702,
+      "maxLon": -79.0926
+    },
+    {
+      "minLat": 40.493,
+      "maxLat": 40.5003,
+      "minLon": -79.0906,
+      "maxLon": -79.0823
+    },
+    {
+      "minLat": 40.5037,
+      "maxLat": 40.5744,
+      "minLon": -79.0774,
+      "maxLon": -79.0257
+    },
+    {
+      "minLat": 40.7219,
+      "maxLat": 40.7513,
+      "minLon": -79.1101,
+      "maxLon": -79.0885
+    },
+    {
+      "minLat": 40.7903,
+      "maxLat": 40.8898,
+      "minLon": -79.2012,
+      "maxLon": -79.1139
+    },
+    {
+      "minLat": 40.9249,
+      "maxLat": 40.9474,
+      "minLon": -78.9851,
+      "maxLon": -78.9673
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Indiana Mall",
+      "lat": 40.608309,
+      "lon": -79.18315
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "2", "3", "5", "6", "12", "13", "20"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "IndiGO (Indiana County Transit Authority)",
+    "url": "https://www.indigobus.com/",
+    "license": "Schedule and real-time data: IndiGO (Indiana County Transit Authority). No explicit licence or reuse terms were found on its feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "IndiGO GTFS",
+        "url": "https://indigobus.availtec.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "indigo-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F5C3A",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://indigobus.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://indigobus.availtec.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://indigobus.availtec.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["1", "2", "3", "5", "6", "8", "12", "13"],
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus )?service\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating)\\b(?!\\s+(?:via|along|through|down)\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['’]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "routeShortNames": {
+    "20": "20",
+    "701": "7AM",
+    "702": "7PM"
+  }
+}
