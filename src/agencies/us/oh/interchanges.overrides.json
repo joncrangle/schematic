@@ -1,0 +1,44 @@
+{
+  "hubs": [
+    {
+      "id": "amtrak-sorta-cincinnati-union-terminal",
+      "endpoints": [
+        { "agencyId": "sorta", "stationName": "Museum Center", "stationId": "museum-center" },
+        { "agencyId": "amtrak", "stationName": "Cincinnati Union Terminal", "feedStopIds": ["CIN"] }
+      ]
+    },
+    {
+      "id": "sorta-tank-government-square",
+      "endpoints": [
+        {
+          "agencyId": "sorta",
+          "stationName": "Government Square",
+          "stationId": "government-square"
+        },
+        { "agencyId": "tank", "stationName": "Government Square", "stationId": "government-square" }
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "left": {
+        "agencyId": "sorta",
+        "stationName": "Government Square",
+        "stationId": "government-square"
+      },
+      "right": {
+        "agencyId": "tank",
+        "stationName": "4th at Walnut",
+        "stationId": "fourth-at-walnut"
+      }
+    },
+    {
+      "left": { "agencyId": "sorta", "stationName": "The Banks", "stationId": "the-banks" },
+      "right": {
+        "agencyId": "tank",
+        "stationName": "4th at Walnut",
+        "stationId": "fourth-at-walnut"
+      }
+    }
+  ]
+}
