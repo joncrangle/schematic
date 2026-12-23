@@ -2973,6 +2973,21 @@
         "bytes": 7222
       }
     },
+    "ny-waterway": {
+      "sourceHash": "158009ec7587894a6ac1525bd0f1a11efdb11fdbc07fba8bf9454cb8768aaf95",
+      "generation": "932c9ff8e303b982b5ea4ca00b6575f02873526a4f49973a7a1fcd1b38532636",
+      "scope": {
+        "hash": "db4f7f98ef93663e48a8368f82d3f07212e8c05edc7af36739162bd812b319b4",
+        "bytes": 493
+      },
+      "trips": {
+        "0": {
+          "hash": "484a69bd9ebba1f3a3025b56add0b8b100832da1e00a834dd06387d1f0d498ba",
+          "bytes": 30315
+        }
+      },
+      "tripBuckets": 1
+    },
     "nyc-ferry": {
       "sourceHash": "511b6b01e44d100caef296305d45fa720ad025923bc41ece916ec04d0b6a5a19",
       "generation": "8f6df00d5bc27b119b5794d5c450b1d06f6f8d0cc19be58ce6a24130a0724235",
