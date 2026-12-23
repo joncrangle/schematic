@@ -1,0 +1,432 @@
+{
+  "id": "kayak-public-transit",
+  "name": "Kayak Public Transit",
+  "shortName": "Kayak",
+  "serviceArea": "Pendleton, Hermiston and the Umatilla Reservation, Oregon",
+  "brandColor": "#8A2B2B",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "or"
+  },
+  "bounds": [
+    {
+      "minLat": 45.645,
+      "maxLat": 45.677,
+      "minLon": -118.816,
+      "maxLon": -118.7785
+    },
+    {
+      "minLat": 45.645,
+      "maxLat": 45.677,
+      "minLon": -118.7748,
+      "maxLon": -118.752
+    },
+    {
+      "minLat": 45.645,
+      "maxLat": 45.661,
+      "minLon": -118.7785,
+      "maxLon": -118.7748
+    },
+    {
+      "minLat": 45.6635,
+      "maxLat": 45.677,
+      "minLon": -118.7785,
+      "maxLon": -118.7748
+    },
+    {
+      "minLat": 45.64,
+      "maxLat": 45.682,
+      "minLon": -118.709,
+      "maxLon": -118.638
+    },
+    {
+      "minLat": 45.48,
+      "maxLat": 45.486,
+      "minLon": -118.837,
+      "maxLon": -118.83
+    },
+    {
+      "minLat": 45.599,
+      "maxLat": 45.605,
+      "minLon": -118.708,
+      "maxLon": -118.701
+    },
+    {
+      "minLat": 45.618,
+      "maxLat": 45.624,
+      "minLon": -118.809,
+      "maxLon": -118.8
+    },
+    {
+      "minLat": 45.503,
+      "maxLat": 45.555,
+      "minLon": -118.471,
+      "maxLon": -118.418
+    },
+    {
+      "minLat": 45.315,
+      "maxLat": 45.334,
+      "minLon": -118.105,
+      "maxLon": -118.086
+    },
+    {
+      "minLat": 45.3255,
+      "maxLat": 45.32672,
+      "minLon": -118.079,
+      "maxLon": -118.076
+    },
+    {
+      "minLat": 45.738,
+      "maxLat": 45.783,
+      "minLon": -119.221,
+      "maxLon": -119.191
+    },
+    {
+      "minLat": 45.803,
+      "maxLat": 45.873,
+      "minLon": -119.368,
+      "maxLon": -119.264
+    },
+    {
+      "minLat": 45.806,
+      "maxLat": 45.852,
+      "minLon": -119.7018,
+      "maxLon": -119.653
+    },
+    {
+      "minLat": 45.806,
+      "maxLat": 45.8391,
+      "minLon": -119.708,
+      "maxLon": -119.7018
+    },
+    {
+      "minLat": 45.8404,
+      "maxLat": 45.852,
+      "minLon": -119.708,
+      "maxLon": -119.7018
+    },
+    {
+      "minLat": 45.888,
+      "maxLat": 45.902,
+      "minLon": -119.505,
+      "maxLon": -119.493
+    },
+    {
+      "minLat": 45.888,
+      "maxLat": 45.922,
+      "minLon": -119.355,
+      "maxLon": -119.278
+    },
+    {
+      "minLat": 45.763,
+      "maxLat": 45.816,
+      "minLon": -118.563,
+      "maxLon": -118.484
+    },
+    {
+      "minLat": 45.807,
+      "maxLat": 45.825,
+      "minLon": -118.432,
+      "maxLon": -118.418
+    },
+    {
+      "minLat": 45.911,
+      "maxLat": 45.951,
+      "minLon": -118.409,
+      "maxLon": -118.376
+    },
+    {
+      "minLat": 45.972,
+      "maxLat": 46.02,
+      "minLon": -118.405,
+      "maxLon": -118.376
+    }
+  ],
+  "focus": {
+    "lat": 45.6655,
+    "lon": -118.7
+  },
+  "cityPresets": [
+    {
+      "name": "Pendleton",
+      "lat": 45.6715,
+      "lon": -118.788
+    },
+    {
+      "name": "Hermiston",
+      "lat": 45.8404,
+      "lon": -119.2895
+    }
+  ],
+  "popularSurfaceRoutes": ["3049", "3043", "3045", "77073", "3044", "5804", "77345", "76843"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Confederated Tribes of the Umatilla Indian Reservation / Kayak Public Transit, Trillium and iTransitNW",
+    "url": "https://ctuir.org/departments/tribal-planning-office/kayak-public-transit/",
+    "license": "Published by the Confederated Tribes of the Umatilla Indian Reservation through Trillium and iTransitNW. No explicit open-data licence or reuse terms were found for its GTFS and departure estimates.",
+    "licenseIsStatement": true
+  },
+  "routeShortNames": {
+    "3043": "Hopper",
+    "3045": "Metro",
+    "3049": "Whistler",
+    "3044": "Arrow",
+    "77073": "Rocket",
+    "5804": "HART",
+    "77345": "HBC",
+    "76843": "MF"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Kayak Public Transit GTFS",
+        "url": "https://oregon-gtfs.trilliumtransit.com/gtfs_data/ctuir-or-us/ctuir-or-us.zip",
+        "cacheFileName": "kayak-public-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#8A2B2B",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "connexionz",
+        "format": "json",
+        "url": "https://itransitnw.com/rtt/public/api/transit",
+        "projectTag": 6,
+        "timeZone": "America/Los_Angeles",
+        "routeNames": {
+          "ARRW": "Arrow",
+          "HART": "Hart",
+          "HBC": "Hermiston-Boardman Connector",
+          "HOPP": "Hopper",
+          "METR": "Metro",
+          "MFKY": "MF Kayak",
+          "RCKT": "Rocket",
+          "TRIP": "Tripper",
+          "WHST": "Whistler"
+        },
+        "routeIds": {
+          "ARRW": "3044",
+          "HART": "5804",
+          "HBC": "77345",
+          "HOPP": "3043",
+          "METR": "3045",
+          "MFKY": "76843",
+          "RCKT": "77073",
+          "TRIP": "77073",
+          "WHST": "3049"
+        },
+        "stopTags": {
+          "6": "922",
+          "9": "932",
+          "10": "933",
+          "11": "937",
+          "818610": "647",
+          "818611": "602",
+          "818612": "578",
+          "818613": "604",
+          "818617": "579",
+          "818618": "533",
+          "818619": "756",
+          "818620": "324",
+          "818626": "585",
+          "818632": "586",
+          "818636": "574",
+          "818640": "643",
+          "818643": "583",
+          "818644": "584",
+          "818648": "592",
+          "818649": "534",
+          "818652": "544",
+          "818654": "760",
+          "818661": "535",
+          "818664": "619",
+          "818666": "1",
+          "818667": "625",
+          "818668": "598",
+          "818669": "606",
+          "818670": "587",
+          "818671": "580",
+          "818677": "573",
+          "818679": "617",
+          "818680": "660",
+          "818683": "604",
+          "818684": "602",
+          "818687": "640",
+          "818688": "532",
+          "818696": "589",
+          "835973": "538",
+          "835976": "575",
+          "835977": "571",
+          "835979": "572",
+          "835982": "763",
+          "836578": "605",
+          "836580": "200",
+          "2326153": "891",
+          "2326156": "909",
+          "2326158": "626",
+          "2326159": "628",
+          "2326164": "924",
+          "2326165": "634",
+          "2326166": "635",
+          "2326170": "630",
+          "2326171": "631",
+          "2326173": "636",
+          "2326175": "652",
+          "2326178": "820",
+          "2326179": "650",
+          "2388591": "651",
+          "2436396": "542",
+          "2436398": "590",
+          "2436408": "331",
+          "2444672": "803",
+          "2455848": "611",
+          "2537790": "594",
+          "2537791": "521",
+          "2559331": "664",
+          "2559332": "776",
+          "2559333": "614",
+          "4149386": "569",
+          "4243853": "219",
+          "4243854": "903",
+          "4243855": "222",
+          "4243856": "215",
+          "4243857": "896",
+          "4243858": "220",
+          "4243859": "897",
+          "4243860": "900",
+          "4243861": "901",
+          "4243862": "214",
+          "4243863": "216",
+          "4243864": "206",
+          "4243865": "934",
+          "4243866": "200",
+          "4247121": "577",
+          "4247122": "608",
+          "4247123": "212",
+          "4249716": "788",
+          "4249718": "768",
+          "4249719": "767",
+          "4251844": "779",
+          "4251846": "775",
+          "4251847": "783",
+          "4251922": "777"
+        },
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "url": "https://itransitnw.com/rtt/public/api/transit/ServiceAlert",
+      "parser": "connexionz-service-alerts",
+      "projectTag": 6,
+      "language": "en",
+      "pollIntervalSeconds": 180
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "lineIds": ["3049", "3043", "3045", "77073", "3044", "5804", "77345", "76843"],
+    "routeNames": {
+      "3049": ["Whistler"],
+      "3043": ["Hopper"],
+      "3045": ["Mission Metro", "Metro"],
+      "77073": ["Rocket", "Tripper"],
+      "3044": ["Arrow"],
+      "5804": ["HART"],
+      "77345": ["Hermiston/Boardman Connector", "Hermiston-Boardman Connector"],
+      "76843": ["MF Kayak"]
+    },
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Holiday Closure Friday, December 25, 2026 In observance of the Christmas holiday.",
+        "url": "https://ctuir.org/media/mqbdvxoc/12-christmas-holiday-new-year-2026.jpg"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Holiday Closure Friday, January 1, 2027 In observance of the New Year.",
+        "url": "https://ctuir.org/media/mqbdvxoc/12-christmas-holiday-new-year-2026.jpg"
+      },
+      {
+        "date": "2027-01-18",
+        "text": "Kayak Public Transit Observes the Following Holidays: New Years Day Martin Luther King Jr Day Presidents' Day Memorial Day Juneteenth Independence Day Labor Day Indigenous People's Day Veterans Day Thanksgiving Day Day After Thanksgiving Christmas Day",
+        "url": "https://ctuir.org/departments/tribal-planning-office/kayak-public-transit/"
+      },
+      {
+        "date": "2027-02-15",
+        "text": "Kayak Public Transit Observes the Following Holidays: New Years Day Martin Luther King Jr Day Presidents' Day Memorial Day Juneteenth Independence Day Labor Day Indigenous People's Day Veterans Day Thanksgiving Day Day After Thanksgiving Christmas Day",
+        "url": "https://ctuir.org/departments/tribal-planning-office/kayak-public-transit/"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus )?service\\b",
+            "\\bwill not (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 400,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|deviat\\w*|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|moved|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "DETOUR"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 5,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "connexionz-service-alerts"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

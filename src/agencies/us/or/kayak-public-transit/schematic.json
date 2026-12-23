@@ -1,0 +1,1280 @@
+{
+  "viewBoxWidth": 1800,
+  "viewBoxHeight": 1060,
+  "lines": [
+    {
+      "id": "3049",
+      "name": "Walla Walla Whistler",
+      "color": "#A2B465",
+      "points": [
+        {
+          "x": 700,
+          "y": 666
+        },
+        {
+          "x": 1390,
+          "y": 666
+        },
+        {
+          "x": 1430,
+          "y": 626
+        },
+        {
+          "x": 1430,
+          "y": 70
+        }
+      ]
+    },
+    {
+      "id": "3043",
+      "name": "Hermiston Hopper",
+      "color": "#34859B",
+      "points": [
+        {
+          "x": 1350,
+          "y": 680
+        },
+        {
+          "x": 566,
+          "y": 680
+        },
+        {
+          "x": 500,
+          "y": 614
+        },
+        {
+          "x": 500,
+          "y": 180
+        },
+        {
+          "x": 480,
+          "y": 160
+        },
+        {
+          "x": 380,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "3045",
+      "name": "Mission Metro",
+      "color": "#806E9C",
+      "points": [
+        {
+          "x": 1020,
+          "y": 830
+        },
+        {
+          "x": 1020,
+          "y": 694
+        },
+        {
+          "x": 1350,
+          "y": 694
+        },
+        {
+          "x": 700,
+          "y": 694
+        }
+      ]
+    },
+    {
+      "id": "77073",
+      "name": "Rocket-Tripper",
+      "color": "#DA9693",
+      "points": [
+        {
+          "x": 1350,
+          "y": 708
+        },
+        {
+          "x": 700,
+          "y": 708
+        },
+        {
+          "x": 680,
+          "y": 728
+        },
+        {
+          "x": 680,
+          "y": 850
+        }
+      ]
+    },
+    {
+      "id": "3044",
+      "name": "La Grande Arrow",
+      "color": "#A65852",
+      "points": [
+        {
+          "x": 700,
+          "y": 722
+        },
+        {
+          "x": 1380,
+          "y": 722
+        },
+        {
+          "x": 1450,
+          "y": 792
+        },
+        {
+          "x": 1450,
+          "y": 990
+        }
+      ]
+    },
+    {
+      "id": "5804",
+      "name": "Hermiston HART",
+      "color": "#FFC000",
+      "points": [
+        {
+          "x": 590,
+          "y": 500
+        },
+        {
+          "x": 534,
+          "y": 500
+        },
+        {
+          "x": 514,
+          "y": 480
+        },
+        {
+          "x": 514,
+          "y": 280
+        },
+        {
+          "x": 534,
+          "y": 260
+        },
+        {
+          "x": 660,
+          "y": 260
+        },
+        {
+          "x": 680,
+          "y": 280
+        },
+        {
+          "x": 680,
+          "y": 480
+        },
+        {
+          "x": 660,
+          "y": 500
+        },
+        {
+          "x": 590,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "77345",
+      "name": "Hermiston/Boardman Connector",
+      "color": "#00BEFD",
+      "points": [
+        {
+          "x": 680,
+          "y": 400
+        },
+        {
+          "x": 486,
+          "y": 400
+        },
+        {
+          "x": 486,
+          "y": 194
+        },
+        {
+          "x": 466,
+          "y": 174
+        },
+        {
+          "x": 150,
+          "y": 174
+        },
+        {
+          "x": 130,
+          "y": 194
+        },
+        {
+          "x": 130,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "76843",
+      "name": "Milton-Freewater",
+      "color": "#009899",
+      "points": [
+        {
+          "x": 1444,
+          "y": 370
+        },
+        {
+          "x": 1444,
+          "y": 70
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "kayak-hub",
+      "name": "Kayak Transit Hub",
+      "x": 1020,
+      "y": 694,
+      "lines": ["3049", "3043", "3045", "77073", "3044"],
+      "label": {
+        "x": 1044,
+        "y": 766,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pendleton-walmart",
+      "name": "Pendleton Walmart",
+      "x": 700,
+      "y": 694,
+      "lines": ["3049", "3043", "3045", "77073", "3044"],
+      "label": {
+        "x": 700,
+        "y": 636,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pendleton-city-hall",
+      "name": "Pendleton City Hall",
+      "x": 800,
+      "y": 694,
+      "lines": ["3049", "3043", "3045", "77073", "3044"],
+      "label": {
+        "x": 800,
+        "y": 766,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "til-taylor-park",
+      "name": "Til Taylor Park",
+      "x": 910,
+      "y": 694,
+      "lines": ["3049", "3043", "3045", "77073", "3044"],
+      "label": {
+        "x": 910,
+        "y": 636,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "july-grounds",
+      "name": "July Grounds",
+      "x": 1130,
+      "y": 694,
+      "lines": ["3043", "3045", "77073"],
+      "label": {
+        "x": 1150,
+        "y": 636,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "wildhorse",
+      "name": "Wildhorse Resort",
+      "x": 1240,
+      "y": 694,
+      "lines": ["3049", "3043", "3045", "77073", "3044"],
+      "label": {
+        "x": 1232,
+        "y": 766,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "arrowhead",
+      "name": "Arrowhead Travel Plaza",
+      "x": 1350,
+      "y": 694,
+      "lines": ["3049", "3043", "3045", "77073", "3044"],
+      "label": {
+        "x": 1376,
+        "y": 640,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mission-creek",
+      "name": "Mission Creek",
+      "x": 1020,
+      "y": 830,
+      "lines": ["3045"],
+      "label": {
+        "x": 1048,
+        "y": 836,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pilot-rock",
+      "name": "Pilot Rock",
+      "x": 680,
+      "y": 850,
+      "lines": ["77073"],
+      "label": {
+        "x": 708,
+        "y": 856,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "meacham",
+      "name": "Meacham",
+      "x": 1450,
+      "y": 850,
+      "lines": ["3044"],
+      "label": {
+        "x": 1478,
+        "y": 856,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "eastern-oregon-university",
+      "name": "Eastern Oregon University",
+      "x": 1450,
+      "y": 920,
+      "lines": ["3044"],
+      "label": {
+        "x": 1478,
+        "y": 926,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "la-grande-hub",
+      "name": "La Grande Transit Hub",
+      "x": 1450,
+      "y": 990,
+      "lines": ["3044"],
+      "label": {
+        "x": 1478,
+        "y": 996,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "adams",
+      "name": "Adams",
+      "x": 1430,
+      "y": 600,
+      "lines": ["3049"],
+      "label": {
+        "x": 1458,
+        "y": 606,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "athena",
+      "name": "Athena",
+      "x": 1430,
+      "y": 542,
+      "lines": ["3049"],
+      "label": {
+        "x": 1458,
+        "y": 548,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "weston",
+      "name": "Weston",
+      "x": 1430,
+      "y": 484,
+      "lines": ["3049"],
+      "label": {
+        "x": 1458,
+        "y": 490,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "smiths-frozen-foods",
+      "name": "Smith’s Frozen Foods",
+      "x": 1430,
+      "y": 426,
+      "lines": ["3049"],
+      "label": {
+        "x": 1458,
+        "y": 432,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "odhs-sykes",
+      "name": "ODHS Sykes Building",
+      "x": 1437,
+      "y": 370,
+      "lines": ["3049", "76843"],
+      "label": {
+        "x": 1471,
+        "y": 376,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mf-library",
+      "name": "Milton-Freewater Library",
+      "x": 1444,
+      "y": 310,
+      "lines": ["76843"],
+      "label": {
+        "x": 1472,
+        "y": 316,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mf-true-value",
+      "name": "Milton-Freewater True Value",
+      "x": 1437,
+      "y": 250,
+      "lines": ["3049", "76843"],
+      "label": {
+        "x": 1471,
+        "y": 256,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mf-safeway",
+      "name": "Milton-Freewater Safeway",
+      "x": 1437,
+      "y": 190,
+      "lines": ["3049", "76843"],
+      "label": {
+        "x": 1471,
+        "y": 196,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "college-place-walmart",
+      "name": "College Place Walmart",
+      "x": 1437,
+      "y": 130,
+      "lines": ["3049", "76843"],
+      "label": {
+        "x": 1471,
+        "y": 136,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walla-walla-transfer-center",
+      "name": "Walla Walla Transfer Center",
+      "x": 1437,
+      "y": 70,
+      "lines": ["3049", "76843"],
+      "label": {
+        "x": 1471,
+        "y": 76,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "echo",
+      "name": "Echo City Park",
+      "x": 500,
+      "y": 600,
+      "lines": ["3043"],
+      "label": {
+        "x": 472,
+        "y": 606,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "stanfield",
+      "name": "Stanfield",
+      "x": 500,
+      "y": 530,
+      "lines": ["3043"],
+      "label": {
+        "x": 472,
+        "y": 536,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sw-locust",
+      "name": "SW Locust & 2nd",
+      "x": 500,
+      "y": 400,
+      "lines": ["3043", "5804", "77345"],
+      "label": {
+        "x": 460,
+        "y": 406,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hermiston-walmart",
+      "name": "Hermiston Walmart",
+      "x": 507,
+      "y": 320,
+      "lines": ["3043", "5804"],
+      "label": {
+        "x": 467,
+        "y": 326,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mcnary-market",
+      "name": "McNary Market",
+      "x": 493,
+      "y": 215,
+      "lines": ["3043", "77345"],
+      "label": {
+        "x": 458,
+        "y": 221,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "umatilla",
+      "name": "6th & B Umatilla",
+      "x": 390,
+      "y": 167,
+      "lines": ["3043", "77345"],
+      "label": {
+        "x": 390,
+        "y": 134,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hermiston-plaza",
+      "name": "Hermiston Plaza",
+      "x": 590,
+      "y": 500,
+      "lines": ["5804"],
+      "label": {
+        "x": 590,
+        "y": 540,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "good-shepherd",
+      "name": "Good Shepherd Medical Center",
+      "x": 600,
+      "y": 260,
+      "lines": ["5804"],
+      "label": {
+        "x": 620,
+        "y": 232,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "grocery-outlet",
+      "name": "Grocery Outlet",
+      "x": 680,
+      "y": 320,
+      "lines": ["5804"],
+      "label": {
+        "x": 708,
+        "y": 326,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bmcc-hermiston",
+      "name": "BMCC Hermiston",
+      "x": 680,
+      "y": 400,
+      "lines": ["5804", "77345"],
+      "label": {
+        "x": 714,
+        "y": 406,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hermiston-city-hall",
+      "name": "Hermiston City Hall",
+      "x": 680,
+      "y": 465,
+      "lines": ["5804"],
+      "label": {
+        "x": 708,
+        "y": 471,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "irrigon",
+      "name": "Irrigon",
+      "x": 240,
+      "y": 174,
+      "lines": ["77345"],
+      "label": {
+        "x": 240,
+        "y": 144,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "boardman-sinclair",
+      "name": "Boardman Sinclair",
+      "x": 130,
+      "y": 300,
+      "lines": ["77345"],
+      "label": {
+        "x": 158,
+        "y": 306,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "boardman-foods",
+      "name": "Boardman Foods",
+      "x": 130,
+      "y": 390,
+      "lines": ["77345"],
+      "label": {
+        "x": 158,
+        "y": 396,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tillamook",
+      "name": "Tillamook Boardman",
+      "x": 130,
+      "y": 480,
+      "lines": ["77345"],
+      "label": {
+        "x": 158,
+        "y": 486,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "3049": [
+      "pendleton-walmart",
+      "pendleton-city-hall",
+      "til-taylor-park",
+      "kayak-hub",
+      "wildhorse",
+      "arrowhead",
+      "adams",
+      "athena",
+      "weston",
+      "smiths-frozen-foods",
+      "odhs-sykes",
+      "mf-true-value",
+      "mf-safeway",
+      "college-place-walmart",
+      "walla-walla-transfer-center"
+    ],
+    "3043": [
+      "arrowhead",
+      "wildhorse",
+      "july-grounds",
+      "kayak-hub",
+      "til-taylor-park",
+      "pendleton-city-hall",
+      "pendleton-walmart",
+      "echo",
+      "stanfield",
+      "sw-locust",
+      "hermiston-walmart",
+      "mcnary-market",
+      "umatilla"
+    ],
+    "3045": [
+      "mission-creek",
+      "kayak-hub",
+      "july-grounds",
+      "wildhorse",
+      "arrowhead",
+      "til-taylor-park",
+      "pendleton-city-hall",
+      "pendleton-walmart"
+    ],
+    "77073": [
+      "arrowhead",
+      "wildhorse",
+      "july-grounds",
+      "kayak-hub",
+      "til-taylor-park",
+      "pendleton-city-hall",
+      "pendleton-walmart",
+      "pilot-rock"
+    ],
+    "3044": [
+      "pendleton-walmart",
+      "pendleton-city-hall",
+      "til-taylor-park",
+      "kayak-hub",
+      "wildhorse",
+      "arrowhead",
+      "meacham",
+      "eastern-oregon-university",
+      "la-grande-hub"
+    ],
+    "5804": [
+      "hermiston-plaza",
+      "sw-locust",
+      "hermiston-walmart",
+      "good-shepherd",
+      "grocery-outlet",
+      "bmcc-hermiston",
+      "hermiston-city-hall"
+    ],
+    "77345": [
+      "bmcc-hermiston",
+      "sw-locust",
+      "mcnary-market",
+      "umatilla",
+      "irrigon",
+      "boardman-sinclair",
+      "boardman-foods",
+      "tillamook"
+    ],
+    "76843": [
+      "odhs-sykes",
+      "mf-library",
+      "mf-true-value",
+      "mf-safeway",
+      "college-place-walmart",
+      "walla-walla-transfer-center"
+    ]
+  },
+  "stationAliases": {
+    "id:818648": "kayak-hub",
+    "id:818668": "pendleton-walmart",
+    "id:818618": "pendleton-city-hall",
+    "id:818661": "til-taylor-park",
+    "id:818632": "july-grounds",
+    "id:818671": "wildhorse",
+    "id:818612": "arrowhead",
+    "id:818644": "mission-creek",
+    "id:818643": "mission-creek",
+    "id:2537791": "pilot-rock",
+    "id:835977": "meacham",
+    "id:818677": "eastern-oregon-university",
+    "id:818636": "la-grande-hub",
+    "id:818611": "adams",
+    "id:818684": "adams",
+    "id:818613": "athena",
+    "id:818683": "athena",
+    "id:818669": "weston",
+    "id:836578": "smiths-frozen-foods",
+    "id:10": "odhs-sykes",
+    "id:4243855": "mf-library",
+    "id:818610": "mf-true-value",
+    "id:4243856": "mf-safeway",
+    "id:836580": "college-place-walmart",
+    "id:4243866": "college-place-walmart",
+    "id:818666": "walla-walla-transfer-center",
+    "id:2455848": "echo",
+    "id:835982": "stanfield",
+    "id:4249718": "sw-locust",
+    "id:4249719": "sw-locust",
+    "id:818667": "hermiston-walmart",
+    "id:818640": "mcnary-market",
+    "id:2559332": "umatilla",
+    "id:2326178": "hermiston-plaza",
+    "id:2326156": "good-shepherd",
+    "id:2326153": "grocery-outlet",
+    "id:2559331": "bmcc-hermiston",
+    "id:2326164": "hermiston-city-hall",
+    "id:2559333": "irrigon",
+    "id:4251846": "boardman-sinclair",
+    "id:4251844": "boardman-foods",
+    "id:4251922": "tillamook"
+  },
+  "badges": [
+    {
+      "line": "3049",
+      "num": "WHST",
+      "x": 1430,
+      "y": 645,
+      "color": "#A2B465",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3043",
+      "num": "HOPP",
+      "x": 610,
+      "y": 680,
+      "color": "#34859B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3045",
+      "num": "METR",
+      "x": 1020,
+      "y": 785,
+      "color": "#806E9C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "77073",
+      "num": "RCKT",
+      "x": 680,
+      "y": 785,
+      "color": "#DA9693",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3044",
+      "num": "ARRW",
+      "x": 1450,
+      "y": 805,
+      "color": "#A65852",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5804",
+      "num": "HART",
+      "x": 560,
+      "y": 260,
+      "color": "#FFC000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "77345",
+      "num": "HBC",
+      "x": 130,
+      "y": 235,
+      "color": "#00BEFD",
+      "textColor": "#000000"
+    },
+    {
+      "line": "76843",
+      "num": "MF",
+      "x": 1444,
+      "y": 340,
+      "color": "#009899",
+      "textColor": "#000000"
+    }
+  ],
+  "cornerInsertions": [
+    {
+      "lineId": "3045",
+      "stationId": "arrowhead",
+      "before": {
+        "x": 1320,
+        "y": 694
+      },
+      "after": {
+        "x": 1320,
+        "y": 694
+      }
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 90,
+      "maxX": 1780,
+      "minY": 40,
+      "maxY": 1030
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -119.7,
+    "refLonEast": -118.0775,
+    "refXWest": 130,
+    "refXEast": 1450,
+    "refLatNorth": 46.065,
+    "refLatSouth": 45.326,
+    "refYNorth": 70,
+    "refYSouth": 990
+  },
+  "stationIndex": [
+    {
+      "id": "2559332",
+      "schematicId": "umatilla",
+      "name": "6th & B Umatilla",
+      "lat": 45.9163020870012,
+      "lon": -119.34987924034,
+      "lines": ["3043", "77345"],
+      "platformIds": ["2559332"],
+      "departureRouteIds": ["3043", "77345"]
+    },
+    {
+      "id": "adams",
+      "schematicId": "adams",
+      "name": "Adams",
+      "lat": 45.7672947,
+      "lon": -118.5573667,
+      "lines": ["3049"],
+      "platformIds": ["818611", "818684"],
+      "departureRouteIds": ["3049"]
+    },
+    {
+      "id": "818612",
+      "schematicId": "arrowhead",
+      "name": "Arrowhead Travel Plaza",
+      "lat": 45.643015,
+      "lon": -118.683154,
+      "lines": ["3043", "3044", "3045", "3049", "77073"],
+      "platformIds": ["818612"],
+      "departureRouteIds": ["3043", "3044", "3045", "3049", "77073"]
+    },
+    {
+      "id": "athena",
+      "schematicId": "athena",
+      "name": "Athena",
+      "lat": 45.8116506,
+      "lon": -118.4894237,
+      "lines": ["3049"],
+      "platformIds": ["818613", "818683"],
+      "departureRouteIds": ["3049"]
+    },
+    {
+      "id": "2559331",
+      "schematicId": "bmcc-hermiston",
+      "name": "BMCC Hermiston",
+      "lat": 45.8295581331644,
+      "lon": -119.271515971213,
+      "lines": ["5804", "77345"],
+      "platformIds": ["2559331"],
+      "departureRouteIds": ["5804", "77345"]
+    },
+    {
+      "id": "4251844",
+      "schematicId": "boardman-foods",
+      "name": "Boardman Foods",
+      "lat": 45.84420836910056,
+      "lon": -119.66302216067515,
+      "lines": ["77345"],
+      "platformIds": ["4251844"],
+      "departureRouteIds": ["77345"]
+    },
+    {
+      "id": "4251846",
+      "schematicId": "boardman-sinclair",
+      "name": "Boardman Sinclair",
+      "lat": 45.83966574608711,
+      "lon": -119.70185539526615,
+      "lines": ["77345"],
+      "platformIds": ["4251846"],
+      "departureRouteIds": ["77345"]
+    },
+    {
+      "id": "college-place-walmart",
+      "schematicId": "college-place-walmart",
+      "name": "College Place Walmart",
+      "lat": 46.03427,
+      "lon": -118.38326,
+      "lines": ["3049", "76843"],
+      "platformIds": ["4243866", "836580"],
+      "departureRouteIds": ["3049", "76843"]
+    },
+    {
+      "id": "818677",
+      "schematicId": "eastern-oregon-university",
+      "name": "Eastern Oregon University",
+      "lat": 45.3193040477042,
+      "lon": -118.094286303087,
+      "lines": ["3044"],
+      "platformIds": ["818677"],
+      "departureRouteIds": ["3044"]
+    },
+    {
+      "id": "2455848",
+      "schematicId": "echo",
+      "name": "Echo City Park",
+      "lat": 45.7416121013073,
+      "lon": -119.196046443085,
+      "lines": ["3043"],
+      "platformIds": ["2455848"],
+      "departureRouteIds": ["3043"]
+    },
+    {
+      "id": "2326156",
+      "schematicId": "good-shepherd",
+      "name": "Good Shepherd Medical Center",
+      "lat": 45.84748,
+      "lon": -119.30851,
+      "lines": ["5804"],
+      "platformIds": ["2326156"],
+      "departureRouteIds": ["5804"]
+    },
+    {
+      "id": "2326153",
+      "schematicId": "grocery-outlet",
+      "name": "Grocery Outlet",
+      "lat": 45.85598,
+      "lon": -119.2915,
+      "lines": ["5804"],
+      "platformIds": ["2326153"],
+      "departureRouteIds": ["5804"]
+    },
+    {
+      "id": "2326164",
+      "schematicId": "hermiston-city-hall",
+      "name": "Hermiston City Hall",
+      "lat": 45.84105,
+      "lon": -119.28861,
+      "lines": ["5804"],
+      "platformIds": ["2326164"],
+      "departureRouteIds": ["5804"]
+    },
+    {
+      "id": "2326178",
+      "schematicId": "hermiston-plaza",
+      "name": "Hermiston Plaza",
+      "lat": 45.83276,
+      "lon": -119.28767,
+      "lines": ["5804"],
+      "platformIds": ["2326178"],
+      "departureRouteIds": ["5804"]
+    },
+    {
+      "id": "818667",
+      "schematicId": "hermiston-walmart",
+      "name": "Hermiston Walmart",
+      "lat": 45.8498525274071,
+      "lon": -119.287340232506,
+      "lines": ["3043", "5804"],
+      "platformIds": ["818667"],
+      "departureRouteIds": ["3043", "5804"]
+    },
+    {
+      "id": "2559333",
+      "schematicId": "irrigon",
+      "name": "Irrigon",
+      "lat": 45.8942448429154,
+      "lon": -119.499208245983,
+      "lines": ["77345"],
+      "platformIds": ["2559333"],
+      "departureRouteIds": ["77345"]
+    },
+    {
+      "id": "818632",
+      "schematicId": "july-grounds",
+      "name": "July Grounds",
+      "lat": 45.665555651744,
+      "lon": -118.661707331213,
+      "lines": ["3043", "3045", "77073"],
+      "platformIds": ["818632"],
+      "departureRouteIds": ["3043", "3045", "77073"]
+    },
+    {
+      "id": "818648",
+      "schematicId": "kayak-hub",
+      "name": "Kayak Transit Hub",
+      "lat": 45.665676664937,
+      "lon": -118.68866029166,
+      "lines": ["3043", "3044", "3045", "3049", "77073"],
+      "platformIds": ["818648"],
+      "departureRouteIds": ["3043", "3044", "3045", "3049", "76843", "77073"]
+    },
+    {
+      "id": "818636",
+      "schematicId": "la-grande-hub",
+      "name": "La Grande Transit Hub",
+      "lat": 45.326668,
+      "lon": -118.077631,
+      "lines": ["3044"],
+      "platformIds": ["818636"],
+      "departureRouteIds": ["3044"]
+    },
+    {
+      "id": "818640",
+      "schematicId": "mcnary-market",
+      "name": "McNary Market",
+      "lat": 45.916362,
+      "lon": -119.288332,
+      "lines": ["3043", "77345"],
+      "platformIds": ["818640"],
+      "departureRouteIds": ["3043", "77345"]
+    },
+    {
+      "id": "835977",
+      "schematicId": "meacham",
+      "name": "Meacham",
+      "lat": 45.509289,
+      "lon": -118.422609,
+      "lines": ["3044"],
+      "platformIds": ["835977"],
+      "departureRouteIds": ["3044"]
+    },
+    {
+      "id": "4243855",
+      "schematicId": "mf-library",
+      "name": "Milton-Freewater Library",
+      "lat": 45.92772,
+      "lon": -118.38526,
+      "lines": ["76843"],
+      "platformIds": ["4243855"],
+      "departureRouteIds": ["76843"]
+    },
+    {
+      "id": "4243856",
+      "schematicId": "mf-safeway",
+      "name": "Milton-Freewater Safeway",
+      "lat": 45.94028,
+      "lon": -118.38907,
+      "lines": ["3049", "76843"],
+      "platformIds": ["4243856"],
+      "departureRouteIds": ["3049", "76843"]
+    },
+    {
+      "id": "818610",
+      "schematicId": "mf-true-value",
+      "name": "Milton-Freewater True Value",
+      "lat": 45.933747,
+      "lon": -118.387922,
+      "lines": ["3049", "76843"],
+      "platformIds": ["818610"],
+      "departureRouteIds": ["3049", "76843"]
+    },
+    {
+      "id": "mission-creek",
+      "schematicId": "mission-creek",
+      "name": "Mission Creek",
+      "lat": 45.66445753,
+      "lon": -118.6566085,
+      "lines": ["3045"],
+      "platformIds": ["818643", "818644"],
+      "departureRouteIds": ["3045"]
+    },
+    {
+      "id": "10",
+      "schematicId": "odhs-sykes",
+      "name": "ODHS Sykes Building",
+      "lat": 45.91439830483378,
+      "lon": -118.3832319545687,
+      "lines": ["3049", "76843"],
+      "platformIds": ["10"],
+      "departureRouteIds": ["3049", "76843"]
+    },
+    {
+      "id": "818618",
+      "schematicId": "pendleton-city-hall",
+      "name": "Pendleton City Hall",
+      "lat": 45.670483789528,
+      "lon": -118.79096051542,
+      "lines": ["3043", "3044", "3045", "3049", "77073"],
+      "platformIds": ["818618"],
+      "departureRouteIds": ["3043", "3044", "3045", "3049", "77073"]
+    },
+    {
+      "id": "818668",
+      "schematicId": "pendleton-walmart",
+      "name": "Pendleton Walmart",
+      "lat": 45.6682979014567,
+      "lon": -118.806935011887,
+      "lines": ["3043", "3044", "3045", "3049", "77073"],
+      "platformIds": ["818668"],
+      "departureRouteIds": ["3043", "3044", "3045", "3049", "77073"]
+    },
+    {
+      "id": "2537791",
+      "schematicId": "pilot-rock",
+      "name": "Pilot Rock",
+      "lat": 45.4831223329544,
+      "lon": -118.833593837021,
+      "lines": ["77073"],
+      "platformIds": ["2537791"],
+      "departureRouteIds": ["77073"]
+    },
+    {
+      "id": "836578",
+      "schematicId": "smiths-frozen-foods",
+      "name": "Smith’s Frozen Foods",
+      "lat": 45.819441154079,
+      "lon": -118.42542076498,
+      "lines": ["3049"],
+      "platformIds": ["836578"],
+      "departureRouteIds": ["3049"]
+    },
+    {
+      "id": "835982",
+      "schematicId": "stanfield",
+      "name": "Stanfield",
+      "lat": 45.7788751170285,
+      "lon": -119.216492991401,
+      "lines": ["3043"],
+      "platformIds": ["835982"],
+      "departureRouteIds": ["3043"]
+    },
+    {
+      "id": "sw-locust",
+      "schematicId": "sw-locust",
+      "name": "SW Locust & 2nd",
+      "lat": 45.84021764116734,
+      "lon": -119.2927311603322,
+      "lines": ["3043", "5804", "77345"],
+      "platformIds": ["4249718", "4249719"],
+      "departureRouteIds": ["3043", "5804", "77345"]
+    },
+    {
+      "id": "818661",
+      "schematicId": "til-taylor-park",
+      "name": "Til Taylor Park",
+      "lat": 45.6729473,
+      "lon": -118.7789265,
+      "lines": ["3043", "3044", "3045", "3049", "77073"],
+      "platformIds": ["818661"],
+      "departureRouteIds": ["3043", "3044", "3045", "3049", "77073"]
+    },
+    {
+      "id": "4251922",
+      "schematicId": "tillamook",
+      "name": "Tillamook Boardman",
+      "lat": 45.844477442037345,
+      "lon": -119.65773196813417,
+      "lines": ["77345"],
+      "platformIds": ["4251922"],
+      "departureRouteIds": ["77345"]
+    },
+    {
+      "id": "818666",
+      "schematicId": "walla-walla-transfer-center",
+      "name": "Walla Walla Transfer Center",
+      "lat": 46.0661407,
+      "lon": -118.3422639,
+      "lines": ["3049", "76843"],
+      "platformIds": ["818666"],
+      "departureRouteIds": ["3049", "76843"]
+    },
+    {
+      "id": "818669",
+      "schematicId": "weston",
+      "name": "Weston",
+      "lat": 45.813692212611,
+      "lon": -118.42385342512,
+      "lines": ["3049"],
+      "platformIds": ["818669"],
+      "departureRouteIds": ["3049"]
+    },
+    {
+      "id": "818671",
+      "schematicId": "wildhorse",
+      "name": "Wildhorse Resort",
+      "lat": 45.64737033,
+      "lon": -118.6801436,
+      "lines": ["3043", "3044", "3045", "3049", "77073"],
+      "platformIds": ["818671"],
+      "departureRouteIds": ["3043", "3044", "3045", "3049", "77073"]
+    }
+  ]
+}

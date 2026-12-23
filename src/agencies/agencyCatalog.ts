@@ -712,6 +712,8 @@ import philomathConnectionManifestRaw from "./us/or/philomath-connection/manifes
 import philomathConnectionSchematicRaw from "./us/or/philomath-connection/schematic.json";
 import grantCountyPeopleMoverManifestRaw from "./us/or/grant-county-people-mover/manifest.json";
 import grantCountyPeopleMoverSchematicRaw from "./us/or/grant-county-people-mover/schematic.json";
+import kayakPublicTransitManifestRaw from "./us/or/kayak-public-transit/manifest.json";
+import kayakPublicTransitSchematicRaw from "./us/or/kayak-public-transit/schematic.json";
 import lincolnCountyTransitManifestRaw from "./us/or/lincoln-county-transit/manifest.json";
 import lincolnCountyTransitSchematicRaw from "./us/or/lincoln-county-transit/schematic.json";
 import linnShuttleManifestRaw from "./us/or/linn-shuttle/manifest.json";
@@ -1215,6 +1217,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(rftaManifestRaw, rftaSchematicRaw),
   lazyDefinition(philomathConnectionManifestRaw, philomathConnectionSchematicRaw),
   lazyDefinition(grantCountyPeopleMoverManifestRaw, grantCountyPeopleMoverSchematicRaw),
+  lazyDefinition(kayakPublicTransitManifestRaw, kayakPublicTransitSchematicRaw),
   lazyDefinition(yamhillCountyTransitManifestRaw, yamhillCountyTransitSchematicRaw),
   lazyDefinition(bentonAreaTransitManifestRaw, bentonAreaTransitSchematicRaw),
   lazyDefinition(linnShuttleManifestRaw, linnShuttleSchematicRaw),

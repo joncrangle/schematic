@@ -2586,6 +2586,45 @@
         ]
       }
     },
+    "kayak-public-transit": {
+      "sourceHash": "a99fbe268859cf9b2e07bd7f486a66ed5528bbae0d5cde5626e9c4cf6fc12e56",
+      "serviceDates": {
+        "from": "20260917",
+        "to": "20270601"
+      },
+      "packs": [
+        {
+          "hash": "62cd76b2d9e0c32abd2c3951ddd4291579b2e7d557ca451270699534f4c1d9cc",
+          "bytes": 21215
+        }
+      ],
+      "routes": {
+        "3043": [
+          0
+        ],
+        "3044": [
+          0
+        ],
+        "3045": [
+          0
+        ],
+        "3049": [
+          0
+        ],
+        "5804": [
+          0
+        ],
+        "76843": [
+          0
+        ],
+        "77073": [
+          0
+        ],
+        "77345": [
+          0
+        ]
+      }
+    },
     "loveland-transit": {
       "sourceHash": "9dfe2ea6875684749f6f00132c07a572934b9379cb0a7cae1a2df279fdbd8f8e",
       "serviceDates": {
