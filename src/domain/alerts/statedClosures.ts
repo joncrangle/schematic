@@ -112,18 +112,6 @@ function compile() {
       String.raw`^(?<head>we will (?:be stopping|stop) service at ${clock} on (?:${WEEKDAY},? )?${calendarDay}), there will be no services? (?:running )?on (?<day>(?:${WEEKDAY},? )?${calendarDay})(?: and (?<resume>we will resume service on ${WEEKDAY}(?: at ${clock})?))?$`,
       "iu",
     ),
-    /** The whole service closing early on one day, then for all of the next, as one subject does. */
-    earlyThenClosed: new GatedPattern(
-      / clos(?:e|es|ing) .* closed /iu,
-      String.raw`^(?<subject>.+?) (?:will (?:close|be closing)|closes?)(?: early)? at (?<time>${hours}|noon) on (?<eve>${namedDay}),? and (?:will )?be closed (?:all day )?on (?<day>${namedDay})$`,
-      "iu",
-    ),
-    /** A closed day whose clause says again that nothing runs. */
-    closedAndLost: new GatedPattern(
-      / closed .*(?:\bno | not )/iu,
-      String.raw`^(?<head>[^.;:]{1,80}? (?:will be|is|are) closed) (?:on )?(?<days>${ownDay}(?: and (?:on )?${ownDay})?),? and (?<loss>(?:there will be )?no (?:(?:bus|transit|public) )*services?(?: will (?:operate|run))?|buses will not (?:operate|run))$`,
-      "iu",
-    ),
     /** A closed day of the agency's own, joined to another sentence. */
     joinedClosure: new GatedPattern(
       / and .* closed /iu,
@@ -852,19 +840,6 @@ function splitJoinedLoss(sentence: string, agency: Agency): readonly string[] {
       `There will be no service on ${stop.day}.`,
       ...(stop.resume ? [`${stop.resume}.`] : []),
       `${stop.head}.`,
-    ];
-  const closed = compiled!.closedAndLost.exec(sentence.replace(/[.!]$/u, ""))?.groups;
-  // Offices alone may head it, so what doesn't run is read as well.
-  if (closed)
-    return [
-      `${closed.head} on ${closed.days}.`,
-      `${closed.loss![0]!.toUpperCase()}${closed.loss!.slice(1)} on ${closed.days}.`,
-    ];
-  const early = compiled!.earlyThenClosed.exec(sentence.replace(/[.!]$/u, ""))?.groups;
-  if (early && (isOwnName(early.subject!, agency) || isAgencyService(early.subject!, agency)))
-    return [
-      `${early.subject} will end early at ${early.time} on ${early.eve}.`,
-      `${early.subject} will be closed on ${early.day}.`,
     ];
   const joined = joinedClosure.exec(sentence.replace(/[.!]$/u, ""))?.groups;
   if (

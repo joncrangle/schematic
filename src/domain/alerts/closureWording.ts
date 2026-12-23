@@ -117,7 +117,7 @@ function compile() {
     ),
     /** Advice, page furniture and moved stops, which state nothing about a closed day. */
     advice: new GatedPattern(
-      /trip|adjusted|early closure|vanpools|questions|appeared first|patience|alerts|dialysis|noted above|own schedules|routes: \(all\)|our staff|we hope|upcoming holidays|holiday hours|fare-free|fare payment|we wish|wishes|as follows|office hours|more information|hiring|all other holidays|holiday falls|relocating/iu,
+      /trip|adjusted|early closure|vanpools|questions|appeared first|patience|alerts|dialysis|noted above|own schedules|routes: \(all\)|our staff|we hope|upcoming holidays|holiday hours|fare-free|we wish|wishes|as follows|office hours|more information|hiring|all other holidays|holiday falls|relocating/iu,
       [
         String.raw`plan your trip`,
         String.raw`(?:please be advised: )?due to the holidays, service will be (?:significantly )?adjusted`,
