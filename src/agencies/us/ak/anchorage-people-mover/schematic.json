@@ -1,0 +1,892 @@
+{
+  "viewBoxWidth": 1360,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "10",
+      "name": "Northern Lights",
+      "color": "#E41A1C",
+      "points": [
+        {
+          "x": 460,
+          "y": 240
+        },
+        {
+          "x": 460,
+          "y": 400
+        },
+        {
+          "x": 500,
+          "y": 440
+        },
+        {
+          "x": 600,
+          "y": 440
+        },
+        {
+          "x": 700,
+          "y": 540
+        },
+        {
+          "x": 800,
+          "y": 440
+        },
+        {
+          "x": 920,
+          "y": 440
+        },
+        {
+          "x": 980,
+          "y": 440
+        },
+        {
+          "x": 1020,
+          "y": 400
+        },
+        {
+          "x": 1020,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "Mountain View",
+      "color": "#E41A1C",
+      "points": [
+        {
+          "x": 460,
+          "y": 240
+        },
+        {
+          "x": 520,
+          "y": 180
+        },
+        {
+          "x": 720,
+          "y": 180
+        },
+        {
+          "x": 760,
+          "y": 180
+        },
+        {
+          "x": 800,
+          "y": 220
+        },
+        {
+          "x": 800,
+          "y": 300
+        },
+        {
+          "x": 800,
+          "y": 440
+        },
+        {
+          "x": 700,
+          "y": 540
+        },
+        {
+          "x": 800,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "name": "Debarr",
+      "color": "#E41A1C",
+      "points": [
+        {
+          "x": 460,
+          "y": 240
+        },
+        {
+          "x": 520,
+          "y": 300
+        },
+        {
+          "x": 620,
+          "y": 300
+        },
+        {
+          "x": 800,
+          "y": 300
+        },
+        {
+          "x": 910,
+          "y": 300
+        },
+        {
+          "x": 1020,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "55",
+      "name": "Lake Otis",
+      "color": "#377EB8",
+      "points": [
+        {
+          "x": 500,
+          "y": 820
+        },
+        {
+          "x": 600,
+          "y": 820
+        },
+        {
+          "x": 640,
+          "y": 780
+        },
+        {
+          "x": 640,
+          "y": 760
+        },
+        {
+          "x": 640,
+          "y": 690
+        },
+        {
+          "x": 640,
+          "y": 620
+        },
+        {
+          "x": 640,
+          "y": 600
+        },
+        {
+          "x": 700,
+          "y": 540
+        },
+        {
+          "x": 800,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "65",
+      "name": "Airport-Jewel Lake-Spenard",
+      "color": "#377EB8",
+      "points": [
+        {
+          "x": 500,
+          "y": 820
+        },
+        {
+          "x": 340,
+          "y": 820
+        },
+        {
+          "x": 280,
+          "y": 760
+        },
+        {
+          "x": 280,
+          "y": 700
+        },
+        {
+          "x": 280,
+          "y": 560
+        },
+        {
+          "x": 260,
+          "y": 540
+        },
+        {
+          "x": 260,
+          "y": 500
+        },
+        {
+          "x": 340,
+          "y": 420
+        },
+        {
+          "x": 460,
+          "y": 300
+        },
+        {
+          "x": 460,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "92",
+      "name": "Eagle River",
+      "color": "#C49800",
+      "points": [
+        {
+          "x": 1220,
+          "y": 80
+        },
+        {
+          "x": 1160,
+          "y": 80
+        },
+        {
+          "x": 1060,
+          "y": 180
+        },
+        {
+          "x": 1000,
+          "y": 240
+        },
+        {
+          "x": 680,
+          "y": 240
+        },
+        {
+          "x": 460,
+          "y": 240
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown",
+      "name": "Downtown Transit Center",
+      "x": 460,
+      "y": 240,
+      "lines": ["10", "20", "30", "65", "92"],
+      "label": {
+        "x": 436,
+        "y": 232,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "muldoon-debarr",
+      "name": "DeBarr & Muldoon",
+      "x": 1020,
+      "y": 300,
+      "lines": ["10", "30"],
+      "label": {
+        "x": 1044,
+        "y": 305,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "alaska-regional",
+      "name": "Alaska Regional Hospital",
+      "x": 620,
+      "y": 300,
+      "lines": ["30"],
+      "label": {
+        "x": 620,
+        "y": 330,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "debarr-bragaw",
+      "name": "DeBarr & Bragaw",
+      "x": 800,
+      "y": 300,
+      "lines": ["20", "30"],
+      "label": {
+        "x": 824,
+        "y": 325,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "debarr-boniface",
+      "name": "DeBarr & Boniface",
+      "x": 910,
+      "y": 300,
+      "lines": ["30"],
+      "label": {
+        "x": 910,
+        "y": 278,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "northern-lights-lake-otis",
+      "name": "Northern Lights & Lake Otis",
+      "x": 600,
+      "y": 440,
+      "lines": ["10"],
+      "label": {
+        "x": 600,
+        "y": 414,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "providence",
+      "name": "Providence Hospital",
+      "x": 700,
+      "y": 540,
+      "lines": ["10", "20", "55"],
+      "label": {
+        "x": 676,
+        "y": 545,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "northern-lights-bragaw",
+      "name": "Northern Lights & Bragaw",
+      "x": 800,
+      "y": 440,
+      "lines": ["10", "20"],
+      "label": {
+        "x": 824,
+        "y": 427,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "northern-lights-boniface",
+      "name": "Northern Lights & Boniface",
+      "x": 920,
+      "y": 440,
+      "lines": ["10"],
+      "label": {
+        "x": 920,
+        "y": 468,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "anmc",
+      "name": "Alaska Native Medical Center",
+      "x": 800,
+      "y": 600,
+      "lines": ["20", "55"],
+      "label": {
+        "x": 824,
+        "y": 606,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mountain-view",
+      "name": "Mountain View & Bragaw",
+      "x": 720,
+      "y": 180,
+      "lines": ["20"],
+      "label": {
+        "x": 720,
+        "y": 154,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "airport-heights",
+      "name": "5th Avenue & Airport Heights",
+      "x": 680,
+      "y": 240,
+      "lines": ["92"],
+      "label": {
+        "x": 680,
+        "y": 268,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "va-clinic",
+      "name": "VA Outpatient Clinic",
+      "x": 1060,
+      "y": 180,
+      "lines": ["92"],
+      "label": {
+        "x": 1084,
+        "y": 185,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "eagle-river",
+      "name": "Eagle River Transit Center",
+      "x": 1220,
+      "y": 80,
+      "lines": ["92"],
+      "label": {
+        "x": 1220,
+        "y": 52,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lake-otis-tudor",
+      "name": "Lake Otis & Tudor",
+      "x": 640,
+      "y": 620,
+      "lines": ["55"],
+      "label": {
+        "x": 664,
+        "y": 625,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lake-otis-dowling",
+      "name": "Lake Otis & Dowling",
+      "x": 640,
+      "y": 690,
+      "lines": ["55"],
+      "label": {
+        "x": 664,
+        "y": 695,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lake-otis-abbott",
+      "name": "Lake Otis & Abbott",
+      "x": 640,
+      "y": 760,
+      "lines": ["55"],
+      "label": {
+        "x": 664,
+        "y": 765,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dimond",
+      "name": "Dimond Transit Center",
+      "x": 500,
+      "y": 820,
+      "lines": ["55", "65"],
+      "label": {
+        "x": 500,
+        "y": 852,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "jewel-lake-88th",
+      "name": "Jewel Lake & 88th",
+      "x": 340,
+      "y": 820,
+      "lines": ["65"],
+      "label": {
+        "x": 340,
+        "y": 852,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "jewel-lake-raspberry",
+      "name": "Jewel Lake & Raspberry",
+      "x": 280,
+      "y": 700,
+      "lines": ["65"],
+      "label": {
+        "x": 256,
+        "y": 705,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "airport",
+      "name": "Airport South Terminal",
+      "x": 260,
+      "y": 540,
+      "lines": ["65"],
+      "label": {
+        "x": 236,
+        "y": 545,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "spenard-minnesota",
+      "name": "Spenard & Minnesota",
+      "x": 340,
+      "y": 420,
+      "lines": ["65"],
+      "label": {
+        "x": 364,
+        "y": 436,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "10": [
+      "downtown",
+      "northern-lights-lake-otis",
+      "providence",
+      "northern-lights-bragaw",
+      "northern-lights-boniface",
+      "muldoon-debarr"
+    ],
+    "20": [
+      "downtown",
+      "mountain-view",
+      "debarr-bragaw",
+      "northern-lights-bragaw",
+      "providence",
+      "anmc"
+    ],
+    "30": ["downtown", "alaska-regional", "debarr-bragaw", "debarr-boniface", "muldoon-debarr"],
+    "55": [
+      "dimond",
+      "lake-otis-abbott",
+      "lake-otis-dowling",
+      "lake-otis-tudor",
+      "providence",
+      "anmc"
+    ],
+    "65": [
+      "dimond",
+      "jewel-lake-88th",
+      "jewel-lake-raspberry",
+      "airport",
+      "spenard-minnesota",
+      "downtown"
+    ],
+    "92": ["eagle-river", "va-clinic", "airport-heights", "downtown"]
+  },
+  "stationAliases": {
+    "id:1359": "downtown",
+    "id:1450": "downtown",
+    "id:2051": "downtown",
+    "id:3507": "downtown",
+    "id:355": "muldoon-debarr",
+    "id:438": "alaska-regional",
+    "id:517": "alaska-regional",
+    "id:3593": "debarr-bragaw",
+    "id:447": "debarr-bragaw",
+    "id:507": "debarr-bragaw",
+    "id:508": "debarr-bragaw",
+    "id:452": "debarr-boniface",
+    "id:502": "debarr-boniface",
+    "id:1299": "northern-lights-lake-otis",
+    "id:286": "northern-lights-lake-otis",
+    "id:398": "northern-lights-lake-otis",
+    "id:1223": "providence",
+    "id:575": "providence",
+    "id:1228": "northern-lights-bragaw",
+    "id:1314": "northern-lights-bragaw",
+    "id:388": "northern-lights-bragaw",
+    "id:1232": "northern-lights-boniface",
+    "id:3008": "anmc",
+    "id:3009": "anmc",
+    "id:3010": "anmc",
+    "id:1341": "mountain-view",
+    "id:7013": "mountain-view",
+    "id:829": "airport-heights",
+    "id:2209": "va-clinic",
+    "id:1380": "eagle-river",
+    "id:1424": "eagle-river",
+    "id:1863": "eagle-river",
+    "id:88": "lake-otis-tudor",
+    "id:83": "lake-otis-dowling",
+    "id:1619": "lake-otis-abbott",
+    "id:75": "lake-otis-abbott",
+    "id:57": "dimond",
+    "id:162": "jewel-lake-88th",
+    "id:210": "jewel-lake-88th",
+    "id:3686": "jewel-lake-raspberry",
+    "id:3024": "airport",
+    "id:133": "spenard-minnesota",
+    "id:235": "spenard-minnesota"
+  },
+  "badges": [
+    {
+      "line": "10",
+      "num": "10",
+      "x": 390,
+      "y": 420,
+      "color": "#E41A1C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "20",
+      "num": "20",
+      "x": 580,
+      "y": 152,
+      "color": "#E41A1C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "30",
+      "num": "30",
+      "x": 960,
+      "y": 330,
+      "color": "#E41A1C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "55",
+      "num": "55",
+      "x": 605,
+      "y": 725,
+      "color": "#377EB8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "65",
+      "num": "65",
+      "x": 230,
+      "y": 620,
+      "color": "#377EB8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "92",
+      "num": "92",
+      "x": 1120,
+      "y": 80,
+      "color": "#C49800",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1360,
+      "minY": 0,
+      "maxY": 900
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -149.98,
+    "refLonEast": -149.574,
+    "refXWest": 260,
+    "refXEast": 1220,
+    "refLatNorth": 61.328,
+    "refLatSouth": 61.143,
+    "refYNorth": 80,
+    "refYSouth": 820
+  },
+  "stationIndex": [
+    {
+      "id": "829",
+      "schematicId": "airport-heights",
+      "name": "5th Avenue & Airport Heights",
+      "lat": 61.21778,
+      "lon": -149.827712,
+      "lines": ["92"],
+      "platformIds": ["829"],
+      "departureRouteIds": ["92"]
+    },
+    {
+      "id": "3024",
+      "schematicId": "airport",
+      "name": "Airport South Terminal",
+      "lat": 61.173144,
+      "lon": -149.979292,
+      "lines": ["65"],
+      "platformIds": ["3024"],
+      "departureRouteIds": ["40", "65"]
+    },
+    {
+      "id": "anmc",
+      "schematicId": "anmc",
+      "name": "Alaska Native Medical Center",
+      "lat": 61.183297,
+      "lon": -149.802728,
+      "lines": ["20", "55"],
+      "platformIds": ["3008", "3009", "3010"],
+      "departureRouteIds": ["20", "25", "55"]
+    },
+    {
+      "id": "alaska-regional",
+      "schematicId": "alaska-regional",
+      "name": "Alaska Regional Hospital",
+      "lat": 61.210132,
+      "lon": -149.82634,
+      "lines": ["30"],
+      "platformIds": ["438", "517"],
+      "departureRouteIds": ["30"]
+    },
+    {
+      "id": "debarr-boniface",
+      "schematicId": "debarr-boniface",
+      "name": "DeBarr & Boniface",
+      "lat": 61.209634,
+      "lon": -149.775917,
+      "lines": ["30"],
+      "platformIds": ["452", "502"],
+      "departureRouteIds": ["30"]
+    },
+    {
+      "id": "debarr-bragaw",
+      "schematicId": "debarr-bragaw",
+      "name": "DeBarr & Bragaw",
+      "lat": 61.208768,
+      "lon": -149.808522,
+      "lines": ["20", "30"],
+      "platformIds": ["3593", "447", "507", "508"],
+      "departureRouteIds": ["20", "30", "31"]
+    },
+    {
+      "id": "355",
+      "schematicId": "muldoon-debarr",
+      "name": "DeBarr & Muldoon",
+      "lat": 61.209886,
+      "lon": -149.73458,
+      "lines": ["10", "30"],
+      "platformIds": ["355"],
+      "departureRouteIds": ["10", "30"]
+    },
+    {
+      "id": "57",
+      "schematicId": "dimond",
+      "name": "Dimond Transit Center",
+      "lat": 61.142763,
+      "lon": -149.871953,
+      "lines": ["55", "65"],
+      "platformIds": ["57"],
+      "departureRouteIds": ["35", "55", "65", "85"]
+    },
+    {
+      "id": "downtown",
+      "schematicId": "downtown",
+      "name": "Downtown Transit Center",
+      "lat": 61.217639,
+      "lon": -149.89859,
+      "lines": ["10", "20", "30", "65", "92"],
+      "platformIds": ["1359", "1450", "2051", "3507"],
+      "departureRouteIds": ["10", "11", "20", "25", "30", "35", "40", "41", "65", "85", "92"]
+    },
+    {
+      "id": "eagle-river",
+      "schematicId": "eagle-river",
+      "name": "Eagle River Transit Center",
+      "lat": 61.326295,
+      "lon": -149.574598,
+      "lines": ["92"],
+      "platformIds": ["1380", "1424", "1863"],
+      "departureRouteIds": ["92"]
+    },
+    {
+      "id": "jewel-lake-88th",
+      "schematicId": "jewel-lake-88th",
+      "name": "Jewel Lake & 88th",
+      "lat": 61.140991,
+      "lon": -149.950677,
+      "lines": ["65"],
+      "platformIds": ["162", "210"],
+      "departureRouteIds": ["65"]
+    },
+    {
+      "id": "3686",
+      "schematicId": "jewel-lake-raspberry",
+      "name": "Jewel Lake & Raspberry",
+      "lat": 61.159663,
+      "lon": -149.951425,
+      "lines": ["65"],
+      "platformIds": ["3686"],
+      "departureRouteIds": ["65"]
+    },
+    {
+      "id": "lake-otis-abbott",
+      "schematicId": "lake-otis-abbott",
+      "name": "Lake Otis & Abbott",
+      "lat": 61.137639,
+      "lon": -149.835388,
+      "lines": ["55"],
+      "platformIds": ["1619", "75"],
+      "departureRouteIds": ["55"]
+    },
+    {
+      "id": "83",
+      "schematicId": "lake-otis-dowling",
+      "name": "Lake Otis & Dowling",
+      "lat": 61.167108,
+      "lon": -149.837927,
+      "lines": ["55"],
+      "platformIds": ["83"],
+      "departureRouteIds": ["55"]
+    },
+    {
+      "id": "88",
+      "schematicId": "lake-otis-tudor",
+      "name": "Lake Otis & Tudor",
+      "lat": 61.181574,
+      "lon": -149.83782,
+      "lines": ["55"],
+      "platformIds": ["88"],
+      "departureRouteIds": ["55"]
+    },
+    {
+      "id": "mountain-view",
+      "schematicId": "mountain-view",
+      "name": "Mountain View & Bragaw",
+      "lat": 61.224231,
+      "lon": -149.810071,
+      "lines": ["20"],
+      "platformIds": ["1341", "7013"],
+      "departureRouteIds": ["20", "31"]
+    },
+    {
+      "id": "1232",
+      "schematicId": "northern-lights-boniface",
+      "name": "Northern Lights & Boniface",
+      "lat": 61.195091,
+      "lon": -149.775853,
+      "lines": ["10"],
+      "platformIds": ["1232"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "northern-lights-bragaw",
+      "schematicId": "northern-lights-bragaw",
+      "name": "Northern Lights & Bragaw",
+      "lat": 61.198672,
+      "lon": -149.807013,
+      "lines": ["10", "20"],
+      "platformIds": ["1228", "1314", "388"],
+      "departureRouteIds": ["10", "20"]
+    },
+    {
+      "id": "northern-lights-lake-otis",
+      "schematicId": "northern-lights-lake-otis",
+      "name": "Northern Lights & Lake Otis",
+      "lat": 61.194668,
+      "lon": -149.838504,
+      "lines": ["10"],
+      "platformIds": ["1299", "286", "398"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "providence",
+      "schematicId": "providence",
+      "name": "Providence Hospital",
+      "lat": 61.189968,
+      "lon": -149.816899,
+      "lines": ["10", "20", "55"],
+      "platformIds": ["1223", "575"],
+      "departureRouteIds": ["10", "20", "55"]
+    },
+    {
+      "id": "spenard-minnesota",
+      "schematicId": "spenard-minnesota",
+      "name": "Spenard & Minnesota",
+      "lat": 61.186983,
+      "lon": -149.912189,
+      "lines": ["65"],
+      "platformIds": ["133", "235"],
+      "departureRouteIds": ["40", "65", "85"]
+    },
+    {
+      "id": "2209",
+      "schematicId": "va-clinic",
+      "name": "VA Outpatient Clinic",
+      "lat": 61.232413,
+      "lon": -149.74357,
+      "lines": ["92"],
+      "platformIds": ["2209"],
+      "departureRouteIds": ["25", "92"]
+    }
+  ]
+}
