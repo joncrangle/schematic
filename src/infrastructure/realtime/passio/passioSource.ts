@@ -339,9 +339,12 @@ export async function fetchPassioArrivals(
         userId: feed.userId,
       }))
         url.searchParams.set(key, value);
-      const data = await readVendorDocument(options, url.href, {
+      const body = await readVendorDocument(options, url.href, {
         interval: feed.pollIntervalSeconds ?? 30,
       });
+      // A network with no vehicles answers with a placeholder under a stop id nobody asks for.
+      const listed = Schema.decodeUnknownSync(boardSchema)(body).ETAs;
+      const data = { ETAs: request in listed ? { [request]: listed[request] } : {} };
       const decoded = Schema.decodeUnknownSync(etaSchema)(data);
       const now = (options.now ?? Date.now)();
       const unusable = Object.values(decoded.ETAs)
