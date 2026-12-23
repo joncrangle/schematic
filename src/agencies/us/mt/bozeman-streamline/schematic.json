@@ -1,0 +1,556 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 960,
+  "lines": [
+    {
+      "id": "Blue",
+      "name": "Blueline",
+      "color": "#274BAC",
+      "points": [
+        {
+          "x": 600,
+          "y": 820
+        },
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 600,
+          "y": 700
+        },
+        {
+          "x": 600,
+          "y": 560
+        },
+        {
+          "x": 500,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "Purple",
+      "name": "Purpleline",
+      "color": "#BB29BB",
+      "points": [
+        {
+          "x": 940,
+          "y": 760
+        },
+        {
+          "x": 880,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 460,
+          "y": 700
+        },
+        {
+          "x": 400,
+          "y": 760
+        },
+        {
+          "x": 200,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "Gold",
+      "name": "Goldline",
+      "color": "#DFBC00",
+      "points": [
+        {
+          "x": 600,
+          "y": 820
+        },
+        {
+          "x": 460,
+          "y": 820
+        },
+        {
+          "x": 400,
+          "y": 760
+        },
+        {
+          "x": 340,
+          "y": 700
+        },
+        {
+          "x": 340,
+          "y": 680
+        },
+        {
+          "x": 380,
+          "y": 640
+        },
+        {
+          "x": 500,
+          "y": 640
+        },
+        {
+          "x": 500,
+          "y": 820
+        },
+        {
+          "x": 600,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "id": "Brown",
+      "name": "Brownline",
+      "color": "#5F3B00",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 660,
+          "y": 560
+        },
+        {
+          "x": 600,
+          "y": 560
+        },
+        {
+          "x": 460,
+          "y": 560
+        },
+        {
+          "x": 200,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "Pink",
+      "name": "Pinkline",
+      "color": "#F289BD",
+      "points": [
+        {
+          "x": 160,
+          "y": 260
+        },
+        {
+          "x": 320,
+          "y": 260
+        },
+        {
+          "x": 420,
+          "y": 380
+        },
+        {
+          "x": 600,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 600,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "id": "Shuttle",
+      "name": "Northeast Bozeman Shuttle",
+      "color": "#1DD719",
+      "points": [
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 660,
+          "y": 560
+        },
+        {
+          "x": 600,
+          "y": 560
+        },
+        {
+          "x": 720,
+          "y": 460
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "belgrade",
+      "name": "Belgrade Park & Ride",
+      "x": 160,
+      "y": 260,
+      "lines": ["Pink"],
+      "label": {
+        "x": 160,
+        "y": 300,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "airport",
+      "name": "Airport",
+      "x": 320,
+      "y": 260,
+      "lines": ["Pink"],
+      "label": {
+        "x": 320,
+        "y": 230,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gallatin-center",
+      "name": "Gallatin Center",
+      "x": 500,
+      "y": 460,
+      "lines": ["Blue"],
+      "label": {
+        "x": 478,
+        "y": 480,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hrdc",
+      "name": "HRDC Market Place",
+      "x": 720,
+      "y": 460,
+      "lines": ["Shuttle"],
+      "label": {
+        "x": 748,
+        "y": 465,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart on 7th",
+      "x": 600,
+      "y": 560,
+      "lines": ["Blue", "Brown", "Pink", "Shuttle"],
+      "label": {
+        "x": 572,
+        "y": 546,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "gallatin-high",
+      "name": "Gallatin High School",
+      "x": 200,
+      "y": 560,
+      "lines": ["Brown"],
+      "label": {
+        "x": 200,
+        "y": 600,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "downtown",
+      "name": "Downtown Transfer Station",
+      "x": 700,
+      "y": 700,
+      "lines": ["Blue", "Purple", "Brown", "Pink", "Shuttle"],
+      "label": {
+        "x": 724,
+        "y": 680,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "health-er",
+      "name": "Bozeman Health ER",
+      "x": 940,
+      "y": 760,
+      "lines": ["Purple"],
+      "label": {
+        "x": 940,
+        "y": 800,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "gallatin-valley-mall",
+      "name": "Gallatin Valley Mall",
+      "x": 400,
+      "y": 760,
+      "lines": ["Purple", "Gold"],
+      "label": {
+        "x": 410,
+        "y": 802,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fallon-cottonwood",
+      "name": "Fallon & Cottonwood",
+      "x": 200,
+      "y": 760,
+      "lines": ["Purple"],
+      "label": {
+        "x": 200,
+        "y": 800,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "msu",
+      "name": "MSU Strand Union",
+      "x": 600,
+      "y": 820,
+      "lines": ["Blue", "Gold", "Pink"],
+      "label": {
+        "x": 600,
+        "y": 860,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "Blue": ["msu", "downtown", "walmart", "gallatin-center"],
+    "Purple": ["health-er", "downtown", "gallatin-valley-mall", "fallon-cottonwood"],
+    "Gold": ["msu", "gallatin-valley-mall"],
+    "Brown": ["downtown", "walmart", "gallatin-high"],
+    "Pink": ["belgrade", "airport", "walmart", "downtown", "msu"],
+    "Shuttle": ["downtown", "walmart", "hrdc"]
+  },
+  "stationAliases": {
+    "id:11239136": "belgrade",
+    "id:11697071": "airport",
+    "id:11234893": "gallatin-center",
+    "id:11239335": "hrdc",
+    "id:11234883": "walmart",
+    "id:11297677": "walmart",
+    "id:11238546": "gallatin-high",
+    "id:11238558": "gallatin-high",
+    "id:11234876": "downtown",
+    "id:11234877": "downtown",
+    "id:11235824": "health-er",
+    "id:11237067": "gallatin-valley-mall",
+    "id:11415994": "gallatin-valley-mall",
+    "id:11237070": "fallon-cottonwood",
+    "id:11234870": "msu"
+  },
+  "badges": [
+    {
+      "line": "Blue",
+      "num": "B",
+      "x": 545,
+      "y": 475,
+      "color": "#274BAC",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Purple",
+      "num": "P",
+      "x": 810,
+      "y": 665,
+      "color": "#BB29BB",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Gold",
+      "num": "G",
+      "x": 440,
+      "y": 605,
+      "color": "#DFBC00",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Brown",
+      "num": "Br",
+      "x": 330,
+      "y": 590,
+      "color": "#5F3B00",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Pink",
+      "num": "Pk",
+      "x": 400,
+      "y": 315,
+      "color": "#F289BD",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Shuttle",
+      "num": "S",
+      "x": 690,
+      "y": 520,
+      "color": "#1DD719",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1180,
+      "minY": 30,
+      "maxY": 900
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -111.19,
+    "refLonEast": -111.0,
+    "refXWest": 150,
+    "refXEast": 1000,
+    "refLatNorth": 45.79,
+    "refLatSouth": 45.66,
+    "refYNorth": 190,
+    "refYSouth": 820
+  },
+  "stationIndex": [
+    {
+      "id": "airport",
+      "schematicId": "airport",
+      "name": "Airport",
+      "lat": 45.7775735210122,
+      "lon": -111.160298557514,
+      "lines": ["Pink"],
+      "platformIds": ["11697071", "11697265"],
+      "departureRouteIds": ["6855"]
+    },
+    {
+      "id": "11239136",
+      "schematicId": "belgrade",
+      "name": "Belgrade Park & Ride",
+      "lat": 45.775315,
+      "lon": -111.175531,
+      "lines": ["Pink"],
+      "platformIds": ["11239136"],
+      "departureRouteIds": ["6855"]
+    },
+    {
+      "id": "11235824",
+      "schematicId": "health-er",
+      "name": "Bozeman Health ER",
+      "lat": 45.669145,
+      "lon": -111.019353,
+      "lines": ["Purple"],
+      "platformIds": ["11235824"],
+      "departureRouteIds": ["6852"]
+    },
+    {
+      "id": "downtown",
+      "schematicId": "downtown",
+      "name": "Downtown Transfer Station",
+      "lat": 45.680485,
+      "lon": -111.033157,
+      "lines": ["Blue", "Brown", "Pink", "Purple", "Shuttle"],
+      "platformIds": ["11234876", "11234877"],
+      "departureRouteIds": ["6850", "6852", "6854", "6855", "6856"]
+    },
+    {
+      "id": "11237070",
+      "schematicId": "fallon-cottonwood",
+      "name": "Fallon & Cottonwood",
+      "lat": 45.674843,
+      "lon": -111.103651,
+      "lines": ["Purple"],
+      "platformIds": ["11237070"],
+      "departureRouteIds": ["6852"]
+    },
+    {
+      "id": "11234893",
+      "schematicId": "gallatin-center",
+      "name": "Gallatin Center",
+      "lat": 45.709689,
+      "lon": -111.06943,
+      "lines": ["Blue"],
+      "platformIds": ["11234893"],
+      "departureRouteIds": ["6850"]
+    },
+    {
+      "id": "gallatin-high",
+      "schematicId": "gallatin-high",
+      "name": "Gallatin High School",
+      "lat": 45.693122,
+      "lon": -111.102154,
+      "lines": ["Brown"],
+      "platformIds": ["11238546", "11238558"],
+      "departureRouteIds": ["6854"]
+    },
+    {
+      "id": "gallatin-valley-mall",
+      "schematicId": "gallatin-valley-mall",
+      "name": "Gallatin Valley Mall",
+      "lat": 45.673365,
+      "lon": -111.07972,
+      "lines": ["Gold", "Purple"],
+      "platformIds": ["11237067", "11415994"],
+      "departureRouteIds": ["6852", "6853"]
+    },
+    {
+      "id": "11239335",
+      "schematicId": "hrdc",
+      "name": "HRDC Market Place",
+      "lat": 45.700016,
+      "lon": -111.035874,
+      "lines": ["Shuttle"],
+      "platformIds": ["11239335"],
+      "departureRouteIds": ["6856"]
+    },
+    {
+      "id": "11234870",
+      "schematicId": "msu",
+      "name": "MSU Strand Union",
+      "lat": 45.665555,
+      "lon": -111.047656,
+      "lines": ["Blue", "Gold", "Pink"],
+      "platformIds": ["11234870"],
+      "departureRouteIds": ["6850", "6853", "6855", "6969"]
+    },
+    {
+      "id": "walmart",
+      "schematicId": "walmart",
+      "name": "Walmart on 7th",
+      "lat": 45.693436,
+      "lon": -111.042592,
+      "lines": ["Blue", "Brown", "Pink", "Shuttle"],
+      "platformIds": ["11234883", "11297677"],
+      "departureRouteIds": ["6850", "6854", "6855", "6856"]
+    }
+  ]
+}

@@ -628,6 +628,8 @@ import citiesAreaTransitManifestRaw from "./us/nd/cities-area-transit/manifest.j
 import citiesAreaTransitSchematicRaw from "./us/nd/cities-area-transit/schematic.json";
 import billingsMetManifestRaw from "./us/mt/billings-met/manifest.json";
 import billingsMetSchematicRaw from "./us/mt/billings-met/schematic.json";
+import bozemanStreamlineManifestRaw from "./us/mt/bozeman-streamline/manifest.json";
+import bozemanStreamlineSchematicRaw from "./us/mt/bozeman-streamline/schematic.json";
 import mountainLineMissoulaManifestRaw from "./us/mt/mountain-line-missoula/manifest.json";
 import mountainLineMissoulaSchematicRaw from "./us/mt/mountain-line-missoula/schematic.json";
 import philomathConnectionManifestRaw from "./us/or/philomath-connection/manifest.json";
@@ -1040,6 +1042,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(montereyParkSpiritBusManifestRaw, montereyParkSpiritBusSchematicRaw),
   lazyDefinition(citiesAreaTransitManifestRaw, citiesAreaTransitSchematicRaw),
   lazyDefinition(billingsMetManifestRaw, billingsMetSchematicRaw),
+  lazyDefinition(bozemanStreamlineManifestRaw, bozemanStreamlineSchematicRaw),
   lazyDefinition(mountainLineMissoulaManifestRaw, mountainLineMissoulaSchematicRaw),
   lazyDefinition(rftaManifestRaw, rftaSchematicRaw),
   lazyDefinition(philomathConnectionManifestRaw, philomathConnectionSchematicRaw),
