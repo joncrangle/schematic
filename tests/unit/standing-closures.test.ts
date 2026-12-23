@@ -309,6 +309,21 @@ describe("a service whose riders call it the shuttle", () => {
   it("closes nothing for an agency that hasn't declared the name", () => {
     expect(closed("Holiday Closure", NOTICE)).toEqual([]);
   });
+
+  it("closes the stated range under a timetable of the weeks around it", () => {
+    const timetable = [
+      "December 19 \u2013 24, 2026 and January 2 \u2013 14, 2027",
+      "All Campus Monday \u2013 Friday 7:00 am - 9:00 pm",
+      "Saturday and Sunday No service",
+      "All shuttle service ends at 2:00 p.m. on December 24.",
+      "NO SHUTTLE SERVICE December 25, 2026 through January 1, 2027.",
+      "Shuttle service resumes Saturday, January 2, at 9:00 a.m.",
+    ].join("\n");
+
+    expect(
+      seasonClosures("SHUTTLE HOURS OF OPERATION", timetable, named).map(([day]) => day),
+    ).toEqual(["2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01"]);
+  });
 });
 
 describe("an undated list of the holidays without service", () => {
@@ -363,6 +378,48 @@ describe("an undated list of the holidays without service", () => {
     expect(activeAt("2026-12-25T17:00:00Z", notice)).toMatchObject([
       { id: "notice", severity: "degraded" },
     ]);
+  });
+});
+
+describe("a printed page's holiday list with a contact line under it", () => {
+  const page = {
+    title: "Holiday Schedule",
+    description: [
+      "Print Page",
+      "Please note that Fictional Area Transit public transit buses will not operate on the following federal holidays:",
+      "New Year Day",
+      "Memorial Day",
+      "Thanksgiving Day",
+      "Christmas Day",
+      "For further information on holiday schedules, please contact the Fictional Area Transit at 716-555-0100 Ext. 30",
+    ].join("\n"),
+  };
+
+  it.each(["2026-12-25", "2027-01-01"])("closes the network on %s", (day) => {
+    expect(closuresAt(`${day}T17:00:00Z`, page)).toMatchObject([
+      { id: `notice#date-${day}`, severity: "severe", scope: "network" },
+    ]);
+  });
+});
+
+describe("holidays a schedule page excepts from regular hours", () => {
+  const manifest = { ...agency, name: "Fictional Express" };
+  const page = (row: string) => ({
+    title: "System Map",
+    description: [
+      "Schedules show weekday service, except on select holidays.",
+      "Fictional Express runs regular hours Monday through Friday, except on the following holidays.",
+      "New Year's Day | January 1, 2027",
+      row,
+      "Weather or other events may impact service.",
+    ].join("\n"),
+  });
+  const closedOn = (day: string, row: string) =>
+    closuresAt(`${day}T17:00:00Z`, page(row), manifest).map(({ severity }) => severity);
+
+  it("closes a listed day, and none of a table with a row it can't read", () => {
+    expect(closedOn("2027-01-01", "Christmas Day | December 25, 2027")).toEqual(["severe"]);
+    expect(closedOn("2027-01-01", "Christmas Eve | ends at noon")).toEqual([]);
   });
 });
 
