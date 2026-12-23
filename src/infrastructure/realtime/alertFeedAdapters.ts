@@ -14,6 +14,7 @@ import { decodeOpenCitiesNotices } from "./openCitiesNoticesParser";
 import { decodeDrupalAlertList } from "./drupalAlertListParser";
 import { decodeRouteAccordionAlerts } from "./routeAccordionAlertsParser";
 import { decodeNoticeBlocks } from "./noticeBlocksParser";
+import { decodeNoticeList, noticeListRequest } from "./noticeListParser";
 import { decodeRiderAlertDrawer } from "./riderAlertDrawerParser";
 import { decodeDisruptionDetailsTable } from "./disruptionDetailsTableParser";
 import { namespaceFeedId } from "../gtfs/feedIdentity";
@@ -997,6 +998,51 @@ function webAlertHeaders(
   };
 }
 
+/** Reads a declared notice list, asking for it first when the page only issues the token. */
+function decodeNoticeListPage(
+  ctx: AlertFeedContext,
+  source: Extract<AlertSource, { readonly type: "web" }>,
+  url: string,
+  page: string,
+  attempts: number,
+): Effect.Effect<{ readonly feed: DecodedFeed; readonly pageUrls: string[] }, AlertFetchError> {
+  const fail = (cause: unknown) => alertError(ctx, url, "Notice list could not be decoded", cause);
+  const list = source.noticeList;
+  if (!list) return Effect.fail(fail(new Error("notice-list requires noticeList")));
+  const decode = (body: string) =>
+    Effect.try({
+      try: () => ({
+        feed: decodeNoticeList(
+          body,
+          url,
+          ctx.now(),
+          source.timeZone ?? ctx.timeZone,
+          list,
+          source.routeNames,
+        ),
+        pageUrls: [],
+      }),
+      catch: fail,
+    });
+  if (!list.request) return decode(page);
+  const { request } = list;
+  return Effect.try({ try: () => noticeListRequest(page, url, request), catch: fail }).pipe(
+    // The token goes straight into the request, so no cache ever holds it.
+    Effect.flatMap((issued) =>
+      fetchOneAlertFeed(ctx, {
+        url: issued.url,
+        method: "POST",
+        body: issued.body,
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        format: "json",
+        attempts,
+        decode: (bytes) => decode(decodeAlertText(bytes)),
+        source: url,
+      }),
+    ),
+  );
+}
+
 /**
  * Fetches a paginated advisory board, one page at a time and independently.
  *
@@ -1053,6 +1099,7 @@ const webAdapter = (
         runtimeUserAgent,
       ),
       runtimeUserAgent,
+      alwaysFetch: source.type === "web" && source.noticeList?.request !== undefined,
       validateCached: isDecodedPage,
       attempts,
       onNotModified: (cached, reusedAt) => ({
@@ -1243,6 +1290,9 @@ const webAdapter = (
             },
             catch: (cause) => alertError(ctx, url, "Notice blocks could not be decoded", cause),
           });
+        }
+        if (source.type === "web" && source.parser === "notice-list") {
+          return decodeNoticeListPage(ctx, source, url, decodeAlertText(bytes), attempts);
         }
         if (source.type === "web" && source.parser === "rider-alert-drawer") {
           return Effect.try({

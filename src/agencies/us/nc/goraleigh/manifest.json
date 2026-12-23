@@ -666,6 +666,74 @@
       "language": "en",
       "coverage": "partial",
       "defaultEffect": "UNKNOWN_EFFECT"
+    },
+    {
+      "type": "web",
+      "parser": "notice-list",
+      "url": "https://goraleigh.org/rider-alerts/",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "noticeList": {
+        "request": {
+          "variable": "GTA",
+          "action": "gta_get_alerts"
+        },
+        "items": "data",
+        "id": "id",
+        "title": "title",
+        "description": "description",
+        "routes": {
+          "items": "routes",
+          "label": "shortName",
+          "operator": {
+            "field": "agencyId",
+            "ids": ["gr"]
+          }
+        },
+        "range": "range",
+        "effect": "effectLabel",
+        "link": "url",
+        "omitPrefixes": ["For a complete list of active service alerts"],
+        "omitLinkHosts": ["chapelhillnc.gov", "gocary.org"]
+      },
+      "routeNames": {
+        "1": ["1"],
+        "10": ["10"],
+        "11": ["11"],
+        "11L": ["11L"],
+        "12": ["12"],
+        "14": ["14"],
+        "15": ["15"],
+        "15L": ["15L"],
+        "16": ["16"],
+        "17": ["17"],
+        "18": ["18"],
+        "18L": ["18L"],
+        "19": ["19"],
+        "2": ["2"],
+        "20A": ["20A"],
+        "20B": ["20B"],
+        "21": ["21"],
+        "23L": ["23L"],
+        "24L": ["24L"],
+        "25L": ["25L"],
+        "27L": ["27L"],
+        "3": ["3"],
+        "33L": ["33L"],
+        "36L": ["36L"],
+        "4": ["4"],
+        "40X": ["40X"],
+        "5": ["5"],
+        "55X": ["55X"],
+        "6": ["6"],
+        "7": ["7"],
+        "70L": ["70L"],
+        "7L": ["7L"],
+        "8": ["8"],
+        "9": ["9"]
+      }
     }
   ],
   "alertInterpretation": {
@@ -680,6 +748,43 @@
         "result": {
           "kind": "information",
           "severity": "normal"
+        }
+      },
+      {
+        "priority": 260,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-list-unrouted",
+          "wholeServiceStopTimezone": "America/New_York"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-list-unrouted"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 210,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?!.*\\b(?:suspen\\w+|cancel\\w*|not|cannot|clos\\w+)\\b)(?!.*n['’]t\\b)(?!.*\\bno (?:bus )?service\\b(?! (?:on )?(?:[a-z]+day,? )?(?:december|january) \\d)).*\\bno service\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
         }
       },
       {
@@ -762,6 +867,7 @@
           "severity": "degraded"
         }
       }
-    ]
+    ],
+    "datedSentencesTimezone": "America/New_York"
   }
 }

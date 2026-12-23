@@ -105,6 +105,58 @@
       "language": "en",
       "coverage": "partial",
       "defaultEffect": "UNKNOWN_EFFECT"
+    },
+    {
+      "type": "web",
+      "parser": "notice-list",
+      "url": "https://gotriangle.org/rider-alerts/",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "noticeList": {
+        "request": {
+          "variable": "GTA",
+          "action": "gta_get_alerts"
+        },
+        "items": "data",
+        "id": "id",
+        "title": "title",
+        "description": "description",
+        "routes": {
+          "items": "routes",
+          "label": "shortName",
+          "operator": {
+            "field": "agencyId",
+            "ids": ["gt"]
+          }
+        },
+        "range": "range",
+        "effect": "effectLabel",
+        "link": "url",
+        "omitPrefixes": ["For a complete list of active service alerts"],
+        "omitLinkHosts": ["chapelhillnc.gov", "gocary.org"]
+      },
+      "routeNames": {
+        "3629": ["100"],
+        "3630": ["300"],
+        "3631": ["305"],
+        "3632": ["310"],
+        "3633": ["400"],
+        "3634": ["405"],
+        "3635": ["700"],
+        "3636": ["705"],
+        "3637": ["800"],
+        "3638": ["805"],
+        "3639": ["CRX"],
+        "3640": ["DRX"],
+        "3641": ["ODX"],
+        "3642": ["RDU"],
+        "3643": ["WRX"],
+        "3644": ["ZWX"],
+        "3645": ["420"],
+        "3646": ["311"]
+      }
     }
   ],
   "alertInterpretation": {
@@ -129,6 +181,43 @@
       "3644"
     ],
     "rules": [
+      {
+        "priority": 260,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-list-unrouted",
+          "wholeServiceStopTimezone": "America/New_York"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-list-unrouted"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 210,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?!.*\\b(?:suspen\\w+|cancel\\w*|not|cannot|clos\\w+)\\b)(?!.*n['’]t\\b)(?!.*\\bno (?:bus )?service\\b(?! (?:on )?(?:[a-z]+day,? )?(?:december|january) \\d)).*\\bno service\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
       {
         "priority": 200,
         "raisesOnly": true,
@@ -209,6 +298,7 @@
           "severity": "degraded"
         }
       }
-    ]
+    ],
+    "datedSentencesTimezone": "America/New_York"
   }
 }

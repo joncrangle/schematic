@@ -405,6 +405,7 @@ export const WebAlertParserSchema = Schema.Union([
   Schema.Literal("dated-alert-paragraphs"),
   Schema.Literal("rider-alert-drawer"),
   Schema.Literal("notice-blocks"),
+  Schema.Literal("notice-list"),
 ]);
 export type WebAlertParser = Schema.Schema.Type<typeof WebAlertParserSchema>;
 
@@ -557,6 +558,49 @@ const NoticeBlocksSchema = Schema.Struct({
   fragment: Schema.optional(Schema.Literal(true)),
   /** Moves notices published longer ago to the `notice-blocks-archive` category. */
   archiveAfterMinutes: Schema.optional(RssMaxAgeMinutesSchema),
+});
+
+const FieldPathSchema = Schema.String.check(Schema.isPattern(/^\w+(?:\.\w+)*$/));
+const HostNameSchema = Schema.String.check(Schema.isPattern(/^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/));
+/** Where `notice-list` finds each fact in a page's JSON list. */
+const NoticeListSchema = Schema.Struct({
+  /** ID of the script element that holds the JSON. */
+  script: Schema.optional(Schema.String.check(Schema.isPattern(/^[\w-]+$/))),
+  /** The page's own WordPress request, sent with the token it issues every visitor. */
+  request: Schema.optional(
+    Schema.Struct({
+      variable: Schema.String.check(Schema.isPattern(/^[A-Za-z_]\w*$/)),
+      action: Schema.String.check(Schema.isPattern(/^\w+$/)),
+    }),
+  ),
+  items: FieldPathSchema,
+  id: FieldPathSchema,
+  title: FieldPathSchema,
+  description: Schema.optional(FieldPathSchema),
+  /** Published route labels, resolved through `routeNames`. */
+  routes: Schema.optional(
+    Schema.Struct({
+      items: FieldPathSchema,
+      label: Schema.optional(FieldPathSchema),
+      direction: Schema.optional(FieldPathSchema),
+      operator: Schema.optional(
+        Schema.Struct({ field: FieldPathSchema, ids: NonEmptyStringArraySchema }),
+      ),
+    }),
+  ),
+  /** Local `YYYYMMDD` or `YYYYMMDD HH:MM` stamps. */
+  start: Schema.optional(FieldPathSchema),
+  end: Schema.optional(FieldPathSchema),
+  /** The period in words instead of `start` and `end`. */
+  range: Schema.optional(FieldPathSchema),
+  effect: Schema.optional(FieldPathSchema),
+  defaultEffect: Schema.optional(Schema.Literal("DETOUR")),
+  link: Schema.optional(FieldPathSchema),
+  /** Other publishers' sites. An untagged notice linking to one is left out. */
+  omitLinkHosts: Schema.optional(Schema.Array(HostNameSchema).check(Schema.isMinLength(1))),
+  /** How a notice that only sends riders to this list begins. */
+  omitPrefixes: Schema.optional(NonEmptyStringArraySchema),
+  detailsUrl: Schema.optional(HttpUrlSchema),
 });
 
 /** A provider-selected upstream alert source. Core owns every adapter. */
@@ -762,7 +806,8 @@ export const AlertSourceSchema = Schema.Union([
      */
     noticeSectionWrappers: Schema.optional(Schema.Literal(true)),
     noticeBlocks: Schema.optional(NoticeBlocksSchema),
-    /** The zone `notice-blocks` dates are in, when the publisher's differs from the agency's. */
+    noticeList: Schema.optional(NoticeListSchema),
+    /** The zone a notice parser's dates are in, when the publisher's differs from the agency's. */
     timeZone: Schema.optional(TimeZoneSchema),
     /**
      * The only routes this publisher runs. Its notices cover exactly these, whatever they
@@ -806,10 +851,15 @@ export const AlertSourceSchema = Schema.Union([
         return { path: ["publisherRouteIds"], issue: "requires partial coverage" };
       if ((source.noticeBlocks !== undefined) !== (source.parser === "notice-blocks"))
         return { path: ["noticeBlocks"], issue: "is required by, and only for, notice-blocks" };
-      if (source.timeZone !== undefined && source.parser !== "notice-blocks")
-        return { path: ["timeZone"], issue: "is only valid for notice-blocks" };
-      if (source.parser === "notice-blocks" && source.coverage !== "partial")
-        return { path: ["coverage"], issue: "must be partial for notice-blocks" };
+      if ((source.noticeList !== undefined) !== (source.parser === "notice-list"))
+        return { path: ["noticeList"], issue: "is required by, and only for, notice-list" };
+      const isDeclared = source.parser === "notice-blocks" || source.parser === "notice-list";
+      if (source.timeZone !== undefined && !isDeclared)
+        return { path: ["timeZone"], issue: "is only valid for notice-blocks and notice-list" };
+      if (isDeclared && source.coverage !== "partial")
+        return { path: ["coverage"], issue: `must be partial for ${source.parser}` };
+      if (source.noticeList?.routes !== undefined && source.routeNames === undefined)
+        return { path: ["noticeList", "routes"], issue: "requires routeNames" };
       if (source.noticeBlocks?.routes !== undefined && source.routeNames === undefined)
         return { path: ["noticeBlocks", "routes"], issue: "requires routeNames" };
       if (
@@ -829,12 +879,13 @@ export const AlertSourceSchema = Schema.Union([
           "dated-alert-paragraphs",
           "rider-alert-drawer",
           "notice-blocks",
+          "notice-list",
         ].includes(source.parser)
       ) {
         return {
           path: ["routeNames"],
           issue:
-            "is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, stop-closure-table, route-station-advisories, calendar-posting-advisories, connexionz-service-calendar, route-alert-cards, route-footer-alert-cards, dated-alert-paragraphs, rider-alert-drawer, and notice-blocks",
+            "is only valid for heading-service-notices, service-announcement-board, route-notice-index, route-status-table, disruption-details-table, stop-closure-table, route-station-advisories, calendar-posting-advisories, connexionz-service-calendar, route-alert-cards, route-footer-alert-cards, dated-alert-paragraphs, rider-alert-drawer, notice-blocks, and notice-list",
         };
       }
       return undefined;
@@ -1687,6 +1738,11 @@ export const AlertInterpretationRuleSchema = Schema.Struct({
         ),
       ).check(Schema.isMinLength(1)),
     ),
+    /**
+     * Matches wording that plainly stops the whole service today, in this zone. For a page
+     * reader's notices, whose update time is the time of the read.
+     */
+    wholeServiceStopTimezone: Schema.optional(TimeZoneSchema),
   }),
   result: Schema.Struct({
     kind: AlertKindSchema,
@@ -1700,6 +1756,7 @@ export const AlertInterpretationRuleSchema = Schema.Struct({
     const hasPredicate =
       (effects?.length ?? 0) > 0 ||
       sourceField !== undefined ||
+      rule.match.wholeServiceStopTimezone !== undefined ||
       (textIncludes?.length ?? 0) > 0 ||
       (titleIncludes?.length ?? 0) > 0 ||
       (textPatterns?.length ?? 0) > 0;

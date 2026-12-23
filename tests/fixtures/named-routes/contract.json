@@ -1,0 +1,25 @@
+{
+  "routeNames": { "R4": ["4"], "R5": ["5"], "R7": ["7", "Harbor Line"], "R7X": ["7X"] },
+  "cases": [
+    { "title": "Route 4 detour", "body": "Buses skip Elm St", "routes": ["R4"] },
+    { "title": "Routes 4, 5 and 7X: stop closed", "body": "", "routes": ["R4", "R5", "R7X"] },
+    { "title": "Routes 4/5 stop moved", "body": "", "routes": ["R4", "R5"] },
+    { "title": "All Route 4 service suspended", "body": "", "routes": ["R4"] },
+    {
+      "title": "Route 4 stop closed",
+      "body": "Route 5 also skips it.\nHarbor Line riders use Oak St.",
+      "routes": ["R4", "R5", "R7"]
+    },
+    { "title": "Stop 4 closed", "body": "Serves Route 4", "routes": [] },
+    { "title": "Route 99 detour", "body": "", "routes": [] },
+    { "title": "Routes 4 and 99 detour", "body": "", "routes": [] },
+    { "title": "Route 4 detour", "body": "Route 99 is also affected", "routes": [] },
+    { "title": "Routes 4-7 detour", "body": "", "routes": [] },
+    { "title": "Routes 4 to 7 detour", "body": "", "routes": [] },
+    { "title": "Routes 4 and Harbor Line detour", "body": "", "routes": [] },
+    { "title": "Route 4 and all other routes detour", "body": "", "routes": [] },
+    { "title": "Route 4 detour", "body": "This affects all routes", "routes": [] },
+    { "title": "Route 4 suspended", "body": "Systemwide closure", "routes": [] },
+    { "title": "Trips to the airport", "body": "Please use Route 4", "routes": [] }
+  ]
+}
