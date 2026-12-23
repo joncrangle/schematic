@@ -1,0 +1,800 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "10",
+      "name": "POP105",
+      "color": "#849C41",
+      "points": [
+        {
+          "x": 160,
+          "y": 120
+        },
+        {
+          "x": 340,
+          "y": 300
+        },
+        {
+          "x": 480,
+          "y": 300
+        },
+        {
+          "x": 520,
+          "y": 340
+        },
+        {
+          "x": 520,
+          "y": 480
+        },
+        {
+          "x": 600,
+          "y": 560
+        },
+        {
+          "x": 680,
+          "y": 560
+        },
+        {
+          "x": 640,
+          "y": 600
+        },
+        {
+          "x": 320,
+          "y": 600
+        },
+        {
+          "x": 240,
+          "y": 520
+        },
+        {
+          "x": 140,
+          "y": 420
+        },
+        {
+          "x": 140,
+          "y": 140
+        },
+        {
+          "x": 160,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "name": "Maroon",
+      "color": "#9A0027",
+      "points": [
+        {
+          "x": 600,
+          "y": 360
+        },
+        {
+          "x": 540,
+          "y": 300
+        },
+        {
+          "x": 340,
+          "y": 300
+        },
+        {
+          "x": 160,
+          "y": 120
+        },
+        {
+          "x": 140,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "name": "Teal",
+      "color": "#009999",
+      "points": [
+        {
+          "x": 520,
+          "y": 360
+        },
+        {
+          "x": 560,
+          "y": 400
+        },
+        {
+          "x": 560,
+          "y": 440
+        },
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 640,
+          "y": 620
+        },
+        {
+          "x": 600,
+          "y": 660
+        },
+        {
+          "x": 240,
+          "y": 660
+        },
+        {
+          "x": 480,
+          "y": 420
+        },
+        {
+          "x": 480,
+          "y": 400
+        },
+        {
+          "x": 520,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Express",
+      "color": "#B9CCE2",
+      "points": [
+        {
+          "x": 520,
+          "y": 360
+        },
+        {
+          "x": 560,
+          "y": 400
+        },
+        {
+          "x": 560,
+          "y": 440
+        },
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 800,
+          "y": 680
+        },
+        {
+          "x": 900,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Purple",
+      "color": "#985BA5",
+      "points": [
+        {
+          "x": 520,
+          "y": 360
+        },
+        {
+          "x": 560,
+          "y": 400
+        },
+        {
+          "x": 560,
+          "y": 440
+        },
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 720,
+          "y": 600
+        },
+        {
+          "x": 720,
+          "y": 760
+        },
+        {
+          "x": 860,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "name": "Red",
+      "color": "#DF4B5C",
+      "points": [
+        {
+          "x": 600,
+          "y": 360
+        },
+        {
+          "x": 700,
+          "y": 360
+        },
+        {
+          "x": 760,
+          "y": 420
+        },
+        {
+          "x": 760,
+          "y": 460
+        },
+        {
+          "x": 900,
+          "y": 600
+        },
+        {
+          "x": 900,
+          "y": 680
+        },
+        {
+          "x": 720,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Orange",
+      "color": "#DF9245",
+      "points": [
+        {
+          "x": 600,
+          "y": 360
+        },
+        {
+          "x": 700,
+          "y": 360
+        },
+        {
+          "x": 820,
+          "y": 240
+        },
+        {
+          "x": 980,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "name": "Green",
+      "color": "#58BF96",
+      "points": [
+        {
+          "x": 600,
+          "y": 360
+        },
+        {
+          "x": 940,
+          "y": 360
+        },
+        {
+          "x": 980,
+          "y": 320
+        },
+        {
+          "x": 980,
+          "y": 240
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "college-st",
+      "name": "College St Station",
+      "x": 600,
+      "y": 360,
+      "lines": ["31", "30", "8", "32"],
+      "label": {
+        "x": 588,
+        "y": 398,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "peacock",
+      "name": "Peacock Circle",
+      "x": 520,
+      "y": 360,
+      "lines": ["29", "4", "11"],
+      "label": {
+        "x": 495,
+        "y": 360,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "skywalk",
+      "name": "ASU Skywalk",
+      "x": 560,
+      "y": 440,
+      "lines": ["29", "4", "11"],
+      "label": {
+        "x": 585,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mountain-laurel",
+      "name": "Mountain Laurel Hall",
+      "x": 640,
+      "y": 520,
+      "lines": ["29", "4", "11"],
+      "label": {
+        "x": 665,
+        "y": 515,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mcdonalds",
+      "name": "McDonald's",
+      "x": 680,
+      "y": 560,
+      "lines": ["4", "11", "10"],
+      "label": {
+        "x": 705,
+        "y": 555,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "boone-mall",
+      "name": "Boone Mall",
+      "x": 720,
+      "y": 600,
+      "lines": ["4", "11"],
+      "label": {
+        "x": 745,
+        "y": 595,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 800,
+      "y": 680,
+      "lines": ["4", "31"],
+      "label": {
+        "x": 800,
+        "y": 710,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "medical-center",
+      "name": "Medical Center",
+      "x": 900,
+      "y": 680,
+      "lines": ["4", "31"],
+      "label": {
+        "x": 925,
+        "y": 680,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "greenway-rd",
+      "name": "Greenway Road",
+      "x": 720,
+      "y": 680,
+      "lines": ["11", "31"],
+      "label": {
+        "x": 695,
+        "y": 708,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "meadowview",
+      "name": "Meadowview",
+      "x": 860,
+      "y": 760,
+      "lines": ["11"],
+      "label": {
+        "x": 885,
+        "y": 760,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mountaineer",
+      "name": "Mountaineer Village",
+      "x": 980,
+      "y": 240,
+      "lines": ["8", "32"],
+      "label": {
+        "x": 980,
+        "y": 210,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "delmar",
+      "name": "Old 421 & Delmar",
+      "x": 880,
+      "y": 360,
+      "lines": ["32"],
+      "label": {
+        "x": 880,
+        "y": 392,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "human-services",
+      "name": "Human Services",
+      "x": 340,
+      "y": 300,
+      "lines": ["10", "30"],
+      "label": {
+        "x": 340,
+        "y": 330,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "appalcart",
+      "name": "AppalCART",
+      "x": 160,
+      "y": 120,
+      "lines": ["10", "30"],
+      "label": {
+        "x": 185,
+        "y": 108,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ccc-ti",
+      "name": "CCC&TI",
+      "x": 140,
+      "y": 420,
+      "lines": ["10"],
+      "label": {
+        "x": 165,
+        "y": 420,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "university-highlands",
+      "name": "University Highlands",
+      "x": 240,
+      "y": 520,
+      "lines": ["10"],
+      "label": {
+        "x": 270,
+        "y": 515,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cottages",
+      "name": "Cottages of Boone",
+      "x": 240,
+      "y": 660,
+      "lines": ["29"],
+      "label": {
+        "x": 240,
+        "y": 692,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "10": ["appalcart", "human-services", "mcdonalds", "university-highlands", "ccc-ti"],
+    "30": ["college-st", "human-services", "appalcart"],
+    "29": ["peacock", "skywalk", "mountain-laurel", "cottages"],
+    "4": [
+      "peacock",
+      "skywalk",
+      "mountain-laurel",
+      "mcdonalds",
+      "boone-mall",
+      "walmart",
+      "medical-center"
+    ],
+    "11": [
+      "peacock",
+      "skywalk",
+      "mountain-laurel",
+      "mcdonalds",
+      "boone-mall",
+      "greenway-rd",
+      "meadowview"
+    ],
+    "31": ["college-st", "medical-center", "walmart", "greenway-rd"],
+    "8": ["college-st", "mountaineer"],
+    "32": ["college-st", "delmar", "mountaineer"]
+  },
+  "stationAliases": {
+    "id:37": "college-st",
+    "id:16": "peacock",
+    "id:36": "skywalk",
+    "id:14": "mountain-laurel",
+    "id:29": "mcdonalds",
+    "id:30": "boone-mall",
+    "id:33": "walmart",
+    "id:108": "walmart",
+    "id:8": "medical-center",
+    "id:92": "greenway-rd",
+    "id:89": "meadowview",
+    "id:90": "meadowview",
+    "id:48": "mountaineer",
+    "id:49": "mountaineer",
+    "id:76": "delmar",
+    "id:100": "human-services",
+    "id:13": "appalcart",
+    "id:125": "ccc-ti",
+    "id:83": "university-highlands",
+    "id:61": "cottages"
+  },
+  "badges": [
+    {
+      "line": "31",
+      "num": "R",
+      "x": 830,
+      "y": 500,
+      "color": "#DF4B5C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "10",
+      "num": "POP",
+      "x": 105,
+      "y": 280,
+      "color": "#849C41",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8",
+      "num": "O",
+      "x": 760,
+      "y": 265,
+      "color": "#DF9245",
+      "textColor": "#000000"
+    },
+    {
+      "line": "32",
+      "num": "GR",
+      "x": 940,
+      "y": 395,
+      "color": "#58BF96",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11",
+      "num": "P",
+      "x": 800,
+      "y": 795,
+      "color": "#985BA5",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "29",
+      "num": "T",
+      "x": 420,
+      "y": 695,
+      "color": "#009999",
+      "textColor": "#000000"
+    },
+    {
+      "line": "30",
+      "num": "M",
+      "x": 440,
+      "y": 268,
+      "color": "#9A0027",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "E",
+      "x": 860,
+      "y": 645,
+      "color": "#B9CCE2",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1100,
+      "minY": 70,
+      "maxY": 830
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -81.72,
+    "refLonEast": -81.648,
+    "refXWest": 140,
+    "refXEast": 980,
+    "refLatNorth": 36.228,
+    "refLatSouth": 36.195,
+    "refYNorth": 120,
+    "refYSouth": 760
+  },
+  "stationIndex": [
+    {
+      "id": "13",
+      "schematicId": "appalcart",
+      "name": "AppalCART",
+      "lat": 36.22806930541992,
+      "lon": -81.71939086914062,
+      "lines": ["10", "30"],
+      "platformIds": ["13"],
+      "departureRouteIds": ["10", "13", "16", "27_", "30"]
+    },
+    {
+      "id": "36",
+      "schematicId": "skywalk",
+      "name": "ASU Skywalk",
+      "lat": 36.21227264404297,
+      "lon": -81.67963409423828,
+      "lines": ["11", "29", "4"],
+      "platformIds": ["36"],
+      "departureRouteIds": ["11", "13", "14", "17", "18", "21_", "22_", "29", "4", "5", "9"]
+    },
+    {
+      "id": "30",
+      "schematicId": "boone-mall",
+      "name": "Boone Mall",
+      "lat": 36.203514099121094,
+      "lon": -81.66619110107422,
+      "lines": ["11", "4"],
+      "platformIds": ["30"],
+      "departureRouteIds": ["11", "18", "4", "9"]
+    },
+    {
+      "id": "ccc-ti",
+      "schematicId": "ccc-ti",
+      "name": "CCC&TI",
+      "lat": 36.21567916870117,
+      "lon": -81.71674346923828,
+      "lines": ["10"],
+      "platformIds": ["125", "140"],
+      "departureRouteIds": ["10", "13", "27_"]
+    },
+    {
+      "id": "37",
+      "schematicId": "college-st",
+      "name": "College St Station",
+      "lat": 36.21570587158203,
+      "lon": -81.67964172363281,
+      "lines": ["30", "31", "32", "8"],
+      "platformIds": ["37"],
+      "departureRouteIds": ["17", "21_", "24_", "26_", "30", "31", "32", "35", "37", "5", "8"]
+    },
+    {
+      "id": "61",
+      "schematicId": "cottages",
+      "name": "Cottages of Boone",
+      "lat": 36.20285415649414,
+      "lon": -81.70240020751953,
+      "lines": ["29"],
+      "platformIds": ["61"],
+      "departureRouteIds": ["29"]
+    },
+    {
+      "id": "92",
+      "schematicId": "greenway-rd",
+      "name": "Greenway Road",
+      "lat": 36.19805145263672,
+      "lon": -81.66397857666016,
+      "lines": ["11", "31"],
+      "platformIds": ["92"],
+      "departureRouteIds": ["11", "18", "24_", "31"]
+    },
+    {
+      "id": "100",
+      "schematicId": "human-services",
+      "name": "Human Services",
+      "lat": 36.22087860107422,
+      "lon": -81.69172668457031,
+      "lines": ["10", "30"],
+      "platformIds": ["100"],
+      "departureRouteIds": ["10", "16", "27_", "30"]
+    },
+    {
+      "id": "29",
+      "schematicId": "mcdonalds",
+      "name": "McDonald's",
+      "lat": 36.20663833618164,
+      "lon": -81.67127227783203,
+      "lines": ["10", "11", "4"],
+      "platformIds": ["29"],
+      "departureRouteIds": ["10", "11", "16", "18", "27_", "35", "4", "9"]
+    },
+    {
+      "id": "meadowview",
+      "schematicId": "meadowview",
+      "name": "Meadowview",
+      "lat": 36.19465637207031,
+      "lon": -81.65796661376953,
+      "lines": ["11"],
+      "platformIds": ["89", "90"],
+      "departureRouteIds": ["11", "18"]
+    },
+    {
+      "id": "8",
+      "schematicId": "medical-center",
+      "name": "Medical Center",
+      "lat": 36.198394775390625,
+      "lon": -81.65241241455078,
+      "lines": ["31", "4"],
+      "platformIds": ["8"],
+      "departureRouteIds": ["2", "24_", "31", "4", "9"]
+    },
+    {
+      "id": "14",
+      "schematicId": "mountain-laurel",
+      "name": "Mountain Laurel Hall",
+      "lat": 36.206146240234375,
+      "lon": -81.67009735107422,
+      "lines": ["11", "29", "4"],
+      "platformIds": ["14"],
+      "departureRouteIds": ["11", "13", "18", "29", "4", "9"]
+    },
+    {
+      "id": "mountaineer",
+      "schematicId": "mountaineer",
+      "name": "Mountaineer Village",
+      "lat": 36.22447967529297,
+      "lon": -81.64779663085938,
+      "lines": ["32", "8"],
+      "platformIds": ["48", "49"],
+      "departureRouteIds": ["26_", "32", "35", "37", "8"]
+    },
+    {
+      "id": "76",
+      "schematicId": "delmar",
+      "name": "Old 421 & Delmar",
+      "lat": 36.21927261352539,
+      "lon": -81.65704345703125,
+      "lines": ["32"],
+      "platformIds": ["76"],
+      "departureRouteIds": ["26_", "32", "35"]
+    },
+    {
+      "id": "16",
+      "schematicId": "peacock",
+      "name": "Peacock Circle",
+      "lat": 36.2166633605957,
+      "lon": -81.68279266357422,
+      "lines": ["11", "29", "4"],
+      "platformIds": ["16"],
+      "departureRouteIds": ["11", "18", "22_", "29", "3", "4", "9"]
+    },
+    {
+      "id": "83",
+      "schematicId": "university-highlands",
+      "name": "University Highlands",
+      "lat": 36.20936584472656,
+      "lon": -81.70318603515625,
+      "lines": ["10"],
+      "platformIds": ["83"],
+      "departureRouteIds": ["10", "16", "27_"]
+    },
+    {
+      "id": "walmart",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 36.198158264160156,
+      "lon": -81.65874481201172,
+      "lines": ["31", "4"],
+      "platformIds": ["108", "33"],
+      "departureRouteIds": ["18", "24_", "31", "4"]
+    }
+  ]
+}
