@@ -3555,7 +3555,7 @@
     ]
   },
   {
-    "id": "amtrak-ladot-santa-clarita-transit-chatsworth",
+    "id": "amtrak-ladot-santa-clarita-transit-simi-valley-transit-chatsworth",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -3579,6 +3579,11 @@
           "155",
           "156"
         ]
+      },
+      {
+        "agencyId": "simi-valley-transit",
+        "stationName": "Chatsworth Station",
+        "stationId": "chatsworth-station"
       }
     ]
   },
@@ -4247,6 +4252,42 @@
     ]
   },
   {
+    "id": "amtrak-simi-valley-transit-vctc-intercity-simivalleyamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Simi Valley Amtrak",
+        "feedStopIds": [
+          "SIM"
+        ]
+      },
+      {
+        "agencyId": "simi-valley-transit",
+        "stationName": "Simi Valley Station",
+        "stationId": "simi-valley-station",
+        "feedStopIds": [
+          "3733267",
+          "3737153"
+        ]
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Simi Valley Metrolink",
+        "stationId": "simi-valley"
+      }
+    ],
+    "badgeOffsets": {
+      "simi-valley-transit": {
+        "dx": -53.5,
+        "dy": -28
+      },
+      "vctc-intercity": {
+        "dx": 80.45,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "amtrak-south-bend-transpo-elkhartamtrak",
     "endpoints": [
       {
@@ -4475,23 +4516,6 @@
         "agencyId": "vctc-intercity",
         "stationName": "Camarillo Metrolink",
         "stationId": "camarillo"
-      }
-    ]
-  },
-  {
-    "id": "amtrak-vctc-intercity-simivalleyamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Simi Valley Amtrak",
-        "feedStopIds": [
-          "SIM"
-        ]
-      },
-      {
-        "agencyId": "vctc-intercity",
-        "stationName": "Simi Valley Metrolink",
-        "stationId": "simi-valley"
       }
     ]
   },

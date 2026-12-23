@@ -3644,6 +3644,21 @@
       },
       "tripBuckets": 1
     },
+    "simi-valley-transit": {
+      "sourceHash": "b8d6174317450df887209f178b3744cd3ef44708c1e77b2788283077400da8a3",
+      "generation": "d977ab92aea87c85d93a5a0a6ad5516933801f3d210b8468509a32fa9abc2890",
+      "scope": {
+        "hash": "5c23fdb709ea6e110931a5b98b951bd1e228d2f02c97b5eca7bc9a2ccc6e1ab7",
+        "bytes": 2710
+      },
+      "trips": {
+        "0": {
+          "hash": "4342739f7bc79cc91ae49b604ce3fe4398586d6fc8965c3202a0657b97e6a9bb",
+          "bytes": 1394
+        }
+      },
+      "tripBuckets": 1
+    },
     "sioux-area-metro": {
       "sourceHash": "1a50f90b743dfa0854bf9fbdadc36754c18082e6c3403b64c2eed11758ff203e",
       "generation": "7d5047283dce194024e3d6f37262bd63ae0ac11871d176fc7054e2102fdc0a62",
