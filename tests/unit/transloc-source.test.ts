@@ -62,6 +62,15 @@ describe("TransLoc realtime", () => {
   it("rejects malformed documents rather than reporting no service", async () => {
     await expect(Effect.runPromise(source({}, {}).fetchRealtime(topology))).rejects.toThrow();
   });
+  it("keeps the readable departures beside a bad row, and fails when none can be read", async () => {
+    const badTime = { ...board[0], Times: [{ EstimateTime: "soon", VehicleId: 6 }] };
+    expect(
+      await Effect.runPromise(source([{}, badTime, ...board]).fetchRealtime(topology)),
+    ).toMatchObject({ partial: true, arrivals: [{ stopId: "TL-12", vehicleId: "4" }] });
+    await expect(
+      Effect.runPromise(source([{}, badTime], {}).fetchRealtime(topology)),
+    ).rejects.toThrow();
+  });
   it("marks a failed departure feed partial while keeping vehicles", async () => {
     expect(await Effect.runPromise(source({}).fetchRealtime(topology))).toMatchObject({
       partial: true,
