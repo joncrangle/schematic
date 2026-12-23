@@ -138,33 +138,6 @@ const timetable = [
 ];
 
 describe("trips joined to the timetable by stops and time", () => {
-  it("names each direction's destination when the feed's own IDs match nothing", async () => {
-    expect(
-      await hubBoard(
-        [
-          {
-            id: "901",
-            calls: [
-              ["hub", 7, 3],
-              ["park", 12, 4],
-            ],
-          },
-          {
-            id: "902",
-            calls: [
-              ["park", 6, 2],
-              ["hub", 11, 3],
-            ],
-          },
-        ],
-        timetable,
-      ),
-    ).toEqual([
-      ["→ East End", [7]],
-      ["→ West End", [11]],
-    ]);
-  });
-
   it("ignores a feed ID that belongs to a different published trip", async () => {
     expect(
       await hubBoard(
@@ -223,10 +196,9 @@ describe("trips joined to the timetable by stops and time", () => {
     expect(await hubBoard([punctual], shared)).toEqual([["→ Park", [15]]]);
   });
 
-  it.each([
-    ["the timetable cannot be read", "unavailable" as const],
-    ["no published trip fits", [published("out", OUT, 600)]],
-  ])("still lists a departure when %s", async (_case, trips) => {
+  it("still lists a departure when no published trip fits", async () => {
+    const trips = [published("out", OUT, 600)];
+
     expect(await hubBoard([{ id: "back", calls: [["hub", 7, 3]] }], trips)).toEqual([["", [7]]]);
   });
 

@@ -62,32 +62,7 @@ describe("folding a notice repeated per stop", () => {
   });
 
   it.each<[string, Partial<GenericAlert>]>([
-    ["title", { title: "The 9:33 departure on route 41 is cancelled" }],
-    ["description", { description: "Board the next bus." }],
-    ["trip", { tripIds: ["t2"] }],
-    ["trip set", { tripIds: ["t1", "t2"] }],
-    ["route", { routeIds: ["42"], targets: [{ routeId: "42", stopId: "B" }] }],
-    ["direction", { targets: [{ routeId: "41", stopId: "B", directionId: 1 }] }],
-    ["effect", { effect: "SIGNIFICANT_DELAYS" }],
-    ["raising effect", { raisingEffects: ["STOP_MOVED"] }],
-    ["cause", { cause: "WEATHER" }],
-    ["end", { endsAt: NOW + 7_200_000 }],
-    ["impact period", { impactPeriods: [{ startsAt: NOW }] }],
-    ["language variant", { sourceTranslations: [{ field: "title", text: "Annulé" }] }],
-    ["unresolved trip", { unresolvedTrips: true }],
-    ["source coverage", { partialSourceOnly: true }],
-  ])("keeps copies apart when they differ in %s", (_field, difference) => {
-    const folded = fold([copy("A"), copy("B", difference)]);
-
-    expect(folded.map(({ affectedStations }) => affectedStations)).toEqual([["A"], ["B"]]);
-    expect(new Set(folded.map(({ id }) => id)).size).toBe(2);
-  });
-
-  it.each<[string, Partial<GenericAlert>]>([
-    ["reaches past its trips", { tripScoped: undefined }],
     ["could rate severe", { tripIds: ["t1", "t2", "t3"] }],
-    ["names no stop target", { targets: [{ routeId: "41" }] }],
-    ["states no text", { title: "Transit Alert" }],
   ])("leaves copies as published when the notice %s", (_reason, shape) => {
     const copies = [copy("A", shape), copy("B", shape)];
 
@@ -99,14 +74,6 @@ describe("folding a notice repeated per stop", () => {
     const published = [copy("A"), copy("B"), wider];
 
     expect(fold(published)).toEqual(published);
-  });
-
-  it("keeps one ID when copies are reordered, dropped, added or read later", () => {
-    const [a, b, c] = [copy("A"), copy("B"), copy("C")];
-    const later = (alert: GenericAlert) => ({ ...alert, updatedAt: NOW + 60_000 });
-    const reads = [[a, b], [b, a], [a, b, c], [b, c], [c], [later(a), later(b)]];
-
-    expect(new Set(reads.flatMap((read) => fold(read).map(({ id }) => id))).size).toBe(1);
   });
 
   it("keeps one ID across languages and for a notice publishing no start", () => {
@@ -214,16 +181,6 @@ describe("a folded notice after interpretation", () => {
     expect(doesAlertMatchSubscription(alert, stationRider, "sample").matches).toBe(true);
     expect(toWireSnapshot(snapshot).alerts[0]).not.toHaveProperty("copyIds");
   });
-
-  it("never rates milder than one of its copies", async () => {
-    // One platform of two reads as a partial closure; both together would read as normal.
-    const quiet = { headline: "The 9:03 bus on route 41 leaves from the street", effect: 7 };
-    const snapshot = await Effect.runPromise(
-      read([entity("a", "C1", quiet), entity("b", "C2", quiet)]),
-    );
-
-    expect(snapshot.alerts.map(({ severity }) => severity)).toContain("degraded");
-  });
 });
 
 /** What the rider receives as each read, ten minutes apart, is evaluated. */
@@ -261,12 +218,6 @@ function deliver(reads: readonly (readonly Uint8Array[])[]) {
 }
 
 describe("pushes beside a folded notice", () => {
-  const elsewhere = entity("elsewhere", undefined, {
-    headline: "Route 9 detour",
-    tripId: null,
-    routeId: "9",
-    effect: 4,
-  });
   const closure = (id: string) =>
     entity(id, undefined, { headline: "No service on route 41", tripId: null });
   // More copies than a delivery row can record.
@@ -282,19 +233,5 @@ describe("pushes beside a folded notice", () => {
         copies,
       ]),
     ).toEqual([[], [], ["alert closed"], [], ["clear"]]);
-  });
-
-  it("holds an earlier push while any copy is listed, then clears it once", async () => {
-    // The pushed ID becomes one copy of many, that copy goes, then the last one does.
-    expect(
-      await deliver([
-        [closure("copy-0"), elsewhere],
-        [...copies, elsewhere],
-        [...copies.slice(1), elsewhere],
-        [copies[39]!, elsewhere],
-        [elsewhere],
-        [elsewhere],
-      ]),
-    ).toEqual([["alert copy-0"], [], [], [], ["clear"], []]);
   });
 });

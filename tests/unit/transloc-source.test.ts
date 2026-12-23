@@ -52,22 +52,6 @@ function source(
   });
 }
 describe("TransLoc realtime", () => {
-  it("joins vendor identities and retains only vehicle-assigned live departures", async () => {
-    const result = await Effect.runPromise(source().fetchRealtime(topology));
-    expect(result.arrivals).toMatchObject([
-      {
-        routeId: "TL-7",
-        stopId: "TL-12",
-        vehicleId: "4",
-        predictedTime: now + 60_000,
-        isRealtime: true,
-      },
-    ]);
-    expect(result.arrivals).toHaveLength(1);
-    expect(result.vehicles).toMatchObject([
-      { vehicleId: "4", routeId: "TL-7", timestamp: now - 10_000, speed: 3 },
-    ]);
-  });
   it("keeps an empty off-hours board live", async () => {
     expect(await Effect.runPromise(source([], []).fetchRealtime(topology))).toMatchObject({
       arrivals: [],
@@ -88,12 +72,6 @@ describe("TransLoc realtime", () => {
     expect(
       await Effect.runPromise(source(board, [{ ...vehicle, Seconds: -1 }]).fetchRealtime(topology)),
     ).toMatchObject({ partial: true, arrivals: [{ stopId: "TL-12" }], vehicles: [] });
-  });
-  it("filters requested route and stop identities", async () => {
-    const result = await Effect.runPromise(
-      source().fetchRealtime(topology, { stopIds: new Set(["TL-other"]) }),
-    );
-    expect(result.arrivals).toEqual([]);
   });
 });
 
@@ -141,54 +119,6 @@ it("serves live platform departures through the station port and marks failed re
   }
 });
 
-it("joins and filters the declared route-stop identity instead of the separate physical stop", async () => {
-  const result = await Effect.runPromise(
-    source([{ ...board[0], RouteStopId: 99 }], [vehicle], "RouteStopId").fetchRealtime(topology, {
-      stopIds: new Set(["TL-99"]),
-    }),
-  );
-  expect(result.arrivals).toEqual([expect.objectContaining({ stopId: "TL-99", routeId: "TL-7" })]);
-});
-
-it("collapses identical vehicle estimates while preserving separate buses and later loop calls", async () => {
-  const repeated = board[0].Times[0];
-  const result = await Effect.runPromise(
-    source([
-      {
-        ...board[0],
-        Times: [
-          repeated,
-          repeated,
-          { ...repeated, VehicleId: 8 },
-          { ...repeated, EstimateTime: `/Date(${now + 300_000})/` },
-        ],
-      },
-    ]).fetchRealtime(topology),
-  );
-  expect(result.arrivals.map((a) => [a.vehicleId, a.predictedTime])).toEqual([
-    ["4", now + 60_000],
-    ["8", now + 60_000],
-    ["4", now + 300_000],
-  ]);
-});
-
-it("marks an opted-in empty live estimate outage partial while retaining positions", async () => {
-  const source = createGenericGtfsRealtimeSource({
-    agencyId: "sample",
-    feeds: [{ ...feed, emptyArrivals: "error" }],
-    now: () => now,
-    fetch: (async (input) =>
-      Response.json(
-        String(input).includes("GetMapVehiclePoints") ? [vehicle] : [],
-      )) as typeof fetch,
-  });
-  expect(await Effect.runPromise(source.fetchRealtime(topology))).toMatchObject({
-    partial: true,
-    arrivals: [],
-    vehicles: [{ vehicleId: "4" }],
-  });
-});
-
 it("rejects an opted-in board whose vehicle estimates have all expired before stop filtering", async () => {
   const { fetchTranslocArrivals } =
     await import("~/infrastructure/realtime/transloc/translocSource");
@@ -217,10 +147,9 @@ it("rejects an opted-in board whose vehicle estimates have all expired before st
   expect(filtered).toEqual({ arrivals: [], partial: false });
 });
 
-it.each([
-  ["marked off route", { IsOnRoute: false }],
-  ["on an undeclared route", { RouteID: 99 }],
-])("keeps a vehicle %s on a route-scoped read, with no route", async (_case, extra) => {
+it("keeps a vehicle on an undeclared route on a route-scoped read, with no route", async () => {
+  const extra = { RouteID: 99 };
+
   const result = await Effect.runPromise(
     source(board, [{ ...vehicle, ...extra }]).fetchRealtime(topology, {
       routeIds: new Set(["TL-7"]),

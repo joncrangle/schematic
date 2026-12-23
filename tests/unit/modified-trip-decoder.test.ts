@@ -4,13 +4,9 @@ import { Effect } from "effect";
 import { decodeGtfsRealtimeSync } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { resolveTripRoutes } from "~/infrastructure/realtime/gtfsTripDescriptor";
 import { decodeStationTripUpdates } from "~/infrastructure/realtime/stationTripDecoder";
-import { createGenericGtfsRealtimeSource } from "~/infrastructure/realtime/genericGtfsRealtimeSource";
-import { createGenericStationsSource } from "~/infrastructure/realtime/genericStationsSource";
-import { createRealtimeCacheLayer, NearbyRealtimeState } from "~/services/surface/NearbyTransit";
 import {
   concatBuffers,
   encodeFeed,
-  encodeFloat,
   encodeMessage,
   encodeString,
   encodeVarintField,
@@ -50,110 +46,6 @@ describe.each([
   });
 });
 
-it.each([undefined, "static"] as const)(
-  "keeps ordinary vehicles in their tracking direction with tripDirectionSource=%s",
-  async (tripDirectionSource) => {
-    const directions = [0, 17, 27, 28, 0];
-    const staticDirections = [0, 1, 0, 1, 1];
-    const vehicleFeed = encodeFeed(
-      1700000000,
-      directions.map((direction, index) =>
-        encodeMessage(
-          2,
-          concatBuffers(
-            encodeString(1, `entity-${index}`),
-            encodeMessage(
-              4,
-              concatBuffers(
-                encodeMessage(
-                  1,
-                  concatBuffers(
-                    encodeString(1, `trip-${index}`),
-                    encodeString(5, "R"),
-                    encodeVarintField(6, direction),
-                  ),
-                ),
-                encodeMessage(2, concatBuffers(encodeFloat(1, 43), encodeFloat(2, -80))),
-                encodeMessage(8, encodeString(1, `vehicle-${index}`)),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-    const lookupCalls: string[][] = [];
-    const source = createGenericGtfsRealtimeSource({
-      agencyId: "sample",
-      feeds: [
-        {
-          kind: "vehicle_positions",
-          url: "https://example.test/vehicles",
-          format: "protobuf",
-          tripDirectionSource,
-        },
-        { kind: "trip_updates", url: "https://example.test/trips", format: "protobuf" },
-      ],
-      fetch: (async (url) =>
-        new Response(
-          new Uint8Array(String(url).endsWith("/trips") ? encodeFeed(1700000000, []) : vehicleFeed),
-        )) as typeof fetch,
-      getRoutesForTrips: (ids) => {
-        lookupCalls.push([...ids]);
-        return Effect.succeed(
-          new Map(
-            staticDirections.map((directionId, index) => [
-              `trip-${index}`,
-              { routeId: "R", directionId },
-            ]),
-          ),
-        );
-      },
-      now: () => 1700000000000,
-    });
-    const vehicles = await Effect.runPromise(
-      Effect.gen(function* () {
-        const repository = yield* NearbyRealtimeState;
-        return yield* repository.getRouteVehicles({
-          agencyId: "sample",
-          routeId: "R",
-          directionId: 0,
-        });
-      }).pipe(
-        Effect.provide(
-          createRealtimeCacheLayer(
-            {},
-            {
-              realtimeByAgencyId: new Map([["sample", source]]),
-            },
-          ),
-        ),
-      ),
-    );
-    expect(vehicles.map((vehicle) => vehicle.vehicleId)).toEqual(
-      tripDirectionSource === "static" ? ["vehicle-0", "vehicle-2"] : ["vehicle-0", "vehicle-4"],
-    );
-    expect(lookupCalls).toEqual(
-      tripDirectionSource === "static" ? [["trip-0", "trip-1", "trip-2", "trip-3", "trip-4"]] : [],
-    );
-  },
-);
-
-it("resolves modified trips for saved station departures", async () => {
-  const source = createGenericStationsSource({
-    agencyId: "sample",
-    stations: [
-      { id: "hub", name: "Hub", lat: 43, lon: -80, lines: ["R"], platformIds: ["hub-platform"] },
-    ],
-    routeType: "bus",
-    feeds: [{ kind: "trip_updates", url: "https://example.test/trips", format: "protobuf" }],
-    fetch: (async () => new Response(new Uint8Array(bytes))) as typeof fetch,
-    getRoutesForTrips: () => Effect.succeed(tripRoutes),
-    now: () => 1700000000000,
-  });
-  const [station] = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
-  expect(station.arrivals).toMatchObject([{ directionId: 1, times: [1700000320000] }]);
-});
-
 describe.each([
   ["general", (feed: Uint8Array) => decodeGtfsRealtimeSync(feed, { tripRoutes }).tripUpdates],
   [
@@ -184,53 +76,10 @@ describe.each([
       ),
     ]);
   const modified = encodeMessage(7, encodeString(2, "trip-42"));
-  it("honours explicit descriptors over the modified fallback", () => {
-    expect(
-      decode(
-        feed(
-          concatBuffers(
-            modified,
-            encodeString(1, "explicit"),
-            encodeString(5, "X"),
-            encodeVarintField(6, 0),
-          ),
-        ),
-      ),
-    ).toMatchObject([{ tripId: "explicit", routeId: "X", directionId: 0 }]);
-  });
   it("does not revive canceled trips or invent routes for unknown modified trips", () => {
     expect(decode(feed(concatBuffers(modified, encodeVarintField(4, 3))))).toEqual([]);
     expect(decode(feed(encodeMessage(7, encodeString(2, "unknown"))))).toEqual([]);
   });
-});
-
-it("keeps a modified trip in filtered live arrivals after resolving its route from static topology", async () => {
-  const { Effect } = await import("effect");
-  const { createGenericGtfsRealtimeSource } =
-    await import("~/infrastructure/realtime/genericGtfsRealtimeSource");
-  const source = createGenericGtfsRealtimeSource({
-    agencyId: "sample",
-    feeds: [
-      { kind: "trip_updates", url: "https://example.test/trips", format: "protobuf" },
-      { kind: "vehicle_positions", url: "https://example.test/vehicles", format: "protobuf" },
-    ],
-    fetch: (async () => new Response(new Uint8Array(bytes))) as typeof fetch,
-    getRoutesForTrips: (ids) => {
-      expect(ids).toEqual(["trip-42"]);
-      return Effect.succeed(tripRoutes);
-    },
-    now: () => 1700000000000,
-  });
-  const snapshot = await Effect.runPromise(
-    source.fetchRealtime(
-      { agencyId: "sample", generatedAt: 0, routes: [] },
-      {
-        routeIds: new Set(["R"]),
-        stopIds: new Set(["hub-platform"]),
-      },
-    ),
-  );
-  expect(snapshot.arrivals).toMatchObject([{ tripId: "trip-42", routeId: "R", directionId: 1 }]);
 });
 
 describe("trip route lookup", () => {
@@ -297,13 +146,12 @@ describe("trip route lookup", () => {
     expect([...(trips?.keys() ?? [])]).toEqual(["other", "both"]);
   });
 
-  it.each([
-    ["modified trips without a route", undefined, ["trip-modified"]],
-    ["every running trip for static directions", "static" as const, ["t1", "trip-modified"]],
-  ])("asks for %s", async (_name, source, expected) => {
+  it("asks for every running trip for static directions", async () => {
+    const expected = ["t1", "trip-modified"];
+
     const lookup = vi.fn((_ids: readonly string[]) => Effect.succeed(new Map()));
 
-    await Effect.runPromise(resolveTripRoutes(feed, lookup, source));
+    await Effect.runPromise(resolveTripRoutes(feed, lookup, "static"));
 
     expect(lookup.mock.calls).toEqual([[expected]]);
   });

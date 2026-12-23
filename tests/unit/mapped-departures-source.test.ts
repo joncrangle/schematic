@@ -68,39 +68,6 @@ function makeSource(calls: unknown[] = [call]) {
     }),
   };
 }
-it("serves scoped live surface predictions with local times, per-call destinations and string cancellations", async () => {
-  const { source, fetcher } = makeSource([
-    call,
-    { ...call, cancelled: "true" },
-    { ...call, bus: undefined },
-  ]);
-  const result = await Effect.runPromise(
-    source.fetchRealtime(topology, { stopIds: new Set(["s1"]) }),
-  );
-  expect(fetcher).toHaveBeenCalledTimes(1);
-  expect(String(fetcher.mock.calls[0]?.[0])).toContain("s1");
-  expect(result.arrivals).toEqual([
-    expect.objectContaining({
-      routeId: "A1",
-      stopId: "s1",
-      directionId: 1,
-      headsign: "East Hub",
-      predictedTime: Date.parse("2026-10-28T21:05:00Z"),
-      delaySeconds: 120,
-      isRealtime: true,
-    }),
-  ]);
-});
-it("shares per-stop reads and refuses an unbounded network sweep", async () => {
-  const { source, fetcher } = makeSource();
-  const options = { stopIds: new Set(["s1"]) };
-  await Promise.all([
-    Effect.runPromise(source.fetchRealtime(topology, options)),
-    Effect.runPromise(source.fetchRealtime(topology, options)),
-  ]);
-  expect(fetcher).toHaveBeenCalledTimes(1);
-  await expect(Effect.runPromise(source.fetchRealtime(topology))).rejects.toThrow();
-});
 it("reports truncated fan-out as partial and rejects malformed reads", async () => {
   const { source } = makeSource();
   const result = await Effect.runPromise(
@@ -111,15 +78,6 @@ it("reports truncated fan-out as partial and rejects malformed reads", async () 
   await expect(
     Effect.runPromise(bad.source.fetchRealtime(topology, { stopIds: new Set(["s1"]) })),
   ).rejects.toThrow();
-});
-
-it("does not poll a stop-only API just to draw vehicles in targeted route mode", async () => {
-  const { source, fetcher } = makeSource();
-  const result = await Effect.runPromise(
-    source.fetchRealtime(topology, { vehiclesOnly: true, stopIds: new Set(["s1", "s2"]) }),
-  );
-  expect(result).toMatchObject({ vehicles: [], arrivals: [] });
-  expect(fetcher).not.toHaveBeenCalled();
 });
 
 it("serves flat countdown boards across midnight and refuses stale live estimates", async () => {

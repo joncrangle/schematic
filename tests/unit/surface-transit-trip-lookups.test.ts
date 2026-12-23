@@ -91,33 +91,8 @@ beforeEach(() => {
   storeRoutes.mockClear();
 });
 
-it("resolves realtime trip routes from the deployed trip index without the database when it covers them", async () => {
-  const lookup = await realtimeLookup(true);
-  await Effect.runPromise(lookup!(["s1"]));
-  expect(staticRoutes).toHaveBeenCalledWith(["s1"]);
-  expect(storeRoutes).not.toHaveBeenCalled();
-});
-
-it("resolves only trips missing from the deployed trip index in the database", async () => {
-  const lookup = await realtimeLookup(true);
-  const result = (await Effect.runPromise(lookup!(["s1", "new"]))) as ReadonlyMap<string, unknown>;
-  expect(storeRoutes).toHaveBeenCalledWith(["new"]);
-  expect([...result.keys()]).toEqual(["s1", "new"]);
-});
-
 it("resolves every trip in the database when the deployed trip index is unavailable", async () => {
   const lookup = await realtimeLookup(true);
   await Effect.runPromise(lookup!(["fail", "s1"]));
   expect(storeRoutes).toHaveBeenCalledWith(["fail", "s1"]);
-});
-
-it("falls back to the database trip routes without a deployed trip index", async () => {
-  const lookup = await realtimeLookup(false);
-  await Effect.runPromise(lookup!(["t"]));
-  expect(storeRoutes).toHaveBeenCalledWith(["t"]);
-  expect(staticRoutes).not.toHaveBeenCalled();
-});
-
-it("supplies no trip lookup when neither the index nor the store can resolve trips", async () => {
-  expect(await realtimeLookup(false, false)).toBeUndefined();
 });

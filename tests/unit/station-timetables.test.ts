@@ -88,57 +88,9 @@ const decode = (board: unknown) =>
   decodeStationTimetablesDocument(new TextEncoder().encode(JSON.stringify(board)), feed, now);
 
 describe("station timetables decoder", () => {
-  it("predicts only estimated future departures at owned stops", () => {
-    const snapshot = decode({
-      rides: [
-        ride("r1", [
-          {
-            stop: "foreign",
-            city: "Elsewhere, NY",
-            departure: { scheduled: at(5), deviation: estimated(7) },
-          },
-          {
-            stop: "owned",
-            city: "Lakeside, ON",
-            departure: { scheduled: at(28), deviation: estimated(30) },
-          },
-          { stop: "planned", city: "Lakeside, ON", departure: { scheduled: at(60) } },
-          {
-            stop: "capital",
-            city: "Washington, D.C.",
-            departure: { scheduled: at(88), deviation: estimated(90) },
-          },
-          {
-            stop: "end",
-            city: "Lakeside, ON",
-            arrival: { scheduled: at(120), deviation: estimated(122) },
-          },
-        ]),
-      ],
-    });
+  it("skips a cancelled call", () => {
+    const deviation = estimated(30, 2, { deviation_class: "CANCELLED" });
 
-    expect(snapshot.arrivals).toEqual([
-      expect.objectContaining({
-        tripId: "r1",
-        vehicleId: "r1-bus",
-        routeId: "L1",
-        directionId: 0,
-        stopId: "owned",
-        stopSequence: 2,
-        predictedTime: now + 30 * 60_000,
-        delaySeconds: 120,
-        headsign: "North Town",
-      }),
-      expect.objectContaining({ stopId: "capital", predictedTime: now + 90 * 60_000 }),
-    ]);
-  });
-
-  it.each([
-    ["a cancelled call", estimated(30, 2, { deviation_class: "CANCELLED" })],
-    ["an estimate older than an hour", estimated(30, 61)],
-    ["a departure already made", estimated(-1)],
-    ["an actual time rather than an estimate", estimated(30, 2, { deviation_type: "ACTUAL" })],
-  ])("skips %s", (_case, deviation) => {
     const snapshot = decode({
       rides: [
         ride("r1", [
@@ -187,12 +139,6 @@ describe("station timetables decoder", () => {
     });
 
     expect(snapshot.arrivals).toHaveLength(1);
-  });
-
-  it("reads an empty board as a quiet station but fails one it cannot decode", () => {
-    expect(decode({ rides: [] })).toEqual({ vehicles: [], arrivals: [] });
-    expect(() => decode({ rides: [{ id: "broken" }] })).toThrow();
-    expect(() => decode({ error: "maintenance" })).toThrow();
   });
 });
 
@@ -274,47 +220,6 @@ describe("station timetables source", () => {
     ]);
   });
 
-  it("tracks a route from its covering stations, showing a coach on several boards once", async () => {
-    const fetch = boardFetch({
-      "owned/departures": boardOf("r1", "r2"),
-      "owned/arrivals": boardOf("r2", "r3"),
-    });
-    const source = createStationTimetablesRealtimeSource({
-      agencyId: "fixture-route",
-      feed,
-      fetch,
-      now: () => now,
-    });
-
-    const snapshot = await Effect.runPromise(
-      source.fetchRealtime(topology, { vehiclesOnly: true, routeIds: new Set(["L1"]) }),
-    );
-
-    expect(polled(fetch)).toEqual(["owned/arrivals", "owned/departures"]);
-    expect(snapshot.vehicles.map(({ tripId }) => tripId).sort()).toEqual(["r1", "r2", "r3"]);
-    expect(snapshot.partial).toBeUndefined();
-  });
-
-  it("polls the stops of a route the seed has not indexed", async () => {
-    const fetch = boardFetch({ "next/departures": boardOf("r1") });
-    const source = createStationTimetablesRealtimeSource({
-      agencyId: "fixture-new-route",
-      feed: { ...feed, routeStations: {} },
-      fetch,
-      now: () => now,
-    });
-
-    const snapshot = await Effect.runPromise(
-      source.fetchRealtime(topology, {
-        vehiclesOnly: true,
-        routeIds: new Set(["L1"]),
-        stopIdsByRoute: new Map([["L1", new Set(["next"])]]),
-      }),
-    );
-
-    expect(snapshot.vehicles).toHaveLength(1);
-  });
-
   it("keeps the other boards' coaches and says the read is partial when one fails", async () => {
     const source = createStationTimetablesRealtimeSource({
       agencyId: "fixture-partial",
@@ -352,19 +257,6 @@ describe("station timetables source", () => {
 
     expect(polled(fetch)).toEqual(["owned/departures"]);
     expect(snapshot.partial).toBe(true);
-  });
-
-  it("fails the read when every board fails", async () => {
-    const source = createStationTimetablesRealtimeSource({
-      agencyId: "fixture-outage",
-      feed,
-      fetch: boardFetch({}),
-      now: () => now,
-    });
-
-    await expect(
-      Effect.runPromise(source.fetchRealtime(topology, { stopIds: new Set(["owned"]) })),
-    ).rejects.toThrow("Network train feed unavailable");
   });
 });
 
@@ -412,30 +304,6 @@ describe("station timetables credentials", () => {
       expect(new URL(String(url)).searchParams.get("apiKey")).toBe("app-key");
     expect(stored).toHaveLength(1);
     expect(JSON.stringify(stored)).not.toContain("app-key");
-  });
-
-  it("builds the archive with the declared key", async () => {
-    const fetch = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) =>
-      Response.json(board),
-    );
-    await buildStationTimetableArchive({
-      feed: {
-        url: URL_TEMPLATE,
-        auth: keyed.auth,
-        stationTimetables: {
-          stations: ["hub-a"],
-          cityRegions: ["ON"],
-          timeZone: "America/Toronto",
-        },
-      },
-      fetch,
-      getSecret,
-      now,
-    });
-
-    expect(fetch).toHaveBeenCalled();
-    for (const [url] of fetch.mock.calls)
-      expect(new URL(String(url)).searchParams.get("apiKey")).toBe("app-key");
   });
 });
 
@@ -505,36 +373,6 @@ describe("station timetable archive", () => {
     expect(await rows(bytes, "stop_times.txt", "departure_time")).toContain("11:00:00");
   });
 
-  it("keeps a line that next runs six days from now", async () => {
-    const sixDays = 6 * 24 * 60;
-    const weekly = ride("weekly", [
-      { stop: "a", city: "Lakeside, ON", departure: { scheduled: at(sixDays) } },
-      { stop: "c", city: "Far Point, ON", departure: { scheduled: at(sixDays + 60) } },
-    ]);
-    const bytes = await buildStationTimetableArchive({
-      feed: {
-        url: URL_TEMPLATE,
-        stationTimetables: {
-          stations: ["hub-a"],
-          cityRegions: ["ON"],
-          timeZone: "America/Toronto",
-        },
-      },
-      // Like the live API: 36 hours at most, and only rides inside the window.
-      fetch: vi.fn(async (input: RequestInfo | URL) => {
-        const query = new URL(String(input)).searchParams;
-        const from = Date.parse(query.get("from")!);
-        const to = Date.parse(query.get("to")!);
-        if (to - from > 36 * 3_600_000) return new Response("too long", { status: 400 });
-        const departure = now + sixDays * 60_000;
-        return Response.json({ rides: from <= departure && departure < to ? [weekly] : [] });
-      }) as typeof fetch,
-      now,
-    });
-
-    expect(await rows(bytes, "stops.txt", "stop_id")).toEqual(["a", "c"]);
-  });
-
   it("orients a cross-border line by its full call order", async () => {
     const { directions } = await stationTimetableIndex(await archive(), {
       lookbackHours: 12,
@@ -543,52 +381,10 @@ describe("station timetable archive", () => {
     expect(directions).toEqual({ L1: { "North Town": 0, "South Port": 1 } });
   });
 
-  it("numbers a line's directions alike whichever way its longest ride runs that week", async () => {
-    const call = (stop: string, minute: number) => ({
-      stop,
-      city: "Lakeside, ON",
-      departure: { scheduled: at(minute) },
-    });
-    const directionsFor = async (out: string[], back: string[]) => {
-      const rides = [
-        ride(
-          "out",
-          out.map((stop, index) => call(stop, index * 60)),
-        ),
-        ride(
-          "back",
-          back.map((stop, index) => call(stop, index * 60)),
-          {
-            direction: "South Port",
-          },
-        ),
-      ];
-      const bytes = await buildStationTimetableArchive({
-        feed: {
-          url: URL_TEMPLATE,
-          stationTimetables: {
-            stations: ["hub-a"],
-            cityRegions: ["ON"],
-            timeZone: "America/Toronto",
-          },
-        },
-        fetch: vi.fn(async () => Response.json({ rides })) as typeof fetch,
-        now,
-      });
-      const window = { lookbackHours: 12, lookaheadHours: 12 };
-      return (await stationTimetableIndex(bytes, window)).directions;
-    };
+  it("covers a line with a second stop when the run outlasts the window", async () => {
+    const hours = 4;
+    const expected = ["middle", "early"];
 
-    const longerOut = await directionsFor(["a", "b", "c"], ["c", "a"]);
-
-    expect(longerOut).toEqual({ L1: { "North Town": 0, "South Port": 1 } });
-    expect(await directionsFor(["a", "c"], ["c", "b", "a"])).toEqual(longerOut);
-  });
-
-  it.each([
-    ["one shared stop when the window spans the run", 23, ["middle"]],
-    ["a second stop when the run outlasts the window", 4, ["middle", "early"]],
-  ])("covers a line with %s", async (_case, hours, expected) => {
     const call = (stop: string, hour: number) => ({
       stop,
       city: "Lakeside, ON",

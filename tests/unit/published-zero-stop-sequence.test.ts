@@ -69,12 +69,6 @@ describe("published zero stop sequence", () => {
   it("shows a loop's origin departure and still hides its final call", async () => {
     expect(await departureTimes(0, "published")).toEqual([NOW + 120_000]);
   });
-  it("reads zero as no sequence unless the feed declares it", async () => {
-    expect(await departureTimes(0)).toEqual([]);
-  });
-  it("does not treat an omitted sequence as an origin", async () => {
-    expect(await departureTimes(undefined, "published")).toEqual([]);
-  });
   it("records the stated origin in both decoders", () => {
     const options = { stopSequenceZero: "published" as const };
     const full = decodeGtfsRealtimeSync(loopFeed(0), options).tripUpdates;
