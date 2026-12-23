@@ -947,6 +947,8 @@ import goldCoastTransitManifestRaw from "./us/ca/gold-coast-transit/manifest.jso
 import goldCoastTransitSchematicRaw from "./us/ca/gold-coast-transit/schematic.json";
 import stanfordMargueriteManifestRaw from "./us/ca/stanford-marguerite/manifest.json";
 import stanfordMargueriteSchematicRaw from "./us/ca/stanford-marguerite/schematic.json";
+import columbusTransitManifestRaw from "./us/in/columbus-transit/manifest.json";
+import columbusTransitSchematicRaw from "./us/in/columbus-transit/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1453,4 +1455,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(goldCoastTransitManifestRaw, goldCoastTransitSchematicRaw),
   lazyDefinition(stanfordMargueriteManifestRaw, stanfordMargueriteSchematicRaw),
   lazyDefinition(puebloTransitManifestRaw, puebloTransitSchematicRaw),
+  lazyDefinition(columbusTransitManifestRaw, columbusTransitSchematicRaw),
 ];
