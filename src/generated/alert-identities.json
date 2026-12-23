@@ -1572,25 +1572,17 @@
       },
       "tripBuckets": 2
     },
-    "gojo-jonesboro": {
-      "sourceHash": "550a45908ab1a483c2606a94649d57cfd49d6410d49384e11069095440bf2914",
-      "generation": "da2a02f244fd8b36d9504f93f275113fbb06d8f39599987d71f108c184b307a4",
-      "scope": {
-        "hash": "136b0e40289c0264604d1e5610779d4b2a837da2beafe14d634242da1496625e",
-        "bytes": 1789
-      }
-    },
     "gold-coast-transit": {
-      "sourceHash": "8fa04eef907dae91812d28a235e5ca554b2e878c47accc44b908806436b77891",
-      "generation": "77dfe6ac7f993609dacd76e577f46db80ec02279bebc86a9d1e5e8742852dadf",
+      "sourceHash": "87df65acdd79b222100bd34e57ca329c452ea87d253332b4b7bb0b1c192e0492",
+      "generation": "ad24f51b70b634d09094ca89441f8637015bfa121c88dd44d155593858fce2cb",
       "scope": {
         "hash": "a42780e0145f10ad01e9fa97e7ecbb85105d58750973d753beefdedef50cbb18",
         "bytes": 13236
       },
       "trips": {
         "0": {
-          "hash": "21489d2223ab20977c34fa6cf7f1840bb8c68bda65d76c9addf35a3b5f089451",
-          "bytes": 24749
+          "hash": "97af06ae15fc228049252103a4b751bd5ccf3fe653794e7b7bdf8ee0cb929661",
+          "bytes": 12929
         }
       },
       "tripBuckets": 1

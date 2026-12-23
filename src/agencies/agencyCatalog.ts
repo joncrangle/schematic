@@ -981,6 +981,8 @@ import watertownCitibusManifestRaw from "./us/ny/watertown-citibus/manifest.json
 import watertownCitibusSchematicRaw from "./us/ny/watertown-citibus/schematic.json";
 import simiValleyTransitManifestRaw from "./us/ca/simi-valley-transit/manifest.json";
 import simiValleyTransitSchematicRaw from "./us/ca/simi-valley-transit/schematic.json";
+import goldCoastTransitManifestRaw from "./us/ca/gold-coast-transit/manifest.json";
+import goldCoastTransitSchematicRaw from "./us/ca/gold-coast-transit/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1495,4 +1497,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(watertownCitibusManifestRaw, watertownCitibusSchematicRaw),
   lazyDefinition(baywayManifestRaw, baywaySchematicRaw),
   lazyDefinition(simiValleyTransitManifestRaw, simiValleyTransitSchematicRaw),
+  lazyDefinition(goldCoastTransitManifestRaw, goldCoastTransitSchematicRaw),
 ];
