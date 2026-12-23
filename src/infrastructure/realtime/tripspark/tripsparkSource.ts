@@ -176,22 +176,6 @@ const mapping = {
   directionField: "directionName",
   headsignField: "destination",
 };
-/** Sorts a site's free-text direction name into a direction, a loop or the place it names. */
-function readDirection(directionName: unknown, routeName: unknown) {
-  const name = text(directionName);
-  const bound = /^(in|out)\s*bound$/iu.exec(name)?.[1];
-  if (bound) return { directionName: `${bound}bound` };
-  // "Full Route" and "to/from Downtown & Mall" are sites' names for the whole circuit.
-  if (/^(?:(?:regular\s+)?loop|full\s+route|to\s*\/\s*fro?m\b.*)$/iu.test(name))
-    return { directionName: "loop" };
-  // A bilingual site repeats the word, as in "North / Nord".
-  const [compass, ...others] = new Set(name.split("/").map(normalizeCardinalDirection));
-  if (compass && others.length === 0) return { directionName: compass };
-  if (directionLabelFor(name)) return { directionName: name };
-  const isPlace =
-    /\p{L}{2}/u.test(name) && !text(routeName).toLowerCase().startsWith(name.toLowerCase());
-  return { directionName: undefined, ...(isPlace ? { destination: name } : {}) };
-}
 /** Decodes a stop board row by row, so one unreadable departure costs only itself. */
 function readBoard(payload: unknown, stopId: string) {
   const board = record(payload);
@@ -201,14 +185,7 @@ function readBoard(payload: unknown, stopId: string) {
     rows(board.routeStopSchedules).flatMap((route) => {
       const times = (route as { stopTimes?: unknown } | null)?.stopTimes;
       return Array.isArray(times)
-        ? times.map((time: unknown) => {
-            const row = record(route);
-            return {
-              ...row,
-              ...readDirection(row.directionName, row.routeName),
-              stopTimes: [time],
-            };
-          })
+        ? times.map((time: unknown) => ({ ...record(route), stopTimes: [time] }))
         : [route];
     }),
     (row) => {
@@ -217,11 +194,6 @@ function readBoard(payload: unknown, stopId: string) {
     },
   );
   return { arrivals: decode(items), partial };
-}
-interface TripSparkArrivals {
-  readonly arrivals: readonly ArrivalPrediction[];
-  readonly partial: boolean;
-  readonly replaces?: true;
 }
 export async function fetchTripSparkArrivals(
   feed: TripSparkFeed,
@@ -239,11 +211,8 @@ export async function fetchTripSparkArrivals(
     ...(options.stopIds ?? []),
     ...[...(options.stopIdsByRoute?.values() ?? [])].flatMap((ids) => [...ids]),
   ]);
-  // A feed with no stop_code at all numbers the rider site's stops by stop_id. A feed with
-  // some codes doesn't, so there a stop_id could be another stop's code.
-  const isNumberedById = scope.stopsByCode?.size === 0;
   const jobs = [...requested].flatMap((stopId) => {
-    const code = isNumberedById ? stopId : codes.get(stopId);
+    const code = codes.get(stopId);
     return code && scope.stopIds.has(stopId) ? [{ stopId, code }] : [];
   });
   if (!jobs.length) throw new Error("Missing TripSpark public stop code");
@@ -257,174 +226,51 @@ export async function fetchTripSparkArrivals(
     month: "2-digit",
     day: "2-digit",
   }).format(new Date((options.now ?? Date.now)()));
-  const unasked = jobs.length < requested.size || selected.length < jobs.length;
-  /** The departures of one stop's payload that this read asked for. */
-  const read = (payload: unknown, stopId: string) => {
-    const board = readBoard(payload, stopId);
-    const arrivals = board.arrivals
-      .filter((a) => a.isRealtime)
-      .flatMap((a) => {
-        const id = routeId(a.routeId, scope);
-        if (
-          !id ||
-          (options.routeIds?.size && !options.routeIds.has(id)) ||
-          (options.stopIdsByRoute?.has(id) && !options.stopIdsByRoute.get(id)!.has(stopId))
-        )
-          return [];
-        const candidates = routes.filter(
-            (r) => r.routeId === id && r.stops.some((s) => s.id === stopId),
-          ),
-          directions = new Set(candidates.map((r) => r.directionId));
-        return [
-          {
-            ...a,
-            routeId: id,
-            tripId: "tripspark:" + a.tripId,
-            endsWithRoute: true as const,
-            directionId: directions.size === 1 ? [...directions][0] : a.directionId,
-            rawEntityId: "tripspark:" + a.rawEntityId,
-          },
-        ];
-      });
-    return { arrivals, partial: board.partial };
-  };
-  const lastRead = cancellationsFor(options.fetch);
-  // Every read holds back only the stop that timed out; only one with a fallback waits longer.
-  const wait = options.quickAfterMs === undefined ? { timeoutHoldsHost: false } : STOP_BOARD_WAIT;
-  const readStopBoards = async () => {
-    const arrivals: ArrivalPrediction[] = [];
-    let failed = 0,
-      partial = unasked;
-    for (let i = 0; i < selected.length; i += 4) {
-      const results = await Promise.allSettled(
-        selected.slice(i, i + 4).map(async ({ stopId, code }) => {
-          const payload = await requestTripSparkJson(
-            feed,
-            "/Schedule/GetStopEstimates",
-            options,
-            { stopCode: code, date },
-            wait,
-          );
-          const board = read(payload, stopId);
-          lastRead.set(`${feed.url}|${code}`, readCalls(payload));
-          return board;
-        }),
-      );
-      for (const result of results)
-        if (result.status === "fulfilled") {
-          arrivals.push(...result.value.arrivals);
-          partial ||= result.value.partial;
-        } else failed++;
-    }
-    if (selected.length && failed === selected.length)
-      throw new Error("All TripSpark stop boards failed");
-    return { arrivals, partial: partial || failed > 0 };
-  };
-  /**
-   * Every stop in one request, as the site's home page asks. It names no cancelled or
-   * terminating calls, so it is marked partial and the stop boards are preferred.
-   */
-  const readNextTimes = async () => {
-    const directions = new Map<string, { routeNumber: string; directionName: unknown }>();
-    /** Each asked stop, route and direction not yet answered. */
-    const unanswered = new Set<string>();
-    const asked = (await readSiteRoutes(feed, options)).flatMap((route) => {
-      const id = routeId(route.shortName, scope);
-      if (!id || (options.routeIds?.size && !options.routeIds.has(id))) return [];
-      return route.directions.map((direction) => {
-        directions.set(route.key + direction.key, {
-          routeNumber: route.shortName,
-          directionName: direction.name,
+  const arrivals: ArrivalPrediction[] = [];
+  let failed = 0,
+    unread = jobs.length < requested.size;
+  for (let i = 0; i < selected.length; i += 4) {
+    const results = await Promise.allSettled(
+      selected.slice(i, i + 4).map(async ({ stopId, code }) => {
+        const payload = await requestTripSparkJson(feed, "/Schedule/GetStopEstimates", options, {
+          stopCode: code,
+          date,
         });
-        for (const { code } of selected) unanswered.add(`${route.key}|${direction.key}|${code}`);
-        return {
-          routeKey: route.key,
-          nearbyStops: selected.map(({ code }) => ({
-            stopCode: code,
-            directionKey: direction.key,
-          })),
-        };
-      });
-    });
-    if (!asked.length) throw new Error("No TripSpark route for this station");
-    const wanted = unanswered.size;
-    const answered = rows(
-      await requestTripSparkJson(feed, "/Home/GetNextStopTimes", options, { routes: asked }),
-    ).flatMap((value) => {
-      const route = record(value);
-      return rows(route.nearbyStops).map((entry) => {
-        const stop = record(entry),
-          direction = directions.get(text(route.routeKey) + text(stop.directionKey));
-        if (!direction) throw new Error("Unasked TripSpark next times");
-        const code = text(stop.stopCode);
-        unanswered.delete(`${text(route.routeKey)}|${text(stop.directionKey)}|${code}`);
-        const calls = rows(stop.nextStopTimes).map(record),
-          times = calls.map((call) => Date.parse(text(call.estimatedDepartTimeUtc)));
-        const kept = withoutCancelled(
-          times,
-          lastRead
-            .get(`${feed.url}|${code}`)
-            ?.get(callGroup(direction.routeNumber, direction.directionName)),
-        );
-        const stopTimes = calls.flatMap((call, index) =>
-          kept.has(index)
-            ? [{ ...call, tripPointId: `next:${text(stop.directionKey)}:${times[index]}` }]
-            : [],
-        );
-        return { code, board: { ...direction, stopTimes } };
-      });
-    });
-    if (unanswered.size === wanted) throw new Error("No asked stop in TripSpark next times");
-    const boards = selected.map(({ stopId, code }) =>
-      read(
-        {
-          routeStopSchedules: answered
-            .filter((entry) => entry.code === code)
-            .map((entry) => entry.board),
-        },
-        stopId,
-      ),
-    );
-    const arrivals = boards.flatMap((board) => board.arrivals);
-    // Without the timetable nothing proves a call ends here, so every call stays.
-    const terminals =
-      arrivals.length && options.getRouteTerminals
-        ? await Effect.runPromise(
-            options.getRouteTerminals([...new Set(arrivals.map((a) => a.routeId))]),
-          ).catch(() => undefined)
-        : undefined;
-    return {
-      arrivals: arrivals.filter((arrival) => {
-        const end = terminals?.get(arrival.routeId);
-        return !(
-          end !== undefined &&
-          end.stopId === arrival.stopId &&
-          end.callsAtEnd === 1 &&
-          !end.isCircuit &&
-          (!end.patternEnds || end.patternEnds[0] !== end.patternEnds[1])
-        );
+        const board = readBoard(payload, stopId);
+        unread ||= board.partial;
+        return board.arrivals
+          .filter((a) => a.isRealtime)
+          .flatMap((a) => {
+            const id = routeId(a.routeId, scope);
+            if (
+              !id ||
+              (options.routeIds?.size && !options.routeIds.has(id)) ||
+              (options.stopIdsByRoute?.has(id) && !options.stopIdsByRoute.get(id)!.has(stopId))
+            )
+              return [];
+            const candidates = routes.filter(
+                (r) => r.routeId === id && r.stops.some((s) => s.id === stopId),
+              ),
+              directions = new Set(candidates.map((r) => r.directionId));
+            return [
+              {
+                ...a,
+                routeId: id,
+                tripId: "tripspark:" + a.tripId,
+                directionId: directions.size === 1 ? [...directions][0] : a.directionId,
+                rawEntityId: "tripspark:" + a.rawEntityId,
+              },
+            ];
+          });
       }),
-      partial: true,
-      // Only a whole board stands alone; one with gaps is added to the earlier read's.
-      ...(unanswered.size ? {} : { replaces: true as const }),
-    };
-  };
-  const boards: Promise<TripSparkArrivals> = readStopBoards();
-  if (options.quickAfterMs === undefined || !selected.length) return boards;
-  const inTime = await within(
-    // A failed board read is left to the race below, which may still find the next times.
-    boards.catch(() => undefined),
-    options.quickAfterMs,
-  );
-  if (inTime && inTime !== LATE) return inTime;
-  // The boards finish after the answer, so the next read has them.
-  (await resolveKeepAlive())?.(boards.catch(() => undefined));
-  const first = await within(
-    Promise.any([boards, readNextTimes()]),
-    RIDER_DEADLINE_MS - options.quickAfterMs,
-  );
-  if (first === LATE) throw new Error("TripSpark stop boards are slow");
-  return first;
+    );
+    for (const result of results)
+      if (result.status === "fulfilled") arrivals.push(...result.value);
+      else failed++;
+  }
+  if (selected.length && failed === selected.length)
+    throw new Error("All TripSpark stop boards failed");
+  return { arrivals, partial: unread || failed > 0 || selected.length < jobs.length };
 }
 async function vehicles(
   feed: TripSparkFeed,
