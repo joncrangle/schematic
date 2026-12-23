@@ -3303,6 +3303,14 @@
       },
       "tripBuckets": 1
     },
+    "shenango-valley-shuttle": {
+      "sourceHash": "1ce2534759e00b2ab84f90a0685d9675123ecf4dc43e91d926e7723d1d829a20",
+      "generation": "1d457f1e5c4efd1fd9b52cf0f92d3fa6fa042ff5cc2f50664a7f2d694f5bca08",
+      "scope": {
+        "hash": "874b02fa060de410edd1abfc471f807e04b18b706ec94e59ccc10a7ac490e641",
+        "bytes": 2270
+      }
+    },
     "sherbrooke": {
       "sourceHash": "d1194285aca61d75418b85825907160ca884f5bb0a70a957f65316489e3771e1",
       "generation": "92eed813057654e6911d157b3cb529a4572f4a475bd0a33cb8af174b215bde1a",
