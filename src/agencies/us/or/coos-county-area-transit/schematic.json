@@ -1,0 +1,662 @@
+{
+  "viewBoxWidth": 1000,
+  "viewBoxHeight": 1000,
+  "lines": [
+    {
+      "id": "Blue",
+      "name": "Blue Line (Charleston)",
+      "color": "#3182BD",
+      "points": [
+        {
+          "x": 520,
+          "y": 520
+        },
+        {
+          "x": 320,
+          "y": 520
+        },
+        {
+          "x": 220,
+          "y": 620
+        },
+        {
+          "x": 220,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "Red",
+      "name": "Red Line (Coos Bay)",
+      "color": "#D62728",
+      "points": [
+        {
+          "x": 520,
+          "y": 520
+        },
+        {
+          "x": 520,
+          "y": 600
+        },
+        {
+          "x": 660,
+          "y": 600
+        },
+        {
+          "x": 660,
+          "y": 700
+        },
+        {
+          "x": 760,
+          "y": 600
+        },
+        {
+          "x": 760,
+          "y": 520
+        },
+        {
+          "x": 520,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "Green",
+      "name": "Green Line (North Bend)",
+      "color": "#2CA02C",
+      "points": [
+        {
+          "x": 520,
+          "y": 520
+        },
+        {
+          "x": 620,
+          "y": 420
+        },
+        {
+          "x": 520,
+          "y": 320
+        },
+        {
+          "x": 440,
+          "y": 320
+        },
+        {
+          "x": 440,
+          "y": 440
+        },
+        {
+          "x": 520,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "Myrtle Point",
+      "name": "Coos Bay-Myrtle Point Connector",
+      "color": "#FD8D3C",
+      "points": [
+        {
+          "x": 520,
+          "y": 520
+        },
+        {
+          "x": 620,
+          "y": 420
+        },
+        {
+          "x": 660,
+          "y": 460
+        },
+        {
+          "x": 660,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "Florence",
+      "name": "Coos Bay-Florence Connector",
+      "color": "#9467BD",
+      "points": [
+        {
+          "x": 660,
+          "y": 600
+        },
+        {
+          "x": 660,
+          "y": 460
+        },
+        {
+          "x": 620,
+          "y": 420
+        },
+        {
+          "x": 620,
+          "y": 70
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 520,
+      "y": 520,
+      "lines": ["Blue", "Red", "Green", "Myrtle Point"],
+      "label": {
+        "x": 502,
+        "y": 548,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "va-clinic",
+      "name": "VA Clinic",
+      "x": 620,
+      "y": 420,
+      "lines": ["Green", "Myrtle Point", "Florence"],
+      "label": {
+        "x": 645,
+        "y": 425,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "library",
+      "name": "Coos Bay Library",
+      "x": 660,
+      "y": 600,
+      "lines": ["Red", "Myrtle Point", "Florence"],
+      "label": {
+        "x": 642,
+        "y": 580,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fred-meyer",
+      "name": "Fred Meyer",
+      "x": 660,
+      "y": 700,
+      "lines": ["Red", "Myrtle Point"],
+      "label": {
+        "x": 635,
+        "y": 705,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "coquille",
+      "name": "Coquille",
+      "x": 660,
+      "y": 820,
+      "lines": ["Myrtle Point"],
+      "label": {
+        "x": 685,
+        "y": 825,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "myrtle-point",
+      "name": "Myrtle Point",
+      "x": 660,
+      "y": 920,
+      "lines": ["Myrtle Point"],
+      "label": {
+        "x": 685,
+        "y": 925,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cascade",
+      "name": "Cascade",
+      "x": 520,
+      "y": 600,
+      "lines": ["Red"],
+      "label": {
+        "x": 495,
+        "y": 605,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "boardwalk",
+      "name": "Coos Bay Boardwalk",
+      "x": 760,
+      "y": 600,
+      "lines": ["Red"],
+      "label": {
+        "x": 785,
+        "y": 605,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hospital",
+      "name": "Bay Area Hospital",
+      "x": 720,
+      "y": 520,
+      "lines": ["Red"],
+      "label": {
+        "x": 720,
+        "y": 492,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "devereaux",
+      "name": "Devereaux Center",
+      "x": 420,
+      "y": 520,
+      "lines": ["Blue"],
+      "label": {
+        "x": 420,
+        "y": 492,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "empire",
+      "name": "Empire",
+      "x": 320,
+      "y": 520,
+      "lines": ["Blue"],
+      "label": {
+        "x": 320,
+        "y": 492,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "charleston",
+      "name": "Charleston Fire Station",
+      "x": 220,
+      "y": 620,
+      "lines": ["Blue"],
+      "label": {
+        "x": 195,
+        "y": 625,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "davey-jones",
+      "name": "Davey Jones Locker",
+      "x": 220,
+      "y": 720,
+      "lines": ["Blue"],
+      "label": {
+        "x": 195,
+        "y": 725,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "airport-heights",
+      "name": "Airport Heights",
+      "x": 520,
+      "y": 320,
+      "lines": ["Green"],
+      "label": {
+        "x": 520,
+        "y": 292,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "north-bend",
+      "name": "North Bend Boardwalk",
+      "x": 440,
+      "y": 420,
+      "lines": ["Green"],
+      "label": {
+        "x": 415,
+        "y": 425,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hauser",
+      "name": "Hauser",
+      "x": 620,
+      "y": 340,
+      "lines": ["Florence"],
+      "label": {
+        "x": 645,
+        "y": 345,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lakeside",
+      "name": "Lakeside McKay's",
+      "x": 620,
+      "y": 260,
+      "lines": ["Florence"],
+      "label": {
+        "x": 645,
+        "y": 265,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "reedsport",
+      "name": "Reedsport",
+      "x": 620,
+      "y": 170,
+      "lines": ["Florence"],
+      "label": {
+        "x": 645,
+        "y": 175,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "florence",
+      "name": "Florence Grocery Outlet",
+      "x": 620,
+      "y": 70,
+      "lines": ["Florence"],
+      "label": {
+        "x": 645,
+        "y": 75,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "Blue": ["walmart", "devereaux", "empire", "charleston", "davey-jones"],
+    "Red": ["walmart", "cascade", "library", "fred-meyer", "boardwalk", "hospital"],
+    "Green": ["walmart", "va-clinic", "airport-heights", "north-bend"],
+    "Myrtle Point": ["walmart", "va-clinic", "library", "fred-meyer", "coquille", "myrtle-point"],
+    "Florence": ["library", "va-clinic", "hauser", "lakeside", "reedsport", "florence"]
+  },
+  "badges": [
+    {
+      "line": "Blue",
+      "num": "B",
+      "x": 270,
+      "y": 540,
+      "color": "#3182BD",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Red",
+      "num": "R",
+      "x": 600,
+      "y": 632,
+      "color": "#D62728",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Green",
+      "num": "G",
+      "x": 412,
+      "y": 350,
+      "color": "#2CA02C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Myrtle Point",
+      "num": "MP",
+      "x": 628,
+      "y": 760,
+      "color": "#FD8D3C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Florence",
+      "num": "F",
+      "x": 588,
+      "y": 210,
+      "color": "#9467BD",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 940,
+      "minY": 20,
+      "maxY": 980
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -124.325,
+    "refLonEast": -124.099,
+    "refXWest": 220,
+    "refXEast": 620,
+    "refLatNorth": 43.985,
+    "refLatSouth": 43.064,
+    "refYNorth": 70,
+    "refYSouth": 920
+  },
+  "stationIndex": [
+    {
+      "id": "177702",
+      "schematicId": "airport-heights",
+      "name": "Airport Heights",
+      "lat": 43.4067496,
+      "lon": -124.2488564,
+      "lines": ["Green"],
+      "platformIds": ["177702"],
+      "departureRouteIds": ["6640"]
+    },
+    {
+      "id": "178522",
+      "schematicId": "hospital",
+      "name": "Bay Area Hospital",
+      "lat": 43.384496576,
+      "lon": -124.233377455,
+      "lines": ["Red"],
+      "platformIds": ["178522"],
+      "departureRouteIds": ["6641"]
+    },
+    {
+      "id": "172560",
+      "schematicId": "cascade",
+      "name": "Cascade",
+      "lat": 43.381292368,
+      "lon": -124.25075367,
+      "lines": ["Red"],
+      "platformIds": ["172560"],
+      "departureRouteIds": ["6641"]
+    },
+    {
+      "id": "172562",
+      "schematicId": "charleston",
+      "name": "Charleston Fire Station",
+      "lat": 43.37114485,
+      "lon": -124.2922474,
+      "lines": ["Blue"],
+      "platformIds": ["172562"],
+      "departureRouteIds": ["6637"]
+    },
+    {
+      "id": "178524",
+      "schematicId": "boardwalk",
+      "name": "Coos Bay Boardwalk",
+      "lat": 43.36906098,
+      "lon": -124.2120887,
+      "lines": ["Red"],
+      "platformIds": ["178524"],
+      "departureRouteIds": ["6641"]
+    },
+    {
+      "id": "172565",
+      "schematicId": "library",
+      "name": "Coos Bay Library",
+      "lat": 43.367121853,
+      "lon": -124.217342372,
+      "lines": ["Florence", "Myrtle Point", "Red"],
+      "platformIds": ["172565"],
+      "departureRouteIds": ["6638", "6641", "6642"]
+    },
+    {
+      "id": "coquille",
+      "schematicId": "coquille",
+      "name": "Coquille",
+      "lat": 43.176815005,
+      "lon": -124.186782553,
+      "lines": ["Myrtle Point"],
+      "platformIds": ["172568", "217742", "217743"],
+      "departureRouteIds": ["6642"]
+    },
+    {
+      "id": "172563",
+      "schematicId": "davey-jones",
+      "name": "Davey Jones Locker",
+      "lat": 43.339694399,
+      "lon": -124.324521991,
+      "lines": ["Blue"],
+      "platformIds": ["172563"],
+      "departureRouteIds": ["6637"]
+    },
+    {
+      "id": "172598",
+      "schematicId": "devereaux",
+      "name": "Devereaux Center",
+      "lat": 43.391839499,
+      "lon": -124.266561458,
+      "lines": ["Blue"],
+      "platformIds": ["172598"],
+      "departureRouteIds": ["6637"]
+    },
+    {
+      "id": "empire",
+      "schematicId": "empire",
+      "name": "Empire",
+      "lat": 43.39208864,
+      "lon": -124.274492,
+      "lines": ["Blue"],
+      "platformIds": ["172608", "172618"],
+      "departureRouteIds": ["6637"]
+    },
+    {
+      "id": "172581",
+      "schematicId": "florence",
+      "name": "Florence Grocery Outlet",
+      "lat": 43.984937552,
+      "lon": -124.099318746,
+      "lines": ["Florence"],
+      "platformIds": ["172581"],
+      "departureRouteIds": ["6638"]
+    },
+    {
+      "id": "172579",
+      "schematicId": "fred-meyer",
+      "name": "Fred Meyer",
+      "lat": 43.35729,
+      "lon": -124.21013,
+      "lines": ["Myrtle Point", "Red"],
+      "platformIds": ["172579"],
+      "departureRouteIds": ["6641", "6642"]
+    },
+    {
+      "id": "172611",
+      "schematicId": "hauser",
+      "name": "Hauser",
+      "lat": 43.523451045,
+      "lon": -124.215248746,
+      "lines": ["Florence"],
+      "platformIds": ["172611"],
+      "departureRouteIds": ["6638"]
+    },
+    {
+      "id": "172590",
+      "schematicId": "lakeside",
+      "name": "Lakeside McKay's",
+      "lat": 43.574427397,
+      "lon": -124.174174305,
+      "lines": ["Florence"],
+      "platformIds": ["172590"],
+      "departureRouteIds": ["6638"]
+    },
+    {
+      "id": "172594",
+      "schematicId": "myrtle-point",
+      "name": "Myrtle Point",
+      "lat": 43.063915939,
+      "lon": -124.139506152,
+      "lines": ["Myrtle Point"],
+      "platformIds": ["172594"],
+      "departureRouteIds": ["6642"]
+    },
+    {
+      "id": "172602",
+      "schematicId": "north-bend",
+      "name": "North Bend Boardwalk",
+      "lat": 43.40622792,
+      "lon": -124.220978017,
+      "lines": ["Green"],
+      "platformIds": ["172602"],
+      "departureRouteIds": ["6640"]
+    },
+    {
+      "id": "reedsport",
+      "schematicId": "reedsport",
+      "name": "Reedsport",
+      "lat": 43.695942386,
+      "lon": -124.119871886,
+      "lines": ["Florence"],
+      "platformIds": ["172556", "172589"],
+      "departureRouteIds": ["6638"]
+    },
+    {
+      "id": "172599",
+      "schematicId": "va-clinic",
+      "name": "VA Clinic",
+      "lat": 43.404297233,
+      "lon": -124.236462069,
+      "lines": ["Florence", "Green", "Myrtle Point"],
+      "platformIds": ["172599"],
+      "departureRouteIds": ["6638", "6640", "6642"]
+    },
+    {
+      "id": "172613",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 43.39102255,
+      "lon": -124.2520597,
+      "lines": ["Blue", "Green", "Myrtle Point", "Red"],
+      "platformIds": ["172613"],
+      "departureRouteIds": ["6637", "6640", "6641", "6642"]
+    }
+  ],
+  "stationAliases": {
+    "id:172613": "walmart",
+    "id:172599": "va-clinic",
+    "id:172565": "library",
+    "id:172579": "fred-meyer",
+    "id:217742": "coquille",
+    "id:217743": "coquille",
+    "id:172568": "coquille",
+    "id:172594": "myrtle-point",
+    "id:172560": "cascade",
+    "id:178524": "boardwalk",
+    "id:178522": "hospital",
+    "id:172598": "devereaux",
+    "id:172618": "empire",
+    "id:172608": "empire",
+    "id:172562": "charleston",
+    "id:172563": "davey-jones",
+    "id:177702": "airport-heights",
+    "id:172602": "north-bend",
+    "id:172611": "hauser",
+    "id:172590": "lakeside",
+    "id:172556": "reedsport",
+    "id:172589": "reedsport",
+    "id:172581": "florence"
+  }
+}
