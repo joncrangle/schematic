@@ -46,9 +46,11 @@ import {
   mayStopService,
   namesDay,
   numericDays,
+  officeSharer,
   onDay,
   operatingDaysAgency,
   partDaySubject,
+  serviceWithOffices,
   spanishClosedDay,
   splitClosedDays,
   splitListedLoss,
@@ -495,6 +497,13 @@ function isWholeService(core: string | undefined, agency: Agency): boolean {
   if (named === undefined) return false;
   const all = compiled!.allOf.exec(named)?.groups?.name;
   return everything.test(named) || namesAgency(all ?? named.replace(ownBuses, ""), agency);
+}
+
+/** True when only offices close, which the agency shares with its city. */
+function closesSharedOffices(core: string | undefined, agency: Agency): boolean {
+  const closed = core && compiled!.closedAgency.exec(core)?.groups?.subject;
+  const sharer = closed && officeSharer(closed);
+  return !!sharer && !isOwnName(closed, agency) && namesAgency(sharer, agency);
 }
 
 /** True when the words name the agency's whole service, and no route, stop, day type or place. */
@@ -1379,7 +1388,17 @@ function sentenceClosures(
     const read = split(spelled);
     return read.some((one) => readOne(one).isClosure) ? read : written;
   };
-  const sentences = sentencesOf(listed).flatMap(withNamedDays);
+  const sentencesRead = () => sentencesOf(listed).flatMap(withNamedDays);
+  let sentences = sentencesRead();
+  mayCloseMore = [title, ...sentences].some(
+    (sentence) =>
+      mayStopService(sentence) &&
+      !withNamedDays(sentence).some((one) => {
+        const { reading, isClosure } = readOne(one);
+        return isClosure || reading === "harmless";
+      }),
+  );
+  if (mayCloseMore) sentences = sentencesRead();
   const effective = effectiveDay(sentences, publication);
   const firstRead = sentences.map((sentence) => {
     const now = readOne(sentence);
