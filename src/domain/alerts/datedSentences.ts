@@ -120,6 +120,10 @@ function compile() {
         String.raw`^no habra servicio(?: de (?:autobus(?:es)?|transporte|transito))? ${spanishDay(1)}(?:,? (?:y|ni) ${spanishDay(2)})?$`,
         "iu",
       ),
+      new RegExp(
+        String.raw`^${spanishDay(1)}(?:,? y ${spanishDay(2)})?,? no habra servicio(?: de (?:autobus(?:es)?|transporte|transito))?(?: y las oficinas administrativas estaran cerradas)?$`,
+        "iu",
+      ),
     ],
     courtesy:
       /^(?:please plan (?:your trips? |ahead ?)?(?:accordingly)?|thank you for riding [\p{L} ]+|we apologi[sz]e for any inconvenience|https?:\/\/\S+|\d{3}[.-]\d{3}[.-]\d{4})$/iu,
@@ -129,7 +133,7 @@ function compile() {
       "iu",
     ),
     title: new RegExp(
-      String.raw`^(?:(?:${HOLIDAY}|new year|holidays?|services?|schedules?|hours|changes|impacts|alert|20\d{2}|transit|bus|and|&|for|the|on|notice|update|reminder|${date(1)})(?:[ ,:\u2013\u2014-]+|$))+$`,
+      String.raw`^(?:(?:${HOLIDAY}|new year|holidays?|services?|schedules?|hours|changes?|impacts|alert|20\d{2}|transit|bus|and|&|for|the|on|notice|update|reminder|${date(1)})(?:[ ,:\u2013\u2014-]+|$))+$`,
       "iu",
     ),
   };

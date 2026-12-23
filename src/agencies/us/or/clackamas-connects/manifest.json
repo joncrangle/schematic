@@ -103,6 +103,17 @@
       "4155": "OC"
     },
     "datedSentencesTimezone": "America/Los_Angeles",
+    "closureNames": [
+      "Connects",
+      "Connects Shuttle",
+      "Connects Shuttles",
+      "Clackamas Connects",
+      "Clackamas Connects Shuttle",
+      "Clackamas County Connects Shuttle",
+      "ClackCo Connects Shuttle",
+      "the shuttle",
+      "the shuttles"
+    ],
     "rules": [
       {
         "priority": 610,

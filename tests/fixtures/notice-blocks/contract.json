@@ -1016,6 +1016,104 @@
       },
       "html": "<!doctype html><html><body><main><p>Welcome</p></main><div class=\"alert\"><h5>Stop by request</h5></div></body></html>",
       "error": true
+    },
+    {
+      "name": "starts an article on the date its page says it was posted",
+      "noticeBlocks": {
+        "block": ".article",
+        "posted": "[id^=\"posted\"]"
+      },
+      "html": "<!doctype html><html><body><main><div class=\"header\"><span id=\"posted\">Posted on February 09, 2027</span></div><div class=\"article\"><p>Buses are changing.</p></div><p>Posted on March 1, 2027</p></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#buses-are-changing",
+          "title": "Buses are changing.",
+          "description": "[Details](https://example.test/notices)",
+          "startsAt": 1802149200000,
+          "updatedAt": 1802149200000
+        }
+      ]
+    },
+    {
+      "name": "archives an article by its posting date",
+      "noticeBlocks": {
+        "block": ".article",
+        "posted": "[id^=\"posted\"]",
+        "archiveAfterMinutes": 1440
+      },
+      "html": "<!doctype html><html><body><main><div class=\"header\"><span id=\"posted\">February 9, 2027</span></div><div class=\"article\"><p>Buses are changing.</p></div></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#buses-are-changing",
+          "title": "Buses are changing.",
+          "description": "[Details](https://example.test/notices)",
+          "category": "notice-blocks-archive",
+          "startsAt": 1802149200000,
+          "updatedAt": 1802149200000
+        }
+      ]
+    },
+    {
+      "name": "fails when an article has no posting date",
+      "noticeBlocks": {
+        "block": ".article",
+        "posted": "[id^=\"posted\"]"
+      },
+      "html": "<!doctype html><html><body><main><div class=\"header\"></div><div class=\"article\"><p>Buses will not run on March 12.</p></div></main></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails when an article has two posting dates",
+      "noticeBlocks": {
+        "block": ".article",
+        "posted": "[id^=\"posted\"]"
+      },
+      "html": "<!doctype html><html><body><main><div class=\"header\"><b id=\"posted-1\">March 1, 2027</b><b id=\"posted-2\">March 2, 2027</b></div><div class=\"article\"><p>Buses will not run on March 12.</p></div></main></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails when a posting date can't be read",
+      "noticeBlocks": {
+        "block": ".article",
+        "posted": "[id^=\"posted\"]"
+      },
+      "html": "<!doctype html><html><body><main><div class=\"header\"><b id=\"posted\">Posted on February 30, 2027</b></div><div class=\"article\"><p>Buses will not run on March 12.</p></div></main></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails when a posting date is still to come",
+      "noticeBlocks": {
+        "block": ".article",
+        "posted": "[id^=\"posted\"]"
+      },
+      "html": "<!doctype html><html><body><main><div class=\"header\"><b id=\"posted\">April 1, 2027</b></div><div class=\"article\"><p>Buses will not run on March 12.</p></div></main></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails when a posting date stands over two articles",
+      "noticeBlocks": {
+        "block": ".article",
+        "posted": "[id^=\"posted\"]"
+      },
+      "html": "<!doctype html><html><body><main><div class=\"header\"><b id=\"posted\">March 1, 2027</b></div><div class=\"article\"><p>Buses will not run on March 12.</p></div><div class=\"article\"><p>Buses will not run on March 12.</p></div></main></body></html>",
+      "error": true
+    },
+    {
+      "name": "reads a posting date left as an ISO stamp",
+      "noticeBlocks": {
+        "block": ".article",
+        "posted": "[id^=\"posted\"]"
+      },
+      "html": "<!doctype html><html><body><main><div class=\"header\"><span id=\"posted\">2027-02-09T08:58:35-07:00</span></div><div class=\"article\"><p>Buses are changing.</p></div><p>Posted on March 1, 2027</p></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#buses-are-changing",
+          "title": "Buses are changing.",
+          "description": "[Details](https://example.test/notices)",
+          "startsAt": 1802188715000,
+          "updatedAt": 1802188715000
+        }
+      ]
     }
   ],
   "monthLink": "Rider Alert",

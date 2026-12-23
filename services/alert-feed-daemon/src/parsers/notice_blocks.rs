@@ -6,7 +6,7 @@ use super::strip_html::{collapse_line, strip_html};
 use crate::agencies::ScrapeOutcome;
 use crate::util::zone::Zone;
 use bytes::Bytes;
-use chrono::{NaiveDate, TimeZone};
+use chrono::{DateTime, NaiveDate, TimeZone};
 use regex::Regex;
 use scraper::{ElementRef, Html};
 use serde::Deserialize;
@@ -31,6 +31,7 @@ static SELECTOR: LazyLock<Regex> = LazyLock::new(|| {
 });
 static PUBLISHED: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)^Published:?\s+(.+)$").unwrap());
+static POSTED: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^posted(?: on)?:? ").unwrap());
 static EFFECTIVE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)^Effective:?\s+([0-9]{1,2})/([0-9]{1,2})/([0-9]{4})$").unwrap()
 });
@@ -41,6 +42,11 @@ static STAMP: LazyLock<Regex> = LazyLock::new(|| {
         r"(?i)^([a-z]{3})[a-z]*\.?\s+([0-9]{1,2}),\s*([0-9]{4})(?:\s+at\s+([0-9]{1,2}):([0-9]{2})\s*([ap])m(?:\s+[a-z]{2,5})?)?$",
     )
     .unwrap()
+});
+/// The stamp a site builder leaves for machines, such as `2026-12-16T08:58:35-07:00`.
+static ISO_STAMP: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^[0-9]{4}(?:-[0-9]{2}){2}T[0-9]{2}(?::[0-9]{2}){2}(?:Z|[+-][0-9]{2}:[0-9]{2})$")
+        .unwrap()
 });
 /// Fragments state `start | served | end` in Unix seconds ahead of their markup.
 static FRAGMENT_PERIOD: LazyLock<Regex> = LazyLock::new(|| {
@@ -156,6 +162,8 @@ pub struct NoticeBlocks {
     #[serde(default)]
     pub fragment: bool,
     pub archive_after_minutes: Option<u32>,
+    /// Holds the date the page's one notice was posted, such as `Posted on November 9, 2026`.
+    pub posted: Option<String>,
 }
 
 impl NoticeBlocks {
@@ -166,6 +174,7 @@ impl NoticeBlocks {
             self.title.as_ref(),
             self.body.as_ref(),
             self.routes.as_ref(),
+            self.posted.as_ref(),
         ]
         .into_iter()
         .flatten()
@@ -528,6 +537,24 @@ fn instant(value: &str, zone: Zone) -> Option<i64> {
     local(date, hour % 12 + afternoon, stamp[5].parse().ok()?, zone)
 }
 
+/// When the page's one notice was posted.
+fn posting_date(root: ElementRef<'_>, selector: &str, zone: Zone, now: i64) -> Option<i64> {
+    let dates = matching(root, selector);
+    let [date] = dates.as_slice() else {
+        return None;
+    };
+    let text = plain(*date);
+    let text = POSTED.replace(&text, "");
+    let stamp = ISO_STAMP
+        .is_match(&text)
+        .then(|| DateTime::parse_from_rfc3339(&text).ok())
+        .flatten();
+    stamp
+        .map(|at| at.timestamp_millis())
+        .or_else(|| instant(&text, zone))
+        .filter(|at| *at <= now)
+}
+
 #[derive(Default)]
 struct Period {
     starts_at: i64,
@@ -707,6 +734,13 @@ pub fn decode(
     };
     let mut document = Html::parse_document(&block_lines(content));
     drop_inert(&mut document);
+    let posted = match &blocks.posted {
+        Some(date) => Some(
+            posting_date(document.root_element(), date, zone, now)
+                .ok_or_else(|| invalid("Notice page has no single posting date"))?,
+        ),
+        None => None,
+    };
     let mut selector = blocks.block.clone();
     if let Some(heading) = &blocks.dated_lines {
         let lines = dated_lines(&document, &blocks.block, heading)
@@ -718,6 +752,9 @@ pub fn decode(
         selector = format!("[{SECTION}]");
     }
     let matched = matching(document.root_element(), &selector);
+    if posted.is_some() && matched.len() != 1 {
+        return Err(invalid("A posting date needs the one notice it dates"));
+    }
     let nested: Vec<_> = matched
         .iter()
         .flat_map(|block| matching(*block, &selector).into_iter().skip(1))
@@ -837,6 +874,12 @@ pub fn decode(
             },
             None => period(&lines, zone, now),
         };
+        if posted.is_some() {
+            if times.starts_at == times.published_at.unwrap_or(0) {
+                times.starts_at = posted.unwrap_or(0);
+            }
+            times.published_at = posted;
+        }
         if let Some((from, until)) = stated
             && times.starts_at == 0
             && times.ends_at.is_none()
