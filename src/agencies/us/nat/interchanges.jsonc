@@ -2076,6 +2076,16 @@
         ]
       },
       {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Penn Station",
+        "stationId": "penn-station",
+        "feedStopIds": [
+          "1407",
+          "23112",
+          "5560"
+        ]
+      },
+      {
         "agencyId": "new-castle-area-transit",
         "stationName": "Pittsburgh Penn Station",
         "stationId": "penn-station"
@@ -2092,17 +2102,21 @@
       },
       "westmoreland-transit": {
         "dx": 0,
-        "dy": -68,
+        "dy": -80,
         "layout": "vertical"
       },
       "beaver-county-transit": {
-        "dx": 0,
-        "dy": 28
+        "dx": -28,
+        "dy": -28
       },
       "new-castle-area-transit": {
         "dx": 84,
         "dy": -28,
         "layout": "vertical"
+      },
+      "pittsburgh-regional-transit": {
+        "dx": 0,
+        "dy": -28
       }
     }
   },
@@ -6044,6 +6058,23 @@
         "agencyId": "peoria-citylink",
         "stationName": "CityLink Transit Center",
         "stationId": "transit-center"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-pittsburgh-regional-transit-pittsburghinternationalairport",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Pittsburgh Airport",
+        "feedStopIds": [
+          "3ad7e16c-2d3c-476f-9b6d-1a692213235e"
+        ]
+      },
+      {
+        "agencyId": "pittsburgh-regional-transit",
+        "stationName": "Pittsburgh International Airport",
+        "stationId": "pittsburgh-international-airport"
       }
     ]
   },

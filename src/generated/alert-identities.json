@@ -2967,6 +2967,29 @@
       },
       "tripBuckets": 1
     },
+    "pittsburgh-regional-transit": {
+      "sourceHash": "02128fbae840177efdde4aa9fdc18e5de5bcde2f8d871f1874b411f90ba5e1de",
+      "generation": "5584360be0c4661c932f028e470360798778788e071c5cb6dedafbaed4c36478",
+      "trips": {
+        "0": {
+          "hash": "68f549a7629149123e805315b8d61af64fd77138bc8412e7065d33920b634a68",
+          "bytes": 43091
+        },
+        "1": {
+          "hash": "0689d035e6eee8aa408461613ba20c9207a88f13379e080d14668a5601249dee",
+          "bytes": 43314
+        },
+        "2": {
+          "hash": "9afdf9d1689055287d022807e426119560310bc577ef3ff3a7a60052e0f17750",
+          "bytes": 43253
+        },
+        "3": {
+          "hash": "c194cf3ceee157e95dece3271351acd8accf2013308297f88e7af2d9837103be",
+          "bytes": 43610
+        }
+      },
+      "tripBuckets": 4
+    },
     "plumobile": {
       "sourceHash": "0ddbff9af480f7c32b0cd0d45c730f94d57d1ee85d6c4fa0991e9a8c820b941e",
       "generation": "cdae8fabfea55c2e7dd79946763403182f7b4507ec9bed85c15934113b293720",
