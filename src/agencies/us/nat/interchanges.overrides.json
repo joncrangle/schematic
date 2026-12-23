@@ -1182,6 +1182,18 @@
     },
     {
       "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Turlock (Sinclair)",
+        "feedStopIds": ["c21dd70b-e38b-43dd-9d07-018118da3d5c"]
+      },
+      "right": {
+        "agencyId": "merced-the-bus",
+        "stationName": "Turlock Transpo",
+        "stationId": "turlock-transpo"
+      }
+    },
+    {
+      "left": {
         "agencyId": "dash-alexandria",
         "stationName": "5230 Eisenhower Av",
         "feedStopIds": ["485", "513"]
