@@ -19,5 +19,22 @@
         ]
       }
     ]
+  },
+  {
+    "id": "bozeman-streamline-flixbus-us-walmarton7th",
+    "endpoints": [
+      {
+        "agencyId": "bozeman-streamline",
+        "stationName": "Walmart on 7th",
+        "stationId": "walmart"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Bozeman (Walmart)",
+        "feedStopIds": [
+          "3dcbdd69-5d56-4bac-afef-af8bed52bebc"
+        ]
+      }
+    ]
   }
 ]
