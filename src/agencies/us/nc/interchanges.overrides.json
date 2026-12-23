@@ -2,6 +2,36 @@
   "boardingIdentityAgencyIds": ["godurham", "goraleigh"],
   "hubs": [
     {
+      "id": "apple-country-asheville-art-rutledge-road",
+      "endpoints": [
+        {
+          "agencyId": "apple-country",
+          "stationName": "Rutledge Road",
+          "feedStopIds": ["113"]
+        },
+        {
+          "agencyId": "asheville-art",
+          "stationName": "New Airport Rd at Rutledge Rd",
+          "feedStopIds": ["759831"]
+        }
+      ]
+    },
+    {
+      "id": "asheville-art-flixbus-us-art-station",
+      "endpoints": [
+        {
+          "agencyId": "asheville-art",
+          "stationName": "ART Station",
+          "stationId": "art-station"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Asheville, NC",
+          "feedStopIds": ["96a7da99-17e9-452f-83dc-8367b2bef9a5"]
+        }
+      ]
+    },
+    {
       "id": "godurham-goraleigh-brier-creek-skyland-ridge",
       "endpoints": [
         {
