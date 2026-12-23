@@ -67,6 +67,9 @@ function clockTime(clock: unknown, timeZone: string, now: number, date?: unknown
 function epochSeconds(value: unknown): number {
   return typeof value === "number" && value > 0 ? value * 1000 : NaN;
 }
+function isCancelled(value: unknown): boolean {
+  return mappedFlag(value) || /^(?:cancell?ed|skipped)$/i.test(String(value));
+}
 function mappedField(value: unknown, path: string | undefined): unknown {
   if (!path) return undefined;
   if (path === "$") return value;
@@ -172,7 +175,7 @@ export function decodeMappedStationDepartures(
       if (mapping.realtimeOnly && !mappedFlag(mappedField(departure, mapping.realtimeField)))
         continue;
       if (
-        mappedFlag(mappedField(departure, mapping.cancelledField)) ||
+        isCancelled(mappedField(departure, mapping.cancelledField)) ||
         mappedFlag(mappedField(departure, mapping.offRouteField)) ||
         mappedFlag(mappedField(departure, mapping.stopClosedField)) ||
         mappedFlag(mappedField(departure, mapping.terminalField))
@@ -210,8 +213,22 @@ export function decodeMappedStationDepartures(
           now - updatedAt > (mapping.maxAgeSeconds ?? 120) * 1000)
       )
         throw new Error("Stale station departure estimate");
-      const predictedTime =
-        mapping.timeFormat === "countdown-seconds"
+      const rawScheduled = mappedField(departure, mapping.scheduledTimeField);
+      const scheduled = !mapping.scheduledTimeField
+        ? undefined
+        : mapping.timeFormat === "epoch-seconds"
+          ? epochSeconds(rawScheduled)
+          : departureTime(
+              String(rawScheduled),
+              mapping.timeZone,
+              mapping.timeFormat === "local-time" ? now : undefined,
+            );
+      if (scheduled !== undefined && !Number.isFinite(scheduled))
+        throw new Error("Invalid scheduled departure timestamp");
+      const isUnpredicted = rawTime == null && scheduled !== undefined;
+      const predictedTime = isUnpredicted
+        ? scheduled
+        : mapping.timeFormat === "countdown-seconds"
           ? typeof time === "number" &&
             Number.isFinite(time) &&
             time >= 0 &&
@@ -238,17 +255,7 @@ export function decodeMappedStationDepartures(
                 : NaN;
       if (!Number.isFinite(predictedTime))
         throw new Error("Invalid absolute station departure timestamp");
-      const rawScheduled = mappedField(departure, mapping.scheduledTimeField);
-      const scheduledTime = !mapping.scheduledTimeField
-        ? predictedTime
-        : mapping.timeFormat === "epoch-seconds"
-          ? epochSeconds(rawScheduled)
-          : departureTime(
-              String(rawScheduled),
-              mapping.timeZone,
-              mapping.timeFormat === "local-time" ? now : undefined,
-            );
-      if (!Number.isFinite(scheduledTime)) throw new Error("Invalid scheduled departure timestamp");
+      const scheduledTime = scheduled ?? predictedTime;
       const departureHeadsign =
         trimmedString(mappedField(departure, mapping.headsignField)) ?? headsign;
       arrivals.push({
@@ -269,9 +276,12 @@ export function decodeMappedStationDepartures(
           : (predictedTime - scheduledTime) / 1000,
         scheduleRelationship: "SCHEDULED",
         isRealtime:
-          mapping.timeFormat === "countdown-seconds" ||
-          mapping.realtimePresenceField !== undefined ||
-          mappedFlag(mappedField(departure, mapping.realtimeField)),
+          !isUnpredicted &&
+          (mapping.realtimeMarkerField
+            ? trimmedString(mappedField(departure, mapping.realtimeMarkerField)) !== undefined
+            : mapping.timeFormat === "countdown-seconds" ||
+              mapping.realtimePresenceField !== undefined ||
+              mappedFlag(mappedField(departure, mapping.realtimeField))),
         rawEntityId: `station-${stopId}-${routeIndex}-${index}|${rawDirection ?? directionId}`,
         ...(departureHeadsign ? { headsign: departureHeadsign } : {}),
       });

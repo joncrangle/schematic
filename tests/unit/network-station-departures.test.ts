@@ -132,6 +132,37 @@ describe("a board that publishes epoch seconds", () => {
   });
 });
 
+describe("a board that is the only departure source", () => {
+  it("keeps timetable calls, marks the predicted one live and drops a canceled one", () => {
+    const at = Date.parse("2026-01-10T12:00:00Z");
+    const seconds = at / 1000;
+    const arrivals = decodeMappedStationDepartures(
+      [
+        { route: "R", predicted: seconds + 300, scheduled: seconds + 240, status: "late" },
+        { route: "R", predicted: null, scheduled: seconds + 900, status: "scheduled" },
+        { route: "R", predicted: null, scheduled: seconds + 1200, status: "canceled" },
+      ],
+      "stop",
+      {
+        routesPath: "$",
+        routeIdField: "route",
+        departuresField: "$",
+        timeField: "predicted",
+        scheduledTimeField: "scheduled",
+        timeFormat: "epoch-seconds",
+        realtimeMarkerField: "predicted",
+        cancelledField: "status",
+      },
+      undefined,
+      at,
+    );
+    expect(arrivals).toMatchObject([
+      { predictedTime: at + 300_000, isRealtime: true },
+      { predictedTime: at + 900_000, isRealtime: false },
+    ]);
+  });
+});
+
 describe("a board that needs its public page's token", () => {
   const row = { day: "2026-01-10T00:00:00", at: "12:05 pm", train: "P1", live: true };
   /** Answers only to the newest token, as the page's own server does. */
