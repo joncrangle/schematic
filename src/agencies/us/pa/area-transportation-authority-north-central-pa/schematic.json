@@ -1,0 +1,776 @@
+{
+  "viewBoxWidth": 1440,
+  "viewBoxHeight": 980,
+  "lines": [
+    {
+      "id": "BFDR",
+      "name": "Bradford Red Route",
+      "color": "#D0202A",
+      "points": [
+        {
+          "x": 860,
+          "y": 100
+        },
+        {
+          "x": 760,
+          "y": 200
+        },
+        {
+          "x": 640,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "RWXP",
+      "name": "Ridgway Express",
+      "color": "#3F57B5",
+      "points": [
+        {
+          "x": 900,
+          "y": 420
+        },
+        {
+          "x": 680,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "PWCL",
+      "name": "Penn West Clarion Loop",
+      "color": "#8E44AD",
+      "points": [
+        {
+          "x": 160,
+          "y": 300
+        },
+        {
+          "x": 160,
+          "y": 440
+        },
+        {
+          "x": 320,
+          "y": 440
+        },
+        {
+          "x": 320,
+          "y": 380
+        },
+        {
+          "x": 240,
+          "y": 300
+        },
+        {
+          "x": 160,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "DUFB",
+      "name": "DuBois Blue",
+      "color": "#2F6BE0",
+      "points": [
+        {
+          "x": 500,
+          "y": 760
+        },
+        {
+          "x": 500,
+          "y": 640
+        },
+        {
+          "x": 860,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "DUFR",
+      "name": "DuBois Red",
+      "color": "#E8656C",
+      "points": [
+        {
+          "x": 500,
+          "y": 760
+        },
+        {
+          "x": 500,
+          "y": 640
+        },
+        {
+          "x": 580,
+          "y": 560
+        },
+        {
+          "x": 640,
+          "y": 560
+        },
+        {
+          "x": 720,
+          "y": 640
+        },
+        {
+          "x": 860,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "PXDB",
+      "name": "Punxsy to DuBois",
+      "color": "#7A9BC4",
+      "points": [
+        {
+          "x": 260,
+          "y": 880
+        },
+        {
+          "x": 420,
+          "y": 720
+        },
+        {
+          "x": 660,
+          "y": 720
+        },
+        {
+          "x": 720,
+          "y": 660
+        },
+        {
+          "x": 720,
+          "y": 640
+        },
+        {
+          "x": 860,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "MTLP",
+      "name": "The Mountain Loop",
+      "color": "#C9A227",
+      "points": [
+        {
+          "x": 880,
+          "y": 520
+        },
+        {
+          "x": 820,
+          "y": 520
+        },
+        {
+          "x": 780,
+          "y": 560
+        },
+        {
+          "x": 780,
+          "y": 780
+        },
+        {
+          "x": 880,
+          "y": 880
+        },
+        {
+          "x": 1080,
+          "y": 880
+        },
+        {
+          "x": 1160,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "CLFB",
+      "name": "Clearfield Blue",
+      "color": "#35B0C9",
+      "points": [
+        {
+          "x": 1160,
+          "y": 800
+        },
+        {
+          "x": 1160,
+          "y": 680
+        },
+        {
+          "x": 1300,
+          "y": 680
+        },
+        {
+          "x": 1300,
+          "y": 800
+        },
+        {
+          "x": 1160,
+          "y": 800
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "walmart-bradford",
+      "name": "Walmart Bradford",
+      "x": 860,
+      "y": 100,
+      "lines": ["BFDR"],
+      "label": {
+        "x": 886,
+        "y": 104,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "save-a-lot-bradford",
+      "name": "Save A Lot Bradford",
+      "x": 760,
+      "y": 200,
+      "lines": ["BFDR"],
+      "label": {
+        "x": 786,
+        "y": 214,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "upb",
+      "name": "UPB Campus Safety Office",
+      "x": 640,
+      "y": 200,
+      "lines": ["BFDR"],
+      "label": {
+        "x": 612,
+        "y": 204,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "st-marys",
+      "name": "St. Marys Transit Center",
+      "x": 900,
+      "y": 420,
+      "lines": ["RWXP"],
+      "label": {
+        "x": 926,
+        "y": 424,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ridgway",
+      "name": "AAM Ridgway",
+      "x": 680,
+      "y": 420,
+      "lines": ["RWXP"],
+      "label": {
+        "x": 652,
+        "y": 424,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "clarion-main",
+      "name": "Main St & 5th Ave",
+      "x": 160,
+      "y": 300,
+      "lines": ["PWCL"],
+      "label": {
+        "x": 160,
+        "y": 266,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart-clarion",
+      "name": "Walmart Clarion",
+      "x": 160,
+      "y": 440,
+      "lines": ["PWCL"],
+      "label": {
+        "x": 160,
+        "y": 484,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "reinhard",
+      "name": "Reinhard Village",
+      "x": 320,
+      "y": 440,
+      "lines": ["PWCL"],
+      "label": {
+        "x": 346,
+        "y": 444,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hanes",
+      "name": "Hanes & Oklahoma",
+      "x": 500,
+      "y": 760,
+      "lines": ["DUFB", "DUFR"],
+      "label": {
+        "x": 500,
+        "y": 806,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "st-michaels",
+      "name": "St. Michaels Terrace",
+      "x": 500,
+      "y": 640,
+      "lines": ["DUFB", "DUFR"],
+      "label": {
+        "x": 474,
+        "y": 644,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "martins",
+      "name": "Martins DuBois",
+      "x": 610,
+      "y": 560,
+      "lines": ["DUFR"],
+      "label": {
+        "x": 610,
+        "y": 528,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "dubois-mall",
+      "name": "DuBois Mall",
+      "x": 720,
+      "y": 640,
+      "lines": ["DUFB", "DUFR", "PXDB"],
+      "label": {
+        "x": 672,
+        "y": 680,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart-dubois",
+      "name": "Walmart DuBois",
+      "x": 860,
+      "y": 640,
+      "lines": ["DUFB", "DUFR", "PXDB"],
+      "label": {
+        "x": 886,
+        "y": 644,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "punxsy",
+      "name": "Punxsy Transit Center",
+      "x": 260,
+      "y": 880,
+      "lines": ["PXDB"],
+      "label": {
+        "x": 260,
+        "y": 926,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "big-run",
+      "name": "Big Run",
+      "x": 340,
+      "y": 800,
+      "lines": ["PXDB"],
+      "label": {
+        "x": 314,
+        "y": 804,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "falls-creek",
+      "name": "Goodwill Falls Creek",
+      "x": 880,
+      "y": 520,
+      "lines": ["MTLP"],
+      "label": {
+        "x": 906,
+        "y": 524,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "grampian",
+      "name": "Grampian",
+      "x": 920,
+      "y": 880,
+      "lines": ["MTLP"],
+      "label": {
+        "x": 920,
+        "y": 926,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "curwensville",
+      "name": "Curwensville",
+      "x": 1040,
+      "y": 880,
+      "lines": ["MTLP"],
+      "label": {
+        "x": 1040,
+        "y": 846,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "clearfield",
+      "name": "Clearfield Courthouse",
+      "x": 1160,
+      "y": 800,
+      "lines": ["MTLP", "CLFB"],
+      "label": {
+        "x": 1180,
+        "y": 846,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-clearfield",
+      "name": "Walmart Clearfield",
+      "x": 1300,
+      "y": 680,
+      "lines": ["CLFB"],
+      "label": {
+        "x": 1300,
+        "y": 646,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "BFDR": ["walmart-bradford", "save-a-lot-bradford", "upb"],
+    "RWXP": ["st-marys", "ridgway"],
+    "PWCL": ["clarion-main", "walmart-clarion", "reinhard"],
+    "DUFB": ["hanes", "st-michaels", "dubois-mall", "walmart-dubois"],
+    "DUFR": ["hanes", "st-michaels", "martins", "dubois-mall", "walmart-dubois"],
+    "PXDB": ["punxsy", "big-run", "dubois-mall", "walmart-dubois"],
+    "MTLP": ["falls-creek", "grampian", "curwensville", "clearfield"],
+    "CLFB": ["clearfield", "walmart-clearfield"]
+  },
+  "stationAliases": {
+    "id:3147": "walmart-bradford",
+    "id:3418": "save-a-lot-bradford",
+    "id:3173": "upb",
+    "id:1479": "st-marys",
+    "id:1460": "ridgway",
+    "id:7461": "clarion-main",
+    "id:7398": "walmart-clarion",
+    "id:7384": "reinhard",
+    "id:6230": "hanes",
+    "id:6002": "st-michaels",
+    "id:6114": "martins",
+    "id:6106": "dubois-mall",
+    "id:6024": "walmart-dubois",
+    "id:501": "punxsy",
+    "id:5235": "big-run",
+    "id:5012": "falls-creek",
+    "id:6319": "grampian",
+    "id:6320": "curwensville",
+    "id:6296": "clearfield",
+    "id:6288": "walmart-clearfield"
+  },
+  "badges": [
+    {
+      "line": "BFDR",
+      "num": "BFDR",
+      "x": 700,
+      "y": 236,
+      "color": "#D0202A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "RWXP",
+      "num": "RWXP",
+      "x": 790,
+      "y": 452,
+      "color": "#3F57B5",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "PWCL",
+      "num": "PWCL",
+      "x": 284,
+      "y": 306,
+      "color": "#8E44AD",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "DUFB",
+      "num": "DUFB",
+      "x": 832,
+      "y": 676,
+      "color": "#2F6BE0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "DUFR",
+      "num": "DUFR",
+      "x": 548,
+      "y": 536,
+      "color": "#E8656C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "PXDB",
+      "num": "PXDB",
+      "x": 360,
+      "y": 744,
+      "color": "#7A9BC4",
+      "textColor": "#000000"
+    },
+    {
+      "line": "MTLP",
+      "num": "MTLP",
+      "x": 812,
+      "y": 700,
+      "color": "#C9A227",
+      "textColor": "#000000"
+    },
+    {
+      "line": "CLFB",
+      "num": "CLFB",
+      "x": 1334,
+      "y": 740,
+      "color": "#35B0C9",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1400,
+      "minY": 60,
+      "maxY": 960
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -79.3954,
+    "refLonEast": -78.4082,
+    "refXWest": 160,
+    "refXEast": 1300,
+    "refLatNorth": 41.9787,
+    "refLatSouth": 40.9445,
+    "refYNorth": 100,
+    "refYSouth": 880
+  },
+  "stationIndex": [
+    {
+      "id": "1460",
+      "schematicId": "ridgway",
+      "name": "AAM Ridgway",
+      "lat": 41.413977,
+      "lon": -78.710575,
+      "lines": ["RWXP"],
+      "platformIds": ["1460"],
+      "departureRouteIds": ["1300"]
+    },
+    {
+      "id": "5235",
+      "schematicId": "big-run",
+      "name": "Big Run",
+      "lat": 40.968769,
+      "lon": -78.870241,
+      "lines": ["PXDB"],
+      "platformIds": ["5235"],
+      "departureRouteIds": ["5100"]
+    },
+    {
+      "id": "6296",
+      "schematicId": "clearfield",
+      "name": "Clearfield Courthouse",
+      "lat": 41.022166,
+      "lon": -78.438082,
+      "lines": ["CLFB", "MTLP"],
+      "platformIds": ["6296"],
+      "departureRouteIds": ["6100", "6110", "6120", "6121", "6131"]
+    },
+    {
+      "id": "6320",
+      "schematicId": "curwensville",
+      "name": "Curwensville",
+      "lat": 40.97521,
+      "lon": -78.525083,
+      "lines": ["MTLP"],
+      "platformIds": ["6320"],
+      "departureRouteIds": ["6120", "6121", "6131"]
+    },
+    {
+      "id": "6106",
+      "schematicId": "dubois-mall",
+      "name": "DuBois Mall",
+      "lat": 41.120946,
+      "lon": -78.727745,
+      "lines": ["DUFB", "DUFR", "PXDB"],
+      "platformIds": ["6106"],
+      "departureRouteIds": ["5100", "6121", "8100", "8400"]
+    },
+    {
+      "id": "5012",
+      "schematicId": "falls-creek",
+      "name": "Goodwill Falls Creek",
+      "lat": 41.145856,
+      "lon": -78.813011,
+      "lines": ["MTLP"],
+      "platformIds": ["5012"],
+      "departureRouteIds": ["6120"]
+    },
+    {
+      "id": "6319",
+      "schematicId": "grampian",
+      "name": "Grampian",
+      "lat": 40.964312,
+      "lon": -78.609603,
+      "lines": ["MTLP"],
+      "platformIds": ["6319"],
+      "departureRouteIds": ["6120", "6121"]
+    },
+    {
+      "id": "6230",
+      "schematicId": "hanes",
+      "name": "Hanes & Oklahoma",
+      "lat": 41.110308,
+      "lon": -78.736025,
+      "lines": ["DUFB", "DUFR"],
+      "platformIds": ["6230"],
+      "departureRouteIds": ["8100", "8400"]
+    },
+    {
+      "id": "7461",
+      "schematicId": "clarion-main",
+      "name": "Main St & 5th Ave",
+      "lat": 41.214707,
+      "lon": -79.385502,
+      "lines": ["PWCL"],
+      "platformIds": ["7461"],
+      "departureRouteIds": ["7102"]
+    },
+    {
+      "id": "6114",
+      "schematicId": "martins",
+      "name": "Martins DuBois",
+      "lat": 41.119405,
+      "lon": -78.756021,
+      "lines": ["DUFR"],
+      "platformIds": ["6114"],
+      "departureRouteIds": ["8400"]
+    },
+    {
+      "id": "501",
+      "schematicId": "punxsy",
+      "name": "Punxsy Transit Center",
+      "lat": 40.944488,
+      "lon": -78.971314,
+      "lines": ["PXDB"],
+      "platformIds": ["501"],
+      "departureRouteIds": ["5100", "5110"]
+    },
+    {
+      "id": "7384",
+      "schematicId": "reinhard",
+      "name": "Reinhard Village",
+      "lat": 41.199756,
+      "lon": -79.386795,
+      "lines": ["PWCL"],
+      "platformIds": ["7384"],
+      "departureRouteIds": ["7102"]
+    },
+    {
+      "id": "3418",
+      "schematicId": "save-a-lot-bradford",
+      "name": "Save A Lot Bradford",
+      "lat": 41.958158,
+      "lon": -78.64512,
+      "lines": ["BFDR"],
+      "platformIds": ["3418"],
+      "departureRouteIds": ["3100", "3110", "3112"]
+    },
+    {
+      "id": "1479",
+      "schematicId": "st-marys",
+      "name": "St. Marys Transit Center",
+      "lat": 41.429102,
+      "lon": -78.557504,
+      "lines": ["RWXP"],
+      "platformIds": ["1479"],
+      "departureRouteIds": ["1300", "2100", "2110", "6400"]
+    },
+    {
+      "id": "6002",
+      "schematicId": "st-michaels",
+      "name": "St. Michaels Terrace",
+      "lat": 41.11976,
+      "lon": -78.763582,
+      "lines": ["DUFB", "DUFR"],
+      "platformIds": ["6002"],
+      "departureRouteIds": ["5500", "8100", "8400"]
+    },
+    {
+      "id": "3173",
+      "schematicId": "upb",
+      "name": "UPB Campus Safety Office",
+      "lat": 41.94347,
+      "lon": -78.672284,
+      "lines": ["BFDR"],
+      "platformIds": ["3173"],
+      "departureRouteIds": ["3100", "3110", "3112", "3500"]
+    },
+    {
+      "id": "3147",
+      "schematicId": "walmart-bradford",
+      "name": "Walmart Bradford",
+      "lat": 41.978706,
+      "lon": -78.609596,
+      "lines": ["BFDR"],
+      "platformIds": ["3147"],
+      "departureRouteIds": ["3100", "3110", "3112", "3500"]
+    },
+    {
+      "id": "7398",
+      "schematicId": "walmart-clarion",
+      "name": "Walmart Clarion",
+      "lat": 41.188125,
+      "lon": -79.395396,
+      "lines": ["PWCL"],
+      "platformIds": ["7398"],
+      "departureRouteIds": ["7102"]
+    },
+    {
+      "id": "6288",
+      "schematicId": "walmart-clearfield",
+      "name": "Walmart Clearfield",
+      "lat": 41.032444,
+      "lon": -78.401324,
+      "lines": ["CLFB"],
+      "platformIds": ["6288"],
+      "departureRouteIds": ["6100", "6110", "6131"]
+    },
+    {
+      "id": "6024",
+      "schematicId": "walmart-dubois",
+      "name": "Walmart DuBois",
+      "lat": 41.127739,
+      "lon": -78.737967,
+      "lines": ["DUFB", "DUFR", "PXDB"],
+      "platformIds": ["6024"],
+      "departureRouteIds": ["5100", "5500", "6121", "8100", "8400"]
+    }
+  ]
+}
