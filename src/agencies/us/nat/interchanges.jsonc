@@ -3430,6 +3430,27 @@
     }
   },
   {
+    "id": "amtrak-rabbittransit-harrisburg",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Harrisburg",
+        "feedStopIds": [
+          "HAR"
+        ]
+      },
+      {
+        "agencyId": "rabbittransit",
+        "stationName": "Harrisburg Market & 5th",
+        "stationId": "harrisburg-market-5th",
+        "feedStopIds": [
+          "1044",
+          "806"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-red-rose-transit-elizabethtownamtrak",
     "endpoints": [
       {
