@@ -151,6 +151,37 @@
     ],
     "rules": [
       {
+        "priority": 450,
+        "match": {
+          "plainImpact": "harmless"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 450,
+        "match": {
+          "plainImpact": "delay"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 450,
+        "match": {
+          "plainImpact": "detour"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
         "priority": 400,
         "match": {
           "textPatterns": [

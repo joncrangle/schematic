@@ -141,6 +141,37 @@
     "lineIds": ["ECR", "120", "122", "130", "292", "296", "281"],
     "rules": [
       {
+        "priority": 510,
+        "match": {
+          "plainImpact": "harmless"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 510,
+        "match": {
+          "plainImpact": "delay"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 510,
+        "match": {
+          "plainImpact": "detour"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
         "priority": 500,
         "match": {
           "sourceField": "category",
