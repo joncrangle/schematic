@@ -874,6 +874,8 @@ import anchoragePeopleMoverManifestRaw from "./us/ak/anchorage-people-mover/mani
 import anchoragePeopleMoverSchematicRaw from "./us/ak/anchorage-people-mover/schematic.json";
 import marcManifestRaw from "./us/md/marc/manifest.json";
 import marcSchematicRaw from "./us/md/marc/schematic.json";
+import martaRailManifestRaw from "./us/ga/marta-rail/manifest.json";
+import martaRailSchematicRaw from "./us/ga/marta-rail/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -1342,4 +1344,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(theJuleManifestRaw, theJuleSchematicRaw),
   lazyDefinition(anchoragePeopleMoverManifestRaw, anchoragePeopleMoverSchematicRaw),
   lazyDefinition(marcManifestRaw, marcSchematicRaw),
+  lazyDefinition(martaRailManifestRaw, martaRailSchematicRaw),
 ];

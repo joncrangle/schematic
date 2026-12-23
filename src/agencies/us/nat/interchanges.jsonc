@@ -6294,6 +6294,68 @@
     ]
   },
   {
+    "id": "flixbus-us-marta-rail-airport",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Atlanta Airport",
+        "feedStopIds": [
+          "9b6b2a4c-3ecb-11ea-8017-02437075395e"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Airport",
+        "stationId": "airport"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-marta-rail-civiccenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Atlanta Downtown (Civic Center)",
+        "feedStopIds": [
+          "da4142cc-6f13-4e0b-9d4b-f1df1d656624"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Civic Center",
+        "stationId": "civic-center"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-marta-rail-garnett",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Atlanta Bus Station",
+        "stationId": "atlanta",
+        "feedStopIds": [
+          "05d4df58-54a9-4426-be5e-bebef9f22bee"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Garnett",
+        "stationId": "garnett"
+      }
+    ],
+    "badgeOffsets": {
+      "flixbus-us": {
+        "dx": 0,
+        "dy": -36
+      },
+      "marta-rail": {
+        "dx": -67.05,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "flixbus-us-merced-the-bus-mercedtranspo",
     "endpoints": [
       {

@@ -53,6 +53,28 @@
       ]
     },
     {
+      "id": "flixbus-us-marta-rail-garnett",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Atlanta Bus Station",
+          "feedStopIds": ["05d4df58-54a9-4426-be5e-bebef9f22bee"]
+        },
+        { "agencyId": "marta-rail", "stationId": "garnett", "stationName": "Garnett" }
+      ]
+    },
+    {
+      "id": "flixbus-us-marta-rail-civiccenter",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Atlanta Downtown (Civic Center)",
+          "feedStopIds": ["da4142cc-6f13-4e0b-9d4b-f1df1d656624"]
+        },
+        { "agencyId": "marta-rail", "stationId": "civic-center", "stationName": "Civic Center" }
+      ]
+    },
+    {
       "id": "amtrak-flixbus-us-charlottesville",
       "endpoints": [
         { "agencyId": "amtrak", "stationName": "Charlottesville", "feedStopIds": ["CVS"] },
