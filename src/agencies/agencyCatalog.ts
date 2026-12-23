@@ -552,6 +552,8 @@ import cyrideManifestRaw from "./us/ia/cyride/manifest.json";
 import cyrideSchematicRaw from "./us/ia/cyride/schematic.json";
 import sartaManifestRaw from "./us/oh/sarta/manifest.json";
 import sartaSchematicRaw from "./us/oh/sarta/schematic.json";
+import tartaManifestRaw from "./us/oh/tarta/manifest.json";
+import tartaSchematicRaw from "./us/oh/tarta/schematic.json";
 import partaManifestRaw from "./us/oh/parta/manifest.json";
 import partaSchematicRaw from "./us/oh/parta/schematic.json";
 import tankManifestRaw from "./us/ky/tank/manifest.json";
@@ -903,6 +905,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(reddingAreaBusAuthorityManifestRaw, reddingAreaBusAuthoritySchematicRaw),
   lazyDefinition(tehamaTraxManifestRaw, tehamaTraxSchematicRaw),
   lazyDefinition(sartaManifestRaw, sartaSchematicRaw),
+  lazyDefinition(tartaManifestRaw, tartaSchematicRaw),
   lazyDefinition(laketranManifestRaw, laketranSchematicRaw),
   lazyDefinition(partaManifestRaw, partaSchematicRaw),
   lazyDefinition(tankManifestRaw, tankSchematicRaw),

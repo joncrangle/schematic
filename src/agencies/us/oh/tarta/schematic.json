@@ -1,0 +1,564 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "0200",
+      "name": "Flower Hospital - Oregon",
+      "color": "#800080",
+      "points": [
+        {
+          "x": 140,
+          "y": 200
+        },
+        {
+          "x": 540,
+          "y": 200
+        },
+        {
+          "x": 760,
+          "y": 420
+        },
+        {
+          "x": 840,
+          "y": 500
+        },
+        {
+          "x": 1100,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "0500",
+      "name": "Dorr St",
+      "color": "#FF1E0E",
+      "points": [
+        {
+          "x": 760,
+          "y": 420
+        },
+        {
+          "x": 260,
+          "y": 420
+        },
+        {
+          "x": 220,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "1000",
+      "name": "Amazon Rossford",
+      "color": "#F9A675",
+      "points": [
+        {
+          "x": 760,
+          "y": 420
+        },
+        {
+          "x": 880,
+          "y": 540
+        },
+        {
+          "x": 880,
+          "y": 600
+        },
+        {
+          "x": 760,
+          "y": 720
+        },
+        {
+          "x": 760,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "1500",
+      "name": "Summit",
+      "color": "#0B790A",
+      "points": [
+        {
+          "x": 760,
+          "y": 420
+        },
+        {
+          "x": 840,
+          "y": 340
+        },
+        {
+          "x": 840,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "1900",
+      "name": "Cherry / Sylvania Ave",
+      "color": "#B5786B",
+      "points": [
+        {
+          "x": 760,
+          "y": 420
+        },
+        {
+          "x": 760,
+          "y": 280
+        },
+        {
+          "x": 720,
+          "y": 240
+        },
+        {
+          "x": 400,
+          "y": 240
+        },
+        {
+          "x": 360,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "2000",
+      "name": "Central / Collingwood",
+      "color": "#8810FF",
+      "points": [
+        {
+          "x": 760,
+          "y": 420
+        },
+        {
+          "x": 760,
+          "y": 340
+        },
+        {
+          "x": 740,
+          "y": 320
+        },
+        {
+          "x": 100,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "3100",
+      "name": "Maumee",
+      "color": "#FF00FF",
+      "points": [
+        {
+          "x": 760,
+          "y": 420
+        },
+        {
+          "x": 660,
+          "y": 520
+        },
+        {
+          "x": 660,
+          "y": 550
+        },
+        {
+          "x": 550,
+          "y": 660
+        },
+        {
+          "x": 320,
+          "y": 660
+        },
+        {
+          "x": 260,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "3200",
+      "name": "South / Airport",
+      "color": "#BE5609",
+      "points": [
+        {
+          "x": 760,
+          "y": 420
+        },
+        {
+          "x": 660,
+          "y": 520
+        },
+        {
+          "x": 140,
+          "y": 520
+        },
+        {
+          "x": 100,
+          "y": 560
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown-hub",
+      "name": "Downtown Transit Hub",
+      "x": 760,
+      "y": 420,
+      "lines": ["0200", "0500", "1000", "1500", "1900", "2000", "3100", "3200"],
+      "label": {
+        "x": 795,
+        "y": 420,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "franklin-park-mall",
+      "name": "Franklin Park Mall",
+      "x": 360,
+      "y": 200,
+      "lines": ["0200", "1900"],
+      "label": {
+        "x": 360,
+        "y": 165,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "flower-hospital",
+      "name": "Flower Hospital",
+      "x": 140,
+      "y": 200,
+      "lines": ["0200"],
+      "label": {
+        "x": 140,
+        "y": 165,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-oregon",
+      "name": "Walmart Oregon",
+      "x": 1100,
+      "y": 500,
+      "lines": ["0200"],
+      "label": {
+        "x": 1100,
+        "y": 535,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "meijer-alexis",
+      "name": "Meijer Alexis",
+      "x": 840,
+      "y": 100,
+      "lines": ["1500"],
+      "label": {
+        "x": 840,
+        "y": 65,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-central",
+      "name": "Walmart Central",
+      "x": 220,
+      "y": 380,
+      "lines": ["0500"],
+      "label": {
+        "x": 190,
+        "y": 380,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "meijer-central",
+      "name": "Meijer Central",
+      "x": 100,
+      "y": 320,
+      "lines": ["2000"],
+      "label": {
+        "x": 100,
+        "y": 285,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "kroger-holland",
+      "name": "Kroger Holland",
+      "x": 100,
+      "y": 560,
+      "lines": ["3200"],
+      "label": {
+        "x": 100,
+        "y": 595,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "meijer-maumee",
+      "name": "Meijer Maumee",
+      "x": 260,
+      "y": 720,
+      "lines": ["3100"],
+      "label": {
+        "x": 260,
+        "y": 755,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "amazon-rossford",
+      "name": "Amazon Rossford",
+      "x": 760,
+      "y": 780,
+      "lines": ["1000"],
+      "label": {
+        "x": 760,
+        "y": 815,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "0200": ["flower-hospital", "franklin-park-mall", "downtown-hub", "walmart-oregon"],
+    "0500": ["downtown-hub", "walmart-central"],
+    "1000": ["downtown-hub", "amazon-rossford"],
+    "1500": ["downtown-hub", "meijer-alexis"],
+    "1900": ["downtown-hub", "franklin-park-mall"],
+    "2000": ["downtown-hub", "meijer-central"],
+    "3100": ["downtown-hub", "meijer-maumee"],
+    "3200": ["downtown-hub", "kroger-holland"]
+  },
+  "stationAliases": {
+    "id:0746": "downtown-hub",
+    "id:1906": "downtown-hub",
+    "id:3461": "downtown-hub",
+    "id:27": "franklin-park-mall",
+    "id:741": "flower-hospital",
+    "id:3593": "walmart-oregon",
+    "id:172": "meijer-alexis",
+    "id:90": "walmart-central",
+    "id:116": "meijer-central",
+    "id:3539": "kroger-holland",
+    "id:3471": "meijer-maumee",
+    "id:3468": "amazon-rossford"
+  },
+  "badges": [
+    {
+      "line": "0200",
+      "num": "2",
+      "x": 480,
+      "y": 168,
+      "color": "#800080",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "0500",
+      "num": "5",
+      "x": 480,
+      "y": 452,
+      "color": "#FF1E0E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1000",
+      "num": "10",
+      "x": 912,
+      "y": 570,
+      "color": "#F9A675",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1500",
+      "num": "15",
+      "x": 872,
+      "y": 220,
+      "color": "#0B790A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1900",
+      "num": "19",
+      "x": 560,
+      "y": 272,
+      "color": "#B5786B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2000",
+      "num": "20",
+      "x": 480,
+      "y": 288,
+      "color": "#8810FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3100",
+      "num": "31",
+      "x": 470,
+      "y": 692,
+      "color": "#FF00FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3200",
+      "num": "32",
+      "x": 470,
+      "y": 488,
+      "color": "#BE5609",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1180,
+      "minY": 30,
+      "maxY": 900
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -83.72,
+    "refLonEast": -83.46,
+    "refXWest": 80,
+    "refXEast": 1100,
+    "refLatNorth": 41.72,
+    "refLatSouth": 41.547,
+    "refYNorth": 100,
+    "refYSouth": 780
+  },
+  "stationIndex": [
+    {
+      "id": "3468",
+      "schematicId": "amazon-rossford",
+      "name": "Amazon Rossford",
+      "lat": 41.546958923339844,
+      "lon": -83.57910919189453,
+      "lines": ["1000"],
+      "platformIds": ["3468"],
+      "departureRouteIds": ["1000"]
+    },
+    {
+      "id": "downtown-hub",
+      "schematicId": "downtown-hub",
+      "name": "Downtown Transit Hub",
+      "lat": 41.65655517578125,
+      "lon": -83.53237915039062,
+      "lines": ["0200", "0500", "1000", "1500", "1900", "2000", "3100", "3200"],
+      "platformIds": ["0746", "1906", "3461"],
+      "departureRouteIds": [
+        "0200",
+        "0500",
+        "1000",
+        "1200",
+        "1500",
+        "1600",
+        "1700",
+        "1800",
+        "1900",
+        "2000",
+        "2200",
+        "2600",
+        "2700",
+        "3100",
+        "3200",
+        "3300",
+        "3400"
+      ]
+    },
+    {
+      "id": "741",
+      "schematicId": "flower-hospital",
+      "name": "Flower Hospital",
+      "lat": 41.707210540771484,
+      "lon": -83.69325256347656,
+      "lines": ["0200"],
+      "platformIds": ["741"],
+      "departureRouteIds": ["0200"]
+    },
+    {
+      "id": "27",
+      "schematicId": "franklin-park-mall",
+      "name": "Franklin Park Mall",
+      "lat": 41.694114685058594,
+      "lon": -83.63721466064453,
+      "lines": ["0200", "1900"],
+      "platformIds": ["27"],
+      "departureRouteIds": ["0200", "0300", "1700", "1900", "2200"]
+    },
+    {
+      "id": "3539",
+      "schematicId": "kroger-holland",
+      "name": "Kroger Holland",
+      "lat": 41.60947036743164,
+      "lon": -83.71055603027344,
+      "lines": ["3200"],
+      "platformIds": ["3539"],
+      "departureRouteIds": ["3200"]
+    },
+    {
+      "id": "172",
+      "schematicId": "meijer-alexis",
+      "name": "Meijer Alexis",
+      "lat": 41.722007751464844,
+      "lon": -83.51119995117188,
+      "lines": ["1500"],
+      "platformIds": ["172"],
+      "departureRouteIds": ["1500", "1600", "1800"]
+    },
+    {
+      "id": "116",
+      "schematicId": "meijer-central",
+      "name": "Meijer Central",
+      "lat": 41.67609786987305,
+      "lon": -83.71688842773438,
+      "lines": ["2000"],
+      "platformIds": ["116"],
+      "departureRouteIds": ["2000"]
+    },
+    {
+      "id": "3471",
+      "schematicId": "meijer-maumee",
+      "name": "Meijer Maumee",
+      "lat": 41.58052062988281,
+      "lon": -83.66576385498047,
+      "lines": ["3100"],
+      "platformIds": ["3471"],
+      "departureRouteIds": ["3100"]
+    },
+    {
+      "id": "90",
+      "schematicId": "walmart-central",
+      "name": "Walmart Central",
+      "lat": 41.67456817626953,
+      "lon": -83.682373046875,
+      "lines": ["0500"],
+      "platformIds": ["90"],
+      "departureRouteIds": ["0500", "2700"]
+    },
+    {
+      "id": "3593",
+      "schematicId": "walmart-oregon",
+      "name": "Walmart Oregon",
+      "lat": 41.637413024902344,
+      "lon": -83.4601058959961,
+      "lines": ["0200"],
+      "platformIds": ["3593"],
+      "departureRouteIds": ["0200"]
+    }
+  ]
+}
