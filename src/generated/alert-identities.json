@@ -3066,6 +3066,17 @@
       },
       "tripBuckets": 1
     },
+    "sandy-area-metro": {
+      "sourceHash": "d6831ecbf6362c295e7fbdf37c48a9576cf6404e2eb578b3176b053751a7d5b9",
+      "generation": "34a74460819d21dba8490f37d9fd47bfa385ed809e6aabae764c5450d71ecd6c",
+      "trips": {
+        "0": {
+          "hash": "492aeb321e7dae30bbdd8d783965a5c1a88a603a5679a3cbd24f5371cd8888ec",
+          "bytes": 1457
+        }
+      },
+      "tripBuckets": 1
+    },
     "santa-clarita-transit": {
       "sourceHash": "9dfc3148f77a88fbc24dc190de603616e96e3cd87400f49c709d74e761d28184",
       "generation": "ab650337cde5ef4d41e5641304507b8ca58b64094cb4d1cc08f78829ee37df3c",

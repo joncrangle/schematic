@@ -1,0 +1,717 @@
+{
+  "viewBoxWidth": 1360,
+  "viewBoxHeight": 880,
+  "lines": [
+    {
+      "id": "EXP",
+      "name": "Sandy Local & Gresham Express",
+      "color": "#D2232A",
+      "points": [
+        {
+          "x": 640,
+          "y": 450
+        },
+        {
+          "x": 400,
+          "y": 450
+        },
+        {
+          "x": 180,
+          "y": 230
+        }
+      ]
+    },
+    {
+      "id": "CTC",
+      "name": "Clackamas Town Center",
+      "color": "#E377C2",
+      "points": [
+        {
+          "x": 640,
+          "y": 458
+        },
+        {
+          "x": 400,
+          "y": 458
+        },
+        {
+          "x": 80,
+          "y": 458
+        }
+      ]
+    },
+    {
+      "id": "EVS",
+      "name": "Estacada Village Shuttle",
+      "color": "#17BECF",
+      "points": [
+        {
+          "x": 640,
+          "y": 450
+        },
+        {
+          "x": 580,
+          "y": 640
+        },
+        {
+          "x": 480,
+          "y": 740
+        },
+        {
+          "x": 400,
+          "y": 820
+        }
+      ]
+    },
+    {
+      "id": "VS",
+      "name": "Village Shuttle",
+      "color": "#0E7C8B",
+      "points": [
+        {
+          "x": 520,
+          "y": 450
+        },
+        {
+          "x": 640,
+          "y": 450
+        },
+        {
+          "x": 740,
+          "y": 540
+        },
+        {
+          "x": 820,
+          "y": 458
+        },
+        {
+          "x": 1140,
+          "y": 458
+        }
+      ]
+    },
+    {
+      "id": "SS",
+      "name": "Shopper Shuttle",
+      "color": "#FF7F0E",
+      "points": [
+        {
+          "x": 520,
+          "y": 450
+        },
+        {
+          "x": 520,
+          "y": 560
+        },
+        {
+          "x": 580,
+          "y": 640
+        },
+        {
+          "x": 640,
+          "y": 450
+        },
+        {
+          "x": 580,
+          "y": 320
+        },
+        {
+          "x": 520,
+          "y": 450
+        }
+      ]
+    },
+    {
+      "id": "MHX",
+      "name": "Mt. Hood Express",
+      "color": "#2CA02C",
+      "points": [
+        {
+          "x": 520,
+          "y": 450
+        },
+        {
+          "x": 1140,
+          "y": 450
+        },
+        {
+          "x": 1240,
+          "y": 350
+        },
+        {
+          "x": 1310,
+          "y": 260
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "sandy-transit-center",
+      "name": "Sandy Transit Center",
+      "x": 640,
+      "y": 450,
+      "lines": ["EXP", "CTC", "EVS", "VS", "SS", "MHX"],
+      "label": {
+        "x": 655,
+        "y": 425,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "operations-center",
+      "name": "Operations Center",
+      "x": 520,
+      "y": 450,
+      "lines": ["MHX", "VS", "SS", "EVS"],
+      "label": {
+        "x": 505,
+        "y": 430,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "se-362nd",
+      "name": "SE 362nd Dr",
+      "x": 400,
+      "y": 450,
+      "lines": ["EXP", "CTC", "MHX", "VS"],
+      "label": {
+        "x": 400,
+        "y": 490,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "boring",
+      "name": "Boring",
+      "x": 280,
+      "y": 458,
+      "lines": ["CTC"],
+      "label": {
+        "x": 280,
+        "y": 490,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "damascus",
+      "name": "Damascus Safeway",
+      "x": 180,
+      "y": 458,
+      "lines": ["CTC"],
+      "label": {
+        "x": 180,
+        "y": 510,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "clackamas-town-center",
+      "name": "Clackamas Town Center",
+      "x": 80,
+      "y": 458,
+      "lines": ["CTC"],
+      "label": {
+        "x": 40,
+        "y": 425,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "gresham-transit-center",
+      "name": "Gresham Transit Center",
+      "x": 180,
+      "y": 230,
+      "lines": ["EXP"],
+      "label": {
+        "x": 202,
+        "y": 225,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "sandy-high-school",
+      "name": "Sandy High School",
+      "x": 580,
+      "y": 320,
+      "lines": ["SS"],
+      "label": {
+        "x": 580,
+        "y": 295,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fred-meyer",
+      "name": "Fred Meyer",
+      "x": 520,
+      "y": 560,
+      "lines": ["SS", "EVS"],
+      "label": {
+        "x": 502,
+        "y": 565,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cascadia-village",
+      "name": "Cascadia Village",
+      "x": 580,
+      "y": 640,
+      "lines": ["EVS", "SS"],
+      "label": {
+        "x": 600,
+        "y": 662,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "eagle-creek",
+      "name": "Eagle Creek",
+      "x": 480,
+      "y": 740,
+      "lines": ["EVS"],
+      "label": {
+        "x": 500,
+        "y": 752,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "estacada-city-hall",
+      "name": "Estacada City Hall",
+      "x": 400,
+      "y": 820,
+      "lines": ["EVS"],
+      "label": {
+        "x": 420,
+        "y": 832,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "vista-loop",
+      "name": "Vista Loop",
+      "x": 740,
+      "y": 540,
+      "lines": ["VS"],
+      "label": {
+        "x": 760,
+        "y": 562,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "alder-creek",
+      "name": "Alder Creek",
+      "x": 820,
+      "y": 454,
+      "lines": ["MHX", "VS"],
+      "label": {
+        "x": 820,
+        "y": 420,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hoodland",
+      "name": "Hoodland",
+      "x": 940,
+      "y": 454,
+      "lines": ["MHX", "VS"],
+      "label": {
+        "x": 940,
+        "y": 494,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "welches",
+      "name": "Welches",
+      "x": 1040,
+      "y": 454,
+      "lines": ["MHX", "VS"],
+      "label": {
+        "x": 1040,
+        "y": 420,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rhododendron",
+      "name": "Rhododendron",
+      "x": 1140,
+      "y": 454,
+      "lines": ["MHX", "VS"],
+      "label": {
+        "x": 1140,
+        "y": 494,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "government-camp",
+      "name": "Government Camp",
+      "x": 1240,
+      "y": 350,
+      "lines": ["MHX"],
+      "label": {
+        "x": 1220,
+        "y": 345,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "timberline-lodge",
+      "name": "Timberline Lodge",
+      "x": 1310,
+      "y": 260,
+      "lines": ["MHX"],
+      "label": {
+        "x": 1290,
+        "y": 255,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "EXP": ["sandy-transit-center", "se-362nd", "gresham-transit-center"],
+    "CTC": ["sandy-transit-center", "se-362nd", "boring", "damascus", "clackamas-town-center"],
+    "EVS": [
+      "sandy-transit-center",
+      "operations-center",
+      "fred-meyer",
+      "cascadia-village",
+      "eagle-creek",
+      "estacada-city-hall"
+    ],
+    "VS": [
+      "operations-center",
+      "se-362nd",
+      "sandy-transit-center",
+      "vista-loop",
+      "alder-creek",
+      "hoodland",
+      "welches",
+      "rhododendron"
+    ],
+    "SS": [
+      "operations-center",
+      "fred-meyer",
+      "cascadia-village",
+      "sandy-transit-center",
+      "sandy-high-school"
+    ],
+    "MHX": [
+      "operations-center",
+      "se-362nd",
+      "sandy-transit-center",
+      "alder-creek",
+      "hoodland",
+      "welches",
+      "rhododendron",
+      "government-camp",
+      "timberline-lodge"
+    ]
+  },
+  "badges": [
+    {
+      "line": "EXP",
+      "num": "EXP",
+      "x": 262,
+      "y": 312,
+      "color": "#D2232A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "CTC",
+      "num": "CTC",
+      "x": 230,
+      "y": 436,
+      "color": "#E377C2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "EVS",
+      "num": "EVS",
+      "x": 440,
+      "y": 780,
+      "color": "#17BECF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "VS",
+      "num": "VS",
+      "x": 790,
+      "y": 540,
+      "color": "#0E7C8B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "SS",
+      "num": "SS",
+      "x": 610,
+      "y": 360,
+      "color": "#FF7F0E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "MHX",
+      "num": "MHX",
+      "x": 1190,
+      "y": 400,
+      "color": "#2CA02C",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1340,
+      "minY": 190,
+      "maxY": 860
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.5738,
+    "refLonEast": -121.709,
+    "refXWest": 80,
+    "refXEast": 1310,
+    "refLatNorth": 45.5029,
+    "refLatSouth": 45.2861,
+    "refYNorth": 230,
+    "refYSouth": 820
+  },
+  "stationIndex": [
+    {
+      "id": "123349",
+      "schematicId": "alder-creek",
+      "name": "Alder Creek",
+      "lat": 45.37725545,
+      "lon": -122.0999292,
+      "lines": ["MHX", "VS"],
+      "platformIds": ["123349"],
+      "departureRouteIds": ["3996", "9556"]
+    },
+    {
+      "id": "160634",
+      "schematicId": "boring",
+      "name": "Boring",
+      "lat": 45.432632866,
+      "lon": -122.369567465,
+      "lines": ["CTC"],
+      "platformIds": ["160634"],
+      "departureRouteIds": ["8747"]
+    },
+    {
+      "id": "cascadia-village",
+      "schematicId": "cascadia-village",
+      "name": "Cascadia Village",
+      "lat": 45.385747,
+      "lon": -122.261029,
+      "lines": ["EVS", "SS"],
+      "platformIds": ["123324", "152529"],
+      "departureRouteIds": ["5973", "8169"]
+    },
+    {
+      "id": "clackamas-town-center",
+      "schematicId": "clackamas-town-center",
+      "name": "Clackamas Town Center",
+      "lat": 45.437512014,
+      "lon": -122.573786124,
+      "lines": ["CTC"],
+      "platformIds": ["160645", "160646"],
+      "departureRouteIds": ["8747"]
+    },
+    {
+      "id": "160651",
+      "schematicId": "damascus",
+      "name": "Damascus Safeway",
+      "lat": 45.41774099,
+      "lon": -122.454642288,
+      "lines": ["CTC"],
+      "platformIds": ["160651"],
+      "departureRouteIds": ["8747"]
+    },
+    {
+      "id": "eagle-creek",
+      "schematicId": "eagle-creek",
+      "name": "Eagle Creek",
+      "lat": 45.358269095,
+      "lon": -122.354069608,
+      "lines": ["EVS"],
+      "platformIds": ["123300", "194766"],
+      "departureRouteIds": ["8169"]
+    },
+    {
+      "id": "123291",
+      "schematicId": "estacada-city-hall",
+      "name": "Estacada City Hall",
+      "lat": 45.28606826,
+      "lon": -122.334203571,
+      "lines": ["EVS"],
+      "platformIds": ["123291"],
+      "departureRouteIds": ["8169"]
+    },
+    {
+      "id": "fred-meyer",
+      "schematicId": "fred-meyer",
+      "name": "Fred Meyer",
+      "lat": 45.40277991,
+      "lon": -122.294601035,
+      "lines": ["EVS", "SS"],
+      "platformIds": ["123336", "123355"],
+      "departureRouteIds": ["3996", "5973", "8169"]
+    },
+    {
+      "id": "government-camp",
+      "schematicId": "government-camp",
+      "name": "Government Camp",
+      "lat": 45.303550248,
+      "lon": -121.765692096,
+      "lines": ["MHX"],
+      "platformIds": ["123330", "194794"],
+      "departureRouteIds": ["3996"]
+    },
+    {
+      "id": "123286",
+      "schematicId": "gresham-transit-center",
+      "name": "Gresham Transit Center",
+      "lat": 45.502862068,
+      "lon": -122.427186155,
+      "lines": ["EXP"],
+      "platformIds": ["123286"],
+      "departureRouteIds": ["3994"]
+    },
+    {
+      "id": "hoodland",
+      "schematicId": "hoodland",
+      "name": "Hoodland",
+      "lat": 45.35957666,
+      "lon": -121.9966669,
+      "lines": ["MHX", "VS"],
+      "platformIds": ["123350", "194868"],
+      "departureRouteIds": ["3996", "9556"]
+    },
+    {
+      "id": "operations-center",
+      "schematicId": "operations-center",
+      "name": "Operations Center",
+      "lat": 45.403053351,
+      "lon": -122.297095104,
+      "lines": ["EVS", "MHX", "SS", "VS"],
+      "platformIds": ["123329", "152526"],
+      "departureRouteIds": ["3996", "5973", "8169", "9556"]
+    },
+    {
+      "id": "rhododendron",
+      "schematicId": "rhododendron",
+      "name": "Rhododendron",
+      "lat": 45.32918749,
+      "lon": -121.910902245,
+      "lines": ["MHX", "VS"],
+      "platformIds": ["123352", "123364"],
+      "departureRouteIds": ["3996", "9556"]
+    },
+    {
+      "id": "sandy-high-school",
+      "schematicId": "sandy-high-school",
+      "name": "Sandy High School",
+      "lat": 45.406600812,
+      "lon": -122.275911464,
+      "lines": ["SS"],
+      "platformIds": ["123342", "133357"],
+      "departureRouteIds": ["5973"]
+    },
+    {
+      "id": "123344",
+      "schematicId": "sandy-transit-center",
+      "name": "Sandy Transit Center",
+      "lat": 45.39674314,
+      "lon": -122.258695939,
+      "lines": ["CTC", "EVS", "EXP", "MHX", "SS", "VS"],
+      "platformIds": ["123344"],
+      "departureRouteIds": ["3994", "3996", "8169", "8747", "9556"]
+    },
+    {
+      "id": "se-362nd",
+      "schematicId": "se-362nd",
+      "name": "SE 362nd Dr",
+      "lat": 45.405302825,
+      "lon": -122.292913397,
+      "lines": ["CTC", "EXP", "MHX", "VS"],
+      "platformIds": ["123271", "160629", "194739"],
+      "departureRouteIds": ["3994", "3996", "8169", "8747", "9556"]
+    },
+    {
+      "id": "123361",
+      "schematicId": "timberline-lodge",
+      "name": "Timberline Lodge",
+      "lat": 45.33067321,
+      "lon": -121.7089955,
+      "lines": ["MHX"],
+      "platformIds": ["123361"],
+      "departureRouteIds": ["3996"]
+    },
+    {
+      "id": "vista-loop",
+      "schematicId": "vista-loop",
+      "name": "Vista Loop",
+      "lat": 45.391407315,
+      "lon": -122.243414392,
+      "lines": ["VS"],
+      "platformIds": ["152524", "194855"],
+      "departureRouteIds": ["9556"]
+    },
+    {
+      "id": "welches",
+      "schematicId": "welches",
+      "name": "Welches",
+      "lat": 45.347618297,
+      "lon": -121.963813601,
+      "lines": ["MHX", "VS"],
+      "platformIds": ["123351", "194869"],
+      "departureRouteIds": ["3996", "9556"]
+    }
+  ],
+  "stationAliases": {
+    "id:123344": "sandy-transit-center",
+    "id:152526": "operations-center",
+    "id:123329": "operations-center",
+    "id:123271": "se-362nd",
+    "id:194739": "se-362nd",
+    "id:160629": "se-362nd",
+    "id:160634": "boring",
+    "id:160651": "damascus",
+    "id:160645": "clackamas-town-center",
+    "id:160646": "clackamas-town-center",
+    "id:123286": "gresham-transit-center",
+    "id:123342": "sandy-high-school",
+    "id:123355": "fred-meyer",
+    "id:123336": "fred-meyer",
+    "id:123324": "cascadia-village",
+    "id:152529": "cascadia-village",
+    "id:123300": "eagle-creek",
+    "id:194766": "eagle-creek",
+    "id:123291": "estacada-city-hall",
+    "id:152524": "vista-loop",
+    "id:194855": "vista-loop",
+    "id:123349": "alder-creek",
+    "id:123350": "hoodland",
+    "id:194868": "hoodland",
+    "id:123351": "welches",
+    "id:194869": "welches",
+    "id:123352": "rhododendron",
+    "id:123364": "rhododendron",
+    "id:123330": "government-camp",
+    "id:194794": "government-camp",
+    "id:123361": "timberline-lodge"
+  }
+}
