@@ -4132,6 +4132,69 @@
         ]
       }
     },
+    "slo-rta": {
+      "sourceHash": "ce01df5805b8ec21588fc20cd2c2f5ed647a066a28e107b76e00ec634d9ccc1e",
+      "serviceDates": {
+        "from": "20261220",
+        "to": "20271231"
+      },
+      "packs": [
+        {
+          "hash": "0ab2dd247105cb872ccb5e3c5b522dab6561c2ea8ff0ea833ce42acf3d126b91",
+          "bytes": 35076
+        }
+      ],
+      "routes": {
+        "21": [
+          0
+        ],
+        "24": [
+          0
+        ],
+        "27": [
+          0
+        ],
+        "28": [
+          0
+        ],
+        "31": [
+          0
+        ],
+        "10N": [
+          0
+        ],
+        "10S": [
+          0
+        ],
+        "12N": [
+          0
+        ],
+        "12S": [
+          0
+        ],
+        "14N": [
+          0
+        ],
+        "15N": [
+          0
+        ],
+        "15S": [
+          0
+        ],
+        "9N": [
+          0
+        ],
+        "9S": [
+          0
+        ],
+        "A": [
+          0
+        ],
+        "B": [
+          0
+        ]
+      }
+    },
     "soltrans": {
       "sourceHash": "07d936a6c0ed1f9bb16958a2a43f3c4c9bbfb91cd011aac3ae81e93a1d56c5fe",
       "serviceDates": {
