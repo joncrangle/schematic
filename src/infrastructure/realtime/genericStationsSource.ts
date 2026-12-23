@@ -1893,12 +1893,11 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     const end = stationByStop.get(terminal.stopId);
     if (end && end.id !== station.id) return end.name;
     if (isUnsignedLoop(terminal, routeId)) return undefined;
-    const headsign = scheduledHeadsignDestination(
-      terminal.headsign,
-      routeId,
-      terminal.routeShortName,
-    );
-    if (!end && isUnlabelled && endsUnnamed(terminal)) return stopNames.get(terminal.stopId);
+    const headsign = isPlaceless(terminal, routeId)
+      ? undefined
+      : scheduledHeadsignDestination(terminal.headsign, routeId, terminal.routeShortName);
+    if (!end && isUnlabelled && endsUnnamed(terminal, routeId))
+      return stopNames.get(terminal.stopId);
     if (!end || (headsign && !sameName(headsign, station.name))) return headsign;
     // The trip calls at two of this station's stops, so its last stop is all a blank row can name.
     const isBlank =
@@ -1979,9 +1978,9 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     if (!terminal || !closesPattern(terminal)) return false;
     const hub = stationByStop.get(terminal.stopId);
     return (
-      !terminal.headsign ||
-      isUninformativeLoopSign(terminal.headsign, routeId, terminal.routeShortName) ||
-      (hub !== undefined && sameName(terminal.headsign, hub.name))
+      isPlaceless(terminal, routeId) ||
+      isUninformativeLoopSign(terminal.headsign!) ||
+      (hub !== undefined && sameName(terminal.headsign!, hub.name))
     );
   };
   const staticRouteId = (routeId: string): string => {
@@ -2589,15 +2588,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       const signedDirection =
         headsign || label || scheduledDestination || loops
           ? ""
-          : scheduledHeadsignDirection(terminal?.headsign, targetRouteId, terminal?.routeShortName);
-      const loops =
-        isUnsignedLoop(terminal, targetRouteId) ||
-        rawDirection === "loop" ||
-        (!terminal &&
-          (isAddedLoop(prediction, station) ||
-            (prediction.runsWholeLine === true &&
-              predLineId !== undefined &&
-              opts.ringLineIds?.has(predLineId) === true)));
+          : liveDirection ||
+            scheduledHeadsignDirection(terminal?.headsign, targetRouteId, terminal?.routeShortName);
       const number = routeNumber(prediction.routeId);
       const key = JSON.stringify([
         predLineId,

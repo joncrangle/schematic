@@ -1,5 +1,6 @@
 pub mod anyride_messages;
 mod bustime_service_bulletins;
+pub mod bustime_text_bulletins;
 pub mod calendar_posting_advisories;
 pub mod cms_collapsible_notices;
 pub mod connexionz_service_alerts;

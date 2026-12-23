@@ -393,6 +393,7 @@ export const JsonAlertParserSchema = Schema.Union([
   Schema.Literal("tripshot-rider-notices"),
   Schema.Literal("service-message-list"),
   Schema.Literal("bustime-service-bulletins"),
+  Schema.Literal("peak-transit-notices"),
   Schema.Literal("etaspot-announcements"),
   Schema.Literal("downtowner-announcements"),
   Schema.Literal("opentripplanner-subway-alerts"),
@@ -1507,6 +1508,20 @@ const stationDeparturesFeedSchema = Schema.Struct({
     if (feed.pageToken && !feed.responseMapping)
       return { path: ["pageToken"], issue: "requires responseMapping" };
     const { timeFormat, timeZone, dateField } = feed.responseMapping ?? {};
+    if (
+      feed.addsToTripFeed &&
+      (feed.method === "POST" || !timeZone || !feed.responseMapping?.tripIdField)
+    )
+      return {
+        path: ["addsToTripFeed"],
+        issue: "requires GET and a responseMapping with timeZone and tripIdField",
+      };
+    const { cancellations } = feed.addsToTripFeed ?? {};
+    if (cancellations && new URL(cancellations.url).origin !== new URL(feed.url).origin)
+      return {
+        path: ["addsToTripFeed", "cancellations", "url"],
+        issue: "must share the feed's origin",
+      };
     if (feed.responseMapping?.untrackedPattern && !feed.responseMapping.realtimeMarkerField)
       return {
         path: ["responseMapping", "untrackedPattern"],

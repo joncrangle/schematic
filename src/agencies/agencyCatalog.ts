@@ -146,6 +146,14 @@ import catbusManifestRaw from "./us/sc/catbus/manifest.json";
 import catbusSchematicRaw from "./us/sc/catbus/schematic.json";
 import jumpAroundCarsonManifestRaw from "./us/nv/jump-around-carson/manifest.json";
 import jumpAroundCarsonSchematicRaw from "./us/nv/jump-around-carson/schematic.json";
+import mountainRidesManifestRaw from "./us/id/mountain-rides/manifest.json";
+import mountainRidesSchematicRaw from "./us/id/mountain-rides/schematic.json";
+import fairfaxCueManifestRaw from "./us/va/fairfax-cue/manifest.json";
+import fairfaxCueSchematicRaw from "./us/va/fairfax-cue/schematic.json";
+import glacierValleyTransitManifestRaw from "./us/ak/glacier-valley-transit/manifest.json";
+import glacierValleyTransitSchematicRaw from "./us/ak/glacier-valley-transit/schematic.json";
+import fallsrideManifestRaw from "./us/tx/fallsride/manifest.json";
+import fallsrideSchematicRaw from "./us/tx/fallsride/schematic.json";
 import fondDuLacManifestRaw from "./us/wi/fond-du-lac-area-transit/manifest.json";
 import fondDuLacSchematicRaw from "./us/wi/fond-du-lac-area-transit/schematic.json";
 import valleyMetroRgvManifestRaw from "./us/tx/valley-metro-rgv/manifest.json";
@@ -238,6 +246,14 @@ import murfreesboroTransitManifestRaw from "./us/tn/murfreesboro-transit/manifes
 import murfreesboroTransitSchematicRaw from "./us/tn/murfreesboro-transit/schematic.json";
 import gojoJonesboroManifestRaw from "./us/ar/gojo-jonesboro/manifest.json";
 import gojoJonesboroSchematicRaw from "./us/ar/gojo-jonesboro/schematic.json";
+import benFranklinTransitManifestRaw from "./us/wa/ben-franklin-transit/manifest.json";
+import benFranklinTransitSchematicRaw from "./us/wa/ben-franklin-transit/schematic.json";
+import startranManifestRaw from "./us/ne/startran/manifest.json";
+import startranSchematicRaw from "./us/ne/startran/schematic.json";
+import omahaMetroManifestRaw from "./us/ne/omaha-metro/manifest.json";
+import omahaMetroSchematicRaw from "./us/ne/omaha-metro/schematic.json";
+import cuTransitManifestRaw from "./us/mo/cu-transit/manifest.json";
+import cuTransitSchematicRaw from "./us/mo/cu-transit/schematic.json";
 import codiacManifestRaw from "./ca/nb/codiac/manifest.json";
 import codiacSchematicRaw from "./ca/nb/codiac/schematic.json";
 import whitecourtManifestRaw from "./ca/ab/whitecourt/manifest.json";
@@ -635,6 +651,8 @@ import pierceTransitManifestRaw from "./us/wa/pierce-transit/manifest.json";
 import pierceTransitSchematicRaw from "./us/wa/pierce-transit/schematic.json";
 import sunMetroManifestRaw from "./us/tx/sun-metro/manifest.json";
 import sunMetroSchematicRaw from "./us/tx/sun-metro/schematic.json";
+import riptaManifestRaw from "./us/ri/ripta/manifest.json";
+import riptaSchematicRaw from "./us/ri/ripta/schematic.json";
 import yakimaTransitManifestRaw from "./us/wa/yakima-transit/manifest.json";
 import yakimaTransitSchematicRaw from "./us/wa/yakima-transit/schematic.json";
 import stExpressManifestRaw from "./us/wa/st-express/manifest.json";
@@ -1188,6 +1206,10 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(palmettoBreezeManifestRaw, palmettoBreezeSchematicRaw),
   lazyDefinition(catbusManifestRaw, catbusSchematicRaw),
   lazyDefinition(jumpAroundCarsonManifestRaw, jumpAroundCarsonSchematicRaw),
+  lazyDefinition(mountainRidesManifestRaw, mountainRidesSchematicRaw),
+  lazyDefinition(fairfaxCueManifestRaw, fairfaxCueSchematicRaw),
+  lazyDefinition(glacierValleyTransitManifestRaw, glacierValleyTransitSchematicRaw),
+  lazyDefinition(fallsrideManifestRaw, fallsrideSchematicRaw),
   lazyDefinition(fondDuLacManifestRaw, fondDuLacSchematicRaw),
   lazyDefinition(valleyMetroRgvManifestRaw, valleyMetroRgvSchematicRaw),
   lazyDefinition(coastRtaManifestRaw, coastRtaSchematicRaw),
@@ -1380,6 +1402,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(valleyTransitWallaWallaManifestRaw, valleyTransitWallaWallaSchematicRaw),
   lazyDefinition(pierceTransitManifestRaw, pierceTransitSchematicRaw),
   lazyDefinition(sunMetroManifestRaw, sunMetroSchematicRaw),
+  lazyDefinition(riptaManifestRaw, riptaSchematicRaw),
   lazyDefinition(yakimaTransitManifestRaw, yakimaTransitSchematicRaw),
   lazyDefinition(metrolinkTulsaManifestRaw, metrolinkTulsaSchematicRaw),
   lazyDefinition(intercityTransitManifestRaw, intercityTransitSchematicRaw),

@@ -9390,6 +9390,45 @@
     }
   },
   {
+    "id": "flixbus-us-sf-bay-ferry-soltrans-vallejotransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Vallejo Transit Center",
+        "feedStopIds": [
+          "f1c6978c-caba-4485-a80b-1fdd5d7e9d4a"
+        ]
+      },
+      {
+        "agencyId": "sf-bay-ferry",
+        "stationName": "Vallejo",
+        "stationId": "vallejo"
+      },
+      {
+        "agencyId": "soltrans",
+        "stationName": "Vallejo Transit Center",
+        "stationId": "vallejo-transit-center",
+        "feedStopIds": [
+          "311",
+          "312",
+          "477",
+          "575",
+          "576"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "soltrans": {
+        "dx": 79.3,
+        "dy": -28
+      },
+      "sf-bay-ferry": {
+        "dx": -68.9,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "flixbus-us-shore-transit-umes",
     "endpoints": [
       {

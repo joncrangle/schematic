@@ -278,11 +278,9 @@ export function decodeMappedStationDepartures(
       const scheduledTime = scheduled ?? predictedTime;
       const sign = trimmedString(mappedField(departure, mapping.headsignField)) ?? headsign;
       const departureHeadsign =
-        trimmedString(mappedField(departure, mapping.headsignField)) ?? headsign;
-      const marker = trimmedString(mappedField(departure, mapping.realtimeMarkerField));
-      const isTracked =
-        marker !== undefined &&
-        !(mapping.untrackedPattern && new RegExp(mapping.untrackedPattern, "u").test(marker));
+        sign && mapping.headsignPattern
+          ? (new RegExp(mapping.headsignPattern, "u").exec(sign)?.[1] ?? sign)
+          : sign;
       arrivals.push({
         tripId:
           trimmedString(mappedField(departure, mapping.tripIdField)) ??

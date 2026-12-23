@@ -501,6 +501,82 @@
           "effect": "NO_SERVICE"
         }
       ]
+    },
+    {
+      "name": "reads a heading-only notice with a null description",
+      "base": {
+        "routes": [
+          {
+            "shortName": "7",
+            "directionList": [
+              {
+                "direction": {
+                  "name": "Outbound"
+                },
+                "serviceInterruptionKeys": ["A"]
+              }
+            ]
+          }
+        ],
+        "serviceInterruptions": [
+          {
+            "key": "A",
+            "name": "Road works",
+            "description": null,
+            "startDateUtc": "2027-01-10T12:00:00Z",
+            "endDateUtc": null,
+            "dailyStartTime": "00:00:00",
+            "dailyEndTime": "23:59:59"
+          }
+        ]
+      },
+      "news": [
+        {
+          "newsId": 8,
+          "title": "Route 7 stop closure",
+          "friendlyUrl": "stop-closure",
+          "publishDateUtc": "2027-01-10T12:00:00Z",
+          "routes": ["7"],
+          "affectsAllRoutes": false
+        }
+      ],
+      "details": {
+        "8": "<div class=\"form-title\">Route 7 stop closure</div><div class=\"note-editable\"><p>Stop #1042 is closed. Catch bus at stop #1043.</p></div>"
+      },
+      "expected": [
+        {
+          "id": "interruption:A",
+          "title": "Road works",
+          "description": "Road works",
+          "start_time": "2027-01-10T12:00:00Z",
+          "routes": ["7"],
+          "effect": "DETOUR",
+          "targets": [
+            {
+              "routeId": "7",
+              "directionText": "Outbound"
+            }
+          ]
+        },
+        {
+          "id": "news:8",
+          "title": "Route 7 stop closure",
+          "description": "Stop #1042 is closed. Catch bus at stop #1043.",
+          "publishDateUtc": "2027-01-10T12:00:00Z",
+          "routes": ["7"],
+          "affectsAllRoutes": false,
+          "targets": [
+            {
+              "routeId": "7",
+              "stopId": "Stop 1042",
+              "stopCode": "1042"
+            }
+          ],
+          "stops": ["Stop 1042"],
+          "stopScoped": true,
+          "effect": "NO_SERVICE"
+        }
+      ]
     }
   ]
 }

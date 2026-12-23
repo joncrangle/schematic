@@ -2468,6 +2468,34 @@ A row that can't be read leaves the read partial. A bulletin is identified by it
 edit keeps the same incident; a name listed twice also takes its routes. The daemon has the same
 parser.
 
+## BusTime text bulletins
+
+The `bustime-text-bulletins` web parser is for a Clever Devices tracker that publishes bulletins
+only on its text pages. Declare the `eta.jsp` URL and `routeStops`, one public stop per timetable
+route ID; the route's code is that ID in capitals without spaces. A read takes each route's board,
+then each listed bulletin's page, four requests at a time. Boards are reused for just under 15
+minutes and bulletin pages for six hours. The assembled result is reused for as long as a board is,
+so reads in between decode no page. A partial one is reused for two minutes.
+
+A bulletin takes the routes its page names, or else the routes whose boards list it. `System-Wide`
+is network-wide. A route whose board fails, or no longer names its stop, keeps its last good list and
+leaves the read partial; more than half failing fails the source. A bulletin scoped to one stop
+or direction may not show on the declared stop, so declare `coverage: "partial"`. The daemon has the
+same parser and keeps no last good page.
+
+Its notices push although the source is partial: each pushes to the routes it names, among those in
+`routeStops`, and a system-wide one to every route.
+
+## Peak Transit notices
+
+The `peak-transit-notices` JSON parser reads two answers of the Peak rider API: the notifications
+(`controller=Fcm_notifications&action=since&agency_id=<id>&topic=alerts&error=null&created=0`) and
+the banner (`controller=Agency&action=bannerDetails&agencyID=<id>`). List each as its own source,
+with the same query key as the realtime feed. The banner counts only while `bannerStatus` is 1.
+
+Most notifications carry no display window. One without an end stays listed for 92 days after it was
+posted, which is how far back the rider page asks.
+
 ## Service message lists
 
 The `service-message-list` JSON parser reads a bare array of messages with
