@@ -145,6 +145,16 @@
     "lineIds": ["Blue", "Orang", "Green", "Pink", "Purpl", "Red", "Yello", "Black", "Gray"],
     "rules": [
       {
+        "priority": 650,
+        "match": {
+          "wholeServiceStopTimezone": "America/Chicago"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
         "priority": 600,
         "raisesOnly": true,
         "match": {
@@ -193,7 +203,7 @@
           "sourceField": "category",
           "sourceValue": "notice-blocks",
           "textPatterns": [
-            "\\b(service ends early|holiday|delays?|delayed|reduced|cancel\\w*|suspen\\w*|no (bus )?service)\\b"
+            "\\b(service ends early|holiday|delays?|delayed|reduced|cancel\\w*|suspen\\w*|no (bus )?service|(?:not|\\w+n['’]t|cannot) (?:be )?(?:run|running|operat\\w*|serv\\w+|available))\\b"
           ]
         },
         "result": {
