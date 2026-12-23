@@ -1,4 +1,13 @@
-import { FIXED_HOLIDAY, HOLIDAY, key, MONTH, plain, sentencesOf, WEEKDAY } from "./datedSentences";
+import {
+  FIXED_HOLIDAY,
+  HOLIDAY,
+  key,
+  MONTH,
+  plain,
+  sentencesOf,
+  WEEKDAY,
+  WEEKDAYS,
+} from "./datedSentences";
 
 /** Built on first use, as module evaluation must stay cheap. */
 function compile() {
@@ -53,6 +62,17 @@ function compile() {
       String.raw`^[\p{L}.,&' ]+ (?<first>\d{1,2}/\d{1,2}/\d{2}(?:\d{2})?)(?: (?:and|&) (?<second>\d{1,2}/\d{1,2}/\d{2}(?:\d{2})?))?$`,
       "iu",
     ),
+    /** A sentence that stops all service on the days in the table under it. */
+    closedDaysTable:
+      /^(?:(?:all|transit|public) ){0,2}services? will not be (?:provided|available) on (?:the )?holidays listed (?:on|in) the table below:?$/iu,
+    tableRow: new RegExp(
+      String.raw`^(?<holiday>${HOLIDAY})(?<observed> \(observed\))? (?<weekday>${WEEKDAY}), (?<date>${MONTH} \d{1,2}, \d{4})$`,
+      "iu",
+    ),
+    closedRow: new RegExp(
+      String.raw`^(?<numeric>\d{2}/\d{2}/\d{4}) (?<holiday>${HOLIDAY}) [-\u2013] no service$`,
+      "iu",
+    ),
     /** Offices, ticket windows and phone lines alone, which close without their buses. */
     desks: new RegExp(
       String.raw`^(?:on ${day}, )?${desk}(?:,? (?:and )?${desk}){0,3} will be closed(?: on ${day}(?:,? (?:(?:and|&) )?(?:on )?${day}){0,4})?$`,
@@ -74,6 +94,8 @@ function compile() {
         String.raw`transit will operate on regular hours all other days except for those noted above`,
         String.raw`other transit agencies operate on their own schedules and may have modified or reduced service on holidays`,
         String.raw`routes: \(all\)`,
+        String.raw`due to the upcoming holidays,? we have (?:two|three|four) stats`,
+        String.raw`transit holiday hours:`,
         String.raw`due to the closure of (?:\p{L}+ ){1,3}(?:street|avenue|road|boulevard|drive)\b[^.;]*, the buses servicing [\p{L}\d ]+ will be relocating to .+`,
       ]
         .map((wording) => `^${wording}$`)
@@ -350,6 +372,9 @@ export function closingCalendar(title: string, text: string): string | undefined
     .map(plain)
     .filter((line) => line && !/^\[[^\]]*\]\([^)]*\)$/u.test(line));
   if (key(lines[0]) === key(title)) lines.shift();
+  if (/^no service holidays$/iu.test(plain(title))) return closedDaysTable(lines);
+  const alone = closedRows([plain(title), ...lines]);
+  if (alone) return alone;
   const about = heading.exec(plain(title))?.groups?.about;
   if (
     about === undefined ||
@@ -369,6 +394,153 @@ export function closingCalendar(title: string, text: string): string | undefined
     )
     .join("\n");
 }
+
+/** The months a holiday that states no date of its own can fall in. */
+const HOLIDAY_MONTHS: readonly (readonly [name: RegExp, months: readonly number[]])[] = [
+  [/^(?:martin|mlk)/iu, [1]],
+  [/^president/iu, [2]],
+  [/^(?:good|easter)/iu, [3, 4]],
+  [/^(?:memorial|victoria)/iu, [5]],
+  [/^juneteenth/iu, [6]],
+  [/^(?:independence|canada)/iu, [7]],
+  [/^labou?r/iu, [9]],
+  [/^(?:thanksgiving|veterans)/iu, [10, 11]],
+];
+
+/** Reads a notice made only of rows such as "12/25/2026 Christmas Day - No Service". */
+function closedRows(lines: readonly string[]): string | undefined {
+  const days = lines.map((line) => {
+    const { numeric, holiday } = wording().closedRow.exec(line)?.groups ?? {};
+    if (!numeric || !holiday) return undefined;
+    const [month, date, year] = numeric.split("/").map(Number);
+    if (holidayDate(holiday)) return spelledDay(numeric, holiday);
+    const months = HOLIDAY_MONTHS.find(([name]) => name.test(holiday))?.[1];
+    return months?.includes(month!) ? `${monthName(month!)} ${date}, ${year}` : undefined;
+  });
+  return days.includes(undefined)
+    ? undefined
+    : days.map((day) => `No service on ${day}.`).join("\n");
+}
+
+/** Reads a table of closed days, when each row is a holiday whose weekday and date agree. */
+function closedDaysTable([opening, ...table]: readonly string[]): string | undefined {
+  const { closedDaysTable: stopsAll, tableRow } = wording();
+  if (!opening || !stopsAll.test(opening)) return undefined;
+  const rows = /^holiday date$/iu.test(table[0] ?? "") ? table.slice(1) : table;
+  const days = rows.map((row) => {
+    const { holiday, observed, weekday, date } =
+      tableRow.exec(row.replace(/\bjr\./iu, "Jr"))?.groups ?? {};
+    return date && fallsOn(weekday!, date) && (observed || isHolidaysOwn(date, holiday!))
+      ? date
+      : undefined;
+  });
+  return days.length === 0 || days.includes(undefined)
+    ? undefined
+    : days.map((date) => `No service on ${date}.`).join("\n");
+}
+
+/** True when a date with its year exists and falls on the weekday. */
+function fallsOn(weekday: string, date: string): boolean {
+  const day = new Date(`${date} UTC`);
+  return (
+    day.getUTCDate() === Number(/ (\d{1,2}),/u.exec(date)![1]) &&
+    weekday.toLowerCase().startsWith(WEEKDAYS[day.getUTCDay()]!)
+  );
+}
+
+/** Gives each day of a list or row that states one loss its own sentence. */
+export function withoutJoinedDays(text: string): string {
+  const { theseDays, observedDay, twoDays, dayRow, partRow, singleDay } = joinedWording();
+  const lines = serviceSchedule(text) ?? text.replace(/!{2,}/gu, "!").split(/\r?\n/u);
+  return lines
+    .flatMap((line, index) => {
+      const bare = plain(line);
+      const { list, count } = theseDays.exec(bare)?.groups ?? {};
+      if (list) {
+        const days = [...list.matchAll(observedDay)].map(({ groups }) => {
+          const { holiday, date, observed, named } = groups!;
+          const own = holidayDate(holiday!)!.split("-").map(Number);
+          if (observed) return observed;
+          if (named) return isHolidaysOwn(named, holiday!) ? named : undefined;
+          return Number(date) === own[1] ? `${monthName(own[0]!)} ${date}` : undefined;
+        });
+        return days.length === COUNTS.indexOf(count!.toLowerCase()) && !days.includes(undefined)
+          ? days.map((day) => `No service on ${day}.`)
+          : [line];
+      }
+      const { first, second } = twoDays.exec(bare)?.groups ?? {};
+      if (first) return [first, second].map((day) => `No transit or handyDART service on ${day}.`);
+      const row = dayRow.exec(bare)?.groups;
+      if (row) {
+        const [from, to] = [Number(row.from), Number(row.to ?? row.from)];
+        return from <= to && to - from < 7
+          ? Array.from(
+              { length: to - from + 1 },
+              (_, day) => `No service on ${row.month} ${from + day}.`,
+            )
+          : [line];
+      }
+      // Between rows that start with their days, a line without one belongs to the row above it.
+      const above = singleDay.exec(plain(lines[index - 1] ?? ""))?.groups?.day;
+      return above && partRow.test(bare) && dayRow.test(plain(lines[index + 1] ?? ""))
+        ? [onDay(above, bare)]
+        : [line];
+    })
+    .join("\n");
+}
+
+/**
+ * Reads "Fri, Dec 25, Closed." under "Holiday Schedule:". Only when another row states when service
+ * ends, and every row is one of the two, is "closed" the service and not an office.
+ */
+function serviceSchedule(text: string): readonly string[] | undefined {
+  const [heading, ...rows] = text.split(/\r?\n/u).map(plain).filter(Boolean);
+  if (!/^holiday schedule:$/iu.test(heading ?? "")) return undefined;
+  const read = rows.map((row) => joinedWording().scheduleRow.exec(row)?.groups);
+  if (read.includes(undefined) || !read.some((row) => row!.ends)) return undefined;
+  return read.map((row) =>
+    row!.ends ? onDay(row!.day!, `${row!.ends}.`) : `No service on ${row!.day}.`,
+  );
+}
+
+const COUNTS = ["", "", "two", "three", "four"];
+
+function compileJoined() {
+  const ordinal = "(?:st|nd|rd|th)?";
+  const named = String.raw`${MONTH} \d{1,2}${ordinal}`;
+  const holiday = `(?:${FIXED_HOLIDAY}|boxing day)`;
+  const observed = (group: (name: string, words: string) => string) =>
+    String.raw`${group("holiday", holiday)} (?:the ${group("date", String.raw`\d{1,2}`)}${ordinal}|which will be observed (?:on )?${group("observed", named)}|(?:on )?${group("named", named)})`;
+  const day = observed((_, words) => words);
+  const dated = String.raw`${WEEKDAY},? ${MONTH} \d{1,2}${ordinal}, \d{4}`;
+  return {
+    scheduleRow: new RegExp(
+      String.raw`^(?<day>${WEEKDAY}, ${named}), (?:closed|(?<ends>service ends at \d{1,2}(?::\d{2})? ?[ap]\.?m))\.?$`,
+      "iu",
+    ),
+    /** Holidays with their dates, then one sentence that stops service on all of them. */
+    theseDays: new RegExp(
+      String.raw`^(?<list>${day}(?:(?:,? and |, )${day}){1,3})\. there will be no service on these (?<count>two|three|four) days[.!]?$`,
+      "iu",
+    ),
+    observedDay: new RegExp(
+      observed((name, words) => `(?<${name}>${words})`),
+      "giu",
+    ),
+    twoDays: new RegExp(
+      String.raw`^(?<first>${dated}) and (?<second>${dated}),? there will be no service for transit or handydart(?:, as it is a stat(?:utory)? holiday)?[.!]?$`,
+      "iu",
+    ),
+    dayRow: new RegExp(
+      String.raw`^(?<month>${MONTH}) (?<from>\d{1,2})${ordinal}(?: ?[-\u2013] ?(?<to>\d{1,2})${ordinal})? no service$`,
+      "iu",
+    ),
+    partRow: /^no (?:(?!service\b)[\p{L}-]+)(?: or (?!service\b)[\p{L}-]+){0,3}$/iu,
+    singleDay: new RegExp(String.raw`^(?<day>${named}) ?, .*\bservice only\b`, "iu"),
+  };
+}
+let compiledJoined: ReturnType<typeof compileJoined> | undefined;
+const joinedWording = () => (compiledJoined ??= compileJoined());
 
 /**
  * Gives the bullets under a line about one day that day, and the losses that follow its first
