@@ -22,6 +22,7 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 | `bustime`              | Clever Devices XML, JSON or text-page tracking; see [BusTime](#clever-devices-bustime)                                 |
 | `connexionz`           | Trapeze Connexionz stop countdowns and route positions; see [Connexionz](#connexionz)                                  |
 | `connexionz_boards`    | Connexionz stop countdowns beside GTFS-RT; see [boards beside GTFS-RT](#connexionz-boards-beside-gtfs-rt)              |
+| `infoweb`              | TripSpark (Trapeze) InfoWeb stop boards; see [InfoWeb planners](#tripspark-infoweb-planners)                           |
 | `swiftly`              | Swiftly JSON city tracking; see [Swiftly](#swiftly)                                                                    |
 | `tsimobile`            | Network-wide JSON train tracking; see [TSI mobile](#tsi-mobile)                                                        |
 | `train_map`            | Encrypted network-wide train map; see [train map](#train-map)                                                          |
@@ -830,6 +831,38 @@ vendor's `abbr` to the static route_id. Core then looks up any running route tha
 
 Some tenants answer `Invalid Token!!` without the key their rider page sends.
 Declare it as `query_param` auth and keep it in a deployment secret.
+
+## TripSpark InfoWeb planners
+
+Declare `kind: "infoweb"` for a trip planner whose page posts to `/InfoWeb`, once called Trapeze
+InfoWeb. TripSpark MyRide sites are a different product and use `tripspark`. `url` is the planner's
+origin and `timeZone` the zone of its times. No key or session is needed:
+
+```json
+{
+  "kind": "infoweb",
+  "format": "json",
+  "url": "https://planner.example.org",
+  "timeZone": "America/Denver",
+  "stopIds": { "209": "8434" },
+  "pollIntervalSeconds": 30
+}
+```
+
+Departures come from `GetBusTimes`, one request per stop and at most 14 in a read. As on the rider
+page, a row is live when it has a `RealTime` and `IgnoreAdherence` is false. Other rows are left to
+the timetable. Each live row joins the published call of its route at that stop with the same
+scheduled time, so the static feed must be current. Its trip gives the direction and destination.
+A row that joins none still shows, named by the bus's sign.
+
+Lines are matched by `route_short_name`. A shared planner also lists other operators' lines, which
+are skipped. Boards must state the stop's public `stop_code`, so a planner that renumbers its stops
+fails instead of showing another stop's buses. When the planner's stop IDs differ from the static
+ones, map them with `stopIds`. `GetLines` and then `GetLineDirectionDetails`, both on
+`/TI_FixedRoute_Line`, list each stop's `stopId` and `stopPublicId`. A stop left out of `stopIds`
+shows its timetable only. No fleet positions are published.
+
+For its notices, see [InfoWeb notices](alert-sources.md#infoweb-notices).
 
 ## Clever Devices BusTime
 

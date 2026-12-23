@@ -79,6 +79,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
         feed.kind !== "connexionz" &&
         feed.kind !== "connexionz_boards" &&
         feed.kind !== "tripspark" &&
+        feed.kind !== "infoweb" &&
         feed.kind !== "zenbus" &&
         feed.kind !== "tsimobile" &&
         feed.kind !== "train_map" &&

@@ -4,6 +4,7 @@ import { fetchSwivArrivals } from "./cadavlSwiv/swivSource";
 import { fetchPassioArrivals, fetchPassioBoardArrivals } from "./passio/passioSource";
 import { fetchHubupArrivals } from "./hubup/hubupSource";
 import { createZenbusStationsSource } from "./zenbus/zenbusSource";
+import { fetchInfoWebArrivals } from "./infoweb/infowebSource";
 import { fetchTripSparkArrivals } from "./tripspark/tripsparkSource";
 import { fetchBusTimeArrivals } from "./bustime/bustimeSource";
 import { fetchConnexionzArrivals, fetchConnexionzBoardCalls } from "./connexionz/connexionzSource";
@@ -640,6 +641,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
   const passioBoards = opts.feeds.find((feed) => feed.kind === "passio_boards");
   const hubup = opts.feeds.find((feed) => feed.kind === "hubup");
   const tripspark = opts.feeds.find((feed) => feed.kind === "tripspark");
+  const infoweb = opts.feeds.find((feed) => feed.kind === "infoweb");
   const bustime = opts.feeds.find((feed) => feed.kind === "bustime");
   const connexionz = opts.feeds.find((feed) => feed.kind === "connexionz");
   const connexionzBoards = opts.feeds.find((feed) => feed.kind === "connexionz_boards");
@@ -707,6 +709,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         tmixFeeds.length > 0 ||
         swiftly !== undefined ||
         tripspark !== undefined ||
+        infoweb !== undefined ||
         bustime !== undefined ||
         connexionz !== undefined ||
         samsara !== undefined ||
@@ -1220,7 +1223,8 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         !bustime &&
         !connexionz &&
         !connexionzBoards &&
-        !tripspark) ||
+        !tripspark &&
+        !infoweb) ||
       station.platformIds.length === 0
     ) {
       return Effect.succeed({ byStop: new Map(), stale: false });
@@ -1253,7 +1257,8 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
             bustime ||
             connexionz ||
             connexionzBoards ||
-            tripspark
+            tripspark ||
+            infoweb
           ) {
             const arrivalOptions = {
               ...opts,
@@ -1287,33 +1292,35 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                       ? fetchHubupArrivals(hubup, arrivalOptions)
                       : tripspark
                         ? fetchTripSparkArrivals(tripspark, arrivalOptions)
-                        : bustime
-                          ? fetchBusTimeArrivals(bustime, arrivalOptions)
-                          : connexionz
-                            ? fetchConnexionzArrivals(connexionz, arrivalOptions)
-                            : connexionzBoards
-                              ? fetchConnexionzBoardCalls(connexionzBoards, {
-                                  ...arrivalOptions,
-                                  stopIds: new Set(cardStopIds(station)),
-                                  listed: [
-                                    ...(await Effect.runPromise(getArrivals)).byStop.values(),
-                                  ].flat(),
-                                })
-                              : transloc
-                                ? fetchTranslocArrivals(transloc, arrivalOptions)
-                                : etaspot
-                                  ? fetchEtaSpotArrivals(etaspot, {
-                                      ...arrivalOptions,
-                                      stopIds: new Set(cardStopIds(station)),
-                                    })
-                                  : openTripPlanner
-                                    ? fetchOpenTripPlannerArrivals(openTripPlanner, {
+                        : infoweb
+                          ? fetchInfoWebArrivals(infoweb, arrivalOptions)
+                          : bustime
+                            ? fetchBusTimeArrivals(bustime, arrivalOptions)
+                            : connexionz
+                              ? fetchConnexionzArrivals(connexionz, arrivalOptions)
+                              : connexionzBoards
+                                ? fetchConnexionzBoardCalls(connexionzBoards, {
+                                    ...arrivalOptions,
+                                    stopIds: new Set(cardStopIds(station)),
+                                    listed: [
+                                      ...(await Effect.runPromise(getArrivals)).byStop.values(),
+                                    ].flat(),
+                                  })
+                                : transloc
+                                  ? fetchTranslocArrivals(transloc, arrivalOptions)
+                                  : etaspot
+                                    ? fetchEtaSpotArrivals(etaspot, {
                                         ...arrivalOptions,
                                         stopIds: new Set(cardStopIds(station)),
                                       })
-                                    : swiv
-                                      ? fetchSwivArrivals(swiv, arrivalOptions)
-                                      : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
+                                    : openTripPlanner
+                                      ? fetchOpenTripPlannerArrivals(openTripPlanner, {
+                                          ...arrivalOptions,
+                                          stopIds: new Set(cardStopIds(station)),
+                                        })
+                                      : swiv
+                                        ? fetchSwivArrivals(swiv, arrivalOptions)
+                                        : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
             const byStop = new Map<string, ArrivalPrediction[]>();
             for (const arrival of result.arrivals) {
               const rows = byStop.get(arrival.stopId!) ?? [];

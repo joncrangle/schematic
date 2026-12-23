@@ -20,7 +20,8 @@ export type NetworkDocumentFeed = Extract<
       | "opentripplanner"
       | "bustime"
       | "connexionz"
-      | "tripspark";
+      | "tripspark"
+      | "infoweb";
   }
 >;
 
@@ -53,6 +54,7 @@ export function networkDocumentFeed(feed: RealtimeFeedConfig): NetworkDocumentFe
     case "bustime":
     case "connexionz":
     case "tripspark":
+    case "infoweb":
     case "ferry_sailing_boards":
       return feed;
     case "vehicle_positions":

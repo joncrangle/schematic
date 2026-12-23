@@ -120,6 +120,7 @@ export function fetchFeedStationDepartures(
             (feed) =>
               feed.kind === "connexionz" ||
               feed.kind === "connexionz_boards" ||
+              feed.kind === "infoweb" ||
               dropsScheduleOnlyPredictions(feed),
           )
             ? { getScheduledStopTimes: dependencies.getScheduledStopTimes }
