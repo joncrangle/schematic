@@ -1,0 +1,216 @@
+{
+  "id": "canby-area-transit",
+  "name": "Canby Area Transit",
+  "shortName": "CAT",
+  "serviceArea": "Canby, Oregon City and Woodburn, Oregon",
+  "brandColor": "#1F77B4",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "or"
+  },
+  "bounds": [
+    {
+      "minLat": 45.25,
+      "maxLat": 45.281,
+      "minLon": -122.706,
+      "maxLon": -122.665
+    },
+    {
+      "minLat": 45.149,
+      "maxLat": 45.265,
+      "minLon": -122.842,
+      "maxLon": -122.706
+    },
+    {
+      "minLat": 45.281,
+      "maxLat": 45.362,
+      "minLon": -122.668,
+      "maxLon": -122.6
+    }
+  ],
+  "focus": {
+    "lat": 45.2632,
+    "lon": -122.6916
+  },
+  "cityPresets": [
+    {
+      "name": "Canby Transit Center",
+      "lat": 45.263216,
+      "lon": -122.691577
+    },
+    {
+      "name": "Oregon City Transit Center",
+      "lat": 45.359886,
+      "lon": -122.604379
+    }
+  ],
+  "routeShortNames": {
+    "9434": "99X",
+    "9436": "99X",
+    "9437": "99X",
+    "9438": "99X",
+    "9435": "Loop"
+  },
+  "popularSurfaceRoutes": ["9434", "9436", "9437", "9438", "9435"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Canby Area Transit (City of Canby), via Passio Technologies",
+    "url": "https://www.canbyoregon.gov/area-transit/page/schedules-and-routes",
+    "license": "Published for Canby Area Transit through Passio GO. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Canby Area Transit GTFS (Passio)",
+        "url": "https://passio3.com/canbytransit/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "canby-area-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F77B4",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/canbytransit/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/canbytransit/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/canbytransit/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://www.canbyoregon.gov/area-transit/page/service-alerts-0",
+      "format": "html",
+      "parser": "notice-blocks",
+      "noticeBlocks": {
+        "block": ".field-item",
+        "sections": {
+          "heading": "h4"
+        }
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "pollIntervalSeconds": 300
+    },
+    {
+      "type": "web",
+      "url": "https://www.canbyoregon.gov/area-transit/page/holiday-closures",
+      "format": "html",
+      "parser": "notice-blocks",
+      "noticeBlocks": {
+        "block": ".field-name-body",
+        "title": ".field-item > p",
+        "body": ".field-item > ul"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["99X", "LOOP"],
+    "routeLineMap": {
+      "9434": "99X",
+      "9436": "99X",
+      "9437": "99X",
+      "9438": "99X",
+      "9435": "LOOP"
+    },
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "rules": [
+      {
+        "priority": 660,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": ["\\bclosed on these holidays\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 650,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\bno (\\w+ )?(bus |transit )?service\\b",
+            "\\b(service|services|buses|routes?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "textPatterns": [
+            "\\b(detour\\w*|re-?rout\\w*|closed|closures?|relocat\\w*|temporary stop|delays?|holiday)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
