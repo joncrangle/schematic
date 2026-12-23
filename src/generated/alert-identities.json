@@ -1376,6 +1376,17 @@
       },
       "tripBuckets": 1
     },
+    "island-transit": {
+      "sourceHash": "b1057c983dc96354fb6da5dabbb6443a8ef991c01be0f3d7e3aba59b03fc33ed",
+      "generation": "e6faf7e78971b34b8429bfeb0cdda2ae730e0ac68305a55f11ca0514876f87e7",
+      "trips": {
+        "0": {
+          "hash": "255bffe215d02cfbca70c2067d76c9314920525fa0d3db8c6f0d9a184f9bf624",
+          "bytes": 7185
+        }
+      },
+      "tripBuckets": 1
+    },
     "jta": {
       "sourceHash": "535707e3c99b0be44423821312cf8ff5190cc02be2a535af109a774cf4924624",
       "generation": "4e8b0354b31bc5f9fdcdf78e59ae0e785dbcc3a4d723abd1b9dd9681878292af",
