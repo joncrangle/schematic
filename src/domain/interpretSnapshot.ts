@@ -1686,7 +1686,7 @@ export function interpretSnapshot(
   const config = interpretationConfig(options);
   const datedAlerts = config.datedSentencesTimezone
     ? feed.alerts.flatMap((alert) =>
-        datedNotices(alert, config.datedSentencesTimezone!, options.manifest),
+        datedNotices(alert, config.datedSentencesTimezone!, options.manifest, now),
       )
     : feed.alerts;
   const sourceAlerts = deduplicateDecodedAlerts(
