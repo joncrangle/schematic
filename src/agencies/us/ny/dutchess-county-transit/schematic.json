@@ -1,0 +1,1440 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 960,
+  "lines": [
+    {
+      "id": "A",
+      "name": "Poughkeepsie - Fishkill",
+      "color": "#18D657",
+      "points": [
+        {
+          "x": 480,
+          "y": 360
+        },
+        {
+          "x": 640,
+          "y": 360
+        },
+        {
+          "x": 640,
+          "y": 780
+        },
+        {
+          "x": 700,
+          "y": 840
+        },
+        {
+          "x": 800,
+          "y": 840
+        },
+        {
+          "x": 860,
+          "y": 900
+        },
+        {
+          "x": 900,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "AX",
+      "name": "Amazon Express",
+      "color": "#0051A0",
+      "points": [
+        {
+          "x": 480,
+          "y": 360
+        },
+        {
+          "x": 640,
+          "y": 360
+        },
+        {
+          "x": 720,
+          "y": 440
+        },
+        {
+          "x": 720,
+          "y": 700
+        },
+        {
+          "x": 640,
+          "y": 780
+        },
+        {
+          "x": 700,
+          "y": 840
+        },
+        {
+          "x": 800,
+          "y": 840
+        },
+        {
+          "x": 860,
+          "y": 780
+        },
+        {
+          "x": 960,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Poughkeepsie - Beacon",
+      "color": "#2084A8",
+      "points": [
+        {
+          "x": 480,
+          "y": 360
+        },
+        {
+          "x": 640,
+          "y": 360
+        },
+        {
+          "x": 640,
+          "y": 700
+        },
+        {
+          "x": 580,
+          "y": 760
+        },
+        {
+          "x": 400,
+          "y": 760
+        },
+        {
+          "x": 360,
+          "y": 800
+        },
+        {
+          "x": 360,
+          "y": 840
+        },
+        {
+          "x": 240,
+          "y": 840
+        },
+        {
+          "x": 240,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Poughkeepsie - Tivoli",
+      "color": "#FA0730",
+      "points": [
+        {
+          "x": 640,
+          "y": 360
+        },
+        {
+          "x": 480,
+          "y": 360
+        },
+        {
+          "x": 480,
+          "y": 120
+        },
+        {
+          "x": 420,
+          "y": 60
+        },
+        {
+          "x": 120,
+          "y": 60
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Poughkeepsie - Millbrook",
+      "color": "#C795C5",
+      "points": [
+        {
+          "x": 480,
+          "y": 360
+        },
+        {
+          "x": 960,
+          "y": 360
+        },
+        {
+          "x": 1120,
+          "y": 200
+        },
+        {
+          "x": 1240,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "name": "Poughkeepsie - Pawling",
+      "color": "#E8431A",
+      "points": [
+        {
+          "x": 480,
+          "y": 360
+        },
+        {
+          "x": 960,
+          "y": 360
+        },
+        {
+          "x": 1040,
+          "y": 440
+        },
+        {
+          "x": 1240,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "name": "Beacon - Hopewell Junction",
+      "color": "#52298F",
+      "points": [
+        {
+          "x": 240,
+          "y": 740
+        },
+        {
+          "x": 240,
+          "y": 840
+        },
+        {
+          "x": 800,
+          "y": 840
+        },
+        {
+          "x": 860,
+          "y": 780
+        },
+        {
+          "x": 1120,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "name": "Beacon Free Loop",
+      "color": "#C4257A",
+      "points": [
+        {
+          "x": 120,
+          "y": 840
+        },
+        {
+          "x": 360,
+          "y": 840
+        },
+        {
+          "x": 300,
+          "y": 900
+        },
+        {
+          "x": 180,
+          "y": 900
+        },
+        {
+          "x": 120,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "J",
+      "name": "Poughkeepsie Northside",
+      "color": "#672699",
+      "points": [
+        {
+          "x": 480,
+          "y": 360
+        },
+        {
+          "x": 640,
+          "y": 360
+        },
+        {
+          "x": 640,
+          "y": 280
+        },
+        {
+          "x": 560,
+          "y": 200
+        },
+        {
+          "x": 480,
+          "y": 200
+        },
+        {
+          "x": 560,
+          "y": 200
+        },
+        {
+          "x": 640,
+          "y": 120
+        },
+        {
+          "x": 800,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "K",
+      "name": "Poughkeepsie Southside",
+      "color": "#F5A720",
+      "points": [
+        {
+          "x": 480,
+          "y": 360
+        },
+        {
+          "x": 640,
+          "y": 360
+        },
+        {
+          "x": 640,
+          "y": 460
+        },
+        {
+          "x": 560,
+          "y": 460
+        },
+        {
+          "x": 560,
+          "y": 480
+        },
+        {
+          "x": 620,
+          "y": 540
+        },
+        {
+          "x": 640,
+          "y": 540
+        },
+        {
+          "x": 640,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "L",
+      "name": "Poughkeepsie Main Street",
+      "color": "#BD940D",
+      "points": [
+        {
+          "x": 480,
+          "y": 360
+        },
+        {
+          "x": 640,
+          "y": 360
+        },
+        {
+          "x": 740,
+          "y": 260
+        },
+        {
+          "x": 860,
+          "y": 260
+        },
+        {
+          "x": 960,
+          "y": 360
+        },
+        {
+          "x": 960,
+          "y": 460
+        },
+        {
+          "x": 960,
+          "y": 360
+        },
+        {
+          "x": 1040,
+          "y": 280
+        }
+      ]
+    },
+    {
+      "id": "M",
+      "name": "Poughkeepsie Eastside",
+      "color": "#3387A1",
+      "points": [
+        {
+          "x": 640,
+          "y": 360
+        },
+        {
+          "x": 800,
+          "y": 360
+        },
+        {
+          "x": 800,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "P",
+      "name": "Poughkeepsie Westside",
+      "color": "#266302",
+      "points": [
+        {
+          "x": 640,
+          "y": 360
+        },
+        {
+          "x": 560,
+          "y": 440
+        },
+        {
+          "x": 560,
+          "y": 480
+        },
+        {
+          "x": 480,
+          "y": 560
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-hub",
+      "name": "Transit Hub",
+      "x": 640,
+      "y": 360,
+      "lines": ["A", "AX", "B", "C", "D", "E", "J", "K", "L", "M", "P"],
+      "label": {
+        "x": 620,
+        "y": 338,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "train-station",
+      "name": "Poughkeepsie Train Station",
+      "x": 480,
+      "y": 360,
+      "lines": ["A", "AX", "B", "C", "D", "E", "J", "K", "L"],
+      "label": {
+        "x": 452,
+        "y": 366,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "market-library",
+      "name": "Poughkeepsie Library",
+      "x": 640,
+      "y": 460,
+      "lines": ["A", "B", "K"],
+      "label": {
+        "x": 668,
+        "y": 460,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rt9-beechwood",
+      "name": "Route 9 & Beechwood",
+      "x": 640,
+      "y": 560,
+      "lines": ["A", "B", "K"],
+      "label": {
+        "x": 612,
+        "y": 560,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "galleria",
+      "name": "Poughkeepsie Galleria",
+      "x": 640,
+      "y": 630,
+      "lines": ["A", "B", "K"],
+      "label": {
+        "x": 612,
+        "y": 630,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "south-hills",
+      "name": "Shoppes at South Hills",
+      "x": 640,
+      "y": 700,
+      "lines": ["A", "B", "K"],
+      "label": {
+        "x": 668,
+        "y": 720,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hannaford",
+      "name": "Route 9 & Hannaford",
+      "x": 640,
+      "y": 780,
+      "lines": ["A", "AX"],
+      "label": {
+        "x": 612,
+        "y": 780,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart-fishkill",
+      "name": "Walmart Fishkill",
+      "x": 800,
+      "y": 840,
+      "lines": ["A", "AX", "F"],
+      "label": {
+        "x": 828,
+        "y": 856,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dutchess-mall",
+      "name": "Dutchess Mall",
+      "x": 900,
+      "y": 900,
+      "lines": ["A"],
+      "label": {
+        "x": 928,
+        "y": 900,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "x": 960,
+      "y": 780,
+      "lines": ["AX", "F"],
+      "label": {
+        "x": 960,
+        "y": 750,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hopewell",
+      "name": "Hopewell Acme Plaza",
+      "x": 1120,
+      "y": 780,
+      "lines": ["F"],
+      "label": {
+        "x": 1120,
+        "y": 750,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "castle-point",
+      "name": "Castle Point",
+      "x": 480,
+      "y": 760,
+      "lines": ["B"],
+      "label": {
+        "x": 480,
+        "y": 730,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "teller-center",
+      "name": "Teller & W. Center",
+      "x": 360,
+      "y": 840,
+      "lines": ["B", "F", "G"],
+      "label": {
+        "x": 380,
+        "y": 882,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "beacon-9d",
+      "name": "Route 9D & Beacon",
+      "x": 240,
+      "y": 840,
+      "lines": ["B", "F", "G"],
+      "label": {
+        "x": 268,
+        "y": 820,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "beacon-post-office",
+      "name": "Beacon Post Office",
+      "x": 240,
+      "y": 740,
+      "lines": ["B", "F"],
+      "label": {
+        "x": 240,
+        "y": 710,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "beacon-station",
+      "name": "Beacon Train Station",
+      "x": 120,
+      "y": 840,
+      "lines": ["G"],
+      "label": {
+        "x": 104,
+        "y": 882,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "marist",
+      "name": "Marist College",
+      "x": 480,
+      "y": 200,
+      "lines": ["C", "J"],
+      "label": {
+        "x": 452,
+        "y": 200,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hyde-park",
+      "name": "Stop & Shop Hyde Park",
+      "x": 480,
+      "y": 120,
+      "lines": ["C"],
+      "label": {
+        "x": 508,
+        "y": 120,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rhinebeck",
+      "name": "Rhinebeck Tops",
+      "x": 320,
+      "y": 60,
+      "lines": ["C"],
+      "label": {
+        "x": 320,
+        "y": 102,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bard",
+      "name": "Bard College",
+      "x": 220,
+      "y": 60,
+      "lines": ["C"],
+      "label": {
+        "x": 220,
+        "y": 30,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tivoli",
+      "name": "Tivoli",
+      "x": 120,
+      "y": 60,
+      "lines": ["C"],
+      "label": {
+        "x": 120,
+        "y": 102,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "shoprite-heritage",
+      "name": "ShopRite Hudson Heritage",
+      "x": 560,
+      "y": 200,
+      "lines": ["J"],
+      "label": {
+        "x": 588,
+        "y": 200,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dcc",
+      "name": "DCC Washington Hall",
+      "x": 800,
+      "y": 120,
+      "lines": ["J"],
+      "label": {
+        "x": 800,
+        "y": 90,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "main-raymond",
+      "name": "Main & Raymond",
+      "x": 800,
+      "y": 260,
+      "lines": ["L"],
+      "label": {
+        "x": 800,
+        "y": 230,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "corlies",
+      "name": "Route 44/55 & Corlies",
+      "x": 800,
+      "y": 360,
+      "lines": ["D", "E", "M"],
+      "label": {
+        "x": 828,
+        "y": 394,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dutchess-center",
+      "name": "Dutchess Center",
+      "x": 960,
+      "y": 360,
+      "lines": ["D", "E", "L"],
+      "label": {
+        "x": 988,
+        "y": 366,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "stop-shop",
+      "name": "Stop & Shop",
+      "x": 960,
+      "y": 460,
+      "lines": ["L"],
+      "label": {
+        "x": 960,
+        "y": 502,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "adams",
+      "name": "Adams Fairacre Farms",
+      "x": 1040,
+      "y": 280,
+      "lines": ["D", "L"],
+      "label": {
+        "x": 1068,
+        "y": 280,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "millbrook",
+      "name": "Millbrook",
+      "x": 1240,
+      "y": 200,
+      "lines": ["D"],
+      "label": {
+        "x": 1240,
+        "y": 242,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "manchester",
+      "name": "Old Manchester Rd",
+      "x": 1040,
+      "y": 440,
+      "lines": ["E"],
+      "label": {
+        "x": 1050,
+        "y": 482,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pawling",
+      "name": "Pawling Cousins Cafe",
+      "x": 1240,
+      "y": 440,
+      "lines": ["E"],
+      "label": {
+        "x": 1240,
+        "y": 482,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "vassar-farm",
+      "name": "Vassar Farm Project",
+      "x": 800,
+      "y": 480,
+      "lines": ["M"],
+      "label": {
+        "x": 828,
+        "y": 480,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hooker-grand",
+      "name": "Hooker & S. Grand",
+      "x": 800,
+      "y": 560,
+      "lines": ["M"],
+      "label": {
+        "x": 800,
+        "y": 602,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "vassar-hospital",
+      "name": "Vassar Brothers Hospital",
+      "x": 560,
+      "y": 460,
+      "lines": ["K", "P"],
+      "label": {
+        "x": 532,
+        "y": 460,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "middle-school",
+      "name": "Poughkeepsie Middle School",
+      "x": 480,
+      "y": 560,
+      "lines": ["P"],
+      "label": {
+        "x": 480,
+        "y": 602,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "A": [
+      "train-station",
+      "transit-hub",
+      "market-library",
+      "rt9-beechwood",
+      "galleria",
+      "south-hills",
+      "hannaford",
+      "walmart-fishkill",
+      "dutchess-mall"
+    ],
+    "AX": ["train-station", "transit-hub", "hannaford", "walmart-fishkill", "amazon"],
+    "B": [
+      "train-station",
+      "transit-hub",
+      "market-library",
+      "rt9-beechwood",
+      "galleria",
+      "south-hills",
+      "castle-point",
+      "teller-center",
+      "beacon-9d",
+      "beacon-post-office"
+    ],
+    "C": ["transit-hub", "train-station", "marist", "hyde-park", "rhinebeck", "bard", "tivoli"],
+    "D": ["train-station", "transit-hub", "corlies", "dutchess-center", "adams", "millbrook"],
+    "E": ["train-station", "transit-hub", "corlies", "dutchess-center", "manchester", "pawling"],
+    "F": [
+      "beacon-post-office",
+      "beacon-9d",
+      "teller-center",
+      "walmart-fishkill",
+      "amazon",
+      "hopewell"
+    ],
+    "G": ["beacon-station", "beacon-9d", "teller-center"],
+    "J": ["train-station", "transit-hub", "shoprite-heritage", "marist", "dcc"],
+    "K": [
+      "train-station",
+      "transit-hub",
+      "market-library",
+      "vassar-hospital",
+      "rt9-beechwood",
+      "galleria",
+      "south-hills"
+    ],
+    "L": ["train-station", "transit-hub", "main-raymond", "dutchess-center", "stop-shop", "adams"],
+    "M": ["transit-hub", "corlies", "vassar-farm", "hooker-grand"],
+    "P": ["transit-hub", "vassar-hospital", "middle-school"]
+  },
+  "stationAliases": {
+    "id:1": "transit-hub",
+    "id:3": "train-station",
+    "id:274": "market-library",
+    "id:6": "market-library",
+    "id:23": "rt9-beechwood",
+    "id:8": "rt9-beechwood",
+    "id:15": "galleria",
+    "id:16": "south-hills",
+    "id:46": "south-hills",
+    "id:40": "hannaford",
+    "id:33": "walmart-fishkill",
+    "id:34": "dutchess-mall",
+    "id:184": "amazon",
+    "id:185": "hopewell",
+    "id:56": "castle-point",
+    "id:61": "teller-center",
+    "id:209": "beacon-9d",
+    "id:200": "beacon-post-office",
+    "id:201": "beacon-station",
+    "id:277": "marist",
+    "id:94": "hyde-park",
+    "id:104": "rhinebeck",
+    "id:97": "bard",
+    "id:81": "bard",
+    "id:100": "tivoli",
+    "id:284": "shoprite-heritage",
+    "id:220": "dcc",
+    "id:316": "main-raymond",
+    "id:309": "main-raymond",
+    "id:126": "corlies",
+    "id:154": "dutchess-center",
+    "id:313": "stop-shop",
+    "id:153": "adams",
+    "id:136": "millbrook",
+    "id:162": "manchester",
+    "id:163": "manchester",
+    "id:174": "pawling",
+    "id:254": "vassar-farm",
+    "id:253": "hooker-grand",
+    "id:357": "vassar-hospital",
+    "id:290": "vassar-hospital",
+    "id:359": "middle-school"
+  },
+  "badges": [
+    {
+      "line": "A",
+      "num": "A",
+      "x": 860,
+      "y": 900,
+      "color": "#18D657",
+      "textColor": "#000000"
+    },
+    {
+      "line": "AX",
+      "num": "A EXP",
+      "x": 720,
+      "y": 560,
+      "color": "#0051A0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "B",
+      "num": "B",
+      "x": 560,
+      "y": 760,
+      "color": "#2084A8",
+      "textColor": "#000000"
+    },
+    {
+      "line": "C",
+      "num": "C",
+      "x": 380,
+      "y": 60,
+      "color": "#FA0730",
+      "textColor": "#000000"
+    },
+    {
+      "line": "D",
+      "num": "D",
+      "x": 1160,
+      "y": 200,
+      "color": "#C795C5",
+      "textColor": "#000000"
+    },
+    {
+      "line": "E",
+      "num": "E",
+      "x": 1160,
+      "y": 440,
+      "color": "#E8431A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "F",
+      "num": "F",
+      "x": 700,
+      "y": 840,
+      "color": "#52298F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "G",
+      "num": "G",
+      "x": 240,
+      "y": 900,
+      "color": "#C4257A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "J",
+      "num": "J",
+      "x": 700,
+      "y": 120,
+      "color": "#672699",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "K",
+      "num": "K",
+      "x": 600,
+      "y": 520,
+      "color": "#F5A720",
+      "textColor": "#000000"
+    },
+    {
+      "line": "L",
+      "num": "L",
+      "x": 740,
+      "y": 260,
+      "color": "#BD940D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "M",
+      "num": "M",
+      "x": 800,
+      "y": 420,
+      "color": "#3387A1",
+      "textColor": "#000000"
+    },
+    {
+      "line": "P",
+      "num": "P",
+      "x": 520,
+      "y": 520,
+      "color": "#266302",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1400,
+      "minY": 0,
+      "maxY": 960
+    },
+    "minZoom": 0.5,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -73.9846,
+    "refLonEast": -73.5665,
+    "refXWest": 120,
+    "refXEast": 1240,
+    "refLatNorth": 42.0599,
+    "refLatSouth": 41.5065,
+    "refYNorth": 60,
+    "refYSouth": 840
+  },
+  "stationIndex": [
+    {
+      "id": "153",
+      "schematicId": "adams",
+      "name": "Adams Fairacre Farms",
+      "lat": 41.69988250732422,
+      "lon": -73.87779998779297,
+      "lines": ["D", "L"],
+      "platformIds": ["153"],
+      "departureRouteIds": ["135_53", "33", "52"]
+    },
+    {
+      "id": "184",
+      "schematicId": "amazon",
+      "name": "Amazon",
+      "lat": 41.5367317199707,
+      "lon": -73.83197021484375,
+      "lines": ["AX", "F"],
+      "platformIds": ["184"],
+      "departureRouteIds": ["142", "43"]
+    },
+    {
+      "id": "bard",
+      "schematicId": "bard",
+      "name": "Bard College",
+      "lat": 42.0230827331543,
+      "lon": -73.90818786621094,
+      "lines": ["C"],
+      "platformIds": ["81", "97"],
+      "departureRouteIds": ["31"]
+    },
+    {
+      "id": "200",
+      "schematicId": "beacon-post-office",
+      "name": "Beacon Post Office",
+      "lat": 41.50372314453125,
+      "lon": -73.96859741210938,
+      "lines": ["B", "F"],
+      "platformIds": ["200"],
+      "departureRouteIds": ["26", "43"]
+    },
+    {
+      "id": "201",
+      "schematicId": "beacon-station",
+      "name": "Beacon Train Station",
+      "lat": 41.5064811706543,
+      "lon": -73.984619140625,
+      "lines": ["G"],
+      "platformIds": ["201"],
+      "departureRouteIds": ["1", "138_45", "26"]
+    },
+    {
+      "id": "56",
+      "schematicId": "castle-point",
+      "name": "Castle Point",
+      "lat": 41.542293548583984,
+      "lon": -73.96315002441406,
+      "lines": ["B"],
+      "platformIds": ["56"],
+      "departureRouteIds": ["26", "28"]
+    },
+    {
+      "id": "220",
+      "schematicId": "dcc",
+      "name": "DCC Washington Hall",
+      "lat": 41.72743225097656,
+      "lon": -73.90404510498047,
+      "lines": ["J"],
+      "platformIds": ["220"],
+      "departureRouteIds": ["48"]
+    },
+    {
+      "id": "154",
+      "schematicId": "dutchess-center",
+      "name": "Dutchess Center",
+      "lat": 41.696754455566406,
+      "lon": -73.89022064208984,
+      "lines": ["D", "E", "L"],
+      "platformIds": ["154"],
+      "departureRouteIds": ["135_53", "139_35", "33", "35", "52", "53"]
+    },
+    {
+      "id": "34",
+      "schematicId": "dutchess-mall",
+      "name": "Dutchess Mall",
+      "lat": 41.52043533325195,
+      "lon": -73.8913803100586,
+      "lines": ["A"],
+      "platformIds": ["34"],
+      "departureRouteIds": ["15", "22"]
+    },
+    {
+      "id": "253",
+      "schematicId": "hooker-grand",
+      "name": "Hooker & S. Grand",
+      "lat": 41.685848236083984,
+      "lon": -73.90996551513672,
+      "lines": ["M"],
+      "platformIds": ["253"],
+      "departureRouteIds": ["56"]
+    },
+    {
+      "id": "185",
+      "schematicId": "hopewell",
+      "name": "Hopewell Acme Plaza",
+      "lat": 41.579933166503906,
+      "lon": -73.81139373779297,
+      "lines": ["F"],
+      "platformIds": ["185"],
+      "departureRouteIds": ["43"]
+    },
+    {
+      "id": "main-raymond",
+      "schematicId": "main-raymond",
+      "name": "Main & Raymond",
+      "lat": 41.69624710083008,
+      "lon": -73.90262603759766,
+      "lines": ["L"],
+      "platformIds": ["309", "316"],
+      "departureRouteIds": ["135_53", "52", "53"]
+    },
+    {
+      "id": "277",
+      "schematicId": "marist",
+      "name": "Marist College",
+      "lat": 41.72671890258789,
+      "lon": -73.93260192871094,
+      "lines": ["C", "J"],
+      "platformIds": ["277"],
+      "departureRouteIds": ["31", "48"]
+    },
+    {
+      "id": "136",
+      "schematicId": "millbrook",
+      "name": "Millbrook",
+      "lat": 41.78512191772461,
+      "lon": -73.69583129882812,
+      "lines": ["D"],
+      "platformIds": ["136"],
+      "departureRouteIds": ["33"]
+    },
+    {
+      "id": "manchester",
+      "schematicId": "manchester",
+      "name": "Old Manchester Rd",
+      "lat": 41.68324279785156,
+      "lon": -73.86265563964844,
+      "lines": ["E"],
+      "platformIds": ["162", "163"],
+      "departureRouteIds": ["139_35", "35"]
+    },
+    {
+      "id": "174",
+      "schematicId": "pawling",
+      "name": "Pawling Cousins Cafe",
+      "lat": 41.643245697021484,
+      "lon": -73.56646728515625,
+      "lines": ["E"],
+      "platformIds": ["174"],
+      "departureRouteIds": ["35"]
+    },
+    {
+      "id": "15",
+      "schematicId": "galleria",
+      "name": "Poughkeepsie Galleria",
+      "lat": 41.62727737426758,
+      "lon": -73.92138671875,
+      "lines": ["A", "B", "K"],
+      "platformIds": ["15"],
+      "departureRouteIds": ["15", "22", "26", "28", "50"]
+    },
+    {
+      "id": "market-library",
+      "schematicId": "market-library",
+      "name": "Poughkeepsie Library",
+      "lat": 41.700462341308594,
+      "lon": -73.9308090209961,
+      "lines": ["A", "B", "K"],
+      "platformIds": ["274", "6"],
+      "departureRouteIds": ["15", "22", "26", "28", "50"]
+    },
+    {
+      "id": "359",
+      "schematicId": "middle-school",
+      "name": "Poughkeepsie Middle School",
+      "lat": 41.69211196899414,
+      "lon": -73.91175842285156,
+      "lines": ["P"],
+      "platformIds": ["359"],
+      "departureRouteIds": ["60"]
+    },
+    {
+      "id": "3",
+      "schematicId": "train-station",
+      "name": "Poughkeepsie Train Station",
+      "lat": 41.706520080566406,
+      "lon": -73.9377212524414,
+      "lines": ["A", "AX", "B", "C", "D", "E", "J", "K", "L"],
+      "platformIds": ["3"],
+      "departureRouteIds": [
+        "135_53",
+        "139_35",
+        "142",
+        "15",
+        "22",
+        "26",
+        "28",
+        "31",
+        "33",
+        "35",
+        "48",
+        "50",
+        "52",
+        "53"
+      ]
+    },
+    {
+      "id": "104",
+      "schematicId": "rhinebeck",
+      "name": "Rhinebeck Tops",
+      "lat": 41.946380615234375,
+      "lon": -73.9006118774414,
+      "lines": ["C"],
+      "platformIds": ["104"],
+      "departureRouteIds": ["31"]
+    },
+    {
+      "id": "126",
+      "schematicId": "corlies",
+      "name": "Route 44/55 & Corlies",
+      "lat": 41.69971466064453,
+      "lon": -73.91033935546875,
+      "lines": ["D", "E", "M"],
+      "platformIds": ["126"],
+      "departureRouteIds": ["139_35", "33", "35", "56"]
+    },
+    {
+      "id": "rt9-beechwood",
+      "schematicId": "rt9-beechwood",
+      "name": "Route 9 & Beechwood",
+      "lat": 41.6729736328125,
+      "lon": -73.92866516113281,
+      "lines": ["A", "B", "K"],
+      "platformIds": ["23", "8"],
+      "departureRouteIds": ["15", "22", "26", "28", "50"]
+    },
+    {
+      "id": "40",
+      "schematicId": "hannaford",
+      "name": "Route 9 & Hannaford",
+      "lat": 41.5897102355957,
+      "lon": -73.90766143798828,
+      "lines": ["A", "AX"],
+      "platformIds": ["40"],
+      "departureRouteIds": ["1", "138_45", "142", "15", "22"]
+    },
+    {
+      "id": "209",
+      "schematicId": "beacon-9d",
+      "name": "Route 9D & Beacon",
+      "lat": 41.50705337524414,
+      "lon": -73.97855377197266,
+      "lines": ["B", "F", "G"],
+      "platformIds": ["209"],
+      "departureRouteIds": ["1", "138_45", "26", "28", "43"]
+    },
+    {
+      "id": "south-hills",
+      "schematicId": "south-hills",
+      "name": "Shoppes at South Hills",
+      "lat": 41.61916732788086,
+      "lon": -73.91952514648438,
+      "lines": ["A", "B", "K"],
+      "platformIds": ["16", "46"],
+      "departureRouteIds": ["15", "22", "26", "28", "50"]
+    },
+    {
+      "id": "284",
+      "schematicId": "shoprite-heritage",
+      "name": "ShopRite Hudson Heritage",
+      "lat": 41.729827880859375,
+      "lon": -73.9294204711914,
+      "lines": ["J"],
+      "platformIds": ["284"],
+      "departureRouteIds": ["48"]
+    },
+    {
+      "id": "313",
+      "schematicId": "stop-shop",
+      "name": "Stop & Shop",
+      "lat": 41.70055389404297,
+      "lon": -73.88694763183594,
+      "lines": ["L"],
+      "platformIds": ["313"],
+      "departureRouteIds": ["52", "53"]
+    },
+    {
+      "id": "94",
+      "schematicId": "hyde-park",
+      "name": "Stop & Shop Hyde Park",
+      "lat": 41.76368713378906,
+      "lon": -73.93177032470703,
+      "lines": ["C"],
+      "platformIds": ["94"],
+      "departureRouteIds": ["31"]
+    },
+    {
+      "id": "61",
+      "schematicId": "teller-center",
+      "name": "Teller & W. Center",
+      "lat": 41.50042724609375,
+      "lon": -73.9696044921875,
+      "lines": ["B", "F", "G"],
+      "platformIds": ["61"],
+      "departureRouteIds": ["1", "138_45", "26", "28", "43"]
+    },
+    {
+      "id": "100",
+      "schematicId": "tivoli",
+      "name": "Tivoli",
+      "lat": 42.05994415283203,
+      "lon": -73.91142272949219,
+      "lines": ["C"],
+      "platformIds": ["100"],
+      "departureRouteIds": ["31"]
+    },
+    {
+      "id": "1",
+      "schematicId": "transit-hub",
+      "name": "Transit Hub",
+      "lat": 41.70474624633789,
+      "lon": -73.92848205566406,
+      "lines": ["A", "AX", "B", "C", "D", "E", "J", "K", "L", "M", "P"],
+      "platformIds": ["1"],
+      "departureRouteIds": [
+        "135_53",
+        "139_35",
+        "142",
+        "15",
+        "22",
+        "26",
+        "28",
+        "31",
+        "33",
+        "35",
+        "48",
+        "50",
+        "52",
+        "53",
+        "56",
+        "60"
+      ]
+    },
+    {
+      "id": "vassar-hospital",
+      "schematicId": "vassar-hospital",
+      "name": "Vassar Brothers Hospital",
+      "lat": 41.694549560546875,
+      "lon": -73.93475341796875,
+      "lines": ["K", "P"],
+      "platformIds": ["290", "357"],
+      "departureRouteIds": ["50", "60"]
+    },
+    {
+      "id": "254",
+      "schematicId": "vassar-farm",
+      "name": "Vassar Farm Project",
+      "lat": 41.68244171142578,
+      "lon": -73.89636993408203,
+      "lines": ["M"],
+      "platformIds": ["254"],
+      "departureRouteIds": ["56"]
+    },
+    {
+      "id": "33",
+      "schematicId": "walmart-fishkill",
+      "name": "Walmart Fishkill",
+      "lat": 41.530059814453125,
+      "lon": -73.89805603027344,
+      "lines": ["A", "AX", "F"],
+      "platformIds": ["33"],
+      "departureRouteIds": ["142", "15", "22", "43"]
+    }
+  ]
+}
