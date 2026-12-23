@@ -743,6 +743,17 @@
       },
       "tripBuckets": 8
     },
+    "duluth-transit": {
+      "sourceHash": "02fb1177c35f398d16c9fa3fae0fb4e16f00e0de3a8900b32a94ad6469534ef1",
+      "generation": "f49ec9210054b237c8541ea9ba4377f0b21dc9c52066d04dd854ca040521c3a5",
+      "trips": {
+        "0": {
+          "hash": "fd62a4ade8cca1a9320ef69fc3eacf3c5685e556319f0ed047f88dcdc7c0ce04",
+          "bytes": 45081
+        }
+      },
+      "tripBuckets": 1
+    },
     "el-paso-eta": {
       "sourceHash": "dfe67d2514483bf533fc687e4b0db4d7dd0ec8b5ebc413bd0759f046b86a3082",
       "generation": "d8f08dd96ec0a13d63a7d1d6ae84fff862781bf1f82a00f9ed267df0f46c22ff",
