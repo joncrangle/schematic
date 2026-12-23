@@ -1491,6 +1491,47 @@
     }
   },
   {
+    "id": "amtrak-flixbus-us-gold-coast-transit-venturaamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Ventura Amtrak",
+        "feedStopIds": [
+          "VEC"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Ventura Station",
+        "feedStopIds": [
+          "a622cb65-52eb-4935-9610-bc1549354572"
+        ]
+      },
+      {
+        "agencyId": "gold-coast-transit",
+        "stationName": "Downtown Ventura",
+        "stationId": "downtown-ventura",
+        "feedStopIds": [
+          "3286157",
+          "3286158",
+          "3286159",
+          "3286922",
+          "3286923",
+          "3286924",
+          "3286925",
+          "3286926",
+          "5884945",
+          "5884946",
+          "5884947",
+          "5884953",
+          "5884955",
+          "7962335",
+          "7962337"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-flixbus-us-greenfieldamtrak",
     "endpoints": [
       {
@@ -3053,25 +3094,6 @@
         "stationName": "Tucson Downtown",
         "feedStopIds": [
           "9b6b7af4-3ecb-11ea-8017-02437075395e"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-flixbus-us-venturaamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Ventura Amtrak",
-        "feedStopIds": [
-          "VEC"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Ventura Station",
-        "feedStopIds": [
-          "a622cb65-52eb-4935-9610-bc1549354572"
         ]
       }
     ]
