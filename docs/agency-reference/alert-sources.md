@@ -1414,9 +1414,7 @@ These run after decoding, for direct and daemon sources alike:
 - **`titleDateTimezone`** for feeds whose periods describe publication, not
   impact. Core reads a leading dated title, a full date caption after `|` or
   `:`, an explicit weekend title, a holiday's `which occurs on <date>`, or a
-  `transit detour on <date>` clause. Days listed together, such as "December 25
-  and January 1", each apply alone, and a holiday notice that states a loss
-  covers only the lost days. "Until further notice" keeps a loss open from its date. A holiday title that leads with numbers,
+  `transit detour on <date>` clause. A holiday title that leads with numbers,
   such as "12/25: No Service on Christmas Day", is read when the text spells
   out the same month and day and names no other day or span, bar the posting
   date and regular service resuming within two days. Single dates last the local service day;

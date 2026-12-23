@@ -1,0 +1,208 @@
+{
+  "id": "yuba-sutter-transit",
+  "name": "Yuba-Sutter Transit",
+  "shortName": "Yuba-Sutter",
+  "serviceArea": "Yuba City and Marysville, California",
+  "brandColor": "#00604C",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 39.072,
+      "maxLat": 39.17,
+      "minLon": -121.68,
+      "maxLon": -121.525
+    },
+    {
+      "minLat": 39.17,
+      "maxLat": 39.282,
+      "minLon": -121.679,
+      "maxLon": -121.592
+    },
+    {
+      "minLat": 39.17,
+      "maxLat": 39.462,
+      "minLon": -121.592,
+      "maxLon": -121.249
+    },
+    {
+      "minLat": 38.955,
+      "maxLat": 39.072,
+      "minLon": -121.6,
+      "maxLon": -121.5
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Yuba-Sutter Transit (feeds published through Passio)",
+    "url": "https://www.yubasuttertransit.com/",
+    "license": "No explicit data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Yuba-Sutter Transit GTFS",
+        "url": "https://passio3.com/yubasutter/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "yuba-sutter-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00604C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "routeShortNames": {
+    "8359": "Foothill",
+    "8360": "Live Oak",
+    "9547": "Lincoln"
+  },
+  "popularSurfaceRoutes": ["8357", "8670", "8363", "8364", "8368", "8356", "8365", "8669"],
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/yubasutter/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/yubasutter/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/yubasutter/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.yubasuttertransit.com/press-release-yuba-sutter-transit-holiday-schedule",
+      "noticeBlocks": {
+        "block": ".full-poc",
+        "body": ".body"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en",
+      "pollIntervalSeconds": 900
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.yubasuttertransit.com/press-releases-service-alerts",
+      "noticeBlocks": {
+        "block": ".poc-instance"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en",
+      "pollIntervalSeconds": 900
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.yubasuttertransit.com/service-alerts-and-detours",
+      "noticeBlocks": {
+        "block": ".full-poc",
+        "body": ".body"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en",
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "wholeServiceStopTimezone": "America/Los_Angeles"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 200,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|delay(s|ed)?|no (\\w+ )?service|suspend(s|ed|ing)?|cancell?(ed|ation)s?|not (be )?(served|operate|operating|running)|holiday schedule|service alerts?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ],
+    "lineIds": ["1", "2", "3", "4", "5", "6"],
+    "routeLineMap": {
+      "8357": "1",
+      "8670": "1",
+      "8368": "2",
+      "8356": "2",
+      "8365": "3",
+      "8669": "3",
+      "8363": "4",
+      "8364": "4",
+      "8367": "5",
+      "8362": "6"
+    }
+  },
+  "cityPresets": [
+    {
+      "name": "Walton Terminal",
+      "lat": 39.139124,
+      "lon": -121.644105
+    },
+    {
+      "name": "Gov't Center I St & 9th St",
+      "lat": 39.143689,
+      "lon": -121.597317
+    },
+    {
+      "name": "Yuba College Terminal",
+      "lat": 39.126923,
+      "lon": -121.537674
+    }
+  ]
+}

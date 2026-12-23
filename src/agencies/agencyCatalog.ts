@@ -606,6 +606,8 @@ import citiesAreaTransitManifestRaw from "./us/nd/cities-area-transit/manifest.j
 import citiesAreaTransitSchematicRaw from "./us/nd/cities-area-transit/schematic.json";
 import billingsMetManifestRaw from "./us/mt/billings-met/manifest.json";
 import billingsMetSchematicRaw from "./us/mt/billings-met/schematic.json";
+import mountainLineMissoulaManifestRaw from "./us/mt/mountain-line-missoula/manifest.json";
+import mountainLineMissoulaSchematicRaw from "./us/mt/mountain-line-missoula/schematic.json";
 import philomathConnectionManifestRaw from "./us/or/philomath-connection/manifest.json";
 import philomathConnectionSchematicRaw from "./us/or/philomath-connection/schematic.json";
 import lincolnCountyTransitManifestRaw from "./us/or/lincoln-county-transit/manifest.json";
@@ -686,6 +688,8 @@ import westmorelandTransitManifestRaw from "./us/pa/westmoreland-transit/manifes
 import westmorelandTransitSchematicRaw from "./us/pa/westmoreland-transit/schematic.json";
 import crawfordAreaTransitManifestRaw from "./us/pa/crawford-area-transit/manifest.json";
 import crawfordAreaTransitSchematicRaw from "./us/pa/crawford-area-transit/schematic.json";
+import yubaSutterTransitManifestRaw from "./us/ca/yuba-sutter-transit/manifest.json";
+import yubaSutterTransitSchematicRaw from "./us/ca/yuba-sutter-transit/schematic.json";
 import hartransitManifestRaw from "./us/ct/hartransit/manifest.json";
 import hartransitSchematicRaw from "./us/ct/hartransit/schematic.json";
 import davenportCitibusManifestRaw from "./us/ia/davenport-citibus/manifest.json";
@@ -992,6 +996,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(corvallisTransitManifestRaw, corvallisTransitSchematicRaw),
   lazyDefinition(citiesAreaTransitManifestRaw, citiesAreaTransitSchematicRaw),
   lazyDefinition(billingsMetManifestRaw, billingsMetSchematicRaw),
+  lazyDefinition(mountainLineMissoulaManifestRaw, mountainLineMissoulaSchematicRaw),
   lazyDefinition(rftaManifestRaw, rftaSchematicRaw),
   lazyDefinition(philomathConnectionManifestRaw, philomathConnectionSchematicRaw),
   lazyDefinition(yamhillCountyTransitManifestRaw, yamhillCountyTransitSchematicRaw),
@@ -1072,6 +1077,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(hartransitManifestRaw, hartransitSchematicRaw),
   lazyDefinition(ncrtdManifestRaw, ncrtdSchematicRaw),
   lazyDefinition(hernandoCountyThebusManifestRaw, hernandoCountyThebusSchematicRaw),
+  lazyDefinition(yubaSutterTransitManifestRaw, yubaSutterTransitSchematicRaw),
   lazyDefinition(altoonaAmtranManifestRaw, altoonaAmtranSchematicRaw),
   lazyDefinition(davenportCitibusManifestRaw, davenportCitibusSchematicRaw),
   lazyDefinition(wausauMetroRideManifestRaw, wausauMetroRideSchematicRaw),
