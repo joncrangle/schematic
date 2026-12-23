@@ -4,6 +4,71 @@
 
 [
   {
+    "id": "apple-country-asheville-art-ashevilleairport",
+    "endpoints": [
+      {
+        "agencyId": "apple-country",
+        "stationName": "Asheville Airport",
+        "stationId": "airport"
+      },
+      {
+        "agencyId": "asheville-art",
+        "stationName": "Asheville Regional Airport",
+        "stationId": "airport",
+        "feedStopIds": [
+          "2319894",
+          "759828"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "asheville-art": {
+        "dx": 88.15,
+        "dy": 28
+      },
+      "apple-country": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "apple-country-asheville-art-rutledge-road",
+    "endpoints": [
+      {
+        "agencyId": "apple-country",
+        "stationName": "Rutledge Road",
+        "feedStopIds": [
+          "113"
+        ]
+      },
+      {
+        "agencyId": "asheville-art",
+        "stationName": "New Airport Rd at Rutledge Rd",
+        "feedStopIds": [
+          "759831"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "asheville-art-flixbus-us-art-station",
+    "endpoints": [
+      {
+        "agencyId": "asheville-art",
+        "stationName": "ART Station",
+        "stationId": "art-station"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Asheville, NC",
+        "feedStopIds": [
+          "96a7da99-17e9-452f-83dc-8367b2bef9a5"
+        ]
+      }
+    ]
+  },
+  {
     "id": "cats-flixbus-us-gateway",
     "endpoints": [
       {

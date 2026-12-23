@@ -1,0 +1,1637 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 920,
+  "lines": [
+    {
+      "id": "1131",
+      "name": "Route N1",
+      "color": "#00639A",
+      "points": [
+        {
+          "x": 600,
+          "y": 440
+        },
+        {
+          "x": 680,
+          "y": 440
+        },
+        {
+          "x": 680,
+          "y": 320
+        },
+        {
+          "x": 600,
+          "y": 240
+        },
+        {
+          "x": 680,
+          "y": 160
+        },
+        {
+          "x": 680,
+          "y": 120
+        },
+        {
+          "x": 620,
+          "y": 60
+        },
+        {
+          "x": 480,
+          "y": 60
+        }
+      ]
+    },
+    {
+      "id": "1132",
+      "name": "Route N2",
+      "color": "#D71920",
+      "points": [
+        {
+          "x": 600,
+          "y": 440
+        },
+        {
+          "x": 680,
+          "y": 440
+        },
+        {
+          "x": 680,
+          "y": 320
+        },
+        {
+          "x": 600,
+          "y": 240
+        },
+        {
+          "x": 680,
+          "y": 160
+        },
+        {
+          "x": 680,
+          "y": 120
+        },
+        {
+          "x": 740,
+          "y": 60
+        },
+        {
+          "x": 900,
+          "y": 60
+        }
+      ]
+    },
+    {
+      "id": "1134",
+      "name": "Route 170",
+      "color": "#A1490C",
+      "points": [
+        {
+          "x": 600,
+          "y": 440
+        },
+        {
+          "x": 860,
+          "y": 440
+        },
+        {
+          "x": 900,
+          "y": 400
+        },
+        {
+          "x": 980,
+          "y": 400
+        },
+        {
+          "x": 1020,
+          "y": 440
+        },
+        {
+          "x": 1200,
+          "y": 440
+        },
+        {
+          "x": 1280,
+          "y": 360
+        },
+        {
+          "x": 1280,
+          "y": 240
+        },
+        {
+          "x": 1340,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "15144",
+      "name": "Route WE1",
+      "color": "#00AEEF",
+      "points": [
+        {
+          "x": 180,
+          "y": 240
+        },
+        {
+          "x": 260,
+          "y": 320
+        },
+        {
+          "x": 480,
+          "y": 320
+        },
+        {
+          "x": 600,
+          "y": 440
+        },
+        {
+          "x": 860,
+          "y": 440
+        },
+        {
+          "x": 940,
+          "y": 520
+        },
+        {
+          "x": 940,
+          "y": 600
+        },
+        {
+          "x": 980,
+          "y": 640
+        },
+        {
+          "x": 1040,
+          "y": 640
+        },
+        {
+          "x": 1120,
+          "y": 560
+        },
+        {
+          "x": 1120,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "1135",
+      "name": "Route S1",
+      "color": "#D71920",
+      "points": [
+        {
+          "x": 600,
+          "y": 440
+        },
+        {
+          "x": 680,
+          "y": 520
+        },
+        {
+          "x": 680,
+          "y": 660
+        },
+        {
+          "x": 740,
+          "y": 720
+        },
+        {
+          "x": 860,
+          "y": 720
+        },
+        {
+          "x": 920,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "1137",
+      "name": "Route S3",
+      "color": "#80C342",
+      "points": [
+        {
+          "x": 600,
+          "y": 440
+        },
+        {
+          "x": 560,
+          "y": 480
+        },
+        {
+          "x": 560,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 640
+        },
+        {
+          "x": 600,
+          "y": 800
+        },
+        {
+          "x": 540,
+          "y": 860
+        },
+        {
+          "x": 420,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "1139",
+      "name": "Route W1",
+      "color": "#F99D1C",
+      "points": [
+        {
+          "x": 600,
+          "y": 440
+        },
+        {
+          "x": 520,
+          "y": 520
+        },
+        {
+          "x": 320,
+          "y": 520
+        },
+        {
+          "x": 240,
+          "y": 440
+        },
+        {
+          "x": 100,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "1140",
+      "name": "Route W2",
+      "color": "#00723F",
+      "points": [
+        {
+          "x": 600,
+          "y": 440
+        },
+        {
+          "x": 520,
+          "y": 520
+        },
+        {
+          "x": 320,
+          "y": 520
+        },
+        {
+          "x": 280,
+          "y": 560
+        },
+        {
+          "x": 280,
+          "y": 780
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "art-station",
+      "name": "ART Station",
+      "x": 600,
+      "y": 440,
+      "lines": ["1131", "1132", "1134", "15144", "1135", "1137", "1139", "1140"],
+      "label": {
+        "x": 566,
+        "y": 440,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pritchard-park",
+      "name": "Patton & Haywood",
+      "x": 680,
+      "y": 440,
+      "lines": ["1131", "1132", "1134", "15144"],
+      "label": {
+        "x": 704,
+        "y": 476,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "merrimon-hillside",
+      "name": "Merrimon & Hillside",
+      "x": 680,
+      "y": 320,
+      "lines": ["1131", "1132"],
+      "label": {
+        "x": 708,
+        "y": 320,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "unc-asheville",
+      "name": "UNC Asheville",
+      "x": 600,
+      "y": 240,
+      "lines": ["1131", "1132"],
+      "label": {
+        "x": 572,
+        "y": 240,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "merrimon-larchmont",
+      "name": "Merrimon & Larchmont",
+      "x": 680,
+      "y": 160,
+      "lines": ["1131", "1132"],
+      "label": {
+        "x": 708,
+        "y": 160,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "merrimon-beaverdam",
+      "name": "Merrimon & Beaverdam",
+      "x": 680,
+      "y": 120,
+      "lines": ["1131", "1132"],
+      "label": {
+        "x": 708,
+        "y": 120,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "merrimon-stratford",
+      "name": "Merrimon & Stratford",
+      "x": 620,
+      "y": 60,
+      "lines": ["1131"],
+      "label": {
+        "x": 622,
+        "y": 90,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "elkwood",
+      "name": "Elkwood & Merrimon",
+      "x": 480,
+      "y": 60,
+      "lines": ["1131"],
+      "label": {
+        "x": 452,
+        "y": 60,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "beaverdam-elk-mountain",
+      "name": "Beaverdam & Elk Mountain",
+      "x": 740,
+      "y": 60,
+      "lines": ["1132"],
+      "label": {
+        "x": 738,
+        "y": 90,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "valley-complete-care",
+      "name": "Valley Rd at Complete Care",
+      "x": 900,
+      "y": 60,
+      "lines": ["1132"],
+      "label": {
+        "x": 928,
+        "y": 60,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tunnel-ingles",
+      "name": "Tunnel Rd at Ingles",
+      "x": 820,
+      "y": 440,
+      "lines": ["1134", "15144"],
+      "label": {
+        "x": 820,
+        "y": 410,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "haw-creek",
+      "name": "Old Haw Creek",
+      "x": 940,
+      "y": 400,
+      "lines": ["1134"],
+      "label": {
+        "x": 940,
+        "y": 370,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "riceville-va",
+      "name": "Tunnel & Riceville (VA)",
+      "x": 1120,
+      "y": 440,
+      "lines": ["1134", "15144"],
+      "label": {
+        "x": 1120,
+        "y": 410,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "abccm",
+      "name": "US 70 at ABCCM",
+      "x": 1200,
+      "y": 440,
+      "lines": ["1134"],
+      "label": {
+        "x": 1228,
+        "y": 440,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "warren-wilson",
+      "name": "Warren Wilson Rd",
+      "x": 1240,
+      "y": 400,
+      "lines": ["1134"],
+      "label": {
+        "x": 1268,
+        "y": 400,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "swannanoa",
+      "name": "US 70 & Whitson",
+      "x": 1280,
+      "y": 340,
+      "lines": ["1134"],
+      "label": {
+        "x": 1308,
+        "y": 340,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ingles-warehouse",
+      "name": "Grovestone Rd",
+      "x": 1280,
+      "y": 240,
+      "lines": ["1134"],
+      "label": {
+        "x": 1252,
+        "y": 240,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "black-mountain",
+      "name": "Black Mountain",
+      "x": 1340,
+      "y": 180,
+      "lines": ["1134"],
+      "label": {
+        "x": 1340,
+        "y": 150,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "leicester-walgreens",
+      "name": "New Leicester at Walgreens",
+      "x": 180,
+      "y": 240,
+      "lines": ["15144"],
+      "label": {
+        "x": 180,
+        "y": 210,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "patton-louisiana",
+      "name": "Patton & N Louisiana",
+      "x": 440,
+      "y": 320,
+      "lines": ["15144"],
+      "label": {
+        "x": 440,
+        "y": 290,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "asheville-mall",
+      "name": "Asheville Mall",
+      "x": 920,
+      "y": 500,
+      "lines": ["15144"],
+      "label": {
+        "x": 892,
+        "y": 500,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "swannanoa-s-tunnel",
+      "name": "Swannanoa River & S Tunnel",
+      "x": 940,
+      "y": 580,
+      "lines": ["15144"],
+      "label": {
+        "x": 912,
+        "y": 580,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart-kohls",
+      "name": "Bleachery at Walmart",
+      "x": 1000,
+      "y": 640,
+      "lines": ["15144"],
+      "label": {
+        "x": 1000,
+        "y": 682,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "swannanoa-azalea",
+      "name": "Swannanoa River & Azalea",
+      "x": 1120,
+      "y": 560,
+      "lines": ["15144"],
+      "label": {
+        "x": 1148,
+        "y": 560,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "biltmore-hospital",
+      "name": "Biltmore & Hospital",
+      "x": 680,
+      "y": 560,
+      "lines": ["1135"],
+      "label": {
+        "x": 708,
+        "y": 560,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "biltmore-lodge",
+      "name": "Lodge & Biltmore",
+      "x": 680,
+      "y": 640,
+      "lines": ["1135"],
+      "label": {
+        "x": 708,
+        "y": 640,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "shiloh",
+      "name": "Shiloh & Brooklyn",
+      "x": 740,
+      "y": 720,
+      "lines": ["1135"],
+      "label": {
+        "x": 740,
+        "y": 762,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "caribou",
+      "name": "Rock Hill & Sweeten Creek",
+      "x": 860,
+      "y": 720,
+      "lines": ["1135"],
+      "label": {
+        "x": 860,
+        "y": 762,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "medical-park",
+      "name": "Medical Park",
+      "x": 920,
+      "y": 660,
+      "lines": ["1135"],
+      "label": {
+        "x": 948,
+        "y": 660,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "asheland-hilliard",
+      "name": "Asheland & Hilliard",
+      "x": 560,
+      "y": 480,
+      "lines": ["1137"],
+      "label": {
+        "x": 580,
+        "y": 494,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mcdowell-hospital",
+      "name": "McDowell & Hospital",
+      "x": 560,
+      "y": 566,
+      "lines": ["1137"],
+      "label": {
+        "x": 532,
+        "y": 566,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "asheville-high",
+      "name": "Asheville High School",
+      "x": 560,
+      "y": 600,
+      "lines": ["1137"],
+      "label": {
+        "x": 532,
+        "y": 600,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mcdowell-lodge",
+      "name": "McDowell & Lodge",
+      "x": 600,
+      "y": 660,
+      "lines": ["1137"],
+      "label": {
+        "x": 572,
+        "y": 660,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hendersonville-caribou",
+      "name": "Hendersonville & Caribou",
+      "x": 600,
+      "y": 720,
+      "lines": ["1137"],
+      "label": {
+        "x": 572,
+        "y": 720,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mills-gap",
+      "name": "Hendersonville & Mills Gap",
+      "x": 600,
+      "y": 780,
+      "lines": ["1137"],
+      "label": {
+        "x": 628,
+        "y": 780,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "long-shoals",
+      "name": "Hendersonville & Long Shoals",
+      "x": 580,
+      "y": 820,
+      "lines": ["1137"],
+      "label": {
+        "x": 608,
+        "y": 820,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "airport",
+      "name": "Asheville Regional Airport",
+      "x": 540,
+      "y": 860,
+      "lines": ["1137"],
+      "label": {
+        "x": 568,
+        "y": 860,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ag-center",
+      "name": "WNC Ag Center",
+      "x": 420,
+      "y": 860,
+      "lines": ["1137"],
+      "label": {
+        "x": 392,
+        "y": 860,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "river-arts",
+      "name": "River Arts District",
+      "x": 500,
+      "y": 520,
+      "lines": ["1139", "1140"],
+      "label": {
+        "x": 500,
+        "y": 546,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "haywood-swannanoa",
+      "name": "Haywood & Swannanoa",
+      "x": 420,
+      "y": 520,
+      "lines": ["1139", "1140"],
+      "label": {
+        "x": 420,
+        "y": 490,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "haywood-louisiana",
+      "name": "Haywood & Louisiana",
+      "x": 340,
+      "y": 520,
+      "lines": ["1139", "1140"],
+      "label": {
+        "x": 354,
+        "y": 546,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "haywood-patton",
+      "name": "Haywood & Patton",
+      "x": 280,
+      "y": 480,
+      "lines": ["1139"],
+      "label": {
+        "x": 252,
+        "y": 480,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "deaverview",
+      "name": "Deaverview & N Bear Creek",
+      "x": 220,
+      "y": 440,
+      "lines": ["1139"],
+      "label": {
+        "x": 220,
+        "y": 410,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "canterbury",
+      "name": "Canterbury Apartments",
+      "x": 100,
+      "y": 440,
+      "lines": ["1139"],
+      "label": {
+        "x": 84,
+        "y": 470,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "brevard-haywood",
+      "name": "Brevard & Haywood",
+      "x": 280,
+      "y": 580,
+      "lines": ["1140"],
+      "label": {
+        "x": 252,
+        "y": 580,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "farmers-market",
+      "name": "WNC Farmers Market",
+      "x": 280,
+      "y": 660,
+      "lines": ["1140"],
+      "label": {
+        "x": 252,
+        "y": 660,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "asheville-outlets",
+      "name": "Asheville Outlets",
+      "x": 280,
+      "y": 780,
+      "lines": ["1140"],
+      "label": {
+        "x": 252,
+        "y": 780,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1131": [
+      "art-station",
+      "pritchard-park",
+      "merrimon-hillside",
+      "unc-asheville",
+      "merrimon-larchmont",
+      "merrimon-beaverdam",
+      "merrimon-stratford",
+      "elkwood"
+    ],
+    "1132": [
+      "art-station",
+      "pritchard-park",
+      "merrimon-hillside",
+      "unc-asheville",
+      "merrimon-larchmont",
+      "merrimon-beaverdam",
+      "beaverdam-elk-mountain",
+      "valley-complete-care"
+    ],
+    "1134": [
+      "art-station",
+      "pritchard-park",
+      "tunnel-ingles",
+      "haw-creek",
+      "riceville-va",
+      "abccm",
+      "warren-wilson",
+      "swannanoa",
+      "ingles-warehouse",
+      "black-mountain"
+    ],
+    "15144": [
+      "leicester-walgreens",
+      "patton-louisiana",
+      "art-station",
+      "pritchard-park",
+      "tunnel-ingles",
+      "asheville-mall",
+      "swannanoa-s-tunnel",
+      "walmart-kohls",
+      "swannanoa-azalea",
+      "riceville-va"
+    ],
+    "1135": [
+      "art-station",
+      "biltmore-hospital",
+      "biltmore-lodge",
+      "shiloh",
+      "caribou",
+      "medical-park"
+    ],
+    "1137": [
+      "art-station",
+      "asheland-hilliard",
+      "mcdowell-hospital",
+      "asheville-high",
+      "mcdowell-lodge",
+      "hendersonville-caribou",
+      "mills-gap",
+      "long-shoals",
+      "airport",
+      "ag-center"
+    ],
+    "1139": [
+      "art-station",
+      "river-arts",
+      "haywood-swannanoa",
+      "haywood-louisiana",
+      "haywood-patton",
+      "deaverview",
+      "canterbury"
+    ],
+    "1140": [
+      "art-station",
+      "river-arts",
+      "haywood-swannanoa",
+      "haywood-louisiana",
+      "brevard-haywood",
+      "farmers-market",
+      "asheville-outlets"
+    ]
+  },
+  "stationAliases": {
+    "id:2615565": "art-station",
+    "id:2615582": "art-station",
+    "id:2615583": "art-station",
+    "id:2615584": "art-station",
+    "id:2615585": "art-station",
+    "id:2615586": "art-station",
+    "id:2615587": "art-station",
+    "id:2615588": "art-station",
+    "id:2615589": "art-station",
+    "id:759584": "pritchard-park",
+    "id:760070": "pritchard-park",
+    "id:760139": "pritchard-park",
+    "id:759893": "pritchard-park",
+    "id:759505": "merrimon-hillside",
+    "id:759541": "merrimon-hillside",
+    "id:778232": "unc-asheville",
+    "id:759514": "unc-asheville",
+    "id:759519": "merrimon-larchmont",
+    "id:759537": "merrimon-larchmont",
+    "id:759522": "merrimon-beaverdam",
+    "id:759547": "merrimon-beaverdam",
+    "id:759563": "merrimon-beaverdam",
+    "id:759526": "merrimon-stratford",
+    "id:759527": "elkwood",
+    "id:759549": "beaverdam-elk-mountain",
+    "id:759561": "beaverdam-elk-mountain",
+    "id:759555": "valley-complete-care",
+    "id:759589": "tunnel-ingles",
+    "id:759628": "tunnel-ingles",
+    "id:2575008": "haw-creek",
+    "id:759645": "haw-creek",
+    "id:759608": "riceville-va",
+    "id:759610": "riceville-va",
+    "id:759609": "riceville-va",
+    "id:759657": "abccm",
+    "id:759660": "abccm",
+    "id:759670": "warren-wilson",
+    "id:759674": "warren-wilson",
+    "id:759679": "swannanoa",
+    "id:759696": "swannanoa",
+    "id:759681": "ingles-warehouse",
+    "id:759694": "ingles-warehouse",
+    "id:759688": "black-mountain",
+    "id:2574994": "leicester-walgreens",
+    "id:760010": "patton-louisiana",
+    "id:759994": "patton-louisiana",
+    "id:759594": "asheville-mall",
+    "id:759623": "asheville-mall",
+    "id:759597": "swannanoa-s-tunnel",
+    "id:759620": "swannanoa-s-tunnel",
+    "id:759599": "walmart-kohls",
+    "id:759897": "walmart-kohls",
+    "id:759605": "swannanoa-azalea",
+    "id:759613": "swannanoa-azalea",
+    "id:759712": "biltmore-hospital",
+    "id:759759": "biltmore-hospital",
+    "id:759716": "biltmore-lodge",
+    "id:759756": "biltmore-lodge",
+    "id:759725": "shiloh",
+    "id:759746": "shiloh",
+    "id:759737": "caribou",
+    "id:759741": "medical-park",
+    "id:759789": "asheland-hilliard",
+    "id:759793": "mcdowell-hospital",
+    "id:759796": "asheville-high",
+    "id:759798": "mcdowell-lodge",
+    "id:759857": "mcdowell-lodge",
+    "id:759733": "hendersonville-caribou",
+    "id:759813": "mills-gap",
+    "id:759841": "mills-gap",
+    "id:759815": "long-shoals",
+    "id:759838": "long-shoals",
+    "id:2319894": "airport",
+    "id:783788": "ag-center",
+    "id:759905": "river-arts",
+    "id:759956": "river-arts",
+    "id:759909": "haywood-swannanoa",
+    "id:759951": "haywood-swannanoa",
+    "id:759918": "haywood-louisiana",
+    "id:759946": "haywood-louisiana",
+    "id:759922": "haywood-patton",
+    "id:759940": "haywood-patton",
+    "id:759928": "deaverview",
+    "id:759937": "deaverview",
+    "id:759933": "canterbury",
+    "id:759960": "brevard-haywood",
+    "id:759989": "brevard-haywood",
+    "id:759966": "farmers-market",
+    "id:759982": "farmers-market",
+    "id:759976": "asheville-outlets"
+  },
+  "badges": [
+    {
+      "line": "1131",
+      "num": "N1",
+      "x": 560,
+      "y": 60,
+      "color": "#00639A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1132",
+      "num": "N2",
+      "x": 820,
+      "y": 60,
+      "color": "#D71920",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1134",
+      "num": "170",
+      "x": 1280,
+      "y": 300,
+      "color": "#A1490C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "15144",
+      "num": "WE1",
+      "x": 360,
+      "y": 320,
+      "color": "#00AEEF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1135",
+      "num": "S1",
+      "x": 800,
+      "y": 720,
+      "color": "#D71920",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1137",
+      "num": "S3",
+      "x": 480,
+      "y": 860,
+      "color": "#80C342",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1139",
+      "num": "W1",
+      "x": 170,
+      "y": 440,
+      "color": "#F99D1C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1140",
+      "num": "W2",
+      "x": 280,
+      "y": 720,
+      "color": "#00723F",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1400,
+      "minY": 0,
+      "maxY": 920
+    },
+    "minZoom": 0.5,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -82.6315,
+    "refLonEast": -82.3191,
+    "refXWest": 100,
+    "refXEast": 1340,
+    "refLatNorth": 35.6441,
+    "refLatSouth": 35.4247,
+    "refYNorth": 60,
+    "refYSouth": 860
+  },
+  "stationIndex": [
+    {
+      "id": "759499",
+      "schematicId": "art-station",
+      "name": "ART Station",
+      "lat": 35.5928145433062,
+      "lon": -82.555697317791,
+      "lines": ["1131", "1132", "1134", "1135", "1137", "1139", "1140", "15144"],
+      "platformIds": [
+        "2577905",
+        "2615565",
+        "2615582",
+        "2615583",
+        "2615584",
+        "2615585",
+        "2615586",
+        "2615587",
+        "2615588",
+        "2615589"
+      ],
+      "departureRouteIds": [
+        "1131",
+        "1132",
+        "1133",
+        "1134",
+        "1135",
+        "1136",
+        "1137",
+        "1138",
+        "1139",
+        "1140",
+        "1507",
+        "1508",
+        "15110",
+        "15111",
+        "15144",
+        "15145",
+        "15146",
+        "5338"
+      ]
+    },
+    {
+      "id": "759789",
+      "schematicId": "asheland-hilliard",
+      "name": "Asheland & Hilliard",
+      "lat": 35.590841,
+      "lon": -82.556571,
+      "lines": ["1137"],
+      "platformIds": ["759789"],
+      "departureRouteIds": ["1137", "5338"]
+    },
+    {
+      "id": "759796",
+      "schematicId": "asheville-high",
+      "name": "Asheville High School",
+      "lat": 35.57236962962238,
+      "lon": -82.55061588867822,
+      "lines": ["1137"],
+      "platformIds": ["759796"],
+      "departureRouteIds": ["1137", "5338"]
+    },
+    {
+      "id": "asheville-mall",
+      "schematicId": "asheville-mall",
+      "name": "Asheville Mall",
+      "lat": 35.582568,
+      "lon": -82.525186,
+      "lines": ["15144"],
+      "platformIds": ["759594", "759623"],
+      "departureRouteIds": ["15144"]
+    },
+    {
+      "id": "759976",
+      "schematicId": "asheville-outlets",
+      "name": "Asheville Outlets",
+      "lat": 35.52897954371558,
+      "lon": -82.60521616933747,
+      "lines": ["1140"],
+      "platformIds": ["759976"],
+      "departureRouteIds": ["1140"]
+    },
+    {
+      "id": "2319894",
+      "schematicId": "airport",
+      "name": "Asheville Regional Airport",
+      "lat": 35.43742387952916,
+      "lon": -82.53731371045302,
+      "lines": ["1137"],
+      "platformIds": ["2319894"],
+      "departureRouteIds": ["1137"]
+    },
+    {
+      "id": "beaverdam-elk-mountain",
+      "schematicId": "beaverdam-elk-mountain",
+      "name": "Beaverdam & Elk Mountain",
+      "lat": 35.636426,
+      "lon": -82.547591,
+      "lines": ["1132"],
+      "platformIds": ["759549", "759561"],
+      "departureRouteIds": ["1132"]
+    },
+    {
+      "id": "biltmore-hospital",
+      "schematicId": "biltmore-hospital",
+      "name": "Biltmore & Hospital",
+      "lat": 35.57915541581528,
+      "lon": -82.5499798525486,
+      "lines": ["1135"],
+      "platformIds": ["759712", "759759"],
+      "departureRouteIds": ["1135", "1136", "1507"]
+    },
+    {
+      "id": "759688",
+      "schematicId": "black-mountain",
+      "name": "Black Mountain",
+      "lat": 35.61517093610615,
+      "lon": -82.31905903296857,
+      "lines": ["1134"],
+      "platformIds": ["759688"],
+      "departureRouteIds": ["1134"]
+    },
+    {
+      "id": "walmart-kohls",
+      "schematicId": "walmart-kohls",
+      "name": "Bleachery at Walmart",
+      "lat": 35.575824,
+      "lon": -82.514538,
+      "lines": ["15144"],
+      "platformIds": ["759599", "759897"],
+      "departureRouteIds": ["1507", "15144"]
+    },
+    {
+      "id": "brevard-haywood",
+      "schematicId": "brevard-haywood",
+      "name": "Brevard & Haywood",
+      "lat": 35.577102356583275,
+      "lon": -82.59316945974257,
+      "lines": ["1140"],
+      "platformIds": ["759960", "759989"],
+      "departureRouteIds": ["1140", "15146"]
+    },
+    {
+      "id": "759933",
+      "schematicId": "canterbury",
+      "name": "Canterbury Apartments",
+      "lat": 35.580721,
+      "lon": -82.631531,
+      "lines": ["1139"],
+      "platformIds": ["759933"],
+      "departureRouteIds": ["1139"]
+    },
+    {
+      "id": "deaverview",
+      "schematicId": "deaverview",
+      "name": "Deaverview & N Bear Creek",
+      "lat": 35.581695,
+      "lon": -82.617454,
+      "lines": ["1139"],
+      "platformIds": ["759928", "759937"],
+      "departureRouteIds": ["1139"]
+    },
+    {
+      "id": "759527",
+      "schematicId": "elkwood",
+      "name": "Elkwood & Merrimon",
+      "lat": 35.637153,
+      "lon": -82.575002,
+      "lines": ["1131"],
+      "platformIds": ["759527"],
+      "departureRouteIds": ["1131"]
+    },
+    {
+      "id": "ingles-warehouse",
+      "schematicId": "ingles-warehouse",
+      "name": "Grovestone Rd",
+      "lat": 35.604224,
+      "lon": -82.362397,
+      "lines": ["1134"],
+      "platformIds": ["759681", "759694"],
+      "departureRouteIds": ["1134"]
+    },
+    {
+      "id": "haywood-louisiana",
+      "schematicId": "haywood-louisiana",
+      "name": "Haywood & Louisiana",
+      "lat": 35.57794799536553,
+      "lon": -82.59060164119323,
+      "lines": ["1139", "1140"],
+      "platformIds": ["759918", "759946"],
+      "departureRouteIds": ["1139", "1140", "15146"]
+    },
+    {
+      "id": "haywood-patton",
+      "schematicId": "haywood-patton",
+      "name": "Haywood & Patton",
+      "lat": 35.58231635066773,
+      "lon": -82.60476319787044,
+      "lines": ["1139"],
+      "platformIds": ["759922", "759940"],
+      "departureRouteIds": ["1139"]
+    },
+    {
+      "id": "haywood-swannanoa",
+      "schematicId": "haywood-swannanoa",
+      "name": "Haywood & Swannanoa",
+      "lat": 35.577828,
+      "lon": -82.576313,
+      "lines": ["1139", "1140"],
+      "platformIds": ["759909", "759951"],
+      "departureRouteIds": ["1139", "1140", "15146"]
+    },
+    {
+      "id": "759733",
+      "schematicId": "hendersonville-caribou",
+      "name": "Hendersonville & Caribou",
+      "lat": 35.536217,
+      "lon": -82.529035,
+      "lines": ["1137"],
+      "platformIds": ["759733"],
+      "departureRouteIds": ["1135", "1137", "5338"]
+    },
+    {
+      "id": "long-shoals",
+      "schematicId": "long-shoals",
+      "name": "Hendersonville & Long Shoals",
+      "lat": 35.48444,
+      "lon": -82.525625,
+      "lines": ["1137"],
+      "platformIds": ["759815", "759838"],
+      "departureRouteIds": ["1137", "5338"]
+    },
+    {
+      "id": "mills-gap",
+      "schematicId": "mills-gap",
+      "name": "Hendersonville & Mills Gap",
+      "lat": 35.499507,
+      "lon": -82.521722,
+      "lines": ["1137"],
+      "platformIds": ["759813", "759841"],
+      "departureRouteIds": ["1137", "5338"]
+    },
+    {
+      "id": "biltmore-lodge",
+      "schematicId": "biltmore-lodge",
+      "name": "Lodge & Biltmore",
+      "lat": 35.567317734886984,
+      "lon": -82.5430796463323,
+      "lines": ["1135"],
+      "platformIds": ["759716", "759756"],
+      "departureRouteIds": ["1135", "1507"]
+    },
+    {
+      "id": "759793",
+      "schematicId": "mcdowell-hospital",
+      "name": "McDowell & Hospital",
+      "lat": 35.578677,
+      "lon": -82.552459,
+      "lines": ["1137"],
+      "platformIds": ["759793"],
+      "departureRouteIds": ["1137", "5338"]
+    },
+    {
+      "id": "mcdowell-lodge",
+      "schematicId": "mcdowell-lodge",
+      "name": "McDowell & Lodge",
+      "lat": 35.56716154929861,
+      "lon": -82.5448823897862,
+      "lines": ["1137"],
+      "platformIds": ["759798", "759857"],
+      "departureRouteIds": ["1137", "5338"]
+    },
+    {
+      "id": "759741",
+      "schematicId": "medical-park",
+      "name": "Medical Park",
+      "lat": 35.553089,
+      "lon": -82.522073,
+      "lines": ["1135"],
+      "platformIds": ["759741"],
+      "departureRouteIds": ["1135"]
+    },
+    {
+      "id": "merrimon-beaverdam",
+      "schematicId": "merrimon-beaverdam",
+      "name": "Merrimon & Beaverdam",
+      "lat": 35.62993,
+      "lon": -82.552675,
+      "lines": ["1131", "1132"],
+      "platformIds": ["759522", "759547", "759563"],
+      "departureRouteIds": ["1131", "1132"]
+    },
+    {
+      "id": "merrimon-hillside",
+      "schematicId": "merrimon-hillside",
+      "name": "Merrimon & Hillside",
+      "lat": 35.60759853083098,
+      "lon": -82.553709406751,
+      "lines": ["1131", "1132"],
+      "platformIds": ["759505", "759541"],
+      "departureRouteIds": ["1131", "1132"]
+    },
+    {
+      "id": "merrimon-larchmont",
+      "schematicId": "merrimon-larchmont",
+      "name": "Merrimon & Larchmont",
+      "lat": 35.623206,
+      "lon": -82.554558,
+      "lines": ["1131", "1132"],
+      "platformIds": ["759519", "759537"],
+      "departureRouteIds": ["1131", "1132"]
+    },
+    {
+      "id": "759526",
+      "schematicId": "merrimon-stratford",
+      "name": "Merrimon & Stratford",
+      "lat": 35.6371252113,
+      "lon": -82.570981037,
+      "lines": ["1131"],
+      "platformIds": ["759526"],
+      "departureRouteIds": ["1131"]
+    },
+    {
+      "id": "2574994",
+      "schematicId": "leicester-walgreens",
+      "name": "New Leicester at Walgreens",
+      "lat": 35.612093898656646,
+      "lon": -82.63148838642151,
+      "lines": ["15144"],
+      "platformIds": ["2574994"],
+      "departureRouteIds": ["15144"]
+    },
+    {
+      "id": "haw-creek",
+      "schematicId": "haw-creek",
+      "name": "Old Haw Creek",
+      "lat": 35.591836166674,
+      "lon": -82.5134993296656,
+      "lines": ["1134"],
+      "platformIds": ["2575008", "759645"],
+      "departureRouteIds": ["1134"]
+    },
+    {
+      "id": "pritchard-park",
+      "schematicId": "pritchard-park",
+      "name": "Patton & Haywood",
+      "lat": 35.594483416070865,
+      "lon": -82.55422017435619,
+      "lines": ["1131", "1132", "1134", "15144"],
+      "platformIds": ["759584", "759893", "760070", "760139"],
+      "departureRouteIds": ["1131", "1132", "1134", "1136", "15110", "15111", "15144", "15145"]
+    },
+    {
+      "id": "patton-louisiana",
+      "schematicId": "patton-louisiana",
+      "name": "Patton & N Louisiana",
+      "lat": 35.586894,
+      "lon": -82.592352,
+      "lines": ["15144"],
+      "platformIds": ["759994", "760010"],
+      "departureRouteIds": ["1508", "15144", "15145"]
+    },
+    {
+      "id": "river-arts",
+      "schematicId": "river-arts",
+      "name": "River Arts District",
+      "lat": 35.587092081385634,
+      "lon": -82.56635433814364,
+      "lines": ["1139", "1140"],
+      "platformIds": ["759905", "759956"],
+      "departureRouteIds": ["1139", "1140", "15146"]
+    },
+    {
+      "id": "759737",
+      "schematicId": "caribou",
+      "name": "Rock Hill & Sweeten Creek",
+      "lat": 35.535689,
+      "lon": -82.519337,
+      "lines": ["1135"],
+      "platformIds": ["759737"],
+      "departureRouteIds": ["1135"]
+    },
+    {
+      "id": "shiloh",
+      "schematicId": "shiloh",
+      "name": "Shiloh & Brooklyn",
+      "lat": 35.548594,
+      "lon": -82.529415,
+      "lines": ["1135"],
+      "platformIds": ["759725", "759746"],
+      "departureRouteIds": ["1135"]
+    },
+    {
+      "id": "swannanoa-azalea",
+      "schematicId": "swannanoa-azalea",
+      "name": "Swannanoa River & Azalea",
+      "lat": 35.58244475876014,
+      "lon": -82.49464829280284,
+      "lines": ["15144"],
+      "platformIds": ["759605", "759613"],
+      "departureRouteIds": ["15144"]
+    },
+    {
+      "id": "swannanoa-s-tunnel",
+      "schematicId": "swannanoa-s-tunnel",
+      "name": "Swannanoa River & S Tunnel",
+      "lat": 35.577839,
+      "lon": -82.519777,
+      "lines": ["15144"],
+      "platformIds": ["759597", "759620"],
+      "departureRouteIds": ["1507", "15144"]
+    },
+    {
+      "id": "riceville-va",
+      "schematicId": "riceville-va",
+      "name": "Tunnel & Riceville (VA)",
+      "lat": 35.587327,
+      "lon": -82.488367,
+      "lines": ["1134", "15144"],
+      "platformIds": ["759608", "759609", "759610"],
+      "departureRouteIds": ["1134", "15144", "15145"]
+    },
+    {
+      "id": "tunnel-ingles",
+      "schematicId": "tunnel-ingles",
+      "name": "Tunnel Rd at Ingles",
+      "lat": 35.59677147653458,
+      "lon": -82.53472925408965,
+      "lines": ["1134", "15144"],
+      "platformIds": ["759589", "759628"],
+      "departureRouteIds": ["1134", "1136", "15144", "15145"]
+    },
+    {
+      "id": "unc-asheville",
+      "schematicId": "unc-asheville",
+      "name": "UNC Asheville",
+      "lat": 35.615976,
+      "lon": -82.564689,
+      "lines": ["1131", "1132"],
+      "platformIds": ["759514", "778232"],
+      "departureRouteIds": ["1131", "1132"]
+    },
+    {
+      "id": "swannanoa",
+      "schematicId": "swannanoa",
+      "name": "US 70 & Whitson",
+      "lat": 35.601772,
+      "lon": -82.397916,
+      "lines": ["1134"],
+      "platformIds": ["759679", "759696"],
+      "departureRouteIds": ["1134"]
+    },
+    {
+      "id": "abccm",
+      "schematicId": "abccm",
+      "name": "US 70 at ABCCM",
+      "lat": 35.583555,
+      "lon": -82.467342,
+      "lines": ["1134"],
+      "platformIds": ["759657", "759660"],
+      "departureRouteIds": ["1134", "15145"]
+    },
+    {
+      "id": "759555",
+      "schematicId": "valley-complete-care",
+      "name": "Valley Rd at Complete Care",
+      "lat": 35.644076,
+      "lon": -82.52807,
+      "lines": ["1132"],
+      "platformIds": ["759555"],
+      "departureRouteIds": ["1132"]
+    },
+    {
+      "id": "warren-wilson",
+      "schematicId": "warren-wilson",
+      "name": "Warren Wilson Rd",
+      "lat": 35.59304767106204,
+      "lon": -82.43494350136513,
+      "lines": ["1134"],
+      "platformIds": ["759670", "759674"],
+      "departureRouteIds": ["1134"]
+    },
+    {
+      "id": "783788",
+      "schematicId": "ag-center",
+      "name": "WNC Ag Center",
+      "lat": 35.42469442568831,
+      "lon": -82.53407091975401,
+      "lines": ["1137"],
+      "platformIds": ["783788"],
+      "departureRouteIds": ["1137"]
+    },
+    {
+      "id": "farmers-market",
+      "schematicId": "farmers-market",
+      "name": "WNC Farmers Market",
+      "lat": 35.55437843520238,
+      "lon": -82.60003194162361,
+      "lines": ["1140"],
+      "platformIds": ["759966", "759982"],
+      "departureRouteIds": ["1140"]
+    }
+  ]
+}

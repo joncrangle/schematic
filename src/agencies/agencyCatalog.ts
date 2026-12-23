@@ -710,6 +710,8 @@ import waveTransitManifestRaw from "./us/nc/wave-transit/manifest.json";
 import waveTransitSchematicRaw from "./us/nc/wave-transit/schematic.json";
 import greatGreenvilleManifestRaw from "./us/nc/great-greenville/manifest.json";
 import greatGreenvilleSchematicRaw from "./us/nc/great-greenville/schematic.json";
+import ashevilleArtManifestRaw from "./us/nc/asheville-art/manifest.json";
+import ashevilleArtSchematicRaw from "./us/nc/asheville-art/schematic.json";
 import appleCountryManifestRaw from "./us/nc/apple-country/manifest.json";
 import appleCountrySchematicRaw from "./us/nc/apple-country/schematic.json";
 import hrtManifestRaw from "./us/va/hrt/manifest.json";
@@ -1193,6 +1195,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(theRapidManifestRaw, theRapidSchematicRaw),
   lazyDefinition(waveTransitManifestRaw, waveTransitSchematicRaw),
   lazyDefinition(greatGreenvilleManifestRaw, greatGreenvilleSchematicRaw),
+  lazyDefinition(ashevilleArtManifestRaw, ashevilleArtSchematicRaw),
   lazyDefinition(appleCountryManifestRaw, appleCountrySchematicRaw),
   lazyDefinition(hrtManifestRaw, hrtSchematicRaw),
   lazyDefinition(southBendTranspoManifestRaw, southBendTranspoSchematicRaw),
