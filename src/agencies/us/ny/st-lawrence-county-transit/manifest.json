@@ -167,6 +167,18 @@
       {
         "priority": 700,
         "match": {
+          "textPatterns": [
+            "\\bwill not be running the transit routes or the college routes on 12/24/2026,? 12/25/2026,? (and )?0?1/0?1/2027\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 700,
+        "match": {
           "titleIncludes": ["Track your bus with Passio Go"]
         },
         "result": {
@@ -196,7 +208,7 @@
             "\\b(service|services|buses|routes?|shuttles?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
             "\\bsuspended until further notice\\b",
             "\\bno (\\w+ )?(bus |shuttle )?services?\\b",
-            "\\bwill not (be )?(run(ning)?|operat(e|ing))\\b(?! (via|on (\\w+ ){0,3}(street|st|avenue|ave|road|rd|drive|dr)\\b))"
+            "\\bwill not (be )?(run(ning)?|operat(e|ing))\\b(?! the transit routes or the college routes on 12/24/2026)(?! (via|on (\\w+ ){0,3}(street|st|avenue|ave|road|rd|drive|dr)\\b))"
           ]
         },
         "result": {
