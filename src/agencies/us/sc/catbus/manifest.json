@@ -122,7 +122,38 @@
       "TL-23": ["Flats/Pier", "Pier"],
       "TL-68": ["Pendleton"],
       "TL-69": ["Gold"]
-    }
+    },
+    "statedClosures": [
+      {
+        "date": "2026-12-24",
+        "text": "This is a friendly reminder of CATbus observed holidays and services will be fully suspended on Christmas Eve, Christmas Day, and New Year's Day which are Thursday December 24th, Friday 25th and Friday January 1st.",
+        "url": "https://catbus.transloc.com/"
+      },
+      {
+        "date": "2026-12-25",
+        "text": "This is a friendly reminder of CATbus observed holidays and services will be fully suspended on Christmas Eve, Christmas Day, and New Year's Day which are Thursday December 24th, Friday 25th and Friday January 1st.",
+        "url": "https://catbus.transloc.com/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "This is a friendly reminder of CATbus observed holidays and services will be fully suspended on Christmas Eve, Christmas Day, and New Year's Day which are Thursday December 24th, Friday 25th and Friday January 1st.",
+        "url": "https://catbus.transloc.com/"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 200,
+        "match": {
+          "textPatterns": [
+            "^(?:\\s*this is a friendly reminder of catbus observed holidays and services will be fully suspended on christmas eve, christmas day, and new year's day which are thursday december 24th, friday 25th and friday january 1st\\.(?:\\s+on behalf of the entire catbus team, we wish you a safe and enjoyable holiday season\\.)?)+\\s*$"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
   },
   "alerts": [
     {
