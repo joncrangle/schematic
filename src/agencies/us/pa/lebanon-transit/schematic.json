@@ -1,0 +1,856 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 860,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Route 1",
+      "color": "#F8EF22",
+      "points": [
+        {
+          "x": 760,
+          "y": 480
+        },
+        {
+          "x": 620,
+          "y": 480
+        },
+        {
+          "x": 620,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 640
+        },
+        {
+          "x": 760,
+          "y": 700
+        },
+        {
+          "x": 760,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2",
+      "color": "#BC2026",
+      "points": [
+        {
+          "x": 760,
+          "y": 480
+        },
+        {
+          "x": 760,
+          "y": 360
+        },
+        {
+          "x": 800,
+          "y": 320
+        },
+        {
+          "x": 960,
+          "y": 320
+        },
+        {
+          "x": 1040,
+          "y": 400
+        },
+        {
+          "x": 840,
+          "y": 400
+        },
+        {
+          "x": 760,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Route 3",
+      "color": "#ED2026",
+      "points": [
+        {
+          "x": 760,
+          "y": 480
+        },
+        {
+          "x": 640,
+          "y": 360
+        },
+        {
+          "x": 640,
+          "y": 300
+        },
+        {
+          "x": 700,
+          "y": 240
+        },
+        {
+          "x": 760,
+          "y": 300
+        },
+        {
+          "x": 760,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Route 4",
+      "color": "#17A476",
+      "points": [
+        {
+          "x": 760,
+          "y": 480
+        },
+        {
+          "x": 820,
+          "y": 540
+        },
+        {
+          "x": 960,
+          "y": 540
+        },
+        {
+          "x": 1020,
+          "y": 480
+        },
+        {
+          "x": 760,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Route 6",
+      "color": "#FAA41C",
+      "points": [
+        {
+          "x": 760,
+          "y": 480
+        },
+        {
+          "x": 760,
+          "y": 560
+        },
+        {
+          "x": 900,
+          "y": 700
+        },
+        {
+          "x": 1000,
+          "y": 700
+        },
+        {
+          "x": 1000,
+          "y": 660
+        },
+        {
+          "x": 940,
+          "y": 600
+        },
+        {
+          "x": 880,
+          "y": 600
+        },
+        {
+          "x": 760,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Route 8",
+      "color": "#21386E",
+      "points": [
+        {
+          "x": 760,
+          "y": 480
+        },
+        {
+          "x": 340,
+          "y": 480
+        },
+        {
+          "x": 280,
+          "y": 540
+        },
+        {
+          "x": 220,
+          "y": 540
+        },
+        {
+          "x": 160,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Lebanon to Womelsdorf",
+      "color": "#D92D8A",
+      "points": [
+        {
+          "x": 760,
+          "y": 480
+        },
+        {
+          "x": 1060,
+          "y": 480
+        },
+        {
+          "x": 1140,
+          "y": 400
+        },
+        {
+          "x": 1140,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "name": "Harrisburg Express A",
+      "color": "#C48C99",
+      "points": [
+        {
+          "x": 760,
+          "y": 480
+        },
+        {
+          "x": 340,
+          "y": 480
+        },
+        {
+          "x": 280,
+          "y": 540
+        },
+        {
+          "x": 220,
+          "y": 540
+        },
+        {
+          "x": 160,
+          "y": 600
+        },
+        {
+          "x": 160,
+          "y": 700
+        },
+        {
+          "x": 100,
+          "y": 760
+        },
+        {
+          "x": 100,
+          "y": 640
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transfer-station",
+      "name": "Transfer Station",
+      "x": 760,
+      "y": 480,
+      "lines": ["1", "2", "3", "4", "6", "8", "14", "22"],
+      "label": {
+        "x": 734,
+        "y": 524,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lebanon-valley-mall",
+      "name": "Lebanon Valley Mall",
+      "x": 620,
+      "y": 480,
+      "lines": ["1", "22"],
+      "label": {
+        "x": 620,
+        "y": 450,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cleona",
+      "name": "Cleona",
+      "x": 540,
+      "y": 480,
+      "lines": ["8"],
+      "label": {
+        "x": 540,
+        "y": 514,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "annville",
+      "name": "Annville Square",
+      "x": 440,
+      "y": 480,
+      "lines": ["8", "22"],
+      "label": {
+        "x": 440,
+        "y": 450,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "palmyra",
+      "name": "Palmyra Square",
+      "x": 340,
+      "y": 480,
+      "lines": ["8", "22"],
+      "label": {
+        "x": 340,
+        "y": 450,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hershey-park",
+      "name": "Hershey Park",
+      "x": 220,
+      "y": 540,
+      "lines": ["8"],
+      "label": {
+        "x": 220,
+        "y": 510,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hershey-med",
+      "name": "Hershey Med Center",
+      "x": 160,
+      "y": 600,
+      "lines": ["8", "22"],
+      "label": {
+        "x": 134,
+        "y": 590,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "amtrak",
+      "name": "Harrisburg Amtrak",
+      "x": 100,
+      "y": 760,
+      "lines": ["22"],
+      "label": {
+        "x": 100,
+        "y": 828,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hacc",
+      "name": "HACC",
+      "x": 100,
+      "y": 640,
+      "lines": ["22"],
+      "label": {
+        "x": 100,
+        "y": 610,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cedar-crest",
+      "name": "Cedar Crest Square",
+      "x": 700,
+      "y": 640,
+      "lines": ["1"],
+      "label": {
+        "x": 674,
+        "y": 650,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "expo-center",
+      "name": "Lebanon Expo Center",
+      "x": 760,
+      "y": 700,
+      "lines": ["1"],
+      "label": {
+        "x": 760,
+        "y": 736,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wellspan",
+      "name": "WellSpan Hospital",
+      "x": 900,
+      "y": 540,
+      "lines": ["4"],
+      "label": {
+        "x": 900,
+        "y": 516,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "weis-east",
+      "name": "Weis Market East",
+      "x": 940,
+      "y": 480,
+      "lines": ["4"],
+      "label": {
+        "x": 940,
+        "y": 450,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "weavertown",
+      "name": "Weavertown Terrace",
+      "x": 880,
+      "y": 320,
+      "lines": ["2"],
+      "label": {
+        "x": 880,
+        "y": 290,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 1040,
+      "y": 400,
+      "lines": ["2"],
+      "label": {
+        "x": 1064,
+        "y": 404,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "brookside",
+      "name": "Brookside Apartments",
+      "x": 640,
+      "y": 320,
+      "lines": ["3"],
+      "label": {
+        "x": 614,
+        "y": 324,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "townhouse",
+      "name": "Townhouse Apartments",
+      "x": 700,
+      "y": 240,
+      "lines": ["3"],
+      "label": {
+        "x": 700,
+        "y": 210,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "va-medical",
+      "name": "VA Medical Center",
+      "x": 1000,
+      "y": 700,
+      "lines": ["6"],
+      "label": {
+        "x": 1000,
+        "y": 736,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "myerstown",
+      "name": "Myerstown Library",
+      "x": 1100,
+      "y": 440,
+      "lines": ["14"],
+      "label": {
+        "x": 1124,
+        "y": 462,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "womelsdorf",
+      "name": "Womelsdorf",
+      "x": 1140,
+      "y": 340,
+      "lines": ["14"],
+      "label": {
+        "x": 1140,
+        "y": 310,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["transfer-station", "lebanon-valley-mall", "cedar-crest", "expo-center"],
+    "2": ["transfer-station", "weavertown", "walmart"],
+    "3": ["transfer-station", "brookside", "townhouse"],
+    "4": ["transfer-station", "wellspan", "weis-east"],
+    "6": ["transfer-station", "va-medical"],
+    "8": ["transfer-station", "cleona", "annville", "palmyra", "hershey-park", "hershey-med"],
+    "14": ["transfer-station", "myerstown", "womelsdorf"],
+    "22": [
+      "transfer-station",
+      "lebanon-valley-mall",
+      "annville",
+      "palmyra",
+      "hershey-med",
+      "amtrak",
+      "hacc"
+    ]
+  },
+  "stationAliases": {
+    "id:348": "transfer-station",
+    "id:349": "transfer-station",
+    "id:137": "lebanon-valley-mall",
+    "id:43": "lebanon-valley-mall",
+    "id:220": "cleona",
+    "id:362": "cleona",
+    "id:372": "annville",
+    "id:432": "annville",
+    "id:374": "palmyra",
+    "id:257": "palmyra",
+    "id:260": "hershey-park",
+    "id:38": "hershey-med",
+    "id:380": "amtrak",
+    "id:377": "hacc",
+    "id:80": "cedar-crest",
+    "id:580": "expo-center",
+    "id:295": "wellspan",
+    "id:560": "weis-east",
+    "id:151": "weavertown",
+    "id:325": "walmart",
+    "id:153": "brookside",
+    "id:310": "townhouse",
+    "id:339": "va-medical",
+    "id:577": "va-medical",
+    "id:578": "va-medical",
+    "id:456": "myerstown",
+    "id:464": "myerstown",
+    "id:453": "womelsdorf"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 588,
+      "y": 534,
+      "color": "#F8EF22",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 960,
+      "y": 286,
+      "color": "#BC2026",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 628,
+      "y": 256,
+      "color": "#ED2026",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 1012,
+      "y": 536,
+      "color": "#17A476",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 800,
+      "y": 646,
+      "color": "#FAA41C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 400,
+      "y": 514,
+      "color": "#21386E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 1176,
+      "y": 372,
+      "color": "#D92D8A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "22",
+      "num": "A",
+      "x": 134,
+      "y": 740,
+      "color": "#C48C99",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1200,
+      "minY": 180,
+      "maxY": 850
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -76.875,
+    "refLonEast": -76.195,
+    "refXWest": 100,
+    "refXEast": 1140,
+    "refLatNorth": 40.4,
+    "refLatSouth": 40.26,
+    "refYNorth": 240,
+    "refYSouth": 760
+  },
+  "stationIndex": [
+    {
+      "id": "annville",
+      "schematicId": "annville",
+      "name": "Annville Square",
+      "lat": 40.329155,
+      "lon": -76.516801,
+      "lines": ["22", "8"],
+      "platformIds": ["372", "432"],
+      "departureRouteIds": ["16", "22", "8", "88"]
+    },
+    {
+      "id": "153",
+      "schematicId": "brookside",
+      "name": "Brookside Apartments",
+      "lat": 40.34762,
+      "lon": -76.432102,
+      "lines": ["3"],
+      "platformIds": ["153"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "80",
+      "schematicId": "cedar-crest",
+      "name": "Cedar Crest Square",
+      "lat": 40.311674,
+      "lon": -76.423547,
+      "lines": ["1"],
+      "platformIds": ["80"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "cleona",
+      "schematicId": "cleona",
+      "name": "Cleona",
+      "lat": 40.337169,
+      "lon": -76.475823,
+      "lines": ["8"],
+      "platformIds": ["220", "362"],
+      "departureRouteIds": ["16", "8", "88"]
+    },
+    {
+      "id": "377",
+      "schematicId": "hacc",
+      "name": "HACC",
+      "lat": 40.293974,
+      "lon": -76.884729,
+      "lines": ["22"],
+      "platformIds": ["377"],
+      "departureRouteIds": ["22", "81"]
+    },
+    {
+      "id": "380",
+      "schematicId": "amtrak",
+      "name": "Harrisburg Amtrak",
+      "lat": 40.262833,
+      "lon": -76.878755,
+      "lines": ["22"],
+      "platformIds": ["380"],
+      "departureRouteIds": ["22", "81"]
+    },
+    {
+      "id": "38",
+      "schematicId": "hershey-med",
+      "name": "Hershey Med Center",
+      "lat": 40.265354,
+      "lon": -76.673834,
+      "lines": ["22", "8"],
+      "platformIds": ["38"],
+      "departureRouteIds": ["22", "8"]
+    },
+    {
+      "id": "260",
+      "schematicId": "hershey-park",
+      "name": "Hershey Park",
+      "lat": 40.291163,
+      "lon": -76.657483,
+      "lines": ["8"],
+      "platformIds": ["260"],
+      "departureRouteIds": ["16", "8"]
+    },
+    {
+      "id": "580",
+      "schematicId": "expo-center",
+      "name": "Lebanon Expo Center",
+      "lat": 40.305495,
+      "lon": -76.415413,
+      "lines": ["1"],
+      "platformIds": ["580"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "lebanon-valley-mall",
+      "schematicId": "lebanon-valley-mall",
+      "name": "Lebanon Valley Mall",
+      "lat": 40.341134,
+      "lon": -76.450675,
+      "lines": ["1", "22"],
+      "platformIds": ["137", "43"],
+      "departureRouteIds": ["1", "16", "22"]
+    },
+    {
+      "id": "myerstown",
+      "schematicId": "myerstown",
+      "name": "Myerstown Library",
+      "lat": 40.377663,
+      "lon": -76.306287,
+      "lines": ["14"],
+      "platformIds": ["456", "464"],
+      "departureRouteIds": ["14", "140"]
+    },
+    {
+      "id": "palmyra",
+      "schematicId": "palmyra",
+      "name": "Palmyra Square",
+      "lat": 40.30163,
+      "lon": -76.608704,
+      "lines": ["22", "8"],
+      "platformIds": ["257", "374"],
+      "departureRouteIds": ["16", "22", "8"]
+    },
+    {
+      "id": "310",
+      "schematicId": "townhouse",
+      "name": "Townhouse Apartments",
+      "lat": 40.353942,
+      "lon": -76.431566,
+      "lines": ["3"],
+      "platformIds": ["310"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "transfer-station",
+      "schematicId": "transfer-station",
+      "name": "Transfer Station",
+      "lat": 40.34066,
+      "lon": -76.422544,
+      "lines": ["1", "14", "2", "22", "3", "4", "6", "8"],
+      "platformIds": ["348", "349"],
+      "departureRouteIds": [
+        "1",
+        "10",
+        "110",
+        "14",
+        "140",
+        "16",
+        "160",
+        "17",
+        "2",
+        "22",
+        "3",
+        "4",
+        "6",
+        "7",
+        "8",
+        "81",
+        "88"
+      ]
+    },
+    {
+      "id": "va-medical",
+      "schematicId": "va-medical",
+      "name": "VA Medical Center",
+      "lat": 40.317184,
+      "lon": -76.399086,
+      "lines": ["6"],
+      "platformIds": ["339", "577", "578"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "325",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 40.349743,
+      "lon": -76.389348,
+      "lines": ["2"],
+      "platformIds": ["325"],
+      "departureRouteIds": ["160", "17", "2"]
+    },
+    {
+      "id": "151",
+      "schematicId": "weavertown",
+      "name": "Weavertown Terrace",
+      "lat": 40.353517,
+      "lon": -76.405776,
+      "lines": ["2"],
+      "platformIds": ["151"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "560",
+      "schematicId": "weis-east",
+      "name": "Weis Market East",
+      "lat": 40.352129,
+      "lon": -76.382861,
+      "lines": ["4"],
+      "platformIds": ["560"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "295",
+      "schematicId": "wellspan",
+      "name": "WellSpan Hospital",
+      "lat": 40.337077,
+      "lon": -76.417585,
+      "lines": ["4"],
+      "platformIds": ["295"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "453",
+      "schematicId": "womelsdorf",
+      "name": "Womelsdorf",
+      "lat": 40.369176,
+      "lon": -76.188737,
+      "lines": ["14"],
+      "platformIds": ["453"],
+      "departureRouteIds": ["14"]
+    }
+  ]
+}

@@ -264,6 +264,48 @@
     ]
   },
   {
+    "id": "lebanon-transit-rabbittransit-hacc",
+    "endpoints": [
+      {
+        "agencyId": "lebanon-transit",
+        "stationName": "HACC",
+        "stationId": "hacc"
+      },
+      {
+        "agencyId": "rabbittransit",
+        "stationName": "Harrisburg HACC",
+        "stationId": "harrisburg-hacc"
+      }
+    ],
+    "badgeOffsets": {
+      "lebanon-transit": {
+        "dx": 0,
+        "dy": 28
+      },
+      "rabbittransit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "lebanon-transit-red-rose-transit-parkcity",
+    "endpoints": [
+      {
+        "agencyId": "lebanon-transit",
+        "stationName": "Park City Mall",
+        "feedStopIds": [
+          "212"
+        ]
+      },
+      {
+        "agencyId": "red-rose-transit",
+        "stationName": "Park City",
+        "stationId": "park-city"
+      }
+    ]
+  },
+  {
     "id": "rvta-flixbus-us-williamsport",
     "endpoints": [
       {
