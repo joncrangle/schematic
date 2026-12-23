@@ -1,0 +1,692 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 1040,
+  "lines": [
+    {
+      "id": "15",
+      "name": "15 Yucca Valley - Palm Springs - MCAGCC",
+      "color": "#A0005F",
+      "points": [
+        {
+          "x": 200,
+          "y": 920
+        },
+        {
+          "x": 200,
+          "y": 540
+        },
+        {
+          "x": 1160,
+          "y": 540
+        },
+        {
+          "x": 1160,
+          "y": 300
+        },
+        {
+          "x": 1240,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "12 Yucca Valley - Palm Springs",
+      "color": "#E0088C",
+      "points": [
+        {
+          "x": 480,
+          "y": 540
+        },
+        {
+          "x": 200,
+          "y": 540
+        },
+        {
+          "x": 200,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "1 Yucca Valley - Twentynine Palms",
+      "color": "#F89C1C",
+      "points": [
+        {
+          "x": 320,
+          "y": 540
+        },
+        {
+          "x": 1160,
+          "y": 540
+        },
+        {
+          "x": 1160,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "21 Landers Loop",
+      "color": "#00A4D9",
+      "points": [
+        {
+          "x": 480,
+          "y": 540
+        },
+        {
+          "x": 600,
+          "y": 540
+        },
+        {
+          "x": 600,
+          "y": 200
+        },
+        {
+          "x": 480,
+          "y": 200
+        },
+        {
+          "x": 480,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "7A",
+      "name": "7A Yucca Valley North",
+      "color": "#00A894",
+      "points": [
+        {
+          "x": 480,
+          "y": 540
+        },
+        {
+          "x": 600,
+          "y": 540
+        },
+        {
+          "x": 520,
+          "y": 460
+        },
+        {
+          "x": 320,
+          "y": 460
+        },
+        {
+          "x": 320,
+          "y": 540
+        },
+        {
+          "x": 480,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "7B",
+      "name": "7B Yucca Valley South",
+      "color": "#6552A2",
+      "points": [
+        {
+          "x": 480,
+          "y": 540
+        },
+        {
+          "x": 560,
+          "y": 620
+        },
+        {
+          "x": 600,
+          "y": 580
+        },
+        {
+          "x": 600,
+          "y": 540
+        },
+        {
+          "x": 480,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "3A",
+      "name": "3A Twentynine Palms Marine Base",
+      "color": "#8F020D",
+      "points": [
+        {
+          "x": 1160,
+          "y": 540
+        },
+        {
+          "x": 1240,
+          "y": 460
+        },
+        {
+          "x": 1240,
+          "y": 380
+        },
+        {
+          "x": 1160,
+          "y": 300
+        },
+        {
+          "x": 1160,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "3B",
+      "name": "3B Twentynine Palms",
+      "color": "#C2484F",
+      "points": [
+        {
+          "x": 1160,
+          "y": 540
+        },
+        {
+          "x": 1020,
+          "y": 540
+        },
+        {
+          "x": 1020,
+          "y": 660
+        },
+        {
+          "x": 1160,
+          "y": 660
+        },
+        {
+          "x": 1160,
+          "y": 540
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "palm-springs-airport",
+      "name": "Palm Springs Airport",
+      "x": 200,
+      "y": 920,
+      "lines": ["12", "15"],
+      "label": {
+        "x": 228,
+        "y": 928,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "morongo-valley-market",
+      "name": "Morongo Valley Market",
+      "x": 200,
+      "y": 700,
+      "lines": ["12", "15"],
+      "label": {
+        "x": 228,
+        "y": 708,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kickapoo-park-and-ride",
+      "name": "Kickapoo Park & Ride",
+      "x": 320,
+      "y": 540,
+      "lines": ["1", "7A", "12", "15"],
+      "label": {
+        "x": 320,
+        "y": 580,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "yucca-valley-transit-center",
+      "name": "Yucca Valley Transit Center",
+      "x": 480,
+      "y": 540,
+      "lines": ["1", "7A", "7B", "12", "15", "21"],
+      "label": {
+        "x": 490,
+        "y": 620,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walmart-center",
+      "name": "Walmart Center",
+      "x": 600,
+      "y": 540,
+      "lines": ["1", "7A", "7B", "15", "21"],
+      "label": {
+        "x": 626,
+        "y": 520,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "onaga-victoria",
+      "name": "Onaga & Victoria",
+      "x": 560,
+      "y": 620,
+      "lines": ["7B"],
+      "label": {
+        "x": 560,
+        "y": 656,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "landers-post-office",
+      "name": "Landers Post Office",
+      "x": 600,
+      "y": 200,
+      "lines": ["21"],
+      "label": {
+        "x": 628,
+        "y": 208,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hwy-247-reche",
+      "name": "Hwy 247 & Reche Rd",
+      "x": 480,
+      "y": 200,
+      "lines": ["21"],
+      "label": {
+        "x": 452,
+        "y": 208,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hi-desert-medical-center",
+      "name": "Hi-Desert Medical Center",
+      "x": 720,
+      "y": 540,
+      "lines": ["1"],
+      "label": {
+        "x": 720,
+        "y": 580,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "copper-mountain-college",
+      "name": "Copper Mountain College",
+      "x": 870,
+      "y": 540,
+      "lines": ["1"],
+      "label": {
+        "x": 870,
+        "y": 510,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "stater-bros-29-palms",
+      "name": "29 Palms Stater Bros",
+      "x": 1020,
+      "y": 540,
+      "lines": ["1", "3B"],
+      "label": {
+        "x": 1010,
+        "y": 580,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "twentynine-palms-transit-center",
+      "name": "29 Palms Transit Center",
+      "x": 1160,
+      "y": 540,
+      "lines": ["1", "3A", "3B", "15"],
+      "label": {
+        "x": 1188,
+        "y": 568,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "luckie-park",
+      "name": "Luckie Park",
+      "x": 1160,
+      "y": 660,
+      "lines": ["3B"],
+      "label": {
+        "x": 1186,
+        "y": 668,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bourke-6th",
+      "name": "Bourke & 6th",
+      "x": 1160,
+      "y": 300,
+      "lines": ["1", "3A", "15"],
+      "label": {
+        "x": 1132,
+        "y": 300,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mcagcc-building-1664",
+      "name": "Building 1664",
+      "x": 1240,
+      "y": 220,
+      "lines": ["15"],
+      "label": {
+        "x": 1214,
+        "y": 214,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": [
+      "kickapoo-park-and-ride",
+      "yucca-valley-transit-center",
+      "walmart-center",
+      "hi-desert-medical-center",
+      "copper-mountain-college",
+      "stater-bros-29-palms",
+      "twentynine-palms-transit-center",
+      "bourke-6th"
+    ],
+    "12": [
+      "yucca-valley-transit-center",
+      "kickapoo-park-and-ride",
+      "morongo-valley-market",
+      "palm-springs-airport"
+    ],
+    "15": [
+      "palm-springs-airport",
+      "morongo-valley-market",
+      "kickapoo-park-and-ride",
+      "yucca-valley-transit-center",
+      "walmart-center",
+      "twentynine-palms-transit-center",
+      "bourke-6th",
+      "mcagcc-building-1664"
+    ],
+    "21": ["yucca-valley-transit-center", "walmart-center", "landers-post-office", "hwy-247-reche"],
+    "7A": ["yucca-valley-transit-center", "walmart-center", "kickapoo-park-and-ride"],
+    "7B": ["yucca-valley-transit-center", "onaga-victoria", "walmart-center"],
+    "3A": ["twentynine-palms-transit-center", "bourke-6th"],
+    "3B": ["twentynine-palms-transit-center", "stater-bros-29-palms", "luckie-park"]
+  },
+  "stationAliases": {
+    "id:10230956": "palm-springs-airport",
+    "id:10254167": "morongo-valley-market",
+    "id:10254178": "morongo-valley-market",
+    "id:10211498": "kickapoo-park-and-ride",
+    "id:10230785": "yucca-valley-transit-center",
+    "id:10242215": "walmart-center",
+    "id:10236656": "walmart-center",
+    "id:10247432": "onaga-victoria",
+    "id:10249717": "landers-post-office",
+    "id:10249718": "hwy-247-reche",
+    "id:10236698": "hi-desert-medical-center",
+    "id:10236699": "hi-desert-medical-center",
+    "id:10242212": "hi-desert-medical-center",
+    "id:10236703": "copper-mountain-college",
+    "id:10236732": "stater-bros-29-palms",
+    "id:10242198": "stater-bros-29-palms",
+    "id:10228737": "twentynine-palms-transit-center",
+    "id:10249657": "luckie-park",
+    "id:10228287": "bourke-6th",
+    "id:10291721": "bourke-6th",
+    "id:10240917": "mcagcc-building-1664"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 780,
+      "y": 506,
+      "color": "#F89C1C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3A",
+      "num": "3A",
+      "x": 1274,
+      "y": 420,
+      "color": "#8F020D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3B",
+      "num": "3B",
+      "x": 1090,
+      "y": 694,
+      "color": "#C2484F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7A",
+      "num": "7A",
+      "x": 380,
+      "y": 426,
+      "color": "#00A894",
+      "textColor": "#000000"
+    },
+    {
+      "line": "7B",
+      "num": "7B",
+      "x": 640,
+      "y": 606,
+      "color": "#6552A2",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 166,
+      "y": 620,
+      "color": "#E0088C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "15",
+      "num": "15",
+      "x": 166,
+      "y": 820,
+      "color": "#A0005F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "21",
+      "num": "21",
+      "x": 634,
+      "y": 340,
+      "color": "#00A4D9",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1380,
+      "minY": 100,
+      "maxY": 1000
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -116.5091,
+    "refLonEast": -116.0541,
+    "refXWest": 200,
+    "refXEast": 1160,
+    "refLatNorth": 34.2342,
+    "refLatSouth": 33.8241,
+    "refYNorth": 300,
+    "refYSouth": 920
+  },
+  "stationIndex": [
+    {
+      "id": "stater-bros-29-palms",
+      "schematicId": "stater-bros-29-palms",
+      "name": "29 Palms Stater Bros",
+      "lat": 34.135278,
+      "lon": -116.097801,
+      "lines": ["1", "3B"],
+      "platformIds": ["10236732", "10242198"],
+      "departureRouteIds": ["6588", "6590"]
+    },
+    {
+      "id": "10228737",
+      "schematicId": "twentynine-palms-transit-center",
+      "name": "29 Palms Transit Center",
+      "lat": 34.134345,
+      "lon": -116.054052,
+      "lines": ["1", "15", "3A", "3B"],
+      "platformIds": ["10228737"],
+      "departureRouteIds": ["6588", "6589", "6590", "6593"]
+    },
+    {
+      "id": "bourke-6th",
+      "schematicId": "bourke-6th",
+      "name": "Bourke & 6th",
+      "lat": 34.234184,
+      "lon": -116.062985,
+      "lines": ["1", "15", "3A"],
+      "platformIds": ["10228287", "10291721"],
+      "departureRouteIds": ["6588", "6589", "6593"]
+    },
+    {
+      "id": "10240917",
+      "schematicId": "mcagcc-building-1664",
+      "name": "Building 1664",
+      "lat": 34.240715,
+      "lon": -116.0581,
+      "lines": ["15"],
+      "platformIds": ["10240917"],
+      "departureRouteIds": ["6593"]
+    },
+    {
+      "id": "10236703",
+      "schematicId": "copper-mountain-college",
+      "name": "Copper Mountain College",
+      "lat": 34.139985,
+      "lon": -116.212927,
+      "lines": ["1"],
+      "platformIds": ["10236703"],
+      "departureRouteIds": ["6588"]
+    },
+    {
+      "id": "hi-desert-medical-center",
+      "schematicId": "hi-desert-medical-center",
+      "name": "Hi-Desert Medical Center",
+      "lat": 34.132212,
+      "lon": -116.275078,
+      "lines": ["1"],
+      "platformIds": ["10236698", "10236699", "10242212"],
+      "departureRouteIds": ["6588"]
+    },
+    {
+      "id": "10249718",
+      "schematicId": "hwy-247-reche",
+      "name": "Hwy 247 & Reche Rd",
+      "lat": 34.266022,
+      "lon": -116.442384,
+      "lines": ["21"],
+      "platformIds": ["10249718"],
+      "departureRouteIds": ["6596"]
+    },
+    {
+      "id": "10211498",
+      "schematicId": "kickapoo-park-and-ride",
+      "name": "Kickapoo Park & Ride",
+      "lat": 34.117656,
+      "lon": -116.456862,
+      "lines": ["1", "12", "15", "7A"],
+      "platformIds": ["10211498"],
+      "departureRouteIds": ["6588", "6591", "6593", "6594", "6595"]
+    },
+    {
+      "id": "10249717",
+      "schematicId": "landers-post-office",
+      "name": "Landers Post Office",
+      "lat": 34.265638,
+      "lon": -116.393346,
+      "lines": ["21"],
+      "platformIds": ["10249717"],
+      "departureRouteIds": ["6596"]
+    },
+    {
+      "id": "10249657",
+      "schematicId": "luckie-park",
+      "name": "Luckie Park",
+      "lat": 34.150397,
+      "lon": -116.037024,
+      "lines": ["3B"],
+      "platformIds": ["10249657"],
+      "departureRouteIds": ["6590"]
+    },
+    {
+      "id": "morongo-valley-market",
+      "schematicId": "morongo-valley-market",
+      "name": "Morongo Valley Market",
+      "lat": 34.076283,
+      "lon": -116.541858,
+      "lines": ["12", "15"],
+      "platformIds": ["10254167", "10254178"],
+      "departureRouteIds": ["6593", "6595"]
+    },
+    {
+      "id": "10247432",
+      "schematicId": "onaga-victoria",
+      "name": "Onaga & Victoria",
+      "lat": 34.112264,
+      "lon": -116.396219,
+      "lines": ["7B"],
+      "platformIds": ["10247432"],
+      "departureRouteIds": ["6594"]
+    },
+    {
+      "id": "10230956",
+      "schematicId": "palm-springs-airport",
+      "name": "Palm Springs Airport",
+      "lat": 33.824088,
+      "lon": -116.509078,
+      "lines": ["12", "15"],
+      "platformIds": ["10230956"],
+      "departureRouteIds": ["6593", "6595"]
+    },
+    {
+      "id": "walmart-center",
+      "schematicId": "walmart-center",
+      "name": "Walmart Center",
+      "lat": 34.134006,
+      "lon": -116.384561,
+      "lines": ["1", "15", "21", "7A", "7B"],
+      "platformIds": ["10236656", "10242215"],
+      "departureRouteIds": ["6588", "6591", "6593", "6594", "6596"]
+    },
+    {
+      "id": "10230785",
+      "schematicId": "yucca-valley-transit-center",
+      "name": "Yucca Valley Transit Center",
+      "lat": 34.121005,
+      "lon": -116.41092,
+      "lines": ["1", "12", "15", "21", "7A", "7B"],
+      "platformIds": ["10230785"],
+      "departureRouteIds": ["6588", "6591", "6593", "6594", "6595", "6596"]
+    }
+  ]
+}
