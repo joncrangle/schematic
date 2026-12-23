@@ -319,6 +319,57 @@
         ]
       }
     },
+    "charlottesville-area-transit": {
+      "sourceHash": "4546f6fbf12a1ac047873b8044a02fd8bd994b04f59bda0e14f4360a9efe57a0",
+      "serviceDates": {
+        "from": "20241109",
+        "to": "20271023"
+      },
+      "packs": [
+        {
+          "hash": "036b5d7be08040649fd90c393e44081eeed549fcfee3cf0a6446816f60e014c8",
+          "bytes": 37869
+        }
+      ],
+      "routes": {
+        "1": [
+          0
+        ],
+        "2": [
+          0
+        ],
+        "3": [
+          0
+        ],
+        "4": [
+          0
+        ],
+        "5": [
+          0
+        ],
+        "6": [
+          0
+        ],
+        "7": [
+          0
+        ],
+        "8": [
+          0
+        ],
+        "9": [
+          0
+        ],
+        "10": [
+          0
+        ],
+        "11": [
+          0
+        ],
+        "Trolley": [
+          0
+        ]
+      }
+    },
     "cobblinc": {
       "sourceHash": "bdd1d66fa58b571ce7061201f9ba2f562c12766bb142b201e4b4e6f57844a40f",
       "serviceDates": {

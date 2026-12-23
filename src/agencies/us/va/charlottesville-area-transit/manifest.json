@@ -1,0 +1,157 @@
+{
+  "id": "charlottesville-area-transit",
+  "name": "Charlottesville Area Transit",
+  "shortName": "CAT",
+  "serviceArea": "Charlottesville and Albemarle County, Virginia",
+  "brandColor": "#2B328A",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "va"
+  },
+  "bounds": [
+    {
+      "minLat": 37.986,
+      "maxLat": 38.099,
+      "minLon": -78.525,
+      "maxLon": -78.437
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Downtown Transit Station",
+      "lat": 38.028988,
+      "lon": -78.477333
+    },
+    {
+      "name": "UVA Chapel",
+      "lat": 38.036198,
+      "lon": -78.504663
+    },
+    {
+      "name": "Walmart",
+      "lat": 38.096504,
+      "lon": -78.467064
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Charlottesville Area Transit (City of Charlottesville), data via ETA Transit Systems",
+    "url": "https://www.charlottesville.gov/470/Transit",
+    "license": "No explicit licence or reuse terms were found for these keyless feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Charlottesville Area Transit GTFS",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/catpublic.etaspot.net/gtfs.zip",
+        "cacheFileName": "charlottesville-area-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#2B328A",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/catpublic.etaspot.net/position_updates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/catpublic.etaspot.net/trip_updates.pb",
+        "format": "protobuf",
+        "predictionTimeSource": "static-with-delay",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://s3.amazonaws.com/etatransit.gtfs/catpublic.etaspot.net/alerts.pb",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "rss",
+      "url": "https://www.charlottesville.gov/RSSFeed.aspx?ModID=1&CID=Transit-News-12",
+      "expiryPolicy": "feed-presence",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "pollIntervalSeconds": 900
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.charlottesville.gov/1932/Detours-Inclement-Weather-Updates",
+      "coverage": "partial",
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".moduleContentNew"
+      },
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "requestTimeoutMs": 8000,
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": ["\\bno (?:bus )?service\\b"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": ["\\bwith no service on christmas day\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  },
+  "popularSurfaceRoutes": ["1", "2", "3", "4", "5", "7", "11", "Trolley"]
+}

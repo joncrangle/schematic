@@ -397,6 +397,65 @@ describe("a full closure stated in a notice that can't be split", () => {
     );
   });
 
+  const endingEarly = (now: string, description: string, config = dated) =>
+    interpretSnapshot(
+      {
+        header: { version: "2.0", timestamp: at(now) },
+        tripUpdates: [],
+        vehiclePositions: [],
+        alerts: [{ ...board, title: "Holiday service hours", description, effect: undefined }],
+      },
+      {
+        agencyId: "fictional",
+        now: at(now),
+        interpretation: config,
+        manifest: {
+          name: "Fictional Area Transit",
+          shortName: "FAT",
+          modes: ["bus"],
+          alertInterpretation: config,
+        },
+      },
+    ).alerts;
+
+  it.each([
+    ["2026-12-22T17:00:00Z", ["degraded"]],
+    ["2026-12-25T17:00:00Z", ["degraded", "severe"]],
+    ["2026-12-26T17:00:00Z", ["degraded"]],
+  ])("reads a closed day joined to an early end at %s", (now, severities) => {
+    const text =
+      "FAT fixed-route and MicroFAT services will end at 7 p.m. on Christmas Eve (December 24), with no service on Christmas Day (December 25). Regular service will operate on New Year\u2019s Eve and New Year\u2019s Day.";
+    const joined: AlertInterpretationConfig = {
+      ...dated,
+      rules: [
+        {
+          match: {
+            sourceField: "closedDaysRead",
+            sourceValue: true,
+            textPatterns: ["\\bwith no service on christmas day\\b"],
+          },
+          result: { kind: "delay", severity: "degraded" },
+        },
+      ],
+    };
+
+    expect(
+      endingEarly(now, text, joined)
+        .filter(({ lifecycle }) => lifecycle === "active")
+        .map(({ severity }) => severity),
+    ).toEqual(severities);
+  });
+
+  it.each([
+    "Route 5 will end at 7 p.m. on Christmas Eve (December 24), with no service on Christmas Day (December 25).",
+    "Saturday routes end at 7 p.m. on December 24, with no service on December 25.",
+    "The Trolley ends at 7 p.m. on Christmas Eve (December 24), with no service on December 25.",
+  ])("adds no closure for a day joined to part of the service: %s", (text) => {
+    expect(
+      endingEarly("2026-12-25T17:00:00Z", text).filter(({ id }) => id.includes("#date-")),
+    ).toEqual([]);
+  });
+
   it("titles the closure with its sentence and shows the whole notice", () => {
     expect(added("2026-12-22T17:00:00Z", [board, machine])).toMatchObject([
       {
