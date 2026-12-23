@@ -1,6 +1,23 @@
 {
   "hubs": [
     {
+      "id": "gold-coast-transit-amtrak-flixbus-us-oxnard",
+      "endpoints": [
+        {
+          "agencyId": "gold-coast-transit",
+          "stationId": "oxnard-transit-center",
+          "stationName": "Oxnard Transit Center",
+          "feedStopIds": ["3284400"]
+        },
+        { "agencyId": "amtrak", "stationName": "Oxnard", "feedStopIds": ["OXN"] },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Oxnard Bus Stop",
+          "feedStopIds": ["51f1022d-af3a-4202-9b1c-47e7d1a8469c"]
+        }
+      ]
+    },
+    {
       "id": "santa-rosa-citybus-sonoma-county-transit-coddingtown",
       "endpoints": [
         {
