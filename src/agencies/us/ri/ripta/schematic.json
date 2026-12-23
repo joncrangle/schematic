@@ -1,0 +1,1399 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 2180,
+  "lines": [
+    {
+      "id": "66",
+      "name": "Providence – URI Kingston",
+      "color": "#0085CA",
+      "points": [
+        {
+          "x": 760,
+          "y": 810
+        },
+        {
+          "x": 760,
+          "y": 910
+        },
+        {
+          "x": 700,
+          "y": 910
+        },
+        {
+          "x": 400,
+          "y": 1210
+        },
+        {
+          "x": 400,
+          "y": 1450
+        },
+        {
+          "x": 460,
+          "y": 1510
+        },
+        {
+          "x": 720,
+          "y": 1510
+        },
+        {
+          "x": 620,
+          "y": 1610
+        },
+        {
+          "x": 400,
+          "y": 1610
+        },
+        {
+          "x": 400,
+          "y": 1910
+        },
+        {
+          "x": 300,
+          "y": 2010
+        },
+        {
+          "x": 420,
+          "y": 2010
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "West Bay – Newport",
+      "color": "#0085CA",
+      "points": [
+        {
+          "x": 760,
+          "y": 910
+        },
+        {
+          "x": 700,
+          "y": 910
+        },
+        {
+          "x": 400,
+          "y": 1210
+        },
+        {
+          "x": 400,
+          "y": 1610
+        },
+        {
+          "x": 500,
+          "y": 1710
+        },
+        {
+          "x": 500,
+          "y": 1750
+        },
+        {
+          "x": 400,
+          "y": 1850
+        },
+        {
+          "x": 1080,
+          "y": 1850
+        }
+      ]
+    },
+    {
+      "id": "54",
+      "name": "Lincoln – Woonsocket",
+      "color": "#0085CA",
+      "points": [
+        {
+          "x": 760,
+          "y": 910
+        },
+        {
+          "x": 760,
+          "y": 770
+        },
+        {
+          "x": 640,
+          "y": 650
+        },
+        {
+          "x": 640,
+          "y": 510
+        },
+        {
+          "x": 560,
+          "y": 430
+        },
+        {
+          "x": 560,
+          "y": 250
+        },
+        {
+          "x": 640,
+          "y": 170
+        }
+      ]
+    },
+    {
+      "id": "60",
+      "name": "Providence – Newport",
+      "color": "#0085CA",
+      "points": [
+        {
+          "x": 760,
+          "y": 910
+        },
+        {
+          "x": 1040,
+          "y": 910
+        },
+        {
+          "x": 1200,
+          "y": 1070
+        },
+        {
+          "x": 1200,
+          "y": 1730
+        },
+        {
+          "x": 1080,
+          "y": 1850
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "Elmwood Ave – Airport",
+      "color": "#E0004D",
+      "points": [
+        {
+          "x": 760,
+          "y": 910
+        },
+        {
+          "x": 660,
+          "y": 1010
+        },
+        {
+          "x": 660,
+          "y": 1450
+        },
+        {
+          "x": 720,
+          "y": 1510
+        }
+      ]
+    },
+    {
+      "id": "27",
+      "name": "Broadway – Manton Ave",
+      "color": "#E0004D",
+      "points": [
+        {
+          "x": 760,
+          "y": 910
+        },
+        {
+          "x": 540,
+          "y": 910
+        },
+        {
+          "x": 380,
+          "y": 750
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "name": "Eddy St – Hope St",
+      "color": "#E0004D",
+      "points": [
+        {
+          "x": 720,
+          "y": 1510
+        },
+        {
+          "x": 900,
+          "y": 1330
+        },
+        {
+          "x": 900,
+          "y": 1050
+        },
+        {
+          "x": 760,
+          "y": 910
+        },
+        {
+          "x": 960,
+          "y": 710
+        },
+        {
+          "x": 960,
+          "y": 510
+        },
+        {
+          "x": 1080,
+          "y": 390
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "R-Line",
+      "color": "#00843D",
+      "points": [
+        {
+          "x": 900,
+          "y": 1250
+        },
+        {
+          "x": 660,
+          "y": 1010
+        },
+        {
+          "x": 760,
+          "y": 910
+        },
+        {
+          "x": 760,
+          "y": 710
+        },
+        {
+          "x": 960,
+          "y": 510
+        },
+        {
+          "x": 1080,
+          "y": 510
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "kennedy-plaza",
+      "name": "Kennedy Plaza",
+      "x": 760,
+      "y": 910,
+      "lines": ["11", "1", "20", "27", "54", "60", "66", "14"],
+      "label": {
+        "x": 735,
+        "y": 875,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "providence-station",
+      "name": "Providence Station",
+      "x": 760,
+      "y": 810,
+      "lines": ["11", "54", "66"],
+      "label": {
+        "x": 732,
+        "y": 810,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pawtucket-tc",
+      "name": "Pawtucket Transit Center",
+      "x": 960,
+      "y": 510,
+      "lines": ["11", "1"],
+      "label": {
+        "x": 932,
+        "y": 488,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "slater-mill",
+      "name": "Slater Mill",
+      "x": 1080,
+      "y": 510,
+      "lines": ["11"],
+      "label": {
+        "x": 1108,
+        "y": 510,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "south-attleboro",
+      "name": "South Attleboro",
+      "x": 1080,
+      "y": 390,
+      "lines": ["1"],
+      "label": {
+        "x": 1108,
+        "y": 390,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "thayer",
+      "name": "Thayer Street",
+      "x": 860,
+      "y": 810,
+      "lines": ["1"],
+      "label": {
+        "x": 888,
+        "y": 820,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hope-olney",
+      "name": "Hope & Olney",
+      "x": 960,
+      "y": 670,
+      "lines": ["1"],
+      "label": {
+        "x": 988,
+        "y": 670,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ri-hospital",
+      "name": "Rhode Island Hospital",
+      "x": 900,
+      "y": 1090,
+      "lines": ["1"],
+      "label": {
+        "x": 928,
+        "y": 1090,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "broad-terminus",
+      "name": "Broad Street Terminus",
+      "x": 900,
+      "y": 1250,
+      "lines": ["11", "1"],
+      "label": {
+        "x": 928,
+        "y": 1250,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "shaws-warwick",
+      "name": "Shaw's (Warwick)",
+      "x": 900,
+      "y": 1330,
+      "lines": ["1"],
+      "label": {
+        "x": 928,
+        "y": 1338,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tf-green",
+      "name": "TF Green Airport",
+      "x": 720,
+      "y": 1510,
+      "lines": ["1", "20", "66"],
+      "label": {
+        "x": 750,
+        "y": 1520,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "trinity-square",
+      "name": "Trinity Square",
+      "x": 660,
+      "y": 1010,
+      "lines": ["11", "20"],
+      "label": {
+        "x": 688,
+        "y": 1010,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rwp-elmwood",
+      "name": "Roger Williams Park",
+      "x": 660,
+      "y": 1240,
+      "lines": ["20"],
+      "label": {
+        "x": 632,
+        "y": 1240,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "job-lot-cranston",
+      "name": "Job Lot (Cranston)",
+      "x": 660,
+      "y": 1340,
+      "lines": ["20"],
+      "label": {
+        "x": 632,
+        "y": 1340,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "olneyville",
+      "name": "Olneyville Square",
+      "x": 540,
+      "y": 910,
+      "lines": ["27"],
+      "label": {
+        "x": 520,
+        "y": 938,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "manton",
+      "name": "Stop & Shop (Manton)",
+      "x": 460,
+      "y": 830,
+      "lines": ["27"],
+      "label": {
+        "x": 432,
+        "y": 840,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "centerdale",
+      "name": "Centerdale",
+      "x": 380,
+      "y": 750,
+      "lines": ["27"],
+      "label": {
+        "x": 352,
+        "y": 750,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "twin-river",
+      "name": "Twin River Casino",
+      "x": 640,
+      "y": 610,
+      "lines": ["54"],
+      "label": {
+        "x": 612,
+        "y": 610,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ccri-lincoln",
+      "name": "CCRI Lincoln",
+      "x": 640,
+      "y": 510,
+      "lines": ["54"],
+      "label": {
+        "x": 612,
+        "y": 518,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lincoln-mall",
+      "name": "Lincoln Mall",
+      "x": 560,
+      "y": 430,
+      "lines": ["54"],
+      "label": {
+        "x": 532,
+        "y": 430,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dowling-village",
+      "name": "Dowling Village",
+      "x": 560,
+      "y": 340,
+      "lines": ["54"],
+      "label": {
+        "x": 532,
+        "y": 340,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "woonsocket",
+      "name": "Woonsocket (Main Street)",
+      "x": 560,
+      "y": 250,
+      "lines": ["54"],
+      "label": {
+        "x": 532,
+        "y": 250,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bellingham",
+      "name": "Bellingham",
+      "x": 640,
+      "y": 170,
+      "lines": ["54"],
+      "label": {
+        "x": 668,
+        "y": 170,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "barrington-pr",
+      "name": "Barrington Park & Ride",
+      "x": 1200,
+      "y": 1130,
+      "lines": ["60"],
+      "label": {
+        "x": 1228,
+        "y": 1130,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "warren",
+      "name": "Warren",
+      "x": 1200,
+      "y": 1240,
+      "lines": ["60"],
+      "label": {
+        "x": 1228,
+        "y": 1240,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bristol",
+      "name": "Bristol",
+      "x": 1200,
+      "y": 1370,
+      "lines": ["60"],
+      "label": {
+        "x": 1228,
+        "y": 1370,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "two-mile-corner",
+      "name": "West Main & East Main",
+      "x": 1200,
+      "y": 1630,
+      "lines": ["60"],
+      "label": {
+        "x": 1228,
+        "y": 1630,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "newport-tc",
+      "name": "Newport Transit Center",
+      "x": 1080,
+      "y": 1850,
+      "lines": ["60", "14"],
+      "label": {
+        "x": 1080,
+        "y": 1890,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "interlink",
+      "name": "TF Green Interlink",
+      "x": 400,
+      "y": 1530,
+      "lines": ["14"],
+      "label": {
+        "x": 372,
+        "y": 1530,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ccri-warwick",
+      "name": "CCRI Warwick",
+      "x": 400,
+      "y": 1610,
+      "lines": ["66", "14"],
+      "label": {
+        "x": 372,
+        "y": 1610,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "rt-2-4",
+      "name": "RI-2 & RI-4 Park & Ride",
+      "x": 400,
+      "y": 1730,
+      "lines": ["66"],
+      "label": {
+        "x": 372,
+        "y": 1730,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "east-greenwich",
+      "name": "East Greenwich",
+      "x": 500,
+      "y": 1730,
+      "lines": ["14"],
+      "label": {
+        "x": 528,
+        "y": 1730,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wickford-junction",
+      "name": "Wickford Junction Station",
+      "x": 400,
+      "y": 1850,
+      "lines": ["66", "14"],
+      "label": {
+        "x": 372,
+        "y": 1850,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kingston-station",
+      "name": "Kingston Station",
+      "x": 300,
+      "y": 2010,
+      "lines": ["66"],
+      "label": {
+        "x": 272,
+        "y": 2010,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "uri",
+      "name": "URI Kingston",
+      "x": 420,
+      "y": 2010,
+      "lines": ["66"],
+      "label": {
+        "x": 448,
+        "y": 2010,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "rt-138",
+      "name": "RI-138 Park & Ride",
+      "x": 620,
+      "y": 1850,
+      "lines": ["14"],
+      "label": {
+        "x": 620,
+        "y": 1822,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "jamestown",
+      "name": "Jamestown Ferry Landing",
+      "x": 850,
+      "y": 1850,
+      "lines": ["14"],
+      "label": {
+        "x": 850,
+        "y": 1822,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "11": [
+      "broad-terminus",
+      "trinity-square",
+      "kennedy-plaza",
+      "providence-station",
+      "pawtucket-tc",
+      "slater-mill"
+    ],
+    "1": [
+      "tf-green",
+      "shaws-warwick",
+      "broad-terminus",
+      "ri-hospital",
+      "kennedy-plaza",
+      "thayer",
+      "hope-olney",
+      "pawtucket-tc",
+      "south-attleboro"
+    ],
+    "20": ["kennedy-plaza", "trinity-square", "rwp-elmwood", "job-lot-cranston", "tf-green"],
+    "27": ["kennedy-plaza", "olneyville", "manton", "centerdale"],
+    "54": [
+      "kennedy-plaza",
+      "providence-station",
+      "twin-river",
+      "ccri-lincoln",
+      "lincoln-mall",
+      "dowling-village",
+      "woonsocket",
+      "bellingham"
+    ],
+    "60": ["kennedy-plaza", "barrington-pr", "warren", "bristol", "two-mile-corner", "newport-tc"],
+    "66": [
+      "providence-station",
+      "kennedy-plaza",
+      "tf-green",
+      "ccri-warwick",
+      "rt-2-4",
+      "wickford-junction",
+      "kingston-station",
+      "uri"
+    ],
+    "14": [
+      "kennedy-plaza",
+      "interlink",
+      "ccri-warwick",
+      "east-greenwich",
+      "wickford-junction",
+      "rt-138",
+      "jamestown",
+      "newport-tc"
+    ]
+  },
+  "stationAliases": {
+    "id:16435": "kennedy-plaza",
+    "id:16525": "kennedy-plaza",
+    "id:16485": "kennedy-plaza",
+    "id:16400": "kennedy-plaza",
+    "id:16590": "kennedy-plaza",
+    "id:16475": "kennedy-plaza",
+    "id:16630": "kennedy-plaza",
+    "id:16585": "kennedy-plaza",
+    "id:72160": "kennedy-plaza",
+    "id:72170": "kennedy-plaza",
+    "id:72165": "kennedy-plaza",
+    "id:72015": "providence-station",
+    "id:72010": "providence-station",
+    "id:30": "providence-station",
+    "id:17265": "providence-station",
+    "id:17270": "providence-station",
+    "id:23080": "pawtucket-tc",
+    "id:23085": "pawtucket-tc",
+    "id:23075": "slater-mill",
+    "id:59060": "slater-mill",
+    "id:72300": "south-attleboro",
+    "id:72125": "south-attleboro",
+    "id:16905": "thayer",
+    "id:17045": "thayer",
+    "id:17120": "thayer",
+    "id:18525": "hope-olney",
+    "id:18290": "hope-olney",
+    "id:80808": "hope-olney",
+    "id:14010": "ri-hospital",
+    "id:14005": "ri-hospital",
+    "id:11240": "broad-terminus",
+    "id:11230": "broad-terminus",
+    "id:72130": "shaws-warwick",
+    "id:9830": "shaws-warwick",
+    "id:9820": "shaws-warwick",
+    "id:7265": "tf-green",
+    "id:14365": "trinity-square",
+    "id:14380": "trinity-square",
+    "id:14140": "trinity-square",
+    "id:14125": "trinity-square",
+    "id:11255": "rwp-elmwood",
+    "id:11250": "rwp-elmwood",
+    "id:71045": "job-lot-cranston",
+    "id:10055": "job-lot-cranston",
+    "id:10030": "job-lot-cranston",
+    "id:9895": "job-lot-cranston",
+    "id:9855": "job-lot-cranston",
+    "id:14655": "olneyville",
+    "id:14670": "olneyville",
+    "id:14715": "olneyville",
+    "id:14675": "olneyville",
+    "id:17775": "manton",
+    "id:17890": "manton",
+    "id:17990": "manton",
+    "id:20845": "centerdale",
+    "id:20730": "centerdale",
+    "id:23665": "twin-river",
+    "id:24155": "ccri-lincoln",
+    "id:24810": "lincoln-mall",
+    "id:58945": "lincoln-mall",
+    "id:56175": "lincoln-mall",
+    "id:72395": "dowling-village",
+    "id:72380": "dowling-village",
+    "id:72390": "dowling-village",
+    "id:72385": "dowling-village",
+    "id:26015": "woonsocket",
+    "id:26155": "woonsocket",
+    "id:93260": "bellingham",
+    "id:8530": "barrington-pr",
+    "id:8520": "barrington-pr",
+    "id:8385": "barrington-pr",
+    "id:8425": "barrington-pr",
+    "id:7650": "warren",
+    "id:7665": "warren",
+    "id:7595": "warren",
+    "id:4060": "bristol",
+    "id:4090": "bristol",
+    "id:4065": "bristol",
+    "id:4040": "bristol",
+    "id:2035": "two-mile-corner",
+    "id:2015": "two-mile-corner",
+    "id:2075": "two-mile-corner",
+    "id:56805": "two-mile-corner",
+    "id:1990": "two-mile-corner",
+    "id:1384": "newport-tc",
+    "id:1381": "newport-tc",
+    "id:1382": "newport-tc",
+    "id:1380": "newport-tc",
+    "id:1420": "newport-tc",
+    "id:59035": "interlink",
+    "id:7385": "interlink",
+    "id:7430": "interlink",
+    "id:6335": "ccri-warwick",
+    "id:6330": "ccri-warwick",
+    "id:6325": "ccri-warwick",
+    "id:6350": "ccri-warwick",
+    "id:70670": "rt-2-4",
+    "id:3235": "rt-2-4",
+    "id:3930": "east-greenwich",
+    "id:3920": "east-greenwich",
+    "id:3890": "east-greenwich",
+    "id:70540": "wickford-junction",
+    "id:1230": "kingston-station",
+    "id:50735": "kingston-station",
+    "id:50665": "kingston-station",
+    "id:1225": "uri",
+    "id:1190": "uri",
+    "id:2360": "rt-138",
+    "id:70600": "rt-138",
+    "id:1575": "jamestown",
+    "id:1526": "jamestown",
+    "id:1515": "jamestown",
+    "id:57510": "jamestown"
+  },
+  "badges": [
+    {
+      "line": "11",
+      "num": "R",
+      "x": 792,
+      "y": 1065,
+      "color": "#00843D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1",
+      "num": "1",
+      "x": 932,
+      "y": 1170,
+      "color": "#E0004D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "20",
+      "num": "20",
+      "x": 692,
+      "y": 1290,
+      "color": "#E0004D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "27",
+      "num": "27",
+      "x": 620,
+      "y": 942,
+      "color": "#E0004D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "54",
+      "num": "54",
+      "x": 672,
+      "y": 560,
+      "color": "#0085CA",
+      "textColor": "#000000"
+    },
+    {
+      "line": "60",
+      "num": "60",
+      "x": 1168,
+      "y": 1500,
+      "color": "#0085CA",
+      "textColor": "#000000"
+    },
+    {
+      "line": "66",
+      "num": "66",
+      "x": 368,
+      "y": 1790,
+      "color": "#0085CA",
+      "textColor": "#000000"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 735,
+      "y": 1882,
+      "color": "#0085CA",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1500,
+      "minY": 0,
+      "maxY": 2180
+    },
+    "minZoom": 0.5,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -71.560243,
+    "refLonEast": -71.282959,
+    "refXWest": 300,
+    "refXEast": 1200,
+    "refLatNorth": 42.018803,
+    "refLatSouth": 41.491606,
+    "refYNorth": 170,
+    "refYSouth": 1850
+  },
+  "stationIndex": [
+    {
+      "id": "barrington-pr",
+      "schematicId": "barrington-pr",
+      "name": "Barrington Park & Ride",
+      "lat": 41.746638,
+      "lon": -71.316552,
+      "lines": ["60"],
+      "platformIds": ["8385", "8425", "8520", "8530"],
+      "departureRouteIds": ["60", "61"]
+    },
+    {
+      "id": "93260",
+      "schematicId": "bellingham",
+      "name": "Bellingham",
+      "lat": 42.018803,
+      "lon": -71.498242,
+      "lines": ["54"],
+      "platformIds": ["93260"],
+      "departureRouteIds": ["54"]
+    },
+    {
+      "id": "bristol",
+      "schematicId": "bristol",
+      "name": "Bristol",
+      "lat": 41.665402,
+      "lon": -71.274596,
+      "lines": ["60"],
+      "platformIds": ["4040", "4060", "4065", "4090"],
+      "departureRouteIds": ["60"]
+    },
+    {
+      "id": "broad-terminus",
+      "schematicId": "broad-terminus",
+      "name": "Broad Street Terminus",
+      "lat": 41.786248,
+      "lon": -71.402005,
+      "lines": ["1", "11"],
+      "platformIds": ["11230", "11240"],
+      "departureRouteIds": ["1", "11"]
+    },
+    {
+      "id": "24155",
+      "schematicId": "ccri-lincoln",
+      "name": "CCRI Lincoln",
+      "lat": 41.89965,
+      "lon": -71.453369,
+      "lines": ["54"],
+      "platformIds": ["24155"],
+      "departureRouteIds": ["51", "54", "73"]
+    },
+    {
+      "id": "ccri-warwick",
+      "schematicId": "ccri-warwick",
+      "name": "CCRI Warwick",
+      "lat": 41.712537,
+      "lon": -71.479991,
+      "lines": ["14", "66"],
+      "platformIds": ["6325", "6330", "6335", "6350"],
+      "departureRouteIds": ["13", "14", "16", "21", "22", "23", "29", "30", "66"]
+    },
+    {
+      "id": "centerdale",
+      "schematicId": "centerdale",
+      "name": "Centerdale",
+      "lat": 41.857244,
+      "lon": -71.48364,
+      "lines": ["27"],
+      "platformIds": ["20730", "20845"],
+      "departureRouteIds": ["27", "57", "58"]
+    },
+    {
+      "id": "dowling-village",
+      "schematicId": "dowling-village",
+      "name": "Dowling Village",
+      "lat": 41.979708,
+      "lon": -71.508929,
+      "lines": ["54"],
+      "platformIds": ["72380", "72385", "72390", "72395"],
+      "departureRouteIds": ["54"]
+    },
+    {
+      "id": "east-greenwich",
+      "schematicId": "east-greenwich",
+      "name": "East Greenwich",
+      "lat": 41.660848,
+      "lon": -71.449877,
+      "lines": ["14"],
+      "platformIds": ["3890", "3920", "3930"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "hope-olney",
+      "schematicId": "hope-olney",
+      "name": "Hope & Olney",
+      "lat": 41.836716,
+      "lon": -71.40123,
+      "lines": ["1"],
+      "platformIds": ["18290", "18525", "80808"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "jamestown",
+      "schematicId": "jamestown",
+      "name": "Jamestown Ferry Landing",
+      "lat": 41.496371,
+      "lon": -71.368745,
+      "lines": ["14"],
+      "platformIds": ["1515", "1526", "1575", "57510"],
+      "departureRouteIds": ["14", "64"]
+    },
+    {
+      "id": "job-lot-cranston",
+      "schematicId": "job-lot-cranston",
+      "name": "Job Lot (Cranston)",
+      "lat": 41.770964,
+      "lon": -71.423465,
+      "lines": ["20"],
+      "platformIds": ["10030", "10055", "71045", "9855", "9895"],
+      "departureRouteIds": ["20"]
+    },
+    {
+      "id": "kennedy-plaza",
+      "schematicId": "kennedy-plaza",
+      "name": "Kennedy Plaza",
+      "lat": 41.824755,
+      "lon": -71.411677,
+      "lines": ["1", "11", "14", "20", "27", "54", "60", "66"],
+      "platformIds": [
+        "16400",
+        "16435",
+        "16475",
+        "16485",
+        "16525",
+        "16585",
+        "16590",
+        "16630",
+        "72160",
+        "72165",
+        "72170"
+      ],
+      "departureRouteIds": [
+        "1",
+        "11",
+        "14",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "27",
+        "28",
+        "3",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "4",
+        "40",
+        "50",
+        "51",
+        "54",
+        "55",
+        "56",
+        "57",
+        "58",
+        "6",
+        "60",
+        "66",
+        "72",
+        "78",
+        "92"
+      ]
+    },
+    {
+      "id": "kingston-station",
+      "schematicId": "kingston-station",
+      "name": "Kingston Station",
+      "lat": 41.484102,
+      "lon": -71.560243,
+      "lines": ["66"],
+      "platformIds": ["1230", "50665", "50735"],
+      "departureRouteIds": ["64", "66"]
+    },
+    {
+      "id": "lincoln-mall",
+      "schematicId": "lincoln-mall",
+      "name": "Lincoln Mall",
+      "lat": 41.937542,
+      "lon": -71.476323,
+      "lines": ["54"],
+      "platformIds": ["24810", "56175", "58945"],
+      "departureRouteIds": ["54", "75"]
+    },
+    {
+      "id": "newport-tc",
+      "schematicId": "newport-tc",
+      "name": "Newport Transit Center",
+      "lat": 41.491168,
+      "lon": -71.317681,
+      "lines": ["14", "60"],
+      "platformIds": ["1380", "1381", "1382", "1384", "1420"],
+      "departureRouteIds": ["14", "24", "60", "63", "64", "67", "68"]
+    },
+    {
+      "id": "olneyville",
+      "schematicId": "olneyville",
+      "name": "Olneyville Square",
+      "lat": 41.816649,
+      "lon": -71.44262,
+      "lines": ["27"],
+      "platformIds": ["14655", "14670", "14675", "14715"],
+      "departureRouteIds": ["17", "19", "27", "28"]
+    },
+    {
+      "id": "pawtucket-tc",
+      "schematicId": "pawtucket-tc",
+      "name": "Pawtucket Transit Center",
+      "lat": 41.878531,
+      "lon": -71.391756,
+      "lines": ["1", "11"],
+      "platformIds": ["23080", "23085"],
+      "departureRouteIds": ["1", "11", "71", "72", "73", "75", "76", "78", "80"]
+    },
+    {
+      "id": "providence-station",
+      "schematicId": "providence-station",
+      "name": "Providence Station",
+      "lat": 41.829352,
+      "lon": -71.413805,
+      "lines": ["11", "54", "66"],
+      "platformIds": ["17265", "17270", "30", "72010", "72015"],
+      "departureRouteIds": ["11", "3", "4", "50", "51", "54", "55", "56", "57", "58", "66", "72"]
+    },
+    {
+      "id": "ri-hospital",
+      "schematicId": "ri-hospital",
+      "name": "Rhode Island Hospital",
+      "lat": 41.811183,
+      "lon": -71.407058,
+      "lines": ["1"],
+      "platformIds": ["14005", "14010"],
+      "departureRouteIds": ["1", "3", "4", "51", "54", "58", "72"]
+    },
+    {
+      "id": "rt-138",
+      "schematicId": "rt-138",
+      "name": "RI-138 Park & Ride",
+      "lat": 41.526922,
+      "lon": -71.42547,
+      "lines": ["14"],
+      "platformIds": ["2360", "70600"],
+      "departureRouteIds": ["14", "64"]
+    },
+    {
+      "id": "rt-2-4",
+      "schematicId": "rt-2-4",
+      "name": "RI-2 & RI-4 Park & Ride",
+      "lat": 41.611758,
+      "lon": -71.492429,
+      "lines": ["66"],
+      "platformIds": ["3235", "70670"],
+      "departureRouteIds": ["65", "66"]
+    },
+    {
+      "id": "rwp-elmwood",
+      "schematicId": "rwp-elmwood",
+      "name": "Roger Williams Park",
+      "lat": 41.785939,
+      "lon": -71.41963,
+      "lines": ["20"],
+      "platformIds": ["11250", "11255", "11880", "11890"],
+      "departureRouteIds": ["11", "20"]
+    },
+    {
+      "id": "shaws-warwick",
+      "schematicId": "shaws-warwick",
+      "name": "Shaw's (Warwick)",
+      "lat": 41.767034,
+      "lon": -71.403966,
+      "lines": ["1"],
+      "platformIds": ["72130", "9820", "9830"],
+      "departureRouteIds": ["1", "3"]
+    },
+    {
+      "id": "slater-mill",
+      "schematicId": "slater-mill",
+      "name": "Slater Mill",
+      "lat": 41.877875,
+      "lon": -71.383172,
+      "lines": ["11"],
+      "platformIds": ["23075", "59060"],
+      "departureRouteIds": ["11", "78"]
+    },
+    {
+      "id": "south-attleboro",
+      "schematicId": "south-attleboro",
+      "name": "South Attleboro",
+      "lat": 41.898929,
+      "lon": -71.355571,
+      "lines": ["1"],
+      "platformIds": ["72125", "72300"],
+      "departureRouteIds": ["1", "35"]
+    },
+    {
+      "id": "manton",
+      "schematicId": "manton",
+      "name": "Stop & Shop (Manton)",
+      "lat": 41.832361,
+      "lon": -71.466228,
+      "lines": ["27"],
+      "platformIds": ["17775", "17890", "17990"],
+      "departureRouteIds": ["27", "56"]
+    },
+    {
+      "id": "7265",
+      "schematicId": "tf-green",
+      "name": "TF Green Airport",
+      "lat": 41.725802,
+      "lon": -71.436997,
+      "lines": ["1", "20", "66"],
+      "platformIds": ["7265"],
+      "departureRouteIds": ["1", "20", "66"]
+    },
+    {
+      "id": "interlink",
+      "schematicId": "interlink",
+      "name": "TF Green Interlink",
+      "lat": 41.727592,
+      "lon": -71.44334,
+      "lines": ["14"],
+      "platformIds": ["59035", "7385", "7430"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "thayer",
+      "schematicId": "thayer",
+      "name": "Thayer Street",
+      "lat": 41.827606,
+      "lon": -71.400768,
+      "lines": ["1"],
+      "platformIds": ["16905", "17045", "17120"],
+      "departureRouteIds": ["1", "32", "33", "34", "35", "40", "61", "78"]
+    },
+    {
+      "id": "trinity-square",
+      "schematicId": "trinity-square",
+      "name": "Trinity Square",
+      "lat": 41.812288,
+      "lon": -71.422317,
+      "lines": ["11", "20"],
+      "platformIds": ["14125", "14140", "14365", "14380"],
+      "departureRouteIds": ["11", "20", "22"]
+    },
+    {
+      "id": "23665",
+      "schematicId": "twin-river",
+      "name": "Twin River Casino",
+      "lat": 41.886982,
+      "lon": -71.447197,
+      "lines": ["54"],
+      "platformIds": ["23665"],
+      "departureRouteIds": ["51", "54", "73"]
+    },
+    {
+      "id": "uri",
+      "schematicId": "uri",
+      "name": "URI Kingston",
+      "lat": 41.483385,
+      "lon": -71.528185,
+      "lines": ["66"],
+      "platformIds": ["1190", "1225"],
+      "departureRouteIds": ["64", "66", "69"]
+    },
+    {
+      "id": "warren",
+      "schematicId": "warren",
+      "name": "Warren",
+      "lat": 41.731165,
+      "lon": -71.282789,
+      "lines": ["60"],
+      "platformIds": ["7595", "7650", "7665"],
+      "departureRouteIds": ["60", "61"]
+    },
+    {
+      "id": "two-mile-corner",
+      "schematicId": "two-mile-corner",
+      "name": "West Main & East Main",
+      "lat": 41.513485,
+      "lon": -71.301672,
+      "lines": ["60"],
+      "platformIds": ["1990", "2015", "2035", "2075", "56805"],
+      "departureRouteIds": ["60"]
+    },
+    {
+      "id": "70540",
+      "schematicId": "wickford-junction",
+      "name": "Wickford Junction Station",
+      "lat": 41.581072,
+      "lon": -71.491785,
+      "lines": ["14", "66"],
+      "platformIds": ["70540"],
+      "departureRouteIds": ["14", "65", "66"]
+    },
+    {
+      "id": "woonsocket",
+      "schematicId": "woonsocket",
+      "name": "Woonsocket (Main Street)",
+      "lat": 42.003018,
+      "lon": -71.513615,
+      "lines": ["54"],
+      "platformIds": ["26015", "26155"],
+      "departureRouteIds": ["54", "7", "87"]
+    }
+  ]
+}

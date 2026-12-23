@@ -4705,6 +4705,93 @@
     ]
   },
   {
+    "id": "amtrak-ripta-kingstonamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Kingston Amtrak Station",
+        "feedStopIds": [
+          "KIN"
+        ]
+      },
+      {
+        "agencyId": "ripta",
+        "stationName": "Kingston Station",
+        "stationId": "kingston-station",
+        "feedStopIds": [
+          "1230",
+          "50665",
+          "50735"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-ripta-providence",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Providence",
+        "stationId": "providence"
+      },
+      {
+        "agencyId": "ripta",
+        "stationName": "Providence Station",
+        "stationId": "providence-station",
+        "feedStopIds": [
+          "16775",
+          "16900",
+          "16940",
+          "17040",
+          "17265",
+          "17266",
+          "17270",
+          "17280",
+          "17400",
+          "17460",
+          "17490",
+          "17560",
+          "30",
+          "51165",
+          "72010",
+          "72015",
+          "72020",
+          "73110"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "ripta": {
+        "dx": -63.2,
+        "dy": 28
+      },
+      "amtrak": {
+        "dx": 57.35,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "amtrak-ripta-westerlyamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Westerly Amtrak Station",
+        "feedStopIds": [
+          "WLY"
+        ]
+      },
+      {
+        "agencyId": "ripta",
+        "stationName": "Westerly Railroad Station",
+        "feedStopIds": [
+          "20",
+          "25"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-route-130-connection-trenton",
     "endpoints": [
       {
