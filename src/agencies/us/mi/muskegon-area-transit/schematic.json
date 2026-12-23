@@ -1,0 +1,622 @@
+{
+  "viewBoxWidth": 1180,
+  "viewBoxHeight": 1080,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Route 1",
+      "color": "#C52026",
+      "points": [
+        {
+          "x": 360,
+          "y": 360
+        },
+        {
+          "x": 280,
+          "y": 440
+        },
+        {
+          "x": 280,
+          "y": 520
+        },
+        {
+          "x": 240,
+          "y": 560
+        },
+        {
+          "x": 240,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2",
+      "color": "#EB78AF",
+      "points": [
+        {
+          "x": 360,
+          "y": 360
+        },
+        {
+          "x": 600,
+          "y": 360
+        },
+        {
+          "x": 600,
+          "y": 560
+        },
+        {
+          "x": 520,
+          "y": 560
+        },
+        {
+          "x": 440,
+          "y": 640
+        },
+        {
+          "x": 400,
+          "y": 680
+        },
+        {
+          "x": 240,
+          "y": 680
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Route 11",
+      "color": "#65BC46",
+      "points": [
+        {
+          "x": 360,
+          "y": 360
+        },
+        {
+          "x": 480,
+          "y": 360
+        },
+        {
+          "x": 480,
+          "y": 240
+        },
+        {
+          "x": 860,
+          "y": 240
+        },
+        {
+          "x": 940,
+          "y": 320
+        },
+        {
+          "x": 940,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Route 12",
+      "color": "#29733A",
+      "points": [
+        {
+          "x": 940,
+          "y": 360
+        },
+        {
+          "x": 800,
+          "y": 360
+        },
+        {
+          "x": 760,
+          "y": 320
+        },
+        {
+          "x": 720,
+          "y": 360
+        },
+        {
+          "x": 600,
+          "y": 360
+        },
+        {
+          "x": 600,
+          "y": 280
+        },
+        {
+          "x": 440,
+          "y": 280
+        },
+        {
+          "x": 360,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "Route 21",
+      "color": "#652B82",
+      "points": [
+        {
+          "x": 360,
+          "y": 360
+        },
+        {
+          "x": 480,
+          "y": 480
+        },
+        {
+          "x": 480,
+          "y": 520
+        },
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 700,
+          "y": 580
+        },
+        {
+          "x": 820,
+          "y": 580
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "name": "Route 22",
+      "color": "#AA80B9",
+      "points": [
+        {
+          "x": 820,
+          "y": 580
+        },
+        {
+          "x": 820,
+          "y": 520
+        },
+        {
+          "x": 740,
+          "y": 440
+        },
+        {
+          "x": 280,
+          "y": 440
+        },
+        {
+          "x": 240,
+          "y": 400
+        },
+        {
+          "x": 280,
+          "y": 360
+        },
+        {
+          "x": 360,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "name": "Route 31",
+      "color": "#016A97",
+      "points": [
+        {
+          "x": 360,
+          "y": 360
+        },
+        {
+          "x": 400,
+          "y": 400
+        },
+        {
+          "x": 400,
+          "y": 600
+        },
+        {
+          "x": 440,
+          "y": 640
+        },
+        {
+          "x": 440,
+          "y": 760
+        },
+        {
+          "x": 560,
+          "y": 880
+        },
+        {
+          "x": 560,
+          "y": 1000
+        },
+        {
+          "x": 440,
+          "y": 1000
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "herman-ivory-terminal",
+      "name": "Herman Ivory Terminal",
+      "x": 360,
+      "y": 360,
+      "lines": ["1", "2", "11", "12", "21", "22", "31"],
+      "label": {
+        "x": 344,
+        "y": 318,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "muskegon-community-college",
+      "name": "Muskegon Community College",
+      "x": 760,
+      "y": 240,
+      "lines": ["11"],
+      "label": {
+        "x": 760,
+        "y": 210,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "orchard-view",
+      "name": "Orchard View Adult Education",
+      "x": 940,
+      "y": 360,
+      "lines": ["11", "12"],
+      "label": {
+        "x": 940,
+        "y": 400,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "public-health",
+      "name": "Public Health",
+      "x": 760,
+      "y": 320,
+      "lines": ["12"],
+      "label": {
+        "x": 760,
+        "y": 296,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hackley-getty",
+      "name": "Hackley & Getty",
+      "x": 600,
+      "y": 520,
+      "lines": ["2", "21"],
+      "label": {
+        "x": 622,
+        "y": 496,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "muskegon-heights-city-hall",
+      "name": "Muskegon Heights City Hall",
+      "x": 440,
+      "y": 640,
+      "lines": ["2", "31"],
+      "label": {
+        "x": 466,
+        "y": 656,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "henry-walmart",
+      "name": "Walmart / Meijer on Henry",
+      "x": 240,
+      "y": 680,
+      "lines": ["1", "2"],
+      "label": {
+        "x": 240,
+        "y": 724,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "trinity-hospital",
+      "name": "Trinity Hospital",
+      "x": 700,
+      "y": 580,
+      "lines": ["21"],
+      "label": {
+        "x": 690,
+        "y": 616,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sherman-walmart",
+      "name": "Walmart on Sherman",
+      "x": 820,
+      "y": 580,
+      "lines": ["21", "22"],
+      "label": {
+        "x": 846,
+        "y": 584,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "the-depot",
+      "name": "The Depot",
+      "x": 280,
+      "y": 360,
+      "lines": ["22"],
+      "label": {
+        "x": 256,
+        "y": 364,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lakes-mall",
+      "name": "The Lakes Mall",
+      "x": 560,
+      "y": 920,
+      "lines": ["31"],
+      "label": {
+        "x": 586,
+        "y": 924,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "north-gateway",
+      "name": "North Gateway & Grand Haven",
+      "x": 440,
+      "y": 1000,
+      "lines": ["31"],
+      "label": {
+        "x": 414,
+        "y": 1004,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["herman-ivory-terminal", "henry-walmart"],
+    "2": ["herman-ivory-terminal", "hackley-getty", "muskegon-heights-city-hall", "henry-walmart"],
+    "11": ["herman-ivory-terminal", "muskegon-community-college", "orchard-view"],
+    "12": ["orchard-view", "public-health", "herman-ivory-terminal"],
+    "21": ["herman-ivory-terminal", "hackley-getty", "trinity-hospital", "sherman-walmart"],
+    "22": ["sherman-walmart", "the-depot", "herman-ivory-terminal"],
+    "31": ["herman-ivory-terminal", "muskegon-heights-city-hall", "lakes-mall", "north-gateway"]
+  },
+  "stationAliases": {
+    "id:334": "herman-ivory-terminal",
+    "id:335": "herman-ivory-terminal",
+    "id:317": "muskegon-community-college",
+    "id:341": "muskegon-community-college",
+    "id:314": "orchard-view",
+    "id:140": "public-health",
+    "id:253": "hackley-getty",
+    "id:82": "muskegon-heights-city-hall",
+    "id:305": "henry-walmart",
+    "id:306": "henry-walmart",
+    "id:310": "trinity-hospital",
+    "id:272": "trinity-hospital",
+    "id:311": "sherman-walmart",
+    "id:180": "the-depot",
+    "id:293": "lakes-mall",
+    "id:295": "lakes-mall",
+    "id:29": "north-gateway"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 210,
+      "y": 600,
+      "color": "#C52026",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 330,
+      "y": 712,
+      "color": "#EB78AF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 620,
+      "y": 208,
+      "color": "#65BC46",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 540,
+      "y": 312,
+      "color": "#29733A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "21",
+      "num": "21",
+      "x": 760,
+      "y": 612,
+      "color": "#652B82",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "22",
+      "num": "22",
+      "x": 660,
+      "y": 408,
+      "color": "#AA80B9",
+      "textColor": "#000000"
+    },
+    {
+      "line": "31",
+      "num": "31",
+      "x": 470,
+      "y": 800,
+      "color": "#016A97",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 100,
+      "maxX": 1100,
+      "minY": 150,
+      "maxY": 1050
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -86.279,
+    "refLonEast": -86.171,
+    "refXWest": 180,
+    "refXEast": 940,
+    "refLatNorth": 43.249,
+    "refLatSouth": 43.132,
+    "refYNorth": 200,
+    "refYSouth": 1020
+  },
+  "stationIndex": [
+    {
+      "id": "253",
+      "schematicId": "hackley-getty",
+      "name": "Hackley & Getty",
+      "lat": 43.212154,
+      "lon": -86.225174,
+      "lines": ["2", "21"],
+      "platformIds": ["253"],
+      "departureRouteIds": ["2", "21"]
+    },
+    {
+      "id": "-334",
+      "schematicId": "herman-ivory-terminal",
+      "name": "Herman Ivory Terminal",
+      "lat": 43.237043,
+      "lon": -86.251868,
+      "lines": ["1", "11", "12", "2", "21", "22", "31"],
+      "platformIds": ["334", "335"],
+      "departureRouteIds": ["1", "11", "12", "2", "21", "22", "31"]
+    },
+    {
+      "id": "muskegon-community-college",
+      "schematicId": "muskegon-community-college",
+      "name": "Muskegon Community College",
+      "lat": 43.24829,
+      "lon": -86.196584,
+      "lines": ["11"],
+      "platformIds": ["317", "341"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "82",
+      "schematicId": "muskegon-heights-city-hall",
+      "name": "Muskegon Heights City Hall",
+      "lat": 43.202388,
+      "lon": -86.242144,
+      "lines": ["2", "31"],
+      "platformIds": ["82"],
+      "departureRouteIds": ["2", "31"]
+    },
+    {
+      "id": "29",
+      "schematicId": "north-gateway",
+      "name": "North Gateway & Grand Haven",
+      "lat": 43.144006,
+      "lon": -86.220438,
+      "lines": ["31"],
+      "platformIds": ["29"],
+      "departureRouteIds": ["31"]
+    },
+    {
+      "id": "314",
+      "schematicId": "orchard-view",
+      "name": "Orchard View Adult Education",
+      "lat": 43.236739,
+      "lon": -86.17217,
+      "lines": ["11", "12"],
+      "platformIds": ["314"],
+      "departureRouteIds": ["11", "12"]
+    },
+    {
+      "id": "140",
+      "schematicId": "public-health",
+      "name": "Public Health",
+      "lat": 43.242315,
+      "lon": -86.195337,
+      "lines": ["12"],
+      "platformIds": ["140"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "180",
+      "schematicId": "the-depot",
+      "name": "The Depot",
+      "lat": 43.232743,
+      "lon": -86.257392,
+      "lines": ["22"],
+      "platformIds": ["180"],
+      "departureRouteIds": ["22"]
+    },
+    {
+      "id": "lakes-mall",
+      "schematicId": "lakes-mall",
+      "name": "The Lakes Mall",
+      "lat": 43.151616,
+      "lon": -86.204441,
+      "lines": ["31"],
+      "platformIds": ["293", "295"],
+      "departureRouteIds": ["31"]
+    },
+    {
+      "id": "trinity-hospital",
+      "schematicId": "trinity-hospital",
+      "name": "Trinity Hospital",
+      "lat": 43.207454,
+      "lon": -86.211108,
+      "lines": ["21"],
+      "platformIds": ["272", "310"],
+      "departureRouteIds": ["21", "22"]
+    },
+    {
+      "id": "henry-walmart",
+      "schematicId": "henry-walmart",
+      "name": "Walmart / Meijer on Henry",
+      "lat": 43.191795,
+      "lon": -86.261908,
+      "lines": ["1", "2"],
+      "platformIds": ["305", "306"],
+      "departureRouteIds": ["1", "2"]
+    },
+    {
+      "id": "311",
+      "schematicId": "sherman-walmart",
+      "name": "Walmart on Sherman",
+      "lat": 43.202655,
+      "lon": -86.200035,
+      "lines": ["21", "22"],
+      "platformIds": ["311"],
+      "departureRouteIds": ["21", "22"]
+    }
+  ]
+}
