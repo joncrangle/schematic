@@ -1509,25 +1509,6 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-groverbeachamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Grover Beach Amtrak",
-        "feedStopIds": [
-          "GVB"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Grover Beach Amtrak Station",
-        "feedStopIds": [
-          "c98737e8-371f-4d70-b61c-2c0d65aa0523"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-flixbus-us-grtc-richmondmainstreet",
     "endpoints": [
       {
@@ -2245,8 +2226,28 @@
         "agencyId": "monterey-salinas-transit",
         "stationName": "Paso Robles",
         "stationId": "paso-robles"
+      },
+      {
+        "agencyId": "slo-rta",
+        "stationName": "North County Transit Center",
+        "stationId": "paso-robles",
+        "feedStopIds": [
+          "218",
+          "418",
+          "95"
+        ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "monterey-salinas-transit": {
+        "dx": 0,
+        "dy": 28
+      },
+      "slo-rta": {
+        "dx": -49.65,
+        "dy": 0
+      }
+    }
   },
   {
     "id": "amtrak-flixbus-us-philadelphia",
@@ -2591,6 +2592,36 @@
         "stationName": "Santa Barbara (Train Station)",
         "feedStopIds": [
           "f3793355-23f6-4b42-bd61-75d54597eea4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-slo-rta-groverbeachamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Grover Beach Amtrak",
+        "feedStopIds": [
+          "GVB"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Grover Beach Amtrak Station",
+        "feedStopIds": [
+          "c98737e8-371f-4d70-b61c-2c0d65aa0523"
+        ]
+      },
+      {
+        "agencyId": "slo-rta",
+        "stationName": "Grover Beach",
+        "stationId": "grover-beach",
+        "feedStopIds": [
+          "264",
+          "265",
+          "266",
+          "267"
         ]
       }
     ]

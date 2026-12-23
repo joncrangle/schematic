@@ -1,0 +1,305 @@
+{
+  "id": "slo-rta",
+  "name": "SLO RTA",
+  "shortName": "SLO RTA",
+  "serviceArea": "San Luis Obispo County, California",
+  "brandColor": "#0B5394",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 35.23,
+      "maxLat": 35.335,
+      "minLon": -120.7,
+      "maxLon": -120.635
+    },
+    {
+      "minLat": 35.335,
+      "maxLat": 35.665,
+      "minLon": -120.725,
+      "maxLon": -120.6
+    },
+    {
+      "minLat": 35.3,
+      "maxLat": 35.46,
+      "minLon": -120.92,
+      "maxLon": -120.8
+    },
+    {
+      "minLat": 35.54,
+      "maxLat": 35.625,
+      "minLon": -121.16,
+      "maxLon": -121.06
+    },
+    {
+      "minLat": 35.09,
+      "maxLat": 35.175,
+      "minLon": -120.7,
+      "maxLon": -120.56
+    },
+    {
+      "minLat": 35.02,
+      "maxLat": 35.075,
+      "minLon": -120.53,
+      "maxLon": -120.46
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Government Center, San Luis Obispo",
+      "lat": 35.283,
+      "lon": -120.662
+    },
+    {
+      "name": "North County Transit Center, Paso Robles",
+      "lat": 35.623,
+      "lon": -120.688
+    },
+    {
+      "name": "Pismo Beach Premium Outlets",
+      "lat": 35.136,
+      "lon": -120.626
+    }
+  ],
+  "popularSurfaceRoutes": ["9", "10", "12", "14", "15", "21"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "San Luis Obispo Regional Transit Authority / South County Transit and Connexionz Ltd",
+    "url": "https://www.slorta.org/",
+    "license": "Data provided by the San Luis Obispo Regional Transit Authority and South County Transit and published by Connexionz Ltd. No explicit open-data licence was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "SLO RTA GTFS",
+        "url": "https://slo.connexionz.net/rtt/public/resource/gtfs.zip",
+        "cacheFileName": "slo-rta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0B5394",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "connexionz",
+        "format": "json",
+        "url": "https://slo.connexionz.net/rtt/public/api/transit",
+        "projectTag": 1,
+        "timeZone": "America/Los_Angeles",
+        "routeNames": {
+          "9N": "RTA - Paso Robles / Cuesta College North / San Miguel",
+          "9S": "RTA -  Cuesta College North / Paso Robles",
+          "10N": "RTA - Santa Maria / San Luis Obispo",
+          "10S": "RTA - San Luis Obispo / Santa Maria",
+          "12N": "RTA - San Luis Obispo / Morro Bay / Los Osos",
+          "12S": "RTA - Los Osos / Morro Bay / San Luis Obispo",
+          "14N": "RTA - Government Center / CalPoly / Cuesta College",
+          "15N": "RTA - Morro Bay / San Simeon",
+          "15S": "RTA - San Simeon / Morro Bay",
+          "21": "SCT - Pismo Beach / Shell Beach / Grover Beach / Oceano / Arroyo Grande",
+          "24": "SCT - Arroyo Grande / Pismo Beach / Grover Beach",
+          "27": "SCT - Grover Beach / Arroyo Grande / Oceano",
+          "28": "SCT - Grover Beach / Oceano / Arroyo Grande",
+          "31": "RTA- Morro Bay Transit",
+          "A": "Paso Express - Route A",
+          "B": "Paso Express - Route B"
+        },
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://slo.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/alert",
+      "format": "protobuf",
+      "coverage": "partial"
+    },
+    {
+      "type": "web",
+      "url": "https://slo.connexionz.net/rtt/public/ServiceCalendar.aspx",
+      "parser": "connexionz-service-calendar",
+      "cloudflareMaxCrawlPages": 1,
+      "coverage": "partial"
+    },
+    {
+      "type": "web",
+      "url": "https://www.slorta.org/ride-guide/alerts/",
+      "parser": "notice-blocks",
+      "noticeBlocks": {
+        "block": ".featured-block",
+        "sections": {
+          "heading": "h3"
+        },
+        "titleRoutes": true
+      },
+      "routeNames": {
+        "9": ["9"],
+        "10": ["10"],
+        "12": ["12"],
+        "14": ["14"],
+        "15": ["15"],
+        "21": ["21"],
+        "24": ["24"],
+        "27": ["27"],
+        "28": ["28"],
+        "31": ["31"]
+      },
+      "coverage": "partial"
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "lineIds": ["9", "10", "12", "14", "15", "21"],
+    "routeLineMap": {
+      "9N": "9",
+      "9S": "9",
+      "10N": "10",
+      "10S": "10",
+      "12N": "12",
+      "12S": "12",
+      "14N": "14",
+      "15N": "15",
+      "15S": "15"
+    },
+    "rules": [
+      {
+        "priority": 620,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "textPatterns": ["\\bsaturday schedule\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 430,
+        "match": {
+          "textPatterns": [
+            "\\buse (an )?alternat(e|ive) (bus )?stops?\\b",
+            "\\btransit cent(er|re)\\b[^.]{0,40}\\bclosed\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus )?service (today|until further notice)\\b",
+            "\\broutes? [0-9]+[ABab]?\\b[^.]{0,60}\\b(is|are|has been|have been|will be) (currently |temporarily )?(suspended|cancell?ed|not (running|operating|in service))\\b",
+            "\\b(will not (be )?(run|running|operate|operating)|not (running|operating)) (today|tonight|until further notice)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 510,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "textPatterns": [
+            "\\bservice amendment for [0-9/ -]+: (saturday|sunday|holiday|weekend)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "excludeEffects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 450,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|bypass(es|ed|ing)?|(stop|road) closures?)\\b",
+            "\\b(will not|won['\u2019]t|unable to|cannot) (be able to )?(serve|service|stop)\\b",
+            "\\bstops?\\b[^.]{0,60}\\b(closed|relocated|moved)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 440,
+        "match": {
+          "textPatterns": ["\\bdelay(s|ed)?\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "effects": ["REDUCED_SERVICE", "SIGNIFICANT_DELAYS", "MODIFIED_SERVICE"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

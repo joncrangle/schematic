@@ -1,0 +1,565 @@
+{
+  "viewBoxWidth": 1140,
+  "viewBoxHeight": 900,
+  "lines": [
+    {
+      "id": "15",
+      "name": "Route 15",
+      "color": "#7961AA",
+      "points": [
+        {
+          "x": 420,
+          "y": 360
+        },
+        {
+          "x": 360,
+          "y": 360
+        },
+        {
+          "x": 300,
+          "y": 300
+        },
+        {
+          "x": 300,
+          "y": 240
+        },
+        {
+          "x": 240,
+          "y": 180
+        },
+        {
+          "x": 160,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Route 12",
+      "color": "#008A9E",
+      "points": [
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 580,
+          "y": 520
+        },
+        {
+          "x": 420,
+          "y": 360
+        },
+        {
+          "x": 360,
+          "y": 420
+        },
+        {
+          "x": 360,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Route 14",
+      "color": "#00AEEF",
+      "points": [
+        {
+          "x": 640,
+          "y": 532
+        },
+        {
+          "x": 575,
+          "y": 532
+        },
+        {
+          "x": 520,
+          "y": 477
+        },
+        {
+          "x": 520,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Route 9",
+      "color": "#6CAF2D",
+      "points": [
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 640,
+          "y": 440
+        },
+        {
+          "x": 740,
+          "y": 340
+        },
+        {
+          "x": 740,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Route 10",
+      "color": "#ED028C",
+      "points": [
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 640,
+          "y": 660
+        },
+        {
+          "x": 780,
+          "y": 800
+        },
+        {
+          "x": 860,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "Route 21",
+      "color": "#9CC966",
+      "points": [
+        {
+          "x": 628,
+          "y": 660
+        },
+        {
+          "x": 480,
+          "y": 660
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "government-center",
+      "name": "SLO Government Center",
+      "x": 640,
+      "y": 526,
+      "lines": ["9", "10", "12", "14"],
+      "label": {
+        "x": 668,
+        "y": 532,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cuesta-college",
+      "name": "Cuesta College",
+      "x": 520,
+      "y": 460,
+      "lines": ["12", "14"],
+      "label": {
+        "x": 548,
+        "y": 456,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "morro-bay",
+      "name": "Morro Bay Park",
+      "x": 420,
+      "y": 360,
+      "lines": ["12", "15"],
+      "label": {
+        "x": 448,
+        "y": 354,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "los-osos",
+      "name": "Los Osos",
+      "x": 360,
+      "y": 480,
+      "lines": ["12"],
+      "label": {
+        "x": 360,
+        "y": 515,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cayucos",
+      "name": "Cayucos",
+      "x": 300,
+      "y": 270,
+      "lines": ["15"],
+      "label": {
+        "x": 328,
+        "y": 276,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cambria",
+      "name": "Cambria",
+      "x": 240,
+      "y": 180,
+      "lines": ["15"],
+      "label": {
+        "x": 240,
+        "y": 145,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "san-simeon",
+      "name": "San Simeon",
+      "x": 160,
+      "y": 180,
+      "lines": ["15"],
+      "label": {
+        "x": 160,
+        "y": 215,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "atascadero",
+      "name": "Atascadero Transit Center",
+      "x": 740,
+      "y": 340,
+      "lines": ["9"],
+      "label": {
+        "x": 768,
+        "y": 346,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "templeton",
+      "name": "Twin Cities Hospital",
+      "x": 740,
+      "y": 250,
+      "lines": ["9"],
+      "label": {
+        "x": 768,
+        "y": 256,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "paso-robles",
+      "name": "North County Transit Center",
+      "x": 740,
+      "y": 160,
+      "lines": ["9"],
+      "label": {
+        "x": 740,
+        "y": 125,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pismo",
+      "name": "Pismo Beach Outlets",
+      "x": 634,
+      "y": 660,
+      "lines": ["10", "21"],
+      "label": {
+        "x": 662,
+        "y": 654,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "grover-beach",
+      "name": "Grover Beach",
+      "x": 480,
+      "y": 660,
+      "lines": ["21"],
+      "label": {
+        "x": 480,
+        "y": 695,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "nipomo",
+      "name": "Nipomo High School",
+      "x": 780,
+      "y": 800,
+      "lines": ["10"],
+      "label": {
+        "x": 780,
+        "y": 835,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "santa-maria",
+      "name": "Santa Maria Transit Center",
+      "x": 860,
+      "y": 800,
+      "lines": ["10"],
+      "label": {
+        "x": 888,
+        "y": 806,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "9": ["government-center", "atascadero", "templeton", "paso-robles"],
+    "10": ["government-center", "pismo", "nipomo", "santa-maria"],
+    "12": ["government-center", "cuesta-college", "morro-bay", "los-osos"],
+    "14": ["government-center", "cuesta-college"],
+    "15": ["morro-bay", "cayucos", "cambria", "san-simeon"],
+    "21": ["pismo", "grover-beach"]
+  },
+  "stationAliases": {
+    "id:388": "government-center",
+    "id:392": "cuesta-college",
+    "id:497": "cuesta-college",
+    "id:185": "morro-bay",
+    "id:193": "los-osos",
+    "id:194": "los-osos",
+    "id:334": "cayucos",
+    "id:363": "cayucos",
+    "id:348": "cambria",
+    "id:349": "cambria",
+    "id:360": "san-simeon",
+    "id:172": "atascadero",
+    "id:399": "templeton",
+    "id:95": "paso-robles",
+    "id:418": "paso-robles",
+    "id:420": "pismo",
+    "id:264": "grover-beach",
+    "id:376": "nipomo",
+    "id:384": "nipomo",
+    "id:514": "santa-maria"
+  },
+  "badges": [
+    {
+      "line": "9",
+      "num": "9",
+      "x": 706,
+      "y": 200,
+      "color": "#6CAF2D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 610,
+      "y": 590,
+      "color": "#ED028C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 322,
+      "y": 430,
+      "color": "#008A9E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 540,
+      "y": 540,
+      "color": "#00AEEF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "15",
+      "num": "15",
+      "x": 268,
+      "y": 330,
+      "color": "#7961AA",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "21",
+      "num": "21",
+      "x": 556,
+      "y": 628,
+      "color": "#9CC966",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 80,
+      "maxX": 1100,
+      "minY": 60,
+      "maxY": 860
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -121.144,
+    "refLonEast": -120.431,
+    "refXWest": 160,
+    "refXEast": 860,
+    "refLatNorth": 35.623,
+    "refLatSouth": 34.946,
+    "refYNorth": 160,
+    "refYSouth": 800
+  },
+  "stationIndex": [
+    {
+      "id": "172",
+      "schematicId": "atascadero",
+      "name": "Atascadero Transit Center",
+      "lat": 35.489141,
+      "lon": -120.664832,
+      "lines": ["9"],
+      "platformIds": ["172"],
+      "departureRouteIds": ["9N", "9S"]
+    },
+    {
+      "id": "cambria",
+      "schematicId": "cambria",
+      "name": "Cambria",
+      "lat": 35.564661,
+      "lon": -121.096388,
+      "lines": ["15"],
+      "platformIds": ["348", "349"],
+      "departureRouteIds": ["15N", "15S"]
+    },
+    {
+      "id": "cayucos",
+      "schematicId": "cayucos",
+      "name": "Cayucos",
+      "lat": 35.449881,
+      "lon": -120.905448,
+      "lines": ["15"],
+      "platformIds": ["334", "363"],
+      "departureRouteIds": ["15N", "15S"]
+    },
+    {
+      "id": "cuesta-college",
+      "schematicId": "cuesta-college",
+      "name": "Cuesta College",
+      "lat": 35.33233,
+      "lon": -120.74205,
+      "lines": ["12", "14"],
+      "platformIds": ["392", "497"],
+      "departureRouteIds": ["12N", "12S", "14N"]
+    },
+    {
+      "id": "264",
+      "schematicId": "grover-beach",
+      "name": "Grover Beach",
+      "lat": 35.121993,
+      "lon": -120.628589,
+      "lines": ["21"],
+      "platformIds": ["264"],
+      "departureRouteIds": ["21"]
+    },
+    {
+      "id": "los-osos",
+      "schematicId": "los-osos",
+      "name": "Los Osos",
+      "lat": 35.329916,
+      "lon": -120.826691,
+      "lines": ["12"],
+      "platformIds": ["193", "194"],
+      "departureRouteIds": ["12N", "12S"]
+    },
+    {
+      "id": "185",
+      "schematicId": "morro-bay",
+      "name": "Morro Bay Park",
+      "lat": 35.366461,
+      "lon": -120.844514,
+      "lines": ["12", "15"],
+      "platformIds": ["185"],
+      "departureRouteIds": ["12N", "12S", "15N", "15S", "31"]
+    },
+    {
+      "id": "nipomo",
+      "schematicId": "nipomo",
+      "name": "Nipomo High School",
+      "lat": 35.052291,
+      "lon": -120.486401,
+      "lines": ["10"],
+      "platformIds": ["376", "384"],
+      "departureRouteIds": ["10N", "10S"]
+    },
+    {
+      "id": "paso-robles",
+      "schematicId": "paso-robles",
+      "name": "North County Transit Center",
+      "lat": 35.622423,
+      "lon": -120.688066,
+      "lines": ["9"],
+      "platformIds": ["418", "95"],
+      "departureRouteIds": ["9N", "9S", "A", "B"]
+    },
+    {
+      "id": "420",
+      "schematicId": "pismo",
+      "name": "Pismo Beach Outlets",
+      "lat": 35.136274,
+      "lon": -120.626463,
+      "lines": ["10", "21"],
+      "platformIds": ["420"],
+      "departureRouteIds": ["10N", "10S", "21", "24"]
+    },
+    {
+      "id": "360",
+      "schematicId": "san-simeon",
+      "name": "San Simeon",
+      "lat": 35.613016,
+      "lon": -121.143648,
+      "lines": ["15"],
+      "platformIds": ["360"],
+      "departureRouteIds": ["15N", "15S"]
+    },
+    {
+      "id": "514",
+      "schematicId": "santa-maria",
+      "name": "Santa Maria Transit Center",
+      "lat": 34.946267,
+      "lon": -120.431173,
+      "lines": ["10"],
+      "platformIds": ["514"],
+      "departureRouteIds": ["10N", "10S"]
+    },
+    {
+      "id": "388",
+      "schematicId": "government-center",
+      "name": "SLO Government Center",
+      "lat": 35.28266,
+      "lon": -120.662032,
+      "lines": ["10", "12", "14", "9"],
+      "platformIds": ["388"],
+      "departureRouteIds": ["10N", "10S", "12N", "12S", "14N", "9N", "9S"]
+    },
+    {
+      "id": "399",
+      "schematicId": "templeton",
+      "name": "Twin Cities Hospital",
+      "lat": 35.554813,
+      "lon": -120.719989,
+      "lines": ["9"],
+      "platformIds": ["399"],
+      "departureRouteIds": ["9N", "9S"]
+    }
+  ]
+}
