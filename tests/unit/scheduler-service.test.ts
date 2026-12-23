@@ -139,6 +139,21 @@ function scheduledSubscriber(agencyIds: readonly string[]): PushSubscriptionReco
   };
 }
 
+/** The same rider with a commute window that never closes. */
+const openSubscriber = (agencyIds: readonly string[]): PushSubscriptionRecord => ({
+  ...scheduledSubscriber(agencyIds),
+  commuteSchedules: [
+    {
+      id: "always",
+      label: "Always",
+      enabled: true,
+      days: [0, 1, 2, 3, 4, 5, 6],
+      start: "00:00",
+      end: "23:59",
+    },
+  ],
+});
+
 beforeEach(() => {
   notificationDb.current = undefined;
   notificationReads.subscriptions.mockImplementation(async () => [
@@ -436,7 +451,7 @@ describe("evaluation cycle source cadence", () => {
         ],
       }),
     );
-    notificationReads.subscriptions.mockResolvedValue([scheduledSubscriber(["cadence-capped"])]);
+    notificationReads.subscriptions.mockResolvedValue([openSubscriber(["cadence-capped"])]);
     clearServerEnvChannels(vapidVarNames);
     setGlobalEnvChannel({
       VAPID_PUBLIC_KEY: "pk-cadence",
@@ -518,7 +533,7 @@ describe("evaluation cycle source cadence", () => {
       );
     }
     notificationReads.subscriptions.mockResolvedValue([
-      scheduledSubscriber(Array.from({ length: 24 }, (_, index) => `budget-${index}`)),
+      openSubscriber(Array.from({ length: 24 }, (_, index) => `budget-${index}`)),
     ]);
     clearServerEnvChannels(vapidVarNames);
     setGlobalEnvChannel({ VAPID_PUBLIC_KEY: "pk-budget", VAPID_PRIVATE_KEY: "sk-budget" });
@@ -566,59 +581,55 @@ describe("Workers notification work selection", () => {
     expect(fetchImpl).not.toHaveBeenCalled();
   });
 
-  it("polls current favourites and outstanding agencies despite a closed commute window", async () => {
+  it.each([
+    ["its window is closed", "2027-01-04T11:54:00Z", undefined, ["held"]],
+    ["its window is about to open", "2027-01-04T11:55:00Z", undefined, ["followed", "held"]],
+    // 07:00 in New York is an hour earlier in UTC once clocks change.
+    ["it opens after a clock change", "2027-03-15T10:55:00Z", undefined, ["followed", "held"]],
+    [
+      "it holds a station row",
+      "2027-01-04T03:00:00Z",
+      { isStationRows: true },
+      ["followed", "held"],
+    ],
+    ["it holds a debt", "2027-01-04T03:00:00Z", { isDebtOnly: true }, ["followed", "held"]],
+  ] as const)("polls a followed agency when %s only if needed", async (_case, at, row, polled) => {
     workerSetup();
-    const snapshots = new Map<string, ReturnType<typeof vi.fn>>();
-    for (const id of ["work-current", "work-recovery", "work-unrelated"]) {
-      const get = vi.fn(async (): Promise<AgencySnapshot> => ({
-        agencyId: id,
-        generatedAt: 0,
-        freshness: "live",
-        alerts: [],
-      }));
-      const provider = makeTestProvider({
-        id,
-        alerts: [
-          {
-            type: "json",
-            parser: "generic-alert-feed",
-            url: `https://example.test/${id}`,
+    vi.useFakeTimers({ now: Date.parse(at), toFake: ["Date"] });
+    const reads: string[] = [];
+    for (const id of ["followed", "held", "unrelated"])
+      dangerouslyRegisterProvider({
+        ...makeTestProvider({
+          id,
+          alerts: [
+            { type: "json", parser: "generic-alert-feed", url: `https://example.test/${id}` },
+          ],
+        }),
+        snapshot: {
+          get: async (): Promise<AgencySnapshot> => {
+            reads.push(id);
+            return { agencyId: id, generatedAt: 0, freshness: "live", alerts: [] };
           },
-        ],
+        },
       });
-      dangerouslyRegisterProvider({ ...provider, snapshot: { get } });
-      snapshots.set(id, get);
-    }
-    const subscriptions = [scheduledSubscriber(["work-current"])];
-    notificationReads.subscriptions.mockResolvedValue(subscriptions);
+    const rider: PushSubscriptionRecord = {
+      ...scheduledSubscriber(["followed"]),
+      timezone: "America/New_York",
+      commuteSchedules: [
+        { id: "am", label: "AM", enabled: true, days: [1], start: "07:00", end: "09:00" },
+      ],
+    };
+    notificationReads.subscriptions.mockResolvedValue([rider]);
     notificationReads.outstandingTargets.mockResolvedValue([
-      { agencyId: "work-recovery", subscriptionId: subscriptions[0]!.id },
+      { agencyId: "held", subscriptionId: rider.id },
+      ...(row ? [{ agencyId: "followed", subscriptionId: rider.id, ...row }] : []),
     ]);
-    const evaluate = vi.spyOn(agencyTaskRunner, "evaluateSnapshot").mockResolvedValue({
-      activeAlertsEvaluated: 0,
-      subscriptionsChecked: 1,
-      activePushesSent: 0,
-      clearedPushesSent: 0,
-      expiredSubscriptionsPruned: 0,
-      rejectedSubscriptionsPruned: 0,
-    });
     await runEvaluationCycle({
       presenceTypes: FAST_ALERT_SOURCE_TYPES,
       onAggregate: "swallow+debug",
     });
-    expect(snapshots.get("work-current")).toHaveBeenCalledTimes(1);
-    expect(snapshots.get("work-recovery")).toHaveBeenCalledTimes(1);
-    expect(snapshots.get("work-unrelated")).not.toHaveBeenCalled();
-    expect(notificationReads.subscriptions).toHaveBeenCalledTimes(1);
-    expect(notificationReads.outstandingTargets).toHaveBeenCalledTimes(1);
-    expect(evaluate).toHaveBeenCalledTimes(2);
-    const evaluated = Object.fromEntries(
-      evaluate.mock.calls.map(([provider, , options]) => [
-        provider.manifest.id,
-        options?.subscriptions?.map((sub) => sub.id),
-      ]),
-    );
-    expect(evaluated).toEqual({ "work-current": [], "work-recovery": [subscriptions[0]!.id] });
+    vi.useRealTimers();
+    expect([...new Set(reads)].sort()).toEqual(polled);
   });
 
   it("fails before polling if the subscriptions repository read fails", async () => {

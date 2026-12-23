@@ -267,10 +267,12 @@ and its static feed has been checked. It uses the configured `DB_TRANSIT`
 binding; credentials and remote setup are in the deployment guide.
 
 Budget D1 writes from Cloudflare's count, not the seed's. The seed reports
-logical row mutations, but D1 bills about three written rows for each: index
-entries on `stops`, `route_stops` and `route_shapes`, plus reconciliation
-deletes and updates. Before a remote seed, estimate three times the agency's
-local mutation count, and compare it with `rows_written_24h` from
+logical row mutations, but D1 bills each index entry as another row: about three
+per stop, two per route stop, one per stop route, and two or three elsewhere.
+Before a remote seed, estimate twice the agency's local mutation count (three
+times on a database not yet
+[migrated](../deployment/topology-refresh.md#migrate-an-existing-remote-database)),
+and compare it with `rows_written_24h` from
 `npx wrangler d1 info transit-status-db` against the plan's daily limit. Remote
 seeds run through `wrangler d1 execute --file`, so they don't appear in
 `wrangler d1 insights`.

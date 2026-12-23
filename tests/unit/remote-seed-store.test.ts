@@ -57,14 +57,33 @@ it("rejects a remote delta whose table and index writes exceed the batch budget"
     bindingName: "DB_TRANSIT",
     schema: SURFACE_SCHEMA_STATEMENTS,
     commandRunner: runner,
-    maxEstimatedWrites: 3,
+    maxEstimatedWrites: 2,
   });
   await expect(
     store.commit([
       { sql: "INSERT INTO stops (agency_id, id) VALUES (?, ?)", values: ["sample", "a"] },
     ]),
-  ).rejects.toThrow(/estimated.*4.*budget.*3/i);
+  ).rejects.toThrow(/estimated.*3.*budget.*2/i);
   expect(runner).not.toHaveBeenCalled();
+});
+
+it.each([
+  ["declared, before the live tables are read", undefined, 2],
+  ["live, while its table still has a rowid", "CREATE TABLE route_stops (id TEXT PRIMARY KEY)", 3],
+])("bills a row by the shape %s", async (_case, sql, writes) => {
+  const store = createRemoteSeedSyncStore({
+    bindingName: "DB_TRANSIT",
+    schema: SURFACE_SCHEMA_STATEMENTS,
+    commandRunner: async () =>
+      JSON.stringify([{ success: true, results: [{ type: "table", name: "route_stops", sql }] }]),
+  });
+  if (sql) await store.hasTopology("sample");
+
+  expect(
+    store.estimateWrites([
+      { sql: "INSERT INTO route_stops (agency_id) VALUES (?)", values: ["a"] },
+    ]),
+  ).toBe(writes);
 });
 
 it.each([
@@ -106,9 +125,7 @@ const readUsage = (fetch: ReturnType<typeof usage>) =>
 const groups = (...rows: number[]) => ({
   data: {
     viewer: {
-      accounts: [
-        { d1AnalyticsAdaptiveGroups: rows.map((rowsWritten) => ({ sum: { rowsWritten } })) },
-      ],
+      accounts: [{ today: rows.map((rowsWritten) => ({ sum: { rowsWritten } })) }],
     },
   },
   errors: null,
@@ -118,8 +135,8 @@ it("sums today's D1 row writes across every database", async () => {
   const fetch = usage(200, groups(60_000, 4_000));
 
   expect(await readUsage(fetch)).toBe(64_000);
-  const { variables } = JSON.parse(String(fetch.mock.calls[0]![1]!.body));
-  expect(variables).toEqual({ accountTag: "account", date: "2026-12-22" });
+  const { query } = JSON.parse(String(fetch.mock.calls[0]![1]!.body));
+  expect(query).toContain('date_geq: "2026-12-22", date_leq: "2026-12-22"');
 });
 
 it.each([
