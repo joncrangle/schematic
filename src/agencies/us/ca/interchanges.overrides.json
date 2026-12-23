@@ -321,6 +321,18 @@
     },
     {
       "left": {
+        "agencyId": "morongo-basin-transit",
+        "stationId": "palm-springs-airport",
+        "stationName": "Palm Springs Airport"
+      },
+      "right": {
+        "agencyId": "sunline-transit",
+        "stationName": "Tahquitz Canyon at Civic",
+        "feedStopIds": ["11134289"]
+      }
+    },
+    {
+      "left": {
         "agencyId": "caltrain",
         "stationId": "san-francisco",
         "stationName": "San Francisco"
