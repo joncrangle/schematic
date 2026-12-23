@@ -72,6 +72,8 @@ function compile() {
   const officeKind = String.raw`(?:customer (?:service|care)|administrati(?:ve|on)|business)`;
   const offices = String.raw`(?:(?:${officeKind} )?offices?|${officeKind} (?:cent(?:er|re)s?|counters?))`;
   const statedDay = String.raw`(?:${FIXED_HOLIDAY}|(?:${WEEKDAY}, )?${calendarDay})(?: \((?:${WEEKDAY}, )?${calendarDay}\))?`;
+  const hours = String.raw`\d{1,2}(?::\d{2})? ?[ap]\.?m\.?`;
+  const period = String.raw`${MONTH} \d{1,2} ?[-\u2013\u2014] ?(?:${MONTH} )?\d{1,2}, \d{4}`;
   const clock = String.raw`(?:about )?\d{1,2}(?::[\do]{2})? ?[ap](?:m|\.m\.?)`;
   return {
     /** A day with no service, joined to the sentence before it. */
@@ -213,6 +215,20 @@ function compile() {
       String.raw`^(?:(?<block>\d{1,2}(?:-\d{1,2}){1,3})|(?:\p{L}+ ){1,3}route)(?<place> (?:stops? )?(?:at )?[\p{L}\p{N}.& ]{2,40}?)(?<time>(?: at)? ${clock})?$`,
       "iu",
     ),
+    /** The days a weekly timetable under it covers, as in "December 19 \u2013 24, 2026". */
+    hoursPeriod: new GatedPattern(
+      /\d ?[-\u2013\u2014] ?.*\d{4}$/u,
+      String.raw`^${period}(?:,? (?:and|&) ${period})*$`,
+      "iu",
+    ),
+    /** A row of that timetable: a label, its weekdays, and their hours or none. */
+    hoursTableRow: new GatedPattern(
+      /(?:day|mon|tue|wed|thu|fri|sat|sun)\b.*(?:\d ?[ap]\.?m|\bno service\b)/iu,
+      String.raw`^(?:(?!(?:no|not|closed|on|from|until|before|after|except)\b)[\p{L}'\u2019]+ ){0,3}${WEEKDAY}(?: ?(?:[-\u2013\u2014]|and|&) ?${WEEKDAY})? (?:${hours} ?[-\u2013\u2014] ?${hours}(?: every \d{1,2} (?:hours|minutes))?|no service)$`,
+      "iu",
+    ),
+    /** A title that says whose timetable it heads. */
+    operatingHoursTitle: /^(?<subject>.+?) hours of operation$/iu,
     /** A title that only says what kind of notice this is. */
     plainTitle: /^(?:no|modified) service$/iu,
     /** Days that run together within one month. */
@@ -1008,13 +1024,27 @@ function withoutLastStops(text: string): string {
   return lines.join("\n");
 }
 
+/** True when a timetable's heading gives both ends of each period it covers, none with this day. */
+function isTimetableOfOtherDays(sentence: string, day: number): boolean {
+  if (!compiled!.hoursPeriod.test(sentence)) return false;
+  return sentence.split(/,? (?:and|&) /u).every((period) => {
+    const { from, month, to, year } =
+      /^(?<from>\p{L}+ \d+) ?[-\u2013\u2014] ?(?<month>\p{L}+ )?(?<to>\d+), (?<year>\d{4})$/u.exec(
+        period,
+      )!.groups!;
+    const first = Date.parse(`${from}, ${year} UTC`);
+    const last = Date.parse(`${month ?? from!.replace(/\d+$/u, "")}${to}, ${year} UTC`);
+    return first <= last && (day < first || day > last);
+  });
+}
+
 /** Which sentences only list hours or last stops under a sentence about another day. */
 function hoursOfAnotherDay(
   body: readonly { readonly sentence: string; readonly isClosure: boolean }[],
   day: number,
   agency: Agency,
 ): ReadonlySet<number> {
-  const { hoursHeading, hoursRow, dated, lossWord, undated } = compiled!;
+  const { hoursHeading, hoursRow, hoursTableRow, dated, lossWord, undated } = compiled!;
   const rows = new Set<number>();
   for (const [index, { sentence }] of body.entries()) {
     const operator = operatingDaysAgency(sentence);
@@ -1023,6 +1053,9 @@ function hoursOfAnotherDay(
         rows.add(next);
     if (isEarlyDay(sentence) && !mayQualify(sentence, day))
       for (let next = index + 1; isLastTrips(body[next]?.sentence ?? ""); next++) rows.add(next);
+    if (isTimetableOfOtherDays(sentence, day))
+      for (let next = index + 1; hoursTableRow.test(body[next]?.sentence ?? ""); next++)
+        rows.add(index).add(next);
     const isHeading = hoursHeading.test(sentence);
     if (!isHeading && sentence !== LAST_STOPS) continue;
     // Nothing stops on a closed day, so a closure between them leaves the list to the open one.
@@ -1119,12 +1152,14 @@ function sentenceClosures(
     closureCards(title, text, agency.alertInterpretation?.closedHolidaysLabel);
   const scheduled = compiled!.holidaySchedules.exec(title)?.groups?.subject;
   const unnamedTitle = withoutClosureNames(title, agency);
+  const timetabled = compiled!.operatingHoursTitle.exec(title)?.groups?.subject;
   const isTitleRead =
     calendar !== undefined ||
     (unnamedTitle !== title &&
       (compiled!.plainTitle.test(unnamedTitle) ||
         isHolidayLabel(unnamedTitle.replace(/\bclos(?:ed|ures?)\b/giu, "holiday")))) ||
     (scheduled !== undefined && namesAgency(scheduled, agency)) ||
+    (timetabled !== undefined && namesAgency(timetabled, agency)) ||
     compiled!.plainTitle.test(title) ||
     // Some boards mark where they cut the text short to make the title.
     key(text).startsWith(key(title.replace(/\s*(?:\u2026|\.{3})$/u, ""))) ||

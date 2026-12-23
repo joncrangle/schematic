@@ -309,6 +309,21 @@ describe("a service whose riders call it the shuttle", () => {
   it("closes nothing for an agency that hasn't declared the name", () => {
     expect(closed("Holiday Closure", NOTICE)).toEqual([]);
   });
+
+  it("closes the stated range under a timetable of the weeks around it", () => {
+    const timetable = [
+      "December 19 \u2013 24, 2026 and January 2 \u2013 14, 2027",
+      "All Campus Monday \u2013 Friday 7:00 am - 9:00 pm",
+      "Saturday and Sunday No service",
+      "All shuttle service ends at 2:00 p.m. on December 24.",
+      "NO SHUTTLE SERVICE December 25, 2026 through January 1, 2027.",
+      "Shuttle service resumes Saturday, January 2, at 9:00 a.m.",
+    ].join("\n");
+
+    expect(
+      seasonClosures("SHUTTLE HOURS OF OPERATION", timetable, named).map(([day]) => day),
+    ).toEqual(["2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01"]);
+  });
 });
 
 describe("an undated list of the holidays without service", () => {

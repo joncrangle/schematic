@@ -1639,6 +1639,11 @@ These run after decoding, for direct and daemon sources alike:
   it names fixed routes, buses or transit. A bracket that names only another service leaves the
   sentence unread.
 
+  Weekly hours don't put a closed day in doubt when the line over them gives both ends of the
+  weeks they cover, as in "December 19 – 24, 2026 and January 2 – 14, 2027", and the closed
+  day is in none of them. Each row under it names its weekdays, then their hours or "No service".
+  A title such as "Fictional Transit hours of operation" only says whose hours follow.
+
   These don't put a closed day in doubt: a schedule's season, such as "Break Schedule will begin
   12/10/2026 and run through 01/08/2027", unless it is the regular one; "There will be no Night Owl
   service during this time"; and an "Affected Routes:" caption over at least three quarters of the
