@@ -3409,6 +3409,23 @@
     ]
   },
   {
+    "id": "roseville-transit-yuba-sutter-transit-lincolnparkandride",
+    "endpoints": [
+      {
+        "agencyId": "roseville-transit",
+        "stationName": "Lincoln Park and Ride",
+        "stationId": "lincoln-park-and-ride"
+      },
+      {
+        "agencyId": "yuba-sutter-transit",
+        "stationName": "Lincoln Park & Ride Lot",
+        "feedStopIds": [
+          "225710"
+        ]
+      }
+    ]
+  },
+  {
     "id": "santa-maria-regional-transit-slo-rta-marianregionalmedicalcenter-7c81862bc9d1",
     "endpoints": [
       {

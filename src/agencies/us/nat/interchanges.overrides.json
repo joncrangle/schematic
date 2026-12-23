@@ -1112,6 +1112,18 @@
   ],
   "exclusions": [
     {
+      "left": { "agencyId": "amtrak", "stationId": "sacramento", "stationName": "Sacramento" },
+      "right": { "agencyId": "yuba-sutter-transit", "stationName": "J & 4th St" }
+    },
+    {
+      "left": {
+        "agencyId": "redding-area-bus-authority",
+        "stationId": "sacramento",
+        "stationName": "Sacramento Valley Station"
+      },
+      "right": { "agencyId": "yuba-sutter-transit", "stationName": "J & 4th St" }
+    },
+    {
       "left": {
         "agencyId": "redding-area-bus-authority",
         "stationId": "sacramento",

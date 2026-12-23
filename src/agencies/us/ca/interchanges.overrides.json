@@ -293,6 +293,34 @@
   "exclusions": [
     {
       "left": {
+        "agencyId": "yolobus",
+        "stationId": "downtown-sacramento",
+        "stationName": "Downtown Sacramento"
+      },
+      "right": { "agencyId": "yuba-sutter-transit", "stationName": "J & 4th St" }
+    },
+    {
+      "left": {
+        "agencyId": "yolobus",
+        "stationId": "downtown-sacramento",
+        "stationName": "Downtown Sacramento"
+      },
+      "right": { "agencyId": "yuba-sutter-transit", "stationName": "J & 8th St" }
+    },
+    {
+      "left": {
+        "agencyId": "yolobus",
+        "stationId": "downtown-sacramento",
+        "stationName": "Downtown Sacramento"
+      },
+      "right": { "agencyId": "yuba-sutter-transit", "stationName": "J & 11th St" }
+    },
+    {
+      "left": { "agencyId": "roseville-transit", "stationName": "8th & K" },
+      "right": { "agencyId": "yuba-sutter-transit", "stationName": "J & 8th St" }
+    },
+    {
+      "left": {
         "agencyId": "caltrain",
         "stationId": "san-francisco",
         "stationName": "San Francisco"
