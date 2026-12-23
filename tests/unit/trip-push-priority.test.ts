@@ -42,7 +42,7 @@ const rider: PushSubscriptionRecord = {
   timezone: "UTC",
   favouriteLines: [],
   favouriteStations: [],
-  favouriteSurfaceRoutes: [{ agencyId: "fictional", routeId: "A" }],
+  favouriteSurfaceRoutes: ["A", "B"].map((routeId) => ({ agencyId: "fictional", routeId })),
   commuteSchedules: [
     {
       id: "all-day",
@@ -205,5 +205,21 @@ describe("trip-only pushes", () => {
     ]);
 
     expect(results[2]).toEqual({ first: ["clear route"], queued: [] });
+  });
+
+  it("never take a route's all-clear with them to another route", async () => {
+    const { results } = await evaluate([
+      { alerts: [route] },
+      { alerts: [trips, route] },
+      { alerts: [trips] },
+      { alerts: [{ ...trips, title: "Trips moved", affectedRouteIds: ["B"] }] },
+      { alerts: [] },
+    ]);
+
+    expect(results.slice(2)).toEqual([
+      { first: [], queued: [] },
+      { first: ["clear route"], queued: ["trips"] },
+      { first: [], queued: ["clear trips"] },
+    ]);
   });
 });

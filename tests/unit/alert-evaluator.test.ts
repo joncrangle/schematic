@@ -1278,7 +1278,7 @@ describe("notification recovery regressions", () => {
 
         expect(summary.clearedPushesSent).toBe(0);
         expect((yield* repo.getDelivery("fictional", "ended-alert", "route-d-rider"))?.status).toBe(
-          "cleared_silent",
+          "active_sent",
         );
       }).pipe(Effect.provide(layer)),
     );

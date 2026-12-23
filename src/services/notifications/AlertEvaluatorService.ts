@@ -2106,7 +2106,12 @@ export function createLiveAlertEvaluatorService(
                 const acceptedIncidentKeys = new Set<string>();
                 acceptedByRecipient.set(sub.id, acceptedIncidentKeys);
                 const acceptedAlertIds = new Set<string>();
-                const acceptedTargets = new Set<string>();
+                // Each notice pushed this run with the target it was pushed for.
+                const acceptedNotices = new Set<string>();
+                const noticeTargetKey = (
+                  noticeId: string,
+                  target: Pick<AlertDeliveryRecord, "lineId" | "routeId">,
+                ) => JSON.stringify([noticeId, deliveryTargetKey(target)]);
                 // Debts this run's pushes created, by their bookkeeping key.
                 const newDebtTargets = new Map<string, string>();
                 const clearedIncidentKeys = new Set<string>();
@@ -2371,10 +2376,29 @@ export function createLiveAlertEvaluatorService(
                   ongoingOwedNotices(owed).length > 0;
                 const isAged = (since: number) =>
                   tickedAt - since >= UNSENDABLE_DELIVERY_RETENTION_MS;
+                // The rider has the notice that absorbed this one, for the same line or route.
+                const isToldByMerge = (owed: AlertDeliveryRecord) => {
+                  const notices = listedAlerts.get(owedNoticeId(owed)) ?? [];
+                  return (
+                    notices.some((alert) => acceptedNotices.has(noticeTargetKey(alert.id, owed))) ||
+                    statedAlerts.some(
+                      (alert) =>
+                        notices.some(({ id }) => id === alert.id) &&
+                        previousDeliveries.some(
+                          (row) =>
+                            row.incidentKey === incidentKeyForAlert(snapshot.agencyId, alert) &&
+                            row.lapsedSince === undefined &&
+                            normalizeLocale(row.locale) === subscriptionLocale &&
+                            deliveryTargetKey(row) === deliveryTargetKey(owed),
+                        ),
+                    )
+                  );
+                };
                 // The rider has the incident, or the notice's newer wording.
                 const isSuperseded = (owed: AlertDeliveryRecord) => {
                   const noticeId = owedNoticeId(owed);
                   return (
+                    isToldByMerge(owed) ||
                     seenIncidentKeys.has(owed.incidentKey) ||
                     acceptedAlertIds.has(noticeId) ||
                     statedAlerts.some(
@@ -2776,7 +2800,6 @@ export function createLiveAlertEvaluatorService(
                                 seenIncidentKeys.add(incidentKey);
                                 acceptedIncidentKeys.add(incidentKey);
                                 acceptedAlertIds.add(rowId);
-                                acceptedTargets.add(deliveryTargetKey(match));
                                 const sent: AlertDeliveryClaimOutcome = {
                                   id: `del_${Date.now()}_${crypto.randomUUID().slice(0, 8)}`,
                                   agencyId: snapshot.agencyId,
@@ -2797,6 +2820,14 @@ export function createLiveAlertEvaluatorService(
                                   severeByKey,
                                 );
                                 keepReplacedTarget(delivery);
+                                // A trip-only, station or rule-raised row may never send this
+                                // target's all-clear, so its push answers no other notice.
+                                if (
+                                  !isTripRow(delivery) &&
+                                  !isTitleRow(delivery) &&
+                                  !isRaisedRow(delivery)
+                                )
+                                  acceptedNotices.add(noticeTargetKey(alert?.id ?? alertId, match));
                                 // If persistence fails after HTTP acceptance, the
                                 // claim lease bounds recovery and retry. The push
                                 // service and SQL store cannot share a transaction.
@@ -3187,30 +3218,19 @@ export function createLiveAlertEvaluatorService(
                         : matchRider(alert, sub).matches,
                     ) ||
                       isStationClosed(delivery, raisedAlerts));
-                  // Whether another outstanding row will send this target's all-clear later.
-                  // A debt carries no row and is never carried: only an accepted send pays it.
+                  // Each target an ended row waits for in this pass, under that row's rank.
+                  const waitingTargets = new Set<string>();
+                  // Whether an ended row already waits to send this target's all-clear: an ordinary
+                  // one, which comes first, or one of the same kind. A row still severe or held
+                  // never counts, because its notice may move to another line first. A debt is
+                  // never carried: only an accepted send pays it.
                   const isCarried = (delivery: AlertDeliveryRecord) => {
                     if (isTargetDebt(delivery)) return false;
                     const target = deliveryTargetKey(delivery);
-                    return (
-                      acceptedTargets.has(target) ||
-                      activeDeliveries.some(
-                        (other) =>
-                          !isTargetDebt(other) &&
-                          other.alertId !== delivery.alertId &&
-                          // A rule-raised row's all-clear may never leave, so it carries no other, and
-                          // only an ordinary or rule-raised row carries it.
-                          (isRaisedRow(delivery)
-                            ? !isTripRow(other) && !isTitleRow(other) && !isTargetDebt(other)
-                            : !isRaisedRow(other)) &&
-                          (isTitleRow(delivery) || !isTitleRow(other)) &&
-                          !(isTitleRow(delivery) && isTripRow(other)) &&
-                          !acceptedAlertIds.has(other.alertId) &&
-                          normalizeLocale(other.locale) === subscriptionLocale &&
-                          deliveryTargetKey(other) === target &&
-                          (isStillSevere(other) || isHeld(other)),
-                      )
-                    );
+                    const own = `${rank(delivery)} ${target}`;
+                    if (waitingTargets.has(own) || waitingTargets.has(`0 ${target}`)) return true;
+                    waitingTargets.add(own);
+                    return false;
                   };
 
                   for (const prevDelivery of activeDeliveries) {
@@ -3269,15 +3289,13 @@ export function createLiveAlertEvaluatorService(
                           ? isNetworkDisrupted
                           : isStatedNetworkDisrupted) ||
                           evidence.severeAlerts.some(reachesRider)));
-                    // Close every silenced row so none can suppress a recurrence.
-                    if (!isFavourite || isStillDisrupted) {
-                      // A held row waits out the disruption rather than lose its all-clear.
-                      if (isFavourite && prevDelivery.lapsedSince !== undefined) continue;
+                    if (!isFavourite) {
                       closeSilently(prevDelivery);
                       continue;
                     }
                     const target = deliveryTargetKey(prevDelivery);
-                    if (!isClosure && isStillReached(prevDelivery)) {
+                    // A closed day's own holds are checked above, so only its wording waits on delays.
+                    if (!isClosure && (isStillDisrupted || isStillReached(prevDelivery))) {
                       (isCarried(prevDelivery) ? closeSilently : keepLapsed)(prevDelivery);
                       continue;
                     }

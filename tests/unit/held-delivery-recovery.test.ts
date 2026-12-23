@@ -324,8 +324,8 @@ describe("a route or line with another severe notice", () => {
       { subscription },
     );
 
-    expect(pushes).toEqual([both, [], [`clear ${"R1"}`], []]);
-    expect(statuses.closure).toBe("cleared_silent");
+    expect(pushes).toEqual([both, [], ["clear R1"], []]);
+    expect(statuses).toEqual({ closure: "cleared_sent", detour: "cleared_silent" });
   });
 
   it("pushes a returning notice that ended while another push was rejected (memory)", async () => {
@@ -344,6 +344,90 @@ describe("a route or line with another severe notice", () => {
     );
 
     expect(pushes).toEqual([["alert closure"], [], ["alert closure"], ["clear 15"]]);
+  });
+});
+
+describe.each<Store>(["memory", "SQL"])("a route whose other notice goes away (%s)", (store) => {
+  const subscription: PushSubscriptionRecord = {
+    ...rider,
+    favouriteSurfaceRoutes: ["15", "20"].map((routeId) => ({ agencyId: "sample", routeId })),
+  };
+  const moved = { ...detour, routeIds: ["20"] };
+  const storm = { ...detour, routeIds: undefined };
+
+  it.each<{ way: string; other: Notice; reads: readonly Read[]; then: string[][] }>([
+    {
+      way: "one that eases, then moves",
+      other: detour,
+      reads: [{ notices: [downgraded(detour)] }, { notices: [downgraded(moved)] }, { notices: [] }],
+      then: [[], [], ["clear 15"]],
+    },
+    {
+      way: "one that ends while the commute window is shut",
+      other: detour,
+      reads: [{ notices: [], asleep: true }, { notices: [] }],
+      then: [[], ["clear 15"]],
+    },
+    {
+      way: "one whose move could not be pushed",
+      other: detour,
+      reads: [{ notices: [moved], rejected: true }, { notices: [moved] }, { notices: [] }],
+      then: [[], ["alert detour", "clear 15"], ["clear 20"]],
+    },
+    {
+      way: "a network suspension that ends beside another route's notice",
+      other: storm,
+      reads: [{ notices: [notice("later", { routeIds: ["20"] })] }, { notices: [] }],
+      then: [
+        ["alert later", "clear 15"],
+        ["clear service", "clear 20"],
+      ],
+    },
+  ])("still gets the all-clear of a notice that ended beside $way", async (row) => {
+    const { pushes, outstanding } = await replay(
+      [
+        { notices: [closure] },
+        { notices: [closure, row.other] },
+        { notices: [row.other] },
+        ...row.reads,
+      ],
+      { subscription, store },
+    );
+
+    expect(pushes).toEqual([["alert closure"], ["alert detour"], [], ...row.then]);
+    expect(outstanding).toBe(0);
+  });
+});
+
+describe.each<Store>(["memory", "SQL"])("two owed pushes folded into one notice (%s)", (store) => {
+  const folded = [closure, detour].map((source) => ({ ...source, title: "No service: bridge" }));
+
+  it.each([
+    { then: "is severe", notices: folded },
+    { then: "has eased", notices: folded.map((entry) => ({ ...entry, effect: "DETOUR" })) },
+  ])("arrive once when that notice $then", async ({ notices }) => {
+    const { pushes, outstanding } = await replay(
+      [{ notices: [closure, detour], rejected: true }, { notices }, { notices }, { notices: [] }],
+      { store },
+    );
+
+    expect(pushes).toEqual([[], ["alert closure"], [], ["clear 15"]]);
+    expect(outstanding).toBe(0);
+  });
+
+  it("still arrive for their own route when that notice is pushed for another one", async () => {
+    const onBoth = folded.map((entry) => ({ ...entry, routeIds: ["20", "15"] }));
+    const follower = {
+      ...rider,
+      favouriteSurfaceRoutes: ["20", "15"].map((routeId) => ({ agencyId: "sample", routeId })),
+    };
+
+    const { pushes } = await replay(
+      [{ notices: [closure, detour], rejected: true }, { notices: onBoth }, { notices: [] }],
+      { subscription: follower, store },
+    );
+
+    expect(pushes).toEqual([[], ["alert closure", "alert detour"], ["clear 20", "clear 15"]]);
   });
 });
 
