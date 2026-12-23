@@ -432,7 +432,7 @@
       "name": "Fillmore Terminal",
       "lat": 34.398078,
       "lon": -118.914917,
-      "lines": ["Fillmore", "Moorpark", "3639"],
+      "lines": ["3639", "Fillmore", "Moorpark"],
       "platformIds": ["3797672", "3799637"],
       "departureRouteIds": ["3638", "3639", "4249", "4253", "6466"]
     },

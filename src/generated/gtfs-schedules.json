@@ -59,15 +59,15 @@
       }
     },
     "bloomington-transit": {
-      "sourceHash": "eaea430123dd21afbe264daf8c7b96d31389b468b374ae646f76d9ab9c09c48f",
+      "sourceHash": "aa97d3ec44e249bed4453d5bfe42d3f877e634f119890eeee2e8936ed3a458e3",
       "serviceDates": {
         "from": "20260823",
-        "to": "20271218"
+        "to": "20271222"
       },
       "packs": [
         {
-          "hash": "b1e19ff62614a1655be25a1c8b9e9ee6266f088d5735aa4a647b7595c8f2deab",
-          "bytes": 87823
+          "hash": "af7ea59a0bcf9d85f85967fa5b22563b2413cb40667b1e4b7399ed0016f48c99",
+          "bytes": 87748
         }
       ],
       "routes": {
