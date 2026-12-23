@@ -1,6 +1,36 @@
 {
   "hubs": [
     {
+      "id": "chemung-county-ctran-tcat-statlerhall",
+      "endpoints": [
+        {
+          "agencyId": "chemung-county-ctran",
+          "stationId": "cornell-statler",
+          "stationName": "Cornell Statler Hall"
+        },
+        {
+          "agencyId": "tcat",
+          "stationId": "statler-hall",
+          "stationName": "Statler Hall"
+        }
+      ]
+    },
+    {
+      "id": "chemung-county-ctran-tcat-vetschool",
+      "endpoints": [
+        {
+          "agencyId": "chemung-county-ctran",
+          "stationId": "cornell-vet",
+          "stationName": "Cornell Vet Tower"
+        },
+        {
+          "agencyId": "tcat",
+          "stationName": "Vet School",
+          "feedStopIds": ["1555"]
+        }
+      ]
+    },
+    {
       "id": "mta-bus-mta-subway-rooseveltisland",
       "endpoints": [
         {
@@ -931,6 +961,11 @@
     "broome-county-transit"
   ],
   "isolated": [
+    {
+      "agencyId": "chemung-county-ctran",
+      "stationId": "cornell-vet",
+      "stationName": "Cornell Vet Tower"
+    },
     { "agencyId": "nyc-ferry", "stationName": "Astoria", "stationId": "astoria" },
     { "agencyId": "nyc-ferry", "stationName": "Atlantic Ave/Pier 6", "stationId": "atlantic-ave" },
     {
