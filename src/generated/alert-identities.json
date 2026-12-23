@@ -3075,6 +3075,21 @@
       },
       "tripBuckets": 1
     },
+    "route-130-connection": {
+      "sourceHash": "f47dd0d999e699140a5869236a9dfc3659d4b0e60c461488dcc758c10268fa72",
+      "generation": "c628fe5cc3680a8f75296795f6a453a94dcc68b554875ff7ad6e5151a284ca9a",
+      "scope": {
+        "hash": "a0056cdbbfa611fa98744ea86da1c2b0252459a42e9e18d80be47e096eba02c1",
+        "bytes": 1451
+      },
+      "trips": {
+        "0": {
+          "hash": "2c22f87a1f82f4f9459a88d83a4677e976079e8176d9fb6500301507fda0d93e",
+          "bytes": 1876
+        }
+      },
+      "tripBuckets": 1
+    },
     "rtc": {
       "sourceHash": "ba16eca3622e68a70b1b449418cd5542454f8099d8e5f8f303693d63dfb729e0",
       "generation": "64c854c64d840b07ccfba31ff62b1f77e88ec940b615208f12dbcf1f4077ea10",
