@@ -143,7 +143,7 @@ function compile() {
     brand: /(?<= )\p{Lu}\p{Ll}+\p{Lu}\p{L}*$/u,
     /** One heading over several days, each with its weekday, date and holiday. */
     dayList: new RegExp(
-      String.raw`(?<subject>(?:[\p{L}&'-]+ ){1,5})will be closed(?: and no services? will (?:operate|run))? on the following (?:days?|dates)(?: in observance of [\p{L}' ]{1,40})?: (?<days>(?:(?:- )?${WEEKDAY}, ${MONTH} \d{1,2}(?:, \d{4})?(?: ?[-\u2013\u2014] ?| )${FIXED_HOLIDAY}(?:[ ,;]+|$))+)(?<rest>[^\\r\\n]*)`,
+      String.raw`(?<subject>(?:[\p{L}&'-]+ ){1,5})will be closed(?: and no services? will (?:operate|run))? on the following (?:days?|dates)(?: in observance of [\p{L}' ]{1,40})?: (?<days>(?:(?:- )?${WEEKDAY}, ${MONTH} \d{1,2}(?:, \d{4})?(?: ?[-\u2013\u2014] ?| )${FIXED_HOLIDAY}(?:[ ,;]+|$))+)(?<rest>[^\r\n]*)`,
       "giu",
     ),
     listedDay: new RegExp(
