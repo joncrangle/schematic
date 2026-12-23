@@ -1433,6 +1433,126 @@
     ]
   },
   {
+    "id": "cdta-flixbus-us-gatewayplaza",
+    "endpoints": [
+      {
+        "agencyId": "cdta",
+        "stationName": "Gateway Plaza",
+        "stationId": "gateway-plaza"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Schenectady (Gateway Mobility Hub)",
+        "feedStopIds": [
+          "9fef9e4d-192f-458a-a441-c46fcb411f13",
+          "f4339091-343a-48b3-b4a0-3cac081f39c8"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cdta-flixbus-us-ualbanycollinscircle",
+    "endpoints": [
+      {
+        "agencyId": "cdta",
+        "stationName": "UAlbany Collins Circle",
+        "stationId": "collins-circle"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Albany (SUNY Albany)",
+        "feedStopIds": [
+          "9b6aaf23-3ecb-11ea-8017-02437075395e"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cdta-flixbus-us-vermont-translines-albany",
+    "endpoints": [
+      {
+        "agencyId": "cdta",
+        "stationName": "Albany Bus Terminal",
+        "stationId": "albany-bus-terminal",
+        "feedStopIds": [
+          "00030",
+          "00422",
+          "02013",
+          "02043",
+          "03248",
+          "03249",
+          "03407",
+          "03937",
+          "10022",
+          "10023",
+          "10502",
+          "10503",
+          "10740",
+          "10741",
+          "10813",
+          "11589",
+          "11964",
+          "12320"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Albany",
+        "stationId": "albany",
+        "feedStopIds": [
+          "8ded5e5b-ff83-4422-ad6d-71f3ba213b74",
+          "e610e851-1daf-4fc5-a236-0cb200f82fba"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Albany Greyhound Terminal",
+        "stationId": "albany-bus-terminal"
+      }
+    ],
+    "badgeOffsets": {
+      "cdta": {
+        "dx": 79,
+        "dy": -48,
+        "layout": "vertical"
+      },
+      "flixbus-us": {
+        "dx": 77,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "vermont-translines": {
+        "dx": 0,
+        "dy": -36,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "cdta-flixbus-us-vermont-translines-albanyinternationalairport",
+    "endpoints": [
+      {
+        "agencyId": "cdta",
+        "stationName": "Albany International Airport",
+        "feedStopIds": [
+          "00175"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Albany International Airport",
+        "feedStopIds": [
+          "cead898a-7afd-4029-baa9-7ce917963586"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Albany International Airport",
+        "stationId": "albany-airport"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-metro-north-unionavenue",
     "endpoints": [
       {
