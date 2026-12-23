@@ -1,0 +1,712 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 1100,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Route 1",
+      "color": "#388E3C",
+      "points": [
+        {
+          "x": 200,
+          "y": 380
+        },
+        {
+          "x": 200,
+          "y": 530
+        },
+        {
+          "x": 420,
+          "y": 530
+        },
+        {
+          "x": 420,
+          "y": 540
+        },
+        {
+          "x": 580,
+          "y": 380
+        },
+        {
+          "x": 760,
+          "y": 380
+        },
+        {
+          "x": 880,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2",
+      "color": "#0288D1",
+      "points": [
+        {
+          "x": 700,
+          "y": 200
+        },
+        {
+          "x": 200,
+          "y": 200
+        },
+        {
+          "x": 188,
+          "y": 212
+        },
+        {
+          "x": 188,
+          "y": 540
+        },
+        {
+          "x": 420,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Route 3",
+      "color": "#ED220C",
+      "points": [
+        {
+          "x": 200,
+          "y": 550
+        },
+        {
+          "x": 420,
+          "y": 550
+        },
+        {
+          "x": 470,
+          "y": 600
+        },
+        {
+          "x": 760,
+          "y": 600
+        },
+        {
+          "x": 892,
+          "y": 468
+        },
+        {
+          "x": 892,
+          "y": 260
+        },
+        {
+          "x": 880,
+          "y": 260
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Route 5",
+      "color": "#FFA500",
+      "points": [
+        {
+          "x": 420,
+          "y": 528
+        },
+        {
+          "x": 568,
+          "y": 380
+        },
+        {
+          "x": 580,
+          "y": 368
+        },
+        {
+          "x": 760,
+          "y": 368
+        },
+        {
+          "x": 700,
+          "y": 308
+        },
+        {
+          "x": 700,
+          "y": 188
+        },
+        {
+          "x": 1100,
+          "y": 188
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Route 6",
+      "color": "#E4DC2E",
+      "points": [
+        {
+          "x": 420,
+          "y": 540
+        },
+        {
+          "x": 492,
+          "y": 612
+        },
+        {
+          "x": 760,
+          "y": 612
+        },
+        {
+          "x": 760,
+          "y": 900
+        },
+        {
+          "x": 700,
+          "y": 960
+        },
+        {
+          "x": 300,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Route 12",
+      "color": "#008080",
+      "points": [
+        {
+          "x": 212,
+          "y": 380
+        },
+        {
+          "x": 212,
+          "y": 520
+        },
+        {
+          "x": 420,
+          "y": 520
+        },
+        {
+          "x": 556,
+          "y": 392
+        },
+        {
+          "x": 580,
+          "y": 392
+        },
+        {
+          "x": 628,
+          "y": 440
+        },
+        {
+          "x": 820,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "Route 13",
+      "color": "#C7A07A",
+      "points": [
+        {
+          "x": 200,
+          "y": 560
+        },
+        {
+          "x": 420,
+          "y": 560
+        },
+        {
+          "x": 420,
+          "y": 540
+        },
+        {
+          "x": 480,
+          "y": 480
+        },
+        {
+          "x": 820,
+          "y": 480
+        },
+        {
+          "x": 868,
+          "y": 432
+        },
+        {
+          "x": 868,
+          "y": 272
+        },
+        {
+          "x": 880,
+          "y": 260
+        },
+        {
+          "x": 1040,
+          "y": 100
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "indiana-mall",
+      "name": "Indiana Mall",
+      "x": 420,
+      "y": 540,
+      "lines": ["1", "2", "3", "5", "6", "12", "13"],
+      "label": {
+        "x": 420,
+        "y": 640,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "southtown",
+      "name": "Southtown Plaza",
+      "x": 200,
+      "y": 540,
+      "lines": ["1", "2", "3", "12", "13"],
+      "label": {
+        "x": 160,
+        "y": 556,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "town-fair",
+      "name": "Town Fair Plaza",
+      "x": 200,
+      "y": 380,
+      "lines": ["1", "2", "12"],
+      "label": {
+        "x": 160,
+        "y": 386,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "big-lots",
+      "name": "Big Lots",
+      "x": 200,
+      "y": 200,
+      "lines": ["2"],
+      "label": {
+        "x": 160,
+        "y": 206,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "regency-mall",
+      "name": "Regency Mall",
+      "x": 580,
+      "y": 380,
+      "lines": ["1", "5", "12"],
+      "label": {
+        "x": 540,
+        "y": 350,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "iup",
+      "name": "IUP Oakland Ave",
+      "x": 760,
+      "y": 380,
+      "lines": ["1", "5"],
+      "label": {
+        "x": 765,
+        "y": 310,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "water-st",
+      "name": "Water St",
+      "x": 700,
+      "y": 200,
+      "lines": ["2", "5"],
+      "label": {
+        "x": 700,
+        "y": 150,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "downtown",
+      "name": "Philadelphia St",
+      "x": 880,
+      "y": 260,
+      "lines": ["1", "3", "13"],
+      "label": {
+        "x": 930,
+        "y": 266,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "clairvaux",
+      "name": "Clairvaux Commons",
+      "x": 1100,
+      "y": 188,
+      "lines": ["5"],
+      "label": {
+        "x": 1130,
+        "y": 194,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ictc",
+      "name": "ICTC / WCCC",
+      "x": 1040,
+      "y": 100,
+      "lines": ["13"],
+      "label": {
+        "x": 1070,
+        "y": 106,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wallwork",
+      "name": "IUP Wallwork Hall",
+      "x": 820,
+      "y": 440,
+      "lines": ["12"],
+      "label": {
+        "x": 790,
+        "y": 420,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hospital",
+      "name": "Indiana Hospital",
+      "x": 760,
+      "y": 600,
+      "lines": ["3", "6"],
+      "label": {
+        "x": 800,
+        "y": 626,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "homer-city",
+      "name": "Homer City",
+      "x": 760,
+      "y": 780,
+      "lines": ["6"],
+      "label": {
+        "x": 795,
+        "y": 786,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "blairsville",
+      "name": "Walmart (Blairsville)",
+      "x": 580,
+      "y": 960,
+      "lines": ["6"],
+      "label": {
+        "x": 580,
+        "y": 1005,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "blairsville-market",
+      "name": "W. Market St",
+      "x": 300,
+      "y": 960,
+      "lines": ["6"],
+      "label": {
+        "x": 300,
+        "y": 1005,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["town-fair", "southtown", "indiana-mall", "regency-mall", "iup", "downtown"],
+    "2": ["water-st", "big-lots", "town-fair", "southtown", "indiana-mall"],
+    "3": ["southtown", "indiana-mall", "hospital", "downtown"],
+    "5": ["indiana-mall", "regency-mall", "iup", "water-st", "clairvaux"],
+    "6": ["indiana-mall", "hospital", "homer-city", "blairsville", "blairsville-market"],
+    "12": ["town-fair", "southtown", "indiana-mall", "regency-mall", "wallwork"],
+    "13": ["southtown", "indiana-mall", "downtown", "ictc"]
+  },
+  "stationAliases": {
+    "id:80": "indiana-mall",
+    "id:96": "indiana-mall",
+    "id:37": "southtown",
+    "id:38": "southtown",
+    "id:82": "town-fair",
+    "id:83": "town-fair",
+    "id:426": "big-lots",
+    "id:47": "regency-mall",
+    "id:48": "regency-mall",
+    "id:49": "regency-mall",
+    "id:73": "regency-mall",
+    "id:74": "regency-mall",
+    "id:75": "regency-mall",
+    "id:53": "iup",
+    "id:54": "iup",
+    "id:66": "iup",
+    "id:67": "iup",
+    "id:68": "iup",
+    "id:111": "water-st",
+    "id:112": "water-st",
+    "id:113": "water-st",
+    "id:64": "downtown",
+    "id:168": "downtown",
+    "id:173": "downtown",
+    "id:174": "downtown",
+    "id:7": "clairvaux",
+    "id:382": "ictc",
+    "id:23": "wallwork",
+    "id:141": "hospital",
+    "id:143": "hospital",
+    "id:144": "hospital",
+    "id:257": "homer-city",
+    "id:160": "blairsville",
+    "id:208": "blairsville-market"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 320,
+      "y": 500,
+      "color": "#388E3C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 420,
+      "y": 160,
+      "color": "#0288D1",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 640,
+      "y": 562,
+      "color": "#ED220C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 920,
+      "y": 148,
+      "color": "#FFA500",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 800,
+      "y": 860,
+      "color": "#E4DC2E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 680,
+      "y": 408,
+      "color": "#008080",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "13",
+      "num": "13",
+      "x": 610,
+      "y": 515,
+      "color": "#C7A07A",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1300,
+      "minY": 40,
+      "maxY": 1060
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -79.27,
+    "refLonEast": -79.12,
+    "refXWest": 150,
+    "refXEast": 1200,
+    "refLatNorth": 40.65,
+    "refLatSouth": 40.43,
+    "refYNorth": 100,
+    "refYSouth": 980
+  },
+  "stationIndex": [
+    {
+      "id": "426",
+      "schematicId": "big-lots",
+      "name": "Big Lots",
+      "lat": 40.620975,
+      "lon": -79.191027,
+      "lines": ["2"],
+      "platformIds": ["426"],
+      "departureRouteIds": ["2", "701", "702"]
+    },
+    {
+      "id": "7",
+      "schematicId": "clairvaux",
+      "name": "Clairvaux Commons",
+      "lat": 40.628395,
+      "lon": -79.138562,
+      "lines": ["5"],
+      "platformIds": ["7"],
+      "departureRouteIds": ["14", "5"]
+    },
+    {
+      "id": "257",
+      "schematicId": "homer-city",
+      "name": "Homer City",
+      "lat": 40.541248,
+      "lon": -79.160695,
+      "lines": ["6"],
+      "platformIds": ["257"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "382",
+      "schematicId": "ictc",
+      "name": "ICTC / WCCC",
+      "lat": 40.64642,
+      "lon": -79.123164,
+      "lines": ["13"],
+      "platformIds": ["382"],
+      "departureRouteIds": ["13"]
+    },
+    {
+      "id": "hospital",
+      "schematicId": "hospital",
+      "name": "Indiana Hospital",
+      "lat": 40.608354,
+      "lon": -79.152117,
+      "lines": ["3", "6"],
+      "platformIds": ["141", "143", "144"],
+      "departureRouteIds": ["14", "20", "3", "6"]
+    },
+    {
+      "id": "indiana-mall",
+      "schematicId": "indiana-mall",
+      "name": "Indiana Mall",
+      "lat": 40.608309,
+      "lon": -79.18315,
+      "lines": ["1", "12", "13", "2", "3", "5", "6"],
+      "platformIds": ["80", "96"],
+      "departureRouteIds": ["1", "12", "13", "14", "2", "3", "5", "6", "701", "702"]
+    },
+    {
+      "id": "iup",
+      "schematicId": "iup",
+      "name": "IUP Oakland Ave",
+      "lat": 40.618697,
+      "lon": -79.160034,
+      "lines": ["1", "5"],
+      "platformIds": ["53", "54", "66", "67", "68"],
+      "departureRouteIds": ["1", "14", "5", "701", "702"]
+    },
+    {
+      "id": "23",
+      "schematicId": "wallwork",
+      "name": "IUP Wallwork Hall",
+      "lat": 40.616667,
+      "lon": -79.157027,
+      "lines": ["12"],
+      "platformIds": ["23"],
+      "departureRouteIds": ["12", "20"]
+    },
+    {
+      "id": "downtown",
+      "schematicId": "downtown",
+      "name": "Philadelphia St",
+      "lat": 40.622937,
+      "lon": -79.149558,
+      "lines": ["1", "13", "3"],
+      "platformIds": ["168", "173", "174", "64"],
+      "departureRouteIds": ["1", "13", "14", "3", "701", "702", "8"]
+    },
+    {
+      "id": "regency-mall",
+      "schematicId": "regency-mall",
+      "name": "Regency Mall",
+      "lat": 40.615177,
+      "lon": -79.173835,
+      "lines": ["1", "12", "5"],
+      "platformIds": ["47", "48", "49", "73", "74", "75"],
+      "departureRouteIds": ["1", "12", "14", "5", "701", "702"]
+    },
+    {
+      "id": "southtown",
+      "schematicId": "southtown",
+      "name": "Southtown Plaza",
+      "lat": 40.602657,
+      "lon": -79.195356,
+      "lines": ["1", "12", "13", "2", "3"],
+      "platformIds": ["37", "38"],
+      "departureRouteIds": ["1", "12", "13", "14", "2", "3", "701", "702"]
+    },
+    {
+      "id": "town-fair",
+      "schematicId": "town-fair",
+      "name": "Town Fair Plaza",
+      "lat": 40.612802,
+      "lon": -79.188193,
+      "lines": ["1", "12", "2"],
+      "platformIds": ["82", "83"],
+      "departureRouteIds": ["1", "12", "14", "2", "701", "702"]
+    },
+    {
+      "id": "208",
+      "schematicId": "blairsville-market",
+      "name": "W. Market St",
+      "lat": 40.430768,
+      "lon": -79.266221,
+      "lines": ["6"],
+      "platformIds": ["208"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "160",
+      "schematicId": "blairsville",
+      "name": "Walmart (Blairsville)",
+      "lat": 40.442905,
+      "lon": -79.22673,
+      "lines": ["6"],
+      "platformIds": ["160"],
+      "departureRouteIds": ["6", "9"]
+    },
+    {
+      "id": "water-st",
+      "schematicId": "water-st",
+      "name": "Water St",
+      "lat": 40.623955,
+      "lon": -79.15596,
+      "lines": ["2", "5"],
+      "platformIds": ["111", "112", "113"],
+      "departureRouteIds": ["2", "5"]
+    }
+  ]
+}
