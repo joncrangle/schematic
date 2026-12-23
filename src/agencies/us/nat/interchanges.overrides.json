@@ -28,6 +28,22 @@
   ],
   "hubs": [
     {
+      "id": "amtrak-flixbus-us-charlottesville",
+      "endpoints": [
+        { "agencyId": "amtrak", "stationName": "Charlottesville", "feedStopIds": ["CVS"] },
+        {
+          "agencyId": "charlottesville-area-transit",
+          "stationId": "union-station",
+          "stationName": "Union Station (W Main St)"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Charlottesville Union Station",
+          "feedStopIds": ["632b4187-cff2-4837-b6ba-2d0376386419"]
+        }
+      ]
+    },
+    {
       "id": "amtrak-flixbus-us-whatcom-transit-bellingham",
       "endpoints": [
         { "agencyId": "amtrak", "stationId": "bellingham", "stationName": "Bellingham" },
