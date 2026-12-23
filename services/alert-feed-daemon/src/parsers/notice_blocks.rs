@@ -150,6 +150,29 @@ fn plain(element: ElementRef<'_>) -> String {
     collapse_line(&strip_html(&element.html()))
 }
 
+fn is_media(element: ElementRef<'_>) -> bool {
+    matches!(
+        element.value().name(),
+        "img" | "iframe" | "video" | "object" | "embed" | "picture" | "svg"
+    )
+}
+
+/// An editor's leftover link names nothing; a picture or a spoken name may be a route we can't read.
+fn is_blank(element: ElementRef<'_>) -> bool {
+    let states = |element: ElementRef<'_>, name: &str| {
+        element
+            .value()
+            .attr(name)
+            .is_some_and(|value| !value.trim().is_empty())
+    };
+    plain(element).is_empty()
+        && find(element, |inner| {
+            is_media(inner) || states(inner, "aria-label")
+        })
+        .is_empty()
+        && !states(element, "title")
+}
+
 fn drop_inert(document: &mut Html) {
     let ids: Vec<_> = document
         .tree
@@ -413,13 +436,7 @@ pub fn decode(
         }
         let text = strip_html(&block.html());
         let lines: Vec<&str> = text.split('\n').filter(|line| !line.is_empty()).collect();
-        let has_media = !find(block, |element| {
-            matches!(
-                element.value().name(),
-                "img" | "iframe" | "video" | "object" | "embed" | "picture" | "svg"
-            )
-        })
-        .is_empty();
+        let has_media = !find(block, is_media).is_empty();
         if (lines.is_empty() && !has_media) || says_empty(block) {
             continue;
         }
@@ -560,7 +577,11 @@ pub fn decode(
             id = format!("{base}-{copy}");
             copy += 1;
         }
-        let labels: Vec<String> = labels.into_iter().map(plain).collect();
+        let labels: Vec<String> = labels
+            .into_iter()
+            .filter(|label| !is_blank(*label))
+            .map(plain)
+            .collect();
         let mut alert = json!({
             "id": id,
             "title": title,
