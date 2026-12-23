@@ -1,0 +1,156 @@
+{
+  "id": "ripta",
+  "name": "Rhode Island Public Transit Authority",
+  "shortName": "RIPTA",
+  "serviceArea": "Rhode Island",
+  "brandColor": "#0085CA",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ri"
+  },
+  "bounds": [
+    {
+      "minLat": 41.37,
+      "maxLat": 41.55,
+      "minLon": -71.835,
+      "maxLon": -71.255
+    },
+    {
+      "minLat": 41.55,
+      "maxLat": 41.72,
+      "minLon": -71.6,
+      "maxLon": -71.15
+    },
+    {
+      "minLat": 41.72,
+      "maxLat": 41.87,
+      "minLon": -71.725,
+      "maxLon": -71.185
+    },
+    {
+      "minLat": 41.87,
+      "maxLat": 42.022,
+      "minLon": -71.705,
+      "maxLon": -71.335
+    }
+  ],
+  "focus": {
+    "lat": 41.824986,
+    "lon": -71.411334
+  },
+  "cityPresets": [
+    {
+      "name": "Kennedy Plaza",
+      "lat": 41.824986,
+      "lon": -71.411334
+    },
+    {
+      "name": "Pawtucket",
+      "lat": 41.878531,
+      "lon": -71.391756
+    },
+    {
+      "name": "TF Green Airport",
+      "lat": 41.725802,
+      "lon": -71.436997
+    },
+    {
+      "name": "URI Kingston",
+      "lat": 41.484315,
+      "lon": -71.529311
+    },
+    {
+      "name": "Newport",
+      "lat": 41.491606,
+      "lon": -71.317616
+    },
+    {
+      "name": "Woonsocket",
+      "lat": 42.003018,
+      "lon": -71.513615
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "11",
+    "1",
+    "20",
+    "27",
+    "28",
+    "31",
+    "50",
+    "56",
+    "72",
+    "92",
+    "60",
+    "66",
+    "54"
+  ],
+  "routeShortNames": {
+    "10": "10x",
+    "11": "R",
+    "12": "12x",
+    "24": "24L",
+    "59": "59x",
+    "61": "61x",
+    "65": "65x",
+    "7": "QX",
+    "89": "WM",
+    "9": "9x",
+    "95": "95x"
+  },
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Rhode Island Public Transit Authority (RIPTA)",
+    "url": "https://www.ripta.com/",
+    "license": "Static GTFS and GTFS-Realtime published by RIPTA without a key. No explicit licence or reuse refusal was found. Attributed on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "RIPTA GTFS",
+        "url": "https://ripta.com/RIPTA-GTFS.zip",
+        "cacheFileName": "ripta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0085CA",
+    "defaultTextColor": "#000000"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "http://realtime.ripta.com:81/api/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 15
+      },
+      {
+        "kind": "trip_updates",
+        "url": "http://realtime.ripta.com:81/api/tripupdates",
+        "format": "protobuf",
+        "predictionTimeSource": "static-with-delay",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 15
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "http://realtime.ripta.com:81/api/servicealerts",
+      "format": "protobuf",
+      "language": "en",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ]
+}
