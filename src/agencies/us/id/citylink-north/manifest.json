@@ -84,6 +84,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "There will be no bus service on Friday, December 25th.",
+        "url": "https://www.kcgov.us/486/Transit-Services"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "There will be no bus service on Friday, January 1st.",
+        "url": "https://www.kcgov.us/486/Transit-Services"
+      }
+    ],
     "lineIds": ["A", "B", "C"],
     "routeLineMap": {
       "5676": "A",

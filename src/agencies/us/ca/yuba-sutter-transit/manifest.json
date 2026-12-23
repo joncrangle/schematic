@@ -100,7 +100,10 @@
       "url": "https://www.yubasuttertransit.com/press-release-yuba-sutter-transit-holiday-schedule",
       "noticeBlocks": {
         "block": ".full-poc",
-        "body": ".body"
+        "body": ".body",
+        "emptyTexts": [
+          "Press Release: Yuba-Sutter Transit Holiday Schedule CONTACT INFORMATION Yuba-Sutter Transit Authority 2100 B Street, Marysville, CA 95901 Contact: Jessica Solis or Matthew Mauk Phone: (530) 634-6880 YUBA-SUTTER TRANSIT HOLIDAY SCHEDULE December 16, 2026, Marysville, CA -In observance of the 2026/2027 Christmas and New Year’s holidays, Yuba-Sutter Transit announces the following service schedule and Administrative Office closures: Thursday, December 24th (Christmas Eve) – All transit services will operate as scheduled, but the Administrative Office will be closed. Friday, December 25th (Christmas Day) – No transit service and the Administrative Office will be closed. Friday, January 1st (New Year’s Day) – No transit service and the Administrative Office will be closed. For additional information, please visit yubasuttertransit.com. ### About Yuba-Sutter Transit Yuba-Sutter Transit provides reliable and affordable public transportation services that increase mobility and improve the quality of life for Yuba and Sutter County residents and visitors. Established in 1975, Yuba-Sutter Transit is committed to offering safe, comfortable, and reliable transportation options."
+        ]
       },
       "coverage": "partial",
       "partialOnFailure": true,
@@ -137,6 +140,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Friday, December 25th (Christmas Day) – No transit service and the Administrative Office will be closed.",
+        "url": "https://www.yubasuttertransit.com/press-release-yuba-sutter-transit-holiday-schedule"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Friday, January 1st (New Year’s Day) – No transit service and the Administrative Office will be closed.",
+        "url": "https://www.yubasuttertransit.com/press-release-yuba-sutter-transit-holiday-schedule"
+      }
+    ],
     "datedSentencesTimezone": "America/Los_Angeles",
     "rules": [
       {

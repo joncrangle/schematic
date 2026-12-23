@@ -118,6 +118,7 @@
       "noticeBlocks": {
         "block": ".field-item > p",
         "emptyTexts": [
+          "Closed December 25, 2026.",
           "Happy Holidays!!!",
           "For information contact the dispatch office at 503.668.3466.",
           "Sandy's transit department offers several transportation options. These services are designed to accommodate varying levels of accessibility in an integrated transit system. Every effort is made to make the Gresham, Clackamas and Estacada commuter routes (also called fixed route service) accessible and user friendly. We have low-floor vehicles and offer transit training excursions that combine adventure with learning to use the region's transit system. Sandy employs professional dispatch and driving staff who undergo sensitivity training. Sandy Transit works with other city departments such as Planning and Public Works to include curb cuts and braille strips at all intersections along our fixed route.",
@@ -135,6 +136,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Closed December 25, 2026.",
+        "url": "https://www.ci.sandy.or.us/transit"
+      }
+    ],
     "datedSentencesTimezone": "America/Los_Angeles",
     "lineIds": ["EXP", "CTC", "EVS", "VS", "SS", "MHX"],
     "routeLineMap": {
