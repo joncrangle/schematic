@@ -4544,6 +4544,17 @@
       },
       "tripBuckets": 1
     },
+    "watertown-citibus": {
+      "sourceHash": "f017d108291d48a55568725b89a9d2705c13558b9923b9c228d32907cc4b00d2",
+      "generation": "647dfb3fce22e4326f572ddfb1c2b1bbf2478515236312ad0c04730dde4529f9",
+      "trips": {
+        "0": {
+          "hash": "cdc87bc6ba67bf518a023ea2e7d284c20a18500f6e3b527d6cdcde31b8d0847e",
+          "bytes": 919
+        }
+      },
+      "tripBuckets": 1
+    },
     "waukesha-metro": {
       "sourceHash": "989d40a07026f31c76bca7ae044c625a7ef3e6d52bf282c43b97dc56347b05f6",
       "generation": "da1e494265453e5507363ecf301330b6de1533007b38387e13b7ecee6d9e26be",

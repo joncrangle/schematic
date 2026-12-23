@@ -1,0 +1,200 @@
+{
+  "id": "watertown-citibus",
+  "name": "Watertown CitiBus",
+  "shortName": "CitiBus",
+  "serviceArea": "Watertown, New York",
+  "brandColor": "#1F77B4",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ny"
+  },
+  "bounds": [
+    {
+      "minLat": 43.945,
+      "maxLat": 44.0,
+      "minLon": -75.97,
+      "maxLon": -75.87
+    }
+  ],
+  "focus": {
+    "lat": 43.9749,
+    "lon": -75.9117
+  },
+  "cityPresets": [
+    {
+      "name": "CitiBus Transfer Station",
+      "lat": 43.974933,
+      "lon": -75.911692
+    }
+  ],
+  "popularSurfaceRoutes": ["5090", "5091", "5092", "5093", "5094"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Watertown CitiBus via Passio Technologies",
+    "url": "https://www.watertown-ny.gov/departments/citibus",
+    "license": "Schedule and real-time data from CitiBus's public Passio GO feeds, read without a key. No explicit open-data licence or reuse refusal was found. Attributed on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "CitiBus GTFS (Passio)",
+        "url": "https://passio3.com/watertown/passioTransit/gtfs/google_transit.zip",
+        "cacheFileName": "watertown-citibus-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F77B4",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/watertown/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/watertown/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/watertown/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.watertown-ny.gov/departments/citibus/CitiBusFAQs",
+      "format": "html",
+      "language": "en",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "pollIntervalSeconds": 3600,
+      "noticeBlocks": {
+        "block": "[aria-labelledby^=\"evo-faq-q-98094\"]"
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["A-1", "A-2", "B-1", "C-1", "C-2"],
+    "routeLineMap": {
+      "5090": "A-1",
+      "5091": "A-2",
+      "5092": "B-1",
+      "5093": "C-1",
+      "5094": "C-2"
+    },
+    "rules": [
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": ["\\bdoes not operate on\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\bno (bus |fixed[- ]route |transit )?service\\b",
+            "\\b(route|routes|service|trip|trips)s?( [a-z0-9]{1,4})? (is |are |will be )?(cancell?ed)\\b",
+            "\\b(will not|won['’]t|(is|are) not) (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["cancelled", "canceled", "cancellation", "delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": ["\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing))\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  },
+  "routeShortNames": {
+    "5090": "A-1",
+    "5091": "A-2",
+    "5092": "B-1",
+    "5093": "C-1",
+    "5094": "C-2"
+  }
+}
