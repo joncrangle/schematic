@@ -2,6 +2,7 @@ import { Effect } from "effect";
 import { expect, it, vi } from "vitest";
 import { createGenericGtfsRealtimeSource } from "~/infrastructure/realtime/genericGtfsRealtimeSource";
 import type { RealtimeFeedConfig } from "~/agencies/types";
+import { decodeMappedStationDepartures } from "~/infrastructure/realtime/mappedStationDepartures";
 
 const now = Date.parse("2026-10-28T21:00:00Z");
 const feed: RealtimeFeedConfig = {
@@ -54,6 +55,19 @@ const topology = {
     },
   ],
 };
+it("keeps a call whose marker names no tracked vehicle, but not as live", () => {
+  const { realtimePresenceField: _, ...mapping } = feed.responseMapping!;
+  const calls = [call, { ...call, trip: 124, bus: { key: "block_2-206_schedBasedVehicle" } }];
+  const arrivals = decodeMappedStationDepartures(
+    { board: { routes: [{ route: { key: "A1" }, calls }] } },
+    "s1",
+    { ...mapping, realtimeMarkerField: "bus.key", untrackedPattern: "(_schedBasedVehicle)$" },
+    undefined,
+    now,
+  );
+  expect(arrivals.map((arrival) => arrival.isRealtime)).toEqual([true, false]);
+});
+
 function makeSource(calls: unknown[] = [call]) {
   const fetcher = vi.fn(async (_url: RequestInfo | URL) =>
     Response.json({ board: { routes: [{ route: { key: "A1" }, calls }] } }),

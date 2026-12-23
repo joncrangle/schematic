@@ -258,6 +258,10 @@ export function decodeMappedStationDepartures(
       const scheduledTime = scheduled ?? predictedTime;
       const departureHeadsign =
         trimmedString(mappedField(departure, mapping.headsignField)) ?? headsign;
+      const marker = trimmedString(mappedField(departure, mapping.realtimeMarkerField));
+      const isTracked =
+        marker !== undefined &&
+        !(mapping.untrackedPattern && new RegExp(mapping.untrackedPattern, "u").test(marker));
       arrivals.push({
         tripId:
           trimmedString(mappedField(departure, mapping.tripIdField)) ??
@@ -278,7 +282,7 @@ export function decodeMappedStationDepartures(
         isRealtime:
           !isUnpredicted &&
           (mapping.realtimeMarkerField
-            ? trimmedString(mappedField(departure, mapping.realtimeMarkerField)) !== undefined
+            ? isTracked
             : mapping.timeFormat === "countdown-seconds" ||
               mapping.realtimePresenceField !== undefined ||
               mappedFlag(mappedField(departure, mapping.realtimeField))),
