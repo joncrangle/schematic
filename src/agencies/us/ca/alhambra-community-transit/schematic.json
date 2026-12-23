@@ -1,0 +1,455 @@
+{
+  "viewBoxWidth": 1280,
+  "viewBoxHeight": 880,
+  "lines": [
+    {
+      "id": "Green",
+      "name": "ACT Green",
+      "color": "#31A354",
+      "points": [
+        {
+          "x": 1080,
+          "y": 480
+        },
+        {
+          "x": 1080,
+          "y": 220
+        },
+        {
+          "x": 1040,
+          "y": 180
+        },
+        {
+          "x": 400,
+          "y": 180
+        },
+        {
+          "x": 400,
+          "y": 480
+        },
+        {
+          "x": 1080,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "Blue",
+      "name": "ACT Blue",
+      "color": "#1F77B4",
+      "points": [
+        {
+          "x": 840,
+          "y": 180
+        },
+        {
+          "x": 840,
+          "y": 600
+        },
+        {
+          "x": 800,
+          "y": 640
+        },
+        {
+          "x": 120,
+          "y": 640
+        },
+        {
+          "x": 800,
+          "y": 640
+        },
+        {
+          "x": 840,
+          "y": 600
+        },
+        {
+          "x": 840,
+          "y": 180
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "main-chapel",
+      "name": "Main St & Chapel Ave",
+      "x": 840,
+      "y": 180,
+      "lines": ["Green", "Blue"],
+      "label": {
+        "x": 840,
+        "y": 145,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "main-atlantic",
+      "name": "Main St & Atlantic Blvd",
+      "x": 620,
+      "y": 180,
+      "lines": ["Green"],
+      "label": {
+        "x": 620,
+        "y": 145,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "main-poplar",
+      "name": "Main St & Poplar Blvd",
+      "x": 400,
+      "y": 180,
+      "lines": ["Green"],
+      "label": {
+        "x": 375,
+        "y": 160,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fremont-mission",
+      "name": "Fremont Ave & Mission Rd",
+      "x": 400,
+      "y": 330,
+      "lines": ["Green"],
+      "label": {
+        "x": 375,
+        "y": 330,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "valley-fremont",
+      "name": "Valley Blvd & Fremont Ave",
+      "x": 400,
+      "y": 480,
+      "lines": ["Green"],
+      "label": {
+        "x": 375,
+        "y": 480,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "valley-atlantic",
+      "name": "Valley Blvd & Atlantic Blvd",
+      "x": 620,
+      "y": 480,
+      "lines": ["Green"],
+      "label": {
+        "x": 620,
+        "y": 515,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "valley-garfield",
+      "name": "Valley Blvd & Garfield Ave",
+      "x": 840,
+      "y": 480,
+      "lines": ["Green", "Blue"],
+      "label": {
+        "x": 865,
+        "y": 520,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vega-valley",
+      "name": "Vega St & Valley Blvd",
+      "x": 1080,
+      "y": 480,
+      "lines": ["Green"],
+      "label": {
+        "x": 1080,
+        "y": 515,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "granada-mission",
+      "name": "Granada Ave & Mission Rd",
+      "x": 1080,
+      "y": 300,
+      "lines": ["Green"],
+      "label": {
+        "x": 1055,
+        "y": 300,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hellman-atlantic",
+      "name": "Hellman Ave & Atlantic Blvd",
+      "x": 620,
+      "y": 640,
+      "lines": ["Blue"],
+      "label": {
+        "x": 620,
+        "y": 605,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hellman-fremont",
+      "name": "Hellman Ave & Fremont Ave",
+      "x": 420,
+      "y": 640,
+      "lines": ["Blue"],
+      "label": {
+        "x": 420,
+        "y": 605,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "student-union",
+      "name": "Cal State LA Student Union",
+      "x": 300,
+      "y": 640,
+      "lines": ["Blue"],
+      "label": {
+        "x": 310,
+        "y": 675,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "csula-station",
+      "name": "Cal State LA Metrolink",
+      "x": 120,
+      "y": 640,
+      "lines": ["Blue"],
+      "label": {
+        "x": 120,
+        "y": 710,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "Green": [
+      "vega-valley",
+      "granada-mission",
+      "main-chapel",
+      "main-atlantic",
+      "main-poplar",
+      "fremont-mission",
+      "valley-fremont",
+      "valley-atlantic",
+      "valley-garfield"
+    ],
+    "Blue": [
+      "main-chapel",
+      "valley-garfield",
+      "hellman-atlantic",
+      "hellman-fremont",
+      "student-union",
+      "csula-station"
+    ]
+  },
+  "stationAliases": {
+    "id:209787": "main-chapel",
+    "id:208742": "main-chapel",
+    "id:208749": "main-chapel",
+    "id:208697": "main-chapel",
+    "id:211392": "main-chapel",
+    "id:208698": "main-chapel",
+    "id:208741": "main-chapel",
+    "id:208701": "main-atlantic",
+    "id:211410": "main-atlantic",
+    "id:208721": "main-poplar",
+    "id:208704": "main-poplar",
+    "id:208708": "fremont-mission",
+    "id:209801": "fremont-mission",
+    "id:208709": "valley-fremont",
+    "id:209800": "valley-fremont",
+    "id:211400": "valley-atlantic",
+    "id:208714": "valley-atlantic",
+    "id:208717": "valley-garfield",
+    "id:211397": "valley-garfield",
+    "id:208757": "valley-garfield",
+    "id:208734": "valley-garfield",
+    "id:208692": "vega-valley",
+    "id:211388": "vega-valley",
+    "id:220515": "granada-mission",
+    "id:220519": "granada-mission",
+    "id:208762": "hellman-atlantic",
+    "id:208730": "hellman-atlantic",
+    "id:208726": "hellman-fremont",
+    "id:209803": "student-union",
+    "id:208722": "csula-station"
+  },
+  "badges": [
+    {
+      "line": "Green",
+      "num": "Green",
+      "x": 960,
+      "y": 148,
+      "color": "#31A354",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Blue",
+      "num": "Blue",
+      "x": 520,
+      "y": 673,
+      "color": "#1F77B4",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1180,
+      "minY": 110,
+      "maxY": 740
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -118.1685,
+    "refLonEast": -118.1113,
+    "refXWest": 220,
+    "refXEast": 1080,
+    "refLatNorth": 34.0966,
+    "refLatSouth": 34.0632,
+    "refYNorth": 180,
+    "refYSouth": 720
+  },
+  "stationIndex": [
+    {
+      "id": "208722",
+      "schematicId": "csula-station",
+      "name": "Cal State LA Metrolink",
+      "lat": 34.063205,
+      "lon": -118.168514,
+      "lines": ["Blue"],
+      "platformIds": ["208722"],
+      "departureRouteIds": ["8576"]
+    },
+    {
+      "id": "209803",
+      "schematicId": "student-union",
+      "name": "Cal State LA Student Union",
+      "lat": 34.06794,
+      "lon": -118.169639,
+      "lines": ["Blue"],
+      "platformIds": ["209803"],
+      "departureRouteIds": ["8576"]
+    },
+    {
+      "id": "fremont-mission",
+      "schematicId": "fremont-mission",
+      "name": "Fremont Ave & Mission Rd",
+      "lat": 34.079648,
+      "lon": -118.152054,
+      "lines": ["Green"],
+      "platformIds": ["208708", "209801"],
+      "departureRouteIds": ["8575", "8579"]
+    },
+    {
+      "id": "granada-mission",
+      "schematicId": "granada-mission",
+      "name": "Granada Ave & Mission Rd",
+      "lat": 34.09394427,
+      "lon": -118.1138606,
+      "lines": ["Green"],
+      "platformIds": ["220515", "220519"],
+      "departureRouteIds": ["8575", "8579"]
+    },
+    {
+      "id": "hellman-atlantic",
+      "schematicId": "hellman-atlantic",
+      "name": "Hellman Ave & Atlantic Blvd",
+      "lat": 34.069703,
+      "lon": -118.133948,
+      "lines": ["Blue"],
+      "platformIds": ["208730", "208762"],
+      "departureRouteIds": ["8576"]
+    },
+    {
+      "id": "208726",
+      "schematicId": "hellman-fremont",
+      "name": "Hellman Ave & Fremont Ave",
+      "lat": 34.069541,
+      "lon": -118.152315,
+      "lines": ["Blue"],
+      "platformIds": ["208726"],
+      "departureRouteIds": ["8576"]
+    },
+    {
+      "id": "main-atlantic",
+      "schematicId": "main-atlantic",
+      "name": "Main St & Atlantic Blvd",
+      "lat": 34.091804,
+      "lon": -118.134314,
+      "lines": ["Green"],
+      "platformIds": ["208701", "211410"],
+      "departureRouteIds": ["8575", "8579"]
+    },
+    {
+      "id": "main-chapel",
+      "schematicId": "main-chapel",
+      "name": "Main St & Chapel Ave",
+      "lat": 34.096584,
+      "lon": -118.124045,
+      "lines": ["Blue", "Green"],
+      "platformIds": ["208697", "208698", "208741", "208742", "208749", "209787", "211392"],
+      "departureRouteIds": ["8575", "8576", "8579"]
+    },
+    {
+      "id": "main-poplar",
+      "schematicId": "main-poplar",
+      "name": "Main St & Poplar Blvd",
+      "lat": 34.091093,
+      "lon": -118.145958,
+      "lines": ["Green"],
+      "platformIds": ["208704", "208721"],
+      "departureRouteIds": ["8575", "8579"]
+    },
+    {
+      "id": "valley-atlantic",
+      "schematicId": "valley-atlantic",
+      "name": "Valley Blvd & Atlantic Blvd",
+      "lat": 34.078017,
+      "lon": -118.134984,
+      "lines": ["Green"],
+      "platformIds": ["208714", "211400"],
+      "departureRouteIds": ["8575", "8579"]
+    },
+    {
+      "id": "valley-fremont",
+      "schematicId": "valley-fremont",
+      "name": "Valley Blvd & Fremont Ave",
+      "lat": 34.076832,
+      "lon": -118.15106,
+      "lines": ["Green"],
+      "platformIds": ["208709", "209800"],
+      "departureRouteIds": ["8575", "8579"]
+    },
+    {
+      "id": "valley-garfield",
+      "schematicId": "valley-garfield",
+      "name": "Valley Blvd & Garfield Ave",
+      "lat": 34.078464,
+      "lon": -118.122754,
+      "lines": ["Blue", "Green"],
+      "platformIds": ["208717", "208734", "208757", "211397"],
+      "departureRouteIds": ["8575", "8576", "8579"]
+    },
+    {
+      "id": "vega-valley",
+      "schematicId": "vega-valley",
+      "name": "Vega St & Valley Blvd",
+      "lat": 34.07941,
+      "lon": -118.11131,
+      "lines": ["Green"],
+      "platformIds": ["208692", "211388"],
+      "departureRouteIds": ["8575", "8579"]
+    }
+  ]
+}
