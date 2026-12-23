@@ -66,6 +66,30 @@
       }
     },
     {
+      "name": "Downtowner announcements beside one with no text",
+      "parser": "downtowner-announcements",
+      "payload": [
+        {
+          "id": 5,
+          "title": "Red Line changes December 19",
+          "message": null,
+          "button_url": "https://sample.test"
+        },
+        { "id": 6, "title": " ", "message": null }
+      ],
+      "expected": {
+        "alerts": [
+          {
+            "id": "5",
+            "title": "Red Line changes December 19",
+            "effect": "UNKNOWN_EFFECT",
+            "stopScoped": false
+          }
+        ],
+        "partial": true
+      }
+    },
+    {
       "name": "ETA SPOT with no announcements",
       "parser": "etaspot-announcements",
       "payload": {

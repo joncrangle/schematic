@@ -6,6 +6,7 @@ pub mod connexionz_service_alerts;
 pub mod connexionz_service_calendar;
 pub mod current_advisory_accordion;
 pub mod dated_alert_paragraphs;
+mod downtowner_announcements;
 pub mod elementor_accordion_notices;
 pub mod elementor_post_loop;
 mod etaspot_announcements;

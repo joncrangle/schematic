@@ -2268,6 +2268,14 @@ and a list with no readable row fails. Messages take the category `service` or
 only in prose, so declare interpretation rules and `coverage: "partial"`. The
 daemon has the same parser.
 
+## Downtowner announcements
+
+The `downtowner-announcements` JSON parser reads the `routes_announcements.php` list
+a Downtowner rider map shows. Rows carry a title and an optional message, but
+no dates, routes or stops, so each notice applies to the whole network until it is
+removed. Declare the source `coverage: "partial"`, since operators post most changes
+on their own site.
+
 ## ETA SPOT announcements
 
 The `etaspot-announcements` JSON parser reads

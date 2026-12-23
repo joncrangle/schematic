@@ -284,6 +284,8 @@ export const RealtimeFeedKindSchema = Schema.Union([
   Schema.Literal("train_map"),
   Schema.Literal("swiftly"),
   Schema.Literal("transloc"),
+  /** Downtowner rider map: one vehicle document and per-stop countdowns. */
+  Schema.Literal("downtowner"),
   /** ETA SPOT rider service, for tenants that publish no GTFS-Realtime export. */
   Schema.Literal("etaspot"),
   /** OpenTripPlanner GraphQL stop departures, for operators whose GTFS-RT omits a mode. */
@@ -378,6 +380,7 @@ export const JsonAlertParserSchema = Schema.Union([
   Schema.Literal("service-message-list"),
   Schema.Literal("bustime-service-bulletins"),
   Schema.Literal("etaspot-announcements"),
+  Schema.Literal("downtowner-announcements"),
   Schema.Literal("opentripplanner-subway-alerts"),
   Schema.Literal("hubup-service-alerts"),
   Schema.Literal("simplify-transit-alerts"),
@@ -1501,6 +1504,40 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     format: Schema.Literal("json"),
     idPrefix: Schema.optional(Schema.String),
     routeIds: NonEmptyStringArraySchema,
+  }),
+  Schema.Struct({
+    ...realtimeFeedCommonFields,
+    ...unsupportedAcceptField,
+    kind: Schema.Literal("downtowner"),
+    format: Schema.Literal("json"),
+    /** Rider stop number to static stop_id. */
+    stopIds: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+    /** Rider route number to static route_id. */
+    routeIds: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+    /** Where a rider route that isn't a circuit always ends, for a sign at its other stops. */
+    destinations: Schema.optional(
+      Schema.Record(
+        NonBlankStringSchema,
+        Schema.Struct({ stopId: NonBlankStringSchema, name: NonBlankStringSchema }),
+      ),
+    ),
+    /** Rider routes whose buses run several static routes one after another. */
+    sharedLoop: Schema.optional(
+      Schema.Struct({
+        routeIds: NonEmptyStringArraySchema,
+        /**
+         * Rider stop number to the static route_id a bus runs there. Where routes share a stop, it
+         * maps each rider stop that can follow to the route a bus going there is running.
+         */
+        stopRoutes: Schema.Record(
+          NonBlankStringSchema,
+          Schema.Union([
+            NonBlankStringSchema,
+            Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+          ]),
+        ),
+      }),
+    ),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,
