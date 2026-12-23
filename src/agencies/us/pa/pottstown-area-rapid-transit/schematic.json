@@ -1,0 +1,853 @@
+{
+  "viewBoxWidth": 1420,
+  "viewBoxHeight": 840,
+  "lines": [
+    {
+      "id": "2",
+      "name": "Green Line",
+      "color": "#46C495",
+      "points": [
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 560,
+          "y": 600
+        },
+        {
+          "x": 480,
+          "y": 680
+        },
+        {
+          "x": 400,
+          "y": 760
+        },
+        {
+          "x": 240,
+          "y": 760
+        },
+        {
+          "x": 160,
+          "y": 680
+        },
+        {
+          "x": 160,
+          "y": 520
+        },
+        {
+          "x": 240,
+          "y": 440
+        },
+        {
+          "x": 400,
+          "y": 440
+        },
+        {
+          "x": 340,
+          "y": 380
+        },
+        {
+          "x": 340,
+          "y": 360
+        },
+        {
+          "x": 380,
+          "y": 320
+        },
+        {
+          "x": 520,
+          "y": 320
+        },
+        {
+          "x": 580,
+          "y": 380
+        },
+        {
+          "x": 580,
+          "y": 460
+        },
+        {
+          "x": 640,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Purple Line",
+      "color": "#624E87",
+      "points": [
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 800,
+          "y": 360
+        },
+        {
+          "x": 960,
+          "y": 360
+        },
+        {
+          "x": 1040,
+          "y": 440
+        },
+        {
+          "x": 1040,
+          "y": 600
+        },
+        {
+          "x": 980,
+          "y": 540
+        },
+        {
+          "x": 900,
+          "y": 540
+        },
+        {
+          "x": 840,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Yellow Line",
+      "color": "#FBDD61",
+      "points": [
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 640,
+          "y": 640
+        },
+        {
+          "x": 700,
+          "y": 700
+        },
+        {
+          "x": 800,
+          "y": 700
+        },
+        {
+          "x": 840,
+          "y": 660
+        },
+        {
+          "x": 840,
+          "y": 560
+        },
+        {
+          "x": 780,
+          "y": 500
+        },
+        {
+          "x": 780,
+          "y": 300
+        },
+        {
+          "x": 740,
+          "y": 260
+        },
+        {
+          "x": 680,
+          "y": 260
+        },
+        {
+          "x": 640,
+          "y": 300
+        },
+        {
+          "x": 640,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Blue Line",
+      "color": "#88ABD7",
+      "points": [
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 720,
+          "y": 600
+        },
+        {
+          "x": 1100,
+          "y": 600
+        },
+        {
+          "x": 1240,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Orange Line",
+      "color": "#F3AF8D",
+      "points": [
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 560,
+          "y": 440
+        },
+        {
+          "x": 400,
+          "y": 440
+        },
+        {
+          "x": 400,
+          "y": 280
+        },
+        {
+          "x": 480,
+          "y": 200
+        },
+        {
+          "x": 600,
+          "y": 120
+        },
+        {
+          "x": 840,
+          "y": 120
+        },
+        {
+          "x": 960,
+          "y": 240
+        },
+        {
+          "x": 960,
+          "y": 280
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transportation-center",
+      "name": "Transportation Center",
+      "x": 640,
+      "y": 520,
+      "lines": ["2", "3", "4", "5", "6"],
+      "label": {
+        "x": 590,
+        "y": 545,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mccc",
+      "name": "MCCC",
+      "x": 560,
+      "y": 600,
+      "lines": ["2"],
+      "label": {
+        "x": 540,
+        "y": 595,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "coventry",
+      "name": "Coventry Mall",
+      "x": 480,
+      "y": 680,
+      "lines": ["2"],
+      "label": {
+        "x": 460,
+        "y": 675,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cedarville",
+      "name": "Cedarville & Rt. 100",
+      "x": 400,
+      "y": 760,
+      "lines": ["2"],
+      "label": {
+        "x": 400,
+        "y": 795,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "grosstown",
+      "name": "Grosstown & Vine",
+      "x": 160,
+      "y": 600,
+      "lines": ["2"],
+      "label": {
+        "x": 140,
+        "y": 605,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart",
+      "name": "Walmart",
+      "x": 400,
+      "y": 440,
+      "lines": ["2", "6"],
+      "label": {
+        "x": 420,
+        "y": 470,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "upland",
+      "name": "Upland Square",
+      "x": 400,
+      "y": 320,
+      "lines": ["2", "6"],
+      "label": {
+        "x": 378,
+        "y": 290,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hanover-wilson",
+      "name": "Hanover & Wilson",
+      "x": 580,
+      "y": 420,
+      "lines": ["2"],
+      "label": {
+        "x": 562,
+        "y": 425,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "charlotte-prospect",
+      "name": "Charlotte & Prospect",
+      "x": 860,
+      "y": 360,
+      "lines": ["3"],
+      "label": {
+        "x": 860,
+        "y": 335,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "redners",
+      "name": "North End Redners",
+      "x": 1000,
+      "y": 400,
+      "lines": ["3"],
+      "label": {
+        "x": 1022,
+        "y": 395,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rolling-hills",
+      "name": "Rolling Hills",
+      "x": 1040,
+      "y": 500,
+      "lines": ["3"],
+      "label": {
+        "x": 1062,
+        "y": 505,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sanatoga",
+      "name": "Sanatoga Village Shopping Center",
+      "x": 1040,
+      "y": 600,
+      "lines": ["3", "5"],
+      "label": {
+        "x": 1060,
+        "y": 580,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hospital",
+      "name": "Pottstown Hospital",
+      "x": 840,
+      "y": 600,
+      "lines": ["3", "4", "5"],
+      "label": {
+        "x": 850,
+        "y": 635,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hilltop",
+      "name": "Hilltop",
+      "x": 1160,
+      "y": 660,
+      "lines": ["5"],
+      "label": {
+        "x": 1182,
+        "y": 660,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "outlets",
+      "name": "Philadelphia Premium Outlets",
+      "x": 1240,
+      "y": 740,
+      "lines": ["5"],
+      "label": {
+        "x": 1240,
+        "y": 775,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "center-keim",
+      "name": "Center & Keim",
+      "x": 700,
+      "y": 700,
+      "lines": ["4"],
+      "label": {
+        "x": 690,
+        "y": 730,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "home-depot",
+      "name": "Home Depot",
+      "x": 800,
+      "y": 700,
+      "lines": ["4"],
+      "label": {
+        "x": 815,
+        "y": 730,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ymca",
+      "name": "YMCA",
+      "x": 710,
+      "y": 260,
+      "lines": ["4"],
+      "label": {
+        "x": 710,
+        "y": 232,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "swinehart",
+      "name": "Swinehart & Mill",
+      "x": 480,
+      "y": 200,
+      "lines": ["6"],
+      "label": {
+        "x": 458,
+        "y": 200,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "boyertown",
+      "name": "Boyertown Shopping Center",
+      "x": 600,
+      "y": 120,
+      "lines": ["6"],
+      "label": {
+        "x": 600,
+        "y": 92,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "douglass",
+      "name": "Douglass Town Center (Giant)",
+      "x": 840,
+      "y": 120,
+      "lines": ["6"],
+      "label": {
+        "x": 840,
+        "y": 92,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gilbertsville",
+      "name": "Gilbertsville Weis",
+      "x": 920,
+      "y": 200,
+      "lines": ["6"],
+      "label": {
+        "x": 942,
+        "y": 200,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "swamp-pike",
+      "name": "Charlotte & Swamp Pike",
+      "x": 960,
+      "y": 280,
+      "lines": ["6"],
+      "label": {
+        "x": 960,
+        "y": 312,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "2": [
+      "transportation-center",
+      "mccc",
+      "coventry",
+      "cedarville",
+      "grosstown",
+      "walmart",
+      "upland",
+      "hanover-wilson"
+    ],
+    "3": [
+      "transportation-center",
+      "charlotte-prospect",
+      "redners",
+      "rolling-hills",
+      "sanatoga",
+      "hospital"
+    ],
+    "4": ["transportation-center", "center-keim", "home-depot", "hospital", "ymca"],
+    "5": ["transportation-center", "hospital", "sanatoga", "hilltop", "outlets"],
+    "6": [
+      "transportation-center",
+      "walmart",
+      "upland",
+      "swinehart",
+      "boyertown",
+      "douglass",
+      "gilbertsville",
+      "swamp-pike"
+    ]
+  },
+  "stationAliases": {
+    "Charlotte & Prospect - Outbound": "charlotte-prospect",
+    "Charlotte & Prospect - Inbound": "charlotte-prospect",
+    "Rolling Hills - Outbound": "rolling-hills",
+    "Rolling Hills - Inbound": "rolling-hills",
+    "Swinehart & Mill - Outbound": "swinehart",
+    "Swinehart & Mill - Inbound": "swinehart"
+  },
+  "badges": [
+    {
+      "line": "2",
+      "num": "G",
+      "x": 200,
+      "y": 480,
+      "color": "#46C495",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "P",
+      "x": 980,
+      "y": 400,
+      "color": "#624E87",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "Y",
+      "x": 760,
+      "y": 700,
+      "color": "#FBDD61",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "B",
+      "x": 1100,
+      "y": 640,
+      "color": "#88ABD7",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "O",
+      "x": 720,
+      "y": 160,
+      "color": "#F3AF8D",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1400,
+      "minY": 60,
+      "maxY": 810
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -75.6878,
+    "refLonEast": -75.5708,
+    "refXWest": 160,
+    "refXEast": 1240,
+    "refLatNorth": 40.3339,
+    "refLatSouth": 40.2284,
+    "refYNorth": 120,
+    "refYSouth": 760
+  },
+  "stationIndex": [
+    {
+      "id": "115",
+      "schematicId": "boyertown",
+      "name": "Boyertown Shopping Center",
+      "lat": 40.328279,
+      "lon": -75.623469,
+      "lines": ["6"],
+      "platformIds": ["115"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "104",
+      "schematicId": "cedarville",
+      "name": "Cedarville & Rt. 100",
+      "lat": 40.228407,
+      "lon": -75.660864,
+      "lines": ["2"],
+      "platformIds": ["104"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "132",
+      "schematicId": "center-keim",
+      "name": "Center & Keim",
+      "lat": 40.242757,
+      "lon": -75.629349,
+      "lines": ["4"],
+      "platformIds": ["132"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "charlotte-prospect",
+      "schematicId": "charlotte-prospect",
+      "name": "Charlotte & Prospect",
+      "lat": 40.259502,
+      "lon": -75.634053,
+      "lines": ["3"],
+      "platformIds": ["123", "124"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "116",
+      "schematicId": "swamp-pike",
+      "name": "Charlotte & Swamp Pike",
+      "lat": 40.299757,
+      "lon": -75.585197,
+      "lines": ["6"],
+      "platformIds": ["116"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "111",
+      "schematicId": "coventry",
+      "name": "Coventry Mall",
+      "lat": 40.236949,
+      "lon": -75.66197,
+      "lines": ["2"],
+      "platformIds": ["111"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "douglass",
+      "schematicId": "douglass",
+      "name": "Douglass Town Center (Giant)",
+      "lat": 40.333906,
+      "lon": -75.619349,
+      "lines": ["6"],
+      "platformIds": ["119", "140"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "120",
+      "schematicId": "gilbertsville",
+      "name": "Gilbertsville Weis",
+      "lat": 40.32418,
+      "lon": -75.619775,
+      "lines": ["6"],
+      "platformIds": ["120"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "107",
+      "schematicId": "grosstown",
+      "name": "Grosstown & Vine",
+      "lat": 40.246695,
+      "lon": -75.687774,
+      "lines": ["2"],
+      "platformIds": ["107"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "106",
+      "schematicId": "hanover-wilson",
+      "name": "Hanover & Wilson",
+      "lat": 40.259901,
+      "lon": -75.641076,
+      "lines": ["2"],
+      "platformIds": ["106"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "hilltop",
+      "schematicId": "hilltop",
+      "name": "Hilltop",
+      "lat": 40.244155,
+      "lon": -75.578165,
+      "lines": ["5"],
+      "platformIds": ["26724", "26783"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "134",
+      "schematicId": "home-depot",
+      "name": "Home Depot",
+      "lat": 40.236512,
+      "lon": -75.619321,
+      "lines": ["4"],
+      "platformIds": ["134"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "108",
+      "schematicId": "mccc",
+      "name": "MCCC",
+      "lat": 40.244678,
+      "lon": -75.656179,
+      "lines": ["2"],
+      "platformIds": ["108"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "126",
+      "schematicId": "redners",
+      "name": "North End Redners",
+      "lat": 40.264089,
+      "lon": -75.627549,
+      "lines": ["3"],
+      "platformIds": ["126"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "1599",
+      "schematicId": "outlets",
+      "name": "Philadelphia Premium Outlets",
+      "lat": 40.237522,
+      "lon": -75.570766,
+      "lines": ["5"],
+      "platformIds": ["1599"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "hospital",
+      "schematicId": "hospital",
+      "name": "Pottstown Hospital",
+      "lat": 40.242991,
+      "lon": -75.612635,
+      "lines": ["3", "4", "5"],
+      "platformIds": ["101", "139"],
+      "departureRouteIds": ["3", "4", "5"]
+    },
+    {
+      "id": "rolling-hills",
+      "schematicId": "rolling-hills",
+      "name": "Rolling Hills",
+      "lat": 40.256372,
+      "lon": -75.593213,
+      "lines": ["3"],
+      "platformIds": ["127", "128"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "sanatoga",
+      "schematicId": "sanatoga",
+      "name": "Sanatoga Village Shopping Center",
+      "lat": 40.244899,
+      "lon": -75.59763,
+      "lines": ["3", "5"],
+      "platformIds": ["26729", "26778"],
+      "departureRouteIds": ["3", "5"]
+    },
+    {
+      "id": "swinehart",
+      "schematicId": "swinehart",
+      "name": "Swinehart & Mill",
+      "lat": 40.313696,
+      "lon": -75.633937,
+      "lines": ["6"],
+      "platformIds": ["121", "122"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "200",
+      "schematicId": "transportation-center",
+      "name": "Transportation Center",
+      "lat": 40.24485,
+      "lon": -75.651265,
+      "lines": ["2", "3", "4", "5", "6"],
+      "platformIds": ["200"],
+      "departureRouteIds": ["2", "3", "4", "5", "6"]
+    },
+    {
+      "id": "112",
+      "schematicId": "upland",
+      "name": "Upland Square",
+      "lat": 40.268969,
+      "lon": -75.656209,
+      "lines": ["2", "6"],
+      "platformIds": ["112"],
+      "departureRouteIds": ["2", "6"]
+    },
+    {
+      "id": "113",
+      "schematicId": "walmart",
+      "name": "Walmart",
+      "lat": 40.25388,
+      "lon": -75.665282,
+      "lines": ["2", "6"],
+      "platformIds": ["113"],
+      "departureRouteIds": ["2", "6"]
+    },
+    {
+      "id": "138",
+      "schematicId": "ymca",
+      "name": "YMCA",
+      "lat": 40.254202,
+      "lon": -75.631384,
+      "lines": ["4"],
+      "platformIds": ["138"],
+      "departureRouteIds": ["4"]
+    }
+  ]
+}

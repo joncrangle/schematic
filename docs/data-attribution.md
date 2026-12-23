@@ -252,6 +252,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | PLUmobile | [PLUmobile / Zenbus](<https://plumobile.ca/tous-les-horaires/>) | Aucune licence explicite de réutilisation des données n'a été trouvée. Les horaires et les données en temps réel sont attribués à PLUmobile et à son fournisseur de données. |
 | Plymouth Metrolink | [Metro Transit / Metropolitan Council (Plymouth Metrolink service data)](<https://www.metrotransit.org/data>) | No explicit data reuse licence or terms were confirmed for these public feeds. |
 | BC Transit Port Alberni | [BC Transit Port Alberni](<https://www.bctransit.com/port-alberni/>) | BC Transit Open Data Terms of Use |
+| Pottstown Area Rapid Transit | [Schedule and real-time data: Pottstown Area Rapid Transit](<https://pottstownarearapidtransit.com/>) | Published by Pottstown Area Rapid Transit through Availtec InfoPoint. No explicit open-data licence or reuse terms were found. |
 | BC Transit Powell River | [BC Transit Powell River](<https://www.bctransit.com/powell-river/>) | BC Transit Open Data Terms of Use |
 | Prince Albert Transit | [City of Prince Albert / TransitLive](<https://www.citypa.ca/parking-streets-and-transportation/transit/routes-schedules/>) | Prince Albert publishes GTFS for profit and non-profit applications. No explicit terms were found for the live TransitLive data. |
 | BC Transit Prince George | [BC Transit Prince George](<https://www.bctransit.com/prince-george/>) | BC Transit Open Data Terms of Use |
