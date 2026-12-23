@@ -1200,6 +1200,8 @@ export const StationDeparturesResponseMappingSchema = Schema.Struct({
   timeZone: Schema.optional(TimeZoneSchema),
   scheduledTimeField: Schema.optional(NonBlankStringSchema),
   realtimePresenceField: Schema.optional(NonBlankStringSchema),
+  /** A call is live only when this field holds something; the others stay as timetable calls. */
+  realtimeMarkerField: Schema.optional(NonBlankStringSchema),
   routesPath: NonBlankStringSchema,
   routeIdField: NonBlankStringSchema,
   departuresField: NonBlankStringSchema,
