@@ -754,6 +754,17 @@
       },
       "tripBuckets": 1
     },
+    "davenport-citibus": {
+      "sourceHash": "56ae1726bc3e246ef341b737b9ff298285849a8b0068384f00728850afa9a0bc",
+      "generation": "f943cc2c99586e7a9c42993d5b64bdb5c331c3783655a149ebfe48f4ba807b63",
+      "trips": {
+        "0": {
+          "hash": "dc4b5cbcc25763a967f6838961d487e9d8349df442ac96c4bfa74fdba95b3717",
+          "bytes": 4668
+        }
+      },
+      "tripBuckets": 1
+    },
     "dawson-creek": {
       "sourceHash": "622e6bbceee6ae479483effe99f641814781574d94b25c7e10a40538f1f62350",
       "generation": "801cd795bc80a93f735b581f544f38e5e9c9de32253be569792a814f9a0982e9",

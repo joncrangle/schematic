@@ -1,0 +1,175 @@
+{
+  "id": "davenport-citibus",
+  "name": "Davenport CitiBus",
+  "shortName": "CitiBus",
+  "serviceArea": "Davenport, Iowa",
+  "brandColor": "#1D4F91",
+  "locale": "en-US",
+  "timezone": "America/Chicago",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ia"
+  },
+  "bounds": [
+    {
+      "minLat": 41.5025,
+      "maxLat": 41.62,
+      "minLon": -90.64,
+      "maxLon": -90.512
+    }
+  ],
+  "focus": {
+    "lat": 41.52072,
+    "lon": -90.57787
+  },
+  "cityPresets": [
+    {
+      "name": "Ground Transportation Center",
+      "lat": 41.52072,
+      "lon": -90.57787
+    },
+    {
+      "name": "West Walmart",
+      "lat": 41.55871,
+      "lon": -90.62111
+    }
+  ],
+  "routeShortNames": { "22": "IR" },
+  "popularSurfaceRoutes": ["76123", "76117", "76119", "76122", "76120", "76125", "76126", "76124"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Davenport CitiBus (City of Davenport) via ETA Transit Systems",
+    "url": "https://www.davenportiowa.com/services/citibus_transit",
+    "license": "Published for CitiBus through ETA Transit. No explicit open-data licence or terms of reuse were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Davenport CitiBus GTFS",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/citibuspublic.etaspot.net/gtfs.zip",
+        "cacheFileName": "davenport-citibus-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1D4F91",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/citibuspublic.etaspot.net/position_updates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/citibuspublic.etaspot.net/trip_updates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "predictionTimeSource": "static-with-delay",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://s3.amazonaws.com/etatransit.gtfs/citibuspublic.etaspot.net/alerts.pb",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"],
+    "routeLineMap": {
+      "76126": "1",
+      "76125": "2",
+      "76124": "3",
+      "76123": "4",
+      "76122": "5",
+      "76121": "6",
+      "76120": "7",
+      "76119": "8",
+      "76118": "9",
+      "76117": "10"
+    },
+    "datedSentencesTimezone": "America/Chicago",
+    "rules": [
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "route cancelled",
+            "route canceled",
+            "routes cancelled",
+            "routes canceled",
+            "service cancelled",
+            "service canceled",
+            "service is cancelled",
+            "service is canceled",
+            "not running",
+            "will not be running",
+            "not operating",
+            "will not run",
+            "will not operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["cancelled", "canceled", "cancellation", "delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

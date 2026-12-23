@@ -660,6 +660,8 @@ import westmorelandTransitManifestRaw from "./us/pa/westmoreland-transit/manifes
 import westmorelandTransitSchematicRaw from "./us/pa/westmoreland-transit/schematic.json";
 import hartransitManifestRaw from "./us/ct/hartransit/manifest.json";
 import hartransitSchematicRaw from "./us/ct/hartransit/schematic.json";
+import davenportCitibusManifestRaw from "./us/ia/davenport-citibus/manifest.json";
+import davenportCitibusSchematicRaw from "./us/ia/davenport-citibus/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -1021,4 +1023,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(westmorelandTransitManifestRaw, westmorelandTransitSchematicRaw),
   lazyDefinition(hartransitManifestRaw, hartransitSchematicRaw),
   lazyDefinition(altoonaAmtranManifestRaw, altoonaAmtranSchematicRaw),
+  lazyDefinition(davenportCitibusManifestRaw, davenportCitibusSchematicRaw),
 ];
