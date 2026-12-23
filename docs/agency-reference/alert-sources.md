@@ -910,7 +910,9 @@ One unreadable record is skipped, and the source fails only when no record can b
 notice sets `stopScoped: false` and has the category `notice-list`, or
 `notice-list-unrouted` when its routes are unknown. When a rule raises wording such as
 `suspended` to a suspension, add a higher-priority rule on `notice-list-unrouted`, so a notice
-about one unknown route never reads as a network-wide suspension.
+about one unknown route never reads as a network-wide suspension. Above that one, add a severe
+rule on the same category with [`wholeServiceStopTimezone`](#interpretation), so a real
+shutdown still does.
 
 ### `opencities-notices`
 
@@ -1172,6 +1174,13 @@ with `priority` settling overlaps. `titleIncludes` matches headlines only; with
 those effects, whatever further effects the source states, and needs another
 predicate beside it. Use `textIncludes` only
 for meaning the source doesn't expose structurally.
+
+`wholeServiceStopTimezone` matches English wording that plainly stops everything the agency
+runs, such as "All bus service is suspended due to snow", "No bus service today" or the
+agency's own name with "will not operate". Wording that names a route, stop, station, trip,
+detour, street or exception never matches. A stated day must include today in that zone, and
+`closedDaysRead` notices are left to their added day. Use it only for page readers, whose
+notices carry the time of the read as their update.
 
 A rule marked `raisesOnly` applies only to a notice the other rules rate below
 severe, so a notice already severe keeps its rating. Use it for broad wording

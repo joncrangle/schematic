@@ -1738,6 +1738,11 @@ export const AlertInterpretationRuleSchema = Schema.Struct({
         ),
       ).check(Schema.isMinLength(1)),
     ),
+    /**
+     * Matches wording that plainly stops the whole service today, in this zone. For a page
+     * reader's notices, whose update time is the time of the read.
+     */
+    wholeServiceStopTimezone: Schema.optional(TimeZoneSchema),
   }),
   result: Schema.Struct({
     kind: AlertKindSchema,
@@ -1751,6 +1756,7 @@ export const AlertInterpretationRuleSchema = Schema.Struct({
     const hasPredicate =
       (effects?.length ?? 0) > 0 ||
       sourceField !== undefined ||
+      rule.match.wholeServiceStopTimezone !== undefined ||
       (textIncludes?.length ?? 0) > 0 ||
       (titleIncludes?.length ?? 0) > 0 ||
       (textPatterns?.length ?? 0) > 0;

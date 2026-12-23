@@ -182,6 +182,18 @@
     ],
     "rules": [
       {
+        "priority": 260,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-list-unrouted",
+          "wholeServiceStopTimezone": "America/New_York"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
         "priority": 250,
         "match": {
           "sourceField": "category",
