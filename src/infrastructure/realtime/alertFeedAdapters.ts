@@ -13,7 +13,7 @@ import { decodeCurrentAdvisoryAccordion } from "./currentAdvisoryAccordionParser
 import { decodeOpenCitiesNotices } from "./openCitiesNoticesParser";
 import { decodeDrupalAlertList } from "./drupalAlertListParser";
 import { decodeRouteAccordionAlerts } from "./routeAccordionAlertsParser";
-import { decodeNoticeBlocks } from "./noticeBlocksParser";
+import { decodeNoticeBlocks, noticeDetailPages, noticeMonthPage } from "./noticeBlocksParser";
 import { decodeNoticeList, noticeListRequest } from "./noticeListParser";
 import { decodeRiderAlertDrawer } from "./riderAlertDrawerParser";
 import { decodeDisruptionDetailsTable } from "./disruptionDetailsTableParser";
@@ -998,6 +998,43 @@ function webAlertHeaders(
   };
 }
 
+/** Reads a page of notice blocks, or finds the pages its index or listing leads to. */
+function decodeNoticeBlocksPage(
+  ctx: AlertFeedContext,
+  source: Extract<AlertSource, { readonly type: "web" }>,
+  url: string,
+  html: string,
+  isFirst: boolean,
+): Effect.Effect<{ readonly feed: DecodedFeed; readonly pageUrls: string[] }, AlertFetchError> {
+  return Effect.try({
+    try: () => {
+      const { noticeBlocks: blocks, routeNames } = source;
+      if (!blocks) throw new Error("notice-blocks requires noticeBlocks");
+      const now = ctx.now();
+      const timeZone = source.timeZone ?? ctx.timeZone;
+      if (!isFirst || (blocks.monthLink === undefined && !blocks.detailPages))
+        return {
+          feed: decodeNoticeBlocks(html, url, now, timeZone, blocks, routeNames),
+          pageUrls: [],
+        };
+      return {
+        feed: {
+          header: { version: "notice-blocks", timestamp: now },
+          tripUpdates: [],
+          vehiclePositions: [],
+          alerts: [],
+          partial: true,
+        },
+        pageUrls:
+          blocks.monthLink === undefined
+            ? noticeDetailPages(html, url, blocks)
+            : [noticeMonthPage(html, url, now, timeZone, blocks.monthLink)],
+      };
+    },
+    catch: (cause) => alertError(ctx, url, "Notice blocks could not be decoded", cause),
+  });
+}
+
 /** Reads a declared notice list, asking for it first when the page only issues the token. */
 function decodeNoticeListPage(
   ctx: AlertFeedContext,
@@ -1099,7 +1136,10 @@ const webAdapter = (
         runtimeUserAgent,
       ),
       runtimeUserAgent,
-      alwaysFetch: source.type === "web" && source.noticeList?.request !== undefined,
+      // An unchanged index still leads to another page once the month turns.
+      alwaysFetch:
+        source.type === "web" &&
+        (source.noticeList?.request !== undefined || source.noticeBlocks?.monthLink !== undefined),
       validateCached: isDecodedPage,
       attempts,
       onNotModified: (cached, reusedAt) => ({
@@ -1272,25 +1312,8 @@ const webAdapter = (
             catch: (cause) => alertError(ctx, url, "Alert list could not be decoded", cause),
           });
         }
-        if (source.type === "web" && source.parser === "notice-blocks") {
-          return Effect.try({
-            try: () => {
-              if (!source.noticeBlocks) throw new Error("notice-blocks requires noticeBlocks");
-              return {
-                feed: decodeNoticeBlocks(
-                  decodeAlertText(bytes),
-                  url,
-                  ctx.now(),
-                  source.timeZone ?? ctx.timeZone,
-                  source.noticeBlocks,
-                  source.routeNames,
-                ),
-                pageUrls: [],
-              };
-            },
-            catch: (cause) => alertError(ctx, url, "Notice blocks could not be decoded", cause),
-          });
-        }
+        if (source.type === "web" && source.parser === "notice-blocks")
+          return decodeNoticeBlocksPage(ctx, source, url, decodeAlertText(bytes), true);
         if (source.type === "web" && source.parser === "notice-list") {
           return decodeNoticeListPage(ctx, source, url, decodeAlertText(bytes), attempts);
         }
@@ -1491,24 +1514,26 @@ const webAdapter = (
               pageUrls: cached.pageUrls,
             }),
             decode: (bytes) =>
-              source.type === "web" && source.parser === "heading-service-notices"
-                ? Effect.try({
-                    try: () => {
-                      const page = decodeLinkedServiceNotices(
-                        decodeAlertText(bytes),
-                        pageUrl,
-                        ctx.now(),
-                        ctx.timeZone,
-                        source.routeNames,
-                        source.stopNames,
-                      );
-                      if (!page) throw new Error("Unrecognized linked advisory detail");
-                      return page;
-                    },
-                    catch: (cause) =>
-                      alertError(ctx, pageUrl, "Linked advisory could not be decoded", cause),
-                  })
-                : decodeGhdPage(ctx, decodeAlertText(bytes), pageUrl, maxAgeMinutes),
+              source.type === "web" && source.parser === "notice-blocks"
+                ? decodeNoticeBlocksPage(ctx, source, pageUrl, decodeAlertText(bytes), false)
+                : source.type === "web" && source.parser === "heading-service-notices"
+                  ? Effect.try({
+                      try: () => {
+                        const page = decodeLinkedServiceNotices(
+                          decodeAlertText(bytes),
+                          pageUrl,
+                          ctx.now(),
+                          ctx.timeZone,
+                          source.routeNames,
+                          source.stopNames,
+                        );
+                        if (!page) throw new Error("Unrecognized linked advisory detail");
+                        return page;
+                      },
+                      catch: (cause) =>
+                        alertError(ctx, pageUrl, "Linked advisory could not be decoded", cause),
+                    })
+                  : decodeGhdPage(ctx, decodeAlertText(bytes), pageUrl, maxAgeMinutes),
             source: pageUrl,
           }).pipe(
             Effect.catch((error) =>

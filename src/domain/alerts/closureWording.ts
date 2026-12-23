@@ -8,12 +8,16 @@ import {
   WEEKDAY,
   WEEKDAYS,
 } from "./datedSentences";
+import { DAY } from "./publishedImpactPeriod";
 
 /** Built on first use, as module evaluation must stay cheap. */
 function compile() {
   const ordinal = "(?:st|nd|rd|th)?";
   const calendarDay = String.raw`${MONTH} \d{1,2}${ordinal}(?:, \d{4})?`;
   const numericDay = String.raw`\d{1,2}/\d{1,2}(?:/(?:\d{4}|\d{2}))?`;
+  const observedDay = String.raw`(?:when|if) a holiday falls on a (?:saturday|sunday),? (?:it|the holiday) (?:is usually|may be) observed (?:that monday|(?:either )?on the preceding friday or the following monday)`;
+  const clock = String.raw`(?:\d{1,2}(?::\d{2})? ?[ap]\.?m\.?|noon)`;
+  const exceptDay = String.raw`${FIXED_HOLIDAY} \(${WEEKDAY},? ${calendarDay}\)`;
   const noService = String.raw`(?:there (?:will be|is) )?no (?:[\p{L}&'-]+,? ){0,6}services?`;
   const monthDay = String.raw`${MONTH} \d{1,2}${ordinal}`;
   const day = String.raw`(?:${FIXED_HOLIDAY}|(?:${WEEKDAY},? )?${calendarDay})`;
@@ -73,6 +77,26 @@ function compile() {
       String.raw`^(?<numeric>\d{2}/\d{2}/\d{4}) (?<holiday>${HOLIDAY}) [-\u2013] no service$`,
       "iu",
     ),
+    standingList: new RegExp(
+      String.raw`^(?<subject>.{1,60}?) (?:does|do) not (?:operate|run|provide service) on (?<list>[\p{L}\d' ]+(?:, [\p{L}\d' ]+)*,? (?:and|or|&) [\p{L}\d' ]+)$`,
+      "iu",
+    ),
+    observedOn: /\bholiday falls on a (saturday|sunday)\b/giu,
+    closedDates:
+      /^(?<subject>.{1,60}?) will be closed (?:on )?the following (?:dates|days|holidays):?$/iu,
+    closedHoliday: /^(?<holiday>[\p{L}\d' ]+?) ?[-\u2013:] ?closed\.?$/iu,
+    earlyHoliday: new RegExp(
+      String.raw`^(?<holiday>[\p{L}\d' ]+?) ?[-\u2013:] ?service will (?:run|operate) from ${clock} (?:to|until) ${clock}\. then closed for the rest of the day\.?$`,
+      "iu",
+    ),
+    lossExcept: new RegExp(
+      String.raw`^(?<days>${exceptDay}(?:,? (?:and|&) ${exceptDay})?): no service except (?:routes? )?(?<kept>\d{1,4}[a-z]?(?:(?:, |,? (?:and|&) )\d{1,4}[a-z]?)*)$`,
+      "iu",
+    ),
+    exceptDay: new RegExp(
+      String.raw`(?<holiday>${FIXED_HOLIDAY}) \((?<weekday>${WEEKDAY}),? (?<date>${calendarDay})\)`,
+      "giu",
+    ),
     /** Offices, ticket windows and phone lines alone, which close without their buses. */
     desks: new RegExp(
       String.raw`^(?:on ${day}, )?${desk}(?:,? (?:and )?${desk}){0,3} will be closed(?: on ${day}(?:,? (?:(?:and|&) )?(?:on )?${day}){0,4})?$`,
@@ -96,6 +120,10 @@ function compile() {
         String.raw`routes: \(all\)`,
         String.raw`due to the upcoming holidays,? we have (?:two|three|four) stats`,
         String.raw`transit holiday hours:`,
+        // A standing list's own policy, which moves a day without stating which.
+        String.raw`regular (?:day )?service is provided on all other holidays`,
+        // Two such sentences read as one, since a weekday's full stop can end an abbreviation.
+        String.raw`(?:please note that )?${observedDay}(?: ${observedDay})?`,
         String.raw`due to the closure of (?:\p{L}+ ){1,3}(?:street|avenue|road|boulevard|drive)\b[^.;]*, the buses servicing [\p{L}\d ]+ will be relocating to .+`,
       ]
         .map((wording) => `^${wording}$`)
@@ -178,9 +206,10 @@ function spelledDay(numeric: string, holiday: string): string | undefined {
 
 /** True when a named date is the day its holiday falls on, or the holiday moves each year. */
 function isHolidaysOwn(named: string, holiday: string): boolean {
-  const [, month, date] = /^([a-z]{3})[a-z]* (\d{1,2})/iu.exec(named)!;
+  const [, month, date] = /^([a-z]{3})[a-z]*\.? (\d{1,2})/iu.exec(named) ?? [];
+  if (!month) return false;
   const stated = holidayDate(holiday);
-  return !stated || stated === monthDay(MONTHS.indexOf(month!.toLowerCase()) + 1, Number(date));
+  return !stated || stated === monthDay(MONTHS.indexOf(month.toLowerCase()) + 1, Number(date));
 }
 
 /**
@@ -247,22 +276,24 @@ export function withPlainDays(text: string, title: string): string {
       const bare = plain(line.replace(/[\u200b\ufeff]/gu, "")).replace(/(?<=\d)new$/u, "");
       if (lines.length > 1 && bare && key(bare) === key(title)) return [];
       if (!bare) return [line];
-      const sentences = sentencesOf(bare).flatMap((sentence) => {
-        const wasFixedRouteLoss = isFixedRouteLoss;
-        isFixedRouteLoss = /^there will be no fixed-route service on /iu.test(
-          sentence.replace(LEAD_IN, ""),
-        );
-        // Paratransit is beside the fixed routes that the sentence before it stops.
-        if (wasFixedRouteLoss && /^ada paratransit will still operate\.?$/iu.test(sentence))
-          return [];
-        const label = colonLabel.exec(sentence)?.groups;
-        const labelled = label && (label.beside ?? label.after)!;
-        if (labelled && isHolidaysOwn(withoutWeekday(labelled), label.holiday!))
-          return [onDay(labelled, withoutDeskNote(label.rest!))];
-        const { day, rest } = dayColon.exec(sentence)?.groups ?? {};
-        if (day && !ownDate.test(rest!)) return [onDay(withoutStaleYear(day), rest!)];
-        return [plainSentence(sentence)];
-      });
+      const sentences = sentencesOf(bare)
+        .map(plainLoss)
+        .flatMap((sentence) => {
+          const wasFixedRouteLoss = isFixedRouteLoss;
+          isFixedRouteLoss = /^there will be no fixed-route service on /iu.test(
+            sentence.replace(LEAD_IN, ""),
+          );
+          // Paratransit is beside the fixed routes that the sentence before it stops.
+          if (wasFixedRouteLoss && /^ada paratransit will still operate\.?$/iu.test(sentence))
+            return [];
+          const label = colonLabel.exec(sentence)?.groups;
+          const labelled = label && (label.beside ?? label.after)!;
+          if (labelled && isHolidaysOwn(withoutWeekday(labelled), label.holiday!))
+            return [onDay(labelled, withoutDeskNote(label.rest!))];
+          const { day, rest } = dayColon.exec(sentence)?.groups ?? {};
+          if (day && !ownDate.test(rest!)) return [onDay(withoutStaleYear(day), rest!)];
+          return [plainSentence(sentence)];
+        });
       // Each keeps its own end, as the next one starts on the same line.
       return sentences
         .map((sentence, index) =>
@@ -277,6 +308,12 @@ const LEAD_IN =
   /^(?:attention (?:passengers|riders|customers), |please (?:be advised|note) that )/iu;
 const withoutDeskNote = (words: string) =>
   words.replace(/(?<=\bno service) \(customer service closed\)(?=[.!]?$)/iu, "");
+
+/** Words a service out for the holiday as one that doesn't operate. */
+const plainLoss = (sentence: string) =>
+  sentence
+    .replace(/\bwill not be in service\b/iu, "will not operate")
+    .replace(/ due to the holiday(?=[.!]?$)/iu, "");
 
 function plainSentence(sentence: string): string {
   const { shortLoss, dueTo, weekdayFirst, officesToo, serviceFrom } = plainWording();
@@ -393,6 +430,143 @@ export function closingCalendar(title: string, text: string): string | undefined
         `No service on ${monthName(month)} ${date}, ${year < 100 ? 2000 + year : year}.`,
     )
     .join("\n");
+}
+
+/** The holidays a year's list names, by how each finds its date. */
+const LISTED_HOLIDAYS: readonly (readonly [
+  name: RegExp,
+  date: (year: number, country: string | undefined) => number | undefined,
+])[] = [
+  [/^new year'?s(?: day)?$/iu, (year) => Date.UTC(year, 0, 1)],
+  [/^(?:martin luther king(?: jr)?|mlk) day$/iu, (year) => nthWeekday(year, 0, 1, 3)],
+  [/^presidents'? day$/iu, (year) => nthWeekday(year, 1, 1, 3)],
+  // The last Monday of May is the one after the 24th.
+  [/^memorial day$/iu, (year) => weekdayFrom(year, 4, 25, 1)],
+  [/^juneteenth$/iu, (year) => Date.UTC(year, 5, 19)],
+  [/^canada day$/iu, (year) => Date.UTC(year, 6, 1)],
+  [/^(?:independence day|july 4th|fourth of july)$/iu, (year) => Date.UTC(year, 6, 4)],
+  [/^labou?r day$/iu, (year) => nthWeekday(year, 8, 1, 1)],
+  [/^veterans day$/iu, (year) => Date.UTC(year, 10, 11)],
+  [
+    /^thanksgiving(?: day)?$/iu,
+    (year, country) =>
+      country === "us"
+        ? nthWeekday(year, 10, 4, 4)
+        : country === "ca"
+          ? nthWeekday(year, 9, 1, 2)
+          : undefined,
+  ],
+  [/^christmas eve$/iu, (year) => Date.UTC(year, 11, 24)],
+  [/^christmas(?: day)?$/iu, (year) => Date.UTC(year, 11, 25)],
+  [/^boxing day$/iu, (year) => Date.UTC(year, 11, 26)],
+  [/^new year'?s eve$/iu, (year) => Date.UTC(year, 11, 31)],
+];
+
+/** The first such weekday on or after a date. */
+function weekdayFrom(year: number, month: number, date: number, weekday: number): number {
+  const from = new Date(Date.UTC(year, month, date));
+  return Date.UTC(year, month, date + ((weekday - from.getUTCDay() + 7) % 7));
+}
+const nthWeekday = (year: number, month: number, weekday: number, nth: number) =>
+  weekdayFrom(year, month, 1 + (nth - 1) * 7, weekday);
+
+/** The holiday's date nearest to `now`, written out, or undefined for one that isn't known. */
+function nearestHoliday(name: string, now: number, country: string | undefined) {
+  const dateIn = LISTED_HOLIDAYS.find(([pattern]) => pattern.test(name))?.[1];
+  const year = new Date(now).getUTCFullYear();
+  const [nearest] = [year - 1, year, year + 1]
+    .flatMap((candidate) => dateIn?.(candidate, country) ?? [])
+    .sort((a, b) => Math.abs(a - now) - Math.abs(b - now));
+  return nearest === undefined
+    ? undefined
+    : new Date(nearest).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
+}
+
+/**
+ * Reads a year's holidays without service, such as "Fictional Transit does not operate on
+ * Memorial Day, Labor Day or Christmas." It gives no dates, so each holiday closes its day nearest
+ * to `now`. A list with a holiday that isn't known stays unread, as does one without a holiday
+ * that moves, which may be about one season.
+ */
+export function standingList(sentence: string, now: number, country: string | undefined) {
+  const { subject, list } = wording().standingList.exec(bareOf(sentence))?.groups ?? {};
+  if (!subject || !list) return undefined;
+  const names = list.split(/,? (?:and|or|&) |, /iu);
+  const days = names.map((name) => nearestHoliday(name, now, country));
+  const isYearly = names.some((name) => /^(?:memorial|labou?r|thanksgiving)/iu.test(name));
+  return days.length < 3 || !isYearly || days.includes(undefined)
+    ? undefined
+    : { subject, sentences: days.map((day) => `No service on ${day}.`) };
+}
+
+/**
+ * True on a weekday when the text says that a holiday on the weekend may be observed, without
+ * saying whether service runs then.
+ */
+export function mayBeObserved(text: string, holidays: Iterable<number>, today: number): boolean {
+  const { observedOn } = wording();
+  const weekends = new Set([...text.matchAll(observedOn)].map((match) => match[1]!.toLowerCase()));
+  return [...holidays].some((holiday) => {
+    const weekday = new Date(holiday).getUTCDay();
+    return weekday === 0
+      ? weekends.has("sunday") && today === holiday + DAY
+      : weekday === 6 &&
+          weekends.has("saturday") &&
+          (today === holiday - DAY || today === holiday + 2 * DAY);
+  });
+}
+
+/**
+ * Reads a list of closed holidays under a line such as "FT will be closed the following dates:".
+ * A row may also say that service ends early, which closes no whole day. Any other row, or a
+ * holiday named twice, leaves the list unread.
+ */
+export function closedHolidays(text: string, now: number, country: string | undefined) {
+  const { closedDates, closedHoliday, earlyHoliday } = wording();
+  const [heading = "", ...rows] = text
+    .split(/\r?\n/u)
+    .map(plain)
+    .filter((line) => line && !/^\[[^\]]*\]\([^)]*\)$/u.test(line) && !isBesideService(line));
+  const subject = closedDates.exec(heading)?.groups?.subject;
+  const listed = rows.map((row) => {
+    const closed = closedHoliday.exec(row)?.groups?.holiday;
+    const holiday = closed ?? earlyHoliday.exec(row)?.groups?.holiday;
+    // One operator's banner misspells it.
+    const name = holiday?.replace(/^chistmas\b/iu, "Christmas");
+    return { day: name && nearestHoliday(name, now, country), isClosed: closed !== undefined };
+  });
+  const days = listed.map(({ day }) => day);
+  if (!subject || days.includes(undefined) || new Set(days).size !== days.length) return undefined;
+  const closed = listed.filter(({ isClosed }) => isClosed);
+  return closed.length === 0
+    ? undefined
+    : { subject, sentences: closed.map(({ day }) => `No service on ${day}.`) };
+}
+
+/** Holidays on which every route but the ones named stops. */
+export function lossExcept(sentence: string) {
+  const { days, kept } =
+    wording().lossExcept.exec(bareOf(sentence).replace(/^(?:br )+/iu, ""))?.groups ?? {};
+  if (!days || !kept) return undefined;
+  const dated = [...days.matchAll(wording().exceptDay)].map(({ groups }) => groups!);
+  return dated.every(({ holiday, date }) => isHolidaysOwn(date!, holiday!))
+    ? {
+        days: dated.map(({ weekday, date }) => `${weekday}, ${date}`),
+        kept: kept.split(/,? (?:and|&) |, /iu),
+      }
+    : undefined;
+}
+
+/** True when a sentence names one of these days by its date or its holiday's full name. */
+export function namesDay(sentence: string, day: number): boolean {
+  const date = new Date(day);
+  const month = MONTHS[date.getUTCMonth()]!;
+  return (
+    new RegExp(String.raw`\b${month}[a-z]*\.? 0?${date.getUTCDate()}(?!\d)`, "iu").test(sentence) ||
+    [...sentence.matchAll(new RegExp(FIXED_HOLIDAY, "giu"))].some(
+      ([name]) => holidayDate(name) === date.toISOString().slice(5, 10),
+    )
+  );
 }
 
 /** The months a holiday that states no date of its own can fall in. */
@@ -572,7 +746,7 @@ export function withoutDayDetails(text: string): string {
     .join("\n");
 }
 
-const withoutWeekday = (day: string) => day.replace(/^\p{L}+, /u, "");
+const withoutWeekday = (day: string) => day.replace(/^\p{L}+,? (?=\p{L})/u, "");
 const bareOf = (sentence: string) => plain(sentence).replace(/[.!]$/u, "");
 
 /** True for a sentence about desks and phone lines alone, or that only gives advice. */

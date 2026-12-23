@@ -307,31 +307,6 @@ function statedOutage(title: string, description: string | undefined, reference:
     : undefined;
 }
 
-const RANGE_DAY = String.raw`(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), ([A-Z][a-z]{2,8})\.? (\d{1,2})`;
-const OUTAGE = new RegExp(
-  String.raw`\bwill not be operating from ${RANGE_DAY},? through ${RANGE_DAY}\.(?=\s|$)`,
-  "u",
-);
-
-/** The days a title says routes stop for, when the notice names no other day. */
-function statedOutage(title: string, description: string | undefined, reference: number) {
-  const [match, firstMonth, firstDay, lastMonth, lastDay] = OUTAGE.exec(title) ?? [];
-  if (!match) return undefined;
-  const range = new RegExp(String.raw`\bfrom ${RANGE_DAY},? through ${RANGE_DAY}`, "gu");
-  const text = `${title}\n${description ?? ""}`;
-  const isSame = [...text.matchAll(range)].every(
-    ([, ...parts]) => parts.join() === [firstMonth, firstDay, lastMonth, lastDay].join(),
-  );
-  const rest = text.replace(range, "");
-  const namesAnother =
-    /\b(?:(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)days?|(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)[a-z]*\.? \d|May \d|\d{1,2}\/\d)|\buntil further notice\b/u.test(
-      rest,
-    );
-  return isSame && !namesAnother
-    ? calendarCaption(`${firstMonth} ${firstDay} - ${lastMonth} ${lastDay}`, reference)
-    : undefined;
-}
-
 // The date must end its sentence, so a range or a list of days is never read as one day.
 const NUMERIC_NO_SERVICE_DAY =
   /\bno service on\s+(?:[\p{L}'’]+(?:\s+[\p{L}'’]+){0,3},\s*)?(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})(?=\s*(?:[.!](?:\s|$)|$))/giu;

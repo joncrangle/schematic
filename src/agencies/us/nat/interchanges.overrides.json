@@ -1185,66 +1185,6 @@
     },
     {
       "left": {
-        "agencyId": "redding-area-bus-authority",
-        "stationId": "sacramento",
-        "stationName": "Sacramento Valley Station"
-      },
-      "right": {
-        "agencyId": "yolobus",
-        "stationId": "downtown-sacramento",
-        "stationName": "Downtown Sacramento"
-      }
-    },
-    {
-      "left": {
-        "agencyId": "amtrak",
-        "stationId": "sacramento",
-        "stationName": "Sacramento"
-      },
-      "right": {
-        "agencyId": "yolobus",
-        "stationId": "downtown-sacramento",
-        "stationName": "Downtown Sacramento"
-      }
-    },
-    {
-      "left": {
-        "agencyId": "flixbus-us",
-        "stationName": "Boise Airport",
-        "feedStopIds": ["e6006498-7498-428e-b01d-6314abe49472"]
-      },
-      "right": {
-        "agencyId": "valley-regional-transit",
-        "stationName": "Boise Airport",
-        "stationId": "airport"
-      }
-    },
-    {
-      "left": {
-        "agencyId": "flixbus-us",
-        "stationName": "Wyoming Valley Mall",
-        "feedStopIds": ["64c807c7-11ac-4e3e-bf39-c64f45f491aa"]
-      },
-      "right": {
-        "agencyId": "lcta",
-        "stationName": "TGI Fridays I",
-        "feedStopIds": ["1612"]
-      }
-    },
-    {
-      "left": {
-        "agencyId": "flixbus-us",
-        "stationName": "Wilkes-Barre (Martz Trailways)",
-        "feedStopIds": ["dfc54e83-ff89-4d94-915c-be1d8bc236b6"]
-      },
-      "right": {
-        "agencyId": "lcta",
-        "stationName": "Intermodal Transit Center",
-        "stationId": "intermodal"
-      }
-    },
-    {
-      "left": {
         "agencyId": "flixbus-us",
         "stationId": "minneapolis",
         "stationName": "Minneapolis"

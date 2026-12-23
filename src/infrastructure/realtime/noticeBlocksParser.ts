@@ -25,6 +25,14 @@ export interface NoticeBlocks {
     readonly postedDates?: true;
     readonly until?: string;
   };
+  /** The line above a list of `December 25, 2026: …` lines, the only wording to read. */
+  readonly datedLines?: string;
+  /** The URL is an index, linking each month's page as `December 2026` and these words. */
+  readonly monthLink?: string;
+  /** The URL is a listing that cuts notices short, so each block's title links to the page to read. */
+  readonly detailPages?: true;
+  /** Also reads what stands outside the page's main content. */
+  readonly wholePage?: true;
   readonly title?: string;
   readonly body?: string;
   readonly emptyTexts?: readonly string[];
@@ -61,6 +69,9 @@ const TOGGLE = /^\+ ?[-−–—]$/;
 /** A whole date with its year, such as `Friday, December 11, 2026`. */
 const DATE_LINE =
   /^(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day,? )?([a-z]{3,9}\.? [0-9]{1,2})(?:st|nd|rd|th)?,? ([0-9]{4})$/i;
+/** A line about its own day or days, such as `November 26-27, 2026: No service`. */
+const DATED_LINE = /^([a-z]{3,9}\.?) ([0-9]{1,2})(?: ?[-–—] ?([0-9]{1,2}))?, ([0-9]{4}): \S/i;
+const DAY_LINE = /^([a-z]{3})[a-z]{0,6}\.? [0-9]{1,2}(?![0-9])[^:]*: \S/i;
 const TITLE_LIMIT = 120;
 
 function find(node: Node, test: (element: Element) => boolean, found: Element[] = []): Element[] {
@@ -137,6 +148,112 @@ function sectioned(
     }
   }
   return sections.map((parts) => `<div ${SECTION}>${parts.join("")}</div>`).join("");
+}
+
+/** The local days that a dated line is about, through the end of the last one. */
+function linePeriod(line: string, timeZone: string) {
+  const [, month, first, last = first, year] = DATED_LINE.exec(line) ?? [];
+  const startsAt = instant(`${month} ${first}, ${year}`, timeZone);
+  const lastDay = Date.UTC(
+    Number(year),
+    MONTHS.indexOf(month?.slice(0, 3).toLowerCase() ?? ""),
+    Number(last),
+  );
+  const endsAt =
+    startsAt === undefined || instant(`${month} ${last}, ${year}`, timeZone) === undefined
+      ? undefined
+      : midnight(lastDay + DAY, timeZone);
+  return startsAt === undefined || endsAt === undefined || endsAt <= startsAt
+    ? undefined
+    : { startsAt, endsAt };
+}
+
+/** True for a line about days of its own, even ones that `linePeriod` can't read. */
+const isDayLine = (line: string) => MONTHS.includes(DAY_LINE.exec(line)?.[1]?.toLowerCase() ?? "");
+
+/** Puts each dated line under the one `heading` in its own block, up to the next bold line. */
+function datedLines(
+  document: Node,
+  isBlock: (element: Element) => boolean,
+  heading: string,
+): string {
+  const lists = find(document, isBlock).flatMap((block) => {
+    const linesOf = (element: Element) => plainText(element).split("\n").filter(Boolean);
+    const headings = new Set(
+      find(block, ({ tagName }) => /^(?:h[1-6]|strong|b)$/.test(tagName)).flatMap(linesOf),
+    );
+    const lines = linesOf(block);
+    return lines.flatMap((line, index) => {
+      if (line !== heading) return [];
+      const list = lines.slice(index + 1);
+      const end = list.findIndex((next) => headings.has(next) && !isDayLine(next));
+      return [end < 0 ? list : list.slice(0, end)];
+    });
+  });
+  if (lists.length !== 1) throw new Error("Dated lines need their one heading");
+  return lists[0]!
+    .filter(isDayLine)
+    .map((line) => line.replaceAll("&", "&amp;").replaceAll("<", "&lt;"))
+    .map((line) => `<div ${SECTION}>${line}</div>`)
+    .join("");
+}
+
+/** Finds the current month's page. Another month's page would miss or misstate today. */
+export function noticeMonthPage(
+  html: string,
+  source: string,
+  now: number,
+  timeZone: string,
+  words: string,
+): string {
+  if (!COMPLETE_PAGE.test(html)) throw new Error("Truncated notice index");
+  const month = new Date(now).toLocaleDateString("en-US", {
+    month: "long",
+    year: "numeric",
+    timeZone,
+  });
+  const name = `${month} ${words}`.toLowerCase();
+  const pages = new Set(
+    find(parse(html), ({ tagName }) => tagName === "a")
+      .filter((anchor) => [name, `${name}s`].includes(plain(anchor).toLowerCase()))
+      .map((anchor) => {
+        const link = webLink(attr(anchor, "href"), source);
+        return link === undefined ? undefined : link.split("#")[0];
+      }),
+  );
+  const [page] = pages;
+  if (
+    pages.size !== 1 ||
+    !page ||
+    new URL(page).origin !== new URL(source).origin ||
+    page === source
+  )
+    throw new Error("No single page for the current month");
+  return page;
+}
+
+/** Finds the page of every notice a listing holds. One without its own page can't be read whole. */
+export function noticeDetailPages(html: string, source: string, blocks: NoticeBlocks): string[] {
+  if (!COMPLETE_PAGE.test(html)) throw new Error("Truncated notice listing");
+  const page = parse(blocks.wholePage ? html : mainContent(html));
+  const listed = find(page, matcher(blocks.block));
+  if (!listed.length) throw new Error("No notice blocks; recovery is unconfirmed");
+  const isTitle =
+    blocks.title === undefined
+      ? ({ tagName }: Element) => /^h[1-6]$/.test(tagName)
+      : matcher(blocks.title);
+  const pages = listed
+    .filter((block) => !blocks.emptyTexts?.includes(plain(block)))
+    .map((block) => {
+      const anchor = find(block, isTitle).flatMap((title) =>
+        find(title, ({ tagName }) => tagName === "a"),
+      )[0];
+      const link = anchor && webLink(attr(anchor, "href"), source);
+      if (!link || new URL(link).origin !== new URL(source).origin)
+        throw new Error("A listed notice has no page of its own");
+      return link;
+    });
+  return [...new Set(pages)];
 }
 
 /** Site builders inline most of a page as scripts, so only the main content is parsed. */
@@ -298,13 +415,16 @@ export function decodeNoticeBlocks(
 ): DecodedFeed {
   if (!(blocks.fragment ? FRAGMENT_END : COMPLETE_PAGE).test(html))
     throw new Error("Truncated notice page");
-  const page = parse(blockLines(mainContent(html)));
+  const page = parse(blockLines(blocks.wholePage ? html : mainContent(html)));
   dropInert(page);
   const { sections } = blocks;
-  const document = sections
-    ? parse(sectioned(page, matcher(blocks.block), sections, now, timeZone))
-    : page;
-  const isBlock = matcher(sections ? `[${SECTION}]` : blocks.block);
+  const isListed = blocks.datedLines !== undefined;
+  const document = isListed
+    ? parse(datedLines(page, matcher(blocks.block), blocks.datedLines!))
+    : sections
+      ? parse(sectioned(page, matcher(blocks.block), sections, now, timeZone))
+      : page;
+  const isBlock = matcher(isListed || sections ? `[${SECTION}]` : blocks.block);
   const isTitle = blocks.title === undefined ? undefined : matcher(blocks.title);
   const isBody = blocks.body === undefined ? undefined : matcher(blocks.body);
   const saysEmpty = (element: Element) => blocks.emptyTexts?.includes(plain(element)) === true;
@@ -343,7 +463,8 @@ export function decodeNoticeBlocks(
           .filter((line) => line && !TOGGLE.test(line))
       : [];
     const wording = bodyLines.length ? bodyLines : lines;
-    const times = period(lines, timeZone, now);
+    const listed = isListed ? linePeriod(lines[0] ?? "", timeZone) : undefined;
+    const times: Period = listed ?? period(lines, timeZone, now);
     const [from, until] = stated ? [Number(stated[1]) * 1000, Number(stated[2]) * 1000] : [0, 0];
     if (until > from && times.startsAt === 0 && times.endsAt === undefined) {
       times.startsAt = from;
@@ -405,7 +526,7 @@ export function decodeNoticeBlocks(
       updatedAt: now,
     });
   }
-  if (!alerts.size && !find(document, saysEmpty).length)
+  if (!alerts.size && !isListed && !find(document, saysEmpty).length)
     throw new Error("No notice blocks; recovery is unconfirmed");
   return {
     header: { version: CATEGORY, timestamp: now },

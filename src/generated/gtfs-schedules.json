@@ -59,15 +59,15 @@
       }
     },
     "bloomington-transit": {
-      "sourceHash": "eaea430123dd21afbe264daf8c7b96d31389b468b374ae646f76d9ab9c09c48f",
+      "sourceHash": "aa97d3ec44e249bed4453d5bfe42d3f877e634f119890eeee2e8936ed3a458e3",
       "serviceDates": {
         "from": "20260823",
-        "to": "20271218"
+        "to": "20271222"
       },
       "packs": [
         {
-          "hash": "b1e19ff62614a1655be25a1c8b9e9ee6266f088d5735aa4a647b7595c8f2deab",
-          "bytes": 87823
+          "hash": "af7ea59a0bcf9d85f85967fa5b22563b2413cb40667b1e4b7399ed0016f48c99",
+          "bytes": 87748
         }
       ],
       "routes": {
@@ -4455,18 +4455,18 @@
       }
     },
     "valley-regional-transit": {
-      "sourceHash": "d728b612a230545467dc68caa428985bfefaa9f2d737dbd1cbb3849b65c78211",
+      "sourceHash": "65d68bd17a10b77b62c0b6decedba6b5110e59852de87b65f674be5848541ae6",
       "serviceDates": {
         "from": "20260608",
-        "to": "20271215"
+        "to": "20271222"
       },
       "packs": [
         {
-          "hash": "4aa9cf3a94bf3fdbe94ee7f12c90c54e99ef5be7e80e3d7b8af5c820b0f1d0d6",
-          "bytes": 224336
+          "hash": "6335e5f9a26cd86f90fc277feb3677e2606bb9d20120df2d0000f7023b9830ea",
+          "bytes": 224413
         },
         {
-          "hash": "334835cf318d3cdffd47649c9e417295af36c51a03f9512a2363166167b20ac4",
+          "hash": "9f768b3e24fb8ec1d0679b5f547add45207deda981090058009dcff6bed4f19a",
           "bytes": 35342
         }
       ],

@@ -972,7 +972,8 @@ function decodeRouteListArticle(
  * Extracts only an explicit date range, excluding nearby historical or planned dates.
  * Days listed after "service on" each get a range, so the days between them stay clear.
  */
-function articleDateRanges(text: string, publicationYear: number): readonly string[] {
+function articleDateRanges(text: string, publication: string): readonly string[] {
+  const publicationYear = Number(/\b(\d{4})\b/u.exec(publication)?.[1]);
   const tokens = text.split(/\s+/u);
   const months = new Set([
     "january",
@@ -1005,6 +1006,13 @@ function articleDateRanges(text: string, publicationYear: number): readonly stri
       (name, index) => [name, index + 1],
     ),
   );
+  const publicationMonth =
+    publication
+      .split(/[^a-z]+/iu)
+      .map((word) => monthNumbers.get(word.toLowerCase().slice(0, 3)))
+      .find((found) => found !== undefined) ?? 0;
+  const monthNumber = (index: number) =>
+    monthNumbers.get(tokens[index].toLowerCase().slice(0, 3)) ?? 0;
   const month = (index: number) =>
     months.has((tokens[index] ?? "").toLowerCase().replace(/\.$/u, ""));
   const day = (index: number) => /^\d{1,2}[,.]?$/u.test(tokens[index] ?? "");
@@ -1025,14 +1033,15 @@ function articleDateRanges(text: string, publicationYear: number): readonly stri
     const ranges: string[] = [];
     let listed = listedDay(index + 1);
     let listYear = publicationYear;
-    let previousMonth = 0;
+    // January, posted in December, is next year's.
+    let previousMonth = publicationMonth - 6;
     while (listed) {
       const stated = /\b\d{4}$/u.exec(listed.date)?.[0];
-      const monthNumber = monthNumbers.get(tokens[listed.start].toLowerCase().slice(0, 3)) ?? 0;
+      const listedMonth = monthNumber(listed.start);
       // A list that runs from December to January crosses into the next year.
       if (stated) listYear = Number(stated);
-      else if (monthNumber < previousMonth) listYear++;
-      previousMonth = monthNumber;
+      else if (listedMonth < previousMonth) listYear++;
+      previousMonth = listedMonth;
       const date = stated ? listed.date : `${listed.date}, ${listYear}`;
       ranges.push(`from ${date} to ${date}`);
       const isJoined = /^(?:and|&)$/iu.test(tokens[listed.end] ?? "");
@@ -1046,9 +1055,22 @@ function articleDateRanges(text: string, publicationYear: number): readonly stri
     let end = index + 3;
     if (year(end)) end++;
     if (tokens[end]?.toLowerCase() !== "to" || !month(end + 1) || !day(end + 2)) continue;
-    end += 3;
-    if (year(end)) end++;
-    return [tokens.slice(index, end).join(" ")];
+    const [first, last] = [index + 1, end + 1].map((at) => ({
+      text: `${tokens[at]} ${Number.parseInt(tokens[at + 1], 10)}`,
+      month: monthNumber(at),
+      order: monthNumber(at) * 100 + Number.parseInt(tokens[at + 1], 10),
+      year: year(at + 2) ? Number.parseInt(tokens[at + 2], 10) : undefined,
+    }));
+    const crossing = Number(last.order < first.order);
+    // A range posted after it began in December started last year.
+    const began = crossing && first.month - publicationMonth > 6 ? -1 : 0;
+    const startYear =
+      first.year ??
+      (last.year === undefined
+        ? publicationYear + (first.month < publicationMonth - 6 ? 1 : began)
+        : last.year - crossing);
+    const endYear = last.year ?? startYear + crossing;
+    return [`from ${first.text}, ${startYear} to ${last.text}, ${endYear}`];
   }
   return [];
 }
@@ -1110,9 +1132,8 @@ function decodePublishedArticle(
   if (!title || !hasNoticeText(`${title} ${description}`))
     throw new Error("Article is not a service notice");
   const publicationText = stripHtml(serializeOuter(publication));
-  const publicationYear = Number(/\b(\d{4})\b/u.exec(publicationText)?.[1]);
   const periodTexts = paragraphs
-    .map((text) => articleDateRanges(text, publicationYear))
+    .map((text) => articleDateRanges(text, publicationText))
     .find((texts) => texts.length > 0);
   if (!periodTexts) throw new Error("Article has no stated retirement");
   const periods = periodTexts.map((text) =>

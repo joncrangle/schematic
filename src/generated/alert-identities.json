@@ -567,6 +567,17 @@
       },
       "tripBuckets": 1
     },
+    "clackamas-connects": {
+      "sourceHash": "da6a7f48e45a1f02d904df9e92936c7eadfeda0ea781f849c70bd14676929238",
+      "generation": "d636ed89133c61b40aff5dd76a15bff0bcbf685218f5c02d68aadc773226cc4e",
+      "trips": {
+        "0": {
+          "hash": "cb9dc738d79a21ce5e418b31aeb79927652169a6393951aa5944696d55ef6e6f",
+          "bytes": 808
+        }
+      },
+      "tripBuckets": 1
+    },
     "clearwater": {
       "sourceHash": "65afaecde311ea08ac230272bf2e68549d371903ef1d666a6114c7c5d634773f",
       "generation": "db533c70ab123915466b78bff8c728dbe5fddbdda4fb59521fc498f2eee0cf22",
@@ -2362,14 +2373,6 @@
         "bytes": 5700
       }
     },
-    "ncrtd": {
-      "sourceHash": "a2b9986e85359324fee193e6b2bff11554d27aa7b15c12397b0dbb232a78498a",
-      "generation": "de5cbd06796c5b5fa0d3870ff92cb284d02da05455f1b2ca4984635f564bc884",
-      "scope": {
-        "hash": "7f5cfeb3e566b58e82e27cb40e735dfeae9a9088865d0a25c23ff887abe62281",
-        "bytes": 5700
-      }
-    },
     "north-okanagan": {
       "sourceHash": "43f028a60974de2a1ad75647f7552619c7e30eac14afc3b094525f95a36110af",
       "generation": "8184699c75f6a3a85a5695b422c6bb31c9550944bff3645b214a78efa306cbf9",
@@ -3647,21 +3650,6 @@
       "tripBuckets": 2
     },
     "translink": {
-      "sourceHash": "a8a554a8deda5ea891226a193e6f896bec4969cbaa2917bd18f9cd2d80d13714",
-      "generation": "2c7d55bcecc14dc9662cb39bdff5b0201280165eec2d36699ce199aa1e6c8c21",
-      "trips": {
-        "0": {
-          "hash": "9a600e8c9ddc2111aa27b1a02436d14ee6041af657f8fe9d6c8f91d2785fc536",
-          "bytes": 52790
-        },
-        "1": {
-          "hash": "22b11da9b4fc0db0abd319602787d3b0e454c8011cd1ee1d4281acbfcded1798",
-          "bytes": 51747
-        }
-      },
-      "tripBuckets": 2
-    },
-    "translink": {
       "sourceHash": "d12ae811c2afa8a04723fd6dcfaa27403115f1473b9fcf0051ef3da51296b588",
       "generation": "456468291856b6c791827179cd4f40d1f9e787366387d8bf8256278288f2dd1b",
       "trips": {
@@ -3980,24 +3968,24 @@
       "tripBuckets": 1
     },
     "valley-regional-transit": {
-      "sourceHash": "d728b612a230545467dc68caa428985bfefaa9f2d737dbd1cbb3849b65c78211",
-      "generation": "f9544bec3bf18037c365419486966174cd55487c7d97dad57b5d97b19e105b89",
+      "sourceHash": "65d68bd17a10b77b62c0b6decedba6b5110e59852de87b65f674be5848541ae6",
+      "generation": "15d92193770ddd7b98e7c4041c13d5dd548f602d0804f467c90a73fef7cbade2",
       "trips": {
         "0": {
-          "hash": "9e93b8389e80fd142cc2041d0b97728bfeaa38cb5c67f116b8d3fe80a3df22a1",
-          "bytes": 40132
+          "hash": "47d4550fa12c53c01b3a815b9dbfee1b86ede336829fa8c46f419da4ab574118",
+          "bytes": 40136
         },
         "1": {
-          "hash": "cabf801b1df181827e93d55f2f7c87483b5c36a6c221502d84d1b8089a342ee5",
-          "bytes": 39623
+          "hash": "7062ea8be3227142f340f6ea6e15ff9cc364bd465e0f0e7cd98d2397504ab4d8",
+          "bytes": 39627
         },
         "2": {
-          "hash": "0e3dc97b7cbc00cefc0b7a2e9e613c34bdb41fadc20fc017e63039913d5a5f92",
-          "bytes": 42715
+          "hash": "08d3f7d10aab6449f0a631fbb8fb3da79b479ad0b4eab8d2da3ca060a1938ed9",
+          "bytes": 42719
         },
         "3": {
-          "hash": "2b948eb4e623eadc4f247bced582fcbee90d3739cfde17286c341691e12aca10",
-          "bytes": 41831
+          "hash": "4d806997d638f04536f28f55038ca0995be9613b8b654699e2198b75d5d01bd8",
+          "bytes": 41835
         }
       },
       "tripBuckets": 4
