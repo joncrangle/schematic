@@ -981,6 +981,8 @@ import marcManifestRaw from "./us/md/marc/manifest.json";
 import marcSchematicRaw from "./us/md/marc/schematic.json";
 import martaRailManifestRaw from "./us/ga/marta-rail/manifest.json";
 import martaRailSchematicRaw from "./us/ga/marta-rail/schematic.json";
+import lewistonTransitManifestRaw from "./us/id/lewiston-transit/manifest.json";
+import lewistonTransitSchematicRaw from "./us/id/lewiston-transit/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1497,4 +1499,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(anchoragePeopleMoverManifestRaw, anchoragePeopleMoverSchematicRaw),
   lazyDefinition(marcManifestRaw, marcSchematicRaw),
   lazyDefinition(martaRailManifestRaw, martaRailSchematicRaw),
+  lazyDefinition(lewistonTransitManifestRaw, lewistonTransitSchematicRaw),
 ];
