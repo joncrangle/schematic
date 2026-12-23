@@ -172,13 +172,28 @@
     ],
     "rules": [
       {
-        "priority": 220,
+        "priority": 230,
         "match": {
-          "textPatterns": ["\\b\\d{2}/\\d{2}/\\d{4}\\s+[^\\n]*\\bno service\\b"]
+          "textPatterns": [
+            "^cata \\d{4} ?- ?holiday schedule:",
+            "^\\*?exceptions may be made for medically necessary shared ride service"
+          ]
         },
         "result": {
-          "kind": "delay",
-          "severity": "degraded"
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 220,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": ["^\\d{2}/\\d{2}/\\d{4} .*\\bno service\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
         }
       },
       {
