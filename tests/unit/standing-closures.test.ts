@@ -613,6 +613,27 @@ describe("closed days, however they are written", () => {
     expect(closed(holidays, "FAT Route 9 does not operate on -")).toEqual([]);
   });
 
+  it("reads the days in brackets beside the holidays without bus service", () => {
+    const rows =
+      "New Years Day (January 1st)\nMemorial Day (Last Monday in May)\nChristmas Day (December 25th)";
+    const title = "NO BUS SERVICE \u2013 Customer Service Center Closed";
+    expect(closed(rows, title)).toEqual(["2026-12-25", "2027-01-01"]);
+    expect(closed(rows.replace("in May", "in June"), title)).toEqual([]);
+  });
+
+  it("closes only the holidays named beside a mistyped weekday and a Spanish copy", () => {
+    const title =
+      "FAT | NO SERVICE Christmas Day & New Year's Day/ NO HAY SERVICIO el D\u00eda de Navidad y D\u00eda de A\u00f1o Nuevo \u{1f381}";
+    const text =
+      "In observance of the Christmas and New Year's Day holidays, there will be no service on Thursday, December 25, 2026 and Friday, January 1, 2027.\n\nEn observanca del los festivos de Navidad y A\u00f1o Nuevo, no habr\u00e1 servicio de autob\u00fas el Jueves, 25 de Diciembre de 2026 y Viernes, 1 de Enero.";
+    expect(closed(text, title)).toEqual(["2026-12-25", "2027-01-01"]);
+    // Between them the notice says that service runs.
+    expect(activeAt("2026-12-28T17:00:00Z", { title, description: text }, manifest)).toMatchObject([
+      { severity: "normal" },
+    ]);
+    expect(closed(text.replaceAll("25", "26"), title)).toEqual([]);
+  });
+
   it("reads a bare list of holidays as closed only for an agency that declares its label", () => {
     const holidays =
       "Holidays: New Years Eve, New Year\u2019s Day, Memorial Day, Thanksgiving, Thanksgiving Friday and Christmas Day and Eve.";

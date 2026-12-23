@@ -56,6 +56,8 @@ import {
   withoutDayLabels,
   withoutJoinedDays,
   withoutSpanishCopy,
+  withoutSpanishTitle,
+  withObservedDays,
   withoutWasteLines,
 } from "./closureWording";
 import { GatedPattern } from "./gatedPattern";
@@ -410,6 +412,13 @@ function withoutOwnName(title: string, { name, shortName }: Agency): string {
   return own ? title.slice(plain(own).length + 1) : title;
 }
 
+/** Leaves out the agency's name set before a title by a bar, as in "FT | No service Christmas Day". */
+function withoutOwnLabel(title: string, agency: Agency): string {
+  const named = plain(title);
+  const rest = withoutOwnName(named, agency);
+  return rest !== named && rest.startsWith("| ") ? rest.slice(2) : named;
+}
+
 /** True only for wording that covers everything the agency runs. */
 function isWholeService(core: string | undefined, agency: Agency): boolean {
   if (!core) return false;
@@ -534,7 +543,7 @@ function holidayClosures(title: string, text: string, agency: Agency, now: numbe
     isTitleRead ||
     isHolidayLabel(title) ||
     key(text).startsWith(key(title.replace(/\s*(?:\u2026|\.{3})$/u, ""))) ||
-    /\b(?:(?:the following|these) holidays:|not (?:operate|run) on ?[-\u2013\u2014:])$/iu.test(
+    /\b(?:(?:the following|these) holidays:|not (?:operate|run) on ?[-\u2013\u2014:]|^no (?:(?:bus|transit) )?service [-\u2013\u2014] .+ closed)$/iu.test(
       title,
     );
   const listed =
@@ -1163,10 +1172,13 @@ function sentenceClosures(
     return days.length === split.length && isInOrder ? split : [sentence];
   };
   // A title that says more than the text is read as another sentence.
-  const title = plain(
-    withoutEmoji(alert.title).replace(
-      / ?\/ ?alerta de servicio\b| (?:&|and) fare-free (?:travel|service|rides)$/iu,
-      "",
+  const title = withoutSpanishTitle(
+    withoutOwnLabel(
+      withoutEmoji(alert.title).replace(
+        / ?\/ ?alerta de servicio\b| (?:&|and) fare-free (?:travel|service|rides)$/iu,
+        "",
+      ),
+      agency,
     ),
   );
   const calendar =
@@ -1215,7 +1227,7 @@ function sentenceClosures(
                                   withoutGreeting(
                                     calendar ??
                                       withDatedWeekdays(
-                                        withoutSpanishCopy(withoutEmoji(text)),
+                                        withObservedDays(withoutSpanishCopy(withoutEmoji(text))),
                                         now,
                                         agency.jurisdiction?.country,
                                       ),
