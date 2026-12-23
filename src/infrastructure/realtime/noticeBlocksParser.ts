@@ -69,6 +69,11 @@ function matcher(selector: string): (element: Element) => boolean {
     tagName === child && !!parentNode && "tagName" in parentNode && isNamed(parentNode);
 }
 const plain = (node: Element) => plainText(node).replace(/\s+/gu, " ").trim();
+/** An editor's leftover link names nothing; a picture or a spoken name may be a route we can't read. */
+const isBlank = (node: Element) =>
+  !plain(node) &&
+  !find(node, (inner) => MEDIA.has(inner.tagName) || !!attr(inner, "aria-label").trim()).length &&
+  !attr(node, "title").trim();
 function dropInert(node: Parent): void {
   node.childNodes = node.childNodes.filter((child) => !INERT.has(child.nodeName));
   for (const child of node.childNodes) if ("childNodes" in child) dropInert(child);
@@ -320,7 +325,7 @@ export function decodeNoticeBlocks(
       effect: "UNKNOWN_EFFECT",
       category,
       sourceFields: { category },
-      routeIds: scope(labels.map(plain), routeNames),
+      routeIds: scope(labels.filter((label) => !isBlank(label)).map(plain), routeNames),
       stopScoped: false,
       startsAt: times.startsAt,
       ...(times.endsAt === undefined ? {} : { endsAt: times.endsAt }),

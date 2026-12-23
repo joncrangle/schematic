@@ -998,7 +998,8 @@ Prefer it to a new parser for one operator's markup. A selector is one `.class`,
   and a page with no other notice reads as partial with none instead of failing.
 - **`routes`** holds published route labels, one per link when it has links. The whole
   label, or its part before a colon, must be a name in `routeNames`. One unknown label
-  makes the notice systemwide. Declare it only where the operator's tags are
+  makes the notice systemwide. A link with no text, picture or accessible name is skipped,
+  and a notice left with no label stays systemwide. Declare it only where the operator's tags are
   complete: Humboldt's news tags name fewer routes than the text does, so its notices stay
   systemwide.
 - **`fragment: true`** reads a bare HTML fragment, such as a Drupal `site_alert`
