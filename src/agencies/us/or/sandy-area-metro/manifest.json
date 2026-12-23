@@ -116,7 +116,18 @@
       "parser": "notice-blocks",
       "url": "https://www.ci.sandy.or.us/transit",
       "noticeBlocks": {
-        "block": ".field-item > p"
+        "block": ".field-item > p",
+        "emptyTexts": [
+          "Happy Holidays!!!",
+          "For information contact the dispatch office at 503.668.3466.",
+          "Sandy's transit department offers several transportation options. These services are designed to accommodate varying levels of accessibility in an integrated transit system. Every effort is made to make the Gresham, Clackamas and Estacada commuter routes (also called fixed route service) accessible and user friendly. We have low-floor vehicles and offer transit training excursions that combine adventure with learning to use the region's transit system. Sandy employs professional dispatch and driving staff who undergo sensitivity training. Sandy Transit works with other city departments such as Planning and Public Works to include curb cuts and braille strips at all intersections along our fixed route.",
+          "Our fixed routes are supported with a demand-response service for door-to-door trips as needed to get to local services. This service also acts as a feeder service to the fixed route. We also offer a free shuttle that provides transportation to local shopping. A higher need of assistance requiring door-to-door service for medical appointments outside of the service area is also available for qualified individuals.",
+          "Sandy Transit has adopted the Oregon Department of Transportation's DBE goal of 8% for fiscal years 2024-2025. To view our plans for the future please review the Sandy Transit Master Plan and the Operations Center Master Plan in Supporting Documents below.",
+          "The Sandy Transit Center is located on Hoffman Street between Proctor Boulevard and Pioneer Boulevard. SAM's fixed route commuter services operate from the transit center. See the schedule for details.",
+          "SAM is free in town! See our Fares page for out of town, SAM rides and ED fares.",
+          "Passio Go is live!!!",
+          "The mobile and web-friendly software will have all the features you currently enjoy including bus location, estimated time of arrival and stop information. In addition, riders will be able to set up customized alerts. Please visit https://passiogo.com/ or download the app (available for iPhone and Android) to learn more."
+        ]
       },
       "coverage": "partial",
       "partialOnFailure": true,

@@ -101,7 +101,12 @@
       "pollIntervalSeconds": 900,
       "noticeBlocks": {
         "block": ".u-carousel-item",
-        "titleRoutes": true
+        "titleRoutes": true,
+        "emptyTexts": [
+          "Route 3 No active detours at this time",
+          "Route 4 No active detours at this time",
+          "Route 5 No active detours at this time"
+        ]
       },
       "routeNames": {
         "1": ["1", "Route 1"],

@@ -112,7 +112,10 @@
       "parser": "notice-blocks",
       "url": "https://www.yubasuttertransit.com/press-releases-service-alerts",
       "noticeBlocks": {
-        "block": ".poc-instance"
+        "block": ".poc-instance",
+        "emptyTexts": [
+          "Stay Informed Would you like to receive all the latest information on Yuba-Sutter Transit's services? Click here to subscribe to our mailing list! Read more »"
+        ]
       },
       "coverage": "partial",
       "partialOnFailure": true,
