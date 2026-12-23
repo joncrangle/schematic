@@ -1,0 +1,1176 @@
+{
+  "viewBoxWidth": 1520,
+  "viewBoxHeight": 1040,
+  "lines": [
+    {
+      "id": "205",
+      "name": "Mesa Brio",
+      "color": "#009EDC",
+      "points": [
+        {
+          "x": 520,
+          "y": 740
+        },
+        {
+          "x": 520,
+          "y": 640
+        },
+        {
+          "x": 400,
+          "y": 520
+        },
+        {
+          "x": 400,
+          "y": 300
+        },
+        {
+          "x": 320,
+          "y": 220
+        },
+        {
+          "x": 180,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "206",
+      "name": "Alameda Brio",
+      "color": "#A0BA24",
+      "points": [
+        {
+          "x": 520,
+          "y": 740
+        },
+        {
+          "x": 960,
+          "y": 740
+        },
+        {
+          "x": 1100,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "207",
+      "name": "Dyer Brio",
+      "color": "#9A3F9A",
+      "points": [
+        {
+          "x": 520,
+          "y": 740
+        },
+        {
+          "x": 520,
+          "y": 640
+        },
+        {
+          "x": 620,
+          "y": 540
+        },
+        {
+          "x": 680,
+          "y": 540
+        },
+        {
+          "x": 780,
+          "y": 440
+        },
+        {
+          "x": 780,
+          "y": 220
+        },
+        {
+          "x": 860,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "208",
+      "name": "Montana Brio",
+      "color": "#FF8000",
+      "points": [
+        {
+          "x": 640,
+          "y": 540
+        },
+        {
+          "x": 820,
+          "y": 540
+        },
+        {
+          "x": 880,
+          "y": 480
+        },
+        {
+          "x": 960,
+          "y": 560
+        },
+        {
+          "x": 960,
+          "y": 620
+        },
+        {
+          "x": 1080,
+          "y": 500
+        },
+        {
+          "x": 1360,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "500",
+      "name": "El Paso Streetcar",
+      "color": "#C0272D",
+      "points": [
+        {
+          "x": 520,
+          "y": 740
+        },
+        {
+          "x": 520,
+          "y": 640
+        },
+        {
+          "x": 400,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "59",
+      "name": "Eastside Connector",
+      "color": "#4C6FFF",
+      "points": [
+        {
+          "x": 520,
+          "y": 740
+        },
+        {
+          "x": 640,
+          "y": 620
+        },
+        {
+          "x": 960,
+          "y": 620
+        }
+      ]
+    },
+    {
+      "id": "60",
+      "name": "Socorro/Zaragoza Bridge",
+      "color": "#8A5FBF",
+      "points": [
+        {
+          "x": 980,
+          "y": 940
+        },
+        {
+          "x": 1040,
+          "y": 940
+        },
+        {
+          "x": 1100,
+          "y": 880
+        },
+        {
+          "x": 1180,
+          "y": 960
+        },
+        {
+          "x": 1320,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Westwind",
+      "color": "#C77F2B",
+      "points": [
+        {
+          "x": 520,
+          "y": 740
+        },
+        {
+          "x": 520,
+          "y": 640
+        },
+        {
+          "x": 400,
+          "y": 520
+        },
+        {
+          "x": 400,
+          "y": 200
+        },
+        {
+          "x": 300,
+          "y": 100
+        },
+        {
+          "x": 240,
+          "y": 100
+        },
+        {
+          "x": 240,
+          "y": 160
+        },
+        {
+          "x": 180,
+          "y": 220
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown-tc",
+      "name": "Downtown Transit Center",
+      "x": 520,
+      "y": 740,
+      "lines": ["205", "206", "207", "500", "59", "14"],
+      "label": {
+        "x": 492,
+        "y": 740,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "franklin-oregon",
+      "name": "Franklin & Oregon",
+      "x": 520,
+      "y": 660,
+      "lines": ["205", "500", "14"],
+      "label": {
+        "x": 492,
+        "y": 660,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "oregon-rio-grande",
+      "name": "Oregon & Rio Grande",
+      "x": 460,
+      "y": 580,
+      "lines": ["205", "500", "14"],
+      "label": {
+        "x": 432,
+        "y": 580,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "glory-road-tc",
+      "name": "Glory Road TC",
+      "x": 400,
+      "y": 520,
+      "lines": ["205", "500", "14"],
+      "label": {
+        "x": 372,
+        "y": 520,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mesa-executive",
+      "name": "Mesa & Executive",
+      "x": 400,
+      "y": 420,
+      "lines": ["205", "14"],
+      "label": {
+        "x": 372,
+        "y": 420,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mesa-festival",
+      "name": "Mesa & Festival",
+      "x": 400,
+      "y": 300,
+      "lines": ["205", "14"],
+      "label": {
+        "x": 372,
+        "y": 300,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mesa-resler",
+      "name": "Mesa & Resler",
+      "x": 280,
+      "y": 220,
+      "lines": ["205"],
+      "label": {
+        "x": 280,
+        "y": 254,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "westside-tc",
+      "name": "Westside TC",
+      "x": 180,
+      "y": 220,
+      "lines": ["205", "14"],
+      "label": {
+        "x": 152,
+        "y": 220,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "shadow-mountain",
+      "name": "Shadow Mountain",
+      "x": 400,
+      "y": 220,
+      "lines": ["14"],
+      "label": {
+        "x": 428,
+        "y": 220,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "westwind-redd",
+      "name": "Westwind & Redd",
+      "x": 300,
+      "y": 100,
+      "lines": ["14"],
+      "label": {
+        "x": 328,
+        "y": 100,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "resler-belvidere",
+      "name": "Resler & Belvidere",
+      "x": 240,
+      "y": 110,
+      "lines": ["14"],
+      "label": {
+        "x": 212,
+        "y": 110,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "montana-st-vrain",
+      "name": "Montana & St Vrain",
+      "x": 570,
+      "y": 590,
+      "lines": ["207"],
+      "label": {
+        "x": 596,
+        "y": 608,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "five-points",
+      "name": "Five Points TC",
+      "x": 660,
+      "y": 540,
+      "lines": ["207", "208"],
+      "label": {
+        "x": 660,
+        "y": 512,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "dyer-van-buren",
+      "name": "Dyer & Van Buren",
+      "x": 780,
+      "y": 430,
+      "lines": ["207"],
+      "label": {
+        "x": 808,
+        "y": 430,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dyer-broaddus",
+      "name": "Dyer & Broaddus",
+      "x": 780,
+      "y": 330,
+      "lines": ["207"],
+      "label": {
+        "x": 808,
+        "y": 330,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dyer-hercules",
+      "name": "Dyer & Hercules",
+      "x": 780,
+      "y": 230,
+      "lines": ["207"],
+      "label": {
+        "x": 808,
+        "y": 230,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "northgate-tc",
+      "name": "Northgate TC",
+      "x": 860,
+      "y": 140,
+      "lines": ["207"],
+      "label": {
+        "x": 888,
+        "y": 140,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "montana-geronimo",
+      "name": "Montana & Geronimo",
+      "x": 780,
+      "y": 540,
+      "lines": ["208"],
+      "label": {
+        "x": 780,
+        "y": 574,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "airport",
+      "name": "El Paso Airport",
+      "x": 880,
+      "y": 480,
+      "lines": ["208"],
+      "label": {
+        "x": 880,
+        "y": 452,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eastside-tc",
+      "name": "Eastside TC",
+      "x": 960,
+      "y": 620,
+      "lines": ["208", "59"],
+      "label": {
+        "x": 960,
+        "y": 654,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "montana-mcrae",
+      "name": "Montana & McRae",
+      "x": 1080,
+      "y": 500,
+      "lines": ["208"],
+      "label": {
+        "x": 1080,
+        "y": 472,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "montana-lee-trevino",
+      "name": "Montana & Lee Trevino",
+      "x": 1200,
+      "y": 500,
+      "lines": ["208"],
+      "label": {
+        "x": 1200,
+        "y": 534,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "montana-saul-kleinfeld",
+      "name": "Montana & Saul Kleinfeld",
+      "x": 1280,
+      "y": 500,
+      "lines": ["208"],
+      "label": {
+        "x": 1280,
+        "y": 472,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "upper-east-side-tc",
+      "name": "Upper East Side TC",
+      "x": 1360,
+      "y": 500,
+      "lines": ["208"],
+      "label": {
+        "x": 1360,
+        "y": 534,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "alameda-copia",
+      "name": "Alameda & Copia",
+      "x": 680,
+      "y": 740,
+      "lines": ["206"],
+      "label": {
+        "x": 680,
+        "y": 774,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "alameda-buena-vista",
+      "name": "Alameda & Buena Vista",
+      "x": 820,
+      "y": 740,
+      "lines": ["206"],
+      "label": {
+        "x": 820,
+        "y": 774,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "alameda-george-orr",
+      "name": "Alameda & George Orr",
+      "x": 940,
+      "y": 740,
+      "lines": ["206"],
+      "label": {
+        "x": 940,
+        "y": 712,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "alameda-carolina",
+      "name": "Alameda & Carolina",
+      "x": 1000,
+      "y": 780,
+      "lines": ["206"],
+      "label": {
+        "x": 1028,
+        "y": 780,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "alameda-san-vicente",
+      "name": "Alameda & San Vicente",
+      "x": 1050,
+      "y": 830,
+      "lines": ["206"],
+      "label": {
+        "x": 1078,
+        "y": 830,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mission-valley-tc",
+      "name": "Mission Valley TC",
+      "x": 1100,
+      "y": 880,
+      "lines": ["206", "60"],
+      "label": {
+        "x": 1128,
+        "y": 880,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "zaragoza-bridge",
+      "name": "Zaragoza Bridge",
+      "x": 980,
+      "y": 940,
+      "lines": ["60"],
+      "label": {
+        "x": 952,
+        "y": 940,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "nevarez-staubach",
+      "name": "Nevarez & Staubach",
+      "x": 1320,
+      "y": 960,
+      "lines": ["60"],
+      "label": {
+        "x": 1320,
+        "y": 994,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "205": [
+      "downtown-tc",
+      "franklin-oregon",
+      "oregon-rio-grande",
+      "glory-road-tc",
+      "mesa-executive",
+      "mesa-festival",
+      "mesa-resler",
+      "westside-tc"
+    ],
+    "206": [
+      "downtown-tc",
+      "alameda-copia",
+      "alameda-buena-vista",
+      "alameda-george-orr",
+      "alameda-carolina",
+      "alameda-san-vicente",
+      "mission-valley-tc"
+    ],
+    "207": [
+      "downtown-tc",
+      "montana-st-vrain",
+      "five-points",
+      "dyer-van-buren",
+      "dyer-broaddus",
+      "dyer-hercules",
+      "northgate-tc"
+    ],
+    "208": [
+      "five-points",
+      "montana-geronimo",
+      "airport",
+      "eastside-tc",
+      "montana-mcrae",
+      "montana-lee-trevino",
+      "montana-saul-kleinfeld",
+      "upper-east-side-tc"
+    ],
+    "500": ["downtown-tc", "franklin-oregon", "oregon-rio-grande", "glory-road-tc"],
+    "59": ["downtown-tc", "eastside-tc"],
+    "60": ["zaragoza-bridge", "mission-valley-tc", "nevarez-staubach"],
+    "14": [
+      "downtown-tc",
+      "franklin-oregon",
+      "oregon-rio-grande",
+      "glory-road-tc",
+      "mesa-executive",
+      "mesa-festival",
+      "shadow-mountain",
+      "westwind-redd",
+      "resler-belvidere",
+      "westside-tc"
+    ]
+  },
+  "stationAliases": {
+    "id:4002": "downtown-tc",
+    "id:4003": "downtown-tc",
+    "id:4007": "downtown-tc",
+    "id:4012": "downtown-tc",
+    "id:4279": "downtown-tc",
+    "id:3843": "franklin-oregon",
+    "id:4049": "franklin-oregon",
+    "id:4317": "franklin-oregon",
+    "id:4316": "franklin-oregon",
+    "id:344": "franklin-oregon",
+    "id:4336": "franklin-oregon",
+    "id:4155": "oregon-rio-grande",
+    "id:4170": "oregon-rio-grande",
+    "id:4334": "oregon-rio-grande",
+    "id:4335": "oregon-rio-grande",
+    "id:343": "oregon-rio-grande",
+    "id:4134": "oregon-rio-grande",
+    "id:3964": "oregon-rio-grande",
+    "id:4135": "oregon-rio-grande",
+    "id:4069": "glory-road-tc",
+    "id:4070": "glory-road-tc",
+    "id:4168": "glory-road-tc",
+    "id:4281": "glory-road-tc",
+    "id:4157": "mesa-executive",
+    "id:4166": "mesa-executive",
+    "id:41": "mesa-executive",
+    "id:809": "mesa-executive",
+    "id:795": "mesa-executive",
+    "id:4159": "mesa-festival",
+    "id:4164": "mesa-festival",
+    "id:4183": "mesa-festival",
+    "id:814": "mesa-festival",
+    "id:303": "mesa-festival",
+    "id:4162": "mesa-resler",
+    "id:315": "mesa-resler",
+    "id:4022": "westside-tc",
+    "id:4023": "westside-tc",
+    "id:2530": "shadow-mountain",
+    "id:2579": "shadow-mountain",
+    "id:3635": "shadow-mountain",
+    "id:2578": "shadow-mountain",
+    "id:2531": "shadow-mountain",
+    "id:2577": "shadow-mountain",
+    "id:2542": "westwind-redd",
+    "id:2551": "westwind-redd",
+    "id:2723": "resler-belvidere",
+    "id:2692": "resler-belvidere",
+    "id:4367": "montana-st-vrain",
+    "id:4382": "montana-st-vrain",
+    "id:668": "five-points",
+    "id:1832": "five-points",
+    "id:4370": "dyer-van-buren",
+    "id:4379": "dyer-van-buren",
+    "id:4371": "dyer-broaddus",
+    "id:4378": "dyer-broaddus",
+    "id:4373": "dyer-hercules",
+    "id:4376": "dyer-hercules",
+    "id:4305": "northgate-tc",
+    "id:746": "montana-geronimo",
+    "id:4447": "montana-geronimo",
+    "id:4435": "airport",
+    "id:1798": "eastside-tc",
+    "id:4436": "eastside-tc",
+    "id:4437": "eastside-tc",
+    "id:4449": "montana-mcrae",
+    "id:2840": "montana-mcrae",
+    "id:4444": "montana-lee-trevino",
+    "id:4445": "montana-lee-trevino",
+    "id:4450": "montana-saul-kleinfeld",
+    "id:4453": "montana-saul-kleinfeld",
+    "id:4074": "upper-east-side-tc",
+    "id:4344": "alameda-copia",
+    "id:4363": "alameda-copia",
+    "id:4346": "alameda-buena-vista",
+    "id:4361": "alameda-buena-vista",
+    "id:4349": "alameda-george-orr",
+    "id:4358": "alameda-george-orr",
+    "id:4350": "alameda-carolina",
+    "id:4357": "alameda-carolina",
+    "id:4352": "alameda-san-vicente",
+    "id:4355": "alameda-san-vicente",
+    "id:4052": "mission-valley-tc",
+    "id:4391": "mission-valley-tc",
+    "id:2200": "zaragoza-bridge",
+    "id:4090": "nevarez-staubach"
+  },
+  "badges": [
+    {
+      "line": "205",
+      "num": "205",
+      "x": 340,
+      "y": 240,
+      "color": "#009EDC",
+      "textColor": "#000000"
+    },
+    {
+      "line": "206",
+      "num": "206",
+      "x": 750,
+      "y": 740,
+      "color": "#A0BA24",
+      "textColor": "#000000"
+    },
+    {
+      "line": "207",
+      "num": "207",
+      "x": 780,
+      "y": 280,
+      "color": "#9A3F9A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "208",
+      "num": "208",
+      "x": 720,
+      "y": 540,
+      "color": "#FF8000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "500",
+      "num": "500",
+      "x": 430,
+      "y": 550,
+      "color": "#C0272D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "59",
+      "num": "59",
+      "x": 800,
+      "y": 620,
+      "color": "#4C6FFF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "60",
+      "num": "60",
+      "x": 1250,
+      "y": 960,
+      "color": "#8A5FBF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 350,
+      "y": 150,
+      "color": "#C77F2B",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1520,
+      "minY": 0,
+      "maxY": 1040
+    },
+    "minZoom": 0.5,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -106.564538,
+    "refLonEast": -106.249247,
+    "refXWest": 180,
+    "refXEast": 1360,
+    "refLatNorth": 31.876408,
+    "refLatSouth": 31.664181,
+    "refYNorth": 140,
+    "refYSouth": 960
+  },
+  "stationIndex": [
+    {
+      "id": "airport",
+      "schematicId": "airport",
+      "name": "El Paso Airport",
+      "lat": 31.798716,
+      "lon": -106.397803,
+      "lines": ["208"],
+      "platformIds": ["4435"],
+      "departureRouteIds": ["208", "50"]
+    },
+    {
+      "id": "alameda-buena-vista",
+      "schematicId": "alameda-buena-vista",
+      "name": "Alameda & Buena Vista",
+      "lat": 31.767822,
+      "lon": -106.422915,
+      "lines": ["206"],
+      "platformIds": ["4346", "4361"],
+      "departureRouteIds": ["206", "65"]
+    },
+    {
+      "id": "alameda-carolina",
+      "schematicId": "alameda-carolina",
+      "name": "Alameda & Carolina",
+      "lat": 31.741307,
+      "lon": -106.377071,
+      "lines": ["206"],
+      "platformIds": ["119", "4350", "4357"],
+      "departureRouteIds": ["206", "61"]
+    },
+    {
+      "id": "alameda-copia",
+      "schematicId": "alameda-copia",
+      "name": "Alameda & Copia",
+      "lat": 31.77331,
+      "lon": -106.450842,
+      "lines": ["206"],
+      "platformIds": ["4344", "4363"],
+      "departureRouteIds": ["206"]
+    },
+    {
+      "id": "alameda-george-orr",
+      "schematicId": "alameda-george-orr",
+      "name": "Alameda & George Orr",
+      "lat": 31.75326,
+      "lon": -106.391865,
+      "lines": ["206"],
+      "platformIds": ["4349", "4358"],
+      "departureRouteIds": ["206"]
+    },
+    {
+      "id": "alameda-san-vicente",
+      "schematicId": "alameda-san-vicente",
+      "name": "Alameda & San Vicente",
+      "lat": 31.723057,
+      "lon": -106.35558,
+      "lines": ["206"],
+      "platformIds": ["4352", "4355"],
+      "departureRouteIds": ["206"]
+    },
+    {
+      "id": "downtown-tc",
+      "schematicId": "downtown-tc",
+      "name": "Downtown Transit Center",
+      "lat": 31.753584,
+      "lon": -106.489253,
+      "lines": ["14", "205", "206", "207", "500", "59"],
+      "platformIds": ["4002", "4003", "4007", "4012", "4279"],
+      "departureRouteIds": ["14", "205", "206", "207", "500", "59"]
+    },
+    {
+      "id": "dyer-broaddus",
+      "schematicId": "dyer-broaddus",
+      "name": "Dyer & Broaddus",
+      "lat": 31.830305,
+      "lon": -106.445091,
+      "lines": ["207"],
+      "platformIds": ["4371", "4378"],
+      "departureRouteIds": ["207"]
+    },
+    {
+      "id": "dyer-hercules",
+      "schematicId": "dyer-hercules",
+      "name": "Dyer & Hercules",
+      "lat": 31.855247,
+      "lon": -106.437642,
+      "lines": ["207"],
+      "platformIds": ["4373", "4376", "675", "70"],
+      "departureRouteIds": ["207", "35"]
+    },
+    {
+      "id": "dyer-van-buren",
+      "schematicId": "dyer-van-buren",
+      "name": "Dyer & Van Buren",
+      "lat": 31.812942,
+      "lon": -106.444656,
+      "lines": ["207"],
+      "platformIds": ["4370", "4379"],
+      "departureRouteIds": ["207"]
+    },
+    {
+      "id": "eastside-tc",
+      "schematicId": "eastside-tc",
+      "name": "Eastside TC",
+      "lat": 31.779411,
+      "lon": -106.385169,
+      "lines": ["208", "59"],
+      "platformIds": ["1798", "4436", "4437"],
+      "departureRouteIds": ["208", "59"]
+    },
+    {
+      "id": "five-points",
+      "schematicId": "five-points",
+      "name": "Five Points TC",
+      "lat": 31.782514,
+      "lon": -106.462455,
+      "lines": ["207", "208"],
+      "platformIds": ["1832", "668"],
+      "departureRouteIds": ["207", "208"]
+    },
+    {
+      "id": "franklin-oregon",
+      "schematicId": "franklin-oregon",
+      "name": "Franklin & Oregon",
+      "lat": 31.761437,
+      "lon": -106.490888,
+      "lines": ["14", "205", "500"],
+      "platformIds": ["344", "3843", "4049", "4316", "4317", "4336"],
+      "departureRouteIds": ["14", "15", "205", "34", "500"]
+    },
+    {
+      "id": "glory-road-tc",
+      "schematicId": "glory-road-tc",
+      "name": "Glory Road TC",
+      "lat": 31.776525,
+      "lon": -106.504,
+      "lines": ["14", "205", "500"],
+      "platformIds": ["4069", "4070", "4168", "4281"],
+      "departureRouteIds": ["10", "14", "15", "205", "500"]
+    },
+    {
+      "id": "mesa-executive",
+      "schematicId": "mesa-executive",
+      "name": "Mesa & Executive",
+      "lat": 31.797897,
+      "lon": -106.510963,
+      "lines": ["14", "205"],
+      "platformIds": ["41", "4157", "4166", "795", "809"],
+      "departureRouteIds": ["14", "15", "205"]
+    },
+    {
+      "id": "mesa-festival",
+      "schematicId": "mesa-festival",
+      "name": "Mesa & Festival",
+      "lat": 31.813898,
+      "lon": -106.512965,
+      "lines": ["14", "205"],
+      "platformIds": ["303", "304", "4159", "4164", "4183", "814"],
+      "departureRouteIds": ["14", "15", "205"]
+    },
+    {
+      "id": "mesa-resler",
+      "schematicId": "mesa-resler",
+      "name": "Mesa & Resler",
+      "lat": 31.835884,
+      "lon": -106.552163,
+      "lines": ["205"],
+      "platformIds": ["315", "4162"],
+      "departureRouteIds": ["205"]
+    },
+    {
+      "id": "mission-valley-tc",
+      "schematicId": "mission-valley-tc",
+      "name": "Mission Valley TC",
+      "lat": 31.692961,
+      "lon": -106.328566,
+      "lines": ["206", "60"],
+      "platformIds": ["4052", "4391"],
+      "departureRouteIds": ["206", "60", "61", "69"]
+    },
+    {
+      "id": "montana-geronimo",
+      "schematicId": "montana-geronimo",
+      "name": "Montana & Geronimo",
+      "lat": 31.786061,
+      "lon": -106.412051,
+      "lines": ["208"],
+      "platformIds": ["4447", "746"],
+      "departureRouteIds": ["208", "50"]
+    },
+    {
+      "id": "montana-lee-trevino",
+      "schematicId": "montana-lee-trevino",
+      "name": "Montana & Lee Trevino",
+      "lat": 31.799233,
+      "lon": -106.321765,
+      "lines": ["208"],
+      "platformIds": ["2829", "4444", "4445"],
+      "departureRouteIds": ["208", "50"]
+    },
+    {
+      "id": "montana-mcrae",
+      "schematicId": "montana-mcrae",
+      "name": "Montana & McRae",
+      "lat": 31.794739,
+      "lon": -106.359025,
+      "lines": ["208"],
+      "platformIds": ["2840", "4449"],
+      "departureRouteIds": ["208", "50"]
+    },
+    {
+      "id": "montana-saul-kleinfeld",
+      "schematicId": "montana-saul-kleinfeld",
+      "name": "Montana & Saul Kleinfeld",
+      "lat": 31.804059,
+      "lon": -106.284898,
+      "lines": ["208"],
+      "platformIds": ["3751", "4450", "4453"],
+      "departureRouteIds": ["208", "50"]
+    },
+    {
+      "id": "montana-st-vrain",
+      "schematicId": "montana-st-vrain",
+      "name": "Montana & St Vrain",
+      "lat": 31.767777,
+      "lon": -106.48551,
+      "lines": ["207"],
+      "platformIds": ["207", "4367", "4382"],
+      "departureRouteIds": ["207", "35"]
+    },
+    {
+      "id": "nevarez-staubach",
+      "schematicId": "nevarez-staubach",
+      "name": "Nevarez & Staubach",
+      "lat": 31.664181,
+      "lon": -106.300951,
+      "lines": ["60"],
+      "platformIds": ["4090"],
+      "departureRouteIds": ["60"]
+    },
+    {
+      "id": "northgate-tc",
+      "schematicId": "northgate-tc",
+      "name": "Northgate TC",
+      "lat": 31.876408,
+      "lon": -106.420595,
+      "lines": ["207"],
+      "platformIds": ["4305"],
+      "departureRouteIds": ["207"]
+    },
+    {
+      "id": "oregon-rio-grande",
+      "schematicId": "oregon-rio-grande",
+      "name": "Oregon & Rio Grande",
+      "lat": 31.76427,
+      "lon": -106.493344,
+      "lines": ["14", "205", "500"],
+      "platformIds": ["343", "3964", "4134", "4135", "4155", "4170", "4334", "4335"],
+      "departureRouteIds": ["14", "15", "205", "500"]
+    },
+    {
+      "id": "resler-belvidere",
+      "schematicId": "resler-belvidere",
+      "name": "Resler & Belvidere",
+      "lat": 31.852023,
+      "lon": -106.555208,
+      "lines": ["14"],
+      "platformIds": ["2692", "2723"],
+      "departureRouteIds": ["14", "19"]
+    },
+    {
+      "id": "shadow-mountain",
+      "schematicId": "shadow-mountain",
+      "name": "Shadow Mountain",
+      "lat": 31.830713,
+      "lon": -106.525999,
+      "lines": ["14"],
+      "platformIds": ["2530", "2531", "2577", "2578", "2579", "3635"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "upper-east-side-tc",
+      "schematicId": "upper-east-side-tc",
+      "name": "Upper East Side TC",
+      "lat": 31.79579,
+      "lon": -106.249247,
+      "lines": ["208"],
+      "platformIds": ["4074"],
+      "departureRouteIds": ["208"]
+    },
+    {
+      "id": "westside-tc",
+      "schematicId": "westside-tc",
+      "name": "Westside TC",
+      "lat": 31.83457,
+      "lon": -106.564786,
+      "lines": ["14", "205"],
+      "platformIds": ["4022", "4023"],
+      "departureRouteIds": ["14", "205"]
+    },
+    {
+      "id": "westwind-redd",
+      "schematicId": "westwind-redd",
+      "name": "Westwind & Redd",
+      "lat": 31.86161,
+      "lon": -106.550084,
+      "lines": ["14"],
+      "platformIds": ["2542", "2551"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "zaragoza-bridge",
+      "schematicId": "zaragoza-bridge",
+      "name": "Zaragoza Bridge",
+      "lat": 31.674634,
+      "lon": -106.334546,
+      "lines": ["60"],
+      "platformIds": ["2200"],
+      "departureRouteIds": ["60", "89"]
+    }
+  ]
+}
