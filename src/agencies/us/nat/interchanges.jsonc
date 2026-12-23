@@ -4907,29 +4907,6 @@
     }
   },
   {
-    "id": "amtrak-lewis-county-transit-centraliaamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Centralia Amtrak Station",
-        "feedStopIds": [
-          "CTL"
-        ]
-      },
-      {
-        "agencyId": "lewis-county-transit",
-        "stationName": "Tower Ave & Cherry St",
-        "stationId": "tower",
-        "feedStopIds": [
-          "3460575",
-          "3460611",
-          "4223966",
-          "4259961"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-lynx-sunrail-kissimmeeamtrak",
     "endpoints": [
       {
@@ -6298,6 +6275,23 @@
           "171",
           "172"
         ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-sunrail-deland",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "DeLand",
+        "feedStopIds": [
+          "DLD"
+        ]
+      },
+      {
+        "agencyId": "sunrail",
+        "stationName": "DeLand",
+        "stationId": "deland"
       }
     ]
   },
