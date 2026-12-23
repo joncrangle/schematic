@@ -1,0 +1,516 @@
+{
+  "viewBoxWidth": 1200,
+  "viewBoxHeight": 880,
+  "lines": [
+    {
+      "id": "1",
+      "name": "Route 1",
+      "color": "#E67373",
+      "points": [
+        {
+          "x": 760,
+          "y": 380
+        },
+        {
+          "x": 620,
+          "y": 380
+        },
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 500,
+          "y": 640
+        },
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 620,
+          "y": 380
+        },
+        {
+          "x": 620,
+          "y": 200
+        },
+        {
+          "x": 820,
+          "y": 200
+        },
+        {
+          "x": 820,
+          "y": 120
+        },
+        {
+          "x": 960,
+          "y": 120
+        },
+        {
+          "x": 960,
+          "y": 200
+        },
+        {
+          "x": 760,
+          "y": 200
+        },
+        {
+          "x": 760,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Route 2",
+      "color": "#DA9A23",
+      "points": [
+        {
+          "x": 760,
+          "y": 380
+        },
+        {
+          "x": 760,
+          "y": 700
+        },
+        {
+          "x": 700,
+          "y": 760
+        },
+        {
+          "x": 420,
+          "y": 760
+        },
+        {
+          "x": 700,
+          "y": 760
+        },
+        {
+          "x": 760,
+          "y": 700
+        },
+        {
+          "x": 760,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Route 3",
+      "color": "#9DA6C2",
+      "points": [
+        {
+          "x": 760,
+          "y": 380
+        },
+        {
+          "x": 880,
+          "y": 380
+        },
+        {
+          "x": 960,
+          "y": 300
+        },
+        {
+          "x": 960,
+          "y": 200
+        },
+        {
+          "x": 1080,
+          "y": 200
+        },
+        {
+          "x": 1080,
+          "y": 500
+        },
+        {
+          "x": 960,
+          "y": 500
+        },
+        {
+          "x": 840,
+          "y": 380
+        },
+        {
+          "x": 760,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Route 5",
+      "color": "#D4D102",
+      "points": [
+        {
+          "x": 140,
+          "y": 200
+        },
+        {
+          "x": 140,
+          "y": 680
+        },
+        {
+          "x": 220,
+          "y": 760
+        },
+        {
+          "x": 420,
+          "y": 760
+        },
+        {
+          "x": 420,
+          "y": 720
+        },
+        {
+          "x": 380,
+          "y": 680
+        },
+        {
+          "x": 220,
+          "y": 680
+        },
+        {
+          "x": 140,
+          "y": 600
+        },
+        {
+          "x": 140,
+          "y": 200
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "city-hall",
+      "name": "City Hall",
+      "x": 760,
+      "y": 380,
+      "lines": ["1", "2", "3"],
+      "label": {
+        "x": 738,
+        "y": 420,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "atlantic-garvey",
+      "name": "Atlantic / Garvey",
+      "x": 620,
+      "y": 380,
+      "lines": ["1"],
+      "label": {
+        "x": 590,
+        "y": 348,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "atlantic-brightwood",
+      "name": "Atlantic / Brightwood",
+      "x": 500,
+      "y": 610,
+      "lines": ["1"],
+      "label": {
+        "x": 528,
+        "y": 614,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hellman-alhambra",
+      "name": "Hellman / Alhambra",
+      "x": 900,
+      "y": 120,
+      "lines": ["1"],
+      "label": {
+        "x": 900,
+        "y": 88,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "emerson-alhambra",
+      "name": "Emerson / Alhambra",
+      "x": 960,
+      "y": 200,
+      "lines": ["1", "3"],
+      "label": {
+        "x": 940,
+        "y": 238,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "elizabeth-garvey",
+      "name": "Elizabeth / Garvey",
+      "x": 1080,
+      "y": 330,
+      "lines": ["3"],
+      "label": {
+        "x": 1056,
+        "y": 334,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "orange-graves",
+      "name": "Orange / Graves",
+      "x": 1080,
+      "y": 500,
+      "lines": ["3"],
+      "label": {
+        "x": 1080,
+        "y": 544,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "riggin-garfield",
+      "name": "Riggin / Garfield",
+      "x": 760,
+      "y": 700,
+      "lines": ["2"],
+      "label": {
+        "x": 788,
+        "y": 704,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "elac",
+      "name": "ELAC Transit Center",
+      "x": 420,
+      "y": 760,
+      "lines": ["2", "5"],
+      "label": {
+        "x": 420,
+        "y": 810,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "corporate-center",
+      "name": "Corporate Center",
+      "x": 140,
+      "y": 500,
+      "lines": ["5"],
+      "label": {
+        "x": 166,
+        "y": 504,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "csula",
+      "name": "Cal State LA",
+      "x": 140,
+      "y": 200,
+      "lines": ["5"],
+      "label": {
+        "x": 140,
+        "y": 160,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "1": [
+      "city-hall",
+      "atlantic-garvey",
+      "atlantic-brightwood",
+      "hellman-alhambra",
+      "emerson-alhambra"
+    ],
+    "2": ["city-hall", "riggin-garfield", "elac"],
+    "3": ["city-hall", "emerson-alhambra", "elizabeth-garvey", "orange-graves"],
+    "5": ["csula", "corporate-center", "elac"]
+  },
+  "stationAliases": {
+    "id:132744": "city-hall",
+    "id:133928": "atlantic-garvey",
+    "id:132644": "atlantic-garvey",
+    "id:194721": "atlantic-brightwood",
+    "id:195069": "hellman-alhambra",
+    "id:128765": "emerson-alhambra",
+    "id:132668": "emerson-alhambra",
+    "id:132769": "elizabeth-garvey",
+    "id:132666": "elizabeth-garvey",
+    "id:132720": "orange-graves",
+    "id:219585": "riggin-garfield",
+    "id:132706": "riggin-garfield",
+    "id:133930": "elac",
+    "id:132661": "corporate-center",
+    "id:132660": "corporate-center",
+    "id:158943": "csula"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 556,
+      "y": 412,
+      "color": "#E67373",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 794,
+      "y": 590,
+      "color": "#DA9A23",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 1114,
+      "y": 420,
+      "color": "#9DA6C2",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 106,
+      "y": 370,
+      "color": "#D4D102",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1180,
+      "minY": 50,
+      "maxY": 840
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -118.1684,
+    "refLonEast": -118.1095,
+    "refXWest": 140,
+    "refXEast": 1080,
+    "refLatNorth": 34.0698,
+    "refLatSouth": 34.0376,
+    "refYNorth": 120,
+    "refYSouth": 760
+  },
+  "stationIndex": [
+    {
+      "id": "194721",
+      "schematicId": "atlantic-brightwood",
+      "name": "Atlantic / Brightwood",
+      "lat": 34.04195,
+      "lon": -118.14176,
+      "lines": ["1"],
+      "platformIds": ["194721"],
+      "departureRouteIds": ["4556"]
+    },
+    {
+      "id": "atlantic-garvey",
+      "schematicId": "atlantic-garvey",
+      "name": "Atlantic / Garvey",
+      "lat": 34.062800974,
+      "lon": -118.13409094,
+      "lines": ["1"],
+      "platformIds": ["132644", "133928"],
+      "departureRouteIds": ["4556"]
+    },
+    {
+      "id": "158943",
+      "schematicId": "csula",
+      "name": "Cal State LA",
+      "lat": 34.06321,
+      "lon": -118.16841,
+      "lines": ["5"],
+      "platformIds": ["158943"],
+      "departureRouteIds": ["4560"]
+    },
+    {
+      "id": "city-hall",
+      "schematicId": "city-hall",
+      "name": "City Hall",
+      "lat": 34.0598789,
+      "lon": -118.1257539,
+      "lines": ["1", "2", "3"],
+      "platformIds": ["132743", "132744"],
+      "departureRouteIds": ["4556", "4557", "4558"]
+    },
+    {
+      "id": "corporate-center",
+      "schematicId": "corporate-center",
+      "name": "Corporate Center",
+      "lat": 34.0465412,
+      "lon": -118.1664543,
+      "lines": ["5"],
+      "platformIds": ["132660", "132661"],
+      "departureRouteIds": ["4560"]
+    },
+    {
+      "id": "133930",
+      "schematicId": "elac",
+      "name": "ELAC Transit Center",
+      "lat": 34.040055988,
+      "lon": -118.146009759,
+      "lines": ["2", "5"],
+      "platformIds": ["133930"],
+      "departureRouteIds": ["4557", "4560"]
+    },
+    {
+      "id": "elizabeth-garvey",
+      "schematicId": "elizabeth-garvey",
+      "name": "Elizabeth / Garvey",
+      "lat": 34.0628266,
+      "lon": -118.1092999,
+      "lines": ["3"],
+      "platformIds": ["132666", "132769"],
+      "departureRouteIds": ["4558"]
+    },
+    {
+      "id": "emerson-alhambra",
+      "schematicId": "emerson-alhambra",
+      "name": "Emerson / Alhambra",
+      "lat": 34.0661248,
+      "lon": -118.1164139,
+      "lines": ["1", "3"],
+      "platformIds": ["128765", "132668"],
+      "departureRouteIds": ["4556", "4558"]
+    },
+    {
+      "id": "195069",
+      "schematicId": "hellman-alhambra",
+      "name": "Hellman / Alhambra",
+      "lat": 34.06975,
+      "lon": -118.11704,
+      "lines": ["1"],
+      "platformIds": ["195069"],
+      "departureRouteIds": ["4556"]
+    },
+    {
+      "id": "132720",
+      "schematicId": "orange-graves",
+      "name": "Orange / Graves",
+      "lat": 34.0554064,
+      "lon": -118.1126777,
+      "lines": ["3"],
+      "platformIds": ["132720"],
+      "departureRouteIds": ["4558"]
+    },
+    {
+      "id": "riggin-garfield",
+      "schematicId": "riggin-garfield",
+      "name": "Riggin / Garfield",
+      "lat": 34.036792796,
+      "lon": -118.130948459,
+      "lines": ["2"],
+      "platformIds": ["132706", "219585"],
+      "departureRouteIds": ["4557"]
+    }
+  ]
+}
