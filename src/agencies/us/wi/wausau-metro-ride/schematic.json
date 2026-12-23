@@ -1,0 +1,530 @@
+{
+  "viewBoxWidth": 900,
+  "viewBoxHeight": 860,
+  "lines": [
+    {
+      "id": "A",
+      "name": "Route A",
+      "color": "#0072BC",
+      "points": [
+        {
+          "x": 600,
+          "y": 480
+        },
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 640,
+          "y": 740
+        },
+        {
+          "x": 600,
+          "y": 780
+        },
+        {
+          "x": 500,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Route B",
+      "color": "#009A9A",
+      "points": [
+        {
+          "x": 600,
+          "y": 480
+        },
+        {
+          "x": 540,
+          "y": 420
+        },
+        {
+          "x": 540,
+          "y": 180
+        },
+        {
+          "x": 480,
+          "y": 120
+        },
+        {
+          "x": 420,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Route D",
+      "color": "#7030A0",
+      "points": [
+        {
+          "x": 600,
+          "y": 480
+        },
+        {
+          "x": 600,
+          "y": 420
+        },
+        {
+          "x": 480,
+          "y": 300
+        },
+        {
+          "x": 360,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "name": "Route G",
+      "color": "#5C2C04",
+      "points": [
+        {
+          "x": 600,
+          "y": 480
+        },
+        {
+          "x": 540,
+          "y": 540
+        },
+        {
+          "x": 300,
+          "y": 540
+        }
+      ]
+    },
+    {
+      "id": "H",
+      "name": "Route H",
+      "color": "#E76E0A",
+      "points": [
+        {
+          "x": 600,
+          "y": 480
+        },
+        {
+          "x": 660,
+          "y": 420
+        },
+        {
+          "x": 660,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "I",
+      "name": "Route I",
+      "color": "#72AE11",
+      "points": [
+        {
+          "x": 600,
+          "y": 480
+        },
+        {
+          "x": 280,
+          "y": 480
+        },
+        {
+          "x": 180,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "J",
+      "name": "Route J",
+      "color": "#F230D6",
+      "points": [
+        {
+          "x": 600,
+          "y": 480
+        },
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 540,
+          "y": 660
+        },
+        {
+          "x": 320,
+          "y": 660
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Transit Center",
+      "x": 600,
+      "y": 480,
+      "lines": ["A", "B", "D", "G", "H", "I", "J"],
+      "label": {
+        "x": 620,
+        "y": 486,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "social-services",
+      "name": "Social Services",
+      "x": 500,
+      "y": 780,
+      "lines": ["A"],
+      "label": {
+        "x": 476,
+        "y": 784,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "grand-townline",
+      "name": "Grand Ave & Townline Rd",
+      "x": 640,
+      "y": 640,
+      "lines": ["A"],
+      "label": {
+        "x": 662,
+        "y": 644,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "17th-bopf",
+      "name": "17th Ave & Bopf St",
+      "x": 320,
+      "y": 660,
+      "lines": ["J"],
+      "label": {
+        "x": 296,
+        "y": 664,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hy-vee",
+      "name": "Hy-Vee",
+      "x": 300,
+      "y": 540,
+      "lines": ["G"],
+      "label": {
+        "x": 276,
+        "y": 544,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "aspirus",
+      "name": "Aspirus Wausau Hospital",
+      "x": 180,
+      "y": 380,
+      "lines": ["I"],
+      "label": {
+        "x": 180,
+        "y": 352,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "stowbridge",
+      "name": "Stowbridge St",
+      "x": 360,
+      "y": 300,
+      "lines": ["D"],
+      "label": {
+        "x": 336,
+        "y": 304,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ntc",
+      "name": "Northcentral Technical College",
+      "x": 420,
+      "y": 120,
+      "lines": ["B"],
+      "label": {
+        "x": 420,
+        "y": 92,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "1st-wausau-ave",
+      "name": "1st Ave & Wausau Ave",
+      "x": 540,
+      "y": 240,
+      "lines": ["B"],
+      "label": {
+        "x": 520,
+        "y": 244,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "golf-club",
+      "name": "Henry St & Golf Club Rd",
+      "x": 660,
+      "y": 140,
+      "lines": ["H"],
+      "label": {
+        "x": 684,
+        "y": 144,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "A": ["transit-center", "grand-townline", "social-services"],
+    "B": ["transit-center", "1st-wausau-ave", "ntc"],
+    "D": ["transit-center", "stowbridge"],
+    "G": ["transit-center", "hy-vee"],
+    "H": ["transit-center", "golf-club"],
+    "I": ["transit-center", "aspirus"],
+    "J": ["transit-center", "17th-bopf"]
+  },
+  "stationAliases": {
+    "id:12171992": "transit-center",
+    "id:12173290": "transit-center",
+    "id:12174125": "transit-center",
+    "id:12174920": "transit-center",
+    "id:12175699": "transit-center",
+    "id:12177711": "transit-center",
+    "id:12178526": "transit-center",
+    "id:12195381": "transit-center",
+    "id:12626999": "transit-center",
+    "id:12645566": "transit-center",
+    "id:12646632": "transit-center",
+    "id:12225507": "social-services",
+    "id:12225863": "grand-townline",
+    "id:12225893": "grand-townline",
+    "id:12230274": "17th-bopf",
+    "id:12395530": "hy-vee",
+    "id:12230323": "aspirus",
+    "id:12248103": "stowbridge",
+    "id:12340789": "ntc",
+    "id:12395485": "1st-wausau-ave",
+    "id:12395859": "golf-club"
+  },
+  "badges": [
+    {
+      "line": "A",
+      "num": "A",
+      "x": 662,
+      "y": 720,
+      "color": "#0072BC",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "B",
+      "num": "B",
+      "x": 564,
+      "y": 320,
+      "color": "#009A9A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "D",
+      "num": "D",
+      "x": 462,
+      "y": 322,
+      "color": "#7030A0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "G",
+      "num": "G",
+      "x": 420,
+      "y": 562,
+      "color": "#5C2C04",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "H",
+      "num": "H",
+      "x": 682,
+      "y": 300,
+      "color": "#E76E0A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "I",
+      "num": "I",
+      "x": 420,
+      "y": 458,
+      "color": "#72AE11",
+      "textColor": "#000000"
+    },
+    {
+      "line": "J",
+      "num": "J",
+      "x": 420,
+      "y": 682,
+      "color": "#F230D6",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 880,
+      "minY": 40,
+      "maxY": 840
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -89.676,
+    "refLonEast": -89.613,
+    "refXWest": 180,
+    "refXEast": 660,
+    "refLatNorth": 44.992,
+    "refLatSouth": 44.931,
+    "refYNorth": 140,
+    "refYSouth": 780
+  },
+  "stationIndex": [
+    {
+      "id": "12230274",
+      "schematicId": "17th-bopf",
+      "name": "17th Ave & Bopf St",
+      "lat": 44.946699,
+      "lon": -89.654881,
+      "lines": ["J"],
+      "platformIds": ["12230274"],
+      "departureRouteIds": ["7169", "7174"]
+    },
+    {
+      "id": "12395485",
+      "schematicId": "1st-wausau-ave",
+      "name": "1st Ave & Wausau Ave",
+      "lat": 44.973605,
+      "lon": -89.636885,
+      "lines": ["B"],
+      "platformIds": ["12395485"],
+      "departureRouteIds": ["7164"]
+    },
+    {
+      "id": "12230323",
+      "schematicId": "aspirus",
+      "name": "Aspirus Wausau Hospital",
+      "lat": 44.967472,
+      "lon": -89.668303,
+      "lines": ["I"],
+      "platformIds": ["12230323"],
+      "departureRouteIds": ["7168"]
+    },
+    {
+      "id": "grand-townline",
+      "schematicId": "grand-townline",
+      "name": "Grand Ave & Townline Rd",
+      "lat": 44.945007,
+      "lon": -89.620516,
+      "lines": ["A"],
+      "platformIds": ["12225863", "12225893"],
+      "departureRouteIds": ["7163", "7170", "7171"]
+    },
+    {
+      "id": "golf-club",
+      "schematicId": "golf-club",
+      "name": "Henry St & Golf Club Rd",
+      "lat": 44.992094,
+      "lon": -89.613093,
+      "lines": ["H"],
+      "platformIds": ["12395859", "12400846"],
+      "departureRouteIds": ["7167", "7172"]
+    },
+    {
+      "id": "12395530",
+      "schematicId": "hy-vee",
+      "name": "Hy-Vee",
+      "lat": 44.961577,
+      "lon": -89.656528,
+      "lines": ["G"],
+      "platformIds": ["12395530"],
+      "departureRouteIds": ["7166"]
+    },
+    {
+      "id": "12340789",
+      "schematicId": "ntc",
+      "name": "Northcentral Technical College",
+      "lat": 44.986319,
+      "lon": -89.647447,
+      "lines": ["B"],
+      "platformIds": ["12340789"],
+      "departureRouteIds": ["7164"]
+    },
+    {
+      "id": "12225507",
+      "schematicId": "social-services",
+      "name": "Social Services",
+      "lat": 44.930899,
+      "lon": -89.633487,
+      "lines": ["A"],
+      "platformIds": ["12225507"],
+      "departureRouteIds": ["7163"]
+    },
+    {
+      "id": "12248103",
+      "schematicId": "stowbridge",
+      "name": "Stowbridge St",
+      "lat": 44.977336,
+      "lon": -89.644001,
+      "lines": ["D"],
+      "platformIds": ["12248103"],
+      "departureRouteIds": ["7165"]
+    },
+    {
+      "id": "transit-center",
+      "schematicId": "transit-center",
+      "name": "Transit Center",
+      "lat": 44.959368,
+      "lon": -89.624733,
+      "lines": ["A", "B", "D", "G", "H", "I", "J"],
+      "platformIds": [
+        "12171992",
+        "12173290",
+        "12174125",
+        "12174920",
+        "12175699",
+        "12177711",
+        "12178526",
+        "12195381",
+        "12626999",
+        "12645566",
+        "12646632"
+      ],
+      "departureRouteIds": [
+        "7163",
+        "7164",
+        "7165",
+        "7166",
+        "7167",
+        "7168",
+        "7169",
+        "7170",
+        "7173",
+        "7177",
+        "7178",
+        "7179"
+      ]
+    }
+  ]
+}

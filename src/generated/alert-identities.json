@@ -4023,6 +4023,17 @@
       },
       "tripBuckets": 1
     },
+    "wausau-metro-ride": {
+      "sourceHash": "eef8228e1fc52cf6e6f7d6e8e8b6835fc2503490440ad1e53c64cee17a7631c0",
+      "generation": "be9a7f1fff16420b0921a391392a99bd683873fd5bd12bfe16cebf87a0d95211",
+      "trips": {
+        "0": {
+          "hash": "0bb9205aa4dd1c4eff14fed09041b101b7684a083d576a35052aa9edaf7be030",
+          "bytes": 3591
+        }
+      },
+      "tripBuckets": 1
+    },
     "wave-transit": {
       "sourceHash": "17e393e1c4a11a567a06472e4e46ffcab62b981e4edb7e65fa4f02b55d057a91",
       "generation": "394ecb876b5d8d939c24f11e5365c928846699ba0e2c8bb805a417e58f367c99",

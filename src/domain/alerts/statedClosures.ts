@@ -198,10 +198,9 @@ function compile() {
       String.raw`\b(?:weekday|weekend|${WEEKDAY}) (?:level )?(?:service|schedules?)\b`,
       "giu",
     ),
-    lateRun:
-      /(?:\buntil |\bextended to |\d ?[ap]\.?m\.? ?[-\u2013] ?)(?<hour>[1-6])(?::(?<minute>[0-5]\d))? ?a(?:m\b|\.m\.)/iu,
+    lateRun: /\buntil (?<hour>[1-6])(?::(?<minute>[0-5]\d))? ?a(?:m\b|\.m\.)/iu,
     subject:
-      /^(?<subject>.+) will not (?:(?:be )?(?:operate|run|operating|running)|(?:operate|provide) (?:(?:bus|transit|public) )?service)$/iu,
+      /^(?<subject>.+) will not (?:(?:be )?(?:operate|run|operating|running)|provide (?:(?:bus|transit|public) )?service)$/iu,
     everything:
       /^(?:we|(?:the )?buses|(?:all )?(?:bus|transit) services?|all (?:(?:bus|transit) )?(?:routes|services?|buses))$/iu,
     /** Links, phone numbers, clock times and greetings, whose words and digits state no day. */
@@ -684,7 +683,8 @@ function sentenceClosures(
     : sentencesOf(withPlainDays(title, "")).map((sentence) => reread(readOne(sentence)));
   // A heading that names part of the service bounds everything under it.
   if (
-    headings.some(({ isClosure }) => !isClosure) &&
+    heading &&
+    !heading.isClosure &&
     part.test(title) &&
     !namesAgency(titledDays(title).heading, agency)
   )
