@@ -1,0 +1,1020 @@
+{
+  "viewBoxWidth": 1500,
+  "viewBoxHeight": 1300,
+  "lines": [
+    {
+      "id": "2",
+      "name": "2 MLK Jr Pkwy",
+      "color": "#EF3F40",
+      "points": [
+        {
+          "x": 800,
+          "y": 800
+        },
+        {
+          "x": 800,
+          "y": 760
+        },
+        {
+          "x": 640,
+          "y": 600
+        },
+        {
+          "x": 640,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "3 University Ave",
+      "color": "#AF519B",
+      "points": [
+        {
+          "x": 800,
+          "y": 800
+        },
+        {
+          "x": 800,
+          "y": 720
+        },
+        {
+          "x": 250,
+          "y": 720
+        },
+        {
+          "x": 200,
+          "y": 770
+        },
+        {
+          "x": 200,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "4 Crosstown",
+      "color": "#51289B",
+      "points": [
+        {
+          "x": 800,
+          "y": 800
+        },
+        {
+          "x": 380,
+          "y": 800
+        },
+        {
+          "x": 320,
+          "y": 740
+        },
+        {
+          "x": 320,
+          "y": 560
+        },
+        {
+          "x": 380,
+          "y": 500
+        },
+        {
+          "x": 900,
+          "y": 500
+        },
+        {
+          "x": 960,
+          "y": 560
+        },
+        {
+          "x": 960,
+          "y": 740
+        },
+        {
+          "x": 900,
+          "y": 800
+        },
+        {
+          "x": 800,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "5 Merle Hay Rd",
+      "color": "#BB7D2B",
+      "points": [
+        {
+          "x": 800,
+          "y": 800
+        },
+        {
+          "x": 800,
+          "y": 720
+        },
+        {
+          "x": 540,
+          "y": 720
+        },
+        {
+          "x": 420,
+          "y": 600
+        },
+        {
+          "x": 420,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "6 SE 14th St",
+      "color": "#8D2B1E",
+      "points": [
+        {
+          "x": 800,
+          "y": 800
+        },
+        {
+          "x": 880,
+          "y": 880
+        },
+        {
+          "x": 880,
+          "y": 1080
+        },
+        {
+          "x": 840,
+          "y": 1120
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "7 SW 9th St",
+      "color": "#F48640",
+      "points": [
+        {
+          "x": 800,
+          "y": 800
+        },
+        {
+          "x": 800,
+          "y": 1080
+        },
+        {
+          "x": 840,
+          "y": 1120
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "9 6th Ave",
+      "color": "#2E6EB4",
+      "points": [
+        {
+          "x": 800,
+          "y": 800
+        },
+        {
+          "x": 840,
+          "y": 760
+        },
+        {
+          "x": 840,
+          "y": 260
+        },
+        {
+          "x": 900,
+          "y": 200
+        },
+        {
+          "x": 960,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "12 Easton Blvd",
+      "color": "#7A4FA0",
+      "points": [
+        {
+          "x": 800,
+          "y": 800
+        },
+        {
+          "x": 880,
+          "y": 720
+        },
+        {
+          "x": 1060,
+          "y": 720
+        },
+        {
+          "x": 1200,
+          "y": 580
+        },
+        {
+          "x": 1300,
+          "y": 580
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "central-station",
+      "name": "DART Central Station",
+      "x": 800,
+      "y": 800,
+      "lines": ["2", "3", "4", "5", "6", "7", "9", "12"],
+      "label": {
+        "x": 778,
+        "y": 836,
+        "anchor": "end"
+      },
+      "accessible": true
+    },
+    {
+      "id": "ingersoll",
+      "name": "Ingersoll Ave",
+      "x": 560,
+      "y": 800,
+      "lines": ["4"],
+      "label": {
+        "x": 560,
+        "y": 834,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "86th-street",
+      "name": "86th Street",
+      "x": 320,
+      "y": 620,
+      "lines": ["4"],
+      "label": {
+        "x": 296,
+        "y": 626,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "merle-hay-douglas",
+      "name": "Merle Hay & Douglas",
+      "x": 420,
+      "y": 500,
+      "lines": ["4", "5"],
+      "label": {
+        "x": 446,
+        "y": 530,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "douglas-30th",
+      "name": "30th & Euclid",
+      "x": 640,
+      "y": 500,
+      "lines": ["2", "4"],
+      "label": {
+        "x": 640,
+        "y": 470,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "park-fair",
+      "name": "Douglas & 6th",
+      "x": 840,
+      "y": 500,
+      "lines": ["4", "9"],
+      "label": {
+        "x": 866,
+        "y": 482,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "east-university",
+      "name": "E 14th & University",
+      "x": 960,
+      "y": 720,
+      "lines": ["4", "12"],
+      "label": {
+        "x": 984,
+        "y": 750,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "drake",
+      "name": "University & 24th",
+      "x": 640,
+      "y": 720,
+      "lines": ["3"],
+      "label": {
+        "x": 640,
+        "y": 754,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "university-42nd",
+      "name": "University & 42nd",
+      "x": 540,
+      "y": 720,
+      "lines": ["3", "5"],
+      "label": {
+        "x": 540,
+        "y": 754,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "windsor-heights",
+      "name": "73rd St Walmart",
+      "x": 420,
+      "y": 720,
+      "lines": ["3"],
+      "label": {
+        "x": 420,
+        "y": 694,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "jordan-creek",
+      "name": "Jordan Creek",
+      "x": 200,
+      "y": 820,
+      "lines": ["3"],
+      "label": {
+        "x": 224,
+        "y": 826,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "stagecoach",
+      "name": "Stagecoach Walmart",
+      "x": 200,
+      "y": 900,
+      "lines": ["3"],
+      "label": {
+        "x": 200,
+        "y": 940,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "franklin-merle-hay",
+      "name": "Franklin & Merle Hay",
+      "x": 420,
+      "y": 600,
+      "lines": ["5"],
+      "label": {
+        "x": 444,
+        "y": 606,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nw-62nd",
+      "name": "Merle Hay & NW 62nd",
+      "x": 420,
+      "y": 400,
+      "lines": ["5"],
+      "label": {
+        "x": 396,
+        "y": 406,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "johnston",
+      "name": "Johnston Public Library",
+      "x": 420,
+      "y": 300,
+      "lines": ["5"],
+      "label": {
+        "x": 420,
+        "y": 268,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "broadlawns",
+      "name": "Broadlawns",
+      "x": 720,
+      "y": 680,
+      "lines": ["2"],
+      "label": {
+        "x": 744,
+        "y": 676,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mercy",
+      "name": "Mercy Hospital",
+      "x": 840,
+      "y": 620,
+      "lines": ["9"],
+      "label": {
+        "x": 864,
+        "y": 626,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dmacc",
+      "name": "DMACC Ankeny",
+      "x": 840,
+      "y": 320,
+      "lines": ["9"],
+      "label": {
+        "x": 816,
+        "y": 326,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ankeny",
+      "name": "Ankeny",
+      "x": 960,
+      "y": 200,
+      "lines": ["9"],
+      "label": {
+        "x": 960,
+        "y": 168,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "e-30th",
+      "name": "E 30th",
+      "x": 1060,
+      "y": 720,
+      "lines": ["12"],
+      "label": {
+        "x": 1052,
+        "y": 698,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "easton-42nd",
+      "name": "E 42nd & Grandview",
+      "x": 1150,
+      "y": 630,
+      "lines": ["12"],
+      "label": {
+        "x": 1174,
+        "y": 648,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "altoona",
+      "name": "Altoona Walmart",
+      "x": 1300,
+      "y": 580,
+      "lines": ["12"],
+      "label": {
+        "x": 1300,
+        "y": 548,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "park-plaza",
+      "name": "Park Plaza",
+      "x": 880,
+      "y": 940,
+      "lines": ["6"],
+      "label": {
+        "x": 904,
+        "y": 946,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "southdale",
+      "name": "SE 14th & McKinley",
+      "x": 880,
+      "y": 1040,
+      "lines": ["6"],
+      "label": {
+        "x": 904,
+        "y": 1046,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sw9-park",
+      "name": "SW 9th & Park",
+      "x": 800,
+      "y": 920,
+      "lines": ["7"],
+      "label": {
+        "x": 776,
+        "y": 926,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sw9-army-post",
+      "name": "SW 9th & Army Post",
+      "x": 800,
+      "y": 1050,
+      "lines": ["7"],
+      "label": {
+        "x": 776,
+        "y": 1056,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "southridge",
+      "name": "Southridge Mall",
+      "x": 840,
+      "y": 1120,
+      "lines": ["6", "7"],
+      "label": {
+        "x": 840,
+        "y": 1160,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "2",
+      "num": "2",
+      "x": 668,
+      "y": 572,
+      "color": "#EF3F40",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 260,
+      "y": 690,
+      "color": "#AF519B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 520,
+      "y": 466,
+      "color": "#51289B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 452,
+      "y": 350,
+      "color": "#BB7D2B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 912,
+      "y": 990,
+      "color": "#8D2B1E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "7",
+      "num": "7",
+      "x": 768,
+      "y": 988,
+      "color": "#F48640",
+      "textColor": "#000000"
+    },
+    {
+      "line": "9",
+      "num": "9",
+      "x": 872,
+      "y": 400,
+      "color": "#2E6EB4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 1250,
+      "y": 612,
+      "color": "#7A4FA0",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "2": ["central-station", "broadlawns", "douglas-30th"],
+    "3": [
+      "central-station",
+      "drake",
+      "university-42nd",
+      "windsor-heights",
+      "jordan-creek",
+      "stagecoach"
+    ],
+    "4": [
+      "central-station",
+      "ingersoll",
+      "86th-street",
+      "merle-hay-douglas",
+      "douglas-30th",
+      "park-fair",
+      "east-university"
+    ],
+    "5": [
+      "central-station",
+      "university-42nd",
+      "franklin-merle-hay",
+      "merle-hay-douglas",
+      "nw-62nd",
+      "johnston"
+    ],
+    "6": ["central-station", "park-plaza", "southdale", "southridge"],
+    "7": ["central-station", "sw9-park", "sw9-army-post", "southridge"],
+    "9": ["central-station", "mercy", "park-fair", "dmacc", "ankeny"],
+    "12": ["central-station", "east-university", "e-30th", "easton-42nd", "altoona"]
+  },
+  "stationAliases": {
+    "id:1063": "east-university",
+    "id:1207": "easton-42nd",
+    "id:1534": "franklin-merle-hay",
+    "id:1549": "windsor-heights",
+    "id:1663": "broadlawns",
+    "id:1767": "park-plaza",
+    "id:1814": "ingersoll",
+    "id:1815": "ingersoll",
+    "id:2096": "merle-hay-douglas",
+    "id:2118": "franklin-merle-hay",
+    "id:2391": "park-plaza",
+    "id:2498": "southridge",
+    "id:2589": "sw9-army-post",
+    "id:2653": "sw9-park",
+    "id:2654": "sw9-park",
+    "id:2762": "university-42nd",
+    "id:2811": "east-university",
+    "id:282": "mercy",
+    "id:2957": "windsor-heights",
+    "id:321": "mercy",
+    "id:3294": "drake",
+    "id:3446": "southdale",
+    "id:3865": "nw-62nd",
+    "id:4029": "southdale",
+    "id:4050": "east-university",
+    "id:4091": "park-fair",
+    "id:4094": "park-fair",
+    "id:4108": "jordan-creek",
+    "id:4239": "e-30th",
+    "id:4240": "e-30th",
+    "id:4278": "nw-62nd",
+    "id:4286": "johnston",
+    "id:4343": "stagecoach",
+    "id:441": "douglas-30th",
+    "id:4467": "university-42nd",
+    "id:4516": "altoona",
+    "id:4560": "east-university",
+    "id:4583": "dmacc",
+    "id:4672": "86th-street",
+    "id:4692": "86th-street",
+    "id:4737": "easton-42nd",
+    "id:4829": "dmacc",
+    "id:4861": "ankeny",
+    "id:650": "sw9-army-post",
+    "id:736": "broadlawns",
+    "id:908": "douglas-30th",
+    "id:917": "douglas-30th",
+    "id:DCSPLATA": "central-station",
+    "id:DCSPLATB": "central-station",
+    "id:DCSPLATC": "central-station",
+    "id:DCSPLATD": "central-station",
+    "id:DCSPLATE": "central-station",
+    "id:DCSPLATF": "central-station",
+    "id:DCSPLATG": "central-station",
+    "id:DCSPLATH": "central-station",
+    "id:DCSPLATI": "central-station",
+    "id:DCSPLATJ": "central-station",
+    "id:DCSPLATK": "central-station"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 80,
+      "maxX": 1420,
+      "minY": 120,
+      "maxY": 1200
+    },
+    "minZoom": 0.5,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -93.8094,
+    "refLonEast": -93.5033,
+    "refXWest": 60,
+    "refXEast": 1261,
+    "refLatNorth": 41.7041,
+    "refLatSouth": 41.5239,
+    "refYNorth": 223,
+    "refYSouth": 1071
+  },
+  "stationIndex": [
+    {
+      "id": "douglas-30th",
+      "schematicId": "douglas-30th",
+      "name": "30th & Euclid",
+      "lat": 41.6279,
+      "lon": -93.658863,
+      "lines": ["2", "4"],
+      "platformIds": ["441", "908", "917"],
+      "departureRouteIds": ["2", "4"]
+    },
+    {
+      "id": "windsor-heights",
+      "schematicId": "windsor-heights",
+      "name": "73rd St Walmart",
+      "lat": 41.598491,
+      "lon": -93.716296,
+      "lines": ["3"],
+      "platformIds": ["1549", "2957"],
+      "departureRouteIds": ["20", "3", "4"]
+    },
+    {
+      "id": "86th-street",
+      "schematicId": "86th-street",
+      "name": "86th Street",
+      "lat": 41.620753,
+      "lon": -93.736422,
+      "lines": ["4"],
+      "platformIds": ["4672", "4692"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "4516",
+      "schematicId": "altoona",
+      "name": "Altoona Walmart",
+      "lat": 41.646736,
+      "lon": -93.503281,
+      "lines": ["12"],
+      "platformIds": ["4516"],
+      "departureRouteIds": ["11", "12"]
+    },
+    {
+      "id": "4861",
+      "schematicId": "ankeny",
+      "name": "Ankeny",
+      "lat": 41.704078,
+      "lon": -93.585948,
+      "lines": ["9"],
+      "platformIds": ["4861"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "broadlawns",
+      "schematicId": "broadlawns",
+      "name": "Broadlawns",
+      "lat": 41.614967,
+      "lon": -93.641313,
+      "lines": ["2"],
+      "platformIds": ["1663", "736"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "DCS",
+      "schematicId": "central-station",
+      "name": "DART Central Station",
+      "lat": 41.583698,
+      "lon": -93.624509,
+      "lines": ["12", "2", "3", "4", "5", "6", "7", "9"],
+      "platformIds": [
+        "DCSPLATA",
+        "DCSPLATB",
+        "DCSPLATC",
+        "DCSPLATD",
+        "DCSPLATE",
+        "DCSPLATF",
+        "DCSPLATG",
+        "DCSPLATH",
+        "DCSPLATI",
+        "DCSPLATJ",
+        "DCSPLATK"
+      ],
+      "departureRouteIds": ["11", "12", "2", "3", "4", "5", "6", "7", "8", "9", "93"]
+    },
+    {
+      "id": "dmacc",
+      "schematicId": "dmacc",
+      "name": "DMACC Ankeny",
+      "lat": 41.703334,
+      "lon": -93.612337,
+      "lines": ["9"],
+      "platformIds": ["4583", "4829"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "park-fair",
+      "schematicId": "park-fair",
+      "name": "Douglas & 6th",
+      "lat": 41.629403,
+      "lon": -93.624739,
+      "lines": ["4", "9"],
+      "platformIds": ["4091", "4094"],
+      "departureRouteIds": ["9"]
+    },
+    {
+      "id": "east-university",
+      "schematicId": "east-university",
+      "name": "E 14th & University",
+      "lat": 41.601013,
+      "lon": -93.600313,
+      "lines": ["12", "4"],
+      "platformIds": ["1063", "2811", "4050", "4560"],
+      "departureRouteIds": ["11", "12", "4"]
+    },
+    {
+      "id": "easton-42nd",
+      "schematicId": "easton-42nd",
+      "name": "E 42nd & Grandview",
+      "lat": 41.621511,
+      "lon": -93.532211,
+      "lines": ["12"],
+      "platformIds": ["1207", "4737"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "franklin-merle-hay",
+      "schematicId": "franklin-merle-hay",
+      "name": "Franklin & Merle Hay",
+      "lat": 41.611326,
+      "lon": -93.697423,
+      "lines": ["5"],
+      "platformIds": ["1534", "2118"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "ingersoll",
+      "schematicId": "ingersoll",
+      "name": "Ingersoll Ave",
+      "lat": 41.58623,
+      "lon": -93.664557,
+      "lines": ["4"],
+      "platformIds": ["1814", "1815"],
+      "departureRouteIds": ["4", "5"]
+    },
+    {
+      "id": "4286",
+      "schematicId": "johnston",
+      "name": "Johnston Public Library",
+      "lat": 41.68264,
+      "lon": -93.700581,
+      "lines": ["5"],
+      "platformIds": ["4286"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "4108",
+      "schematicId": "jordan-creek",
+      "name": "Jordan Creek",
+      "lat": 41.582106,
+      "lon": -93.809368,
+      "lines": ["3"],
+      "platformIds": ["4108"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "mercy",
+      "schematicId": "mercy",
+      "name": "Mercy Hospital",
+      "lat": 41.599505,
+      "lon": -93.625819,
+      "lines": ["9"],
+      "platformIds": ["282", "321"],
+      "departureRouteIds": ["11", "12", "3", "9", "94"]
+    },
+    {
+      "id": "2096",
+      "schematicId": "merle-hay-douglas",
+      "name": "Merle Hay & Douglas",
+      "lat": 41.630119,
+      "lon": -93.697696,
+      "lines": ["4", "5"],
+      "platformIds": ["2096"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "nw-62nd",
+      "schematicId": "nw-62nd",
+      "name": "Merle Hay & NW 62nd",
+      "lat": 41.673236,
+      "lon": -93.697861,
+      "lines": ["5"],
+      "platformIds": ["3865", "4278"],
+      "departureRouteIds": ["5"]
+    },
+    {
+      "id": "park-plaza",
+      "schematicId": "park-plaza",
+      "name": "Park Plaza",
+      "lat": 41.553999,
+      "lon": -93.597598,
+      "lines": ["6"],
+      "platformIds": ["1767", "2391"],
+      "departureRouteIds": ["6", "8"]
+    },
+    {
+      "id": "southdale",
+      "schematicId": "southdale",
+      "name": "SE 14th & McKinley",
+      "lat": 41.537244,
+      "lon": -93.596996,
+      "lines": ["6"],
+      "platformIds": ["3446", "4029"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "2498",
+      "schematicId": "southridge",
+      "name": "Southridge Mall",
+      "lat": 41.523887,
+      "lon": -93.603398,
+      "lines": ["6", "7"],
+      "platformIds": ["2498"],
+      "departureRouteIds": ["6", "7"]
+    },
+    {
+      "id": "4343",
+      "schematicId": "stagecoach",
+      "name": "Stagecoach Walmart",
+      "lat": 41.557819,
+      "lon": -93.795802,
+      "lines": ["3"],
+      "platformIds": ["4343"],
+      "departureRouteIds": ["20", "3"]
+    },
+    {
+      "id": "sw9-army-post",
+      "schematicId": "sw9-army-post",
+      "name": "SW 9th & Army Post",
+      "lat": 41.525993,
+      "lon": -93.625836,
+      "lines": ["7"],
+      "platformIds": ["2589", "650"],
+      "departureRouteIds": ["7", "96"]
+    },
+    {
+      "id": "sw9-park",
+      "schematicId": "sw9-park",
+      "name": "SW 9th & Park",
+      "lat": 41.555765,
+      "lon": -93.625616,
+      "lines": ["7"],
+      "platformIds": ["2653", "2654"],
+      "departureRouteIds": ["7", "93"]
+    },
+    {
+      "id": "3294",
+      "schematicId": "drake",
+      "name": "University & 24th",
+      "lat": 41.600502,
+      "lon": -93.650182,
+      "lines": ["3"],
+      "platformIds": ["3294"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "university-42nd",
+      "schematicId": "university-42nd",
+      "name": "University & 42nd",
+      "lat": 41.600268,
+      "lon": -93.673485,
+      "lines": ["3", "5"],
+      "platformIds": ["2762", "4467"],
+      "departureRouteIds": ["3", "5"]
+    },
+    {
+      "id": "e-30th",
+      "schematicId": "e-30th",
+      "name": "University & E 30th",
+      "lat": 41.600388,
+      "lon": -93.559838,
+      "lines": ["12"],
+      "platformIds": ["4239", "4240"],
+      "departureRouteIds": ["12"]
+    }
+  ]
+}
