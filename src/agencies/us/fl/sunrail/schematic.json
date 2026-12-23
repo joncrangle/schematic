@@ -1,0 +1,471 @@
+{
+  "viewBoxWidth": 700,
+  "viewBoxHeight": 920,
+  "lines": [
+    {
+      "id": "1",
+      "name": "SunRail",
+      "color": "#004964",
+      "points": [
+        {
+          "x": 350,
+          "y": 60
+        },
+        {
+          "x": 350,
+          "y": 860
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "deland",
+      "name": "DeLand",
+      "x": 350,
+      "y": 60,
+      "lines": ["1"],
+      "label": {
+        "x": 378,
+        "y": 60,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "debary",
+      "name": "DeBary",
+      "x": 350,
+      "y": 110,
+      "lines": ["1"],
+      "label": {
+        "x": 378,
+        "y": 110,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sanford",
+      "name": "Sanford",
+      "x": 350,
+      "y": 160,
+      "lines": ["1"],
+      "label": {
+        "x": 378,
+        "y": 160,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lake-mary",
+      "name": "Lake Mary",
+      "x": 350,
+      "y": 210,
+      "lines": ["1"],
+      "label": {
+        "x": 378,
+        "y": 210,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "longwood",
+      "name": "Longwood",
+      "x": 350,
+      "y": 260,
+      "lines": ["1"],
+      "label": {
+        "x": 378,
+        "y": 260,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "altamonte-springs",
+      "name": "Altamonte Springs",
+      "x": 350,
+      "y": 310,
+      "lines": ["1"],
+      "label": {
+        "x": 378,
+        "y": 310,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "maitland",
+      "name": "Maitland",
+      "x": 350,
+      "y": 360,
+      "lines": ["1"],
+      "label": {
+        "x": 378,
+        "y": 360,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "winter-park",
+      "name": "Winter Park",
+      "x": 350,
+      "y": 410,
+      "lines": ["1"],
+      "label": {
+        "x": 378,
+        "y": 410,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "adventhealth",
+      "name": "AdventHealth",
+      "x": 350,
+      "y": 460,
+      "lines": ["1"],
+      "label": {
+        "x": 378,
+        "y": 460,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lynx-central",
+      "name": "LYNX Central",
+      "x": 350,
+      "y": 510,
+      "lines": ["1"],
+      "label": {
+        "x": 378,
+        "y": 510,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "church-street",
+      "name": "Church Street",
+      "x": 350,
+      "y": 560,
+      "lines": ["1"],
+      "label": {
+        "x": 378,
+        "y": 560,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "orlando-health",
+      "name": "Orlando Health/Amtrak",
+      "x": 350,
+      "y": 610,
+      "lines": ["1"],
+      "label": {
+        "x": 378,
+        "y": 610,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sand-lake-road",
+      "name": "Sand Lake Road",
+      "x": 350,
+      "y": 660,
+      "lines": ["1"],
+      "label": {
+        "x": 378,
+        "y": 660,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "meadow-woods",
+      "name": "Meadow Woods",
+      "x": 350,
+      "y": 710,
+      "lines": ["1"],
+      "label": {
+        "x": 378,
+        "y": 710,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tupperware",
+      "name": "Tupperware",
+      "x": 350,
+      "y": 760,
+      "lines": ["1"],
+      "label": {
+        "x": 378,
+        "y": 760,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kissimmee",
+      "name": "Kissimmee",
+      "x": 350,
+      "y": 810,
+      "lines": ["1"],
+      "label": {
+        "x": 378,
+        "y": 810,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "poinciana",
+      "name": "Poinciana",
+      "x": 350,
+      "y": 860,
+      "lines": ["1"],
+      "label": {
+        "x": 378,
+        "y": 860,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": [
+      "deland",
+      "debary",
+      "sanford",
+      "lake-mary",
+      "longwood",
+      "altamonte-springs",
+      "maitland",
+      "winter-park",
+      "adventhealth",
+      "lynx-central",
+      "church-street",
+      "orlando-health",
+      "sand-lake-road",
+      "meadow-woods",
+      "tupperware",
+      "kissimmee",
+      "poinciana"
+    ]
+  },
+  "stationAliases": {
+    "id:25": "deland",
+    "id:17": "debary",
+    "id:2": "sanford",
+    "id:3": "lake-mary",
+    "id:15": "longwood",
+    "id:4": "altamonte-springs",
+    "id:16": "maitland",
+    "id:5": "winter-park",
+    "id:6": "adventhealth",
+    "id:7": "lynx-central",
+    "id:14": "church-street",
+    "id:8": "orlando-health",
+    "id:9": "sand-lake-road",
+    "id:21": "meadow-woods",
+    "id:22": "tupperware",
+    "id:23": "kissimmee",
+    "id:24": "poinciana"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "SR",
+      "x": 350,
+      "y": 485,
+      "color": "#004964",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 700,
+      "minY": 0,
+      "maxY": 920
+    },
+    "minZoom": 0.5,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -81.4844,
+    "refLonEast": -81.2981,
+    "refXWest": 250,
+    "refXEast": 450,
+    "refLatNorth": 29.0178,
+    "refLatSouth": 28.2589,
+    "refYNorth": 60,
+    "refYSouth": 860
+  },
+  "stationIndex": [
+    {
+      "id": "6",
+      "schematicId": "adventhealth",
+      "name": "AdventHealth",
+      "lat": 28.573272,
+      "lon": -81.371393,
+      "lines": ["1"],
+      "platformIds": ["6"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "4",
+      "schematicId": "altamonte-springs",
+      "name": "Altamonte Springs",
+      "lat": 28.663827,
+      "lon": -81.356613,
+      "lines": ["1"],
+      "platformIds": ["4"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "14",
+      "schematicId": "church-street",
+      "name": "Church Street",
+      "lat": 28.538901,
+      "lon": -81.38077,
+      "lines": ["1"],
+      "platformIds": ["14"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "17",
+      "schematicId": "debary",
+      "name": "DeBary",
+      "lat": 28.855694,
+      "lon": -81.323413,
+      "lines": ["1"],
+      "platformIds": ["17"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "25",
+      "schematicId": "deland",
+      "name": "DeLand",
+      "lat": 29.01783,
+      "lon": -81.35266,
+      "lines": ["1"],
+      "platformIds": ["25"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "23",
+      "schematicId": "kissimmee",
+      "name": "Kissimmee",
+      "lat": 28.293801,
+      "lon": -81.404142,
+      "lines": ["1"],
+      "platformIds": ["23"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "3",
+      "schematicId": "lake-mary",
+      "name": "Lake Mary",
+      "lat": 28.758665,
+      "lon": -81.318301,
+      "lines": ["1"],
+      "platformIds": ["3"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "15",
+      "schematicId": "longwood",
+      "name": "Longwood",
+      "lat": 28.701299,
+      "lon": -81.345378,
+      "lines": ["1"],
+      "platformIds": ["15"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "7",
+      "schematicId": "lynx-central",
+      "name": "LYNX Central",
+      "lat": 28.548551,
+      "lon": -81.380865,
+      "lines": ["1"],
+      "platformIds": ["7"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "16",
+      "schematicId": "maitland",
+      "name": "Maitland",
+      "lat": 28.634943,
+      "lon": -81.362163,
+      "lines": ["1"],
+      "platformIds": ["16"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "21",
+      "schematicId": "meadow-woods",
+      "name": "Meadow Woods",
+      "lat": 28.386511,
+      "lon": -81.374059,
+      "lines": ["1"],
+      "platformIds": ["21"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "8",
+      "schematicId": "orlando-health",
+      "name": "Orlando Health/Amtrak",
+      "lat": 28.526087,
+      "lon": -81.381982,
+      "lines": ["1"],
+      "platformIds": ["8"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "24",
+      "schematicId": "poinciana",
+      "name": "Poinciana",
+      "lat": 28.258907,
+      "lon": -81.484367,
+      "lines": ["1"],
+      "platformIds": ["24"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "9",
+      "schematicId": "sand-lake-road",
+      "name": "Sand Lake Road",
+      "lat": 28.453154,
+      "lon": -81.366985,
+      "lines": ["1"],
+      "platformIds": ["9"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "2",
+      "schematicId": "sanford",
+      "name": "Sanford",
+      "lat": 28.813476,
+      "lon": -81.298115,
+      "lines": ["1"],
+      "platformIds": ["2"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "22",
+      "schematicId": "tupperware",
+      "name": "Tupperware",
+      "lat": 28.343098,
+      "lon": -81.390023,
+      "lines": ["1"],
+      "platformIds": ["22"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "5",
+      "schematicId": "winter-park",
+      "name": "Winter Park",
+      "lat": 28.597456,
+      "lon": -81.351667,
+      "lines": ["1"],
+      "platformIds": ["5"],
+      "departureRouteIds": ["1"]
+    }
+  ]
+}
