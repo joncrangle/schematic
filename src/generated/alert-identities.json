@@ -2748,6 +2748,17 @@
       },
       "tripBuckets": 1
     },
+    "orange-county-transit": {
+      "sourceHash": "1844fcb59142d2db228fbe3e6f0589b2cc35ef9502011d72e77edc8358e701a9",
+      "generation": "047bc67d6800e8ff3ecd93a96c5365994aeda84aaa91bb7a2d1e273b390dae32",
+      "trips": {
+        "0": {
+          "hash": "a53ab30e3c32f05069403a388febf92398eef02d97318f21d81dc138f34413dc",
+          "bytes": 689
+        }
+      },
+      "tripBuckets": 1
+    },
     "orillia": {
       "sourceHash": "e4fbed981194e7a9a388cdcba798117e137d5af427d8a118e23f83a3d03beb2e",
       "generation": "1d3f320448bf4828a21e8630ce087261cc7270402194070d2a20bcf6c36e7c31",
