@@ -161,6 +161,20 @@
     }
   ],
   "alertInterpretation": {
+    "rules": [
+      {
+        "priority": 210,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike|detour\\w*)\\b)(?![\\s\\S]*\\bno service\\b(?! (?:will operate )?on (?:christmas|new year['’]?s) day))[\\s\\S]*\\bno service\\b"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      }
+    ],
+    "datedSentencesTimezone": "America/New_York",
     "noServiceDateTimezone": "America/New_York",
     "lineIds": ["30", "35", "70", "80", "85", "90", "100"],
     "routeLineMap": {

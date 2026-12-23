@@ -1091,7 +1091,7 @@ Prefer it to a new parser for one operator's markup. A selector is one `.class`,
 Dates come only from a line that is wholly a caption: `Effective 12/25/2026`,
 `Published: Nov 24, 2026`, or `Starts Aug. 9, 2026 at 11:00 am EDT · Ends …`, in the
 agency time zone. A repeated, reversed or unreadable caption leaves the notice open. A notice
-whose title names the same day as its `Expires 12/25/2026` caption starts that day, unless
+whose title names the same day as its `Expires 12/25/2026` caption applies on that day alone, unless
 its wording names any other time.
 
 A notice with one `Effective: December 4, 2026 - December 6, 2026` or `Effective until:
@@ -1472,6 +1472,15 @@ These run after decoding, for direct and daemon sources alike:
 
   When a notice gives its own "Effective Date: 12/15/26", a holiday it names
   without a date is the first one after that day, even once the holiday passes.
+
+  A season's schedule may give each day a row, such as "Dec. 25 no service" or
+  "Christmas Day (Friday, December 25) : No Service". A line that opens it must
+  name the agency, so a neighbour's schedule on a shared board adds nothing. List
+  the operator's other names for the whole service in **`closureNames`**, such as
+  "Smithers and District Transit System". A January date with the year just ended
+  is read by its weekday. "No fixed-route service" closes the network even when
+  the next sentence keeps ADA paratransit running. When a feed's period covers
+  only the first of several closed days in a row, the next days are still added.
 
   A notice whose every stated closed day was read carries
   `sourceFields.closedDaysRead: true`. When

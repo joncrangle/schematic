@@ -264,8 +264,20 @@
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/Vancouver",
     "lineIds": ["1-SOS", "2-SOS", "3-SOS", "4-SOS", "5-SOS", "30-SOS", "70-SOS"],
     "rules": [
+      {
+        "priority": 210,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike|detour\\w*)\\b)(?![\\s\\S]*\\bno service (?:to|at|for|along|between|past)\\b)[\\s\\S]*\\bno (?:transit )?service\\b"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
       {
         "priority": 120,
         "match": {

@@ -329,11 +329,23 @@
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/Vancouver",
     "lineIds": ["41-TSK", "42-TSK", "43-TSK", "45-TSK", "11-TSK", "1A-TSK", "2-TSK", "3-TSK"],
     "routeLineMap": {
       "1B-TSK": "1A-TSK"
     },
     "rules": [
+      {
+        "priority": 210,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike|detour\\w*)\\b)(?![\\s\\S]*\\bno service (?:to|at|for|along|between|past)\\b)[\\s\\S]*\\bno (?:transit )?service\\b"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
       {
         "priority": 100,
         "match": {

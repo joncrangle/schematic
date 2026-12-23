@@ -224,10 +224,10 @@ function period(lines: readonly string[], timeZone: string, now: number): Period
 }
 
 /**
- * The start of the one day a notice is about: its title names the day it expires, and
+ * The one day a notice is about: its title names the day it expires, and
  * nothing in it names another time. Any doubt leaves the notice open.
  */
-function singleDay(title: string, lines: readonly string[], timeZone: string): number | undefined {
+function singleDay(title: string, lines: readonly string[], timeZone: string) {
   const text = lines.join("\n");
   const expires = [...text.matchAll(EXPIRES)];
   if (expires.length !== 1) return undefined;
@@ -239,12 +239,14 @@ function singleDay(title: string, lines: readonly string[], timeZone: string): n
     return !range && parts.length <= 3 && parts.every((part, index) => part === date[index]);
   };
   const named = [...rest.matchAll(ON_DAY)];
-  return !OTHER_TIME.test(rest) &&
+  const isSingle =
+    !OTHER_TIME.test(rest) &&
     [...title.matchAll(ON_DAY)].length > 0 &&
     named.every(isDay) &&
-    named.length === [...rest.matchAll(SLASH_DATE)].length
-    ? local(year!, month!, day!, timeZone)
-    : undefined;
+    named.length === [...rest.matchAll(SLASH_DATE)].length;
+  const startsAt = isSingle ? local(year!, month!, day!, timeZone) : undefined;
+  const endsAt = midnight(Date.UTC(Number(year), Number(month) - 1, Number(day)) + DAY, timeZone);
+  return startsAt === undefined || endsAt === undefined ? undefined : { startsAt, endsAt };
 }
 
 function shortTitle(line: string): string {
@@ -357,7 +359,7 @@ export function decodeNoticeBlocks(
         Object.assign(times, { startsAt, endsAt });
     }
     if (times.startsAt === 0 && times.endsAt === undefined)
-      times.startsAt = singleDay(title, lines, timeZone) ?? 0;
+      Object.assign(times, singleDay(title, lines, timeZone));
     // A publication date only stands in for a period the notice does not state.
     if (isOpen()) {
       const stated = wording.filter((line) => !PUBLISHED.test(line));

@@ -105,6 +105,7 @@
     }
   ],
   "alertInterpretation": {
+    "datedSentencesTimezone": "America/Chicago",
     "lineIds": ["1", "2", "3", "4", "5", "6", "100X"],
     "routeLineMap": {
       "6049": "1",
@@ -116,6 +117,17 @@
       "6053": "100X"
     },
     "rules": [
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike|detour\\w*)\\b)[\\s\\S]*\\bclosed on christmas day and new years day\\b"
+          ]
+        },
+        "result": { "kind": "delay", "severity": "degraded" }
+      },
       {
         "priority": 600,
         "raisesOnly": true,
