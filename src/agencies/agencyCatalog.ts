@@ -650,6 +650,8 @@ import rydeRacineManifestRaw from "./us/wi/ryde-racine/manifest.json";
 import rydeRacineSchematicRaw from "./us/wi/ryde-racine/schematic.json";
 import sportranManifestRaw from "./us/la/sportran/manifest.json";
 import sportranSchematicRaw from "./us/la/sportran/schematic.json";
+import lakeCharlesTransitManifestRaw from "./us/la/lake-charles-transit/manifest.json";
+import lakeCharlesTransitSchematicRaw from "./us/la/lake-charles-transit/schematic.json";
 import lafayetteTransitManifestRaw from "./us/la/lafayette-transit/manifest.json";
 import lafayetteTransitSchematicRaw from "./us/la/lafayette-transit/schematic.json";
 import nortaManifestRaw from "./us/la/norta/manifest.json";
@@ -1357,4 +1359,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(marcManifestRaw, marcSchematicRaw),
   lazyDefinition(martaRailManifestRaw, martaRailSchematicRaw),
   lazyDefinition(lewistonTransitManifestRaw, lewistonTransitSchematicRaw),
+  lazyDefinition(lakeCharlesTransitManifestRaw, lakeCharlesTransitSchematicRaw),
 ];
