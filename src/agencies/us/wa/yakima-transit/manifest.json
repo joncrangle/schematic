@@ -1,0 +1,324 @@
+{
+  "id": "yakima-transit",
+  "name": "Yakima Transit",
+  "shortName": "Yakima Transit",
+  "serviceArea": "Yakima, Washington",
+  "brandColor": "#0071CA",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "wa"
+  },
+  "bounds": [
+    {
+      "minLat": 46.56,
+      "maxLat": 46.59681,
+      "minLon": -120.584,
+      "maxLon": -120.475
+    },
+    {
+      "minLat": 46.59732,
+      "maxLat": 46.625,
+      "minLon": -120.584,
+      "maxLon": -120.475
+    },
+    {
+      "minLat": 46.59681,
+      "maxLat": 46.59732,
+      "minLon": -120.584,
+      "maxLon": -120.5151
+    },
+    {
+      "minLat": 46.59681,
+      "maxLat": 46.59732,
+      "minLon": -120.51445,
+      "maxLon": -120.475
+    },
+    {
+      "minLat": 46.568,
+      "maxLat": 46.603,
+      "minLon": -120.638,
+      "maxLon": -120.584
+    }
+  ],
+  "focus": {
+    "lat": 46.602,
+    "lon": -120.5
+  },
+  "cityPresets": [
+    {
+      "name": "Transit Center",
+      "lat": 46.601918,
+      "lon": -120.500477
+    },
+    {
+      "name": "Valley Mall",
+      "lat": 46.563667,
+      "lon": -120.479938
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Yakima / Yakima Transit and Connexionz",
+    "url": "https://yakimatransit.org/",
+    "license": "Published by Yakima Transit and delivered through Connexionz. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Yakima Transit GTFS",
+        "url": "https://yakima.connexionz.net/rtt/public/resource/gtfs.zip",
+        "cacheFileName": "yakima-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0071CA",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://yakima.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/vehicleposition",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://yakima.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "connexionz_boards",
+        "format": "json",
+        "url": "https://yakima.connexionz.net/rtt/public/api/transit",
+        "projectTag": 1,
+        "timeZone": "America/Los_Angeles",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "url": "https://yakima.connexionz.net/rtt/public/api/transit/ServiceAlert",
+      "parser": "connexionz-service-alerts",
+      "projectTag": 1,
+      "language": "en",
+      "pollIntervalSeconds": 180
+    },
+    {
+      "type": "gtfs-rt",
+      "url": "https://yakima.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/alert",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://yakima.connexionz.net/rtt/public/ServiceCalendar.aspx",
+      "parser": "connexionz-service-calendar",
+      "routeNames": {
+        "1": ["1"],
+        "2": ["2"],
+        "3": ["3"],
+        "4": ["4"],
+        "5": ["5"],
+        "6": ["6"],
+        "7": ["7"],
+        "8": ["8"],
+        "9": ["9"]
+      },
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 300
+    },
+    {
+      "type": "rss",
+      "url": "https://yakimatransit.org/feed/",
+      "descriptionField": "content:encoded",
+      "requestTimeoutMs": 10000,
+      "maxAgeMinutes": 259200,
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en",
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
+    "routeNames": {
+      "4": ["the bus stops between N 24th Ave and N 34th Ave"],
+      "7": ["the bus stops between N 24th Ave and N 34th Ave"],
+      "9": ["the bus stops between N 24th Ave and N 34th Ave"]
+    },
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "The Yakima Transit buses, Dial-A-Ride Paratransit services and the Yakima-Ellensburg Commuter do not operate on the following holidays: New Year’s Day – Jan. 1 Martin Luther King Day -3rd Monday in January President’s Day – 3rd Monday in February Memorial Day – Last Monday in May Juneteenth – June 19 Independence Day – July 4 Labor Day – 1st Monday in September Veterans Day – Nov. 11 Thanksgiving Day – 4th Thursday in November Christmas Day – Dec. 25",
+        "url": "https://yakimatransit.org/holidays/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "The Yakima Transit buses, Dial-A-Ride Paratransit services and the Yakima-Ellensburg Commuter do not operate on the following holidays: New Year’s Day – Jan. 1 Martin Luther King Day -3rd Monday in January President’s Day – 3rd Monday in February Memorial Day – Last Monday in May Juneteenth – June 19 Independence Day – July 4 Labor Day – 1st Monday in September Veterans Day – Nov. 11 Thanksgiving Day – 4th Thursday in November Christmas Day – Dec. 25",
+        "url": "https://yakimatransit.org/holidays/"
+      },
+      {
+        "date": "2027-01-18",
+        "text": "The Yakima Transit buses, Dial-A-Ride Paratransit services and the Yakima-Ellensburg Commuter do not operate on the following holidays: New Year’s Day – Jan. 1 Martin Luther King Day -3rd Monday in January President’s Day – 3rd Monday in February Memorial Day – Last Monday in May Juneteenth – June 19 Independence Day – July 4 Labor Day – 1st Monday in September Veterans Day – Nov. 11 Thanksgiving Day – 4th Thursday in November Christmas Day – Dec. 25",
+        "url": "https://yakimatransit.org/holidays/"
+      },
+      {
+        "date": "2027-02-15",
+        "text": "The Yakima Transit buses, Dial-A-Ride Paratransit services and the Yakima-Ellensburg Commuter do not operate on the following holidays: New Year’s Day – Jan. 1 Martin Luther King Day -3rd Monday in January President’s Day – 3rd Monday in February Memorial Day – Last Monday in May Juneteenth – June 19 Independence Day – July 4 Labor Day – 1st Monday in September Veterans Day – Nov. 11 Thanksgiving Day – 4th Thursday in November Christmas Day – Dec. 25",
+        "url": "https://yakimatransit.org/holidays/"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 620,
+        "match": {
+          "textPatterns": [
+            "\\bno fixed route, yakima[- ]ellensburg commuter or dial-a-ride service on friday, (december 25|january 1)(st|th)\\b"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 615,
+        "match": {
+          "titleIncludes": [
+            "for yakima ellensburg commuter",
+            "for the yakima ellensburg commuter",
+            "on saturday, september 26th"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\b(service|services|buses|routes?) (is|are|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\bsuspended until further notice\\b",
+            "\\bno (bus )?service\\b",
+            "\\bwill not (be )?(run|running|operate|operating)\\b(?!\\s+via\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 505,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "plainImpact": "harmless"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 505,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "plainImpact": "delay"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 505,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "plainImpact": "detour"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "Service calendar",
+          "excludeEffects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 400,
+        "match": {
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|deviat\\w*|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|moved|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "DETOUR"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 5,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "connexionz-service-alerts"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
