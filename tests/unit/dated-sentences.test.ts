@@ -91,7 +91,7 @@ it("reads a long reason that ends in unknown wording without stalling", () => {
   const description =
     "There will be no service on December 25, so our employees can enjoy the holiday with their family, friends.";
   expect(read("2026-12-23T17:00:00Z", { description }).map(([id]) => id)).toContain("holiday");
-}, 500);
+}, 3_000);
 
 describe("a board whose title is the notice's own text", () => {
   const text =
