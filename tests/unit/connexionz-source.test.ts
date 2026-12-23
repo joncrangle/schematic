@@ -248,6 +248,7 @@ describe("Connexionz boards beside trip updates", () => {
     minutes: readonly number[],
     published: readonly ScheduledCall[],
     listed: readonly ArrivalPrediction[],
+    signs: Readonly<Record<string, string>> = {},
   ) => {
     const { arrivals } = await fetchConnexionzBoardCalls(
       { ...feed(), kind: "connexionz_boards" },
@@ -261,6 +262,12 @@ describe("Connexionz boards beside trip updates", () => {
         now: () => now,
         stopIds: new Set(["hub"]),
         getScheduledStopTimes: schedule(published),
+        getTripTerminals: (_route, tripIds) =>
+          Effect.succeed(
+            new Map(
+              tripIds.map((id) => [id, { stopId: "end", stopSequence: 99, headsign: signs[id] }]),
+            ),
+          ),
         listed,
       },
     );
@@ -290,6 +297,12 @@ describe("Connexionz boards beside trip updates", () => {
       ["first", "12:38"],
       [expect.any(String), "12:44"],
     ]);
+  });
+
+  it("matches a sign shortened past its via stops while a direct trip carries the short one", async () => {
+    const published = [call("via", "hub", "12:40"), start("direct", "13:40")];
+    const signs = { via: "Mid → Hub", direct: "Hub" };
+    expect(await added([22], published, [], signs)).toEqual([["via", "12:40"]]);
   });
 
   it.each([
