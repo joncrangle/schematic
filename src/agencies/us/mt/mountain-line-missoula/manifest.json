@@ -109,9 +109,39 @@
     "lineIds": ["1", "2", "4", "6", "7", "9", "11", "12"],
     "rules": [
       {
-        "priority": 100,
+        "priority": 300,
         "match": {
-          "textPatterns": ["\\bending service at\\b", "\\bservice ending early\\b"]
+          "wholeServiceStopTimezone": "America/Denver"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 200,
+        "match": {
+          "textPatterns": [
+            "^(?![\\s\\S]*(?:no service|suspended|suspension|route cancell?ed|detour (?:has )?ended))[\\s\\S]*\\b(?:detour(?:s|ed|ing)?|re-?rout(?:e|es|ed|ing)|bypass(?:es|ed|ing)?)\\b"
+          ],
+          "excludeEffects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 150,
+        "match": {
+          "textPatterns": [
+            "^(?![\\s\\S]*(?:no service|suspended|suspension|route cancell?ed|detour (?:has )?ended))[\\s\\S]*\\bno (?:[a-z0-9]+ ){1,3}service\\b",
+            "^(?![\\s\\S]*(?:no service|suspended|suspension|route cancell?ed|detour (?:has )?ended))[\\s\\S]*\\b(?:will not|won['’]t) (?:be )?(?:operat(?:e|ing)|run(?:ning)?|serv(?:e|ing))\\b",
+            "^(?![\\s\\S]*(?:no service|suspended|suspension|route cancell?ed|detour (?:has )?ended))[\\s\\S]*\\b(?:mountain line|we) (?:will be|is|are) closed\\b",
+            "^(?![\\s\\S]*(?:no service|suspended|suspension|route cancell?ed|detour (?:has )?ended))[\\s\\S]*\\b(?:ending service at|service ending early)\\b"
+          ],
+          "excludeEffects": ["NO_SERVICE"]
         },
         "result": {
           "kind": "delay",

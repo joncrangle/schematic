@@ -88,7 +88,12 @@ function statedImpactPeriod(
         ? calendarCaption(prefix, reference)
         : undefined;
     if (prefixPeriod) return zonedPeriod(prefixPeriod, timeZone);
-    const numeric = numericHolidayDay(title, alert.description ?? "", reference);
+    const numeric = numericHolidayDay(
+      title,
+      alert.description ?? "",
+      reference,
+      publicationReference,
+    );
     if (numeric !== undefined)
       return zonedPeriod({ startsAt: numeric, endsAt: numeric + DAY }, timeZone);
 
@@ -237,16 +242,92 @@ export function statedNoServiceDay(
   return overlapping.length === 1 ? overlapping[0] : undefined;
 }
 
+/** Wording that can carry a holiday notice past the day its title gives. */
+const PAST_TITLE_DAY =
+  /\b(?:until|till|through|thru|start(?:s|ed|ing)?|beg[ai]n(?:s|ning)?|effective|onwards?|further notice|ongoing|indefinitely|continu\w*|since|as of|between|today|tonight|tomorrow|weekends?|weeks?|days|holidays|daily|every|each|after|before|following|eve (?:and|&) day|easter|juneteenth|boxing day|martin luther king|mlk|presidents['’]? day|columbus day|indigenous peoples['’]? day|jan|january|feb|february|mar|march|apr|april|may \d+|jun|june|jul|july|aug|august|sep|sept|september|oct|october|nov|november|dec|december)\b|\b\d{1,2}(?:\/\d{1,2}|st\b|nd\b|rd\b|th\b)|<(?: ?, ?| ?[-–—&/] ?| (?:and|or|to) )\d{1,2}\b(?! ?(?::|[ap]\.?m))/iu;
+const HOLIDAY_NAME =
+  /\b(christmas eve|christmas day|christmas|new year['’]?s? eve|new year(?:['’]?s)?|thanksgiving|independence day|labou?r day|memorial day|veterans['’]? day)\b/giu;
+/** The month, first day and last day each holiday name can mean, checked in this order. */
+const HOLIDAY_DAYS: readonly (readonly [string, number, number, number])[] = [
+  ["christmas eve", 12, 24, 24],
+  ["christmas day", 12, 25, 25],
+  ["christmas", 12, 24, 26],
+  ["eve", 12, 31, 31],
+  ["new year", 1, 1, 1],
+  ["thanksgiving", 11, 22, 28],
+  ["independence", 7, 3, 5],
+  ["lab", 9, 1, 7],
+  ["memorial", 5, 25, 31],
+  ["veterans", 11, 10, 12],
+];
+const WEEKDAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+const WORDED_DAY = /\b([A-Za-z]{3,})\.? (\d{1,2})(?:st|nd|rd|th)?\b(?: ?,? ?(20\d{2})\b)?/gu;
+/** A day type named as the timetable that runs, not as another day. */
+const SCHEDULE_NAME =
+  /\b(?:operat\w+|run(?:s|ning)?|see the)(?: on)?(?: a)? (?:saturday|sunday)(?:\/holiday)? (?:service|schedules?|section)\b|\b(?:saturday|sunday)(?:\/holiday)? (?:service|schedules?) (?:for|information)\b/giu;
+const RESUMPTION =
+  /\b(?:regular|normal) (?:service|schedules?) (?:will )?resumes?(?: on)?(?: (?:sunday|monday|tuesday|wednesday|thursday|friday|saturday),?)? ([A-Za-z]{3,})\.? (\d{1,2})(?:st|nd|rd|th)?(?: ?,? ?20\d{2})?(?= ?(?:[.!]|$))/giu;
+
+const worded = (name: string, day: string, year: number) => {
+  const month = monthIndex(name.toLowerCase());
+  return month === undefined ? undefined : Date.UTC(year, month, Number(day));
+};
+
+/** Whether the wording names no day or span beyond `start`, bar service resuming right after. */
+function namesOnly(wording: string, start: number, published: number): boolean {
+  const date = new Date(start);
+  const [year, month, day] = [date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate()];
+  let text = wording.replace(/\s+/gu, " ").trim();
+  // A dateline says when the notice was posted.
+  text = text.replace(/^([A-Za-z]{3,})\.? (\d{1,2}), (20\d{2})\b/u, (all, name, dated, in_) =>
+    worded(name, dated, Number(in_)) === published ? "" : all,
+  );
+  text = text.replace(RESUMPTION, (all, name: string, resumed: string) => {
+    const gap = [year, year + 1]
+      .map((y) => ((worded(name, resumed, y) ?? NaN) - start) / DAY)
+      .find((days) => days > 0 && days <= 2);
+    return gap === undefined ? all : "";
+  });
+  text = text.replace(SCHEDULE_NAME, "");
+  text = text.replace(WORDED_DAY, (all, name: string, dated: string, in_?: string) =>
+    worded(name, dated, Number(in_ ?? year)) === start ? "<" : all,
+  );
+  text = text.replace(
+    /\b(\d{1,2})\/(\d{1,2})(?:\/(?:20)?(\d{2}))?(?![\d/])/gu,
+    (all, m: string, d: string, y?: string) =>
+      Number(m) === month && Number(d) === day && (!y || Number(y) === year % 100) ? "<" : all,
+  );
+  if (PAST_TITLE_DAY.test(text)) return false;
+  const weekday = WEEKDAYS[date.getUTCDay()];
+  if (
+    [...text.matchAll(/\b(\w+day)s?\b/giu)].some(([found]) => {
+      const name = found.toLowerCase();
+      return name !== weekday && WEEKDAYS.includes(name.replace(/s$/u, ""));
+    })
+  )
+    return false;
+  return [...text.matchAll(HOLIDAY_NAME)].every(([, holiday]) => {
+    const [, m, first, last] = HOLIDAY_DAYS.find(([key]) => holiday!.toLowerCase().includes(key))!;
+    return m === month && day >= first && day <= last;
+  });
+}
+
 /**
  * The day of a holiday title that leads with numbers, as in "12/25: No Service on Christmas Day".
- * The text must spell out the same month and day, which shows which number is the month.
+ * The text must spell out the same month and day, which shows which number is the month, and
+ * name no other day or span.
  */
-function numericHolidayDay(title: string, text: string, reference: number): number | undefined {
-  const [, month, day, year] =
+function numericHolidayDay(
+  title: string,
+  text: string,
+  reference: number,
+  published: number,
+): number | undefined {
+  const [lead, month, day, year] =
     /^(\d{1,2})\/(\d{1,2})(?:\/(\d{2}|\d{4}))?:(?=.*\b(?:holiday|christmas|new year(?:'?s)?|thanksgiving|independence day|labou?r day|memorial day|veterans day)\b)/iu.exec(
       title,
     ) ?? [];
-  if (!month || !day) return undefined;
+  if (!lead || !month || !day) return undefined;
   const isSpelledOut = [
     ...text.matchAll(/\b([A-Za-z]{3,})\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b/gu),
   ].some(
@@ -258,7 +339,9 @@ function numericHolidayDay(title: string, text: string, reference: number): numb
   const [start] = (year ? [(Number(year) % 100) + 2000] : [near - 1, near, near + 1])
     .map((candidate) => Date.UTC(candidate, Number(month) - 1, Number(day)))
     .sort((a, b) => Math.abs(a - reference) - Math.abs(b - reference));
-  return new Date(start!).getUTCDate() === Number(day) ? start : undefined;
+  if (new Date(start!).getUTCDate() !== Number(day)) return undefined;
+  const wording = [title.slice(lead.length), text];
+  return wording.every((part) => namesOnly(part, start!, published)) ? start : undefined;
 }
 
 /** Only an entire date caption supplies boundaries, so surrounding prose cannot extend them. */

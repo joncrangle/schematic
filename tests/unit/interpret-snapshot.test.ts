@@ -2797,6 +2797,56 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
   );
 
   it.each([
+    [
+      "Service ending early on Christmas Eve",
+      "Service ends at 8:50 p.m. on Thursday, December 24th.",
+      true,
+    ],
+    [
+      "Holiday Closure",
+      "Closed for Christmas Eve, Thursday, December 24. Regular service will resume on December 26.",
+      true,
+    ],
+    ["Holiday closures", "No service December 24, December 25 and January 1.", false],
+    ["Holiday closures", "No service December 24 and 25.", false],
+    ["Holiday closures", "No service December 24-26.", false],
+    ["Holiday closures", "No service December 24 & Christmas Day.", false],
+    ["Holiday Service Changes", "No evening service from December 24 through January 2.", false],
+    ["Holiday Detour Downtown", "Starting December 24, routes detour until further notice.", false],
+    ["Holiday Closure", "Closed December 24. Regular service will resume on January 4.", false],
+    ["Holiday Closure", "Closed December 24 and Friday.", false],
+    ["Holiday Closure", "Closed the week of December 24.", false],
+  ] as const)(
+    "takes a numeric holiday title's day only when the text names no other: %s, %s",
+    (name, description, isDated) => {
+      const now = Date.parse("2026-12-22T12:00:00-07:00");
+      const published = Date.parse("2026-12-11T12:00:00-07:00");
+      const snapshot = interpretSnapshot(
+        feed(
+          [
+            {
+              id: "holiday",
+              title: `12/24: ${name}`,
+              description,
+              effect: "UNKNOWN_EFFECT",
+              startsAt: published,
+              updatedAt: published,
+            },
+          ],
+          now,
+        ),
+        { agencyId: "sample", now, interpretation: { titleDateTimezone: "America/Denver" } },
+      );
+      expect(snapshot.alerts[0]?.startsAt).toBe(
+        isDated ? Date.parse("2026-12-24T00:00:00-07:00") : published,
+      );
+      expect(snapshot.alerts[0]?.endsAt).toBe(
+        isDated ? Date.parse("2026-12-25T00:00:00-07:00") : undefined,
+      );
+    },
+  );
+
+  it.each([
     "Oct. 17-18: Regional line service adjustments",
     "October 17-18, 2026: Regional line service adjustments",
     "17-18 oct. : Ajustements du service régional",
