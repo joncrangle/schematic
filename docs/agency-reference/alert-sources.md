@@ -45,6 +45,13 @@ other sources' notices still push, no all-clear is sent, and no delivery retires
 until it reads again. A `web` source with this option is requested once per
 read.
 
+Riders keep seeing what any `web` page last said when it fails to load, for up
+to a day after the last good read, marked as possibly out of date. A notice
+still ends on its own dates, and one is dropped at once when the page loads
+without it or can't be decoded. Workers keep that read in the data centre's edge
+cache and self-hosted servers in memory. When no source loads at all, the app
+first holds its previous snapshot for a minute. Push evaluation never sees it.
+
 A long failure would then keep suppressing a repeated headline. A `web` source
 that never carries a push itself, or that declares
 [`publisherRouteIds`](#publishers-of-some-routes), can also declare `retireWhileFailed: true`:

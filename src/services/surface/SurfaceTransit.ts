@@ -82,7 +82,7 @@ export function makeLiveSurfaceTransitLayer(
   }, 0);
   const realtimeMaxSubrequestsWhenAlertsFetch =
     alertStops > 0 ? Math.max(0, TMIX_MAX_SUBREQUESTS - alertStops) : undefined;
-  const runtime = createServerAgencyRuntime(provider);
+  const runtime = createServerAgencyRuntime(provider, { keepFailedAlertPages: true });
 
   const agencyDefaultsLayer = Layer.succeed(SurfaceAgencyDefaults, {
     agencyId: manifest.id,

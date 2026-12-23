@@ -163,6 +163,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
             includedRouteIds: staticTopology.includedRouteIds,
             excludedRouteIds: staticTopology.excludedRouteIds,
             sourceTypes: ctx.alertSourceTypes,
+            keepFailedPages: ctx.keepFailedAlertPages,
             conditionalCache: ctx.alertConditionalCache,
             hostLimiter: ctx.alertHostLimiter,
             requestCache: ctx.requestCache,
