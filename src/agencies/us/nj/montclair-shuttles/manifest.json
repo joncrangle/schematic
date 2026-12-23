@@ -121,9 +121,23 @@
       "296529f1-1b16-4760-bbe9-327ad783cfda": "SS",
       "3700ee48-bb31-443b-8d9d-2f7560952cc1": "Bay St"
     },
-    "closureNames": ["shuttle services"],
+    "closureNames": ["shuttle services", "the shuttle"],
     "datedSentencesTimezone": "America/New_York",
     "rules": [
+      {
+        "priority": 650,
+        "match": {
+          "sourceField": "closedDaysRead",
+          "sourceValue": true,
+          "textPatterns": [
+            "^(?![\\s\\S]*\\b(?:suspen\\w*|cancel\\w*|until further notice|will not (?:operate|run))\\b)(?![\\s\\S]*\\bno shuttle service\\b(?! december 25, 2026 through january 1, 2027\\b))[\\s\\S]*\\bno shuttle service december 25, 2026 through january 1, 2027\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
       {
         "priority": 600,
         "raisesOnly": true,
