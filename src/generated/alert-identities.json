@@ -63,11 +63,11 @@
       }
     },
     "anchorage-people-mover": {
-      "sourceHash": "1ff4e6f6f4c4fe296cf170cc3ee1047a4a97c30607430afc53da50e8e65e6240",
-      "generation": "69be7015bc25ff7169002f89491f7d4aa146ae5d56f9c309e5110d59136445f7",
+      "sourceHash": "a7ed420fe8a4cf8dee68f7eb1cafbd58c42a84c6f7565f19d3996b0524ab3680",
+      "generation": "8a4b2a8bb1e308f41369c15a857214e26bf66f5571e09d5e310c3360252c038a",
       "scope": {
-        "hash": "ddd011df34a62fea22493a9cc55e5150ef7b23250c8cbffed8aa154718af5115",
-        "bytes": 10303
+        "hash": "f3bee07f71ec57ed6d7d670495b0d7996309aa50077943153be2875c065ed089",
+        "bytes": 10315
       }
     },
     "anne-arundel-transit": {
@@ -405,17 +405,6 @@
         "0": {
           "hash": "39871040a9e19b4f390e6d30f39061bc5ad6237292c187acb87f818bfd4cc8a7",
           "bytes": 5063
-        }
-      },
-      "tripBuckets": 1
-    },
-    "burbank-bus": {
-      "sourceHash": "bf5555e4bf323268519eae5a912d51323d7e5fad71ea2a591da84dd2e30ae2b5",
-      "generation": "822d90c5cce91f4e8f92b1c3df51386b4e687a43139774fa225fbef0778d22c5",
-      "trips": {
-        "0": {
-          "hash": "d62153cd6b272b08e0ea44ca632bd7c7e32d863a26aaba3e042dd013e834f2b1",
-          "bytes": 879
         }
       },
       "tripBuckets": 1
@@ -1572,17 +1561,25 @@
       },
       "tripBuckets": 2
     },
+    "gojo-jonesboro": {
+      "sourceHash": "550a45908ab1a483c2606a94649d57cfd49d6410d49384e11069095440bf2914",
+      "generation": "da2a02f244fd8b36d9504f93f275113fbb06d8f39599987d71f108c184b307a4",
+      "scope": {
+        "hash": "136b0e40289c0264604d1e5610779d4b2a837da2beafe14d634242da1496625e",
+        "bytes": 1789
+      }
+    },
     "gold-coast-transit": {
-      "sourceHash": "87df65acdd79b222100bd34e57ca329c452ea87d253332b4b7bb0b1c192e0492",
-      "generation": "ad24f51b70b634d09094ca89441f8637015bfa121c88dd44d155593858fce2cb",
+      "sourceHash": "8fa04eef907dae91812d28a235e5ca554b2e878c47accc44b908806436b77891",
+      "generation": "77dfe6ac7f993609dacd76e577f46db80ec02279bebc86a9d1e5e8742852dadf",
       "scope": {
         "hash": "a42780e0145f10ad01e9fa97e7ecbb85105d58750973d753beefdedef50cbb18",
         "bytes": 13236
       },
       "trips": {
         "0": {
-          "hash": "97af06ae15fc228049252103a4b751bd5ccf3fe653794e7b7bdf8ee0cb929661",
-          "bytes": 12929
+          "hash": "21489d2223ab20977c34fa6cf7f1840bb8c68bda65d76c9addf35a3b5f089451",
+          "bytes": 24749
         }
       },
       "tripBuckets": 1
@@ -1651,20 +1648,25 @@
       },
       "tripBuckets": 2
     },
+    "grand-valley-transit": {
+      "sourceHash": "e16862c8bcb786304647e98f1ded3ceceb4706212beb3779f499f9d4a1caf679",
+      "generation": "7c0a4f18e1621e2ab9f98e665254c31d733055a4fcaea75fcc96b5d4b0df42ad",
+      "scope": {
+        "hash": "8d4ad72327e2a3cd1c58a9d392eb2aad40b94fafdfe4363521905a2939a19784",
+        "bytes": 5838
+      }
+    },
+    "grant-county-people-mover": {
+      "sourceHash": "24be37fe258bd5f844fbdba6d136897b3aa60a8742cb7c2ebf460cad332b0c5b",
+      "generation": "4826c46fc3b830e620441dfd301fe2abe195ed9cfbd261daf17a39eb70079ea7",
+      "scope": {
+        "hash": "266341ce83c99a261980a4cc252804d71b1fcdbb4c37d991f00a810b9d03ad69",
+        "bytes": 1956
+      }
+    },
     "great-greenville": {
       "sourceHash": "f2a40a985aa28fd24e9d8c5bd7f7a3b3d6129f173f91cc8351644f6d56bd9d06",
       "generation": "63990fe1bd8d1d481f7327c1e2cc10d5a36df68a6cfdf7fbccb87262c2cc18c8",
-      "trips": {
-        "0": {
-          "hash": "88bbc51b592340d8a68f247e0119ffaa7ff6f52edcf738d11f550f7a32c5b33f",
-          "bytes": 1028
-        }
-      },
-      "tripBuckets": 1
-    },
-    "greater-portland-metro": {
-      "sourceHash": "dc2863914b7326c5790e7daeb170698b50ce75a16a5f3325ae721d559b817319",
-      "generation": "6903576c3e1c150638d1262344b286ad71cf74875458de6acb1d32fba0e6aacf",
       "trips": {
         "0": {
           "hash": "88bbc51b592340d8a68f247e0119ffaa7ff6f52edcf738d11f550f7a32c5b33f",
@@ -2579,21 +2581,6 @@
       },
       "tripBuckets": 1
     },
-    "marc": {
-      "sourceHash": "319b25bb50862433118bbc9c1d2fa113e5e5e6d4b3d6a1f0f8d2f14075968fc6",
-      "generation": "bb8b883a33bcf5b09791acce522a4325f77f202eaba3a57fe139019fe6d98b18",
-      "scope": {
-        "hash": "99f3a091d2437ce5dece3460a9e37bba786a194d21a4ec23232ed9f358e6d1ec",
-        "bytes": 1549
-      },
-      "trips": {
-        "0": {
-          "hash": "8a8bf7f9dee94527d46eda638be0f3d76be110465c23003760ba38579894f520",
-          "bytes": 2224
-        }
-      },
-      "tripBuckets": 1
-    },
     "maui-bus": {
       "sourceHash": "3c48f1a79b65cb3a1185173a1632f11f03404c1be731c36e40a7a2c0a5cfd62a",
       "generation": "de174d007f65299400d374a4693ac19d2dcd5cd1808bd6743bc9fdd364b07fee",
@@ -2673,28 +2660,28 @@
       "tripBuckets": 2
     },
     "metro-transit-minneapolis": {
-      "sourceHash": "3cb67c6eda885fb9b98ede00a1850830999eef31260c44b26879d2a1c680a8de",
-      "generation": "a7f18c29bc71a77481539aef59a2ed03be66f9b9d73df47f6545bfd1f904ff26",
+      "sourceHash": "0f007f000368996fa35914ee4553a17f2232177508e6e8bc4cf9ee9f9de3bff4",
+      "generation": "5d9c53302949354648718e6397a14384bbc70675f1e30f2cbdce17f323024f42",
       "scope": {
-        "hash": "8246ed8c34c9c41bcf07c2ce50aede55b3b00bea69937f7e3a6dfc8d61fa5937",
-        "bytes": 136651
+        "hash": "356514d2afc8a1b59c24cc75b51b86207d966790adb51120b324504ef5288424",
+        "bytes": 136635
       },
       "trips": {
         "0": {
-          "hash": "15716a934c8ebb4e36b5db5b8e6b76efa1871d151ba809c0510e7828d0a61a69",
-          "bytes": 49141
+          "hash": "b1a8b052d19de416539f126f22914bd20bae898885245cd67f55667be48a87bd",
+          "bytes": 39229
         },
         "1": {
-          "hash": "f72971d049f5aaf92721fcb7f2ec974cb5f390221a0381dca363185834dac56b",
-          "bytes": 48959
+          "hash": "199d1ab12f351abcf182db0f8a1b52aa0f29361b83a3d98c139538f865869047",
+          "bytes": 39941
         },
         "2": {
-          "hash": "543dcb49b3683a997d31cdf9ddfb218a8ac572244e3423b08ff87214b97eba82",
-          "bytes": 50110
+          "hash": "218b251c85667e5fc353db53c4cead3b8c65f23813626244c2c6532913ccc9de",
+          "bytes": 40417
         },
         "3": {
-          "hash": "3944d520cc5e04f90adaa2d85eb661107a4cf5a2d4f5fef4a6296069e8cbc490",
-          "bytes": 49291
+          "hash": "cbbb88df3e8904f038db8874a045f69ec1f3096734f8da50c625952faebf4f0b",
+          "bytes": 39355
         }
       },
       "tripBuckets": 4
@@ -4507,17 +4494,6 @@
         "0": {
           "hash": "908e37e78401e361fe549e775a648437aca3a1aca295d4be49eb869e49e58390",
           "bytes": 2006
-        }
-      },
-      "tripBuckets": 1
-    },
-    "stanford-marguerite": {
-      "sourceHash": "a33c379e3dc3bd65502bbdddcb75148fe70a55872adaeb6c132d591b6b4facc5",
-      "generation": "6b805a869520165a75d086a063946b7778c22bc9939b0ddf3b574d8457da7cfc",
-      "trips": {
-        "0": {
-          "hash": "5224208430ee5c8b9a9f3f7685ab2047283618c1d60408998acdecf9e0393354",
-          "bytes": 12115
         }
       },
       "tripBuckets": 1

@@ -228,6 +228,20 @@ import theJuleManifestRaw from "./us/ia/the-jule/manifest.json";
 import theJuleSchematicRaw from "./us/ia/the-jule/schematic.json";
 import puebloTransitManifestRaw from "./us/co/pueblo-transit/manifest.json";
 import puebloTransitSchematicRaw from "./us/co/pueblo-transit/schematic.json";
+import grandValleyTransitManifestRaw from "./us/co/grand-valley-transit/manifest.json";
+import grandValleyTransitSchematicRaw from "./us/co/grand-valley-transit/schematic.json";
+import murfreesboroTransitManifestRaw from "./us/tn/murfreesboro-transit/manifest.json";
+import murfreesboroTransitSchematicRaw from "./us/tn/murfreesboro-transit/schematic.json";
+import gojoJonesboroManifestRaw from "./us/ar/gojo-jonesboro/manifest.json";
+import gojoJonesboroSchematicRaw from "./us/ar/gojo-jonesboro/schematic.json";
+import benFranklinTransitManifestRaw from "./us/wa/ben-franklin-transit/manifest.json";
+import benFranklinTransitSchematicRaw from "./us/wa/ben-franklin-transit/schematic.json";
+import startranManifestRaw from "./us/ne/startran/manifest.json";
+import startranSchematicRaw from "./us/ne/startran/schematic.json";
+import omahaMetroManifestRaw from "./us/ne/omaha-metro/manifest.json";
+import omahaMetroSchematicRaw from "./us/ne/omaha-metro/schematic.json";
+import cuTransitManifestRaw from "./us/mo/cu-transit/manifest.json";
+import cuTransitSchematicRaw from "./us/mo/cu-transit/schematic.json";
 import codiacManifestRaw from "./ca/nb/codiac/manifest.json";
 import codiacSchematicRaw from "./ca/nb/codiac/schematic.json";
 import whitecourtManifestRaw from "./ca/ab/whitecourt/manifest.json";
@@ -621,6 +635,12 @@ import spokaneTransitManifestRaw from "./us/wa/spokane-transit/manifest.json";
 import spokaneTransitSchematicRaw from "./us/wa/spokane-transit/schematic.json";
 import valleyTransitWallaWallaManifestRaw from "./us/wa/valley-transit-walla-walla/manifest.json";
 import valleyTransitWallaWallaSchematicRaw from "./us/wa/valley-transit-walla-walla/schematic.json";
+import pierceTransitManifestRaw from "./us/wa/pierce-transit/manifest.json";
+import pierceTransitSchematicRaw from "./us/wa/pierce-transit/schematic.json";
+import sunMetroManifestRaw from "./us/tx/sun-metro/manifest.json";
+import sunMetroSchematicRaw from "./us/tx/sun-metro/schematic.json";
+import riptaManifestRaw from "./us/ri/ripta/manifest.json";
+import riptaSchematicRaw from "./us/ri/ripta/schematic.json";
 import yakimaTransitManifestRaw from "./us/wa/yakima-transit/manifest.json";
 import yakimaTransitSchematicRaw from "./us/wa/yakima-transit/schematic.json";
 import stExpressManifestRaw from "./us/wa/st-express/manifest.json";
@@ -1348,6 +1368,9 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(communityTransitManifestRaw, communityTransitSchematicRaw),
   lazyDefinition(spokaneTransitManifestRaw, spokaneTransitSchematicRaw),
   lazyDefinition(valleyTransitWallaWallaManifestRaw, valleyTransitWallaWallaSchematicRaw),
+  lazyDefinition(pierceTransitManifestRaw, pierceTransitSchematicRaw),
+  lazyDefinition(sunMetroManifestRaw, sunMetroSchematicRaw),
+  lazyDefinition(riptaManifestRaw, riptaSchematicRaw),
   lazyDefinition(yakimaTransitManifestRaw, yakimaTransitSchematicRaw),
   lazyDefinition(metrolinkTulsaManifestRaw, metrolinkTulsaSchematicRaw),
   lazyDefinition(intercityTransitManifestRaw, intercityTransitSchematicRaw),

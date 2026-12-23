@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import * as Effect from "effect/Effect";
 import { createGenericGtfsRealtimeSource } from "~/infrastructure/realtime/genericGtfsRealtimeSource";
+import { createGenericStationsSource } from "~/infrastructure/realtime/genericStationsSource";
 import { fetchTripSparkArrivals } from "~/infrastructure/realtime/tripspark/tripsparkSource";
 const now = Date.parse("2027-01-11T12:00:00Z");
 it("joins public codes, shares the anonymous handshake, and excludes timetable rows", async () => {

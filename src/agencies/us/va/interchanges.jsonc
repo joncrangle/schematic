@@ -905,6 +905,306 @@
     }
   },
   {
+    "id": "fairfax-connector-vre-wmata-rail-lenfant",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "D STREET @ 9TH ST SW",
+        "feedStopIds": [
+          "3283"
+        ]
+      },
+      {
+        "agencyId": "vre",
+        "stationName": "L'Enfant",
+        "stationId": "lenfant"
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "L'Enfant Plaza",
+        "stationId": "lenfant-plaza"
+      }
+    ],
+    "badgeOffsets": {
+      "wmata-rail": {
+        "dx": -56,
+        "dy": 44,
+        "layout": "vertical"
+      },
+      "vre": {
+        "dx": -74.75,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "fairfax-connector-wmata-rail-dunnloringmetro",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "Dunn Loring Metro",
+        "stationId": "dunn-loring",
+        "feedStopIds": [
+          "1825",
+          "3202",
+          "3203",
+          "3209"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Dunn Loring",
+        "stationId": "dunn-loring"
+      }
+    ],
+    "badgeOffsets": {
+      "fairfax-connector": {
+        "dx": -74.75,
+        "dy": 0
+      },
+      "wmata-rail": {
+        "dx": -72.75,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "fairfax-connector-wmata-rail-federaltriangle",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "CONSTITUTION AVE @ 12TH ST SW",
+        "feedStopIds": [
+          "3288"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Federal Triangle",
+        "stationId": "federal-triangle"
+      }
+    ]
+  },
+  {
+    "id": "fairfax-connector-wmata-rail-herndonmetro",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "Herndon Metro",
+        "stationId": "herndon",
+        "feedStopIds": [
+          "1834",
+          "1835",
+          "1836",
+          "2104",
+          "3148",
+          "3149",
+          "3152"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Herndon",
+        "stationId": "herndon"
+      }
+    ],
+    "badgeOffsets": {
+      "wmata-rail": {
+        "dx": 72.75,
+        "dy": -28
+      },
+      "fairfax-connector": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "fairfax-connector-wmata-rail-huntingtonmetro",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "Huntington Metro",
+        "stationId": "huntington",
+        "feedStopIds": [
+          "2304",
+          "3277",
+          "55",
+          "56",
+          "71",
+          "72",
+          "73"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Huntington",
+        "stationId": "huntington"
+      }
+    ],
+    "badgeOffsets": {
+      "fairfax-connector": {
+        "dx": 0,
+        "dy": -36
+      },
+      "wmata-rail": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "fairfax-connector-wmata-rail-innovationcenter",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "INNOVATION METRO BAY A",
+        "feedStopIds": [
+          "3644"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Innovation Center",
+        "stationId": "innovation-center"
+      }
+    ]
+  },
+  {
+    "id": "fairfax-connector-wmata-rail-mclean",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "DOLLEY MADISON BLVD @ OLD MEADOW RD",
+        "feedStopIds": [
+          "2149"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "McLean",
+        "stationId": "mclean"
+      }
+    ]
+  },
+  {
+    "id": "fairfax-connector-wmata-rail-restontowncenter",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "RESTON TOWN CENTER METRO BAY G",
+        "feedStopIds": [
+          "3724"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Reston Town Center",
+        "stationId": "reston-town-center"
+      }
+    ]
+  },
+  {
+    "id": "fairfax-connector-wmata-rail-springhill",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "SPRING HILL METRO STATION BAY D",
+        "feedStopIds": [
+          "3206"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Spring Hill",
+        "stationId": "spring-hill"
+      }
+    ]
+  },
+  {
+    "id": "fairfax-connector-wmata-rail-tysonscornermetro",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "Tysons Corner Metro",
+        "stationId": "tysons-corner",
+        "feedStopIds": [
+          "2148",
+          "2373",
+          "2832",
+          "3075",
+          "3957"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Tysons",
+        "stationId": "tysons"
+      }
+    ],
+    "badgeOffsets": {
+      "fairfax-connector": {
+        "dx": -74.75,
+        "dy": 0
+      },
+      "wmata-rail": {
+        "dx": 72.75,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "fairfax-connector-wmata-rail-washingtondullesinternationalairport",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "DULLES AIRPORT",
+        "feedStopIds": [
+          "2345"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Washington Dulles International Airport",
+        "stationId": "washington-dulles-international-airport"
+      }
+    ]
+  },
+  {
+    "id": "fairfax-connector-wmata-rail-westfallschurch",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "METRO WEST FALLS CH/VT-UVA S BAY G",
+        "feedStopIds": [
+          "3971"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "West Falls Church",
+        "stationId": "west-falls-church"
+      }
+    ]
+  },
+  {
+    "id": "fairfax-connector-wmata-rail-wiehlerestoneast",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "WIEHLE METRO BAY K",
+        "feedStopIds": [
+          "3074"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Wiehle-Reston East",
+        "stationId": "wiehle-reston-east"
+      }
+    ]
+  },
+  {
     "id": "hrt-suffolk-transit-chesapeakesquare",
     "endpoints": [
       {

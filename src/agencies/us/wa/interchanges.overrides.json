@@ -39,6 +39,18 @@
   ],
   "hubs": [
     {
+      "id": "lewis-county-transit-amtrak-centralia",
+      "endpoints": [
+        {
+          "agencyId": "lewis-county-transit",
+          "stationId": "centralia-station",
+          "stationName": "Gold & Maple (Centralia Station)",
+          "feedStopIds": ["3460611"]
+        },
+        { "agencyId": "amtrak", "stationName": "Centralia Amtrak", "feedStopIds": ["CTL"] }
+      ]
+    },
+    {
       "id": "king-county-metro-seattle-streetcar-westlakemercer",
       "endpoints": [
         {

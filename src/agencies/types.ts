@@ -290,8 +290,12 @@ export const RealtimeFeedKindSchema = Schema.Union([
   Schema.Literal("train_map"),
   Schema.Literal("swiftly"),
   Schema.Literal("transloc"),
+  /** Downtowner rider map: one vehicle document and per-stop countdowns. */
+  Schema.Literal("downtowner"),
   /** ETA SPOT rider service, for tenants that publish no GTFS-Realtime export. */
   Schema.Literal("etaspot"),
+  /** ETA SPOT rider boards beside its GTFS-Realtime export, which lists only each bus's current trip. */
+  Schema.Literal("etaspot_boards"),
   /** OpenTripPlanner GraphQL stop departures, for operators whose GTFS-RT omits a mode. */
   Schema.Literal("opentripplanner"),
   Schema.Literal("samsara_boards"),
@@ -388,6 +392,8 @@ export const JsonAlertParserSchema = Schema.Union([
   Schema.Literal("transloc-messages"),
   Schema.Literal("tripshot-rider-notices"),
   Schema.Literal("service-message-list"),
+  Schema.Literal("bustime-service-bulletins"),
+  Schema.Literal("peak-transit-notices"),
   Schema.Literal("etaspot-announcements"),
   Schema.Literal("opentripplanner-subway-alerts"),
   Schema.Literal("hubup-service-alerts"),
@@ -1347,7 +1353,13 @@ export const StationDeparturesResponseMappingSchema = Schema.Struct({
   routeAliases: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
   directionAliases: Schema.optional(Schema.Record(NonBlankStringSchema, Schema.Literals([0, 1]))),
   timeFormat: Schema.optional(
-    Schema.Literals(["countdown-seconds", "local-time", "clock-12h", "epoch-seconds"]),
+    Schema.Literals([
+      "countdown-seconds",
+      "local-time",
+      "clock-12h",
+      "epoch-seconds",
+      "epoch-milliseconds",
+    ]),
   ),
   /**
    * The calendar day of a `clock-12h` time, as `yyyy-MM-dd` with or without a midnight clock.
@@ -1480,11 +1492,37 @@ const stationDeparturesFeedSchema = Schema.Struct({
     }
     if (feed.requestsPerMinute && !feed.pollIntervalSeconds)
       return { path: ["requestsPerMinute"], issue: "requires pollIntervalSeconds" };
+    if (
+      feed.stopBatch &&
+      (feed.method === "POST" ||
+        feed.responseMapping?.departuresField !== "$" ||
+        feed.responseMapping.networkStations)
+    )
+      return { path: ["stopBatch"], issue: "requires GET and a flat responseMapping" };
     if (feed.pageToken && new URL(feed.pageToken.url).origin !== new URL(feed.url).origin)
       return { path: ["pageToken", "url"], issue: "must share the feed's origin" };
     if (feed.pageToken && !feed.responseMapping)
       return { path: ["pageToken"], issue: "requires responseMapping" };
     const { timeFormat, timeZone, dateField } = feed.responseMapping ?? {};
+    if (
+      feed.addsToTripFeed &&
+      (feed.method === "POST" || !timeZone || !feed.responseMapping?.tripIdField)
+    )
+      return {
+        path: ["addsToTripFeed"],
+        issue: "requires GET and a responseMapping with timeZone and tripIdField",
+      };
+    const { cancellations } = feed.addsToTripFeed ?? {};
+    if (cancellations && new URL(cancellations.url).origin !== new URL(feed.url).origin)
+      return {
+        path: ["addsToTripFeed", "cancellations", "url"],
+        issue: "must share the feed's origin",
+      };
+    if (feed.responseMapping?.untrackedPattern && !feed.responseMapping.realtimeMarkerField)
+      return {
+        path: ["responseMapping", "untrackedPattern"],
+        issue: "requires realtimeMarkerField",
+      };
     if (dateField !== undefined && timeFormat !== "clock-12h")
       return { path: ["responseMapping", "dateField"], issue: "is for clock-12h times only" };
     if (timeFormat === "clock-12h" && !timeZone)
@@ -1694,15 +1732,6 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     /** Zone of the page's own clock, which shows that its countdowns are current. */
     timeZone: TimeZoneSchema,
   }),
-  /** The text pages at `/bustime/wireless/html`, for a tenant that serves riders neither feed. */
-  Schema.Struct({
-    ...realtimeFeedCommonFields,
-    ...unsupportedAcceptField,
-    kind: Schema.Literal("bustime"),
-    format: Schema.Literal("html"),
-    /** Zone of the page's own clock, which shows that its countdowns are current. */
-    timeZone: TimeZoneSchema,
-  }),
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...unsupportedAcceptField,
@@ -1769,18 +1798,50 @@ export const RealtimeFeedConfigSchema = Schema.Union([
   Schema.Struct({
     ...realtimeFeedCommonFields,
     ...unsupportedAcceptField,
+    kind: Schema.Literal("downtowner"),
+    format: Schema.Literal("json"),
+    /** Rider stop number to static stop_id. */
+    stopIds: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+    /** Rider route number to static route_id. */
+    routeIds: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+    /** Where a rider route that isn't a circuit always ends, for a sign at its other stops. */
+    destinations: Schema.optional(
+      Schema.Record(
+        NonBlankStringSchema,
+        Schema.Struct({ stopId: NonBlankStringSchema, name: NonBlankStringSchema }),
+      ),
+    ),
+    /** Rider routes whose buses run several static routes one after another. */
+    sharedLoop: Schema.optional(
+      Schema.Struct({
+        routeIds: NonEmptyStringArraySchema,
+        /**
+         * Rider stop number to the static route_id a bus runs there. Where routes share a stop, it
+         * maps each rider stop that can follow to the route a bus going there is running.
+         */
+        stopRoutes: Schema.Record(
+          NonBlankStringSchema,
+          Schema.Union([
+            NonBlankStringSchema,
+            Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
+          ]),
+        ),
+      }),
+    ),
+  }),
+  Schema.Struct({
+    ...realtimeFeedCommonFields,
+    ...unsupportedAcceptField,
+    ...etaspotFields,
     kind: Schema.Literal("etaspot"),
     format: Schema.Literal("json"),
-    /** Zone of the date-free clock on each row. */
-    timeZone: TimeZoneSchema,
-    /** ETA SPOT route number to static route_id. */
-    routeMap: Schema.Record(NonBlankStringSchema, NonBlankStringSchema),
-    /** `get_routes` abbreviation to static route_id, for running routes `routeMap` doesn't number. */
-    routeAbbreviations: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
-    /** Joins stops by the vendor's `extID` and the static stop code; otherwise numbers are stop_ids. */
-    stopIdAliases: Schema.optional(Schema.Literal("static-code")),
-    /** ETA SPOT stop number to static stop_id, where the declared join misses or is wrong. */
-    stopIdOverrides: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
+  }),
+  Schema.Struct({
+    ...realtimeFeedCommonFields,
+    ...unsupportedAcceptField,
+    ...etaspotFields,
+    kind: Schema.Literal("etaspot_boards"),
+    format: Schema.Literal("json"),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,

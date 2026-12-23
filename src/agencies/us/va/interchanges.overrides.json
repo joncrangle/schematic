@@ -14,6 +14,61 @@
           "stationId": "chesapeake-square"
         }
       ]
+    },
+    {
+      "id": "fairfax-connector-fairfax-cue-wmata-rail-vienna",
+      "endpoints": [
+        {
+          "agencyId": "fairfax-connector",
+          "stationName": "VIENNA METRO NORTH BAY A",
+          "feedStopIds": ["3050"]
+        },
+        {
+          "agencyId": "fairfax-connector",
+          "stationName": "VIENNA METRO NORTH BAY F",
+          "feedStopIds": ["2360"]
+        },
+        {
+          "agencyId": "fairfax-connector",
+          "stationName": "VIENNA METRO SOUTH BAY P",
+          "feedStopIds": ["1830"]
+        },
+        {
+          "agencyId": "fairfax-cue",
+          "stationName": "Vienna Metro",
+          "stationId": "vienna"
+        },
+        {
+          "agencyId": "wmata-rail",
+          "stationName": "Vienna",
+          "stationId": "vienna"
+        }
+      ]
+    },
+    {
+      "id": "fairfax-connector-ride-on-wmata-rail-medical-center",
+      "endpoints": [
+        {
+          "agencyId": "fairfax-connector",
+          "stationName": "ROCKVILLE PK @ SOUTH DR",
+          "feedStopIds": ["3898"]
+        },
+        {
+          "agencyId": "fairfax-connector",
+          "stationName": "ROCKVILLE PK @ SOUTH WOOD RD",
+          "feedStopIds": ["3900"]
+        },
+        {
+          "agencyId": "ride-on",
+          "stationName": "Medical Center Station",
+          "stationId": "medical-center"
+        },
+        {
+          "agencyId": "wmata-rail",
+          "stationName": "Medical Center",
+          "stationId": "medical-center"
+        }
+      ]
     }
   ],
   "exclusions": [

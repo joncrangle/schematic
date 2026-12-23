@@ -15,6 +15,7 @@ async function rate(
   text = "",
   now = "2026-12-23T17:00:00Z",
   modes: readonly ("bus" | "ferry")[] = ["bus"],
+  name = "Elm Transit",
 ) {
   const snapshot = await Effect.runPromise(
     fetchAgencyAlerts({
@@ -118,8 +119,10 @@ it.each([
 it.each([
   ["GoElm will not operate on Friday, December 25, 2026."],
   ["December 25\nNo bus service"],
+  ["No bus service on Christmas."],
   ["All ETA service will be suspended on December 25"],
   ["There will be no ETA service on Friday"],
+  ["No buses will operate on Friday, December 25"],
 ])("closes only the stated day of %j", async (text) => {
   const days = ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26"];
   const ratings = await Promise.all(
@@ -139,3 +142,206 @@ it.each([
 ])("never reads %j as everything an agency with ferries runs", async (title) => {
   expect(await rate(title, "", "2026-12-25T17:00:00Z", ["bus", "ferry"])).toBe("degraded");
 });
+
+it.each([
+  [
+    "Service has been cancelled for the rest of the day due to road closures.",
+    [
+      ["Harbor Loop", "Service has been cancelled for the rest of the day."],
+      ["Weather alert", "Service has been cancelled today on Oak Street."],
+      ["Weather alert", "Saturday service has been cancelled today."],
+      ["Weather alert", "Service has been cancelled today. This affects the Harbor Loop."],
+    ],
+  ],
+  [
+    "No buses will operate today.",
+    [
+      ["Weather alert", "No buses will operate today on Oak Street."],
+      ["Weather alert", "No buses will operate after 6 pm."],
+      ["Weather alert", "No express buses will operate today."],
+    ],
+  ],
+])("reads %j as everything only when nothing smaller is named", async (text, smaller) => {
+  const notices = [["Weather alert", text], ...smaller] as const;
+  const ratings = await Promise.all(notices.map(([title, body]) => rate(title!, body)));
+  expect(ratings).toEqual(["severe", ...smaller.map(() => "degraded")]);
+});
+
+it.each([
+  ["Elm Line", "Oak Line is closed today."],
+  ["Sun Elm", "Sun Elm is closed on Sunday."],
+  ["Port St. Elm", "Port St. is closed today."],
+  ["Route 130", "No bus service today on Route 130."],
+])("never takes the agency name %j for a route, a day or a sentence", async (name, smaller) => {
+  const now = "2026-12-23T17:00:00Z";
+  const texts = [`${name} is closed today due to weather.`, smaller];
+  const ratings = texts.map((text) => rate("Weather alert", text, now, ["bus"], name));
+  expect(await Promise.all(ratings)).toEqual(["severe", "degraded"]);
+});
+
+describe("a stop of one mode", () => {
+  const today = Date.parse("2026-12-23T17:00:00Z");
+  const interpret = (
+    modes: readonly TransitMode[],
+    description: string,
+    selected: Partial<GenericAlert> = {},
+    seeded = true,
+  ) =>
+    interpretSnapshot(
+      {
+        header: { version: "test", timestamp: today },
+        tripUpdates: [],
+        vehiclePositions: [],
+        alerts: [
+          {
+            id: "a",
+            title: "Service alert",
+            description,
+            startsAt: today - 1_000,
+            updatedAt: today,
+            ...selected,
+          },
+        ],
+      },
+      {
+        agencyId: "fictional",
+        now: today,
+        manifest: {
+          name: "Elm Transit",
+          timezone: timeZone,
+          modes: [...modes],
+          alertInterpretation: { lineIds: ["R", "5"] },
+          routeInterpretation: {
+            routeTypeRules: [
+              { routeType: modes.includes("subway") ? "subway" : "rail", routeIds: ["R"] },
+            ],
+          },
+        },
+        knownRouteIds: seeded ? new Set(["R", "5", "12"]) : undefined,
+      },
+    ).alerts[0];
+  const read = (...notice: Parameters<typeof interpret>) => {
+    const alert = interpret(...notice);
+    return [alert?.severity, alert?.scope, alert?.affectedRouteIds?.join(" ")];
+  };
+
+  it.each<[string, readonly TransitMode[], string, string, string?]>([
+    ["the only mode", ["rail"], "No train service today.", "network"],
+    ["one mode of several", ["rail", "bus"], "There is no train service today.", "line", "R"],
+    ["a mode named in Spanish", ["rail", "bus"], "No habrá servicio de tren hoy.", "line", "R"],
+    [
+      "modes joined in Spanish",
+      ["rail", "bus"],
+      "No habrá servicio de autobús ni de tren hoy.",
+      "network",
+    ],
+    [
+      "a métro stop in French",
+      ["subway", "bus"],
+      "Aucun service de métro aujourd’hui.",
+      "line",
+      "R",
+    ],
+    [
+      "a French métro stop beside a lost bus",
+      ["subway", "bus"],
+      "Aucun service de métro aujourd’hui. Il n’y a pas d’autobus.",
+      "network",
+    ],
+    ["an undrawn mode", ["rail", "bus"], "No bus service today.", "line", "5 12"],
+    ["every mode together", ["rail", "bus"], "No bus or rail service today.", "network"],
+    ["every mode apart", ["rail", "bus"], "No bus service today. No trains today.", "network"],
+    [
+      "a mode beside another loss",
+      ["rail", "bus"],
+      "Train service is suspended today. The Hill Loop is not running.",
+      "network",
+    ],
+    [
+      "a mode another replaces",
+      ["rail"],
+      "No rail service today. Shuttle buses will operate on a regular schedule.",
+      "network",
+    ],
+    [
+      "service with no end given",
+      ["bus"],
+      "No additional service until further notice.",
+      "network",
+    ],
+  ])("rates %s severe where it runs", (_, modes, text, scope, routes) => {
+    expect(read(modes, text)).toEqual(["severe", scope, routes]);
+  });
+
+  it("stays network-wide while the bus routes are unknown", () => {
+    expect(read(["rail", "bus"], "No bus service today.", {}, false)[1]).toBe("network");
+  });
+
+  it("reaches a rider of a route the map folds into a stopped line", () => {
+    const alert = interpret(["rail", "bus"], "No train service today.")!;
+    const reaches = (routeId: string) =>
+      doesAlertMatchSubscription(
+        alert,
+        {
+          id: "rider",
+          endpoint: "https://push.example.test/rider",
+          p256dh: "fictional-key",
+          auth: "fictional-auth",
+          timezone: timeZone,
+          favouriteLines: [],
+          favouriteStations: [],
+          favouriteSurfaceRoutes: [{ agencyId: "fictional", routeId }],
+          commuteSchedules: [],
+          createdAt: today,
+          updatedAt: today,
+        },
+        "fictional",
+        undefined,
+        { alertInterpretation: { routeLineMap: { RX: "R" } } },
+      ).matches;
+    expect([reaches("RX"), reaches("12")]).toEqual([true, false]);
+  });
+
+  it.each<[string, Partial<GenericAlert>, string]>([
+    ["Route 5: No bus service today.", { routeIds: ["5"] }, "line"],
+    ["No bus service at Oak Station today.", { affectedStations: ["oak"] }, "station"],
+  ])("rates %j severe only on what it selects", (text, selected, scope) => {
+    expect(read(["bus"], text, selected).slice(0, 2)).toEqual(["severe", scope]);
+  });
+
+  it.each<[readonly TransitMode[], string, Partial<GenericAlert>?]>([
+    [["rail"], "No train service changes today."],
+    [["rail"], "No train service today on Oak Street."],
+    [["rail"], "No train service today after 8 pm."],
+    [["rail"], "No habrá servicio de tren hoy en la calle Oak."],
+    [["bus"], "No train service today."],
+    [["bus"], "No bus service today at Oak Street stop.", { routeIds: ["5"] }],
+    [["bus"], "Buses run hourly. No additional service until further notice."],
+  ])("leaves %j %j unrated", (modes, text, selected) => {
+    expect(read(modes, text, selected)[0]).toBe("normal");
+  });
+});
+
+it("reads a stop of the whole agency under each name of every agency that runs more than buses", () => {
+  const now = Date.parse("2027-02-10T17:00:00Z");
+  const unread = allProviders().flatMap(({ manifest }) => {
+    if ((manifest.modes ?? ["bus"]).every((mode) => mode === "bus")) return [];
+    const closureNames = manifest.alertInterpretation?.closureNames ?? [];
+    return [manifest.name, manifest.shortName, ...closureNames].flatMap((name) => {
+      if (!name) return [];
+      const title = `${name} is not operating today.`;
+      const [alert] = interpretSnapshot(
+        {
+          header: { version: "test", timestamp: now },
+          tripUpdates: [],
+          vehiclePositions: [],
+          alerts: [{ id: "a", title, description: title, startsAt: now - 1_000, updatedAt: now }],
+        },
+        { agencyId: manifest.id, manifest, now },
+      ).alerts;
+      return alert?.severity === "severe" && alert.scope === "network" ? [] : [title];
+    });
+  });
+
+  expect(unread).toEqual([]);
+}, 30_000);

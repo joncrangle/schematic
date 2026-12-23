@@ -260,6 +260,248 @@
     }
   },
   {
+    "id": "marc-ride-on-gaithersburg-208fc818fed7",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Gaithersburg",
+        "stationId": "gaithersburg"
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "E DIAMOND AVE & PARK AVE",
+        "feedStopIds": [
+          "17550",
+          "1822",
+          "5690",
+          "5724"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marc-ride-on-gaithersburg-2f18a029ed4d",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Gaithersburg",
+        "stationId": "gaithersburg"
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "E DIAMOND AVE & SUMMIT AVE",
+        "feedStopIds": [
+          "17053",
+          "1810"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marc-ride-on-garrettpark",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Garrett Park",
+        "stationId": "garrett-park"
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "SCHUYLKILL RD & GARRETT PARK RD",
+        "feedStopIds": [
+          "5800",
+          "5802",
+          "5808",
+          "5810"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marc-ride-on-germantown-62dae5a07942",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Germantown",
+        "stationId": "germantown"
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "GERMANTOWN MARC STATION & MATENY HILL RD",
+        "feedStopIds": [
+          "17446",
+          "30099"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marc-ride-on-germantown-a3de01244759",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Germantown",
+        "stationId": "germantown"
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "GERMANTOWN MARC STATION & PARKING LOT",
+        "feedStopIds": [
+          "2880",
+          "2908",
+          "2916",
+          "7424"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marc-ride-on-kensington-696cc52887f9",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Kensington",
+        "stationId": "kensington"
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "MONTGOMERY AVE & KENSINGTON PKWY",
+        "feedStopIds": [
+          "3312",
+          "3314",
+          "3316",
+          "3318",
+          "3320",
+          "3456",
+          "3460"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marc-ride-on-kensington-a12fb28b5574",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Kensington",
+        "stationId": "kensington"
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "METROPOLITAN AVE & ST PAUL ST",
+        "feedStopIds": [
+          "4026",
+          "4028",
+          "4034",
+          "4036",
+          "4038",
+          "4964",
+          "4984"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marc-ride-on-metropolitangrove",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Metropolitan Grove",
+        "stationId": "metropolitan-grove"
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "METROPOLITAN GROVE MARC & METROPOLITAN CT",
+        "feedStopIds": [
+          "30112",
+          "4040"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marc-ride-on-washingtongrove",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Washington Grove",
+        "stationId": "washington-grove"
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "RAILROAD ST & GROVE AVE",
+        "feedStopIds": [
+          "10029",
+          "10030",
+          "10032",
+          "10033",
+          "16031"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "marc-ride-on-wmata-rail-silverspring",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Silver Spring",
+        "stationId": "silver-spring",
+        "feedStopIds": [
+          "11957",
+          "11959"
+        ]
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "Silver Spring Station",
+        "stationId": "silver-spring",
+        "feedStopIds": [
+          "15572",
+          "17479",
+          "17480",
+          "17481",
+          "17484",
+          "17485",
+          "17486",
+          "17487",
+          "17490",
+          "17604",
+          "17605",
+          "17607",
+          "17609",
+          "1916",
+          "30120",
+          "5814",
+          "5852",
+          "8082",
+          "9748",
+          "9750"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Silver Spring",
+        "stationId": "silver-spring"
+      }
+    ],
+    "badgeOffsets": {
+      "ride-on": {
+        "dx": -110.88,
+        "dy": 28
+      },
+      "marc": {
+        "dx": -119.9,
+        "dy": 28
+      },
+      "wmata-rail": {
+        "dx": -65,
+        "dy": -36,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
     "id": "marc-rta-central-maryland-dorsey",
     "endpoints": [
       {
@@ -275,35 +517,6 @@
         ]
       }
     ]
-  },
-  {
-    "id": "marc-rta-central-maryland-greenbelt",
-    "endpoints": [
-      {
-        "agencyId": "marc",
-        "stationName": "Greenbelt",
-        "stationId": "greenbelt",
-        "feedStopIds": [
-          "12014",
-          "12019"
-        ]
-      },
-      {
-        "agencyId": "rta-central-maryland",
-        "stationName": "Greenbelt Metro",
-        "stationId": "greenbelt"
-      }
-    ],
-    "badgeOffsets": {
-      "marc": {
-        "dx": -115.1,
-        "dy": -28
-      },
-      "rta-central-maryland": {
-        "dx": 0,
-        "dy": 28
-      }
-    }
   },
   {
     "id": "marc-rta-central-maryland-laurel",
@@ -386,5 +599,350 @@
         ]
       }
     ]
+  },
+  {
+    "id": "marc-rta-central-maryland-wmata-rail-greenbelt",
+    "endpoints": [
+      {
+        "agencyId": "marc",
+        "stationName": "Greenbelt",
+        "stationId": "greenbelt",
+        "feedStopIds": [
+          "12014",
+          "12019"
+        ]
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Greenbelt Metro",
+        "stationId": "greenbelt"
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Greenbelt",
+        "stationId": "greenbelt"
+      }
+    ],
+    "badgeOffsets": {
+      "marc": {
+        "dx": 115,
+        "dy": 36,
+        "layout": "vertical"
+      },
+      "rta-central-maryland": {
+        "dx": 0,
+        "dy": 28
+      },
+      "wmata-rail": {
+        "dx": 0,
+        "dy": -36
+      }
+    }
+  },
+  {
+    "id": "ride-on-rta-central-maryland-mallincolumbia",
+    "endpoints": [
+      {
+        "agencyId": "ride-on",
+        "stationName": "Little Patuxent Pkwy & Corporate Center Way",
+        "feedStopIds": [
+          "30308"
+        ]
+      },
+      {
+        "agencyId": "rta-central-maryland",
+        "stationName": "Mall in Columbia",
+        "stationId": "mall"
+      }
+    ]
+  },
+  {
+    "id": "ride-on-wmata-rail-forestglen",
+    "endpoints": [
+      {
+        "agencyId": "ride-on",
+        "stationName": "FOREST GLEN RD & GEORGIA AVE",
+        "feedStopIds": [
+          "15272",
+          "15276",
+          "2374",
+          "2376",
+          "2404",
+          "2406",
+          "2412",
+          "2430"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Forest Glen",
+        "stationId": "forest-glen"
+      }
+    ]
+  },
+  {
+    "id": "ride-on-wmata-rail-friendshipheights",
+    "endpoints": [
+      {
+        "agencyId": "ride-on",
+        "stationName": "WESTERN AVE & 44TH ST",
+        "feedStopIds": [
+          "2698",
+          "2700",
+          "2702",
+          "7134",
+          "7150",
+          "7152"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Friendship Heights",
+        "stationId": "friendship-heights"
+      }
+    ]
+  },
+  {
+    "id": "ride-on-wmata-rail-glenmont",
+    "endpoints": [
+      {
+        "agencyId": "ride-on",
+        "stationName": "GLENMONT STATION & BAY G",
+        "feedStopIds": [
+          "10002",
+          "8280",
+          "9180",
+          "9182",
+          "9184",
+          "9188",
+          "9190",
+          "9192",
+          "9976"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Glenmont",
+        "stationId": "glenmont"
+      }
+    ]
+  },
+  {
+    "id": "ride-on-wmata-rail-grosvenor",
+    "endpoints": [
+      {
+        "agencyId": "ride-on",
+        "stationName": "Grosvenor Station",
+        "stationId": "grosvenor",
+        "feedStopIds": [
+          "3160",
+          "3164",
+          "5524",
+          "5526",
+          "5624",
+          "5626",
+          "6468",
+          "6470",
+          "6472",
+          "6474",
+          "6476",
+          "7730"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Grosvenor-Strathmore",
+        "stationId": "grosvenor-strathmore"
+      }
+    ],
+    "badgeOffsets": {
+      "ride-on": {
+        "dx": 74.75,
+        "dy": 0
+      },
+      "wmata-rail": {
+        "dx": 65.05,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "ride-on-wmata-rail-northbethesda",
+    "endpoints": [
+      {
+        "agencyId": "ride-on",
+        "stationName": "North Bethesda Station",
+        "stationId": "north-bethesda",
+        "feedStopIds": [
+          "14845",
+          "15570",
+          "5542",
+          "5610"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "North Bethesda",
+        "stationId": "north-bethesda"
+      }
+    ],
+    "badgeOffsets": {
+      "ride-on": {
+        "dx": 74.75,
+        "dy": 0
+      },
+      "wmata-rail": {
+        "dx": 65.05,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "ride-on-wmata-rail-shadygrove",
+    "endpoints": [
+      {
+        "agencyId": "ride-on",
+        "stationName": "Shady Grove Station",
+        "stationId": "shady-grove",
+        "feedStopIds": [
+          "14601",
+          "14776",
+          "5188",
+          "5190",
+          "5232",
+          "6000",
+          "6002",
+          "6006",
+          "6008",
+          "6010",
+          "6012",
+          "6014",
+          "6110",
+          "6112",
+          "8974"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Shady Grove",
+        "stationId": "shady-grove"
+      }
+    ],
+    "badgeOffsets": {
+      "ride-on": {
+        "dx": 78.75,
+        "dy": -28
+      },
+      "wmata-rail": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "ride-on-wmata-rail-takoma",
+    "endpoints": [
+      {
+        "agencyId": "ride-on",
+        "stationName": "TAKOMA STATION & BAY J",
+        "feedStopIds": [
+          "1858",
+          "3840",
+          "3870",
+          "6325",
+          "6328",
+          "6330",
+          "6332"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Takoma",
+        "stationId": "takoma"
+      }
+    ]
+  },
+  {
+    "id": "ride-on-wmata-rail-twinbrook",
+    "endpoints": [
+      {
+        "agencyId": "ride-on",
+        "stationName": "Twinbrook Station",
+        "stationId": "twinbrook",
+        "feedStopIds": [
+          "15408",
+          "3214",
+          "3216",
+          "3218",
+          "3220",
+          "5554",
+          "5556",
+          "5594",
+          "6580",
+          "6582",
+          "6586",
+          "6588",
+          "7736",
+          "7738",
+          "8424",
+          "964"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Twinbrook",
+        "stationId": "twinbrook"
+      }
+    ],
+    "badgeOffsets": {
+      "ride-on": {
+        "dx": 74.75,
+        "dy": -28
+      },
+      "wmata-rail": {
+        "dx": 65.05,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "ride-on-wmata-rail-wheaton",
+    "endpoints": [
+      {
+        "agencyId": "ride-on",
+        "stationName": "Wheaton Station",
+        "stationId": "wheaton",
+        "feedStopIds": [
+          "14719",
+          "15414",
+          "15416",
+          "15422",
+          "30181",
+          "38",
+          "5240",
+          "7182",
+          "7184",
+          "7188",
+          "7190",
+          "8218",
+          "9740"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Wheaton",
+        "stationId": "wheaton"
+      }
+    ],
+    "badgeOffsets": {
+      "ride-on": {
+        "dx": 0,
+        "dy": 28
+      },
+      "wmata-rail": {
+        "dx": 65.05,
+        "dy": 0
+      }
+    }
   }
 ]

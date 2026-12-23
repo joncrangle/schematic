@@ -64,8 +64,15 @@ function clockTime(clock: unknown, timeZone: string, now: number, date?: unknown
   if (!day) throw new Error("Invalid departure clock date");
   return parseWallClock(`${day} ${time}`, timeZone);
 }
-function epochSeconds(value: unknown): number {
-  return typeof value === "number" && value > 0 ? value * 1000 : NaN;
+const EPOCH_UNIT_MS: Partial<Record<string, number>> = {
+  "epoch-seconds": 1000,
+  "epoch-milliseconds": 1,
+};
+function epochTime(value: unknown, unitMs: number): number {
+  return typeof value === "number" && value > 0 ? value * unitMs : NaN;
+}
+function isCancelled(value: unknown): boolean {
+  return mappedFlag(value) || /^(?:cancell?ed|skipped)$/i.test(String(value));
 }
 function isCancelled(value: unknown): boolean {
   return mappedFlag(value) || /^(?:cancell?ed|skipped)$/i.test(String(value));
@@ -251,8 +258,8 @@ export function decodeMappedStationDepartures(
             updatedAt !== undefined
             ? updatedAt + time * 1000
             : NaN
-          : mapping.timeFormat === "epoch-seconds"
-            ? epochSeconds(rawTime)
+          : epochUnitMs
+            ? epochTime(rawTime, epochUnitMs)
             : mapping.timeFormat === "clock-12h"
               ? clockTime(
                   rawTime,
@@ -319,6 +326,13 @@ interface CachedRead {
 }
 const reads = new WeakMap<typeof fetch, Map<string, CachedRead>>();
 
+/** A board asks for many stops, so a host that answers none is waited on once, not per batch. */
+const HOST_SILENCE_MS = 30_000;
+const hosts = new WeakMap<
+  typeof fetch,
+  Map<string, { readonly answeredAt: number; readonly silentUntil: number }>
+>();
+
 /** WordPress nonces last at least twelve hours, so an hour-old one still works. */
 const PAGE_TOKEN_MS = 60 * 60 * 1000;
 /** Held in memory alone and never logged. */
@@ -362,6 +376,21 @@ async function withPageToken<Value>(
   const value = await read({ ...feed.headers, [headerName]: token });
   tokens.set(url, { expiresAt: now + PAGE_TOKEN_MS, token });
   return value;
+}
+
+function requestedStopId(feed: MappedFeed, stopId: string): string {
+  const id = feed.requestStopIdPattern
+    ? new RegExp(feed.requestStopIdPattern, "u").exec(stopId)?.[1]
+    : stopId;
+  if (!id) throw new Error("Stop does not match request identity pattern");
+  return id;
+}
+
+/** A board that reads the same for a stop with no buses left and for one the publisher dropped. */
+export class EmptyBoardError extends Error {
+  constructor() {
+    super("Empty departure board cannot establish service");
+  }
 }
 
 /** Station and surface callers share one bounded read for each stop and credential. */

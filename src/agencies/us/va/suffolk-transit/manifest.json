@@ -107,6 +107,18 @@
     ]
   },
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas - NO BUS SERVICE",
+        "url": "https://www.suffolkva.us/Calendar.aspx?EID=2328"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "New Year's Day - No Bus Service",
+        "url": "https://www.suffolkva.us/Calendar.aspx?EID=2922"
+      }
+    ],
     "datedSentencesTimezone": "America/New_York",
     "routeNames": {
       "PU": ["Purple Route"],
@@ -242,7 +254,11 @@
       "retireWhileFailed": true,
       "pollIntervalSeconds": 600,
       "noticeBlocks": {
-        "block": "[data-event-i-d]"
+        "block": "[data-event-i-d]",
+        "emptyTexts": [
+          "Fri, Dec. 25 Christmas - NO BUS SERVICE",
+          "Fri, Jan. 1 New Year's Day - No Bus Service"
+        ]
       }
     }
   ]

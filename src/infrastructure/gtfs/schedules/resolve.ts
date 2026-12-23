@@ -267,8 +267,9 @@ export function createStaticScheduleResolver(options: {
         tripId: string,
         startsAt: number,
         timing: PackTiming,
-        day: Pick<ScheduledTrip, "serviceDate" | "baseSeconds">,
+        day: Pick<ScheduledTrip, "serviceDate" | "baseSeconds" | "isRemoved">,
       ) => void,
+      ignoreCalendarRemovals?: true,
     ) => {
       const agency = catalog.agencies[agencyId];
       if (!agency) throw new Error("Static schedule generation missing");
@@ -300,10 +301,15 @@ export function createStaticScheduleResolver(options: {
             for (const { calendar, base, timing } of data.variants(route, tripId)) {
               if (timing.frequencies.length) continue;
               for (const date of dates) {
-                if (serviceRunsOn(calendar, date))
+                const runs = serviceRunsOn(calendar, date);
+                if (
+                  runs ||
+                  (ignoreCalendarRemovals && serviceRunsOn({ ...calendar, exceptions: {} }, date))
+                )
                   visit(routeId, tripId, epochOf(date) + base * 1000, timing, {
                     serviceDate: date,
                     baseSeconds: base,
+                    ...(runs ? {} : { isRemoved: true }),
                   });
               }
             }
@@ -334,13 +340,17 @@ export function createStaticScheduleResolver(options: {
     const tripsBetween: ScheduledStopLookup["tripsBetween"] = (routeIds, from, to, ignore) =>
       Effect.tryPromise(async () => {
         const trips: ScheduledTrip[] = [];
-        await eachRun(routeIds, (routeId, tripId, startsAt, { calls, first }, day) => {
-          const end = calls.at(-1);
-          const last = end?.arrival ?? end?.departure;
-          if (first === null || last == null) return;
-          if (startsAt + first * 1000 <= to && startsAt + last * 1000 >= from)
-            trips.push({ tripId, routeId, startsAt, ...day, calls });
-        });
+        await eachRun(
+          routeIds,
+          (routeId, tripId, startsAt, { calls, first }, day) => {
+            const end = calls.at(-1);
+            const last = end?.arrival ?? end?.departure;
+            if (first === null || last == null) return;
+            if (startsAt + first * 1000 <= to && startsAt + last * 1000 >= from)
+              trips.push({ tripId, routeId, startsAt, ...day, calls });
+          },
+          ignore,
+        );
         return trips;
       }).pipe(Effect.mapError((error) => (error.cause instanceof Error ? error.cause : error)));
     const stopsByTrip: ScheduledStopLookup["stopsByTrip"] = (trips) =>

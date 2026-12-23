@@ -216,7 +216,14 @@
         }
       }
     ],
-    "closureNames": ["The Art System and the Transit Station", "ART System"]
+    "closureNames": ["The Art System and the Transit Station", "ART System"],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "ART Closed … Christmas Day – Friday, December 25th",
+        "url": "https://www.ridetheart.com/holidays/"
+      }
+    ]
   },
   "alerts": [
     {

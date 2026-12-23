@@ -101,6 +101,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "In observance of Christmas, BurbankBus will not operate on Friday, December 25. We will resume regular service on Monday, December 28.",
+        "url": "https://rideburbankbus.com/simple"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "In observance of New Year’s Day, BurbankBus will not operate Friday, January 1. We will resume regular service on Monday, January 4.",
+        "url": "https://rideburbankbus.com/simple"
+      }
+    ],
     "datedSentencesTimezone": "America/Los_Angeles",
     "lineIds": ["Orange", "Pink"],
     "routeLineMap": {

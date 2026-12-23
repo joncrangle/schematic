@@ -106,7 +106,9 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
         feed.kind !== "passio_boards" &&
         feed.kind !== "hubup" &&
         feed.kind !== "transloc" &&
+        feed.kind !== "downtowner" &&
         feed.kind !== "etaspot" &&
+        feed.kind !== "etaspot_boards" &&
         feed.kind !== "opentripplanner" &&
         feed.kind !== "bustime" &&
         feed.kind !== "connexionz" &&

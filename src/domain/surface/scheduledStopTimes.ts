@@ -36,6 +36,8 @@ export interface ScheduledTrip {
   readonly startsAt: number;
   /** `YYYYMMDD`. */
   readonly serviceDate: string;
+  /** The calendar removed the trip that day, so only its weekly pattern holds it. */
+  readonly isRemoved?: true;
   /** GTFS seconds into the service day at `startsAt`. */
   readonly baseSeconds: number;
   /** Shared between trips that keep the same times, so identity marks an equal pattern. */

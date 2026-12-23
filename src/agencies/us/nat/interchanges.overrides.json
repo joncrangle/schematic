@@ -34,6 +34,41 @@
   ],
   "hubs": [
     {
+      "id": "flixbus-us-valley-metro-44th-washington",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Phoenix Sky Harbor Airport/44th Street Station",
+          "feedStopIds": ["50707e2e-100c-4b1e-bdee-946217f16d9f"]
+        },
+        {
+          "agencyId": "valley-metro",
+          "stationId": "44th-washington",
+          "stationName": "44th St & Washington (PHX Sky Train)"
+        }
+      ]
+    },
+    {
+      "id": "amtrak-rutgers-nb-somerset-county-new-brunswick",
+      "endpoints": [
+        {
+          "agencyId": "amtrak",
+          "stationName": "New Brunswick Amtrak Station",
+          "feedStopIds": ["NBK"]
+        },
+        {
+          "agencyId": "rutgers-nb",
+          "stationName": "HELIX H-1",
+          "feedStopIds": ["48ce8d17-f612-45a7-a239-195cb23fd3c0"]
+        },
+        {
+          "agencyId": "somerset-county-transportation",
+          "stationId": "new-brunswick",
+          "stationName": "New Brunswick Train Station"
+        }
+      ]
+    },
+    {
       "id": "flixbus-us-king-county-metro-seattle-streetcar-harborview",
       "endpoints": [
         {
@@ -1305,6 +1340,86 @@
     }
   ],
   "exclusions": [
+    {
+      "left": { "agencyId": "flixbus-us", "stationId": "phoenix", "stationName": "Phoenix" },
+      "right": {
+        "agencyId": "valley-metro",
+        "stationName": "24th St & Buckeye Rd",
+        "feedStopIds": ["223", "3186", "4878", "5511"]
+      }
+    },
+    {
+      "left": { "agencyId": "flixbus-us", "stationId": "phoenix", "stationName": "Phoenix" },
+      "right": {
+        "agencyId": "valley-metro",
+        "stationName": "24th St PHX Sky Train",
+        "feedStopIds": ["223", "3186", "4878", "5511", "9798"]
+      }
+    },
+    {
+      "left": {
+        "agencyId": "detroit-ddot",
+        "stationName": "Fort & Third",
+        "feedStopIds": ["3448", "3449"]
+      },
+      "right": { "agencyId": "flixbus-us", "stationId": "detroit", "stationName": "Detroit" }
+    },
+    {
+      "left": {
+        "agencyId": "detroit-ddot",
+        "stationName": "Fort & Cabacier",
+        "feedStopIds": ["3443", "3444"]
+      },
+      "right": { "agencyId": "flixbus-us", "stationId": "detroit", "stationName": "Detroit" }
+    },
+    {
+      "left": {
+        "agencyId": "detroit-ddot",
+        "stationName": "Fort & Fifth",
+        "feedStopIds": ["3446", "3447"]
+      },
+      "right": { "agencyId": "flixbus-us", "stationId": "detroit", "stationName": "Detroit" }
+    },
+    {
+      "left": {
+        "agencyId": "detroit-ddot",
+        "stationName": "Fort & Sixth",
+        "feedStopIds": ["3445"]
+      },
+      "right": { "agencyId": "flixbus-us", "stationId": "detroit", "stationName": "Detroit" }
+    },
+    {
+      "left": {
+        "agencyId": "detroit-ddot",
+        "stationName": "Lafayette & Eighth",
+        "feedStopIds": ["1570"]
+      },
+      "right": { "agencyId": "flixbus-us", "stationId": "detroit", "stationName": "Detroit" }
+    },
+    {
+      "left": {
+        "agencyId": "detroit-ddot",
+        "stationName": "Lafayette & Fifth",
+        "feedStopIds": ["1574"]
+      },
+      "right": { "agencyId": "flixbus-us", "stationId": "detroit", "stationName": "Detroit" }
+    },
+    {
+      "left": {
+        "agencyId": "detroit-ddot",
+        "stationName": "Lafayette & Sixth",
+        "feedStopIds": ["1572", "1573"]
+      },
+      "right": { "agencyId": "flixbus-us", "stationId": "detroit", "stationName": "Detroit" }
+    },
+    {
+      "left": {
+        "agencyId": "detroit-ddot",
+        "stationName": "Lafayette & Third",
+        "feedStopIds": ["1576", "1577"]
+      },
+      "right": { "agencyId": "flixbus-us", "stationId": "detroit", "stationName": "Detroit" }
+    },
     {
       "left": {
         "agencyId": "metro-transit-minneapolis",

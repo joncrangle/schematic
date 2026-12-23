@@ -4,7 +4,7 @@
 
 [
   {
-    "id": "amtrak-anne-arundel-transit-marc-newcarrolltonamtrak",
+    "id": "amtrak-anne-arundel-transit-marc-wmata-rail-newcarrolltonamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -26,12 +26,21 @@
           "11988",
           "11989"
         ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "New Carrollton",
+        "stationId": "new-carrollton"
       }
     ],
     "badgeOffsets": {
       "marc": {
-        "dx": 84.3,
+        "dx": 138.28,
         "dy": 28
+      },
+      "wmata-rail": {
+        "dx": 0,
+        "dy": -36
       },
       "anne-arundel-transit": {
         "dx": 0,
@@ -228,47 +237,6 @@
         "feedStopIds": [
           "38d4ba95-db96-4de5-b38b-0d060f0a9fb7",
           "d1f398e6-34e1-4e0f-98f7-f23551ed8d81"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-burbank-bus-burbankamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Burbank Amtrak",
-        "feedStopIds": [
-          "BUR"
-        ]
-      },
-      {
-        "agencyId": "burbank-bus",
-        "stationName": "Hollywood Burbank Airport",
-        "stationId": "airport"
-      }
-    ]
-  },
-  {
-    "id": "amtrak-burbank-bus-santa-clarita-transit-burbank",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Burbank",
-        "feedStopIds": [
-          "BBK"
-        ]
-      },
-      {
-        "agencyId": "burbank-bus",
-        "stationName": "Downtown Burbank Metrolink",
-        "stationId": "metrolink"
-      },
-      {
-        "agencyId": "santa-clarita-transit",
-        "stationName": "Nth Front St & West Magnolia Blvd",
-        "feedStopIds": [
-          "61"
         ]
       }
     ]
@@ -1291,56 +1259,6 @@
     }
   },
   {
-    "id": "amtrak-dutchess-county-transit-metro-north-ucat-via-poughkeepsieamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Poughkeepsie Amtrak Station",
-        "feedStopIds": [
-          "POU"
-        ]
-      },
-      {
-        "agencyId": "dutchess-county-transit",
-        "stationName": "Poughkeepsie Train Station",
-        "stationId": "train-station"
-      },
-      {
-        "agencyId": "metro-north",
-        "stationName": "Poughkeepsie",
-        "stationId": "poughkeepsie"
-      },
-      {
-        "agencyId": "ucat",
-        "stationName": "Poughkeepsie Train Station",
-        "stationId": "poughkeepsie-train-station"
-      },
-      {
-        "agencyId": "via",
-        "stationName": "Poughkeepsie",
-        "feedStopIds": [
-          "240"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "dutchess-county-transit": {
-        "dx": 0,
-        "dy": 56,
-        "layout": "vertical"
-      },
-      "ucat": {
-        "dx": 82,
-        "dy": -48,
-        "layout": "vertical"
-      },
-      "metro-north": {
-        "dx": 0,
-        "dy": -28
-      }
-    }
-  },
-  {
     "id": "amtrak-emta-erieamtrak",
     "endpoints": [
       {
@@ -2108,47 +2026,6 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-greenfieldamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Ventura Amtrak",
-        "feedStopIds": [
-          "VEC"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Ventura Station",
-        "feedStopIds": [
-          "a622cb65-52eb-4935-9610-bc1549354572"
-        ]
-      },
-      {
-        "agencyId": "gold-coast-transit",
-        "stationName": "Downtown Ventura",
-        "stationId": "downtown-ventura",
-        "feedStopIds": [
-          "3286157",
-          "3286158",
-          "3286159",
-          "3286922",
-          "3286923",
-          "3286924",
-          "3286925",
-          "3286926",
-          "5884945",
-          "5884946",
-          "5884947",
-          "5884953",
-          "5884955",
-          "7962335",
-          "7962337"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-flixbus-us-greensboro-transit-galyon-depot",
     "endpoints": [
       {
@@ -2253,38 +2130,6 @@
           "160821",
           "160841",
           "169575"
-        ]
-      },
-      {
-        "agencyId": "marc",
-        "stationName": "Aberdeen",
-        "stationId": "aberdeen",
-        "feedStopIds": [
-          "11977",
-          "12005"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "harford-transit-link": {
-        "dx": 60,
-        "dy": 44,
-        "layout": "vertical"
-      },
-      "marc": {
-        "dx": -84.3,
-        "dy": -28
-      }
-    }
-  },
-  {
-    "id": "amtrak-flixbus-us-hartfordamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Hartford Amtrak Station",
-        "feedStopIds": [
-          "HFD"
         ]
       },
       {
@@ -2543,7 +2388,68 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-marc-vre-washington",
+    "id": "amtrak-flixbus-us-marble-valley-regional-transit-tri-valley-transit-vermont-translines-rutland",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Rutland",
+        "feedStopIds": [
+          "RUD"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Rutland Marble Valley Reg Trans Ctr",
+        "feedStopIds": [
+          "2d858147-83cc-4b3c-9567-36353990fb29"
+        ]
+      },
+      {
+        "agencyId": "marble-valley-regional-transit",
+        "stationName": "Rutland Transit Center",
+        "stationId": "transit-center",
+        "feedStopIds": [
+          "2332137",
+          "769893",
+          "769918",
+          "772523",
+          "774840",
+          "819751",
+          "819768",
+          "819769"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Rutland Transit Center",
+        "stationId": "rutland"
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Rutland Transit Center",
+        "stationId": "rutland"
+      }
+    ],
+    "badgeOffsets": {
+      "marble-valley-regional-transit": {
+        "dx": 83,
+        "dy": -56,
+        "layout": "vertical"
+      },
+      "tri-valley-transit": {
+        "dx": -77,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "vermont-translines": {
+        "dx": -65,
+        "dy": 0,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "amtrak-flixbus-us-marc-vre-wmata-rail-washington",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -2564,26 +2470,35 @@
         "agencyId": "vre",
         "stationName": "Union Station",
         "stationId": "union-station"
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "Union Station",
+        "stationId": "union-station"
       }
     ],
     "badgeOffsets": {
       "amtrak": {
-        "dx": -67,
-        "dy": -28,
+        "dx": -75,
+        "dy": -68,
         "layout": "vertical"
       },
       "flixbus-us": {
-        "dx": 63,
-        "dy": 56,
-        "layout": "vertical"
+        "dx": 0,
+        "dy": 36
+      },
+      "marc": {
+        "dx": 0,
+        "dy": 36
       },
       "vre": {
         "dx": 0,
         "dy": -36
       },
-      "marc": {
-        "dx": 0,
-        "dy": 36
+      "wmata-rail": {
+        "dx": -65,
+        "dy": -28,
+        "layout": "vertical"
       }
     }
   },
@@ -2820,6 +2735,16 @@
         ]
       },
       {
+        "agencyId": "butler-transit-authority",
+        "stationName": "Penn Station & Steel Tower",
+        "stationId": "penn-station",
+        "feedStopIds": [
+          "524",
+          "525",
+          "526"
+        ]
+      },
+      {
         "agencyId": "new-castle-area-transit",
         "stationName": "Pittsburgh Penn Station",
         "stationId": "penn-station"
@@ -2837,21 +2762,25 @@
       },
       "westmoreland-transit": {
         "dx": 0,
-        "dy": -80,
+        "dy": -92,
         "layout": "vertical"
       },
       "beaver-county-transit": {
-        "dx": -28,
-        "dy": -28
+        "dx": -84,
+        "dy": 0,
+        "layout": "vertical"
       },
       "new-castle-area-transit": {
-        "dx": 84,
-        "dy": -28,
-        "layout": "vertical"
+        "dx": 0,
+        "dy": 28
       },
       "pittsburgh-regional-transit": {
         "dx": 0,
         "dy": -28
+      },
+      "butler-transit-authority": {
+        "dx": 0,
+        "dy": 44
       }
     }
   },
@@ -4148,30 +4077,6 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-vermont-translines-rutland",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Rutland",
-        "feedStopIds": [
-          "RUD"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Rutland Marble Valley Reg Trans Ctr",
-        "feedStopIds": [
-          "2d858147-83cc-4b3c-9567-36353990fb29"
-        ]
-      },
-      {
-        "agencyId": "vermont-translines",
-        "stationName": "Rutland Transit Center",
-        "stationId": "rutland"
-      }
-    ]
-  },
-  {
     "id": "amtrak-flixbus-us-via-rochester",
     "endpoints": [
       {
@@ -5132,115 +5037,6 @@
     ]
   },
   {
-    "id": "amtrak-marc-rockvilleamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Rockville Amtrak",
-        "feedStopIds": [
-          "RKV"
-        ]
-      },
-      {
-        "agencyId": "marc",
-        "stationName": "Rockville",
-        "stationId": "rockville",
-        "feedStopIds": [
-          "11954",
-          "11962"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-metro-north-newhaven",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Baltimore",
-        "stationId": "baltimore"
-      },
-      {
-        "agencyId": "marc",
-        "stationName": "Baltimore Penn Station",
-        "stationId": "penn-station",
-        "feedStopIds": [
-          "11980",
-          "12002"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "amtrak": {
-        "dx": -55.5,
-        "dy": -28
-      },
-      "marc": {
-        "dx": 0,
-        "dy": 28
-      }
-    }
-  },
-  {
-    "id": "amtrak-marc-bwithurgoodmarshallairport",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Bwi Thurgood Marshall Airport Station",
-        "feedStopIds": [
-          "BWI"
-        ]
-      },
-      {
-        "agencyId": "marc",
-        "stationName": "BWI Marshall Airport",
-        "stationId": "bwi",
-        "feedStopIds": [
-          "11984",
-          "11993"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-marc-harpersferryamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Harpers Ferry Amtrak",
-        "feedStopIds": [
-          "HFY"
-        ]
-      },
-      {
-        "agencyId": "marc",
-        "stationName": "Harpers Ferry",
-        "stationId": "harpers-ferry",
-        "feedStopIds": [
-          "11942",
-          "11974"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-marc-martinsburgamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Martinsburg Amtrak Station",
-        "feedStopIds": [
-          "MRB"
-        ]
-      },
-      {
-        "agencyId": "marc",
-        "stationName": "Martinsburg",
-        "stationId": "martinsburg"
-      }
-    ]
-  },
-  {
     "id": "amtrak-marc-ride-on-wmata-rail-rockvilleamtrak",
     "endpoints": [
       {
@@ -5410,23 +5206,6 @@
         "feedStopIds": [
           "269"
         ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-metro-north-stamfordamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Stamford Amtrak Station",
-        "feedStopIds": [
-          "STM"
-        ]
-      },
-      {
-        "agencyId": "metro-north",
-        "stationName": "Stamford",
-        "stationId": "stamford"
       }
     ]
   },
@@ -6047,6 +5826,25 @@
     ]
   },
   {
+    "id": "amtrak-santa-barbara-mtd-goletaamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Goleta Amtrak",
+        "feedStopIds": [
+          "GTA"
+        ]
+      },
+      {
+        "agencyId": "santa-barbara-mtd",
+        "stationName": "Amtrak Goleta",
+        "feedStopIds": [
+          "1175"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-santa-maria-regional-transit-guadalupeamtrak",
     "endpoints": [
       {
@@ -6200,63 +5998,6 @@
         "layout": "vertical"
       }
     }
-  },
-  {
-    "id": "amtrak-stanford-marguerite-fremont",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Fremont",
-        "feedStopIds": [
-          "FMT"
-        ]
-      },
-      {
-        "agencyId": "stanford-marguerite",
-        "stationName": "On Fremont Blvd @ ACE Station",
-        "feedStopIds": [
-          "171",
-          "172"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-startran-lincolnamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Lincoln Amtrak Station",
-        "feedStopIds": [
-          "LNK"
-        ]
-      },
-      {
-        "agencyId": "startran",
-        "stationName": "North 8th Street & P Street, NW",
-        "feedStopIds": [
-          "651",
-          "652"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-sunrail-deland",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "DeLand",
-        "feedStopIds": [
-          "DLD"
-        ]
-      },
-      {
-        "agencyId": "sunrail",
-        "stationName": "DeLand",
-        "stationId": "deland"
-      }
-    ]
   },
   {
     "id": "amtrak-stanford-marguerite-fremont",
@@ -7099,6 +6840,23 @@
         "feedStopIds": [
           "03689"
         ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-gojo-jonesboro-regionaltransfer",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Jonesboro (JET Transfer Station)",
+        "feedStopIds": [
+          "689969d1-585c-49d1-9965-bc000b6fe951"
+        ]
+      },
+      {
+        "agencyId": "gojo-jonesboro",
+        "stationName": "Regional Transfer Station",
+        "stationId": "regional-transfer-station"
       }
     ]
   },
@@ -8166,7 +7924,157 @@
     ]
   },
   {
-    "id": "flixbus-us-marc-collegepark",
+    "id": "flixbus-us-marble-valley-regional-transit-tri-valley-transit-vermont-translines-brandon",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Brandon, VT Bus Stop",
+        "feedStopIds": [
+          "1922df7b-74d6-45f8-b46f-c195071972be"
+        ]
+      },
+      {
+        "agencyId": "marble-valley-regional-transit",
+        "stationName": "Brandon",
+        "stationId": "brandon",
+        "feedStopIds": [
+          "769840",
+          "819775",
+          "840293"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Brandon",
+        "stationId": "brandon"
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Brandon",
+        "stationId": "brandon"
+      }
+    ],
+    "badgeOffsets": {
+      "tri-valley-transit": {
+        "dx": -77,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "marble-valley-regional-transit": {
+        "dx": -77,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "vermont-translines": {
+        "dx": -65,
+        "dy": -28,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "flixbus-us-marble-valley-regional-transit-tri-valley-transit-vermont-translines-middlebury",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Middlebury (Middlebury Bus Stop)",
+        "feedStopIds": [
+          "49f63af9-aca1-4ac7-bf15-5b89c877f07d"
+        ]
+      },
+      {
+        "agencyId": "marble-valley-regional-transit",
+        "stationName": "Middlebury",
+        "stationId": "middlebury"
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Middlebury Academy St",
+        "stationId": "middlebury",
+        "feedStopIds": [
+          "2394624",
+          "2394625",
+          "2394642",
+          "2394653",
+          "771372"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Middlebury",
+        "stationId": "middlebury"
+      }
+    ],
+    "badgeOffsets": {
+      "tri-valley-transit": {
+        "dx": -83,
+        "dy": -56,
+        "layout": "vertical"
+      },
+      "marble-valley-regional-transit": {
+        "dx": 77,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "vermont-translines": {
+        "dx": -65,
+        "dy": -28,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "flixbus-us-marble-valley-regional-transit-vermont-translines-manchester",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Manchester Bus Stop",
+        "feedStopIds": [
+          "c47f0747-d9fc-45b3-a9fa-2c074af6dfd1"
+        ]
+      },
+      {
+        "agencyId": "marble-valley-regional-transit",
+        "stationName": "Chittenden Bank Manchester",
+        "feedStopIds": [
+          "769847",
+          "769899"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Manchester",
+        "stationId": "manchester"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-marble-valley-regional-transit-vermont-translines-wallingford",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Wallingford (Cumberland Farms)",
+        "feedStopIds": [
+          "e2033a7b-a8e4-4821-8fbe-8d07a2cfddaa"
+        ]
+      },
+      {
+        "agencyId": "marble-valley-regional-transit",
+        "stationName": "Cumberland Farms Store",
+        "feedStopIds": [
+          "769834",
+          "769853"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Wallingford",
+        "stationId": "wallingford"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-marc-wmata-rail-collegepark",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
@@ -8178,7 +8086,43 @@
       {
         "agencyId": "marc",
         "stationName": "College Park",
-        "stationId": "college-park"
+        "stationId": "college-park",
+        "feedStopIds": [
+          "12015",
+          "12018"
+        ]
+      },
+      {
+        "agencyId": "wmata-rail",
+        "stationName": "College Park-U of Md",
+        "stationId": "college-park-u-of-md"
+      }
+    ],
+    "badgeOffsets": {
+      "wmata-rail": {
+        "dx": -55.5,
+        "dy": -28
+      },
+      "marc": {
+        "dx": 72.75,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "flixbus-us-marta-rail-airport",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Atlanta Airport",
+        "feedStopIds": [
+          "9b6b2a4c-3ecb-11ea-8017-02437075395e"
+        ]
+      },
+      {
+        "agencyId": "marta-rail",
+        "stationName": "Airport",
+        "stationId": "airport"
       }
     ]
   },
@@ -8936,6 +8880,23 @@
     ]
   },
   {
+    "id": "flixbus-us-pocono-pony-marshallscreekpr",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Marshalls Creek",
+        "feedStopIds": [
+          "95968780-80e9-4d75-b2d7-fbf0ff378ec0"
+        ]
+      },
+      {
+        "agencyId": "pocono-pony",
+        "stationName": "Marshalls Creek P&R",
+        "stationId": "marshalls-creek"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-pueblo-transit-transitcenter",
     "endpoints": [
       {
@@ -8949,6 +8910,40 @@
         "agencyId": "pueblo-transit",
         "stationName": "Transit Center",
         "stationId": "transit-center"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-pvta-northampton",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Northampton (Northampton Market)",
+        "feedStopIds": [
+          "e419039e-fa95-4484-8b64-80aed2e5e8fc"
+        ]
+      },
+      {
+        "agencyId": "pvta",
+        "stationName": "Northampton",
+        "stationId": "northampton"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-pvta-umass",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "University of Massachusetts Amherst",
+        "feedStopIds": [
+          "9b6af8a7-3ecb-11ea-8017-02437075395e"
+        ]
+      },
+      {
+        "agencyId": "pvta",
+        "stationName": "UMass",
+        "stationId": "umass"
       }
     ]
   },
@@ -9293,14 +9288,70 @@
     ]
   },
   {
-    "id": "flixbus-us-seneca-transit-savealot",
+    "id": "flixbus-us-scrtd-sun-metro-elpaso",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
-        "stationName": "Salamanca (Dudley Hotel)",
+        "stationName": "El Paso",
+        "stationId": "el-paso"
+      },
+      {
+        "agencyId": "scrtd",
+        "stationName": "Downtown Transfer Center",
+        "stationId": "downtown-el-paso"
+      },
+      {
+        "agencyId": "sun-metro",
+        "stationName": "Downtown Transit Center",
+        "stationId": "downtown-tc",
         "feedStopIds": [
-          "170846a7-f431-49c0-be5d-5fb570219229"
+          "1318",
+          "3997",
+          "3998",
+          "3999",
+          "4000",
+          "4001",
+          "4002",
+          "4003",
+          "4004",
+          "4007",
+          "4010",
+          "4011",
+          "4012",
+          "4279",
+          "4321"
         ]
+      }
+    ],
+    "badgeOffsets": {
+      "sun-metro": {
+        "dx": 0,
+        "dy": 44
+      },
+      "flixbus-us": {
+        "dx": 0,
+        "dy": -28
+      },
+      "scrtd": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "flixbus-us-sf-bay-ferry-soltrans-vallejotransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Vallejo Transit Center",
+        "feedStopIds": [
+          "f1c6978c-caba-4485-a80b-1fdd5d7e9d4a"
+        ]
+      },
+      {
+        "agencyId": "sf-bay-ferry",
+        "stationName": "Vallejo",
+        "stationId": "vallejo"
       },
       {
         "agencyId": "soltrans",
@@ -9615,7 +9666,7 @@
     ]
   },
   {
-    "id": "flixbus-us-the-jule-intermodal",
+    "id": "flixbus-us-the-jule-intermodaltransfer",
     "endpoints": [
       {
         "agencyId": "flixbus-us",

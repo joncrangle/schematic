@@ -90,6 +90,7 @@ export function assertStopIdOverrides(
     for (const [published, target] of Object.entries(stopIdOverrides ?? {})) {
       if (
         kind !== "etaspot" &&
+        kind !== "etaspot_boards" &&
         stopIds.has(published) &&
         (!ownStopNumbering || sharesRoute(published, target))
       )
