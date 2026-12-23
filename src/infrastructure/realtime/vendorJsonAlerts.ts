@@ -1,3 +1,4 @@
+import { normalizeBusTimeServiceBulletins } from "./bustimeServiceBulletins";
 import {
   normalizeContentFragments,
   normalizeIncidentMessages,
@@ -214,6 +215,7 @@ export function normalizeVendorJsonAlerts(
   if (parser === "simplify-transit-alerts") return normalizeSimplifyTransitAlerts(payload);
   if (parser === "tripshot-rider-notices") return normalizeTripshotRiderNotices(payload);
   if (parser === "etaspot-announcements") return normalizeEtaSpotAnnouncements(payload);
+  if (parser === "bustime-service-bulletins") return normalizeBusTimeServiceBulletins(payload);
   if (parser === "service-message-list") return normalizeServiceMessageList(payload);
   if (parser === "opentripplanner-subway-alerts")
     return normalizeOpenTripPlannerSubwayAlerts(payload);
