@@ -2926,6 +2926,25 @@
     ]
   },
   {
+    "id": "ladot-vctc-intercity-thousandoakstransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "TOCTC Park & Ride (Eastbound)",
+        "feedStopIds": [
+          "414012",
+          "424004",
+          "424007"
+        ]
+      },
+      {
+        "agencyId": "vctc-intercity",
+        "stationName": "Thousand Oaks Transit Center",
+        "stationId": "thousand-oaks"
+      }
+    ]
+  },
+  {
     "id": "ladot-west-hollywood-cityline-cedarssinai",
     "endpoints": [
       {
