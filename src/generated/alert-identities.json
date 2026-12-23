@@ -1461,6 +1461,17 @@
       },
       "tripBuckets": 2
     },
+    "great-greenville": {
+      "sourceHash": "f2a40a985aa28fd24e9d8c5bd7f7a3b3d6129f173f91cc8351644f6d56bd9d06",
+      "generation": "63990fe1bd8d1d481f7327c1e2cc10d5a36df68a6cfdf7fbccb87262c2cc18c8",
+      "trips": {
+        "0": {
+          "hash": "88bbc51b592340d8a68f247e0119ffaa7ff6f52edcf738d11f550f7a32c5b33f",
+          "bytes": 1028
+        }
+      },
+      "tripBuckets": 1
+    },
     "greater-portland-metro": {
       "sourceHash": "dc2863914b7326c5790e7daeb170698b50ce75a16a5f3325ae721d559b817319",
       "generation": "6903576c3e1c150638d1262344b286ad71cf74875458de6acb1d32fba0e6aacf",

@@ -2343,6 +2343,39 @@
         ]
       }
     },
+    "great-greenville": {
+      "sourceHash": "f2a40a985aa28fd24e9d8c5bd7f7a3b3d6129f173f91cc8351644f6d56bd9d06",
+      "serviceDates": {
+        "from": "20240101",
+        "to": "20271219"
+      },
+      "packs": [
+        {
+          "hash": "61b412360fb37005c6b32cd9b964de3f8e7c73ca302abb9e33464a298734bd5d",
+          "bytes": 9611
+        }
+      ],
+      "routes": {
+        "Rt1": [
+          0
+        ],
+        "Rt2": [
+          0
+        ],
+        "Rt3": [
+          0
+        ],
+        "Rt4": [
+          0
+        ],
+        "Rt5": [
+          0
+        ],
+        "Rt6": [
+          0
+        ]
+      }
+    },
     "iu-campus-bus": {
       "sourceHash": "894d5950d6909a107e5439b9910ee14a1c431b96955599927f27c879e1446762",
       "serviceDates": {
