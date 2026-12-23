@@ -144,6 +144,8 @@ import fairfaxCueManifestRaw from "./us/va/fairfax-cue/manifest.json";
 import fairfaxCueSchematicRaw from "./us/va/fairfax-cue/schematic.json";
 import glacierValleyTransitManifestRaw from "./us/ak/glacier-valley-transit/manifest.json";
 import glacierValleyTransitSchematicRaw from "./us/ak/glacier-valley-transit/schematic.json";
+import fallsrideManifestRaw from "./us/tx/fallsride/manifest.json";
+import fallsrideSchematicRaw from "./us/tx/fallsride/schematic.json";
 import fondDuLacManifestRaw from "./us/wi/fond-du-lac-area-transit/manifest.json";
 import fondDuLacSchematicRaw from "./us/wi/fond-du-lac-area-transit/schematic.json";
 import valleyMetroRgvManifestRaw from "./us/tx/valley-metro-rgv/manifest.json";
@@ -1138,6 +1140,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(jumpAroundCarsonManifestRaw, jumpAroundCarsonSchematicRaw),
   lazyDefinition(fairfaxCueManifestRaw, fairfaxCueSchematicRaw),
   lazyDefinition(glacierValleyTransitManifestRaw, glacierValleyTransitSchematicRaw),
+  lazyDefinition(fallsrideManifestRaw, fallsrideSchematicRaw),
   lazyDefinition(fondDuLacManifestRaw, fondDuLacSchematicRaw),
   lazyDefinition(valleyMetroRgvManifestRaw, valleyMetroRgvSchematicRaw),
   lazyDefinition(coastRtaManifestRaw, coastRtaSchematicRaw),
