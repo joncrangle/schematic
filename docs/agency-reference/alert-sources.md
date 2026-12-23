@@ -1127,7 +1127,9 @@ as in `.description > ul > li`, go deeper.
 
 Dates come only from a line that is wholly a caption: `Effective 12/25/2026`,
 `Published: Nov 24, 2026`, or `Starts Aug. 9, 2026 at 11:00 am EDT · Ends …`, in the
-agency time zone. A repeated, reversed or unreadable caption leaves the notice open. A notice
+agency time zone. A repeated, reversed or unreadable caption leaves the notice open. An `Effective` day also
+gets an end when a sentence starting `Service resumes` or `Regular service will resume` follows
+from the notice's stated days; a route's or detour's return doesn't count. A notice
 whose title names the same day as its `Expires 12/25/2026` caption applies on that day alone, unless
 its wording names any other time.
 
@@ -1633,6 +1635,11 @@ These run after decoding, for direct and daemon sources alike:
   except on the following holidays." close each date, when the line names the agency exactly.
   Only the table is read, so the rest of a schedules page puts no day in doubt. A row with a
   "|" that isn't a known holiday and a full date leaves the whole table unread.
+
+  A standing table headed "Holiday | Demand Response | Fixed Route" is read by its fixed-route
+  column alone, on the days within 45 days: "Closed" closes the network, "Reduced Service" adds a
+  delay and "Full Service" adds nothing. An unknown holiday, value or line leaves the whole table
+  unread, without `closedDaysRead`.
 
   A weekday named beside a break, as in "no service on Sundays or from December 25 through January 1",
   also closes the last one before the break and the first one after it. Later ones aren't added, since

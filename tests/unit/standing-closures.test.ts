@@ -709,3 +709,28 @@ describe("holidays that leave one route running", () => {
     expect([...(closure?.affectedRouteIds ?? [])].sort()).toEqual(["101", "102", "2"]);
   });
 });
+
+describe("a standing table of holidays by service", () => {
+  const rows = (fixed: string) =>
+    [
+      "Christmas Eve Open Full Service",
+      `Christmas Day Closed ${fixed}`,
+      "Martin Luther King Jr Day Closed Reduced Service",
+    ].join("\n");
+  const table = (fixed = "Closed"): Partial<GenericAlert> => ({
+    title: "Holiday Demand Response Fixed Route",
+    description: rows(fixed),
+  });
+
+  it("reads the fixed-route column alone, and nothing of a table with an unknown value", () => {
+    const severities = (day: string, fixed?: string) =>
+      activeAt(`${day}T17:00:00Z`, table(fixed)).map(({ severity }) => severity);
+
+    expect(["2026-12-24", "2026-12-25", "2027-01-18"].map((day) => severities(day))).toEqual([
+      ["normal"],
+      ["normal", "severe"],
+      ["normal", "degraded"],
+    ]);
+    expect(severities("2026-12-25", "Holiday Hours")).toEqual(["degraded"]);
+  });
+});

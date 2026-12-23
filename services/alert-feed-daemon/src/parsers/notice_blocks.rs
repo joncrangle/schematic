@@ -35,6 +35,11 @@ static POSTED: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^posted(?: on
 static EFFECTIVE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)^Effective:?\s+([0-9]{1,2})/([0-9]{1,2})/([0-9]{4})$").unwrap()
 });
+/// A sentence that brings the whole service back, unlike a route's or a detour's.
+static SERVICE_RESUMES: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)(?:^|[.!?] )(?:(?:regular|normal|all|bus) )?service (?:will )?resumes? ")
+        .unwrap()
+});
 static PERIOD: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)^Starts\s+(.+?)(?:\s*·\s*Ends\s+(.+))?$").unwrap());
 static STAMP: LazyLock<Regex> = LazyLock::new(|| {
@@ -917,6 +922,25 @@ pub fn decode(
         {
             times.starts_at = start;
             times.ends_at = Some(end);
+        }
+        // An `Effective` day only starts a notice. One that says when service resumes also ends.
+        if times.ends_at.is_none()
+            && lines.iter().any(|line| EFFECTIVE.is_match(line))
+            && wording.iter().any(|line| SERVICE_RESUMES.is_match(line))
+        {
+            let stated: Vec<&str> = wording
+                .iter()
+                .copied()
+                .filter(|line| !EFFECTIVE.is_match(line) && !PUBLISHED.is_match(line))
+                .collect();
+            let days = stated_days(&title, &stated, times.published_at.unwrap_or(now), zone);
+            if let Some((first, last)) = days
+                && let Some(start) = local(first, 0, 0, zone)
+                && let Some(end) = last.succ_opt().and_then(|day| local(day, 0, 0, zone))
+                && start >= times.starts_at
+            {
+                times.ends_at = Some(end);
+            }
         }
         // A publication date only stands in for a period the notice does not state.
         if is_open(&times) {
