@@ -1126,6 +1126,73 @@
   ],
   "exclusions": [
     {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Clemson Amtrak Station",
+        "feedStopIds": ["CSN"]
+      },
+      "right": { "agencyId": "catbus", "stationName": "Cochran Rd. @ Essex Dr." }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Clemson Amtrak Station",
+        "feedStopIds": ["CSN"]
+      },
+      "right": { "agencyId": "catbus", "stationName": "Cochran Rd @ Calhoun St." }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Clemson Amtrak Station",
+        "feedStopIds": ["CSN"]
+      },
+      "right": { "agencyId": "catbus", "stationName": "LeMans at Calhoun Street" }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Clemson Amtrak Station",
+        "feedStopIds": ["CSN"]
+      },
+      "right": { "agencyId": "catbus", "stationName": "LeMans Apts. On Calhoun Street" }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Clemson Amtrak Station",
+        "feedStopIds": ["CSN"]
+      },
+      "right": { "agencyId": "catbus", "stationName": "College Ave. @ Hwy 123 (Verizon)" }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Clemson Amtrak Station",
+        "feedStopIds": ["CSN"]
+      },
+      "right": { "agencyId": "catbus", "stationName": "Clemson Post Office" }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Clemson Amtrak Station",
+        "feedStopIds": ["CSN"]
+      },
+      "right": {
+        "agencyId": "catbus",
+        "stationName": "Victoria Square/Across from Clemson Post Office"
+      }
+    },
+    {
+      "left": {
+        "agencyId": "amtrak",
+        "stationName": "Clemson Amtrak Station",
+        "feedStopIds": ["CSN"]
+      },
+      "right": { "agencyId": "catbus", "stationName": "College Ave. @ Calhoun St." }
+    },
+    {
       "left": { "agencyId": "flixbus-us", "stationName": "Wilkes-Barre (Martz Trailways)" },
       "right": {
         "agencyId": "hazleton-transit",
