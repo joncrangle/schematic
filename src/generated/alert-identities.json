@@ -803,6 +803,17 @@
       },
       "tripBuckets": 2
     },
+    "coos-county-area-transit": {
+      "sourceHash": "03d39e20c26ac663c9860e84a5cbcc977db4dfbdbd61e89a4198d2959f6685eb",
+      "generation": "29a843694f76c06ff630e4743024abc1a08bfbd4a57d4f457ffc8769f8080686",
+      "trips": {
+        "0": {
+          "hash": "6d54b1b8c16a1553d70fa7153e4dbaea07871a6bc9aa89ccf85cd5d930da0a3e",
+          "bytes": 552
+        }
+      },
+      "tripBuckets": 1
+    },
     "coralville-transit": {
       "sourceHash": "f1c1ffc88a1060c8cb11f3a00978f1d523403ca6b1e6b3197c3ef907acdf3c81",
       "generation": "4b017d01edbd9bf80c1f4a089642039fa931eff56167ffce2fb462c293cedd23",

@@ -1,0 +1,178 @@
+{
+  "id": "coos-county-area-transit",
+  "name": "Coos County Area Transit",
+  "shortName": "CCAT",
+  "serviceArea": "Coos Bay, North Bend and the southern Oregon coast",
+  "brandColor": "#1F5C99",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "or"
+  },
+  "bounds": [
+    {
+      "minLat": 43.061416,
+      "maxLat": 43.188414,
+      "minLon": -124.209571,
+      "maxLon": -124.136506
+    },
+    {
+      "minLat": 43.337194,
+      "maxLat": 43.41562,
+      "minLon": -124.328591,
+      "maxLon": -124.20713
+    },
+    {
+      "minLat": 43.520951,
+      "maxLat": 43.594033,
+      "minLon": -124.218249,
+      "maxLon": -124.171174
+    },
+    {
+      "minLat": 43.671426,
+      "maxLat": 43.732146,
+      "minLon": -124.17969,
+      "maxLon": -124.105822
+    },
+    {
+      "minLat": 43.982438,
+      "maxLat": 43.987438,
+      "minLon": -124.102319,
+      "maxLon": -124.096319
+    }
+  ],
+  "focus": {
+    "lat": 43.391,
+    "lon": -124.2521
+  },
+  "cityPresets": [
+    {
+      "name": "Coos Bay Walmart",
+      "lat": 43.391,
+      "lon": -124.2521
+    },
+    {
+      "name": "Coos Bay Library",
+      "lat": 43.3671,
+      "lon": -124.2173
+    },
+    {
+      "name": "Florence Grocery Outlet",
+      "lat": 43.9849,
+      "lon": -124.0993
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "popularSurfaceRoutes": ["6637", "6641", "6640", "6642", "6638"],
+  "routeShortNames": {
+    "6637": "Blue",
+    "6641": "Red",
+    "6640": "Green",
+    "6642": "Myrtle Point",
+    "6638": "Florence",
+    "8455": "Powers"
+  },
+  "attribution": {
+    "name": "Coos County Area Transportation District, via Passio Technologies",
+    "url": "https://coostransit.org/",
+    "license": "No explicit data licence or terms of reuse were found. Attributed on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "CCAT GTFS (Passio)",
+        "url": "https://passio3.com/cooscounty/passioTransit/gtfs/gtfs.zip",
+        "cacheFileName": "coos-county-area-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1F5C99",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://passio3.com/cooscounty/passioTransit/gtfs/realtime/vehiclePositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://passio3.com/cooscounty/passioTransit/gtfs/realtime/tripUpdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://passio3.com/cooscounty/passioTransit/gtfs/realtime/serviceAlerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://coostransit.org/news-and-events/",
+      "noticeBlocks": {
+        "block": ".entry-content",
+        "sections": {
+          "heading": "h2"
+        }
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en"
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "lineIds": ["Blue", "Red", "Green", "Myrtle Point", "Florence"],
+    "routeLineMap": {
+      "6637": "Blue",
+      "6641": "Red",
+      "6640": "Green",
+      "6642": "Myrtle Point",
+      "6638": "Florence"
+    },
+    "rules": [
+      {
+        "priority": 100,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": ["UNKNOWN_EFFECT"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ],
+    "closedHolidaysLabel": "Holiday Closures"
+  }
+}
