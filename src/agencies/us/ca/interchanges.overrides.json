@@ -293,6 +293,18 @@
   "exclusions": [
     {
       "left": {
+        "agencyId": "beach-cities-transit",
+        "stationId": "redondo-beach-pier",
+        "stationName": "Redondo Beach Pier"
+      },
+      "right": {
+        "agencyId": "torrance-transit",
+        "stationId": "torrance-broadway",
+        "stationName": "Torrance & Broadway"
+      }
+    },
+    {
+      "left": {
         "agencyId": "yolobus",
         "stationId": "downtown-sacramento",
         "stationName": "Downtown Sacramento"
