@@ -746,6 +746,8 @@ import casperAreaTransitManifestRaw from "./us/wy/casper-area-transit/manifest.j
 import casperAreaTransitSchematicRaw from "./us/wy/casper-area-transit/schematic.json";
 import coosCountyAreaTransitManifestRaw from "./us/or/coos-county-area-transit/manifest.json";
 import coosCountyAreaTransitSchematicRaw from "./us/or/coos-county-area-transit/schematic.json";
+import newCastleAreaTransitManifestRaw from "./us/pa/new-castle-area-transit/manifest.json";
+import newCastleAreaTransitSchematicRaw from "./us/pa/new-castle-area-transit/schematic.json";
 import hartransitManifestRaw from "./us/ct/hartransit/manifest.json";
 import hartransitSchematicRaw from "./us/ct/hartransit/schematic.json";
 import windhamRegionTransitManifestRaw from "./us/ct/windham-region-transit/manifest.json";
@@ -1170,6 +1172,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(cheyenneTransitManifestRaw, cheyenneTransitSchematicRaw),
   lazyDefinition(casperAreaTransitManifestRaw, casperAreaTransitSchematicRaw),
   lazyDefinition(coosCountyAreaTransitManifestRaw, coosCountyAreaTransitSchematicRaw),
+  lazyDefinition(newCastleAreaTransitManifestRaw, newCastleAreaTransitSchematicRaw),
   lazyDefinition(sandyAreaMetroManifestRaw, sandyAreaMetroSchematicRaw),
   lazyDefinition(boulderHopManifestRaw, boulderHopSchematicRaw),
   lazyDefinition(clackamasConnectsManifestRaw, clackamasConnectsSchematicRaw),
