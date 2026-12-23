@@ -204,6 +204,11 @@ export interface RouteStopAssociation {
 export interface ArrivalPrediction {
   /** The final call in a feed explicitly declared to publish complete trips. */
   readonly isTerminalCall?: boolean;
+  /**
+   * The trip ends here, but the bus may go on and the source doesn't say where. It stays
+   * on the board without a destination, since a hidden bus is worse than an unnamed one.
+   */
+  readonly isOnwardTripUnknown?: boolean;
   /** Where a trip the timetable lacks ends, from the full call list such a trip must publish. */
   readonly addedTripEnd?: { readonly stopId: string; readonly isThisCall: boolean };
   readonly tripId: string;

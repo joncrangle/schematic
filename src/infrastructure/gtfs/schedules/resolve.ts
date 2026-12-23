@@ -251,7 +251,13 @@ export function createStaticScheduleResolver(options: {
     /** Visits every scheduled run of the routes on today's and yesterday's service days. */
     const eachRun = async (
       routeIds: readonly string[],
-      visit: (routeId: string, tripId: string, startsAt: number, timing: PackTiming) => void,
+      visit: (
+        routeId: string,
+        tripId: string,
+        startsAt: number,
+        timing: PackTiming,
+        day: Pick<ScheduledTrip, "serviceDate" | "baseSeconds">,
+      ) => void,
     ) => {
       const agency = catalog.agencies[agencyId];
       if (!agency) throw new Error("Static schedule generation missing");
@@ -284,7 +290,10 @@ export function createStaticScheduleResolver(options: {
               if (timing.frequencies.length) continue;
               for (const date of dates) {
                 if (serviceRunsOn(calendar, date))
-                  visit(routeId, tripId, epochOf(date) + base * 1000, timing);
+                  visit(routeId, tripId, epochOf(date) + base * 1000, timing, {
+                    serviceDate: date,
+                    baseSeconds: base,
+                  });
               }
             }
       }
@@ -314,12 +323,12 @@ export function createStaticScheduleResolver(options: {
     const tripsBetween = (routeIds: readonly string[], from: number, to: number) =>
       Effect.tryPromise(async () => {
         const trips: ScheduledTrip[] = [];
-        await eachRun(routeIds, (routeId, tripId, startsAt, { calls, first }) => {
+        await eachRun(routeIds, (routeId, tripId, startsAt, { calls, first }, day) => {
           const end = calls.at(-1);
           const last = end?.arrival ?? end?.departure;
           if (first === null || last == null) return;
           if (startsAt + first * 1000 <= to && startsAt + last * 1000 >= from)
-            trips.push({ tripId, routeId, startsAt, calls });
+            trips.push({ tripId, routeId, startsAt, ...day, calls });
         });
         return trips;
       }).pipe(Effect.mapError((error) => (error.cause instanceof Error ? error.cause : error)));

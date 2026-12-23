@@ -39,6 +39,7 @@ import {
   generatedDirectionLabelText,
   isNorthSouthDirectionIdsInverted,
   scheduledHeadsignDestination,
+  isUninformativeLoopSign,
   scheduledHeadsignDirection,
   type GeneratedBearingLabel,
 } from "~/domain/surface/direction";
@@ -1387,6 +1388,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     if (!terminal) return undefined;
     const end = stationByStop.get(terminal.stopId);
     if (end && end.id !== station.id) return end.name;
+    if (isUnsignedLoop(terminal)) return undefined;
     const headsign = scheduledHeadsignDestination(terminal.headsign, routeId);
     if (!end && isUnlabelled && endsUnnamed(terminal)) return stopNames.get(terminal.stopId);
     if (!end || (headsign && !sameName(headsign, station.name))) return headsign;
@@ -1422,11 +1424,15 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     station: SchematicStationIndexEntry,
   ): boolean =>
     end !== undefined && !end.isThisCall && stationByStop.get(end.stopId)?.id === station.id;
-  /** A loop whose sign is blank or only repeats the name of the station it returns to. */
+  /** A loop whose sign is blank, says nothing, or repeats the name of the station it returns to. */
   const isUnsignedLoop = (terminal: TripTerminal | undefined): boolean => {
     if (!terminal || !closesPattern(terminal)) return false;
     const hub = stationByStop.get(terminal.stopId);
-    return !terminal.headsign || (hub !== undefined && sameName(terminal.headsign, hub.name));
+    return (
+      !terminal.headsign ||
+      isUninformativeLoopSign(terminal.headsign) ||
+      (hub !== undefined && sameName(terminal.headsign, hub.name))
+    );
   };
   const staticRouteId = (routeId: string): string => {
     if (canonicalDepartureRouteIds.has(routeId)) return routeId;
@@ -1718,7 +1724,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
 
       const targetRouteId = normalizedRouteId ?? prediction.routeId;
       if (terminating.has(prediction)) continue;
-      const terminal = terminalOf(prediction);
+      const terminal = prediction.isOnwardTripUnknown ? undefined : terminalOf(prediction);
       const inferenceMode =
         (targetRouteId
           ? opts.routeInterpretation?.directionInference?.routeOverrides?.[targetRouteId]

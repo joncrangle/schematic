@@ -771,8 +771,18 @@ One `get_stop_etas` request returns every stop. Core reads it with
   neither do, its position and heading decide.
 
 Each bus is listed once per stop, for its next call there. At a loop's hub that
-is the arrival that ends the current run, so the hub shows the next departure
-only once the bus starts that run.
+is the arrival that ends the current run, which riders can't board. Core handles
+a row that matches its trip's last call in one of two ways:
+
+- The row's `blockID` and the static `block_id` name the bus's next trip, within
+  an hour, and it starts at that stop: Core lists that departure instead, at the
+  later of the predicted arrival and the scheduled departure. A loop whose
+  sign is only `Inbound` or its own route, such as `Route_4`, is labelled "Loop".
+- Nothing proves such a trip, because the vendor sends `0`, the feed has no
+  `block_id`, or the next trip starts at another stop: the arrival stays on the
+  board without a destination, so a hub never looks empty while buses run.
+
+The seed fills `route_trip_blocks` for every `etaspot` agency whose feed has blocks.
 
 Stop numbers are static stop_ids on tenants whose GTFS comes from ETA SPOT. When
 they aren't, declare `stopIdAliases: "static-code"` to join `extID` from

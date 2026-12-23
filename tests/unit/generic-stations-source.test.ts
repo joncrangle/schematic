@@ -164,6 +164,12 @@ it.each([
     "Loop",
     true,
   ],
+  [
+    "loops under a sign that names only its route",
+    { patternEnds: ["hub-b", "hub-a"], headsign: "Route_4" },
+    "Loop",
+    true,
+  ],
   ["has no known pattern", {}, "→ Fictional Hub", undefined],
 ] satisfies [string, Partial<TripTerminal>, string, true | undefined][])(
   "labels a hub departure whose trip %s",
