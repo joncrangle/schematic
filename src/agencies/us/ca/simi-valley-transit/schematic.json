@@ -1,0 +1,622 @@
+{
+  "viewBoxWidth": 1280,
+  "viewBoxHeight": 2000,
+  "lines": [
+    {
+      "id": "4778",
+      "name": "Route 10",
+      "color": "#23ADFC",
+      "points": [
+        {
+          "x": 920,
+          "y": 180
+        },
+        {
+          "x": 600,
+          "y": 500
+        },
+        {
+          "x": 720,
+          "y": 620
+        },
+        {
+          "x": 720,
+          "y": 770
+        },
+        {
+          "x": 800,
+          "y": 850
+        },
+        {
+          "x": 800,
+          "y": 1080
+        },
+        {
+          "x": 700,
+          "y": 1080
+        },
+        {
+          "x": 600,
+          "y": 1180
+        },
+        {
+          "x": 600,
+          "y": 1450
+        },
+        {
+          "x": 400,
+          "y": 1650
+        },
+        {
+          "x": 400,
+          "y": 1700
+        },
+        {
+          "x": 200,
+          "y": 1900
+        }
+      ]
+    },
+    {
+      "id": "4763",
+      "name": "Route 20",
+      "color": "#A759FF",
+      "points": [
+        {
+          "x": 400,
+          "y": 250
+        },
+        {
+          "x": 400,
+          "y": 700
+        },
+        {
+          "x": 200,
+          "y": 700
+        },
+        {
+          "x": 200,
+          "y": 850
+        },
+        {
+          "x": 400,
+          "y": 850
+        },
+        {
+          "x": 400,
+          "y": 960
+        },
+        {
+          "x": 520,
+          "y": 1080
+        },
+        {
+          "x": 800,
+          "y": 1080
+        },
+        {
+          "x": 800,
+          "y": 1180
+        },
+        {
+          "x": 400,
+          "y": 1180
+        },
+        {
+          "x": 400,
+          "y": 1350
+        },
+        {
+          "x": 500,
+          "y": 1450
+        },
+        {
+          "x": 600,
+          "y": 1450
+        }
+      ]
+    },
+    {
+      "id": "4720",
+      "name": "Route 30",
+      "color": "#EE0000",
+      "points": [
+        {
+          "x": 400,
+          "y": 390
+        },
+        {
+          "x": 200,
+          "y": 590
+        },
+        {
+          "x": 200,
+          "y": 700
+        },
+        {
+          "x": 600,
+          "y": 700
+        },
+        {
+          "x": 600,
+          "y": 1080
+        },
+        {
+          "x": 800,
+          "y": 1080
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "moorpark-college",
+      "name": "Moorpark College",
+      "x": 920,
+      "y": 180,
+      "lines": ["4778"],
+      "label": {
+        "x": 892,
+        "y": 186,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cochran-and-first",
+      "name": "Cochran St & First St",
+      "x": 600,
+      "y": 500,
+      "lines": ["4778"],
+      "label": {
+        "x": 572,
+        "y": 506,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "simi-town-center",
+      "name": "Simi Town Center",
+      "x": 720,
+      "y": 660,
+      "lines": ["4778"],
+      "label": {
+        "x": 748,
+        "y": 666,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "simi-valley-hospital",
+      "name": "Simi Valley Hospital",
+      "x": 800,
+      "y": 850,
+      "lines": ["4778"],
+      "label": {
+        "x": 828,
+        "y": 856,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "civic-center",
+      "name": "Civic Center",
+      "x": 800,
+      "y": 1080,
+      "lines": ["4778", "4763", "4720"],
+      "label": {
+        "x": 828,
+        "y": 1086,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cochran-and-tapo",
+      "name": "Cochran St & Tapo St",
+      "x": 600,
+      "y": 1180,
+      "lines": ["4778", "4763"],
+      "label": {
+        "x": 585,
+        "y": 1216,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cochran-and-yosemite",
+      "name": "Cochran St & Yosemite Ave",
+      "x": 600,
+      "y": 1450,
+      "lines": ["4778", "4763"],
+      "label": {
+        "x": 628,
+        "y": 1456,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "chatsworth-station",
+      "name": "Chatsworth Station",
+      "x": 200,
+      "y": 1900,
+      "lines": ["4778"],
+      "label": {
+        "x": 228,
+        "y": 1906,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "la-ave-and-madera",
+      "name": "Los Angeles Ave & Madera Rd",
+      "x": 400,
+      "y": 250,
+      "lines": ["4763"],
+      "label": {
+        "x": 372,
+        "y": 256,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "la-ave-and-sinaloa",
+      "name": "Los Angeles Ave & Sinaloa Rd",
+      "x": 400,
+      "y": 390,
+      "lines": ["4763", "4720"],
+      "label": {
+        "x": 428,
+        "y": 396,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "royal-and-erringer",
+      "name": "Royal Ave & Erringer Rd",
+      "x": 200,
+      "y": 700,
+      "lines": ["4763", "4720"],
+      "label": {
+        "x": 172,
+        "y": 706,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "royal-and-sycamore",
+      "name": "Royal Ave & Sycamore Dr",
+      "x": 200,
+      "y": 850,
+      "lines": ["4763"],
+      "label": {
+        "x": 172,
+        "y": 856,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "simi-valley-station",
+      "name": "Simi Valley Station",
+      "x": 400,
+      "y": 1350,
+      "lines": ["4763"],
+      "label": {
+        "x": 372,
+        "y": 1356,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cochran-and-erringer",
+      "name": "Cochran St & Erringer Rd",
+      "x": 600,
+      "y": 700,
+      "lines": ["4720"],
+      "label": {
+        "x": 590,
+        "y": 676,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cochran-and-sycamore",
+      "name": "Cochran St & Sycamore Dr",
+      "x": 600,
+      "y": 850,
+      "lines": ["4720"],
+      "label": {
+        "x": 572,
+        "y": 856,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cochran-and-tapo-canyon",
+      "name": "Cochran St & Tapo Canyon Rd",
+      "x": 600,
+      "y": 1080,
+      "lines": ["4720"],
+      "label": {
+        "x": 622,
+        "y": 1060,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "4778": [
+      "moorpark-college",
+      "cochran-and-first",
+      "simi-town-center",
+      "simi-valley-hospital",
+      "civic-center",
+      "cochran-and-tapo",
+      "cochran-and-yosemite",
+      "chatsworth-station"
+    ],
+    "4763": [
+      "la-ave-and-madera",
+      "la-ave-and-sinaloa",
+      "royal-and-erringer",
+      "royal-and-sycamore",
+      "civic-center",
+      "cochran-and-tapo",
+      "simi-valley-station",
+      "cochran-and-yosemite"
+    ],
+    "4720": [
+      "la-ave-and-sinaloa",
+      "royal-and-erringer",
+      "cochran-and-erringer",
+      "cochran-and-sycamore",
+      "cochran-and-tapo-canyon",
+      "civic-center"
+    ]
+  },
+  "stationAliases": {
+    "id:5643240": "moorpark-college",
+    "id:5644036": "cochran-and-first",
+    "id:5664557": "cochran-and-first",
+    "id:5644085": "simi-town-center",
+    "id:3735975": "simi-town-center",
+    "id:3743254": "simi-valley-hospital",
+    "id:3728354": "simi-valley-hospital",
+    "id:6485389": "civic-center",
+    "id:3722044": "civic-center",
+    "id:3739228": "civic-center",
+    "id:5665049": "civic-center",
+    "id:5670877": "civic-center",
+    "id:3733958": "cochran-and-tapo",
+    "id:3736629": "cochran-and-tapo",
+    "id:3737148": "cochran-and-tapo",
+    "id:3725632": "cochran-and-yosemite",
+    "id:3736849": "chatsworth-station",
+    "id:3736664": "la-ave-and-madera",
+    "id:3733289": "la-ave-and-sinaloa",
+    "id:3736698": "royal-and-erringer",
+    "id:3733280": "royal-and-erringer",
+    "id:3772278": "royal-and-erringer",
+    "id:5622774": "royal-and-erringer",
+    "id:3736701": "royal-and-sycamore",
+    "id:3733277": "royal-and-sycamore",
+    "id:3737153": "simi-valley-station",
+    "id:3733267": "simi-valley-station",
+    "id:3790293": "cochran-and-erringer",
+    "id:3736649": "cochran-and-sycamore",
+    "id:3733944": "cochran-and-sycamore",
+    "id:3736639": "cochran-and-tapo-canyon"
+  },
+  "badges": [
+    {
+      "line": "4778",
+      "num": "10",
+      "x": 840,
+      "y": 300,
+      "color": "#23ADFC",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4763",
+      "num": "20",
+      "x": 366,
+      "y": 540,
+      "color": "#A759FF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4720",
+      "num": "30",
+      "x": 500,
+      "y": 734,
+      "color": "#EE0000",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1280,
+      "minY": 30,
+      "maxY": 1970
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -118.796503,
+    "refLonEast": -118.598949,
+    "refXWest": 400,
+    "refXEast": 200,
+    "refLatNorth": 34.270723,
+    "refLatSouth": 34.25286,
+    "refYNorth": 250,
+    "refYSouth": 1900
+  },
+  "stationIndex": [
+    {
+      "id": "3736849",
+      "schematicId": "chatsworth-station",
+      "name": "Chatsworth Station",
+      "lat": 34.25286,
+      "lon": -118.598949,
+      "lines": ["4778"],
+      "platformIds": ["3736849"],
+      "departureRouteIds": ["4778"]
+    },
+    {
+      "id": "civic-center",
+      "schematicId": "civic-center",
+      "name": "Civic Center",
+      "lat": 34.286297,
+      "lon": -118.716752,
+      "lines": ["4720", "4763", "4778"],
+      "platformIds": ["3722044", "3739228", "5665049", "5670877", "6485389"],
+      "departureRouteIds": ["4720", "4763", "4778"]
+    },
+    {
+      "id": "3790293",
+      "schematicId": "cochran-and-erringer",
+      "name": "Cochran St & Erringer Rd",
+      "lat": 34.277966,
+      "lon": -118.761454,
+      "lines": ["4720"],
+      "platformIds": ["3790293"],
+      "departureRouteIds": ["4720"]
+    },
+    {
+      "id": "cochran-and-first",
+      "schematicId": "cochran-and-first",
+      "name": "Cochran St & First St",
+      "lat": 34.279986,
+      "lon": -118.778751,
+      "lines": ["4778"],
+      "platformIds": ["5644036", "5664557"],
+      "departureRouteIds": ["4778"]
+    },
+    {
+      "id": "cochran-and-sycamore",
+      "schematicId": "cochran-and-sycamore",
+      "name": "Cochran St & Sycamore Dr",
+      "lat": 34.278921,
+      "lon": -118.744396,
+      "lines": ["4720"],
+      "platformIds": ["3733944", "3736649"],
+      "departureRouteIds": ["4720"]
+    },
+    {
+      "id": "3736639",
+      "schematicId": "cochran-and-tapo-canyon",
+      "name": "Cochran St & Tapo Canyon Rd",
+      "lat": 34.279127,
+      "lon": -118.718467,
+      "lines": ["4720"],
+      "platformIds": ["3736639"],
+      "departureRouteIds": ["4720"]
+    },
+    {
+      "id": "cochran-and-tapo",
+      "schematicId": "cochran-and-tapo",
+      "name": "Cochran St & Tapo St",
+      "lat": 34.278932,
+      "lon": -118.707843,
+      "lines": ["4763", "4778"],
+      "platformIds": ["3733958", "3736629", "3737148"],
+      "departureRouteIds": ["4763", "4778"]
+    },
+    {
+      "id": "3725632",
+      "schematicId": "cochran-and-yosemite",
+      "name": "Cochran St & Yosemite Ave",
+      "lat": 34.278888,
+      "lon": -118.678719,
+      "lines": ["4763", "4778"],
+      "platformIds": ["3725632"],
+      "departureRouteIds": ["4763", "4778"]
+    },
+    {
+      "id": "3736664",
+      "schematicId": "la-ave-and-madera",
+      "name": "Los Angeles Ave & Madera Rd",
+      "lat": 34.270723,
+      "lon": -118.796503,
+      "lines": ["4763"],
+      "platformIds": ["3736664"],
+      "departureRouteIds": ["4763"]
+    },
+    {
+      "id": "3733289",
+      "schematicId": "la-ave-and-sinaloa",
+      "name": "Los Angeles Ave & Sinaloa Rd",
+      "lat": 34.271617,
+      "lon": -118.787142,
+      "lines": ["4720", "4763"],
+      "platformIds": ["3733289"],
+      "departureRouteIds": ["4720", "4763"]
+    },
+    {
+      "id": "5643240",
+      "schematicId": "moorpark-college",
+      "name": "Moorpark College",
+      "lat": 34.302085,
+      "lon": -118.836405,
+      "lines": ["4778"],
+      "platformIds": ["5643240"],
+      "departureRouteIds": ["4778"]
+    },
+    {
+      "id": "royal-and-erringer",
+      "schematicId": "royal-and-erringer",
+      "name": "Royal Ave & Erringer Rd",
+      "lat": 34.263593,
+      "lon": -118.76109,
+      "lines": ["4720", "4763"],
+      "platformIds": ["3733280", "3736698", "3772278", "5622774"],
+      "departureRouteIds": ["4720", "4763"]
+    },
+    {
+      "id": "royal-and-sycamore",
+      "schematicId": "royal-and-sycamore",
+      "name": "Royal Ave & Sycamore Dr",
+      "lat": 34.261598,
+      "lon": -118.747875,
+      "lines": ["4763"],
+      "platformIds": ["3733277", "3736701"],
+      "departureRouteIds": ["4763"]
+    },
+    {
+      "id": "simi-town-center",
+      "schematicId": "simi-town-center",
+      "name": "Simi Town Center",
+      "lat": 34.285321,
+      "lon": -118.769445,
+      "lines": ["4778"],
+      "platformIds": ["3735975", "5644085"],
+      "departureRouteIds": ["4778"]
+    },
+    {
+      "id": "simi-valley-hospital",
+      "schematicId": "simi-valley-hospital",
+      "name": "Simi Valley Hospital",
+      "lat": 34.288371,
+      "lon": -118.744011,
+      "lines": ["4778"],
+      "platformIds": ["3728354", "3743254"],
+      "departureRouteIds": ["4778"]
+    },
+    {
+      "id": "simi-valley-station",
+      "schematicId": "simi-valley-station",
+      "name": "Simi Valley Station",
+      "lat": 34.271769,
+      "lon": -118.693888,
+      "lines": ["4763"],
+      "platformIds": ["3733267", "3737153"],
+      "departureRouteIds": ["4763"]
+    }
+  ]
+}

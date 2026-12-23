@@ -1,0 +1,261 @@
+{
+  "id": "simi-valley-transit",
+  "name": "Simi Valley Transit",
+  "shortName": "Simi Valley",
+  "serviceArea": "Simi Valley, California",
+  "brandColor": "#00508F",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 34.255,
+      "maxLat": 34.3,
+      "minLon": -118.8,
+      "maxLon": -118.66
+    },
+    {
+      "minLat": 34.28,
+      "maxLat": 34.31,
+      "minLon": -118.885,
+      "maxLon": -118.828
+    },
+    {
+      "minLat": 34.255,
+      "maxLat": 34.28,
+      "minLon": -118.66,
+      "maxLon": -118.6
+    },
+    {
+      "minLat": 34.247,
+      "maxLat": 34.26,
+      "minLon": -118.61,
+      "maxLon": -118.595
+    }
+  ],
+  "focus": {
+    "lat": 34.2863,
+    "lon": -118.7168
+  },
+  "cityPresets": [
+    {
+      "name": "Civic Center",
+      "lat": 34.2895,
+      "lon": -118.7178
+    },
+    {
+      "name": "Los Angeles Ave & Sinaloa Rd",
+      "lat": 34.2716,
+      "lon": -118.7871
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Simi Valley Transit (City of Simi Valley), via GMV Syncromatics",
+    "url": "https://www.simivalley.org/departments/public-works/simi-valley-transit",
+    "license": "Published on GovCBus by GMV Syncromatics without a key or terms gate. No explicit open-data licence or reuse terms were found for its GTFS and real-time feeds.",
+    "licenseIsStatement": true
+  },
+  "routeShortNames": {
+    "4778": "10",
+    "4763": "20",
+    "4720": "30"
+  },
+  "popularSurfaceRoutes": ["4778", "4763", "4720"],
+  "staticTopology": {
+    "source": "seed",
+    "sourceAgencyIds": ["152"],
+    "feeds": [
+      {
+        "name": "GovCBus shared GTFS, Simi Valley Transit operator",
+        "url": "https://govcbus.com/gtfs",
+        "cacheFileName": "govcbus-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00508F",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://govcbus.com/gtfs-rt/vehiclepositions",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://govcbus.com/gtfs-rt/tripupdates",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "stopSequenceZero": "published",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://govcbus.com/gtfs-rt/alerts",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    },
+    {
+      "type": "web",
+      "url": "https://www.simivalley.org/departments/public-works/simi-valley-transit",
+      "parser": "notice-blocks",
+      "noticeBlocks": {
+        "block": "[id^=\"RiderAlerts\"] > div > div",
+        "emptyTexts": ["Rider Alert: No current rider alerts."]
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["4778", "4763", "4720"],
+    "rules": [
+      {
+        "priority": 195,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:system[- ]?wide|service|transit|simi valley transit|buses|christmas|thanksgiving|new year|holiday|memorial day|independence day|labor day)\\b.*\\bclosed\\b",
+            "\\bclosed\\b.*\\b(?:christmas|thanksgiving|new year|holiday|memorial day|independence day|labor day)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 58,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": ["\\bclos(?:ed|ures?|ing)\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Please note that there will be no bus service on Friday, December 25, 2026, in observance of the Christmas holiday. Regular bus service will resume on Saturday, December 26, 2026.",
+        "url": "https://www.simivalley.org/departments/public-works/simi-valley-transit"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "No Service Available on: Sunday, New Year’s Day, Memorial Day, Fourth of July, Labor Day, Thanksgiving Day and Christmas Day.",
+        "url": "https://www.simivalley.org/home/showpublisheddocument/30673/638955096975430000"
+      }
+    ]
+  }
+}
