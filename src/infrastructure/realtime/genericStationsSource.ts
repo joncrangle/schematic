@@ -27,7 +27,7 @@ import {
   fetchMappedStopDepartures,
 } from "./mappedStationDepartures";
 import { resolveFeedTrips } from "./scheduledTripJoin";
-import { knownRouteTest, unknownRoutes } from "./unknownRoutes";
+import { knownRouteTest, mostlyUnrouted, unknownRoutes } from "./unknownRoutes";
 import { gtfsRealtimeBytes } from "./gtfsRealtimePascalJson";
 import {
   staticTripFact,
@@ -962,13 +962,19 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                         }).pipe(
                           Effect.flatMap((predictionOptions) =>
                             Effect.try(() => {
+                              const unroutedTripIds = new Set<string>();
                               const arrivals = decodeStationTripUpdates(
                                 bytes,
                                 relevantStopIds,
                                 tripRoutes,
                                 predictionOptions,
+                                (tripId) => unroutedTripIds.add(tripId),
                               );
                               return {
+                                // A shared feed's other trips belong to other agencies.
+                                unroutedTripIds: opts.restrictToSeededTrips
+                                  ? undefined
+                                  : unroutedTripIds,
                                 cutShort: isCutShort(bytes),
                                 arrivals: opts.restrictToSeededTrips
                                   ? selectSeededTrips(arrivals, tripRoutes)
@@ -1058,7 +1064,16 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       vehicleRead?.failed === true && tripFeeds.some(dropsScheduleOnlyPredictions);
     // A cut-off trip feed is read only up to the cut, so its remaining trips count as unread.
     const cutShort = usable.some((read) => read.cutShort);
-    const partial = firstError !== undefined || vehiclesFailed || cutShort;
+    // Trips the stored timetable lacks reach no card, so "no departures" would be false.
+    const unrouted = mostlyUnrouted(
+      new Set(usable.flatMap(({ arrivals }) => arrivals.map(({ tripId }) => tripId))),
+      new Set(usable.flatMap(({ unroutedTripIds }) => [...(unroutedTripIds ?? [])])),
+    );
+    if (unrouted)
+      logger.warn(`${opts.agencyId} live trips are mostly missing from the stored timetable`, {
+        agencyId: opts.agencyId,
+      });
+    const partial = firstError !== undefined || vehiclesFailed || cutShort || unrouted;
     const unreadFeeds = tripFeeds.filter(
       (tripFeed) => !usable.some((read) => read.feed === tripFeed && !read.cutShort),
     );
@@ -1098,7 +1113,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       stale: partial,
       unplacedStopIds: new Set(usable.flatMap((feed) => [...(feed.unplacedStopIds ?? [])])),
       retains,
-      unreadFeeds: vehiclesFailed ? undefined : unreadFeeds,
+      unreadFeeds: vehiclesFailed || unrouted ? undefined : unreadFeeds,
     } satisfies StationArrivalsResult;
   });
 
