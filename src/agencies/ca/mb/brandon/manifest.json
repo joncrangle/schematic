@@ -70,6 +70,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Transit will operate on all Statutory Holidays with the exception of Christmas Day (December 25th). There will be no service on this day.",
+        "url": "https://www.brandon.ca/roads-parking-transportation/brandon-transit/routes-and-schedules/"
+      }
+    ],
     "lineIds": ["3", "7", "8", "14", "15", "17", "22", "23"],
     "titleDateTimezone": "America/Winnipeg",
     "routeNames": {

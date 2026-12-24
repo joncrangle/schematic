@@ -25046,6 +25046,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Transport urbain … 25 décembre 2026 : aucun service",
+        "url": "https://www.sts.qc.ca/2026/11/16/temps-des-fetes-horaire-et-tarification/"
+      }
+    ],
     "lineIds": ["1", "2", "8", "12", "14", "17", "X800"]
   },
   "alerts": [

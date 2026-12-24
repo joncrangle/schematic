@@ -132,6 +132,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "No bus or paratransit service on Christmas Day, Friday, December 25.",
+        "url": "https://parking.uark.edu/transit/"
+      }
+    ],
     "datedSentencesTimezone": "America/Chicago",
     "lineIds": ["5239", "5240", "5241", "5242", "5243", "9387"],
     "routeLineMap": {
