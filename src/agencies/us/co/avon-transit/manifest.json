@@ -90,6 +90,7 @@
           "40": "034_SL"
         },
         "routeIds": {
+          "9": "rt_rest",
           "10": "rt_skier"
         },
         "sharedLoop": {
@@ -135,6 +136,10 @@
           }
         },
         "destinations": {
+          "9": {
+            "stopId": "029_BCV",
+            "name": "Beaver Creek Village"
+          },
           "10": {
             "stopId": "029_BCV",
             "name": "Beaver Creek Village"
