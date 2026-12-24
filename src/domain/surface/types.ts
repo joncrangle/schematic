@@ -507,6 +507,14 @@ export interface SailingStatus {
   readonly scheduledTimes: readonly number[];
 }
 
+/** Whether a row has anything to show, a delayed vehicle without a time included. */
+export function hasDepartures(row: {
+  readonly times: readonly number[];
+  readonly hasDelayed?: boolean;
+}): boolean {
+  return row.times.length > 0 || row.hasDelayed === true;
+}
+
 /** One direction's upcoming subway departures at a nearby station. */
 export interface NearbyStationArrivalGroup {
   /** 0 = East/Northbound, 1 = West/Southbound (TTC convention). */
@@ -535,7 +543,7 @@ export interface NearbyStationArrivalGroup {
 
 /** True for a row a card must show, including a cancelled sailing, which has no time to count to. */
 export function isListedArrivalGroup(group: NearbyStationArrivalGroup): boolean {
-  return group.times.length > 0 || group.sailing !== undefined;
+  return hasDepartures(group) || group.sailing !== undefined;
 }
 
 /**

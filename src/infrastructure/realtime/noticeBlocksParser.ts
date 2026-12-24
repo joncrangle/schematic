@@ -686,6 +686,9 @@ export function decodeNoticeBlocks(
         : blocks.titleRoutes && !published.length
           ? namedRoutes(title, wording.join("\n"), routeNames)
           : scope(published, routeNames);
+    // A label or route the page states beside the stop keeps the notice as wide as it was.
+    const code = published.length || routeIds.length ? undefined : closedStop(title, lines);
+    const stop = `Stop ${code}`;
     const isUnrouted = (blocks.titleRoutes || blocks.routeLabel) && !routeIds.length;
     const suffix = archived ? "-archive" : isUnrouted ? "-unrouted" : "";
     const category = `${CATEGORY}${suffix}`;

@@ -1,0 +1,476 @@
+{
+  "viewBoxWidth": 940,
+  "viewBoxHeight": 760,
+  "lines": [
+    {
+      "id": "Blue",
+      "name": "Blue Route",
+      "color": "#1F3763",
+      "points": [
+        {
+          "x": 660,
+          "y": 180
+        },
+        {
+          "x": 600,
+          "y": 240
+        },
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 130,
+          "y": 400
+        },
+        {
+          "x": 130,
+          "y": 480
+        },
+        {
+          "x": 340,
+          "y": 480
+        },
+        {
+          "x": 340,
+          "y": 620
+        },
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 340,
+          "y": 620
+        },
+        {
+          "x": 340,
+          "y": 480
+        },
+        {
+          "x": 130,
+          "y": 480
+        },
+        {
+          "x": 130,
+          "y": 400
+        },
+        {
+          "x": 600,
+          "y": 400
+        },
+        {
+          "x": 600,
+          "y": 240
+        },
+        {
+          "x": 660,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "Green",
+      "name": "Green Route",
+      "color": "#016C38",
+      "points": [
+        {
+          "x": 660,
+          "y": 180
+        },
+        {
+          "x": 580,
+          "y": 180
+        },
+        {
+          "x": 500,
+          "y": 260
+        },
+        {
+          "x": 300,
+          "y": 260
+        },
+        {
+          "x": 260,
+          "y": 300
+        },
+        {
+          "x": 260,
+          "y": 160
+        },
+        {
+          "x": 260,
+          "y": 300
+        },
+        {
+          "x": 300,
+          "y": 260
+        },
+        {
+          "x": 500,
+          "y": 260
+        },
+        {
+          "x": 580,
+          "y": 180
+        },
+        {
+          "x": 660,
+          "y": 180
+        }
+      ]
+    },
+    {
+      "id": "Red",
+      "name": "Red Route",
+      "color": "#C01F25",
+      "points": [
+        {
+          "x": 760,
+          "y": 80
+        },
+        {
+          "x": 660,
+          "y": 180
+        },
+        {
+          "x": 660,
+          "y": 480
+        },
+        {
+          "x": 780,
+          "y": 480
+        },
+        {
+          "x": 780,
+          "y": 620
+        },
+        {
+          "x": 600,
+          "y": 620
+        },
+        {
+          "x": 780,
+          "y": 620
+        },
+        {
+          "x": 780,
+          "y": 480
+        },
+        {
+          "x": 660,
+          "y": 480
+        },
+        {
+          "x": 660,
+          "y": 180
+        },
+        {
+          "x": 760,
+          "y": 80
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "arcadia-station",
+      "name": "Arcadia Station",
+      "x": 660,
+      "y": 180,
+      "lines": ["Blue", "Green", "Red"],
+      "label": {
+        "x": 690,
+        "y": 185,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "santa-anita-duarte",
+      "name": "Santa Anita & Duarte",
+      "x": 600,
+      "y": 400,
+      "lines": ["Blue"],
+      "label": {
+        "x": 580,
+        "y": 432,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "duarte-baldwin",
+      "name": "Duarte & Baldwin",
+      "x": 260,
+      "y": 400,
+      "lines": ["Blue"],
+      "label": {
+        "x": 260,
+        "y": 380,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sunset-duarte",
+      "name": "Sunset & Duarte",
+      "x": 130,
+      "y": 440,
+      "lines": ["Blue"],
+      "label": {
+        "x": 108,
+        "y": 445,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "live-oak-santa-anita",
+      "name": "Live Oak & Santa Anita",
+      "x": 600,
+      "y": 620,
+      "lines": ["Blue", "Red"],
+      "label": {
+        "x": 600,
+        "y": 660,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "city-hall",
+      "name": "City Hall",
+      "x": 480,
+      "y": 260,
+      "lines": ["Green"],
+      "label": {
+        "x": 480,
+        "y": 292,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mall-promenade",
+      "name": "Mall Promenade",
+      "x": 260,
+      "y": 300,
+      "lines": ["Green"],
+      "label": {
+        "x": 238,
+        "y": 318,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "arboretum",
+      "name": "Arboretum",
+      "x": 260,
+      "y": 160,
+      "lines": ["Green"],
+      "label": {
+        "x": 260,
+        "y": 132,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "camino-real-2nd",
+      "name": "Camino Real & 2nd",
+      "x": 780,
+      "y": 480,
+      "lines": ["Red"],
+      "label": {
+        "x": 780,
+        "y": 452,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sycamore-2nd",
+      "name": "Sycamore & 2nd",
+      "x": 760,
+      "y": 80,
+      "lines": ["Red"],
+      "label": {
+        "x": 736,
+        "y": 85,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "Blue": [
+      "arcadia-station",
+      "santa-anita-duarte",
+      "duarte-baldwin",
+      "sunset-duarte",
+      "live-oak-santa-anita"
+    ],
+    "Green": ["arcadia-station", "city-hall", "mall-promenade", "arboretum"],
+    "Red": ["sycamore-2nd", "arcadia-station", "camino-real-2nd", "live-oak-santa-anita"]
+  },
+  "stationAliases": {
+    "id:133437": "arcadia-station",
+    "id:133450": "arcadia-station",
+    "id:133427": "arcadia-station",
+    "id:133397": "santa-anita-duarte",
+    "id:133384": "santa-anita-duarte",
+    "id:133402": "duarte-baldwin",
+    "id:133380": "duarte-baldwin",
+    "id:133404": "sunset-duarte",
+    "id:133378": "sunset-duarte",
+    "id:133412": "live-oak-santa-anita",
+    "id:133413": "live-oak-santa-anita",
+    "id:133451": "city-hall",
+    "id:133458": "city-hall",
+    "id:133452": "mall-promenade",
+    "id:133454": "arboretum",
+    "id:133421": "camino-real-2nd",
+    "id:133422": "camino-real-2nd",
+    "id:133433": "sycamore-2nd"
+  },
+  "badges": [
+    {
+      "line": "Blue",
+      "num": "Blue",
+      "x": 470,
+      "y": 400,
+      "color": "#1F3763",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Green",
+      "num": "Green",
+      "x": 370,
+      "y": 260,
+      "color": "#016C38",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Red",
+      "num": "Red",
+      "x": 660,
+      "y": 330,
+      "color": "#C01F25",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 900,
+      "minY": 60,
+      "maxY": 750
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -118.0646,
+    "refLonEast": -118.0186,
+    "refXWest": 130,
+    "refXEast": 780,
+    "refLatNorth": 34.1528,
+    "refLatSouth": 34.1073,
+    "refYNorth": 80,
+    "refYSouth": 620
+  },
+  "stationIndex": [
+    {
+      "id": "133454",
+      "schematicId": "arboretum",
+      "name": "Arboretum",
+      "lat": 34.1437,
+      "lon": -118.05129,
+      "lines": ["Green"],
+      "platformIds": ["133454"],
+      "departureRouteIds": ["4404"]
+    },
+    {
+      "id": "arcadia-station",
+      "schematicId": "arcadia-station",
+      "name": "Arcadia Station",
+      "lat": 34.14268725,
+      "lon": -118.02834915,
+      "lines": ["Blue", "Green", "Red"],
+      "platformIds": ["133427", "133437", "133450"],
+      "departureRouteIds": ["4402", "4403", "4404"]
+    },
+    {
+      "id": "camino-real-2nd",
+      "schematicId": "camino-real-2nd",
+      "name": "Camino Real & 2nd",
+      "lat": 34.12174,
+      "lon": -118.01864,
+      "lines": ["Red"],
+      "platformIds": ["133421", "133422"],
+      "departureRouteIds": ["4403"]
+    },
+    {
+      "id": "city-hall",
+      "schematicId": "city-hall",
+      "name": "City Hall",
+      "lat": 34.13796,
+      "lon": -118.03881,
+      "lines": ["Green"],
+      "platformIds": ["133451", "133458"],
+      "departureRouteIds": ["4404"]
+    },
+    {
+      "id": "duarte-baldwin",
+      "schematicId": "duarte-baldwin",
+      "name": "Duarte & Baldwin",
+      "lat": 34.126071271,
+      "lon": -118.054609983,
+      "lines": ["Blue"],
+      "platformIds": ["133380", "133402"],
+      "departureRouteIds": ["4402"]
+    },
+    {
+      "id": "live-oak-santa-anita",
+      "schematicId": "live-oak-santa-anita",
+      "name": "Live Oak & Santa Anita",
+      "lat": 34.1073,
+      "lon": -118.03035,
+      "lines": ["Blue", "Red"],
+      "platformIds": ["133412", "133413"],
+      "departureRouteIds": ["4402", "4403"]
+    },
+    {
+      "id": "133452",
+      "schematicId": "mall-promenade",
+      "name": "Mall Promenade",
+      "lat": 34.134361852,
+      "lon": -118.054146767,
+      "lines": ["Green"],
+      "platformIds": ["133452"],
+      "departureRouteIds": ["4404"]
+    },
+    {
+      "id": "santa-anita-duarte",
+      "schematicId": "santa-anita-duarte",
+      "name": "Santa Anita & Duarte",
+      "lat": 34.12988,
+      "lon": -118.03111,
+      "lines": ["Blue"],
+      "platformIds": ["133384", "133397"],
+      "departureRouteIds": ["4402"]
+    },
+    {
+      "id": "sunset-duarte",
+      "schematicId": "sunset-duarte",
+      "name": "Sunset & Duarte",
+      "lat": 34.124527738,
+      "lon": -118.064370926,
+      "lines": ["Blue"],
+      "platformIds": ["133378", "133404"],
+      "departureRouteIds": ["4402"]
+    },
+    {
+      "id": "133433",
+      "schematicId": "sycamore-2nd",
+      "name": "Sycamore & 2nd",
+      "lat": 34.15283,
+      "lon": -118.02572,
+      "lines": ["Red"],
+      "platformIds": ["133433"],
+      "departureRouteIds": ["4403"]
+    }
+  ]
+}

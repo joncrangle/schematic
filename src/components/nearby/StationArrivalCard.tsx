@@ -305,6 +305,7 @@ export function StationArrivalCard(props: StationArrivalCardProps) {
                   times={group.times}
                   timetabledTimes={group.timetabledTimes}
                   sailing={group.sailing}
+                  hasDelayed={group.hasDelayed}
                   lineId={isTransfer() || group.routeNumber ? group.lineId : undefined}
                   routeNumber={group.routeNumber}
                   agencyId={cardAgencyId()}

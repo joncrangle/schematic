@@ -81,6 +81,7 @@
         "kind": "trip_updates",
         "url": "https://metromap.cityofmadison.com/gtfsrt/trips",
         "format": "protobuf",
+        "noDataIsDelayed": true,
         "tripDirectionSource": "static",
         "pollIntervalSeconds": 30
       }

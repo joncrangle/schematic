@@ -126,6 +126,17 @@
       },
       "tripBuckets": 1
     },
+    "arcadia-transit": {
+      "sourceHash": "6827f98f7a6d8623763146e7f8cfaba17f53cf46bc4fff173fb20c4e4b4c2575",
+      "generation": "9a23714cbb6dcad658ee0488ad1902bdd9efa96fbe720e36938baa7e031fed86",
+      "trips": {
+        "0": {
+          "hash": "47f0a8e37762c4b48b4117a9f184d90985b783c76bf0976da9e9c465e24fd88f",
+          "bytes": 1606
+        }
+      },
+      "tripBuckets": 1
+    },
     "area-transportation-authority-north-central-pa": {
       "sourceHash": "5876975b624eae8bd42409e43ef0afa04b5f703b9de742a4fd438b93316dcff3",
       "generation": "dea74ce0c2e9d278761b9fd1ada5eae37469f4a73ae8e838d02c45dc903ad28a",
@@ -2169,6 +2180,17 @@
         "0": {
           "hash": "a4626c327d8f88a4109e6599d6e7e73f299f2039363da451b2a33c5899903fa0",
           "bytes": 2552
+        }
+      },
+      "tripBuckets": 1
+    },
+    "jasper-transit": {
+      "sourceHash": "87a028d0170bead5d0ff15de173674f482651acc9c7d5d0845d5a3830adccc66",
+      "generation": "f12fb0c33067e7c6f133f488c1c037a65f6f96fcc006349cdf5815b8ae9bc7b1",
+      "trips": {
+        "0": {
+          "hash": "e3c36166d34e3ac3deb4a24e5e38ad7f34cd849db585008490ff4f87ec36c5e9",
+          "bytes": 297
         }
       },
       "tripBuckets": 1
