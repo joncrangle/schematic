@@ -13,7 +13,7 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 | `trip_updates`         | GTFS-RT trip predictions, the default source for station arrivals                                                      |
 | `station_trip_updates` | A mode-specific GTFS-RT trip feed; station arrivals prefer it over `trip_updates`                                      |
 | `station_departures`   | An agency JSON departures endpoint; see [JSON departure boards](#json-departure-boards)                                |
-| `nextbus`              | NextBus/UmoIQ, used only when the GTFS-RT vehicle or arrival feed is unavailable                                       |
+| `nextbus`              | NextBus/UmoIQ, for vehicles and arrivals GTFS-RT lacks; alone, it also serves station cards                            |
 | `tmix_anyride`         | Consat/Tmix AnyRide; see [Tmix AnyRide](#tmix-anyride)                                                                 |
 | `fleet_integrations`   | Supplemental live vehicle positions; see [Fleet Integrations](#fleet-integrations)                                     |
 | `transloc`             | Ride Systems JSON tracking; see [TransLoc](#transloc-ride-systems)                                                     |
@@ -534,6 +534,11 @@ An agency with a NextBus/UmoIQ-compatible provider may add
 `{ "kind": "nextbus", "url": "…", "format": "json" }` beside its GTFS-RT feeds.
 Core uses it only when the GTFS-RT vehicle or arrival feed is unavailable. The
 declaration is the only place for the upstream URL and agency query parameters.
+
+With no GTFS-RT or `station_departures` feed, station cards read it too, one
+prediction request per route and stop. When the static feed has its own IDs,
+`routeMap` (route tag to route ID) and `stopMap` (stop tag to stop ID) translate
+them; with `stopMap`, stops are asked for by tag.
 
 ## Tmix AnyRide
 

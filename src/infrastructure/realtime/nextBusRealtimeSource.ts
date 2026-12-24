@@ -6,6 +6,7 @@ import type { StaticSnapshot } from "~/domain/surface/topologySource";
 import type { ArrivalPrediction, LiveVehiclePosition } from "~/domain/surface/types";
 import type { RealtimeFetchOptions } from "~/domain/surface/realtimeSource";
 import { parseNextBusPredictions, parseNextBusVehicles } from "~/domain/nextbus/parseRealtime";
+import { classifyNextBusInBandError } from "~/domain/nextbus/parseRouteConfig";
 import { fetchDecodedFeeds } from "./fetchDecodedFeeds";
 
 const NEXTBUS_QUERY_CONCURRENCY = 8;
@@ -75,6 +76,79 @@ function fetchNextBusJson<T>(
   );
 }
 
+type NextBusFeed = Extract<RealtimeFeedConfig, { kind: "nextbus" }>;
+
+/** Every publisher tag for one of our IDs: two stop tags can share a stop. */
+const tagsFor = (map: Readonly<Record<string, string>> | undefined, id: string) =>
+  map ? Object.keys(map).filter((tag) => map[tag] === id) : [id];
+
+/** The publisher's names for one of our route and stop pairs, if it knows both. */
+function predictionParams(
+  feed: NextBusFeed,
+  routeId: string,
+  stopId: string,
+): readonly Readonly<Record<string, string>>[] {
+  return tagsFor(feed.routeMap, routeId).flatMap((route) =>
+    tagsFor(feed.stopMap, stopId).map((stop) => ({
+      ...(feed.stopMap ? { s: stop } : { stopId: stop }),
+      r: route,
+    })),
+  );
+}
+
+/** One station card's predictions, for a network whose only arrival feed is NextBus. */
+export async function fetchNextBusStationArrivals(
+  feed: NextBusFeed,
+  options: Pick<
+    NextBusRealtimeOptions,
+    "fetch" | "getSecret" | "devProxyOrigin" | "routeInterpretation"
+  > & {
+    readonly now?: () => number;
+    readonly stopIds: ReadonlySet<string>;
+    readonly routeIds: ReadonlySet<string>;
+  },
+): Promise<{ readonly arrivals: readonly ArrivalPrediction[]; readonly partial: boolean }> {
+  const queries = [...options.routeIds].flatMap((routeId) =>
+    [...options.stopIds].flatMap((stopId) =>
+      predictionParams(feed, routeId, stopId).map((params) => ({ routeId, stopId, params })),
+    ),
+  );
+  const results = await Effect.runPromise(
+    Effect.all(
+      queries.map(({ routeId, stopId, params }) =>
+        fetchNextBusJson(
+          [feed],
+          "predictions",
+          params,
+          (payload) =>
+            // A card pairs each of its stops with each of its routes, and a final
+            // refusal is how NextBus answers a stop the route does not call at.
+            classifyNextBusInBandError(payload)?.retryable === false
+              ? null
+              : parseNextBusPredictions(payload, {
+                  routeId,
+                  stopId,
+                  now: (options.now ?? Date.now)(),
+                  routeInterpretation: options.routeInterpretation,
+                }),
+          options,
+        ),
+      ),
+      { concurrency: NEXTBUS_QUERY_CONCURRENCY },
+    ),
+  );
+  const failed = results.filter((result) => result.usable.length === 0);
+  const answers = results.flatMap((result) => result.usable).filter((answer) => answer !== null);
+  // Refused at every pair means our IDs are out of date, not that no bus is due.
+  if (queries.length > 0 && answers.length === 0) {
+    throw failed[0]?.firstError ?? new Error("NextBus knows none of this card's stops");
+  }
+  return {
+    arrivals: answers.flat(),
+    partial: failed.length > 0,
+  };
+}
+
 function routeIdsFor(
   topology: StaticSnapshot,
   options: RealtimeFetchOptions | undefined,
@@ -117,6 +191,7 @@ export function fetchNextBusRealtime(
   const routeIds = routeIdsFor(options.topology, options.fetchOptions);
   const requestedStopIds = options.fetchOptions?.stopIds;
 
+  const [nextBusFeed] = nextBusFeeds as readonly NextBusFeed[];
   const arrivalQueries =
     options.includeArrivals && requestedStopIds && requestedStopIds.size > 0
       ? routeIds.flatMap((routeId) =>
@@ -125,10 +200,20 @@ export function fetchNextBusRealtime(
             routeId,
             requestedStopIds,
             options.fetchOptions?.stopIdsByRoute,
-          ).map((stopId) => ({ routeId, stopId })),
+          ).flatMap((stopId) =>
+            (nextBusFeed ? predictionParams(nextBusFeed, routeId, stopId) : []).map((params) => ({
+              routeId,
+              stopId,
+              params,
+            })),
+          ),
         )
       : [];
-  const vehicleQueries = options.includeVehicles ? routeIds : [];
+  const vehicleQueries = options.includeVehicles
+    ? routeIds.flatMap((routeId) =>
+        tagsFor(nextBusFeed?.routeMap, routeId).map((tag) => ({ routeId, tag })),
+      )
+    : [];
 
   return Effect.gen(function* () {
     if (nextBusFeeds.length === 0) {
@@ -141,11 +226,11 @@ export function fetchNextBusRealtime(
     }
 
     const arrivals = yield* Effect.all(
-      arrivalQueries.map(({ routeId, stopId }) =>
+      arrivalQueries.map(({ routeId, stopId, params }) =>
         fetchNextBusJson(
           nextBusFeeds,
           "predictions",
-          { stopId, r: routeId },
+          params,
           (payload) =>
             parseNextBusPredictions(payload, {
               routeId,
@@ -159,11 +244,11 @@ export function fetchNextBusRealtime(
       { concurrency: NEXTBUS_QUERY_CONCURRENCY },
     );
     const vehicles = yield* Effect.all(
-      vehicleQueries.map((routeId) =>
+      vehicleQueries.map(({ routeId, tag }) =>
         fetchNextBusJson(
           nextBusFeeds,
           "vehicleLocations",
-          { r: routeId, t: "0" },
+          { r: tag, t: "0" },
           (payload) =>
             parseNextBusVehicles(payload, {
               routeId,
