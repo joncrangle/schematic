@@ -193,6 +193,154 @@
             "pierce:2028",
             "pierce:475"
           ]
+        },
+        { "agencyId": "sound-transit-rail", "stationId": "westlake", "stationName": "Westlake" }
+      ]
+    },
+    {
+      "id": "king-county-metro-sound-transit-rail-symphony",
+      "endpoints": [
+        { "agencyId": "king-county-metro", "stationId": "third-pike", "stationName": "3rd & Pike" },
+        { "agencyId": "sound-transit-rail", "stationId": "symphony", "stationName": "Symphony" }
+      ]
+    },
+    {
+      "id": "sound-transit-rail-st-express-symphony",
+      "endpoints": [
+        { "agencyId": "sound-transit-rail", "stationId": "symphony", "stationName": "Symphony" },
+        {
+          "agencyId": "st-express",
+          "stationName": "3rd Ave & Union St",
+          "feedStopIds": [
+            "ct:2289",
+            "metro:450",
+            "metro:570",
+            "metro:691",
+            "pierce:2413",
+            "pierce:2475",
+            "pierce:2480"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "king-county-metro-sound-transit-rail-st-express-pioneer-square",
+      "endpoints": [
+        {
+          "agencyId": "king-county-metro",
+          "stationName": "3rd Ave & James St",
+          "feedStopIds": ["500", "531"]
+        },
+        {
+          "agencyId": "sound-transit-rail",
+          "stationId": "pioneer-square",
+          "stationName": "Pioneer Square"
+        },
+        {
+          "agencyId": "st-express",
+          "stationName": "3rd Ave & James St",
+          "feedStopIds": ["metro:500", "metro:531", "metro:814", "pierce:2482", "pierce:482"]
+        }
+      ]
+    },
+    {
+      "id": "king-county-metro-seattle-streetcar-sound-transit-rail-chinatown",
+      "endpoints": [
+        {
+          "agencyId": "king-county-metro",
+          "stationName": "S Jackson St & 5th Ave S",
+          "feedStopIds": ["1471", "1530"]
+        },
+        {
+          "agencyId": "seattle-streetcar",
+          "stationId": "5th-jackson",
+          "stationName": "5th & Jackson"
+        },
+        {
+          "agencyId": "sound-transit-rail",
+          "stationId": "international-district-chinatown",
+          "stationName": "Int'l Dist/Chinatown"
+        }
+      ]
+    },
+    {
+      "id": "sound-transit-rail-st-express-chinatown",
+      "endpoints": [
+        {
+          "agencyId": "sound-transit-rail",
+          "stationId": "international-district-chinatown",
+          "stationName": "Int'l Dist/Chinatown"
+        },
+        {
+          "agencyId": "st-express",
+          "stationId": "jackson-4th",
+          "stationName": "4th Ave S & S Jackson St"
+        }
+      ]
+    },
+    {
+      "id": "king-county-metro-sound-transit-rail-st-express-stadium",
+      "endpoints": [
+        {
+          "agencyId": "king-county-metro",
+          "stationName": "SODO Busway & S Royal Brougham Way",
+          "feedStopIds": ["99267", "99271"]
+        },
+        { "agencyId": "sound-transit-rail", "stationId": "stadium", "stationName": "Stadium" },
+        {
+          "agencyId": "st-express",
+          "stationId": "sodo-busway",
+          "stationName": "SODO Busway & Royal Brougham"
+        }
+      ]
+    },
+    {
+      "id": "pierce-transit-sound-transit-rail-st-express-theater-district",
+      "endpoints": [
+        {
+          "agencyId": "pierce-transit",
+          "stationId": "commerce-st",
+          "stationName": "Commerce St Station"
+        },
+        {
+          "agencyId": "sound-transit-rail",
+          "stationId": "theater-district",
+          "stationName": "Theater District"
+        },
+        {
+          "agencyId": "st-express",
+          "stationId": "commerce-st",
+          "stationName": "Commerce St Station"
+        }
+      ]
+    },
+    {
+      "id": "pierce-transit-sound-transit-rail-convention-center",
+      "endpoints": [
+        {
+          "agencyId": "pierce-transit",
+          "stationId": "pacific-14th",
+          "stationName": "Pacific & S 14th"
+        },
+        {
+          "agencyId": "sound-transit-rail",
+          "stationId": "convention-center",
+          "stationName": "Convention Center"
+        }
+      ]
+    },
+    {
+      "id": "sound-transit-rail-st-express-convention-center",
+      "endpoints": [
+        {
+          "agencyId": "sound-transit-rail",
+          "stationId": "convention-center",
+          "stationName": "Convention Center"
+        },
+        {
+          "agencyId": "st-express",
+          "stationName": "Pacific Ave & S 14th St",
+          "feedStopIds": ["pierce:1616", "pierce:1617"]
         }
       ]
     }
@@ -207,6 +355,39 @@
       "agencyId": "everett-transit",
       "stationName": "Casino Rd & Evergreen Way",
       "stationId": "casino-evergreen"
+    },
+    { "agencyId": "sound-transit-rail", "stationId": "westlake", "stationName": "Westlake" },
+    { "agencyId": "sound-transit-rail", "stationId": "symphony", "stationName": "Symphony" },
+    {
+      "agencyId": "sound-transit-rail",
+      "stationId": "pioneer-square",
+      "stationName": "Pioneer Square"
+    },
+    {
+      "agencyId": "sound-transit-rail",
+      "stationId": "international-district-chinatown",
+      "stationName": "Int'l Dist/Chinatown"
+    },
+    {
+      "agencyId": "sound-transit-rail",
+      "stationId": "king-street",
+      "stationName": "King Street Station"
+    },
+    { "agencyId": "sound-transit-rail", "stationId": "stadium", "stationName": "Stadium" },
+    {
+      "agencyId": "sound-transit-rail",
+      "stationId": "theater-district",
+      "stationName": "Theater District"
+    },
+    {
+      "agencyId": "sound-transit-rail",
+      "stationId": "convention-center",
+      "stationName": "Convention Center"
+    },
+    {
+      "agencyId": "sound-transit-rail",
+      "stationId": "tacoma-dome",
+      "stationName": "Tacoma Dome Station"
     }
   ]
 }

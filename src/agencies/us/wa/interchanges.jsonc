@@ -98,25 +98,6 @@
     ]
   },
   {
-    "id": "community-transit-everett-transit-mukilteo",
-    "endpoints": [
-      {
-        "agencyId": "community-transit",
-        "stationName": "Mukilteo Ferry Terminal Bay 1",
-        "feedStopIds": [
-          "3264",
-          "3274",
-          "3275"
-        ]
-      },
-      {
-        "agencyId": "everett-transit",
-        "stationName": "Mukilteo Station",
-        "stationId": "mukilteo"
-      }
-    ]
-  },
-  {
     "id": "community-transit-everett-transit-painefield",
     "endpoints": [
       {
@@ -133,6 +114,45 @@
         "stationId": "paine-field"
       }
     ]
+  },
+  {
+    "id": "community-transit-everett-transit-sound-transit-rail-mukilteo",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "1st St & Mukilteo Station",
+        "feedStopIds": [
+          "3264",
+          "3274",
+          "3275"
+        ]
+      },
+      {
+        "agencyId": "everett-transit",
+        "stationName": "Mukilteo Station",
+        "stationId": "mukilteo",
+        "feedStopIds": [
+          "18971",
+          "18972",
+          "30359"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Mukilteo Station",
+        "stationId": "mukilteo"
+      }
+    ],
+    "badgeOffsets": {
+      "everett-transit": {
+        "dx": -65.05,
+        "dy": 0
+      },
+      "sound-transit-rail": {
+        "dx": 45.8,
+        "dy": 0
+      }
+    }
   },
   {
     "id": "community-transit-everett-transit-st-express-casinoroad",
@@ -254,7 +274,7 @@
     }
   },
   {
-    "id": "community-transit-king-county-metro-shorelinenorth185th",
+    "id": "community-transit-king-county-metro-sound-transit-rail-shorelinenorth185th",
     "endpoints": [
       {
         "agencyId": "community-transit",
@@ -268,11 +288,26 @@
           "81243",
           "81245"
         ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Shoreline North/185th Station",
+        "stationId": "shoreline-north-185th"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "sound-transit-rail": {
+        "dx": -47.8,
+        "dy": 0
+      },
+      "community-transit": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
   },
   {
-    "id": "community-transit-king-county-metro-st-express-bellevuetransitcenter",
+    "id": "community-transit-king-county-metro-sound-transit-rail-st-express-bellevuetransitcenter",
     "endpoints": [
       {
         "agencyId": "community-transit",
@@ -289,6 +324,11 @@
         "feedStopIds": [
           "68003"
         ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Bellevue Downtown",
+        "stationId": "bellevue-downtown"
       },
       {
         "agencyId": "st-express",
@@ -312,14 +352,56 @@
     ],
     "badgeOffsets": {
       "st-express": {
-        "dx": -59.35,
-        "dy": -28
+        "dx": -67,
+        "dy": -48,
+        "layout": "vertical"
       },
       "king-county-metro": {
-        "dx": 0,
+        "dx": -28,
         "dy": 28
+      },
+      "sound-transit-rail": {
+        "dx": -77,
+        "dy": -36,
+        "layout": "vertical"
       }
     }
+  },
+  {
+    "id": "community-transit-king-county-metro-sound-transit-rail-st-express-mountlaketerrace",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "236th St SW & 58th Ave W",
+        "feedStopIds": [
+          "1694",
+          "2097",
+          "2644",
+          "322",
+          "325"
+        ]
+      },
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "236th St SW & 58th Ave W",
+        "feedStopIds": [
+          "91710"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Mountlake Terrace",
+        "stationId": "mountlake-terrace"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Mountlake Terrace Fwy Station Bay 6",
+        "feedStopIds": [
+          "ct:2765",
+          "ct:2766"
+        ]
+      }
+    ]
   },
   {
     "id": "community-transit-king-county-metro-st-express-bothellparkride",
@@ -491,6 +573,63 @@
     ]
   },
   {
+    "id": "community-transit-sound-transit-rail-st-express-lynnwoodcitycenter",
+    "endpoints": [
+      {
+        "agencyId": "community-transit",
+        "stationName": "Lynnwood City Center Station",
+        "stationId": "lynnwood",
+        "feedStopIds": [
+          "1637",
+          "2035",
+          "2107",
+          "2108",
+          "2109",
+          "2110",
+          "2115",
+          "2116",
+          "2117",
+          "2119",
+          "2120",
+          "2167",
+          "2168",
+          "2171",
+          "2543",
+          "257",
+          "3227",
+          "3244",
+          "3311"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Lynnwood City Center Station",
+        "stationId": "lynnwood-city-center"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Lynnwood City Center Station",
+        "stationId": "lynnwood-city-center"
+      }
+    ],
+    "badgeOffsets": {
+      "community-transit": {
+        "dx": -83,
+        "dy": -56,
+        "layout": "vertical"
+      },
+      "st-express": {
+        "dx": -67,
+        "dy": -48,
+        "layout": "vertical"
+      },
+      "sound-transit-rail": {
+        "dx": 0,
+        "dy": -36
+      }
+    }
+  },
+  {
     "id": "community-transit-st-express-alderwoodmall-2811bf66ddc3",
     "endpoints": [
       {
@@ -624,52 +763,6 @@
       "st-express": {
         "dx": 45.8,
         "dy": -28
-      }
-    }
-  },
-  {
-    "id": "community-transit-st-express-lynnwoodcitycenter",
-    "endpoints": [
-      {
-        "agencyId": "community-transit",
-        "stationName": "Lynnwood City Center Station",
-        "stationId": "lynnwood",
-        "feedStopIds": [
-          "1637",
-          "2035",
-          "2107",
-          "2108",
-          "2109",
-          "2110",
-          "2115",
-          "2116",
-          "2117",
-          "2119",
-          "2120",
-          "2167",
-          "2168",
-          "2171",
-          "2543",
-          "257",
-          "3227",
-          "3244",
-          "3311"
-        ]
-      },
-      {
-        "agencyId": "st-express",
-        "stationName": "Lynnwood City Center Station",
-        "stationId": "lynnwood-city-center"
-      }
-    ],
-    "badgeOffsets": {
-      "community-transit": {
-        "dx": -82.6,
-        "dy": -28
-      },
-      "st-express": {
-        "dx": -47.8,
-        "dy": 0
       }
     }
   },
@@ -924,15 +1017,25 @@
           "pierce:211",
           "pierce:212"
         ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Lakewood Station",
+        "stationId": "lakewood"
       }
     ],
     "badgeOffsets": {
       "st-express": {
-        "dx": 105.55,
-        "dy": 0
+        "dx": 106,
+        "dy": 0,
+        "layout": "vertical"
       },
       "intercity-transit": {
-        "dx": 28,
+        "dx": 0,
+        "dy": 28
+      },
+      "sound-transit-rail": {
+        "dx": 0,
         "dy": 28
       }
     }
@@ -1004,7 +1107,7 @@
     ]
   },
   {
-    "id": "king-county-metro-pierce-transit-st-express-auburn",
+    "id": "king-county-metro-pierce-transit-sound-transit-rail-st-express-auburn",
     "endpoints": [
       {
         "agencyId": "king-county-metro",
@@ -1024,6 +1127,11 @@
         ]
       },
       {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Auburn Station",
+        "stationId": "auburn"
+      },
+      {
         "agencyId": "st-express",
         "stationName": "Auburn Station",
         "stationId": "auburn-station",
@@ -1034,10 +1142,20 @@
           "pierce:776"
         ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "sound-transit-rail": {
+        "dx": -76.6,
+        "dy": 0
+      },
+      "st-express": {
+        "dx": 65.05,
+        "dy": -28
+      }
+    }
   },
   {
-    "id": "king-county-metro-pierce-transit-st-express-federalwaydowntown",
+    "id": "king-county-metro-pierce-transit-sound-transit-rail-st-express-federalwaydowntown",
     "endpoints": [
       {
         "agencyId": "king-county-metro",
@@ -1057,6 +1175,11 @@
         ]
       },
       {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Federal Way Downtown Station",
+        "stationId": "federal-way-downtown"
+      },
+      {
         "agencyId": "st-express",
         "stationName": "Federal Way Downtown Station",
         "stationId": "federal-way",
@@ -1071,10 +1194,15 @@
     ],
     "badgeOffsets": {
       "st-express": {
-        "dx": 59.35,
-        "dy": 28
+        "dx": 67,
+        "dy": 48,
+        "layout": "vertical"
       },
       "king-county-metro": {
+        "dx": 0,
+        "dy": 28
+      },
+      "sound-transit-rail": {
         "dx": 0,
         "dy": 28
       }
@@ -1149,7 +1277,25 @@
     ]
   },
   {
-    "id": "king-county-metro-seattle-streetcar-broadwaypikepine",
+    "id": "king-county-metro-seattle-streetcar-broadwayterrace",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Broadway & Terrace St",
+        "feedStopIds": [
+          "41904",
+          "41987"
+        ]
+      },
+      {
+        "agencyId": "seattle-streetcar",
+        "stationName": "Broadway & Terrace",
+        "stationId": "broadway-terrace"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-seattle-streetcar-sound-transit-rail-broadwaypikepine",
     "endpoints": [
       {
         "agencyId": "king-county-metro",
@@ -1168,26 +1314,56 @@
           "41970",
           "41980"
         ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Capitol Hill",
+        "stationId": "capitol-hill"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "sound-transit-rail": {
+        "dx": -63.75,
+        "dy": -28
+      },
+      "seattle-streetcar": {
+        "dx": -65.05,
+        "dy": 0
+      }
+    }
   },
   {
-    "id": "king-county-metro-seattle-streetcar-broadwayterrace",
+    "id": "king-county-metro-seattle-streetcar-sound-transit-rail-chinatown",
     "endpoints": [
       {
         "agencyId": "king-county-metro",
-        "stationName": "Broadway & Terrace St",
+        "stationName": "S Jackson St & 5th Ave S",
         "feedStopIds": [
-          "41904",
-          "41987"
+          "1471",
+          "1530"
         ]
       },
       {
         "agencyId": "seattle-streetcar",
-        "stationName": "Broadway & Terrace",
-        "stationId": "broadway-terrace"
+        "stationName": "5th & Jackson",
+        "stationId": "5th-jackson"
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Int'l Dist/Chinatown",
+        "stationId": "international-district-chinatown"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "sound-transit-rail": {
+        "dx": 63.75,
+        "dy": 28
+      },
+      "seattle-streetcar": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
   },
   {
     "id": "king-county-metro-seattle-streetcar-st-express-terrythomas",
@@ -1254,6 +1430,11 @@
           "pierce:2028",
           "pierce:475"
         ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Westlake",
+        "stationId": "westlake"
       }
     ],
     "badgeOffsets": {
@@ -1264,6 +1445,10 @@
       "st-express": {
         "dx": 0,
         "dy": -36
+      },
+      "sound-transit-rail": {
+        "dx": 122.42,
+        "dy": 28
       }
     }
   },
@@ -1424,6 +1609,881 @@
         ]
       }
     ]
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-anglelakes200th",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Angle Lake–S 200th",
+        "stationId": "angle-lake-200th",
+        "feedStopIds": [
+          "60850",
+          "61120"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Angle Lake",
+        "stationId": "angle-lake"
+      }
+    ],
+    "badgeOffsets": {
+      "king-county-metro": {
+        "dx": -65.05,
+        "dy": 0
+      },
+      "sound-transit-rail": {
+        "dx": 57.35,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-beaconhill",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Beacon Ave S & S Lander St",
+        "feedStopIds": [
+          "3470",
+          "3810"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Beacon Hill",
+        "stationId": "beacon-hill"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-columbiacity",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Martin L King Jr Way S & S Alaska St",
+        "feedStopIds": [
+          "55780",
+          "56031"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Columbia City",
+        "stationId": "columbia-city"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-eastmain",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "112th Ave SE & SE 4th St - Bay 1",
+        "feedStopIds": [
+          "82749",
+          "82790"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "East Main",
+        "stationId": "east-main"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-judkinspark",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "23rd Ave S & S Massachusetts St - Bay 3",
+        "feedStopIds": [
+          "35923",
+          "35940",
+          "36750"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Judkins Park",
+        "stationId": "judkins-park"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-mountbaker",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Rainier Ave S & S Forest St - Bay 4",
+        "feedStopIds": [
+          "8681"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Mount Baker",
+        "stationId": "mount-baker"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-othello",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Martin L King Jr Way S & S Myrtle St",
+        "feedStopIds": [
+          "55661",
+          "56151"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Othello",
+        "stationId": "othello"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-overlakevillage",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "152nd Ave NE & Da Vinci Ave NE - Bay 1",
+        "feedStopIds": [
+          "55566"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Overlake Village",
+        "stationId": "overlake-village"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-pinehurst",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "NE 130th St & 5th Ave NE",
+        "feedStopIds": [
+          "43031"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Pinehurst",
+        "stationId": "pinehurst"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-rainierbeach",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "S Henderson St & Martin L King Jr Way S",
+        "feedStopIds": [
+          "30170",
+          "31132"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Rainier Beach",
+        "stationId": "rainier-beach"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-roosevelt",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Roosevelt",
+        "feedStopIds": [
+          "16430",
+          "16440",
+          "23421",
+          "23561",
+          "36940"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Roosevelt",
+        "stationId": "roosevelt"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-springdistrict",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "120th Ave NE & NE Spring Blvd - Bay 1",
+        "feedStopIds": [
+          "74439",
+          "74443"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Spring District",
+        "stationId": "spring-district"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-st-express-belred",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "NE Bellevue Redmond Rd & 132nd Ave NE",
+        "feedStopIds": [
+          "68067"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "BelRed",
+        "stationId": "belred"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "NE Bellevue Redmond Rd & 132nd Ave NE",
+        "feedStopIds": [
+          "metro:68067",
+          "metro:84826"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-st-express-downtownredmond",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Downtown Redmond Station",
+        "stationId": "downtown-redmond-station",
+        "feedStopIds": [
+          "72476",
+          "72478"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Downtown Redmond Station",
+        "stationId": "downtown-redmond"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Downtown Redmond Station",
+        "feedStopIds": [
+          "metro:72476",
+          "metro:72478",
+          "metro:72487",
+          "metro:72488"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "king-county-metro": {
+        "dx": 0,
+        "dy": 28
+      },
+      "sound-transit-rail": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-st-express-kentdesmoines",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Kent Des Moines Station",
+        "stationId": "kent-des-moines-station",
+        "feedStopIds": [
+          "42961",
+          "50479"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Kent Des Moines Station",
+        "stationId": "kent-des-moines"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "I-5 & Kent - Des Moines Fwy Station",
+        "feedStopIds": [
+          "pierce:1621"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "sound-transit-rail": {
+        "dx": 57.35,
+        "dy": 0
+      },
+      "king-county-metro": {
+        "dx": -65.05,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-st-express-kentsounder",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Kent Sounder Station",
+        "feedStopIds": [
+          "57451",
+          "57452",
+          "57453",
+          "57455",
+          "57458",
+          "57459"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Kent Sounder Station",
+        "stationId": "kent"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Kent Sounder Station",
+        "feedStopIds": [
+          "metro:57453",
+          "metro:57459",
+          "metro:79247"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-st-express-marymoorvillage",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Marymoor Village",
+        "feedStopIds": [
+          "72492",
+          "72494"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Marymoor Village",
+        "stationId": "marymoor-village"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Marymoor Village",
+        "feedStopIds": [
+          "metro:72492",
+          "metro:72494"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-st-express-mercerisland",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "N Mercer Way & 80th Ave SE - Bay 2",
+        "feedStopIds": [
+          "64065",
+          "64140"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Mercer Island",
+        "stationId": "mercer-island"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "N Mercer Way & 80th Ave SE - Bay 2",
+        "feedStopIds": [
+          "metro:64065",
+          "metro:64140"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-st-express-northgate",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Northgate",
+        "feedStopIds": [
+          "35317",
+          "35318",
+          "35319"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Northgate",
+        "stationId": "northgate"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Northgate",
+        "feedStopIds": [
+          "ct:2191",
+          "ct:2192"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-st-express-pioneer-square",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "3rd Ave & James St",
+        "feedStopIds": [
+          "500",
+          "531"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Pioneer Square",
+        "stationId": "pioneer-square"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "3rd Ave & James St",
+        "feedStopIds": [
+          "metro:500",
+          "metro:531",
+          "pierce:2482"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-st-express-redmondtechnology",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Redmond Technology Station",
+        "stationId": "redmond-technology",
+        "feedStopIds": [
+          "68398",
+          "68498"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Redmond Technology Station",
+        "stationId": "redmond-technology"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Redmond Technology Station",
+        "feedStopIds": [
+          "metro:68398",
+          "metro:68498",
+          "metro:71335",
+          "metro:71336",
+          "metro:71345"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "king-county-metro": {
+        "dx": -65.05,
+        "dy": 0
+      },
+      "sound-transit-rail": {
+        "dx": -57.35,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-st-express-seatacairports176th",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "SeaTac Airport–S 176th",
+        "stationId": "seatac-176th",
+        "feedStopIds": [
+          "60900",
+          "61080"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "SeaTac/Airport",
+        "stationId": "seatac-airport"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "SeaTac Station",
+        "feedStopIds": [
+          "pierce:1084",
+          "pierce:2470",
+          "pierce:762"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "king-county-metro": {
+        "dx": -65.05,
+        "dy": 0
+      },
+      "sound-transit-rail": {
+        "dx": -57.35,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-st-express-shorelinesouth148th",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Shoreline South/148th Station",
+        "feedStopIds": [
+          "81299",
+          "81301"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Shoreline South/148th Station",
+        "stationId": "shoreline-south-148th"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Shoreline South/148th Station",
+        "stationId": "shoreline-south"
+      }
+    ],
+    "badgeOffsets": {
+      "sound-transit-rail": {
+        "dx": -78.6,
+        "dy": 0
+      },
+      "st-express": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-st-express-sodo",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "SODO Busway & S Lander St",
+        "feedStopIds": [
+          "99254",
+          "99263"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "SODO",
+        "stationId": "sodo"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Bus Wy & Lander St",
+        "feedStopIds": [
+          "pierce:2145",
+          "pierce:2146"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-st-express-sodobuswayroyalbrougham",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "4th Ave S & S Royal Brougham Way",
+        "feedStopIds": [
+          "30635"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "SODO Busway & S Royal Brougham Way",
+        "feedStopIds": [
+          "LS_C13_T2"
+        ]
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "SODO Busway & Royal Brougham",
+        "stationId": "sodo-busway"
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-st-express-southbellevue",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "South Bellevue Station Bus Plaza - Bay 1",
+        "feedStopIds": [
+          "84263",
+          "84264",
+          "84292"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "South Bellevue Station",
+        "stationId": "south-bellevue"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "South Bellevue Station",
+        "stationId": "south-bellevue",
+        "feedStopIds": [
+          "metro:84263",
+          "metro:84292"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "sound-transit-rail": {
+        "dx": -76.6,
+        "dy": 0
+      },
+      "st-express": {
+        "dx": -65.05,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-st-express-stadium",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "SODO Busway & S Royal Brougham Way",
+        "feedStopIds": [
+          "99267",
+          "99271"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Stadium",
+        "stationId": "stadium"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "SODO Busway & Royal Brougham",
+        "stationId": "sodo-busway"
+      }
+    ],
+    "badgeOffsets": {
+      "st-express": {
+        "dx": -67.05,
+        "dy": -28
+      },
+      "sound-transit-rail": {
+        "dx": -76.6,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-st-express-starlake",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "I-5 & S 272nd St - Bay 4",
+        "feedStopIds": [
+          "47970",
+          "47972"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Star Lake",
+        "stationId": "star-lake"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Star Lake Fwy Station",
+        "feedStopIds": [
+          "pierce:1619",
+          "pierce:1622"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-st-express-tukwilainternationalblvd",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Tukwila International Blvd Station",
+        "stationId": "tukwila-international-boulevard",
+        "feedStopIds": [
+          "60921",
+          "60922",
+          "60923"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Tukwila Int'l Blvd",
+        "stationId": "tukwila-international-blvd"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Tukwila International Blvd Station",
+        "feedStopIds": [
+          "pierce:2487",
+          "pierce:2488"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "king-county-metro": {
+        "dx": 0,
+        "dy": -36
+      },
+      "sound-transit-rail": {
+        "dx": -57.35,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-st-express-udistrict",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "15th Ave NE & NE 43rd St",
+        "feedStopIds": [
+          "10912"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "U District",
+        "stationId": "u-district"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "15th Ave NE & NE 43rd St",
+        "feedStopIds": [
+          "metro:10912",
+          "metro:11352"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-st-express-univofwashington",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Montlake Blvd NE & NE Pacific Pl - Bay 4",
+        "feedStopIds": [
+          "25240",
+          "25755",
+          "25765"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Univ of Washington",
+        "stationId": "university-of-washington"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Montlake Blvd NE & NE Pacific Pl - Bay 4",
+        "feedStopIds": [
+          "metro:25755",
+          "metro:29247"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-st-express-wilburton",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "Wilburton",
+        "stationId": "wilburton",
+        "feedStopIds": [
+          "68083",
+          "68085"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Wilburton",
+        "stationId": "wilburton"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "NE 10th St & 116th Ave NE",
+        "feedStopIds": [
+          "metro:67595",
+          "metro:69028"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "king-county-metro": {
+        "dx": 0,
+        "dy": -28
+      },
+      "sound-transit-rail": {
+        "dx": -57.35,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "king-county-metro-sound-transit-rail-symphony",
+    "endpoints": [
+      {
+        "agencyId": "king-county-metro",
+        "stationName": "3rd & Pike",
+        "stationId": "third-pike"
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Symphony",
+        "stationId": "symphony"
+      }
+    ],
+    "badgeOffsets": {
+      "king-county-metro": {
+        "dx": 71.05,
+        "dy": 0
+      },
+      "sound-transit-rail": {
+        "dx": -59.35,
+        "dy": 0
+      }
+    }
   },
   {
     "id": "king-county-metro-st-express-156thne24th",
@@ -1693,30 +2753,6 @@
     ]
   },
   {
-    "id": "king-county-metro-st-express-downtownredmond",
-    "endpoints": [
-      {
-        "agencyId": "king-county-metro",
-        "stationName": "Downtown Redmond Station",
-        "stationId": "downtown-redmond-station",
-        "feedStopIds": [
-          "72476",
-          "72478"
-        ]
-      },
-      {
-        "agencyId": "st-express",
-        "stationName": "Downtown Redmond Station",
-        "feedStopIds": [
-          "metro:72476",
-          "metro:72478",
-          "metro:72487",
-          "metro:72488"
-        ]
-      }
-    ]
-  },
-  {
     "id": "king-county-metro-st-express-issaquahhighlandsparkride",
     "endpoints": [
       {
@@ -1796,23 +2832,6 @@
     ]
   },
   {
-    "id": "king-county-metro-st-express-kentdesmoines",
-    "endpoints": [
-      {
-        "agencyId": "king-county-metro",
-        "stationName": "Kent Des Moines Station",
-        "stationId": "kent-des-moines-station"
-      },
-      {
-        "agencyId": "st-express",
-        "stationName": "I-5 & Kent - Des Moines Fwy Station",
-        "feedStopIds": [
-          "pierce:1621"
-        ]
-      }
-    ]
-  },
-  {
     "id": "king-county-metro-st-express-rainiers7th-1a95dc283c6d",
     "endpoints": [
       {
@@ -1844,31 +2863,6 @@
         "feedStopIds": [
           "metro:59911",
           "pierce:1264"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "king-county-metro-st-express-redmondtechnology",
-    "endpoints": [
-      {
-        "agencyId": "king-county-metro",
-        "stationName": "Redmond Technology Station",
-        "stationId": "redmond-technology",
-        "feedStopIds": [
-          "68398",
-          "68498"
-        ]
-      },
-      {
-        "agencyId": "st-express",
-        "stationName": "Redmond Technology Station",
-        "feedStopIds": [
-          "metro:68398",
-          "metro:68498",
-          "metro:71335",
-          "metro:71336",
-          "metro:71345"
         ]
       }
     ]
@@ -1935,76 +2929,6 @@
     ]
   },
   {
-    "id": "king-county-metro-st-express-seatacairports176th-47805b8e0fef",
-    "endpoints": [
-      {
-        "agencyId": "king-county-metro",
-        "stationName": "SeaTac Airport–S 176th",
-        "stationId": "seatac-176th"
-      },
-      {
-        "agencyId": "st-express",
-        "stationName": "SeaTac Station",
-        "feedStopIds": [
-          "pierce:762"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "king-county-metro-st-express-seatacairports176th-4e3233ea7e09",
-    "endpoints": [
-      {
-        "agencyId": "king-county-metro",
-        "stationName": "SeaTac Airport–S 176th",
-        "stationId": "seatac-176th"
-      },
-      {
-        "agencyId": "st-express",
-        "stationName": "SeaTac Station",
-        "feedStopIds": [
-          "pierce:1084",
-          "pierce:2470"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "king-county-metro-st-express-shorelinesouth148th",
-    "endpoints": [
-      {
-        "agencyId": "king-county-metro",
-        "stationName": "Shoreline South/148th Station",
-        "feedStopIds": [
-          "81299",
-          "81301"
-        ]
-      },
-      {
-        "agencyId": "st-express",
-        "stationName": "Shoreline South/148th Station",
-        "stationId": "shoreline-south"
-      }
-    ]
-  },
-  {
-    "id": "king-county-metro-st-express-sodobuswayroyalbrougham-81783679ed23",
-    "endpoints": [
-      {
-        "agencyId": "king-county-metro",
-        "stationName": "4th Ave S & S Royal Brougham Way",
-        "feedStopIds": [
-          "30635"
-        ]
-      },
-      {
-        "agencyId": "st-express",
-        "stationName": "SODO Busway & Royal Brougham",
-        "stationId": "sodo-busway"
-      }
-    ]
-  },
-  {
     "id": "king-county-metro-st-express-sodobuswayroyalbrougham-a911d2b32bd6",
     "endpoints": [
       {
@@ -2035,58 +2959,6 @@
         "agencyId": "st-express",
         "stationName": "SODO Busway & Royal Brougham",
         "stationId": "sodo-busway"
-      }
-    ]
-  },
-  {
-    "id": "king-county-metro-st-express-sodobuswayroyalbrougham-e58fd16add9b",
-    "endpoints": [
-      {
-        "agencyId": "king-county-metro",
-        "stationName": "SODO Busway & S Royal Brougham Way",
-        "feedStopIds": [
-          "99267"
-        ]
-      },
-      {
-        "agencyId": "st-express",
-        "stationName": "SODO Busway & Royal Brougham",
-        "stationId": "sodo-busway"
-      }
-    ]
-  },
-  {
-    "id": "king-county-metro-st-express-southbellevue-c0d17cc89e9d",
-    "endpoints": [
-      {
-        "agencyId": "king-county-metro",
-        "stationName": "South Bellevue Station Bus Plaza - Bay 1",
-        "feedStopIds": [
-          "84263",
-          "84264"
-        ]
-      },
-      {
-        "agencyId": "st-express",
-        "stationName": "South Bellevue Station",
-        "stationId": "south-bellevue"
-      }
-    ]
-  },
-  {
-    "id": "king-county-metro-st-express-southbellevue-f7f4d7092cbe",
-    "endpoints": [
-      {
-        "agencyId": "king-county-metro",
-        "stationName": "South Bellevue Station Bus Plaza - Bay 3",
-        "feedStopIds": [
-          "84292"
-        ]
-      },
-      {
-        "agencyId": "st-express",
-        "stationName": "South Bellevue Station",
-        "stationId": "south-bellevue"
       }
     ]
   },
@@ -2187,29 +3059,6 @@
     ]
   },
   {
-    "id": "king-county-metro-st-express-tukwilainternationalblvd",
-    "endpoints": [
-      {
-        "agencyId": "king-county-metro",
-        "stationName": "Tukwila International Blvd Station",
-        "stationId": "tukwila-international-boulevard",
-        "feedStopIds": [
-          "60921",
-          "60922",
-          "60923"
-        ]
-      },
-      {
-        "agencyId": "st-express",
-        "stationName": "Tukwila International Blvd Station",
-        "feedStopIds": [
-          "pierce:2487",
-          "pierce:2488"
-        ]
-      }
-    ]
-  },
-  {
     "id": "king-county-metro-st-express-westwoodvillage",
     "endpoints": [
       {
@@ -2228,24 +3077,6 @@
         "feedStopIds": [
           "pierce:1497",
           "pierce:1597"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "king-county-metro-st-express-wilburton",
-    "endpoints": [
-      {
-        "agencyId": "king-county-metro",
-        "stationName": "Wilburton",
-        "stationId": "wilburton"
-      },
-      {
-        "agencyId": "st-express",
-        "stationName": "NE 10th St & 116th Ave NE",
-        "feedStopIds": [
-          "metro:67595",
-          "metro:69028"
         ]
       }
     ]
@@ -2418,7 +3249,225 @@
     ]
   },
   {
-    "id": "pierce-transit-st-express-commercest",
+    "id": "pierce-transit-sound-transit-rail-6thave",
+    "endpoints": [
+      {
+        "agencyId": "pierce-transit",
+        "stationName": "6th Ave & MLK Wy",
+        "feedStopIds": [
+          "1488",
+          "1490",
+          "1583",
+          "1598",
+          "1623",
+          "1626"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "6th Ave",
+        "stationId": "6th-ave"
+      }
+    ]
+  },
+  {
+    "id": "pierce-transit-sound-transit-rail-convention-center",
+    "endpoints": [
+      {
+        "agencyId": "pierce-transit",
+        "stationName": "Pacific & S 14th",
+        "stationId": "pacific-14th"
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Convention Center",
+        "stationId": "convention-center"
+      }
+    ],
+    "badgeOffsets": {
+      "pierce-transit": {
+        "dx": 71.05,
+        "dy": -28
+      },
+      "sound-transit-rail": {
+        "dx": 92,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "pierce-transit-sound-transit-rail-hilltopdistrict",
+    "endpoints": [
+      {
+        "agencyId": "pierce-transit",
+        "stationName": "11th St S & MLK Jr Wy",
+        "feedStopIds": [
+          "856",
+          "857",
+          "859",
+          "879",
+          "882",
+          "884"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Hilltop District",
+        "stationId": "hilltop-district"
+      }
+    ]
+  },
+  {
+    "id": "pierce-transit-sound-transit-rail-s19thj",
+    "endpoints": [
+      {
+        "agencyId": "pierce-transit",
+        "stationName": "S 19th & J",
+        "stationId": "s-19th-j",
+        "feedStopIds": [
+          "112",
+          "1367",
+          "1368",
+          "933",
+          "934",
+          "935",
+          "936"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "St Joseph",
+        "stationId": "st-joseph"
+      }
+    ],
+    "badgeOffsets": {
+      "pierce-transit": {
+        "dx": 0,
+        "dy": -28
+      },
+      "sound-transit-rail": {
+        "dx": 92,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "pierce-transit-sound-transit-rail-s4th",
+    "endpoints": [
+      {
+        "agencyId": "pierce-transit",
+        "stationName": "St Helens Ave & S 4th St",
+        "feedStopIds": [
+          "1174",
+          "1177"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "S 4th",
+        "stationId": "s-4th"
+      }
+    ]
+  },
+  {
+    "id": "pierce-transit-sound-transit-rail-southtacoma",
+    "endpoints": [
+      {
+        "agencyId": "pierce-transit",
+        "stationName": "S Tacoma Way & S 58th St",
+        "feedStopIds": [
+          "1099",
+          "1100",
+          "1102",
+          "1103",
+          "1104"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "South Tacoma Station",
+        "stationId": "south-tacoma"
+      }
+    ]
+  },
+  {
+    "id": "pierce-transit-sound-transit-rail-st-express-puyallup",
+    "endpoints": [
+      {
+        "agencyId": "pierce-transit",
+        "stationName": "Puyallup Station",
+        "stationId": "puyallup",
+        "feedStopIds": [
+          "1462",
+          "1472",
+          "1563",
+          "1643",
+          "1654",
+          "1715"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Puyallup Station",
+        "stationId": "puyallup"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Puyallup Station",
+        "stationId": "puyallup-station"
+      }
+    ],
+    "badgeOffsets": {
+      "pierce-transit": {
+        "dx": -77,
+        "dy": 0,
+        "layout": "vertical"
+      },
+      "sound-transit-rail": {
+        "dx": -28,
+        "dy": -28
+      },
+      "st-express": {
+        "dx": -92,
+        "dy": -28,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "pierce-transit-sound-transit-rail-st-express-s25th",
+    "endpoints": [
+      {
+        "agencyId": "pierce-transit",
+        "stationName": "Pacific Ave & S 24th St",
+        "feedStopIds": [
+          "1452",
+          "1465",
+          "509",
+          "510",
+          "549",
+          "811",
+          "812",
+          "816"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "S 25th",
+        "stationId": "s-25th"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Pacific Ave & S 24th St",
+        "feedStopIds": [
+          "pierce:509",
+          "pierce:816"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pierce-transit-sound-transit-rail-st-express-theater-district",
     "endpoints": [
       {
         "agencyId": "pierce-transit",
@@ -2448,6 +3497,11 @@
         ]
       },
       {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Theater District",
+        "stationId": "theater-district"
+      },
+      {
         "agencyId": "st-express",
         "stationName": "Commerce St Station",
         "stationId": "commerce-st",
@@ -2462,11 +3516,99 @@
         "dx": 0,
         "dy": -44
       },
+      "sound-transit-rail": {
+        "dx": -92,
+        "dy": 28,
+        "layout": "vertical"
+      },
       "st-express": {
-        "dx": 0,
+        "dx": -28,
         "dy": -28
       }
     }
+  },
+  {
+    "id": "pierce-transit-sound-transit-rail-st-express-union",
+    "endpoints": [
+      {
+        "agencyId": "pierce-transit",
+        "stationName": "Pacific Ave & S 19th St",
+        "feedStopIds": [
+          "1689",
+          "1802",
+          "203",
+          "204",
+          "208",
+          "209",
+          "220",
+          "221",
+          "222",
+          "223",
+          "545",
+          "546",
+          "547",
+          "548"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Union Station",
+        "stationId": "union-station"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Pacific Ave & S 19th St",
+        "feedStopIds": [
+          "pierce:545",
+          "pierce:546"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pierce-transit-sound-transit-rail-stadiumdistrict",
+    "endpoints": [
+      {
+        "agencyId": "pierce-transit",
+        "stationName": "N 1st St & Tacoma Ave",
+        "feedStopIds": [
+          "1172",
+          "1176",
+          "360",
+          "361",
+          "427"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Stadium District",
+        "stationId": "stadium-district"
+      }
+    ]
+  },
+  {
+    "id": "pierce-transit-sound-transit-rail-tacomageneral",
+    "endpoints": [
+      {
+        "agencyId": "pierce-transit",
+        "stationName": "Division Ave & N K St",
+        "feedStopIds": [
+          "2210",
+          "2211",
+          "2212",
+          "2213",
+          "426",
+          "429",
+          "435",
+          "437"
+        ]
+      },
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Tacoma General",
+        "stationId": "tacoma-general"
+      }
+    ]
   },
   {
     "id": "pierce-transit-st-express-kimballdrpr",
@@ -2537,39 +3679,6 @@
     ]
   },
   {
-    "id": "pierce-transit-st-express-puyallup",
-    "endpoints": [
-      {
-        "agencyId": "pierce-transit",
-        "stationName": "Puyallup Station",
-        "stationId": "puyallup",
-        "feedStopIds": [
-          "1234",
-          "1462",
-          "1472",
-          "1643",
-          "1654",
-          "1715"
-        ]
-      },
-      {
-        "agencyId": "st-express",
-        "stationName": "Puyallup Station",
-        "stationId": "puyallup-station"
-      }
-    ],
-    "badgeOffsets": {
-      "pierce-transit": {
-        "dx": -76.6,
-        "dy": 0
-      },
-      "st-express": {
-        "dx": -92,
-        "dy": 0
-      }
-    }
-  },
-  {
     "id": "pierce-transit-st-express-tacomacommunitycollegetc-30215afff4a0",
     "endpoints": [
       {
@@ -2599,6 +3708,99 @@
         "stationName": "TCC TC - Zone M",
         "feedStopIds": [
           "pierce:1850"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sound-transit-rail-st-express-chinatown",
+    "endpoints": [
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Int'l Dist/Chinatown",
+        "stationId": "international-district-chinatown"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "4th Ave S & S Jackson St",
+        "stationId": "jackson-4th"
+      }
+    ],
+    "badgeOffsets": {
+      "sound-transit-rail": {
+        "dx": -78.6,
+        "dy": 0
+      },
+      "st-express": {
+        "dx": -67.05,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "sound-transit-rail-st-express-convention-center",
+    "endpoints": [
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Convention Center",
+        "stationId": "convention-center"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Pacific Ave & S 14th St",
+        "feedStopIds": [
+          "pierce:1616",
+          "pierce:1617"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sound-transit-rail-st-express-sumner",
+    "endpoints": [
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Sumner Station",
+        "stationId": "sumner"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "Sumner Station",
+        "stationId": "sumner-station",
+        "feedStopIds": [
+          "pierce:1655",
+          "pierce:1869",
+          "pierce:1870"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "sound-transit-rail": {
+        "dx": -76.6,
+        "dy": 0
+      },
+      "st-express": {
+        "dx": 28,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "sound-transit-rail-st-express-symphony",
+    "endpoints": [
+      {
+        "agencyId": "sound-transit-rail",
+        "stationName": "Symphony",
+        "stationId": "symphony"
+      },
+      {
+        "agencyId": "st-express",
+        "stationName": "3rd Ave & Union St",
+        "feedStopIds": [
+          "metro:450",
+          "metro:570",
+          "pierce:2475",
+          "pierce:2480"
         ]
       }
     ]

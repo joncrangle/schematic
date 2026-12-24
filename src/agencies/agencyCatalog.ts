@@ -671,6 +671,8 @@ import riptaManifestRaw from "./us/ri/ripta/manifest.json";
 import riptaSchematicRaw from "./us/ri/ripta/schematic.json";
 import yakimaTransitManifestRaw from "./us/wa/yakima-transit/manifest.json";
 import yakimaTransitSchematicRaw from "./us/wa/yakima-transit/schematic.json";
+import soundTransitRailManifestRaw from "./us/wa/sound-transit-rail/manifest.json";
+import soundTransitRailSchematicRaw from "./us/wa/sound-transit-rail/schematic.json";
 import stExpressManifestRaw from "./us/wa/st-express/manifest.json";
 import stExpressSchematicRaw from "./us/wa/st-express/schematic.json";
 import communityTransitManifestRaw from "./us/wa/community-transit/manifest.json";
@@ -1459,6 +1461,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(lasCrucesRoadrunnerManifestRaw, lasCrucesRoadrunnerSchematicRaw),
   lazyDefinition(parkCityTransitManifestRaw, parkCityTransitSchematicRaw),
   lazyDefinition(pierceCountyFerryManifestRaw, pierceCountyFerrySchematicRaw),
+  lazyDefinition(soundTransitRailManifestRaw, soundTransitRailSchematicRaw),
   lazyDefinition(stExpressManifestRaw, stExpressSchematicRaw),
   lazyDefinition(communityTransitManifestRaw, communityTransitSchematicRaw),
   lazyDefinition(spokaneTransitManifestRaw, spokaneTransitSchematicRaw),
