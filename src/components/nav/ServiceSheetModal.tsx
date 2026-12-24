@@ -1,7 +1,7 @@
 import { For, Match, onSettled, Show, Switch } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { cn } from "~/lib/utils";
-import { AlertsPanel, type ServiceAlert } from "../AlertsPanel";
+import { AlertsPanel, type AlertFilters, type ServiceAlert } from "../AlertsPanel";
 import { UpcomingPanel, type UpcomingClosure } from "../UpcomingPanel";
 import { OpenDataAttribution } from "../legal/OpenDataAttribution";
 import { useEscapeKey } from "~/lib/keyboard";
@@ -24,6 +24,7 @@ export interface ServiceSheetModalProps {
   setPanelRef?: (element: HTMLDivElement) => void;
   tabs: SheetTabItem[];
   alerts?: ServiceAlert[];
+  alertFilters: AlertFilters;
   upcomingClosures?: UpcomingClosure[];
   freshness?: FreshnessState;
   agencyName?: string;
@@ -53,6 +54,7 @@ export function ServiceSheetModal(props: ServiceSheetModalProps): JSX.Element {
         setPanelRef={props.setPanelRef}
         tabs={props.tabs}
         alerts={props.alerts}
+        alertFilters={props.alertFilters}
         upcomingClosures={props.upcomingClosures}
         freshness={props.freshness}
         agencyName={props.agencyName}
@@ -162,6 +164,7 @@ function ServiceSheetDialog(props: ServiceSheetModalProps): JSX.Element {
             <AlertsPanel
               agencyId={props.agencyId}
               alerts={props.alerts}
+              filters={props.alertFilters}
               freshness={props.freshness}
               agencyName={props.agencyName}
             />
