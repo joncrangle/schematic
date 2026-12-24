@@ -717,15 +717,21 @@ export const AlertSourceSchema = Schema.Union([
      * Each text and scope is its own incident, because such lists carry untitled notices.
      */
     entityList: Schema.optional(Schema.Literal(true)),
+    /** The routes this feed selects per notice. A notice selecting any pushes, to those alone. */
+    publisherRouteIds: Schema.optional(NonEmptyStringArraySchema),
     ...advisoryBoardField,
     ...authoritativeField,
   }).check(
     Schema.makeFilter((source) =>
-      source.entityList && (source.format !== "json" || !source.jsonKeys)
-        ? { path: ["entityList"], issue: "requires json format with pascal-case keys" }
-        : source.authoritative && source.emptyIsStale
-          ? { path: ["authoritative"], issue: "excludes emptyIsStale" }
-          : authoritativeIssue(source),
+      source.publisherRouteIds && source.coverage !== "partial"
+        ? { path: ["publisherRouteIds"], issue: "requires partial coverage" }
+        : source.publisherRouteIds && source.advisoryBoard
+          ? { path: ["publisherRouteIds"], issue: "excludes advisoryBoard" }
+          : source.entityList && (source.format !== "json" || !source.jsonKeys)
+            ? { path: ["entityList"], issue: "requires json format with pascal-case keys" }
+            : source.authoritative && source.emptyIsStale
+              ? { path: ["authoritative"], issue: "excludes emptyIsStale" }
+              : authoritativeIssue(source),
     ),
   ),
   Schema.Struct({
@@ -1937,12 +1943,23 @@ export const StaticGtfsFeedSchema = Schema.Struct({
       timeZone: TimeZoneSchema,
     }),
   ),
-  /** Credentials for the station board requests; no other static source reads them. */
+  /** Credentials for the station board requests, or a header key for a published archive. */
   auth: Schema.optional(FeedAuthSchema),
 }).check(
   Schema.makeFilter((feed) =>
-    feed.auth && !feed.stationTimetables
-      ? { path: ["auth"], issue: "requires stationTimetables" }
+    feed.auth &&
+    !feed.stationTimetables &&
+    // A key in a URL or curl's arguments could reach a log or process list.
+    (feed.auth.type !== "header" ||
+      !feed.auth.secretName ||
+      feed.requestProfile ||
+      feed.zenbus ||
+      feed.passio ||
+      feed.samsaraStations)
+      ? {
+          path: ["auth"],
+          issue: "requires stationTimetables, or a header secret on a plain archive download",
+        }
       : undefined,
   ),
 );
@@ -2274,6 +2291,8 @@ export const AlertInterpretationConfigSchema = Schema.Struct({
    */
   standingNotices: Schema.optional(NonEmptyStringArraySchema),
   routeIdNormalization: Schema.optional(RouteIdNormalizationSchema),
+  /** Notices naming several stretches in prose keep every route they select. Opt-in. */
+  inferSpans: Schema.optional(Schema.Literal(false)),
   /** Ignore a leading `Line N:` segment when comparing duplicate alert titles. */
   stripLinePrefixFromTitle: Schema.optional(Schema.Boolean),
   equipmentKeywords: Schema.optional(

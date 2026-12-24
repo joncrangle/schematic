@@ -1,0 +1,238 @@
+{
+  "id": "wmata-rail",
+  "name": "WMATA Metrorail",
+  "shortName": "Metrorail",
+  "serviceArea": "Washington, DC area",
+  "brandColor": "#C80F2D",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "dc",
+    "coverage": ["US-DC", "US-MD", "US-VA"]
+  },
+  "bounds": [
+    {
+      "minLat": 38.8955,
+      "maxLat": 38.9125,
+      "minLon": -77.055,
+      "maxLon": -77.0125
+    },
+    {
+      "minLat": 38.82,
+      "maxLat": 38.95,
+      "minLon": -77.083,
+      "maxLon": -76.905
+    },
+    {
+      "minLat": 38.95,
+      "maxLat": 38.972,
+      "minLon": -77.083,
+      "maxLon": -76.945
+    },
+    {
+      "minLat": 38.87,
+      "maxLat": 38.945,
+      "minLon": -76.925,
+      "maxLon": -76.82
+    },
+    {
+      "minLat": 38.93,
+      "maxLat": 39.135,
+      "minLon": -77.27,
+      "maxLon": -76.85
+    },
+    {
+      "minLat": 38.75,
+      "maxLat": 39.02,
+      "minLon": -77.51,
+      "maxLon": -77.04
+    }
+  ],
+  "focus": {
+    "lat": 38.898321,
+    "lon": -77.028088
+  },
+  "cityPresets": [
+    {
+      "name": "Metro Center",
+      "lat": 38.898321,
+      "lon": -77.028088
+    },
+    {
+      "name": "L'Enfant Plaza",
+      "lat": 38.884893,
+      "lon": -77.021913
+    },
+    {
+      "name": "Fort Totten",
+      "lat": 38.951786,
+      "lon": -77.002296
+    },
+    {
+      "name": "Anacostia",
+      "lat": 38.863287,
+      "lon": -76.995559
+    },
+    {
+      "name": "Downtown Largo",
+      "lat": 38.900511,
+      "lon": -76.844654
+    },
+    {
+      "name": "Ashburn",
+      "lat": 39.005196,
+      "lon": -77.491434
+    }
+  ],
+  "popularSurfaceRoutes": ["RED", "ORANGE", "SILVER", "BLUE", "YELLOW", "GREEN"],
+  "modes": ["subway"],
+  "stationService": {
+    "routeType": "subway"
+  },
+  "attribution": {
+    "name": "Washington Metropolitan Area Transit Authority (WMATA)",
+    "url": "https://developer.wmata.com/license",
+    "license": "Transit data from WMATA, used under the WMATA Transit Data Terms of Use. WMATA does not endorse or sponsor this app, and the data may be inaccurate, incomplete or late.",
+    "licenseIsStatement": true
+  },
+  "routeShortNames": {
+    "RED": "Red",
+    "ORANGE": "Orange",
+    "SILVER": "Silver",
+    "BLUE": "Blue",
+    "YELLOW": "Yellow",
+    "GREEN": "Green"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "useParentStationNames": true,
+    "feeds": [
+      {
+        "name": "WMATA rail GTFS",
+        "url": "https://api.wmata.com/gtfs/rail-gtfs-static.zip",
+        "cacheFileName": "wmata-rail.zip",
+        "auth": {
+          "type": "header",
+          "headerName": "api_key",
+          "secretName": "FEED_WMATA_API_KEY"
+        }
+      }
+    ],
+    "defaultColor": "#C80F2D",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://api.wmata.com/gtfs/rail-gtfsrt-vehiclepositions.pb",
+        "format": "protobuf",
+        "auth": {
+          "type": "header",
+          "headerName": "api_key",
+          "secretName": "FEED_WMATA_API_KEY"
+        },
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://api.wmata.com/gtfs/rail-gtfsrt-tripupdates.pb",
+        "format": "protobuf",
+        "auth": {
+          "type": "header",
+          "headerName": "api_key",
+          "secretName": "FEED_WMATA_API_KEY"
+        },
+        "completeTripUpdates": true,
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://api.wmata.com/gtfs/rail-gtfsrt-alerts.pb",
+      "format": "protobuf",
+      "auth": {
+        "type": "header",
+        "headerName": "api_key",
+        "secretName": "FEED_WMATA_API_KEY"
+      },
+      "coverage": "partial",
+      "publisherRouteIds": ["RED", "ORANGE", "SILVER", "BLUE", "YELLOW", "GREEN"],
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "language": "en",
+      "pollIntervalSeconds": 60
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["RED", "ORANGE", "SILVER", "BLUE", "YELLOW", "GREEN"],
+    "routeIdNormalization": {
+      "wholeWordRouteIds": true
+    },
+    "inferSpans": false,
+    "rules": [
+      {
+        "priority": 220,
+        "match": {
+          "textPatterns": [
+            "^(?=[\\s\\S]*\\b(?:elevators?|escalators?)\\b)(?![\\s\\S]*?(?:(?:^|[.;!?\\n])(?:(?!\\b(?:elevators?|escalators?)\\b)[^.;!?\\n])*?(?:\\b(?:no|suspended|suspension of) (?:(?:red|orange|silver|blue|yellow|green)(?: line)? |metrorail |rail |train )*(?:service|trains)\\b(?! (?:to|on|from|at|via) (?:the )?(?:[\\w-]+ ){0,3}(?:elevators?|escalators?|platforms?|mezzanine|street)\\b)|\\b(?:suspended|suspensions?|cancell?ed|halted|shut ?down|closed|not (?:be )?(?:running|operating)|(?:will not|won['’]t) (?:run|operate)|replac\\w+|delays?|delayed|single[- ]track\\w*|bypassing|not stopping)\\b)))(?![\\s\\S]*?(?:\\b(?:no|suspended|suspension of) (?:(?:red|orange|silver|blue|yellow|green)(?: line)? |metrorail |rail |train )*(?:service|trains)\\b(?! (?:to|on|from|at|via) (?:the )?(?:[\\w-]+ ){0,3}(?:elevators?|escalators?|platforms?|mezzanine|street)\\b)))(?![\\s\\S]*?(?:(?<!(?<!\\b(?:due to|because of|after|following) (?:[\\w'’-]+ ){0,5})\\b(?:elevators?|escalators?)(?: and (?:elevators?|escalators?))?(?: (?:access|to|from|for|at|serving|connecting|between|on|in|near|leading)\\b(?:(?!\\b(?:is|are|was|were|has|have|will)\\b)[^.,;]){0,80})? )\\b(?:service|trains?|lines?|metrorail)\\b[^.]{0,40}\\b(?:suspended|cancell?ed|halted|shut ?down)\\b))(?![\\s\\S]*?(?:(?<!(?<!\\b(?:due to|because of|after|following) (?:[\\w'’-]+ ){0,5})\\b(?:elevators?|escalators?)(?: and (?:elevators?|escalators?))?(?: (?:access|to|from|for|at|serving|connecting|between|on|in|near|leading)\\b(?:(?!\\b(?:is|are|was|were|has|have|will)\\b)[^.,;]){0,80})? )\\b(?:service|trains?|lines?|metrorail)\\b[^.]{0,40}\\b(?:will not|won['’]t|is not|are not) (?:be )?(?:run|running|operate|operating)\\b(?! (?:past|beyond)\\b)))(?![\\s\\S]*?(?:(?<!(?<!\\b(?:due to|because of|after|following) (?:[\\w'’-]+ ){0,5})\\b(?:elevators?|escalators?)(?: and (?:elevators?|escalators?))?(?: (?:access|to|from|for|at|serving|connecting|between|on|in|near|leading)\\b(?:(?!\\b(?:is|are|was|were|has|have|will)\\b)[^.,;]){0,80})? )\\b(?:metrorail|metro system|rail system|(?:red|orange|silver|blue|yellow|green) line)\\b(?: service| system)? (?:is|are|will be) (?:currently |temporarily )?closed\\b))(?![\\s\\S]*?(?:\\b(?:shuttle )?bus(?:es)? (?:(?:are|is|will be) replacing|(?:will )?replaces?)\\b[^.]{0,30}\\b(?:trains?|service)\\b))"
+          ]
+        },
+        "result": {
+          "kind": "accessibility",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 210,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:no|suspended|suspension of) (?:(?:red|orange|silver|blue|yellow|green)(?: line)? |metrorail |rail |train )*(?:service|trains)\\b(?! (?:to|on|from|at|via) (?:the )?(?:[\\w-]+ ){0,3}(?:elevators?|escalators?|platforms?|mezzanine|street)\\b)",
+            "(?<!(?<!\\b(?:due to|because of|after|following) (?:[\\w'’-]+ ){0,5})\\b(?:elevators?|escalators?)(?: and (?:elevators?|escalators?))?(?: (?:access|to|from|for|at|serving|connecting|between|on|in|near|leading)\\b(?:(?!\\b(?:is|are|was|were|has|have|will)\\b)[^.,;]){0,80})? )\\b(?:service|trains?|lines?|metrorail)\\b[^.]{0,40}\\b(?:suspended|cancell?ed|halted|shut ?down)\\b",
+            "(?<!(?<!\\b(?:due to|because of|after|following) (?:[\\w'’-]+ ){0,5})\\b(?:elevators?|escalators?)(?: and (?:elevators?|escalators?))?(?: (?:access|to|from|for|at|serving|connecting|between|on|in|near|leading)\\b(?:(?!\\b(?:is|are|was|were|has|have|will)\\b)[^.,;]){0,80})? )\\b(?:service|trains?|lines?|metrorail)\\b[^.]{0,40}\\b(?:will not|won['’]t|is not|are not) (?:be )?(?:run|running|operate|operating)\\b(?! (?:past|beyond)\\b)",
+            "(?<!(?<!\\b(?:due to|because of|after|following) (?:[\\w'’-]+ ){0,5})\\b(?:elevators?|escalators?)(?: and (?:elevators?|escalators?))?(?: (?:access|to|from|for|at|serving|connecting|between|on|in|near|leading)\\b(?:(?!\\b(?:is|are|was|were|has|have|will)\\b)[^.,;]){0,80})? )\\b(?:metrorail|metro system|rail system|(?:red|orange|silver|blue|yellow|green) line)\\b(?: service| system)? (?:is|are|will be) (?:currently |temporarily )?closed\\b",
+            "\\b(?:shuttle )?bus(?:es)? (?:(?:are|is|will be) replacing|(?:will )?replaces?)\\b[^.]{0,30}\\b(?:trains?|service)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 205,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\bstations?\\b[^.]{0,60}\\bclosed\\b",
+            "\\bclosed\\b[^.]{0,40}\\bstations?\\b",
+            "\\btrains? (?:are|is|will be) (?:bypassing|not stopping)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 150,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:delays?|delayed|single[- ]track(?:s|ing)?|shuttle bus(?:es)?|some \\w+ line trains|trains (?:every|operate every|will operate))\\b",
+            "\\b(?:will not|won['’]t|is not|are not) (?:be )?(?:run|running|operate|operating) (?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

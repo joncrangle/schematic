@@ -442,10 +442,13 @@ export function fetchAgencyAlerts(
 /** The manifest alone decides this, whatever the upstream document claims. */
 function markSourceCoverage(feed: DecodedFeed, source: AlertSource, now: number): DecodedFeed {
   const routeIds = publisherRouteIds(source);
+  const notices = advisoryBoardNotices(feed.alerts, source, now);
+  if (routeIds && source.type === "gtfs-rt")
+    return { ...feed, alerts: notices.map((alert) => asSelectedRoutes(alert, routeIds)) };
   const partialSourceOnly = source.coverage === "partial" && !routeIds ? true : undefined;
   return {
     ...feed,
-    alerts: advisoryBoardNotices(feed.alerts, source, now).map((alert) => ({
+    alerts: notices.map((alert) => ({
       ...(routeIds ? asPublisherNotice(alert, routeIds) : alert),
       partialSourceOnly,
       routesFixed: routeIds ? true : undefined,
@@ -454,7 +457,21 @@ function markSourceCoverage(feed: DecodedFeed, source: AlertSource, now: number)
 }
 
 const publisherRouteIds = (source: AlertSource) =>
-  source.type === "web" ? source.publisherRouteIds : undefined;
+  source.type === "web" || source.type === "gtfs-rt" ? source.publisherRouteIds : undefined;
+
+/** A notice keeps the listed routes it selects; one selecting no route keeps its whole reach. */
+function asSelectedRoutes(alert: GenericAlert, listed: readonly string[]): GenericAlert {
+  if (alert.agencyWide || !alert.routeIds?.length) return alert;
+  const routeIds = alert.routeIds.filter((routeId) => listed.includes(routeId));
+  // Only other routes are selected, and nothing shows this source covers them.
+  if (routeIds.length === 0) return { ...alert, partialSourceOnly: true };
+  return {
+    ...alert,
+    routeIds,
+    targets: alert.targets?.filter(({ routeId }) => !routeId || routeIds.includes(routeId)),
+    routesFixed: true,
+  };
+}
 
 /** The publisher runs these routes and no others, so nothing it says widens or narrows them. */
 function asPublisherNotice(alert: GenericAlert, routeIds: readonly string[]): GenericAlert {
