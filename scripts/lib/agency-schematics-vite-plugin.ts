@@ -5,6 +5,7 @@ import type { Plugin } from "vite";
 import { deriveAgencyLight } from "../../src/agencies/lightIndex.ts";
 import { stripJsonComments } from "./jsonc-vite-plugin.ts";
 import { trimBrowserManifest } from "../../src/agencies/browserManifest.ts";
+import { agencyHeader } from "../../src/agencies/packedJson.ts";
 
 const VIRTUAL_ID = "virtual:agency-schematics";
 const RESOLVED_VIRTUAL_ID = `\0${VIRTUAL_ID}`;
@@ -13,10 +14,12 @@ const RESOLVED_POINTS_ID = `\0${POINTS_ID}`;
 const OMITTED_ID = "\0agency-schematic-omitted";
 const BROWSER_MANIFEST_PREFIX = "\0agency-browser-manifest:";
 // Keeps Vite's JSON plugin, which matches ids ending in `.json`, off the module.
-const BROWSER_MANIFEST_SUFFIX = ".js";
+const MODULE_SUFFIX = ".js";
+const PACKED_PREFIX = "\0agency-packed-json:";
 const AGENCIES_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "../../src/agencies");
 const CATALOG_PATH = join(AGENCIES_DIR, "agencyCatalog.ts");
 const BROWSER_MANIFEST_MODULE = join(AGENCIES_DIR, "browserManifest.ts");
+const PACKED_JSON_MODULE = join(AGENCIES_DIR, "packedJson.ts");
 const BROWSER_REGISTRY_PATH = join(AGENCIES_DIR, "browserRegistry.ts");
 
 interface AgencyFiles {
@@ -64,7 +67,8 @@ function interchangeStations(dir = AGENCIES_DIR, found = new Set<string>()): Set
  * imports so the heavy geometry only loads on demand. The client environment
  * also trims each catalog manifest to the fields the browser registry reads
  * (`trimBrowserManifest`), so feed and alert configuration never ships to the
- * browser. Server and worker environments keep the full eager catalog.
+ * browser. Server and worker builds keep every file whole, as JSON text the
+ * catalog parses on first read (`PackedJson`).
  */
 export interface AgencySchematicsPluginOptions {
   /**
@@ -88,12 +92,18 @@ export function agencySchematicsPlugin({
     resolveId(source, importer) {
       if (source === VIRTUAL_ID) return RESOLVED_VIRTUAL_ID;
       if (source === POINTS_ID) return RESOLVED_POINTS_ID;
-      if (this.environment?.name !== "client" || !importer) return undefined;
+      if (!importer) return undefined;
       const importerPath = importer.split("?")[0];
+      if (this.environment?.name !== "client") {
+        const isAgencyFile = /\/(?:manifest|schematic)\.json$/.test(source);
+        return isBuild && isAgencyFile && importerPath === CATALOG_PATH
+          ? `${PACKED_PREFIX}${resolve(dirname(importerPath), source)}${MODULE_SUFFIX}`
+          : undefined;
+      }
       if (importerPath === CATALOG_PATH) {
         if (source.endsWith("/schematic.json")) return OMITTED_ID;
         if (trimClientManifests && source.endsWith("/manifest.json")) {
-          return `${BROWSER_MANIFEST_PREFIX}${resolve(dirname(importerPath), source)}${BROWSER_MANIFEST_SUFFIX}`;
+          return `${BROWSER_MANIFEST_PREFIX}${resolve(dirname(importerPath), source)}${MODULE_SUFFIX}`;
         }
       }
       // Trimmed manifests only satisfy the browser registry's projection.
@@ -111,7 +121,7 @@ export function agencySchematicsPlugin({
     load(id) {
       if (id === OMITTED_ID) return "export default undefined;";
       if (id.startsWith(BROWSER_MANIFEST_PREFIX)) {
-        const manifestPath = id.slice(BROWSER_MANIFEST_PREFIX.length, -BROWSER_MANIFEST_SUFFIX.length);
+        const manifestPath = id.slice(BROWSER_MANIFEST_PREFIX.length, -MODULE_SUFFIX.length);
         this.addWatchFile(manifestPath);
         const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
         // Only the development location drawer reads the presets.
@@ -120,6 +130,17 @@ export function agencySchematicsPlugin({
         return [
           `import { markBrowserManifest } from ${JSON.stringify(BROWSER_MANIFEST_MODULE)};`,
           `export default markBrowserManifest(${JSON.stringify(trimmed)});`,
+        ].join("\n");
+      }
+      if (id.startsWith(PACKED_PREFIX)) {
+        const path = id.slice(PACKED_PREFIX.length, -MODULE_SUFFIX.length);
+        this.addWatchFile(path);
+        const value = JSON.parse(readFileSync(path, "utf8"));
+        const args = [JSON.stringify(JSON.stringify(value))];
+        if (path.endsWith("manifest.json")) args.push(JSON.stringify(agencyHeader(value)));
+        return [
+          `import { PackedJson } from ${JSON.stringify(PACKED_JSON_MODULE)};`,
+          `export default new PackedJson(${args.join(", ")});`,
         ].join("\n");
       }
       if (id === RESOLVED_POINTS_ID) {

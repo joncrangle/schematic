@@ -29,4 +29,30 @@ describe("first registry read", () => {
     expect(freshProviders().map(({ manifest: { id } }) => id)).toEqual(["broken"]);
     expect(freshProviders()).toBe(freshProviders());
   });
+
+  it("serves one agency without reading any other", async () => {
+    vi.resetModules();
+    vi.doMock("~/agencies/agencyCatalog", () => ({
+      agencyCatalog: [
+        {
+          header: { id: "broken", status: "experimental" },
+          get manifest(): never {
+            throw new Error("read an agency nobody asked for");
+          },
+        },
+        {
+          header: { id: "asked", status: "active" },
+          manifest: makeTestManifest({ id: "asked", status: "active" }),
+          schematic: makeTestSchematic(),
+        },
+      ],
+    }));
+    const registry = await import("~/agencies/registry");
+
+    expect(registry.getAgencyById("asked")?.manifest.id).toBe("asked");
+    expect(registry.getActiveAgency().manifest.id).toBe("asked");
+    expect(registry.allAgencyIds()).toEqual(["broken", "asked"]);
+    expect(registry.isRegisteredAgency("missing")).toBe(false);
+    expect(() => registry.getAgencyById("broken")).toThrow("nobody asked for");
+  });
 });
