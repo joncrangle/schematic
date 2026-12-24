@@ -1,0 +1,225 @@
+{
+  "id": "oswego-county-public-transit",
+  "name": "Oswego County Public Transit",
+  "shortName": "OPT",
+  "serviceArea": "Oswego County, New York",
+  "brandColor": "#007AB8",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ny"
+  },
+  "bounds": [
+    {
+      "minLat": 43.3,
+      "maxLat": 43.485,
+      "minLon": -76.51,
+      "maxLon": -76.14
+    },
+    {
+      "minLat": 43.415,
+      "maxLat": 43.65,
+      "minLon": -76.195,
+      "maxLon": -75.88
+    },
+    {
+      "minLat": 43.245,
+      "maxLat": 43.34,
+      "minLon": -76.155,
+      "maxLon": -75.995
+    }
+  ],
+  "focus": {
+    "lat": 43.45788,
+    "lon": -76.23548
+  },
+  "cityPresets": [
+    {
+      "name": "Fulton",
+      "lat": 43.32242,
+      "lon": -76.41698
+    },
+    {
+      "name": "Oswego",
+      "lat": 43.45826,
+      "lon": -76.50557
+    },
+    {
+      "name": "Mexico",
+      "lat": 43.45788,
+      "lon": -76.23548
+    },
+    {
+      "name": "Pulaski",
+      "lat": 43.554,
+      "lon": -76.11307
+    },
+    {
+      "name": "Central Square",
+      "lat": 43.29082,
+      "lon": -76.12749
+    }
+  ],
+  "popularSurfaceRoutes": ["10", "11", "12", "13"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Oswego County Public Transit (Oswego County Opportunities); data via ETA SPOT",
+    "url": "https://www.oco.org/services/transportation/full-transportation-schedule/",
+    "license": "Published for riders without a key or terms gate. No explicit open-data licence or reuse refusal was found. Attributed on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "feeds": [
+      {
+        "name": "Oswego County Public Transit GTFS",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/oswego.etaspot.net/gtfs.zip",
+        "cacheFileName": "oswego-county-public-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#007AB8",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "etaspot",
+        "url": "https://oswego.etaspot.net/service.php",
+        "format": "json",
+        "pollIntervalSeconds": 30,
+        "timeZone": "America/New_York",
+        "routeMap": {
+          "4": "10",
+          "3": "11",
+          "1": "12",
+          "2": "13"
+        },
+        "stopIdAliases": "static-id"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "etaspot-announcements",
+      "url": "https://oswego.etaspot.net/service.php?service=get_service_announcements",
+      "language": "en",
+      "timestampMode": "agency-local-wall-clock",
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": ["10", "11", "12", "13"],
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": [
+            "\\btrip cancell?ed\\b|\\b\\d{1,2}:\\d{2} ?[ap]\\.?m\\.?\\b[^.]{0,80}\\bdepartures?\\b[^.]{0,80}\\bwill not (?:run|operate)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE", "NO_SERVICE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

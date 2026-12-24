@@ -1007,6 +1007,8 @@ import butlerTransitAuthorityManifestRaw from "./us/pa/butler-transit-authority/
 import butlerTransitAuthoritySchematicRaw from "./us/pa/butler-transit-authority/schematic.json";
 import oleanAreaTransitSystemManifestRaw from "./us/ny/olean-area-transit-system/manifest.json";
 import oleanAreaTransitSystemSchematicRaw from "./us/ny/olean-area-transit-system/schematic.json";
+import oswegoCountyPublicTransitManifestRaw from "./us/ny/oswego-county-public-transit/manifest.json";
+import oswegoCountyPublicTransitSchematicRaw from "./us/ny/oswego-county-public-transit/schematic.json";
 import detroitDdotManifestRaw from "./us/mi/detroit-ddot/manifest.json";
 import detroitDdotSchematicRaw from "./us/mi/detroit-ddot/schematic.json";
 import citibusManifestRaw from "./us/tx/citibus/manifest.json";
@@ -1568,4 +1570,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(omahaMetroManifestRaw, omahaMetroSchematicRaw),
   lazyDefinition(cuTransitManifestRaw, cuTransitSchematicRaw),
   lazyDefinition(centroManifestRaw, centroSchematicRaw),
+  lazyDefinition(oswegoCountyPublicTransitManifestRaw, oswegoCountyPublicTransitSchematicRaw),
 ];

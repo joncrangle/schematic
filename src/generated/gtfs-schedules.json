@@ -3762,6 +3762,47 @@
         ]
       }
     },
+    "oswego-county-public-transit": {
+      "sourceHash": "500f1cf330c594e852d62bcdf674933d437ead959db1074fb25d3d0ed059b541",
+      "serviceDates": {
+        "from": "20250701",
+        "to": "20271124"
+      },
+      "packs": [
+        {
+          "hash": "29d3af07c7ee2762a9f09c742801ca9aec6256be043630f15ee3db319d9049eb",
+          "bytes": 8006
+        }
+      ],
+      "routes": {
+        "OPT10": [
+          0
+        ],
+        "OPT11": [
+          0
+        ],
+        "OPT12": [
+          0
+        ],
+        "OPT13": [
+          0
+        ]
+      },
+      "routeAliases": {
+        "10": [
+          "OPT10"
+        ],
+        "11": [
+          "OPT11"
+        ],
+        "12": [
+          "OPT12"
+        ],
+        "13": [
+          "OPT13"
+        ]
+      }
+    },
     "pasadena-transit": {
       "sourceHash": "d2cd4f9fefec70d36fdd2228ddb2baaba06c0255a56570656d1a5ac8d617d57c",
       "serviceDates": {

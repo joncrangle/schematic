@@ -8876,6 +8876,23 @@
     ]
   },
   {
+    "id": "flixbus-us-oswego-county-public-transit-pulaski",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Pulaski",
+        "feedStopIds": [
+          "857dda6b-1c4c-423c-8dd2-a11447fff4f6"
+        ]
+      },
+      {
+        "agencyId": "oswego-county-public-transit",
+        "stationName": "Pulaski",
+        "stationId": "pulaski"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-palm-tran-port-st-lucie-park-and-ride",
     "endpoints": [
       {

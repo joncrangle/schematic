@@ -1690,6 +1690,154 @@
     ]
   },
   {
+    "id": "centro-oswego-county-public-transit-cayugacommunitycollege",
+    "endpoints": [
+      {
+        "agencyId": "centro",
+        "stationName": "Cayuga Community College-Fulton",
+        "feedStopIds": [
+          "9673"
+        ]
+      },
+      {
+        "agencyId": "oswego-county-public-transit",
+        "stationName": "Cayuga Community College",
+        "stationId": "cayuga-college"
+      }
+    ]
+  },
+  {
+    "id": "centro-oswego-county-public-transit-centralsquareurgentcare",
+    "endpoints": [
+      {
+        "agencyId": "centro",
+        "stationName": "State Hwy 49 mid-block stop",
+        "feedStopIds": [
+          "10311"
+        ]
+      },
+      {
+        "agencyId": "oswego-county-public-transit",
+        "stationName": "Central Square Urgent Care",
+        "stationId": "central-square-urgent-care"
+      }
+    ]
+  },
+  {
+    "id": "centro-oswego-county-public-transit-fultontowpathtowers",
+    "endpoints": [
+      {
+        "agencyId": "centro",
+        "stationName": "Towpath Towers - Fulton",
+        "feedStopIds": [
+          "15540",
+          "3426",
+          "3437",
+          "3449",
+          "9671"
+        ]
+      },
+      {
+        "agencyId": "oswego-county-public-transit",
+        "stationName": "Fulton Towpath Towers",
+        "stationId": "fulton"
+      }
+    ]
+  },
+  {
+    "id": "centro-oswego-county-public-transit-mexico",
+    "endpoints": [
+      {
+        "agencyId": "centro",
+        "stationName": "Department Social Services Mexico",
+        "feedStopIds": [
+          "15550",
+          "15840",
+          "15842",
+          "9766",
+          "9767",
+          "9769"
+        ]
+      },
+      {
+        "agencyId": "oswego-county-public-transit",
+        "stationName": "Mexico",
+        "stationId": "mexico"
+      }
+    ]
+  },
+  {
+    "id": "centro-oswego-county-public-transit-newhaven",
+    "endpoints": [
+      {
+        "agencyId": "centro",
+        "stationName": "Hwy 104 & Rte 104B",
+        "feedStopIds": [
+          "15853",
+          "15854",
+          "15855",
+          "9753",
+          "9755"
+        ]
+      },
+      {
+        "agencyId": "oswego-county-public-transit",
+        "stationName": "New Haven",
+        "stationId": "new-haven"
+      }
+    ]
+  },
+  {
+    "id": "centro-oswego-county-public-transit-oswego",
+    "endpoints": [
+      {
+        "agencyId": "centro",
+        "stationName": "E Bridge St & E 4th St",
+        "feedStopIds": [
+          "15517",
+          "15883",
+          "15885",
+          "15888",
+          "15919",
+          "15920",
+          "15921",
+          "18253",
+          "18541",
+          "3600",
+          "9695",
+          "9696",
+          "9697",
+          "9698",
+          "9726",
+          "9727"
+        ]
+      },
+      {
+        "agencyId": "oswego-county-public-transit",
+        "stationName": "Oswego",
+        "stationId": "oswego"
+      }
+    ]
+  },
+  {
+    "id": "centro-oswego-county-public-transit-waterworkslanding",
+    "endpoints": [
+      {
+        "agencyId": "centro",
+        "stationName": "Route 11 & County Highway 12",
+        "feedStopIds": [
+          "9646",
+          "9655"
+        ]
+      },
+      {
+        "agencyId": "oswego-county-public-transit",
+        "stationName": "Waterworks Landing",
+        "stationId": "waterworks-landing"
+      }
+    ]
+  },
+  {
     "id": "dutchess-county-transit-metro-north-beacontrain",
     "endpoints": [
       {
