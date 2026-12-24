@@ -7,7 +7,7 @@ import { fetchHubupArrivals } from "./hubup/hubupSource";
 import { createZenbusStationsSource } from "./zenbus/zenbusSource";
 import { fetchArrivalPages } from "./arrivalPages";
 import { fetchInfoWebArrivals } from "./infoweb/infowebSource";
-import { fetchTripSparkArrivals } from "./tripspark/tripsparkSource";
+import { fetchTripSparkArrivals, TRIPSPARK_QUICK_AFTER_MS } from "./tripspark/tripsparkSource";
 import { fetchBusTimeArrivals } from "./bustime/bustimeSource";
 import { fetchConnexionzArrivals, fetchConnexionzBoardCalls } from "./connexionz/connexionzSource";
 import { fetchTranslocArrivals } from "./transloc/translocSource";
@@ -753,6 +753,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     readonly unplacedStopIds?: ReadonlySet<string>;
     /** Whether a partial read allows an earlier read's call to stay. */
     readonly retains?: (prediction: ArrivalPrediction) => boolean;
+    /** A partial read that is a whole board itself, so an earlier one isn't added to it. */
+    readonly replaces?: boolean;
     /** The only feeds a partial read lacks, so stations none of them covers stay current. */
     readonly unreadFeeds?: readonly (typeof tripFeeds)[number][];
   };
@@ -1441,7 +1443,11 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                       : hubup
                         ? fetchHubupArrivals(hubup, arrivalOptions)
                         : tripspark
-                          ? fetchTripSparkArrivals(tripspark, arrivalOptions)
+                          ? fetchTripSparkArrivals(tripspark, {
+                              ...arrivalOptions,
+                              quickAfterMs: TRIPSPARK_QUICK_AFTER_MS,
+                              getRouteTerminals: opts.getRouteTerminals,
+                            })
                           : infoweb
                             ? fetchInfoWebArrivals(infoweb, arrivalOptions)
                             : arrivalPages
@@ -1497,7 +1503,11 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
               rows.push(arrival);
               byStop.set(arrival.stopId!, rows);
             }
-            refreshed = { byStop, stale: result.partial };
+            refreshed = {
+              byStop,
+              stale: result.partial,
+              replaces: "replaces" in result && result.replaces === true,
+            };
           } else if (tmix.length > 0 && feeds.length > 0) {
             const [tmixResult, feedResult] = await Promise.allSettled([
               fetchTmixStationCalls(station, tmix),
@@ -1530,9 +1540,10 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           }
           return {
             // Keep the last complete platform predictions when this refresh lost a request.
-            byStop: refreshed.stale
-              ? mergeStationArrivals(previous, refreshed.byStop)
-              : refreshed.byStop,
+            byStop:
+              refreshed.stale && !refreshed.replaces
+                ? mergeStationArrivals(previous, refreshed.byStop)
+                : refreshed.byStop,
             generatedAt: Date.now(),
             stale: refreshed.stale,
           };

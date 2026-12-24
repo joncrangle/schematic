@@ -39,6 +39,28 @@ describe("declared feed polling", () => {
     expect(upstream).toHaveBeenCalledTimes(2);
   });
 
+  it("holds back only the slow document where its feed says the host computes each one", async () => {
+    const asked: (() => void)[] = [];
+    const upstream = vi.fn(
+      () =>
+        new Promise<Response>((_, reject) => {
+          asked.push(() => reject(new DOMException("timed out", "TimeoutError")));
+        }),
+    );
+    const boards = "https://polling.example.test/boards";
+    const poll = createFeedPollingFetch(
+      [{ url: boards, pollIntervalSeconds: 60, timeoutHoldsHost: false }],
+      { fetch: upstream as unknown as typeof globalThis.fetch, now: () => 0, memory: new Map() },
+    );
+    const first = poll(`${boards}?stop=1`).catch((error: Error) => error.message);
+    await vi.waitFor(() => expect(asked).toHaveLength(1));
+    asked[0]!();
+    expect(await first).toBe("timed out");
+    await expect(poll(`${boards}?stop=1`)).rejects.toThrow("did not answer");
+    void poll(`${boards}?stop=2`).catch(() => {});
+    await vi.waitFor(() => expect(asked).toHaveLength(2));
+  });
+
   it("answers at once after a source times out, and asks again after half a minute", async () => {
     let now = 0;
     const positions = "https://polling.example.test/positions";

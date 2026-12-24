@@ -253,3 +253,101 @@ it.each([
   }).toEqual(expected);
   expect(row!.times).toEqual([now + 180_000]);
 });
+
+it("answers from the next times while a slow stop board is computed, losing no cancellation", async () => {
+  const asked: unknown[] = [];
+  const at = (minute: string) => `2027-01-11T12:${minute}:00Z`;
+  const call = (minute: string, more = {}) => ({
+    tripPointId: minute,
+    estimatedDepartTimeUtc: at(minute),
+    isRealtime: true,
+    ...more,
+  });
+  let slow = false;
+  const fetch: typeof globalThis.fetch = async (input, init) => {
+    const url = String(input);
+    if (url.includes("GetStopEstimates")) {
+      if (slow) return new Promise<Response>(() => {});
+      return Response.json({
+        routeStopSchedules: [
+          {
+            routeNumber: "7",
+            directionName: "Outbound",
+            stopTimes: [call("10"), call("20", { isCancelled: true })],
+          },
+        ],
+      });
+    }
+    if (url.includes("GetBaseData"))
+      return Response.json({
+        routes: [
+          {
+            key: "seven",
+            shortName: "7",
+            directionList: [{ direction: { key: "out", name: "Outbound" } }],
+          },
+          {
+            key: "nine",
+            shortName: "9",
+            directionList: [{ direction: { key: "in", name: "Inbound" } }],
+          },
+        ],
+      });
+    asked.push(JSON.parse(String(init?.body)));
+    const stop = (directionKey: string, minutes: string[]) => ({
+      directionKey,
+      stopCode: "0042",
+      nextStopTimes: minutes.map((minute) => call(minute)),
+    });
+    return Response.json([
+      { routeKey: "seven", nearbyStops: [stop("out", ["10", "21", "30"])] },
+      { routeKey: "nine", nearbyStops: [stop("in", ["15"])] },
+    ]);
+  };
+  let clock = now;
+  const read = () =>
+    fetchTripSparkArrivals(
+      {
+        kind: "tripspark",
+        format: "json",
+        url: "https://slow.test",
+        dateTimezone: "UTC",
+        vehicleTimeZone: "UTC",
+        pollIntervalSeconds: 60,
+      },
+      {
+        agencyId: "sample",
+        now: () => clock,
+        quickAfterMs: 5,
+        stopIds: new Set(["P"]),
+        fetch,
+        // Route 9 is proven to end here; nothing is proven of route 7.
+        getRouteTerminals: () =>
+          Effect.succeed(
+            new Map([["R9", { stopId: "P", stopSequence: 9, callsAtEnd: 1, isCircuit: false }]]),
+          ),
+        getSourceAgencyScope: () =>
+          Effect.succeed({
+            routeIds: new Set(["R7", "R9"]),
+            stopIds: new Set(["P"]),
+            routesByShortName: new Map([
+              ["7", ["R7"]],
+              ["9", ["R9"]],
+            ]),
+            stopsByCode: new Map([["0042", ["P"]]]),
+          }),
+      },
+    );
+  const full = await read();
+  expect(full.partial).toBe(false);
+  expect(asked).toHaveLength(0);
+  slow = true;
+  clock += 61_000;
+  const quick = await read();
+  expect(quick).toMatchObject({ partial: true, replaces: true });
+  expect(quick.arrivals.map((a) => [a.routeId, a.predictedTime])).toEqual([
+    ["R7", Date.parse(at("10"))],
+    ["R7", Date.parse(at("30"))],
+  ]);
+  expect(asked).toHaveLength(1);
+});

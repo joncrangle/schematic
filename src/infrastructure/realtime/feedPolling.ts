@@ -6,6 +6,10 @@ interface PollingFeed {
   readonly pollIntervalSeconds?: number;
   readonly requestsPerMinute?: number;
   readonly devProxyPrefix?: string;
+  /** How long this document may take, when its source computes it slowly. */
+  readonly timeoutMs?: number;
+  /** False where one slow document says nothing of the rest of its host. */
+  readonly timeoutHoldsHost?: boolean;
 }
 interface PolledDocument {
   readonly bytes: Uint8Array;
@@ -156,7 +160,8 @@ export function createFeedPollingFetch(
     const age =
       entry === undefined ? Infinity : now() - (entry.document?.observedAt ?? entry.startedAt);
     // Workers never settles a poll whose own request has ended, so none is joined past its timeout.
-    const reusableMs = entry?.document ? intervalMs : Math.min(intervalMs, POLL_TIMEOUT_MS);
+    const timeoutMs = rule.feed.timeoutMs ?? POLL_TIMEOUT_MS;
+    const reusableMs = entry?.document ? intervalMs : Math.min(intervalMs, timeoutMs);
     if (entry && age >= 0 && age < reusableMs) {
       // Refresh recency so trim evicts idle feeds before frequently read ones.
       memory.delete(key);
@@ -212,7 +217,7 @@ export function createFeedPollingFetch(
           method: request.method,
           body,
           headers: sharedHeaders,
-          signal: AbortSignal.timeout(POLL_TIMEOUT_MS),
+          signal: AbortSignal.timeout(timeoutMs),
         });
         silence.hostAnsweredAt.set(url.origin, now());
         const document = {
@@ -251,7 +256,10 @@ export function createFeedPollingFetch(
           const until = now() + UNANSWERED_COOLDOWN_MS;
           silence.until.set(key, until);
           // One slow document says nothing of a host that answered another meanwhile.
-          if ((silence.hostAnsweredAt.get(url.origin) ?? -Infinity) < startedAt)
+          if (
+            rule.feed.timeoutHoldsHost !== false &&
+            (silence.hostAnsweredAt.get(url.origin) ?? -Infinity) < startedAt
+          )
             silence.until.set(url.origin, until);
         },
       );
