@@ -9,28 +9,24 @@ export const dayAfter = (date: string, days = 1) =>
 
 /**
  * What a rider hears once a stated closure is over: that service resumed, on a day their line
- * runs; only that the closure is over, where no timetable says so; or nothing, now or at all.
+ * runs soon after; or only that the closure is over, where no timetable says so.
  */
 export function closureEnd(
   closed: string,
   today: string,
   /** The days the rider's line runs, or whether its timetable is missing or failed to load. */
   timetable: RouteRunsOn | "missing" | "failed",
-): "resumed" | "over" | "wait" | "drop" {
+): "resumed" | "over" | "wait" {
   // A notice withdrawn during its closed days does not prove that service resumed.
   if (today <= closed) return "wait";
   if (timetable === "missing") return "over";
   const lastDay = dayAfter(closed, RETURN_DAYS);
   if (timetable === "failed") return today < lastDay ? "wait" : "over";
-  const mayReturn = (from: string) => {
-    for (let date = from; date <= lastDay; date = dayAfter(date))
-      if (timetable(date) !== false) return true;
-    return false;
-  };
   const runsToday = timetable(today);
-  if (runsToday === undefined) return "over";
-  if (runsToday) return mayReturn(dayAfter(closed)) ? "resumed" : "drop";
-  return mayReturn(dayAfter(today)) ? "wait" : "drop";
+  if (runsToday !== false) return runsToday ? "resumed" : "over";
+  for (let date = dayAfter(today); date <= lastDay; date = dayAfter(date))
+    if (timetable(date) !== false) return "wait";
+  return "over";
 }
 
 /** Days when any of several lines runs, unknown while one that might is unread. */

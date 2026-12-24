@@ -16,7 +16,7 @@ import {
 import { createLiveNotificationsRepositoryLayer } from "~/infrastructure/storage/SubscriptionRepository";
 import { createVapidClientLayer } from "~/infrastructure/notifications/VapidClient";
 import { agencyDate } from "~/domain/alerts/manifestClosures";
-import { getScheduledStopTimes } from "./ScheduleServer";
+import { agencyRouteDays } from "./agencyRouteDays";
 import { logger } from "~/infrastructure/logging/logger";
 import {
   closedDayClock,
@@ -284,11 +284,7 @@ export class AgencyTaskRunner {
           closedDayToday: closedDayClock(provider.manifest, now, provider.alerts),
           endedClosures: endedClosureIdentities(provider.manifest, now),
           localDate: agencyDate(now, provider.manifest.timezone),
-          routeDays: getScheduledStopTimes(
-            provider.manifest.id,
-            provider.manifest.timezone ?? "UTC",
-            () => now,
-          )?.routeDays,
+          routeDays: agencyRouteDays(provider.manifest, now, options?.transitQueryBudget),
           routeIdNormalization:
             options?.routeIdNormalization ??
             provider.manifest.alertInterpretation?.routeIdNormalization,
