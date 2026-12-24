@@ -999,7 +999,10 @@ export const AlertSourceSchema = Schema.Union([
      * own name, for one that also refuses an empty name.
      */
     runtimeUserAgent: Schema.optional(Schema.Union([Schema.Boolean, Schema.Literal("named")])),
-    /** Drop notices another source publishes with the same wording, period and routes. */
+    /**
+     * Drop notices another source publishes with the same wording, period and routes. One that
+     * gives no period or routes needs a copy in force now, and always stays when severe.
+     */
     omitRepublishedNotices: Schema.optional(Schema.Boolean),
     /** Operator-published route names used by heading-led and service announcement boards. */
     routeNames: Schema.optional(Schema.Record(NonBlankStringSchema, NonEmptyStringArraySchema)),

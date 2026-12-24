@@ -238,6 +238,7 @@ export function fetchAgencyAlerts(
         result.value.alerts,
         originals,
         impactOf,
+        now,
         options.manifest?.alertInterpretation?.openEndedEndTimestamp,
         (notice, copy) => replacedIds.set(copy, [...(replacedIds.get(copy) ?? []), notice.id]),
       );
