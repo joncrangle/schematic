@@ -1,0 +1,155 @@
+{
+  "id": "nashua-transit-system",
+  "name": "Nashua Transit System",
+  "shortName": "NTS",
+  "serviceArea": "Nashua, New Hampshire",
+  "brandColor": "#1B4F9C",
+  "jurisdiction": {
+    "country": "us",
+    "region": "nh"
+  },
+  "bounds": [
+    {
+      "minLat": 42.696,
+      "maxLat": 42.816,
+      "minLon": -71.585,
+      "maxLon": -71.431
+    }
+  ],
+  "focus": {
+    "lat": 42.7584,
+    "lon": -71.4655
+  },
+  "cityPresets": [
+    {
+      "name": "Nashua Transit Center",
+      "lat": 42.7584,
+      "lon": -71.4655
+    },
+    {
+      "name": "Pheasant Lane Mall",
+      "lat": 42.7012,
+      "lon": -71.436
+    }
+  ],
+  "popularSurfaceRoutes": ["6", "6A", "2", "2A", "9", "12"],
+  "attribution": {
+    "name": "Nashua Transit System, City of Nashua; National RTAP GTFS Builder; Swiftly",
+    "url": "https://www.nashuanh.gov/456/CityBus",
+    "license": "No licence was found for the Nashua Transit System GTFS feed. Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.nashuanh.gov/AlertCenter.aspx?CID=Transit-Alerts-14",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": "[aria-labelledby^=\"alertHeader_\"]",
+        "emptyTexts": ["There are no active alerts."],
+        "titleRoutes": true
+      },
+      "pollIntervalSeconds": 600,
+      "routeNames": {
+        "1": ["1"],
+        "2": ["2"],
+        "2A": ["2A"],
+        "3": ["3"],
+        "5": ["5"],
+        "6": ["6"],
+        "6A": ["6A"],
+        "7": ["7"],
+        "9": ["9"],
+        "12": ["12"]
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "The CityBus and all other NTS transportation services will NOT be operating on Christmas Day or New Year's Day.",
+        "url": "https://www.nashuanh.gov/AlertCenter.aspx?CID=Transit-Alerts-14"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "The CityBus and all other NTS transportation services will NOT be operating on Christmas Day or New Year's Day.",
+        "url": "https://www.nashuanh.gov/AlertCenter.aspx?CID=Transit-Alerts-14"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": ["\\bservice schedule\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 200,
+        "match": {
+          "textPatterns": [
+            "\\b(detour\\w*|delay\\w*|cancell?ed|suspend\\w*|reduced|closed|closure|no service|will not (run|operate)|snow|weather)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "textPatterns": ["\\S"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  },
+  "status": "experimental",
+  "scope": "regional",
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Nashua Transit System GTFS",
+        "url": "https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/11685/Nashua_Transit_System_GTFS.zip",
+        "cacheFileName": "nashua-transit-system.zip"
+      }
+    ],
+    "defaultColor": "#1B4F9C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/nashua-transit-system",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  }
+}
