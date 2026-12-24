@@ -1,0 +1,243 @@
+{
+  "id": "tracer",
+  "name": "City of Tracy TRACER",
+  "shortName": "TRACER",
+  "serviceArea": "Tracy, California",
+  "brandColor": "#1864AC",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 37.664,
+      "maxLat": 37.7333,
+      "minLon": -121.488,
+      "maxLon": -121.404
+    },
+    {
+      "minLat": 37.7353,
+      "maxLat": 37.767,
+      "minLon": -121.488,
+      "maxLon": -121.404
+    },
+    {
+      "minLat": 37.7333,
+      "maxLat": 37.7353,
+      "minLon": -121.488,
+      "maxLon": -121.4261
+    },
+    {
+      "minLat": 37.7333,
+      "maxLat": 37.7353,
+      "minLon": -121.4241,
+      "maxLon": -121.404
+    }
+  ],
+  "focus": {
+    "lat": 37.7545,
+    "lon": -121.4355
+  },
+  "cityPresets": [
+    {
+      "name": "West Valley Mall",
+      "lat": 37.75974,
+      "lon": -121.45951
+    },
+    {
+      "name": "Tracy Blvd & Grant Line Rd",
+      "lat": 37.755,
+      "lon": -121.4355
+    }
+  ],
+  "popularSurfaceRoutes": ["A", "B", "C", "5599", "5600"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "City of Tracy TRACER; data via ETA Transit Systems",
+    "url": "https://www.cityoftracy.org/our-city/departments/mobility-and-housing/transportation/tracer-bus-service",
+    "license": "No explicit data licence or reuse refusal was found. Attributed on a best-effort basis.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "TRACER GTFS",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/tracer.etaspot.net/gtfs.zip",
+        "cacheFileName": "tracer-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#1864AC",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/tracer.etaspot.net/position_updates.pb",
+        "format": "protobuf",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://s3.amazonaws.com/etatransit.gtfs/tracer.etaspot.net/trip_updates.pb",
+        "format": "protobuf",
+        "predictionTimeSource": "static-with-delay",
+        "tripDirectionSource": "static",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "etaspot_boards",
+        "url": "https://tracer.etaspot.net/service.php",
+        "format": "json",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "token",
+          "secretName": "FEED_TRACER_ETASPOT_TOKEN"
+        },
+        "pollIntervalSeconds": 30,
+        "timeZone": "America/Los_Angeles",
+        "routeMap": {
+          "3774": "B",
+          "3775": "C",
+          "3777": "E-AM",
+          "3778": "F-AM",
+          "3779": "G",
+          "3780": "A",
+          "3781": "E-PM",
+          "3782": "F-PM",
+          "5581": "H-AM",
+          "5594": "H-PM",
+          "5599": "5599",
+          "5600": "5600",
+          "5602": "5602"
+        },
+        "stopIdAliases": "static-id"
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": [
+            "\\btrip cancell?ed\\b|\\b\\d{1,2}:\\d{2} ?[ap]\\.?m\\.?\\b[^.]{0,80}\\bdepartures?\\b[^.]{0,80}\\bwill not (?:run|operate)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE", "NO_SERVICE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://s3.amazonaws.com/etatransit.gtfs/tracer.etaspot.net/alerts.pb",
+      "format": "protobuf",
+      "language": "en",
+      "emptyIsStale": true,
+      "coverage": "partial",
+      "pollIntervalSeconds": 120
+    }
+  ]
+}
