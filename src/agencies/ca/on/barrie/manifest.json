@@ -103,32 +103,6 @@
         "stopSequenceZero": "published",
         "pollIntervalSeconds": 30,
         "accept": "*/*"
-      },
-      {
-        "kind": "station_departures",
-        "url": "https://www.myridebarrie.ca/Schedule/GetStopEstimates",
-        "format": "json",
-        "method": "POST",
-        "bodyTemplate": {
-          "stopCode": "{stopId}",
-          "date": "{date}"
-        },
-        "dateTimezone": "America/New_York",
-        "responseMapping": {
-          "routesPath": "routeStopSchedules",
-          "routeIdField": "routeNumber",
-          "departuresField": "stopTimes",
-          "timeField": "estimatedDepartTimeUtc",
-          "directionField": "directionName",
-          "headsignField": "routeName",
-          "tripIdField": "tripPointId",
-          "realtimeField": "isRealtime",
-          "cancelledField": "isCancelled",
-          "offRouteField": "isOffRoute",
-          "stopClosedField": "isClosedRegularStop",
-          "terminalField": "isLastPoint"
-        },
-        "pollIntervalSeconds": 30
       }
     ]
   },

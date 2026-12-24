@@ -1381,6 +1381,8 @@ describe("nested station departures", () => {
         body: JSON.stringify({ stopCode: middle.platformIds[0], date: "2026-10-13" }),
       }),
     ]);
+    const { headers } = fetch.mock.calls[0]![1] as RequestInit;
+    expect(new Headers(headers).get("Content-Type")).toBe("application/json");
   });
 });
 
