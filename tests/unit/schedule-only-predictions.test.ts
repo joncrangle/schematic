@@ -53,6 +53,8 @@ interface Call {
   readonly begins?: number;
   /** The vehicle the trip update names. */
   readonly vehicle?: string;
+  /** `stop_sequence` of this call; absent publishes 1, the trip's first. */
+  readonly sequence?: number;
 }
 
 const CALLS: readonly Call[] = [
@@ -99,7 +101,7 @@ function tripFeed(calls: readonly Call[]): Uint8Array {
         encodeMessage(
           2,
           concatBuffers(
-            encodeVarintField(1, 1),
+            encodeVarintField(1, call.sequence ?? 1),
             ...(arrival ? [encodeMessage(2, stopTimeEvent(arrival))] : []),
             encodeMessage(3, stopTimeEvent(call)),
             encodeString(4, STOP),
@@ -176,6 +178,7 @@ interface Scenario {
   readonly calls?: readonly Call[];
   readonly optIn?: boolean;
   readonly mode?: "drop" | "drop-untracked" | "drop-undelayed-trips";
+  readonly unstartedTrips?: "named-vehicle" | "all";
   readonly dropOutsideScheduleDates?: true;
   readonly scheduleEchoLateSeconds?: number;
   readonly vehicles?: "fresh" | "stale" | "unavailable" | "flaky";
@@ -203,6 +206,7 @@ function setup(scenario: Scenario) {
         ? {}
         : { scheduleOnlyPredictions: scenario.mode ?? ("drop" as const) }),
       ...(scenario.staticWithDelay ? { predictionTimeSource: "static-with-delay" as const } : {}),
+      ...(scenario.unstartedTrips ? { unstartedTrips: scenario.unstartedTrips } : {}),
       ...(scenario.dropOutsideScheduleDates ? { dropOutsideScheduleDates: true as const } : {}),
       ...(scenario.scheduleEchoLateSeconds
         ? { scheduleEchoLateSeconds: scenario.scheduleEchoLateSeconds }
@@ -364,6 +368,23 @@ describe.each(Object.entries(paths))("schedule-only predictions in %s", (path, d
     expect((await departures({ calls: next("bus-1", 45) })).trips).toEqual(["tracked"]);
     expect((await departures({ calls: next("bus-1"), vehicles: "stale" })).trips).toEqual([]);
   });
+
+  it.each([
+    { unstartedTrips: "named-vehicle", trips: ["echo"] },
+    { unstartedTrips: "all", trips: ["echo", "silent"] },
+  ] as const)(
+    "keeps a trip about to start under $unstartedTrips",
+    async ({ unstartedTrips, trips }) => {
+      const calls: Scenario["calls"] = [
+        { trip: "echo", predicted: 600, scheduled: 600, vehicle: "bus-2" },
+        { trip: "silent", predicted: 600, scheduled: 600 },
+        { trip: "near", predicted: 1860, scheduled: 1860, vehicle: "bus-2" },
+        { trip: "late", predicted: 600, scheduled: 600, vehicle: "bus-2", sequence: 4 },
+      ];
+      for (const mode of ["drop", "drop-untracked"] as const)
+        expect((await departures({ calls, mode, unstartedTrips })).trips).toEqual(trips);
+    },
+  );
 
   it("counts a fix over five minutes old as untracked", async () => {
     expect((await departures({ fixAgeSeconds: 7 * 60 })).trips).toEqual(UNTRACKED_LIVE);

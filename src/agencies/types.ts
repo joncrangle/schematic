@@ -1650,6 +1650,12 @@ export const RealtimeFeedConfigSchema = Schema.Union([
       Schema.Literals(["drop", "drop-untracked", "drop-undelayed-trips"]),
     ),
     /**
+     * With `drop` or `drop-untracked`, keeps a trip still at its first stop and
+     * leaving within 30 minutes though no current position tracks it:
+     * `named-vehicle` when its update names a vehicle, `all` whether or not it does.
+     */
+    unstartedTrips: Schema.optional(Schema.Literals(["named-vehicle", "all"])),
+    /**
      * For a feed that under-reports small delays: a call past its predicted time stays listed
      * until a vehicle position clears the stop, or this long without one. Opt-in.
      */
@@ -1681,6 +1687,15 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     ),
   }).check(
     Schema.makeFilter((feed) => {
+      if (
+        feed.unstartedTrips &&
+        feed.scheduleOnlyPredictions !== "drop" &&
+        feed.scheduleOnlyPredictions !== "drop-untracked"
+      )
+        return {
+          path: ["unstartedTrips"],
+          issue: 'requires scheduleOnlyPredictions "drop" or "drop-untracked"',
+        };
       if (feed.scheduleOnlyPredictions === "drop") return undefined;
       const field = (["dropOutsideScheduleDates", "scheduleEchoLateSeconds"] as const).find(
         (name) => feed[name] !== undefined,
