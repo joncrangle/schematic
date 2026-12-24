@@ -1172,9 +1172,7 @@ const busTimeTextBulletinsAdapter = (
       ctx.keepFailedPages === true,
       source,
     ]);
-    const reused = yield* Effect.promise(
-      async () => await ctx.assembled?.read(identity),
-    );
+    const reused = yield* Effect.promise(async () => await ctx.assembled?.read(identity));
     if (reused) return reused;
     let failed = 0;
     const page = <T>(
