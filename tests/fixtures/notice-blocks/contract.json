@@ -1273,6 +1273,50 @@
       },
       "html": "<!doctype html><html><head><title>Home</title></head><body><div class=\"site-header\"></div><p class=\"banner\"><span class=\"banner-text\"></span></p></body></html>",
       "error": true
+    },
+    {
+      "name": "bounds a notice to the numbered stop it closes, unless a line may state a wider loss",
+      "noticeBlocks": {
+        "block": ".item"
+      },
+      "html": "<!doctype html><html><body><main><ul><li class=\"item\"><h3>Stop 4253 Closed</h3><p>Eastbound stop on Lacy at E. Cheryl is closed.</p></li><li class=\"item\"><h3>Stop 0269 Closed</h3><p>Brooks St. is closed due to construction</p></li><li class=\"item\"><h3>Stop 12 Closed</h3><p>All service is closed.</p></li></ul></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#stop-4253-closed",
+          "title": "Stop 4253 Closed",
+          "description": "Eastbound stop on Lacy at E. Cheryl is closed.\n[Details](https://example.test/notices)",
+          "stopScoped": true,
+          "affectedStations": [
+            "Stop 4253"
+          ],
+          "targets": [
+            {
+              "stopId": "Stop 4253",
+              "stopCode": "4253"
+            }
+          ]
+        },
+        {
+          "id": "https://example.test/notices#stop-0269-closed",
+          "title": "Stop 0269 Closed",
+          "description": "Brooks St. is closed due to construction\n[Details](https://example.test/notices)",
+          "stopScoped": true,
+          "affectedStations": [
+            "Stop 0269"
+          ],
+          "targets": [
+            {
+              "stopId": "Stop 0269",
+              "stopCode": "0269"
+            }
+          ]
+        },
+        {
+          "id": "https://example.test/notices#stop-12-closed",
+          "title": "Stop 12 Closed",
+          "description": "All service is closed.\n[Details](https://example.test/notices)"
+        }
+      ]
     }
   ],
   "monthLink": "Rider Alert",
