@@ -1696,8 +1696,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                                               ...arrivalOptions,
                                               stopIds: new Set(cardStopIds(station)),
                                             })
-                                          : etaspotBoards
-                                            ? fetchEtaSpotBoardCalls(etaspotBoards, {
+                                          : nextbus
+                                            ? fetchNextBusStationArrivals(nextbus, {
                                                 ...arrivalOptions,
                                                 stopIds: new Set(cardStopIds(station)),
                                                 requestStopIds: new Set(
@@ -1709,27 +1709,14 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                                                   ).byStop.values(),
                                                 ].flat(),
                                               })
-                                            : nextbus
-                                              ? fetchNextBusStationArrivals(nextbus, {
+                                            : openTripPlanner
+                                              ? fetchOpenTripPlannerArrivals(openTripPlanner, {
                                                   ...arrivalOptions,
                                                   stopIds: new Set(cardStopIds(station)),
                                                 })
-                                              : openTripPlanner
-                                                ? fetchOpenTripPlannerArrivals(openTripPlanner, {
-                                                    ...arrivalOptions,
-                                                    stopIds: new Set(cardStopIds(station)),
-                                                  })
-                                                : swiv
-                                                  ? fetchSwivArrivals(swiv, arrivalOptions)
-                                                  : routeStopEtas
-                                                    ? fetchRouteStopEtas(
-                                                        routeStopEtas,
-                                                        arrivalOptions,
-                                                      )
-                                                    : fetchSwiftlyArrivals(
-                                                        swiftly!,
-                                                        arrivalOptions,
-                                                      ));
+                                              : swiv
+                                                ? fetchSwivArrivals(swiv, arrivalOptions)
+                                                : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
             const byStop = new Map<string, ArrivalPrediction[]>();
             for (const arrival of result.arrivals) {
               const rows = byStop.get(arrival.stopId!) ?? [];
