@@ -216,6 +216,183 @@
     ]
   },
   {
+    "id": "ezride-mbta-cambridgeport-2a88726d7e4a",
+    "endpoints": [
+      {
+        "agencyId": "ezride",
+        "stationName": "Cambridgeport",
+        "stationId": "cambridgeport"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Vassar St @ Audrey St",
+        "feedStopIds": [
+          "21772"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ezride-mbta-cambridgeport-ecc968499688",
+    "endpoints": [
+      {
+        "agencyId": "ezride",
+        "stationName": "Cambridgeport",
+        "stationId": "cambridgeport"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Brookline St @ Erie St",
+        "feedStopIds": [
+          "1813"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ezride-mbta-kendallsquare-61bfd1f9812c",
+    "endpoints": [
+      {
+        "agencyId": "ezride",
+        "stationName": "Kendall Square",
+        "stationId": "kendall-square",
+        "feedStopIds": [
+          "170087",
+          "170091",
+          "186598"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Kendall/MIT",
+        "stationId": "kendall-mit",
+        "feedStopIds": [
+          "70071",
+          "70072"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "ezride": {
+        "dx": 56,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "mbta": {
+        "dx": 61.2,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "ezride-mbta-kendallsquare-a0d48f168e2c",
+    "endpoints": [
+      {
+        "agencyId": "ezride",
+        "stationName": "Kendall Square",
+        "stationId": "kendall-square"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Broadway @ Hampshire St",
+        "feedStopIds": [
+          "24486"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ezride-mbta-lechmere",
+    "endpoints": [
+      {
+        "agencyId": "ezride",
+        "stationName": "Lechmere",
+        "stationId": "lechmere",
+        "feedStopIds": [
+          "170094",
+          "181459",
+          "194606",
+          "207672",
+          "207926",
+          "207927"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Lechmere",
+        "stationId": "lechmere",
+        "feedStopIds": [
+          "70500",
+          "70501",
+          "70502"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "mbta": {
+        "dx": 63.2,
+        "dy": 0
+      },
+      "ezride": {
+        "dx": -55.5,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "ezride-mbta-massavemit-05355244fa24",
+    "endpoints": [
+      {
+        "agencyId": "ezride",
+        "stationName": "Mass Ave / MIT",
+        "stationId": "mass-ave-mit"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Massachusetts Ave @ Albany St",
+        "feedStopIds": [
+          "74",
+          "99"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ezride-mbta-massavemit-b5dea9806292",
+    "endpoints": [
+      {
+        "agencyId": "ezride",
+        "stationName": "Mass Ave / MIT",
+        "stationId": "mass-ave-mit"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "77 Massachusetts Ave",
+        "feedStopIds": [
+          "97"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ezride-mbta-massavemit-db4024712931",
+    "endpoints": [
+      {
+        "agencyId": "ezride",
+        "stationName": "Mass Ave / MIT",
+        "stationId": "mass-ave-mit"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Vassar St @ Massachusetts Ave",
+        "feedStopIds": [
+          "11771",
+          "21773"
+        ]
+      }
+    ]
+  },
+  {
     "id": "brockton-bat-mbta-stoughton",
     "endpoints": [
       {
