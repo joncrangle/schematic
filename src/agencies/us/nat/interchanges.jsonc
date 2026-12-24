@@ -3828,6 +3828,93 @@
     }
   },
   {
+    "id": "amtrak-flixbus-us-tri-valley-transit-vermont-translines-ferrisburgh",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Ferrisburgh",
+        "feedStopIds": [
+          "VRN"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Vergennes Ferrisburgh Park & Ride",
+        "feedStopIds": [
+          "fb5df068-f0c4-4af1-8204-55af7068fdbe"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Ferrisburgh Park & Ride",
+        "feedStopIds": [
+          "4147917",
+          "771318"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Ferrisburgh Park & Ride",
+        "stationId": "ferrisburgh-park-and-ride"
+      }
+    ],
+    "excludedPairs": [
+      {
+        "left": {
+          "agencyId": "amtrak",
+          "stationName": "Ferrisburgh",
+          "feedStopIds": [
+            "VRN"
+          ]
+        },
+        "right": {
+          "agencyId": "vermont-translines",
+          "stationName": "Ferrisburgh Park & Ride",
+          "stationId": "ferrisburgh-park-and-ride"
+        }
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-tri-valley-transit-vermont-translines-rutland",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Rutland",
+        "feedStopIds": [
+          "RUD"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Rutland Marble Valley Reg Trans Ctr",
+        "feedStopIds": [
+          "2d858147-83cc-4b3c-9567-36353990fb29"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Rutland Transit Center",
+        "stationId": "rutland"
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Rutland Transit Center",
+        "stationId": "rutland"
+      }
+    ],
+    "badgeOffsets": {
+      "tri-valley-transit": {
+        "dx": -76.6,
+        "dy": 0
+      },
+      "vermont-translines": {
+        "dx": -49.65,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "amtrak-flixbus-us-truckeeamtrak",
     "endpoints": [
       {
@@ -3860,30 +3947,6 @@
         "feedStopIds": [
           "9b6b7af4-3ecb-11ea-8017-02437075395e"
         ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-flixbus-us-vermont-translines-rutland",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Rutland",
-        "feedStopIds": [
-          "RUD"
-        ]
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Rutland Marble Valley Reg Trans Ctr",
-        "feedStopIds": [
-          "2d858147-83cc-4b3c-9567-36353990fb29"
-        ]
-      },
-      {
-        "agencyId": "vermont-translines",
-        "stationName": "Rutland Transit Center",
-        "stationId": "rutland"
       }
     ]
   },
@@ -4255,7 +4318,39 @@
     ]
   },
   {
-    "id": "amtrak-green-mountain-transit-waterburystoweamtrak",
+    "id": "amtrak-green-mountain-transit-tri-valley-transit-burlington",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Burlington",
+        "feedStopIds": [
+          "BTN"
+        ]
+      },
+      {
+        "agencyId": "green-mountain-transit",
+        "stationName": "College Street at Pine Street",
+        "feedStopIds": [
+          "4261912",
+          "805536",
+          "805537",
+          "805668",
+          "805878",
+          "806003",
+          "849122"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "College Street at Pine Street",
+        "feedStopIds": [
+          "2750486"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-green-mountain-transit-tri-valley-transit-waterburystoweamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -4269,6 +4364,16 @@
         "stationName": "Waterbury Main Street Opposite Park Row",
         "feedStopIds": [
           "811192"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "S Main Street at Waterbury Dentistry",
+        "feedStopIds": [
+          "4260914",
+          "4261284",
+          "4261285",
+          "4261286"
         ]
       }
     ]
@@ -5790,6 +5895,70 @@
     ]
   },
   {
+    "id": "amtrak-tri-valley-transit-middlebury",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Middlebury",
+        "feedStopIds": [
+          "MBY"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Middlebury Amtrak Station",
+        "feedStopIds": [
+          "4147910",
+          "4149227",
+          "771326",
+          "771327"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-tri-valley-transit-randolphamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Randolph Amtrak",
+        "feedStopIds": [
+          "RPH"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Randolph",
+        "stationId": "randolph",
+        "feedStopIds": [
+          "2383102",
+          "2383103",
+          "2383104",
+          "770766"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-tri-valley-transit-whiteriverjunctionamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "White River Junction Amtrak Station",
+        "feedStopIds": [
+          "WRJ"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Windsor County Courthouse",
+        "feedStopIds": [
+          "2383138"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-valley-express-vctc-intercity-moorparkamtrak",
     "endpoints": [
       {
@@ -6575,7 +6744,7 @@
     ]
   },
   {
-    "id": "flixbus-us-green-mountain-transit-montpeliertransitcenter",
+    "id": "flixbus-us-green-mountain-transit-tri-valley-transit-montpeliertransitcenter",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
@@ -6588,11 +6757,34 @@
         "agencyId": "green-mountain-transit",
         "stationName": "Montpelier Transit Center",
         "stationId": "montpelier"
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Montpelier Transit Center",
+        "stationId": "montpelier",
+        "feedStopIds": [
+          "4260942",
+          "4260966",
+          "4261122",
+          "4261273",
+          "4261280",
+          "4261565"
+        ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "tri-valley-transit": {
+        "dx": -55.65,
+        "dy": 28
+      },
+      "green-mountain-transit": {
+        "dx": 49.65,
+        "dy": 0
+      }
+    }
   },
   {
-    "id": "flixbus-us-green-mountain-transit-vermont-translines-burlington",
+    "id": "flixbus-us-green-mountain-transit-tri-valley-transit-vermont-translines-burlington",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
@@ -6627,6 +6819,11 @@
         ]
       },
       {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Burlington Downtown",
+        "stationId": "burlington"
+      },
+      {
         "agencyId": "vermont-translines",
         "stationName": "Burlington Downtown Transit Center",
         "stationId": "burlington-downtown"
@@ -6634,17 +6831,20 @@
     ],
     "badgeOffsets": {
       "green-mountain-transit": {
-        "dx": -83,
-        "dy": -28,
-        "layout": "vertical"
+        "dx": -163.08,
+        "dy": -28
       },
       "flixbus-us": {
         "dx": 0,
         "dy": -28
       },
+      "tri-valley-transit": {
+        "dx": 0,
+        "dy": -36
+      },
       "vermont-translines": {
         "dx": -65,
-        "dy": -28,
+        "dy": 0,
         "layout": "vertical"
       }
     }
@@ -8890,6 +9090,112 @@
     ]
   },
   {
+    "id": "flixbus-us-tri-valley-transit-hanoverdhmc",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Hanover (Hanover Inn)",
+        "feedStopIds": [
+          "1579f414-3bba-493d-8cef-644f8697cc06"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Hanover / DHMC",
+        "stationId": "hanover"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-tri-valley-transit-vermont-translines-brandon",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Brandon, VT Bus Stop",
+        "feedStopIds": [
+          "1922df7b-74d6-45f8-b46f-c195071972be"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Brandon",
+        "stationId": "brandon"
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Brandon",
+        "stationId": "brandon"
+      }
+    ],
+    "badgeOffsets": {
+      "tri-valley-transit": {
+        "dx": 76.6,
+        "dy": 0
+      },
+      "vermont-translines": {
+        "dx": -49.65,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "flixbus-us-tri-valley-transit-vermont-translines-middleburyacademyst",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Middlebury (Middlebury Bus Stop)",
+        "feedStopIds": [
+          "49f63af9-aca1-4ac7-bf15-5b89c877f07d"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Middlebury Academy St",
+        "stationId": "middlebury"
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Middlebury",
+        "stationId": "middlebury"
+      }
+    ],
+    "badgeOffsets": {
+      "tri-valley-transit": {
+        "dx": 82.6,
+        "dy": 28
+      },
+      "vermont-translines": {
+        "dx": -49.65,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "flixbus-us-tri-valley-transit-whiteriverjunction",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "White River Junction",
+        "stationId": "white-river-junction"
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "White River Junction",
+        "stationId": "white-river"
+      }
+    ],
+    "badgeOffsets": {
+      "tri-valley-transit": {
+        "dx": 0,
+        "dy": 36
+      },
+      "flixbus-us": {
+        "dx": 49.65,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "flixbus-us-ucat-newpaltz",
     "endpoints": [
       {
@@ -9145,23 +9451,6 @@
     ]
   },
   {
-    "id": "flixbus-us-vermont-translines-brandon",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Brandon, VT Bus Stop",
-        "feedStopIds": [
-          "1922df7b-74d6-45f8-b46f-c195071972be"
-        ]
-      },
-      {
-        "agencyId": "vermont-translines",
-        "stationName": "Brandon",
-        "stationId": "brandon"
-      }
-    ]
-  },
-  {
     "id": "flixbus-us-vermont-translines-burlingtoninternationalairport",
     "endpoints": [
       {
@@ -9179,23 +9468,6 @@
     ]
   },
   {
-    "id": "flixbus-us-vermont-translines-ferrisburghparkride",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Vergennes Ferrisburgh Park & Ride",
-        "feedStopIds": [
-          "fb5df068-f0c4-4af1-8204-55af7068fdbe"
-        ]
-      },
-      {
-        "agencyId": "vermont-translines",
-        "stationName": "Ferrisburgh Park & Ride",
-        "stationId": "ferrisburgh-park-and-ride"
-      }
-    ]
-  },
-  {
     "id": "flixbus-us-vermont-translines-manchester",
     "endpoints": [
       {
@@ -9209,23 +9481,6 @@
         "agencyId": "vermont-translines",
         "stationName": "Manchester",
         "stationId": "manchester"
-      }
-    ]
-  },
-  {
-    "id": "flixbus-us-vermont-translines-middlebury",
-    "endpoints": [
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Middlebury (Middlebury Bus Stop)",
-        "feedStopIds": [
-          "49f63af9-aca1-4ac7-bf15-5b89c877f07d"
-        ]
-      },
-      {
-        "agencyId": "vermont-translines",
-        "stationName": "Middlebury",
-        "stationId": "middlebury"
       }
     ]
   },

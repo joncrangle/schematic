@@ -1,0 +1,277 @@
+{
+  "id": "tri-valley-transit",
+  "name": "Tri-Valley Transit",
+  "shortName": "TVT",
+  "serviceArea": "Addison, Orange, northern Windsor and Washington counties, Vermont",
+  "brandColor": "#1F5C8B",
+  "jurisdiction": {
+    "country": "us",
+    "region": "vt"
+  },
+  "bounds": [
+    {
+      "minLat": 43.97,
+      "maxLat": 44.2,
+      "minLon": -73.28,
+      "maxLon": -73.03
+    },
+    {
+      "minLat": 44.2,
+      "maxLat": 44.5,
+      "minLon": -73.3,
+      "maxLon": -73.0
+    },
+    {
+      "minLat": 43.6,
+      "maxLat": 43.97,
+      "minLon": -73.15,
+      "maxLon": -72.95
+    },
+    {
+      "minLat": 44.1,
+      "maxLat": 44.4,
+      "minLon": -72.78,
+      "maxLon": -72.32
+    },
+    {
+      "minLat": 44.1,
+      "maxLat": 44.22,
+      "minLon": -72.92,
+      "maxLon": -72.78
+    },
+    {
+      "minLat": 43.6,
+      "maxLat": 44.0,
+      "minLon": -72.75,
+      "maxLon": -72.1
+    },
+    {
+      "minLat": 44.0,
+      "maxLat": 44.17,
+      "minLon": -72.2,
+      "maxLon": -72.02
+    },
+    {
+      "minLat": 43.75,
+      "maxLat": 43.9,
+      "minLon": -72.85,
+      "maxLon": -72.75
+    }
+  ],
+  "focus": {
+    "lat": 44.26,
+    "lon": -72.5797
+  },
+  "cityPresets": [
+    {
+      "name": "Montpelier Transit Center",
+      "lat": 44.26,
+      "lon": -72.5797
+    },
+    {
+      "name": "Middlebury Academy Street",
+      "lat": 44.0108,
+      "lon": -73.1716
+    },
+    {
+      "name": "Randolph",
+      "lat": 43.9224,
+      "lon": -72.6655
+    }
+  ],
+  "popularSurfaceRoutes": ["77814", "77815", "77816", "77828", "1429", "1418"],
+  "attribution": {
+    "name": "Tri-Valley Transit; Trillium Solutions, Inc.; Swiftly",
+    "url": "https://www.trivalleytransit.org/",
+    "license": "No licence was found for the Tri-Valley Transit GTFS feed, published by Trillium Solutions. Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.trivalleytransit.org/rider-alerts/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".rider-alert-wrap",
+        "routes": ".rider-alert-wrap > ul > li"
+      },
+      "pollIntervalSeconds": 600,
+      "routeNames": {
+        "1418": ["89er"],
+        "1421": ["River Route"],
+        "1422": ["Saturday Shopper"],
+        "6863": ["Randolph Area Circulator", "Randolph Shopper"],
+        "6861": ["Bradford Area Circulator"],
+        "1429": ["Burlington Link"],
+        "1430": ["Middlebury Mon-Fri", "Middlebury Shuttle"],
+        "1431": ["Middlebury Mon-Fri", "Middlebury Shuttle"],
+        "1432": ["Middlebury Mon-Fri", "Middlebury Shuttle"],
+        "1433": ["Middlebury Mon-Fri", "Middlebury Shuttle"],
+        "1434": ["Middlebury Mon-Fri", "Middlebury Shuttle"],
+        "1435": ["Rutland Connector"],
+        "1437": ["Snow Bowl Shuttle"],
+        "1438": ["Tri-Town Shuttle"],
+        "1439": ["Tri-Town Shuttle"],
+        "1440": ["116 Commuter"],
+        "77814": ["City Route Mid-Day | City Commuter"],
+        "77815": ["Barre Hospital Hill"],
+        "77816": ["Montpelier Hospital Hill"],
+        "77819": ["Mad River Valley"],
+        "77820": ["Mad River Valley"],
+        "77821": ["Mad River Valley"],
+        "77822": ["Mad River Valley"],
+        "77823": ["Mad River Valley"],
+        "77824": ["Northfield Commuter"],
+        "77825": ["Northfield Community Shuttle"],
+        "77826": ["Hannaford Shopping Special"],
+        "77827": ["US 2 Commuter"],
+        "77828": ["Waterbury Commuter"]
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "No Bus Service & Offices Are Closed",
+        "url": "https://www.trivalleytransit.org/holiday-schedule/",
+        "routeIds": [
+          "1431",
+          "1433",
+          "1418",
+          "1429",
+          "1421",
+          "1422",
+          "6863",
+          "6861",
+          "77814",
+          "77815",
+          "77816",
+          "1434",
+          "77828",
+          "77827",
+          "77826",
+          "77825",
+          "77824",
+          "1432",
+          "1430",
+          "1438",
+          "1439",
+          "1437",
+          "1440",
+          "1435"
+        ]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "No Bus Service & Offices Are Closed",
+        "url": "https://www.trivalleytransit.org/holiday-schedule/",
+        "routeIds": [
+          "1431",
+          "1433",
+          "1418",
+          "1429",
+          "1421",
+          "1422",
+          "6863",
+          "6861",
+          "77814",
+          "77815",
+          "77816",
+          "1434",
+          "77828",
+          "77827",
+          "77826",
+          "77825",
+          "77824",
+          "1432",
+          "1430",
+          "1438",
+          "1439",
+          "1437",
+          "1440",
+          "1435"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": ["\\bholiday schedule\\b"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 200,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(detour\\w*|delay\\w*|cancell?ed|suspend\\w*|reduced|closed|closure|skip|no service|no buses|will not (run|operate)|no longer run|snow|weather)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  },
+  "status": "experimental",
+  "scope": "regional",
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Tri-Valley Transit GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/trivalleytransit-vt-us/trivalleytransit-vt-us.zip",
+        "cacheFileName": "tri-valley-transit.zip"
+      }
+    ],
+    "defaultColor": "#1F5C8B",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/trivalleytransit",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  }
+}
