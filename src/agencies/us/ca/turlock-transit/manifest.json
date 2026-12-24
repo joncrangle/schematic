@@ -1,0 +1,263 @@
+{
+  "id": "turlock-transit",
+  "name": "Turlock Transit",
+  "shortName": "Turlock Transit",
+  "serviceArea": "Turlock, California",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 37.47,
+      "maxLat": 37.56,
+      "minLon": -120.91,
+      "maxLon": -120.79
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Roger K. Fall Transit Center",
+      "lat": 37.5068,
+      "lon": -120.8586
+    },
+    {
+      "name": "Monte Vista Crossings",
+      "lat": 37.5189,
+      "lon": -120.8807
+    },
+    {
+      "name": "Linwood & Lander",
+      "lat": 37.4781,
+      "lon": -120.8483
+    }
+  ],
+  "popularSurfaceRoutes": ["16616", "16615", "16614", "16613", "16612"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Turlock Transit (City of Turlock); Trillium Solutions, Inc.; live data via Swiftly",
+    "url": "https://www.turlocktransit.com/",
+    "license": "No explicit licence or reuse terms were found for this operator's GTFS feed or its Swiftly estimates. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Turlock Transit GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/turlock-ca-us/turlock-ca-us.zip",
+        "cacheFileName": "turlock-transit-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/turlock",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "http://gtfs-realtime.trilliumtransit.com/gtfs-realtime/feed/turlock-ca-us/service_alerts.proto",
+      "format": "protobuf",
+      "coverage": "partial",
+      "language": "en"
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.turlocktransit.com/news",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".blog-post",
+        "titleRoutes": true
+      },
+      "routeNames": {
+        "16616": ["Route 1"],
+        "16615": ["Route 2"],
+        "16614": ["Route 3"],
+        "16613": ["Route 4"],
+        "16612": ["Route 5"],
+        "16611": ["Route 6"],
+        "74367": ["Route 7"]
+      },
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Turlock Transit does not operate on the following holidays: New Year’s Day, President’s Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, Christmas Day",
+        "url": "https://www.turlocktransit.com/faq.html"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Turlock Transit does not operate on the following holidays: New Year’s Day, President’s Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, Christmas Day",
+        "url": "https://www.turlocktransit.com/faq.html"
+      },
+      {
+        "date": "2027-02-15",
+        "text": "Turlock Transit does not operate on the following holidays: New Year’s Day, President’s Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, Christmas Day",
+        "url": "https://www.turlocktransit.com/faq.html"
+      },
+      {
+        "date": "2027-05-31",
+        "text": "Turlock Transit does not operate on the following holidays: New Year’s Day, President’s Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, Christmas Day",
+        "url": "https://www.turlocktransit.com/faq.html"
+      },
+      {
+        "date": "2027-07-05",
+        "text": "Turlock Transit does not operate on the following holidays: New Year’s Day, President’s Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, Christmas Day",
+        "url": "https://www.turlocktransit.com/faq.html"
+      },
+      {
+        "date": "2027-09-06",
+        "text": "Turlock Transit does not operate on the following holidays: New Year’s Day, President’s Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, Christmas Day",
+        "url": "https://www.turlocktransit.com/faq.html"
+      },
+      {
+        "date": "2027-11-25",
+        "text": "Turlock Transit does not operate on the following holidays: New Year’s Day, President’s Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day, Christmas Day",
+        "url": "https://www.turlocktransit.com/faq.html"
+      }
+    ],
+    "lineIds": ["16616", "16615", "16614", "16613", "16612", "16611", "74367"],
+    "routeNames": {
+      "16616": ["Route 1"],
+      "16615": ["Route 2"],
+      "16614": ["Route 3"],
+      "16613": ["Route 4"],
+      "16612": ["Route 5"],
+      "16611": ["Route 6"],
+      "74367": ["Route 7"]
+    },
+    "rules": [
+      {
+        "priority": 630,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "outdatedTimezone": "America/Los_Angeles"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 620,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\bno (bus |transit )?service\\b",
+            "\\b(service|services|buses|routes?)\\b[^.]{0,40}\\b(will not|won['’]t) (be )?(run|running|operate|operating)\\b",
+            "\\ball (bus |transit )?(service|services|buses|routes) (is|are|will be) (suspended|cancell?ed)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(detour\\w*|closed|closures?|relocated|suspended|delay\\w*|impact(s|ed)?|construction)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 600,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 631,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "outdatedTimezone": "America/Los_Angeles"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 621,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "textPatterns": [
+            "\\bno (bus |transit )?service\\b",
+            "\\b(service|services|buses|routes?)\\b[^.]{0,40}\\b(will not|won['’]t) (be )?(run|running|operate|operating)\\b",
+            "\\ball (bus |transit )?(service|services|buses|routes) (is|are|will be) (suspended|cancell?ed)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 611,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted",
+          "textPatterns": [
+            "\\b(detour\\w*|closed|closures?|relocated|suspended|delay\\w*|impact(s|ed)?|construction)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 601,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks-unrouted"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  }
+}

@@ -4218,6 +4218,32 @@
     ]
   },
   {
+    "id": "merced-the-bus-stanislaus-regional-transit-turlock-transit-montevistacrossings",
+    "endpoints": [
+      {
+        "agencyId": "merced-the-bus",
+        "stationName": "Monte Vista Ave @ Country Side - Turlock (eastbound)",
+        "feedStopIds": [
+          "474920"
+        ]
+      },
+      {
+        "agencyId": "stanislaus-regional-transit",
+        "stationName": "W Monte Vista Ave & Countryside Dr",
+        "feedStopIds": [
+          "933",
+          "979",
+          "988"
+        ]
+      },
+      {
+        "agencyId": "turlock-transit",
+        "stationName": "Monte Vista Crossings",
+        "stationId": "monte-vista-crossings"
+      }
+    ]
+  },
+  {
     "id": "merced-the-bus-stanislaus-regional-transit-turlocktranspo",
     "endpoints": [
       {
@@ -5812,6 +5838,23 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "stanislaus-regional-transit-turlock-transit-montevistacrossings",
+    "endpoints": [
+      {
+        "agencyId": "stanislaus-regional-transit",
+        "stationName": "Countyside Dr & Monte Vista Ave",
+        "feedStopIds": [
+          "1090"
+        ]
+      },
+      {
+        "agencyId": "turlock-transit",
+        "stationName": "Monte Vista Crossings",
+        "stationId": "monte-vista-crossings"
+      }
+    ]
   },
   {
     "id": "sunline-transit-victor-valley-transit-calstatesanbernardino",
