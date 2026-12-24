@@ -34,6 +34,13 @@ fn text(value: &Value) -> String {
         _ => String::new(),
     }
 }
+/// Whole epoch seconds from 2001 to 2286, so a millisecond or placeholder value is refused.
+fn epoch_seconds(value: &Value) -> Option<i64> {
+    value
+        .as_f64()
+        .filter(|seconds| seconds.fract() == 0.0 && (1e9..1e10).contains(seconds))
+        .map(|seconds| seconds as i64)
+}
 /// Epoch of a published bound: none when unstated, an error when unreadable.
 fn instant(value: &Value) -> Result<Option<i64>, ()> {
     match value {
@@ -42,7 +49,9 @@ fn instant(value: &Value) -> Result<Option<i64>, ()> {
         Value::String(text) if INSTANT.is_match(text) => chrono::DateTime::parse_from_rfc3339(text)
             .map(|date| Some(date.timestamp_millis()))
             .map_err(|_| ()),
-        _ => Err(()),
+        _ => epoch_seconds(value)
+            .map(|seconds| Some(seconds * 1000))
+            .ok_or(()),
     }
 }
 
@@ -116,10 +125,10 @@ pub fn normalize(payload: &Value) -> Result<Value, io::Error> {
         } else {
             None
         };
-        let unstated = [json!({})];
+        let single = [item["activePeriod"].clone()];
         let published = list(&item["activePeriods"]);
         let periods = if published.is_empty() {
-            &unstated
+            &single
         } else {
             published
         };
@@ -128,9 +137,15 @@ pub fn normalize(payload: &Value) -> Result<Value, io::Error> {
             match (instant(&period["start"]), instant(&period["end"])) {
                 (Ok(start), Ok(end)) if start.is_none() || end.is_none() || end > start => {
                     for (key, bound) in [("start", start), ("end", end)] {
-                        if bound.is_some() {
-                            window[key] = period[key].clone();
-                        }
+                        let Some(bound) = bound else { continue };
+                        window[key] = match epoch_seconds(&period[key])
+                            .and_then(|_| chrono::DateTime::from_timestamp_millis(bound))
+                        {
+                            Some(date) => {
+                                json!(date.to_rfc3339_opts(chrono::SecondsFormat::Millis, true))
+                            }
+                            None => period[key].clone(),
+                        };
                     }
                 }
                 // A period this reader can't trust is left open, so the notice applies now.
