@@ -106,7 +106,6 @@
     {
       "type": "web",
       "url": "https://www.cityofkeywest-fl.gov/m/newsflash/Home/Detail/1263",
-      "format": "html",
       "parser": "notice-blocks",
       "noticeBlocks": {
         "block": ".article-content",

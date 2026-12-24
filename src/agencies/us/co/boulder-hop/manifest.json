@@ -101,7 +101,6 @@
     {
       "type": "web",
       "url": "https://bouldercolorado.gov/services/hop-bus",
-      "format": "html",
       "parser": "notice-blocks",
       "noticeBlocks": {
         "block": ".notification",
@@ -128,7 +127,7 @@
           "sourceField": "closedDaysRead",
           "sourceValue": true,
           "textPatterns": [
-            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike|detour\\w*)\\b)(?![\\s\\S]*\\bno service\\b(?! (?:will operate )?on (?:thanksgiving|christmas|new year['\u2019]?s)))[\\s\\S]*"
+            "^(?![\\s\\S]*\\b(?:suspen\\w+|cancel\\w*|until further notice|strike|detour\\w*)\\b)(?![\\s\\S]*\\bno service\\b(?! (?:will operate )?on (?:thanksgiving|christmas|new year['’]?s)))[\\s\\S]*"
           ]
         },
         "result": {
