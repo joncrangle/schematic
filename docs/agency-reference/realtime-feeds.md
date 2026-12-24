@@ -176,6 +176,16 @@ qualifies. Declare it after comparing the feed with the tracker: elsewhere
 `NO_DATA` marks a stop already passed, a cancelled trip or a bus nobody tracks,
 and Core keeps those hidden. It reads nothing from the timetable.
 
+**`timetableBeyondMinutes`** on the `trip_updates` feed, for a feed that predicts
+only so far ahead and lists later calls at their timetable time. Clever Devices
+BusTime does this from 30 minutes, and its tracker marks those times "SCH". Cards
+keep the calls in the same order but draw them dashed, as scheduled rather than
+tracked, until a later read brings them inside the limit. The limit counts from
+the feed's own timestamp, not from when Core read it. Before declaring it, read
+the feed once a minute for a while: calls past the limit must never move, and
+calls inside it must. Some BusTime feeds do predict further ahead, and a few list
+nothing past the limit, so neither needs it.
+
 **`noDataTimes: "nextbus"`** on the `trip_updates` feed, for a feed whose
 `NO_DATA` calls belong to a vehicle waiting at a terminal to start its next trip.
 Nearby route cards then ask the agency's `nextbus` feed for that vehicle at that

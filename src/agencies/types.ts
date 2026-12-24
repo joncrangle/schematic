@@ -1970,6 +1970,14 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      */
     noDataIsDelayed: Schema.optional(Schema.Literal(true)),
     /**
+     * For a feed that lists calls this many minutes or more ahead at their timetable time: marks
+     * them as timetable times, so cards draw them dashed. Counted from the feed's own timestamp.
+     * Nothing is dropped. Opt-in.
+     */
+    timetableBeyondMinutes: Schema.optional(
+      Schema.Int.check(Schema.isBetween({ minimum: 5, maximum: 120 })),
+    ),
+    /**
      * For a feed whose NO_DATA calls are a named vehicle waiting to start its trip: takes each
      * one's time from the operator's NextBus prediction for that vehicle. Without one the call
      * stays hidden. Read by route cards only. Opt-in.
@@ -3098,6 +3106,7 @@ export const GenericArrivalPredictionSchema = Schema.Struct({
     Schema.Literal("NO_DATA"),
   ]),
   isRealtime: Schema.Boolean,
+  isTimetabled: Schema.optional(Schema.Boolean),
   isDelayed: Schema.optional(Schema.Boolean),
   /**
    * Destination display from the stop update (`stop_headsign`): the terminal

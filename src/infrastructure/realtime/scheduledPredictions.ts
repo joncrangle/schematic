@@ -20,6 +20,8 @@ export interface PredictionIdentityOptions {
   readonly skippedOriginIsPlaceholder?: true;
   /** Present only for a feed whose NO_DATA calls are a held-up vehicle's. */
   readonly noDataIsDelayed?: true;
+  /** Calls at or after this time carry their timetable time, not a prediction. */
+  readonly timetableFrom?: number;
   /** Newest stop sequence of each vehicle on a trip; unset where the vehicle states none. */
   readonly vehicleStopSequences?: ReadonlyMap<string, number | undefined>;
   readonly stopLocations?: ReadonlyMap<
@@ -356,6 +358,45 @@ export function delayedCall(
     isDelayed: true as const,
   };
 }
+/** Marks a call too far ahead for its publisher to have predicted. */
+export function timetabledField(
+  { predictedTime }: { readonly predictedTime: number },
+  { timetableFrom }: PredictionIdentityOptions,
+) {
+  return timetableFrom !== undefined && predictedTime >= timetableFrom
+    ? { isTimetabled: true as const }
+    : {};
+}
+/** When the feed was published, which can be well before it was read. */
+function readFeedTimestamp(bytes: Uint8Array): number | undefined {
+  const feed = new ProtobufReader(bytes);
+  while (feed.hasMore()) {
+    const tag = feed.readTag();
+    if (!tag) break;
+    if (tag[0] !== 1 || tag[1] !== 2) {
+      feed.skip(tag[1]);
+      continue;
+    }
+    const header = feed.readSubReader();
+    while (header.hasMore()) {
+      const field = header.readTag();
+      if (!field) break;
+      if (field[0] === 3 && field[1] === 0) return header.readVarint() * 1000 || undefined;
+      header.skip(field[1]);
+    }
+    break;
+  }
+  return undefined;
+}
+function timetableStart(
+  bytes: Uint8Array,
+  minutes: number | undefined,
+  readAt = Date.now(),
+): number | undefined {
+  if (minutes === undefined) return undefined;
+  // A fast publisher clock must not make a timetable time look predicted.
+  return Math.min(readFeedTimestamp(bytes) ?? readAt, readAt) + minutes * 60_000;
+}
 export function liveStopPrediction(
   stop: ReturnType<typeof readLiveStopUpdate>,
   trip: ReturnType<typeof decodeTripDescriptor>,
@@ -394,6 +435,7 @@ export interface SchedulePreparationOptions extends PredictionIdentityOptions {
   readonly dropOutsideScheduleDates?: true;
   readonly tripDirectionExtension?: import("~/agencies/types").TripDirectionExtension;
   readonly emptyTripUpdates?: "error";
+  readonly timetableBeyondMinutes?: number;
   readonly tripRoutes?: ReadonlyMap<string, import("~/domain/surface/boarding").TripRoute>;
   readonly idNamespace?: string;
   readonly predictionTimeSource?: "static-with-delay";
@@ -521,11 +563,15 @@ export function prepareScheduledPredictions(
     const { trackedTripIds, unstartedTripIds } = yield* Effect.try(() =>
       withAssignedTrips(bytes, options),
     );
+    const timetableFrom = yield* Effect.try(() =>
+      timetableStart(bytes, options.timetableBeyondMinutes, options.readAt),
+    );
     const identity = {
       completeTripUpdates: options.completeTripUpdates,
       stopSequenceZero: options.stopSequenceZero,
       skippedOriginIsPlaceholder: options.skippedOriginIsPlaceholder,
       noDataIsDelayed: options.noDataIsDelayed,
+      timetableFrom,
       vehicleStopSequences: options.vehicleStopSequences,
       stopLocations: options.stopLocations,
       routeInterpretation: options.routeInterpretation,
