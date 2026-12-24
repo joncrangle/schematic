@@ -66,7 +66,7 @@ function SingleBadge(props: SingleBadgeProps) {
     () => !props.routeNumber && !isRiderLineId(props.lineId, agency()?.manifest, line()?.name),
   );
   const shortName = () =>
-    props.routeNumber ?? stationBadgeName(props.lineId, agency()?.manifest, seeded(), line()?.name);
+    props.routeNumber ?? stationBadgeName(props.lineId, agency()?.manifest, seeded(), line());
   const lineColor = () =>
     lineColorFor(props.lineId, getAgencyById(props.agencyId ?? "")?.light?.lines);
   const isNumeric = () => isNumericLineId(shortName());

@@ -6,15 +6,18 @@ import { useSettledQueryData } from "~/hooks/useSettledQueryData";
 import { queryClient } from "~/lib/queryClient";
 import { fetchAllRoutesCatalogViaHttp, type RouteMeta } from "~/services/surface/SurfaceClient";
 
-/** Seeded short names for alert chips of routes outside a notice's drawn lines. */
+/** Seeded short names for alert chips of routes and lines the map doesn't draw. */
 export function useSeededRouteNames(
   agencyId: Accessor<string | undefined>,
   alerts: Accessor<readonly AgencyAlert[] | undefined>,
+  drawnLines: Accessor<readonly { readonly id: string }[] | undefined>,
 ): Accessor<SeededShortName> {
   const needed = createMemo(() =>
     Boolean(
-      alerts()?.some((alert) =>
-        alert.affectedRouteIds?.some((id) => !alert.affectedLineIds?.includes(id)),
+      alerts()?.some(
+        (alert) =>
+          alert.affectedRouteIds?.some((id) => !alert.affectedLineIds?.includes(id)) ||
+          alert.affectedLineIds?.some((id) => !drawnLines()?.some((line) => line.id === id)),
       ),
     ),
   );

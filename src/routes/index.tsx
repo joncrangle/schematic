@@ -188,7 +188,11 @@ function HomeContent(props: HomeProps) {
 
   const nearbyCoordination = createNearbyCoordination(shellSession, nearbyFocus);
 
-  const seededRouteNames = useSeededRouteNames(() => resolvedAgency()?.manifest.id, snapshotAlerts);
+  const seededRouteNames = useSeededRouteNames(
+    () => resolvedAgency()?.manifest.id,
+    snapshotAlerts,
+    () => resolvedAgency()?.light?.lines,
+  );
 
   const servicePresentation = () => ({
     routeNaming: resolvedAgency()?.manifest,

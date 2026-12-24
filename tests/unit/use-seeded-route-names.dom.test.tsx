@@ -17,6 +17,7 @@ function mount(alerts: readonly AgencyAlert[], respond: () => Promise<Response> 
     names = useSeededRouteNames(
       () => "sample",
       () => alerts,
+      () => [],
     );
     return null;
   });

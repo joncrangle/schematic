@@ -201,12 +201,15 @@ function NetworkFavourites() {
   const getRouteMeta = (routeId: string): RouteMeta | undefined =>
     routesMap().get(routeId) || routeMetaCache[agencyId()]?.[routeId];
 
+  // Favourites are saved by route ID, which riders may never have seen.
+  const getShortName = (routeId: string) => getRouteMeta(routeId)?.shortName || routeId;
+
   const getRouteLabel = (routeId: string) => {
     const meta = getRouteMeta(routeId);
     if (meta?.longName) {
       return t("{{route}} {{name}}", { route: meta.shortName, name: meta.longName });
     }
-    return t("Route {{id}}", { id: routeId });
+    return t("Route {{id}}", { id: getShortName(routeId) });
   };
 
   const getRouteType = (routeId: string): SurfaceRouteType => {
@@ -357,7 +360,7 @@ function NetworkFavourites() {
                                 : "border-border bg-muted text-muted-foreground hover:bg-accent"
                             }`}
                           >
-                            <RouteBadge shortName={routeId} routeType={type()} />
+                            <RouteBadge shortName={getShortName(routeId)} routeType={type()} />
                             <Show when={getRouteMeta(routeId)?.longName}>
                               {(name) => <span>{name()}</span>}
                             </Show>
@@ -401,7 +404,7 @@ function NetworkFavourites() {
 
                         return (
                           <div class="inline-flex items-center gap-1.5 rounded-lg border border-info bg-accent px-2.5 py-1.5 text-xs font-semibold text-white shadow-xs">
-                            <RouteBadge shortName={routeId} routeType={type()} />
+                            <RouteBadge shortName={getShortName(routeId)} routeType={type()} />
                             <span>{getRouteLabel(routeId)}</span>
                             <button
                               type="button"

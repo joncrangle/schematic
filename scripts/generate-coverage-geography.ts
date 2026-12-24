@@ -484,17 +484,25 @@ function computeBounds(polygons: readonly GeoPolygon[]): CoverageRegion["bounds"
   return { minLon, maxLon, minLat, maxLat };
 }
 
+/** Downloads a file, trying again when the host is briefly unavailable. */
+async function download(url: string, triesLeft = 3): Promise<string> {
+  const response = await fetch(url).catch((error: unknown) => {
+    if (triesLeft === 0) throw error;
+  });
+  if (response?.ok) return response.text();
+  if (triesLeft === 0 || (response && response.status < 500 && response.status !== 429))
+    throw new Error(`Failed to download ${url}: ${response?.status} ${response?.statusText}`);
+  await new Promise((done) => setTimeout(done, 2 ** (4 - triesLeft) * 1000));
+  return download(url, triesLeft - 1);
+}
+
 async function loadSource(source: GeographySource, refresh: boolean): Promise<GeoJsonCollection> {
   mkdirSync(CACHE_DIR, { recursive: true });
   const cachePath = resolve(CACHE_DIR, `${source.id}.geojson`);
   if (!refresh && existsSync(cachePath)) {
     return JSON.parse(readFileSync(cachePath, "utf8")) as GeoJsonCollection;
   }
-  const response = await fetch(source.url);
-  if (!response.ok) {
-    throw new Error(`Failed to download ${source.url}: ${response.status} ${response.statusText}`);
-  }
-  const text = await response.text();
+  const text = await download(source.url);
   writeFileSync(cachePath, text);
   return JSON.parse(text) as GeoJsonCollection;
 }

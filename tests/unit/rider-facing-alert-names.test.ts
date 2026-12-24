@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { makeTestManifest } from "../helpers/agency-fixtures";
 import { makeAgencyAlert } from "../helpers/fixtures";
+import { stationBadgeName } from "~/domain/riderNames";
 import { interpretSnapshot } from "~/domain/interpretSnapshot";
 import type { GenericAlertTarget } from "~/agencies/types";
 import { toServiceAlerts, toUpcomingClosures } from "~/domain/serviceAlerts";
@@ -29,6 +30,26 @@ describe("rider-facing route names", () => {
     );
 
     expect(active?.badges[0]?.name).toBe("Harbour Line");
+  });
+
+  it("names an affected line the map doesn't draw by its seeded short name", () => {
+    const alert = makeAgencyAlert({ affectedLineIds: ["55501"], scope: "route" });
+
+    const [active] = toServiceAlerts([alert], { lines: [] }, presentation);
+
+    expect(active?.badges[0]?.name).toBe("12");
+  });
+
+  it("gives a drawn line the map's badge unless another route already goes by it", () => {
+    const sbs = new Map([
+      ["B44+", "B44-SBS"],
+      ["B44", "B44"],
+      ["764", "Green"],
+    ]);
+    const name = (lineId: string, badge: string) =>
+      stationBadgeName(lineId, {}, (id) => sbs.get(id), { name: "Local", badge });
+
+    expect([name("764", "Grn"), name("B44+", "B44")]).toEqual(["Grn", "B44-SBS"]);
   });
 });
 
