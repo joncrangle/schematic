@@ -1,0 +1,2349 @@
+{
+  "viewBoxWidth": 2071,
+  "viewBoxHeight": 2132,
+  "lines": [
+    {
+      "id": "TL-1",
+      "name": "Route 1",
+      "color": "#4249FF",
+      "points": [
+        {
+          "x": 1420,
+          "y": 960
+        },
+        {
+          "x": 1360,
+          "y": 1020
+        },
+        {
+          "x": 1280,
+          "y": 1020
+        },
+        {
+          "x": 1360,
+          "y": 1020
+        },
+        {
+          "x": 1420,
+          "y": 1080
+        },
+        {
+          "x": 1460,
+          "y": 1120
+        },
+        {
+          "x": 1540,
+          "y": 1120
+        },
+        {
+          "x": 1440,
+          "y": 1020
+        },
+        {
+          "x": 1440,
+          "y": 860
+        },
+        {
+          "x": 1660,
+          "y": 1080
+        },
+        {
+          "x": 1880,
+          "y": 1080
+        },
+        {
+          "x": 1800,
+          "y": 1160
+        },
+        {
+          "x": 1800,
+          "y": 1240
+        },
+        {
+          "x": 1740,
+          "y": 1180
+        },
+        {
+          "x": 1420,
+          "y": 1180
+        },
+        {
+          "x": 1360,
+          "y": 1120
+        }
+      ]
+    },
+    {
+      "id": "TL-3",
+      "name": "Route 2",
+      "color": "#FF0000",
+      "points": [
+        {
+          "x": 1420,
+          "y": 960
+        },
+        {
+          "x": 1360,
+          "y": 1020
+        },
+        {
+          "x": 1220,
+          "y": 1160
+        },
+        {
+          "x": 1200,
+          "y": 1160
+        },
+        {
+          "x": 960,
+          "y": 1400
+        },
+        {
+          "x": 960,
+          "y": 1480
+        },
+        {
+          "x": 940,
+          "y": 1500
+        },
+        {
+          "x": 940,
+          "y": 1620
+        },
+        {
+          "x": 900,
+          "y": 1660
+        },
+        {
+          "x": 900,
+          "y": 1680
+        },
+        {
+          "x": 780,
+          "y": 1680
+        },
+        {
+          "x": 660,
+          "y": 1560
+        },
+        {
+          "x": 660,
+          "y": 1380
+        },
+        {
+          "x": 700,
+          "y": 1340
+        },
+        {
+          "x": 760,
+          "y": 1340
+        },
+        {
+          "x": 920,
+          "y": 1180
+        },
+        {
+          "x": 920,
+          "y": 1160
+        },
+        {
+          "x": 1000,
+          "y": 1080
+        },
+        {
+          "x": 1100,
+          "y": 1080
+        },
+        {
+          "x": 1140,
+          "y": 1120
+        },
+        {
+          "x": 1360,
+          "y": 1120
+        }
+      ]
+    },
+    {
+      "id": "TL-5",
+      "name": "Route 3",
+      "color": "#2DB029",
+      "points": [
+        {
+          "x": 900,
+          "y": 1680
+        },
+        {
+          "x": 920,
+          "y": 1660
+        },
+        {
+          "x": 1060,
+          "y": 1660
+        },
+        {
+          "x": 1140,
+          "y": 1580
+        },
+        {
+          "x": 1560,
+          "y": 1580
+        },
+        {
+          "x": 1440,
+          "y": 1460
+        },
+        {
+          "x": 1440,
+          "y": 1440
+        },
+        {
+          "x": 1480,
+          "y": 1480
+        },
+        {
+          "x": 1480,
+          "y": 1720
+        },
+        {
+          "x": 1360,
+          "y": 1840
+        },
+        {
+          "x": 1360,
+          "y": 2060
+        },
+        {
+          "x": 1560,
+          "y": 1860
+        },
+        {
+          "x": 1600,
+          "y": 1860
+        },
+        {
+          "x": 1660,
+          "y": 1800
+        },
+        {
+          "x": 1660,
+          "y": 1580
+        }
+      ]
+    },
+    {
+      "id": "TL-7",
+      "name": "Route 4",
+      "color": "#FFDE08",
+      "points": [
+        {
+          "x": 1420,
+          "y": 960
+        },
+        {
+          "x": 1360,
+          "y": 1020
+        },
+        {
+          "x": 1220,
+          "y": 880
+        },
+        {
+          "x": 1200,
+          "y": 880
+        },
+        {
+          "x": 1140,
+          "y": 820
+        },
+        {
+          "x": 1140,
+          "y": 180
+        },
+        {
+          "x": 1100,
+          "y": 220
+        },
+        {
+          "x": 1100,
+          "y": 800
+        },
+        {
+          "x": 1080,
+          "y": 780
+        },
+        {
+          "x": 920,
+          "y": 780
+        },
+        {
+          "x": 840,
+          "y": 700
+        },
+        {
+          "x": 760,
+          "y": 700
+        },
+        {
+          "x": 960,
+          "y": 500
+        },
+        {
+          "x": 960,
+          "y": 440
+        },
+        {
+          "x": 900,
+          "y": 500
+        },
+        {
+          "x": 900,
+          "y": 680
+        },
+        {
+          "x": 1000,
+          "y": 680
+        },
+        {
+          "x": 1220,
+          "y": 900
+        },
+        {
+          "x": 1360,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "TL-8",
+      "name": "Route 5",
+      "color": "#B5651D",
+      "points": [
+        {
+          "x": 900,
+          "y": 1680
+        },
+        {
+          "x": 940,
+          "y": 1640
+        },
+        {
+          "x": 940,
+          "y": 1620
+        },
+        {
+          "x": 920,
+          "y": 1600
+        },
+        {
+          "x": 780,
+          "y": 1600
+        },
+        {
+          "x": 740,
+          "y": 1560
+        },
+        {
+          "x": 740,
+          "y": 1520
+        },
+        {
+          "x": 700,
+          "y": 1560
+        },
+        {
+          "x": 600,
+          "y": 1560
+        },
+        {
+          "x": 480,
+          "y": 1680
+        },
+        {
+          "x": 280,
+          "y": 1680
+        },
+        {
+          "x": 200,
+          "y": 1760
+        },
+        {
+          "x": 200,
+          "y": 1860
+        },
+        {
+          "x": 340,
+          "y": 2000
+        },
+        {
+          "x": 440,
+          "y": 2000
+        },
+        {
+          "x": 580,
+          "y": 1860
+        },
+        {
+          "x": 740,
+          "y": 1860
+        },
+        {
+          "x": 840,
+          "y": 1760
+        },
+        {
+          "x": 860,
+          "y": 1760
+        }
+      ]
+    },
+    {
+      "id": "TL-13",
+      "name": "Route 6",
+      "color": "#FF860D",
+      "points": [
+        {
+          "x": 1420,
+          "y": 960
+        },
+        {
+          "x": 1020,
+          "y": 1360
+        },
+        {
+          "x": 1020,
+          "y": 1440
+        },
+        {
+          "x": 1180,
+          "y": 1280
+        },
+        {
+          "x": 1180,
+          "y": 260
+        },
+        {
+          "x": 1320,
+          "y": 120
+        },
+        {
+          "x": 1320,
+          "y": 100
+        },
+        {
+          "x": 1160,
+          "y": 260
+        },
+        {
+          "x": 1160,
+          "y": 340
+        },
+        {
+          "x": 960,
+          "y": 540
+        },
+        {
+          "x": 960,
+          "y": 1480
+        }
+      ]
+    },
+    {
+      "id": "TL-9",
+      "name": "Route 7",
+      "color": "#9935B8",
+      "points": [
+        {
+          "x": 1420,
+          "y": 960
+        },
+        {
+          "x": 1520,
+          "y": 960
+        },
+        {
+          "x": 1460,
+          "y": 1020
+        },
+        {
+          "x": 1360,
+          "y": 1020
+        },
+        {
+          "x": 1340,
+          "y": 1040
+        },
+        {
+          "x": 1340,
+          "y": 1200
+        },
+        {
+          "x": 1200,
+          "y": 1340
+        },
+        {
+          "x": 1200,
+          "y": 1440
+        },
+        {
+          "x": 1120,
+          "y": 1520
+        },
+        {
+          "x": 1120,
+          "y": 1720
+        },
+        {
+          "x": 1040,
+          "y": 1800
+        },
+        {
+          "x": 1040,
+          "y": 1860
+        },
+        {
+          "x": 900,
+          "y": 1720
+        },
+        {
+          "x": 900,
+          "y": 1680
+        },
+        {
+          "x": 1100,
+          "y": 1480
+        },
+        {
+          "x": 1100,
+          "y": 1080
+        },
+        {
+          "x": 1140,
+          "y": 1040
+        },
+        {
+          "x": 1500,
+          "y": 1040
+        }
+      ]
+    },
+    {
+      "id": "TL-10",
+      "name": "Route 8",
+      "color": "#E0242A",
+      "points": [
+        {
+          "x": 1120,
+          "y": 1580
+        },
+        {
+          "x": 1120,
+          "y": 1720
+        },
+        {
+          "x": 1100,
+          "y": 1740
+        },
+        {
+          "x": 1100,
+          "y": 1920
+        },
+        {
+          "x": 1120,
+          "y": 1940
+        },
+        {
+          "x": 1320,
+          "y": 1940
+        },
+        {
+          "x": 1240,
+          "y": 1860
+        },
+        {
+          "x": 1040,
+          "y": 1860
+        },
+        {
+          "x": 980,
+          "y": 1800
+        },
+        {
+          "x": 980,
+          "y": 1740
+        },
+        {
+          "x": 1040,
+          "y": 1680
+        },
+        {
+          "x": 1040,
+          "y": 1580
+        }
+      ]
+    },
+    {
+      "id": "TL-11",
+      "name": "Grocery Cart",
+      "color": "#F556E0",
+      "points": [
+        {
+          "x": 1200,
+          "y": 1080
+        },
+        {
+          "x": 780,
+          "y": 1500
+        },
+        {
+          "x": 780,
+          "y": 1600
+        },
+        {
+          "x": 960,
+          "y": 1420
+        },
+        {
+          "x": 960,
+          "y": 440
+        },
+        {
+          "x": 1320,
+          "y": 800
+        },
+        {
+          "x": 1320,
+          "y": 1940
+        },
+        {
+          "x": 1360,
+          "y": 1900
+        },
+        {
+          "x": 1360,
+          "y": 1020
+        },
+        {
+          "x": 1600,
+          "y": 1260
+        },
+        {
+          "x": 1600,
+          "y": 1860
+        },
+        {
+          "x": 1700,
+          "y": 1760
+        },
+        {
+          "x": 1700,
+          "y": 1080
+        },
+        {
+          "x": 1560,
+          "y": 940
+        },
+        {
+          "x": 1560,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "TL-15",
+      "name": "Night Crawler",
+      "color": "#8C8C8C",
+      "points": [
+        {
+          "x": 1200,
+          "y": 1080
+        },
+        {
+          "x": 1320,
+          "y": 960
+        },
+        {
+          "x": 1320,
+          "y": 200
+        },
+        {
+          "x": 1420,
+          "y": 300
+        },
+        {
+          "x": 1420,
+          "y": 960
+        },
+        {
+          "x": 900,
+          "y": 1480
+        },
+        {
+          "x": 900,
+          "y": 1680
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transfer",
+      "name": "Muehlberger Travel Center",
+      "x": 1420,
+      "y": 960,
+      "lines": ["TL-1", "TL-3", "TL-7", "TL-13", "TL-9", "TL-15"],
+      "label": {
+        "x": 1404,
+        "y": 965,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "third-broad",
+      "name": "Third & Broad",
+      "x": 1280,
+      "y": 1020,
+      "lines": ["TL-1"],
+      "label": {
+        "x": 1264,
+        "y": 1025,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sixth-bluff",
+      "name": "Sixth & Bluff",
+      "x": 1360,
+      "y": 1120,
+      "lines": ["TL-1", "TL-3"],
+      "label": {
+        "x": 1376,
+        "y": 1125,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "midtown",
+      "name": "Midtown Manor",
+      "x": 1360,
+      "y": 1020,
+      "lines": ["TL-1", "TL-3", "TL-7", "TL-9", "TL-11"],
+      "label": {
+        "x": 1376,
+        "y": 1025,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "seventh-scott",
+      "name": "Seventh & Scott",
+      "x": 1420,
+      "y": 1080,
+      "lines": ["TL-1"],
+      "label": {
+        "x": 1436,
+        "y": 1085,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "twelfth-indiana",
+      "name": "Twelfth & Indiana",
+      "x": 1540,
+      "y": 1120,
+      "lines": ["TL-1"],
+      "label": {
+        "x": 1556,
+        "y": 1125,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wichita-mlk",
+      "name": "Wichita & Martin Luther King",
+      "x": 1440,
+      "y": 860,
+      "lines": ["TL-1"],
+      "label": {
+        "x": 1456,
+        "y": 865,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "thompson-trout",
+      "name": "Thompson & Trout",
+      "x": 1880,
+      "y": 1080,
+      "lines": ["TL-1"],
+      "label": {
+        "x": 1896,
+        "y": 1085,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "east-scott",
+      "name": "East Scott & Windthorst",
+      "x": 1800,
+      "y": 1240,
+      "lines": ["TL-1"],
+      "label": {
+        "x": 1816,
+        "y": 1245,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "broad-thirteenth",
+      "name": "Broad & Thirteenth",
+      "x": 1420,
+      "y": 1180,
+      "lines": ["TL-1"],
+      "label": {
+        "x": 1436,
+        "y": 1185,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ninth-harrison",
+      "name": "Ninth & Harrison",
+      "x": 1200,
+      "y": 1160,
+      "lines": ["TL-3"],
+      "label": {
+        "x": 1216,
+        "y": 1165,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kemp-avenue-t",
+      "name": "Kemp & Avenue T",
+      "x": 960,
+      "y": 1480,
+      "lines": ["TL-3", "TL-13"],
+      "label": {
+        "x": 976,
+        "y": 1485,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "maplewood-kemp",
+      "name": "Maplewood & Kemp",
+      "x": 940,
+      "y": 1620,
+      "lines": ["TL-3", "TL-8"],
+      "label": {
+        "x": 956,
+        "y": 1625,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sikes",
+      "name": "Sikes Center Mall",
+      "x": 900,
+      "y": 1680,
+      "lines": ["TL-3", "TL-5", "TL-8", "TL-9", "TL-15"],
+      "label": {
+        "x": 916,
+        "y": 1685,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "call-field",
+      "name": "Call Field & Gossett",
+      "x": 780,
+      "y": 1680,
+      "lines": ["TL-3"],
+      "label": {
+        "x": 764,
+        "y": 1685,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "seymour-ruskin",
+      "name": "Seymour Road & Ruskin",
+      "x": 660,
+      "y": 1380,
+      "lines": ["TL-3"],
+      "label": {
+        "x": 676,
+        "y": 1385,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "seymour-colquitt",
+      "name": "Seymour Road & Colquitt",
+      "x": 760,
+      "y": 1340,
+      "lines": ["TL-3"],
+      "label": {
+        "x": 776,
+        "y": 1345,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "beverly-ninth",
+      "name": "Beverly & Ninth",
+      "x": 920,
+      "y": 1160,
+      "lines": ["TL-3"],
+      "label": {
+        "x": 936,
+        "y": 1165,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fifth-fillmore",
+      "name": "Fifth & Fillmore",
+      "x": 1100,
+      "y": 1080,
+      "lines": ["TL-3", "TL-9"],
+      "label": {
+        "x": 1084,
+        "y": 1085,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "midwestern-taft",
+      "name": "Midwestern & Taft",
+      "x": 1060,
+      "y": 1660,
+      "lines": ["TL-5"],
+      "label": {
+        "x": 1076,
+        "y": 1665,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "armory",
+      "name": "Armory & Midwestern",
+      "x": 1560,
+      "y": 1580,
+      "lines": ["TL-5"],
+      "label": {
+        "x": 1544,
+        "y": 1585,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "holliday-dodge",
+      "name": "Holliday & Dodge",
+      "x": 1440,
+      "y": 1440,
+      "lines": ["TL-5"],
+      "label": {
+        "x": 1456,
+        "y": 1445,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "work-services",
+      "name": "Work Services Corporation",
+      "x": 1480,
+      "y": 1720,
+      "lines": ["TL-5"],
+      "label": {
+        "x": 1496,
+        "y": 1725,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "park-stone",
+      "name": "Park Stone on Rathgeber",
+      "x": 1360,
+      "y": 2060,
+      "lines": ["TL-5"],
+      "label": {
+        "x": 1376,
+        "y": 2065,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bonny",
+      "name": "Bonny & Loch Lomond",
+      "x": 1600,
+      "y": 1860,
+      "lines": ["TL-5", "TL-11"],
+      "label": {
+        "x": 1616,
+        "y": 1865,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "clinics",
+      "name": "Clinics of North Texas",
+      "x": 1660,
+      "y": 1580,
+      "lines": ["TL-5"],
+      "label": {
+        "x": 1676,
+        "y": 1585,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "central-n8th",
+      "name": "Central Freeway & N 8th",
+      "x": 1200,
+      "y": 880,
+      "lines": ["TL-7"],
+      "label": {
+        "x": 1216,
+        "y": 885,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "burk-fairfax",
+      "name": "Burk Road & Fairfax",
+      "x": 1140,
+      "y": 180,
+      "lines": ["TL-7"],
+      "label": {
+        "x": 1156,
+        "y": 185,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "iowa-park-kenley",
+      "name": "Iowa Park Road & Kenley",
+      "x": 1100,
+      "y": 800,
+      "lines": ["TL-7"],
+      "label": {
+        "x": 1116,
+        "y": 805,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "iowa-park-beverly",
+      "name": "Iowa Park Road & Beverly",
+      "x": 920,
+      "y": 780,
+      "lines": ["TL-7"],
+      "label": {
+        "x": 936,
+        "y": 785,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "covington-duty",
+      "name": "Covington & Duty",
+      "x": 760,
+      "y": 700,
+      "lines": ["TL-7"],
+      "label": {
+        "x": 776,
+        "y": 705,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-airport",
+      "name": "Walmart on Airport Drive",
+      "x": 960,
+      "y": 440,
+      "lines": ["TL-7", "TL-11"],
+      "label": {
+        "x": 976,
+        "y": 445,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "loop-mansur",
+      "name": "Loop Eleven & Mansur",
+      "x": 900,
+      "y": 680,
+      "lines": ["TL-7"],
+      "label": {
+        "x": 884,
+        "y": 685,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "maurine-ridgeway",
+      "name": "Maurine & Ridgeway",
+      "x": 1000,
+      "y": 680,
+      "lines": ["TL-7"],
+      "label": {
+        "x": 1016,
+        "y": 685,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "north-scott",
+      "name": "North Scott & Lincoln",
+      "x": 1360,
+      "y": 900,
+      "lines": ["TL-7"],
+      "label": {
+        "x": 1376,
+        "y": 905,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "maplewood-walmart",
+      "name": "Walmart on Maplewood",
+      "x": 780,
+      "y": 1600,
+      "lines": ["TL-8", "TL-11"],
+      "label": {
+        "x": 796,
+        "y": 1605,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kell-colquitt",
+      "name": "Kell West & Colquitt",
+      "x": 740,
+      "y": 1520,
+      "lines": ["TL-8"],
+      "label": {
+        "x": 756,
+        "y": 1525,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "social-security",
+      "name": "Social Security Administration",
+      "x": 600,
+      "y": 1560,
+      "lines": ["TL-8"],
+      "label": {
+        "x": 616,
+        "y": 1565,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "united-clinic",
+      "name": "United Regional Clinic",
+      "x": 280,
+      "y": 1680,
+      "lines": ["TL-8"],
+      "label": {
+        "x": 296,
+        "y": 1685,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "southwest-memorial",
+      "name": "Southwest Parkway & Memorial",
+      "x": 200,
+      "y": 1860,
+      "lines": ["TL-8"],
+      "label": {
+        "x": 216,
+        "y": 1865,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "langford",
+      "name": "Langford & Lakefront",
+      "x": 440,
+      "y": 2000,
+      "lines": ["TL-8"],
+      "label": {
+        "x": 456,
+        "y": 2005,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bridge-creek",
+      "name": "Bridge Creek Post Office",
+      "x": 740,
+      "y": 1860,
+      "lines": ["TL-8"],
+      "label": {
+        "x": 756,
+        "y": 1865,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kemp-montgomery",
+      "name": "Kemp & East Montgomery",
+      "x": 860,
+      "y": 1760,
+      "lines": ["TL-8"],
+      "label": {
+        "x": 876,
+        "y": 1765,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "parker-square",
+      "name": "Parker Square",
+      "x": 1020,
+      "y": 1440,
+      "lines": ["TL-13"],
+      "label": {
+        "x": 1036,
+        "y": 1445,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sheppard-gate",
+      "name": "Sheppard AFB Main Gate",
+      "x": 1180,
+      "y": 260,
+      "lines": ["TL-13"],
+      "label": {
+        "x": 1196,
+        "y": 265,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tumbleweed",
+      "name": "Tumbleweed, Sheppard AFB",
+      "x": 1320,
+      "y": 100,
+      "lines": ["TL-13"],
+      "label": {
+        "x": 1336,
+        "y": 105,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sheppard-access",
+      "name": "Sheppard Access & Enterprise",
+      "x": 1160,
+      "y": 340,
+      "lines": ["TL-13"],
+      "label": {
+        "x": 1176,
+        "y": 345,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "seventh-indiana",
+      "name": "Seventh & Indiana",
+      "x": 1520,
+      "y": 960,
+      "lines": ["TL-9"],
+      "label": {
+        "x": 1536,
+        "y": 965,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "united-regional",
+      "name": "United Regional Hospital",
+      "x": 1340,
+      "y": 1200,
+      "lines": ["TL-9"],
+      "label": {
+        "x": 1356,
+        "y": 1205,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harrison-berkeley",
+      "name": "Harrison & Berkeley",
+      "x": 1200,
+      "y": 1440,
+      "lines": ["TL-9"],
+      "label": {
+        "x": 1216,
+        "y": 1445,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "honors",
+      "name": "Honors House on Taft",
+      "x": 1120,
+      "y": 1720,
+      "lines": ["TL-9", "TL-10"],
+      "label": {
+        "x": 1136,
+        "y": 1725,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "heritage",
+      "name": "Heritage Church",
+      "x": 1040,
+      "y": 1860,
+      "lines": ["TL-9", "TL-10"],
+      "label": {
+        "x": 1056,
+        "y": 1865,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "seventh-ohio",
+      "name": "Seventh & Ohio",
+      "x": 1500,
+      "y": 1040,
+      "lines": ["TL-9"],
+      "label": {
+        "x": 1516,
+        "y": 1045,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "moffett",
+      "name": "Moffett Library, MSU",
+      "x": 1120,
+      "y": 1580,
+      "lines": ["TL-10"],
+      "label": {
+        "x": 1136,
+        "y": 1585,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mustangs",
+      "name": "Mustangs Village",
+      "x": 1100,
+      "y": 1920,
+      "lines": ["TL-10"],
+      "label": {
+        "x": 1116,
+        "y": 1925,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-greenbriar",
+      "name": "Walmart on Greenbriar",
+      "x": 1320,
+      "y": 1940,
+      "lines": ["TL-10", "TL-11"],
+      "label": {
+        "x": 1336,
+        "y": 1945,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vernon-college",
+      "name": "Vernon College",
+      "x": 980,
+      "y": 1740,
+      "lines": ["TL-10"],
+      "label": {
+        "x": 996,
+        "y": 1745,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "comanche",
+      "name": "Comanche & Killingsworth",
+      "x": 1040,
+      "y": 1580,
+      "lines": ["TL-10"],
+      "label": {
+        "x": 1024,
+        "y": 1585,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "transit-barn",
+      "name": "Transit Barn",
+      "x": 1200,
+      "y": 1080,
+      "lines": ["TL-11", "TL-15"],
+      "label": {
+        "x": 1216,
+        "y": 1085,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rosewood-humphreys",
+      "name": "North Rosewood & Humphreys",
+      "x": 1700,
+      "y": 1080,
+      "lines": ["TL-11"],
+      "label": {
+        "x": 1712,
+        "y": 1104,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "duncan-mill",
+      "name": "Duncan & North Mill",
+      "x": 1560,
+      "y": 880,
+      "lines": ["TL-11"],
+      "label": {
+        "x": 1576,
+        "y": 885,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sheppard-inn",
+      "name": "Sheppard Inn",
+      "x": 1320,
+      "y": 200,
+      "lines": ["TL-15"],
+      "label": {
+        "x": 1336,
+        "y": 205,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "TL-1": [
+      "transfer",
+      "third-broad",
+      "midtown",
+      "seventh-scott",
+      "twelfth-indiana",
+      "wichita-mlk",
+      "thompson-trout",
+      "east-scott",
+      "broad-thirteenth",
+      "sixth-bluff"
+    ],
+    "TL-3": [
+      "transfer",
+      "midtown",
+      "ninth-harrison",
+      "kemp-avenue-t",
+      "maplewood-kemp",
+      "sikes",
+      "call-field",
+      "seymour-ruskin",
+      "seymour-colquitt",
+      "beverly-ninth",
+      "fifth-fillmore",
+      "sixth-bluff"
+    ],
+    "TL-5": [
+      "sikes",
+      "midwestern-taft",
+      "armory",
+      "holliday-dodge",
+      "work-services",
+      "park-stone",
+      "bonny",
+      "clinics"
+    ],
+    "TL-7": [
+      "transfer",
+      "midtown",
+      "central-n8th",
+      "burk-fairfax",
+      "iowa-park-kenley",
+      "iowa-park-beverly",
+      "covington-duty",
+      "walmart-airport",
+      "loop-mansur",
+      "maurine-ridgeway",
+      "north-scott"
+    ],
+    "TL-8": [
+      "sikes",
+      "maplewood-kemp",
+      "maplewood-walmart",
+      "kell-colquitt",
+      "social-security",
+      "united-clinic",
+      "southwest-memorial",
+      "langford",
+      "bridge-creek",
+      "kemp-montgomery"
+    ],
+    "TL-13": [
+      "transfer",
+      "parker-square",
+      "sheppard-gate",
+      "tumbleweed",
+      "sheppard-access",
+      "kemp-avenue-t"
+    ],
+    "TL-9": [
+      "transfer",
+      "seventh-indiana",
+      "midtown",
+      "united-regional",
+      "harrison-berkeley",
+      "honors",
+      "heritage",
+      "sikes",
+      "fifth-fillmore",
+      "seventh-ohio"
+    ],
+    "TL-10": [
+      "moffett",
+      "honors",
+      "mustangs",
+      "walmart-greenbriar",
+      "heritage",
+      "vernon-college",
+      "comanche"
+    ],
+    "TL-11": [
+      "transit-barn",
+      "maplewood-walmart",
+      "walmart-airport",
+      "walmart-greenbriar",
+      "midtown",
+      "bonny",
+      "rosewood-humphreys",
+      "duncan-mill"
+    ],
+    "TL-15": ["transit-barn", "sheppard-inn", "transfer", "sikes"]
+  },
+  "stationAliases": {
+    "id:TL-117": "transfer",
+    "id:TL-118": "transfer",
+    "id:TL-188": "transfer",
+    "id:TL-289": "transfer",
+    "id:TL-302": "transfer",
+    "id:TL-374": "transfer",
+    "id:TL-49": "third-broad",
+    "id:TL-96": "sixth-bluff",
+    "id:TL-137": "sixth-bluff",
+    "id:TL-50": "midtown",
+    "id:TL-98": "midtown",
+    "id:TL-189": "midtown",
+    "id:TL-306": "midtown",
+    "id:TL-365": "midtown",
+    "id:TL-51": "seventh-scott",
+    "id:TL-54": "twelfth-indiana",
+    "id:TL-59": "wichita-mlk",
+    "id:TL-74": "thompson-trout",
+    "id:TL-84": "east-scott",
+    "id:TL-94": "broad-thirteenth",
+    "id:TL-102": "ninth-harrison",
+    "id:TL-108": "kemp-avenue-t",
+    "id:TL-301": "kemp-avenue-t",
+    "id:TL-109": "maplewood-kemp",
+    "id:TL-243": "maplewood-kemp",
+    "id:TL-111": "sikes",
+    "id:TL-138": "sikes",
+    "id:TL-242": "sikes",
+    "id:TL-332": "sikes",
+    "id:TL-375": "sikes",
+    "id:TL-113": "call-field",
+    "id:TL-119": "seymour-ruskin",
+    "id:TL-121": "seymour-colquitt",
+    "id:TL-125": "beverly-ninth",
+    "id:TL-134": "fifth-fillmore",
+    "id:TL-341": "fifth-fillmore",
+    "id:TL-141": "midwestern-taft",
+    "id:TL-148": "armory",
+    "id:TL-155": "holliday-dodge",
+    "id:TL-160": "work-services",
+    "id:TL-168": "park-stone",
+    "id:TL-172": "bonny",
+    "id:TL-366": "bonny",
+    "id:TL-177": "clinics",
+    "id:TL-191": "central-n8th",
+    "id:TL-201": "burk-fairfax",
+    "id:TL-211": "iowa-park-kenley",
+    "id:TL-214": "iowa-park-beverly",
+    "id:TL-217": "covington-duty",
+    "id:TL-227": "walmart-airport",
+    "id:TL-362": "walmart-airport",
+    "id:TL-230": "loop-mansur",
+    "id:TL-234": "maurine-ridgeway",
+    "id:TL-241": "north-scott",
+    "id:TL-245": "maplewood-walmart",
+    "id:TL-361": "maplewood-walmart",
+    "id:TL-250": "kell-colquitt",
+    "id:TL-251": "social-security",
+    "id:TL-258": "united-clinic",
+    "id:TL-264": "southwest-memorial",
+    "id:TL-275": "langford",
+    "id:TL-285": "bridge-creek",
+    "id:TL-288": "kemp-montgomery",
+    "id:TL-291": "parker-square",
+    "id:TL-292": "sheppard-gate",
+    "id:TL-296": "tumbleweed",
+    "id:TL-300": "sheppard-access",
+    "id:TL-303": "seventh-indiana",
+    "id:TL-310": "united-regional",
+    "id:TL-317": "harrison-berkeley",
+    "id:TL-323": "honors",
+    "id:TL-348": "honors",
+    "id:TL-326": "heritage",
+    "id:TL-353": "heritage",
+    "id:TL-345": "seventh-ohio",
+    "id:TL-346": "moffett",
+    "id:TL-350": "mustangs",
+    "id:TL-352": "walmart-greenbriar",
+    "id:TL-363": "walmart-greenbriar",
+    "id:TL-357": "vernon-college",
+    "id:TL-359": "comanche",
+    "id:TL-360": "transit-barn",
+    "id:TL-372": "transit-barn",
+    "id:TL-367": "rosewood-humphreys",
+    "id:TL-368": "duncan-mill",
+    "id:TL-373": "sheppard-inn"
+  },
+  "stationIndex": [
+    {
+      "id": "TL-148",
+      "schematicId": "armory",
+      "name": "Armory & Midwestern",
+      "lat": 33.876812,
+      "lon": -98.485508,
+      "lines": ["TL-5"],
+      "platformIds": ["TL-148"],
+      "departureRouteIds": ["TL-5"]
+    },
+    {
+      "id": "TL-125",
+      "schematicId": "beverly-ninth",
+      "name": "Beverly & Ninth",
+      "lat": 33.903773,
+      "lon": -98.531499,
+      "lines": ["TL-3"],
+      "platformIds": ["TL-125"],
+      "departureRouteIds": ["TL-3"]
+    },
+    {
+      "id": "bonny",
+      "schematicId": "bonny",
+      "name": "Bonny & Loch Lomond",
+      "lat": 33.857577,
+      "lon": -98.482937,
+      "lines": ["TL-11", "TL-5"],
+      "platformIds": ["TL-172", "TL-366"],
+      "departureRouteIds": ["TL-11", "TL-5"]
+    },
+    {
+      "id": "TL-285",
+      "schematicId": "bridge-creek",
+      "name": "Bridge Creek Post Office",
+      "lat": 33.857695,
+      "lon": -98.544806,
+      "lines": ["TL-8"],
+      "platformIds": ["TL-285"],
+      "departureRouteIds": ["TL-8"]
+    },
+    {
+      "id": "TL-94",
+      "schematicId": "broad-thirteenth",
+      "name": "Broad & Thirteenth",
+      "lat": 33.903346,
+      "lon": -98.495488,
+      "lines": ["TL-1"],
+      "platformIds": ["TL-94"],
+      "departureRouteIds": ["TL-1"]
+    },
+    {
+      "id": "TL-201",
+      "schematicId": "burk-fairfax",
+      "name": "Burk Road & Fairfax",
+      "lat": 33.969553,
+      "lon": -98.51623,
+      "lines": ["TL-7"],
+      "platformIds": ["TL-201"],
+      "departureRouteIds": ["TL-7"]
+    },
+    {
+      "id": "TL-113",
+      "schematicId": "call-field",
+      "name": "Call Field & Gossett",
+      "lat": 33.871396,
+      "lon": -98.542064,
+      "lines": ["TL-3"],
+      "platformIds": ["TL-113"],
+      "departureRouteIds": ["TL-3"]
+    },
+    {
+      "id": "TL-191",
+      "schematicId": "central-n8th",
+      "name": "Central Freeway & N 8th",
+      "lat": 33.922583,
+      "lon": -98.511217,
+      "lines": ["TL-7"],
+      "platformIds": ["TL-191"],
+      "departureRouteIds": ["TL-7"]
+    },
+    {
+      "id": "TL-177",
+      "schematicId": "clinics",
+      "name": "Clinics of North Texas",
+      "lat": 33.875818,
+      "lon": -98.478386,
+      "lines": ["TL-5"],
+      "platformIds": ["TL-177"],
+      "departureRouteIds": ["TL-5"]
+    },
+    {
+      "id": "TL-359",
+      "schematicId": "comanche",
+      "name": "Comanche & Killingsworth",
+      "lat": 33.875215,
+      "lon": -98.522286,
+      "lines": ["TL-10"],
+      "platformIds": ["TL-359"],
+      "departureRouteIds": ["TL-10"]
+    },
+    {
+      "id": "TL-217",
+      "schematicId": "covington-duty",
+      "name": "Covington & Duty",
+      "lat": 33.935266,
+      "lon": -98.54261,
+      "lines": ["TL-7"],
+      "platformIds": ["TL-217"],
+      "departureRouteIds": ["TL-7"]
+    },
+    {
+      "id": "TL-368",
+      "schematicId": "duncan-mill",
+      "name": "Duncan & North Mill",
+      "lat": 33.922091,
+      "lon": -98.485899,
+      "lines": ["TL-11"],
+      "platformIds": ["TL-368"],
+      "departureRouteIds": ["TL-11"]
+    },
+    {
+      "id": "TL-84",
+      "schematicId": "east-scott",
+      "name": "East Scott & Windthorst",
+      "lat": 33.89913,
+      "lon": -98.468627,
+      "lines": ["TL-1"],
+      "platformIds": ["TL-84"],
+      "departureRouteIds": ["TL-1"]
+    },
+    {
+      "id": "fifth-fillmore",
+      "schematicId": "fifth-fillmore",
+      "name": "Fifth & Fillmore",
+      "lat": 33.909517,
+      "lon": -98.518617,
+      "lines": ["TL-3", "TL-9"],
+      "platformIds": ["TL-134", "TL-341"],
+      "departureRouteIds": ["TL-3", "TL-9"]
+    },
+    {
+      "id": "TL-317",
+      "schematicId": "harrison-berkeley",
+      "name": "Harrison & Berkeley",
+      "lat": 33.885305,
+      "lon": -98.512033,
+      "lines": ["TL-9"],
+      "platformIds": ["TL-317"],
+      "departureRouteIds": ["TL-9"]
+    },
+    {
+      "id": "heritage",
+      "schematicId": "heritage",
+      "name": "Heritage Church",
+      "lat": 33.857468,
+      "lon": -98.522673,
+      "lines": ["TL-10", "TL-9"],
+      "platformIds": ["TL-326", "TL-353"],
+      "departureRouteIds": ["TL-10", "TL-9"]
+    },
+    {
+      "id": "TL-155",
+      "schematicId": "holliday-dodge",
+      "name": "Holliday & Dodge",
+      "lat": 33.886174,
+      "lon": -98.494467,
+      "lines": ["TL-5"],
+      "platformIds": ["TL-155"],
+      "departureRouteIds": ["TL-5"]
+    },
+    {
+      "id": "honors",
+      "schematicId": "honors",
+      "name": "Honors House on Taft",
+      "lat": 33.868859,
+      "lon": -98.518452,
+      "lines": ["TL-10", "TL-9"],
+      "platformIds": ["TL-323", "TL-348"],
+      "departureRouteIds": ["TL-10", "TL-9"]
+    },
+    {
+      "id": "TL-214",
+      "schematicId": "iowa-park-beverly",
+      "name": "Iowa Park Road & Beverly",
+      "lat": 33.930013,
+      "lon": -98.531761,
+      "lines": ["TL-7"],
+      "platformIds": ["TL-214"],
+      "departureRouteIds": ["TL-7"]
+    },
+    {
+      "id": "TL-211",
+      "schematicId": "iowa-park-kenley",
+      "name": "Iowa Park Road & Kenley",
+      "lat": 33.927869,
+      "lon": -98.517881,
+      "lines": ["TL-7"],
+      "platformIds": ["TL-211"],
+      "departureRouteIds": ["TL-7"]
+    },
+    {
+      "id": "TL-250",
+      "schematicId": "kell-colquitt",
+      "name": "Kell West & Colquitt",
+      "lat": 33.880419,
+      "lon": -98.544021,
+      "lines": ["TL-8"],
+      "platformIds": ["TL-250"],
+      "departureRouteIds": ["TL-8"]
+    },
+    {
+      "id": "kemp-avenue-t",
+      "schematicId": "kemp-avenue-t",
+      "name": "Kemp & Avenue T",
+      "lat": 33.883358,
+      "lon": -98.528651,
+      "lines": ["TL-13", "TL-3"],
+      "platformIds": ["TL-108", "TL-301"],
+      "departureRouteIds": ["TL-13", "TL-3"]
+    },
+    {
+      "id": "TL-288",
+      "schematicId": "kemp-montgomery",
+      "name": "Kemp & East Montgomery",
+      "lat": 33.864614,
+      "lon": -98.535796,
+      "lines": ["TL-8"],
+      "platformIds": ["TL-288"],
+      "departureRouteIds": ["TL-8"]
+    },
+    {
+      "id": "TL-275",
+      "schematicId": "langford",
+      "name": "Langford & Lakefront",
+      "lat": 33.848974,
+      "lon": -98.565912,
+      "lines": ["TL-8"],
+      "platformIds": ["TL-275"],
+      "departureRouteIds": ["TL-8"]
+    },
+    {
+      "id": "TL-230",
+      "schematicId": "loop-mansur",
+      "name": "Loop Eleven & Mansur",
+      "lat": 33.93675,
+      "lon": -98.53333,
+      "lines": ["TL-7"],
+      "platformIds": ["TL-230"],
+      "departureRouteIds": ["TL-7"]
+    },
+    {
+      "id": "maplewood-kemp",
+      "schematicId": "maplewood-kemp",
+      "name": "Maplewood & Kemp",
+      "lat": 33.874317,
+      "lon": -98.529812,
+      "lines": ["TL-3", "TL-8"],
+      "platformIds": ["TL-109", "TL-243"],
+      "departureRouteIds": ["TL-3", "TL-8"]
+    },
+    {
+      "id": "TL-234",
+      "schematicId": "maurine-ridgeway",
+      "name": "Maurine & Ridgeway",
+      "lat": 33.93625,
+      "lon": -98.525268,
+      "lines": ["TL-7"],
+      "platformIds": ["TL-234"],
+      "departureRouteIds": ["TL-7"]
+    },
+    {
+      "id": "midtown",
+      "schematicId": "midtown",
+      "name": "Midtown Manor",
+      "lat": 33.912246,
+      "lon": -98.499203,
+      "lines": ["TL-1", "TL-11", "TL-3", "TL-7", "TL-9"],
+      "platformIds": ["TL-189", "TL-306", "TL-365", "TL-50", "TL-98"],
+      "departureRouteIds": ["TL-1", "TL-11", "TL-3", "TL-7", "TL-9"]
+    },
+    {
+      "id": "TL-141",
+      "schematicId": "midwestern-taft",
+      "name": "Midwestern & Taft",
+      "lat": 33.870396,
+      "lon": -98.519329,
+      "lines": ["TL-5"],
+      "platformIds": ["TL-141"],
+      "departureRouteIds": ["TL-5"]
+    },
+    {
+      "id": "TL-346",
+      "schematicId": "moffett",
+      "name": "Moffett Library, MSU",
+      "lat": 33.875191,
+      "lon": -98.518888,
+      "lines": ["TL-10"],
+      "platformIds": ["TL-346"],
+      "departureRouteIds": ["TL-10"]
+    },
+    {
+      "id": "transfer",
+      "schematicId": "transfer",
+      "name": "Muehlberger Travel Center",
+      "lat": 33.916557,
+      "lon": -98.496409,
+      "lines": ["TL-1", "TL-13", "TL-15", "TL-3", "TL-7", "TL-9"],
+      "platformIds": ["TL-117", "TL-118", "TL-188", "TL-289", "TL-302", "TL-374"],
+      "departureRouteIds": ["TL-1", "TL-13", "TL-15", "TL-3", "TL-7", "TL-9"]
+    },
+    {
+      "id": "TL-350",
+      "schematicId": "mustangs",
+      "name": "Mustangs Village",
+      "lat": 33.854117,
+      "lon": -98.518788,
+      "lines": ["TL-10"],
+      "platformIds": ["TL-350"],
+      "departureRouteIds": ["TL-10"]
+    },
+    {
+      "id": "TL-102",
+      "schematicId": "ninth-harrison",
+      "name": "Ninth & Harrison",
+      "lat": 33.903904,
+      "lon": -98.51177,
+      "lines": ["TL-3"],
+      "platformIds": ["TL-102"],
+      "departureRouteIds": ["TL-3"]
+    },
+    {
+      "id": "TL-367",
+      "schematicId": "rosewood-humphreys",
+      "name": "North Rosewood & Humphreys",
+      "lat": 33.909466,
+      "lon": -98.475924,
+      "lines": ["TL-11"],
+      "platformIds": ["TL-367"],
+      "departureRouteIds": ["TL-11"]
+    },
+    {
+      "id": "TL-241",
+      "schematicId": "north-scott",
+      "name": "North Scott & Lincoln",
+      "lat": 33.922061,
+      "lon": -98.50047,
+      "lines": ["TL-7"],
+      "platformIds": ["TL-241"],
+      "departureRouteIds": ["TL-7"]
+    },
+    {
+      "id": "TL-168",
+      "schematicId": "park-stone",
+      "name": "Park Stone on Rathgeber",
+      "lat": 33.844112,
+      "lon": -98.500624,
+      "lines": ["TL-5"],
+      "platformIds": ["TL-168"],
+      "departureRouteIds": ["TL-5"]
+    },
+    {
+      "id": "TL-291",
+      "schematicId": "parker-square",
+      "name": "Parker Square",
+      "lat": 33.886028,
+      "lon": -98.524537,
+      "lines": ["TL-13"],
+      "platformIds": ["TL-291"],
+      "departureRouteIds": ["TL-13"]
+    },
+    {
+      "id": "TL-303",
+      "schematicId": "seventh-indiana",
+      "name": "Seventh & Indiana",
+      "lat": 33.913488,
+      "lon": -98.491762,
+      "lines": ["TL-9"],
+      "platformIds": ["TL-303"],
+      "departureRouteIds": ["TL-9"]
+    },
+    {
+      "id": "TL-345",
+      "schematicId": "seventh-ohio",
+      "name": "Seventh & Ohio",
+      "lat": 33.9142,
+      "lon": -98.490518,
+      "lines": ["TL-9"],
+      "platformIds": ["TL-345"],
+      "departureRouteIds": ["TL-9"]
+    },
+    {
+      "id": "TL-51",
+      "schematicId": "seventh-scott",
+      "name": "Seventh & Scott",
+      "lat": 33.913068,
+      "lon": -98.493153,
+      "lines": ["TL-1"],
+      "platformIds": ["TL-51"],
+      "departureRouteIds": ["TL-1"]
+    },
+    {
+      "id": "TL-121",
+      "schematicId": "seymour-colquitt",
+      "name": "Seymour Road & Colquitt",
+      "lat": 33.892075,
+      "lon": -98.542771,
+      "lines": ["TL-3"],
+      "platformIds": ["TL-121"],
+      "departureRouteIds": ["TL-3"]
+    },
+    {
+      "id": "TL-119",
+      "schematicId": "seymour-ruskin",
+      "name": "Seymour Road & Ruskin",
+      "lat": 33.889256,
+      "lon": -98.550074,
+      "lines": ["TL-3"],
+      "platformIds": ["TL-119"],
+      "departureRouteIds": ["TL-3"]
+    },
+    {
+      "id": "TL-300",
+      "schematicId": "sheppard-access",
+      "name": "Sheppard Access & Enterprise",
+      "lat": 33.960701,
+      "lon": -98.513862,
+      "lines": ["TL-13"],
+      "platformIds": ["TL-300"],
+      "departureRouteIds": ["TL-13"]
+    },
+    {
+      "id": "TL-292",
+      "schematicId": "sheppard-gate",
+      "name": "Sheppard AFB Main Gate",
+      "lat": 33.96351,
+      "lon": -98.513156,
+      "lines": ["TL-13"],
+      "platformIds": ["TL-292"],
+      "departureRouteIds": ["TL-13"]
+    },
+    {
+      "id": "TL-373",
+      "schematicId": "sheppard-inn",
+      "name": "Sheppard Inn",
+      "lat": 33.970986,
+      "lon": -98.50337,
+      "lines": ["TL-15"],
+      "platformIds": ["TL-373"],
+      "departureRouteIds": ["TL-15"]
+    },
+    {
+      "id": "sikes",
+      "schematicId": "sikes",
+      "name": "Sikes Center Mall",
+      "lat": 33.868106,
+      "lon": -98.531496,
+      "lines": ["TL-15", "TL-3", "TL-5", "TL-8", "TL-9"],
+      "platformIds": ["TL-111", "TL-138", "TL-242", "TL-332", "TL-375", "TL-394"],
+      "departureRouteIds": ["TL-15", "TL-3", "TL-31", "TL-5", "TL-8", "TL-9"]
+    },
+    {
+      "id": "sixth-bluff",
+      "schematicId": "sixth-bluff",
+      "name": "Sixth & Bluff",
+      "lat": 33.910487,
+      "lon": -98.499573,
+      "lines": ["TL-1", "TL-3"],
+      "platformIds": ["TL-137", "TL-96"],
+      "departureRouteIds": ["TL-1", "TL-3"]
+    },
+    {
+      "id": "TL-251",
+      "schematicId": "social-security",
+      "name": "Social Security Administration",
+      "lat": 33.877317,
+      "lon": -98.554555,
+      "lines": ["TL-8"],
+      "platformIds": ["TL-251"],
+      "departureRouteIds": ["TL-8"]
+    },
+    {
+      "id": "TL-264",
+      "schematicId": "southwest-memorial",
+      "name": "Southwest Parkway & Memorial",
+      "lat": 33.857956,
+      "lon": -98.582847,
+      "lines": ["TL-8"],
+      "platformIds": ["TL-264"],
+      "departureRouteIds": ["TL-8"]
+    },
+    {
+      "id": "TL-49",
+      "schematicId": "third-broad",
+      "name": "Third & Broad",
+      "lat": 33.912628,
+      "lon": -98.503106,
+      "lines": ["TL-1"],
+      "platformIds": ["TL-49"],
+      "departureRouteIds": ["TL-1"]
+    },
+    {
+      "id": "TL-74",
+      "schematicId": "thompson-trout",
+      "name": "Thompson & Trout",
+      "lat": 33.909054,
+      "lon": -98.463204,
+      "lines": ["TL-1"],
+      "platformIds": ["TL-74"],
+      "departureRouteIds": ["TL-1"]
+    },
+    {
+      "id": "transit-barn",
+      "schematicId": "transit-barn",
+      "name": "Transit Barn",
+      "lat": 33.910238,
+      "lon": -98.510931,
+      "lines": ["TL-11", "TL-15"],
+      "platformIds": ["TL-360", "TL-372", "TL-391"],
+      "departureRouteIds": ["TL-11", "TL-15", "TL-31"]
+    },
+    {
+      "id": "TL-296",
+      "schematicId": "tumbleweed",
+      "name": "Tumbleweed, Sheppard AFB",
+      "lat": 33.972499,
+      "lon": -98.503363,
+      "lines": ["TL-13"],
+      "platformIds": ["TL-296"],
+      "departureRouteIds": ["TL-13"]
+    },
+    {
+      "id": "TL-54",
+      "schematicId": "twelfth-indiana",
+      "name": "Twelfth & Indiana",
+      "lat": 33.908854,
+      "lon": -98.487997,
+      "lines": ["TL-1"],
+      "platformIds": ["TL-54"],
+      "departureRouteIds": ["TL-1"]
+    },
+    {
+      "id": "TL-258",
+      "schematicId": "united-clinic",
+      "name": "United Regional Clinic",
+      "lat": 33.86926,
+      "lon": -98.5778,
+      "lines": ["TL-8"],
+      "platformIds": ["TL-258"],
+      "departureRouteIds": ["TL-8"]
+    },
+    {
+      "id": "TL-310",
+      "schematicId": "united-regional",
+      "name": "United Regional Hospital",
+      "lat": 33.902461,
+      "lon": -98.501314,
+      "lines": ["TL-9"],
+      "platformIds": ["TL-310"],
+      "departureRouteIds": ["TL-9"]
+    },
+    {
+      "id": "TL-357",
+      "schematicId": "vernon-college",
+      "name": "Vernon College",
+      "lat": 33.867106,
+      "lon": -98.529131,
+      "lines": ["TL-10"],
+      "platformIds": ["TL-357"],
+      "departureRouteIds": ["TL-10"]
+    },
+    {
+      "id": "walmart-airport",
+      "schematicId": "walmart-airport",
+      "name": "Walmart on Airport Drive",
+      "lat": 33.952334,
+      "lon": -98.528147,
+      "lines": ["TL-11", "TL-7"],
+      "platformIds": ["TL-227", "TL-362"],
+      "departureRouteIds": ["TL-11", "TL-7"]
+    },
+    {
+      "id": "walmart-greenbriar",
+      "schematicId": "walmart-greenbriar",
+      "name": "Walmart on Greenbriar",
+      "lat": 33.852098,
+      "lon": -98.502211,
+      "lines": ["TL-10", "TL-11"],
+      "platformIds": ["TL-352", "TL-363"],
+      "departureRouteIds": ["TL-10", "TL-11"]
+    },
+    {
+      "id": "maplewood-walmart",
+      "schematicId": "maplewood-walmart",
+      "name": "Walmart on Maplewood",
+      "lat": 33.874643,
+      "lon": -98.541952,
+      "lines": ["TL-11", "TL-8"],
+      "platformIds": ["TL-245", "TL-361"],
+      "departureRouteIds": ["TL-11", "TL-8"]
+    },
+    {
+      "id": "TL-59",
+      "schematicId": "wichita-mlk",
+      "name": "Wichita & Martin Luther King",
+      "lat": 33.923641,
+      "lon": -98.494104,
+      "lines": ["TL-1"],
+      "platformIds": ["TL-59"],
+      "departureRouteIds": ["TL-1"]
+    },
+    {
+      "id": "TL-160",
+      "schematicId": "work-services",
+      "name": "Work Services Corporation",
+      "lat": 33.866644,
+      "lon": -98.491903,
+      "lines": ["TL-5"],
+      "platformIds": ["TL-160"],
+      "departureRouteIds": ["TL-5"]
+    }
+  ],
+  "badges": [
+    {
+      "line": "TL-1",
+      "num": "1",
+      "x": 1580,
+      "y": 1180,
+      "color": "#4249FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-3",
+      "num": "2",
+      "x": 1080,
+      "y": 1280,
+      "color": "#FF0000",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-5",
+      "num": "3",
+      "x": 1350,
+      "y": 1580,
+      "color": "#2DB029",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-7",
+      "num": "4",
+      "x": 1140,
+      "y": 500,
+      "color": "#FFDE08",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-8",
+      "num": "5",
+      "x": 380,
+      "y": 1680,
+      "color": "#B5651D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-13",
+      "num": "6",
+      "x": 1180,
+      "y": 770,
+      "color": "#FF860D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-9",
+      "num": "7",
+      "x": 1320,
+      "y": 1040,
+      "color": "#9935B8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-10",
+      "num": "8",
+      "x": 1220,
+      "y": 1940,
+      "color": "#E0242A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-11",
+      "num": "GC",
+      "x": 1320,
+      "y": 1370,
+      "color": "#F556E0",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-15",
+      "num": "NC",
+      "x": 1320,
+      "y": 580,
+      "color": "#8C8C8C",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 148,
+      "maxX": 2051,
+      "minY": 48,
+      "maxY": 2112
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -98.59,
+    "refLonEast": -98.46,
+    "refXWest": 100,
+    "refXEast": 1920,
+    "refLatNorth": 33.975,
+    "refLatSouth": 33.84,
+    "refYNorth": 100,
+    "refYSouth": 2125
+  }
+}

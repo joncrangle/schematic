@@ -295,5 +295,39 @@
         "dy": 0
       }
     }
+  },
+  {
+    "id": "fallsride-flixbus-us-muehlbergertravelcenter",
+    "endpoints": [
+      {
+        "agencyId": "fallsride",
+        "stationName": "Muehlberger Travel Center",
+        "stationId": "transfer"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Wichita Falls Travel Center",
+        "feedStopIds": [
+          "cf302e38-2b64-41e7-9569-97a109bcf6ef"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fallsride-flixbus-us-sheppardafbmaingate",
+    "endpoints": [
+      {
+        "agencyId": "fallsride",
+        "stationName": "Sheppard AFB Main Gate",
+        "stationId": "sheppard-gate"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Wichita Falls Sheppard Bus Stop",
+        "feedStopIds": [
+          "d8b4b607-9d67-48a4-a3af-e1a02527db44"
+        ]
+      }
+    ]
   }
 ]
