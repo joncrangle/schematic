@@ -1170,6 +1170,195 @@
     ]
   },
   {
+    "id": "pottstown-area-rapid-transit-septa-centerkeim",
+    "endpoints": [
+      {
+        "agencyId": "pottstown-area-rapid-transit",
+        "stationName": "Center & Keim",
+        "stationId": "center-keim"
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "High St & Edgewood St",
+        "feedStopIds": [
+          "30235",
+          "30236",
+          "30237",
+          "30252",
+          "30253",
+          "30254",
+          "31957"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pottstown-area-rapid-transit-septa-hilltop-a5dd8fd5b14e",
+    "endpoints": [
+      {
+        "agencyId": "pottstown-area-rapid-transit",
+        "stationName": "Hilltop",
+        "stationId": "hilltop"
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "High St & Rupert Rd - MBNS",
+        "feedStopIds": [
+          "26783"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pottstown-area-rapid-transit-septa-hilltop-ad299bafd4e0",
+    "endpoints": [
+      {
+        "agencyId": "pottstown-area-rapid-transit",
+        "stationName": "Hilltop",
+        "stationId": "hilltop"
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "High St & Rupert Rd - MBFS",
+        "feedStopIds": [
+          "26724"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pottstown-area-rapid-transit-septa-mccc",
+    "endpoints": [
+      {
+        "agencyId": "pottstown-area-rapid-transit",
+        "stationName": "MCCC",
+        "stationId": "mccc"
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "Montgomery County Community College",
+        "feedStopIds": [
+          "1594",
+          "30243"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pottstown-area-rapid-transit-septa-philadelphiapremiumoutlets",
+    "endpoints": [
+      {
+        "agencyId": "pottstown-area-rapid-transit",
+        "stationName": "Philadelphia Premium Outlets",
+        "stationId": "outlets"
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "Philadelphia Premium Outlets",
+        "feedStopIds": [
+          "1599"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pottstown-area-rapid-transit-septa-pottstownhospital-90fbdda100c6",
+    "endpoints": [
+      {
+        "agencyId": "pottstown-area-rapid-transit",
+        "stationName": "Pottstown Hospital",
+        "stationId": "hospital"
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "High St & Sunnybrook Rd - FS",
+        "feedStopIds": [
+          "26732",
+          "26775"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pottstown-area-rapid-transit-septa-pottstownhospital-cdbc168ac632",
+    "endpoints": [
+      {
+        "agencyId": "pottstown-area-rapid-transit",
+        "stationName": "Pottstown Hospital",
+        "stationId": "hospital"
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "High St & Armand Hammer Blvd",
+        "feedStopIds": [
+          "1591",
+          "1598",
+          "30233"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pottstown-area-rapid-transit-septa-sanatogavillageshoppingcenter-14ad584c4828",
+    "endpoints": [
+      {
+        "agencyId": "pottstown-area-rapid-transit",
+        "stationName": "Sanatoga Village Shopping Center",
+        "stationId": "sanatoga"
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "High St & Pleasant View Rd - MBNS",
+        "feedStopIds": [
+          "26731",
+          "26778",
+          "31417"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pottstown-area-rapid-transit-septa-sanatogavillageshoppingcenter-662941ea12a3",
+    "endpoints": [
+      {
+        "agencyId": "pottstown-area-rapid-transit",
+        "stationName": "Sanatoga Village Shopping Center",
+        "stationId": "sanatoga"
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "High St & Pleasant View Rd - FS",
+        "feedStopIds": [
+          "26729"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pottstown-area-rapid-transit-septa-transportationcenter",
+    "endpoints": [
+      {
+        "agencyId": "pottstown-area-rapid-transit",
+        "stationName": "Transportation Center",
+        "stationId": "transportation-center"
+      },
+      {
+        "agencyId": "septa",
+        "stationName": "Hanover St & Queen St",
+        "feedStopIds": [
+          "1593",
+          "26748",
+          "26754",
+          "30241",
+          "30242",
+          "30244",
+          "30245",
+          "30246"
+        ]
+      }
+    ]
+  },
+  {
     "id": "rvta-flixbus-us-williamsport",
     "endpoints": [
       {
@@ -1185,6 +1374,2609 @@
         "feedStopIds": [
           "3d94fb10-b65a-4088-8eff-56c72fb71128"
         ]
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-19thst",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "15th St/City Hall",
+        "stationId": "15th-st-city-hall",
+        "feedStopIds": [
+          "10266",
+          "1281",
+          "1392",
+          "14907",
+          "14934",
+          "17842",
+          "18451",
+          "20659",
+          "21213",
+          "2660",
+          "3040",
+          "30828",
+          "31140",
+          "31564",
+          "32141",
+          "32175",
+          "33029",
+          "33030",
+          "34",
+          "4462",
+          "515",
+          "8936"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Suburban",
+        "stationId": "suburban"
+      }
+    ],
+    "badgeOffsets": {
+      "septa": {
+        "dx": -83,
+        "dy": -44,
+        "layout": "vertical"
+      },
+      "septa-regional-rail": {
+        "dx": 0,
+        "dy": 44
+      }
+    }
+  },
+  {
+    "id": "septa-septa-regional-rail-9thstlansdale",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Broad St & Hatfield St - FS",
+        "feedStopIds": [
+          "29696",
+          "30984"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "9th St Lansdale",
+        "stationId": "9th-st-lansdale"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-allegheny",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Allegheny Av & 21st St",
+        "feedStopIds": [
+          "15013",
+          "15014",
+          "15015",
+          "15016",
+          "20602",
+          "2846",
+          "2847",
+          "3105",
+          "3115",
+          "3116",
+          "4332",
+          "4333",
+          "4334",
+          "4335",
+          "597"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Allegheny",
+        "stationId": "allegheny"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-ambler",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Butler Av & Main St - MBFS",
+        "feedStopIds": [
+          "1607",
+          "1628",
+          "1687",
+          "27029",
+          "27030",
+          "27122",
+          "27123",
+          "27638",
+          "27764",
+          "31557"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Ambler",
+        "stationId": "ambler"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-b",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Philadelphia Airport Terminal B",
+        "feedStopIds": [
+          "1160",
+          "17103",
+          "17105",
+          "633"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Terminal B",
+        "stationId": "terminal-b"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-bala",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "City Av & Bala Av",
+        "feedStopIds": [
+          "1169",
+          "20559",
+          "20561",
+          "30187",
+          "6233"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Bala",
+        "stationId": "bala"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-baltimoreav59thst",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "58th St & Hoffman Av",
+        "feedStopIds": [
+          "20861",
+          "20862",
+          "20893",
+          "20894",
+          "24445",
+          "24446",
+          "24449",
+          "24451",
+          "24526",
+          "24527",
+          "24528",
+          "30854",
+          "31761"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Angora",
+        "stationId": "angora"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-berwyn",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Lancaster Av & Main Av",
+        "feedStopIds": [
+          "19369",
+          "19370",
+          "19400",
+          "2011",
+          "2014"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Berwyn",
+        "stationId": "berwyn"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-bethayres",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Huntingdon Pk & Bethayres Station",
+        "feedStopIds": [
+          "1116",
+          "23634",
+          "23638",
+          "23717"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Bethayres",
+        "stationId": "bethayres"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-bridesburg",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Bridge St & Eadom St - FS",
+        "feedStopIds": [
+          "1246",
+          "18207",
+          "22472",
+          "22473",
+          "22492",
+          "22720",
+          "22721",
+          "22722",
+          "31747",
+          "32063",
+          "32460",
+          "486",
+          "487",
+          "502"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Bridesburg",
+        "stationId": "bridesburg"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-bristol",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Beaver St & Garden St - Bristol Station",
+        "feedStopIds": [
+          "1782",
+          "1793",
+          "21162",
+          "28445",
+          "29645"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Bristol",
+        "stationId": "bristol"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-brynmawr",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Lancaster Av & Bryn Mawr Av - FS",
+        "feedStopIds": [
+          "19436",
+          "2007",
+          "2018",
+          "31015"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Bryn Mawr",
+        "stationId": "bryn-mawr"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-carpenter",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Emlen St & Carpenter Ln",
+        "feedStopIds": [
+          "32673",
+          "32812",
+          "32859"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Carpenter",
+        "stationId": "carpenter"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-cheltenavenue",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Chelten Av & Morris St - MBNS",
+        "feedStopIds": [
+          "15657",
+          "15658",
+          "15659",
+          "15660",
+          "15661",
+          "15931",
+          "210",
+          "21953",
+          "224",
+          "227",
+          "24340",
+          "24341",
+          "24342",
+          "31344",
+          "31352",
+          "31669",
+          "496"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Chelten Avenue",
+        "stationId": "chelten-avenue"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-cheltenham",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Cheltenham Rail Shuttle Outbound",
+        "feedStopIds": [
+          "22744",
+          "32726",
+          "32728"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Cheltenham",
+        "stationId": "cheltenham"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-chesterav48thst",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Chester Av & 49th St",
+        "stationId": "chester-av-49th-st",
+        "feedStopIds": [
+          "20789",
+          "20790",
+          "20797",
+          "20812",
+          "20814",
+          "24634",
+          "24636",
+          "24637",
+          "24638",
+          "24845",
+          "24846",
+          "24847",
+          "24848",
+          "30185",
+          "321",
+          "322"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "49th St",
+        "stationId": "49th-st"
+      }
+    ],
+    "badgeOffsets": {
+      "septa": {
+        "dx": 28,
+        "dy": 28
+      },
+      "septa-regional-rail": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "septa-septa-regional-rail-chestertc",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Chester Transit Center",
+        "feedStopIds": [
+          "14785",
+          "19959",
+          "24871",
+          "24964",
+          "25135",
+          "25348",
+          "25616",
+          "26497",
+          "30359",
+          "30382",
+          "30383",
+          "30393",
+          "32464"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Chester TC",
+        "stationId": "chester-tc"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-chestnuthilleast",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Bethlehem Pk & Newton St",
+        "feedStopIds": [
+          "19050",
+          "19053"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Chestnut Hill East",
+        "stationId": "chestnut-hill-east"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-chestnuthillwest",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Germantown Av & Bethlehem Pk - FS",
+        "feedStopIds": [
+          "15427",
+          "15429",
+          "15627",
+          "15628",
+          "17439",
+          "17440",
+          "17522",
+          "17776",
+          "17777",
+          "17778",
+          "19051",
+          "19052",
+          "21222",
+          "241",
+          "242",
+          "250",
+          "26526",
+          "31612"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Chestnut Hill West",
+        "stationId": "chestnut-hill-west"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-claymonttc",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Claymont Transit Center",
+        "feedStopIds": [
+          "32622"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Claymont TC",
+        "stationId": "claymont-tc"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-clifton-aldan",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Clifton-Aldan",
+        "stationId": "clifton-aldan",
+        "feedStopIds": [
+          "15330",
+          "18636",
+          "30374",
+          "30544"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Clifton-Aldan",
+        "stationId": "clifton-aldan"
+      }
+    ],
+    "badgeOffsets": {
+      "septa-regional-rail": {
+        "dx": 0,
+        "dy": 28
+      },
+      "septa": {
+        "dx": -76.6,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "septa-septa-regional-rail-conshohocken",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Stoddard Av & Fayette St - FS",
+        "feedStopIds": [
+          "15178",
+          "31632"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Conshohocken",
+        "stationId": "conshohocken"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-crestmont",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Old York Rd & Rubicam Av",
+        "feedStopIds": [
+          "16655",
+          "16656",
+          "17454",
+          "17457",
+          "17459"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Crestmont",
+        "stationId": "crestmont"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-croydon",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Croydon",
+        "feedStopIds": [
+          "31070",
+          "31071",
+          "31251",
+          "31509"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Croydon",
+        "stationId": "croydon"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-crumlynne",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Chester Pk & Catania Park - FS",
+        "feedStopIds": [
+          "25076",
+          "25077",
+          "25413",
+          "25414",
+          "25415",
+          "29946"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Crum Lynne",
+        "stationId": "crum-lynne"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-curtispark",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Calcon Hook Rd & Elmwood Av",
+        "feedStopIds": [
+          "19770",
+          "19851",
+          "30341"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Curtis Park",
+        "stationId": "curtis-park"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-daylesford",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Lancaster Av & Glenn Av",
+        "feedStopIds": [
+          "19373",
+          "19396"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Daylesford",
+        "stationId": "daylesford"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-devon",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Lancaster Av & Devon Blvd",
+        "feedStopIds": [
+          "19366",
+          "19403",
+          "19405",
+          "29755",
+          "29763",
+          "31058"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Devon",
+        "stationId": "devon"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-eastfalls",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Midvale Av & Cresson St",
+        "feedStopIds": [
+          "21229",
+          "21626",
+          "226",
+          "24730",
+          "24731",
+          "24778",
+          "24779",
+          "27752",
+          "27755"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "East Falls",
+        "stationId": "east-falls"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-eastwick",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Bartram Av & 84th St - MBFS",
+        "feedStopIds": [
+          "30159",
+          "990"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Eastwick",
+        "stationId": "eastwick"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-eddington",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Dunks Ferry Rd & Street Rd - MBNS",
+        "feedStopIds": [
+          "28210",
+          "28267",
+          "29034",
+          "29676"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Eddington",
+        "stationId": "eddington"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-eddystone",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Industrial Hwy & Saville Av - MBFS",
+        "feedStopIds": [
+          "24880",
+          "24957",
+          "25122",
+          "25123",
+          "25358",
+          "25359",
+          "29398",
+          "29408",
+          "29940",
+          "31537"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Eddystone",
+        "stationId": "eddystone"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-elkinspark",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Harrison Av & Montgomery Av",
+        "feedStopIds": [
+          "23438",
+          "23439",
+          "23561",
+          "23562",
+          "23563",
+          "532"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Elkins Park",
+        "stationId": "elkins-park"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-elwyn",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Elwyn Train Station",
+        "feedStopIds": [
+          "2218"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Elwyn",
+        "stationId": "elwyn"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-fernrocktc",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Fern Rock TC",
+        "stationId": "fern-rock-tc",
+        "feedStopIds": [
+          "16045",
+          "20965",
+          "33170",
+          "33171",
+          "841"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Fern Rock TC",
+        "stationId": "fern-rock-tc"
+      }
+    ],
+    "badgeOffsets": {
+      "septa-regional-rail": {
+        "dx": -59.35,
+        "dy": 0
+      },
+      "septa": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "septa-septa-regional-rail-fernwoodyeadon",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Church Ln & Penn St - FS",
+        "feedStopIds": [
+          "1150",
+          "15002",
+          "19598",
+          "19599",
+          "19626",
+          "19627"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Fernwood-Yeadon",
+        "stationId": "fernwood-yeadon"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-folcroft",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Primos Av & Elmwood Av",
+        "feedStopIds": [
+          "19734",
+          "19880",
+          "29962",
+          "29968"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Folcroft",
+        "stationId": "folcroft"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-foresthills",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Byberry Rd & Audubon - MBFS",
+        "feedStopIds": [
+          "22619",
+          "22620",
+          "22622",
+          "22632",
+          "22633",
+          "22634",
+          "27739",
+          "31093"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Forest Hills",
+        "stationId": "forest-hills"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-fortuna",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Broad St & Cowpath Rd - FS",
+        "feedStopIds": [
+          "28712",
+          "28840",
+          "30958"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Fortuna",
+        "stationId": "fortuna"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-fortwashington",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Fort Washington Railroad Station",
+        "feedStopIds": [
+          "1688",
+          "1839",
+          "27016",
+          "27017",
+          "27136",
+          "27730",
+          "29065",
+          "29774",
+          "30451",
+          "31558",
+          "31783"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Fort Washington",
+        "stationId": "fort-washington"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-foxchase",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Rhawn St & Elberon Av",
+        "feedStopIds": [
+          "16382",
+          "20851",
+          "23467",
+          "23468",
+          "23469",
+          "23470",
+          "23531",
+          "23532",
+          "23533",
+          "23534",
+          "23620",
+          "23749",
+          "33017",
+          "467",
+          "476",
+          "527"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Fox Chase",
+        "stationId": "fox-chase"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-germantown",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Baynton St & Armat St",
+        "feedStopIds": [
+          "15665",
+          "15666",
+          "15924",
+          "15925",
+          "15926",
+          "209",
+          "213",
+          "24343",
+          "24344",
+          "24604",
+          "24605",
+          "24606"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Germantown",
+        "stationId": "germantown"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-gladstone",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Baltimore Pk & Scottdale Rd",
+        "feedStopIds": [
+          "20008",
+          "20022"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Gladstone",
+        "stationId": "gladstone"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-glenolden",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Chester Pk & Glenolden Av",
+        "feedStopIds": [
+          "25054",
+          "25055",
+          "25056",
+          "25441",
+          "25442",
+          "25443"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Glenolden",
+        "stationId": "glenolden"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-glenside",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Easton Rd & Glenside Av",
+        "feedStopIds": [
+          "1052",
+          "1064",
+          "15540",
+          "15542",
+          "15543",
+          "16743",
+          "16744",
+          "16745",
+          "16746",
+          "17179"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Glenside",
+        "stationId": "glenside"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-gravers",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Gravers Ln & Anderson St",
+        "feedStopIds": [
+          "15620",
+          "17528",
+          "17529",
+          "17983"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Gravers",
+        "stationId": "gravers"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-hatboro",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "York Rd & Moreland Av",
+        "feedStopIds": [
+          "15612",
+          "16945"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Hatboro",
+        "stationId": "hatboro"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-haverford",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Lancaster Av & Haverford Sta Rd",
+        "feedStopIds": [
+          "19324",
+          "19325",
+          "19443",
+          "19444"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Haverford",
+        "stationId": "haverford"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-highlandavenue",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Highland Av & 6th St - MBFS",
+        "feedStopIds": [
+          "15267",
+          "2109",
+          "2113",
+          "2122",
+          "2217",
+          "24976",
+          "24978",
+          "25024",
+          "25027",
+          "25193",
+          "26296",
+          "26313",
+          "31050",
+          "31052",
+          "31149",
+          "31913",
+          "31916"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Highland Avenue",
+        "stationId": "highland-avenue"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-holmesburgjunction",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Rhawn St & Tulip St",
+        "feedStopIds": [
+          "1016",
+          "1019",
+          "1091",
+          "22541",
+          "22542",
+          "22543",
+          "22701",
+          "22702",
+          "31096",
+          "537"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Holmesburg Junction",
+        "stationId": "holmesburg-junction"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-ivyridge",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Umbria St & Parker St",
+        "feedStopIds": [
+          "16046",
+          "18024",
+          "18387",
+          "18388",
+          "18389",
+          "30910"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Ivy Ridge",
+        "stationId": "ivy-ridge"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-jenkintownwyncote",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Greenwood Av & Glenside Av",
+        "feedStopIds": [
+          "1053",
+          "1063",
+          "30904",
+          "8159"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Jenkintown-Wyncote",
+        "stationId": "jenkintown-wyncote"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-langhorne",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Bellevue Av & Comly Av - MBNS",
+        "feedStopIds": [
+          "1780",
+          "1795",
+          "23087",
+          "23089",
+          "23090",
+          "23590",
+          "23591",
+          "23641",
+          "28594",
+          "28653",
+          "29613",
+          "32016"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Langhorne",
+        "stationId": "langhorne"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-lansdale",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Main St & Green St - FS",
+        "feedStopIds": [
+          "20098",
+          "27461",
+          "28720",
+          "28721",
+          "28723",
+          "28831",
+          "29697",
+          "30338",
+          "30981",
+          "32461"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Lansdale",
+        "stationId": "lansdale"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-lansdowne",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Baltimore Av & Lansdowne Av - FS",
+        "feedStopIds": [
+          "14832",
+          "14845",
+          "19789",
+          "19790",
+          "19833",
+          "19834",
+          "19898",
+          "19899",
+          "19900",
+          "20013",
+          "20014",
+          "2043",
+          "2044"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Lansdowne",
+        "stationId": "lansdowne"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-lawndale",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Lawndale Rail Shuttle Outbound",
+        "feedStopIds": [
+          "32724",
+          "32725"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Lawndale",
+        "stationId": "lawndale"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-levittown",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Levittown",
+        "feedStopIds": [
+          "31478",
+          "32483"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Levittown",
+        "stationId": "levittown"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-mainst",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Main St & Markley St",
+        "feedStopIds": [
+          "18304",
+          "18307",
+          "18351",
+          "26612",
+          "26613",
+          "31762"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Main St",
+        "stationId": "main-st"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-malvern",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "King St & Warren Av",
+        "feedStopIds": [
+          "1831",
+          "1834",
+          "26831",
+          "26833",
+          "26976",
+          "26978"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Malvern",
+        "stationId": "malvern"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-manayunk",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Main St & Levering St",
+        "feedStopIds": [
+          "16038",
+          "16039",
+          "16040",
+          "16200",
+          "18393",
+          "30913"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Manayunk",
+        "stationId": "manayunk"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-marcushook",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Market St & 10th St",
+        "feedStopIds": [
+          "26327",
+          "31174"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Marcus Hook",
+        "stationId": "marcus-hook"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-media",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Baltimore Pk & Orange St",
+        "feedStopIds": [
+          "20032",
+          "20033"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Media",
+        "stationId": "media"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-melrosepark",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Mountain Av & Valley Rd",
+        "feedStopIds": [
+          "23431",
+          "23432",
+          "23568",
+          "23569",
+          "23570",
+          "23571",
+          "32879"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Melrose Park",
+        "stationId": "melrose-park"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-morton",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Woodland Av & Morton Av",
+        "feedStopIds": [
+          "19170",
+          "19171",
+          "19216",
+          "19217",
+          "2074",
+          "2075"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Morton",
+        "stationId": "morton"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-mountairy",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Germantown Av & McPherson St",
+        "feedStopIds": [
+          "15440",
+          "15441",
+          "17406",
+          "17407"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Mount Airy",
+        "stationId": "mount-airy"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-narberth",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Haverford Av & Forrest Av - FS",
+        "feedStopIds": [
+          "21894",
+          "21988",
+          "21989",
+          "695",
+          "706"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Narberth",
+        "stationId": "narberth"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-neshaminyfalls",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Bristol Rd & Grove Av - FS",
+        "feedStopIds": [
+          "23183",
+          "23184",
+          "23192",
+          "23193",
+          "23194"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Neshaminy Falls",
+        "stationId": "neshaminy-falls"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-noble",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Old York Rd & Baeder Rd",
+        "feedStopIds": [
+          "16641",
+          "16642",
+          "17473",
+          "17474",
+          "17475",
+          "822"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Noble",
+        "stationId": "noble"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-norristownelmstreet",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Marshall St & Barbadoes St",
+        "feedStopIds": [
+          "18352",
+          "27394",
+          "27563"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Norristown Elm Street",
+        "stationId": "norristown-elm-street"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-norristowntc",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Norristown TC",
+        "stationId": "norristown-tc",
+        "feedStopIds": [
+          "1649",
+          "27820",
+          "30520",
+          "32185"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Norristown TC",
+        "stationId": "norristown-tc"
+      }
+    ],
+    "badgeOffsets": {
+      "septa-regional-rail": {
+        "dx": 57.35,
+        "dy": -28
+      },
+      "septa": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "septa-septa-regional-rail-northhills",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "North Hills Av & Chestnut Av - FS",
+        "feedStopIds": [
+          "27652",
+          "27713"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "North Hills",
+        "stationId": "north-hills"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-northwales",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Walnut St & 5th St",
+        "feedStopIds": [
+          "1654",
+          "1665",
+          "27514",
+          "29513",
+          "29514",
+          "29517"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "North Wales",
+        "stationId": "north-wales"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-norwood",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Chester Pk & Garfield Av - FS",
+        "feedStopIds": [
+          "25060",
+          "25434"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Norwood",
+        "stationId": "norwood"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-olney",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Olney Rail Shuttle Inbound & Outbound",
+        "feedStopIds": [
+          "15697",
+          "15822",
+          "15899",
+          "23970",
+          "23976",
+          "24425",
+          "24427",
+          "24579",
+          "24580",
+          "33016"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Olney",
+        "stationId": "olney"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-oreland",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Pennsylvania Av & Park Av",
+        "feedStopIds": [
+          "27725",
+          "29594",
+          "29600"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Oreland",
+        "stationId": "oreland"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-overbrook",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Overbrook",
+        "feedStopIds": [
+          "187",
+          "20567",
+          "20568",
+          "20569",
+          "20571",
+          "20573",
+          "24487",
+          "24488",
+          "24491",
+          "28270",
+          "32277",
+          "3826",
+          "3834",
+          "3838",
+          "6249"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Overbrook",
+        "stationId": "overbrook"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-penllyn",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Old Penllyn Pk & Wister Av - MBFS",
+        "feedStopIds": [
+          "1608",
+          "1627",
+          "29466",
+          "32397"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Penllyn",
+        "stationId": "penllyn"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-pennbrook",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Church Rd & Cherry St - FS",
+        "feedStopIds": [
+          "27063",
+          "27089"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Pennbrook",
+        "stationId": "pennbrook"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-pennmedicine",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "South St & Convention Av",
+        "feedStopIds": [
+          "20435",
+          "21438",
+          "21441",
+          "21450",
+          "22233",
+          "30648",
+          "30652",
+          "31393"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Penn Medicine",
+        "stationId": "penn-medicine"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-primos",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Oak Av & Secane Rd",
+        "feedStopIds": [
+          "19139",
+          "19140",
+          "19243",
+          "19244",
+          "2072",
+          "2077"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Primos",
+        "stationId": "primos"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-queenlane",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "King St & Queen Ln",
+        "feedStopIds": [
+          "24723",
+          "24724",
+          "33012"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Queen Lane",
+        "stationId": "queen-lane"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-radnor",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Radnor Chester Rd & King of Prussia Rd",
+        "feedStopIds": [
+          "19348",
+          "19421",
+          "2008",
+          "2017"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Radnor",
+        "stationId": "radnor"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-richardallenlane",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Mt. Pleasant Av & Cresheim Rd",
+        "feedStopIds": [
+          "17010",
+          "17011",
+          "17016",
+          "18289",
+          "18290"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Richard Allen Lane",
+        "stationId": "richard-allen-lane"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-rosemont",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Norwood Av & Lancaster Av - FS",
+        "feedStopIds": [
+          "19336",
+          "19337",
+          "19431",
+          "19432",
+          "29757",
+          "29761",
+          "32302"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Rosemont",
+        "stationId": "rosemont"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-roslyn",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Easton Rd & Susquehanna Rd",
+        "feedStopIds": [
+          "15560",
+          "15561",
+          "15562",
+          "16935",
+          "16936",
+          "16937",
+          "28396"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Roslyn",
+        "stationId": "roslyn"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-ryers",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Ryers Rail Shuttle Inbound",
+        "feedStopIds": [
+          "1029",
+          "15875",
+          "16429",
+          "17498",
+          "17697",
+          "17700",
+          "20620",
+          "22808",
+          "25540",
+          "33015",
+          "33018"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Ryers",
+        "stationId": "ryers"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-secane",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Franklin Av & South Av",
+        "feedStopIds": [
+          "19164",
+          "19223"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Secane",
+        "stationId": "secane"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-sedgwick",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Mt .Pleasant Av & Sprague St - NS",
+        "feedStopIds": [
+          "17001",
+          "17003",
+          "17005",
+          "18293",
+          "18294",
+          "18295"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Sedgwick",
+        "stationId": "sedgwick"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-sharonhill",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Elmwood Av & Sharon Av",
+        "feedStopIds": [
+          "19768",
+          "19769",
+          "19852",
+          "19853",
+          "2127",
+          "2141",
+          "29958"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Sharon Hill",
+        "stationId": "sharon-hill"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-somerton",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Bustleton Av & Philmont Av - FS",
+        "feedStopIds": [
+          "22625",
+          "22629",
+          "23154",
+          "23155",
+          "23230",
+          "23231",
+          "23232",
+          "26143",
+          "26153",
+          "30818",
+          "30819"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Somerton",
+        "stationId": "somerton"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-springmill",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Hector St & North Ln",
+        "feedStopIds": [
+          "1676",
+          "1677",
+          "27337",
+          "27362",
+          "27363"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Spring Mill",
+        "stationId": "spring-mill"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-stdavids",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Lancaster Av & Chamounix Rd",
+        "feedStopIds": [
+          "19353",
+          "19354",
+          "19416",
+          "19417"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "St. Davids",
+        "stationId": "st-davids"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-stenton",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Vernon Rd & Blakemore St",
+        "feedStopIds": [
+          "15510",
+          "15514",
+          "15515",
+          "15516",
+          "17505",
+          "17518",
+          "17519",
+          "17520"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Stenton",
+        "stationId": "stenton"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-swarthmore",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Chester Rd & Rutgers Av",
+        "feedStopIds": [
+          "14837",
+          "14840",
+          "19931",
+          "31848"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Swarthmore",
+        "stationId": "swarthmore"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-tacony",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "New State Rd & Milnor St",
+        "feedStopIds": [
+          "22519",
+          "22527",
+          "22711",
+          "22712",
+          "27746"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Tacony",
+        "stationId": "tacony"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-templeuniversity",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "8th St & Berks St",
+        "feedStopIds": [
+          "16273",
+          "16274",
+          "16275",
+          "16867",
+          "18531",
+          "18532",
+          "30192"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Temple University",
+        "stationId": "temple-university"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-thorndale",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Lincoln Hwy & James Buchanan Dr",
+        "feedStopIds": [
+          "32541",
+          "32542",
+          "32576",
+          "32577"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Thorndale",
+        "stationId": "thorndale"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-torresdale",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Grant Av & James St - Torresdale Station",
+        "feedStopIds": [
+          "1093",
+          "1102",
+          "22560",
+          "22561",
+          "22688",
+          "22689",
+          "22690",
+          "22691"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Torresdale",
+        "stationId": "torresdale"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-tulpehocken",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Wayne Av & Tulpehocken St",
+        "feedStopIds": [
+          "14067",
+          "14071",
+          "16449",
+          "16450",
+          "16451",
+          "16466",
+          "16467",
+          "16468",
+          "20552",
+          "20553",
+          "28548",
+          "28549"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Tulpehocken",
+        "stationId": "tulpehocken"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-upsal",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Lincoln Dr & Hortter St",
+        "feedStopIds": [
+          "17027",
+          "18276",
+          "18277"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Upsal",
+        "stationId": "upsal"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-wallingford",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Providence Rd & Possum Hollow Rd",
+        "feedStopIds": [
+          "26068",
+          "26222",
+          "26223",
+          "29988",
+          "29994"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Wallingford",
+        "stationId": "wallingford"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-warminster",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Jacksonville Rd & Liberty Ln",
+        "feedStopIds": [
+          "28402",
+          "28430",
+          "30778"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Warminster",
+        "stationId": "warminster"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-washingtonlane",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Washington Ln & Chew Av - MBFS",
+        "feedStopIds": [
+          "1340",
+          "1349",
+          "15523",
+          "15524",
+          "15525",
+          "15526",
+          "16984",
+          "17453",
+          "17482",
+          "17483",
+          "18183",
+          "18249"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Washington Lane",
+        "stationId": "washington-lane"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-wawa",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Wawa Railroad Station",
+        "feedStopIds": [
+          "32632"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Wawa",
+        "stationId": "wawa"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-wayne",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Lancaster Av & Wayne Av",
+        "feedStopIds": [
+          "2009",
+          "2016"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Wayne",
+        "stationId": "wayne"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-waynejunction",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Wayne Junct Rail Shuttle Inbound & Outbound",
+        "feedStopIds": [
+          "15710",
+          "15711",
+          "15712",
+          "15713",
+          "16438",
+          "16439",
+          "16478",
+          "16892",
+          "16893",
+          "16894",
+          "22050",
+          "22056",
+          "22057",
+          "22202",
+          "22203",
+          "25815",
+          "27816",
+          "28550",
+          "28551",
+          "28552",
+          "30295",
+          "31460",
+          "33019",
+          "791"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Wayne Junction",
+        "stationId": "wayne-junction"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-willowgrove",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "York Rd & Davisville Rd",
+        "feedStopIds": [
+          "16661",
+          "16663",
+          "16667",
+          "16814",
+          "17443",
+          "17444",
+          "27466",
+          "30155",
+          "30429",
+          "30430",
+          "30431",
+          "30781"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Willow Grove",
+        "stationId": "willow-grove"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-wissahickon",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Ridge Av & Osborn St - MBNS",
+        "feedStopIds": [
+          "12261",
+          "12319",
+          "14995",
+          "16028",
+          "16030",
+          "17345",
+          "30319",
+          "30915",
+          "31059",
+          "32980",
+          "32984",
+          "32985",
+          "32988",
+          "32989",
+          "32990",
+          "32991",
+          "32992"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Wissahickon",
+        "stationId": "wissahickon"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-wister",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Belfield Av & Armstrong St",
+        "feedStopIds": [
+          "24355",
+          "24356",
+          "24357",
+          "24599",
+          "24600",
+          "24601",
+          "24602",
+          "27968"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Wister",
+        "stationId": "wister"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-wyndmoor",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Willow Grove Av & Wyndmoor St - FS",
+        "feedStopIds": [
+          "1051",
+          "1066",
+          "17145",
+          "17146",
+          "17765",
+          "17766"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Wyndmoor",
+        "stationId": "wyndmoor"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-wynnefieldavenue",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Wynnefield Av & 50th St",
+        "feedStopIds": [
+          "22212",
+          "22213",
+          "22214",
+          "22292",
+          "22293",
+          "25786",
+          "25845",
+          "25980"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Wynnefield Avenue",
+        "stationId": "wynnefield-avenue"
+      }
+    ]
+  },
+  {
+    "id": "septa-septa-regional-rail-wynnewood",
+    "endpoints": [
+      {
+        "agencyId": "septa",
+        "stationName": "Wynnewood Rd & Penn Rd",
+        "feedStopIds": [
+          "19313",
+          "19314",
+          "19315",
+          "2004",
+          "29759"
+        ]
+      },
+      {
+        "agencyId": "septa-regional-rail",
+        "stationName": "Wynnewood",
+        "stationId": "wynnewood"
       }
     ]
   }

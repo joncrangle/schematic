@@ -51,6 +51,18 @@
           "feedStopIds": ["3d94fb10-b65a-4088-8eff-56c72fb71128"]
         }
       ]
+    },
+    {
+      "id": "septa-septa-regional-rail-clifton-aldan",
+      "endpoints": [
+        { "agencyId": "septa", "stationId": "clifton-aldan", "stationName": "Clifton-Aldan" },
+        {
+          "agencyId": "septa-regional-rail",
+          "stationId": "clifton-aldan",
+          "stationName": "Clifton-Aldan"
+        }
+      ],
+      "badgeOffsets": { "septa-regional-rail": { "dx": 0, "dy": 28 } }
     }
   ],
   "exclusions": [

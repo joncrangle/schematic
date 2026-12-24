@@ -1406,6 +1406,117 @@
         },
         { "agencyId": "omaha-metro", "stationId": "16th-jackson", "stationName": "16th & Jackson" }
       ]
+    },
+    {
+      "id": "amtrak-flixbus-us-septa-regional-rail-wilmington",
+      "endpoints": [
+        {
+          "agencyId": "amtrak",
+          "stationId": "wilmington",
+          "stationName": "Wilmington"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Wilmington Bus Station",
+          "feedStopIds": ["1024805c-c3f8-466d-9d9a-41b4e3c8a0c6"]
+        },
+        {
+          "agencyId": "septa-regional-rail",
+          "stationId": "wilmington-de",
+          "stationName": "Wilmington, DE"
+        }
+      ],
+      "badgeOffsets": { "septa-regional-rail": { "dx": 0, "dy": 28 } }
+    },
+    {
+      "id": "amtrak-cecil-transit-flixbus-us-septa-regional-rail-newark-de",
+      "endpoints": [
+        {
+          "agencyId": "amtrak",
+          "stationName": "Newark Amtrak",
+          "feedStopIds": ["NRK"]
+        },
+        {
+          "agencyId": "cecil-transit",
+          "stationId": "newark-de-rail",
+          "stationName": "Newark DE Rail Station"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Newark (University of Delaware)",
+          "feedStopIds": ["b30651d0-fd2d-453c-9f2a-33b81ae7ca73"]
+        },
+        {
+          "agencyId": "septa-regional-rail",
+          "stationId": "newark-de",
+          "stationName": "Newark, DE"
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-septa-septa-regional-rail-philadelphia",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationId": "philadelphia",
+          "stationName": "Philadelphia"
+        },
+        {
+          "agencyId": "septa",
+          "stationName": "11th St & Market St - FS",
+          "feedStopIds": ["1184"]
+        },
+        {
+          "agencyId": "septa-regional-rail",
+          "stationId": "jefferson",
+          "stationName": "Jefferson"
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-septa-king-of-prussia-gulph",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "King of Prussia Park & Ride (Gulph Rd)",
+          "feedStopIds": ["5b6f1c87-d6fb-448a-a57f-3e7f28b44a63"]
+        },
+        {
+          "agencyId": "septa",
+          "stationName": "DeKalb Pk & Kings Cir - MBNS",
+          "feedStopIds": ["14969"]
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-septa-king-of-prussia-road",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "King of Prussia Park & Ride (King of Prussia Rd)",
+          "feedStopIds": ["e4fec99a-a91b-4285-a0aa-e1145a281fdc"]
+        },
+        {
+          "agencyId": "septa",
+          "stationName": "South Gulph Rd & Bill Smith Blvd - FS",
+          "feedStopIds": ["31598"]
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-septa-malvern",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Malvern",
+          "feedStopIds": ["4a71452b-9fed-4e98-a84a-9f4d1dcff9c3"]
+        },
+        {
+          "agencyId": "septa",
+          "stationName": "Matthews Rd & Morehall Rd - MBNS",
+          "feedStopIds": ["29187"]
+        }
+      ]
     }
   ],
   "exclusions": [
