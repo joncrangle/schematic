@@ -5827,25 +5827,6 @@
     ]
   },
   {
-    "id": "amtrak-santa-barbara-mtd-goletaamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Goleta Amtrak",
-        "feedStopIds": [
-          "GTA"
-        ]
-      },
-      {
-        "agencyId": "santa-barbara-mtd",
-        "stationName": "Amtrak Goleta",
-        "feedStopIds": [
-          "1175"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-santa-maria-regional-transit-guadalupeamtrak",
     "endpoints": [
       {
