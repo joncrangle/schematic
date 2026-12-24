@@ -1655,23 +1655,6 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-chicago",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Chicago",
-        "stationId": "chicago"
-      },
-      {
-        "agencyId": "flixbus-us",
-        "stationName": "Chicago Train Station",
-        "feedStopIds": [
-          "35b86845-c364-4f30-8bcb-45fe201e4c3d"
-        ]
-      }
-    ]
-  },
-  {
     "id": "amtrak-flixbus-us-cumberlandamtrak",
     "endpoints": [
       {
@@ -3071,6 +3054,30 @@
         "stationName": "Ottumwa Bus Stop",
         "feedStopIds": [
           "2fe647d9-4a35-4b6f-b968-3cbabbbfaadb"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-flixbus-us-pace-chicago",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Chicago",
+        "stationId": "chicago"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Chicago Train Station",
+        "feedStopIds": [
+          "35b86845-c364-4f30-8bcb-45fe201e4c3d"
+        ]
+      },
+      {
+        "agencyId": "pace",
+        "stationName": "Union Station (Jackson/Clinton)",
+        "feedStopIds": [
+          "755e0001"
         ]
       }
     ]
@@ -5507,6 +5514,147 @@
           "6804",
           "8018",
           "8020"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-pace-glenviewamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Glenview Amtrak Station",
+        "feedStopIds": [
+          "GLN"
+        ]
+      },
+      {
+        "agencyId": "pace",
+        "stationName": "Lehigh/Glenview Metra Station",
+        "feedStopIds": [
+          "210n0170",
+          "210n0175",
+          "210n0185",
+          "210s0200",
+          "210s0205",
+          "421w0410",
+          "423n0370",
+          "423n0375",
+          "423n0380",
+          "423s0580",
+          "423s0585",
+          "423s0590",
+          "423s0595"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-pace-homewood",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Homewood",
+        "feedStopIds": [
+          "HMW"
+        ]
+      },
+      {
+        "agencyId": "pace",
+        "stationName": "Homewood Metra Station",
+        "feedStopIds": [
+          "352n0335",
+          "352n0345",
+          "352s0460",
+          "352s0470",
+          "352s0965",
+          "451n0290"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-pace-jolietgatewaycenter",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Joliet Gateway Center",
+        "feedStopIds": [
+          "JOL"
+        ]
+      },
+      {
+        "agencyId": "pace",
+        "stationName": "Jefferson St & Mayor Art Schultz Dr",
+        "feedStopIds": [
+          "506e0005",
+          "506e0010",
+          "506e0015",
+          "508w0098",
+          "508w0099",
+          "508w0101",
+          "508w0117",
+          "510e0001",
+          "510e0002",
+          "510e0003",
+          "510e0004",
+          "510e0005",
+          "510e0006",
+          "510e0007",
+          "510e0008",
+          "510e0009",
+          "510e0010",
+          "832e0300",
+          "834n0032"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-pace-lagrangeamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "La Grange Amtrak",
+        "feedStopIds": [
+          "LAG"
+        ]
+      },
+      {
+        "agencyId": "pace",
+        "stationName": "La Grange/Burlington Ave.",
+        "feedStopIds": [
+          "302w0435",
+          "302w0440",
+          "302w0445",
+          "304e0275",
+          "304w0250",
+          "330n0185",
+          "330n0190",
+          "330s0180",
+          "330s0185",
+          "330s0190"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-pace-napervilleamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Naperville Amtrak Station",
+        "feedStopIds": [
+          "NPV"
+        ]
+      },
+      {
+        "agencyId": "pace",
+        "stationName": "Naperville Station - Bus Stop A",
+        "feedStopIds": [
+          "530e0425",
+          "714n0015",
+          "714s0360"
         ]
       }
     ]
@@ -8889,6 +9037,44 @@
         "agencyId": "oswego-county-public-transit",
         "stationName": "Pulaski",
         "stationId": "pulaski"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-pace-95th-dan-ryan",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Chicago (95th / Dan Ryan)",
+        "feedStopIds": [
+          "9d240d92-7ef7-4d4f-8eff-1b9d8538b283"
+        ]
+      },
+      {
+        "agencyId": "pace",
+        "stationName": "95th/Dan Ryan CTA Station Bay A",
+        "feedStopIds": [
+          "353n0695"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-pace-route-59",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Naperville (Route 59 Metra Station)",
+        "feedStopIds": [
+          "4987e5cd-2628-45f1-b7d1-86c38c65e6a9"
+        ]
+      },
+      {
+        "agencyId": "pace",
+        "stationName": "Route 59 Metra Station (N)",
+        "feedStopIds": [
+          "559n0030"
+        ]
       }
     ]
   },

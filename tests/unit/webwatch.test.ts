@@ -1,0 +1,129 @@
+import { expect, it } from "vitest";
+import * as Effect from "effect/Effect";
+import type { ScheduledCall, ScheduledStopLookup } from "~/domain/surface/scheduledStopTimes";
+import { fetchWebWatchArrivals } from "~/infrastructure/realtime/webwatch";
+
+const NOW = Date.parse("2027-01-11T11:50:00-06:00");
+const MINUTE = 60_000;
+let reads = 0;
+
+const call = (tripId: string, minutes: number, fields: Partial<ScheduledCall> = {}) => ({
+  tripId,
+  routeId: "7",
+  stopId: "P",
+  stopSequence: 3,
+  time: NOW + minutes * MINUTE,
+  first: false,
+  boardable: true,
+  ...fields,
+});
+const crossing = (schedTime: string, predTime: string | null, cancelled = false) => ({
+  cancelled,
+  schedTime,
+  schedPeriod: schedTime.startsWith("12") ? "pm" : "am",
+  predTime,
+  predPeriod: predTime && (predTime.startsWith("12") ? "pm" : "am"),
+});
+
+/** Reads one refresh, where a trip's ID opens with the static direction it runs. */
+async function read(
+  calls: ScheduledCall[],
+  crossings: Record<number, unknown[]>,
+  maxSubrequests?: number,
+) {
+  const requests: { routeID: number; directionID: number; stopID: number }[][] = [];
+  const lookup = Object.assign(() => Effect.succeed(new Map()), {
+    callsAt: () => Effect.succeed(calls),
+  }) as unknown as ScheduledStopLookup;
+  const result = await fetchWebWatchArrivals(
+    {
+      kind: "webwatch",
+      format: "json",
+      // Answers are cached by URL, so each read asks its own site.
+      url: `https://bus-${++reads}.test/TMWebWatch/`,
+      timeZone: "America/Chicago",
+      directionIds: { "2": 0, "3": 1 },
+    },
+    {
+      agencyId: "sample",
+      now: () => NOW,
+      maxSubrequests,
+      routeIds: new Set(["7"]),
+      stopIds: new Set(calls.map(({ stopId }) => stopId)),
+      getScheduledStopTimes: lookup,
+      getSourceAgencyScope: () =>
+        Effect.succeed({
+          routeIds: new Set(["7"]),
+          stopIds: new Set(),
+          stopsByCode: new Map(calls.map(({ stopId }, index) => [String(100 + index), [stopId]])),
+        }),
+      getTripTerminals: (_route, ids) =>
+        Effect.succeed(
+          new Map(
+            ids.map((id) => [id, { stopId: "Z", stopSequence: 9, directionId: Number(id[0]) }]),
+          ),
+        ),
+      fetch: async (input, init) => {
+        const request = new Request(input, init);
+        if (request.url.endsWith("getRouteInfo"))
+          return Response.json({ d: [{ id: 70, abbr: "7" }] });
+        const { stops } = (await request.json()) as { stops: (typeof requests)[number] };
+        requests.push(stops);
+        return Response.json({
+          d: {
+            errorMessage: null,
+            routeStops: stops.map(({ routeID, directionID, stopID }) => ({
+              routeID,
+              stops: [{ directionID, stopID, crossings: crossings[directionID] ?? null }],
+            })),
+          },
+        });
+      },
+    },
+  );
+  return { ...result, requests };
+}
+
+it("joins each direction's live times to its own trips", async () => {
+  const { arrivals, partial } = await read(
+    [
+      call("1-south", 6),
+      call("0-north", 6),
+      call("0-layover", 25),
+      call("1-ends", 15, { boardable: false }),
+    ],
+    {
+      2: [crossing("11:56", "11:58"), crossing("12:10", "12:11"), crossing("12:40", null)],
+      3: [crossing("11:56", "11:55"), crossing("12:05", "12:05"), crossing("12:20", null, true)],
+    },
+  );
+  expect(partial).toBe(false);
+  expect(
+    arrivals.map(({ tripId, predictedTime, delaySeconds }) => [
+      tripId,
+      (predictedTime - NOW) / MINUTE,
+      delaySeconds,
+    ]),
+  ).toEqual([
+    ["0-north", 8, 120],
+    ["0-layover", 21, 60],
+    ["1-south", 5, -60],
+  ]);
+});
+
+it("keeps a bus that no published trip explains", async () => {
+  const { arrivals } = await read([call("0-north", 60)], { 2: [crossing("11:20", "11:55")] });
+  expect(arrivals).toMatchObject([
+    { predictedTime: NOW + 5 * MINUTE, isRealtime: true, isOnwardTripUnknown: true },
+  ]);
+});
+
+it("splits a hub into bounded requests and says when some stops went unread", async () => {
+  const hub = Array.from({ length: 40 }, (_, index) =>
+    call(`0-${index}`, 6, { stopId: `P${index}` }),
+  );
+  const whole = await read(hub, {});
+  expect([whole.requests.map((stops) => stops.length), whole.partial]).toEqual([[60, 20], false]);
+  const cut = await read(hub, {}, 2);
+  expect([cut.requests.length, cut.partial]).toEqual([1, true]);
+});

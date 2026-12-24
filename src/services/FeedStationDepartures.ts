@@ -143,6 +143,7 @@ export function fetchFeedStationDepartures(
               feed.kind === "infoweb" ||
               feed.kind === "arrival_pages" ||
               feed.kind === "route_stop_etas" ||
+              feed.kind === "webwatch" ||
               dropsScheduleOnlyPredictions(feed),
           )
             ? { getScheduledStopTimes: dependencies.getScheduledStopTimes }

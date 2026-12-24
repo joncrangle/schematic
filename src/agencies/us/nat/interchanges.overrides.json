@@ -1383,6 +1383,36 @@
         },
         { "agencyId": "omaha-metro", "stationId": "16th-jackson", "stationName": "16th & Jackson" }
       ]
+    },
+    {
+      "id": "flixbus-us-pace-95th-dan-ryan",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Chicago (95th / Dan Ryan)",
+          "feedStopIds": ["9d240d92-7ef7-4d4f-8eff-1b9d8538b283"]
+        },
+        {
+          "agencyId": "pace",
+          "stationName": "95th/Dan Ryan CTA Station Bay A",
+          "feedStopIds": ["353n0695", "352s0004", "352s0005", "353s0017", "395w0010"]
+        }
+      ]
+    },
+    {
+      "id": "flixbus-us-pace-route-59",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Naperville (Route 59 Metra Station)",
+          "feedStopIds": ["4987e5cd-2628-45f1-b7d1-86c38c65e6a9"]
+        },
+        {
+          "agencyId": "pace",
+          "stationName": "Route 59 Metra Station (N)",
+          "feedStopIds": ["559n0030"]
+        }
+      ]
     }
   ],
   "exclusions": [
@@ -2190,6 +2220,30 @@
         "stationName": "McDonald's (Havre de Grace)",
         "stationId": "mcdonalds-havre-de-grace"
       }
+    },
+    {
+      "left": { "agencyId": "flixbus-us", "stationId": "chicago", "stationName": "Chicago" },
+      "right": {
+        "agencyId": "pace",
+        "stationName": "Harrison St & Halsted St (Drop Off Only)",
+        "feedStopIds": ["755e0002"]
+      }
+    },
+    {
+      "left": { "agencyId": "flixbus-us", "stationId": "chicago", "stationName": "Chicago" },
+      "right": {
+        "agencyId": "pace",
+        "stationName": "Harrison St & Halsted St (Pick Up Only)",
+        "feedStopIds": ["755w0002"]
+      }
+    },
+    {
+      "left": {
+        "agencyId": "flixbus-us",
+        "stationName": "Chicago (Cumberland Farms)",
+        "feedStopIds": ["bba6abff-baf8-4bdb-a3ec-9d93b4139dd6"]
+      },
+      "right": { "agencyId": "pace", "stationId": "cumberland", "stationName": "Cumberland CTA" }
     }
   ],
   "isolated": [

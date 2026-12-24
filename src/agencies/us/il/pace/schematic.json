@@ -1,0 +1,987 @@
+{
+  "viewBoxWidth": 1400,
+  "viewBoxHeight": 1140,
+  "lines": [
+    {
+      "id": "100",
+      "name": "Pulse Milwaukee Line",
+      "color": "#814C9E",
+      "points": [
+        {
+          "x": 800,
+          "y": 1020
+        },
+        {
+          "x": 800,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "101",
+      "name": "Pulse Dempster Line",
+      "color": "#B2519E",
+      "points": [
+        {
+          "x": 440,
+          "y": 820
+        },
+        {
+          "x": 440,
+          "y": 560
+        },
+        {
+          "x": 560,
+          "y": 440
+        },
+        {
+          "x": 680,
+          "y": 560
+        },
+        {
+          "x": 1200,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "208",
+      "name": "Golf Road",
+      "color": "#00539F",
+      "points": [
+        {
+          "x": 140,
+          "y": 440
+        },
+        {
+          "x": 1080,
+          "y": 440
+        },
+        {
+          "x": 1200,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "210",
+      "name": "Lincoln Avenue",
+      "color": "#3A8A4D",
+      "points": [
+        {
+          "x": 1100,
+          "y": 880
+        },
+        {
+          "x": 980,
+          "y": 760
+        },
+        {
+          "x": 980,
+          "y": 640
+        },
+        {
+          "x": 900,
+          "y": 560
+        },
+        {
+          "x": 900,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "213",
+      "name": "Green Bay Road",
+      "color": "#C8372D",
+      "points": [
+        {
+          "x": 1200,
+          "y": 760
+        },
+        {
+          "x": 1200,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "223",
+      "name": "Elk Grove",
+      "color": "#C77700",
+      "points": [
+        {
+          "x": 560,
+          "y": 900
+        },
+        {
+          "x": 360,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "290",
+      "name": "Touhy Avenue",
+      "color": "#00838F",
+      "points": [
+        {
+          "x": 700,
+          "y": 900
+        },
+        {
+          "x": 700,
+          "y": 800
+        },
+        {
+          "x": 740,
+          "y": 760
+        },
+        {
+          "x": 1200,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "606",
+      "name": "Rosemont-Schaumburg Limited",
+      "color": "#6B7785",
+      "points": [
+        {
+          "x": 140,
+          "y": 440
+        },
+        {
+          "x": 280,
+          "y": 440
+        },
+        {
+          "x": 280,
+          "y": 960
+        },
+        {
+          "x": 320,
+          "y": 1000
+        },
+        {
+          "x": 520,
+          "y": 1000
+        },
+        {
+          "x": 560,
+          "y": 960
+        },
+        {
+          "x": 560,
+          "y": 900
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "northwest-transportation-center",
+      "name": "Northwest Transportation Center",
+      "x": 140,
+      "y": 440,
+      "lines": ["208", "606"],
+      "label": {
+        "x": 140,
+        "y": 480,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "woodfield-mall",
+      "name": "Woodfield Mall",
+      "x": 280,
+      "y": 440,
+      "lines": ["208", "606"],
+      "label": {
+        "x": 280,
+        "y": 408,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "algonquin-arlington-heights",
+      "name": "Algonquin at Arlington Heights",
+      "x": 280,
+      "y": 700,
+      "lines": ["606"],
+      "label": {
+        "x": 256,
+        "y": 705,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "elk-grove",
+      "name": "Tower Ln at Mark",
+      "x": 360,
+      "y": 900,
+      "lines": ["223"],
+      "label": {
+        "x": 360,
+        "y": 868,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "rosemont",
+      "name": "Rosemont CTA",
+      "x": 560,
+      "y": 900,
+      "lines": ["223", "606"],
+      "label": {
+        "x": 560,
+        "y": 868,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "des-plaines",
+      "name": "Des Plaines Metra",
+      "x": 560,
+      "y": 440,
+      "lines": ["101", "208"],
+      "label": {
+        "x": 560,
+        "y": 408,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "oakton-college",
+      "name": "Oakton College",
+      "x": 680,
+      "y": 440,
+      "lines": ["208"],
+      "label": {
+        "x": 680,
+        "y": 408,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "golf-mill",
+      "name": "Golf Mill",
+      "x": 800,
+      "y": 440,
+      "lines": ["100", "208"],
+      "label": {
+        "x": 800,
+        "y": 408,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "golf-waukegan",
+      "name": "Golf at Waukegan",
+      "x": 900,
+      "y": 440,
+      "lines": ["208", "210"],
+      "label": {
+        "x": 920,
+        "y": 474,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "old-orchard",
+      "name": "Old Orchard",
+      "x": 1040,
+      "y": 440,
+      "lines": ["208"],
+      "label": {
+        "x": 1040,
+        "y": 408,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ohare",
+      "name": "O’Hare Multi-Modal Facility",
+      "x": 440,
+      "y": 820,
+      "lines": ["101"],
+      "label": {
+        "x": 464,
+        "y": 825,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lee-touhy",
+      "name": "Touhy at Lee",
+      "x": 440,
+      "y": 680,
+      "lines": ["101"],
+      "label": {
+        "x": 464,
+        "y": 685,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dempster-milwaukee",
+      "name": "Dempster at Milwaukee",
+      "x": 800,
+      "y": 560,
+      "lines": ["100", "101"],
+      "label": {
+        "x": 784,
+        "y": 594,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "dempster-waukegan",
+      "name": "Dempster at Waukegan",
+      "x": 900,
+      "y": 560,
+      "lines": ["101", "210"],
+      "label": {
+        "x": 916,
+        "y": 540,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dempster-skokie",
+      "name": "Dempster-Skokie CTA",
+      "x": 1080,
+      "y": 560,
+      "lines": ["101"],
+      "label": {
+        "x": 1080,
+        "y": 600,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "davis-street",
+      "name": "Davis Street",
+      "x": 1200,
+      "y": 560,
+      "lines": ["101", "208", "213"],
+      "label": {
+        "x": 1228,
+        "y": 565,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "glenbrook-hospital",
+      "name": "Glenbrook Hospital",
+      "x": 900,
+      "y": 240,
+      "lines": ["210"],
+      "label": {
+        "x": 900,
+        "y": 208,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "oakton-skokie",
+      "name": "Oakton-Skokie CTA",
+      "x": 980,
+      "y": 660,
+      "lines": ["210"],
+      "label": {
+        "x": 1004,
+        "y": 665,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "touhy-lincoln",
+      "name": "Touhy at Lincoln",
+      "x": 980,
+      "y": 760,
+      "lines": ["210", "290"],
+      "label": {
+        "x": 1000,
+        "y": 740,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "central-park-lawndale",
+      "name": "Central Park at Lawndale",
+      "x": 1100,
+      "y": 880,
+      "lines": ["210"],
+      "label": {
+        "x": 1124,
+        "y": 885,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "touhy-milwaukee",
+      "name": "Touhy at Milwaukee",
+      "x": 800,
+      "y": 760,
+      "lines": ["100", "290"],
+      "label": {
+        "x": 784,
+        "y": 740,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "howard",
+      "name": "Howard CTA",
+      "x": 1200,
+      "y": 760,
+      "lines": ["213", "290"],
+      "label": {
+        "x": 1228,
+        "y": 765,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wilmette",
+      "name": "Wilmette Metra",
+      "x": 1200,
+      "y": 400,
+      "lines": ["213"],
+      "label": {
+        "x": 1228,
+        "y": 405,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "northbrook-court",
+      "name": "Northbrook Court",
+      "x": 1200,
+      "y": 260,
+      "lines": ["213"],
+      "label": {
+        "x": 1228,
+        "y": 265,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "highland-park",
+      "name": "Highland Park Metra",
+      "x": 1200,
+      "y": 120,
+      "lines": ["213"],
+      "label": {
+        "x": 1200,
+        "y": 88,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cumberland",
+      "name": "Cumberland CTA",
+      "x": 700,
+      "y": 900,
+      "lines": ["290"],
+      "label": {
+        "x": 700,
+        "y": 940,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "jefferson-park",
+      "name": "Jefferson Park",
+      "x": 800,
+      "y": 1020,
+      "lines": ["100"],
+      "label": {
+        "x": 800,
+        "y": 1060,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "100",
+      "num": "100",
+      "x": 800,
+      "y": 900,
+      "color": "#814C9E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "101",
+      "num": "101",
+      "x": 620,
+      "y": 500,
+      "color": "#B2519E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "208",
+      "num": "208",
+      "x": 420,
+      "y": 440,
+      "color": "#00539F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "210",
+      "num": "210",
+      "x": 900,
+      "y": 340,
+      "color": "#3A8A4D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "213",
+      "num": "213",
+      "x": 1200,
+      "y": 480,
+      "color": "#C8372D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "223",
+      "num": "223",
+      "x": 500,
+      "y": 900,
+      "color": "#C77700",
+      "textColor": "#000000"
+    },
+    {
+      "line": "290",
+      "num": "290",
+      "x": 890,
+      "y": 760,
+      "color": "#00838F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "606",
+      "num": "606",
+      "x": 280,
+      "y": 840,
+      "color": "#6B7785",
+      "textColor": "#000000"
+    }
+  ],
+  "sequences": {
+    "100": ["jefferson-park", "touhy-milwaukee", "dempster-milwaukee", "golf-mill"],
+    "101": [
+      "ohare",
+      "lee-touhy",
+      "des-plaines",
+      "dempster-milwaukee",
+      "dempster-waukegan",
+      "dempster-skokie",
+      "davis-street"
+    ],
+    "208": [
+      "northwest-transportation-center",
+      "woodfield-mall",
+      "des-plaines",
+      "oakton-college",
+      "golf-mill",
+      "golf-waukegan",
+      "old-orchard",
+      "davis-street"
+    ],
+    "210": [
+      "central-park-lawndale",
+      "touhy-lincoln",
+      "oakton-skokie",
+      "dempster-waukegan",
+      "golf-waukegan",
+      "glenbrook-hospital"
+    ],
+    "213": ["howard", "davis-street", "wilmette", "northbrook-court", "highland-park"],
+    "223": ["rosemont", "elk-grove"],
+    "290": ["cumberland", "touhy-milwaukee", "touhy-lincoln", "howard"],
+    "606": [
+      "northwest-transportation-center",
+      "woodfield-mall",
+      "algonquin-arlington-heights",
+      "rosemont"
+    ]
+  },
+  "stationAliases": {
+    "code:20351": "northwest-transportation-center",
+    "code:31033": "northwest-transportation-center",
+    "code:16882": "woodfield-mall",
+    "code:9504": "algonquin-arlington-heights",
+    "code:23395": "algonquin-arlington-heights",
+    "code:21837": "elk-grove",
+    "code:8944": "rosemont",
+    "code:21394": "des-plaines",
+    "code:21611": "des-plaines",
+    "code:20677": "oakton-college",
+    "code:17945": "golf-mill",
+    "code:21683": "golf-waukegan",
+    "code:21750": "golf-waukegan",
+    "code:23640": "golf-waukegan",
+    "code:23811": "golf-waukegan",
+    "code:699": "old-orchard",
+    "code:700": "old-orchard",
+    "code:37590": "ohare",
+    "code:37511": "ohare",
+    "code:37621": "lee-touhy",
+    "code:20709": "lee-touhy",
+    "code:21419": "dempster-milwaukee",
+    "code:21585": "dempster-milwaukee",
+    "code:21948": "dempster-milwaukee",
+    "code:35424": "dempster-milwaukee",
+    "code:21434": "dempster-waukegan",
+    "code:21565": "dempster-waukegan",
+    "code:37589": "dempster-skokie",
+    "code:37591": "dempster-skokie",
+    "code:21455": "dempster-skokie",
+    "code:402": "davis-street",
+    "code:37368": "davis-street",
+    "code:604": "davis-street",
+    "code:21996": "glenbrook-hospital",
+    "code:35464": "oakton-skokie",
+    "code:35469": "oakton-skokie",
+    "code:24388": "touhy-lincoln",
+    "code:24418": "touhy-lincoln",
+    "code:22112": "touhy-lincoln",
+    "code:22114": "touhy-lincoln",
+    "code:22212": "touhy-lincoln",
+    "code:37705": "central-park-lawndale",
+    "code:21922": "touhy-milwaukee",
+    "code:22055": "touhy-milwaukee",
+    "code:22141": "touhy-milwaukee",
+    "code:22242": "touhy-milwaukee",
+    "code:22712": "touhy-milwaukee",
+    "code:37573": "howard",
+    "code:37574": "howard",
+    "code:425": "wilmette",
+    "code:584": "wilmette",
+    "code:1566": "northbrook-court",
+    "code:516": "highland-park",
+    "code:21217": "cumberland",
+    "code:35898": "cumberland",
+    "code:21901": "jefferson-park"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1400,
+      "minY": 0,
+      "maxY": 1140
+    },
+    "minZoom": 0.6,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -88.037,
+    "refLonEast": -87.684,
+    "refXWest": 140,
+    "refXEast": 1200,
+    "refLatNorth": 42.183,
+    "refLatSouth": 41.97,
+    "refYNorth": 120,
+    "refYSouth": 1020
+  },
+  "stationIndex": [
+    {
+      "id": "algonquin-arlington-heights",
+      "schematicId": "algonquin-arlington-heights",
+      "name": "Algonquin at Arlington Heights",
+      "lat": 42.0437743,
+      "lon": -87.9822838,
+      "lines": ["606"],
+      "platformIds": ["606e0135", "757w0210"],
+      "departureRouteIds": ["606"]
+    },
+    {
+      "id": "210n0869",
+      "schematicId": "central-park-lawndale",
+      "name": "Central Park at Lawndale",
+      "lat": 42.0094566,
+      "lon": -87.7200566,
+      "lines": ["210"],
+      "platformIds": ["210n0869"],
+      "departureRouteIds": ["210"]
+    },
+    {
+      "id": "cumberland",
+      "schematicId": "cumberland",
+      "name": "Cumberland CTA",
+      "lat": 41.9827008,
+      "lon": -87.8367573,
+      "lines": ["290"],
+      "platformIds": ["240s0301", "240s0305"],
+      "departureRouteIds": ["209", "240", "241", "290", "331"]
+    },
+    {
+      "id": "davis-street",
+      "schematicId": "davis-street",
+      "name": "Davis Street",
+      "lat": 42.0480101,
+      "lon": -87.6834416,
+      "lines": ["101", "208", "213"],
+      "platformIds": ["213n0005", "213n0800", "213s0495"],
+      "departureRouteIds": ["101", "208", "213", "250"]
+    },
+    {
+      "id": "dempster-milwaukee",
+      "schematicId": "dempster-milwaukee",
+      "name": "Dempster at Milwaukee",
+      "lat": 42.0401795,
+      "lon": -87.8267666,
+      "lines": ["100", "101"],
+      "platformIds": ["250e0155", "250w0490", "270n0237", "270s0176"],
+      "departureRouteIds": ["100", "101", "250", "270"]
+    },
+    {
+      "id": "dempster-waukegan",
+      "schematicId": "dempster-waukegan",
+      "name": "Dempster at Waukegan",
+      "lat": 42.0407301,
+      "lon": -87.7983874,
+      "lines": ["101", "210"],
+      "platformIds": ["250e0260", "250w0380"],
+      "departureRouteIds": ["101", "210", "250"]
+    },
+    {
+      "id": "dempster-skokie",
+      "schematicId": "dempster-skokie",
+      "name": "Dempster-Skokie CTA",
+      "lat": 42.0407233,
+      "lon": -87.7528316,
+      "lines": ["101"],
+      "platformIds": ["101e0001", "101w0001", "250e0390"],
+      "departureRouteIds": ["101", "250", "626"]
+    },
+    {
+      "id": "des-plaines",
+      "schematicId": "des-plaines",
+      "name": "Des Plaines Metra",
+      "lat": 42.0413083,
+      "lon": -87.8872033,
+      "lines": ["101", "208"],
+      "platformIds": ["250e0005", "250w0635"],
+      "departureRouteIds": ["101", "208", "209", "226", "230", "234", "250"]
+    },
+    {
+      "id": "270n0475",
+      "schematicId": "glenbrook-hospital",
+      "name": "Glenbrook Hospital",
+      "lat": 42.092655,
+      "lon": -87.8546783,
+      "lines": ["210"],
+      "platformIds": ["270n0475"],
+      "departureRouteIds": ["210", "270"]
+    },
+    {
+      "id": "golf-waukegan",
+      "schematicId": "golf-waukegan",
+      "name": "Golf at Waukegan",
+      "lat": 42.0551124,
+      "lon": -87.8008408,
+      "lines": ["208", "210"],
+      "platformIds": ["208e0100", "208w0100", "210n0240", "210s0250"],
+      "departureRouteIds": ["208", "210"]
+    },
+    {
+      "id": "220s0205",
+      "schematicId": "golf-mill",
+      "name": "Golf Mill",
+      "lat": 42.0483333,
+      "lon": -87.8366399,
+      "lines": ["100", "208"],
+      "platformIds": ["220s0205"],
+      "departureRouteIds": ["100", "208", "240", "241", "270", "272"]
+    },
+    {
+      "id": "213s0000",
+      "schematicId": "highland-park",
+      "name": "Highland Park Metra",
+      "lat": 42.1832309,
+      "lon": -87.7977188,
+      "lines": ["213"],
+      "platformIds": ["213s0000"],
+      "departureRouteIds": ["213", "471", "472"]
+    },
+    {
+      "id": "howard",
+      "schematicId": "howard",
+      "name": "Howard CTA",
+      "lat": 42.0177383,
+      "lon": -87.6730599,
+      "lines": ["213", "290"],
+      "platformIds": ["213n0001", "215s0380", "290e0001"],
+      "departureRouteIds": ["213", "215", "250", "290"]
+    },
+    {
+      "id": "270n0005",
+      "schematicId": "jefferson-park",
+      "name": "Jefferson Park",
+      "lat": 41.9699783,
+      "lon": -87.7619633,
+      "lines": ["100"],
+      "platformIds": ["270n0005"],
+      "departureRouteIds": ["100", "270"]
+    },
+    {
+      "id": "626s0330",
+      "schematicId": "northbrook-court",
+      "name": "Northbrook Court",
+      "lat": 42.1503448,
+      "lon": -87.8143546,
+      "lines": ["213"],
+      "platformIds": ["626s0330"],
+      "departureRouteIds": ["213", "422", "471", "626"]
+    },
+    {
+      "id": "northwest-transportation-center",
+      "schematicId": "northwest-transportation-center",
+      "name": "Northwest Transportation Center",
+      "lat": 42.0412451,
+      "lon": -88.0369476,
+      "lines": ["208", "606"],
+      "platformIds": ["209e0000", "606w0189", "696w0020", "757w0440", "905n0005"],
+      "departureRouteIds": ["208", "554", "600", "604", "606", "607", "697", "905"]
+    },
+    {
+      "id": "ohare",
+      "schematicId": "ohare",
+      "name": "O’Hare Multi-Modal Facility",
+      "lat": 41.9933733,
+      "lon": -87.88274,
+      "lines": ["101"],
+      "platformIds": ["101n0001", "330n0501"],
+      "departureRouteIds": ["101", "250", "330"]
+    },
+    {
+      "id": "220s0345",
+      "schematicId": "oakton-college",
+      "name": "Oakton College",
+      "lat": 42.0615943,
+      "lon": -87.8807233,
+      "lines": ["208"],
+      "platformIds": ["220s0345"],
+      "departureRouteIds": ["208"]
+    },
+    {
+      "id": "oakton-skokie",
+      "schematicId": "oakton-skokie",
+      "name": "Oakton-Skokie CTA",
+      "lat": 42.0263433,
+      "lon": -87.7483616,
+      "lines": ["210"],
+      "platformIds": ["210n1075", "210s1075"],
+      "departureRouteIds": ["210"]
+    },
+    {
+      "id": "old-orchard",
+      "schematicId": "old-orchard",
+      "name": "Old Orchard",
+      "lat": 42.0593461,
+      "lon": -87.7504768,
+      "lines": ["208"],
+      "platformIds": ["215s0005", "215s0010"],
+      "departureRouteIds": ["208", "215", "422"]
+    },
+    {
+      "id": "332s0005",
+      "schematicId": "rosemont",
+      "name": "Rosemont CTA",
+      "lat": 41.9844616,
+      "lon": -87.86075,
+      "lines": ["223", "606"],
+      "platformIds": ["332s0005"],
+      "departureRouteIds": [
+        "221",
+        "223",
+        "230",
+        "303",
+        "330",
+        "332",
+        "600",
+        "603",
+        "605",
+        "606",
+        "811"
+      ]
+    },
+    {
+      "id": "lee-touhy",
+      "schematicId": "lee-touhy",
+      "name": "Touhy at Lee",
+      "lat": 42.0096533,
+      "lon": -87.8942816,
+      "lines": ["101"],
+      "platformIds": ["220n0071", "220s0520"],
+      "departureRouteIds": ["101", "221", "250"]
+    },
+    {
+      "id": "touhy-lincoln",
+      "schematicId": "touhy-lincoln",
+      "name": "Touhy at Lincoln",
+      "lat": 42.0116398,
+      "lon": -87.7389161,
+      "lines": ["210", "290"],
+      "platformIds": ["210n1045", "210s1025", "290e0185", "290e0195", "290w0190"],
+      "departureRouteIds": ["210", "290"]
+    },
+    {
+      "id": "touhy-milwaukee",
+      "schematicId": "touhy-milwaukee",
+      "name": "Touhy at Milwaukee",
+      "lat": 42.0114999,
+      "lon": -87.8008216,
+      "lines": ["100", "290"],
+      "platformIds": ["270n0110", "270s0295", "290e0335", "290w0345", "290w0348"],
+      "departureRouteIds": ["100", "270", "290", "411"]
+    },
+    {
+      "id": "223w0210",
+      "schematicId": "elk-grove",
+      "name": "Tower Ln at Mark",
+      "lat": 41.9883001,
+      "lon": -87.9613708,
+      "lines": ["223"],
+      "platformIds": ["223w0210"],
+      "departureRouteIds": ["223"]
+    },
+    {
+      "id": "wilmette",
+      "schematicId": "wilmette",
+      "name": "Wilmette Metra",
+      "lat": 42.077259,
+      "lon": -87.7095434,
+      "lines": ["213"],
+      "platformIds": ["213n0140", "213s0380", "421w0085"],
+      "departureRouteIds": ["213", "421", "422"]
+    },
+    {
+      "id": "209e0001",
+      "schematicId": "woodfield-mall",
+      "name": "Woodfield Mall",
+      "lat": 42.046885,
+      "lon": -88.0389016,
+      "lines": ["208", "606"],
+      "platformIds": ["209e0001"],
+      "departureRouteIds": ["208", "554", "606", "905"]
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import { fetchHubupArrivals } from "./hubup/hubupSource";
 import { createZenbusStationsSource } from "./zenbus/zenbusSource";
 import { fetchArrivalPages } from "./arrivalPages";
 import { fetchRouteStopEtas } from "./routeStopEtas";
+import { fetchWebWatchArrivals } from "./webwatch";
 import { fetchInfoWebArrivals } from "./infoweb/infowebSource";
 import { fetchTripSparkArrivals, TRIPSPARK_QUICK_AFTER_MS } from "./tripspark/tripsparkSource";
 import { fetchBusTimeArrivals } from "./bustime/bustimeSource";
@@ -698,6 +699,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
   const infoweb = opts.feeds.find((feed) => feed.kind === "infoweb");
   const arrivalPages = opts.feeds.find((feed) => feed.kind === "arrival_pages");
   const routeStopEtas = opts.feeds.find((feed) => feed.kind === "route_stop_etas");
+  const webwatch = opts.feeds.find((feed) => feed.kind === "webwatch");
   const bustime = opts.feeds.find((feed) => feed.kind === "bustime");
   const connexionz = opts.feeds.find((feed) => feed.kind === "connexionz");
   const connexionzBoards = opts.feeds.find((feed) => feed.kind === "connexionz_boards");
@@ -820,6 +822,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         infoweb !== undefined ||
         arrivalPages !== undefined ||
         routeStopEtas !== undefined ||
+        webwatch !== undefined ||
         bustime !== undefined ||
         connexionz !== undefined ||
         samsara !== undefined ||
@@ -1397,7 +1400,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         !tripspark &&
         !infoweb &&
         !arrivalPages &&
-        !routeStopEtas) ||
+        !routeStopEtas &&
+        !webwatch) ||
       station.platformIds.length === 0
     ) {
       return Effect.succeed({ byStop: new Map(), stale: false });
@@ -1438,7 +1442,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
             tripspark ||
             infoweb ||
             arrivalPages ||
-            routeStopEtas
+            routeStopEtas ||
+            webwatch
           ) {
             const arrivalOptions = {
               ...opts,
@@ -1537,10 +1542,15 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                                                         routeStopEtas,
                                                         arrivalOptions,
                                                       )
-                                                    : fetchSwiftlyArrivals(
-                                                        swiftly!,
-                                                        arrivalOptions,
-                                                      ));
+                                                    : webwatch
+                                                      ? fetchWebWatchArrivals(
+                                                          webwatch,
+                                                          arrivalOptions,
+                                                        )
+                                                      : fetchSwiftlyArrivals(
+                                                          swiftly!,
+                                                          arrivalOptions,
+                                                        ));
             const byStop = new Map<string, ArrivalPrediction[]>();
             for (const arrival of result.arrivals) {
               const rows = byStop.get(arrival.stopId!) ?? [];

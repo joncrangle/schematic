@@ -574,9 +574,13 @@ export function decodeNoticeBlocks(
       const linked = find(entry, isLink);
       return linked.length ? linked : [entry];
     });
+    // Cards often link one page twice, so only the first link to it is kept.
+    const linked = new Set<string>();
     const links = find(block, isLink).flatMap((anchor) => {
       if (labels.includes(anchor)) return [];
       const link = webLink(attr(anchor, "href"), source);
+      if (link && linked.has(link)) return [];
+      if (link) linked.add(link);
       const label = plain(anchor).replace(/[[\]]/g, "");
       return link
         ? [`[${anchor === block || label === title || !label ? "Details" : label}](${link})`]
