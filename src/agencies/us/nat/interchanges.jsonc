@@ -4327,14 +4327,7 @@
       {
         "agencyId": "gocary",
         "stationName": "Cary Depot",
-        "stationId": "cary-depot",
-        "feedStopIds": [
-          "11003",
-          "11287",
-          "11440",
-          "1365",
-          "1398"
-        ]
+        "stationId": "cary-depot"
       },
       {
         "agencyId": "gotriangle",
