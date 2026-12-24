@@ -412,6 +412,7 @@ export const JsonAlertParserSchema = Schema.Union([
   Schema.Literal("connexionz-service-alerts"),
   Schema.Literal("infoweb-notices"),
   Schema.Literal("wordpress-service-changes"),
+  Schema.Literal("equipment-outages"),
 ]);
 export type JsonAlertParser = Schema.Schema.Type<typeof JsonAlertParserSchema>;
 
@@ -679,6 +680,39 @@ const NoticeListSchema = Schema.Struct({
   detailsUrl: Schema.optional(HttpUrlSchema),
 });
 
+/** Where `equipment-outages` finds each fact in an operator's list of elevators and escalators. */
+const EquipmentListSchema = Schema.Struct({
+  /** Absent when the response is itself the list. */
+  items: Schema.optional(FieldPathSchema),
+  id: FieldPathSchema,
+  /** `ELEVATOR` or `ESCALATOR`. Absent when every unit is an elevator. */
+  type: Schema.optional(FieldPathSchema),
+  /** True on a unit out of service, for a list that also holds the working ones. */
+  outWhen: Schema.optional(FieldPathSchema),
+  /** The station's code, or a list of its stop IDs. */
+  station: FieldPathSchema,
+  stationName: FieldPathSchema,
+  /** Our station ID for a published code, where adding `stationIdPrefix` doesn't give it. */
+  stationIds: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
+  stationIdPrefix: Schema.optional(NonBlankStringSchema),
+  /** Which unit at the station it is. */
+  location: FieldPathSchema,
+  /** What the outage cuts off, and any other way the operator gives. */
+  details: Schema.optional(FieldPathSchema),
+  reason: Schema.optional(FieldPathSchema),
+  /** Local `YYYY-MM-DDTHH:MM:SS` stamps. */
+  since: Schema.optional(FieldPathSchema),
+  returns: Schema.optional(FieldPathSchema),
+  /**
+   * For a list several agencies share: whether this one shows the units whose station IDs start
+   * with `prefix` or all the others. A unit without a station belongs to the others.
+   */
+  share: Schema.optional(
+    Schema.Struct({ prefix: NonBlankStringSchema, keep: Schema.Literals(["matching", "others"]) }),
+  ),
+});
+export type EquipmentList = Schema.Schema.Type<typeof EquipmentListSchema>;
+
 /** A provider-selected upstream alert source. Core owns every adapter. */
 const FeedNamespaceSchema = Schema.String.check(Schema.isPattern(/^[a-z][a-z0-9-]*$/));
 export const AlertSourceSchema = Schema.Union([
@@ -741,6 +775,8 @@ export const AlertSourceSchema = Schema.Union([
     url: HttpUrlSchema,
     parser: JsonAlertParserSchema,
     ...authoritativeField,
+    ...partialOnFailureField,
+    equipmentList: Schema.optional(EquipmentListSchema),
     /** The Connexionz project (operator) whose notices this source reads. */
     projectTag: Schema.optional(Schema.Int),
     /** InfoWeb stops whose boards together list every line, for a planner with no notice list. */
@@ -768,6 +804,19 @@ export const AlertSourceSchema = Schema.Union([
     Schema.makeFilter((source) => {
       const authoritative = authoritativeIssue(source);
       if (authoritative) return authoritative;
+      const isEquipment = source.parser === "equipment-outages";
+      if ((source.equipmentList !== undefined) !== isEquipment)
+        return {
+          path: ["equipmentList"],
+          issue: "is required by, and only for, equipment-outages",
+        };
+      if ((source.partialOnFailure === true) !== isEquipment)
+        return {
+          path: ["partialOnFailure"],
+          issue: "is required by, and only for, equipment-outages",
+        };
+      const partialOnFailure = partialOnFailureIssue(source);
+      if (partialOnFailure) return partialOnFailure;
       if (
         (source.sessionTokenArgument !== undefined || source.excludedNewsIds !== undefined) &&
         source.parser !== "tripspark-advisories"
