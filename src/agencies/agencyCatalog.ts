@@ -140,6 +140,8 @@ import catbusManifestRaw from "./us/sc/catbus/manifest.json";
 import catbusSchematicRaw from "./us/sc/catbus/schematic.json";
 import jumpAroundCarsonManifestRaw from "./us/nv/jump-around-carson/manifest.json";
 import jumpAroundCarsonSchematicRaw from "./us/nv/jump-around-carson/schematic.json";
+import mountainRidesManifestRaw from "./us/id/mountain-rides/manifest.json";
+import mountainRidesSchematicRaw from "./us/id/mountain-rides/schematic.json";
 import fairfaxCueManifestRaw from "./us/va/fairfax-cue/manifest.json";
 import fairfaxCueSchematicRaw from "./us/va/fairfax-cue/schematic.json";
 import glacierValleyTransitManifestRaw from "./us/ak/glacier-valley-transit/manifest.json";
@@ -1138,6 +1140,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(palmettoBreezeManifestRaw, palmettoBreezeSchematicRaw),
   lazyDefinition(catbusManifestRaw, catbusSchematicRaw),
   lazyDefinition(jumpAroundCarsonManifestRaw, jumpAroundCarsonSchematicRaw),
+  lazyDefinition(mountainRidesManifestRaw, mountainRidesSchematicRaw),
   lazyDefinition(fairfaxCueManifestRaw, fairfaxCueSchematicRaw),
   lazyDefinition(glacierValleyTransitManifestRaw, glacierValleyTransitSchematicRaw),
   lazyDefinition(fondDuLacManifestRaw, fondDuLacSchematicRaw),
