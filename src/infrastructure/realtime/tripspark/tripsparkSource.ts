@@ -57,32 +57,54 @@ async function within<T>(work: Promise<T>, ms: number): Promise<T | typeof LATE>
   }
 }
 
-interface CancelledCall {
-  readonly routeNumber: string;
-  readonly directionName: string;
-  readonly time: number;
+/** When one route and direction was marked cancelled and running on a full stop board. */
+interface ReadCalls {
+  readonly cancelled: number[];
+  readonly running: number[];
 }
-const cancellations = new WeakMap<typeof fetch, Map<string, readonly CancelledCall[]>>();
+const cancellations = new WeakMap<typeof fetch, Map<string, ReadonlyMap<string, ReadCalls>>>();
 function cancellationsFor(fetch_: typeof fetch) {
   let memory = cancellations.get(fetch_);
   if (!memory) cancellations.set(fetch_, (memory = new Map()));
   return memory;
 }
-/** The calls a full stop board marks cancelled. */
-function cancelledCalls(payload: unknown): CancelledCall[] {
-  return rows(record(payload).routeStopSchedules).flatMap((value) => {
-    if (!value || typeof value !== "object") return [];
+const callGroup = (routeNumber: unknown, directionName: unknown) =>
+  `${text(routeNumber)}|${text(directionName)}`;
+function readCalls(payload: unknown): ReadonlyMap<string, ReadCalls> {
+  const groups = new Map<string, ReadCalls>();
+  for (const value of rows(record(payload).routeStopSchedules)) {
+    if (!value || typeof value !== "object") continue;
     const route = value as Record<string, unknown>;
-    if (!Array.isArray(route.stopTimes)) return [];
-    return route.stopTimes.flatMap((entry: unknown) => {
+    if (!Array.isArray(route.stopTimes)) continue;
+    const key = callGroup(route.routeNumber, route.directionName),
+      group = groups.get(key) ?? { cancelled: [], running: [] };
+    groups.set(key, group);
+    for (const entry of route.stopTimes as unknown[]) {
       const call = entry as Record<string, unknown> | null;
-      if (!call?.isCancelled) return [];
-      const time = Date.parse(text(call.estimatedDepartTimeUtc ?? call.scheduledDepartTimeUtc));
-      return Number.isFinite(time)
-        ? [{ routeNumber: text(route.routeNumber), directionName: text(route.directionName), time }]
-        : [];
-    });
-  });
+      const time = Date.parse(text(call?.estimatedDepartTimeUtc ?? call?.scheduledDepartTimeUtc));
+      if (Number.isFinite(time)) (call?.isCancelled ? group.cancelled : group.running).push(time);
+    }
+  }
+  return groups;
+}
+/**
+ * The next times less the calls known to be cancelled: one for each cancellation at most, and
+ * none where a running call was listed as close to it, or two are equally close.
+ */
+function withoutCancelled(times: readonly number[], read: ReadCalls | undefined): Set<number> {
+  const kept = new Set(times.keys());
+  for (const cancelled of read?.cancelled ?? []) {
+    const near = [...kept]
+      .map((index) => ({ index, gap: Math.abs(times[index]! - cancelled) }))
+      .filter(({ gap }) => gap <= SAME_CALL_MS)
+      .sort((a, b) => a.gap - b.gap);
+    const [closest, next] = near;
+    if (!closest || next?.gap === closest.gap) continue;
+    const at = times[closest.index]!;
+    if (read!.running.some((time) => Math.abs(time - at) <= closest.gap)) continue;
+    kept.delete(closest.index);
+  }
+  return kept;
 }
 
 interface SiteRoute {
@@ -266,7 +288,7 @@ export async function fetchTripSparkArrivals(
       });
     return { arrivals, partial: board.partial };
   };
-  const cancelled = cancellationsFor(options.fetch);
+  const lastRead = cancellationsFor(options.fetch);
   // Every read holds back only the stop that timed out; only one with a fallback waits longer.
   const wait = options.quickAfterMs === undefined ? { timeoutHoldsHost: false } : STOP_BOARD_WAIT;
   const readStopBoards = async () => {
@@ -284,7 +306,7 @@ export async function fetchTripSparkArrivals(
             wait,
           );
           const board = read(payload, stopId);
-          cancelled.set(`${feed.url}|${code}`, cancelledCalls(payload));
+          lastRead.set(`${feed.url}|${code}`, readCalls(payload));
           return board;
         }),
       );
@@ -304,6 +326,8 @@ export async function fetchTripSparkArrivals(
    */
   const readNextTimes = async () => {
     const directions = new Map<string, { routeNumber: string; directionName: unknown }>();
+    /** Each asked stop, route and direction not yet answered. */
+    const unanswered = new Set<string>();
     const asked = (await readSiteRoutes(feed, options)).flatMap((route) => {
       const id = routeId(route.shortName, scope);
       if (!id || (options.routeIds?.size && !options.routeIds.has(id))) return [];
@@ -312,6 +336,7 @@ export async function fetchTripSparkArrivals(
           routeNumber: route.shortName,
           directionName: direction.name,
         });
+        for (const { code } of selected) unanswered.add(`${route.key}|${direction.key}|${code}`);
         return {
           routeKey: route.key,
           nearbyStops: selected.map(({ code }) => ({
@@ -322,6 +347,7 @@ export async function fetchTripSparkArrivals(
       });
     });
     if (!asked.length) throw new Error("No TripSpark route for this station");
+    const wanted = unanswered.size;
     const answered = rows(
       await requestTripSparkJson(feed, "/Home/GetNextStopTimes", options, { routes: asked }),
     ).flatMap((value) => {
@@ -330,24 +356,25 @@ export async function fetchTripSparkArrivals(
         const stop = record(entry),
           direction = directions.get(text(route.routeKey) + text(stop.directionKey));
         if (!direction) throw new Error("Unasked TripSpark next times");
-        const code = text(stop.stopCode),
-          known = cancelled.get(`${feed.url}|${code}`) ?? [];
-        const stopTimes = rows(stop.nextStopTimes).flatMap((value) => {
-          const call = record(value),
-            time = Date.parse(text(call.estimatedDepartTimeUtc));
-          const isCancelled = known.some(
-            (c) =>
-              c.routeNumber === direction.routeNumber &&
-              c.directionName === text(direction.directionName) &&
-              Math.abs(c.time - time) <= SAME_CALL_MS,
-          );
-          return isCancelled
-            ? []
-            : [{ ...call, tripPointId: `next:${text(stop.directionKey)}:${time}` }];
-        });
+        const code = text(stop.stopCode);
+        unanswered.delete(`${text(route.routeKey)}|${text(stop.directionKey)}|${code}`);
+        const calls = rows(stop.nextStopTimes).map(record),
+          times = calls.map((call) => Date.parse(text(call.estimatedDepartTimeUtc)));
+        const kept = withoutCancelled(
+          times,
+          lastRead
+            .get(`${feed.url}|${code}`)
+            ?.get(callGroup(direction.routeNumber, direction.directionName)),
+        );
+        const stopTimes = calls.flatMap((call, index) =>
+          kept.has(index)
+            ? [{ ...call, tripPointId: `next:${text(stop.directionKey)}:${times[index]}` }]
+            : [],
+        );
         return { code, board: { ...direction, stopTimes } };
       });
     });
+    if (unanswered.size === wanted) throw new Error("No asked stop in TripSpark next times");
     const boards = selected.map(({ stopId, code }) =>
       read(
         {
@@ -378,8 +405,8 @@ export async function fetchTripSparkArrivals(
         );
       }),
       partial: true,
-      /** A whole board of its own, not to be added to an earlier read's. */
-      replaces: true as const,
+      // Only a whole board stands alone; one with gaps is added to the earlier read's.
+      ...(unanswered.size ? {} : { replaces: true as const }),
     };
   };
   const boards: Promise<TripSparkArrivals> = readStopBoards();

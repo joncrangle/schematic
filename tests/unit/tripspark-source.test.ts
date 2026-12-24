@@ -351,3 +351,110 @@ it("answers from the next times while a slow stop board is computed, losing no c
   ]);
   expect(asked).toHaveLength(1);
 });
+
+/** A full board first, then a slow one, so the second read answers from the next times. */
+async function readNextTimesAfter(
+  host: string,
+  fullBoard: readonly Record<string, unknown>[],
+  nextStops: readonly unknown[],
+  slowBoard = () => new Promise<Response>(() => {}),
+) {
+  let slow = false,
+    clock = now;
+  const fetch: typeof globalThis.fetch = async (input) => {
+    const url = String(input);
+    if (url.includes("GetStopEstimates")) {
+      if (slow) return slowBoard();
+      return Response.json({
+        routeStopSchedules: [{ routeNumber: "7", directionName: "Outbound", stopTimes: fullBoard }],
+      });
+    }
+    if (url.includes("GetBaseData"))
+      return Response.json({
+        routes: [
+          {
+            key: "seven",
+            shortName: "7",
+            directionList: [{ direction: { key: "out", name: "Outbound" } }],
+          },
+        ],
+      });
+    return Response.json([{ routeKey: "seven", nearbyStops: nextStops }]);
+  };
+  const read = () =>
+    fetchTripSparkArrivals(
+      {
+        kind: "tripspark",
+        format: "json",
+        url: `https://${host}.test`,
+        dateTimezone: "UTC",
+        vehicleTimeZone: "UTC",
+        pollIntervalSeconds: 60,
+      },
+      {
+        agencyId: "sample",
+        now: () => clock,
+        quickAfterMs: 5,
+        stopIds: new Set(["P", "Q"]),
+        fetch,
+        getSourceAgencyScope: () =>
+          Effect.succeed({
+            routeIds: new Set(["R7"]),
+            stopIds: new Set(["P", "Q"]),
+            routesByShortName: new Map([["7", ["R7"]]]),
+            stopsByCode: new Map([
+              ["0042", ["P"]],
+              ["0043", ["Q"]],
+            ]),
+          }),
+      },
+    );
+  await read();
+  slow = true;
+  clock += 61_000;
+  return read();
+}
+const callAt = (time: string, more = {}) => ({
+  tripPointId: time,
+  estimatedDepartTimeUtc: `2027-01-11T${time}Z`,
+  isRealtime: true,
+  ...more,
+});
+const nextStop = (stopCode: string, times: string[]) => ({
+  directionKey: "out",
+  stopCode,
+  nextStopTimes: times.map((time) => callAt(time)),
+});
+
+it("takes at most one next time for a remembered cancellation, and none in doubt", async () => {
+  const kept = async (host: string, running: string[], next: string[]) => {
+    const result = await readNextTimesAfter(
+      host,
+      [callAt("12:20:00", { isCancelled: true }), ...running.map((time) => callAt(time))],
+      [nextStop("0042", next), nextStop("0043", [])],
+    );
+    return result.arrivals.map((a) => new Date(a.predictedTime).toISOString().slice(11, 19));
+  };
+  // The closest goes; its neighbour, perhaps a replacement, stays.
+  expect(await kept("closest", [], ["12:20:30", "12:22:00"])).toEqual(["12:22:00"]);
+  // A running call listed as close to the next time may be the one it names.
+  expect(await kept("running", ["12:21:00"], ["12:21:00"])).toEqual(["12:21:00"]);
+  expect(await kept("replacement", ["12:20:00"], ["12:20:00"])).toEqual(["12:20:00"]);
+  expect(await kept("tie", [], ["12:19:00", "12:21:00"])).toEqual(["12:19:00", "12:21:00"]);
+});
+
+it("keeps an earlier read's calls when the next times leave a stop out", async () => {
+  const board = [callAt("12:20:00")];
+  const whole = await readNextTimesAfter("whole", board, [
+    nextStop("0042", ["12:20:00"]),
+    nextStop("0043", []),
+  ]);
+  expect(whole.replaces).toBe(true);
+  const gap = await readNextTimesAfter("gap", board, [nextStop("0042", ["12:20:00"])]);
+  expect(gap).toMatchObject({ partial: true });
+  expect(gap.replaces).toBeUndefined();
+  // With the board failing too, an answer naming none of the asked stops is no answer.
+  const failing = () =>
+    new Promise<Response>((_, reject) => setTimeout(() => reject(new Error("down")), 20));
+  await expect(readNextTimesAfter("none", board, [], failing)).rejects.toThrow();
+});
