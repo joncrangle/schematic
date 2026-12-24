@@ -110,6 +110,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "There will be no bus service on Christmas Day.",
+        "url": "https://www.harrisonburgva.gov/city-holidays"
+      }
+    ],
     "datedSentencesTimezone": "America/New_York",
     "lineIds": ["1", "2", "3", "4", "5", "6", "ICS"],
     "routeLineMap": {
