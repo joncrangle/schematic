@@ -115,7 +115,8 @@
         "block": ".awb-marquee-left",
         "title": ".awb-marquee-content",
         "body": ".awb-marquee-content",
-        "wholePage": true
+        "wholePage": true,
+        "pageMarker": ".fusion-tb-header"
       },
       "coverage": "partial",
       "partialOnFailure": true,
