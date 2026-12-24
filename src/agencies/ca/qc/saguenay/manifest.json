@@ -571,6 +571,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "VENDREDI, 25 DÉCEMBRE PAS DE SERVICE",
+        "url": "https://sts.saguenay.ca/files/documents/Horaire-des-f%C3%AAtes-2026-TC-2.pdf"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "VENDREDI, 1er JANVIER PAS DE SERVICE",
+        "url": "https://sts.saguenay.ca/files/documents/Horaire-des-f%C3%AAtes-2026-TC-2.pdf"
+      }
+    ],
     "rules": [
       {
         "priority": 100,

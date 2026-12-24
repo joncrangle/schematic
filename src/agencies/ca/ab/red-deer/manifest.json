@@ -78,6 +78,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "No Service on December 25, 2026",
+        "url": "https://www.reddeer.ca/whats-happening/holiday-guide-to-city-services/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "No Service on January 1, 2027",
+        "url": "https://www.reddeer.ca/whats-happening/holiday-guide-to-city-services/"
+      }
+    ],
     "lineIds": ["R1", "R2", "R3", "R4", "R12"]
   },
   "alerts": [

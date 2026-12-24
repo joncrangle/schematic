@@ -176,6 +176,30 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas Day Friday, Dec 25 No Service",
+        "url": "https://www.bctransit.com/cowichan-valley/schedules-and-maps/holiday/",
+        "routeIds": [
+          "2-COW",
+          "3-COW",
+          "4-COW",
+          "5-COW",
+          "6-COW",
+          "7-COW",
+          "8-COW",
+          "9-COW",
+          "20-COW",
+          "21-COW",
+          "31-COW",
+          "34-COW",
+          "36-COW",
+          "66-COW",
+          "99-COW"
+        ]
+      }
+    ],
     "lineIds": ["2-COW", "3-COW", "4-COW", "6-COW", "7-COW", "8-COW", "9-COW", "66-COW"],
     "rules": [
       {

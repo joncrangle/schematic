@@ -28,6 +28,18 @@
     "routeType": "bus"
   },
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Dec. 25 – No service, customer service office closed.",
+        "url": "https://www.cityofkingston.ca/news/posts/kingston-transit-holiday-service-schedule-1/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Jan. 1 – No service, customer service office closed.",
+        "url": "https://www.cityofkingston.ca/news/posts/kingston-transit-holiday-service-schedule-1/"
+      }
+    ],
     "rules": [
       {
         "priority": 200,
