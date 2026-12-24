@@ -25,7 +25,7 @@ const source = (board: string, vehicleXml = "<buses></buses>", clock: () => numb
 describe("BusTime XML", () => {
   it("joins public stop codes and retains only explicit vehicle-linked live countdowns", async () => {
     const s = source(
-      "<stop><id>0042</id><pre><pt>3 MIN</pt><v>BUS</v><scheduled>false</scheduled><rn>R7</rn><fd>Downtown</fd></pre><pre><pt>5 MIN</pt><v>SCH</v><scheduled>true</scheduled><rn>R7</rn></pre></stop>",
+      "<stop><id>0042</id><pre><pt>3 MIN</pt><v>BUS</v><scheduled>false</scheduled><rn>R7</rn><fd>Taft &amp;amp; Downtown</fd></pre><pre><pt>5 MIN</pt><v>SCH</v><scheduled>true</scheduled><rn>R7</rn></pre></stop>",
     );
     const result = await Effect.runPromise(
       s.fetchRealtime(topology, { stopIds: new Set(["P"]), routeIds: new Set(["R7"]) }),
@@ -37,6 +37,7 @@ describe("BusTime XML", () => {
         vehicleId: "BUS",
         predictedTime: now + 170_000,
         isRealtime: true,
+        headsign: "Taft & Downtown",
       }),
     ]);
   });

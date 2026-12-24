@@ -237,7 +237,8 @@ export async function fetchBusTimeArrivals(
             delaySeconds: 0,
             scheduleRelationship: "SCHEDULED",
             isRealtime: true,
-            headsign: text(row.fd) || undefined,
+            // Some boards escape an ampersand twice.
+            headsign: text(row.fd).replaceAll("&amp;", "&") || undefined,
           };
         });
       }),
