@@ -1803,6 +1803,13 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     ...realtimeFeedCommonFields,
     ...unsupportedAcceptField,
     kind: Schema.Literal("nextbus"),
+    /** NextBus route tag to static route ID. Only listed routes are read. */
+    routeMap: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
+    /**
+     * NextBus stop tag to static stop ID, for a static feed with its own stop IDs.
+     * Only listed stops are read, by tag.
+     */
+    stopMap: Schema.optional(Schema.Record(NonBlankStringSchema, NonBlankStringSchema)),
   }),
   stationDeparturesFeedSchema,
   Schema.Struct({
