@@ -1,0 +1,1975 @@
+{
+  "viewBoxWidth": 2450,
+  "viewBoxHeight": 1960,
+  "lines": [
+    {
+      "id": "A1X",
+      "name": "Metroway",
+      "color": "#0072BC",
+      "points": [
+        {
+          "x": 854,
+          "y": 1536
+        },
+        {
+          "x": 964,
+          "y": 1646
+        },
+        {
+          "x": 964,
+          "y": 1890
+        }
+      ]
+    },
+    {
+      "id": "A40",
+      "name": "Columbia Pike",
+      "color": "#C2410C",
+      "points": [
+        {
+          "x": 160,
+          "y": 1540
+        },
+        {
+          "x": 846,
+          "y": 1540
+        },
+        {
+          "x": 956,
+          "y": 1650
+        }
+      ]
+    },
+    {
+      "id": "C53",
+      "name": "U St - Congress Heights",
+      "color": "#7B3FA0",
+      "points": [
+        {
+          "x": 860,
+          "y": 820
+        },
+        {
+          "x": 1000,
+          "y": 820
+        },
+        {
+          "x": 1120,
+          "y": 940
+        },
+        {
+          "x": 1664,
+          "y": 940
+        },
+        {
+          "x": 1890,
+          "y": 1166
+        },
+        {
+          "x": 1890,
+          "y": 1420
+        },
+        {
+          "x": 2090,
+          "y": 1620
+        },
+        {
+          "x": 2090,
+          "y": 1720
+        },
+        {
+          "x": 1990,
+          "y": 1820
+        }
+      ]
+    },
+    {
+      "id": "D20",
+      "name": "H St",
+      "color": "#C8102E",
+      "points": [
+        {
+          "x": 1050,
+          "y": 1166
+        },
+        {
+          "x": 2190,
+          "y": 1166
+        }
+      ]
+    },
+    {
+      "id": "D4X",
+      "name": "7 St - Georgia Av Limited",
+      "color": "#1E7F4F",
+      "points": [
+        {
+          "x": 1560,
+          "y": 360
+        },
+        {
+          "x": 1560,
+          "y": 1290
+        }
+      ]
+    },
+    {
+      "id": "D6X",
+      "name": "16 St Limited",
+      "color": "#00728A",
+      "points": [
+        {
+          "x": 1560,
+          "y": 360
+        },
+        {
+          "x": 1440,
+          "y": 360
+        },
+        {
+          "x": 1220,
+          "y": 580
+        },
+        {
+          "x": 1220,
+          "y": 1160
+        },
+        {
+          "x": 1390,
+          "y": 1160
+        },
+        {
+          "x": 1390,
+          "y": 1290
+        }
+      ]
+    },
+    {
+      "id": "D80",
+      "name": "Wisconsin Av",
+      "color": "#005594",
+      "points": [
+        {
+          "x": 680,
+          "y": 540
+        },
+        {
+          "x": 680,
+          "y": 980
+        },
+        {
+          "x": 854,
+          "y": 1154
+        },
+        {
+          "x": 1730,
+          "y": 1154
+        }
+      ]
+    },
+    {
+      "id": "M12",
+      "name": "University Blvd",
+      "color": "#8A5A00",
+      "points": [
+        {
+          "x": 760,
+          "y": 110
+        },
+        {
+          "x": 1460,
+          "y": 110
+        },
+        {
+          "x": 1950,
+          "y": 600
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "twinbrook",
+      "name": "Twinbrook",
+      "x": 760,
+      "y": 110,
+      "lines": ["M12"],
+      "label": {
+        "x": 760,
+        "y": 78,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "connecticut-av-veirs-mill",
+      "name": "Veirs Mill Rd & Connecticut Av",
+      "x": 1000,
+      "y": 110,
+      "lines": ["M12"],
+      "label": {
+        "x": 1000,
+        "y": 144,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wheaton",
+      "name": "Wheaton",
+      "x": 1250,
+      "y": 110,
+      "lines": ["M12"],
+      "label": {
+        "x": 1250,
+        "y": 78,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "four-corners",
+      "name": "Four Corners",
+      "x": 1570,
+      "y": 220,
+      "lines": ["M12"],
+      "label": {
+        "x": 1598,
+        "y": 220,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "long-branch",
+      "name": "Long Branch",
+      "x": 1680,
+      "y": 330,
+      "lines": ["M12"],
+      "label": {
+        "x": 1708,
+        "y": 330,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "takoma-langley",
+      "name": "Takoma Langley Crossroads",
+      "x": 1790,
+      "y": 440,
+      "lines": ["M12"],
+      "label": {
+        "x": 1818,
+        "y": 440,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hyattsville-crossing",
+      "name": "Hyattsville Crossing",
+      "x": 1950,
+      "y": 600,
+      "lines": ["M12"],
+      "label": {
+        "x": 1950,
+        "y": 634,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "silver-spring",
+      "name": "Silver Spring",
+      "x": 1560,
+      "y": 360,
+      "lines": ["D4X", "D6X"],
+      "label": {
+        "x": 1560,
+        "y": 328,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walter-reed",
+      "name": "Georgia Av & Aspen St",
+      "x": 1560,
+      "y": 480,
+      "lines": ["D4X"],
+      "label": {
+        "x": 1588,
+        "y": 480,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "brightwood",
+      "name": "Georgia Av & Missouri Av",
+      "x": 1560,
+      "y": 590,
+      "lines": ["D4X"],
+      "label": {
+        "x": 1588,
+        "y": 590,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "petworth",
+      "name": "Georgia Av-Petworth",
+      "x": 1560,
+      "y": 700,
+      "lines": ["D4X"],
+      "label": {
+        "x": 1588,
+        "y": 700,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "howard-university",
+      "name": "Howard University",
+      "x": 1560,
+      "y": 810,
+      "lines": ["D4X"],
+      "label": {
+        "x": 1588,
+        "y": 810,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "florida-georgia",
+      "name": "Georgia Av & Florida Av",
+      "x": 1560,
+      "y": 940,
+      "lines": ["C53", "D4X"],
+      "label": {
+        "x": 1580,
+        "y": 908,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "convention-center",
+      "name": "Convention Center",
+      "x": 1560,
+      "y": 1050,
+      "lines": ["D4X"],
+      "label": {
+        "x": 1588,
+        "y": 1050,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "aspen-16",
+      "name": "16 St & Aspen St",
+      "x": 1220,
+      "y": 580,
+      "lines": ["D6X"],
+      "label": {
+        "x": 1192,
+        "y": 580,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "missouri-16",
+      "name": "16 St & Missouri Av",
+      "x": 1220,
+      "y": 670,
+      "lines": ["D6X"],
+      "label": {
+        "x": 1192,
+        "y": 670,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "spring-16",
+      "name": "16 St & Spring Rd",
+      "x": 1220,
+      "y": 760,
+      "lines": ["D6X"],
+      "label": {
+        "x": 1192,
+        "y": 760,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "irving-16",
+      "name": "16 St & Irving St",
+      "x": 1220,
+      "y": 850,
+      "lines": ["D6X"],
+      "label": {
+        "x": 1192,
+        "y": 850,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "u-st-16",
+      "name": "16 St & U St",
+      "x": 1220,
+      "y": 940,
+      "lines": ["C53", "D6X"],
+      "label": {
+        "x": 1196,
+        "y": 968,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "m-st-16",
+      "name": "16 St & M St",
+      "x": 1220,
+      "y": 1050,
+      "lines": ["D6X"],
+      "label": {
+        "x": 1192,
+        "y": 1050,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mcpherson-sq",
+      "name": "McPherson Sq",
+      "x": 1220,
+      "y": 1160,
+      "lines": ["D20", "D6X", "D80"],
+      "label": {
+        "x": 1200,
+        "y": 1128,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "metro-center",
+      "name": "Metro Center",
+      "x": 1390,
+      "y": 1160,
+      "lines": ["D20", "D6X", "D80"],
+      "label": {
+        "x": 1414,
+        "y": 1220,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "federal-triangle",
+      "name": "Federal Triangle",
+      "x": 1390,
+      "y": 1290,
+      "lines": ["D6X"],
+      "label": {
+        "x": 1362,
+        "y": 1290,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "gallery-place",
+      "name": "Gallery Place-Chinatown",
+      "x": 1560,
+      "y": 1160,
+      "lines": ["D20", "D4X", "D80"],
+      "label": {
+        "x": 1580,
+        "y": 1128,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "archives",
+      "name": "Archives",
+      "x": 1560,
+      "y": 1290,
+      "lines": ["D4X"],
+      "label": {
+        "x": 1588,
+        "y": 1290,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "friendship-heights",
+      "name": "Friendship Heights",
+      "x": 680,
+      "y": 540,
+      "lines": ["D80"],
+      "label": {
+        "x": 708,
+        "y": 540,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tenleytown",
+      "name": "Tenleytown",
+      "x": 680,
+      "y": 640,
+      "lines": ["D80"],
+      "label": {
+        "x": 708,
+        "y": 640,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "national-cathedral",
+      "name": "National Cathedral",
+      "x": 680,
+      "y": 740,
+      "lines": ["D80"],
+      "label": {
+        "x": 708,
+        "y": 740,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "glover-park",
+      "name": "Glover Park",
+      "x": 680,
+      "y": 840,
+      "lines": ["D80"],
+      "label": {
+        "x": 708,
+        "y": 840,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "georgetown",
+      "name": "Georgetown",
+      "x": 680,
+      "y": 980,
+      "lines": ["D80"],
+      "label": {
+        "x": 652,
+        "y": 980,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "washington-circle",
+      "name": "Washington Circle",
+      "x": 880,
+      "y": 1160,
+      "lines": ["D80"],
+      "label": {
+        "x": 880,
+        "y": 1128,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "farragut-sq",
+      "name": "Farragut Sq",
+      "x": 1050,
+      "y": 1160,
+      "lines": ["D20", "D80"],
+      "label": {
+        "x": 1050,
+        "y": 1222,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "union-station",
+      "name": "Union Station",
+      "x": 1730,
+      "y": 1160,
+      "lines": ["D20", "D80"],
+      "label": {
+        "x": 1750,
+        "y": 1128,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "h-st-8-st",
+      "name": "H St & 8 St NE",
+      "x": 1890,
+      "y": 1166,
+      "lines": ["C53", "D20"],
+      "label": {
+        "x": 1910,
+        "y": 1134,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hechinger-mall",
+      "name": "Hechinger Mall",
+      "x": 2030,
+      "y": 1166,
+      "lines": ["D20"],
+      "label": {
+        "x": 2030,
+        "y": 1200,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "minnesota-av",
+      "name": "Minnesota Av",
+      "x": 2190,
+      "y": 1166,
+      "lines": ["D20"],
+      "label": {
+        "x": 2190,
+        "y": 1134,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "woodley-park",
+      "name": "Woodley Park",
+      "x": 860,
+      "y": 820,
+      "lines": ["C53"],
+      "label": {
+        "x": 860,
+        "y": 788,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "adams-morgan",
+      "name": "Adams Morgan",
+      "x": 1000,
+      "y": 820,
+      "lines": ["C53"],
+      "label": {
+        "x": 1000,
+        "y": 788,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "u-st",
+      "name": "U St",
+      "x": 1390,
+      "y": 940,
+      "lines": ["C53"],
+      "label": {
+        "x": 1390,
+        "y": 908,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "florida-n-capitol",
+      "name": "Florida Av & N Capitol St",
+      "x": 1714,
+      "y": 990,
+      "lines": ["C53"],
+      "label": {
+        "x": 1742,
+        "y": 990,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "eastern-market",
+      "name": "Eastern Market",
+      "x": 1890,
+      "y": 1290,
+      "lines": ["C53"],
+      "label": {
+        "x": 1918,
+        "y": 1290,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "navy-yard",
+      "name": "8 St & M St SE",
+      "x": 1890,
+      "y": 1400,
+      "lines": ["C53"],
+      "label": {
+        "x": 1918,
+        "y": 1400,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "anacostia-marion-barry",
+      "name": "Marion Barry Av & 13 St",
+      "x": 1980,
+      "y": 1510,
+      "lines": ["C53"],
+      "label": {
+        "x": 2008,
+        "y": 1510,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "skyland",
+      "name": "Alabama Av & Naylor Rd",
+      "x": 2090,
+      "y": 1620,
+      "lines": ["C53"],
+      "label": {
+        "x": 2118,
+        "y": 1620,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "alabama-22",
+      "name": "Alabama Av & 22 St SE",
+      "x": 2090,
+      "y": 1720,
+      "lines": ["C53"],
+      "label": {
+        "x": 2118,
+        "y": 1720,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "congress-heights",
+      "name": "Congress Heights",
+      "x": 1990,
+      "y": 1820,
+      "lines": ["C53"],
+      "label": {
+        "x": 1962,
+        "y": 1820,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "skyline-city",
+      "name": "Skyline City",
+      "x": 160,
+      "y": 1540,
+      "lines": ["A40"],
+      "label": {
+        "x": 160,
+        "y": 1508,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "columbia-pk-jefferson",
+      "name": "Columbia Pike & Jefferson St",
+      "x": 290,
+      "y": 1540,
+      "lines": ["A40"],
+      "label": {
+        "x": 290,
+        "y": 1574,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "columbia-pk-george-mason",
+      "name": "Columbia Pike & George Mason Dr",
+      "x": 430,
+      "y": 1540,
+      "lines": ["A40"],
+      "label": {
+        "x": 430,
+        "y": 1508,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "columbia-pk-glebe",
+      "name": "Columbia Pike & Glebe Rd",
+      "x": 570,
+      "y": 1540,
+      "lines": ["A40"],
+      "label": {
+        "x": 570,
+        "y": 1574,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "columbia-pk-courthouse",
+      "name": "Columbia Pike & Courthouse Rd",
+      "x": 710,
+      "y": 1540,
+      "lines": ["A40"],
+      "label": {
+        "x": 710,
+        "y": 1508,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pentagon-city",
+      "name": "Pentagon City",
+      "x": 850,
+      "y": 1540,
+      "lines": ["A1X", "A40"],
+      "label": {
+        "x": 878,
+        "y": 1540,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "crystal-city",
+      "name": "Crystal City",
+      "x": 960,
+      "y": 1650,
+      "lines": ["A1X", "A40"],
+      "label": {
+        "x": 988,
+        "y": 1650,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "potomac-yard",
+      "name": "Potomac Yard",
+      "x": 960,
+      "y": 1770,
+      "lines": ["A1X"],
+      "label": {
+        "x": 988,
+        "y": 1770,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "braddock-rd",
+      "name": "Braddock Rd",
+      "x": 960,
+      "y": 1890,
+      "lines": ["A1X"],
+      "label": {
+        "x": 988,
+        "y": 1890,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "A1X": ["pentagon-city", "crystal-city", "potomac-yard", "braddock-rd"],
+    "A40": [
+      "skyline-city",
+      "columbia-pk-jefferson",
+      "columbia-pk-george-mason",
+      "columbia-pk-glebe",
+      "columbia-pk-courthouse",
+      "pentagon-city",
+      "crystal-city"
+    ],
+    "C53": [
+      "woodley-park",
+      "adams-morgan",
+      "u-st-16",
+      "u-st",
+      "florida-georgia",
+      "florida-n-capitol",
+      "h-st-8-st",
+      "eastern-market",
+      "navy-yard",
+      "anacostia-marion-barry",
+      "skyland",
+      "alabama-22",
+      "congress-heights"
+    ],
+    "D20": [
+      "farragut-sq",
+      "mcpherson-sq",
+      "metro-center",
+      "gallery-place",
+      "union-station",
+      "h-st-8-st",
+      "hechinger-mall",
+      "minnesota-av"
+    ],
+    "D4X": [
+      "silver-spring",
+      "walter-reed",
+      "brightwood",
+      "petworth",
+      "howard-university",
+      "florida-georgia",
+      "convention-center",
+      "gallery-place",
+      "archives"
+    ],
+    "D6X": [
+      "silver-spring",
+      "aspen-16",
+      "missouri-16",
+      "spring-16",
+      "irving-16",
+      "u-st-16",
+      "m-st-16",
+      "mcpherson-sq",
+      "metro-center",
+      "federal-triangle"
+    ],
+    "D80": [
+      "friendship-heights",
+      "tenleytown",
+      "national-cathedral",
+      "glover-park",
+      "georgetown",
+      "washington-circle",
+      "farragut-sq",
+      "mcpherson-sq",
+      "metro-center",
+      "gallery-place",
+      "union-station"
+    ],
+    "M12": [
+      "twinbrook",
+      "connecticut-av-veirs-mill",
+      "wheaton",
+      "four-corners",
+      "long-branch",
+      "takoma-langley",
+      "hyattsville-crossing"
+    ]
+  },
+  "stationAliases": {
+    "code:2001159": "twinbrook",
+    "code:2000594": "connecticut-av-veirs-mill",
+    "code:2000596": "connecticut-av-veirs-mill",
+    "code:2000489": "wheaton",
+    "code:2001038": "wheaton",
+    "code:2001264": "wheaton",
+    "code:2001359": "wheaton",
+    "code:2005298": "wheaton",
+    "code:2000343": "four-corners",
+    "code:2000347": "four-corners",
+    "code:2000349": "four-corners",
+    "code:2000212": "long-branch",
+    "code:2000227": "long-branch",
+    "code:2000236": "long-branch",
+    "code:3002200": "takoma-langley",
+    "code:3004320": "takoma-langley",
+    "code:3004322": "takoma-langley",
+    "code:3004323": "takoma-langley",
+    "code:3002570": "hyattsville-crossing",
+    "code:3002571": "hyattsville-crossing",
+    "code:3002683": "hyattsville-crossing",
+    "code:3003180": "hyattsville-crossing",
+    "code:3003209": "hyattsville-crossing",
+    "code:3003215": "hyattsville-crossing",
+    "code:3004204": "hyattsville-crossing",
+    "code:2005453": "silver-spring",
+    "code:2005454": "silver-spring",
+    "code:2005455": "silver-spring",
+    "code:2005464": "silver-spring",
+    "code:2005465": "silver-spring",
+    "code:2005466": "silver-spring",
+    "code:2005470": "silver-spring",
+    "code:2005471": "silver-spring",
+    "code:2005472": "silver-spring",
+    "code:2005474": "silver-spring",
+    "code:1002807": "walter-reed",
+    "code:1002809": "walter-reed",
+    "code:1002817": "walter-reed",
+    "code:1003841": "walter-reed",
+    "code:1002691": "brightwood",
+    "code:1003786": "brightwood",
+    "code:1002981": "petworth",
+    "code:1003042": "petworth",
+    "code:1003081": "petworth",
+    "code:1003419": "petworth",
+    "code:1003655": "petworth",
+    "code:1003656": "petworth",
+    "code:1005087": "petworth",
+    "code:1001786": "howard-university",
+    "code:1001803": "howard-university",
+    "code:1001820": "howard-university",
+    "code:1001640": "florida-georgia",
+    "code:1001653": "florida-georgia",
+    "code:1001655": "florida-georgia",
+    "code:1003615": "florida-georgia",
+    "code:1001293": "convention-center",
+    "code:1001303": "convention-center",
+    "code:1001330": "convention-center",
+    "code:1001342": "convention-center",
+    "code:1002894": "aspen-16",
+    "code:1002927": "aspen-16",
+    "code:1002695": "missouri-16",
+    "code:1002901": "missouri-16",
+    "code:1002922": "missouri-16",
+    "code:1002241": "spring-16",
+    "code:1002867": "spring-16",
+    "code:1001989": "irving-16",
+    "code:1001993": "irving-16",
+    "code:1002002": "irving-16",
+    "code:1002872": "irving-16",
+    "code:1001666": "u-st-16",
+    "code:1001673": "u-st-16",
+    "code:1001689": "u-st-16",
+    "code:1002877": "u-st-16",
+    "code:1001325": "m-st-16",
+    "code:1002881": "m-st-16",
+    "code:1001141": "mcpherson-sq",
+    "code:1001169": "mcpherson-sq",
+    "code:1001178": "mcpherson-sq",
+    "code:1001185": "mcpherson-sq",
+    "code:1001187": "mcpherson-sq",
+    "code:1001191": "mcpherson-sq",
+    "code:1001199": "mcpherson-sq",
+    "code:1001209": "mcpherson-sq",
+    "code:1001220": "mcpherson-sq",
+    "code:1001231": "mcpherson-sq",
+    "code:1003467": "mcpherson-sq",
+    "code:1003944": "mcpherson-sq",
+    "code:1001051": "metro-center",
+    "code:1001061": "metro-center",
+    "code:1001068": "metro-center",
+    "code:1001108": "metro-center",
+    "code:1001114": "metro-center",
+    "code:1001159": "metro-center",
+    "code:1001184": "metro-center",
+    "code:1003466": "metro-center",
+    "code:1003679": "metro-center",
+    "code:1000910": "federal-triangle",
+    "code:1000944": "federal-triangle",
+    "code:1000948": "federal-triangle",
+    "code:1003287": "federal-triangle",
+    "code:1003288": "federal-triangle",
+    "code:1003570": "federal-triangle",
+    "code:1003691": "federal-triangle",
+    "code:1001086": "gallery-place",
+    "code:1001105": "gallery-place",
+    "code:1001121": "gallery-place",
+    "code:1001132": "gallery-place",
+    "code:1001195": "gallery-place",
+    "code:1003418": "gallery-place",
+    "code:1003521": "gallery-place",
+    "code:1003818": "gallery-place",
+    "code:1000886": "archives",
+    "code:1000928": "archives",
+    "code:1000930": "archives",
+    "code:1003033": "archives",
+    "code:1003265": "archives",
+    "code:1003398": "archives",
+    "code:1003192": "friendship-heights",
+    "code:2000023": "friendship-heights",
+    "code:2000024": "friendship-heights",
+    "code:2001267": "friendship-heights",
+    "code:1002478": "tenleytown",
+    "code:1002492": "tenleytown",
+    "code:1002498": "tenleytown",
+    "code:1003486": "tenleytown",
+    "code:1002093": "national-cathedral",
+    "code:1002095": "national-cathedral",
+    "code:1002096": "national-cathedral",
+    "code:1002100": "national-cathedral",
+    "code:1001805": "glover-park",
+    "code:1003721": "glover-park",
+    "code:1001319": "georgetown",
+    "code:1001323": "georgetown",
+    "code:1001406": "georgetown",
+    "code:1001198": "washington-circle",
+    "code:1001202": "washington-circle",
+    "code:1001265": "washington-circle",
+    "code:1001270": "washington-circle",
+    "code:1001091": "farragut-sq",
+    "code:1001148": "farragut-sq",
+    "code:1001174": "farragut-sq",
+    "code:1001181": "farragut-sq",
+    "code:1001183": "farragut-sq",
+    "code:1001192": "farragut-sq",
+    "code:1001193": "farragut-sq",
+    "code:1001210": "farragut-sq",
+    "code:1001212": "farragut-sq",
+    "code:1001229": "farragut-sq",
+    "code:1003702": "farragut-sq",
+    "code:1000990": "union-station",
+    "code:1001022": "union-station",
+    "code:1001033": "union-station",
+    "code:1003742": "union-station",
+    "code:1003743": "union-station",
+    "code:1003851": "union-station",
+    "code:1003868": "union-station",
+    "code:1003869": "union-station",
+    "code:1001122": "h-st-8-st",
+    "code:1001127": "h-st-8-st",
+    "code:1001143": "h-st-8-st",
+    "code:1001156": "h-st-8-st",
+    "code:1001107": "hechinger-mall",
+    "code:1001113": "hechinger-mall",
+    "code:1001118": "hechinger-mall",
+    "code:1001163": "hechinger-mall",
+    "code:1001164": "hechinger-mall",
+    "code:1003248": "hechinger-mall",
+    "code:1003646": "hechinger-mall",
+    "code:1001053": "minnesota-av",
+    "code:1001071": "minnesota-av",
+    "code:1002955": "minnesota-av",
+    "code:1003214": "minnesota-av",
+    "code:1003215": "minnesota-av",
+    "code:1003290": "minnesota-av",
+    "code:1003292": "minnesota-av",
+    "code:1003833": "minnesota-av",
+    "code:1001826": "woodley-park",
+    "code:1001840": "woodley-park",
+    "code:1001843": "woodley-park",
+    "code:1001846": "woodley-park",
+    "code:1001858": "woodley-park",
+    "code:1001875": "woodley-park",
+    "code:1001877": "woodley-park",
+    "code:1001890": "woodley-park",
+    "code:1001808": "adams-morgan",
+    "code:1001809": "adams-morgan",
+    "code:1001810": "adams-morgan",
+    "code:1001827": "adams-morgan",
+    "code:1003678": "adams-morgan",
+    "code:1001679": "u-st",
+    "code:1001688": "u-st",
+    "code:1001481": "florida-n-capitol",
+    "code:1001502": "florida-n-capitol",
+    "code:1001513": "florida-n-capitol",
+    "code:1001516": "florida-n-capitol",
+    "code:1000640": "eastern-market",
+    "code:1000654": "eastern-market",
+    "code:1000656": "eastern-market",
+    "code:1000664": "eastern-market",
+    "code:1003975": "eastern-market",
+    "code:1000499": "navy-yard",
+    "code:1000514": "navy-yard",
+    "code:1003755": "navy-yard",
+    "code:1000425": "anacostia-marion-barry",
+    "code:1000426": "anacostia-marion-barry",
+    "code:1003759": "anacostia-marion-barry",
+    "code:1000307": "skyland",
+    "code:1000314": "skyland",
+    "code:1000317": "skyland",
+    "code:1000322": "skyland",
+    "code:1000323": "skyland",
+    "code:1000375": "skyland",
+    "code:1003927": "skyland",
+    "code:1000217": "alabama-22",
+    "code:1000219": "alabama-22",
+    "code:1000221": "alabama-22",
+    "code:1000224": "alabama-22",
+    "code:1003188": "alabama-22",
+    "code:1003069": "congress-heights",
+    "code:1003139": "congress-heights",
+    "code:1003140": "congress-heights",
+    "code:1003143": "congress-heights",
+    "code:1003588": "congress-heights",
+    "code:5000939": "skyline-city",
+    "code:5000982": "skyline-city",
+    "code:5000983": "skyline-city",
+    "code:5002227": "skyline-city",
+    "code:6000119": "columbia-pk-jefferson",
+    "code:6000137": "columbia-pk-jefferson",
+    "code:6000141": "columbia-pk-jefferson",
+    "code:6000203": "columbia-pk-george-mason",
+    "code:6000204": "columbia-pk-george-mason",
+    "code:6000232": "columbia-pk-glebe",
+    "code:6000233": "columbia-pk-glebe",
+    "code:6000234": "columbia-pk-glebe",
+    "code:6000236": "columbia-pk-glebe",
+    "code:6000258": "columbia-pk-courthouse",
+    "code:6000259": "columbia-pk-courthouse",
+    "code:6000264": "columbia-pk-courthouse",
+    "code:6000267": "columbia-pk-courthouse",
+    "code:6001385": "pentagon-city",
+    "code:6001400": "pentagon-city",
+    "code:6001401": "pentagon-city",
+    "code:6001402": "pentagon-city",
+    "code:6001446": "pentagon-city",
+    "code:6001447": "pentagon-city",
+    "code:6000187": "crystal-city",
+    "code:6000887": "crystal-city",
+    "code:6000888": "crystal-city",
+    "code:6000894": "crystal-city",
+    "code:6001219": "crystal-city",
+    "code:6001366": "crystal-city",
+    "code:6001373": "crystal-city",
+    "code:4001047": "potomac-yard",
+    "code:4001065": "potomac-yard",
+    "code:4001066": "potomac-yard",
+    "code:4001067": "potomac-yard",
+    "code:4001111": "potomac-yard",
+    "code:4001112": "potomac-yard",
+    "code:4001136": "potomac-yard",
+    "code:4001137": "potomac-yard",
+    "code:4001155": "potomac-yard",
+    "code:4000468": "braddock-rd",
+    "code:4000469": "braddock-rd",
+    "code:4000478": "braddock-rd"
+  },
+  "badges": [
+    {
+      "line": "A1X",
+      "num": "A1X",
+      "x": 996,
+      "y": 1830,
+      "color": "#0072BC",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "A40",
+      "num": "A40",
+      "x": 160,
+      "y": 1578,
+      "color": "#C2410C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "C53",
+      "num": "C53",
+      "x": 1856,
+      "y": 1345,
+      "color": "#7B3FA0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "D20",
+      "num": "D20",
+      "x": 2110,
+      "y": 1202,
+      "color": "#C8102E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "D4X",
+      "num": "D4X",
+      "x": 1526,
+      "y": 755,
+      "color": "#1E7F4F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "D6X",
+      "num": "D6X",
+      "x": 1300,
+      "y": 446,
+      "color": "#00728A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "D80",
+      "num": "D80",
+      "x": 720,
+      "y": 1068,
+      "color": "#005594",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "M12",
+      "num": "M12",
+      "x": 1125,
+      "y": 146,
+      "color": "#8A5A00",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 2430,
+      "minY": 30,
+      "maxY": 1930
+    },
+    "minZoom": 0.4,
+    "maxZoom": 6
+  },
+  "geoProjection": {
+    "refLonWest": -77.1201,
+    "refLonEast": -76.9474,
+    "refXWest": 160,
+    "refXEast": 2190,
+    "refLatNorth": 39.06235,
+    "refLatSouth": 38.814,
+    "refYNorth": 110,
+    "refYSouth": 1890
+  },
+  "stationIndex": [
+    {
+      "id": "aspen-16",
+      "schematicId": "aspen-16",
+      "name": "16 St & Aspen St",
+      "lat": 38.972724,
+      "lon": -77.036515,
+      "lines": ["D6X"],
+      "platformIds": ["1002894", "1002927"],
+      "departureRouteIds": ["C87", "D60", "D6X"]
+    },
+    {
+      "id": "irving-16",
+      "schematicId": "irving-16",
+      "name": "16 St & Irving St",
+      "lat": 38.928515,
+      "lon": -77.036368,
+      "lines": ["D6X"],
+      "platformIds": ["1001989", "1001993", "1002002", "1002872"],
+      "departureRouteIds": ["C61", "D60", "D6X", "D72", "D74"]
+    },
+    {
+      "id": "m-st-16",
+      "schematicId": "m-st-16",
+      "name": "16 St & M St",
+      "lat": 38.905416,
+      "lon": -77.036365,
+      "lines": ["D6X"],
+      "platformIds": ["1001325", "1002881"],
+      "departureRouteIds": ["D60", "D6X"]
+    },
+    {
+      "id": "missouri-16",
+      "schematicId": "missouri-16",
+      "name": "16 St & Missouri Av",
+      "lat": 38.962305,
+      "lon": -77.03599,
+      "lines": ["D6X"],
+      "platformIds": ["1002695", "1002901", "1002922"],
+      "departureRouteIds": ["C81", "D60", "D6X"]
+    },
+    {
+      "id": "spring-16",
+      "schematicId": "spring-16",
+      "name": "16 St & Spring Rd",
+      "lat": 38.937287,
+      "lon": -77.036343,
+      "lines": ["D6X"],
+      "platformIds": ["1002241", "1002867"],
+      "departureRouteIds": ["D60", "D6X"]
+    },
+    {
+      "id": "u-st-16",
+      "schematicId": "u-st-16",
+      "name": "16 St & U St",
+      "lat": 38.916857,
+      "lon": -77.036336,
+      "lines": ["C53", "D6X"],
+      "platformIds": ["1001666", "1001673", "1001689", "1002877"],
+      "departureRouteIds": ["C51", "C53", "D60", "D6X"]
+    },
+    {
+      "id": "navy-yard",
+      "schematicId": "navy-yard",
+      "name": "8 St & M St SE",
+      "lat": 38.876408,
+      "lon": -76.99366,
+      "lines": ["C53"],
+      "platformIds": ["1000499", "1000514", "1003755"],
+      "departureRouteIds": ["C11", "C53", "C55"]
+    },
+    {
+      "id": "adams-morgan",
+      "schematicId": "adams-morgan",
+      "name": "Adams Morgan",
+      "lat": 38.922246,
+      "lon": -77.042659,
+      "lines": ["C53"],
+      "platformIds": ["1001808", "1001809", "1001810", "1001827", "1003678"],
+      "departureRouteIds": ["C51", "C53", "D72", "D74"]
+    },
+    {
+      "id": "alabama-22",
+      "schematicId": "alabama-22",
+      "name": "Alabama Av & 22 St SE",
+      "lat": 38.850667,
+      "lon": -76.975583,
+      "lines": ["C53"],
+      "platformIds": ["1000217", "1000219", "1000221", "1000224", "1003188"],
+      "departureRouteIds": ["C21", "C25", "C26", "C27", "C29", "C53", "D10"]
+    },
+    {
+      "id": "skyland",
+      "schematicId": "skyland",
+      "name": "Alabama Av & Naylor Rd",
+      "lat": 38.858615,
+      "lon": -76.968359,
+      "lines": ["C53"],
+      "platformIds": ["1000307", "1000314", "1000317", "1000322", "1000323", "1000375", "1003927"],
+      "departureRouteIds": ["C21", "C25", "C26", "C27", "C53", "D10"]
+    },
+    {
+      "id": "archives",
+      "schematicId": "archives",
+      "name": "Archives",
+      "lat": 38.892773,
+      "lon": -77.02388,
+      "lines": ["D4X"],
+      "platformIds": ["1000886", "1000928", "1000930", "1003033", "1003265", "1003398"],
+      "departureRouteIds": ["D10", "D1X", "D30", "D32", "D40", "D4X", "D60"]
+    },
+    {
+      "id": "braddock-rd",
+      "schematicId": "braddock-rd",
+      "name": "Braddock Rd",
+      "lat": 38.813848,
+      "lon": -77.053673,
+      "lines": ["A1X"],
+      "platformIds": ["4000468", "4000469", "4000478"],
+      "departureRouteIds": ["A11", "A12", "A1X"]
+    },
+    {
+      "id": "columbia-pk-courthouse",
+      "schematicId": "columbia-pk-courthouse",
+      "name": "Columbia Pike & Courthouse Rd",
+      "lat": 38.864088,
+      "lon": -77.080507,
+      "lines": ["A40"],
+      "platformIds": ["6000258", "6000259", "6000264", "6000267"],
+      "departureRouteIds": ["A40", "A49", "F44"]
+    },
+    {
+      "id": "columbia-pk-george-mason",
+      "schematicId": "columbia-pk-george-mason",
+      "name": "Columbia Pike & George Mason Dr",
+      "lat": 38.859044,
+      "lon": -77.100718,
+      "lines": ["A40"],
+      "platformIds": ["6000203", "6000204"],
+      "departureRouteIds": ["A40", "A49", "F44"]
+    },
+    {
+      "id": "columbia-pk-glebe",
+      "schematicId": "columbia-pk-glebe",
+      "name": "Columbia Pike & Glebe Rd",
+      "lat": 38.861278,
+      "lon": -77.091584,
+      "lines": ["A40"],
+      "platformIds": ["6000232", "6000233", "6000234", "6000236"],
+      "departureRouteIds": ["A40", "A49", "A70", "F44"]
+    },
+    {
+      "id": "columbia-pk-jefferson",
+      "schematicId": "columbia-pk-jefferson",
+      "name": "Columbia Pike & Jefferson St",
+      "lat": 38.852767,
+      "lon": -77.120115,
+      "lines": ["A40"],
+      "platformIds": ["6000119", "6000137", "6000141"],
+      "departureRouteIds": ["A40", "A49", "F44"]
+    },
+    {
+      "id": "congress-heights",
+      "schematicId": "congress-heights",
+      "name": "Congress Heights",
+      "lat": 38.845222,
+      "lon": -76.988932,
+      "lines": ["C53"],
+      "platformIds": ["1003069", "1003139", "1003140", "1003143", "1003588"],
+      "departureRouteIds": ["C21", "C27", "C29", "C53"]
+    },
+    {
+      "id": "convention-center",
+      "schematicId": "convention-center",
+      "name": "Convention Center",
+      "lat": 38.904007,
+      "lon": -77.021816,
+      "lines": ["D4X"],
+      "platformIds": ["1001293", "1001303", "1001330", "1001342"],
+      "departureRouteIds": ["D40", "D4X"]
+    },
+    {
+      "id": "crystal-city",
+      "schematicId": "crystal-city",
+      "name": "Crystal City",
+      "lat": 38.857809,
+      "lon": -77.052992,
+      "lines": ["A1X", "A40"],
+      "platformIds": ["6000187", "6000887", "6000888", "6000894", "6001219", "6001366", "6001373"],
+      "departureRouteIds": ["A11", "A1X", "A40", "A6X"]
+    },
+    {
+      "id": "eastern-market",
+      "schematicId": "eastern-market",
+      "name": "Eastern Market",
+      "lat": 38.883513,
+      "lon": -76.99508,
+      "lines": ["C53"],
+      "platformIds": ["1000640", "1000654", "1000656", "1000664", "1003975"],
+      "departureRouteIds": ["C53", "C55", "D10", "D1X"]
+    },
+    {
+      "id": "farragut-sq",
+      "schematicId": "farragut-sq",
+      "name": "Farragut Sq",
+      "lat": 38.899318,
+      "lon": -77.04163,
+      "lines": ["D20", "D80"],
+      "platformIds": [
+        "1001091",
+        "1001148",
+        "1001174",
+        "1001181",
+        "1001183",
+        "1001192",
+        "1001193",
+        "1001210",
+        "1001212",
+        "1001229",
+        "1003702"
+      ],
+      "departureRouteIds": ["A49", "A58", "D10", "D20", "D70", "D72", "D80", "D94", "F19"]
+    },
+    {
+      "id": "federal-triangle",
+      "schematicId": "federal-triangle",
+      "name": "Federal Triangle",
+      "lat": 38.893388,
+      "lon": -77.026117,
+      "lines": ["D6X"],
+      "platformIds": ["1000910", "1000944", "1000948", "1003287", "1003288", "1003570", "1003691"],
+      "departureRouteIds": ["D10", "D1X", "D30", "D32", "D44", "D60", "D6X"]
+    },
+    {
+      "id": "florida-n-capitol",
+      "schematicId": "florida-n-capitol",
+      "name": "Florida Av & N Capitol St",
+      "lat": 38.910627,
+      "lon": -77.008927,
+      "lines": ["C53"],
+      "platformIds": ["1001481", "1001502", "1001513", "1001516"],
+      "departureRouteIds": ["C53", "C57", "D30"]
+    },
+    {
+      "id": "four-corners",
+      "schematicId": "four-corners",
+      "name": "Four Corners",
+      "lat": 39.019023,
+      "lon": -77.01109,
+      "lines": ["M12"],
+      "platformIds": ["2000343", "2000347", "2000349"],
+      "departureRouteIds": ["M12"]
+    },
+    {
+      "id": "friendship-heights",
+      "schematicId": "friendship-heights",
+      "name": "Friendship Heights",
+      "lat": 38.960687,
+      "lon": -77.085555,
+      "lines": ["D80"],
+      "platformIds": ["1003192", "2000023", "2000024", "2001267"],
+      "departureRouteIds": ["C83", "D80", "D82", "D96", "M82"]
+    },
+    {
+      "id": "gallery-place",
+      "schematicId": "gallery-place",
+      "name": "Gallery Place-Chinatown",
+      "lat": 38.898666,
+      "lon": -77.022048,
+      "lines": ["D20", "D4X", "D80"],
+      "platformIds": [
+        "1001086",
+        "1001105",
+        "1001121",
+        "1001132",
+        "1001195",
+        "1003418",
+        "1003521",
+        "1003818"
+      ],
+      "departureRouteIds": ["D20", "D2X", "D34", "D36", "D40", "D4X", "D80"]
+    },
+    {
+      "id": "georgetown",
+      "schematicId": "georgetown",
+      "name": "Georgetown",
+      "lat": 38.905094,
+      "lon": -77.062296,
+      "lines": ["D80"],
+      "platformIds": ["1001319", "1001323", "1001406"],
+      "departureRouteIds": ["A58", "C85", "D80", "D82"]
+    },
+    {
+      "id": "walter-reed",
+      "schematicId": "walter-reed",
+      "name": "Georgia Av & Aspen St",
+      "lat": 38.972206,
+      "lon": -77.027849,
+      "lines": ["D4X"],
+      "platformIds": ["1002807", "1002809", "1002817", "1003841"],
+      "departureRouteIds": ["D40", "D4X", "D50", "D5X"]
+    },
+    {
+      "id": "florida-georgia",
+      "schematicId": "florida-georgia",
+      "name": "Georgia Av & Florida Av",
+      "lat": 38.915771,
+      "lon": -77.022019,
+      "lines": ["C53", "D4X"],
+      "platformIds": ["1001640", "1001653", "1001655", "1003615"],
+      "departureRouteIds": ["C51", "C53", "C57", "D40", "D4X"]
+    },
+    {
+      "id": "brightwood",
+      "schematicId": "brightwood",
+      "name": "Georgia Av & Missouri Av",
+      "lat": 38.961552,
+      "lon": -77.028097,
+      "lines": ["D4X"],
+      "platformIds": ["1002691", "1003786"],
+      "departureRouteIds": ["D40", "D4X"]
+    },
+    {
+      "id": "petworth",
+      "schematicId": "petworth",
+      "name": "Georgia Av-Petworth",
+      "lat": 38.935928,
+      "lon": -77.024459,
+      "lines": ["D4X"],
+      "platformIds": ["1002981", "1003042", "1003081", "1003419", "1003655", "1003656", "1005087"],
+      "departureRouteIds": ["C63", "C75", "D40", "D44", "D4X", "D74"]
+    },
+    {
+      "id": "glover-park",
+      "schematicId": "glover-park",
+      "name": "Glover Park",
+      "lat": 38.92213,
+      "lon": -77.072787,
+      "lines": ["D80"],
+      "platformIds": ["1001805", "1003721"],
+      "departureRouteIds": ["D80", "D82"]
+    },
+    {
+      "id": "h-st-8-st",
+      "schematicId": "h-st-8-st",
+      "name": "H St & 8 St NE",
+      "lat": 38.89986,
+      "lon": -76.99505,
+      "lines": ["C53", "D20"],
+      "platformIds": ["1001122", "1001127", "1001143", "1001156"],
+      "departureRouteIds": ["C53", "D20", "D2X"]
+    },
+    {
+      "id": "hechinger-mall",
+      "schematicId": "hechinger-mall",
+      "name": "Hechinger Mall",
+      "lat": 38.899697,
+      "lon": -76.983546,
+      "lines": ["D20"],
+      "platformIds": ["1001107", "1001113", "1001118", "1001163", "1001164", "1003248", "1003646"],
+      "departureRouteIds": ["C41", "C43", "C57", "D20", "D2X"]
+    },
+    {
+      "id": "howard-university",
+      "schematicId": "howard-university",
+      "name": "Howard University",
+      "lat": 38.921137,
+      "lon": -77.022193,
+      "lines": ["D4X"],
+      "platformIds": ["1001786", "1001803", "1001820"],
+      "departureRouteIds": ["D40", "D4X"]
+    },
+    {
+      "id": "hyattsville-crossing",
+      "schematicId": "hyattsville-crossing",
+      "name": "Hyattsville Crossing",
+      "lat": 38.965439,
+      "lon": -76.955999,
+      "lines": ["M12"],
+      "platformIds": ["3002570", "3002571", "3002683", "3003180", "3003209", "3003215", "3004204"],
+      "departureRouteIds": ["M12", "M44", "P10", "P30", "P32", "P33", "P35"]
+    },
+    {
+      "id": "long-branch",
+      "schematicId": "long-branch",
+      "name": "Long Branch",
+      "lat": 38.998932,
+      "lon": -76.995209,
+      "lines": ["M12"],
+      "platformIds": ["2000212", "2000227", "2000236"],
+      "departureRouteIds": ["M12"]
+    },
+    {
+      "id": "anacostia-marion-barry",
+      "schematicId": "anacostia-marion-barry",
+      "name": "Marion Barry Av & 13 St",
+      "lat": 38.8672,
+      "lon": -76.987804,
+      "lines": ["C53"],
+      "platformIds": ["1000425", "1000426", "1003759"],
+      "departureRouteIds": ["C11", "C15", "C23", "C31", "C41", "C51", "C53"]
+    },
+    {
+      "id": "mcpherson-sq",
+      "schematicId": "mcpherson-sq",
+      "name": "McPherson Sq",
+      "lat": 38.900124,
+      "lon": -77.03534,
+      "lines": ["D20", "D6X", "D80"],
+      "platformIds": [
+        "1001141",
+        "1001169",
+        "1001178",
+        "1001185",
+        "1001187",
+        "1001191",
+        "1001199",
+        "1001209",
+        "1001220",
+        "1001231",
+        "1003467",
+        "1003944"
+      ],
+      "departureRouteIds": [
+        "A29",
+        "A49",
+        "D10",
+        "D20",
+        "D24",
+        "D50",
+        "D5X",
+        "D60",
+        "D6X",
+        "D72",
+        "D80",
+        "D94",
+        "F19"
+      ]
+    },
+    {
+      "id": "metro-center",
+      "schematicId": "metro-center",
+      "name": "Metro Center",
+      "lat": 38.89743,
+      "lon": -77.027841,
+      "lines": ["D20", "D6X", "D80"],
+      "platformIds": [
+        "1001051",
+        "1001061",
+        "1001068",
+        "1001108",
+        "1001114",
+        "1001159",
+        "1001184",
+        "1003466",
+        "1003679"
+      ],
+      "departureRouteIds": [
+        "A49",
+        "D20",
+        "D24",
+        "D32",
+        "D34",
+        "D36",
+        "D44",
+        "D60",
+        "D6X",
+        "D80",
+        "D94"
+      ]
+    },
+    {
+      "id": "minnesota-av",
+      "schematicId": "minnesota-av",
+      "name": "Minnesota Av",
+      "lat": 38.897548,
+      "lon": -76.947358,
+      "lines": ["D20"],
+      "platformIds": [
+        "1001053",
+        "1001071",
+        "1002955",
+        "1003214",
+        "1003215",
+        "1003290",
+        "1003292",
+        "1003833"
+      ],
+      "departureRouteIds": ["C21", "C31", "C33", "C35", "C37", "D20"]
+    },
+    {
+      "id": "national-cathedral",
+      "schematicId": "national-cathedral",
+      "name": "National Cathedral",
+      "lat": 38.931722,
+      "lon": -77.072561,
+      "lines": ["D80"],
+      "platformIds": ["1002093", "1002095", "1002096", "1002100"],
+      "departureRouteIds": ["C51", "C85", "D80", "D82"]
+    },
+    {
+      "id": "pentagon-city",
+      "schematicId": "pentagon-city",
+      "name": "Pentagon City",
+      "lat": 38.862765,
+      "lon": -77.059746,
+      "lines": ["A1X", "A40"],
+      "platformIds": ["6001385", "6001400", "6001401", "6001402", "6001446", "6001447"],
+      "departureRouteIds": ["A1X", "A27", "A40", "A66"]
+    },
+    {
+      "id": "potomac-yard",
+      "schematicId": "potomac-yard",
+      "name": "Potomac Yard",
+      "lat": 38.832484,
+      "lon": -77.050381,
+      "lines": ["A1X"],
+      "platformIds": [
+        "4001047",
+        "4001065",
+        "4001066",
+        "4001067",
+        "4001111",
+        "4001112",
+        "4001136",
+        "4001137",
+        "4001155"
+      ],
+      "departureRouteIds": ["A1X", "A70"]
+    },
+    {
+      "id": "silver-spring",
+      "schematicId": "silver-spring",
+      "name": "Silver Spring",
+      "lat": 38.993568,
+      "lon": -77.030411,
+      "lines": ["D4X", "D6X"],
+      "platformIds": [
+        "2005453",
+        "2005454",
+        "2005455",
+        "2005464",
+        "2005465",
+        "2005466",
+        "2005470",
+        "2005471",
+        "2005472",
+        "2005474"
+      ],
+      "departureRouteIds": ["C87", "D40", "D4X", "D60", "D6X", "M20", "M52", "M54", "M70", "P30"]
+    },
+    {
+      "id": "skyline-city",
+      "schematicId": "skyline-city",
+      "name": "Skyline City",
+      "lat": 38.844474,
+      "lon": -77.12309,
+      "lines": ["A40"],
+      "platformIds": ["5000939", "5000982", "5000983", "5002227"],
+      "departureRouteIds": ["A40", "F20"]
+    },
+    {
+      "id": "takoma-langley",
+      "schematicId": "takoma-langley",
+      "name": "Takoma Langley Crossroads",
+      "lat": 38.989703,
+      "lon": -76.987772,
+      "lines": ["M12"],
+      "platformIds": ["3002200", "3004320", "3004322", "3004323"],
+      "departureRouteIds": ["M12", "M60", "M6X", "P31"]
+    },
+    {
+      "id": "tenleytown",
+      "schematicId": "tenleytown",
+      "name": "Tenleytown",
+      "lat": 38.947751,
+      "lon": -77.0794,
+      "lines": ["D80"],
+      "platformIds": ["1002478", "1002492", "1002498", "1003486"],
+      "departureRouteIds": ["C51", "C61", "C81", "C85", "C87", "D80", "D82", "D90"]
+    },
+    {
+      "id": "2001159",
+      "schematicId": "twinbrook",
+      "name": "Twinbrook",
+      "lat": 39.062352,
+      "lon": -77.12019,
+      "lines": ["M12"],
+      "platformIds": ["2001159"],
+      "departureRouteIds": ["M12"]
+    },
+    {
+      "id": "u-st",
+      "schematicId": "u-st",
+      "name": "U St",
+      "lat": 38.91692,
+      "lon": -77.0292,
+      "lines": ["C53"],
+      "platformIds": ["1001679", "1001688"],
+      "departureRouteIds": ["C51", "C53"]
+    },
+    {
+      "id": "union-station",
+      "schematicId": "union-station",
+      "name": "Union Station",
+      "lat": 38.895816,
+      "lon": -77.007014,
+      "lines": ["D20", "D80"],
+      "platformIds": [
+        "1000990",
+        "1001022",
+        "1001033",
+        "1003742",
+        "1003743",
+        "1003851",
+        "1003868",
+        "1003869"
+      ],
+      "departureRouteIds": ["C43", "C51", "C71", "D20", "D24", "D2X", "D30", "D80"]
+    },
+    {
+      "id": "connecticut-av-veirs-mill",
+      "schematicId": "connecticut-av-veirs-mill",
+      "name": "Veirs Mill Rd & Connecticut Av",
+      "lat": 39.051634,
+      "lon": -77.075082,
+      "lines": ["M12"],
+      "platformIds": ["2000594", "2000596"],
+      "departureRouteIds": ["M12"]
+    },
+    {
+      "id": "washington-circle",
+      "schematicId": "washington-circle",
+      "name": "Washington Circle",
+      "lat": 38.901996,
+      "lon": -77.048971,
+      "lines": ["D80"],
+      "platformIds": ["1001198", "1001202", "1001265", "1001270"],
+      "departureRouteIds": ["A58", "C85", "D10", "D20", "D80", "D82"]
+    },
+    {
+      "id": "wheaton",
+      "schematicId": "wheaton",
+      "name": "Wheaton",
+      "lat": 39.03787,
+      "lon": -77.050953,
+      "lines": ["M12"],
+      "platformIds": ["2000489", "2001038", "2001264", "2001359", "2005298"],
+      "departureRouteIds": ["M12", "M20", "M22"]
+    },
+    {
+      "id": "woodley-park",
+      "schematicId": "woodley-park",
+      "name": "Woodley Park",
+      "lat": 38.92315,
+      "lon": -77.051473,
+      "lines": ["C53"],
+      "platformIds": [
+        "1001826",
+        "1001840",
+        "1001843",
+        "1001846",
+        "1001858",
+        "1001875",
+        "1001877",
+        "1001890"
+      ],
+      "departureRouteIds": ["C51", "C53", "D70"]
+    }
+  ]
+}
