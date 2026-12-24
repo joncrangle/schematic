@@ -161,6 +161,7 @@ workflow files, not these settings.
 | Secret | `GH_DEPLOY_KEY` | Asset job: the private half of an ed25519 SSH deploy key with write access to the GitHub repository |
 | Secret | `FEED_FLIXBUS_API_KEY` | Asset job: the key in [`.env.example`](../../.env.example), to rebuild both FlixBus schedules. Without it they are reported as failed feeds and keep their stored data |
 | Secret | `FEED_WMATA_API_KEY` | Asset job: a WMATA developer key, sent as a header to download its timetables. Without it WMATA is reported as a failed feed and keeps its stored data; other agencies are unaffected |
+| Secret | `FEED_RMWB_API_KEY`, `FEED_RIDE_CK_API_TOKEN`, `FEED_MID_PEN_API_TOKEN` | Asset job: the keys in [`.env.example`](../../.env.example) for Wood Buffalo, Ride CK and Mid-Pen timetables. Without one, that agency is reported as a failed feed and keeps its stored data |
 | Secret | `PUSH_TOKEN_FORGEJO` | Optional: a `write:repository` token, only if the automatic job token cannot push to Forgejo `main` |
 
 The workflow strips whitespace and surrounding quotes from both Cloudflare secrets, then requires the account ID to be 32 lowercase hex characters.

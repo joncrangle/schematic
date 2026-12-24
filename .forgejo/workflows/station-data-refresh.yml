@@ -51,6 +51,9 @@ jobs:
         env:
           FEED_FLIXBUS_API_KEY: ${{ secrets.FEED_FLIXBUS_API_KEY }}
           FEED_WMATA_API_KEY: ${{ secrets.FEED_WMATA_API_KEY }}
+          FEED_RMWB_API_KEY: ${{ secrets.FEED_RMWB_API_KEY }}
+          FEED_RIDE_CK_API_TOKEN: ${{ secrets.FEED_RIDE_CK_API_TOKEN }}
+          FEED_MID_PEN_API_TOKEN: ${{ secrets.FEED_MID_PEN_API_TOKEN }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           TOPOLOGY_WRANGLER_CONFIG: ${{ secrets.TOPOLOGY_WRANGLER_CONFIG }}
