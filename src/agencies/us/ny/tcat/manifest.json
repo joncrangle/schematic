@@ -92,6 +92,18 @@
       {
         "priority": 210,
         "match": {
+          "textPatterns": [
+            "^(?:additional route \\d+s? not running:(?: ?\\d{1,2}:\\d{2},?)+\\.?\\s*)+$"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 210,
+        "match": {
           "sourceField": "closedDaysRead",
           "sourceValue": true,
           "textPatterns": [
