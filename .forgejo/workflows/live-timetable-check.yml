@@ -1,0 +1,64 @@
+name: Check live trips against the timetable
+
+# An operator can republish with new trip IDs after the morning runs. This reads
+# the live feeds and D1 while every time zone is in service, and changes nothing.
+on:
+  schedule:
+    - cron: "0 17 * * *"
+  workflow_dispatch:
+
+# Shares the group so it never competes with a refresh for the runner.
+concurrency:
+  group: remote-transit-topology
+  cancel-in-progress: false
+
+# Token scopes are managed by Forgejo instance settings, not GitHub permissions keys.
+enable-openid-connect: false
+
+jobs:
+  live-timetables:
+    name: Check live trips against the timetable
+    runs-on: ${{ vars.TOPOLOGY_RUNNER_LABEL }}
+    container:
+      image: node:24-bookworm
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out repository
+        # Forgejo checkout v6.1.0, resolved from the v6 ref.
+        uses: https://data.forgejo.org/actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Set up Bun
+        # Official setup-bun v2. Fetching this action does not run GitHub Actions.
+        uses: https://github.com/oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: "1.4.2"
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+      - name: Compare live trips with D1
+        env:
+          FEED_FLIXBUS_API_KEY: ${{ secrets.FEED_FLIXBUS_API_KEY }}
+          FEED_WMATA_API_KEY: ${{ secrets.FEED_WMATA_API_KEY }}
+          FEED_RMWB_API_KEY: ${{ secrets.FEED_RMWB_API_KEY }}
+          FEED_RIDE_CK_API_TOKEN: ${{ secrets.FEED_RIDE_CK_API_TOKEN }}
+          FEED_MID_PEN_API_TOKEN: ${{ secrets.FEED_MID_PEN_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TOPOLOGY_WRANGLER_CONFIG: ${{ secrets.TOPOLOGY_WRANGLER_CONFIG }}
+          WRANGLER_SEND_METRICS: "false"
+          CI: "true"
+        run: |
+          set +x
+          set -euo pipefail
+          . scripts/clean-cloudflare-secrets.sh
+          : "${TOPOLOGY_WRANGLER_CONFIG:?Missing TOPOLOGY_WRANGLER_CONFIG secret}"
+          : "${RUNNER_TEMP:?Runner must provide RUNNER_TEMP}"
+          umask 077
+          config_dir="$(mktemp -d "$RUNNER_TEMP/station-config.XXXXXX")"
+          trap 'rm -rf "$config_dir"' EXIT
+          printf '%s' "$TOPOLOGY_WRANGLER_CONFIG" > "$config_dir/wrangler.json"
+          unset TOPOLOGY_WRANGLER_CONFIG
+          timeout 1200 bun scripts/check-live-routes.ts --d1-config="$config_dir/wrangler.json"
