@@ -8,6 +8,7 @@ import {
   applyDevFeedProxy,
   applyFeedAuthRequest,
   applyFeedFormat,
+  redactFeedCause,
   redactFeedUrl,
   type FeedFormat,
 } from "./feedAuth";
@@ -433,7 +434,7 @@ export function fetchDecodedFeeds<T, E>(
                 lastError = timedOut
                   ? new TransportFailure({
                       message: `Timed out after ${timeoutMs}ms fetching ${redactFeedUrl(requestUrl, auth)}`,
-                      cause,
+                      cause: redactFeedCause(cause, auth),
                       timedOut: true,
                     })
                   : cause;
@@ -479,7 +480,7 @@ export function fetchDecodedFeeds<T, E>(
           ? lastError
           : new TransportFailure({
               message: `Failed fetching ${redactFeedUrl(sourceUrl, auth)}`,
-              cause: lastError,
+              cause: redactFeedCause(lastError, auth),
             });
       },
       catch: (cause) =>

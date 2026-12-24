@@ -7,35 +7,36 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 
 ## Feed kinds
 
-| `kind`                 | Use                                                                                                                    |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `vehicle_positions`    | GTFS-RT vehicle positions                                                                                              |
-| `trip_updates`         | GTFS-RT trip predictions, the default source for station arrivals                                                      |
-| `station_trip_updates` | A mode-specific GTFS-RT trip feed; station arrivals prefer it over `trip_updates`                                      |
-| `station_departures`   | An agency JSON departures endpoint; see [JSON departure boards](#json-departure-boards)                                |
-| `nextbus`              | NextBus/UmoIQ, for vehicles and arrivals GTFS-RT lacks; alone, it also serves station cards                            |
-| `tmix_anyride`         | Consat/Tmix AnyRide; see [Tmix AnyRide](#tmix-anyride)                                                                 |
-| `fleet_integrations`   | Supplemental live vehicle positions; see [Fleet Integrations](#fleet-integrations)                                     |
-| `transloc`             | Ride Systems JSON tracking; see [TransLoc](#transloc-ride-systems)                                                     |
-| `downtowner`           | Downtowner rider maps; see [Downtowner](#downtowner-rider-maps)                                                        |
-| `etaspot`              | ETA SPOT rider service, for tenants without its GTFS-Realtime export; see [ETA SPOT](#eta-spot-rider-service)          |
-| `etaspot_boards`       | ETA SPOT rider boards beside GTFS-RT; see [boards beside the export](#eta-spot-boards-beside-the-export)               |
-| `opentripplanner`      | OpenTripPlanner GraphQL stop departures; see [OpenTripPlanner](#opentripplanner)                                       |
-| `bustime`              | Clever Devices XML, JSON or text-page tracking; see [BusTime](#clever-devices-bustime)                                 |
-| `connexionz`           | Trapeze Connexionz stop countdowns and route positions; see [Connexionz](#connexionz)                                  |
-| `connexionz_boards`    | Connexionz stop countdowns beside GTFS-RT; see [boards beside GTFS-RT](#connexionz-boards-beside-gtfs-rt)              |
-| `infoweb`              | TripSpark (Trapeze) InfoWeb stop boards; see [InfoWeb planners](#tripspark-infoweb-planners)                           |
-| `arrival_pages`        | One HTML arrivals page per stop; see [arrival pages](#arrival-pages)                                                   |
-| `route_stop_etas`      | One JSON estimate per route and stop; see [route and stop estimates](#route-and-stop-estimates)                        |
-| `swiftly`              | Swiftly JSON city tracking; see [Swiftly](#swiftly)                                                                    |
-| `tsimobile`            | Network-wide JSON train tracking; see [TSI mobile](#tsi-mobile)                                                        |
-| `train_map`            | Encrypted network-wide train map; see [train map](#train-map)                                                          |
-| `samsara_boards`       | Public shared-route ETAs and station-board vehicle observations; see [Samsara station boards](#samsara-station-boards) |
-| `station_timetables`   | Hub departure and arrival boards; see [station timetables](#station-timetables)                                        |
-| `ferry_sailing_boards` | Per-terminal JSON sailing boards; see [ferry sailing boards](#ferry-sailing-boards)                                    |
-| `passio_boards`        | PassioGo per-stop boards beside GTFS-RT vehicles; see [Passio stop boards](#passio-stop-boards)                        |
-| `cadavl_swiv`          | Cadavl SWIV rider JSON: one vehicle document and per-stop boards; see [Cadavl SWIV](#cadavl-swiv)                      |
-| `peak_transit`         | Peak Transit rider JSON: ETA pairs and vehicle positions; see [Peak Transit](#peak-transit-rider-json)                 |
+| `kind`                  | Use                                                                                                                    |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `vehicle_positions`     | GTFS-RT vehicle positions                                                                                              |
+| `trip_updates`          | GTFS-RT trip predictions, the default source for station arrivals                                                      |
+| `station_trip_updates`  | A mode-specific GTFS-RT trip feed; station arrivals prefer it over `trip_updates`                                      |
+| `station_departures`    | An agency JSON departures endpoint; see [JSON departure boards](#json-departure-boards)                                |
+| `nextbus`               | NextBus/UmoIQ, for vehicles and arrivals GTFS-RT lacks; alone, it also serves station cards                            |
+| `tmix_anyride`          | Consat/Tmix AnyRide; see [Tmix AnyRide](#tmix-anyride)                                                                 |
+| `fleet_integrations`    | Supplemental live vehicle positions; see [Fleet Integrations](#fleet-integrations)                                     |
+| `transloc`              | Ride Systems JSON tracking; see [TransLoc](#transloc-ride-systems)                                                     |
+| `downtowner`            | Downtowner rider maps; see [Downtowner](#downtowner-rider-maps)                                                        |
+| `etaspot`               | ETA SPOT rider service, for tenants without its GTFS-Realtime export; see [ETA SPOT](#eta-spot-rider-service)          |
+| `etaspot_boards`        | ETA SPOT rider boards beside GTFS-RT; see [boards beside the export](#eta-spot-boards-beside-the-export)               |
+| `opentripplanner`       | OpenTripPlanner GraphQL stop departures; see [OpenTripPlanner](#opentripplanner)                                       |
+| `bustime`               | Clever Devices XML, JSON or text-page tracking; see [BusTime](#clever-devices-bustime)                                 |
+| `connexionz`            | Trapeze Connexionz stop countdowns and route positions; see [Connexionz](#connexionz)                                  |
+| `connexionz_boards`     | Connexionz stop countdowns beside GTFS-RT; see [boards beside GTFS-RT](#connexionz-boards-beside-gtfs-rt)              |
+| `infoweb`               | TripSpark (Trapeze) InfoWeb stop boards; see [InfoWeb planners](#tripspark-infoweb-planners)                           |
+| `arrival_pages`         | One HTML arrivals page per stop; see [arrival pages](#arrival-pages)                                                   |
+| `route_stop_etas`       | One JSON estimate per route and stop; see [route and stop estimates](#route-and-stop-estimates)                        |
+| `swiftly`               | Swiftly JSON city tracking; see [Swiftly](#swiftly)                                                                    |
+| `tsimobile`             | Network-wide JSON train tracking; see [TSI mobile](#tsi-mobile)                                                        |
+| `train_map`             | Encrypted network-wide train map; see [train map](#train-map)                                                          |
+| `samsara_boards`        | Public shared-route ETAs and station-board vehicle observations; see [Samsara station boards](#samsara-station-boards) |
+| `station_timetables`    | Hub departure and arrival boards; see [station timetables](#station-timetables)                                        |
+| `ferry_sailing_boards`  | Per-terminal JSON sailing boards; see [ferry sailing boards](#ferry-sailing-boards)                                    |
+| `ferry_vessel_sailings` | A ferry timetable, its cancellations and live boats; see [ferry vessel sailings](#ferry-vessel-sailings)               |
+| `passio_boards`         | PassioGo per-stop boards beside GTFS-RT vehicles; see [Passio stop boards](#passio-stop-boards)                        |
+| `cadavl_swiv`           | Cadavl SWIV rider JSON: one vehicle document and per-stop boards; see [Cadavl SWIV](#cadavl-swiv)                      |
+| `peak_transit`          | Peak Transit rider JSON: ETA pairs and vehicle positions; see [Peak Transit](#peak-transit-rider-json)                 |
 
 `pollIntervalSeconds` records the publisher's intended cadence. It never
 permits polling faster than the publisher allows. `unreliableVehicleFields`
@@ -842,6 +843,35 @@ direction `0`. Departed and cancelled sailings are dropped. Rows show the
 scheduled time plus the operator's non-routine status text, never an invented
 prediction. An unrecognized board, undeclared terminal, or schema change fails
 the read, and a failed read reuses the last good board as stale.
+
+## Ferry vessel sailings
+
+`ferry_vessel_sailings` reads the Washington State Ferries API, which publishes where each boat
+is but no predicted departures. It must be the only realtime feed.
+
+- The URL contains `{document}`, and the access code goes in `auth`.
+- Declare a curated `terminals` map from each terminal ID to its GTFS stop ID.
+- Declare every entry in `routes`: the API's route ID, its name and terminals, and in
+  `vesselRoutes` what its boats' `OpRouteAbbrev` calls it.
+- The seed command generates `legs` and `terminalNames`, as it does for sailing boards.
+
+The boats are read every `pollIntervalSeconds`. The timetable and the cancellations are read every
+five minutes, only for routes at the requested terminals. A boat is matched to its sailing by
+terminal and scheduled time, or by the vessel the timetable assigns.
+
+| What the boats show                                              | What the card shows                            |
+| ---------------------------------------------------------------- | ---------------------------------------------- |
+| Left the dock on this sailing, or its boat is on a later one     | Nothing                                        |
+| Nothing out of the ordinary                                      | The scheduled time, dashed                     |
+| Past its time, boat still at the dock                            | `at-dock`                                      |
+| Its boat is on its way here and arrives after the scheduled time | `boat-late`, with the boat's estimated arrival |
+| Past its time, boat still on an earlier trip                     | `boat-away`                                    |
+| Past its time, no boat accounts for it                           | `unconfirmed`, for 30 minutes                  |
+| Cancelled by the operator                                        | `cancelled`, until 30 minutes past its time    |
+
+A boat's estimated arrival is the only live time shown, as the earliest its next sailing can leave.
+No turnaround is added to it. The API's timetable drops a cancelled sailing without a word, so
+cancelled sailings come from its time adjustments. When those can't be read, the card is stale.
 
 ## The `accept` override
 

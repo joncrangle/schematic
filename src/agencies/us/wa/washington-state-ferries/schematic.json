@@ -1,0 +1,702 @@
+{
+  "viewBoxWidth": 1240,
+  "viewBoxHeight": 1230,
+  "lines": [
+    {
+      "id": "sea-bi",
+      "name": "Seattle / Bainbridge Island",
+      "color": "#00754A",
+      "points": [
+        {
+          "x": 1000,
+          "y": 690
+        },
+        {
+          "x": 600,
+          "y": 690
+        }
+      ]
+    },
+    {
+      "id": "sea-br",
+      "name": "Seattle / Bremerton",
+      "color": "#C8102E",
+      "points": [
+        {
+          "x": 1000,
+          "y": 690
+        },
+        {
+          "x": 830,
+          "y": 800
+        },
+        {
+          "x": 400,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "f-v-s",
+      "name": "Fauntleroy / Vashon / Southworth",
+      "color": "#7A4FA0",
+      "points": [
+        {
+          "x": 1000,
+          "y": 920
+        },
+        {
+          "x": 600,
+          "y": 920
+        },
+        {
+          "x": 800,
+          "y": 1040
+        },
+        {
+          "x": 1000,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "ed-king",
+      "name": "Edmonds / Kingston",
+      "color": "#0072CE",
+      "points": [
+        {
+          "x": 1000,
+          "y": 570
+        },
+        {
+          "x": 600,
+          "y": 570
+        }
+      ]
+    },
+    {
+      "id": "muk-cl",
+      "name": "Mukilteo / Clinton",
+      "color": "#D2691E",
+      "points": [
+        {
+          "x": 1000,
+          "y": 450
+        },
+        {
+          "x": 700,
+          "y": 450
+        }
+      ]
+    },
+    {
+      "id": "pt-key",
+      "name": "Port Townsend / Coupeville",
+      "color": "#0089A8",
+      "points": [
+        {
+          "x": 400,
+          "y": 330
+        },
+        {
+          "x": 700,
+          "y": 330
+        }
+      ]
+    },
+    {
+      "id": "pd-tal",
+      "name": "Point Defiance / Tahlequah",
+      "color": "#8A6D00",
+      "points": [
+        {
+          "x": 1000,
+          "y": 1150
+        },
+        {
+          "x": 700,
+          "y": 1150
+        }
+      ]
+    },
+    {
+      "id": "ana-sj",
+      "name": "Anacortes / San Juan Islands",
+      "color": "#31588A",
+      "points": [
+        {
+          "x": 1000,
+          "y": 190
+        },
+        {
+          "x": 800,
+          "y": 190
+        },
+        {
+          "x": 600,
+          "y": 190
+        },
+        {
+          "x": 400,
+          "y": 190
+        },
+        {
+          "x": 200,
+          "y": 190
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "anacortes",
+      "name": "Anacortes",
+      "x": 1000,
+      "y": 190,
+      "lines": ["ana-sj"],
+      "label": {
+        "x": 1000,
+        "y": 154,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lopez-island",
+      "name": "Lopez Island",
+      "x": 800,
+      "y": 190,
+      "lines": ["ana-sj"],
+      "label": {
+        "x": 800,
+        "y": 154,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "shaw-island",
+      "name": "Shaw Island",
+      "x": 600,
+      "y": 190,
+      "lines": ["ana-sj"],
+      "label": {
+        "x": 600,
+        "y": 154,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "orcas-island",
+      "name": "Orcas Island",
+      "x": 400,
+      "y": 190,
+      "lines": ["ana-sj"],
+      "label": {
+        "x": 400,
+        "y": 154,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "friday-harbor",
+      "name": "Friday Harbor",
+      "x": 200,
+      "y": 190,
+      "lines": ["ana-sj"],
+      "label": {
+        "x": 200,
+        "y": 154,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "port-townsend",
+      "name": "Port Townsend",
+      "x": 400,
+      "y": 330,
+      "lines": ["pt-key"],
+      "label": {
+        "x": 370,
+        "y": 336,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "coupeville",
+      "name": "Coupeville",
+      "x": 700,
+      "y": 330,
+      "lines": ["pt-key"],
+      "label": {
+        "x": 730,
+        "y": 336,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "clinton",
+      "name": "Clinton",
+      "x": 700,
+      "y": 450,
+      "lines": ["muk-cl"],
+      "label": {
+        "x": 670,
+        "y": 456,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mukilteo",
+      "name": "Mukilteo",
+      "x": 1000,
+      "y": 450,
+      "lines": ["muk-cl"],
+      "label": {
+        "x": 1030,
+        "y": 456,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "kingston",
+      "name": "Kingston",
+      "x": 600,
+      "y": 570,
+      "lines": ["ed-king"],
+      "label": {
+        "x": 570,
+        "y": 576,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "edmonds",
+      "name": "Edmonds",
+      "x": 1000,
+      "y": 570,
+      "lines": ["ed-king"],
+      "label": {
+        "x": 1030,
+        "y": 576,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bainbridge-island",
+      "name": "Bainbridge Island",
+      "x": 600,
+      "y": 690,
+      "lines": ["sea-bi"],
+      "label": {
+        "x": 570,
+        "y": 696,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "seattle",
+      "name": "Seattle",
+      "x": 1000,
+      "y": 690,
+      "lines": ["sea-bi", "sea-br"],
+      "label": {
+        "x": 1030,
+        "y": 696,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bremerton",
+      "name": "Bremerton",
+      "x": 400,
+      "y": 800,
+      "lines": ["sea-br"],
+      "label": {
+        "x": 370,
+        "y": 806,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fauntleroy",
+      "name": "Fauntleroy",
+      "x": 1000,
+      "y": 920,
+      "lines": ["f-v-s"],
+      "label": {
+        "x": 1030,
+        "y": 926,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "southworth",
+      "name": "Southworth",
+      "x": 600,
+      "y": 920,
+      "lines": ["f-v-s"],
+      "label": {
+        "x": 570,
+        "y": 926,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "vashon-island",
+      "name": "Vashon Island",
+      "x": 800,
+      "y": 1040,
+      "lines": ["f-v-s"],
+      "label": {
+        "x": 800,
+        "y": 1088,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "tahlequah",
+      "name": "Tahlequah",
+      "x": 700,
+      "y": 1150,
+      "lines": ["pd-tal"],
+      "label": {
+        "x": 670,
+        "y": 1156,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "point-defiance",
+      "name": "Point Defiance",
+      "x": 1000,
+      "y": 1150,
+      "lines": ["pd-tal"],
+      "label": {
+        "x": 1030,
+        "y": 1156,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "sea-bi": ["seattle", "bainbridge-island"],
+    "sea-br": ["seattle", "bremerton"],
+    "f-v-s": ["fauntleroy", "southworth", "vashon-island"],
+    "ed-king": ["edmonds", "kingston"],
+    "muk-cl": ["mukilteo", "clinton"],
+    "pt-key": ["port-townsend", "coupeville"],
+    "pd-tal": ["point-defiance", "tahlequah"],
+    "ana-sj": ["anacortes", "lopez-island", "shaw-island", "orcas-island", "friday-harbor"]
+  },
+  "stationAliases": {
+    "id:1": "anacortes",
+    "id:3": "bainbridge-island",
+    "id:4": "bremerton",
+    "id:5": "clinton",
+    "id:7": "seattle",
+    "id:8": "edmonds",
+    "id:9": "fauntleroy",
+    "id:10": "friday-harbor",
+    "id:11": "coupeville",
+    "id:12": "kingston",
+    "id:13": "lopez-island",
+    "id:14": "mukilteo",
+    "id:15": "orcas-island",
+    "id:16": "point-defiance",
+    "id:17": "port-townsend",
+    "id:18": "shaw-island",
+    "id:20": "southworth",
+    "id:21": "tahlequah",
+    "id:22": "vashon-island"
+  },
+  "badges": [
+    {
+      "line": "sea-bi",
+      "num": "BI",
+      "x": 800,
+      "y": 690,
+      "color": "#00754A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "sea-br",
+      "num": "BR",
+      "x": 600,
+      "y": 800,
+      "color": "#C8102E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "f-v-s",
+      "num": "FVS",
+      "x": 800,
+      "y": 920,
+      "color": "#7A4FA0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "ed-king",
+      "num": "EK",
+      "x": 800,
+      "y": 570,
+      "color": "#0072CE",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "muk-cl",
+      "num": "MC",
+      "x": 800,
+      "y": 450,
+      "color": "#D2691E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "pt-key",
+      "num": "PTC",
+      "x": 500,
+      "y": 330,
+      "color": "#0089A8",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "pd-tal",
+      "num": "PDT",
+      "x": 800,
+      "y": 1150,
+      "color": "#8A6D00",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "ana-sj",
+      "num": "SJ",
+      "x": 900,
+      "y": 190,
+      "color": "#31588A",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1200,
+      "minY": 40,
+      "maxY": 1210
+    },
+    "minZoom": 0.5,
+    "maxZoom": 6
+  },
+  "geoProjection": {
+    "refLonWest": -123.01475,
+    "refLonEast": -122.337635,
+    "refXWest": 200,
+    "refXEast": 1000,
+    "refLatNorth": 48.59793,
+    "refLatSouth": 47.30555,
+    "refYNorth": 190,
+    "refYSouth": 1150
+  },
+  "stationIndex": [
+    {
+      "id": "1",
+      "schematicId": "anacortes",
+      "name": "Anacortes",
+      "lat": 48.506483,
+      "lon": -122.678254,
+      "lines": ["ana-sj"],
+      "platformIds": ["1"],
+      "departureRouteIds": ["101", "110", "113", "115", "118", "131", "151", "181"]
+    },
+    {
+      "id": "3",
+      "schematicId": "bainbridge-island",
+      "name": "Bainbridge Island",
+      "lat": 47.623094,
+      "lon": -122.510809,
+      "lines": ["sea-bi"],
+      "platformIds": ["3"],
+      "departureRouteIds": ["37", "73"]
+    },
+    {
+      "id": "4",
+      "schematicId": "bremerton",
+      "name": "Bremerton",
+      "lat": 47.562533,
+      "lon": -122.625146,
+      "lines": ["sea-br"],
+      "platformIds": ["4"],
+      "departureRouteIds": ["47", "74"]
+    },
+    {
+      "id": "5",
+      "schematicId": "clinton",
+      "name": "Clinton",
+      "lat": 47.974564,
+      "lon": -122.352037,
+      "lines": ["muk-cl"],
+      "platformIds": ["5"],
+      "departureRouteIds": ["145", "514"]
+    },
+    {
+      "id": "7",
+      "schematicId": "seattle",
+      "name": "Seattle",
+      "lat": 47.602597,
+      "lon": -122.337635,
+      "lines": ["sea-bi", "sea-br"],
+      "platformIds": ["7"],
+      "departureRouteIds": ["37", "47", "73", "74"]
+    },
+    {
+      "id": "8",
+      "schematicId": "edmonds",
+      "name": "Edmonds",
+      "lat": 47.812542,
+      "lon": -122.3829,
+      "lines": ["ed-king"],
+      "platformIds": ["8"],
+      "departureRouteIds": ["128", "812"]
+    },
+    {
+      "id": "9",
+      "schematicId": "fauntleroy",
+      "name": "Fauntleroy",
+      "lat": 47.523178,
+      "lon": -122.393113,
+      "lines": ["f-v-s"],
+      "platformIds": ["9"],
+      "departureRouteIds": ["209", "229", "920", "922"]
+    },
+    {
+      "id": "10",
+      "schematicId": "friday-harbor",
+      "name": "Friday Harbor",
+      "lat": 48.535066,
+      "lon": -123.01475,
+      "lines": ["ana-sj"],
+      "platformIds": ["10"],
+      "departureRouteIds": ["101", "1013", "1015", "1018", "110", "1310", "1510", "1810"]
+    },
+    {
+      "id": "11",
+      "schematicId": "coupeville",
+      "name": "Coupeville",
+      "lat": 48.159745,
+      "lon": -122.672678,
+      "lines": ["pt-key"],
+      "platformIds": ["11"],
+      "departureRouteIds": ["1117", "1711"]
+    },
+    {
+      "id": "12",
+      "schematicId": "kingston",
+      "name": "Kingston",
+      "lat": 47.796299,
+      "lon": -122.496454,
+      "lines": ["ed-king"],
+      "platformIds": ["12"],
+      "departureRouteIds": ["128", "812"]
+    },
+    {
+      "id": "13",
+      "schematicId": "lopez-island",
+      "name": "Lopez Island",
+      "lat": 48.570421,
+      "lon": -122.883628,
+      "lines": ["ana-sj"],
+      "platformIds": ["13"],
+      "departureRouteIds": ["1013", "113", "131", "1310", "1315", "1318", "1513", "1813"]
+    },
+    {
+      "id": "14",
+      "schematicId": "mukilteo",
+      "name": "Mukilteo",
+      "lat": 47.9506,
+      "lon": -122.297,
+      "lines": ["muk-cl"],
+      "platformIds": ["14"],
+      "departureRouteIds": ["145", "514"]
+    },
+    {
+      "id": "15",
+      "schematicId": "orcas-island",
+      "name": "Orcas Island",
+      "lat": 48.59793,
+      "lon": -122.944101,
+      "lines": ["ana-sj"],
+      "platformIds": ["15"],
+      "departureRouteIds": ["1015", "115", "1315", "151", "1510", "1513", "1518", "1815"]
+    },
+    {
+      "id": "16",
+      "schematicId": "point-defiance",
+      "name": "Point Defiance",
+      "lat": 47.30555,
+      "lon": -122.514242,
+      "lines": ["pd-tal"],
+      "platformIds": ["16"],
+      "departureRouteIds": ["1621", "2116"]
+    },
+    {
+      "id": "17",
+      "schematicId": "port-townsend",
+      "name": "Port Townsend",
+      "lat": 48.112664,
+      "lon": -122.760505,
+      "lines": ["pt-key"],
+      "platformIds": ["17"],
+      "departureRouteIds": ["1117", "1711"]
+    },
+    {
+      "id": "18",
+      "schematicId": "shaw-island",
+      "name": "Shaw Island",
+      "lat": 48.584021,
+      "lon": -122.929298,
+      "lines": ["ana-sj"],
+      "platformIds": ["18"],
+      "departureRouteIds": ["1018", "118", "1318", "1518", "181", "1810", "1813", "1815"]
+    },
+    {
+      "id": "20",
+      "schematicId": "southworth",
+      "name": "Southworth",
+      "lat": 47.511925,
+      "lon": -122.499543,
+      "lines": ["f-v-s"],
+      "platformIds": ["20"],
+      "departureRouteIds": ["2022", "209", "2220", "920"]
+    },
+    {
+      "id": "21",
+      "schematicId": "tahlequah",
+      "name": "Tahlequah",
+      "lat": 47.333086,
+      "lon": -122.507054,
+      "lines": ["pd-tal"],
+      "platformIds": ["21"],
+      "departureRouteIds": ["1621", "2116"]
+    },
+    {
+      "id": "22",
+      "schematicId": "vashon-island",
+      "name": "Vashon Island",
+      "lat": 47.508431,
+      "lon": -122.464058,
+      "lines": ["f-v-s"],
+      "platformIds": ["22"],
+      "departureRouteIds": ["2022", "2220", "229", "922"]
+    }
+  ]
+}

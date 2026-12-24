@@ -470,6 +470,20 @@ export interface NearbyRouteArrival {
   readonly routeTextColor?: string;
 }
 
+/**
+ * What a ferry board knows beyond the timetable. `at-dock`: past its time, boat still loading.
+ * `boat-late`: its boat arrives after the scheduled time. `boat-away`: past its time and its
+ * boat is still on an earlier trip. `unconfirmed`: past its time and no boat accounts for it.
+ */
+export type SailingState = "at-dock" | "boat-late" | "boat-away" | "unconfirmed" | "cancelled";
+
+export interface SailingStatus {
+  readonly state: SailingState;
+  /** Row label without the status that `label` spells out in English. */
+  readonly destination: string;
+  readonly scheduledTimes: readonly number[];
+}
+
 /** One direction's upcoming subway departures at a nearby station. */
 export interface NearbyStationArrivalGroup {
   /** 0 = East/Northbound, 1 = West/Southbound (TTC convention). */
@@ -490,6 +504,13 @@ export interface NearbyStationArrivalGroup {
   readonly lineId?: string;
   /** These buses' public number, when several numbers share the drawn line. */
   readonly routeNumber?: string;
+  /** Set on a ferry row that isn't routine. A cancelled one has no `times`. */
+  readonly sailing?: SailingStatus;
+}
+
+/** True for a row a card must show, including a cancelled sailing, which has no time to count to. */
+export function isListedArrivalGroup(group: NearbyStationArrivalGroup): boolean {
+  return group.times.length > 0 || group.sailing !== undefined;
 }
 
 /**

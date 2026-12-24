@@ -1038,6 +1038,7 @@ function webAlertHeaders(
   locale: UiLocale,
   agencyLocale: string,
   runtimeUserAgent?: boolean | "named",
+  isJson?: boolean,
 ): Readonly<Record<string, string>> {
   const languages = localeFallbacks(locale, agencyLocale).filter(Boolean);
   const qualityStep = Math.min(0.1, 0.9 / Math.max(1, languages.length - 1));
@@ -1047,7 +1048,10 @@ function webAlertHeaders(
     )
     .join(",");
   const content = {
-    Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    // An API that negotiates answers a browser's list with XML.
+    Accept: isJson
+      ? "application/json,*/*;q=0.8"
+      : "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": acceptLanguage,
   };
   // A client that does not claim to be a browser sends no navigation metadata either.
@@ -1343,6 +1347,10 @@ const webAdapter = (
         ctx.locale ?? DEFAULT_UI_LOCALE,
         ctx.agencyLocale ?? DEFAULT_UI_LOCALE,
         runtimeUserAgent,
+        source.type === "web" &&
+          source.noticeList !== undefined &&
+          !source.noticeList.script &&
+          !source.noticeList.request,
       ),
       runtimeUserAgent: runtimeUserAgent === true,
       // An unchanged index still leads to another page once the month turns.

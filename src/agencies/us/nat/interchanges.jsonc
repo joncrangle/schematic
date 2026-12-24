@@ -869,11 +869,11 @@
     ]
   },
   {
-    "id": "amtrak-community-transit-flixbus-us-sound-transit-rail-edmonds",
+    "id": "amtrak-community-transit-flixbus-us-sound-transit-rail-washington-state-ferries-edmonds",
     "endpoints": [
       {
         "agencyId": "amtrak",
-        "stationName": "Edmonds Station",
+        "stationName": "Edmonds",
         "feedStopIds": [
           "EDM"
         ]
@@ -907,14 +907,23 @@
         "agencyId": "sound-transit-rail",
         "stationName": "Edmonds Station",
         "stationId": "edmonds"
+      },
+      {
+        "agencyId": "washington-state-ferries",
+        "stationName": "Edmonds",
+        "stationId": "edmonds"
       }
     ],
     "badgeOffsets": {
       "sound-transit-rail": {
-        "dx": 45.8,
+        "dx": 68.97,
         "dy": 0
       },
       "community-transit": {
+        "dx": 0,
+        "dy": -28
+      },
+      "washington-state-ferries": {
         "dx": 0,
         "dy": -28
       }
@@ -4299,6 +4308,11 @@
           "1661",
           "1662"
         ]
+      },
+      {
+        "agencyId": "washington-state-ferries",
+        "stationName": "Seattle",
+        "stationId": "seattle"
       }
     ],
     "excludedPairs": [
@@ -4395,6 +4409,100 @@
             "1662"
           ]
         }
+      },
+      {
+        "left": {
+          "agencyId": "washington-state-ferries",
+          "stationName": "Seattle",
+          "stationId": "seattle"
+        },
+        "right": {
+          "agencyId": "sound-transit-rail",
+          "stationName": "King Street Station",
+          "stationId": "king-street"
+        }
+      },
+      {
+        "left": {
+          "agencyId": "washington-state-ferries",
+          "stationName": "Seattle",
+          "stationId": "seattle"
+        },
+        "right": {
+          "agencyId": "amtrak",
+          "stationName": "Seattle",
+          "stationId": "seattle"
+        }
+      },
+      {
+        "left": {
+          "agencyId": "washington-state-ferries",
+          "stationName": "Seattle",
+          "stationId": "seattle"
+        },
+        "right": {
+          "agencyId": "flixbus-us",
+          "stationName": "Seattle Train Station",
+          "feedStopIds": [
+            "a0f3080b-e7df-4c9e-b904-abded54d55f2"
+          ]
+        }
+      },
+      {
+        "left": {
+          "agencyId": "washington-state-ferries",
+          "stationName": "Seattle",
+          "stationId": "seattle"
+        },
+        "right": {
+          "agencyId": "st-express",
+          "stationName": "4th Ave S & S Jackson St",
+          "stationId": "jackson-4th",
+          "feedStopIds": [
+            "ct:2706",
+            "ct:640",
+            "metro:1471",
+            "metro:619",
+            "metro:620",
+            "metro:844",
+            "pierce:1224",
+            "pierce:2483",
+            "pierce:483"
+          ]
+        }
+      },
+      {
+        "left": {
+          "agencyId": "washington-state-ferries",
+          "stationName": "Seattle",
+          "stationId": "seattle"
+        },
+        "right": {
+          "agencyId": "king-county-metro",
+          "stationName": "4th Ave S & S Jackson St",
+          "feedStopIds": [
+            "619",
+            "620"
+          ]
+        }
+      },
+      {
+        "left": {
+          "agencyId": "washington-state-ferries",
+          "stationName": "Seattle",
+          "stationId": "seattle"
+        },
+        "right": {
+          "agencyId": "seattle-streetcar",
+          "stationName": "5th & Jackson",
+          "stationId": "5th-jackson",
+          "feedStopIds": [
+            "1651",
+            "1652",
+            "1661",
+            "1662"
+          ]
+        }
       }
     ],
     "badgeOffsets": {
@@ -4413,14 +4521,17 @@
         "dy": -28
       },
       "kitsap-transit": {
-        "dx": -79,
-        "dy": -28,
-        "layout": "vertical"
+        "dx": -40.65,
+        "dy": -28
       },
       "sound-transit-rail": {
         "dx": -79,
         "dy": -56,
         "layout": "vertical"
+      },
+      "washington-state-ferries": {
+        "dx": 0,
+        "dy": -36
       }
     }
   },
@@ -8731,7 +8842,7 @@
     }
   },
   {
-    "id": "flixbus-us-kitsap-transit-kingstonferry",
+    "id": "flixbus-us-kitsap-transit-washington-state-ferries-kingstonferry",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
@@ -8743,9 +8854,29 @@
       {
         "agencyId": "kitsap-transit",
         "stationName": "Kingston Ferry Terminal",
+        "stationId": "kingston",
+        "feedStopIds": [
+          "246",
+          "247",
+          "299"
+        ]
+      },
+      {
+        "agencyId": "washington-state-ferries",
+        "stationName": "Kingston",
         "stationId": "kingston"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "kitsap-transit": {
+        "dx": -40.65,
+        "dy": 28
+      },
+      "washington-state-ferries": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "flixbus-us-knoxville-area-transit-kirkwoodsuperstop",

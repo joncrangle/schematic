@@ -76,6 +76,7 @@ import { createTsimobileStationsSource } from "./tsimobile/tsimobileSource";
 import { createTrainMapStationsSource } from "./trainMap/trainMapSource";
 import { createStationTimetablesStationsSource } from "./stationTimetables/stationTimetablesSource";
 import { createFerrySailingStationsSource } from "./ferrySailings/ferrySailingSource";
+import { createVesselSailingsStationsSource } from "./ferrySailings/vesselSailingsSource";
 import { decodeStationTripUpdates, readStationCallStatus } from "./stationTripDecoder";
 import {
   awaitsDeparture,
@@ -695,11 +696,16 @@ function decodeStationDeparturesJson(
 export function createGenericStationsSource(options: GenericStationsSourceOptions): StationsSource {
   const opts = withPublishedRouteIds(options);
   const networkFeed = resolveNetworkDocumentFeed(opts.feeds);
-  if (networkFeed?.kind === "ferry_sailing_boards") {
+  if (
+    networkFeed?.kind === "ferry_sailing_boards" ||
+    networkFeed?.kind === "ferry_vessel_sailings"
+  ) {
     if (opts.routeType !== undefined && opts.routeType !== "ferry") {
       throw new Error("ferry sailing boards require ferry station service");
     }
-    return createFerrySailingStationsSource({ ...opts, feed: networkFeed });
+    return networkFeed.kind === "ferry_sailing_boards"
+      ? createFerrySailingStationsSource({ ...opts, feed: networkFeed })
+      : createVesselSailingsStationsSource({ ...opts, feed: networkFeed });
   }
   if (networkFeed?.kind === "zenbus")
     return createZenbusStationsSource({ ...opts, feed: networkFeed });

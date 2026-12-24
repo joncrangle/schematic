@@ -1,6 +1,6 @@
 import { createMemo, createSignal, For, Show, untrack } from "solid-js";
 import { cn } from "~/lib/utils";
-import type { NearbyStationArrival } from "~/domain/surface/types";
+import { isListedArrivalGroup, type NearbyStationArrival } from "~/domain/surface/types";
 import { formatDistance } from "./nearbyHelpers";
 import { AgencyBadge } from "./AgencyBadge";
 import { LineBadgeCircle } from "./LineBadgeCircle";
@@ -81,8 +81,7 @@ export function StationArrivalCard(props: StationArrivalCardProps) {
           : props.station.stationName
         : props.station.stationName
       : "";
-  const hasKnownArrivals = () =>
-    Boolean(props.station?.arrivals?.some((group) => group.times.length > 0));
+  const hasKnownArrivals = () => Boolean(props.station?.arrivals?.some(isListedArrivalGroup));
   // Fallback identity: panel cards ride the index id (`${indexId}:${lineId}`
   // when split by line); the departures lookup matches either namespace, so
   // the base id is enough to recover rows the bulk payload missed. Station ids
@@ -305,6 +304,7 @@ export function StationArrivalCard(props: StationArrivalCardProps) {
                   )}
                   times={group.times}
                   timetabledTimes={group.timetabledTimes}
+                  sailing={group.sailing}
                   lineId={isTransfer() || group.routeNumber ? group.lineId : undefined}
                   routeNumber={group.routeNumber}
                   agencyId={cardAgencyId()}

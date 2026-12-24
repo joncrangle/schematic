@@ -97,6 +97,7 @@ function feedIndexBuilder(
       // The board feed is the sole static source, so its archive is the only one.
       return ({ archives }) => stationTimetableIndex(archives[0]!, feed);
     case "ferry_sailing_boards":
+    case "ferry_vessel_sailings":
       return ({ archives }) => buildFerrySailingLegIndex(archives, feed.terminals);
     default:
       return undefined;

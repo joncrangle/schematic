@@ -26,7 +26,11 @@ import type { SurfaceStop } from "~/domain/surface/types";
 import { SurfaceDataStore, type RouteTripFacts } from "~/infrastructure/storage/SurfaceDataStore";
 import { clampProximityRadius, WALKING_METERS_PER_MINUTE } from "~/domain/proximity";
 import { getAgencyById } from "~/agencies";
-import type { AgencySnapshot, RouteIdNormalization } from "~/agencies/types";
+import {
+  normalizeStationServices,
+  type AgencySnapshot,
+  type RouteIdNormalization,
+} from "~/agencies/types";
 import { resolveContentLocale, type UiLocale } from "~/domain/locale";
 import {
   buildDirectionLabels,
@@ -899,6 +903,13 @@ export const NearbyTransitLive = Layer.effect(
             const storedRouteType = Option.isSome(routeRow) ? routeRow.value.routeType : undefined;
             const knownRouteType = storedRouteType ?? inferredRouteType;
             if (knownRouteType === "subway") return null;
+            // Its stations list there instead, with sailings a route card can't explain.
+            if (
+              normalizeStationServices(provider?.manifest.stationService).some(
+                (service) => service.nearbyCards && service.routeType === knownRouteType,
+              )
+            )
+              return null;
             if (
               provider?.manifest.modes &&
               !provider.manifest.modes.includes(knownRouteType as never)
