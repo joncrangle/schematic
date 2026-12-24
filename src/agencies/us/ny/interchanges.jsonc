@@ -3491,25 +3491,6 @@
     ]
   },
   {
-    "id": "metro-north-norwalk-transit-district-greenwich",
-    "endpoints": [
-      {
-        "agencyId": "metro-north",
-        "stationName": "Greenwich",
-        "feedStopIds": [
-          "116"
-        ]
-      },
-      {
-        "agencyId": "norwalk-transit-district",
-        "stationName": "Greenwich Station",
-        "feedStopIds": [
-          "212"
-        ]
-      }
-    ]
-  },
-  {
     "id": "metro-north-norwalk-transit-district-merritt7",
     "endpoints": [
       {
@@ -3527,29 +3508,6 @@
           "77",
           "78",
           "93"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "metro-north-norwalk-transit-district-milford",
-    "endpoints": [
-      {
-        "agencyId": "metro-north",
-        "stationName": "Milford Station",
-        "feedStopIds": [
-          "145"
-        ]
-      },
-      {
-        "agencyId": "norwalk-transit-district",
-        "stationName": "Milford Station",
-        "stationId": "milford",
-        "feedStopIds": [
-          "151",
-          "154",
-          "193",
-          "199"
         ]
       }
     ]

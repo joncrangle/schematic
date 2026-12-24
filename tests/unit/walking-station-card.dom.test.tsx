@@ -30,8 +30,9 @@ vi.mock("~/agencies/browserRegistry", async () => {
         shortName: "R",
         modes: ["rail"],
         stationService: { routeType: "rail" },
+        routeShortNames: { "29222": "Rapid A" },
       },
-      makeStationSchematic(["North", "Terminus"], "R"),
+      makeStationSchematic(["North", "Terminus"], "29222"),
     ),
   ];
   return {
@@ -137,7 +138,7 @@ function renderWalkingMap(onSwitch = vi.fn()) {
 it("opens the peer station card without switching, and switches only through its agency badge", async () => {
   const onSwitch = vi.fn();
   const { getByRole, getByText, queryByRole } = renderWalkingMap(onSwitch);
-  fireEvent.click(getByRole("button", { name: /^Regional North, North station, line R,/ }));
+  fireEvent.click(getByRole("button", { name: /^Regional North, North station, line Rapid A,/ }));
   flush();
   await vi.waitFor(() =>
     expect(getByRole("dialog", { name: "North station details" })).toBeTruthy(),
@@ -190,7 +191,7 @@ it("loads alerts only for the selected peer and keeps pending evidence unavailab
           title: "Regional station disruption",
           scope: "station",
           affectedStations: [{ stationId: "north", stationName: "North" }],
-          affectedLineIds: ["R"],
+          affectedLineIds: ["29222"],
         }),
       ],
     } satisfies AgencySnapshot),

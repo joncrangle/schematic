@@ -100,6 +100,8 @@ export interface ParsedSeedArgs {
   scope?: string;
   interchangesOnly?: boolean;
   databaseOnly?: boolean;
+  /** Most D1 writes one agency's remote seed may submit, when the default is too low. */
+  maxWrites?: number;
   isHelp?: boolean;
 }
 
@@ -119,6 +121,14 @@ export function parseCliArgs(args: readonly string[]): ParsedSeedArgs {
 
     if (arg === "--interchange-only" || arg === "--interchanges-only") {
       result.interchangesOnly = true;
+      continue;
+    }
+
+    if (arg.startsWith("--d1-budget=")) {
+      const maxWrites = arg.slice("--d1-budget=".length);
+      if (!/^[1-9]\d*$/.test(maxWrites))
+        throw new Error(`Invalid --d1-budget value "${maxWrites}". Expected a number of writes.`);
+      result.maxWrites = Number(maxWrites);
       continue;
     }
 
@@ -181,6 +191,8 @@ export function parseCliArgs(args: readonly string[]): ParsedSeedArgs {
     throw new Error("--zip can only be used with one agency.");
   if (result.databaseOnly && result.interchangesOnly)
     throw new Error("--database-only cannot regenerate interchange artifacts.");
+  if (result.maxWrites !== undefined && result.dbTarget !== "remote")
+    throw new Error("--d1-budget requires --db=remote.");
   return result;
 }
 
@@ -198,6 +210,7 @@ ${"\x1B[1m"}Options:${"\x1B[0m"}
   --agency=<${seedable || "id"}|all>   Target agency or comma-separated list (default: prompt if TTY)
   --scope=<path|regional|national|international>  Limit discovery to an agency scope
   --db=<sqlite|d1|both|remote>   Database target (default: both; database-only: sqlite)
+  --d1-budget=<writes>    Most writes one agency's remote seed may submit (default: 100000)
   --database-only         Initialize SQLite without rewriting source or generated assets
   --zip=<path|url>        Override GTFS zip file/URL (for single agency run)
   --interchange-only      Regenerate static interchanges from existing SQLite databases without prompting
@@ -234,6 +247,7 @@ export async function runSeeder(options: {
   agencies: string[];
   dbTarget: DbTarget;
   databaseOnly?: boolean;
+  maxWrites?: number;
   zipArg?: string;
   /** Injected in tests; defaults to the real downloader. */
   fetchArchives?: typeof fetchAllAgencyArchives;
@@ -247,6 +261,7 @@ export async function runSeeder(options: {
     agencies,
     dbTarget,
     databaseOnly,
+    maxWrites,
     zipArg,
     fetchArchives,
     seedAgency,
@@ -261,7 +276,7 @@ export async function runSeeder(options: {
     ((config, zipBuffers) =>
       databaseOnly
         ? seedAgencySqlite(config, zipBuffers)
-        : seedAgencyTargets(config, zipBuffers, dbTarget));
+        : seedAgencyTargets(config, zipBuffers, dbTarget, maxWrites));
   const seededDbPaths = new Map<string, string>();
   const seededAgencyIds: string[] = [];
   const skippedAgencyIds: string[] = [];
@@ -370,6 +385,7 @@ async function seedAgencyTargets(
   config: AgencySeedConfig,
   zipBuffers: readonly Buffer[],
   dbTarget: DbTarget,
+  maxWrites?: number,
 ): Promise<string | undefined> {
   const provider = allProviders().find((candidate) => candidate.manifest.id === config.id);
   const topology = await projectGtfsTopology(zipBuffers, config);
@@ -432,7 +448,7 @@ async function seedAgencyTargets(
     await seedAgencyD1(config, sqlitePath);
   }
   if (dbTarget === "remote") {
-    await seedAgencyRemoteD1(config, sqlitePath);
+    await seedAgencyRemoteD1(config, sqlitePath, maxWrites);
   }
   return sqlitePath;
 }
@@ -1160,6 +1176,7 @@ export async function runSeedCli() {
     dbTarget,
     zipArg: parsed.zipArg,
     databaseOnly: parsed.databaseOnly,
+    maxWrites: parsed.maxWrites,
   });
 
   // Source-generation runs permit partial success; seeding no agencies always fails.

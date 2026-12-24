@@ -769,6 +769,7 @@ export async function seedAgencyD1(config: AgencySeedConfig, sourceDbPath?: stri
 export async function seedAgencyRemoteD1(
   config: AgencySeedConfig,
   sourceDbPath?: string,
+  maxEstimatedWrites?: number,
 ): Promise<void> {
   const resolvedSource = resolveAgencySqlitePath(config, sourceDbPath);
   if (!existsSync(resolvedSource)) {
@@ -791,6 +792,7 @@ export async function seedAgencyRemoteD1(
     store: createRemoteSeedSyncStore({
       bindingName: config.bindingName,
       schema: TRANSIT_SEED_SCHEMA_STATEMENTS,
+      maxEstimatedWrites,
     }),
     verifyDestination: true,
   });

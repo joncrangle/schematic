@@ -55,6 +55,8 @@ export interface StationInfo {
   readonly x: number;
   readonly y: number;
   readonly lines: string[];
+  /** What riders call each of `lines`. */
+  readonly lineNames: readonly string[];
   readonly accessible?: boolean;
   readonly isInterchange: boolean;
   readonly isTerminal: boolean;
@@ -377,7 +379,35 @@ export interface MapModel {
   ) => readonly Point[];
 }
 
-export function buildMapModel(schematic: MapSchematic): MapModel {
+/**
+ * The public name of each drawn line. A numbered badge is the route number, while other badges
+ * may shorten the line's name to fit, so the full name reads better aloud.
+ */
+function publicLineNames(
+  { lines, badges = [] }: MapSchematic,
+  routeShortNames: Readonly<Record<string, string>> = {},
+): ReadonlyMap<string, string> {
+  // A combined line can carry a badge for each of its route numbers.
+  const badgesByLine = new Map<string, Set<string>>();
+  for (const { line, num } of badges) {
+    const shown = badgesByLine.get(line);
+    if (shown) shown.add(num);
+    else badgesByLine.set(line, new Set([num]));
+  }
+  return new Map(
+    lines.map(({ id, name }) => {
+      const badge = [...(badgesByLine.get(id) ?? [])].join("/");
+      const isWhole = badge === id || /\d/u.test(badge || id);
+      return [id, routeShortNames[id] ?? (isWhole ? badge || id : name)];
+    }),
+  );
+}
+
+export function buildMapModel(
+  schematic: MapSchematic,
+  routeShortNames?: Readonly<Record<string, string>>,
+): MapModel {
+  const lineNames = publicLineNames(schematic, routeShortNames);
   const stationAnchorsById = new Map<SchematicStationId, Point>(
     schematic.stations.map((station) => [station.id, { x: station.x, y: station.y }]),
   );
@@ -449,6 +479,7 @@ export function buildMapModel(schematic: MapSchematic): MapModel {
       x: station.x,
       y: station.y,
       lines: [...station.lines],
+      lineNames: station.lines.map((id) => lineNames.get(id) ?? id),
       accessible,
       isInterchange,
       isTerminal: station.terminal ?? false,
