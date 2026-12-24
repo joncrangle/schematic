@@ -446,24 +446,22 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
         onKeyDown={handleActionKey(toggleExpanded)}
         class="cursor-pointer select-none"
       >
-        {/* Badges never shrink, so the tags and controls take a second line when they don't fit. */}
+        {/* Whatever doesn't fit beside the badges takes the next line, a long route badge included. */}
         <div class="flex flex-wrap items-center gap-x-2 gap-y-1.5 mb-1.5">
-          <div class="flex shrink-0 items-center gap-2">
-            <Show when={props.showAgencyBadge && props.arrival}>
-              <AgencyBadge agencyId={props.arrival?.agencyId ?? ""} />
-            </Show>
-            <span
-              class="shrink-0 inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-xs font-bold shadow-xs"
-              style={routeBadgeClass()}
-            >
-              <span class="text-[10px] leading-none inline-flex items-center" aria-hidden="true">
-                {props.arrival
-                  ? getSurfaceModeMeta(props.arrival.routeType).icon({ size: 12 })
-                  : null}
-              </span>
-              <span>{props.arrival?.routeShortName}</span>
+          <Show when={props.showAgencyBadge && props.arrival}>
+            <AgencyBadge agencyId={props.arrival?.agencyId ?? ""} />
+          </Show>
+          <span
+            class="shrink-0 max-w-full inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-bold shadow-xs"
+            style={routeBadgeClass()}
+          >
+            <span class="text-[10px] leading-none inline-flex items-center" aria-hidden="true">
+              {props.arrival
+                ? getSurfaceModeMeta(props.arrival.routeType).icon({ size: 12 })
+                : null}
             </span>
-          </div>
+            <span class="min-w-0 break-words">{props.arrival?.routeShortName}</span>
+          </span>
           <span class="flex-1 basis-16 truncate text-[13px] font-semibold text-foreground group-hover:text-white transition-colors">
             {headerName()}
           </span>
