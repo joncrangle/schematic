@@ -715,15 +715,21 @@ export const AlertSourceSchema = Schema.Union([
      * Each text and scope is its own incident, because such lists carry untitled notices.
      */
     entityList: Schema.optional(Schema.Literal(true)),
+    /** The routes this feed selects per notice. A notice selecting any pushes, to those alone. */
+    publisherRouteIds: Schema.optional(NonEmptyStringArraySchema),
     ...advisoryBoardField,
     ...authoritativeField,
   }).check(
     Schema.makeFilter((source) =>
-      source.entityList && (source.format !== "json" || !source.jsonKeys)
-        ? { path: ["entityList"], issue: "requires json format with pascal-case keys" }
-        : source.authoritative && source.emptyIsStale
-          ? { path: ["authoritative"], issue: "excludes emptyIsStale" }
-          : authoritativeIssue(source),
+      source.publisherRouteIds && source.coverage !== "partial"
+        ? { path: ["publisherRouteIds"], issue: "requires partial coverage" }
+        : source.publisherRouteIds && source.advisoryBoard
+          ? { path: ["publisherRouteIds"], issue: "excludes advisoryBoard" }
+          : source.entityList && (source.format !== "json" || !source.jsonKeys)
+            ? { path: ["entityList"], issue: "requires json format with pascal-case keys" }
+            : source.authoritative && source.emptyIsStale
+              ? { path: ["authoritative"], issue: "excludes emptyIsStale" }
+              : authoritativeIssue(source),
     ),
   ),
   Schema.Struct({

@@ -74,6 +74,12 @@ failed site never holds the others' pushes, and `retireWhileFailed`, so a long
 failure never suppresses a repeated notice. A notice from the failed site itself
 can then push again when it returns. Amtrak reads its partners' sites this way.
 
+On a `gtfs-rt` source, list every route the feed covers. Each notice keeps the
+listed routes it selects and pushes to those alone. One that selects no route
+keeps its whole reach, so a network-wide suspension pushes to every line. One
+that selects only unlisted routes shows without pushing, so add a new route here.
+Metrorail reads its feed this way, because the feed leaves out lift outages.
+
 A parser can also mark one response partial, when it could not read all the
 source publishes. Unlike declared partial coverage, what it did read still
 pushes, as do the other sources, with the usual dedupe. The response sends no

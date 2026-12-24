@@ -162,6 +162,7 @@
         "secretName": "FEED_WMATA_API_KEY"
       },
       "coverage": "partial",
+      "publisherRouteIds": ["RED", "ORANGE", "SILVER", "BLUE", "YELLOW", "GREEN"],
       "defaultEffect": "UNKNOWN_EFFECT",
       "language": "en",
       "pollIntervalSeconds": 60
@@ -175,13 +176,27 @@
     "inferSpans": false,
     "rules": [
       {
+        "priority": 220,
+        "match": {
+          "textPatterns": [
+            "^(?=[\\s\\S]*\\b(?:elevators?|escalators?)\\b)(?![\\s\\S]*?(?:(?:^|[.;!?\\n])(?:(?!\\b(?:elevators?|escalators?)\\b)[^.;!?\\n])*?(?:\\b(?:no|suspended|suspension of) (?:(?:red|orange|silver|blue|yellow|green)(?: line)? |metrorail |rail |train )*(?:service|trains)\\b(?! (?:to|on|from|at|via) (?:the )?(?:[\\w-]+ ){0,3}(?:elevators?|escalators?|platforms?|mezzanine|street)\\b)|\\b(?:suspended|suspensions?|cancell?ed|halted|shut ?down|closed|not (?:be )?(?:running|operating)|(?:will not|won['’]t) (?:run|operate)|replac\\w+|delays?|delayed|single[- ]track\\w*|bypassing|not stopping)\\b)))(?![\\s\\S]*?(?:\\b(?:no|suspended|suspension of) (?:(?:red|orange|silver|blue|yellow|green)(?: line)? |metrorail |rail |train )*(?:service|trains)\\b(?! (?:to|on|from|at|via) (?:the )?(?:[\\w-]+ ){0,3}(?:elevators?|escalators?|platforms?|mezzanine|street)\\b)))(?![\\s\\S]*?(?:(?<!(?<!\\b(?:due to|because of|after|following) (?:[\\w'’-]+ ){0,5})\\b(?:elevators?|escalators?)(?: and (?:elevators?|escalators?))?(?: (?:access|to|from|for|at|serving|connecting|between|on|in|near|leading)\\b(?:(?!\\b(?:is|are|was|were|has|have|will)\\b)[^.,;]){0,80})? )\\b(?:service|trains?|lines?|metrorail)\\b[^.]{0,40}\\b(?:suspended|cancell?ed|halted|shut ?down)\\b))(?![\\s\\S]*?(?:(?<!(?<!\\b(?:due to|because of|after|following) (?:[\\w'’-]+ ){0,5})\\b(?:elevators?|escalators?)(?: and (?:elevators?|escalators?))?(?: (?:access|to|from|for|at|serving|connecting|between|on|in|near|leading)\\b(?:(?!\\b(?:is|are|was|were|has|have|will)\\b)[^.,;]){0,80})? )\\b(?:service|trains?|lines?|metrorail)\\b[^.]{0,40}\\b(?:will not|won['’]t|is not|are not) (?:be )?(?:run|running|operate|operating)\\b(?! (?:past|beyond)\\b)))(?![\\s\\S]*?(?:(?<!(?<!\\b(?:due to|because of|after|following) (?:[\\w'’-]+ ){0,5})\\b(?:elevators?|escalators?)(?: and (?:elevators?|escalators?))?(?: (?:access|to|from|for|at|serving|connecting|between|on|in|near|leading)\\b(?:(?!\\b(?:is|are|was|were|has|have|will)\\b)[^.,;]){0,80})? )\\b(?:metrorail|metro system|rail system|(?:red|orange|silver|blue|yellow|green) line)\\b(?: service| system)? (?:is|are|will be) (?:currently |temporarily )?closed\\b))(?![\\s\\S]*?(?:\\b(?:shuttle )?bus(?:es)? (?:(?:are|is|will be) replacing|(?:will )?replaces?)\\b[^.]{0,30}\\b(?:trains?|service)\\b))"
+          ]
+        },
+        "result": {
+          "kind": "accessibility",
+          "severity": "normal"
+        }
+      },
+      {
         "priority": 210,
         "match": {
           "excludeEffects": ["ACCESSIBILITY_ISSUE"],
           "textPatterns": [
-            "\\b(?:no|suspended|suspension of) (?:(?:red|orange|silver|blue|yellow|green)(?: line)? |metrorail |rail |train )*(?:service|trains)\\b",
-            "\\b(?:service|trains?|lines?)\\b[^.]{0,40}\\b(?:is|are|has been|have been|will be) (?:currently |temporarily )?(?:suspended|cancell?ed)\\b",
-            "\\b(?:service|trains?|lines?|metrorail)\\b[^.]{0,40}\\b(?:will not|won['’]t|is not|are not) (?:be )?(?:run|running|operate|operating)\\b(?! (?:past|beyond|between)\\b)"
+            "\\b(?:no|suspended|suspension of) (?:(?:red|orange|silver|blue|yellow|green)(?: line)? |metrorail |rail |train )*(?:service|trains)\\b(?! (?:to|on|from|at|via) (?:the )?(?:[\\w-]+ ){0,3}(?:elevators?|escalators?|platforms?|mezzanine|street)\\b)",
+            "(?<!(?<!\\b(?:due to|because of|after|following) (?:[\\w'’-]+ ){0,5})\\b(?:elevators?|escalators?)(?: and (?:elevators?|escalators?))?(?: (?:access|to|from|for|at|serving|connecting|between|on|in|near|leading)\\b(?:(?!\\b(?:is|are|was|were|has|have|will)\\b)[^.,;]){0,80})? )\\b(?:service|trains?|lines?|metrorail)\\b[^.]{0,40}\\b(?:suspended|cancell?ed|halted|shut ?down)\\b",
+            "(?<!(?<!\\b(?:due to|because of|after|following) (?:[\\w'’-]+ ){0,5})\\b(?:elevators?|escalators?)(?: and (?:elevators?|escalators?))?(?: (?:access|to|from|for|at|serving|connecting|between|on|in|near|leading)\\b(?:(?!\\b(?:is|are|was|were|has|have|will)\\b)[^.,;]){0,80})? )\\b(?:service|trains?|lines?|metrorail)\\b[^.]{0,40}\\b(?:will not|won['’]t|is not|are not) (?:be )?(?:run|running|operate|operating)\\b(?! (?:past|beyond)\\b)",
+            "(?<!(?<!\\b(?:due to|because of|after|following) (?:[\\w'’-]+ ){0,5})\\b(?:elevators?|escalators?)(?: and (?:elevators?|escalators?))?(?: (?:access|to|from|for|at|serving|connecting|between|on|in|near|leading)\\b(?:(?!\\b(?:is|are|was|were|has|have|will)\\b)[^.,;]){0,80})? )\\b(?:metrorail|metro system|rail system|(?:red|orange|silver|blue|yellow|green) line)\\b(?: service| system)? (?:is|are|will be) (?:currently |temporarily )?closed\\b",
+            "\\b(?:shuttle )?bus(?:es)? (?:(?:are|is|will be) replacing|(?:will )?replaces?)\\b[^.]{0,30}\\b(?:trains?|service)\\b"
           ]
         },
         "result": {
@@ -209,7 +224,8 @@
         "match": {
           "excludeEffects": ["ACCESSIBILITY_ISSUE"],
           "textPatterns": [
-            "\\b(?:delays?|delayed|single[- ]track(?:s|ing)?|shuttle bus(?:es)?|some \\w+ line trains|trains (?:every|operate every|will operate))\\b"
+            "\\b(?:delays?|delayed|single[- ]track(?:s|ing)?|shuttle bus(?:es)?|some \\w+ line trains|trains (?:every|operate every|will operate))\\b",
+            "\\b(?:will not|won['’]t|is not|are not) (?:be )?(?:run|running|operate|operating) (?:past|beyond)\\b"
           ]
         },
         "result": {
