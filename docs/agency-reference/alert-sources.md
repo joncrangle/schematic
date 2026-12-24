@@ -2333,6 +2333,22 @@ A row that can't be read leaves the read partial. A bulletin is identified by it
 edit keeps the same incident; a name listed twice also takes its routes. The daemon has the same
 parser.
 
+## Scored service alerts
+
+The `scored-service-alerts` JSON parser reads the Chicago Transit Authority's keyless alerts API.
+Set `timestampMode: "agency-local-wall-clock"`, since its times carry no offset. An alert keeps its
+impact wording as the `category` source field, and its score becomes one of the publisher's bands
+in `severity`: `informational` (1 to 19), `planned`, `minor`, `significant` or `major` (80 to 99).
+Declare rules on those two fields.
+
+- Routes and stations become targets. A systemwide entry, or one that can't be read, is
+  network-wide. An alert about an elevator or escalator keeps only its station.
+- A bound with no clock covers its whole day, and an alert marked open-ended has no end.
+- Error code 25 is a quiet board. Any other code fails, as does a board with no readable alert. A row,
+  score or date that can't be read leaves the read partial.
+
+The daemon has the same parser.
+
 ## BusTime text bulletins
 
 The `bustime-text-bulletins` web parser is for a Clever Devices tracker that publishes bulletins
