@@ -91,6 +91,11 @@
         "date": "2026-12-25",
         "text": "Routes 600, 610, and 611 will NOT be in operation on the following days: 2026 Friday, December 25 (Christmas Day)",
         "url": "https://www.fortsask.ca/en/living-here/transit.aspx"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Routes 600, 610, and 611 will NOT be in operation on the following days: … 2027 Friday, January 1 (New Year’s Day)",
+        "url": "https://www.fortsask.ca/en/living-here/transit.aspx"
       }
     ],
     "lineIds": ["F600", "F610", "F611"],

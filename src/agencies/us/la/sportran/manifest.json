@@ -118,6 +118,11 @@
         "date": "2026-12-25",
         "text": "Holidays - No Service … Christmas Day",
         "url": "https://sportran.org/27/Schedules-Maps"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Holidays - No Service New Years Day",
+        "url": "https://sportran.org/27/Schedules-Maps"
       }
     ],
     "lineIds": ["1", "3", "5", "11", "14", "15", "41"],

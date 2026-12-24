@@ -129,6 +129,11 @@
         "date": "2026-12-25",
         "text": "December 25 - No transit service",
         "url": "https://www.strathcona.ca/council-county/news/holiday-hours/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "January 1 - No transit service",
+        "url": "https://www.strathcona.ca/council-county/news/holiday-hours/"
       }
     ],
     "lineIds": ["401", "404", "411", "414", "415", "420"],
