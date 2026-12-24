@@ -285,3 +285,27 @@ describe("Last known chip", () => {
     expect(screen.queryByText("Last known")).toBeNull();
   });
 });
+
+describe("collapsed direction rows", () => {
+  it("puts the sooner of two rows with one label first and leaves other rows in place", () => {
+    const now = Date.now();
+    const row = (directionId: number, headsign: string, minutes: number) => ({
+      ...mockArrival.directions![0]!,
+      directionId,
+      label: "",
+      destination: "",
+      headsign,
+      arrivals: [now + minutes * 60_000 + 5_000],
+    });
+    renderCard({
+      arrival: {
+        ...mockArrival,
+        directions: [row(0, "Union", 50), row(1, "Harbour", 90), row(2, "Union", 20)],
+      },
+      isExpanded: false,
+    });
+
+    const rows = screen.getAllByTestId("direction-arrivals-row").map((el) => el.textContent);
+    expect(rows.map((text) => text?.match(/\d+ min/)?.[0])).toEqual(["20 min", "90 min", "50 min"]);
+  });
+});
