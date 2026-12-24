@@ -3665,6 +3665,14 @@
       },
       "tripBuckets": 1
     },
+    "ride-on": {
+      "sourceHash": "eed3847f81ca1443cfdbb6d6c0ee7be6b4909f86687b247a3b33602bb94a5a81",
+      "generation": "702cde648b852c460ff9ecb40b1986d207950f15203f250132e501535699fa08",
+      "scope": {
+        "hash": "6f9b970697d61c7f89295301c2c2b1284f11d29006d6f1606276e954a7cfdc04",
+        "bytes": 79291
+      }
+    },
     "rider-transit": {
       "sourceHash": "4e16d1c86dd543ac48425210787fdfc284a5af66ad30a06791847827b5ef2299",
       "generation": "0b4ae06dcfbed7c6b00d76975f2e0a53f8d8782c03eda77e9dac3e696f9b22be",

@@ -473,6 +473,40 @@
     ]
   },
   {
+    "id": "fairfax-connector-ride-on-medicalcenter-21c3379e388a",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "ROCKVILLE PK @ SOUTH WOOD RD",
+        "feedStopIds": [
+          "3900"
+        ]
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "Medical Center Station",
+        "stationId": "medical-center"
+      }
+    ]
+  },
+  {
+    "id": "fairfax-connector-ride-on-medicalcenter-ecc8800f14f2",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "ROCKVILLE PK @ SOUTH DR",
+        "feedStopIds": [
+          "3898"
+        ]
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "Medical Center Station",
+        "stationId": "medical-center"
+      }
+    ]
+  },
+  {
     "id": "fairfax-connector-flixbus-us-vre-franconiaspringfieldmetro",
     "endpoints": [
       {

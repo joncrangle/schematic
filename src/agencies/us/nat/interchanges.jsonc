@@ -4821,7 +4821,7 @@
     ]
   },
   {
-    "id": "amtrak-marc-rockvilleamtrak",
+    "id": "amtrak-marc-ride-on-rockvilleamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -4838,8 +4838,44 @@
           "11954",
           "11962"
         ]
+      },
+      {
+        "agencyId": "ride-on",
+        "stationName": "Rockville Station",
+        "stationId": "rockville",
+        "feedStopIds": [
+          "14775",
+          "30040",
+          "30285",
+          "4088",
+          "4090",
+          "4148",
+          "4150",
+          "5650",
+          "5652",
+          "5654",
+          "5656",
+          "5660",
+          "5662",
+          "6170",
+          "6172",
+          "6198",
+          "8214",
+          "8216"
+        ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "ride-on": {
+        "dx": -60,
+        "dy": 44,
+        "layout": "vertical"
+      },
+      "marc": {
+        "dx": -65.05,
+        "dy": 28
+      }
+    }
   },
   {
     "id": "amtrak-marta-bus-atlanta",
