@@ -8,14 +8,18 @@ const topoSchema = Schema.Struct({
     Schema.Struct({
       ligne: Schema.Array(Schema.Struct({ idLigne: Schema.Number, mnemo: Schema.String })),
       pointArret: Schema.Array(
-        Schema.Struct({ idPointArret: Schema.Number, stopCode: Schema.String }),
+        Schema.Struct({
+          idPointArret: Schema.Number,
+          stopCode: Schema.String,
+          mnemoPointArret: Schema.optional(Schema.NullOr(Schema.String)),
+        }),
       ),
     }),
   ),
 });
 
 export interface SwivIndex {
-  readonly stopMap: Record<string, string>;
+  readonly stopMap: Record<string, string | [string, ...string[]]>;
   readonly lineMap: Record<string, string>;
 }
 
@@ -26,6 +30,8 @@ export interface SwivStaticIds {
   /** Empty when the feed publishes no `stop_code`. */
   readonly stopsByCode: ReadonlyMap<string, readonly string[]>;
   readonly stopIds: ReadonlySet<string>;
+  /** Stops the timetable calls at, read only where a `stop_code` names several stops. */
+  readonly calledStopIds?: ReadonlySet<string>;
   /** route_id to route_short_name. */
   readonly routes: ReadonlyMap<string, string>;
 }
@@ -47,6 +53,25 @@ function staticRouteId(
 }
 
 /**
+ * The one stop a shared `stop_code` means: the only one the timetable calls at, else the one
+ * SWIV names by its `mnemo`. A code no trip calls at joins nothing.
+ */
+function pickStop(
+  { stopCode, mnemoPointArret }: { stopCode: string; mnemoPointArret?: string | null },
+  candidates: readonly string[],
+  calledStopIds: ReadonlySet<string> = new Set(),
+): string | undefined {
+  const called = candidates.filter((stopId) => calledStopIds.has(stopId));
+  if (called.length < 2) return called[0];
+  const named = called.filter(
+    (stopId) => stopId === mnemoPointArret || stopId === `0:${mnemoPointArret}`,
+  );
+  if (named.length !== 1)
+    throw new Error(`SWIV stop code is ambiguous in static feed: ${stopCode}`);
+  return named[0];
+}
+
+/**
  * Joins SWIV's internal stop and line ids to static GTFS at seed time:
  * `stopCode` to `stop_code`, and line `mnemo` to `route_id` or `route_short_name`.
  * A feed with no `stop_code` at all joins `stopCode` to `stop_id`, and leaves out
@@ -54,7 +79,7 @@ function staticRouteId(
  */
 export function buildSwivIndexFromTopology(
   body: unknown,
-  { stopsByCode, stopIds, routes }: SwivStaticIds,
+  { stopsByCode, stopIds, calledStopIds, routes }: SwivStaticIds,
   {
     lineAliases = {},
     unmappedLines = [],
@@ -75,7 +100,7 @@ export function buildSwivIndexFromTopology(
       throw new Error(`SWIV line is missing from static feed: ${line.idLigne} ${line.mnemo}`);
     lineMap[String(line.idLigne)] = routeId;
   }
-  const stopMap: Record<string, string> = {};
+  const stopMap: SwivIndex["stopMap"] = {};
   const joinsStopId = stopsByCode.size === 0;
   for (const stop of stops) {
     const candidates = joinsStopId
@@ -86,15 +111,17 @@ export function buildSwivIndexFromTopology(
     if (!candidates?.length && joinsStopId) continue;
     if (!candidates?.length)
       throw new Error(`SWIV stop is missing from static feed: ${stop.stopCode}`);
-    if (candidates.length > 1)
-      throw new Error(`SWIV stop code is ambiguous in static feed: ${stop.stopCode}`);
-    if (stopMap[candidates[0]] !== undefined)
-      throw new Error(`Static stop has two SWIV stops: ${candidates[0]}`);
-    stopMap[candidates[0]] = String(stop.idPointArret);
+    const stopId =
+      candidates.length > 1 ? pickStop(stop, candidates, calledStopIds) : candidates[0];
+    if (stopId === undefined) continue;
+    const id = String(stop.idPointArret);
+    const joined = stopMap[stopId];
+    // One timetable stop can be two SWIV stops, each with its own board.
+    stopMap[stopId] = joined === undefined ? id : [...([joined].flat() as [string]), id];
   }
   if (joinsStopId && Object.keys(stopMap).length < stops.length * MIN_STOP_ID_JOIN)
     throw new Error("SWIV stop codes do not match static stop ids");
-  const sorted = (record: Record<string, string>) =>
+  const sorted = <T>(record: Record<string, T>) =>
     Object.fromEntries(Object.entries(record).sort(([a], [b]) => a.localeCompare(b)));
   return { stopMap: sorted(stopMap), lineMap: sorted(lineMap) };
 }
@@ -131,6 +158,14 @@ export async function buildSwivIndex(
       routes.set(get("route_id"), get("route_short_name") ?? "");
     });
   }
+  const shared = new Set([...stopsByCode.values()].flatMap((ids) => (ids.length > 1 ? ids : [])));
+  const calledStopIds = new Set<string>();
+  if (shared.size)
+    for (const bytes of archives)
+      await processArchiveCsv(readGtfsArchive(bytes), "stop_times.txt", ["stop_id"], (get) => {
+        const stopId = get("stop_id");
+        if (shared.has(stopId)) calledStopIds.add(stopId);
+      });
   const body = await readTopology(`${feed.url.replace(/\/+$/u, "")}/topo`, fetch);
-  return buildSwivIndexFromTopology(body, { stopsByCode, stopIds, routes }, feed);
+  return buildSwivIndexFromTopology(body, { stopsByCode, stopIds, calledStopIds, routes }, feed);
 }
