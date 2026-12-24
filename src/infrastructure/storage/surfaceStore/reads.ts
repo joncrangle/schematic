@@ -85,6 +85,35 @@ const PATTERN_ENDS = [
 const ROUTE_SHORT_NAME = `(SELECT q.short_name FROM routes q
     WHERE q.agency_id = ends.agency_id AND q.id = ends.route_id) AS route_short_name`;
 
+/** Above this many trips, unpacking each stored ID list once is quicker than searching it per trip. */
+const MAX_SEARCHED_TRIPS = 100;
+
+const WANTED_TRIPS = `wanted AS MATERIALIZED (SELECT json_extract(value, '$[0]') AS route_id,
+    json_extract(value, '$[1]') AS trip_id, json_extract(value, '$[2]') AS stored
+  FROM json_each(?))`;
+
+/**
+ * Finds trips in tables that store each group's trip IDs as one JSON list. D1 counts every ID it
+ * unpacks as a row read, and a GO route can hold 28,000, so a few trips are searched for as the
+ * text the seed wrote. Pass `wanted` to `WANTED_TRIPS`; each `tripRows` then binds the agency.
+ */
+function wantedTrips(tripIdsByRoute: ReadonlyMap<string, readonly string[]>) {
+  const trips = [...tripIdsByRoute].flatMap(([routeId, tripIds]) =>
+    [...new Set(tripIds)].map((tripId) => [routeId, tripId, JSON.stringify(tripId)]),
+  );
+  return {
+    wanted: JSON.stringify(trips),
+    tripRows: (table: string, columns: string) =>
+      trips.length <= MAX_SEARCHED_TRIPS
+        ? `SELECT r.route_id, w.trip_id, ${columns} FROM wanted w CROSS JOIN ${table} r
+          WHERE r.agency_id = ? AND r.route_id = w.route_id AND instr(r.trip_ids, w.stored)`
+        : `SELECT r.route_id, j.value AS trip_id, ${columns}
+          FROM ${table} r, json_each(r.trip_ids) j
+          WHERE r.agency_id = ? AND r.route_id IN (SELECT route_id FROM wanted)
+            AND (r.route_id, j.value) IN (SELECT route_id, trip_id FROM wanted)`,
+  };
+}
+
 interface TripTerminalRow {
   readonly trip_id: string;
   readonly direction_id: number | string;
@@ -241,36 +270,31 @@ export function makeD1Reads(db: D1DatabaseBinding, opts?: D1ReadsOptions) {
    * Trips absent from the map are simply not in the table (added trips, or a
    * feed whose ids do not match static) and the caller falls back.
    *
-   * The table stores one row per group with that group's trip ids as a JSON
-   * array, so the join expands the arrays rather than matching one row per
-   * trip. `json_each` does the expansion and the membership test inside SQLite,
-   * which keeps the response proportional to the trips actually asked about
-   * instead of shipping every trip id on the route (GO's UP route alone is
-   * ~28k) to filter on the client.
-   *
-   * The requested ids are bound as a single JSON array parameter rather than as
-   * one placeholder each. That keeps the statement at three bound parameters
-   * for any number of trips, so it cannot approach D1's 100 bound-parameter
-   * ceiling no matter how many predictions a stop carries. The route filter is
-   * the primary key's leading prefix, so this stays a single indexed range scan
-   * over one route's groups.
+   * One JSON parameter carries every requested ID, so the statement stays under D1's 100 bound
+   * parameters however many predictions a stop carries. The route filter is the primary key's
+   * leading prefix, so this reads only the asked routes' groups.
    */
+  const readDirections = async (tripIdsByRoute: ReadonlyMap<string, readonly string[]>) => {
+    const directions = new Map<string, Map<string, number>>();
+    if (tripIdsByRoute.size === 0) return directions;
+    const { wanted, tripRows } = wantedTrips(tripIdsByRoute);
+    const result = await db
+      .prepare(`WITH ${WANTED_TRIPS} ${tripRows("route_direction_trips", "r.direction_id")}`)
+      .bind(wanted, agencyId)
+      .all<{ route_id: string; trip_id: string; direction_id: number | string }>();
+    for (const row of result.results ?? []) {
+      const route = directions.get(row.route_id) ?? new Map<string, number>();
+      directions.set(row.route_id, route.set(row.trip_id, Number(row.direction_id)));
+    }
+    return directions;
+  };
+
   const readDirectionsForTrips = (routeId: string, tripIds: readonly string[]) =>
     Effect.tryPromise(async () => {
       if (tripIds.length === 0) return new Map<string, number>();
       await ensureSurfaceSchema(db);
-      const directions = new Map<string, number>();
-      const res = await db
-        .prepare(
-          `SELECT j.value AS trip_id, r.direction_id AS direction_id
-             FROM route_direction_trips r, json_each(r.trip_ids) j
-            WHERE r.agency_id = ? AND r.route_id = ?
-              AND j.value IN (SELECT value FROM json_each(?))`,
-        )
-        .bind(agencyId, routeId, JSON.stringify(tripIds))
-        .all<{ trip_id: string; direction_id: number | string }>();
-      for (const row of res.results ?? []) directions.set(row.trip_id, Number(row.direction_id));
-      return directions;
+      const directions = await readDirections(new Map([[routeId, tripIds]]));
+      return directions.get(routeId) ?? new Map<string, number>();
     });
 
   const readRoutesForTrips = (tripIds: readonly string[]) =>
@@ -392,27 +416,33 @@ export function makeD1Reads(db: D1DatabaseBinding, opts?: D1ReadsOptions) {
       return found;
     });
 
+  /** The end of each trip, by route. */
+  const readTerminals = async (tripIdsByRoute: ReadonlyMap<string, readonly string[]>) => {
+    const { wanted, tripRows } = wantedTrips(tripIdsByRoute);
+    const terminals = new Map<string, Map<string, TripTerminal>>();
+    const result = await db
+      .prepare(`WITH ${WANTED_TRIPS},
+      ends AS (${tripRows("route_trip_terminals", "r.agency_id, r.direction_id, r.terminal_stop_id, r.terminal_stop_sequence")}),
+      signs AS (${tripRows("route_trip_headsigns", "r.headsign")})
+      SELECT ends.route_id, ends.trip_id, ends.direction_id, ends.terminal_stop_id,
+        ends.terminal_stop_sequence, signs.headsign, ${ROUTE_SHORT_NAME}, ${PATTERN_ENDS}
+      FROM ends LEFT JOIN signs
+        ON signs.route_id = ends.route_id AND signs.trip_id = ends.trip_id`)
+      .bind(wanted, agencyId, agencyId)
+      .all<TripTerminalRow & { route_id: string }>();
+    for (const row of result.results ?? []) {
+      const route = terminals.get(row.route_id) ?? new Map<string, TripTerminal>();
+      terminals.set(row.route_id, route.set(row.trip_id, mapRowToTripTerminal(row)));
+    }
+    return terminals;
+  };
+
   const readTripTerminals = (routeId: string, tripIds: readonly string[]) =>
     Effect.tryPromise(async () => {
-      const terminals = new Map<string, TripTerminal>();
-      if (tripIds.length === 0) return terminals;
+      if (tripIds.length === 0) return new Map<string, TripTerminal>();
       await ensureSurfaceSchema(db);
-      const res = await db
-        .prepare(`WITH wanted AS (SELECT value AS trip_id FROM json_each(?)),
-        ends AS (SELECT r.agency_id, r.route_id, j.value AS trip_id, r.direction_id,
-            r.terminal_stop_id, r.terminal_stop_sequence
-          FROM route_trip_terminals r, json_each(r.trip_ids) j
-          WHERE r.agency_id = ? AND r.route_id = ? AND j.value IN (SELECT trip_id FROM wanted)),
-        signs AS (SELECT k.value AS trip_id, h.headsign
-          FROM route_trip_headsigns h, json_each(h.trip_ids) k
-          WHERE h.agency_id = ? AND h.route_id = ? AND k.value IN (SELECT trip_id FROM wanted))
-        SELECT ends.trip_id, ends.direction_id, ends.terminal_stop_id,
-          ends.terminal_stop_sequence, signs.headsign, ${ROUTE_SHORT_NAME}, ${PATTERN_ENDS}
-        FROM ends LEFT JOIN signs ON signs.trip_id = ends.trip_id`)
-        .bind(JSON.stringify(tripIds), agencyId, routeId, agencyId, routeId)
-        .all<TripTerminalRow>();
-      for (const row of res.results ?? []) terminals.set(row.trip_id, mapRowToTripTerminal(row));
-      return terminals;
+      const terminals = await readTerminals(new Map([[routeId, tripIds]]));
+      return terminals.get(routeId) ?? new Map<string, TripTerminal>();
     });
 
   const readRouteTerminals = (routeIds: readonly string[]) =>
@@ -473,58 +503,29 @@ export function makeD1Reads(db: D1DatabaseBinding, opts?: D1ReadsOptions) {
         string,
         { terminals: Map<string, TripTerminal>; directions: Map<string, number> }
       >();
-      const wantedByRoute = new Map<string, ReadonlySet<string>>();
-      const allTripIds = new Set<string>();
-      for (const [routeId, tripIds] of tripIdsByRoute) {
-        if (tripIds.length === 0) continue;
-        wantedByRoute.set(routeId, new Set(tripIds));
+      const wanted = new Map([...tripIdsByRoute].filter(([, tripIds]) => tripIds.length > 0));
+      for (const routeId of wanted.keys())
         facts.set(routeId, { terminals: new Map(), directions: new Map() });
-        for (const tripId of tripIds) allTripIds.add(tripId);
-      }
       if (facts.size === 0) return facts;
       await ensureSurfaceSchema(db);
-      const routesJson = JSON.stringify([...facts.keys()]);
-      const tripsJson = JSON.stringify([...allTripIds]);
-      const [directions, terminals] = await Promise.all([
-        db
-          .prepare(
-            `SELECT r.route_id, j.value AS trip_id, r.direction_id
-               FROM route_direction_trips r, json_each(r.trip_ids) j
-              WHERE r.agency_id = ? AND r.route_id IN (SELECT value FROM json_each(?))
-                AND j.value IN (SELECT value FROM json_each(?))
-              ORDER BY r.route_id, r.direction_id`,
-          )
-          .bind(agencyId, routesJson, tripsJson)
-          .all<{ route_id: string; trip_id: string; direction_id: number | string }>(),
-        db
-          .prepare(`WITH wanted AS (SELECT value AS trip_id FROM json_each(?)),
-          wanted_routes AS (SELECT value AS route_id FROM json_each(?)),
-          ends AS (SELECT r.agency_id, r.route_id, j.value AS trip_id, r.direction_id,
-              r.terminal_stop_id, r.terminal_stop_sequence
-            FROM route_trip_terminals r, json_each(r.trip_ids) j
-            WHERE r.agency_id = ? AND r.route_id IN (SELECT route_id FROM wanted_routes)
-              AND j.value IN (SELECT trip_id FROM wanted)),
-          signs AS (SELECT h.route_id, k.value AS trip_id, h.headsign
-            FROM route_trip_headsigns h, json_each(h.trip_ids) k
-            WHERE h.agency_id = ? AND h.route_id IN (SELECT route_id FROM wanted_routes)
-              AND k.value IN (SELECT trip_id FROM wanted))
-          SELECT ends.route_id, ends.trip_id, ends.direction_id, ends.terminal_stop_id,
-            ends.terminal_stop_sequence, signs.headsign, ${ROUTE_SHORT_NAME}, ${PATTERN_ENDS}
-          FROM ends LEFT JOIN signs
-            ON signs.route_id = ends.route_id AND signs.trip_id = ends.trip_id`)
-          .bind(tripsJson, routesJson, agencyId, agencyId)
-          .all<TripTerminalRow & { route_id: string }>(),
-      ]);
-      for (const row of directions.results ?? []) {
-        if (wantedByRoute.get(row.route_id)?.has(row.trip_id)) {
-          facts.get(row.route_id)?.directions.set(row.trip_id, Number(row.direction_id));
-        }
+      for (const [routeId, terminals] of await readTerminals(wanted)) {
+        const directions = facts.get(routeId)?.directions;
+        if (directions) facts.set(routeId, { terminals, directions });
       }
-      for (const row of terminals.results ?? []) {
-        if (wantedByRoute.get(row.route_id)?.has(row.trip_id)) {
-          facts.get(row.route_id)?.terminals.set(row.trip_id, mapRowToTripTerminal(row));
-        }
+      // A trip's end states its direction, so only trips without one need the second read.
+      const endless = new Map<string, readonly string[]>();
+      for (const [routeId, tripIds] of wanted) {
+        const { terminals, directions } = facts.get(routeId)!;
+        const missing = tripIds.filter((tripId) => {
+          const directionId = terminals.get(tripId)?.directionId;
+          if (directionId !== undefined) directions.set(tripId, directionId);
+          return directionId === undefined;
+        });
+        if (missing.length > 0) endless.set(routeId, missing);
       }
+      for (const [routeId, found] of await readDirections(endless))
+        for (const [tripId, directionId] of found)
+          facts.get(routeId)?.directions.set(tripId, directionId);
       return facts;
     });
 
