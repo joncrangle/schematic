@@ -217,6 +217,8 @@ export interface DecodedFeedRequest<T, E> {
   readonly onNotModified?: ((cached: T, reusedAt: number) => T) | undefined;
   /** Offers the last good value, at most a day old, when nothing loads; undefined fails as usual. */
   readonly onReadFailure?: ((cached: T) => T | undefined) | undefined;
+  /** Also offers it when what loads can't be read, for a list whose silence proves nothing. */
+  readonly keepWhenUnreadable?: boolean | undefined;
   /** Whether the value came from a cut-off body, which is returned but never cached. */
   readonly isCutShort?: ((decoded: T) => boolean) | undefined;
 }
@@ -689,7 +691,7 @@ export function fetchDecodedFeeds<T, E>(
                           entry.observedAt,
                           activeStore.now(),
                           reservation,
-                          failedToLoad(cause) ? entry.superseded : true,
+                          feed.keepWhenUnreadable || failedToLoad(cause) ? entry.superseded : true,
                         ),
                       )
                     : Effect.void,
@@ -697,7 +699,7 @@ export function fetchDecodedFeeds<T, E>(
                 Effect.ensuring(Effect.sync(() => reservation?.release())),
                 Effect.catch((cause) => {
                   const kept =
-                    entry && !entry.superseded && failedToLoad(cause)
+                    entry && !entry.superseded && (feed.keepWhenUnreadable || failedToLoad(cause))
                       ? feed.onReadFailure?.(entry.decoded as T)
                       : undefined;
                   return kept === undefined ? Effect.fail(cause) : Effect.succeed(kept);

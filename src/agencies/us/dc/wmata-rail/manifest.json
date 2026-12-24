@@ -166,6 +166,43 @@
       "defaultEffect": "UNKNOWN_EFFECT",
       "language": "en",
       "pollIntervalSeconds": 60
+    },
+    {
+      "type": "json",
+      "parser": "equipment-outages",
+      "url": "https://api.wmata.com/Incidents.svc/json/ElevatorIncidents",
+      "auth": {
+        "type": "header",
+        "headerName": "api_key",
+        "secretName": "FEED_WMATA_API_KEY"
+      },
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en",
+      "timestampMode": "agency-local-wall-clock",
+      "pollIntervalSeconds": 900,
+      "equipmentList": {
+        "items": "ElevatorIncidents",
+        "id": "UnitName",
+        "type": "UnitType",
+        "station": "StationCode",
+        "stationName": "StationName",
+        "stationIdPrefix": "STN_",
+        "stationIds": {
+          "A01": "STN_A01_C01",
+          "C01": "STN_A01_C01",
+          "B01": "STN_B01_F01",
+          "F01": "STN_B01_F01",
+          "D03": "STN_D03_F03",
+          "F03": "STN_D03_F03",
+          "B06": "STN_B06_E06",
+          "E06": "STN_B06_E06"
+        },
+        "location": "LocationDescription",
+        "reason": "SymptomDescription",
+        "since": "DateOutOfServ",
+        "returns": "EstimatedReturnToService"
+      }
     }
   ],
   "alertInterpretation": {

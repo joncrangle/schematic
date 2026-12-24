@@ -137,6 +137,7 @@ pub fn spawn_pollers(
             | registry::ConfiguredParser::WordpressServiceChanges { .. }
             | registry::ConfiguredParser::InfoPointPublicMessages { .. }
             | registry::ConfiguredParser::ConnexionzServiceAlerts { .. }
+            | registry::ConfiguredParser::EquipmentOutages(_)
             | registry::ConfiguredParser::VendorJson { .. }
             | registry::ConfiguredParser::AnyRideMessages(_) => EndpointFormat::Json,
         };
@@ -390,6 +391,9 @@ fn scrape_configured_feed(
                     },
                 )
                 .await
+            }
+            registry::ConfiguredParser::EquipmentOutages(list) => {
+                crate::parsers::equipment_outages::scrape(&client, &feed.upstream_url, list).await
             }
             registry::ConfiguredParser::VendorJson { parser, body } => {
                 crate::parsers::vendor_json::scrape(
