@@ -65,3 +65,24 @@ export function walkFeedMessage(
   }
   return { decodedEntities, droppedEntities };
 }
+
+/**
+ * Whether a FeedMessage's bytes end inside a field, as when a publisher serves a
+ * file it is still writing. The rows before the cut still decode, so a caller
+ * that does not ask reads them as the whole feed. A cut that lands exactly
+ * between two entities can't be told from a shorter feed.
+ */
+export function isCutShort(bytes: Uint8Array): boolean {
+  const reader = new ProtobufReader(bytes);
+  try {
+    while (reader.hasMore()) {
+      const tag = reader.readTag();
+      if (!tag) break;
+      if (tag[1] === 2) reader.readSubReader();
+      else reader.skip(tag[1]);
+    }
+  } catch {
+    return true;
+  }
+  return false;
+}

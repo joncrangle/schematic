@@ -139,6 +139,30 @@ it("evicts an observation when the production decoder rejects it", async () => {
   expect(upstream).toHaveBeenCalledTimes(2);
 });
 
+it("returns a cut-off observation without keeping it for the next read", async () => {
+  const upstream = vi
+    .fn()
+    .mockResolvedValueOnce(new Response("cut"))
+    .mockResolvedValueOnce(new Response("whole"));
+  const fetch = createFeedPollingFetch(feeds, { fetch: upstream, memory: new Map() });
+  const query = () =>
+    Effect.runPromise(
+      fetchDecodedFeeds(
+        [
+          {
+            url: feeds[0].url,
+            decode: (bytes) => Effect.succeed(new TextDecoder().decode(bytes)),
+            isCutShort: (text) => text === "cut",
+            mapError: (cause) => cause,
+          },
+        ],
+        { fetch },
+      ),
+    );
+  expect((await query()).usable).toEqual(["cut"]);
+  expect((await query()).usable).toEqual(["whole"]);
+});
+
 it("keeps polling cache reads and writes inside the caller's invocation budget", async () => {
   const { createCloudflareInvocationIo } = await import("~/infrastructure/http/InvocationIo");
   const { createFakeConditionalCache } = await import("../helpers/fake-conditional-cache");
