@@ -30,6 +30,9 @@ import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
 import { redactFeedUrl, type FeedFormat } from "./feedAuth";
 import type { DecodedFeedRequest } from "./fetchDecodedFeeds";
 import { DEFAULT_FETCH_ATTEMPTS } from "./fetchDecodedFeeds";
+import { polledObservedAt } from "./polledResponse";
+import { sharedOutageList } from "./sharedOutageList";
+import type { SharedStationReads } from "~/domain/surface/sharedStationReads";
 import type { HostingTarget } from "~/infrastructure/env/hostingTarget";
 import type { TripRouteLookup, SourceAgencyScope } from "~/domain/surface/boarding";
 import { resolveAlertTripRoutes } from "./gtfsTripDescriptor";
@@ -163,6 +166,8 @@ export interface AlertFeedContext {
   readonly sourceTypes?: readonly AlertSource["type"][];
   /** Show an unreadable page's last good notices. Only for riders: push evaluation never sets it. */
   readonly keepFailedPages?: boolean;
+  /** Reaches every data centre, for sources declaring `sharedLastGood`. */
+  readonly sharedReads?: SharedStationReads;
   /**
    * A source's assembled result, kept between reads. For a source built from so many pages that
    * decoding even their cached copies each read costs too much.
@@ -840,7 +845,23 @@ const jsonAdapter = (
       source: url,
     }).pipe(Effect.map((document) => document.feed));
   }
-  return fetchOneAlertFeed(ctx, {
+  const decodeAlerts = (alerts: unknown, now: number) =>
+    decodeGenericJsonAlertFeed(alerts, now, {
+      timestampMode:
+        source.parser === "eum-search-advisories"
+          ? "agency-local-wall-clock"
+          : source.timestampMode,
+      timeZone: ctx.timeZone,
+      language: source.language ?? ctx.agencyLocale ?? ctx.locale,
+      sourceScope: source.url,
+    });
+  const shared =
+    source.sharedLastGood && ctx.keepFailedPages && ctx.sharedReads
+      ? sharedOutageList(ctx.agencyId, source.url, ctx.sharedReads)
+      : undefined;
+  let complete: unknown;
+  let observedAt: number | undefined;
+  const read = fetchOneAlertFeed(ctx, {
     url,
     auth: source.auth,
     devProxyPrefix: source.devProxyPrefix,
@@ -848,7 +869,10 @@ const jsonAdapter = (
     body: source.body === undefined ? undefined : JSON.stringify(source.body),
     headers: source.method === "POST" ? { "Content-Type": "application/json" } : undefined,
     validateCached: isJsonAlertDocument,
-    onResponse: applyJsonResponse,
+    onResponse: (document: JsonAlertDocument, response) => {
+      observedAt = polledObservedAt(response);
+      return applyJsonResponse(document, response);
+    },
     onNotModified: reuseJsonResponse,
     retriesRefusals: source.retriesRefusals,
     ...(source.parser === "equipment-outages" && ctx.keepFailedPages
@@ -880,15 +904,12 @@ const jsonAdapter = (
           ),
       }).pipe(
         Effect.flatMap((payload) =>
-          decodeGenericJsonAlertFeed(payload.alerts, ctx.now(), {
-            timestampMode:
-              source.parser === "eum-search-advisories"
-                ? "agency-local-wall-clock"
-                : source.timestampMode,
-            timeZone: ctx.timeZone,
-            language: source.language ?? ctx.agencyLocale ?? ctx.locale,
-            sourceScope: source.url,
-          }).pipe(
+          decodeAlerts(payload.alerts, ctx.now()).pipe(
+            Effect.tap(() =>
+              Effect.sync(() => {
+                if (!payload.partial) complete = payload.alerts;
+              }),
+            ),
             Effect.map((feed): JsonAlertDocument => ({
               feed,
               incomplete: payload.partial,
@@ -906,6 +927,27 @@ const jsonAdapter = (
       ),
     source: url,
   }).pipe(Effect.map((document) => document.feed));
+  if (!shared) return read;
+  // The edge copy is local to a data centre, so one that was only ever refused has none.
+  const lastGood = (kept: DecodedFeed | undefined) =>
+    Effect.gen(function* () {
+      const list = yield* shared.read(ctx.now());
+      if (!list || (kept && kept.header.timestamp >= list.readAt)) return kept;
+      const feed = yield* decodeAlerts(list.alerts, list.readAt);
+      return { ...feed, stale: true, keptOnly: true as const };
+    }).pipe(Effect.catch(() => Effect.succeed(kept)));
+  return read.pipe(
+    Effect.flatMap((feed) => {
+      if (feed.keptOnly) return lastGood(feed).pipe(Effect.map((kept) => kept ?? feed));
+      if (complete === undefined) return Effect.succeed(feed);
+      return shared.write(complete, observedAt ?? ctx.now()).pipe(Effect.as(feed));
+    }),
+    Effect.catch((failure) =>
+      lastGood(undefined).pipe(
+        Effect.flatMap((kept) => (kept ? Effect.succeed(kept) : Effect.fail(failure))),
+      ),
+    ),
+  );
 };
 
 const rssAdapter = (
