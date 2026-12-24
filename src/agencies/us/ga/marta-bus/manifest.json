@@ -1,0 +1,274 @@
+{
+  "id": "marta-bus",
+  "name": "MARTA Bus",
+  "shortName": "MARTA Bus",
+  "serviceArea": "Atlanta, Georgia",
+  "brandColor": "#0075B2",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ga"
+  },
+  "bounds": [
+    {
+      "minLat": 33.43,
+      "maxLat": 33.5,
+      "minLon": -84.347,
+      "maxLon": -84.308
+    },
+    {
+      "minLat": 33.5,
+      "maxLat": 33.6,
+      "minLon": -84.672,
+      "maxLon": -84.263
+    },
+    {
+      "minLat": 33.6,
+      "maxLat": 33.7,
+      "minLon": -84.614,
+      "maxLon": -84.081
+    },
+    {
+      "minLat": 33.7,
+      "maxLat": 33.8,
+      "minLon": -84.604,
+      "maxLon": -84.086
+    },
+    {
+      "minLat": 33.8,
+      "maxLat": 33.95,
+      "minLon": -84.49,
+      "maxLon": -84.167
+    },
+    {
+      "minLat": 33.95,
+      "maxLat": 34.108,
+      "minLon": -84.371,
+      "maxLon": -84.244
+    }
+  ],
+  "focus": {
+    "lat": 33.7539,
+    "lon": -84.3916
+  },
+  "cityPresets": [
+    {
+      "name": "Five Points",
+      "lat": 33.752687,
+      "lon": -84.393044
+    },
+    {
+      "name": "Lindbergh Center",
+      "lat": 33.82291,
+      "lon": -84.36947
+    },
+    {
+      "name": "College Park",
+      "lat": 33.65159,
+      "lon": -84.44878
+    },
+    {
+      "name": "Hamilton E. Holmes",
+      "lat": 33.75448,
+      "lon": -84.47003
+    },
+    {
+      "name": "Kensington",
+      "lat": 33.77262,
+      "lon": -84.25192
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "A",
+    "2",
+    "83",
+    "89",
+    "78",
+    "73",
+    "39",
+    "121",
+    "84",
+    "15",
+    "95",
+    "20",
+    "51",
+    "5",
+    "71"
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Data provided by MARTA (itsmarta.com)",
+    "url": "https://www.itsmarta.com/app-developer-resources.aspx",
+    "license": "Static GTFS, GTFS-Realtime and service notices from MARTA's developer resources and rider pages. No explicit licence was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "feeds": [
+      {
+        "name": "MARTA GTFS",
+        "url": "https://itsmarta.com/google_transit_feed/google_transit.zip",
+        "cacheFileName": "marta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0075B2",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gtfs-rt.itsmarta.com/TMGTFSRealTimeWebService/vehicle/vehiclepositions.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gtfs-rt.itsmarta.com/TMGTFSRealTimeWebService/tripupdate/tripupdates.pb",
+        "format": "protobuf",
+        "stopJoin": "trip-sequence",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "url": "https://itsmarta.com/ride/graphql",
+      "parser": "opentripplanner-bus-alerts",
+      "method": "POST",
+      "body": {
+        "query": "{ alerts { id alertHeaderText alertDescriptionText alertEffect effectiveStartDate effectiveEndDate entities { __typename ... on Agency { gtfsId name } ... on Pattern { code route { shortName mode } } ... on Route { gtfsId shortName mode } ... on RouteType { routeType } ... on Stop { gtfsId name vehicleMode locationType } ... on StopOnRoute { route { shortName mode } } ... on StopOnTrip { trip { route { shortName mode } } } ... on Trip { route { shortName mode } } ... on Unknown { description } } } }"
+      },
+      "coverage": "partial",
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["A", "2", "15", "39", "73", "78", "83", "89"],
+    "rules": [
+      {
+        "priority": 195,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:system[- ]?wide|service|transit|marta|rail|trains|christmas|thanksgiving|new year|holiday|memorial day|independence day|labor day)\\b.*\\bclosed\\b",
+            "\\bclosed\\b.*\\b(?:christmas|thanksgiving|new year|holiday|memorial day|independence day|labor day)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 58,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": ["\\bclos(?:ed|ures?|ing)\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textIncludes": [
+            "no service",
+            "suspended",
+            "suspension",
+            "suspensions",
+            "route cancelled",
+            "routes cancelled",
+            "routes are cancelled",
+            "service cancelled",
+            "service is cancelled",
+            "not running",
+            "not be running",
+            "not operating",
+            "not be operating",
+            "will not run",
+            "will not operate",
+            "won't run",
+            "won't operate",
+            "won’t run",
+            "won’t operate"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "cancellations",
+            "delay",
+            "delays",
+            "delayed"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}
