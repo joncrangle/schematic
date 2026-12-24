@@ -349,8 +349,57 @@ export function createStaticScheduleResolver(options: {
         );
         return trips;
       }).pipe(Effect.mapError((error) => (error.cause instanceof Error ? error.cause : error)));
+    const stopsByTrip: ScheduledStopLookup["stopsByTrip"] = (trips) =>
+      Effect.tryPromise(async () => {
+        const agency = catalog.agencies[agencyId];
+        if (!agency) throw new Error("Static schedule generation missing");
+        const wanted = new Map<number, { route: string; tripId: string }[]>();
+        for (const { tripId, routeId } of trips)
+          for (const route of rawRouteIds(agency, routeId)) {
+            const buckets = agency.routes[route];
+            if (!buckets?.length) continue;
+            const pack = buckets[scheduleBucket(tripId, buckets.length)]!;
+            const group = wanted.get(pack);
+            if (group) group.push({ route, tripId });
+            else wanted.set(pack, [{ route, tripId }]);
+          }
+        const packs = [...wanted].map(([index, group]) => {
+          const ref = agency.packs[index];
+          if (!ref) throw new Error("Static schedule scope mismatch");
+          return { ref, group, path: scheduleAssetPath(agencyId, ref.hash) };
+        });
+        if (packs.filter(({ path }) => !options.cache.has(path)).length > MAX_NEW_PACK_READS)
+          throw new Error("Static schedule packs exceed one read's budget");
+        const stops = new Map<string, Map<number, string>>();
+        for (const { ref, group, path } of packs) {
+          const data = await options.cache.load(path, ref, (value) =>
+            readSchedulePack(value, agencyId),
+          );
+          for (const { route, tripId } of group) {
+            const variants = data.variants(route, tripId);
+            // Variants that keep the same stops usually share one list of calls.
+            const lists = new Set(variants.map(({ timing }) => timing.calls));
+            for (const calls of lists) {
+              const known = stops.get(tripId);
+              const listed = new Map(calls.map(({ sequence, stopId }) => [sequence, stopId]));
+              if (!known) stops.set(tripId, listed);
+              else
+                for (const [sequence, stopId] of known)
+                  if (listed.get(sequence) !== stopId) known.delete(sequence);
+            }
+          }
+        }
+        return stops;
+      }).pipe(Effect.mapError((error) => (error.cause instanceof Error ? error.cause : error)));
     return Object.assign(lookup, {
       callsAt,
+      stopsByTrip,
+      routeIdAliases: () =>
+        Object.fromEntries(
+          Object.entries(catalog.agencies[agencyId]?.routeAliases ?? {}).flatMap(([id, raw]) =>
+            raw.map((rawId) => [rawId, id] as const),
+          ),
+        ),
       tripsBetween,
       coversServiceDate: (time: number, startDate?: string, scheduledTime?: number) => {
         const dates = catalog.agencies[agencyId]?.serviceDates;

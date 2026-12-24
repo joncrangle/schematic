@@ -21,6 +21,7 @@ import { createFleetIntegrationsSource } from "./fleetIntegrations/fleetIntegrat
 import { createSwiftlyRealtimeSource } from "./swiftly/swiftlySource";
 import { feedMatchesScope } from "./feedScope";
 import { prepareScheduledPredictions } from "./scheduledPredictions";
+import { withPublishedRouteIds } from "./tripSequenceStopJoin";
 import { selectSeededTrips } from "./seededTripScope";
 import type { TripRouteLookup } from "~/domain/surface/boarding";
 import { resolveFeedTrips } from "./scheduledTripJoin";
@@ -133,8 +134,9 @@ function normalizeRealtimeRouteId(
 }
 
 export function createGenericGtfsRealtimeSource(
-  opts: GenericGtfsRealtimeSourceOptions,
+  options: GenericGtfsRealtimeSourceOptions,
 ): RealtimeSource {
+  const opts = withPublishedRouteIds(options);
   const fleets = opts.feeds.filter((feed) => feed.kind === "fleet_integrations");
   if (fleets.length) {
     const baseFeeds = opts.feeds.filter((feed) => feed.kind !== "fleet_integrations");
@@ -398,6 +400,12 @@ export function createGenericGtfsRealtimeSource(
                         .length > 0,
                     () => new Error("every row was unreadable"),
                   ),
+                  Effect.map((decoded) => ({
+                    ...decoded,
+                    hasUnplacedCalls: [...(predictionOptions.unplacedStopIds ?? [])].some(
+                      (stopId) => !options?.stopIds?.size || options.stopIds.has(stopId),
+                    ),
+                  })),
                   Effect.flatMap((decoded) =>
                     Effect.try(() =>
                       opts.restrictToSeededTrips
@@ -641,6 +649,8 @@ export function createGenericGtfsRealtimeSource(
           ...boards.flatMap((board) => board.arrivals),
         ];
 
+        const hasUnplacedCalls = tripFeedsDecoded.some((feed) => feed.hasUnplacedCalls);
+
         const vehiclesAvailable =
           vehicleFeedsDecoded.length > 0 ||
           nextBusSnapshot?.vehiclesAvailable === true ||
@@ -702,6 +712,7 @@ export function createGenericGtfsRealtimeSource(
           updatedAt: now(),
           ...(vehicleReadFailed ||
           (needsArrivals && tripError !== undefined) ||
+          (needsArrivals && hasUnplacedCalls) ||
           nextBusExit?._tag === "Failure" ||
           tmixExit?._tag === "Failure" ||
           boardIncomplete ||
@@ -723,6 +734,7 @@ export function createGenericGtfsRealtimeSource(
             agencyId,
             vehicleFeedsFailed: vehicleReadFailed,
             tripFeedsFailed: needsArrivals && tripError !== undefined,
+            hasUnplacedCalls,
             nextBusFailed: nextBusExit?._tag === "Failure",
             tmixFailed: tmixExit?._tag === "Failure",
             tmixPartial: tmixSnapshot?.partial === true,

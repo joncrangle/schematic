@@ -16,6 +16,7 @@ import { fetchOpenTripPlannerArrivals } from "./opentripplanner/opentripplannerS
 import { fetchSwiftlyArrivals } from "./swiftly/swiftlySource";
 import { feedMatchesScope } from "./feedScope";
 import { prepareScheduledPredictions } from "./scheduledPredictions";
+import { joinsStops, withPublishedRouteIds } from "./tripSequenceStopJoin";
 import { selectSeededTrips } from "./seededTripScope";
 import {
   decodeMappedStationDepartures,
@@ -627,7 +628,8 @@ function decodeStationDeparturesJson(
 }
 
 /** Builds the Core station panel from a schematic-declared geographic index. */
-export function createGenericStationsSource(opts: GenericStationsSourceOptions): StationsSource {
+export function createGenericStationsSource(options: GenericStationsSourceOptions): StationsSource {
+  const opts = withPublishedRouteIds(options);
   const networkFeed = resolveNetworkDocumentFeed(opts.feeds);
   if (networkFeed?.kind === "ferry_sailing_boards") {
     if (opts.routeType !== undefined && opts.routeType !== "ferry") {
@@ -714,15 +716,28 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     ]),
   );
   const relevantStopIds = declaredPlatformIds.size > 0 ? declaredPlatformIds : undefined;
+  // A stop join reads the timetable of every route it is given, so it takes only the cards' own.
+  const cardRouteIds = new Set(opts.stations.flatMap((station) => station.departureRouteIds ?? []));
+  const joinRouteIds = opts.stations.every((station) => station.departureRouteIds)
+    ? new Set([
+        ...cardRouteIds,
+        ...Object.entries(opts.routeLineMap ?? {}).flatMap(([raw, id]) =>
+          cardRouteIds.has(id) ? raw : [],
+        ),
+      ])
+    : undefined;
 
   type StationArrivalsResult = {
     readonly byStop: StationArrivals;
     readonly stale: boolean;
+    /** Stops whose list may lack a call the feed didn't place. */
+    readonly unplacedStopIds?: ReadonlySet<string>;
     /** Whether a partial read allows an earlier read's call to stay. */
     readonly retains?: (prediction: ArrivalPrediction) => boolean;
   };
   type StationArrivalsState = {
     readonly byStop: StationArrivals;
+    readonly unplacedStopIds?: ReadonlySet<string>;
     readonly generatedAt: number;
     readonly stale?: boolean;
   };
@@ -769,7 +784,8 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       );
     }
     const usesStaticPredictions = tripFeeds.some(
-      (feed) => feed.predictionTimeSource === "static-with-delay" || feed.stopIdAliases,
+      (feed) =>
+        feed.predictionTimeSource === "static-with-delay" || feed.stopIdAliases || joinsStops(feed),
     );
     const edgeCached = usesStaticPredictions
       ? undefined
@@ -878,6 +894,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                           getScheduledStopTimes: opts.getScheduledStopTimes,
                           getSourceAgencyScope: opts.getSourceAgencyScope,
                           stopIds: relevantStopIds,
+                          ...(joinsStops(tripFeed) ? { routeIds: joinRouteIds } : {}),
                         }).pipe(
                           Effect.flatMap((predictionOptions) =>
                             Effect.try(() => {
@@ -891,6 +908,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                                 arrivals: opts.restrictToSeededTrips
                                   ? selectSeededTrips(arrivals, tripRoutes)
                                   : arrivals,
+                                unplacedStopIds: predictionOptions.unplacedStopIds,
                                 graceMs: departureGraceMs(tripFeed),
                                 // Deferred: only a partial read needs a second walk of the feed.
                                 callStatus: () =>
@@ -1001,6 +1019,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     return {
       byStop: byStop as StationArrivals,
       stale: partial,
+      unplacedStopIds: new Set(usable.flatMap((feed) => [...(feed.unplacedStopIds ?? [])])),
       retains,
     } satisfies StationArrivalsResult;
   });
@@ -1041,6 +1060,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
         byStop: refreshed.stale
           ? mergeStationArrivals(retained, refreshed.byStop)
           : refreshed.byStop,
+        unplacedStopIds: refreshed.unplacedStopIds,
         generatedAt: Date.now(),
         stale: refreshed.stale,
       };
@@ -1052,14 +1072,15 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     catch: (cause) => cause,
   }).pipe(
     Effect.map(
-      ({ byStop, stale }) => ({ byStop, stale: stale === true }) satisfies StationArrivalsResult,
+      ({ byStop, stale, unplacedStopIds }) =>
+        ({ byStop, stale: stale === true, unplacedStopIds }) satisfies StationArrivalsResult,
     ),
     // Station identity is useful even when a provider's live feed is not
     // configured. Keep the last good predictions, or an empty map on the
     // first request, and mark the card honestly.
     Effect.catch(() =>
       Effect.promise(lastGoodArrivals).pipe(
-        Effect.map((byStop) => ({ byStop, stale: true }) satisfies StationArrivalsResult),
+        Effect.map((byStop): StationArrivalsResult => ({ byStop, stale: true })),
       ),
     ),
   );
@@ -1681,6 +1702,9 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       if (tripArrivals.stale) {
         for (const station of stations) staleStationIds.add(station.id);
       }
+      for (const station of stations)
+        if (cardStopIds(station).some((stopId) => tripArrivals.unplacedStopIds?.has(stopId)))
+          staleStationIds.add(station.id);
       stations.forEach((station, index) => {
         if (stationResults[index]?.stale) staleStationIds.add(station.id);
       });

@@ -11,6 +11,7 @@ import { namespaceFeedId } from "../gtfs/feedIdentity";
 import { ProtobufReader } from "./ProtobufReader";
 import { walkFeedMessage } from "./feedMessageWalk";
 import { decodeTripDescriptor, decodeStopTimeEvent } from "./gtfsTripDescriptor";
+import { resolveStopJoin } from "./tripSequenceStopJoin";
 
 export interface PredictionIdentityOptions {
   readonly completeTripUpdates?: true;
@@ -27,6 +28,8 @@ export interface PredictionIdentityOptions {
   readonly tripDirectionExtension?: import("~/agencies/types").TripDirectionExtension;
   readonly idNamespace?: string;
   readonly stopAliases?: ReadonlyMap<string, string>;
+  /** Static stops a `stopJoin` feed may serve with a call it couldn't place. */
+  readonly unplacedStopIds?: ReadonlySet<string>;
   /** Static trip by feed trip ID, present only for a feed declaring `tripJoin`. */
   readonly staticTripIds?: ReadonlyMap<string, string>;
   readonly scheduledStops?: ReadonlyMap<string, ScheduledStopTime>;
@@ -348,6 +351,7 @@ export interface SchedulePreparationOptions extends PredictionIdentityOptions {
   readonly predictionTimeSource?: "static-with-delay";
   readonly ignoreCalendarRemovals?: true;
   readonly stopIdAliases?: "static-code";
+  readonly stopJoin?: "trip-sequence";
   readonly stopIdOverrides?: Readonly<Record<string, string>>;
   /** Vehicles with a current fix. A trip that names one is tracked before the fix names the trip. */
   readonly trackedVehicleIds?: ReadonlySet<string>;
@@ -461,7 +465,11 @@ export function prepareScheduledPredictions(
         },
         catch: (cause) => cause,
       });
-    const stopAliases = yield* readStopAliases(options);
+    const joined = options.stopJoin ? yield* resolveStopJoin(bytes, options) : undefined;
+    const stopAliases = new Map([
+      ...(joined?.stopAliases ?? []),
+      ...(yield* readStopAliases(options)),
+    ]);
     const { trackedTripIds, unstartedTripIds } = yield* Effect.try(() =>
       withAssignedTrips(bytes, options),
     );
@@ -474,6 +482,7 @@ export function prepareScheduledPredictions(
       routeInterpretation: options.routeInterpretation,
       idNamespace: options.idNamespace,
       stopAliases,
+      unplacedStopIds: joined?.unplacedStopIds,
       staticTripIds: options.staticTripIds,
       tripDirectionExtension: options.tripDirectionExtension,
       trackedTripIds,
