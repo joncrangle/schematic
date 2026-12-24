@@ -4,7 +4,7 @@
 
 [
   {
-    "id": "amtrak-anne-arundel-transit-marc-wmata-rail-newcarrolltonamtrak",
+    "id": "amtrak-anne-arundel-transit-marc-wmata-bus-wmata-rail-newcarrolltonamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -25,6 +25,22 @@
         "feedStopIds": [
           "11988",
           "11989"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "New Carrollton+Bay D",
+        "feedStopIds": [
+          "3001542",
+          "3001584",
+          "3003144",
+          "3004438",
+          "3004439",
+          "3004440",
+          "3004441",
+          "3004442",
+          "3004447",
+          "3004448"
         ]
       },
       {
@@ -1107,6 +1123,56 @@
         "agencyId": "vre",
         "stationName": "Alexandria",
         "stationId": "alexandria"
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "King St+Sunset Dr",
+        "feedStopIds": [
+          "4000040"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "Dulany St+Duke St",
+        "feedStopIds": [
+          "4000481",
+          "4001019"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "King St-Old Town+Bay A",
+        "feedStopIds": [
+          "4001118"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "King Street-Old Town+Bay B",
+        "feedStopIds": [
+          "4001119"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "King Street-Old Town+Bay C",
+        "feedStopIds": [
+          "4001120"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "King St-Old Town+Bay J",
+        "feedStopIds": [
+          "4001126"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "King St-Old Town+Bay K",
+        "feedStopIds": [
+          "4001127"
+        ]
       },
       {
         "agencyId": "wmata-rail",
@@ -2415,7 +2481,7 @@
     }
   },
   {
-    "id": "amtrak-flixbus-us-marc-vre-wmata-rail-washington",
+    "id": "amtrak-flixbus-us-marc-vre-wmata-bus-wmata-rail-washington",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -2438,15 +2504,43 @@
         "stationId": "union-station"
       },
       {
+        "agencyId": "wmata-bus",
+        "stationName": "Union Station",
+        "stationId": "union-station",
+        "feedStopIds": [
+          "1000990",
+          "1001022",
+          "1001033",
+          "1001065",
+          "1001070",
+          "1001079",
+          "1001115",
+          "1001120",
+          "1001135",
+          "1003323",
+          "1003742",
+          "1003743",
+          "1003744",
+          "1003851",
+          "1003868",
+          "1003869"
+        ]
+      },
+      {
         "agencyId": "wmata-rail",
         "stationName": "Union Station",
         "stationId": "union-station"
       }
     ],
     "badgeOffsets": {
+      "wmata-bus": {
+        "dx": 0,
+        "dy": 80,
+        "layout": "vertical"
+      },
       "amtrak": {
         "dx": -75,
-        "dy": -68,
+        "dy": -80,
         "layout": "vertical"
       },
       "flixbus-us": {
@@ -2457,14 +2551,14 @@
         "dx": 0,
         "dy": 36
       },
+      "wmata-rail": {
+        "dx": -69,
+        "dy": -72,
+        "layout": "vertical"
+      },
       "vre": {
         "dx": 0,
         "dy": -36
-      },
-      "wmata-rail": {
-        "dx": -65,
-        "dy": -28,
-        "layout": "vertical"
       }
     }
   },
@@ -5026,7 +5120,7 @@
     ]
   },
   {
-    "id": "amtrak-marc-ride-on-wmata-rail-rockvilleamtrak",
+    "id": "amtrak-marc-ride-on-wmata-bus-wmata-rail-rockvilleamtrak",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -5064,9 +5158,22 @@
           "5662",
           "6170",
           "6172",
+          "6174",
           "6198",
+          "7816",
           "8214",
           "8216"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "E Middle Ln+Monroe St",
+        "feedStopIds": [
+          "2001304",
+          "2001305",
+          "2001352",
+          "2001353",
+          "2002933"
         ]
       },
       {
@@ -8063,7 +8170,7 @@
     ]
   },
   {
-    "id": "flixbus-us-marc-wmata-rail-collegepark",
+    "id": "flixbus-us-marc-wmata-bus-wmata-rail-collegepark",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
@@ -8079,6 +8186,18 @@
         "feedStopIds": [
           "12015",
           "12018"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "College Park+Bay G",
+        "feedStopIds": [
+          "3004153",
+          "3004154",
+          "3004384",
+          "3004385",
+          "3004389",
+          "3004390"
         ]
       },
       {
@@ -10310,13 +10429,35 @@
     ]
   },
   {
-    "id": "flixbus-us-wmata-rail-dupontcircle",
+    "id": "flixbus-us-wmata-bus-wmata-rail-dupontcircle",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
         "stationName": "Washington DC (Dupont Circle)",
         "feedStopIds": [
           "9b6b5071-3ecb-11ea-8017-02437075395e"
+        ]
+      },
+      {
+        "agencyId": "wmata-bus",
+        "stationName": "P St NW+20 St NW",
+        "feedStopIds": [
+          "1001375",
+          "1001386",
+          "1001403",
+          "1001436",
+          "1001439",
+          "1001440",
+          "1001447",
+          "1001459",
+          "1001461",
+          "1001473",
+          "1001478",
+          "1002971",
+          "1003955",
+          "1004016",
+          "1005000",
+          "1005001"
         ]
       },
       {

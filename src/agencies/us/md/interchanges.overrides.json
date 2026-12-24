@@ -1,0 +1,43 @@
+{
+  "hubs": [
+    {
+      "id": "ride-on-wmata-bus-wmata-rail-twinbrook",
+      "endpoints": [
+        {
+          "agencyId": "ride-on",
+          "stationId": "twinbrook",
+          "stationName": "Twinbrook Station",
+          "feedStopIds": [
+            "102",
+            "124",
+            "15408",
+            "3214",
+            "3216",
+            "3218",
+            "3220",
+            "4820",
+            "5554",
+            "5556",
+            "5594",
+            "6528",
+            "6578",
+            "6580",
+            "6582",
+            "6586",
+            "6588",
+            "7736",
+            "7738",
+            "8424",
+            "964"
+          ]
+        },
+        {
+          "agencyId": "wmata-rail",
+          "stationId": "twinbrook",
+          "stationName": "Twinbrook"
+        }
+      ]
+    }
+  ],
+  "exclusions": []
+}

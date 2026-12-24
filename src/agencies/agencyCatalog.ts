@@ -869,6 +869,8 @@ import anneArundelTransitManifestRaw from "./us/md/anne-arundel-transit/manifest
 import anneArundelTransitSchematicRaw from "./us/md/anne-arundel-transit/schematic.json";
 import shoreTransitManifestRaw from "./us/md/shore-transit/manifest.json";
 import shoreTransitSchematicRaw from "./us/md/shore-transit/schematic.json";
+import wmataBusManifestRaw from "./us/dc/wmata-bus/manifest.json";
+import wmataBusSchematicRaw from "./us/dc/wmata-bus/schematic.json";
 import wmataRailManifestRaw from "./us/dc/wmata-rail/manifest.json";
 import wmataRailSchematicRaw from "./us/dc/wmata-rail/schematic.json";
 import rideOnManifestRaw from "./us/md/ride-on/manifest.json";
@@ -1404,6 +1406,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(anneArundelTransitManifestRaw, anneArundelTransitSchematicRaw),
   lazyDefinition(shoreTransitManifestRaw, shoreTransitSchematicRaw),
   lazyDefinition(rideOnManifestRaw, rideOnSchematicRaw),
+  lazyDefinition(wmataBusManifestRaw, wmataBusSchematicRaw),
   lazyDefinition(wmataRailManifestRaw, wmataRailSchematicRaw),
   lazyDefinition(rtaCentralMarylandManifestRaw, rtaCentralMarylandSchematicRaw),
   lazyDefinition(lasCrucesRoadrunnerManifestRaw, lasCrucesRoadrunnerSchematicRaw),
