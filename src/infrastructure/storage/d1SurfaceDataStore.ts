@@ -83,6 +83,7 @@ export function makeD1SurfaceDataStoreService(
     getTripsByBlockStart: reads.readTripsByBlockStart,
     preloadRoutes: topologyCache.preloadRoutes,
     getTripFactsForRoutes: reads.readTripFactsForRoutes,
+    getRouteTerminals: reads.readRouteTerminals,
     findNearbyStops: kernel.findNearbyStops,
     getRouteDirectionIds: kernel.getRouteDirectionIds,
     getTripTerminals: kernel.getTripTerminals,

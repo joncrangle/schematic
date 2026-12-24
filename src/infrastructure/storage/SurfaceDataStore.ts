@@ -1,4 +1,9 @@
-import type { TripTerminal, TripRouteLookup, BlockTripLookup } from "~/domain/surface/boarding";
+import type {
+  BlockTripLookup,
+  RouteTerminalLookup,
+  TripRouteLookup,
+  TripTerminal,
+} from "~/domain/surface/boarding";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -64,6 +69,8 @@ export interface SurfaceDataStoreService {
     routeId: string,
     tripIds: readonly string[],
   ) => Effect.Effect<ReadonlyMap<string, TripTerminal>, unknown>;
+
+  readonly getRouteTerminals?: RouteTerminalLookup;
 
   readonly getDirectionsForTrips: (
     routeId: string,

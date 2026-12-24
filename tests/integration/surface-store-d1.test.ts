@@ -160,6 +160,31 @@ describe.skipIf(!sqliteAvailable)("surfaceStore D1 backend — read semantics", 
     expect(Option.isNone(await Effect.runPromise(svc.getRoute("r10")))).toBe(true);
   });
 
+  it("gives a route's end only when every published trip shares it", async () => {
+    const db = await createNodeSqliteBinding(makeTempDbPath(), DatabaseSync!);
+    const far = makeStop("SF", 43.75, -79.38, ["r10", "r2"]);
+    await reconcileDetails(db, makeDetails(ROUTE_10, 0, "", "p", [STOP_A, far, STOP_B]));
+    await reconcileDetails(db, makeDetails(ROUTE_2, 0, "", "p", [STOP_A, far]));
+    const store = makeD1SurfaceDataStoreService(db);
+    const [{ agency_id: agencyId }] = (
+      await db.prepare("SELECT agency_id FROM routes").all<{ agency_id: string }>()
+    ).results!;
+    for (const [routeId, stopId] of [
+      ["r10", "SB"],
+      ["r2", "SF"],
+      ["r2", "SA"],
+    ])
+      await db
+        .prepare("INSERT INTO route_trip_terminals VALUES (?, ?, 0, ?, 3, 0, ?)")
+        .bind(agencyId, routeId, stopId, JSON.stringify([`${routeId}-${stopId}`]))
+        .run();
+
+    const ends = await Effect.runPromise(store.getRouteTerminals!(["r10", "r2"]));
+    expect([...ends]).toMatchObject([
+      ["r10", { stopId: "SB", callsAtEnd: 1, isCircuit: true, patternEnds: ["SA", "SB"] }],
+    ]);
+  });
+
   it("reports seeded topology per agency, becoming true as soon as rows land", async () => {
     const db = await createNodeSqliteBinding(makeTempDbPath(), DatabaseSync!);
     const hasTopology = (agencyId: string) =>

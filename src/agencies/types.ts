@@ -3273,6 +3273,7 @@ export interface StationsSourceContext {
   readonly getSourceAgencyScope?: import("~/domain/surface/boarding").SourceAgencyScopeLookup;
   readonly getRoutesForTrips?: TripRouteLookup;
   readonly getTripTerminals?: TripTerminalLookup;
+  readonly getRouteTerminals?: import("~/domain/surface/boarding").RouteTerminalLookup;
   readonly getDirectionsForTrips?: TripDirectionLookup;
   readonly locale?: UiLocale;
   readonly now?: () => number;

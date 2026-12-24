@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import * as Effect from "effect/Effect";
+import type { RouteTerminal } from "~/domain/surface/boarding";
 import { createGenericGtfsRealtimeSource } from "~/infrastructure/realtime/genericGtfsRealtimeSource";
+import { createGenericStationsSource } from "~/infrastructure/realtime/genericStationsSource";
 import type { StaticSnapshot } from "~/domain/surface/topologySource";
 
 const now = 1_800_000_000_000;
@@ -86,8 +88,6 @@ describe("TransLoc realtime", () => {
 
 it("serves live platform departures through the station port and marks failed refreshes stale", async () => {
   const { vi } = await import("vitest");
-  const { createGenericStationsSource } =
-    await import("~/infrastructure/realtime/genericStationsSource");
   vi.useFakeTimers();
   vi.setSystemTime(now);
   let fail = false;
@@ -166,3 +166,33 @@ it("keeps a vehicle on an undeclared route on a route-scoped read, with no route
   );
   expect(result.vehicles).toMatchObject([{ vehicleId: "4", routeId: "" }]);
 });
+
+it.each([
+  ["ends elsewhere", { stopId: "TL-90" }, "→ Far Mall"],
+  ["comes back near its start", { stopId: "TL-90", isCircuit: true }, "Loop"],
+  ["last calls here", {}, "→ Hub"],
+  ["calls here twice, the last time to end", { callsAtEnd: 2 }, ""],
+] satisfies [string, Partial<RouteTerminal>, string][])(
+  "names a bus whose route %s",
+  async (_name, end, label) => {
+    const station = createGenericStationsSource({
+      agencyId: "sample",
+      routeType: "bus",
+      now: () => now,
+      feeds: [{ ...feed, url: `${feed.url}/${++sequence}` }],
+      stations: [
+        { id: "hub", name: "Hub", lat: 60, lon: -135, lines: ["TL-7"], platformIds: ["TL-12"] },
+      ],
+      getRouteTerminals: () =>
+        Effect.succeed(
+          new Map([
+            ["TL-7", { stopId: "TL-12", stopSequence: 9, callsAtEnd: 1, isCircuit: false, ...end }],
+          ]),
+        ),
+      getStopNames: () => Effect.succeed(new Map([["TL-90", "Far Mall"]])),
+      fetch: (async () => Response.json(board)) as typeof fetch,
+    });
+    const [card] = await Effect.runPromise(station.fetchByIds({ stationIds: ["hub"] }));
+    expect(card!.arrivals).toMatchObject([{ label, times: [now + 60_000] }]);
+  },
+);

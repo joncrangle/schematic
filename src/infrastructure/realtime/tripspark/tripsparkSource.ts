@@ -163,6 +163,7 @@ export async function fetchTripSparkArrivals(
                 ...a,
                 routeId: id,
                 tripId: "tripspark:" + a.tripId,
+                endsWithRoute: true as const,
                 directionId: directions.size === 1 ? [...directions][0] : a.directionId,
                 rawEntityId: "tripspark:" + a.rawEntityId,
               },

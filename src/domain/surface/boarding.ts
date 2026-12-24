@@ -20,6 +20,18 @@ export type TripTerminalLookup = (
   tripIds: readonly string[],
 ) => Effect.Effect<ReadonlyMap<string, TripTerminal>, unknown>;
 
+/** The one end every published trip of a route shares. */
+export interface RouteTerminal extends TripTerminal {
+  /** How often the route calls at its last stop, so a call there may not be the last. */
+  readonly callsAtEnd: number;
+  /** The route comes back to about where it began, though its last listed stop is another. */
+  readonly isCircuit: boolean;
+}
+/** Leaves out routes whose trips end at different stops or run in more than one direction. */
+export type RouteTerminalLookup = (
+  routeIds: readonly string[],
+) => Effect.Effect<ReadonlyMap<string, RouteTerminal>, unknown>;
+
 export type TripDirectionLookup = (
   routeId: string,
   tripIds: readonly string[],

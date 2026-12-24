@@ -213,6 +213,10 @@ export interface ArrivalPrediction {
   readonly addedTripEnd?: { readonly stopId: string; readonly isThisCall: boolean };
   /** The vendor runs a route as one repeating pattern, so the line's drawn path is this trip's. */
   readonly runsWholeLine?: true;
+  /** The vendor names no published trip, so a row nothing else names takes its route's one end. */
+  readonly endsWithRoute?: true;
+  /** The published pattern a vendor says this bus runs, and how far along it the call is. */
+  readonly pattern?: { readonly tripId: string; readonly stopSequence?: number };
   readonly tripId: string;
   /** Set where the feed's own ID may not be static; null when no static trip fits. Read `staticTripIdOf`. */
   readonly staticTripId?: string | null;
