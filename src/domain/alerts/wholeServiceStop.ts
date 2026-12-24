@@ -105,7 +105,7 @@ function compile() {
     smaller:
       /\b(?:shuttles?|trolleys?|express|on-demand|micro ?transit|vanpools?|ferry|rail|trains?|streetcars?|loop|circulator|connector|zones?|commuter|campus|airport|downtown|only|other (?:routes|services?|buses|lines)|(?:affect|impact)ed (?:areas?|routes?|services?|stops?)|(?:affects|impacts) (?!all\b|every|the (?:entire|whole))|street|avenue|road(?! (?:clos|condition))|bridge)\b/u,
     /** One route, stop, station or trip, or a detour. */
-    part: /\b(?:(?<!\bfixed[- ])route(?! (?:service|system|network|bus(?:es)?)\b)|routes (?:#? ?\d|[a-z]\d)|line|trip|detour\w*|re-?rout\w*|station|terminal|transit cent(?:er|re)|via)\b|\bstops? (?:#|id\b|\d|clos|mov|relocat)|\b(?:bus|this|these|following|temporary) stops?\b/u,
+    part: /\b(?:(?<!\bfixed[- ])route(?! (?:service|system|network|bus(?:es)?)\b)|routes (?:#? ?\d|[a-z]\d)|line|trip|detour\w*|re-?rout\w*|station|terminal|transit cent(?:er|re)|(?<!^)via)\b|\bstops? (?:#|id\b|\d|clos|mov|relocat)|\b(?:bus|this|these|following|temporary) stops?\b/u,
     /** A sentence that only shuts the transit center, which says nothing about how far a stop goes. */
     centerShut:
       /^(?:(?:our|the) )?transit cent(?:er|re) (?:is|will be)(?: also)? closed(?: today)?[.!]*$/u,
@@ -383,7 +383,7 @@ const SERVED = new RegExp(
 );
 /** The words of `part` that no mode's reading changes, which bound a line to less in all of them. */
 const SMALLER_PART =
-  /\b(?:(?<!\bfixed[- ])route(?! (?:service|system|network|bus(?:es)?)\b)|line|trip|detour\w*|station|terminal|via)\b/u;
+  /\b(?:(?<!\bfixed[- ])route(?! (?:service|system|network|bus(?:es)?)\b)|line|trip|detour\w*|station|terminal|(?<!^)via)\b/u;
 const withoutDenials = (line: string) =>
   RAISE_EXEMPT_CLAUSES.reduce((rest, clause) => rest.replace(clause, " . "), line);
 /** A title that only names the route a notice selects. */
