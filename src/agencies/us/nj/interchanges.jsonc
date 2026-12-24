@@ -4,6 +4,31 @@
 
 [
   {
+    "id": "hoboken-hop-ny-waterway-path",
+    "endpoints": [
+      {
+        "agencyId": "hoboken-hop",
+        "stationName": "PATH Station",
+        "stationId": "path-station"
+      },
+      {
+        "agencyId": "ny-waterway",
+        "stationName": "Hoboken / NJ Transit Terminal",
+        "stationId": "hoboken-njt"
+      }
+    ],
+    "badgeOffsets": {
+      "hoboken-hop": {
+        "dx": 71.45,
+        "dy": -28
+      },
+      "ny-waterway": {
+        "dx": -86.45,
+        "dy": 28
+      }
+    }
+  },
+  {
     "id": "hoboken-hop-path-hoboken",
     "endpoints": [
       {
@@ -24,7 +49,7 @@
       },
       "path": {
         "dx": -82.45,
-        "dy": -28
+        "dy": 28
       }
     }
   }

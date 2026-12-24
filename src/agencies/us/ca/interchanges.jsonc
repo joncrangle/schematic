@@ -4560,32 +4560,6 @@
     ]
   },
   {
-    "id": "merced-the-bus-stanislaus-regional-transit-turlocktranspo",
-    "endpoints": [
-      {
-        "agencyId": "merced-the-bus",
-        "stationName": "Monte Vista Ave @ Country Side - Turlock (eastbound)",
-        "feedStopIds": [
-          "474920"
-        ]
-      },
-      {
-        "agencyId": "stanislaus-regional-transit",
-        "stationName": "W Monte Vista Ave & Countryside Dr",
-        "feedStopIds": [
-          "933",
-          "979",
-          "988"
-        ]
-      },
-      {
-        "agencyId": "turlock-transit",
-        "stationName": "Monte Vista Crossings",
-        "stationId": "monte-vista-crossings"
-      }
-    ]
-  },
-  {
     "id": "montebello-bus-lines-monterey-park-spirit-bus-atlanticcesarchavez",
     "endpoints": [
       {
@@ -6450,6 +6424,23 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "stanislaus-regional-transit-tracer-coriandersttrackerpl",
+    "endpoints": [
+      {
+        "agencyId": "stanislaus-regional-transit",
+        "stationName": "Coriander NB Tracker X",
+        "feedStopIds": [
+          "520"
+        ]
+      },
+      {
+        "agencyId": "tracer",
+        "stationName": "Coriander St & Tracker Pl",
+        "stationId": "tracy-hills"
+      }
+    ]
   },
   {
     "id": "stanislaus-regional-transit-turlock-transit-montevistacrossings",

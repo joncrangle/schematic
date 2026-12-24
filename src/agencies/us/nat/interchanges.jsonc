@@ -4041,6 +4041,45 @@
     ]
   },
   {
+    "id": "amtrak-flixbus-us-tri-valley-transit-vermont-translines-rutland",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Rutland",
+        "feedStopIds": [
+          "RUD"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Rutland Marble Valley Reg Trans Ctr",
+        "feedStopIds": [
+          "2d858147-83cc-4b3c-9567-36353990fb29"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Rutland Transit Center",
+        "stationId": "rutland"
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Rutland Transit Center",
+        "stationId": "rutland"
+      }
+    ],
+    "badgeOffsets": {
+      "tri-valley-transit": {
+        "dx": -76.6,
+        "dy": 0
+      },
+      "vermont-translines": {
+        "dx": -49.65,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "amtrak-flixbus-us-truckeeamtrak",
     "endpoints": [
       {
@@ -4496,28 +4535,6 @@
           "4261284",
           "4261285",
           "4261286"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-greenlink-greenvilleamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Greenville Amtrak Station",
-        "feedStopIds": [
-          "GRV"
-        ]
-      },
-      {
-        "agencyId": "greenlink",
-        "stationName": "W Washington St & Shirley St",
-        "feedStopIds": [
-          "0_1037",
-          "0_1045",
-          "0_1136",
-          "0_1141"
         ]
       }
     ]
@@ -5126,28 +5143,6 @@
         "layout": "vertical"
       }
     }
-  },
-  {
-    "id": "amtrak-marta-bus-atlanta",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Atlanta",
-        "stationId": "atlanta"
-      },
-      {
-        "agencyId": "marta-bus",
-        "stationName": "PEACHTREE ST NE @ DEERING RD",
-        "feedStopIds": [
-          "901585",
-          "901586",
-          "902455",
-          "902548",
-          "902573",
-          "902574"
-        ]
-      }
-    ]
   },
   {
     "id": "amtrak-marta-bus-atlanta",
@@ -8827,8 +8822,8 @@
       },
       {
         "agencyId": "omaha-metro",
-        "stationName": "16th & Jackson",
-        "stationId": "16th-jackson"
+        "stationId": "16th-jackson",
+        "stationName": "16th & Jackson"
       }
     ]
   },
@@ -9866,6 +9861,70 @@
     ]
   },
   {
+    "id": "flixbus-us-tri-valley-transit-vermont-translines-brandon",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Brandon, VT Bus Stop",
+        "feedStopIds": [
+          "1922df7b-74d6-45f8-b46f-c195071972be"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Brandon",
+        "stationId": "brandon"
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Brandon",
+        "stationId": "brandon"
+      }
+    ],
+    "badgeOffsets": {
+      "tri-valley-transit": {
+        "dx": 76.6,
+        "dy": 0
+      },
+      "vermont-translines": {
+        "dx": -49.65,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "flixbus-us-tri-valley-transit-vermont-translines-middleburyacademyst",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Middlebury (Middlebury Bus Stop)",
+        "feedStopIds": [
+          "49f63af9-aca1-4ac7-bf15-5b89c877f07d"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Middlebury Academy St",
+        "stationId": "middlebury"
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Middlebury",
+        "stationId": "middlebury"
+      }
+    ],
+    "badgeOffsets": {
+      "tri-valley-transit": {
+        "dx": 82.6,
+        "dy": 28
+      },
+      "vermont-translines": {
+        "dx": -49.65,
+        "dy": 0
+      }
+    }
+  },
+  {
     "id": "flixbus-us-tri-valley-transit-whiteriverjunction",
     "endpoints": [
       {
@@ -10196,6 +10255,40 @@
         "agencyId": "vermont-translines",
         "stationName": "Burlington International Airport",
         "stationId": "burlington-airport"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-vermont-translines-manchester",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Manchester Bus Stop",
+        "feedStopIds": [
+          "c47f0747-d9fc-45b3-a9fa-2c074af6dfd1"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Manchester",
+        "stationId": "manchester"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-vermont-translines-wallingford",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Wallingford (Cumberland Farms)",
+        "feedStopIds": [
+          "e2033a7b-a8e4-4821-8fbe-8d07a2cfddaa"
+        ]
+      },
+      {
+        "agencyId": "vermont-translines",
+        "stationName": "Wallingford",
+        "stationId": "wallingford"
       }
     ]
   },

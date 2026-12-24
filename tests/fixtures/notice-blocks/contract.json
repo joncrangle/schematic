@@ -1237,7 +1237,87 @@
         }
       ]
     },
-    {"name": "times a notice by its labelled dates alone and reads the route line above them", "noticeBlocks": {"block": ".run", "sections": {"heading": "h1"}, "emptyTexts": ["Rider Alert- Detour"], "labelledDates": true, "routeLine": true}, "html": "<!doctype html><html><head><title>Alerts</title></head><body><main><div class=\"run\"><h1>Rider Alert- Detour</h1><h1>Rider Alert- A</h1><p>Date: March 1, 2027</p><p>#4 &amp; 7 (Half-Hour)</p><p>Start Date &amp; Time: March 2, 2027</p><p>End Date &amp; Time: March 8, 2027</p><h1>Rider Alert- B</h1><p>Date: March 1, 2027</p><p>Route 7</p><p>Start Date &amp; Time: 3/20/2027</p><p>End Date: March 20, 2027, at 5:00 pm</p><h1>Rider Alert- C</h1><p>Date: March 1, 2027</p><p>4 &amp; 25 Shuttle</p><p>Start Date &amp; Time: March 2, 2027</p><p>Estimated End Date: March 3, 2027</p><h1>Rider Alert- D</h1><p>Date: March 1, 2027</p><p>7X</p><p>Start Date &amp; Time: March 2, 2027</p><p>End Date: The next two months</p><h1>Rider Alert- E</h1><p>Date: March 1, 2027</p><p>7X</p><p>Start Date &amp; Time: March 2, 2027</p><p>End Date: March 3, 2027</p><p>Detour until further notice.</p></div></main></body></html>", "notices": [{"id": "https://example.test/notices#rider-alert-a", "title": "Rider Alert- A", "description": "Date: March 1, 2027\n#4 & 7 (Half-Hour)\nStart Date & Time: March 2, 2027\nEnd Date & Time: March 8, 2027\n[Details](https://example.test/notices)", "routeIds": ["R4", "R7"], "startsAt": 1803963600000, "endsAt": 1804568400000}, {"id": "https://example.test/notices#rider-alert-b", "title": "Rider Alert- B", "description": "Date: March 1, 2027\nRoute 7\nStart Date & Time: 3/20/2027\nEnd Date: March 20, 2027, at 5:00 pm\n[Details](https://example.test/notices)", "routeIds": ["R7"], "startsAt": 1805515200000, "endsAt": 1805576400000}, {"id": "https://example.test/notices#rider-alert-c", "title": "Rider Alert- C", "description": "Date: March 1, 2027\n4 & 25 Shuttle\nStart Date & Time: March 2, 2027\nEstimated End Date: March 3, 2027\n[Details](https://example.test/notices)", "routeIds": [], "startsAt": 1803963600000}, {"id": "https://example.test/notices#rider-alert-d", "title": "Rider Alert- D", "description": "Date: March 1, 2027\n7X\nStart Date & Time: March 2, 2027\nEnd Date: The next two months\n[Details](https://example.test/notices)", "routeIds": [], "startsAt": 1803963600000}, {"id": "https://example.test/notices#rider-alert-e", "title": "Rider Alert- E", "description": "Date: March 1, 2027\n7X\nStart Date & Time: March 2, 2027\nEnd Date: March 3, 2027\nDetour until further notice.\n[Details](https://example.test/notices)", "routeIds": [], "startsAt": 1803963600000}]}
+    {"name": "times a notice by its labelled dates alone and reads the route line above them", "noticeBlocks": {"block": ".run", "sections": {"heading": "h1"}, "emptyTexts": ["Rider Alert- Detour"], "labelledDates": true, "routeLine": true}, "html": "<!doctype html><html><head><title>Alerts</title></head><body><main><div class=\"run\"><h1>Rider Alert- Detour</h1><h1>Rider Alert- A</h1><p>Date: March 1, 2027</p><p>#4 &amp; 7 (Half-Hour)</p><p>Start Date &amp; Time: March 2, 2027</p><p>End Date &amp; Time: March 8, 2027</p><h1>Rider Alert- B</h1><p>Date: March 1, 2027</p><p>Route 7</p><p>Start Date &amp; Time: 3/20/2027</p><p>End Date: March 20, 2027, at 5:00 pm</p><h1>Rider Alert- C</h1><p>Date: March 1, 2027</p><p>4 &amp; 25 Shuttle</p><p>Start Date &amp; Time: March 2, 2027</p><p>Estimated End Date: March 3, 2027</p><h1>Rider Alert- D</h1><p>Date: March 1, 2027</p><p>7X</p><p>Start Date &amp; Time: March 2, 2027</p><p>End Date: The next two months</p><h1>Rider Alert- E</h1><p>Date: March 1, 2027</p><p>7X</p><p>Start Date &amp; Time: March 2, 2027</p><p>End Date: March 3, 2027</p><p>Detour until further notice.</p></div></main></body></html>", "notices": [{"id": "https://example.test/notices#rider-alert-a", "title": "Rider Alert- A", "description": "Date: March 1, 2027\n#4 & 7 (Half-Hour)\nStart Date & Time: March 2, 2027\nEnd Date & Time: March 8, 2027\n[Details](https://example.test/notices)", "routeIds": ["R4", "R7"], "startsAt": 1803963600000, "endsAt": 1804568400000}, {"id": "https://example.test/notices#rider-alert-b", "title": "Rider Alert- B", "description": "Date: March 1, 2027\nRoute 7\nStart Date & Time: 3/20/2027\nEnd Date: March 20, 2027, at 5:00 pm\n[Details](https://example.test/notices)", "routeIds": ["R7"], "startsAt": 1805515200000, "endsAt": 1805576400000}, {"id": "https://example.test/notices#rider-alert-c", "title": "Rider Alert- C", "description": "Date: March 1, 2027\n4 & 25 Shuttle\nStart Date & Time: March 2, 2027\nEstimated End Date: March 3, 2027\n[Details](https://example.test/notices)", "routeIds": [], "startsAt": 1803963600000}, {"id": "https://example.test/notices#rider-alert-d", "title": "Rider Alert- D", "description": "Date: March 1, 2027\n7X\nStart Date & Time: March 2, 2027\nEnd Date: The next two months\n[Details](https://example.test/notices)", "routeIds": [], "startsAt": 1803963600000}, {"id": "https://example.test/notices#rider-alert-e", "title": "Rider Alert- E", "description": "Date: March 1, 2027\n7X\nStart Date & Time: March 2, 2027\nEnd Date: March 3, 2027\nDetour until further notice.\n[Details](https://example.test/notices)", "routeIds": [], "startsAt": 1803963600000}]},
+    {
+      "name": "reads a page without its banner as no notice when the page marker is there",
+      "noticeBlocks": {
+        "block": ".banner",
+        "title": ".banner-text",
+        "body": ".banner-text",
+        "wholePage": true,
+        "pageMarker": ".site-header"
+      },
+      "html": "<!doctype html><html><head><title>Home</title></head><body><div class=\"site-header\"><a href=\"/\">Home</a></div></body></html>",
+      "notices": []
+    },
+    {
+      "name": "fails a page with neither its banner nor the page marker",
+      "noticeBlocks": {
+        "block": ".banner",
+        "title": ".banner-text",
+        "body": ".banner-text",
+        "wholePage": true,
+        "pageMarker": ".site-header"
+      },
+      "html": "<!doctype html><html><head><title>Home</title></head><body><p>Under maintenance</p></body></html>",
+      "error": true
+    },
+    {
+      "name": "fails a banner that is there but empty, even with the page marker",
+      "noticeBlocks": {
+        "block": ".banner",
+        "title": ".banner-text",
+        "body": ".banner-text",
+        "wholePage": true,
+        "pageMarker": ".site-header"
+      },
+      "html": "<!doctype html><html><head><title>Home</title></head><body><div class=\"site-header\"></div><p class=\"banner\"><span class=\"banner-text\"></span></p></body></html>",
+      "error": true
+    },
+    {
+      "name": "bounds a notice to the numbered stop it closes, unless a line may state a wider loss",
+      "noticeBlocks": {
+        "block": ".item"
+      },
+      "html": "<!doctype html><html><body><main><ul><li class=\"item\"><h3>Stop 4253 Closed</h3><p>Eastbound stop on Lacy at E. Cheryl is closed.</p></li><li class=\"item\"><h3>Stop 0269 Closed</h3><p>Brooks St. is closed due to construction</p></li><li class=\"item\"><h3>Stop 12 Closed</h3><p>All service is closed.</p></li></ul></main></body></html>",
+      "notices": [
+        {
+          "id": "https://example.test/notices#stop-4253-closed",
+          "title": "Stop 4253 Closed",
+          "description": "Eastbound stop on Lacy at E. Cheryl is closed.\n[Details](https://example.test/notices)",
+          "stopScoped": true,
+          "affectedStations": [
+            "Stop 4253"
+          ],
+          "targets": [
+            {
+              "stopId": "Stop 4253",
+              "stopCode": "4253"
+            }
+          ]
+        },
+        {
+          "id": "https://example.test/notices#stop-0269-closed",
+          "title": "Stop 0269 Closed",
+          "description": "Brooks St. is closed due to construction\n[Details](https://example.test/notices)",
+          "stopScoped": true,
+          "affectedStations": [
+            "Stop 0269"
+          ],
+          "targets": [
+            {
+              "stopId": "Stop 0269",
+              "stopCode": "0269"
+            }
+          ]
+        },
+        {
+          "id": "https://example.test/notices#stop-12-closed",
+          "title": "Stop 12 Closed",
+          "description": "All service is closed.\n[Details](https://example.test/notices)"
+        }
+      ]
+    }
   ],
   "monthLink": "Rider Alert",
   "monthPages": [

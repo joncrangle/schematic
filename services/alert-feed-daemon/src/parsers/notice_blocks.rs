@@ -50,6 +50,14 @@ static POSTED_LINE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^date:")
 static PARENTHESES: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\([^()]*\)").unwrap());
 static LABEL_SPLIT: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)&|,| and ").unwrap());
 static SLASH: LazyLock<Regex> = LazyLock::new(|| Regex::new(r" ?/ ?").unwrap());
+static NUMBERED_STOP_CLOSED: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i-u)^(?:bus )?stop #?([0-9]+) (?:is )?(?:temporarily |permanently )?closed\.?$")
+        .unwrap()
+});
+/// The numbered stop's own place, or the closed street it stands on. Anything else may be wider.
+static STOP_CLOSED_LINE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^(?:(?:(?:North|South|East|West|In|Out)bound )?[Ss]top (?:on|at) (?:[A-Z0-9][A-Za-z0-9'’-]*\.? (?:(?:and|at|&) )?){1,8}|(?:[A-Z0-9][A-Za-z0-9'’-]*\.? ){1,4}(?:St|Street|Ave?|Avenue|Rd|Road|Dr|Drive|Blvd|Boulevard|Ln|Lane|Ct|Court|Pl|Place|Pkwy|Parkway|Hwy|Highway)\.? )is (?:temporarily |permanently )?closed(?: (?:due to|for) (?:(?:road|street|utility|sidewalk|water main) )?(?:construction|repairs?|maintenance|work))?\.?$").unwrap()
+});
 static EFFECTIVE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)^Effective:?\s+([0-9]{1,2})/([0-9]{1,2})/([0-9]{4})$").unwrap()
 });
@@ -764,6 +772,15 @@ fn header_routes(lines: &[&str], title: &str, route_names: &RouteNames) -> Vec<S
     routes_of_labels(labels.iter().map(String::as_str), route_names)
         .into_iter()
         .collect()
+}
+
+/// The public number of the one stop a notice closes, if every line says that and no more.
+fn closed_stop(title: &str, lines: &[&str]) -> Option<String> {
+    let code = NUMBERED_STOP_CLOSED.captures(title)?[1].to_owned();
+    lines
+        .iter()
+        .all(|line| *line == title || STOP_CLOSED_LINE.is_match(line))
+        .then_some(code)
 }
 
 /// The one day a notice is about: its title names the day it expires, and

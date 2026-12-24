@@ -1170,6 +1170,10 @@ as in `.description > ul > li`, go deeper.
   `notice-blocks-unrouted`. Add a rule on that category above any rule that raises wording
   such as `suspended`, so it never reads as a network-wide suspension. Above that one, add
   a severe rule with [`wholeServiceStopTimezone`](#interpretation) for real shutdowns.
+- A notice titled `Stop 4253 Closed` reaches only that stop, when it names no route and every
+  other line says that the stop, or the street it stands on, is closed. Core matches the number
+  to the static feed's stop codes; one that matches no drawn station is still listed under its number.
+  Any other line may state a wider loss, so the notice then stays systemwide.
 - **`labelledDates: true`** times a notice by its own `Start Date:` and `End Date:` lines,
   with or without `& Time`, and by nothing else. Dates read as `December 18, 2026` or
   `10/19/2026`, with an optional `at 5:00 PM`. An end without a time lasts through its day.
