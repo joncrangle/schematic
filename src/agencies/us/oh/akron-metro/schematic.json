@@ -1,0 +1,1992 @@
+{
+  "viewBoxWidth": 1760,
+  "viewBoxHeight": 1480,
+  "lines": [
+    {
+      "id": "1",
+      "name": "West Market",
+      "color": "#D1430B",
+      "points": [
+        {
+          "x": 786,
+          "y": 900
+        },
+        {
+          "x": 786,
+          "y": 754
+        },
+        {
+          "x": 452,
+          "y": 420
+        },
+        {
+          "x": 160,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Arlington",
+      "color": "#8C3F9E",
+      "points": [
+        {
+          "x": 800,
+          "y": 900
+        },
+        {
+          "x": 880,
+          "y": 820
+        },
+        {
+          "x": 940,
+          "y": 820
+        },
+        {
+          "x": 1000,
+          "y": 880
+        },
+        {
+          "x": 1000,
+          "y": 1400
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Copley Road – Barberton",
+      "color": "#204CB1",
+      "points": [
+        {
+          "x": 800,
+          "y": 900
+        },
+        {
+          "x": 720,
+          "y": 820
+        },
+        {
+          "x": 420,
+          "y": 820
+        },
+        {
+          "x": 360,
+          "y": 880
+        },
+        {
+          "x": 360,
+          "y": 1290
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "East Exchange – Canton Road",
+      "color": "#C2185B",
+      "points": [
+        {
+          "x": 800,
+          "y": 907
+        },
+        {
+          "x": 1420,
+          "y": 907
+        },
+        {
+          "x": 1500,
+          "y": 987
+        },
+        {
+          "x": 1500,
+          "y": 1180
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Barberton",
+      "color": "#2E7D32",
+      "points": [
+        {
+          "x": 790,
+          "y": 900
+        },
+        {
+          "x": 790,
+          "y": 980
+        },
+        {
+          "x": 760,
+          "y": 1010
+        },
+        {
+          "x": 690,
+          "y": 1010
+        },
+        {
+          "x": 410,
+          "y": 1290
+        },
+        {
+          "x": 160,
+          "y": 1290
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Howard – Portage Trail",
+      "color": "#0097A7",
+      "points": [
+        {
+          "x": 800,
+          "y": 900
+        },
+        {
+          "x": 800,
+          "y": 380
+        },
+        {
+          "x": 860,
+          "y": 320
+        },
+        {
+          "x": 1140,
+          "y": 320
+        },
+        {
+          "x": 1200,
+          "y": 380
+        },
+        {
+          "x": 1200,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "Grant – Firestone",
+      "color": "#F2A900",
+      "points": [
+        {
+          "x": 810,
+          "y": 900
+        },
+        {
+          "x": 810,
+          "y": 996
+        },
+        {
+          "x": 860,
+          "y": 1046
+        },
+        {
+          "x": 860,
+          "y": 1220
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "Euclid – Vernon Odom",
+      "color": "#6D4C41",
+      "points": [
+        {
+          "x": 800,
+          "y": 900
+        },
+        {
+          "x": 480,
+          "y": 900
+        },
+        {
+          "x": 420,
+          "y": 960
+        },
+        {
+          "x": 360,
+          "y": 960
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "name": "East Exchange – Eastland",
+      "color": "#5BA829",
+      "points": [
+        {
+          "x": 800,
+          "y": 893
+        },
+        {
+          "x": 1140,
+          "y": 893
+        },
+        {
+          "x": 1200,
+          "y": 833
+        },
+        {
+          "x": 1200,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "name": "Cuyahoga Falls – Macedonia",
+      "color": "#4A6FA5",
+      "points": [
+        {
+          "x": 814,
+          "y": 900
+        },
+        {
+          "x": 814,
+          "y": 640
+        },
+        {
+          "x": 1000,
+          "y": 454
+        },
+        {
+          "x": 1000,
+          "y": 260
+        },
+        {
+          "x": 940,
+          "y": 200
+        },
+        {
+          "x": 800,
+          "y": 200
+        },
+        {
+          "x": 700,
+          "y": 100
+        },
+        {
+          "x": 340,
+          "y": 100
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "rkp",
+      "name": "RKP Transit Center",
+      "x": 800,
+      "y": 900,
+      "lines": ["1", "2", "3", "6", "8", "10", "13", "16", "19", "31"],
+      "label": {
+        "x": 764,
+        "y": 926,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "main-market",
+      "name": "Main & Market",
+      "x": 800,
+      "y": 760,
+      "lines": ["1", "10", "31"],
+      "label": {
+        "x": 772,
+        "y": 760,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "highland-square",
+      "name": "Highland Square",
+      "x": 660,
+      "y": 628,
+      "lines": ["1"],
+      "label": {
+        "x": 632,
+        "y": 628,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "market-hawkins",
+      "name": "Market & Hawkins",
+      "x": 540,
+      "y": 508,
+      "lines": ["1"],
+      "label": {
+        "x": 512,
+        "y": 508,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fairlawn",
+      "name": "Fairlawn Town Centre",
+      "x": 410,
+      "y": 420,
+      "lines": ["1"],
+      "label": {
+        "x": 410,
+        "y": 388,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "shops-fairlawn",
+      "name": "Shops of Fairlawn",
+      "x": 285,
+      "y": 420,
+      "lines": ["1"],
+      "label": {
+        "x": 285,
+        "y": 460,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "montrose",
+      "name": "Montrose",
+      "x": 160,
+      "y": 420,
+      "lines": ["1"],
+      "label": {
+        "x": 132,
+        "y": 420,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "howard-cuyahoga-falls",
+      "name": "Howard & Mildred",
+      "x": 800,
+      "y": 520,
+      "lines": ["10"],
+      "label": {
+        "x": 772,
+        "y": 520,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "state-sackett",
+      "name": "State & Sackett",
+      "x": 800,
+      "y": 440,
+      "lines": ["10"],
+      "label": {
+        "x": 772,
+        "y": 440,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "state-portage",
+      "name": "State & Portage Trail",
+      "x": 880,
+      "y": 320,
+      "lines": ["10"],
+      "label": {
+        "x": 880,
+        "y": 288,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "front-portage",
+      "name": "Portage Trail & Front",
+      "x": 1000,
+      "y": 320,
+      "lines": ["10", "31"],
+      "label": {
+        "x": 1030,
+        "y": 298,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "itc",
+      "name": "Independence Transit Center",
+      "x": 1200,
+      "y": 600,
+      "lines": ["10", "19"],
+      "label": {
+        "x": 1228,
+        "y": 600,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "falls-dayton",
+      "name": "Cuyahoga Falls & Dayton",
+      "x": 880,
+      "y": 574,
+      "lines": ["31"],
+      "label": {
+        "x": 906,
+        "y": 594,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "second-falls",
+      "name": "2nd & Broad",
+      "x": 1000,
+      "y": 430,
+      "lines": ["31"],
+      "label": {
+        "x": 1028,
+        "y": 430,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hudson-graham",
+      "name": "Hudson & Graham",
+      "x": 1000,
+      "y": 266,
+      "lines": ["31"],
+      "label": {
+        "x": 1028,
+        "y": 266,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "state-graham",
+      "name": "State & Graham",
+      "x": 850,
+      "y": 200,
+      "lines": ["31"],
+      "label": {
+        "x": 850,
+        "y": 240,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wyoga-lake",
+      "name": "Wyoga Lake",
+      "x": 640,
+      "y": 100,
+      "lines": ["31"],
+      "label": {
+        "x": 640,
+        "y": 140,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "nordonia",
+      "name": "Nordonia High School",
+      "x": 490,
+      "y": 100,
+      "lines": ["31"],
+      "label": {
+        "x": 490,
+        "y": 68,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "southgate",
+      "name": "Southgate Transit Center",
+      "x": 340,
+      "y": 100,
+      "lines": ["31"],
+      "label": {
+        "x": 340,
+        "y": 140,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "city-hospital",
+      "name": "Akron City Hospital",
+      "x": 910,
+      "y": 820,
+      "lines": ["2"],
+      "label": {
+        "x": 910,
+        "y": 788,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "exchange-brown",
+      "name": "Exchange & Brown",
+      "x": 890,
+      "y": 900,
+      "lines": ["6", "19"],
+      "label": {
+        "x": 890,
+        "y": 940,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "market-arlington",
+      "name": "Market & Arlington",
+      "x": 1000,
+      "y": 900,
+      "lines": ["2", "6", "19"],
+      "label": {
+        "x": 1022,
+        "y": 934,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "arlington-7th",
+      "name": "Arlington & 7th",
+      "x": 1000,
+      "y": 1010,
+      "lines": ["2"],
+      "label": {
+        "x": 1028,
+        "y": 1010,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "arlington-wilbeth",
+      "name": "Arlington & Wilbeth",
+      "x": 1000,
+      "y": 1100,
+      "lines": ["2"],
+      "label": {
+        "x": 1028,
+        "y": 1100,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "arlington-waterloo",
+      "name": "Arlington & Waterloo",
+      "x": 1000,
+      "y": 1190,
+      "lines": ["2"],
+      "label": {
+        "x": 1028,
+        "y": 1190,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "arlington-home-depot",
+      "name": "Arlington Road",
+      "x": 1000,
+      "y": 1290,
+      "lines": ["2"],
+      "label": {
+        "x": 1028,
+        "y": 1290,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "interstate-pkwy",
+      "name": "Interstate Parkway",
+      "x": 1000,
+      "y": 1400,
+      "lines": ["2"],
+      "label": {
+        "x": 1028,
+        "y": 1400,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "six-corners",
+      "name": "Six Corners",
+      "x": 1200,
+      "y": 770,
+      "lines": ["19"],
+      "label": {
+        "x": 1228,
+        "y": 770,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "brittain-tallmadge",
+      "name": "Brittain & Tallmadge",
+      "x": 1200,
+      "y": 685,
+      "lines": ["19"],
+      "label": {
+        "x": 1228,
+        "y": 685,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "goodyear",
+      "name": "Market & Goodyear",
+      "x": 1300,
+      "y": 907,
+      "lines": ["6"],
+      "label": {
+        "x": 1300,
+        "y": 947,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "market-brittain",
+      "name": "Market & Brittain",
+      "x": 1420,
+      "y": 907,
+      "lines": ["6"],
+      "label": {
+        "x": 1440,
+        "y": 885,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ellet",
+      "name": "Ellet",
+      "x": 1465,
+      "y": 952,
+      "lines": ["6"],
+      "label": {
+        "x": 1493,
+        "y": 952,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "canton-waterloo",
+      "name": "Canton & Waterloo",
+      "x": 1500,
+      "y": 1080,
+      "lines": ["6"],
+      "label": {
+        "x": 1528,
+        "y": 1080,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lakemore",
+      "name": "Lakemore Plaza",
+      "x": 1500,
+      "y": 1180,
+      "lines": ["6"],
+      "label": {
+        "x": 1528,
+        "y": 1180,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "grant-crosier",
+      "name": "Grant & Crosier",
+      "x": 810,
+      "y": 985,
+      "lines": ["13"],
+      "label": {
+        "x": 838,
+        "y": 985,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "aster-archwood",
+      "name": "Aster & Archwood",
+      "x": 860,
+      "y": 1070,
+      "lines": ["13"],
+      "label": {
+        "x": 832,
+        "y": 1070,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "brown-catawba",
+      "name": "Brown & Catawba",
+      "x": 860,
+      "y": 1145,
+      "lines": ["13"],
+      "label": {
+        "x": 832,
+        "y": 1145,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "waterloo-giant-eagle",
+      "name": "Waterloo & Brown",
+      "x": 860,
+      "y": 1220,
+      "lines": ["13"],
+      "label": {
+        "x": 860,
+        "y": 1260,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "thornton-rhodes",
+      "name": "Thornton & Rhodes",
+      "x": 715,
+      "y": 1010,
+      "lines": ["8"],
+      "label": {
+        "x": 685,
+        "y": 988,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kenmore-lakeshore",
+      "name": "Kenmore & Lakeshore",
+      "x": 650,
+      "y": 1050,
+      "lines": ["8"],
+      "label": {
+        "x": 622,
+        "y": 1050,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kenmore-16th",
+      "name": "Kenmore & 16th",
+      "x": 560,
+      "y": 1140,
+      "lines": ["8"],
+      "label": {
+        "x": 532,
+        "y": 1140,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "wooster-burt",
+      "name": "Wooster & Burt",
+      "x": 470,
+      "y": 1230,
+      "lines": ["8"],
+      "label": {
+        "x": 498,
+        "y": 1230,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "barberton",
+      "name": "Barberton",
+      "x": 360,
+      "y": 1290,
+      "lines": ["3", "8"],
+      "label": {
+        "x": 360,
+        "y": 1330,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "jr-wheel",
+      "name": "Wooster & 31st",
+      "x": 160,
+      "y": 1290,
+      "lines": ["8"],
+      "label": {
+        "x": 160,
+        "y": 1330,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "akron-general",
+      "name": "Akron General",
+      "x": 690,
+      "y": 900,
+      "lines": ["16"],
+      "label": {
+        "x": 690,
+        "y": 868,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "euclid-edgewood",
+      "name": "Euclid & Edgewood",
+      "x": 510,
+      "y": 900,
+      "lines": ["16"],
+      "label": {
+        "x": 510,
+        "y": 868,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "odom-hawkins",
+      "name": "Vernon Odom & Hawkins",
+      "x": 360,
+      "y": 960,
+      "lines": ["3", "16"],
+      "label": {
+        "x": 332,
+        "y": 960,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "copley-portage-path",
+      "name": "Copley & Portage Path",
+      "x": 640,
+      "y": 820,
+      "lines": ["3"],
+      "label": {
+        "x": 640,
+        "y": 788,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "copley-hawkins",
+      "name": "Copley & Hawkins",
+      "x": 430,
+      "y": 820,
+      "lines": ["3"],
+      "label": {
+        "x": 410,
+        "y": 788,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "romig",
+      "name": "Romig Road",
+      "x": 360,
+      "y": 1045,
+      "lines": ["3"],
+      "label": {
+        "x": 332,
+        "y": 1045,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "state-glenn",
+      "name": "State & Glenn",
+      "x": 360,
+      "y": 1150,
+      "lines": ["3"],
+      "label": {
+        "x": 332,
+        "y": 1150,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "1": [
+      "rkp",
+      "main-market",
+      "highland-square",
+      "market-hawkins",
+      "fairlawn",
+      "shops-fairlawn",
+      "montrose"
+    ],
+    "2": [
+      "rkp",
+      "city-hospital",
+      "market-arlington",
+      "arlington-7th",
+      "arlington-wilbeth",
+      "arlington-waterloo",
+      "arlington-home-depot",
+      "interstate-pkwy"
+    ],
+    "3": [
+      "rkp",
+      "copley-portage-path",
+      "copley-hawkins",
+      "odom-hawkins",
+      "romig",
+      "state-glenn",
+      "barberton"
+    ],
+    "6": [
+      "rkp",
+      "exchange-brown",
+      "market-arlington",
+      "goodyear",
+      "market-brittain",
+      "ellet",
+      "canton-waterloo",
+      "lakemore"
+    ],
+    "8": [
+      "rkp",
+      "thornton-rhodes",
+      "kenmore-lakeshore",
+      "kenmore-16th",
+      "wooster-burt",
+      "barberton",
+      "jr-wheel"
+    ],
+    "10": [
+      "rkp",
+      "main-market",
+      "howard-cuyahoga-falls",
+      "state-sackett",
+      "state-portage",
+      "front-portage",
+      "itc"
+    ],
+    "13": ["rkp", "grant-crosier", "aster-archwood", "brown-catawba", "waterloo-giant-eagle"],
+    "16": ["rkp", "akron-general", "euclid-edgewood", "odom-hawkins"],
+    "19": ["rkp", "exchange-brown", "market-arlington", "six-corners", "brittain-tallmadge", "itc"],
+    "31": [
+      "rkp",
+      "main-market",
+      "falls-dayton",
+      "second-falls",
+      "front-portage",
+      "hudson-graham",
+      "state-graham",
+      "wyoga-lake",
+      "nordonia",
+      "southgate"
+    ]
+  },
+  "stationAliases": {
+    "id:4002": "southgate",
+    "id:0732": "barberton",
+    "id:0119": "market-arlington",
+    "id:1174": "state-glenn",
+    "id:0076": "fairlawn",
+    "id:0584": "canton-waterloo",
+    "id:2009": "front-portage",
+    "id:1144": "grant-crosier",
+    "id:0315": "copley-portage-path",
+    "id:0775": "wooster-burt",
+    "id:1154": "akron-general",
+    "id:1514": "six-corners",
+    "id:2865": "front-portage",
+    "id:1237": "state-glenn",
+    "id:0715": "falls-dayton",
+    "id:1512": "six-corners",
+    "id:0978": "howard-cuyahoga-falls",
+    "id:1088": "waterloo-giant-eagle",
+    "id:0059": "market-hawkins",
+    "id:0232": "akron-general",
+    "id:0159": "arlington-7th",
+    "id:0270": "copley-hawkins",
+    "id:1087": "waterloo-giant-eagle",
+    "id:0418": "city-hospital",
+    "id:1092": "brown-catawba",
+    "id:1862": "wyoga-lake",
+    "id:0407": "city-hospital",
+    "id:0604": "market-brittain",
+    "id:0106": "shops-fairlawn",
+    "id:1082": "brown-catawba",
+    "id:1018": "front-portage",
+    "id:1172": "odom-hawkins",
+    "id:0125": "arlington-7th",
+    "id:2995": "barberton",
+    "id:1118": "aster-archwood",
+    "id:1241": "odom-hawkins",
+    "id:2667": "main-market",
+    "id:0094": "highland-square",
+    "id:0008": "market-hawkins",
+    "id:0215": "arlington-7th",
+    "id:0272": "copley-hawkins",
+    "id:2958": "southgate",
+    "id:1017": "front-portage",
+    "id:1513": "six-corners",
+    "id:0285": "odom-hawkins",
+    "id:0068": "fairlawn",
+    "id:1579": "second-falls",
+    "id:1587": "second-falls",
+    "id:1315": "waterloo-giant-eagle",
+    "id:0754": "kenmore-lakeshore",
+    "id:0410": "city-hospital",
+    "id:1090": "brown-catawba",
+    "id:0801": "wooster-burt",
+    "id:0595": "ellet",
+    "id:1240": "odom-hawkins",
+    "id:0087": "market-hawkins",
+    "id:0167": "arlington-wilbeth",
+    "id:0929": "state-sackett",
+    "id:1493": "six-corners",
+    "id:0006": "market-hawkins",
+    "id:0991": "front-portage",
+    "id:0628": "brittain-tallmadge",
+    "id:0247": "odom-hawkins",
+    "id:1127": "aster-archwood",
+    "id:0551": "goodyear",
+    "id:0278": "copley-hawkins",
+    "id:1091": "brown-catawba",
+    "id:0145": "exchange-brown",
+    "id:0150": "market-arlington",
+    "id:0156": "arlington-7th",
+    "id:0545": "market-arlington",
+    "id:0260": "odom-hawkins",
+    "id:0154": "exchange-brown",
+    "id:0729": "barberton",
+    "id:0095": "highland-square",
+    "id:2746": "romig",
+    "id:0979": "howard-cuyahoga-falls",
+    "id:0738": "kenmore-lakeshore",
+    "id:0075": "fairlawn",
+    "id:0096": "highland-square",
+    "id:3129": "ellet",
+    "id:1175": "state-glenn",
+    "id:0475": "ellet",
+    "id:1030": "brittain-tallmadge",
+    "id:0071": "fairlawn",
+    "id:1119": "aster-archwood",
+    "id:0141": "arlington-waterloo",
+    "id:0814": "kenmore-16th",
+    "id:0204": "arlington-wilbeth",
+    "id:0921": "state-portage",
+    "id:0717": "falls-dayton",
+    "id:0245": "romig",
+    "id:0582": "lakemore",
+    "id:2989": "barberton",
+    "id:2797": "hudson-graham",
+    "id:1129": "aster-archwood",
+    "id:2959": "southgate",
+    "id:1635": "hudson-graham",
+    "id:0941": "state-portage",
+    "id:0111": "shops-fairlawn",
+    "id:2860": "front-portage",
+    "id:2858": "second-falls",
+    "id:0760": "kenmore-16th",
+    "id:1362": "thornton-rhodes",
+    "id:0299": "copley-hawkins",
+    "id:0773": "wooster-burt",
+    "id:0557": "market-brittain",
+    "id:0166": "arlington-wilbeth",
+    "id:0313": "copley-portage-path",
+    "id:2803": "aster-archwood",
+    "id:0107": "shops-fairlawn",
+    "id:0567": "canton-waterloo",
+    "id:1580": "second-falls",
+    "id:0298": "copley-hawkins",
+    "id:0927": "state-sackett",
+    "id:0097": "highland-square",
+    "id:1628": "hudson-graham",
+    "id:0186": "arlington-home-depot",
+    "id:0308": "copley-portage-path",
+    "id:0289": "odom-hawkins",
+    "id:0321": "copley-hawkins",
+    "id:0045": "highland-square",
+    "id:0214": "arlington-7th",
+    "id:0287": "odom-hawkins",
+    "id:0225": "arlington-home-depot",
+    "id:0149": "market-arlington",
+    "id:0307": "copley-portage-path",
+    "id:0046": "highland-square",
+    "id:2863": "front-portage",
+    "id:0762": "kenmore-16th",
+    "id:0060": "market-hawkins",
+    "id:0548": "goodyear",
+    "id:0625": "itc",
+    "id:2066": "nordonia",
+    "id:0112": "shops-fairlawn",
+    "id:0608": "market-brittain",
+    "id:0406": "main-market",
+    "id:0018": "main-market",
+    "id:0429": "ellet",
+    "id:1083": "brown-catawba",
+    "id:1857": "wyoga-lake",
+    "id:0409": "city-hospital",
+    "id:0035": "montrose",
+    "id:0598": "ellet",
+    "id:0183": "arlington-home-depot",
+    "id:0923": "state-portage",
+    "id:0713": "falls-dayton",
+    "id:0570": "canton-waterloo",
+    "id:0799": "wooster-burt",
+    "id:2859": "front-portage",
+    "id:0009": "market-hawkins",
+    "id:0105": "shops-fairlawn",
+    "id:1100": "grant-crosier",
+    "id:1142": "grant-crosier",
+    "id:0612": "goodyear",
+    "id:0920": "state-portage",
+    "id:0070": "fairlawn",
+    "id:0036": "montrose",
+    "id:0277": "copley-hawkins",
+    "id:0170": "arlington-waterloo",
+    "id:0691": "falls-dayton",
+    "id:0412": "city-hospital",
+    "id:0541": "market-arlington",
+    "id:0922": "state-portage",
+    "id:0314": "copley-portage-path",
+    "id:1143": "grant-crosier",
+    "id:1533": "brittain-tallmadge",
+    "id:2998": "nordonia",
+    "id:0140": "arlington-waterloo",
+    "id:1515": "six-corners",
+    "id:0969": "howard-cuyahoga-falls",
+    "id:0011": "main-market",
+    "id:0047": "highland-square",
+    "id:1254": "euclid-edgewood",
+    "id:1097": "grant-crosier",
+    "id:1016": "front-portage",
+    "id:0184": "arlington-home-depot",
+    "id:2779": "market-arlington",
+    "id:0949": "howard-cuyahoga-falls",
+    "id:0959": "howard-cuyahoga-falls",
+    "id:0428": "ellet",
+    "id:3120": "euclid-edgewood",
+    "id:0558": "market-brittain",
+    "id:1084": "brown-catawba",
+    "id:0934": "state-sackett",
+    "id:0948": "howard-cuyahoga-falls",
+    "id:0202": "arlington-wilbeth",
+    "id:0189": "arlington-home-depot",
+    "id:1120": "aster-archwood",
+    "id:0544": "market-arlington",
+    "id:1856": "wyoga-lake",
+    "id:0155": "exchange-brown",
+    "id:0222": "interstate-pkwy",
+    "id:0136": "exchange-brown",
+    "id:0069": "fairlawn",
+    "id:0058": "market-hawkins",
+    "id:0001": "rkp",
+    "id:0605": "market-brittain",
+    "id:0928": "state-sackett",
+    "id:0100": "fairlawn",
+    "id:2997": "nordonia",
+    "id:0157": "arlington-7th",
+    "id:1171": "odom-hawkins",
+    "id:2996": "barberton",
+    "id:0203": "arlington-wilbeth",
+    "id:1494": "six-corners",
+    "id:0131": "market-arlington",
+    "id:1471": "market-arlington",
+    "id:1522": "market-arlington",
+    "id:0297": "copley-hawkins",
+    "id:0736": "kenmore-lakeshore",
+    "id:1563": "hudson-graham",
+    "id:2689": "montrose",
+    "id:0408": "city-hospital",
+    "id:0693": "falls-dayton",
+    "id:1263": "odom-hawkins",
+    "id:0571": "lakemore",
+    "id:3149": "arlington-home-depot",
+    "id:1104": "grant-crosier",
+    "id:0015": "main-market",
+    "id:1153": "akron-general",
+    "id:0171": "arlington-waterloo",
+    "id:2054": "nordonia",
+    "id:0989": "front-portage",
+    "id:1239": "state-glenn",
+    "id:2804": "aster-archwood",
+    "id:3126": "odom-hawkins",
+    "id:1253": "euclid-edgewood",
+    "id:0231": "akron-general",
+    "id:1256": "akron-general",
+    "id:0144": "exchange-brown",
+    "id:0761": "kenmore-16th",
+    "id:0716": "falls-dayton",
+    "id:0629": "brittain-tallmadge",
+    "id:0187": "arlington-home-depot",
+    "id:1204": "jr-wheel",
+    "id:0199": "arlington-waterloo",
+    "id:2694": "state-glenn",
+    "id:1128": "aster-archwood",
+    "id:1495": "six-corners",
+    "id:1470": "market-arlington",
+    "id:0074": "fairlawn",
+    "id:0958": "howard-cuyahoga-falls",
+    "id:0168": "arlington-wilbeth",
+    "id:1448": "thornton-rhodes",
+    "id:0843": "romig",
+    "id:0213": "arlington-7th",
+    "id:0296": "copley-hawkins",
+    "id:0630": "main-market",
+    "id:0273": "copley-hawkins",
+    "id:0540": "market-arlington",
+    "id:2870": "nordonia",
+    "id:0945": "main-market",
+    "id:0288": "odom-hawkins",
+    "id:1542": "state-graham",
+    "id:0946": "main-market",
+    "id:0737": "kenmore-lakeshore",
+    "id:1504": "brittain-tallmadge",
+    "id:0182": "arlington-home-depot",
+    "id:0110": "shops-fairlawn",
+    "id:0586": "canton-waterloo",
+    "id:0815": "kenmore-16th",
+    "id:0813": "kenmore-16th",
+    "id:0692": "falls-dayton",
+    "id:0942": "state-portage",
+    "id:0556": "market-brittain",
+    "id:0108": "shops-fairlawn",
+    "id:1152": "akron-general",
+    "id:0142": "arlington-waterloo",
+    "id:0130": "market-arlington",
+    "id:1176": "state-glenn",
+    "id:1145": "grant-crosier",
+    "id:1236": "state-glenn",
+    "id:1564": "hudson-graham",
+    "id:1029": "brittain-tallmadge",
+    "id:0618": "itc",
+    "id:1368": "thornton-rhodes",
+    "id:0723": "barberton",
+    "id:1496": "six-corners",
+    "id:0246": "odom-hawkins",
+    "id:1865": "wyoga-lake",
+    "id:1539": "state-graham",
+    "id:0569": "canton-waterloo",
+    "id:0568": "canton-waterloo",
+    "id:2778": "market-arlington",
+    "id:1257": "euclid-edgewood",
+    "id:0411": "city-hospital",
+    "id:0124": "arlington-7th",
+    "id:1605": "hudson-graham",
+    "id:0279": "copley-hawkins",
+    "id:1141": "grant-crosier",
+    "id:1588": "second-falls",
+    "id:0800": "wooster-burt",
+    "id:1521": "market-arlington",
+    "id:1255": "euclid-edgewood",
+    "id:1238": "state-glenn",
+    "id:2862": "front-portage",
+    "id:0606": "market-brittain",
+    "id:0774": "wooster-burt",
+    "id:1540": "state-graham",
+    "id:0714": "falls-dayton",
+    "id:1604": "hudson-graham",
+    "id:0938": "state-sackett",
+    "id:2857": "second-falls",
+    "id:0188": "arlington-home-depot",
+    "id:0048": "highland-square",
+    "id:0585": "canton-waterloo",
+    "id:0631": "main-market",
+    "id:0057": "market-hawkins",
+    "id:2864": "front-portage",
+    "id:0139": "arlington-waterloo",
+    "id:1861": "wyoga-lake",
+    "id:0943": "state-portage",
+    "id:0286": "odom-hawkins",
+    "id:0547": "goodyear",
+    "id:0935": "state-sackett",
+    "id:0990": "front-portage",
+    "id:0926": "state-sackett",
+    "id:2704": "kenmore-16th",
+    "id:2861": "nordonia",
+    "id:1093": "brown-catawba"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 220,
+      "y": 392,
+      "color": "#D1430B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 1030,
+      "y": 1345,
+      "color": "#8C3F9E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 332,
+      "y": 1220,
+      "color": "#204CB1",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 1530,
+      "y": 1130,
+      "color": "#C2185B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "8",
+      "num": "8",
+      "x": 260,
+      "y": 1260,
+      "color": "#2E7D32",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10",
+      "num": "10",
+      "x": 830,
+      "y": 500,
+      "color": "#0097A7",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "13",
+      "num": "13",
+      "x": 890,
+      "y": 1185,
+      "color": "#F2A900",
+      "textColor": "#000000"
+    },
+    {
+      "line": "16",
+      "num": "16",
+      "x": 540,
+      "y": 932,
+      "color": "#6D4C41",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "19",
+      "num": "19",
+      "x": 1230,
+      "y": 728,
+      "color": "#5BA829",
+      "textColor": "#000000"
+    },
+    {
+      "line": "31",
+      "num": "31",
+      "x": 780,
+      "y": 136,
+      "color": "#4A6FA5",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1760,
+      "minY": 0,
+      "maxY": 1480
+    },
+    "minZoom": 0.5,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -81.646399,
+    "refLonEast": -81.424057,
+    "refXWest": 160,
+    "refXEast": 1500,
+    "refLatNorth": 41.110327,
+    "refLatSouth": 40.97746,
+    "refYNorth": 600,
+    "refYSouth": 1400
+  },
+  "stationIndex": [
+    {
+      "id": "second-falls",
+      "schematicId": "second-falls",
+      "name": "2nd & Broad",
+      "lat": 41.130895,
+      "lon": -81.485276,
+      "lines": ["31"],
+      "platformIds": ["1579", "1580", "1587", "1588", "2857", "2858"],
+      "departureRouteIds": ["31", "32"]
+    },
+    {
+      "id": "city-hospital",
+      "schematicId": "city-hospital",
+      "name": "Akron City Hospital",
+      "lat": 41.079325,
+      "lon": -81.502658,
+      "lines": ["2"],
+      "platformIds": ["0407", "0408", "0409", "0410", "0411", "0412", "0418"],
+      "departureRouteIds": ["2", "55"]
+    },
+    {
+      "id": "akron-general",
+      "schematicId": "akron-general",
+      "name": "Akron General",
+      "lat": 41.078418,
+      "lon": -81.529871,
+      "lines": ["16"],
+      "platformIds": ["0231", "0232", "1152", "1153", "1154", "1256"],
+      "departureRouteIds": ["16", "26", "27", "3"]
+    },
+    {
+      "id": "arlington-7th",
+      "schematicId": "arlington-7th",
+      "name": "Arlington & 7th",
+      "lat": 41.059679,
+      "lon": -81.490919,
+      "lines": ["2"],
+      "platformIds": ["0124", "0125", "0156", "0157", "0159", "0213", "0214", "0215"],
+      "departureRouteIds": ["2", "25"]
+    },
+    {
+      "id": "arlington-waterloo",
+      "schematicId": "arlington-waterloo",
+      "name": "Arlington & Waterloo",
+      "lat": 41.031947,
+      "lon": -81.491473,
+      "lines": ["2"],
+      "platformIds": ["0139", "0140", "0141", "0142", "0170", "0171", "0199"],
+      "departureRouteIds": ["15", "2"]
+    },
+    {
+      "id": "arlington-wilbeth",
+      "schematicId": "arlington-wilbeth",
+      "name": "Arlington & Wilbeth",
+      "lat": 41.040829,
+      "lon": -81.491375,
+      "lines": ["2"],
+      "platformIds": ["0166", "0167", "0168", "0202", "0203", "0204"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "arlington-home-depot",
+      "schematicId": "arlington-home-depot",
+      "name": "Arlington Road",
+      "lat": 40.997746,
+      "lon": -81.492283,
+      "lines": ["2"],
+      "platformIds": ["0182", "0183", "0184", "0186", "0187", "0188", "0189", "0225", "3149"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "aster-archwood",
+      "schematicId": "aster-archwood",
+      "name": "Aster & Archwood",
+      "lat": 41.046583,
+      "lon": -81.516686,
+      "lines": ["13"],
+      "platformIds": ["1118", "1119", "1120", "1127", "1128", "1129", "2803", "2804"],
+      "departureRouteIds": ["13"]
+    },
+    {
+      "id": "barberton",
+      "schematicId": "barberton",
+      "name": "Barberton",
+      "lat": 41.013018,
+      "lon": -81.607599,
+      "lines": ["3", "8"],
+      "platformIds": ["0723", "0729", "0732", "2989", "2995", "2996"],
+      "departureRouteIds": ["3", "8"]
+    },
+    {
+      "id": "brittain-tallmadge",
+      "schematicId": "brittain-tallmadge",
+      "name": "Brittain & Tallmadge",
+      "lat": 41.103802,
+      "lon": -81.466362,
+      "lines": ["19"],
+      "platformIds": ["0628", "0629", "1029", "1030", "1504", "1533"],
+      "departureRouteIds": ["19", "20"]
+    },
+    {
+      "id": "brown-catawba",
+      "schematicId": "brown-catawba",
+      "name": "Brown & Catawba",
+      "lat": 41.037565,
+      "lon": -81.510446,
+      "lines": ["13"],
+      "platformIds": ["1082", "1083", "1084", "1090", "1091", "1092", "1093"],
+      "departureRouteIds": ["13"]
+    },
+    {
+      "id": "canton-waterloo",
+      "schematicId": "canton-waterloo",
+      "name": "Canton & Waterloo",
+      "lat": 41.03261,
+      "lon": -81.429083,
+      "lines": ["6"],
+      "platformIds": ["0567", "0568", "0569", "0570", "0584", "0585", "0586"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "copley-hawkins",
+      "schematicId": "copley-hawkins",
+      "name": "Copley & Hawkins",
+      "lat": 41.08407,
+      "lon": -81.565757,
+      "lines": ["3"],
+      "platformIds": [
+        "0270",
+        "0272",
+        "0273",
+        "0277",
+        "0278",
+        "0279",
+        "0296",
+        "0297",
+        "0298",
+        "0299",
+        "0321"
+      ],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "copley-portage-path",
+      "schematicId": "copley-portage-path",
+      "name": "Copley & Portage Path",
+      "lat": 41.084401,
+      "lon": -81.546956,
+      "lines": ["3"],
+      "platformIds": ["0307", "0308", "0313", "0314", "0315"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "falls-dayton",
+      "schematicId": "falls-dayton",
+      "name": "Cuyahoga Falls & Dayton",
+      "lat": 41.110822,
+      "lon": -81.504993,
+      "lines": ["31"],
+      "platformIds": ["0691", "0692", "0693", "0713", "0714", "0715", "0716", "0717"],
+      "departureRouteIds": ["31", "32"]
+    },
+    {
+      "id": "ellet",
+      "schematicId": "ellet",
+      "name": "Ellet",
+      "lat": 41.057088,
+      "lon": -81.445427,
+      "lines": ["6"],
+      "platformIds": ["0428", "0429", "0475", "0595", "0598", "3129"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "euclid-edgewood",
+      "schematicId": "euclid-edgewood",
+      "name": "Euclid & Edgewood",
+      "lat": 41.075779,
+      "lon": -81.543301,
+      "lines": ["16"],
+      "platformIds": ["1253", "1254", "1255", "1257", "3120"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "exchange-brown",
+      "schematicId": "exchange-brown",
+      "name": "Exchange & Brown",
+      "lat": 41.071844,
+      "lon": -81.5105,
+      "lines": ["19", "6"],
+      "platformIds": ["0136", "0144", "0145", "0154", "0155"],
+      "departureRouteIds": ["19", "6"]
+    },
+    {
+      "id": "fairlawn",
+      "schematicId": "fairlawn",
+      "name": "Fairlawn Town Centre",
+      "lat": 41.124035,
+      "lon": -81.601214,
+      "lines": ["1"],
+      "platformIds": ["0068", "0069", "0070", "0071", "0074", "0075", "0076", "0100"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "grant-crosier",
+      "schematicId": "grant-crosier",
+      "name": "Grant & Crosier",
+      "lat": 41.061832,
+      "lon": -81.51871,
+      "lines": ["13"],
+      "platformIds": ["1097", "1100", "1104", "1141", "1142", "1143", "1144", "1145"],
+      "departureRouteIds": ["13", "15"]
+    },
+    {
+      "id": "highland-square",
+      "schematicId": "highland-square",
+      "name": "Highland Square",
+      "lat": 41.094833,
+      "lon": -81.539304,
+      "lines": ["1"],
+      "platformIds": ["0045", "0046", "0047", "0048", "0094", "0095", "0096", "0097"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "howard-cuyahoga-falls",
+      "schematicId": "howard-cuyahoga-falls",
+      "name": "Howard & Mildred",
+      "lat": 41.109741,
+      "lon": -81.514808,
+      "lines": ["10"],
+      "platformIds": ["0948", "0949", "0958", "0959", "0969", "0978", "0979"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "hudson-graham",
+      "schematicId": "hudson-graham",
+      "name": "Hudson & Graham",
+      "lat": 41.163503,
+      "lon": -81.479396,
+      "lines": ["31"],
+      "platformIds": ["1563", "1564", "1604", "1605", "1628", "1635", "2797"],
+      "departureRouteIds": ["31", "32"]
+    },
+    {
+      "id": "itc",
+      "schematicId": "itc",
+      "name": "Independence Transit Center",
+      "lat": 41.110327,
+      "lon": -81.468344,
+      "lines": ["10", "19"],
+      "platformIds": ["0618", "0625"],
+      "departureRouteIds": ["10", "19", "20", "22"]
+    },
+    {
+      "id": "0222",
+      "schematicId": "interstate-pkwy",
+      "name": "Interstate Parkway",
+      "lat": 40.97746,
+      "lon": -81.484365,
+      "lines": ["2"],
+      "platformIds": ["0222"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "kenmore-16th",
+      "schematicId": "kenmore-16th",
+      "name": "Kenmore & 16th",
+      "lat": 41.043877,
+      "lon": -81.555071,
+      "lines": ["8"],
+      "platformIds": ["0760", "0761", "0762", "0813", "0814", "0815", "2704"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "kenmore-lakeshore",
+      "schematicId": "kenmore-lakeshore",
+      "name": "Kenmore & Lakeshore",
+      "lat": 41.052008,
+      "lon": -81.541482,
+      "lines": ["8"],
+      "platformIds": ["0736", "0737", "0738", "0754"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "lakemore",
+      "schematicId": "lakemore",
+      "name": "Lakemore Plaza",
+      "lat": 41.024105,
+      "lon": -81.424057,
+      "lines": ["6"],
+      "platformIds": ["0571", "0582"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "main-market",
+      "schematicId": "main-market",
+      "name": "Main & Market",
+      "lat": 41.084048,
+      "lon": -81.517404,
+      "lines": ["1", "10", "31"],
+      "platformIds": ["0011", "0015", "0018", "0406", "0630", "0631", "0945", "0946", "2667"],
+      "departureRouteIds": ["1", "10", "2", "20", "22", "23", "31", "32"]
+    },
+    {
+      "id": "market-arlington",
+      "schematicId": "market-arlington",
+      "name": "Market & Arlington",
+      "lat": 41.070385,
+      "lon": -81.49071,
+      "lines": ["19", "2", "6"],
+      "platformIds": [
+        "0119",
+        "0130",
+        "0131",
+        "0149",
+        "0150",
+        "0540",
+        "0541",
+        "0544",
+        "0545",
+        "1470",
+        "1471",
+        "1521",
+        "1522",
+        "2778",
+        "2779"
+      ],
+      "departureRouteIds": ["19", "2", "23", "6"]
+    },
+    {
+      "id": "market-brittain",
+      "schematicId": "market-brittain",
+      "name": "Market & Brittain",
+      "lat": 41.062407,
+      "lon": -81.468721,
+      "lines": ["6"],
+      "platformIds": ["0556", "0557", "0558", "0604", "0605", "0606", "0608"],
+      "departureRouteIds": ["6"]
+    },
+    {
+      "id": "goodyear",
+      "schematicId": "goodyear",
+      "name": "Market & Goodyear",
+      "lat": 41.0672,
+      "lon": -81.484362,
+      "lines": ["6"],
+      "platformIds": ["0547", "0548", "0551", "0612"],
+      "departureRouteIds": ["23", "6"]
+    },
+    {
+      "id": "market-hawkins",
+      "schematicId": "market-hawkins",
+      "name": "Market & Hawkins",
+      "lat": 41.110489,
+      "lon": -81.571076,
+      "lines": ["1"],
+      "platformIds": ["0006", "0008", "0009", "0057", "0058", "0059", "0060", "0087"],
+      "departureRouteIds": ["1", "26", "27"]
+    },
+    {
+      "id": "montrose",
+      "schematicId": "montrose",
+      "name": "Montrose",
+      "lat": 41.134355,
+      "lon": -81.643483,
+      "lines": ["1"],
+      "platformIds": ["0035", "0036", "2689"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "nordonia",
+      "schematicId": "nordonia",
+      "name": "Nordonia High School",
+      "lat": 41.299092,
+      "lon": -81.51198,
+      "lines": ["31"],
+      "platformIds": ["2054", "2066", "2861", "2870", "2997", "2998"],
+      "departureRouteIds": ["31"]
+    },
+    {
+      "id": "front-portage",
+      "schematicId": "front-portage",
+      "name": "Portage Trail & Front",
+      "lat": 41.13686,
+      "lon": -81.487569,
+      "lines": ["10", "31"],
+      "platformIds": [
+        "0989",
+        "0990",
+        "0991",
+        "1016",
+        "1017",
+        "1018",
+        "2009",
+        "2859",
+        "2860",
+        "2862",
+        "2863",
+        "2864",
+        "2865"
+      ],
+      "departureRouteIds": ["10", "31", "32"]
+    },
+    {
+      "id": "0001",
+      "schematicId": "rkp",
+      "name": "RKP Transit Center",
+      "lat": 41.070195,
+      "lon": -81.522881,
+      "lines": ["1", "10", "13", "16", "19", "2", "3", "31", "6", "8"],
+      "platformIds": ["0001"],
+      "departureRouteIds": [
+        "1",
+        "10",
+        "13",
+        "15",
+        "16",
+        "19",
+        "2",
+        "20",
+        "22",
+        "23",
+        "25",
+        "26",
+        "27",
+        "29",
+        "3",
+        "31",
+        "32",
+        "40",
+        "55",
+        "6",
+        "600",
+        "61",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "id": "romig",
+      "schematicId": "romig",
+      "name": "Romig Road",
+      "lat": 41.050731,
+      "lon": -81.581415,
+      "lines": ["3"],
+      "platformIds": ["0245", "0843", "2746"],
+      "departureRouteIds": ["3", "9"]
+    },
+    {
+      "id": "shops-fairlawn",
+      "schematicId": "shops-fairlawn",
+      "name": "Shops of Fairlawn",
+      "lat": 41.135909,
+      "lon": -81.629297,
+      "lines": ["1"],
+      "platformIds": ["0105", "0106", "0107", "0108", "0110", "0111", "0112"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "six-corners",
+      "schematicId": "six-corners",
+      "name": "Six Corners",
+      "lat": 41.080799,
+      "lon": -81.472384,
+      "lines": ["19"],
+      "platformIds": ["1493", "1494", "1495", "1496", "1512", "1513", "1514", "1515"],
+      "departureRouteIds": ["19"]
+    },
+    {
+      "id": "southgate",
+      "schematicId": "southgate",
+      "name": "Southgate Transit Center",
+      "lat": 41.414215,
+      "lon": -81.53431,
+      "lines": ["31"],
+      "platformIds": ["2958", "2959", "4002"],
+      "departureRouteIds": ["31", "32"]
+    },
+    {
+      "id": "state-glenn",
+      "schematicId": "state-glenn",
+      "name": "State & Glenn",
+      "lat": 41.03325,
+      "lon": -81.588299,
+      "lines": ["3"],
+      "platformIds": ["1174", "1175", "1176", "1236", "1237", "1238", "1239", "2694"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "state-graham",
+      "schematicId": "state-graham",
+      "name": "State & Graham",
+      "lat": 41.152568,
+      "lon": -81.505052,
+      "lines": ["31"],
+      "platformIds": ["1539", "1540", "1542"],
+      "departureRouteIds": ["31"]
+    },
+    {
+      "id": "state-portage",
+      "schematicId": "state-portage",
+      "name": "State & Portage Trail",
+      "lat": 41.146075,
+      "lon": -81.508601,
+      "lines": ["10"],
+      "platformIds": ["0920", "0921", "0922", "0923", "0941", "0942", "0943"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "state-sackett",
+      "schematicId": "state-sackett",
+      "name": "State & Sackett",
+      "lat": 41.135061,
+      "lon": -81.508628,
+      "lines": ["10"],
+      "platformIds": ["0926", "0927", "0928", "0929", "0934", "0935", "0938"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "thornton-rhodes",
+      "schematicId": "thornton-rhodes",
+      "name": "Thornton & Rhodes",
+      "lat": 41.066105,
+      "lon": -81.533645,
+      "lines": ["8"],
+      "platformIds": ["1362", "1368", "1448"],
+      "departureRouteIds": ["40", "8"]
+    },
+    {
+      "id": "odom-hawkins",
+      "schematicId": "odom-hawkins",
+      "name": "Vernon Odom & Hawkins",
+      "lat": 41.064749,
+      "lon": -81.570494,
+      "lines": ["16", "3"],
+      "platformIds": [
+        "0246",
+        "0247",
+        "0260",
+        "0285",
+        "0286",
+        "0287",
+        "0288",
+        "0289",
+        "1171",
+        "1172",
+        "1240",
+        "1241",
+        "1263",
+        "3126"
+      ],
+      "departureRouteIds": ["16", "3"]
+    },
+    {
+      "id": "waterloo-giant-eagle",
+      "schematicId": "waterloo-giant-eagle",
+      "name": "Waterloo & Brown",
+      "lat": 41.029943,
+      "lon": -81.510562,
+      "lines": ["13"],
+      "platformIds": ["1087", "1088", "1315"],
+      "departureRouteIds": ["13", "15"]
+    },
+    {
+      "id": "1204",
+      "schematicId": "jr-wheel",
+      "name": "Wooster & 31st",
+      "lat": 40.995745,
+      "lon": -81.656264,
+      "lines": ["8"],
+      "platformIds": ["1204"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "wooster-burt",
+      "schematicId": "wooster-burt",
+      "name": "Wooster & Burt",
+      "lat": 41.029385,
+      "lon": -81.588323,
+      "lines": ["8"],
+      "platformIds": ["0773", "0774", "0775", "0799", "0800", "0801"],
+      "departureRouteIds": ["8"]
+    },
+    {
+      "id": "wyoga-lake",
+      "schematicId": "wyoga-lake",
+      "name": "Wyoga Lake",
+      "lat": 41.186523,
+      "lon": -81.494273,
+      "lines": ["31"],
+      "platformIds": ["1856", "1857", "1861", "1862", "1865", "2739"],
+      "departureRouteIds": ["31"]
+    }
+  ]
+}
