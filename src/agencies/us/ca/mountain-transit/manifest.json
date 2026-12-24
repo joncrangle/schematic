@@ -117,6 +117,32 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "RIM Service: No Service",
+        "url": "https://www.mountaintransit.org/alerts/",
+        "routeIds": ["6308", "6301", "6303"]
+      },
+      {
+        "date": "2026-12-25",
+        "text": "Big Bear Route 5 does not run on holidays",
+        "url": "https://www.mountaintransit.org/alerts/",
+        "routeIds": ["6302"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "RIM Service: No Service",
+        "url": "https://www.mountaintransit.org/alerts/",
+        "routeIds": ["6308", "6301", "6303"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Big Bear Route 5 does not run on holidays",
+        "url": "https://www.mountaintransit.org/alerts/",
+        "routeIds": ["6302"]
+      }
+    ],
     "datedSentencesTimezone": "America/Los_Angeles",
     "serviceAreas": {
       "RIM": ["2", "4", "6"],

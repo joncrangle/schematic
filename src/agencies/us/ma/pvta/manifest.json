@@ -234,6 +234,11 @@
   "alertInterpretation": {
     "statedClosures": [
       {
+        "date": "2026-12-25",
+        "text": "PVTA does not operate on Christmas Day, Friday, December 25th.",
+        "url": "https://pvta.us/swiftly/RevizeAlerts2.php"
+      },
+      {
         "date": "2027-01-01",
         "text": "Routes 30, 31, 45, & 46: No Service on 12/25/26 & 1/1/27",
         "url": "https://pvta.us/swiftly/RevizeAlerts2.php",

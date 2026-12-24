@@ -119,6 +119,54 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas Day (Fri Dec 25) and New Year's Day (Fri Jan 1): no service except 991.",
+        "url": "https://uconn.passiogo.com/",
+        "routeIds": [
+          "60882",
+          "60883",
+          "61000",
+          "61001",
+          "60893",
+          "55162",
+          "55167",
+          "59294",
+          "55166",
+          "55173",
+          "72001",
+          "75126",
+          "75232",
+          "60894",
+          "60908",
+          "60901"
+        ]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Christmas Day (Fri Dec 25) and New Year's Day (Fri Jan 1): no service except 991.",
+        "url": "https://uconn.passiogo.com/",
+        "routeIds": [
+          "60882",
+          "60883",
+          "61000",
+          "61001",
+          "60893",
+          "55162",
+          "55167",
+          "59294",
+          "55166",
+          "55173",
+          "72001",
+          "75126",
+          "75232",
+          "60894",
+          "60908",
+          "60901"
+        ]
+      }
+    ],
     "datedSentencesTimezone": "America/New_York",
     "lineIds": ["671A", "671B", "674A", "674B", "674C", "674D", "674E", "675", "676", "991", "993"],
     "routeLineMap": {
