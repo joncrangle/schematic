@@ -85,6 +85,7 @@ import {
   vehicleStopSequences,
 } from "./trackedTrips";
 import { routeIdsMatch } from "~/domain/surface/routeIds";
+import type { SharedStationReads, StationRead } from "~/domain/surface/sharedStationReads";
 import { readSharedLineNumbers, type RouteNameSource } from "./routeNames";
 import { fetchTmixStationArrivals, inferTmixCallDirection } from "./tmix/tmixRealtimeSource";
 import { logger } from "~/infrastructure/logging/logger";
@@ -105,6 +106,8 @@ export interface GenericStationsSourceOptions extends RouteNameSource {
   /** Names the end of an added trip when no station covers that stop. */
   readonly getStopNames?: import("~/domain/surface/boarding").StopNameLookup;
   readonly getRouteTerminals?: import("~/domain/surface/boarding").RouteTerminalLookup;
+  /** Reaches every data centre, for feeds declaring `sharedLastGood`. */
+  readonly sharedReads?: SharedStationReads;
   readonly agencyId: string;
   readonly stations: readonly SchematicStationIndexEntry[];
   readonly feeds: readonly RealtimeFeedConfig[];
@@ -404,22 +407,23 @@ function getEdgeCache(): EdgeCache | undefined {
 }
 
 /** A cached read holds only its own stops; hashed because a full network outgrows a URL. */
+async function stopSetKey(stopIds: ReadonlySet<string>): Promise<string> {
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(JSON.stringify([...stopIds].sort())),
+  );
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
 async function edgeCacheKey(
   agencyId: string,
   feeds: readonly RealtimeFeedConfig[],
   stopIds: ReadonlySet<string>,
 ): Promise<Request> {
-  const digest = await crypto.subtle.digest(
-    "SHA-256",
-    new TextEncoder().encode(JSON.stringify([...stopIds].sort())),
-  );
   const url = new URL("https://schematic-edge-cache.invalid/station-trip-updates");
   url.searchParams.set("agency", agencyId);
   url.searchParams.set("feeds", JSON.stringify(feeds));
-  url.searchParams.set(
-    "stops",
-    Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join(""),
-  );
+  url.searchParams.set("stops", await stopSetKey(stopIds));
   return new Request(url);
 }
 
@@ -435,26 +439,29 @@ async function readEdgeCachedArrivals(
   if (!response) return undefined;
   const readAt = Number(response.headers.get(READ_AT_HEADER));
   if (!(Date.now() - readAt < maxAgeMs)) return undefined;
-  const entries = (await response.json()) as readonly [string, readonly ArrivalPrediction[]][];
-  if (!Array.isArray(entries)) return undefined;
-  return new Map(entries);
+  return parseStationArrivals(await response.text());
+}
+
+function parseStationArrivals(calls: string): StationArrivals | undefined {
+  const entries = JSON.parse(calls) as readonly [string, readonly ArrivalPrediction[]][];
+  return Array.isArray(entries) ? new Map(entries) : undefined;
 }
 
 async function writeEdgeCachedArrivals(
   agencyId: string,
   feeds: readonly RealtimeFeedConfig[],
   stopIds: ReadonlySet<string>,
-  arrivals: StationArrivals,
+  { calls, readAt }: StationRead,
 ): Promise<void> {
   const cache = getEdgeCache();
   if (!cache) return;
   await cache.put(
     await edgeCacheKey(agencyId, feeds, stopIds),
-    new Response(JSON.stringify([...arrivals.entries()]), {
+    new Response(calls, {
       headers: {
         "Cache-Control": `public, max-age=${STATION_LAST_GOOD_TTL_MS / 1_000}`,
         "Content-Type": "application/json",
-        [READ_AT_HEADER]: String(Date.now()),
+        [READ_AT_HEADER]: String(readAt),
       },
     }),
   );
@@ -727,6 +734,31 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     readonly stale?: boolean;
   };
 
+  const sharedReads = tripFeeds.some(
+    (feed) =>
+      (feed.kind === "trip_updates" || feed.kind === "station_trip_updates") && feed.sharedLastGood,
+  )
+    ? opts.sharedReads
+    : undefined;
+  const shareRead = async (read: StationRead): Promise<void> => {
+    if (!sharedReads) return;
+    await Effect.runPromise(sharedReads.write(await stopSetKey(declaredPlatformIds), read)).catch(
+      (cause) => logger.warn(`${opts.agencyId} station read could not be shared`, { cause }),
+    );
+  };
+  // The Cache API is local to a data centre, so one the operator always refuses never fills its own.
+  const readSharedArrivals = async (): Promise<StationArrivals | undefined> => {
+    if (!sharedReads) return undefined;
+    try {
+      const read = await Effect.runPromise(sharedReads.read(await stopSetKey(declaredPlatformIds)));
+      if (!read || Date.now() - read.readAt >= STATION_LAST_GOOD_TTL_MS) return undefined;
+      return parseStationArrivals(read.calls);
+    } catch (cause) {
+      logger.warn(`${opts.agencyId} shared station read unavailable`, { cause });
+      return undefined;
+    }
+  };
+
   const refreshArrivals = Effect.gen(function* () {
     if (opts.stations.length === 0) {
       return { byStop: new Map() as StationArrivals, stale: false } satisfies StationArrivalsResult;
@@ -987,10 +1019,14 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       };
     }
     if (!partial && !usesStaticPredictions) {
+      const read = { calls: JSON.stringify([...byStop]), readAt: Date.now() };
       yield* Effect.promise(() =>
-        writeEdgeCachedArrivals(opts.agencyId, tripFeeds, declaredPlatformIds, byStop).catch(
-          () => undefined,
-        ),
+        Promise.all([
+          writeEdgeCachedArrivals(opts.agencyId, tripFeeds, declaredPlatformIds, read).catch(
+            () => undefined,
+          ),
+          shareRead(read),
+        ]),
       );
     } else if (firstError !== undefined) {
       logger.warn(`${opts.agencyId} station trip feeds are partial`, {
@@ -1008,12 +1044,13 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
   let arrivalsCache!: ReturnType<typeof createSwrFeedCache<StationArrivalsState>>;
   // Another isolate's complete read is at least as new as this one's, and a new isolate has none.
   const lastGoodArrivals = async (): Promise<StationArrivals> => {
-    const kept = await readEdgeCachedArrivals(
-      opts.agencyId,
-      tripFeeds,
-      declaredPlatformIds,
-      STATION_LAST_GOOD_TTL_MS,
-    ).catch(() => undefined);
+    const kept =
+      (await readEdgeCachedArrivals(
+        opts.agencyId,
+        tripFeeds,
+        declaredPlatformIds,
+        STATION_LAST_GOOD_TTL_MS,
+      ).catch(() => undefined)) ?? (await readSharedArrivals());
     if (!kept) return arrivalsCache.peek().byStop;
     // An old position can't show a vehicle still waiting, so no kept call outlives its time.
     return new Map(

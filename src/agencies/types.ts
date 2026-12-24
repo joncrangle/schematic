@@ -1666,6 +1666,11 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     ...gtfsRtFeedFields,
     kind: Schema.Literal("trip_updates"),
     /**
+     * For an operator that refuses some of Cloudflare's data centres: a refused board lists
+     * the last complete read any other one made, marked stale. Opt-in.
+     */
+    sharedLastGood: Schema.optional(Schema.Literal(true)),
+    /**
      * `drop` removes trips that only repeat the timetable and that no vehicle tracks.
      * `drop-undelayed-trips` removes every trip stating no nonzero delay on any
      * call, for a feed with no positions or comparable timetable. `drop-untracked`
@@ -1749,6 +1754,11 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     ...realtimeFeedCommonFields,
     ...gtfsRtFeedFields,
     kind: Schema.Literal("station_trip_updates"),
+    /**
+     * For an operator that refuses some of Cloudflare's data centres: a refused board lists
+     * the last complete read any other one made, marked stale. Opt-in.
+     */
+    sharedLastGood: Schema.optional(Schema.Literal(true)),
   }),
   Schema.Struct({
     ...realtimeFeedCommonFields,
@@ -3292,6 +3302,7 @@ export interface RealtimeSourceContext {
  * independently so station and nearby boards share the same boarding facts.
  */
 export interface StationsSourceContext {
+  readonly sharedStationReads?: import("~/domain/surface/sharedStationReads").SharedStationReads;
   readonly getNetworkStopIds?: import("~/domain/surface/boarding").NetworkStopLookup;
   readonly getStopNames?: import("~/domain/surface/boarding").StopNameLookup;
   readonly getRouteNames?: import("~/domain/surface/boarding").RouteNameLookup;

@@ -319,6 +319,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                       getRouteTerminals: ctx.getRouteTerminals,
                       getNetworkStopIds: ctx.getNetworkStopIds,
                       getStopNames: ctx.getStopNames,
+                      sharedReads: ctx.sharedStationReads,
                       getRouteNames: ctx.getRouteNames,
                       routeShortNames: manifest.routeShortNames,
                       getDirectionsForTrips: ctx.getDirectionsForTrips,

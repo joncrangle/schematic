@@ -384,6 +384,19 @@ fresh, but a Worker instance whose own read is refused lists it, marked stale,
 because a new instance has no earlier read in memory. A kept call is
 dropped once its time passes, even where the feed has a departure grace.
 
+The Workers edge cache is local to one data centre. Some operators refuse
+requests from certain Cloudflare data centres, with a 403 or 521, while answering
+others. A data centre that is always refused never stores an entry, so its boards
+are empty. Tiered caching sends each board to its own data centre, so one station
+can fail while its neighbours look healthy.
+
+**`sharedLastGood: true`** on the trip feed also keeps the last complete read in
+D1, where every data centre can find it. It is written at most once a minute for
+each set of stops. It is read only when a trip read is refused and the local entry is
+missing, at most once every 12 seconds in each Worker instance. The five-minute limit and
+the stale mark still apply. To check a suspect, run `bunx wrangler tail` and
+compare the last three letters of `cf-ray` on failed and good reads.
+
 ## JSON departure boards
 
 `station_departures` reads an agency JSON endpoint. Its URL or body template

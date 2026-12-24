@@ -96,6 +96,7 @@
         "kind": "trip_updates",
         "url": "https://gtfsrealtime.ridetransit.org/GTFSRealTime/TripUpdate/TripUpdates.pb",
         "format": "protobuf",
+        "sharedLastGood": true,
         "pollIntervalSeconds": 30
       }
     ]
