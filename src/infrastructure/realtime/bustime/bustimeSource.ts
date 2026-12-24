@@ -200,7 +200,9 @@ export async function fetchBusTimeArrivals(
           throw new Error("Invalid BusTime stop board");
         const rows = root.pre ?? [];
         if (!Array.isArray(rows)) throw new Error("Invalid BusTime prediction array");
-        if (rows.length === 0 && text(root.noPredictionMessage) !== "No arrival times")
+        // Both say the stop has no bus coming.
+        const quiet = ["No arrival times", "No service scheduled"];
+        if (rows.length === 0 && !quiet.includes(text(root.noPredictionMessage)))
           throw new Error("Unrecognized empty BusTime board");
         return readRows(rows, (value): ArrivalPrediction | undefined => {
           const row = record(value),
