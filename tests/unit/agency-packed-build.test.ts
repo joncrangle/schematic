@@ -16,8 +16,8 @@ function buildImport(file: string, environment: string): string | undefined {
   (plugin.configResolved as (config: unknown) => void)({ command: "build" });
   const context = { environment: { name: environment }, addWatchFile: () => {} };
   const catalog = join(process.cwd(), "src/agencies/agencyCatalog.ts");
-  const id = (plugin.resolveId as Hook).call(context, file, catalog);
-  return id && (plugin.load as Hook).call(context, id);
+  const id = (plugin.resolveId as unknown as Hook).call(context, file, catalog);
+  return id && (plugin.load as unknown as Hook).call(context, id);
 }
 
 it("packs a server build's manifest without changing what the catalog decodes", () => {
