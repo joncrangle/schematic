@@ -114,6 +114,19 @@ function wantedTrips(tripIdsByRoute: ReadonlyMap<string, readonly string[]>) {
   };
 }
 
+/** Higher than `MAX_SEARCHED_TRIPS` because one day's blocks are much shorter lists. */
+const MAX_SEARCHED_BLOCK_TRIPS = 500;
+
+const JSON_TEXT = String.raw`"(?:[^"\\]|\\.)*"`;
+/** A stored block entry from its trip ID on. A stop or route of the same name doesn't fit. */
+const STORED_RUN = new RegExp(
+  `^${JSON_TEXT},[01],${JSON_TEXT},${JSON_TEXT}(?:,\\[${JSON_TEXT},${JSON_TEXT},[01],\\d+,${JSON_TEXT}\\])?(?=\\])`,
+);
+function storedRun(text: string): readonly unknown[] | undefined {
+  const run = STORED_RUN.exec(text)?.[0];
+  return run === undefined ? undefined : (JSON.parse(`[${run}]`) as unknown[]);
+}
+
 interface TripTerminalRow {
   readonly trip_id: string;
   readonly direction_id: number | string;
@@ -365,38 +378,18 @@ export function makeD1Reads(db: D1DatabaseBinding, opts?: D1ReadsOptions) {
       const found = new Map<string, BlockRunPair>();
       if (routeByTrip.size === 0) return found;
       await ensureSurfaceSchema(db);
-      const readRuns = async (dates: readonly Date[]) => {
-        const missing = [...routeByTrip].filter(([tripId]) => !found.has(tripId));
-        if (missing.length === 0) return [];
-        const result = await db
-          .prepare(`SELECT r.route_id, j.value AS run
-          FROM route_trip_blocks r, json_each(r.trips) j
-          WHERE r.agency_id = ? AND r.route_id IN (SELECT value FROM json_each(?))
-            ${dates.length ? `AND (${dates.map(() => RUNS_ON_SQL).join(" OR ")})` : ""}
-            AND json_extract(j.value, '$[1]') IN (SELECT value FROM json_each(?))`)
-          .bind(
-            agencyId,
-            JSON.stringify([...new Set(missing.map(([, routeId]) => routeId))]),
-            ...dates.flatMap(runsOnParams),
-            JSON.stringify(missing.map(([tripId]) => tripId)),
-          )
-          .all<{ route_id: string; run: string }>();
-        return result.results ?? [];
-      };
-      const addRun = (row: { readonly route_id: string; readonly run: string }) => {
-        const [blockStart, tripId, directionId, firstStopId, lastStopId, next] = JSON.parse(
-          row.run,
-        ) as [string, string, number, string?, string?, [string, string, number, number, string]?];
+      const addRun = (routeId: string, startSeconds: number, run: readonly unknown[]) => {
+        const [tripId, directionId, firstStopId, lastStopId, next] = run as [
+          string,
+          number,
+          string?,
+          string?,
+          [string, string, number, number, string]?,
+        ];
         if (!firstStopId || !lastStopId) return;
         found.set(tripId, {
           lastStopId,
-          own: {
-            tripId,
-            routeId: row.route_id,
-            directionId,
-            startSeconds: Number(blockStart.slice(blockStart.lastIndexOf("|") + 1)),
-            firstStopId,
-          },
+          own: { tripId, routeId, directionId, startSeconds, firstStopId },
           ...(next && {
             next: {
               tripId: next[0],
@@ -408,11 +401,56 @@ export function makeD1Reads(db: D1DatabaseBinding, opts?: D1ReadsOptions) {
           }),
         });
       };
-      // A route filed by date holds months of trips, so only services running about now are opened.
-      const dates = [-1, 0, 1].map((days) => new Date(Date.now() + days * 86_400_000));
-      for (const row of await readRuns(dates)) addRun(row);
+      const secondsOf = (blockStart: string) =>
+        Number(blockStart.slice(blockStart.lastIndexOf("|") + 1));
+      if (routeByTrip.size <= MAX_SEARCHED_BLOCK_TRIPS) {
+        // A route filed by date holds months of trips, so only services running about now are read.
+        const dates = [-1, 0, 1].map((days) => new Date(Date.now() + days * 86_400_000));
+        const searched = await db
+          .prepare(`WITH ${WANTED_TRIPS},
+          runs AS MATERIALIZED (SELECT route_id, trips FROM route_trip_blocks r
+            WHERE r.agency_id = ? AND r.route_id IN (SELECT route_id FROM wanted)
+              AND (${dates.map(() => RUNS_ON_SQL).join(" OR ")})),
+          hits AS (SELECT w.route_id, w.trip_id, r.trips,
+              instr(r.trips, '",' || w.stored || ',') AS at
+            FROM wanted w CROSS JOIN runs r WHERE r.route_id = w.route_id AND at > 0)
+          SELECT route_id, trip_id, substr(trips, max(1, at - 12), min(12, at - 1)) AS block_start,
+            substr(trips, at + 2, 1000) AS run FROM hits`)
+          .bind(
+            JSON.stringify(
+              [...routeByTrip].map(([tripId, routeId]) => [
+                routeId,
+                tripId,
+                JSON.stringify(tripId),
+              ]),
+            ),
+            agencyId,
+            ...dates.flatMap(runsOnParams),
+          )
+          .all<{ route_id: string; trip_id: string; block_start: string; run: string }>();
+        for (const row of searched.results ?? []) {
+          const run = storedRun(row.run);
+          if (run?.[0] === row.trip_id) addRun(row.route_id, secondsOf(row.block_start), run);
+        }
+      }
       // A trip can run on a day its calendar leaves out.
-      for (const row of await readRuns([])) addRun(row);
+      const missing = [...routeByTrip].filter(([tripId]) => !found.has(tripId));
+      if (missing.length === 0) return found;
+      const result = await db
+        .prepare(`SELECT r.route_id, j.value AS run
+        FROM route_trip_blocks r, json_each(r.trips) j
+        WHERE r.agency_id = ? AND r.route_id IN (SELECT value FROM json_each(?))
+          AND json_extract(j.value, '$[1]') IN (SELECT value FROM json_each(?))`)
+        .bind(
+          agencyId,
+          JSON.stringify([...new Set(missing.map(([, routeId]) => routeId))]),
+          JSON.stringify(missing.map(([tripId]) => tripId)),
+        )
+        .all<{ route_id: string; run: string }>();
+      for (const row of result.results ?? []) {
+        const [blockStart, ...run] = JSON.parse(row.run) as [string, ...unknown[]];
+        addRun(row.route_id, secondsOf(blockStart), run);
+      }
       return found;
     });
 
