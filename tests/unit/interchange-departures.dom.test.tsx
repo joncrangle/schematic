@@ -77,6 +77,8 @@ it("combines overlapping boarding stops once and replaces the same station's can
           feedStopIds: ["rail", "bus"],
         },
         { agencyId: "regional", stationName: "Forecourt", feedStopIds: ["shared", "west"] },
+        // A second boarding place in the same hub, sharing no stop with the first.
+        { agencyId: "regional", stationName: "Kerb", feedStopIds: ["kerb"] },
       ],
     },
   ];
@@ -99,6 +101,6 @@ it("combines overlapping boarding stops once and replaces the same station's can
   expect(getFeedStations).toHaveBeenCalledTimes(2);
   expect(getFeedStations.mock.calls.map(([input]) => [input.agencyId, input.stopIds])).toEqual([
     ["local", ["rail", "bus"]],
-    ["regional", ["east", "shared", "west"]],
+    ["regional", ["east", "shared", "west", "kerb"]],
   ]);
 });

@@ -78,6 +78,8 @@ export function resolveStationBoards(
       (board) =>
         board.agencyId === endpoint.agencyId &&
         ((endpoint.stationId !== undefined && board.stationIds.has(endpoint.stationId)) ||
+          // One hub answers for all of an agency's stops there, so they share a board.
+          (endpoint.feedStopIds?.length && board.hubIds.has(hubId)) ||
           endpoint.feedStopIds?.some((id) => board.stopIds.has(id))),
     );
     const board = overlapping[0] ?? {
