@@ -1284,6 +1284,9 @@ with a service board. A multilingual GTFS-RT feed needs only one untagged source
 - **Completeness** applies to the selected language and its same-language
   siblings. A missing translation doesn't make an available fallback stale, but
   a group with no available source still can't prove recovery.
+- **Translated notices** read alike in every language. When one GTFS-RT notice
+  carries several translations, Core rates, dates, scopes and identifies it by
+  the text an English rider sees, then shows each rider their own.
 - **Severity** uses every registered language vocabulary, even when a fallback
   feed differs from the rider's language. Check real category values rather
   than translating them. Parser date tokens keep the operator's language.
