@@ -8,6 +8,7 @@ export function applyAlertFeedIdentity(
     idNamespace?: string;
     stopAliases?: ReadonlyMap<string, string>;
     ignoredStopIds?: readonly string[];
+    networkRouteIds?: readonly string[];
   },
 ): GenericAlert {
   const id = (value: string) => namespaceFeedId(value, options.idNamespace);
@@ -18,6 +19,10 @@ export function applyAlertFeedIdentity(
       : ignored.has(id(value))
         ? undefined
         : (options.stopAliases?.get(id(value)) ?? id(value));
+  const isNetwork = (value: string | undefined) =>
+    value !== undefined && options.networkRouteIds?.includes(value) === true;
+  if (alert.routeIds?.some(isNetwork) || alert.targets?.some(({ routeId }) => isNetwork(routeId)))
+    return { ...alert, id: id(alert.id), routeIds: [], targets: [] };
   return {
     ...alert,
     id: id(alert.id),
