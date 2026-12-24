@@ -2388,9 +2388,15 @@ the operator's whole sentence shows as one notice without a station. Only a sent
 elevators are in service, or that none are out, is an all-clear. Any other wording fails the read.
 
 Set `retriesRefusals: true` on a JSON source whose publisher answers some valid requests with HTTP
-400. A refused read is then tried up to three times, on Workers too, and the refusal isn't held for
-the poll interval. BART's `cmd=elev` needs it: it rejected about half of the requests made with a
+400. A refused read is then tried up to three times, on Workers too. After three refusals in a row
+that Worker instance waits a minute, rather than the poll interval. BART's `cmd=elev` needs it: it rejected about half of the requests made with a
 valid key. That command lists elevators only, so BART's escalators show only from its notices.
+
+Set `sharedLastGood: true` on an outage list whose publisher refuses some data centres or refuses at
+random. The Workers edge cache is local to one data centre, so one that was only ever refused has no
+list to keep. The last complete list is then also kept in D1, in the row store
+[station reads](realtime-feeds.md) use, and any failed read shows the newest copy for up to a day.
+It is written when the list changes and every six hours, never per poll.
 
 An operator's own notice that an elevator or escalator is out of service at a station joins the
 list's outage there, if each has exactly one. The card keeps both wordings.

@@ -10,7 +10,7 @@ interface PollingFeed {
   readonly timeoutMs?: number;
   /** False where one slow document says nothing of the rest of its host. */
   readonly timeoutHoldsHost?: boolean;
-  /** True where an HTTP 400 may pass on the next try, so it isn't held. */
+  /** True where an HTTP 400 may pass on the next try, so only every third in a row is held. */
   readonly retriesRefusals?: boolean;
 }
 interface PolledDocument {
@@ -24,6 +24,8 @@ interface PollEntry {
   readonly startedAt: number;
   readonly pending: Promise<PolledDocument>;
   document?: PolledDocument;
+  /** Refusals in a row, this poll's included if it was refused. */
+  readonly tries: number;
 }
 interface PollingOptions {
   readonly fetch: typeof fetch;
@@ -56,6 +58,9 @@ const LOCAL_BUDGET_EXHAUSTED = "Local feed request budget exhausted";
 const POLL_TIMEOUT_MS = 7_500;
 /** Riders get the unavailable answer at once for this long after a source fails to answer. */
 const UNANSWERED_COOLDOWN_MS = 30_000;
+/** A publisher that refuses at random is asked this often, then left alone for a minute. */
+const REFUSAL_TRIES = 3;
+const REFUSAL_COOLDOWN_MS = 60_000;
 const MAX_CACHE_BYTES = 32 * 1024 * 1024;
 const MAX_CACHE_ENTRIES = 128;
 
@@ -163,7 +168,14 @@ export function createFeedPollingFetch(
       entry === undefined ? Infinity : now() - (entry.document?.observedAt ?? entry.startedAt);
     // Workers never settles a poll whose own request has ended, so none is joined past its timeout.
     const timeoutMs = rule.feed.timeoutMs ?? POLL_TIMEOUT_MS;
-    const reusableMs = entry?.document ? intervalMs : Math.min(intervalMs, timeoutMs);
+    const refusals = rule.feed.retriesRefusals && entry?.document?.status === 400 ? entry.tries : 0;
+    const reusableMs = refusals
+      ? refusals % REFUSAL_TRIES === 0
+        ? REFUSAL_COOLDOWN_MS
+        : 0
+      : entry?.document
+        ? intervalMs
+        : Math.min(intervalMs, timeoutMs);
     if (entry && age >= 0 && age < reusableMs) {
       // Refresh recency so trim evicts idle feeds before frequently read ones.
       memory.delete(key);
@@ -231,7 +243,7 @@ export function createFeedPollingFetch(
         };
         return document;
       })();
-      entry = { startedAt, pending };
+      entry = { startedAt, pending, tries: refusals + 1 };
       memory.delete(key);
       memory.set(key, entry);
       const current = entry;
@@ -240,7 +252,6 @@ export function createFeedPollingFetch(
           // Held failures would shadow the edge copy and turn kernel retries into hits.
           if (
             isRetryableFeedStatus(document.status) ||
-            (rule.feed.retriesRefusals && document.status === 400) ||
             document.statusText === LOCAL_BUDGET_EXHAUSTED
           ) {
             if (memory.get(key) === current) memory.delete(key);
@@ -269,6 +280,7 @@ export function createFeedPollingFetch(
     }
     const document = await waitForPoll(entry.pending, request.signal);
     return registerPolledResponse(response(document), {
+      observedAt: document.observedAt,
       accept: async () => {
         if (!cache || document.status < 200 || document.status >= 300) return;
         try {

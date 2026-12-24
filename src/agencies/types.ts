@@ -792,6 +792,11 @@ export const AlertSourceSchema = Schema.Union([
     equipmentList: Schema.optional(EquipmentListSchema),
     /** The publisher answers some valid requests with HTTP 400, so a refused one is asked again. */
     retriesRefusals: Schema.optional(Schema.Literal(true)),
+    /**
+     * For an outage list whose publisher refuses some of Cloudflare's data centres: a failed read
+     * shows the last complete list any other one read, marked stale. Opt-in.
+     */
+    sharedLastGood: Schema.optional(Schema.Literal(true)),
     /** The Connexionz project (operator) whose notices this source reads. */
     projectTag: Schema.optional(Schema.Int),
     /** InfoWeb stops whose boards together list every line, for a planner with no notice list. */
@@ -825,6 +830,8 @@ export const AlertSourceSchema = Schema.Union([
           path: ["equipmentList"],
           issue: "is required by, and only for, equipment-outages",
         };
+      if (source.sharedLastGood && !isEquipment)
+        return { path: ["sharedLastGood"], issue: "is only for equipment-outages" };
       if ((source.partialOnFailure === true) !== isEquipment)
         return {
           path: ["partialOnFailure"],
@@ -3563,6 +3570,7 @@ export interface ProviderRuntimeContext {
   readonly requestCache?: RequestScopedEffectCache;
   readonly alertSourceTypes?: readonly AlertSource["type"][];
   readonly keepFailedAlertPages?: boolean;
+  readonly sharedStationReads?: import("~/domain/surface/sharedStationReads").SharedStationReads;
   readonly fetch: typeof fetch;
   readonly now: () => number;
   readonly locale?: UiLocale;

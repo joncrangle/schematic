@@ -130,6 +130,7 @@ export function createAgencyRuntime(
       devProxyOrigin: context.devProxyOrigin,
       alertSourceTypes: context.alertSourceTypes,
       keepFailedAlertPages: context.keepFailedAlertPages,
+      sharedStationReads: context.sharedStationReads,
       alertConditionalCache: context.alertConditionalCache,
       alertHostLimiter: context.alertHostLimiter,
       requestCache: requestCache ?? context.requestCache,
