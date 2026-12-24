@@ -4,21 +4,26 @@ import type { BlockTripLookup, SourceAgencyScopeLookup } from "~/domain/surface/
 import { createFeedPollingFetch } from "../feedPolling";
 import { fetchDecodedFeeds } from "../fetchDecodedFeeds";
 
-export interface BusTimeOptions {
-  readonly agencyId: string;
+interface PollOptions {
   readonly fetch: typeof fetch;
   readonly now?: () => number;
   readonly getSecret?: (name: string) => string | undefined;
   readonly devProxyOrigin?: string;
+  /** Null skips the shared edge copy, whose two calls a read of many documents can't afford. */
+  readonly edgeCache?: null;
+}
+
+export interface BusTimeOptions extends PollOptions {
+  readonly agencyId: string;
   readonly getSourceAgencyScope?: SourceAgencyScopeLookup;
   readonly getTripsByBlockStart?: BlockTripLookup;
 }
 
 /** One shared, cached read whose observation time is the response's own clock. */
 export async function pollBusTime<T>(
-  feed: Extract<RealtimeFeedConfig, { kind: "bustime" }>,
+  feed: Extract<RealtimeFeedConfig, { kind: "bustime" | "route_stop_etas" }>,
   url: string,
-  options: BusTimeOptions,
+  options: PollOptions,
   decode: (bytes: Uint8Array, observedAt: number) => T,
 ): Promise<{ document: T; observedAt: number }> {
   const now = options.now ?? Date.now;
@@ -28,6 +33,7 @@ export async function pollBusTime<T>(
     {
       now,
       devProxyOrigin: options.devProxyOrigin,
+      edgeCache: options.edgeCache,
       fetch: (async (input, init) => {
         const response = await options.fetch(input, init);
         if (Number.isFinite(Date.parse(response.headers.get("Date") ?? ""))) return response;

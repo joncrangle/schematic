@@ -6,6 +6,7 @@ import { fetchPassioArrivals, fetchPassioBoardArrivals } from "./passio/passioSo
 import { fetchHubupArrivals } from "./hubup/hubupSource";
 import { createZenbusStationsSource } from "./zenbus/zenbusSource";
 import { fetchArrivalPages } from "./arrivalPages";
+import { fetchRouteStopEtas } from "./routeStopEtas";
 import { fetchInfoWebArrivals } from "./infoweb/infowebSource";
 import { fetchTripSparkArrivals } from "./tripspark/tripsparkSource";
 import { fetchBusTimeArrivals } from "./bustime/bustimeSource";
@@ -694,6 +695,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
   const tripspark = opts.feeds.find((feed) => feed.kind === "tripspark");
   const infoweb = opts.feeds.find((feed) => feed.kind === "infoweb");
   const arrivalPages = opts.feeds.find((feed) => feed.kind === "arrival_pages");
+  const routeStopEtas = opts.feeds.find((feed) => feed.kind === "route_stop_etas");
   const bustime = opts.feeds.find((feed) => feed.kind === "bustime");
   const connexionz = opts.feeds.find((feed) => feed.kind === "connexionz");
   const connexionzBoards = opts.feeds.find((feed) => feed.kind === "connexionz_boards");
@@ -806,6 +808,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         tripspark !== undefined ||
         infoweb !== undefined ||
         arrivalPages !== undefined ||
+        routeStopEtas !== undefined ||
         bustime !== undefined ||
         connexionz !== undefined ||
         samsara !== undefined ||
@@ -1372,7 +1375,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         !connexionzBoards &&
         !tripspark &&
         !infoweb &&
-        !arrivalPages) ||
+        !arrivalPages &&
+        !routeStopEtas) ||
       station.platformIds.length === 0
     ) {
       return Effect.succeed({ byStop: new Map(), stale: false });
@@ -1410,7 +1414,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
             connexionzBoards ||
             tripspark ||
             infoweb ||
-            arrivalPages
+            arrivalPages ||
+            routeStopEtas
           ) {
             const arrivalOptions = {
               ...opts,
@@ -1495,7 +1500,12 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                                                 })
                                               : swiv
                                                 ? fetchSwivArrivals(swiv, arrivalOptions)
-                                                : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
+                                                : routeStopEtas
+                                                  ? fetchRouteStopEtas(
+                                                      routeStopEtas,
+                                                      arrivalOptions,
+                                                    )
+                                                  : fetchSwiftlyArrivals(swiftly!, arrivalOptions));
             const byStop = new Map<string, ArrivalPrediction[]>();
             for (const arrival of result.arrivals) {
               const rows = byStop.get(arrival.stopId!) ?? [];
