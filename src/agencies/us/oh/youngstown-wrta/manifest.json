@@ -1,0 +1,239 @@
+{
+  "id": "youngstown-wrta",
+  "name": "Western Reserve Transit Authority",
+  "shortName": "WRTA",
+  "serviceArea": "Youngstown, Ohio",
+  "brandColor": "#003F75",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "oh"
+  },
+  "bounds": [
+    {
+      "minLat": 40.97,
+      "maxLat": 41.25,
+      "minLon": -80.9,
+      "maxLon": -80.57
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Federal Station",
+      "lat": 41.0997,
+      "lon": -80.6495
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "2", "3", "4", "5", "7", "8", "9"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Western Reserve Transit Authority",
+    "url": "https://www.wrtaonline.com/about/gtfs-feed/",
+    "license": "WRTA offers its GTFS feed to developers on its website. No licence or terms of reuse were stated.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "WRTA GTFS",
+        "url": "https://myvalleystops.wrtaonline.com/InfoPoint/gtfs-zip.ashx",
+        "cacheFileName": "youngstown-wrta-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#003F75",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://myvalleystops.wrtaonline.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://myvalleystops.wrtaonline.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30,
+        "stopSequenceZero": "published"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "infopoint-public-messages",
+      "url": "https://myvalleystops.wrtaonline.com/InfoPoint/rest/PublicMessages/GetAllMessages",
+      "language": "en",
+      "coverage": "partial"
+    },
+    {
+      "type": "gtfs-rt",
+      "url": "https://myvalleystops.wrtaonline.com/InfoPoint/GTFS-Realtime.ashx?Type=Alert",
+      "format": "protobuf",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "coverage": "partial"
+    },
+    {
+      "type": "rss",
+      "url": "https://www.wrtaonline.com/feed/",
+      "maxAgeMinutes": 20160,
+      "descriptionField": "content:encoded",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en",
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "lineIds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "56",
+      "57",
+      "80"
+    ],
+    "rules": [
+      {
+        "priority": 700,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\ball (?:(?:bus|transit|fixed[- ]route|scheduled) )*(?:services?|routes|buses) (?:(?:is|are|has been|have been|will be) )?(?:suspended|cancell?ed)\\b(?!\\s+(?:on route|at|along|past|beyond|via|between)\\b)",
+            "^(?![\\s\\S]*(?:\\broutes?\\s*#?\\s*\\d|#\\s*\\d|\\bline \\d|\\btrips?\\b))[\\s\\S]*(?:\\bno (?:(?:bus|transit) )?(?:service|buses) (?:(?:will (?:operate|run)|is (?:being )?(?:operating|provided)) )?(?:today|tonight|until further notice)\\b(?!\\s+(?:on route|at|along|past|beyond|via|between)\\b)|\\bno buses (?:(?:will|are) )?(?:operat|run)\\w*\\b(?!\\s+(?:on|at|to|along|past|beyond|via|between)\\b)|(?<!\\b(?:paratransit|shuttle|trolley|flex|express|dial-a-ride|on-demand) )\\b(?:bus )?service (?:(?:has been|is|was|will be) )?(?:suspended|cancell?ed) (?:today\\b|tonight\\b|until further notice\\b|for the (?:rest|remainder) of\\b)(?!\\s+(?:on route|at|along|past|beyond|via|between)\\b)|\\b(?:wrta|western reserve transit authority|we) (?:is|are|will be) closed (?:today\\b|tonight\\b|due to (?:the )?(?:weather|snow|ice)\\b))"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(?:no service|suspended|suspension|route cancelled|route canceled|routes cancelled|routes canceled|service cancelled|service canceled|service is cancelled|service is canceled|not running|will not be running|not operating|will not run|will not operate)\\b(?!\\s+(?:via|past|beyond)\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 500,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|delays?|delayed|no longer (be )?(stop\\w*|enter\\w*|servic\\w*))\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 450,
+        "match": {
+          "textPatterns": ["\\bservice hours\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["cancelled", "canceled", "cancellation", "delay", "delays", "delayed"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 55,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(?:not\\s+(?:be\\s+)?(?:running|operating)|will\\s+not\\s+(?:run|operate)|(?:buses|trips)\\s+do\\s+not\\s+run)\\s+(?:past|beyond)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": ["detour", "detours", "detoured", "reroute", "reroutes", "rerouted"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "WRTA is closed on the following holidays: Christmas Day",
+        "url": "https://www.wrtaonline.com/services/general-info-hours/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "WRTA is closed on the following holidays: New Year’s Day",
+        "url": "https://www.wrtaonline.com/services/general-info-hours/"
+      }
+    ]
+  }
+}
