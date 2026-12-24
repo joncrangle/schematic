@@ -24,6 +24,7 @@ import {
   fetchMappedStationDepartures,
 } from "./mappedStationDepartures";
 import { resolveFeedTrips } from "./scheduledTripJoin";
+import { knownRouteTest, unknownRoutes } from "./unknownRoutes";
 import { gtfsRealtimeBytes } from "./gtfsRealtimePascalJson";
 import {
   staticTripFact,
@@ -1583,6 +1584,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
   const canonicalDepartureRouteIds = new Set(
     opts.stations.flatMap((station) => station.departureRouteIds ?? []),
   );
+  const isKnownRoute = knownRouteTest(opts.stations, opts.routeLineMap);
   const stationByStop = new Map<string, SchematicStationIndexEntry>();
   for (const station of opts.stations)
     for (const stopId of station.platformIds)
@@ -1786,6 +1788,14 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       stations.forEach((station, index) => {
         if (stationResults[index]?.stale) staleStationIds.add(station.id);
       });
+      const unrouted = unknownRoutes([...tripArrivals.byStop.values()].flat(), isKnownRoute);
+      if (unrouted) {
+        for (const station of stations) staleStationIds.add(station.id);
+        logger.warn(`${opts.agencyId} live trips are mostly on unknown routes`, {
+          agencyId: opts.agencyId,
+          routeIds: unrouted.slice(0, 8),
+        });
+      }
       const keepPrediction = (routeId: string): boolean =>
         opts.predictionFilter ? opts.predictionFilter(routeId) : true;
       for (const result of [tripArrivals, ...stationResults]) {

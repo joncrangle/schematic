@@ -55,6 +55,8 @@ import {
   splitListedLoss,
   standingList,
   suspendedDays,
+  headedSuspension,
+  headlinesClosedDay,
   allServiceSuspended,
   withDatedWeekdays,
   withLinksApart,
@@ -608,7 +610,7 @@ function withoutSuspendedDays(text: string, agency: Agency): string {
     .flatMap((line) => {
       if (!/\bsuspend/iu.test(line)) return [line];
       return sentencesOf(line).flatMap((sentence) => {
-        const read = suspendedDays(sentence);
+        const read = suspendedDays(sentence) ?? headedSuspension(sentence);
         if (read && isAgencyService(read.subject, agency)) return read.sentences;
         return [allServiceSuspended(sentence) ?? sentence];
       });
@@ -1438,7 +1440,9 @@ function sentenceClosures(
   };
   const body = firstRead.map(reread);
   const headings =
-    isTitleRead || (isUndeclared && restatesClosure(title, bodyDays, agency))
+    isTitleRead ||
+    headlinesClosedDay(title, bodyDays, agency.jurisdiction?.country) ||
+    (isUndeclared && restatesClosure(title, bodyDays, agency))
       ? []
       : sentencesOf(withPlainDays(title, ""))
           .flatMap(withNamedDays)

@@ -233,47 +233,6 @@
     ]
   },
   {
-    "id": "amtrak-benton-area-transit-lincoln-county-transit-linn-shuttle-albanyamtrak",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Albany Amtrak Station",
-        "feedStopIds": [
-          "ALY"
-        ]
-      },
-      {
-        "agencyId": "benton-area-transit",
-        "stationName": "Albany Amtrak Station",
-        "stationId": "albany-amtrak-station"
-      },
-      {
-        "agencyId": "lincoln-county-transit",
-        "stationName": "Albany Amtrak Station",
-        "stationId": "albany-amtrak-station"
-      },
-      {
-        "agencyId": "linn-shuttle",
-        "stationName": "Albany Amtrak Station",
-        "stationId": "albany-amtrak-station"
-      }
-    ],
-    "badgeOffsets": {
-      "benton-area-transit": {
-        "dx": 0,
-        "dy": -28
-      },
-      "lincoln-county-transit": {
-        "dx": 0,
-        "dy": -28
-      },
-      "linn-shuttle": {
-        "dx": 0,
-        "dy": -28
-      }
-    }
-  },
-  {
     "id": "amtrak-burbank-bus-burbankamtrak",
     "endpoints": [
       {
@@ -7494,6 +7453,79 @@
     ]
   },
   {
+    "id": "flixbus-us-merced-the-bus-stanislaus-regional-transit-turlock-transit-turlocktranspo",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Turlock (Sinclair)",
+        "feedStopIds": [
+          "c21dd70b-e38b-43dd-9d07-018118da3d5c"
+        ]
+      },
+      {
+        "agencyId": "merced-the-bus",
+        "stationName": "Turlock Transpo",
+        "stationId": "turlock-transpo"
+      },
+      {
+        "agencyId": "stanislaus-regional-transit",
+        "stationName": "Turlock Transit Center",
+        "stationId": "turlock"
+      },
+      {
+        "agencyId": "turlock-transit",
+        "stationName": "Roger K. Fall Transit Center",
+        "stationId": "transit-center"
+      }
+    ],
+    "excludedPairs": [
+      {
+        "left": {
+          "agencyId": "flixbus-us",
+          "stationName": "Turlock (Sinclair)",
+          "feedStopIds": [
+            "c21dd70b-e38b-43dd-9d07-018118da3d5c"
+          ]
+        },
+        "right": {
+          "agencyId": "stanislaus-regional-transit",
+          "stationName": "Turlock Transit Center",
+          "stationId": "turlock"
+        }
+      },
+      {
+        "left": {
+          "agencyId": "flixbus-us",
+          "stationName": "Turlock (Sinclair)",
+          "feedStopIds": [
+            "c21dd70b-e38b-43dd-9d07-018118da3d5c"
+          ]
+        },
+        "right": {
+          "agencyId": "merced-the-bus",
+          "stationName": "Turlock Transpo",
+          "stationId": "turlock-transpo"
+        }
+      }
+    ],
+    "badgeOffsets": {
+      "turlock-transit": {
+        "dx": -71,
+        "dy": 56,
+        "layout": "vertical"
+      },
+      "merced-the-bus": {
+        "dx": 96,
+        "dy": 0,
+        "layout": "vertical"
+      },
+      "stanislaus-regional-transit": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
     "id": "flixbus-us-metro-stl-lambertairport1",
     "endpoints": [
       {
@@ -8383,7 +8415,7 @@
     ]
   },
   {
-    "id": "flixbus-us-san-joaquin-rtd-tracytransit",
+    "id": "flixbus-us-san-joaquin-rtd-tracer-tracytransit",
     "endpoints": [
       {
         "agencyId": "flixbus-us",
@@ -8396,8 +8428,23 @@
         "agencyId": "san-joaquin-rtd",
         "stationName": "Tracy Transit Station",
         "stationId": "tracy"
+      },
+      {
+        "agencyId": "tracer",
+        "stationName": "Tracy Transit Station",
+        "stationId": "tracy-transit-station"
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "tracer": {
+        "dx": 97.85,
+        "dy": -28
+      },
+      "san-joaquin-rtd": {
+        "dx": 28,
+        "dy": 28
+      }
+    }
   },
   {
     "id": "flixbus-us-sarta-cornerstonetransitcenter",

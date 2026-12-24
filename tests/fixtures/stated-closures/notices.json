@@ -3188,6 +3188,20 @@
         }
       ],
       "reads": ["notice REDUCED_SERVICE", "2026-12-25 closed routes 2,2N,72 NO_SERVICE"]
+    },
+    {
+      "agency": "fat",
+      "now": "2027-01-14T12:00",
+      "title": "MLK Day: Service suspended",
+      "description": "Monday, January 18th - FAT service will be suspended in honor of Martin Luther King Jr.'s birthday. We look forward to serving you again when normal service resumes Tuesday, January 19th.",
+      "reads": ["notice read", "2027-01-18 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "fat",
+      "now": "2027-09-02T12:00",
+      "title": "Labor Day: Service suspended",
+      "description": "Monday, September 6th - FAT service is suspended in observance on Labor Day.",
+      "reads": ["notice read", "2027-09-06 closed everywhere NO_SERVICE"]
     }
   ]
 }

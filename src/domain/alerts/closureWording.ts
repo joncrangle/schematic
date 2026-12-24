@@ -1400,6 +1400,21 @@ function compileSuspension() {
       String.raw`^all (?<what>(?:(?:bus|transit|public) ){0,2})(?:services?|buses|routes) (?:will be|is|are) suspended (?:on )?(?<days>${item}(?:(?:,? (?:and|&) |, )(?:on )?${item}){0,5})$`,
       "iu",
     ),
+    /**
+     * A day that heads its own loss: "Monday, January 18th - FT service will be suspended in
+     * honor of Martin Luther King Jr.'s birthday." Only a holiday may follow as the reason.
+     */
+    headedSuspension: new GatedPattern(
+      / suspended/iu,
+      String.raw`^(?<date>${WEEKDAY}, ${MONTH} \d{1,2}(?:st|nd|rd|th)?(?:, \d{4})?) ?[-\u2013\u2014] ?(?:please be advised that )?(?<subject>${words}) (?:is|will be) suspended(?: (?:in (?:observance|observation|honou?r) (?:of|on)|for) (?:${HOLIDAY}|(?:dr\.? )?martin luther king(?:,? jr\.?)?['\u2019]s birthday))?$`,
+      "iu",
+    ),
+    /** A title naming only a holiday and the stop, as in "MLK Day: Service suspended". */
+    holidayHeadline: new GatedPattern(
+      / suspended/iu,
+      String.raw`^(?<holiday>${HOLIDAY}): service suspended$`,
+      "iu",
+    ),
     wasteCollection: new GatedPattern(
       / (?:collection|pickup) will /iu,
       String.raw`^${collection} will (?:continue|remain|operate|run) on (?:its|the|a) (?:normal|regular) schedule(?: during the holiday season)?(?:,? including [^.;:]+)?$`,
@@ -1451,6 +1466,24 @@ export function allServiceSuspended(sentence: string) {
     isHolidaysOwn(withoutWeekday(groups!.date!), groups!.holiday!),
   );
   return isDated ? `No ${what}service on ${days}.` : undefined;
+}
+
+/** Reads a day heading its own suspension as no service on that day. */
+export function headedSuspension(sentence: string) {
+  const { subject, date } =
+    suspensionWording().headedSuspension.exec(bareOf(sentence))?.groups ?? {};
+  return date ? { subject: subject!, sentences: [`No service on ${date}.`] } : undefined;
+}
+
+/** True for a title naming only the stop and a holiday that falls on one of the closed days. */
+export function headlinesClosedDay(
+  title: string,
+  days: readonly number[],
+  country: string | undefined,
+) {
+  const headline = suspensionWording().holidayHeadline.exec(bareOf(title).replace("’", "'"));
+  const listed = LISTED_HOLIDAYS.find(([name]) => name.test(headline?.groups?.holiday ?? ""));
+  return !!listed && days.some((day) => listed[1](new Date(day).getUTCFullYear(), country) === day);
 }
 
 /** Drops what a city's holiday notice says about rubbish, whose closed days aren't the buses'. */

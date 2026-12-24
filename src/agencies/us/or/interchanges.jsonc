@@ -55,6 +55,142 @@
     }
   },
   {
+    "id": "albany-transit-benton-area-transit-corvallis-transit-9thcircle",
+    "endpoints": [
+      {
+        "agencyId": "albany-transit",
+        "stationName": "9th & Circle",
+        "stationId": "circle-9th",
+        "feedStopIds": [
+          "801609",
+          "802221"
+        ]
+      },
+      {
+        "agencyId": "benton-area-transit",
+        "stationName": "Circle Blvd",
+        "stationId": "circle-blvd",
+        "feedStopIds": [
+          "26307",
+          "2662818"
+        ]
+      },
+      {
+        "agencyId": "corvallis-transit",
+        "stationName": "9th & Circle",
+        "stationId": "9th-st-circle-blvd",
+        "feedStopIds": [
+          "247",
+          "7",
+          "73"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "corvallis-transit": {
+        "dx": 52,
+        "dy": -48,
+        "layout": "vertical"
+      },
+      "albany-transit": {
+        "dx": 50,
+        "dy": 28,
+        "layout": "vertical"
+      },
+      "benton-area-transit": {
+        "dx": -50,
+        "dy": -36,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
+    "id": "albany-transit-benton-area-transit-corvallis-transit-9thstbuchananave",
+    "endpoints": [
+      {
+        "agencyId": "albany-transit",
+        "stationName": "9th & Fremont Ave - Avery Square",
+        "feedStopIds": [
+          "802010"
+        ]
+      },
+      {
+        "agencyId": "benton-area-transit",
+        "stationName": "NW 9th St & NW Buchanan Ave",
+        "feedStopIds": [
+          "26310",
+          "3879417"
+        ]
+      },
+      {
+        "agencyId": "corvallis-transit",
+        "stationName": "9th St & Buchanan Ave",
+        "stationId": "9th-st-buchanan-ave"
+      }
+    ]
+  },
+  {
+    "id": "albany-transit-benton-area-transit-corvallis-transit-lincoln-county-transit-philomath-connection-osu",
+    "endpoints": [
+      {
+        "agencyId": "albany-transit",
+        "stationName": "OSU",
+        "stationId": "osu"
+      },
+      {
+        "agencyId": "benton-area-transit",
+        "stationName": "OSU McNary Hall",
+        "stationId": "osu-mcnary-hall"
+      },
+      {
+        "agencyId": "corvallis-transit",
+        "stationName": "OSU · 15th St",
+        "stationId": "osu-15th-st",
+        "feedStopIds": [
+          "192",
+          "193"
+        ]
+      },
+      {
+        "agencyId": "lincoln-county-transit",
+        "stationName": "Oregon State University (McNary Hall)",
+        "feedStopIds": [
+          "4245234"
+        ]
+      },
+      {
+        "agencyId": "philomath-connection",
+        "stationName": "OSU · 15th St",
+        "stationId": "osu-15th-st",
+        "feedStopIds": [
+          "193"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "benton-area-transit": {
+        "dx": 0,
+        "dy": -48,
+        "layout": "vertical"
+      },
+      "corvallis-transit": {
+        "dx": 0,
+        "dy": -56,
+        "layout": "vertical"
+      },
+      "albany-transit": {
+        "dx": -75,
+        "dy": -56,
+        "layout": "vertical"
+      },
+      "philomath-connection": {
+        "dx": -50,
+        "dy": 0,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
     "id": "albany-transit-benton-area-transit-lincoln-county-transit-northalbanyparkride",
     "endpoints": [
       {
@@ -218,142 +354,6 @@
     }
   },
   {
-    "id": "albany-transit-benton-area-transit-corvallis-transit-9thstbuchananave",
-    "endpoints": [
-      {
-        "agencyId": "albany-transit",
-        "stationName": "9th & Fremont Ave - Avery Square",
-        "feedStopIds": [
-          "802010"
-        ]
-      },
-      {
-        "agencyId": "benton-area-transit",
-        "stationName": "NW 9th St & NW Buchanan Ave",
-        "feedStopIds": [
-          "26310",
-          "3879417"
-        ]
-      },
-      {
-        "agencyId": "corvallis-transit",
-        "stationName": "9th St & Buchanan Ave",
-        "stationId": "9th-st-buchanan-ave"
-      }
-    ]
-  },
-  {
-    "id": "albany-transit-benton-area-transit-corvallis-transit-9thcircle",
-    "endpoints": [
-      {
-        "agencyId": "albany-transit",
-        "stationName": "9th & Circle",
-        "stationId": "circle-9th",
-        "feedStopIds": [
-          "801609",
-          "802221"
-        ]
-      },
-      {
-        "agencyId": "benton-area-transit",
-        "stationName": "Circle Blvd",
-        "stationId": "circle-blvd",
-        "feedStopIds": [
-          "26307",
-          "2662818"
-        ]
-      },
-      {
-        "agencyId": "corvallis-transit",
-        "stationName": "9th & Circle",
-        "stationId": "9th-st-circle-blvd",
-        "feedStopIds": [
-          "247",
-          "7",
-          "73"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "corvallis-transit": {
-        "dx": 52,
-        "dy": -48,
-        "layout": "vertical"
-      },
-      "albany-transit": {
-        "dx": 50,
-        "dy": 28,
-        "layout": "vertical"
-      },
-      "benton-area-transit": {
-        "dx": -50,
-        "dy": -36,
-        "layout": "vertical"
-      }
-    }
-  },
-  {
-    "id": "albany-transit-benton-area-transit-corvallis-transit-lincoln-county-transit-philomath-connection-osu",
-    "endpoints": [
-      {
-        "agencyId": "albany-transit",
-        "stationName": "OSU",
-        "stationId": "osu"
-      },
-      {
-        "agencyId": "benton-area-transit",
-        "stationName": "OSU McNary Hall",
-        "stationId": "osu-mcnary-hall"
-      },
-      {
-        "agencyId": "corvallis-transit",
-        "stationName": "OSU · 15th St",
-        "stationId": "osu-15th-st",
-        "feedStopIds": [
-          "192",
-          "193"
-        ]
-      },
-      {
-        "agencyId": "lincoln-county-transit",
-        "stationName": "Oregon State University (McNary Hall)",
-        "feedStopIds": [
-          "4245234"
-        ]
-      },
-      {
-        "agencyId": "philomath-connection",
-        "stationName": "OSU · 15th St",
-        "stationId": "osu-15th-st",
-        "feedStopIds": [
-          "193"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "benton-area-transit": {
-        "dx": 0,
-        "dy": -48,
-        "layout": "vertical"
-      },
-      "corvallis-transit": {
-        "dx": 0,
-        "dy": -56,
-        "layout": "vertical"
-      },
-      "albany-transit": {
-        "dx": -75,
-        "dy": -56,
-        "layout": "vertical"
-      },
-      "philomath-connection": {
-        "dx": -50,
-        "dy": 0,
-        "layout": "vertical"
-      }
-    }
-  },
-  {
     "id": "benton-area-transit-corvallis-transit-lincoln-county-transit-philomath-connection-philomathblvd53rdst",
     "endpoints": [
       {
@@ -479,7 +479,7 @@
     ],
     "badgeOffsets": {
       "benton-area-transit": {
-        "dx": -28,
+        "dx": 0,
         "dy": -28
       },
       "philomath-connection": {
@@ -1164,33 +1164,6 @@
       "corvallis-transit": {
         "dx": 0,
         "dy": 44
-      },
-      "philomath-connection": {
-        "dx": 0,
-        "dy": 28
-      }
-    }
-  },
-  {
-    "id": "corvallis-transit-philomath-connection-monroeavekingsblvd",
-    "endpoints": [
-      {
-        "agencyId": "corvallis-transit",
-        "stationName": "Monroe Ave & Kings Blvd",
-        "stationId": "monroe-ave-kings-blvd"
-      },
-      {
-        "agencyId": "philomath-connection",
-        "stationName": "NW Monroe Ave & SW 14th St",
-        "feedStopIds": [
-          "312"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "corvallis-transit": {
-        "dx": -78.75,
-        "dy": -28
       },
       "philomath-connection": {
         "dx": 0,
