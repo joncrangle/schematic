@@ -7122,13 +7122,13 @@
     "startran": {
       "sourceHash": "e56445a734661c17460f5e7d032d3990a3a1cdecb39cac6e9482c2fbc2d91714",
       "serviceDates": {
-        "from": "20261226",
+        "from": "20260827",
         "to": "20271231"
       },
       "packs": [
         {
-          "hash": "e6f8366258b32fd90273f36fa368276e7a81ec63b6bc1cfe8b79b4a9ba63559b",
-          "bytes": 60175
+          "hash": "57317c2442152a224802f30e35267a4538a81c71ec54145289937fa866eca0ed",
+          "bytes": 96542
         }
       ],
       "routes": {
