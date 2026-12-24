@@ -18,6 +18,14 @@ export function useSeededRouteNames(
       ),
     ),
   );
+  return useRouteCatalogNames(agencyId, needed);
+}
+
+/** Seeded short names from the agency's route catalog, fetched once when first needed. */
+export function useRouteCatalogNames(
+  agencyId: Accessor<string | undefined>,
+  needed: Accessor<boolean>,
+): Accessor<SeededShortName> {
   const queryKey = () => ["routes-catalog", agencyId() ?? ""] as const;
   useQuery(
     () => ({
