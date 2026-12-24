@@ -137,6 +137,56 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "The following lines will be in service: JAZZ A, JAZZ B, 1, 2, 5, 20, 23, 41, and 49. All line 5 trips will provide special service to CHOMP. All other lines will not be in service on Christmas Day and New Year’s Day.",
+        "url": "https://mst.org/news_items/mst-to-provide-limited-bus-service-for-the-holiday-season-4/",
+        "routeIds": [
+          "007",
+          "008",
+          "018",
+          "024",
+          "028",
+          "029",
+          "042",
+          "043",
+          "044",
+          "045",
+          "046",
+          "059",
+          "061",
+          "084",
+          "091",
+          "094",
+          "095"
+        ]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "The following lines will be in service: JAZZ A, JAZZ B, 1, 2, 5, 20, 23, 41, and 49. All line 5 trips will provide special service to CHOMP. All other lines will not be in service on Christmas Day and New Year’s Day.",
+        "url": "https://mst.org/news_items/mst-to-provide-limited-bus-service-for-the-holiday-season-4/",
+        "routeIds": [
+          "007",
+          "008",
+          "018",
+          "024",
+          "028",
+          "029",
+          "042",
+          "043",
+          "044",
+          "045",
+          "046",
+          "059",
+          "061",
+          "084",
+          "091",
+          "094",
+          "095"
+        ]
+      }
+    ],
     "lineIds": ["020", "023", "029", "059", "084", "901", "902"],
     "routeLineMap": {
       "JZA": "901",

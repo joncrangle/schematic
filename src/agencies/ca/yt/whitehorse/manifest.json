@@ -79,6 +79,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "City offices are closed and most services are not operating today. Closures include the Frank Slim Building, the Canada Games Centre, the Waste Management Facility, and Transit.",
+        "url": "https://www.whitehorse.ca/event/christmas-day-4/"
+      }
+    ],
     "lineIds": ["101", "102", "201", "302", "401"],
     "routeLineMap": {
       "TL-46": "101",

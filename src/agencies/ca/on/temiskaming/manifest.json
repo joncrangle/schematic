@@ -84,6 +84,18 @@
     "2": "2"
   },
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Please note that there is no service on Statutory Holidays, unless otherwise posted. New Years Day Family Day Good Friday Christmas Day",
+        "url": "https://www.temiskamingshores.ca/living-here/transit/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Please note that there is no service on Statutory Holidays, unless otherwise posted. New Years Day Family Day Good Friday Christmas Day",
+        "url": "https://www.temiskamingshores.ca/living-here/transit/"
+      }
+    ],
     "lineIds": ["transit"],
     "routeLineMap": {
       "1": "transit",

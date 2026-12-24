@@ -117,6 +117,18 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Holiday Schedule for Fixed Route Services Transportation will not be provided on the following holidays: New Year’s Day MLK Jr. Day Good Friday Memorial Day Independence Day Labor Day Thanksgiving Christmas Day",
+        "url": "https://www.wstransit.com/holidayschedule"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Holiday Schedule for Fixed Route Services Transportation will not be provided on the following holidays: New Year’s Day MLK Jr. Day Good Friday Memorial Day Independence Day Labor Day Thanksgiving Christmas Day",
+        "url": "https://www.wstransit.com/holidayschedule"
+      }
+    ],
     "lineIds": ["83", "86", "87", "89", "94", "103", "105", "107"],
     "routeLineMap": {
       "6371": "83",
