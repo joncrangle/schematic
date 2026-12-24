@@ -1838,6 +1838,326 @@
     ]
   },
   {
+    "id": "downtown-connection-mta-bus-gatewayplaza",
+    "endpoints": [
+      {
+        "agencyId": "downtown-connection",
+        "stationName": "Gateway Plaza",
+        "stationId": "gateway-plaza"
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "SOUTH END AV/GATEWAY PLAZA",
+        "feedStopIds": [
+          "405124"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "downtown-connection-mta-bus-mta-subway-batteryplthirdpl",
+    "endpoints": [
+      {
+        "agencyId": "downtown-connection",
+        "stationName": "Battery Pl & Third Pl",
+        "stationId": "battery-third-pl",
+        "feedStopIds": [
+          "208867",
+          "208868",
+          "208869",
+          "208995",
+          "208999",
+          "209000"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "BATTERY PL/3 PL",
+        "feedStopIds": [
+          "404979",
+          "404986"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Rector St",
+        "feedStopIds": [
+          "139N",
+          "139S",
+          "R26N",
+          "R26S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "downtown-connection-mta-bus-mta-subway-fultonst",
+    "endpoints": [
+      {
+        "agencyId": "downtown-connection",
+        "stationName": "Fulton St",
+        "stationId": "fulton-st",
+        "feedStopIds": [
+          "208859",
+          "208886"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "PEARL ST/FULTON ST",
+        "feedStopIds": [
+          "403590",
+          "404850"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Fulton St",
+        "stationId": "fulton-center"
+      }
+    ],
+    "badgeOffsets": {
+      "mta-subway": {
+        "dx": 113.25,
+        "dy": -28
+      },
+      "downtown-connection": {
+        "dx": -76.6,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "downtown-connection-mta-bus-mta-subway-gatewayplaza",
+    "endpoints": [
+      {
+        "agencyId": "downtown-connection",
+        "stationName": "Gateway Plaza",
+        "stationId": "gateway-plaza"
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "SOUTH END AV/ALBANY ST",
+        "feedStopIds": [
+          "403399",
+          "803108"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Chambers St / West Broadway",
+        "stationId": "chambers-broadway",
+        "feedStopIds": [
+          "137N",
+          "137S"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "mta-subway": {
+        "dx": -111.25,
+        "dy": -28
+      },
+      "downtown-connection": {
+        "dx": 76.6,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "downtown-connection-mta-bus-mta-subway-ny-waterway-wallst",
+    "endpoints": [
+      {
+        "agencyId": "downtown-connection",
+        "stationName": "Wall St",
+        "stationId": "wall-st",
+        "feedStopIds": [
+          "208860",
+          "208861",
+          "208883",
+          "208884",
+          "208885"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "WATER ST/OLD SLIP",
+        "feedStopIds": [
+          "401665"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "Wall St",
+        "feedStopIds": [
+          "230N",
+          "230S"
+        ]
+      },
+      {
+        "agencyId": "ny-waterway",
+        "stationName": "Pier 11 / Wall St.",
+        "stationId": "pier-11"
+      }
+    ],
+    "badgeOffsets": {
+      "ny-waterway": {
+        "dx": -117,
+        "dy": 44,
+        "layout": "vertical"
+      },
+      "downtown-connection": {
+        "dx": -69.45,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "downtown-connection-mta-bus-mta-subway-statewhitehall",
+    "endpoints": [
+      {
+        "agencyId": "downtown-connection",
+        "stationName": "State & Whitehall",
+        "stationId": "state-whitehall",
+        "feedStopIds": [
+          "208862",
+          "208863",
+          "208864",
+          "208865",
+          "208882",
+          "208990",
+          "217669"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "South Ferry Term / South Ferry Term",
+        "stationId": "m15-sbs-south-ferry-term-south-ferry-term",
+        "feedStopIds": [
+          "405382"
+        ]
+      },
+      {
+        "agencyId": "mta-subway",
+        "stationName": "South Ferry",
+        "stationId": "south-ferry",
+        "feedStopIds": [
+          "142N",
+          "142S",
+          "R27N",
+          "R27S"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "downtown-connection": {
+        "dx": -77,
+        "dy": -36,
+        "layout": "vertical"
+      },
+      "mta-bus": {
+        "dx": 0,
+        "dy": 28
+      },
+      "mta-subway": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "downtown-connection-mta-bus-northendave-a673be5ddce3",
+    "endpoints": [
+      {
+        "agencyId": "downtown-connection",
+        "stationName": "North End Ave",
+        "stationId": "vesey-north-end"
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "NORTH END AV/WARREN ST",
+        "feedStopIds": [
+          "405062"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "downtown-connection-mta-bus-northendave-f78d5a8088bb",
+    "endpoints": [
+      {
+        "agencyId": "downtown-connection",
+        "stationName": "North End Ave",
+        "stationId": "vesey-north-end"
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "NORTH END AV/WARREN ST",
+        "feedStopIds": [
+          "405056"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "downtown-connection-mta-bus-ny-waterway-northendave",
+    "endpoints": [
+      {
+        "agencyId": "downtown-connection",
+        "stationName": "North End Ave",
+        "stationId": "vesey-north-end",
+        "feedStopIds": [
+          "208871",
+          "208872",
+          "208874",
+          "208879",
+          "208880"
+        ]
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "murray st/north end av",
+        "feedStopIds": [
+          "405053",
+          "405063",
+          "905149"
+        ]
+      },
+      {
+        "agencyId": "ny-waterway",
+        "stationName": "Brookfield Place",
+        "stationId": "brookfield-place"
+      }
+    ],
+    "badgeOffsets": {
+      "ny-waterway": {
+        "dx": 117.25,
+        "dy": -28
+      },
+      "downtown-connection": {
+        "dx": -69.45,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "downtown-connection-mta-bus-peckslip",
+    "endpoints": [
+      {
+        "agencyId": "downtown-connection",
+        "stationName": "Peck Slip",
+        "stationId": "peck-slip"
+      },
+      {
+        "agencyId": "mta-bus",
+        "stationName": "fdr/beekman st",
+        "feedStopIds": [
+          "901110"
+        ]
+      }
+    ]
+  },
+  {
     "id": "dutchess-county-transit-metro-north-beacontrain",
     "endpoints": [
       {
@@ -9715,24 +10035,6 @@
     ]
   },
   {
-    "id": "mta-bus-mta-subway-fultonst-c494baedd390",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "PEARL ST/FULTON ST",
-        "feedStopIds": [
-          "403590",
-          "404850"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "Fulton St",
-        "stationId": "fulton-center"
-      }
-    ]
-  },
-  {
     "id": "mta-bus-mta-subway-gatesav",
     "endpoints": [
       {
@@ -12149,40 +12451,6 @@
     ]
   },
   {
-    "id": "mta-bus-mta-subway-southferrytermsouthferryterm",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "South Ferry Term / South Ferry Term",
-        "stationId": "m15-sbs-south-ferry-term-south-ferry-term",
-        "feedStopIds": [
-          "405382"
-        ]
-      },
-      {
-        "agencyId": "mta-subway",
-        "stationName": "South Ferry",
-        "stationId": "south-ferry",
-        "feedStopIds": [
-          "142N",
-          "142S",
-          "R27N",
-          "R27S"
-        ]
-      }
-    ],
-    "badgeOffsets": {
-      "mta-bus": {
-        "dx": 0,
-        "dy": 28
-      },
-      "mta-subway": {
-        "dx": 0,
-        "dy": 28
-      }
-    }
-  },
-  {
     "id": "mta-bus-mta-subway-springst-412a7b529614",
     "endpoints": [
       {
@@ -12820,7 +13088,7 @@
     ]
   },
   {
-    "id": "mta-bus-mta-subway-wallst-c502b4701639",
+    "id": "mta-bus-mta-subway-wallst",
     "endpoints": [
       {
         "agencyId": "mta-bus",
@@ -13222,23 +13490,6 @@
         "agencyId": "ny-waterway",
         "stationName": "Midtown / W. 39th St.",
         "stationId": "midtown"
-      }
-    ]
-  },
-  {
-    "id": "mta-bus-ny-waterway-pier11wallst",
-    "endpoints": [
-      {
-        "agencyId": "mta-bus",
-        "stationName": "WATER ST/OLD SLIP",
-        "feedStopIds": [
-          "401665"
-        ]
-      },
-      {
-        "agencyId": "ny-waterway",
-        "stationName": "Pier 11 / Wall St.",
-        "stationId": "pier-11"
       }
     ]
   },

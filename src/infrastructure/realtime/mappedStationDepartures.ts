@@ -473,6 +473,13 @@ function boardRoutes(
   };
 }
 
+/** A board that reads the same for a stop with no buses left and for one the publisher dropped. */
+export class EmptyBoardError extends Error {
+  constructor() {
+    super("Empty departure board cannot establish service");
+  }
+}
+
 /** Station and surface callers share one bounded read for each stop and credential. */
 export async function fetchMappedStationDepartures(
   opts: Options,
