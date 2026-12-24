@@ -119,6 +119,7 @@
       {
         "kind": "trip_updates",
         "url": "https://realtime.arlingtontransit.com/gtfsrt/trips",
+        "noDataIsDelayed": true,
         "tripJoin": "stops-and-time",
         "format": "protobuf",
         "pollIntervalSeconds": 30

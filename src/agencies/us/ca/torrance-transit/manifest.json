@@ -108,6 +108,7 @@
       {
         "kind": "trip_updates",
         "url": "https://www.mybusinfo.com/gtfsrt/trips",
+        "noDataIsDelayed": true,
         "format": "protobuf",
         "pollIntervalSeconds": 30
       }

@@ -608,6 +608,7 @@ export const fr: Record<TranslationKey, TranslationEntry> = {
     "Seuls les départs suivis apparaissent. Consultez l’horaire de l’exploitant pour le service prévu.",
   "Dashed times are scheduled, not tracked.":
     "Les heures en pointillé sont prévues à l’horaire, sans suivi en direct.",
+  Delayed: "Retardé",
   Scheduled: "Prévu",
   "Live departures unavailable": "Départs en direct indisponibles",
   "No live predictions available": "Aucune prévision en direct disponible",

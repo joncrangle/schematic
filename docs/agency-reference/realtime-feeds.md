@@ -167,6 +167,15 @@ Skipped calls on an underway trip, or with no timed call after them, stay
 hidden, and nothing Core keeps without the option is dropped. Capture the live
 feed before declaring it, and declare `vehicle_positions` too.
 
+**`noDataIsDelayed: true`** on the `trip_updates` feed, for a feed whose
+`NO_DATA` calls are the ones the operator's own tracker calls "Delayed". Clever
+Devices BusTime (`/gtfsrt/trips`) sends them for a bus it can place but cannot
+time. Boards then list that bus as "Delayed" with no time, because a timetable
+time would drop off the board once it passed. Only a trip that names its vehicle
+qualifies. Declare it after comparing the feed with the tracker: elsewhere
+`NO_DATA` marks a stop already passed, a cancelled trip or a bus nobody tracks,
+and Core keeps those hidden. It reads nothing from the timetable.
+
 **`departureGraceSeconds`** on the `trip_updates` feed, for a feed that
 under-reports small delays: it keeps predicting the timetable while a vehicle
 runs a few minutes late, so the departure would leave the card before the vehicle

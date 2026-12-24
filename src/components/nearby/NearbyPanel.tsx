@@ -17,7 +17,11 @@ import { createControllableSignal } from "~/lib/createControllableSignal";
 import { useUserPreferences } from "~/context/UserPreferencesContext";
 import { useAgencySession } from "~/context/AgencySessionContext";
 import { keyListById } from "~/lib/keyedList";
-import type { NearbyRouteArrival, NearbyStationArrival } from "~/domain/surface/types";
+import {
+  isServed,
+  type NearbyRouteArrival,
+  type NearbyStationArrival,
+} from "~/domain/surface/types";
 import { RouteArrivalCard } from "./RouteArrivalCard";
 import { StationArrivalCard } from "./StationArrivalCard";
 import { NearbyEmptyState } from "./NearbyEmptyState";
@@ -66,8 +70,7 @@ export interface NearbyPanelProps {
 }
 
 const hasDepartures = (card: NearbyRouteArrival | NearbyStationArrival): boolean =>
-  card.arrivals.length > 0 ||
-  ("directions" in card && (card.directions?.some((dir) => dir.arrivals.length > 0) ?? false));
+  card.arrivals.length > 0 || ("directions" in card && (card.directions?.some(isServed) ?? false));
 
 /**
  * Nearby surface departures panel, agency-scoped via `useAgencySession()`.

@@ -1,4 +1,4 @@
-import type { BoardStationArrival } from "~/domain/surface/types";
+import { hasDepartures, type BoardStationArrival } from "~/domain/surface/types";
 import type { StationDepartureGroup } from "~/services/StationsClient";
 import type { UiLocale } from "~/domain/locale";
 import { parseOptionalUiLocale } from "~/services/nearby/rpcInput";
@@ -162,9 +162,7 @@ export async function handleDeparturesGet(
       );
     }
     const isStale = groups.some((group) => group.arrivalsStale === true);
-    const everyGroupHasDepartures = groups.every((group) =>
-      group.arrivals.some((arrival) => arrival.times.length > 0),
-    );
+    const everyGroupHasDepartures = groups.every((group) => group.arrivals.some(hasDepartures));
     return Response.json(groups, {
       status: 200,
       headers: isStale

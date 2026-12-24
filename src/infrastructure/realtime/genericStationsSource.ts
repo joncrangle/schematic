@@ -61,11 +61,12 @@ import {
 import { lineNameFor, type LineMetadata } from "~/domain/lineColors";
 import { calculateWalkingMinutes } from "~/domain/proximity";
 import { StationsError, type StationsSource } from "~/domain/surface/stationsSource";
-import type {
-  ArrivalPrediction,
-  NearbyStationArrival,
-  NearbyStationArrivalGroup,
-  SurfaceRouteType,
+import {
+  hasDepartures,
+  type ArrivalPrediction,
+  type NearbyStationArrival,
+  type NearbyStationArrivalGroup,
+  type SurfaceRouteType,
 } from "~/domain/surface/types";
 import type { SchematicStationIndexEntry, RealtimeFeedConfig } from "~/agencies/types";
 import type { RouteInterpretationConfig } from "~/agencies";
@@ -2157,6 +2158,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       times: number[];
       /** Times at least one tracked vehicle is due at. */
       trackedTimes: Set<number>;
+      hasDelayed?: true;
       /**
        * Every prediction in this bucket had its direction inferred rather than
        * read from the operator. Drives the headsign preference below.
@@ -2219,7 +2221,9 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       const readAt = now();
       if (
         prediction.scheduleRelationship === "SKIPPED" ||
-        (prediction.predictedTime <= readAt && !awaitsDeparture(prediction, station, readAt))
+        (!prediction.isDelayed &&
+          prediction.predictedTime <= readAt &&
+          !awaitsDeparture(prediction, station, readAt))
       )
         continue;
 
@@ -2415,8 +2419,11 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         loops: true,
       };
       group.loops &&= loops;
-      group.times.push(prediction.predictedTime);
-      if (!prediction.isTimetabled) group.trackedTimes.add(prediction.predictedTime);
+      if (prediction.isDelayed) group.hasDelayed = true;
+      else {
+        group.times.push(prediction.predictedTime);
+        if (!prediction.isTimetabled) group.trackedTimes.add(prediction.predictedTime);
+      }
       grouped.set(key, group);
     }
 
@@ -2552,6 +2559,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           ...(!destination && generatedLabel ? { generatedLabel } : {}),
           ...(isLoop ? { isLoop } : {}),
           times: deduped.slice(0, 3),
+          hasDelayed: group.hasDelayed,
           timetabledTimes: deduped.slice(0, 3).filter((time) => !group.trackedTimes.has(time)),
           directionName: group.directionName,
           lineId: group.lineId,
@@ -2560,7 +2568,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
             terminal !== undefined || isTerminalDeparture || group.routeNumber !== undefined,
         };
       })
-      .filter((group) => group.times.length > 0)
+      .filter(hasDepartures)
       .sort((a, b) => {
         if (isTransfer) {
           if (a.lineId && b.lineId && a.lineId !== b.lineId) {
@@ -2570,7 +2578,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           const rankB = directionRank(b.directionName);
           if (rankA !== rankB) return rankA - rankB;
         }
-        return a.times[0] - b.times[0];
+        return (a.times[0] ?? Infinity) - (b.times[0] ?? Infinity);
       })
       .map((group) => ({
         directionId: group.directionId,
@@ -2578,6 +2586,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         ...(group.generatedLabel ? { generatedLabel: group.generatedLabel } : {}),
         ...(group.isLoop ? { isLoop: true } : {}),
         times: group.times,
+        ...(group.hasDelayed ? { hasDelayed: true as const } : {}),
         ...(group.timetabledTimes.length > 0 ? { timetabledTimes: group.timetabledTimes } : {}),
         ...(group.lineId &&
         (isTransfer || group.needsLineBadge || opts.predictionFilter !== undefined)

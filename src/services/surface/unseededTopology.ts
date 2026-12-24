@@ -2,7 +2,7 @@ import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import type { StaticTopologySource } from "~/agencies/types";
 import type { StationsSource } from "~/domain/surface/stationsSource";
-import type { NearbyStationArrival } from "~/domain/surface/types";
+import { hasDepartures, type NearbyStationArrival } from "~/domain/surface/types";
 import type { SurfaceDataStoreService } from "~/infrastructure/storage/SurfaceDataStore";
 
 /** A deployed agency whose static topology has never been seeded cannot serve boards. */
@@ -65,14 +65,14 @@ export function markUnseededCardsStale<T extends NearbyStationArrival>(
   cards: readonly T[],
   options: UnseededStationGuard,
 ): Effect.Effect<readonly T[]> {
-  const hasDepartures = (card: T) => card.arrivals.some((group) => group.times.length > 0);
-  if (!options.expectsSeed || cards.every(hasDepartures)) return Effect.succeed(cards);
+  const isServed = (card: T) => card.arrivals.some(hasDepartures);
+  if (!options.expectsSeed || cards.every(isServed)) return Effect.succeed(cards);
   return options.hasTopology.pipe(
     Effect.orElseSucceed(() => true),
     Effect.map((seeded) =>
       seeded
         ? cards
-        : cards.map((card) => (hasDepartures(card) ? card : { ...card, arrivalsStale: true })),
+        : cards.map((card) => (isServed(card) ? card : { ...card, arrivalsStale: true })),
     ),
   );
 }

@@ -166,6 +166,7 @@
       {
         "kind": "trip_updates",
         "url": "https://kttracker.com/gtfsrt/trips",
+        "noDataIsDelayed": true,
         "format": "protobuf",
         "tripDirectionSource": "static",
         "stopIdOverrides": {

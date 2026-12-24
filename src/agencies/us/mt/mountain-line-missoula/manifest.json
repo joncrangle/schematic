@@ -78,6 +78,7 @@
       {
         "kind": "trip_updates",
         "url": "https://bt.mountainline.com/gtfsrt/trips",
+        "noDataIsDelayed": true,
         "format": "protobuf",
         "tripDirectionSource": "static",
         "pollIntervalSeconds": 30
