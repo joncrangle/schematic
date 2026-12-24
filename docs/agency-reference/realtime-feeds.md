@@ -637,8 +637,9 @@ static trip on the same route and stop position.
 - A bus still listed with a time under one poll interval away, or just past, is
   shown as due in one interval, so a dwelling bus doesn't drop off the card.
 - Out-of-service, outdated, and more than three-minute-old rows are a bus that
-  stopped reporting. They are dropped and leave the read complete, so no earlier
-  estimate is kept beside the current rows.
+  stopped reporting. Beside a current row they are dropped and leave the read
+  complete, so no earlier estimate is kept. When the wanted stops list only such
+  rows, the read is partial, since that can't be told from a frozen feed.
 - Malformed rows are dropped and mark the read partial.
 - A request that fails, returns something other than the board document (a
   challenge page, say) or holds no legible row for the asked stops is no read.
