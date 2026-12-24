@@ -404,7 +404,8 @@ export function readStopAliases(
           ? ids.filter((id) => id.startsWith(options.idNamespace + ":"))
           : ids;
         const alias = namespaceFeedId(code, options.idNamespace);
-        if (candidates.length === 1 && !scope.stopIds.has(alias))
+        // A code that is another stop's ID could mean either, but one that is its own can't.
+        if (candidates.length === 1 && (candidates[0] === alias || !scope.stopIds.has(alias)))
           stopAliases.set(alias, candidates[0]);
       }
     }
