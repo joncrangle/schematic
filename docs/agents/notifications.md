@@ -940,6 +940,15 @@ even if its replacement push fails. Neither recovery delivery nor closed-window
 bookkeeping treats a changed headline as evidence of resumed service. Its row is
 recorded as held, so the earlier wording can notify again if it returns.
 
+A language change alone repeats no push. A row sent in another language still
+suppresses its incident when the key is the same, as it is for a notice with no copy
+in the new language, a declared identity or a Spanish copy. A notice translated into
+other languages lists its other wordings, so a row keyed by one takes the new
+language's key and keeps the key it was sent under in `merged_alert_ids` as
+`sent-as:`, which its all-clear uses as its tag. A later edit in the new language
+then pushes as usual. An agency that publishes each language as a separate feed
+without a shared identity cannot be matched this way, so its notices push again.
+
 After a language change, a row whose upstream ID the new feed still lists moves
 to the new language instead of being retired, and sends its all-clear there. So
 does a row whose incident ended while a severe copy or a severe equipment notice
