@@ -8,7 +8,12 @@ import type { FreshnessState } from "~/agencies/types";
 
 import { useUserPreferences } from "~/context/UserPreferencesContext";
 import { useI18n } from "~/i18n/I18nContext";
-import { bucketForKind, compareByFavouriteLine, type ServiceAlert } from "~/domain/serviceAlerts";
+import {
+  bucketForKind,
+  compareByFavouriteLine,
+  type AlertBucket,
+  type ServiceAlert,
+} from "~/domain/serviceAlerts";
 import { SEVERITY_RANK } from "~/domain/severity";
 import { AlertBadgeList } from "~/components/AlertBadgeList";
 import { keyListById } from "~/lib/keyedList";
@@ -17,8 +22,28 @@ import { keyListById } from "~/lib/keyedList";
 // for existing panel consumers.
 export type { ServiceAlert };
 
+/** Which kinds of notice the rider lists. The nav owns it, so its badge counts the same ones. */
+export function createAlertFilters() {
+  const [shown, setShown] = createSignal<readonly AlertBucket[]>(["delays"]);
+  return {
+    isShown: (bucket: AlertBucket) => shown().includes(bucket),
+    toggle: (bucket: AlertBucket) =>
+      setShown((buckets) =>
+        buckets.includes(bucket)
+          ? buckets.filter((other) => other !== bucket)
+          : [...buckets, bucket],
+      ),
+    show: (buckets: readonly AlertBucket[]) =>
+      setShown((current) => [...new Set([...current, ...buckets])]),
+    listed: (alerts: readonly ServiceAlert[] | undefined) =>
+      (alerts ?? []).filter((alert) => shown().includes(bucketForKind(alert.kind))),
+  };
+}
+export type AlertFilters = ReturnType<typeof createAlertFilters>;
+
 export interface AlertsPanelProps {
   agencyId: string;
+  filters: AlertFilters;
   alerts?: ServiceAlert[];
   freshness?: FreshnessState;
   agencyName?: string;
@@ -47,10 +72,6 @@ export function AlertsPanel(props: AlertsPanelProps) {
   const userPrefs = useUserPreferences();
   const { t, plural, formatNumber } = useI18n();
 
-  const [showDelays, setShowDelays] = createSignal(true);
-  const [showRsz, setShowRsz] = createSignal(false);
-  const [showAccess, setShowAccess] = createSignal(false);
-
   // Buckets derive from the domain kind via one shared function.
   const delayAlerts = createMemo(() =>
     (props.alerts || []).filter((a) => bucketForKind(a.kind) === "delays"),
@@ -65,11 +86,7 @@ export function AlertsPanel(props: AlertsPanelProps) {
   );
 
   const filteredAlerts = createMemo(() => {
-    const list: ServiceAlert[] = [];
-    if (showDelays()) list.push(...delayAlerts());
-    if (showRsz()) list.push(...rszAlerts());
-    if (showAccess()) list.push(...accessAlerts());
-
+    const list = props.filters.listed(props.alerts);
     const byFavourite = compareByFavouriteLine(
       userPrefs.preferences.favouriteLines,
       props.agencyId,
@@ -90,11 +107,8 @@ export function AlertsPanel(props: AlertsPanelProps) {
   // Only meaningful while the list is empty, when every notice sits in a switched-off bucket.
   const hiddenCount = () => (props.alerts?.length ?? 0) - filteredAlerts().length;
 
-  const showHidden = () => {
-    if (delayAlerts().length > 0) setShowDelays(true);
-    if (rszAlerts().length > 0) setShowRsz(true);
-    if (accessAlerts().length > 0) setShowAccess(true);
-  };
+  const showHidden = () =>
+    props.filters.show((props.alerts ?? []).map(({ kind }) => bucketForKind(kind)));
 
   return (
     <div class="flex flex-col h-full">
@@ -103,11 +117,11 @@ export function AlertsPanel(props: AlertsPanelProps) {
         <div class="mb-3 flex flex-wrap items-center gap-1.5 border-b border-border pb-2.5 shrink-0">
           <button
             type="button"
-            onClick={() => setShowDelays(!showDelays())}
-            aria-pressed={showDelays() ? "true" : "false"}
+            onClick={() => props.filters.toggle("delays")}
+            aria-pressed={props.filters.isShown("delays") ? "true" : "false"}
             class={cn(
               "flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors border",
-              showDelays()
+              props.filters.isShown("delays")
                 ? "border-warning/40 bg-warning/15 text-warning-300 font-semibold"
                 : "border-border bg-muted text-muted-foreground hover:text-foreground",
             )}
@@ -120,11 +134,11 @@ export function AlertsPanel(props: AlertsPanelProps) {
 
           <button
             type="button"
-            onClick={() => setShowRsz(!showRsz())}
-            aria-pressed={showRsz() ? "true" : "false"}
+            onClick={() => props.filters.toggle("rsz")}
+            aria-pressed={props.filters.isShown("rsz") ? "true" : "false"}
             class={cn(
               "flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors border",
-              showRsz()
+              props.filters.isShown("rsz")
                 ? "border-warning/40 bg-warning/15 text-warning-300 font-semibold"
                 : "border-border bg-muted text-muted-foreground hover:text-foreground",
             )}
@@ -137,11 +151,11 @@ export function AlertsPanel(props: AlertsPanelProps) {
 
           <button
             type="button"
-            onClick={() => setShowAccess(!showAccess())}
-            aria-pressed={showAccess() ? "true" : "false"}
+            onClick={() => props.filters.toggle("accessibility")}
+            aria-pressed={props.filters.isShown("accessibility") ? "true" : "false"}
             class={cn(
               "flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors border",
-              showAccess()
+              props.filters.isShown("accessibility")
                 ? "border-info/40 bg-info/15 text-info font-semibold"
                 : "border-border bg-muted text-muted-foreground hover:text-foreground",
             )}

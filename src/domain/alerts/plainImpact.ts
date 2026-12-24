@@ -175,6 +175,20 @@ const readable = (text: string) =>
     .replace(/[\u2010-\u2015]/gu, "-")
     .replace(/\b([ap])\.m\./giu, "$1m");
 
+/** A notice's text as {@link plainImpactOf} reads it, without links and page furniture. */
+export const readNoticeText = readable;
+
+/**
+ * Whether lowercase text may state lost, late or rerouted service, for a notice about an elevator
+ * or escalator whose own outage is already taken out.
+ */
+export function statesServiceChange(text: string): boolean {
+  compiled ??= compile();
+  const { facilityAdvice, exempt, loss, delay, detour } = compiled;
+  const rest = text.replace(facilityAdvice, " ").replace(exempt, " ");
+  return loss.test(rest) || delay.test(rest) || detour.test(rest);
+}
+
 /** Sentences and list items, in their own case. Splitting too often only leaves more unread. */
 const partsOf = (text: string): string[] =>
   readable(text)

@@ -1,6 +1,6 @@
 import { createMemo, For, Show } from "solid-js";
 import { cn } from "~/lib/utils";
-import type { ServiceAlert } from "./AlertsPanel";
+import { createAlertFilters, type ServiceAlert } from "./AlertsPanel";
 import type { UpcomingClosure } from "./UpcomingPanel";
 import { SERVICE_PANEL_ID, ServiceSheetModal, type SheetTabItem } from "./nav/ServiceSheetModal";
 import type { SheetTab } from "~/lib/shellSession";
@@ -12,7 +12,6 @@ export interface BottomPillNavProps {
   agencyId: string;
   activeSheet: SheetTab | null;
   onToggleSheet: (tab: SheetTab | null) => void;
-  alertCount?: number;
   upcomingCount?: number;
   alerts?: ServiceAlert[];
   upcomingClosures?: UpcomingClosure[];
@@ -29,7 +28,8 @@ const ALERTS_DOT_CLASS = {
 
 export function BottomPillNav(props: BottomPillNavProps) {
   const { t } = useI18n();
-  const alertCount = () => props.alertCount ?? props.alerts?.length ?? 0;
+  const alertFilters = createAlertFilters();
+  const alertCount = () => alertFilters.listed(props.alerts).length;
   const upcomingCount = () => props.upcomingCount ?? props.upcomingClosures?.length ?? 0;
   // Missing evidence must never read as an all-clear.
   const freshness = (): FreshnessState => props.freshness ?? "unavailable";
@@ -37,7 +37,8 @@ export function BottomPillNav(props: BottomPillNavProps) {
   const alertsIndicator = (): keyof typeof ALERTS_DOT_CLASS => {
     const state = freshness();
     if (state === "unavailable" || state === "stale") return state;
-    return alertCount() > 0 ? "alerts" : "live";
+    // Notices the filters hide still keep the dot from reading as an all-clear.
+    return props.alerts?.length ? "alerts" : "live";
   };
   const alertsEvidenceNotice = () => {
     const indicator = alertsIndicator();
@@ -76,6 +77,7 @@ export function BottomPillNav(props: BottomPillNavProps) {
         onToggleSheet={props.onToggleSheet}
         tabs={tabs()}
         alerts={props.alerts}
+        alertFilters={alertFilters}
         upcomingClosures={props.upcomingClosures}
         freshness={freshness()}
         agencyName={props.agencyName}

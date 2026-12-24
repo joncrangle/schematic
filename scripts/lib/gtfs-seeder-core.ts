@@ -27,7 +27,7 @@ import { getFeedSecret } from "~/infrastructure/env/ServerEnv";
 import {
   fetchStaticGtfs,
   GtfsDownloadError,
-  staticGtfsAuthInit,
+  requestStaticGtfs,
 } from "~/infrastructure/gtfs/download";
 import type { StaticGtfsFeed } from "~/agencies/types";
 import { createRemoteSeedSyncStore } from "./remote-seed-store";
@@ -442,9 +442,12 @@ export async function fetchFeedArchive(
       if (entry?.etag) reqHeaders["If-None-Match"] = entry.etag;
       if (entry?.lastModified) reqHeaders["If-Modified-Since"] = entry.lastModified;
 
-      const headRes = await fetch(feed.url, {
+      const headRes = await requestStaticGtfs(feed.url, {
         method: "HEAD",
-        ...staticGtfsAuthInit(feed.auth, getFeedSecret, reqHeaders),
+        headers: reqHeaders,
+        auth: feed.auth,
+        getSecret: getFeedSecret,
+        fetch,
         signal: AbortSignal.timeout(8000),
       });
 
@@ -527,7 +530,9 @@ export async function fetchFeedArchive(
       agencyId,
       feed,
       localCachePath,
-      `network request failed (${describeFailure(err)})`,
+      err instanceof GtfsDownloadError
+        ? err.reason
+        : `network request failed (${describeFailure(err)})`,
     );
   }
   if (!res.ok) {

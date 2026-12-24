@@ -33,6 +33,7 @@ import {
 } from "~/domain/alerts/manifestClosures";
 import { datedNotices, defaultDatedNotices } from "~/domain/alerts/statedClosures";
 import { noticeClosedDay } from "~/domain/alerts/noticeClosedDay";
+import { isEquipmentNotice } from "~/domain/alerts/equipmentNotice";
 import { isListedOutage, listedOutageAlert } from "~/domain/alerts/listedOutages";
 import { isPartId } from "~/domain/alerts/datedSentences";
 import { riderWordingRestorer } from "~/domain/alerts/riderWording";
@@ -401,6 +402,7 @@ function classifyAlert(
   rules: readonly AlertInterpretationRule[],
 ): AlertClassification {
   const evidence = classifyEvidence(alert, options, baselineRules, rules);
+  if (evidence.kind !== "accessibility" && isOnlyAboutEquipment(alert)) return ACCESSIBILITY;
   const plainImpact = winningRule(alert, rules, options)?.match.plainImpact;
   // Its place is bounded, but riders there have no service.
   const isLost =
@@ -413,6 +415,26 @@ function classifyAlert(
   return reading.severity === "severe" && ratesClosedDays(alert, options, rules)
     ? closedDaysRating(alert)
     : reading;
+}
+
+const ACCESSIBILITY: AlertClassification = { kind: "accessibility", severity: "normal" };
+
+/** An elevator or escalator is a station's accessibility, whatever its agency's rules rate it. */
+function isOnlyAboutEquipment(alert: PreparedAlert): boolean {
+  if (alert.statedClosure) return false;
+  const copies = [alert, ...(alert.sourceCopies ?? [])];
+  return isEquipmentNotice({
+    heading: readableAlertTitle(alert),
+    texts: [
+      ...[...wordingOf(alert), ...copies].flatMap(({ title, description }) => [
+        { field: "title" as const, text: isPlaceholderTitle(title, false) ? "" : title },
+        { field: "description" as const, text: description ?? "" },
+      ]),
+      ...copies.flatMap((copy) => copy.sourceTranslations ?? []),
+    ],
+    effects: copies.flatMap((copy) => [copy.effect, ...(copy.raisingEffects ?? [])]),
+    category: alert.category,
+  });
 }
 
 function classifyEvidence(
