@@ -1,0 +1,446 @@
+{
+  "viewBoxWidth": 1100,
+  "viewBoxHeight": 940,
+  "lines": [
+    {
+      "id": "CCC",
+      "name": "Clackamas Community College",
+      "color": "#1F77B4",
+      "points": [
+        {
+          "x": 700,
+          "y": 740
+        },
+        {
+          "x": 420,
+          "y": 740
+        },
+        {
+          "x": 420,
+          "y": 660
+        },
+        {
+          "x": 540,
+          "y": 540
+        },
+        {
+          "x": 540,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "Can",
+      "name": "City of Canby",
+      "color": "#31A354",
+      "points": [
+        {
+          "x": 700,
+          "y": 740
+        },
+        {
+          "x": 420,
+          "y": 740
+        },
+        {
+          "x": 180,
+          "y": 740
+        },
+        {
+          "x": 180,
+          "y": 240
+        },
+        {
+          "x": 340,
+          "y": 240
+        },
+        {
+          "x": 540,
+          "y": 440
+        },
+        {
+          "x": 540,
+          "y": 580
+        },
+        {
+          "x": 700,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "Mol",
+      "name": "City of Molalla",
+      "color": "#D62728",
+      "points": [
+        {
+          "x": 700,
+          "y": 740
+        },
+        {
+          "x": 640,
+          "y": 680
+        },
+        {
+          "x": 480,
+          "y": 680
+        },
+        {
+          "x": 420,
+          "y": 740
+        },
+        {
+          "x": 700,
+          "y": 740
+        },
+        {
+          "x": 700,
+          "y": 840
+        },
+        {
+          "x": 880,
+          "y": 840
+        },
+        {
+          "x": 940,
+          "y": 780
+        },
+        {
+          "x": 940,
+          "y": 740
+        },
+        {
+          "x": 880,
+          "y": 680
+        },
+        {
+          "x": 760,
+          "y": 680
+        },
+        {
+          "x": 700,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "Exp",
+      "name": "City Express",
+      "color": "#FF7F0E",
+      "points": [
+        {
+          "x": 420,
+          "y": 740
+        },
+        {
+          "x": 940,
+          "y": 740
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "ccc",
+      "name": "CCC",
+      "x": 540,
+      "y": 100,
+      "lines": ["CCC"],
+      "terminal": true,
+      "label": {
+        "x": 568,
+        "y": 106,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "glenn-drive",
+      "name": "Glenn Drive",
+      "x": 540,
+      "y": 220,
+      "lines": ["CCC"],
+      "label": {
+        "x": 568,
+        "y": 226,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "carus",
+      "name": "Carus",
+      "x": 540,
+      "y": 340,
+      "lines": ["CCC"],
+      "label": {
+        "x": 568,
+        "y": 346,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mulino-road",
+      "name": "Mulino Road",
+      "x": 540,
+      "y": 500,
+      "lines": ["CCC", "Can"],
+      "label": {
+        "x": 568,
+        "y": 506,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "canby-tc",
+      "name": "Canby Transit Center",
+      "x": 180,
+      "y": 240,
+      "lines": ["Can"],
+      "label": {
+        "x": 180,
+        "y": 206,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hope-village",
+      "name": "Hope Village",
+      "x": 180,
+      "y": 480,
+      "lines": ["Can"],
+      "label": {
+        "x": 208,
+        "y": 486,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "safeway",
+      "name": "Safeway",
+      "x": 420,
+      "y": 740,
+      "lines": ["CCC", "Can", "Mol", "Exp"],
+      "label": {
+        "x": 420,
+        "y": 784,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ross-st-tc",
+      "name": "Ross St Transit Center",
+      "x": 700,
+      "y": 740,
+      "lines": ["CCC", "Can", "Mol", "Exp"],
+      "label": {
+        "x": 690,
+        "y": 790,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sctd-park-ride",
+      "name": "SCTD Park & Ride",
+      "x": 940,
+      "y": 740,
+      "lines": ["Mol", "Exp"],
+      "label": {
+        "x": 968,
+        "y": 746,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "molalla-high-school",
+      "name": "Molalla High School",
+      "x": 820,
+      "y": 680,
+      "lines": ["Mol"],
+      "label": {
+        "x": 820,
+        "y": 646,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "CCC": ["ross-st-tc", "safeway", "mulino-road", "carus", "glenn-drive", "ccc"],
+    "Can": ["ross-st-tc", "safeway", "hope-village", "canby-tc", "mulino-road"],
+    "Mol": ["ross-st-tc", "safeway", "sctd-park-ride", "molalla-high-school"],
+    "Exp": ["safeway", "ross-st-tc", "sctd-park-ride"]
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 60,
+      "maxX": 1100,
+      "minY": 10,
+      "maxY": 900
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -122.6918,
+    "refLonEast": -122.5662,
+    "refXWest": 180,
+    "refXEast": 940,
+    "refLatNorth": 45.3221,
+    "refLatSouth": 45.1448,
+    "refYNorth": 100,
+    "refYSouth": 750
+  },
+  "badges": [
+    {
+      "line": "CCC",
+      "num": "CCC",
+      "x": 505,
+      "y": 160,
+      "color": "#1F77B4",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Can",
+      "num": "Can",
+      "x": 145,
+      "y": 360,
+      "color": "#31A354",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Mol",
+      "num": "Mol",
+      "x": 790,
+      "y": 875,
+      "color": "#D62728",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Exp",
+      "num": "Exp",
+      "x": 855,
+      "y": 775,
+      "color": "#FF7F0E",
+      "textColor": "#000000"
+    }
+  ],
+  "stationAliases": {
+    "id:156236": "ccc",
+    "id:156249": "glenn-drive",
+    "id:156225": "glenn-drive",
+    "id:156229": "carus",
+    "id:156245": "carus",
+    "id:156223": "mulino-road",
+    "id:156252": "mulino-road",
+    "id:156208": "mulino-road",
+    "id:156173": "canby-tc",
+    "id:156171": "hope-village",
+    "id:155513": "safeway",
+    "id:156277": "safeway",
+    "id:156278": "safeway",
+    "id:155510": "ross-st-tc",
+    "id:156215": "ross-st-tc",
+    "id:156306": "sctd-park-ride",
+    "id:156309": "molalla-high-school"
+  },
+  "stationIndex": [
+    {
+      "id": "156173",
+      "schematicId": "canby-tc",
+      "name": "Canby Transit Center",
+      "lat": 45.263165405,
+      "lon": -122.691722535,
+      "lines": ["Can"],
+      "platformIds": ["156173"],
+      "departureRouteIds": ["5832"]
+    },
+    {
+      "id": "carus",
+      "schematicId": "carus",
+      "name": "Carus",
+      "lat": 45.271092687,
+      "lon": -122.570035248,
+      "lines": ["CCC"],
+      "platformIds": ["156229", "156245"],
+      "departureRouteIds": ["5833"]
+    },
+    {
+      "id": "156236",
+      "schematicId": "ccc",
+      "name": "CCC",
+      "lat": 45.322087359,
+      "lon": -122.575263253,
+      "lines": ["CCC"],
+      "platformIds": ["156236"],
+      "departureRouteIds": ["5833"]
+    },
+    {
+      "id": "glenn-drive",
+      "schematicId": "glenn-drive",
+      "name": "Glenn Drive",
+      "lat": 45.2340365,
+      "lon": -122.588065883,
+      "lines": ["CCC"],
+      "platformIds": ["156225", "156249"],
+      "departureRouteIds": ["5833"]
+    },
+    {
+      "id": "156171",
+      "schematicId": "hope-village",
+      "name": "Hope Village",
+      "lat": 45.249117502,
+      "lon": -122.686923554,
+      "lines": ["Can"],
+      "platformIds": ["156171"],
+      "departureRouteIds": ["5832"]
+    },
+    {
+      "id": "156309",
+      "schematicId": "molalla-high-school",
+      "name": "Molalla High School",
+      "lat": 45.152494158,
+      "lon": -122.569415149,
+      "lines": ["Mol"],
+      "platformIds": ["156309"],
+      "departureRouteIds": ["5834"]
+    },
+    {
+      "id": "mulino-road",
+      "schematicId": "mulino-road",
+      "name": "Mulino Road",
+      "lat": 45.221196342,
+      "lon": -122.582600301,
+      "lines": ["CCC", "Can"],
+      "platformIds": ["156208", "156223", "156252"],
+      "departureRouteIds": ["5832", "5833"]
+    },
+    {
+      "id": "ross-st-tc",
+      "schematicId": "ross-st-tc",
+      "name": "Ross St Transit Center",
+      "lat": 45.148432865,
+      "lon": -122.576132151,
+      "lines": ["CCC", "Can", "Exp", "Mol"],
+      "platformIds": ["155510", "156215"],
+      "departureRouteIds": ["5832", "5833", "5834", "7885"]
+    },
+    {
+      "id": "safeway",
+      "schematicId": "safeway",
+      "name": "Safeway",
+      "lat": 45.150579432,
+      "lon": -122.603977695,
+      "lines": ["CCC", "Can", "Exp", "Mol"],
+      "platformIds": ["155513", "156277", "156278"],
+      "departureRouteIds": ["5832", "5833", "5834", "7885"]
+    },
+    {
+      "id": "156306",
+      "schematicId": "sctd-park-ride",
+      "name": "SCTD Park & Ride",
+      "lat": 45.145107833,
+      "lon": -122.566179526,
+      "lines": ["Exp", "Mol"],
+      "platformIds": ["156306"],
+      "departureRouteIds": ["5834", "7885"]
+    }
+  ]
+}
