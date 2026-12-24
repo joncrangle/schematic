@@ -1,0 +1,582 @@
+{
+  "viewBoxWidth": 1021,
+  "viewBoxHeight": 963,
+  "lines": [
+    {
+      "id": "100",
+      "name": "Blue Line",
+      "color": "#005EA5",
+      "points": [
+        {
+          "x": 590,
+          "y": 460
+        },
+        {
+          "x": 590,
+          "y": 560
+        },
+        {
+          "x": 500,
+          "y": 650
+        },
+        {
+          "x": 390,
+          "y": 650
+        },
+        {
+          "x": 280,
+          "y": 650
+        },
+        {
+          "x": 180,
+          "y": 650
+        },
+        {
+          "x": 90,
+          "y": 650
+        }
+      ]
+    },
+    {
+      "id": "200",
+      "name": "Green Line",
+      "color": "#00AC4C",
+      "points": [
+        {
+          "x": 590,
+          "y": 460
+        },
+        {
+          "x": 590,
+          "y": 560
+        },
+        {
+          "x": 590,
+          "y": 690
+        },
+        {
+          "x": 590,
+          "y": 800
+        },
+        {
+          "x": 590,
+          "y": 910
+        },
+        {
+          "x": 690,
+          "y": 810
+        },
+        {
+          "x": 690,
+          "y": 660
+        },
+        {
+          "x": 590,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "300",
+      "name": "Yellow Line",
+      "color": "#FEC822",
+      "points": [
+        {
+          "x": 590,
+          "y": 460
+        },
+        {
+          "x": 590,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 560
+        },
+        {
+          "x": 700,
+          "y": 460
+        },
+        {
+          "x": 590,
+          "y": 350
+        },
+        {
+          "x": 590,
+          "y": 250
+        },
+        {
+          "x": 590,
+          "y": 150
+        },
+        {
+          "x": 490,
+          "y": 250
+        },
+        {
+          "x": 490,
+          "y": 360
+        },
+        {
+          "x": 590,
+          "y": 460
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "terminal",
+      "name": "Terminal",
+      "x": 590,
+      "y": 460,
+      "lines": ["100", "200", "300"],
+      "label": {
+        "x": 562,
+        "y": 465,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "premier-health",
+      "name": "Premier Health",
+      "x": 590,
+      "y": 560,
+      "lines": ["100", "200", "300"],
+      "label": {
+        "x": 562,
+        "y": 565,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "applewold",
+      "name": "Applewold",
+      "x": 500,
+      "y": 650,
+      "lines": ["100"],
+      "label": {
+        "x": 500,
+        "y": 620,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "west-kittanning",
+      "name": "West Kittanning",
+      "x": 390,
+      "y": 650,
+      "lines": ["100"],
+      "label": {
+        "x": 390,
+        "y": 692,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hilltop-plaza",
+      "name": "Hilltop Plaza",
+      "x": 280,
+      "y": 650,
+      "lines": ["100"],
+      "label": {
+        "x": 280,
+        "y": 620,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "franklin-village",
+      "name": "Franklin Village",
+      "x": 180,
+      "y": 650,
+      "lines": ["100"],
+      "label": {
+        "x": 180,
+        "y": 692,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "acmh",
+      "name": "ACMH",
+      "x": 90,
+      "y": 650,
+      "lines": ["100"],
+      "label": {
+        "x": 90,
+        "y": 620,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "manorville",
+      "name": "Manorville Post Office",
+      "x": 590,
+      "y": 690,
+      "lines": ["200"],
+      "label": {
+        "x": 562,
+        "y": 695,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bc3",
+      "name": "BC3",
+      "x": 590,
+      "y": 800,
+      "lines": ["200"],
+      "label": {
+        "x": 562,
+        "y": 805,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ford-city",
+      "name": "4th Avenue & 4th Street",
+      "x": 590,
+      "y": 910,
+      "lines": ["200"],
+      "label": {
+        "x": 562,
+        "y": 915,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "vo-tech",
+      "name": "Lenape Vo-Tech",
+      "x": 690,
+      "y": 810,
+      "lines": ["200"],
+      "label": {
+        "x": 718,
+        "y": 815,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "valley-view",
+      "name": "Valley View",
+      "x": 690,
+      "y": 660,
+      "lines": ["200"],
+      "label": {
+        "x": 718,
+        "y": 665,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "community-action",
+      "name": "Community Action Agency",
+      "x": 700,
+      "y": 560,
+      "lines": ["300"],
+      "label": {
+        "x": 728,
+        "y": 565,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mckean",
+      "name": "McKean Street Cottages",
+      "x": 590,
+      "y": 350,
+      "lines": ["300"],
+      "label": {
+        "x": 618,
+        "y": 355,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ymca",
+      "name": "YMCA",
+      "x": 590,
+      "y": 250,
+      "lines": ["300"],
+      "label": {
+        "x": 618,
+        "y": 255,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "colwell",
+      "name": "Colwell & Orr",
+      "x": 590,
+      "y": 150,
+      "lines": ["300"],
+      "label": {
+        "x": 618,
+        "y": 155,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "100": [
+      "terminal",
+      "premier-health",
+      "applewold",
+      "west-kittanning",
+      "hilltop-plaza",
+      "franklin-village",
+      "acmh"
+    ],
+    "200": [
+      "terminal",
+      "premier-health",
+      "manorville",
+      "bc3",
+      "ford-city",
+      "vo-tech",
+      "valley-view"
+    ],
+    "300": ["terminal", "premier-health", "community-action", "mckean", "ymca", "colwell"]
+  },
+  "badges": [
+    {
+      "line": "100",
+      "num": "100",
+      "x": 50,
+      "y": 650,
+      "color": "#005EA5",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "200",
+      "num": "200",
+      "x": 555,
+      "y": 860,
+      "color": "#00AC4C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "300",
+      "num": "300",
+      "x": 458,
+      "y": 300,
+      "color": "#FEC822",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1021,
+      "minY": 105,
+      "maxY": 963
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -79.5618,
+    "refLonEast": -79.5176,
+    "refXWest": 90,
+    "refXEast": 700,
+    "refLatNorth": 40.8335,
+    "refLatSouth": 40.7638,
+    "refYNorth": 150,
+    "refYSouth": 910
+  },
+  "stationIndex": [
+    {
+      "id": "ford-city",
+      "schematicId": "ford-city",
+      "name": "4th Avenue & 4th Street",
+      "lat": 40.763861,
+      "lon": -79.5374,
+      "lines": ["200"],
+      "platformIds": ["1", "2"],
+      "departureRouteIds": ["200"]
+    },
+    {
+      "id": "5",
+      "schematicId": "acmh",
+      "name": "ACMH",
+      "lat": 40.808407,
+      "lon": -79.561833,
+      "lines": ["100"],
+      "platformIds": ["5"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "applewold",
+      "schematicId": "applewold",
+      "name": "Applewold",
+      "lat": 40.806241,
+      "lon": -79.51996,
+      "lines": ["100"],
+      "platformIds": ["6", "7"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "bc3",
+      "schematicId": "bc3",
+      "name": "BC3",
+      "lat": 40.773211,
+      "lon": -79.5291,
+      "lines": ["200"],
+      "platformIds": ["8", "9"],
+      "departureRouteIds": ["200"]
+    },
+    {
+      "id": "12",
+      "schematicId": "colwell",
+      "name": "Colwell & Orr",
+      "lat": 40.833474,
+      "lon": -79.527804,
+      "lines": ["300"],
+      "platformIds": ["12"],
+      "departureRouteIds": ["300"]
+    },
+    {
+      "id": "13",
+      "schematicId": "community-action",
+      "name": "Community Action Agency",
+      "lat": 40.810196,
+      "lon": -79.517607,
+      "lines": ["300"],
+      "platformIds": ["13"],
+      "departureRouteIds": ["300"]
+    },
+    {
+      "id": "franklin-village",
+      "schematicId": "franklin-village",
+      "name": "Franklin Village",
+      "lat": 40.813498,
+      "lon": -79.54887,
+      "lines": ["100"],
+      "platformIds": ["17", "18", "19"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "hilltop-plaza",
+      "schematicId": "hilltop-plaza",
+      "name": "Hilltop Plaza",
+      "lat": 40.814303,
+      "lon": -79.544548,
+      "lines": ["100"],
+      "platformIds": ["22", "23"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "vo-tech",
+      "schematicId": "vo-tech",
+      "name": "Lenape Vo-Tech",
+      "lat": 40.767447,
+      "lon": -79.522804,
+      "lines": ["200"],
+      "platformIds": ["24", "25"],
+      "departureRouteIds": ["200"]
+    },
+    {
+      "id": "manorville",
+      "schematicId": "manorville",
+      "name": "Manorville Post Office",
+      "lat": 40.785867,
+      "lon": -79.522337,
+      "lines": ["200"],
+      "platformIds": ["26", "27"],
+      "departureRouteIds": ["200"]
+    },
+    {
+      "id": "mckean",
+      "schematicId": "mckean",
+      "name": "McKean Street Cottages",
+      "lat": 40.82191,
+      "lon": -79.524711,
+      "lines": ["300"],
+      "platformIds": ["11", "28"],
+      "departureRouteIds": ["300"]
+    },
+    {
+      "id": "premier-health",
+      "schematicId": "premier-health",
+      "name": "Premier Health",
+      "lat": 40.812344,
+      "lon": -79.516189,
+      "lines": ["100", "200", "300"],
+      "platformIds": ["30", "31"],
+      "departureRouteIds": ["100", "200", "300"]
+    },
+    {
+      "id": "32",
+      "schematicId": "terminal",
+      "name": "Terminal",
+      "lat": 40.81602,
+      "lon": -79.519894,
+      "lines": ["100", "200", "300"],
+      "platformIds": ["32"],
+      "departureRouteIds": ["100", "200", "300"]
+    },
+    {
+      "id": "33",
+      "schematicId": "valley-view",
+      "name": "Valley View",
+      "lat": 40.786698,
+      "lon": -79.516576,
+      "lines": ["200"],
+      "platformIds": ["33"],
+      "departureRouteIds": ["200"]
+    },
+    {
+      "id": "34",
+      "schematicId": "west-kittanning",
+      "name": "West Kittanning",
+      "lat": 40.808368,
+      "lon": -79.528572,
+      "lines": ["100"],
+      "platformIds": ["34"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "35",
+      "schematicId": "ymca",
+      "name": "YMCA",
+      "lat": 40.826381,
+      "lon": -79.527519,
+      "lines": ["300"],
+      "platformIds": ["35"],
+      "departureRouteIds": ["300"]
+    }
+  ],
+  "stationAliases": {
+    "id:32": "terminal",
+    "id:30": "premier-health",
+    "id:31": "premier-health",
+    "id:6": "applewold",
+    "id:7": "applewold",
+    "id:34": "west-kittanning",
+    "id:23": "hilltop-plaza",
+    "id:22": "hilltop-plaza",
+    "id:17": "franklin-village",
+    "id:18": "franklin-village",
+    "id:19": "franklin-village",
+    "id:5": "acmh",
+    "id:26": "manorville",
+    "id:27": "manorville",
+    "id:8": "bc3",
+    "id:9": "bc3",
+    "id:1": "ford-city",
+    "id:2": "ford-city",
+    "id:24": "vo-tech",
+    "id:25": "vo-tech",
+    "id:33": "valley-view",
+    "id:13": "community-action",
+    "id:28": "mckean",
+    "id:11": "mckean",
+    "id:35": "ymca",
+    "id:12": "colwell"
+  }
+}
