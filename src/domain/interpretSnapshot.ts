@@ -1,3 +1,4 @@
+import { addedServiceDenialRemover } from "~/domain/alerts/addedService";
 import type {
   AgencyAlert,
   AgencyStationReference,
@@ -486,12 +487,13 @@ function ratesTextSevere(
 
 /** Returns the alert itself when it denies nothing, so texts read for its rules are reused. */
 function withoutDenials(source: GenericAlert): GenericAlert {
-  const strip = (text: string) => text.replace(NO_SERVICE_CHANGE, ".");
   const texts = [
     source.title,
     source.description,
     ...(source.sourceTranslations ?? []).map(({ text }) => text),
   ];
+  const withoutMore = addedServiceDenialRemover(texts);
+  const strip = (text: string) => withoutMore(text.replace(NO_SERVICE_CHANGE, "."));
   if (texts.every((text) => !text || strip(text) === text)) return source;
   return {
     ...source,
@@ -965,10 +967,11 @@ function wordingOf({ title, description, mergedWording }: PreparedAlert): AlertW
 
 /** Every published text of a notice, merged copies and translations included. */
 function statedTexts(alert: PreparedAlert): string[] {
-  return [
+  const texts = [
     ...wordingOf(alert).flatMap(({ title, description }) => [title, description ?? ""]),
     ...(alert.sourceTranslations ?? []).map((translation) => translation.text),
   ].filter((text) => text && !isPlaceholderTitle(text, false));
+  return texts.map(addedServiceDenialRemover(texts));
 }
 
 const sentencesOf = (text: string): string[] =>
