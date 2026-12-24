@@ -419,6 +419,9 @@ export async function fetchPassioBoardArrivals(
   /** Wanted stops whose board came back full, so it may have left a departure out. */
   const fullStops = new Set<string>();
   let routeFailed = false;
+  // Whether the wanted stops listed a bus that stopped reporting, and one still reporting.
+  let listedSilent = false,
+    listedCurrent = false;
   let reached = 0,
     boardsRead = 0,
     incomplete = selected.length < reads.length,
@@ -490,7 +493,11 @@ export async function fetchPassioBoardArrivals(
             if (group === null && !pattern) incomplete = true;
             continue;
           }
-          if (staleRow(row, feed.timeZone, now)) continue;
+          if (staleRow(row, feed.timeZone, now)) {
+            listedSilent ||= asksFor;
+            continue;
+          }
+          listedCurrent ||= asksFor;
           // The pattern position tells a loop's first call from the arrival that ends it.
           const position = Number(row.theStop.position ?? NaN);
           if (asksFor && row.etaUtc * 1000 < now - interval) continue;
@@ -724,6 +731,8 @@ export async function fetchPassioBoardArrivals(
   const arrivals = kept
     .filter((row) => row.wanted && !stackedBehind(row))
     .map((row) => row.arrival);
+  // With nothing current at any stop, a silent board can't be told from a frozen one.
+  if (listedSilent && !listedCurrent) incomplete = true;
   return { arrivals: distinctArrivals(arrivals), partial: reached < selected.length || incomplete };
 }
 export async function fetchPassioArrivals(
