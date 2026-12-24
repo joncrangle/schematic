@@ -51,6 +51,7 @@ export const REGION_KEYS: Readonly<Record<string, Readonly<Record<string, PlainT
       co: "Colorado",
       ar: "Arkansas",
       ak: "Alaska",
+      al: "Alabama",
       la: "Louisiana",
       mi: "Michigan",
       ia: "Iowa",
