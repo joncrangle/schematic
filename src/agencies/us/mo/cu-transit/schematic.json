@@ -1,0 +1,1363 @@
+{
+  "viewBoxWidth": 1700,
+  "viewBoxHeight": 1180,
+  "lines": [
+    {
+      "id": "02",
+      "name": "Route 2 Dale",
+      "color": "#A3FF73",
+      "points": [
+        {
+          "x": 660,
+          "y": 460
+        },
+        {
+          "x": 700,
+          "y": 420
+        },
+        {
+          "x": 700,
+          "y": 320
+        },
+        {
+          "x": 860,
+          "y": 160
+        },
+        {
+          "x": 920,
+          "y": 220
+        },
+        {
+          "x": 980,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "name": "Route 3 Division",
+      "color": "#ED722D",
+      "points": [
+        {
+          "x": 660,
+          "y": 460
+        },
+        {
+          "x": 707,
+          "y": 427
+        },
+        {
+          "x": 700,
+          "y": 320
+        },
+        {
+          "x": 887,
+          "y": 507
+        },
+        {
+          "x": 940,
+          "y": 500
+        },
+        {
+          "x": 1027,
+          "y": 427
+        },
+        {
+          "x": 1120,
+          "y": 420
+        },
+        {
+          "x": 987,
+          "y": 287
+        },
+        {
+          "x": 980,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "name": "Route 5 Glenstone",
+      "color": "#4F97DF",
+      "points": [
+        {
+          "x": 700,
+          "y": 320
+        },
+        {
+          "x": 653,
+          "y": 353
+        },
+        {
+          "x": 660,
+          "y": 460
+        },
+        {
+          "x": 720,
+          "y": 460
+        },
+        {
+          "x": 893,
+          "y": 633
+        },
+        {
+          "x": 940,
+          "y": 640
+        },
+        {
+          "x": 973,
+          "y": 673
+        },
+        {
+          "x": 980,
+          "y": 940
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "name": "Route 6 College",
+      "color": "#6B7280",
+      "points": [
+        {
+          "x": 700,
+          "y": 320
+        },
+        {
+          "x": 660,
+          "y": 360
+        },
+        {
+          "x": 660,
+          "y": 460
+        },
+        {
+          "x": 640,
+          "y": 480
+        },
+        {
+          "x": 380,
+          "y": 480
+        },
+        {
+          "x": 220,
+          "y": 640
+        },
+        {
+          "x": 220,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "name": "Route 7 Campbell",
+      "color": "#FF0004",
+      "points": [
+        {
+          "x": 700,
+          "y": 320
+        },
+        {
+          "x": 660,
+          "y": 360
+        },
+        {
+          "x": 660,
+          "y": 460
+        },
+        {
+          "x": 720,
+          "y": 460
+        },
+        {
+          "x": 680,
+          "y": 500
+        },
+        {
+          "x": 680,
+          "y": 820
+        },
+        {
+          "x": 680,
+          "y": 960
+        },
+        {
+          "x": 660,
+          "y": 980
+        },
+        {
+          "x": 660,
+          "y": 1040
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "name": "Route 9 Fort",
+      "color": "#FFF011",
+      "points": [
+        {
+          "x": 700,
+          "y": 320
+        },
+        {
+          "x": 660,
+          "y": 360
+        },
+        {
+          "x": 660,
+          "y": 460
+        },
+        {
+          "x": 660,
+          "y": 520
+        },
+        {
+          "x": 580,
+          "y": 600
+        },
+        {
+          "x": 580,
+          "y": 700
+        },
+        {
+          "x": 500,
+          "y": 780
+        },
+        {
+          "x": 500,
+          "y": 980
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Route 12 National",
+      "color": "#A53457",
+      "points": [
+        {
+          "x": 700,
+          "y": 320
+        },
+        {
+          "x": 667,
+          "y": 367
+        },
+        {
+          "x": 660,
+          "y": 460
+        },
+        {
+          "x": 720,
+          "y": 460
+        },
+        {
+          "x": 867,
+          "y": 607
+        },
+        {
+          "x": 860,
+          "y": 920
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Route 14 Grant",
+      "color": "#835030",
+      "points": [
+        {
+          "x": 660,
+          "y": 460
+        },
+        {
+          "x": 700,
+          "y": 420
+        },
+        {
+          "x": 700,
+          "y": 320
+        },
+        {
+          "x": 660,
+          "y": 280
+        },
+        {
+          "x": 660,
+          "y": 220
+        },
+        {
+          "x": 420,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "name": "Route 22 NE",
+      "color": "#A3FF73",
+      "points": [
+        {
+          "x": 660,
+          "y": 460
+        },
+        {
+          "x": 714,
+          "y": 434
+        },
+        {
+          "x": 700,
+          "y": 320
+        },
+        {
+          "x": 814,
+          "y": 234
+        },
+        {
+          "x": 980,
+          "y": 220
+        },
+        {
+          "x": 1134,
+          "y": 374
+        },
+        {
+          "x": 1120,
+          "y": 420
+        },
+        {
+          "x": 1094,
+          "y": 474
+        },
+        {
+          "x": 660,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "name": "Route 25 SE",
+      "color": "#1D609D",
+      "points": [
+        {
+          "x": 700,
+          "y": 320
+        },
+        {
+          "x": 954,
+          "y": 574
+        },
+        {
+          "x": 940,
+          "y": 640
+        },
+        {
+          "x": 994,
+          "y": 694
+        },
+        {
+          "x": 980,
+          "y": 940
+        },
+        {
+          "x": 734,
+          "y": 694
+        },
+        {
+          "x": 720,
+          "y": 460
+        },
+        {
+          "x": 660,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "name": "Route 26 NW",
+      "color": "#6B7280",
+      "points": [
+        {
+          "x": 700,
+          "y": 320
+        },
+        {
+          "x": 646,
+          "y": 346
+        },
+        {
+          "x": 660,
+          "y": 460
+        },
+        {
+          "x": 626,
+          "y": 466
+        },
+        {
+          "x": 380,
+          "y": 480
+        },
+        {
+          "x": 406,
+          "y": 426
+        },
+        {
+          "x": 420,
+          "y": 220
+        },
+        {
+          "x": 486,
+          "y": 126
+        },
+        {
+          "x": 560,
+          "y": 140
+        },
+        {
+          "x": 646,
+          "y": 226
+        },
+        {
+          "x": 660,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "27",
+      "name": "Route 27 SW",
+      "color": "#E5322C",
+      "points": [
+        {
+          "x": 700,
+          "y": 320
+        },
+        {
+          "x": 706,
+          "y": 326
+        },
+        {
+          "x": 720,
+          "y": 460
+        },
+        {
+          "x": 666,
+          "y": 486
+        },
+        {
+          "x": 680,
+          "y": 820
+        },
+        {
+          "x": 680,
+          "y": 960
+        },
+        {
+          "x": 646,
+          "y": 966
+        },
+        {
+          "x": 660,
+          "y": 1040
+        },
+        {
+          "x": 566,
+          "y": 946
+        },
+        {
+          "x": 580,
+          "y": 700
+        },
+        {
+          "x": 646,
+          "y": 606
+        },
+        {
+          "x": 660,
+          "y": 460
+        }
+      ]
+    },
+    {
+      "id": "36",
+      "name": "Route 36 South Loop",
+      "color": "#F28CA0",
+      "points": [
+        {
+          "x": 700,
+          "y": 320
+        },
+        {
+          "x": 1093,
+          "y": 713
+        },
+        {
+          "x": 1220,
+          "y": 720
+        },
+        {
+          "x": 1113,
+          "y": 813
+        },
+        {
+          "x": 760,
+          "y": 820
+        },
+        {
+          "x": 593,
+          "y": 653
+        },
+        {
+          "x": 280,
+          "y": 660
+        }
+      ]
+    },
+    {
+      "id": "38",
+      "name": "Route 38 North Loop",
+      "color": "#267300",
+      "points": [
+        {
+          "x": 700,
+          "y": 320
+        },
+        {
+          "x": 787,
+          "y": 247
+        },
+        {
+          "x": 1340,
+          "y": 240
+        },
+        {
+          "x": 1207,
+          "y": 387
+        },
+        {
+          "x": 400,
+          "y": 380
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "boonville-division",
+      "name": "Boonville & Division",
+      "x": 700,
+      "y": 320,
+      "lines": ["02", "03", "05", "06", "07", "09", "12", "14", "22", "25", "26", "27", "36", "38"],
+      "label": {
+        "x": 724,
+        "y": 306,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cu-transit-center",
+      "name": "CU Transit Center",
+      "x": 660,
+      "y": 460,
+      "lines": ["02", "03", "05", "06", "07", "09", "12", "14", "22", "25", "26", "27"],
+      "label": {
+        "x": 638,
+        "y": 466,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ne-transfer",
+      "name": "NE Transfer Station",
+      "x": 980,
+      "y": 220,
+      "lines": ["02", "03", "22"],
+      "label": {
+        "x": 1004,
+        "y": 226,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dale",
+      "name": "Perimeter Behavioral",
+      "x": 860,
+      "y": 160,
+      "lines": ["02"],
+      "label": {
+        "x": 860,
+        "y": 134,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "cedarbrook",
+      "name": "Cedarbrook at Industrial",
+      "x": 1120,
+      "y": 420,
+      "lines": ["03", "22"],
+      "label": {
+        "x": 1144,
+        "y": 426,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cherry-glenstone",
+      "name": "Cherry & Glenstone",
+      "x": 940,
+      "y": 500,
+      "lines": ["03"],
+      "label": {
+        "x": 964,
+        "y": 506,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "olive-robberson",
+      "name": "Olive & Robberson",
+      "x": 720,
+      "y": 460,
+      "lines": ["05", "07", "12", "25", "27"],
+      "label": {
+        "x": 742,
+        "y": 466,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "glenstone-sunshine",
+      "name": "Glenstone & Sunshine",
+      "x": 940,
+      "y": 640,
+      "lines": ["05", "25"],
+      "label": {
+        "x": 964,
+        "y": 646,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "harvard-walmart",
+      "name": "Walmart on Harvard",
+      "x": 980,
+      "y": 940,
+      "lines": ["05", "25"],
+      "label": {
+        "x": 980,
+        "y": 974,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "washita-zimmer",
+      "name": "Washita & Zimmer",
+      "x": 220,
+      "y": 660,
+      "lines": ["06"],
+      "label": {
+        "x": 220,
+        "y": 694,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kearney-fulbright",
+      "name": "Kearney & Fulbright",
+      "x": 420,
+      "y": 220,
+      "lines": ["14", "26"],
+      "label": {
+        "x": 420,
+        "y": 194,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "kearney-grant",
+      "name": "Grant & Kearney",
+      "x": 660,
+      "y": 220,
+      "lines": ["14"],
+      "label": {
+        "x": 660,
+        "y": 194,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mt-vernon-homewood",
+      "name": "Mt Vernon & Homewood",
+      "x": 380,
+      "y": 480,
+      "lines": ["06", "26"],
+      "label": {
+        "x": 358,
+        "y": 486,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kansas-norton",
+      "name": "Kansas Expy & Norton",
+      "x": 560,
+      "y": 140,
+      "lines": ["26"],
+      "label": {
+        "x": 560,
+        "y": 114,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "campbell-battlefield",
+      "name": "Campbell & Battlefield",
+      "x": 680,
+      "y": 820,
+      "lines": ["07", "27"],
+      "label": {
+        "x": 702,
+        "y": 826,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "library-center",
+      "name": "Library Center",
+      "x": 660,
+      "y": 1040,
+      "lines": ["07", "27"],
+      "label": {
+        "x": 660,
+        "y": 1074,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "campbell-south",
+      "name": "Campbell at South",
+      "x": 680,
+      "y": 960,
+      "lines": ["07", "27"],
+      "label": {
+        "x": 658,
+        "y": 966,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fort-seminole",
+      "name": "Fort & Seminole",
+      "x": 580,
+      "y": 700,
+      "lines": ["09", "27"],
+      "label": {
+        "x": 558,
+        "y": 706,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "grant-madison",
+      "name": "Grant & Madison",
+      "x": 660,
+      "y": 520,
+      "lines": ["09"],
+      "label": {
+        "x": 638,
+        "y": 526,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "va-clinic",
+      "name": "VA Outpatient Clinic",
+      "x": 500,
+      "y": 980,
+      "lines": ["09"],
+      "label": {
+        "x": 478,
+        "y": 986,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "bradford-fremont",
+      "name": "Bradford Pkwy & Fremont",
+      "x": 860,
+      "y": 920,
+      "lines": ["12"],
+      "label": {
+        "x": 860,
+        "y": 954,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ingram-mill",
+      "name": "Ingram Mill",
+      "x": 1220,
+      "y": 720,
+      "lines": ["36"],
+      "label": {
+        "x": 1244,
+        "y": 726,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "battlefield-kimbrough",
+      "name": "Battlefield & Kimbrough",
+      "x": 760,
+      "y": 820,
+      "lines": ["36"],
+      "label": {
+        "x": 760,
+        "y": 854,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sunshine-moore",
+      "name": "Sunshine & Moore",
+      "x": 280,
+      "y": 660,
+      "lines": ["36"],
+      "label": {
+        "x": 258,
+        "y": 666,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "kearney-friendship",
+      "name": "Kearney at Friendship",
+      "x": 1340,
+      "y": 240,
+      "lines": ["38"],
+      "label": {
+        "x": 1340,
+        "y": 214,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "nichols-oak-park",
+      "name": "Nichols & Oak Park",
+      "x": 400,
+      "y": 380,
+      "lines": ["38"],
+      "label": {
+        "x": 378,
+        "y": 386,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "02": ["cu-transit-center", "boonville-division", "dale", "ne-transfer"],
+    "03": [
+      "cu-transit-center",
+      "boonville-division",
+      "cherry-glenstone",
+      "cedarbrook",
+      "ne-transfer"
+    ],
+    "05": [
+      "boonville-division",
+      "cu-transit-center",
+      "olive-robberson",
+      "glenstone-sunshine",
+      "harvard-walmart"
+    ],
+    "06": ["boonville-division", "cu-transit-center", "mt-vernon-homewood", "washita-zimmer"],
+    "07": [
+      "boonville-division",
+      "cu-transit-center",
+      "olive-robberson",
+      "campbell-battlefield",
+      "campbell-south",
+      "library-center"
+    ],
+    "09": [
+      "boonville-division",
+      "cu-transit-center",
+      "grant-madison",
+      "fort-seminole",
+      "va-clinic"
+    ],
+    "12": ["boonville-division", "cu-transit-center", "olive-robberson", "bradford-fremont"],
+    "14": ["cu-transit-center", "boonville-division", "kearney-grant", "kearney-fulbright"],
+    "22": ["cu-transit-center", "boonville-division", "ne-transfer", "cedarbrook"],
+    "25": [
+      "boonville-division",
+      "glenstone-sunshine",
+      "harvard-walmart",
+      "olive-robberson",
+      "cu-transit-center"
+    ],
+    "26": [
+      "boonville-division",
+      "cu-transit-center",
+      "mt-vernon-homewood",
+      "kearney-fulbright",
+      "kansas-norton"
+    ],
+    "27": [
+      "boonville-division",
+      "olive-robberson",
+      "campbell-battlefield",
+      "campbell-south",
+      "library-center",
+      "fort-seminole",
+      "cu-transit-center"
+    ],
+    "36": ["boonville-division", "ingram-mill", "battlefield-kimbrough", "sunshine-moore"],
+    "38": ["boonville-division", "kearney-friendship", "nichols-oak-park"]
+  },
+  "badges": [
+    {
+      "line": "02",
+      "num": "02",
+      "x": 756,
+      "y": 264,
+      "color": "#A3FF73",
+      "textColor": "#000000"
+    },
+    {
+      "line": "03",
+      "num": "03",
+      "x": 784,
+      "y": 404,
+      "color": "#ED722D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "05",
+      "num": "05",
+      "x": 815,
+      "y": 555,
+      "color": "#4F97DF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "06",
+      "num": "06",
+      "x": 276,
+      "y": 584,
+      "color": "#6B7280",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "07",
+      "num": "07",
+      "x": 680,
+      "y": 612,
+      "color": "#FF0004",
+      "textColor": "#000000"
+    },
+    {
+      "line": "09",
+      "num": "09",
+      "x": 500,
+      "y": 870,
+      "color": "#FFF011",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12",
+      "num": "12",
+      "x": 863,
+      "y": 779,
+      "color": "#A53457",
+      "textColor": "#000000"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 504,
+      "y": 220,
+      "color": "#835030",
+      "textColor": "#000000"
+    },
+    {
+      "line": "22",
+      "num": "22",
+      "x": 942,
+      "y": 469,
+      "color": "#A3FF73",
+      "textColor": "#000000"
+    },
+    {
+      "line": "25",
+      "num": "25",
+      "x": 814,
+      "y": 434,
+      "color": "#1D609D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "26",
+      "num": "26",
+      "x": 491,
+      "y": 474,
+      "color": "#6B7280",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "27",
+      "num": "27",
+      "x": 675,
+      "y": 703,
+      "color": "#E5322C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "36",
+      "num": "36",
+      "x": 838,
+      "y": 458,
+      "color": "#F28CA0",
+      "textColor": "#000000"
+    },
+    {
+      "line": "38",
+      "num": "38",
+      "x": 844,
+      "y": 384,
+      "color": "#267300",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1700,
+      "minY": 0,
+      "maxY": 1180
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -93.37,
+    "refLonEast": -93.19,
+    "refXWest": 100,
+    "refXEast": 1500,
+    "refLatNorth": 37.26,
+    "refLatSouth": 37.125,
+    "refYNorth": 80,
+    "refYSouth": 1080
+  },
+  "stationIndex": [
+    {
+      "id": "1656",
+      "schematicId": "battlefield-kimbrough",
+      "name": "Battlefield & Kimbrough",
+      "lat": 37.1599362019129,
+      "lon": -93.2861028315578,
+      "lines": ["36"],
+      "platformIds": ["1656"],
+      "departureRouteIds": ["36"]
+    },
+    {
+      "id": "boonville-division",
+      "schematicId": "boonville-division",
+      "name": "Boonville & Division",
+      "lat": 37.2266981835385,
+      "lon": -93.2920241137018,
+      "lines": ["02", "03", "05", "06", "07", "09", "12", "14", "22", "25", "26", "27", "36", "38"],
+      "platformIds": ["10", "59"],
+      "departureRouteIds": [
+        "02",
+        "03",
+        "05",
+        "06",
+        "07",
+        "09",
+        "12",
+        "14",
+        "22",
+        "25",
+        "26",
+        "27",
+        "36",
+        "38"
+      ]
+    },
+    {
+      "id": "1654",
+      "schematicId": "bradford-fremont",
+      "name": "Bradford Pkwy & Fremont",
+      "lat": 37.1463211448442,
+      "lon": -93.2723270234974,
+      "lines": ["12"],
+      "platformIds": ["1654"],
+      "departureRouteIds": ["12"]
+    },
+    {
+      "id": "422",
+      "schematicId": "campbell-battlefield",
+      "name": "Campbell & Battlefield",
+      "lat": 37.1592040098,
+      "lon": -93.2956168898,
+      "lines": ["07", "27"],
+      "platformIds": ["422"],
+      "departureRouteIds": ["07", "27"]
+    },
+    {
+      "id": "1202",
+      "schematicId": "campbell-south",
+      "name": "Campbell at South",
+      "lat": 37.140348871859,
+      "lon": -93.2962821498439,
+      "lines": ["07", "27"],
+      "platformIds": ["1202"],
+      "departureRouteIds": ["07", "27"]
+    },
+    {
+      "id": "693",
+      "schematicId": "cedarbrook",
+      "name": "Cedarbrook at Industrial",
+      "lat": 37.2154247894431,
+      "lon": -93.2390321646138,
+      "lines": ["03", "22"],
+      "platformIds": ["693"],
+      "departureRouteIds": ["03", "22"]
+    },
+    {
+      "id": "706",
+      "schematicId": "cherry-glenstone",
+      "name": "Cherry & Glenstone",
+      "lat": 37.2037090096,
+      "lon": -93.2614898901,
+      "lines": ["03"],
+      "platformIds": ["706"],
+      "departureRouteIds": ["03"]
+    },
+    {
+      "id": "1466",
+      "schematicId": "cu-transit-center",
+      "name": "CU Transit Center",
+      "lat": 37.2094877687592,
+      "lon": -93.2975338981888,
+      "lines": ["02", "03", "05", "06", "07", "09", "12", "14", "22", "25", "26", "27"],
+      "platformIds": ["1466"],
+      "departureRouteIds": ["02", "03", "05", "06", "07", "09", "12", "14", "22", "25", "26", "27"]
+    },
+    {
+      "id": "633",
+      "schematicId": "fort-seminole",
+      "name": "Fort & Seminole",
+      "lat": 37.1753704186093,
+      "lon": -93.3088700142734,
+      "lines": ["09", "27"],
+      "platformIds": ["633"],
+      "departureRouteIds": ["09", "27"]
+    },
+    {
+      "id": "302",
+      "schematicId": "glenstone-sunshine",
+      "name": "Glenstone & Sunshine",
+      "lat": 37.1837729900914,
+      "lon": -93.2624468731528,
+      "lines": ["05", "25"],
+      "platformIds": ["302"],
+      "departureRouteIds": ["05", "25"]
+    },
+    {
+      "id": "1622",
+      "schematicId": "kearney-grant",
+      "name": "Grant & Kearney",
+      "lat": 37.2411966765502,
+      "lon": -93.2974471870871,
+      "lines": ["14"],
+      "platformIds": ["1622"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "1197",
+      "schematicId": "grant-madison",
+      "name": "Grant & Madison",
+      "lat": 37.2001757352586,
+      "lon": -93.2990976579287,
+      "lines": ["09"],
+      "platformIds": ["1197"],
+      "departureRouteIds": ["09"]
+    },
+    {
+      "id": "719",
+      "schematicId": "ingram-mill",
+      "name": "Ingram Mill",
+      "lat": 37.1743830099,
+      "lon": -93.22595489,
+      "lines": ["36"],
+      "platformIds": ["719"],
+      "departureRouteIds": ["36"]
+    },
+    {
+      "id": "1104",
+      "schematicId": "kansas-norton",
+      "name": "Kansas Expy & Norton",
+      "lat": 37.2524595499527,
+      "lon": -93.3104546433325,
+      "lines": ["26"],
+      "platformIds": ["1104"],
+      "departureRouteIds": ["26"]
+    },
+    {
+      "id": "529",
+      "schematicId": "kearney-fulbright",
+      "name": "Kearney & Fulbright",
+      "lat": 37.2412230103,
+      "lon": -93.32863789,
+      "lines": ["14", "26"],
+      "platformIds": ["529"],
+      "departureRouteIds": ["14", "26"]
+    },
+    {
+      "id": "665",
+      "schematicId": "kearney-friendship",
+      "name": "Kearney at Friendship",
+      "lat": 37.23836701,
+      "lon": -93.2096188895,
+      "lines": ["38"],
+      "platformIds": ["665"],
+      "departureRouteIds": ["38"]
+    },
+    {
+      "id": "1350",
+      "schematicId": "library-center",
+      "name": "Library Center",
+      "lat": 37.1309867406667,
+      "lon": -93.2970550771537,
+      "lines": ["07", "27"],
+      "platformIds": ["1350"],
+      "departureRouteIds": ["07", "27"]
+    },
+    {
+      "id": "180",
+      "schematicId": "mt-vernon-homewood",
+      "name": "Mt Vernon & Homewood",
+      "lat": 37.2049000988275,
+      "lon": -93.3336779134104,
+      "lines": ["06", "26"],
+      "platformIds": ["180"],
+      "departureRouteIds": ["06", "26"]
+    },
+    {
+      "id": "116",
+      "schematicId": "ne-transfer",
+      "name": "NE Transfer Station",
+      "lat": 37.2404410102,
+      "lon": -93.25697789,
+      "lines": ["02", "03", "22"],
+      "platformIds": ["116"],
+      "departureRouteIds": ["02", "03", "22"]
+    },
+    {
+      "id": "1588",
+      "schematicId": "nichols-oak-park",
+      "name": "Nichols & Oak Park",
+      "lat": 37.2194640469,
+      "lon": -93.3323756681,
+      "lines": ["38"],
+      "platformIds": ["1588"],
+      "departureRouteIds": ["38"]
+    },
+    {
+      "id": "1669",
+      "schematicId": "olive-robberson",
+      "name": "Olive & Robberson",
+      "lat": 37.2097247053559,
+      "lon": -93.2910658156258,
+      "lines": ["05", "07", "12", "25", "27"],
+      "platformIds": ["1669"],
+      "departureRouteIds": ["05", "07", "12", "25", "27"]
+    },
+    {
+      "id": "552",
+      "schematicId": "dale",
+      "name": "Perimeter Behavioral",
+      "lat": 37.2499096547339,
+      "lon": -93.2720310061067,
+      "lines": ["02"],
+      "platformIds": ["552"],
+      "departureRouteIds": ["02"]
+    },
+    {
+      "id": "1608",
+      "schematicId": "sunshine-moore",
+      "name": "Sunshine & Moore",
+      "lat": 37.1827929722,
+      "lon": -93.346141765,
+      "lines": ["36"],
+      "platformIds": ["1608"],
+      "departureRouteIds": ["36"]
+    },
+    {
+      "id": "1613",
+      "schematicId": "va-clinic",
+      "name": "VA Outpatient Clinic",
+      "lat": 37.1382768485355,
+      "lon": -93.3179802557356,
+      "lines": ["09"],
+      "platformIds": ["1613"],
+      "departureRouteIds": ["09"]
+    },
+    {
+      "id": "442",
+      "schematicId": "harvard-walmart",
+      "name": "Walmart on Harvard",
+      "lat": 37.1438420098,
+      "lon": -93.2565638896,
+      "lines": ["05", "25"],
+      "platformIds": ["442"],
+      "departureRouteIds": ["05", "25"]
+    },
+    {
+      "id": "1516",
+      "schematicId": "washita-zimmer",
+      "name": "Washita & Zimmer",
+      "lat": 37.181776807,
+      "lon": -93.3554337921,
+      "lines": ["06"],
+      "platformIds": ["1516"],
+      "departureRouteIds": ["06"]
+    }
+  ],
+  "stationAliases": {
+    "code:59": "boonville-division",
+    "code:10": "boonville-division",
+    "code:1466": "cu-transit-center",
+    "code:116": "ne-transfer",
+    "code:552": "dale",
+    "code:693": "cedarbrook",
+    "code:706": "cherry-glenstone",
+    "code:1669": "olive-robberson",
+    "code:302": "glenstone-sunshine",
+    "code:442": "harvard-walmart",
+    "code:1516": "washita-zimmer",
+    "code:529": "kearney-fulbright",
+    "code:1622": "kearney-grant",
+    "code:180": "mt-vernon-homewood",
+    "code:1104": "kansas-norton",
+    "code:422": "campbell-battlefield",
+    "code:1350": "library-center",
+    "code:1202": "campbell-south",
+    "code:633": "fort-seminole",
+    "code:1197": "grant-madison",
+    "code:1613": "va-clinic",
+    "code:1654": "bradford-fremont",
+    "code:719": "ingram-mill",
+    "code:1656": "battlefield-kimbrough",
+    "code:1608": "sunshine-moore",
+    "code:665": "kearney-friendship",
+    "code:1588": "nichols-oak-park"
+  }
+}
