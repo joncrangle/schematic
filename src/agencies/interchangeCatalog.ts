@@ -39,6 +39,8 @@ import tennessee from "./us/tn/interchanges.jsonc";
 import pennsylvania from "./us/pa/interchanges.jsonc";
 import vermont from "./us/vt/interchanges.jsonc";
 import missouri from "./us/mo/interchanges.jsonc";
+import arizona from "./us/az/interchanges.jsonc";
+import nevada from "./us/nv/interchanges.jsonc";
 
 /** Explicit generated artifacts only. Regions without hubs need no entry. */
 export const interchangeCatalog: readonly {
