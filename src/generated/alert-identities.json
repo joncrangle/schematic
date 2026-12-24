@@ -4376,6 +4376,56 @@
       },
       "tripBuckets": 1
     },
+    "septa": {
+      "sourceHash": "31ee6ad8d79bc7df480328481b2903e6830314ad8523e1a7eb862d4ea2baa6b9",
+      "generation": "b626abc566ed7744e21e5a38963eb5c6d477c3b3b4ea4e230c5a4b83de5bff78",
+      "trips": {
+        "0": {
+          "hash": "b13168a9f211ca8696caa28ec52d4eebaa58d150ee50e228ae4e3a8d19fc74e3",
+          "bytes": 50486
+        },
+        "1": {
+          "hash": "14b19a24877f2bb33b4e430f7427e4791e18717ff64f443d04481f6faf80d249",
+          "bytes": 50667
+        },
+        "2": {
+          "hash": "c035b28b2f4f5186896f1e6a16a4abc12734b90cf1ddcf337cc1fee4132ed01c",
+          "bytes": 50328
+        },
+        "3": {
+          "hash": "6772bf114ee6e948bb77efdb2a6f420e1aebcd36c2913e66dee5de899011fa9b",
+          "bytes": 50595
+        },
+        "4": {
+          "hash": "e5c83c92d8a301143a53d6ecee0fb3af526037fc0586cc2b40e6415f8a6d5111",
+          "bytes": 50267
+        },
+        "5": {
+          "hash": "8d585647444d3b0d495f56fa96ccb588bb996df706978298597c3d5c3c0cef1e",
+          "bytes": 50235
+        },
+        "6": {
+          "hash": "effe145417714f19bd2769ca22b99cafc2900cb2ba94b5754ade0f16006abb72",
+          "bytes": 50644
+        },
+        "7": {
+          "hash": "64e99b376777d9af79a11a0a65429ba0dbcab7686076218467165106c489d472",
+          "bytes": 50266
+        }
+      },
+      "tripBuckets": 8
+    },
+    "septa-regional-rail": {
+      "sourceHash": "2f1b97bc16d68d704dbcb1e932920aa8a04d0eb5bb4645695a3532388983a3e4",
+      "generation": "a7e8b823e51f0bf6644cc559fe5f7854cab8271459f9ffff5c2941fd586d4a2d",
+      "trips": {
+        "0": {
+          "hash": "9925251df3550876ec50b27304af025864e7511dda17b6363613a75f941bfdba",
+          "bytes": 38507
+        }
+      },
+      "tripBuckets": 1
+    },
     "sf-bay-ferry": {
       "sourceHash": "bd353235254abac0f4e0fd2ab96eee5f4295873ce15e8a0ebb7ce0347d6ea923",
       "generation": "8d59dba8e205317adbd944a121fe0655c718795ff12119541a4e3688b8a33199",
