@@ -1,0 +1,264 @@
+{
+  "id": "metrolink",
+  "name": "Metrolink (Southern California)",
+  "shortName": "Metrolink",
+  "serviceArea": "Southern California",
+  "brandColor": "#0071CE",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 33.9,
+      "maxLat": 34.75,
+      "minLon": -119.25,
+      "maxLon": -118.0
+    },
+    {
+      "minLat": 33.15,
+      "maxLat": 34.15,
+      "minLon": -118.3,
+      "maxLon": -117.12
+    }
+  ],
+  "focus": {
+    "lat": 34.055729,
+    "lon": -118.233513
+  },
+  "cityPresets": [
+    {
+      "name": "L.A. Union Station",
+      "lat": 34.055729,
+      "lon": -118.233513
+    },
+    {
+      "name": "Burbank - Downtown",
+      "lat": 34.178944,
+      "lon": -118.312866
+    },
+    {
+      "name": "Riverside - Downtown",
+      "lat": 33.975552,
+      "lon": -117.369888
+    },
+    {
+      "name": "San Bernardino - Downtown",
+      "lat": 34.0995034,
+      "lon": -117.2960167
+    },
+    {
+      "name": "Santa Ana",
+      "lat": 33.751522,
+      "lon": -117.85598
+    },
+    {
+      "name": "Oceanside",
+      "lat": 33.192554,
+      "lon": -117.379875
+    },
+    {
+      "name": "Lancaster",
+      "lat": 34.696579,
+      "lon": -118.136131
+    }
+  ],
+  "popularSurfaceRoutes": [
+    "San Bernardino Line",
+    "Antelope Valley Line",
+    "Orange County Line",
+    "91 Line",
+    "Ventura County Line",
+    "Inland Emp.-Orange Co. Line",
+    "Riverside Line"
+  ],
+  "modes": ["rail"],
+  "stationService": {
+    "routeType": "rail"
+  },
+  "attribution": {
+    "name": "Southern California Regional Rail Authority (Metrolink)",
+    "url": "https://metrolinktrains.com/about/gtfs/",
+    "license": "Timetable, live train data and alerts published by Metrolink and provided \"as is\". This app is not affiliated with or endorsed by Metrolink.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Metrolink GTFS",
+        "url": "https://metrolinktrains.com/globalassets/about/gtfs/gtfs.zip",
+        "cacheFileName": "metrolink-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#0071CE",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "trip_updates",
+        "url": "https://metrolink-gtfsrt.gbsdigital.us/feed/gtfsrt-trips",
+        "format": "protobuf",
+        "auth": {
+          "type": "header",
+          "headerName": "X-Api-Key",
+          "secretName": "FEED_METROLINK_API_KEY"
+        },
+        "sharedLastGood": true,
+        "requestTimeoutMs": 7000,
+        "pollIntervalSeconds": 60
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://cdn.simplifytransit.com/metrolink/alerts/service-alerts.pb",
+      "format": "protobuf",
+      "language": "en",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "routeShortNames": {
+    "Antelope Valley Line": "AV",
+    "Ventura County Line": "VC",
+    "San Bernardino Line": "SB",
+    "Riverside Line": "RIV",
+    "Orange County Line": "OC",
+    "91 Line": "91",
+    "Inland Emp.-Orange Co. Line": "IEOC"
+  },
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "The Riverside Line trains will not operate on this day.",
+        "url": "https://metrolinktrains.com/ticketsOverview/discounts/current-promotions/holidaytickets/",
+        "routeIds": ["Riverside Line"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "The Riverside Line trains will not operate on this day.",
+        "url": "https://metrolinktrains.com/ticketsOverview/discounts/current-promotions/holidaytickets/",
+        "routeIds": ["Riverside Line"]
+      }
+    ],
+    "lineIds": [
+      "Antelope Valley Line",
+      "Ventura County Line",
+      "San Bernardino Line",
+      "Riverside Line",
+      "Orange County Line",
+      "91 Line",
+      "Inland Emp.-Orange Co. Line"
+    ],
+    "rules": [
+      {
+        "priority": 670,
+        "match": {
+          "wholeServiceStopTimezone": "America/Los_Angeles"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 600,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "(?<!\\boffer weekend service\\.[^.]{0,40})\\bno (train |rail |metrolink |arrow )*service\\b",
+            "\\b(service|services|trains?|lines?) (is|are|has been|have been|will be) (currently |temporarily )?(suspended|cancell?ed|annulled|discontinued)\\b",
+            "\\b(service|trains?|lines?) (will not|won['’]t|is not|are not) (be )?(run|running|operate|operating)\\b",
+            "\\bno (\\w+ ){0,2}trains (will|are|is|to) (be )?(run|running|operate|operating)\\b",
+            "\\blines? (is|will be|has been) (fully |completely )?(closed|shut down)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 590,
+        "match": {
+          "effects": ["ACCESSIBILITY_ISSUE"]
+        },
+        "result": {
+          "kind": "accessibility",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 580,
+        "match": {
+          "textPatterns": [
+            "\\bwill use track \\w+\\b",
+            "\\bwill offer (weekend|regular|weekday|saturday|sunday) service\\b"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 460,
+        "match": {
+          "textPatterns": ["\\btrains? #?\\d+\\b[^.]{0,80}\\b(annulled|cancell?ed)\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 450,
+        "match": {
+          "textPatterns": ["\\b(bus bridge|bus bridges|detour(s|ed)?|turn(ed|ing)? back)\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "effects": ["NO_SERVICE"]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS",
+            "DETOUR",
+            "MODIFIED_SERVICE",
+            "STOP_MOVED",
+            "OTHER_EFFECT",
+            "UNKNOWN_EFFECT",
+            "ADDITIONAL_SERVICE"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

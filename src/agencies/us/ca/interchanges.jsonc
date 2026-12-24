@@ -1376,7 +1376,7 @@
     ]
   },
   {
-    "id": "alhambra-community-transit-foothill-transit-montebello-bus-lines-monterey-park-spirit-bus-calstatelametrolink",
+    "id": "alhambra-community-transit-foothill-transit-metrolink-montebello-bus-lines-monterey-park-spirit-bus-calstatelametrolink",
     "endpoints": [
       {
         "agencyId": "alhambra-community-transit",
@@ -1394,6 +1394,11 @@
         ]
       },
       {
+        "agencyId": "metrolink",
+        "stationName": "Cal State LA",
+        "stationId": "cal-state-la"
+      },
+      {
         "agencyId": "montebello-bus-lines",
         "stationName": "Cal State LA",
         "stationId": "cal-state-la"
@@ -1409,17 +1414,23 @@
       }
     ],
     "badgeOffsets": {
-      "alhambra-community-transit": {
-        "dx": 28,
-        "dy": -28
+      "metrolink": {
+        "dx": 0,
+        "dy": -68,
+        "layout": "vertical"
       },
       "montebello-bus-lines": {
-        "dx": 0,
-        "dy": -28
+        "dx": -163.38,
+        "dy": 0
       },
       "monterey-park-spirit-bus": {
-        "dx": -50,
-        "dy": 0,
+        "dx": 73,
+        "dy": 28,
+        "layout": "vertical"
+      },
+      "alhambra-community-transit": {
+        "dx": 0,
+        "dy": -48,
         "layout": "vertical"
       }
     }
@@ -4138,7 +4149,7 @@
     ]
   },
   {
-    "id": "eastern-sierra-transit-kern-transit-lancastermetrolink",
+    "id": "eastern-sierra-transit-kern-transit-metrolink-lancastermetrolink",
     "endpoints": [
       {
         "agencyId": "eastern-sierra-transit",
@@ -4147,6 +4158,11 @@
       },
       {
         "agencyId": "kern-transit",
+        "stationName": "Lancaster",
+        "stationId": "lancaster"
+      },
+      {
+        "agencyId": "metrolink",
         "stationName": "Lancaster",
         "stationId": "lancaster"
       }
@@ -4159,6 +4175,10 @@
       "eastern-sierra-transit": {
         "dx": 0,
         "dy": 28
+      },
+      "metrolink": {
+        "dx": 0,
+        "dy": -28
       }
     }
   },
@@ -4830,6 +4850,89 @@
     ]
   },
   {
+    "id": "foothill-transit-metrolink-baldwinpark",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Baldwin Park Metrolink",
+        "feedStopIds": [
+          "2228-a2",
+          "2831-a2",
+          "2930-a2",
+          "3214-a2",
+          "3253-a2",
+          "3267-a2"
+        ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "Baldwin Park",
+        "stationId": "baldwin-park"
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-metrolink-covina",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Covina Metrolink (Front and Citrus Ave S",
+        "feedStopIds": [
+          "1374-a2",
+          "1375-a2",
+          "522-a2"
+        ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "Covina",
+        "stationId": "covina"
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-metrolink-industry",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Industry Park and Ride",
+        "feedStopIds": [
+          "3142-a1"
+        ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "Industry",
+        "stationId": "industry"
+      }
+    ]
+  },
+  {
+    "id": "foothill-transit-metrolink-pomona",
+    "endpoints": [
+      {
+        "agencyId": "foothill-transit",
+        "stationName": "Pomona Station",
+        "stationId": "pomona-station"
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "Pomona - North",
+        "stationId": "pomona-north"
+      }
+    ],
+    "badgeOffsets": {
+      "foothill-transit": {
+        "dx": -72.75,
+        "dy": 0
+      },
+      "metrolink": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
     "id": "foothill-transit-montebello-bus-lines-norwalk-transit-system-ca-beverlynorwalk",
     "endpoints": [
       {
@@ -5098,6 +5201,39 @@
         "feedStopIds": [
           "51f1022d-af3a-4202-9b1c-47e7d1a8469c"
         ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "Oxnard",
+        "stationId": "oxnard"
+      }
+    ],
+    "badgeOffsets": {
+      "gold-coast-transit": {
+        "dx": -74.75,
+        "dy": -28
+      },
+      "metrolink": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "gold-coast-transit-metrolink-venturaeast",
+    "endpoints": [
+      {
+        "agencyId": "gold-coast-transit",
+        "stationName": "Bristol & Hill",
+        "feedStopIds": [
+          "3297649",
+          "3298314"
+        ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "Ventura - East",
+        "stationId": "ventura-east"
       }
     ]
   },
@@ -7623,6 +7759,23 @@
     ]
   },
   {
+    "id": "ladot-metrolink-sylmarsanfernando",
+    "endpoints": [
+      {
+        "agencyId": "ladot",
+        "stationName": "Sylmar Metrolink Station (Departing)",
+        "feedStopIds": [
+          "430868"
+        ]
+      },
+      {
+        "agencyId": "metrolink",
+        "stationName": "Sylmar / San Fernando",
+        "stationId": "sylmar-san-fernando"
+      }
+    ]
+  },
+  {
     "id": "ladot-montebello-bus-lines-artsdistrict",
     "endpoints": [
       {
@@ -8634,6 +8787,297 @@
         "agencyId": "turlock-transit",
         "stationName": "Monte Vista Crossings",
         "stationId": "monte-vista-crossings"
+      }
+    ]
+  },
+  {
+    "id": "metrolink-montebello-bus-lines-montebellocommerce",
+    "endpoints": [
+      {
+        "agencyId": "metrolink",
+        "stationName": "Montebello / Commerce",
+        "stationId": "montebello-commerce"
+      },
+      {
+        "agencyId": "montebello-bus-lines",
+        "stationName": "Metrolink",
+        "feedStopIds": [
+          "7001",
+          "7101",
+          "7102"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metrolink-norwalk-transit-system-ca-norwalksantafesprings",
+    "endpoints": [
+      {
+        "agencyId": "metrolink",
+        "stationName": "Norwalk / Santa Fe Springs",
+        "stationId": "norwalk-santa-fe-springs"
+      },
+      {
+        "agencyId": "norwalk-transit-system-ca",
+        "stationName": "Metrolink Station",
+        "stationId": "metrolink",
+        "feedStopIds": [
+          "1110",
+          "1111",
+          "1175"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "metrolink": {
+        "dx": -78.6,
+        "dy": -28
+      },
+      "norwalk-transit-system-ca": {
+        "dx": 72.75,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "metrolink-octa-anaheimcanyon",
+    "endpoints": [
+      {
+        "agencyId": "metrolink",
+        "stationName": "Anaheim Canyon",
+        "stationId": "anaheim-canyon"
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "ANAHEIM CANYON METROLINK STATION DOCK 2",
+        "feedStopIds": [
+          "0353",
+          "0388",
+          "0720",
+          "8646"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metrolink-octa-buenapark",
+    "endpoints": [
+      {
+        "agencyId": "metrolink",
+        "stationName": "Buena Park",
+        "stationId": "buena-park"
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "BUENA PARK METROLINK STATION ZONE 2",
+        "feedStopIds": [
+          "7727",
+          "7728",
+          "7732",
+          "8253",
+          "8254",
+          "8255"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metrolink-octa-orange",
+    "endpoints": [
+      {
+        "agencyId": "metrolink",
+        "stationName": "Orange",
+        "stationId": "orange"
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "ORANGE TRANS CTR - DOCK 1",
+        "feedStopIds": [
+          "5667",
+          "7947",
+          "8285"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metrolink-octa-sanclemente",
+    "endpoints": [
+      {
+        "agencyId": "metrolink",
+        "stationName": "San Clemente",
+        "stationId": "san-clemente"
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "San Clemente (Pico)",
+        "stationId": "san-clemente",
+        "feedStopIds": [
+          "6949",
+          "6951",
+          "8355"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "metrolink": {
+        "dx": 55.5,
+        "dy": 0
+      },
+      "octa": {
+        "dx": 72.75,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "metrolink-octa-tustin",
+    "endpoints": [
+      {
+        "agencyId": "metrolink",
+        "stationName": "Tustin",
+        "stationId": "tustin"
+      },
+      {
+        "agencyId": "octa",
+        "stationName": "TUSTIN METROLINK STATION-DOCK 3",
+        "feedStopIds": [
+          "7191",
+          "7906",
+          "8376",
+          "8377",
+          "8378",
+          "8379",
+          "8380"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metrolink-santa-clarita-transit-newhall",
+    "endpoints": [
+      {
+        "agencyId": "metrolink",
+        "stationName": "Newhall",
+        "stationId": "newhall"
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "Newhall Metrolink",
+        "stationId": "newhall-metrolink",
+        "feedStopIds": [
+          "282",
+          "283",
+          "285",
+          "286",
+          "288",
+          "290",
+          "298",
+          "774"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "santa-clarita-transit": {
+        "dx": 78.75,
+        "dy": 0
+      },
+      "metrolink": {
+        "dx": -76.6,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "metrolink-santa-clarita-transit-santaclarita",
+    "endpoints": [
+      {
+        "agencyId": "metrolink",
+        "stationName": "Santa Clarita",
+        "stationId": "santa-clarita"
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "Santa Clarita Metrolink",
+        "feedStopIds": [
+          "486",
+          "487",
+          "488",
+          "489",
+          "494",
+          "496"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metrolink-santa-clarita-transit-viaprincessa",
+    "endpoints": [
+      {
+        "agencyId": "metrolink",
+        "stationName": "Via Princessa",
+        "stationId": "via-princessa"
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "Via Princessa Metrolink",
+        "stationId": "via-princessa"
+      }
+    ],
+    "badgeOffsets": {
+      "metrolink": {
+        "dx": -76.6,
+        "dy": -28
+      },
+      "santa-clarita-transit": {
+        "dx": -72.75,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "metrolink-santa-clarita-transit-vistacanyon",
+    "endpoints": [
+      {
+        "agencyId": "metrolink",
+        "stationName": "Vista Canyon",
+        "stationId": "vista-canyon"
+      },
+      {
+        "agencyId": "santa-clarita-transit",
+        "stationName": "Vista Canyon",
+        "stationId": "vista-canyon",
+        "feedStopIds": [
+          "940",
+          "991"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "santa-clarita-transit": {
+        "dx": 0,
+        "dy": -28
+      },
+      "metrolink": {
+        "dx": -76.6,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "metrolink-victor-valley-transit-fontana",
+    "endpoints": [
+      {
+        "agencyId": "metrolink",
+        "stationName": "Fontana",
+        "stationId": "fontana"
+      },
+      {
+        "agencyId": "victor-valley-transit",
+        "stationName": "Orange Way EB & Sierra Ave (Metrolink)",
+        "feedStopIds": [
+          "3123085"
+        ]
       }
     ]
   },

@@ -1,0 +1,1947 @@
+{
+  "viewBoxWidth": 3060,
+  "viewBoxHeight": 2400,
+  "lines": [
+    {
+      "id": "Ventura County Line",
+      "name": "Ventura County Line",
+      "color": "#FFB81D",
+      "points": [
+        {
+          "x": 1085,
+          "y": 1090
+        },
+        {
+          "x": 1085,
+          "y": 915
+        },
+        {
+          "x": 1000,
+          "y": 830
+        },
+        {
+          "x": 110,
+          "y": 830
+        }
+      ]
+    },
+    {
+      "id": "Antelope Valley Line",
+      "name": "Antelope Valley Line",
+      "color": "#00AF43",
+      "points": [
+        {
+          "x": 1095,
+          "y": 1090
+        },
+        {
+          "x": 1095,
+          "y": 460
+        },
+        {
+          "x": 1295,
+          "y": 260
+        },
+        {
+          "x": 1295,
+          "y": 70
+        }
+      ]
+    },
+    {
+      "id": "San Bernardino Line",
+      "name": "San Bernardino Line",
+      "color": "#A32136",
+      "points": [
+        {
+          "x": 1090,
+          "y": 1090
+        },
+        {
+          "x": 2850,
+          "y": 1090
+        }
+      ]
+    },
+    {
+      "id": "91 Line",
+      "name": "91/Perris Valley Line",
+      "color": "#0071CE",
+      "points": [
+        {
+          "x": 1095,
+          "y": 1090
+        },
+        {
+          "x": 1095,
+          "y": 1430
+        },
+        {
+          "x": 1180,
+          "y": 1515
+        },
+        {
+          "x": 2215,
+          "y": 1515
+        },
+        {
+          "x": 2310,
+          "y": 1420
+        },
+        {
+          "x": 2410,
+          "y": 1520
+        },
+        {
+          "x": 2410,
+          "y": 1800
+        }
+      ]
+    },
+    {
+      "id": "Orange County Line",
+      "name": "Orange County Line",
+      "color": "#FF8400",
+      "points": [
+        {
+          "x": 1085,
+          "y": 1090
+        },
+        {
+          "x": 1085,
+          "y": 2270
+        }
+      ]
+    },
+    {
+      "id": "Riverside Line",
+      "name": "Riverside Line",
+      "color": "#682E86",
+      "points": [
+        {
+          "x": 1090,
+          "y": 1090
+        },
+        {
+          "x": 1240,
+          "y": 1240
+        },
+        {
+          "x": 2130,
+          "y": 1240
+        },
+        {
+          "x": 2310,
+          "y": 1420
+        }
+      ]
+    },
+    {
+      "id": "Inland Emp.-Orange Co. Line",
+      "name": "Inland Empire-Orange County Line",
+      "color": "#E92076",
+      "points": [
+        {
+          "x": 2430,
+          "y": 1100
+        },
+        {
+          "x": 2315,
+          "y": 1100
+        },
+        {
+          "x": 2310,
+          "y": 1105
+        },
+        {
+          "x": 2310,
+          "y": 1434
+        },
+        {
+          "x": 2219,
+          "y": 1525
+        },
+        {
+          "x": 1525,
+          "y": 1525
+        },
+        {
+          "x": 1420,
+          "y": 1630
+        },
+        {
+          "x": 1095,
+          "y": 1630
+        },
+        {
+          "x": 1095,
+          "y": 2270
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "la-union-station",
+      "name": "L.A. Union Station",
+      "x": 1090,
+      "y": 1090,
+      "lines": [
+        "Antelope Valley Line",
+        "Ventura County Line",
+        "San Bernardino Line",
+        "Riverside Line",
+        "Orange County Line",
+        "91 Line"
+      ],
+      "label": {
+        "x": 1064,
+        "y": 1094,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "glendale",
+      "name": "Glendale",
+      "x": 1090,
+      "y": 1000,
+      "lines": ["Antelope Valley Line", "Ventura County Line"],
+      "label": {
+        "x": 1116,
+        "y": 1004,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "burbank-downtown",
+      "name": "Burbank - Downtown",
+      "x": 1090,
+      "y": 920,
+      "lines": ["Antelope Valley Line", "Ventura County Line"],
+      "label": {
+        "x": 1116,
+        "y": 924,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "burbank-airport-south",
+      "name": "Burbank Airport - South",
+      "x": 950,
+      "y": 830,
+      "lines": ["Ventura County Line"],
+      "label": {
+        "x": 950,
+        "y": 804,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "van-nuys",
+      "name": "Van Nuys",
+      "x": 845,
+      "y": 830,
+      "lines": ["Ventura County Line"],
+      "label": {
+        "x": 845,
+        "y": 868,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "northridge",
+      "name": "Northridge",
+      "x": 740,
+      "y": 830,
+      "lines": ["Ventura County Line"],
+      "label": {
+        "x": 740,
+        "y": 804,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "chatsworth",
+      "name": "Chatsworth Station",
+      "x": 635,
+      "y": 830,
+      "lines": ["Ventura County Line"],
+      "label": {
+        "x": 635,
+        "y": 868,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "simi-valley",
+      "name": "Simi Valley Station",
+      "x": 530,
+      "y": 830,
+      "lines": ["Ventura County Line"],
+      "label": {
+        "x": 530,
+        "y": 804,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "moorpark",
+      "name": "Moorpark Station",
+      "x": 425,
+      "y": 830,
+      "lines": ["Ventura County Line"],
+      "label": {
+        "x": 425,
+        "y": 868,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "camarillo",
+      "name": "Camarillo",
+      "x": 320,
+      "y": 830,
+      "lines": ["Ventura County Line"],
+      "label": {
+        "x": 320,
+        "y": 804,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "oxnard",
+      "name": "Oxnard",
+      "x": 215,
+      "y": 830,
+      "lines": ["Ventura County Line"],
+      "label": {
+        "x": 215,
+        "y": 868,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ventura-east",
+      "name": "Ventura - East",
+      "x": 110,
+      "y": 830,
+      "lines": ["Ventura County Line"],
+      "label": {
+        "x": 110,
+        "y": 804,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "burbank-airport-north",
+      "name": "Burbank Airport - North",
+      "x": 1095,
+      "y": 790,
+      "lines": ["Antelope Valley Line"],
+      "label": {
+        "x": 1121,
+        "y": 794,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sun-valley",
+      "name": "Sun Valley",
+      "x": 1095,
+      "y": 710,
+      "lines": ["Antelope Valley Line"],
+      "label": {
+        "x": 1121,
+        "y": 714,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sylmar-san-fernando",
+      "name": "Sylmar / San Fernando",
+      "x": 1095,
+      "y": 630,
+      "lines": ["Antelope Valley Line"],
+      "label": {
+        "x": 1121,
+        "y": 634,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "newhall",
+      "name": "Newhall",
+      "x": 1095,
+      "y": 550,
+      "lines": ["Antelope Valley Line"],
+      "label": {
+        "x": 1121,
+        "y": 554,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "santa-clarita",
+      "name": "Santa Clarita",
+      "x": 1095,
+      "y": 470,
+      "lines": ["Antelope Valley Line"],
+      "label": {
+        "x": 1121,
+        "y": 474,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "via-princessa",
+      "name": "Via Princessa",
+      "x": 1165,
+      "y": 390,
+      "lines": ["Antelope Valley Line"],
+      "label": {
+        "x": 1189,
+        "y": 404,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vista-canyon",
+      "name": "Vista Canyon",
+      "x": 1235,
+      "y": 320,
+      "lines": ["Antelope Valley Line"],
+      "label": {
+        "x": 1259,
+        "y": 334,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vincent-grade-acton",
+      "name": "Vincent Grade / Acton",
+      "x": 1295,
+      "y": 230,
+      "lines": ["Antelope Valley Line"],
+      "label": {
+        "x": 1321,
+        "y": 234,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "palmdale",
+      "name": "Palmdale",
+      "x": 1295,
+      "y": 150,
+      "lines": ["Antelope Valley Line"],
+      "label": {
+        "x": 1321,
+        "y": 154,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lancaster",
+      "name": "Lancaster",
+      "x": 1295,
+      "y": 70,
+      "lines": ["Antelope Valley Line"],
+      "label": {
+        "x": 1321,
+        "y": 74,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cal-state-la",
+      "name": "Cal State LA",
+      "x": 1210,
+      "y": 1090,
+      "lines": ["San Bernardino Line"],
+      "label": {
+        "x": 1210,
+        "y": 1064,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "el-monte",
+      "name": "El Monte Station",
+      "x": 1310,
+      "y": 1090,
+      "lines": ["San Bernardino Line"],
+      "label": {
+        "x": 1310,
+        "y": 1128,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "baldwin-park",
+      "name": "Baldwin Park",
+      "x": 1410,
+      "y": 1090,
+      "lines": ["San Bernardino Line"],
+      "label": {
+        "x": 1410,
+        "y": 1064,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "covina",
+      "name": "Covina",
+      "x": 1510,
+      "y": 1090,
+      "lines": ["San Bernardino Line"],
+      "label": {
+        "x": 1510,
+        "y": 1128,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pomona-north",
+      "name": "Pomona - North",
+      "x": 1610,
+      "y": 1090,
+      "lines": ["San Bernardino Line"],
+      "label": {
+        "x": 1610,
+        "y": 1064,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "claremont",
+      "name": "Claremont",
+      "x": 1710,
+      "y": 1090,
+      "lines": ["San Bernardino Line"],
+      "label": {
+        "x": 1710,
+        "y": 1128,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "montclair",
+      "name": "Montclair",
+      "x": 1810,
+      "y": 1090,
+      "lines": ["San Bernardino Line"],
+      "label": {
+        "x": 1810,
+        "y": 1064,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "upland",
+      "name": "Upland",
+      "x": 1910,
+      "y": 1090,
+      "lines": ["San Bernardino Line"],
+      "label": {
+        "x": 1910,
+        "y": 1128,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rancho-cucamonga",
+      "name": "Rancho Cucamonga",
+      "x": 2010,
+      "y": 1090,
+      "lines": ["San Bernardino Line"],
+      "label": {
+        "x": 2010,
+        "y": 1064,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fontana",
+      "name": "Fontana",
+      "x": 2105,
+      "y": 1090,
+      "lines": ["San Bernardino Line"],
+      "label": {
+        "x": 2105,
+        "y": 1128,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "rialto",
+      "name": "Rialto",
+      "x": 2200,
+      "y": 1090,
+      "lines": ["San Bernardino Line"],
+      "label": {
+        "x": 2200,
+        "y": 1128,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "san-bernardino-depot",
+      "name": "San Bernardino Depot",
+      "x": 2310,
+      "y": 1095,
+      "lines": ["San Bernardino Line", "Inland Emp.-Orange Co. Line"],
+      "label": {
+        "x": 2310,
+        "y": 1064,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "san-bernardino-downtown",
+      "name": "San Bernardino - Downtown",
+      "x": 2430,
+      "y": 1095,
+      "lines": ["San Bernardino Line", "Inland Emp.-Orange Co. Line"],
+      "label": {
+        "x": 2430,
+        "y": 1138,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "san-bernardino-tippecanoe",
+      "name": "San Bernardino - Tippecanoe",
+      "x": 2540,
+      "y": 1090,
+      "lines": ["San Bernardino Line"],
+      "label": {
+        "x": 2540,
+        "y": 1064,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "redlands-esri",
+      "name": "Redlands - Esri",
+      "x": 2640,
+      "y": 1090,
+      "lines": ["San Bernardino Line"],
+      "label": {
+        "x": 2640,
+        "y": 1128,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "redlands-downtown",
+      "name": "Redlands - Downtown",
+      "x": 2740,
+      "y": 1090,
+      "lines": ["San Bernardino Line"],
+      "label": {
+        "x": 2740,
+        "y": 1064,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "redlands-university",
+      "name": "Redlands - University",
+      "x": 2850,
+      "y": 1090,
+      "lines": ["San Bernardino Line"],
+      "label": {
+        "x": 2850,
+        "y": 1128,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "montebello-commerce",
+      "name": "Montebello / Commerce",
+      "x": 1310,
+      "y": 1240,
+      "lines": ["Riverside Line"],
+      "label": {
+        "x": 1310,
+        "y": 1214,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "industry",
+      "name": "Industry",
+      "x": 1460,
+      "y": 1240,
+      "lines": ["Riverside Line"],
+      "label": {
+        "x": 1460,
+        "y": 1278,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pomona-downtown",
+      "name": "Pomona - Downtown",
+      "x": 1610,
+      "y": 1240,
+      "lines": ["Riverside Line"],
+      "label": {
+        "x": 1610,
+        "y": 1214,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ontario-east",
+      "name": "Ontario - East",
+      "x": 1760,
+      "y": 1240,
+      "lines": ["Riverside Line"],
+      "label": {
+        "x": 1760,
+        "y": 1278,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "jurupa-valley-pedley",
+      "name": "Jurupa Valley / Pedley",
+      "x": 1940,
+      "y": 1240,
+      "lines": ["Riverside Line"],
+      "label": {
+        "x": 1940,
+        "y": 1214,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "riverside-downtown",
+      "name": "Riverside - Downtown",
+      "x": 2310,
+      "y": 1420,
+      "lines": ["Riverside Line", "Inland Emp.-Orange Co. Line", "91 Line"],
+      "label": {
+        "x": 2338,
+        "y": 1424,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "commerce",
+      "name": "Commerce",
+      "x": 1085,
+      "y": 1180,
+      "lines": ["Orange County Line"],
+      "label": {
+        "x": 1059,
+        "y": 1184,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "norwalk-santa-fe-springs",
+      "name": "Norwalk / Santa Fe Springs",
+      "x": 1090,
+      "y": 1260,
+      "lines": ["Orange County Line", "91 Line"],
+      "label": {
+        "x": 1064,
+        "y": 1264,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "buena-park",
+      "name": "Buena Park",
+      "x": 1090,
+      "y": 1340,
+      "lines": ["Orange County Line", "91 Line"],
+      "label": {
+        "x": 1064,
+        "y": 1344,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fullerton",
+      "name": "Fullerton",
+      "x": 1090,
+      "y": 1420,
+      "lines": ["Orange County Line", "91 Line"],
+      "label": {
+        "x": 1064,
+        "y": 1424,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "anaheim-artic",
+      "name": "Anaheim - ARTIC",
+      "x": 1085,
+      "y": 1520,
+      "lines": ["Orange County Line"],
+      "label": {
+        "x": 1059,
+        "y": 1524,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "orange",
+      "name": "Orange",
+      "x": 1090,
+      "y": 1630,
+      "lines": ["Orange County Line", "Inland Emp.-Orange Co. Line"],
+      "label": {
+        "x": 1064,
+        "y": 1634,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "anaheim-canyon",
+      "name": "Anaheim Canyon",
+      "x": 1300,
+      "y": 1630,
+      "lines": ["Inland Emp.-Orange Co. Line"],
+      "label": {
+        "x": 1300,
+        "y": 1668,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "corona-west",
+      "name": "Corona - West",
+      "x": 1670,
+      "y": 1520,
+      "lines": ["Inland Emp.-Orange Co. Line", "91 Line"],
+      "label": {
+        "x": 1670,
+        "y": 1558,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "corona-north-main",
+      "name": "Corona - North Main",
+      "x": 1820,
+      "y": 1520,
+      "lines": ["Inland Emp.-Orange Co. Line", "91 Line"],
+      "label": {
+        "x": 1820,
+        "y": 1558,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "riverside-la-sierra",
+      "name": "Riverside - La Sierra",
+      "x": 1980,
+      "y": 1520,
+      "lines": ["Inland Emp.-Orange Co. Line", "91 Line"],
+      "label": {
+        "x": 1980,
+        "y": 1558,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "riverside-hunter-park-ucr",
+      "name": "Riverside - Hunter Park / UCR",
+      "x": 2410,
+      "y": 1560,
+      "lines": ["91 Line"],
+      "label": {
+        "x": 2436,
+        "y": 1564,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "moreno-valley-march-field",
+      "name": "Moreno Valley / March Field",
+      "x": 2410,
+      "y": 1640,
+      "lines": ["91 Line"],
+      "label": {
+        "x": 2436,
+        "y": 1644,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "perris-downtown",
+      "name": "Perris - Downtown",
+      "x": 2410,
+      "y": 1720,
+      "lines": ["91 Line"],
+      "label": {
+        "x": 2436,
+        "y": 1724,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "perris-south",
+      "name": "Perris - South",
+      "x": 2410,
+      "y": 1800,
+      "lines": ["91 Line"],
+      "label": {
+        "x": 2436,
+        "y": 1804,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "santa-ana",
+      "name": "Santa Ana",
+      "x": 1090,
+      "y": 1710,
+      "lines": ["Orange County Line", "Inland Emp.-Orange Co. Line"],
+      "label": {
+        "x": 1064,
+        "y": 1714,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "tustin",
+      "name": "Tustin",
+      "x": 1090,
+      "y": 1790,
+      "lines": ["Orange County Line", "Inland Emp.-Orange Co. Line"],
+      "label": {
+        "x": 1064,
+        "y": 1794,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "irvine",
+      "name": "Irvine Station",
+      "x": 1090,
+      "y": 1870,
+      "lines": ["Orange County Line", "Inland Emp.-Orange Co. Line"],
+      "label": {
+        "x": 1064,
+        "y": 1874,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "laguna-niguel-mission-viejo",
+      "name": "Laguna Niguel / Mission Viejo",
+      "x": 1090,
+      "y": 1950,
+      "lines": ["Orange County Line", "Inland Emp.-Orange Co. Line"],
+      "label": {
+        "x": 1064,
+        "y": 1954,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "san-juan-capistrano",
+      "name": "San Juan Capistrano",
+      "x": 1090,
+      "y": 2030,
+      "lines": ["Orange County Line", "Inland Emp.-Orange Co. Line"],
+      "label": {
+        "x": 1064,
+        "y": 2034,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "san-clemente",
+      "name": "San Clemente",
+      "x": 1090,
+      "y": 2110,
+      "lines": ["Orange County Line", "Inland Emp.-Orange Co. Line"],
+      "label": {
+        "x": 1064,
+        "y": 2114,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "san-clemente-pier",
+      "name": "San Clemente Pier",
+      "x": 1090,
+      "y": 2190,
+      "lines": ["Orange County Line", "Inland Emp.-Orange Co. Line"],
+      "label": {
+        "x": 1064,
+        "y": 2194,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "oceanside",
+      "name": "Oceanside",
+      "x": 1090,
+      "y": 2270,
+      "lines": ["Orange County Line", "Inland Emp.-Orange Co. Line"],
+      "label": {
+        "x": 1064,
+        "y": 2274,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "Ventura County Line": [
+      "la-union-station",
+      "glendale",
+      "burbank-downtown",
+      "burbank-airport-south",
+      "van-nuys",
+      "northridge",
+      "chatsworth",
+      "simi-valley",
+      "moorpark",
+      "camarillo",
+      "oxnard",
+      "ventura-east"
+    ],
+    "Antelope Valley Line": [
+      "la-union-station",
+      "glendale",
+      "burbank-downtown",
+      "burbank-airport-north",
+      "sun-valley",
+      "sylmar-san-fernando",
+      "newhall",
+      "santa-clarita",
+      "via-princessa",
+      "vista-canyon",
+      "vincent-grade-acton",
+      "palmdale",
+      "lancaster"
+    ],
+    "San Bernardino Line": [
+      "la-union-station",
+      "cal-state-la",
+      "el-monte",
+      "baldwin-park",
+      "covina",
+      "pomona-north",
+      "claremont",
+      "montclair",
+      "upland",
+      "rancho-cucamonga",
+      "fontana",
+      "rialto",
+      "san-bernardino-depot",
+      "san-bernardino-downtown",
+      "san-bernardino-tippecanoe",
+      "redlands-esri",
+      "redlands-downtown",
+      "redlands-university"
+    ],
+    "Riverside Line": [
+      "la-union-station",
+      "montebello-commerce",
+      "industry",
+      "pomona-downtown",
+      "ontario-east",
+      "jurupa-valley-pedley",
+      "riverside-downtown"
+    ],
+    "Orange County Line": [
+      "la-union-station",
+      "commerce",
+      "norwalk-santa-fe-springs",
+      "buena-park",
+      "fullerton",
+      "anaheim-artic",
+      "orange",
+      "santa-ana",
+      "tustin",
+      "irvine",
+      "laguna-niguel-mission-viejo",
+      "san-juan-capistrano",
+      "san-clemente",
+      "san-clemente-pier",
+      "oceanside"
+    ],
+    "91 Line": [
+      "la-union-station",
+      "norwalk-santa-fe-springs",
+      "buena-park",
+      "fullerton",
+      "corona-west",
+      "corona-north-main",
+      "riverside-la-sierra",
+      "riverside-downtown",
+      "riverside-hunter-park-ucr",
+      "moreno-valley-march-field",
+      "perris-downtown",
+      "perris-south"
+    ],
+    "Inland Emp.-Orange Co. Line": [
+      "san-bernardino-downtown",
+      "san-bernardino-depot",
+      "riverside-downtown",
+      "riverside-la-sierra",
+      "corona-north-main",
+      "corona-west",
+      "anaheim-canyon",
+      "orange",
+      "santa-ana",
+      "tustin",
+      "irvine",
+      "laguna-niguel-mission-viejo",
+      "san-juan-capistrano",
+      "san-clemente",
+      "san-clemente-pier",
+      "oceanside"
+    ]
+  },
+  "stationAliases": {
+    "id:107": "la-union-station",
+    "id:106": "glendale",
+    "id:102": "burbank-downtown",
+    "id:170": "burbank-airport-south",
+    "id:113": "van-nuys",
+    "id:167": "northridge",
+    "id:103": "chatsworth",
+    "id:112": "simi-valley",
+    "id:108": "moorpark",
+    "id:166": "camarillo",
+    "id:168": "oxnard",
+    "id:169": "ventura-east",
+    "id:186": "burbank-airport-north",
+    "id:129": "sun-valley",
+    "id:110": "sylmar-san-fernando",
+    "id:175": "newhall",
+    "id:111": "santa-clarita",
+    "id:164": "via-princessa",
+    "id:161": "vista-canyon",
+    "id:165": "vincent-grade-acton",
+    "id:163": "palmdale",
+    "id:162": "lancaster",
+    "id:115": "cal-state-la",
+    "id:105": "el-monte",
+    "id:101": "baldwin-park",
+    "id:104": "covina",
+    "id:109": "pomona-north",
+    "id:114": "claremont",
+    "id:118": "montclair",
+    "id:125": "upland",
+    "id:121": "rancho-cucamonga",
+    "id:116": "fontana",
+    "id:122": "rialto",
+    "id:124": "san-bernardino-depot",
+    "id:185": "san-bernardino-downtown",
+    "id:188": "san-bernardino-tippecanoe",
+    "id:189": "redlands-esri",
+    "id:190": "redlands-downtown",
+    "id:191": "redlands-university",
+    "id:126": "montebello-commerce",
+    "id:127": "industry",
+    "id:120": "pomona-downtown",
+    "id:117": "ontario-east",
+    "id:119": "jurupa-valley-pedley",
+    "id:123": "riverside-downtown",
+    "id:135": "commerce",
+    "id:143": "norwalk-santa-fe-springs",
+    "id:130": "buena-park",
+    "id:174": "fullerton",
+    "id:128": "anaheim-artic",
+    "id:145": "orange",
+    "id:171": "anaheim-canyon",
+    "id:173": "corona-west",
+    "id:147": "corona-north-main",
+    "id:148": "riverside-la-sierra",
+    "id:181": "riverside-hunter-park-ucr",
+    "id:182": "moreno-valley-march-field",
+    "id:183": "perris-downtown",
+    "id:184": "perris-south",
+    "id:154": "santa-ana",
+    "id:156": "tustin",
+    "id:140": "irvine",
+    "id:141": "laguna-niguel-mission-viejo",
+    "id:153": "san-juan-capistrano",
+    "id:152": "san-clemente",
+    "id:133": "san-clemente-pier",
+    "id:144": "oceanside"
+  },
+  "badges": [
+    {
+      "line": "Ventura County Line",
+      "num": "VC",
+      "x": 790,
+      "y": 775,
+      "color": "#FFB81D",
+      "textColor": "#000000"
+    },
+    {
+      "line": "Antelope Valley Line",
+      "num": "AV",
+      "x": 1040,
+      "y": 590,
+      "color": "#00AF43",
+      "textColor": "#000000"
+    },
+    {
+      "line": "San Bernardino Line",
+      "num": "SB",
+      "x": 2152,
+      "y": 1040,
+      "color": "#A32136",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Riverside Line",
+      "num": "RIV",
+      "x": 1850,
+      "y": 1200,
+      "color": "#682E86",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Orange County Line",
+      "num": "OC",
+      "x": 1030,
+      "y": 1570,
+      "color": "#FF8400",
+      "textColor": "#000000"
+    },
+    {
+      "line": "91 Line",
+      "num": "91",
+      "x": 2365,
+      "y": 1680,
+      "color": "#0071CE",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "Inland Emp.-Orange Co. Line",
+      "num": "IE",
+      "x": 1150,
+      "y": 1990,
+      "color": "#E92076",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 3060,
+      "minY": 0,
+      "maxY": 2400
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -119.205025,
+    "refLonEast": -117.165729,
+    "refXWest": 110,
+    "refXEast": 2850,
+    "refLatNorth": 34.696579,
+    "refLatSouth": 33.192554,
+    "refYNorth": 70,
+    "refYSouth": 2270
+  },
+  "stationIndex": [
+    {
+      "id": "128",
+      "schematicId": "anaheim-artic",
+      "name": "Anaheim - ARTIC",
+      "lat": 33.802582,
+      "lon": -117.877998,
+      "lines": ["Orange County Line"],
+      "platformIds": ["128"],
+      "departureRouteIds": ["Orange County Line"]
+    },
+    {
+      "id": "171",
+      "schematicId": "anaheim-canyon",
+      "name": "Anaheim Canyon",
+      "lat": 33.854176,
+      "lon": -117.840523,
+      "lines": ["Inland Emp.-Orange Co. Line"],
+      "platformIds": ["171"],
+      "departureRouteIds": ["Inland Emp.-Orange Co. Line"]
+    },
+    {
+      "id": "101",
+      "schematicId": "baldwin-park",
+      "name": "Baldwin Park",
+      "lat": 34.086426,
+      "lon": -117.957397,
+      "lines": ["San Bernardino Line"],
+      "platformIds": ["101"],
+      "departureRouteIds": ["San Bernardino Line"]
+    },
+    {
+      "id": "130",
+      "schematicId": "buena-park",
+      "name": "Buena Park",
+      "lat": 33.875969,
+      "lon": -117.986855,
+      "lines": ["91 Line", "Orange County Line"],
+      "platformIds": ["130"],
+      "departureRouteIds": ["91 Line", "Orange County Line"]
+    },
+    {
+      "id": "102",
+      "schematicId": "burbank-downtown",
+      "name": "Burbank - Downtown",
+      "lat": 34.178944,
+      "lon": -118.312866,
+      "lines": ["Antelope Valley Line", "Ventura County Line"],
+      "platformIds": ["102"],
+      "departureRouteIds": ["Antelope Valley Line", "Ventura County Line"]
+    },
+    {
+      "id": "186",
+      "schematicId": "burbank-airport-north",
+      "name": "Burbank Airport - North",
+      "lat": 34.206389,
+      "lon": -118.35,
+      "lines": ["Antelope Valley Line"],
+      "platformIds": ["186"],
+      "departureRouteIds": ["Antelope Valley Line"]
+    },
+    {
+      "id": "170",
+      "schematicId": "burbank-airport-south",
+      "name": "Burbank Airport - South",
+      "lat": 34.192795,
+      "lon": -118.3526,
+      "lines": ["Ventura County Line"],
+      "platformIds": ["170"],
+      "departureRouteIds": ["Ventura County Line"]
+    },
+    {
+      "id": "115",
+      "schematicId": "cal-state-la",
+      "name": "Cal State LA",
+      "lat": 34.062741,
+      "lon": -118.168176,
+      "lines": ["San Bernardino Line"],
+      "platformIds": ["115"],
+      "departureRouteIds": ["San Bernardino Line"]
+    },
+    {
+      "id": "166",
+      "schematicId": "camarillo",
+      "name": "Camarillo",
+      "lat": 34.216656,
+      "lon": -119.033829,
+      "lines": ["Ventura County Line"],
+      "platformIds": ["166"],
+      "departureRouteIds": ["Ventura County Line"]
+    },
+    {
+      "id": "103",
+      "schematicId": "chatsworth",
+      "name": "Chatsworth",
+      "lat": 34.253197,
+      "lon": -118.599411,
+      "lines": ["Ventura County Line"],
+      "platformIds": ["103"],
+      "departureRouteIds": ["Ventura County Line"]
+    },
+    {
+      "id": "114",
+      "schematicId": "claremont",
+      "name": "Claremont",
+      "lat": 34.093884,
+      "lon": -117.716354,
+      "lines": ["San Bernardino Line"],
+      "platformIds": ["114"],
+      "departureRouteIds": ["San Bernardino Line"]
+    },
+    {
+      "id": "135",
+      "schematicId": "commerce",
+      "name": "Commerce",
+      "lat": 33.990734,
+      "lon": -118.143776,
+      "lines": ["Orange County Line"],
+      "platformIds": ["135"],
+      "departureRouteIds": ["Orange County Line"]
+    },
+    {
+      "id": "147",
+      "schematicId": "corona-north-main",
+      "name": "Corona - North Main",
+      "lat": 33.882195,
+      "lon": -117.563454,
+      "lines": ["91 Line", "Inland Emp.-Orange Co. Line"],
+      "platformIds": ["147"],
+      "departureRouteIds": ["91 Line", "Inland Emp.-Orange Co. Line"]
+    },
+    {
+      "id": "173",
+      "schematicId": "corona-west",
+      "name": "Corona - West",
+      "lat": 33.885761,
+      "lon": -117.613586,
+      "lines": ["91 Line", "Inland Emp.-Orange Co. Line"],
+      "platformIds": ["173"],
+      "departureRouteIds": ["91 Line", "Inland Emp.-Orange Co. Line"]
+    },
+    {
+      "id": "104",
+      "schematicId": "covina",
+      "name": "Covina",
+      "lat": 34.09214,
+      "lon": -117.888893,
+      "lines": ["San Bernardino Line"],
+      "platformIds": ["104"],
+      "departureRouteIds": ["San Bernardino Line"]
+    },
+    {
+      "id": "105",
+      "schematicId": "el-monte",
+      "name": "El Monte",
+      "lat": 34.076805,
+      "lon": -118.0355,
+      "lines": ["San Bernardino Line"],
+      "platformIds": ["105"],
+      "departureRouteIds": ["San Bernardino Line"]
+    },
+    {
+      "id": "116",
+      "schematicId": "fontana",
+      "name": "Fontana",
+      "lat": 34.095165,
+      "lon": -117.438095,
+      "lines": ["San Bernardino Line"],
+      "platformIds": ["116"],
+      "departureRouteIds": ["San Bernardino Line"]
+    },
+    {
+      "id": "174",
+      "schematicId": "fullerton",
+      "name": "Fullerton",
+      "lat": 33.868698,
+      "lon": -117.922295,
+      "lines": ["91 Line", "Orange County Line"],
+      "platformIds": ["174"],
+      "departureRouteIds": ["91 Line", "Orange County Line"]
+    },
+    {
+      "id": "106",
+      "schematicId": "glendale",
+      "name": "Glendale",
+      "lat": 34.123341,
+      "lon": -118.258926,
+      "lines": ["Antelope Valley Line", "Ventura County Line"],
+      "platformIds": ["106"],
+      "departureRouteIds": ["Antelope Valley Line", "Ventura County Line"]
+    },
+    {
+      "id": "127",
+      "schematicId": "industry",
+      "name": "Industry",
+      "lat": 34.007927,
+      "lon": -117.845581,
+      "lines": ["Riverside Line"],
+      "platformIds": ["127"],
+      "departureRouteIds": ["Riverside Line"]
+    },
+    {
+      "id": "140",
+      "schematicId": "irvine",
+      "name": "Irvine",
+      "lat": 33.657055,
+      "lon": -117.732933,
+      "lines": ["Inland Emp.-Orange Co. Line", "Orange County Line"],
+      "platformIds": ["140"],
+      "departureRouteIds": ["Inland Emp.-Orange Co. Line", "Orange County Line"]
+    },
+    {
+      "id": "119",
+      "schematicId": "jurupa-valley-pedley",
+      "name": "Jurupa Valley / Pedley",
+      "lat": 33.978119,
+      "lon": -117.476273,
+      "lines": ["Riverside Line"],
+      "platformIds": ["119"],
+      "departureRouteIds": ["Riverside Line"]
+    },
+    {
+      "id": "107",
+      "schematicId": "la-union-station",
+      "name": "L.A. Union Station",
+      "lat": 34.055729,
+      "lon": -118.233513,
+      "lines": [
+        "91 Line",
+        "Antelope Valley Line",
+        "Orange County Line",
+        "Riverside Line",
+        "San Bernardino Line",
+        "Ventura County Line"
+      ],
+      "platformIds": ["107"],
+      "departureRouteIds": [
+        "91 Line",
+        "Antelope Valley Line",
+        "Orange County Line",
+        "Riverside Line",
+        "San Bernardino Line",
+        "Ventura County Line"
+      ]
+    },
+    {
+      "id": "141",
+      "schematicId": "laguna-niguel-mission-viejo",
+      "name": "Laguna Niguel / Mission Viejo",
+      "lat": 33.553902,
+      "lon": -117.675003,
+      "lines": ["Inland Emp.-Orange Co. Line", "Orange County Line"],
+      "platformIds": ["141"],
+      "departureRouteIds": ["Inland Emp.-Orange Co. Line", "Orange County Line"]
+    },
+    {
+      "id": "162",
+      "schematicId": "lancaster",
+      "name": "Lancaster",
+      "lat": 34.696579,
+      "lon": -118.136131,
+      "lines": ["Antelope Valley Line"],
+      "platformIds": ["162"],
+      "departureRouteIds": ["Antelope Valley Line"]
+    },
+    {
+      "id": "118",
+      "schematicId": "montclair",
+      "name": "Montclair",
+      "lat": 34.094086,
+      "lon": -117.69558,
+      "lines": ["San Bernardino Line"],
+      "platformIds": ["118"],
+      "departureRouteIds": ["San Bernardino Line"]
+    },
+    {
+      "id": "126",
+      "schematicId": "montebello-commerce",
+      "name": "Montebello / Commerce",
+      "lat": 34.006962,
+      "lon": -118.12561,
+      "lines": ["Riverside Line"],
+      "platformIds": ["126"],
+      "departureRouteIds": ["Riverside Line"]
+    },
+    {
+      "id": "108",
+      "schematicId": "moorpark",
+      "name": "Moorpark",
+      "lat": 34.285324,
+      "lon": -118.877876,
+      "lines": ["Ventura County Line"],
+      "platformIds": ["108"],
+      "departureRouteIds": ["Ventura County Line"]
+    },
+    {
+      "id": "182",
+      "schematicId": "moreno-valley-march-field",
+      "name": "Moreno Valley / March Field",
+      "lat": 33.912973,
+      "lon": -117.287485,
+      "lines": ["91 Line"],
+      "platformIds": ["182"],
+      "departureRouteIds": ["91 Line"]
+    },
+    {
+      "id": "175",
+      "schematicId": "newhall",
+      "name": "Newhall",
+      "lat": 34.379913,
+      "lon": -118.527306,
+      "lines": ["Antelope Valley Line"],
+      "platformIds": ["175"],
+      "departureRouteIds": ["Antelope Valley Line"]
+    },
+    {
+      "id": "167",
+      "schematicId": "northridge",
+      "name": "Northridge",
+      "lat": 34.230614,
+      "lon": -118.545097,
+      "lines": ["Ventura County Line"],
+      "platformIds": ["167"],
+      "departureRouteIds": ["Ventura County Line"]
+    },
+    {
+      "id": "143",
+      "schematicId": "norwalk-santa-fe-springs",
+      "name": "Norwalk / Santa Fe Springs",
+      "lat": 33.916203,
+      "lon": -118.060165,
+      "lines": ["91 Line", "Orange County Line"],
+      "platformIds": ["143"],
+      "departureRouteIds": ["91 Line", "Orange County Line"]
+    },
+    {
+      "id": "144",
+      "schematicId": "oceanside",
+      "name": "Oceanside",
+      "lat": 33.192554,
+      "lon": -117.379875,
+      "lines": ["Inland Emp.-Orange Co. Line", "Orange County Line"],
+      "platformIds": ["144"],
+      "departureRouteIds": ["Inland Emp.-Orange Co. Line", "Orange County Line"]
+    },
+    {
+      "id": "117",
+      "schematicId": "ontario-east",
+      "name": "Ontario - East",
+      "lat": 34.039909,
+      "lon": -117.579521,
+      "lines": ["Riverside Line"],
+      "platformIds": ["117"],
+      "departureRouteIds": ["Riverside Line"]
+    },
+    {
+      "id": "145",
+      "schematicId": "orange",
+      "name": "Orange",
+      "lat": 33.78878,
+      "lon": -117.8573,
+      "lines": ["Inland Emp.-Orange Co. Line", "Orange County Line"],
+      "platformIds": ["145"],
+      "departureRouteIds": ["Inland Emp.-Orange Co. Line", "Orange County Line"]
+    },
+    {
+      "id": "168",
+      "schematicId": "oxnard",
+      "name": "Oxnard",
+      "lat": 34.199276,
+      "lon": -119.176308,
+      "lines": ["Ventura County Line"],
+      "platformIds": ["168"],
+      "departureRouteIds": ["Ventura County Line"]
+    },
+    {
+      "id": "163",
+      "schematicId": "palmdale",
+      "name": "Palmdale",
+      "lat": 34.590771,
+      "lon": -118.119293,
+      "lines": ["Antelope Valley Line"],
+      "platformIds": ["163"],
+      "departureRouteIds": ["Antelope Valley Line"]
+    },
+    {
+      "id": "183",
+      "schematicId": "perris-downtown",
+      "name": "Perris - Downtown",
+      "lat": 33.785282,
+      "lon": -117.229836,
+      "lines": ["91 Line"],
+      "platformIds": ["183"],
+      "departureRouteIds": ["91 Line"]
+    },
+    {
+      "id": "184",
+      "schematicId": "perris-south",
+      "name": "Perris - South",
+      "lat": 33.762866,
+      "lon": -117.203698,
+      "lines": ["91 Line"],
+      "platformIds": ["184"],
+      "departureRouteIds": ["91 Line"]
+    },
+    {
+      "id": "120",
+      "schematicId": "pomona-downtown",
+      "name": "Pomona - Downtown",
+      "lat": 34.058765,
+      "lon": -117.750549,
+      "lines": ["Riverside Line"],
+      "platformIds": ["120"],
+      "departureRouteIds": ["Riverside Line"]
+    },
+    {
+      "id": "109",
+      "schematicId": "pomona-north",
+      "name": "Pomona - North",
+      "lat": 34.093639,
+      "lon": -117.753052,
+      "lines": ["San Bernardino Line"],
+      "platformIds": ["109"],
+      "departureRouteIds": ["San Bernardino Line"]
+    },
+    {
+      "id": "121",
+      "schematicId": "rancho-cucamonga",
+      "name": "Rancho Cucamonga",
+      "lat": 34.091854,
+      "lon": -117.559937,
+      "lines": ["San Bernardino Line"],
+      "platformIds": ["121"],
+      "departureRouteIds": ["San Bernardino Line"]
+    },
+    {
+      "id": "190",
+      "schematicId": "redlands-downtown",
+      "name": "Redlands - Downtown",
+      "lat": 34.059074,
+      "lon": -117.184517,
+      "lines": ["San Bernardino Line"],
+      "platformIds": ["190"],
+      "departureRouteIds": ["San Bernardino Line"]
+    },
+    {
+      "id": "189",
+      "schematicId": "redlands-esri",
+      "name": "Redlands - Esri",
+      "lat": 34.060143,
+      "lon": -117.196453,
+      "lines": ["San Bernardino Line"],
+      "platformIds": ["189"],
+      "departureRouteIds": ["San Bernardino Line"]
+    },
+    {
+      "id": "191",
+      "schematicId": "redlands-university",
+      "name": "Redlands - University",
+      "lat": 34.058872,
+      "lon": -117.165729,
+      "lines": ["San Bernardino Line"],
+      "platformIds": ["191"],
+      "departureRouteIds": ["San Bernardino Line"]
+    },
+    {
+      "id": "122",
+      "schematicId": "rialto",
+      "name": "Rialto",
+      "lat": 34.096786,
+      "lon": -117.371887,
+      "lines": ["San Bernardino Line"],
+      "platformIds": ["122"],
+      "departureRouteIds": ["San Bernardino Line"]
+    },
+    {
+      "id": "123",
+      "schematicId": "riverside-downtown",
+      "name": "Riverside - Downtown",
+      "lat": 33.975552,
+      "lon": -117.369888,
+      "lines": ["91 Line", "Inland Emp.-Orange Co. Line", "Riverside Line"],
+      "platformIds": ["123"],
+      "departureRouteIds": ["91 Line", "Inland Emp.-Orange Co. Line", "Riverside Line"]
+    },
+    {
+      "id": "181",
+      "schematicId": "riverside-hunter-park-ucr",
+      "name": "Riverside - Hunter Park / UCR",
+      "lat": 33.998687,
+      "lon": -117.334509,
+      "lines": ["91 Line"],
+      "platformIds": ["181"],
+      "departureRouteIds": ["91 Line"]
+    },
+    {
+      "id": "148",
+      "schematicId": "riverside-la-sierra",
+      "name": "Riverside - La Sierra",
+      "lat": 33.899925,
+      "lon": -117.4702,
+      "lines": ["91 Line", "Inland Emp.-Orange Co. Line"],
+      "platformIds": ["148"],
+      "departureRouteIds": ["91 Line", "Inland Emp.-Orange Co. Line"]
+    },
+    {
+      "id": "185",
+      "schematicId": "san-bernardino-downtown",
+      "name": "San Bernardino - Downtown",
+      "lat": 34.0995034,
+      "lon": -117.2960167,
+      "lines": ["Inland Emp.-Orange Co. Line", "San Bernardino Line"],
+      "platformIds": ["185"],
+      "departureRouteIds": ["Inland Emp.-Orange Co. Line", "San Bernardino Line"]
+    },
+    {
+      "id": "188",
+      "schematicId": "san-bernardino-tippecanoe",
+      "name": "San Bernardino - Tippecanoe",
+      "lat": 34.0735,
+      "lon": -117.2604,
+      "lines": ["San Bernardino Line"],
+      "platformIds": ["188"],
+      "departureRouteIds": ["San Bernardino Line"]
+    },
+    {
+      "id": "124",
+      "schematicId": "san-bernardino-depot",
+      "name": "San Bernardino Depot",
+      "lat": 34.10453,
+      "lon": -117.310089,
+      "lines": ["Inland Emp.-Orange Co. Line", "San Bernardino Line"],
+      "platformIds": ["124"],
+      "departureRouteIds": ["Inland Emp.-Orange Co. Line", "San Bernardino Line"]
+    },
+    {
+      "id": "152",
+      "schematicId": "san-clemente",
+      "name": "San Clemente",
+      "lat": 33.432076,
+      "lon": -117.632736,
+      "lines": ["Inland Emp.-Orange Co. Line", "Orange County Line"],
+      "platformIds": ["152"],
+      "departureRouteIds": ["Inland Emp.-Orange Co. Line", "Orange County Line"]
+    },
+    {
+      "id": "133",
+      "schematicId": "san-clemente-pier",
+      "name": "San Clemente Pier",
+      "lat": 33.419476,
+      "lon": -117.619598,
+      "lines": ["Inland Emp.-Orange Co. Line", "Orange County Line"],
+      "platformIds": ["133"],
+      "departureRouteIds": ["Inland Emp.-Orange Co. Line", "Orange County Line"]
+    },
+    {
+      "id": "153",
+      "schematicId": "san-juan-capistrano",
+      "name": "San Juan Capistrano",
+      "lat": 33.5014,
+      "lon": -117.663696,
+      "lines": ["Inland Emp.-Orange Co. Line", "Orange County Line"],
+      "platformIds": ["153"],
+      "departureRouteIds": ["Inland Emp.-Orange Co. Line", "Orange County Line"]
+    },
+    {
+      "id": "154",
+      "schematicId": "santa-ana",
+      "name": "Santa Ana",
+      "lat": 33.751522,
+      "lon": -117.85598,
+      "lines": ["Inland Emp.-Orange Co. Line", "Orange County Line"],
+      "platformIds": ["154"],
+      "departureRouteIds": ["Inland Emp.-Orange Co. Line", "Orange County Line"]
+    },
+    {
+      "id": "111",
+      "schematicId": "santa-clarita",
+      "name": "Santa Clarita",
+      "lat": 34.413437,
+      "lon": -118.524818,
+      "lines": ["Antelope Valley Line"],
+      "platformIds": ["111"],
+      "departureRouteIds": ["Antelope Valley Line"]
+    },
+    {
+      "id": "112",
+      "schematicId": "simi-valley",
+      "name": "Simi Valley",
+      "lat": 34.270412,
+      "lon": -118.695549,
+      "lines": ["Ventura County Line"],
+      "platformIds": ["112"],
+      "departureRouteIds": ["Ventura County Line"]
+    },
+    {
+      "id": "129",
+      "schematicId": "sun-valley",
+      "name": "Sun Valley",
+      "lat": 34.222401,
+      "lon": -118.373398,
+      "lines": ["Antelope Valley Line"],
+      "platformIds": ["129"],
+      "departureRouteIds": ["Antelope Valley Line"]
+    },
+    {
+      "id": "110",
+      "schematicId": "sylmar-san-fernando",
+      "name": "Sylmar / San Fernando",
+      "lat": 34.292591,
+      "lon": -118.450172,
+      "lines": ["Antelope Valley Line"],
+      "platformIds": ["110"],
+      "departureRouteIds": ["Antelope Valley Line"]
+    },
+    {
+      "id": "156",
+      "schematicId": "tustin",
+      "name": "Tustin",
+      "lat": 33.707966,
+      "lon": -117.806015,
+      "lines": ["Inland Emp.-Orange Co. Line", "Orange County Line"],
+      "platformIds": ["156"],
+      "departureRouteIds": ["Inland Emp.-Orange Co. Line", "Orange County Line"]
+    },
+    {
+      "id": "125",
+      "schematicId": "upland",
+      "name": "Upland",
+      "lat": 34.094501,
+      "lon": -117.647507,
+      "lines": ["San Bernardino Line"],
+      "platformIds": ["125"],
+      "departureRouteIds": ["San Bernardino Line"]
+    },
+    {
+      "id": "113",
+      "schematicId": "van-nuys",
+      "name": "Van Nuys",
+      "lat": 34.211559,
+      "lon": -118.448219,
+      "lines": ["Ventura County Line"],
+      "platformIds": ["113"],
+      "departureRouteIds": ["Ventura County Line"]
+    },
+    {
+      "id": "169",
+      "schematicId": "ventura-east",
+      "name": "Ventura - East",
+      "lat": 34.250793,
+      "lon": -119.205025,
+      "lines": ["Ventura County Line"],
+      "platformIds": ["169"],
+      "departureRouteIds": ["Ventura County Line"]
+    },
+    {
+      "id": "164",
+      "schematicId": "via-princessa",
+      "name": "Via Princessa",
+      "lat": 34.408817,
+      "lon": -118.469406,
+      "lines": ["Antelope Valley Line"],
+      "platformIds": ["164"],
+      "departureRouteIds": ["Antelope Valley Line"]
+    },
+    {
+      "id": "165",
+      "schematicId": "vincent-grade-acton",
+      "name": "Vincent Grade / Acton",
+      "lat": 34.49786,
+      "lon": -118.118301,
+      "lines": ["Antelope Valley Line"],
+      "platformIds": ["165"],
+      "departureRouteIds": ["Antelope Valley Line"]
+    },
+    {
+      "id": "161",
+      "schematicId": "vista-canyon",
+      "name": "Vista Canyon",
+      "lat": 34.41448,
+      "lon": -118.43451,
+      "lines": ["Antelope Valley Line"],
+      "platformIds": ["161"],
+      "departureRouteIds": ["Antelope Valley Line"]
+    }
+  ]
+}

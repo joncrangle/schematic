@@ -35,6 +35,45 @@
   ],
   "hubs": [
     {
+      "id": "amtrak-flixbus-us-foothill-transit-ladot-metrolink-santa-clarita-transit-torrance-transit-losangeles",
+      "badgeOffsets": { "foothill-transit": { "dx": 0, "dy": -92, "layout": "vertical" } }
+    },
+    {
+      "id": "amtrak-burbank-bus-metrolink-santa-clarita-transit-burbank",
+      "badgeOffsets": { "burbank-bus": { "dx": -80, "dy": 0 } }
+    },
+    {
+      "id": "amtrak-metrolink-vctc-intercity-camarilloamtrak",
+      "badgeOffsets": { "metrolink": { "dx": 0, "dy": 28 } }
+    },
+    {
+      "id": "amtrak-metrolink-valley-express-vctc-intercity-moorparkamtrak",
+      "badgeOffsets": {
+        "valley-express": { "dx": 0, "dy": 68, "layout": "vertical" },
+        "metrolink": { "dx": 0, "dy": -68, "layout": "vertical" }
+      }
+    },
+    {
+      "id": "amtrak-metrolink-simi-valley-transit-vctc-intercity-simivalleyamtrak",
+      "badgeOffsets": { "metrolink": { "dx": 0, "dy": 68, "layout": "vertical" } }
+    },
+    {
+      "id": "amtrak-ladot-metrolink-santa-clarita-transit-simi-valley-transit-chatsworth",
+      "badgeOffsets": { "metrolink": { "dx": 0, "dy": -50 } }
+    },
+    {
+      "id": "amtrak-burbank-bus-metrolink-burbankamtrak",
+      "badgeOffsets": { "metrolink": { "dx": 0, "dy": 28 } }
+    },
+    {
+      "id": "amtrak-flixbus-us-metrolink-mountain-transit-victor-valley-transit-sanbernardino",
+      "badgeOffsets": { "metrolink": { "dx": 0, "dy": -70, "layout": "vertical" } }
+    },
+    {
+      "id": "flixbus-us-metrolink-mountain-transit-sunline-transit-victor-valley-transit-sanbernardinodowntown",
+      "badgeOffsets": { "metrolink": { "dx": 0, "dy": 90, "layout": "vertical" } }
+    },
+    {
       "id": "amtrak-mbta-haverhill",
       "endpoints": [
         { "agencyId": "amtrak", "stationName": "Haverhill Amtrak", "feedStopIds": ["HHL"] },
