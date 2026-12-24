@@ -1,0 +1,152 @@
+{
+  "id": "imperial-valley-transit",
+  "name": "Imperial Valley Transit",
+  "shortName": "IVT",
+  "serviceArea": "El Centro, Calexico, Brawley, Imperial, Holtville and Niland, California",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 32.66,
+      "maxLat": 32.86,
+      "minLon": -115.7,
+      "maxLon": -115.365
+    },
+    {
+      "minLat": 32.86,
+      "maxLat": 33.43,
+      "minLon": -115.74,
+      "maxLon": -115.44
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "State Street & 7th, El Centro",
+      "lat": 32.7918,
+      "lon": -115.559
+    },
+    {
+      "name": "Imperial Valley College",
+      "lat": 32.8283,
+      "lon": -115.5024
+    },
+    {
+      "name": "5th & G, Brawley",
+      "lat": 32.9777,
+      "lon": -115.534
+    }
+  ],
+  "popularSurfaceRoutes": ["1", "2", "3", "5", "11"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Imperial Valley Transit (ICTC); live data via Swiftly",
+    "url": "https://www.ivtransit.com/",
+    "license": "IVT's GTFS page grants non-exclusive, limited and revocable rights to use, reproduce and redistribute IVT data, which IVT keeps title to and provides as is (https://www.ivtransit.com/policies/gtfs-data). Live estimates are provided by Swiftly.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Imperial Valley Transit GTFS",
+        "url": "https://schedule.ivtransit.com/gtfs/data.zip",
+        "cacheFileName": "imperial-valley-transit-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/imperial-county",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://www.ivtransit.com/rider-information/days-of-operation",
+      "coverage": "partial",
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".text-set"
+      },
+      "pollIntervalSeconds": 3600
+    }
+  ],
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "IV Transit does not operate on the following holidays: New Year's Day, Martin Luther King, Jr. Day, Presidents' Day, Memorial Day, Independence Day, Labor Day, Veterans Day, Thanksgiving Day, Christmas Day",
+        "url": "https://www.ivtransit.com/rider-information/days-of-operation"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "IV Transit does not operate on the following holidays: New Year's Day, Martin Luther King, Jr. Day, Presidents' Day, Memorial Day, Independence Day, Labor Day, Veterans Day, Thanksgiving Day, Christmas Day",
+        "url": "https://www.ivtransit.com/rider-information/days-of-operation"
+      },
+      {
+        "date": "2027-01-18",
+        "text": "IV Transit does not operate on the following holidays: New Year's Day, Martin Luther King, Jr. Day, Presidents' Day, Memorial Day, Independence Day, Labor Day, Veterans Day, Thanksgiving Day, Christmas Day",
+        "url": "https://www.ivtransit.com/rider-information/days-of-operation"
+      },
+      {
+        "date": "2027-02-15",
+        "text": "IV Transit does not operate on the following holidays: New Year's Day, Martin Luther King, Jr. Day, Presidents' Day, Memorial Day, Independence Day, Labor Day, Veterans Day, Thanksgiving Day, Christmas Day",
+        "url": "https://www.ivtransit.com/rider-information/days-of-operation"
+      },
+      {
+        "date": "2027-05-31",
+        "text": "IV Transit does not operate on the following holidays: New Year's Day, Martin Luther King, Jr. Day, Presidents' Day, Memorial Day, Independence Day, Labor Day, Veterans Day, Thanksgiving Day, Christmas Day",
+        "url": "https://www.ivtransit.com/rider-information/days-of-operation"
+      },
+      {
+        "date": "2027-09-06",
+        "text": "IV Transit does not operate on the following holidays: New Year's Day, Martin Luther King, Jr. Day, Presidents' Day, Memorial Day, Independence Day, Labor Day, Veterans Day, Thanksgiving Day, Christmas Day",
+        "url": "https://www.ivtransit.com/rider-information/days-of-operation"
+      },
+      {
+        "date": "2027-11-11",
+        "text": "IV Transit does not operate on the following holidays: New Year's Day, Martin Luther King, Jr. Day, Presidents' Day, Memorial Day, Independence Day, Labor Day, Veterans Day, Thanksgiving Day, Christmas Day",
+        "url": "https://www.ivtransit.com/rider-information/days-of-operation"
+      },
+      {
+        "date": "2027-11-25",
+        "text": "IV Transit does not operate on the following holidays: New Year's Day, Martin Luther King, Jr. Day, Presidents' Day, Memorial Day, Independence Day, Labor Day, Veterans Day, Thanksgiving Day, Christmas Day",
+        "url": "https://www.ivtransit.com/rider-information/days-of-operation"
+      }
+    ],
+    "lineIds": ["1", "2", "3", "4", "5", "11", "12", "13"],
+    "rules": [
+      {
+        "priority": 600,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  }
+}
