@@ -4996,6 +4996,14 @@
       },
       "tripBuckets": 2
     },
+    "thebus-oahu": {
+      "sourceHash": "ee713d2018d919c30950f7a54763743cdde5d38df0dc0b9d74865720f712b42b",
+      "generation": "9545ef6676b87c3ac86d17f7664414ab7f3940c22661d5dcd2b4d3231d1157e5",
+      "scope": {
+        "hash": "7ca566ab2318eaf481f03df2e48022d490540d693626b5533dc40cc379aaac5f",
+        "bytes": 60976
+      }
+    },
     "theride": {
       "sourceHash": "7881ab512c35acbd7b491c809d498d054b97e168e18d36beb0f5921949fd4df4",
       "generation": "7bbfde44e82d682a4b100e95465bf44e908ea951b1c3dec65f4bfa4f4ed8099a",
