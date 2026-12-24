@@ -2181,11 +2181,11 @@
       "tripBuckets": 1
     },
     "ketchikan-the-bus": {
-      "sourceHash": "d474120ca6b64608fa9b3c1d5456df52dd2de9906a7a7202216168eff0021753",
-      "generation": "ab94935aa6facbb5f71972f3104745320425bc0b45981479787b6610c4d04a71",
+      "sourceHash": "cd53c5f28c318d3a64d278585a481e74a67d0b4f3c1963911723c422abada5ba",
+      "generation": "fd18986ee39ac939825627174588a9200b0f800055ddc68475dac149b6b6ebdf",
       "scope": {
-        "hash": "8694b5600ffbe729c3a18e2b2cc6e23456a1eff3e2a7ac2a59922204136d9b34",
-        "bytes": 2656
+        "hash": "02a2ff7e878fae90654e7b14d7adda108eb12eca446e6ac2a0edc17ef260faa0",
+        "bytes": 2706
       }
     },
     "key-west-transit": {
