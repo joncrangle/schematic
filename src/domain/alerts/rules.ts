@@ -54,6 +54,16 @@ export interface AlertLanguageCatalog {
   readonly networkLossPatterns?: readonly AlertNetworkLossPattern[];
   /** Optional operator prose patterns used to infer a directional advisory scope. */
   readonly directionalScopePatterns?: readonly AlertDirectionalScopePattern[];
+  /** Lowercase, accent-free wording that tells a route badge what a notice says. */
+  readonly badgeWording?: AlertBadgeWording;
+}
+
+export interface AlertBadgeWording {
+  /** Buses run late or take longer. */
+  readonly delay: RegExp;
+  readonly detour: RegExp;
+  /** A stop, schedule or trip change, which on its own makes no bus late. */
+  readonly otherChange: RegExp;
 }
 
 /** Matches lowercase literals in either case inside an otherwise case-sensitive pattern. */
@@ -309,6 +319,14 @@ export const ALERT_LANGUAGE_CATALOGS: Readonly<Record<string, AlertLanguageCatal
           /^(?:(?:down|mid|up)town|(?:city )?cent(?:re|er)|(?:the )?mall|airport|campus|college|hospital|terminal|university)$/,
       },
     ],
+    badgeWording: {
+      delay:
+        /(?<!\b(?:no|without|not) (?:\w+ )?)\bdelay(?:s|ed|ing)?\b|\b(?:running|runs?|minutes?|mins?) (?:\w+ )?(?:late|behind)\b|\bbehind schedule\b|\b(?:longer|additional|extra|more) (?:than \w+ )?(?:running|travel|travell?ing|trip|wait|waiting) times?\b/u,
+      detour:
+        /\b(?:detour(?!(?:s|ed)? (?:has |have |is |are )?(?:been )?(?:ended|over|lifted|cleared))|re-?rout(?:e[sd]?|ing)\b|divert)/u,
+      otherChange:
+        /\b(?:stops?|stations?|platforms?|bays?|terminals?)\b[^.]{0,80}\b(?:clos(?:ed|es|ing|ures?)|relocat\w*|moved|moving|removed|discontinued|skipp(?:ed|ing)|bypass\w*|missed|not (?:be )?(?:served|serviced))\b|\b(?:clos(?:ed|ing|ures? of)|relocat\w*|moved|moving|temporary|skip(?:s|ping)?|bypass\w*|miss(?:es|ing)?)\b[^.]{0,40}\bstops?\b|\b(?:routes?|schedules?|timetables?|service) (?:changes?|adjustments?)\b|\b(?:holiday|weekday|saturday|sunday|weekend|special|modified|reduced|new) (?:[\w-]+ ){0,2}(?:schedules?|timetables?|service)\b|\bcancel/u,
+    },
     directionalScopePatterns: [
       {
         scope: "both",
@@ -428,6 +446,14 @@ export const ALERT_LANGUAGE_CATALOGS: Readonly<Record<string, AlertLanguageCatal
     equipmentNonIdentifierWords: ["fermé", "fermée", "fermés", "fermées", "hors", "service"],
     stationSpanConnectors: [{ between: "entre", separator: "et" }],
     shuttleWords: ["navette", "navettes"],
+    badgeWording: {
+      delay:
+        /(?<!\b(?:aucun|sans|pas de) )\bretard(?:s|e|es|ee|ees)?\b|\btemps (?:de parcours|d['’]attente|de deplacement) (?:\w+ )?(?:plus longs?|prolonges?|supplementaires?)\b/u,
+      detour:
+        /\bdetour(?!s? (?:est |sont )?(?:termine|leve))|\bdevi(?:e|es|ee|ees|ation|ations)\b/u,
+      otherChange:
+        /\b(?:arrets?|stations?|quais?|terminus)\b[^.]{0,80}\b(?:ferme\w*|deplace\w*|supprime\w*|non desservie?s?)|\b(?:fermeture|deplacement|relocalisation)\b[^.]{0,40}\barrets?\b|\b(?:horaires?|service) (?:special|modifie|reduit|adapte|des fetes|du (?:samedi|dimanche))|\bannul/u,
+    },
     directionalScopePatterns: [
       {
         scope: "both",
@@ -481,6 +507,7 @@ export interface ComposedAlertLanguageData {
     readonly separator: string;
   }[];
   readonly directionalScopePatterns: readonly AlertDirectionalScopePattern[];
+  readonly badgeWording: readonly AlertBadgeWording[];
   readonly stopClosurePatterns: readonly AlertStopClosurePattern[];
   readonly networkLossPatterns: readonly AlertNetworkLossPattern[];
   readonly shuttleWords: readonly string[];
@@ -516,6 +543,7 @@ export function composeAlertLanguageData(): ComposedAlertLanguageData {
     equipmentNonIdentifierWords: [...equipmentNonIdentifierWords],
     stationSpanConnectors: catalogs.flatMap((catalog) => catalog.stationSpanConnectors),
     directionalScopePatterns: catalogs.flatMap((catalog) => catalog.directionalScopePatterns ?? []),
+    badgeWording: catalogs.flatMap((catalog) => catalog.badgeWording ?? []),
     stopClosurePatterns: catalogs.flatMap((catalog) => catalog.stopClosurePatterns ?? []),
     networkLossPatterns: catalogs.flatMap((catalog) => catalog.networkLossPatterns ?? []),
     shuttleWords: catalogs.flatMap((catalog) => catalog.shuttleWords ?? []),

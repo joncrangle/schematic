@@ -309,11 +309,11 @@ export function NearbyPanel(props: NearbyPanelProps) {
     keyListById(savedArrivals(), (arrival) => `${arrival.agencyId}:${arrival.routeId}`),
   );
 
-  const hasStaleArrivals = createMemo(() =>
-    [...mergedNearby(), ...savedArrivals(), ...savedStations()].some(
-      (item) => item.arrivalsStale === true,
-    ),
-  );
+  // Each delayed card says so itself, so the banner waits until no card is current.
+  const allArrivalsStale = createMemo(() => {
+    const cards = [...mergedNearby(), ...savedArrivals(), ...savedStations()];
+    return cards.length > 0 && cards.every((card) => card.arrivalsStale === true);
+  });
 
   onSettled(() => {
     // One-shot mount check, not a subscription.
@@ -370,7 +370,7 @@ export function NearbyPanel(props: NearbyPanelProps) {
         </Show>
 
         <Show when={locationReady()}>
-          <Show when={hasStaleArrivals() && !fetchError()}>
+          <Show when={allArrivalsStale() && !fetchError()}>
             <div
               role="status"
               class="flex items-center gap-2.5 rounded-xl border border-warning/30 bg-warning/10 p-2.5 text-xs text-warning-400"

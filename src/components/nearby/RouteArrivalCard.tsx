@@ -6,7 +6,11 @@ import type {
   NearbyRouteArrival,
   RouteTrackingData,
 } from "~/domain/surface/types";
-import { classifySurfaceAlert, sortSurfaceAlerts } from "~/domain/surface/surfaceAlerts";
+import {
+  classifySurfaceAlert,
+  sortSurfaceAlerts,
+  surfaceAlertLabel,
+} from "~/domain/surface/surfaceAlerts";
 import { formatDistance } from "./nearbyHelpers";
 import { DirectionArrivalsRow } from "./DirectionArrivalsRow";
 import { useLiveCountdown } from "~/hooks/useLiveCountdown";
@@ -392,7 +396,7 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
     if (!alerts || alerts.length === 0) return null;
     const sorted = sortSurfaceAlerts(alerts);
     const top = sorted[0];
-    return top ? classifySurfaceAlert(top) : null;
+    return top ? { ...classifySurfaceAlert(top), label: surfaceAlertLabel(top) } : null;
   });
   const chipTone = createMemo(() =>
     chipPresentation() ? surfaceAlertTone(chipPresentation()!.severity) : null,
@@ -469,7 +473,11 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
           <div class="ml-auto flex flex-wrap items-center justify-end gap-1.5">
             {/* Feed-degraded indicator: countdowns keep
                 ticking from retained data; the chip says they're last known. */}
-            <Show when={props.arrival?.arrivalsStale && hasKnownArrivals()}>
+            <Show
+              when={
+                props.arrival?.arrivalsStale && (hasKnownArrivals() || currentArrivals().length > 0)
+              }
+            >
               <span
                 role="status"
                 aria-label={t("Showing last known arrivals; live feed unavailable")}

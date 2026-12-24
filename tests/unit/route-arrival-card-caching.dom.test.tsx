@@ -242,6 +242,29 @@ describe("RouteArrivalCard Cache Sharing with TanStack Query", () => {
 });
 
 describe("Last known chip", () => {
+  it("marks times worked out from vehicles while live departures are delayed", () => {
+    queryClient.setQueryData(ROUTE_TRACKING_KEY("ttc", "504", 0), {
+      ...mockTrackingDataEastbound,
+      vehicles: [{ ...mockTrackingDataEastbound.vehicles[0], timestamp: Date.now() }],
+    });
+    renderCard({
+      arrival: {
+        ...mockArrival,
+        stopId: "15146",
+        stopLat: 43.6475,
+        stopLon: -79.386,
+        arrivals: [],
+        directions: undefined,
+        arrivalsStale: true,
+      },
+      isExpanded: false,
+      selectedDirectionId: 0,
+    });
+
+    expect(screen.queryByText("Live departures unavailable")).toBeNull();
+    expect(screen.getByText("Last known")).toBeDefined();
+  });
+
   it("explains when live departures are unavailable without last-known times", () => {
     renderCard({
       arrival: {

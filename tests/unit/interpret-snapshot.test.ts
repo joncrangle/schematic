@@ -22,7 +22,7 @@ import {
   getStationOverallStatus,
   stationRoutes,
 } from "~/domain/stationAlerts";
-import { classifySurfaceAlert } from "~/domain/surface/surfaceAlerts";
+import { surfaceAlertLabel } from "~/domain/surface/surfaceAlerts";
 import { decodeGtfsRealtimeSync } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { encodeAlertEntity, encodeFeed } from "../helpers/gtfs-rt-binary";
 import type { PushSubscriptionRecord } from "~/domain/notifications/types";
@@ -2018,7 +2018,7 @@ it("labels a raised detour as a detour when its routes miss part of the station"
   );
 
   expect(alert).toMatchObject({ severity: "degraded", serviceChange: "detour" });
-  expect(classifySurfaceAlert(alert).label).toBe("Detour");
+  expect(surfaceAlertLabel(alert)).toBe("Detour");
 });
 
 const equipmentSchematic = makeStationSchematic(
