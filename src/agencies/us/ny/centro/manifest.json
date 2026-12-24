@@ -433,6 +433,479 @@
           "severity": "degraded"
         }
       }
+    ],
+    "statedClosures": [
+      {
+        "date": "2026-12-24",
+        "text": "Centro will NOT be operating Syracuse University campus service Thurs, Dec 24 through Sun, Jan 3.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": [
+          "SU 43",
+          "SU 44",
+          "SU 45",
+          "SU243",
+          "SU244",
+          "SU343",
+          "SU344",
+          "SU345",
+          "SU443",
+          "SU444"
+        ]
+      },
+      {
+        "date": "2026-12-24",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2026-12-25",
+        "text": "Friday, December 25th – CLOSED: No service.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": [
+          "Aub 1",
+          "Aub 2",
+          "Aub 3",
+          "Aub 4",
+          "Aub 6",
+          "Cor 1",
+          "Cor 2",
+          "Cor 3",
+          "Cor 4",
+          "Cor 5",
+          "Cor 6",
+          "Cor11",
+          "Ful14",
+          "Ful15",
+          "Mex16",
+          "Osw09",
+          "Osw17",
+          "Osw18",
+          "Osw19",
+          "Rome2",
+          "Rome5",
+          "Rome6",
+          "Ut 11",
+          "Ut 12",
+          "Ut 14",
+          "Ut 15",
+          "Ut 20",
+          "Ut 22",
+          "Ut 24",
+          "Ut 28",
+          "Ut 29",
+          "Ut 30",
+          "Ut 31",
+          "Ut 33",
+          "Ut111"
+        ]
+      },
+      {
+        "date": "2026-12-25",
+        "text": "Centro WILL NOT operate service for the following routes: Auburn – Syracuse (138) Oswego – Syracuse (246)",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Aub38", "Osw46"]
+      },
+      {
+        "date": "2026-12-25",
+        "text": "Centro will NOT be operating Syracuse University campus service Thurs, Dec 24 through Sun, Jan 3.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": [
+          "SU 43",
+          "SU 44",
+          "SU 45",
+          "SU243",
+          "SU244",
+          "SU343",
+          "SU344",
+          "SU345",
+          "SU443",
+          "SU444"
+        ]
+      },
+      {
+        "date": "2026-12-25",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2026-12-26",
+        "text": "Centro will NOT be operating Syracuse University campus service Thurs, Dec 24 through Sun, Jan 3.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": [
+          "SU 43",
+          "SU 44",
+          "SU 45",
+          "SU243",
+          "SU244",
+          "SU343",
+          "SU344",
+          "SU345",
+          "SU443",
+          "SU444"
+        ]
+      },
+      {
+        "date": "2026-12-26",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2026-12-27",
+        "text": "Centro will NOT be operating Syracuse University campus service Thurs, Dec 24 through Sun, Jan 3.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": [
+          "SU 43",
+          "SU 44",
+          "SU 45",
+          "SU243",
+          "SU244",
+          "SU343",
+          "SU344",
+          "SU345",
+          "SU443",
+          "SU444"
+        ]
+      },
+      {
+        "date": "2026-12-27",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2026-12-28",
+        "text": "Centro will NOT be operating Syracuse University campus service Thurs, Dec 24 through Sun, Jan 3.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": [
+          "SU 43",
+          "SU 44",
+          "SU 45",
+          "SU243",
+          "SU244",
+          "SU343",
+          "SU344",
+          "SU345",
+          "SU443",
+          "SU444"
+        ]
+      },
+      {
+        "date": "2026-12-28",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2026-12-29",
+        "text": "Centro will NOT be operating Syracuse University campus service Thurs, Dec 24 through Sun, Jan 3.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": [
+          "SU 43",
+          "SU 44",
+          "SU 45",
+          "SU243",
+          "SU244",
+          "SU343",
+          "SU344",
+          "SU345",
+          "SU443",
+          "SU444"
+        ]
+      },
+      {
+        "date": "2026-12-29",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2026-12-30",
+        "text": "Centro will NOT be operating Syracuse University campus service Thurs, Dec 24 through Sun, Jan 3.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": [
+          "SU 43",
+          "SU 44",
+          "SU 45",
+          "SU243",
+          "SU244",
+          "SU343",
+          "SU344",
+          "SU345",
+          "SU443",
+          "SU444"
+        ]
+      },
+      {
+        "date": "2026-12-30",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2026-12-31",
+        "text": "Centro will NOT be operating Syracuse University campus service Thurs, Dec 24 through Sun, Jan 3.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": [
+          "SU 43",
+          "SU 44",
+          "SU 45",
+          "SU243",
+          "SU244",
+          "SU343",
+          "SU344",
+          "SU345",
+          "SU443",
+          "SU444"
+        ]
+      },
+      {
+        "date": "2026-12-31",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Centro service in Oneida, Oswego, Cortland, and Cayuga counties does not operate on these designated holiday observance dates, including intercity routes to Syracuse.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": [
+          "Aub 1",
+          "Aub 2",
+          "Aub 3",
+          "Aub 4",
+          "Aub 6",
+          "Aub38",
+          "Cor 1",
+          "Cor 2",
+          "Cor 3",
+          "Cor 4",
+          "Cor 5",
+          "Cor 6",
+          "Cor11",
+          "Ful14",
+          "Ful15",
+          "Mex16",
+          "Osw09",
+          "Osw17",
+          "Osw18",
+          "Osw19",
+          "Osw46",
+          "Rome2",
+          "Rome5",
+          "Rome6",
+          "Ut 11",
+          "Ut 12",
+          "Ut 14",
+          "Ut 15",
+          "Ut 20",
+          "Ut 22",
+          "Ut 24",
+          "Ut 28",
+          "Ut 29",
+          "Ut 30",
+          "Ut 31",
+          "Ut 33",
+          "Ut111"
+        ]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Centro will NOT be operating Syracuse University campus service Thurs, Dec 24 through Sun, Jan 3.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": [
+          "SU 43",
+          "SU 44",
+          "SU 45",
+          "SU243",
+          "SU244",
+          "SU343",
+          "SU344",
+          "SU345",
+          "SU443",
+          "SU444"
+        ]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2027-01-02",
+        "text": "Centro will NOT be operating Syracuse University campus service Thurs, Dec 24 through Sun, Jan 3.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": [
+          "SU 43",
+          "SU 44",
+          "SU 45",
+          "SU243",
+          "SU244",
+          "SU343",
+          "SU344",
+          "SU345",
+          "SU443",
+          "SU444"
+        ]
+      },
+      {
+        "date": "2027-01-02",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2027-01-03",
+        "text": "Centro will NOT be operating Syracuse University campus service Thurs, Dec 24 through Sun, Jan 3.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": [
+          "SU 43",
+          "SU 44",
+          "SU 45",
+          "SU243",
+          "SU244",
+          "SU343",
+          "SU344",
+          "SU345",
+          "SU443",
+          "SU444"
+        ]
+      },
+      {
+        "date": "2027-01-03",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2027-01-04",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2027-01-05",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2027-01-06",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2027-01-07",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2027-01-08",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2027-01-09",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2027-01-10",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2027-01-11",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2027-01-12",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2027-01-13",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2027-01-14",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2027-01-15",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2027-01-16",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2027-01-17",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2027-01-18",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2027-01-19",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2027-01-20",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2027-01-21",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2027-01-22",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2027-01-23",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      },
+      {
+        "date": "2027-01-24",
+        "text": "Centro will not be operating SUNY Oswego campus service Fri, Dec 11 through Sun, Jan 24.",
+        "url": "https://www.centro.org/holiday-service",
+        "routeIds": ["Osw10", "Osw11"]
+      }
     ]
   }
 }
