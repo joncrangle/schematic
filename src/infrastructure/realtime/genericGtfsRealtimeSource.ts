@@ -456,12 +456,17 @@ export function createGenericGtfsRealtimeSource(
     getSecret: opts.getSecret,
     devProxyOrigin: opts.devProxyOrigin,
   };
+  const tripTimeouts = tripFeeds.flatMap((feed) => feed.requestTimeoutMs ?? []);
+  const tripKernelOptions = {
+    ...kernelOptions,
+    ...(tripTimeouts.length > 0 ? { timeoutMs: Math.max(...tripTimeouts) } : {}),
+  };
 
   return {
     fetchRealtime: (topology: StaticSnapshot, options) =>
       Effect.gen(function* () {
         if (
-          (vehicleFeeds.length === 0 || tripFeeds.length === 0) &&
+          tripFeeds.length === 0 &&
           nextBusFeeds.length === 0 &&
           tmixFeeds.length === 0 &&
           boardFeeds.length === 0
@@ -527,7 +532,7 @@ export function createGenericGtfsRealtimeSource(
                     }),
                 )
                 .map((feed) => decodeFeed(feed, "trip", options, trackedTrips, vehicleSequences)),
-              kernelOptions,
+              tripKernelOptions,
             ),
             // Read alongside the trip feed, so cancellations add no round trip.
             fetchCancelledTripIds(
@@ -670,7 +675,10 @@ export function createGenericGtfsRealtimeSource(
           nextBusSnapshot?.arrivalsAvailable === true ||
           tmixSnapshot?.arrivalsAvailable === true;
 
-        if (needsVehicles && !vehiclesAvailable) {
+        // An agency that declares only trip updates has no positions to miss.
+        const declaresVehicles =
+          vehicleFeeds.length > 0 || nextBusFeeds.length > 0 || tmixFeeds.length > 0;
+        if (needsVehicles && declaresVehicles && !vehiclesAvailable) {
           return yield* Effect.fail(
             vehicleError ??
               nextBusFailure ??

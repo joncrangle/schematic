@@ -1066,6 +1066,18 @@ const realtimeFeedCommonFields = {
   devProxyPrefix: Schema.optional(NonBlankStringSchema),
 };
 
+const TripIdSuffixPatternSchema = NonBlankStringSchema.check(
+  Schema.makeFilter((value) => {
+    try {
+      return value.endsWith("$") && !new RegExp(value, "u").test("")
+        ? undefined
+        : "must match a nonempty trailing suffix";
+    } catch {
+      return "must be a valid regular expression ending in $";
+    }
+  }),
+);
+
 const IdPrefixPatternSchema = NonBlankStringSchema.check(
   Schema.makeFilter((value) => {
     try {
@@ -1834,6 +1846,8 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     ...realtimeFeedCommonFields,
     ...gtfsRtFeedFields,
     kind: Schema.Literal("trip_updates"),
+    /** For a feed too large to arrive within the default 2 seconds. Riders wait this long. Opt-in. */
+    ...requestTimeoutField,
     /**
      * For an operator that refuses some of Cloudflare's data centres: a refused board lists
      * the last complete read any other one made, marked stale. Opt-in.
@@ -1901,6 +1915,11 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      */
     tripJoin: Schema.optional(Schema.Literal("stops-and-time")),
     /**
+     * For a feed whose trip IDs are the static ones apart from a suffix that changes with the
+     * calendar: finds each trip's static facts without it. Opt-in, declared on both feeds.
+     */
+    stripTripIdSuffixPattern: Schema.optional(TripIdSuffixPatternSchema),
+    /**
      * For a feed whose trip IDs and stop sequences are the static ones but whose stop IDs come
      * from another export: places a call by its trip's published stop at that sequence. A call
      * it can't place is left out and marks the boards it may belong to partial. Opt-in.
@@ -1922,6 +1941,14 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     Schema.makeFilter((feed) => {
       if (feed.stopJoin && (feed.tripJoin || feed.stopIdAliases))
         return { path: ["stopJoin"], issue: "can't be combined with tripJoin or stopIdAliases" };
+      if (
+        feed.stripTripIdSuffixPattern &&
+        (feed.tripJoin || feed.stopJoin || feed.tripDirectionSource || feed.routeIdSource)
+      )
+        return {
+          path: ["stripTripIdSuffixPattern"],
+          issue: "can't be combined with tripJoin, stopJoin, tripDirectionSource or routeIdSource",
+        };
       if (
         feed.unstartedTrips &&
         feed.scheduleOnlyPredictions !== "drop" &&
@@ -1999,6 +2026,8 @@ export const StaticGtfsFeedSchema = Schema.Struct({
   stopIdRewrite: Schema.optional(
     Schema.Struct({ pattern: IdPrefixPatternSchema, replacement: NonBlankStringSchema }),
   ),
+  /** Files direction, final stop and headsign without this suffix. Declare it on the trip feed too. */
+  stripTripIdSuffixPattern: Schema.optional(TripIdSuffixPatternSchema),
   name: Schema.optional(NonBlankStringSchema),
   url: HttpUrlSchema,
   cacheFileName: Schema.optional(NonBlankStringSchema),

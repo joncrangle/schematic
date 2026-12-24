@@ -229,6 +229,24 @@ describe("trips joined to the timetable by stops and time", () => {
   });
 });
 
+it("names a trip whose ID differs from the timetable's only by its calendar suffix", async () => {
+  const { feeds, ...options } = setup([{ id: "short_M31", calls: [["hub", 7, 3]] }], "unavailable");
+  const [station] = makeStationSchematic(["Hub"]).stationIndex!;
+  const source = createGenericStationsSource({
+    ...options,
+    feeds: feeds.map((feed) =>
+      feed.kind === "trip_updates"
+        ? { ...feed, tripJoin: undefined, stripTripIdSuffixPattern: "_M\\d+$" }
+        : feed,
+    ),
+    stations: [{ ...station!, platformIds: ["hub"], lines: ["7"] }],
+    getTripTerminals: (_route, ids) =>
+      Effect.succeed(new Map(ids.flatMap((id) => (ENDS[id] ? [[id, ENDS[id]] as const] : [])))),
+  });
+  const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
+  expect(card!.arrivals.map(({ label }) => label)).toEqual(["→ Park"]);
+});
+
 describe("stops joined to the timetable by trip and sequence", () => {
   /** The board of a feed that names its route 7 differently from the agency, which calls it Blue. */
   async function blueBoard(live: readonly LiveTrip[]) {

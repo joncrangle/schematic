@@ -19,18 +19,20 @@
       ]
     },
     {
-      "id": "sf-bay-ferry-soltrans-ferrybuilding",
+      "id": "sf-bay-ferry-sf-muni-soltrans-ferrybuilding",
       "endpoints": [
         {
           "agencyId": "sf-bay-ferry",
           "stationId": "downtown-sf",
           "stationName": "Downtown San Francisco"
         },
+        { "agencyId": "sf-muni", "stationId": "ferry-building", "stationName": "Ferry Building" },
         {
           "agencyId": "soltrans",
           "stationId": "sf-ferry-building",
           "stationName": "SF Ferry Building"
-        }
+        },
+        { "agencyId": "presidio-go", "stationId": "embarcadero", "stationName": "Embarcadero BART" }
       ]
     },
     {
@@ -42,6 +44,51 @@
           "stationName": "Downtown San Francisco"
         },
         { "agencyId": "bart", "stationId": "embarcadero", "stationName": "Embarcadero" }
+      ]
+    },
+    {
+      "id": "bart-presidio-go-sf-muni-embarcadero",
+      "endpoints": [
+        { "agencyId": "bart", "stationId": "embarcadero", "stationName": "Embarcadero" },
+        {
+          "agencyId": "presidio-go",
+          "stationId": "embarcadero",
+          "stationName": "Embarcadero BART"
+        },
+        { "agencyId": "sf-muni", "stationId": "embarcadero", "stationName": "Embarcadero Station" }
+      ]
+    },
+    {
+      "id": "bart-sf-muni-montgomery",
+      "endpoints": [
+        {
+          "agencyId": "bart",
+          "stationId": "montgomery-street",
+          "stationName": "Montgomery Street"
+        },
+        { "agencyId": "sf-muni", "stationId": "montgomery", "stationName": "Montgomery Station" }
+      ]
+    },
+    {
+      "id": "bart-sf-muni-powell",
+      "endpoints": [
+        { "agencyId": "bart", "stationId": "powell-street", "stationName": "Powell Street" },
+        { "agencyId": "sf-muni", "stationId": "powell", "stationName": "Powell Station" }
+      ]
+    },
+    {
+      "id": "bart-sf-muni-civiccenter",
+      "endpoints": [
+        {
+          "agencyId": "bart",
+          "stationId": "civic-center-un-plaza",
+          "stationName": "Civic Center / UN Plaza"
+        },
+        {
+          "agencyId": "sf-muni",
+          "stationId": "civic-center",
+          "stationName": "Civic Center Station"
+        }
       ]
     },
     {
@@ -484,6 +531,13 @@
       "agencyId": "ucla-bruinbus",
       "stationName": "Wilshire Center",
       "stationId": "wilshire-center"
-    }
+    },
+    { "agencyId": "sf-muni", "stationName": "Embarcadero Station", "stationId": "embarcadero" },
+    { "agencyId": "sf-muni", "stationName": "Ferry Building", "stationId": "ferry-building" },
+    { "agencyId": "sf-muni", "stationName": "Montgomery Station", "stationId": "montgomery" },
+    { "agencyId": "sf-muni", "stationName": "Powell Station", "stationId": "powell" },
+    { "agencyId": "sf-muni", "stationName": "Civic Center Station", "stationId": "civic-center" },
+    { "agencyId": "presidio-go", "stationName": "Embarcadero BART", "stationId": "embarcadero" },
+    { "agencyId": "sf-muni", "stationName": "Van Ness Station", "stationId": "van-ness" }
   ]
 }

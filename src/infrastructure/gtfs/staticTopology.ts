@@ -19,6 +19,7 @@ import {
 } from "./archive";
 import { logger } from "~/infrastructure/logging/logger";
 import { gtfsRouteScope, gtfsTopologyRouteId } from "./routeScope";
+import { lookupTripFacts } from "./tripLookup";
 
 /**
  * The most trip ids one route_direction_trips row may carry.
@@ -467,11 +468,17 @@ export async function projectGtfsTopology(
     trip_ids: Set<string>;
   };
   const directionGroups = new Map<string, DirectionGroupRow>();
-  for (const [scopedTripKey, key] of tripGroupKeyByTrip) {
+  for (const { tripKey, tripId, fact: key } of lookupTripFacts(
+    tripGroupKeyByTrip,
+    config.feedIdentities,
+    {
+      agencyId: config.id,
+      kind: "direction",
+    },
+  )) {
     const group = resolved.get(key);
     if (!group) continue;
-    const [, tripId] = JSON.parse(scopedTripKey) as [number, string];
-    const routeId = trips.get(scopedTripKey);
+    const routeId = trips.get(tripKey);
     if (!routeId) continue;
     const rowKey = JSON.stringify([routeId, group.directionId]);
     const row = directionGroups.get(rowKey) ?? {
@@ -549,10 +556,16 @@ export async function projectGtfsTopology(
     string,
     { routeId: string; directionId: number; stopId: string; sequence: number; tripId: string }
   >();
-  for (const [tripKey, terminal] of terminalByTrip) {
+  for (const { tripKey, tripId, fact: terminal } of lookupTripFacts(
+    terminalByTrip,
+    config.feedIdentities,
+    {
+      agencyId: config.id,
+      kind: "final stop",
+    },
+  )) {
     const group = resolved.get(tripGroupKeyByTrip.get(tripKey) ?? "");
     if (!group) continue;
-    const tripId = (JSON.parse(tripKey) as [number, string])[1];
     // Later archives replace child facts for the same route/trip identity.
     terminalFacts.set(JSON.stringify([group.routeId, tripId]), {
       routeId: group.routeId,
@@ -593,10 +606,16 @@ export async function projectGtfsTopology(
   }
   // Trips sharing a headsign travel together in one row, as terminals do.
   const headsignFacts = new Map<string, { routeId: string; headsign: string; tripId: string }>();
-  for (const [tripKey, headsign] of headsignByTrip) {
+  for (const { tripKey, tripId, fact: headsign } of lookupTripFacts(
+    headsignByTrip,
+    config.feedIdentities,
+    {
+      agencyId: config.id,
+      kind: "headsign",
+    },
+  )) {
     const group = resolved.get(tripGroupKeyByTrip.get(tripKey) ?? "");
     if (!group) continue;
-    const tripId = (JSON.parse(tripKey) as [number, string])[1];
     headsignFacts.set(JSON.stringify([group.routeId, tripId]), {
       routeId: group.routeId,
       headsign,

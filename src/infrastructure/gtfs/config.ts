@@ -59,7 +59,11 @@ export function deriveGtfsProjectionConfig(
     ...(topology.excludedRouteIds?.length ? { excludedRouteIds: topology.excludedRouteIds } : {}),
     ...(manifest.routeShortNames ? { routeShortNames: manifest.routeShortNames } : {}),
     ...(topology.feeds?.some(
-      (feed) => feed.idNamespace || feed.stripIdPrefixPattern || feed.stopIdRewrite,
+      (feed) =>
+        feed.idNamespace ||
+        feed.stripIdPrefixPattern ||
+        feed.stopIdRewrite ||
+        feed.stripTripIdSuffixPattern,
     )
       ? {
           feedIdentities: topology.feeds.map((feed) => ({
@@ -68,6 +72,9 @@ export function deriveGtfsProjectionConfig(
               ? { stripIdPrefixPattern: feed.stripIdPrefixPattern }
               : {}),
             ...(feed.stopIdRewrite ? { stopIdRewrite: feed.stopIdRewrite } : {}),
+            ...(feed.stripTripIdSuffixPattern
+              ? { stripTripIdSuffixPattern: feed.stripTripIdSuffixPattern }
+              : {}),
           })),
         }
       : {}),
