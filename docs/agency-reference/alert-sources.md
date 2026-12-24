@@ -1308,7 +1308,9 @@ agency's own name with "will not operate". It also takes the agency's `closureNa
 ordinary words, so they count only where a statement could begin, which leaves out "Harbor
 RTA" and "some RTA service". A statement that gives a place after its date, or is about buses
 alone at an agency with other modes, doesn't count either. Wording that names a route, stop,
-station, trip, detour, street or exception never matches. A stated day must include today in that zone, and
+station, trip, detour, street or exception never matches. A sentence that only says the
+transit center is closed doesn't bound the statement, so "No service today. The transit center
+is closed." still matches. A stated day must include today in that zone, and
 `closedDaysRead` notices are left to their added day. Use it only for page readers, whose
 notices carry the time of the read as their update.
 

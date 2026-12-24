@@ -56,6 +56,9 @@ function compile() {
       ),
     /** One route, stop, station or trip, or a detour. */
     part: /\b(?:(?<!\bfixed[- ])route(?! (?:service|system|network|bus(?:es)?)\b)|routes (?:#? ?\d|[a-z]\d)|line|trip|detour\w*|re-?rout\w*|station|terminal|transit cent(?:er|re)|via)\b|\bstops? (?:#|id\b|\d|clos|mov|relocat)|\b(?:bus|this|these|following|temporary) stops?\b/u,
+    /** A sentence that only shuts the transit center, which says nothing about how far a stop goes. */
+    centerShut:
+      /^(?:(?:our|the) )?transit cent(?:er|re) (?:is|will be)(?: also)? closed(?: today)?[.!]*$/u,
     /** A title about one kind of service, so its body is too. */
     kind: /\b(?:shuttles?|trolleys?|express|paratransit|on-demand|micro ?transit|vanpools?|ferry|rail)\b/u,
     /** A condition, an exception, or the ordinary end of a service day. */
@@ -191,8 +194,8 @@ export function statesWholeServiceStop(
   // Its closed days are already added beside it.
   if (alert.sourceFields?.closedDaysRead) return false;
   const { whole, bare, closure } = patternsOf(agency);
-  const { part, kind, qualified, paratransitOnly, partDay, running, denied, office, placed, DATE } =
-    compiled!;
+  const { part, centerShut, kind, qualified, paratransitOnly, partDay, running } = compiled!;
+  const { denied, office, placed, DATE } = compiled!;
   const runsMore = agency.modes?.some((mode) => mode !== "bus") ?? false;
   /** What a closure name's statement says, unless a place or its other modes bound it. */
   const closureStatement = (text: string, pattern: RegExp | undefined) => {
@@ -210,7 +213,7 @@ export function statesWholeServiceStop(
   const lines = sentencesOf((alert.description ?? "").replace(/^\[[^\]]*\]\([^)]*\)$/gmu, "")).map(
     read,
   );
-  const isBounded = [title, ...lines].some((line) => part.test(line));
+  const isBounded = [title, ...lines].some((line) => part.test(line) && !centerShut.test(line));
   const isTitleBounded = part.test(title) || (kind.test(title) && !wholeStatement(title));
   // Service that runs today contradicts a stop of everything.
   if (
