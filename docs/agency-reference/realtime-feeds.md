@@ -108,6 +108,15 @@ several calls as the arrival. The static feed needs `block_id`, and its trip IDs
 live ones. Reseed after declaring it, because the seed files each trip's next one in
 `route_trip_blocks`. It can't be combined with `tripJoin` or `completeTripUpdates`.
 
+Such a feed lists a trip only once its vehicle is on it, so a terminal's board misses most
+coming departures. Add `"listsNextDepartures": true` to list them on station boards from the
+timetable, dashed rather than live: up to two trips ahead and 60 minutes, for a vehicle with a
+current fix or one the feed names on a trip it predicts. A trip the feed lists or cancels is
+left to the feed. At 09:41 PST on 2026-12-24 San Diego MTS listed 37 of 438 departures due
+within the hour; the blocks added 352. Most of the 49 others had a vehicle the feed didn't name
+yet; 13 were trolleys. It needs a `vehicle_positions` feed. Nearby's route cards
+don't use it.
+
 **`requestTimeoutMs`** (up to 10,000) on a `trip_updates` feed too large to arrive within
 the default 2 seconds. Without it, stops in Nearby report no live departures whenever
 the feed is slow. Station boards already wait 8 seconds.
