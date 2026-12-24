@@ -169,6 +169,12 @@ export const StationServiceConfigSchema = Schema.Struct({
    * tracked departures appear instead of reading an empty board as no service.
    */
   livePredictions: Schema.optional(Schema.Boolean),
+  /**
+   * Lines whose arriving vehicles were seen to leave again from the same
+   * terminal, in a mode where Core does not assume it. An arrival there stands
+   * in for a departure while the line lists none.
+   */
+  turnaroundLineIds: Schema.optional(Schema.NonEmptyArray(Schema.String)),
 });
 export type StationServiceConfig = Schema.Schema.Type<typeof StationServiceConfigSchema>;
 
@@ -1675,6 +1681,17 @@ export const RealtimeFeedConfigSchema = Schema.Union([
      */
     unstartedTrips: Schema.optional(Schema.Literals(["named-vehicle", "all"])),
     /**
+     * Platforms where trips start and wait with no delay to state, so
+     * `drop-undelayed-trips` would empty the terminal. A trip whose first listed
+     * call is at one of them within `withinMinutes` stays.
+     */
+    undelayedOrigins: Schema.optional(
+      Schema.Struct({
+        stopIds: Schema.NonEmptyArray(Schema.String),
+        withinMinutes: Schema.Number.check(Schema.isInt(), Schema.isGreaterThan(0)),
+      }),
+    ),
+    /**
      * For a feed that under-reports small delays: a call past its predicted time stays listed
      * until a vehicle position clears the stop, or this long without one. Opt-in.
      */
@@ -1714,6 +1731,11 @@ export const RealtimeFeedConfigSchema = Schema.Union([
         return {
           path: ["unstartedTrips"],
           issue: 'requires scheduleOnlyPredictions "drop" or "drop-untracked"',
+        };
+      if (feed.undelayedOrigins && feed.scheduleOnlyPredictions !== "drop-undelayed-trips")
+        return {
+          path: ["undelayedOrigins"],
+          issue: 'requires scheduleOnlyPredictions "drop-undelayed-trips"',
         };
       if (feed.scheduleOnlyPredictions === "drop") return undefined;
       const field = (["dropOutsideScheduleDates", "scheduleEchoLateSeconds"] as const).find(

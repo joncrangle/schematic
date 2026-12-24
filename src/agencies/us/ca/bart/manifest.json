@@ -70,7 +70,21 @@
         "format": "protobuf",
         "pollIntervalSeconds": 30,
         "tripDirectionSource": "static",
-        "scheduleOnlyPredictions": "drop-undelayed-trips"
+        "scheduleOnlyPredictions": "drop-undelayed-trips",
+        "undelayedOrigins": {
+          "stopIds": [
+            "L30-1",
+            "L30-2",
+            "M90-2",
+            "M90-B",
+            "R60-1",
+            "R60-2",
+            "S50-1",
+            "S50-2",
+            "W40-3"
+          ],
+          "withinMinutes": 30
+        }
       }
     ]
   },

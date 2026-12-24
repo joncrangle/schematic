@@ -171,6 +171,12 @@ this requirement.
   departures appear, an empty one says "No live predictions available" instead
   of "No active departures", and both point to the operator's timetable. It adds
   no scheduled times and hides nothing.
+- `turnaroundLineIds` lists lines whose arriving vehicles leave again from the
+  same terminal. While such a line lists no departure there, its arrivals stand
+  in for departures in the outgoing direction. Subway and streetcar modes already
+  do this. Declare it for another mode only after following vehicles at both
+  terminals: a train or bus that goes out of service would show as a false
+  departure.
 - `splitByLine: true` gives a station one card per line (as GO does). The
   default is one combined card.
 - An agency running more than one mode into the same station, as GRT does with

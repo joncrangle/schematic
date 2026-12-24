@@ -331,6 +331,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                       routeType: service.routeType,
                       splitByLine: service.splitByLine,
                       livePredictions: service.livePredictions,
+                      turnaroundLineIds: service.turnaroundLineIds,
                       lineMetadata: schematic?.lines,
                       lineSequences: terminusSequences,
                       ringLineIds,

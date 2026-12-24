@@ -46,7 +46,8 @@
   "modes": ["rail", "bus"],
   "stationService": [
     {
-      "routeType": "rail"
+      "routeType": "rail",
+      "turnaroundLineIds": ["510"]
     },
     {
       "routeType": "bus"
