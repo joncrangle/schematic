@@ -340,6 +340,39 @@ describe("NearbyTransit grouping (ported from the former arrival-assembly servic
     expect(route?.directions?.map(({ headsign }) => headsign)).toEqual(["New York", "Baltimore"]);
   });
 
+  it.each<[string, readonly (string | undefined)[], readonly [string, number][] | undefined]>([
+    [
+      "two places",
+      ["Elm Falls", "Steeles Ave", "Elm Falls"],
+      [
+        ["Elm Falls", 2],
+        ["Steeles Ave", 1],
+      ],
+    ],
+    ["one place that isn't the direction's", ["Elm Falls"], [["Elm Falls", 1]]],
+    ["the direction's place beside an unsigned departure", ["Steeles Ave", undefined], undefined],
+    ["a longer name of the direction's place", ["Steeles Ave Loop"], undefined],
+  ])("groups one direction's departures signed for %s", async (_, signs, expected) => {
+    const stop = makeStop("hub", 43.6709, ["97"]);
+    const [route] = await getNearby([item(stop, 10)], {
+      details: new Map([["97:0", Option.some(makeDetails(0, [stop]))]]),
+      arrivals: new Map([
+        [
+          "hub",
+          signs.map((sign, index) =>
+            makePrediction("hub", 0, NOW + (index + 1) * 20 * 60_000, undefined, sign),
+          ),
+        ],
+      ]),
+    });
+
+    const [direction] = route!.directions!;
+    expect(
+      direction?.destinations?.map(({ destination, arrivals }) => [destination, arrivals.length]),
+    ).toEqual(expected);
+    expect(direction?.arrivals).toHaveLength(signs.length);
+  });
+
   it("drops a bus route's terminating direction while keeping the turnaround departure", async () => {
     const terminal = makeStop("terminal", 43.6709, ["97"]);
     const adjacent = makeStop("adjacent", 43.6719, ["97"]);
