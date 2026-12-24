@@ -134,6 +134,8 @@ import spaceCoastAreaTransitManifestRaw from "./us/fl/space-coast-area-transit/m
 import spaceCoastAreaTransitSchematicRaw from "./us/fl/space-coast-area-transit/schematic.json";
 import tracerManifestRaw from "./us/ca/tracer/manifest.json";
 import tracerSchematicRaw from "./us/ca/tracer/schematic.json";
+import riocManifestRaw from "./us/ny/rioc/manifest.json";
+import riocSchematicRaw from "./us/ny/rioc/schematic.json";
 import votranManifestRaw from "./us/fl/votran/manifest.json";
 import votranSchematicRaw from "./us/fl/votran/schematic.json";
 import citrusConnectionManifestRaw from "./us/fl/citrus-connection/manifest.json";
@@ -1481,6 +1483,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(gotriangleManifestRaw, gotriangleSchematicRaw),
   lazyDefinition(spaceCoastAreaTransitManifestRaw, spaceCoastAreaTransitSchematicRaw),
   lazyDefinition(tracerManifestRaw, tracerSchematicRaw),
+  lazyDefinition(riocManifestRaw, riocSchematicRaw),
   lazyDefinition(votranManifestRaw, votranSchematicRaw),
   lazyDefinition(citrusConnectionManifestRaw, citrusConnectionSchematicRaw),
   lazyDefinition(cdtaManifestRaw, cdtaSchematicRaw),

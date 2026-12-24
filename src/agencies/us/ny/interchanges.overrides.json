@@ -1,6 +1,33 @@
 {
   "hubs": [
     {
+      "id": "mta-bus-mta-subway-rooseveltisland",
+      "endpoints": [
+        {
+          "agencyId": "mta-bus",
+          "stationName": "WEST RD/ROOSEVELT ISLAND STATION",
+          "feedStopIds": ["450142"]
+        },
+        {
+          "agencyId": "mta-subway",
+          "stationName": "Roosevelt Island",
+          "feedStopIds": ["B06N", "B06S"]
+        },
+        { "agencyId": "rioc", "stationId": "subway", "stationName": "Subway Station" }
+      ]
+    },
+    {
+      "id": "mta-bus-rioc-rooseveltislandtram",
+      "endpoints": [
+        {
+          "agencyId": "mta-bus",
+          "stationName": "ROOSEVELT ISLAND/ROOSEVELT ISLAND TRAM",
+          "feedStopIds": ["981047"]
+        },
+        { "agencyId": "rioc", "stationId": "tramway", "stationName": "Tramway Plaza" }
+      ]
+    },
+    {
       "id": "bee-line-metro-north-mta-bus-fordhamroad",
       "endpoints": [
         {

@@ -1,0 +1,305 @@
+{
+  "viewBoxWidth": 1000,
+  "viewBoxHeight": 940,
+  "lines": [
+    {
+      "id": "10093",
+      "name": "Red Bus",
+      "color": "#CC0000",
+      "points": [
+        {
+          "x": 500,
+          "y": 80
+        },
+        {
+          "x": 500,
+          "y": 860
+        },
+        {
+          "x": 540,
+          "y": 820
+        },
+        {
+          "x": 540,
+          "y": 120
+        },
+        {
+          "x": 500,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "10152",
+      "name": "Octagon Express",
+      "color": "#1E6FB8",
+      "points": [
+        {
+          "x": 500,
+          "y": 80
+        },
+        {
+          "x": 470,
+          "y": 110
+        },
+        {
+          "x": 470,
+          "y": 640
+        },
+        {
+          "x": 500,
+          "y": 640
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "octagon",
+      "name": "Octagon and Coler Hospital",
+      "x": 500,
+      "y": 80,
+      "lines": ["10093", "10152"],
+      "label": {
+        "x": 568,
+        "y": 80,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "manhattan-park",
+      "name": "40 River Rd (Manhattan Park)",
+      "x": 500,
+      "y": 200,
+      "lines": ["10093"],
+      "label": {
+        "x": 568,
+        "y": 200,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-575",
+      "name": "575 Main St",
+      "x": 500,
+      "y": 320,
+      "lines": ["10093"],
+      "label": {
+        "x": 568,
+        "y": 320,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-546",
+      "name": "543 and 546 Main St",
+      "x": 500,
+      "y": 420,
+      "lines": ["10093"],
+      "label": {
+        "x": 568,
+        "y": 420,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "subway",
+      "name": "Subway Station",
+      "x": 500,
+      "y": 540,
+      "lines": ["10093", "10152"],
+      "label": {
+        "x": 568,
+        "y": 540,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tramway",
+      "name": "Tramway Plaza",
+      "x": 500,
+      "y": 640,
+      "lines": ["10093", "10152"],
+      "label": {
+        "x": 568,
+        "y": 640,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sportspark",
+      "name": "Sportspark",
+      "x": 500,
+      "y": 740,
+      "lines": ["10093"],
+      "label": {
+        "x": 568,
+        "y": 740,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "southpoint",
+      "name": "Southpoint Park",
+      "x": 500,
+      "y": 860,
+      "lines": ["10093"],
+      "label": {
+        "x": 568,
+        "y": 860,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "10093": [
+      "octagon",
+      "manhattan-park",
+      "main-575",
+      "main-546",
+      "subway",
+      "tramway",
+      "sportspark",
+      "southpoint"
+    ],
+    "10152": ["octagon", "subway", "tramway"]
+  },
+  "stationAliases": {
+    "id:2436152": "octagon",
+    "id:2436188": "manhattan-park",
+    "id:2436296": "manhattan-park",
+    "id:2436190": "main-575",
+    "id:2436160": "main-575",
+    "id:2436191": "main-546",
+    "id:2436293": "main-546",
+    "id:2436288": "subway",
+    "id:2436291": "subway",
+    "id:2436162": "tramway",
+    "id:2436150": "tramway",
+    "id:2729441": "sportspark",
+    "id:2729445": "sportspark",
+    "id:2729443": "southpoint"
+  },
+  "badges": [
+    {
+      "line": "10093",
+      "num": "RED",
+      "x": 580,
+      "y": 150,
+      "color": "#CC0000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10152",
+      "num": "EXP",
+      "x": 430,
+      "y": 260,
+      "color": "#1E6FB8",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 100,
+      "maxX": 900,
+      "minY": 40,
+      "maxY": 900
+    },
+    "minZoom": 0.5,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -73.959,
+    "refLonEast": -73.943,
+    "refXWest": 200,
+    "refXEast": 800,
+    "refLatNorth": 40.769,
+    "refLatSouth": 40.753,
+    "refYNorth": 80,
+    "refYSouth": 860
+  },
+  "stationIndex": [
+    {
+      "id": "manhattan-park",
+      "schematicId": "manhattan-park",
+      "name": "40 River Rd (Manhattan Park)",
+      "lat": 40.766018960759,
+      "lon": -73.946108805063,
+      "lines": ["10093"],
+      "platformIds": ["2436188", "2436296"],
+      "departureRouteIds": ["10093"]
+    },
+    {
+      "id": "main-546",
+      "schematicId": "main-546",
+      "name": "543 and 546 Main St",
+      "lat": 40.761727811816,
+      "lon": -73.949933497367,
+      "lines": ["10093"],
+      "platformIds": ["2436191", "2436293"],
+      "departureRouteIds": ["10093", "19414"]
+    },
+    {
+      "id": "main-575",
+      "schematicId": "main-575",
+      "name": "575 Main St",
+      "lat": 40.762627,
+      "lon": -73.9493,
+      "lines": ["10093"],
+      "platformIds": ["2436160", "2436190"],
+      "departureRouteIds": ["10093"]
+    },
+    {
+      "id": "2436152",
+      "schematicId": "octagon",
+      "name": "Octagon and Coler Hospital",
+      "lat": 40.768973369116,
+      "lon": -73.94310789946,
+      "lines": ["10093", "10152"],
+      "platformIds": ["2436152"],
+      "departureRouteIds": ["10093", "10152"]
+    },
+    {
+      "id": "2729443",
+      "schematicId": "southpoint",
+      "name": "Southpoint Park",
+      "lat": 40.752899922787265,
+      "lon": -73.95737171174294,
+      "lines": ["10093"],
+      "platformIds": ["2729443"],
+      "departureRouteIds": ["10093"]
+    },
+    {
+      "id": "sportspark",
+      "schematicId": "sportspark",
+      "name": "Sportspark",
+      "lat": 40.75583345228429,
+      "lon": -73.95412332162088,
+      "lines": ["10093"],
+      "platformIds": ["2729441", "2729445"],
+      "departureRouteIds": ["10093"]
+    },
+    {
+      "id": "subway",
+      "schematicId": "subway",
+      "name": "Subway Station",
+      "lat": 40.758639802153,
+      "lon": -73.952613428929,
+      "lines": ["10093", "10152"],
+      "platformIds": ["2436288", "2436291"],
+      "departureRouteIds": ["10093", "10152"]
+    },
+    {
+      "id": "tramway",
+      "schematicId": "tramway",
+      "name": "Tramway Plaza",
+      "lat": 40.757627749093,
+      "lon": -73.954905047243,
+      "lines": ["10093", "10152"],
+      "platformIds": ["2436150", "2436162"],
+      "departureRouteIds": ["10093", "10152"]
+    }
+  ]
+}
