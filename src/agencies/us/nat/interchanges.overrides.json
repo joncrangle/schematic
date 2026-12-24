@@ -34,6 +34,21 @@
   ],
   "hubs": [
     {
+      "id": "flixbus-us-valley-metro-44th-washington",
+      "endpoints": [
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Phoenix Sky Harbor Airport/44th Street Station",
+          "feedStopIds": ["50707e2e-100c-4b1e-bdee-946217f16d9f"]
+        },
+        {
+          "agencyId": "valley-metro",
+          "stationId": "44th-washington",
+          "stationName": "44th St & Washington (PHX Sky Train)"
+        }
+      ]
+    },
+    {
       "id": "amtrak-rutgers-nb-somerset-county-new-brunswick",
       "endpoints": [
         {
@@ -1336,6 +1351,22 @@
     }
   ],
   "exclusions": [
+    {
+      "left": { "agencyId": "flixbus-us", "stationId": "phoenix", "stationName": "Phoenix" },
+      "right": {
+        "agencyId": "valley-metro",
+        "stationName": "24th St & Buckeye Rd",
+        "feedStopIds": ["223", "3186", "4878", "5511"]
+      }
+    },
+    {
+      "left": { "agencyId": "flixbus-us", "stationId": "phoenix", "stationName": "Phoenix" },
+      "right": {
+        "agencyId": "valley-metro",
+        "stationName": "24th St PHX Sky Train",
+        "feedStopIds": ["223", "3186", "4878", "5511", "9798"]
+      }
+    },
     {
       "left": {
         "agencyId": "detroit-ddot",

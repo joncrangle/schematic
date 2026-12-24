@@ -5080,6 +5080,45 @@
       },
       "tripBuckets": 1
     },
+    "valley-metro": {
+      "sourceHash": "61781e521a236e056e9b3a570ad75a700f0066a47a558ebf2360080966018ecf",
+      "generation": "3a36db47580dd4720e13976fc0a71aa2ece5c5692bdf33372eb6e96630a0f35e",
+      "trips": {
+        "0": {
+          "hash": "72a3ad2a9ebbc4e717883f89af74aa7d0f4b2ea624123691ef2d187087a2a67e",
+          "bytes": 53226
+        },
+        "1": {
+          "hash": "c95e336ed31aa458c17494f71e2a2d51d2cb268aa07fee40d099a2e3a1e8c98b",
+          "bytes": 53339
+        },
+        "2": {
+          "hash": "8821a3d23eb3e7e3b4f7d8f315f93359fcf7e886921a77d942cbe1defbcbe525",
+          "bytes": 53308
+        },
+        "3": {
+          "hash": "fe5bd687fbe20f915c9dedfd6fd1886ff3138000dbd9e4b9e1eb6a511fef17cb",
+          "bytes": 53251
+        },
+        "4": {
+          "hash": "8fbf8ba193774d6920cd617f5164735d335ba4b61296e2665a42cff2c508d797",
+          "bytes": 53416
+        },
+        "5": {
+          "hash": "f2da02a40b3280144924be00a28ca55ca85539d0e439770cd11771aa3779baa5",
+          "bytes": 53273
+        },
+        "6": {
+          "hash": "cd6e9920ba55c21d4e42712896c4df3cbca4c650743881ad7dde481f151a64b6",
+          "bytes": 53369
+        },
+        "7": {
+          "hash": "ad7a555ac52f822161cdbdf295c7ae11184a3c80defdf8bc81b1bae61966aeca",
+          "bytes": 53438
+        }
+      },
+      "tripBuckets": 8
+    },
     "valley-metro-roanoke": {
       "sourceHash": "80c97243184923822630f04445f4ed38dcfd603fa0fb54761913192c9ff17574",
       "generation": "679e096996919d3d0417790dcb3b0bb1bef523da39dd865adb59239945417b2d",
