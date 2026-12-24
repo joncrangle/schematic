@@ -161,6 +161,14 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "HOLIDAYS NO SERVICE … Christmas Day (December 25).",
+        "url": "https://rabaride.com/services/bus.php",
+        "routeIds": ["151", "153", "154", "157", "159", "160", "161", "44X", "6446"]
+      }
+    ],
     "lineIds": ["151", "153", "154", "157", "6446", "159", "160", "6447"],
     "rules": [
       {

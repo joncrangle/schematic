@@ -280,6 +280,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "University holiday: Dec. 24-25 There is no CAMBUS service",
+        "url": "https://transportation.uiowa.edu/cambus"
+      }
+    ],
     "datedSentencesTimezone": "America/Chicago",
     "lineIds": ["31", "32", "34", "35", "36", "41", "42", "43", "51", "52", "53", "54"],
     "routeLineMap": {

@@ -131,6 +131,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "We do not operate on major holidays, here is the list of holidays: … Christmas Day",
+        "url": "https://www.sartaonline.com/faq"
+      }
+    ],
     "lineIds": ["081", "101", "102", "105", "114", "125", "139"],
     "routeLineMap": {
       "81": "081"

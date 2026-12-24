@@ -368,6 +368,33 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "The following routes will operate on Friday, December 25: 255 Mountain Trail 341 TSV Green … All other routes will not operate.",
+        "url": "https://www.ncrtd.org/",
+        "routeIds": [
+          "100",
+          "110",
+          "150",
+          "160",
+          "190",
+          "200",
+          "220",
+          "230",
+          "275",
+          "280",
+          "290",
+          "300",
+          "305",
+          "310",
+          "320",
+          "330",
+          "340",
+          "360"
+        ]
+      }
+    ],
     "datedSentencesTimezone": "America/Denver",
     "lineIds": ["100", "190", "200", "255", "300", "305", "341", "810"],
     "rules": [

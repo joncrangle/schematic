@@ -95,6 +95,13 @@
     "751"
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas Day Friday, December 25 No service No buses run.",
+        "url": "https://niagaratransit.ca/holiday-service-hours/"
+      }
+    ],
     "lineIds": [
       "40-45",
       "50-55",
