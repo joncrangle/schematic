@@ -95,6 +95,20 @@ describe("fetchStaticGtfs", () => {
       expect(init?.redirect).toBe("manual");
     });
 
+    it.each([401, 403])(
+      "names the secret, not the key, when the host answers %i",
+      async (status) => {
+        const error = await download(async () => new Response(KEY, { status })).catch(
+          (caught: unknown) => caught,
+        );
+        expect(error).toMatchObject({
+          message: `GTFS download failed: HTTP ${status}, check FEED_TEST_KEY`,
+          status,
+        });
+        expectNoKey(error);
+      },
+    );
+
     it("returns a response that names neither the request nor a redirect target", async () => {
       const response = await download(async (requested) => {
         const redirect = new Response(null, {

@@ -274,14 +274,21 @@ export async function fetchStaticGtfs(
 ): Promise<Response> {
   const fetchImpl = options.fetch ?? globalThis.fetch;
   const init = options.signal ? { signal: options.signal } : {};
-  if (options.profile !== "browser-navigation")
-    return requestStaticGtfs(url, {
+  if (options.profile !== "browser-navigation") {
+    const response = await requestStaticGtfs(url, {
       ...init,
       headers: { Accept: options.accept },
       auth: options.auth,
       getSecret: options.getSecret,
       fetch: fetchImpl,
     });
+    const { status } = response;
+    const { auth } = options;
+    if ((status !== 401 && status !== 403) || !auth || !("secretName" in auth)) return response;
+    await response.body?.cancel();
+    // Only the secret's name, so a refresh log says which one to check.
+    throw new GtfsDownloadError({ reason: `HTTP ${status}, check ${auth.secretName}`, status });
+  }
   const bun = (globalThis as { Bun?: BunSpawner }).Bun;
   const curl = options.curl === undefined ? bun && bunCurl(bun) : options.curl;
   if (!curl) return fetchImpl(url, { ...init, headers: { ...BROWSER_NAVIGATION_HEADERS } });
