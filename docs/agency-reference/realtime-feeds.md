@@ -662,10 +662,16 @@ static trip on the same route and stop position.
   configuration, no valid GPS). A row the board prints as `--` is skipped.
 - A bus still listed with a time under one poll interval away, or just past, is
   shown as due in one interval, so a dwelling bus doesn't drop off the card.
-- Out-of-service, outdated, and more than three-minute-old rows are a bus that
-  stopped reporting. Beside a current row they are dropped and leave the read
-  complete, so no earlier estimate is kept. When the wanted stops list only such
-  rows, the read is partial, since that can't be told from a frozen feed.
+- A row more than three minutes old is from a bus gone quiet. It is listed as
+  "Delayed" with no time until it is 15 minutes old, then dropped. On
+  2026-12-24, 13 of 18 quiet buses on five tenants reported again, after 6 to 23
+  minutes. Their estimates had not followed them (some slid with the clock, some
+  stayed put), and arrivals seen afterwards were a median 4 minutes later than
+  the board had said. Island Transit's boards dropped rows at about 10 minutes,
+  and none seen kept a row much past 15.
+- Out-of-service and outdated rows are dropped. A row dropped or delayed beside a
+  current one leaves the read complete. When the wanted stops list no current
+  row, the read is partial, since that can't be told from a frozen feed.
 - Malformed rows are dropped and mark the read partial.
 - A request that fails, returns something other than the board document (a
   challenge page, say) or holds no legible row for the asked stops is no read.
@@ -1483,10 +1489,11 @@ public route. The stop board omits a request `routeId` to read live assignments
 across those patterns; a pattern-specific board may contain only an old
 schedule fallback. Returned predictions are deduplicated after decoding.
 
-The adapter excludes GPS-error, outdated and out-of-service estimates, checks
-observation age, and marks an unusable nonempty board stale. A row from a bus
-that stopped reporting is left out without marking the read, unless no stop read
-has a current row. An invocation budget bounds per-stop reads. The network vehicle board is polled separately
+The adapter excludes GPS-error, outdated and out-of-service estimates, and marks
+an unusable nonempty board stale. A bus gone quiet is listed as "Delayed" or
+dropped by the same ages as on [stop boards](#passio-stop-boards), whatever GPS
+notice it carries. It leaves the read complete unless no stop read has a current
+row. An invocation budget bounds per-stop reads. The network vehicle board is polled separately
 and collapses duplicate physical buses.
 
 For an operator without static GTFS, declare `passio: { userId, timeZone }` on

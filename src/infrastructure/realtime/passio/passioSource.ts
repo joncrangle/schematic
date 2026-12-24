@@ -48,6 +48,13 @@ const PLAIN_BOARD = 0;
 const ROUTE_FIRST_CALL_BOARD = 1;
 const ROUTE_BOARD = 2;
 const FIRST_CALL_BOARD = 3;
+/** A board row this much older than now is from a bus that has gone quiet. */
+const CURRENT_ROW_MS = 3 * 60_000;
+/**
+ * A quiet bus is listed as delayed this long. Its board estimates don't follow it, so it gets no
+ * time, and no board was seen keeping a row much longer than this.
+ */
+const SILENT_BUS_LIMIT_MS = 15 * 60_000;
 const identity = Schema.Union([Schema.String, Schema.Number]);
 /** A field some rows don't need arrives as null on some tenants. */
 const optionalIdentity = Schema.optional(Schema.NullOr(identity));
@@ -147,15 +154,12 @@ function routeBoardCost(
 const routeListSchema = Schema.Array(
   Schema.Struct({ myid: identity, groupId: optionalIdentity, outdated: optionalIdentity }),
 );
-/** A vehicle that stopped reporting. Its row is dropped, and the rest of the read is still whole. */
-function staleRow(row: EtaRow, timeZone: string, now: number): boolean {
-  const updated = parseWallClock(row.created, timeZone);
-  return (
-    Number(row.outdated) !== 0 ||
-    Number(row.OOS) !== 0 ||
-    now - updated > 180000 ||
-    updated > now + 60000
-  );
+/** `silent` is a bus still to be listed, without a time; `gone` is one to leave out. */
+function rowState(row: EtaRow, timeZone: string, now: number): "current" | "silent" | "gone" {
+  if (Number(row.outdated) !== 0 || Number(row.OOS) !== 0) return "gone";
+  const age = now - parseWallClock(row.created, timeZone);
+  if (age < -60_000 || age > SILENT_BUS_LIMIT_MS) return "gone";
+  return age > CURRENT_ROW_MS ? "silent" : "current";
 }
 function toArrival(
   row: EtaRow,
@@ -204,12 +208,18 @@ function readEtas(
       try {
         const row = decodeEtaRow(value);
         const routeId = routeMap[String(row.routeId)];
-        if (staleRow(row, timeZone, now)) silent++;
-        else if (!routeId || row.error != null) unusable++;
-        else if (row.etaUtc * 1000 >= now) {
+        const state = rowState(row, timeZone, now);
+        const quiet = state === "silent";
+        if (state !== "current") silent++;
+        if (state === "gone") continue;
+        // A quiet bus usually carries a GPS notice, and it is listed without a time anyway.
+        if (!routeId || (!quiet && row.error != null)) {
+          if (!quiet) unusable++;
+        } else if (row.etaUtc * 1000 >= (quiet ? now - 60_000 : now)) {
           const position = Number(row.theStop.position ?? NaN);
           arrivals.push({
-            ...toArrival(row, routeId, stopId, 0),
+            ...toArrival(row, routeId, stopId, 0, quiet ? now : undefined),
+            ...(quiet ? { isDelayed: true as const } : {}),
             pattern: {
               tripId: String(row.routeId),
               ...(Number.isInteger(position) ? { stopSequence: position } : {}),
@@ -493,23 +503,23 @@ export async function fetchPassioBoardArrivals(
             if (group === null && !pattern) incomplete = true;
             continue;
           }
-          if (staleRow(row, feed.timeZone, now)) {
-            listedSilent ||= asksFor;
-            continue;
-          }
-          listedCurrent ||= asksFor;
+          const state = rowState(row, feed.timeZone, now);
+          if (state === "current") listedCurrent ||= asksFor;
+          else listedSilent ||= asksFor;
+          if (state === "gone") continue;
+          const quiet = state === "silent";
           // The pattern position tells a loop's first call from the arrival that ends it.
           const position = Number(row.theStop.position ?? NaN);
           if (asksFor && row.etaUtc * 1000 < now - interval) continue;
           // A bus the board still lists as arriving stays due, or a dwelling bus would vanish.
-          const due = Math.max(row.etaUtc * 1000, now + interval);
-          const arrival = toArrival(
-            row,
-            routeId,
-            stopId,
-            Number.isInteger(position) ? position : 0,
-            due,
-          );
+          // A delayed call carries when it was read, a millisecond apart along the pattern.
+          const due = quiet
+            ? now + (Number.isInteger(position) ? position : 0)
+            : Math.max(row.etaUtc * 1000, now + interval);
+          const arrival: ArrivalPrediction = {
+            ...toArrival(row, routeId, stopId, Number.isInteger(position) ? position : 0, due),
+            ...(quiet ? { isDelayed: true as const } : {}),
+          };
           const bus = `${row.busId}|${routeId}`;
           calls.push({
             // The board signs some trip ids negative; the trip itself is the static one.
@@ -729,7 +739,7 @@ export async function fetchPassioBoardArrivals(
       ?.get(row.position - 1)
       ?.some((time) => Math.abs(time - row.time) <= STACKED_SECONDS) === true;
   const arrivals = kept
-    .filter((row) => row.wanted && !stackedBehind(row))
+    .filter((row) => row.wanted && (row.arrival.isDelayed || !stackedBehind(row)))
     .map((row) => row.arrival);
   // With nothing current at any stop, a silent board can't be told from a frozen one.
   if (listedSilent && !listedCurrent) incomplete = true;
@@ -796,9 +806,11 @@ export async function fetchPassioArrivals(
   // With nothing current at any stop, a silent board can't be told from a frozen one.
   if (selected.length && arrivals.length === 0 && (failed === selected.length || silent > 0))
     throw new Error("Passio departure boards unavailable");
+  // With only quiet buses, the delayed calls can't be told from a frozen feed.
+  const onlyQuiet = silent > 0 && arrivals.every((a) => a.isDelayed);
   return {
     arrivals: distinctArrivals(arrivals),
-    partial: failed > 0 || selected.length < requests.length,
+    partial: failed > 0 || selected.length < requests.length || onlyQuiet,
   };
 }
 const fleetSchema = Schema.Struct({
