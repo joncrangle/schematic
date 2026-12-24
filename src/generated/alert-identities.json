@@ -2944,6 +2944,17 @@
       },
       "tripBuckets": 4
     },
+    "metrolink": {
+      "sourceHash": "4580cdb233f39f50c72e585f32021ad9e231a22fcb8e046618cbe7ecbd3a2d2a",
+      "generation": "a26dbeb22a2e42213fba26984f716345408cb7384cff9791067fcddb372b542e",
+      "trips": {
+        "0": {
+          "hash": "07f2a31f27e3fbc56b8da97f70183a2a7fd0a317fd53733e156f8dd8176ba6b4",
+          "bytes": 3673
+        }
+      },
+      "tripBuckets": 1
+    },
     "metrolink-tulsa": {
       "sourceHash": "f35800043e20ada00f1d4ab111111dd9494f5c2142be526300d95d908cdefec6",
       "generation": "de3a0a572bd6849e5c3202c04d340b4cac44b4f17907674daf6ecc0e132a409b",

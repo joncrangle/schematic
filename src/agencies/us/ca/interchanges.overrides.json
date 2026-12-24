@@ -1,6 +1,14 @@
 {
   "hubs": [
     {
+      "id": "metrolink-santa-clarita-transit-vistacanyon",
+      "badgeOffsets": { "santa-clarita-transit": { "dx": 0, "dy": -28 } }
+    },
+    {
+      "id": "alhambra-community-transit-foothill-transit-metrolink-montebello-bus-lines-monterey-park-spirit-bus-calstatelametrolink",
+      "badgeOffsets": { "metrolink": { "dx": 0, "dy": -68, "layout": "vertical" } }
+    },
+    {
       "id": "santa-clara-vta-stanford-marguerite-elcaminoshowers",
       "badgeOffsets": { "santa-clara-vta": { "dx": 0, "dy": 64 } }
     },
