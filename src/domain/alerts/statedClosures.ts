@@ -334,7 +334,7 @@ function compile() {
     dateAlone: new RegExp(String.raw`^(?<date>${MONTH} \d{1,2}, \d{4})$`, "iu"),
     /** Page furniture and pointers that state nothing about service. */
     pointer:
-      /^(?:close (?:banner|alert|notice|message)|if you have any questions,? please (?:contact|call) [\p{L} ]+(?: at)?|please (?:find|see|view|refer to) the (?:[\p{L}]+ )?(?:schedules?|tables?) below(?: for [\p{L} ]{1,40} information)?|(?:for )?more information ?:?|(?:(?:please )?see (?:the )?)?(?:specifics|(?:more )?details)(?: at)? ?:?|view the (?:[\p{L}]+ ){1,5}below for the last departure times? of each route that is ending service early)$/iu,
+      /^(?:close (?:banner|alert|notice|message)|if you have any questions,? please (?:contact|call) [\p{L} ]+(?: at)?|please (?:find|see|view|refer to) the (?:[\p{L}]+ )?(?:schedules?|tables?) below(?: for [\p{L} ]{1,40} information)?|(?:for )?more info(?:rmation)? ?:?|(?:(?:please )?see (?:the )?)?(?:specifics|(?:more )?details)(?: at)? ?:?|view the (?:[\p{L}]+ ){1,5}below for the last departure times? of each route that is ending service early)$/iu,
     /** Two eves named in short, with both dates beside them. */
     twoEves:
       /\bchristmas (?:and|&) (?=new year'?s eve ?\( ?december 24(?:th)?,? (?:and|&) (?:december )?31(?:st)? ?\))/giu,
