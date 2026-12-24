@@ -44,7 +44,7 @@ export function StationMarker(props: StationMarkerProps) {
     formatStationTooltip(
       {
         name: props.displayName ?? props.station.name,
-        lines: props.station.lines,
+        lines: props.station.lineNames,
         status: stationStatus(),
         accessibilityOutage: accessibilityOutage(),
       },
@@ -54,7 +54,7 @@ export function StationMarker(props: StationMarkerProps) {
     const details = formatStationAriaLabel(
       {
         name: props.station.name,
-        lines: props.station.lines,
+        lines: props.station.lineNames,
         accessible: props.station.accessible,
       },
       t,

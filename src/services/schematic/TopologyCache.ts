@@ -83,7 +83,7 @@ export function createTopologyCache(options: TopologyCacheOptions): TopologyCach
       if (!schematic) {
         throw new Error(`Schematic for agency "${provider.manifest.id}" is not loaded yet`);
       }
-      return buildMapModel(schematic);
+      return buildMapModel(schematic, provider.manifest.routeShortNames);
     });
     remember(provider.manifest.id);
     return topology;
