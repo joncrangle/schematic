@@ -201,6 +201,35 @@ describe("a partial GTFS-RT feed that selects its routes", () => {
   });
 });
 
+describe("a partial BusTime bulletin source", () => {
+  const tracker: AlertSource = {
+    type: "web",
+    parser: "bustime-text-bulletins",
+    url: "https://transit.example.test/eta.jsp",
+    coverage: "partial",
+    routeStops: { "9": "1", "41": "2" },
+  };
+
+  it("pushes each bulletin to the routes it names, and a system-wide one to all", async () => {
+    const ticks = await deliver(
+      [tracker],
+      [
+        { bulletins: { "No service on route 9": ["9"] } },
+        { bulletins: { "No service on Quarry Road": ["41"] }, minute: 15 },
+        { bulletins: { "No service today": [] }, minute: 30 },
+        { bulletins: { "DETOUR Quarry Road": ["41"] }, minute: 45 },
+      ],
+    );
+
+    expect(ticks.map(({ pushed }) => pushed)).toEqual([
+      [],
+      ["No service on Quarry Road"],
+      ["No service today"],
+      ["DETOUR Quarry Road"],
+    ]);
+  });
+});
+
 describe("a partly read source", () => {
   const partly = advisories(["Lift works"], 1);
   const whole = advisories(["Lift works"]);

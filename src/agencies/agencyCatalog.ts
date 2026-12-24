@@ -1561,4 +1561,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(startranManifestRaw, startranSchematicRaw),
   lazyDefinition(omahaMetroManifestRaw, omahaMetroSchematicRaw),
   lazyDefinition(cuTransitManifestRaw, cuTransitSchematicRaw),
+  lazyDefinition(centroManifestRaw, centroSchematicRaw),
 ];
