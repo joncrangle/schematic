@@ -9064,6 +9064,23 @@
     ]
   },
   {
+    "id": "flixbus-us-jacksonville-transit-nc-jacksonville",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Jacksonville Bus Stop",
+        "feedStopIds": [
+          "46946b34-7c87-42a7-8db7-0d123c47f385"
+        ]
+      },
+      {
+        "agencyId": "jacksonville-transit-nc",
+        "stationName": "Jacksonville Station",
+        "stationId": "jacksonville-station"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-jta-jacksonville",
     "endpoints": [
       {
