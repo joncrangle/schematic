@@ -430,6 +430,9 @@ const raisedSuffix = (alert: AgencyAlert) => (alert.raisedFrom ? RAISED_INCIDENT
  * A rule-raised notice never shares a key with one that is severe without the
  * rule, which would otherwise be read as already sent. Its content key also
  * covers the description, since the wording is what rated it.
+ *
+ * A notice with a Spanish copy is keyed by its `sharedText`, so its key is the same in
+ * every language.
  */
 function declaredIncidentKey(
   agencyId: string,
@@ -519,6 +522,7 @@ export function incidentKeyForAlert(agencyId: string, alert: AgencyAlert): strin
         : normalizeIncidentId(t.routeId ?? ""),
     ),
   ].sort();
+  const wording = alert.sharedText ?? alert;
   const canonical = JSON.stringify([
     agencyId.trim(),
     alert.kind,
@@ -526,8 +530,8 @@ export function incidentKeyForAlert(agencyId: string, alert: AgencyAlert): strin
     lines,
     routes,
     stations,
-    normalizeIncidentText(alert.title),
-    ...(alert.raisedFrom ? [normalizeIncidentText(alert.description)] : []),
+    normalizeIncidentText(wording.title),
+    ...(alert.raisedFrom ? [normalizeIncidentText(wording.description)] : []),
   ]);
   return `v1-${cyrb53(canonical).toString(16)}${raisedSuffix(alert)}${tripSuffix(alert)}`;
 }
@@ -572,13 +576,15 @@ const stationPattern = createPatternCache((key) => {
  * Checks if an alert matches a user's subscription preferences.
  */
 export function doesAlertMatchSubscription(
-  alert: AgencyAlert,
+  published: AgencyAlert,
   sub: PushSubscriptionRecord,
   agencyId: string,
   routeIdNormalization?: RouteIdNormalization,
   naming?: RouteNaming,
   drawnLineNames?: ReadonlyMap<string, string>,
 ): AlertMatchResult {
+  // Every language's copy reaches the same riders.
+  const alert = published.sharedText ? { ...published, ...published.sharedText } : published;
   const lineId = alertRunLines(alert).find((id) =>
     sub.favouriteLines.some(
       (favourite) => favourite.agencyId === agencyId && favourite.lineId === id,
@@ -2028,7 +2034,7 @@ export function createLiveAlertEvaluatorService(
             let isTripRunOver = false;
             const declaredIncidentKeys = new Set(
               severeAlerts
-                .filter((alert) => alert.incidentIdentity !== undefined)
+                .filter((alert) => alert.incidentIdentity ?? alert.sharedText)
                 .flatMap((alert) => {
                   const key = incidentKeyForAlert(snapshot.agencyId, alert);
                   return [key, titleIncidentKey(key)];

@@ -161,7 +161,7 @@ export function fetchAgencyAlerts(
             value: markSourceCoverage(
               {
                 ...feed,
-                alerts: feed.alerts.map((alert) => withSharedReading(alert, agencyLocale)),
+                alerts: feed.alerts.map((alert) => withSharedReading(alert, agencyLocale, locale)),
               },
               source,
               options.now(),

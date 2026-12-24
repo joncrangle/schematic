@@ -40,5 +40,11 @@ export const ServerAgencySnapshotSchema = snapshotSchema(
     severeCopies: Schema.optional(SevereCopiesSchema),
     copyIds: Schema.optional(Schema.Array(NonBlankStringSchema)),
     closedDay: Schema.optional(NonBlankStringSchema),
+    sharedText: Schema.optional(
+      Schema.Struct({
+        title: NonBlankStringSchema,
+        description: Schema.optional(NonBlankStringSchema),
+      }),
+    ),
   }),
 );

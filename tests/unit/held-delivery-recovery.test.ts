@@ -914,6 +914,26 @@ describe.each<Store>(["memory", "SQL"])("what may drop a merged copy (%s)", (sto
   });
 });
 
+describe.each<Store>(["memory", "SQL"])("a rider who switches to Spanish (%s)", (store) => {
+  it("is not sent a notice with a Spanish copy again", async () => {
+    const translation = {
+      riderWording: { title: "Sin servicio: closure" },
+      sourceTranslations: [
+        { field: "title" as const, language: "en", text: closure.title! },
+        { field: "title" as const, language: "es", text: "Sin servicio: closure" },
+      ],
+    };
+    const english = { ...closure, sourceTranslations: translation.sourceTranslations };
+
+    const { pushes } = await replay(
+      [{ notices: [english] }, { notices: [{ ...closure, ...translation }], locale: "es-US" }],
+      { store },
+    );
+
+    expect(pushes).toEqual([["alert closure"], []]);
+  });
+});
+
 describe.each<Store>(["memory", "SQL"])("narrow guards (%s)", (store) => {
   const day = 24 * 60;
 

@@ -3146,6 +3146,13 @@ export const GenericAlertSchema = Schema.Struct({
       description: Schema.optional(NonBlankStringSchema),
     }),
   ),
+  /** The operator's Spanish, from a source that repeats a notice in it; shown but never read. */
+  spanishCopy: Schema.optional(
+    Schema.Struct({
+      title: NonBlankStringSchema,
+      description: Schema.optional(NonBlankStringSchema),
+    }),
+  ),
   startsAt: NonNegativeFiniteNumberSchema,
   endsAt: Schema.optional(NonNegativeFiniteNumberSchema),
   /** Exact non-contiguous windows for alerts that recur across separate periods. */
@@ -3395,6 +3402,11 @@ export type AgencyAlert = Schema.Schema.Type<typeof AgencyAlertSchema> & {
   readonly copyIds?: readonly string[];
   /** The last day its notice covers, when it says that day has no service; surfaces drop it. */
   readonly closedDay?: string;
+  /**
+   * Set when its notice has a Spanish copy: the wording an English rider sees, which every
+   * language's copy is known and matched by; surfaces drop it.
+   */
+  readonly sharedText?: { readonly title: string; readonly description?: string };
 };
 
 /**

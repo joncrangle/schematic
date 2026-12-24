@@ -1,14 +1,29 @@
 import type { AgencyAlert } from "~/agencies/types";
-import { DEFAULT_UI_LOCALE, findByLocaleFallbacks, localeFallbacks } from "~/domain/locale";
+import { isPartId } from "~/domain/alerts/datedSentences";
+import {
+  canonicalTag,
+  DEFAULT_UI_LOCALE,
+  findByLocaleFallbacks,
+  localeFallbacks,
+} from "~/domain/locale";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 
 type Wording = Pick<GenericAlert, "title" | "description">;
+
+export const isSpanish = (language: string | null | undefined): boolean =>
+  canonicalTag(language)?.split("-")[0] === "es";
 
 /**
  * Words a translated notice as the default language's riders see it, and keeps the rider's own
  * wording beside it. Every language then gets one rating, scope, set of days and identity.
  */
-export function withSharedReading(alert: GenericAlert, agencyLocale: string): GenericAlert {
+export function withSharedReading(
+  alert: GenericAlert,
+  agencyLocale: string,
+  locale: string,
+): GenericAlert {
+  if (alert.spanishCopy)
+    return isSpanish(locale) ? { ...alert, riderWording: alert.spanishCopy } : alert;
   const translations = alert.sourceTranslations;
   if (!translations?.some(({ language }) => language !== translations[0]!.language)) return alert;
   const fallbacks = localeFallbacks(DEFAULT_UI_LOCALE, agencyLocale);
@@ -36,33 +51,65 @@ export function withSharedReading(alert: GenericAlert, agencyLocale: string): Ge
   };
 }
 
+interface KnownWording {
+  /** What the rider is shown, when it isn't what was read. */
+  readonly shown?: Wording;
+  /** Read by an English restatement no rider may see, so what is shown names the notice. */
+  readonly isRestated: boolean;
+  readonly hasSpanish: boolean;
+}
+
 /** Gives interpreted alerts the rider's wording back, or undefined when every notice has it. */
 export function riderWordingRestorer(
   alerts: readonly GenericAlert[],
+  restated: ReadonlySet<GenericAlert>,
   titleOf: (wording: Wording) => string,
 ): ((alert: AgencyAlert) => AgencyAlert) | undefined {
-  if (!alerts.some(({ riderWording }) => riderWording)) return undefined;
-  const wordings = new Map<string, Wording>();
-  const textKey = (title: string, description: string | undefined) =>
-    JSON.stringify([title, description ?? ""]);
+  const knownOf = (alert: GenericAlert): KnownWording | undefined => {
+    const isRestated = restated.has(alert);
+    const hasSpanish =
+      isRestated ||
+      alert.spanishCopy !== undefined ||
+      alert.sourceTranslations?.some(({ language }) => isSpanish(language)) === true;
+    const shown = alert.riderWording;
+    return shown || hasSpanish ? { shown, isRestated, hasSpanish } : undefined;
+  };
+  if (!alerts.some(knownOf)) return undefined;
+
+  const textKey = ({ title, description }: Wording) => JSON.stringify([title, description ?? ""]);
+  const noticeKey = (id: string, wording: Wording) => `${id} ${textKey(wording)}`;
+  // A notice without its own wording is kept too, so it never takes that of one worded alike.
+  const known = new Map<string, KnownWording | undefined>();
+  const sharedTexts = new Set<string>();
   for (const alert of alerts) {
-    if (!alert.riderWording) continue;
-    wordings.set(alert.id, alert.riderWording);
-    wordings.set(textKey(titleOf(alert), alert.description), alert.riderWording);
+    const wording = knownOf(alert);
+    const read = { title: titleOf(alert), description: alert.description };
+    const text = textKey(read);
+    if (known.has(text)) sharedTexts.add(text);
+    known.set(noticeKey(alert.id, read), wording).set(text, wording).set(alert.id, wording);
   }
+  for (const text of sharedTexts) known.delete(text);
   return (alert) => {
+    const noticeId = isPartId(alert.id) ? alert.id.slice(0, alert.id.lastIndexOf("#")) : alert.id;
     // Its text finds a notice whose repeated ID was replaced, and its ID one split by day.
-    const wording = [
-      textKey(alert.title, alert.description),
-      alert.id,
+    const key = [
+      noticeKey(noticeId, alert),
+      textKey(alert),
+      noticeId,
       ...(alert.copyIds ?? []),
-    ].flatMap((key) => wordings.get(key) ?? [])[0];
-    return wording
-      ? {
-          ...alert,
-          title: titleOf(wording),
-          description: wording.description ?? alert.description,
-        }
-      : alert;
+    ].find((key) => known.has(key));
+    const wording = key === undefined ? undefined : known.get(key);
+    if (!wording) return alert;
+    const { shown, isRestated, hasSpanish } = wording;
+    const own = shown && {
+      title: titleOf(shown),
+      description: shown.description ?? (isRestated ? undefined : alert.description),
+    };
+    const { title, description } = isRestated ? own! : alert;
+    return {
+      ...alert,
+      ...own,
+      ...(hasSpanish && { sharedText: { title, ...(description ? { description } : {}) } }),
+    };
   };
 }
