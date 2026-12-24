@@ -1,0 +1,1252 @@
+{
+  "viewBoxWidth": 1300,
+  "viewBoxHeight": 1240,
+  "lines": [
+    {
+      "id": "1356",
+      "name": "Fair Haven",
+      "color": "#1067A9",
+      "points": [
+        {
+          "x": 600,
+          "y": 720
+        },
+        {
+          "x": 440,
+          "y": 720
+        },
+        {
+          "x": 320,
+          "y": 720
+        },
+        {
+          "x": 200,
+          "y": 720
+        },
+        {
+          "x": 200,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "1357",
+      "name": "Hospital",
+      "color": "#006337",
+      "points": [
+        {
+          "x": 600,
+          "y": 720
+        },
+        {
+          "x": 720,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "1358",
+      "name": "Ludlow",
+      "color": "#00A0B0",
+      "points": [
+        {
+          "x": 600,
+          "y": 720
+        },
+        {
+          "x": 600,
+          "y": 840
+        },
+        {
+          "x": 600,
+          "y": 960
+        },
+        {
+          "x": 720,
+          "y": 1080
+        },
+        {
+          "x": 800,
+          "y": 1080
+        },
+        {
+          "x": 920,
+          "y": 1080
+        }
+      ]
+    },
+    {
+      "id": "1359",
+      "name": "Manchester",
+      "color": "#BC1B8D",
+      "points": [
+        {
+          "x": 600,
+          "y": 720
+        },
+        {
+          "x": 600,
+          "y": 840
+        },
+        {
+          "x": 600,
+          "y": 960
+        },
+        {
+          "x": 600,
+          "y": 1040
+        },
+        {
+          "x": 600,
+          "y": 1160
+        }
+      ]
+    },
+    {
+      "id": "1360",
+      "name": "Middlebury Connector",
+      "color": "#B30437",
+      "points": [
+        {
+          "x": 600,
+          "y": 720
+        },
+        {
+          "x": 600,
+          "y": 480
+        },
+        {
+          "x": 600,
+          "y": 360
+        },
+        {
+          "x": 600,
+          "y": 240
+        },
+        {
+          "x": 600,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "1361",
+      "name": "North",
+      "color": "#EA0000",
+      "points": [
+        {
+          "x": 600,
+          "y": 720
+        },
+        {
+          "x": 720,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "1362",
+      "name": "Proctor",
+      "color": "#00A54F",
+      "points": [
+        {
+          "x": 600,
+          "y": 720
+        },
+        {
+          "x": 520,
+          "y": 640
+        },
+        {
+          "x": 400,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "1363",
+      "name": "South",
+      "color": "#24184C",
+      "points": [
+        {
+          "x": 600,
+          "y": 720
+        },
+        {
+          "x": 600,
+          "y": 840
+        }
+      ]
+    },
+    {
+      "id": "1416",
+      "name": "West",
+      "color": "#00A6DE",
+      "points": [
+        {
+          "x": 600,
+          "y": 720
+        },
+        {
+          "x": 520,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "1355",
+      "name": "Rutland-Killington Commuter",
+      "color": "#D1062E",
+      "points": [
+        {
+          "x": 600,
+          "y": 720
+        },
+        {
+          "x": 800,
+          "y": 720
+        },
+        {
+          "x": 920,
+          "y": 720
+        },
+        {
+          "x": 1000,
+          "y": 640
+        },
+        {
+          "x": 1080,
+          "y": 560
+        },
+        {
+          "x": 1000,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "77298",
+      "name": "K1 - SnowShed",
+      "color": "#FC5656",
+      "points": [
+        {
+          "x": 1000,
+          "y": 480
+        },
+        {
+          "x": 1080,
+          "y": 480
+        },
+        {
+          "x": 1080,
+          "y": 560
+        }
+      ]
+    },
+    {
+      "id": "77299",
+      "name": "Vale",
+      "color": "#5871D9",
+      "points": [
+        {
+          "x": 1080,
+          "y": 560
+        },
+        {
+          "x": 1160,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "77300",
+      "name": "High Ridge",
+      "color": "#00BEFD",
+      "points": [
+        {
+          "x": 1000,
+          "y": 480
+        },
+        {
+          "x": 900,
+          "y": 380
+        }
+      ]
+    },
+    {
+      "id": "77321",
+      "name": "Bear",
+      "color": "#7C3B3C",
+      "points": [
+        {
+          "x": 1000,
+          "y": 480
+        },
+        {
+          "x": 1120,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "77322",
+      "name": "Skyship",
+      "color": "#C2FFF4",
+      "points": [
+        {
+          "x": 1000,
+          "y": 480
+        },
+        {
+          "x": 1000,
+          "y": 400
+        },
+        {
+          "x": 1000,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "77649",
+      "name": "Mountain Green",
+      "color": "#E26A59",
+      "points": [
+        {
+          "x": 1000,
+          "y": 480
+        },
+        {
+          "x": 880,
+          "y": 480
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Rutland Transit Center",
+      "x": 600,
+      "y": 720,
+      "lines": ["1356", "1357", "1358", "1359", "1360", "1361", "1362", "1363", "1416", "1355"],
+      "label": {
+        "x": 618,
+        "y": 760,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "middlebury",
+      "name": "Middlebury",
+      "x": 600,
+      "y": 120,
+      "lines": ["1360"],
+      "label": {
+        "x": 628,
+        "y": 125,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "salisbury",
+      "name": "Salisbury Park & Ride",
+      "x": 600,
+      "y": 240,
+      "lines": ["1360"],
+      "label": {
+        "x": 628,
+        "y": 245,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "brandon",
+      "name": "Brandon",
+      "x": 600,
+      "y": 360,
+      "lines": ["1360"],
+      "label": {
+        "x": 628,
+        "y": 365,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pittsford",
+      "name": "Pittsford",
+      "x": 600,
+      "y": 480,
+      "lines": ["1360"],
+      "label": {
+        "x": 628,
+        "y": 485,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sewards",
+      "name": "Seward's Dairy",
+      "x": 720,
+      "y": 600,
+      "lines": ["1361"],
+      "label": {
+        "x": 748,
+        "y": 605,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "proctor",
+      "name": "Proctor",
+      "x": 400,
+      "y": 520,
+      "lines": ["1362"],
+      "label": {
+        "x": 400,
+        "y": 488,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "college",
+      "name": "College of St. Joseph",
+      "x": 520,
+      "y": 640,
+      "lines": ["1362"],
+      "label": {
+        "x": 492,
+        "y": 645,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "west-st",
+      "name": "West St & Cramton Ave",
+      "x": 520,
+      "y": 800,
+      "lines": ["1416"],
+      "label": {
+        "x": 492,
+        "y": 805,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "west-rutland",
+      "name": "West Rutland",
+      "x": 440,
+      "y": 720,
+      "lines": ["1356"],
+      "label": {
+        "x": 440,
+        "y": 762,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "castleton",
+      "name": "Castleton University",
+      "x": 320,
+      "y": 720,
+      "lines": ["1356"],
+      "label": {
+        "x": 320,
+        "y": 688,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fair-haven",
+      "name": "Fair Haven",
+      "x": 200,
+      "y": 720,
+      "lines": ["1356"],
+      "label": {
+        "x": 172,
+        "y": 725,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "poultney",
+      "name": "Poultney",
+      "x": 200,
+      "y": 840,
+      "lines": ["1356"],
+      "label": {
+        "x": 200,
+        "y": 882,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hospital",
+      "name": "Regional Medical Center",
+      "x": 720,
+      "y": 840,
+      "lines": ["1357"],
+      "label": {
+        "x": 748,
+        "y": 845,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "gmp",
+      "name": "Green Mountain Plaza",
+      "x": 600,
+      "y": 840,
+      "lines": ["1358", "1359", "1363"],
+      "label": {
+        "x": 572,
+        "y": 845,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "airport",
+      "name": "Rutland Airport",
+      "x": 600,
+      "y": 960,
+      "lines": ["1358", "1359"],
+      "label": {
+        "x": 572,
+        "y": 965,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "wallingford",
+      "name": "Wallingford",
+      "x": 600,
+      "y": 1040,
+      "lines": ["1359"],
+      "label": {
+        "x": 572,
+        "y": 1045,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "manchester",
+      "name": "Manchester",
+      "x": 600,
+      "y": 1160,
+      "lines": ["1359"],
+      "label": {
+        "x": 628,
+        "y": 1165,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "jackson",
+      "name": "Jackson Gore",
+      "x": 800,
+      "y": 1080,
+      "lines": ["1358"],
+      "label": {
+        "x": 800,
+        "y": 1048,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "okemo",
+      "name": "Okemo",
+      "x": 920,
+      "y": 1080,
+      "lines": ["1358"],
+      "label": {
+        "x": 920,
+        "y": 1122,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mendon",
+      "name": "Mendon",
+      "x": 800,
+      "y": 720,
+      "lines": ["1355"],
+      "label": {
+        "x": 800,
+        "y": 762,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pico",
+      "name": "Pico",
+      "x": 920,
+      "y": 720,
+      "lines": ["1355"],
+      "label": {
+        "x": 920,
+        "y": 762,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "killington-center",
+      "name": "Killington Center",
+      "x": 1000,
+      "y": 640,
+      "lines": ["1355"],
+      "label": {
+        "x": 972,
+        "y": 645,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "k1",
+      "name": "K1 Base Lodge",
+      "x": 1080,
+      "y": 560,
+      "lines": ["1355", "77298", "77299"],
+      "label": {
+        "x": 1108,
+        "y": 565,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "snowshed",
+      "name": "Snowshed Base Lodge",
+      "x": 1000,
+      "y": 480,
+      "lines": ["1355", "77298", "77300", "77321", "77322", "77649"],
+      "label": {
+        "x": 986,
+        "y": 516,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "ramshead",
+      "name": "Ramshead Lodge",
+      "x": 1080,
+      "y": 480,
+      "lines": ["77298"],
+      "label": {
+        "x": 1108,
+        "y": 485,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vale",
+      "name": "Vale Rd",
+      "x": 1160,
+      "y": 640,
+      "lines": ["77299"],
+      "label": {
+        "x": 1160,
+        "y": 682,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mountain-green",
+      "name": "Mountain Green Resort",
+      "x": 880,
+      "y": 480,
+      "lines": ["77649"],
+      "label": {
+        "x": 852,
+        "y": 485,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "high-ridge",
+      "name": "High Ridge",
+      "x": 900,
+      "y": 380,
+      "lines": ["77300"],
+      "label": {
+        "x": 872,
+        "y": 385,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "skyeship",
+      "name": "Skyeship Base",
+      "x": 1000,
+      "y": 320,
+      "lines": ["77322"],
+      "label": {
+        "x": 1000,
+        "y": 288,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bear",
+      "name": "Bear Mountain Lodge",
+      "x": 1120,
+      "y": 360,
+      "lines": ["77321"],
+      "label": {
+        "x": 1148,
+        "y": 365,
+        "anchor": "start"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1356": ["transit-center", "west-rutland", "castleton", "fair-haven", "poultney"],
+    "1357": ["transit-center", "hospital"],
+    "1358": ["transit-center", "gmp", "airport", "jackson", "okemo"],
+    "1359": ["transit-center", "gmp", "airport", "wallingford", "manchester"],
+    "1360": ["transit-center", "pittsford", "brandon", "salisbury", "middlebury"],
+    "1361": ["transit-center", "sewards"],
+    "1362": ["transit-center", "college", "proctor"],
+    "1363": ["transit-center", "gmp"],
+    "1416": ["transit-center", "west-st"],
+    "1355": ["transit-center", "mendon", "pico", "killington-center", "k1", "snowshed"],
+    "77298": ["snowshed", "ramshead", "k1"],
+    "77299": ["k1", "vale"],
+    "77300": ["snowshed", "high-ridge"],
+    "77321": ["snowshed", "bear"],
+    "77322": ["snowshed", "skyeship"],
+    "77649": ["snowshed", "mountain-green"]
+  },
+  "stationAliases": {
+    "id:769893": "transit-center",
+    "id:2526376": "middlebury",
+    "id:769891": "salisbury",
+    "id:819775": "brandon",
+    "id:769840": "brandon",
+    "id:840293": "brandon",
+    "id:769935": "pittsford",
+    "id:769879": "pittsford",
+    "id:769929": "sewards",
+    "id:769952": "proctor",
+    "id:769919": "proctor",
+    "id:769848": "college",
+    "id:769948": "west-st",
+    "id:769950": "west-rutland",
+    "id:769845": "castleton",
+    "id:769930": "fair-haven",
+    "id:769865": "fair-haven",
+    "id:771161": "poultney",
+    "id:769888": "poultney",
+    "id:770901": "hospital",
+    "id:769870": "gmp",
+    "id:769924": "airport",
+    "id:769925": "airport",
+    "id:769944": "wallingford",
+    "id:769889": "manchester",
+    "id:769876": "jackson",
+    "id:769909": "okemo",
+    "id:769896": "mendon",
+    "id:769897": "mendon",
+    "id:769915": "pico",
+    "id:769881": "killington-center",
+    "id:807879": "killington-center",
+    "id:769878": "k1",
+    "id:4250857": "k1",
+    "id:2555695": "k1",
+    "id:769934": "snowshed",
+    "id:4250855": "ramshead",
+    "id:4250856": "vale",
+    "id:769903": "mountain-green",
+    "id:4250865": "high-ridge",
+    "id:4250868": "skyeship",
+    "id:4250867": "bear"
+  },
+  "badges": [
+    {
+      "line": "1356",
+      "num": "FH",
+      "x": 150,
+      "y": 780,
+      "color": "#1067A9",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1357",
+      "num": "HOS",
+      "x": 770,
+      "y": 890,
+      "color": "#006337",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1358",
+      "num": "LUD",
+      "x": 980,
+      "y": 1080,
+      "color": "#00A0B0",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1359",
+      "num": "MAN",
+      "x": 540,
+      "y": 1100,
+      "color": "#BC1B8D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1360",
+      "num": "MID",
+      "x": 540,
+      "y": 120,
+      "color": "#B30437",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1361",
+      "num": "N",
+      "x": 770,
+      "y": 560,
+      "color": "#EA0000",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1362",
+      "num": "PRO",
+      "x": 340,
+      "y": 520,
+      "color": "#00A54F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1363",
+      "num": "S",
+      "x": 660,
+      "y": 900,
+      "color": "#24184C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "1416",
+      "num": "W",
+      "x": 505,
+      "y": 762,
+      "color": "#00A6DE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "1355",
+      "num": "RKC",
+      "x": 860,
+      "y": 680,
+      "color": "#D1062E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "77298",
+      "num": "K1",
+      "x": 1130,
+      "y": 520,
+      "color": "#FC5656",
+      "textColor": "#000000"
+    },
+    {
+      "line": "77299",
+      "num": "VAL",
+      "x": 1200,
+      "y": 680,
+      "color": "#5871D9",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "77300",
+      "num": "HR",
+      "x": 860,
+      "y": 340,
+      "color": "#00BEFD",
+      "textColor": "#000000"
+    },
+    {
+      "line": "77321",
+      "num": "BR",
+      "x": 1180,
+      "y": 320,
+      "color": "#7C3B3C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "77322",
+      "num": "SKY",
+      "x": 1050,
+      "y": 330,
+      "color": "#C2FFF4",
+      "textColor": "#000000"
+    },
+    {
+      "line": "77649",
+      "num": "MG",
+      "x": 840,
+      "y": 440,
+      "color": "#E26A59",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1300,
+      "minY": 0,
+      "maxY": 1240
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -73.276,
+    "refLonEast": -72.7163,
+    "refXWest": 200,
+    "refXEast": 800,
+    "refLatNorth": 44.0108,
+    "refLatSouth": 43.1889,
+    "refYNorth": 120,
+    "refYSouth": 1160
+  },
+  "stationIndex": [
+    {
+      "id": "4250867",
+      "schematicId": "bear",
+      "name": "Bear Mountain Lodge",
+      "lat": 43.602272,
+      "lon": -72.783215,
+      "lines": ["77321"],
+      "platformIds": ["4250867"],
+      "departureRouteIds": ["77321"]
+    },
+    {
+      "id": "brandon",
+      "schematicId": "brandon",
+      "name": "Brandon",
+      "lat": 43.7983290695626,
+      "lon": -73.0875033816147,
+      "lines": ["1360"],
+      "platformIds": ["769840", "819775", "840293"],
+      "departureRouteIds": ["1360"]
+    },
+    {
+      "id": "769845",
+      "schematicId": "castleton",
+      "name": "Castleton University",
+      "lat": 43.60846,
+      "lon": -73.18138,
+      "lines": ["1356"],
+      "platformIds": ["769845"],
+      "departureRouteIds": ["1356"]
+    },
+    {
+      "id": "769848",
+      "schematicId": "college",
+      "name": "College of St. Joseph",
+      "lat": 43.60116,
+      "lon": -73.00084,
+      "lines": ["1362"],
+      "platformIds": ["769848"],
+      "departureRouteIds": ["1362"]
+    },
+    {
+      "id": "fair-haven",
+      "schematicId": "fair-haven",
+      "name": "Fair Haven",
+      "lat": 43.59321,
+      "lon": -73.26573,
+      "lines": ["1356"],
+      "platformIds": ["769865", "769930"],
+      "departureRouteIds": ["1356"]
+    },
+    {
+      "id": "769870",
+      "schematicId": "gmp",
+      "name": "Green Mountain Plaza",
+      "lat": 43.58541282,
+      "lon": -72.97038481,
+      "lines": ["1358", "1359", "1363"],
+      "platformIds": ["769870"],
+      "departureRouteIds": ["1355", "1358", "1359", "1363"]
+    },
+    {
+      "id": "4250865",
+      "schematicId": "high-ridge",
+      "name": "High Ridge",
+      "lat": 43.63285,
+      "lon": -72.777248,
+      "lines": ["77300"],
+      "platformIds": ["4250865"],
+      "departureRouteIds": ["77300"]
+    },
+    {
+      "id": "769876",
+      "schematicId": "jackson",
+      "name": "Jackson Gore",
+      "lat": 43.42290333472087,
+      "lon": -72.71634476119057,
+      "lines": ["1358"],
+      "platformIds": ["769876"],
+      "departureRouteIds": ["1358"]
+    },
+    {
+      "id": "k1",
+      "schematicId": "k1",
+      "name": "K1 Base Lodge",
+      "lat": 43.619894173784054,
+      "lon": -72.80262468473349,
+      "lines": ["1355", "77298", "77299"],
+      "platformIds": ["2555695", "4250857", "769878"],
+      "departureRouteIds": ["1355", "77298", "77299", "77322"]
+    },
+    {
+      "id": "killington-center",
+      "schematicId": "killington-center",
+      "name": "Killington Center",
+      "lat": 43.65874457953953,
+      "lon": -72.79193116268756,
+      "lines": ["1355"],
+      "platformIds": ["769881", "807879"],
+      "departureRouteIds": ["1355"]
+    },
+    {
+      "id": "769889",
+      "schematicId": "manchester",
+      "name": "Manchester",
+      "lat": 43.1889,
+      "lon": -73.04413,
+      "lines": ["1359"],
+      "platformIds": ["769889"],
+      "departureRouteIds": ["1359"]
+    },
+    {
+      "id": "mendon",
+      "schematicId": "mendon",
+      "name": "Mendon",
+      "lat": 43.64145,
+      "lon": -72.9317,
+      "lines": ["1355"],
+      "platformIds": ["769896", "769897"],
+      "departureRouteIds": ["1355"]
+    },
+    {
+      "id": "2526376",
+      "schematicId": "middlebury",
+      "name": "Middlebury",
+      "lat": 44.01075486494261,
+      "lon": -73.17155615770685,
+      "lines": ["1360"],
+      "platformIds": ["2526376"],
+      "departureRouteIds": ["1360"]
+    },
+    {
+      "id": "769903",
+      "schematicId": "mountain-green",
+      "name": "Mountain Green Resort",
+      "lat": 43.62932775842865,
+      "lon": -72.79621106408615,
+      "lines": ["77649"],
+      "platformIds": ["769903"],
+      "departureRouteIds": ["1355", "77300", "77649"]
+    },
+    {
+      "id": "769909",
+      "schematicId": "okemo",
+      "name": "Okemo",
+      "lat": 43.40136916030653,
+      "lon": -72.71746476619825,
+      "lines": ["1358"],
+      "platformIds": ["769909"],
+      "departureRouteIds": ["1358"]
+    },
+    {
+      "id": "769915",
+      "schematicId": "pico",
+      "name": "Pico",
+      "lat": 43.66212969612317,
+      "lon": -72.84331398050219,
+      "lines": ["1355"],
+      "platformIds": ["769915"],
+      "departureRouteIds": ["1355"]
+    },
+    {
+      "id": "pittsford",
+      "schematicId": "pittsford",
+      "name": "Pittsford",
+      "lat": 43.70634053061451,
+      "lon": -73.0276171591227,
+      "lines": ["1360"],
+      "platformIds": ["769879", "769935"],
+      "departureRouteIds": ["1360"]
+    },
+    {
+      "id": "poultney",
+      "schematicId": "poultney",
+      "name": "Poultney",
+      "lat": 43.51698205,
+      "lon": -73.23952608,
+      "lines": ["1356"],
+      "platformIds": ["769888", "771161"],
+      "departureRouteIds": ["1356"]
+    },
+    {
+      "id": "proctor",
+      "schematicId": "proctor",
+      "name": "Proctor",
+      "lat": 43.65485,
+      "lon": -73.0298,
+      "lines": ["1362"],
+      "platformIds": ["769919", "769952"],
+      "departureRouteIds": ["1362"]
+    },
+    {
+      "id": "4250855",
+      "schematicId": "ramshead",
+      "name": "Ramshead Lodge",
+      "lat": 43.625892,
+      "lon": -72.798324,
+      "lines": ["77298"],
+      "platformIds": ["4250855"],
+      "departureRouteIds": ["77298", "77322"]
+    },
+    {
+      "id": "770901",
+      "schematicId": "hospital",
+      "name": "Regional Medical Center",
+      "lat": 43.5984,
+      "lon": -72.95449,
+      "lines": ["1357"],
+      "platformIds": ["770901"],
+      "departureRouteIds": ["1357"]
+    },
+    {
+      "id": "airport",
+      "schematicId": "airport",
+      "name": "Rutland Airport",
+      "lat": 43.52780283,
+      "lon": -72.94523615,
+      "lines": ["1358", "1359"],
+      "platformIds": ["769924", "769925"],
+      "departureRouteIds": ["1358", "1359"]
+    },
+    {
+      "id": "769893",
+      "schematicId": "transit-center",
+      "name": "Rutland Transit Center",
+      "lat": 43.60786809,
+      "lon": -72.97956936,
+      "lines": ["1355", "1356", "1357", "1358", "1359", "1360", "1361", "1362", "1363", "1416"],
+      "platformIds": ["769893"],
+      "departureRouteIds": [
+        "1355",
+        "1356",
+        "1357",
+        "1358",
+        "1359",
+        "1360",
+        "1361",
+        "1362",
+        "1363",
+        "1416"
+      ]
+    },
+    {
+      "id": "769891",
+      "schematicId": "salisbury",
+      "name": "Salisbury Park & Ride",
+      "lat": 43.90079296632149,
+      "lon": -73.1074821079693,
+      "lines": ["1360"],
+      "platformIds": ["769891"],
+      "departureRouteIds": ["1360"]
+    },
+    {
+      "id": "769929",
+      "schematicId": "sewards",
+      "name": "Seward's Dairy",
+      "lat": 43.623760051153646,
+      "lon": -72.97494782213244,
+      "lines": ["1361"],
+      "platformIds": ["769929"],
+      "departureRouteIds": ["1361"]
+    },
+    {
+      "id": "4250868",
+      "schematicId": "skyeship",
+      "name": "Skyeship Base",
+      "lat": 43.614352,
+      "lon": -72.756379,
+      "lines": ["77322"],
+      "platformIds": ["4250868"],
+      "departureRouteIds": ["77322"]
+    },
+    {
+      "id": "769934",
+      "schematicId": "snowshed",
+      "name": "Snowshed Base Lodge",
+      "lat": 43.62619827174103,
+      "lon": -72.79727278662705,
+      "lines": ["1355", "77298", "77300", "77321", "77322", "77649"],
+      "platformIds": ["769934"],
+      "departureRouteIds": ["1355", "77298", "77300", "77321", "77322", "77649"]
+    },
+    {
+      "id": "4250856",
+      "schematicId": "vale",
+      "name": "Vale Rd",
+      "lat": 43.623623,
+      "lon": -72.802063,
+      "lines": ["77299"],
+      "platformIds": ["4250856"],
+      "departureRouteIds": ["77299"]
+    },
+    {
+      "id": "769944",
+      "schematicId": "wallingford",
+      "name": "Wallingford",
+      "lat": 43.4718724,
+      "lon": -72.97714099,
+      "lines": ["1359"],
+      "platformIds": ["769944"],
+      "departureRouteIds": ["1359"]
+    },
+    {
+      "id": "769950",
+      "schematicId": "west-rutland",
+      "name": "West Rutland",
+      "lat": 43.59235,
+      "lon": -73.0431,
+      "lines": ["1356"],
+      "platformIds": ["769950"],
+      "departureRouteIds": ["1356"]
+    },
+    {
+      "id": "769948",
+      "schematicId": "west-st",
+      "name": "West St & Cramton Ave",
+      "lat": 43.60564,
+      "lon": -72.99659,
+      "lines": ["1416"],
+      "platformIds": ["769948"],
+      "departureRouteIds": ["1416"]
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "id": "marble-valley-regional-transit",
+  "name": "The Bus",
+  "shortName": "The Bus",
+  "serviceArea": "Rutland County, Vermont, with service to Middlebury, Manchester, Ludlow and Killington",
+  "brandColor": "#1F4E9B",
+  "jurisdiction": {
+    "country": "us",
+    "region": "vt"
+  },
+  "bounds": [
+    {
+      "minLat": 43.55,
+      "maxLat": 43.7,
+      "minLon": -73.29,
+      "maxLon": -72.74
+    },
+    {
+      "minLat": 43.7,
+      "maxLat": 44.02,
+      "minLon": -73.19,
+      "maxLon": -73.0
+    },
+    {
+      "minLat": 43.33,
+      "maxLat": 43.55,
+      "minLon": -73.26,
+      "maxLon": -72.69
+    },
+    {
+      "minLat": 43.15,
+      "maxLat": 43.33,
+      "minLon": -73.09,
+      "maxLon": -72.99
+    }
+  ],
+  "focus": {
+    "lat": 43.6079,
+    "lon": -72.9796
+  },
+  "cityPresets": [
+    {
+      "name": "Rutland Transit Center",
+      "lat": 43.6079,
+      "lon": -72.9796
+    },
+    {
+      "name": "Snowshed Base Lodge",
+      "lat": 43.6262,
+      "lon": -72.7973
+    }
+  ],
+  "popularSurfaceRoutes": ["1357", "1361", "1363", "1416", "1355", "1356"],
+  "attribution": {
+    "name": "Marble Valley Regional Transit District; Trillium Solutions, Inc.; Swiftly",
+    "url": "https://thebus.com/",
+    "license": "No licence was found for The Bus GTFS feed, published by Trillium Solutions. Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://thebus.com/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".alert-text > p",
+        "wholePage": true
+      },
+      "pollIntervalSeconds": 600
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "12/25: We are running a Sunday Schedule\u2013 only RKC, Ludlow & Fair Haven routes running.",
+        "url": "https://thebus.com/",
+        "routeIds": ["1357", "1359", "1360", "1361", "1362", "1363", "1416"]
+      },
+      {
+        "date": "2027-01-01",
+        "text": "On the following holidays, The Bus will run all routes on a Sunday schedule: New Year\u2019s Day Memorial Day Independence Day Thanksgiving Day Christmas Day",
+        "url": "https://thebus.com/faq/",
+        "routeIds": ["1357", "1359", "1360", "1361", "1362", "1363", "1416"]
+      }
+    ],
+    "rules": [
+      {
+        "priority": 300,
+        "match": {
+          "textPatterns": [
+            "\\btransit center will be closed\\b",
+            "\\bsunday schedule\\b",
+            "\\bmonthly passes\\b"
+          ]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 200,
+        "match": {
+          "textPatterns": [
+            "\\b(detour\\w*|delay\\w*|cancell?ed|suspend\\w*|reduced|closed|closure|skip|no service|no buses|will not (run|operate)|snow|weather)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "textPatterns": ["\\S"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  },
+  "status": "experimental",
+  "scope": "regional",
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "The Bus GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/thebus-vt-us/thebus-vt-us.zip",
+        "cacheFileName": "marble-valley-regional-transit.zip"
+      }
+    ],
+    "defaultColor": "#1F4E9B",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/marble-valley",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  }
+}
