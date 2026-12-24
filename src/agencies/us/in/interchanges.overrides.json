@@ -1,0 +1,20 @@
+{
+  "hubs": [
+    {
+      "id": "citilink-fort-wayne-flixbus-us-central",
+      "endpoints": [
+        {
+          "agencyId": "citilink-fort-wayne",
+          "stationId": "central-station",
+          "stationName": "Central Station (Bays A–H)"
+        },
+        {
+          "agencyId": "flixbus-us",
+          "stationName": "Ft Wayne Citilink Central Station",
+          "feedStopIds": ["ca5e3190-025b-4ff2-8ec0-2d02fb19c665"]
+        }
+      ]
+    }
+  ],
+  "exclusions": []
+}
