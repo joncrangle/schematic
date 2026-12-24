@@ -894,6 +894,7 @@ const jsonAdapter = (
             source.parser,
             source.stopNames,
             source.equipmentList,
+            source.routeIdPattern,
           ),
         catch: (cause) =>
           alertError(
