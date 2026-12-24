@@ -903,5 +903,70 @@
         "stationId": "walmart"
       }
     ]
+  },
+  {
+    "id": "southeast-area-transit-windham-region-transit-foxwoodsgreatcedar",
+    "endpoints": [
+      {
+        "agencyId": "southeast-area-transit",
+        "stationName": "Foxwoods Great Cedar",
+        "stationId": "foxwoods",
+        "feedStopIds": [
+          "2508451",
+          "2735377"
+        ]
+      },
+      {
+        "agencyId": "windham-region-transit",
+        "stationName": "Foxwoods Great Cedar",
+        "stationId": "foxwoods"
+      }
+    ],
+    "badgeOffsets": {
+      "windham-region-transit": {
+        "dx": 53.5,
+        "dy": 0
+      },
+      "southeast-area-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "southeast-area-transit-windham-region-transit-norwichtransportationcenter",
+    "endpoints": [
+      {
+        "agencyId": "southeast-area-transit",
+        "stationName": "Norwich Transportation Center",
+        "stationId": "norwich",
+        "feedStopIds": [
+          "2508253",
+          "2508336",
+          "2508339",
+          "2508884",
+          "2745484"
+        ]
+      },
+      {
+        "agencyId": "windham-region-transit",
+        "stationName": "Norwich Transportation Center",
+        "stationId": "norwich",
+        "feedStopIds": [
+          "208546",
+          "84939"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "southeast-area-transit": {
+        "dx": -59.5,
+        "dy": -28
+      },
+      "windham-region-transit": {
+        "dx": 53.5,
+        "dy": -28
+      }
+    }
   }
 ]

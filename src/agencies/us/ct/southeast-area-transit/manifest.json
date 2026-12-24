@@ -1,0 +1,146 @@
+{
+  "id": "southeast-area-transit",
+  "name": "Southeast Area Transit District",
+  "shortName": "SEAT",
+  "serviceArea": "New London and Norwich, Connecticut",
+  "brandColor": "#1D4E89",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ct"
+  },
+  "bounds": [
+    {
+      "minLat": 41.3,
+      "maxLat": 41.4,
+      "minLon": -72.215,
+      "maxLon": -71.95
+    },
+    {
+      "minLat": 41.4,
+      "maxLat": 41.5,
+      "minLon": -72.13,
+      "maxLon": -72.05
+    },
+    {
+      "minLat": 41.5,
+      "maxLat": 41.62,
+      "minLon": -72.13,
+      "maxLon": -71.95
+    },
+    {
+      "minLat": 41.33,
+      "maxLat": 41.5,
+      "minLon": -72.02,
+      "maxLon": -71.85
+    }
+  ],
+  "focus": {
+    "lat": 41.3554,
+    "lon": -72.0932
+  },
+  "cityPresets": [
+    {
+      "name": "New London Union Station",
+      "lat": 41.3554257,
+      "lon": -72.0932107
+    },
+    {
+      "name": "Norwich Transportation Center",
+      "lat": 41.5244,
+      "lon": -72.0821
+    }
+  ],
+  "popularSurfaceRoutes": ["12447-3", "12448-3", "12449-3", "12458-3", "12459-3", "12462-3"],
+  "attribution": {
+    "name": "Southeast Area Transit District (SEAT); Swiftly",
+    "url": "https://www.southeastareatransitdistrict.com/",
+    "license": "No licence was found for the SEAT GTFS feed. Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "alerts": [
+    {
+      "type": "rss",
+      "url": "https://bsky.app/profile/did:plc:snagbhnt5ewn57cixvbtzqf6/rss",
+      "maxAgeMinutes": 5760,
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en",
+      "pollIntervalSeconds": 300,
+      "titleFromDescription": true
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/New_York",
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "SEAT does not operate on any of the following holidays: New Year’s Day Memorial Day Independence Day Labor Day Thanksgiving Day Christmas Day",
+        "url": "https://www.southeastareatransitdistrict.com/holiday-weather-schedules/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "SEAT does not operate on any of the following holidays: New Year’s Day Memorial Day Independence Day Labor Day Thanksgiving Day Christmas Day",
+        "url": "https://www.southeastareatransitdistrict.com/holiday-weather-schedules/"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 200,
+        "match": {
+          "textPatterns": [
+            "\\b(detour\\w*|delay\\w*|cancell?ed|suspend\\w*|reduced|closed|closure|off schedule|behind schedule|running late|will not (run|operate)|snow|weather)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "textPatterns": ["\\S"]
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  },
+  "status": "experimental",
+  "scope": "regional",
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Southeast Area Transit District GTFS",
+        "url": "https://gtfs.remix.com/seat_preston_ct_us.zip",
+        "cacheFileName": "southeast-area-transit.zip"
+      }
+    ],
+    "defaultColor": "#1D4E89",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/southeast-area-transit",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  }
+}

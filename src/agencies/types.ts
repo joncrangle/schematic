@@ -815,6 +815,8 @@ export const AlertSourceSchema = Schema.Union([
     ),
     /** Read the full body from `content:encoded` where `description` is a cut excerpt. */
     descriptionField: Schema.optional(Schema.Literal("content:encoded")),
+    /** Titles a title-less item from its description, as social account feeds need. */
+    titleFromDescription: Schema.optional(Schema.Boolean),
     routeCategoryPrefix: Schema.optional(NonBlankStringSchema),
     routeIdsFromTitle: Schema.optional(Schema.Boolean),
     /** One capture group extracts a locale-neutral identity from an RSS GUID or link. */
