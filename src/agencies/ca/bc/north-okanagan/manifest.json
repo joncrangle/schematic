@@ -258,6 +258,19 @@
   ],
   "alertInterpretation": {
     "lineIds": ["1-VER", "3-VER", "6-VER", "9-VER", "90-VER", "60-VER"],
+    "serviceAreas": {
+      "Shuswap Regional Transit": [
+        "21-VER",
+        "22-VER",
+        "23-VER",
+        "24-VER",
+        "25-VER",
+        "41-VER",
+        "42-VER",
+        "43-VER"
+      ]
+    },
+    "separateServices": ["handyDART"],
     "rules": [
       {
         "priority": 210,
