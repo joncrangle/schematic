@@ -32,6 +32,7 @@ import {
 } from "~/domain/alerts/manifestClosures";
 import { datedNotices, defaultDatedNotices } from "~/domain/alerts/statedClosures";
 import { noticeClosedDay } from "~/domain/alerts/noticeClosedDay";
+import { isListedOutage, listedOutageAlert } from "~/domain/alerts/listedOutages";
 import { statesWholeServiceStop } from "~/domain/alerts/wholeServiceStop";
 import { labelledStopClosure } from "~/domain/alerts/labelledStopClosure";
 import { besideLaterLosses } from "~/domain/alerts/laterLosses";
@@ -1972,10 +1973,15 @@ export function interpretSnapshot(
   options: InterpretSnapshotOptions,
 ): AgencySnapshot {
   const now = typeof options.now === "function" ? options.now() : (options.now ?? Date.now());
-  const stationCandidates =
-    feed.alerts.length === 0 ? [] : stationTextCandidates(options.schematic);
+  const outages = feed.alerts
+    .filter(isListedOutage)
+    .map((alert) => listedOutageAlert(alert, now, stationResolutionOptions(options)));
+  const notices = outages.length
+    ? feed.alerts.filter((alert) => !isListedOutage(alert))
+    : feed.alerts;
+  const stationCandidates = notices.length === 0 ? [] : stationTextCandidates(options.schematic);
   const config = interpretationConfig(options);
-  const datedAlerts = feed.alerts.flatMap((alert) =>
+  const datedAlerts = notices.flatMap((alert) =>
     config.datedSentencesTimezone
       ? datedNotices(alert, config.datedSentencesTimezone, options.manifest, now)
       : withClosedDays(alert, now, config, options, stationCandidates),
@@ -2039,9 +2045,12 @@ export function interpretSnapshot(
     sourceUpdatedAt: feed.header.timestamp,
     generatedAt: now,
     freshness: freshnessFromReceipt(feed.header.timestamp, options.feedIsStale),
-    alerts: interpretationConfig(options).reconcilePublishedRestorations
-      ? reconcilePublishedRestorations(interpretedAlerts, now, keptOpen)
-      : interpretedAlerts,
+    alerts: [
+      ...(interpretationConfig(options).reconcilePublishedRestorations
+        ? reconcilePublishedRestorations(interpretedAlerts, now, keptOpen)
+        : interpretedAlerts),
+      ...outages,
+    ],
   };
 }
 

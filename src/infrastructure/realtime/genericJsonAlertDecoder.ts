@@ -24,6 +24,7 @@ const RawAlertSchema = Schema.Struct({
   stopScoped: Schema.optional(Schema.Boolean),
   agencyWide: Schema.optional(Schema.Boolean),
   incidentIdentity: GenericAlertSchema.fields.incidentIdentity,
+  equipmentOutages: GenericAlertSchema.fields.equipmentOutages,
   targets: Schema.optional(Schema.NullOr(Schema.Array(GenericAlertTargetSchema))),
   id: Schema.optional(Schema.NullOr(Schema.Union([Schema.String, Schema.Number]))),
   newsId: Schema.optional(Schema.NullOr(Schema.Union([Schema.String, Schema.Number]))),
@@ -157,6 +158,25 @@ function sameTimestampParts(actual: TimestampParts, expected: TimestampParts): b
   );
 }
 
+/** Kept because building one costs far more than using it, and a list holds dozens of times. */
+const wallClockFormatters = new Map<string, Intl.DateTimeFormat>();
+function wallClockFormatter(timeZone: string): Intl.DateTimeFormat {
+  const known = wallClockFormatters.get(timeZone);
+  if (known) return known;
+  const formatter = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
+  });
+  wallClockFormatters.set(timeZone, formatter);
+  return formatter;
+}
+
 /** Parses an operator's local wall-clock timestamp that is incorrectly suffixed with Z. */
 function parseAgencyLocalWallClockTimestamp(value: string, timeZone: string | undefined): number {
   if (!timeZone) return Date.parse(value);
@@ -182,16 +202,7 @@ function parseAgencyLocalWallClockTimestamp(value: string, timeZone: string | un
   );
 
   try {
-    const formatter = new Intl.DateTimeFormat("en-US", {
-      timeZone,
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hourCycle: "h23",
-    });
+    const formatter = wallClockFormatter(timeZone);
     let candidateSecond = wallClockSecond;
     for (let attempt = 0; attempt < 3; attempt += 1) {
       const observed = timestampParts(formatter, candidateSecond);
@@ -323,8 +334,8 @@ export function decodeGenericJsonAlertFeed(
         // already completed advisory cannot turn into an unbounded one.
         const startsAt = explicitStart ?? Math.min(inferredStart, explicitEnd ?? inferredStart);
         const endsAt = explicitEnd;
-        // Explicit feed-stated span only: line inference and equipment-outage
-        // mining are agency interpretation (interpretSnapshot).
+        // Explicit feed-stated span only: line inference and reading equipment
+        // outages from wording are agency interpretation (interpretSnapshot).
         const routeIds =
           isAccessibility || raw.affectsAllRoutes
             ? undefined
@@ -376,7 +387,7 @@ export function decodeGenericJsonAlertFeed(
                   .filter((stop) => String(stop.id).trim())
                   .map((stop) => ({ stopId: String(stop.id).trim() }))
               : undefined),
-          equipmentOutages: undefined,
+          equipmentOutages: raw.equipmentOutages,
           category,
           effect:
             typeof raw.effect === "number"

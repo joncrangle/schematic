@@ -211,6 +211,7 @@ export interface MapAlert {
   readonly affectedRouteIds?: readonly string[];
   readonly targets?: readonly AgencyAlertTarget[];
   readonly copyStationScopes?: AgencyAlert["copyStationScopes"];
+  readonly equipmentOutages?: AgencyAlert["equipmentOutages"];
   readonly wholeRouteIds?: AgencyAlert["wholeRouteIds"];
   readonly affectedStations?: readonly AgencyStationReference[];
   readonly fromStation?: AgencyStationReference;
@@ -1024,6 +1025,12 @@ export function deriveMapProjection(
   for (const alert of snapshot.alerts) {
     if (alert.lifecycle === "expired") continue;
     if (alert.kind === "accessibility") {
+      // The mark reads as an elevator out, so a broken escalator can't place it.
+      if (
+        alert.equipmentOutages?.length &&
+        alert.equipmentOutages.every(({ type }) => type === "escalator")
+      )
+        continue;
       for (const stationId of referencedStations(alert, topology).keys()) {
         stationAccessibilityOutages.add(stationId);
       }

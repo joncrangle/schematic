@@ -847,6 +847,17 @@ const jsonAdapter = (
     validateCached: isJsonAlertDocument,
     onResponse: applyJsonResponse,
     onNotModified: reuseJsonResponse,
+    ...(source.parser === "equipment-outages" && ctx.keepFailedPages
+      ? {
+          keepWhenUnreadable: true,
+          onReadFailure: (document: JsonAlertDocument) => {
+            logger.warn(`${ctx.agencyId} equipment list unreadable; showing its last good read`, {
+              agencyId: ctx.agencyId,
+            });
+            return { ...document, feed: { ...document.feed, stale: true, keptOnly: true } };
+          },
+        }
+      : {}),
     decode: (bytes) =>
       Effect.try({
         try: () =>
@@ -854,6 +865,7 @@ const jsonAdapter = (
             JSON.parse(decodeAlertText(bytes)),
             source.parser,
             source.stopNames,
+            source.equipmentList,
           ),
         catch: (cause) =>
           alertError(

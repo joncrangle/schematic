@@ -72,6 +72,8 @@ struct FeedFile {
     #[serde(default)]
     notice_list: PresentJsonValue,
     #[serde(default)]
+    equipment_list: PresentJsonValue,
+    #[serde(default)]
     time_zone: PresentJsonValue,
     #[serde(default = "enabled_by_default")]
     enabled: bool,
@@ -137,6 +139,7 @@ enum ParserKind {
     SimplifyTransitAlerts,
     GtfsAlertList,
     FlaggedServiceAlerts,
+    EquipmentOutages,
     MapstratBroadcast,
     RenderedAdvisoryBoard,
     AttributeAdvisories,
@@ -305,6 +308,7 @@ pub enum ConfiguredParser {
         project_tag: i64,
         route_ids: std::collections::BTreeSet<String>,
     },
+    EquipmentOutages(Box<crate::parsers::equipment_outages::EquipmentList>),
     VendorJson {
         parser: String,
         body: Option<serde_json::Value>,
@@ -414,6 +418,9 @@ pub fn parse_registry_config_with_secrets(
         }
         if feed.notice_list.0.is_some() != matches!(feed.parser, ParserKind::NoticeList) {
             return Err("noticeList is required by, and only for, notice-list".into());
+        }
+        if feed.equipment_list.0.is_some() != matches!(feed.parser, ParserKind::EquipmentOutages) {
+            return Err("equipmentList is required by, and only for, equipment-outages".into());
         }
         if feed.route_names.0.is_some()
             && !matches!(
@@ -582,6 +589,7 @@ pub fn parse_registry_config_with_secrets(
             | ParserKind::SimplifyTransitAlerts
             | ParserKind::GtfsAlertList
             | ParserKind::FlaggedServiceAlerts
+            | ParserKind::EquipmentOutages
             | ParserKind::TranslocMessages
             | ParserKind::TripshotRiderNotices
             | ParserKind::CmsCollapsibleNotices
@@ -1035,6 +1043,17 @@ pub fn parse_registry_config_with_secrets(
                             parser: "flagged-service-alerts".into(),
                             body: None,
                         },
+                        ParserKind::EquipmentOutages => {
+                            let list = decode_required_option::<
+                                crate::parsers::equipment_outages::EquipmentList,
+                            >(
+                                feed.equipment_list.0.as_ref(), "equipmentList", &feed.id
+                            )?;
+                            if !list.is_valid() {
+                                return Err("equipmentList holds an unsupported name".into());
+                            }
+                            ConfiguredParser::EquipmentOutages(Box::new(list))
+                        }
                         ParserKind::GtfsAlertList => ConfiguredParser::VendorJson {
                             parser: "gtfs-alert-list".into(),
                             body: None,
@@ -1586,6 +1605,31 @@ mod tests {
             (r#""data""#, r#""data[0]""#),
             (r#""id":"id""#, r#""id":"id","unknown":"x""#),
             ("notice-list", "elementor-accordion-notices"),
+        ] {
+            let invalid = valid.replace(from, to);
+            assert!(
+                parse_registry_config(&invalid, None, None).is_err(),
+                "{invalid}"
+            );
+        }
+    }
+
+    #[test]
+    fn equipment_outages_requires_its_fields() {
+        let valid = r#"{"feeds":[{"id":"sample","parser":"equipment-outages","upstreamUrl":"https://example.test/list","equipmentList":{"id":"unit","station":"code","stationName":"name","location":"where"}}]}"#;
+        let registry = parse_registry_config(valid, None, None).expect("declared list");
+        assert!(matches!(
+            &registry.feeds[0].parser,
+            ConfiguredParser::EquipmentOutages(list) if list.station == "code"
+        ));
+        for (from, to) in [
+            (r#""unit""#, r#""unit[0]""#),
+            (r#""id":"unit""#, r#""id":"unit","unknown":"x""#),
+            ("equipment-outages", "flagged-service-alerts"),
+            (
+                r#","equipmentList":{"id":"unit","station":"code","stationName":"name","location":"where"}"#,
+                "",
+            ),
         ] {
             let invalid = valid.replace(from, to);
             assert!(
