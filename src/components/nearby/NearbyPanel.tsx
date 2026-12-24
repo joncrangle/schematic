@@ -21,6 +21,7 @@ import type { NearbyRouteArrival, NearbyStationArrival } from "~/domain/surface/
 import { RouteArrivalCard } from "./RouteArrivalCard";
 import { StationArrivalCard } from "./StationArrivalCard";
 import { NearbyEmptyState } from "./NearbyEmptyState";
+import { NearbyFailureNotice } from "./NearbyFailureNotice";
 import { NearbyLocationGate } from "./NearbyLocationGate";
 import { NearbyLoadingSkeleton } from "./NearbyLoadingSkeleton";
 import { LiveDataCredit } from "~/components/legal/LiveDataCredit";
@@ -63,6 +64,10 @@ export interface NearbyPanelProps {
   onCaptureTargetedInvoker?: (element: HTMLElement) => void;
   onRegisterFirstActionable?: (routeId: string, element: HTMLElement) => void;
 }
+
+const hasDepartures = (card: NearbyRouteArrival | NearbyStationArrival): boolean =>
+  card.arrivals.length > 0 ||
+  ("directions" in card && (card.directions?.some((dir) => dir.arrivals.length > 0) ?? false));
 
 /**
  * Nearby surface departures panel, agency-scoped via `useAgencySession()`.
@@ -140,7 +145,7 @@ export function NearbyPanel(props: NearbyPanelProps) {
     savedStations,
     hasData,
     isLoading,
-    fetchError,
+    failure,
     isOutsideServiceArea,
     isOutsideCoverage,
     retry,
@@ -315,6 +320,17 @@ export function NearbyPanel(props: NearbyPanelProps) {
     return cards.length > 0 && cards.every((card) => card.arrivalsStale === true);
   });
 
+  const showsLastKnown = createMemo(() => {
+    const current = failure();
+    if (!current) return false;
+    return [...mergedNearby(), ...savedArrivals(), ...savedStations()].some(
+      (card) =>
+        card.arrivalsStale === true &&
+        (current.kind === "connection" || current.agencyIds.includes(card.agencyId)) &&
+        hasDepartures(card),
+    );
+  });
+
   onSettled(() => {
     // One-shot mount check, not a subscription.
     if (untrack(() => props.isOpen?.() ?? true) && untrack(() => geo.status()) === "idle") {
@@ -370,7 +386,7 @@ export function NearbyPanel(props: NearbyPanelProps) {
         </Show>
 
         <Show when={locationReady()}>
-          <Show when={allArrivalsStale() && !fetchError()}>
+          <Show when={allArrivalsStale() && !failure()}>
             <div
               role="status"
               class="flex items-center gap-2.5 rounded-xl border border-warning/30 bg-warning/10 p-2.5 text-xs text-warning-400"
@@ -392,28 +408,7 @@ export function NearbyPanel(props: NearbyPanelProps) {
             </div>
           </Show>
 
-          <Show when={fetchError()}>
-            <div class="flex items-center gap-2.5 rounded-xl border border-destructive/30 bg-destructive/10 p-2.5 text-xs text-destructive">
-              <span class="text-base shrink-0">📡</span>
-              <div class="flex-1 min-w-0">
-                <div class="font-semibold text-destructive">{t("Connection issue")}</div>
-                <div class="text-[11px] text-destructive/70 truncate">
-                  {hasData()
-                    ? t("Showing last known departures")
-                    : t("Unable to load nearby transit data")}
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={retry}
-                class="shrink-0 cursor-pointer rounded-lg border border-destructive/30 bg-destructive/15 px-2.5 py-1 text-[11px] font-semibold text-destructive transition-colors hover:bg-destructive/25 hover:text-destructive-300"
-              >
-                {t("Retry")}
-              </button>
-            </div>
-          </Show>
-
-          <Show when={!hasData() && !isLoading() && !fetchError()}>
+          <Show when={!hasData() && !isLoading() && !failure()}>
             <NearbyEmptyState
               agencyId={agencyId()}
               isOutsideServiceArea={isOutsideServiceArea()}
@@ -602,11 +597,22 @@ export function NearbyPanel(props: NearbyPanelProps) {
             </div>
           </Show>
 
-          {/* Pinned to the scroller's edge, so the credit stays beside the times. */}
-          <LiveDataCredit
-            agencyIds={shownAgencyIds()}
-            class="sticky -bottom-3 -mx-3 -mb-3 border-t border-border bg-card px-4 py-1"
-          />
+          {/* Pinned to the scroller's edge, so a failure is seen without moving any card and
+              the credit stays beside the times. */}
+          <div class="sticky -bottom-3 -mx-3 -mb-3 bg-card">
+            <Show when={failure()}>
+              {(current) => (
+                <div class="px-3 pt-1 pb-3">
+                  <NearbyFailureNotice
+                    failure={current()}
+                    showsLastKnown={showsLastKnown()}
+                    onRetry={retry}
+                  />
+                </div>
+              )}
+            </Show>
+            <LiveDataCredit agencyIds={shownAgencyIds()} class="border-t border-border px-4 py-1" />
+          </div>
         </Show>
       </div>
     </Errored>
