@@ -128,6 +128,9 @@
     }
   ],
   "alertInterpretation": {
+    "routeNames": {
+      "429": ["Due to driver shortage, the Linn Shuttle will NOT be running Saturday service"]
+    },
     "statedClosures": [
       {
         "date": "2026-12-24",
