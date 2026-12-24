@@ -3230,6 +3230,25 @@
       "title": "Ride free on NYE ! No fares system wide on Thurs, Dec 31.",
       "description": "All Fictional Ferry service will be free to ride on Thursday, Dec 31 for New Years Eve. No fare payment required. Please remember that there will be no ferry service on New Year's Day.",
       "reads": ["notice read", "2027-01-01 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "unnamed",
+      "now": "2026-12-22T12:00",
+      "starts": "2026-12-20T00:00",
+      "title": "No Service – Friday, December 25th",
+      "effect": "UNKNOWN_EFFECT",
+      "agencyWide": true,
+      "reads": ["notice everywhere UNKNOWN_EFFECT read", "2026-12-25 closed everywhere NO_SERVICE"]
+    },
+    {
+      "agency": "unnamed",
+      "now": "2026-12-22T12:00",
+      "starts": "2026-12-20T00:00",
+      "title": "Holiday closure",
+      "description": "As a reminder, there will be no service on Friday, December 25th in observance of Christmas Day.",
+      "effect": "UNKNOWN_EFFECT",
+      "agencyWide": true,
+      "reads": ["notice everywhere UNKNOWN_EFFECT read", "2026-12-25 closed everywhere NO_SERVICE"]
     }
   ]
 }

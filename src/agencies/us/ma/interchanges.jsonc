@@ -4,6 +4,28 @@
 
 [
   {
+    "id": "brockton-bat-gatra-taunton",
+    "endpoints": [
+      {
+        "agencyId": "brockton-bat",
+        "stationName": "Taunton Terminal",
+        "feedStopIds": [
+          "203219"
+        ]
+      },
+      {
+        "agencyId": "gatra",
+        "stationName": "Taunton Terminal",
+        "stationId": "taunton",
+        "feedStopIds": [
+          "0_2574339",
+          "0_816156",
+          "0_816948"
+        ]
+      }
+    ]
+  },
+  {
     "id": "brockton-bat-mbta-ashmont",
     "endpoints": [
       {
@@ -213,6 +235,155 @@
     ]
   },
   {
+    "id": "gatra-mbta-attleborotransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "gatra",
+        "stationName": "Attleboro Transit Center",
+        "stationId": "attleboro",
+        "feedStopIds": [
+          "0_2574399",
+          "0_2574400",
+          "0_816028"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Attleboro",
+        "stationId": "attleboro"
+      }
+    ],
+    "badgeOffsets": {
+      "gatra": {
+        "dx": 55.5,
+        "dy": -28
+      },
+      "mbta": {
+        "dx": 57.35,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "gatra-mbta-buzzards",
+    "endpoints": [
+      {
+        "agencyId": "gatra",
+        "stationName": "Buzzard's Bay",
+        "feedStopIds": [
+          "0_2559008"
+        ]
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Buzzards Bay",
+        "feedStopIds": [
+          "CM-0547-S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gatra-mbta-easttauntoncommuter",
+    "endpoints": [
+      {
+        "agencyId": "gatra",
+        "stationName": "East Taunton Commuter Rail",
+        "stationId": "east-taunton"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "East Taunton",
+        "stationId": "east-taunton"
+      }
+    ],
+    "badgeOffsets": {
+      "gatra": {
+        "dx": -53.5,
+        "dy": 0
+      },
+      "mbta": {
+        "dx": -57.35,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "gatra-mbta-kingstontrain",
+    "endpoints": [
+      {
+        "agencyId": "gatra",
+        "stationName": "Kingston Train Station",
+        "stationId": "kingston"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Kingston",
+        "stationId": "kingston"
+      }
+    ],
+    "badgeOffsets": {
+      "gatra": {
+        "dx": -53.5,
+        "dy": 0
+      },
+      "mbta": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "gatra-mbta-middleboroughcommuter",
+    "endpoints": [
+      {
+        "agencyId": "gatra",
+        "stationName": "Middleborough Commuter Rail",
+        "stationId": "middleborough"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Middleborough",
+        "stationId": "middleborough"
+      }
+    ],
+    "badgeOffsets": {
+      "gatra": {
+        "dx": 53.5,
+        "dy": 0
+      },
+      "mbta": {
+        "dx": 57.35,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "gatra-mbta-norfolkcommuter",
+    "endpoints": [
+      {
+        "agencyId": "gatra",
+        "stationName": "Norfolk Commuter Rail",
+        "stationId": "norfolk"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "Norfolk",
+        "stationId": "norfolk"
+      }
+    ],
+    "badgeOffsets": {
+      "mbta": {
+        "dx": 0,
+        "dy": 28
+      },
+      "gatra": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "lrta-mbta-laheyclinic",
     "endpoints": [
       {
@@ -411,8 +582,15 @@
     }
   },
   {
-    "id": "mbta-ripta-southattleboro",
+    "id": "gatra-mbta-ripta-southattleboro",
     "endpoints": [
+      {
+        "agencyId": "gatra",
+        "stationName": "Market Basket",
+        "feedStopIds": [
+          "0_2332283"
+        ]
+      },
       {
         "agencyId": "mbta",
         "stationName": "South Attleboro",
