@@ -10,8 +10,6 @@ export interface DirectionArrivalsRowProps {
   readonly times: readonly number[];
   /** Those of `times` that come from the timetable, not a tracked vehicle. */
   readonly timetabledTimes?: readonly number[];
-  /** A tracked vehicle is also coming that its operator gives no time for. */
-  readonly hasDelayed?: boolean;
   readonly lineId?: string;
   readonly routeNumber?: string;
   readonly agencyId?: string;
@@ -69,7 +67,11 @@ export function DirectionArrivalsRow(props: DirectionArrivalsRowProps) {
               <span
                 class={cn(
                   "rounded-lg px-1.5 py-0.5 text-[11px] font-semibold whitespace-nowrap tabular-nums transition-colors",
-                  arrivalTimeTone(isNext(), isTimetabled()),
+                  isTimetabled()
+                    ? "border border-dashed border-muted-foreground/60 text-muted-foreground"
+                    : isNext()
+                      ? "border border-live/40 bg-live/15 text-live-400"
+                      : "border border-border bg-accent text-white",
                 )}
               >
                 <Show when={isTimetabled()}>
@@ -85,24 +87,6 @@ export function DirectionArrivalsRow(props: DirectionArrivalsRowProps) {
         </Show>
       </div>
     </div>
-  );
-}
-
-/** Sets timetable times apart from live ones, the soonest of which stands out. */
-export function arrivalTimeTone(isNext: boolean, isTimetabled: boolean): string {
-  if (isTimetabled) return "border border-dashed border-muted-foreground/60 text-muted-foreground";
-  return isNext
-    ? "border border-live/40 bg-live/15 text-live-400"
-    : "border border-border bg-accent text-white";
-}
-
-/** Stands in for the time of a tracked vehicle its operator calls delayed. */
-export function DelayedChip() {
-  const { t } = useI18n();
-  return (
-    <span class="rounded-lg border border-warning/30 bg-warning/6 px-1.5 py-0.5 text-[11px] font-semibold whitespace-nowrap text-warning-400">
-      {t("Delayed")}
-    </span>
   );
 }
 

@@ -2348,7 +2348,6 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       times: number[];
       /** Times at least one tracked vehicle is due at. */
       trackedTimes: Set<number>;
-      hasDelayed?: true;
       /**
        * Every prediction in this bucket had its direction inferred rather than
        * read from the operator. Drives the headsign preference below.
@@ -2368,7 +2367,6 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       {
         readonly time: number;
         readonly isTimetabled?: boolean;
-        readonly isDelayed?: boolean;
         readonly routeNumber: string | undefined;
         /** The timetable says the trip ends here, so any listed row for the line outranks it. */
         readonly endsByTimetable?: true;
@@ -2440,7 +2438,6 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           times.push({
             time: prediction.predictedTime,
             isTimetabled: prediction.isTimetabled,
-            isDelayed: prediction.isDelayed,
             routeNumber: routeNumber(prediction.routeId),
             endsByTimetable: true,
           });
@@ -2515,7 +2512,6 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         times.push({
           time: prediction.predictedTime,
           isTimetabled: prediction.isTimetabled,
-          isDelayed: prediction.isDelayed,
           routeNumber: routeNumber(prediction.routeId),
         });
         turnaroundArrivals.set(routeKey, times);
@@ -2627,11 +2623,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         loops: true,
       };
       group.loops &&= loops;
-      if (prediction.isDelayed) group.hasDelayed = true;
-      else {
-        group.times.push(prediction.predictedTime);
-        if (!prediction.isTimetabled) group.trackedTimes.add(prediction.predictedTime);
-      }
+      group.times.push(prediction.predictedTime);
+      if (!prediction.isTimetabled) group.trackedTimes.add(prediction.predictedTime);
       grouped.set(key, group);
     }
 
@@ -2648,8 +2641,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       if (!hasDepartures) {
         const routeKey = lineId ?? id;
         const times = turnaroundArrivals.get(routeKey);
-        for (const turnaround of times ?? []) {
-          const { time, isTimetabled, routeNumber: number, endsByTimetable } = turnaround;
+        for (const { time, isTimetabled, routeNumber: number, endsByTimetable } of times ?? []) {
           if (endsByTimetable && listed.length > 0) continue;
           const key = JSON.stringify([
             id,
@@ -2674,12 +2666,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
             directionInferred: false,
             headsignPreferred: false,
           };
-          // A delayed arrival has no time to hand to the departure.
-          if (turnaround.isDelayed) group.hasDelayed = true;
-          else {
-            group.times.push(time);
-            if (!isTimetabled) group.trackedTimes.add(time);
-          }
+          group.times.push(time);
+          if (!isTimetabled) group.trackedTimes.add(time);
           grouped.set(key, group);
         }
       }
@@ -2772,7 +2760,6 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           ...(!destination && generatedLabel ? { generatedLabel } : {}),
           ...(isLoop ? { isLoop } : {}),
           times: deduped.slice(0, 3),
-          hasDelayed: group.hasDelayed,
           timetabledTimes: deduped.slice(0, 3).filter((time) => !group.trackedTimes.has(time)),
           directionName: group.directionName,
           lineId: group.lineId,
@@ -2799,7 +2786,6 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         ...(group.generatedLabel ? { generatedLabel: group.generatedLabel } : {}),
         ...(group.isLoop ? { isLoop: true } : {}),
         times: group.times,
-        ...(group.hasDelayed ? { hasDelayed: true as const } : {}),
         ...(group.timetabledTimes.length > 0 ? { timetabledTimes: group.timetabledTimes } : {}),
         ...(group.lineId &&
         (isTransfer || group.needsLineBadge || opts.predictionFilter !== undefined)
