@@ -136,6 +136,7 @@ enum ParserKind {
     HubupServiceAlerts,
     SimplifyTransitAlerts,
     GtfsAlertList,
+    FlaggedServiceAlerts,
     MapstratBroadcast,
     RenderedAdvisoryBoard,
     AttributeAdvisories,
@@ -580,6 +581,7 @@ pub fn parse_registry_config_with_secrets(
             | ParserKind::HubupServiceAlerts
             | ParserKind::SimplifyTransitAlerts
             | ParserKind::GtfsAlertList
+            | ParserKind::FlaggedServiceAlerts
             | ParserKind::TranslocMessages
             | ParserKind::TripshotRiderNotices
             | ParserKind::CmsCollapsibleNotices
@@ -1027,6 +1029,10 @@ pub fn parse_registry_config_with_secrets(
                         },
                         ParserKind::HubupServiceAlerts => ConfiguredParser::VendorJson {
                             parser: "hubup-service-alerts".into(),
+                            body: None,
+                        },
+                        ParserKind::FlaggedServiceAlerts => ConfiguredParser::VendorJson {
+                            parser: "flagged-service-alerts".into(),
                             body: None,
                         },
                         ParserKind::GtfsAlertList => ConfiguredParser::VendorJson {
