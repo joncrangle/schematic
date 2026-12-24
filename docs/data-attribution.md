@@ -515,6 +515,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | Yuma County Area Transit | [Yuma County Intergovernmental Public Transportation Authority (YCAT); live data via Swiftly](<https://www.yumaycat.gov/gtfs>) | YCIPTA grants limited, revocable rights to use, reproduce and redistribute its transit data under the terms on its GTFS page; YCAT and YCIPTA logos may not be used without permission. Live estimates are provided by Swiftly. |
 | Yellowknife Transit | [City of Yellowknife / PassioGO](<https://www.yellowknife.ca/transit/routes-and-schedules>) | No explicit reuse terms were found for the published transit data. |
 | Yolobus | [Yolo County Transportation District (Yolobus)](<https://yolobus.com/gtfs/>) | Data provided by Yolo County Transportation District. No explicit reuse licence was found for the published GTFS and real-time feeds. |
+| Western Reserve Transit Authority | [Western Reserve Transit Authority](<https://www.wrtaonline.com/about/gtfs-feed/>) | WRTA offers its GTFS feed to developers on its website. No licence or terms of reuse were stated. |
 | York Region Transit | [York Region Transit Open Data](<https://www.yrt.ca/about-yrt/open-data/>) | YRT Open Data Licence Agreement |
 | Yuba-Sutter Transit | [Yuba-Sutter Transit (feeds published through Passio)](<https://www.yubasuttertransit.com/>) | No explicit data licence or terms of reuse were found. |
 

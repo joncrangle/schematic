@@ -6125,6 +6125,21 @@
       },
       "tripBuckets": 1
     },
+    "youngstown-wrta": {
+      "sourceHash": "5dfb3c1c5d185b15d1015d48db79185c2f26d0a792c28aabc3782cfaff38d33b",
+      "generation": "ea5bb54a1f74fd4fff6fd5f350900cc3e8f08891ded6e9eddc0029f0e01afc0f",
+      "scope": {
+        "hash": "b46922242561ce0e630af597b8c04033ceaf38777dde219183873295b29e9c9b",
+        "bytes": 14962
+      },
+      "trips": {
+        "0": {
+          "hash": "3d72dd634f041ea61d5ac9baa907d472c6653478424fd8e33f3db27e02ba3267",
+          "bytes": 22605
+        }
+      },
+      "tripBuckets": 1
+    },
     "yuba-sutter-transit": {
       "sourceHash": "a54ced2f86fb375d126706b29a2374eff68ae9292ebcf16dc4824ad7e3fd3b16",
       "generation": "f70f6d4925701a4894270f1d0cf36ebce3e31a6d5671a4879c7930d7cc8e13e8",
