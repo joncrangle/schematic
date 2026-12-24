@@ -638,6 +638,8 @@ import stanislausRegionalTransitManifestRaw from "./us/ca/stanislaus-regional-tr
 import stanislausRegionalTransitSchematicRaw from "./us/ca/stanislaus-regional-transit/schematic.json";
 import rftaManifestRaw from "./us/co/rfta/manifest.json";
 import rftaSchematicRaw from "./us/co/rfta/schematic.json";
+import avonTransitManifestRaw from "./us/co/avon-transit/manifest.json";
+import avonTransitSchematicRaw from "./us/co/avon-transit/schematic.json";
 import boulderHopManifestRaw from "./us/co/boulder-hop/manifest.json";
 import boulderHopSchematicRaw from "./us/co/boulder-hop/schematic.json";
 import clackamasConnectsManifestRaw from "./us/or/clackamas-connects/manifest.json";
@@ -1414,4 +1416,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(sanJoaquinRtdManifestRaw, sanJoaquinRtdSchematicRaw),
   lazyDefinition(benFranklinTransitManifestRaw, benFranklinTransitSchematicRaw),
   lazyDefinition(theRideManifestRaw, theRideSchematicRaw),
+  lazyDefinition(avonTransitManifestRaw, avonTransitSchematicRaw),
 ];
