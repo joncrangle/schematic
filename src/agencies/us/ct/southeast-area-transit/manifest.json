@@ -88,7 +88,7 @@
         "priority": 200,
         "match": {
           "textPatterns": [
-            "\\b(detour\\w*|delay\\w*|cancell?ed|suspend\\w*|reduced|closed|closure|off schedule|behind schedule|running late|will not (run|operate)|snow|weather)\\b"
+            "\\b(detour\\w*|delay\\w*|cancell?ed|suspend\\w*|reduced|closed|closure|off schedule|behind schedule|running late|will not (run|operate|be able to)|there will be no|service ending early|snow|weather)\\b"
           ]
         },
         "result": {
