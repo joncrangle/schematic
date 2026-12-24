@@ -11859,6 +11859,21 @@
           "B06N",
           "B06S"
         ]
+      },
+      {
+        "agencyId": "rioc",
+        "stationName": "Subway Station",
+        "stationId": "subway",
+        "feedStopIds": [
+          "2436150",
+          "2436162",
+          "2436288",
+          "2436291",
+          "2436292",
+          "2729440",
+          "2729441",
+          "2729445"
+        ]
       }
     ]
   },
@@ -13076,6 +13091,92 @@
         "agencyId": "ny-waterway",
         "stationName": "Pier 11 / Wall St.",
         "stationId": "pier-11"
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-rioc-40riverrdmanhattanpark",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "MAIN ST/POST OFFICE",
+        "feedStopIds": [
+          "450146"
+        ]
+      },
+      {
+        "agencyId": "rioc",
+        "stationName": "40 River Rd (Manhattan Park)",
+        "stationId": "manhattan-park"
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-rioc-543and546mainst-06c864d1ede1",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "MAIN ST/CHAPEL 543 MAIN ST",
+        "feedStopIds": [
+          "450147"
+        ]
+      },
+      {
+        "agencyId": "rioc",
+        "stationName": "543 and 546 Main St",
+        "stationId": "main-546"
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-rioc-543and546mainst-f0984a8a4e6a",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "MAIN ST/546 MAIN ST",
+        "feedStopIds": [
+          "450069"
+        ]
+      },
+      {
+        "agencyId": "rioc",
+        "stationName": "543 and 546 Main St",
+        "stationId": "main-546"
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-rioc-octagonandcolerhospital",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "MAIN ST/EAST RD",
+        "feedStopIds": [
+          "450150",
+          "450154"
+        ]
+      },
+      {
+        "agencyId": "rioc",
+        "stationName": "Octagon and Coler Hospital",
+        "stationId": "octagon"
+      }
+    ]
+  },
+  {
+    "id": "mta-bus-rioc-rooseveltislandtram",
+    "endpoints": [
+      {
+        "agencyId": "mta-bus",
+        "stationName": "ROOSEVELT ISLAND/ROOSEVELT ISLAND TRAM",
+        "feedStopIds": [
+          "981047"
+        ]
+      },
+      {
+        "agencyId": "rioc",
+        "stationName": "Tramway Plaza",
+        "stationId": "tramway"
       }
     ]
   },
