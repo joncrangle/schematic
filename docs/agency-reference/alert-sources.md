@@ -1793,6 +1793,9 @@ These run after decoding, for direct and daemon sources alike:
   "if it snows", leaves the sentence whole. So does an office, lobby, sales
   counter or other place before "and we", as "we" may then mean that place.
 
+  "Fictional Transit will be closed on December 25, and no services will operate." says one thing
+  twice, and both halves must read. After "Our offices", the second half closes the day.
+
   A line with only a weekday and its date, such as "Friday, 12/25/26", dates the
   undated lines under it, up to a blank line or a line with a date of its own.
   The weekday must fit the date, and must show which number is the month.
@@ -1807,6 +1810,10 @@ These run after decoding, for direct and daemon sources alike:
   - A sentence that closes only the agency's own offices. "Fictional and its
     offices will be closed" still closes the service, and routes, stations or
     another agency beside the offices still leave the day unread.
+    "All offices closed." needs no day of its own.
+  - A line such as "Christmas Eve and Christmas Day Schedule", a page's "Global - All Routes - 1
+    Alert" title, and a caption such as "12/24/2026 6:00am through 12/26/2026 5:59am" whose span
+    includes the closed day.
   - Hours for each route under "The full service schedule is as follows:", or a
     list of each bus's last stop, after a sentence about another day.
   - A "Routes Affected:" caption that lists at least three quarters of the
@@ -1873,6 +1880,9 @@ These run after decoding, for direct and daemon sources alike:
   manifest's `timezone`. The notice is never split there. When its closed days are certain and
   inside the feed's period, and it states no other loss, it reads as information on its other days,
   or as a delay when it also describes reduced or shorter service. Otherwise it keeps its rating.
+  An early finish must give its day, or a time right after a sentence that does, as in "FT will be
+  ending service early on December 24. All services will be done by 6 pm." Service ending with no
+  day or hour, and any sign of weather, a strike or an emergency, keep the notice's rating.
   The first closed day keeps the notice's title, so a push already sent that day isn't repeated.
   A notice under another operator's name closes nothing. A date that `titleDateTimezone` or
   `noServiceDateTimezone` reads comes first, and a `closedDaysRead` rule replaces the default

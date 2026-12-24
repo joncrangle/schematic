@@ -284,18 +284,6 @@
     },
     "rules": [
       {
-        "priority": 210,
-        "match": {
-          "textPatterns": [
-            "^(?:christmas eve and christmas day schedule\\s*)+(?:connect transit will be ending service early on thursday, december 24, 2026\\.\\s*all services will be done by \\d{1,2}:\\d{2} pm\\.\\s*for the exact schedule, please call us at[\\s\\d()-]+connect transit will be closed on christmas day, december 25, 2026, and no services will operate\\.\\s*)+$"
-          ]
-        },
-        "result": {
-          "kind": "delay",
-          "severity": "degraded"
-        }
-      },
-      {
         "priority": 195,
         "raisesOnly": true,
         "match": {

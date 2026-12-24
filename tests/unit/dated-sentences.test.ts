@@ -1002,6 +1002,43 @@ describe("an agency that declares no dating", () => {
       [[], whole, whole],
     ],
     [
+      "closed offices and a greeting beside the closed day",
+      {
+        title: "No Service 12/25",
+        description:
+          "No Service 12/25, in observance of Christmas Day. All offices closed. Happy holidays!",
+      },
+      [[], day, []],
+    ],
+    [
+      "an early finish the day before a day that is closed twice over",
+      {
+        title: "Christmas Eve and Christmas Day Schedule",
+        description:
+          "FCT will be ending service early on Thursday, December 24, 2026. All services will be done by 6:00 pm. For the exact schedule, please call us at (555) 555-0100\nFCT will be closed on Christmas Day, December 25, 2026, and no services will operate.",
+      },
+      [[], day, []],
+    ],
+    [
+      "a page's card with the times it is posted for",
+      {
+        title: "Global - All Routes - 1 Alert",
+        description:
+          "Christmas Day Schedule\n12/24/2026 6:00am through 12/26/2026 5:59am\nOur offices will be closed on December 25, 2026, and no services will operate.",
+      },
+      [[], day, []],
+    ],
+    [
+      "an early finish on a day it doesn't name",
+      { description: `${closed.description} All services will be done by 6:00 pm.` },
+      [whole, whole, whole],
+    ],
+    [
+      "snow that ends service the day before",
+      { description: `${closed.description} Snow will end service early on December 24, 2026.` },
+      [whole, whole, whole],
+    ],
+    [
       "a feed period of the closed day alone",
       { startsAt: at("2026-12-25T05:00:00Z"), endsAt: at("2026-12-26T04:59:00Z") },
       [[], whole, []],
