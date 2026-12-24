@@ -1,0 +1,477 @@
+{
+  "id": "trimet",
+  "name": "TriMet",
+  "shortName": "TriMet",
+  "serviceArea": "Portland, Oregon, with MAX, WES and Portland Streetcar",
+  "brandColor": "#084C8D",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "or"
+  },
+  "bounds": [
+    {
+      "minLat": 45.28,
+      "maxLat": 45.528654,
+      "minLon": -123.15,
+      "maxLon": -122.24
+    },
+    {
+      "minLat": 45.528794,
+      "maxLat": 45.530344,
+      "minLon": -123.15,
+      "maxLon": -122.24
+    },
+    {
+      "minLat": 45.530484,
+      "maxLat": 45.6,
+      "minLon": -123.15,
+      "maxLon": -122.24
+    },
+    {
+      "minLat": 45.528654,
+      "maxLat": 45.528794,
+      "minLon": -123.15,
+      "maxLon": -122.676876
+    },
+    {
+      "minLat": 45.528654,
+      "maxLat": 45.528794,
+      "minLon": -122.676736,
+      "maxLon": -122.24
+    },
+    {
+      "minLat": 45.530344,
+      "maxLat": 45.530484,
+      "minLon": -123.15,
+      "maxLon": -122.67826
+    },
+    {
+      "minLat": 45.530344,
+      "maxLat": 45.530484,
+      "minLon": -122.67812,
+      "maxLon": -122.24
+    },
+    {
+      "minLat": 45.6,
+      "maxLat": 45.66,
+      "minLon": -122.95,
+      "maxLon": -122.73
+    },
+    {
+      "minLat": 45.6,
+      "maxLat": 45.6215,
+      "minLon": -122.73,
+      "maxLon": -122.655
+    },
+    {
+      "minLat": 45.492571,
+      "maxLat": 45.528604,
+      "minLon": -122.692106,
+      "maxLon": -122.661706
+    },
+    {
+      "minLat": 45.528654,
+      "maxLat": 45.528794,
+      "minLon": -122.692156,
+      "maxLon": -122.68
+    },
+    {
+      "minLat": 45.528814,
+      "maxLat": 45.530324,
+      "minLon": -122.692136,
+      "maxLon": -122.661676
+    },
+    {
+      "minLat": 45.530534,
+      "maxLat": 45.535314,
+      "minLon": -122.692106,
+      "maxLon": -122.661706
+    },
+    {
+      "minLat": 45.525462,
+      "maxLat": 45.533362,
+      "minLon": -122.652096,
+      "maxLon": -122.644196
+    },
+    {
+      "minLat": 45.592207,
+      "maxLat": 45.600107,
+      "minLon": -122.689443,
+      "maxLon": -122.681543
+    },
+    {
+      "minLat": 45.6,
+      "maxLat": 45.6095,
+      "minLon": -122.692,
+      "maxLon": -122.68
+    },
+    {
+      "minLat": 45.583885,
+      "maxLat": 45.591785,
+      "minLon": -122.596968,
+      "maxLon": -122.589068
+    },
+    {
+      "minLat": 45.554812,
+      "maxLat": 45.562712,
+      "minLon": -122.568457,
+      "maxLon": -122.560557
+    },
+    {
+      "minLat": 45.44005,
+      "maxLat": 45.50495,
+      "minLon": -122.43995,
+      "maxLon": -122.38005
+    },
+    {
+      "minLat": 45.41,
+      "maxLat": 45.45,
+      "minLon": -122.56,
+      "maxLon": -122.49
+    },
+    {
+      "minLat": 45.425,
+      "maxLat": 45.447,
+      "minLon": -122.65,
+      "maxLon": -122.555
+    },
+    {
+      "minLat": 45.43005,
+      "maxLat": 45.44495,
+      "minLon": -122.57995,
+      "maxLon": -122.56005
+    },
+    {
+      "minLat": 45.36,
+      "maxLat": 45.425,
+      "minLon": -122.65,
+      "maxLon": -122.595
+    },
+    {
+      "minLat": 45.36755,
+      "maxLat": 45.37495,
+      "minLon": -122.60995,
+      "maxLon": -122.59505
+    },
+    {
+      "minLat": 45.352,
+      "maxLat": 45.36,
+      "minLon": -122.613,
+      "maxLon": -122.6
+    },
+    {
+      "minLat": 45.35505,
+      "maxLat": 45.39995,
+      "minLon": -122.75795,
+      "maxLon": -122.73505
+    },
+    {
+      "minLat": 45.352,
+      "maxLat": 45.44,
+      "minLon": -122.86,
+      "maxLon": -122.76
+    },
+    {
+      "minLat": 45.51005,
+      "maxLat": 45.52995,
+      "minLon": -123.10495,
+      "maxLon": -122.97505
+    }
+  ],
+  "focus": {
+    "lat": 45.518496,
+    "lon": -122.679145
+  },
+  "cityPresets": [
+    {
+      "name": "Pioneer Square",
+      "lat": 45.5185,
+      "lon": -122.6791
+    },
+    {
+      "name": "Rose Quarter Transit Center",
+      "lat": 45.5301,
+      "lon": -122.6649
+    },
+    {
+      "name": "Gateway/NE 99th Avenue Transit Center",
+      "lat": 45.5303,
+      "lon": -122.5636
+    },
+    {
+      "name": "Beaverton Transit Center",
+      "lat": 45.4913,
+      "lon": -122.8017
+    }
+  ],
+  "modes": ["rail", "streetcar", "bus"],
+  "stationService": [
+    {
+      "routeType": "rail"
+    },
+    {
+      "routeType": "streetcar"
+    },
+    {
+      "routeType": "bus"
+    }
+  ],
+  "routeInterpretation": {
+    "routeTypeRules": [
+      {
+        "routeType": "rail",
+        "routeIds": ["90", "100", "190", "200", "290", "203"]
+      },
+      {
+        "routeType": "streetcar",
+        "routeIds": ["193", "194", "195"]
+      }
+    ]
+  },
+  "routeShortNames": {
+    "2": "FX2",
+    "90": "Red",
+    "100": "Blue",
+    "190": "Yellow",
+    "200": "Green",
+    "290": "Orange",
+    "203": "WES"
+  },
+  "attribution": {
+    "name": "TriMet* open data",
+    "url": "https://developer.trimet.org/",
+    "license": "* TriMet and TransitTracker are registered trademarks of TriMet. All rights reserved.",
+    "licenseIsStatement": true
+  },
+  "popularSurfaceRoutes": ["72", "2", "6", "14", "15", "57", "9", "20", "4", "75"],
+  "staticTopology": {
+    "source": "seed",
+    "sourceAgencyIds": ["TRIMET", "PSC"],
+    "feeds": [
+      {
+        "name": "TriMet GTFS",
+        "url": "https://developer.trimet.org/schedule/gtfs.zip",
+        "cacheFileName": "trimet-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#4679AA",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://developer.trimet.org/ws/V1/VehiclePositions",
+        "format": "protobuf",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "appID",
+          "secretName": "FEED_TRIMET_APP_ID"
+        },
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "station_departures",
+        "url": "https://developer.trimet.org/ws/v2/arrivals/locIDs/{stopId}/minutes/60/arrivals/3",
+        "format": "json",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "appID",
+          "secretName": "FEED_TRIMET_APP_ID"
+        },
+        "pollIntervalSeconds": 30,
+        "stopBatch": {
+          "maxStops": 128,
+          "stopField": "locid",
+          "answeredPath": "resultSet.location",
+          "answeredField": "id"
+        },
+        "responseMapping": {
+          "routesPath": "resultSet.arrival",
+          "routeIdField": "route",
+          "departuresField": "$",
+          "timeField": "estimated",
+          "scheduledTimeField": "scheduled",
+          "timeFormat": "epoch-milliseconds",
+          "directionField": "dir",
+          "headsignField": "shortSign",
+          "tripIdField": "tripID",
+          "cancelledField": "status",
+          "realtimeMarkerField": "estimated",
+          "terminalField": "dropOffOnly",
+          "headsignPattern": "^(?:(?:FX)?\\d+\\w? +(?:(?:Red|Blue|Orange|Yellow) Bus )?(?:[Tt]o )?|(?:MAX +)?(?:Red|Blue|Yellow|Green|Orange) Line to |WES to |Portland Streetcar (?:NS Line|[AB] Loop) to )(.+)$"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "flagged-service-alerts",
+      "url": "https://developer.trimet.org/ws/v2/alerts?json=true",
+      "auth": {
+        "type": "query_param",
+        "parameterName": "appID",
+        "secretName": "FEED_TRIMET_APP_ID"
+      },
+      "language": "en",
+      "pollIntervalSeconds": 60
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["100", "90", "190", "200", "290", "203", "193", "194", "195"],
+    "datedSentencesTimezone": "America/Los_Angeles",
+    "routeNames": {
+      "100": ["MAX Blue Line"],
+      "90": ["MAX Red Line"],
+      "190": ["MAX Yellow Line"],
+      "200": ["MAX Green Line"],
+      "290": ["MAX Orange Line"],
+      "203": ["WES Commuter Rail"]
+    },
+    "rules": [
+      {
+        "priority": 270,
+        "match": {
+          "textPatterns": [
+            "\\b(will|to) (run|operate) on (a )?(regular )?(weekday|saturday|sunday|weekend|holiday) schedules?\\b"
+          ],
+          "excludeEffects": ["ACCESSIBILITY_ISSUE", "NO_SERVICE"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 262,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "flagged-service-alerts-unrouted",
+          "textPatterns": [
+            "\\ball (trimet )?(service|(max |bus |rail )?(lines|buses|trains|service),? and (max |bus |rail )?(trains|buses|lines|service))\\b[^.]{0,40}\\b(suspended|cancell?ed|shut down|stopped|not (running|operating))\\b",
+            "\\b(suspend(s|ed|ing)?|cancell?(ed|ing)|stopp(ed|ing)) all (trimet )?(service|(max |bus |rail )?(buses|trains|service),? and (max |bus |rail )?(trains|buses|service))\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 261,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "flagged-service-alerts-unrouted",
+          "textPatterns": [
+            "\\b((blue|red|yellow|green|orange) line|wes)\\b[^.]{0,60}\\b(suspend(s|ed|ing)?|disrupted|cancell?ed|shut down|not (be )?(running|operating|in service)|will not (run|operate)|no [a-z ]{0,20}(service|trains))\\b",
+            "\\b(suspend(s|ed|ing)?|disrupted|cancell?ed|shut down|not (be )?(running|operating|in service)|will not (run|operate)|no [a-z ]{0,20}(service|trains))\\b[^.]{0,40}\\b((blue|red|yellow|green|orange) line|wes)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 260,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "flagged-service-alerts-unrouted",
+          "wholeServiceStopTimezone": "America/Los_Angeles"
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 255,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "flagged-service-alerts-unrouted"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 250,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "flagged-service-alerts-unlisted-stops"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "flagged-service-alerts-routes",
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?|disrupt(s|ed|ing|ions?)?)\\b",
+            "\\bshuttle bus(es)?\\b",
+            "\\bno (?!service (to|at|on|for) )([a-z0-9&]+ ){0,4}(service|trains|buses)\\b",
+            "\\b(service|lines?|trains|buses|max|wes|streetcars?)( service)? (is|are|has been|have been|will be) (currently |temporarily )?(cancell?ed|shut down|stopped|closed)\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating|in service)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "flagged-service-alerts-system",
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?|disrupt(s|ed|ing|ions?)?)\\b",
+            "\\bshuttle bus(es)?\\b",
+            "\\bno (?!service (to|at|on|for) )([a-z0-9&]+ ){0,4}(service|trains|buses)\\b",
+            "\\b(service|lines?|trains|buses|max|wes|streetcars?)( service)? (is|are|has been|have been|will be) (currently |temporarily )?(cancell?ed|shut down|stopped|closed)\\b",
+            "\\b(will not|won['’]t|not) (be )?(run|running|operate|operating|in service)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE", "ACCESSIBILITY_ISSUE"],
+          "textPatterns": ["\\b(delay(s|ed)?|cancell?(ed|ations?)|behind schedule|late)\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE", "ACCESSIBILITY_ISSUE"],
+          "textPatterns": ["\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing))\\b"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,3794 @@
+{
+  "viewBoxWidth": 4440,
+  "viewBoxHeight": 2560,
+  "lines": [
+    {
+      "id": "100",
+      "name": "MAX Blue Line",
+      "color": "#1359AE",
+      "points": [
+        {
+          "x": 100,
+          "y": 1394
+        },
+        {
+          "x": 2180,
+          "y": 1394
+        },
+        {
+          "x": 2214,
+          "y": 1360
+        },
+        {
+          "x": 2214,
+          "y": 1054
+        },
+        {
+          "x": 2274,
+          "y": 994
+        },
+        {
+          "x": 4210,
+          "y": 994
+        }
+      ]
+    },
+    {
+      "id": "90",
+      "name": "MAX Red Line",
+      "color": "#C41F3E",
+      "points": [
+        {
+          "x": 420,
+          "y": 1406
+        },
+        {
+          "x": 2186,
+          "y": 1406
+        },
+        {
+          "x": 2226,
+          "y": 1366
+        },
+        {
+          "x": 2226,
+          "y": 1058
+        },
+        {
+          "x": 2278,
+          "y": 1006
+        },
+        {
+          "x": 3240,
+          "y": 1006
+        },
+        {
+          "x": 3260,
+          "y": 986
+        },
+        {
+          "x": 3260,
+          "y": 630
+        }
+      ]
+    },
+    {
+      "id": "190",
+      "name": "MAX Yellow Line",
+      "color": "#FFC52F",
+      "points": [
+        {
+          "x": 1994,
+          "y": 1700
+        },
+        {
+          "x": 1994,
+          "y": 1036
+        },
+        {
+          "x": 2048,
+          "y": 982
+        },
+        {
+          "x": 2340,
+          "y": 982
+        },
+        {
+          "x": 2380,
+          "y": 942
+        },
+        {
+          "x": 2380,
+          "y": 130
+        }
+      ]
+    },
+    {
+      "id": "200",
+      "name": "MAX Green Line",
+      "color": "#008342",
+      "points": [
+        {
+          "x": 3230,
+          "y": 1000
+        },
+        {
+          "x": 3230,
+          "y": 1685
+        }
+      ]
+    },
+    {
+      "id": "290",
+      "name": "MAX Orange Line",
+      "color": "#D05F27",
+      "points": [
+        {
+          "x": 2006,
+          "y": 1130
+        },
+        {
+          "x": 2006,
+          "y": 1840
+        },
+        {
+          "x": 2046,
+          "y": 1880
+        },
+        {
+          "x": 2740,
+          "y": 1880
+        },
+        {
+          "x": 2780,
+          "y": 1920
+        },
+        {
+          "x": 2780,
+          "y": 2430
+        }
+      ]
+    },
+    {
+      "id": "203",
+      "name": "WES Commuter Rail",
+      "color": "#6E6E6E",
+      "points": [
+        {
+          "x": 1220,
+          "y": 1400
+        },
+        {
+          "x": 1220,
+          "y": 1850
+        }
+      ]
+    },
+    {
+      "id": "193",
+      "name": "Portland Streetcar NS Line",
+      "color": "#72A130",
+      "points": [
+        {
+          "x": 1250,
+          "y": 860
+        },
+        {
+          "x": 1678,
+          "y": 860
+        },
+        {
+          "x": 1708,
+          "y": 890
+        },
+        {
+          "x": 1708,
+          "y": 1548
+        },
+        {
+          "x": 1772,
+          "y": 1612
+        },
+        {
+          "x": 2190,
+          "y": 1612
+        },
+        {
+          "x": 2218,
+          "y": 1640
+        },
+        {
+          "x": 2218,
+          "y": 1840
+        },
+        {
+          "x": 2270,
+          "y": 1892
+        },
+        {
+          "x": 2310,
+          "y": 1892
+        },
+        {
+          "x": 2340,
+          "y": 1922
+        },
+        {
+          "x": 2340,
+          "y": 2130
+        }
+      ]
+    },
+    {
+      "id": "194",
+      "name": "Portland Streetcar A Loop",
+      "color": "#D91965",
+      "points": [
+        {
+          "x": 1720,
+          "y": 950
+        },
+        {
+          "x": 1720,
+          "y": 892
+        },
+        {
+          "x": 1752,
+          "y": 860
+        },
+        {
+          "x": 2770,
+          "y": 860
+        },
+        {
+          "x": 2800,
+          "y": 890
+        },
+        {
+          "x": 2800,
+          "y": 1050
+        },
+        {
+          "x": 2706,
+          "y": 1144
+        },
+        {
+          "x": 2706,
+          "y": 1806
+        },
+        {
+          "x": 2644,
+          "y": 1868
+        },
+        {
+          "x": 2270,
+          "y": 1868
+        },
+        {
+          "x": 2230,
+          "y": 1828
+        },
+        {
+          "x": 2230,
+          "y": 1638
+        },
+        {
+          "x": 2192,
+          "y": 1600
+        },
+        {
+          "x": 1772,
+          "y": 1600
+        },
+        {
+          "x": 1720,
+          "y": 1548
+        },
+        {
+          "x": 1720,
+          "y": 950
+        }
+      ]
+    },
+    {
+      "id": "195",
+      "name": "Portland Streetcar B Loop",
+      "color": "#4650BE",
+      "points": [
+        {
+          "x": 1732,
+          "y": 950
+        },
+        {
+          "x": 1732,
+          "y": 902
+        },
+        {
+          "x": 1762,
+          "y": 872
+        },
+        {
+          "x": 2666,
+          "y": 872
+        },
+        {
+          "x": 2694,
+          "y": 900
+        },
+        {
+          "x": 2694,
+          "y": 1800
+        },
+        {
+          "x": 2638,
+          "y": 1856
+        },
+        {
+          "x": 2270,
+          "y": 1856
+        },
+        {
+          "x": 2242,
+          "y": 1828
+        },
+        {
+          "x": 2242,
+          "y": 1636
+        },
+        {
+          "x": 2194,
+          "y": 1588
+        },
+        {
+          "x": 1772,
+          "y": 1588
+        },
+        {
+          "x": 1732,
+          "y": 1548
+        },
+        {
+          "x": 1732,
+          "y": 950
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "hatfield-government-center",
+      "name": "Hatfield Government Center",
+      "x": 100,
+      "y": 1394,
+      "lines": ["100"],
+      "accessible": true,
+      "terminal": true,
+      "label": {
+        "x": 106,
+        "y": 1372,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hillsboro-central",
+      "name": "Hillsboro Central/SE 3rd TC",
+      "x": 180,
+      "y": 1394,
+      "lines": ["100"],
+      "accessible": true,
+      "label": {
+        "x": 186,
+        "y": 1372,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hillsboro-health-district",
+      "name": "Hillsboro Health District",
+      "x": 260,
+      "y": 1394,
+      "lines": ["100"],
+      "accessible": true,
+      "label": {
+        "x": 266,
+        "y": 1372,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "washington-se-12th",
+      "name": "Washington/SE 12th Ave",
+      "x": 340,
+      "y": 1394,
+      "lines": ["100"],
+      "accessible": true,
+      "label": {
+        "x": 346,
+        "y": 1372,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hillsboro-airport-fairgrounds",
+      "name": "Hillsboro Airport/Fairgrounds",
+      "x": 420,
+      "y": 1400,
+      "lines": ["100", "90"],
+      "accessible": true,
+      "terminal": true,
+      "label": {
+        "x": 426,
+        "y": 1378,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hawthorn-farm",
+      "name": "Hawthorn Farm",
+      "x": 500,
+      "y": 1400,
+      "lines": ["100", "90"],
+      "accessible": true,
+      "label": {
+        "x": 506,
+        "y": 1378,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "orenco",
+      "name": "Orenco",
+      "x": 580,
+      "y": 1400,
+      "lines": ["100", "90"],
+      "accessible": true,
+      "label": {
+        "x": 586,
+        "y": 1378,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "quatama",
+      "name": "Quatama",
+      "x": 660,
+      "y": 1400,
+      "lines": ["100", "90"],
+      "accessible": true,
+      "label": {
+        "x": 666,
+        "y": 1378,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "willow-creek",
+      "name": "Willow Creek/SW 185th Ave TC",
+      "x": 740,
+      "y": 1400,
+      "lines": ["100", "90"],
+      "accessible": true,
+      "label": {
+        "x": 746,
+        "y": 1378,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "elmonica",
+      "name": "Elmonica/SW 170th Ave",
+      "x": 820,
+      "y": 1400,
+      "lines": ["100", "90"],
+      "accessible": true,
+      "label": {
+        "x": 826,
+        "y": 1378,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "merlo",
+      "name": "Merlo Rd/SW 158th Ave",
+      "x": 900,
+      "y": 1400,
+      "lines": ["100", "90"],
+      "accessible": true,
+      "label": {
+        "x": 906,
+        "y": 1378,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "beaverton-creek",
+      "name": "Beaverton Creek",
+      "x": 980,
+      "y": 1400,
+      "lines": ["100", "90"],
+      "accessible": true,
+      "label": {
+        "x": 986,
+        "y": 1378,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "millikan-way",
+      "name": "Millikan Way",
+      "x": 1060,
+      "y": 1400,
+      "lines": ["100", "90"],
+      "accessible": true,
+      "label": {
+        "x": 1066,
+        "y": 1378,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "beaverton-central",
+      "name": "Beaverton Central",
+      "x": 1140,
+      "y": 1400,
+      "lines": ["100", "90"],
+      "accessible": true,
+      "label": {
+        "x": 1146,
+        "y": 1378,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "beaverton-tc",
+      "name": "Beaverton Transit Center",
+      "x": 1220,
+      "y": 1400,
+      "lines": ["100", "90", "203"],
+      "accessible": true,
+      "terminal": true,
+      "label": {
+        "x": 1226,
+        "y": 1378,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sunset-tc",
+      "name": "Sunset Transit Center",
+      "x": 1310,
+      "y": 1400,
+      "lines": ["100", "90"],
+      "accessible": true,
+      "label": {
+        "x": 1316,
+        "y": 1378,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "washington-park",
+      "name": "Washington Park",
+      "x": 1400,
+      "y": 1400,
+      "lines": ["100", "90"],
+      "accessible": true,
+      "label": {
+        "x": 1406,
+        "y": 1378,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "goose-hollow",
+      "name": "Goose Hollow/SW Jefferson",
+      "x": 1490,
+      "y": 1400,
+      "lines": ["100", "90"],
+      "accessible": true,
+      "label": {
+        "x": 1496,
+        "y": 1378,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "providence-park",
+      "name": "Providence Park",
+      "x": 1580,
+      "y": 1400,
+      "lines": ["100", "90"],
+      "accessible": true,
+      "label": {
+        "x": 1586,
+        "y": 1378,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "library-galleria",
+      "name": "Library/Galleria",
+      "x": 1720,
+      "y": 1400,
+      "lines": ["100", "90", "193", "194", "195"],
+      "accessible": true,
+      "label": {
+        "x": 1750,
+        "y": 1436,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pioneer-square",
+      "name": "Pioneer Square",
+      "x": 2000,
+      "y": 1400,
+      "lines": ["100", "90", "190", "290"],
+      "accessible": true,
+      "label": {
+        "x": 2028,
+        "y": 1436,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "morrison-yamhill",
+      "name": "Morrison/Yamhill",
+      "x": 2110,
+      "y": 1400,
+      "lines": ["100", "90"],
+      "accessible": true,
+      "label": {
+        "x": 2116,
+        "y": 1378,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "oak-sw-1st",
+      "name": "Oak/SW 1st Ave",
+      "x": 2220,
+      "y": 1250,
+      "lines": ["100", "90"],
+      "accessible": true,
+      "label": {
+        "x": 2248,
+        "y": 1254,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "old-town-chinatown",
+      "name": "Old Town/Chinatown",
+      "x": 2220,
+      "y": 1140,
+      "lines": ["100", "90"],
+      "accessible": true,
+      "label": {
+        "x": 2248,
+        "y": 1144,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rose-quarter",
+      "name": "Rose Quarter Transit Center",
+      "x": 2310,
+      "y": 994,
+      "lines": ["100", "90", "190"],
+      "accessible": true,
+      "label": {
+        "x": 2322,
+        "y": 1036,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "union-station",
+      "name": "Union Station",
+      "x": 2000,
+      "y": 1130,
+      "lines": ["190", "290"],
+      "accessible": true,
+      "terminal": true,
+      "label": {
+        "x": 1970,
+        "y": 1134,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "nw-davis-couch",
+      "name": "NW Davis/Couch",
+      "x": 2000,
+      "y": 1220,
+      "lines": ["190", "290"],
+      "accessible": true,
+      "label": {
+        "x": 1970,
+        "y": 1224,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sw-pine-oak",
+      "name": "SW Pine/Oak",
+      "x": 2000,
+      "y": 1310,
+      "lines": ["190", "290"],
+      "accessible": true,
+      "label": {
+        "x": 1970,
+        "y": 1314,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "city-hall",
+      "name": "City Hall/SW Madison",
+      "x": 2000,
+      "y": 1500,
+      "lines": ["190", "290"],
+      "accessible": true,
+      "label": {
+        "x": 2030,
+        "y": 1504,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "psu-urban-center",
+      "name": "PSU Urban Center",
+      "x": 2000,
+      "y": 1600,
+      "lines": ["190", "290", "193", "194", "195"],
+      "accessible": true,
+      "label": {
+        "x": 1966,
+        "y": 1564,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "psu-south",
+      "name": "PSU South",
+      "x": 2000,
+      "y": 1700,
+      "lines": ["190", "290"],
+      "accessible": true,
+      "terminal": true,
+      "label": {
+        "x": 1970,
+        "y": 1704,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "albina-mississippi",
+      "name": "Albina/Mississippi",
+      "x": 2380,
+      "y": 770,
+      "lines": ["190"],
+      "accessible": true,
+      "label": {
+        "x": 2406,
+        "y": 774,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "overlook-park",
+      "name": "Overlook Park",
+      "x": 2380,
+      "y": 690,
+      "lines": ["190"],
+      "accessible": true,
+      "label": {
+        "x": 2406,
+        "y": 694,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "n-prescott",
+      "name": "N Prescott St",
+      "x": 2380,
+      "y": 610,
+      "lines": ["190"],
+      "accessible": true,
+      "label": {
+        "x": 2406,
+        "y": 614,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "n-killingsworth",
+      "name": "N Killingsworth St",
+      "x": 2380,
+      "y": 530,
+      "lines": ["190"],
+      "accessible": true,
+      "label": {
+        "x": 2406,
+        "y": 534,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rosa-parks",
+      "name": "Rosa Parks",
+      "x": 2380,
+      "y": 450,
+      "lines": ["190"],
+      "accessible": true,
+      "label": {
+        "x": 2406,
+        "y": 454,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "n-lombard-tc",
+      "name": "N Lombard Transit Center",
+      "x": 2380,
+      "y": 370,
+      "lines": ["190"],
+      "accessible": true,
+      "label": {
+        "x": 2406,
+        "y": 374,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "kenton",
+      "name": "Kenton/N Denver Ave",
+      "x": 2380,
+      "y": 290,
+      "lines": ["190"],
+      "accessible": true,
+      "label": {
+        "x": 2406,
+        "y": 294,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "delta-park-vanport",
+      "name": "Delta Park/Vanport",
+      "x": 2380,
+      "y": 210,
+      "lines": ["190"],
+      "accessible": true,
+      "label": {
+        "x": 2406,
+        "y": 214,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "expo-center",
+      "name": "Expo Center",
+      "x": 2380,
+      "y": 130,
+      "lines": ["190"],
+      "accessible": true,
+      "terminal": true,
+      "label": {
+        "x": 2406,
+        "y": 134,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lincoln-sw-3rd",
+      "name": "Lincoln St/SW 3rd Ave",
+      "x": 2130,
+      "y": 1880,
+      "lines": ["290"],
+      "accessible": true,
+      "label": {
+        "x": 2130,
+        "y": 1914,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "south-waterfront",
+      "name": "South Waterfront/S Moody",
+      "x": 2300,
+      "y": 1874,
+      "lines": ["290", "193", "194", "195"],
+      "accessible": true,
+      "label": {
+        "x": 2318,
+        "y": 1832,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "omsi-se-water",
+      "name": "OMSI/SE Water",
+      "x": 2560,
+      "y": 1868,
+      "lines": ["290", "194", "195"],
+      "accessible": true,
+      "label": {
+        "x": 2560,
+        "y": 1914,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "clinton-se-12th",
+      "name": "Clinton St/SE 12th Ave",
+      "x": 2680,
+      "y": 1880,
+      "lines": ["290"],
+      "accessible": true,
+      "label": {
+        "x": 2690,
+        "y": 1919,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "se-17th-rhine",
+      "name": "SE 17th Ave & Rhine St",
+      "x": 2780,
+      "y": 1985,
+      "lines": ["290"],
+      "accessible": true,
+      "label": {
+        "x": 2806,
+        "y": 1989,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "se-17th-holgate",
+      "name": "SE 17th Ave & Holgate Blvd",
+      "x": 2780,
+      "y": 2074,
+      "lines": ["290"],
+      "accessible": true,
+      "label": {
+        "x": 2806,
+        "y": 2078,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "se-bybee",
+      "name": "SE Bybee Blvd",
+      "x": 2780,
+      "y": 2163,
+      "lines": ["290"],
+      "accessible": true,
+      "label": {
+        "x": 2806,
+        "y": 2167,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "se-tacoma-johnson-creek",
+      "name": "SE Tacoma/Johnson Creek",
+      "x": 2780,
+      "y": 2252,
+      "lines": ["290"],
+      "accessible": true,
+      "label": {
+        "x": 2806,
+        "y": 2256,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "milwaukie-main",
+      "name": "Milwaukie/Main St",
+      "x": 2780,
+      "y": 2341,
+      "lines": ["290"],
+      "accessible": true,
+      "label": {
+        "x": 2806,
+        "y": 2345,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "se-park",
+      "name": "SE Park Ave",
+      "x": 2780,
+      "y": 2430,
+      "lines": ["290"],
+      "accessible": true,
+      "terminal": true,
+      "label": {
+        "x": 2806,
+        "y": 2434,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "convention-center",
+      "name": "Convention Center",
+      "x": 2697,
+      "y": 1000,
+      "lines": ["100", "90", "195"],
+      "accessible": true,
+      "label": {
+        "x": 2672,
+        "y": 1036,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ne-7th",
+      "name": "NE 7th Ave",
+      "x": 2800,
+      "y": 1000,
+      "lines": ["100", "90", "194"],
+      "accessible": true,
+      "label": {
+        "x": 2824,
+        "y": 1036,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lloyd-center",
+      "name": "Lloyd Center/NE 11th Ave",
+      "x": 2890,
+      "y": 1000,
+      "lines": ["100", "90"],
+      "accessible": true,
+      "label": {
+        "x": 2896,
+        "y": 978,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hollywood",
+      "name": "Hollywood/NE 42nd Ave",
+      "x": 2970,
+      "y": 1000,
+      "lines": ["100", "90"],
+      "accessible": true,
+      "label": {
+        "x": 2976,
+        "y": 978,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ne-60th",
+      "name": "NE 60th Ave",
+      "x": 3050,
+      "y": 1000,
+      "lines": ["100", "90"],
+      "accessible": true,
+      "label": {
+        "x": 3056,
+        "y": 978,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ne-82nd",
+      "name": "NE 82nd Ave",
+      "x": 3130,
+      "y": 1000,
+      "lines": ["100", "90"],
+      "accessible": true,
+      "label": {
+        "x": 3136,
+        "y": 978,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gateway-tc",
+      "name": "Gateway/NE 99th Ave Transit Center",
+      "x": 3235,
+      "y": 1000,
+      "lines": ["100", "90", "200"],
+      "accessible": true,
+      "terminal": true,
+      "label": {
+        "x": 3214,
+        "y": 1036,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "e-102nd",
+      "name": "E 102nd Ave",
+      "x": 3330,
+      "y": 994,
+      "lines": ["100"],
+      "accessible": true,
+      "label": {
+        "x": 3336,
+        "y": 972,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "e-122nd",
+      "name": "E 122nd Ave",
+      "x": 3410,
+      "y": 994,
+      "lines": ["100"],
+      "accessible": true,
+      "label": {
+        "x": 3416,
+        "y": 972,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "e-148th",
+      "name": "E 148th Ave",
+      "x": 3490,
+      "y": 994,
+      "lines": ["100"],
+      "accessible": true,
+      "label": {
+        "x": 3496,
+        "y": 972,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "e-162nd",
+      "name": "E 162nd Ave",
+      "x": 3570,
+      "y": 994,
+      "lines": ["100"],
+      "accessible": true,
+      "label": {
+        "x": 3576,
+        "y": 972,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "e-172nd",
+      "name": "E 172nd Ave",
+      "x": 3650,
+      "y": 994,
+      "lines": ["100"],
+      "accessible": true,
+      "label": {
+        "x": 3656,
+        "y": 972,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "e-181st",
+      "name": "E 181st Ave",
+      "x": 3730,
+      "y": 994,
+      "lines": ["100"],
+      "accessible": true,
+      "label": {
+        "x": 3736,
+        "y": 972,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "rockwood-e-188th",
+      "name": "Rockwood/E 188th Ave",
+      "x": 3810,
+      "y": 994,
+      "lines": ["100"],
+      "accessible": true,
+      "label": {
+        "x": 3816,
+        "y": 972,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ruby-junction-e-197th",
+      "name": "Ruby Junction/E 197th Ave",
+      "x": 3890,
+      "y": 994,
+      "lines": ["100"],
+      "accessible": true,
+      "label": {
+        "x": 3896,
+        "y": 972,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "civic-drive",
+      "name": "Civic Drive",
+      "x": 3970,
+      "y": 994,
+      "lines": ["100"],
+      "accessible": true,
+      "label": {
+        "x": 3976,
+        "y": 972,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gresham-city-hall",
+      "name": "Gresham City Hall",
+      "x": 4050,
+      "y": 994,
+      "lines": ["100"],
+      "accessible": true,
+      "label": {
+        "x": 4056,
+        "y": 972,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "gresham-central-tc",
+      "name": "Gresham Central Transit Center",
+      "x": 4130,
+      "y": 994,
+      "lines": ["100"],
+      "accessible": true,
+      "label": {
+        "x": 4136,
+        "y": 972,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cleveland",
+      "name": "Cleveland Ave",
+      "x": 4210,
+      "y": 994,
+      "lines": ["100"],
+      "accessible": true,
+      "terminal": true,
+      "label": {
+        "x": 4216,
+        "y": 972,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "parkrose-sumner-tc",
+      "name": "Parkrose/Sumner Transit Center",
+      "x": 3260,
+      "y": 900,
+      "lines": ["90"],
+      "accessible": true,
+      "label": {
+        "x": 3286,
+        "y": 904,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cascades",
+      "name": "Cascades",
+      "x": 3260,
+      "y": 810,
+      "lines": ["90"],
+      "accessible": true,
+      "label": {
+        "x": 3286,
+        "y": 814,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mt-hood",
+      "name": "Mt Hood Ave",
+      "x": 3260,
+      "y": 720,
+      "lines": ["90"],
+      "accessible": true,
+      "label": {
+        "x": 3286,
+        "y": 724,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "portland-airport",
+      "name": "Portland Int'l Airport",
+      "x": 3260,
+      "y": 630,
+      "lines": ["90"],
+      "accessible": true,
+      "terminal": true,
+      "label": {
+        "x": 3286,
+        "y": 634,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "se-main",
+      "name": "SE Main St",
+      "x": 3230,
+      "y": 1090,
+      "lines": ["200"],
+      "accessible": true,
+      "label": {
+        "x": 3256,
+        "y": 1094,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "se-division",
+      "name": "SE Division St",
+      "x": 3230,
+      "y": 1175,
+      "lines": ["200"],
+      "accessible": true,
+      "label": {
+        "x": 3256,
+        "y": 1179,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "se-powell",
+      "name": "SE Powell Blvd",
+      "x": 3230,
+      "y": 1260,
+      "lines": ["200"],
+      "accessible": true,
+      "label": {
+        "x": 3256,
+        "y": 1264,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "se-holgate",
+      "name": "SE Holgate Blvd",
+      "x": 3230,
+      "y": 1345,
+      "lines": ["200"],
+      "accessible": true,
+      "label": {
+        "x": 3256,
+        "y": 1349,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lents-se-foster",
+      "name": "Lents/SE Foster Rd",
+      "x": 3230,
+      "y": 1430,
+      "lines": ["200"],
+      "accessible": true,
+      "label": {
+        "x": 3256,
+        "y": 1434,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "se-flavel",
+      "name": "SE Flavel St",
+      "x": 3230,
+      "y": 1515,
+      "lines": ["200"],
+      "accessible": true,
+      "label": {
+        "x": 3256,
+        "y": 1519,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "se-fuller",
+      "name": "SE Fuller Rd",
+      "x": 3230,
+      "y": 1600,
+      "lines": ["200"],
+      "accessible": true,
+      "label": {
+        "x": 3256,
+        "y": 1604,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "clackamas-town-center-tc",
+      "name": "Clackamas Town Center Transit Center",
+      "x": 3230,
+      "y": 1685,
+      "lines": ["200"],
+      "accessible": true,
+      "terminal": true,
+      "label": {
+        "x": 3256,
+        "y": 1689,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hall-nimbus",
+      "name": "Hall/Nimbus",
+      "x": 1220,
+      "y": 1520,
+      "lines": ["203"],
+      "accessible": true,
+      "label": {
+        "x": 1246,
+        "y": 1524,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tigard-tc",
+      "name": "Tigard Transit Center",
+      "x": 1220,
+      "y": 1630,
+      "lines": ["203"],
+      "accessible": true,
+      "label": {
+        "x": 1246,
+        "y": 1634,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tualatin",
+      "name": "Tualatin",
+      "x": 1220,
+      "y": 1740,
+      "lines": ["203"],
+      "accessible": true,
+      "label": {
+        "x": 1246,
+        "y": 1744,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wilsonville",
+      "name": "Wilsonville",
+      "x": 1220,
+      "y": 1850,
+      "lines": ["203"],
+      "accessible": true,
+      "terminal": true,
+      "label": {
+        "x": 1246,
+        "y": 1854,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nw-23rd-marshall",
+      "name": "NW 23rd & Marshall",
+      "x": 1250,
+      "y": 860,
+      "lines": ["193"],
+      "accessible": true,
+      "terminal": true,
+      "label": {
+        "x": 1256,
+        "y": 838,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nw-22nd",
+      "name": "NW 22nd Ave",
+      "x": 1340,
+      "y": 860,
+      "lines": ["193"],
+      "accessible": true,
+      "label": {
+        "x": 1346,
+        "y": 838,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nw-21st",
+      "name": "NW 21st Ave",
+      "x": 1430,
+      "y": 860,
+      "lines": ["193"],
+      "accessible": true,
+      "label": {
+        "x": 1436,
+        "y": 838,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nw-18th",
+      "name": "NW 18th Ave",
+      "x": 1520,
+      "y": 860,
+      "lines": ["193"],
+      "accessible": true,
+      "label": {
+        "x": 1526,
+        "y": 838,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nw-13th-14th",
+      "name": "NW 13th/14th Ave",
+      "x": 1610,
+      "y": 860,
+      "lines": ["193"],
+      "accessible": true,
+      "label": {
+        "x": 1616,
+        "y": 838,
+        "rot": -45,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nw-10th-northrup",
+      "name": "NW 10th & Northrup",
+      "x": 1720,
+      "y": 950,
+      "lines": ["193", "194", "195"],
+      "accessible": true,
+      "label": {
+        "x": 1756,
+        "y": 954,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nw-johnson",
+      "name": "NW Johnson St",
+      "x": 1720,
+      "y": 1040,
+      "lines": ["193", "194", "195"],
+      "accessible": true,
+      "label": {
+        "x": 1756,
+        "y": 1044,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nw-glisan",
+      "name": "NW Glisan St",
+      "x": 1720,
+      "y": 1130,
+      "lines": ["193", "194", "195"],
+      "accessible": true,
+      "label": {
+        "x": 1756,
+        "y": 1134,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "nw-couch",
+      "name": "NW Couch St",
+      "x": 1720,
+      "y": 1220,
+      "lines": ["193", "194", "195"],
+      "accessible": true,
+      "label": {
+        "x": 1756,
+        "y": 1224,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sw-alder",
+      "name": "SW Alder St",
+      "x": 1720,
+      "y": 1310,
+      "lines": ["193", "194", "195"],
+      "accessible": true,
+      "label": {
+        "x": 1756,
+        "y": 1314,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "art-museum",
+      "name": "Art Museum/SW Jefferson",
+      "x": 1720,
+      "y": 1465,
+      "lines": ["193", "194", "195"],
+      "accessible": true,
+      "label": {
+        "x": 1684,
+        "y": 1469,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sw-clay",
+      "name": "SW Clay St",
+      "x": 1720,
+      "y": 1530,
+      "lines": ["193", "194", "195"],
+      "accessible": true,
+      "label": {
+        "x": 1684,
+        "y": 1534,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "sw-park",
+      "name": "SW Park Ave",
+      "x": 1880,
+      "y": 1600,
+      "lines": ["193", "194", "195"],
+      "accessible": true,
+      "label": {
+        "x": 1880,
+        "y": 1644,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sw-3rd-harrison",
+      "name": "SW 3rd & Harrison",
+      "x": 2110,
+      "y": 1600,
+      "lines": ["193", "194", "195"],
+      "accessible": true,
+      "label": {
+        "x": 2110,
+        "y": 1644,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sw-harrison",
+      "name": "SW Harrison St",
+      "x": 2230,
+      "y": 1690,
+      "lines": ["193", "194", "195"],
+      "accessible": true,
+      "label": {
+        "x": 2266,
+        "y": 1694,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "river-pkwy-moody",
+      "name": "S River Pkwy & Moody",
+      "x": 2230,
+      "y": 1765,
+      "lines": ["193", "194", "195"],
+      "accessible": true,
+      "label": {
+        "x": 2266,
+        "y": 1769,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ohsu-plaza-gibbs",
+      "name": "OHSU Plaza/S Gibbs",
+      "x": 2340,
+      "y": 1970,
+      "lines": ["193"],
+      "accessible": true,
+      "label": {
+        "x": 2366,
+        "y": 1974,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "s-gaines-lane",
+      "name": "S Gaines/Lane",
+      "x": 2340,
+      "y": 2050,
+      "lines": ["193"],
+      "accessible": true,
+      "label": {
+        "x": 2366,
+        "y": 2054,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "s-lowell-bond",
+      "name": "S Lowell & Bond",
+      "x": 2340,
+      "y": 2130,
+      "lines": ["193"],
+      "accessible": true,
+      "terminal": true,
+      "label": {
+        "x": 2366,
+        "y": 2134,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "n-ross",
+      "name": "N Broadway/Weidler & Ross",
+      "x": 2480,
+      "y": 866,
+      "lines": ["194", "195"],
+      "accessible": true,
+      "label": {
+        "x": 2480,
+        "y": 832,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ne-2nd",
+      "name": "NE Broadway/Weidler & 2nd",
+      "x": 2570,
+      "y": 866,
+      "lines": ["194", "195"],
+      "accessible": true,
+      "label": {
+        "x": 2570,
+        "y": 908,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ne-grand-broadway",
+      "name": "NE Grand & Broadway/Weidler",
+      "x": 2645,
+      "y": 866,
+      "lines": ["194", "195"],
+      "accessible": true,
+      "label": {
+        "x": 2640,
+        "y": 832,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ne-grand-multnomah",
+      "name": "NE Grand & Multnomah",
+      "x": 2694,
+      "y": 935,
+      "lines": ["195"],
+      "accessible": true,
+      "label": {
+        "x": 2668,
+        "y": 939,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "ne-7th-halsey",
+      "name": "NE 7th & Halsey",
+      "x": 2800,
+      "y": 925,
+      "lines": ["194"],
+      "accessible": true,
+      "label": {
+        "x": 2826,
+        "y": 929,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ne-oregon-grand",
+      "name": "NE Oregon & Grand",
+      "x": 2753,
+      "y": 1097,
+      "lines": ["194"],
+      "accessible": true,
+      "label": {
+        "x": 2779,
+        "y": 1101,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ne-hoyt",
+      "name": "NE Hoyt St",
+      "x": 2700,
+      "y": 1210,
+      "lines": ["194", "195"],
+      "accessible": true,
+      "label": {
+        "x": 2730,
+        "y": 1214,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "e-burnside",
+      "name": "E Burnside St",
+      "x": 2700,
+      "y": 1295,
+      "lines": ["194", "195"],
+      "accessible": true,
+      "label": {
+        "x": 2730,
+        "y": 1299,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "se-stark",
+      "name": "SE Stark St",
+      "x": 2700,
+      "y": 1380,
+      "lines": ["194", "195"],
+      "accessible": true,
+      "label": {
+        "x": 2730,
+        "y": 1384,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "se-morrison-belmont",
+      "name": "SE Morrison/Belmont",
+      "x": 2700,
+      "y": 1465,
+      "lines": ["194", "195"],
+      "accessible": true,
+      "label": {
+        "x": 2730,
+        "y": 1469,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "se-taylor",
+      "name": "SE Taylor St",
+      "x": 2700,
+      "y": 1550,
+      "lines": ["194", "195"],
+      "accessible": true,
+      "label": {
+        "x": 2730,
+        "y": 1554,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "se-hawthorne",
+      "name": "SE Hawthorne Blvd",
+      "x": 2700,
+      "y": 1635,
+      "lines": ["194", "195"],
+      "accessible": true,
+      "label": {
+        "x": 2730,
+        "y": 1639,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "se-mill",
+      "name": "SE Mill St",
+      "x": 2700,
+      "y": 1720,
+      "lines": ["194", "195"],
+      "accessible": true,
+      "label": {
+        "x": 2730,
+        "y": 1724,
+        "anchor": "start"
+      }
+    }
+  ],
+  "badges": [
+    {
+      "line": "100",
+      "num": "BL",
+      "x": 220,
+      "y": 1430,
+      "color": "#1359AE",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "90",
+      "num": "RD",
+      "x": 460,
+      "y": 1444,
+      "color": "#C41F3E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "190",
+      "num": "YL",
+      "x": 2344,
+      "y": 570,
+      "color": "#FFC52F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "200",
+      "num": "GR",
+      "x": 3192,
+      "y": 1300,
+      "color": "#008342",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "290",
+      "num": "OR",
+      "x": 2744,
+      "y": 2200,
+      "color": "#D05F27",
+      "textColor": "#000000"
+    },
+    {
+      "line": "203",
+      "num": "WES",
+      "x": 1182,
+      "y": 1575,
+      "color": "#6E6E6E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "193",
+      "num": "NS",
+      "x": 1475,
+      "y": 898,
+      "color": "#72A130",
+      "textColor": "#000000"
+    },
+    {
+      "line": "194",
+      "num": "A",
+      "x": 2100,
+      "y": 826,
+      "color": "#D91965",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "195",
+      "num": "B",
+      "x": 2100,
+      "y": 908,
+      "color": "#4650BE",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "100": [
+      "hatfield-government-center",
+      "hillsboro-central",
+      "hillsboro-health-district",
+      "washington-se-12th",
+      "hillsboro-airport-fairgrounds",
+      "hawthorn-farm",
+      "orenco",
+      "quatama",
+      "willow-creek",
+      "elmonica",
+      "merlo",
+      "beaverton-creek",
+      "millikan-way",
+      "beaverton-central",
+      "beaverton-tc",
+      "sunset-tc",
+      "washington-park",
+      "goose-hollow",
+      "providence-park",
+      "library-galleria",
+      "pioneer-square",
+      "morrison-yamhill",
+      "oak-sw-1st",
+      "old-town-chinatown",
+      "rose-quarter",
+      "convention-center",
+      "ne-7th",
+      "lloyd-center",
+      "hollywood",
+      "ne-60th",
+      "ne-82nd",
+      "gateway-tc",
+      "e-102nd",
+      "e-122nd",
+      "e-148th",
+      "e-162nd",
+      "e-172nd",
+      "e-181st",
+      "rockwood-e-188th",
+      "ruby-junction-e-197th",
+      "civic-drive",
+      "gresham-city-hall",
+      "gresham-central-tc",
+      "cleveland"
+    ],
+    "90": [
+      "hillsboro-airport-fairgrounds",
+      "hawthorn-farm",
+      "orenco",
+      "quatama",
+      "willow-creek",
+      "elmonica",
+      "merlo",
+      "beaverton-creek",
+      "millikan-way",
+      "beaverton-central",
+      "beaverton-tc",
+      "sunset-tc",
+      "washington-park",
+      "goose-hollow",
+      "providence-park",
+      "library-galleria",
+      "pioneer-square",
+      "morrison-yamhill",
+      "oak-sw-1st",
+      "old-town-chinatown",
+      "rose-quarter",
+      "convention-center",
+      "ne-7th",
+      "lloyd-center",
+      "hollywood",
+      "ne-60th",
+      "ne-82nd",
+      "gateway-tc",
+      "parkrose-sumner-tc",
+      "cascades",
+      "mt-hood",
+      "portland-airport"
+    ],
+    "190": [
+      "psu-south",
+      "psu-urban-center",
+      "city-hall",
+      "pioneer-square",
+      "sw-pine-oak",
+      "nw-davis-couch",
+      "union-station",
+      "rose-quarter",
+      "albina-mississippi",
+      "overlook-park",
+      "n-prescott",
+      "n-killingsworth",
+      "rosa-parks",
+      "n-lombard-tc",
+      "kenton",
+      "delta-park-vanport",
+      "expo-center"
+    ],
+    "290": [
+      "union-station",
+      "nw-davis-couch",
+      "sw-pine-oak",
+      "pioneer-square",
+      "city-hall",
+      "psu-urban-center",
+      "psu-south",
+      "lincoln-sw-3rd",
+      "south-waterfront",
+      "omsi-se-water",
+      "clinton-se-12th",
+      "se-17th-rhine",
+      "se-17th-holgate",
+      "se-bybee",
+      "se-tacoma-johnson-creek",
+      "milwaukie-main",
+      "se-park"
+    ],
+    "200": [
+      "gateway-tc",
+      "se-main",
+      "se-division",
+      "se-powell",
+      "se-holgate",
+      "lents-se-foster",
+      "se-flavel",
+      "se-fuller",
+      "clackamas-town-center-tc"
+    ],
+    "203": ["beaverton-tc", "hall-nimbus", "tigard-tc", "tualatin", "wilsonville"],
+    "193": [
+      "nw-23rd-marshall",
+      "nw-22nd",
+      "nw-21st",
+      "nw-18th",
+      "nw-13th-14th",
+      "nw-10th-northrup",
+      "nw-johnson",
+      "nw-glisan",
+      "nw-couch",
+      "sw-alder",
+      "library-galleria",
+      "art-museum",
+      "sw-clay",
+      "sw-park",
+      "psu-urban-center",
+      "sw-3rd-harrison",
+      "sw-harrison",
+      "river-pkwy-moody",
+      "south-waterfront",
+      "ohsu-plaza-gibbs",
+      "s-gaines-lane",
+      "s-lowell-bond"
+    ],
+    "194": [
+      "nw-10th-northrup",
+      "n-ross",
+      "ne-2nd",
+      "ne-grand-broadway",
+      "ne-7th-halsey",
+      "ne-7th",
+      "ne-oregon-grand",
+      "ne-hoyt",
+      "e-burnside",
+      "se-stark",
+      "se-morrison-belmont",
+      "se-taylor",
+      "se-hawthorne",
+      "se-mill",
+      "omsi-se-water",
+      "south-waterfront",
+      "river-pkwy-moody",
+      "sw-harrison",
+      "sw-3rd-harrison",
+      "psu-urban-center",
+      "sw-park",
+      "sw-clay",
+      "art-museum",
+      "library-galleria",
+      "sw-alder",
+      "nw-couch",
+      "nw-glisan",
+      "nw-johnson"
+    ],
+    "195": [
+      "nw-10th-northrup",
+      "n-ross",
+      "ne-2nd",
+      "ne-grand-broadway",
+      "ne-grand-multnomah",
+      "convention-center",
+      "ne-hoyt",
+      "e-burnside",
+      "se-stark",
+      "se-morrison-belmont",
+      "se-taylor",
+      "se-hawthorne",
+      "se-mill",
+      "omsi-se-water",
+      "south-waterfront",
+      "river-pkwy-moody",
+      "sw-harrison",
+      "sw-3rd-harrison",
+      "psu-urban-center",
+      "sw-park",
+      "sw-clay",
+      "art-museum",
+      "library-galleria",
+      "sw-alder",
+      "nw-couch",
+      "nw-glisan",
+      "nw-johnson"
+    ]
+  },
+  "stationAliases": {
+    "id:9848": "hatfield-government-center",
+    "id:station-108": "hillsboro-central",
+    "id:9845": "hillsboro-central",
+    "id:9846": "hillsboro-central",
+    "id:9954": "hillsboro-central",
+    "id:8181": "hillsboro-central",
+    "id:2672": "hillsboro-central",
+    "id:9955": "hillsboro-central",
+    "id:9956": "hillsboro-central",
+    "id:station-107": "hillsboro-health-district",
+    "id:9843": "hillsboro-health-district",
+    "id:9844": "hillsboro-health-district",
+    "id:station-106": "washington-se-12th",
+    "id:9841": "washington-se-12th",
+    "id:9842": "washington-se-12th",
+    "id:station-104": "hillsboro-airport-fairgrounds",
+    "id:9837": "hillsboro-airport-fairgrounds",
+    "id:9838": "hillsboro-airport-fairgrounds",
+    "id:station-105": "hawthorn-farm",
+    "id:9839": "hawthorn-farm",
+    "id:9840": "hawthorn-farm",
+    "id:station-103": "orenco",
+    "id:9835": "orenco",
+    "id:9836": "orenco",
+    "id:station-102": "quatama",
+    "id:9833": "quatama",
+    "id:9834": "quatama",
+    "id:station-101": "willow-creek",
+    "id:9831": "willow-creek",
+    "id:9832": "willow-creek",
+    "id:9869": "willow-creek",
+    "id:9610": "willow-creek",
+    "id:9871": "willow-creek",
+    "id:9621": "willow-creek",
+    "id:9870": "willow-creek",
+    "id:station-100": "elmonica",
+    "id:9829": "elmonica",
+    "id:9830": "elmonica",
+    "id:station-99": "merlo",
+    "id:9827": "merlo",
+    "id:9828": "merlo",
+    "id:station-95": "beaverton-creek",
+    "id:9819": "beaverton-creek",
+    "id:9822": "beaverton-creek",
+    "id:station-98": "millikan-way",
+    "id:9825": "millikan-way",
+    "id:9826": "millikan-way",
+    "id:station-97": "beaverton-central",
+    "id:9823": "beaverton-central",
+    "id:9824": "beaverton-central",
+    "id:station-96": "beaverton-tc",
+    "id:9818": "beaverton-tc",
+    "id:9821": "beaverton-tc",
+    "id:13066": "beaverton-tc",
+    "id:9982": "beaverton-tc",
+    "id:14721": "beaverton-tc",
+    "id:station-143": "sunset-tc",
+    "id:9624": "sunset-tc",
+    "id:9969": "sunset-tc",
+    "id:9970": "sunset-tc",
+    "id:9625": "sunset-tc",
+    "id:11939": "sunset-tc",
+    "id:station-113": "washington-park",
+    "id:10120": "washington-park",
+    "id:10121": "washington-park",
+    "id:station-112": "goose-hollow",
+    "id:10117": "goose-hollow",
+    "id:10118": "goose-hollow",
+    "id:station-93": "providence-park",
+    "id:9757": "providence-park",
+    "id:9758": "providence-park",
+    "id:8333": "library-galleria",
+    "id:8384": "library-galleria",
+    "id:10767": "library-galleria",
+    "id:9633": "library-galleria",
+    "id:8334": "pioneer-square",
+    "id:8383": "pioneer-square",
+    "id:7777": "pioneer-square",
+    "id:7646": "pioneer-square",
+    "id:8336": "morrison-yamhill",
+    "id:8381": "morrison-yamhill",
+    "id:station-138": "oak-sw-1st",
+    "id:8337": "oak-sw-1st",
+    "id:8380": "oak-sw-1st",
+    "id:station-110": "old-town-chinatown",
+    "id:8339": "old-town-chinatown",
+    "id:8378": "old-town-chinatown",
+    "id:station-137": "rose-quarter",
+    "id:station-88": "rose-quarter",
+    "id:8340": "rose-quarter",
+    "id:8377": "rose-quarter",
+    "id:11507": "rose-quarter",
+    "id:11508": "rose-quarter",
+    "id:1097": "rose-quarter",
+    "id:2592": "rose-quarter",
+    "id:11813": "rose-quarter",
+    "id:11814": "rose-quarter",
+    "id:11817": "rose-quarter",
+    "id:7763": "union-station",
+    "id:7601": "union-station",
+    "id:9299": "nw-davis-couch",
+    "id:9303": "nw-davis-couch",
+    "id:7787": "sw-pine-oak",
+    "id:7627": "sw-pine-oak",
+    "id:13123": "city-hall",
+    "id:7608": "city-hall",
+    "id:7774": "psu-urban-center",
+    "id:7618": "psu-urban-center",
+    "id:10764": "psu-urban-center",
+    "id:10763": "psu-urban-center",
+    "id:10762": "psu-urban-center",
+    "id:10293": "psu-south",
+    "id:7606": "psu-south",
+    "id:station-89": "albina-mississippi",
+    "id:11506": "albina-mississippi",
+    "id:11509": "albina-mississippi",
+    "id:station-87": "overlook-park",
+    "id:11505": "overlook-park",
+    "id:11510": "overlook-park",
+    "id:station-90": "n-prescott",
+    "id:11504": "n-prescott",
+    "id:11511": "n-prescott",
+    "id:station-91": "n-killingsworth",
+    "id:11503": "n-killingsworth",
+    "id:11512": "n-killingsworth",
+    "id:station-86": "rosa-parks",
+    "id:11502": "rosa-parks",
+    "id:11513": "rosa-parks",
+    "id:station-85": "n-lombard-tc",
+    "id:11501": "n-lombard-tc",
+    "id:11514": "n-lombard-tc",
+    "id:3506": "n-lombard-tc",
+    "id:3507": "n-lombard-tc",
+    "id:station-84": "kenton",
+    "id:11500": "kenton",
+    "id:11515": "kenton",
+    "id:station-92": "delta-park-vanport",
+    "id:11499": "delta-park-vanport",
+    "id:11516": "delta-park-vanport",
+    "id:11498": "expo-center",
+    "id:station-2551": "lincoln-sw-3rd",
+    "id:13710": "lincoln-sw-3rd",
+    "id:13729": "lincoln-sw-3rd",
+    "id:station-2552": "south-waterfront",
+    "id:13711": "south-waterfront",
+    "id:13728": "south-waterfront",
+    "id:13602": "south-waterfront",
+    "id:13601": "south-waterfront",
+    "id:station-2553": "omsi-se-water",
+    "id:13712": "omsi-se-water",
+    "id:13727": "omsi-se-water",
+    "id:13709": "omsi-se-water",
+    "id:13615": "omsi-se-water",
+    "id:station-2554": "clinton-se-12th",
+    "id:13713": "clinton-se-12th",
+    "id:13726": "clinton-se-12th",
+    "id:station-2555": "se-17th-rhine",
+    "id:13714": "se-17th-rhine",
+    "id:13725": "se-17th-rhine",
+    "id:station-2556": "se-17th-holgate",
+    "id:13715": "se-17th-holgate",
+    "id:13724": "se-17th-holgate",
+    "id:station-2557": "se-bybee",
+    "id:13716": "se-bybee",
+    "id:13723": "se-bybee",
+    "id:station-2558": "se-tacoma-johnson-creek",
+    "id:13717": "se-tacoma-johnson-creek",
+    "id:13722": "se-tacoma-johnson-creek",
+    "id:station-2559": "milwaukie-main",
+    "id:13718": "milwaukie-main",
+    "id:13721": "milwaukie-main",
+    "id:13720": "se-park",
+    "id:station-119": "convention-center",
+    "id:8341": "convention-center",
+    "id:8376": "convention-center",
+    "id:2175": "convention-center",
+    "id:station-120": "ne-7th",
+    "id:8342": "ne-7th",
+    "id:8375": "ne-7th",
+    "id:13611": "ne-7th",
+    "id:station-121": "lloyd-center",
+    "id:8343": "lloyd-center",
+    "id:8374": "lloyd-center",
+    "id:station-122": "hollywood",
+    "id:8344": "hollywood",
+    "id:8373": "hollywood",
+    "id:14145": "hollywood",
+    "id:14144": "hollywood",
+    "id:station-136": "ne-60th",
+    "id:8345": "ne-60th",
+    "id:8372": "ne-60th",
+    "id:station-123": "ne-82nd",
+    "id:8346": "ne-82nd",
+    "id:8371": "ne-82nd",
+    "id:station-135": "gateway-tc",
+    "id:8347": "gateway-tc",
+    "id:8370": "gateway-tc",
+    "id:14250": "gateway-tc",
+    "id:14641": "gateway-tc",
+    "id:10864": "gateway-tc",
+    "id:station-134": "e-102nd",
+    "id:8348": "e-102nd",
+    "id:8369": "e-102nd",
+    "id:station-133": "e-122nd",
+    "id:8349": "e-122nd",
+    "id:8368": "e-122nd",
+    "id:station-124": "e-148th",
+    "id:8350": "e-148th",
+    "id:8367": "e-148th",
+    "id:station-125": "e-162nd",
+    "id:8351": "e-162nd",
+    "id:8366": "e-162nd",
+    "id:station-132": "e-172nd",
+    "id:8352": "e-172nd",
+    "id:8365": "e-172nd",
+    "id:station-126": "e-181st",
+    "id:8353": "e-181st",
+    "id:8364": "e-181st",
+    "id:station-127": "rockwood-e-188th",
+    "id:8354": "rockwood-e-188th",
+    "id:8363": "rockwood-e-188th",
+    "id:station-128": "ruby-junction-e-197th",
+    "id:8355": "ruby-junction-e-197th",
+    "id:8362": "ruby-junction-e-197th",
+    "id:station-2566": "civic-drive",
+    "id:13449": "civic-drive",
+    "id:13450": "civic-drive",
+    "id:station-129": "gresham-city-hall",
+    "id:8356": "gresham-city-hall",
+    "id:8361": "gresham-city-hall",
+    "id:station-130": "gresham-central-tc",
+    "id:8357": "gresham-central-tc",
+    "id:8360": "gresham-central-tc",
+    "id:2253": "gresham-central-tc",
+    "id:10858": "gresham-central-tc",
+    "id:8199": "gresham-central-tc",
+    "id:10859": "gresham-central-tc",
+    "id:14233": "gresham-central-tc",
+    "id:8359": "cleveland",
+    "id:station-144": "parkrose-sumner-tc",
+    "id:10572": "parkrose-sumner-tc",
+    "id:10573": "parkrose-sumner-tc",
+    "id:10856": "parkrose-sumner-tc",
+    "id:10850": "parkrose-sumner-tc",
+    "id:station-111": "cascades",
+    "id:10574": "cascades",
+    "id:10575": "cascades",
+    "id:station-145": "mt-hood",
+    "id:10576": "mt-hood",
+    "id:10577": "mt-hood",
+    "id:10579": "portland-airport",
+    "id:13504": "portland-airport",
+    "id:station-1522": "se-main",
+    "id:13124": "se-main",
+    "id:13139": "se-main",
+    "id:station-1521": "se-division",
+    "id:13125": "se-division",
+    "id:13138": "se-division",
+    "id:station-1520": "se-powell",
+    "id:13126": "se-powell",
+    "id:13137": "se-powell",
+    "id:station-1519": "se-holgate",
+    "id:13127": "se-holgate",
+    "id:13136": "se-holgate",
+    "id:station-1518": "lents-se-foster",
+    "id:13128": "lents-se-foster",
+    "id:13135": "lents-se-foster",
+    "id:station-1517": "se-flavel",
+    "id:13129": "se-flavel",
+    "id:13134": "se-flavel",
+    "id:station-1515": "se-fuller",
+    "id:13130": "se-fuller",
+    "id:13133": "se-fuller",
+    "id:13132": "clackamas-town-center-tc",
+    "id:13248": "clackamas-town-center-tc",
+    "id:13067": "hall-nimbus",
+    "id:station-2563": "tigard-tc",
+    "id:13068": "tigard-tc",
+    "id:13073": "tigard-tc",
+    "id:8209": "tigard-tc",
+    "id:5846": "tigard-tc",
+    "id:8210": "tigard-tc",
+    "id:14646": "tigard-tc",
+    "id:10180": "tigard-tc",
+    "id:13069": "tualatin",
+    "id:13070": "wilsonville",
+    "id:8989": "nw-23rd-marshall",
+    "id:10778": "nw-22nd",
+    "id:3596": "nw-22nd",
+    "id:10777": "nw-21st",
+    "id:3595": "nw-21st",
+    "id:10776": "nw-18th",
+    "id:10751": "nw-18th",
+    "id:10775": "nw-13th-14th",
+    "id:10752": "nw-13th-14th",
+    "id:12796": "nw-10th-northrup",
+    "id:13604": "nw-10th-northrup",
+    "id:13620": "nw-10th-northrup",
+    "id:13606": "nw-10th-northrup",
+    "id:10773": "nw-johnson",
+    "id:10753": "nw-johnson",
+    "id:10772": "nw-glisan",
+    "id:10754": "nw-glisan",
+    "id:10770": "nw-couch",
+    "id:10756": "nw-couch",
+    "id:10768": "sw-alder",
+    "id:9600": "sw-alder",
+    "id:6493": "art-museum",
+    "id:10759": "art-museum",
+    "id:10765": "sw-clay",
+    "id:10760": "sw-clay",
+    "id:10766": "sw-park",
+    "id:11011": "sw-park",
+    "id:12382": "sw-3rd-harrison",
+    "id:12375": "sw-3rd-harrison",
+    "id:12380": "sw-harrison",
+    "id:12377": "sw-harrison",
+    "id:12379": "river-pkwy-moody",
+    "id:12378": "river-pkwy-moody",
+    "id:12883": "ohsu-plaza-gibbs",
+    "id:12760": "ohsu-plaza-gibbs",
+    "id:12882": "s-gaines-lane",
+    "id:12880": "s-gaines-lane",
+    "id:12881": "s-lowell-bond",
+    "id:13607": "n-ross",
+    "id:13619": "n-ross",
+    "id:13608": "ne-2nd",
+    "id:13618": "ne-2nd",
+    "id:13609": "ne-grand-broadway",
+    "id:13617": "ne-grand-broadway",
+    "id:9343": "ne-grand-multnomah",
+    "id:13610": "ne-7th-halsey",
+    "id:13612": "ne-oregon-grand",
+    "id:5912": "ne-hoyt",
+    "id:2169": "ne-hoyt",
+    "id:5901": "e-burnside",
+    "id:2167": "e-burnside",
+    "id:13613": "se-stark",
+    "id:13597": "se-stark",
+    "id:13584": "se-morrison-belmont",
+    "id:11484": "se-morrison-belmont",
+    "id:13585": "se-taylor",
+    "id:11483": "se-taylor",
+    "id:13614": "se-hawthorne",
+    "id:13616": "se-hawthorne",
+    "id:5933": "se-mill",
+    "id:2171": "se-mill"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 4400,
+      "minY": 60,
+      "maxY": 2500
+    },
+    "minZoom": 0.4,
+    "maxZoom": 6
+  },
+  "geoProjection": {
+    "refLonWest": -122.989693,
+    "refLonEast": -122.409941,
+    "refXWest": 100,
+    "refXEast": 4210,
+    "refLatNorth": 45.606,
+    "refLatSouth": 45.4307,
+    "refYNorth": 130,
+    "refYSouth": 2430
+  },
+  "stationIndex": [
+    {
+      "id": "station-89",
+      "schematicId": "albina-mississippi",
+      "name": "Albina/Mississippi",
+      "lat": 45.539555,
+      "lon": -122.675497,
+      "lines": ["190"],
+      "platformIds": ["11506", "11509"],
+      "departureRouteIds": ["190"]
+    },
+    {
+      "id": "art-museum",
+      "schematicId": "art-museum",
+      "name": "Art Museum/SW Jefferson",
+      "lat": 45.516402,
+      "lon": -122.685301,
+      "lines": ["193", "194", "195"],
+      "platformIds": ["10759", "6493"],
+      "departureRouteIds": ["193", "194", "195"]
+    },
+    {
+      "id": "station-97",
+      "schematicId": "beaverton-central",
+      "name": "Beaverton Central",
+      "lat": 45.490463,
+      "lon": -122.807104,
+      "lines": ["100", "90"],
+      "platformIds": ["9823", "9824"],
+      "departureRouteIds": ["100", "90"]
+    },
+    {
+      "id": "station-95",
+      "schematicId": "beaverton-creek",
+      "name": "Beaverton Creek",
+      "lat": 45.500417,
+      "lon": -122.833055,
+      "lines": ["100", "90"],
+      "platformIds": ["9819", "9822"],
+      "departureRouteIds": ["100", "90"]
+    },
+    {
+      "id": "beaverton-tc",
+      "schematicId": "beaverton-tc",
+      "name": "Beaverton Transit Center",
+      "lat": 45.49064,
+      "lon": -122.801157,
+      "lines": ["100", "203", "90"],
+      "platformIds": ["13066", "14721", "9818", "9821", "9982"],
+      "departureRouteIds": ["100", "19", "203", "288", "52", "54", "57", "76", "78", "88", "90"]
+    },
+    {
+      "id": "station-111",
+      "schematicId": "cascades",
+      "name": "Cascades",
+      "lat": 45.572233,
+      "lon": -122.557995,
+      "lines": ["90"],
+      "platformIds": ["10574", "10575"],
+      "departureRouteIds": ["90"]
+    },
+    {
+      "id": "city-hall",
+      "schematicId": "city-hall",
+      "name": "City Hall/SW Madison",
+      "lat": 45.515633,
+      "lon": -122.680381,
+      "lines": ["190", "290"],
+      "platformIds": ["13123", "7608"],
+      "departureRouteIds": ["190", "290", "291", "293"]
+    },
+    {
+      "id": "station-2566",
+      "schematicId": "civic-drive",
+      "name": "Civic Drive",
+      "lat": 45.508106,
+      "lon": -122.44151,
+      "lines": ["100"],
+      "platformIds": ["13449", "13450"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "clackamas-town-center-tc",
+      "schematicId": "clackamas-town-center-tc",
+      "name": "Clackamas Town Center Transit Center",
+      "lat": 45.435721,
+      "lon": -122.567769,
+      "lines": ["200"],
+      "platformIds": ["13132", "13248"],
+      "departureRouteIds": ["155", "156", "200", "29", "30", "31", "33", "40", "71", "72", "79"]
+    },
+    {
+      "id": "8359",
+      "schematicId": "cleveland",
+      "name": "Cleveland Ave",
+      "lat": 45.501772,
+      "lon": -122.41845,
+      "lines": ["100"],
+      "platformIds": ["8359"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "station-2554",
+      "schematicId": "clinton-se-12th",
+      "name": "Clinton St/SE 12th Ave",
+      "lat": 45.502762,
+      "lon": -122.653222,
+      "lines": ["290"],
+      "platformIds": ["13713", "13726"],
+      "departureRouteIds": ["290"]
+    },
+    {
+      "id": "convention-center",
+      "schematicId": "convention-center",
+      "name": "Convention Center",
+      "lat": 45.529728,
+      "lon": -122.660582,
+      "lines": ["100", "195", "90"],
+      "platformIds": ["2175", "8341", "8376"],
+      "departureRouteIds": ["100", "195", "6", "90"]
+    },
+    {
+      "id": "station-92",
+      "schematicId": "delta-park-vanport",
+      "name": "Delta Park/Vanport",
+      "lat": 45.596122,
+      "lon": -122.685623,
+      "lines": ["190"],
+      "platformIds": ["11499", "11516"],
+      "departureRouteIds": ["190"]
+    },
+    {
+      "id": "station-134",
+      "schematicId": "e-102nd",
+      "name": "E 102nd Ave",
+      "lat": 45.522636,
+      "lon": -122.558279,
+      "lines": ["100"],
+      "platformIds": ["8348", "8369"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "station-133",
+      "schematicId": "e-122nd",
+      "name": "E 122nd Ave",
+      "lat": 45.522501,
+      "lon": -122.537763,
+      "lines": ["100"],
+      "platformIds": ["8349", "8368"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "station-124",
+      "schematicId": "e-148th",
+      "name": "E 148th Ave",
+      "lat": 45.52229,
+      "lon": -122.510651,
+      "lines": ["100"],
+      "platformIds": ["8350", "8367"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "station-125",
+      "schematicId": "e-162nd",
+      "name": "E 162nd Ave",
+      "lat": 45.522169,
+      "lon": -122.496463,
+      "lines": ["100"],
+      "platformIds": ["8351", "8366"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "station-132",
+      "schematicId": "e-172nd",
+      "name": "E 172nd Ave",
+      "lat": 45.522094,
+      "lon": -122.486156,
+      "lines": ["100"],
+      "platformIds": ["8352", "8365"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "station-126",
+      "schematicId": "e-181st",
+      "name": "E 181st Ave",
+      "lat": 45.521998,
+      "lon": -122.477108,
+      "lines": ["100"],
+      "platformIds": ["8353", "8364"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "e-burnside",
+      "schematicId": "e-burnside",
+      "name": "E Burnside St",
+      "lat": 45.52281,
+      "lon": -122.660621,
+      "lines": ["194", "195"],
+      "platformIds": ["2167", "5901"],
+      "departureRouteIds": ["194", "195", "6"]
+    },
+    {
+      "id": "station-100",
+      "schematicId": "elmonica",
+      "name": "Elmonica/SW 170th Ave",
+      "lat": 45.509955,
+      "lon": -122.851463,
+      "lines": ["100", "90"],
+      "platformIds": ["9829", "9830"],
+      "departureRouteIds": ["100", "90"]
+    },
+    {
+      "id": "11498",
+      "schematicId": "expo-center",
+      "name": "Expo Center",
+      "lat": 45.605354,
+      "lon": -122.685706,
+      "lines": ["190"],
+      "platformIds": ["11498"],
+      "departureRouteIds": ["190"]
+    },
+    {
+      "id": "gateway-tc",
+      "schematicId": "gateway-tc",
+      "name": "Gateway/NE 99th Ave Transit Center",
+      "lat": 45.5299,
+      "lon": -122.563177,
+      "lines": ["100", "200", "90"],
+      "platformIds": ["10864", "14250", "14641", "8347", "8370"],
+      "departureRouteIds": [
+        "100",
+        "15",
+        "19",
+        "200",
+        "22",
+        "23",
+        "24",
+        "25",
+        "287",
+        "292",
+        "87",
+        "90"
+      ]
+    },
+    {
+      "id": "station-112",
+      "schematicId": "goose-hollow",
+      "name": "Goose Hollow/SW Jefferson",
+      "lat": 45.518113,
+      "lon": -122.693817,
+      "lines": ["100", "90"],
+      "platformIds": ["10117", "10118"],
+      "departureRouteIds": ["100", "90"]
+    },
+    {
+      "id": "gresham-central-tc",
+      "schematicId": "gresham-central-tc",
+      "name": "Gresham Central Transit Center",
+      "lat": 45.50287,
+      "lon": -122.42659,
+      "lines": ["100"],
+      "platformIds": ["10858", "10859", "14233", "2253", "8199", "8357", "8360"],
+      "departureRouteIds": ["100", "2", "20", "21", "287", "81", "84", "9"]
+    },
+    {
+      "id": "station-129",
+      "schematicId": "gresham-city-hall",
+      "name": "Gresham City Hall",
+      "lat": 45.505834,
+      "lon": -122.436056,
+      "lines": ["100"],
+      "platformIds": ["8356", "8361"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "13067",
+      "schematicId": "hall-nimbus",
+      "name": "Hall/Nimbus",
+      "lat": 45.457587,
+      "lon": -122.786997,
+      "lines": ["203"],
+      "platformIds": ["13067"],
+      "departureRouteIds": ["203"]
+    },
+    {
+      "id": "9848",
+      "schematicId": "hatfield-government-center",
+      "name": "Hatfield Government Center",
+      "lat": 45.522204,
+      "lon": -122.991022,
+      "lines": ["100"],
+      "platformIds": ["9848"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "station-105",
+      "schematicId": "hawthorn-farm",
+      "name": "Hawthorn Farm",
+      "lat": 45.529966,
+      "lon": -122.93075,
+      "lines": ["100", "90"],
+      "platformIds": ["9839", "9840"],
+      "departureRouteIds": ["100", "90"]
+    },
+    {
+      "id": "station-104",
+      "schematicId": "hillsboro-airport-fairgrounds",
+      "name": "Hillsboro Airport/Fairgrounds",
+      "lat": 45.526983,
+      "lon": -122.946154,
+      "lines": ["100", "90"],
+      "platformIds": ["9837", "9838"],
+      "departureRouteIds": ["100", "90"]
+    },
+    {
+      "id": "hillsboro-central",
+      "schematicId": "hillsboro-central",
+      "name": "Hillsboro Central/SE 3rd TC",
+      "lat": 45.521461,
+      "lon": -122.984683,
+      "lines": ["100"],
+      "platformIds": ["2672", "8181", "9845", "9846", "9954", "9955", "9956"],
+      "departureRouteIds": ["100", "46", "47", "48", "57"]
+    },
+    {
+      "id": "station-107",
+      "schematicId": "hillsboro-health-district",
+      "name": "Hillsboro Health District",
+      "lat": 45.521301,
+      "lon": -122.978373,
+      "lines": ["100"],
+      "platformIds": ["9843", "9844"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "hollywood",
+      "schematicId": "hollywood",
+      "name": "Hollywood/NE 42nd Ave",
+      "lat": 45.53387,
+      "lon": -122.620711,
+      "lines": ["100", "90"],
+      "platformIds": ["14144", "14145", "8344", "8373"],
+      "departureRouteIds": ["100", "287", "292", "77", "90"]
+    },
+    {
+      "id": "station-84",
+      "schematicId": "kenton",
+      "name": "Kenton/N Denver Ave",
+      "lat": 45.58386,
+      "lon": -122.685925,
+      "lines": ["190"],
+      "platformIds": ["11500", "11515"],
+      "departureRouteIds": ["190"]
+    },
+    {
+      "id": "station-1518",
+      "schematicId": "lents-se-foster",
+      "name": "Lents/SE Foster Rd",
+      "lat": 45.480437,
+      "lon": -122.566808,
+      "lines": ["200"],
+      "platformIds": ["13128", "13135"],
+      "departureRouteIds": ["200"]
+    },
+    {
+      "id": "library-galleria",
+      "schematicId": "library-galleria",
+      "name": "Library/Galleria",
+      "lat": 45.519207,
+      "lon": -122.682443,
+      "lines": ["100", "193", "194", "195", "90"],
+      "platformIds": ["10767", "8333", "8384", "9633"],
+      "departureRouteIds": ["100", "193", "194", "195", "90"]
+    },
+    {
+      "id": "station-2551",
+      "schematicId": "lincoln-sw-3rd",
+      "name": "Lincoln St/SW 3rd Ave",
+      "lat": 45.50792,
+      "lon": -122.680513,
+      "lines": ["290"],
+      "platformIds": ["13710", "13729"],
+      "departureRouteIds": ["290"]
+    },
+    {
+      "id": "station-121",
+      "schematicId": "lloyd-center",
+      "name": "Lloyd Center/NE 11th Ave",
+      "lat": 45.530107,
+      "lon": -122.653986,
+      "lines": ["100", "90"],
+      "platformIds": ["8343", "8374"],
+      "departureRouteIds": ["100", "90"]
+    },
+    {
+      "id": "station-99",
+      "schematicId": "merlo",
+      "name": "Merlo Rd/SW 158th Ave",
+      "lat": 45.505228,
+      "lon": -122.842148,
+      "lines": ["100", "90"],
+      "platformIds": ["9827", "9828"],
+      "departureRouteIds": ["100", "90"]
+    },
+    {
+      "id": "station-98",
+      "schematicId": "millikan-way",
+      "name": "Millikan Way",
+      "lat": 45.495262,
+      "lon": -122.821522,
+      "lines": ["100", "90"],
+      "platformIds": ["9825", "9826"],
+      "departureRouteIds": ["100", "90"]
+    },
+    {
+      "id": "station-2559",
+      "schematicId": "milwaukie-main",
+      "name": "Milwaukie/Main St",
+      "lat": 45.441226,
+      "lon": -122.639938,
+      "lines": ["290"],
+      "platformIds": ["13718", "13721"],
+      "departureRouteIds": ["290"]
+    },
+    {
+      "id": "morrison-yamhill",
+      "schematicId": "morrison-yamhill",
+      "name": "Morrison/Yamhill",
+      "lat": 45.517153,
+      "lon": -122.674172,
+      "lines": ["100", "90"],
+      "platformIds": ["8336", "8381"],
+      "departureRouteIds": ["100", "90"]
+    },
+    {
+      "id": "station-145",
+      "schematicId": "mt-hood",
+      "name": "Mt Hood Ave",
+      "lat": 45.57711,
+      "lon": -122.567146,
+      "lines": ["90"],
+      "platformIds": ["10576", "10577"],
+      "departureRouteIds": ["90"]
+    },
+    {
+      "id": "n-ross",
+      "schematicId": "n-ross",
+      "name": "N Broadway/Weidler & Ross",
+      "lat": 45.534433,
+      "lon": -122.669221,
+      "lines": ["194", "195"],
+      "platformIds": ["13607", "13619"],
+      "departureRouteIds": ["194", "195"]
+    },
+    {
+      "id": "station-91",
+      "schematicId": "n-killingsworth",
+      "name": "N Killingsworth St",
+      "lat": 45.562668,
+      "lon": -122.682243,
+      "lines": ["190"],
+      "platformIds": ["11503", "11512"],
+      "departureRouteIds": ["190"]
+    },
+    {
+      "id": "n-lombard-tc",
+      "schematicId": "n-lombard-tc",
+      "name": "N Lombard Transit Center",
+      "lat": 45.577024,
+      "lon": -122.682338,
+      "lines": ["190"],
+      "platformIds": ["11501", "11514", "3506", "3507"],
+      "departureRouteIds": ["190", "4", "75"]
+    },
+    {
+      "id": "station-90",
+      "schematicId": "n-prescott",
+      "name": "N Prescott St",
+      "lat": 45.555211,
+      "lon": -122.682302,
+      "lines": ["190"],
+      "platformIds": ["11504", "11511"],
+      "departureRouteIds": ["190"]
+    },
+    {
+      "id": "station-136",
+      "schematicId": "ne-60th",
+      "name": "NE 60th Ave",
+      "lat": 45.528627,
+      "lon": -122.603023,
+      "lines": ["100", "90"],
+      "platformIds": ["8345", "8372"],
+      "departureRouteIds": ["100", "90"]
+    },
+    {
+      "id": "13610",
+      "schematicId": "ne-7th-halsey",
+      "name": "NE 7th & Halsey",
+      "lat": 45.533339,
+      "lon": -122.658607,
+      "lines": ["194"],
+      "platformIds": ["13610"],
+      "departureRouteIds": ["194"]
+    },
+    {
+      "id": "ne-7th",
+      "schematicId": "ne-7th",
+      "name": "NE 7th Ave",
+      "lat": 45.530714,
+      "lon": -122.658623,
+      "lines": ["100", "194", "90"],
+      "platformIds": ["13611", "8342", "8375"],
+      "departureRouteIds": ["100", "194", "90"]
+    },
+    {
+      "id": "station-123",
+      "schematicId": "ne-82nd",
+      "name": "NE 82nd Ave",
+      "lat": 45.533349,
+      "lon": -122.578116,
+      "lines": ["100", "90"],
+      "platformIds": ["8346", "8371"],
+      "departureRouteIds": ["100", "90"]
+    },
+    {
+      "id": "ne-2nd",
+      "schematicId": "ne-2nd",
+      "name": "NE Broadway/Weidler & 2nd",
+      "lat": 45.534426,
+      "lon": -122.663835,
+      "lines": ["194", "195"],
+      "platformIds": ["13608", "13618"],
+      "departureRouteIds": ["194", "195"]
+    },
+    {
+      "id": "ne-grand-broadway",
+      "schematicId": "ne-grand-broadway",
+      "name": "NE Grand & Broadway/Weidler",
+      "lat": 45.53441,
+      "lon": -122.660223,
+      "lines": ["194", "195"],
+      "platformIds": ["13609", "13617"],
+      "departureRouteIds": ["194", "195"]
+    },
+    {
+      "id": "9343",
+      "schematicId": "ne-grand-multnomah",
+      "name": "NE Grand & Multnomah",
+      "lat": 45.531852,
+      "lon": -122.660555,
+      "lines": ["195"],
+      "platformIds": ["9343"],
+      "departureRouteIds": ["195"]
+    },
+    {
+      "id": "ne-hoyt",
+      "schematicId": "ne-hoyt",
+      "name": "NE Hoyt St",
+      "lat": 45.527516,
+      "lon": -122.660593,
+      "lines": ["194", "195"],
+      "platformIds": ["2169", "5912"],
+      "departureRouteIds": ["194", "195", "6"]
+    },
+    {
+      "id": "13612",
+      "schematicId": "ne-oregon-grand",
+      "name": "NE Oregon & Grand",
+      "lat": 45.528685,
+      "lon": -122.660504,
+      "lines": ["194"],
+      "platformIds": ["13612"],
+      "departureRouteIds": ["194"]
+    },
+    {
+      "id": "nw-10th-northrup",
+      "schematicId": "nw-10th-northrup",
+      "name": "NW 10th & Northrup",
+      "lat": 45.531535,
+      "lon": -122.68332,
+      "lines": ["193", "194", "195"],
+      "platformIds": ["12796", "13604", "13606", "13620"],
+      "departureRouteIds": ["193", "194", "195"]
+    },
+    {
+      "id": "nw-13th-14th",
+      "schematicId": "nw-13th-14th",
+      "name": "NW 13th/14th Ave",
+      "lat": 45.529997,
+      "lon": -122.684611,
+      "lines": ["193"],
+      "platformIds": ["10752", "10775"],
+      "departureRouteIds": ["193", "194", "195"]
+    },
+    {
+      "id": "nw-18th",
+      "schematicId": "nw-18th",
+      "name": "NW 18th Ave",
+      "lat": 45.529925,
+      "lon": -122.689587,
+      "lines": ["193"],
+      "platformIds": ["10751", "10776"],
+      "departureRouteIds": ["193"]
+    },
+    {
+      "id": "nw-21st",
+      "schematicId": "nw-21st",
+      "name": "NW 21st Ave",
+      "lat": 45.531346,
+      "lon": -122.694455,
+      "lines": ["193"],
+      "platformIds": ["10777", "3595"],
+      "departureRouteIds": ["193"]
+    },
+    {
+      "id": "nw-22nd",
+      "schematicId": "nw-22nd",
+      "name": "NW 22nd Ave",
+      "lat": 45.531308,
+      "lon": -122.696445,
+      "lines": ["193"],
+      "platformIds": ["10778", "3596"],
+      "departureRouteIds": ["193"]
+    },
+    {
+      "id": "8989",
+      "schematicId": "nw-23rd-marshall",
+      "name": "NW 23rd & Marshall",
+      "lat": 45.530612,
+      "lon": -122.698688,
+      "lines": ["193"],
+      "platformIds": ["8989"],
+      "departureRouteIds": ["15", "193"]
+    },
+    {
+      "id": "nw-couch",
+      "schematicId": "nw-couch",
+      "name": "NW Couch St",
+      "lat": 45.523784,
+      "lon": -122.682223,
+      "lines": ["193", "194", "195"],
+      "platformIds": ["10756", "10770"],
+      "departureRouteIds": ["193", "194", "195"]
+    },
+    {
+      "id": "nw-davis-couch",
+      "schematicId": "nw-davis-couch",
+      "name": "NW Davis/Couch",
+      "lat": 45.524405,
+      "lon": -122.676429,
+      "lines": ["190", "290"],
+      "platformIds": ["9299", "9303"],
+      "departureRouteIds": ["190", "287", "288", "290", "291", "292", "293"]
+    },
+    {
+      "id": "nw-glisan",
+      "schematicId": "nw-glisan",
+      "name": "NW Glisan St",
+      "lat": 45.526605,
+      "lon": -122.682297,
+      "lines": ["193", "194", "195"],
+      "platformIds": ["10754", "10772"],
+      "departureRouteIds": ["193", "194", "195"]
+    },
+    {
+      "id": "nw-johnson",
+      "schematicId": "nw-johnson",
+      "name": "NW Johnson St",
+      "lat": 45.528742,
+      "lon": -122.682374,
+      "lines": ["193", "194", "195"],
+      "platformIds": ["10753", "10773"],
+      "departureRouteIds": ["193", "194", "195"]
+    },
+    {
+      "id": "station-138",
+      "schematicId": "oak-sw-1st",
+      "name": "Oak/SW 1st Ave",
+      "lat": 45.520074,
+      "lon": -122.672346,
+      "lines": ["100", "90"],
+      "platformIds": ["8337", "8380"],
+      "departureRouteIds": ["100", "90"]
+    },
+    {
+      "id": "ohsu-plaza-gibbs",
+      "schematicId": "ohsu-plaza-gibbs",
+      "name": "OHSU Plaza/S Gibbs",
+      "lat": 45.499337,
+      "lon": -122.671815,
+      "lines": ["193"],
+      "platformIds": ["12760", "12883"],
+      "departureRouteIds": ["193", "35", "40"]
+    },
+    {
+      "id": "station-110",
+      "schematicId": "old-town-chinatown",
+      "name": "Old Town/Chinatown",
+      "lat": 45.524937,
+      "lon": -122.67141,
+      "lines": ["100", "90"],
+      "platformIds": ["8339", "8378"],
+      "departureRouteIds": ["100", "90"]
+    },
+    {
+      "id": "omsi-se-water",
+      "schematicId": "omsi-se-water",
+      "name": "OMSI/SE Water",
+      "lat": 45.507038,
+      "lon": -122.663345,
+      "lines": ["194", "195", "290"],
+      "platformIds": ["13615", "13709", "13712", "13727"],
+      "departureRouteIds": ["194", "195", "290"]
+    },
+    {
+      "id": "station-103",
+      "schematicId": "orenco",
+      "name": "Orenco",
+      "lat": 45.530278,
+      "lon": -122.915833,
+      "lines": ["100", "90"],
+      "platformIds": ["9835", "9836"],
+      "departureRouteIds": ["100", "90"]
+    },
+    {
+      "id": "station-87",
+      "schematicId": "overlook-park",
+      "name": "Overlook Park",
+      "lat": 45.548709,
+      "lon": -122.681011,
+      "lines": ["190"],
+      "platformIds": ["11505", "11510"],
+      "departureRouteIds": ["190"]
+    },
+    {
+      "id": "parkrose-sumner-tc",
+      "schematicId": "parkrose-sumner-tc",
+      "name": "Parkrose/Sumner Transit Center",
+      "lat": 45.558282,
+      "lon": -122.565304,
+      "lines": ["90"],
+      "platformIds": ["10572", "10573", "10850", "10856"],
+      "departureRouteIds": ["12", "21", "292", "71", "73", "87", "90"]
+    },
+    {
+      "id": "pioneer-square",
+      "schematicId": "pioneer-square",
+      "name": "Pioneer Square",
+      "lat": 45.518255,
+      "lon": -122.677934,
+      "lines": ["100", "190", "290", "90"],
+      "platformIds": ["7646", "7777", "8334", "8383"],
+      "departureRouteIds": ["100", "190", "290", "291", "293", "90"]
+    },
+    {
+      "id": "portland-airport",
+      "schematicId": "portland-airport",
+      "name": "Portland Int'l Airport",
+      "lat": 45.587584,
+      "lon": -122.5931,
+      "lines": ["90"],
+      "platformIds": ["10579", "13504"],
+      "departureRouteIds": ["292", "90"]
+    },
+    {
+      "id": "station-93",
+      "schematicId": "providence-park",
+      "name": "Providence Park",
+      "lat": 45.521577,
+      "lon": -122.689851,
+      "lines": ["100", "90"],
+      "platformIds": ["9757", "9758"],
+      "departureRouteIds": ["100", "90"]
+    },
+    {
+      "id": "psu-south",
+      "schematicId": "psu-south",
+      "name": "PSU South",
+      "lat": 45.509616,
+      "lon": -122.683593,
+      "lines": ["190", "290"],
+      "platformIds": ["10293", "7606"],
+      "departureRouteIds": ["190", "290"]
+    },
+    {
+      "id": "psu-urban-center",
+      "schematicId": "psu-urban-center",
+      "name": "PSU Urban Center",
+      "lat": 45.512922,
+      "lon": -122.681042,
+      "lines": ["190", "193", "194", "195", "290"],
+      "platformIds": ["10762", "10763", "10764", "7618", "7774"],
+      "departureRouteIds": ["190", "193", "194", "195", "290", "291", "293"]
+    },
+    {
+      "id": "station-102",
+      "schematicId": "quatama",
+      "name": "Quatama",
+      "lat": 45.523201,
+      "lon": -122.888821,
+      "lines": ["100", "90"],
+      "platformIds": ["9833", "9834"],
+      "departureRouteIds": ["100", "90"]
+    },
+    {
+      "id": "station-127",
+      "schematicId": "rockwood-e-188th",
+      "name": "Rockwood/E 188th Ave",
+      "lat": 45.52056,
+      "lon": -122.470815,
+      "lines": ["100"],
+      "platformIds": ["8354", "8363"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "station-86",
+      "schematicId": "rosa-parks",
+      "name": "Rosa Parks",
+      "lat": 45.569873,
+      "lon": -122.682153,
+      "lines": ["190"],
+      "platformIds": ["11502", "11513"],
+      "departureRouteIds": ["190"]
+    },
+    {
+      "id": "rose-quarter",
+      "schematicId": "rose-quarter",
+      "name": "Rose Quarter Transit Center",
+      "lat": 45.530669,
+      "lon": -122.665646,
+      "lines": ["100", "190", "90"],
+      "platformIds": ["1097", "11507", "11508", "11813", "11814", "11817", "2592", "8340", "8377"],
+      "departureRouteIds": [
+        "100",
+        "17",
+        "190",
+        "287",
+        "288",
+        "292",
+        "293",
+        "35",
+        "4",
+        "40",
+        "44",
+        "70",
+        "77",
+        "8",
+        "90"
+      ]
+    },
+    {
+      "id": "station-128",
+      "schematicId": "ruby-junction-e-197th",
+      "name": "Ruby Junction/E 197th Ave",
+      "lat": 45.516039,
+      "lon": -122.460147,
+      "lines": ["100"],
+      "platformIds": ["8355", "8362"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "s-gaines-lane",
+      "schematicId": "s-gaines-lane",
+      "name": "S Gaines/Lane",
+      "lat": 45.496182,
+      "lon": -122.671942,
+      "lines": ["193"],
+      "platformIds": ["12880", "12882"],
+      "departureRouteIds": ["193", "35", "40"]
+    },
+    {
+      "id": "12881",
+      "schematicId": "s-lowell-bond",
+      "name": "S Lowell & Bond",
+      "lat": 45.493891,
+      "lon": -122.671376,
+      "lines": ["193"],
+      "platformIds": ["12881"],
+      "departureRouteIds": ["193"]
+    },
+    {
+      "id": "river-pkwy-moody",
+      "schematicId": "river-pkwy-moody",
+      "name": "S River Pkwy & Moody",
+      "lat": 45.507069,
+      "lon": -122.673924,
+      "lines": ["193", "194", "195"],
+      "platformIds": ["12378", "12379"],
+      "departureRouteIds": ["193", "194", "195"]
+    },
+    {
+      "id": "station-2556",
+      "schematicId": "se-17th-holgate",
+      "name": "SE 17th Ave & Holgate Blvd",
+      "lat": 45.490898,
+      "lon": -122.648507,
+      "lines": ["290"],
+      "platformIds": ["13715", "13724"],
+      "departureRouteIds": ["290"]
+    },
+    {
+      "id": "station-2555",
+      "schematicId": "se-17th-rhine",
+      "name": "SE 17th Ave & Rhine St",
+      "lat": 45.497803,
+      "lon": -122.648153,
+      "lines": ["290"],
+      "platformIds": ["13714", "13725"],
+      "departureRouteIds": ["290"]
+    },
+    {
+      "id": "station-2557",
+      "schematicId": "se-bybee",
+      "name": "SE Bybee Blvd",
+      "lat": 45.474888,
+      "lon": -122.640029,
+      "lines": ["290"],
+      "platformIds": ["13716", "13723"],
+      "departureRouteIds": ["290"]
+    },
+    {
+      "id": "station-1521",
+      "schematicId": "se-division",
+      "name": "SE Division St",
+      "lat": 45.503365,
+      "lon": -122.566624,
+      "lines": ["200"],
+      "platformIds": ["13125", "13138"],
+      "departureRouteIds": ["200"]
+    },
+    {
+      "id": "station-1517",
+      "schematicId": "se-flavel",
+      "name": "SE Flavel St",
+      "lat": 45.467835,
+      "lon": -122.566652,
+      "lines": ["200"],
+      "platformIds": ["13129", "13134"],
+      "departureRouteIds": ["200"]
+    },
+    {
+      "id": "station-1515",
+      "schematicId": "se-fuller",
+      "name": "SE Fuller Rd",
+      "lat": 45.453388,
+      "lon": -122.573617,
+      "lines": ["200"],
+      "platformIds": ["13130", "13133"],
+      "departureRouteIds": ["200"]
+    },
+    {
+      "id": "se-hawthorne",
+      "schematicId": "se-hawthorne",
+      "name": "SE Hawthorne Blvd",
+      "lat": 45.512514,
+      "lon": -122.661954,
+      "lines": ["194", "195"],
+      "platformIds": ["13614", "13616"],
+      "departureRouteIds": ["194", "195"]
+    },
+    {
+      "id": "station-1519",
+      "schematicId": "se-holgate",
+      "name": "SE Holgate Blvd",
+      "lat": 45.491118,
+      "lon": -122.566272,
+      "lines": ["200"],
+      "platformIds": ["13127", "13136"],
+      "departureRouteIds": ["200"]
+    },
+    {
+      "id": "station-1522",
+      "schematicId": "se-main",
+      "name": "SE Main St",
+      "lat": 45.514256,
+      "lon": -122.56444,
+      "lines": ["200"],
+      "platformIds": ["13124", "13139"],
+      "departureRouteIds": ["200"]
+    },
+    {
+      "id": "se-mill",
+      "schematicId": "se-mill",
+      "name": "SE Mill St",
+      "lat": 45.510003,
+      "lon": -122.660702,
+      "lines": ["194", "195"],
+      "platformIds": ["2171", "5933"],
+      "departureRouteIds": ["194", "195"]
+    },
+    {
+      "id": "se-morrison-belmont",
+      "schematicId": "se-morrison-belmont",
+      "name": "SE Morrison/Belmont",
+      "lat": 45.516858,
+      "lon": -122.660629,
+      "lines": ["194", "195"],
+      "platformIds": ["11484", "13584"],
+      "departureRouteIds": ["194", "195", "6"]
+    },
+    {
+      "id": "13720",
+      "schematicId": "se-park",
+      "name": "SE Park Ave",
+      "lat": 45.430734,
+      "lon": -122.635065,
+      "lines": ["290"],
+      "platformIds": ["13720"],
+      "departureRouteIds": ["290"]
+    },
+    {
+      "id": "station-1520",
+      "schematicId": "se-powell",
+      "name": "SE Powell Blvd",
+      "lat": 45.495747,
+      "lon": -122.566184,
+      "lines": ["200"],
+      "platformIds": ["13126", "13137"],
+      "departureRouteIds": ["200"]
+    },
+    {
+      "id": "se-stark",
+      "schematicId": "se-stark",
+      "name": "SE Stark St",
+      "lat": 45.519626,
+      "lon": -122.660644,
+      "lines": ["194", "195"],
+      "platformIds": ["13597", "13613"],
+      "departureRouteIds": ["194", "195", "6"]
+    },
+    {
+      "id": "station-2558",
+      "schematicId": "se-tacoma-johnson-creek",
+      "name": "SE Tacoma/Johnson Creek",
+      "lat": 45.462807,
+      "lon": -122.637633,
+      "lines": ["290"],
+      "platformIds": ["13717", "13722"],
+      "departureRouteIds": ["290"]
+    },
+    {
+      "id": "se-taylor",
+      "schematicId": "se-taylor",
+      "name": "SE Taylor St",
+      "lat": 45.514994,
+      "lon": -122.660668,
+      "lines": ["194", "195"],
+      "platformIds": ["11483", "13585"],
+      "departureRouteIds": ["194", "195", "6"]
+    },
+    {
+      "id": "south-waterfront",
+      "schematicId": "south-waterfront",
+      "name": "South Waterfront/S Moody",
+      "lat": 45.503115,
+      "lon": -122.672793,
+      "lines": ["193", "194", "195", "290"],
+      "platformIds": ["13601", "13602", "13711", "13728"],
+      "departureRouteIds": ["193", "194", "195", "290", "35", "40"]
+    },
+    {
+      "id": "sunset-tc",
+      "schematicId": "sunset-tc",
+      "name": "Sunset Transit Center",
+      "lat": 45.510221,
+      "lon": -122.782164,
+      "lines": ["100", "90"],
+      "platformIds": ["11939", "9624", "9625", "9969", "9970"],
+      "departureRouteIds": ["100", "20", "288", "48", "59", "62", "76", "90"]
+    },
+    {
+      "id": "sw-3rd-harrison",
+      "schematicId": "sw-3rd-harrison",
+      "name": "SW 3rd & Harrison",
+      "lat": 45.510203,
+      "lon": -122.679598,
+      "lines": ["193", "194", "195"],
+      "platformIds": ["12375", "12382"],
+      "departureRouteIds": ["193", "194", "195"]
+    },
+    {
+      "id": "sw-alder",
+      "schematicId": "sw-alder",
+      "name": "SW Alder St",
+      "lat": 45.520567,
+      "lon": -122.681724,
+      "lines": ["193", "194", "195"],
+      "platformIds": ["10768", "9600"],
+      "departureRouteIds": ["193", "194", "195"]
+    },
+    {
+      "id": "sw-clay",
+      "schematicId": "sw-clay",
+      "name": "SW Clay St",
+      "lat": 45.515106,
+      "lon": -122.686081,
+      "lines": ["193", "194", "195"],
+      "platformIds": ["10760", "10765"],
+      "departureRouteIds": ["193", "194", "195"]
+    },
+    {
+      "id": "sw-harrison",
+      "schematicId": "sw-harrison",
+      "name": "SW Harrison St",
+      "lat": 45.508792,
+      "lon": -122.676574,
+      "lines": ["193", "194", "195"],
+      "platformIds": ["12377", "12380"],
+      "departureRouteIds": ["193", "194", "195"]
+    },
+    {
+      "id": "sw-park",
+      "schematicId": "sw-park",
+      "name": "SW Park Ave",
+      "lat": 45.513054,
+      "lon": -122.684553,
+      "lines": ["193", "194", "195"],
+      "platformIds": ["10766", "11011"],
+      "departureRouteIds": ["193", "194", "195"]
+    },
+    {
+      "id": "sw-pine-oak",
+      "schematicId": "sw-pine-oak",
+      "name": "SW Pine/Oak",
+      "lat": 45.521573,
+      "lon": -122.676178,
+      "lines": ["190", "290"],
+      "platformIds": ["7627", "7787"],
+      "departureRouteIds": ["190", "287", "288", "290", "291", "292", "293"]
+    },
+    {
+      "id": "tigard-tc",
+      "schematicId": "tigard-tc",
+      "name": "Tigard Transit Center",
+      "lat": 45.430253,
+      "lon": -122.76894,
+      "lines": ["203"],
+      "platformIds": ["10180", "13068", "13073", "14646", "5846", "8209", "8210"],
+      "departureRouteIds": ["12", "203", "43", "76", "78", "94"]
+    },
+    {
+      "id": "13069",
+      "schematicId": "tualatin",
+      "name": "Tualatin",
+      "lat": 45.383621,
+      "lon": -122.764504,
+      "lines": ["203"],
+      "platformIds": ["13069"],
+      "departureRouteIds": ["203"]
+    },
+    {
+      "id": "union-station",
+      "schematicId": "union-station",
+      "name": "Union Station",
+      "lat": 45.526732,
+      "lon": -122.675604,
+      "lines": ["190", "290"],
+      "platformIds": ["7601", "7763"],
+      "departureRouteIds": ["190", "290", "291", "293"]
+    },
+    {
+      "id": "station-113",
+      "schematicId": "washington-park",
+      "name": "Washington Park",
+      "lat": 45.510657,
+      "lon": -122.716792,
+      "lines": ["100", "90"],
+      "platformIds": ["10120", "10121"],
+      "departureRouteIds": ["100", "90"]
+    },
+    {
+      "id": "station-106",
+      "schematicId": "washington-se-12th",
+      "name": "Washington/SE 12th Ave",
+      "lat": 45.521166,
+      "lon": -122.96951,
+      "lines": ["100"],
+      "platformIds": ["9841", "9842"],
+      "departureRouteIds": ["100"]
+    },
+    {
+      "id": "willow-creek",
+      "schematicId": "willow-creek",
+      "name": "Willow Creek/SW 185th Ave TC",
+      "lat": 45.517309,
+      "lon": -122.870018,
+      "lines": ["100", "90"],
+      "platformIds": ["9610", "9621", "9831", "9832", "9869", "9870", "9871"],
+      "departureRouteIds": ["100", "288", "47", "52", "59", "88", "90"]
+    },
+    {
+      "id": "13070",
+      "schematicId": "wilsonville",
+      "name": "Wilsonville",
+      "lat": 45.311358,
+      "lon": -122.775303,
+      "lines": ["203"],
+      "platformIds": ["13070"],
+      "departureRouteIds": ["203"]
+    }
+  ]
+}

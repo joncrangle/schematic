@@ -4,6 +4,274 @@
 
 [
   {
+    "id": "c-tran-flixbus-us-trimet-portlandintlairport",
+    "endpoints": [
+      {
+        "agencyId": "c-tran",
+        "stationName": "Portland International Airport",
+        "feedStopIds": [
+          "6199"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Portland Airport",
+        "feedStopIds": [
+          "ee9569cc-7b04-4617-a7ef-debb9489cd7c"
+        ]
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "Portland Int'l Airport",
+        "stationId": "portland-airport"
+      }
+    ]
+  },
+  {
+    "id": "c-tran-trimet-cityhallswmadison-762af4b9f17f",
+    "endpoints": [
+      {
+        "agencyId": "c-tran",
+        "stationName": "SW 5th & Madison",
+        "feedStopIds": [
+          "5005"
+        ]
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "City Hall/SW Madison",
+        "stationId": "city-hall"
+      }
+    ]
+  },
+  {
+    "id": "c-tran-trimet-cityhallswmadison-a32ecaf2ef4d",
+    "endpoints": [
+      {
+        "agencyId": "c-tran",
+        "stationName": "SW 6th & Jefferson",
+        "feedStopIds": [
+          "6211"
+        ]
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "City Hall/SW Madison",
+        "stationId": "city-hall"
+      }
+    ]
+  },
+  {
+    "id": "c-tran-trimet-deltaparkvanport",
+    "endpoints": [
+      {
+        "agencyId": "c-tran",
+        "stationName": "Delta Park / Vanport",
+        "stationId": "delta-park"
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "Delta Park/Vanport",
+        "stationId": "delta-park-vanport",
+        "feedStopIds": [
+          "11499",
+          "11516",
+          "13910",
+          "14671",
+          "8933"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "c-tran": {
+        "dx": 0,
+        "dy": 28
+      },
+      "trimet": {
+        "dx": -61.2,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "c-tran-trimet-nwdaviscouch",
+    "endpoints": [
+      {
+        "agencyId": "c-tran",
+        "stationName": "NW 5th & Davis",
+        "feedStopIds": [
+          "6205",
+          "6206"
+        ]
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "NW Davis/Couch",
+        "stationId": "nw-davis-couch"
+      }
+    ]
+  },
+  {
+    "id": "c-tran-trimet-parkrosesumnertransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "c-tran",
+        "stationName": "Parkrose/Sumner Transit Center",
+        "feedStopIds": [
+          "101"
+        ]
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "Parkrose/Sumner Transit Center",
+        "stationId": "parkrose-sumner-tc",
+        "feedStopIds": [
+          "10572",
+          "10573",
+          "10850",
+          "10856",
+          "14136"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c-tran-trimet-pioneersquare-4e8c0c3e27a5",
+    "endpoints": [
+      {
+        "agencyId": "c-tran",
+        "stationName": "SW 5th & Morrison",
+        "feedStopIds": [
+          "5002"
+        ]
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "Pioneer Square",
+        "stationId": "pioneer-square"
+      }
+    ]
+  },
+  {
+    "id": "c-tran-trimet-pioneersquare-64bdfda1e558",
+    "endpoints": [
+      {
+        "agencyId": "c-tran",
+        "stationName": "SW 6th & Yamhill",
+        "feedStopIds": [
+          "6212"
+        ]
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "Pioneer Square",
+        "stationId": "pioneer-square"
+      }
+    ]
+  },
+  {
+    "id": "c-tran-trimet-psuurbancenter-34e408958130",
+    "endpoints": [
+      {
+        "agencyId": "c-tran",
+        "stationName": "SW 5th & Harrison",
+        "feedStopIds": [
+          "5008"
+        ]
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "PSU Urban Center",
+        "stationId": "psu-urban-center"
+      }
+    ]
+  },
+  {
+    "id": "c-tran-trimet-psuurbancenter-69ff5442d123",
+    "endpoints": [
+      {
+        "agencyId": "c-tran",
+        "stationName": "SW 6th & Market",
+        "feedStopIds": [
+          "6001"
+        ]
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "PSU Urban Center",
+        "stationId": "psu-urban-center"
+      }
+    ]
+  },
+  {
+    "id": "c-tran-trimet-rosequartertransitcenter-4154847f7b94",
+    "endpoints": [
+      {
+        "agencyId": "c-tran",
+        "stationName": "NE Wheeler & Multnomah",
+        "feedStopIds": [
+          "3171"
+        ]
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "Rose Quarter Transit Center",
+        "stationId": "rose-quarter"
+      }
+    ]
+  },
+  {
+    "id": "c-tran-trimet-rosequartertransitcenter-bf1fc2683bf8",
+    "endpoints": [
+      {
+        "agencyId": "c-tran",
+        "stationName": "Rose Quarter TC; Bay 1",
+        "feedStopIds": [
+          "6292"
+        ]
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "Rose Quarter Transit Center",
+        "stationId": "rose-quarter"
+      }
+    ]
+  },
+  {
+    "id": "c-tran-trimet-rosequartertransitcenter-c8d42ab704b5",
+    "endpoints": [
+      {
+        "agencyId": "c-tran",
+        "stationName": "N Interstate & Rose Quarter TC",
+        "feedStopIds": [
+          "6207"
+        ]
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "Rose Quarter Transit Center",
+        "stationId": "rose-quarter"
+      }
+    ]
+  },
+  {
+    "id": "c-tran-trimet-swpineoak",
+    "endpoints": [
+      {
+        "agencyId": "c-tran",
+        "stationName": "SW 6th & Oak",
+        "feedStopIds": [
+          "6213"
+        ]
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "SW Pine/Oak",
+        "stationId": "sw-pine-oak"
+      }
+    ]
+  },
+  {
     "id": "community-transit-everett-transit-4thavew128thst",
     "endpoints": [
       {
