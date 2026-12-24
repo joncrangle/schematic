@@ -205,6 +205,317 @@
     }
   },
   {
+    "id": "fairfax-connector-fairfax-cue-chainbridgemain",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "FAIRFAX JUDICIAL CENTER",
+        "feedStopIds": [
+          "3912"
+        ]
+      },
+      {
+        "agencyId": "fairfax-cue",
+        "stationName": "Chain Bridge & Main",
+        "stationId": "chain-bridge-main"
+      }
+    ]
+  },
+  {
+    "id": "fairfax-connector-fairfax-cue-countrycreek-72c120dfcb01",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "COUNTRY CREEK RD @ SUTTON OAKS LA",
+        "feedStopIds": [
+          "1968"
+        ]
+      },
+      {
+        "agencyId": "fairfax-cue",
+        "stationName": "Country Creek",
+        "stationId": "country-creek"
+      }
+    ]
+  },
+  {
+    "id": "fairfax-connector-fairfax-cue-countrycreek-9e01cc8dddf1",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "COUNTRY CREEK RD @ RENSSELAER CT",
+        "feedStopIds": [
+          "1966"
+        ]
+      },
+      {
+        "agencyId": "fairfax-cue",
+        "stationName": "Country Creek",
+        "stationId": "country-creek"
+      }
+    ]
+  },
+  {
+    "id": "fairfax-connector-fairfax-cue-georgemasonuniversity",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "George Mason University",
+        "stationId": "george-mason-university",
+        "feedStopIds": [
+          "1706"
+        ]
+      },
+      {
+        "agencyId": "fairfax-cue",
+        "stationName": "Chain Bridge & School",
+        "stationId": "chain-bridge-school",
+        "feedStopIds": [
+          "TL-30",
+          "TL-32",
+          "TL-33",
+          "TL-80",
+          "TL-81",
+          "TL-82"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "fairfax-cue": {
+        "dx": -78.75,
+        "dy": -28
+      },
+      "fairfax-connector": {
+        "dx": -49.65,
+        "dy": 0
+      }
+    }
+  },
+  {
+    "id": "fairfax-connector-fairfax-cue-jermantownfairfaxblvd",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "WAPLES MILL RD @ ROUTE 50",
+        "feedStopIds": [
+          "3843",
+          "3852"
+        ]
+      },
+      {
+        "agencyId": "fairfax-cue",
+        "stationName": "Jermantown & Fairfax Blvd",
+        "stationId": "jermantown-fairfax"
+      }
+    ]
+  },
+  {
+    "id": "fairfax-connector-fairfax-cue-judicialdrcourthouse",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "JUDICIAL DR @ JONES ST",
+        "feedStopIds": [
+          "3947"
+        ]
+      },
+      {
+        "agencyId": "fairfax-cue",
+        "stationName": "Judicial Dr & Court House",
+        "stationId": "judicial-courthouse",
+        "feedStopIds": [
+          "TL-124",
+          "TL-185",
+          "TL-186",
+          "TL-36",
+          "TL-37",
+          "TL-76",
+          "TL-77",
+          "TL-78"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fairfax-connector-fairfax-cue-judicialdrmain",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "JUDICIAL DR @ MAIN ST",
+        "feedStopIds": [
+          "3909"
+        ]
+      },
+      {
+        "agencyId": "fairfax-cue",
+        "stationName": "Judicial Dr & Main",
+        "stationId": "judicial-main"
+      }
+    ]
+  },
+  {
+    "id": "fairfax-connector-fairfax-cue-mainhallman-812748a89c05",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "W MAIN ST & HALLMAN ST",
+        "feedStopIds": [
+          "3941"
+        ]
+      },
+      {
+        "agencyId": "fairfax-cue",
+        "stationName": "Main & Hallman",
+        "stationId": "main-hallman"
+      }
+    ]
+  },
+  {
+    "id": "fairfax-connector-fairfax-cue-mainhallman-ef5a0f862624",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "W MAIN ST @ HALLMAN ST",
+        "feedStopIds": [
+          "3908"
+        ]
+      },
+      {
+        "agencyId": "fairfax-cue",
+        "stationName": "Main & Hallman",
+        "stationId": "main-hallman"
+      }
+    ]
+  },
+  {
+    "id": "fairfax-connector-fairfax-cue-mainjermantown-8f7a184d237d",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "RT 29 @ RUST RD",
+        "feedStopIds": [
+          "3907"
+        ]
+      },
+      {
+        "agencyId": "fairfax-cue",
+        "stationName": "Main & Jermantown",
+        "stationId": "main-jermantown"
+      }
+    ]
+  },
+  {
+    "id": "fairfax-connector-fairfax-cue-mainjermantown-f496b26fabe3",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "ROUTE 29 @ JERMANTOWN RD",
+        "feedStopIds": [
+          "3942"
+        ]
+      },
+      {
+        "agencyId": "fairfax-cue",
+        "stationName": "Main & Jermantown",
+        "stationId": "main-jermantown"
+      }
+    ]
+  },
+  {
+    "id": "fairfax-connector-fairfax-cue-viennametro-6bd9a8aded8d",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "VIENNA METRO NORTH BAY A",
+        "feedStopIds": [
+          "3050"
+        ]
+      },
+      {
+        "agencyId": "fairfax-cue",
+        "stationName": "Vienna Metro",
+        "stationId": "vienna"
+      }
+    ]
+  },
+  {
+    "id": "fairfax-connector-fairfax-cue-viennametro-8857584fbae6",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "VIENNA METRO NORTH BAY F",
+        "feedStopIds": [
+          "2360"
+        ]
+      },
+      {
+        "agencyId": "fairfax-cue",
+        "stationName": "Vienna Metro",
+        "stationId": "vienna"
+      }
+    ]
+  },
+  {
+    "id": "fairfax-connector-fairfax-cue-viennametro-e61ed840b524",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "VIENNA METRO SOUTH BAY P",
+        "feedStopIds": [
+          "1830"
+        ]
+      },
+      {
+        "agencyId": "fairfax-cue",
+        "stationName": "Vienna Metro",
+        "stationId": "vienna"
+      }
+    ]
+  },
+  {
+    "id": "fairfax-connector-flixbus-us-vre-franconiaspringfieldmetro",
+    "endpoints": [
+      {
+        "agencyId": "fairfax-connector",
+        "stationName": "Franconia-Springfield Metro",
+        "stationId": "franconia-springfield",
+        "feedStopIds": [
+          "2955",
+          "2956",
+          "2957",
+          "3295",
+          "3296",
+          "63",
+          "64",
+          "65",
+          "66"
+        ]
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Springfield Bus Stop",
+        "feedStopIds": [
+          "3f08f48b-22fd-4973-af64-3a0031e0942e"
+        ]
+      },
+      {
+        "agencyId": "vre",
+        "stationName": "Franconia-Springfield",
+        "stationId": "franconia-springfield"
+      }
+    ],
+    "badgeOffsets": {
+      "fairfax-connector": {
+        "dx": 0,
+        "dy": 36
+      },
+      "vre": {
+        "dx": -72.75,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "fairfax-connector-vre-backlickroad",
     "endpoints": [
       {
