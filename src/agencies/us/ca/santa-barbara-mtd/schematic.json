@@ -1,0 +1,623 @@
+{
+  "viewBoxWidth": 1000,
+  "viewBoxHeight": 1000,
+  "lines": [
+    {
+      "id": "3",
+      "name": "Oak Park",
+      "color": "#5BBD2B",
+      "points": [
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 500,
+          "y": 370
+        },
+        {
+          "x": 500,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "East Santa Barbara",
+      "color": "#BE005D",
+      "points": [
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 610,
+          "y": 390
+        },
+        {
+          "x": 720,
+          "y": 280
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Montecito",
+      "color": "#794B2F",
+      "points": [
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 640,
+          "y": 500
+        },
+        {
+          "x": 780,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "name": "Carpinteria",
+      "color": "#F37053",
+      "points": [
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 610,
+          "y": 610
+        },
+        {
+          "x": 720,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Mesa/La Cumbre",
+      "color": "#F189AF",
+      "points": [
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 390,
+          "y": 610
+        },
+        {
+          "x": 280,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "UCSB",
+      "color": "#DF0029",
+      "points": [
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 360,
+          "y": 500
+        },
+        {
+          "x": 220,
+          "y": 500
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Goleta",
+      "color": "#DF0029",
+      "points": [
+        {
+          "x": 500,
+          "y": 500
+        },
+        {
+          "x": 390,
+          "y": 390
+        },
+        {
+          "x": 280,
+          "y": 280
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Transit Center",
+      "x": 500,
+      "y": 500,
+      "lines": ["3", "2", "14", "20", "5", "11", "6"],
+      "label": {
+        "x": 500,
+        "y": 558,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cottage-hospital",
+      "name": "Cottage Hospital",
+      "x": 500,
+      "y": 370,
+      "lines": ["3"],
+      "label": {
+        "x": 524,
+        "y": 375,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "foothill-cieneguitas",
+      "name": "Foothill & Cieneguitas",
+      "x": 500,
+      "y": 240,
+      "lines": ["3"],
+      "label": {
+        "x": 524,
+        "y": 244,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "franklin-center",
+      "name": "Franklin Center",
+      "x": 610,
+      "y": 390,
+      "lines": ["2"],
+      "label": {
+        "x": 634,
+        "y": 395,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "punta-gorda",
+      "name": "Punta Gorda",
+      "x": 720,
+      "y": 280,
+      "lines": ["2"],
+      "label": {
+        "x": 744,
+        "y": 285,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "milpas-cota",
+      "name": "Milpas & Cota",
+      "x": 640,
+      "y": 500,
+      "lines": ["14"],
+      "label": {
+        "x": 640,
+        "y": 470,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "montecito-sheffield",
+      "name": "Sheffield Drive",
+      "x": 780,
+      "y": 500,
+      "lines": ["14"],
+      "label": {
+        "x": 780,
+        "y": 530,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "summerland",
+      "name": "Summerland",
+      "x": 610,
+      "y": 610,
+      "lines": ["20"],
+      "label": {
+        "x": 634,
+        "y": 615,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "carpinteria",
+      "name": "Carpinteria",
+      "x": 720,
+      "y": 720,
+      "lines": ["20"],
+      "label": {
+        "x": 744,
+        "y": 725,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mesa",
+      "name": "Mesa",
+      "x": 390,
+      "y": 610,
+      "lines": ["5"],
+      "label": {
+        "x": 366,
+        "y": 615,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "la-cumbre",
+      "name": "La Cumbre Plaza",
+      "x": 280,
+      "y": 720,
+      "lines": ["5"],
+      "label": {
+        "x": 256,
+        "y": 725,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "airport",
+      "name": "Airport",
+      "x": 360,
+      "y": 500,
+      "lines": ["11"],
+      "label": {
+        "x": 360,
+        "y": 530,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ucsb",
+      "name": "UCSB",
+      "x": 220,
+      "y": 500,
+      "lines": ["11"],
+      "label": {
+        "x": 220,
+        "y": 470,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "goleta-old-town",
+      "name": "Goleta Old Town",
+      "x": 390,
+      "y": 390,
+      "lines": ["6"],
+      "label": {
+        "x": 366,
+        "y": 395,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "camino-real",
+      "name": "Camino Real",
+      "x": 280,
+      "y": 280,
+      "lines": ["6"],
+      "label": {
+        "x": 256,
+        "y": 285,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "badges": [
+    {
+      "line": "3",
+      "num": "3",
+      "x": 467,
+      "y": 305,
+      "color": "#5BBD2B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 688,
+      "y": 354,
+      "color": "#BE005D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "14",
+      "num": "14",
+      "x": 710,
+      "y": 468,
+      "color": "#794B2F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "20",
+      "num": "20",
+      "x": 690,
+      "y": 642,
+      "color": "#F37053",
+      "textColor": "#000000"
+    },
+    {
+      "line": "5",
+      "num": "5",
+      "x": 310,
+      "y": 642,
+      "color": "#F189AF",
+      "textColor": "#000000"
+    },
+    {
+      "line": "11",
+      "num": "11",
+      "x": 290,
+      "y": 532,
+      "color": "#DF0029",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "6",
+      "num": "6",
+      "x": 360,
+      "y": 312,
+      "color": "#DF0029",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "sequences": {
+    "3": ["transit-center", "cottage-hospital", "foothill-cieneguitas"],
+    "2": ["transit-center", "franklin-center", "punta-gorda"],
+    "14": ["transit-center", "milpas-cota", "montecito-sheffield"],
+    "20": ["transit-center", "summerland", "carpinteria"],
+    "5": ["transit-center", "mesa", "la-cumbre"],
+    "11": ["transit-center", "airport", "ucsb"],
+    "6": ["transit-center", "goleta-old-town", "camino-real"]
+  },
+  "stationAliases": {
+    "id:262": "transit-center",
+    "id:1183": "cottage-hospital",
+    "id:1191": "cottage-hospital",
+    "id:439": "cottage-hospital",
+    "id:263": "foothill-cieneguitas",
+    "id:573": "foothill-cieneguitas",
+    "id:1074": "foothill-cieneguitas",
+    "id:1075": "foothill-cieneguitas",
+    "id:45": "franklin-center",
+    "id:608": "punta-gorda",
+    "id:59": "milpas-cota",
+    "id:119": "milpas-cota",
+    "id:295": "milpas-cota",
+    "id:350": "montecito-sheffield",
+    "id:297": "summerland",
+    "id:651": "summerland",
+    "id:662": "carpinteria",
+    "id:464": "carpinteria",
+    "id:465": "carpinteria",
+    "id:8": "carpinteria",
+    "id:661": "carpinteria",
+    "id:86": "mesa",
+    "id:88": "mesa",
+    "id:632": "mesa",
+    "id:52": "la-cumbre",
+    "id:54": "la-cumbre",
+    "id:236": "la-cumbre",
+    "id:658": "airport",
+    "id:660": "airport",
+    "id:282": "ucsb",
+    "id:1188": "ucsb",
+    "id:128": "goleta-old-town",
+    "id:624": "goleta-old-town",
+    "id:627": "camino-real",
+    "id:793": "camino-real",
+    "id:139": "camino-real"
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 110,
+      "maxX": 890,
+      "minY": 180,
+      "maxY": 785
+    },
+    "minZoom": 0.7,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -119.869,
+    "refLonEast": -119.5061,
+    "refXWest": 275,
+    "refXEast": 818,
+    "refLatNorth": 34.4513,
+    "refLatSouth": 34.3919,
+    "refYNorth": 311,
+    "refYSouth": 666
+  },
+  "stationIndex": [
+    {
+      "id": "airport",
+      "schematicId": "airport",
+      "name": "Airport",
+      "lat": 34.425152,
+      "lon": -119.83544,
+      "lines": ["11"],
+      "platformIds": ["658", "660"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "camino-real",
+      "schematicId": "camino-real",
+      "name": "Camino Real",
+      "lat": 34.429643,
+      "lon": -119.86989,
+      "lines": ["6"],
+      "platformIds": ["139", "627", "793"],
+      "departureRouteIds": ["11", "12X", "23", "24X", "25", "2630", "2650", "2710", "6"]
+    },
+    {
+      "id": "carpinteria",
+      "schematicId": "carpinteria",
+      "name": "Carpinteria",
+      "lat": 34.39078,
+      "lon": -119.506561,
+      "lines": ["20"],
+      "platformIds": ["464", "465", "661", "662", "8"],
+      "departureRouteIds": ["19X", "20"]
+    },
+    {
+      "id": "cottage-hospital",
+      "schematicId": "cottage-hospital",
+      "name": "Cottage Hospital",
+      "lat": 34.42918,
+      "lon": -119.723538,
+      "lines": ["3"],
+      "platformIds": ["1183", "1191", "439"],
+      "departureRouteIds": ["3", "92"]
+    },
+    {
+      "id": "foothill-cieneguitas",
+      "schematicId": "foothill-cieneguitas",
+      "name": "Foothill & Cieneguitas",
+      "lat": 34.451174,
+      "lon": -119.759761,
+      "lines": ["3"],
+      "platformIds": ["1074", "1075", "263", "573"],
+      "departureRouteIds": ["2730", "3"]
+    },
+    {
+      "id": "45",
+      "schematicId": "franklin-center",
+      "name": "Franklin Center",
+      "lat": 34.427305,
+      "lon": -119.67968,
+      "lines": ["2"],
+      "platformIds": ["45"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "goleta-old-town",
+      "schematicId": "goleta-old-town",
+      "name": "Goleta Old Town",
+      "lat": 34.435562,
+      "lon": -119.8211,
+      "lines": ["6"],
+      "platformIds": ["128", "624"],
+      "departureRouteIds": ["11", "12X", "2610", "2720", "6", "7", "91"]
+    },
+    {
+      "id": "la-cumbre",
+      "schematicId": "la-cumbre",
+      "name": "La Cumbre Plaza",
+      "lat": 34.439005,
+      "lon": -119.749077,
+      "lines": ["5"],
+      "platformIds": ["236", "52", "54"],
+      "departureRouteIds": ["11", "2430", "2540", "2730", "3", "5", "6", "7"]
+    },
+    {
+      "id": "mesa",
+      "schematicId": "mesa",
+      "name": "Mesa",
+      "lat": 34.401852,
+      "lon": -119.723022,
+      "lines": ["5"],
+      "platformIds": ["632", "86", "88"],
+      "departureRouteIds": ["2540", "4", "5"]
+    },
+    {
+      "id": "milpas-cota",
+      "schematicId": "milpas-cota",
+      "name": "Milpas & Cota",
+      "lat": 34.426609,
+      "lon": -119.68558,
+      "lines": ["14"],
+      "platformIds": ["119", "295", "59"],
+      "departureRouteIds": ["14", "2", "20"]
+    },
+    {
+      "id": "608",
+      "schematicId": "punta-gorda",
+      "name": "Punta Gorda",
+      "lat": 34.422963,
+      "lon": -119.668508,
+      "lines": ["2"],
+      "platformIds": ["608"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "350",
+      "schematicId": "montecito-sheffield",
+      "name": "Sheffield Drive",
+      "lat": 34.422348,
+      "lon": -119.614727,
+      "lines": ["14"],
+      "platformIds": ["350"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "summerland",
+      "schematicId": "summerland",
+      "name": "Summerland",
+      "lat": 34.419761,
+      "lon": -119.594414,
+      "lines": ["20"],
+      "platformIds": ["297", "651"],
+      "departureRouteIds": ["20"]
+    },
+    {
+      "id": "262",
+      "schematicId": "transit-center",
+      "name": "Transit Center",
+      "lat": 34.420949,
+      "lon": -119.7036,
+      "lines": ["11", "14", "2", "20", "3", "5", "6"],
+      "platformIds": ["262"],
+      "departureRouteIds": [
+        "1",
+        "11",
+        "12X",
+        "14",
+        "17",
+        "2",
+        "20",
+        "2110",
+        "24X",
+        "2520",
+        "2530",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "id": "ucsb",
+      "schematicId": "ucsb",
+      "name": "UCSB",
+      "lat": 34.415404,
+      "lon": -119.847934,
+      "lines": ["11"],
+      "platformIds": ["1188", "282"],
+      "departureRouteIds": ["11", "15X", "24X", "27", "28", "91"]
+    }
+  ]
+}
