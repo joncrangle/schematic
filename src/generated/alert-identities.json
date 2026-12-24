@@ -4032,6 +4032,17 @@
       },
       "tripBuckets": 1
     },
+    "rochester-public-transit": {
+      "sourceHash": "2f5d4b47249c0ec2bec4e974fa89ac277d9a86b5318bb8e632933a61d4da5a8a",
+      "generation": "689774402cf1df51152e1fb5a55346581eee3c977792fcf6dabf068cfe23a439",
+      "trips": {
+        "0": {
+          "hash": "a2286efa304acad37ccffc2337d070d61a5504db2a43e41fee8b224f71632e69",
+          "bytes": 61599
+        }
+      },
+      "tripBuckets": 1
+    },
     "rock-region-metro": {
       "sourceHash": "3e8922f53af0e9e2b229ebe25c853968fd863c3b2bafc8663eb8250695ed693f",
       "generation": "32729dc25ead38c30d7cf44ee679bf2a8c2d330f04b3b2e9b5583a764a19c6ac",

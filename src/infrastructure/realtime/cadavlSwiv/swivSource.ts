@@ -270,20 +270,26 @@ export async function fetchSwivArrivals(
   );
   // A stop newer than the seeded map has no board to read, which is not a quiet stop.
   if (!wanted.length || budget < 1) return { arrivals: [], partial: true };
-  const selected = wanted.slice(0, budget);
-  const arrivals: ArrivalPrediction[] = [];
+  // A stop SWIV splits in two has two boards, and each costs a request.
+  const boards = wanted.flatMap((stopId) =>
+    [feed.stopMap[stopId]!].flat().map((id) => ({ stopId, id })),
+  );
+  const selected = boards.slice(0, budget);
+  const arrivals = new Map<string, ArrivalPrediction>();
   let failed = 0;
   let incomplete = wanted.length < requested.size;
   // Sequential and bounded: one request per stop board.
-  for (const stopId of selected) {
+  for (const { stopId, id } of selected) {
     try {
       const body = await readVendorDocument(
         options,
-        `${baseUrl(feed)}/horaires/pta/${encodeURIComponent(feed.stopMap[stopId]!)}`,
+        `${baseUrl(feed)}/horaires/pta/${encodeURIComponent(id)}`,
         { interval: feed.pollIntervalSeconds ?? 30 },
       );
       const board = decodeSwivBoard(body, stopId, feed, (options.now ?? Date.now)());
-      arrivals.push(...board.arrivals);
+      // Two boards of one stop can list the same call, while a loop may call there twice.
+      for (const arrival of board.arrivals)
+        arrivals.set(`${stopId}|${arrival.tripId}|${arrival.predictedTime}`, arrival);
       incomplete ||= board.partial;
     } catch {
       failed++;
@@ -291,13 +297,13 @@ export async function fetchSwivArrivals(
   }
   if (failed === selected.length) throw new Error("SWIV stop boards unavailable");
   return {
-    arrivals: arrivals.filter(
+    arrivals: [...arrivals.values()].filter(
       (a) =>
         (!options.routeIds?.size || options.routeIds.has(a.routeId)) &&
         (!options.stopIdsByRoute?.size ||
           options.stopIdsByRoute.get(a.routeId)?.has(a.stopId!) === true),
     ),
-    partial: incomplete || failed > 0 || selected.length < wanted.length,
+    partial: incomplete || failed > 0 || selected.length < boards.length,
   };
 }
 
