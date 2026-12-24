@@ -1,5 +1,6 @@
 import { createMemo, For, Show } from "solid-js";
 import { cn } from "~/lib/utils";
+import { hasDepartures } from "~/domain/surface/types";
 import { DirectionArrivalsRow, TimetabledTimesNote } from "./DirectionArrivalsRow";
 import { presentDirectionLabel } from "~/components/route/directionPresentation";
 import { LineBadgeCircle } from "./LineBadgeCircle";
@@ -60,9 +61,7 @@ export function StationDeparturesSection(props: StationDeparturesSectionProps) {
               .filter((group) => group.lineIds.length > 0)
           : response;
       if (data) {
-        const hasKnownArrivals = data.some((group) =>
-          group.arrivals.some((row) => row.times.length > 0),
-        );
+        const hasKnownArrivals = data.some((group) => group.arrivals.some(hasDepartures));
         // An empty cached result is not useful last-known data. While it is
         // being refreshed, keep the pending message up instead of claiming
         // there are no active departures before this request settles.
@@ -76,12 +75,12 @@ export function StationDeparturesSection(props: StationDeparturesSectionProps) {
   });
 
   const hasKnownArrivals = () =>
-    groups()?.some((group) => group.arrivals.some((row) => row.times.length > 0)) ?? false;
+    groups()?.some((group) => group.arrivals.some(hasDepartures)) ?? false;
   const isStale = () => groups()?.some((group) => group.arrivalsStale === true) ?? false;
   const livePredictionsOnly = () => groups()?.some((group) => group.livePredictionsOnly) ?? false;
   // A heading with nothing under it only buries the sections that have departures.
   const listedGroups = createMemo(
-    () => groups()?.filter((group) => group.arrivals.some((row) => row.times.length > 0)) ?? [],
+    () => groups()?.filter((group) => group.arrivals.some(hasDepartures)) ?? [],
   );
 
   return (
@@ -158,6 +157,7 @@ export function StationDeparturesSection(props: StationDeparturesSectionProps) {
                         )}
                         times={row.times}
                         timetabledTimes={row.timetabledTimes}
+                        hasDelayed={row.hasDelayed}
                         lineId={
                           showGroupHeader() &&
                           !row.routeNumber &&

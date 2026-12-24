@@ -131,6 +131,7 @@
       {
         "kind": "trip_updates",
         "url": "https://busfinder.oakvilletransit.ca/gtfsrt/trips",
+        "noDataIsDelayed": true,
         "format": "protobuf",
         "pollIntervalSeconds": 12
       }

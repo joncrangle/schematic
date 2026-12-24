@@ -653,6 +653,7 @@
       {
         "kind": "trip_updates",
         "url": "https://www.goraleighlive.org/gtfsrt/trips",
+        "noDataIsDelayed": true,
         "format": "protobuf",
         "pollIntervalSeconds": 30
       }

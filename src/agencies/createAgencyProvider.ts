@@ -428,7 +428,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                     continue;
                   }
                   const arrivals = [...previous.arrivals, ...card.arrivals].sort(
-                    (a, b) => (a.times[0] ?? 0) - (b.times[0] ?? 0),
+                    (a, b) => (a.times[0] ?? Infinity) - (b.times[0] ?? Infinity),
                   );
                   // Identity follows the modes that actually produced
                   // departures, not the modes that produced a card. Every

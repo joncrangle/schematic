@@ -1,10 +1,11 @@
 import { createControllableSignal } from "~/lib/createControllableSignal";
 import { createMemo, For, Show, untrack } from "solid-js";
 import { cn } from "~/lib/utils";
-import type {
-  NearbyDirectionInfo,
-  NearbyRouteArrival,
-  RouteTrackingData,
+import {
+  isServed,
+  type NearbyDirectionInfo,
+  type NearbyRouteArrival,
+  type RouteTrackingData,
 } from "~/domain/surface/types";
 import {
   classifySurfaceAlert,
@@ -12,7 +13,7 @@ import {
   surfaceAlertLabel,
 } from "~/domain/surface/surfaceAlerts";
 import { formatDistance } from "./nearbyHelpers";
-import { DirectionArrivalsRow } from "./DirectionArrivalsRow";
+import { DelayedChip, DirectionArrivalsRow } from "./DirectionArrivalsRow";
 import { useLiveCountdown } from "~/hooks/useLiveCountdown";
 import {
   readCachedRouteTracking,
@@ -278,6 +279,8 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
     if (dirInfo && dirInfo.arrivals.length > 0) {
       return dirInfo.arrivals;
     }
+    // A time worked out from a held-up vehicle's position would contradict its operator.
+    if (dirInfo?.hasDelayed) return [];
     if (
       activeDirectionId() === props.arrival?.directionId &&
       (props.arrival?.arrivals?.length ?? 0) > 0
@@ -311,21 +314,28 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
   const hasAlerts = () => (props.arrival?.alerts?.length ?? 0) > 0;
   const hasKnownArrivals = () =>
     (props.arrival?.arrivals?.length ?? 0) > 0 ||
-    (props.arrival?.directions?.some((direction) => direction.arrivals.length > 0) ?? false);
+    (props.arrival?.directions?.some(isServed) ?? false);
 
   // Departures of one direction that go to different places each get their own label.
   const departureRows = (dir: NearbyDirectionInfo) => {
     const directionLabel = presentDirectionLabel(dir, props.arrival?.directions ?? [], t);
     return dir.destinations
-      ? dir.destinations.map(({ destination, arrivals }) => ({
+      ? dir.destinations.map(({ destination, arrivals, hasDelayed }) => ({
           // The direction's compass word may be wrong for a place that isn't its own.
           label:
             destination === dir.destination
               ? collapsedDirectionLabel({ ...dir, headsign: "" }, directionLabel)
               : `→ ${destination}`,
           times: arrivals,
+          hasDelayed,
         }))
-      : [{ label: collapsedDirectionLabel(dir, directionLabel), times: dir.arrivals }];
+      : [
+          {
+            label: collapsedDirectionLabel(dir, directionLabel),
+            times: dir.arrivals,
+            hasDelayed: dir.hasDelayed,
+          },
+        ];
   };
 
   // Collapsed card: both directions' due times when the server payload
@@ -333,15 +343,15 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
   // falls back to the active-direction row below.
   const collapsedDirections = createMemo(() => {
     if (isExpanded()) return null;
-    const dirs = props.arrival?.directions?.filter((d) => d.arrivals.length > 0) ?? [];
+    const dirs = props.arrival?.directions?.filter(isServed) ?? [];
     if (dirs.length === 0) return null;
     const rows = dirs.flatMap(departureRows);
     // Nothing else tells rows of one label apart, so they take their places soonest first.
     return rows.map(({ label }, index) => {
       const place = rows.slice(0, index).filter((row) => row.label === label).length;
-      return rows.filter((row) => row.label === label).sort((a, b) => a.times[0]! - b.times[0]!)[
-        place
-      ]!;
+      return rows
+        .filter((row) => row.label === label)
+        .sort((a, b) => (a.times[0] ?? Infinity) - (b.times[0] ?? Infinity))[place]!;
     });
   });
 
@@ -604,13 +614,19 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
       <div class="flex flex-col gap-1.5">
         <Show when={collapsedDirections() ?? currentDestinationRows()}>
           <For each={collapsedDirections() ?? currentDestinationRows() ?? []}>
-            {(row) => <DirectionArrivalsRow label={row.label} times={row.times} />}
+            {(row) => (
+              <DirectionArrivalsRow
+                label={row.label}
+                times={row.times}
+                hasDelayed={row.hasDelayed}
+              />
+            )}
           </For>
         </Show>
         <Show when={!collapsedDirections() && !currentDestinationRows()}>
           <div class="flex items-center gap-1.5">
             <Show
-              when={currentArrivals().length > 0}
+              when={currentArrivals().length > 0 || currentDirectionInfo()?.hasDelayed}
               fallback={
                 <span
                   role={props.arrival?.arrivalsStale ? "status" : undefined}
@@ -641,6 +657,9 @@ export function RouteArrivalCard(props: RouteArrivalCardProps) {
                   );
                 }}
               </For>
+              <Show when={currentDirectionInfo()?.hasDelayed}>
+                <DelayedChip />
+              </Show>
               <Show when={currentHeadsign()}>
                 <span class="text-[10px] text-muted-foreground ml-0.5 truncate">
                   {currentHeadsign()}

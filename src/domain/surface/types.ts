@@ -241,6 +241,8 @@ export interface ArrivalPrediction {
   readonly isRealtime: boolean;
   /** The board itself marks this call as a timetable time, so the row must say so. */
   readonly isTimetabled?: boolean;
+  /** The operator lists the vehicle as delayed with no time; `predictedTime` is when it said so. */
+  readonly isDelayed?: boolean;
   /** The upstream explicitly confirms boarding at this call, including a loop origin. */
   readonly departureConfirmed?: boolean;
   /** Set only for a feed declaring a departure grace; see `awaitsDeparture`. */
@@ -440,6 +442,8 @@ export interface NearbyDirectionInfo {
   readonly distanceMeters: number;
   readonly walkingMinutes: number;
   readonly arrivals: readonly number[]; // Next 3 arrival epoch ms timestamps
+  /** A tracked vehicle is also coming that the operator calls delayed and gives no time for. */
+  readonly hasDelayed?: boolean;
   /** The same arrivals by where each goes, present only where live signs differ from `destination`. */
   readonly destinations?: readonly NearbyDestinationArrivals[];
 }
@@ -448,6 +452,12 @@ export interface NearbyDestinationArrivals {
   /** Empty when neither the departure's sign nor the static feed names a place. */
   readonly destination: string;
   readonly arrivals: readonly number[];
+  readonly hasDelayed?: boolean;
+}
+
+/** `hasDepartures` for a route card's direction. */
+export function isServed({ arrivals, hasDelayed }: NearbyDirectionInfo): boolean {
+  return hasDepartures({ times: arrivals, hasDelayed });
 }
 
 /**
@@ -480,6 +490,14 @@ export interface NearbyRouteArrival {
   readonly routeTextColor?: string;
 }
 
+/** Whether a row has anything to show, a delayed vehicle without a time included. */
+export function hasDepartures(row: {
+  readonly times: readonly number[];
+  readonly hasDelayed?: boolean;
+}): boolean {
+  return row.times.length > 0 || row.hasDelayed === true;
+}
+
 /** One direction's upcoming subway departures at a nearby station. */
 export interface NearbyStationArrivalGroup {
   /** 0 = East/Northbound, 1 = West/Southbound (TTC convention). */
@@ -496,6 +514,8 @@ export interface NearbyStationArrivalGroup {
   readonly times: readonly number[];
   /** Those of `times` the board marks as timetable times, shown apart from live ones. */
   readonly timetabledTimes?: readonly number[];
+  /** A tracked vehicle is also coming that the operator calls delayed and gives no time for. */
+  readonly hasDelayed?: boolean;
   /** Optional line ID representing this direction's service (e.g. "1", "2"). */
   readonly lineId?: string;
   /** These buses' public number, when several numbers share the drawn line. */

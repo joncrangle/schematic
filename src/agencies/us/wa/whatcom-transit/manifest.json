@@ -124,6 +124,7 @@
       {
         "kind": "trip_updates",
         "url": "https://bustracker.ridewta.com/gtfsrt/trips",
+        "noDataIsDelayed": true,
         "format": "protobuf",
         "tripDirectionSource": "static",
         "pollIntervalSeconds": 30

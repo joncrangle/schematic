@@ -2246,3 +2246,79 @@ describe("a detoured trip listed twice", () => {
     expect(rows).toEqual([{ label: "Northbound", generatedLabel: "northbound", minutes: [12] }]);
   });
 });
+
+describe("a tracked bus the operator calls delayed", () => {
+  it("stays on the board without a time, unlike a trip nobody tracks or a cancelled one", async () => {
+    const NO_DATA = 2;
+    const CANCELED = 3;
+    const now = 1_800_000_000_000;
+    const trip = (id: string, options: { vehicle?: string; relationship?: number; at?: number }) =>
+      encodeMessage(
+        2,
+        concatBuffers(
+          encodeString(1, id),
+          encodeMessage(
+            3,
+            concatBuffers(
+              encodeMessage(
+                1,
+                concatBuffers(
+                  encodeString(1, id),
+                  encodeVarintField(4, options.relationship ?? 0),
+                  encodeString(5, "r1"),
+                  encodeVarintField(6, 0),
+                ),
+              ),
+              encodeMessage(
+                2,
+                concatBuffers(
+                  encodeVarintField(1, 4),
+                  encodeString(4, "hub"),
+                  options.at === undefined
+                    ? encodeVarintField(5, NO_DATA)
+                    : encodeMessage(2, encodeVarintField(2, options.at)),
+                ),
+              ),
+              options.vehicle
+                ? encodeMessage(3, encodeString(1, options.vehicle))
+                : new Uint8Array(),
+            ),
+          ),
+        ),
+      );
+    const board = async (...trips: Uint8Array[]) => {
+      const source = createGenericStationsSource({
+        agencyId: "sample",
+        routeType: "bus",
+        now: () => now,
+        stations: [
+          { id: "hub", name: "Hub", lat: 43, lon: -79, lines: ["r1"], platformIds: ["hub"] },
+        ],
+        feeds: [
+          {
+            kind: "trip_updates",
+            url: "https://example.test/trips",
+            format: "protobuf",
+            noDataIsDelayed: true,
+          },
+        ],
+        fetch: (async () =>
+          new Response(new Uint8Array(encodeFeed(now / 1000, trips)))) as unknown as typeof fetch,
+      });
+      const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
+      return card!.arrivals.map(({ times, hasDelayed }) => ({ times, hasDelayed }));
+    };
+    const hidden = [
+      trip("untracked", {}),
+      trip("cancelled", { vehicle: "8", relationship: CANCELED }),
+    ];
+    expect(await board(...hidden)).toEqual([]);
+    expect(await board(...hidden, trip("held", { vehicle: "7" }))).toEqual([
+      { times: [], hasDelayed: true },
+    ]);
+    const dueAt = now / 1000 + 300;
+    expect(
+      await board(trip("held", { vehicle: "7" }), trip("moving", { vehicle: "9", at: dueAt })),
+    ).toEqual([{ times: [dueAt * 1000], hasDelayed: true }]);
+  });
+});

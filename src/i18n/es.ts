@@ -602,6 +602,7 @@ export const es: Record<TranslationKey, TranslationEntry> = {
     "Solo aparecen las salidas con seguimiento en vivo. Consulte el horario del operador para conocer el servicio programado.",
   "Dashed times are scheduled, not tracked.":
     "Las horas con borde punteado son del horario, sin seguimiento en vivo.",
+  Delayed: "Retrasado",
   Scheduled: "Programado",
   "Live departures unavailable": "Salidas en vivo no disponibles",
   "No live predictions available": "No hay predicciones en vivo disponibles",
