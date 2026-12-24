@@ -102,7 +102,23 @@ export class ProtobufReader {
       if (byte < 0x80) return result;
     }
     this.offset = start;
-    return Number(this.readVarintBig());
+    return this.readSafeVarint() ?? Number(this.readVarintBig());
+  }
+
+  /** Reads a varint of up to 49 bits, such as any timestamp, without BigInt. Longer ones are left unread. */
+  private readSafeVarint(): number | undefined {
+    const start = this.offset;
+    let result = 0;
+    let scale = 1;
+    for (let count = 0; count < 7; count += 1) {
+      this.ensure(1);
+      const byte = this.buffer[this.offset++]!;
+      result += (byte & 0x7f) * scale;
+      if (byte < 0x80) return result;
+      scale *= 128;
+    }
+    this.offset = start;
+    return undefined;
   }
 
   /**
@@ -122,7 +138,7 @@ export class ProtobufReader {
   }
 
   public readInt64(): number {
-    return Number(BigInt.asIntN(64, this.readVarintBig()));
+    return this.readSafeVarint() ?? Number(BigInt.asIntN(64, this.readVarintBig()));
   }
 
   /**

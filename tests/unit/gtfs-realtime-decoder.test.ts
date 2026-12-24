@@ -121,6 +121,17 @@ describe("gtfsRealtimeDecoder (Core, D1)", () => {
 
       expect(() => reader.readVarint()).toThrow("overruns its enclosing message");
     });
+
+    it.each([
+      ["seven bytes", [0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x7f], 2 ** 49 - 1],
+      ["eight bytes", [0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x01], 2 ** 49],
+      ["a negative number", [...Array<number>(9).fill(0xff), 0x01], -1],
+    ])("reads an int64 of %s and stops after it", (_, bytes, value) => {
+      const reader = new ProtobufReader(new Uint8Array([...bytes, 0x05]));
+
+      expect(reader.readInt64()).toBe(value);
+      expect(reader.readVarint()).toBe(5);
+    });
   });
 
   describe("Alert decoding", () => {
