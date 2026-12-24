@@ -3300,6 +3300,23 @@
     }
   },
   {
+    "id": "go-milton-highway401parkride",
+    "endpoints": [
+      {
+        "agencyId": "go",
+        "stationName": "Regional Rd. 25 @ Hwy. 401 Park & Ride",
+        "feedStopIds": [
+          "02151"
+        ]
+      },
+      {
+        "agencyId": "milton",
+        "stationName": "Highway 401 Park & Ride",
+        "stationId": "highway-401-park-and-ride"
+      }
+    ]
+  },
+  {
     "id": "go-milton-milton",
     "endpoints": [
       {
