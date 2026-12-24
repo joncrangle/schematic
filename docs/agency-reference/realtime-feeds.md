@@ -1356,6 +1356,11 @@ facts. Declare a feed's required public request headers in `headers`.
 A GTFS-RT trip feed can declare `emptyTripUpdates: "error"` when a header-only
 payload cannot establish live coverage. This check precedes requested stop
 filters, so a valid feed with no matching nearby calls remains a valid read.
+Declare `"momentary"` instead for a publisher whose file is empty for a second or
+two at a time, as TTC's subway feed is while it is rebuilt. Station boards then
+list a complete read under 45 seconds old without a stale mark and without
+another request. If neither the Worker instance nor its data centre has one, they
+ask once more after a second. A feed that stays empty is still marked stale.
 TransLoc feeds have the equivalent `emptyArrivals: "error"` option, which
 requires an unexpired vehicle-assigned estimate on a declared route before
 applying caller filters.
