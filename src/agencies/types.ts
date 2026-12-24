@@ -608,6 +608,8 @@ const NoticeBlocksSchema = Schema.Struct({
   body: Schema.optional(BlockSelectorSchema),
   /** Whole texts that say there is no notice, so they are never listed as one. */
   emptyTexts: Schema.optional(NonEmptyStringArraySchema),
+  /** An element the page always has, for a site that removes the block when there is no notice. */
+  pageMarker: Schema.optional(BlockSelectorSchema),
   /** Published route labels, resolved through `routeNames`. */
   routes: Schema.optional(BlockSelectorSchema),
   /** Reads `Route N` from the title of a notice without labels. */
