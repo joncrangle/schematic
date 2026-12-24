@@ -41,6 +41,8 @@ export interface PredictionIdentityOptions {
   readonly dropUntrackedCalls?: true;
   /** Present only for a feed whose trips need a stated delay to count as live. */
   readonly dropUndelayedTrips?: true;
+  /** Trips kept while still at their first stop: every one, or those whose update names a vehicle. */
+  readonly unstartedTripIds?: ReadonlySet<string> | "all";
 }
 /** Producers round an echoed timetable time, so exact equality would miss some. */
 const SCHEDULE_ECHO_TOLERANCE_MS = 30_000;
@@ -174,6 +176,19 @@ function isTracked(
   const latestStart = options.readAt + TRACKING_LEAD_MS;
   return times.length === 0 || times.some((time) => time <= latestStart);
 }
+/** Still at its first stop and about to leave, on a feed whose such trips were seen to run. */
+function isAboutToStart(
+  [origin]: readonly ReturnType<typeof readLiveStopUpdate>[],
+  trip: ReturnType<typeof decodeTripDescriptor>,
+  { unstartedTripIds, readAt }: PredictionIdentityOptions,
+): boolean {
+  if (!unstartedTripIds || readAt === undefined || !trip.tripId) return false;
+  if (unstartedTripIds !== "all" && !unstartedTripIds.has(trip.tripId)) return false;
+  // Feeds drop calls already made, so a later sequence listed first means the trip is underway.
+  if (!origin?.hasStopSequence || origin.stopSequence > 1) return false;
+  const leaves = absoluteEvent(origin)?.predictedTime;
+  return leaves !== undefined && leaves > readAt && leaves <= readAt + TRACKING_LEAD_MS;
+}
 /** How one call without live evidence of its own compares with the timetable. */
 function compareWithTimetable(
   stop: ReturnType<typeof readLiveStopUpdate>,
@@ -205,7 +220,11 @@ export function isScheduleOnlyTrip(
 ): boolean {
   if (options.dropUndelayedTrips) return !stops.some(statesDelay);
   if (options.trackedTripIds === undefined) return false;
-  if (stops.some((stop) => statesLiveEvidence(stop, options)) || isTracked(stops, trip, options))
+  if (
+    stops.some((stop) => statesLiveEvidence(stop, options)) ||
+    isTracked(stops, trip, options) ||
+    isAboutToStart(stops, trip, options)
+  )
     return false;
   if (options.dropUntrackedCalls) return true;
   const compared = stops
@@ -299,6 +318,7 @@ export function liveStopPrediction(
 }
 export interface SchedulePreparationOptions extends PredictionIdentityOptions {
   readonly scheduleOnlyPredictions?: "drop" | "drop-untracked" | "drop-undelayed-trips";
+  readonly unstartedTrips?: "named-vehicle" | "all";
   readonly dropOutsideScheduleDates?: true;
   readonly tripDirectionExtension?: import("~/agencies/types").TripDirectionExtension;
   readonly emptyTripUpdates?: "error";
@@ -352,9 +372,12 @@ export function readStopAliases(
  */
 function withAssignedTrips(
   bytes: Uint8Array,
-  { trackedTripIds, trackedVehicleIds, idNamespace }: SchedulePreparationOptions,
-): ReadonlySet<string> | undefined {
-  if (!trackedTripIds || !trackedVehicleIds?.size) return trackedTripIds;
+  { trackedTripIds, trackedVehicleIds, idNamespace, unstartedTrips }: SchedulePreparationOptions,
+): Pick<PredictionIdentityOptions, "trackedTripIds" | "unstartedTripIds"> {
+  const named = unstartedTrips === "named-vehicle" ? new Set<string>() : undefined;
+  const unstartedTripIds = unstartedTrips === "all" ? "all" : named;
+  if (!trackedTripIds || (!trackedVehicleIds?.size && !named))
+    return { trackedTripIds, unstartedTripIds };
   const tracked = new Set(trackedTripIds);
   walkFeedMessage(bytes, {
     onEntity(entity) {
@@ -383,11 +406,13 @@ function withAssignedTrips(
             }
           } else update.skip(field[1]);
         }
-        if (tripId && vehicleId && trackedVehicleIds.has(vehicleId)) tracked.add(tripId);
+        if (!tripId || !vehicleId) continue;
+        named?.add(tripId);
+        if (trackedVehicleIds?.has(vehicleId)) tracked.add(tripId);
       }
     },
   });
-  return tracked;
+  return { trackedTripIds: tracked, unstartedTripIds };
 }
 /** Look up only the calls at requested stops that need the timetable to be judged. */
 export function prepareScheduledPredictions(
@@ -416,7 +441,9 @@ export function prepareScheduledPredictions(
         catch: (cause) => cause,
       });
     const stopAliases = yield* readStopAliases(options);
-    const trackedTripIds = yield* Effect.try(() => withAssignedTrips(bytes, options));
+    const { trackedTripIds, unstartedTripIds } = yield* Effect.try(() =>
+      withAssignedTrips(bytes, options),
+    );
     const identity = {
       completeTripUpdates: options.completeTripUpdates,
       stopSequenceZero: options.stopSequenceZero,
@@ -429,6 +456,7 @@ export function prepareScheduledPredictions(
       staticTripIds: options.staticTripIds,
       tripDirectionExtension: options.tripDirectionExtension,
       trackedTripIds,
+      unstartedTripIds,
       readAt: options.readAt,
       scheduleEchoLateSeconds: options.scheduleEchoLateSeconds,
       coversServiceDate: options.dropOutsideScheduleDates
@@ -494,7 +522,8 @@ export function prepareScheduledPredictions(
               comparesTimetable &&
               stops.some(requested) &&
               !stops.some((stop) => statesLiveEvidence(stop, identity)) &&
-              !isTracked(stops, trip, identity);
+              !isTracked(stops, trip, identity) &&
+              !isAboutToStart(stops, trip, identity);
             // A vehicle named on a far call needs the published start, whatever the feed states.
             const needsStart = judged && trackedTripIds?.has(trip.tripId);
             const placeholder = placesOrigin ? placeholderOrigin(stops, trip, identity) : undefined;

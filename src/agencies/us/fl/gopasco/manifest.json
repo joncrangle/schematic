@@ -71,6 +71,7 @@
         "url": "https://gtfs-rt.myavail.cloud/GtfsProtoBuf?FeedLabel=GoPasco&FeedType=TripUpdates",
         "format": "protobuf",
         "scheduleOnlyPredictions": "drop-untracked",
+        "unstartedTrips": "all",
         "stopSequenceZero": "published",
         "pollIntervalSeconds": 30
       }
