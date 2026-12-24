@@ -1,0 +1,110 @@
+{
+  "id": "mountain-rides",
+  "name": "Mountain Rides",
+  "shortName": "Mountain Rides",
+  "serviceArea": "Ketchum, Sun Valley and Hailey, Idaho",
+  "locale": "en-US",
+  "timezone": "America/Boise",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "id"
+  },
+  "bounds": [
+    {
+      "minLat": 43.449,
+      "maxLat": 43.7,
+      "minLon": -114.408,
+      "maxLon": -114.249
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Mountain Rides Transportation Authority, data via Ride Systems",
+    "url": "https://mountainrides.org/",
+    "license": "No explicit reuse terms were found for the published GTFS and TransLoc feeds.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Mountain Rides GTFS",
+        "url": "https://mountainrides.ridesystems.net/Secure/Admin/Reports/GTFSDownload.aspx",
+        "cacheFileName": "mountain-rides-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#004B87",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "transloc",
+        "format": "json",
+        "url": "https://mountainrides.transloc.com/Services/JSONPRelay.svc",
+        "routeIds": ["3", "6", "7", "10", "11", "12", "16", "17", "20"],
+        "idPrefix": "TL-",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "routeShortNames": {
+    "TL-3": "Blue",
+    "TL-6": "Bronze",
+    "TL-7": "Gold",
+    "TL-10": "Red",
+    "TL-11": "Hailey",
+    "TL-12": "Summer Silver",
+    "TL-16": "Silver",
+    "TL-17": "Valley",
+    "TL-20": "Airport Shuttle"
+  },
+  "popularSurfaceRoutes": ["TL-17", "TL-3", "TL-11"],
+  "cityPresets": [
+    {
+      "name": "Downtown Ketchum",
+      "lat": 43.681,
+      "lon": -114.365
+    },
+    {
+      "name": "Sun Valley Lodge",
+      "lat": 43.695,
+      "lon": -114.354
+    },
+    {
+      "name": "Downtown Hailey",
+      "lat": 43.519,
+      "lon": -114.314
+    }
+  ],
+  "alertInterpretation": {
+    "datedSentencesTimezone": "America/Boise",
+    "lineIds": ["TL-3", "TL-6", "TL-7", "TL-10", "TL-11", "TL-12", "TL-16", "TL-17", "TL-20"],
+    "routeNames": {
+      "TL-3": ["Blue Route"],
+      "TL-6": ["Bronze Route"],
+      "TL-7": ["Gold Route"],
+      "TL-10": ["Red Route"],
+      "TL-11": ["Hailey Route"],
+      "TL-12": ["Summer Silver Route"],
+      "TL-16": ["Silver Route"],
+      "TL-17": ["Valley Route"],
+      "TL-20": ["Airport Shuttle"]
+    }
+  },
+  "alerts": [
+    {
+      "type": "json",
+      "parser": "transloc-messages",
+      "url": "https://mountainrides.transloc.com/Services/JSONPRelay.svc/GetTwitterJSON",
+      "language": "en",
+      "pollIntervalSeconds": 300,
+      "coverage": "partial"
+    }
+  ]
+}

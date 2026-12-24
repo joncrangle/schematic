@@ -1,0 +1,1945 @@
+{
+  "viewBoxWidth": 1914,
+  "viewBoxHeight": 1672,
+  "lines": [
+    {
+      "id": "TL-3",
+      "name": "Blue Route",
+      "color": "#0F0FFF",
+      "points": [
+        {
+          "x": 240,
+          "y": 560
+        },
+        {
+          "x": 280,
+          "y": 520
+        },
+        {
+          "x": 280,
+          "y": 280
+        },
+        {
+          "x": 300,
+          "y": 300
+        },
+        {
+          "x": 300,
+          "y": 360
+        },
+        {
+          "x": 340,
+          "y": 400
+        },
+        {
+          "x": 340,
+          "y": 440
+        },
+        {
+          "x": 360,
+          "y": 460
+        },
+        {
+          "x": 440,
+          "y": 460
+        },
+        {
+          "x": 540,
+          "y": 560
+        },
+        {
+          "x": 540,
+          "y": 640
+        },
+        {
+          "x": 580,
+          "y": 600
+        },
+        {
+          "x": 640,
+          "y": 600
+        },
+        {
+          "x": 760,
+          "y": 480
+        },
+        {
+          "x": 760,
+          "y": 400
+        },
+        {
+          "x": 780,
+          "y": 380
+        },
+        {
+          "x": 780,
+          "y": 160
+        },
+        {
+          "x": 840,
+          "y": 100
+        },
+        {
+          "x": 960,
+          "y": 220
+        },
+        {
+          "x": 960,
+          "y": 260
+        },
+        {
+          "x": 1020,
+          "y": 320
+        },
+        {
+          "x": 1060,
+          "y": 320
+        },
+        {
+          "x": 1080,
+          "y": 340
+        },
+        {
+          "x": 1080,
+          "y": 540
+        },
+        {
+          "x": 1160,
+          "y": 620
+        },
+        {
+          "x": 1160,
+          "y": 660
+        },
+        {
+          "x": 1140,
+          "y": 640
+        },
+        {
+          "x": 1140,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "TL-6",
+      "name": "Bronze Route",
+      "color": "#CD7F32",
+      "points": [
+        {
+          "x": 840,
+          "y": 100
+        },
+        {
+          "x": 780,
+          "y": 160
+        },
+        {
+          "x": 760,
+          "y": 180
+        },
+        {
+          "x": 620,
+          "y": 180
+        },
+        {
+          "x": 580,
+          "y": 220
+        },
+        {
+          "x": 380,
+          "y": 220
+        },
+        {
+          "x": 300,
+          "y": 300
+        },
+        {
+          "x": 300,
+          "y": 360
+        },
+        {
+          "x": 240,
+          "y": 420
+        },
+        {
+          "x": 240,
+          "y": 560
+        },
+        {
+          "x": 280,
+          "y": 520
+        },
+        {
+          "x": 280,
+          "y": 280
+        },
+        {
+          "x": 340,
+          "y": 340
+        },
+        {
+          "x": 340,
+          "y": 440
+        },
+        {
+          "x": 540,
+          "y": 640
+        },
+        {
+          "x": 600,
+          "y": 700
+        },
+        {
+          "x": 680,
+          "y": 700
+        },
+        {
+          "x": 720,
+          "y": 740
+        },
+        {
+          "x": 720,
+          "y": 780
+        },
+        {
+          "x": 600,
+          "y": 900
+        },
+        {
+          "x": 520,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "TL-7",
+      "name": "Gold Route",
+      "color": "#FFD900",
+      "points": [
+        {
+          "x": 840,
+          "y": 100
+        },
+        {
+          "x": 1060,
+          "y": 320
+        },
+        {
+          "x": 900,
+          "y": 160
+        },
+        {
+          "x": 780,
+          "y": 160
+        },
+        {
+          "x": 760,
+          "y": 180
+        },
+        {
+          "x": 760,
+          "y": 400
+        },
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 640,
+          "y": 600
+        },
+        {
+          "x": 500,
+          "y": 740
+        },
+        {
+          "x": 480,
+          "y": 740
+        },
+        {
+          "x": 540,
+          "y": 800
+        },
+        {
+          "x": 580,
+          "y": 800
+        },
+        {
+          "x": 520,
+          "y": 860
+        },
+        {
+          "x": 520,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "TL-10",
+      "name": "Red Route",
+      "color": "#F00C1F",
+      "points": [
+        {
+          "x": 1160,
+          "y": 660
+        },
+        {
+          "x": 1340,
+          "y": 840
+        },
+        {
+          "x": 1360,
+          "y": 840
+        },
+        {
+          "x": 1260,
+          "y": 940
+        },
+        {
+          "x": 1220,
+          "y": 940
+        },
+        {
+          "x": 1200,
+          "y": 960
+        },
+        {
+          "x": 1020,
+          "y": 960
+        },
+        {
+          "x": 980,
+          "y": 1000
+        },
+        {
+          "x": 880,
+          "y": 1000
+        },
+        {
+          "x": 780,
+          "y": 900
+        },
+        {
+          "x": 520,
+          "y": 900
+        },
+        {
+          "x": 540,
+          "y": 880
+        },
+        {
+          "x": 540,
+          "y": 640
+        },
+        {
+          "x": 400,
+          "y": 780
+        },
+        {
+          "x": 400,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "TL-11",
+      "name": "Hailey Route",
+      "color": "#8509EB",
+      "points": [
+        {
+          "x": 1560,
+          "y": 1420
+        },
+        {
+          "x": 1520,
+          "y": 1380
+        },
+        {
+          "x": 1500,
+          "y": 1380
+        },
+        {
+          "x": 1440,
+          "y": 1320
+        },
+        {
+          "x": 1480,
+          "y": 1280
+        },
+        {
+          "x": 1520,
+          "y": 1280
+        },
+        {
+          "x": 1400,
+          "y": 1400
+        },
+        {
+          "x": 1400,
+          "y": 1240
+        },
+        {
+          "x": 1360,
+          "y": 1280
+        },
+        {
+          "x": 1340,
+          "y": 1280
+        },
+        {
+          "x": 1300,
+          "y": 1240
+        },
+        {
+          "x": 1300,
+          "y": 1200
+        },
+        {
+          "x": 1240,
+          "y": 1140
+        },
+        {
+          "x": 1160,
+          "y": 1140
+        }
+      ]
+    },
+    {
+      "id": "TL-12",
+      "name": "Summer Silver Route",
+      "color": "#88878A",
+      "points": [
+        {
+          "x": 840,
+          "y": 100
+        },
+        {
+          "x": 780,
+          "y": 160
+        },
+        {
+          "x": 760,
+          "y": 180
+        },
+        {
+          "x": 760,
+          "y": 400
+        },
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 640,
+          "y": 600
+        },
+        {
+          "x": 500,
+          "y": 740
+        },
+        {
+          "x": 480,
+          "y": 740
+        },
+        {
+          "x": 540,
+          "y": 800
+        },
+        {
+          "x": 580,
+          "y": 800
+        },
+        {
+          "x": 520,
+          "y": 860
+        },
+        {
+          "x": 520,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "TL-16",
+      "name": "Silver Route",
+      "color": "#BBB9BD",
+      "points": [
+        {
+          "x": 840,
+          "y": 100
+        },
+        {
+          "x": 780,
+          "y": 160
+        },
+        {
+          "x": 760,
+          "y": 180
+        },
+        {
+          "x": 760,
+          "y": 400
+        },
+        {
+          "x": 640,
+          "y": 520
+        },
+        {
+          "x": 640,
+          "y": 600
+        },
+        {
+          "x": 500,
+          "y": 740
+        },
+        {
+          "x": 480,
+          "y": 740
+        },
+        {
+          "x": 540,
+          "y": 800
+        },
+        {
+          "x": 580,
+          "y": 800
+        },
+        {
+          "x": 520,
+          "y": 860
+        },
+        {
+          "x": 520,
+          "y": 900
+        }
+      ]
+    },
+    {
+      "id": "TL-17",
+      "name": "Valley Route",
+      "color": "#FF7E05",
+      "points": [
+        {
+          "x": 1720,
+          "y": 1600
+        },
+        {
+          "x": 1680,
+          "y": 1560
+        },
+        {
+          "x": 1680,
+          "y": 1540
+        },
+        {
+          "x": 1640,
+          "y": 1500
+        },
+        {
+          "x": 1600,
+          "y": 1500
+        },
+        {
+          "x": 1560,
+          "y": 1460
+        },
+        {
+          "x": 1560,
+          "y": 1420
+        },
+        {
+          "x": 1520,
+          "y": 1380
+        },
+        {
+          "x": 1500,
+          "y": 1380
+        },
+        {
+          "x": 1440,
+          "y": 1320
+        },
+        {
+          "x": 1400,
+          "y": 1280
+        },
+        {
+          "x": 1400,
+          "y": 1240
+        },
+        {
+          "x": 1360,
+          "y": 1280
+        },
+        {
+          "x": 1340,
+          "y": 1280
+        },
+        {
+          "x": 1200,
+          "y": 1140
+        },
+        {
+          "x": 1160,
+          "y": 1140
+        },
+        {
+          "x": 1120,
+          "y": 1100
+        },
+        {
+          "x": 920,
+          "y": 1100
+        },
+        {
+          "x": 900,
+          "y": 1080
+        },
+        {
+          "x": 840,
+          "y": 1080
+        },
+        {
+          "x": 880,
+          "y": 1040
+        },
+        {
+          "x": 980,
+          "y": 1040
+        },
+        {
+          "x": 580,
+          "y": 640
+        },
+        {
+          "x": 540,
+          "y": 640
+        },
+        {
+          "x": 340,
+          "y": 440
+        },
+        {
+          "x": 380,
+          "y": 400
+        },
+        {
+          "x": 380,
+          "y": 220
+        },
+        {
+          "x": 420,
+          "y": 180
+        },
+        {
+          "x": 620,
+          "y": 180
+        },
+        {
+          "x": 700,
+          "y": 260
+        },
+        {
+          "x": 960,
+          "y": 260
+        },
+        {
+          "x": 720,
+          "y": 500
+        },
+        {
+          "x": 720,
+          "y": 780
+        }
+      ]
+    },
+    {
+      "id": "TL-20",
+      "name": "Airport Shuttle",
+      "color": "#708090",
+      "points": [
+        {
+          "x": 840,
+          "y": 100
+        },
+        {
+          "x": 640,
+          "y": 300
+        },
+        {
+          "x": 640,
+          "y": 600
+        },
+        {
+          "x": 680,
+          "y": 640
+        },
+        {
+          "x": 680,
+          "y": 700
+        },
+        {
+          "x": 580,
+          "y": 800
+        },
+        {
+          "x": 920,
+          "y": 1140
+        },
+        {
+          "x": 1260,
+          "y": 1140
+        },
+        {
+          "x": 1400,
+          "y": 1280
+        },
+        {
+          "x": 1400,
+          "y": 1400
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "warm-springs-base",
+      "name": "Warm Springs Base",
+      "x": 240,
+      "y": 560,
+      "lines": ["TL-3", "TL-6"],
+      "label": {
+        "x": 256,
+        "y": 565,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "warm-springs-irene",
+      "name": "Warm Springs & Irene",
+      "x": 280,
+      "y": 280,
+      "lines": ["TL-3", "TL-6"],
+      "label": {
+        "x": 296,
+        "y": 285,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "warm-springs-river-run",
+      "name": "Warm Springs & River Run Dr",
+      "x": 300,
+      "y": 360,
+      "lines": ["TL-3", "TL-6"],
+      "label": {
+        "x": 316,
+        "y": 365,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "warm-springs-saddle",
+      "name": "Warm Springs & Saddle Rd",
+      "x": 340,
+      "y": 440,
+      "lines": ["TL-3", "TL-6", "TL-17"],
+      "label": {
+        "x": 356,
+        "y": 445,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "northwood-saddle",
+      "name": "Northwood & Saddle",
+      "x": 380,
+      "y": 220,
+      "lines": ["TL-6", "TL-17"],
+      "label": {
+        "x": 396,
+        "y": 225,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "saddle-valleywood",
+      "name": "Saddle & Valleywood",
+      "x": 620,
+      "y": 180,
+      "lines": ["TL-6", "TL-17"],
+      "label": {
+        "x": 636,
+        "y": 185,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "tenth-hwy75",
+      "name": "10th St & Hwy 75",
+      "x": 440,
+      "y": 460,
+      "lines": ["TL-3"],
+      "label": {
+        "x": 456,
+        "y": 465,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-4th",
+      "name": "Main & 4th, Ketchum",
+      "x": 540,
+      "y": 640,
+      "lines": ["TL-3", "TL-6", "TL-10", "TL-17"],
+      "label": {
+        "x": 556,
+        "y": 645,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-1st",
+      "name": "Main & 1st, Ketchum",
+      "x": 680,
+      "y": 700,
+      "lines": ["TL-6", "TL-20"],
+      "label": {
+        "x": 696,
+        "y": 705,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sockeye",
+      "name": "Hwy 75 & Sockeye Plaza",
+      "x": 720,
+      "y": 780,
+      "lines": ["TL-6", "TL-17"],
+      "label": {
+        "x": 736,
+        "y": 785,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "river-run",
+      "name": "River Run Plaza",
+      "x": 520,
+      "y": 900,
+      "lines": ["TL-6", "TL-7", "TL-10", "TL-12", "TL-16"],
+      "label": {
+        "x": 536,
+        "y": 905,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "third-cottonwood",
+      "name": "3rd Ave & Cottonwood",
+      "x": 580,
+      "y": 800,
+      "lines": ["TL-7", "TL-12", "TL-16", "TL-20"],
+      "label": {
+        "x": 596,
+        "y": 805,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "second-sun-valley",
+      "name": "Sun Valley Rd & 2nd Ave",
+      "x": 480,
+      "y": 740,
+      "lines": ["TL-7", "TL-12", "TL-16"],
+      "label": {
+        "x": 496,
+        "y": 745,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sv-east-ave",
+      "name": "Sun Valley Rd & East Ave",
+      "x": 640,
+      "y": 600,
+      "lines": ["TL-3", "TL-7", "TL-12", "TL-16", "TL-20"],
+      "label": {
+        "x": 656,
+        "y": 605,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sv-bitterroot",
+      "name": "Sun Valley Rd & Bitterroot",
+      "x": 760,
+      "y": 400,
+      "lines": ["TL-3", "TL-7", "TL-12", "TL-16"],
+      "label": {
+        "x": 776,
+        "y": 405,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dollar-pavilion",
+      "name": "Dollar Rd & Pavilion",
+      "x": 780,
+      "y": 160,
+      "lines": ["TL-3", "TL-6", "TL-7", "TL-12", "TL-16"],
+      "label": {
+        "x": 796,
+        "y": 165,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "baldy-view-circle",
+      "name": "Sun Valley Lodge",
+      "x": 840,
+      "y": 100,
+      "lines": ["TL-3", "TL-6", "TL-7", "TL-12", "TL-16", "TL-20"],
+      "label": {
+        "x": 856,
+        "y": 105,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "community-school",
+      "name": "Dollar Rd & Community School",
+      "x": 960,
+      "y": 260,
+      "lines": ["TL-3", "TL-17"],
+      "label": {
+        "x": 976,
+        "y": 265,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "dollar-mountain",
+      "name": "Dollar Mountain Base",
+      "x": 1060,
+      "y": 320,
+      "lines": ["TL-3", "TL-7"],
+      "label": {
+        "x": 1076,
+        "y": 325,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "elkhorn-skyline",
+      "name": "Elkhorn Rd & Skyline Dr",
+      "x": 1140,
+      "y": 480,
+      "lines": ["TL-3"],
+      "label": {
+        "x": 1156,
+        "y": 485,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "elkhorn-village",
+      "name": "Elkhorn Rd & Village Way",
+      "x": 1080,
+      "y": 540,
+      "lines": ["TL-3"],
+      "label": {
+        "x": 1096,
+        "y": 545,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "elkhorn-springs",
+      "name": "Elkhorn Springs",
+      "x": 1160,
+      "y": 660,
+      "lines": ["TL-3", "TL-10"],
+      "label": {
+        "x": 1176,
+        "y": 665,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "morning-star",
+      "name": "Morning Star & Harker Center",
+      "x": 1360,
+      "y": 840,
+      "lines": ["TL-10"],
+      "label": {
+        "x": 1376,
+        "y": 845,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bluebell-lupine",
+      "name": "Bluebell & Lupine",
+      "x": 1220,
+      "y": 940,
+      "lines": ["TL-10"],
+      "label": {
+        "x": 1236,
+        "y": 945,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "elkhorn-lane-ranch",
+      "name": "Elkhorn Rd & Lane Ranch",
+      "x": 1020,
+      "y": 960,
+      "lines": ["TL-10"],
+      "label": {
+        "x": 1036,
+        "y": 965,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "elkhorn-bike-path",
+      "name": "Elkhorn Rd & Bike Path",
+      "x": 880,
+      "y": 1000,
+      "lines": ["TL-10"],
+      "label": {
+        "x": 896,
+        "y": 1005,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bird-wood-river",
+      "name": "Bird Dr & Wood River Dr",
+      "x": 400,
+      "y": 860,
+      "lines": ["TL-10"],
+      "label": {
+        "x": 416,
+        "y": 865,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "st-lukes-hospital",
+      "name": "St. Luke's Hospital",
+      "x": 980,
+      "y": 1040,
+      "lines": ["TL-17"],
+      "label": {
+        "x": 996,
+        "y": 1045,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "meadows",
+      "name": "Meadows Broadway Run",
+      "x": 840,
+      "y": 1080,
+      "lines": ["TL-17"],
+      "label": {
+        "x": 856,
+        "y": 1085,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "east-fork",
+      "name": "Hwy 75 & East Fork",
+      "x": 920,
+      "y": 1100,
+      "lines": ["TL-17"],
+      "label": {
+        "x": 936,
+        "y": 1105,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-mckercher",
+      "name": "Main & McKercher",
+      "x": 1160,
+      "y": 1140,
+      "lines": ["TL-11", "TL-17"],
+      "label": {
+        "x": 1144,
+        "y": 1145,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "river-myrtle",
+      "name": "River St & Myrtle",
+      "x": 1300,
+      "y": 1200,
+      "lines": ["TL-11"],
+      "label": {
+        "x": 1316,
+        "y": 1205,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "river-bullion",
+      "name": "River St & Bullion",
+      "x": 1340,
+      "y": 1280,
+      "lines": ["TL-11", "TL-17"],
+      "label": {
+        "x": 1356,
+        "y": 1285,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-croy",
+      "name": "Main & Croy",
+      "x": 1400,
+      "y": 1240,
+      "lines": ["TL-11", "TL-17"],
+      "label": {
+        "x": 1416,
+        "y": 1245,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "community-campus",
+      "name": "Community Campus",
+      "x": 1520,
+      "y": 1280,
+      "lines": ["TL-11"],
+      "label": {
+        "x": 1536,
+        "y": 1285,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "airport",
+      "name": "Friedman Airport",
+      "x": 1400,
+      "y": 1400,
+      "lines": ["TL-11", "TL-20"],
+      "label": {
+        "x": 1416,
+        "y": 1405,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fairfield-inn",
+      "name": "Fairfield Inn, Hailey",
+      "x": 1260,
+      "y": 1140,
+      "lines": ["TL-20"],
+      "label": {
+        "x": 1276,
+        "y": 1145,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "woodside-baldy-view",
+      "name": "Woodside & Baldy View",
+      "x": 1440,
+      "y": 1320,
+      "lines": ["TL-11", "TL-17"],
+      "label": {
+        "x": 1456,
+        "y": 1325,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "woodside-moonlight",
+      "name": "Woodside & Moonlight",
+      "x": 1500,
+      "y": 1380,
+      "lines": ["TL-11", "TL-17"],
+      "label": {
+        "x": 1516,
+        "y": 1385,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "woodside-glenbrook",
+      "name": "Woodside & Glenbrook",
+      "x": 1560,
+      "y": 1420,
+      "lines": ["TL-11", "TL-17"],
+      "label": {
+        "x": 1576,
+        "y": 1425,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "bellevue-spruce",
+      "name": "Bellevue, Main & Spruce",
+      "x": 1600,
+      "y": 1500,
+      "lines": ["TL-17"],
+      "label": {
+        "x": 1616,
+        "y": 1505,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "main-cedar",
+      "name": "Main & Cedar, Bellevue",
+      "x": 1680,
+      "y": 1540,
+      "lines": ["TL-17"],
+      "label": {
+        "x": 1696,
+        "y": 1545,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "clover-gannett",
+      "name": "Clover & Gannett",
+      "x": 1720,
+      "y": 1600,
+      "lines": ["TL-17"],
+      "label": {
+        "x": 1736,
+        "y": 1605,
+        "anchor": "start"
+      }
+    }
+  ],
+  "sequences": {
+    "TL-3": [
+      "warm-springs-base",
+      "warm-springs-irene",
+      "warm-springs-river-run",
+      "warm-springs-saddle",
+      "tenth-hwy75",
+      "main-4th",
+      "sv-east-ave",
+      "sv-bitterroot",
+      "dollar-pavilion",
+      "baldy-view-circle",
+      "community-school",
+      "dollar-mountain",
+      "elkhorn-village",
+      "elkhorn-springs",
+      "elkhorn-skyline"
+    ],
+    "TL-6": [
+      "baldy-view-circle",
+      "dollar-pavilion",
+      "saddle-valleywood",
+      "northwood-saddle",
+      "warm-springs-river-run",
+      "warm-springs-base",
+      "warm-springs-irene",
+      "warm-springs-saddle",
+      "main-4th",
+      "main-1st",
+      "sockeye",
+      "river-run"
+    ],
+    "TL-7": [
+      "baldy-view-circle",
+      "dollar-mountain",
+      "dollar-pavilion",
+      "sv-bitterroot",
+      "sv-east-ave",
+      "second-sun-valley",
+      "third-cottonwood",
+      "river-run"
+    ],
+    "TL-10": [
+      "elkhorn-springs",
+      "morning-star",
+      "bluebell-lupine",
+      "elkhorn-lane-ranch",
+      "elkhorn-bike-path",
+      "river-run",
+      "main-4th",
+      "bird-wood-river"
+    ],
+    "TL-11": [
+      "woodside-glenbrook",
+      "woodside-moonlight",
+      "woodside-baldy-view",
+      "community-campus",
+      "airport",
+      "main-croy",
+      "river-bullion",
+      "river-myrtle",
+      "main-mckercher"
+    ],
+    "TL-12": [
+      "baldy-view-circle",
+      "dollar-pavilion",
+      "sv-bitterroot",
+      "sv-east-ave",
+      "second-sun-valley",
+      "third-cottonwood",
+      "river-run"
+    ],
+    "TL-16": [
+      "baldy-view-circle",
+      "dollar-pavilion",
+      "sv-bitterroot",
+      "sv-east-ave",
+      "second-sun-valley",
+      "third-cottonwood",
+      "river-run"
+    ],
+    "TL-17": [
+      "clover-gannett",
+      "main-cedar",
+      "bellevue-spruce",
+      "woodside-glenbrook",
+      "woodside-moonlight",
+      "woodside-baldy-view",
+      "main-croy",
+      "river-bullion",
+      "main-mckercher",
+      "east-fork",
+      "meadows",
+      "st-lukes-hospital",
+      "main-4th",
+      "warm-springs-saddle",
+      "northwood-saddle",
+      "saddle-valleywood",
+      "community-school",
+      "sockeye"
+    ],
+    "TL-20": [
+      "baldy-view-circle",
+      "sv-east-ave",
+      "main-1st",
+      "third-cottonwood",
+      "fairfield-inn",
+      "airport"
+    ]
+  },
+  "stationAliases": {
+    "id:TL-57": "warm-springs-base",
+    "id:TL-61": "warm-springs-irene",
+    "id:TL-107": "warm-springs-irene",
+    "id:TL-65": "warm-springs-river-run",
+    "id:TL-103": "warm-springs-river-run",
+    "id:TL-66": "warm-springs-saddle",
+    "id:TL-102": "warm-springs-saddle",
+    "id:TL-123": "northwood-saddle",
+    "id:TL-128": "northwood-saddle",
+    "id:TL-138": "northwood-saddle",
+    "id:TL-197": "northwood-saddle",
+    "id:TL-124": "saddle-valleywood",
+    "id:TL-127": "saddle-valleywood",
+    "id:TL-226": "saddle-valleywood",
+    "id:TL-68": "tenth-hwy75",
+    "id:TL-100": "tenth-hwy75",
+    "id:TL-70": "main-4th",
+    "id:TL-98": "main-4th",
+    "id:TL-143": "main-4th",
+    "id:TL-239": "main-4th",
+    "id:TL-242": "main-4th",
+    "id:TL-43": "main-1st",
+    "id:TL-247": "main-1st",
+    "id:TL-252": "main-1st",
+    "id:TL-129": "sockeye",
+    "id:TL-136": "river-run",
+    "id:TL-147": "third-cottonwood",
+    "id:TL-148": "third-cottonwood",
+    "id:TL-251": "third-cottonwood",
+    "id:TL-145": "second-sun-valley",
+    "id:TL-150": "second-sun-valley",
+    "id:TL-230": "second-sun-valley",
+    "id:TL-71": "sv-east-ave",
+    "id:TL-97": "sv-east-ave",
+    "id:TL-73": "sv-bitterroot",
+    "id:TL-95": "sv-bitterroot",
+    "id:TL-74": "dollar-pavilion",
+    "id:TL-76": "dollar-pavilion",
+    "id:TL-93": "dollar-pavilion",
+    "id:TL-75": "baldy-view-circle",
+    "id:TL-92": "baldy-view-circle",
+    "id:TL-137": "baldy-view-circle",
+    "id:TL-77": "community-school",
+    "id:TL-90": "community-school",
+    "id:TL-79": "dollar-mountain",
+    "id:TL-88": "dollar-mountain",
+    "id:TL-87": "elkhorn-skyline",
+    "id:TL-80": "elkhorn-village",
+    "id:TL-82": "elkhorn-springs",
+    "id:TL-190": "morning-star",
+    "id:TL-192": "morning-star",
+    "id:TL-176": "bluebell-lupine",
+    "id:TL-178": "elkhorn-lane-ranch",
+    "id:TL-187": "elkhorn-lane-ranch",
+    "id:TL-186": "elkhorn-bike-path",
+    "id:TL-179": "elkhorn-bike-path",
+    "id:TL-184": "bird-wood-river",
+    "id:TL-44": "st-lukes-hospital",
+    "id:TL-121": "meadows",
+    "id:TL-120": "east-fork",
+    "id:TL-20": "main-mckercher",
+    "id:TL-21": "main-mckercher",
+    "id:TL-119": "main-mckercher",
+    "id:TL-18": "river-myrtle",
+    "id:TL-23": "river-myrtle",
+    "id:TL-17": "river-bullion",
+    "id:TL-24": "river-bullion",
+    "id:TL-16": "main-croy",
+    "id:TL-25": "main-croy",
+    "id:TL-9": "community-campus",
+    "id:TL-13": "airport",
+    "id:TL-249": "airport",
+    "id:TL-248": "fairfield-inn",
+    "id:TL-250": "fairfield-inn",
+    "id:TL-8": "woodside-baldy-view",
+    "id:TL-34": "woodside-baldy-view",
+    "id:TL-5": "woodside-moonlight",
+    "id:TL-37": "woodside-moonlight",
+    "id:TL-1": "woodside-glenbrook",
+    "id:TL-41": "woodside-glenbrook",
+    "id:TL-46": "bellevue-spruce",
+    "id:TL-52": "bellevue-spruce",
+    "id:TL-115": "main-cedar",
+    "id:TL-112": "clover-gannett"
+  },
+  "stationIndex": [
+    {
+      "id": "tenth-hwy75",
+      "schematicId": "tenth-hwy75",
+      "name": "10th St & Hwy 75",
+      "lat": 43.6852940844,
+      "lon": -114.3673774315,
+      "lines": ["TL-3"],
+      "platformIds": ["TL-100", "TL-68"],
+      "departureRouteIds": ["TL-3"]
+    },
+    {
+      "id": "third-cottonwood",
+      "schematicId": "third-cottonwood",
+      "name": "3rd Ave & Cottonwood",
+      "lat": 43.6753445454,
+      "lon": -114.3647555626,
+      "lines": ["TL-12", "TL-16", "TL-20", "TL-7"],
+      "platformIds": ["TL-147", "TL-148", "TL-251"],
+      "departureRouteIds": ["TL-12", "TL-16", "TL-20", "TL-7"]
+    },
+    {
+      "id": "bellevue-spruce",
+      "schematicId": "bellevue-spruce",
+      "name": "Bellevue, Main & Spruce",
+      "lat": 43.4704262885,
+      "lon": -114.2637385555,
+      "lines": ["TL-17"],
+      "platformIds": ["TL-46", "TL-52"],
+      "departureRouteIds": ["TL-17"]
+    },
+    {
+      "id": "TL-184",
+      "schematicId": "bird-wood-river",
+      "name": "Bird Dr & Wood River Dr",
+      "lat": 43.6736728776,
+      "lon": -114.368172128,
+      "lines": ["TL-10"],
+      "platformIds": ["TL-184"],
+      "departureRouteIds": ["TL-10"]
+    },
+    {
+      "id": "TL-176",
+      "schematicId": "bluebell-lupine",
+      "name": "Bluebell & Lupine",
+      "lat": 43.6660320516,
+      "lon": -114.3216386234,
+      "lines": ["TL-10"],
+      "platformIds": ["TL-176"],
+      "departureRouteIds": ["TL-10"]
+    },
+    {
+      "id": "TL-112",
+      "schematicId": "clover-gannett",
+      "name": "Clover & Gannett",
+      "lat": 43.4528613871,
+      "lon": -114.2536060986,
+      "lines": ["TL-17"],
+      "platformIds": ["TL-112"],
+      "departureRouteIds": ["TL-17"]
+    },
+    {
+      "id": "TL-9",
+      "schematicId": "community-campus",
+      "name": "Community Campus",
+      "lat": 43.5158368285,
+      "lon": -114.2943472992,
+      "lines": ["TL-11"],
+      "platformIds": ["TL-9"],
+      "departureRouteIds": ["TL-11"]
+    },
+    {
+      "id": "dollar-mountain",
+      "schematicId": "dollar-mountain",
+      "name": "Dollar Mountain Base",
+      "lat": 43.690532978,
+      "lon": -114.3458161728,
+      "lines": ["TL-3", "TL-7"],
+      "platformIds": ["TL-79", "TL-88"],
+      "departureRouteIds": ["TL-3", "TL-7"]
+    },
+    {
+      "id": "community-school",
+      "schematicId": "community-school",
+      "name": "Dollar Rd & Community School",
+      "lat": 43.6908106191,
+      "lon": -114.3505257629,
+      "lines": ["TL-17", "TL-3"],
+      "platformIds": ["TL-77", "TL-90"],
+      "departureRouteIds": ["TL-17", "TL-3"]
+    },
+    {
+      "id": "dollar-pavilion",
+      "schematicId": "dollar-pavilion",
+      "name": "Dollar Rd & Pavilion",
+      "lat": 43.6930069444,
+      "lon": -114.3541991089,
+      "lines": ["TL-12", "TL-16", "TL-3", "TL-6", "TL-7"],
+      "platformIds": ["TL-74", "TL-76", "TL-93"],
+      "departureRouteIds": ["TL-12", "TL-16", "TL-3", "TL-6", "TL-7"]
+    },
+    {
+      "id": "elkhorn-bike-path",
+      "schematicId": "elkhorn-bike-path",
+      "name": "Elkhorn Rd & Bike Path",
+      "lat": 43.6618060443,
+      "lon": -114.3518778478,
+      "lines": ["TL-10"],
+      "platformIds": ["TL-179", "TL-186"],
+      "departureRouteIds": ["TL-10"]
+    },
+    {
+      "id": "elkhorn-lane-ranch",
+      "schematicId": "elkhorn-lane-ranch",
+      "name": "Elkhorn Rd & Lane Ranch",
+      "lat": 43.6635213191,
+      "lon": -114.3474200164,
+      "lines": ["TL-10"],
+      "platformIds": ["TL-178", "TL-187"],
+      "departureRouteIds": ["TL-10"]
+    },
+    {
+      "id": "TL-87",
+      "schematicId": "elkhorn-skyline",
+      "name": "Elkhorn Rd & Skyline Dr",
+      "lat": 43.684909923,
+      "lon": -114.3359956285,
+      "lines": ["TL-3"],
+      "platformIds": ["TL-87"],
+      "departureRouteIds": ["TL-3"]
+    },
+    {
+      "id": "TL-80",
+      "schematicId": "elkhorn-village",
+      "name": "Elkhorn Rd & Village Way",
+      "lat": 43.684729281,
+      "lon": -114.3368086992,
+      "lines": ["TL-3"],
+      "platformIds": ["TL-80"],
+      "departureRouteIds": ["TL-3"]
+    },
+    {
+      "id": "TL-82",
+      "schematicId": "elkhorn-springs",
+      "name": "Elkhorn Springs",
+      "lat": 43.6794240824,
+      "lon": -114.3325248628,
+      "lines": ["TL-10", "TL-3"],
+      "platformIds": ["TL-82"],
+      "departureRouteIds": ["TL-10", "TL-3"]
+    },
+    {
+      "id": "fairfield-inn",
+      "schematicId": "fairfield-inn",
+      "name": "Fairfield Inn, Hailey",
+      "lat": 43.5256904575,
+      "lon": -114.3203018462,
+      "lines": ["TL-20"],
+      "platformIds": ["TL-248", "TL-250"],
+      "departureRouteIds": ["TL-20"]
+    },
+    {
+      "id": "airport",
+      "schematicId": "airport",
+      "name": "Friedman Airport",
+      "lat": 43.5070090266,
+      "lon": -114.3030976835,
+      "lines": ["TL-11", "TL-20"],
+      "platformIds": ["TL-13", "TL-249"],
+      "departureRouteIds": ["TL-11", "TL-20"]
+    },
+    {
+      "id": "TL-120",
+      "schematicId": "east-fork",
+      "name": "Hwy 75 & East Fork",
+      "lat": 43.6041984539,
+      "lon": -114.3509746001,
+      "lines": ["TL-17"],
+      "platformIds": ["TL-120"],
+      "departureRouteIds": ["TL-17"]
+    },
+    {
+      "id": "TL-129",
+      "schematicId": "sockeye",
+      "name": "Hwy 75 & Sockeye Plaza",
+      "lat": 43.676522675,
+      "lon": -114.3613548394,
+      "lines": ["TL-17", "TL-6"],
+      "platformIds": ["TL-129"],
+      "departureRouteIds": ["TL-17", "TL-6"]
+    },
+    {
+      "id": "main-1st",
+      "schematicId": "main-1st",
+      "name": "Main & 1st, Ketchum",
+      "lat": 43.6792607364,
+      "lon": -114.362587208,
+      "lines": ["TL-20", "TL-6"],
+      "platformIds": ["TL-247", "TL-252", "TL-43"],
+      "departureRouteIds": ["TL-20", "TL-6"]
+    },
+    {
+      "id": "main-4th",
+      "schematicId": "main-4th",
+      "name": "Main & 4th, Ketchum",
+      "lat": 43.681600636,
+      "lon": -114.3654283324,
+      "lines": ["TL-10", "TL-17", "TL-3", "TL-6"],
+      "platformIds": ["TL-143", "TL-239", "TL-242", "TL-70", "TL-98"],
+      "departureRouteIds": ["TL-10", "TL-17", "TL-3", "TL-6"]
+    },
+    {
+      "id": "TL-115",
+      "schematicId": "main-cedar",
+      "name": "Main & Cedar, Bellevue",
+      "lat": 43.4654307519,
+      "lon": -114.261196499,
+      "lines": ["TL-17"],
+      "platformIds": ["TL-115"],
+      "departureRouteIds": ["TL-17"]
+    },
+    {
+      "id": "main-croy",
+      "schematicId": "main-croy",
+      "name": "Main & Croy",
+      "lat": 43.5185011437,
+      "lon": -114.3143530823,
+      "lines": ["TL-11", "TL-17"],
+      "platformIds": ["TL-16", "TL-25"],
+      "departureRouteIds": ["TL-11", "TL-17"]
+    },
+    {
+      "id": "main-mckercher",
+      "schematicId": "main-mckercher",
+      "name": "Main & McKercher",
+      "lat": 43.5273125065,
+      "lon": -114.32100851,
+      "lines": ["TL-11", "TL-17"],
+      "platformIds": ["TL-119", "TL-20", "TL-21"],
+      "departureRouteIds": ["TL-11", "TL-17"]
+    },
+    {
+      "id": "TL-121",
+      "schematicId": "meadows",
+      "name": "Meadows Broadway Run",
+      "lat": 43.6346552249,
+      "lon": -114.3531526004,
+      "lines": ["TL-17"],
+      "platformIds": ["TL-121"],
+      "departureRouteIds": ["TL-17"]
+    },
+    {
+      "id": "morning-star",
+      "schematicId": "morning-star",
+      "name": "Morning Star & Harker Center",
+      "lat": 43.6737182049,
+      "lon": -114.3154266015,
+      "lines": ["TL-10"],
+      "platformIds": ["TL-190", "TL-192"],
+      "departureRouteIds": ["TL-10"]
+    },
+    {
+      "id": "northwood-saddle",
+      "schematicId": "northwood-saddle",
+      "name": "Northwood & Saddle",
+      "lat": 43.6920347329,
+      "lon": -114.3704520757,
+      "lines": ["TL-17", "TL-6"],
+      "platformIds": ["TL-123", "TL-128", "TL-138", "TL-197"],
+      "departureRouteIds": ["TL-17", "TL-6"]
+    },
+    {
+      "id": "TL-136",
+      "schematicId": "river-run",
+      "name": "River Run Plaza",
+      "lat": 43.6710334317,
+      "lon": -114.3663466945,
+      "lines": ["TL-10", "TL-12", "TL-16", "TL-6", "TL-7"],
+      "platformIds": ["TL-136"],
+      "departureRouteIds": ["TL-10", "TL-12", "TL-16", "TL-6", "TL-7"]
+    },
+    {
+      "id": "river-bullion",
+      "schematicId": "river-bullion",
+      "name": "River St & Bullion",
+      "lat": 43.5197515286,
+      "lon": -114.3169615306,
+      "lines": ["TL-11", "TL-17"],
+      "platformIds": ["TL-17", "TL-24"],
+      "departureRouteIds": ["TL-11", "TL-17"]
+    },
+    {
+      "id": "river-myrtle",
+      "schematicId": "river-myrtle",
+      "name": "River St & Myrtle",
+      "lat": 43.5238839169,
+      "lon": -114.3200400955,
+      "lines": ["TL-11"],
+      "platformIds": ["TL-18", "TL-23"],
+      "departureRouteIds": ["TL-11"]
+    },
+    {
+      "id": "saddle-valleywood",
+      "schematicId": "saddle-valleywood",
+      "name": "Saddle & Valleywood",
+      "lat": 43.6927325458,
+      "lon": -114.3640156213,
+      "lines": ["TL-17", "TL-6"],
+      "platformIds": ["TL-124", "TL-127", "TL-226"],
+      "departureRouteIds": ["TL-17", "TL-6"]
+    },
+    {
+      "id": "TL-44",
+      "schematicId": "st-lukes-hospital",
+      "name": "St. Luke's Hospital",
+      "lat": 43.6490171418,
+      "lon": -114.3489998771,
+      "lines": ["TL-17"],
+      "platformIds": ["TL-44"],
+      "departureRouteIds": ["TL-17"]
+    },
+    {
+      "id": "baldy-view-circle",
+      "schematicId": "baldy-view-circle",
+      "name": "Sun Valley Lodge",
+      "lat": 43.6954562811,
+      "lon": -114.3537217164,
+      "lines": ["TL-12", "TL-16", "TL-20", "TL-3", "TL-6", "TL-7"],
+      "platformIds": ["TL-137", "TL-75", "TL-92"],
+      "departureRouteIds": ["TL-12", "TL-16", "TL-20", "TL-3", "TL-6", "TL-7"]
+    },
+    {
+      "id": "second-sun-valley",
+      "schematicId": "second-sun-valley",
+      "name": "Sun Valley Rd & 2nd Ave",
+      "lat": 43.6783908736,
+      "lon": -114.3674925654,
+      "lines": ["TL-12", "TL-16", "TL-7"],
+      "platformIds": ["TL-145", "TL-150", "TL-230"],
+      "departureRouteIds": ["TL-12", "TL-16", "TL-7"]
+    },
+    {
+      "id": "sv-bitterroot",
+      "schematicId": "sv-bitterroot",
+      "name": "Sun Valley Rd & Bitterroot",
+      "lat": 43.6869714106,
+      "lon": -114.3579167479,
+      "lines": ["TL-12", "TL-16", "TL-3", "TL-7"],
+      "platformIds": ["TL-73", "TL-95"],
+      "departureRouteIds": ["TL-12", "TL-16", "TL-3", "TL-7"]
+    },
+    {
+      "id": "sv-east-ave",
+      "schematicId": "sv-east-ave",
+      "name": "Sun Valley Rd & East Ave",
+      "lat": 43.6820910649,
+      "lon": -114.3621023417,
+      "lines": ["TL-12", "TL-16", "TL-20", "TL-3", "TL-7"],
+      "platformIds": ["TL-71", "TL-97"],
+      "departureRouteIds": ["TL-12", "TL-16", "TL-20", "TL-3", "TL-7"]
+    },
+    {
+      "id": "warm-springs-irene",
+      "schematicId": "warm-springs-irene",
+      "name": "Warm Springs & Irene",
+      "lat": 43.6910197132,
+      "lon": -114.3903415104,
+      "lines": ["TL-3", "TL-6"],
+      "platformIds": ["TL-107", "TL-61"],
+      "departureRouteIds": ["TL-3", "TL-6"]
+    },
+    {
+      "id": "warm-springs-river-run",
+      "schematicId": "warm-springs-river-run",
+      "name": "Warm Springs & River Run Dr",
+      "lat": 43.688536638,
+      "lon": -114.3759493701,
+      "lines": ["TL-3", "TL-6"],
+      "platformIds": ["TL-103", "TL-65"],
+      "departureRouteIds": ["TL-3", "TL-6"]
+    },
+    {
+      "id": "warm-springs-saddle",
+      "schematicId": "warm-springs-saddle",
+      "name": "Warm Springs & Saddle Rd",
+      "lat": 43.6865922293,
+      "lon": -114.37152284,
+      "lines": ["TL-17", "TL-3", "TL-6"],
+      "platformIds": ["TL-102", "TL-66"],
+      "departureRouteIds": ["TL-17", "TL-3", "TL-6"]
+    },
+    {
+      "id": "TL-57",
+      "schematicId": "warm-springs-base",
+      "name": "Warm Springs Base",
+      "lat": 43.6842040508,
+      "lon": -114.4022428302,
+      "lines": ["TL-3", "TL-6"],
+      "platformIds": ["TL-57"],
+      "departureRouteIds": ["TL-3", "TL-6"]
+    },
+    {
+      "id": "woodside-baldy-view",
+      "schematicId": "woodside-baldy-view",
+      "name": "Woodside & Baldy View",
+      "lat": 43.5095866129,
+      "lon": -114.2951713102,
+      "lines": ["TL-11", "TL-17"],
+      "platformIds": ["TL-34", "TL-8"],
+      "departureRouteIds": ["TL-11", "TL-17"]
+    },
+    {
+      "id": "woodside-glenbrook",
+      "schematicId": "woodside-glenbrook",
+      "name": "Woodside & Glenbrook",
+      "lat": 43.4883001488,
+      "lon": -114.2743198803,
+      "lines": ["TL-11", "TL-17"],
+      "platformIds": ["TL-1", "TL-41"],
+      "departureRouteIds": ["TL-11", "TL-17"]
+    },
+    {
+      "id": "woodside-moonlight",
+      "schematicId": "woodside-moonlight",
+      "name": "Woodside & Moonlight",
+      "lat": 43.5026933029,
+      "lon": -114.2876668582,
+      "lines": ["TL-11", "TL-17"],
+      "platformIds": ["TL-37", "TL-5"],
+      "departureRouteIds": ["TL-11", "TL-17"]
+    }
+  ],
+  "badges": [
+    {
+      "line": "TL-3",
+      "num": "Blu",
+      "x": 280,
+      "y": 400,
+      "color": "#0F0FFF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-6",
+      "num": "Brz",
+      "x": 480,
+      "y": 220,
+      "color": "#CD7F32",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-7",
+      "num": "Gld",
+      "x": 950,
+      "y": 210,
+      "color": "#FFD900",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-10",
+      "num": "Red",
+      "x": 650,
+      "y": 900,
+      "color": "#F00C1F",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-11",
+      "num": "Hly",
+      "x": 1400,
+      "y": 1320,
+      "color": "#8509EB",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "TL-12",
+      "num": "SS",
+      "x": 760,
+      "y": 290,
+      "color": "#88878A",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-16",
+      "num": "Sil",
+      "x": 570,
+      "y": 670,
+      "color": "#BBB9BD",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-17",
+      "num": "Val",
+      "x": 780,
+      "y": 840,
+      "color": "#FF7E05",
+      "textColor": "#000000"
+    },
+    {
+      "line": "TL-20",
+      "num": "Air",
+      "x": 750,
+      "y": 970,
+      "color": "#708090",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 188,
+      "maxX": 1894,
+      "minY": 48,
+      "maxY": 1652
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -114.4022428302,
+    "refLonEast": -114.21583888422693,
+    "refXWest": 240,
+    "refXEast": 1240,
+    "refLatNorth": 43.695454847166666,
+    "refLatSouth": 43.56068070268518,
+    "refYNorth": 120,
+    "refYSouth": 1120
+  }
+}
