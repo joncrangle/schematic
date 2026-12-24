@@ -58,6 +58,18 @@
   ],
   "popularSurfaceRoutes": ["2", "3", "4", "5", "6", "7", "1a", "1b"],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "North Bay Transit does not operate on the following statutory holidays: New Year’s Day Good Friday Victoria Day Canada Day Civic Holiday Labour Day Thanksgiving Day Christmas Day",
+        "url": "https://northbay.ca/city-services/north-bay-transit/transit-routes-schedules/statutory-holidays/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "North Bay Transit does not operate on the following statutory holidays: New Year’s Day Good Friday Victoria Day Canada Day Civic Holiday Labour Day Thanksgiving Day Christmas Day",
+        "url": "https://northbay.ca/city-services/north-bay-transit/transit-routes-schedules/statutory-holidays/"
+      }
+    ],
     "lineIds": ["1a", "1b", "2", "3", "4", "5", "6", "7"],
     "routeLineMap": {
       "1aCollegeUniversity": "1a",

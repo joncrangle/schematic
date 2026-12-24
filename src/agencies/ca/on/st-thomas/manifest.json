@@ -55,6 +55,23 @@
     ]
   },
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "There is no transit service on New Year's Day, Good Friday, Victoria Day, Canada Day, Civic Holiday, Labour Day, Thanksgiving, Christmas Day and Boxing Day.",
+        "url": "https://www.stthomas.ca/living-in-st-thomas/transit/schedule-and-routes/"
+      },
+      {
+        "date": "2026-12-26",
+        "text": "There is no transit service on New Year's Day, Good Friday, Victoria Day, Canada Day, Civic Holiday, Labour Day, Thanksgiving, Christmas Day and Boxing Day.",
+        "url": "https://www.stthomas.ca/living-in-st-thomas/transit/schedule-and-routes/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "There is no transit service on New Year's Day, Good Friday, Victoria Day, Canada Day, Civic Holiday, Labour Day, Thanksgiving, Christmas Day and Boxing Day.",
+        "url": "https://www.stthomas.ca/living-in-st-thomas/transit/schedule-and-routes/"
+      }
+    ],
     "lineIds": ["1", "2", "3", "4", "5"]
   },
   "popularSurfaceRoutes": ["1", "2", "3", "4", "5"],

@@ -55,6 +55,20 @@
     "Rt52": "52",
     "Elyria_Loop": "Downtown"
   },
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Lorain County Transit (LCT) buses and related services will not be running on the following holidays: December 25 Friday Christmas Day",
+        "url": "https://www.loraincountyohio.gov/288/2026-Holiday-Bus-Schedule"
+      },
+      {
+        "date": "2026-12-31",
+        "text": "Lorain County Transit (LCT) buses and related services will not be running on the following holidays: December 31 Thursday New Year's Eve",
+        "url": "https://www.loraincountyohio.gov/288/2026-Holiday-Bus-Schedule"
+      }
+    ]
+  },
   "staticTopology": {
     "source": "seed",
     "feeds": [

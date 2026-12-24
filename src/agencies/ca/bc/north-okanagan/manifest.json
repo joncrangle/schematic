@@ -257,6 +257,20 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Routes 60/61: No Service",
+        "url": "https://www.bctransit.com/vernon/schedules-and-maps/holiday/",
+        "routeIds": ["60-VER", "61-VER"]
+      },
+      {
+        "date": "2026-12-26",
+        "text": "Routes 60/61: No Service",
+        "url": "https://www.bctransit.com/vernon/schedules-and-maps/holiday/",
+        "routeIds": ["60-VER", "61-VER"]
+      }
+    ],
     "lineIds": ["1-VER", "3-VER", "6-VER", "9-VER", "90-VER", "60-VER"],
     "serviceAreas": {
       "Shuswap Regional Transit": [
