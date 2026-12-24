@@ -1901,6 +1901,7 @@ describe("a metro terminal whose bulk feed lists only arriving trains", () => {
     board: string,
     calls: Uint8Array[],
     turnaroundLineIds?: [string],
+    platformIds = ["leave", "arrive"],
   ) => {
     const requests: string[] = [];
     const provider = createAgencyProvider({
@@ -1919,6 +1920,7 @@ describe("a metro terminal whose bulk feed lists only arriving trains", () => {
               format: "json",
               lineIds: ["1"],
               departurePlatformIds: ["leave"],
+              skippedStopIds: ["bus-bay"],
             },
           ],
         },
@@ -1926,7 +1928,7 @@ describe("a metro terminal whose bulk feed lists only arriving trains", () => {
       schematic: {
         ...schematic,
         stationIndex: schematic.stationIndex!.map((station, index) =>
-          index === 0 ? { ...station, platformIds: ["leave", "arrive"] } : station,
+          index === 0 ? { ...station, platformIds } : station,
         ),
       },
     });
@@ -1966,6 +1968,15 @@ describe("a metro terminal whose bulk feed lists only arriving trains", () => {
     const { rows, boards } = await read("stated", "subway", "0, 1, 9", arriving);
     expect(rows).toEqual([["Southbound", 0, 1, 9]]);
     expect(boards).toEqual(["https://stated.test/board/leave"]);
+  });
+
+  it("keeps the departures when the operator renumbers the leaving platform", async () => {
+    const { rows, boards } = await read("renumbered", "subway", "0, 1, 9", arriving, undefined, [
+      "leave-2",
+      "bus-bay",
+    ]);
+    expect(rows).toEqual([["Southbound", 0, 1, 9]]);
+    expect(boards).toEqual(["https://renumbered.test/board/leave-2"]);
   });
 
   it.each([

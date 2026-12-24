@@ -311,6 +311,25 @@ interface TerminusConfig {
   readonly terminatingDirectionId: 0 | 1;
 }
 
+/** The line a station is first or last on, or undefined when it is neither. */
+function lineEndingAt(
+  station: SchematicStationIndexEntry,
+  lineId: string,
+  lineSequences: Readonly<Record<string, readonly string[]>> | undefined,
+):
+  | { readonly sequence: readonly string[]; readonly isFirst: boolean; readonly isLast: boolean }
+  | undefined {
+  if (!lineSequences) return undefined;
+  const schematicKey = (station.schematicId ?? station.id).trim().toLowerCase();
+  const sequence =
+    lineSequences[lineId] ??
+    Object.entries(lineSequences).find(([k]) => routeIdsMatch(lineId, k))?.[1];
+  if (!sequence || sequence.length < 2) return undefined;
+  const isFirst = sequence[0].trim().toLowerCase() === schematicKey;
+  const isLast = sequence[sequence.length - 1].trim().toLowerCase() === schematicKey;
+  return isFirst || isLast ? { sequence, isFirst, isLast } : undefined;
+}
+
 /**
  * Resolves the valid departing direction and non-departing terminating direction
  * for a station when it is at the start or end of an ordered schematic line sequence.
@@ -326,16 +345,9 @@ function resolveTerminusConfig(
   routeType: SurfaceRouteType | undefined,
   routeInterpretation?: RouteInterpretationConfig,
 ): TerminusConfig | undefined {
-  if (!lineSequences) return undefined;
-  const schematicKey = (station.schematicId ?? station.id).trim().toLowerCase();
-  const sequence =
-    lineSequences[lineId] ??
-    Object.entries(lineSequences).find(([k]) => routeIdsMatch(lineId, k))?.[1];
-  if (!sequence || sequence.length < 2) return undefined;
-
-  const isFirst = sequence[0].trim().toLowerCase() === schematicKey;
-  const isLast = sequence[sequence.length - 1].trim().toLowerCase() === schematicKey;
-  if (!isFirst && !isLast) return undefined;
+  const end = lineEndingAt(station, lineId, lineSequences);
+  if (!end || !lineSequences) return undefined;
+  const { sequence, isFirst, isLast } = end;
 
   if (routeType === "rail") {
     // In rail networks (e.g. GO Transit), line sequences run from outer terminals (index 0)
@@ -1263,10 +1275,15 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
   const requestedPlatformIds = (
     feed: Extract<RealtimeFeedConfig, { kind: "station_departures" }>,
     station: SchematicStationIndexEntry,
-  ): readonly string[] =>
-    feed.departurePlatformIds
-      ? station.platformIds.filter((id) => feed.departurePlatformIds!.includes(id))
-      : station.platformIds;
+  ): readonly string[] => {
+    const { departurePlatformIds, skippedStopIds } = feed;
+    const stopIds = station.platformIds.filter((id) => !skippedStopIds?.includes(id));
+    if (!departurePlatformIds) return stopIds;
+    const listed = stopIds.filter((id) => departurePlatformIds.includes(id));
+    if (listed.length > 0 || feed.addsToTripFeed) return listed;
+    // The end of a line with no listed platform had its platform renumbered, so ask everywhere.
+    return feed.lineIds?.some((id) => lineEndingAt(station, id, opts.lineSequences)) ? stopIds : [];
+  };
 
   const feedsForStation = (
     station: SchematicStationIndexEntry,
@@ -1335,6 +1352,14 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     let partial = false;
     const requests = feeds.flatMap((feed) => {
       const stopIds = requestedPlatformIds(feed, station);
+      if (
+        feed.departurePlatformIds &&
+        !stopIds.some((id) => feed.departurePlatformIds!.includes(id))
+      )
+        logger.warn(`${opts.agencyId} departure platforms are not in the station's stops`, {
+          agencyId: opts.agencyId,
+          stationId: station.id,
+        });
       const batch = feed.stopBatch && fetchMappedStopDepartures(opts, feed, stopIds);
       return stopIds.map((stopId) => async () => {
         const batched = (await batch)?.get(stopId);
