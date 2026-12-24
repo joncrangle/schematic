@@ -115,6 +115,13 @@
   },
   "alertInterpretation": {
     "datedSentencesTimezone": "America/Chicago",
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "there will be no services on New Years Day (Friday)",
+        "url": "https://dekalbpublic.etaspot.net/"
+      }
+    ],
     "lineIds": ["2L", "2R", "3", "10", "11", "12", "16", "17", "18", "19", "21"],
     "rules": [
       {
