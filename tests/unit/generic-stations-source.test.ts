@@ -1414,6 +1414,102 @@ describe("generic stations source", () => {
   });
 });
 
+describe("one trip id that several vehicles may run", () => {
+  const epoch = 1_700_000_000;
+  // [seconds from the first read, vehicle named by the feed]
+  type Call = readonly [number, string?];
+  const feedOf = (calls: readonly Call[]) =>
+    encodeFeed(
+      epoch,
+      calls.map(([seconds, vehicleId], index) => {
+        const stopTime = concatBuffers(
+          encodeVarintField(1, 2),
+          encodeMessage(2, encodeVarintField(2, epoch + seconds)),
+          encodeString(4, "UN"),
+        );
+        const update = concatBuffers(
+          encodeMessage(1, concatBuffers(encodeString(1, "shared"), encodeString(5, "LW"))),
+          encodeMessage(2, stopTime),
+          ...(vehicleId ? [encodeMessage(3, encodeString(1, vehicleId))] : []),
+        );
+        return encodeMessage(
+          2,
+          concatBuffers(encodeString(1, `call-${index}`), encodeMessage(3, update)),
+        );
+      }),
+    );
+  let hosts = 0;
+  const station = (first: () => readonly Call[], second: () => readonly Call[] | undefined) => {
+    const host = `https://shared-trip-${++hosts}.example.test`;
+    const source = createGenericStationsSource({
+      agencyId: "ttc",
+      stations: [{ ...unionStation, lines: ["LW"], platformIds: ["UN"] }],
+      feeds: ["first", "second"].map((name) => ({
+        kind: "trip_updates" as const,
+        url: `${host}/${name}`,
+        format: "protobuf" as const,
+      })),
+      fetch: (async (input: string | URL | Request) => {
+        const url = input instanceof Request ? input.url : String(input);
+        const calls = url.endsWith("/first") ? first() : second();
+        return calls
+          ? new Response(new Uint8Array(feedOf(calls)))
+          : new Response("gone", { status: 404 });
+      }) as unknown as typeof fetch,
+      now: () => epoch * 1000,
+    });
+    return async () => {
+      const [card] = await Effect.runPromise(
+        source.fetchNearby({ lat: 43.6455, lon: -79.3806, radiusMeters: 500 }),
+      );
+      return card!.arrivals.flatMap((group) => group.times).map((time) => time / 1000 - epoch);
+    };
+  };
+
+  it.each<[string, Call[], number[]]>([
+    ["unnamed then named", [[300], [420, "1"]], [420]],
+    ["named then unnamed", [[300, "1"], [420]], [300]],
+    [
+      "two named",
+      [
+        [300, "1"],
+        [420, "2"],
+      ],
+      [300, 420],
+    ],
+  ])("counts vehicles in one read: %s", async (_, calls, expected) => {
+    expect(
+      await station(
+        () => calls,
+        () => [],
+      )(),
+    ).toEqual(expected);
+  });
+
+  it.each<[string, Call, Call, number[]]>([
+    ["a vehicle gets named", [420], [1320, "1"], [1320]],
+    ["a vehicle loses its name", [420, "1"], [1320], [1320]],
+    ["another vehicle is named", [420, "1"], [1320, "2"], [420, 1320]],
+  ])("merges an incomplete read when %s", async (_, kept, read, expected) => {
+    vi.useFakeTimers({ now: epoch * 1000 });
+    try {
+      let calls = [kept];
+      let second: Call[] | undefined = [];
+      const times = station(
+        () => calls,
+        () => second,
+      );
+      await times();
+      vi.setSystemTime(epoch * 1000 + 60_000);
+      calls = [read];
+      second = undefined;
+      expect(await times()).toEqual(expected);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
 describe("station cards on a feed that drops undelayed trips", () => {
   const schematic = makeStationSchematic(["Served", "Empty"], "A");
   const [served] = schematic.stationIndex!;

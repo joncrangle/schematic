@@ -261,26 +261,53 @@ function filterStationArrivals(
   return new Map([...arrivals].map(([stopId, predictions]) => [stopId, predictions.filter(keep)]));
 }
 
+/**
+ * The row for the same bus, or -1. Several buses can run one trip id at once, as on a frequency
+ * timetable, but a row naming no vehicle may be any of them.
+ */
+function sameBusIndex(
+  rows: readonly ArrivalPrediction[],
+  { vehicleId, predictedTime }: ArrivalPrediction,
+): number {
+  const gap = (row: ArrivalPrediction) => Math.abs(row.predictedTime - predictedTime);
+  let nearest = -1;
+  for (const [index, row] of rows.entries()) {
+    if (row.vehicleId === vehicleId) return index;
+    if (vehicleId && row.vehicleId) continue;
+    if (nearest < 0 || gap(row) < gap(rows[nearest]!)) nearest = index;
+  }
+  return nearest;
+}
+
 /** Retain last-good trips absent from an incomplete read; current estimates win by identity. */
 function mergeStationArrivals(
   previous: StationArrivals,
   current: StationArrivals,
 ): StationArrivals {
-  const byStop = new Map<string, Map<string, ArrivalPrediction>>();
+  const byStop = new Map<string, Map<string, ArrivalPrediction[]>>();
   const add = (source: StationArrivals) => {
     for (const [stopId, predictions] of source) {
-      const byIdentity = byStop.get(stopId) ?? new Map<string, ArrivalPrediction>();
+      const byIdentity = byStop.get(stopId) ?? new Map<string, ArrivalPrediction[]>();
       for (const prediction of predictions) {
         // The sequence keeps a loop trip's visits to one stop apart.
         const identity = `${prediction.tripId}\u0000${prediction.routeId}\u0000${prediction.directionId}\u0000${prediction.stopSequence}`;
-        byIdentity.set(identity, prediction);
+        const rows = byIdentity.get(identity) ?? [];
+        const index = sameBusIndex(rows, prediction);
+        if (index < 0) rows.push(prediction);
+        else {
+          const vehicleId = prediction.vehicleId ?? rows[index]!.vehicleId;
+          rows[index] = vehicleId ? { ...prediction, vehicleId } : prediction;
+        }
+        byIdentity.set(identity, rows);
       }
       byStop.set(stopId, byIdentity);
     }
   };
   add(previous);
   add(current);
-  return new Map([...byStop].map(([stopId, predictions]) => [stopId, [...predictions.values()]]));
+  return new Map(
+    [...byStop].map(([stopId, predictions]) => [stopId, [...predictions.values()].flat()]),
+  );
 }
 
 function settleWithConcurrency<T>(
@@ -2328,9 +2355,24 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     ];
     const seenPredictionKeys = new Set<string>();
     const listedTripTimes = new Map<string, number[]>();
-    const stationPredictions = stopKeys
+    const isStillDue = (prediction: ArrivalPrediction, readAt: number) =>
+      prediction.scheduleRelationship !== "SKIPPED" &&
+      (prediction.isDelayed === true ||
+        prediction.predictedTime > readAt ||
+        awaitsDeparture(prediction, station, readAt));
+    const rows = stopKeys
       .flatMap((stopKey) => arrivalsByStop.get(stopKey) ?? [])
       .sort((first, second) => first.predictedTime - second.predictedTime);
+    const namedTripTimes = new Map<string, number[]>();
+    for (const { tripId, vehicleId, predictedTime } of rows.filter((row) => isStillDue(row, now())))
+      if (tripId && vehicleId)
+        namedTripTimes.set(tripId, [...(namedTripTimes.get(tripId) ?? []), predictedTime]);
+    // A row naming no vehicle is the same visit as one that does, whichever comes first.
+    const stationPredictions = rows.filter(
+      ({ tripId, vehicleId, predictedTime }) =>
+        vehicleId ||
+        !namedTripTimes.get(tripId)?.some((time) => Math.abs(predictedTime - time) < SAME_VISIT_MS),
+    );
 
     const terminalOf = (prediction: ArrivalPrediction) =>
       staticTripFact(terminalsByRoute.get(staticRouteId(prediction.routeId)), prediction);
@@ -2350,14 +2392,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       ) {
         continue;
       }
-      const readAt = now();
-      if (
-        prediction.scheduleRelationship === "SKIPPED" ||
-        (!prediction.isDelayed &&
-          prediction.predictedTime <= readAt &&
-          !awaitsDeparture(prediction, station, readAt))
-      )
-        continue;
+      if (!isStillDue(prediction, now())) continue;
 
       const targetRouteId = normalizedRouteId ?? prediction.routeId;
       if (terminating.has(prediction)) {
@@ -2470,9 +2505,10 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
 
       // One visit across several kerbs lists once; a circuit's later pass stays.
       if (prediction.tripId) {
-        const listed = listedTripTimes.get(prediction.tripId) ?? [];
+        const visitor = `${prediction.tripId}\u0000${prediction.vehicleId ?? ""}`;
+        const listed = listedTripTimes.get(visitor) ?? [];
         if (listed.some((time) => prediction.predictedTime - time < SAME_VISIT_MS)) continue;
-        listedTripTimes.set(prediction.tripId, [...listed, prediction.predictedTime]);
+        listedTripTimes.set(visitor, [...listed, prediction.predictedTime]);
       }
 
       const predLineId =
