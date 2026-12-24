@@ -4,6 +4,8 @@ import type { BrowserAgency } from "~/agencies/types";
 import type { GeolocationStatus } from "~/domain/location/locationLadder";
 import { SearchInput } from "~/components/common/SearchInput";
 import { useI18n } from "~/i18n/I18nContext";
+import { resolveServiceArea } from "~/i18n/agencyServiceArea";
+import { agencySearchKeys, normalizeAgencySearch } from "~/lib/agencySearch";
 
 export interface NetworkSelectionStateProps {
   readonly providers: readonly BrowserAgency[];
@@ -18,9 +20,9 @@ export function NetworkSelectionState(props: NetworkSelectionStateProps) {
   const { locale, t } = useI18n();
   const [search, setSearch] = createSignal("");
   const networks = createMemo(() => {
-    const query = search().trim().toLowerCase();
+    const query = normalizeAgencySearch(search().trim());
     return props.providers
-      .filter(({ manifest }) => `${manifest.name} ${manifest.id}`.toLowerCase().includes(query))
+      .filter((provider) => agencySearchKeys(provider).some((key) => key.includes(query)))
       .sort((a, b) => {
         const favourites = props.favouriteAgencyIds ?? [];
         return (
@@ -78,7 +80,16 @@ export function NetworkSelectionState(props: NetworkSelectionStateProps) {
                   onClick={() => props.onSelectAgency(provider.manifest.id)}
                   class="w-full cursor-pointer rounded-lg px-3 py-3 text-left text-sm text-foreground transition-colors hover:bg-accent focus-visible:bg-accent"
                 >
-                  {provider.manifest.name}
+                  <span class="block leading-snug font-medium break-words">
+                    {provider.manifest.name}
+                  </span>
+                  <Show when={resolveServiceArea(provider.manifest, locale())}>
+                    {(area) => (
+                      <span class="mt-0.5 block text-xs leading-snug break-words text-info">
+                        {area()}
+                      </span>
+                    )}
+                  </Show>
                 </button>
               </li>
             )}
