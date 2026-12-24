@@ -5041,6 +5041,17 @@
       },
       "tripBuckets": 1
     },
+    "towson-loop": {
+      "sourceHash": "1a64ab4681087c42be2f8629ee46302f9ef696936f0f091750b10b5e9a68ad30",
+      "generation": "4a33bf5073fb8ddd82f3d9f9b4eabbd5f1985966933eb067aeb4d6c9e3d7fdc0",
+      "trips": {
+        "0": {
+          "hash": "4f1a673e5fdf44d736c3e1b29bee5260aea3ce6fa16c7a94b02abf96c3b4edb6",
+          "bytes": 3434
+        }
+      },
+      "tripBuckets": 1
+    },
     "tracer": {
       "sourceHash": "dc490ddcda5216b464827052c46308e89fe6ddd668f563b0b149cb04f8a02f1f",
       "generation": "30cd091da9a8b38aed28ab8e271440a5c6a1873fd065ffc3ec2355e6d008d2f0",
