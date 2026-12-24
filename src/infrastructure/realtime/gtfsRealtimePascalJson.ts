@@ -12,6 +12,11 @@ export class PascalGtfsRealtimeError extends Data.TaggedError("PascalGtfsRealtim
   readonly cause?: unknown;
 }> {}
 
+/** Even a quiet feed carries a header, so no bytes means the read failed, as with a refused key. */
+export class EmptyFeedBodyError extends Data.TaggedError("EmptyFeedBodyError")<{
+  readonly message: string;
+}> {}
+
 type Fields = Readonly<Record<string, unknown>>;
 
 /** Repeated fields are published under either their protobuf or a pluralized name. */
@@ -206,7 +211,9 @@ export function gtfsRealtimeBytes(
     readonly duplicateTripIdSuffixPattern?: string | undefined;
   },
   bytes: Uint8Array,
-): Effect.Effect<Uint8Array, PascalGtfsRealtimeError> {
+): Effect.Effect<Uint8Array, PascalGtfsRealtimeError | EmptyFeedBodyError> {
+  if (bytes.byteLength === 0)
+    return Effect.fail(new EmptyFeedBodyError({ message: "Empty GTFS-RT feed body" }));
   const own = (body: Uint8Array) =>
     feed.duplicateTripIdSuffixPattern ? withDuplicatedTripIds(body) : body;
   if (!feed.jsonKeys) return Effect.succeed(own(bytes));

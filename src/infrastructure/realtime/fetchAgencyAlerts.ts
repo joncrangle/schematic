@@ -29,6 +29,7 @@ import {
   type InterpretationSchematic,
 } from "~/domain/interpretSnapshot";
 import { omitRepublishedNotices } from "./republishedNotices";
+import { withSharedReading } from "~/domain/alerts/riderWording";
 import { DEFAULT_UI_LOCALE, normalizeLocale } from "~/domain/locale";
 import { isAlertSourceActive } from "./alertSourceActivity";
 import { selectAlertSourcesForLocale } from "./alertSourceSelection";
@@ -157,7 +158,14 @@ export function fetchAgencyAlerts(
         ).pipe(
           Effect.map((feed) => ({
             status: "fulfilled" as const,
-            value: markSourceCoverage(feed, source, options.now()),
+            value: markSourceCoverage(
+              {
+                ...feed,
+                alerts: feed.alerts.map((alert) => withSharedReading(alert, agencyLocale)),
+              },
+              source,
+              options.now(),
+            ),
             source,
           })),
           Effect.catch((reason) =>

@@ -102,7 +102,10 @@ it("drops the preposition a live headsign opens with, and keeps both signs' buse
   ]);
 });
 
-it("keeps the last trains, marked stale, when a feed that must list trips turns up empty", async () => {
+it.each([
+  ["a feed that must list trips lists none", { emptyTripUpdates: "error" as const }, 1_700_000_000],
+  ["a feed answers with no bytes", {}, undefined],
+])("keeps the last trains, marked stale, when %s", async (_case, declared, header) => {
   vi.useFakeTimers();
   try {
     const now = 1_700_000_000_000;
@@ -117,7 +120,7 @@ it("keeps the last trains, marked stale, when a feed that must list trips turns 
           kind: "station_trip_updates",
           url: "https://example.test/flapping",
           format: "protobuf",
-          emptyTripUpdates: "error",
+          ...declared,
         },
       ],
       fetch: vi.fn(async () => new Response(new Uint8Array(body))) as typeof fetch,
@@ -134,7 +137,7 @@ it("keeps the last trains, marked stale, when a feed that must list trips turns 
     expect(before.arrivalsStale).toBeUndefined();
     expect(before.arrivals).toHaveLength(1);
 
-    body = encodeFeedHeader(1_700_000_000);
+    body = header ? encodeFeedHeader(header) : new Uint8Array();
     await vi.advanceTimersByTimeAsync(STATION_FEED_CACHE_TTL_MS);
     const during = await read();
     expect(during.arrivals).toEqual(before.arrivals);

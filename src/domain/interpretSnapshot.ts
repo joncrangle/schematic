@@ -33,7 +33,9 @@ import {
 } from "~/domain/alerts/manifestClosures";
 import { datedNotices, defaultDatedNotices } from "~/domain/alerts/statedClosures";
 import { noticeClosedDay } from "~/domain/alerts/noticeClosedDay";
+import { isEquipmentNotice } from "~/domain/alerts/equipmentNotice";
 import { isListedOutage, listedOutageAlert } from "~/domain/alerts/listedOutages";
+import { riderWordingRestorer } from "~/domain/alerts/riderWording";
 import { statesWholeServiceStop } from "~/domain/alerts/wholeServiceStop";
 import { labelledStopClosure } from "~/domain/alerts/labelledStopClosure";
 import { besideLaterLosses } from "~/domain/alerts/laterLosses";
@@ -398,6 +400,7 @@ function classifyAlert(
   rules: readonly AlertInterpretationRule[],
 ): AlertClassification {
   const evidence = classifyEvidence(alert, options, baselineRules, rules);
+  if (evidence.kind !== "accessibility" && isOnlyAboutEquipment(alert)) return ACCESSIBILITY;
   const plainImpact = winningRule(alert, rules, options)?.match.plainImpact;
   // Its place is bounded, but riders there have no service.
   const isLost =
@@ -410,6 +413,26 @@ function classifyAlert(
   return reading.severity === "severe" && ratesClosedDays(alert, options, rules)
     ? closedDaysRating(alert)
     : reading;
+}
+
+const ACCESSIBILITY: AlertClassification = { kind: "accessibility", severity: "normal" };
+
+/** An elevator or escalator is a station's accessibility, whatever its agency's rules rate it. */
+function isOnlyAboutEquipment(alert: PreparedAlert): boolean {
+  if (alert.statedClosure) return false;
+  const copies = [alert, ...(alert.sourceCopies ?? [])];
+  return isEquipmentNotice({
+    heading: readableAlertTitle(alert),
+    texts: [
+      ...[...wordingOf(alert), ...copies].flatMap(({ title, description }) => [
+        { field: "title" as const, text: isPlaceholderTitle(title, false) ? "" : title },
+        { field: "description" as const, text: description ?? "" },
+      ]),
+      ...copies.flatMap((copy) => copy.sourceTranslations ?? []),
+    ],
+    effects: copies.flatMap((copy) => [copy.effect, ...(copy.raisingEffects ?? [])]),
+    category: alert.category,
+  });
 }
 
 function classifyEvidence(
@@ -1975,6 +1998,12 @@ export function interpretSnapshot(
   feed: DecodedFeed,
   options: InterpretSnapshotOptions,
 ): AgencySnapshot {
+  const snapshot = interpretReading(feed, options);
+  const restored = riderWordingRestorer(feed.alerts, readableAlertTitle);
+  return restored ? { ...snapshot, alerts: snapshot.alerts.map(restored) } : snapshot;
+}
+
+function interpretReading(feed: DecodedFeed, options: InterpretSnapshotOptions): AgencySnapshot {
   const now = typeof options.now === "function" ? options.now() : (options.now ?? Date.now());
   const outages = feed.alerts
     .filter(isListedOutage)
@@ -2226,7 +2255,7 @@ function unusedCopyId(alert: GenericAlert, used: ReadonlySet<string>): string {
   }
 }
 
-function readableAlertTitle(alert: GenericAlert): string {
+function readableAlertTitle(alert: Pick<GenericAlert, "title" | "description">): string {
   const headline = isPlaceholderTitle(alert.title, false)
     ? alert.description
         ?.split("\n")[0]

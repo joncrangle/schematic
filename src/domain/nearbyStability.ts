@@ -47,7 +47,22 @@ function directionInfoEqual(a: NearbyDirectionInfo, b: NearbyDirectionInfo): boo
     a.stopLon === b.stopLon &&
     a.distanceMeters === b.distanceMeters &&
     a.walkingMinutes === b.walkingMinutes &&
-    numberListEqual(a.arrivals, b.arrivals)
+    numberListEqual(a.arrivals, b.arrivals) &&
+    destinationsEqual(a.destinations, b.destinations)
+  );
+}
+
+function destinationsEqual(
+  a: NearbyDirectionInfo["destinations"],
+  b: NearbyDirectionInfo["destinations"],
+): boolean {
+  if (a === undefined || b === undefined) return a === b;
+  return (
+    a.length === b.length &&
+    a.every(
+      (row, i) =>
+        row.destination === b[i]!.destination && numberListEqual(row.arrivals, b[i]!.arrivals),
+    )
   );
 }
 

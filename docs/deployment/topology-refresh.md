@@ -162,6 +162,7 @@ workflow files, not these settings.
 | Secret | `FEED_FLIXBUS_API_KEY` | Asset job: the key in [`.env.example`](../../.env.example), to rebuild both FlixBus schedules. Without it they are reported as failed feeds and keep their stored data |
 | Secret | `FEED_AC_TRANSIT_API_KEY` | Asset job: the key in [`.env.example`](../../.env.example), sent as a header to download AC Transit's timetable. Without it AC Transit is reported as a failed feed and keeps its stored data |
 | Secret | `FEED_WMATA_API_KEY` | Asset job: a WMATA developer key, sent as a header to download its timetables. Without it WMATA is reported as a failed feed and keeps its stored data; other agencies are unaffected |
+| Secret | `FEED_RMWB_API_KEY`, `FEED_RIDE_CK_API_TOKEN`, `FEED_MID_PEN_API_TOKEN` | Asset job: the keys in [`.env.example`](../../.env.example) for Wood Buffalo, Ride CK and Mid-Pen timetables. Without one, that agency is reported as a failed feed and keeps its stored data |
 | Secret | `PUSH_TOKEN_FORGEJO` | Optional: a `write:repository` token, only if the automatic job token cannot push to Forgejo `main` |
 
 The workflow strips whitespace and surrounding quotes from both Cloudflare secrets, then requires the account ID to be 32 lowercase hex characters.
@@ -293,7 +294,9 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
 3. It commits and pushes to `main` on GitHub, then Forgejo, without forcing.
    Both must still be at the checked-out commit.
 4. It runs `bun run deploy` only when the live deployment records that commit's
-   parent. Otherwise `main` holds code nobody deployed, and the step fails
+   parent. Changing a Worker secret deploys a version that records no commit, so
+   the step looks past those to the last deploy, and goes on only if both
+   versions have the same script. Otherwise `main` holds code nobody deployed, and the step fails
    after pushing. When nothing changed and production does not run `HEAD`, it
    fails if a commit production lacks is one of this job's asset commits, or
    if it cannot tell, and otherwise warns, so idle runs after an ordinary
@@ -304,7 +307,7 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    Worker bundle, and fails while production does not run `HEAD`. It retries a
    failed Wrangler command twice and refuses a
    write larger than the one its run admitted. A failed write is retried by
-   the next nightly run, which finds D1 still on the older feed hash.
+   the next run, a morning one included, which finds D1 still on the older feed hash.
 
 6. `scripts/check-cloudflare-usage.ts` then prints one line each for Workers CPU
    time, Workers requests, D1 rows written and D1 rows read across the account:
@@ -321,12 +324,27 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    differs from the calendar month.
 
 `.forgejo/workflows/station-data-refresh.yml` repeats this job hourly from
-07:00 to 11:00 UTC, in the same concurrency group, for agencies that are
-waiting or whose recorded pending feed has taken effect, so a feed reaches
-riders near the start of its first service day across the Americas rather than
-that evening. Each run spends what the account's writes that UTC day allow.
-Most mornings nothing is due, and it downloads nothing and changes nothing. It
-needs the same variable and secrets as the `assets` job. Both workflows share a
+07:00 to 11:00 UTC, in the same concurrency group, so a feed reaches riders near
+the start of its service day across the Americas rather than that evening. Each
+run spends what the account's writes that UTC day allow, and takes, in order:
+
+- Agencies whose recorded pending feed has taken effect, then those waiting.
+- Agencies D1 holds on another feed than `main` records, as after a skipped
+  deploy or a failed D1 write. This costs one D1 read. When `main` was already
+  built from the current feed, only D1 is written, with no commit or deploy. D1
+  is written only while production runs `HEAD`; the run fails otherwise.
+- Agencies whose feed was republished since 04:00 UTC, by its `Last-Modified`
+  header. Syncromatics sites rebuild theirs at local midnight, after the nightly
+  run. The runs from 10:00 UTC also read every feed whose server sends no date.
+  A feed that changes no stored row or schedule pack is left for the nightly
+  run, so a re-zipped archive causes no deploy. So is one not yet in effect, and
+  one that can't be read.
+
+On 2026-12-24, 73 agencies had a feed dated from 04:00 to 11:00 UTC and 188 had
+none to go by. Together they were 360 MB, and 22 of them changed about 8,000 D1
+rows and index entries, most of those left by a skipped deploy.
+
+It needs the same variable and secrets as the `assets` job. Both workflows share a
 `concurrency:` group, which Forgejo honours, so two runs never plan against the
 same D1 state.
 

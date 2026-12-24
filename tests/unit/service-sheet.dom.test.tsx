@@ -129,6 +129,71 @@ describe("ServiceSheetModal notices hidden by filters", () => {
   });
 });
 
+describe("Alerts badge", () => {
+  const notice = (id: string, kind: ServiceAlert["kind"]): ServiceAlert => ({
+    id,
+    scope: "station",
+    badges: [{ name: "Central" }],
+    title: `Notice ${id}`,
+    description: "",
+    kind,
+    severity: "normal",
+    updatedAt: 1,
+    updatedAtLabel: "Now",
+  });
+
+  it("counts what the list shows, and keeps the rider's filters while the sheet is closed", async () => {
+    const [sheet, setSheet] = createSignal<"alerts" | null>(null);
+    render(() => (
+      <UserPreferencesProvider>
+        <button onClick={() => setSheet(sheet() ? null : "alerts")}>Switch sheet</button>
+        <BottomPillNav
+          agencyId="sample"
+          activeSheet={sheet()}
+          freshness="live"
+          onToggleSheet={() => {}}
+          alerts={[
+            notice("late", "delay"),
+            notice("slow", "slow-service"),
+            notice("lift", "accessibility"),
+            notice("stairs", "accessibility"),
+          ]}
+        />
+      </UserPreferencesProvider>
+    ));
+    const pill = (count: number) => screen.getByRole("button", { name: `Alerts ${count}` });
+    const switchSheet = () => fireEvent.click(screen.getByRole("button", { name: "Switch sheet" }));
+    expect(pill(1)).toBeDefined();
+
+    await switchSheet();
+    expect(screen.getAllByRole("article")).toHaveLength(1);
+    await fireEvent.click(screen.getByRole("button", { name: /^Accessibility/ }));
+    expect(screen.getAllByRole("article")).toHaveLength(3);
+    expect(screen.getByRole("tab", { name: "Alerts 3" })).toBeDefined();
+
+    await switchSheet();
+    expect(pill(3)).toBeDefined();
+    await switchSheet();
+    expect(screen.getAllByRole("article")).toHaveLength(3);
+  });
+
+  it("shows no number for hidden notices alone, without reading as an all-clear", () => {
+    render(() => (
+      <UserPreferencesProvider>
+        <BottomPillNav
+          agencyId="sample"
+          activeSheet={null}
+          freshness="live"
+          onToggleSheet={() => {}}
+          alerts={[notice("lift", "accessibility")]}
+        />
+      </UserPreferencesProvider>
+    ));
+    const pill = screen.getByRole("button", { name: "Alerts" });
+    expect(pill.querySelector(".bg-live")).toBeNull();
+  });
+});
+
 describe("ServiceSheetModal Open Lifecycle (no-backdrop regression guards)", () => {
   it("keeps cached accessibility alerts reachable after a live-to-stale transition", async () => {
     const [freshness, setFreshness] = createSignal<"live" | "stale">("live");

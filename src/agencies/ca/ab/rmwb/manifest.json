@@ -76,23 +76,25 @@
     "feeds": [
       {
         "kind": "vehicle_positions",
-        "url": "https://rmwb-gtfsrt.civilia.ca/pb/vehiclePositions.pb?key=0C4bE1ff25e445788A128B1D6248D201",
-        "format": "protobuf",
+        "url": "https://rmwb-gtfsrt.civilia.ca/pb/vehiclePositions.pb",
         "auth": {
           "type": "query_param",
-          "parameterName": "key"
+          "parameterName": "key",
+          "secretName": "FEED_RMWB_API_KEY"
         },
+        "format": "protobuf",
         "pollIntervalSeconds": 30,
         "tripDirectionSource": "static"
       },
       {
         "kind": "trip_updates",
-        "url": "https://rmwb-gtfsrt.civilia.ca/pb/tripUpdates.pb?key=0C4bE1ff25e445788A128B1D6248D201",
-        "format": "protobuf",
+        "url": "https://rmwb-gtfsrt.civilia.ca/pb/tripUpdates.pb",
         "auth": {
           "type": "query_param",
-          "parameterName": "key"
+          "parameterName": "key",
+          "secretName": "FEED_RMWB_API_KEY"
         },
+        "format": "protobuf",
         "pollIntervalSeconds": 30,
         "predictionTimeSource": "static-with-delay",
         "tripDirectionSource": "static"
@@ -104,7 +106,12 @@
     "feeds": [
       {
         "name": "Wood Buffalo Transit GTFS",
-        "url": "https://rmwb-gtfsrt.civilia.ca/gtfs?key=0C4bE1ff25e445788A128B1D6248D201",
+        "url": "https://rmwb-gtfsrt.civilia.ca/gtfs",
+        "auth": {
+          "type": "query_param",
+          "parameterName": "key",
+          "secretName": "FEED_RMWB_API_KEY"
+        },
         "cacheFileName": "rmwb-gtfs.zip"
       }
     ],
