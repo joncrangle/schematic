@@ -1,0 +1,2951 @@
+{
+  "viewBoxWidth": 4400,
+  "viewBoxHeight": 3200,
+  "lines": [
+    {
+      "id": "804",
+      "name": "E Line",
+      "color": "#FDB913",
+      "points": [
+        {
+          "x": 410,
+          "y": 1400
+        },
+        {
+          "x": 1924,
+          "y": 1400
+        },
+        {
+          "x": 2054,
+          "y": 1270
+        },
+        {
+          "x": 2054,
+          "y": 1094
+        },
+        {
+          "x": 3110,
+          "y": 1094
+        }
+      ]
+    },
+    {
+      "id": "801",
+      "name": "A Line",
+      "color": "#0072BC",
+      "points": [
+        {
+          "x": 4135,
+          "y": 190
+        },
+        {
+          "x": 2930,
+          "y": 190
+        },
+        {
+          "x": 2400,
+          "y": 720
+        },
+        {
+          "x": 2400,
+          "y": 1106
+        },
+        {
+          "x": 2066,
+          "y": 1106
+        },
+        {
+          "x": 2066,
+          "y": 2835
+        },
+        {
+          "x": 2126,
+          "y": 2895
+        },
+        {
+          "x": 2126,
+          "y": 3015
+        },
+        {
+          "x": 2066,
+          "y": 3075
+        },
+        {
+          "x": 2006,
+          "y": 3015
+        },
+        {
+          "x": 2006,
+          "y": 2895
+        },
+        {
+          "x": 2066,
+          "y": 2835
+        }
+      ]
+    },
+    {
+      "id": "805",
+      "name": "D Line",
+      "color": "#A05DA5",
+      "points": [
+        {
+          "x": 1280,
+          "y": 1106
+        },
+        {
+          "x": 2062,
+          "y": 1106
+        },
+        {
+          "x": 2302,
+          "y": 866
+        },
+        {
+          "x": 2400,
+          "y": 866
+        }
+      ]
+    },
+    {
+      "id": "802",
+      "name": "B Line",
+      "color": "#EB131B",
+      "points": [
+        {
+          "x": 1240,
+          "y": 550
+        },
+        {
+          "x": 1420,
+          "y": 730
+        },
+        {
+          "x": 1830,
+          "y": 730
+        },
+        {
+          "x": 1830,
+          "y": 1094
+        },
+        {
+          "x": 2058,
+          "y": 1094
+        },
+        {
+          "x": 2298,
+          "y": 854
+        },
+        {
+          "x": 2400,
+          "y": 854
+        }
+      ]
+    },
+    {
+      "id": "803",
+      "name": "C Line",
+      "color": "#58A738",
+      "points": [
+        {
+          "x": 2430,
+          "y": 2140
+        },
+        {
+          "x": 1372,
+          "y": 2140
+        },
+        {
+          "x": 1312,
+          "y": 2080
+        },
+        {
+          "x": 1312,
+          "y": 1970
+        }
+      ]
+    },
+    {
+      "id": "807",
+      "name": "K Line",
+      "color": "#E56DB1",
+      "points": [
+        {
+          "x": 1488,
+          "y": 1400
+        },
+        {
+          "x": 1488,
+          "y": 1664
+        },
+        {
+          "x": 1300,
+          "y": 1852
+        },
+        {
+          "x": 1300,
+          "y": 2470
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "pomona-north",
+      "name": "Pomona North",
+      "x": 4135,
+      "y": 190,
+      "lines": ["801"],
+      "label": {
+        "x": 4135,
+        "y": 162,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "la-verne-fairplex",
+      "name": "La Verne / Fairplex",
+      "x": 4040,
+      "y": 190,
+      "lines": ["801"],
+      "label": {
+        "x": 4040,
+        "y": 226,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "san-dimas",
+      "name": "San Dimas",
+      "x": 3946,
+      "y": 190,
+      "lines": ["801"],
+      "label": {
+        "x": 3946,
+        "y": 162,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "glendora",
+      "name": "Glendora",
+      "x": 3851,
+      "y": 190,
+      "lines": ["801"],
+      "label": {
+        "x": 3851,
+        "y": 226,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "apu-citrus-college",
+      "name": "APU / Citrus College",
+      "x": 3757,
+      "y": 190,
+      "lines": ["801"],
+      "label": {
+        "x": 3757,
+        "y": 162,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "azusa-downtown",
+      "name": "Azusa Downtown",
+      "x": 3662,
+      "y": 190,
+      "lines": ["801"],
+      "label": {
+        "x": 3662,
+        "y": 226,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "irwindale",
+      "name": "Irwindale",
+      "x": 3568,
+      "y": 190,
+      "lines": ["801"],
+      "label": {
+        "x": 3568,
+        "y": 162,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "duarte-city-of-hope",
+      "name": "Duarte / City of Hope",
+      "x": 3473,
+      "y": 190,
+      "lines": ["801"],
+      "label": {
+        "x": 3473,
+        "y": 226,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "monrovia",
+      "name": "Monrovia",
+      "x": 3378,
+      "y": 190,
+      "lines": ["801"],
+      "label": {
+        "x": 3378,
+        "y": 162,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "arcadia",
+      "name": "Arcadia",
+      "x": 3284,
+      "y": 190,
+      "lines": ["801"],
+      "label": {
+        "x": 3284,
+        "y": 226,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "sierra-madre-villa",
+      "name": "Sierra Madre Villa",
+      "x": 3189,
+      "y": 190,
+      "lines": ["801"],
+      "label": {
+        "x": 3189,
+        "y": 162,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "allen",
+      "name": "Allen",
+      "x": 3095,
+      "y": 190,
+      "lines": ["801"],
+      "label": {
+        "x": 3095,
+        "y": 226,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lake",
+      "name": "Lake",
+      "x": 3000,
+      "y": 190,
+      "lines": ["801"],
+      "label": {
+        "x": 3000,
+        "y": 162,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "memorial-park",
+      "name": "Memorial Park",
+      "x": 2895,
+      "y": 225,
+      "lines": ["801"],
+      "label": {
+        "x": 2919,
+        "y": 243,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "del-mar",
+      "name": "Del Mar",
+      "x": 2830,
+      "y": 290,
+      "lines": ["801"],
+      "label": {
+        "x": 2854,
+        "y": 308,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fillmore",
+      "name": "Fillmore",
+      "x": 2765,
+      "y": 355,
+      "lines": ["801"],
+      "label": {
+        "x": 2789,
+        "y": 373,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "south-pasadena",
+      "name": "South Pasadena",
+      "x": 2700,
+      "y": 420,
+      "lines": ["801"],
+      "label": {
+        "x": 2724,
+        "y": 438,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "highland-park",
+      "name": "Highland Park",
+      "x": 2635,
+      "y": 485,
+      "lines": ["801"],
+      "label": {
+        "x": 2659,
+        "y": 503,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "southwest-museum",
+      "name": "Southwest Museum",
+      "x": 2570,
+      "y": 550,
+      "lines": ["801"],
+      "label": {
+        "x": 2594,
+        "y": 568,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "heritage-square-arroyo",
+      "name": "Heritage Square / Arroyo",
+      "x": 2505,
+      "y": 615,
+      "lines": ["801"],
+      "label": {
+        "x": 2529,
+        "y": 633,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "lincoln-heights-cypress-park",
+      "name": "Lincoln Heights / Cypress Park",
+      "x": 2440,
+      "y": 680,
+      "lines": ["801"],
+      "label": {
+        "x": 2464,
+        "y": 698,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "chinatown",
+      "name": "Chinatown",
+      "x": 2400,
+      "y": 775,
+      "lines": ["801"],
+      "label": {
+        "x": 2428,
+        "y": 779,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "union",
+      "name": "Union Station",
+      "x": 2400,
+      "y": 860,
+      "lines": ["801", "802", "805"],
+      "label": {
+        "x": 2430,
+        "y": 866,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "little-tokyo-arts-district",
+      "name": "Little Tokyo / Arts District",
+      "x": 2400,
+      "y": 1100,
+      "lines": ["801", "804"],
+      "label": {
+        "x": 2400,
+        "y": 1140,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "historic-broadway",
+      "name": "Historic Broadway",
+      "x": 2285,
+      "y": 1100,
+      "lines": ["801", "804"],
+      "label": {
+        "x": 2285,
+        "y": 1072,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "grand-ave-arts-bunker-hill",
+      "name": "Grand Ave Arts / Bunker Hill",
+      "x": 2170,
+      "y": 1100,
+      "lines": ["801", "804"],
+      "label": {
+        "x": 2170,
+        "y": 1136,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "7th-street-metro-center",
+      "name": "7th Street / Metro Center",
+      "x": 2060,
+      "y": 1100,
+      "lines": ["801", "802", "804", "805"],
+      "label": {
+        "x": 2028,
+        "y": 1140,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "pico",
+      "name": "Pico",
+      "x": 2060,
+      "y": 1190,
+      "lines": ["801", "804"],
+      "label": {
+        "x": 2088,
+        "y": 1194,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "grand-lattc",
+      "name": "Grand / LATTC",
+      "x": 2066,
+      "y": 1290,
+      "lines": ["801"],
+      "label": {
+        "x": 2094,
+        "y": 1294,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "san-pedro-street",
+      "name": "San Pedro Street",
+      "x": 2066,
+      "y": 1396,
+      "lines": ["801"],
+      "label": {
+        "x": 2094,
+        "y": 1400,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "washington",
+      "name": "Washington",
+      "x": 2066,
+      "y": 1501,
+      "lines": ["801"],
+      "label": {
+        "x": 2094,
+        "y": 1505,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vernon",
+      "name": "Vernon",
+      "x": 2066,
+      "y": 1607,
+      "lines": ["801"],
+      "label": {
+        "x": 2094,
+        "y": 1611,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "slauson",
+      "name": "Slauson",
+      "x": 2066,
+      "y": 1713,
+      "lines": ["801"],
+      "label": {
+        "x": 2094,
+        "y": 1717,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "florence",
+      "name": "Florence",
+      "x": 2066,
+      "y": 1819,
+      "lines": ["801"],
+      "label": {
+        "x": 2094,
+        "y": 1823,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "firestone",
+      "name": "Firestone",
+      "x": 2066,
+      "y": 1924,
+      "lines": ["801"],
+      "label": {
+        "x": 2094,
+        "y": 1928,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "103rd-street-watts-towers",
+      "name": "103rd Street / Watts Towers",
+      "x": 2066,
+      "y": 2030,
+      "lines": ["801"],
+      "label": {
+        "x": 2094,
+        "y": 2034,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "willowbrook-rosa-parks",
+      "name": "Willowbrook / Rosa Parks",
+      "x": 2066,
+      "y": 2140,
+      "lines": ["801", "803"],
+      "label": {
+        "x": 2094,
+        "y": 2174,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "compton",
+      "name": "Compton",
+      "x": 2066,
+      "y": 2235,
+      "lines": ["801"],
+      "label": {
+        "x": 2094,
+        "y": 2239,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "artesia",
+      "name": "Artesia",
+      "x": 2066,
+      "y": 2330,
+      "lines": ["801"],
+      "label": {
+        "x": 2094,
+        "y": 2334,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "del-amo",
+      "name": "Del Amo",
+      "x": 2066,
+      "y": 2425,
+      "lines": ["801"],
+      "label": {
+        "x": 2094,
+        "y": 2429,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wardlow",
+      "name": "Wardlow",
+      "x": 2066,
+      "y": 2520,
+      "lines": ["801"],
+      "label": {
+        "x": 2094,
+        "y": 2524,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "willow-street",
+      "name": "Willow Street",
+      "x": 2066,
+      "y": 2615,
+      "lines": ["801"],
+      "label": {
+        "x": 2094,
+        "y": 2619,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pacific-coast-hwy",
+      "name": "Pacific Coast Hwy",
+      "x": 2066,
+      "y": 2710,
+      "lines": ["801"],
+      "label": {
+        "x": 2094,
+        "y": 2714,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "anaheim-street",
+      "name": "Anaheim Street",
+      "x": 2066,
+      "y": 2805,
+      "lines": ["801"],
+      "label": {
+        "x": 2094,
+        "y": 2809,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "5th-street",
+      "name": "5th Street",
+      "x": 2126,
+      "y": 2910,
+      "lines": ["801"],
+      "label": {
+        "x": 2154,
+        "y": 2914,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "1st-street",
+      "name": "1st Street",
+      "x": 2126,
+      "y": 2995,
+      "lines": ["801"],
+      "label": {
+        "x": 2154,
+        "y": 2999,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "downtown-long-beach",
+      "name": "Downtown Long Beach",
+      "x": 2066,
+      "y": 3075,
+      "lines": ["801"],
+      "label": {
+        "x": 2066,
+        "y": 3111,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "pacific-ave",
+      "name": "Pacific Ave",
+      "x": 2006,
+      "y": 2955,
+      "lines": ["801"],
+      "label": {
+        "x": 1978,
+        "y": 2959,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "north-hollywood",
+      "name": "North Hollywood",
+      "x": 1240,
+      "y": 550,
+      "lines": ["802"],
+      "label": {
+        "x": 1212,
+        "y": 546,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "universal-studio-city",
+      "name": "Universal / Studio City",
+      "x": 1340,
+      "y": 650,
+      "lines": ["802"],
+      "label": {
+        "x": 1312,
+        "y": 660,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hollywood-highland",
+      "name": "Hollywood / Highland",
+      "x": 1480,
+      "y": 730,
+      "lines": ["802"],
+      "label": {
+        "x": 1480,
+        "y": 702,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hollywood-vine",
+      "name": "Hollywood / Vine",
+      "x": 1600,
+      "y": 730,
+      "lines": ["802"],
+      "label": {
+        "x": 1600,
+        "y": 766,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hollywood-western",
+      "name": "Hollywood / Western",
+      "x": 1720,
+      "y": 730,
+      "lines": ["802"],
+      "label": {
+        "x": 1720,
+        "y": 702,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "vermont-sunset",
+      "name": "Vermont / Sunset",
+      "x": 1830,
+      "y": 820,
+      "lines": ["802"],
+      "label": {
+        "x": 1858,
+        "y": 824,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vermont-santa-monica",
+      "name": "Vermont / Santa Monica",
+      "x": 1830,
+      "y": 910,
+      "lines": ["802"],
+      "label": {
+        "x": 1858,
+        "y": 914,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "vermont-beverly",
+      "name": "Vermont / Beverly",
+      "x": 1830,
+      "y": 1000,
+      "lines": ["802"],
+      "label": {
+        "x": 1858,
+        "y": 1004,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wilshire-vermont",
+      "name": "Wilshire / Vermont",
+      "x": 1830,
+      "y": 1100,
+      "lines": ["802", "805"],
+      "label": {
+        "x": 1800,
+        "y": 1140,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "westlake-macarthur-park",
+      "name": "Westlake / MacArthur Park",
+      "x": 1945,
+      "y": 1100,
+      "lines": ["802", "805"],
+      "label": {
+        "x": 1945,
+        "y": 1072,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "pershing-square",
+      "name": "Pershing Square",
+      "x": 2140,
+      "y": 1020,
+      "lines": ["802", "805"],
+      "label": {
+        "x": 2112,
+        "y": 1024,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "civic-center-grand-park",
+      "name": "Civic Center / Grand Park",
+      "x": 2230,
+      "y": 930,
+      "lines": ["802", "805"],
+      "label": {
+        "x": 2202,
+        "y": 934,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "norwalk",
+      "name": "Norwalk",
+      "x": 2430,
+      "y": 2140,
+      "lines": ["803"],
+      "label": {
+        "x": 2430,
+        "y": 2176,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "lakewood-blvd",
+      "name": "Lakewood Blvd",
+      "x": 2315,
+      "y": 2140,
+      "lines": ["803"],
+      "label": {
+        "x": 2315,
+        "y": 2112,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lynwood",
+      "name": "Lynwood",
+      "x": 2190,
+      "y": 2140,
+      "lines": ["803"],
+      "label": {
+        "x": 2190,
+        "y": 2112,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "avalon",
+      "name": "Avalon",
+      "x": 1955,
+      "y": 2140,
+      "lines": ["803"],
+      "label": {
+        "x": 1955,
+        "y": 2112,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "harbor-freeway",
+      "name": "Harbor Freeway",
+      "x": 1850,
+      "y": 2140,
+      "lines": ["803"],
+      "label": {
+        "x": 1850,
+        "y": 2176,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "vermont-athens",
+      "name": "Vermont / Athens",
+      "x": 1745,
+      "y": 2140,
+      "lines": ["803"],
+      "label": {
+        "x": 1745,
+        "y": 2112,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "crenshaw",
+      "name": "Crenshaw",
+      "x": 1640,
+      "y": 2140,
+      "lines": ["803"],
+      "label": {
+        "x": 1640,
+        "y": 2176,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hawthorne-lennox",
+      "name": "Hawthorne / Lennox",
+      "x": 1535,
+      "y": 2140,
+      "lines": ["803"],
+      "label": {
+        "x": 1535,
+        "y": 2112,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "aviation-imperial",
+      "name": "Aviation / Imperial",
+      "x": 1425,
+      "y": 2140,
+      "lines": ["803"],
+      "label": {
+        "x": 1425,
+        "y": 2176,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "aviation-century",
+      "name": "Aviation / Century",
+      "x": 1306,
+      "y": 2055,
+      "lines": ["803", "807"],
+      "label": {
+        "x": 1278,
+        "y": 2059,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "lax-metro-transit-center",
+      "name": "LAX / Metro Transit Center",
+      "x": 1306,
+      "y": 1970,
+      "lines": ["803", "807"],
+      "label": {
+        "x": 1278,
+        "y": 1974,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "downtown-santa-monica",
+      "name": "Downtown Santa Monica",
+      "x": 410,
+      "y": 1400,
+      "lines": ["804"],
+      "label": {
+        "x": 410,
+        "y": 1436,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "17th-street-smc",
+      "name": "17th Street / SMC",
+      "x": 508,
+      "y": 1400,
+      "lines": ["804"],
+      "label": {
+        "x": 508,
+        "y": 1372,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "26th-street-bergamot",
+      "name": "26th Street / Bergamot",
+      "x": 606,
+      "y": 1400,
+      "lines": ["804"],
+      "label": {
+        "x": 606,
+        "y": 1436,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "expo-bundy",
+      "name": "Expo / Bundy",
+      "x": 704,
+      "y": 1400,
+      "lines": ["804"],
+      "label": {
+        "x": 704,
+        "y": 1372,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "expo-sepulveda",
+      "name": "Expo / Sepulveda",
+      "x": 802,
+      "y": 1400,
+      "lines": ["804"],
+      "label": {
+        "x": 802,
+        "y": 1436,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "westwood-rancho-park",
+      "name": "Westwood / Rancho Park",
+      "x": 900,
+      "y": 1400,
+      "lines": ["804"],
+      "label": {
+        "x": 900,
+        "y": 1372,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "palms",
+      "name": "Palms",
+      "x": 998,
+      "y": 1400,
+      "lines": ["804"],
+      "label": {
+        "x": 998,
+        "y": 1436,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "culver-city",
+      "name": "Culver City",
+      "x": 1096,
+      "y": 1400,
+      "lines": ["804"],
+      "label": {
+        "x": 1096,
+        "y": 1372,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "la-cienega-jefferson",
+      "name": "La Cienega / Jefferson",
+      "x": 1194,
+      "y": 1400,
+      "lines": ["804"],
+      "label": {
+        "x": 1194,
+        "y": 1436,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "expo-la-brea-ethel-bradley",
+      "name": "Expo / La Brea / Ethel Bradley",
+      "x": 1292,
+      "y": 1400,
+      "lines": ["804"],
+      "label": {
+        "x": 1292,
+        "y": 1372,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "farmdale",
+      "name": "Farmdale",
+      "x": 1390,
+      "y": 1400,
+      "lines": ["804"],
+      "label": {
+        "x": 1390,
+        "y": 1436,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "expo-crenshaw",
+      "name": "Expo / Crenshaw",
+      "x": 1488,
+      "y": 1400,
+      "lines": ["804", "807"],
+      "label": {
+        "x": 1488,
+        "y": 1372,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "expo-western",
+      "name": "Expo / Western",
+      "x": 1586,
+      "y": 1400,
+      "lines": ["804"],
+      "label": {
+        "x": 1586,
+        "y": 1436,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "expo-vermont",
+      "name": "Expo / Vermont",
+      "x": 1684,
+      "y": 1400,
+      "lines": ["804"],
+      "label": {
+        "x": 1684,
+        "y": 1372,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "expo-park-usc",
+      "name": "Expo Park / USC",
+      "x": 1782,
+      "y": 1400,
+      "lines": ["804"],
+      "label": {
+        "x": 1782,
+        "y": 1436,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "jefferson-usc",
+      "name": "Jefferson / USC",
+      "x": 1880,
+      "y": 1400,
+      "lines": ["804"],
+      "label": {
+        "x": 1880,
+        "y": 1372,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "lattc-ortho-institute",
+      "name": "LATTC / Ortho Institute",
+      "x": 1994,
+      "y": 1330,
+      "lines": ["804"],
+      "label": {
+        "x": 1966,
+        "y": 1326,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "pico-aliso",
+      "name": "Pico / Aliso",
+      "x": 2505,
+      "y": 1094,
+      "lines": ["804"],
+      "label": {
+        "x": 2505,
+        "y": 1066,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "mariachi-plaza-boyle-heights",
+      "name": "Mariachi Plaza / Boyle Heights",
+      "x": 2606,
+      "y": 1094,
+      "lines": ["804"],
+      "label": {
+        "x": 2606,
+        "y": 1130,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "soto",
+      "name": "Soto",
+      "x": 2707,
+      "y": 1094,
+      "lines": ["804"],
+      "label": {
+        "x": 2707,
+        "y": 1066,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "indiana",
+      "name": "Indiana",
+      "x": 2808,
+      "y": 1094,
+      "lines": ["804"],
+      "label": {
+        "x": 2808,
+        "y": 1130,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "maravilla",
+      "name": "Maravilla",
+      "x": 2909,
+      "y": 1094,
+      "lines": ["804"],
+      "label": {
+        "x": 2909,
+        "y": 1066,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "east-la-civic-center",
+      "name": "East LA Civic Center",
+      "x": 3010,
+      "y": 1094,
+      "lines": ["804"],
+      "label": {
+        "x": 3010,
+        "y": 1130,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "atlantic",
+      "name": "Atlantic",
+      "x": 3111,
+      "y": 1094,
+      "lines": ["804"],
+      "label": {
+        "x": 3111,
+        "y": 1066,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wilshire-la-cienega",
+      "name": "Wilshire / La Cienega",
+      "x": 1280,
+      "y": 1106,
+      "lines": ["805"],
+      "label": {
+        "x": 1280,
+        "y": 1078,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "wilshire-fairfax",
+      "name": "Wilshire / Fairfax",
+      "x": 1390,
+      "y": 1106,
+      "lines": ["805"],
+      "label": {
+        "x": 1390,
+        "y": 1142,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilshire-la-brea",
+      "name": "Wilshire / La Brea",
+      "x": 1500,
+      "y": 1106,
+      "lines": ["805"],
+      "label": {
+        "x": 1500,
+        "y": 1078,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilshire-western",
+      "name": "Wilshire / Western",
+      "x": 1610,
+      "y": 1106,
+      "lines": ["805"],
+      "label": {
+        "x": 1610,
+        "y": 1142,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wilshire-normandie",
+      "name": "Wilshire / Normandie",
+      "x": 1720,
+      "y": 1106,
+      "lines": ["805"],
+      "label": {
+        "x": 1720,
+        "y": 1078,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "redondo-beach",
+      "name": "Redondo Beach",
+      "x": 1300,
+      "y": 2470,
+      "lines": ["807"],
+      "label": {
+        "x": 1272,
+        "y": 2474,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "douglas",
+      "name": "Douglas",
+      "x": 1300,
+      "y": 2380,
+      "lines": ["807"],
+      "label": {
+        "x": 1272,
+        "y": 2384,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "el-segundo",
+      "name": "El Segundo",
+      "x": 1300,
+      "y": 2290,
+      "lines": ["807"],
+      "label": {
+        "x": 1272,
+        "y": 2294,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "mariposa",
+      "name": "Mariposa",
+      "x": 1300,
+      "y": 2200,
+      "lines": ["807"],
+      "label": {
+        "x": 1272,
+        "y": 2204,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "westchester-veterans",
+      "name": "Westchester / Veterans",
+      "x": 1300,
+      "y": 1880,
+      "lines": ["807"],
+      "label": {
+        "x": 1272,
+        "y": 1884,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "downtown-inglewood",
+      "name": "Downtown Inglewood",
+      "x": 1358,
+      "y": 1794,
+      "lines": ["807"],
+      "label": {
+        "x": 1330,
+        "y": 1798,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fairview-heights",
+      "name": "Fairview Heights",
+      "x": 1422,
+      "y": 1730,
+      "lines": ["807"],
+      "label": {
+        "x": 1394,
+        "y": 1734,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "hyde-park",
+      "name": "Hyde Park",
+      "x": 1488,
+      "y": 1650,
+      "lines": ["807"],
+      "label": {
+        "x": 1460,
+        "y": 1654,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "leimert-park",
+      "name": "Leimert Park",
+      "x": 1488,
+      "y": 1570,
+      "lines": ["807"],
+      "label": {
+        "x": 1460,
+        "y": 1574,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "martin-luther-king-jr",
+      "name": "Martin Luther King Jr",
+      "x": 1488,
+      "y": 1490,
+      "lines": ["807"],
+      "label": {
+        "x": 1460,
+        "y": 1494,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "801": [
+      "pomona-north",
+      "la-verne-fairplex",
+      "san-dimas",
+      "glendora",
+      "apu-citrus-college",
+      "azusa-downtown",
+      "irwindale",
+      "duarte-city-of-hope",
+      "monrovia",
+      "arcadia",
+      "sierra-madre-villa",
+      "allen",
+      "lake",
+      "memorial-park",
+      "del-mar",
+      "fillmore",
+      "south-pasadena",
+      "highland-park",
+      "southwest-museum",
+      "heritage-square-arroyo",
+      "lincoln-heights-cypress-park",
+      "chinatown",
+      "union",
+      "little-tokyo-arts-district",
+      "historic-broadway",
+      "grand-ave-arts-bunker-hill",
+      "7th-street-metro-center",
+      "pico",
+      "grand-lattc",
+      "san-pedro-street",
+      "washington",
+      "vernon",
+      "slauson",
+      "florence",
+      "firestone",
+      "103rd-street-watts-towers",
+      "willowbrook-rosa-parks",
+      "compton",
+      "artesia",
+      "del-amo",
+      "wardlow",
+      "willow-street",
+      "pacific-coast-hwy",
+      "anaheim-street",
+      "5th-street",
+      "1st-street",
+      "downtown-long-beach",
+      "pacific-ave"
+    ],
+    "802": [
+      "north-hollywood",
+      "universal-studio-city",
+      "hollywood-highland",
+      "hollywood-vine",
+      "hollywood-western",
+      "vermont-sunset",
+      "vermont-santa-monica",
+      "vermont-beverly",
+      "wilshire-vermont",
+      "westlake-macarthur-park",
+      "7th-street-metro-center",
+      "pershing-square",
+      "civic-center-grand-park",
+      "union"
+    ],
+    "803": [
+      "norwalk",
+      "lakewood-blvd",
+      "lynwood",
+      "willowbrook-rosa-parks",
+      "avalon",
+      "harbor-freeway",
+      "vermont-athens",
+      "crenshaw",
+      "hawthorne-lennox",
+      "aviation-imperial",
+      "aviation-century",
+      "lax-metro-transit-center"
+    ],
+    "804": [
+      "downtown-santa-monica",
+      "17th-street-smc",
+      "26th-street-bergamot",
+      "expo-bundy",
+      "expo-sepulveda",
+      "westwood-rancho-park",
+      "palms",
+      "culver-city",
+      "la-cienega-jefferson",
+      "expo-la-brea-ethel-bradley",
+      "farmdale",
+      "expo-crenshaw",
+      "expo-western",
+      "expo-vermont",
+      "expo-park-usc",
+      "jefferson-usc",
+      "lattc-ortho-institute",
+      "pico",
+      "7th-street-metro-center",
+      "grand-ave-arts-bunker-hill",
+      "historic-broadway",
+      "little-tokyo-arts-district",
+      "pico-aliso",
+      "mariachi-plaza-boyle-heights",
+      "soto",
+      "indiana",
+      "maravilla",
+      "east-la-civic-center",
+      "atlantic"
+    ],
+    "805": [
+      "wilshire-la-cienega",
+      "wilshire-fairfax",
+      "wilshire-la-brea",
+      "wilshire-western",
+      "wilshire-normandie",
+      "wilshire-vermont",
+      "westlake-macarthur-park",
+      "7th-street-metro-center",
+      "pershing-square",
+      "civic-center-grand-park",
+      "union"
+    ],
+    "807": [
+      "redondo-beach",
+      "douglas",
+      "el-segundo",
+      "mariposa",
+      "aviation-century",
+      "lax-metro-transit-center",
+      "westchester-veterans",
+      "downtown-inglewood",
+      "fairview-heights",
+      "hyde-park",
+      "leimert-park",
+      "martin-luther-king-jr",
+      "expo-crenshaw"
+    ]
+  },
+  "stationAliases": {
+    "id:80101S": "downtown-long-beach",
+    "id:80105S": "anaheim-street",
+    "id:80106S": "pacific-coast-hwy",
+    "id:80107S": "willow-street",
+    "id:80108S": "wardlow",
+    "id:80109S": "del-amo",
+    "id:80110S": "artesia",
+    "id:80111S": "compton",
+    "id:80112S": "willowbrook-rosa-parks",
+    "id:80113S": "103rd-street-watts-towers",
+    "id:80114S": "firestone",
+    "id:80115S": "florence",
+    "id:80116S": "slauson",
+    "id:80117S": "vernon",
+    "id:80118S": "washington",
+    "id:80119S": "san-pedro-street",
+    "id:80120S": "grand-lattc",
+    "id:80121S": "pico",
+    "id:80122S": "7th-street-metro-center",
+    "id:81401S": "grand-ave-arts-bunker-hill",
+    "id:81402S": "historic-broadway",
+    "id:81403S": "little-tokyo-arts-district",
+    "id:80214S": "union",
+    "id:80410S": "chinatown",
+    "id:80411S": "lincoln-heights-cypress-park",
+    "id:80412S": "heritage-square-arroyo",
+    "id:80413S": "southwest-museum",
+    "id:80414S": "highland-park",
+    "id:80415S": "south-pasadena",
+    "id:80416S": "fillmore",
+    "id:80417S": "del-mar",
+    "id:80418S": "memorial-park",
+    "id:80419S": "lake",
+    "id:80420S": "allen",
+    "id:80421S": "sierra-madre-villa",
+    "id:80422S": "arcadia",
+    "id:80423S": "monrovia",
+    "id:80424S": "duarte-city-of-hope",
+    "id:80425S": "irwindale",
+    "id:80426S": "azusa-downtown",
+    "id:80427S": "apu-citrus-college",
+    "id:801100S": "glendora",
+    "id:801101S": "san-dimas",
+    "id:801102S": "la-verne-fairplex",
+    "id:801103S": "pomona-north",
+    "id:80154S": "5th-street",
+    "id:80153S": "1st-street",
+    "id:80201S": "north-hollywood",
+    "id:80202S": "universal-studio-city",
+    "id:80203S": "hollywood-highland",
+    "id:80204S": "hollywood-vine",
+    "id:80205S": "hollywood-western",
+    "id:80206S": "vermont-sunset",
+    "id:80207S": "vermont-santa-monica",
+    "id:80208S": "vermont-beverly",
+    "id:80209S": "wilshire-vermont",
+    "id:80210S": "westlake-macarthur-park",
+    "id:80212S": "pershing-square",
+    "id:80213S": "civic-center-grand-park",
+    "id:80314S": "norwalk",
+    "id:80313S": "lakewood-blvd",
+    "id:80312S": "lynwood",
+    "id:80310S": "avalon",
+    "id:80309S": "harbor-freeway",
+    "id:80308S": "vermont-athens",
+    "id:80307S": "crenshaw",
+    "id:80306S": "hawthorne-lennox",
+    "id:80305S": "aviation-imperial",
+    "id:80701S": "aviation-century",
+    "id:80702S": "lax-metro-transit-center",
+    "id:80139S": "downtown-santa-monica",
+    "id:80138S": "17th-street-smc",
+    "id:80137S": "26th-street-bergamot",
+    "id:80136S": "expo-bundy",
+    "id:80135S": "expo-sepulveda",
+    "id:80134S": "westwood-rancho-park",
+    "id:80133S": "palms",
+    "id:80132S": "culver-city",
+    "id:80131S": "la-cienega-jefferson",
+    "id:80130S": "expo-la-brea-ethel-bradley",
+    "id:80129S": "farmdale",
+    "id:80128S": "expo-crenshaw",
+    "id:80127S": "expo-western",
+    "id:80126S": "expo-vermont",
+    "id:80125S": "expo-park-usc",
+    "id:80124S": "jefferson-usc",
+    "id:80123S": "lattc-ortho-institute",
+    "id:80407S": "pico-aliso",
+    "id:80406S": "mariachi-plaza-boyle-heights",
+    "id:80405S": "soto",
+    "id:80404S": "indiana",
+    "id:80403S": "maravilla",
+    "id:80402S": "east-la-civic-center",
+    "id:80401S": "atlantic",
+    "id:80231S": "wilshire-la-cienega",
+    "id:80230S": "wilshire-fairfax",
+    "id:80229S": "wilshire-la-brea",
+    "id:80216S": "wilshire-western",
+    "id:80215S": "wilshire-normandie",
+    "id:80301S": "redondo-beach",
+    "id:80302S": "douglas",
+    "id:80303S": "el-segundo",
+    "id:80304S": "mariposa",
+    "id:80703S": "westchester-veterans",
+    "id:80704S": "downtown-inglewood",
+    "id:80705S": "fairview-heights",
+    "id:80706S": "hyde-park",
+    "id:80707S": "leimert-park",
+    "id:80708S": "martin-luther-king-jr",
+    "id:80709S": "expo-crenshaw",
+    "id:80102S": "pacific-ave"
+  },
+  "badges": [
+    {
+      "line": "801",
+      "num": "A",
+      "x": 2034,
+      "y": 1762,
+      "color": "#0072BC",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "802",
+      "num": "B",
+      "x": 1797,
+      "y": 865,
+      "color": "#EB131B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "803",
+      "num": "C",
+      "x": 2482,
+      "y": 2140,
+      "color": "#58A738",
+      "textColor": "#000000"
+    },
+    {
+      "line": "804",
+      "num": "E",
+      "x": 358,
+      "y": 1400,
+      "color": "#FDB913",
+      "textColor": "#000000"
+    },
+    {
+      "line": "805",
+      "num": "D",
+      "x": 1228,
+      "y": 1106,
+      "color": "#A05DA5",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "807",
+      "num": "K",
+      "x": 1333,
+      "y": 2335,
+      "color": "#E56DB1",
+      "textColor": "#000000"
+    }
+  ],
+  "geoProjection": {
+    "refLonWest": -118.491384,
+    "refLonEast": -117.7522,
+    "refXWest": 410,
+    "refXEast": 4135,
+    "refLatNorth": 34.148,
+    "refLatSouth": 33.768071,
+    "refYNorth": 225,
+    "refYSouth": 3075
+  },
+  "viewport": {
+    "bounds": {
+      "minX": 300,
+      "maxX": 4260,
+      "minY": 110,
+      "maxY": 3150
+    },
+    "minZoom": 0.4,
+    "maxZoom": 6
+  },
+  "stationIndex": [
+    {
+      "id": "80113S",
+      "schematicId": "103rd-street-watts-towers",
+      "name": "103rd Street / Watts Towers",
+      "lat": 33.94222,
+      "lon": -118.243159,
+      "lines": ["801"],
+      "platformIds": ["80113"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80138S",
+      "schematicId": "17th-street-smc",
+      "name": "17th Street / SMC",
+      "lat": 34.023155,
+      "lon": -118.480372,
+      "lines": ["804"],
+      "platformIds": ["80138"],
+      "departureRouteIds": ["804"]
+    },
+    {
+      "id": "80153S",
+      "schematicId": "1st-street",
+      "name": "1st Street",
+      "lat": 33.76874,
+      "lon": -118.189362,
+      "lines": ["801"],
+      "platformIds": ["80153"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80137S",
+      "schematicId": "26th-street-bergamot",
+      "name": "26th Street / Bergamot",
+      "lat": 34.027995,
+      "lon": -118.46912,
+      "lines": ["804"],
+      "platformIds": ["80137"],
+      "departureRouteIds": ["804"]
+    },
+    {
+      "id": "80154S",
+      "schematicId": "5th-street",
+      "name": "5th Street",
+      "lat": 33.773598,
+      "lon": -118.189412,
+      "lines": ["801"],
+      "platformIds": ["80154"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80122S",
+      "schematicId": "7th-street-metro-center",
+      "name": "7th Street / Metro Center",
+      "lat": 34.04861,
+      "lon": -118.258822,
+      "lines": ["801", "802", "804", "805"],
+      "platformIds": ["80122", "80211"],
+      "departureRouteIds": ["801", "802", "804", "805"]
+    },
+    {
+      "id": "80420S",
+      "schematicId": "allen",
+      "name": "Allen",
+      "lat": 34.152417,
+      "lon": -118.114348,
+      "lines": ["801"],
+      "platformIds": ["80420"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80105S",
+      "schematicId": "anaheim-street",
+      "name": "Anaheim Street",
+      "lat": 33.78183,
+      "lon": -118.189384,
+      "lines": ["801"],
+      "platformIds": ["80105"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80427S",
+      "schematicId": "apu-citrus-college",
+      "name": "APU / Citrus College",
+      "lat": 34.136814,
+      "lon": -117.891636,
+      "lines": ["801"],
+      "platformIds": ["80427"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80422S",
+      "schematicId": "arcadia",
+      "name": "Arcadia",
+      "lat": 34.14286,
+      "lon": -118.029199,
+      "lines": ["801"],
+      "platformIds": ["80422"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80110S",
+      "schematicId": "artesia",
+      "name": "Artesia",
+      "lat": 33.876082,
+      "lon": -118.222503,
+      "lines": ["801"],
+      "platformIds": ["80110"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80401S",
+      "schematicId": "atlantic",
+      "name": "Atlantic",
+      "lat": 34.033398,
+      "lon": -118.154469,
+      "lines": ["804"],
+      "platformIds": ["80401"],
+      "departureRouteIds": ["804"]
+    },
+    {
+      "id": "80310S",
+      "schematicId": "avalon",
+      "name": "Avalon",
+      "lat": 33.927465,
+      "lon": -118.265217,
+      "lines": ["803"],
+      "platformIds": ["80310"],
+      "departureRouteIds": ["803"]
+    },
+    {
+      "id": "80701S",
+      "schematicId": "aviation-century",
+      "name": "Aviation / Century",
+      "lat": 33.94557205,
+      "lon": -118.378683,
+      "lines": ["803", "807"],
+      "platformIds": ["80701"],
+      "departureRouteIds": ["803", "807"]
+    },
+    {
+      "id": "80305S",
+      "schematicId": "aviation-imperial",
+      "name": "Aviation / Imperial",
+      "lat": 33.929621,
+      "lon": -118.377134,
+      "lines": ["803"],
+      "platformIds": ["80305"],
+      "departureRouteIds": ["803"]
+    },
+    {
+      "id": "80426S",
+      "schematicId": "azusa-downtown",
+      "name": "Azusa Downtown",
+      "lat": 34.135863,
+      "lon": -117.906631,
+      "lines": ["801"],
+      "platformIds": ["80426"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80410S",
+      "schematicId": "chinatown",
+      "name": "Chinatown",
+      "lat": 34.063861,
+      "lon": -118.23584,
+      "lines": ["801"],
+      "platformIds": ["80410"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80213S",
+      "schematicId": "civic-center-grand-park",
+      "name": "Civic Center / Grand Park",
+      "lat": 34.0549,
+      "lon": -118.246057,
+      "lines": ["802", "805"],
+      "platformIds": ["80213"],
+      "departureRouteIds": ["802", "805"]
+    },
+    {
+      "id": "80111S",
+      "schematicId": "compton",
+      "name": "Compton",
+      "lat": 33.89749,
+      "lon": -118.224249,
+      "lines": ["801"],
+      "platformIds": ["80111"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80307S",
+      "schematicId": "crenshaw",
+      "name": "Crenshaw",
+      "lat": 33.925201,
+      "lon": -118.32655,
+      "lines": ["803"],
+      "platformIds": ["80307"],
+      "departureRouteIds": ["803"]
+    },
+    {
+      "id": "80132S",
+      "schematicId": "culver-city",
+      "name": "Culver City",
+      "lat": 34.027896,
+      "lon": -118.388986,
+      "lines": ["804"],
+      "platformIds": ["80132"],
+      "departureRouteIds": ["804"]
+    },
+    {
+      "id": "80109S",
+      "schematicId": "del-amo",
+      "name": "Del Amo",
+      "lat": 33.848222,
+      "lon": -118.211017,
+      "lines": ["801"],
+      "platformIds": ["80109"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80417S",
+      "schematicId": "del-mar",
+      "name": "Del Mar",
+      "lat": 34.14191,
+      "lon": -118.148214,
+      "lines": ["801"],
+      "platformIds": ["80417"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80302S",
+      "schematicId": "douglas",
+      "name": "Douglas",
+      "lat": 33.905299,
+      "lon": -118.383113,
+      "lines": ["807"],
+      "platformIds": ["80302"],
+      "departureRouteIds": ["807"]
+    },
+    {
+      "id": "80704S",
+      "schematicId": "downtown-inglewood",
+      "name": "Downtown Inglewood",
+      "lat": 33.96715635,
+      "lon": -118.3514966,
+      "lines": ["807"],
+      "platformIds": ["80704"],
+      "departureRouteIds": ["807"]
+    },
+    {
+      "id": "80101S",
+      "schematicId": "downtown-long-beach",
+      "name": "Downtown Long Beach",
+      "lat": 33.768071,
+      "lon": -118.192921,
+      "lines": ["801"],
+      "platformIds": ["80101"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80139S",
+      "schematicId": "downtown-santa-monica",
+      "name": "Downtown Santa Monica",
+      "lat": 34.01401,
+      "lon": -118.491384,
+      "lines": ["804"],
+      "platformIds": ["80139"],
+      "departureRouteIds": ["804"]
+    },
+    {
+      "id": "80424S",
+      "schematicId": "duarte-city-of-hope",
+      "name": "Duarte / City of Hope",
+      "lat": 34.132518,
+      "lon": -117.96768,
+      "lines": ["801"],
+      "platformIds": ["80424"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80402S",
+      "schematicId": "east-la-civic-center",
+      "name": "East LA Civic Center",
+      "lat": 34.033364,
+      "lon": -118.161206,
+      "lines": ["804"],
+      "platformIds": ["80402"],
+      "departureRouteIds": ["804"]
+    },
+    {
+      "id": "80303S",
+      "schematicId": "el-segundo",
+      "name": "El Segundo",
+      "lat": 33.916063,
+      "lon": -118.386539,
+      "lines": ["807"],
+      "platformIds": ["80303"],
+      "departureRouteIds": ["807"]
+    },
+    {
+      "id": "80136S",
+      "schematicId": "expo-bundy",
+      "name": "Expo / Bundy",
+      "lat": 34.031705,
+      "lon": -118.452896,
+      "lines": ["804"],
+      "platformIds": ["80136"],
+      "departureRouteIds": ["804"]
+    },
+    {
+      "id": "expo-crenshaw",
+      "schematicId": "expo-crenshaw",
+      "name": "Expo / Crenshaw",
+      "lat": 34.022526,
+      "lon": -118.335078,
+      "lines": ["804", "807"],
+      "platformIds": ["80128", "80709"],
+      "departureRouteIds": ["804", "807"]
+    },
+    {
+      "id": "80130S",
+      "schematicId": "expo-la-brea-ethel-bradley",
+      "name": "Expo / La Brea / Ethel Bradley",
+      "lat": 34.024803,
+      "lon": -118.355159,
+      "lines": ["804"],
+      "platformIds": ["80130"],
+      "departureRouteIds": ["804"]
+    },
+    {
+      "id": "80135S",
+      "schematicId": "expo-sepulveda",
+      "name": "Expo / Sepulveda",
+      "lat": 34.035408,
+      "lon": -118.434234,
+      "lines": ["804"],
+      "platformIds": ["80135"],
+      "departureRouteIds": ["804"]
+    },
+    {
+      "id": "80126S",
+      "schematicId": "expo-vermont",
+      "name": "Expo / Vermont",
+      "lat": 34.018245,
+      "lon": -118.29154,
+      "lines": ["804"],
+      "platformIds": ["80126"],
+      "departureRouteIds": ["804"]
+    },
+    {
+      "id": "80127S",
+      "schematicId": "expo-western",
+      "name": "Expo / Western",
+      "lat": 34.018331,
+      "lon": -118.30891,
+      "lines": ["804"],
+      "platformIds": ["80127"],
+      "departureRouteIds": ["804"]
+    },
+    {
+      "id": "80125S",
+      "schematicId": "expo-park-usc",
+      "name": "Expo Park / USC",
+      "lat": 34.018227,
+      "lon": -118.285734,
+      "lines": ["804"],
+      "platformIds": ["80125"],
+      "departureRouteIds": ["804"]
+    },
+    {
+      "id": "80705S",
+      "schematicId": "fairview-heights",
+      "name": "Fairview Heights",
+      "lat": 33.97525155,
+      "lon": -118.3360716,
+      "lines": ["807"],
+      "platformIds": ["80705"],
+      "departureRouteIds": ["807"]
+    },
+    {
+      "id": "80129S",
+      "schematicId": "farmdale",
+      "name": "Farmdale",
+      "lat": 34.023981,
+      "lon": -118.346095,
+      "lines": ["804"],
+      "platformIds": ["80129"],
+      "departureRouteIds": ["804"]
+    },
+    {
+      "id": "80416S",
+      "schematicId": "fillmore",
+      "name": "Fillmore",
+      "lat": 34.133521,
+      "lon": -118.148126,
+      "lines": ["801"],
+      "platformIds": ["80416"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80114S",
+      "schematicId": "firestone",
+      "name": "Firestone",
+      "lat": 33.959611,
+      "lon": -118.243205,
+      "lines": ["801"],
+      "platformIds": ["80114"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80115S",
+      "schematicId": "florence",
+      "name": "Florence",
+      "lat": 33.97374,
+      "lon": -118.243271,
+      "lines": ["801"],
+      "platformIds": ["80115"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "801100S",
+      "schematicId": "glendora",
+      "name": "Glendora",
+      "lat": 34.1319,
+      "lon": -117.8663,
+      "lines": ["801"],
+      "platformIds": ["801100"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80120S",
+      "schematicId": "grand-lattc",
+      "name": "Grand / LATTC",
+      "lat": 34.033155,
+      "lon": -118.269333,
+      "lines": ["801"],
+      "platformIds": ["80120"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "81401S",
+      "schematicId": "grand-ave-arts-bunker-hill",
+      "name": "Grand Ave Arts / Bunker Hill",
+      "lat": 34.05472448,
+      "lon": -118.2515307,
+      "lines": ["801", "804"],
+      "platformIds": ["81401"],
+      "departureRouteIds": ["801", "804"]
+    },
+    {
+      "id": "80309S",
+      "schematicId": "harbor-freeway",
+      "name": "Harbor Freeway",
+      "lat": 33.928714,
+      "lon": -118.2811,
+      "lines": ["803"],
+      "platformIds": ["80309"],
+      "departureRouteIds": ["803"]
+    },
+    {
+      "id": "80306S",
+      "schematicId": "hawthorne-lennox",
+      "name": "Hawthorne / Lennox",
+      "lat": 33.933408,
+      "lon": -118.351602,
+      "lines": ["803"],
+      "platformIds": ["80306"],
+      "departureRouteIds": ["803"]
+    },
+    {
+      "id": "80412S",
+      "schematicId": "heritage-square-arroyo",
+      "name": "Heritage Square / Arroyo",
+      "lat": 34.087227,
+      "lon": -118.213213,
+      "lines": ["801"],
+      "platformIds": ["80412"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80414S",
+      "schematicId": "highland-park",
+      "name": "Highland Park",
+      "lat": 34.111179,
+      "lon": -118.192606,
+      "lines": ["801"],
+      "platformIds": ["80414"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "81402S",
+      "schematicId": "historic-broadway",
+      "name": "Historic Broadway",
+      "lat": 34.05215607,
+      "lon": -118.2463211,
+      "lines": ["801", "804"],
+      "platformIds": ["81402"],
+      "departureRouteIds": ["801", "804"]
+    },
+    {
+      "id": "80203S",
+      "schematicId": "hollywood-highland",
+      "name": "Hollywood / Highland",
+      "lat": 34.101547,
+      "lon": -118.338549,
+      "lines": ["802"],
+      "platformIds": ["80203"],
+      "departureRouteIds": ["802"]
+    },
+    {
+      "id": "80204S",
+      "schematicId": "hollywood-vine",
+      "name": "Hollywood / Vine",
+      "lat": 34.10163,
+      "lon": -118.32518,
+      "lines": ["802"],
+      "platformIds": ["80204"],
+      "departureRouteIds": ["802"]
+    },
+    {
+      "id": "80205S",
+      "schematicId": "hollywood-western",
+      "name": "Hollywood / Western",
+      "lat": 34.101737,
+      "lon": -118.308117,
+      "lines": ["802"],
+      "platformIds": ["80205"],
+      "departureRouteIds": ["802"]
+    },
+    {
+      "id": "80706S",
+      "schematicId": "hyde-park",
+      "name": "Hyde Park",
+      "lat": 33.98818653,
+      "lon": -118.3308158,
+      "lines": ["807"],
+      "platformIds": ["80706"],
+      "departureRouteIds": ["807"]
+    },
+    {
+      "id": "80404S",
+      "schematicId": "indiana",
+      "name": "Indiana",
+      "lat": 34.0343,
+      "lon": -118.192182,
+      "lines": ["804"],
+      "platformIds": ["80404"],
+      "departureRouteIds": ["804"]
+    },
+    {
+      "id": "80425S",
+      "schematicId": "irwindale",
+      "name": "Irwindale",
+      "lat": 34.129048,
+      "lon": -117.932506,
+      "lines": ["801"],
+      "platformIds": ["80425"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80124S",
+      "schematicId": "jefferson-usc",
+      "name": "Jefferson / USC",
+      "lat": 34.022123,
+      "lon": -118.278118,
+      "lines": ["804"],
+      "platformIds": ["80124"],
+      "departureRouteIds": ["804"]
+    },
+    {
+      "id": "80131S",
+      "schematicId": "la-cienega-jefferson",
+      "name": "La Cienega / Jefferson",
+      "lat": 34.026355,
+      "lon": -118.37212,
+      "lines": ["804"],
+      "platformIds": ["80131"],
+      "departureRouteIds": ["804"]
+    },
+    {
+      "id": "801102S",
+      "schematicId": "la-verne-fairplex",
+      "name": "La Verne / Fairplex",
+      "lat": 34.0972,
+      "lon": -117.7681,
+      "lines": ["801"],
+      "platformIds": ["801102"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80419S",
+      "schematicId": "lake",
+      "name": "Lake",
+      "lat": 34.151806,
+      "lon": -118.13139,
+      "lines": ["801"],
+      "platformIds": ["80419"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80313S",
+      "schematicId": "lakewood-blvd",
+      "name": "Lakewood Blvd",
+      "lat": 33.91307,
+      "lon": -118.1406,
+      "lines": ["803"],
+      "platformIds": ["80313"],
+      "departureRouteIds": ["803"]
+    },
+    {
+      "id": "80123S",
+      "schematicId": "lattc-ortho-institute",
+      "name": "LATTC / Ortho Institute",
+      "lat": 34.029112,
+      "lon": -118.273603,
+      "lines": ["804"],
+      "platformIds": ["80123"],
+      "departureRouteIds": ["804"]
+    },
+    {
+      "id": "80702S",
+      "schematicId": "lax-metro-transit-center",
+      "name": "LAX / Metro Transit Center",
+      "lat": 33.9500753,
+      "lon": -118.37866,
+      "lines": ["803", "807"],
+      "platformIds": ["80702"],
+      "departureRouteIds": ["803", "807"]
+    },
+    {
+      "id": "80707S",
+      "schematicId": "leimert-park",
+      "name": "Leimert Park",
+      "lat": 34.00390927,
+      "lon": -118.3320162,
+      "lines": ["807"],
+      "platformIds": ["80707"],
+      "departureRouteIds": ["807"]
+    },
+    {
+      "id": "80411S",
+      "schematicId": "lincoln-heights-cypress-park",
+      "name": "Lincoln Heights / Cypress Park",
+      "lat": 34.080949,
+      "lon": -118.220429,
+      "lines": ["801"],
+      "platformIds": ["80411"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "81403S",
+      "schematicId": "little-tokyo-arts-district",
+      "name": "Little Tokyo / Arts District",
+      "lat": 34.04884524,
+      "lon": -118.2387567,
+      "lines": ["801", "804"],
+      "platformIds": ["81403"],
+      "departureRouteIds": ["801", "804"]
+    },
+    {
+      "id": "80312S",
+      "schematicId": "lynwood",
+      "name": "Lynwood",
+      "lat": 33.92488,
+      "lon": -118.209945,
+      "lines": ["803"],
+      "platformIds": ["80312"],
+      "departureRouteIds": ["803"]
+    },
+    {
+      "id": "80403S",
+      "schematicId": "maravilla",
+      "name": "Maravilla",
+      "lat": 34.033319,
+      "lon": -118.16814,
+      "lines": ["804"],
+      "platformIds": ["80403"],
+      "departureRouteIds": ["804"]
+    },
+    {
+      "id": "80406S",
+      "schematicId": "mariachi-plaza-boyle-heights",
+      "name": "Mariachi Plaza / Boyle Heights",
+      "lat": 34.047215,
+      "lon": -118.219648,
+      "lines": ["804"],
+      "platformIds": ["80406"],
+      "departureRouteIds": ["804"]
+    },
+    {
+      "id": "80304S",
+      "schematicId": "mariposa",
+      "name": "Mariposa",
+      "lat": 33.9232,
+      "lon": -118.387572,
+      "lines": ["807"],
+      "platformIds": ["80304"],
+      "departureRouteIds": ["807"]
+    },
+    {
+      "id": "80708S",
+      "schematicId": "martin-luther-king-jr",
+      "name": "Martin Luther King Jr",
+      "lat": 34.00956339,
+      "lon": -118.3353594,
+      "lines": ["807"],
+      "platformIds": ["80708"],
+      "departureRouteIds": ["807"]
+    },
+    {
+      "id": "80418S",
+      "schematicId": "memorial-park",
+      "name": "Memorial Park",
+      "lat": 34.148356,
+      "lon": -118.147512,
+      "lines": ["801"],
+      "platformIds": ["80418"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80423S",
+      "schematicId": "monrovia",
+      "name": "Monrovia",
+      "lat": 34.133155,
+      "lon": -118.003473,
+      "lines": ["801"],
+      "platformIds": ["80423"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80201S",
+      "schematicId": "north-hollywood",
+      "name": "North Hollywood",
+      "lat": 34.168504,
+      "lon": -118.376808,
+      "lines": ["802"],
+      "platformIds": ["80201"],
+      "departureRouteIds": ["802"]
+    },
+    {
+      "id": "80314S",
+      "schematicId": "norwalk",
+      "name": "Norwalk",
+      "lat": 33.914033,
+      "lon": -118.104717,
+      "lines": ["803"],
+      "platformIds": ["80314"],
+      "departureRouteIds": ["803"]
+    },
+    {
+      "id": "80102S",
+      "schematicId": "pacific-ave",
+      "name": "Pacific Ave",
+      "lat": 33.772258,
+      "lon": -118.1937,
+      "lines": ["801"],
+      "platformIds": ["80102"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80106S",
+      "schematicId": "pacific-coast-hwy",
+      "name": "Pacific Coast Hwy",
+      "lat": 33.78909,
+      "lon": -118.189382,
+      "lines": ["801"],
+      "platformIds": ["80106"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80133S",
+      "schematicId": "palms",
+      "name": "Palms",
+      "lat": 34.029323,
+      "lon": -118.404255,
+      "lines": ["804"],
+      "platformIds": ["80133"],
+      "departureRouteIds": ["804"]
+    },
+    {
+      "id": "80212S",
+      "schematicId": "pershing-square",
+      "name": "Pershing Square",
+      "lat": 34.049316,
+      "lon": -118.251259,
+      "lines": ["802", "805"],
+      "platformIds": ["80212"],
+      "departureRouteIds": ["802", "805"]
+    },
+    {
+      "id": "80121S",
+      "schematicId": "pico",
+      "name": "Pico",
+      "lat": 34.040735,
+      "lon": -118.266118,
+      "lines": ["801", "804"],
+      "platformIds": ["80121"],
+      "departureRouteIds": ["801", "804"]
+    },
+    {
+      "id": "80407S",
+      "schematicId": "pico-aliso",
+      "name": "Pico / Aliso",
+      "lat": 34.047634,
+      "lon": -118.22594,
+      "lines": ["804"],
+      "platformIds": ["80407"],
+      "departureRouteIds": ["804"]
+    },
+    {
+      "id": "801103S",
+      "schematicId": "pomona-north",
+      "name": "Pomona North",
+      "lat": 34.094,
+      "lon": -117.7522,
+      "lines": ["801"],
+      "platformIds": ["801103"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80301S",
+      "schematicId": "redondo-beach",
+      "name": "Redondo Beach",
+      "lat": 33.89464,
+      "lon": -118.369196,
+      "lines": ["807"],
+      "platformIds": ["80301"],
+      "departureRouteIds": ["807"]
+    },
+    {
+      "id": "801101S",
+      "schematicId": "san-dimas",
+      "name": "San Dimas",
+      "lat": 34.1052,
+      "lon": -117.8058,
+      "lines": ["801"],
+      "platformIds": ["801101"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80119S",
+      "schematicId": "san-pedro-street",
+      "name": "San Pedro Street",
+      "lat": 34.026807,
+      "lon": -118.255505,
+      "lines": ["801"],
+      "platformIds": ["80119"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80421S",
+      "schematicId": "sierra-madre-villa",
+      "name": "Sierra Madre Villa",
+      "lat": 34.147752,
+      "lon": -118.081212,
+      "lines": ["801"],
+      "platformIds": ["80421"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80116S",
+      "schematicId": "slauson",
+      "name": "Slauson",
+      "lat": 33.98876,
+      "lon": -118.243398,
+      "lines": ["801"],
+      "platformIds": ["80116"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80405S",
+      "schematicId": "soto",
+      "name": "Soto",
+      "lat": 34.043747,
+      "lon": -118.210061,
+      "lines": ["804"],
+      "platformIds": ["80405"],
+      "departureRouteIds": ["804"]
+    },
+    {
+      "id": "80415S",
+      "schematicId": "south-pasadena",
+      "name": "South Pasadena",
+      "lat": 34.115186,
+      "lon": -118.157886,
+      "lines": ["801"],
+      "platformIds": ["80415"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80413S",
+      "schematicId": "southwest-museum",
+      "name": "Southwest Museum",
+      "lat": 34.098243,
+      "lon": -118.206712,
+      "lines": ["801"],
+      "platformIds": ["80413"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80214S",
+      "schematicId": "union",
+      "name": "Union Station",
+      "lat": 34.056197,
+      "lon": -118.234249,
+      "lines": ["801", "802", "805"],
+      "platformIds": ["80214", "80409"],
+      "departureRouteIds": ["801", "802", "805"]
+    },
+    {
+      "id": "80202S",
+      "schematicId": "universal-studio-city",
+      "name": "Universal / Studio City",
+      "lat": 34.140002,
+      "lon": -118.362699,
+      "lines": ["802"],
+      "platformIds": ["80202"],
+      "departureRouteIds": ["802"]
+    },
+    {
+      "id": "80308S",
+      "schematicId": "vermont-athens",
+      "name": "Vermont / Athens",
+      "lat": 33.928683,
+      "lon": -118.291733,
+      "lines": ["803"],
+      "platformIds": ["80308"],
+      "departureRouteIds": ["803"]
+    },
+    {
+      "id": "80208S",
+      "schematicId": "vermont-beverly",
+      "name": "Vermont / Beverly",
+      "lat": 34.076526,
+      "lon": -118.291686,
+      "lines": ["802"],
+      "platformIds": ["80208"],
+      "departureRouteIds": ["802"]
+    },
+    {
+      "id": "80207S",
+      "schematicId": "vermont-santa-monica",
+      "name": "Vermont / Santa Monica",
+      "lat": 34.08991,
+      "lon": -118.29173,
+      "lines": ["802"],
+      "platformIds": ["80207"],
+      "departureRouteIds": ["802"]
+    },
+    {
+      "id": "80206S",
+      "schematicId": "vermont-sunset",
+      "name": "Vermont / Sunset",
+      "lat": 34.097708,
+      "lon": -118.291756,
+      "lines": ["802"],
+      "platformIds": ["80206"],
+      "departureRouteIds": ["802"]
+    },
+    {
+      "id": "80117S",
+      "schematicId": "vernon",
+      "name": "Vernon",
+      "lat": 34.00292,
+      "lon": -118.243303,
+      "lines": ["801"],
+      "platformIds": ["80117"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80108S",
+      "schematicId": "wardlow",
+      "name": "Wardlow",
+      "lat": 33.819865,
+      "lon": -118.19609,
+      "lines": ["801"],
+      "platformIds": ["80108"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80118S",
+      "schematicId": "washington",
+      "name": "Washington",
+      "lat": 34.01965,
+      "lon": -118.243084,
+      "lines": ["801"],
+      "platformIds": ["80118"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80703S",
+      "schematicId": "westchester-veterans",
+      "name": "Westchester / Veterans",
+      "lat": 33.96203144,
+      "lon": -118.374378,
+      "lines": ["807"],
+      "platformIds": ["80703"],
+      "departureRouteIds": ["807"]
+    },
+    {
+      "id": "80210S",
+      "schematicId": "westlake-macarthur-park",
+      "name": "Westlake / MacArthur Park",
+      "lat": 34.056368,
+      "lon": -118.274879,
+      "lines": ["802", "805"],
+      "platformIds": ["80210"],
+      "departureRouteIds": ["802", "805"]
+    },
+    {
+      "id": "80134S",
+      "schematicId": "westwood-rancho-park",
+      "name": "Westwood / Rancho Park",
+      "lat": 34.036816,
+      "lon": -118.424576,
+      "lines": ["804"],
+      "platformIds": ["80134"],
+      "departureRouteIds": ["804"]
+    },
+    {
+      "id": "80107S",
+      "schematicId": "willow-street",
+      "name": "Willow Street",
+      "lat": 33.807079,
+      "lon": -118.189834,
+      "lines": ["801"],
+      "platformIds": ["80107"],
+      "departureRouteIds": ["801"]
+    },
+    {
+      "id": "80112S",
+      "schematicId": "willowbrook-rosa-parks",
+      "name": "Willowbrook / Rosa Parks",
+      "lat": 33.928048,
+      "lon": -118.237555,
+      "lines": ["801", "803"],
+      "platformIds": ["80112", "80311"],
+      "departureRouteIds": ["801", "803"]
+    },
+    {
+      "id": "80230S",
+      "schematicId": "wilshire-fairfax",
+      "name": "Wilshire / Fairfax",
+      "lat": 34.06296708,
+      "lon": -118.3611657,
+      "lines": ["805"],
+      "platformIds": ["80230"],
+      "departureRouteIds": ["805"]
+    },
+    {
+      "id": "80229S",
+      "schematicId": "wilshire-la-brea",
+      "name": "Wilshire / La Brea",
+      "lat": 34.06221475,
+      "lon": -118.3434467,
+      "lines": ["805"],
+      "platformIds": ["80229"],
+      "departureRouteIds": ["805"]
+    },
+    {
+      "id": "80231S",
+      "schematicId": "wilshire-la-cienega",
+      "name": "Wilshire / La Cienega",
+      "lat": 34.06483444,
+      "lon": -118.3747009,
+      "lines": ["805"],
+      "platformIds": ["80231"],
+      "departureRouteIds": ["805"]
+    },
+    {
+      "id": "80215S",
+      "schematicId": "wilshire-normandie",
+      "name": "Wilshire / Normandie",
+      "lat": 34.061753,
+      "lon": -118.301458,
+      "lines": ["805"],
+      "platformIds": ["80215"],
+      "departureRouteIds": ["805"]
+    },
+    {
+      "id": "80209S",
+      "schematicId": "wilshire-vermont",
+      "name": "Wilshire / Vermont",
+      "lat": 34.062701,
+      "lon": -118.290082,
+      "lines": ["802", "805"],
+      "platformIds": ["80209"],
+      "departureRouteIds": ["802", "805"]
+    },
+    {
+      "id": "80216S",
+      "schematicId": "wilshire-western",
+      "name": "Wilshire / Western",
+      "lat": 34.061689,
+      "lon": -118.308756,
+      "lines": ["805"],
+      "platformIds": ["80216"],
+      "departureRouteIds": ["805"]
+    }
+  ]
+}
