@@ -4,6 +4,43 @@
 
 [
   {
+    "id": "green-mountain-transit-tri-valley-transit-shelburne-11f77c59e7f9",
+    "endpoints": [
+      {
+        "agencyId": "green-mountain-transit",
+        "stationName": "Falls Road at Shelburne Shopping Park",
+        "feedStopIds": [
+          "805568",
+          "805574"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Shelburne",
+        "stationId": "shelburne"
+      }
+    ]
+  },
+  {
+    "id": "green-mountain-transit-tri-valley-transit-shelburne-afddb4ee3d68",
+    "endpoints": [
+      {
+        "agencyId": "green-mountain-transit",
+        "stationName": "5224 Shelburne Road",
+        "feedStopIds": [
+          "4209791",
+          "4259665",
+          "806041"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Shelburne",
+        "stationId": "shelburne"
+      }
+    ]
+  },
+  {
     "id": "green-mountain-transit-tri-valley-transit-shelburneroadathomeave-25751d94e0fd",
     "endpoints": [
       {
@@ -68,6 +105,24 @@
         "feedStopIds": [
           "771391"
         ]
+      }
+    ]
+  },
+  {
+    "id": "green-mountain-transit-tri-valley-transit-waterbury",
+    "endpoints": [
+      {
+        "agencyId": "green-mountain-transit",
+        "stationName": "Waterbury State Complex",
+        "feedStopIds": [
+          "2387294",
+          "4251952"
+        ]
+      },
+      {
+        "agencyId": "tri-valley-transit",
+        "stationName": "Waterbury",
+        "stationId": "waterbury"
       }
     ]
   },
