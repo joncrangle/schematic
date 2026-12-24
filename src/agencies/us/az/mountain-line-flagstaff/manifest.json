@@ -169,6 +169,7 @@
         "kind": "trip_updates",
         "url": "https://mountainline.syncromatics.com/gtfs-rt/tripupdates",
         "format": "protobuf",
+        "stopSequenceZero": "published",
         "pollIntervalSeconds": 15,
         "tripDirectionSource": "static"
       }

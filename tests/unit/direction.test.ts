@@ -12,6 +12,7 @@ import {
   scheduledHeadsignDestination,
 } from "~/domain/surface/direction";
 import { inferDestination } from "~/domain/surface/direction/options";
+import { encodePolyline } from "~/domain/map/MapGeometry";
 
 describe("getRouteDirections", () => {
   it("does not mark an operator label just because it matches English fallback text", () => {
@@ -150,6 +151,30 @@ describe("direction axis (agency directionInference policy)", () => {
     expect(result[1].generatedLabel).toBe("westbound");
     // The destination is still the operator's terminal, not a derived guess.
     expect(result[0].destination).toBe("Aldershot GO");
+  });
+
+  it.each([
+    ["Outbound", "Northbound"],
+    ["Ouest", "Westbound"],
+    ["Clockwise", "Clockwise"],
+  ])("names no destination for a sign that is only %s", (headsign, label) => {
+    const result = buildDirectionLabels(
+      new Map([
+        [
+          0,
+          {
+            shape: {
+              headsign,
+              polyline: encodePolyline([
+                [43.7, -79.4],
+                [43.71, -79.4],
+              ]),
+            },
+          },
+        ],
+      ]),
+    );
+    expect(result[0]).toMatchObject({ label, destination: "" });
   });
 });
 

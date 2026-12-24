@@ -9,6 +9,7 @@ import {
 } from "./compass";
 import { decodePolyline } from "~/domain/map/MapGeometry";
 import {
+  bareDirection,
   destinationName,
   isNumberedPlace,
   parseHeadsign,
@@ -318,9 +319,9 @@ export function buildDirectionLabels(
     // through the same path.
     const headsign = detailsByDir.get(dirId)?.shape.headsign ?? "";
     const parsed = parseHeadsign(headsign);
-    const destination = destinationName(
-      parsed.destination || inferDestination(headsign, routeShortName),
-    );
+    const named = destinationName(parsed.destination || inferDestination(headsign, routeShortName));
+    const direction = bareDirection(named);
+    const destination = direction ? "" : named;
     // Three sources for the direction, in order of how directly the operator
     // stated it. A bearing in the headsign is their own words. Failing that the
     // shape's own geometry is: a shape runs first point to last point in the
@@ -329,11 +330,20 @@ export function buildDirectionLabels(
     // direction left out, because the canonical literal would be our invention
     // and "Outbound"/"Inbound" is terminal vocabulary that is wrong elsewhere.
     // An unsigned loop has no net direction, so its shape's bearing is only noise.
+    // A bare "Est" outranks the shape's bearing; "Inbound" does not, since it gives none.
+    const signedLabel = /^(?:in|out)bound$/i.test(direction)
+      ? undefined
+      : directionSemanticForCanonicalLabel(direction);
     const generatedLabel =
       !headsign.trim() && isLoopPattern(detailsByDir.get(dirId)?.stops ?? [])
         ? "loop"
-        : directionSemanticForPath(decodePolyline(detailsByDir.get(dirId)?.shape.polyline ?? ""));
-    const statedLabel = parsed.label || statedCompassLabel(headsign);
+        : (signedLabel ??
+          directionSemanticForPath(decodePolyline(detailsByDir.get(dirId)?.shape.polyline ?? "")) ??
+          directionSemanticForCanonicalLabel(direction));
+    const statedLabel =
+      parsed.label ||
+      statedCompassLabel(headsign) ||
+      (/clockwise$/i.test(direction) ? direction : "");
     result[dirId] = {
       label: statedLabel || (generatedLabel ? generatedDirectionLabelText(generatedLabel) : ""),
       ...(statedLabel || !generatedLabel ? {} : { generatedLabel }),

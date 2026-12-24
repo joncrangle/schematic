@@ -35,6 +35,7 @@ import * as Effect from "effect/Effect";
 
 import { calculateHaversineMeters } from "~/domain/map/MapGeometry";
 import {
+  bareDirection,
   destinationName,
   directionIdForLabel,
   directionLabelFor,
@@ -1493,7 +1494,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     routeId,
     opts.lineMetadata?.find(({ id }) => id === routeId)?.name,
   ];
-  /** Whether a trip's static sign gives no destination: it is blank or a trip label, or ends in one. */
+  /** Whether a static sign gives no destination or bearing: it is blank, "Inbound" or a trip label. */
   const isPlaceless = (
     { headsign: sign, routeShortName }: TripTerminal,
     routeId: string | undefined,
@@ -1502,6 +1503,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
     // "Fictional Exchange to Route 81" reads as bound for "Route 81".
     return (
       !sign?.trim() ||
+      /^(?:in|out)bound$/i.test(scheduledHeadsignDirection(sign, routeId, routeShortName)) ||
       isTripLabel(sign, names) ||
       isTripLabel(parseHeadsign(sign).destination, names)
     );
@@ -1839,7 +1841,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       headsignPreferred: boolean;
       /** Where the trips go by the static schedule, for rows the feed leaves unnamed. */
       scheduledDestination?: string;
-      /** The bare compass word the trips' own static signs state, when they name no place. */
+      /** The bare direction the trips' own signs state, when they name no place. */
       signedDirection?: string;
       /** Every trip in this bucket is an unsigned loop. */
       loops?: boolean;
@@ -2020,18 +2022,22 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
       const isSignedByRoute =
         prediction.headsign !== undefined &&
         isTripLabel(prediction.headsign, routeNamesFor(targetRouteId));
+      const liveDirection = bareDirection(prediction.headsign ?? "");
       const headsign =
-        prediction.headsign && !isSignedByRoute ? destinationName(prediction.headsign) : undefined;
+        prediction.headsign && !isSignedByRoute && !liveDirection
+          ? destinationName(prediction.headsign)
+          : undefined;
       // A rail trip can end beyond the simplified drawing or turn short.
       const scheduledDestination =
         headsign || (label && opts.routeType !== "rail")
           ? undefined
           : (scheduledDestinationFor(terminal, station, targetRouteId, !label, stopNames) ??
-            (terminal ? undefined : addedDestinationFor(prediction, station, stopNames)));
-      const signedDirection =
-        headsign || label || scheduledDestination
-          ? ""
-          : scheduledHeadsignDirection(terminal?.headsign, targetRouteId, terminal?.routeShortName);
+            // Naming this station says the trip ends here, which is all that is known of the bus.
+            (prediction.isOnwardTripUnknown
+              ? station.name
+              : terminal
+                ? undefined
+                : addedDestinationFor(prediction, station, stopNames)));
       const loops =
         isUnsignedLoop(terminal, targetRouteId) ||
         rawDirection === "loop" ||
@@ -2040,6 +2046,11 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
             ((prediction.runsWholeLine === true || isSignedByRoute) &&
               predLineId !== undefined &&
               opts.ringLineIds?.has(predLineId) === true)));
+      const signedDirection =
+        headsign || label || scheduledDestination || loops
+          ? ""
+          : liveDirection ||
+            scheduledHeadsignDirection(terminal?.headsign, targetRouteId, terminal?.routeShortName);
       const number = routeNumber(prediction.routeId);
       const key = JSON.stringify([
         predLineId,
@@ -2194,7 +2205,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
             ? `→ ${destination}`
             : isLoop
               ? generatedDirectionLabelText("loop")
-              : (signed?.label ?? group.label),
+              : signed?.label || group.signedDirection || group.label,
           ...(!destination && generatedLabel ? { generatedLabel } : {}),
           ...(isLoop ? { isLoop } : {}),
           times: deduped.slice(0, 3),
