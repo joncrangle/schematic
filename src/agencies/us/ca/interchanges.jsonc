@@ -3545,6 +3545,23 @@
     ]
   },
   {
+    "id": "imperial-valley-transit-ycat-elcentroregionalmedicalcenter",
+    "endpoints": [
+      {
+        "agencyId": "imperial-valley-transit",
+        "stationName": "El Centro Regional Medical Center",
+        "stationId": "medical-center"
+      },
+      {
+        "agencyId": "ycat",
+        "stationName": "Imperial Avenue @ Pepper Drive",
+        "feedStopIds": [
+          "498"
+        ]
+      }
+    ]
+  },
+  {
     "id": "kanan-shuttle-ladot-canwoodst-a0855851dc8e",
     "endpoints": [
       {

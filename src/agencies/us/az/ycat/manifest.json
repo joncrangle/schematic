@@ -1,0 +1,225 @@
+{
+  "id": "ycat",
+  "name": "Yuma County Area Transit",
+  "shortName": "YCAT",
+  "serviceArea": "Yuma County, Arizona and El Centro, California",
+  "locale": "en-US",
+  "timezone": "America/Phoenix",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "az"
+  },
+  "bounds": [
+    {
+      "minLat": 32.475,
+      "maxLat": 32.55,
+      "minLon": -114.825,
+      "maxLon": -114.75
+    },
+    {
+      "minLat": 32.475,
+      "maxLat": 32.55,
+      "minLon": -114.75,
+      "maxLon": -114.675
+    },
+    {
+      "minLat": 32.55,
+      "maxLat": 32.625,
+      "minLon": -114.825,
+      "maxLon": -114.75
+    },
+    {
+      "minLat": 32.55,
+      "maxLat": 32.625,
+      "minLon": -114.75,
+      "maxLon": -114.675
+    },
+    {
+      "minLat": 32.55,
+      "maxLat": 32.625,
+      "minLon": -114.675,
+      "maxLon": -114.6
+    },
+    {
+      "minLat": 32.625,
+      "maxLat": 32.7,
+      "minLon": -114.675,
+      "maxLon": -114.6
+    },
+    {
+      "minLat": 32.625,
+      "maxLat": 32.7,
+      "minLon": -114.6,
+      "maxLon": -114.525
+    },
+    {
+      "minLat": 32.625,
+      "maxLat": 32.7,
+      "minLon": -114.525,
+      "maxLon": -114.45
+    },
+    {
+      "minLat": 32.625,
+      "maxLat": 32.7,
+      "minLon": -114.45,
+      "maxLon": -114.375
+    },
+    {
+      "minLat": 32.625,
+      "maxLat": 32.7,
+      "minLon": -114.3,
+      "maxLon": -114.225
+    },
+    {
+      "minLat": 32.625,
+      "maxLat": 32.7,
+      "minLon": -114.225,
+      "maxLon": -114.15
+    },
+    {
+      "minLat": 32.625,
+      "maxLat": 32.7,
+      "minLon": -114.15,
+      "maxLon": -114.075
+    },
+    {
+      "minLat": 32.7,
+      "maxLat": 32.775,
+      "minLon": -115.575,
+      "maxLon": -115.5
+    },
+    {
+      "minLat": 32.7,
+      "maxLat": 32.775,
+      "minLon": -114.75,
+      "maxLon": -114.675
+    },
+    {
+      "minLat": 32.7,
+      "maxLat": 32.775,
+      "minLon": -114.675,
+      "maxLon": -114.6
+    },
+    {
+      "minLat": 32.7,
+      "maxLat": 32.775,
+      "minLon": -114.6,
+      "maxLon": -114.525
+    },
+    {
+      "minLat": 32.775,
+      "maxLat": 32.85,
+      "minLon": -115.575,
+      "maxLon": -115.5
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Downtown Transit Center",
+      "lat": 32.7241,
+      "lon": -114.6166
+    },
+    {
+      "name": "AWC, NAU & UA",
+      "lat": 32.6873,
+      "lon": -114.496
+    },
+    {
+      "name": "Somerton",
+      "lat": 32.5965,
+      "lon": -114.7095
+    },
+    {
+      "name": "San Luis",
+      "lat": 32.4948,
+      "lon": -114.7838
+    }
+  ],
+  "popularSurfaceRoutes": ["11", "10", "12", "29"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Yuma County Intergovernmental Public Transportation Authority (YCAT); live data via Swiftly",
+    "url": "https://www.yumaycat.gov/gtfs",
+    "license": "YCIPTA grants limited, revocable rights to use, reproduce and redistribute its transit data under the terms on its GTFS page; YCAT and YCIPTA logos may not be used without permission. Live estimates are provided by Swiftly.",
+    "licenseIsStatement": true
+  },
+  "routeShortNames": {
+    "10": "2",
+    "12": "4",
+    "29": "4B",
+    "21": "5",
+    "14": "6A",
+    "16": "8",
+    "23": "10",
+    "11": "95",
+    "17": "9"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "YCAT GTFS",
+        "url": "https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/11462/ycatfeed1.zip",
+        "cacheFileName": "ycat-gtfs.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/yuma-county",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://api.goswift.ly/real-time/yuma-county/gtfs-rt-alerts",
+      "coverage": "partial",
+      "language": "en",
+      "auth": {
+        "type": "header",
+        "headerName": "Authorization",
+        "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+      }
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["10", "12", "29", "21", "14", "16", "23", "11"],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Friday, December 25 / Christmas Day / No Service",
+        "url": "https://www.yumaycat.gov/holiday-schedule"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Friday, January 1, 2027 / New Year's Day / No Service",
+        "url": "https://www.yumaycat.gov/holiday-schedule"
+      },
+      {
+        "date": "2027-01-18",
+        "text": "Monday, January 18, 2027 / Martin Luther King Day / No Service",
+        "url": "https://www.yumaycat.gov/holiday-schedule"
+      },
+      {
+        "date": "2027-02-15",
+        "text": "Monday, February 15, 2027 / Presidents' Day / No Service",
+        "url": "https://www.yumaycat.gov/holiday-schedule"
+      }
+    ]
+  }
+}
