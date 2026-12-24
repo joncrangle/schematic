@@ -94,6 +94,7 @@ function compile() {
     dayThenPlace:
       /\b(?:today|tonight),? (?:on|at|along|near) (?!(?:all|any|every|most|many)\b)(?:[a-z\d'&-]+ ){1,4}(?:street|avenue|road|boulevard|drive|bridge|st|ave|rd|blvd|stop)\b/u,
     anyDate: new RegExp(String.raw`\b${DATE}`, "gu"),
+    dateAlone: new RegExp(String.raw`^(?:on )?${DATE}(?:,? \d{4})?:?$`, "u"),
     /** A label or remark of these words alone names nothing the agency runs. */
     general: new Set(
       `a alert alerts all advisory and announcement are attention blizzard bus buses canceled cancellation cancellations cancelled closed closure closures cold conditions day dangerous disruption due emergency extreme flood flooding for hazardous heavy high hurricane ice icy important in inclement information interruption is no notice of operations our public rain remainder rest rider riders roads safety service services severe smoke snow status storm suspended suspension system the to today transit tropical unsafe update urgent very water weather wind winter`.split(
@@ -198,32 +199,46 @@ function confusingNames(own: readonly string[], closures: readonly string[]): Re
 }
 const confusing = new Map<string, RegExp | undefined>();
 
+interface AgencyNames {
+  readonly own: readonly string[];
+  readonly closures: readonly string[];
+  /** Marks the agency's own names that would otherwise read as something smaller. */
+  readonly unconfused: (text: string) => string;
+}
+const agencyNames = new WeakMap<Agency, AgencyNames>();
+function namesOf(agency: Agency): AgencyNames {
+  let found = agencyNames.get(agency);
+  if (!found) {
+    compiled ??= compile();
+    const own = [agency.name, agency.shortName].flatMap(spellings);
+    const closures = (agency.alertInterpretation?.closureNames ?? []).flatMap(spellings);
+    const id = [...own, "", ...closures].join("|");
+    if (!confusing.has(id)) confusing.set(id, confusingNames(own, closures));
+    const mask = confusing.get(id);
+    found = {
+      own: [...own, OWN],
+      closures: [...closures, CLOSURE],
+      unconfused: (text) =>
+        mask
+          ? text.replace(mask, (name) =>
+              own.some((entry) => words(entry).replace(/^the /u, "") === words(name))
+                ? OWN
+                : CLOSURE,
+            )
+          : text,
+    };
+    agencyNames.set(agency, found);
+  }
+  return found;
+}
+
 /** Patterns for the agency's own names and, more strictly placed, for its `closureNames`. */
-function patternsOf({ name, shortName, alertInterpretation }: Agency) {
-  compiled ??= compile();
-  const own = [name, shortName].flatMap(spellings);
-  const closures = (alertInterpretation?.closureNames ?? []).flatMap(spellings);
+function patternsOf(own: readonly string[], closures: readonly string[]) {
   const joined = (names: readonly string[]) => [...new Set(names)].map(escaped).join("|");
-  const id = [...own, "", ...closures].join("|");
-  if (!confusing.has(id)) confusing.set(id, confusingNames(own, closures));
-  const mask = confusing.get(id);
   return {
-    stated: () => patternsFor(own.length ? `${joined(own)}|${OWN}` : OWN),
+    stated: () => patternsFor(joined(own)),
     closure: () =>
-      closures.length
-        ? patternsFor(compiled!.closureName(`${joined(closures)}|${CLOSURE}`))
-        : undefined,
-    own: [...own, OWN],
-    closures: [...closures, CLOSURE],
-    /** Marks the agency's own names that would otherwise read as something smaller. */
-    unconfused: (text: string) =>
-      mask
-        ? text.replace(mask, (found) =>
-            own.some((entry) => words(entry).replace(/^the /u, "") === words(found))
-              ? OWN
-              : CLOSURE,
-          )
-        : text,
+      closures.length > 1 ? patternsFor(compiled!.closureName(joined(closures))) : undefined,
   };
 }
 
@@ -358,6 +373,19 @@ const WITHIN: Record<StatedWithin, RegExp> = {
     "gu",
   ),
 };
+/** The words every statement of a stop has one of, in raw or plain text. */
+const MAY_STOP =
+  /\b(?:no\b|suspen|cancel|halt|paus|ceas|stopped|shut|clos(?:ed|ure)|out of service)|(?:\bnot|n['’]t)\b[^.]{0,40}\b(?:operat|run|provid|in service|in operation)/iu;
+/** What a statement says has stopped, in any mode's words, unless it is the agency by name. */
+const SERVED = new RegExp(
+  String.raw`\b(?:services?|routes|transit|operations|transportation|trips?|system|network|we|${ANY_MODE})\b`,
+  "u",
+);
+/** The words of `part` that no mode's reading changes, which bound a line to less in all of them. */
+const SMALLER_PART =
+  /\b(?:(?<!\bfixed[- ])route(?! (?:service|system|network|bus(?:es)?)\b)|line|trip|detour\w*|station|terminal|via)\b/u;
+const withoutDenials = (line: string) =>
+  RAISE_EXEMPT_CLAUSES.reduce((rest, clause) => rest.replace(clause, " . "), line);
 /** A title that only names the route a notice selects. */
 const ROUTE_TITLE =
   /^(?:(?:bus|train|rail|ferry|streetcar) )?(?:routes?|lines?) (?!.*\b(?:detour\w*|re-?rout\w*|stops?)\b)[^.:]{1,40}$/u;
@@ -373,13 +401,50 @@ export function stoppedModes(
   now?: number,
   within?: StatedWithin,
 ): readonly RunMode[] {
+  const notice = readNotice(alert, agency, within);
+  if (!notice) return [];
   const ran = runModes(agency.modes);
   // Buses are what the patterns read as written.
   if (ran.length === 1 && ran[0] === "bus")
-    return statesStop(alert, timeZone, agency, now, BUS_ONLY, within) ? ran : [];
-  return ran.filter((mode) =>
-    statesStop(alert, timeZone, agency, now, modeReading(mode, ran), within),
-  );
+    return statesStop(alert, notice, timeZone, now, BUS_ONLY) ? ran : [];
+  return ran.filter((mode) => statesStop(alert, notice, timeZone, now, modeReading(mode, ran)));
+}
+
+/** A notice's words before any one mode is read from them, the title first. */
+interface NoticeText extends AgencyNames {
+  /** Each line in full, which tells the modes it names. */
+  readonly full: readonly string[];
+  /** Each line without the selection that bounds the notice. */
+  readonly lines: readonly string[];
+}
+
+/** Undefined where no line could state a stop, which spares most notices every costlier pattern. */
+function readNotice(
+  alert: GenericAlert,
+  agency: Agency,
+  within: StatedWithin | undefined,
+): NoticeText | undefined {
+  // Its closed days are already added beside it.
+  if (alert.sourceFields?.closedDaysRead) return undefined;
+  if (!MAY_STOP.test(alert.title ?? "") && !MAY_STOP.test(alert.description ?? ""))
+    return undefined;
+  const names = namesOf(agency);
+  const plainly = (text: string) =>
+    key(text.replace(/\[([^\]]*)\]\([^)]*\)/gu, "")).replace(DASHES, "-");
+  const full = [
+    plainly(names.unconfused(alert.title ?? "")),
+    ...sentencesOf(
+      names.unconfused(alert.description ?? "").replace(/^\[[^\]]*\]\([^)]*\)$/gmu, ""),
+    ).map(plainly),
+  ];
+  const lines = within ? full.map((line) => line.replace(WITHIN[within], "")) : full;
+  if (within === "route" && ROUTE_TITLE.test(full[0]!)) lines[0] = "";
+  const allNames = [...names.own, ...names.closures];
+  const mayState = (line: string) =>
+    MAY_STOP.test(line) &&
+    !SMALLER_PART.test(withoutDenials(line)) &&
+    (SERVED.test(line) || allNames.some((name) => line.includes(name)));
+  return lines.some(mayState) ? { ...names, full, lines } : undefined;
 }
 
 /**
@@ -403,27 +468,28 @@ export function statesWholeServiceStop(
 
 function statesStop(
   alert: GenericAlert,
+  notice: NoticeText,
   timeZone: string,
-  agency: Agency,
   now: number | undefined,
   { say, isNamed, isOther }: ModeReading,
-  within?: StatedWithin,
 ): boolean {
-  // Its closed days are already added beside it.
-  if (alert.sourceFields?.closedDaysRead) return false;
-  const { stated: agencyPatterns, closure, own, closures, unconfused } = patternsOf(agency);
+  // The names are read as the text is, so one that holds a mode's word still matches.
+  const own = notice.own.map(say);
+  const closures = notice.closures.map(say);
+  const names = [...own, ...closures].sort((a, b) => b.length - a.length);
+  const { stated: agencyPatterns, closure } = patternsOf(own, closures);
   const { part, centerShut, kind, qualified, paratransitOnly, partDay, running } = compiled!;
   const {
     denied,
     office,
     placed,
-    DATE,
     noBuses,
     serviceStops,
     service,
     place,
     dayThenPlace,
     anyDate,
+    dateAlone,
     general,
     smaller,
     noMore,
@@ -437,36 +503,32 @@ function statesStop(
     return found && !placed.test(text.slice(found.index)) ? found[0] : undefined;
   };
   const wholeStatement = (text: string) =>
-    stopWord.test(text) &&
-    (servedWord.test(text) || [...own, ...closures].some((name) => text.includes(name)))
+    stopWord.test(text) && (servedWord.test(text) || names.some((name) => text.includes(name)))
       ? (agencyPatterns().whole.exec(text)?.[0] ?? closureStatement(text, closure()?.whole))
       : undefined;
   const today = localDate(now ?? alert.updatedAt, timeZone);
   const posted = now === undefined ? today : localDate(alert.startsAt || alert.updatedAt, timeZone);
-  const plainly = (text: string | undefined) =>
-    key(unconfused(text ?? "").replace(/\[([^\]]*)\]\([^)]*\)/gu, "")).replace(DASHES, "-");
-  const read = (text: string | undefined) =>
-    say(within ? plainly(text).replace(WITHIN[within], "") : plainly(text));
-  const sentences = sentencesOf(
-    unconfused(alert.description ?? "").replace(/^\[[^\]]*\]\([^)]*\)$/gmu, ""),
-  );
-  const title =
-    within === "route" && ROUTE_TITLE.test(plainly(alert.title)) ? "" : read(alert.title);
-  const lines = sentences.map(read);
+  const [title = "", ...lines] = notice.lines.map(say);
   const isBounded = [title, ...lines].some((line) => part.test(line) && !centerShut.test(line));
+  /** A line about other modes, whatever the agency's own name holds. */
+  const isAboutOther = (index: number) =>
+    isOther(
+      [...notice.own, ...notice.closures].reduce(
+        (rest, name) => rest.replaceAll(name, " "),
+        notice.full[index]!,
+      ),
+    );
   // Service that runs today contradicts a stop of everything.
-  if (
+  const isContradicted = () =>
     now !== undefined &&
     [title, ...lines].some(
       (line, index) =>
         running.test(line) &&
-        !isOther(plainly(index ? sentences[index - 1]! : alert.title)) &&
+        !isAboutOther(index) &&
         !denied.test(line) &&
         !/\bparatransit\b/u.test(line) &&
         coversToday(line, today, posted) !== false,
-    )
-  )
-    return false;
+    );
   const statesNoBuses = (text: string) => {
     const found = text.includes("buses will") ? noBuses.exec(text) : undefined;
     if (!found || place.test(text.slice(0, found.index))) return false;
@@ -477,15 +539,13 @@ function statesStop(
   };
   const isGeneral = (text: string) =>
     (
-      [...own, ...closures]
+      names
         // A longer name goes before one it holds.
-        .sort((a, b) => b.length - a.length)
         .reduce((rest, name) => rest.replaceAll(name, " "), text)
         .replace(anyDate, " ")
         .match(/[\p{L}\d']+/gu) ?? []
     ).every((word) => general.has(word) || /^\d+(?:st|nd|rd|th)?$/u.test(word));
-  const isTitleOther = isOther(plainly(alert.title));
-  const isTitleBounded =
+  const isTitleBounded = () =>
     part.test(title) || (kind.test(title) && !isGeneral(title) && !wholeStatement(title));
   /** "Service" is everything only where neither what leads to it nor what follows names less. */
   const statesService = (text: string, index: number, all: readonly string[]) => {
@@ -503,9 +563,8 @@ function statesStop(
     noMore.test(text) &&
     !all.some((line) => runs.test(line.replace(noMore, ""))) &&
     !statesAddedService([alert.title, alert.description]);
-  const isDateAlone = new RegExp(String.raw`^(?:on )?${DATE}(?:,? \d{4})?:?$`, "u");
-  return [title, ...lines].some((line, index, all) => {
-    const text = RAISE_EXEMPT_CLAUSES.reduce((rest, clause) => rest.replace(clause, " . "), line);
+  const isStated = [title, ...lines].some((line, index, all) => {
+    const text = withoutDenials(line);
     if (part.test(text)) return false;
     const stated = wholeStatement(text);
     const isBare = () =>
@@ -524,16 +583,17 @@ function statesStop(
       if (mayMeanOffice && stated && /\bclosed\b/u.test(stated)) return false;
     }
     // A title about another mode bounds no line that names this one.
-    if (index > 0 && isTitleBounded && !(isTitleOther && isNamed(plainly(sentences[index - 1]!))))
+    if (index > 0 && isTitleBounded() && !(isAboutOther(0) && isNamed(notice.full[index]!)))
       return false;
     const above = all[index - 1];
     // A day named apart from the statement starts it, and the statement may give the end.
     const days =
       coversToday(text, today, posted) ??
-      (index > 1 && above && isDateAlone.test(above)
+      (index > 1 && above && dateAlone.test(above)
         ? coversToday(`${above}. ${text}`, today, posted)
         : undefined) ??
       coversToday(`${title}. ${text}`, today, posted);
     return days ?? coversToday(text, today, posted, posted) === true;
   });
+  return isStated && !isContradicted();
 }

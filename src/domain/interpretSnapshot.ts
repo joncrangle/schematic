@@ -1437,12 +1437,14 @@ function toAgencyAlert(
   const isRaised = raisedRating?.interpretation.severity === "severe" && scope !== "trip";
   // A plain statement that everything, or a whole mode, has stopped today is severe in any
   // agency's words, on whatever the notice selects.
-  const stopped = statedStop(normalizedAlert, scope, options, now, allRules);
+  const isSevere = isRaised || stated.interpretation.severity === "severe";
+  // One already severe is read only where the stop of some modes could narrow it.
+  const stopped =
+    !isSevere || (scope === "network" && runModes(options.manifest?.modes).length > 1)
+      ? statedStop(normalizedAlert, scope, options, now, allRules)
+      : [];
   const stopsEverything =
-    !isRaised &&
-    stopped.length > 0 &&
-    stated.interpretation.severity !== "severe" &&
-    !isLaterLoss(normalizedAlert, allRules);
+    !isSevere && stopped.length > 0 && !isLaterLoss(normalizedAlert, allRules);
   // One it would raise only for a later day still reads worse than normal service.
   const isRaisedLater =
     !stopsEverything &&
@@ -1739,12 +1741,16 @@ function statedStop(
   rules: readonly AlertInterpretationRule[],
 ): readonly RunMode[] {
   const { manifest } = options;
-  if (scope === "trip" || !manifest?.timezone || ratesClosedDays(alert, options, rules)) return [];
+  if (scope === "trip" || !manifest?.timezone) return [];
   const isStation = scope === "station" || scope === "segment";
-  // Some platforms of a station are less than the service there.
-  if (isStation && partiallyClosedStations(alert.affectedStations, options.stationIndex)) return [];
   const within = scope === "network" ? undefined : isStation ? "station" : "route";
-  return stoppedModes(alert, manifest.timezone, manifest, now, within);
+  const stopped = stoppedModes(alert, manifest.timezone, manifest, now, within);
+  // Some platforms of a station are less than the service there.
+  const isLess =
+    stopped.length > 0 &&
+    (ratesClosedDays(alert, options, rules) ||
+      (isStation && partiallyClosedStations(alert.affectedStations, options.stationIndex)));
+  return isLess ? [] : stopped;
 }
 
 /** Whether a notice states any loss beside the modes it stops, which narrowing to them would hide. */

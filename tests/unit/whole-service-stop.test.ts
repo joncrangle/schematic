@@ -1,5 +1,6 @@
 import { Effect } from "effect";
 import { describe, expect, it } from "vitest";
+import { allProviders } from "~/agencies/registry";
 import type { TransitMode } from "~/agencies/types";
 import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
 import { interpretSnapshot } from "~/domain/interpretSnapshot";
@@ -265,4 +266,28 @@ describe("a stop of one mode", () => {
   ])("leaves %j %j unrated", (modes, text, selected) => {
     expect(read(modes, text, selected)[0]).toBe("normal");
   });
+});
+
+it("reads a stop of the whole agency under each name of every agency that runs more than buses", () => {
+  const now = Date.parse("2027-02-10T17:00:00Z");
+  const unread = allProviders().flatMap(({ manifest }) => {
+    if ((manifest.modes ?? ["bus"]).every((mode) => mode === "bus")) return [];
+    const closureNames = manifest.alertInterpretation?.closureNames ?? [];
+    return [manifest.name, manifest.shortName, ...closureNames].flatMap((name) => {
+      if (!name) return [];
+      const title = `${name} is not operating today.`;
+      const [alert] = interpretSnapshot(
+        {
+          header: { version: "test", timestamp: now },
+          tripUpdates: [],
+          vehiclePositions: [],
+          alerts: [{ id: "a", title, description: title, startsAt: now - 1_000, updatedAt: now }],
+        },
+        { agencyId: manifest.id, manifest, now },
+      ).alerts;
+      return alert?.severity === "severe" && alert.scope === "network" ? [] : [title];
+    });
+  });
+
+  expect(unread).toEqual([]);
 });
