@@ -20,6 +20,11 @@ export type TripTerminalLookup = (
   tripIds: readonly string[],
 ) => Effect.Effect<ReadonlyMap<string, TripTerminal>, unknown>;
 
+/** Reads many routes' trips together, so the per-route lookups that follow answer from memory. */
+export type TripFactsWarmer = (
+  tripIdsByRoute: ReadonlyMap<string, readonly string[]>,
+) => Effect.Effect<void, unknown>;
+
 /** The one end every published trip of a route shares. */
 export interface RouteTerminal extends TripTerminal {
   /** How often the route calls at its last stop, so a call there may not be the last. */

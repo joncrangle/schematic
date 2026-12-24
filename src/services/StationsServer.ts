@@ -1,13 +1,8 @@
 import "server-only";
 import { upstreamFetch } from "~/infrastructure/http/upstreamFetch";
-import {
-  resolveRuntimeBinding,
-  TRANSIT_BINDING_NAME,
-} from "~/infrastructure/storage/RuntimeBindings";
 import { createSharedStationReads } from "~/services/sharedStationReads";
 import { lazyAgencySurfaceStore } from "~/services/surface/agencyStore";
 import { expectsSeededTopology, guardUnseededStations } from "~/services/surface/unseededTopology";
-import { makeD1SurfaceDataStoreService } from "~/infrastructure/storage/d1SurfaceDataStore";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -224,6 +219,17 @@ export async function handleFetchStationDepartures(
   );
 }
 
+/** One store per agency, so repeat hub reads answer stops and routes from memory. */
+const hubStores = new Map<string, ReturnType<typeof lazyAgencySurfaceStore>>();
+function hubStore(agencyId: string): ReturnType<typeof lazyAgencySurfaceStore> {
+  let store = hubStores.get(agencyId);
+  if (!store) {
+    store = lazyAgencySurfaceStore(agencyId);
+    hubStores.set(agencyId, store);
+  }
+  return store;
+}
+
 /** Departure-only interchange stops use the agency-scoped seeded topology. */
 export async function handleFetchFeedStationDepartures(
   input: FeedStationDeparturesInput,
@@ -231,14 +237,11 @@ export async function handleFetchFeedStationDepartures(
   try {
     const provider = getAgencyById(input.agencyId);
     if (!provider) throw new Error(`Unknown agency "${input.agencyId}"`);
-    const db = await resolveRuntimeBinding(TRANSIT_BINDING_NAME);
+    const store = await Effect.runPromise(hubStore(provider.manifest.id));
     return await Effect.runPromise(
       fetchFeedStationDepartures(input, {
         provider,
-        store: makeD1SurfaceDataStoreService(db, {
-          agencyId: input.agencyId,
-          routeInterpretation: provider.manifest.routeInterpretation,
-        }),
+        store,
         identities: getAlertIdentityLookups(input.agencyId),
         fetch: upstreamFetch,
         now: () => Date.now(),

@@ -3313,6 +3313,7 @@ export interface StationsSourceContext {
   readonly getTripTerminals?: TripTerminalLookup;
   readonly getRouteTerminals?: import("~/domain/surface/boarding").RouteTerminalLookup;
   readonly getDirectionsForTrips?: TripDirectionLookup;
+  readonly warmTripFacts?: import("~/domain/surface/boarding").TripFactsWarmer;
   readonly locale?: UiLocale;
   readonly now?: () => number;
   readonly fetch?: typeof fetch;

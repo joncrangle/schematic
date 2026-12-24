@@ -323,6 +323,7 @@ export function createAgencyProvider(config: CreateAgencyProviderConfig): Agency
                       getRouteNames: ctx.getRouteNames,
                       routeShortNames: manifest.routeShortNames,
                       getDirectionsForTrips: ctx.getDirectionsForTrips,
+                      warmTripFacts: ctx.warmTripFacts,
                       staticRouteIdField: staticTopology.routeIdField,
                       stations: schematic?.stationIndex ?? [],
                       feeds: realtimeFeeds,

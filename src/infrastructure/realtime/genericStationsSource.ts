@@ -101,6 +101,7 @@ export interface GenericStationsSourceOptions extends RouteNameSource {
   readonly getTripsByBlockStart?: import("~/domain/surface/boarding").BlockTripLookup;
   readonly getTripTerminals?: TripTerminalLookup;
   readonly getDirectionsForTrips?: TripDirectionLookup;
+  readonly warmTripFacts?: import("~/domain/surface/boarding").TripFactsWarmer;
   /** Every seeded stop, so a board read can see the neighbours of a card's stops. */
   readonly getNetworkStopIds?: import("~/domain/surface/boarding").NetworkStopLookup;
   /** Names the end of an added trip when no station covers that stop. */
@@ -1782,6 +1783,17 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
             if (ids.size > 0) tripsByRoute.set(routeId, ids);
           }
         }
+        const factsUnavailable = (cause: unknown) =>
+          new StationsError({
+            agencyId: opts.agencyId,
+            message: "Static trip boarding facts unavailable",
+            cause,
+          });
+        // A hub's routes read one by one can spend the whole request's query budget.
+        if (opts.warmTripFacts)
+          yield* opts
+            .warmTripFacts(new Map([...tripsByRoute].map(([routeId, ids]) => [routeId, [...ids]])))
+            .pipe(Effect.mapError(factsUnavailable));
         yield* Effect.forEach(
           [...tripsByRoute],
           ([routeId, ids]) =>
@@ -1794,14 +1806,7 @@ export function createGenericStationsSource(opts: GenericStationsSourceOptions):
                 opts.getDirectionsForTrips?.(routeId, [...ids]) ??
                 Effect.succeed(new Map<string, number>()),
             }).pipe(
-              Effect.mapError(
-                (cause) =>
-                  new StationsError({
-                    agencyId: opts.agencyId,
-                    message: "Static trip boarding facts unavailable",
-                    cause,
-                  }),
-              ),
+              Effect.mapError(factsUnavailable),
               Effect.tap(({ terminals, directions }) =>
                 Effect.sync(() => {
                   terminalsByRoute.set(routeId, terminals);
