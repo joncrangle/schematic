@@ -339,6 +339,47 @@ describe("a holiday notice posted days ahead", () => {
   });
 });
 
+it("closes each of two bracketed holidays joined by or, and no day between them", () => {
+  const service = "The Fictional Trolley fixed route in Northfield and Southfield";
+  const holidays: GenericAlert = {
+    id: "trolley",
+    title: "No Fictional Trolley Service on Christmas Day or New Year\u2019s Day",
+    description: `${service} will not operate on Friday, December 25, 2026 (Christmas Day), or Friday, January 1, 2027 (New Year s Day). Regular service resumes the day after each holiday, on Saturday, December 26, 2026, and Saturday, January 2, 2027.`,
+    effect: "UNKNOWN_EFFECT",
+    agencyWide: true,
+    startsAt: at("2026-12-22T17:00:00Z"),
+    endsAt: at("2027-01-03T17:00:00Z"),
+    updatedAt: at("2026-12-22T17:00:00Z"),
+  };
+  const severeOn = (day: string) => {
+    const now = at(`${day}T17:00:00Z`);
+    return interpretSnapshot(
+      {
+        header: { version: "2.0", timestamp: now },
+        tripUpdates: [],
+        vehiclePositions: [],
+        alerts: [holidays],
+      },
+      {
+        agencyId: "fictional",
+        now,
+        manifest: {
+          name: "Fictional Trolley",
+          timezone: "America/New_York",
+          alertInterpretation: { closureNames: [service] },
+        },
+      },
+    ).alerts.some(({ lifecycle, severity }) => lifecycle === "active" && severity === "severe");
+  };
+
+  expect(["2026-12-24", "2026-12-25", "2026-12-26", "2027-01-01"].map(severeOn)).toEqual([
+    false,
+    true,
+    false,
+    true,
+  ]);
+});
+
 describe("a full closure stated in a notice that can't be split", () => {
   const mixed =
     "Happy Holidays from Fictional Transit! We are closed only on December 25th and January 1, 2027. December 24 and 31 we run until 7pm and we will not have Nightline Bus Service. See www.example.com for holiday hours of bus service. Be safe and thank you for riding Fictional Transit!";

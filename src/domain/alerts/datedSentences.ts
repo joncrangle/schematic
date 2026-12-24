@@ -62,7 +62,7 @@ function compile() {
   const numeric = (n: number) =>
     String.raw`(?<numericHoliday${n}>${FIXED_HOLIDAY})(?:,? (?<numericWeekday${n}>${WEEKDAY}))?(?:,? | ?\( ?)(?<numericMonth${n}>\d{1,2})/(?<numericDay${n}>\d{1,2})/(?<numericYear${n}>\d{4}|\d{2})(?: ?\))?`;
   const day = (n: number) =>
-    String.raw`(?:(?:(?<holiday${n}>${HOLIDAY})(?:,? | ?\( ?))?${date(n)}(?: ?\))?|${numeric(n)}|(?<named${n}>${FIXED_HOLIDAY}))`;
+    String.raw`(?:(?:(?<holiday${n}>${HOLIDAY})(?:,? | ?\( ?))?${date(n)}(?: ?\))?(?: \((?<after${n}>${FIXED_HOLIDAY})\))?|${numeric(n)}|(?<named${n}>${FIXED_HOLIDAY}))`;
   const when = String.raw`(?:on )?${day(1)}(?:,? (?:and|&) (?:on )?${day(2)})?`;
   const why = String.raw`(?:,? (?:for|in observance of|in recognition of|in honou?r of) (?:the )?${HOLIDAY}(?: holiday)?)?`;
   // A word that bounds or widens a date in the subject leaves the sentence unread.
@@ -88,7 +88,7 @@ function compile() {
     new GatedPattern([needs, statesDay], `^(?<core>${core}),? ${eitherDay(joins)}${reason}$`, "iu"),
   ];
   // Long enough for an agency named together with another.
-  const named = subject.replace("]+ )", "]+,? )").replace("{1,6}", "{1,8}");
+  const named = subject.replace("]+ )", "]+,? )").replace("{1,6}", "{1,9}");
   const lostService = String.raw`(?:(?:there (?:will be|is|are) )?no (?:[\p{L}&'-]+,? ){0,6}services?(?: (?:at all|in operation|will (?:operate|run)))?|${named}will not (?:(?:be )?(?:operate|run|operating|running)|(?:operate|provide) (?:(?:bus|transit|public) )?service))`;
   const closedAgency = String.raw`(?:we(?: are|'re| will be) (?:only )?closed(?: only)?|${named}(?:(?:will be|is|are) )?closed)`;
   const spanishDay = (n: number) =>
@@ -246,9 +246,12 @@ function readDay(groups: Groups, n: number, notice: Publication): number | undef
   if (!calendar) return undefined;
   const day = new Date(calendar.startsAt);
   if (!fitsWeekday(groups[`weekday${n}`], calendar.startsAt)) return undefined;
-  const holiday = fixedHoliday(groups[`holiday${n}`] ?? "");
-  if (holiday && (holiday[0] !== day.getUTCMonth() || holiday[1] !== day.getUTCDate()))
-    return undefined;
+  // A holiday named before or after the date has to fall on it.
+  const misnamed = [groups[`holiday${n}`], groups[`after${n}`]].some((name) => {
+    const holiday = fixedHoliday(name ?? "");
+    return holiday && (holiday[0] !== day.getUTCMonth() || holiday[1] !== day.getUTCDate());
+  });
+  if (misnamed) return undefined;
   return calendar.startsAt;
 }
 
@@ -321,6 +324,10 @@ let joinedYear: RegExp | undefined;
 /** Spells out dates that operators run together. */
 export const withPlainDates = (text: string): string =>
   text
+    // "New Year s Day", from a feed that drops the apostrophe
+    .replace(/\b(new year) s\b/giu, "$1's")
+    // "resumes the day after each holiday, on December 26", where "each" would read as every day
+    .replace(/(\bresumes?) the day after each holiday, (?=on )/giu, "$1 ")
     // "December 25,2026"
     .replace(
       (joinedYear ??= new RegExp(String.raw`\b(${MONTH}\.? \d{1,2}),(?=20\d{2}\b)`, "giu")),
