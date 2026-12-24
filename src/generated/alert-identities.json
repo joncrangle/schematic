@@ -4159,6 +4159,17 @@
       },
       "tripBuckets": 1
     },
+    "somerset-county-transportation": {
+      "sourceHash": "5712ef5645dc069c52f72764272f7e836df5dc097cd689c5d9c8f2259ec1dbf7",
+      "generation": "275beb00aa6dccd1874270dec0ceb309a2889fde6bb6c5882c0ebd11b12d78b2",
+      "trips": {
+        "0": {
+          "hash": "8221c11c5606c40588414a07fd8991c69216de61a98d851182f789f06c3e66b8",
+          "bytes": 639
+        }
+      },
+      "tripBuckets": 1
+    },
     "sonoma-county-transit": {
       "sourceHash": "f188e9bf6c011f033e44e01f3ca1227c7661ef6b866898fe54a9f7d0bbcf6e54",
       "generation": "0ea28092186137a12ffc6f2f53f143e4850cd06b62e19489e79e04b80c077318",

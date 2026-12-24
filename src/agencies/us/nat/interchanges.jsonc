@@ -5450,7 +5450,7 @@
     ]
   },
   {
-    "id": "amtrak-rutgers-nb-newbrunswickamtrak",
+    "id": "amtrak-rutgers-nb-somerset-county-new-brunswick",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -5464,6 +5464,14 @@
         "stationName": "HELIX H-1",
         "feedStopIds": [
           "48ce8d17-f612-45a7-a239-195cb23fd3c0"
+        ]
+      },
+      {
+        "agencyId": "somerset-county-transportation",
+        "stationName": "New Brunswick Train Station",
+        "stationId": "new-brunswick",
+        "feedStopIds": [
+          "177405"
         ]
       }
     ]

@@ -29,9 +29,30 @@
     "rider-transit",
     "metro-stl",
     "santa-maria-regional-transit",
-    "citrus-connection"
+    "citrus-connection",
+    "somerset-county-transportation"
   ],
   "hubs": [
+    {
+      "id": "amtrak-rutgers-nb-somerset-county-new-brunswick",
+      "endpoints": [
+        {
+          "agencyId": "amtrak",
+          "stationName": "New Brunswick Amtrak Station",
+          "feedStopIds": ["NBK"]
+        },
+        {
+          "agencyId": "rutgers-nb",
+          "stationName": "HELIX H-1",
+          "feedStopIds": ["48ce8d17-f612-45a7-a239-195cb23fd3c0"]
+        },
+        {
+          "agencyId": "somerset-county-transportation",
+          "stationId": "new-brunswick",
+          "stationName": "New Brunswick Train Station"
+        }
+      ]
+    },
     {
       "id": "flixbus-us-king-county-metro-seattle-streetcar-harborview",
       "endpoints": [
