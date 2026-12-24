@@ -1065,6 +1065,8 @@ import jtranManifestRaw from "./us/ms/jtran/manifest.json";
 import jtranSchematicRaw from "./us/ms/jtran/schematic.json";
 import southClackamasManifestRaw from "./us/or/south-clackamas/manifest.json";
 import southClackamasSchematicRaw from "./us/or/south-clackamas/schematic.json";
+import siouxCityTransitManifestRaw from "./us/ia/sioux-city-transit/manifest.json";
+import siouxCityTransitSchematicRaw from "./us/ia/sioux-city-transit/schematic.json";
 import cacheValleyTransitManifestRaw from "./us/ut/cache-valley-transit/manifest.json";
 import cacheValleyTransitSchematicRaw from "./us/ut/cache-valley-transit/schematic.json";
 import spotBusManifestRaw from "./us/id/spot-bus/manifest.json";
@@ -1666,6 +1668,7 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(jasperTransitManifestRaw, jasperTransitSchematicRaw),
   lazyDefinition(spotBusManifestRaw, spotBusSchematicRaw),
   lazyDefinition(southClackamasManifestRaw, southClackamasSchematicRaw),
+  lazyDefinition(siouxCityTransitManifestRaw, siouxCityTransitSchematicRaw),
   lazyDefinition(cacheValleyTransitManifestRaw, cacheValleyTransitSchematicRaw),
   lazyDefinition(rochesterPublicTransitManifestRaw, rochesterPublicTransitSchematicRaw),
   lazyDefinition(worcesterWrtaManifestRaw, worcesterWrtaSchematicRaw),
