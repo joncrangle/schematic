@@ -1,5 +1,6 @@
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
+import { withDuplicatedTripIds } from "./duplicatedTrips";
 
 /**
  * GTFS-RT serialized as JSON with PascalCase keys (`Header`, `Entities`, `StopTimeUpdate`).
@@ -200,12 +201,17 @@ function encodeFeed(bytes: Uint8Array): Uint8Array {
 
 /** Bytes for the protobuf decoders, whichever wire form the feed declares. */
 export function gtfsRealtimeBytes(
-  feed: { readonly jsonKeys?: "pascal-case" | undefined },
+  feed: {
+    readonly jsonKeys?: "pascal-case" | undefined;
+    readonly duplicateTripIdSuffixPattern?: string | undefined;
+  },
   bytes: Uint8Array,
 ): Effect.Effect<Uint8Array, PascalGtfsRealtimeError> {
-  if (!feed.jsonKeys) return Effect.succeed(bytes);
+  const own = (body: Uint8Array) =>
+    feed.duplicateTripIdSuffixPattern ? withDuplicatedTripIds(body) : body;
+  if (!feed.jsonKeys) return Effect.succeed(own(bytes));
   return Effect.try({
-    try: () => encodeFeed(bytes),
+    try: () => own(encodeFeed(bytes)),
     catch: (cause) =>
       new PascalGtfsRealtimeError({
         message: cause instanceof Error ? cause.message : "Invalid GTFS-RT JSON",

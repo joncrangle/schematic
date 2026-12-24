@@ -200,6 +200,25 @@ export interface FeedTripIdentities {
   readonly staticTripIds?: ReadonlyMap<string, string>;
 }
 
+/** Looks trips up under their static IDs and answers under the feed's own. */
+function lookupByStaticId(
+  lookup: TripRouteLookup,
+  staticId: (tripId: string) => string,
+): TripRouteLookup {
+  return (tripIds) =>
+    lookup([...new Set(tripIds.map(staticId))]).pipe(
+      Effect.map(
+        (routes) =>
+          new Map(
+            tripIds.flatMap((id) => {
+              const route = routes.get(staticId(id));
+              return route ? [[id, route] as const] : [];
+            }),
+          ),
+      ),
+    );
+}
+
 /** The static routes, directions and, for a feed declaring `tripJoin`, trips behind a feed's IDs. */
 export function resolveFeedTrips(
   bytes: Uint8Array,
@@ -209,6 +228,7 @@ export function resolveFeedTrips(
     readonly tripJoin?: "stops-and-time";
     readonly loneCallJoin?: { readonly timeZone: string };
     readonly stripTripIdSuffixPattern?: string;
+    readonly duplicateTripIdSuffixPattern?: string;
   },
   context: {
     readonly agencyId: string;
@@ -223,7 +243,7 @@ export function resolveFeedTrips(
     readonly stopIds?: ReadonlySet<string>;
   },
 ): Effect.Effect<FeedTripIdentities, unknown> {
-  const { stripTripIdSuffixPattern } = feed;
+  const { stripTripIdSuffixPattern, duplicateTripIdSuffixPattern } = feed;
   if (stripTripIdSuffixPattern)
     return Effect.try(() => {
       const withoutSuffix = tripIdSuffixStripper(stripTripIdSuffixPattern);
@@ -233,10 +253,15 @@ export function resolveFeedTrips(
         ),
       };
     });
-  if (!feed.tripJoin)
+  if (!feed.tripJoin) {
+    const staticId = duplicateTripIdSuffixPattern
+      ? tripIdSuffixStripper(duplicateTripIdSuffixPattern)
+      : undefined;
     return resolveTripRoutes(
       bytes,
-      context.getRoutesForTrips,
+      staticId && context.getRoutesForTrips
+        ? lookupByStaticId(context.getRoutesForTrips, staticId)
+        : context.getRoutesForTrips,
       context.restrictToSeededTrips ? "static" : feed.tripDirectionSource,
       feed.idNamespace,
       feed.routeIdSource,
@@ -263,7 +288,19 @@ export function resolveFeedTrips(
           ),
         );
       }),
+      Effect.flatMap((identities) =>
+        staticId
+          ? Effect.try(() => ({
+              ...identities,
+              staticTripIds: new Map([
+                ...feedTripIds(bytes, feed.idNamespace).map((id) => [id, staticId(id)] as const),
+                ...(identities.staticTripIds ?? []),
+              ]),
+            }))
+          : Effect.succeed(identities),
+      ),
     );
+  }
   return Effect.gen(function* () {
     const stopAliases = yield* readStopAliases({ ...feed, ...context });
     const live = yield* Effect.try(() =>

@@ -119,6 +119,14 @@ Core looks up each trip's destination without the suffix. Declare the same patte
 can't be combined with the other trip and stop joins, and the feed must state
 `route_id` and `direction_id` itself.
 
+**`duplicateTripIdSuffixPattern`** for a feed that lists an extra run under the
+scheduled trip's ID and gives the run's own ID, the same one plus a suffix such as
+`\.\d+$`, only in `trip_properties`. Without it a cancelled extra run hides the
+scheduled train, because both carry one ID. Core lists each run, and each cancellation,
+under its own ID and finds its destination without the suffix. Declare it on both the
+`trip_updates` and `vehicle_positions` feeds so predictions and vehicles still match. It
+can't be combined with `tripJoin` or `stripTripIdSuffixPattern`.
+
 **`stopJoin: "trip-sequence"`** on a `trip_updates` feed whose trip IDs and stop
 sequences are the static ones but whose stop IDs come from another export. Core
 reads each trip's published stop at the sequence the feed states. A detoured trip
