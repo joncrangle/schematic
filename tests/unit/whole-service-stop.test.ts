@@ -185,10 +185,11 @@ describe("a stop of one mode", () => {
     description: string,
     selected: Partial<GenericAlert> = {},
     seeded = true,
+    now = today,
   ) => {
     const [alert] = interpretSnapshot(
       {
-        header: { version: "test", timestamp: today },
+        header: { version: "test", timestamp: now },
         tripUpdates: [],
         vehiclePositions: [],
         alerts: [
@@ -197,14 +198,14 @@ describe("a stop of one mode", () => {
             title: "Service alert",
             description,
             startsAt: today - 1_000,
-            updatedAt: today,
+            updatedAt: now,
             ...selected,
           },
         ],
       },
       {
         agencyId: "fictional",
-        now: today,
+        now,
         manifest: {
           name: "Elm Transit",
           timezone: timeZone,
@@ -255,6 +256,45 @@ describe("a stop of one mode", () => {
 
   it("stays network-wide while the bus routes are unknown", () => {
     expect(read(["rail", "bus"], "No bus service today.", {}, false)[1]).toBe("network");
+  });
+
+  it.each<[readonly TransitMode[], string, string, string?]>([
+    [["rail", "bus"], "The LRT is closed today.", "line", "R"],
+    [["rail", "bus"], "Le métro sera fermé le mercredi 23 décembre.", "line", "R"],
+    [["rail", "bus"], "El metro está cerrado hoy.", "line", "R"],
+    [["rail", "bus"], "The trains are closed today. No bus service today.", "network"],
+  ])("rates a closed mode at %j severe where it runs: %s", (modes, text, scope, routes) => {
+    expect(read(modes, text)).toEqual(["severe", scope, routes]);
+  });
+
+  it.each([
+    ["The train station is closed today."],
+    ["The train is closed between Oak and Elm today."],
+    ["The train was closed today."],
+    ["If the train is closed today, take the bus."],
+    ["The train will be closed on December 25."],
+    ["The train is closed for Christmas."],
+    ["The train is closed on Wednesdays."],
+    ["Le métro est fermé le mercredi."],
+    ["The train is closed today. Service has resumed."],
+    ["The ferry is closed today."],
+  ])("leaves %j unrated", (text) => {
+    expect(read(["rail", "bus"], text)[0]).toBe("normal");
+  });
+
+  it("reads a mode closed for Christmas on the day", () => {
+    const christmas = Date.parse("2026-12-25T17:00:00Z");
+    expect(
+      read(["rail", "bus"], "The train is closed for Christmas.", {}, true, christmas),
+    ).toEqual(["severe", "line", "R"]);
+  });
+
+  it("keeps a closed mode network-wide where the feed says all service stopped", () => {
+    expect(read(["rail", "bus"], "The train is closed today.", { effect: "NO_SERVICE" })).toEqual([
+      "severe",
+      "network",
+      undefined,
+    ]);
   });
 
   it.each<[string, Partial<GenericAlert>, string]>([

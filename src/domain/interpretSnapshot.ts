@@ -49,6 +49,7 @@ import {
   stoppedModes,
   type RunMode,
 } from "~/domain/alerts/wholeServiceStop";
+import { closedModes } from "~/domain/alerts/closedModes";
 import { routesOfModes } from "~/domain/alerts/modeRoutes";
 import { labelledStopClosure } from "~/domain/alerts/labelledStopClosure";
 import { besideLaterLosses } from "~/domain/alerts/laterLosses";
@@ -1469,7 +1470,7 @@ function toAgencyAlert(
   // One already severe is read only where the stop of some modes could narrow it.
   const stopped =
     !isSevere || (scope === "network" && runModes(options.manifest?.modes).length > 1)
-      ? statedStop(normalizedAlert, scope, options, now, allRules)
+      ? statedStop(normalizedAlert, scope, options, now, allRules, !isSevere)
       : [];
   const stopsEverything =
     !isSevere && stopped.length > 0 && !isLaterLoss(normalizedAlert, allRules);
@@ -1767,12 +1768,18 @@ function statedStop(
   options: InterpretSnapshotOptions,
   now: number,
   rules: readonly AlertInterpretationRule[],
+  /** "Closed" raises a milder notice, but never narrows one already severe everywhere. */
+  readsClosed = false,
 ): readonly RunMode[] {
   const { manifest } = options;
   if (scope === "trip" || !manifest?.timezone) return [];
   const isStation = scope === "station" || scope === "segment";
   const within = scope === "network" ? undefined : isStation ? "station" : "route";
-  const stopped = stoppedModes(alert, manifest.timezone, manifest, now, within);
+  const stated = stoppedModes(alert, manifest.timezone, manifest, now, within);
+  const closed = readsClosed ? closedModes(alert, manifest.timezone, manifest, now) : [];
+  const stopped = runModes(manifest.modes).filter(
+    (mode) => stated.includes(mode) || closed.includes(mode),
+  );
   // Some platforms of a station are less than the service there.
   const isLess =
     stopped.length > 0 &&

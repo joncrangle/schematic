@@ -31,6 +31,7 @@ import {
 import { omitRepublishedNotices } from "./republishedNotices";
 import { withSharedReading } from "~/domain/alerts/riderWording";
 import { DEFAULT_UI_LOCALE, normalizeLocale } from "~/domain/locale";
+import { closedModes } from "~/domain/alerts/closedModes";
 import { restatedInEnglish } from "~/domain/alerts/spanishWording";
 import { runModes, stoppedModes } from "~/domain/alerts/wholeServiceStop";
 import { isAlertSourceActive } from "./alertSourceActivity";
@@ -448,14 +449,13 @@ export function fetchAgencyAlerts(
     );
     const stopsBuses =
       runModes(options.manifest?.modes).length > 1 &&
-      combined.alerts.some((alert) =>
-        stoppedModes(
-          restatedInEnglish(alert, names) ?? alert,
-          options.timeZone,
-          options.manifest,
-          now,
-        ).includes("bus"),
-      );
+      combined.alerts.some((alert) => {
+        const read = restatedInEnglish(alert, names) ?? alert;
+        return (
+          stoppedModes(read, options.timeZone, options.manifest, now).includes("bus") ||
+          closedModes(read, options.timeZone, options.manifest ?? {}, now).includes("bus")
+        );
+      });
     const seededRoutes =
       stopsBuses && options.getRouteNames
         ? yield* options

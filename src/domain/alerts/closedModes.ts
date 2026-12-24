@@ -1,0 +1,210 @@
+import type { AgencyManifest } from "~/agencies/types";
+import type { GenericAlert } from "~/infrastructure/realtime/gtfsRealtimeDecoder";
+import { key, localDate, MONTH, sentencesOf, WEEKDAY, withHolidayNames } from "./datedSentences";
+import { DAY } from "./publishedImpactPeriod";
+import { coversToday, runModes, type RunMode } from "./wholeServiceStop";
+
+type Agency = Partial<Pick<AgencyManifest, "name" | "shortName" | "modes">>;
+
+/** The plain nouns for each mode, unaccented. Spanish ones are those its restatement leaves. */
+const MODE_NOUNS = {
+  subway: "subways?",
+  metro: "metros?",
+  lightRail: "light[ -]rail|lrt|tren ligero|(?:trains?|metros?) legers?|slr|tlr",
+  train: "trains?|tren(?:es)?",
+  streetcar: "streetcars?|trams?|tramways?|tranvias?",
+  ferry: "ferry|ferries|ferrys|traversiers?|ferris?|transbordador(?:es)?",
+  bus: "bus(?:es)?|autobus(?:es)?",
+} as const;
+type ModeNoun = keyof typeof MODE_NOUNS;
+
+const FRENCH_MONTHS =
+  "janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre".split("|");
+const FRENCH_DAYS = "dimanche|lundi|mardi|mercredi|jeudi|vendredi|samedi".split("|");
+const MONTHS =
+  "january|february|march|april|may|june|july|august|september|october|november|december".split(
+    "|",
+  );
+const DAYS = "sunday|monday|tuesday|wednesday|thursday|friday|saturday".split("|");
+
+/** Built on first use, as module evaluation must stay cheap. */
+function compile() {
+  // Longer nouns go first, so "metro leger" is no metro.
+  const noun = `(?:${[MODE_NOUNS.lightRail, ...Object.values(MODE_NOUNS)].join("|")})`;
+  const adverb =
+    "(?: (?:now|currently|temporarily|completely|entirely|fully|all|both|still|also|actuellement|presentement|temporairement|completement|entierement))*";
+  const date = String.raw`(?:(?:${WEEKDAY},? )?${MONTH}\.? \d{1,2}(?:st|nd|rd|th)?(?:,? \d{4})?|${WEEKDAY}|(?:christmas|new year's) (?:eve|day))`;
+  const when = String.raw`(?:today|tonight|now|tomorrow|all day|for the day|for the (?:rest|remainder) of (?:the day|today)|until further notice|(?:(?:on|from|starting|beginning|effective|until|through|to|and|-|&) )*${date})`;
+  // A cause with an end at each side is a stretch of line.
+  const cause = String.raw`(?:due to|because of) (?!.*\b(?:between|entre|only)\b)[^:;]{1,80}`;
+  const lead = String.raw`(?:(?:please note(?: that)?|attention|alert|notice|update|important)[:,!]? )?(?:${when},? )?`;
+  const nouns = `${noun}(?:(?:,|,? (?:and|&)) (?:(?:the|all|our|el|la|los|las) )*${noun})*`;
+  const frenchMonth = FRENCH_MONTHS.join("|");
+  const frenchDay = FRENCH_DAYS.join("|");
+  return {
+    noun: new RegExp(String.raw`\b(?:${noun})\b`, "gu"),
+    closed: (own: string) =>
+      new RegExp(
+        String.raw`^${lead}(?:(?:the|all|our|entire|whole|el|la|los|las) )*(?:(?:${own})(?:'s)? )?(?<modes>${nouns})(?: (?:services?|system|network|lines|routes))?(?<verb>${adverb} (?:is|are|will be|remains?|has been|have been)${adverb})? closed(?:,? (?:${when}|temporarily))*(?:,? ${cause})?(?:,? ${when})*$`,
+        "u",
+      ),
+    /** What "closed" says in French, whose nouns the English pattern knows. */
+    frenchClosed: new RegExp(
+      String.raw`^(?:(?:veuillez noter que|avis|alerte|attention)(?: ?:)? )?(?:(?<lead>[^,]{1,40}), )?(?:(?:le|la|les|tout|tous|toutes) |l')*(?:(?:service|reseau|lignes) (?:de |du |des |d')(?:la |l')?)?(?<modes>${noun}(?: et (?:(?:le|la|les) |l')?${noun})*) (?<verb>est|sont|sera|seront|restent?|demeurent?|a ete|ont ete)${adverb} fermee?s?\b(?<tail>.*)$`,
+      "u",
+    ),
+    french: [
+      [/\baujourd'hui\b/gu, "today"],
+      [/\bce soir\b/gu, "tonight"],
+      [/\bdemain\b/gu, "tomorrow"],
+      [/\btoute la journee\b/gu, "all day"],
+      [/\bpour le reste de la journee\b/gu, "for the rest of the day"],
+      [/\bjusqu'a nouvel ordre\b/gu, "until further notice"],
+      [/\b(?:le jour de|a) noel\b/gu, "on christmas day"],
+      [/\ble jour de l'an\b/gu, "on new year's day"],
+      [/\b(?:en raison|a cause|pour cause) (?:de la |de l'|du |des |de |d')/gu, "due to "],
+      [/\btemporairement\b/gu, "temporarily"],
+      [
+        new RegExp(
+          String.raw`\bdu (\d{1,2}|1er)(?: (${frenchMonth}))? au (\d{1,2}) (${frenchMonth})`,
+          "gu",
+        ),
+        "du $1 $2#$4 au $3 $4",
+      ],
+      [/\b([a-z]+)#[a-z]+/gu, "$1"],
+      [/ #/gu, " "],
+      [
+        new RegExp(
+          String.raw`\b(?:(jusqu'au|au|du|le) )?(?:(${frenchDay}) )?(\d{1,2}|1er) (${frenchMonth})\b`,
+          "gu",
+        ),
+        (_: string, joined = "", name = "", day: string, month: string) =>
+          `${joined.endsWith("au") ? "through " : joined === "du" ? "from " : "on "}${name ? `${DAYS[FRENCH_DAYS.indexOf(name)]}, ` : ""}${MONTHS[FRENCH_MONTHS.indexOf(month)]} ${Number.parseInt(day, 10)}`,
+      ],
+      [
+        new RegExp(String.raw`\b(?<!\b(?:le|les|chaque) )(${frenchDay})\b`, "gu"),
+        (_: string, name: string) => DAYS[FRENCH_DAYS.indexOf(name)]!,
+      ],
+    ] as readonly (readonly [RegExp, string | ((...parts: string[]) => string)])[],
+    /** Another line that says less of the mode is shut, or that it runs again. */
+    smaller:
+      /\b(?:only|seulement|uniquement|entrances?|entrees?|lobby|office|section|segment|portion|part of|(?:north|south|east|west)bound|direction|except|sauf|excluding)\b/u,
+    stretch: /\b(?:between|entre)\b|\bfrom .+ to\b/u,
+    restored: /\b(?:re-?opened|has resumed|have resumed|restored|rouverts?|retablis?|a repris)\b/u,
+    replacement: /\b(?:shuttles?|replacement|navettes?|instead)\b/u,
+    /** A title about one place or route, which bounds what follows unless the feed selects it. */
+    place: /\b(?:station|stop|platform|terminal|route|line|arret|ligne|quai)\b/u,
+    condition: /\b(?:if|in the event|in case|unless|when|si|en cas)\b.*[:,]$/u,
+    undated: new RegExp(
+      String.raw`\b(?:today|tonight|tomorrow|christmas|new year's|${date})\b`,
+      "u",
+    ),
+  };
+}
+let compiled: ReturnType<typeof compile> | undefined;
+const closedPatterns = new Map<string, RegExp>();
+
+function closedPattern(agency: Agency): RegExp {
+  const own = [agency.name, agency.shortName]
+    .flatMap((name) => (name ? [unaccented(name)] : []))
+    .map((name) => name.replace(/[\\^$.*+?()[\]{}|]/gu, String.raw`\$&`))
+    .join("|");
+  let found = closedPatterns.get(own);
+  if (!found) closedPatterns.set(own, (found = compiled!.closed(own || "(?!)")));
+  return found;
+}
+
+const unaccented = (text: string) => key(text).normalize("NFD").replace(/\p{M}/gu, "");
+const lineOf = (text: string) =>
+  unaccented(text)
+    .replace(/\s*[‐‑‒–—]\s*/gu, " - ")
+    .replace(/^[^\p{L}\d]+|[\s.!]+$/gu, "");
+
+/** The French of a closed mode in English, so that one pattern reads both. */
+function frenchInEnglish(line: string): string | undefined {
+  const found = compiled!.frenchClosed.exec(line)?.groups;
+  if (!found) return undefined;
+  const english = (text = "") =>
+    compiled!.french
+      .reduce(
+        (rest, [pattern, words]) =>
+          typeof words === "string" ? rest.replace(pattern, words) : rest.replace(pattern, words),
+        text,
+      )
+      .replace(/\s+/gu, " ")
+      .trim();
+  const lead = found.lead ? `${english(found.lead)}, ` : "";
+  return `${lead}${found.modes!.replaceAll(/ et (?:(?:le|la|les) |l')?/gu, " and ")} is closed ${english(found.tail)}`.trim();
+}
+
+/** The modes a noun means at an agency, which is none where it runs nothing by that name. */
+function modesNamed(word: string, ran: readonly RunMode[], agency: Agency): readonly RunMode[] {
+  const noun = (Object.keys(MODE_NOUNS) as ModeNoun[]).find((name) =>
+    new RegExp(`^(?:${MODE_NOUNS[name]})$`, "u").test(word),
+  );
+  const runs = (...modes: RunMode[]) => modes.filter((mode) => ran.includes(mode));
+  if (noun === "metro") {
+    // An agency called Metro may mean all it runs.
+    if (/metro/iu.test(`${agency.name ?? ""} ${agency.shortName ?? ""}`)) return ran;
+    return runs("subway").length > 0 ? ["subway"] : runs("rail");
+  }
+  if (noun === "train") return runs("rail", "subway");
+  if (noun === "lightRail") return runs("rail");
+  return noun ? runs(noun) : [];
+}
+
+/**
+ * The modes a sentence plainly says are closed today, such as "The subway is closed today" in
+ * English or French. The sentence must hold nothing else, so a closed station, entrance or
+ * stretch, a condition, a past closure and a weekly one all stay unread.
+ */
+export function closedModes(
+  alert: GenericAlert,
+  timeZone: string,
+  agency: Agency,
+  now: number,
+): readonly RunMode[] {
+  if (alert.sourceFields?.closedDaysRead) return [];
+  if (!/\bclosed\b|\bferm[ée]/iu.test(`${alert.title} ${alert.description ?? ""}`)) return [];
+  compiled ??= compile();
+  const lines = [alert.title, ...sentencesOf(alert.description ?? "")].map(lineOf);
+  const { noun, place, smaller, stretch, restored, replacement, condition, undated } = compiled;
+  const pattern = closedPattern(agency);
+  const today = localDate(now, timeZone);
+  const posted = localDate(alert.startsAt || alert.updatedAt, timeZone);
+  const ran = runModes(agency.modes);
+  const isSelected = Boolean(
+    alert.routeIds?.length || alert.lineId || alert.affectedStations?.length,
+  );
+  const closed = new Set<RunMode>();
+  for (const [index, line] of lines.entries()) {
+    const text = key(withHolidayNames(frenchInEnglish(line) ?? line));
+    const found = pattern.exec(text)?.groups;
+    if (!found) continue;
+    const others = lines.filter((other) => other !== line);
+    const isLess = others.some(
+      (other) =>
+        restored.test(other) ||
+        smaller.test(other) ||
+        // Buses that replace a closed mode run between places, which a bare headline can't tell.
+        (stretch.test(other) && !(found.verb && replacement.test(other))),
+    );
+    if (index > 0 && !isSelected && place.test(lines[0]!)) continue;
+    if (isLess || (index > 0 && condition.test(sentenceBefore(alert, index)))) continue;
+    const covers = () => {
+      const stated =
+        coversToday(text, today, posted) ?? coversToday(`${lines[0]}. ${text}`, today, posted);
+      if (stated !== undefined) return stated;
+      if (coversToday(text, today, posted, posted)) return true;
+      // An undated closure outlasts midnight, and as long as its feed says.
+      return !undated.test(text) && ((alert.endsAt ?? 0) > now || today - posted <= DAY);
+    };
+    if (!covers()) continue;
+    for (const [word] of found.modes!.matchAll(noun))
+      for (const mode of modesNamed(word, ran, agency)) closed.add(mode);
+  }
+  return ran.filter((mode) => closed.has(mode));
+}
+
+const sentenceBefore = (alert: GenericAlert, index: number) =>
+  unaccented([alert.title, ...sentencesOf(alert.description ?? "")][index - 1]!);

@@ -255,16 +255,17 @@ function patternsOf(own: readonly string[], closures: readonly string[]) {
  * A bare weekday or "tomorrow" is read from the day the text was posted. Given `since`, wording
  * that gives only its end starts on that day.
  */
-function coversToday(
+export function coversToday(
   text: string,
   today: number,
   posted = today,
   since?: number,
 ): boolean | undefined {
+  compiled ??= compile();
   const starts: number[] = [];
   const ends: number[] = [];
   let isOpen = /\buntil further notice\b/u.test(text);
-  for (const { groups } of text.matchAll(compiled!.date)) {
+  for (const { groups } of text.matchAll(compiled.date)) {
     const { lead = "", weekday: _, month, day, year, more = "", alone, holiday, eve } = groups!;
     const isEnd = /^(?:until|through|thru|to|till|by|resum|reopen|-)/u.test(lead);
     if (/^(?:start|begin|effective|from|since|as of)/u.test(lead)) isOpen = true;
@@ -297,7 +298,7 @@ function coversToday(
       (/-|through|to/u.test(joined) ? ends : starts).push(other);
     }
   }
-  const isTodayJoined = compiled!.todayAnd.test(text);
+  const isTodayJoined = compiled.todayAnd.test(text);
   if (isTodayJoined) starts.push(posted);
   if (/\btomorrow\b/u.test(text) && (isTodayJoined || !/\b(?:today|tonight|now)\b/u.test(text)))
     starts.push(posted + DAY);
