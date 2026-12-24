@@ -1,0 +1,242 @@
+{
+  "id": "ride-on",
+  "name": "Montgomery County Ride On",
+  "shortName": "Ride On",
+  "serviceArea": "Montgomery County, Maryland",
+  "brandColor": "#0059A9",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "md"
+  },
+  "bounds": [
+    {
+      "minLat": 38.96,
+      "maxLat": 39.15,
+      "minLon": -77.23,
+      "maxLon": -76.971
+    },
+    {
+      "minLat": 39.05,
+      "maxLat": 39.289,
+      "minLon": -77.419,
+      "maxLon": -77.06
+    },
+    {
+      "minLat": 38.935,
+      "maxLat": 39.0,
+      "minLon": -77.16,
+      "maxLon": -77.07
+    },
+    {
+      "minLat": 39.03,
+      "maxLat": 39.125,
+      "minLon": -76.98,
+      "maxLon": -76.925
+    }
+  ],
+  "focus": {
+    "lat": 39.0845,
+    "lon": -77.1465
+  },
+  "cityPresets": [
+    {
+      "name": "Rockville",
+      "lat": 39.084185,
+      "lon": -77.146435
+    },
+    {
+      "name": "Silver Spring",
+      "lat": 38.993599,
+      "lon": -77.029553
+    },
+    {
+      "name": "Shady Grove",
+      "lat": 39.120563,
+      "lon": -77.163666
+    },
+    {
+      "name": "Wheaton",
+      "lat": 39.037727,
+      "lon": -77.050917
+    },
+    {
+      "name": "Germantown",
+      "lat": 39.183001,
+      "lon": -77.261095
+    }
+  ],
+  "popularSurfaceRoutes": ["FLASH", "101", "PINK", "LIME", "55", "40", "46", "15", "100", "5"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Montgomery County, MD Ride On",
+    "url": "https://www.montgomerycountymd.gov/dot-transit/index.html",
+    "license": "Schedule and real-time data: Montgomery County, MD Ride On. No data licence was found; attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "feeds": [
+      {
+        "name": "Ride On GTFS",
+        "url": "https://www.montgomerycountymd.gov/DOT-Transit/Resources/Files/GTFS/RideOnGTFS.zip",
+        "cacheFileName": "ride-on.zip"
+      }
+    ],
+    "defaultColor": "#0059A9",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "arrival_pages",
+        "format": "html",
+        "url": "https://rideon.app/busstop",
+        "timeZone": "America/New_York",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alertInterpretation": {
+    "lineIds": ["FLASH", "101", "PINK", "LIME", "100", "55", "46", "40", "5", "15"],
+    "rules": [
+      {
+        "priority": 620,
+        "match": {
+          "textPatterns": [
+            "\\bno (bus |transit )?service\\b(?! (?:to|at|on|along)\\b)",
+            "\\b(service|buses|routes?)\\b[^.]{0,40}\\b(is|are|has been|have been|will be) (currently |temporarily )?(suspended|cancell?ed)\\b",
+            "\\b(service|buses|routes?)\\b[^.]{0,40}\\b(will not|won['’]t|is not|are not) (be )?(run|running|operate|operating)\\b(?! (?:to|at|on|along|via)\\b)"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://rideon.app/Delays",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "language": "en",
+      "cloudflareMaxCrawlPages": 1,
+      "pollIntervalSeconds": 600,
+      "noticeBlocks": {
+        "block": ".mb-5 > div",
+        "sections": {
+          "heading": ".bg-secondary"
+        },
+        "routes": ".bg-secondary",
+        "labelledDates": true
+      },
+      "routeNames": {
+        "1": ["1", "1-NORTH", "1-SOUTH", "1-EAST", "1-WEST", "1-LOOP"],
+        "2": ["2", "2-NORTH", "2-SOUTH", "2-EAST", "2-WEST", "2-LOOP"],
+        "4": ["4", "4-NORTH", "4-SOUTH", "4-EAST", "4-WEST", "4-LOOP"],
+        "5": ["5", "5-NORTH", "5-SOUTH", "5-EAST", "5-WEST", "5-LOOP"],
+        "6": ["6", "6-NORTH", "6-SOUTH", "6-EAST", "6-WEST", "6-LOOP"],
+        "7": ["7", "7-NORTH", "7-SOUTH", "7-EAST", "7-WEST", "7-LOOP"],
+        "8": ["8", "8-NORTH", "8-SOUTH", "8-EAST", "8-WEST", "8-LOOP"],
+        "9": ["9", "9-NORTH", "9-SOUTH", "9-EAST", "9-WEST", "9-LOOP"],
+        "11": ["11", "11-NORTH", "11-SOUTH", "11-EAST", "11-WEST", "11-LOOP"],
+        "12": ["12", "12-NORTH", "12-SOUTH", "12-EAST", "12-WEST", "12-LOOP"],
+        "13": ["13", "13-NORTH", "13-SOUTH", "13-EAST", "13-WEST", "13-LOOP"],
+        "14": ["14", "14-NORTH", "14-SOUTH", "14-EAST", "14-WEST", "14-LOOP"],
+        "15": ["15", "15-NORTH", "15-SOUTH", "15-EAST", "15-WEST", "15-LOOP"],
+        "16": ["16", "16-NORTH", "16-SOUTH", "16-EAST", "16-WEST", "16-LOOP"],
+        "17": ["17", "17-NORTH", "17-SOUTH", "17-EAST", "17-WEST", "17-LOOP"],
+        "18": ["18", "18-NORTH", "18-SOUTH", "18-EAST", "18-WEST", "18-LOOP"],
+        "19": ["19", "19-NORTH", "19-SOUTH", "19-EAST", "19-WEST", "19-LOOP"],
+        "20": ["20", "20-NORTH", "20-SOUTH", "20-EAST", "20-WEST", "20-LOOP"],
+        "21": ["21", "21-NORTH", "21-SOUTH", "21-EAST", "21-WEST", "21-LOOP"],
+        "22": ["22", "22-NORTH", "22-SOUTH", "22-EAST", "22-WEST", "22-LOOP"],
+        "23": ["23", "23-NORTH", "23-SOUTH", "23-EAST", "23-WEST", "23-LOOP"],
+        "24": ["24", "24-NORTH", "24-SOUTH", "24-EAST", "24-WEST", "24-LOOP"],
+        "25": ["25", "25-NORTH", "25-SOUTH", "25-EAST", "25-WEST", "25-LOOP"],
+        "26": ["26", "26-NORTH", "26-SOUTH", "26-EAST", "26-WEST", "26-LOOP"],
+        "27": ["27", "27-NORTH", "27-SOUTH", "27-EAST", "27-WEST", "27-LOOP"],
+        "28": ["28", "28-NORTH", "28-SOUTH", "28-EAST", "28-WEST", "28-LOOP"],
+        "29": ["29", "29-NORTH", "29-SOUTH", "29-EAST", "29-WEST", "29-LOOP"],
+        "30": ["30", "30-NORTH", "30-SOUTH", "30-EAST", "30-WEST", "30-LOOP"],
+        "31": ["31", "31-NORTH", "31-SOUTH", "31-EAST", "31-WEST", "31-LOOP"],
+        "32": ["32", "32-NORTH", "32-SOUTH", "32-EAST", "32-WEST", "32-LOOP"],
+        "33": ["33", "33-NORTH", "33-SOUTH", "33-EAST", "33-WEST", "33-LOOP"],
+        "34": ["34", "34-NORTH", "34-SOUTH", "34-EAST", "34-WEST", "34-LOOP"],
+        "36": ["36", "36-NORTH", "36-SOUTH", "36-EAST", "36-WEST", "36-LOOP"],
+        "37": ["37", "37-NORTH", "37-SOUTH", "37-EAST", "37-WEST", "37-LOOP"],
+        "38": ["38", "38-NORTH", "38-SOUTH", "38-EAST", "38-WEST", "38-LOOP"],
+        "39": ["39", "39-NORTH", "39-SOUTH", "39-EAST", "39-WEST", "39-LOOP"],
+        "40": ["40", "40-NORTH", "40-SOUTH", "40-EAST", "40-WEST", "40-LOOP"],
+        "41": ["41", "41-NORTH", "41-SOUTH", "41-EAST", "41-WEST", "41-LOOP"],
+        "42": ["42", "42-NORTH", "42-SOUTH", "42-EAST", "42-WEST", "42-LOOP"],
+        "43": ["43", "43-NORTH", "43-SOUTH", "43-EAST", "43-WEST", "43-LOOP"],
+        "44": ["44", "44-NORTH", "44-SOUTH", "44-EAST", "44-WEST", "44-LOOP"],
+        "45": ["45", "45-NORTH", "45-SOUTH", "45-EAST", "45-WEST", "45-LOOP"],
+        "46": ["46", "46-NORTH", "46-SOUTH", "46-EAST", "46-WEST", "46-LOOP"],
+        "47": ["47", "47-NORTH", "47-SOUTH", "47-EAST", "47-WEST", "47-LOOP"],
+        "48": ["48", "48-NORTH", "48-SOUTH", "48-EAST", "48-WEST", "48-LOOP"],
+        "49": ["49", "49-NORTH", "49-SOUTH", "49-EAST", "49-WEST", "49-LOOP"],
+        "51": ["51", "51-NORTH", "51-SOUTH", "51-EAST", "51-WEST", "51-LOOP"],
+        "52": ["52", "52-NORTH", "52-SOUTH", "52-EAST", "52-WEST", "52-LOOP"],
+        "53": ["53", "53-NORTH", "53-SOUTH", "53-EAST", "53-WEST", "53-LOOP"],
+        "54": ["54", "54-NORTH", "54-SOUTH", "54-EAST", "54-WEST", "54-LOOP"],
+        "55": ["55", "55-NORTH", "55-SOUTH", "55-EAST", "55-WEST", "55-LOOP"],
+        "56": ["56", "56-NORTH", "56-SOUTH", "56-EAST", "56-WEST", "56-LOOP"],
+        "57": ["57", "57-NORTH", "57-SOUTH", "57-EAST", "57-WEST", "57-LOOP"],
+        "58": ["58", "58-NORTH", "58-SOUTH", "58-EAST", "58-WEST", "58-LOOP"],
+        "59": ["59", "59-NORTH", "59-SOUTH", "59-EAST", "59-WEST", "59-LOOP"],
+        "60": ["60", "60-NORTH", "60-SOUTH", "60-EAST", "60-WEST", "60-LOOP"],
+        "61": ["61", "61-NORTH", "61-SOUTH", "61-EAST", "61-WEST", "61-LOOP"],
+        "63": ["63", "63-NORTH", "63-SOUTH", "63-EAST", "63-WEST", "63-LOOP"],
+        "64": ["64", "64-NORTH", "64-SOUTH", "64-EAST", "64-WEST", "64-LOOP"],
+        "65": ["65", "65-NORTH", "65-SOUTH", "65-EAST", "65-WEST", "65-LOOP"],
+        "66": ["66", "66-NORTH", "66-SOUTH", "66-EAST", "66-WEST", "66-LOOP"],
+        "67": ["67", "67-NORTH", "67-SOUTH", "67-EAST", "67-WEST", "67-LOOP"],
+        "70": ["70", "70-NORTH", "70-SOUTH", "70-EAST", "70-WEST", "70-LOOP"],
+        "71": ["71", "71-NORTH", "71-SOUTH", "71-EAST", "71-WEST", "71-LOOP"],
+        "73": ["73", "73-NORTH", "73-SOUTH", "73-EAST", "73-WEST", "73-LOOP"],
+        "74": ["74", "74-NORTH", "74-SOUTH", "74-EAST", "74-WEST", "74-LOOP"],
+        "75": ["75", "75-NORTH", "75-SOUTH", "75-EAST", "75-WEST", "75-LOOP"],
+        "76": ["76", "76-NORTH", "76-SOUTH", "76-EAST", "76-WEST", "76-LOOP"],
+        "78": ["78", "78-NORTH", "78-SOUTH", "78-EAST", "78-WEST", "78-LOOP"],
+        "79": ["79", "79-NORTH", "79-SOUTH", "79-EAST", "79-WEST", "79-LOOP"],
+        "81": ["81", "81-NORTH", "81-SOUTH", "81-EAST", "81-WEST", "81-LOOP"],
+        "83": ["83", "83-NORTH", "83-SOUTH", "83-EAST", "83-WEST", "83-LOOP"],
+        "90": ["90", "90-NORTH", "90-SOUTH", "90-EAST", "90-WEST", "90-LOOP"],
+        "96": ["96", "96-NORTH", "96-SOUTH", "96-EAST", "96-WEST", "96-LOOP"],
+        "97": ["97", "97-NORTH", "97-SOUTH", "97-EAST", "97-WEST", "97-LOOP"],
+        "98": ["98", "98-NORTH", "98-SOUTH", "98-EAST", "98-WEST", "98-LOOP"],
+        "100": ["100", "100-NORTH", "100-SOUTH", "100-EAST", "100-WEST", "100-LOOP"],
+        "101": ["101", "101-NORTH", "101-SOUTH", "101-EAST", "101-WEST", "101-LOOP"],
+        "301": ["301", "301-NORTH", "301-SOUTH", "301-EAST", "301-WEST", "301-LOOP"],
+        "FLASH": ["FLASH", "FLASH-NORTH", "FLASH-SOUTH", "FLASH-EAST", "FLASH-WEST", "FLASH-LOOP"],
+        "LIME": ["LIME", "LIME-NORTH", "LIME-SOUTH", "LIME-EAST", "LIME-WEST", "LIME-LOOP"],
+        "PINK": ["PINK", "PINK-NORTH", "PINK-SOUTH", "PINK-EAST", "PINK-WEST", "PINK-LOOP"]
+      }
+    }
+  ]
+}
