@@ -232,6 +232,7 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
       readFirstCalls?: boolean;
       collapseStackedCalls?: boolean;
       stopsPerRequest?: number;
+      readPatternBoards?: boolean;
     } = {},
     drawing: Parameters<typeof makeTestProvider>[1] = schematic,
   ) {
@@ -663,6 +664,85 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
       const { read, routesAsked } = await card({ ETAs: { [depot]: listed.slice(0, 2) } });
       expect(times(await read())).toHaveLength(2);
       expect(routesAsked()).toEqual([]);
+    });
+  });
+
+  describe("a feed that reads each stop one route at a time", () => {
+    const twoRoutes = {
+      ...schematic,
+      stationIndex: schematic.stationIndex.map((entry) => ({
+        ...entry,
+        departureRouteIds: ["10", "20"],
+      })),
+    };
+    const answer = (routeBoard: (pattern: string) => unknown) => (query: URLSearchParams) => {
+      if (query.has("getRoutes"))
+        return [
+          { myid: "pattern-10", groupId: "10" },
+          { myid: "pattern-20", groupId: "20" },
+        ];
+      const route = query.get("routeId");
+      // The plain board leaves the stop out altogether.
+      return route ? routeBoard(route) : { ETAs: {} };
+    };
+    const card = async (board: unknown, drawing = twoRoutes) => {
+      const { provider, fetch, boardRequests } = setup(
+        board,
+        { readPatternBoards: true },
+        drawing,
+      );
+      const source = provider.createStationsSource!({ fetch, now: () => now });
+      const [station] = await Effect.runPromise(source.fetchByIds({ stationIds: ["loop-depot"] }));
+      const asked = boardRequests()
+        .filter((url) => url.searchParams.has("eta"))
+        .map((url) => [url.searchParams.get("stopIds"), url.searchParams.get("routeId")]);
+      return { station: station!, asked };
+    };
+
+    it("asks one board for each stop and route, and lists what only they hold", async () => {
+      const { station, asked } = await card(
+        answer((pattern) => ({
+          ETAs: {
+            [depot]:
+              pattern === "pattern-10"
+                ? [boardRow("a", depot, 2), { ...boardRow("s", depot, 3), solidEta: {} }]
+                : [boardRow("b", depot, 7, { busId: 9, routeGroupId: "20" })],
+          },
+        })),
+      );
+      expect(asked).toEqual([
+        [depot, "pattern-10"],
+        [depot, "pattern-20"],
+      ]);
+      expect(times(station)).toEqual([now + 2 * 60_000, now + 7 * 60_000]);
+      expect(station.arrivalsStale ?? false).toBe(false);
+    });
+
+    it("marks the card when a route's board is refused", async () => {
+      const { station } = await card(
+        answer((pattern) =>
+          pattern === "pattern-10"
+            ? { ETAs: { [depot]: [boardRow("a", depot, 2)] } }
+            : new Response("busy", { status: 403 }),
+        ),
+      );
+      expect([station.arrivalsStale, times(station)]).toEqual([true, [now + 2 * 60_000]]);
+    });
+
+    it("reads the plain board, marked, when a card has too many stops and routes", async () => {
+      const busy = {
+        ...schematic,
+        stationIndex: schematic.stationIndex.map((entry) => ({
+          ...entry,
+          departureRouteIds: ["10", "20", "30", "40", "50", "60", "70"],
+        })),
+      };
+      const { station, asked } = await card(
+        () => ({ ETAs: { [depot]: [boardRow("a", depot, 2)] } }),
+        busy,
+      );
+      expect(asked).toEqual([[`${depot},${market}`, null]]);
+      expect(station.arrivalsStale).toBe(true);
     });
   });
 

@@ -650,6 +650,17 @@ static trip on the same route and stop position.
   fills with arrivals that end a trip, so buses waiting to leave never show. It
   doubles the requests, and a failed one marks the read partial. Check it against
   a live capture of the hub: the parameter is Passio's, not documented by it.
+- **`readPatternBoards: true`** reads each stop one route at a time (`routeId`
+  with `position=0`), as the operator's stop popup does, and not the plain board.
+  Declare it when the plain board omits departures the popup lists. On
+  2026-12-24 Towson Loop's plain boards left a stop out while its route board
+  listed a bus updated that minute. It costs one request for each stop and route
+  of a card, reused for a minute, beside an hourly `getRoutes`. One read asks for
+  at most 6, a host is sent at most 6 uncached ones in 10 seconds, and an agency
+  at most 24 distinct ones a minute. A card with more stops and routes than a
+  read allows takes the plain board, marked partial. A board left unasked or
+  refused marks the read partial. Do not declare it where route boards answer
+  with stored `solidEta` estimates, which Core drops.
 - **`collapseStackedCalls: true`** hides a call whose bus has a time within 2
   seconds of its own call one pattern position earlier. The tenant's estimate
   stacks neighbouring stops onto one time (several stops of one route sharing a
