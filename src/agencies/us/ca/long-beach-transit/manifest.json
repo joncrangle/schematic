@@ -1,0 +1,112 @@
+{
+  "id": "long-beach-transit",
+  "name": "Long Beach Transit",
+  "shortName": "LBT",
+  "serviceArea": "Long Beach, California",
+  "brandColor": "#D62028",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 33.755,
+      "maxLat": 33.885,
+      "minLon": -118.23,
+      "maxLon": -118.09
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Downtown Long Beach",
+      "lat": 33.768,
+      "lon": -118.1906
+    }
+  ],
+  "popularSurfaceRoutes": ["51", "61", "46", "93", "121", "173", "192"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Long Beach Transit GTFS",
+    "url": "https://ridelbt.com/gtfs-feed/",
+    "license": "Long Beach Transit publishes these feeds for public use, provided as is without warranty. No open-data licence is stated and no refusal of reuse was found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Long Beach Transit GTFS",
+        "url": "https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/14866/google_transit.zip",
+        "cacheFileName": "long-beach-transit-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#D62028",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://gtfs-rt.lbt.vontascloud.com/TMGTFSRealTimeWebService/Vehicle/VehiclePositions.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://gtfs-rt.lbt.vontascloud.com/TMGTFSRealTimeWebService/TripUpdate/TripUpdates.pb",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://gtfs-rt.lbt.vontascloud.com/TMGTFSRealTimeWebService/Alert/Alerts.pb",
+      "format": "protobuf",
+      "coverage": "partial",
+      "emptyIsStale": true,
+      "language": "en",
+      "pollIntervalSeconds": 120
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["4", "46", "51", "61", "93", "121", "173", "192"],
+    "rules": [
+      {
+        "priority": 700,
+        "raisesOnly": true,
+        "match": {
+          "textPatterns": [
+            "\\ball (?:(?:bus|transit|fixed[- ]route|scheduled) )*(?:services?|routes|buses) (?:(?:is|are|has been|have been|will be) )?(?:suspended|cancell?ed)\\b(?!\\s+(?:on route|at|along|past|beyond|via|between)\\b)",
+            "^(?![\\s\\S]*(?:\\broutes?\\s*#?\\s*\\d|#\\s*\\d|\\bline \\d|\\btrips?\\b))[\\s\\S]*(?:\\bno (?:(?:bus|transit) )?(?:service|buses) (?:(?:will (?:operate|run)|is (?:being )?(?:operating|provided)) )?(?:today|tonight|until further notice)\\b(?!\\s+(?:on route|at|along|past|beyond|via|between)\\b)|\\bno buses (?:(?:will|are) )?(?:operat|run)\\w*\\b(?!\\s+(?:on|at|to|along|past|beyond|via|between)\\b)|(?<!\\b(?:paratransit|shuttle|trolley|flex|express|dial-a-ride|on-demand) )\\b(?:bus )?service (?:(?:has been|is|was|will be) )?(?:suspended|cancell?ed) (?:today\\b|tonight\\b|until further notice\\b|for the (?:rest|remainder) of\\b)(?!\\s+(?:on route|at|along|past|beyond|via|between)\\b)|\\b(?:long beach transit|lbt|we) (?:is|are|will be) closed (?:today\\b|tonight\\b|due to (?:the )?(?:weather|snow|ice)\\b))"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closures?|relocat\\w*|delays?)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}

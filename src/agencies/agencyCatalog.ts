@@ -1047,6 +1047,8 @@ import centroManifestRaw from "./us/ny/centro/manifest.json";
 import centroSchematicRaw from "./us/ny/centro/schematic.json";
 import brocktonBatManifestRaw from "./us/ma/brockton-bat/manifest.json";
 import brocktonBatSchematicRaw from "./us/ma/brockton-bat/schematic.json";
+import longBeachTransitManifestRaw from "./us/ca/long-beach-transit/manifest.json";
+import longBeachTransitSchematicRaw from "./us/ca/long-beach-transit/schematic.json";
 
 export interface AgencyDefinition {
   /** The manifest's id and status, readable without decoding the manifest. */
@@ -1604,4 +1606,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(oswegoCountyPublicTransitManifestRaw, oswegoCountyPublicTransitSchematicRaw),
   lazyDefinition(ctaManifestRaw, ctaSchematicRaw),
   lazyDefinition(brocktonBatManifestRaw, brocktonBatSchematicRaw),
+  lazyDefinition(longBeachTransitManifestRaw, longBeachTransitSchematicRaw),
 ];
