@@ -77,6 +77,23 @@
     ]
   },
   {
+    "id": "community-connector-flixbus-us-umaineunion",
+    "endpoints": [
+      {
+        "agencyId": "community-connector",
+        "stationName": "UMaine Union",
+        "stationId": "umaine"
+      },
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "U Maine Orono",
+        "feedStopIds": [
+          "c23bb88c-e8ff-4aee-8179-5729d0c3d0aa"
+        ]
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-greater-portland-metro-congress-street",
     "endpoints": [
       {
