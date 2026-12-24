@@ -270,7 +270,7 @@
       "lines": ["Sy 68"],
       "label": {
         "x": 870,
-        "y": 306,
+        "y": 344,
         "anchor": "middle"
       }
     },
@@ -281,9 +281,9 @@
       "y": 280,
       "lines": ["Sy 68"],
       "label": {
-        "x": 970,
-        "y": 304,
-        "anchor": "middle"
+        "x": 984,
+        "y": 284,
+        "anchor": "start"
       }
     },
     {
@@ -426,7 +426,7 @@
       "lines": ["Sy 26"],
       "label": {
         "x": 240,
-        "y": 691,
+        "y": 729,
         "anchor": "middle"
       }
     },
@@ -556,8 +556,8 @@
     {
       "line": "Sy 10",
       "num": "Sy10",
-      "x": 625,
-      "y": 845,
+      "x": 673,
+      "y": 788,
       "color": "#C8102E",
       "textColor": "#FFFFFF"
     },
