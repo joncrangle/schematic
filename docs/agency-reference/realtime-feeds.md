@@ -1431,8 +1431,9 @@ A `cityway` feed declares its API origin in `url`, the operator's schedules
 page in `riderPageUrl`, `networkId`, `timeZone`, and a seed-generated `stopMap`.
 The seeder walks the line/direction roster and joins public stop codes and
 boarding coordinates to GTFS stops. Nearby duplicate GTFS records for one code
-share the vendor boarding identity. Runtime queries use that index, never a
-network-wide roster crawl.
+share the vendor boarding identity. It leaves out a stop and route where every trip on the
+calendar ends, as each board costs a request; anything the static feed can't settle stays.
+Runtime queries use that index, never a network-wide roster crawl.
 
 The adapter discovers the public `apikey` from the rider iframe and caches it
 for an hour. Boards are requested by logical stop, line and direction, because
