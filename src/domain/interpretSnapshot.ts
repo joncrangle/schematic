@@ -34,22 +34,8 @@ import {
 } from "~/domain/alerts/manifestClosures";
 import { datedNotices, defaultDatedNotices } from "~/domain/alerts/statedClosures";
 import { noticeClosedDay } from "~/domain/alerts/noticeClosedDay";
-import { isEquipmentNotice } from "~/domain/alerts/equipmentNotice";
-import { isPartId } from "~/domain/alerts/datedSentences";
-import {
-  isListedOutage,
-  listedOutageAlert,
-  withListedOutages,
-} from "~/domain/alerts/listedOutages";
-import { riderWordingRestorer } from "~/domain/alerts/riderWording";
-import { restatedInEnglish } from "~/domain/alerts/spanishWording";
-import {
-  runModes,
-  statesWholeServiceStop,
-  stoppedModes,
-  type RunMode,
-} from "~/domain/alerts/wholeServiceStop";
-import { routesOfModes } from "~/domain/alerts/modeRoutes";
+import { isListedOutage, listedOutageAlert } from "~/domain/alerts/listedOutages";
+import { statesWholeServiceStop } from "~/domain/alerts/wholeServiceStop";
 import { labelledStopClosure } from "~/domain/alerts/labelledStopClosure";
 import { besideLaterLosses } from "~/domain/alerts/laterLosses";
 import { isOutdatedNotice } from "~/domain/alerts/outdatedNotice";
@@ -2215,14 +2201,12 @@ function interpretReading(feed: DecodedFeed, options: InterpretSnapshotOptions):
     sourceUpdatedAt: feed.header.timestamp,
     generatedAt: now,
     freshness: freshnessFromReceipt(feed.header.timestamp, options.feedIsStale),
-    alerts: withListedOutages(
-      interpretationConfig(options).reconcilePublishedRestorations
+    alerts: [
+      ...(interpretationConfig(options).reconcilePublishedRestorations
         ? reconcilePublishedRestorations(interpretedAlerts, now, keptOpen)
-        : interpretedAlerts,
-      outages,
-      now,
-      stationResolutionOptions(options),
-    ),
+        : interpretedAlerts),
+      ...outages,
+    ],
   };
 }
 

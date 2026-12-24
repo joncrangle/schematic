@@ -12,12 +12,7 @@ import type {
 import { ServerAgencySnapshotSchema } from "~/domain/serverSnapshotSchema";
 import { PLACEHOLDER_ALERT_TITLE } from "~/domain/alerts/placeholderTitle";
 import { manifestClosures } from "~/domain/alerts/manifestClosures";
-import {
-  isListedOutage,
-  isUnplacedOutage,
-  listsOutages,
-  readsPartly,
-} from "~/domain/alerts/listedOutages";
+import { isListedOutage, isUnplacedOutage } from "~/domain/alerts/listedOutages";
 import { stableAlertFallbackId } from "~/domain/alerts/stableAlertId";
 import { foldTripStopCopies } from "~/domain/alerts/tripStopCopies";
 import { normalizedNoticeText } from "~/domain/alerts/noticeText";
@@ -131,6 +126,7 @@ export function fetchAgencyAlerts(
   const activeSources = options.keepFailedPages
     ? selectedSources
     : selectedSources.filter((source) => !listsOutages(source));
+  const isOutageListUnread = activeSources.length < selectedSources.length;
   const missingRequiredSource = runtimeSources.some((source) => {
     if (
       source.requiredForCompleteness !== true ||
@@ -401,12 +397,13 @@ export function fetchAgencyAlerts(
       stopScopeUnresolved ||
       unread.length > supplements.length + emptyGaps.length + partlyRead.length;
     // A full feed counts too, though unlike a partial source its notices still push.
-    const declaredPartial = results.some(
-      (result) =>
-        result.status === "fulfilled" &&
-        // An outage list holds every outage, so it leaves no gap in an agency read in full.
-        (readsPartly(result.source) || result.value.atCapacity === true),
-    );
+    const declaredPartial =
+      isOutageListUnread ||
+      results.some(
+        (result) =>
+          result.status === "fulfilled" &&
+          (result.source.coverage === "partial" || result.value.atCapacity === true),
+      );
     // A dropped entity may be the only notice for a line, so it also bars an all-clear.
     const droppedEntities = results.some(
       (result) => result.status === "fulfilled" && (result.value.droppedEntities ?? 0) > 0,
@@ -488,6 +485,7 @@ export function fetchAgencyAlerts(
     );
     const outageIds = new Set(combined.alerts.filter(isListedOutage).map(({ id }) => id));
     const snapshot = isUnread ? { ...interpreted, sourceUpdatedAt: undefined } : interpreted;
+    // An outage list alone says nothing of service, so it can't replace an earlier full read.
     const keptOnly =
       results.every(
         (result) =>
@@ -496,15 +494,10 @@ export function fetchAgencyAlerts(
           listsOutages(result.source),
       ) || undefined;
     const unplaced = snapshot.alerts.filter(
-      (alert) =>
-        outageIds.has(alert.id) &&
-        isUnplacedOutage(alert, {
-          stationIndex: options.stationIndex,
-          schematicStations: options.schematic?.stations,
-        }),
+      (alert) => outageIds.has(alert.id) && isUnplacedOutage(alert),
     );
     if (unplaced.length > 0)
-      logger.warn(`${options.agencyId} outages whose published station needs mapping`, {
+      logger.warn(`${options.agencyId} outages at stations missing from the station index`, {
         agencyId: options.agencyId,
         outages: unplaced.map(({ title }) => title),
       });
@@ -524,6 +517,9 @@ export function fetchAgencyAlerts(
     );
   });
 }
+
+const listsOutages = (source: AlertSource) =>
+  source.type === "json" && source.parser === "equipment-outages";
 
 /** The manifest alone decides this, whatever the upstream document claims. */
 function markSourceCoverage(feed: DecodedFeed, source: AlertSource, now: number): DecodedFeed {

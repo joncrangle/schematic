@@ -2351,21 +2351,16 @@ The `equipment-outages` JSON parser reads an operator's list of elevators and es
 
 - `items`: the list, when it isn't the whole response.
 - `id`, `location`: the unit, and which one it is at the station.
-- `type`: `ELEVATOR` or `EL`, `ESCALATOR` or `ES`. Leave it out when every unit is an elevator.
+- `type`: `ELEVATOR` or `ESCALATOR`. Leave it out when every unit is an elevator.
 - `outWhen`: true on a unit out of service, for a list that also holds the working ones.
-- `plannedWhen`: true or `Y` on an outage still to come, which is left out until its flag changes.
 - `station`, `stationName`: the station's code or list of stop IDs, and its name.
   `stationIdPrefix` turns a code into our station ID, and `stationIds` gives the ID where that
   doesn't, such as a station with a code for each level.
-- `stationLines`: the station's lines, for a list whose station names repeat. `125 St` becomes
-  `125 St (4/5/6)`, both for riders and as a key in `stationIds`.
 - `details`: what the outage cuts off and any way round, such as another elevator or a shuttle.
-- `reason`, `since`, `returns`: the cause, the start, and the estimated return. Times are local, as
-  `2026-12-24T09:00:00` or `12/24/2026 09:00:00 AM`, so set
-  `timestampMode: "agency-local-wall-clock"`. An estimate shows as words and ends nothing.
+- `reason`, `since`, `returns`: the cause, the start, and the estimated return. Times are local, so
+  set `timestampMode: "agency-local-wall-clock"`. An estimate shows as words and ends nothing.
 - `share`: for a list two agencies split. `{ "prefix": "90", "keep": "matching" }` shows the units
   with a stop ID starting `90`, and `keep: "others"` shows the rest, including units without a stop.
-  `prefix` can also be a list.
 
 ```json
 {
@@ -2386,65 +2381,15 @@ The `equipment-outages` JSON parser reads an operator's list of elevators and es
 }
 ```
 
-For an operator that names every elevator out of service in one sentence, give `items` and
-`sentence`, the path to its text:
-
-```json
-"equipmentList": { "items": "root.bsa", "sentence": "description.#cdata-section" }
-```
-
-It reads `There are 2 elevators out of service at this time: ELM: Street; OAK: Platform`, where each
-four-character code is a station ID. If the count and the units don't match, or a unit has no code,
-the operator's whole sentence shows as one notice without a station. Only a sentence that says all
-elevators are in service, or that none are out, is an all-clear. Any other wording fails the read.
-
-For a response keyed by station code, each with a list of elevators and one of escalators, name
-those lists and the unit's fields:
-
-```json
-"equipmentList": {
-  "elevators": "elevators",
-  "escalators": "escalators",
-  "id": "unitId",
-  "location": "location",
-  "status": "status",
-  "working": "working",
-  "stationIds": { "JAM": "102" }
-}
-```
-
-`working` is the only status of a unit in service, in any case, so `investigating` counts as out. A
-unit without a status marks the read partial. `stationIds`, `stationIdPrefix` and `share` work as above,
-on the station code. Map every station, even one without an elevator today: an unmapped code shows as
-the code itself. LIRR and Metro-North share one such list, which the MTA's own elevator status page
-reads. The MTA doesn't document it, so it can change without notice.
-
-Set `retriesRefusals: true` on a JSON source whose publisher answers some valid requests with HTTP 400. A refused read is then tried up to three times, on Workers too. After three refusals in a row
-that Worker instance waits a minute, rather than the poll interval. BART's `cmd=elev` needs it: it rejected about half of the requests made with a
-valid key. That command lists elevators only, so BART's escalators show only from its notices.
-
-Set `sharedLastGood: true` on an outage list whose publisher refuses some data centres or refuses at
-random. The Workers edge cache is local to one data centre, so one that was only ever refused has no
-list to keep. The last complete list is then also kept in D1, in the row store
-[station reads](realtime-feeds.md) use, and any failed read shows the newest copy for up to a day.
-It is written when the list changes and every six hours, never per poll. Each instance rereads the
-stored copy at most hourly while its list stays the same, in case another one stored a different list.
-
-An operator's own notice that an elevator or escalator is out of service at a station joins the
-list's outage there, if each has exactly one. The card keeps both wordings.
-
 An outage is always a normal-severity accessibility notice at its station. Its type and station come
 from the list, never from its wording, and interpretation rules don't apply. A station missing from
-the station index shows by name only, because a drawn station can share that name. If one does, it
-logs a warning, since the list's code may need a `stationIds` entry. An escalator never marks a station as having an
+the station index shows by name and logs a warning. An escalator never marks a station as having an
 elevator out.
 
-`coverage: "partial"` and `partialOnFailure` are required, but the list never makes an agency partial
-while it reads: an agency whose other sources read in full stays live and keeps its all-clears. When
-none of the other sources load, the list doesn't stand in for them. Only rider reads request the list, never
+`coverage: "partial"` and `partialOnFailure` are required. Only rider reads request the list, never
 push evaluation. An empty list, one without readable units, or any failed read keeps the last good
-list for up to a day, marked as possibly out of date. Only a list with `outWhen` or `sentence` can say
-that nothing is out. A bad record is skipped and marks the read partial. While a read fails, each snapshot refresh
+list for up to a day, marked as possibly out of date. Only a list with `outWhen` can say that nothing
+is out. A bad record is skipped and marks the read partial. While a read fails, each snapshot refresh
 asks again, so the poll interval bounds requests only while the list reads.
 
 ## TripShot rider notices

@@ -874,7 +874,6 @@ const jsonAdapter = (
       return applyJsonResponse(document, response);
     },
     onNotModified: reuseJsonResponse,
-    retriesRefusals: source.retriesRefusals,
     ...(source.parser === "equipment-outages" && ctx.keepFailedPages
       ? {
           keepWhenUnreadable: true,
