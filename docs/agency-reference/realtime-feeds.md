@@ -1430,8 +1430,10 @@ fails the seed; reseed when either side renumbers.
   cards keep their last departures as stale. A failed vehicle document fails a
   vehicle-only read and marks a read with boards partial. An empty
   `listeHoraires` is a quiet board.
-- SWIV's `iv/message` channel is not decoded. Omit `alerts` unless another
-  advisory channel is verified.
+- SWIV's `iv/message` channel holds the tracker's rider banner. Read it with a
+  [`notice-list`](alert-sources.md#notice-list) alert source, `title` and `id` both
+  `message`. It names no dates, and its `ligne` list has not been seen filled, so
+  leave routes undeclared and each notice stays systemwide.
 
 ## Network station countdowns
 
