@@ -2234,9 +2234,9 @@ contract fixtures.
 
 The `gtfs-alert-list` JSON parser reads a bare array of alerts that borrow
 GTFS-RT's camelCase names but not its JSON mapping: `headerText` and
-`descriptionText` are plain strings, and `activePeriods` holds ISO times ending
-in `Z`. Use `gtfs-rt` with `format: "json"` when the document has a feed header.
-It keeps each `informedEntities` route and stop pair. A route selector beside
+`descriptionText` are plain strings, and `activePeriods`, or a single `activePeriod`,
+holds ISO times ending in `Z` or whole epoch seconds. Use `gtfs-rt` with
+`format: "json"` when the document has a feed header. It keeps each `informedEntities` route and stop pair. A route selector beside
 stops keeps the notice route-wide, and a selector naming neither covers the
 operator. Trip selectors are not read. Each period is its own alert, and an
 unrecognised effect becomes `UNKNOWN_EFFECT`.
