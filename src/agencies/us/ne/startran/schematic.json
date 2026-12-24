@@ -1,0 +1,980 @@
+{
+  "viewBoxWidth": 1900,
+  "viewBoxHeight": 1400,
+  "lines": [
+    {
+      "id": "13",
+      "name": "13 South 13th",
+      "color": "#C2255C",
+      "points": [
+        {
+          "x": 794,
+          "y": 640
+        },
+        {
+          "x": 794,
+          "y": 1120
+        },
+        {
+          "x": 914,
+          "y": 1240
+        },
+        {
+          "x": 1040,
+          "y": 1240
+        }
+      ]
+    },
+    {
+      "id": "27",
+      "name": "27 North 27th",
+      "color": "#0B7FA3",
+      "points": [
+        {
+          "x": 806,
+          "y": 640
+        },
+        {
+          "x": 806,
+          "y": 580
+        },
+        {
+          "x": 886,
+          "y": 500
+        },
+        {
+          "x": 940,
+          "y": 500
+        },
+        {
+          "x": 1000,
+          "y": 440
+        },
+        {
+          "x": 1000,
+          "y": 220
+        },
+        {
+          "x": 1080,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "name": "40 Heart Hospital",
+      "color": "#B5730A",
+      "points": [
+        {
+          "x": 806,
+          "y": 640
+        },
+        {
+          "x": 806,
+          "y": 700
+        },
+        {
+          "x": 886,
+          "y": 780
+        },
+        {
+          "x": 1500,
+          "y": 780
+        },
+        {
+          "x": 1700,
+          "y": 980
+        },
+        {
+          "x": 1700,
+          "y": 1200
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "name": "41 Havelock",
+      "color": "#8E44C7",
+      "points": [
+        {
+          "x": 794,
+          "y": 640
+        },
+        {
+          "x": 794,
+          "y": 446
+        },
+        {
+          "x": 1000,
+          "y": 240
+        },
+        {
+          "x": 1100,
+          "y": 240
+        },
+        {
+          "x": 1160,
+          "y": 300
+        },
+        {
+          "x": 1340,
+          "y": 300
+        },
+        {
+          "x": 1420,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "44",
+      "name": "44 O Street",
+      "color": "#8A7A00",
+      "points": [
+        {
+          "x": 800,
+          "y": 640
+        },
+        {
+          "x": 1660,
+          "y": 640
+        }
+      ]
+    },
+    {
+      "id": "46",
+      "name": "46 Arnold Heights",
+      "color": "#1E7B34",
+      "points": [
+        {
+          "x": 800,
+          "y": 640
+        },
+        {
+          "x": 560,
+          "y": 640
+        },
+        {
+          "x": 200,
+          "y": 280
+        },
+        {
+          "x": 200,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "49",
+      "name": "49 University Place",
+      "color": "#805200",
+      "points": [
+        {
+          "x": 800,
+          "y": 640
+        },
+        {
+          "x": 840,
+          "y": 600
+        },
+        {
+          "x": 1060,
+          "y": 600
+        },
+        {
+          "x": 1300,
+          "y": 360
+        },
+        {
+          "x": 1580,
+          "y": 360
+        },
+        {
+          "x": 1660,
+          "y": 280
+        }
+      ]
+    },
+    {
+      "id": "53",
+      "name": "53 Southpointe",
+      "color": "#1971C2",
+      "points": [
+        {
+          "x": 800,
+          "y": 640
+        },
+        {
+          "x": 840,
+          "y": 680
+        },
+        {
+          "x": 1240,
+          "y": 680
+        },
+        {
+          "x": 1380,
+          "y": 820
+        },
+        {
+          "x": 1380,
+          "y": 1060
+        },
+        {
+          "x": 1260,
+          "y": 1180
+        },
+        {
+          "x": 1100,
+          "y": 1180
+        },
+        {
+          "x": 1040,
+          "y": 1240
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "downtown",
+      "name": "11th & L Transfer",
+      "x": 800,
+      "y": 640,
+      "lines": ["13", "27", "40", "41", "44", "46", "49", "53"],
+      "label": {
+        "x": 766,
+        "y": 676,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "west-q",
+      "name": "West Q & Coddington",
+      "x": 500,
+      "y": 580,
+      "lines": ["46"],
+      "label": {
+        "x": 476,
+        "y": 600,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "nw-48th",
+      "name": "NW 48th & Madison",
+      "x": 280,
+      "y": 360,
+      "lines": ["46"],
+      "label": {
+        "x": 256,
+        "y": 380,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "arnold-heights",
+      "name": "Arnold Heights",
+      "x": 200,
+      "y": 220,
+      "lines": ["46"],
+      "label": {
+        "x": 200,
+        "y": 188,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "knox-19th",
+      "name": "19th & Knox",
+      "x": 860,
+      "y": 380,
+      "lines": ["41"],
+      "label": {
+        "x": 836,
+        "y": 376,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "north-27th-dudley",
+      "name": "27th & Dudley",
+      "x": 1000,
+      "y": 420,
+      "lines": ["27"],
+      "label": {
+        "x": 1026,
+        "y": 426,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "walmart-north",
+      "name": "North 27th Walmart",
+      "x": 1000,
+      "y": 240,
+      "lines": ["27", "41"],
+      "label": {
+        "x": 970,
+        "y": 230,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "folkways",
+      "name": "33rd & Folkways",
+      "x": 1080,
+      "y": 140,
+      "lines": ["27"],
+      "label": {
+        "x": 1080,
+        "y": 108,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fremont-49th",
+      "name": "49th & Fremont",
+      "x": 1250,
+      "y": 300,
+      "lines": ["41"],
+      "label": {
+        "x": 1250,
+        "y": 340,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "havelock",
+      "name": "Havelock",
+      "x": 1420,
+      "y": 220,
+      "lines": ["41"],
+      "label": {
+        "x": 1420,
+        "y": 188,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "vine-33rd",
+      "name": "33rd & Vine",
+      "x": 1100,
+      "y": 560,
+      "lines": ["49"],
+      "label": {
+        "x": 1124,
+        "y": 574,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "adams-50th",
+      "name": "50th & Adams",
+      "x": 1330,
+      "y": 360,
+      "lines": ["49"],
+      "label": {
+        "x": 1330,
+        "y": 400,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "adams-70th",
+      "name": "70th & Adams",
+      "x": 1500,
+      "y": 360,
+      "lines": ["49"],
+      "label": {
+        "x": 1500,
+        "y": 400,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart-85th",
+      "name": "North 85th Walmart",
+      "x": 1660,
+      "y": 280,
+      "lines": ["49"],
+      "label": {
+        "x": 1660,
+        "y": 248,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "o-25th",
+      "name": "25th & O",
+      "x": 980,
+      "y": 640,
+      "lines": ["44"],
+      "label": {
+        "x": 980,
+        "y": 614,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "gateway",
+      "name": "Gateway Mall",
+      "x": 1400,
+      "y": 640,
+      "lines": ["44"],
+      "label": {
+        "x": 1400,
+        "y": 612,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "scc",
+      "name": "Southeast Community College",
+      "x": 1660,
+      "y": 640,
+      "lines": ["44"],
+      "label": {
+        "x": 1660,
+        "y": 608,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "f-46th",
+      "name": "46th & F",
+      "x": 1220,
+      "y": 680,
+      "lines": ["53"],
+      "label": {
+        "x": 1220,
+        "y": 716,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "south-48th",
+      "name": "48th & South",
+      "x": 1120,
+      "y": 780,
+      "lines": ["40"],
+      "label": {
+        "x": 1120,
+        "y": 820,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "old-post-70th",
+      "name": "70th & Old Post",
+      "x": 1480,
+      "y": 780,
+      "lines": ["40"],
+      "label": {
+        "x": 1480,
+        "y": 754,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart-southeast",
+      "name": "Southeast Walmart",
+      "x": 1700,
+      "y": 1200,
+      "lines": ["40"],
+      "label": {
+        "x": 1700,
+        "y": 1246,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "edgewood",
+      "name": "Edgewood",
+      "x": 1380,
+      "y": 1020,
+      "lines": ["53"],
+      "label": {
+        "x": 1408,
+        "y": 1026,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "southpointe",
+      "name": "SouthPointe",
+      "x": 1160,
+      "y": 1180,
+      "lines": ["53"],
+      "label": {
+        "x": 1160,
+        "y": 1154,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "walmart-south",
+      "name": "South 27th Walmart",
+      "x": 1040,
+      "y": 1240,
+      "lines": ["13", "53"],
+      "label": {
+        "x": 1040,
+        "y": 1286,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "van-dorn-13th",
+      "name": "13th & Van Dorn",
+      "x": 794,
+      "y": 840,
+      "lines": ["13"],
+      "label": {
+        "x": 770,
+        "y": 846,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "galloway-14th",
+      "name": "14th & Galloway",
+      "x": 794,
+      "y": 1060,
+      "lines": ["13"],
+      "label": {
+        "x": 770,
+        "y": 1066,
+        "anchor": "end"
+      }
+    }
+  ],
+  "sequences": {
+    "13": ["downtown", "van-dorn-13th", "galloway-14th", "walmart-south"],
+    "27": ["downtown", "north-27th-dudley", "walmart-north", "folkways"],
+    "40": ["downtown", "south-48th", "old-post-70th", "walmart-southeast"],
+    "41": ["downtown", "knox-19th", "walmart-north", "fremont-49th", "havelock"],
+    "44": ["downtown", "o-25th", "gateway", "scc"],
+    "46": ["downtown", "west-q", "nw-48th", "arnold-heights"],
+    "49": ["downtown", "vine-33rd", "adams-50th", "adams-70th", "walmart-85th"],
+    "53": ["downtown", "f-46th", "edgewood", "southpointe", "walmart-south"]
+  },
+  "stationAliases": {
+    "id:1121": "downtown",
+    "id:1122": "downtown",
+    "id:1123": "downtown",
+    "id:1106": "west-q",
+    "id:570": "west-q",
+    "id:544": "nw-48th",
+    "id:578": "nw-48th",
+    "id:538": "arnold-heights",
+    "id:69": "knox-19th",
+    "id:176": "north-27th-dudley",
+    "id:182": "north-27th-dudley",
+    "id:480": "walmart-north",
+    "id:490": "walmart-north",
+    "id:13": "walmart-north",
+    "id:6": "folkways",
+    "id:62": "fremont-49th",
+    "id:58": "fremont-49th",
+    "id:36": "havelock",
+    "id:202": "vine-33rd",
+    "id:467": "vine-33rd",
+    "id:73": "adams-50th",
+    "id:79": "adams-50th",
+    "id:82": "adams-70th",
+    "id:83": "adams-70th",
+    "id:450": "walmart-85th",
+    "id:507": "o-25th",
+    "id:515": "o-25th",
+    "id:581": "gateway",
+    "id:478": "scc",
+    "id:788": "f-46th",
+    "id:811": "f-46th",
+    "id:359": "south-48th",
+    "id:358": "south-48th",
+    "id:383": "old-post-70th",
+    "id:384": "old-post-70th",
+    "id:445": "walmart-southeast",
+    "id:772": "edgewood",
+    "id:826": "edgewood",
+    "id:835": "southpointe",
+    "id:420": "walmart-south",
+    "id:421": "walmart-south",
+    "id:388": "van-dorn-13th",
+    "id:387": "van-dorn-13th",
+    "id:426": "galloway-14th",
+    "id:425": "galloway-14th"
+  },
+  "badges": [
+    {
+      "line": "13",
+      "num": "13",
+      "x": 794,
+      "y": 950,
+      "color": "#C2255C",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "27",
+      "num": "27",
+      "x": 970,
+      "y": 470,
+      "color": "#0B7FA3",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "40",
+      "num": "40",
+      "x": 1310,
+      "y": 780,
+      "color": "#B5730A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "41",
+      "num": "41",
+      "x": 794,
+      "y": 520,
+      "color": "#8E44C7",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "44",
+      "num": "44",
+      "x": 1200,
+      "y": 640,
+      "color": "#8A7A00",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "46",
+      "num": "46",
+      "x": 380,
+      "y": 460,
+      "color": "#1E7B34",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "49",
+      "num": "49",
+      "x": 1220,
+      "y": 440,
+      "color": "#805200",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "53",
+      "num": "53",
+      "x": 1380,
+      "y": 900,
+      "color": "#1971C2",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1900,
+      "minY": 0,
+      "maxY": 1400
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -96.789,
+    "refLonEast": -96.598,
+    "refXWest": 200,
+    "refXEast": 1700,
+    "refLatNorth": 40.866,
+    "refLatSouth": 40.729,
+    "refYNorth": 140,
+    "refYSouth": 1240
+  },
+  "stationIndex": [
+    {
+      "id": "downtown",
+      "schematicId": "downtown",
+      "name": "11th & L Transfer",
+      "lat": 40.81038,
+      "lon": -96.706328,
+      "lines": ["13", "27", "40", "41", "44", "46", "49", "53"],
+      "platformIds": ["1121", "1122", "1123"],
+      "departureRouteIds": [
+        "13",
+        "27",
+        "40",
+        "41",
+        "42",
+        "44",
+        "46",
+        "49",
+        "51",
+        "52",
+        "53",
+        "54",
+        "55",
+        "56"
+      ]
+    },
+    {
+      "id": "van-dorn-13th",
+      "schematicId": "van-dorn-13th",
+      "name": "13th & Van Dorn",
+      "lat": 40.784069,
+      "lon": -96.702848,
+      "lines": ["13"],
+      "platformIds": ["387", "388"],
+      "departureRouteIds": ["13"]
+    },
+    {
+      "id": "galloway-14th",
+      "schematicId": "galloway-14th",
+      "name": "14th & Galloway",
+      "lat": 40.752854,
+      "lon": -96.701746,
+      "lines": ["13"],
+      "platformIds": ["425", "426"],
+      "departureRouteIds": ["13"]
+    },
+    {
+      "id": "69",
+      "schematicId": "knox-19th",
+      "name": "19th & Knox",
+      "lat": 40.844538,
+      "lon": -96.693808,
+      "lines": ["41"],
+      "platformIds": ["69"],
+      "departureRouteIds": ["41"]
+    },
+    {
+      "id": "o-25th",
+      "schematicId": "o-25th",
+      "name": "25th & O",
+      "lat": 40.813642,
+      "lon": -96.684553,
+      "lines": ["44"],
+      "platformIds": ["507", "515"],
+      "departureRouteIds": ["44"]
+    },
+    {
+      "id": "north-27th-dudley",
+      "schematicId": "north-27th-dudley",
+      "name": "27th & Dudley",
+      "lat": 40.826963,
+      "lon": -96.682346,
+      "lines": ["27"],
+      "platformIds": ["176", "182"],
+      "departureRouteIds": ["24", "25", "27"]
+    },
+    {
+      "id": "6",
+      "schematicId": "folkways",
+      "name": "33rd & Folkways",
+      "lat": 40.865716,
+      "lon": -96.669526,
+      "lines": ["27"],
+      "platformIds": ["6"],
+      "departureRouteIds": ["27"]
+    },
+    {
+      "id": "vine-33rd",
+      "schematicId": "vine-33rd",
+      "name": "33rd & Vine",
+      "lat": 40.820992,
+      "lon": -96.672936,
+      "lines": ["49"],
+      "platformIds": ["202", "467"],
+      "departureRouteIds": ["49"]
+    },
+    {
+      "id": "f-46th",
+      "schematicId": "f-46th",
+      "name": "46th & F",
+      "lat": 40.804396,
+      "lon": -96.655463,
+      "lines": ["53"],
+      "platformIds": ["788", "811"],
+      "departureRouteIds": ["53"]
+    },
+    {
+      "id": "south-48th",
+      "schematicId": "south-48th",
+      "name": "48th & South",
+      "lat": 40.791591,
+      "lon": -96.653949,
+      "lines": ["40"],
+      "platformIds": ["358", "359"],
+      "departureRouteIds": ["40"]
+    },
+    {
+      "id": "fremont-49th",
+      "schematicId": "fremont-49th",
+      "name": "49th & Fremont",
+      "lat": 40.848587,
+      "lon": -96.652422,
+      "lines": ["41"],
+      "platformIds": ["58", "62"],
+      "departureRouteIds": ["41"]
+    },
+    {
+      "id": "adams-50th",
+      "schematicId": "adams-50th",
+      "name": "50th & Adams",
+      "lat": 40.842615,
+      "lon": -96.651342,
+      "lines": ["49"],
+      "platformIds": ["73", "79"],
+      "departureRouteIds": ["49"]
+    },
+    {
+      "id": "adams-70th",
+      "schematicId": "adams-70th",
+      "name": "70th & Adams",
+      "lat": 40.842489,
+      "lon": -96.624268,
+      "lines": ["49"],
+      "platformIds": ["82", "83"],
+      "departureRouteIds": ["49"]
+    },
+    {
+      "id": "old-post-70th",
+      "schematicId": "old-post-70th",
+      "name": "70th & Old Post",
+      "lat": 40.789555,
+      "lon": -96.624962,
+      "lines": ["40"],
+      "platformIds": ["383", "384"],
+      "departureRouteIds": ["40"]
+    },
+    {
+      "id": "538",
+      "schematicId": "arnold-heights",
+      "name": "Arnold Heights",
+      "lat": 40.857764,
+      "lon": -96.789074,
+      "lines": ["46"],
+      "platformIds": ["538"],
+      "departureRouteIds": ["46"]
+    },
+    {
+      "id": "edgewood",
+      "schematicId": "edgewood",
+      "name": "Edgewood",
+      "lat": 40.759455,
+      "lon": -96.640919,
+      "lines": ["53"],
+      "platformIds": ["772", "826"],
+      "departureRouteIds": ["53"]
+    },
+    {
+      "id": "581",
+      "schematicId": "gateway",
+      "name": "Gateway Mall",
+      "lat": 40.815959,
+      "lon": -96.637718,
+      "lines": ["44"],
+      "platformIds": ["581"],
+      "departureRouteIds": ["44", "48"]
+    },
+    {
+      "id": "36",
+      "schematicId": "havelock",
+      "name": "Havelock",
+      "lat": 40.85709,
+      "lon": -96.633427,
+      "lines": ["41"],
+      "platformIds": ["36"],
+      "departureRouteIds": ["41"]
+    },
+    {
+      "id": "walmart-north",
+      "schematicId": "walmart-north",
+      "name": "North 27th Walmart",
+      "lat": 40.859561,
+      "lon": -96.682146,
+      "lines": ["27", "41"],
+      "platformIds": ["13", "480", "490"],
+      "departureRouteIds": ["27", "41", "48"]
+    },
+    {
+      "id": "450",
+      "schematicId": "walmart-85th",
+      "name": "North 85th Walmart",
+      "lat": 40.849318,
+      "lon": -96.604339,
+      "lines": ["49"],
+      "platformIds": ["450"],
+      "departureRouteIds": ["49"]
+    },
+    {
+      "id": "nw-48th",
+      "schematicId": "nw-48th",
+      "name": "NW 48th & Madison",
+      "lat": 40.841145,
+      "lon": -96.787503,
+      "lines": ["46"],
+      "platformIds": ["544", "578"],
+      "departureRouteIds": ["46"]
+    },
+    {
+      "id": "walmart-south",
+      "schematicId": "walmart-south",
+      "name": "South 27th Walmart",
+      "lat": 40.729042,
+      "lon": -96.682696,
+      "lines": ["13", "53"],
+      "platformIds": ["420", "421"],
+      "departureRouteIds": ["13", "53"]
+    },
+    {
+      "id": "478",
+      "schematicId": "scc",
+      "name": "Southeast Community College",
+      "lat": 40.814893,
+      "lon": -96.600924,
+      "lines": ["44"],
+      "platformIds": ["478"],
+      "departureRouteIds": ["42", "44"]
+    },
+    {
+      "id": "445",
+      "schematicId": "walmart-southeast",
+      "name": "Southeast Walmart",
+      "lat": 40.735196,
+      "lon": -96.59805,
+      "lines": ["40"],
+      "platformIds": ["445"],
+      "departureRouteIds": ["40"]
+    },
+    {
+      "id": "835",
+      "schematicId": "southpointe",
+      "name": "SouthPointe",
+      "lat": 40.741761,
+      "lon": -96.678114,
+      "lines": ["53"],
+      "platformIds": ["835"],
+      "departureRouteIds": ["53"]
+    },
+    {
+      "id": "west-q",
+      "schematicId": "west-q",
+      "name": "West Q & Coddington",
+      "lat": 40.815592,
+      "lon": -96.750234,
+      "lines": ["46"],
+      "platformIds": ["1106", "570"],
+      "departureRouteIds": ["46"]
+    }
+  ]
+}
