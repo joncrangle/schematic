@@ -828,6 +828,14 @@ pub fn parse_registry_config_with_secrets(
                                             "noticeBlocks routes requires routeNames".into()
                                         );
                                     }
+                                    if blocks.route_line
+                                        && (route_names.is_empty()
+                                            || !blocks.labelled_dates
+                                            || blocks.routes.is_some()
+                                            || blocks.title_routes)
+                                    {
+                                        return Err("noticeBlocks routeLine requires routeNames and labelledDates, without routes or titleRoutes".into());
+                                    }
                                     if blocks.title_routes && route_names.is_empty() {
                                         return Err(
                                             "noticeBlocks titleRoutes requires routeNames".into()
@@ -1560,7 +1568,7 @@ mod tests {
         let registry = parse_registry_config(valid, None, None).expect("declared list");
         assert!(matches!(
             &registry.feeds[0].parser,
-            ConfiguredParser::NoticeList { list, .. } if list.items == "data"
+            ConfiguredParser::NoticeList { list, .. } if list.items.as_deref() == Some("data")
         ));
         for (from, to) in [
             (

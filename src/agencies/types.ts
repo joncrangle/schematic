@@ -612,6 +612,10 @@ const NoticeBlocksSchema = Schema.Struct({
   routes: Schema.optional(BlockSelectorSchema),
   /** Reads `Route N` from the title of a notice without labels. */
   titleRoutes: Schema.optional(Schema.Literal(true)),
+  /** Times a notice from its own `Start Date:` and `End Date:` lines, and nothing else. */
+  labelledDates: Schema.optional(Schema.Literal(true)),
+  /** Reads route names, resolved through `routeNames`, from the lines above `Start Date:`. */
+  routeLine: Schema.optional(Schema.Literal(true)),
   /** The response is a bare fragment, led by a `start | served | end` comment. */
   fragment: Schema.optional(Schema.Literal(true)),
   /** Moves notices published longer ago to the `notice-blocks-archive` category. */
@@ -633,7 +637,8 @@ const NoticeListSchema = Schema.Struct({
       action: Schema.String.check(Schema.isPattern(/^\w+$/)),
     }),
   ),
-  items: FieldPathSchema,
+  /** Absent when the response is itself the list. */
+  items: Schema.optional(FieldPathSchema),
   id: FieldPathSchema,
   title: FieldPathSchema,
   description: Schema.optional(FieldPathSchema),
@@ -930,6 +935,14 @@ export const AlertSourceSchema = Schema.Union([
         return { path: ["noticeBlocks", "routes"], issue: "requires routeNames" };
       if (source.noticeBlocks?.titleRoutes && source.routeNames === undefined)
         return { path: ["noticeBlocks", "titleRoutes"], issue: "requires routeNames" };
+      if (source.noticeBlocks?.routeLine) {
+        const { labelledDates, routes, titleRoutes } = source.noticeBlocks;
+        if (source.routeNames === undefined || !labelledDates || routes || titleRoutes)
+          return {
+            path: ["noticeBlocks", "routeLine"],
+            issue: "requires routeNames and labelledDates, without routes or titleRoutes",
+          };
+      }
       if (
         source.routeNames !== undefined &&
         ![
