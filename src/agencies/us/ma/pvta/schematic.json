@@ -1,0 +1,1313 @@
+{
+  "viewBoxWidth": 1440,
+  "viewBoxHeight": 1380,
+  "lines": [
+    {
+      "id": "R10",
+      "name": "Westfield – Springfield",
+      "color": "#EE3B32",
+      "points": [
+        {
+          "x": 700,
+          "y": 1134
+        },
+        {
+          "x": 200,
+          "y": 1134
+        },
+        {
+          "x": 100,
+          "y": 1034
+        }
+      ]
+    },
+    {
+      "id": "P20",
+      "name": "Holyoke – Springfield via Holyoke Mall",
+      "color": "#7E0A6D",
+      "points": [
+        {
+          "x": 700,
+          "y": 1120
+        },
+        {
+          "x": 560,
+          "y": 1120
+        },
+        {
+          "x": 500,
+          "y": 1060
+        },
+        {
+          "x": 500,
+          "y": 860
+        },
+        {
+          "x": 600,
+          "y": 760
+        },
+        {
+          "x": 640,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "P21",
+      "name": "Holyoke – Springfield via Chicopee",
+      "color": "#B565A7",
+      "points": [
+        {
+          "x": 700,
+          "y": 1120
+        },
+        {
+          "x": 700,
+          "y": 974
+        },
+        {
+          "x": 768,
+          "y": 906
+        },
+        {
+          "x": 768,
+          "y": 888
+        },
+        {
+          "x": 640,
+          "y": 760
+        }
+      ]
+    },
+    {
+      "id": "B7",
+      "name": "State Street – Boston Road",
+      "color": "#00467E",
+      "points": [
+        {
+          "x": 700,
+          "y": 1134
+        },
+        {
+          "x": 1100,
+          "y": 1134
+        },
+        {
+          "x": 1240,
+          "y": 994
+        }
+      ]
+    },
+    {
+      "id": "G2",
+      "name": "Carew – East Springfield – Belmont",
+      "color": "#6CBF4B",
+      "points": [
+        {
+          "x": 980,
+          "y": 980
+        },
+        {
+          "x": 840,
+          "y": 1120
+        },
+        {
+          "x": 700,
+          "y": 1120
+        },
+        {
+          "x": 700,
+          "y": 1206
+        },
+        {
+          "x": 794,
+          "y": 1300
+        },
+        {
+          "x": 1000,
+          "y": 1300
+        }
+      ]
+    },
+    {
+      "id": "G1",
+      "name": "Chicopee – Springfield – Sumner",
+      "color": "#00A94E",
+      "points": [
+        {
+          "x": 960,
+          "y": 800
+        },
+        {
+          "x": 960,
+          "y": 860
+        },
+        {
+          "x": 900,
+          "y": 920
+        },
+        {
+          "x": 774,
+          "y": 920
+        },
+        {
+          "x": 714,
+          "y": 980
+        },
+        {
+          "x": 714,
+          "y": 1200
+        },
+        {
+          "x": 774,
+          "y": 1260
+        },
+        {
+          "x": 1000,
+          "y": 1260
+        }
+      ]
+    },
+    {
+      "id": "B48",
+      "name": "Northampton – Holyoke via Route 5",
+      "color": "#4A90D9",
+      "points": [
+        {
+          "x": 640,
+          "y": 760
+        },
+        {
+          "x": 640,
+          "y": 600
+        },
+        {
+          "x": 480,
+          "y": 440
+        }
+      ]
+    },
+    {
+      "id": "B43",
+      "name": "Northampton – Hadley – Amherst",
+      "color": "#0067B1",
+      "points": [
+        {
+          "x": 480,
+          "y": 440
+        },
+        {
+          "x": 600,
+          "y": 320
+        },
+        {
+          "x": 1028,
+          "y": 320
+        },
+        {
+          "x": 1028,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "38",
+      "name": "Mount Holyoke – UMass",
+      "color": "#7E0A6D",
+      "points": [
+        {
+          "x": 740,
+          "y": 640
+        },
+        {
+          "x": 986,
+          "y": 394
+        },
+        {
+          "x": 986,
+          "y": 240
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "name": "Sunderland – South Amherst",
+      "color": "#EF4E91",
+      "points": [
+        {
+          "x": 1000,
+          "y": 430
+        },
+        {
+          "x": 1000,
+          "y": 170
+        },
+        {
+          "x": 910,
+          "y": 80
+        },
+        {
+          "x": 820,
+          "y": 80
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "name": "North Amherst – Old Belchertown Rd",
+      "color": "#FBB033",
+      "points": [
+        {
+          "x": 1180,
+          "y": 406
+        },
+        {
+          "x": 1094,
+          "y": 320
+        },
+        {
+          "x": 1014,
+          "y": 320
+        },
+        {
+          "x": 1014,
+          "y": 150
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "union-station",
+      "name": "Union Station",
+      "x": 707,
+      "y": 1127,
+      "lines": ["G1", "G2", "B7", "R10", "P20", "P21"],
+      "label": {
+        "x": 681,
+        "y": 1101,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "htc",
+      "name": "Holyoke Transportation Center",
+      "x": 640,
+      "y": 760,
+      "lines": ["P20", "P21", "B48"],
+      "label": {
+        "x": 670,
+        "y": 754,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "northampton",
+      "name": "Northampton",
+      "x": 480,
+      "y": 440,
+      "lines": ["B48", "B43"],
+      "label": {
+        "x": 452,
+        "y": 440,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "park-elm",
+      "name": "West Springfield",
+      "x": 590,
+      "y": 1127,
+      "lines": ["R10", "P20"],
+      "label": {
+        "x": 590,
+        "y": 1171,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "westfield-walmart",
+      "name": "Westfield Walmart",
+      "x": 430,
+      "y": 1134,
+      "lines": ["R10"],
+      "label": {
+        "x": 430,
+        "y": 1174,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "westfield",
+      "name": "Westfield Center",
+      "x": 250,
+      "y": 1134,
+      "lines": ["R10"],
+      "label": {
+        "x": 250,
+        "y": 1174,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wsu",
+      "name": "Westfield State University",
+      "x": 100,
+      "y": 1034,
+      "lines": ["R10"],
+      "label": {
+        "x": 84,
+        "y": 1006,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "riverdale",
+      "name": "Riverdale Shops",
+      "x": 500,
+      "y": 1000,
+      "lines": ["P20"],
+      "label": {
+        "x": 472,
+        "y": 1000,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "holyoke-mall",
+      "name": "Holyoke Mall",
+      "x": 500,
+      "y": 890,
+      "lines": ["P20"],
+      "label": {
+        "x": 472,
+        "y": 890,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "baystate",
+      "name": "Baystate Medical Center",
+      "x": 707,
+      "y": 1040,
+      "lines": ["G1", "P21"],
+      "label": {
+        "x": 735,
+        "y": 1040,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "chicopee-center",
+      "name": "Chicopee Center",
+      "x": 774,
+      "y": 913,
+      "lines": ["G1", "P21"],
+      "label": {
+        "x": 804,
+        "y": 947,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "chicopee-big-y",
+      "name": "Chicopee Big Y",
+      "x": 960,
+      "y": 800,
+      "lines": ["G1"],
+      "label": {
+        "x": 988,
+        "y": 800,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "x-main",
+      "name": "Main & Mill",
+      "x": 707,
+      "y": 1190,
+      "lines": ["G1", "G2"],
+      "label": {
+        "x": 735,
+        "y": 1194,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "five-town",
+      "name": "Five Town Plaza",
+      "x": 1000,
+      "y": 1260,
+      "lines": ["G1"],
+      "label": {
+        "x": 1028,
+        "y": 1256,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "east-longmeadow",
+      "name": "East Longmeadow",
+      "x": 1000,
+      "y": 1300,
+      "lines": ["G2"],
+      "label": {
+        "x": 1028,
+        "y": 1304,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "memorial-park",
+      "name": "Memorial Industrial Park",
+      "x": 980,
+      "y": 980,
+      "lines": ["G2"],
+      "label": {
+        "x": 1008,
+        "y": 980,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mason-square",
+      "name": "Mason Square",
+      "x": 900,
+      "y": 1134,
+      "lines": ["B7"],
+      "label": {
+        "x": 900,
+        "y": 1174,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "boston-rd",
+      "name": "State & Boston Rd",
+      "x": 1060,
+      "y": 1134,
+      "lines": ["B7"],
+      "label": {
+        "x": 1060,
+        "y": 1102,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "eastfield",
+      "name": "Eastfield Mall",
+      "x": 1180,
+      "y": 1054,
+      "lines": ["B7"],
+      "label": {
+        "x": 1208,
+        "y": 1054,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "wilbraham",
+      "name": "Wilbraham Big Y",
+      "x": 1240,
+      "y": 994,
+      "lines": ["B7"],
+      "label": {
+        "x": 1268,
+        "y": 994,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hadley",
+      "name": "Hadley Center",
+      "x": 660,
+      "y": 320,
+      "lines": ["B43"],
+      "label": {
+        "x": 660,
+        "y": 288,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "hampshire-mall",
+      "name": "Hampshire Mall",
+      "x": 840,
+      "y": 320,
+      "lines": ["B43"],
+      "label": {
+        "x": 840,
+        "y": 288,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "amherst-center",
+      "name": "Amherst Center",
+      "x": 1007,
+      "y": 320,
+      "lines": ["B43", "38", "31", "30"],
+      "label": {
+        "x": 1047,
+        "y": 300,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "umass",
+      "name": "UMass",
+      "x": 1007,
+      "y": 240,
+      "lines": ["B43", "38", "31", "30"],
+      "label": {
+        "x": 1047,
+        "y": 240,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "mount-holyoke",
+      "name": "Mount Holyoke College",
+      "x": 740,
+      "y": 640,
+      "lines": ["38"],
+      "label": {
+        "x": 768,
+        "y": 650,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hampshire-college",
+      "name": "Hampshire College",
+      "x": 880,
+      "y": 500,
+      "lines": ["38"],
+      "label": {
+        "x": 908,
+        "y": 506,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "boulders",
+      "name": "The Boulders",
+      "x": 1000,
+      "y": 430,
+      "lines": ["31"],
+      "label": {
+        "x": 1028,
+        "y": 436,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "belchertown-rd",
+      "name": "Old Belchertown Road",
+      "x": 1180,
+      "y": 406,
+      "lines": ["30"],
+      "label": {
+        "x": 1208,
+        "y": 406,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "puffton",
+      "name": "Puffton Village",
+      "x": 1014,
+      "y": 165,
+      "lines": ["30"],
+      "label": {
+        "x": 1042,
+        "y": 165,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "north-amherst",
+      "name": "North Amherst",
+      "x": 950,
+      "y": 120,
+      "lines": ["31"],
+      "label": {
+        "x": 978,
+        "y": 110,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "sunderland",
+      "name": "Sunderland",
+      "x": 820,
+      "y": 80,
+      "lines": ["31"],
+      "label": {
+        "x": 792,
+        "y": 80,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "G1": ["chicopee-big-y", "chicopee-center", "baystate", "union-station", "x-main", "five-town"],
+    "G2": ["memorial-park", "union-station", "x-main", "east-longmeadow"],
+    "B7": ["union-station", "mason-square", "boston-rd", "eastfield", "wilbraham"],
+    "R10": ["union-station", "park-elm", "westfield-walmart", "westfield", "wsu"],
+    "P20": ["union-station", "park-elm", "riverdale", "holyoke-mall", "htc"],
+    "P21": ["union-station", "baystate", "chicopee-center", "htc"],
+    "B48": ["htc", "northampton"],
+    "B43": ["northampton", "hadley", "hampshire-mall", "amherst-center", "umass"],
+    "38": ["mount-holyoke", "hampshire-college", "amherst-center", "umass"],
+    "31": ["boulders", "amherst-center", "umass", "north-amherst", "sunderland"],
+    "30": ["belchertown-rd", "amherst-center", "umass", "puffton"]
+  },
+  "stationAliases": {
+    "id:1002": "baystate",
+    "id:1006": "baystate",
+    "id:1027": "westfield",
+    "id:1033": "westfield",
+    "id:105": "amherst-center",
+    "id:1051": "baystate",
+    "id:1053": "baystate",
+    "id:1066": "baystate",
+    "id:1068": "baystate",
+    "id:1077": "baystate",
+    "id:1081": "baystate",
+    "id:1093": "baystate",
+    "id:1097": "baystate",
+    "id:110": "amherst-center",
+    "id:1104": "baystate",
+    "id:1109": "baystate",
+    "id:112": "amherst-center",
+    "id:113": "amherst-center",
+    "id:116": "amherst-center",
+    "id:1253": "mason-square",
+    "id:1263": "mason-square",
+    "id:1273": "mason-square",
+    "id:1281": "mason-square",
+    "id:1299": "mason-square",
+    "id:1309": "mason-square",
+    "id:1314": "mason-square",
+    "id:1352": "westfield-walmart",
+    "id:1355": "park-elm",
+    "id:1371": "park-elm",
+    "id:1379": "park-elm",
+    "id:1380": "park-elm",
+    "id:1391": "park-elm",
+    "id:1392": "park-elm",
+    "id:1399": "park-elm",
+    "id:140": "hampshire-mall",
+    "id:1409": "park-elm",
+    "id:142": "hampshire-mall",
+    "id:1428": "park-elm",
+    "id:148": "belchertown-rd",
+    "id:153": "boulders",
+    "id:1545": "x-main",
+    "id:1562": "x-main",
+    "id:1565": "x-main",
+    "id:1567": "five-town",
+    "id:157": "boulders",
+    "id:1585": "x-main",
+    "id:1600": "x-main",
+    "id:1652": "x-main",
+    "id:1655": "x-main",
+    "id:1661": "five-town",
+    "id:1671": "x-main",
+    "id:171": "hadley",
+    "id:172": "hadley",
+    "id:174": "hadley",
+    "id:1805": "east-longmeadow",
+    "id:1812": "east-longmeadow",
+    "id:2000": "hampshire-college",
+    "id:2001": "hampshire-college",
+    "id:236": "hampshire-college",
+    "id:251": "northampton",
+    "id:254": "northampton",
+    "id:260": "northampton",
+    "id:261": "northampton",
+    "id:29": "north-amherst",
+    "id:30": "north-amherst",
+    "id:31": "north-amherst",
+    "id:32": "north-amherst",
+    "id:329": "mount-holyoke",
+    "id:333": "mount-holyoke",
+    "id:336": "mount-holyoke",
+    "id:338": "mount-holyoke",
+    "id:34": "puffton",
+    "id:35": "puffton",
+    "id:387": "htc",
+    "id:4303": "hampshire-mall",
+    "id:5101": "union-station",
+    "id:5102": "union-station",
+    "id:5103": "union-station",
+    "id:5104": "union-station",
+    "id:5105": "union-station",
+    "id:5106": "union-station",
+    "id:5107": "union-station",
+    "id:5108": "union-station",
+    "id:5109": "union-station",
+    "id:5110": "union-station",
+    "id:5111": "union-station",
+    "id:5112": "union-station",
+    "id:5113": "union-station",
+    "id:5114": "union-station",
+    "id:5115": "union-station",
+    "id:5116": "union-station",
+    "id:5117": "union-station",
+    "id:585": "chicopee-big-y",
+    "id:588": "chicopee-big-y",
+    "id:600": "chicopee-big-y",
+    "id:6032": "chicopee-center",
+    "id:604": "chicopee-big-y",
+    "id:6093": "holyoke-mall",
+    "id:6140": "hampshire-mall",
+    "id:6260": "northampton",
+    "id:637": "holyoke-mall",
+    "id:638": "holyoke-mall",
+    "id:6410": "mason-square",
+    "id:6413": "westfield",
+    "id:6434": "memorial-park",
+    "id:7": "sunderland",
+    "id:7043": "hampshire-mall",
+    "id:71": "umass",
+    "id:72": "umass",
+    "id:727": "chicopee-center",
+    "id:73": "umass",
+    "id:731": "chicopee-center",
+    "id:733": "chicopee-center",
+    "id:737": "chicopee-center",
+    "id:7420": "wilbraham",
+    "id:746": "chicopee-center",
+    "id:747": "chicopee-center",
+    "id:75": "umass",
+    "id:752": "chicopee-center",
+    "id:756": "chicopee-center",
+    "id:761": "chicopee-center",
+    "id:766": "chicopee-center",
+    "id:768": "chicopee-center",
+    "id:77": "umass",
+    "id:78": "umass",
+    "id:797": "eastfield",
+    "id:803": "memorial-park",
+    "id:8110": "eastfield",
+    "id:850": "memorial-park",
+    "id:8888": "westfield",
+    "id:891": "riverdale",
+    "id:897": "wsu",
+    "id:9": "sunderland",
+    "id:9086": "htc",
+    "id:9087": "htc",
+    "id:9088": "htc",
+    "id:9089": "htc",
+    "id:9096": "htc",
+    "id:9097": "htc",
+    "id:9098": "htc",
+    "id:926": "riverdale",
+    "id:930": "riverdale",
+    "id:949": "riverdale",
+    "id:95": "amherst-center",
+    "id:953": "riverdale",
+    "id:96": "amherst-center",
+    "id:974": "boston-rd",
+    "id:975": "boston-rd",
+    "id:982": "boston-rd",
+    "id:989": "boston-rd",
+    "id:990": "boston-rd",
+    "id:995": "boston-rd",
+    "id:999": "boston-rd"
+  },
+  "badges": [
+    {
+      "line": "R10",
+      "num": "R10",
+      "x": 330,
+      "y": 1106,
+      "color": "#EE3B32",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "P20",
+      "num": "P20",
+      "x": 470,
+      "y": 960,
+      "color": "#7E0A6D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "P21",
+      "num": "P21",
+      "x": 690,
+      "y": 846,
+      "color": "#B565A7",
+      "textColor": "#000000"
+    },
+    {
+      "line": "B7",
+      "num": "B7",
+      "x": 1000,
+      "y": 1162,
+      "color": "#00467E",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "G2",
+      "num": "G2",
+      "x": 955,
+      "y": 1040,
+      "color": "#6CBF4B",
+      "textColor": "#000000"
+    },
+    {
+      "line": "G1",
+      "num": "G1",
+      "x": 880,
+      "y": 892,
+      "color": "#00A94E",
+      "textColor": "#000000"
+    },
+    {
+      "line": "B48",
+      "num": "B48",
+      "x": 612,
+      "y": 680,
+      "color": "#4A90D9",
+      "textColor": "#000000"
+    },
+    {
+      "line": "B43",
+      "num": "B43",
+      "x": 750,
+      "y": 348,
+      "color": "#0067B1",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "38",
+      "num": "38",
+      "x": 850,
+      "y": 570,
+      "color": "#7E0A6D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "31",
+      "num": "31",
+      "x": 860,
+      "y": 54,
+      "color": "#EF4E91",
+      "textColor": "#000000"
+    },
+    {
+      "line": "30",
+      "num": "30",
+      "x": 1120,
+      "y": 380,
+      "color": "#FBB033",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1440,
+      "minY": 0,
+      "maxY": 1380
+    },
+    "minZoom": 0.5,
+    "maxZoom": 4
+  },
+  "geoProjection": {
+    "refLonWest": -72.63316,
+    "refLonEast": -72.519759,
+    "refXWest": 480,
+    "refXEast": 1007,
+    "refLatNorth": 42.387151,
+    "refLatSouth": 42.106129,
+    "refYNorth": 240,
+    "refYSouth": 1127
+  },
+  "stationIndex": [
+    {
+      "id": "amherst-center",
+      "schematicId": "amherst-center",
+      "name": "Amherst Center",
+      "lat": 42.375886,
+      "lon": -72.516554,
+      "lines": ["30", "31", "38", "B43"],
+      "platformIds": ["105", "110", "112", "113", "116", "95", "96"],
+      "departureRouteIds": ["30", "31", "33", "38", "45", "938", "943", "AG", "B43", "B79"]
+    },
+    {
+      "id": "baystate",
+      "schematicId": "baystate",
+      "name": "Baystate Medical Center",
+      "lat": 42.123712,
+      "lon": -72.603921,
+      "lines": ["G1", "P21"],
+      "platformIds": [
+        "1002",
+        "1006",
+        "1051",
+        "1053",
+        "1066",
+        "1068",
+        "1077",
+        "1081",
+        "1093",
+        "1097",
+        "1104",
+        "1109"
+      ],
+      "departureRouteIds": ["801", "802", "803", "805", "821", "892", "G102", "P21"]
+    },
+    {
+      "id": "chicopee-big-y",
+      "schematicId": "chicopee-big-y",
+      "name": "Chicopee Big Y",
+      "lat": 42.174269,
+      "lon": -72.578591,
+      "lines": ["G1"],
+      "platformIds": ["585", "588", "600", "604"],
+      "departureRouteIds": ["G102", "G19", "R22", "X90"]
+    },
+    {
+      "id": "chicopee-center",
+      "schematicId": "chicopee-center",
+      "name": "Chicopee Center",
+      "lat": 42.148086,
+      "lon": -72.602978,
+      "lines": ["G1", "P21"],
+      "platformIds": [
+        "6032",
+        "727",
+        "731",
+        "733",
+        "737",
+        "746",
+        "747",
+        "752",
+        "756",
+        "761",
+        "766",
+        "768"
+      ],
+      "departureRouteIds": ["G102", "P21"]
+    },
+    {
+      "id": "east-longmeadow",
+      "schematicId": "east-longmeadow",
+      "name": "East Longmeadow",
+      "lat": 42.079814,
+      "lon": -72.527423,
+      "lines": ["G2"],
+      "platformIds": ["1805", "1812"],
+      "departureRouteIds": ["G2", "X90", "X94"]
+    },
+    {
+      "id": "eastfield",
+      "schematicId": "eastfield",
+      "name": "Eastfield Mall",
+      "lat": 42.142043,
+      "lon": -72.491856,
+      "lines": ["B7"],
+      "platformIds": ["797", "8110"],
+      "departureRouteIds": ["B17", "B7"]
+    },
+    {
+      "id": "five-town",
+      "schematicId": "five-town",
+      "name": "Five Town Plaza",
+      "lat": 42.096208,
+      "lon": -72.500006,
+      "lines": ["G1"],
+      "platformIds": ["1567", "1661"],
+      "departureRouteIds": ["G101", "X94"]
+    },
+    {
+      "id": "hadley",
+      "schematicId": "hadley",
+      "name": "Hadley Center",
+      "lat": 42.342357,
+      "lon": -72.588675,
+      "lines": ["B43"],
+      "platformIds": ["171", "172", "174"],
+      "departureRouteIds": ["B43"]
+    },
+    {
+      "id": "hampshire-college",
+      "schematicId": "hampshire-college",
+      "name": "Hampshire College",
+      "lat": 42.326132,
+      "lon": -72.530289,
+      "lines": ["38"],
+      "platformIds": ["2000", "2001", "236"],
+      "departureRouteIds": ["38", "39"]
+    },
+    {
+      "id": "hampshire-mall",
+      "schematicId": "hampshire-mall",
+      "name": "Hampshire Mall",
+      "lat": 42.355901,
+      "lon": -72.55013,
+      "lines": ["B43"],
+      "platformIds": ["140", "142", "4303", "6140", "7043"],
+      "departureRouteIds": ["31", "39", "943", "B43"]
+    },
+    {
+      "id": "holyoke-mall",
+      "schematicId": "holyoke-mall",
+      "name": "Holyoke Mall",
+      "lat": 42.167936,
+      "lon": -72.640007,
+      "lines": ["P20"],
+      "platformIds": ["6093", "637", "638"],
+      "departureRouteIds": ["G73", "P20", "R24", "R29", "R41"]
+    },
+    {
+      "id": "htc",
+      "schematicId": "htc",
+      "name": "Holyoke Transportation Center",
+      "lat": 42.206937,
+      "lon": -72.607659,
+      "lines": ["B48", "P20", "P21"],
+      "platformIds": ["387", "9086", "9087", "9088", "9089", "9096", "9097", "9098"],
+      "departureRouteIds": [
+        "824",
+        "921",
+        "B23",
+        "B48",
+        "B49",
+        "G19",
+        "P20",
+        "P21",
+        "R22",
+        "R24",
+        "R29"
+      ]
+    },
+    {
+      "id": "x-main",
+      "schematicId": "x-main",
+      "name": "Main & Mill",
+      "lat": 42.097078,
+      "lon": -72.582212,
+      "lines": ["G1", "G2"],
+      "platformIds": ["1545", "1562", "1565", "1585", "1600", "1652", "1655", "1671"],
+      "departureRouteIds": ["801", "802", "805", "892", "G101", "G2", "X92"]
+    },
+    {
+      "id": "mason-square",
+      "schematicId": "mason-square",
+      "name": "Mason Square",
+      "lat": 42.113347,
+      "lon": -72.558753,
+      "lines": ["B7"],
+      "platformIds": ["1253", "1263", "1273", "1281", "1299", "1309", "1314", "6410"],
+      "departureRouteIds": ["801", "802", "803", "804", "805", "821", "892", "B17", "B7"]
+    },
+    {
+      "id": "memorial-park",
+      "schematicId": "memorial-park",
+      "name": "Memorial Industrial Park",
+      "lat": 42.138899,
+      "lon": -72.547811,
+      "lines": ["G2"],
+      "platformIds": ["6434", "803", "850"],
+      "departureRouteIds": ["G2", "X92"]
+    },
+    {
+      "id": "mount-holyoke",
+      "schematicId": "mount-holyoke",
+      "name": "Mount Holyoke College",
+      "lat": 42.257632,
+      "lon": -72.575847,
+      "lines": ["38"],
+      "platformIds": ["329", "333", "336", "338"],
+      "departureRouteIds": ["38", "938", "939", "R29"]
+    },
+    {
+      "id": "north-amherst",
+      "schematicId": "north-amherst",
+      "name": "North Amherst",
+      "lat": 42.409592,
+      "lon": -72.534615,
+      "lines": ["31"],
+      "platformIds": ["29", "30", "31", "32"],
+      "departureRouteIds": ["31", "33", "46"]
+    },
+    {
+      "id": "northampton",
+      "schematicId": "northampton",
+      "name": "Northampton",
+      "lat": 42.319578,
+      "lon": -72.63759,
+      "lines": ["B43", "B48"],
+      "platformIds": ["251", "254", "6260"],
+      "departureRouteIds": [
+        "39",
+        "939",
+        "943",
+        "B43",
+        "B48",
+        "G47",
+        "G73",
+        "NE60",
+        "R41",
+        "R42",
+        "R44"
+      ]
+    },
+    {
+      "id": "148",
+      "schematicId": "belchertown-rd",
+      "name": "Old Belchertown Road",
+      "lat": 42.353477,
+      "lon": -72.476203,
+      "lines": ["30"],
+      "platformIds": ["148"],
+      "departureRouteIds": ["30"]
+    },
+    {
+      "id": "puffton",
+      "schematicId": "puffton",
+      "name": "Puffton Village",
+      "lat": 42.405876,
+      "lon": -72.532485,
+      "lines": ["30"],
+      "platformIds": ["34", "35"],
+      "departureRouteIds": ["30", "31"]
+    },
+    {
+      "id": "riverdale",
+      "schematicId": "riverdale",
+      "name": "Riverdale Shops",
+      "lat": 42.132913,
+      "lon": -72.625742,
+      "lines": ["P20"],
+      "platformIds": ["891", "926", "930", "949", "953"],
+      "departureRouteIds": ["P20"]
+    },
+    {
+      "id": "boston-rd",
+      "schematicId": "boston-rd",
+      "name": "State & Boston Rd",
+      "lat": 42.126326,
+      "lon": -72.532669,
+      "lines": ["B7"],
+      "platformIds": ["974", "975", "982", "989", "990", "995", "999"],
+      "departureRouteIds": ["B7"]
+    },
+    {
+      "id": "sunderland",
+      "schematicId": "sunderland",
+      "name": "Sunderland",
+      "lat": 42.459332,
+      "lon": -72.578462,
+      "lines": ["31"],
+      "platformIds": ["7", "9"],
+      "departureRouteIds": ["31", "46", "AG"]
+    },
+    {
+      "id": "boulders",
+      "schematicId": "boulders",
+      "name": "The Boulders",
+      "lat": 42.350472,
+      "lon": -72.530259,
+      "lines": ["31"],
+      "platformIds": ["153", "157"],
+      "departureRouteIds": ["31"]
+    },
+    {
+      "id": "umass",
+      "schematicId": "umass",
+      "name": "UMass",
+      "lat": 42.38782,
+      "lon": -72.523929,
+      "lines": ["30", "31", "38", "B43"],
+      "platformIds": ["71", "72", "73", "75", "77", "78"],
+      "departureRouteIds": [
+        "30",
+        "31",
+        "33",
+        "34",
+        "35",
+        "38",
+        "45",
+        "46",
+        "666",
+        "938",
+        "943",
+        "AG",
+        "B43",
+        "B79"
+      ]
+    },
+    {
+      "id": "park-elm",
+      "schematicId": "park-elm",
+      "name": "West Springfield",
+      "lat": 42.108008,
+      "lon": -72.623747,
+      "lines": ["P20", "R10"],
+      "platformIds": ["1355", "1371", "1379", "1380", "1391", "1392", "1399", "1409", "1428"],
+      "departureRouteIds": ["P20", "R10"]
+    },
+    {
+      "id": "westfield",
+      "schematicId": "westfield",
+      "name": "Westfield Center",
+      "lat": 42.120344,
+      "lon": -72.752822,
+      "lines": ["R10"],
+      "platformIds": ["1027", "1033", "6413", "8888"],
+      "departureRouteIds": ["B23", "G47", "R10"]
+    },
+    {
+      "id": "897",
+      "schematicId": "wsu",
+      "name": "Westfield State University",
+      "lat": 42.130725,
+      "lon": -72.796658,
+      "lines": ["R10"],
+      "platformIds": ["897"],
+      "departureRouteIds": ["R10"]
+    },
+    {
+      "id": "1352",
+      "schematicId": "westfield-walmart",
+      "name": "Westfield Walmart",
+      "lat": 42.107441,
+      "lon": -72.708162,
+      "lines": ["R10"],
+      "platformIds": ["1352"],
+      "departureRouteIds": ["R10"]
+    },
+    {
+      "id": "7420",
+      "schematicId": "wilbraham",
+      "name": "Wilbraham Big Y",
+      "lat": 42.149262,
+      "lon": -72.472789,
+      "lines": ["B7"],
+      "platformIds": ["7420"],
+      "departureRouteIds": ["B17", "B7", "WS62"]
+    }
+  ]
+}
