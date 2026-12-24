@@ -35,6 +35,7 @@ trip, and station-arrival feeds. Every feed declares `kind`, `url`, and
 | `station_timetables`    | Hub departure and arrival boards; see [station timetables](#station-timetables)                                        |
 | `ferry_sailing_boards`  | Per-terminal JSON sailing boards; see [ferry sailing boards](#ferry-sailing-boards)                                    |
 | `ferry_vessel_sailings` | A ferry timetable, its cancellations and live boats; see [ferry vessel sailings](#ferry-vessel-sailings)               |
+| `buswhere`              | BusWhere rider JSON, one document a route; see [BusWhere](#buswhere-rider-json)                                        |
 | `passio_boards`         | PassioGo per-stop boards beside GTFS-RT vehicles; see [Passio stop boards](#passio-stop-boards)                        |
 | `cadavl_swiv`           | Cadavl SWIV rider JSON: one vehicle document and per-stop boards; see [Cadavl SWIV](#cadavl-swiv)                      |
 | `peak_transit`          | Peak Transit rider JSON: ETA pairs and vehicle positions; see [Peak Transit](#peak-transit-rider-json)                 |
@@ -1985,6 +1986,28 @@ its route has, or else from its position. Route 0 is a bus between trips.
 
 An error answer repeats the requested address with its key, so never log or show one. The URL must
 use HTTPS.
+
+## BusWhere rider JSON
+
+The `buswhere` feed kind reads `<url>/routes/<slug>.json`, the document behind each BusWhere route
+page. It names no route or stop, so the manifest lists every slug with its static route and a
+BusWhere-to-static stop table, built from the `stops` in the route page's `Maps.data`.
+
+```json
+{
+  "kind": "buswhere",
+  "format": "json",
+  "url": "https://buswhere.com/<organization>",
+  "routes": [{ "routeId": "<static route_id>", "slug": "<slug>", "stops": { "<id>": "<stop_id>" } }]
+}
+```
+
+A route that is not running is left out of the operator's route list, and its `.json` address answers
+with a redirect to another route, which reads as no times. A renamed slug reads the same way, so compare
+the slugs with the route list when an operator changes routes. An unmapped stop makes the board
+partial. No time is marked
+live, because nothing says when it was calculated. Vehicle positions are shown only while the bus has
+reported within three minutes.
 
 ## Passio stop boards
 
