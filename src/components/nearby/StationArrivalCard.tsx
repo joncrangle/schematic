@@ -4,7 +4,7 @@ import type { NearbyStationArrival } from "~/domain/surface/types";
 import { formatDistance } from "./nearbyHelpers";
 import { AgencyBadge } from "./AgencyBadge";
 import { LineBadgeCircle } from "./LineBadgeCircle";
-import { DirectionArrivalsRow } from "./DirectionArrivalsRow";
+import { DirectionArrivalsRow, TimetabledTimesNote } from "./DirectionArrivalsRow";
 import { presentDirectionLabel } from "~/components/route/directionPresentation";
 import { StationDeparturesSection } from "./StationDeparturesSection";
 import { StarIcon } from "~/components/icons/StarIcon";
@@ -304,6 +304,7 @@ export function StationArrivalCard(props: StationArrivalCardProps) {
                     t,
                   )}
                   times={group.times}
+                  timetabledTimes={group.timetabledTimes}
                   lineId={isTransfer() || group.routeNumber ? group.lineId : undefined}
                   routeNumber={group.routeNumber}
                   agencyId={cardAgencyId()}
@@ -311,6 +312,7 @@ export function StationArrivalCard(props: StationArrivalCardProps) {
               );
             }}
           </For>
+          <TimetabledTimesNote rows={props.station?.arrivals ?? []} />
         </div>
       </Show>
 

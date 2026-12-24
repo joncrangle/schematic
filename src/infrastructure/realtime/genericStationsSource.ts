@@ -2108,6 +2108,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       routeNumber?: string;
       headsign?: string;
       times: number[];
+      /** Times at least one tracked vehicle is due at. */
+      trackedTimes: Set<number>;
       /**
        * Every prediction in this bucket had its direction inferred rather than
        * read from the operator. Drives the headsign preference below.
@@ -2126,6 +2128,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       string,
       {
         readonly time: number;
+        readonly isTimetabled?: boolean;
         readonly routeNumber: string | undefined;
         /** The timetable says the trip ends here, so any listed row for the line outranks it. */
         readonly endsByTimetable?: true;
@@ -2180,6 +2183,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           const times = turnaroundArrivals.get(routeKey) ?? [];
           times.push({
             time: prediction.predictedTime,
+            isTimetabled: prediction.isTimetabled,
             routeNumber: routeNumber(prediction.routeId),
             endsByTimetable: true,
           });
@@ -2253,6 +2257,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         const times = turnaroundArrivals.get(routeKey) ?? [];
         times.push({
           time: prediction.predictedTime,
+          isTimetabled: prediction.isTimetabled,
           routeNumber: routeNumber(prediction.routeId),
         });
         turnaroundArrivals.set(routeKey, times);
@@ -2358,6 +2363,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         routeNumber: number,
         headsign,
         times: [],
+        trackedTimes: new Set(),
         directionInferred: prediction.directionInferred === true,
         headsignPreferred: prediction.headsignPreferred === true || !stated,
         ...(scheduledDestination ? { scheduledDestination } : {}),
@@ -2366,6 +2372,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       };
       group.loops &&= loops;
       group.times.push(prediction.predictedTime);
+      if (!prediction.isTimetabled) group.trackedTimes.add(prediction.predictedTime);
       grouped.set(key, group);
     }
 
@@ -2382,7 +2389,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       if (!hasDepartures) {
         const routeKey = lineId ?? id;
         const times = turnaroundArrivals.get(routeKey);
-        for (const { time, routeNumber: number, endsByTimetable } of times ?? []) {
+        for (const { time, isTimetabled, routeNumber: number, endsByTimetable } of times ?? []) {
           if (endsByTimetable && listed.length > 0) continue;
           const key = JSON.stringify([
             id,
@@ -2401,12 +2408,14 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
             lineId: id,
             routeNumber: number,
             times: [],
+            trackedTimes: new Set(),
             // Turnaround buckets reuse schematic topology, which *did* establish
             // the direction, so this is a real direction and not an inference.
             directionInferred: false,
             headsignPreferred: false,
           };
           group.times.push(time);
+          if (!isTimetabled) group.trackedTimes.add(time);
           grouped.set(key, group);
         }
       }
@@ -2499,6 +2508,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           ...(!destination && generatedLabel ? { generatedLabel } : {}),
           ...(isLoop ? { isLoop } : {}),
           times: deduped.slice(0, 3),
+          timetabledTimes: deduped.slice(0, 3).filter((time) => !group.trackedTimes.has(time)),
           directionName: group.directionName,
           lineId: group.lineId,
           routeNumber: group.routeNumber,
@@ -2524,6 +2534,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         ...(group.generatedLabel ? { generatedLabel: group.generatedLabel } : {}),
         ...(group.isLoop ? { isLoop: true } : {}),
         times: group.times,
+        ...(group.timetabledTimes.length > 0 ? { timetabledTimes: group.timetabledTimes } : {}),
         ...(group.lineId &&
         (isTransfer || group.needsLineBadge || opts.predictionFilter !== undefined)
           ? { lineId: group.lineId }
