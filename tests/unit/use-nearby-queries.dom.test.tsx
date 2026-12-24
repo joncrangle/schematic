@@ -298,31 +298,130 @@ describe("useNearbyQueries multi-agency", () => {
     expect(fetchSavedStations).toHaveBeenCalledTimes(1);
   });
 
-  it("isolates per-agency failures — healthy agency data still renders", async () => {
+  const agencyOf = (input: { agencyId: string }) => input.agencyId;
+  const both = { coveringIds: ["ttc", "go"], stationCoveringIds: ["ttc", "go"] };
+  const down = () => Promise.reject(new Error("HTTP 500"));
+  const cards = (hook: () => HookResult) =>
+    hook()
+      .mergedNearby()
+      .map((card) => `${card.agencyId}:${card.id}${card.arrivalsStale ? " last known" : ""}`);
+  /** `failing` names what refuses to answer, as `agency` or `agency stations`. */
+  const answerExcept = (failing: Set<string>) => {
     fetchNearbyTransit.mockImplementation(async (input: { agencyId: string }) => {
-      if (input.agencyId === "go") throw new Error("GO down");
-      return [routeFixture("52", 100)];
+      const id = agencyOf(input);
+      if (failing.has(id)) return down();
+      return [{ ...routeFixture(id === "go" ? "LW" : "52", id === "go" ? 90 : 160), agencyId: id }];
     });
-    fetchNearbyStations.mockResolvedValue([]);
-    const hook = renderHook({
-      effectiveAgency: { coveringIds: ["ttc", "go"], stationCoveringIds: ["ttc"] },
+    fetchNearbyStations.mockImplementation(async (input: { agencyId: string }) => {
+      const id = agencyOf(input);
+      if (failing.has(id) || failing.has(`${id} stations`)) return down();
+      return id === "go"
+        ? [{ ...stationFixture("union", 240), agencyId: "go", lineIds: ["7"] }]
+        : [];
     });
-    await vi.waitFor(() => expect(hook().mergedNearby().length).toBe(1));
-    expect(
-      hook().mergedNearby()[0] && "routeId" in hook().mergedNearby()[0]
-        ? (hook().mergedNearby()[0] as NearbyRouteArrival).routeId
-        : "",
-    ).toBe("52");
-    expect(hook().fetchError()).toBeNull();
+  };
+  const refresh = () => queryClient.refetchQueries({ type: "active" });
+
+  it("names only the agency that failed, never one that answered with nothing", async () => {
+    answerExcept(new Set(["go"]));
+    const hook = renderHook({ effectiveAgency: both });
+    await vi.waitFor(() => expect(hook().failure()).not.toBeNull());
+    expect(hook().failure()).toEqual({ kind: "agencies", agencyIds: ["go"], isPartial: false });
+    expect(cards(hook)).toEqual(["ttc:52"]);
   });
 
-  it("surfaces error only when every covering agency fails", async () => {
-    fetchNearbyTransit.mockRejectedValue(new Error("all down"));
-    fetchNearbyStations.mockRejectedValue(new Error("stations down"));
-    const hook = renderHook({
-      effectiveAgency: { coveringIds: ["ttc", "go"], stationCoveringIds: ["ttc"] },
+  it("keeps a failed agency's cards in place as last known, then drops them after five minutes", async () => {
+    const failing = new Set<string>();
+    answerExcept(failing);
+    const hook = renderHook({ effectiveAgency: both });
+    await vi.waitFor(() => expect(cards(hook)).toEqual(["go:LW", "ttc:52", "go:union"]));
+    expect(hook().failure()).toBeNull();
+
+    failing.add("go");
+    await refresh();
+    await vi.waitFor(() =>
+      expect(cards(hook)).toEqual(["go:LW last known", "ttc:52", "go:union last known"]),
+    );
+
+    const later = Date.now() + 5 * 60_000 + 1_000;
+    vi.spyOn(Date, "now").mockImplementation(() => later);
+    await vi.waitFor(() => expect(cards(hook)).toEqual(["ttc:52"]), { timeout: 3_000 });
+    expect(hook().failure()).toMatchObject({ agencyIds: ["go"] });
+
+    failing.clear();
+    await refresh();
+    await vi.waitFor(() => expect(cards(hook)).toEqual(["go:LW", "ttc:52", "go:union"]));
+    expect(hook().failure()).toBeNull();
+  });
+
+  it("keeps an agency's routes when only its stations fail, and says so", async () => {
+    answerExcept(new Set(["go stations"]));
+    const hook = renderHook({ effectiveAgency: both });
+    await vi.waitFor(() => expect(hook().failure()).not.toBeNull());
+    expect(hook().failure()).toEqual({ kind: "agencies", agencyIds: ["go"], isPartial: true });
+    expect(cards(hook)).toEqual(["go:LW", "ttc:52"]);
+  });
+
+  it("gives one message when no agency answers, and stops loading", async () => {
+    answerExcept(new Set(["ttc", "go"]));
+    const hook = renderHook({ effectiveAgency: both });
+    await vi.waitFor(() => expect(hook().failure()).toEqual({ kind: "connection" }), {
+      timeout: 5_000,
     });
-    await vi.waitFor(() => expect(hook().fetchError()).toBeTruthy(), { timeout: 5000 });
-    expect(hook().fetchError()).toMatch(/all down|stations down/);
+    expect(hook().isLoading()).toBe(false);
+    expect(hook().isOutsideServiceArea()).toBe(false);
+  });
+
+  it("names a lone agency without stations instead of loading for ever", async () => {
+    answerExcept(new Set(["go"]));
+    const hook = renderHook({ effectiveAgency: { coveringIds: ["go"], stationCoveringIds: [] } });
+    await vi.waitFor(() => expect(hook().failure()).toMatchObject({ agencyIds: ["go"] }), {
+      timeout: 5_000,
+    });
+    expect(hook().isLoading()).toBe(false);
+  });
+
+  it("marks every card and gives one message while the rider is offline", async () => {
+    answerExcept(new Set());
+    const hook = renderHook({ effectiveAgency: both });
+    await vi.waitFor(() => expect(cards(hook)).toHaveLength(3));
+    window.dispatchEvent(new Event("offline"));
+    await vi.waitFor(() => expect(hook().failure()).toEqual({ kind: "connection" }));
+    expect(cards(hook).every((card) => card.endsWith("last known"))).toBe(true);
+    window.dispatchEvent(new Event("online"));
+    await vi.waitFor(() => expect(hook().failure()).toBeNull());
+  });
+
+  it("shows the others when one agency never answers", async () => {
+    vi.useFakeTimers();
+    try {
+      answerExcept(new Set());
+      const answer = fetchNearbyTransit.getMockImplementation()!;
+      fetchNearbyTransit.mockImplementation((input: { agencyId: string }) =>
+        agencyOf(input) === "go" ? new Promise(() => {}) : answer(input),
+      );
+      const hook = renderHook({ effectiveAgency: both });
+      await vi.advanceTimersByTimeAsync(20_500);
+      expect(cards(hook)).toEqual(["ttc:52", "go:union"]);
+      expect(hook().failure()).toMatchObject({ agencyIds: ["go"], isPartial: true });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("names an agency whose saved routes failed", async () => {
+    fetchSavedTransit.mockImplementation(async (input: { agencyId: string }) =>
+      agencyOf(input) === "go" ? down() : [routeFixture("97", 900)],
+    );
+    const hook = renderHook({
+      favouriteSurfaceRoutes: [...ttcRoutes("97"), { agencyId: "go", routeId: "LW" }],
+      effectiveAgency: { coveringIds: ["ttc"], stationCoveringIds: [] },
+    });
+    await vi.waitFor(() => expect(hook().failure()).toMatchObject({ agencyIds: ["go"] }));
+    expect(
+      hook()
+        .savedArrivals()
+        .map(({ routeId }) => routeId),
+    ).toEqual(["97"]);
   });
 });

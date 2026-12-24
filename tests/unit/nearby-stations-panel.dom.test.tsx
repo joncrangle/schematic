@@ -6,6 +6,7 @@ vi.mock("~/agencies/agencyCatalog", async () => {
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { render, cleanup, waitFor, screen } from "@solidjs/testing-library";
 import type { JSX } from "@solidjs/web";
+import type { NearbyFailure } from "~/hooks/useNearbyQueries";
 
 /**
  * NearbyPanel nearby list: subway stations and surface routes merge into ONE
@@ -33,7 +34,7 @@ const panelData = vi.hoisted(() => ({
   mergedNearby: [] as readonly unknown[],
   savedArrivals: [] as readonly unknown[],
   savedStations: [] as readonly unknown[],
-  fetchError: null as string | null,
+  failure: null as NearbyFailure | null,
   isOutsideServiceArea: false,
   isOutsideCoverage: false,
 }));
@@ -163,7 +164,7 @@ function setPanelData(data: Partial<typeof panelData> = {}) {
   panelData.mergedNearby = data.mergedNearby ?? [];
   panelData.savedArrivals = data.savedArrivals ?? [];
   panelData.savedStations = data.savedStations ?? [];
-  panelData.fetchError = data.fetchError ?? null;
+  panelData.failure = data.failure ?? null;
   panelData.isOutsideServiceArea = data.isOutsideServiceArea ?? false;
   panelData.isOutsideCoverage = data.isOutsideCoverage ?? false;
 }
@@ -201,7 +202,7 @@ beforeEach(() => {
         savedStations,
         hasData,
         isLoading: () => false,
-        fetchError: () => panelData.fetchError,
+        failure: () => panelData.failure,
         isOutsideServiceArea: () => panelData.isOutsideServiceArea,
         isOutsideCoverage: () => panelData.isOutsideCoverage,
         retry: vi.fn(),
@@ -293,7 +294,7 @@ describe("NearbyPanel failure semantics", () => {
   it("raises the connection-error banner on a stations-only outage and never renders an empty-state", async () => {
     // Surface side succeeds with zero routes (a legitimate empty), while the
     // subway stations feed is down.
-    setPanelData({ mergedNearby: [], fetchError: "stations down" });
+    setPanelData({ mergedNearby: [], failure: { kind: "connection" } });
 
     const panel = await import("~/components/nearby/NearbyPanel");
     getLocationLadder().applySpoof({ latitude: 43.6709, longitude: -79.3857, accuracyMeters: 10 });
@@ -307,4 +308,39 @@ describe("NearbyPanel failure semantics", () => {
     expect(screen.queryByText("Outside Sample Transit Service Area")).toBeNull();
     expect(screen.queryByText("No nearby surface routes")).toBeNull();
   });
+
+  it.each<[string, NearbyFailure, string]>([
+    [
+      "one agency",
+      { kind: "agencies", agencyIds: ["sample"], isPartial: false },
+      "Couldn't load Sample Transit",
+    ],
+    [
+      "part of one agency",
+      { kind: "agencies", agencyIds: ["sample"], isPartial: true },
+      "Couldn't load some departures from Sample Transit",
+    ],
+    [
+      "more agencies than fit",
+      { kind: "agencies", agencyIds: ["a", "b", "c"], isPartial: false },
+      "Couldn't load 3 networks",
+    ],
+  ])(
+    "says in one line that %s didn't load, beside the cards that did",
+    async (_, failure, text) => {
+      setPanelData({ mergedNearby: [stationFixture()], failure });
+      const panel = await import("~/components/nearby/NearbyPanel");
+      getLocationLadder().applySpoof({
+        latitude: 43.6709,
+        longitude: -79.3857,
+        accuracyMeters: 10,
+      });
+      renderInProvider(() => <panel.NearbyPanel />);
+
+      const notice = await screen.findByTestId("nearby-failure");
+      expect(notice.textContent).toContain(text);
+      expect(notice.textContent).not.toContain("Showing last known departures");
+      expect(screen.getByText("Bloor-Yonge")).toBeDefined();
+    },
+  );
 });

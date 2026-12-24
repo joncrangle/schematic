@@ -16,31 +16,39 @@ import { useSettledQueryData } from "~/hooks/useSettledQueryData";
  * rebuilt from the current list every tick (disappeared keys evict).
  *
  * Shared cadence lives here once: refetchInterval 15s, settled cache data keeps
- * the last good list rendering during background refreshes. staleTime is
- * intentionally NOT set, the shared QueryClient default (30s) covers it.
+ * the last good list rendering during background refreshes. staleTime is the
+ * shared QueryClient default (30s), except for a result the caller can't use.
  *
  * Invariant: a DISABLED stable query surfaces NO items, even while its
  * settled cache value remains available for the next opening.
  */
 
-export interface StableQueryOptions<T> {
+export interface StableQueryOptions<T, D = readonly T[]> {
   readonly queryKey: readonly unknown[];
-  readonly queryFn: () => Promise<T[]>;
+  readonly queryFn: () => Promise<D>;
   readonly enabled?: boolean;
+  /** Settled data that should be asked for again at the next opening, however recent. */
+  readonly isUnusable?: (data: D) => boolean;
   /** Stable domain key driving identity across refetches. */
   readonly getKey: (item: T) => string;
   /** Rendered-relevance equality; true ⇒ previous object is reused. */
   readonly isEqual: (a: T, b: T) => boolean;
 }
 
-export interface StableQuery<T> {
+export interface StableQuery<T, D = readonly T[]> {
   /** Raw query result, status flags, error, data, refetch for panel-local state conjunctions. */
-  readonly query: UseQueryResult<T[], Error>;
+  readonly query: UseQueryResult<D, Error>;
+  /** The last settled result of an enabled query, read without suspending. */
+  readonly settled: () => D | undefined;
   /** Stabilized items in payload order; safe to feed straight to `<For>`. */
   readonly items: () => readonly T[];
 }
 
-export function useStableQuery<T>(options: () => StableQueryOptions<T>): StableQuery<T> {
+export function useStableQuery<T, D = readonly T[]>(
+  options: () => StableQueryOptions<T, D>,
+  /** Lists the items of a result. It may read signals. */
+  toItems: (data: D) => readonly T[] = (data) => data as unknown as readonly T[],
+): StableQuery<T, D> {
   // Query functions capture their inputs, which are represented by queryKey.
   // Location receipt/status updates can recreate equivalent keys and closures.
   // Stop those updates before they restart the adapter's async projections or
@@ -52,13 +60,17 @@ export function useStableQuery<T>(options: () => StableQueryOptions<T>): StableQ
       (a.enabled === false && b.enabled === false) ||
       (a.enabled === b.enabled && hashKey(a.queryKey) === hashKey(b.queryKey)),
   });
-  const query = useQuery<T[], Error>(
+  const query = useQuery<D, Error>(
     () => ({
       queryKey: stableOptions().queryKey,
       queryFn: stableOptions().queryFn,
       enabled: stableOptions().enabled,
       refetchInterval: 15_000,
       placeholderData: keepPreviousData,
+      staleTime: (current) =>
+        current.state.data !== undefined && stableOptions().isUnusable?.(current.state.data)
+          ? 0
+          : (queryClient.getDefaultOptions().queries?.staleTime as number),
     }),
     () => queryClient,
   );
@@ -66,7 +78,7 @@ export function useStableQuery<T>(options: () => StableQueryOptions<T>): StableQ
   // Same tolerated mutate-in-memo pattern as the four clones this replaces:
   // the map is written as a side effect of deriving items, centralized here.
   let previousByKey: ReadonlyMap<string, T> = new Map();
-  const settledData = useSettledQueryData<T[]>(() =>
+  const settledData = useSettledQueryData<D>(() =>
     stableOptions().enabled === false ? undefined : stableOptions().queryKey,
   );
 
@@ -83,8 +95,8 @@ export function useStableQuery<T>(options: () => StableQueryOptions<T>): StableQ
       // or close transition even when cached departures are available. Nearby
       // owns loading and error presentation, so read its last settled cache
       // value without subscribing the list to that async projection.
-      const settled = settledData() ?? [];
-      const stabilized = stableList(settled, previousByKey, {
+      const settled = settledData();
+      const stabilized = stableList(settled === undefined ? [] : toItems(settled), previousByKey, {
         getKey: stableOptions().getKey,
         isEqual: stableOptions().isEqual,
       });
@@ -94,5 +106,5 @@ export function useStableQuery<T>(options: () => StableQueryOptions<T>): StableQ
     { equals: sameListItems },
   );
 
-  return { query, items };
+  return { query, items, settled: settledData };
 }
