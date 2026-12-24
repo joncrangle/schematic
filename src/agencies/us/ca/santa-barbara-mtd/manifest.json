@@ -1,0 +1,238 @@
+{
+  "id": "santa-barbara-mtd",
+  "name": "Santa Barbara MTD",
+  "shortName": "MTD",
+  "serviceArea": "Santa Barbara, Goleta and Carpinteria, California",
+  "brandColor": "#006FA8",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "bounds": [
+    {
+      "minLat": 34.3988,
+      "maxLat": 34.4569,
+      "minLon": -119.9083,
+      "maxLon": -119.6656
+    },
+    {
+      "minLat": 34.3812,
+      "maxLat": 34.4412,
+      "minLon": -119.6588,
+      "maxLon": -119.4781
+    }
+  ],
+  "cityPresets": [
+    {
+      "name": "Transit Center, Santa Barbara",
+      "lat": 34.4209,
+      "lon": -119.7036
+    }
+  ],
+  "popularSurfaceRoutes": ["11", "6", "20", "24X", "2", "1", "3", "12X"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Santa Barbara Metropolitan Transit District",
+    "url": "https://sbmtd.gov/gtfs/",
+    "license": "Published by Santa Barbara MTD for developers. No explicit data licence or reuse terms were found.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Santa Barbara MTD GTFS",
+        "url": "https://www.sbmtd.gov/google_transit/feed.zip",
+        "cacheFileName": "santa-barbara-mtd-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#006FA8",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "vehicle_positions",
+        "url": "https://bustracker.sbmtd.gov/gtfsrt/vehicles",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      },
+      {
+        "kind": "trip_updates",
+        "url": "https://bustracker.sbmtd.gov/gtfsrt/trips",
+        "format": "protobuf",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "https://bustracker.sbmtd.gov/gtfsrt/alerts",
+      "format": "protobuf",
+      "defaultEffect": "UNKNOWN_EFFECT",
+      "pollIntervalSeconds": 120,
+      "language": "en",
+      "coverage": "partial"
+    },
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://sbmtd.gov/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".srvc_alrts_tbbd"
+      },
+      "requestTimeoutMs": 8000,
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["2", "3", "5", "6", "11", "14", "20"],
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "Christmas Day \u2013 Friday, December 25, 2026 Fixed-Route Bus Service: No Service",
+        "url": "https://sbmtd.gov/"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 620,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\ball (fixed-route )?(bus )?(service|services|buses|routes)\\b[^.]{0,30}\\b(suspended|cancell?ed)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 610,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(detour(s|ed|ing)?|re-?rout(e|es|ed|ing)|closed|closing|closures?|relocat\\w*|delay(s|ed)?|disrupt\\w*)\\b",
+            "\\breduced (holiday )?(schedule|service)\\b",
+            "\\b(weekend|saturday|sunday|holiday|modified) (service|schedule)\\b",
+            "\\bno longer (serv\\w+|run|runs|stop|stops)\\b",
+            "\\bservices? (will )?ends?\\b",
+            "\\bstops?\\b[^.]{0,60}\\b(moving|moved|(not|be) (be )?serv\\w+)\\b",
+            "\\b(service|schedule|route|stop) (changes?|modifications?|updates?)\\b",
+            "\\binclement weather\\b",
+            "\\bpilot modifications\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 605,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      },
+      {
+        "priority": 200,
+        "raisesOnly": true,
+        "match": {
+          "excludeEffects": ["ACCESSIBILITY_ISSUE"],
+          "textPatterns": [
+            "\\b(suspend(s|ed|ing)?|suspensions?)\\b",
+            "\\b(route|routes|service|trip|trips)s? (is |are )?(cancelled|canceled)\\b",
+            "\\b(will not|won['\u2019]t|not) (be )?(run|running|operate|operating)\\b"
+          ]
+        },
+        "result": {
+          "kind": "suspension",
+          "severity": "severe"
+        }
+      },
+      {
+        "priority": 60,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textIncludes": [
+            "cancelled",
+            "canceled",
+            "cancellation",
+            "delay",
+            "delays",
+            "delayed",
+            "behind",
+            "late"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 50,
+        "match": {
+          "excludeEffects": ["NO_SERVICE"],
+          "textPatterns": [
+            "\\b(detour(s|ed)?|re-?rout(e|es|ed|ing))\\b",
+            "\\b(cannot|can['\u2019]?t|unable to|not able to) (access|serve|service)\\b",
+            "\\bproceed to\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 40,
+        "match": {
+          "effects": ["DETOUR"]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded",
+          "serviceChange": "detour"
+        }
+      },
+      {
+        "priority": 10,
+        "match": {
+          "effects": [
+            "UNKNOWN_EFFECT",
+            "OTHER_EFFECT",
+            "MODIFIED_SERVICE",
+            "REDUCED_SERVICE",
+            "SIGNIFICANT_DELAYS"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      }
+    ]
+  }
+}
