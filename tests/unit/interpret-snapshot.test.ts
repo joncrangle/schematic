@@ -637,6 +637,18 @@ describe("interpretSnapshot (Core alert interpretation)", () => {
     expect(snapshot.alerts[0]?.scope).toBe("segment");
   });
 
+  it("keeps every selected route when prose spans are off", () => {
+    const notice = {
+      title: "Track work",
+      description: "Trains single track between Elm Street and Oak Park.",
+      routeIds: ["blue"],
+    };
+    const scopeWith = (interpretation: object) =>
+      interpretRecords([notice], { ...reach, interpretation }).alerts[0]?.scope;
+
+    expect([scopeWith({}), scopeWith({ inferSpans: false })]).toEqual(["segment", "line"]);
+  });
+
   const elmStreetCard = (records: readonly Partial<GenericAlert>[]) => {
     const { alerts } = interpretRecords(records, reach);
     return filterStationAlerts(alerts, elmStreet, "Elm Street", ["blue"]);

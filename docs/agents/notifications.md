@@ -801,7 +801,9 @@ feed leaves the read stale.
 Notices from a source declaring `coverage: "partial"` are display-only, because
 such sources may rate every notice severe, news posts included. They carry
 `partialSourceOnly` and skip as `partial-source`. A source that also declares
-`publisherRouteIds` is the exception: its notices push, only to those routes. A parser marking one response
+`publisherRouteIds` is the exception: its notices push, only to those routes. A
+`gtfs-rt` notice there pushes to the listed routes it selects, or to all when it
+selects none. A parser marking one response
 `partial` is not declared coverage: what it read pushes. A source that only dropped
 entities still pushes its readable severe alerts, and so does a merged alert
 with any copy from a complete source. A [closed day](#closed-days) is the other

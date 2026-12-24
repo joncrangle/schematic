@@ -74,6 +74,11 @@ describe("agency contract schemas", () => {
     expect(() =>
       Schema.decodeUnknownSync(AlertSourceSchema)({ ...source, coverage: undefined }),
     ).toThrow();
+    const feed = { type: "gtfs-rt", url: "https://sample.test/alerts", publisherRouteIds: ["4"] };
+    expect(() =>
+      Schema.decodeUnknownSync(AlertSourceSchema)({ ...feed, coverage: "partial" }),
+    ).not.toThrow();
+    expect(() => Schema.decodeUnknownSync(AlertSourceSchema)(feed)).toThrow();
   });
 
   it.each([
