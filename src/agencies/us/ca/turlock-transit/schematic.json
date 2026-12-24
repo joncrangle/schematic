@@ -1,0 +1,764 @@
+{
+  "viewBoxWidth": 1100,
+  "viewBoxHeight": 960,
+  "lines": [
+    {
+      "id": "16616",
+      "name": "1 Countryside",
+      "color": "#C70021",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 480,
+          "y": 600
+        },
+        {
+          "x": 300,
+          "y": 420
+        },
+        {
+          "x": 300,
+          "y": 360
+        },
+        {
+          "x": 660,
+          "y": 360
+        },
+        {
+          "x": 660,
+          "y": 500
+        },
+        {
+          "x": 660,
+          "y": 540
+        },
+        {
+          "x": 600,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "16615",
+      "name": "2 Geer",
+      "color": "#D2B413",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 420
+        },
+        {
+          "x": 660,
+          "y": 360
+        },
+        {
+          "x": 300,
+          "y": 360
+        },
+        {
+          "x": 300,
+          "y": 480
+        },
+        {
+          "x": 360,
+          "y": 540
+        },
+        {
+          "x": 400,
+          "y": 540
+        },
+        {
+          "x": 540,
+          "y": 540
+        },
+        {
+          "x": 600,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "16614",
+      "name": "3 Olive",
+      "color": "#29A235",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 520,
+          "y": 520
+        },
+        {
+          "x": 520,
+          "y": 240
+        },
+        {
+          "x": 580,
+          "y": 240
+        },
+        {
+          "x": 760,
+          "y": 240
+        },
+        {
+          "x": 840,
+          "y": 320
+        },
+        {
+          "x": 840,
+          "y": 360
+        },
+        {
+          "x": 840,
+          "y": 500
+        },
+        {
+          "x": 660,
+          "y": 500
+        },
+        {
+          "x": 660,
+          "y": 540
+        },
+        {
+          "x": 600,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "16613",
+      "name": "4 Colorado",
+      "color": "#376BBB",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 700,
+          "y": 600
+        },
+        {
+          "x": 840,
+          "y": 740
+        },
+        {
+          "x": 840,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "16612",
+      "name": "5 Lander",
+      "color": "#EE8528",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 600,
+          "y": 740
+        },
+        {
+          "x": 600,
+          "y": 880
+        }
+      ]
+    },
+    {
+      "id": "16611",
+      "name": "6 Soderquist",
+      "color": "#6C369D",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 480,
+          "y": 600
+        },
+        {
+          "x": 460,
+          "y": 600
+        },
+        {
+          "x": 400,
+          "y": 660
+        },
+        {
+          "x": 400,
+          "y": 720
+        },
+        {
+          "x": 480,
+          "y": 800
+        }
+      ]
+    },
+    {
+      "id": "74367",
+      "name": "7 Fransil",
+      "color": "#A15103",
+      "points": [
+        {
+          "x": 600,
+          "y": 600
+        },
+        {
+          "x": 540,
+          "y": 660
+        },
+        {
+          "x": 400,
+          "y": 660
+        },
+        {
+          "x": 260,
+          "y": 660
+        },
+        {
+          "x": 200,
+          "y": 600
+        },
+        {
+          "x": 260,
+          "y": 540
+        },
+        {
+          "x": 400,
+          "y": 540
+        },
+        {
+          "x": 540,
+          "y": 540
+        },
+        {
+          "x": 600,
+          "y": 600
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "transit-center",
+      "name": "Roger K. Fall Transit Center",
+      "x": 600,
+      "y": 600,
+      "lines": ["16616", "16615", "16614", "16613", "16612", "16611", "74367"],
+      "label": {
+        "x": 620,
+        "y": 582,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "fulkerth-carnagie",
+      "name": "Fulkerth & Carnagie",
+      "x": 480,
+      "y": 600,
+      "lines": ["16616", "16611"],
+      "label": {
+        "x": 500,
+        "y": 630,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "monte-vista-crossings",
+      "name": "Monte Vista Crossings",
+      "x": 300,
+      "y": 360,
+      "lines": ["16616", "16615"],
+      "label": {
+        "x": 272,
+        "y": 364,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "geer-monte-vista",
+      "name": "Geer & Monte Vista",
+      "x": 660,
+      "y": 360,
+      "lines": ["16616", "16615"],
+      "label": {
+        "x": 680,
+        "y": 342,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "hawkeye-geer",
+      "name": "Hawkeye & Geer",
+      "x": 660,
+      "y": 500,
+      "lines": ["16616", "16614"],
+      "label": {
+        "x": 688,
+        "y": 504,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "christoffersen-walnut",
+      "name": "Christoffersen & Walnut",
+      "x": 580,
+      "y": 240,
+      "lines": ["16614"],
+      "label": {
+        "x": 580,
+        "y": 212,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "christoffersen-geer",
+      "name": "Christoffersen & Geer",
+      "x": 760,
+      "y": 240,
+      "lines": ["16614"],
+      "label": {
+        "x": 760,
+        "y": 212,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "olive-monte-vista",
+      "name": "Olive & Monte Vista",
+      "x": 840,
+      "y": 360,
+      "lines": ["16614"],
+      "label": {
+        "x": 868,
+        "y": 364,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "colorado-lyons",
+      "name": "Colorado & Lyons",
+      "x": 840,
+      "y": 740,
+      "lines": ["16613"],
+      "label": {
+        "x": 868,
+        "y": 744,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "alpha-cottonwood",
+      "name": "Alpha & Cottonwood",
+      "x": 840,
+      "y": 860,
+      "lines": ["16613"],
+      "label": {
+        "x": 868,
+        "y": 864,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "city-hall",
+      "name": "City Hall",
+      "x": 600,
+      "y": 740,
+      "lines": ["16612"],
+      "label": {
+        "x": 628,
+        "y": 744,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "linwood-lander",
+      "name": "Linwood & Lander",
+      "x": 600,
+      "y": 880,
+      "lines": ["16612"],
+      "label": {
+        "x": 628,
+        "y": 884,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "tully-canal",
+      "name": "Tully & Canal",
+      "x": 400,
+      "y": 660,
+      "lines": ["16611", "74367"],
+      "label": {
+        "x": 372,
+        "y": 664,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "tully-main",
+      "name": "Tully & Main",
+      "x": 400,
+      "y": 720,
+      "lines": ["16611"],
+      "label": {
+        "x": 372,
+        "y": 724,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "west-south",
+      "name": "West & South",
+      "x": 480,
+      "y": 800,
+      "lines": ["16611"],
+      "label": {
+        "x": 480,
+        "y": 840,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "fransil-amazon",
+      "name": "Amazon, Fransil",
+      "x": 200,
+      "y": 600,
+      "lines": ["74367"],
+      "label": {
+        "x": 172,
+        "y": 604,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fulkerth-edgewater",
+      "name": "Fulkerth & Edgewater",
+      "x": 400,
+      "y": 540,
+      "lines": ["16615", "74367"],
+      "label": {
+        "x": 400,
+        "y": 512,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "16616": [
+      "transit-center",
+      "fulkerth-carnagie",
+      "monte-vista-crossings",
+      "geer-monte-vista",
+      "hawkeye-geer"
+    ],
+    "16615": ["transit-center", "geer-monte-vista", "monte-vista-crossings", "fulkerth-edgewater"],
+    "16614": [
+      "transit-center",
+      "christoffersen-walnut",
+      "christoffersen-geer",
+      "olive-monte-vista",
+      "hawkeye-geer"
+    ],
+    "16613": ["transit-center", "colorado-lyons", "alpha-cottonwood"],
+    "16612": ["transit-center", "city-hall", "linwood-lander"],
+    "16611": ["transit-center", "fulkerth-carnagie", "tully-canal", "tully-main", "west-south"],
+    "74367": ["transit-center", "tully-canal", "fransil-amazon", "fulkerth-edgewater"]
+  },
+  "stationAliases": {
+    "id:2615924": "transit-center",
+    "id:2615886": "transit-center",
+    "id:2615866": "transit-center",
+    "id:2615846": "transit-center",
+    "id:2615939": "transit-center",
+    "id:2615925": "transit-center",
+    "id:4147549": "transit-center",
+    "id:2615865": "fulkerth-carnagie",
+    "id:2615949": "monte-vista-crossings",
+    "id:2615929": "monte-vista-crossings",
+    "id:2615934": "geer-monte-vista",
+    "id:2615942": "geer-monte-vista",
+    "id:2615888": "hawkeye-geer",
+    "id:2615907": "hawkeye-geer",
+    "id:2615938": "hawkeye-geer",
+    "id:2615918": "christoffersen-walnut",
+    "id:2615915": "christoffersen-geer",
+    "id:2615913": "olive-monte-vista",
+    "id:2615901": "colorado-lyons",
+    "id:2615898": "alpha-cottonwood",
+    "id:2615881": "city-hall",
+    "id:2615877": "linwood-lander",
+    "id:2615862": "tully-canal",
+    "id:2615861": "tully-main",
+    "id:2615856": "west-south",
+    "id:4147543": "fransil-amazon",
+    "id:2615847": "fulkerth-edgewater"
+  },
+  "badges": [
+    {
+      "line": "16616",
+      "num": "1",
+      "x": 265,
+      "y": 410,
+      "color": "#C70021",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "16615",
+      "num": "2",
+      "x": 440,
+      "y": 325,
+      "color": "#D2B413",
+      "textColor": "#000000"
+    },
+    {
+      "line": "16614",
+      "num": "3",
+      "x": 800,
+      "y": 275,
+      "color": "#29A235",
+      "textColor": "#000000"
+    },
+    {
+      "line": "16613",
+      "num": "4",
+      "x": 805,
+      "y": 665,
+      "color": "#376BBB",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "16612",
+      "num": "5",
+      "x": 565,
+      "y": 810,
+      "color": "#EE8528",
+      "textColor": "#000000"
+    },
+    {
+      "line": "16611",
+      "num": "6",
+      "x": 410,
+      "y": 785,
+      "color": "#6C369D",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "74367",
+      "num": "7",
+      "x": 300,
+      "y": 695,
+      "color": "#A15103",
+      "textColor": "#FFFFFF"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 20,
+      "maxX": 1020,
+      "minY": 160,
+      "maxY": 960
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -120.8898,
+    "refLonEast": -120.8333,
+    "refXWest": 200,
+    "refXEast": 840,
+    "refLatNorth": 37.5291,
+    "refLatSouth": 37.4781,
+    "refYNorth": 240,
+    "refYSouth": 880
+  },
+  "stationIndex": [
+    {
+      "id": "2615898",
+      "schematicId": "alpha-cottonwood",
+      "name": "Alpha & Cottonwood",
+      "lat": 37.49012,
+      "lon": -120.83455,
+      "lines": ["16613"],
+      "platformIds": ["2615898"],
+      "departureRouteIds": ["16613"]
+    },
+    {
+      "id": "4147543",
+      "schematicId": "fransil-amazon",
+      "name": "Amazon, Fransil",
+      "lat": 37.502396895,
+      "lon": -120.889814306,
+      "lines": ["74367"],
+      "platformIds": ["4147543"],
+      "departureRouteIds": ["74367"]
+    },
+    {
+      "id": "2615915",
+      "schematicId": "christoffersen-geer",
+      "name": "Christoffersen & Geer",
+      "lat": 37.529146122,
+      "lon": -120.847836897,
+      "lines": ["16614"],
+      "platformIds": ["2615915"],
+      "departureRouteIds": ["16614"]
+    },
+    {
+      "id": "2615918",
+      "schematicId": "christoffersen-walnut",
+      "name": "Christoffersen & Walnut",
+      "lat": 37.52906893,
+      "lon": -120.868910822,
+      "lines": ["16614"],
+      "platformIds": ["2615918"],
+      "departureRouteIds": ["16614"]
+    },
+    {
+      "id": "2615881",
+      "schematicId": "city-hall",
+      "name": "City Hall",
+      "lat": 37.491563951,
+      "lon": -120.84735773,
+      "lines": ["16612"],
+      "platformIds": ["2615881"],
+      "departureRouteIds": ["16612"]
+    },
+    {
+      "id": "2615901",
+      "schematicId": "colorado-lyons",
+      "name": "Colorado & Lyons",
+      "lat": 37.49896506778292,
+      "lon": -120.83334501036524,
+      "lines": ["16613"],
+      "platformIds": ["2615901"],
+      "departureRouteIds": ["16613"]
+    },
+    {
+      "id": "2615865",
+      "schematicId": "fulkerth-carnagie",
+      "name": "Fulkerth & Carnagie",
+      "lat": 37.50739902334929,
+      "lon": -120.8672299117062,
+      "lines": ["16611", "16616"],
+      "platformIds": ["2615865"],
+      "departureRouteIds": ["16611", "16616"]
+    },
+    {
+      "id": "2615847",
+      "schematicId": "fulkerth-edgewater",
+      "name": "Fulkerth & Edgewater",
+      "lat": 37.507173225294494,
+      "lon": -120.8671012092323,
+      "lines": ["16615", "74367"],
+      "platformIds": ["2615847"],
+      "departureRouteIds": ["16611", "16615", "74367"]
+    },
+    {
+      "id": "geer-monte-vista",
+      "schematicId": "geer-monte-vista",
+      "name": "Geer & Monte Vista",
+      "lat": 37.522061965,
+      "lon": -120.84935934,
+      "lines": ["16615", "16616"],
+      "platformIds": ["2615934", "2615942"],
+      "departureRouteIds": ["16615", "16616"]
+    },
+    {
+      "id": "hawkeye-geer",
+      "schematicId": "hawkeye-geer",
+      "name": "Hawkeye & Geer",
+      "lat": 37.50743,
+      "lon": -120.84987,
+      "lines": ["16614", "16616"],
+      "platformIds": ["2615888", "2615907", "2615938"],
+      "departureRouteIds": ["16613", "16614", "16615", "16616"]
+    },
+    {
+      "id": "2615877",
+      "schematicId": "linwood-lander",
+      "name": "Linwood & Lander",
+      "lat": 37.47811,
+      "lon": -120.84828,
+      "lines": ["16612"],
+      "platformIds": ["2615877"],
+      "departureRouteIds": ["16612"]
+    },
+    {
+      "id": "monte-vista-crossings",
+      "schematicId": "monte-vista-crossings",
+      "name": "Monte Vista Crossings",
+      "lat": 37.51891,
+      "lon": -120.8807,
+      "lines": ["16615", "16616"],
+      "platformIds": ["2615929", "2615949"],
+      "departureRouteIds": ["16615", "16616"]
+    },
+    {
+      "id": "2615913",
+      "schematicId": "olive-monte-vista",
+      "name": "Olive & Monte Vista",
+      "lat": 37.52143,
+      "lon": -120.84002,
+      "lines": ["16614"],
+      "platformIds": ["2615913"],
+      "departureRouteIds": ["16614"]
+    },
+    {
+      "id": "2615843",
+      "schematicId": "transit-center",
+      "name": "Roger K. Fall Transit Center",
+      "lat": 37.50657262159473,
+      "lon": -120.8590616268491,
+      "lines": ["16611", "16612", "16613", "16614", "16615", "16616", "74367"],
+      "platformIds": ["2615846", "2615866", "2615886", "2615924", "2615925", "2615939", "4147549"],
+      "departureRouteIds": ["16611", "16612", "16613", "16614", "16615", "16616", "74367"]
+    },
+    {
+      "id": "2615862",
+      "schematicId": "tully-canal",
+      "name": "Tully & Canal",
+      "lat": 37.50060218794333,
+      "lon": -120.87186186893742,
+      "lines": ["16611", "74367"],
+      "platformIds": ["2615862"],
+      "departureRouteIds": ["16611", "74367"]
+    },
+    {
+      "id": "2615861",
+      "schematicId": "tully-main",
+      "name": "Tully & Main",
+      "lat": 37.49353120376412,
+      "lon": -120.86813824971091,
+      "lines": ["16611"],
+      "platformIds": ["2615861"],
+      "departureRouteIds": ["16611"]
+    },
+    {
+      "id": "2615856",
+      "schematicId": "west-south",
+      "name": "West & South",
+      "lat": 37.48562878620774,
+      "lon": -120.85814993452246,
+      "lines": ["16611"],
+      "platformIds": ["2615856"],
+      "departureRouteIds": ["16611"]
+    }
+  ]
+}
