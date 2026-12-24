@@ -160,7 +160,7 @@
         "kind": "station_trip_updates",
         "url": "https://gtfsrt.ttc.ca/trips/subway?format=binary",
         "format": "protobuf",
-        "emptyTripUpdates": "error",
+        "emptyTripUpdates": "momentary",
         "sharedLastGood": true,
         "pollIntervalSeconds": 15
       },

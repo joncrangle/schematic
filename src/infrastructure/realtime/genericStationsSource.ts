@@ -18,7 +18,7 @@ import { fetchOpenTripPlannerArrivals } from "./opentripplanner/opentripplannerS
 import { fetchSwiftlyArrivals } from "./swiftly/swiftlySource";
 import { fetchNextBusStationArrivals } from "./nextBusRealtimeSource";
 import { feedMatchesScope } from "./feedScope";
-import { prepareScheduledPredictions } from "./scheduledPredictions";
+import { EmptyTripFeedError, prepareScheduledPredictions } from "./scheduledPredictions";
 import { joinsStops, withPublishedRouteIds } from "./tripSequenceStopJoin";
 import { selectSeededTrips } from "./seededTripScope";
 import {
@@ -192,6 +192,9 @@ export const STATION_FEED_RETRY_DELAY_MS = 100;
 export const STATION_DEPARTURES_CONCURRENCY = 4;
 /** How long a complete read stays available to an isolate whose own read is refused. */
 const STATION_LAST_GOOD_TTL_MS = 5 * 60_000;
+/** How old a complete read may be to stand in, unmarked, for a feed that is empty for a moment. */
+const MOMENTARY_EMPTY_MAX_AGE_MS = 45_000;
+const MOMENTARY_EMPTY_RETRY_MS = 1_000;
 const READ_AT_HEADER = "x-schematic-read-at";
 
 type StationArrivals = ReadonlyMap<string, readonly ArrivalPrediction[]>;
@@ -202,6 +205,16 @@ function feedsCover(
 ): boolean {
   const scope = { stopIds: new Set(stopIds) };
   return feeds.some((feed) => feedMatchesScope(feed, scope));
+}
+
+/** An old position can't show a vehicle still waiting, so no kept call outlives its time. */
+function withoutDepartureHolds(arrivals: StationArrivals): StationArrivals {
+  return new Map(
+    [...arrivals].map(([stopId, calls]) => [
+      stopId,
+      calls.map((call) => ({ ...call, departureHold: undefined })),
+    ]),
+  );
 }
 
 function filterStationArrivals(
@@ -827,7 +840,8 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     }
   };
 
-  const refreshArrivals = Effect.gen(function* () {
+  let lastComplete: (KeptArrivals & { readonly readAt: number }) | undefined;
+  const readTripFeeds = Effect.gen(function* () {
     if (opts.stations.length === 0) {
       return { byStop: new Map() as StationArrivals, stale: false } satisfies StationArrivalsResult;
     }
@@ -1125,6 +1139,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         calls: serializeStationArrivals({ byStop, namedTripIds }),
         readAt: Date.now(),
       };
+      lastComplete = { byStop, namedTripIds, readAt: read.readAt };
       yield* Effect.promise(() =>
         Promise.all([
           writeEdgeCachedArrivals(opts.agencyId, tripFeeds, declaredPlatformIds, read).catch(
@@ -1149,6 +1164,36 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     } satisfies StationArrivalsResult;
   });
 
+  // Its age counts from the original read, so standing in for one failure never extends it.
+  const readRecentArrivals = async (): Promise<KeptArrivals | undefined> =>
+    lastComplete && Date.now() - lastComplete.readAt < MOMENTARY_EMPTY_MAX_AGE_MS
+      ? lastComplete
+      : readEdgeCachedArrivals(
+          opts.agencyId,
+          tripFeeds,
+          declaredPlatformIds,
+          MOMENTARY_EMPTY_MAX_AGE_MS,
+        ).catch(() => undefined);
+  const emptiesAreMomentary =
+    tripFeeds.length > 0 && tripFeeds.every((feed) => feed.emptyTripUpdates === "momentary");
+  const refreshArrivals = readTripFeeds.pipe(
+    Effect.catch((error) =>
+      emptiesAreMomentary && error.cause instanceof EmptyTripFeedError
+        ? Effect.promise(readRecentArrivals).pipe(
+            Effect.flatMap((recent) =>
+              recent
+                ? Effect.succeed<StationArrivalsResult>({
+                    ...recent,
+                    byStop: withoutDepartureHolds(recent.byStop),
+                    stale: false,
+                  })
+                : Effect.sleep(MOMENTARY_EMPTY_RETRY_MS).pipe(Effect.andThen(readTripFeeds)),
+            ),
+          )
+        : Effect.fail(error),
+    ),
+  );
+
   let arrivalsCache!: ReturnType<typeof createSwrFeedCache<StationArrivalsState>>;
   // Another isolate's complete read is at least as new as this one's, and a new isolate has none.
   const lastGoodArrivals = async (): Promise<StationArrivals> => {
@@ -1160,13 +1205,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         STATION_LAST_GOOD_TTL_MS,
       ).catch(() => undefined)) ?? (await readSharedArrivals());
     if (!kept) return arrivalsCache.peek().byStop;
-    // An old position can't show a vehicle still waiting, so no kept call outlives its time.
-    return new Map(
-      [...kept.byStop].map(([stopId, calls]) => [
-        stopId,
-        calls.map((call) => ({ ...call, departureHold: undefined })),
-      ]),
-    );
+    return withoutDepartureHolds(kept.byStop);
   };
   arrivalsCache = createSwrFeedCache<StationArrivalsState>({
     label: `${opts.agencyId} station trip updates`,
