@@ -93,6 +93,18 @@ export interface SurfaceDataStoreService {
    */
   readonly hasTopology?: Effect.Effect<boolean, unknown>;
 
+  /** The last complete live read of a board set, from any data centre. */
+  readonly readStationCalls?: (
+    boardKey: string,
+  ) => Effect.Effect<
+    import("~/domain/surface/sharedStationReads").StationRead | undefined,
+    unknown
+  >;
+  readonly writeStationCalls?: (
+    boardKey: string,
+    read: import("~/domain/surface/sharedStationReads").StationRead,
+  ) => Effect.Effect<void, unknown>;
+
   readonly getStopsForRoutes: (
     routeIds: readonly string[],
   ) => Effect.Effect<readonly SurfaceStop[], unknown>;

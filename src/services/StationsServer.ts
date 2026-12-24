@@ -4,6 +4,7 @@ import {
   resolveRuntimeBinding,
   TRANSIT_BINDING_NAME,
 } from "~/infrastructure/storage/RuntimeBindings";
+import { createSharedStationReads } from "~/services/sharedStationReads";
 import { lazyAgencySurfaceStore } from "~/services/surface/agencyStore";
 import { expectsSeededTopology, guardUnseededStations } from "~/services/surface/unseededTopology";
 import { makeD1SurfaceDataStoreService } from "~/infrastructure/storage/d1SurfaceDataStore";
@@ -85,6 +86,7 @@ export function buildStationsSourceLayer(
         Effect.map((routes) => new Map(routes.map((route) => [route.id, route.shortName]))),
       ),
     getStopNames: memoizedStopNames(id, getStore),
+    sharedStationReads: createSharedStationReads(id, getStore),
     fetch: upstreamFetch,
     locale: resolveContentLocale(locale, provider.manifest.locale),
   });

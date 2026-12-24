@@ -7,6 +7,7 @@ import {
 } from "~/infrastructure/storage/RuntimeBindings";
 import { getAgencyById } from "~/agencies";
 import { accountRequestQueries } from "./requestQueryBudget";
+import { makeD1StationReads } from "./surfaceStore/stationReads";
 import { makeD1Reads } from "./surfaceStore/reads";
 import { makeSurfaceStoreKernel } from "./surfaceStore/readPolicy";
 import {
@@ -36,7 +37,8 @@ export interface D1SurfaceDataStoreOptions {
  * Option.none / empty result, never a live fetch. Topology mutation is
  * explicit-only via the crawl/topology-source seam (`surfaceStore/crawl`,
  * `surfaceStore/topology`), sequenced by SurfaceTopologyRefresh; normal
- * request traffic never persists topology.
+ * request traffic never persists topology. The one request write is
+ * `writeStationCalls`, a live read kept for other data centres.
  *
  * Schema bootstrap is lazy and shared with the write paths: the CREATE TABLE
  * batch fires on the first operation against `db`, never at import or
@@ -92,6 +94,7 @@ export function makeD1SurfaceDataStoreService(
     getRoute: kernel.getRoute,
     getAllRoutes: kernel.getAllRoutes,
     hasTopology: reads.readHasTopology,
+    ...(opts?.agencyId && makeD1StationReads(accountRequestQueries(db), opts.agencyId)),
     getStopsForRoutes: kernel.getStopsForRoutes,
     getStopsByIds: kernel.getStopsByIds,
   });
