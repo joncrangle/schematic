@@ -1,0 +1,163 @@
+{
+  "id": "river-valley-transit",
+  "name": "River Valley Transit",
+  "shortName": "RVT",
+  "serviceArea": "Middletown and the Connecticut River valley and shoreline, Connecticut",
+  "brandColor": "#1F4E9C",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ct"
+  },
+  "bounds": [
+    {
+      "minLat": 41.497,
+      "maxLat": 41.61,
+      "minLon": -72.725,
+      "maxLon": -72.55
+    },
+    {
+      "minLat": 41.53,
+      "maxLat": 41.545,
+      "minLon": -72.81,
+      "maxLon": -72.72
+    },
+    {
+      "minLat": 41.56,
+      "maxLat": 41.6,
+      "minLon": -72.55,
+      "maxLon": -72.485
+    },
+    {
+      "minLat": 41.36,
+      "maxLat": 41.5,
+      "minLon": -72.66,
+      "maxLon": -72.42
+    },
+    {
+      "minLat": 41.26,
+      "maxLat": 41.36,
+      "minLon": -72.61,
+      "maxLon": -72.34
+    },
+    {
+      "minLat": 41.27,
+      "maxLat": 41.37,
+      "minLon": -72.34,
+      "maxLon": -72.09
+    }
+  ],
+  "focus": {
+    "lat": 41.5613,
+    "lon": -72.6491
+  },
+  "cityPresets": [
+    {
+      "name": "Middletown Downtown Terminal",
+      "lat": 41.561283,
+      "lon": -72.649103
+    },
+    {
+      "name": "Old Saybrook Train Station",
+      "lat": 41.2997,
+      "lon": -72.3781
+    }
+  ],
+  "popularSurfaceRoutes": ["19480", "19482", "19483", "19484", "19491", "19488"],
+  "attribution": {
+    "name": "River Valley Transit (Estuary Transit District); Trillium Solutions, Inc.; Swiftly",
+    "url": "https://rivervalleytransit.com/",
+    "license": "No licence was found for the River Valley Transit GTFS feed, published by Trillium Solutions. Live estimates are provided by Swiftly. Attribution is best effort.",
+    "licenseIsStatement": true
+  },
+  "alerts": [
+    {
+      "type": "web",
+      "parser": "notice-blocks",
+      "url": "https://rivervalleytransit.com/news-and-updates/",
+      "coverage": "partial",
+      "partialOnFailure": true,
+      "retireWhileFailed": true,
+      "language": "en",
+      "noticeBlocks": {
+        "block": ".post-card"
+      },
+      "pollIntervalSeconds": 900
+    }
+  ],
+  "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2026-12-25",
+        "text": "We do not operate any service on the following holidays: New Year\u2019s Day, Thanksgiving Day, Christmas Day, Easter Sunday",
+        "url": "https://rivervalleytransit.com/holidays/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "We do not operate any service on the following holidays: New Year\u2019s Day, Thanksgiving Day, Christmas Day, Easter Sunday",
+        "url": "https://rivervalleytransit.com/holidays/"
+      }
+    ],
+    "rules": [
+      {
+        "priority": 200,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks",
+          "textPatterns": [
+            "\\b(detour\\w*|delay\\w*|cancell?ed|suspend\\w*|reduced|closed|closure|no service|will not (run|operate)|snow|weather)\\b"
+          ]
+        },
+        "result": {
+          "kind": "delay",
+          "severity": "degraded"
+        }
+      },
+      {
+        "priority": 100,
+        "match": {
+          "sourceField": "category",
+          "sourceValue": "notice-blocks"
+        },
+        "result": {
+          "kind": "information",
+          "severity": "normal"
+        }
+      }
+    ]
+  },
+  "status": "experimental",
+  "scope": "regional",
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "River Valley Transit GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/ninetown-connecticut-us/ninetown-connecticut-us.zip",
+        "cacheFileName": "river-valley-transit.zip"
+      }
+    ],
+    "defaultColor": "#1F4E9C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/river-valley-transit",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  }
+}
