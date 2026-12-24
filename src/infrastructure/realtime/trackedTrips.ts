@@ -6,6 +6,7 @@ import type { LiveVehiclePosition } from "~/domain/surface/types";
 import { logger } from "~/infrastructure/logging/logger";
 import { redactFeedUrl } from "./feedAuth";
 import { fetchDecodedFeeds, type FetchDecodedFeedsOptions } from "./fetchDecodedFeeds";
+import { isCutShort } from "./feedMessageWalk";
 import { decodeGtfsRealtimeFeed } from "./gtfsRealtimeDecoder";
 import { gtfsRealtimeBytes } from "./gtfsRealtimePascalJson";
 import { resolveTripRoutes } from "./gtfsTripDescriptor";
@@ -122,9 +123,13 @@ export function fetchTrackedTripIds(
                 vehicleTripSource: feed.vehicleTripSource,
               }),
             ),
-            Effect.map((decoded) => decoded.vehiclePositions),
+            Effect.map((decoded) => ({
+              vehicles: decoded.vehiclePositions,
+              cutShort: isCutShort(bytes),
+            })),
           ),
         ),
+      isCutShort: (decoded: { readonly cutShort: boolean }) => decoded.cutShort,
       mapError: (cause: unknown) => cause,
     })),
     options,
@@ -135,11 +140,11 @@ export function fetchTrackedTripIds(
           source: feeds.map((feed) => redactFeedUrl(feed.url)),
         });
       }
-      const vehicles = usable.flat();
+      const vehicles = usable.flatMap((read) => read.vehicles);
       return {
         tripIds: trackedTripIds(vehicles, now(), options.fixMaxAgeMs),
         vehicles,
-        failed: firstError !== undefined,
+        failed: firstError !== undefined || usable.some((read) => read.cutShort),
       };
     }),
   );

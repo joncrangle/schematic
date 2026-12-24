@@ -66,6 +66,7 @@ import type {
 import type { SchematicStationIndexEntry, RealtimeFeedConfig } from "~/agencies/types";
 import type { RouteInterpretationConfig } from "~/agencies";
 import { fetchDecodedFeeds, TransportFailure } from "./fetchDecodedFeeds";
+import { isCutShort } from "./feedMessageWalk";
 import { createSwrFeedCache } from "./swrFeedCache";
 import { resolveNetworkDocumentFeed } from "~/domain/realtimeFeedRouting";
 import { createTsimobileStationsSource } from "./tsimobile/tsimobileSource";
@@ -953,6 +954,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                                 predictionOptions,
                               );
                               return {
+                                cutShort: isCutShort(bytes),
                                 arrivals: opts.restrictToSeededTrips
                                   ? selectSeededTrips(arrivals, tripRoutes)
                                   : arrivals,
@@ -969,6 +971,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
                     ),
                   ),
                 ),
+              isCutShort: (decoded: { readonly cutShort: boolean }) => decoded.cutShort,
               mapError: (cause: unknown) =>
                 cause instanceof TransportFailure
                   ? new StationsError({
@@ -1038,9 +1041,11 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     // Without positions a held call falls back to its grace window, so only dropping needs them.
     const vehiclesFailed =
       vehicleRead?.failed === true && tripFeeds.some(dropsScheduleOnlyPredictions);
-    const partial = firstError !== undefined || vehiclesFailed;
+    // A cut-off trip feed is read only up to the cut, so its remaining trips count as unread.
+    const cutShort = usable.some((read) => read.cutShort);
+    const partial = firstError !== undefined || vehiclesFailed || cutShort;
     const unreadFeeds = tripFeeds.filter(
-      (tripFeed) => !usable.some(({ feed }) => feed === tripFeed),
+      (tripFeed) => !usable.some((read) => read.feed === tripFeed && !read.cutShort),
     );
     let retains: StationArrivalsResult["retains"];
     if (partial) {
@@ -1067,7 +1072,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
           shareRead(read),
         ]),
       );
-    } else if (firstError !== undefined) {
+    } else if (firstError !== undefined || cutShort) {
       logger.warn(`${opts.agencyId} station trip feeds are partial`, {
         agencyId: opts.agencyId,
         hasUsableFeed: true,
