@@ -1471,6 +1471,17 @@
       },
       "tripBuckets": 16
     },
+    "ezride": {
+      "sourceHash": "6e2d74d7c934b04800d21d863fbec27a02341599e2a351442fc8298e77650db3",
+      "generation": "57bfd48a9f137cc64b8667079f132d996e995a5b3f1ea084da6520144f44f8c6",
+      "trips": {
+        "0": {
+          "hash": "5db396d6eef3b09a1e1521ad3e928b467ed078534944bde470ef62ca1a83dc2a",
+          "bytes": 1744
+        }
+      },
+      "tripBuckets": 1
+    },
     "fairfax-connector": {
       "sourceHash": "4319be459eca97c2177e0ba480c23f36d78f2aefbd56666db07a69b04d26cf20",
       "generation": "ca275b1ff9bff422468c94118120569dc772ef600e9db97eb36c56b81bab07d2",

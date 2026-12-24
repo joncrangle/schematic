@@ -1578,6 +1578,48 @@
     }
   },
   {
+    "id": "amtrak-ezride-mbta-boston",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Boston",
+        "feedStopIds": [
+          "BON"
+        ]
+      },
+      {
+        "agencyId": "ezride",
+        "stationName": "North Station",
+        "stationId": "north-station"
+      },
+      {
+        "agencyId": "mbta",
+        "stationName": "North Station",
+        "stationId": "north-station",
+        "feedStopIds": [
+          "70026",
+          "70027",
+          "70205",
+          "70206",
+          "BNT-0000",
+          "BNT-0000-B1",
+          "BNT-0000-B2"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "mbta": {
+        "dx": -67.2,
+        "dy": -28
+      },
+      "ezride": {
+        "dx": 56,
+        "dy": -36,
+        "layout": "vertical"
+      }
+    }
+  },
+  {
     "id": "amtrak-fairfax-connector-burkecentre",
     "endpoints": [
       {
@@ -5932,32 +5974,6 @@
           "NEC-2276-B",
           "WML-0012-05",
           "WML-0012-07"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "amtrak-mbta-boston-f9f56918e211",
-    "endpoints": [
-      {
-        "agencyId": "amtrak",
-        "stationName": "Boston",
-        "feedStopIds": [
-          "BON"
-        ]
-      },
-      {
-        "agencyId": "mbta",
-        "stationName": "North Station",
-        "stationId": "north-station",
-        "feedStopIds": [
-          "70026",
-          "70027",
-          "70205",
-          "70206",
-          "BNT-0000",
-          "BNT-0000-B1",
-          "BNT-0000-B2"
         ]
       }
     ]
