@@ -5558,6 +5558,28 @@
     ]
   },
   {
+    "id": "amtrak-link-transit-burlington-burlingtonamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Burlington Amtrak Station",
+        "feedStopIds": [
+          "BNC"
+        ]
+      },
+      {
+        "agencyId": "link-transit-burlington",
+        "stationName": "Worth Street Hub",
+        "stationId": "worth-street-hub",
+        "feedStopIds": [
+          "7987737",
+          "8041533",
+          "8041577"
+        ]
+      }
+    ]
+  },
+  {
     "id": "amtrak-lynx-sunrail-kissimmeeamtrak",
     "endpoints": [
       {

@@ -2502,6 +2502,17 @@
       },
       "tripBuckets": 1
     },
+    "link-transit-burlington": {
+      "sourceHash": "0d804595d617ab049e8e1ac6d932e8d68edaa934047494596a80616150fb4cac",
+      "generation": "951085926c9c844f01f9d0780b449e7d51f6c7397525d7ee6db511b1699ec3a8",
+      "trips": {
+        "0": {
+          "hash": "a68fecbffb4e0be10fe2dc4aabea95e6666c68ef6fd686156b2eb91b6e5df9f8",
+          "bytes": 1494
+        }
+      },
+      "tripBuckets": 1
+    },
     "link-transit-wenatchee": {
       "sourceHash": "9fd83af811effc36437603d9587153ad8e8c60cf60752f9d02e4136a96c5f681",
       "generation": "a6d09835aac7ba8da262b7a37ff7fd7187f44e4aa496581147c83d73db1848a6",
