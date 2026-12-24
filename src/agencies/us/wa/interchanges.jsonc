@@ -766,6 +766,67 @@
     }
   },
   {
+    "id": "intercity-transit-lewis-county-transit-laborindustries",
+    "endpoints": [
+      {
+        "agencyId": "intercity-transit",
+        "stationName": "Labor & Industries",
+        "stationId": "labor-and-industries",
+        "feedStopIds": [
+          "28",
+          "29",
+          "30"
+        ]
+      },
+      {
+        "agencyId": "lewis-county-transit",
+        "stationName": "Tumwater Transit Hub",
+        "stationId": "tumwater"
+      }
+    ],
+    "badgeOffsets": {
+      "intercity-transit": {
+        "dx": 51.65,
+        "dy": 0
+      },
+      "lewis-county-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "intercity-transit-lewis-county-transit-martinwayparkride",
+    "endpoints": [
+      {
+        "agencyId": "intercity-transit",
+        "stationName": "Martin Way Park & Ride",
+        "stationId": "martin-way-park-and-ride",
+        "feedStopIds": [
+          "1036",
+          "1076",
+          "522",
+          "795"
+        ]
+      },
+      {
+        "agencyId": "lewis-county-transit",
+        "stationName": "Lacey Martin Way P&R",
+        "stationId": "lacey"
+      }
+    ],
+    "badgeOffsets": {
+      "intercity-transit": {
+        "dx": 0,
+        "dy": 28
+      },
+      "lewis-county-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
     "id": "intercity-transit-ruraltransit-thurston-tumwatercapital",
     "endpoints": [
       {
@@ -2222,6 +2283,121 @@
         "stationId": "woodinville-pr"
       }
     ]
+  },
+  {
+    "id": "lewis-county-transit-amtrak-centralia",
+    "endpoints": [
+      {
+        "agencyId": "lewis-county-transit",
+        "stationName": "Gold & Maple (Centralia Station)",
+        "stationId": "centralia-station",
+        "feedStopIds": [
+          "3460611"
+        ]
+      },
+      {
+        "agencyId": "amtrak",
+        "stationName": "Centralia Amtrak",
+        "feedStopIds": [
+          "CTL"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lewis-county-transit-ruraltransit-thurston-centraliacollege",
+    "endpoints": [
+      {
+        "agencyId": "lewis-county-transit",
+        "stationName": "Centralia College",
+        "stationId": "centralia-college",
+        "feedStopIds": [
+          "4220373",
+          "4223960"
+        ]
+      },
+      {
+        "agencyId": "ruraltransit-thurston",
+        "stationName": "Centralia College",
+        "stationId": "college"
+      }
+    ],
+    "badgeOffsets": {
+      "lewis-county-transit": {
+        "dx": 86.3,
+        "dy": -28
+      },
+      "ruraltransit-thurston": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "lewis-county-transit-ruraltransit-thurston-centraliapearlsthansenst",
+    "endpoints": [
+      {
+        "agencyId": "lewis-county-transit",
+        "stationName": "Splash Pad -505 N Pearl St.",
+        "feedStopIds": [
+          "3460593",
+          "4251926",
+          "4259962"
+        ]
+      },
+      {
+        "agencyId": "ruraltransit-thurston",
+        "stationName": "Centralia Pearl St & Hansen St",
+        "stationId": "pearl-hansen"
+      }
+    ]
+  },
+  {
+    "id": "lewis-county-transit-ruraltransit-thurston-grandmound",
+    "endpoints": [
+      {
+        "agencyId": "lewis-county-transit",
+        "stationName": "Grand Mound",
+        "stationId": "grand-mound"
+      },
+      {
+        "agencyId": "ruraltransit-thurston",
+        "stationName": "Ralph Helm Way SW & 198TH Way SW",
+        "feedStopIds": [
+          "218638",
+          "218640"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lewis-county-transit-ruraltransit-thurston-mellenstetransit",
+    "endpoints": [
+      {
+        "agencyId": "lewis-county-transit",
+        "stationName": "Mellen St e-Transit Station",
+        "stationId": "mellen",
+        "feedStopIds": [
+          "3460598",
+          "4211561"
+        ]
+      },
+      {
+        "agencyId": "ruraltransit-thurston",
+        "stationName": "Centralia Mellen St Station",
+        "stationId": "mellen"
+      }
+    ],
+    "badgeOffsets": {
+      "lewis-county-transit": {
+        "dx": 90.3,
+        "dy": 28
+      },
+      "ruraltransit-thurston": {
+        "dx": -49.65,
+        "dy": 0
+      }
+    }
   },
   {
     "id": "pierce-county-ferry-pierce-transit-steilacoom",
