@@ -13,8 +13,7 @@
   },
   "modes": ["bus"],
   "stationService": {
-    "routeType": "bus",
-    "livePredictions": false
+    "routeType": "bus"
   },
   "bounds": [
     {
@@ -85,8 +84,8 @@
           "timeField": "depart",
           "directionField": "parcours.codeDirection",
           "headsignField": "nomDestination",
-          "realtimeField": "ntr",
-          "realtimeOnly": true,
+          "realtimeMarkerField": "ntr",
+          "untrackedPattern": "^(false)$",
           "cancelledField": "annule",
           "stopClosedField": "arretNonDesservi",
           "terminalField": "descenteSeulement"

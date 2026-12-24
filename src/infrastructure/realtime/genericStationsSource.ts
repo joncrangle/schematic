@@ -95,14 +95,12 @@ import {
   vehicleStopSequences,
 } from "./trackedTrips";
 import { feedTripIds } from "./gtfsTripDescriptor";
+import { SAME_VISIT_MS, timetabledCopies } from "./timetabledCopies";
 import { routeIdsMatch } from "~/domain/surface/routeIds";
 import type { SharedStationReads, StationRead } from "~/domain/surface/sharedStationReads";
 import { readSharedLineNumbers, type RouteNameSource } from "./routeNames";
 import { fetchTmixStationArrivals, inferTmixCallDirection } from "./tmix/tmixRealtimeSource";
 import { logger } from "~/infrastructure/logging/logger";
-
-/** Calls of one trip at a station this close together are one visit across its kerbs. */
-const SAME_VISIT_MS = 5 * 60_000;
 
 export interface GenericStationsSourceOptions extends RouteNameSource {
   readonly getScheduledStopTimes?: import("~/domain/surface/scheduledStopTimes").ScheduledStopLookup;
@@ -2287,15 +2285,20 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
       .flatMap((stopKey) => arrivalsByStop.get(stopKey) ?? [])
       .sort((first, second) => first.predictedTime - second.predictedTime);
     const namedTripTimes = new Map<string, number[]>();
-    for (const { tripId, vehicleId, predictedTime } of rows.filter((row) => isStillDue(row, now())))
+    const dueRows = rows.filter((row) => isStillDue(row, now()));
+    const copies = timetabledCopies(dueRows);
+    for (const { tripId, vehicleId, predictedTime } of dueRows)
       if (tripId && vehicleId)
         namedTripTimes.set(tripId, [...(namedTripTimes.get(tripId) ?? []), predictedTime]);
     // A row naming no vehicle is the same visit as one that does, whichever comes first.
-    const stationPredictions = rows.filter(
-      ({ tripId, vehicleId, predictedTime }) =>
+    const stationPredictions = rows.filter((row) => {
+      const { tripId, vehicleId, predictedTime } = row;
+      if (copies.has(row)) return false;
+      return (
         vehicleId ||
-        !namedTripTimes.get(tripId)?.some((time) => Math.abs(predictedTime - time) < SAME_VISIT_MS),
-    );
+        !namedTripTimes.get(tripId)?.some((time) => Math.abs(predictedTime - time) < SAME_VISIT_MS)
+      );
+    });
 
     const terminalOf = (prediction: ArrivalPrediction) =>
       staticTripFact(terminalsByRoute.get(staticRouteId(prediction.routeId)), prediction);
