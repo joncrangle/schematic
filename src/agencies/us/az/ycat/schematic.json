@@ -1,0 +1,1334 @@
+{
+  "viewBoxWidth": 1960,
+  "viewBoxHeight": 1280,
+  "lines": [
+    {
+      "id": "23",
+      "name": "Turquoise Route 10",
+      "color": "#33cccc",
+      "points": [
+        {
+          "x": 900,
+          "y": 320
+        },
+        {
+          "x": 840,
+          "y": 160
+        },
+        {
+          "x": 680,
+          "y": 160
+        },
+        {
+          "x": 480,
+          "y": 160
+        },
+        {
+          "x": 300,
+          "y": 160
+        },
+        {
+          "x": 120,
+          "y": 160
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "name": "Blue Route 5",
+      "color": "#0000FF",
+      "points": [
+        {
+          "x": 1040,
+          "y": 80
+        },
+        {
+          "x": 840,
+          "y": 160
+        },
+        {
+          "x": 900,
+          "y": 320
+        },
+        {
+          "x": 680,
+          "y": 160
+        },
+        {
+          "x": 480,
+          "y": 160
+        },
+        {
+          "x": 360,
+          "y": 280
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "name": "Purple Route 6A",
+      "color": "#340088",
+      "points": [
+        {
+          "x": 180,
+          "y": 440
+        },
+        {
+          "x": 440,
+          "y": 440
+        },
+        {
+          "x": 720,
+          "y": 500
+        },
+        {
+          "x": 720,
+          "y": 700
+        },
+        {
+          "x": 560,
+          "y": 860
+        },
+        {
+          "x": 560,
+          "y": 980
+        },
+        {
+          "x": 400,
+          "y": 860
+        },
+        {
+          "x": 220,
+          "y": 860
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Yellow Route 95",
+      "color": "#fedc0a",
+      "points": [
+        {
+          "x": 900,
+          "y": 320
+        },
+        {
+          "x": 840,
+          "y": 440
+        },
+        {
+          "x": 720,
+          "y": 700
+        },
+        {
+          "x": 560,
+          "y": 700
+        },
+        {
+          "x": 560,
+          "y": 860
+        },
+        {
+          "x": 400,
+          "y": 860
+        },
+        {
+          "x": 300,
+          "y": 1000
+        },
+        {
+          "x": 300,
+          "y": 1100
+        },
+        {
+          "x": 300,
+          "y": 1200
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Green Route 4",
+      "color": "#35921B",
+      "points": [
+        {
+          "x": 560,
+          "y": 700
+        },
+        {
+          "x": 480,
+          "y": 700
+        },
+        {
+          "x": 480,
+          "y": 580
+        },
+        {
+          "x": 600,
+          "y": 460
+        },
+        {
+          "x": 760,
+          "y": 320
+        },
+        {
+          "x": 900,
+          "y": 320
+        },
+        {
+          "x": 1040,
+          "y": 480
+        },
+        {
+          "x": 1040,
+          "y": 700
+        },
+        {
+          "x": 1040,
+          "y": 800
+        },
+        {
+          "x": 840,
+          "y": 800
+        },
+        {
+          "x": 720,
+          "y": 700
+        },
+        {
+          "x": 560,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "name": "Green Route 4B",
+      "color": "#35921B",
+      "points": [
+        {
+          "x": 560,
+          "y": 700
+        },
+        {
+          "x": 480,
+          "y": 700
+        },
+        {
+          "x": 480,
+          "y": 580
+        },
+        {
+          "x": 600,
+          "y": 460
+        },
+        {
+          "x": 760,
+          "y": 320
+        },
+        {
+          "x": 900,
+          "y": 320
+        },
+        {
+          "x": 960,
+          "y": 580
+        },
+        {
+          "x": 1040,
+          "y": 700
+        },
+        {
+          "x": 1040,
+          "y": 800
+        },
+        {
+          "x": 840,
+          "y": 800
+        },
+        {
+          "x": 720,
+          "y": 700
+        },
+        {
+          "x": 560,
+          "y": 700
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Orange Route 2",
+      "color": "#ff9900",
+      "points": [
+        {
+          "x": 900,
+          "y": 320
+        },
+        {
+          "x": 1100,
+          "y": 380
+        },
+        {
+          "x": 1040,
+          "y": 480
+        },
+        {
+          "x": 1040,
+          "y": 700
+        },
+        {
+          "x": 1180,
+          "y": 840
+        },
+        {
+          "x": 1320,
+          "y": 840
+        },
+        {
+          "x": 1420,
+          "y": 740
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "name": "Gold Route 8",
+      "color": "#EAC02D",
+      "points": [
+        {
+          "x": 1420,
+          "y": 740
+        },
+        {
+          "x": 1500,
+          "y": 840
+        },
+        {
+          "x": 1600,
+          "y": 900
+        },
+        {
+          "x": 1700,
+          "y": 840
+        },
+        {
+          "x": 1820,
+          "y": 780
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "el-centro",
+      "name": "El Centro, 7th & State",
+      "x": 120,
+      "y": 160,
+      "lines": ["23"],
+      "label": {
+        "x": 120,
+        "y": 134,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "imperial-valley-mall",
+      "name": "Imperial Valley Mall",
+      "x": 300,
+      "y": 160,
+      "lines": ["23"],
+      "label": {
+        "x": 300,
+        "y": 198,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "quechan-casino",
+      "name": "Quechan Casino Resort",
+      "x": 480,
+      "y": 160,
+      "lines": ["23", "21"],
+      "label": {
+        "x": 480,
+        "y": 134,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "andrade",
+      "name": "Andrade Port of Entry",
+      "x": 360,
+      "y": 280,
+      "lines": ["21"],
+      "label": {
+        "x": 360,
+        "y": 318,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "winterhaven",
+      "name": "Winterhaven",
+      "x": 680,
+      "y": 160,
+      "lines": ["23", "21"],
+      "label": {
+        "x": 680,
+        "y": 134,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "paradise-casino",
+      "name": "Paradise Casino",
+      "x": 840,
+      "y": 160,
+      "lines": ["23", "21"],
+      "label": {
+        "x": 840,
+        "y": 134,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "quechan-community",
+      "name": "Ironwood Drive",
+      "x": 1040,
+      "y": 80,
+      "lines": ["21"],
+      "label": {
+        "x": 1066,
+        "y": 86,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "downtown",
+      "name": "Downtown Transit Center",
+      "x": 900,
+      "y": 320,
+      "lines": ["23", "21", "11", "12", "29", "10"],
+      "label": {
+        "x": 928,
+        "y": 314,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "chapay",
+      "name": "Chapay Street, North Cocopah",
+      "x": 180,
+      "y": 440,
+      "lines": ["14"],
+      "label": {
+        "x": 180,
+        "y": 414,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "8th-avenue-c",
+      "name": "8th St & Avenue C",
+      "x": 440,
+      "y": 440,
+      "lines": ["14"],
+      "label": {
+        "x": 440,
+        "y": 414,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "avenue-a-16th",
+      "name": "Avenue A & 16th St",
+      "x": 720,
+      "y": 500,
+      "lines": ["14"],
+      "label": {
+        "x": 696,
+        "y": 506,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "16th-avenue-c",
+      "name": "16th St & Avenue C",
+      "x": 480,
+      "y": 580,
+      "lines": ["12", "29"],
+      "label": {
+        "x": 456,
+        "y": 586,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "4th-avenue-10th",
+      "name": "4th Ave & 10th St",
+      "x": 840,
+      "y": 440,
+      "lines": ["11"],
+      "label": {
+        "x": 818,
+        "y": 446,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "24th-avenue-a",
+      "name": "24th St & Avenue A",
+      "x": 720,
+      "y": 700,
+      "lines": ["14", "11", "12", "29"],
+      "label": {
+        "x": 702,
+        "y": 678,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "west-transfer-hub",
+      "name": "26th St & 23rd Ave",
+      "x": 560,
+      "y": 700,
+      "lines": ["11", "12", "29"],
+      "label": {
+        "x": 536,
+        "y": 706,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "cocopah-casino",
+      "name": "Cocopah Casino",
+      "x": 560,
+      "y": 860,
+      "lines": ["14", "11"],
+      "label": {
+        "x": 584,
+        "y": 866,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "cottonwood",
+      "name": "Cottonwood Loop",
+      "x": 560,
+      "y": 980,
+      "lines": ["14"],
+      "label": {
+        "x": 584,
+        "y": 986,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "somerton",
+      "name": "Somerton",
+      "x": 400,
+      "y": 860,
+      "lines": ["14", "11"],
+      "label": {
+        "x": 400,
+        "y": 834,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "veterans-way",
+      "name": "Veterans Way",
+      "x": 220,
+      "y": 860,
+      "lines": ["14"],
+      "label": {
+        "x": 220,
+        "y": 834,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "gadsden",
+      "name": "Gadsden",
+      "x": 300,
+      "y": 1000,
+      "lines": ["11"],
+      "label": {
+        "x": 276,
+        "y": 1006,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "walmart-san-luis",
+      "name": "Walmart San Luis",
+      "x": 300,
+      "y": 1100,
+      "lines": ["11"],
+      "label": {
+        "x": 276,
+        "y": 1106,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "san-luis",
+      "name": "San Luis, William Brook",
+      "x": 300,
+      "y": 1200,
+      "lines": ["11"],
+      "label": {
+        "x": 276,
+        "y": 1206,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "16th-street",
+      "name": "16th Street & Sunridge",
+      "x": 1040,
+      "y": 480,
+      "lines": ["12", "10"],
+      "label": {
+        "x": 1064,
+        "y": 486,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "yuma-palms",
+      "name": "Yuma Palms Parkway",
+      "x": 1100,
+      "y": 380,
+      "lines": ["10"],
+      "label": {
+        "x": 1124,
+        "y": 386,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "arizona-16th",
+      "name": "Arizona Ave & 16th St",
+      "x": 960,
+      "y": 580,
+      "lines": ["29"],
+      "label": {
+        "x": 938,
+        "y": 586,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "pacific-24th",
+      "name": "Pacific Ave & 24th St",
+      "x": 1040,
+      "y": 700,
+      "lines": ["12", "29", "10"],
+      "label": {
+        "x": 1064,
+        "y": 688,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "airport",
+      "name": "Yuma International Airport",
+      "x": 1040,
+      "y": 800,
+      "lines": ["12", "29"],
+      "label": {
+        "x": 1064,
+        "y": 808,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "32nd-4th-avenue",
+      "name": "32nd St & 4th Ave",
+      "x": 840,
+      "y": 800,
+      "lines": ["12", "29"],
+      "label": {
+        "x": 840,
+        "y": 838,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "32nd-avenue-3e",
+      "name": "32nd St & Avenue 3E",
+      "x": 1180,
+      "y": 840,
+      "lines": ["10"],
+      "label": {
+        "x": 1180,
+        "y": 878,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "32nd-araby",
+      "name": "32nd St & Araby Road",
+      "x": 1320,
+      "y": 840,
+      "lines": ["10"],
+      "label": {
+        "x": 1320,
+        "y": 878,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "awc",
+      "name": "AWC, NAU & UA",
+      "x": 1420,
+      "y": 740,
+      "lines": ["10", "16"],
+      "label": {
+        "x": 1420,
+        "y": 712,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "32nd-avenue-8e",
+      "name": "32nd St & Avenue 8E",
+      "x": 1500,
+      "y": 840,
+      "lines": ["16"],
+      "label": {
+        "x": 1500,
+        "y": 878,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "fortuna",
+      "name": "Fortuna Rd & Frontage Rd",
+      "x": 1600,
+      "y": 900,
+      "lines": ["16"],
+      "label": {
+        "x": 1600,
+        "y": 938,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "foothills",
+      "name": "Foothills Library",
+      "x": 1700,
+      "y": 840,
+      "lines": ["16"],
+      "label": {
+        "x": 1700,
+        "y": 814,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "wellton",
+      "name": "Wellton",
+      "x": 1820,
+      "y": 780,
+      "lines": ["16"],
+      "label": {
+        "x": 1820,
+        "y": 754,
+        "anchor": "middle"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "23": [
+      "downtown",
+      "paradise-casino",
+      "winterhaven",
+      "quechan-casino",
+      "imperial-valley-mall",
+      "el-centro"
+    ],
+    "21": [
+      "quechan-community",
+      "paradise-casino",
+      "downtown",
+      "winterhaven",
+      "quechan-casino",
+      "andrade"
+    ],
+    "14": [
+      "chapay",
+      "8th-avenue-c",
+      "avenue-a-16th",
+      "24th-avenue-a",
+      "cocopah-casino",
+      "cottonwood",
+      "somerton",
+      "veterans-way"
+    ],
+    "11": [
+      "downtown",
+      "4th-avenue-10th",
+      "24th-avenue-a",
+      "west-transfer-hub",
+      "cocopah-casino",
+      "somerton",
+      "gadsden",
+      "walmart-san-luis",
+      "san-luis"
+    ],
+    "12": [
+      "west-transfer-hub",
+      "16th-avenue-c",
+      "downtown",
+      "16th-street",
+      "pacific-24th",
+      "airport",
+      "32nd-4th-avenue",
+      "24th-avenue-a"
+    ],
+    "29": [
+      "west-transfer-hub",
+      "16th-avenue-c",
+      "downtown",
+      "arizona-16th",
+      "pacific-24th",
+      "airport",
+      "32nd-4th-avenue",
+      "24th-avenue-a"
+    ],
+    "10": [
+      "downtown",
+      "yuma-palms",
+      "16th-street",
+      "pacific-24th",
+      "32nd-avenue-3e",
+      "32nd-araby",
+      "awc"
+    ],
+    "16": ["awc", "32nd-avenue-8e", "fortuna", "foothills", "wellton"]
+  },
+  "stationAliases": {
+    "id:536": "el-centro",
+    "id:512": "imperial-valley-mall",
+    "id:399": "quechan-casino",
+    "id:429": "quechan-casino",
+    "id:509": "andrade",
+    "id:44": "winterhaven",
+    "id:402": "winterhaven",
+    "id:398": "winterhaven",
+    "id:401": "winterhaven",
+    "id:42": "paradise-casino",
+    "id:380": "quechan-community",
+    "id:383": "quechan-community",
+    "id:657": "downtown",
+    "id:37": "downtown",
+    "id:38": "downtown",
+    "id:616": "downtown",
+    "id:419": "downtown",
+    "id:262": "chapay",
+    "id:561": "8th-avenue-c",
+    "id:467": "8th-avenue-c",
+    "id:572": "avenue-a-16th",
+    "id:307": "avenue-a-16th",
+    "id:238": "16th-avenue-c",
+    "id:631": "4th-avenue-10th",
+    "id:49": "4th-avenue-10th",
+    "id:59": "24th-avenue-a",
+    "id:303": "24th-avenue-a",
+    "id:63": "west-transfer-hub",
+    "id:157": "cocopah-casino",
+    "id:290": "cottonwood",
+    "id:291": "cottonwood",
+    "id:188": "somerton",
+    "id:162": "somerton",
+    "id:189": "somerton",
+    "id:161": "somerton",
+    "id:294": "veterans-way",
+    "id:293": "veterans-way",
+    "id:326": "veterans-way",
+    "id:167": "gadsden",
+    "id:184": "gadsden",
+    "id:166": "gadsden",
+    "id:183": "gadsden",
+    "id:181": "walmart-san-luis",
+    "id:497": "san-luis",
+    "id:412": "16th-street",
+    "id:32": "16th-street",
+    "id:4": "yuma-palms",
+    "id:650": "arizona-16th",
+    "id:636": "pacific-24th",
+    "id:83": "pacific-24th",
+    "id:207": "pacific-24th",
+    "id:208": "pacific-24th",
+    "id:466": "pacific-24th",
+    "id:79": "airport",
+    "id:224": "32nd-4th-avenue",
+    "id:73": "32nd-4th-avenue",
+    "id:642": "32nd-avenue-3e",
+    "id:461": "32nd-avenue-3e",
+    "id:452": "32nd-araby",
+    "id:360": "32nd-araby",
+    "id:362": "32nd-araby",
+    "id:99": "awc",
+    "id:106": "32nd-avenue-8e",
+    "id:122": "32nd-avenue-8e",
+    "id:112": "fortuna",
+    "id:349": "fortuna",
+    "id:577": "fortuna",
+    "id:332": "foothills",
+    "id:333": "wellton",
+    "id:334": "wellton",
+    "id:343": "wellton",
+    "id:339": "wellton"
+  },
+  "badges": [
+    {
+      "line": "23",
+      "num": "10",
+      "x": 210,
+      "y": 160,
+      "color": "#33cccc",
+      "textColor": "#000000"
+    },
+    {
+      "line": "21",
+      "num": "5",
+      "x": 360,
+      "y": 220,
+      "color": "#0000FF",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "14",
+      "num": "6A",
+      "x": 310,
+      "y": 440,
+      "color": "#340088",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11",
+      "num": "95",
+      "x": 300,
+      "y": 930,
+      "color": "#fedc0a",
+      "textColor": "#000000"
+    },
+    {
+      "line": "12",
+      "num": "4",
+      "x": 480,
+      "y": 640,
+      "color": "#35921B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "29",
+      "num": "4B",
+      "x": 990,
+      "y": 640,
+      "color": "#35921B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "10",
+      "num": "2",
+      "x": 1110,
+      "y": 770,
+      "color": "#ff9900",
+      "textColor": "#000000"
+    },
+    {
+      "line": "16",
+      "num": "8",
+      "x": 1760,
+      "y": 815,
+      "color": "#EAC02D",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 0,
+      "maxX": 1960,
+      "minY": 20,
+      "maxY": 1260
+    },
+    "minZoom": 0.3,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -115.5589,
+    "refLonEast": -114.1418,
+    "refXWest": 120,
+    "refXEast": 1820,
+    "refLatNorth": 32.7919,
+    "refLatSouth": 32.4882,
+    "refYNorth": 160,
+    "refYSouth": 1200
+  },
+  "stationIndex": [
+    {
+      "id": "238",
+      "schematicId": "16th-avenue-c",
+      "name": "16th St & Avenue C",
+      "lat": 32.6983350586529,
+      "lon": -114.667051701858,
+      "lines": ["12", "29"],
+      "platformIds": ["238"],
+      "departureRouteIds": ["12", "29"]
+    },
+    {
+      "id": "16th-street",
+      "schematicId": "16th-street",
+      "name": "16th Street & Sunridge",
+      "lat": 32.698795023117,
+      "lon": -114.601108431816,
+      "lines": ["10", "12"],
+      "platformIds": ["32", "412"],
+      "departureRouteIds": ["10", "12"]
+    },
+    {
+      "id": "24th-avenue-a",
+      "schematicId": "24th-avenue-a",
+      "name": "24th St & Avenue A",
+      "lat": 32.6842143406219,
+      "lon": -114.633147238806,
+      "lines": ["11", "12", "14", "29"],
+      "platformIds": ["303", "59"],
+      "departureRouteIds": ["11", "12", "14", "29"]
+    },
+    {
+      "id": "63",
+      "schematicId": "west-transfer-hub",
+      "name": "26th St & 23rd Ave",
+      "lat": 32.6804261636233,
+      "lon": -114.64790609391,
+      "lines": ["11", "12", "29"],
+      "platformIds": ["63"],
+      "departureRouteIds": ["11", "12", "14", "29"]
+    },
+    {
+      "id": "32nd-4th-avenue",
+      "schematicId": "32nd-4th-avenue",
+      "name": "32nd St & 4th Ave",
+      "lat": 32.669462572103,
+      "lon": -114.624891399458,
+      "lines": ["12", "29"],
+      "platformIds": ["224", "73"],
+      "departureRouteIds": ["12", "29"]
+    },
+    {
+      "id": "32nd-araby",
+      "schematicId": "32nd-araby",
+      "name": "32nd St & Araby Road",
+      "lat": 32.6706671428514,
+      "lon": -114.521236090973,
+      "lines": ["10"],
+      "platformIds": ["360", "362", "452"],
+      "departureRouteIds": ["10", "17"]
+    },
+    {
+      "id": "32nd-avenue-3e",
+      "schematicId": "32nd-avenue-3e",
+      "name": "32nd St & Avenue 3E",
+      "lat": 32.670131968297,
+      "lon": -114.581453204154,
+      "lines": ["10"],
+      "platformIds": ["461", "642"],
+      "departureRouteIds": ["10"]
+    },
+    {
+      "id": "32nd-avenue-8e",
+      "schematicId": "32nd-avenue-8e",
+      "name": "32nd St & Avenue 8E",
+      "lat": 32.6702121850491,
+      "lon": -114.495075165346,
+      "lines": ["16"],
+      "platformIds": ["106", "122"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "4th-avenue-10th",
+      "schematicId": "4th-avenue-10th",
+      "name": "4th Ave & 10th St",
+      "lat": 32.7085954722891,
+      "lon": -114.624754606798,
+      "lines": ["11"],
+      "platformIds": ["49", "631"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "8th-avenue-c",
+      "schematicId": "8th-avenue-c",
+      "name": "8th St & Avenue C",
+      "lat": 32.713202889018,
+      "lon": -114.667643308639,
+      "lines": ["14"],
+      "platformIds": ["467", "561"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "509",
+      "schematicId": "andrade",
+      "name": "Andrade Port of Entry",
+      "lat": 32.719474,
+      "lon": -114.727286,
+      "lines": ["21"],
+      "platformIds": ["509"],
+      "departureRouteIds": ["21"]
+    },
+    {
+      "id": "650",
+      "schematicId": "arizona-16th",
+      "name": "Arizona Ave & 16th St",
+      "lat": 32.697488,
+      "lon": -114.616164,
+      "lines": ["29"],
+      "platformIds": ["650"],
+      "departureRouteIds": ["29"]
+    },
+    {
+      "id": "avenue-a-16th",
+      "schematicId": "avenue-a-16th",
+      "name": "Avenue A & 16th St",
+      "lat": 32.6988101874442,
+      "lon": -114.633133827761,
+      "lines": ["14"],
+      "platformIds": ["307", "572"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "99",
+      "schematicId": "awc",
+      "name": "AWC, NAU & UA",
+      "lat": 32.6873386755787,
+      "lon": -114.495973705366,
+      "lines": ["10", "16"],
+      "platformIds": ["99"],
+      "departureRouteIds": ["10", "16", "17"]
+    },
+    {
+      "id": "262",
+      "schematicId": "chapay",
+      "name": "Chapay Street, North Cocopah",
+      "lat": 32.7312912596236,
+      "lon": -114.701818495109,
+      "lines": ["14"],
+      "platformIds": ["262"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "157",
+      "schematicId": "cocopah-casino",
+      "name": "Cocopah Casino",
+      "lat": 32.607824,
+      "lon": -114.651466,
+      "lines": ["11", "14"],
+      "platformIds": ["157"],
+      "departureRouteIds": ["11", "14"]
+    },
+    {
+      "id": "cottonwood",
+      "schematicId": "cottonwood",
+      "name": "Cottonwood Loop",
+      "lat": 32.5675120370842,
+      "lon": -114.673159091785,
+      "lines": ["14"],
+      "platformIds": ["290", "291"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "downtown",
+      "schematicId": "downtown",
+      "name": "Downtown Transit Center",
+      "lat": 32.7253354335867,
+      "lon": -114.616337834909,
+      "lines": ["10", "11", "12", "21", "23", "29"],
+      "platformIds": ["37", "38", "419", "616", "657"],
+      "departureRouteIds": ["10", "11", "12", "21", "23", "29"]
+    },
+    {
+      "id": "536",
+      "schematicId": "el-centro",
+      "name": "El Centro, 7th & State",
+      "lat": 32.791893,
+      "lon": -115.558886,
+      "lines": ["23"],
+      "platformIds": ["536"],
+      "departureRouteIds": ["23"]
+    },
+    {
+      "id": "332",
+      "schematicId": "foothills",
+      "name": "Foothills Library",
+      "lat": 32.6682162493609,
+      "lon": -114.406991421297,
+      "lines": ["16"],
+      "platformIds": ["332"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "fortuna",
+      "schematicId": "fortuna",
+      "name": "Fortuna Rd & Frontage Rd",
+      "lat": 32.667691,
+      "lon": -114.444287,
+      "lines": ["16"],
+      "platformIds": ["112", "349", "577"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "gadsden",
+      "schematicId": "gadsden",
+      "name": "Gadsden",
+      "lat": 32.5618822036035,
+      "lon": -114.784890531614,
+      "lines": ["11"],
+      "platformIds": ["166", "167", "183", "184"],
+      "departureRouteIds": ["11", "17"]
+    },
+    {
+      "id": "512",
+      "schematicId": "imperial-valley-mall",
+      "name": "Imperial Valley Mall",
+      "lat": 32.764930192378,
+      "lon": -115.531100034713,
+      "lines": ["23"],
+      "platformIds": ["512"],
+      "departureRouteIds": ["23"]
+    },
+    {
+      "id": "quechan-community",
+      "schematicId": "quechan-community",
+      "name": "Ironwood Drive",
+      "lat": 32.746105,
+      "lon": -114.594277,
+      "lines": ["21"],
+      "platformIds": ["380", "383"],
+      "departureRouteIds": ["21"]
+    },
+    {
+      "id": "pacific-24th",
+      "schematicId": "pacific-24th",
+      "name": "Pacific Ave & 24th St",
+      "lat": 32.6838836152418,
+      "lon": -114.598939686134,
+      "lines": ["10", "12", "29"],
+      "platformIds": ["207", "208", "466", "636", "83"],
+      "departureRouteIds": ["10", "12", "29"]
+    },
+    {
+      "id": "42",
+      "schematicId": "paradise-casino",
+      "name": "Paradise Casino",
+      "lat": 32.734221,
+      "lon": -114.613396,
+      "lines": ["21", "23"],
+      "platformIds": ["42"],
+      "departureRouteIds": ["21", "23"]
+    },
+    {
+      "id": "quechan-casino",
+      "schematicId": "quechan-casino",
+      "name": "Quechan Casino Resort",
+      "lat": 32.740757357083,
+      "lon": -114.722387194633,
+      "lines": ["21", "23"],
+      "platformIds": ["399", "429"],
+      "departureRouteIds": ["21", "23"]
+    },
+    {
+      "id": "497",
+      "schematicId": "san-luis",
+      "name": "San Luis, William Brook",
+      "lat": 32.4882099697034,
+      "lon": -114.781081974506,
+      "lines": ["11"],
+      "platformIds": ["497"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "somerton",
+      "schematicId": "somerton",
+      "name": "Somerton",
+      "lat": 32.5967281458051,
+      "lon": -114.709504365042,
+      "lines": ["11", "14"],
+      "platformIds": ["161", "162", "188", "189"],
+      "departureRouteIds": ["11", "14", "17"]
+    },
+    {
+      "id": "veterans-way",
+      "schematicId": "veterans-way",
+      "name": "Veterans Way",
+      "lat": 32.6158794507236,
+      "lon": -114.767904101923,
+      "lines": ["14"],
+      "platformIds": ["293", "294", "326"],
+      "departureRouteIds": ["14"]
+    },
+    {
+      "id": "181",
+      "schematicId": "walmart-san-luis",
+      "name": "Walmart San Luis",
+      "lat": 32.5067327654703,
+      "lon": -114.786521314695,
+      "lines": ["11"],
+      "platformIds": ["181"],
+      "departureRouteIds": ["11", "17"]
+    },
+    {
+      "id": "wellton",
+      "schematicId": "wellton",
+      "name": "Wellton",
+      "lat": 32.6571901528077,
+      "lon": -114.142260073736,
+      "lines": ["16"],
+      "platformIds": ["333", "334", "339", "343"],
+      "departureRouteIds": ["16"]
+    },
+    {
+      "id": "winterhaven",
+      "schematicId": "winterhaven",
+      "name": "Winterhaven",
+      "lat": 32.7401800248295,
+      "lon": -114.642361967876,
+      "lines": ["21", "23"],
+      "platformIds": ["398", "401", "402", "44"],
+      "departureRouteIds": ["21", "23"]
+    },
+    {
+      "id": "79",
+      "schematicId": "airport",
+      "name": "Yuma International Airport",
+      "lat": 32.6685131286063,
+      "lon": -114.598530649259,
+      "lines": ["12", "29"],
+      "platformIds": ["79"],
+      "departureRouteIds": ["12", "29"]
+    },
+    {
+      "id": "4",
+      "schematicId": "yuma-palms",
+      "name": "Yuma Palms Parkway",
+      "lat": 32.7042181259898,
+      "lon": -114.607267945125,
+      "lines": ["10"],
+      "platformIds": ["4"],
+      "departureRouteIds": ["10"]
+    }
+  ]
+}
