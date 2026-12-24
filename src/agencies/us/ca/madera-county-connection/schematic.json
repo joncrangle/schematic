@@ -1,0 +1,627 @@
+{
+  "viewBoxWidth": 1100,
+  "viewBoxHeight": 1350,
+  "lines": [
+    {
+      "id": "577",
+      "name": "Eastern Madera County",
+      "color": "#437FBE",
+      "points": [
+        {
+          "x": 420,
+          "y": 900
+        },
+        {
+          "x": 420,
+          "y": 800
+        },
+        {
+          "x": 580,
+          "y": 640
+        },
+        {
+          "x": 580,
+          "y": 220
+        },
+        {
+          "x": 760,
+          "y": 220
+        },
+        {
+          "x": 860,
+          "y": 320
+        },
+        {
+          "x": 860,
+          "y": 420
+        }
+      ]
+    },
+    {
+      "id": "578",
+      "name": "Chowchilla - Fairmead",
+      "color": "#E78A2C",
+      "points": [
+        {
+          "x": 420,
+          "y": 900
+        },
+        {
+          "x": 120,
+          "y": 600
+        }
+      ]
+    },
+    {
+      "id": "3615",
+      "name": "College / Children's Hospital",
+      "color": "#1B3272",
+      "points": [
+        {
+          "x": 420,
+          "y": 900
+        },
+        {
+          "x": 760,
+          "y": 900
+        },
+        {
+          "x": 880,
+          "y": 1020
+        }
+      ]
+    },
+    {
+      "id": "579",
+      "name": "Eastin Arcola - Ripperdan - La Vina",
+      "color": "#A0BC33",
+      "points": [
+        {
+          "x": 420,
+          "y": 900
+        },
+        {
+          "x": 520,
+          "y": 1000
+        },
+        {
+          "x": 520,
+          "y": 1120
+        },
+        {
+          "x": 420,
+          "y": 1220
+        },
+        {
+          "x": 240,
+          "y": 1220
+        },
+        {
+          "x": 180,
+          "y": 1160
+        },
+        {
+          "x": 180,
+          "y": 940
+        },
+        {
+          "x": 320,
+          "y": 800
+        },
+        {
+          "x": 420,
+          "y": 900
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "madera",
+      "name": "Madera Intermodal Center",
+      "x": 420,
+      "y": 900,
+      "lines": ["577", "578", "3615", "579"],
+      "label": {
+        "x": 398,
+        "y": 934,
+        "anchor": "end"
+      },
+      "terminal": true
+    },
+    {
+      "id": "walgreens",
+      "name": "Walgreens",
+      "x": 320,
+      "y": 800,
+      "lines": ["578", "579"],
+      "label": {
+        "x": 294,
+        "y": 806,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "fairmead",
+      "name": "Fairmead",
+      "x": 220,
+      "y": 700,
+      "lines": ["578"],
+      "label": {
+        "x": 244,
+        "y": 698,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "chowchilla",
+      "name": "Chowchilla",
+      "x": 120,
+      "y": 600,
+      "lines": ["578"],
+      "label": {
+        "x": 120,
+        "y": 568,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "park-and-ride",
+      "name": "Hwy 41 Park & Ride",
+      "x": 500,
+      "y": 720,
+      "lines": ["577"],
+      "label": {
+        "x": 526,
+        "y": 736,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "yosemite-lakes",
+      "name": "Yosemite Lakes Park",
+      "x": 580,
+      "y": 540,
+      "lines": ["577"],
+      "label": {
+        "x": 606,
+        "y": 546,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "chukchansi",
+      "name": "Chukchansi Gold Resort",
+      "x": 580,
+      "y": 440,
+      "lines": ["577"],
+      "label": {
+        "x": 606,
+        "y": 446,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "coarsegold",
+      "name": "Coarsegold",
+      "x": 580,
+      "y": 340,
+      "lines": ["577"],
+      "label": {
+        "x": 606,
+        "y": 346,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "oakhurst",
+      "name": "Oakhurst",
+      "x": 580,
+      "y": 220,
+      "lines": ["577"],
+      "label": {
+        "x": 580,
+        "y": 188,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "bass-lake",
+      "name": "Bass Lake",
+      "x": 760,
+      "y": 220,
+      "lines": ["577"],
+      "label": {
+        "x": 760,
+        "y": 188,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "north-fork",
+      "name": "North Fork",
+      "x": 860,
+      "y": 320,
+      "lines": ["577"],
+      "label": {
+        "x": 886,
+        "y": 326,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "south-fork",
+      "name": "South Fork",
+      "x": 860,
+      "y": 420,
+      "lines": ["577"],
+      "label": {
+        "x": 886,
+        "y": 426,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "college",
+      "name": "Madera College",
+      "x": 580,
+      "y": 900,
+      "lines": ["3615"],
+      "label": {
+        "x": 580,
+        "y": 870,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "ranchos",
+      "name": "Madera Ranchos",
+      "x": 760,
+      "y": 900,
+      "lines": ["3615"],
+      "label": {
+        "x": 760,
+        "y": 870,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "childrens-hospital",
+      "name": "Children's Hospital",
+      "x": 880,
+      "y": 1020,
+      "lines": ["3615"],
+      "label": {
+        "x": 880,
+        "y": 1056,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "eastin-arcola",
+      "name": "Eastin Arcola",
+      "x": 520,
+      "y": 1080,
+      "lines": ["579"],
+      "label": {
+        "x": 546,
+        "y": 1086,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ripperdan",
+      "name": "Ripperdan",
+      "x": 420,
+      "y": 1220,
+      "lines": ["579"],
+      "label": {
+        "x": 420,
+        "y": 1256,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "la-vina",
+      "name": "La Vina",
+      "x": 240,
+      "y": 1220,
+      "lines": ["579"],
+      "label": {
+        "x": 240,
+        "y": 1256,
+        "anchor": "middle"
+      }
+    }
+  ],
+  "sequences": {
+    "577": [
+      "madera",
+      "park-and-ride",
+      "yosemite-lakes",
+      "chukchansi",
+      "coarsegold",
+      "oakhurst",
+      "bass-lake",
+      "north-fork",
+      "south-fork"
+    ],
+    "578": ["madera", "walgreens", "fairmead", "chowchilla"],
+    "3615": ["madera", "college", "ranchos", "childrens-hospital"],
+    "579": ["madera", "eastin-arcola", "ripperdan", "la-vina", "walgreens"]
+  },
+  "stationAliases": {
+    "id:20548": "madera",
+    "id:2440834": "walgreens",
+    "id:20567": "fairmead",
+    "id:20568": "chowchilla",
+    "id:20569": "chowchilla",
+    "id:20570": "chowchilla",
+    "id:20571": "chowchilla",
+    "id:20573": "chowchilla",
+    "id:20549": "park-and-ride",
+    "id:820006": "yosemite-lakes",
+    "id:20551": "yosemite-lakes",
+    "id:20552": "chukchansi",
+    "id:811869": "coarsegold",
+    "id:20553": "coarsegold",
+    "id:20554": "oakhurst",
+    "id:20555": "oakhurst",
+    "id:20556": "oakhurst",
+    "id:820507": "oakhurst",
+    "id:820508": "oakhurst",
+    "id:820009": "oakhurst",
+    "id:20558": "bass-lake",
+    "id:20559": "bass-lake",
+    "id:20560": "north-fork",
+    "id:20561": "south-fork",
+    "id:20562": "college",
+    "id:20563": "ranchos",
+    "id:20565": "ranchos",
+    "id:20564": "childrens-hospital",
+    "id:20572": "eastin-arcola",
+    "id:20574": "ripperdan",
+    "id:20575": "la-vina",
+    "id:20576": "la-vina",
+    "id:20577": "la-vina"
+  },
+  "badges": [
+    {
+      "line": "577",
+      "num": "E",
+      "x": 546,
+      "y": 490,
+      "color": "#437FBE",
+      "textColor": "#000000"
+    },
+    {
+      "line": "578",
+      "num": "C",
+      "x": 146,
+      "y": 674,
+      "color": "#E78A2C",
+      "textColor": "#000000"
+    },
+    {
+      "line": "3615",
+      "num": "CH",
+      "x": 670,
+      "y": 932,
+      "color": "#1B3272",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "579",
+      "num": "LV",
+      "x": 146,
+      "y": 1060,
+      "color": "#A0BC33",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 40,
+      "maxX": 1040,
+      "minY": 80,
+      "maxY": 1300
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -120.276,
+    "refLonEast": -119.5,
+    "refXWest": 120,
+    "refXEast": 860,
+    "refLatNorth": 37.33,
+    "refLatSouth": 36.852,
+    "refYNorth": 220,
+    "refYSouth": 1220
+  },
+  "stationIndex": [
+    {
+      "id": "bass-lake",
+      "schematicId": "bass-lake",
+      "name": "Bass Lake",
+      "lat": 37.337971,
+      "lon": -119.582138,
+      "lines": ["577"],
+      "platformIds": ["20558", "20559"],
+      "departureRouteIds": ["577"]
+    },
+    {
+      "id": "20564",
+      "schematicId": "childrens-hospital",
+      "name": "Children's Hospital",
+      "lat": 36.8850515405234,
+      "lon": -119.800088703041,
+      "lines": ["3615"],
+      "platformIds": ["20564"],
+      "departureRouteIds": ["3615"]
+    },
+    {
+      "id": "chowchilla",
+      "schematicId": "chowchilla",
+      "name": "Chowchilla",
+      "lat": 37.12613671045192,
+      "lon": -120.24757807194216,
+      "lines": ["578"],
+      "platformIds": ["20568", "20569", "20570", "20571", "20573"],
+      "departureRouteIds": ["578"]
+    },
+    {
+      "id": "20552",
+      "schematicId": "chukchansi",
+      "name": "Chukchansi Gold Resort",
+      "lat": 37.21158,
+      "lon": -119.69811,
+      "lines": ["577"],
+      "platformIds": ["20552"],
+      "departureRouteIds": ["577"]
+    },
+    {
+      "id": "coarsegold",
+      "schematicId": "coarsegold",
+      "name": "Coarsegold",
+      "lat": 37.2621030465083,
+      "lon": -119.699821944714,
+      "lines": ["577"],
+      "platformIds": ["20553", "811869"],
+      "departureRouteIds": ["577"]
+    },
+    {
+      "id": "20572",
+      "schematicId": "eastin-arcola",
+      "name": "Eastin Arcola",
+      "lat": 36.86568708860838,
+      "lon": -120.0104298890808,
+      "lines": ["579"],
+      "platformIds": ["20572"],
+      "departureRouteIds": ["579"]
+    },
+    {
+      "id": "20567",
+      "schematicId": "fairmead",
+      "name": "Fairmead",
+      "lat": 37.0762661378765,
+      "lon": -120.19675732639,
+      "lines": ["578"],
+      "platformIds": ["20567"],
+      "departureRouteIds": ["578"]
+    },
+    {
+      "id": "20549",
+      "schematicId": "park-and-ride",
+      "name": "Hwy 41 Park & Ride",
+      "lat": 37.010181,
+      "lon": -119.79438,
+      "lines": ["577"],
+      "platformIds": ["20549"],
+      "departureRouteIds": ["577"]
+    },
+    {
+      "id": "la-vina",
+      "schematicId": "la-vina",
+      "name": "La Vina",
+      "lat": 36.8795420622449,
+      "lon": -120.116806442957,
+      "lines": ["579"],
+      "platformIds": ["20575", "20576", "20577"],
+      "departureRouteIds": ["579"]
+    },
+    {
+      "id": "20562",
+      "schematicId": "college",
+      "name": "Madera College",
+      "lat": 36.92397244968534,
+      "lon": -119.99778114659446,
+      "lines": ["3615"],
+      "platformIds": ["20562"],
+      "departureRouteIds": ["3615"]
+    },
+    {
+      "id": "20548",
+      "schematicId": "madera",
+      "name": "Madera Intermodal Center",
+      "lat": 36.9628536177637,
+      "lon": -120.059969663719,
+      "lines": ["3615", "577", "578", "579"],
+      "platformIds": ["20548"],
+      "departureRouteIds": ["3615", "577", "578", "579"]
+    },
+    {
+      "id": "ranchos",
+      "schematicId": "ranchos",
+      "name": "Madera Ranchos",
+      "lat": 36.9230147213724,
+      "lon": -119.869166117722,
+      "lines": ["3615"],
+      "platformIds": ["20563", "20565"],
+      "departureRouteIds": ["3615"]
+    },
+    {
+      "id": "20560",
+      "schematicId": "north-fork",
+      "name": "North Fork",
+      "lat": 37.229561,
+      "lon": -119.508873,
+      "lines": ["577"],
+      "platformIds": ["20560"],
+      "departureRouteIds": ["577"]
+    },
+    {
+      "id": "oakhurst",
+      "schematicId": "oakhurst",
+      "name": "Oakhurst",
+      "lat": 37.328045,
+      "lon": -119.659332,
+      "lines": ["577"],
+      "platformIds": ["20554", "20555", "20556", "820009", "820507", "820508"],
+      "departureRouteIds": ["577"]
+    },
+    {
+      "id": "20574",
+      "schematicId": "ripperdan",
+      "name": "Ripperdan",
+      "lat": 36.8516460649093,
+      "lon": -120.055972125166,
+      "lines": ["579"],
+      "platformIds": ["20574"],
+      "departureRouteIds": ["579"]
+    },
+    {
+      "id": "20561",
+      "schematicId": "south-fork",
+      "name": "South Fork",
+      "lat": 37.23048076413077,
+      "lon": -119.49724359328462,
+      "lines": ["577"],
+      "platformIds": ["20561"],
+      "departureRouteIds": ["577"]
+    },
+    {
+      "id": "2440834",
+      "schematicId": "walgreens",
+      "name": "Walgreens",
+      "lat": 36.97372807099963,
+      "lon": -120.08107770054025,
+      "lines": ["578", "579"],
+      "platformIds": ["2440834"],
+      "departureRouteIds": ["578", "579"]
+    },
+    {
+      "id": "yosemite-lakes",
+      "schematicId": "yosemite-lakes",
+      "name": "Yosemite Lakes Park",
+      "lat": 37.1863795586385,
+      "lon": -119.770077337296,
+      "lines": ["577"],
+      "platformIds": ["20551", "820006"],
+      "departureRouteIds": ["577"]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "madera-county-connection",
+  "name": "Madera County Connection",
+  "shortName": "MCC",
+  "serviceArea": "Madera County, California",
+  "locale": "en-US",
+  "timezone": "America/Los_Angeles",
+  "bounds": [
+    {
+      "minLat": 36.94,
+      "maxLat": 36.976,
+      "minLon": -120.085,
+      "maxLon": -120.044
+    },
+    {
+      "minLat": 36.976,
+      "maxLat": 37.35,
+      "minLon": -119.86,
+      "maxLon": -119.49
+    },
+    {
+      "minLat": 37.06,
+      "maxLat": 37.13,
+      "minLon": -120.285,
+      "maxLon": -120.19
+    },
+    {
+      "minLat": 36.91,
+      "maxLat": 36.938,
+      "minLon": -120.01,
+      "maxLon": -119.86
+    },
+    {
+      "minLat": 36.845,
+      "maxLat": 36.885,
+      "minLon": -120.125,
+      "maxLon": -120.0
+    }
+  ],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Madera County Connection; Trillium Solutions, Inc.; live data via Swiftly",
+    "url": "https://mcctransit.com/about/open-gtfs-data/",
+    "license": "Madera County Connection publishes its GTFS feed without warranty and keeps its rights to the data; third-party apps may not display its logo. Live estimates are provided by Swiftly.",
+    "licenseIsStatement": true
+  },
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ca"
+  },
+  "cityPresets": [
+    {
+      "name": "Madera Intermodal Center",
+      "lat": 36.96285,
+      "lon": -120.05997
+    },
+    {
+      "name": "Oakhurst",
+      "lat": 37.33128,
+      "lon": -119.65276
+    },
+    {
+      "name": "Chowchilla",
+      "lat": 37.11047,
+      "lon": -120.27611
+    }
+  ],
+  "popularSurfaceRoutes": ["577", "578", "3615", "579"],
+  "routeShortNames": {
+    "577": "Eastern",
+    "578": "Chowchilla",
+    "3615": "College",
+    "579": "La Vina"
+  },
+  "staticTopology": {
+    "source": "seed",
+    "feeds": [
+      {
+        "name": "Madera County Connection GTFS",
+        "url": "https://data.trilliumtransit.com/gtfs/maderactc-ca-us/maderactc-ca-us.zip",
+        "cacheFileName": "madera-county-connection.zip"
+      }
+    ]
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "swiftly",
+        "url": "https://api.goswift.ly/real-time/madera",
+        "format": "json",
+        "pollIntervalSeconds": 10,
+        "auth": {
+          "type": "header",
+          "headerName": "Authorization",
+          "secretName": "FEED_SWIFTLY_PUBLIC_TOKEN"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "type": "gtfs-rt",
+      "url": "http://gtfs-realtime.trilliumtransit.com/gtfs-realtime/feed/maderactc-ca-us/service_alerts.proto",
+      "format": "protobuf",
+      "coverage": "partial",
+      "language": "en"
+    }
+  ],
+  "alertInterpretation": {
+    "lineIds": ["577", "578", "3615", "579"]
+  }
+}
