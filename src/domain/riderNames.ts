@@ -84,3 +84,16 @@ export function riderStationNames(
 ): readonly string[] {
   return [...new Set((stations ?? []).flatMap((station) => riderStationName(station) ?? []))];
 }
+
+/** The number riders know a route by, or "" where the agency's short name is only the feed's ID. */
+export function riderRouteNumber(
+  agency: { readonly internalRouteNumbers?: boolean | undefined } | undefined,
+  route: {
+    readonly id: string;
+    readonly shortName: string;
+    readonly longName?: string | undefined;
+  },
+): string {
+  const internal = agency?.internalRouteNumbers && route.shortName === route.id && route.longName;
+  return internal ? "" : route.shortName;
+}

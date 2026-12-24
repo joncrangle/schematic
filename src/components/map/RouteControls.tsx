@@ -168,11 +168,13 @@ export function RouteControls(props: RouteControlsProps) {
             <span class="mr-1 text-[11px] inline-flex items-center">
               {modeBadge().icon({ size: 14 })}
             </span>
-            <span>{props.routeShortName}</span>
+            <span>{props.routeShortName || props.routeLongName}</span>
           </div>
-          <span class="hidden sm:inline text-xs font-semibold text-foreground truncate max-w-28">
-            {props.routeLongName}
-          </span>
+          <Show when={props.routeShortName}>
+            <span class="hidden sm:inline text-xs font-semibold text-foreground truncate max-w-28">
+              {props.routeLongName}
+            </span>
+          </Show>
         </div>
 
         <div aria-hidden="true" class="hidden sm:block h-4 w-px bg-accent" />
