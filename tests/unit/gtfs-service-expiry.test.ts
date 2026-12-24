@@ -48,7 +48,7 @@ async function refresh(archives: readonly Uint8Array[]) {
     hasTopology: async () => true,
     readLastSync: async () => null,
     recordSync: async () => {},
-    readMeta: async () => ({ feedHash, tableHashes: {} }),
+    readMeta: async () => ({ feedHash, tableHashes: { route_service_days: "stored" } }),
     readTable: async () => [],
     commit: async () => {},
   };

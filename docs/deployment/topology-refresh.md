@@ -273,7 +273,9 @@ Worker, and must move to a new feed together with that agency's D1 rows. The
    days, is held back as an error. The record carries across new feed hashes,
    so a publisher that re-zips its feed daily still escalates. An agency's
    first regeneration of a feed D1 already holds is limited to 25 agencies per
-   run.
+   run. The same limit covers agencies whose feed D1 took before it stored
+   `route_service_days`: each gets its row through D1 alone, three billed
+   writes, with no commit or deploy.
 
    A feed that cannot be read for 21 days in a row is held back
    as an error even when its calendar has not ended, or has no service dates.

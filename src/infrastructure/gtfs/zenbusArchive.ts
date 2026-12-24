@@ -8,6 +8,7 @@ import {
   type ZenbusStop,
 } from "../realtime/zenbus/zenbusProtocol";
 import { writeStoredArchive } from "./archiveWriter";
+import { INVENTED_CALENDAR_DATES } from "./schedules/artifacts";
 import { processArchiveCsv, readGtfsArchive } from "./archive";
 
 const csv = (rows: readonly (readonly (string | number)[])[]) =>
@@ -145,7 +146,7 @@ export async function buildZenbusArchive(options: {
         "start_date",
         "end_date",
       ],
-      ["TOPOLOGY", 1, 1, 1, 1, 1, 1, 1, "20000101", "20991231"],
+      ["TOPOLOGY", 1, 1, 1, 1, 1, 1, 1, ...INVENTED_CALENDAR_DATES],
     ]),
   });
 }

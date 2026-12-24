@@ -13,6 +13,7 @@ import {
 import * as Effect from "effect/Effect";
 import { fetchDecodedFeeds } from "~/infrastructure/realtime/fetchDecodedFeeds";
 import { processArchiveCsv, readGtfsArchive } from "./archive";
+import { INVENTED_CALENDAR_DATES } from "./schedules/artifacts";
 import { writeStoredArchive } from "./archiveWriter";
 
 type BoardFeed = StaticGtfsFeed & {
@@ -262,7 +263,7 @@ export async function buildStationTimetableArchive(options: {
         "start_date",
         "end_date",
       ],
-      ["ALL", 1, 1, 1, 1, 1, 1, 1, "20000101", "20991231"],
+      ["ALL", 1, 1, 1, 1, 1, 1, 1, ...INVENTED_CALENDAR_DATES],
     ]),
     "trips.txt": csv([
       ["route_id", "service_id", "trip_id", "trip_headsign", "direction_id"],
