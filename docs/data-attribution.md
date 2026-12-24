@@ -109,6 +109,7 @@ This is an independent project, not affiliated with or endorsed by any transit a
 | BC Transit Cowichan Valley | [BC Transit Cowichan Valley](<https://www.bctransit.com/cowichan-valley/>) | BC Transit Open Data Terms of Use |
 | Crawford Area Transportation Authority | [Crawford Area Transportation Authority](<https://www.catabus.org/>) | Schedule and real-time data: Crawford Area Transportation Authority (CATA), via its rider feed at catabus.rideralerts.com. No explicit licence or reuse terms were found on its feeds. |
 | BC Transit Creston Valley | [BC Transit Creston Valley](<https://www.bctransit.com/creston-valley/>) | BC Transit Open Data Terms of Use |
+| Chicago Transit Authority | [Chicago Transit Authority](<https://www.transitchicago.com/developers/terms/>) | Data provided by Chicago Transit Authority |
 | CTtransit | [CTtransit, Connecticut Department of Transportation](<https://www.cttransit.com/about/developers>) | Data owned by CTtransit and used under its GTFS Data Terms of Use. |
 | CU Transit | [City Utilities of Springfield (CU Transit)](<https://www.cutransit.net/>) | City Utilities GTFS and MyRide rider site. No explicit data licence was found; attribution is provided on a best-effort basis. |
 | Culver CityBus | [Culver CityBus (City of Culver City)](<https://www.culvercity.gov/City-Hall/City-Departments/IT/Download-GIS-Data>) | No explicit licence or reuse terms were found for these keyless feeds. |
