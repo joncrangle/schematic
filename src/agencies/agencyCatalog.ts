@@ -1016,6 +1016,8 @@ import suntranManifestRaw from "./us/ut/suntran/manifest.json";
 import suntranSchematicRaw from "./us/ut/suntran/schematic.json";
 import citilinkFortWayneManifestRaw from "./us/in/citilink-fort-wayne/manifest.json";
 import citilinkFortWayneSchematicRaw from "./us/in/citilink-fort-wayne/schematic.json";
+import centroManifestRaw from "./us/ny/centro/manifest.json";
+import centroSchematicRaw from "./us/ny/centro/schematic.json";
 
 export interface AgencyDefinition {
   readonly manifest: AgencyManifestConfig;
@@ -1555,4 +1557,5 @@ export const agencyCatalog: readonly AgencyDefinition[] = [
   lazyDefinition(startranManifestRaw, startranSchematicRaw),
   lazyDefinition(omahaMetroManifestRaw, omahaMetroSchematicRaw),
   lazyDefinition(cuTransitManifestRaw, cuTransitSchematicRaw),
+  lazyDefinition(centroManifestRaw, centroSchematicRaw),
 ];

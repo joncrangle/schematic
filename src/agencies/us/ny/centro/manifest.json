@@ -1,0 +1,303 @@
+{
+  "id": "centro",
+  "name": "Centro",
+  "shortName": "Centro",
+  "serviceArea": "Syracuse, Auburn, Cortland, Oswego, Rome and Utica, New York",
+  "brandColor": "#00558C",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "status": "experimental",
+  "scope": "regional",
+  "jurisdiction": {
+    "country": "us",
+    "region": "ny"
+  },
+  "bounds": [
+    {
+      "minLat": 42.902,
+      "maxLat": 43.053,
+      "minLon": -76.203,
+      "maxLon": -76.047
+    },
+    {
+      "minLat": 43.048,
+      "maxLat": 43.193,
+      "minLon": -76.349,
+      "maxLon": -76.197
+    },
+    {
+      "minLat": 42.45,
+      "maxLat": 42.6,
+      "minLon": -76.045,
+      "maxLon": -75.899
+    },
+    {
+      "minLat": 43.047,
+      "maxLat": 43.195,
+      "minLon": -76.202,
+      "maxLon": -76.055
+    },
+    {
+      "minLat": 42.465,
+      "maxLat": 42.603,
+      "minLon": -76.198,
+      "maxLon": -76.049
+    },
+    {
+      "minLat": 43.349,
+      "maxLat": 43.483,
+      "minLon": -76.352,
+      "maxLon": -76.232
+    },
+    {
+      "minLat": 43.048,
+      "maxLat": 43.171,
+      "minLon": -75.412,
+      "maxLon": -75.297
+    },
+    {
+      "minLat": 43.05,
+      "maxLat": 43.142,
+      "minLon": -75.303,
+      "maxLon": -75.162
+    },
+    {
+      "minLat": 42.978,
+      "maxLat": 43.051,
+      "minLon": -76.35,
+      "maxLon": -76.2
+    },
+    {
+      "minLat": 42.5,
+      "maxLat": 42.603,
+      "minLon": -76.291,
+      "maxLon": -76.2
+    },
+    {
+      "minLat": 43.357,
+      "maxLat": 43.471,
+      "minLon": -76.503,
+      "maxLon": -76.424
+    },
+    {
+      "minLat": 43.098,
+      "maxLat": 43.197,
+      "minLon": -76.279,
+      "maxLon": -76.197
+    },
+    {
+      "minLat": 42.936,
+      "maxLat": 42.985,
+      "minLon": -76.502,
+      "maxLon": -76.349
+    },
+    {
+      "minLat": 43.113,
+      "maxLat": 43.188,
+      "minLon": -75.591,
+      "maxLon": -75.5
+    },
+    {
+      "minLat": 43.0,
+      "maxLat": 43.051,
+      "minLon": -76.315,
+      "maxLon": -76.197
+    },
+    {
+      "minLat": 42.913,
+      "maxLat": 42.966,
+      "minLon": -76.614,
+      "maxLon": -76.504
+    },
+    {
+      "minLat": 43.305,
+      "maxLat": 43.346,
+      "minLon": -76.451,
+      "maxLon": -76.355
+    },
+    {
+      "minLat": 43.457,
+      "maxLat": 43.482,
+      "minLon": -76.502,
+      "maxLon": -76.353
+    },
+    {
+      "minLat": 42.994,
+      "maxLat": 43.043,
+      "minLon": -76.052,
+      "maxLon": -75.976
+    },
+    {
+      "minLat": 43.201,
+      "maxLat": 43.312,
+      "minLon": -76.156,
+      "maxLon": -76.127
+    },
+    {
+      "minLat": 42.782,
+      "maxLat": 42.895,
+      "minLon": -76.126,
+      "maxLon": -76.102
+    },
+    {
+      "minLat": 43.422,
+      "maxLat": 43.463,
+      "minLon": -76.554,
+      "maxLon": -76.497
+    },
+    {
+      "minLat": 42.597,
+      "maxLat": 42.648,
+      "minLon": -76.203,
+      "maxLon": -76.16
+    },
+    {
+      "minLat": 43.205,
+      "maxLat": 43.24,
+      "minLon": -75.506,
+      "maxLon": -75.447
+    },
+    {
+      "minLat": 43.198,
+      "maxLat": 43.252,
+      "minLon": -76.308,
+      "maxLon": -76.275
+    },
+    {
+      "minLat": 43.305,
+      "maxLat": 43.35,
+      "minLon": -76.427,
+      "maxLon": -76.389
+    },
+    {
+      "minLat": 43.333,
+      "maxLat": 43.353,
+      "minLon": -76.348,
+      "maxLon": -76.284
+    },
+    {
+      "minLat": 43.21,
+      "maxLat": 43.235,
+      "minLon": -75.453,
+      "maxLon": -75.404
+    },
+    {
+      "minLat": 43.036,
+      "maxLat": 43.053,
+      "minLon": -75.412,
+      "maxLon": -75.375
+    },
+    {
+      "minLat": 43.074,
+      "maxLat": 43.085,
+      "minLon": -76.052,
+      "maxLon": -75.997
+    },
+    {
+      "minLat": 43.021,
+      "maxLat": 43.053,
+      "minLon": -75.279,
+      "maxLon": -75.264
+    },
+    {
+      "minLat": 43.148,
+      "maxLat": 43.157,
+      "minLon": -76.356,
+      "maxLon": -76.347
+    },
+    {
+      "minLat": 42.536,
+      "maxLat": 42.542,
+      "minLon": -75.899,
+      "maxLon": -75.893
+    },
+    {
+      "minLat": 42.438,
+      "maxLat": 42.444,
+      "minLon": -76.036,
+      "maxLon": -76.03
+    },
+    {
+      "minLat": 42.6,
+      "maxLat": 42.606,
+      "minLon": -76.204,
+      "maxLon": -76.198
+    }
+  ],
+  "focus": {
+    "lat": 43.0433,
+    "lon": -76.1516
+  },
+  "cityPresets": [
+    {
+      "name": "Centro Transit Hub",
+      "lat": 43.043334,
+      "lon": -76.15163
+    },
+    {
+      "name": "Regional Transportation Center",
+      "lat": 43.076641,
+      "lon": -76.169373
+    },
+    {
+      "name": "Auburn",
+      "lat": 42.932595,
+      "lon": -76.566967
+    },
+    {
+      "name": "Oswego",
+      "lat": 43.453987,
+      "lon": -76.540364
+    },
+    {
+      "name": "Utica",
+      "lat": 43.081656,
+      "lon": -75.314918
+    },
+    {
+      "name": "Rome",
+      "lat": 43.212946,
+      "lon": -75.458589
+    },
+    {
+      "name": "Cortland",
+      "lat": 42.600282,
+      "lon": -76.176798
+    }
+  ],
+  "popularSurfaceRoutes": ["Sy 10", "Sy 16", "Sy 26", "Sy 54", "Sy 68", "Sy 72"],
+  "modes": ["bus"],
+  "stationService": {
+    "routeType": "bus"
+  },
+  "attribution": {
+    "name": "Central New York Regional Transportation Authority (Centro)",
+    "url": "https://www.centro.org/",
+    "license": "No open-data licence was found for Centro's GTFS or BusTracker data. The BusTracker site terms restrict reuse of that site's text and graphics without written permission and do not name the arrival data.",
+    "licenseIsStatement": true
+  },
+  "staticTopology": {
+    "source": "seed",
+    "routeIdField": "short_name",
+    "feeds": [
+      {
+        "name": "Centro GTFS",
+        "url": "https://www.centro.org/CentroGTFS/CentroGTFS.zip",
+        "cacheFileName": "centro-gtfs.zip"
+      }
+    ],
+    "defaultColor": "#00558C",
+    "defaultTextColor": "#FFFFFF"
+  },
+  "realtime": {
+    "feeds": [
+      {
+        "kind": "bustime",
+        "format": "xml",
+        "url": "https://bus-time.centro.org/bustime/map",
+        "routeCodes": "compact",
+        "pollIntervalSeconds": 30
+      }
+    ]
+  }
+}
