@@ -3049,7 +3049,7 @@
     ]
   },
   {
-    "id": "amtrak-flixbus-us-portlandor",
+    "id": "amtrak-flixbus-us-trimet-portlandor",
     "endpoints": [
       {
         "agencyId": "amtrak",
@@ -3062,8 +3062,35 @@
         "feedStopIds": [
           "524cb9ae-b174-4921-9b37-2a9d96f7d9ab"
         ]
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "Union Station",
+        "stationId": "union-station",
+        "feedStopIds": [
+          "1997",
+          "3007",
+          "7601",
+          "7763",
+          "9300",
+          "9302",
+          "9311",
+          "9873",
+          "9874",
+          "9889"
+        ]
       }
-    ]
+    ],
+    "badgeOffsets": {
+      "amtrak": {
+        "dx": 63.2,
+        "dy": 0
+      },
+      "trimet": {
+        "dx": 63.2,
+        "dy": -28
+      }
+    }
   },
   {
     "id": "amtrak-flixbus-us-provoamtrak",
@@ -6172,6 +6199,28 @@
         "stationName": "Windsor County Courthouse",
         "feedStopIds": [
           "2383138"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "amtrak-trimet-oregoncityamtrak",
+    "endpoints": [
+      {
+        "agencyId": "amtrak",
+        "stationName": "Oregon City Amtrak",
+        "feedStopIds": [
+          "ORC"
+        ]
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "1700 Block Washington",
+        "feedStopIds": [
+          "14603",
+          "14604",
+          "8",
+          "8313"
         ]
       }
     ]

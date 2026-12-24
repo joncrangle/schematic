@@ -486,6 +486,8 @@ and marks only those holding it as live. Where a board fills the marker for untr
 `untrackedPattern` matches those values. A call with no `timeField` takes its
 `scheduledTimeField` time and is never live. `cancelledField` also drops the words `canceled`,
 `cancelled` and `skipped`.
+`headsignPattern` does the same for a sign that repeats its route, such as "44 To Harbor". A sign it
+doesn't match stays whole.
 
 Where one request can name several stops, declare `stopBatch`. `{stopId}` then takes up to
 `maxStops` comma-separated IDs, so a hub costs one request. The answer must be one flat list:
@@ -496,6 +498,9 @@ refusal, which one unknown stop can cause. Core splits the request to find that 
 rest, and leaves it out for an hour. The station stays stale meanwhile, so reseed or exclude
 stops the publisher doesn't know. Put `{stopId}` in the path; the edge cache only recognizes path
 placeholders.
+
+A `vehicle_positions` feed can stand beside GET boards with a `responseMapping`, without a trip
+feed. Core reads it only while a rider tracks a route, so a board never waits for it.
 
 `timeFormat` accepts `epoch-seconds` and `epoch-milliseconds`.
 

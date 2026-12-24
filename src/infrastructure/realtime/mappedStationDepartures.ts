@@ -261,8 +261,12 @@ export function decodeMappedStationDepartures(
       if (!Number.isFinite(predictedTime))
         throw new Error("Invalid absolute station departure timestamp");
       const scheduledTime = scheduled ?? predictedTime;
-      const departureHeadsign =
-        trimmedString(mappedField(departure, mapping.headsignField)) ?? headsign;
+      const sign = trimmedString(mappedField(departure, mapping.headsignField)) ?? headsign;
+      const destination =
+        sign && mapping.headsignPattern
+          ? new RegExp(mapping.headsignPattern, "u").exec(sign)?.[1]?.trim()
+          : undefined;
+      const departureHeadsign = destination || sign;
       const marker = trimmedString(mappedField(departure, mapping.realtimeMarkerField));
       const isTracked =
         marker !== undefined &&

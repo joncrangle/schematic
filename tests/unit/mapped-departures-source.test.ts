@@ -3,6 +3,13 @@ import { expect, it, vi } from "vitest";
 import { createGenericGtfsRealtimeSource } from "~/infrastructure/realtime/genericGtfsRealtimeSource";
 import type { RealtimeFeedConfig } from "~/agencies/types";
 import { decodeMappedStationDepartures } from "~/infrastructure/realtime/mappedStationDepartures";
+import {
+  concatBuffers,
+  encodeFeedHeader,
+  encodeFloat,
+  encodeMessage,
+  encodeString,
+} from "../helpers/gtfs-rt-binary";
 
 const now = Date.parse("2026-10-28T21:00:00Z");
 const feed: RealtimeFeedConfig = {
@@ -273,5 +280,64 @@ it("reads numeric live flags and extended local departure times across midnight"
       predictedTime: midnight + 300000,
       delaySeconds: 120,
     }),
+  ]);
+});
+
+it("drops the route from a sign that repeats it and keeps any other sign whole", () => {
+  const calls = ["7 To Harbor", "7  Hospital", "Harbor Shuttle"].map((destination, index) => ({
+    ...call,
+    trip: index,
+    destination,
+  }));
+  const arrivals = decodeMappedStationDepartures(
+    { board: { routes: [{ route: { key: "A1" }, calls }] } },
+    "s1",
+    { ...feed.responseMapping!, headsignPattern: "^7 +(?:To )?(.+)$" },
+    undefined,
+    now,
+  );
+  expect(arrivals.map(({ headsign }) => headsign)).toEqual([
+    "Harbor",
+    "Hospital",
+    "Harbor Shuttle",
+  ]);
+});
+
+it("reads vehicles beside stop boards only when a rider tracks a route", async () => {
+  const position = encodeMessage(2, concatBuffers(encodeFloat(1, 40), encodeFloat(2, -90)));
+  const vehicle = concatBuffers(
+    encodeMessage(1, encodeString(5, "A1")),
+    position,
+    encodeMessage(8, encodeString(1, "v1")),
+  );
+  const feedMessage = concatBuffers(
+    encodeFeedHeader(now / 1000),
+    encodeMessage(2, concatBuffers(encodeString(1, "e1"), encodeMessage(4, vehicle))),
+  );
+  const fetcher = vi.fn(async (input: RequestInfo | URL) =>
+    String(input).endsWith("/vehicles")
+      ? new Response(feedMessage.slice())
+      : Response.json({ board: { routes: [{ route: { key: "A1" }, calls: [call] }] } }),
+  );
+  const source = createGenericGtfsRealtimeSource({
+    agencyId: "sample",
+    feeds: [
+      feed,
+      { kind: "vehicle_positions", format: "protobuf", url: "https://sample.test/vehicles" },
+    ],
+    fetch: fetcher,
+    now: () => now,
+  });
+  const read = (options: object) => Effect.runPromise(source.fetchRealtime(topology, options));
+  const requested = () => fetcher.mock.calls.map(([input]) => String(input));
+
+  expect((await read({ stopIds: new Set(["s1"]) })).arrivals).toHaveLength(1);
+  expect(requested()).toEqual(["https://sample.test/stops/s1.json"]);
+
+  const tracked = await read({ vehiclesOnly: true, routeIds: new Set(["A1"]) });
+  expect(tracked.vehicles).toEqual([expect.objectContaining({ vehicleId: "v1", routeId: "A1" })]);
+  expect(requested()).toEqual([
+    "https://sample.test/stops/s1.json",
+    "https://sample.test/vehicles",
   ]);
 });

@@ -4979,6 +4979,14 @@
       },
       "tripBuckets": 1
     },
+    "trimet": {
+      "sourceHash": "0d55e7b6e7705327d82888504b074173b67f08a2106d843d6642f04ed97424e6",
+      "generation": "9d8c720e0bf81cf03eeb021720ba12c2a99918a1ea513f73cad911e0d8bb0c78",
+      "scope": {
+        "hash": "1db98527ca6f12be866d211d5f5155bc4a1f8717b58258131e1f4aad8c6bdeb1",
+        "bytes": 97672
+      }
+    },
     "ttc": {
       "sourceHash": "caef555e359ea8d4574d7d31be434a9b94c68c977a713d1d6b805d1579270eeb",
       "generation": "8472848aae5daf72ad8d561803a9a8ca455f35049da9794ded256674ccb361a4",

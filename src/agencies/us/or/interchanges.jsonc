@@ -579,7 +579,7 @@
     ]
   },
   {
-    "id": "canby-area-transit-clackamas-connects-oregoncitytransitcenter",
+    "id": "canby-area-transit-clackamas-connects-trimet-oregoncitytransitcenter",
     "endpoints": [
       {
         "agencyId": "canby-area-transit",
@@ -593,6 +593,19 @@
         "feedStopIds": [
           "126461",
           "219674"
+        ]
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "Main & 11th (Oregon City TC)",
+        "feedStopIds": [
+          "13649",
+          "13743",
+          "14637",
+          "14639",
+          "14734",
+          "3690",
+          "3728"
         ]
       }
     ],
@@ -829,16 +842,26 @@
           "6617762",
           "6617841"
         ]
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "Wilsonville",
+        "stationId": "wilsonville"
       }
     ],
     "badgeOffsets": {
       "wilsonville-smart": {
-        "dx": 78.75,
+        "dx": 122.23,
         "dy": -28
       },
       "cherriots": {
-        "dx": -57.35,
-        "dy": 0
+        "dx": -61,
+        "dy": 0,
+        "layout": "vertical"
+      },
+      "trimet": {
+        "dx": 0,
+        "dy": 28
       }
     }
   },
@@ -902,7 +925,7 @@
     }
   },
   {
-    "id": "clackamas-connects-sandy-area-metro-main3rdestacada",
+    "id": "clackamas-connects-sandy-area-metro-trimet-main3rdestacada",
     "endpoints": [
       {
         "agencyId": "clackamas-connects",
@@ -924,6 +947,16 @@
           "194783",
           "225751"
         ]
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "SE Currin & Hwy 211-224",
+        "feedStopIds": [
+          "1252",
+          "3720",
+          "3724",
+          "8315"
+        ]
       }
     ],
     "badgeOffsets": {
@@ -938,11 +971,11 @@
     }
   },
   {
-    "id": "clackamas-connects-sandy-area-metro-wilsonville-smart-clackamastowncenter-0dec26f17a2f",
+    "id": "clackamas-connects-sandy-area-metro-trimet-wilsonville-smart-clackamastowncenter-bea4c4d8e485",
     "endpoints": [
       {
         "agencyId": "clackamas-connects",
-        "stationName": "Clackamas Town Center Mall Southbound",
+        "stationName": "Clackamas Town Center Mall Northbound",
         "feedStopIds": [
           "222999",
           "223000"
@@ -952,6 +985,16 @@
         "agencyId": "sandy-area-metro",
         "stationName": "Clackamas Town Center",
         "stationId": "clackamas-town-center"
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "Clackamas Town Center Mall",
+        "feedStopIds": [
+          "12921",
+          "12922",
+          "8467",
+          "8659"
+        ]
       },
       {
         "agencyId": "wilsonville-smart",
@@ -964,7 +1007,7 @@
     ]
   },
   {
-    "id": "clackamas-connects-sandy-area-metro-wilsonville-smart-clackamastowncenter-9c7bdbd8edc8",
+    "id": "clackamas-connects-sandy-area-metro-trimet-wilsonville-smart-clackamastowncenter-ed32abf24f1e",
     "endpoints": [
       {
         "agencyId": "clackamas-connects",
@@ -981,6 +1024,18 @@
         "stationId": "clackamas-town-center"
       },
       {
+        "agencyId": "trimet",
+        "stationName": "Clackamas Town Center Transit Center",
+        "stationId": "clackamas-town-center-tc",
+        "feedStopIds": [
+          "11926",
+          "11927",
+          "13132",
+          "13247",
+          "13248"
+        ]
+      },
+      {
         "agencyId": "wilsonville-smart",
         "stationName": "Clackamas Town Center",
         "stationId": "clackamas-town-center",
@@ -991,23 +1046,145 @@
       }
     ],
     "badgeOffsets": {
-      "clackamas-connects": {
-        "dx": 0,
-        "dy": -36
-      },
       "sandy-area-metro": {
         "dx": 0,
         "dy": 28
       },
       "wilsonville-smart": {
         "dx": 0,
-        "dy": 36,
+        "dy": 48,
         "layout": "vertical"
+      },
+      "clackamas-connects": {
+        "dx": 0,
+        "dy": -36
+      },
+      "trimet": {
+        "dx": 0,
+        "dy": 28
       }
     }
   },
   {
-    "id": "clackamas-connects-wilsonville-smart-oregoncity",
+    "id": "clackamas-connects-trimet-cccharmonycampus",
+    "endpoints": [
+      {
+        "agencyId": "clackamas-connects",
+        "stationName": "CCC Harmony Campus",
+        "stationId": "harmony-campus"
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "SE 82nd & Harmony",
+        "feedStopIds": [
+          "10446",
+          "11251",
+          "7975",
+          "8049"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clackamas-connects-trimet-cccoregoncitycampus",
+    "endpoints": [
+      {
+        "agencyId": "clackamas-connects",
+        "stationName": "CCC Oregon City Campus",
+        "stationId": "oregon-city-campus"
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "Clackamas Community College",
+        "feedStopIds": [
+          "1068",
+          "14019"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clackamas-connects-trimet-hwy212122nd",
+    "endpoints": [
+      {
+        "agencyId": "clackamas-connects",
+        "stationName": "Hwy 212 & 122nd",
+        "stationId": "hwy-212-122nd"
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "Hwy 212 & SE 122nd",
+        "feedStopIds": [
+          "2904",
+          "2905"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clackamas-connects-trimet-oaklodgelibrary-7662ac35073e",
+    "endpoints": [
+      {
+        "agencyId": "clackamas-connects",
+        "stationName": "Oak Lodge Library",
+        "stationId": "oak-lodge-library"
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "SE McLoughlin & Concord",
+        "feedStopIds": [
+          "3783",
+          "3833"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clackamas-connects-trimet-oaklodgelibrary-d1ef7bdb2f67",
+    "endpoints": [
+      {
+        "agencyId": "clackamas-connects",
+        "stationName": "Oak Lodge Library",
+        "stationId": "oak-lodge-library"
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "SE Oatfield & Concord",
+        "feedStopIds": [
+          "4149",
+          "4150"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clackamas-connects-trimet-se97thlawnfield",
+    "endpoints": [
+      {
+        "agencyId": "clackamas-connects",
+        "stationName": "SE 97th & Lawnfield",
+        "stationId": "se-97th-lawnfield",
+        "feedStopIds": [
+          "126521",
+          "126522",
+          "126545"
+        ]
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "SE 97th & Lawnfield",
+        "feedStopIds": [
+          "10234",
+          "10235",
+          "9004",
+          "9005",
+          "9007"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clackamas-connects-trimet-wilsonville-smart-oregoncity",
     "endpoints": [
       {
         "agencyId": "clackamas-connects",
@@ -1015,6 +1192,14 @@
         "feedStopIds": [
           "126519",
           "219673"
+        ]
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "McLoughlin & Oregon City Shopping Center",
+        "feedStopIds": [
+          "3831",
+          "3842"
         ]
       },
       {
@@ -1398,5 +1583,429 @@
         "dy": -28
       }
     }
+  },
+  {
+    "id": "sandy-area-metro-trimet-eaglecreek-59da9b51a8ac",
+    "endpoints": [
+      {
+        "agencyId": "sandy-area-metro",
+        "stationName": "Eagle Creek",
+        "stationId": "eagle-creek"
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "SE Eagle Creek Rd & Hwy 211",
+        "feedStopIds": [
+          "1563"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sandy-area-metro-trimet-eaglecreek-cf1b4afa62e4",
+    "endpoints": [
+      {
+        "agencyId": "sandy-area-metro",
+        "stationName": "Eagle Creek",
+        "stationId": "eagle-creek"
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "SE Eagle Creek Rd & Hwy 211",
+        "feedStopIds": [
+          "1564",
+          "2819",
+          "2824"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sandy-area-metro-trimet-greshamtransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "sandy-area-metro",
+        "stationName": "Gresham Transit Center",
+        "stationId": "gresham-transit-center",
+        "feedStopIds": [
+          "123286",
+          "133537"
+        ]
+      },
+      {
+        "agencyId": "trimet",
+        "stationName": "Gresham Central Transit Center",
+        "stationId": "gresham-central-tc",
+        "feedStopIds": [
+          "10654",
+          "10858",
+          "10859",
+          "12707",
+          "12757",
+          "13211",
+          "1348",
+          "14086",
+          "14201",
+          "14233",
+          "2253",
+          "3683",
+          "7605",
+          "8199",
+          "8357",
+          "8360"
+        ]
+      }
+    ],
+    "badgeOffsets": {
+      "sandy-area-metro": {
+        "dx": -61.2,
+        "dy": 0
+      },
+      "trimet": {
+        "dx": 0,
+        "dy": 28
+      }
+    }
+  },
+  {
+    "id": "trimet-wilsonville-smart-salinanblacktortoise",
+    "endpoints": [
+      {
+        "agencyId": "trimet",
+        "stationName": "SW Boones Ferry Rd & Salinan",
+        "feedStopIds": [
+          "14574",
+          "14581"
+        ]
+      },
+      {
+        "agencyId": "wilsonville-smart",
+        "stationName": "Salinan & Black Tortoise",
+        "stationId": "salinan-black-tortoise"
+      }
+    ]
+  },
+  {
+    "id": "trimet-wilsonville-smart-tualatinparkride",
+    "endpoints": [
+      {
+        "agencyId": "trimet",
+        "stationName": "Tualatin Park & Ride",
+        "feedStopIds": [
+          "11944",
+          "11945",
+          "7879",
+          "7880"
+        ]
+      },
+      {
+        "agencyId": "wilsonville-smart",
+        "stationName": "Tualatin Park & Ride",
+        "stationId": "tualatin-park-and-ride"
+      }
+    ]
+  },
+  {
+    "id": "trimet-yamhill-county-transit-cornelius-2a61f5b17a3d",
+    "endpoints": [
+      {
+        "agencyId": "trimet",
+        "stationName": "2200 Block Baseline",
+        "feedStopIds": [
+          "267",
+          "277"
+        ]
+      },
+      {
+        "agencyId": "yamhill-county-transit",
+        "stationName": "Cornelius",
+        "stationId": "cornelius"
+      }
+    ]
+  },
+  {
+    "id": "trimet-yamhill-county-transit-cornelius-93fc5a4dfcac",
+    "endpoints": [
+      {
+        "agencyId": "trimet",
+        "stationName": "N Adair & 4th",
+        "feedStopIds": [
+          "35"
+        ]
+      },
+      {
+        "agencyId": "yamhill-county-transit",
+        "stationName": "Cornelius",
+        "stationId": "cornelius"
+      }
+    ]
+  },
+  {
+    "id": "trimet-yamhill-county-transit-cornelius-b4bad04fed98",
+    "endpoints": [
+      {
+        "agencyId": "trimet",
+        "stationName": "2200 Block Baseline",
+        "feedStopIds": [
+          "263",
+          "28",
+          "284",
+          "34"
+        ]
+      },
+      {
+        "agencyId": "yamhill-county-transit",
+        "stationName": "Cornelius",
+        "stationId": "cornelius"
+      }
+    ]
+  },
+  {
+    "id": "trimet-yamhill-county-transit-cornelius-faf71b9e3e87",
+    "endpoints": [
+      {
+        "agencyId": "trimet",
+        "stationName": "Baseline St & S 4th",
+        "feedStopIds": [
+          "303"
+        ]
+      },
+      {
+        "agencyId": "yamhill-county-transit",
+        "stationName": "Cornelius",
+        "stationId": "cornelius"
+      }
+    ]
+  },
+  {
+    "id": "trimet-yamhill-county-transit-forestgrove-0b448c525eb9",
+    "endpoints": [
+      {
+        "agencyId": "trimet",
+        "stationName": "Pacific Ave & Quince St",
+        "feedStopIds": [
+          "4272",
+          "4289",
+          "4306"
+        ]
+      },
+      {
+        "agencyId": "yamhill-county-transit",
+        "stationName": "Forest Grove",
+        "stationId": "forest-grove"
+      }
+    ]
+  },
+  {
+    "id": "trimet-yamhill-county-transit-forestgrove-15e550883888",
+    "endpoints": [
+      {
+        "agencyId": "trimet",
+        "stationName": "19th Way & 19th Ave",
+        "feedStopIds": [
+          "7048"
+        ]
+      },
+      {
+        "agencyId": "yamhill-county-transit",
+        "stationName": "Forest Grove",
+        "stationId": "forest-grove"
+      }
+    ]
+  },
+  {
+    "id": "trimet-yamhill-county-transit-forestgrove-d9a241ac07e0",
+    "endpoints": [
+      {
+        "agencyId": "trimet",
+        "stationName": "Pacific Ave & Quince St",
+        "feedStopIds": [
+          "4298",
+          "4299",
+          "4307"
+        ]
+      },
+      {
+        "agencyId": "yamhill-county-transit",
+        "stationName": "Forest Grove",
+        "stationId": "forest-grove"
+      }
+    ]
+  },
+  {
+    "id": "trimet-yamhill-county-transit-forestgrove-e625a46215ec",
+    "endpoints": [
+      {
+        "agencyId": "trimet",
+        "stationName": "2900 Block Pacific Ave",
+        "feedStopIds": [
+          "4294",
+          "4295",
+          "4309"
+        ]
+      },
+      {
+        "agencyId": "yamhill-county-transit",
+        "stationName": "Forest Grove",
+        "stationId": "forest-grove"
+      }
+    ]
+  },
+  {
+    "id": "trimet-yamhill-county-transit-hillsborocentralse3rdtc",
+    "endpoints": [
+      {
+        "agencyId": "trimet",
+        "stationName": "Hillsboro Central/SE 3rd TC",
+        "stationId": "hillsboro-central",
+        "feedStopIds": [
+          "10000",
+          "10290",
+          "14551",
+          "2672",
+          "304",
+          "307",
+          "8181",
+          "9845",
+          "9846",
+          "9931",
+          "9954",
+          "9955",
+          "9956"
+        ]
+      },
+      {
+        "agencyId": "yamhill-county-transit",
+        "stationName": "Hillsboro Transit Center",
+        "stationId": "hillsboro-transit-center"
+      }
+    ],
+    "badgeOffsets": {
+      "trimet": {
+        "dx": -28,
+        "dy": 28
+      },
+      "yamhill-county-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "trimet-yamhill-county-transit-sherwood-2e458665a083",
+    "endpoints": [
+      {
+        "agencyId": "trimet",
+        "stationName": "16100 Block SW Langer",
+        "feedStopIds": [
+          "13546",
+          "13766",
+          "9188",
+          "9190",
+          "9639"
+        ]
+      },
+      {
+        "agencyId": "yamhill-county-transit",
+        "stationName": "Sherwood",
+        "stationId": "sherwood"
+      }
+    ]
+  },
+  {
+    "id": "trimet-yamhill-county-transit-sherwood-7598383f60dc",
+    "endpoints": [
+      {
+        "agencyId": "trimet",
+        "stationName": "16200 Block SW Langer",
+        "feedStopIds": [
+          "12849",
+          "5248",
+          "8306",
+          "9189"
+        ]
+      },
+      {
+        "agencyId": "yamhill-county-transit",
+        "stationName": "Sherwood",
+        "stationId": "sherwood"
+      }
+    ]
+  },
+  {
+    "id": "trimet-yamhill-county-transit-tigardtransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "trimet",
+        "stationName": "Tigard Transit Center",
+        "stationId": "tigard-tc",
+        "feedStopIds": [
+          "10180",
+          "1122",
+          "1123",
+          "13068",
+          "13073",
+          "13930",
+          "14409",
+          "14410",
+          "14411",
+          "14646",
+          "3654",
+          "5846",
+          "8209",
+          "8210"
+        ]
+      },
+      {
+        "agencyId": "yamhill-county-transit",
+        "stationName": "Tigard Transit Center",
+        "stationId": "tigard-transit-center"
+      }
+    ],
+    "badgeOffsets": {
+      "trimet": {
+        "dx": -49.65,
+        "dy": 0
+      },
+      "yamhill-county-transit": {
+        "dx": 0,
+        "dy": -28
+      }
+    }
+  },
+  {
+    "id": "trimet-yamhill-county-transit-tualatin-222b617bb4e8",
+    "endpoints": [
+      {
+        "agencyId": "trimet",
+        "stationName": "SW Pacific Hwy & 124th",
+        "feedStopIds": [
+          "4260"
+        ]
+      },
+      {
+        "agencyId": "yamhill-county-transit",
+        "stationName": "Tualatin",
+        "stationId": "tualatin"
+      }
+    ]
+  },
+  {
+    "id": "trimet-yamhill-county-transit-tualatin-bd8a124b68aa",
+    "endpoints": [
+      {
+        "agencyId": "trimet",
+        "stationName": "SW Pacific Hwy & 124th",
+        "feedStopIds": [
+          "4293",
+          "4316"
+        ]
+      },
+      {
+        "agencyId": "yamhill-county-transit",
+        "stationName": "Tualatin",
+        "stationId": "tualatin"
+      }
+    ]
   }
 ]
