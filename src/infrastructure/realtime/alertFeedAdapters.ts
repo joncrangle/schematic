@@ -161,6 +161,14 @@ export interface AlertFeedContext {
   readonly sourceTypes?: readonly AlertSource["type"][];
   /** Show an unreadable page's last good notices. Only for riders: push evaluation never sets it. */
   readonly keepFailedPages?: boolean;
+  /**
+   * A source's assembled result, kept between reads. For a source built from so many pages that
+   * decoding even their cached copies each read costs too much.
+   */
+  readonly assembled?: {
+    readonly read: (identity: string, maxAgeMs: number) => Promise<DecodedFeed | undefined>;
+    readonly write: (identity: string, feed: DecodedFeed) => Promise<void>;
+  };
   readonly requestCache?: RequestScopedEffectCache;
   /** Per-invocation AnyRide stop-poll allowance assigned to this source. */
   readonly anyRideStopBudget?: number;
@@ -1144,7 +1152,8 @@ const BUSTIME_CONCURRENCY = 4;
  * BusTime's text pages list bulletins only on a stop's board, so a full read is one board per route,
  * then one page per bulletin. Boards are reused for just under a quarter hour and bulletin pages for
  * six hours. A route whose board fails keeps its last good list and leaves the read partial; more
- * than half failing fails the source. The daemon's `scrape_bustime_text_bulletins` matches.
+ * than half failing fails the source. The assembled result is reused for as long as a board is, so
+ * reads in between decode no page. The daemon's `scrape_bustime_text_bulletins` matches the parsing.
  */
 const busTimeTextBulletinsAdapter = (
   source: Extract<AlertSource, { type: "web" }>,
@@ -1152,6 +1161,19 @@ const busTimeTextBulletinsAdapter = (
   url: string,
 ): Effect.Effect<DecodedFeed, AlertFetchError> =>
   Effect.gen(function* () {
+    // A push check keeps no failed page, so it never takes a rider read's result.
+    const identity = JSON.stringify([
+      "bustime-bulletins-v1",
+      ctx.agencyId,
+      ctx.identityGeneration ?? null,
+      ctx.locale ?? null,
+      ctx.keepFailedPages === true,
+      source,
+    ]);
+    const reused = yield* Effect.promise(
+      async () => await ctx.assembled?.read(identity, BUSTIME_BOARD_MAX_AGE_MS),
+    );
+    if (reused) return reused;
     let failed = 0;
     const page = <T>(
       pageUrl: string,
@@ -1240,6 +1262,7 @@ const busTimeTextBulletinsAdapter = (
         }),
       ),
       Effect.map((feed) => ({ ...feed, partial: failed > 0 || undefined })),
+      Effect.tap((feed) => Effect.promise(async () => await ctx.assembled?.write(identity, feed))),
       Effect.mapError((cause) => alertError(ctx, url, "Invalid BusTime bulletins", cause)),
     );
   });
