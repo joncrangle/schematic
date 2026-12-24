@@ -4922,6 +4922,17 @@
       },
       "tripBuckets": 32
     },
+    "turlock-transit": {
+      "sourceHash": "47d2c97388c5eb9af522c13f236cc76990efef4f0d3cafade0948cf865eeaed0",
+      "generation": "cc0adab7294202e8476df5528d9820718caea269756f422b36b547923f34f4f2",
+      "trips": {
+        "0": {
+          "hash": "0d250fcfa10861b8b47baedb593cdd00fb29844044d407d8ed4bf67f00371ffb",
+          "bytes": 10705
+        }
+      },
+      "tripBuckets": 1
+    },
     "vail": {
       "sourceHash": "0020d08ccf94c79b3d84ec33e5bc25b8c4eec1cf392b49473dfa61e1dec6be32",
       "generation": "2eaf00fa018f9894a1d21ef42ab0dc9af82cf0e979719b2b2dff5b6c4e850089",
