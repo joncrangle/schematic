@@ -248,7 +248,7 @@
       "type": "gtfs-rt",
       "url": "https://cdn.mbta.com/realtime/Alerts.pb",
       "format": "protobuf",
-      "pollIntervalSeconds": 120
+      "pollIntervalSeconds": 60
     }
   ],
   "alertInterpretation": {
