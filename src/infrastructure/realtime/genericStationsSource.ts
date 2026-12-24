@@ -120,6 +120,8 @@ export interface GenericStationsSourceOptions extends RouteNameSource {
   /** Names the end of an added trip when no station covers that stop. */
   readonly getStopNames?: import("~/domain/surface/boarding").StopNameLookup;
   readonly getRouteTerminals?: import("~/domain/surface/boarding").RouteTerminalLookup;
+  /** Set when one agency builds a source per mode, so they read the trip feed once. */
+  readonly sharedArrivals?: SharedStationArrivals;
   /** Reaches every data centre, for feeds declaring `sharedLastGood`. */
   readonly sharedReads?: SharedStationReads;
   readonly agencyId: string;
@@ -201,6 +203,35 @@ const MOMENTARY_EMPTY_RETRY_MS = 1_000;
 const READ_AT_HEADER = "x-schematic-read-at";
 
 type StationArrivals = ReadonlyMap<string, readonly ArrivalPrediction[]>;
+type StationTripFeed = Extract<
+  RealtimeFeedConfig,
+  { kind: "station_trip_updates" | "trip_updates" }
+>;
+type StationArrivalsResult = {
+  readonly byStop: StationArrivals;
+  readonly stale: boolean;
+  /** Stops whose list may lack a call the feed didn't place. */
+  readonly unplacedStopIds?: ReadonlySet<string>;
+  /** Whether a partial read allows an earlier read's call to stay. */
+  readonly retains?: (prediction: ArrivalPrediction) => boolean;
+  /** A partial read that is a whole board itself, so an earlier one isn't added to it. */
+  readonly replaces?: boolean;
+  /** Stops a partial read answered in full, so nothing from an earlier read is added there. */
+  readonly readStopIds?: ReadonlySet<string>;
+  /** The only feeds a partial read lacks, so stations none of them covers stay current. */
+  readonly unreadFeeds?: readonly StationTripFeed[];
+};
+type StationArrivalsState = {
+  readonly byStop: StationArrivals;
+  readonly unplacedStopIds?: ReadonlySet<string>;
+  readonly generatedAt: number;
+  readonly stale?: boolean;
+  readonly unreadFeeds?: StationArrivalsResult["unreadFeeds"];
+};
+/** One trip-feed read for every mode of an agency, since only the grouping after it differs. */
+export interface SharedStationArrivals {
+  cache?: ReturnType<typeof createSwrFeedCache<StationArrivalsState>>;
+}
 
 function feedsCover(
   feeds: readonly Parameters<typeof feedMatchesScope>[0][],
@@ -813,10 +844,7 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     (feed): feed is Extract<RealtimeFeedConfig, { kind: "tmix_anyride" }> =>
       feed.kind === "tmix_anyride",
   );
-  const tripFeeds: readonly Extract<
-    RealtimeFeedConfig,
-    { kind: "station_trip_updates" | "trip_updates" }
-  >[] =
+  const tripFeeds: readonly StationTripFeed[] =
     stationTripFeeds.length > 0
       ? stationTripFeeds
       : opts.feeds.filter(
@@ -846,32 +874,6 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
         ),
       ])
     : undefined;
-
-  type StationArrivalsResult = {
-    readonly byStop: StationArrivals;
-    readonly stale: boolean;
-    /** Stops whose list may lack a call the feed didn't place. */
-    readonly unplacedStopIds?: ReadonlySet<string>;
-    /** Whether a partial read allows an earlier read's call to stay. */
-    readonly retains?: (prediction: ArrivalPrediction) => boolean;
-    /** A partial read that is a whole board itself, so an earlier one isn't added to it. */
-    readonly replaces?: boolean;
-    /** Stops a partial read answered in full, so nothing from an earlier read is added there. */
-    readonly readStopIds?: ReadonlySet<string>;
-    /** The only feeds a partial read lacks, so stations none of them covers stay current. */
-    readonly unreadFeeds?: readonly (typeof tripFeeds)[number][];
-    readonly namedTripIds?: KeptArrivals["namedTripIds"];
-    readonly withdrawn?: KeptArrivals["withdrawn"];
-  };
-  type StationArrivalsState = {
-    readonly byStop: StationArrivals;
-    readonly namedTripIds?: KeptArrivals["namedTripIds"];
-    readonly withdrawn?: KeptArrivals["withdrawn"];
-    readonly unplacedStopIds?: ReadonlySet<string>;
-    readonly generatedAt: number;
-    readonly stale?: boolean;
-    readonly unreadFeeds?: StationArrivalsResult["unreadFeeds"];
-  };
 
   const sharedReads = tripFeeds.some(
     (feed) =>
@@ -1272,33 +1274,35 @@ export function createGenericStationsSource(options: GenericStationsSourceOption
     if (!kept) return arrivalsCache.peek().byStop;
     return withoutDepartureHolds(kept.byStop);
   };
-  arrivalsCache = createSwrFeedCache<StationArrivalsState>({
-    label: `${opts.agencyId} station trip updates`,
-    ttlMs: STATION_FEED_CACHE_TTL_MS,
-    initialState: { byStop: new Map(), generatedAt: 0 },
-    expiryPolicy: "join-refresh",
-    onRefreshFailure: "throw",
-    failureTtlMs: STATION_FEED_FAILURE_TTL_MS,
-    refresh: async () => {
-      const refreshed = await Effect.runPromise(refreshArrivals);
-      const previous = refreshed.stale ? await lastGoodArrivals() : new Map();
-      const retained = refreshed.retains
-        ? filterStationArrivals(previous, refreshed.retains)
-        : previous;
-      return {
-        // Partial results are useful now, but a missing feed must not erase its last-good trips.
-        byStop: refreshed.stale
-          ? mergeStationArrivals(retained, refreshed.byStop)
-          : refreshed.byStop,
-        unplacedStopIds: refreshed.unplacedStopIds,
-        namedTripIds: refreshed.namedTripIds,
-        withdrawn: refreshed.withdrawn,
-        generatedAt: Date.now(),
-        stale: refreshed.stale,
-        unreadFeeds: refreshed.unreadFeeds,
-      };
-    },
-  });
+  arrivalsCache =
+    opts.sharedArrivals?.cache ??
+    createSwrFeedCache<StationArrivalsState>({
+      label: `${opts.agencyId} station trip updates`,
+      ttlMs: STATION_FEED_CACHE_TTL_MS,
+      initialState: { byStop: new Map(), generatedAt: 0 },
+      expiryPolicy: "join-refresh",
+      onRefreshFailure: "throw",
+      failureTtlMs: STATION_FEED_FAILURE_TTL_MS,
+      refresh: async () => {
+        const refreshed = await Effect.runPromise(refreshArrivals);
+        const previous = refreshed.stale ? await lastGoodArrivals() : new Map();
+        const retained = refreshed.retains
+          ? filterStationArrivals(previous, refreshed.retains)
+          : previous;
+        return {
+          // Partial results are useful now, but a missing feed must not erase its last-good trips.
+          byStop: refreshed.stale
+            ? mergeStationArrivals(retained, refreshed.byStop)
+            : refreshed.byStop,
+          unplacedStopIds: refreshed.unplacedStopIds,
+          generatedAt: Date.now(),
+          stale: refreshed.stale,
+          unreadFeeds: refreshed.unreadFeeds,
+        };
+      },
+    });
+
+  if (opts.sharedArrivals) opts.sharedArrivals.cache = arrivalsCache;
 
   const getArrivals = Effect.tryPromise({
     try: () => arrivalsCache.get(),

@@ -154,8 +154,9 @@ describe("multi-mode stationService", () => {
     "keeps bus departures in the map card while %s station cards only contain trains",
     async (view) => {
       const provider = createAgencyProvider({ manifest, schematic });
+      const fetch = stubFetch();
       const source = provider.createStationsSource!({
-        fetch: stubFetch(),
+        fetch,
         now: () => 1_700_000_000_000,
       });
       const cards = await Effect.runPromise(
@@ -177,6 +178,8 @@ describe("multi-mode stationService", () => {
       expect(bus === undefined).toBe(view !== "map");
       expect(bus?.routeType).toBe(view === "map" ? "bus" : undefined);
       expect(bus?.arrivals[0]?.label).toBe(view === "map" ? "Eastbound" : undefined);
+      // The modes share one read of the trip feed.
+      expect(fetch).toHaveBeenCalledTimes(1);
     },
   );
 });
