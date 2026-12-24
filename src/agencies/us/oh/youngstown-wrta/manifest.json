@@ -141,23 +141,8 @@
         "raisesOnly": true,
         "match": {
           "excludeEffects": ["ACCESSIBILITY_ISSUE"],
-          "textIncludes": [
-            "no service",
-            "suspended",
-            "suspension",
-            "route cancelled",
-            "route canceled",
-            "routes cancelled",
-            "routes canceled",
-            "service cancelled",
-            "service canceled",
-            "service is cancelled",
-            "service is canceled",
-            "not running",
-            "will not be running",
-            "not operating",
-            "will not run",
-            "will not operate"
+          "textPatterns": [
+            "\\b(?:no service|suspended|suspension|route cancelled|route canceled|routes cancelled|routes canceled|service cancelled|service canceled|service is cancelled|service is canceled|not running|will not be running|not operating|will not run|will not operate)\\b(?!\\s+(?:via|past|beyond)\\b)"
           ]
         },
         "result": {
