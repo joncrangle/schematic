@@ -96,6 +96,11 @@
         "date": "2026-12-25",
         "text": "MTD services do not operate any service on Christmas Day, Friday, December 25, or on New Year’s Day, Friday, January 1.",
         "url": "https://mtd.org/inside/mtd-pulse/winter-service-reductions-begin-saturday-december-19-no-christmas-or-new-year-s-day-service/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "MTD services do not operate any service on Christmas Day, Friday, December 25, or on New Year’s Day, Friday, January 1.",
+        "url": "https://mtd.org/inside/mtd-pulse/winter-service-reductions-begin-saturday-december-19-no-christmas-or-new-year-s-day-service/"
       }
     ],
     "lineIds": ["YELLOW", "RED", "LAVENDER", "GREEN", "GREY", "TEAL", "ILLINI"],

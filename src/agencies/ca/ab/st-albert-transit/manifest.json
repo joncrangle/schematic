@@ -128,6 +128,11 @@
         "date": "2026-12-25",
         "text": "Please note that there will be NO SERVICE offered on the following days: Christmas Day December 25, 2026",
         "url": "https://www.stalbert.ca/city/transit/schedules/holiday/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Please note that there will be NO SERVICE offered on the following days: … New Year's Day January 1, 2027",
+        "url": "https://www.stalbert.ca/city/transit/schedules/holiday/"
       }
     ],
     "lineIds": ["201", "202", "203", "205", "208", "A14", "A6"],

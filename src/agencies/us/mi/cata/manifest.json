@@ -136,6 +136,11 @@
         "date": "2026-12-25",
         "text": "CATA will not operate regular service on Friday, Dec. 25. Limited holiday service is available on Christmas Day from 8 a.m. to 4 p.m. for customers with pre-reserved trips.",
         "url": "https://www.cata.org/news/christmas-day-holiday-closure"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "In observance of New Year’s Day, CATA will not operate regular service on Friday, Jan. 1, 2027.",
+        "url": "https://www.cata.org/news/new-years-day-holiday-closure"
       }
     ],
     "lineIds": ["01", "02", "03", "14", "16", "18"],

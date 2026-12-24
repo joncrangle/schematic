@@ -182,6 +182,11 @@
         "date": "2026-12-25",
         "text": "Buses do not operate on the following holidays or the day they are observed: … Christmas Day",
         "url": "https://www.trpc.org/DocumentCenter/View/13137/Rider-Guide-Route-2_2025-03-01-ENGLISH"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Buses do not operate on the following holidays or the day they are observed: New Year’s Day",
+        "url": "https://www.trpc.org/DocumentCenter/View/13137/Rider-Guide-Route-2_2025-03-01-ENGLISH"
       }
     ],
     "lineIds": ["2", "3", "4"],

@@ -187,6 +187,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "01/01/27 (Friday) - New Year's Day No Service",
+        "url": "https://www.kitsaptransit.com/rider-resources/holiday-schedule"
+      }
+    ],
     "datedSentencesTimezone": "America/Los_Angeles",
     "lineIds": ["212", "228", "301", "307", "390", "400", "401", "402", "500"],
     "routeLineMap": {

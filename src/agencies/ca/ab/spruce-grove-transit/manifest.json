@@ -100,6 +100,11 @@
         "date": "2026-12-25",
         "text": "Commuter transit holiday schedule: Dec. 25-27 and Jan. 1: No service",
         "url": "https://www.sprucegrove.org/services/spruce-grove-transit/commuter-transit-to-edmonton/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "Commuter transit holiday schedule: Dec. 25-27 and Jan. 1: No service",
+        "url": "https://www.sprucegrove.org/services/spruce-grove-transit/commuter-transit-to-edmonton/"
       }
     ],
     "lineIds": ["560"],

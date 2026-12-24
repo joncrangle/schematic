@@ -114,6 +114,11 @@
         "date": "2026-12-25",
         "text": "There will be no Maple Grove Transit bus service on Christmas Day, Friday, December 25, 2026",
         "url": "https://www.maplegrovemn.gov/933/2026-Holiday-season-bus-service-levels"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "There will be no Maple Grove Transit bus service on … New Year’s Day, Friday, January 1, 2027",
+        "url": "https://www.maplegrovemn.gov/933/2026-Holiday-season-bus-service-levels"
       }
     ],
     "lineIds": ["781", "784", "785", "789"],

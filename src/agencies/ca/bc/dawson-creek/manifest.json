@@ -125,6 +125,11 @@
         "date": "2026-12-26",
         "text": "Boxing Day Saturday, Dec 26 No Service",
         "url": "https://www.bctransit.com/dawson-creek/schedules-and-maps/holiday/"
+      },
+      {
+        "date": "2027-01-01",
+        "text": "New Year’s Day Friday, January 1 No Service",
+        "url": "https://www.bctransit.com/dawson-creek/schedules-and-maps/holiday/"
       }
     ],
     "lineIds": ["1-DAW", "2-DAW"],

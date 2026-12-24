@@ -97,6 +97,13 @@
     }
   ],
   "alertInterpretation": {
+    "statedClosures": [
+      {
+        "date": "2027-01-01",
+        "text": "MET No Bus Service January 1, 2027, All Day",
+        "url": "https://www.billingsmt.gov/calendar.aspx?view=list&year=2027&month=1&day=1"
+      }
+    ],
     "datedSentencesTimezone": "America/Denver",
     "lineIds": ["3", "1", "5", "7", "9", "13", "16"],
     "rules": [
