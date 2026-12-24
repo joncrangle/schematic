@@ -303,4 +303,18 @@ describe("stops joined to the timetable by trip and sequence", () => {
       ]),
     ).toEqual({ Hub: [[], "partial"], Park: [[12], "complete"], Mid: [[2], "complete"] });
   });
+
+  it("marks a trip's boards partial when an unknown stop states no sequence", async () => {
+    expect(
+      await blueBoard([
+        {
+          id: "out",
+          calls: [
+            ["mid", 2, 2],
+            ["9003", 7],
+          ],
+        },
+      ]),
+    ).toEqual({ Hub: [[], "partial"], Park: [[], "partial"], Mid: [[2], "complete"] });
+  });
 });
