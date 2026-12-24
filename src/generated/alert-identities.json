@@ -3624,6 +3624,29 @@
         "bytes": 75100
       }
     },
+    "rtc-southern-nevada": {
+      "sourceHash": "3eb474e50bfa7257146fcd1c1b070a9b0fce3234cb5217651f66938a0d3e6255",
+      "generation": "89213a04b69078d570dfa0435fac2ac9fcf6c6a6001980190b15a24a71b824e8",
+      "trips": {
+        "0": {
+          "hash": "90c8c733d3d736422ce476d7597e6813365aef4c7fc233b494da79aaf235c433",
+          "bytes": 43027
+        },
+        "1": {
+          "hash": "79cd3ffd30e9bcd37c58de954f9b44779a003cc5e08e72b4db25aef028e2a329",
+          "bytes": 43183
+        },
+        "2": {
+          "hash": "41180bc176b0c366bc22235f7aee48fd6aad819de1fbaff480a287cb50029a6a",
+          "bytes": 43147
+        },
+        "3": {
+          "hash": "c419a611d55f57b8e9890b57a2f90c2f47e2ab438ca3fea110b897aa33e01b08",
+          "bytes": 43087
+        }
+      },
+      "tripBuckets": 4
+    },
     "rtd-denver": {
       "sourceHash": "5ecb3dbed175cabbecc4a6ffe2d46511735fd295f9eb75f16ba3b4753ad13506",
       "generation": "d99da3ec3287b78e84017eea44f072d9a82e400a357f574ad82a74f224a8adc2",

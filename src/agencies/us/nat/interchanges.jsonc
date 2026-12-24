@@ -7368,6 +7368,108 @@
     ]
   },
   {
+    "id": "flixbus-us-rtc-southern-nevada-bonnevilletransitcenter",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Las Vegas Downtown (1st St)",
+        "feedStopIds": [
+          "e9e9f4df-046a-4cc8-a48f-7af8ce9d88d6"
+        ]
+      },
+      {
+        "agencyId": "rtc-southern-nevada",
+        "stationName": "Bonneville Transit Center",
+        "stationId": "btc"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-rtc-southern-nevada-harryreidairport",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Las Vegas Airport",
+        "feedStopIds": [
+          "c550d398-bb00-44db-8a34-5fe080f9c2f4"
+        ]
+      },
+      {
+        "agencyId": "rtc-southern-nevada",
+        "stationName": "Harry Reid Airport",
+        "stationId": "airport"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-rtc-southern-nevada-southstriptransit-06a65123f696",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Las Vegas (South Strip Transit)",
+        "feedStopIds": [
+          "41928df1-c9b8-452d-916e-33234c337a57"
+        ]
+      },
+      {
+        "agencyId": "rtc-southern-nevada",
+        "stationName": "South Strip Transit Terminal",
+        "stationId": "sstt"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-rtc-southern-nevada-southstriptransit-be417cbaa502",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Las Vegas Strip (Gilespie St)",
+        "feedStopIds": [
+          "351019e9-33ff-4929-81cd-26538a13573b"
+        ]
+      },
+      {
+        "agencyId": "rtc-southern-nevada",
+        "stationName": "South Strip Transit Terminal",
+        "stationId": "sstt"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-rtc-southern-nevada-sunsetstephanie",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Henderson (Galleria at Sunset)",
+        "feedStopIds": [
+          "d04e2e4d-34ef-454c-837f-666cf2b63f08"
+        ]
+      },
+      {
+        "agencyId": "rtc-southern-nevada",
+        "stationName": "Sunset & Stephanie",
+        "stationId": "sunset-stephanie"
+      }
+    ]
+  },
+  {
+    "id": "flixbus-us-rtc-southern-nevada-wynnfashionshow",
+    "endpoints": [
+      {
+        "agencyId": "flixbus-us",
+        "stationName": "Las Vegas Strip (Las Vegas Blvd)",
+        "feedStopIds": [
+          "bcb5c43e-a362-49db-a226-70ad77c0d31b"
+        ]
+      },
+      {
+        "agencyId": "rtc-southern-nevada",
+        "stationName": "Wynn & Fashion Show",
+        "stationId": "convention"
+      }
+    ]
+  },
+  {
     "id": "flixbus-us-rvta-tradetransitcentre",
     "endpoints": [
       {
