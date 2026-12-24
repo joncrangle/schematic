@@ -1315,6 +1315,10 @@ export const StationDeparturesResponseMappingSchema = Schema.Struct({
   offRouteField: Schema.optional(NonBlankStringSchema),
   stopClosedField: Schema.optional(NonBlankStringSchema),
   terminalField: Schema.optional(NonBlankStringSchema),
+  /** `terminalField` words that say the trip ends here, for a publisher with no flag. */
+  terminalPattern: Schema.optional(IncidentIdentityPatternSchema),
+  /** The row's own station name: a trip signed for it ends here. */
+  terminalStationField: Schema.optional(NonBlankStringSchema),
 });
 export type StationDeparturesResponseMapping = Schema.Schema.Type<
   typeof StationDeparturesResponseMappingSchema
@@ -1352,7 +1356,8 @@ const stationDeparturesFeedSchema = Schema.Struct({
   emptyBoardIsError: Schema.optional(Schema.Boolean),
   /**
    * One request asks for several stops, comma-separated in `{stopId}`, and one flat list answers.
-   * A stop the answer doesn't name was not read, so its last board stays up as stale.
+   * A stop the answer doesn't name was not read, so its last board stays up as stale. A publisher
+   * that lists no stops states instead, in `completeWhen`, that it answered for every stop.
    */
   stopBatch: Schema.optional(
     Schema.Struct({
@@ -1360,9 +1365,23 @@ const stationDeparturesFeedSchema = Schema.Struct({
       /** The field of each departure that names its stop. */
       stopField: NonBlankStringSchema,
       /** The list of stops the publisher answered for, and the field that names each. */
-      answeredPath: NonBlankStringSchema,
-      answeredField: NonBlankStringSchema,
-    }),
+      answeredPath: Schema.optional(NonBlankStringSchema),
+      answeredField: Schema.optional(NonBlankStringSchema),
+      /** The value that a complete answer holds, such as an error code of "0". */
+      completeWhen: Schema.optional(
+        Schema.Struct({ path: NonBlankStringSchema, value: NonBlankStringSchema }),
+      ),
+    }).check(
+      Schema.makeFilter((batch) =>
+        batch.completeWhen
+          ? batch.answeredPath || batch.answeredField
+            ? { path: ["completeWhen"], issue: "replaces answeredPath and answeredField" }
+            : undefined
+          : batch.answeredPath && batch.answeredField
+            ? undefined
+            : { path: ["answeredPath"], issue: "needs answeredField, or completeWhen instead" },
+      ),
+    ),
   ),
   responseMapping: Schema.optional(StationDeparturesResponseMappingSchema),
   requestsPerMinute: Schema.optional(
@@ -1410,6 +1429,10 @@ const stationDeparturesFeedSchema = Schema.Struct({
         path: ["responseMapping", "untrackedPattern"],
         issue: "requires realtimeMarkerField",
       };
+    if (feed.responseMapping?.terminalPattern && !feed.responseMapping.terminalField)
+      return { path: ["responseMapping", "terminalPattern"], issue: "requires terminalField" };
+    if (feed.responseMapping?.terminalStationField && !feed.responseMapping.headsignField)
+      return { path: ["responseMapping", "terminalStationField"], issue: "requires headsignField" };
     if (dateField !== undefined && timeFormat !== "clock-12h")
       return { path: ["responseMapping", "dateField"], issue: "is for clock-12h times only" };
     if (timeFormat === "clock-12h" && !timeZone)

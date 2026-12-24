@@ -216,11 +216,11 @@ export function checkAgencyProvider(provider: AgencyProvider): AgencyCheckReport
   for (const [index, feed] of (provider.realtime?.feeds ?? []).entries()) {
     if (feed.kind !== "station_departures" || !feed.requestStopIdPattern) continue;
     const pattern = new RegExp(feed.requestStopIdPattern, "u");
-    const unmatched = (provider.schematic?.stationIndex ?? []).flatMap((station) =>
-      [...station.platformIds, ...(station.departureStopIds ?? [])].filter(
-        (stopId) => !pattern.test(stopId),
-      ),
-    );
+    // One matching platform is enough: a rail feed has no ID for a shared station's bus bays.
+    const unmatched = (provider.schematic?.stationIndex ?? []).flatMap((station) => {
+      const stopIds = [...station.platformIds, ...(station.departureStopIds ?? [])];
+      return stopIds.some((stopId) => pattern.test(stopId)) ? [] : stopIds;
+    });
     if (unmatched.length > 0) {
       record(
         "request-stop-id-pattern",

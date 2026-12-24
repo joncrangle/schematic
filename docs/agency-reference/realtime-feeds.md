@@ -474,6 +474,11 @@ Optional fields: `directionField` (0/1 or compass words), `headsignField`,
 `tripIdField`, `realtimeField`, `cancelledField`, `offRouteField`,
 `stopClosedField`, and `terminalField`.
 
+A true `terminalField` drops the row. Where the board only words it, as in "Midway (Arrival)",
+add `terminalPattern` with one capture group to match that field. `terminalStationField` names the row's own station, and a
+trip signed for it ends there too. Both keep the row as an arrival, which a subway card
+lists only while the line has no departure to show.
+
 For offset-free timestamps, set `timeZone` on the mapping. `scheduledTimeField`
 computes delay from the published schedule. `headsignField` and `directionField`
 read each call first, then the route; direction also falls back to the document.
@@ -509,7 +514,9 @@ set `departuresField: "$"`, name each row's stop in `stopField`, and point `answ
 list counts as unread: its last board stays up as stale. An answer with no list at all is a
 refusal, which one unknown stop can cause. Core splits the request to find that stop, shows the
 rest, and leaves it out for an hour. The station stays stale meanwhile, so reseed or exclude
-stops the publisher doesn't know. Put `{stopId}` in the path; the edge cache only recognizes path
+stops the publisher doesn't know. A publisher that lists no stops needs `completeWhen` in place
+of those two fields: a `path` and the `value` a complete answer holds there. Every stop then counts
+as read, and one without rows is quiet. Any other value fails the read. Put `{stopId}` in the path; the edge cache only recognizes path
 placeholders.
 
 `timeFormat` accepts `epoch-seconds` and `epoch-milliseconds`.
@@ -1321,7 +1328,8 @@ skip trip updates and their cancellation source.
 
 A GET `station_departures` URL can substitute `{date}` as `yyyyMMdd` in
 `dateTimezone`. `requestStopIdPattern` extracts the request ID from the first
-capture group while keeping the seeded stop ID on returned predictions.
+capture group while keeping the seeded stop ID on returned predictions. Where it matches some of a
+station's platforms, only those are asked for, so a rail board leaves out the station's bus bays.
 `emptyBoardIsError` rejects an empty root array when that response means an
 unknown stop rather than a quiet board.
 
