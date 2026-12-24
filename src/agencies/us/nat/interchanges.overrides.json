@@ -35,7 +35,7 @@
   ],
   "hubs": [
     {
-      "id": "amtrak-flixbus-us-foothill-transit-ladot-metrolink-santa-clarita-transit-torrance-transit-losangeles",
+      "id": "amtrak-flixbus-us-foothill-transit-la-metro-rail-ladot-metrolink-santa-clarita-transit-torrance-transit-losangeles",
       "badgeOffsets": { "foothill-transit": { "dx": 0, "dy": -92, "layout": "vertical" } }
     },
     {

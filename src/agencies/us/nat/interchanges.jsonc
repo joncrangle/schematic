@@ -2107,7 +2107,7 @@
       },
       "foothill-transit": {
         "dx": 0,
-        "dy": -80,
+        "dy": -92,
         "layout": "vertical"
       },
       "flixbus-us": {
