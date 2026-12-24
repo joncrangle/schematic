@@ -121,6 +121,15 @@ describe("Passio stop reads", () => {
     ).rejects.toThrow();
   });
 
+  it("keeps a read complete beside a bus that stopped reporting", async () => {
+    const silent = { ...row, tripId: "u", created: "2026-11-12 08:00:00" };
+    const read = await fetchPassioArrivals(
+      { ...feed, url: "https://passio.example.test/silent" },
+      { fetch: async () => Response.json({ ETAs: { s: [silent, row] } }), now: () => now },
+    );
+    expect([read.partial, read.arrivals.map((call) => call.tripId)]).toEqual([false, ["t"]]);
+  });
+
   it("keeps the legible rows of a stop beside an unreadable one", async () => {
     const read = await fetchPassioArrivals(
       { ...feed, url: "https://passio.example.test/mixed" },
@@ -286,6 +295,30 @@ describe("Passio stop boards beside GTFS-RT vehicles", () => {
             ],
           },
         };
+
+  it("leaves a silent bus out without keeping any earlier time", async () => {
+    vi.useFakeTimers({ now });
+    try {
+      let listed = [boardRow("a", market, 6), boardRow("b", market, 9, { busId: 9 })];
+      const { provider, fetch } = setup(() => ({ ETAs: { [market]: listed } }));
+      const source = provider.createStationsSource!({ fetch, now: Date.now });
+      const read = async () => {
+        const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["market"] }));
+        return [card!.arrivalsStale ?? false, times(card!)];
+      };
+      expect(await read()).toEqual([false, [now + 6 * 60_000, now + 9 * 60_000]]);
+
+      // Bus 8 stops reporting and bus 9 leaves the board.
+      vi.setSystemTime(now + 60_000);
+      listed = [
+        boardRow("a", market, 6, { created: "2026-11-12 09:00:00" }),
+        boardRow("c", market, 12, { busId: 10 }),
+      ];
+      expect(await read()).toEqual([false, [now + 12 * 60_000]]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 
   it("keeps the plain departures when the first-call read fails", async () => {
     const { provider, fetch } = setup(hubBoard(new Response("busy", { status: 503 })), {
