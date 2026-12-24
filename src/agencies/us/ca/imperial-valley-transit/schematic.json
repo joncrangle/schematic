@@ -1,0 +1,758 @@
+{
+  "viewBoxWidth": 1240,
+  "viewBoxHeight": 1200,
+  "lines": [
+    {
+      "id": "1",
+      "name": "1 El Centro - Calexico",
+      "color": "#D32F2F",
+      "points": [
+        {
+          "x": 600,
+          "y": 720
+        },
+        {
+          "x": 600,
+          "y": 820
+        },
+        {
+          "x": 700,
+          "y": 920
+        },
+        {
+          "x": 700,
+          "y": 940
+        },
+        {
+          "x": 700,
+          "y": 1080
+        },
+        {
+          "x": 540,
+          "y": 1080
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "21 Calexico - IVC",
+      "color": "#C2185B",
+      "points": [
+        {
+          "x": 600,
+          "y": 570
+        },
+        {
+          "x": 780,
+          "y": 750
+        },
+        {
+          "x": 780,
+          "y": 1000
+        },
+        {
+          "x": 700,
+          "y": 1080
+        },
+        {
+          "x": 540,
+          "y": 1080
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "2 El Centro - Niland",
+      "color": "#6A1B9A",
+      "points": [
+        {
+          "x": 600,
+          "y": 720
+        },
+        {
+          "x": 600,
+          "y": 570
+        },
+        {
+          "x": 600,
+          "y": 480
+        },
+        {
+          "x": 600,
+          "y": 390
+        },
+        {
+          "x": 600,
+          "y": 300
+        },
+        {
+          "x": 600,
+          "y": 190
+        },
+        {
+          "x": 600,
+          "y": 90
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "3 El Centro - Holtville",
+      "color": "#E65100",
+      "points": [
+        {
+          "x": 600,
+          "y": 720
+        },
+        {
+          "x": 600,
+          "y": 570
+        },
+        {
+          "x": 880,
+          "y": 570
+        },
+        {
+          "x": 1020,
+          "y": 570
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "4 El Centro - Seeley",
+      "color": "#6D4C41",
+      "points": [
+        {
+          "x": 600,
+          "y": 720
+        },
+        {
+          "x": 290,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Blue Line",
+      "color": "#104BA9",
+      "points": [
+        {
+          "x": 600,
+          "y": 720
+        },
+        {
+          "x": 520,
+          "y": 800
+        },
+        {
+          "x": 420,
+          "y": 800
+        },
+        {
+          "x": 420,
+          "y": 880
+        },
+        {
+          "x": 540,
+          "y": 880
+        },
+        {
+          "x": 600,
+          "y": 820
+        },
+        {
+          "x": 600,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "Green Line",
+      "color": "#00C322",
+      "points": [
+        {
+          "x": 600,
+          "y": 720
+        },
+        {
+          "x": 480,
+          "y": 600
+        },
+        {
+          "x": 360,
+          "y": 480
+        },
+        {
+          "x": 360,
+          "y": 600
+        },
+        {
+          "x": 480,
+          "y": 720
+        },
+        {
+          "x": 600,
+          "y": 720
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "name": "Gold Line",
+      "color": "#FFCD00",
+      "points": [
+        {
+          "x": 600,
+          "y": 300
+        },
+        {
+          "x": 440,
+          "y": 300
+        },
+        {
+          "x": 440,
+          "y": 340
+        },
+        {
+          "x": 440,
+          "y": 390
+        },
+        {
+          "x": 600,
+          "y": 390
+        },
+        {
+          "x": 600,
+          "y": 300
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "el-centro",
+      "name": "State Street & 7th, El Centro",
+      "x": 600,
+      "y": 720,
+      "lines": ["1", "2", "3", "4", "11", "12"],
+      "label": {
+        "x": 620,
+        "y": 702,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "ivc",
+      "name": "Imperial Valley College",
+      "x": 600,
+      "y": 570,
+      "lines": ["5", "2", "3"],
+      "label": {
+        "x": 580,
+        "y": 552,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "imperial",
+      "name": "Barioni & K, Imperial",
+      "x": 600,
+      "y": 480,
+      "lines": ["2"],
+      "label": {
+        "x": 628,
+        "y": 484,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "pioneer",
+      "name": "Pioneer Memorial Hospital",
+      "x": 600,
+      "y": 390,
+      "lines": ["2", "13"],
+      "label": {
+        "x": 628,
+        "y": 394,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "brawley",
+      "name": "5th & G, Brawley",
+      "x": 600,
+      "y": 300,
+      "lines": ["2", "13"],
+      "label": {
+        "x": 628,
+        "y": 304,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "calipatria",
+      "name": "Calipatria",
+      "x": 600,
+      "y": 190,
+      "lines": ["2"],
+      "label": {
+        "x": 628,
+        "y": 194,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "niland",
+      "name": "Niland",
+      "x": 600,
+      "y": 90,
+      "lines": ["2"],
+      "label": {
+        "x": 628,
+        "y": 94,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "cattle-call",
+      "name": "Cattle Call Drive",
+      "x": 440,
+      "y": 340,
+      "lines": ["13"],
+      "label": {
+        "x": 412,
+        "y": 344,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "holt-road",
+      "name": "5th & Holt, Holtville",
+      "x": 880,
+      "y": 570,
+      "lines": ["3"],
+      "label": {
+        "x": 880,
+        "y": 542,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "holtville",
+      "name": "5th & Figueroa, Holtville",
+      "x": 1020,
+      "y": 570,
+      "lines": ["3"],
+      "label": {
+        "x": 1020,
+        "y": 610,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "drew-road",
+      "name": "Evan Hewes & Drew Road",
+      "x": 290,
+      "y": 720,
+      "lines": ["4"],
+      "label": {
+        "x": 290,
+        "y": 760,
+        "anchor": "middle"
+      },
+      "terminal": true
+    },
+    {
+      "id": "bradshaw",
+      "name": "Bradshaw",
+      "x": 480,
+      "y": 600,
+      "lines": ["12"],
+      "label": {
+        "x": 452,
+        "y": 604,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "aten",
+      "name": "La Brucherie & Aten",
+      "x": 360,
+      "y": 480,
+      "lines": ["12"],
+      "label": {
+        "x": 360,
+        "y": 452,
+        "anchor": "middle"
+      }
+    },
+    {
+      "id": "la-brucherie",
+      "name": "La Brucherie & Orange",
+      "x": 420,
+      "y": 800,
+      "lines": ["11"],
+      "label": {
+        "x": 392,
+        "y": 804,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "medical-center",
+      "name": "El Centro Regional Medical Center",
+      "x": 600,
+      "y": 820,
+      "lines": ["1", "11"],
+      "label": {
+        "x": 628,
+        "y": 824,
+        "anchor": "start"
+      }
+    },
+    {
+      "id": "mall",
+      "name": "Imperial Valley Mall",
+      "x": 700,
+      "y": 940,
+      "lines": ["1"],
+      "label": {
+        "x": 672,
+        "y": 944,
+        "anchor": "end"
+      }
+    },
+    {
+      "id": "paulin",
+      "name": "Paulin & 3rd, Calexico",
+      "x": 700,
+      "y": 1080,
+      "lines": ["1", "5"],
+      "label": {
+        "x": 728,
+        "y": 1084,
+        "anchor": "start"
+      },
+      "terminal": true
+    },
+    {
+      "id": "hacienda",
+      "name": "Hacienda & Ollie, Calexico",
+      "x": 540,
+      "y": 1080,
+      "lines": ["1", "5"],
+      "label": {
+        "x": 512,
+        "y": 1084,
+        "anchor": "end"
+      },
+      "terminal": true
+    }
+  ],
+  "sequences": {
+    "1": ["el-centro", "medical-center", "mall", "paulin", "hacienda"],
+    "5": ["ivc", "paulin", "hacienda"],
+    "2": ["el-centro", "ivc", "imperial", "pioneer", "brawley", "calipatria", "niland"],
+    "3": ["el-centro", "ivc", "holt-road", "holtville"],
+    "4": ["el-centro", "drew-road"],
+    "11": ["el-centro", "la-brucherie", "medical-center"],
+    "12": ["el-centro", "bradshaw", "aten"],
+    "13": ["brawley", "cattle-call", "pioneer"]
+  },
+  "stationAliases": {
+    "id:115": "el-centro",
+    "id:114": "el-centro",
+    "id:137": "ivc",
+    "id:133": "imperial",
+    "id:40": "pioneer",
+    "id:2": "brawley",
+    "id:57": "calipatria",
+    "id:141": "niland",
+    "id:9": "cattle-call",
+    "id:10": "cattle-call",
+    "id:130": "holt-road",
+    "id:129": "holtville",
+    "id:143": "drew-road",
+    "id:94": "bradshaw",
+    "id:138": "aten",
+    "id:103": "la-brucherie",
+    "id:90": "medical-center",
+    "id:99": "mall",
+    "id:52": "paulin",
+    "id:151": "paulin",
+    "id:48": "hacienda"
+  },
+  "badges": [
+    {
+      "line": "1",
+      "num": "1",
+      "x": 665,
+      "y": 990,
+      "color": "#D32F2F",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "5",
+      "num": "21",
+      "x": 815,
+      "y": 860,
+      "color": "#C2185B",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "2",
+      "num": "2",
+      "x": 565,
+      "y": 140,
+      "color": "#6A1B9A",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "3",
+      "num": "3",
+      "x": 950,
+      "y": 535,
+      "color": "#E65100",
+      "textColor": "#000000"
+    },
+    {
+      "line": "4",
+      "num": "4",
+      "x": 360,
+      "y": 685,
+      "color": "#6D4C41",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "11",
+      "num": "Blue",
+      "x": 480,
+      "y": 915,
+      "color": "#104BA9",
+      "textColor": "#FFFFFF"
+    },
+    {
+      "line": "12",
+      "num": "Green",
+      "x": 320,
+      "y": 540,
+      "color": "#00C322",
+      "textColor": "#000000"
+    },
+    {
+      "line": "13",
+      "num": "Gold",
+      "x": 520,
+      "y": 265,
+      "color": "#FFCD00",
+      "textColor": "#000000"
+    }
+  ],
+  "viewport": {
+    "bounds": {
+      "minX": 110,
+      "maxX": 1200,
+      "minY": 10,
+      "maxY": 1160
+    },
+    "minZoom": 0.4,
+    "maxZoom": 5
+  },
+  "geoProjection": {
+    "refLonWest": -115.6903,
+    "refLonEast": -115.3724,
+    "refXWest": 290,
+    "refXEast": 1020,
+    "refLatNorth": 33.2401,
+    "refLatSouth": 32.6826,
+    "refYNorth": 90,
+    "refYSouth": 1080
+  },
+  "stationIndex": [
+    {
+      "id": "129",
+      "schematicId": "holtville",
+      "name": "5th & Figueroa, Holtville",
+      "lat": 32.810887,
+      "lon": -115.372443,
+      "lines": ["3"],
+      "platformIds": ["129"],
+      "departureRouteIds": ["3"]
+    },
+    {
+      "id": "2",
+      "schematicId": "brawley",
+      "name": "5th & G, Brawley",
+      "lat": 32.977731,
+      "lon": -115.534026,
+      "lines": ["13", "2"],
+      "platformIds": ["2"],
+      "departureRouteIds": ["10", "13", "2", "7", "8", "9"]
+    },
+    {
+      "id": "130",
+      "schematicId": "holt-road",
+      "name": "5th & Holt, Holtville",
+      "lat": 32.811089,
+      "lon": -115.380672,
+      "lines": ["3"],
+      "platformIds": ["130"],
+      "departureRouteIds": ["14", "3"]
+    },
+    {
+      "id": "133",
+      "schematicId": "imperial",
+      "name": "Barioni & K, Imperial",
+      "lat": 32.847548,
+      "lon": -115.567262,
+      "lines": ["2"],
+      "platformIds": ["133"],
+      "departureRouteIds": ["2"]
+    },
+    {
+      "id": "57",
+      "schematicId": "calipatria",
+      "name": "Calipatria",
+      "lat": 33.126044,
+      "lon": -115.514092,
+      "lines": ["2"],
+      "platformIds": ["57"],
+      "departureRouteIds": ["10", "2", "6"]
+    },
+    {
+      "id": "cattle-call",
+      "schematicId": "cattle-call",
+      "name": "Cattle Call Drive",
+      "lat": 32.970558,
+      "lon": -115.551094,
+      "lines": ["13"],
+      "platformIds": ["10", "9"],
+      "departureRouteIds": ["13"]
+    },
+    {
+      "id": "medical-center",
+      "schematicId": "medical-center",
+      "name": "El Centro Regional Medical Center",
+      "lat": 32.779551,
+      "lon": -115.569768,
+      "lines": ["1", "11"],
+      "platformIds": ["89", "90"],
+      "departureRouteIds": ["1", "11", "12"]
+    },
+    {
+      "id": "143",
+      "schematicId": "drew-road",
+      "name": "Evan Hewes & Drew Road",
+      "lat": 32.791198,
+      "lon": -115.690308,
+      "lines": ["4"],
+      "platformIds": ["143"],
+      "departureRouteIds": ["4"]
+    },
+    {
+      "id": "48",
+      "schematicId": "hacienda",
+      "name": "Hacienda & Ollie, Calexico",
+      "lat": 32.682556,
+      "lon": -115.500878,
+      "lines": ["1", "5"],
+      "platformIds": ["48"],
+      "departureRouteIds": ["1", "5"]
+    },
+    {
+      "id": "94",
+      "schematicId": "bradshaw",
+      "name": "Imperial Avenue & Bradshaw",
+      "lat": 32.811203,
+      "lon": -115.571164,
+      "lines": ["12"],
+      "platformIds": ["94"],
+      "departureRouteIds": ["12", "2", "3"]
+    },
+    {
+      "id": "137",
+      "schematicId": "ivc",
+      "name": "Imperial Valley College",
+      "lat": 32.828304,
+      "lon": -115.502422,
+      "lines": ["2", "3", "5"],
+      "platformIds": ["137"],
+      "departureRouteIds": ["15", "2", "3", "4", "5", "6"]
+    },
+    {
+      "id": "99",
+      "schematicId": "mall",
+      "name": "Imperial Valley Mall",
+      "lat": 32.762192,
+      "lon": -115.528662,
+      "lines": ["1"],
+      "platformIds": ["99"],
+      "departureRouteIds": ["1"]
+    },
+    {
+      "id": "138",
+      "schematicId": "aten",
+      "name": "La Brucherie & Aten",
+      "lat": 32.825507,
+      "lon": -115.577669,
+      "lines": ["12"],
+      "platformIds": ["138"],
+      "departureRouteIds": ["12", "2", "3"]
+    },
+    {
+      "id": "103",
+      "schematicId": "la-brucherie",
+      "name": "La Brucherie & Orange",
+      "lat": 32.788307,
+      "lon": -115.578723,
+      "lines": ["11"],
+      "platformIds": ["103"],
+      "departureRouteIds": ["11"]
+    },
+    {
+      "id": "141",
+      "schematicId": "niland",
+      "name": "Niland",
+      "lat": 33.240087,
+      "lon": -115.519304,
+      "lines": ["2"],
+      "platformIds": ["141"],
+      "departureRouteIds": ["10", "2", "6"]
+    },
+    {
+      "id": "paulin",
+      "schematicId": "paulin",
+      "name": "Paulin & 3rd, Calexico",
+      "lat": 32.6677902,
+      "lon": -115.497174,
+      "lines": ["1", "5"],
+      "platformIds": ["151", "52"],
+      "departureRouteIds": ["1", "15", "5", "7", "8"]
+    },
+    {
+      "id": "40",
+      "schematicId": "pioneer",
+      "name": "Pioneer Memorial Hospital",
+      "lat": 32.959573,
+      "lon": -115.553944,
+      "lines": ["13", "2"],
+      "platformIds": ["40"],
+      "departureRouteIds": ["13", "2"]
+    },
+    {
+      "id": "el-centro",
+      "schematicId": "el-centro",
+      "name": "State Street & 7th, El Centro",
+      "lat": 32.791724,
+      "lon": -115.559289,
+      "lines": ["1", "11", "12", "2", "3", "4"],
+      "platformIds": ["114", "115"],
+      "departureRouteIds": ["1", "11", "12", "14", "2", "3", "4", "9"]
+    }
+  ]
+}
