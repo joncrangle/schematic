@@ -383,6 +383,73 @@ it("times a waiting vehicle's next trip from its own NextBus prediction", async 
   ]);
 });
 
+it("marks calls past the feed's prediction limit as timetable times until a later read", async () => {
+  let now = 1_800_000_000_000;
+  let publishedAt = now / 1000 - 40;
+  const dueAt = publishedAt + 30 * 60;
+  const trip = (id: string, at: number) =>
+    encodeMessage(
+      2,
+      concatBuffers(
+        encodeString(1, id),
+        encodeMessage(
+          3,
+          concatBuffers(
+            encodeMessage(1, concatBuffers(encodeString(1, id), encodeString(5, "R1"))),
+            encodeMessage(
+              2,
+              concatBuffers(
+                encodeVarintField(1, 1),
+                encodeMessage(2, encodeVarintField(2, at)),
+                encodeString(4, "S1"),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  const read = async (options: { timetableBeyondMinutes?: number }) => {
+    const source = createGenericGtfsRealtimeSource({
+      agencyId: "sample",
+      feeds: [
+        { kind: "vehicle_positions", url: "https://example.test/v", format: "protobuf" },
+        { kind: "trip_updates", url: "https://example.test/t", format: "protobuf", ...options },
+      ],
+      fetch: (async () =>
+        new Response(
+          new Uint8Array(
+            concatBuffers(
+              encodeFeedHeader(publishedAt),
+              trip("inside", dueAt - 1),
+              trip("past", dueAt),
+            ),
+          ),
+        )) as unknown as typeof globalThis.fetch,
+      now: () => now,
+    });
+    const { arrivals } = await Effect.runPromise(
+      source.fetchRealtime(makeStaticSnapshot(), { stopIds: new Set(["S1"]) }),
+    );
+    return arrivals.map((call) => [call.tripId, call.isTimetabled ?? false]);
+  };
+
+  // "past" is under 30 minutes away by now, but wasn't when the feed was published.
+  expect(await read({ timetableBeyondMinutes: 30 })).toEqual([
+    ["inside", false],
+    ["past", true],
+  ]);
+  expect(await read({})).toEqual([
+    ["inside", false],
+    ["past", false],
+  ]);
+  now += 30_000;
+  publishedAt += 30;
+  expect(await read({ timetableBeyondMinutes: 30 })).toEqual([
+    ["inside", false],
+    ["past", false],
+  ]);
+});
+
 it("keeps a selected operator's live vehicle and departures", async () => {
   const source = createGenericGtfsRealtimeSource({
     agencyId: "sample",

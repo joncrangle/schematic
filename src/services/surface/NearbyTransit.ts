@@ -545,6 +545,23 @@ function resolveDirectionLabels(
   return buildDirectionLabels(detailsByDir, routeShortName);
 }
 
+/** A row's times, with those from the timetable and any delayed vehicle told apart. */
+function listedTimes(
+  calls: readonly ArrivalPrediction[],
+): Pick<NearbyDirectionInfo, "arrivals" | "timetabledTimes" | "hasDelayed"> {
+  const timed = calls.filter((call) => !call.isDelayed);
+  const live = new Set(
+    timed.filter((call) => !call.isTimetabled).map((call) => call.predictedTime),
+  );
+  const arrivals = timed.map((call) => call.predictedTime);
+  const timetabledTimes = arrivals.filter((time) => !live.has(time));
+  return {
+    arrivals,
+    ...(timetabledTimes.length > 0 ? { timetabledTimes } : {}),
+    ...(timed.length < calls.length ? { hasDelayed: true as const } : {}),
+  };
+}
+
 /**
  * One direction's departures by the place each live sign names, soonest first, or undefined when
  * there are none or they all go where the direction does. An unsigned departure keeps the
@@ -566,25 +583,28 @@ function destinationArrivals(
   // A route named for a place opens the sign of that place, so only a number is dropped.
   const number = /\d/u.test(routeShortName) ? routeShortName : undefined;
   const own = keyOf(directionDestination);
-  const rows = new Map<string, { destination: string; arrivals: number[]; hasDelayed?: true }>();
-  for (const { headsign, predictedTime, isDelayed } of departures) {
-    const sign = headsign?.trim() ?? "";
+  const rows = new Map<string, { destination: string; calls: ArrivalPrediction[] }>();
+  for (const call of departures) {
+    const sign = call.headsign?.trim() ?? "";
     const signed =
       sign && !isTripLabel(sign, [routeShortName])
         ? buildDirectionLabels(new Map([[0, { shape: { headsign: sign } }]]), number)[0]!
             .destination
         : "";
     const destination = !signed || keyOf(signed) === own ? directionDestination : signed;
-    const row = rows.get(keyOf(destination)) ?? { destination, arrivals: [] };
-    if (isDelayed) row.hasDelayed = true;
-    else row.arrivals.push(predictedTime);
+    const row = rows.get(keyOf(destination)) ?? { destination, calls: [] };
+    row.calls.push(call);
     rows.set(keyOf(destination), row);
   }
-  if (rows.size > 1) return [...rows.values()];
+  const listed = [...rows.values()].map(({ destination, calls }) => ({
+    destination,
+    ...listedTimes(calls),
+  }));
+  if (rows.size > 1) return listed;
   // "Grand Central Terminal" for "Grand Central" is no other place.
   const [only = ""] = rows.keys();
   const isSamePlace = `${only} `.startsWith(`${own} `) || `${own} `.startsWith(`${only} `);
-  return !own || isSamePlace ? undefined : [...rows.values()];
+  return !own || isSamePlace ? undefined : listed;
 }
 
 /**
@@ -1179,8 +1199,6 @@ export const NearbyTransitLive = Layer.effect(
                   .filter((p) => !p.isDelayed)
                   .slice(0, ARRIVALS_PER_DIRECTION);
                 const shown = [...timed, ...boardable.filter((p) => p.isDelayed)];
-                const routePredictions = timed.map((p) => p.predictedTime);
-                const hasDelayed = shown.length > timed.length;
 
                 const liveConfig = liveConfigByDir.get(directionId);
                 // A live headsign outranks the compass word, but only from this
@@ -1241,8 +1259,7 @@ export const NearbyTransitLive = Layer.effect(
                     stopLon: stop.lon,
                     distanceMeters: item.distanceMeters,
                     walkingMinutes: item.walkingMinutes,
-                    arrivals: routePredictions,
-                    ...(hasDelayed ? { hasDelayed: true as const } : {}),
+                    ...listedTimes(shown),
                     ...(destinations ? { destinations } : {}),
                   });
                   if (endsHere) {

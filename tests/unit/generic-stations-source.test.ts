@@ -2300,13 +2300,18 @@ describe("a tracked bus the operator calls delayed", () => {
             url: "https://example.test/trips",
             format: "protobuf",
             noDataIsDelayed: true,
+            timetableBeyondMinutes: 30,
           },
         ],
         fetch: (async () =>
           new Response(new Uint8Array(encodeFeed(now / 1000, trips)))) as unknown as typeof fetch,
       });
       const [card] = await Effect.runPromise(source.fetchByIds({ stationIds: ["hub"] }));
-      return card!.arrivals.map(({ times, hasDelayed }) => ({ times, hasDelayed }));
+      return card!.arrivals.map(({ times, timetabledTimes, hasDelayed }) => ({
+        times,
+        timetabledTimes,
+        hasDelayed,
+      }));
     };
     const hidden = [
       trip("untracked", {}),
@@ -2320,5 +2325,15 @@ describe("a tracked bus the operator calls delayed", () => {
     expect(
       await board(trip("held", { vehicle: "7" }), trip("moving", { vehicle: "9", at: dueAt })),
     ).toEqual([{ times: [dueAt * 1000], hasDelayed: true }]);
+    const later = now / 1000 + 45 * 60;
+    expect(
+      await board(
+        trip("held", { vehicle: "7" }),
+        trip("later", { vehicle: "9", at: later }),
+        trip("moving", { vehicle: "8", at: dueAt }),
+      ),
+    ).toEqual([
+      { times: [dueAt * 1000, later * 1000], timetabledTimes: [later * 1000], hasDelayed: true },
+    ]);
   });
 });

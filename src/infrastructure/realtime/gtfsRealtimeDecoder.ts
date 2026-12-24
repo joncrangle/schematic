@@ -8,6 +8,7 @@ import {
   canonicalFeedStopId,
   type PredictionIdentityOptions,
   staticTripField,
+  timetabledField,
 } from "./scheduledPredictions";
 import { completeTripPattern } from "./completeTripPattern";
 import { namespaceFeedId } from "../gtfs/feedIdentity";
@@ -443,6 +444,7 @@ function decodeTripUpdate(
         ...(complete ? { isTerminalCall: index === stopUpdates.length - 1 } : {}),
         scheduleRelationship: su.relationship ?? "SCHEDULED",
         ...prediction,
+        ...timetabledField(prediction, options),
         isRealtime: true,
         rawEntityId: normalizedEntityId,
         ...(directionId === undefined ? { directionInferred: true } : {}),

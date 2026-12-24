@@ -25,6 +25,7 @@ import type {
 } from "~/domain/surface/realtimeSource";
 import type { AgencySnapshot } from "~/agencies/types";
 import type { RequestScopedEffectCache } from "~/domain/requestScopedEffectCache";
+import { routeArrivalEqual } from "~/domain/nearbyStability";
 import { filterNearbyStops } from "~/domain/surface/revalidation";
 import type { StaticSnapshot } from "~/domain/surface/topologySource";
 import type { UiLocale } from "~/domain/locale";
@@ -338,6 +339,55 @@ describe("NearbyTransit grouping (ported from the former arrival-assembly servic
     });
 
     expect(route?.directions?.map(({ headsign }) => headsign)).toEqual(["New York", "Baltimore"]);
+  });
+
+  it("tells timetable times from live ones without moving either", async () => {
+    const stop = makeStop("hub", 43.6709, ["97"]);
+    const at = (minutes: number) => NOW + minutes * 60_000;
+    const read = async (timetabled: readonly number[]) => {
+      const [route] = await getNearby([item(stop, 10)], {
+        arrivals: new Map([
+          [
+            "hub",
+            [
+              { ...makePrediction("hub", 0, at(0), undefined, "Elm Falls"), isDelayed: true },
+              ...[10, 31, 45].map((minutes) => ({
+                ...makePrediction(
+                  "hub",
+                  0,
+                  at(minutes),
+                  undefined,
+                  minutes === 31 ? "Steeles Ave" : "Elm Falls",
+                ),
+                ...(timetabled.includes(minutes) ? { isTimetabled: true } : {}),
+              })),
+            ],
+          ],
+        ]),
+      });
+      return route!;
+    };
+
+    const before = await read([31, 45]);
+    const [direction] = before.directions!;
+    expect(direction).toMatchObject({
+      arrivals: [at(10), at(31), at(45)],
+      timetabledTimes: [at(31), at(45)],
+      hasDelayed: true,
+      destinations: [
+        {
+          destination: "Elm Falls",
+          arrivals: [at(10), at(45)],
+          timetabledTimes: [at(45)],
+          hasDelayed: true,
+        },
+        { destination: "Steeles Ave", arrivals: [at(31)], timetabledTimes: [at(31)] },
+      ],
+    });
+
+    const after = await read([45]);
+    expect(after.directions![0]!.arrivals).toEqual(direction!.arrivals);
+    expect(routeArrivalEqual(before, after)).toBe(false);
   });
 
   it.each<[string, readonly (string | undefined)[], readonly [string, number][] | undefined]>([
