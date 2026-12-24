@@ -10,6 +10,8 @@ interface PollingFeed {
   readonly timeoutMs?: number;
   /** False where one slow document says nothing of the rest of its host. */
   readonly timeoutHoldsHost?: boolean;
+  /** True where an HTTP 400 may pass on the next try, so it isn't held. */
+  readonly retriesRefusals?: boolean;
 }
 interface PolledDocument {
   readonly bytes: Uint8Array;
@@ -238,6 +240,7 @@ export function createFeedPollingFetch(
           // Held failures would shadow the edge copy and turn kernel retries into hits.
           if (
             isRetryableFeedStatus(document.status) ||
+            (rule.feed.retriesRefusals && document.status === 400) ||
             document.statusText === LOCAL_BUDGET_EXHAUSTED
           ) {
             if (memory.get(key) === current) memory.delete(key);

@@ -1,11 +1,14 @@
 import { Effect } from "effect";
-import { describe, expect, it } from "vitest";
+import { inspect } from "node:util";
+import { describe, expect, it, vi } from "vitest";
 import type { AlertSource, EquipmentList } from "~/agencies/types";
 import { buildMapModel, deriveMapProjection } from "~/core/map";
 import { fetchAgencyAlerts } from "~/infrastructure/realtime/fetchAgencyAlerts";
+import { createFeedPollingFetch } from "~/infrastructure/realtime/feedPolling";
 import { normalizeVendorJsonAlerts } from "~/infrastructure/realtime/vendorJsonAlerts";
 import contract from "../fixtures/equipment-outages/contract.json";
 import { makeStationSchematic } from "../helpers/agency-fixtures";
+import { createFakeConditionalCache } from "../helpers/fake-conditional-cache";
 import { encodeAlertEntity, encodeFeed } from "../helpers/gtfs-rt-binary";
 
 const lists = contract.lists as Record<string, EquipmentList>;
@@ -164,5 +167,154 @@ describe("equipment outages", () => {
 
   it("never stands in for the service alerts when they fail", async () => {
     await expect(reader().read(units(unit({})), down)).rejects.toThrow();
+  });
+
+  describe("beside the operator's own notice", () => {
+    const notice = (headline: string, effect = 8, id = "notice") =>
+      encodeAlertEntity({ id, effect, headline, selectors: [{ agencyId: "sample" }] });
+    const readBoth = async (notices: Uint8Array[], ...listed: object[]) => {
+      const { alerts } = await reader().read(
+        units(...listed),
+        () => new Response(new Uint8Array(encodeFeed(clock / 1_000, notices))),
+      );
+      return alerts.map(({ title }) => title);
+    };
+    const HEADLINE = "Elm Station: elevator out of service until May 1";
+    const LISTED = "Elm: Elevator out of service";
+
+    it("shows one card with both wordings, at the station", async () => {
+      const { alerts } = await reader().read(
+        units(unit({})),
+        () => new Response(new Uint8Array(encodeFeed(clock / 1_000, [notice(HEADLINE)]))),
+      );
+      expect(alerts).toHaveLength(1);
+      expect(alerts[0]).toMatchObject({
+        title: HEADLINE,
+        kind: "accessibility",
+        scope: "station",
+        targets: [{ station: { stationId: "elm" } }],
+        description: expect.stringContaining("Elevator between street and platform."),
+      });
+    });
+
+    it.each([
+      ["two listed units", [notice(HEADLINE)], [unit({}), unit({ id: "8" })], 3],
+      ["two notices", [notice(HEADLINE), notice(`${HEADLINE}.`, 8, "b")], [unit({})], 3],
+      ["another station", [notice(HEADLINE)], [unit({ code: "feed-harbor", name: "Harbor" })], 2],
+      ["another kind of unit", [notice(HEADLINE)], [unit({ kind: "ESCALATOR" })], 2],
+      ["a finished repair", [notice("Elm Station: elevator back in service")], [unit({})], 2],
+      ["a closed station", [notice(`${HEADLINE}. Station closed`, 1)], [unit({})], 2],
+    ])("keeps every card for %s", async (_, notices, listed, count) => {
+      expect(await readBoth(notices, ...listed)).toHaveLength(count);
+    });
+
+    it("lists the outage alone without a notice", async () => {
+      expect(await readBoth([], unit({}))).toEqual([LISTED]);
+    });
+  });
+
+  describe("told in one sentence, with a key in the query", () => {
+    const KEY = "s3cret-key";
+    const url = "https://sentence.test/list?cmd=elev";
+    const list: AlertSource = {
+      type: "json",
+      parser: "equipment-outages",
+      url,
+      auth: { type: "query_param", parameterName: "key", secretName: "FEED_SAMPLE_KEY" },
+      retriesRefusals: true,
+      coverage: "partial",
+      partialOnFailure: true,
+      pollIntervalSeconds: 900,
+      equipmentList: lists.sentence,
+    };
+    const said = (sentence: string) =>
+      Response.json({ root: { bsa: [{ description: { "#cdata-section": sentence } }] } });
+    const read = async (answer: (requested: string) => Response, hostingTarget?: "cloudflare") => {
+      const asked: string[] = [];
+      const fake = createFakeConditionalCache();
+      const fetch = createFeedPollingFetch([list], {
+        now: () => clock,
+        memory: new Map(),
+        edgeCache: fake.cache,
+        fetch: (async (input) => {
+          asked.push(input instanceof Request ? input.url : String(input));
+          return answer(asked.at(-1)!);
+        }) as typeof globalThis.fetch,
+      });
+      const snapshot = await Effect.runPromise(
+        fetchAgencyAlerts({
+          agencyId: "sample",
+          sources: [{ type: "gtfs-rt", url: "https://sentence.test/alerts" }, list],
+          now: () => clock,
+          timeZone: "America/New_York",
+          schematic,
+          stationIndex: stationIndex?.map((station) =>
+            station.name === "Elm" ? { ...station, id: "ELMS" } : station,
+          ),
+          keepFailedPages: true,
+          hostingTarget,
+          getSecret: () => KEY,
+          fetch: (async (input, init) =>
+            (input instanceof Request ? input.url : String(input)).endsWith("/alerts")
+              ? new Response(new Uint8Array(encodeFeed(clock / 1_000, [])))
+              : fetch(input, init)) as typeof globalThis.fetch,
+        }),
+      );
+      return { snapshot, asked, cache: fake };
+    };
+
+    it("shows a code we don't know, and names the station for one we do", async () => {
+      const { snapshot } = await read(() =>
+        said("There are 2 elevators out of service at this time: XQZV: Street; ELMS: Platform"),
+      );
+      expect(snapshot.alerts).toMatchObject([
+        { title: "XQZV: Elevator out of service", description: "Elevator: Street." },
+        { title: "Elm: Elevator out of service", description: "Elevator: Platform." },
+      ]);
+    });
+
+    it("asks again after a refusal, on Workers too", async () => {
+      let refusals = 1;
+      const { snapshot, asked } = await read(
+        () =>
+          refusals-- > 0
+            ? new Response("{}", { status: 400 })
+            : said("There is 1 elevator out of service at this time: ELMS: Platform"),
+        "cloudflare",
+      );
+      expect(asked).toHaveLength(2);
+      expect(snapshot.alerts).toHaveLength(1);
+      expect(snapshot.freshness).toBe("live");
+    });
+
+    it.each([
+      ["refused", () => new Response("Invalid key", { status: 400 })],
+      [
+        "redirected",
+        (to: string) => new Response(null, { status: 302, headers: { location: to } }),
+      ],
+      ["unreadable", () => said("Expect delays.")],
+      [
+        "unreachable",
+        (path: string) => {
+          throw Object.assign(new TypeError("Unable to connect"), { code: "ECONNREFUSED", path });
+        },
+      ],
+    ])("never logs, stores or returns the key when %s", async (_, answer) => {
+      const printed: unknown[] = [];
+      const spies = (["debug", "info", "log", "warn", "error"] as const).map((level) =>
+        vi.spyOn(console, level).mockImplementation((...args) => void printed.push(args)),
+      );
+      const { snapshot, asked, cache } = await read(answer);
+      for (const spy of spies) spy.mockRestore();
+
+      expect(asked[0]).toContain(KEY);
+      expect(snapshot).toMatchObject({ freshness: "stale", partialRead: true });
+      expect(printed).not.toHaveLength(0);
+      expect(cache.operations()).not.toHaveLength(0);
+      expect(
+        inspect([snapshot, printed, cache.operations()], { depth: 12, showHidden: true }),
+      ).not.toContain(KEY);
+    });
   });
 });

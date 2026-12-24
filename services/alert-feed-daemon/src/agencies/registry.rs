@@ -1616,12 +1616,19 @@ mod tests {
 
     #[test]
     fn equipment_outages_requires_its_fields() {
+        use crate::parsers::equipment_outages::EquipmentList;
         let valid = r#"{"feeds":[{"id":"sample","parser":"equipment-outages","upstreamUrl":"https://example.test/list","equipmentList":{"id":"unit","station":"code","stationName":"name","location":"where"}}]}"#;
         let registry = parse_registry_config(valid, None, None).expect("declared list");
         assert!(matches!(
             &registry.feeds[0].parser,
-            ConfiguredParser::EquipmentOutages(list) if list.station == "code"
+            ConfiguredParser::EquipmentOutages(list)
+                if matches!(&**list, EquipmentList::Fields(fields) if fields.station == "code")
         ));
+        let fields = r#"{"id":"unit","station":"code","stationName":"name","location":"where"}"#;
+        let sentence = valid.replace(fields, r##"{"items":"root.bsa","sentence":"text.#cdata"}"##);
+        assert!(parse_registry_config(&sentence, None, None).is_ok());
+        let invalid = sentence.replace("root.bsa", "root[0]");
+        assert!(parse_registry_config(&invalid, None, None).is_err());
         for (from, to) in [
             (r#""unit""#, r#""unit[0]""#),
             (r#""id":"unit""#, r#""id":"unit","unknown":"x""#),
