@@ -851,6 +851,10 @@ documents share authenticated polling across the surface and station ports at
 intervals of at least ten seconds. The adapter owns this polling, so the
 provider factory does not wrap it a second time.
 
+Compare the order of each directory direction's stops with the schedule's. When a
+feed numbers every route the opposite way, set `directionsReversed: true`, or the
+stop strip shows the buses of the other direction.
+
 Surface reads use at most 40 subrequests, including vehicles and the route
 directory, with four concurrent prediction requests. Truncated or failed
 portions are marked partial; complete source failure rejects. Targeted stop

@@ -1801,6 +1801,8 @@ export const RealtimeFeedConfigSchema = Schema.Union([
     ...unsupportedAcceptField,
     kind: Schema.Literal("swiftly"),
     format: Schema.Literal("json"),
+    /** The feed numbers every route's directions the opposite way to the schedule. */
+    directionsReversed: Schema.optional(Schema.Literal(true)),
   }),
   ferrySailingBoardsFeedSchema,
   Schema.Struct({

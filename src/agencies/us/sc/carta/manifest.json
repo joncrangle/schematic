@@ -89,6 +89,7 @@
         "kind": "swiftly",
         "url": "https://api.goswift.ly/real-time/bcdcog",
         "format": "json",
+        "directionsReversed": true,
         "pollIntervalSeconds": 10,
         "auth": {
           "type": "header",
