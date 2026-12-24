@@ -211,7 +211,9 @@ export function gtfsRealtimeBytes(
     readonly duplicateTripIdSuffixPattern?: string | undefined;
   },
   bytes: Uint8Array,
-): Effect.Effect<Uint8Array, PascalGtfsRealtimeError> {
+): Effect.Effect<Uint8Array, PascalGtfsRealtimeError | EmptyFeedBodyError> {
+  if (bytes.byteLength === 0)
+    return Effect.fail(new EmptyFeedBodyError({ message: "Empty GTFS-RT feed body" }));
   const own = (body: Uint8Array) =>
     feed.duplicateTripIdSuffixPattern ? withDuplicatedTripIds(body) : body;
   if (!feed.jsonKeys) return Effect.succeed(own(bytes));
